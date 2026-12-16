@@ -358,45 +358,18 @@ theorem etaIter_natural : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}
   | 0, _, _, hP, hQ, φ => etaMap_natural hP hQ φ
   | w + 1, _, _, hP, hQ, φ => etaIter_natural w hP.gmLoops hQ.gmLoops (gmLoopsMap φ)
 
-lemma eqToHom_etaIter (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (e : P = Q)
-    (hP : IsCommPresheaf P) (hQ : IsCommPresheaf Q) (h₁ : gmLoops^[w + 1] P = gmLoops^[w + 1] Q)
-    (h₂ : gmLoops^[w + 2] P = gmLoops^[w + 2] Q) :
-    eqToHom h₁ ≫ etaIter w hQ = etaIter w hP ≫ eqToHom h₂ := by
-  subst e
-  exact (Category.id_comp _).trans (Category.comp_id _).symm
-
 namespace MotSpaceFtOn
 
 /-- **Multiplication by `η`**, `π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `a = n + 2 + w`, `b = w + 1` and
 `n ≥ 1`, on the presheaves of groups. -/
 def motivicEta (X : MotSpaceFtOn S) {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :
     motivicPiPresheaf X n (w + 1) ⟶ motivicPiPresheaf X n (w + 2) :=
-  etaIter w (isCommPresheaf_piGrp _ _ hn)
+  etaIter w (AtlasOfSpheres.isCommPresheaf_piGrp _ _ hn)
 
 /-- `π_{n+1}` of the values of a fibrant pointed space is commutative for `n ≥ 1`. -/
 lemma isCommPresheaf_piGrp (Z : MotSpaceFtOn S) [Z.IsFibrant] {n : ℕ} (hn : 1 ≤ n) :
     IsCommPresheaf (piGrp Z n) :=
   AtlasOfSpheres.isCommPresheaf_piGrp _ _ hn
-
-/-- `motivicEta` is `η` on the iterated `𝔾ₘ`-loops of the homotopy groups of the pointed fibrant
-replacement. -/
-lemma eqToHom_etaIter_eq_motivicEta (X : MotSpaceFtOn S) {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :
-    eqToHom (motivicPiPresheaf_eq X n (w + 1)) ≫
-        etaIter w (isCommPresheaf_piGrp X.fibrantReplacement hn) =
-      motivicEta X hn w ≫ eqToHom (motivicPiPresheaf_eq X n (w + 2)) :=
-  eqToHom_etaIter w (motivicPiPresheaf_eq X n 0) _ _ _ _
-
-lemma eqToHom_motivicEta (X : MotSpaceFtOn S) {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :
-    eqToHom (motivicPiPresheaf_eq X n (w + 1)).symm ≫ motivicEta X hn w =
-      etaIter w (isCommPresheaf_piGrp X.fibrantReplacement hn) ≫
-        eqToHom (motivicPiPresheaf_eq X n (w + 2)).symm :=
-  eqToHom_etaIter w (motivicPiPresheaf_eq X n 0).symm _ _ _ _
-
-lemma paste_eta {C : Type*} [Category C] {A B D E A' B' D' E' : C} {a : A ⟶ B} {b : B ⟶ D}
-    {c : D ⟶ E} {a' : A' ⟶ B'} {b' : B' ⟶ D'} {c' : D' ⟶ E'} {f : A ⟶ A'} {g : B ⟶ B'}
-    {h : D ⟶ D'} {i : E ⟶ E'} (h₁ : a ≫ g = f ≫ a') (h₂ : b ≫ h = g ≫ b') (h₃ : c ≫ i = h ≫ c') :
-    (a ≫ b ≫ c) ≫ i = f ≫ a' ≫ b' ≫ c' := by
-  rw [Category.assoc, Category.assoc, h₃, reassoc_of% h₂, reassoc_of% h₁]
 
 /-- **`η` commutes with the suspension**: `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` followed by `η` is `η`
 followed by the suspension map. The suspension map puts the new `𝔾ₘ`-coordinate innermost, `η`
@@ -405,21 +378,16 @@ theorem motivicSuspension_motivicEta {E E' : MotSpaceFtOn S} (σ : (circle S ⊗
     {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :
     motivicSuspension σ n (w + 1) ≫ motivicEta E' (Nat.le_succ_of_le hn) (w + 1) =
       motivicEta E hn w ≫ motivicSuspension σ n (w + 2) :=
-  paste_eta (eqToHom_etaIter_eq_motivicEta E hn w)
-    (etaIter_natural w (isCommPresheaf_piGrp E.fibrantReplacement hn)
-      (isCommPresheaf_piGrp E'.fibrantReplacement (Nat.le_succ_of_le hn)).gmLoops
-      (suspensionPiMap σ n))
-    (eqToHom_motivicEta E' (Nat.le_succ_of_le hn) (w + 1))
+  etaIter_natural w (isCommPresheaf_piGrp E.fibrantReplacement hn)
+    (isCommPresheaf_piGrp E'.fibrantReplacement (Nat.le_succ_of_le hn)).gmLoops (suspensionPiMap σ n)
 
 /-- `η` is natural in the pointed space. -/
 theorem motivicPiPresheafMap_motivicEta {X Y : MotSpaceFtOn S} (f : X ⟶ Y) {n : ℕ} (hn : 1 ≤ n)
     (w : ℕ) :
     motivicPiPresheafMap f n (w + 1) ≫ motivicEta Y hn w =
       motivicEta X hn w ≫ motivicPiPresheafMap f n (w + 2) :=
-  paste_eta (eqToHom_etaIter_eq_motivicEta X hn w)
-    (etaIter_natural w (isCommPresheaf_piGrp X.fibrantReplacement hn)
-      (isCommPresheaf_piGrp Y.fibrantReplacement hn) (piGrpMap (fibrantReplacementMap f) n))
-    (eqToHom_motivicEta Y hn w)
+  etaIter_natural w (isCommPresheaf_piGrp X.fibrantReplacement hn)
+    (isCommPresheaf_piGrp Y.fibrantReplacement hn) (piGrpMap (fibrantReplacementMap f) n)
 
 end MotSpaceFtOn
 

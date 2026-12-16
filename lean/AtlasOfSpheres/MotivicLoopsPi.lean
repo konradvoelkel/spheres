@@ -57,21 +57,6 @@ lemma comp_comp_eq_id_of_sections {C : Type*} [Category C] {A B D : C} (e : D �
 namespace MotSpaceFtOn
 open SPsh PtSSet
 
-/-- A pointed space is fibrant when its underlying presheaf is motivically fibrant. -/
-class IsFibrant (Z : MotSpaceFtOn S) : Prop where
-  out : IsMotivicFibrant ((forget S).obj Z)
-
-instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
-    SSet.KanComplex (((forget S).obj Z).obj V) :=
-  (IsFibrant.out (Z := Z)).kanComplex V.unop
-
-instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
-    SSet.KanComplex (Z.obj V).right :=
-  (IsFibrant.out (Z := Z)).kanComplex V.unop
-
-instance (X : MotSpaceFtOn S) : X.fibrantReplacement.IsFibrant :=
-  ⟨isMotivicFibrant_fibrantReplacement X⟩
-
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] : (gmHomotopyFiber Z).IsFibrant :=
   ⟨isMotivicFibrant_gmHomotopyFiber Z IsFibrant.out⟩
 
@@ -87,10 +72,6 @@ instance (Z : MotSpaceFtOn S) [Z.IsFibrant] : ((loops S).obj Z).IsFibrant :=
 
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] : (loopsP1 Z).IsFibrant :=
   inferInstanceAs ((loops S).obj (gmHomotopyFiber Z)).IsFibrant
-
-/-- The presheaf of groups `V ↦ π_{n+1}(Z(V))` of a fibrant pointed space. -/
-def piGrp (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
-  SPsh.piGrp ((forget S).obj Z) Z.basePoint n
 
 /-- The map of the homotopy groups of a map of fibrant pointed spaces. -/
 def piGrpMap {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] (φ : Z ⟶ W) (n : ℕ) :

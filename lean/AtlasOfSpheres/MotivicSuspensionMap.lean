@@ -15,9 +15,6 @@ For a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'` of pointed spaces, the map of pr
 along.
 
 * `gmLoopsMap`, `gmLoopsIterMap`: the (iterated) `𝔾ₘ`-loops of a map of presheaves of groups.
-* `MotSpaceFtOn.motivicPiPresheaf_eq`: the presheaf of `MotivicHomotopy.lean` is the iterated
-  `𝔾ₘ`-loops of the homotopy groups of the pointed fibrant replacement (the two base points are
-  equal, not definitionally).
 * `MotSpaceFtOn.suspensionPiMap σ n`: `π_{n+1}` of `R E ⟶ Ω^{2,1} R E'`
   (`MotivicSuspension.lean`) followed by
   `π_{n+1}(Ω^{2,1} R E') ⟶ ker (π_{n+2} R E'(𝔾ₘ × -) ⟶ π_{n+2} R E')` (`MotivicLoopsPi.lean`).
@@ -99,25 +96,7 @@ instance {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (w : ℕ) (φ : P ⟶ Q) [IsI
     IsIso (gmLoopsIterMap w φ) :=
   isIso_gmLoopsIterMap w φ
 
-@[ext]
-lemma SPsh.BasePoint.ext {Y : SPsh S} {y y' : Y.BasePoint} (h : ∀ V, y.pt V = y'.pt V) :
-    y = y' := by
-  cases y; cases y'
-  congr
-  exact funext h
-
-/-- The base point of the pointed space of a base point. -/
-lemma SPsh.BasePoint.basePoint_toPointed {Y : SPsh S} (y : Y.BasePoint) :
-    y.toPointed.basePoint = y :=
-  SPsh.BasePoint.ext fun _ ↦ PtSSet.const_app_zero _ _
-
 namespace MotSpaceFtOn
-
-/-- The presheaf behind `π_{n+1+w, w}(X)` is the iterated `𝔾ₘ`-loops of the homotopy groups of
-the pointed fibrant replacement. -/
-lemma motivicPiPresheaf_eq (X : MotSpaceFtOn S) (n w : ℕ) :
-    motivicPiPresheaf X n w = gmLoops^[w] (piGrp X.fibrantReplacement n) :=
-  congrArg (fun y ↦ gmLoops^[w] (SPsh.piGrp _ y n)) (SPsh.BasePoint.basePoint_toPointed _).symm
 
 /-- The first step of the suspension map: `π_{n+1}(R E) ⟶ ker (π_{n+2} R E'(𝔾ₘ × -) ⟶ π_{n+2} R E')`
 of a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'`. -/
@@ -129,8 +108,7 @@ def suspensionPiMap {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ 
 `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'`, on the presheaves of groups. -/
 def motivicSuspension {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ E') (n w : ℕ) :
     motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n + 1) (w + 1) :=
-  eqToHom (motivicPiPresheaf_eq E n w) ≫ gmLoopsIterMap w (suspensionPiMap σ n) ≫
-    eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm
+  gmLoopsIterMap w (suspensionPiMap σ n)
 
 /-- **`π_{n+1+w, w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1), w+1}(Z)`** for a fibrant pointed space `Z`, on the
 presheaves of groups: the `w`-fold `𝔾ₘ`-loops of
@@ -144,13 +122,9 @@ def loopsP1PiIso (Z : MotSpaceFtOn S) [Z.IsFibrant] (n w : ℕ) :
 by the isomorphism `π_{n+1+w, w}(Ω^{2,1} R E') ≅ π_{n+2+(w+1), w+1}(R E')`.** -/
 theorem motivicSuspension_eq_comp_loopsP1PiIso {E E' : MotSpaceFtOn S}
     (σ : (circle S ⊗ E) ⊗ gm S ⟶ E') (n w : ℕ) :
-    motivicSuspension σ n w = eqToHom (motivicPiPresheaf_eq E n w) ≫
-      gmLoopsIterMap w (piGrpMap (suspensionLift σ) n) ≫
-        (loopsP1PiIso E'.fibrantReplacement n w).hom ≫
-          eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm :=
-  (congrArg (fun φ ↦ eqToHom (motivicPiPresheaf_eq E n w) ≫ φ ≫
-    eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm) (gmLoopsIterMap_comp w _ _)).trans
-    (congrArg (eqToHom (motivicPiPresheaf_eq E n w) ≫ ·) (Category.assoc _ _ _))
+    motivicSuspension σ n w = gmLoopsIterMap w (piGrpMap (suspensionLift σ) n) ≫
+      (loopsP1PiIso E'.fibrantReplacement n w).hom :=
+  gmLoopsIterMap_comp w _ _
 
 end MotSpaceFtOn
 end AtlasOfSpheres

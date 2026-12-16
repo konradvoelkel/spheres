@@ -24,12 +24,6 @@ open MotSpaceFtOn PtSSet EqSpace CatAux
 
 variable {S : Scheme.{u}} {R : Realization S Unit}
 
-private lemma eqToHom_paste {C : Type*} [Category C] {A B B' D E F : C} (a : A = B) (b : B' = D)
-    (x : B ⟶ D) (y : D ⟶ E) (z : E ⟶ F) :
-    (eqToHom a ≫ x ≫ eqToHom b.symm) ≫ eqToHom b ≫ y ≫ z = eqToHom a ≫ (x ≫ y) ≫ z := by
-  subst a b
-  simp
-
 /-! ### Maps of the targets -/
 
 section SpaceMap
@@ -166,10 +160,7 @@ theorem circleSuspension_piMap {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K
     refine (whiskerLeft_comp_curryConst _ f _).trans ?_
     exact (congrArg (· ≫ R.spaceAdj P κ h₀ h₁) (toFibrantReplacement_extend f)).symm.trans
       (Category.assoc _ _ _)
-  refine (eqToHom_paste (motivicPiPresheaf_eq X n w) (motivicPiPresheaf_eq X' (n + 1) w)
-    _ _ _).trans ?_
-  refine Eq.trans ?_ (Category.assoc _ _ _).symm
-  refine congrArg (eqToHom (motivicPiPresheaf_eq X n w) ≫ ·) ?_
+  refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ loopIter l (n + 1) w K') ((gmLoopsIterMap_comp w _ _).symm.trans
     ((congrArg (gmLoopsIterMap w) e).trans (gmLoopsIterMap_comp w _ _)))).trans ?_
   refine (Category.assoc _ _ _).trans (Eq.trans ?_ (Category.assoc _ _ _).symm)
@@ -199,11 +190,6 @@ theorem gmSuspension_piMap {A : TopCat.{u}} (Φ : Family A K (K'.loops ε)) (a :
     refine (gmHomotopyFiberLift_map _ _ _).trans ?_
     refine gmHomotopyFiberLift_congr ((gmAdjoint_comp _ _).symm.trans (congrArg gmAdjoint ?_)) _
     exact (Category.assoc _ _ _).trans (congrArg (ς ≫ ·) (toFibrantReplacement_extend f'))
-  refine (eqToHom_paste (motivicPiPresheaf_eq X n w) (motivicPiPresheaf_eq X' n (w + 1))
-    _ _ _).trans ?_
-  refine Eq.trans ?_ (Category.assoc _ _ _).symm
-  refine congrArg (eqToHom (motivicPiPresheaf_eq X n w) ≫ ·) ?_
-  refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (gmLoopsIterMap w _ ≫ ·) (Category.assoc _ _ _).symm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ loopIter l n w (K'.loops ε)) ((congrArg (gmLoopsIterMap w _ ≫ ·)

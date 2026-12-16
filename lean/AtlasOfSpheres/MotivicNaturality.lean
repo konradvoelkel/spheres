@@ -103,15 +103,6 @@ lemma adjoint_whisker [MonoidalCategory C] {A₀' A₁' A₀ A₁ G Z : C} {p : 
     p ≫ (ρ_ _).inv ≫ (A₁' ◁ t) ≫ f₁ ▷ G ≫ s = f₀ ≫ p' ≫ (ρ_ _).inv ≫ (A₁ ◁ t) ≫ s := by
   rw [whisker_exchange_assoc, ← rightUnitor_inv_naturality_assoc, reassoc_of% hn]
 
-lemma eqToHom_conj_id {X X' : C} (p : X = X') : eqToHom p ≫ 𝟙 X' ≫ eqToHom p.symm = 𝟙 X := by
-  subst p; simp
-
-lemma eqToHom_conj_comp {X X' Y Y' Z Z' : C} (p : X = X') (q : Y = Y') (r : Z = Z')
-    {a : X' ⟶ Y'} {b : Y' ⟶ Z'} {c : X' ⟶ Z'} (h : a ≫ b = c) :
-    (eqToHom p ≫ a ≫ eqToHom q.symm) ≫ (eqToHom q ≫ b ≫ eqToHom r.symm) =
-      eqToHom p ≫ c ≫ eqToHom r.symm := by
-  subst p q r h; simp
-
 lemma lift_square {E RE F RF ΩE ΩF : C} {iE : E ⟶ RE} {Rf : RE ⟶ RF} {iF : F ⟶ RF} {f : E ⟶ F}
     {lσ : RE ⟶ ΩE} {lτ : RF ⟶ ΩF} {Ωf : ΩE ⟶ ΩF} {aσ : E ⟶ ΩE} {aτ : F ⟶ ΩF}
     (h₁ : iE ≫ lσ = aσ) (h₂ : iF ≫ lτ = aτ) (h₃ : iE ≫ Rf = f ≫ iF) (h₄ : aσ ≫ Ωf = f ≫ aτ) :
@@ -302,24 +293,17 @@ lemma piGrpMap_comp {Z W U : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] [U.IsFi
 /-- The presheaf behind `π_{n+1+w, w}` on maps of pointed spaces. -/
 def motivicPiPresheafMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) (n w : ℕ) :
     motivicPiPresheaf X n w ⟶ motivicPiPresheaf Y n w :=
-  eqToHom (motivicPiPresheaf_eq X n w) ≫ gmLoopsIterMap w (piGrpMap (fibrantReplacementMap f) n) ≫
-    eqToHom (motivicPiPresheaf_eq Y n w).symm
+  gmLoopsIterMap w (piGrpMap (fibrantReplacementMap f) n)
 
 lemma motivicPiPresheafMap_id (X : MotSpaceFtOn S) (n w : ℕ) :
     motivicPiPresheafMap (𝟙 X) n w = 𝟙 _ :=
-  (congrArg (fun φ ↦ eqToHom (motivicPiPresheaf_eq X n w) ≫ φ ≫
-    eqToHom (motivicPiPresheaf_eq X n w).symm)
-    ((congrArg (fun l ↦ gmLoopsIterMap w (piGrpMap l n)) (fibrantReplacementMap_id X)).trans
-      ((congrArg (gmLoopsIterMap w) (piGrpMap_id _ n)).trans (gmLoopsIterMap_id w _)))).trans
-    (eqToHom_conj_id _)
+  (congrArg (fun l ↦ gmLoopsIterMap w (piGrpMap l n)) (fibrantReplacementMap_id X)).trans
+    ((congrArg (gmLoopsIterMap w) (piGrpMap_id _ n)).trans (gmLoopsIterMap_id w _))
 
 lemma motivicPiPresheafMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) (n w : ℕ) :
     motivicPiPresheafMap (f ≫ g) n w = motivicPiPresheafMap f n w ≫ motivicPiPresheafMap g n w :=
-  (eqToHom_conj_comp (motivicPiPresheaf_eq X n w) (motivicPiPresheaf_eq Y n w)
-    (motivicPiPresheaf_eq Z n w)
-    ((gmLoopsIterMap_comp w _ _).symm.trans (congrArg (gmLoopsIterMap w)
-      ((piGrpMap_comp _ _ n).symm.trans
-        (congrArg (fun l ↦ piGrpMap l n) (fibrantReplacementMap_comp f g).symm))))).symm
+  (congrArg (gmLoopsIterMap w) ((congrArg (fun l ↦ piGrpMap l n)
+    (fibrantReplacementMap_comp f g)).trans (piGrpMap_comp _ _ n))).trans (gmLoopsIterMap_comp w _ _)
 
 /-! ### Naturality of `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)` -/
 
@@ -371,12 +355,8 @@ replacement that the square compares agree on homotopy groups (`MotivicLiftUniqu
 theorem motivicSuspension_natural (h : σ ≫ f' = (circle S ◁ f) ▷ gm S ≫ τ) (n w : ℕ) :
     motivicSuspension σ n w ≫ motivicPiPresheafMap f' (n + 1) (w + 1) =
       motivicPiPresheafMap f n w ≫ motivicSuspension τ n w :=
-  (eqToHom_conj_comp (motivicPiPresheaf_eq E n w) (motivicPiPresheaf_eq E' (n + 1) (w + 1))
-    (motivicPiPresheaf_eq F' (n + 1) (w + 1))
-    ((gmLoopsIterMap_comp w _ _).symm.trans
-      (congrArg (gmLoopsIterMap w) (suspensionPiMap_natural h n)))).trans
-    (eqToHom_conj_comp (motivicPiPresheaf_eq E n w) (motivicPiPresheaf_eq F n w)
-      (motivicPiPresheaf_eq F' (n + 1) (w + 1)) (gmLoopsIterMap_comp w _ _).symm).symm
+  (gmLoopsIterMap_comp w _ _).symm.trans
+    ((congrArg (gmLoopsIterMap w) (suspensionPiMap_natural h n)).trans (gmLoopsIterMap_comp w _ _))
 
 end MotSpaceFtOn
 

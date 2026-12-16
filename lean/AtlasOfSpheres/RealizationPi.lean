@@ -40,9 +40,8 @@ def loopIter (n : ℕ) : (w : ℕ) → (K : EqSpace.{u}) →
 that a map of pointed spaces `X ⟶ Map(T(-), K)` induces. -/
 def piMap {X : MotSpaceFtOn S} {K : EqSpace.{u}} (f : X ⟶ R.space K) (n w : ℕ) :
     motivicPiPresheaf X n w ⟶ piGrp (R.space ((EqSpace.loops ε)^[w] K)) n :=
-  eqToHom (motivicPiPresheaf_eq X n w) ≫
-    gmLoopsIterMap w (piGrpMap (fibrantReplacementLift X (R.space K) IsFibrant.out f) n) ≫
-      loopIter l n w K
+  gmLoopsIterMap w (piGrpMap (fibrantReplacementLift X (R.space K) IsFibrant.out f) n) ≫
+    loopIter l n w K
 
 /-! ### Evaluation at an equivariant point -/
 

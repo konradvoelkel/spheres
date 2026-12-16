@@ -10,9 +10,8 @@ For pointed spaces `E`, `E'` and a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'`, a 
 `R E ⟶ Ω^{2,1} R E'` between the fibrant replacements (`MotSpaceFtOn.suspensionLift`): what the
 suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of the stable homotopy sheaves is induced by.
 
-* `MotSpaceFtOn.fibrantReplacement E`: the fibrant replacement `R` of the underlying presheaf
-  (`MotivicFibrant.lean`), pointed by the image of the base point, with the map of pointed spaces
-  `E ⟶ R E` (`MotSpaceFtOn.toFibrantReplacement`). A map of pointed spaces from `E` to a
+* `MotSpaceFtOn.toFibrantReplacement`: the map of pointed spaces `E ⟶ R E` to the fibrant
+  replacement (`MotSpaceFtOn.fibrantReplacement`, `MotivicHomotopy.lean`). A map of pointed spaces from `E` to a
   motivically fibrant space extends to `R E` (`MotSpaceFtOn.exists_fibrantReplacement_lift`):
   `E ⟶ R E` has the left lifting property against the `J`-fibrations, and the extension is
   pointed because `E ⟶ R E` is.
@@ -49,32 +48,11 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### The fibrant replacement of a pointed space -/
-
-/-- A simplicial presheaf with a base point, as a pointed space. -/
-def SPsh.BasePoint.toPointed {Y : SPsh S} (y : Y.BasePoint) : MotSpaceFtOn S where
-  obj V := Under.mk (SSet.const (y.pt V) : Δ[0] ⟶ Y.obj V)
-  map {V W} f :=
-    Under.homMk (Y.map f) ((SSet.const_comp _ _).trans (congrArg SSet.const (y.map_pt f)))
-  map_id V := by ext : 1; exact Y.map_id V
-  map_comp f g := by ext : 1; exact Y.map_comp f g
-
-lemma SPsh.BasePoint.forget_toPointed {Y : SPsh S} (y : Y.BasePoint) :
-    (MotSpaceFtOn.forget S).obj y.toPointed = Y := rfl
-
 namespace MotSpaceFtOn
 
 open SPsh PtSSet
 
-/-- The motivic fibrant replacement of a pointed space: the fibrant replacement of the underlying
-presheaf, pointed by the image of the base point. -/
-def fibrantReplacement (X : MotSpaceFtOn S) : MotSpaceFtOn S :=
-  (X.basePoint.map ((SPsh.toFibrantReplacement S).app ((forget S).obj X))).toPointed
-
-/-- The fibrant replacement of a pointed space is motivically fibrant. -/
-theorem isMotivicFibrant_fibrantReplacement (X : MotSpaceFtOn S) :
-    IsMotivicFibrant ((forget S).obj X.fibrantReplacement) :=
-  SPsh.isMotivicFibrant_fibrantReplacement ((forget S).obj X)
+/-! ### Extensions to the fibrant replacement -/
 
 /-- The map `X ⟶ R X` to the fibrant replacement, a map of pointed spaces. -/
 def toFibrantReplacement (X : MotSpaceFtOn S) : X ⟶ X.fibrantReplacement where

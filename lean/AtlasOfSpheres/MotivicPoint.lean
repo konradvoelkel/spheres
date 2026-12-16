@@ -95,10 +95,8 @@ lemma gmLoops_iterate_eq_one : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.
 
 /-- **The presheaf behind `π_{n+1+w, w}` of the point is trivial.** -/
 theorem motivicPiPresheaf_point_eq_one (n w : ℕ) (V : (SmFtSite S)ᵒᵖ)
-    (a : (motivicPiPresheaf (MotSpaceFtOn.point S) n w).obj V) : a = 1 := by
-  revert a
-  rw [MotSpaceFtOn.motivicPiPresheaf_eq]
-  exact gmLoops_iterate_eq_one w (MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one n) V
+    (a : (motivicPiPresheaf (MotSpaceFtOn.point S) n w).obj V) : a = 1 :=
+  gmLoops_iterate_eq_one w (MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one n) V a
 
 
 /-- The presheaf of sets behind `π_{n+1+w, w}` of the point has one element at every scheme. -/

@@ -111,8 +111,8 @@ def motivicPiSetPresheaf (X : MotSpaceFtOn S) (n w : ℕ) : (SmFtSite S)ᵒᵖ �
 presheaf of groups behind it (`motivicPiPresheaf`, the kernel formula). -/
 def motivicPiPresheafForgetIso (X : MotSpaceFtOn S) (n w : ℕ) :
     motivicPiPresheaf X n w ⋙ CategoryTheory.forget GrpCat.{u} ≅ motivicPiSetPresheaf X (n + 1) w :=
-  Functor.isoWhiskerRight (eqToIso (motivicPiPresheaf_eq X n w) ≪≫
-    (gmLoopSpacePiIso w X.fibrantReplacement n).symm) (CategoryTheory.forget GrpCat.{u}) ≪≫
+  Functor.isoWhiskerRight (gmLoopSpacePiIso w X.fibrantReplacement n).symm
+    (CategoryTheory.forget GrpCat.{u}) ≪≫
     SPsh.piGrpForgetIso _ _ n
 
 end MotSpaceFtOn

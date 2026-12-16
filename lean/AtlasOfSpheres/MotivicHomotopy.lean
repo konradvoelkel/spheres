@@ -1,4 +1,5 @@
 import AtlasOfSpheres.MotivicFibrant
+import AtlasOfSpheres.PointedPaths
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Grp.Colimits
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
@@ -18,11 +19,11 @@ The sixth step towards a real `π_{a,b}`: the homotopy sheaves of a pointed spac
 Nisnevich sheaves of groups on `Sm/S` (`motivicPiGrp X n w`, the sheaf `π_{n+1+w, w}(X)`) and of
 abelian groups (`motivicPiAb X n w`). The construction, for `s = n + 1 ≥ 1` and `w ≥ 0`:
 
-1. `R X`: the fibrant replacement (`SPsh.fibrantReplacement`, `MotivicFibrant.lean`) of the
-   underlying simplicial presheaf of `X`, with the image of the base point of `X`
-   (`MotSpaceFtOn.basePoint`, `SPsh.BasePoint.map`). Its values are Kan complexes.
+1. `R X` (`MotSpaceFtOn.fibrantReplacement`): the fibrant replacement (`SPsh.fibrantReplacement`,
+   `MotivicFibrant.lean`) of the underlying simplicial presheaf of `X`, pointed by the image of
+   the base point of `X`. Its values are Kan complexes.
 2. `V ↦ π_s(R X(V))`: TauCeti's simplicial homotopy groups of the values, a presheaf of groups on
-   the site (`SPsh.piGrp`).
+   the site (`SPsh.piGrp`, `MotSpaceFtOn.piGrp`).
 3. `𝔾ₘ`-loops, `w` times (`gmLoops`): `P ↦ (V ↦ ker (P(𝔾ₘ × V) ⟶ P(V)))`, the restriction along
    the unit section `V ⟶ 𝔾ₘ × V` (`SmFtSite.gmProd`, `SmFtSite.gmUnit`).
 4. Nisnevich sheafification (`grpSheafify`): on the affine smooth `S`-schemes, carried to `Sm/S`
@@ -141,6 +142,66 @@ def MotSpaceFtOn.basePoint (X : MotSpaceFtOn S) : ((MotSpaceFtOn.forget S).obj X
     congrFun (congrArg (fun g : Δ[0] ⟶ (X.obj W).right ↦ (g.app (op ⦋0⦌) : _ → _))
       (Under.w (X.map f))) _
 
+/-! ### The fibrant replacement of a pointed space -/
+
+@[ext]
+lemma SPsh.BasePoint.ext {Y : SPsh S} {y y' : Y.BasePoint} (h : ∀ V, y.pt V = y'.pt V) :
+    y = y' := by
+  cases y; cases y'
+  congr
+  exact funext h
+
+/-- A simplicial presheaf with a base point, as a pointed space. -/
+def SPsh.BasePoint.toPointed {Y : SPsh S} (y : Y.BasePoint) : MotSpaceFtOn S where
+  obj V := Under.mk (SSet.const (y.pt V) : Δ[0] ⟶ Y.obj V)
+  map {V W} f :=
+    Under.homMk (Y.map f) ((SSet.const_comp _ _).trans (congrArg SSet.const (y.map_pt f)))
+  map_id V := by ext : 1; exact Y.map_id V
+  map_comp f g := by ext : 1; exact Y.map_comp f g
+
+lemma SPsh.BasePoint.forget_toPointed {Y : SPsh S} (y : Y.BasePoint) :
+    (MotSpaceFtOn.forget S).obj y.toPointed = Y := rfl
+
+/-- The base point of the pointed space of a base point. -/
+lemma SPsh.BasePoint.basePoint_toPointed {Y : SPsh S} (y : Y.BasePoint) :
+    y.toPointed.basePoint = y :=
+  SPsh.BasePoint.ext fun _ ↦ PtSSet.const_app_zero _ _
+
+namespace MotSpaceFtOn
+
+open SPsh
+
+/-- The motivic fibrant replacement of a pointed space: the fibrant replacement of the underlying
+presheaf, pointed by the image of the base point. -/
+def fibrantReplacement (X : MotSpaceFtOn S) : MotSpaceFtOn S :=
+  (X.basePoint.map ((SPsh.toFibrantReplacement S).app ((forget S).obj X))).toPointed
+
+/-- The fibrant replacement of a pointed space is motivically fibrant. -/
+theorem isMotivicFibrant_fibrantReplacement (X : MotSpaceFtOn S) :
+    IsMotivicFibrant ((forget S).obj X.fibrantReplacement) :=
+  SPsh.isMotivicFibrant_fibrantReplacement ((forget S).obj X)
+
+/-- A pointed space is fibrant when its underlying presheaf is motivically fibrant. -/
+class IsFibrant (Z : MotSpaceFtOn S) : Prop where
+  out : IsMotivicFibrant ((forget S).obj Z)
+
+instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
+    SSet.KanComplex (((forget S).obj Z).obj V) :=
+  (IsFibrant.out (Z := Z)).kanComplex V.unop
+
+instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
+    SSet.KanComplex (Z.obj V).right :=
+  (IsFibrant.out (Z := Z)).kanComplex V.unop
+
+instance (X : MotSpaceFtOn S) : X.fibrantReplacement.IsFibrant :=
+  ⟨isMotivicFibrant_fibrantReplacement X⟩
+
+/-- The presheaf of groups `V ↦ π_{n+1}(Z(V))` of a fibrant pointed space. -/
+def piGrp (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
+  SPsh.piGrp ((forget S).obj Z) Z.basePoint n
+
+end MotSpaceFtOn
+
 /-! ### The homotopy sheaves -/
 
 instance : Coreflective (forget₂ GrpCat.{u} MonCat.{u}) where
@@ -152,10 +213,6 @@ instance : HasColimits GrpCat.{u} := hasColimits_of_coreflective (forget₂ GrpC
 
 instance : HasColimits AddGrpCat.{u} :=
   Adjunction.has_colimits_of_equivalence groupAddGroupEquivalence.{u}.inverse
-
-instance (X : SPsh S) (V : (SmFtSite S)ᵒᵖ) :
-    SSet.KanComplex (((SPsh.fibrantReplacement S).obj X).obj V) :=
-  (SPsh.isMotivicFibrant_fibrantReplacement X).kanComplex V.unop
 
 /-- Affine smooth `S`-schemes are quasi-compact and separated: the inclusion into the site of finite type. -/
 def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=
@@ -185,8 +242,19 @@ def abSheafify (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : AbSheafOn S :=
 a pointed space `X`: the intersection of the kernels of the `w` restrictions
 `π_{n+1}(R X(𝔾ₘ^w × V)) ⟶ π_{n+1}(R X(𝔾ₘ^{w-1} × V))` along the unit sections. -/
 def motivicPiPresheaf (X : MotSpaceFtOn S) (n w : ℕ) : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
-  gmLoops^[w] (SPsh.piGrp ((SPsh.fibrantReplacement S).obj ((MotSpaceFtOn.forget S).obj X))
-    (X.basePoint.map ((SPsh.toFibrantReplacement S).app _)) n)
+  gmLoops^[w] (X.fibrantReplacement.piGrp n)
+
+instance (X : SPsh S) (V : (SmFtSite S)ᵒᵖ) :
+    SSet.KanComplex (((SPsh.fibrantReplacement S).obj X).obj V) :=
+  (SPsh.isMotivicFibrant_fibrantReplacement X).kanComplex V.unop
+
+/-- The same presheaf from the fibrant replacement of the underlying simplicial presheaf, with the
+image of the base point of `X` as its base point: the definition until 2026-12-16. -/
+theorem motivicPiPresheaf_eq_piGrp_basePoint_map (X : MotSpaceFtOn S) (n w : ℕ) :
+    motivicPiPresheaf X n w =
+      gmLoops^[w] (SPsh.piGrp ((SPsh.fibrantReplacement S).obj ((MotSpaceFtOn.forget S).obj X))
+        (X.basePoint.map ((SPsh.toFibrantReplacement S).app _)) n) :=
+  congrArg (fun y ↦ gmLoops^[w] (SPsh.piGrp _ y n)) (SPsh.BasePoint.basePoint_toPointed _)
 
 /-- The motivic homotopy sheaf `π_{n+1+w, w}(X)`, as a Nisnevich sheaf of groups. -/
 def motivicPiGrp (X : MotSpaceFtOn S) (n w : ℕ) : Sheaf (smNisnevichTopology S) AddGrpCat.{u} :=

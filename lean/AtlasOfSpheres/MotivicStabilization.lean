@@ -93,17 +93,13 @@ lemma toFibrantReplacement_gmSuspensionLift {E E' : MotSpaceFtOn S} (σ : E ⊗ 
 `σ : S¹ ∧ E ⟶ E'`, on the presheaves of groups. -/
 def circleSuspension {E E' : MotSpaceFtOn S} (σ : circle S ⊗ E ⟶ E') (n w : ℕ) :
     motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n + 1) w :=
-  eqToHom (motivicPiPresheaf_eq E n w) ≫
-    gmLoopsIterMap w (piGrpMap (circleSuspensionLift σ) n ≫ loopsPiMap E'.fibrantReplacement n) ≫
-      eqToHom (motivicPiPresheaf_eq E' (n + 1) w).symm
+  gmLoopsIterMap w (piGrpMap (circleSuspensionLift σ) n ≫ loopsPiMap E'.fibrantReplacement n)
 
 /-- The `𝔾ₘ`-suspension map `π_{n+1+w, w}(E) ⟶ π_{n+1+(w+1), w+1}(E')` of a map
 `σ : E ∧ 𝔾ₘ ⟶ E'`, on the presheaves of groups. -/
 def gmSuspension {E E' : MotSpaceFtOn S} (σ : E ⊗ gm S ⟶ E') (n w : ℕ) :
     motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' n (w + 1) :=
-  eqToHom (motivicPiPresheaf_eq E n w) ≫
-    gmLoopsIterMap w (piGrpMap (gmSuspensionLift σ) n ≫ gmFiberPiMap E'.fibrantReplacement n) ≫
-      eqToHom (motivicPiPresheaf_eq E' n (w + 1)).symm
+  gmLoopsIterMap w (piGrpMap (gmSuspensionLift σ) n ≫ gmFiberPiMap E'.fibrantReplacement n)
 
 /-- The two extensions `R E ⟶ Ω^{2,1} R E'` of the adjoint of `(φ ▷ 𝔾ₘ) ≫ ψ`. -/
 lemma toFibrantReplacement_circle_gm_lift {E E'' E' : MotSpaceFtOn S} (φ : circle S ⊗ E ⟶ E'')
@@ -134,11 +130,7 @@ theorem motivicSuspension_eq_circle_comp_gm {E E'' E' : MotSpaceFtOn S} (φ : ci
         (piGrpMap (gmSuspensionLift ψ) (n + 1) ≫ gmFiberPiMap E'.fibrantReplacement (n + 1)) :=
     (congrArg (· ≫ loopsP1PiMap E'.fibrantReplacement n) h1).trans
       (comp_square _ _ _ _ _ _ (loopsPiMap_natural (gmSuspensionLift ψ) n))
-  exact ((congrArg (fun m ↦ eqToHom (motivicPiPresheaf_eq E n w) ≫ gmLoopsIterMap w m ≫
-      eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm) h2).trans
-    (eqToHom_conj_comp (motivicPiPresheaf_eq E n w) (motivicPiPresheaf_eq E'' (n + 1) w)
-      (motivicPiPresheaf_eq E' (n + 1) (w + 1)) (gmLoopsIterMap_comp w _ _).symm).symm)
-
+  exact (congrArg (gmLoopsIterMap w) h2).trans (gmLoopsIterMap_comp w _ _)
 
 /-! ### The suspensions of the spheres -/
 

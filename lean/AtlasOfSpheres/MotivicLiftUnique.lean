@@ -122,11 +122,9 @@ computed by any extension `l : R E ⟶ Ω^{2,1} R E'` of the adjoint of `σ` fol
 theorem motivicSuspension_eq_of_lift {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ E')
     (l : E.fibrantReplacement ⟶ loopsP1 E'.fibrantReplacement)
     (hl : E.toFibrantReplacement ≫ l = loopsP1Adjoint (σ ≫ E'.toFibrantReplacement)) (n w : ℕ) :
-    motivicSuspension σ n w = eqToHom (motivicPiPresheaf_eq E n w) ≫
-      gmLoopsIterMap w (piGrpMap l n ≫ loopsP1PiMap E'.fibrantReplacement n) ≫
-        eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm :=
-  congrArg (fun φ ↦ eqToHom (motivicPiPresheaf_eq E n w) ≫ gmLoopsIterMap w φ ≫
-    eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm) (suspensionPiMap_eq_of_lift σ l hl n)
+    motivicSuspension σ n w =
+      gmLoopsIterMap w (piGrpMap l n ≫ loopsP1PiMap E'.fibrantReplacement n) :=
+  congrArg (gmLoopsIterMap w) (suspensionPiMap_eq_of_lift σ l hl n)
 
 end MotSpaceFtOn
 end AtlasOfSpheres
