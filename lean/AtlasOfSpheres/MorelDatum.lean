@@ -396,6 +396,23 @@ theorem residue_map {F E : Type u} [Field F] [Field E] (f : F →+* E) (v : Valu
     rw [he'] at hB
     exact hB
 
+/-- **(B3) with ramification index one**, the uniformizer going to the uniformizer. -/
+theorem residue_map_of_ord_eq {F E : Type u} [Field F] [Field E] (f : F →+* E)
+    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1) (s : Eˣ)
+    (hs : w.ord (s : E) = 1) (hts : (s : E) = f t) (hord : ∀ r : F, w.ord (f r) = v.ord r)
+    {m n : ℤ} (h : m + 1 = n) :
+    ∃ κf : IsLocalRing.ResidueField v.valuationSubring →+*
+        IsLocalRing.ResidueField w.valuationSubring,
+      (∀ (x : v.valuationSubring) (y : w.valuationSubring), (y : E) = f x →
+        κf (IsLocalRing.residue _ x) = IsLocalRing.residue _ y) ∧
+      ∀ α : T.obj F n, T.residue w s hs h (T.map f n α) = T.map κf m (T.residue v t ht h α) := by
+  obtain ⟨κf, hκ, hB⟩ := T.residue_map f v w t ht s hs 1 one_pos
+    (fun r ↦ by rw [hord, Nat.cast_one, one_mul]) h
+  refine ⟨κf, hκ, fun α ↦ ?_⟩
+  have e : Units.map (f : F →* E) t = s := Units.ext hts.symm
+  rw [hB α, Finset.sum_range_one, pow_zero, T.act_one, e, Valuation.unitPartResidue_self,
+    T.act_one]
+
 /-- The residue for two elements of order one differ by a form. -/
 theorem residue_eq_act_residue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t s : Fˣ)
     (ht : v.ord (t : F) = 1) (hs : v.ord (s : F) = 1) {m n : ℤ} (h : m + 1 = n)
@@ -424,6 +441,31 @@ theorem mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t
     α ∈ T.unramified v n ↔ T.residue v t ht (sub_add_cancel n 1) α = 0 :=
   ⟨fun h ↦ h t ht, fun h s hs ↦ by
     rw [T.residue_eq_act_residue v t s ht hs, h, map_zero]⟩
+
+/-- `mem_unramified_iff` with the two degrees as separate indices. -/
+theorem mem_unramified_iff_residue_eq_zero {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
+    (ht : v.ord (t : F) = 1) {m n : ℤ} (h : m + 1 = n) (α : T.obj F n) :
+    α ∈ T.unramified v n ↔ T.residue v t ht h α = 0 := by
+  obtain rfl : m = n - 1 := by omega
+  exact T.mem_unramified_iff v t ht α
+
+/-- **Unramified classes descend** along a map that preserves the orders and is onto on residue
+fields. -/
+theorem mem_unramified_of_map {F E : Type u} [Field F] [Field E] (f : F →+* E)
+    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+    (hord : ∀ r : F, w.ord (f r) = v.ord r)
+    (hsurj : ∀ y : w.valuationSubring, ∃ (x : v.valuationSubring) (y' : w.valuationSubring),
+      (y' : E) = f x ∧ IsLocalRing.residue _ y' = IsLocalRing.residue _ y)
+    {n : ℤ} {α : T.obj F n} (hα : T.map f n α ∈ T.unramified w n) : α ∈ T.unramified v n := by
+  have hs : w.ord (Units.map (f : F →* E) t : E) = 1 := (hord t).trans ht
+  obtain ⟨κf, hκ, hB⟩ := T.residue_map_of_ord_eq f v w t ht _ hs rfl hord (sub_add_cancel n 1)
+  have hκf : Function.Surjective κf := fun y ↦ by
+    obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective y
+    obtain ⟨x, y', hy', e⟩ := hsurj y
+    exact ⟨_, (hκ x y' hy').trans e⟩
+  rw [T.mem_unramified_iff w _ hs, hB] at hα
+  exact (T.mem_unramified_iff v t ht α).2
+    (T.map_injective_of_bijective κf ⟨κf.injective, hκf⟩ _ (hα.trans (map_zero _).symm))
 
 /-- **The residue of a class from a field on which the valuation is trivial is zero.** -/
 theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : K →+* F)

@@ -142,23 +142,6 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **(B3) with ramification index one**, the uniformizer going to the uniformizer. -/
-theorem residue_map_of_ord_eq {F E : Type u} [Field F] [Field E] (f : F →+* E)
-    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1) (s : Eˣ)
-    (hs : w.ord (s : E) = 1) (hts : (s : E) = f t) (hord : ∀ r : F, w.ord (f r) = v.ord r)
-    {m n : ℤ} (h : m + 1 = n) :
-    ∃ κf : IsLocalRing.ResidueField v.valuationSubring →+*
-        IsLocalRing.ResidueField w.valuationSubring,
-      (∀ (x : v.valuationSubring) (y : w.valuationSubring), (y : E) = f x →
-        κf (IsLocalRing.residue _ x) = IsLocalRing.residue _ y) ∧
-      ∀ α : T.obj F n, T.residue w s hs h (T.map f n α) = T.map κf m (T.residue v t ht h α) := by
-  obtain ⟨κf, hκ, hB⟩ := T.residue_map f v w t ht s hs 1 one_pos
-    (fun r ↦ by rw [hord, Nat.cast_one, one_mul]) h
-  refine ⟨κf, hκ, fun α ↦ ?_⟩
-  have e : Units.map (f : F →* E) t = s := Units.ext hts.symm
-  rw [hB α, Finset.sum_range_one, pow_zero, T.act_one, e, Valuation.unitPartResidue_self,
-    T.act_one]
-
 /-- (B3) for `T ↦ T` between `F(T)` and `E(T)`, at a point that stays irreducible. -/
 theorem residue_ratFuncMap {F E : Type u} [Field F] [Field E] (φ : F →+* E)
     (P : MonicIrreducible F) (R : MonicIrreducible E) (hPR : R.1 = P.1.map φ) (p : (RatFunc F)ˣ)
@@ -247,20 +230,10 @@ private theorem gaussEv_constantsLift (a : v.valuationSubring[X]) :
     ratFuncMap RatFunc.C (algebraMap _ _ (fracPoly v a))
   rw [ratFuncMap_algebraMap, fracPoly_constantsLift]
 
-private theorem gauss_surjective : Function.Surjective ι := fun y ↦ by
-  have key : ∀ q : (IsLocalRing.ResidueField v.valuationSubring)[X],
-      ∃ z, ι z = algebraMap _ (RatFunc (IsLocalRing.ResidueField v.valuationSubring)) q := by
-    intro q
-    obtain ⟨a, rfl⟩ := resPoly_surjective v q
-    exact ⟨_, hu.map_residue a⟩
-  obtain ⟨a, ha⟩ := key y.num
-  obtain ⟨b, hb⟩ := key y.denom
-  exact ⟨a / b, by rw [map_div₀, ha, hb, RatFunc.num_div_denom]⟩
-
 /-- The residue field of `v[S]` is `κ(S)`. -/
 private def gaussEquiv : IsLocalRing.ResidueField u.valuationSubring ≃+*
     RatFunc (IsLocalRing.ResidueField v.valuationSubring) :=
-  RingEquiv.ofBijective ι ⟨ι.injective, gauss_surjective hu⟩
+  RingEquiv.ofBijective ι ⟨ι.injective, hu.gauss_surjective⟩
 
 private def constantsResidue :
     IsLocalRing.ResidueField v.valuationSubring →+*

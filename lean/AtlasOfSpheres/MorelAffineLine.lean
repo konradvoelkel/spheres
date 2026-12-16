@@ -180,18 +180,6 @@ variable {F : Type u} [Field F] {v : Valuation F ℤᵐ⁰} {ϖ : v.valuationSub
 
 include hu
 
-omit T in
-/-- The residue field of `v[T]` is `κ(v)(T)`: `ι` is onto. -/
-theorem _root_.AtlasOfSpheres.IsLift.gauss_surjective : Function.Surjective ι := by
-  intro z
-  have hred : ∀ p : (IsLocalRing.ResidueField v.valuationSubring)[X],
-      algebraMap _ (RatFunc _) p ∈ ι.fieldRange := fun p ↦ by
-    obtain ⟨a, rfl⟩ := resPoly_surjective v p
-    exact ⟨_, hu.map_residue a⟩
-  change z ∈ ι.fieldRange
-  rw [← RatFunc.num_div_denom z]
-  exact div_mem (hred _) (hred _)
-
 include hϖ
 
 /-- The square of (1.3) on the left: on constants, `∂_{v[T]}` is `∂_v`. -/
@@ -373,6 +361,54 @@ theorem pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreducible F} (h : ¬ Meet
   exact (hB F v).boundary_eq_zero ϖ P Pm c hϖ hP hprim u ι hu Q
     (fun hd ↦ h ((meets_iff hϖ hP hprim).2 hd)) k m n h₁ h₂ _ ha'
 
+/-- If `Pm` is the only point through `Q` at which `x` has a residue, the diagram (1.3) has one
+term. -/
+theorem pointBoundary_residue_of_meets (hB : T.B4) (Pm : MonicIrreducible F)
+    {x : T.obj (RatFunc F) n} (hx : ∀ P' : MonicIrreducible F, Meets Q P' → P' ≠ Pm →
+      T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) :
+    T.pointBoundary hϖ hu Q h₁ h₂ hHA Pm
+      (T.residue Pm.valuation Pm.unit Pm.ord_unit h₁ x) = T.gaussBoundary v hu Q h₁ h₂ x := by
+  classical
+  set r : Π₀ P : MonicIrreducible F,
+      T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m :=
+    DFinsupp.mk (T.finite_setOf_residue_ne_zero h₁ x).toFinset
+      fun P ↦ T.residue P.1.valuation P.1.unit P.1.ord_unit h₁ x with hr
+  have hxr : ∀ P : MonicIrreducible F,
+      T.residue P.valuation P.unit P.ord_unit h₁ x = r P := fun P ↦ by
+    rw [hr, DFinsupp.mk_apply]
+    split_ifs with hP
+    · rfl
+    · exact not_not.1 fun h ↦ hP ((Set.Finite.mem_toFinset _).2 h)
+  rw [T.gaussBoundary_eq_sum hϖ hu Q h₁ h₂ hHA r x hxr, pointBoundarySum,
+    DFinsupp.sumAddHom_apply, hxr, DFinsupp.sum, Finset.sum_eq_single Pm (fun P _ hP ↦ ?_)
+      fun h ↦ by rw [DFinsupp.notMem_support_iff.1 h, map_zero]]
+  by_cases hm : Meets Q P
+  · rw [← hxr, hx P hm hP, map_zero]
+  · rw [T.pointBoundary_eq_zero hϖ hu Q h₁ h₂ hHA hB hm, AddMonoidHom.zero_apply]
+
+/-- **(B4) (ii), injectivity**: let `Q` be a simple zero modulo `ϖ` of the monic equation `P` of
+`Pm`. A class of `F[T]/P` in the kernel of `∂_Q^{ϖ,P}` has no residue at the point `Q` of the
+divisor of `P`. -/
+theorem residue_eq_zero_of_pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreducible F}
+    {P : v.valuationSubring[X]} (hP : fracPoly v P = Pm.1) (hprim : resPoly v P ≠ 0)
+    {R : (IsLocalRing.ResidueField v.valuationSubring)[X]} (hPQ : resPoly v P = Q.1 * R)
+    (hQR : ¬ Q.1 ∣ R) {w : Valuation (IsLocalRing.ResidueField Pm.valuation.valuationSubring) ℤᵐ⁰}
+    {ιw : IsLocalRing.ResidueField w.valuationSubring →+*
+      IsLocalRing.ResidueField Q.valuation.valuationSubring}
+    (hw : IsLift (pointEv v Pm) (pointRed v Q) (C ϖ) w ιw)
+    {y : T.obj (IsLocalRing.ResidueField Pm.valuation.valuationSubring) m}
+    (hy : T.pointBoundary hϖ hu Q h₁ h₂ hHA Pm y = 0) :
+    T.residue w hw.uniformizer hw.ord_uniformizer h₂ y = 0 := by
+  obtain ⟨x, rfl, hx⟩ := T.exists_residue_single hHA h₁ Pm y
+  have hR : Q.residueHom R ≠ 0 := by rwa [Ne, Q.residueHom_eq_zero_iff]
+  rw [T.pointBoundary_residue hϖ hu Q h₁ h₂ hHA Pm hx,
+    (hB F v).boundary_eq_neg ϖ P Pm 1 hϖ (by rw [C_1, one_mul, hP]) hprim u ι hu Q R hPQ hQR w ιw hw
+      (Units.mk0 _ hR) rfl Pm.unit Pm.ord_unit (congrArg (algebraMap _ _) hP.symm) k m n h₁ h₂ x hx,
+    neg_eq_zero] at hy
+  refine T.map_injective_of_bijective ιw ⟨ιw.injective, hw.point_surjective⟩ k ?_
+  have h := congrArg (T.act (-Units.mk0 _ hR)⁻¹) hy
+  rwa [← T.act_mul, inv_mul_cancel, T.act_one, map_zero, ← map_zero (T.map ιw k)] at h
+
 /-- **(B4) (ii)**: `∂_Q^{ϖ,P}` is onto if `Q` is a simple zero of the equation of `P` modulo
 `ϖ`. -/
 theorem pointBoundary_surjective (hB : T.B4) {Pm : MonicIrreducible F}
@@ -390,12 +426,8 @@ theorem pointBoundary_surjective (hB : T.B4) {Pm : MonicIrreducible F}
     exact zero_ne_one hp1
   set p : (RatFunc F)ˣ := Units.mk0 _ hp0
   have hp : Pm.valuation.ord (p : RatFunc F) = 1 := hp1
-  have hsurj : Function.Surjective ιw := by
-    intro y
-    obtain ⟨f, rfl⟩ := Q.residueHom_surjective y
-    obtain ⟨b, rfl⟩ := resPoly_surjective v f
-    exact ⟨_, hw.map_residue b⟩
-  obtain ⟨c₁, hc₁⟩ := ((T.unramifiedTheory k).map_bijective ιw ⟨ιw.injective, hsurj⟩).2
+  obtain ⟨c₁, hc₁⟩ := ((T.unramifiedTheory k).map_bijective ιw
+    ⟨ιw.injective, hw.point_surjective⟩).2
     (-(T.act (-a)⁻¹ z))
   obtain ⟨c₂, hc₂⟩ := T.residue_surjective w hw.uniformizer hw.ord_uniformizer h₂ c₁
   obtain ⟨x₀, hx₀⟩ := T.residue_surjective Pm.valuation p hp h₁ c₂

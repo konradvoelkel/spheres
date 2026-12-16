@@ -350,6 +350,9 @@ theorem resPoly_surjective : Function.Surjective (resPoly v) :=
 def gaussEv : v.valuationSubring[X] →+* RatFunc F :=
   (algebraMap F[X] (RatFunc F)).comp (fracPoly v)
 
+theorem gaussEv_injective : Function.Injective (gaussEv v) :=
+  (RatFunc.algebraMap_injective F).comp (fracPoly_injective v)
+
 /-- `O[T] → κ(T)`. -/
 def gaussRed : v.valuationSubring[X] →+* RatFunc (IsLocalRing.ResidueField v.valuationSubring) :=
   (algebraMap _ _).comp (resPoly v)
@@ -401,50 +404,6 @@ theorem dvd_of_C_mul_eq {P a b : v.valuationSubring[X]} (hP : resPoly v P ≠ 0)
 
 /-! ### The lift for `v[T]` -/
 
-/-- **The valuation `v[T]`** of `F(T)`, with its residue field in `κ(T)`: it exists. -/
-theorem exists_isLift_gauss : ∃ (u : Valuation (RatFunc F) ℤᵐ⁰)
-    (ι : IsLocalRing.ResidueField u.valuationSubring →+*
-      RatFunc (IsLocalRing.ResidueField v.valuationSubring)),
-    IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι := by
-  have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hinj : Function.Injective (gaussEv v) :=
-    (RatFunc.algebraMap_injective F).comp (fracPoly_injective v)
-  have hres : IsLocalRing.residue v.valuationSubring ϖ = 0 := by
-    have := (C_uniformizer_dvd_iff hϖ (C ϖ)).1 dvd_rfl
-    rwa [coe_mapRingHom, map_C, C_eq_zero] at this
-  refine exists_isLift (gaussEv v) (gaussRed v) (C ϖ) (fun a ha ↦ ?_)
-    ((map_ne_zero_iff _ hinj).2 (C_ne_zero.2 (uniformizer_ne_zero hϖ))) ?_ (fun r ↦ ?_) fun a ha ↦ ?_
-  · rw [(map_eq_zero_iff _ hinj).1 ha, map_zero]
-  · change algebraMap _ _ (resPoly v (C ϖ)) = 0
-    rw [coe_mapRingHom, map_C, hres, map_zero, map_zero]
-  · obtain ⟨a, d, hd, ha⟩ := exists_fracPoly_eq (v := v) r.num
-    obtain ⟨b, e, he, hb⟩ := exists_fracPoly_eq (v := v) r.denom
-    have hed : ∀ x : v.valuationSubring, fracPoly v (C x) = C (x : F) := fun x ↦ by
-      rw [coe_mapRingHom, map_C]
-      rfl
-    have h1 : fracPoly v (a * C e) = C ((d : F) * e) * r.num := by
-      rw [map_mul, ha, hed, C_mul]
-      ring
-    have h2 : fracPoly v (b * C d) = C ((d : F) * e) * r.denom := by
-      rw [map_mul, hb, hed, C_mul]
-      ring
-    have hc : algebraMap F[X] (RatFunc F) (C ((d : F) * e)) ≠ 0 :=
-      (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 (C_ne_zero.2 (mul_ne_zero hd he))
-    have hden := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 r.denom_ne_zero
-    refine ⟨a * C e, b * C d, ?_, ?_⟩
-    · change algebraMap _ _ (fracPoly v (b * C d)) ≠ 0
-      rw [h2, map_mul]
-      exact mul_ne_zero hc hden
-    · change r = algebraMap _ _ (fracPoly v (a * C e)) / algebraMap _ _ (fracPoly v (b * C d))
-      rw [h1, h2, map_mul (algebraMap F[X] (RatFunc F)) _ r.num,
-        map_mul (algebraMap F[X] (RatFunc F)) _ r.denom, mul_div_mul_left _ _ hc,
-        RatFunc.num_div_denom]
-  · change algebraMap _ _ (resPoly v a) = 0 at ha
-    rw [map_eq_zero_iff _ (RatFunc.algebraMap_injective _),
-      ← C_uniformizer_dvd_iff hϖ] at ha
-    obtain ⟨b, rfl⟩ := ha
-    refine ⟨1, b, by rw [map_one]; exact one_ne_zero, by rw [map_one, one_mul, map_mul]⟩
-
 omit hϖ in
 /-- In `O[T]`, a multiple of `ϖ` is one in the form that `IsLift` asks for. -/
 theorem hmax_gauss (hϖ : v.ord (ϖ : F) = 1) (a : v.valuationSubring[X]) (ha : gaussRed v a = 0) :
@@ -479,6 +438,35 @@ theorem hfrac_gauss (r : RatFunc F) : ∃ a b : v.valuationSubring[X],
     rw [h1, h2, map_mul (algebraMap F[X] (RatFunc F)) _ r.num,
         map_mul (algebraMap F[X] (RatFunc F)) _ r.denom, mul_div_mul_left _ _ hc,
         RatFunc.num_div_denom]
+
+/-- **The valuation `v[T]`** of `F(T)`, with its residue field in `κ(T)`: it exists. -/
+theorem exists_isLift_gauss : ∃ (u : Valuation (RatFunc F) ℤᵐ⁰)
+    (ι : IsLocalRing.ResidueField u.valuationSubring →+*
+      RatFunc (IsLocalRing.ResidueField v.valuationSubring)),
+    IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι := by
+  have := isDiscreteValuationRing_of_ord_eq_one v hϖ
+  have hinj := gaussEv_injective v
+  refine exists_isLift (gaussEv v) (gaussRed v) (C ϖ)
+    (fun a ha ↦ by rw [(map_eq_zero_iff _ hinj).1 ha, map_zero])
+    ((map_ne_zero_iff _ hinj).2 (C_ne_zero.2 (uniformizer_ne_zero hϖ))) ?_ hfrac_gauss
+    (hmax_gauss hϖ)
+  change algebraMap _ _ (resPoly v (C ϖ)) = 0
+  rw [(C_uniformizer_dvd_iff hϖ _).1 dvd_rfl, map_zero]
+
+omit hϖ in
+/-- The residue field of `v[T]` is `κ(v)(T)`: `ι` is onto. -/
+theorem IsLift.gauss_surjective {u : Valuation (RatFunc F) ℤᵐ⁰}
+    {ι : IsLocalRing.ResidueField u.valuationSubring →+*
+      RatFunc (IsLocalRing.ResidueField v.valuationSubring)}
+    (hu : IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι) : Function.Surjective ι := by
+  intro z
+  have hred : ∀ p : (IsLocalRing.ResidueField v.valuationSubring)[X],
+      algebraMap _ (RatFunc _) p ∈ ι.fieldRange := fun p ↦ by
+    obtain ⟨a, rfl⟩ := resPoly_surjective v p
+    exact ⟨_, hu.map_residue a⟩
+  change z ∈ ι.fieldRange
+  rw [← RatFunc.num_div_denom z]
+  exact div_mem (hred _) (hred _)
 
 /-! ### The lift for a point of the divisor of `P` -/
 
@@ -606,6 +594,18 @@ theorem exists_isLift_point : ∃
     (pointEv_C ϖ hϖ0) ?_ hfrac_point (hmax_point hϖ hP hPQ hQR)
   change Q.residueHom (resPoly v (C ϖ)) = 0
   rw [(C_uniformizer_dvd_iff hϖ _).1 dvd_rfl, map_zero]
+
+omit hϖ hP hprim hPQ hQR in
+/-- The residue field of the point `Q` of the divisor of `P` is `κ[T]/Q`: `ι` is onto. -/
+theorem IsLift.point_surjective
+    {w : Valuation (IsLocalRing.ResidueField Pm.valuation.valuationSubring) ℤᵐ⁰}
+    {ι : IsLocalRing.ResidueField w.valuationSubring →+*
+      IsLocalRing.ResidueField Q.valuation.valuationSubring}
+    (hw : IsLift (pointEv v Pm) (pointRed v Q) (C ϖ) w ι) : Function.Surjective ι := by
+  intro y
+  obtain ⟨f, rfl⟩ := Q.residueHom_surjective y
+  obtain ⟨b, rfl⟩ := resPoly_surjective v f
+  exact ⟨_, hw.map_residue b⟩
 
 end Point
 

@@ -429,6 +429,10 @@ theorem toResidueField_eq_zero_iff (a : A) : y.toResidueField F a = 0 ↔ a ∈ 
   rw [← y.valuation_algebraMap_lt_one_iff F]
   exact (IsLocalRing.residue_eq_zero_iff _).trans (Valuation.mem_maximalIdeal_iff _ _)
 
+theorem toResidueField_eq_iff (a b : A) :
+    y.toResidueField F a = y.toResidueField F b ↔ a - b ∈ y.asIdeal := by
+  rw [← y.toResidueField_eq_zero_iff F, map_sub, sub_eq_zero]
+
 /-- `κ(y)` is an algebra over `A ⧸ p`. -/
 instance : Algebra (A ⧸ y.asIdeal) (y.ResidueField F) :=
   (Ideal.Quotient.lift y.asIdeal (y.toResidueField F)
