@@ -1,6 +1,6 @@
 import AtlasOfSpheres.RealizationPi
 import AtlasOfSpheres.SingularLoops
-import AtlasOfSpheres.FibreHomotopy
+import TauCeti.Topology.Homotopy.MappingPath.Exact
 
 /-!
 # Suspension pairings on the mapping presheaves of a realization functor
@@ -202,51 +202,61 @@ variable {K K' : EqSpace.{u}}
 
 /-- The base point of the homotopy fibre. -/
 def fibrePt (K : EqSpace.{u}) (U : SmFtSite S) : fibreSpace (R := R) K U :=
-  ⟨(ContinuousMap.const _ (R.mapsPt K U), R.mapsPt K _), rfl, rfl⟩
+  ⟨(R.mapsPt K _, ContinuousMap.const _ (R.mapsPt K U)), rfl, rfl⟩
 
 /-- The projection of the homotopy fibre to the maps on `𝔾ₘ × U`. -/
 def fibreProj (K : EqSpace.{u}) (U : SmFtSite S) :
     C(fibreSpace (R := R) K U, R.maps K ((SmFtSite.gmProd S).obj U)) :=
-  ⟨fun q ↦ q.1.2, continuous_snd.comp continuous_subtypeVal⟩
+  MappingPathFiber.proj _ _
 
-/-- The homotopy groups of the homotopy fibre inject into those of the maps on `𝔾ₘ × U`. -/
+/-- The homotopy groups of the homotopy fibre inject into those of the maps on `𝔾ₘ × U`: the
+restriction along the unit section is onto on homotopy groups, since `𝔾ₘ × U` projects to `U`. -/
 lemma fibreProj_injective (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ) :
     Function.Injective (HomotopyGroup.map (N := Fin (n + 1)) (x := fibrePt (R := R) K U)
       (fibreProj K U) rfl) := by
-  refine RetractFibre.map_injective (e₀ := R.mapsPt K ((SmFtSite.gmProd S).obj U))
-    (b₀ := R.mapsPt K U) (R.res _ _ ((SmFtSite.gmUnit S).app U))
-    (R.res _ _ ((SmFtSite.gmProj S).app U)) (fun b ↦ ?_) rfl rfl
-  refine Subtype.ext (ContinuousMap.ext fun x ↦ congrArg b.1 (Prod.ext rfl ?_))
-  refine (ConcreteCategory.congr_hom (R.T.map_comp _ _) x.2).symm.trans ?_
-  exact (congrArg (fun g ↦ R.T.map g x.2) (SmFtSite.gmUnit_gmProj U)).trans
-    (ConcreteCategory.congr_hom (R.T.map_id _) x.2)
+  let r : R.maps K ((SmFtSite.gmProd S).obj U) ⟶ R.maps K U :=
+    TopCat.ofHom (R.res _ _ ((SmFtSite.gmUnit S).app U))
+  let s : C(R.maps K U, R.maps K ((SmFtSite.gmProd S).obj U)) :=
+    R.res _ _ ((SmFtSite.gmProj S).app U)
+  have hr (b : R.maps K U) : r (s b) = b := by
+    refine Subtype.ext (ContinuousMap.ext fun x ↦ congrArg b.1 (Prod.ext rfl ?_))
+    refine (ConcreteCategory.congr_hom (R.T.map_comp _ _) x.2).symm.trans ?_
+    exact (congrArg (fun g ↦ R.T.map g x.2) (SmFtSite.gmUnit_gmProj U)).trans
+      (ConcreteCategory.congr_hom (R.T.map_id _) x.2)
+  refine (injective_iff_map_eq_one (HomotopyGroup.mapHom (N := Fin (n + 1))
+    (x := fibrePt (R := R) K U) (fibreProj K U) rfl)).2 fun a ha ↦ ?_
+  refine (TopCat.Hom.eq_const_of_homotopyGroupMap_homotopyFiberProj_eq_const r (R.mapsPt K _) ?_
+    (ha.trans HomotopyGroup.one_def)).trans HomotopyGroup.one_def.symm
+  rintro ⟨γ⟩
+  exact ⟨HomotopyGroup.map s rfl ⟦γ⟧,
+    congrArg (Quotient.mk _) (GenLoop.ext _ _ fun _ ↦ hr _)⟩
 
 variable (P : Pairing C c₀ K K')
 
 /-- The pairing on the homotopy fibres. -/
 def fibrePair (U : SmFtSite S) : C(C × fibreSpace (R := R) K U, fibreSpace (R := R) K' U) where
-  toFun q := ⟨(⟨fun t ↦ R.mapsPair₁ P.toFamily U (q.1, q.2.1.1 t), by fun_prop⟩,
-      R.mapsPair₁ P.toFamily _ (q.1, q.2.1.2)),
+  toFun q := ⟨(R.mapsPair₁ P.toFamily _ (q.1, q.2.1.1),
+      ⟨fun t ↦ R.mapsPair₁ P.toFamily U (q.1, q.2.1.2 t), by fun_prop⟩),
     (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.2.1).trans rfl,
     (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.2.2).trans
       (R.mapsPair₁_right P.toFamily U _)⟩
   continuous_toFun := by
-    refine Continuous.subtype_mk (Continuous.prodMk ?_ (by fun_prop)) _
+    refine Continuous.subtype_mk (Continuous.prodMk (by fun_prop) ?_) _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    have h : Continuous fun q : (C × fibreSpace (R := R) K U) × I ↦ q.1.2.1.1 q.2 :=
-      (((continuous_fst.comp continuous_subtypeVal).comp continuous_snd).comp
+    have h : Continuous fun q : (C × fibreSpace (R := R) K U) × I ↦ q.1.2.1.2 q.2 :=
+      (((continuous_snd.comp continuous_subtypeVal).comp continuous_snd).comp
         continuous_fst).eval continuous_snd
     exact (R.mapsPair₁ P.toFamily U).continuous.comp ((continuous_fst.comp continuous_fst).prodMk h)
 
 lemma fibrePair_left (U : SmFtSite S) (q : fibreSpace (R := R) K U) :
     fibrePair P U (c₀, q) = fibrePt K' U :=
-  Subtype.ext (Prod.ext (ContinuousMap.ext fun _ ↦ R.mapsPair₁_left P U _)
-    (R.mapsPair₁_left P _ _))
+  Subtype.ext (Prod.ext (R.mapsPair₁_left P _ _)
+    (ContinuousMap.ext fun _ ↦ R.mapsPair₁_left P U _))
 
 lemma fibrePair_right (U : SmFtSite S) (c : C) :
     fibrePair P U (c, fibrePt (R := R) K U) = fibrePt K' U :=
-  Subtype.ext (Prod.ext (ContinuousMap.ext fun _ ↦ R.mapsPair₁_right P.toFamily U _)
-    (R.mapsPair₁_right P.toFamily _ _))
+  Subtype.ext (Prod.ext (R.mapsPair₁_right P.toFamily _ _)
+    (ContinuousMap.ext fun _ ↦ R.mapsPair₁_right P.toFamily U _))
 
 variable {ε : Bool} (l : R.GmLoop ε)
 
@@ -266,9 +276,9 @@ lemma fibreTop_point (K : EqSpace.{u}) (U : SmFtSite S) :
       TopCat.toSSetObj₀Equiv.symm (fibrePt K U) := by
   apply ((fibreSpace (R := R) K U).toSSetObjEquiv _).injective
   ext w
-  refine Subtype.ext (Prod.ext (ContinuousMap.ext fun t ↦ ?_) ?_)
-  · exact fibrePath_point K (op U) _ w t
+  refine Subtype.ext (Prod.ext ?_ (ContinuousMap.ext fun t ↦ ?_))
   · exact fibreMap_point K (op U) _ w
+  · exact fibrePath_point K (op U) _ w t
 
 /-- The homotopy groups of the simplicial homotopy fibre go to those of the homotopy fibre. -/
 def fibrePi (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ)

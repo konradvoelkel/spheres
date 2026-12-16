@@ -2,6 +2,7 @@ import AtlasOfSpheres.SingularPointed
 import AtlasOfSpheres.MappingPresheaf
 import AtlasOfSpheres.MotivicLoopsPi
 import AtlasOfSpheres.MotivicNaturality
+import TauCeti.Topology.Homotopy.MappingPath.Fiber
 
 /-!
 # Loops in `𝔾ₘ` of the mapping presheaf of a realization functor
@@ -169,8 +170,8 @@ variable {ε : Bool} (l : R.GmLoop ε) (K : EqSpace.{u}) (U : SmFtSite S)
 /-- The homotopy fibre of the restriction `Map(𝔾ₘ × U, K) ⟶ Map(U, K)` along the unit section: a
 map on `𝔾ₘ × U` and a path from its restriction to the constant map. -/
 def fibreSpace : TopCat.{u} :=
-  TopCat.of {q : C(I, R.maps K U) × R.maps K ((SmFtSite.gmProd S).obj U) //
-    q.1 0 = R.res _ _ ((SmFtSite.gmUnit S).app U) q.2 ∧ q.1 1 = R.mapsPt K U}
+  TopCat.of (MappingPathFiber (B := R.maps K ((SmFtSite.gmProd S).obj U)) (K := R.maps K U)
+    (R.res _ _ ((SmFtSite.gmUnit S).app U)) (R.mapsPt K U))
 
 include l in
 lemma gmEquiv_symm_one (x : R.T.obj U) :
@@ -206,17 +207,17 @@ lemma loopVal_const (p : C(I, R.maps K U)) (m : R.maps K ((SmFtSite.gmProd S).ob
 
 /-- The value of the loop. -/
 def fibreLoopFun (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) (t : I) : K.X :=
-  loopVal l K U q.1.1 q.1.2 x t
+  loopVal l K U q.1.2 q.1.1 x t
 
 lemma continuous_fibreLoopFun :
     Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
       fibreLoopFun l K U z.1.1 z.1.2 z.2 := by
   refine Continuous.if_le ?_ ?_ (continuous_midDist.comp continuous_snd) continuous_const ?_
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        z.1.1.1.2.1 := by fun_prop
+        z.1.1.1.1.1 := by fun_prop
     exact h.eval (by fun_prop)
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        (z.1.1.1.1 (outParam z.2)).1 :=
+        (z.1.1.1.2 (outParam z.2)).1 :=
       continuous_subtypeVal.comp (Continuous.eval (by fun_prop) (by fun_prop))
     exact h.eval (by fun_prop)
   · rintro ⟨⟨q, x⟩, t⟩ h
@@ -224,7 +225,7 @@ lemma continuous_fibreLoopFun :
     have he : l.e (midParam t) = l.one := by
       rcases h₁ with h₁ | h₁ <;> rw [h₁]
       exacts [l.e_zero, l.e_one]
-    change q.1.2 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.1.1 (outParam t) x
+    change q.1.1 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.1.2 (outParam t) x
     rw [he, gmEquiv_symm_one, h₀, q.2.1]
     rfl
 
@@ -252,12 +253,12 @@ def fibreLoop : C(fibreSpace (R := R) K U, R.maps (K.loops ε) U) := by
     unfold fibreLoopFun loopVal
     rw [midDist_flip, outParam_flip]
     split_ifs
-    · refine Eq.trans (congrArg (fun y ↦ q.1.2 (x.1, y)) ?_) (q.1.2.2 () _)
+    · refine Eq.trans (congrArg (fun y ↦ q.1.1 (x.1, y)) ?_) (q.1.1.2 () _)
       change (R.gmEquiv U).symm _ = R.actOn _ () ((R.gmEquiv U).symm _)
       rw [Homeomorph.symm_apply_eq]
       refine Eq.trans ?_ (R.gmEquiv_act U () _).symm
       rw [Homeomorph.apply_symm_apply, l.act_e, midParam_flip, flip_flip]
-    · exact (q.1.1 _).2 () x
+    · exact (q.1.2 _).2 () x
   · exact (ContinuousMap.continuous_of_continuous_uncurry _ hf).subtype_mk _
 
 lemma fibreLoop_apply (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) (t : I) :
@@ -299,8 +300,8 @@ lemma fibrePath_one (n : SimplexCategoryᵒᵖ)
 /-- The simplices of the simplicial homotopy fibre as families of points of the homotopy fibre. -/
 def fibreTop : ((gmHomotopyFiber (R.space K)).obj V).right ⟶
     TopCat.toSSet.obj (fibreSpace (R := R) K V.unop) :=
-  pairMap (A := pathSpace (R.maps K V.unop)) (B := R.maps K ((SmFtSite.gmProd S).obj V.unop)) _
-    (fibrePath K V) (fibreMap K V) fun n z w ↦ ⟨fibrePath_zero K V n z w, fibrePath_one K V n z w⟩
+  pairMap (A := R.maps K ((SmFtSite.gmProd S).obj V.unop)) (B := pathSpace (R.maps K V.unop)) _
+    (fibreMap K V) (fibrePath K V) fun n z w ↦ ⟨fibrePath_zero K V n z w, fibrePath_one K V n z w⟩
 
 lemma fibrePath_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
     ((gmHomotopyFiber (R.space K)).map f).right ≫ fibrePath K V' =
