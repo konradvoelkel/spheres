@@ -1,6 +1,7 @@
 # Refactoring the Lean code towards mathlib
 
-> **Note, 2026-12-16. Nothing here is decided, and no Lean file was changed.** Konrad asked for a systematic review of
+> **Note, 2026-12-16. No Lean file was changed yet.** Decided the same day: the clean-up happens, and nothing goes upstream
+> yet, it is only prepared (packages K1–K8 in `lean-next-steps.md` §2). §7.2–7.5 are still open. Konrad asked for a systematic review of
 > our Lean code: what could be more elegant, in code and in mathematics, with mathlib as the end goal.
 > The decisions that are his are in §7.
 

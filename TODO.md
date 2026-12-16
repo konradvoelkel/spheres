@@ -107,8 +107,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
   `fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
 - [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`, review of 2026-12-16; nothing changed yet): the
-  safe small points (§2), the three replaced proofs that already build (§3), then the order of its §8. Waits for
-  Konrad's word (§7). The points below on `𝔾ₘ`, on the two sites and on the `erw` have checked proofs or routes there.
+  clean-up is decided, its packages K1–K8 and their order are in `research/lean-next-steps.md` §2 (upstream is only
+  prepared, no PR). The decisions of its §7.2 and §7.4 wait for Konrad. The points below on `𝔾ₘ`, on the two sites and on the `erw` have checked proofs or routes there.
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
@@ -170,10 +170,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
-- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
-  (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
-  welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get
-  without a proof obligation.
+- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 108 items without a statement, none classical; sorted into
+  the packages M1–M9 in `research/lean-next-steps.md` §3. Definitions, no placeholders.
+- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`, planned 2026-12-16, nothing built): the first C₂
+  statements (§4), Freudenthal and Blakers–Massey (§5), the homotopy sheaves of `𝔾ₘ` (§6).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
