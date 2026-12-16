@@ -2172,6 +2172,12 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
 - **The check.** `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module; the
   Playwright test `pages of sane size …` checks the sizes, the shared module and the table without JavaScript.
 
+- **Column widths** (2026-12-16; `fitTables` in `web/lib/tables.mjs`, called for every page). Cells of a `.tablewrap` table may
+  break anywhere, so that no URL or Lean name widens the page; the widths therefore come from the build, as `--cw` (rem) on the cells of
+  the first row: what the content needs on one line up to about 24 letters, at least 8rem for longer cells, and what is left of the page's
+  width, step by step, to the column where it saves the most lines. On a wide screen the sum fits the page (a layout of values may be
+  wider); on a phone the table scrolls and no column asks for more than 13rem. A table needs no rule of its own in `style.css`.
+
 ### 13.24 Values shown as what they are (UX review 2026-12-06; implemented the same day)
 
 The review found values that read as something they are not. Display only: no value, status rule or verification

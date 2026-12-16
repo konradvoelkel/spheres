@@ -1531,8 +1531,8 @@ test("table pages: the values as Toda's n×k table first, the Lean statements on
   const url = "/classical-unstable/t/toda_1962_unstable_tables/";
   const html = await (await request.get(url)).text();
   const at = (s) => html.indexOf(s);
-  expect(at('<table class="values-matrix">')).toBeGreaterThan(0);
-  expect(at('<table class="values-matrix">')).toBeLessThan(at("<h2>Statement</h2>"));
+  expect(at('<table class="values-matrix')).toBeGreaterThan(0);
+  expect(at('<table class="values-matrix')).toBeLessThan(at("<h2>Statement</h2>"));
   expect(at("<h2>Statement</h2>")).toBeLessThan(at("Each value: note, sources, Lean"));
   expect(html).not.toContain('<div class="lean-stmt"');
   expect(html).not.toContain("theorem ");
@@ -1623,8 +1623,8 @@ test("item pages: the answer first, the controls after the mathematics; a table'
   expect(ta("</h1>")).toBeLessThan(ta('<p class="answer">'));
   expect(ta('<p class="answer">')).toBeLessThan(ta('<h2 id="values">'));
   expect(ta('<h2 id="values">')).toBeLessThan(ta('class="badge proved"'));
-  expect(ta('<table class="values-matrix">')).toBeLessThan(ta('<p class="actions">'));
-  const grid = t.slice(ta('<table class="values-matrix">'), t.indexOf("</table>", ta('<table class="values-matrix">')));
+  expect(ta('<table class="values-matrix')).toBeLessThan(ta('<p class="actions">'));
+  const grid = t.slice(ta('<table class="values-matrix'), t.indexOf("</table>", ta('<table class="values-matrix')));
   expect(grid).toContain('<a class="to-row" href="#cell-2_3" aria-label="π₃(S²): note, sources, Lean">↓</a>');
   // the link text is a sliver of the grid's text: no extractor drops it as a block of links
   const linkText = [...grid.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]).join(" ");
@@ -1738,4 +1738,27 @@ test("sphere pages tell the story of the sphere and link the other atlases (S^1,
   expect((await (await request.get("/classical-unstable/s/8/")).text())).toContain("the octonionic projective line");
   const s5 = await (await request.get("/classical-unstable/s/5/")).text();
   expect(s5).not.toContain('id="about-sphere"');
+});
+
+test("tables: no column of short words is squeezed, at desktop and phone width", async ({ browser }) => {
+  for (const width of [1280, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await ctx.newPage();
+    for (const p of ["/open/classical-unstable/", "/classical-unstable/s/10/", "/classical-unstable/f/serre_rational_unstable_zero/", "/maps/", "/tables/",
+      "/classical-unstable/t/toda_1962_unstable_tables/"]) {
+      await page.goto(p);
+      const bad = await page.evaluate(() => [...document.querySelectorAll(".tablewrap td, .tablewrap th")].filter((c) => {
+        const text = c.textContent.trim();
+        if (!text || text.length > 20 || c.querySelector("br, sub, sup, details, .badge, .katex")) return false;
+        const r = document.createRange();
+        r.selectNodeContents(c);
+        return r.getBoundingClientRect().height > 2.6 * parseFloat(getComputedStyle(c).lineHeight);
+      }).map((c) => c.textContent.trim()));
+      expect([p, width, bad.slice(0, 3)]).toEqual([p, width, []]);
+      // the page itself never scrolls sideways; on a wide screen neither do tables of text
+      expect([p, await page.evaluate(() => document.documentElement.scrollWidth)]).toEqual([p, width]);
+      if (width === 1280) expect([p, await page.evaluate(() => [...document.querySelectorAll(".tablewrap")].filter((w) => !w.querySelector(".values-matrix") && w.scrollWidth > w.clientWidth + 1).length)]).toEqual([p, 0]);
+    }
+    await ctx.close();
+  }
 });

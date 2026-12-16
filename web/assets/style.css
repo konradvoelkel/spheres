@@ -86,11 +86,21 @@ ol.history { padding-left: 1.2em; } ol.history li { margin: .2em 0; }
 .badge.lean_proved { font-weight: 600; }
 a.badge.lean_proved { text-decoration: none; }
 a.badge.lean_proved:hover, a.badge.lean_proved:focus-visible { text-decoration: underline; }
-.tablewrap { overflow-x: auto; }
+/* position: the hidden "^" and "_" of formulas (u.tx) are placed absolutely and would widen the page past the box */
+.tablewrap { overflow-x: auto; position: relative; }
 /* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
-   scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/) */
-.tablewrap td a, .tablewrap th a, .tablewrap td code, .tablewrap th code { overflow-wrap: anywhere; }
-@media (min-width: 48rem) { .tablewrap td, .tablewrap th { overflow-wrap: anywhere; } }
+   scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/).
+   That alone lets a column shrink to one letter, so the build gives every column the width its content needs
+   (web/lib/tables.mjs, layout review 2026-12-16): --cw, in rem, on the cells of the first row. On a wide screen a table
+   then fits the page; on a phone it scrolls, no column asks for more than 13rem, and a narrow first column and the
+   caption stay (pin). */
+.tablewrap td, .tablewrap th { overflow-wrap: anywhere; }
+.tablewrap tr > * { min-width: min(var(--cw, 0) * var(--cw-unit, 1rem), var(--cw-max, 100rem)); }
+@media (max-width: 74rem) { .tablewrap { --cw-unit: clamp(0.85rem, (100vw - 2rem) / 70, 1rem); } }
+@media (max-width: 48rem) { .tablewrap { --cw-unit: 1rem; --cw-max: 13rem; } }
+.tablewrap caption { text-align: left; }
+@media screen { .tablewrap caption { position: sticky; left: 0; max-width: calc(100vw - 2rem); } }
+@media screen { :where(.tablewrap table.pin > * > tr > :first-child:not([colspan])) { position: sticky; left: 0; background: var(--bg); } }
 /* Where a table must still scroll (narrow screens), a shadow on the edge with more columns says so on every
    row, not only at the scrollbar below the last one */
 .tablewrap {
@@ -444,7 +454,6 @@ nav.lcars.subnav .lc:active span + span { color: inherit; }
 .open-guess .guess-val { font-style: italic; white-space: nowrap; padding: 0 0.35rem; border: 1px dashed color-mix(in oklab, var(--muted) 60%, transparent); border-radius: 999px; }
 .open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
 @media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
-table.open-cells td:nth-child(2) { min-width: 11rem; }
 table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 12%, transparent); }
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
@@ -458,6 +467,10 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
   .map-cols, .map-rows, .map-corner, .map-tools, .map-hint, .map-caption { display: none !important; }
   .gridwrap.map table.grid caption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   table.grid { font-size: 7pt; }
+  .tablewrap { --cw-unit: 0.95rem; --cw-max: 100rem; background: none; }
+  .tablewrap:has(> table.wide) { --cw-unit: 0.62rem; }
+  .tablewrap table.wide, .tablewrap table.wide .badge { font-size: 7pt; }
+  .tablewrap caption { max-width: 44rem; }
   /* the grid's cells are buttons: on paper they are text (download.js scales the grid to the paper's width) */
   button.cell { border: 0; background: none !important; color: inherit; padding: 0; font: inherit; }
   thead { display: table-header-group; }
@@ -517,8 +530,6 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .start-here h2 { font-size: 1.1rem; margin: 0.4rem 0; }
 .start-here ol { margin: 0.4rem 0; padding-left: 1.4rem; }
 .start-here li { margin: 0.25rem 0; }
-/* /conventions/, the bases: atlas names and bases on lines of their own, never broken inside a word. */
-table.bases td:nth-child(2), table.bases td:nth-child(3) { white-space: nowrap; }
 /* "Most wanted" poster above "Sources not yet seen" on /refs/. */
 .wanted { max-width: 22rem; margin: 2.5rem auto 0.5rem; padding: 1rem 1.25rem 1.1rem; text-align: center; transform: rotate(-1.5deg);
   background: #f4e4bc; color: #3b2a14; border: 3px double #6b4f2a; border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
