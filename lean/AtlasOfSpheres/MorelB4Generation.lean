@@ -75,7 +75,6 @@ theorem mem_of_primitive (hne : ∀ G : v.valuationSubring[X], G ≠ 0 → G.nat
   rw [this]
   exact mul_mem (pow_mem (hΓϖ _ rfl) _) (h G₀ h0 (hdeg ▸ hGd) _ rfl)
 
-
 end
 
 /-- If `P(a)` is a unit then every `b` is `(X - a)^m G` modulo `P`, with `deg G < deg P`. -/
@@ -102,8 +101,8 @@ theorem exists_eq_X_sub_C_pow_mul_add {O : Type*} [CommRing O] {P : O[X]} {a : O
     rw [e] at hmul
     linear_combination -hmul
 
-/-- **The generation lemma**: a subgroup of `Kˣ` containing `ev ϖ` and the `ev G` with `deg G < deg P`
-and `red G ≠ 0` is everything. -/
+/-- **The generation lemma**: a subgroup of `Kˣ` containing `ev ϖ` and the `ev G` with
+`deg G < deg P` and `red G ≠ 0` is everything. -/
 theorem IsLift.subgroup_eq_top {O K M : Type*} [CommRing O] [Field K] [Field M]
     {ev : O[X] →+* K} {red : O[X] →+* M} {ϖ : O[X]} {w : Valuation K ℤᵐ⁰}
     {ι : IsLocalRing.ResidueField w.valuationSubring →+* M} (hw : IsLift ev red ϖ w ι)
@@ -151,8 +150,6 @@ theorem IsLift.subgroup_eq_top {O K M : Type*} [CommRing O] [Field K] [Field M]
       Units.ext (e.trans (by simp [hw.coe_uniformizer]))]
   exact mul_mem (zpow_mem (hΓϖ _ rfl) _) (div_mem (all a ha) (all b hb))
 
-
-
 section
 
 variable {F : Type u} [Field F] {v : Valuation F ℤᵐ⁰} {ϖ : v.valuationSubring}
@@ -176,14 +173,11 @@ theorem case_two {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
     {R} (hPQ : resPoly v P = Q.1 * R) (hQR : ¬ Q.1 ∣ R) :
     Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1) = ⊤ := by
-  classical
   obtain ⟨w, ιw, hw⟩ := exists_isLift_point hϖ hP hprim hPQ hQR
   -- a point at which `P` is a unit
-  obtain ⟨b, hb⟩ := (((resPoly v P).roots.toFinset).finite_toSet).exists_notMem
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective b
-  have ha : (resPoly v P).eval (IsLocalRing.residue v.valuationSubring a) ≠ 0 := fun h ↦
-    hb (Multiset.mem_toFinset.2 (mem_roots'.2 ⟨hprim, h⟩))
-  refine hw.subgroup_eq_top (hmax_point hϖ hP hPQ hQR) hfrac_point (pointEv_primitive hP) ((Q.residueHom_eq_zero_iff _).2 ⟨R, hPQ⟩)
+  obtain ⟨a, ha⟩ := exists_eval_residue_ne_zero hprim
+  refine hw.subgroup_eq_top (hmax_point hϖ hP hPQ hQR) hfrac_point (pointEv_primitive hP)
+    ((Q.residueHom_eq_zero_iff _).2 ⟨R, hPQ⟩)
     (natDegree_eq_of_fracPoly hP hprim ▸ Pm.natDegree_pos) (a := a) ?_ (fun h ↦ ha ?_)
     (fun z hz ↦ Subgroup.subset_closure (Or.inr hz))
     (fun G hG h z hz ↦ Subgroup.subset_closure
@@ -195,6 +189,66 @@ theorem case_two {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
     rw [← IsRoot, ← dvd_iff_isRoot, hPQ]
     exact (Q.2.2.dvd_symm (irreducible_X_sub_C _) h).mul_right R
 
+omit hϖ [Infinite (IsLocalRing.ResidueField v.valuationSubring)] in
+/-- A point of degree at least two is not a root of an element of `O`. -/
+private theorem eval_ne_zero_of_fracPoly {P : v.valuationSubring[X]} {Pm : MonicIrreducible F}
+    {c : F} (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0) (h2 : 2 ≤ Pm.1.natDegree)
+    (a : v.valuationSubring) : P.eval a ≠ 0 := fun h ↦ by
+  have h1 : (fracPoly v P).IsRoot (a : F) := by
+    rw [IsRoot, coe_mapRingHom]
+    change (P.map _).eval (algebraMap v.valuationSubring F a) = 0
+    rw [eval_map_apply, h, map_zero]
+  rw [hP, IsRoot, eval_mul, eval_C, mul_eq_zero] at h1
+  have h3 : Pm.1.natDegree = 1 := natDegree_eq_of_degree_eq_some (by
+    simpa using degree_eq_one_of_irreducible_of_root Pm.2.2
+      (h1.resolve_left (leading_ne_zero hP hprim)))
+  omega
+
+omit hϖ in
+/-- One Euclidean division: for `G` primitive of degree less than `P` there is a point `a` with
+`(X - a) H = P + x G`, `x ≠ 0` and `deg H < deg P`. -/
+private theorem exists_X_sub_C_mul_eq_add {P G : v.valuationSubring[X]} (hG : resPoly v G ≠ 0)
+    (hGd : G.natDegree < P.natDegree) (hP : ∀ a, P.eval a ≠ 0) :
+    ∃ (a x : v.valuationSubring) (H : v.valuationSubring[X]), x ≠ 0 ∧ H.natDegree < P.natDegree ∧
+      (X - C a) * H = P + C x * G := by
+  obtain ⟨a, ha⟩ := exists_eval_residue_ne_zero hG
+  have hGa : IsUnit (G.eval a) := by
+    rw [← IsLocalRing.residue_ne_zero_iff_isUnit, ← eval_map_apply]
+    exact ha
+  set x : v.valuationSubring := -(P.eval a) * ↑hGa.unit⁻¹ with hx
+  refine ⟨a, x, (P + C x * G) /ₘ (X - C a), mul_ne_zero (neg_ne_zero.2 (hP a)) (Units.ne_zero _),
+    ?_, mul_divByMonic_eq_iff_isRoot.2 ?_⟩
+  · have h1 : (P + C x * G).natDegree ≤ P.natDegree :=
+      natDegree_add_le_of_degree_le le_rfl ((natDegree_C_mul_le _ _).trans hGd.le)
+    rw [natDegree_divByMonic _ (monic_X_sub_C a), natDegree_X_sub_C]
+    omega
+  · rw [IsRoot, eval_add, eval_mul, eval_C, hx, mul_assoc, hGa.val_inv_mul, mul_one,
+      add_neg_cancel]
+
+omit hϖ [Infinite (IsLocalRing.ResidueField v.valuationSubring)] in
+/-- The units of `F[T]/P` are fractions `a(t)/x` with `deg a < deg P` and `x ∈ O`. -/
+private theorem exists_mul_pointEv_C_eq {Pm : MonicIrreducible F}
+    (z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ) :
+    ∃ (a : v.valuationSubring[X]) (x : v.valuationSubring), a ≠ 0 ∧ x ≠ 0 ∧
+      a.natDegree < Pm.1.natDegree ∧
+      (z : IsLocalRing.ResidueField Pm.valuation.valuationSubring) * pointEv v Pm (C x) =
+        pointEv v Pm a := by
+  obtain ⟨f, hf⟩ := Pm.residueHom_surjective (z : IsLocalRing.ResidueField _)
+  have hfr : Pm.residueHom (f % Pm.1) = z := by
+    have h := congrArg Pm.residueHom (EuclideanDomain.mod_add_div f Pm.1)
+    rwa [map_add, map_mul _ Pm.1, (Pm.residueHom_eq_zero_iff (Pm : F[X])).2 dvd_rfl, zero_mul,
+      add_zero, hf] at h
+  have hf0 : f % Pm.1 ≠ 0 := fun h ↦ z.ne_zero (by rw [← hfr, h, map_zero])
+  obtain ⟨a, x, hx, ha⟩ := exists_fracPoly_eq (v := v) (f % Pm.1)
+  refine ⟨a, x, fun h ↦ mul_ne_zero (C_ne_zero.2 hx) hf0 (by rw [← ha, h, map_zero]),
+    fun h ↦ hx (by rw [h]; rfl), ?_, ?_⟩
+  · have h1 := congrArg natDegree ha
+    rw [natDegree_C_mul hx, coe_mapRingHom,
+      natDegree_map_eq_of_injective (IsFractionRing.injective _ F)] at h1
+    exact h1 ▸ natDegree_lt_natDegree hf0 (degree_mod_lt f Pm.2.2.ne_zero)
+  · change _ * Pm.residueHom (fracPoly v (C x)) = Pm.residueHom (fracPoly v a)
+    rw [ha, fracPoly_C, map_mul, mul_comm, hfr]
+
 /-- **Lemma 2.28.** `(F[T]/P)ˣ` is generated by `ϖ` and the `G(t)` with `G ∈ O[T]`,
 `deg G < deg P` and `Q ∤ Ḡ`. -/
 theorem closure_lowUnits_eq_top {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
@@ -205,139 +259,61 @@ theorem closure_lowUnits_eq_top {P : v.valuationSubring[X]} {Pm : MonicIrreducib
   rcases hcase with hQP | ⟨R, hPQ, hQR⟩
   swap
   · exact case_two hϖ hP hprim Q hPQ hQR
-  have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  set Γ := Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1) with hΓdef
-  set d := P.natDegree with hdP
-  set ev := pointEv v Pm with hevdef
-  have hPm : d = Pm.1.natDegree := natDegree_eq_of_fracPoly hP hprim
-  have hd : 0 < d := hPm ▸ Pm.natDegree_pos
-  have hQ : 0 < Q.1.natDegree := Q.natDegree_pos
-  have hC : ∀ x : v.valuationSubring, fracPoly v (C x) = C (x : F) := fun x ↦ by
-    rw [coe_mapRingHom, Polynomial.map_C]
-    rfl
-  -- polynomials of low degree do not vanish in `F[T]/P`
-  have hne : ∀ G : v.valuationSubring[X], G ≠ 0 → G.natDegree < d → ev G ≠ 0 := fun G hG hGd ↦ by
-    change Pm.residueHom (fracPoly v G) ≠ 0
-    rw [Ne, Pm.residueHom_eq_zero_iff]
-    refine Pm.not_dvd_of_natDegree_lt ((map_ne_zero_iff _ (fracPoly_injective v)).2 hG) ?_
-    exact lt_of_le_of_lt natDegree_map_le (hPm ▸ hGd)
-  have hΓ : ∀ G : v.valuationSubring[X], G.natDegree < d → ¬ Q.1 ∣ resPoly v G →
-      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ, (z : _) = ev G → z ∈ Γ :=
+  set Γ := Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1)
+  have hPm : P.natDegree = Pm.1.natDegree := natDegree_eq_of_fracPoly hP hprim
+  have hd : 0 < P.natDegree := hPm ▸ Pm.natDegree_pos
+  have hne : ∀ G : v.valuationSubring[X], G ≠ 0 → G.natDegree < P.natDegree →
+      pointEv v Pm G ≠ 0 := fun G hG hGd ↦ pointEv_ne_zero_of_natDegree_lt hG (hPm ▸ hGd)
+  have hΓ : ∀ G : v.valuationSubring[X], G.natDegree < P.natDegree → ¬ Q.1 ∣ resPoly v G →
+      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
+        (z : _) = pointEv v Pm G → z ∈ Γ :=
     fun G h1 h2 z hz ↦ Subgroup.subset_closure (Or.inl ⟨G, h1, h2, hz⟩)
   have hΓϖ : ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
-      (z : _) = ev (C ϖ) → z ∈ Γ := fun z hz ↦ Subgroup.subset_closure (Or.inr hz)
+      (z : _) = pointEv v Pm (C ϖ) → z ∈ Γ := fun z hz ↦ Subgroup.subset_closure (Or.inr hz)
   -- nonzero constants
   have hconst : ∀ x : v.valuationSubring, x ≠ 0 →
-      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ, (z : _) = ev (C x) →
-        z ∈ Γ := fun x hx z hz ↦ by
-    have hCϖ : ev (C ϖ) ≠ 0 := hne _ (C_ne_zero.2 (uniformizer_ne_zero hϖ)) (by rwa [natDegree_C])
-    obtain ⟨n, G₀, h0, hdeg, e⟩ := exists_eq_C_pow_mul hϖ (C_ne_zero.2 hx)
-    rw [natDegree_C] at hdeg
-    have hG₀ : ev G₀ ≠ 0 := hne _ (fun h ↦ h0 (by rw [h, map_zero])) (hdeg ▸ hd)
-    have hQG : ¬ Q.1 ∣ resPoly v G₀ := fun h ↦ by
-      have h1 := natDegree_le_of_dvd h h0
-      have h2 : (resPoly v G₀).natDegree ≤ G₀.natDegree := natDegree_map_le
+      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
+        (z : _) = pointEv v Pm (C x) → z ∈ Γ := fun x hx ↦
+    mem_of_primitive hϖ (d := 1) (fun G hG hG1 ↦ hne G hG (hG1.trans_le hd)) one_pos hΓϖ
+      (fun G hG hG1 ↦ hΓ G (hG1.trans_le hd)
+        (Q.not_dvd_of_natDegree_lt hG (natDegree_map_le.trans_lt (hG1.trans_le Q.natDegree_pos))))
+      (C_ne_zero.2 hx) (by rw [natDegree_C]; exact one_pos)
+  -- primitive polynomials of degree less than `deg P`
+  have main : ∀ G : v.valuationSubring[X], resPoly v G ≠ 0 → G.natDegree < P.natDegree →
+      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
+        (z : _) = pointEv v Pm G → z ∈ Γ := by
+    intro G h0 hGd z hz
+    by_cases hdvd : Q.1 ∣ resPoly v G
+    swap
+    · exact hΓ G hGd hdvd z hz
+    have hd2 : 2 ≤ P.natDegree := by
+      have h1 := (natDegree_le_of_dvd hdvd h0).trans natDegree_map_le
+      have h2 := Q.natDegree_pos
       omega
-    have : z = Units.mk0 _ hCϖ ^ n * Units.mk0 _ hG₀ := Units.ext (by
-      rw [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_mk0, Units.val_mk0, hz, ← map_pow,
-        ← map_mul, ← e])
-    rw [this]
-    exact mul_mem (pow_mem (hΓϖ _ rfl) _) (hΓ G₀ (hdeg ▸ hd) hQG _ rfl)
-  -- it suffices to treat primitive polynomials of degree less than `d`
-  suffices main : ∀ G : v.valuationSubring[X], resPoly v G ≠ 0 → G.natDegree < d →
-      ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ, (z : _) = ev G → z ∈ Γ by
-    refine (Subgroup.eq_top_iff' _).2 fun z ↦ ?_
-    have low : ∀ G : v.valuationSubring[X], G ≠ 0 → G.natDegree < d →
-        ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ, (z : _) = ev G → z ∈ Γ :=
-      fun G hG hGd z hz ↦ mem_of_primitive hϖ hne hd hΓϖ main hG hGd z hz
-    obtain ⟨f, hf⟩ := Pm.residueHom_surjective (z : IsLocalRing.ResidueField
-      Pm.valuation.valuationSubring)
-    have hfr : Pm.residueHom (f % Pm.1) = z := by
-      have h0 : Pm.residueHom Pm.1 = 0 := (Pm.residueHom_eq_zero_iff _).2 dvd_rfl
-      have := congrArg Pm.residueHom (EuclideanDomain.mod_add_div f Pm.1)
-      rw [map_add, map_mul _ Pm.1, h0, zero_mul, add_zero, hf] at this
-      exact this
-    have hf0 : f % Pm.1 ≠ 0 := fun h ↦ z.ne_zero (by rw [← hfr, h, map_zero])
-    obtain ⟨a, x, hx, ha⟩ := exists_fracPoly_eq (v := v) (f % Pm.1)
-    have hx0 : x ≠ 0 := fun h ↦ hx (by rw [h]; rfl)
-    have had : a.natDegree < d := by
-      have h1 := congrArg natDegree ha
-      rw [natDegree_C_mul hx, coe_mapRingHom,
-        natDegree_map_eq_of_injective (IsFractionRing.injective _ F)] at h1
-      rw [h1, hPm]
-      exact natDegree_lt_natDegree hf0 (degree_mod_lt f Pm.2.2.ne_zero)
-    have ha0 : a ≠ 0 := fun h ↦ mul_ne_zero (C_ne_zero.2 hx) hf0 (by rw [← ha, h, map_zero])
-    have hxev : ev (C x) ≠ 0 := hne _ (C_ne_zero.2 hx0) (by rwa [natDegree_C])
-    have haev : ev a ≠ 0 := hne _ ha0 had
-    have e : z * Units.mk0 _ hxev = Units.mk0 _ haev := Units.ext (by
-      rw [Units.val_mul, Units.val_mk0, Units.val_mk0, ← hfr]
-      change _ * Pm.residueHom (fracPoly v (C x)) = Pm.residueHom (fracPoly v a)
-      rw [ha, hC, map_mul, mul_comm])
+    obtain ⟨a, x, H, hx0, hHd, hmul⟩ :=
+      exists_X_sub_C_mul_eq_add h0 hGd (eval_ne_zero_of_fracPoly hP hprim (hPm ▸ hd2))
+    have hX : (X - C a : v.valuationSubring[X]).natDegree < P.natDegree := by
+      rwa [natDegree_X_sub_C]
+    -- `Q` divides `Ḡ` but not `P̄`, so it divides neither factor
+    have hnd : ¬ Q.1 ∣ resPoly v (X - C a) * resPoly v H := by
+      rwa [← map_mul, hmul, map_add, map_mul, dvd_add_left (dvd_mul_of_dvd_right hdvd _)]
+    have h1 : ¬ Q.1 ∣ resPoly v (X - C a) := fun h ↦ hnd (dvd_mul_of_dvd_left h _)
+    have h2 : ¬ Q.1 ∣ resPoly v H := fun h ↦ hnd (dvd_mul_of_dvd_right h _)
+    have hXev := hne _ (X_sub_C_ne_zero a) hX
+    have hHev := hne H (fun h ↦ h2 (by rw [h, map_zero]; exact dvd_zero _)) hHd
+    have hxev := hne _ (C_ne_zero.2 hx0) (by rwa [natDegree_C])
+    have e : z * Units.mk0 _ hxev = Units.mk0 _ hXev * Units.mk0 _ hHev := Units.ext (by
+      rw [Units.val_mul, Units.val_mul, Units.val_mk0, Units.val_mk0, Units.val_mk0, hz,
+        ← map_mul, ← map_mul, hmul, map_add, pointEv_primitive hP, zero_add, mul_comm G])
     rw [eq_mul_inv_of_mul_eq e]
-    exact mul_mem (low a ha0 had _ rfl) (inv_mem (hconst x hx0 _ rfl))
-  intro G h0 hGd z hz
-  by_cases hdvd : ¬ Q.1 ∣ resPoly v G
-  · exact hΓ G hGd hdvd z hz
-  rw [not_not] at hdvd
-  have hg0 : resPoly v G ≠ 0 := h0
-  have hQG : Q.1.natDegree ≤ G.natDegree :=
-    (natDegree_le_of_dvd hdvd hg0).trans natDegree_map_le
-  have hd2 : 2 ≤ d := by omega
-  have hX : ∀ a : v.valuationSubring, (X - C a : v.valuationSubring[X]).natDegree < d :=
-    fun a ↦ by rw [natDegree_X_sub_C]; omega
-  have hXr : ∀ a : v.valuationSubring, resPoly v (X - C a) =
-      X - C (IsLocalRing.residue v.valuationSubring a) := fun a ↦ by
-    rw [coe_mapRingHom, Polynomial.map_sub, map_X, Polynomial.map_C]
-  have hXev : ∀ a : v.valuationSubring, ev (X - C a) ≠ 0 := fun a ↦
-    hne _ (X_sub_C_ne_zero a) (hX a)
-  -- `Q` does not divide `P` mod `ϖ`: one Euclidean division
-  obtain ⟨a, ha⟩ := exists_eval_residue_ne_zero h0
-  have hGa : IsUnit (G.eval a) := by
-    rw [← IsLocalRing.residue_ne_zero_iff_isUnit, ← eval_map_apply]
-    exact ha
-  set x : v.valuationSubring := -(P.eval a) * ↑hGa.unit⁻¹ with hx
-  have hroot : (P + C x * G).IsRoot a := by
-    rw [IsRoot, eval_add, eval_mul, eval_C, hx, mul_assoc, hGa.val_inv_mul, mul_one,
-      add_neg_cancel]
-  set H := (P + C x * G) /ₘ (X - C a) with hH
-  have hmul : (X - C a) * H = P + C x * G := mul_divByMonic_eq_iff_isRoot.2 hroot
-  have hPa : P.eval a ≠ 0 := fun h ↦ by
-    have h1 : (fracPoly v P).IsRoot (a : F) := by
-      rw [IsRoot, coe_mapRingHom]
-      change (P.map _).eval (algebraMap v.valuationSubring F a) = 0
-      rw [eval_map_apply, h, map_zero]
-    rw [hP, IsRoot, eval_mul, eval_C, mul_eq_zero] at h1
-    have h2 := degree_eq_one_of_irreducible_of_root Pm.2.2
-      (h1.resolve_left (leading_ne_zero hP hprim))
-    have h3 : Pm.1.natDegree = 1 := natDegree_eq_of_degree_eq_some (by simpa using h2)
-    omega
-  have hx0 : x ≠ 0 := by
-    rw [hx]
-    exact mul_ne_zero (neg_ne_zero.2 hPa) (Units.ne_zero _)
-  have hHd : H.natDegree < d := by
-    have h1 : (P + C x * G).natDegree ≤ d :=
-      natDegree_add_le_of_degree_le le_rfl ((natDegree_C_mul_le _ _).trans hGd.le)
-    rw [hH, natDegree_divByMonic _ (monic_X_sub_C a), natDegree_X_sub_C]
-    omega
-  have hred : (X - C (IsLocalRing.residue v.valuationSubring a)) * resPoly v H =
-      resPoly v P + C (IsLocalRing.residue v.valuationSubring x) * resPoly v G := by
-    have := congrArg (resPoly v) hmul
-    rwa [map_mul, map_add, map_mul, hXr, show resPoly v (C x) =
-      C (IsLocalRing.residue v.valuationSubring x) by rw [coe_mapRingHom, Polynomial.map_C]]
-      at this
-  have hnd : ¬ Q.1 ∣ (X - C (IsLocalRing.residue v.valuationSubring a)) * resPoly v H := by
-    rw [hred, dvd_add_left (dvd_mul_of_dvd_right hdvd _)]
-    exact hQP
-  have h1 : ¬ Q.1 ∣ resPoly v (X - C a) := fun h ↦ hnd (dvd_mul_of_dvd_left (hXr a ▸ h) _)
-  have h2 : ¬ Q.1 ∣ resPoly v H := fun h ↦ hnd (dvd_mul_of_dvd_right h _)
-  have hHev : ev H ≠ 0 := hne _ (fun h ↦ h2 (by rw [h, map_zero]; exact dvd_zero _)) hHd
-  have hxev : ev (C x) ≠ 0 := hne _ (C_ne_zero.2 hx0) (by rwa [natDegree_C])
-  have hPev : ev P = 0 := pointEv_primitive hP
-  have e : z * Units.mk0 _ hxev = Units.mk0 _ (hXev a) * Units.mk0 _ hHev := Units.ext (by
-    rw [Units.val_mul, Units.val_mul, Units.val_mk0, Units.val_mk0, Units.val_mk0, hz,
-      ← map_mul, ← map_mul, hmul, map_add, hPev, zero_add, mul_comm G])
-  rw [eq_mul_inv_of_mul_eq e]
-  exact mul_mem (mul_mem (hΓ _ (hX a) h1 _ rfl) (hΓ _ hHd h2 _ rfl))
+    exact mul_mem (mul_mem (hΓ _ hX h1 _ rfl) (hΓ _ hHd h2 _ rfl)) (inv_mem (hconst x hx0 _ rfl))
+  refine (Subgroup.eq_top_iff' _).2 fun z ↦ ?_
+  obtain ⟨a, x, ha0, hx0, had, e⟩ := exists_mul_pointEv_C_eq (v := v) z
+  rw [← hPm] at had
+  have e' : z * Units.mk0 _ (hne _ (C_ne_zero.2 hx0) (by rwa [natDegree_C])) =
+    Units.mk0 _ (hne a ha0 had) := Units.ext e
+  rw [eq_mul_inv_of_mul_eq e']
+  exact mul_mem (mem_of_primitive hϖ hne hd hΓϖ main ha0 had _ rfl)
     (inv_mem (hconst x hx0 _ rfl))
 
 end

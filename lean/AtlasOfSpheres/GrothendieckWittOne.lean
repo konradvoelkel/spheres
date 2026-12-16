@@ -9,11 +9,12 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 
 `GW_1` is `π_1` of the Grothendieck–Witt space (`GWGroup`), which is not shown to be abelian here.
 By the decision of 2026-12-15 it is **defined** as `π_2` of the next space of Schlichting's
-Grothendieck–Witt spectrum, `|(wR• sPerf(X)^{[j+1]})_h|` ((5.1), p. 49 of arXiv:1209.0848v3), an abelian
-group by construction. That the two agree when `2` is invertible is his Theorem 5.5 with
+Grothendieck–Witt spectrum, `|(wR• sPerf(X)^{[j+1]})_h|` ((5.1), p. 49 of arXiv:1209.0848v3), an
+abelian group by construction. That the two agree when `2` is invertible is his Theorem 5.5 with
 Proposition 5.6 (pp. 53–54), stated as the `Prop` `GW1Comparison`, neither proved nor assumed.
 
-* `sPerf_confDualClosed`, `sPerf_confIsoClosed`, `sPerfZero`: what the constructions need of `sPerf X j`.
+* `sPerf_confDualClosed`, `sPerf_confIsoClosed`, `sPerfZero`: what the constructions need of
+  `sPerf X j`.
 * `GW1Shifted X j`, its pullbacks `GW1Shifted.map` with `map_id` and `map_comp`, the presheaf
   `gw1ShiftedPresheaf j`, smallness (`small_GW1Shifted`), the sheaf `gw1ShiftedSheaf S j`.
 -/
@@ -89,10 +90,10 @@ noncomputable instance : AddCommGroup (GW1Shifted X j) :=
   inferInstanceAs (AddCommGroup (FormCategory.GWDeloop _ _ (0 + 1)))
 
 /-- **The definition of `GW_1` agrees with `π_1` of the Grothendieck–Witt space**, as a statement
-(neither proved nor assumed): for a scheme on which `2` is invertible, `π_1` of the Grothendieck–Witt
-space of `sPerf(X)^{[j]}` is isomorphic to `π_2 |(wR• sPerf(X)^{[j+1]})_h|` (Schlichting,
-arXiv:1209.0848v3, Theorem 5.5 and Proposition 5.6). In particular the former is then abelian. Only
-the existence of an isomorphism is stated, not its naturality. -/
+(neither proved nor assumed): for a scheme on which `2` is invertible, `π_1` of the
+Grothendieck–Witt space of `sPerf(X)^{[j]}` is isomorphic to `π_2 |(wR• sPerf(X)^{[j+1]})_h|`
+(Schlichting, arXiv:1209.0848v3, Theorem 5.5 and Proposition 5.6). In particular the former is then
+abelian. Only the existence of an isomorphism is stated, not its naturality. -/
 def GW1Comparison : Prop :=
   ∀ (X : Scheme.{u}) (j : ℤ), IsUnit (2 : Γ(X, ⊤)) →
     Nonempty (GWGroup (sPerf X j) (sPerfZero X j).1 1 ≃+ GW1Shifted X j)
@@ -138,7 +139,6 @@ instance (j : ℤ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((gw1ShiftedPresheaf j).ob
   small_GW1Shifted X.unop j
 
 -- As in `SmoothNisnevich.lean`: needed for the category instance of `SmSite S`.
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The sheaf `𝐆𝐖^{[j]}_1`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ GW^{[j]}_1(X)`. -/
 noncomputable def gw1ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=

@@ -6,15 +6,15 @@ import AtlasOfSpheres.SimplicialCategoryPi
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-The homotopy fibre of `|φ| : |X| → |Y|` over the image of a vertex `c` depends on `c`, so a map of such
-squares, which moves `c`, does not act on it directly. The homotopy pullback of `|φ|` and
-`N(Y₀) → |Y|` does not depend on `c`; if `Y₀` has the image of `c` as a terminal object, the fibre is
-homotopy equivalent to it.
+The homotopy fibre of `|φ| : |X| → |Y|` over the image of a vertex `c` depends on `c`, so a map of
+such squares, which moves `c`, does not act on it directly. The homotopy pullback of `|φ|` and
+`N(Y₀) → |Y|` does not depend on `c`; if `Y₀` has the image of `c` as a terminal object, the fibre
+is homotopy equivalent to it.
 
-* `HPullback F ι`, `HPullback.map`, `HPullback.mapHomotopy`; `HPullback.fiberEquiv`: the comparison with
-  TauCeti's `MappingPathFiber` over a point to which the space `Z` contracts.
-* `sqPullback φ`: the homotopy pullback of `|φ|` and `N(Y₀) → |Y|`; `sqPiMap`: the map of homotopy groups
-  of a commutative square and an arrow between the base points; `sqPiMap_id`, `sqPiMap_comp`,
+* `HPullback F ι`, `HPullback.map`, `HPullback.mapHomotopy`; `HPullback.fiberEquiv`: the comparison
+  with TauCeti's `MappingPathFiber` over a point to which the space `Z` contracts.
+* `sqPullback φ`: the homotopy pullback of `|φ|` and `N(Y₀) → |Y|`; `sqPiMap`: the map of homotopy
+  groups of a commutative square and an arrow between the base points; `sqPiMap_id`, `sqPiMap_comp`,
   `sqPiMap_cell`.
 -/
 
@@ -44,8 +44,8 @@ def HPullback.ofFiber (z₀ : Z) : C(MappingPathFiber F (ι z₀), HPullback F �
 
 variable {F ι}
 
-/-- The path `p` followed by the image of the track of `z` under `c` up to the time `t`, as a function
-of everything. -/
+/-- The path `p` followed by the image of the track of `z` under `c` up to the time `t`, as a
+function of everything. -/
 noncomputable def slideFun (c : C(I × Z, Z)) (x : (I × HPullback F ι) × I) : K :=
   if (x.2 : ℝ) ≤ 1 - x.1.1 / 2 then
     x.1.2.1.2.1 (Set.projIcc 0 1 zero_le_one (x.2 / (1 - x.1.1 / 2)))
@@ -133,7 +133,8 @@ noncomputable def HPullback.fiberEquiv (z₀ : Z) (c : C(I × Z, Z)) (hc : ∀ z
       map_one_left := fun q ↦ Subtype.ext (Prod.ext rfl (Prod.ext rfl (hc₁ _))) }⟩ }
 
 /-- The map of homotopy pullbacks of a map of cospans. -/
-def HPullback.map {E' K' Z' : Type*} [TopologicalSpace E'] [TopologicalSpace K'] [TopologicalSpace Z']
+def HPullback.map {E' K' Z' : Type*} [TopologicalSpace E'] [TopologicalSpace K']
+    [TopologicalSpace Z']
     {F' : C(E', K')} {ι' : C(Z', K')} (a : C(E, E')) (b : C(K, K')) (z : C(Z, Z'))
     (h₁ : ∀ e, b (F e) = F' (a e)) (h₂ : ∀ x, b (ι x) = ι' (z x)) :
     C(HPullback F ι, HPullback F' ι') where
@@ -249,7 +250,8 @@ theorem map_sqEdge {φ : X ⟶ Y} {φ' : X' ⟶ Y'} (α : X ⟶ X') (β : Y ⟶ 
   refine (sqMap_vertexMap α β h _).trans (congrArg (sqVertexMap φ') ?_)
   exact congrArg (fun P ↦ P t) (map_edge (α.app (op ⦋0⦌)).toFunctor f)
 
-theorem sqMap_id (φ : X ⟶ Y) (h : φ ≫ 𝟙 Y = 𝟙 X ≫ φ) : sqMap (𝟙 X) (𝟙 Y) h = ContinuousMap.id _ := by
+theorem sqMap_id (φ : X ⟶ Y) (h : φ ≫ 𝟙 Y = 𝟙 X ≫ φ) :
+    sqMap (𝟙 X) (𝟙 Y) h = ContinuousMap.id _ := by
   ext1 q
   exact Subtype.ext (Prod.ext (ConcreteCategory.congr_hom simplicialRealizationMap_id _)
     (Prod.ext (ContinuousMap.ext fun _ ↦ ConcreteCategory.congr_hom simplicialRealizationMap_id _)
@@ -313,7 +315,8 @@ theorem classifyingSpaceHomotopy_comm {A B A' B' : Type u} [Category.{v} A] [Cat
     exact (cylString_precomp θ S _ _).trans
       ((cylString_congr h _ _).trans (cylString_comp η S' _ _).symm)
   rw [NatTrans.classifyingSpaceHomotopy_def, NatTrans.classifyingSpaceHomotopy_def]
-  change SSet.toTop.map θ.nerveHomotopy.h (SSet.toTopCylinder _ (SSet.toTop.map (nerveMap S) z, t)) =
+  change SSet.toTop.map θ.nerveHomotopy.h
+    (SSet.toTopCylinder _ (SSet.toTop.map (nerveMap S) z, t)) =
     SSet.toTop.map (nerveMap S') (SSet.toTop.map η.nerveHomotopy.h (SSet.toTopCylinder _ (z, t)))
   rw [← SSet.toTopCylinder_naturality]
   have h' := congrArg SSet.toTop.map hs
@@ -454,10 +457,10 @@ theorem exists_contraction {A : Type u} [Category.{v} A] {a : A} (ha : IsTermina
     rw [show η.app a = 𝟙 a from ha.hom_ext _ _]
     exact DFunLike.congr_fun (edge_id a) t
 
-omit [Nonempty N] [DecidableEq N] in
+omit [Fintype N] [Nonempty N] [DecidableEq N] in
 /-- **The homotopy groups of the homotopy fibre are those of the homotopy pullback**, if the image
 of the base point is a terminal object of `Y₀`. -/
-theorem fibreToSq_bijective (φ : X ⟶ Y) (c : X.obj (op ⦋0⦌))
+theorem fibreToSq_bijective [Finite N] (φ : X ⟶ Y) (c : X.obj (op ⦋0⦌))
     (hc : IsTerminal ((φ.app (op ⦋0⦌)).toFunctor.obj c)) :
     Function.Bijective (HomotopyGroup.map (N := N) (fibreToSq φ c) (fibreToSq_basepoint φ c)) := by
   obtain ⟨H, h₀, h₁, h₂⟩ := exists_contraction hc
@@ -495,35 +498,6 @@ end Square
 section Small
 
 universe w u'
-
-/-- A self-map homotopic to the identity with small image makes the homotopy groups small. -/
-theorem small_homotopyGroup_of_homotopic {N : Type} [Fintype N] {W : Type*} [TopologicalSpace W]
-    (R : C(W, W)) (H : R.Homotopic (ContinuousMap.id _)) [Small.{w} (Set.range R)] (x : W) :
-    Small.{w} (HomotopyGroup N W x) := by
-  let p : C(W, Set.range R) := ⟨Set.rangeFactorization R, by fun_prop⟩
-  let i : C(Set.range R, W) := ⟨Subtype.val, continuous_subtypeVal⟩
-  have := small_homotopyGroup.{w} (N := N) (Set.range R) (p x)
-  let e : ContinuousMap.HomotopyEquiv W W := ⟨R, ContinuousMap.id _, H, H⟩
-  have he := HomotopyGroup.map_bijective_of_homotopyEquiv (N := N) e x
-  refine small_of_injective (f := HomotopyGroup.map (N := N) p rfl) fun a b hab ↦ he.injective ?_
-  have key : ∀ c : HomotopyGroup N W x,
-      HomotopyGroup.map (N := N) e.toFun (rfl : e.toFun x = e.toFun x) c =
-        HomotopyGroup.map i (rfl : i (p x) = R x) (HomotopyGroup.map p rfl c) := fun c ↦ by
-    rw [HomotopyGroup.map_comp_apply]
-    exact HomotopyGroup.map_congr rfl _ _ c
-  rw [key a, key b, hab]
-
-/-- The realization of a map with levelwise small image has small image. -/
-theorem small_range_toTop {S T : SSet.{u'}} (ρ : S ⟶ T)
-    (h : ∀ n : ℕ, Small.{w} (Set.range (ρ.app (op ⦋n⦌)))) :
-    Small.{w} (Set.range (SSet.toTop.map ρ).hom) := by
-  let g : (Σ n : ℕ, (Set.range (ρ.app (op ⦋n⦌))) × Convexity.StdSimplex ℝ (Fin (n + 1))) →
-    SSet.toTop.obj T := fun z ↦ SSet.toTopObjMk z.2.1.1 z.2.2
-  have : Small.{w} (Set.range g) := small_range g
-  suffices h : Set.range (SSet.toTop.map ρ).hom ⊆ Set.range g from small_subset h
-  rintro _ ⟨p, rfl⟩
-  obtain ⟨n, x, t, rfl⟩ := SSet.exists_toTopObjMk p
-  exact ⟨⟨n, ⟨_, x, rfl⟩, t⟩, (SSet.toTop_map_toTopObjMk ρ x t).symm⟩
 
 /-- The map of homotopy pullbacks of maps with small images has small image. -/
 theorem small_range_hPullbackMap {E K Z E' K' Z' : Type*} [TopologicalSpace E] [TopologicalSpace K]

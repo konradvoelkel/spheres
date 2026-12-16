@@ -12,8 +12,8 @@ definitions behind the `c2_unstable` atlas (SPEC §5.8), on mathlib and TauCeti 
 
 For based `G`-spaces `(Y, y₀)` and `(X, x₀)`, `x₀` fixed, the based `G`-maps `Y → X` form a subspace
 `BasedEquivariantMaps G Y y₀ X x₀` of `C(Y, X)` (compact-open topology): the `G`-fixed points of the
-based mapping space `Map_*(Y, X)`, on which `G` acts by conjugation. Its homotopy group at the constant
-map,
+based mapping space `Map_*(Y, X)`, on which `G` acts by conjugation. Its homotopy group at the
+constant map,
 
 `EquivariantHomotopyGroup G Y y₀ X x₀ N = π_N (Map_*(Y, X)^G)`,
 
@@ -21,9 +21,9 @@ is, by the exponential law, the set of `G`-homotopy classes of based `G`-maps `S
 `S^N = I^N / ∂I^N` carries the trivial action. So for a representation sphere `Y = S^W`,
 `π_N (Map_*(S^W, X)^G) = [S^{N + W}, X]^G_* = π^G_{N + W}(X)`. The definition is mathlib's
 `HomotopyGroup` of a space, as for the classical `πᵢ(Sⁿ)` (`SpherePi`), so the group structure
-(`N` nonempty: concatenation along a cube coordinate with trivial action), its commutativity (`N` with
-two elements) and functoriality (TauCeti's `HomotopyGroup.map`, `mapHom`) come for free. The sign
-coordinates of `S^W` carry no such structure: `[S^{bσ}, X]^{C₂}_*` is only a pointed set.
+(`N` nonempty: concatenation along a cube coordinate with trivial action), its commutativity (`N`
+with two elements) and functoriality (TauCeti's `HomotopyGroup.map`, `mapHom`) come for free. The
+sign coordinates of `S^W` carry no such structure: `[S^{bσ}, X]^{C₂}_*` is only a pointed set.
 
 Evaluation at a `G`-fixed point `y₁` of `Y` sends a based `G`-map to a point of `X^G`
 (`BasedEquivariantMaps.evalFixed`); on homotopy groups it is the fixed-point map whenever
@@ -34,21 +34,23 @@ Evaluation at a `G`-fixed point `y₁` of `Y` sends a based `G`-map to a point o
 `C₂` is the group `ℤˣ = {±1}`; `σ = -1` acts on the sign representation by `-1`. The representation
 sphere `S^{m + nσ}` is the unit sphere of `ℝ^{nσ} ⊕ ℝ^{m+1}` (`RepSphere m n`), the sign coordinates
 first and the trivial ones last; it is the one-point compactification of `ℝ^m ⊕ ℝ^{nσ}` by
-stereographic projection from its base point, the last basis vector (`RepSphere.pt`), as in TauCeti's
-spheres. Hence:
+stereographic projection from its base point, the last basis vector (`RepSphere.pt`), as in
+TauCeti's spheres. Hence:
 
 * its fixed points are the unit sphere of the trivial summand, TauCeti's `Sᵐ`, with the base points
   matching (`RepSphere.fixedPointsHomeomorph`);
 * forgetting the action, it is TauCeti's `Sⁿ⁺ᵐ`, with the base points matching
   (`RepSphere.underlyingHomeomorph`).
 
-The atlas indexes like motivic spheres: `S^{p,q} = S^{(p-q) + qσ}` (`RepSphere (p - q) q`, `q ≤ p`) and
+The atlas indexes like motivic spheres: `S^{p,q} = S^{(p-q) + qσ}` (`RepSphere (p - q) q`, `q ≤ p`)
+and
 
-`C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_* = π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`,
+`C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_* = π_{a-b}(Map_*(S^{bσ},
+S^{p,q})^{C₂})`,
 
 a group for `a - b ≥ 1` and abelian for `a - b ≥ 2`. The fixed-point map
-`c2FixedPoints p q a b : C2Pi p q a b → π_{a-b}(S^{p-q})` restricts a map to fixed points: `(S^{bσ})^{C₂}`
-is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
+`c2FixedPoints p q a b : C2Pi p q a b → π_{a-b}(S^{p-q})` restricts a map to fixed points:
+`(S^{bσ})^{C₂}` is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a homomorphism (`c2FixedPointsHom`).
 
 `RepSphereSmash.lean` proves `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres;
@@ -56,7 +58,8 @@ is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv`); `EquivariantHomotopy.lean` adds that these
 are the `C₂`-homotopy classes, that the group law is the pinch, and the underlying map to `πₐ(Sᵖ)`;
 `EquivariantSuspension.lean` the trivial and sign suspensions.
-`EquivariantStable.lean` defines the stable stems `C2StablePi s w` as the colimit under the `ρ`-suspension.
+`EquivariantStable.lean` defines the stable stems `C2StablePi s w` as the colimit under the
+`ρ`-suspension.
 
 ## References
 
@@ -90,9 +93,9 @@ def BasedEquivariantMaps.const (hx₀ : x₀ ∈ fixedPoints G X) : BasedEquivar
   ⟨ContinuousMap.const Y x₀, rfl, fun g _ => (hx₀ g).symm⟩
 
 variable (G Y y₀ X x₀) in
-/-- `π_N (Map_*(Y, X)^G)`, the homotopy group of the space of based `G`-maps at the constant map: the
-`G`-homotopy classes of based `G`-maps `S^N ∧ Y → X`, `S^N = I^N / ∂I^N` with trivial action. For a
-representation sphere `Y = S^W` it is `π^G_{N + W}(X)`. -/
+/-- `π_N (Map_*(Y, X)^G)`, the homotopy group of the space of based `G`-maps at the constant map:
+the `G`-homotopy classes of based `G`-maps `S^N ∧ Y → X`, `S^N = I^N / ∂I^N` with trivial action.
+For a representation sphere `Y = S^W` it is `π^G_{N + W}(X)`. -/
 abbrev EquivariantHomotopyGroup (N : Type*) (hx₀ : x₀ ∈ fixedPoints G X) : Type _ :=
   HomotopyGroup N (BasedEquivariantMaps G Y y₀ X x₀) (BasedEquivariantMaps.const hx₀)
 
@@ -207,13 +210,14 @@ instance : ContinuousConstSMul C₂ (RepSphere m n) where
     exact homeomorphSphere.symm.continuous.comp (continuous_induced_rng.2 this)
 
 variable (m n) in
-/-- The base point of `S^{m + nσ}`: the last basis vector, the point at infinity of `ℝ^m ⊕ ℝ^{nσ}`. -/
+/-- The base point of `S^{m + nσ}`: the last basis vector, the point at infinity of
+`ℝ^m ⊕ ℝ^{nσ}`. -/
 noncomputable def pt : RepSphere m n :=
   toSphere.symm ⟨EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩
 
 variable (m n) in
-/-- The antipode of the base point, the origin of `ℝ^m ⊕ ℝ^{nσ}`: with `pt` it spans the fixed points
-`S⁰` of `S^{nσ}`. -/
+/-- The antipode of the base point, the origin of `ℝ^m ⊕ ℝ^{nσ}`: with `pt` it spans the fixed
+points `S⁰` of `S^{nσ}`. -/
 noncomputable def southPole : RepSphere m n :=
   toSphere.symm ⟨-EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩
 
@@ -289,7 +293,8 @@ theorem fixedPointsHomeomorph_pt :
 in order. -/
 noncomputable def underlyingHomeomorph (m n : ℕ) : RepSphere m n ≃ₜ Sphere (n + m) :=
   homeomorphSphere.trans
-    ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finSumFinEquiv (m := n) (n := m + 1))).toHomeomorph.subtype
+    ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+      (finSumFinEquiv (m := n) (n := m + 1))).toHomeomorph.subtype
       fun x => by simp)
 
 theorem underlyingHomeomorph_pt : underlyingHomeomorph m n (pt m n) = Sphere.pt (n + m) := by
@@ -300,9 +305,9 @@ end RepSphere
 
 /-! ## The groups `π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map -/
 
-/-- `π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_*`, as `π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`, for
-`b ≤ a` and `q ≤ p`: a group for `a - b ≥ 1` (`[NeZero (a - b)]`), abelian for `a - b ≥ 2`, and only a
-pointed set for `a = b`. -/
+/-- `π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_*`, as `π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`,
+for `b ≤ a` and `q ≤ p`: a group for `a - b ≥ 1` (`[NeZero (a - b)]`), abelian for `a - b ≥ 2`, and
+only a pointed set for `a = b`. -/
 abbrev C2Pi (p q a b : ℕ) : Type :=
   EquivariantHomotopyGroup C₂ (RepSphere 0 b) (RepSphere.pt 0 b) (RepSphere (p - q) q)
     (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints

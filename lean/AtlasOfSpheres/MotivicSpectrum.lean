@@ -10,9 +10,10 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * `MotSpectrumOn S`: the sequential spectra (`ForMathlib/CategoryTheory/SequentialSpectrum.lean`) of
-  the suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ` (`MotSpaceFtOn.suspP1`), that is the `S¹ ∧ 𝔾ₘ`-spectra of pointed motivic spaces over `S`, sequences `E_n`
-  with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`, and their maps (a category). With
-  `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` (not formalized, not used) these are the `ℙ¹`-spectra of the literature.
+  the suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ` (`MotSpaceFtOn.suspP1`), that is the `S¹ ∧ 𝔾ₘ`-spectra of
+  pointed motivic spaces over `S`, sequences `E_n` with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`,
+  and their maps (a category). With `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` (not formalized, not used) these are the
+  `ℙ¹`-spectra of the literature.
 * `MotSpectrumOn.stablePi E s w`: the homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)`,
   the colimit along the suspension maps of the structure maps (`MotivicSuspensionMap.lean`), in
   the Nisnevich sheaves of abelian groups on `Sm/S`; a functor of the spectrum
@@ -21,7 +22,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `MotSpectrumOn.sphere S`: the sphere spectrum `(S^{0,0}, S^{2,1}, S^{4,2}, …)` with the
   associativity of the smash product as structure maps, and
   `motivicStablePi_eq_stablePi_sphere`: `π_{s,w}(𝟙)` of `MotivicStable.lean` is its homotopy
-  sheaf, by definition. The suspension spectrum of a pointed space is `SequentialSpectrum.suspension`.
+  sheaf, by definition. The suspension spectrum of a pointed space is
+  `SequentialSpectrum.suspension`.
 * `MotSpectrumOn.piIsomorphisms S`: the maps of spectra that induce isomorphisms of all
   `π_{s,w}`.
 * `MotSpectrumOn.SH S`: **the stable motivic homotopy category**, defined as the localization of
@@ -37,12 +39,12 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 `SH(S)` is a definition. It inverts the maps that induce isomorphisms of homotopy *sheaves*, while
 the fibrant spaces here satisfy descent for distinguished squares only. The two fit together over a
 noetherian base of finite dimension, such as a field; over another base this could be a further
-localization (our argument; no source was checked for it). That it is the stable motivic homotopy category of the literature rests
-on the statement that the stable equivalences of `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms
-(Jardine, *Motivic symmetric spectra*; not checked against a locator here, and not formalized:
-there is no model structure on the spectra), and on what the unstable sheaves rest on
-(`MotivicHomotopy.lean`). Not formalized: that the morphisms of `SH(S)` form small sets (they
-live one universe up), any structure on `SH(S)` (triangulated, monoidal, the suspensions
+localization (our argument; no source was checked for it). That it is the stable motivic homotopy
+category of the literature rests on the statement that the stable equivalences of `ℙ¹`-spectra are
+the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*; not checked against a locator
+here, and not formalized: there is no model structure on the spectra), and on what the unstable
+sheaves rest on (`MotivicHomotopy.lean`). Not formalized: that the morphisms of `SH(S)` form small
+sets (they live one universe up), any structure on `SH(S)` (triangulated, monoidal, the suspensions
 `Σ^{s,w}`), and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]_{SH(S)}`.
 -/
 

@@ -24,8 +24,8 @@ pointed spaces these are the classical sequential (pre)spectra.
   `C` has and `T` preserves; the functors `ev T n` preserve them.
 * `SequentialSpectrum.suspension X`: the suspension spectrum `X, T X, T (T X), …`.
 * `SequentialSpectrum.free`, `SequentialSpectrum.freeAdjunction`: the free spectrum on an object in
-  degree `n`, left adjoint to `ev T n`. It is the initial object below degree `n`; initial objects `Z`
-  and `T Z` are given as data, so that a particular one can be chosen.
+  degree `n`, left adjoint to `ev T n`. It is the initial object below degree `n`; initial objects
+  `Z` and `T Z` are given as data, so that a particular one can be chosen.
 
 ## Tags
 

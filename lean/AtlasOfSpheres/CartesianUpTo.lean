@@ -380,25 +380,9 @@ theorem IsPartialLift.exists_union [Finite N] {φ : C(I × (N → I), Y)} {M : �
   have hmem := gridMap_mem hM ha₂.le fun o ↦ (ha₃ o).2.le
   have hinv {x} := gridMap_gridInv (x := x) hM ha₂.le fun o ↦ (ha₃ o).2.le
   have hbox {x} := gridMap_mem_gridBox (x := x) hM ha₂.le fun o ↦ (ha₃ o).2.le
-  -- The top face of the prism is the cell with the first index `a.1 + 1`.
-  have htop (z) : gridMap M a (1, z) ∈ gridCell M (a.1 + 1, a.2) := by
-    refine ⟨?_, (hmem _).2⟩
-    have h1 : (M : ℝ) * (gridMap M a (1, z)).1 = ((a.1 + 1) / 2 : ℕ) := by
-      refine (mul_gridPt hM ha₂.le 1).trans ?_
-      have h2 : (a.1 + 1) / 2 = a.1 / 2 + a.1 % 2 := by omega
-      rw [h2]
-      simp
-    have h2 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
-    exact ⟨h1.ge, h2 ▸ h1.le⟩
+  have htop (z) := gridMap_one_mem_gridCell ha z
   have htop' {x} (hx : x ∈ gridCell M a) (hx' : x ∈ gridCell M (a.1 + 1, a.2)) :
-      gridInv M a x = (1, (gridInv M a x).2) := by
-    refine Prod.ext (Subtype.ext ((gridCoord_of_mem hx.1).trans ?_)) rfl
-    have h1 : M * (x.1 : ℝ) = ((a.1 + 1) / 2 : ℕ) := by
-      have h2 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
-      exact le_antisymm (h2 ▸ hx'.1.2) hx'.1.1
-    have h2 : (a.1 + 1) / 2 = a.1 / 2 + 1 := by omega
-    rw [h1, h2]
-    simp
+      gridInv M a x = (1, (gridInv M a x).2) := Prod.ext (gridInv_fst_eq_one ha hx hx') rfl
   have hcell {W : Set Y} (h : ∀ x, φ (gridMap M a x) ∈ W) : gridCell M a ⊆ φ ⁻¹' W := fun x hx ↦ by
     simpa [hinv hx] using h (gridInv M a x)
   have hface {W : Set Y} (h : ∀ z, φ (gridMap M a (1, z)) ∈ W) {x} (hx : x ∈ gridCell M a)
@@ -504,19 +488,14 @@ theorem exists_lift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV :
     (exists_mem_gridCell hM x).imp id fun ⟨a, ha, hxa⟩ ↦ mem_biUnion (hC.2 ha) hxa
   refine ⟨⟨Ψ, continuousOn_univ.1 (h.continuousOn.mono fun x _ ↦ huniv x)⟩,
     fun x ↦ h.endpoint_eq x (huniv x), h', fun W hW hφW z ↦ ?_⟩
-  have hz (o) : ∃ c, z o ∈ gridSeg M c := by
-    by_cases h0 : z o = 0
-    · exact ⟨0, by simp [gridSeg, h0]⟩
-    · exact (exists_mem_gridSeg hM h0).imp fun c hc ↦ hc.2.2
-  choose c hc using hz
-  have h2 : (2 * M + 1) / 2 = M := by omega
-  refine h.mem_pathsIn W hW (2 * M, c) (fun x hx ↦ ?_) _ (huniv _) ⟨by simp [gridSeg, h2], hc⟩
-  have hx1 : x.1 = 1 := by
-    have h3 := hx.1.1
-    have hM' : (0 : ℝ) < M := by exact_mod_cast hM
-    simp only [Nat.mul_div_cancel_left M two_pos] at h3
-    exact le_antisymm x.1.2.2 ((le_mul_iff_one_le_right hM').1 h3)
-  simpa [← hx1] using hφW x.2
+  obtain ⟨a, hza, ha⟩ := exists_gridCell_subset_top hM z
+  exact h.mem_pathsIn W hW a (fun x hx ↦ by simpa [← ha x hx] using hφW x.2) _ (huniv _) hza
+
+omit [TopologicalSpace X] [TopologicalSpace Y] in
+/-- The top face meets the bottom and the sides in its boundary. -/
+private theorem mem_boundary_of_one_mem_openBox {N : Type*} {z : N → I}
+    (h : ((1 : I), z) ∈ openBox N) : z ∈ Cube.boundary N :=
+  (mem_cylinderExtensionDomain_iff.1 h).resolve_left one_ne_zero
 
 /-- Contract the prescribed paths `ψ`, and extend this homotopy of the bottom and the sides to the
 cube, inside `U` on the top face. -/
@@ -526,7 +505,6 @@ theorem exists_homotopy_contracting [Finite N] (φ : C(I × (N → I), Y)) (hφU
     (hψU : ∀ z ∈ Cube.boundary N, ψ (1, z) ∈ pathsIn p U) :
     ∃ G : C(I × (I × (N → I)), Y), (∀ x, G (0, x) = φ x) ∧ (∀ t z, G (t, (1, z)) ∈ U) ∧
       ∀ t, ∀ x ∈ openBox N, G (t, x) = (ψ x).1.2 (σ t) := by
-  classical
   have hbox {z : N → I} (hz : z ∈ Cube.boundary N) : ((1 : I), z) ∈ openBox N :=
     mem_cylinderExtensionDomain_of_mem hz
   have hψc : Continuous fun x : openBox N ↦ ψ x := continuousOn_iff_continuous_domRestrict.1 hψ
@@ -542,21 +520,9 @@ theorem exists_homotopy_contracting [Finite N] (φ : C(I × (N → I), Y)) (hφU
     ⟨fun q ↦ ⟨(ψ (1, q.2)).1.2 (σ q.1), hψU q.2 q.2.2 _⟩, hpath'.subtype_mk _⟩
     fun z ↦ Subtype.ext (by simpa using hψφ _ (hbox z.2))
   -- The homotopy on the whole boundary of the cube.
-  let L : I × (I × (N → I)) → Y := ({q | q.2.1 = 1} : Set (I × (I × (N → I)))).piecewise
-    (fun q ↦ K (q.1, q.2.2)) fun q ↦ (ψ q.2).1.2 (σ q.1)
-  have hL₁ (t z) : L (t, (1, z)) = K (t, z) := piecewise_eq_of_mem _ _ _ rfl
-  have hL₂ (t) {x} (hx : x ∈ openBox N) : L (t, x) = (ψ x).1.2 (σ t) := by
-    by_cases h : x.1 = 1
-    · obtain ⟨s, z⟩ := x
-      obtain rfl : s = 1 := h
-      have hz : z ∈ Cube.boundary N :=
-        (mem_cylinderExtensionDomain_iff.1 hx).resolve_left one_ne_zero
-      exact (hL₁ t z).trans (congrArg Subtype.val (hK t ⟨z, hz⟩))
-    · exact piecewise_eq_of_notMem _ _ _ h
   have hbd : ∀ x ∈ Cube.prodBoundary N, x.1 = 1 ∨ x ∈ openBox N := by
     rintro x ((h | h) | h)
     exacts [.inr (.inl h), .inl h, .inr (.inr h)]
-  have hcl : IsClosed {q : I × (I × (N → I)) | q.2.1 = 1} := isClosed_eq (by fun_prop) (by fun_prop)
   have hKc : Continuous fun q : I × (I × (N → I)) ↦ (K (q.1, q.2.2) : Y) := by fun_prop
   have hpath'' : Continuous fun q : {q : I × (I × (N → I)) | q.2 ∈ openBox N} ↦
       (ψ q.1.2).1.2 (σ q.1.1) := hpath.comp
@@ -564,12 +530,12 @@ theorem exists_homotopy_contracting [Finite N] (φ : C(I × (N → I), Y)) (hφU
     (f := fun q : {q : I × (I × (N → I)) | q.2 ∈ openBox N} ↦ (q.1.1, ⟨q.1.2, q.2⟩)) (by fun_prop)
   have hpath₃ : ContinuousOn (fun q : I × (I × (N → I)) ↦ (ψ q.2).1.2 (σ q.1))
       {q | q.2 ∈ openBox N} := continuousOn_iff_continuous_domRestrict.2 hpath''
-  have hLc : ContinuousOn L ({q | q.2.1 = 1} ∪ {q | q.2 ∈ openBox N}) := by
-    refine continuousOn_piecewise_union hcl ((isClosed_openBox N).preimage continuous_snd)
-      hKc.continuousOn hpath₃ fun q hq hq' ↦ ?_
-    obtain ⟨t, s, z⟩ := q
-    obtain rfl : s = 1 := hq
-    exact (hL₁ t z).symm.trans (hL₂ t hq')
+  obtain ⟨L, hLc, hL₁, hL₂⟩ := exists_continuousOn_union
+    (A := {q : I × (I × (N → I)) | q.2.1 = 1}) (isClosed_eq (by fun_prop) (by fun_prop))
+    ((isClosed_openBox N).preimage continuous_snd) hKc.continuousOn hpath₃ fun q hq hq' ↦ by
+      obtain ⟨t, s, z⟩ := q
+      obtain rfl : s = 1 := hq
+      exact congrArg Subtype.val (hK t ⟨z, mem_boundary_of_one_mem_openBox hq'⟩)
   have hbdc : IsClosed (Cube.prodBoundary N) :=
     HasHomotopyExtensionProperty.isClosed hasHomotopyExtensionProperty_prodBoundary
   obtain ⟨G, hG₀, hG⟩ := HasHomotopyExtensionProperty.exists_extension_of_isClosed
@@ -579,12 +545,100 @@ theorem exists_homotopy_contracting [Finite N] (φ : C(I × (N → I), Y)) (hφU
       rintro ⟨⟨s, z⟩, hx⟩
       rcases hbd _ hx with h | h
       · obtain rfl : s = 1 := h
-        exact (hL₁ 0 z).trans (congrArg Subtype.val (hK₀ z))
-      · exact (hL₂ 0 h).trans (by simpa using hψφ _ h))
+        exact (hL₁ (x := (0, (1, z))) rfl).trans (congrArg Subtype.val (hK₀ z))
+      · exact (hL₂ (x := (0, (s, z))) h).trans (by simpa using hψφ _ h))
   refine ⟨G, hG₀, fun t z ↦ ?_, fun t x hx ↦ ?_⟩
-  · have h : G (t, (1, z)) = K (t, z) := (hG t ⟨(1, z), .inl (.inr rfl)⟩).trans (hL₁ t z)
+  · have h : G (t, (1, z)) = K (t, z) := (hG t ⟨(1, z), .inl (.inr rfl)⟩).trans (hL₁ rfl)
     exact h ▸ (K (t, z)).2
-  · exact (hG t ⟨x, hx.elim (fun h ↦ .inl (.inl h)) .inr⟩).trans (hL₂ t hx)
+  · exact (hG t ⟨x, hx.elim (fun h ↦ .inl (.inl h)) .inr⟩).trans (hL₂ hx)
+
+/-- Contracting the paths of `ψ` is continuous in both variables. -/
+private theorem continuousOn_shrinkHomotopy {T : Type*} [TopologicalSpace T] {D : Set T}
+    {ψ : T → MappingPathSpace p} (hψ : ContinuousOn ψ D) :
+    ContinuousOn (fun q : I × T ↦ MappingPathSpace.shrinkHomotopy p (q.1, ψ q.2))
+      {q | q.2 ∈ D} :=
+  (MappingPathSpace.shrinkHomotopy p).continuous.comp_continuousOn
+    (continuousOn_fst.prodMk (hψ.comp continuousOn_snd fun _ ↦ id))
+
+private theorem shrinkHomotopy_zero (w : MappingPathSpace p) :
+    MappingPathSpace.shrinkHomotopy p (0, w) =
+      MappingPathSpace.incl p (MappingPathSpace.proj p w) :=
+  (MappingPathSpace.shrinkHomotopy p).map_zero_left _
+
+private theorem endpoint_shrinkHomotopy (t : I) (w : MappingPathSpace p) :
+    MappingPathSpace.endpoint p (MappingPathSpace.shrinkHomotopy p (t, w)) = w.1.2 t := by
+  rw [MappingPathSpace.endpoint_apply, MappingPathSpace.shrinkHomotopy_path, mul_one]
+
+/-- `exists_lift_of_contracting` on the top face: lift the homotopy `g` inside `U`, with the lift
+`f` at the beginning and the contraction of the paths `ψ` on the boundary. -/
+private theorem exists_lift_top_of_contracting [Finite N] (g : C(I × (N → I), Y))
+    (hg : ∀ q, g q ∈ U) {ψ : (N → I) → MappingPathSpace p}
+    (hψ : ContinuousOn ψ (Cube.boundary N)) (hψU : ∀ z ∈ Cube.boundary N, ψ z ∈ pathsIn p U)
+    (hgψ : ∀ t, ∀ z ∈ Cube.boundary N, g (t, z) = (ψ z).1.2 t)
+    (f : C(N → I, MappingPathSpace p)) (h₁ : ∀ z, MappingPathSpace.endpoint p (f z) = g (0, z))
+    (h₂ : ∀ z ∈ Cube.boundary N, f z = MappingPathSpace.incl p (MappingPathSpace.proj p (ψ z)))
+    (h₃ : ∀ z, f z ∈ pathsIn p U) :
+    ∃ Λ : C(I × (N → I), MappingPathSpace p), (∀ q, MappingPathSpace.endpoint p (Λ q) = g q) ∧
+      (∀ z, Λ (0, z) = f z) ∧ (∀ t, ∀ z ∈ Cube.boundary N,
+        Λ (t, z) = MappingPathSpace.shrinkHomotopy p (t, ψ z)) ∧ ∀ q, Λ q ∈ pathsIn p U := by
+  obtain ⟨χ, hχc, hχ₁, hχ₂⟩ := exists_continuousOn_union (A := {q : I × (N → I) | q.1 = 0})
+    (D := {q | q.2 ∈ Cube.boundary N}) (f := fun q ↦ f q.2)
+    (g := fun q ↦ MappingPathSpace.shrinkHomotopy p (q.1, ψ q.2))
+    (isClosed_eq (by fun_prop) (by fun_prop)) (Cube.isClosed_boundary.preimage continuous_snd)
+    (Continuous.continuousOn (by fun_prop)) (continuousOn_shrinkHomotopy hψ) fun q hq hq' ↦ by
+      obtain ⟨t, z⟩ := q
+      obtain rfl : t = 0 := hq
+      exact (h₂ z hq').trans (shrinkHomotopy_zero _).symm
+  obtain ⟨Λ, hΛ₁, hΛ₂, hΛ₃⟩ := exists_lift_pathsIn (W := U) (ψ := χ) g hg hχc
+    (by
+      rintro ⟨t, z⟩ (h | h)
+      · obtain rfl : t = 0 := h
+        rw [hχ₁ rfl, h₁]
+      · rw [hχ₂ h, endpoint_shrinkHomotopy, hgψ t z h])
+    (by
+      rintro ⟨t, z⟩ (h | h)
+      · rw [hχ₁ h]
+        exact h₃ z
+      · rw [hχ₂ h]
+        exact fun s ↦ hψU z h (t * s))
+  exact ⟨Λ, hΛ₁, fun z ↦ (hΛ₂ _ (zero_mem_cylinderExtensionDomain z)).trans (hχ₁ rfl),
+    fun t z hz ↦ (hΛ₂ _ (mem_cylinderExtensionDomain_of_mem hz)).trans (hχ₂ hz), hΛ₃⟩
+
+/-- Lift a homotopy `g` of the cube, with a prescribed lift at its beginning and over the whole
+boundary of the cube. -/
+private theorem exists_lift_homotopy_prodBoundary [Finite N] (g : C(I × (I × (N → I)), Y))
+    {χ : I × (I × (N → I)) → MappingPathSpace p}
+    (hχ : ContinuousOn χ ({q | q.1 = 0} ∪ {q | q.2.1 = 1 ∨ q.2 ∈ openBox N}))
+    (h₀ : ∀ x, MappingPathSpace.endpoint p (χ (0, x)) = g (0, x))
+    (h : ∀ t x, x.1 = 1 ∨ x ∈ openBox N → MappingPathSpace.endpoint p (χ (t, x)) = g (t, x)) :
+    ∃ Ψ : C(I × (N → I), MappingPathSpace p),
+      (∀ x, MappingPathSpace.endpoint p (Ψ x) = g (1, x)) ∧
+      ∀ x, x.1 = 1 ∨ x ∈ openBox N → Ψ x = χ (1, x) := by
+  let e := piOptionEquivProdHomeomorph fun _ : Option N ↦ I
+  have he {y : Option N → I} (hy : y ∈ Cube.boundary (Option N)) :
+      (e y).1 = 1 ∨ e y ∈ openBox N := by
+    rcases Cube.boundary_option_iff.1 hy with (h | h) | h
+    exacts [.inr (.inl h), .inl h, .inr (.inr h)]
+  have he' {x : I × (N → I)} (hx : x.1 = 1 ∨ x ∈ openBox N) :
+      e.symm x ∈ Cube.boundary (Option N) := by
+    refine Cube.boundary_option_iff.2 ?_
+    rcases hx with h | h | h
+    exacts [.inl (.inr h), .inl (.inl h), .inr h]
+  obtain ⟨Θ, hΘ₁, hΘ₂, -⟩ := exists_lift_pathsIn (W := univ) (N := Option N)
+    (ψ := fun q ↦ χ (q.1, e q.2))
+    (g.comp ⟨fun q : I × (Option N → I) ↦ (q.1, e q.2), by fun_prop⟩) (fun _ ↦ mem_univ _)
+    (hχ.comp (f := fun q : I × (Option N → I) ↦ (q.1, e q.2))
+      (Continuous.continuousOn (by fun_prop)) fun q hq ↦ hq.imp id he)
+    (by
+      rintro ⟨t, y⟩ (ht | hy)
+      · obtain rfl : t = 0 := ht
+        exact h₀ _
+      · exact h t _ (he hy))
+    fun _ _ ↦ mem_pathsIn_univ _
+  refine ⟨Θ.comp ⟨fun x ↦ (1, e.symm x), by fun_prop⟩, fun x ↦ (hΘ₁ _).trans ?_,
+    fun x hx ↦ (hΘ₂ _ (mem_cylinderExtensionDomain_of_mem (he' hx))).trans ?_⟩
+  · simp
+  · simp only [Homeomorph.apply_symm_apply]
 
 /-- Undo the homotopy of `exists_homotopy_contracting`: a lift of its end gives a lift of its
 beginning, by relative homotopy lifting, first on the top face and then on the cube. -/
@@ -599,139 +653,54 @@ theorem exists_lift_of_contracting [Finite N] (G : C(I × (I × (N → I)), Y))
     (h₃ : ∀ z, Ψ₁ (1, z) ∈ pathsIn p U) :
     ∃ Ψ : C(I × (N → I), MappingPathSpace p), (∀ x, MappingPathSpace.endpoint p (Ψ x) = G (0, x)) ∧
       (∀ x ∈ openBox N, Ψ x = ψ x) ∧ ∀ z, Ψ (1, z) ∈ pathsIn p U := by
-  classical
   have hbox {z : N → I} (hz : z ∈ Cube.boundary N) : ((1 : I), z) ∈ openBox N :=
     mem_cylinderExtensionDomain_of_mem hz
-  have hshrink : ContinuousOn (fun q : I × (I × (N → I)) ↦
-      MappingPathSpace.shrinkHomotopy p (q.1, ψ q.2)) {q | q.2 ∈ openBox N} :=
-    (MappingPathSpace.shrinkHomotopy p).continuous.comp_continuousOn
-      (continuousOn_fst.prodMk (hψ.comp continuousOn_snd fun _ ↦ id))
-  have hshrink₀ (x) : MappingPathSpace.shrinkHomotopy p (0, ψ x) =
-      MappingPathSpace.incl p (MappingPathSpace.proj p (ψ x)) :=
-    (MappingPathSpace.shrinkHomotopy p).map_zero_left _
-  have hend (t) {x} (hx : x ∈ openBox N) : MappingPathSpace.endpoint p
-      (MappingPathSpace.shrinkHomotopy p (t, ψ x)) = G (σ t, x) := by
-    rw [hG₂ _ _ hx, symm_symm, MappingPathSpace.endpoint_apply,
-      MappingPathSpace.shrinkHomotopy_path, mul_one]
+  have hG₂' (t) {x} (hx : x ∈ openBox N) : G (σ t, x) = (ψ x).1.2 t := by
+    rw [hG₂ _ _ hx, symm_symm]
   -- The top face, inside `U`.
-  let A : Set (I × (N → I)) := {q | q.1 = 0}
-  let ψt : I × (N → I) → MappingPathSpace p := A.piecewise (fun q ↦ Ψ₁ (1, q.2))
-    fun q ↦ MappingPathSpace.shrinkHomotopy p (q.1, ψ (1, q.2))
-  have hψt₀ (z) : ψt (0, z) = Ψ₁ (1, z) := piecewise_eq_of_mem _ _ _ rfl
-  have hψt (t) {z} (hz : z ∈ Cube.boundary N) :
-      ψt (t, z) = MappingPathSpace.shrinkHomotopy p (t, ψ (1, z)) := by
-    by_cases h : t = 0
-    · rw [h, hψt₀, h₂ _ (hbox hz), hshrink₀]
-    · exact piecewise_eq_of_notMem _ _ _ h
-  have hA : IsClosed A := isClosed_eq (by fun_prop) (by fun_prop)
-  have hΨ₁c : Continuous fun q : I × (N → I) ↦ Ψ₁ (1, q.2) := by fun_prop
-  have hshrink' : ContinuousOn (fun q : I × (N → I) ↦
-      MappingPathSpace.shrinkHomotopy p (q.1, ψ (1, q.2))) {q | q.2 ∈ Cube.boundary N} :=
-    hshrink.comp (f := fun q : I × (N → I) ↦ (q.1, ((1 : I), q.2)))
-      (Continuous.continuousOn (by fun_prop)) fun q hq ↦ hbox hq
-  have hψtc : ContinuousOn ψt (A ∪ {q | q.2 ∈ Cube.boundary N}) :=
-    continuousOn_piecewise_union hA (Cube.isClosed_boundary.preimage continuous_snd)
-      hΨ₁c.continuousOn hshrink' fun q hq hq' ↦ by
-        obtain ⟨t, z⟩ := q
-        obtain rfl : t = 0 := hq
-        exact (hψt₀ z).symm.trans (hψt 0 hq')
-  obtain ⟨Λ, hΛ₁, hΛ₂, hΛ₃⟩ := exists_lift_pathsIn (W := U) (ψ := ψt)
+  obtain ⟨Λ, hΛ, hΛ₀, hΛψ, hΛU⟩ := exists_lift_top_of_contracting
     (G.comp ⟨fun q : I × (N → I) ↦ (σ q.1, (1, q.2)), by fun_prop⟩) (fun q ↦ hG₁ _ _)
-    hψtc
-    (by
-      rintro ⟨t, z⟩ (h | h)
-      · obtain rfl : t = 0 := h
-        rw [hψt₀, h₁]
-        simp
-      · rw [hψt t h, hend t (hbox h)]
-        rfl)
-    (by
-      rintro ⟨t, z⟩ (h | h)
-      · obtain rfl : t = 0 := h
-        exact hψt₀ z ▸ h₃ z
-      · exact hψt t h ▸ fun s ↦ hψU z h (t * s))
-  -- Now on the whole cube.
-  let B : Set (I × (I × (N → I))) := {q | q.2.1 = 1}
-  let D : Set (I × (I × (N → I))) := {q | q.2 ∈ openBox N}
-  let Z : Set (I × (I × (N → I))) := {q | q.1 = 0}
-  let χ₁ : I × (I × (N → I)) → MappingPathSpace p := B.piecewise (fun q ↦ Λ (q.1, q.2.2))
-    fun q ↦ MappingPathSpace.shrinkHomotopy p (q.1, ψ q.2)
-  have hB : IsClosed B := isClosed_eq (by fun_prop) (by fun_prop)
-  have hD : IsClosed D := (isClosed_openBox N).preimage continuous_snd
-  have hχ₁B (t z) : χ₁ (t, (1, z)) = Λ (t, z) := piecewise_eq_of_mem _ _ _ rfl
-  have hχ₁D (t) {x} (hx : x ∈ openBox N) :
-      χ₁ (t, x) = MappingPathSpace.shrinkHomotopy p (t, ψ x) := by
-    by_cases h : x.1 = 1
-    · obtain ⟨s, z⟩ := x
-      obtain rfl : s = 1 := h
-      have hz : z ∈ Cube.boundary N :=
-        (mem_cylinderExtensionDomain_iff.1 hx).resolve_left one_ne_zero
-      rw [hχ₁B, hΛ₂ _ (mem_cylinderExtensionDomain_of_mem hz), hψt t hz]
-    · exact piecewise_eq_of_notMem _ _ _ h
-  have hχ₁c : ContinuousOn χ₁ (B ∪ D) :=
-    continuousOn_piecewise_union hB hD (Continuous.continuousOn (by fun_prop)) hshrink
-      fun q hq hq' ↦ by
-        obtain ⟨t, s, z⟩ := q
-        obtain rfl : s = 1 := hq
-        exact (hχ₁B t z).symm.trans (hχ₁D t hq')
-  let χ : I × (I × (N → I)) → MappingPathSpace p := Z.piecewise (fun q ↦ Ψ₁ q.2) χ₁
-  have hχ₀ (x) : χ (0, x) = Ψ₁ x := piecewise_eq_of_mem _ _ _ rfl
-  have hχ (t) {x} (hx : x.1 = 1 ∨ x ∈ openBox N) : χ (t, x) = χ₁ (t, x) := by
-    by_cases h : t = 0
-    · subst h
-      rw [hχ₀]
-      rcases hx with h | h
-      · obtain ⟨s, z⟩ := x
-        obtain rfl : s = 1 := h
-        rw [hχ₁B, hΛ₂ _ (zero_mem_cylinderExtensionDomain z), hψt₀]
-      · rw [hχ₁D 0 h, h₂ x h, hshrink₀]
-    · exact piecewise_eq_of_notMem _ _ _ h
-  have hχc : ContinuousOn χ (Z ∪ (B ∪ D)) :=
-    continuousOn_piecewise_union (isClosed_eq (by fun_prop) (by fun_prop)) (hB.union hD)
-      (Continuous.continuousOn (by fun_prop)) hχ₁c fun q hq hq' ↦ by
-        obtain ⟨t, x⟩ := q
-        obtain rfl : t = 0 := hq
-        exact (hχ₀ x).symm.trans (hχ 0 hq')
-  let e := piOptionEquivProdHomeomorph fun _ : Option N ↦ I
-  have he {y : Option N → I} (hy : y ∈ Cube.boundary (Option N)) :
-      (e y).1 = 1 ∨ e y ∈ openBox N := by
-    rcases Cube.boundary_option_iff.1 hy with (h | h) | h
-    exacts [.inr (.inl h), .inl h, .inr (.inr h)]
-  have he' {x : I × (N → I)} (hx : x.1 = 1 ∨ x ∈ openBox N) :
-      e.symm x ∈ Cube.boundary (Option N) := by
-    refine Cube.boundary_option_iff.2 ?_
-    rcases hx with h | h | h
-    exacts [.inl (.inr h), .inl (.inl h), .inr h]
-  obtain ⟨Θ, hΘ₁, hΘ₂, -⟩ := exists_lift_pathsIn (W := univ) (N := Option N)
-    (ψ := fun q ↦ χ (q.1, e q.2))
-    (G.comp ⟨fun q : I × (Option N → I) ↦ (σ q.1, e q.2), by fun_prop⟩)
-    (fun _ ↦ mem_univ _)
-    (hχc.comp (f := fun q : I × (Option N → I) ↦ (q.1, e q.2))
-      (Continuous.continuousOn (by fun_prop)) fun q hq ↦ hq.imp id he)
-    (by
-      rintro ⟨t, y⟩ (h | h)
-      · obtain rfl : t = 0 := h
-        simp only [hχ₀, h₁]
-        simp
-      · simp only [hχ t (he h)]
-        rcases he h with h' | h'
-        · obtain ⟨z, hz⟩ : ∃ z, e y = (1, z) := ⟨(e y).2, Prod.ext h' rfl⟩
-          rw [hz, hχ₁B, hΛ₁]
-          simp [hz]
-        · rw [hχ₁D t h', hend t h']
-          rfl)
-    fun _ _ ↦ mem_pathsIn_univ _
-  have hΘ {x : I × (N → I)} (hx : x.1 = 1 ∨ x ∈ openBox N) : Θ (1, e.symm x) = χ₁ (1, x) := by
-    rw [hΘ₂ _ (mem_cylinderExtensionDomain_of_mem (he' hx))]
-    simp only [Homeomorph.apply_symm_apply]
-    exact hχ 1 hx
-  refine ⟨Θ.comp ⟨fun x ↦ (1, e.symm x), by fun_prop⟩, fun x ↦ ?_, fun x hx ↦ ?_,
-    fun z ↦ ?_⟩
-  · refine (hΘ₁ _).trans ?_
-    simp
-  · refine (hΘ (.inr hx)).trans ((hχ₁D 1 hx).trans ?_)
+    (hψ.comp (f := fun z ↦ ((1 : I), z)) (Continuous.continuousOn (by fun_prop)) fun _ ↦ hbox)
+    hψU (fun t z hz ↦ hG₂' t (hbox hz)) ⟨fun z ↦ Ψ₁ (1, z), by fun_prop⟩
+    (fun z ↦ (h₁ _).trans (by simp)) (fun z hz ↦ h₂ _ (hbox hz)) h₃
+  -- The lift on the whole boundary of the cube.
+  obtain ⟨χ₁, hχ₁c, hχ₁Λ, hχ₁ψ⟩ := exists_continuousOn_union
+    (A := {q : I × (I × (N → I)) | q.2.1 = 1}) (D := {q | q.2 ∈ openBox N})
+    (f := fun q ↦ Λ (q.1, q.2.2)) (g := fun q ↦ MappingPathSpace.shrinkHomotopy p (q.1, ψ q.2))
+    (isClosed_eq (by fun_prop) (by fun_prop)) ((isClosed_openBox N).preimage continuous_snd)
+    (Continuous.continuousOn (by fun_prop)) (continuousOn_shrinkHomotopy hψ) fun q hq hq' ↦ by
+      obtain ⟨t, s, z⟩ := q
+      obtain rfl : s = 1 := hq
+      exact hΛψ t z (mem_boundary_of_one_mem_openBox hq')
+  -- Together with the lift `Ψ₁` at the beginning.
+  obtain ⟨χ, hχc, hχ₀, hχ⟩ := exists_continuousOn_union
+    (A := {q : I × (I × (N → I)) | q.1 = 0}) (f := fun q ↦ Ψ₁ q.2)
+    (isClosed_eq (by fun_prop) (by fun_prop)) ((isClosed_eq (by fun_prop) (by fun_prop)).union
+      ((isClosed_openBox N).preimage continuous_snd))
+    (Continuous.continuousOn (by fun_prop)) hχ₁c fun q hq hq' ↦ by
+      obtain ⟨t, s, z⟩ := q
+      obtain rfl : t = 0 := hq
+      rcases hq' with h | h
+      · obtain rfl : s = 1 := h
+        exact ((hχ₁Λ rfl).trans (hΛ₀ z)).symm
+      · exact (h₂ _ h).trans ((hχ₁ψ h).trans (shrinkHomotopy_zero _)).symm
+  have hχΛ (t z) : χ (t, (1, z)) = Λ (t, z) := (hχ (.inl rfl)).trans (hχ₁Λ rfl)
+  have hχψ (t) {x} (hx : x ∈ openBox N) :
+      χ (t, x) = MappingPathSpace.shrinkHomotopy p (t, ψ x) := (hχ (.inr hx)).trans (hχ₁ψ hx)
+  obtain ⟨Ψ, hΨ, hΨχ⟩ := exists_lift_homotopy_prodBoundary
+    (G.comp ⟨fun q : I × (I × (N → I)) ↦ (σ q.1, q.2), by fun_prop⟩) hχc
+    (fun x ↦ by rw [hχ₀ rfl, h₁]; simp) (by
+      rintro t ⟨s, z⟩ (h | h)
+      · obtain rfl : s = 1 := h
+        rw [hχΛ, hΛ]
+        rfl
+      · rw [hχψ t h, endpoint_shrinkHomotopy]
+        exact (hG₂' t h).symm)
+  refine ⟨Ψ, fun x ↦ (hΨ x).trans (by simp), fun x hx ↦ ?_, fun z ↦ ?_⟩
+  · rw [hΨχ x (.inr hx), hχψ 1 hx]
     exact (MappingPathSpace.shrinkHomotopy p).map_one_left _
-  · refine (congrArg (· ∈ pathsIn p U) ((hΘ (.inl rfl)).trans (hχ₁B 1 z))).mpr (hΛ₃ _)
+  · rw [hΨχ _ (.inl rfl), hχΛ]
+    exact hΛU _
 
 /-- **The condition for `U ⊆ Y`.** First the prescribed paths are contracted, by homotopy extension;
 then the cube is subdivided; then the contraction is undone, by relative homotopy lifting. -/

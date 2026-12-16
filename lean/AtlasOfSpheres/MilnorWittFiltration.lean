@@ -133,21 +133,43 @@ theorem sym_mem_symSubring {A : Set Lˣ} {a : Lˣ} (ha : a ∈ A) : sym a ∈ sy
 theorem symSubring_mono {A B : Set Lˣ} (h : A ⊆ B) : symSubring A ≤ symSubring B :=
   Subring.closure_mono (Set.insert_subset_insert (Set.image_mono h))
 
+theorem eta_pow_mul_prod_mem_symSubring {A : Set Lˣ} (k : ℕ) {l : List Lˣ} (hl : ∀ a ∈ l, a ∈ A) :
+    eta L ^ k * (l.map sym).prod ∈ symSubring A := by
+  refine mul_mem (pow_mem (eta_mem_symSubring A) k) (list_prod_mem fun x hx ↦ ?_)
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hx
+  exact sym_mem_symSubring (hl a ha)
+
+/-- A ring homomorphism that keeps `η` and sends the symbols of `A` to classes of symbols of `B`
+sends all classes of symbols of `A` there. -/
+theorem map_mem_symSubring {L' : Type*} [Field L'] {A : Set Lˣ} {B : Set L'ˣ}
+    (f : MilnorWittK L →+* MilnorWittK L') (hη : f (eta L) = eta L')
+    (hf : ∀ a ∈ A, f (sym a) ∈ symSubring B) {x : MilnorWittK L} (hx : x ∈ symSubring A) :
+    f x ∈ symSubring B := by
+  refine (Subring.closure_le (t := (symSubring B).comap f)).2 (Set.insert_subset ?_ ?_) hx
+  · exact Subring.mem_comap.2 (hη ▸ eta_mem_symSubring B)
+  · rintro _ ⟨a, ha, rfl⟩
+    exact Subring.mem_comap.2 (hf a ha)
+
+/-- If the symbols of `B` are images of classes of symbols of `A`, so are all classes of symbols
+of `B`. -/
+theorem exists_mem_symSubring_map_eq {L' : Type*} [Field L'] {A : Set Lˣ} {B : Set L'ˣ}
+    (f : MilnorWittK L →+* MilnorWittK L') (hη : f (eta L) = eta L')
+    (hf : ∀ b ∈ B, ∃ x ∈ symSubring A, f x = sym b) {y : MilnorWittK L'} (hy : y ∈ symSubring B) :
+    ∃ x ∈ symSubring A, f x = y := by
+  have key : symSubring B ≤ (symSubring A).map f := by
+    refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
+    · exact Subring.mem_map.2 ⟨_, eta_mem_symSubring A, hη⟩
+    · rintro _ ⟨b, hb, rfl⟩
+      exact Subring.mem_map.2 (hf b hb)
+  exact Subring.mem_map.1 (key hy)
+
 theorem eps_mem_symSubring {A : Set Lˣ} (h : (-1 : Lˣ) ∈ A) : eps L ∈ symSubring A :=
   neg_mem (form_mem_of_sym_mem (eta_mem_symSubring A) (sym_mem_symSubring h))
 
 theorem twist_mem_symSubring {A : Set Lˣ} (h : (-1 : Lˣ) ∈ A) {x : MilnorWittK L}
-    (hx : x ∈ symSubring A) : twist x ∈ symSubring A := by
-  have key : symSubring A ≤ (symSubring A).comap twist := by
-    refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
-    · change twist (eta L) ∈ symSubring A
-      rw [twist_eta]
-      exact eta_mem_symSubring A
-    · rintro _ ⟨a, ha, rfl⟩
-      change twist (sym a) ∈ symSubring A
-      rw [twist_sym]
-      exact mul_mem (eps_mem_symSubring h) (sym_mem_symSubring ha)
-  exact key hx
+    (hx : x ∈ symSubring A) : twist x ∈ symSubring A :=
+  map_mem_symSubring twist twist_eta
+    (fun a ha ↦ twist_sym a ▸ mul_mem (eps_mem_symSubring h) (sym_mem_symSubring ha)) hx
 
 /-- If `ϖ` and `A` generate `Lˣ`, every class is `u + [ϖ] u'` with `u`, `u'` symbols of `A`. -/
 theorem exists_eq_add_sym_mul {A : Set Lˣ} (h1 : (-1 : Lˣ) ∈ A) {π : Lˣ}
@@ -502,62 +524,21 @@ theorem exists_eq_of_mem_polyFiltration {d : ℕ} {x : MilnorWittK (RatFunc F)}
 
 /-! ### Lemma 2.25 (2) -/
 
-/-- **Lemma 2.25 (2)** for two factors: for `p` of degree `d + 1` and `g₁`, `g₂` of degree at
-most `d`, `[p][g₁g₂] = [p][r]` modulo `L_d`, `r` the remainder of `g₁g₂` by `p`. -/
-theorem sym_mul_sym_mod_sub_mem {d : ℕ} {p g₁ g₂ : F[X]} (hp : p ≠ 0) (hd : p.natDegree = d + 1)
-    (h₁ : g₁ ≠ 0) (h₂ : g₂ ≠ 0) (hd₁ : g₁.natDegree ≤ d) (hd₂ : g₂.natDegree ≤ d)
-    (hr : g₁ * g₂ % p ≠ 0) :
-    sym (RatFunc.polyUnit p hp) * sym (RatFunc.polyUnit _ hr) -
-      sym (RatFunc.polyUnit p hp) * sym (RatFunc.polyUnit _ (mul_ne_zero h₁ h₂)) ∈
-      polyFiltration F d := by
-  set r := g₁ * g₂ % p with hrdef
-  set q := g₁ * g₂ / p with hqdef
-  have hdiv : r + p * q = g₁ * g₂ := EuclideanDomain.mod_add_div _ _
-  by_cases hq : q = 0
-  · have e : RatFunc.polyUnit r hr = RatFunc.polyUnit _ (mul_ne_zero h₁ h₂) := by
-      refine Units.ext ?_
-      change algebraMap F[X] (RatFunc F) r = algebraMap F[X] (RatFunc F) (g₁ * g₂)
-      rw [← hdiv, hq, mul_zero, add_zero]
-    rw [e, sub_self]
-    exact zero_mem _
-  have hrd : r.natDegree ≤ d := by
-    have h : r.natDegree < p.natDegree :=
-      natDegree_lt_natDegree hr (degree_mod_lt (g₁ * g₂) hp)
-    omega
-  have hqd : q.natDegree ≤ d := by
-    have hle : p.degree ≤ (g₁ * g₂).degree :=
-      not_lt.1 fun h ↦ hq ((Polynomial.div_eq_zero_iff hp).2 h)
-    have h := degree_add_div hp hle
-    rw [← hqdef, degree_eq_natDegree hp, degree_eq_natDegree hq,
-      degree_eq_natDegree (mul_ne_zero h₁ h₂), natDegree_mul h₁ h₂] at h
-    have h' : p.natDegree + q.natDegree = g₁.natDegree + g₂.natDegree := by exact_mod_cast h
-    omega
-  set P := RatFunc.polyUnit p hp with hP
-  set g := RatFunc.polyUnit _ (mul_ne_zero h₁ h₂) with hg
-  set R := RatFunc.polyUnit r hr with hR
-  set Q := RatFunc.polyUnit q hq with hQ
-  have hgmem : g ∈ Subgroup.closure (degreeLEUnits F d) := by
-    have e : g = RatFunc.polyUnit g₁ h₁ * RatFunc.polyUnit g₂ h₂ := by
-      refine Units.ext ?_
-      change algebraMap F[X] (RatFunc F) (g₁ * g₂) =
-        algebraMap F[X] (RatFunc F) g₁ * algebraMap F[X] (RatFunc F) g₂
-      rw [map_mul]
-    rw [e]
-    exact mul_mem (polyUnit_mem_closure h₁ hd₁) (polyUnit_mem_closure h₂ hd₂)
-  have hRmem : R ∈ Subgroup.closure (degreeLEUnits F d) := polyUnit_mem_closure hr hrd
-  have hQmem : Q ∈ Subgroup.closure (degreeLEUnits F d) := polyUnit_mem_closure hq hqd
+/-- `[P][R] = [P][g]` modulo `L_d` for `g = Q P + R`, if `Q`, `R` and `g` have degree at most
+`d`. -/
+theorem sym_mul_sym_sub_sym_mul_sym_mem {d : ℕ} {P Q R g : (RatFunc F)ˣ}
+    (hQ : Q ∈ Subgroup.closure (degreeLEUnits F d))
+    (hR : R ∈ Subgroup.closure (degreeLEUnits F d))
+    (hg : g ∈ Subgroup.closure (degreeLEUnits F d)) (h : (Q : RatFunc F) * P + R = g) :
+    sym P * sym R - sym P * sym g ∈ polyFiltration F d := by
   set z := R / g with hz
   set w := Q / g with hw
-  have hzmem : z ∈ Subgroup.closure (degreeLEUnits F d) := div_mem hRmem hgmem
-  have hwmem : w ∈ Subgroup.closure (degreeLEUnits F d) := div_mem hQmem hgmem
+  have hzmem : z ∈ Subgroup.closure (degreeLEUnits F d) := div_mem hR hg
+  have hwmem : w ∈ Subgroup.closure (degreeLEUnits F d) := div_mem hQ hg
   have hone : ((w * P : (RatFunc F)ˣ) : RatFunc F) + z = 1 := by
-    have hg0 : (g : RatFunc F) ≠ 0 := g.ne_zero
-    have e : (Q : RatFunc F) * P + R = g := by
-      change algebraMap F[X] (RatFunc F) q * algebraMap F[X] (RatFunc F) p +
-        algebraMap F[X] (RatFunc F) r = algebraMap F[X] (RatFunc F) (g₁ * g₂)
-      rw [← map_mul, ← map_add, mul_comm q, add_comm, hdiv]
     rw [hw, hz, Units.val_mul, Units.val_div_eq_div_val, Units.val_div_eq_div_val,
-      div_mul_eq_mul_div, ← add_div, e, div_self hg0]
+      div_mul_eq_mul_div, ← add_div, h, div_self g.ne_zero]
+  -- the Steinberg relation for `wP + z = 1`
   have hPz : sym P * sym z ∈ polyFiltration F d := by
     have h := sym_mul_sym_of_add_eq_one hone
     rw [sym_mul_eq_add_form_mul w P, add_mul, mul_assoc] at h
@@ -584,7 +565,44 @@ theorem sym_mul_sym_mod_sub_mem {d : ℕ} {p g₁ g₂ : F[X]} (hp : p ≠ 0) (h
     abel
   rw [e]
   exact add_mem hPz (mul_mem (eta_mem_polyFiltration d)
-    (mul_mem hzP (sym_mem_polyFiltration hgmem)))
+    (mul_mem hzP (sym_mem_polyFiltration hg)))
+
+/-- **Lemma 2.25 (2)** for two factors: for `p` of degree `d + 1` and `g₁`, `g₂` of degree at
+most `d`, `[p][g₁g₂] = [p][r]` modulo `L_d`, `r` the remainder of `g₁g₂` by `p`. -/
+theorem sym_mul_sym_mod_sub_mem {d : ℕ} {p g₁ g₂ : F[X]} (hp : p ≠ 0) (hd : p.natDegree = d + 1)
+    (h₁ : g₁ ≠ 0) (h₂ : g₂ ≠ 0) (hd₁ : g₁.natDegree ≤ d) (hd₂ : g₂.natDegree ≤ d)
+    (hr : g₁ * g₂ % p ≠ 0) :
+    sym (RatFunc.polyUnit p hp) * sym (RatFunc.polyUnit _ hr) -
+      sym (RatFunc.polyUnit p hp) * sym (RatFunc.polyUnit _ (mul_ne_zero h₁ h₂)) ∈
+      polyFiltration F d := by
+  have hdiv : g₁ * g₂ % p + p * (g₁ * g₂ / p) = g₁ * g₂ := EuclideanDomain.mod_add_div _ _
+  by_cases hq : g₁ * g₂ / p = 0
+  · have e : RatFunc.polyUnit _ hr = RatFunc.polyUnit _ (mul_ne_zero h₁ h₂) := by
+      refine Units.ext ?_
+      change algebraMap F[X] (RatFunc F) (g₁ * g₂ % p) = algebraMap F[X] (RatFunc F) (g₁ * g₂)
+      rw [hq, mul_zero, add_zero] at hdiv
+      rw [hdiv]
+    rw [e, sub_self]
+    exact zero_mem _
+  have hrd : (g₁ * g₂ % p).natDegree ≤ d := by
+    have h := natDegree_lt_natDegree hr (degree_mod_lt (g₁ * g₂) hp)
+    omega
+  have hqd : (g₁ * g₂ / p).natDegree ≤ d := by
+    have h := congrArg natDegree (EuclideanDomain.div_add_mod (g₁ * g₂) p)
+    have hlt : (g₁ * g₂ % p).natDegree < (p * (g₁ * g₂ / p)).natDegree := by
+      rw [natDegree_mul hp hq]
+      omega
+    rw [natDegree_add_eq_left_of_natDegree_lt hlt, natDegree_mul hp hq, natDegree_mul h₁ h₂] at h
+    omega
+  have hg : RatFunc.polyUnit _ (mul_ne_zero h₁ h₂) =
+      RatFunc.polyUnit g₁ h₁ * RatFunc.polyUnit g₂ h₂ :=
+    Units.ext (map_mul (algebraMap F[X] (RatFunc F)) g₁ g₂)
+  refine sym_mul_sym_sub_sym_mul_sym_mem (polyUnit_mem_closure hq hqd)
+    (polyUnit_mem_closure hr hrd)
+    (hg ▸ mul_mem (polyUnit_mem_closure h₁ hd₁) (polyUnit_mem_closure h₂ hd₂)) ?_
+  change algebraMap F[X] (RatFunc F) _ * algebraMap F[X] (RatFunc F) p +
+    algebraMap F[X] (RatFunc F) _ = algebraMap F[X] (RatFunc F) (g₁ * g₂)
+  rw [← map_mul, ← map_add, mul_comm, add_comm, hdiv]
 
 end MilnorWittK
 

@@ -123,16 +123,8 @@ theorem morelResidue_eq_zero_iff (x : MilnorWittK F) :
 
 /-- A unit of the valuation ring has order zero. -/
 theorem ord_coe_units_valuationSubring (u : v.valuationSubringˣ) :
-    v.ord ((u : v.valuationSubring) : F) = 0 := by
-  have h₁ : v ((u : v.valuationSubring) : F) ≤ 1 := (u : v.valuationSubring).2
-  have h₂ : v (((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring) : F) ≤ 1 :=
-    ((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring).2
-  have h₃ : v ((u : v.valuationSubring) : F) *
-      v (((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring) : F) = 1 := by
-    rw [← map_mul, ← MulMemClass.coe_mul, Units.mul_inv, OneMemClass.coe_one, map_one]
-  have h₄ : v ((u : v.valuationSubring) : F) = 1 :=
-    le_antisymm h₁ (h₃ ▸ mul_le_of_le_one_right' h₂)
-  rw [Valuation.ord_def, h₄, WithZero.log_one, neg_zero]
+    v.ord ((u : v.valuationSubring) : F) = 0 :=
+  v.ord_eq_zero_of_forall_le_one v.valuationSubring.subtype (fun x ↦ x.2) u
 
 include ht in
 /-- On classes from the valuation ring, Serre's map is the reduction. -/
@@ -153,6 +145,41 @@ theorem milnorWittTheta_map_subtype (x : MilnorWittK v.valuationSubring) :
     rw [RingHom.comp_apply, RingHom.comp_apply, map_sym, map_sym, ← ha,
       milnorWittTheta_sym_of_ord_eq_zero v t ht ha0, e]
   · rw [RingHom.comp_apply, RingHom.comp_apply, map_eta, map_eta, milnorWittTheta_eta]
+
+/-- Serre's map on `⟨u⟩` for a unit `u`. -/
+theorem milnorWittTheta_form_of_ord_eq_zero {u : Fˣ} (hu : v.ord (u : F) = 0) :
+    milnorWittTheta v t ht (form u) = SerreExt.C (form (v.unitPartResidue t ht u)) := by
+  rw [form, form, map_add, map_one, map_mul, milnorWittTheta_eta,
+    milnorWittTheta_sym_of_ord_eq_zero v t ht hu, map_add, map_one, map_mul]
+
+/-- `∂([u] x) = -⟨-1⟩ [ū] ∂(x)` for a unit `u` (Morel, Proposition 2.17). -/
+theorem morelResidue_sym_mul_of_ord_eq_zero {u : Fˣ} (hu : v.ord (u : F) = 0)
+    (x : MilnorWittK F) : morelResidue v t ht (sym u * x) =
+      -(form (-1) * (sym (v.unitPartResidue t ht u) * morelResidue v t ht x)) := by
+  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
+    map_mul, milnorWittTheta_sym_of_ord_eq_zero v t ht hu, SerreExt.C_mul, map_mul, twist_sym, eps,
+    neg_mul, neg_mul, mul_assoc]
+
+/-- `∂(⟨u⟩ x) = ⟨ū⟩ ∂(x)` for a unit `u` (Morel, Proposition 2.17). -/
+theorem morelResidue_form_mul_of_ord_eq_zero {u : Fˣ} (hu : v.ord (u : F) = 0)
+    (x : MilnorWittK F) : morelResidue v t ht (form u * x) =
+      form (v.unitPartResidue t ht u) * morelResidue v t ht x := by
+  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
+    map_mul, milnorWittTheta_form_of_ord_eq_zero v t ht hu, SerreExt.C_mul, map_mul, twist_form]
+
+/-- **The residue along an extension of valuations** of ramification index `e` (Morel, Lemma 2.19):
+`∂(x|E) = e_ε ⟨ū⟩ ∂(x)`, where `u` is the unit part of the uniformizer of `F` in `E`. -/
+theorem morelResidue_map_algebraMap {E : Type*} [Field E] [Algebra F E] (w : Valuation E ℤᵐ⁰)
+    [v.HasExtension w] (s : Eˣ) (hs : w.ord (s : E) = 1) (x : MilnorWittK F) :
+    morelResidue w s hs (MilnorWittK.map (algebraMap F E) x) =
+      qInt _ (w.ord (algebraMap F E (t : F))) *
+        (form (w.unitPartResidue s hs (Units.map (algebraMap F E : F →* E) t)) *
+          MilnorWittK.map (algebraMap (IsLocalRing.ResidueField v.valuationSubring)
+            (IsLocalRing.ResidueField w.valuationSubring)) (morelResidue v t ht x)) := by
+  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_map_algebraMap v w t ht s hs,
+    milnorWittResidue_sym, map_mul, map_mul, twist_map, twist_qInt, twist_form]
+  conv_rhs => rw [form_mul_comm, ← mul_assoc, qInt_mul_comm, mul_assoc]
+  rfl
 
 /-- Morel's residue is onto in every degree: `∂([π] x̃) = x̄`. -/
 theorem exists_morelResidue_eq {m : ℤ}
@@ -266,39 +293,19 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
     simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at hc
     exact hi (Subtype.ext ((morelResidue_eq_zero_iff _ _ _ _).2 (hS _ _ (ht i) fun a ha ↦
       hc a ha)))
-  residue_bracket v t ht m n p h₁ h₂ a ha x := Subtype.ext (by
-    change morelResidue v t ht (sym a * _) =
-      -(form (-1) * (sym (v.unitPartResidue t ht a) * morelResidue v t ht _))
-    rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply,
-      milnorWittResidue_apply, map_mul, milnorWittTheta_sym_of_ord_eq_zero v t ht ha,
-      SerreExt.C_mul, map_mul, twist_sym, eps, neg_mul, neg_mul, mul_assoc])
-  residue_act v t ht m n h a ha x := Subtype.ext (by
-    change morelResidue v t ht (form a * _) =
-      form (v.unitPartResidue t ht a) * morelResidue v t ht _
-    have e : milnorWittTheta v t ht (form a) =
-        SerreExt.C (form (v.unitPartResidue t ht a)) := by
-      rw [form, form, map_add, map_one, map_mul, milnorWittTheta_eta,
-        milnorWittTheta_sym_of_ord_eq_zero v t ht ha, map_add, map_one, map_mul]
-    rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply,
-      milnorWittResidue_apply, map_mul, e, SerreExt.C_mul, map_mul, twist_form])
+  residue_bracket v t ht _ _ _ _ _ a ha x :=
+    Subtype.ext (morelResidue_sym_mul_of_ord_eq_zero v t ht ha _)
+  residue_act v t ht _ _ _ a ha x :=
+    Subtype.ext (morelResidue_form_mul_of_ord_eq_zero v t ht ha _)
   residue_map_algebraMap {F E} _ _ _ v w _ t ht s hs m n h x := by
     refine Subtype.ext ?_
     rw [AddSubgroup.val_finsetSum]
-    have he := ord_algebraMap_nonneg_of_ord_eq_one v w t ht
-    obtain ⟨e, he⟩ := Int.eq_ofNat_of_zero_le he
-    rw [he, Int.toNat_natCast]
-    change morelResidue w s hs (MilnorWittK.map (algebraMap F E) _) =
-      ∑ i ∈ Finset.range e, form ((-1) ^ i) *
-        (form (w.unitPartResidue s hs (Units.map (algebraMap F E : F →* E) t)) *
-          MilnorWittK.map (algebraMap (IsLocalRing.ResidueField v.valuationSubring)
-            (IsLocalRing.ResidueField w.valuationSubring)) (morelResidue v t ht _))
-    simp only [form_neg_one_pow]
-    rw [← Finset.sum_mul, ← qInt_natCast_eq_sum, morelResidue_apply, morelResidue_apply,
-      milnorWittResidue_map_algebraMap v w t ht s hs, milnorWittResidue_sym, map_mul, map_mul,
-      twist_map, twist_qInt, twist_form]
-    have e' : w.ord ((Units.map (algebraMap F E : F →* E) t : Eˣ) : E) = (e : ℤ) := he
-    rw [e']
-    conv_rhs => rw [form_mul_comm, ← mul_assoc, qInt_mul_comm, mul_assoc]
+    obtain ⟨e, he⟩ := Int.eq_ofNat_of_zero_le (ord_algebraMap_nonneg_of_ord_eq_one v w t ht)
+    refine (morelResidue_map_algebraMap v t ht w s hs _).trans ?_
+    rw [he, Int.toNat_natCast, qInt_natCast_eq_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [← form_neg_one_pow]
+    rfl
 
 /-- **The unramified classes are those of `MilnorWittSheaf.lean`.** -/
 theorem milnorWittResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)

@@ -11,10 +11,10 @@ For pointed spaces `E`, `E'` and a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'`, a 
 suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of the stable homotopy sheaves is induced by.
 
 * `MotSpaceFtOn.toFibrantReplacement`: the map of pointed spaces `E ⟶ R E` to the fibrant
-  replacement (`MotSpaceFtOn.fibrantReplacement`, `MotivicHomotopy.lean`). A map of pointed spaces from `E` to a
-  motivically fibrant space extends to `R E` (`MotSpaceFtOn.exists_fibrantReplacement_lift`):
-  `E ⟶ R E` has the left lifting property against the `J`-fibrations, and the extension is
-  pointed because `E ⟶ R E` is.
+  replacement (`MotSpaceFtOn.fibrantReplacement`, `MotivicHomotopy.lean`). A map of pointed spaces
+  from `E` to a motivically fibrant space extends to `R E`
+  (`MotSpaceFtOn.exists_fibrantReplacement_lift`): `E ⟶ R E` has the left lifting property against
+  the `J`-fibrations, and the extension is pointed because `E ⟶ R E` is.
 * `MotSpaceFtOn.gmTaut`: the first projection `𝔾ₘ × V ⟶ 𝔾ₘ`, the tautological section of `𝔾ₘ`
   over `𝔾ₘ × V`, as a map from the unit (the constant `0`-sphere) to `𝔾ₘ(𝔾ₘ × -)`. It restricts
   to the base point `1` along the unit section (`MotSpaceFtOn.gmTaut_gmRestrict`).

@@ -98,11 +98,13 @@ noncomputable def shifted (e : Hom.Iso G H) (j : ℤ) : Hom.Iso (G.shifted j) (H
 
 /-- An isomorphism of morphisms of dualities from the compatibility with the inverse. -/
 def mk' {G H : Hom δ δ'} (θ : G.F ≅ H.F)
-    (h : ∀ X : C, (G.φX X).hom ≫ δ'.D.map (θ.inv.app X).op = θ.hom.app (δ.D.obj (op X)) ≫ (H.φX X).hom) :
+    (h : ∀ X : C, (G.φX X).hom ≫ δ'.D.map (θ.inv.app X).op =
+      θ.hom.app (δ.D.obj (op X)) ≫ (H.φX X).hom) :
     Hom.Iso G H where
   θ := θ
   compat X := by
-    rw [← Category.assoc, ← h X, Category.assoc, ← Functor.map_comp, ← op_comp, Iso.hom_inv_id_app, op_id,
+    rw [← Category.assoc, ← h X, Category.assoc, ← Functor.map_comp, ← op_comp, Iso.hom_inv_id_app,
+      op_id,
       CategoryTheory.Functor.map_id, Category.comp_id]
 
 end Hom.Iso

@@ -13,21 +13,21 @@ import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-`Sm/S` (`SmSite S`) is mathlib's category of smooth schemes over `S` (`MorphismProperty.Over @Smooth ⊤ S`;
-smooth means locally of finite presentation, so `Sm/S` contains Morel–Voevodsky's smooth schemes of finite
-type and has the same sheaves, which is not formalized here). Its Nisnevich topology
-(`smNisnevichTopology`) is restricted from TauCeti's Nisnevich topology on all schemes
-(`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`, Morel–Voevodsky §3.1, Definition 1.2) along the
-forgetful functor; the members of a Nisnevich covering of a smooth scheme are étale over it, hence smooth,
-so the forgetful functor is locally cover dense and this is the usual topology.
+`Sm/S` (`SmSite S`) is mathlib's category of smooth schemes over `S` (`MorphismProperty.Over @Smooth
+⊤ S`; smooth means locally of finite presentation, so `Sm/S` contains Morel–Voevodsky's smooth
+schemes of finite type and has the same sheaves, which is not formalized here). Its Nisnevich
+topology (`smNisnevichTopology`) is restricted from TauCeti's Nisnevich topology on all schemes
+(`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology`, Morel–Voevodsky §3.1, Definition 1.2) along
+the forgetful functor; the members of a Nisnevich covering of a smooth scheme are étale over it,
+hence smooth, so the forgetful functor is locally cover dense and this is the usual topology.
 
-`Sm/S` is a large category, and it does not have all pullbacks, so neither mathlib's sheafification on
-small sites nor its comparison lemma for dense subsites applies directly. The affine smooth `S`-schemes
-(`AffSmSite S`, rings `R` with a smooth `Spec R ⟶ S`) form an essentially small subsite, and every smooth
-`S`-scheme is covered by its affine opens, any two of which have a pullback in `Sm/S`
-(`hasPullback_of_smooth`): this is all that mathlib's `1`-hypercover density needs
-(`isOneHypercoverDense_of_hasPullback`, mathlib's `Functor.IsOneHypercoverDense.of_hasPullbacks` with
-only the pullbacks it uses). So sheaves on the two sites agree, and presheaves on `Sm/S` can be
+`Sm/S` is a large category, and it does not have all pullbacks, so neither mathlib's sheafification
+on small sites nor its comparison lemma for dense subsites applies directly. The affine smooth
+`S`-schemes (`AffSmSite S`, rings `R` with a smooth `Spec R ⟶ S`) form an essentially small subsite,
+and every smooth `S`-scheme is covered by its affine opens, any two of which have a pullback in
+`Sm/S` (`hasPullback_of_smooth`): this is all that mathlib's `1`-hypercover density needs
+(`isOneHypercoverDense_of_hasPullback`, mathlib's `Functor.IsOneHypercoverDense.of_hasPullbacks`
+with only the pullbacks it uses). So sheaves on the two sites agree, and presheaves on `Sm/S` can be
 sheafified with values in `AddCommGrpCat` (`hasSheafify_smNisnevichTopology`), which makes
 `AbSheaf k`, the sheaves of abelian groups on `Sm/Spec k`, an abelian category.
 

@@ -15,12 +15,12 @@ The quasi-compact schemes locally of finite type over a scheme `X : Scheme.{u}` 
 isomorphism, a `u`-small family
 (`AlgebraicGeometry.Scheme.essentiallySmall_compactSpace_locallyOfFiniteType`).
 
-`Scheme.exists_family_Spec_locallyOfFiniteType` gives a `u`-small family of rings `A i` over `X` that
-represents every affine scheme locally of finite type over `X`. A quasi-compact `Y` has a finite
-affine open cover, whose members are isomorphic to some `Spec (A i)`, and `Y` is the colimit of the
-multispan of the cover (`Scheme.Cover.fromGlued`). That multispan is determined by `u`-small data
-(`Scheme.AffineGlueDatum`): finitely many indices, an open subset of each `Spec (A i)` for each pair,
-and the transition maps.
+`Scheme.exists_family_Spec_locallyOfFiniteType` gives a `u`-small family of rings `A i` over `X`
+that represents every affine scheme locally of finite type over `X`. A quasi-compact `Y` has a
+finite affine open cover, whose members are isomorphic to some `Spec (A i)`, and `Y` is the colimit
+of the multispan of the cover (`Scheme.Cover.fromGlued`). That multispan is determined by `u`-small
+data (`Scheme.AffineGlueDatum`): finitely many indices, an open subset of each `Spec (A i)` for each
+pair, and the transition maps.
 -/
 
 @[expose] public section

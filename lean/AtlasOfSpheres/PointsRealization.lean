@@ -245,7 +245,8 @@ def sqModel : EqCylinderModel (fun _ : Unit ↦ conjC (K := K) c (Q.j ≫ fX))
       ((congrArg (w.val ≫ ·) pullback.condition.symm).trans (Category.assoc _ _ _).symm)))
     fun _ ↦ rfl
   left_act _ u := congrArg DoubleCyl.left (Subtype.ext (map_conjPt c Q.j rfl u))
-  cyl_act _ w t := congrArg (DoubleCyl.cyl · t) (Subtype.ext (map_conjPt c (pullback.snd Q.j Q.p) rfl w))
+  cyl_act _ w t :=
+    congrArg (DoubleCyl.cyl · t) (Subtype.ext (map_conjPt c (pullback.snd Q.j Q.p) rfl w))
   right_act _ _ := rfl
 
 theorem isEqHomotopyEquiv_square [CompleteSpace K] [LocallyCompactSpace K]
@@ -284,7 +285,8 @@ def pointsRealization [CompleteSpace K] [LocallyCompactSpace K] [SecondCountable
   T := pointsT k K
   act _ :=
     { app U := TopCat.ofHom (conjC c U.obj.hom)
-      naturality U V f := TopCat.ext fun x ↦ (map_conjPt c f.hom.left (MorphismProperty.Over.w f.hom) x).symm }
+      naturality U V f := TopCat.ext fun x ↦
+        (map_conjPt c f.hom.left (MorphismProperty.Over.w f.hom) x).symm }
   locallyCompactSpace U :=
     have : Smooth U.obj.hom := U.obj.prop
     locallyCompactSpace_of_locallyOfFiniteType U.obj.hom

@@ -7,19 +7,19 @@ import AtlasOfSpheres.EquivariantArc
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The map `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}` (`c2StableRealization`), the atlas map `c2_stable_realization`. Both
-sides are colimits over the same multiples of the regular representation `ρ = S^{2,1}` (`stablePiStart`,
-`c2StableStart`). On a term the map is the map on complex points with complex conjugation
-(`spherePi`), followed by the exponential law: the fixed points of the iterated loops of `S^{d+qσ}`
-are the based equivariant maps `S^{bσ} → S^{d+qσ}` (`c2Val`). The maps on the terms commute with the
-suspensions:
+The map `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}` (`c2StableRealization`), the atlas map
+`c2_stable_realization`. Both sides are colimits over the same multiples of the regular
+representation `ρ = S^{2,1}` (`stablePiStart`, `c2StableStart`). On a term the map is the map on
+complex points with complex conjugation (`spherePi`), followed by the exponential law: the fixed
+points of the iterated loops of `S^{d+qσ}` are the based equivariant maps `S^{bσ} → S^{d+qσ}`
+(`c2Val`). The maps on the terms commute with the suspensions:
 
 * the suspension by `S¹` goes to the trivial suspension, on the nose (`c2Val_circle`);
 * the suspension by `𝔾ₘ` goes to the sign suspension (`c2Val_sign`), up to the homotopy of
   `EquivariantArc.lean` between two collapses of the cube to `S^{(b+1)σ}`.
 
-Not formalized: that it is the map of a realization functor on the stable homotopy category, and that
-it commutes with the stabilizations from the unstable groups.
+Not formalized: that it is the map of a realization functor on the stable homotopy category, and
+that it commutes with the stabilizations from the unstable groups.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry MulAction
@@ -55,7 +55,8 @@ def toBasedIdx (b : ℕ) (hp : d = p - q) : C(((loops true)^[b] (rep true d q)).
     BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b) (RepSphere (p - q) q)
       (RepSphere.pt (p - q) q)) where
   toFun x := ⟨(RepSphere.congr hp (rfl : q = q)).toContinuousMap.comp (toBased b d q x).1,
-    (congrArg (RepSphere.congr hp (rfl : q = q)) (toBased b d q x).2.1).trans (RepSphere.congr_pt _ _),
+    (congrArg (RepSphere.congr hp (rfl : q = q)) (toBased b d q x).2.1).trans
+      (RepSphere.congr_pt _ _),
     fun g y ↦ (congrArg (RepSphere.congr hp (rfl : q = q)) ((toBased b d q x).2.2 g y)).trans
       (RepSphere.congr_smul _ _ _ _)⟩
   continuous_toFun := Continuous.subtype_mk ((ContinuousMap.continuous_postcomp _).comp

@@ -311,7 +311,6 @@ theorem value_of_coheight_eq_zero {x : X.left} (hx : Order.coheight x = 0)
     (α : S.sections X.left) : S.value x α = α.1 ⟨x, hx⟩ :=
   S.value_minimalPoint ⟨x, hx⟩ α
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **At a point with a discrete valuation ring the value is the specialization** `s_v`, the
 property by which Morel's Lemma 1.12 characterizes the restriction. -/
 theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
@@ -357,7 +356,8 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
         a ∈ RingHom.ker (X.left.residue x).hom
       rw [generizationValuation_lt_one_iff, hker, ← hπ.maximalIdeal_eq]
       exact Iff.rfl
-  refine S.specializeTo_congr _ _ (y.reduction _ _ _) _ hval _ (SpecializationTheory.pointReduction hx h hne)
+  refine S.specializeTo_congr _ _ (y.reduction _ _ _) _ hval _
+    (SpecializationTheory.pointReduction hx h hne)
     (fun a b hab ↦ ?_) _ _
   obtain ⟨c, rfl⟩ := (stalkToValuationSubring_bijective hx h hne).2 b
   rw [SpecializationTheory.pointReduction_stalk]
@@ -527,103 +527,74 @@ def flatPresheafIso : (flatToSm (Spec (CommRingCat.of k))).op ⋙ S.smPresheaf �
     exact S.smMap_eq_sectionsMap ((flatToSm _).map f.unop)
       (SmFlat.keepsCodimLEOnePoints k f.unop) α
 
-set_option backward.isDefEq.respectTransparency.types false in
+/-- On the flat morphisms it is a Nisnevich sheaf. -/
+private theorem isSheaf_flat_smPresheaf :
+    Presheaf.IsSheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k)))
+      ((flatToSm (Spec (CommRingCat.of k))).op ⋙ S.smPresheaf) :=
+  (Presheaf.isSheaf_of_iso_iff S.flatPresheafIso).2 (S.isSheaf_presheaf k)
+
+/-- Sections over `Z` agree if they agree on what lies over a Nisnevich covering of `X`, for
+`Z ⟶ X`: the pullbacks of the covering are flat over `Z`. -/
+private theorem smPresheaf_hom_ext {E : AddCommGrpCat.{u}} {X Z : SmSite (Spec (CommRingCat.of k))}
+    {ι : Type (u + 1)} {V : ι → SmSite (Spec (CommRingCat.of k))} {π : ∀ i, V i ⟶ X}
+    (hπ : IsNisnevichCovering fun i ↦ (π i).left) (g : Z ⟶ X)
+    {t₁ t₂ : E ⟶ S.smPresheaf.obj (op Z)}
+    (h : ∀ (i : ι) (W : SmSite (Spec (CommRingCat.of k))) (a : W ⟶ Z) (b : W ⟶ V i),
+      a ≫ g = b ≫ π i → t₁ ≫ S.smPresheaf.map a.op = t₂ ≫ S.smPresheaf.map a.op) :
+    t₁ = t₂ := by
+  have hE : ∀ i, Etale (π i).left := hπ.etale
+  have hZ : Smooth Z.hom := Z.prop
+  let Z' : SmFlat (Spec (CommRingCat.of k)) := MorphismProperty.Over.mk @Flat Z.hom Z.prop
+  let W (i : ι) : SmFlat (Spec (CommRingCat.of k)) :=
+    MorphismProperty.Over.mk @Flat (pullback.fst g.left (π i).left ≫ Z.hom)
+      (inferInstanceAs (Smooth (pullback.fst g.left (π i).left ≫ Z.hom)))
+  let a (i : ι) : W i ⟶ Z' := MorphismProperty.Over.homMk (pullback.fst g.left (π i).left) rfl
+    (inferInstanceAs (Flat (pullback.fst g.left (π i).left)))
+  have hcov : IsNisnevichCovering fun i ↦ (a i).left :=
+    hπ.of_isPullback g.left (fun i ↦ pullback.fst g.left (π i).left)
+      (fun i ↦ pullback.snd g.left (π i).left) fun i ↦ IsPullback.of_hasPullback g.left (π i).left
+  have hsheaf := S.isSheaf_flat_smPresheaf E
+  rw [smFlatNisnevichTopology, Presieve.isSheaf_coverage] at hsheaf
+  refine (hsheaf (Presieve.ofArrows W a) ⟨ι, W, a, rfl, hcov⟩).isSeparatedFor.ext ?_
+  rintro _ _ ⟨i⟩
+  have w : pullback.snd g.left (π i).left ≫ (V i).hom =
+      pullback.fst g.left (π i).left ≫ Z.hom := by
+    rw [← MorphismProperty.Over.w g, ← MorphismProperty.Over.w (π i), pullback.condition_assoc]
+  let b : (flatToSm _).obj (W i) ⟶ V i :=
+    MorphismProperty.Over.homMk (pullback.snd g.left (π i).left) w
+  exact h i _ ((flatToSm _).map (a i)) b (by
+    ext
+    exact pullback.condition)
+
 /-- **The presheaf on all morphisms is a Nisnevich sheaf**: the members of a Nisnevich covering
 are étale, so the sheaf condition is that of the flat presheaf. -/
 theorem isSheaf_smPresheaf :
     Presheaf.IsSheaf (smNisnevichTopology (Spec (CommRingCat.of k))) S.smPresheaf := by
-  have hflat : Presheaf.IsSheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k)))
-      ((flatToSm (Spec (CommRingCat.of k))).op ⋙ S.smPresheaf) :=
-    (Presheaf.isSheaf_of_iso_iff S.flatPresheafIso).2 (S.isSheaf_presheaf k)
-  intro E X T hT
-  have hT' := hT
-  rw [smNisnevichTopology, Functor.mem_restrictedTopology_iff,
-    GrothendieckTopology.mem_over_iff, mem_nisnevichTopology_iff] at hT'
-  obtain ⟨R, hR, hRT⟩ := hT'
-  obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  rw [ofArrows_mem_nisnevichPrecoverage_iff] at hR
-  change ∀ i, U i ⟶ X.left at g
-  have hE : ∀ i, Etale (g i) := hR.etale
-  have hX : Smooth X.hom := X.prop
-  let V (i : ι) : SmFlat (Spec (CommRingCat.of k)) :=
-    MorphismProperty.Over.mk @Flat (g i ≫ X.hom) (inferInstanceAs (Smooth (g i ≫ X.hom)))
+  intro E X T hT x hx
+  obtain ⟨ι, V, π, hπ, hcov⟩ := exists_covering_family hT
+  -- glue on the covering family, in the flat site
+  have hE : ∀ i, Etale (π i).left := hcov.etale
   let X' : SmFlat (Spec (CommRingCat.of k)) := MorphismProperty.Over.mk @Flat X.hom X.prop
-  let π (i : ι) : V i ⟶ X' :=
-    MorphismProperty.Over.homMk (g i) rfl (inferInstanceAs (Flat (g i)))
-  let π' (i : ι) : (flatToSm _).obj (V i) ⟶ X := MorphismProperty.Over.homMk (g i) rfl
-  have hπ : ∀ i, T (π' i) := fun i ↦ by
-    have := hRT _ _ (Presieve.ofArrows.mk i)
-    rw [Sieve.overEquiv_iff] at this
-    obtain ⟨Z, h, l, hh, fac⟩ := this
-    let l' : (flatToSm _).obj (V i) ⟶ Z := MorphismProperty.Over.homMk l.left (Over.w l)
-    have e : π' i = l' ≫ h := by
-      ext
-      exact congrArg (·.left) fac
-    rw [e]
-    exact T.downward_closed hh l'
-  -- the flat sheaf on the family and its pullbacks
-  have hsep : ∀ (Z : SmSite (Spec (CommRingCat.of k))) (g' : Z ⟶ X)
-      (t₁ t₂ : E ⟶ S.smPresheaf.obj (op Z)),
-      (∀ (i : ι) (W : SmSite (Spec (CommRingCat.of k))) (a : W ⟶ Z) (b : W ⟶ (flatToSm _).obj
-        (V i)), a ≫ g' = b ≫ π' i → t₁ ≫ S.smPresheaf.map a.op = t₂ ≫ S.smPresheaf.map a.op) →
-      t₁ = t₂ := by
-    intro Z g' t₁ t₂ h
-    have hZ : Smooth Z.hom := Z.prop
-    let Z' : SmFlat (Spec (CommRingCat.of k)) := MorphismProperty.Over.mk @Flat Z.hom Z.prop
-    let W (i : ι) : SmFlat (Spec (CommRingCat.of k)) :=
-      MorphismProperty.Over.mk @Flat (pullback.fst g'.left (g i) ≫ Z.hom)
-        (inferInstanceAs (Smooth (pullback.fst g'.left (g i) ≫ Z.hom)))
-    let a (i : ι) : W i ⟶ Z' := MorphismProperty.Over.homMk (pullback.fst g'.left (g i)) rfl
-      (inferInstanceAs (Flat (pullback.fst g'.left (g i))))
-    have hcov : IsNisnevichCovering fun i ↦ (a i).left :=
-      hR.of_isPullback g'.left (fun i ↦ pullback.fst g'.left (g i))
-        (fun i ↦ pullback.snd g'.left (g i)) fun i ↦ IsPullback.of_hasPullback g'.left (g i)
-    have hsheaf := hflat E
-    rw [smFlatNisnevichTopology, Presieve.isSheaf_coverage] at hsheaf
-    refine (hsheaf (Presieve.ofArrows W a) ⟨ι, W, a, rfl, hcov⟩).isSeparatedFor.ext ?_
-    rintro _ _ ⟨i⟩
-    have w : pullback.snd g'.left (g i) ≫ (g i ≫ X.hom) =
-        pullback.fst g'.left (g i) ≫ Z.hom := by
-      rw [← MorphismProperty.Over.w g', pullback.condition_assoc]
-    let b : (flatToSm _).obj (W i) ⟶ (flatToSm _).obj (V i) :=
-      MorphismProperty.Over.homMk (pullback.snd g'.left (g i)) w
-    exact h i _ ((flatToSm _).map (a i)) b (by
-      ext
-      exact pullback.condition)
-  intro x hx
-  -- glue on the covering family
-  have hsheaf := hflat E
+  let π' (i : ι) : V i ⟶ X' := MorphismProperty.Over.homMk (π i).left
+    (MorphismProperty.Over.w (π i)) (inferInstanceAs (Flat (π i).left))
+  have hsheaf := S.isSheaf_flat_smPresheaf E
   rw [smFlatNisnevichTopology, Presieve.isSheaf_coverage] at hsheaf
-  have hcov : IsNisnevichCovering fun i ↦ (π i).left := hR
-  have h1 := hsheaf (Presieve.ofArrows V π) ⟨ι, V, π, rfl, hcov⟩
+  have h1 := hsheaf (Presieve.ofArrows V π') ⟨ι, V, π', rfl, hcov⟩
   rw [Presieve.isSheafFor_arrows_iff] at h1
-  obtain ⟨t, ht, -⟩ := h1 (fun i ↦ x (π' i) (hπ i)) fun i j Z a b hab ↦ by
-    have hab' : (flatToSm _).map a ≫ π' i = (flatToSm _).map b ≫ π' j :=
-      congrArg (flatToSm _).map hab
-    exact hx ((flatToSm _).map a) ((flatToSm _).map b) (hπ i) (hπ j) hab'
-  have htx : ∀ (Z : SmSite (Spec (CommRingCat.of k))) (g' : Z ⟶ X) (hg : T g'),
-      t ≫ S.smPresheaf.map g'.op = x g' hg := by
-    intro Z g' hg
-    refine hsep Z g' _ _ fun i W a b hab ↦ ?_
-    have h2 : (t ≫ S.smPresheaf.map (π' i).op) = x (π' i) (hπ i) := ht i
-    have h3 : x (π' i) (hπ i) ≫ S.smPresheaf.map b.op =
-        x g' hg ≫ S.smPresheaf.map a.op :=
-      hx b a (hπ i) hg hab.symm
-    refine Eq.trans ?_ h3
-    rw [← h2]
+  obtain ⟨t, ht, -⟩ := h1 (fun i ↦ x (π i) (hπ i)) fun i j Z a b hab ↦
+    hx ((flatToSm _).map a) ((flatToSm _).map b) (hπ i) (hπ j)
+      (congrArg (flatToSm _).map hab)
+  have hti (i) : t ≫ S.smPresheaf.map (π i).op = x (π i) (hπ i) := ht i
+  refine ⟨t, fun Z g hg ↦ S.smPresheaf_hom_ext hcov g fun i W a b hab ↦ ?_, fun t' ht' ↦
+    S.smPresheaf_hom_ext hcov (𝟙 X) fun i W a b hab ↦ ?_⟩
+  · refine Eq.trans ?_ (hx b a (hπ i) hg hab.symm)
+    rw [← hti]
     exact comp_map_op_eq_of_comm S.smPresheaf t hab
-  refine ⟨t, fun Z g' hg ↦ htx Z g' hg, fun t' ht' ↦ ?_⟩
-  refine hsep X (𝟙 X) t' t fun i W a b hab ↦ ?_
-  have ha : a = b ≫ π' i := by rwa [Category.comp_id] at hab
-  have h4 : t' ≫ S.smPresheaf.map (π' i).op = t ≫ S.smPresheaf.map (π' i).op :=
-    (ht' _ (hπ i)).trans (htx _ _ (hπ i)).symm
-  have h5 (s : E ⟶ S.smPresheaf.obj (op X)) :
-      s ≫ S.smPresheaf.map a.op =
-        (s ≫ S.smPresheaf.map (π' i).op) ≫ S.smPresheaf.map b.op := by
-    rw [← comp_map_op_eq_of_comm S.smPresheaf s hab]
-    rw [op_id, S.smPresheaf.map_id, Category.comp_id]
-  rw [h5 t', h5 t, h4]
-  rfl
+  · have h2 : t' ≫ S.smPresheaf.map (π i).op = t ≫ S.smPresheaf.map (π i).op :=
+      (ht' _ (hπ i)).trans (hti i).symm
+    obtain rfl : a = b ≫ π i := by rwa [Category.comp_id] at hab
+    rw [op_comp, S.smPresheaf.map_comp, reassoc_of% h2]
+    rfl
 
 /-- **Morel's unramified sheaf of an unramified datum on all morphisms** of smooth schemes over a
 perfect field (Lemma 1.12). -/

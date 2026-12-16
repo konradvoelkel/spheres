@@ -154,7 +154,8 @@ theorem exists_point_localization {A A' F K : Type u} [CommRing A] [IsRegularLoc
       (maximalIdeal (B ⧸ y₀.asIdeal)).comap e = q.asIdeal ∧
       ∀ a, θ (algebraMap A' K a) = algebraMap _ (y₀.ResidueField F) (e a) := by
   let C := Localization.AtPrime q.asIdeal
-  obtain ⟨g, hg, hgs, hgk⟩ := IsLocalization.AtPrime.exists_map_surjective (B := B) (C := C) f hf q.asIdeal
+  obtain ⟨g, hg, hgs, hgk⟩ :=
+    IsLocalization.AtPrime.exists_map_surjective (B := B) (C := C) f hf q.asIdeal
   obtain ⟨π, hπ, hyπ⟩ := y.exists_prime_asIdeal_eq_span
   have hπ0 : algebraMap A B π ≠ 0 := (map_ne_zero_iff _ (IsLocalization.injective B
     (q.asIdeal.comap f).primeCompl_le_nonZeroDivisors)).2 hπ.ne_zero
@@ -330,6 +331,20 @@ theorem restrict_restrict_eq_closed {A F A' C K L B : Type u} [CommRing A] [IsDo
   rw [he]
   exact hχ a
 
+/-- A homomorphism `g` from a ring to a field factors through a local homomorphism from the local
+ring at the kernel of `g`. -/
+theorem exists_isLocalHom_localization {A L : Type*} [CommRing A] [Field L] {g : A →+* L}
+    {P : Ideal A} [P.IsPrime] (hP : RingHom.ker g = P) :
+    ∃ χ : Localization.AtPrime P →+* L, IsLocalHom χ ∧ ∀ a, χ (algebraMap A _ a) = g a := by
+  subst hP
+  have hu : ∀ s : (RingHom.ker g).primeCompl, IsUnit (g s) := fun s ↦ isUnit_iff_ne_zero.2 s.2
+  refine ⟨IsLocalization.lift hu, ⟨fun b hb ↦ ?_⟩, IsLocalization.lift_eq hu⟩
+  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (RingHom.ker g).primeCompl b
+  rw [IsLocalization.AtPrime.isUnit_mk'_iff _ (RingHom.ker g)]
+  intro ha
+  rw [IsLocalization.lift_mk', RingHom.mem_ker.1 ha, zero_mul] at hb
+  exact not_isUnit_zero hb
+
 /-- **(A4) (ii): two flags of length two with the same end give the same restriction.** `f₀`, `f₁`
 are two smooth divisors of `Spec A`, and `g₀`, `g₁` divisors of them that are the same
 `Spec C ⊆ Spec A`. -/
@@ -369,29 +384,13 @@ theorem restrict_restrict_eq {A₀ A₁ C K₀ K₁ L : Type u} [CommRing A₀] 
   have h4 := S.a4At_localization (F := F) P hdim
   let αB : S.unramifiedOn (Localization.AtPrime P) F :=
     ⟨α.1, mem_unramifiedOn_localization S.toUnramifiedTheory P _ α.2⟩
-  have hu : ∀ s : P.primeCompl, IsUnit ((algebraMap C L).comp (g₀.comp f₀) s) := fun s ↦ by
-    refine isUnit_iff_ne_zero.2 ((map_ne_zero_iff _ (IsFractionRing.injective C L)).2 fun h ↦ ?_)
-    refine s.2 ?_
-    change f₀ s ∈ q₀.asIdeal
-    have h' : f₀ s ∈ RingHom.ker g₀ := RingHom.mem_ker.2 h
-    rwa [hkg₀] at h'
-  let χ : Localization.AtPrime P →+* L := IsLocalization.lift (M := P.primeCompl) hu
-  have hχ₀ : ∀ a, χ (algebraMap A _ a) = algebraMap C L (g₀ (f₀ a)) := fun a ↦
-    IsLocalization.lift_eq hu a
-  have hχ₁ : ∀ a, χ (algebraMap A _ a) = algebraMap C L (g₁ (f₁ a)) := fun a ↦ by
-    rw [hχ₀, show g₀ (f₀ a) = g₁ (f₁ a) from DFunLike.congr_fun hgf a]
-  have : IsLocalHom χ := by
-    refine ⟨fun b hb ↦ ?_⟩
-    obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl b
-    rw [IsLocalization.AtPrime.isUnit_mk'_iff (Localization.AtPrime P) P]
-    intro ha
-    have h0 : χ (algebraMap A _ a) = 0 := by
-      change f₀ a ∈ q₀.asIdeal at ha
-      rw [← hkg₀, RingHom.mem_ker] at ha
-      rw [hχ₀, ha, map_zero]
-    rw [← IsLocalization.mk'_spec (Localization.AtPrime P) a s, map_mul] at h0
-    exact (hb.ne_zero) ((mul_eq_zero.1 h0).resolve_right
-      ((IsLocalization.map_units _ s).map χ).ne_zero)
+  have hkerχ : RingHom.ker ((algebraMap C L).comp (g₀.comp f₀)) = P := by
+    ext a
+    rw [hP, Ideal.mem_comap, ← hkg₀, RingHom.mem_ker, RingHom.mem_ker]
+    exact map_eq_zero_iff _ (IsFractionRing.injective C L)
+  obtain ⟨χ, _, hχ₀⟩ := exists_isLocalHom_localization hkerχ
+  have hχ₁ : ∀ a, χ (algebraMap A _ a) = algebraMap C L (g₁ (f₁ a)) := fun a ↦
+    (hχ₀ a).trans (congrArg (algebraMap C L) (DFunLike.congr_fun hgf a))
   rw [S.restrict_restrict_eq_closed y₀ f₀ hf₀ hker₀ q₀ g₀ hkg₀ z₀ e₀ he₀ θ₀.toRingHom hθ₀ χ hχ₀
       α αB rfl (h4.mem z₀ αB),
     S.restrict_restrict_eq_closed y₁ f₁ hf₁ hker₁ q₁ g₁ hkg₁ z₁ e₁ he₁ θ₁.toRingHom hθ₁ χ hχ₁

@@ -60,7 +60,8 @@ def boundaryIntervalToUnit : boundaryInterval.{u} ⟶ 𝟙_ PointedSSet.{u} :=
 lemma zero_tensorHom {X X' Y Y' : PointedSSet.{u}} (a : Y ⟶ Y') :
     (0 : X ⟶ X') ⊗ₘ a = 0 := by
   refine PointedSSet.tensor_ext fun n x y ↦ ?_
-  rw [PointedSSet.tensorHom_app_smashMk, zero_app_apply, zero_app_apply, PointedSSet.smashMk_point_left]
+  rw [PointedSSet.tensorHom_app_smashMk, zero_app_apply, zero_app_apply,
+    PointedSSet.smashMk_point_left]
 
 /-- The adjoint of a zero map is zero. -/
 lemma curry_zero (A Y K : PointedSSet.{u}) : MonoidalClosed.curry (0 : A ⊗ Y ⟶ K) = 0 := by
@@ -263,7 +264,8 @@ lemma δIso_symm_natural (n : ℕ) (y : π (n + 1) (loopFiber K) (loopFiberPoint
   rw [MulEquiv.apply_symm_apply]
   obtain ⟨x, rfl⟩ := (δIso K n).surjective y
   rw [MulEquiv.symm_apply_apply]
-  exact SSet.KanComplex.δ_natural _ _ (pathMap_natural f) (pathMap_app_point K) (pathMap_app_point K')
+  exact SSet.KanComplex.δ_natural _ _ (pathMap_natural f) (pathMap_app_point K)
+    (pathMap_app_point K')
     (PointedSSet.app_point ((PointedSSet.ihom interval).map f) _) _ (n + 1) x
 
 variable {C : PointedSSet.{u}} (q : interval ⟶ C)
@@ -289,7 +291,8 @@ theorem loopPi_natural (n : ℕ)
       (loopToFiber_natural f q hq).symm _ _ (loopToFiber_app_point K q hq)
       (loopFiberMap_app_point f) a,
     δIso_symm_natural]
-  exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (evZero.naturality f)) _ _ _ _ _
+  exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (evZero.naturality f))
+    _ _ _ _ _
 
 end Natural
 

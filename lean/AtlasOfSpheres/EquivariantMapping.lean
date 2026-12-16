@@ -154,7 +154,8 @@ structure CylinderModel {U V W : Type u} [TopologicalSpace U] [TopologicalSpace 
 
 namespace CylinderModel
 
-variable {U V W Q : Type u} {P : Type*} [TopologicalSpace U] [TopologicalSpace V] [TopologicalSpace W]
+variable {U V W Q : Type u} {P : Type*} [TopologicalSpace U] [TopologicalSpace V]
+  [TopologicalSpace W]
   [TopologicalSpace Q] [TopologicalSpace P] {f : W → U} {g : W → V} (M : CylinderModel f g Q)
 
 include M
@@ -230,7 +231,8 @@ structure EqCylinderModel {U V W Q : Type u} [TopologicalSpace U] [TopologicalSp
 
 namespace EqCylinderModel
 
-variable {U V W Q : Type u} {P : Type*} [TopologicalSpace U] [TopologicalSpace V] [TopologicalSpace W]
+variable {U V W Q : Type u} {P : Type*} [TopologicalSpace U] [TopologicalSpace V]
+  [TopologicalSpace W]
   [TopologicalSpace Q] [TopologicalSpace P] {αU : H → C(U, U)} {αV : H → C(V, V)}
   {αW : H → C(W, W)} {αQ : H → C(Q, Q)} {f : C(W, U)} {g : C(W, V)}
   (M : EqCylinderModel αU αV αW αQ f g) (γ : H → C(G, G)) (κ : H → C(K, K))

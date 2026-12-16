@@ -135,14 +135,8 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
     rintro rfl
     rw [Valuation.ord_zero] at ht
     omega
-  have hC : ∀ a : K, v (φ a) ≤ 1 := fun a ↦ by
-    rcases eq_or_ne a 0 with rfl | ha
-    · simp
-    exact (Valuation.le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2 (hφ (Units.mk0 a ha)).ge
-  have htlt : v t < 1 := by
-    rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ht0), ← WithZero.exp_zero,
-      WithZero.exp_lt_exp, ht]
-    omega
+  have hC := v.map_le_one_of_forall_ord_eq_zero φ hφ
+  have htlt : v t < 1 := (Valuation.lt_one_iff_zero_lt_ord v ht0).2 (ht.symm ▸ he)
   have hint : ∀ q : K[X], v (q.eval₂ φ t) ≤ 1 := fun q ↦ by
     rw [eval₂_eq_sum, Polynomial.sum]
     refine v.map_sum_le fun i _ ↦ ?_
@@ -170,9 +164,8 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
       rw [Valuation.ord_mul v (v.ne_zero_iff.2 ht0) (v.ne_zero_iff.2 hq0), ht, hqo, htr]
       push_cast
       ring
-    · have hc : v (φ (p.coeff 0)) = 1 := by
-        rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ((_root_.map_ne_zero φ).2 h0)),
-          show v.ord (φ (p.coeff 0)) = 0 from hφ (Units.mk0 _ h0), neg_zero, WithZero.exp_zero]
+    · have hc : v (φ (p.coeff 0)) = 1 :=
+        Valuation.eq_one_of_ord_eq_zero ((_root_.map_ne_zero φ).2 h0) (hφ (Units.mk0 _ h0))
       have hev : p.eval₂ φ t = φ (p.coeff 0) + t * p.divX.eval₂ φ t := by
         conv_lhs => rw [← hpX]
         rw [eval₂_add, eval₂_mul, eval₂_X, eval₂_C, add_comm]
@@ -182,7 +175,7 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
       have h1 : v (p.eval₂ φ t) = 1 := by
         rw [hev, v.map_add_eq_of_lt_left hsmall, hc]
       refine ⟨fun h ↦ by rw [h, map_zero] at h1; exact zero_ne_one h1, ?_⟩
-      rw [Valuation.ord_def, h1, WithZero.log_one, neg_zero,
+      rw [Valuation.ord_eq_zero_of_eq_one h1,
         natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by rwa [constantCoeff_apply]),
         Nat.cast_zero, mul_zero]
 
@@ -209,12 +202,11 @@ theorem ord_tAdic_X : (tAdic K).ord (tUnit K : RatFunc K) = 1 := by
     WithZero.log_exp, neg_neg]
 
 theorem ord_tAdic_C (a : Kˣ) : (tAdic K).ord (RatFunc.C (a : K)) = 0 := by
-  have h : (idealX K).intValuation (C (a : K)) = 1 := by
-    refine IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff.2 fun h ↦ ?_
-    rw [idealX_span, Ideal.mem_span_singleton, X_dvd_iff, coeff_C_zero] at h
-    exact a.ne_zero h
-  rw [Valuation.ord_def, tAdic, ← RatFunc.algebraMap_C,
-    IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, h, WithZero.log_one, neg_zero]
+  refine Valuation.ord_eq_zero_of_eq_one ?_
+  rw [tAdic, ← RatFunc.algebraMap_C, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
+  refine IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff.2 fun h ↦ ?_
+  rw [idealX_span, Ideal.mem_span_singleton, X_dvd_iff, coeff_C_zero] at h
+  exact a.ne_zero h
 
 variable {K}
 
@@ -255,6 +247,14 @@ theorem ratFuncEval_comp_C : (ratFuncEval v φ hφ ht he).comp RatFunc.C = φ :=
 theorem ratFuncEval_X : ratFuncEval v φ hφ ht he RatFunc.X = t := by
   rw [← RatFunc.algebraMap_X, ratFuncEval_algebraMap, eval₂_X]
 
+/-- The order of a rational function at `T = 0`. -/
+theorem ord_tAdic_eq_sub {f : RatFunc K} (hf : f ≠ 0) :
+    (tAdic K).ord f = (f.num.natTrailingDegree : ℤ) - f.denom.natTrailingDegree := by
+  conv_lhs => rw [← RatFunc.num_div_denom f]
+  rw [Valuation.ord_div _ (RatFunc.algebraMap_ne_zero (RatFunc.num_ne_zero hf))
+    (RatFunc.algebraMap_ne_zero f.denom_ne_zero), ord_tAdic_algebraMap _ (RatFunc.num_ne_zero hf),
+    ord_tAdic_algebraMap _ f.denom_ne_zero]
+
 /-- `T ↦ t` multiplies the orders by the order of `t`. -/
 theorem ord_ratFuncEval (f : RatFunc K) :
     v.ord (ratFuncEval v φ hφ ht he f) = e * (tAdic K).ord f := by
@@ -262,84 +262,59 @@ theorem ord_ratFuncEval (f : RatFunc K) :
   · simp
   have hn : f.num ≠ 0 := RatFunc.num_ne_zero hf
   have hd : f.denom ≠ 0 := f.denom_ne_zero
-  have hf' : f = algebraMap K[X] (RatFunc K) f.num / algebraMap K[X] (RatFunc K) f.denom :=
-    (RatFunc.num_div_denom f).symm
-  have hn' := (map_ne_zero_iff _ (RatFunc.algebraMap_injective K)).2 hn
-  have hd' := (map_ne_zero_iff _ (RatFunc.algebraMap_injective K)).2 hd
   obtain ⟨hnv, hno⟩ := ord_eval₂_of_trivial v φ hφ ht he _ hn
   obtain ⟨hdv, hdo⟩ := ord_eval₂_of_trivial v φ hφ ht he _ hd
-  conv_lhs => rw [hf', map_div₀, ratFuncEval_algebraMap, ratFuncEval_algebraMap]
-  conv_rhs => rw [hf']
-  rw [Valuation.ord_div v hnv hdv, Valuation.ord_div (tAdic K) hn' hd', hno, hdo, ord_tAdic_algebraMap _ hn,
-    ord_tAdic_algebraMap _ hd, mul_sub]
+  conv_lhs => rw [← RatFunc.num_div_denom f, map_div₀, ratFuncEval_algebraMap,
+    ratFuncEval_algebraMap]
+  rw [Valuation.ord_div v hnv hdv, hno, hdo, ord_tAdic_eq_sub hf, mul_sub]
+
+/-- The denominator of a rational function without pole at `T = 0` does not vanish there. -/
+theorem coeff_zero_denom_ne_zero {f : RatFunc K} (hf : tAdic K f ≤ 1) :
+    f.denom.coeff 0 ≠ 0 := fun h0 ↦ by
+  have hf0 : f ≠ 0 := by
+    rintro rfl
+    rw [RatFunc.denom_zero, coeff_one, ite_eq_left rfl] at h0
+    exact one_ne_zero h0
+  have hn0 : f.num.coeff 0 ≠ 0 := fun h ↦ not_isUnit_X
+    ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd' (X_dvd_iff.2 h) (X_dvd_iff.2 h0))
+  have h1 := (Valuation.le_one_iff_zero_le_ord _ hf0).1 hf
+  have h2 : f.num.natTrailingDegree = 0 :=
+    natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by rwa [constantCoeff_apply])
+  have h3 : f.denom.natTrailingDegree ≠ 0 := fun h ↦
+    (natTrailingDegree_eq_zero.1 h).elim f.denom_ne_zero fun h ↦ h h0
+  rw [ord_tAdic_eq_sub hf0] at h1
+  omega
 
 /-- Every residue of the `T`-adic valuation is the residue of a constant. -/
 theorem exists_residue_eq_residue_C (x : (tAdic K).valuationSubring) :
     ∃ (c : K) (y : (tAdic K).valuationSubring), (y : RatFunc K) = RatFunc.C c ∧
       IsLocalRing.residue _ x = IsLocalRing.residue _ y := by
-  have hC : ∀ c : K, tAdic K (RatFunc.C c) ≤ 1 := fun c ↦ by
-    rcases eq_or_ne c 0 with rfl | hc
-    · simp
-    exact (Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
-      (ord_tAdic_C K (Units.mk0 c hc)).ge
   set f : RatFunc K := (x : RatFunc K) with hf
-  have hd0 : f.denom.coeff 0 ≠ 0 := by
-    intro h0
-    have hf0 : f ≠ 0 := by
-      intro h
-      rw [h, RatFunc.denom_zero, coeff_one, ite_eq_left rfl] at h0
-      exact one_ne_zero h0
-    have hn0 : f.num.coeff 0 ≠ 0 := fun h ↦ not_isUnit_X
-      ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd' (X_dvd_iff.2 h) (X_dvd_iff.2 h0))
-    have h1 : (0 : ℤ) ≤ (tAdic K).ord f := (Valuation.le_one_iff_zero_le_ord _ hf0).1 x.2
-    have h2 : (tAdic K).ord f =
-        (f.num.natTrailingDegree : ℤ) - f.denom.natTrailingDegree := by
-      have h := Valuation.ord_mul (tAdic K) ((tAdic K).ne_zero_iff.2 hf0)
-        ((tAdic K).ne_zero_iff.2
-          ((map_ne_zero_iff _ (RatFunc.algebraMap_injective K)).2 f.denom_ne_zero))
-      rw [show f * algebraMap K[X] (RatFunc K) f.denom = algebraMap K[X] (RatFunc K) f.num by
-          conv_lhs => lhs; rw [← RatFunc.num_div_denom f]
-          exact div_mul_cancel₀ _
-            ((map_ne_zero_iff _ (RatFunc.algebraMap_injective K)).2 f.denom_ne_zero),
-        ord_tAdic_algebraMap _ (RatFunc.num_ne_zero hf0),
-        ord_tAdic_algebraMap _ f.denom_ne_zero] at h
-      omega
-    have h3 : f.num.natTrailingDegree = 0 :=
-      natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by rwa [constantCoeff_apply])
-    have h4 : f.denom.natTrailingDegree ≠ 0 := fun h ↦ by
-      rcases natTrailingDegree_eq_zero.1 h with h | h
-      · exact f.denom_ne_zero h
-      · exact h h0
-    omega
+  have hd0 : f.denom.coeff 0 ≠ 0 := coeff_zero_denom_ne_zero x.2
   set c : K := f.num.coeff 0 / f.denom.coeff 0 with hc
-  refine ⟨c, ⟨RatFunc.C c, hC c⟩, rfl, ?_⟩
+  refine ⟨c, ⟨RatFunc.C c, (tAdic K).map_le_one_of_forall_ord_eq_zero _ (ord_tAdic_C K) c⟩, rfl, ?_⟩
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
     Valuation.mem_maximalIdeal_iff]
   change tAdic K (f - RatFunc.C c) < 1
   rcases eq_or_ne (f - RatFunc.C c) 0 with h | h
   · rw [h, map_zero]
     exact zero_lt_one
-  have hd' := (map_ne_zero_iff _ (RatFunc.algebraMap_injective K)).2 f.denom_ne_zero
+  have hd' := RatFunc.algebraMap_ne_zero f.denom_ne_zero
   have e1 : (f - RatFunc.C c) * algebraMap K[X] (RatFunc K) f.denom =
       algebraMap K[X] (RatFunc K) (f.num - C c * f.denom) := by
-    rw [sub_mul, map_sub, map_mul, RatFunc.algebraMap_C]
-    congr 1
-    conv_lhs => lhs; rw [← RatFunc.num_div_denom f]
-    exact div_mul_cancel₀ _ hd'
+    rw [sub_mul, map_sub, map_mul, RatFunc.algebraMap_C,
+      (eq_div_iff hd').1 (RatFunc.num_div_denom f).symm]
   have hr : f.num - C c * f.denom ≠ 0 := fun h0 ↦ by
     rw [h0, map_zero] at e1
     exact mul_ne_zero h hd' e1
-  have hr0 : (f.num - C c * f.denom).natTrailingDegree ≠ 0 := fun h0 ↦ by
-    rcases natTrailingDegree_eq_zero.1 h0 with h0 | h0
-    · exact hr h0
-    · refine h0 ?_
-      rw [coeff_sub, coeff_C_mul, hc, div_mul_cancel₀ _ hd0, sub_self]
+  have hr0 : (f.num - C c * f.denom).natTrailingDegree ≠ 0 := fun h0 ↦
+    (natTrailingDegree_eq_zero.1 h0).elim hr fun h0 ↦ h0 (by
+      rw [coeff_sub, coeff_C_mul, hc, div_mul_cancel₀ _ hd0, sub_self])
   have hdt : f.denom.natTrailingDegree = 0 :=
     natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by rwa [constantCoeff_apply])
   have h2 := Valuation.ord_mul (tAdic K) ((tAdic K).ne_zero_iff.2 h) ((tAdic K).ne_zero_iff.2 hd')
   rw [e1, ord_tAdic_algebraMap _ hr, ord_tAdic_algebraMap _ f.denom_ne_zero, hdt] at h2
-  rw [Valuation.valuation_eq_exp_neg_ord _ ((tAdic K).ne_zero_iff.2 h), ← WithZero.exp_zero,
-    WithZero.exp_lt_exp]
+  rw [Valuation.lt_one_iff_zero_lt_ord _ h]
   omega
 
 end RatFunc
@@ -396,6 +371,23 @@ theorem residue_map {F E : Type u} [Field F] [Field E] (f : F →+* E) (v : Valu
     rw [he'] at hB
     exact hB
 
+/-- **(B3) with ramification index one**, the uniformizer going to the uniformizer. -/
+theorem residue_map_of_ord_eq {F E : Type u} [Field F] [Field E] (f : F →+* E)
+    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1) (s : Eˣ)
+    (hs : w.ord (s : E) = 1) (hts : (s : E) = f t) (hord : ∀ r : F, w.ord (f r) = v.ord r)
+    {m n : ℤ} (h : m + 1 = n) :
+    ∃ κf : IsLocalRing.ResidueField v.valuationSubring →+*
+        IsLocalRing.ResidueField w.valuationSubring,
+      (∀ (x : v.valuationSubring) (y : w.valuationSubring), (y : E) = f x →
+        κf (IsLocalRing.residue _ x) = IsLocalRing.residue _ y) ∧
+      ∀ α : T.obj F n, T.residue w s hs h (T.map f n α) = T.map κf m (T.residue v t ht h α) := by
+  obtain ⟨κf, hκ, hB⟩ := T.residue_map f v w t ht s hs 1 one_pos
+    (fun r ↦ by rw [hord, Nat.cast_one, one_mul]) h
+  refine ⟨κf, hκ, fun α ↦ ?_⟩
+  have e : Units.map (f : F →* E) t = s := Units.ext hts.symm
+  rw [hB α, Finset.sum_range_one, pow_zero, T.act_one, e, Valuation.unitPartResidue_self,
+    T.act_one]
+
 /-- The residue for two elements of order one differ by a form. -/
 theorem residue_eq_act_residue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t s : Fˣ)
     (ht : v.ord (t : F) = 1) (hs : v.ord (s : F) = 1) {m n : ℤ} (h : m + 1 = n)
@@ -424,6 +416,31 @@ theorem mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t
     α ∈ T.unramified v n ↔ T.residue v t ht (sub_add_cancel n 1) α = 0 :=
   ⟨fun h ↦ h t ht, fun h s hs ↦ by
     rw [T.residue_eq_act_residue v t s ht hs, h, map_zero]⟩
+
+/-- `mem_unramified_iff` with the two degrees as separate indices. -/
+theorem mem_unramified_iff_residue_eq_zero {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
+    (ht : v.ord (t : F) = 1) {m n : ℤ} (h : m + 1 = n) (α : T.obj F n) :
+    α ∈ T.unramified v n ↔ T.residue v t ht h α = 0 := by
+  obtain rfl : m = n - 1 := by omega
+  exact T.mem_unramified_iff v t ht α
+
+/-- **Unramified classes descend** along a map that preserves the orders and is onto on residue
+fields. -/
+theorem mem_unramified_of_map {F E : Type u} [Field F] [Field E] (f : F →+* E)
+    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+    (hord : ∀ r : F, w.ord (f r) = v.ord r)
+    (hsurj : ∀ y : w.valuationSubring, ∃ (x : v.valuationSubring) (y' : w.valuationSubring),
+      (y' : E) = f x ∧ IsLocalRing.residue _ y' = IsLocalRing.residue _ y)
+    {n : ℤ} {α : T.obj F n} (hα : T.map f n α ∈ T.unramified w n) : α ∈ T.unramified v n := by
+  have hs : w.ord (Units.map (f : F →* E) t : E) = 1 := (hord t).trans ht
+  obtain ⟨κf, hκ, hB⟩ := T.residue_map_of_ord_eq f v w t ht _ hs rfl hord (sub_add_cancel n 1)
+  have hκf : Function.Surjective κf := fun y ↦ by
+    obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective y
+    obtain ⟨x, y', hy', e⟩ := hsurj y
+    exact ⟨_, (hκ x y' hy').trans e⟩
+  rw [T.mem_unramified_iff w _ hs, hB] at hα
+  exact (T.mem_unramified_iff v t ht α).2
+    (T.map_injective_of_bijective κf ⟨κf.injective, hκf⟩ _ (hα.trans (map_zero _).symm))
 
 /-- **The residue of a class from a field on which the valuation is trivial is zero.** -/
 theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : K →+* F)

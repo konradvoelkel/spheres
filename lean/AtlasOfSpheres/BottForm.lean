@@ -387,7 +387,8 @@ theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
   have e₄ : tw E p (-j - (-j - p)) ≫ tw E (-j - (-j - p)) (-j - (-(j + 1) - p + 1)) =
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
-  rw [Linear.comp_units_smul, Linear.units_smul_comp, Linear.units_smul_comp, Linear.units_smul_comp,
+  rw [Linear.comp_units_smul, Linear.units_smul_comp, Linear.units_smul_comp,
+    Linear.units_smul_comp,
     Linear.comp_units_smul, Linear.units_smul_comp, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
     sign₂, mul_comm (-(j + 1) - p).negOnePow, mul_comm p.negOnePow]
 

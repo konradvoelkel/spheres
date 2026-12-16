@@ -8,9 +8,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 TauCeti's cube map `repCube (w + 1) : I^{w+1} ⟶ S^{(w+1)σ}` and the smash product
 `S^{wσ} ∧ S^σ = S^{(w+1)σ}` of the cube maps of `I^w` and `I` differ by a based equivariant
-self-map of `S^{(w+1)σ}` (`cubeCompare`). Its coordinates have the signs of those of the identity, so
-it is nowhere antipodal to it, and the great arcs are a based equivariant homotopy to the identity
-(`exists_equivariant_arc`, `exists_cubeCompare_homotopy`).
+self-map of `S^{(w+1)σ}` (`cubeCompare`). Its coordinates have the signs of those of the identity,
+so it is nowhere antipodal to it, and the great arcs are a based equivariant homotopy to the
+identity (`exists_equivariant_arc`, `exists_cubeCompare_homotopy`).
 -/
 
 open TauCeti Metric Topology MulAction

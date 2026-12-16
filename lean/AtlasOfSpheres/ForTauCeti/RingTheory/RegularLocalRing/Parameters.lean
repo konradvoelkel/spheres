@@ -23,8 +23,8 @@ generates the maximal ideal.
 * `TauCeti.IsRegularParameters.tail`, `TauCeti.IsRegularParameters.of_quotient`: passing to the
   quotient by the first parameter, and back.
 * `TauCeti.IsRegularParameters.exists_transversal`,
-  `TauCeti.IsRegularParameters.exists_of_transversal`: in dimension at least two there is a parameter
-  transversal to two given ones, and a system that contains it.
+  `TauCeti.IsRegularParameters.exists_of_transversal`: in dimension at least two there is a
+  parameter transversal to two given ones, and a system that contains it.
 -/
 
 public section
@@ -47,6 +47,26 @@ variable {A : Type*} [CommRing A] {n : ℕ}
 theorem mem_maximalIdeal [IsLocalRing A] {x : Fin n → A} (hx : IsRegularParameters x)
     (i : Fin n) : x i ∈ maximalIdeal A :=
   hx.span_eq ▸ Ideal.subset_span ⟨i, rfl⟩
+
+/-- A homomorphism onto a field kills the parameters. -/
+theorem span_singleton_le_ker [IsLocalRing A] {x : Fin n → A} (hx : IsRegularParameters x)
+    {K : Type*} [Field K] {χ : A →+* K} (hχ : Function.Surjective χ) (i : Fin n) :
+    Ideal.span {x i} ≤ RingHom.ker χ := by
+  rw [ker_eq_maximalIdeal χ hχ]
+  exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal i)
+
+/-- A local ring whose empty family is a regular system of parameters is a field. -/
+theorem isField [IsLocalRing A] {x : Fin 0 → A} (hx : IsRegularParameters x) : IsField A :=
+  isField_iff_maximalIdeal_eq.2 (by rw [← hx.span_eq, Set.range_eq_empty, Ideal.span_empty])
+
+/-- An isomorphism carries a regular system of parameters to one. -/
+theorem map_ringEquiv [IsLocalRing A] {B : Type*} [CommRing B] [IsLocalRing B] {x : Fin n → A}
+    (hx : IsRegularParameters x) (e : A ≃+* B) : IsRegularParameters fun i ↦ e (x i) := by
+  refine ⟨?_, (ringKrullDim_eq_of_ringEquiv e).symm.trans hx.ringKrullDim_eq⟩
+  have : IsLocalHom (e : A →+* B) := ⟨fun a h ↦ by simpa using h.map e.symm⟩
+  rw [← IsLocalRing.map_maximalIdeal_of_surjective (e : A →+* B) e.surjective, ← hx.span_eq,
+    Ideal.map_span, ← Set.range_comp]
+  rfl
 
 /-- A ring with a regular system of parameters is regular. -/
 theorem isRegularLocalRing [IsLocalRing A] [IsNoetherianRing A] {x : Fin n → A}
@@ -230,6 +250,17 @@ theorem IsRegularParameters.of_quotient {A A' : Type*} [CommRing A] [IsDomain A]
   rw [ringKrullDim_eq_of_ringEquiv e, hy.ringKrullDim_eq] at h
   exact h.symm.trans (by push_cast; rfl)
 
+/-- The quotient by a non-zero element of the maximal ideal of a local domain has one parameter
+less. -/
+theorem IsRegularParameters.succ_eq_of_quotient {A : Type*} [CommRing A] [IsDomain A]
+    [IsLocalRing A] [IsNoetherianRing A] {n m : ℕ} {x : Fin n → A} (hx : IsRegularParameters x)
+    {π : A} (hπ : π ∈ maximalIdeal A) (hπ0 : π ≠ 0) [IsLocalRing (A ⧸ Ideal.span {π})]
+    {y : Fin m → A ⧸ Ideal.span {π}} (hy : IsRegularParameters y) : m + 1 = n := by
+  have h := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
+    (mem_nonZeroDivisors_of_ne_zero hπ0) hπ
+  rw [hy.ringKrullDim_eq, hx.ringKrullDim_eq] at h
+  exact_mod_cast h
+
 /-- In dimension at least two there is a parameter transversal to two given ones. -/
 theorem IsRegularParameters.exists_transversal {A : Type*} [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] {n : ℕ} {x y : Fin (n + 2) → A} (hx : IsRegularParameters x)
@@ -269,7 +300,8 @@ theorem IsRegularParameters.exists_of_transversal {A : Type*} [CommRing A] [IsRe
   have : IsRegularLocalRing ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) :=
     _root_.TauCeti.IsRegularLocalRing.quotient_span_singleton h1 h2
   have hdim : ringKrullDim ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) = n := by
-    have h := _root_.TauCeti.IsRegularLocalRing.spanFinrank_maximalIdeal_quotient_span_singleton_add_one
+    have h :=
+      _root_.TauCeti.IsRegularLocalRing.spanFinrank_maximalIdeal_quotient_span_singleton_add_one
       (x := f z) fun h ↦ h2 (h ▸ zero_mem _)
     have h3 := IsRegularLocalRing.spanFinrank_maximalIdeal (R := A ⧸ Ideal.span {x 0})
     rw [hx'.ringKrullDim_eq] at h3

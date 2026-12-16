@@ -170,7 +170,7 @@ theorem finrank_cotangentSpace_le [Module.Finite S (Ω[S⁄κ])]
         rw [RingHom.id_apply, Algebra.smul_def, hmul, hzero, smul_zero, add_zero,
           algebraMap_smul]
       map_one_eq_zero' := by
-        show δ 1 = 0
+        change δ 1 = 0
         rw [← map_one (algebraMap κ S), hzero]
       leibniz' := hmul }
   let f : ResidueField S ⊗[S] Ω[S⁄κ] →ₗ[ResidueField S] CotangentSpace S :=
@@ -249,21 +249,10 @@ theorem formallyEtale_aeval_of_isRegularParameters
       exact_mod_cast h
     have h2 := finrank_cotangentSpace_le (κ := κ) (S := S) hres
     rwa [h1, Module.finrank_baseChange] at h2
-  let h := g ∘ₗ b.equivFun.symm.toLinearMap
-  have hh : Function.Surjective h := hg.comp b.equivFun.symm.surjective
-  have hinj : Function.Injective g := by
-    have hr : Module.finrank S (Ω[S⁄κ]) = d := by
-      refine le_antisymm ?_ hrank
-      have := LinearMap.finrank_le_finrank_of_surjective hh
-      rwa [Module.finrank_fin_fun] at this
-    let ε : Ω[S⁄κ] ≃ₗ[S] (Fin d → S) :=
-      (Module.finBasisOfFinrankEq S (Ω[S⁄κ]) hr).equivFun
-    have hε : Function.Injective (ε.toLinearMap ∘ₗ h) :=
-      OrzechProperty.injective_of_surjective_endomorphism _ (ε.surjective.comp hh)
-    intro y z hyz
-    obtain ⟨y', rfl⟩ := b.equivFun.symm.surjective y
-    obtain ⟨z', rfl⟩ := b.equivFun.symm.surjective z
-    exact congrArg _ (hε (congrArg ε hyz))
+  have : Module.Free S (TensorProduct P S (Ω[P⁄κ])) := .of_basis b
+  have : Module.Finite S (TensorProduct P S (Ω[P⁄κ])) := .of_basis b
+  have hinj : Function.Injective g := (OrzechProperty.bijective_of_surjective_of_finrank_le g hg (by
+    rwa [Module.finrank_eq_card_basis b, Fintype.card_fin])).1
   -- Jacobi–Zariski: `H₁(S⁄κ) → H₁(S⁄P) → S ⊗ Ω[P⁄κ] → Ω[S⁄κ]`
   have : Subsingleton (Algebra.H1Cotangent P S) := by
     refine subsingleton_of_forall_eq 0 fun y ↦ ?_

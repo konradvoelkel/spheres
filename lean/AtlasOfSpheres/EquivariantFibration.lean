@@ -10,19 +10,20 @@ import TauCeti.Topology.MappingSpace.Fibration
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Let `X` be a `C₂`-space, `x₀` a fixed point, and `M_b = SignMaps X x₀ b = Map_*(S^{bσ}, X)^{C₂}`. The
-restriction `M_{b+1} → M_b` to the equator is a Hurewicz fibration
-(`isHurewiczFibration_restrictEquator`): a homotopy on the equator is lifted on the upper hemisphere,
-where the restriction `C(I^{b+1}, X) → C(∂I^{b+1}, X)` is a fibration (TauCeti), and extended
-equivariantly. Its fibre over the constant map is the space `Ω^{b+1} X` of generalized loops of the
-underlying space (`signFiberHomeomorph`): the values on the upper hemisphere. So TauCeti's exact
-sequence of a Serre fibration reads
+Let `X` be a `C₂`-space, `x₀` a fixed point, and `M_b = SignMaps X x₀ b = Map_*(S^{bσ}, X)^{C₂}`.
+The restriction `M_{b+1} → M_b` to the equator is a Hurewicz fibration
+(`isHurewiczFibration_restrictEquator`): a homotopy on the equator is lifted on the upper
+hemisphere, where the restriction `C(I^{b+1}, X) → C(∂I^{b+1}, X)` is a fibration (TauCeti), and
+extended equivariantly. Its fibre over the constant map is the space `Ω^{b+1} X` of generalized
+loops of the underlying space (`signFiberHomeomorph`): the values on the upper hemisphere. So
+TauCeti's exact sequence of a Serre fibration reads
 
   `π_{n+1}(M_b) → π_n(Ω^{b+1} X) → π_n(M_{b+1}) → π_n(M_b)`
 
 (`mem_range_signBoundary_iff`, `mem_range_signFiberMap_iff`, `mem_range_restrictEquator_iff`), where
-`π_n(Ω^{b+1} X) ≅ π_{n+b+1}(X)` by the exponential law (TauCeti). For `X = S^{p,q}` and `n = a - b - 1`
-the groups `π_n(M_{b+1})` and `π_n(M_b)` are `C2Pi p q a (b + 1)` and `C2Pi p q (a - 1) b`.
+`π_n(Ω^{b+1} X) ≅ π_{n+b+1}(X)` by the exponential law (TauCeti). For `X = S^{p,q}` and
+`n = a - b - 1` the groups `π_n(M_{b+1})` and `π_n(M_b)` are `C2Pi p q a (b + 1)` and
+`C2Pi p q (a - 1) b`.
 
 No atlas statement uses the sequence yet; below the stable range the strict lifting of
 `EquivariantRestriction.lean` is enough.
@@ -54,7 +55,8 @@ theorem isHurewiczFibration_restrictEquator [ContinuousConstSMul C₂ X] (b : �
   let f' : C(A, C(I^(Fin (b + 1)), X)) :=
     ((ContinuousMap.continuous_precomp hemisphere).comp
       (continuous_subtypeVal.comp f.continuous) |> fun hc ↦ ⟨_, hc⟩)
-  obtain ⟨G, hG₁, hG₀⟩ := (TauCeti.hasHomotopyExtensionProperty_cubeBoundary.isHurewiczFibration_restrict
+  obtain ⟨G, hG₁, hG₀⟩ :=
+    (TauCeti.hasHomotopyExtensionProperty_cubeBoundary.isHurewiczFibration_restrict
     (X := X) Cube.isClosed_boundary).2 A f' H' fun a ↦ ContinuousMap.ext fun c ↦ by
       change (H (0, a)).1 (dropHeight (h c)) = (f a).1 (hemisphere c)
       rw [hH a]
@@ -156,7 +158,8 @@ theorem bijective_map_signFiberHomeomorph :
 
 /-- **Exactness at `π_N(Ω^{b+1} X)`**. -/
 theorem mem_range_signBoundary_iff {a : HomotopyGroup N (Ω^ (Fin (b + 1)) X x₀) GenLoop.const} :
-    a ∈ range (signBoundary hx₀ b) ↔ signFiberMap hx₀ b a = (⟦GenLoop.const⟧ : HomotopyGroup _ _ _) := by
+    a ∈ range (signBoundary hx₀ b) ↔ signFiberMap hx₀ b a =
+      (⟦GenLoop.const⟧ : HomotopyGroup _ _ _) := by
   obtain ⟨a, rfl⟩ := (bijective_map_signFiberHomeomorph hx₀ b).2 a
   rw [signFiberMap_map, signBoundary, range_comp,
     (bijective_map_signFiberHomeomorph hx₀ b).1.mem_set_image]

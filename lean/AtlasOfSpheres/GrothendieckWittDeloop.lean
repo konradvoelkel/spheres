@@ -16,8 +16,8 @@ its loop space when `2` is invertible (Theorem 5.5 and Proposition 5.6, pp. 53�
 * `FormCategory.ZeroSpace 𝓔`: the symmetric spaces of `R₀ 𝓔` on a zero object; between two of them
   there is exactly one isometry, so the base point does not matter.
 * `GWDeloop 𝓔 x n = π_{n+1} |(wR• 𝓔)_h|` at such a base point.
-* `FormFunctor.mapDeloop`: the map of an exact form functor, with `mapDeloop_id`, `mapDeloop_comp` and
-  `mapDeloop_eq_of_iso` (isomorphic form functors induce the same map).
+* `FormFunctor.mapDeloop`: the map of an exact form functor, with `mapDeloop_id`, `mapDeloop_comp`
+  and `mapDeloop_eq_of_iso` (isomorphic form functors induce the same map).
 * `small_GWDeloop`: the groups are small over an essentially small category.
 -/
 
@@ -52,7 +52,8 @@ theorem ZeroSpace.hom_eq (y : 𝓔.ZeroSpace) {p : (hermitianRForm 𝓔 0).SymmC
   SymmCat.hom_ext _ (y.2.eq_of_tgt _ _)
 
 /-- **The isometry between two zero spaces.** -/
-noncomputable def ZeroSpace.isometry [𝓔.w.RespectsIso] (p : (hermitianRForm 𝓔 0).SymmCat) (hp : IsZero p.1.1)
+noncomputable def ZeroSpace.isometry [𝓔.w.RespectsIso] (p : (hermitianRForm 𝓔 0).SymmCat)
+    (hp : IsZero p.1.1)
     (y : 𝓔.ZeroSpace) : p ⟶ (y.1 : (hermitianRForm 𝓔 0).SymmCat) :=
   ⟨(hp.iso y.2).hom, MorphismProperty.of_isIso _ _, hp.eq_of_src _ _⟩
 
@@ -64,8 +65,8 @@ section Groups
 
 variable (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative]
 
-/-- **`π_{n+1} |(wR• 𝓔)_h|`** at a zero space, written additively. With the once shifted duality this
-is `GW_n` for `n ≥ 1` if `2` is invertible (Schlichting, arXiv:1209.0848v3, Theorem 5.5 and
+/-- **`π_{n+1} |(wR• 𝓔)_h|`** at a zero space, written additively. With the once shifted duality
+this is `GW_n` for `n ≥ 1` if `2` is invertible (Schlichting, arXiv:1209.0848v3, Theorem 5.5 and
 Proposition 5.6); here it is a definition. -/
 def GWDeloop (x : 𝓔.ZeroSpace) (n : ℕ) : Type (max u v) :=
   Additive (π_ (n + 1) (simplicialRealization (hermitianR 𝓔)) (gwVertex 𝓔 x.1))
@@ -170,7 +171,8 @@ def cellComp (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔'') (hD :
     SimplicialCell ((Φ.comp Ψ).mapHermitianR hD hc)
       (Φ.mapHermitianR hD hc ≫ Ψ.mapHermitianR hD' hc') where
   app n :=
-    { app := fun (p : (hermitianRForm 𝓔 n.unop.len).SymmCat) ↦ ⟨𝟙 ((p.1.1 ⋙ Φ.G.F) ⋙ Ψ.G.F), fun _ ↦ 𝓔''.w.id_mem _, by
+    { app := fun (p : (hermitianRForm 𝓔 n.unop.len).SymmCat) ↦
+      ⟨𝟙 ((p.1.1 ⋙ Φ.G.F) ⋙ Ψ.G.F), fun _ ↦ 𝓔''.w.id_mem _, by
         ext x
         exact isometry_comp Φ Ψ (p.1.2.app x)⟩
       naturality := fun p q f ↦ SymmCat.hom_ext _ (by

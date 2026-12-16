@@ -20,7 +20,8 @@ presheaves of homotopy groups.
 * `MotSpaceFtOn.piGrpMap_eq_of_toFibrantReplacement_comp_eq`: two maps `R X ⟶ W` to a fibrant
   pointed space that agree on `X` induce the same map `π_{n+1}(R X) ⟶ π_{n+1}(W)` of presheaves of
   groups: the base point of `R X` comes from `X`, so the path is constant there, and homotopic
-  maps of Kan complexes agree on homotopy groups (`SSet.KanComplex.π_map_eq_of_path`, `PathHomotopy.lean`).
+  maps of Kan complexes agree on homotopy groups (`SSet.KanComplex.π_map_eq_of_path`,
+  `PathHomotopy.lean`).
 * `MotSpaceFtOn.suspensionPiMap_eq_of_lift`, `MotSpaceFtOn.motivicSuspension_eq_of_lift`: the
   suspension map is computed by any extension.
 -/

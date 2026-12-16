@@ -8,10 +8,10 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 In the sphere `S^{m+(n+1)σ}` the points whose last sign coordinate (`RepSphere.height`) vanishes are
-the sphere `S^{m+nσ}` (`RepSphere.equator`). The generator of `C₂` changes the sign of the height, so
-`S^{(b+1)σ}` is the equator `S^{bσ}` with one free cell `C₂ × D^{b+1}` attached: the upper hemisphere,
-parametrized by the cube `I^{b+1}` (`RepSphere.hemisphere`, with the projection `RepSphere.toCube`), and
-its translate.
+the sphere `S^{m+nσ}` (`RepSphere.equator`). The generator of `C₂` changes the sign of the height,
+so `S^{(b+1)σ}` is the equator `S^{bσ}` with one free cell `C₂ × D^{b+1}` attached: the upper
+hemisphere, parametrized by the cube `I^{b+1}` (`RepSphere.hemisphere`, with the projection
+`RepSphere.toCube`), and its translate.
 -/
 
 open Metric MulAction Topology ContinuousMap
@@ -49,11 +49,13 @@ theorem continuous_ofCoord {T : Type*} [TopologicalSpace T] {v : T → Fin n ⊕
     (((PiLp.continuous_toLp 2 _).comp (continuous_pi hc)).subtype_mk _)
 
 theorem toSphere_neg_one_smul_inl (x : RepSphere m n) (j : Fin n) :
-    (toSphere ((-1 : C₂) • x) : RepSpace m n) (Sum.inl j) = -(toSphere x : RepSpace m n) (Sum.inl j) := by
+    (toSphere ((-1 : C₂) • x) : RepSpace m n) (Sum.inl j) =
+      -(toSphere x : RepSpace m n) (Sum.inl j) := by
   simp [toSphere_smul, signRep]
 
 theorem toSphere_neg_one_smul_inr (x : RepSphere m n) (i : Fin (m + 1)) :
-    (toSphere ((-1 : C₂) • x) : RepSpace m n) (Sum.inr i) = (toSphere x : RepSpace m n) (Sum.inr i) := by
+    (toSphere ((-1 : C₂) • x) : RepSpace m n) (Sum.inr i) =
+      (toSphere x : RepSpace m n) (Sum.inr i) := by
   simp [toSphere_smul, signRep]
 
 /-- The last sign coordinate. -/
@@ -144,7 +146,8 @@ theorem equator_smul (u : C₂) (x : RepSphere m n) : equator (u • x) = u • 
     · refine Fin.lastCases ?_ (fun j ↦ ?_) j
       · change height _ = height _
         simp
-      · rw [equator_castSucc, toSphere_neg_one_smul_inl, toSphere_neg_one_smul_inl, equator_castSucc]
+      · rw [equator_castSucc, toSphere_neg_one_smul_inl, toSphere_neg_one_smul_inl,
+          equator_castSucc]
     · rw [equator_inr, toSphere_neg_one_smul_inr, toSphere_neg_one_smul_inr, equator_inr]
 
 theorem equator_pt : equator (pt m n) = pt m (n + 1) := by

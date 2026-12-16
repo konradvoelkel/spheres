@@ -60,12 +60,12 @@ closed under the left adjoint of `Y ↦ Y(𝔾ₘ × -)`, so `Y(𝔾ₘ × -)` i
 (`SPsh.rlp_gmShift`, `SPsh.IsMotivicFibrant.gmShift`) by the adjunction alone; without them this
 needs the comparison of the generating maps over the site with those over the representatives.
 That closure is what the `𝔾ₘ`-loops of a fibrant presheaf, and with them the suspension maps of the
-stable homotopy sheaves, need. The small object argument applies (`HasSmallObjectArgument (motivicJ S)`), because
-simplicial presheaves on an essentially small category are locally presentable (mathlib), so the
-domains of a small set of maps are `κ`-presentable for one regular cardinal `κ`. It gives the
-functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`), where `R X`
-is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting property against `J`) and
-`X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
+stable homotopy sheaves, need. The small object argument applies (`HasSmallObjectArgument (motivicJ
+S)`), because simplicial presheaves on an essentially small category are locally presentable
+(mathlib), so the domains of a small set of maps are `κ`-presentable for one regular cardinal `κ`.
+It gives the functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`),
+where `R X` is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting property against `J`)
+and `X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
 
 A motivically fibrant presheaf is objectwise a Kan complex (`SPsh.IsMotivicFibrant.kanComplex`): by
 the adjunction, a lift against `F_U Λ ⟶ F_U Δ` is a horn filler in `X(U)`. So the values of `R X`
@@ -95,7 +95,8 @@ def rep (S : Scheme.{u}) : SmFtSite S ⥤ SPsh S :=
 
 /-- The vertex `i` of `Δ[1]`, from the unit. -/
 def vertex (i : Fin 2) : 𝟙_ (SPsh S) ⟶ (const S).obj Δ[1] :=
-  (const S).map (SSet.stdSimplex.isTerminalObj₀.from (𝟙_ SSet) ≫ SSet.stdSimplex.map (SimplexCategory.δ i))
+  (const S).map
+    (SSet.stdSimplex.isTerminalObj₀.from (𝟙_ SSet) ≫ SSet.stdSimplex.map (SimplexCategory.δ i))
 
 /-- The cylinder `F ⊗ Δ[1]`. -/
 def cyl (F : SPsh S) : SPsh S := F ⊗ (const S).obj Δ[1]
@@ -219,7 +220,7 @@ def hoPushout (D : SmFtSite.DistSquare S) : SPsh S :=
 /-- The comparison map from the homotopy pushout of a distinguished square to `y X`. -/
 def hoPushoutπ (D : SmFtSite.DistSquare S) : hoPushout D ⟶ (rep S).obj D.X :=
   pushout.desc (mapCylπ _ ≫ (rep S).map D.j) ((rep S).map D.p) (by
-    erw [mapCylι_π_assoc, ← Functor.map_comp, ← Functor.map_comp, D.comm])
+    rw [mapCylι_π_assoc, ← Functor.map_comp, ← Functor.map_comp, D.comm])
 
 /-- The maps that the motivic localization inverts (Morel–Voevodsky; in this form Dugger–Hollander–
 Isaksen and Blander): the empty presheaf to the empty scheme, the homotopy pushout of a
@@ -478,7 +479,9 @@ lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p
   intro A B j hj
   simp only [J, MorphismProperty.iSup_iff] at hj
   obtain ⟨n, ⟨i⟩⟩ := hj
-  exact ((evaluationAdjunctionRight SSet.{u} (Opposite.op ((SmFtSite.sk S).obj U))).hasLiftingProperty_iff
+  exact
+    ((evaluationAdjunctionRight SSet.{u}
+      (Opposite.op ((SmFtSite.sk S).obj U))).hasLiftingProperty_iff
     _ p).1 (hp _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U)))
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in

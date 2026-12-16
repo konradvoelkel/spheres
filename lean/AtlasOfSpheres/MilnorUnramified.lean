@@ -168,7 +168,8 @@ index. -/
 theorem degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension (t : Fˣ)
     (ht : v.ord (t : F) = 1) {n : ℕ} {α : MilnorK.degree F n} (hα : α ∈ milnorUnramified v n) :
     MilnorK.degreeMap (algebraMap F E) n α ∈ milnorUnramified w n :=
-  degreeMap_algebraMap_mem_milnorUnramified v w t ht (Valuation.ord_algebraMap_eq_mul_ord v w t ht) hα
+  degreeMap_algebraMap_mem_milnorUnramified v w t ht
+    (Valuation.ord_algebraMap_eq_mul_ord v w t ht) hα
 
 /-- **Specialization commutes with extensions** (Morel's axiom (A3)(i) for Milnor K-theory), for
 every ramification index. -/

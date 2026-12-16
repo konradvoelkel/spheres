@@ -34,7 +34,8 @@ later term), that `c2Stab` is a homomorphism for `a > b`, and the fixed-point an
 
 * S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
   Osaka J. Math. 19 (1982).
-* D. Dugger, D. C. Isaksen, *Low-dimensional Milnor–Witt stems over ℝ*, Ann. K-Theory 2 (2017), §1.2.
+* D. Dugger, D. C. Isaksen, *Low-dimensional Milnor–Witt stems over ℝ*, Ann. K-Theory 2 (2017),
+  §1.2.
 -/
 
 open CategoryTheory
@@ -47,8 +48,8 @@ noncomputable def C2Pi.castHom {p q a b p' q' a' b' : ℕ} [NeZero (a - b)] [NeZ
   subst hp hq ha hb
   exact MonoidHom.id _
 
-/-- **The `ρ`-suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+2,b+1}(S^{p+2,q+1})`, `f ↦ f ∧ id_{S^ρ}`
-with `S^ρ = S¹ ∧ S^σ`: the trivial suspension followed by the sign suspension. -/
+/-- **The `ρ`-suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+2,b+1}(S^{p+2,q+1})`,
+`f ↦ f ∧ id_{S^ρ}` with `S^ρ = S¹ ∧ S^σ`: the trivial suspension followed by the sign suspension. -/
 noncomputable def c2RhoSuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero (a + 2 - (b + 1))] : C2Pi p q a b →* C2Pi (p + 2) (q + 1) (a + 2) (b + 1) :=
   haveI : NeZero (a + 1 - b) := ⟨by omega⟩
@@ -109,9 +110,9 @@ noncomputable def c2StableColimit (s w : ℤ) : AddCommGrpCat.{0} :=
     (c2StableStart s w).2.2.1 (c2StableStart s w).2.2.2 (c2StableStart_le s w)
     (c2StableStart_two_le s w))
 
-/-- **The `C₂`-equivariant stable stem** `π^{C₂}_{s,w} = colim_V [S^{s,w} ∧ S^V, S^V]^{C₂}_*`, for all
-integers `s`, `w`: the colimit of `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` under the `ρ`-suspension, with
-`A - P = s`, `B - Q = w` (`c2StableStart_stem`). -/
+/-- **The `C₂`-equivariant stable stem** `π^{C₂}_{s,w} = colim_V [S^{s,w} ∧ S^V, S^V]^{C₂}_*`, for
+all integers `s`, `w`: the colimit of `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` under the `ρ`-suspension,
+with `A - P = s`, `B - Q = w` (`c2StableStart_stem`). -/
 abbrev C2StablePi (s w : ℤ) : Type := c2StableColimit s w
 
 /-- The inclusion of the `n`-th term, `π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n}) → π^{C₂}_{s,w}`. -/

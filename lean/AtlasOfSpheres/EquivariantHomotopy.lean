@@ -368,7 +368,8 @@ theorem c2PiEquivClasses_symm_mul (p q a b : ℕ) [NeZero (a - b)] (i : Fin (a -
     (c2PiEquivClasses p q a b).symm (.mk f) * (c2PiEquivClasses p q a b).symm (.mk g) =
       (c2PiEquivClasses p q a b).symm
         (.mk ((isSmashMap_cubeSmashMap (a - b) b).pinchAt RepSphere.pt_mem_fixedPoints i g f)) :=
-  (isSmashMap_cubeSmashMap (a - b) b).equivZerothHomotopy_symm_mul RepSphere.pt_mem_fixedPoints i f g
+  (isSmashMap_cubeSmashMap (a - b) b).equivZerothHomotopy_symm_mul RepSphere.pt_mem_fixedPoints
+    i f g
 
 /-- TauCeti's cube map `Iᵇ → Sᵇ`, read in `S^{bσ}` (whose underlying sphere is `Sᵇ`). -/
 noncomputable def repCube (b : ℕ) : C(I^(Fin b), RepSphere 0 b) :=

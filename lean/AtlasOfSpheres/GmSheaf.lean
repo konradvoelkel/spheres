@@ -9,8 +9,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * **The forgetful functor `Sm/S ⥤ Sch/S` is continuous** for the Nisnevich topologies (an instance):
-  a Nisnevich sheaf on all `S`-schemes restricts to a Nisnevich sheaf on the smooth ones. `Sm/S` does
-  not have all pullbacks, but those along the members of a covering are enough
+  a Nisnevich sheaf on all `S`-schemes restricts to a Nisnevich sheaf on the smooth ones. `Sm/S`
+  does not have all pullbacks, but those along the members of a covering are enough
   (`MorphismProperty.isContinuous_comap_forget_of_le`).
 * `GmOn S`: the sheaf of units `𝔾ₘ` on `Sm/S`, for every scheme `S`: TauCeti's fpqc sheaf
   `Scheme.Gm S`, restricted. Its sections over `U` are `Γ(U, 𝒪_U)ˣ` by definition (`GmOn_obj`).
@@ -33,8 +33,8 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts to
-one on the smooth `S`-schemes. -/
+/-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts
+to one on the smooth `S`-schemes. -/
 instance : (MorphismProperty.Over.forget @Smooth ⊤ S).IsContinuous (smNisnevichTopology S)
     (nisnevichTopology.over S) := by
   have h := isContinuous_comap_forget_of_le (S := S) nisnevichPrecoverage.{u}
@@ -62,7 +62,8 @@ def GmSheaf : AbSheaf k := GmOn (Spec (CommRingCat.of k))
 
 /-- The sections of `𝔾ₘ` over `Spec k` are the units of `k`. -/
 def GmSheaf.sectionsEquiv : (GmSheaf k).sections ≃+ Additive kˣ :=
-  (Units.mapEquiv (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv).toAdditive
+  (Units.mapEquiv
+    (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv).toAdditive
 
 /-! ### The sheafified presheaf -/
 
@@ -84,8 +85,8 @@ def gmSheafifiedSectionsEquiv : (GmSheaf k).sections ≃+ (GmSheafified k).secti
   (((sheafToPresheaf _ _).mapIso (gmSheafIsoSheafified k)).app _).addCommGroupIsoToAddEquiv
 
 variable {k} in
-/-- A sheaf of sets is isomorphic to one exactly if it is isomorphic to the other: the atlas statement
-on `π_{0,0}` of `𝔾ₘ` does not depend on the definition. -/
+/-- A sheaf of sets is isomorphic to one exactly if it is isomorphic to the other: the atlas
+statement on `π_{0,0}` of `𝔾ₘ` does not depend on the definition. -/
 theorem setSheafIso_gmSheaf_iff (F : SetSheaf k) :
     SetSheaf.Iso F (GmSheaf k).toSet ↔ SetSheaf.Iso F (GmSheafified k).toSet := by
   have i : (GmSheaf k).toSet ≅ (GmSheafified k).toSet :=

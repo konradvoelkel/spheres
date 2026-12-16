@@ -292,7 +292,8 @@ variable {D : SmFtSite.DistSquare S}
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
 lemma isPullback_hoPushout (D : SmFtSite.DistSquare S) :
-    IsPullback ((maps W).map (hoInl D).op) ((maps W).map (hoInr D).op) ((maps W).map (mapCylι ((rep S).map D.wu)).op)
+    IsPullback ((maps W).map (hoInl D).op) ((maps W).map (hoInr D).op)
+      ((maps W).map (mapCylι ((rep S).map D.wu)).op)
       ((maps W).map ((rep S).map D.wv).op) :=
   MapObj.isPullback_of_isPushout (constAdj S) (isPushout_hoPushout D)
 

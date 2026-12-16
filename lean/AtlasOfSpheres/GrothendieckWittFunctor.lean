@@ -195,7 +195,8 @@ def mapConflation (M : 𝓔.SymmetricConflation) : 𝓔'.SymmetricConflation whe
   symm₂ := Φ.map_symm _ _ M.symm₂
 
 /-- The map on generators. -/
-noncomputable def mapGen : FreeAddCommGroup 𝓔.SymmetricSpace →+ FreeAddCommGroup 𝓔'.SymmetricSpace :=
+noncomputable def mapGen :
+    FreeAddCommGroup 𝓔.SymmetricSpace →+ FreeAddCommGroup 𝓔'.SymmetricSpace :=
   FreeAddCommGroup.map (Φ.mapSpace hD)
 
 theorem mapGen_of (p : 𝓔.SymmetricSpace) :
@@ -373,7 +374,8 @@ instance (j : ℤ) : (sPerf X j).obj.IsClosedUnderIsomorphisms :=
 variable {X} {Y : Scheme.{u}}
 
 /-- **Pullback along `f : X ⟶ Y` as an exact form functor `sPerf(Y) ⟶ sPerf(X)`.** -/
-noncomputable def sPerfPullback (f : X ⟶ Y) (j : ℤ) : FormCategory.FormFunctor (sPerf Y j) (sPerf X j) where
+noncomputable def sPerfPullback (f : X ⟶ Y) (j : ℤ) :
+    FormCategory.FormFunctor (sPerf Y j) (sPerf X j) where
   G := (vectorBundleDualityPullback f).shifted j
   obj _ hE := isBoundedComplex_map _ hE
   w _ _ _ hE hF hφ := vectorBundleQuasiIso_pullback f hE hF hφ

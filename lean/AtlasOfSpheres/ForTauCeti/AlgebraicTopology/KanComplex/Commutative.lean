@@ -11,8 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 /-!
 # The homotopy groups `π_n`, `n ≥ 2`, of a Kan complex are commutative
 
-`SSet.KanComplex.π.mul_comm'`: `π_{n+2}(X, x)` is commutative, for TauCeti's simplicial homotopy groups
-(`SSet.KanComplex.π`) of a Kan complex `X`.
+`SSet.KanComplex.π.mul_comm'`: `π_{n+2}(X, x)` is commutative, for TauCeti's simplicial homotopy
+groups (`SSet.KanComplex.π`) of a Kan complex `X`.
 
 The proof is a direct one with horn fillings, without geometric realization. A tuple `F` of `m + 2`
 pointed `m`-simplices is a *cycle* (`PiComm.Cyc`) if it is the tuple of faces of an
@@ -259,7 +259,8 @@ end PiComm
 
 open PiComm in
 /-- **`π_{n+2}` of a Kan complex is commutative.** -/
-protected theorem π.mul_comm' {X : SSet.{u}} [KanComplex X] {x : X _⦋0⦌} {k : ℕ} (a b : π (k + 2) X x) : a * b = b * a := by
+protected theorem π.mul_comm' {X : SSet.{u}} [KanComplex X] {x : X _⦋0⦌} {k : ℕ}
+    (a b : π (k + 2) X x) : a * b = b * a := by
   induction a with | mk p
   induction b with | mk q
   obtain ⟨r, ⟨h⟩⟩ := PtSimplex.MulStruct.nonempty p q (Fin.last k).castSucc

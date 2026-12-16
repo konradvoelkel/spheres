@@ -51,7 +51,7 @@ def valuation : Valuation (RatFunc F) ℤᵐ⁰ := P.heightOneSpectrum.valuation
 /-- `P` as a unit of `F(T)`. -/
 def unit : (RatFunc F)ˣ :=
   Units.mk0 (algebraMap F[X] (RatFunc F) P)
-    ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 P.2.2.ne_zero)
+    (RatFunc.algebraMap_ne_zero P.2.2.ne_zero)
 
 /-- `P` has order one for its valuation. -/
 theorem ord_unit : P.valuation.ord (P.unit : RatFunc F) = 1 := by
@@ -69,11 +69,8 @@ def constantResidue {F : Type*} [Field F] (v : Valuation (RatFunc F) ℤᵐ⁰)
     ((RatFunc.C : F →+* RatFunc F).codRestrict v.valuationSubring.toSubring h)
 
 /-- The constants are integral for the `T`-adic valuation. -/
-theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  exact (Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
-    (ord_tAdic_C F (Units.mk0 c hc)).ge
+theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 :=
+  (tAdic F).map_le_one_of_forall_ord_eq_zero RatFunc.C (ord_tAdic_C F) c
 
 theorem constantResidue_tAdic_surjective {F : Type*} [Field F] :
     Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by
@@ -105,6 +102,22 @@ structure HA : Prop where
     T.residue (tAdic F) (tUnit F) (ord_tAdic_X F) h
       (T.bracket h (tUnit F) (T.map RatFunc.C m α)) =
     T.map (constantResidue (tAdic F) tAdic_C_le_one) m α
+
+open Classical in
+/-- A class with a given residue at one point and none elsewhere. -/
+theorem exists_residue_single {F : Type u} [Field F] {m n : ℤ} (hHA : T.HA)
+    (h₁ : m + 1 = n) (Pm : MonicIrreducible F)
+    (y : T.obj (IsLocalRing.ResidueField Pm.valuation.valuationSubring) m) :
+    ∃ x : T.obj (RatFunc F) n, T.residue Pm.valuation Pm.unit Pm.ord_unit h₁ x = y ∧
+      ∀ P' : MonicIrreducible F, P' ≠ Pm →
+        T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0 := by
+  obtain ⟨x, hx⟩ := hHA.surjective F h₁ (Pi.single (M := fun P : MonicIrreducible F ↦
+      T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m) Pm y)
+    ((Set.finite_singleton Pm).subset fun P hP ↦ by
+      by_contra h
+      exact hP (Pi.single_eq_of_ne h _))
+  exact ⟨x, (hx Pm).trans (Pi.single_eq_same _ _),
+    fun P hP ↦ (hx P).trans (Pi.single_eq_of_ne hP _)⟩
 
 variable {T} in
 /-- The sequence of (HA) is exact at the left end: `M_n(F) → M_n(F(T))` is injective. -/

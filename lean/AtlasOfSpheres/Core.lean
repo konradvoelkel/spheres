@@ -44,11 +44,13 @@ import AtlasOfSpheres.HermitianKSpectrum
 # The notions of the Atlas of Spheres
 
 The notions in which the statements of `data/atlas.yaml` are written (SPEC §5). All of them are real
-definitions on mathlib and TauCeti, in the files their docs name; since 2026-12-16 none is a placeholder.
+definitions on mathlib and TauCeti, in the files their docs name; since 2026-12-16 none is a
+placeholder.
 
 A placeholder would be an `axiom` here whose doc starts with "Placeholder" and which only gives a
-statement a type. The tools still know the notion: a statement that depends on one is at best "proved
-modulo placeholders", and `scripts/sync_lean_stubs.py --status-from-lean` never reports it as proved.
+statement a type. The tools still know the notion: a statement that depends on one is at best
+"proved modulo placeholders", and `scripts/sync_lean_stubs.py --status-from-lean` never reports it
+as proved.
 
 The classical atlases need no placeholder. Their groups are real definitions, in
 `AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
@@ -62,12 +64,12 @@ completed at `p` is a statement about `TensorProduct ℤ G ℤ_[p]`, a rationali
 `TensorProduct ℤ G ℚ` (the groups of spheres are finitely generated, so `G ⊗ ℤ_[p]` is the
 `p`-completion).
 
-Some of these notions have counterparts in Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
-project's pin until 2026-12-07), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
-`research/archive/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
-cites it, and may mirror a definition here once that definition has been read for fidelity, because
-PaperLib is machine-generated.
--/
+Some of these notions have counterparts in Google DeepMind's PaperLib (`formal-papers`, commit
+`91adefe`, on Lean and mathlib `v4.36.0`, this project's pin until 2026-12-07), recorded as the
+`efforts` `paperlib_*` in `data/atlas.yaml` and compared in
+`research/archive/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad,
+2026-12-06): it cites it, and may mirror a definition here once that definition has been read for
+fidelity, because PaperLib is machine-generated. -/
 
 namespace AtlasOfSpheres
 
@@ -78,9 +80,9 @@ instance intSpanPrime (r : ℕ) [Fact r.Prime] : (Ideal.span {(r : ℤ)}).IsPrim
   (Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : r.Prime).ne_zero)).2
     (Nat.prime_iff_prime_int.mp Fact.out)
 
-/-! The primes at which classical values are completed (`localization: {kind: completion, at: p}`): their
-statements tensor the cell with `ℤ_[p]`, which needs `Fact p.Prime`. mathlib has the instances for 2 and 3;
-`scripts/atlas/lean.py` (`FACT_PRIMES`) lists the primes with an instance. -/
+/-! The primes at which classical values are completed (`localization: {kind: completion, at: p}`):
+their statements tensor the cell with `ℤ_[p]`, which needs `Fact p.Prime`. mathlib has the instances
+for 2 and 3; `scripts/atlas/lean_terms.py` (`FACT_PRIMES`) lists the primes with an instance. -/
 instance fact_prime_five : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 instance fact_prime_eleven : Fact (Nat.Prime 11) := ⟨by norm_num⟩
@@ -88,7 +90,8 @@ instance fact_prime_thirteen : Fact (Nat.Prime 13) := ⟨by norm_num⟩
 instance fact_prime_seventeen : Fact (Nat.Prime 17) := ⟨by norm_num⟩
 instance fact_prime_nineteen : Fact (Nat.Prime 19) := ⟨by norm_num⟩
 
-/-- The integers localized at the prime `r`, `ℤ_(r)`: the ring of the base `Spec_Z_p`. A real definition. -/
+/-- The integers localized at the prime `r`, `ℤ_(r)`: the ring of the base `Spec_Z_p`. A real
+definition. -/
 abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
   Localization.AtPrime (Ideal.span {(r : ℤ)})
 
@@ -105,9 +108,9 @@ sheaves `ℤ`, `𝔾ₘ` and `0` are real definitions since 2026-12-10, in
 TauCeti's Nisnevich topology, an abelian category by sheafification through the affine smooth
 `k`-schemes. -/
 
-/-! The homotopy sheaf `π_{a,b}(X)` (Morel: the Nisnevich sheaf of `[S^{a,b} ∧ U₊, X]`) is a sheaf of
-pointed sets for `a = b`, of groups for `a ≥ b + 1` and of abelian groups for `a ≥ b + 2`, so it has
-three names, one per level; the degree condition is an argument that `omega` proves from the
+/-! The homotopy sheaf `π_{a,b}(X)` (Morel: the Nisnevich sheaf of `[S^{a,b} ∧ U₊, X]`) is a sheaf
+of pointed sets for `a = b`, of groups for `a ≥ b + 1` and of abelian groups for `a ≥ b + 2`, so it
+has three names, one per level; the degree condition is an argument that `omega` proves from the
 statement's hypotheses, and a statement at the wrong level does not elaborate. The set level forgets
 the base point.
 
@@ -144,7 +147,8 @@ noncomputable def GrpSheaf.toSet {k : Type u} [CommRing k] (F : GrpSheaf k) : Se
 theorem unstablePiGrp_toSet_iso (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
     (h : b + 1 ≤ a) : SetSheaf.Iso (UnstablePiGrp k X a b).toSet (UnstablePiSet k X a b) :=
   ⟨motivicPiGrpToSetIso X (a - b - 1) b ≪≫
-    CategoryTheory.eqToIso (congrArg (fun n ↦ motivicPiSet X n b) (by omega : a - b - 1 + 1 = a - b))⟩
+    CategoryTheory.eqToIso
+      (congrArg (fun n ↦ motivicPiSet X n b) (by omega : a - b - 1 + 1 = a - b))⟩
 
 /-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups: `motivicPiAb`, the
 sheaf of the abelianizations of the groups of `UnstablePiGrp` (commutative already on the
@@ -165,22 +169,22 @@ K-theory in degrees `0` and `-1` on the smooth `k`-schemes with the flat morphis
 invertible their sections over `Spec k` are TauCeti's `WittGrothendieckRing k` and `WittRing k`
 (`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). The atlas's values over a field use them. Their
 extensions to all morphisms over a perfect field are `GWSm k` and `WittSheafSm k`
-(`AtlasOfSpheres/SmKTheory.lean`). Morel's construction needs a field; over another base the atlas uses
-`GWSmOverRing` and `WittSheafSmOverRing`. -/
+(`AtlasOfSpheres/SmKTheory.lean`). Morel's construction needs a field; over another base the atlas
+uses `GWSmOverRing` and `WittSheafSmOverRing`. -/
 
-/-- The Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a ring `k` in which `2` is invertible,
-with all morphisms: the Nisnevich sheaf associated to the Grothendieck–Witt groups `GW^{[0]}_0(X)` of
-symmetric bounded complexes of vector bundles (`gw0ShiftedSheaf`,
-`AtlasOfSpheres/GrothendieckWittSheaf.lean`). Over a perfect field of characteristic not `2` it should
-be `GWSm k`; that is the Prop `GW00EqGWSm`, not proved. If `2` is not invertible, this is not the
-sheaf of the literature. A real definition since 2026-12-15. -/
+/-- The Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a ring `k` in which `2` is
+invertible, with all morphisms: the Nisnevich sheaf associated to the Grothendieck–Witt groups
+`GW^{[0]}_0(X)` of symmetric bounded complexes of vector bundles (`gw0ShiftedSheaf`,
+`AtlasOfSpheres/GrothendieckWittSheaf.lean`). Over a perfect field of characteristic not `2` it
+should be `GWSm k`; that is the Prop `GW00EqGWSm`, not proved. If `2` is not invertible, this is not
+the sheaf of the literature. A real definition since 2026-12-15. -/
 noncomputable def GWSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
   gw0ShiftedSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) 0
 
 /-- The Witt sheaf `𝐖` on the smooth schemes over a ring `k` in which `2` is invertible, with all
-morphisms: the Nisnevich sheaf associated to the Witt groups `W^{[0]}(X)` of symmetric bounded complexes
-of vector bundles (`wShiftedSheaf`). If `2` is not invertible, this is not the sheaf of the literature.
-A real definition since 2026-12-15. -/
+morphisms: the Nisnevich sheaf associated to the Witt groups `W^{[0]}(X)` of symmetric bounded
+complexes of vector bundles (`wShiftedSheaf`). If `2` is not invertible, this is not the sheaf of
+the literature. A real definition since 2026-12-15. -/
 noncomputable def WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
   wShiftedSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) 0
 
@@ -190,17 +194,19 @@ noncomputable def WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
 not formalized). It is the homotopy sheaf `π_{s,w}` of the sphere spectrum `MotSpectrumOn.sphere`,
 by definition (`motivicStablePi_eq_stablePi_sphere`, `AtlasOfSpheres/MotivicSpectrum.lean`), and of
 the sphere in `SH(S)`, defined there as the localization of the spectra at the
-`π_{*,*}`-isomorphisms (`MotSpectrumOn.SH.stablePi_sphere`). The maps of the sequence are the map of `π_{a,b}` that
-`R E ⟶ Ω^{2,1} R E'` induces, followed by the isomorphism `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)`
-(`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`). A real definition since 2026-12-10. -/
+`π_{*,*}`-isomorphisms (`MotSpectrumOn.SH.stablePi_sphere`). The maps of the sequence are the map of
+`π_{a,b}` that `R E ⟶ Ω^{2,1} R E'` induces, followed by the isomorphism
+`π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)` (`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`). A
+real definition since 2026-12-10. -/
 noncomputable def StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
   motivicStablePi (AlgebraicGeometry.Spec (CommRingCat.of k)) s w
 
 /-- **The stabilization** `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the sections over `Spec k`,
-the atlas map `stab_motivic`, for `a ≥ b + 2` (the abelian level) and `q ≤ p`: `motivicStabilization`
-(`AtlasOfSpheres/MotivicStabilization.lean`) suspends by `S¹` and by `𝔾ₘ` to a sphere `S^{2M,M}` and
-includes its term into the colimit `StablePi`. A real definition since 2026-12-11; that file says
-what is not formalized (independence of the term and of the order of the suspensions). -/
+the atlas map `stab_motivic`, for `a ≥ b + 2` (the abelian level) and `q ≤ p`:
+`motivicStabilization` (`AtlasOfSpheres/MotivicStabilization.lean`) suspends by `S¹` and by `𝔾ₘ` to
+a sphere `S^{2M,M}` and includes its term into the colimit `StablePi`. A real definition since
+2026-12-11; that file says what is not formalized (independence of the term and of the order of the
+suspensions). -/
 noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : ℤ) (_hq : q ≤ p)
     (_hb : b + 2 ≤ a) (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) :
     (UnstablePi k (MotSphere k p q) a b).sections →+ (StablePi k s w).sections :=
@@ -220,23 +226,24 @@ noncomputable def EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k 
   etaPeriodicPi (AlgebraicGeometry.Spec (CommRingCat.of k)) m
 
 /-- The sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`, for all integers `j`, `n`: `gwSheaf`
-(`AtlasOfSpheres/GrothendieckWittHigher.lean`), after Schlichting (arXiv:1209.0848v3). For `n ≥ 2` the homotopy
-groups of the Grothendieck–Witt space, for `n = 1` the group `π_2` of the next space of his
-spectrum, for `n < 0` by definition the Witt groups `W^{[j-n]}`; that file says which comparisons
-are not formalized. A real definition since 2026-12-15. -/
+(`AtlasOfSpheres/GrothendieckWittHigher.lean`), after Schlichting (arXiv:1209.0848v3). For `n ≥ 2`
+the homotopy groups of the Grothendieck–Witt space, for `n = 1` the group `π_2` of the next space of
+his spectrum, for `n < 0` by definition the Witt groups `W^{[j-n]}`; that file says which
+comparisons are not formalized. A real definition since 2026-12-15. -/
 noncomputable def GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k :=
   gwSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) j n
 
 /-- Symplectic K-theory `𝐊^{Sp}_n`, defined as `𝐆𝐖^2_n`. For `n ≥ 0` and `2` invertible this is the
 Nisnevich sheaf of symplectic K-theory (arXiv:2507.21029v1, Proposition 2.1, which cites
-Schlichting's Corollary A.2); that comparison is not formalized. A real definition since 2026-12-15. -/
+Schlichting's Corollary A.2); that comparison is not formalized. A real definition since
+2026-12-15. -/
 noncomputable def KSpSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   GWSheaf k 2 n
 
 /-- Asok–Fasel's sheaf `𝐓'_n` for even `n ≥ 4`: the cokernel of
 `π_{n-1}(Sp_n) ⟶ π_{n-1}(Sp_n/Sp_{n-2})` (arXiv:1204.0770, §3, before Lemma 3.1), `asokFaselTprime`
-(`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A real definition since
-2026-12-15. -/
+(`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A real definition
+since 2026-12-15. -/
 noncomputable def TprimeSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   asokFaselTprime (AlgebraicGeometry.Spec (CommRingCat.of k)) ((n - 2) / 2).toNat
 
@@ -246,8 +253,8 @@ theorem TprimeSheaf_four (k : Type u) [CommRing k] :
 
 /-- Asok–Fasel's sheaf `𝐅_n` for odd `n ≥ 3`: the cokernel of
 `π_{n-1}(SL_n/Sp_{n-1}) ⟶ π_{n-1}(SL_n/SL_{n-1})` (arXiv:1209.5631v4, proof of Theorem 4.3.1),
-`asokFaselF` (`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A real
-definition since 2026-12-15. -/
+`asokFaselF` (`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A
+real definition since 2026-12-15. -/
 noncomputable def FSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   asokFaselF (AlgebraicGeometry.Spec (CommRingCat.of k)) ((n - 1) / 2).toNat
 
@@ -257,8 +264,8 @@ theorem FSheaf_five (k : Type u) [CommRing k] :
 
 /-- The homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory: `stablePi s w`
 of `MotSpectrumOn.effectiveCover` (`AtlasOfSpheres/EffectiveCover.lean`) of the spectrum `KQ`
-(`AtlasOfSpheres/HermitianKSpectrum.lean`) over `Spec k`. The headers of the two files say what is not
-formalized about the comparison with the literature. A real definition since 2026-12-16. -/
+(`AtlasOfSpheres/HermitianKSpectrum.lean`) over `Spec k`. The headers of the two files say what is
+not formalized about the comparison with the literature. A real definition since 2026-12-16. -/
 noncomputable def PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
   ((MotSpectrumOn.effectiveCover (AlgebraicGeometry.Spec (CommRingCat.of k))).obj
     (KQ (AlgebraicGeometry.Spec (CommRingCat.of k)))).stablePi s w
@@ -295,35 +302,36 @@ the discriminant, for a field `k`. -/
 /-! `Sphere`, `SpherePi`, `StableStem` and the stabilization `stabClassical` are real definitions,
 in `AtlasOfSpheres/TauCeti.lean` (mathlib and TauCeti). -/
 
-/-! The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map `c2FixedPoints` are
-real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti); so is the stable stem
-`C2StablePi s w = π^{C₂}_{s,w}`, the colimit under the `ρ`-suspension, in
+/-! The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map
+`c2FixedPoints` are real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti); so
+is the stable stem `C2StablePi s w = π^{C₂}_{s,w}`, the colimit under the `ρ`-suspension, in
 `AtlasOfSpheres/EquivariantStable.lean`, and its fixed-point map `c2StableFixedPoints` to the
 classical stable stems, in `AtlasOfSpheres/EquivariantFixedPoints.lean`. -/
 
 /-- The homotopy group `πᵢ((Sⁿ)^∧_ℓ)` of the étale atlas, written additively: of the completion of
 Bousfield and Kan (LNM 304, Ch. I, 4.2, p. 21) of the classical sphere `Sⁿ` for the ring `ℤ/ℓ`,
 `CompletedSpherePi` (`AtlasOfSpheres/BousfieldKan.lean`). A group for `i ≥ 1`, commutative for
-`i ≥ 2`. A real definition since 2026-12-15. That it is the homotopy group of the étale homotopy type
-of a sphere over a separably closed field is not formalized. -/
+`i ≥ 2`. A real definition since 2026-12-15. That it is the homotopy group of the étale homotopy
+type of a sphere over a separably closed field is not formalized. -/
 abbrev EtalePi (ℓ n i : ℕ) : Type := Additive (CompletedSpherePi ℓ n i)
 
-/-- The map of the atlas map `completion`, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)`, induced by the natural map of `Sⁿ`
-to its completion (`completionHom`, `AtlasOfSpheres/BousfieldKan.lean`). A real definition since
-2026-12-15. -/
-noncomputable def etaleCompletion (ℓ n i : ℕ) [NeZero i] : Additive (SpherePi n i) →+ EtalePi ℓ n i :=
+/-- The map of the atlas map `completion`, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)`, induced by the natural map of
+`Sⁿ` to its completion (`completionHom`, `AtlasOfSpheres/BousfieldKan.lean`). A real definition
+since 2026-12-15. -/
+noncomputable def etaleCompletion (ℓ n i : ℕ) [NeZero i] :
+    Additive (SpherePi n i) →+ EtalePi ℓ n i :=
   (completionHom ℓ n i).toAdditive
 
 /-- **Complex realization** `π_{a,b}(S^{p,q})(ℂ) → πₐ(Sᵖ)`, the atlas map `complex_unstable`, for
-`a ≥ b + 2` (the abelian level) and `q ≤ p`: `complexUnstable` (`AtlasOfSpheres/RealizationMaps.lean`),
-the map induced on complex points. A real definition since 2026-12-15; that file says what is not
-formalized. -/
+`a ≥ b + 2` (the abelian level) and `q ≤ p`: `complexUnstable`
+(`AtlasOfSpheres/RealizationMaps.lean`), the map induced on complex points. A real definition since
+2026-12-15; that file says what is not formalized. -/
 noncomputable def motivicComplex (p q a b : ℕ) (hq : q ≤ p) (hb : b + 2 ≤ a) [NeZero a] :
     (UnstablePi ℂ (MotSphere ℂ p q) a b).sections →+ Additive (SpherePi p a) :=
   complexUnstable p q a b hq hb
 
-/-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) → πᵢ(Sᵐ)` for `m = p - q` and `i = a - b`, the atlas map
-`real_unstable`, for `a ≥ b + 2` (the abelian level): `realUnstable`
+/-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) → πᵢ(Sᵐ)` for `m = p - q` and `i = a - b`, the atlas
+map `real_unstable`, for `a ≥ b + 2` (the abelian level): `realUnstable`
 (`AtlasOfSpheres/RealizationMaps.lean`), the map induced on complex points with complex conjugation,
 restricted to the fixed points, which are the real points. A real definition since 2026-12-15. -/
 noncomputable def motivicReal (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i) (hb : b + 2 ≤ a)
@@ -336,10 +344,10 @@ noncomputable def motivicRealGrp (p q a b m i : ℕ) (hm : p - q = m) (hi : a - 
     (UnstablePiGrp ℝ (MotSphere ℝ p q) a b).sections →+ Additive (SpherePi m i) :=
   realUnstableGrp p q a b m i hm hi hb hq
 
-/-- **Stable complex realization** `π_{s,w}(𝟙)(ℂ) → π_s`, the atlas map `complex_stable`: `complexStable`
-(`AtlasOfSpheres/StableRealization.lean`), on each term of the colimit the map induced on complex
-points, which commutes with the suspensions. A real definition since 2026-12-15; that file says what
-is not formalized. -/
+/-- **Stable complex realization** `π_{s,w}(𝟙)(ℂ) → π_s`, the atlas map `complex_stable`:
+`complexStable` (`AtlasOfSpheres/StableRealization.lean`), on each term of the colimit the map
+induced on complex points, which commutes with the suspensions. A real definition since 2026-12-15;
+that file says what is not formalized. -/
 noncomputable def motivicComplexStable (s w : ℤ) : (StablePi ℂ s w).sections →+ StableStem s :=
   complexStable s w
 
@@ -366,12 +374,13 @@ def IsExtension' (A G B : Type*) [AddCommGroup A] [AddGroup G] [AddCommGroup B] 
 
 /-! ## Functions that values use
 
-The functions of the data's expression language (SPEC §2.4, `scripts/atlas/expr.py`) that a statement needs. -/
+The functions of the data's expression language (SPEC §2.4, `scripts/atlas/expr.py`) that a
+statement needs. -/
 
-/-- Adams' `m(2s)` for the stem `k = 4s - 1`: the denominator of `B_{2s}/4s`, with mathlib's Bernoulli
-numbers (Adams, J(X) IV, §2; `adams_m` in `scripts/atlas/expr.py`). It is the order of the image of `J` in
-`π^s_k`: 24, 240, 504, 480 for `k = 3, 7, 11, 15`. The atlas uses it only for `k = 4s - 1` with `s ≥ 1`; for
-other `k` the value means nothing. -/
+/-- Adams' `m(2s)` for the stem `k = 4s - 1`: the denominator of `B_{2s}/4s`, with mathlib's
+Bernoulli numbers (Adams, J(X) IV, §2; `adams_m` in `scripts/atlas/expr.py`). It is the order of the
+image of `J` in `π^s_k`: 24, 240, 504, 480 for `k = 3, 7, 11, 15`. The atlas uses it only for
+`k = 4s - 1` with `s ≥ 1`; for other `k` the value means nothing. -/
 def adamsM (k : ℤ) : ℕ :=
   let s := ((k + 1) / 4).toNat
   (bernoulli (2 * s) / (4 * s : ℚ)).den

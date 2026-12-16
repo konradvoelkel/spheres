@@ -14,18 +14,18 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 no `sorry`, no axioms beyond the standard three.
 
 `U ⊆ X` is open, `p : V ⟶ X` a locally injective continuous map, and `p` has a section `s` on a
-neighbourhood `O` of the closed complement of `U` through which all points of `V` over the complement
-go. These are the complex points of an elementary distinguished square. `DoubleCyl U p` is the double
-mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`, and `DoubleCyl.exists_homotopyEquiv` says that its projection to
-`X` is a homotopy equivalence, for `X` paracompact and normal and `V` Hausdorff. The realization of
-motivic spaces needs this
+neighbourhood `O` of the closed complement of `U` through which all points of `V` over the
+complement go. These are the complex points of an elementary distinguished square. `DoubleCyl U p`
+is the double mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`, and `DoubleCyl.exists_homotopyEquiv` says that
+its projection to `X` is a homotopy equivalence, for `X` paracompact and normal and `V` Hausdorff.
+The realization of motivic spaces needs this
 (`research/archive/lean-milestone-4-work-packages.md`, package 4.4).
 
 The proof is explicit (ours). With a Urysohn function `l` (`1` near the complement of `U`, `0` off a
 closed subset of `O`) the inverse `r` sends `x` to the point `(s x, l x)` of the cylinder; so
-`π ∘ r = id`. The homotopy from `r ∘ π` to the identity runs over `X`. Over a point `v` off the sheet
-`s(O)` it goes down to `p v ∈ U` and up again along `v`; on the sheet it moves in the interval by
-`DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
+`π ∘ r = id`. The homotopy from `r ∘ π` to the identity runs over `X`. Over a point `v` off the
+sheet `s(O)` it goes down to `p v ∈ U` and up again along `v`; on the sheet it moves in the interval
+by `DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
 -/
 
 open Topology Set unitInterval
@@ -361,7 +361,7 @@ lemma continuous_homotopyFun [T2Space V] : Continuous D.homotopyFun := by
   refine isQuotientMap_quot_mk.continuous_lift_prod_left ?_
   refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_
   refine continuous_sum_dom.2 ⟨D.continuous_down.comp (by fun_prop), ?_⟩
-  refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_ 
+  refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_
   exact continuous_sum_dom.2 ⟨D.continuous_mid, D.continuous_top⟩
 
 lemma mid_start (w : {v // p v ∈ U} × I) : D.mid (w, 0) = D.down (⟨p w.1, w.1.2⟩, 1) := by
@@ -412,29 +412,40 @@ end DoubleCyl
 
 /-! ### The homotopy equivalence -/
 
+/-- **A cut-off function**: for a closed set `Z` in an open set `O` of a normal space there is a
+continuous function to the interval which is `1` on a neighbourhood of `Z` and `0` off a closed
+subset of `O`. -/
+theorem exists_cutoff {X : Type*} [TopologicalSpace X] [NormalSpace X] {Z O : Set X}
+    (hZ : IsClosed Z) (hO : IsOpen O) (hZO : Z ⊆ O) :
+    ∃ (l : C(X, I)) (N C : Set X), IsOpen N ∧ IsClosed C ∧ Z ⊆ N ∧ N ⊆ O ∧ C ⊆ O ∧
+      (∀ x ∈ N, l x = 1) ∧ ∀ x ∉ C, l x = 0 := by
+  obtain ⟨W, hW, hZW, hWO⟩ := normal_exists_closure_subset hZ hO hZO
+  obtain ⟨N, hN, hZN, hNW⟩ := normal_exists_closure_subset hZ hW hZW
+  obtain ⟨f, hf₀, hf₁, hf⟩ := exists_continuous_zero_one_of_isClosed hW.isClosed_compl
+    (isClosed_closure (s := N)) (disjoint_left.2 fun x hx hx' ↦ hx (hNW hx'))
+  exact ⟨⟨fun x ↦ ⟨f x, hf x⟩, by fun_prop⟩, N, closure W, hN, isClosed_closure, hZN,
+    (subset_closure.trans hNW).trans (subset_closure.trans hWO), hWO,
+    fun x hx ↦ Subtype.ext (hf₁ (subset_closure hx)),
+    fun x hx ↦ Subtype.ext (hf₀ fun h ↦ hx (subset_closure h))⟩
+
 /-- The data of the homotopy equivalence exist. -/
 theorem DoubleCyl.nonempty_datum [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     {U : Set X} (hU : IsOpen U) {p : V → X} (hp : IsLocalHomeomorph p)
     (hu : ∀ x ∉ U, ∃! v, p v = x) : Nonempty (DoubleCyl.Datum U p) := by
   obtain ⟨O, s, hO, hZO, hs, hsec⟩ :=
     hp.exists_section_of_isClosed hU.isClosed_compl hu
-  obtain ⟨W, hW, hZW, hWO⟩ := normal_exists_closure_subset hU.isClosed_compl hO hZO
-  obtain ⟨N, hN, hZN, hNW⟩ := normal_exists_closure_subset hU.isClosed_compl hW hZW
-  obtain ⟨f, hf₀, hf₁, hf⟩ := exists_continuous_zero_one_of_isClosed hW.isClosed_compl
-    (isClosed_closure (s := N)) (disjoint_left.2 fun x hx hx' ↦ hx (hNW hx'))
+  obtain ⟨l, N, C, hN, hC, hZN, hNO, hCO, hl₁, hl₀⟩ := exists_cutoff hU.isClosed_compl hO hZO
   exact ⟨{
-    s, O, N
-    C := closure W
-    l := ⟨fun x ↦ ⟨f x, hf x⟩, by fun_prop⟩
+    s, O, N, C, l
     isOpen_U := hU
     isOpen_O := hO
     isOpen_N := hN
-    isClosed_C := isClosed_closure
-    N_subset := (subset_closure.trans hNW).trans (subset_closure.trans hWO)
-    C_subset := hWO
+    isClosed_C := hC
+    N_subset := hNO
+    C_subset := hCO
     compl_subset := hZN
-    l_one := fun x hx ↦ Subtype.ext (hf₁ (subset_closure hx))
-    l_zero := fun x hx ↦ Subtype.ext (hf₀ fun h ↦ hx (subset_closure h))
+    l_one := hl₁
+    l_zero := hl₀
     continuousOn := hs
     section_ := hsec
     unique := fun v hv ↦ (hu _ hv).unique (hsec _ (hZO hv)) rfl

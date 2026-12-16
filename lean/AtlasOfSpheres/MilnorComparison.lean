@@ -200,36 +200,46 @@ def flatToSm : SmFlat S ⥤ SmSite S where
   map f := MorphismProperty.Over.homMk f.left (MorphismProperty.Over.w f)
 
 set_option backward.isDefEq.respectTransparency.types false in
+/-- A covering sieve contains a Nisnevich covering family of flat morphisms. -/
+theorem exists_covering_family {X : SmSite S} {T : Sieve X}
+    (hT : T ∈ smNisnevichTopology S X) :
+    ∃ (ι : Type (u + 1)) (V : ι → SmFlat S)
+      (π : ∀ i, (flatToSm _).obj (V i) ⟶ X),
+      (∀ i, T (π i)) ∧ IsNisnevichCovering fun i ↦ (π i).left := by
+  rw [smNisnevichTopology, Functor.mem_restrictedTopology_iff,
+    GrothendieckTopology.mem_over_iff, mem_nisnevichTopology_iff] at hT
+  obtain ⟨R, hR, hRT⟩ := hT
+  obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
+  rw [ofArrows_mem_nisnevichPrecoverage_iff] at hR
+  change ∀ i, U i ⟶ X.left at g
+  have hE : ∀ i, Etale (g i) := hR.etale
+  have hX : Smooth X.hom := X.prop
+  let V (i : ι) : SmFlat S :=
+    MorphismProperty.Over.mk @Flat (g i ≫ X.hom) (inferInstanceAs (Smooth (g i ≫ X.hom)))
+  let π (i : ι) : (flatToSm _).obj (V i) ⟶ X := MorphismProperty.Over.homMk (g i) rfl
+  refine ⟨ι, V, π, fun i ↦ ?_, hR⟩
+  have h := hRT _ _ (Presieve.ofArrows.mk i)
+  rw [Sieve.overEquiv_iff] at h
+  obtain ⟨Z, h, l, hh, fac⟩ := h
+  let l' : (flatToSm _).obj (V i) ⟶ Z := MorphismProperty.Over.homMk l.left (Over.w l)
+  have e : π i = l' ≫ h := by
+    ext
+    exact congrArg (·.left) fac
+  rw [e]
+  exact T.downward_closed hh l'
+
 /-- **Cover lifting**: a Nisnevich covering sieve of smooth schemes contains a Nisnevich covering
 family, whose members are étale, hence flat. -/
 instance : (flatToSm S).IsCocontinuous (smFlatNisnevichTopology S) (smNisnevichTopology S) where
   cover_lift {X T} hT := by
-    rw [smNisnevichTopology, Functor.mem_restrictedTopology_iff,
-      GrothendieckTopology.mem_over_iff, mem_nisnevichTopology_iff] at hT
-    obtain ⟨R, hR, hRT⟩ := hT
-    obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-    rw [ofArrows_mem_nisnevichPrecoverage_iff] at hR
-    change ∀ i, U i ⟶ X.left at g
-    have hE : ∀ i, Etale (g i) := hR.etale
-    have hX : Smooth X.hom := X.prop
-    let V (i : ι) : SmFlat S := MorphismProperty.Over.mk @Flat (g i ≫ X.hom)
-      (inferInstanceAs (Smooth (g i ≫ X.hom)))
-    let π (i : ι) : V i ⟶ X :=
-      MorphismProperty.Over.homMk (g i) rfl (inferInstanceAs (Flat (g i)))
+    obtain ⟨ι, V, π, hπ, hcov⟩ := exists_covering_family hT
+    have (i : ι) : Etale (π i).left := hcov.etale i
+    let π' (i : ι) : V i ⟶ X := MorphismProperty.Over.homMk (π i).left
+      (MorphismProperty.Over.w (π i)) (inferInstanceAs (Flat (π i).left))
     refine (smFlatNisnevichCoverage S).mem_toGrothendieck_sieves_of_superset
-      (R := Presieve.ofArrows V π) ?_ ⟨ι, V, π, rfl, hR⟩
+      (R := Presieve.ofArrows V π') ?_ ⟨ι, V, π', rfl, hcov⟩
     rintro _ _ ⟨i⟩
-    have := hRT _ _ (Presieve.ofArrows.mk i)
-    rw [Sieve.overEquiv_iff] at this
-    obtain ⟨Z, h, l, hh, fac⟩ := this
-    let l' : (flatToSm S).obj (V i) ⟶ Z :=
-      MorphismProperty.Over.homMk l.left (Over.w l)
-    have e : (flatToSm S).map (π i) = l' ≫ h := by
-      ext
-      exact congrArg (·.left) fac
-    change T ((flatToSm S).map (π i))
-    rw [e]
-    exact T.downward_closed hh l'
+    exact hπ i
 
 /-- The fibre product of the flat site is a pullback of smooth schemes with all morphisms: a
 morphism into two members of a Nisnevich covering that agree on the base factors through it. -/

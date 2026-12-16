@@ -28,8 +28,9 @@ valuation ring, their valuations, and what flat and étale morphisms do to them.
 `UnramifiedSheaf.lean` for every theory of unramified classes.
 
 **Valuations with values in `ℤᵐ⁰`.** The units of a ring that maps into the elements of valuation
-at most one have order zero (`Valuation.ord_eq_zero_of_forall_le_one`); along an extension of valuations the
-order is multiplied by the ramification index (`Valuation.ord_algebraMap_eq_mul_ord`).
+at most one have order zero (`Valuation.ord_eq_zero_of_forall_le_one`); along an extension of
+valuations the order is multiplied by the ramification index
+(`Valuation.ord_algebraMap_eq_mul_ord`).
 
 **Points.** A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has exactly one
 proper generization `η`, a generic point of a component (`IsDVRPoint.exists_generization`,
@@ -343,7 +344,8 @@ theorem eq_of_specializes_of_coheight_eq_zero {X : Scheme.{u}} {a b : X} (h : a 
   (h.antisymm (Order.coheight_eq_zero.1 hb h)).eq
 
 /-- A point with a discrete valuation ring is not a generic point. -/
-theorem IsDVRPoint.coheight_ne_zero {X : Scheme.{u}} {y : X} (hy : IsDVRPoint X y) : Order.coheight y ≠ 0 := by
+theorem IsDVRPoint.coheight_ne_zero {X : Scheme.{u}} {y : X} (hy : IsDVRPoint X y) :
+    Order.coheight y ≠ 0 := by
   obtain ⟨η, -, h, hne⟩ := hy.exists_generization
   exact fun h0 ↦ hne (eq_of_specializes_of_coheight_eq_zero h h0)
 

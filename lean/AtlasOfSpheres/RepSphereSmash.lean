@@ -272,7 +272,7 @@ theorem continuous_vec : Continuous fun p : PSph J × PSph J' => vec p.1 p.2 := 
   · simp only [Option.elim_none]
     refine continuous_const.sub (continuous_div_of_abs_le ((continuous_const.mul hA).mul hB) hD hB
       (fun p => ?_) (fun p hp => (den_eq_zero hp).2))
-    show |2 * dep p.1 * dep p.2 / den p.1 p.2| ≤ dep p.2
+    change |2 * dep p.1 * dep p.2 / den p.1 p.2| ≤ dep p.2
     exact (abs_mul_div_le (by linarith [dep_nonneg p.1]) (two_dep_left_le_den p.1 p.2)).trans
       (abs_of_nonneg (dep_nonneg p.2)).le
   · simp only [Option.elim_some, Sum.elim_inl]

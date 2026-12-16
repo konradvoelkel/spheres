@@ -79,7 +79,8 @@ namespace SPsh
 variable {S}
 
 variable (S) in
-/-- The tensor of a simplicial set with a simplicial presheaf, objectwise: `(K ⊗ A)(U) = K ⊗ A(U)`. -/
+/-- The tensor of a simplicial set with a simplicial presheaf, objectwise:
+`(K ⊗ A)(U) = K ⊗ A(U)`. -/
 def tensorBifunctor : SSet.{u} ⥤ SPsh S ⥤ SPsh S :=
   curriedTensor SSet.{u} ⋙ Functor.whiskeringRight _ _ _
 
@@ -213,7 +214,8 @@ def pushoutProductRotateIso (f g h : Arrow (SPsh S)) : (h □ (f □ g)) ≅ (f 
   PushoutProduct.braiding _ _ ≪≫ PushoutProduct.associator _ _ _
 
 open MonoidalCategory.Arrow in
-/-- `const ∂Δ[n] □ const A ≅ const` of the inclusion of the boundary of `Δ[n] ⊗ L` relative to `A`. -/
+/-- `const ∂Δ[n] □ const A ≅ const` of the inclusion of the boundary of `Δ[n] ⊗ L` relative to
+`A`. -/
 def constBoundaryUnionProdIso {L : SSet.{u}} (A : L.Subcomplex) (n : ℕ) :
     ((const S).map (SSet.boundary.{u} n).ι □ (const S).map A.ι) ≅
       Arrow.mk ((const S).map ((SSet.boundary.{u} n).unionProd A).ι) :=

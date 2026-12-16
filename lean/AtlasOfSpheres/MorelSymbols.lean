@@ -73,8 +73,7 @@ theorem f_mem_unitRing {u : Kˣ} (hu : v.ord (u : K) = 0) : R.f u ∈ R.unitRing
   · exact R.c_mem v hx
 
 theorem ord_neg_one : v.ord ((-1 : Kˣ) : K) = 0 := by
-  rw [Valuation.ord_def, Units.val_neg, Units.val_one, Valuation.map_neg, map_one,
-    WithZero.log_one, neg_zero]
+  rw [Units.val_neg, v.ord_neg, Units.val_one, v.ord_one]
 
 theorem e_mem_unitRing : R.e ∈ R.unitRing v := by
   refine Subring.closure_le.2 (fun x hx ↦ ?_) R.e_mem
@@ -216,53 +215,40 @@ theorem s_mem_splitRing (a : Kˣ) : R.s a ∈ R.splitRing v t := by
   rw [ha]
   exact (hmul _ _ (hpow _).1 (hpow _).2 (hunit _ hu) (hconst _ hu)).1
 
+/-- `[t] [w]` is a class of units if `t c + w = 1` for units `c` and `w`: the Steinberg relation for
+`t c`. -/
+theorem s_mul_s_mem_of_mul_add_eq_one {w c : Kˣ} (hc : v.ord (c : K) = 0)
+    (hw : v.ord (w : K) = 0) (h : (t : K) * c + w = 1) : R.s t * R.s w ∈ R.unitRing v := by
+  have h0 := R.s_steinberg (c * t) w (by rw [Units.val_mul, mul_comm]; exact h)
+  rw [R.s_mul, add_mul, mul_assoc] at h0
+  have h1 : R.f c⁻¹ * R.f c = 1 := by rw [← R.f_mul, inv_mul_cancel, R.f_one]
+  have h2 : R.s t * R.s w = -(R.f c⁻¹ * (R.s c * R.s w)) := by
+    have h3 := congrArg (R.f c⁻¹ * ·) (eq_neg_of_add_eq_zero_right h0)
+    simp only [mul_neg] at h3
+    rwa [← mul_assoc, h1, one_mul] at h3
+  rw [h2]
+  refine neg_mem (mul_mem (R.f_mem_unitRing v ?_) (mul_mem (R.s_mem v hc) (R.s_mem v hw)))
+  rw [Units.val_inv_eq_inv_val, Valuation.ord_inv, hc, neg_zero]
+
 include ht in
-/-- **The symbol of the uniformizer against a principal unit** is a class of units. -/
+/-- **The symbol of the uniformizer against a principal unit** is a class of units. Write
+`w = 1 - t c`. If `c` is not a unit, split `1 - t` off `w`, whose symbol `[t]` kills. -/
 theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.unitRing v := by
   have ht0 : (t : K) ≠ 0 := t.ne_zero
-  have hvt : v t < 1 := by
-    rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ht0), ← WithZero.exp_zero,
-      WithZero.exp_lt_exp, ht]
-    omega
-  have hord : ∀ x : K, v x = 1 → v.ord x = 0 := fun x hx ↦ by
-    rw [Valuation.ord_def, hx, WithZero.log_one, neg_zero]
-  -- the case `w = 1 - t c` with a unit `c`
-  have key : ∀ w c : Kˣ, v.ord (c : K) = 0 → v.ord (w : K) = 0 → (t : K) * c + w = 1 →
-      R.s t * R.s w ∈ R.unitRing v := by
-    intro w c hc hw' h
-    have h0 := R.s_steinberg (c * t) w (by rw [Units.val_mul, mul_comm]; exact h)
-    rw [R.s_mul, add_mul, mul_assoc] at h0
-    have h1 : R.f c⁻¹ * R.f c = 1 := by rw [← R.f_mul, inv_mul_cancel, R.f_one]
-    have h2 : R.s t * R.s w = -(R.f c⁻¹ * (R.s c * R.s w)) := by
-      have h3 := congrArg (R.f c⁻¹ * ·) (eq_neg_of_add_eq_zero_right h0)
-      simp only [mul_neg] at h3
-      rwa [← mul_assoc, h1, one_mul] at h3
-    rw [h2]
-    refine neg_mem (mul_mem (R.f_mem_unitRing v ?_) (mul_mem (R.s_mem v hc) (R.s_mem v hw')))
-    rw [Units.val_inv_eq_inv_val, Valuation.ord_def, map_inv₀,
-      Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 c.ne_zero), hc, neg_zero,
-      WithZero.exp_zero, inv_one, WithZero.log_one, neg_zero]
-  have hw1 : v (w : K) = 1 := by
-    have := v.map_one_add_of_lt hw
-    rwa [add_sub_cancel] at this
+  have hvt : v t < 1 := (Valuation.lt_one_iff_zero_lt_ord v ht0).2 (ht.symm ▸ one_pos)
+  have hw1 : v (w : K) = 1 := v.map_eq_one_of_sub_one_lt_one hw
   rcases eq_or_ne (w : K) 1 with h1 | h1
-  · have : w = 1 := Units.ext h1
-    rw [this, R.s_one, mul_zero]
+  · rw [show w = 1 from Units.ext h1, R.s_one, mul_zero]
     exact zero_mem _
-  have hc0 : (1 - (w : K)) / t ≠ 0 := div_ne_zero (sub_ne_zero.2 h1.symm) ht0
+  have h1' : 1 - (w : K) ≠ 0 := sub_ne_zero.2 h1.symm
+  have hc0 : (1 - (w : K)) / t ≠ 0 := div_ne_zero h1' ht0
   have hcle : v ((1 - (w : K)) / t) ≤ 1 := by
-    have h2 : v (1 - (w : K)) < 1 := by rwa [Valuation.map_sub_swap]
-    have h3 : v (1 - (w : K)) ≠ 0 := v.ne_zero_iff.2 (sub_ne_zero.2 h1.symm)
-    have h4 : 1 ≤ v.ord (1 - (w : K)) := by
-      rw [Valuation.valuation_eq_exp_neg_ord v h3, ← WithZero.exp_zero, WithZero.exp_lt_exp] at h2
-      omega
-    rw [Valuation.le_one_iff_zero_le_ord v hc0, Valuation.ord_div v (sub_ne_zero.2 h1.symm) ht0, ht]
+    rw [← Valuation.map_sub_swap, Valuation.lt_one_iff_zero_lt_ord v h1'] at hw
+    rw [Valuation.le_one_iff_zero_le_ord v hc0, Valuation.ord_div v h1' ht0, ht]
     omega
   rcases hcle.lt_or_eq with hlt | heq
-  · -- `c` is not a unit: split off `1 - t`
-    have hu : v (1 - (t : K)) = 1 := by
-      have := v.map_one_add_of_lt (x := -(t : K)) (by rwa [Valuation.map_neg])
-      rwa [← sub_eq_add_neg] at this
+  · have hu : v (1 - (t : K)) = 1 :=
+      v.map_eq_one_of_sub_one_lt_one (by rwa [sub_sub_cancel_left, Valuation.map_neg])
     have hu0 : 1 - (t : K) ≠ 0 := v.ne_zero_iff.1 (by rw [hu]; exact one_ne_zero)
     set p : Kˣ := Units.mk0 _ hu0 with hp
     have hps : R.s t * R.s p = 0 := R.s_steinberg t p (by simp [hp])
@@ -277,17 +263,18 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
         field_simp
         ring
       rw [e, map_div₀, hu, div_one, Valuation.map_sub_swap]
-      have := v.map_one_add_of_lt (x := -((1 - (w : K)) / t)) (by rwa [Valuation.map_neg])
-      rwa [← sub_eq_add_neg] at this
+      exact v.map_eq_one_of_sub_one_lt_one (by rwa [sub_sub_cancel_left, Valuation.map_neg])
     have hc'0 : (1 - (w' : K)) / t ≠ 0 := v.ne_zero_iff.1 (by rw [hc']; exact one_ne_zero)
-    have h2 := key w' (Units.mk0 _ hc'0) (hord _ hc') (hord _ hw'1) (by
-      rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
+    have h2 := R.s_mul_s_mem_of_mul_add_eq_one v t (w := w') (c := Units.mk0 _ hc'0)
+      (Valuation.ord_eq_zero_of_eq_one hc') (Valuation.ord_eq_zero_of_eq_one hw'1)
+      (by rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
     have h3 : R.s t * R.s w = R.f p * (R.s t * R.s w') := by
       rw [hwp, R.s_mul, mul_add, hps, zero_add, ← mul_assoc, ← R.f_central, mul_assoc]
     rw [h3]
-    exact mul_mem (R.f_mem_unitRing v (hord _ hu)) h2
-  · exact key w (Units.mk0 _ hc0) (hord _ heq) (hord _ hw1) (by
-      rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
+    exact mul_mem (R.f_mem_unitRing v (Valuation.ord_eq_zero_of_eq_one hu)) h2
+  · exact R.s_mul_s_mem_of_mul_add_eq_one v t (c := Units.mk0 _ hc0)
+      (Valuation.ord_eq_zero_of_eq_one heq) (Valuation.ord_eq_zero_of_eq_one hw1)
+      (by rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
 
 /-- The classes of units `x` with `[t] a x b` a class of units for all `a`, `b`: a two-sided ideal
 of the ring of classes of units which contains the symbols of the principal units. -/

@@ -13,18 +13,19 @@ import TauCeti.Topology.Algebra.PointTopology.Scheme.Smooth
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-For a scheme `X` over a ring `k` and a complete normed field `K` over `k`, TauCeti has the space `X(K)`
-(`SchemePointTopology.Points`, functor `pointsFunctor`, over `ℂ` `complexPointsFunctor`): Hausdorff
-for separated `X`, locally compact for `X` locally of finite type over a locally compact `K`, and a
-smooth morphism is open on points. Here:
+For a scheme `X` over a ring `k` and a complete normed field `K` over `k`, TauCeti has the space
+`X(K)` (`SchemePointTopology.Points`, functor `pointsFunctor`, over `ℂ` `complexPointsFunctor`):
+Hausdorff for separated `X`, locally compact for `X` locally of finite type over a locally compact
+`K`, and a smooth morphism is open on points. Here:
 
 * `isLocalHomeomorph_map_of_etale`: an étale morphism is a local homeomorphism on points.
 * `secondCountableTopology_points`: `X(K)` is second countable for `X` of finite type.
 * `existsUnique_lift_of_distinguishedSquare`: in an elementary distinguished square a point of `X`
   outside `U` has exactly one preimage in `V`.
-* `exists_homotopyEquiv_points`, `SmFtSite.DistSquare.exists_homotopyEquiv_points`: for a distinguished square of the site the
-  projection of the double mapping cylinder of `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy
-  equivalence (`K = ℝ, ℂ`; `research/archive/lean-milestone-4-work-packages.md`, package 4.3).
+* `exists_homotopyEquiv_points`, `SmFtSite.DistSquare.exists_homotopyEquiv_points`: for a
+  distinguished square of the site the projection of the double mapping cylinder of
+  `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`;
+  `research/archive/lean-milestone-4-work-packages.md`, package 4.3).
 -/
 
 universe u
@@ -172,7 +173,8 @@ theorem SmFtSite.DistSquare.exists_homotopyEquiv_points [CompleteSpace K] [Local
       e.toFun = ⟨DoubleCyl.proj, DoubleCyl.continuous_proj (continuous_map _ _)⟩ :=
   have : Smooth D.X.obj.hom := D.X.obj.prop
   have : LocallyOfFiniteType D.X.obj.hom := inferInstance
-  @AtlasOfSpheres.exists_homotopyEquiv_points k K _ _ _ D.X.obj.left D.X.obj.hom _ _ _ D.X.property.1
+  @AtlasOfSpheres.exists_homotopyEquiv_points k K _ _ _ D.X.obj.left D.X.obj.hom _
+    _ _ D.X.property.1
     D.X.property.2 this D.Q D.isSeparated_V
 
 end AtlasOfSpheres

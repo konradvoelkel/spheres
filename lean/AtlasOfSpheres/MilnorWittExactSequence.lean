@@ -79,12 +79,23 @@ theorem valuation_algebraMap_eq_one {p : F[X]} (h : ¬ (P : F[X]) ∣ p) :
 
 /-- A polynomial that `P` does not divide has order zero at `P`. -/
 theorem ord_algebraMap_eq_zero {p : F[X]} (h : ¬ (P : F[X]) ∣ p) :
-    P.valuation.ord (algebraMap F[X] (RatFunc F) p) = 0 := by
-  rw [Valuation.ord_def, P.valuation_algebraMap_eq_one h, WithZero.log_one, neg_zero]
+    P.valuation.ord (algebraMap F[X] (RatFunc F) p) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (P.valuation_algebraMap_eq_one h)
 
 theorem not_dvd_of_natDegree_lt {p : F[X]} (hp : p ≠ 0)
     (h : p.natDegree < (P : F[X]).natDegree) : ¬ (P : F[X]) ∣ p := fun hd ↦
   hp (eq_zero_of_dvd_of_natDegree_lt hd h)
+
+theorem valuation_C {a : F} (ha : a ≠ 0) : P.valuation (RatFunc.C a) = 1 := by
+  rw [← RatFunc.algebraMap_C]
+  exact P.valuation_algebraMap_eq_one (P.not_dvd_of_natDegree_lt (C_ne_zero.2 ha)
+    (by rw [natDegree_C]; exact P.natDegree_pos))
+
+theorem ord_C (a : Fˣ) : P.valuation.ord (RatFunc.C (a : F)) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (P.valuation_C a.ne_zero)
+
+theorem eq_of_dvd {P Q : MonicIrreducible F} (h : (P : F[X]) ∣ Q.1) : P = Q :=
+  Subtype.ext (eq_of_monic_of_associated P.2.1 Q.2.1 (P.2.2.associated_of_dvd Q.2.2 h))
 
 /-- Products of powers of polynomials of degree less than that of `P` have order zero at `P`. -/
 theorem ord_eq_zero_of_mem_closure {d : ℕ} (hd : d < (P : F[X]).natDegree) {a : (RatFunc F)ˣ}
@@ -104,8 +115,7 @@ theorem ord_eq_zero_of_mem_closure {d : ℕ} (hd : d < (P : F[X]).natDegree) {a 
 /-- Another monic irreducible polynomial has order zero at `P`. -/
 theorem ord_unit_of_ne {Q : MonicIrreducible F} (h : Q ≠ P) :
     P.valuation.ord (Q.unit : RatFunc F) = 0 :=
-  P.ord_algebraMap_eq_zero fun hd ↦ h (Subtype.ext
-    (eq_of_monic_of_associated P.2.1 Q.2.1 (P.2.2.associated_of_dvd Q.2.2 hd)).symm)
+  P.ord_algebraMap_eq_zero fun hd ↦ h (eq_of_dvd hd).symm
 
 /-- The class of a polynomial in the residue field at `P`. -/
 def residueHom : F[X] →+* IsLocalRing.ResidueField P.valuation.valuationSubring :=
@@ -132,10 +142,8 @@ theorem residueHom_surjective : Function.Surjective P.residueHom := by
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   set f : RatFunc F := (x : RatFunc F) with hf
   have hx : P.valuation f ≤ 1 := x.2
-  have hfd : f * algebraMap F[X] (RatFunc F) f.denom = algebraMap F[X] (RatFunc F) f.num := by
-    conv_lhs => lhs; rw [← RatFunc.num_div_denom f]
-    exact div_mul_cancel₀ _
-      ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 f.denom_ne_zero)
+  have hfd : f * algebraMap F[X] (RatFunc F) f.denom = algebraMap F[X] (RatFunc F) f.num :=
+    (eq_div_iff (RatFunc.algebraMap_ne_zero f.denom_ne_zero)).1 (RatFunc.num_div_denom f).symm
   have hd : ¬ (P : F[X]) ∣ f.denom := fun hd ↦ by
     have hn : ¬ (P : F[X]) ∣ f.num := fun hn ↦
       P.2.2.not_isUnit ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd' hn hd)
@@ -190,8 +198,8 @@ theorem finite_setOf_ord_ne_zero (f : (RatFunc F)ˣ) :
   have h₁ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).num) h.1
   have h₂ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).denom) h.2
   conv_lhs => rw [← RatFunc.num_div_denom (f : RatFunc F)]
-  rw [Valuation.ord_div _ ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hn)
-    ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hd), h₁, h₂, sub_zero]
+  rw [Valuation.ord_div _ (RatFunc.algebraMap_ne_zero hn)
+    (RatFunc.algebraMap_ne_zero hd), h₁, h₂, sub_zero]
 
 end MonicIrreducible
 
@@ -205,6 +213,12 @@ variable {L : Type*} [Field L]
 
 variable (w : Valuation L ℤᵐ⁰) (t : Lˣ) (ht : w.ord (t : L) = 1)
 
+theorem milnorWittSpecialization_eta : milnorWittSpecialization w t ht (eta L) = eta _ := by
+  rw [milnorWittSpecialization_apply, milnorWittTheta_eta, SerreExt.fst_C]
+
+theorem milnorWittSpecialization_eps : milnorWittSpecialization w t ht (eps L) = eps _ := by
+  rw [milnorWittSpecialization_apply, milnorWittTheta_eps, SerreExt.fst_C]
+
 /-- On symbols of units, Serre's map takes constant values. -/
 theorem milnorWittTheta_eq_C_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, w.ord (a : L) = 0)
     {x : MilnorWittK L} (hx : x ∈ symSubring A) :
@@ -214,7 +228,7 @@ theorem milnorWittTheta_eq_C_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, 
     refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
     · change milnorWittTheta w t ht (eta L) =
         SerreExt.C (milnorWittSpecialization w t ht (eta L))
-      rw [milnorWittSpecialization_apply, milnorWittTheta_eta, SerreExt.fst_C]
+      rw [milnorWittSpecialization_eta, milnorWittTheta_eta]
     · rintro _ ⟨a, ha, rfl⟩
       change milnorWittTheta w t ht (sym a) =
         SerreExt.C (milnorWittSpecialization w t ht (sym a))
@@ -248,6 +262,25 @@ theorem milnorWittSpecialization_sym_of_coe {a : Lˣ} (x : w.valuationSubring) (
     SerreExt.fst_C]
   refine congrArg sym (Units.ext ?_)
   rw [coe_unitPartResidue_of_ord_eq_zero w t ht ha x hx, hb]
+
+/-- An element of order one and the elements of order zero generate all units. -/
+theorem closure_insert_setOf_ord_eq_zero {π : Lˣ} (hπ : w.ord (π : L) = 1) :
+    Subgroup.closure (insert π {a : Lˣ | w.ord (a : L) = 0}) = ⊤ := by
+  refine (Subgroup.eq_top_iff' _).2 fun a ↦ ?_
+  have h : a * (π ^ w.ord (a : L))⁻¹ ∈ {a : Lˣ | w.ord (a : L) = 0} := by
+    rw [Set.mem_ofPred_eq, Units.val_mul, Valuation.ord_units_mul, Units.val_inv_eq_inv_val,
+      Units.val_zpow_eq_zpow_val, Valuation.ord_inv, Valuation.ord_zpow, hπ, mul_one,
+      add_neg_cancel]
+  have := mul_mem (Subgroup.subset_closure (Set.mem_insert_of_mem π h))
+    (zpow_mem (Subgroup.subset_closure (Set.mem_insert π _)) (w.ord (a : L)))
+  rwa [inv_mul_cancel_right] at this
+
+/-- Every class is `a + [π] b` with classes `a`, `b` of symbols of units, for `π` of order one. -/
+theorem exists_eq_add_sym_mul_of_ord_eq_one {π : Lˣ} (hπ : w.ord (π : L) = 1) (x : MilnorWittK L) :
+    ∃ a ∈ symSubring {u : Lˣ | w.ord (u : L) = 0},
+      ∃ b ∈ symSubring {u : Lˣ | w.ord (u : L) = 0}, x = a + sym π * b := by
+  refine exists_eq_add_sym_mul ?_ (closure_insert_setOf_ord_eq_zero w hπ) x
+  rw [Set.mem_ofPred_eq, Units.val_neg, w.ord_neg, Units.val_one, w.ord_one]
 
 end Units
 
@@ -371,93 +404,114 @@ theorem sectionSym_eq {c : (IsLocalRing.ResidueField P.valuation.valuationSubrin
   unfold sectionSym
   exact congrArg _ (Subtype.ext (congrArg sym e))
 
+/-- The Steinberg relation for the symbols `[ḡ] ↦ [g]`. -/
+private theorem sectionSym_mul_sectionSym_of_add_eq_one
+    (a b : (IsLocalRing.ResidueField P.valuation.valuationSubring)ˣ)
+    (h : (a : IsLocalRing.ResidueField P.valuation.valuationSubring) + b = 1) :
+    sectionSym P d hP a * sectionSym P d hP b = 0 := by
+  have ha := natDegree_representative_le P d hP a
+  have hb := natDegree_representative_le P d hP b
+  have hsum : representative P a + representative P b = (1 : F[X]) := by
+    refine P.eq_of_residueHom_eq ((natDegree_add_le _ _).trans_lt ?_) ?_ ?_
+    · exact max_lt (by omega) (by omega)
+    · rw [natDegree_one]; exact P.natDegree_pos
+    · rw [map_add, residueHom_representative, residueHom_representative, map_one, h]
+  have hu : (RatFunc.polyUnit _ (representative_ne_zero P a) : RatFunc F) +
+      RatFunc.polyUnit _ (representative_ne_zero P b) = 1 := by
+    rw [RatFunc.coe_polyUnit, RatFunc.coe_polyUnit, ← map_add, hsum, map_one]
+  unfold sectionSym
+  rw [← map_mul, ← map_zero (Ideal.Quotient.mk (leadingIdeal P d))]
+  exact congrArg _ (Subtype.ext (sym_mul_sym_of_add_eq_one hu))
+
+/-- The relation `[ab] = [a] + [b] + η[a][b]` for the symbols `[ḡ] ↦ [g]`, from Lemma 2.25 (2). -/
+private theorem sectionSym_mul (a b : (IsLocalRing.ResidueField P.valuation.valuationSubring)ˣ) :
+    sectionSym P d hP (a * b) = sectionSym P d hP a + sectionSym P d hP b +
+      Ideal.Quotient.mk (leadingIdeal P d) ⟨eta _, eta_mem_polyFiltration d⟩ *
+        sectionSym P d hP a * sectionSym P d hP b := by
+  set g := representative P (a : IsLocalRing.ResidueField P.valuation.valuationSubring)
+    with hg
+  set g' := representative P (b : IsLocalRing.ResidueField P.valuation.valuationSubring)
+    with hg'
+  have hg0 : g ≠ 0 := representative_ne_zero P a
+  have hg0' : g' ≠ 0 := representative_ne_zero P b
+  have hgd : g.natDegree ≤ d := natDegree_representative_le P d hP _
+  have hgd' : g'.natDegree ≤ d := natDegree_representative_le P d hP _
+  have hmod : P.residueHom (g * g' % (P : F[X])) = ((a * b : (_)ˣ) :
+      IsLocalRing.ResidueField P.valuation.valuationSubring) := by
+    have h : P.residueHom (P : F[X]) = 0 := (P.residueHom_eq_zero_iff _).2 dvd_rfl
+    have := congrArg P.residueHom (EuclideanDomain.mod_add_div (g * g') (P : F[X]))
+    rw [map_add, map_mul _ (P : F[X]), h, zero_mul, add_zero, map_mul] at this
+    rw [this, hg, hg', residueHom_representative, residueHom_representative, Units.val_mul]
+  have hr : g * g' % (P : F[X]) ≠ 0 := fun h ↦ (a * b).ne_zero (by
+    rw [← hmod, h, map_zero])
+  have hrd : (g * g' % (P : F[X])).natDegree ≤ d := by
+    have := natDegree_lt_natDegree hr (degree_mod_lt (g * g') P.2.2.ne_zero)
+    omega
+  have hmem := sym_mul_sym_mod_sub_mem P.2.2.ne_zero hP hg0 hg0' hgd hgd' hr
+  have hPu : RatFunc.polyUnit (P : F[X]) P.2.2.ne_zero = P.unit :=
+    Units.ext (by rw [RatFunc.coe_polyUnit]; rfl)
+  rw [hPu, ← mul_sub] at hmem
+  have hgg : RatFunc.polyUnit _ (mul_ne_zero hg0 hg0') =
+      RatFunc.polyUnit g hg0 * RatFunc.polyUnit g' hg0' := by
+    refine Units.ext ?_
+    rw [Units.val_mul, RatFunc.coe_polyUnit, RatFunc.coe_polyUnit, RatFunc.coe_polyUnit,
+      map_mul]
+  have key : sectionSym P d hP (a * b) = Ideal.Quotient.mk _
+      (⟨sym (RatFunc.polyUnit g hg0),
+          sym_mem_polyFiltration (polyUnit_mem_closure hg0 hgd)⟩ +
+        ⟨sym (RatFunc.polyUnit g' hg0'),
+          sym_mem_polyFiltration (polyUnit_mem_closure hg0' hgd')⟩ +
+        ⟨eta _, eta_mem_polyFiltration d⟩ * ⟨sym (RatFunc.polyUnit g hg0),
+          sym_mem_polyFiltration (polyUnit_mem_closure hg0 hgd)⟩ *
+          ⟨sym (RatFunc.polyUnit g' hg0'),
+            sym_mem_polyFiltration (polyUnit_mem_closure hg0' hgd')⟩) := by
+    rw [sectionSym_eq P d hP hr hrd hmod, Ideal.Quotient.eq, mem_leadingIdeal]
+    change sym P.unit * (sym (RatFunc.polyUnit _ hr) -
+      (sym (RatFunc.polyUnit g hg0) + sym (RatFunc.polyUnit g' hg0') +
+        eta _ * sym (RatFunc.polyUnit g hg0) * sym (RatFunc.polyUnit g' hg0'))) ∈
+      polyFiltration F d
+    rw [← sym_mul, ← hgg]
+    exact hmem
+  rw [key, map_add, map_add, map_mul, map_mul]
+  rfl
+
+/-- The relation `[a]η = η[a]` for the symbols `[ḡ] ↦ [g]`. -/
+private theorem sectionSym_mul_eta (a : (IsLocalRing.ResidueField P.valuation.valuationSubring)ˣ) :
+    sectionSym P d hP a * Ideal.Quotient.mk (leadingIdeal P d) ⟨eta _, eta_mem_polyFiltration d⟩ =
+      Ideal.Quotient.mk (leadingIdeal P d) ⟨eta _, eta_mem_polyFiltration d⟩ *
+        sectionSym P d hP a := by
+  unfold sectionSym
+  rw [← map_mul, ← map_mul]
+  exact congrArg _ (Subtype.ext (sym_mul_eta _))
+
+/-- The relation `η(η[-1] + 2) = 0` for the symbols `[ḡ] ↦ [g]`. -/
+private theorem eta_mul_sectionSym_neg_one :
+    Ideal.Quotient.mk (leadingIdeal P d) ⟨eta _, eta_mem_polyFiltration d⟩ *
+      (Ideal.Quotient.mk (leadingIdeal P d) ⟨eta _, eta_mem_polyFiltration d⟩ *
+        sectionSym P d hP (-1) + 2) = 0 := by
+  have h1 : sectionSym P d hP (-1) = Ideal.Quotient.mk _
+      ⟨sym (-1), sym_mem_polyFiltration (neg_one_mem_closure d)⟩ := by
+    have h : P.residueHom (-1) = ((-1 : (IsLocalRing.ResidueField
+        P.valuation.valuationSubring)ˣ) :
+        IsLocalRing.ResidueField P.valuation.valuationSubring) := by
+      rw [map_neg, map_one, Units.val_neg, Units.val_one]
+    rw [sectionSym_eq P d hP (neg_ne_zero.2 one_ne_zero)
+      (by rw [natDegree_neg, natDegree_one]; exact Nat.zero_le d) h]
+    have e : RatFunc.polyUnit (-1 : F[X]) (neg_ne_zero.2 one_ne_zero) = -1 := by
+      refine Units.ext ?_
+      rw [RatFunc.coe_polyUnit, map_neg, map_one, Units.val_neg, Units.val_one]
+    exact congrArg _ (Subtype.ext (congrArg sym e))
+  rw [h1, ← map_ofNat (Ideal.Quotient.mk (leadingIdeal P d)) 2, ← map_mul, ← map_add,
+    ← map_mul, ← map_zero (Ideal.Quotient.mk (leadingIdeal P d))]
+  exact congrArg _ (Subtype.ext (eta_mul_hyperbolic (R := RatFunc F)))
+
 /-- **The map `K^{MW}_*(κ(P)) → L_d / (classes with [P] a ∈ L_d)`**, `[ḡ] ↦ [g]` for `g` of
 degree at most `d` (Morel, p. 76, the check of the four relations). -/
 def sectionHom : MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring) →+*
     polyFiltration F d ⧸ leadingIdeal P d :=
-  lift (sectionSym P d hP)
-    (Ideal.Quotient.mk _ ⟨eta _, eta_mem_polyFiltration d⟩)
-    (fun a b h ↦ by
-      have ha := natDegree_representative_le P d hP a
-      have hb := natDegree_representative_le P d hP b
-      have hsum : representative P a + representative P b = (1 : F[X]) := by
-        refine P.eq_of_residueHom_eq ((natDegree_add_le _ _).trans_lt ?_) ?_ ?_
-        · exact max_lt (by omega) (by omega)
-        · rw [natDegree_one]; exact P.natDegree_pos
-        · rw [map_add, residueHom_representative, residueHom_representative, map_one, h]
-      have hu : (RatFunc.polyUnit _ (representative_ne_zero P a) : RatFunc F) +
-          RatFunc.polyUnit _ (representative_ne_zero P b) = 1 := by
-        rw [RatFunc.coe_polyUnit, RatFunc.coe_polyUnit, ← map_add, hsum, map_one]
-      unfold sectionSym
-      rw [← map_mul, ← map_zero (Ideal.Quotient.mk (leadingIdeal P d))]
-      exact congrArg _ (Subtype.ext (sym_mul_sym_of_add_eq_one hu)))
-    (fun a b ↦ by
-      set g := representative P (a : IsLocalRing.ResidueField P.valuation.valuationSubring)
-        with hg
-      set g' := representative P (b : IsLocalRing.ResidueField P.valuation.valuationSubring)
-        with hg'
-      have hg0 : g ≠ 0 := representative_ne_zero P a
-      have hg0' : g' ≠ 0 := representative_ne_zero P b
-      have hgd : g.natDegree ≤ d := natDegree_representative_le P d hP _
-      have hgd' : g'.natDegree ≤ d := natDegree_representative_le P d hP _
-      have hmod : P.residueHom (g * g' % (P : F[X])) = ((a * b : (_)ˣ) :
-          IsLocalRing.ResidueField P.valuation.valuationSubring) := by
-        have h : P.residueHom (P : F[X]) = 0 := (P.residueHom_eq_zero_iff _).2 dvd_rfl
-        have := congrArg P.residueHom (EuclideanDomain.mod_add_div (g * g') (P : F[X]))
-        rw [map_add, map_mul _ (P : F[X]), h, zero_mul, add_zero, map_mul] at this
-        rw [this, hg, hg', residueHom_representative, residueHom_representative, Units.val_mul]
-      have hr : g * g' % (P : F[X]) ≠ 0 := fun h ↦ (a * b).ne_zero (by
-        rw [← hmod, h, map_zero])
-      have hrd : (g * g' % (P : F[X])).natDegree ≤ d := by
-        have := natDegree_lt_natDegree hr (degree_mod_lt (g * g') P.2.2.ne_zero)
-        omega
-      have hmem := sym_mul_sym_mod_sub_mem P.2.2.ne_zero hP hg0 hg0' hgd hgd' hr
-      have hPu : RatFunc.polyUnit (P : F[X]) P.2.2.ne_zero = P.unit :=
-        Units.ext (by rw [RatFunc.coe_polyUnit]; rfl)
-      rw [hPu, ← mul_sub] at hmem
-      have hgg : RatFunc.polyUnit _ (mul_ne_zero hg0 hg0') =
-          RatFunc.polyUnit g hg0 * RatFunc.polyUnit g' hg0' := by
-        refine Units.ext ?_
-        rw [Units.val_mul, RatFunc.coe_polyUnit, RatFunc.coe_polyUnit, RatFunc.coe_polyUnit,
-          map_mul]
-      have key : sectionSym P d hP (a * b) = Ideal.Quotient.mk _
-          (⟨sym (RatFunc.polyUnit g hg0),
-              sym_mem_polyFiltration (polyUnit_mem_closure hg0 hgd)⟩ +
-            ⟨sym (RatFunc.polyUnit g' hg0'),
-              sym_mem_polyFiltration (polyUnit_mem_closure hg0' hgd')⟩ +
-            ⟨eta _, eta_mem_polyFiltration d⟩ * ⟨sym (RatFunc.polyUnit g hg0),
-              sym_mem_polyFiltration (polyUnit_mem_closure hg0 hgd)⟩ *
-              ⟨sym (RatFunc.polyUnit g' hg0'),
-                sym_mem_polyFiltration (polyUnit_mem_closure hg0' hgd')⟩) := by
-        rw [sectionSym_eq P d hP hr hrd hmod, Ideal.Quotient.eq, mem_leadingIdeal]
-        change sym P.unit * (sym (RatFunc.polyUnit _ hr) -
-          (sym (RatFunc.polyUnit g hg0) + sym (RatFunc.polyUnit g' hg0') +
-            eta _ * sym (RatFunc.polyUnit g hg0) * sym (RatFunc.polyUnit g' hg0'))) ∈
-          polyFiltration F d
-        rw [← sym_mul, ← hgg]
-        exact hmem
-      rw [key, map_add, map_add, map_mul, map_mul]
-      rfl)
-    (fun a ↦ by
-      unfold sectionSym
-      rw [← map_mul, ← map_mul]
-      exact congrArg _ (Subtype.ext (sym_mul_eta _)))
-    (by
-      have h1 : sectionSym P d hP (-1) = Ideal.Quotient.mk _
-          ⟨sym (-1), sym_mem_polyFiltration (neg_one_mem_closure d)⟩ := by
-        have h : P.residueHom (-1) = ((-1 : (IsLocalRing.ResidueField
-            P.valuation.valuationSubring)ˣ) :
-            IsLocalRing.ResidueField P.valuation.valuationSubring) := by
-          rw [map_neg, map_one, Units.val_neg, Units.val_one]
-        rw [sectionSym_eq P d hP (neg_ne_zero.2 one_ne_zero)
-          (by rw [natDegree_neg, natDegree_one]; exact Nat.zero_le d) h]
-        have e : RatFunc.polyUnit (-1 : F[X]) (neg_ne_zero.2 one_ne_zero) = -1 := by
-          refine Units.ext ?_
-          rw [RatFunc.coe_polyUnit, map_neg, map_one, Units.val_neg, Units.val_one]
-        exact congrArg _ (Subtype.ext (congrArg sym e))
-      rw [h1, ← map_ofNat (Ideal.Quotient.mk (leadingIdeal P d)) 2, ← map_mul, ← map_add,
-        ← map_mul, ← map_zero (Ideal.Quotient.mk (leadingIdeal P d))]
-      exact congrArg _ (Subtype.ext (eta_mul_hyperbolic (R := RatFunc F))))
+  lift (sectionSym P d hP) (Ideal.Quotient.mk _ ⟨eta _, eta_mem_polyFiltration d⟩)
+    (sectionSym_mul_sectionSym_of_add_eq_one P d hP) (sectionSym_mul P d hP)
+    (sectionSym_mul_eta P d hP) (eta_mul_sectionSym_neg_one P d hP)
 
 @[simp]
 theorem sectionHom_sym (c : (IsLocalRing.ResidueField P.valuation.valuationSubring)ˣ) :
@@ -591,13 +645,46 @@ theorem finite_setOf_morelResidue_ne_zero (x : MilnorWittK (RatFunc F)) :
   simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at hc
   exact hP ((morelResidue_eq_zero_iff _ _ _ _).2 (hS _ _ P.ord_unit fun a ha ↦ hc a ha))
 
+/-- The residues at the points of degree `d + 1` may be prescribed, by a class `∑ [P] b_P` with
+`b_P ∈ L_d`. -/
+private theorem exists_mem_forall_natDegree_eq_morelResidue_eq (d : ℕ)
+    (y : (P : MonicIrreducible F) →
+      MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring))
+    (hfin : {P | y P ≠ 0}.Finite) :
+    ∃ x ∈ polyFiltration F (d + 1), ∀ P : MonicIrreducible F, (P : F[X]).natDegree = d + 1 →
+      morelResidue P.valuation P.unit P.ord_unit x = y P := by
+  classical
+  set S : Finset (MonicIrreducible F) :=
+    hfin.toFinset.filter fun P ↦ (P : F[X]).natDegree = d + 1 with hS
+  have hb : ∀ P : MonicIrreducible F, ∃ b ∈ polyFiltration F d, (P : F[X]).natDegree = d + 1 →
+      milnorWittSpecialization P.valuation P.unit P.ord_unit b = y P := fun P ↦ by
+    by_cases h : (P : F[X]).natDegree = d + 1
+    · obtain ⟨b, hb, e⟩ := lift_residueField P d h (y P)
+      exact ⟨b, hb, fun _ ↦ e⟩
+    · exact ⟨0, zero_mem _, fun h' ↦ absurd h' h⟩
+  choose b hbm hbs using hb
+  refine ⟨∑ P ∈ S, sym P.unit * b P, sum_mem fun P hP ↦ ?_, fun Q hQ ↦ ?_⟩
+  · refine mul_mem (sym_mem_polyFiltration ?_) (polyFiltration_mono (Nat.le_succ d) (hbm P))
+    exact Subgroup.subset_closure ⟨P, (Finset.mem_filter.1 hP).2.le, rfl⟩
+  have hlt : d < (Q : F[X]).natDegree := by omega
+  rw [map_sum]
+  by_cases hQS : Q ∈ S
+  · rw [Finset.sum_eq_single_of_mem Q hQS fun P _ hP ↦
+      morelResidue_sym_unit_mul_of_ne hP hlt (hbm P), morelResidue_sym_unit_mul Q hlt (hbm Q),
+      hbs Q hQ]
+  · have hy : y Q = 0 := by
+      by_contra h
+      exact hQS (Finset.mem_filter.2 ⟨hfin.mem_toFinset.2 h, hQ⟩)
+    rw [hy]
+    exact Finset.sum_eq_zero fun P hP ↦
+      morelResidue_sym_unit_mul_of_ne (fun e : P = Q ↦ hQS (e ▸ hP)) hlt (hbm P)
+
 private theorem exists_mem_forall_morelResidue_eq (d : ℕ)
     (y : (P : MonicIrreducible F) →
       MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring))
     (hd : ∀ P, y P ≠ 0 → (P : F[X]).natDegree ≤ d) (hfin : {P | y P ≠ 0}.Finite) :
     ∃ x ∈ polyFiltration F d,
       ∀ P : MonicIrreducible F, morelResidue P.valuation P.unit P.ord_unit x = y P := by
-  classical
   induction d generalizing y with
   | zero =>
     refine ⟨0, zero_mem _, fun P ↦ ?_⟩
@@ -607,35 +694,7 @@ private theorem exists_mem_forall_morelResidue_eq (d : ℕ)
     have := P.natDegree_pos
     omega
   | succ d ih =>
-    set S : Finset (MonicIrreducible F) :=
-      hfin.toFinset.filter fun P ↦ (P : F[X]).natDegree = d + 1 with hS
-    have hb : ∀ P : MonicIrreducible F, ∃ b ∈ polyFiltration F d, (P : F[X]).natDegree = d + 1 →
-        milnorWittSpecialization P.valuation P.unit P.ord_unit b = y P := fun P ↦ by
-      by_cases h : (P : F[X]).natDegree = d + 1
-      · obtain ⟨b, hb, e⟩ := lift_residueField P d h (y P)
-        exact ⟨b, hb, fun _ ↦ e⟩
-      · exact ⟨0, zero_mem _, fun h' ↦ absurd h' h⟩
-    choose b hbm hbs using hb
-    set x₁ := ∑ P ∈ S, sym P.unit * b P with hx₁
-    have hSd : ∀ P ∈ S, (P : F[X]).natDegree = d + 1 := fun P hP ↦ (Finset.mem_filter.1 hP).2
-    have hx₁m : x₁ ∈ polyFiltration F (d + 1) := sum_mem fun P hP ↦ by
-      refine mul_mem (sym_mem_polyFiltration ?_)
-        (polyFiltration_mono (Nat.le_succ d) (hbm P))
-      exact Subgroup.subset_closure ⟨P, (hSd P hP).le, rfl⟩
-    have htop : ∀ Q : MonicIrreducible F, (Q : F[X]).natDegree = d + 1 →
-        morelResidue Q.valuation Q.unit Q.ord_unit x₁ = y Q := fun Q hQ ↦ by
-      have hlt : d < (Q : F[X]).natDegree := by omega
-      rw [hx₁, map_sum]
-      by_cases hQS : Q ∈ S
-      · rw [Finset.sum_eq_single_of_mem Q hQS fun P _ hP ↦
-          morelResidue_sym_unit_mul_of_ne hP hlt (hbm P), morelResidue_sym_unit_mul Q hlt (hbm Q),
-          hbs Q hQ]
-      · have hy : y Q = 0 := by
-          by_contra h
-          exact hQS (Finset.mem_filter.2 ⟨hfin.mem_toFinset.2 h, hQ⟩)
-        rw [hy]
-        exact Finset.sum_eq_zero fun P hP ↦
-          morelResidue_sym_unit_mul_of_ne (fun e : P = Q ↦ hQS (e ▸ hP)) hlt (hbm P)
+    obtain ⟨x₁, hx₁m, htop⟩ := exists_mem_forall_natDegree_eq_morelResidue_eq d y hfin
     obtain ⟨x₂, hx₂m, hx₂⟩ := ih
       (fun Q ↦ y Q - morelResidue Q.valuation Q.unit Q.ord_unit x₁)
       (fun Q hQ ↦ by

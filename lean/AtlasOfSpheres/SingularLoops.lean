@@ -157,7 +157,7 @@ lemma endPathsTo_pathMap : endPathsTo X x₀ ≫ pathMap (sing X x₀) =
     refine ((endPaths X x₀).toSSetObjEquiv _ p w).2.trans ?_
     refine Eq.trans ?_ (congrArg (fun t ↦ X.toSSetObjEquiv _ ((λ_ (sing X x₀)).hom.right.app _ t) w)
       (PointedSSet.smashMk_point_left _)).symm
-    exact (congrArg (fun t ↦ X.toSSetObjEquiv _ t w) 
+    exact (congrArg (fun t ↦ X.toSSetObjEquiv _ t w)
       (PointedSSet.app_point (λ_ (sing X x₀)).hom (op ⦋n⦌))).symm
   · exact congrArg (((endPaths X x₀).toSSetObjEquiv _ p w).1) (SSet.homeomorphI_map_δ_one w c)
 

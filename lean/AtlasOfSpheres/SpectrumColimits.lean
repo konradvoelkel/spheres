@@ -13,8 +13,8 @@ The spectra `MotSpectrumOn S` are the sequential spectra of the suspension `X �
 (`ForMathlib/CategoryTheory/SequentialSpectrum.lean`):
 
 * They have all small colimits, formed level by level, because `suspP1` preserves them.
-* `MotSpectrumOn.freeFunctor S n`: the free spectrum `F_n X` on a pointed space `X` in level `n`, the
-  point below level `n` and the suspension spectrum of `X` from there on;
+* `MotSpectrumOn.freeFunctor S n`: the free spectrum `F_n X` on a pointed space `X` in level `n`,
+  the point below level `n` and the suspension spectrum of `X` from there on;
   `MotSpectrumOn.freeAdjunction`: `F_n` is left adjoint to the `n`-th space. In the stable homotopy
   category `F_n X` is `Σ^{-2n,-n} Σ^∞ X` (not formalized).
 
