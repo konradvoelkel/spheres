@@ -49,6 +49,7 @@ for (const f of [
   "words.js",
   "grid-core.js",
   "gridmap.js",
+  "gridmap-input.js",
   "coef.js",
   "cite.js",
   "download.js",
@@ -62,8 +63,8 @@ for (const f of [
 ])
   cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
-// KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay invisible
-// until their font is loaded); the build fails below if a `block` is left.
+// KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay
+// invisible until their font is loaded); the build fails below if a `block` is left.
 writeFileSync(
   join(OUT, "assets/katex/katex.min.css"),
   readFileSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), "utf8").replace(
@@ -96,10 +97,12 @@ writeFileSync(
     : "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: " +
         `/mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
-// /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
-// It promises /stem/<k>/ for every k of a range: the stems are that range, without a gap (checked below).
+// /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages
+// (research/archive/data-api.md). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
+// gap (checked below).
 export const STEM_KS = [...STEM_PAGE.keys()].sort((x, y) => x - y);
-const STEM_IDX = STEM_KS.filter((k) => !pageMeta.get(STEM_PAGE.get(k))?.noindex); // the pages that may be indexed (the last may be noindex)
+// the pages that may be indexed (the last may be noindex)
+const STEM_IDX = STEM_KS.filter((k) => !pageMeta.get(STEM_PAGE.get(k))?.noindex);
 const mb = (f) =>
   `${(statSync(join(OUT, f)).size / 1048576).toFixed(statSync(join(OUT, f)).size > 10485760 ? 0 : 1)} MB`;
 writeFileSync(
@@ -161,7 +164,8 @@ writeFileSync(
       : "") +
     "\n",
 );
-// Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
+// Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default
+// sphere).
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(
   join(OUT, "sitemap.xml"),

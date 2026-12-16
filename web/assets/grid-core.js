@@ -155,8 +155,8 @@ export const linkCellId = (l) => l.url.slice(l.url.indexOf("#cell=") + 6);
  * (stabilization: many unstable cells over one stem) or when two maps go the same way (complex and real realization).
  * Ranked, in order: the cell this one was reached from (`last`: a round trip comes back where it started); a map that starts
  * from the base shown here (real realization over ℝ); the map's rank (stabilization, then complex realization or
- * underlying, then the others; `l.r` from web/site/console.mjs MAP_RANK); the same value as the cell shown here; the smallest indices
- * (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
+ * underlying, then the others; `l.r` from web/site/console.mjs MAP_RANK); the same value as the cell shown here; the
+ * smallest indices (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
  */
 export function correspond(cell, variant, st, to, last = null) {
   const key = (l) => [
