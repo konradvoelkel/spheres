@@ -15,7 +15,8 @@ This file only **states** it, as the property `ResidueTheory.HA`; it is neither 
 here. The residue field of the `P`-adic valuation stands for `F[T]/P`. That the composite of the
 two maps is zero is not part of the statement: it holds in every `ResidueTheory`
 (`residue_map_eq_zero_of_trivial`). That the residues of a class vanish for all but finitely many
-`P` is (B1).
+`P` is (B1). That `M_n(F) → M_n(F(T))` is injective is not part of it either: it follows from the
+last formula (`ResidueTheory.HA.injective`).
 -/
 
 universe u
@@ -74,15 +75,21 @@ theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤
   exact (le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
     (ord_tAdic_C F (Units.mk0 c hc)).ge
 
+theorem constantResidue_tAdic_surjective {F : Type*} [Field F] :
+    Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by
+  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
+  obtain ⟨c, z, hz, e⟩ := exists_residue_eq_residue_C x
+  refine ⟨c, ?_⟩
+  rw [e]
+  exact congrArg _ (Subtype.ext hz.symm)
+
 namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **Morel's axiom (HA)**: Milnor's exact sequence for `F(T)`, for every field `F`. -/
+/-- **Morel's axiom (HA)**: Milnor's exact sequence for `F(T)`, for every field `F`. The
+injectivity of `M_n(F) → M_n(F(T))` follows from (HA) (ii) and is the theorem `HA.injective`. -/
 structure HA : Prop where
-  /-- `M_n(F) → M_n(F(T))` is injective. -/
-  injective : ∀ (F : Type u) [Field F] (n : ℤ), Function.Injective (T.map RatFunc.C n :
-    T.obj F n →+ T.obj (RatFunc F) n)
   /-- A class with no residue at any monic irreducible polynomial comes from `F`. -/
   exact : ∀ (F : Type u) [Field F] {m n : ℤ} (h : m + 1 = n) (x : T.obj (RatFunc F) n),
     (∀ P : MonicIrreducible F, T.residue P.valuation P.unit P.ord_unit h x = 0) →
@@ -98,6 +105,20 @@ structure HA : Prop where
     T.residue (tAdic F) (tUnit F) (ord_tAdic_X F) h
       (T.bracket h (tUnit F) (T.map RatFunc.C m α)) =
     T.map (constantResidue (tAdic F) tAdic_C_le_one) m α
+
+variable {T} in
+/-- The sequence of (HA) is exact at the left end: `M_n(F) → M_n(F(T))` is injective. -/
+theorem HA.injective (hHA : T.HA) (F : Type u) [Field F] (n : ℤ) :
+    Function.Injective (T.map RatFunc.C n : T.obj F n →+ T.obj (RatFunc F) n) := fun x y h ↦ by
+  set e := RingEquiv.ofBijective (constantResidue (tAdic F) tAdic_C_le_one)
+    ⟨(constantResidue (tAdic F) tAdic_C_le_one).injective, constantResidue_tAdic_surjective⟩
+  have key := hHA.residue_bracket_X F rfl x
+  rw [h, hHA.residue_bracket_X F rfl y] at key
+  have hinv : e.symm.toRingHom.comp (constantResidue (tAdic F) tAdic_C_le_one) = RingHom.id F :=
+    RingHom.ext fun c ↦ e.symm_apply_apply c
+  have := congrArg (T.map e.symm.toRingHom n) key
+  rw [← AddMonoidHom.comp_apply, ← AddMonoidHom.comp_apply, ← T.map_comp, hinv, T.map_id] at this
+  exact this.symm
 
 end ResidueTheory
 

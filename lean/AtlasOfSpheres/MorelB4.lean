@@ -1,6 +1,7 @@
 import AtlasOfSpheres.MilnorWittExactSequence
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.Localization.Integral
+import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 /-!
 # Morel's axiom (B4): the residue of the special fibre against the residue of a point
@@ -303,53 +304,33 @@ section Data
 
 variable {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
 
+/-- An element of order one has the value `exp (-1)`. -/
+theorem map_eq_exp_neg_one_of_ord_eq_one {x : F} (hx : v.ord x = 1) :
+    v x = WithZero.exp (-1) := by
+  rw [← hx]
+  exact v.valuation_eq_exp_neg_ord (v.valuation_ne_zero_of_ord_ne_zero (hx ▸ one_ne_zero))
+
+variable {v} in
+theorem uniformizer_ne_zero {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) : ϖ ≠ 0 :=
+  fun h ↦ by simp [h] at hϖ
+
 /-- A valuation with an element of order one has a discrete valuation ring. -/
 theorem isDiscreteValuationRing_of_ord_eq_one {ϖ : v.valuationSubring}
-    (hϖ : v.ord (ϖ : F) = 1) : IsDiscreteValuationRing v.valuationSubring := by
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ by
-    rw [h, Valuation.ord_zero] at hϖ
-    exact zero_ne_one hϖ
-  have hunit : ∀ x : v.valuationSubring, (x : F) ≠ 0 → v.ord (x : F) = 0 → IsUnit x := by
-    intro x hx h
-    have h1 : v (x : F) = 1 := by
-      rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hx), h, neg_zero, WithZero.exp_zero]
-    refine IsUnit.of_mul_eq_one (a := x) ⟨(x : F)⁻¹, ?_⟩ (Subtype.ext (mul_inv_cancel₀ hx))
-    change v (x : F)⁻¹ ≤ 1
-    rw [map_inv₀, h1, inv_one]
-  have hirr : Irreducible ϖ := by
-    refine ⟨fun h ↦ ?_, fun a b hab ↦ ?_⟩
-    · obtain ⟨y, hy⟩ := h.exists_right_inv
-      have hy' : (ϖ : F) * (y : F) = 1 := congrArg Subtype.val hy
-      have hy0 : (y : F) ≠ 0 := fun h0 ↦ by rw [h0, mul_zero] at hy'; exact zero_ne_one hy'
-      have := congrArg v.ord hy'
-      rw [Valuation.ord_mul v (v.ne_zero_iff.2 hϖ0) (v.ne_zero_iff.2 hy0), hϖ, Valuation.ord_one]
-        at this
-      have := (le_one_iff_zero_le_ord v hy0).1 y.2
-      omega
-    · have hab' : (ϖ : F) = (a : F) * b := congrArg Subtype.val hab
-      have ha : (a : F) ≠ 0 := fun h ↦ hϖ0 (by rw [hab', h, zero_mul])
-      have hb : (b : F) ≠ 0 := fun h ↦ hϖ0 (by rw [hab', h, mul_zero])
-      have := congrArg v.ord hab'
-      rw [Valuation.ord_mul v (v.ne_zero_iff.2 ha) (v.ne_zero_iff.2 hb), hϖ] at this
-      have ha' := (le_one_iff_zero_le_ord v ha).1 a.2
-      have hb' := (le_one_iff_zero_le_ord v hb).1 b.2
-      rcases (show v.ord (a : F) = 0 ∨ v.ord (b : F) = 0 by omega) with h | h
-      exacts [Or.inl (hunit a ha h), Or.inr (hunit b hb h)]
-  refine IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization
-    ⟨ϖ, hirr, fun {x} hx ↦ ?_⟩
-  have hx0 : (x : F) ≠ 0 := fun h ↦ hx (Subtype.ext h)
-  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le ((le_one_iff_zero_le_ord v hx0).1 x.2)
-  have hpow : (ϖ : F) ^ n ≠ 0 := pow_ne_zero _ hϖ0
-  have hq0 : (x : F) / (ϖ : F) ^ n ≠ 0 := div_ne_zero hx0 hpow
-  have hq : v.ord ((x : F) / (ϖ : F) ^ n) = 0 := by
-    rw [ord_div v hx0 hpow, Valuation.ord_pow, hϖ, hn]
-    simp
-  have hq1 : v ((x : F) / (ϖ : F) ^ n) ≤ 1 := (le_one_iff_zero_le_ord v hq0).2 hq.ge
-  obtain ⟨y, hy⟩ := hunit ⟨_, hq1⟩ hq0 hq
-  refine ⟨n, y, Subtype.ext ?_⟩
-  change (ϖ : F) ^ n * ((y : v.valuationSubring) : F) = x
-  rw [hy]
-  exact mul_div_cancel₀ _ hpow
+    (hϖ : v.ord (ϖ : F) = 1) : IsDiscreteValuationRing v.valuationSubring :=
+  v.valuationSubring_isDiscreteValuationRing_of_surjective
+    (v.surjective_of_map_eq_exp_neg_one (map_eq_exp_neg_one_of_ord_eq_one v hϖ))
+
+/-- An element of order one generates the maximal ideal of the valuation ring. -/
+theorem maximalIdeal_eq_span_of_ord_eq_one {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) :
+    IsLocalRing.maximalIdeal v.valuationSubring = Ideal.span {ϖ} :=
+  v.maximalIdeal_eq_span_of_map_eq_exp_neg_one (map_eq_exp_neg_one_of_ord_eq_one v hϖ)
+
+/-- An element of order one is irreducible in the valuation ring. -/
+theorem irreducible_of_ord_eq_one {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) :
+    Irreducible ϖ :=
+  have := isDiscreteValuationRing_of_ord_eq_one v hϖ
+  IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal ϖ (uniformizer_ne_zero hϖ)
+    (maximalIdeal_eq_span_of_ord_eq_one v hϖ)
 
 /-- The reduction `O[T] → κ[T]`. -/
 abbrev resPoly : v.valuationSubring[X] →+* (IsLocalRing.ResidueField v.valuationSubring)[X] :=
@@ -389,42 +370,9 @@ include hϖ
 
 /-- `ϖ` divides `a ∈ O[T]` exactly when `a` vanishes mod `ϖ`. -/
 theorem C_uniformizer_dvd_iff (a : v.valuationSubring[X]) : C ϖ ∣ a ↔ resPoly v a = 0 := by
-  have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hirr : Irreducible ϖ := by
-    have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ by
-      rw [h, Valuation.ord_zero] at hϖ
-      exact zero_ne_one hϖ
-    refine IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal ϖ
-      (fun h ↦ hϖ0 (by rw [h]; rfl)) ?_
-    refine le_antisymm (fun x hx ↦ ?_) ?_
-    · rw [Ideal.mem_span_singleton]
-      rcases eq_or_ne (x : F) 0 with h0 | h0
-      · rw [show x = 0 from Subtype.ext h0]
-        exact dvd_zero _
-      have hlt := (Valuation.mem_maximalIdeal_iff F v).1 hx
-      have hord : 0 < v.ord (x : F) := by
-        rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 h0), ← WithZero.exp_zero,
-          WithZero.exp_lt_exp] at hlt
-        omega
-      have hq : v ((x : F) / (ϖ : F)) ≤ 1 := by
-        refine (le_one_iff_zero_le_ord v (div_ne_zero h0 hϖ0)).2 ?_
-        rw [ord_div v h0 hϖ0, hϖ]
-        omega
-      exact ⟨⟨_, hq⟩, Subtype.ext (mul_div_cancel₀ _ hϖ0).symm⟩
-    · rw [Ideal.span_le, Set.singleton_subset_iff]
-      refine (Valuation.mem_maximalIdeal_iff F v).2 ?_
-      rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hϖ0), hϖ, ← WithZero.exp_zero,
-        WithZero.exp_lt_exp]
-      omega
-  have hm : ∀ b : v.valuationSubring, ϖ ∣ b ↔ IsLocalRing.residue v.valuationSubring b = 0 := by
-    intro b
-    rw [IsLocalRing.residue_eq_zero_iff, hirr.maximalIdeal_eq, Ideal.mem_span_singleton]
-  have e : ∀ i, ϖ ∣ a.coeff i ↔ (resPoly v a).coeff i = 0 := fun i ↦ by
-    rw [hm, coe_mapRingHom, coeff_map]
-  rw [C_dvd_iff_dvd_coeff]
-  refine ⟨fun h ↦ ?_, fun h i ↦ (e i).2 (by rw [h, coeff_zero])⟩
-  ext i
-  rw [(e i).1 (h i), coeff_zero]
+  rw [← RingHom.mem_ker, ker_mapRingHom, IsLocalRing.ker_residue,
+    maximalIdeal_eq_span_of_ord_eq_one v hϖ, Ideal.map_span, Set.image_singleton,
+    Ideal.mem_span_singleton]
 
 omit hϖ in
 /-- Clearing denominators: `d f ∈ O[T]` for some `d ≠ 0`. -/
@@ -441,55 +389,15 @@ theorem exists_fracPoly_eq (f : F[X]) : ∃ (a : v.valuationSubring[X]) (d : v.v
 theorem dvd_of_C_mul_eq {P a b : v.valuationSubring[X]} (hP : resPoly v P ≠ 0)
     {d : v.valuationSubring} (hd : d ≠ 0) (h : C d * a = P * b) : P ∣ a := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hϖ0 : ϖ ≠ 0 := fun h ↦ by
-    rw [h] at hϖ
-    change v.ord (0 : F) = 1 at hϖ
-    rw [Valuation.ord_zero] at hϖ
-    exact zero_ne_one hϖ
-  have hirr : Irreducible ϖ := by
-    refine ⟨fun hu ↦ ?_, fun x y hxy ↦ ?_⟩
-    · have h1 := (C_uniformizer_dvd_iff hϖ 1).1 (isUnit_C.2 hu).dvd
-      rw [map_one] at h1
-      exact one_ne_zero h1
-    · by_contra hc
-      rw [not_or] at hc
-      have hx : ϖ ∣ x := by
-        refine C_dvd_iff_dvd_coeff ϖ (C x) |>.1 ((C_uniformizer_dvd_iff hϖ _).2 ?_) 0 |>.trans ?_
-        · rw [coe_mapRingHom, map_C, (IsLocalRing.residue_eq_zero_iff x).2 hc.1, map_zero]
-        · rw [coeff_C_zero]
-      have hy : ϖ ∣ y := by
-        refine C_dvd_iff_dvd_coeff ϖ (C y) |>.1 ((C_uniformizer_dvd_iff hϖ _).2 ?_) 0 |>.trans ?_
-        · rw [coe_mapRingHom, map_C, (IsLocalRing.residue_eq_zero_iff y).2 hc.2, map_zero]
-        · rw [coeff_C_zero]
-      have h2 : ϖ * ϖ ∣ ϖ * 1 := by
-        rw [mul_one]
-        conv_rhs => rw [hxy]
-        exact mul_dvd_mul hx hy
-      have h3 := (C_uniformizer_dvd_iff hϖ (C 1)).1
-        (by rw [map_one]; exact (isUnit_C.2 (isUnit_of_dvd_one
-          ((mul_dvd_mul_iff_left hϖ0).1 h2))).dvd)
-      rw [map_one, map_one] at h3
-      exact one_ne_zero h3
-  obtain ⟨k, c, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hd hirr
-  induction k generalizing b with
-  | zero =>
-    rw [pow_zero, mul_one] at h
-    refine ⟨C ((c⁻¹ : v.valuationSubringˣ) : v.valuationSubring) * b, ?_⟩
-    have := congrArg (C ((c⁻¹ : v.valuationSubringˣ) : v.valuationSubring) * ·) h
-    simp only [← mul_assoc, ← C_mul, Units.inv_mul, C_1, one_mul] at this
-    rw [this]
-    ring
-  | succ k ih =>
-    have hb : C ϖ ∣ b := by
-      refine (C_uniformizer_dvd_iff hϖ _).2 ((mul_eq_zero.1 ?_).resolve_left hP)
-      rw [← map_mul, ← h, ← (C_uniformizer_dvd_iff hϖ _), pow_succ, ← mul_assoc, C_mul]
-      exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
-    obtain ⟨b', rfl⟩ := hb
-    refine ih (b := b') (mul_ne_zero c.ne_zero (pow_ne_zero _ hϖ0)) ?_
-    refine mul_left_cancel₀ (C_ne_zero.2 hϖ0) ?_
-    rw [pow_succ] at h
-    simp only [C_mul] at h ⊢
-    linear_combination h
+  obtain ⟨k, c, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hd
+    (irreducible_of_ord_eq_one v hϖ)
+  have hp : Prime (C ϖ : v.valuationSubring[X]) :=
+    prime_C_iff.2 (irreducible_of_ord_eq_one v hϖ).prime
+  rw [C_mul, C_pow] at h
+  obtain ⟨b', rfl⟩ := hp.pow_dvd_of_dvd_mul_left k (mt (C_uniformizer_dvd_iff hϖ P).1 hP)
+    (h ▸ (dvd_mul_left _ _).mul_right _)
+  refine (isUnit_C.2 c.isUnit).dvd_mul_left.1 ⟨b', mul_left_cancel₀ (pow_ne_zero k hp.ne_zero) ?_⟩
+  linear_combination h
 
 /-! ### The lift for `v[T]` -/
 
@@ -501,16 +409,11 @@ theorem exists_isLift_gauss : ∃ (u : Valuation (RatFunc F) ℤᵐ⁰)
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
   have hinj : Function.Injective (gaussEv v) :=
     (RatFunc.algebraMap_injective F).comp (fracPoly_injective v)
-  have hϖ0 : ϖ ≠ 0 := fun h ↦ by
-    rw [h] at hϖ
-    change v.ord (0 : F) = 1 at hϖ
-    rw [Valuation.ord_zero] at hϖ
-    exact zero_ne_one hϖ
   have hres : IsLocalRing.residue v.valuationSubring ϖ = 0 := by
     have := (C_uniformizer_dvd_iff hϖ (C ϖ)).1 dvd_rfl
     rwa [coe_mapRingHom, map_C, C_eq_zero] at this
   refine exists_isLift (gaussEv v) (gaussRed v) (C ϖ) (fun a ha ↦ ?_)
-    ((map_ne_zero_iff _ hinj).2 (C_ne_zero.2 hϖ0)) ?_ (fun r ↦ ?_) fun a ha ↦ ?_
+    ((map_ne_zero_iff _ hinj).2 (C_ne_zero.2 (uniformizer_ne_zero hϖ))) ?_ (fun r ↦ ?_) fun a ha ↦ ?_
   · rw [(map_eq_zero_iff _ hinj).1 ha, map_zero]
   · change algebraMap _ _ (resPoly v (C ϖ)) = 0
     rw [coe_mapRingHom, map_C, hres, map_zero, map_zero]
@@ -697,9 +600,7 @@ theorem exists_isLift_point : ∃
       IsLocalRing.ResidueField Q.valuation.valuationSubring),
     IsLift (pointEv v Pm) (pointRed v Q) (C ϖ) w ι := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ by
-    rw [h, Valuation.ord_zero] at hϖ
-    exact zero_ne_one hϖ
+  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
   refine exists_isLift (pointEv v Pm) (pointRed v Q) (C ϖ)
     (fun a ha ↦ hker_point hPQ (dvd_of_pointEv_eq_zero hϖ hP hprim ha))
     (pointEv_C ϖ hϖ0) ?_ hfrac_point (hmax_point hϖ hP hPQ hQR)

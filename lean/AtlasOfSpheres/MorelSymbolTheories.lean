@@ -66,10 +66,12 @@ section Points
 variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] {F : Type u} [Field F]
   [Algebra A F] [IsFractionRing A F]
 
+omit [IsLocalRing A] in
 theorem ord_algebraMap_of_isUnit (y : HeightOnePoint A) {a : A} (ha : IsUnit a) :
     (y.valuation F).ord (algebraMap A F a) = 0 :=
   y.ord_algebraMap_eq_zero F fun h ↦ y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h ha)
 
+omit [IsLocalRing A] in
 theorem ord_generator_of_ne {y y₀ : HeightOnePoint A} (hy : y ≠ y₀) {π : A}
     (hπ : y₀.asIdeal = Ideal.span {π}) : (y.valuation F).ord (algebraMap A F π) = 0 := by
   refine y.ord_algebraMap_eq_zero F fun h ↦ hy (HeightOnePoint.ext ?_)
@@ -77,7 +79,7 @@ theorem ord_generator_of_ne {y y₀ : HeightOnePoint A} (hy : y ≠ y₀) {π : 
   rwa [hπ, Ideal.span_le, Set.singleton_subset_iff]
 
 /-- A unit of the local ring of the closed point of the divisor comes from a unit of `A`. -/
-theorem exists_isUnit_toResidueField [IsNoetherianRing A] (y₀ : HeightOnePoint A)
+theorem exists_isUnit_toResidueField (y₀ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (u : (y₀.ResidueField F)ˣ)
     (hu : (y₀.closedValuation F).ord (u : y₀.ResidueField F) = 0) :
     ∃ a : A, IsUnit a ∧ y₀.toResidueField F a = u := by
@@ -524,7 +526,7 @@ theorem milnorWittResidueTheory_substitution :
       fun q t ht hw ↦ by rw [map_neg, map_neg, map_neg, map_neg, h2 q t ht hw]⟩
 
 /-- The unit of the residue field at `y₀` which a unit of `A` gives. -/
-theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
+theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A]
     [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A) (t : Fˣ)
     (ht : (y₀.valuation F).ord (t : F) = 1) (a : Aˣ) :
     (y₀.valuation F).unitPartResidue t ht (Units.map (algebraMap A F : A →* F) a) =
@@ -540,7 +542,7 @@ theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A] [IsLo
   rfl
 
 theorem exists_list_units_toResidueField {A F : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
-    [IsNoetherianRing A] [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
+    [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (l : List (y₀.ResidueField F)ˣ)
     (hl : ∀ u ∈ l, (y₀.closedValuation F).ord (u : y₀.ResidueField F) = 0) :
     ∃ l' : List Aˣ, l'.map (Units.map (y₀.toResidueField F : A →* y₀.ResidueField F)) = l := by
@@ -717,12 +719,6 @@ theorem Lifts.of_surjective {T T' : ResidueTheory.{u}} (hL : T.Lifts)
   · rw [← hres, e, map_sub, hx, sub_zero]
 
 end ResidueTheory
-
-theorem morelResidue_eta_mul {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
-    (ht : v.ord (t : F) = 1) (x : MilnorWittK F) :
-    morelResidue v t ht (MilnorWittK.eta F * x) = MilnorWittK.eta _ * morelResidue v t ht x := by
-  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
-    map_mul, milnorWittTheta_eta, SerreExt.C_mul, map_mul, MilnorWittK.twist_eta]
 
 theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution :=
   milnorWittResidueTheory_substitution.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)

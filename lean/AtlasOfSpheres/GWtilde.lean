@@ -1,4 +1,5 @@
 import AtlasOfSpheres.MilnorWittForms
+import TauCeti.FieldTheory.SquareClassGroup.Basic
 
 /-!
 # `GWtilde`: the value of `[ℙ¹, ℙ¹]_{𝔸¹,*}`
@@ -35,37 +36,31 @@ universe u
 
 noncomputable section
 
+open TauCeti (SquareClassGroup)
+
 namespace AtlasOfSpheres
 
 namespace MilnorWittK
 
 variable (k : Type u) [Field k]
 
-/-- The group of square classes `kˣ/kˣ²`, written additively. -/
-def SquareClasses : Type u := Additive kˣ ⧸ (nsmulAddMonoidHom (α := Additive kˣ) 2).range
-
-instance : AddCommGroup (SquareClasses k) :=
-  inferInstanceAs (AddCommGroup (Additive kˣ ⧸ (nsmulAddMonoidHom (α := Additive kˣ) 2).range))
-
-/-- The square class of a unit. -/
-def squareClass : Additive kˣ →+ SquareClasses k :=
-  AddMonoidHom.mk' (M := Additive kˣ) (G := SquareClasses k)
-    (fun u ↦ (QuotientAddGroup.mk u :
-      Additive kˣ ⧸ (nsmulAddMonoidHom (α := Additive kˣ) 2).range)) fun _ _ ↦ rfl
+/-- The square class of a unit, as an additive map to TauCeti's group `kˣ/kˣ²`. -/
+def squareClass : Additive kˣ →+ SquareClassGroup k :=
+  QuotientAddGroup.mk' _
 
 variable {k}
 
-theorem squareClass_surjective : Function.Surjective (squareClass k) := fun q ↦
-  QuotientAddGroup.mk_surjective (s := (nsmulAddMonoidHom (α := Additive kˣ) 2).range) q
+theorem squareClass_surjective : Function.Surjective (squareClass k) :=
+  QuotientAddGroup.mk'_surjective _
 
-theorem squareClass_eq_zero_iff (u : Additive kˣ) :
-    squareClass k u = 0 ↔ ∃ w : Additive kˣ, 2 • w = u :=
-  QuotientAddGroup.eq_zero_iff (N := (nsmulAddMonoidHom (α := Additive kˣ) 2).range) u
+theorem squareClass_eq_zero_iff (u : Additive kˣ) : squareClass k u = 0 ↔ IsSquare u.toMul := by
+  rw [← TauCeti.squareClass_eq_zero_iff, TauCeti.squareClass_def]
+  rfl
 
-theorem two_nsmul_squareClasses (q : SquareClasses k) : 2 • q = 0 := by
+private theorem two_nsmul_squareClass (q : SquareClassGroup k) : 2 • q = 0 := by
   obtain ⟨a, rfl⟩ := squareClass_surjective q
   rw [← map_nsmul]
-  exact (squareClass_eq_zero_iff _).mpr ⟨a, rfl⟩
+  exact (squareClass_eq_zero_iff _).mpr ⟨a.toMul, sq a.toMul⟩
 
 /-! ### The representation
 
@@ -177,12 +172,13 @@ end Lift
 variable (k) in
 /-- **The discriminant** `K^{MW}_*(k) → kˣ/kˣ²`, an additive map with `⟨a⟩ ↦ a` (`disc_form`). On
 `K^{MW}_0(k)`, which the forms `⟨a⟩` generate, it is the determinant of a form. -/
-def disc : MilnorWittK k →+ SquareClasses k :=
-  discValue Additive.ofMul (fun _ _ ↦ rfl) (squareClass k) two_nsmul_squareClasses
+def disc : MilnorWittK k →+ SquareClassGroup k :=
+  discValue (U := Additive kˣ) (V := SquareClassGroup k) Additive.ofMul (fun _ _ ↦ rfl)
+    (squareClass k) two_nsmul_squareClass
 
 @[simp]
 theorem disc_form (a : kˣ) : disc k (form a) = squareClass k (Additive.ofMul a) :=
-  discValue_form _ _ _ _ a
+  discValue_form (U := Additive kˣ) (V := SquareClassGroup k) _ _ _ _ a
 
 end MilnorWittK
 
@@ -228,7 +224,7 @@ private def ofSquare : Additive kˣ →+ GWtilde k :=
     (gwTildeSubgroup k) fun u ↦ by
       rw [mem_iff]
       change disc k (0 : MilnorWittK k) = squareClass k (2 • u)
-      rw [map_zero, map_nsmul, two_nsmul_squareClasses]
+      rw [map_zero, map_nsmul, two_nsmul_squareClass]
 
 private theorem mem_zpowers_neg_one_iff (u : kˣ) :
     u ∈ Subgroup.zpowers (-1 : kˣ) ↔ u ^ 2 = 1 := by
@@ -277,8 +273,9 @@ theorem range_ofUnit : (ofUnit k).range = (toDegreeZero k).ker := by
     have hv : squareClass k v = 0 := by
       rw [← (mem_iff _).mp hxv]
       exact map_zero (disc k)
-    obtain ⟨w, rfl⟩ := (squareClass_eq_zero_iff v).mp hv
-    exact ⟨QuotientAddGroup.mk w, rfl⟩
+    obtain ⟨w, hw⟩ := (squareClass_eq_zero_iff v).mp hv
+    exact ⟨QuotientAddGroup.mk (Additive.ofMul w),
+      Subtype.ext (Prod.ext rfl (congrArg Additive.ofMul (hw.trans (sq w).symm).symm))⟩
 
 variable (k) in
 /-- **The short exact sequence** `0 → kˣ/(±1) → GW~(k) → GW(k) → 0`, of the shape of Morel's
@@ -314,11 +311,9 @@ private def rankEquivOfIsSquare (h : ∀ a : kˣ, IsSquare a) : degree k 0 ≃+ 
 
 /-- **If every unit of `k` is a square, `GW~(k) ≅ ℤ × kˣ`**, by rank and unit. -/
 def equivProdOfIsSquare (h : ∀ a : kˣ, IsSquare a) : GWtilde k ≃+ ℤ × Additive kˣ :=
-  have hzero : ∀ q : SquareClasses k, q = 0 := fun q ↦ by
+  have hzero : ∀ q : SquareClassGroup k, q = 0 := fun q ↦ by
     obtain ⟨a, rfl⟩ := squareClass_surjective q
-    obtain ⟨c, hc⟩ := h a.toMul
-    exact (squareClass_eq_zero_iff a).mpr
-      ⟨Additive.ofMul c, congrArg Additive.ofMul ((sq c).trans hc.symm)⟩
+    exact (squareClass_eq_zero_iff a).mpr (h a.toMul)
   have htop : gwTildeSubgroup k = ⊤ :=
     eq_top_iff.mpr fun p _ ↦ (mem_iff p).mpr ((hzero _).trans (hzero _).symm)
   ((AddEquiv.addSubgroupCongr htop).trans AddSubgroup.topEquiv).trans

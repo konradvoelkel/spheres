@@ -231,7 +231,7 @@ variable {A F : Type u} [CommRing A] [IsDomain A] [Field F] [Algebra A F] [IsFra
 
 /-- `[π]α` for `α` in `M(A)` and the generator `π` of the prime of `y` is unramified away from
 `y`. -/
-theorem bracket_mem_unramifiedAway [IsNoetherianRing A] (y : HeightOnePoint A) {π : A}
+theorem bracket_mem_unramifiedAway (y : HeightOnePoint A) {π : A}
     (hπ : y.asIdeal = Ideal.span {π}) {n p : ℤ} (h : n + 1 = p) {α : T.obj F n}
     (hα : α ∈ (T.unramifiedTheory n).unramifiedOn A F) :
     T.bracket h (y.unit F π hπ) α ∈ (T.unramifiedTheory p).unramifiedAway F y := by
@@ -242,7 +242,7 @@ theorem bracket_mem_unramifiedAway [IsNoetherianRing A] (y : HeightOnePoint A) {
     (((T.unramifiedTheory n).mem_unramifiedOn_iff α).1 hα z)
 
 /-- **(A4) (i) from (B5)**: `s_{y}` maps `M(A)` into `M(O_{y,z})`. -/
-theorem unramifiedSpecialization_mem_of_B5At [IsNoetherianRing A] [UniqueFactorizationMonoid A]
+theorem unramifiedSpecialization_mem_of_B5At [UniqueFactorizationMonoid A]
     (hB : T.B5At A F) (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)] (n : ℤ)
     (α : (T.unramifiedTheory n).unramifiedOn A F) :
     T.unramifiedSpecialization (y.valuation F) (y.exists_ord_eq_one F) n
@@ -304,7 +304,7 @@ theorem residue_bracket_bracket (y : HeightOnePoint A) {π₀ π₁ : A}
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **The computation of pp. 57–58**: for two transversal divisors `y₀`, `y₁` and `α` in `M(A)`,
 if `s_z (s_{y₀} α) = 0` then `s_z (s_{y₁} α) = 0`. (B5) is used in both directions. -/
-theorem closedSpecialization_eq_zero [IsNoetherianRing A] [IsLocalRing A] (hB : T.B5At A F)
+theorem closedSpecialization_eq_zero [IsLocalRing A] (hB : T.B5At A F)
     (hdim : ringKrullDim A = 2) (y₀ y₁ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] [IsDiscreteValuationRing (A ⧸ y₁.asIdeal)]
     {π₀ π₁ : A} (hπ₀ : y₀.asIdeal = Ideal.span {π₀}) (hπ₁ : y₁.asIdeal = Ideal.span {π₁})
@@ -581,110 +581,8 @@ theorem a4At_of_B5At (n : ℤ) (h₁ : T.SpecializationCommutes n)
       rw [hy', hπ, Ideal.map_span, Set.image_singleton]
     have hcomap : ∀ b, algebraMap A C.ring b ∈ y'.asIdeal ↔ b ∈ y.asIdeal := fun b ↦ by
       rw [hmap, ← Ideal.mem_comap, Ideal.comap_map_eq_self_of_faithfullyFlat]
-    -- the valuation of `y'` extends that of `y`, with ramification index one
-    have hval : (y'.valuation F').comap φ = y.valuation F := by
-      refine y.eq_valuation F _ (fun b ↦ ?_) (fun b ↦ ?_) (y.unit F π hπ) ?_
-      · rw [Valuation.comap_apply, hφ]
-        exact y'.valuation_algebraMap_le_one F' _
-      · rw [Valuation.comap_apply, hφ, y'.valuation_algebraMap_lt_one_iff, hcomap]
-      · change (y'.valuation F').ord (φ (algebraMap A F π)) = 1
-        rw [hφ]
-        exact y'.ord_algebraMap_generator F' hy'
-    let : Algebra F F' := φ.toAlgebra
-    have : (y.valuation F).HasExtension (y'.valuation F') := by
-      refine ⟨?_⟩
-      rw [show (y'.valuation F').comap (algebraMap F F') = y.valuation F from hval]
-      exact Valuation.IsEquiv.refl
-    let κ := algebraMap (y.ResidueField F) (y'.ResidueField F')
-    have hκ : ∀ b : A, κ (y.toResidueField F b) =
-        y'.toResidueField F' (algebraMap A C.ring b) := fun b ↦ by
-      let x : (y.valuation F).valuationSubring :=
-        ⟨algebraMap A F b, y.valuation_algebraMap_le_one F b⟩
-      rw [y.toResidueField_eq_residue F b x rfl]
-      refine (Valuation.HasExtension.algebraMap_residue_eq_residue_algebraMap
-        (vK := y.valuation F) (vL := y'.valuation F') x).trans ?_
-      exact (y'.toResidueField_eq_residue F' _ _ (hφ b)).symm
-    have e₁ : S.specializeAt C.ring F' y' α' = S.map κ (S.specializeAt A F y α) :=
-      S.specialization_map (y.valuation F) (y'.valuation F') (y.exists_ord_eq_one F)
-        (y'.exists_ord_eq_one F') ⟨α.1, (S.mem_unramifiedOn_iff _).1 α.2 y⟩
-    -- the same for the closed points of the two divisors
-    have hle : ∀ b : A, Ideal.Quotient.mk y'.asIdeal (algebraMap A C.ring b) ∈
-        maximalIdeal (C.ring ⧸ y'.asIdeal) ↔
-          Ideal.Quotient.mk y.asIdeal b ∈ maximalIdeal (A ⧸ y.asIdeal) := fun b ↦ by
-      have hA : IsLocalHom (Ideal.Quotient.mk y.asIdeal) :=
-        Ideal.Quotient.mk_surjective.isLocalHom _
-      have hC : IsLocalHom (Ideal.Quotient.mk y'.asIdeal) :=
-        Ideal.Quotient.mk_surjective.isLocalHom _
-      rw [mem_maximalIdeal, mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff,
-        isUnit_map_iff, isUnit_map_iff, isUnit_map_iff]
-    have hclosed : (y'.closedValuation F').comap κ = y.closedValuation F := by
-      let yc := HeightOnePoint.closed (A ⧸ y.asIdeal)
-      let yc' := HeightOnePoint.closed (C.ring ⧸ y'.asIdeal)
-      have hb : ∀ b : A, κ (algebraMap (A ⧸ y.asIdeal) (y.ResidueField F)
-          (Ideal.Quotient.mk y.asIdeal b)) =
-            algebraMap (C.ring ⧸ y'.asIdeal) (y'.ResidueField F')
-              (Ideal.Quotient.mk y'.asIdeal (algebraMap A C.ring b)) := hκ
-      have hgen : yc.asIdeal = Ideal.span {Ideal.Quotient.mk y.asIdeal a} :=
-        asIdeal_closed_quotient y hπ ha
-      have hgen' : yc'.asIdeal =
-          Ideal.span {Ideal.Quotient.mk y'.asIdeal (algebraMap A C.ring a)} :=
-        asIdeal_closed_quotient y' hy' (by rwa [Set.pair_comm])
-      refine yc.eq_valuation (y.ResidueField F) _ (fun z ↦ ?_) (fun z ↦ ?_)
-        (yc.unit (y.ResidueField F) _ hgen) ?_
-      · obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
-        rw [Valuation.comap_apply, hb]
-        exact yc'.valuation_algebraMap_le_one (y'.ResidueField F') _
-      · obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
-        rw [Valuation.comap_apply, hb]
-        refine (yc'.valuation_algebraMap_lt_one_iff (y'.ResidueField F') _).trans ?_
-        exact hle b
-      · change (y'.closedValuation F').ord (κ (algebraMap (A ⧸ y.asIdeal) (y.ResidueField F)
-          (Ideal.Quotient.mk y.asIdeal a))) = 1
-        rw [hb]
-        exact yc'.ord_algebraMap_generator (y'.ResidueField F') hgen'
-    have : (y.closedValuation F).HasExtension (y'.closedValuation F') := by
-      refine ⟨?_⟩
-      rw [show (y'.closedValuation F').comap (algebraMap (y.ResidueField F)
-        (y'.ResidueField F')) = y.closedValuation F from hclosed]
-      exact Valuation.IsEquiv.refl
-    let κc := algebraMap (ResidueField (y.closedValuation F).valuationSubring)
-      (ResidueField (y'.closedValuation F').valuationSubring)
-    have hκc : ∀ b : A, y'.closedResidueEquiv F' (e (IsLocalRing.residue A b)) =
-        κc (y.closedResidueEquiv F (IsLocalRing.residue A b)) := fun b ↦ by
-      let x : (y.closedValuation F).valuationSubring :=
-        ⟨_, (HeightOnePoint.closed (A ⧸ y.asIdeal)).valuation_algebraMap_le_one
-          (y.ResidueField F) (Ideal.Quotient.mk y.asIdeal b)⟩
-      have h1 : y.closedResidueEquiv F (IsLocalRing.residue A b) = IsLocalRing.residue _ x :=
-        (HeightOnePoint.closed (A ⧸ y.asIdeal)).toResidueField_eq_residue (y.ResidueField F)
-          (Ideal.Quotient.mk y.asIdeal b) x rfl
-      rw [h1]
-      refine Eq.trans ?_ (Valuation.HasExtension.algebraMap_residue_eq_residue_algebraMap
-        (vK := y.closedValuation F) (vL := y'.closedValuation F') x).symm
-      exact (HeightOnePoint.closed (C.ring ⧸ y'.asIdeal)).toResidueField_eq_residue
-        (y'.ResidueField F') (Ideal.Quotient.mk y'.asIdeal (algebraMap A C.ring b)) _ (hκ b)
-    have e₂ : S.specializeClosed C.ring F' y' ⟨S.specializeAt C.ring F' y' α', hmem hB' y' α'⟩ =
-        S.map κc (S.specializeClosed A F y ⟨S.specializeAt A F y α, hmem hB y α⟩) := by
-      have h : S.map κ (S.specializeAt A F y α) ∈ S.unramified (y'.closedValuation F') :=
-        e₁ ▸ hmem hB' y' α'
-      refine Eq.trans (congrArg _ (Subtype.ext e₁ :
-        (⟨S.specializeAt C.ring F' y' α', hmem hB' y' α'⟩ :
-          S.unramified (y'.closedValuation F')) = ⟨_, h⟩)) ?_
-      exact S.specialization_map (y.closedValuation F) (y'.closedValuation F')
-        ((HeightOnePoint.closed (A ⧸ y.asIdeal)).exists_ord_eq_one (y.ResidueField F))
-        ((HeightOnePoint.closed (C.ring ⧸ y'.asIdeal)).exists_ord_eq_one (y'.ResidueField F'))
-        ⟨S.specializeAt A F y α, hmem hB y α⟩
-    change S.map (y'.closedResidueEquiv F').symm.toRingHom
-        (S.specializeClosed C.ring F' y' ⟨S.specializeAt C.ring F' y' α', hmem hB' y' α'⟩) =
-      S.map e (S.map (y.closedResidueEquiv F).symm.toRingHom
-        (S.specializeClosed A F y ⟨S.specializeAt A F y α, hmem hB y α⟩))
-    rw [e₂, S.toUnramifiedTheory.map_map, S.toUnramifiedTheory.map_map]
-    refine congrArg (fun g ↦ S.map g _) (RingHom.ext fun w ↦ ?_)
-    obtain ⟨r, rfl⟩ := (y.closedResidueEquiv F).surjective w
-    obtain ⟨b, rfl⟩ := IsLocalRing.residue_surjective r
-    change (y'.closedResidueEquiv F').symm (κc (y.closedResidueEquiv F (IsLocalRing.residue A b))) =
-      e ((y.closedResidueEquiv F).symm (y.closedResidueEquiv F (IsLocalRing.residue A b)))
-    rw [(y.closedResidueEquiv F).symm_apply_apply, ← hκc,
-      (y'.closedResidueEquiv F').symm_apply_apply]
+    exact S.closedValue_natural (algebraMap A C.ring) φ hφ y y' (Ideal.ext hcomap) α α' rfl
+      (hmem hB y α) (hmem hB' y' α')
   obtain ⟨y₀', _, e₀⟩ := key y₀
   obtain ⟨y₁', _, e₁⟩ := key y₁
   refine T.map_injective_of_bijective e he n (e₀.symm.trans (Eq.trans ?_ e₁))
@@ -697,14 +595,12 @@ theorem a4At_of_B5At (n : ℤ) (h₁ : T.SpecializationCommutes n)
 theorem a4_of_B5 (n : ℤ) (h₁ : T.SpecializationCommutes n) (h₂ : T.SpecializationOfConstants n)
     {k₀ : Type u} [Field k₀] (hB : T.B5 k₀) : (T.specializationTheory n h₁ h₂).A4 k₀ := by
   intro A F _ _ _ _ _ _ _ _ hdim hsm
-  have : IsDomain A := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k₀ (ResidueField A) :=
     Algebra.EssFiniteType.of_surjective (IsScalarTower.toAlgHom k₀ A (ResidueField A))
       IsLocalRing.residue_surjective
   have := isSeparablyGenerated_of_formallySmooth k₀ (ResidueField A)
   obtain ⟨C⟩ := nonempty_coefficientExtension k₀ A
   have := C.isRegularLocalRing
-  have : IsDomain C.ring := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k₀ C.ring := .comp k₀ A C.ring
   have := C.formallySmooth
   have hsm' : Algebra.FormallySmooth k₀ (ResidueField C.ring) := by

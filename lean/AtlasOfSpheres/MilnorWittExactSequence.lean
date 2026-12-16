@@ -197,50 +197,82 @@ end MonicIrreducible
 
 namespace MilnorWittK
 
+/-! ### Residues of symbols of units -/
+
+section Units
+
+variable {L : Type*} [Field L]
+
+variable (w : Valuation L ℤᵐ⁰) (t : Lˣ) (ht : w.ord (t : L) = 1)
+
+/-- On symbols of units, Serre's map takes constant values. -/
+theorem milnorWittTheta_eq_C_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, w.ord (a : L) = 0)
+    {x : MilnorWittK L} (hx : x ∈ symSubring A) :
+    milnorWittTheta w t ht x = SerreExt.C (milnorWittSpecialization w t ht x) := by
+  have key : symSubring A ≤ (milnorWittTheta w t ht).eqLocus
+      (SerreExt.C.comp (milnorWittSpecialization w t ht)) := by
+    refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
+    · change milnorWittTheta w t ht (eta L) =
+        SerreExt.C (milnorWittSpecialization w t ht (eta L))
+      rw [milnorWittSpecialization_apply, milnorWittTheta_eta, SerreExt.fst_C]
+    · rintro _ ⟨a, ha, rfl⟩
+      change milnorWittTheta w t ht (sym a) =
+        SerreExt.C (milnorWittSpecialization w t ht (sym a))
+      rw [milnorWittSpecialization_apply, milnorWittTheta_sym_of_ord_eq_zero w t ht (hA a ha),
+        SerreExt.fst_C]
+  exact key hx
+
+theorem morelResidue_eq_zero_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, w.ord (a : L) = 0)
+    {x : MilnorWittK L} (hx : x ∈ symSubring A) : morelResidue w t ht x = 0 := by
+  rw [morelResidue_eq_zero_iff, milnorWittResidue_apply,
+    milnorWittTheta_eq_C_of_mem_symSubring w t ht hA hx, SerreExt.snd_C]
+
+/-- `∂([t] x) = s(x)` for a class `x` of symbols of units. -/
+theorem morelResidue_sym_mul_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, w.ord (a : L) = 0)
+    {x : MilnorWittK L} (hx : x ∈ symSubring A) :
+    morelResidue w t ht (sym t * x) = milnorWittSpecialization w t ht x := by
+  have h : milnorWittResidue w t ht (sym t * x) = twist (milnorWittSpecialization w t ht x) := by
+    rw [milnorWittResidue_apply, map_mul, milnorWittTheta_sym_self,
+      milnorWittTheta_eq_C_of_mem_symSubring w t ht hA hx, SerreExt.X_mul_C, serreDatum_σ,
+      SerreExt.snd_mul]
+    simp
+  rw [morelResidue_apply, h, twist_twist]
+
+/-- The specialization of the symbol of a unit is the symbol of its residue. -/
+theorem milnorWittSpecialization_sym_of_coe {a : Lˣ} (x : w.valuationSubring) (hx : (x : L) = a)
+    (ha : w.ord (a : L) = 0) (b : (IsLocalRing.ResidueField w.valuationSubring)ˣ)
+    (hb : (b : IsLocalRing.ResidueField w.valuationSubring) =
+      IsLocalRing.residue w.valuationSubring x) :
+    milnorWittSpecialization w t ht (sym a) = sym b := by
+  rw [milnorWittSpecialization_apply, milnorWittTheta_sym_of_ord_eq_zero w t ht ha,
+    SerreExt.fst_C]
+  refine congrArg sym (Units.ext ?_)
+  rw [coe_unitPartResidue_of_ord_eq_zero w t ht ha x hx, hb]
+
+end Units
+
 variable {F : Type*} [Field F]
 
 /-! ### The residues on the filtration (piece A) -/
 
-/-- On `L_d` Serre's map of a `P` of degree greater than `d` takes constant values. -/
-theorem milnorWittTheta_mem_range_C {d : ℕ} (P : MonicIrreducible F)
-    (hd : d < (P : F[X]).natDegree) {x : MilnorWittK (RatFunc F)} (hx : x ∈ polyFiltration F d) :
-    milnorWittTheta P.valuation P.unit P.ord_unit x ∈
-      (SerreExt.C (D := serreDatum _)).range := by
-  have h : polyFiltration F d ≤ (SerreExt.C (D := serreDatum _)).range.comap
-      (milnorWittTheta P.valuation P.unit P.ord_unit) := by
-    refine Subring.closure_le.2 (Set.insert_subset ⟨eta _, ?_⟩ ?_)
-    · exact (milnorWittTheta_eta _ _ _).symm
-    · rintro _ ⟨a, ha, rfl⟩
-      exact ⟨_, (milnorWittTheta_sym_of_ord_eq_zero _ _ _
-        (P.ord_eq_zero_of_mem_closure hd (Subgroup.subset_closure ha))).symm⟩
-  exact h hx
+/-- The polynomials of degree at most `d` are units at a `P` of degree greater than `d`. -/
+theorem _root_.AtlasOfSpheres.MonicIrreducible.ord_eq_zero_of_mem_degreeLEUnits {d : ℕ}
+    (P : MonicIrreducible F) (hd : d < (P : F[X]).natDegree) :
+    ∀ a ∈ degreeLEUnits F d, P.valuation.ord (a : RatFunc F) = 0 :=
+  fun _ ha ↦ P.ord_eq_zero_of_mem_closure hd (Subgroup.subset_closure ha)
 
 /-- **The residue at `P` vanishes on `L_d`** for `d < deg P`. -/
 theorem morelResidue_eq_zero_of_mem_polyFiltration {d : ℕ} (P : MonicIrreducible F)
     (hd : d < (P : F[X]).natDegree) {x : MilnorWittK (RatFunc F)} (hx : x ∈ polyFiltration F d) :
-    morelResidue P.valuation P.unit P.ord_unit x = 0 := by
-  obtain ⟨y, hy⟩ := milnorWittTheta_mem_range_C P hd hx
-  rw [morelResidue_eq_zero_iff, milnorWittResidue_apply, ← hy, SerreExt.snd_C]
-
-/-- On `L_d`, Serre's map is the specialization. -/
-theorem milnorWittTheta_eq_C {d : ℕ} (P : MonicIrreducible F) (hd : d < (P : F[X]).natDegree)
-    {x : MilnorWittK (RatFunc F)} (hx : x ∈ polyFiltration F d) :
-    milnorWittTheta P.valuation P.unit P.ord_unit x =
-      SerreExt.C (milnorWittSpecialization P.valuation P.unit P.ord_unit x) := by
-  obtain ⟨y, hy⟩ := milnorWittTheta_mem_range_C P hd hx
-  rw [milnorWittSpecialization_apply, ← hy, SerreExt.fst_C]
+    morelResidue P.valuation P.unit P.ord_unit x = 0 :=
+  morelResidue_eq_zero_of_mem_symSubring _ _ _ (P.ord_eq_zero_of_mem_degreeLEUnits hd) hx
 
 /-- `∂_P([P] b) = s_P(b)` for `b ∈ L_d`, `d < deg P`. -/
 theorem morelResidue_sym_unit_mul {d : ℕ} (P : MonicIrreducible F) (hd : d < (P : F[X]).natDegree)
     {b : MilnorWittK (RatFunc F)} (hb : b ∈ polyFiltration F d) :
     morelResidue P.valuation P.unit P.ord_unit (sym P.unit * b) =
-      milnorWittSpecialization P.valuation P.unit P.ord_unit b := by
-  have h : milnorWittResidue P.valuation P.unit P.ord_unit (sym P.unit * b) =
-      twist (milnorWittSpecialization P.valuation P.unit P.ord_unit b) := by
-    rw [milnorWittResidue_apply, map_mul, milnorWittTheta_sym_self,
-      milnorWittTheta_eq_C P hd hb, SerreExt.X_mul_C, serreDatum_σ, SerreExt.snd_mul]
-    simp
-  rw [morelResidue_apply, h, twist_twist]
+      milnorWittSpecialization P.valuation P.unit P.ord_unit b :=
+  morelResidue_sym_mul_of_mem_symSubring _ _ _ (P.ord_eq_zero_of_mem_degreeLEUnits hd) hb
 
 /-- `∂_Q([P] b) = 0` for `Q ≠ P` and `b ∈ L_d`, `d < deg Q`. -/
 theorem morelResidue_sym_unit_mul_of_ne {d : ℕ} {P Q : MonicIrreducible F} (h : P ≠ Q)
@@ -248,7 +280,8 @@ theorem morelResidue_sym_unit_mul_of_ne {d : ℕ} {P Q : MonicIrreducible F} (h 
     morelResidue Q.valuation Q.unit Q.ord_unit (sym P.unit * b) = 0 := by
   rw [morelResidue_eq_zero_iff, milnorWittResidue_apply, map_mul,
     milnorWittTheta_sym_of_ord_eq_zero _ _ _ (Q.ord_unit_of_ne h),
-    milnorWittTheta_eq_C Q hd hb, ← map_mul, SerreExt.snd_C]
+    milnorWittTheta_eq_C_of_mem_symSubring _ _ _ (Q.ord_eq_zero_of_mem_degreeLEUnits hd) hb,
+    ← map_mul, SerreExt.snd_C]
 
 /-! ### The quotient of `L_d` by the classes `a` with `[P] a ∈ L_d` (piece E) -/
 
@@ -669,27 +702,6 @@ theorem morelResidue_tAdic_sym_mul_map_C (x : MilnorWittK F) :
     simp
   rw [morelResidue_apply, h, twist_twist]
 
-theorem constantResidue_tAdic_surjective :
-    Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
-  obtain ⟨c, z, hz, e⟩ := exists_residue_eq_residue_C x
-  refine ⟨c, ?_⟩
-  rw [e]
-  exact congrArg _ (Subtype.ext hz.symm)
-
-/-- `K^{MW}_*(F) → K^{MW}_*(F(T))` is injective. -/
-theorem map_ratFunc_C_injective :
-    Function.Injective (map (RatFunc.C : F →+* RatFunc F)) := fun x y h ↦ by
-  set e := RingEquiv.ofBijective (constantResidue (tAdic F) tAdic_C_le_one)
-    ⟨(constantResidue (tAdic F) tAdic_C_le_one).injective, constantResidue_tAdic_surjective⟩
-  have key : map (constantResidue (tAdic F) tAdic_C_le_one) x =
-      map (constantResidue (tAdic F) tAdic_C_le_one) y := by
-    rw [← morelResidue_tAdic_sym_mul_map_C, ← morelResidue_tAdic_sym_mul_map_C, h]
-  have hinv : e.symm.toRingHom.comp (constantResidue (tAdic F) tAdic_C_le_one) = RingHom.id F :=
-    RingHom.ext fun c ↦ e.symm_apply_apply c
-  have := congrArg (map e.symm.toRingHom) key
-  rwa [map_map, map_map, hinv, map_id, RingHom.id_apply, RingHom.id_apply] at this
-
 /-! ### The degrees -/
 
 /-- The components commute with the maps of rings. -/
@@ -741,8 +753,6 @@ every field `F` and every integer `n` the sequence
 `0 → K^{MW}_n(F) → K^{MW}_n(F(T)) → ⊕_P K^{MW}_{n-1}(F[T]/P) → 0` is exact, and
 `∂_{(T)}([T]α) = α`. The residues are Morel's (`morelResidue`). -/
 theorem milnorWittResidueTheory.HA : (milnorWittResidueTheory.{u}).HA where
-  injective F _ n := fun x y h ↦
-    Subtype.ext (map_ratFunc_C_injective (congrArg Subtype.val h))
   exact F _ m n h x hx := by
     obtain ⟨z, hz⟩ := mem_range_map_C_of_forall_morelResidue_eq_zero
       (x := (x : degree (RatFunc F) n).1) fun P ↦ congrArg Subtype.val (hx P)

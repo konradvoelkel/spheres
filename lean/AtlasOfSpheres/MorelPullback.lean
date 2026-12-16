@@ -64,8 +64,6 @@ theorem IsRegularParameters.injective_of_castLE {d : ℕ} : ∀ {A C : Type u} [
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {x 0} ≤ (Ideal.span {z 0}).comap φ := by
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, ← h0]
       exact Ideal.mem_span_singleton_self _
@@ -103,82 +101,6 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
 
-/-- **The restriction to a smooth divisor commutes with a homomorphism that carries the parameter
-of the divisor to that of the divisor** ((A3) (i) for the two valuations). -/
-theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommRing A₁]
-    [IsDomain A₁] [CommRing A₂] [IsDomain A₂] [CommRing A₁'] [IsDomain A₁'] [CommRing A₂']
-    [IsDomain A₂'] [Field F₁] [Algebra A₁ F₁] [IsFractionRing A₁ F₁] [Field F₂] [Algebra A₂ F₂]
-    [IsFractionRing A₂ F₂] [Field K₁] [Algebra A₁' K₁] [IsFractionRing A₁' K₁] [Field K₂]
-    [Algebra A₂' K₂] [IsFractionRing A₂' K₂] (y₁ : HeightOnePoint A₁) (y₂ : HeightOnePoint A₂)
-    (f₁ : A₁ →+* A₁') (hf₁ : Function.Surjective f₁) (hker₁ : RingHom.ker f₁ = y₁.asIdeal)
-    (f₂ : A₂ →+* A₂') (hf₂ : Function.Surjective f₂) (hker₂ : RingHom.ker f₂ = y₂.asIdeal)
-    (e : A₁ →+* A₂) (e' : A₁' →+* A₂') (he : ∀ a, f₂ (e a) = e' (f₁ a))
-    (he' : Function.Injective e') {π : A₁} (h₁ : y₁.asIdeal = Ideal.span {π})
-    (h₂ : y₂.asIdeal = Ideal.span {e π}) (ε : F₁ →+* F₂)
-    (hε : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) (ε' : K₁ →+* K₂)
-    (hε' : ∀ a, ε' (algebraMap A₁' K₁ a) = algebraMap A₂' K₂ (e' a))
-    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : α₂.1 = S.map ε α₁.1) :
-    S.restrict y₂ F₂ f₂ hf₂ hker₂ K₂ α₂ = S.map ε' (S.restrict y₁ F₁ f₁ hf₁ hker₁ K₁ α₁) := by
-  let := ε.toAlgebra
-  have hmem : ∀ a : A₁, e a ∈ y₂.asIdeal ↔ a ∈ y₁.asIdeal := fun a ↦ by
-    rw [← hker₁, ← hker₂, RingHom.mem_ker, RingHom.mem_ker, he, map_eq_zero_iff e' he']
-  have hv : (y₂.valuation F₂).comap ε = y₁.valuation F₁ := by
-    have hπ0 : π ≠ 0 := fun h ↦ y₁.asIdeal_ne_bot (by rw [h₁, h, Ideal.span_singleton_eq_bot])
-    have h0 : algebraMap A₁ F₁ π ≠ 0 :=
-      (map_ne_zero_iff _ (IsFractionRing.injective A₁ F₁)).2 hπ0
-    refine y₁.eq_valuation F₁ _ (fun a ↦ ?_) (fun a ↦ ?_) (Units.mk0 _ h0) ?_
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) ≤ 1
-      rw [hε]
-      exact y₂.valuation_algebraMap_le_one F₂ _
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) < 1 ↔ _
-      rw [hε, y₂.valuation_algebraMap_lt_one_iff, hmem]
-    · change (y₂.valuation F₂).ord (ε (algebraMap A₁ F₁ π)) = 1
-      rw [hε]
-      exact y₂.ord_algebraMap_generator F₂ h₂
-  have : (y₁.valuation F₁).HasExtension (y₂.valuation F₂) := by
-    refine ⟨?_⟩
-    rw [show (y₂.valuation F₂).comap (algebraMap F₁ F₂) = y₁.valuation F₁ from hv]
-    exact Valuation.IsEquiv.refl
-  obtain ⟨ρ₁, _, hρ₁⟩ := exists_isReduction y₁ F₁ f₁ K₁ hf₁ hker₁
-  obtain ⟨ρ₂, _, hρ₂⟩ := exists_isReduction y₂ F₂ f₂ K₂ hf₂ hker₂
-  rw [S.restrict_eq_specializeTo y₁ F₁ f₁ hf₁ hker₁ K₁ ρ₁ hρ₁,
-    S.restrict_eq_specializeTo y₂ F₂ f₂ hf₂ hker₂ K₂ ρ₂ hρ₂]
-  have hα₂ : S.map (algebraMap F₁ F₂) α₁.1 ∈ S.unramified (y₂.valuation F₂) := by
-    rw [show S.map (algebraMap F₁ F₂) α₁.1 = α₂.1 from hα.symm]
-    exact (S.mem_unramifiedOn_iff _).1 α₂.2 y₂
-  refine (congrArg _ (Subtype.ext hα)).trans
-    (S.specializeTo_map_algebraMap (y₁.valuation F₁) (y₁.exists_ord_eq_one F₁) ρ₁
-    (y₂.valuation F₂) (y₂.exists_ord_eq_one F₂) ρ₂ ε' (fun x z hxz ↦ ?_)
-    ⟨α₁.1, (S.mem_unramifiedOn_iff _).1 α₁.2 y₁⟩ hα₂)
-  obtain ⟨a, s, a', s', hs, ha, hs', h⟩ := exists_fraction x
-  have h0 : algebraMap A₂' K₂ (f₂ (e s)) ≠ 0 := by
-    rw [Ne, map_eq_zero_iff _ (IsFractionRing.injective A₂' K₂), ← RingHom.mem_ker, hker₂,
-      hmem]
-    exact hs
-  have key : ∀ (b : A₁) (b' : (y₁.valuation F₁).valuationSubring),
-      (b' : F₁) = algebraMap A₁ F₁ b → ε' (ρ₁ b') = algebraMap A₂' K₂ (f₂ (e b)) :=
-    fun b b' hb ↦ by rw [hρ₁ b b' hb, hε', he]
-  have hz : ∀ (b : A₁) (b' : (y₁.valuation F₁).valuationSubring),
-      (b' : F₁) = algebraMap A₁ F₁ b →
-        ∃ w : (y₂.valuation F₂).valuationSubring, (w : F₂) = ε b' ∧
-          ρ₂ w = algebraMap A₂' K₂ (f₂ (e b)) := fun b b' hb ↦ by
-    refine ⟨⟨_, y₂.valuation_algebraMap_le_one F₂ (e b)⟩, ?_, hρ₂ _ _ rfl⟩
-    rw [hb, hε]
-  obtain ⟨wa, hwa, ra⟩ := hz a a' ha
-  obtain ⟨ws, hws, rs⟩ := hz s s' hs'
-  have hmul : z * ws = wa := Subtype.ext <| by
-    change (z : F₂) * ws = wa
-    rw [hxz, hws, hwa]
-    change ε (x : F₁) * ε s' = ε a'
-    rw [← map_mul]
-    exact congrArg (fun w : (y₁.valuation F₁).valuationSubring ↦ ε (w : F₁)) h
-  have e1 := congrArg ρ₂ hmul
-  have e2 := congrArg (fun w ↦ ε' (ρ₁ w)) h
-  simp only [map_mul] at e1 e2
-  rw [rs, ra] at e1
-  rw [key s s' hs', key a a' ha] at e2
-  exact mul_right_cancel₀ h0 (e1.trans e2.symm)
-
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The flag of a class that comes from a field inside `C` is that class. -/
 theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F₀) {n : ℕ} :
@@ -199,7 +121,6 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     intro C _ _ _ _ _ z hz F _ _ _ χ hχ ψ β hβ
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hχker : Ideal.span {z 0} ≤ RingHom.ker χ := by
       rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
       exact (Ideal.span_singleton_le_iff_mem _).2 (hz.mem_maximalIdeal 0)
@@ -210,22 +131,8 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
       F' χ' hχ' (fun _ ↦ rfl)]
     refine ih _ hz' F' χ' hχ' ((Ideal.Quotient.mk (Ideal.span {z 0})).comp ψ) _ ?_
     -- the step of a constant class
-    set y := divisorPoint (Ideal.Quotient.mk (Ideal.span {z 0})) Ideal.mk_ker (hz.apply_ne_zero 0)
-    obtain ⟨ρ, _, hρ⟩ := exists_isReduction y F (Ideal.Quotient.mk (Ideal.span {z 0})) F'
-      Ideal.Quotient.mk_surjective rfl
-    change S.restrict y F _ Ideal.Quotient.mk_surjective rfl F' β = _
-    rw [S.restrict_eq_specializeTo y F _ _ _ F' ρ hρ]
-    let ψ' : F₀ →+* (y.valuation F).valuationSubring :=
-      ((algebraMap C F).comp ψ).codRestrict _ fun a ↦ y.valuation_algebraMap_le_one F (ψ a)
-    have hmem : S.map ((y.valuation F).valuationSubring.subtype.comp ψ') α₀ ∈
-        S.unramified (y.valuation F) := by
-      rw [show (y.valuation F).valuationSubring.subtype.comp ψ' = (algebraMap C F).comp ψ from rfl,
-        ← hβ]
-      exact (S.mem_unramifiedOn_iff _).1 β.2 y
-    refine (congrArg _ (Subtype.ext hβ)).trans
-      ((S.specializeTo_map_of_trivial (y.valuation F) (y.exists_ord_eq_one F) ρ ψ' α₀ hmem).trans
-        (congrArg (fun φ ↦ S.map φ α₀) (RingHom.ext fun a ↦ ?_)))
-    exact hρ (ψ a) _ rfl
+    refine (S.evalAt_map_of_trivial _ F _ _ ψ α₀ β hβ).trans ?_
+    rw [RingHom.comp_assoc]
 
 /-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
@@ -274,8 +181,6 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {x 0} ≤ (Ideal.span {z 0}).comap φ := by
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, ← h0]
       exact Ideal.mem_span_singleton_self _
@@ -314,12 +219,8 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
       (fun a ↦ ?_) _ _ ?_
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
       exact hj a
-    · refine S.map_restrict_of_parameter _ _ (Ideal.Quotient.mk (Ideal.span {x 0}))
-        Ideal.Quotient.mk_surjective rfl (Ideal.Quotient.mk (Ideal.span {z 0}))
-        Ideal.Quotient.mk_surjective rfl φ φ' (fun _ ↦ rfl) hinj (π := x 0) ?_ ?_ φF hφF φF' hφF'
-        α β hβ
-      · exact Ideal.mk_ker
-      · exact Ideal.mk_ker.trans (by rw [h0])
+    · exact S.restrict_map _ _ _ rfl _ rfl φ φF hφF φF'
+        (fun a ↦ (hφF' (Ideal.Quotient.mk _ a)).symm) α β hβ
 
 end UnramifiedDatum
 
@@ -453,87 +354,9 @@ theorem restrictAlong_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [I
 
 end UnramifiedDatum
 
-/-- **Unramified classes stay unramified along a flat local homomorphism**: a point of codimension
-one of `C` lies over a point of codimension at most one of `A` (going down). -/
-theorem UnramifiedTheory.map_mem_unramifiedOn_of_flat (T : UnramifiedTheory.{u})
-    {A C F E : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [CommRing C]
-    [IsRegularLocalRing C] [IsDomain C] [Algebra A C] [Module.Flat A C] [Field F] [Algebra A F]
-    [IsFractionRing A F] [Field E] [Algebra C E] [IsFractionRing C E] (φ : F →+* E)
-    (hφ : ∀ a, φ (algebraMap A F a) = algebraMap C E (algebraMap A C a)) {α : T.obj F}
-    (hα : α ∈ T.unramifiedOn A F) : T.map φ α ∈ T.unramifiedOn C E := by
-  refine (T.mem_unramifiedOn_iff _).2 fun z ↦ ?_
-  set p : Ideal A := z.asIdeal.under A with hp
-  have : p.IsPrime := z.isPrime.under A
-  have : z.asIdeal.LiesOver p := ⟨rfl⟩
-  have hle : p.height ≤ 1 := by
-    have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p z.asIdeal
-    rw [z.height_asIdeal] at h
-    exact h ▸ self_le_add_right _ _
-  have hmem : ∀ a, a ∈ p ↔ algebraMap A C a ∈ z.asIdeal := fun _ ↦ Iff.rfl
-  rcases eq_or_lt_of_le hle with h1 | h0
-  · let y : HeightOnePoint A := HeightOnePoint.ofHeight p h1
-    have hy : ∀ a, a ∈ y.asIdeal ↔ algebraMap A C a ∈ z.asIdeal := hmem
-    let := φ.toAlgebra
-    have : (y.valuation F).HasExtension (z.valuation E) := by
-      refine ⟨Valuation.isEquiv_iff_val_le_one.2 fun {x} ↦ ?_⟩
-      change y.valuation F x ≤ 1 ↔ z.valuation E (φ x) ≤ 1
-      constructor
-      · intro hx
-        obtain ⟨a, s, hs, e⟩ := (y.valuation_le_one_iff F x).1 hx
-        refine (z.valuation_le_one_iff E _).2 ⟨algebraMap A C a, algebraMap A C s,
-          fun h ↦ hs ((hy s).2 h), ?_⟩
-        rw [← hφ, ← map_mul, e, hφ]
-      · intro hx
-        by_contra hlt
-        rw [not_le] at hlt
-        have hx0 : x ≠ 0 := by
-          rintro rfl
-          simp at hlt
-        have h2 : y.valuation F x⁻¹ < 1 := by
-          rw [map_inv₀]
-          exact (inv_lt_one₀ (lt_trans zero_lt_one hlt)).2 hlt
-        obtain ⟨a, s, hs, e⟩ := (y.valuation_le_one_iff F x⁻¹).1 h2.le
-        have ha : a ∈ y.asIdeal := by
-          rw [← y.valuation_algebraMap_lt_one_iff F, ← e, map_mul,
-            y.valuation_algebraMap_eq_one F hs, mul_one]
-          exact h2
-        have h3 : z.valuation E (φ x⁻¹) < 1 := by
-          have := congrArg (z.valuation E) (congrArg φ e)
-          rw [map_mul, map_mul, hφ, hφ,
-            z.valuation_algebraMap_eq_one E fun h ↦ hs ((hy s).2 h), mul_one] at this
-          rw [this, z.valuation_algebraMap_lt_one_iff]
-          exact (hy a).1 ha
-        rw [map_inv₀, map_inv₀] at h3
-        have h4 : 0 < z.valuation E (φ x) := (Valuation.pos_iff _).2 ((map_ne_zero _).2 hx0)
-        exact absurd ((inv_lt_one₀ h4).1 h3) (not_lt.2 hx)
-    obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
-    exact T.map_mem (y.valuation F) (z.valuation E) t ht ((T.mem_unramifiedOn_iff _).1 hα y)
-  · have h0' : p = ⊥ := by
-      have : p.height = 0 := Order.lt_one_iff.1 h0
-      have h1 := Ideal.height_eq_zero_iff.1 this
-      rw [IsDomain.minimalPrimes_eq_singleton_bot] at h1
-      exact h1
-    refine T.map_mem_of_ord_eq_zero φ _ (fun u ↦ ?_) α
-    have hu : ∀ x : F, x ≠ 0 → z.valuation E (φ x) ≤ 1 := fun x _ ↦ by
-      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective A x
-      have hb' : algebraMap A C b ∉ z.asIdeal := fun h ↦ by
-        have : b ∈ p := (hmem b).2 h
-        rw [h0', Ideal.mem_bot] at this
-        exact nonZeroDivisors.ne_zero hb this
-      rw [map_div₀, hφ, hφ, map_div₀, z.valuation_algebraMap_eq_one E hb', div_one]
-      exact z.valuation_algebraMap_le_one E _
-    have h1 := hu _ u.ne_zero
-    have h2 := hu _ (inv_ne_zero u.ne_zero)
-    rw [map_inv₀, map_inv₀] at h2
-    have h3 : z.valuation E (φ u) = 1 := by
-      have h4 : 0 < z.valuation E (φ u) :=
-        (Valuation.pos_iff _).2 ((map_ne_zero _).2 u.ne_zero)
-      exact le_antisymm h1 ((inv_le_one₀ h4).1 h2)
-    simp [Valuation.ord_def, h3]
-
 namespace UnramifiedDatum
 
-variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
+variable {k : Type u} [Field k] (S : UnramifiedDatum k)
 
 /-! ### The graph of a local homomorphism -/
 
@@ -541,9 +364,8 @@ section Graph
 
 open Algebra.TensorProduct
 
-variable {A B : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [Algebra k A]
-  [Algebra.EssFiniteType k A] [CommRing B] [IsRegularLocalRing B] [IsDomain B] [Algebra k B]
-  [Algebra.EssFiniteType k B] (φ : A →ₐ[k] B)
+variable {A B : Type u} [CommRing A] [Algebra k A] [CommRing B] [IsRegularLocalRing B] [Algebra k B]
+  (φ : A →ₐ[k] B)
 
 /-- The multiplication of the graph, `A ⊗[k] B → B`. -/
 def graphMul : A ⊗[k] B →ₐ[k] B :=
@@ -578,6 +400,9 @@ theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing 
   change graphMul φ (a ⊗ₜ 1) = φ a
   simp [graphMul]
 
+variable [PerfectField k] [IsRegularLocalRing A] [IsDomain A] [Algebra.EssFiniteType k A]
+  [IsDomain B] [Algebra.EssFiniteType k B]
+
 instance : Algebra.EssFiniteType k (A ⊗[k] B) := Algebra.EssFiniteType.comp k A _
 
 instance : IsNoetherianRing (A ⊗[k] B) := Algebra.EssFiniteType.isNoetherianRing k _
@@ -599,8 +424,6 @@ instance : IsRegularLocalRing (GraphRing φ) := by
   have : Algebra.FormallySmooth k (GraphRing φ) := Algebra.FormallySmooth.comp k A _
   exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := k)
 
-instance : IsDomain (GraphRing φ) := TauCeti.IsRegularLocalRing.isDomain
-
 variable [IsLocalHom φ]
 
 instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
@@ -609,6 +432,8 @@ instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
     rw [graphMap_algebraMap_left] at h'
     exact isUnit_of_map_unit φ a h'⟩
 
+omit [PerfectField k] [IsDomain A] [Algebra.EssFiniteType k A] [IsDomain B]
+  [Algebra.EssFiniteType k B] in
 theorem algebraMap_graphRing_injective :
     Function.Injective (algebraMap A (GraphRing φ)) :=
   have : Module.FaithfullyFlat A (GraphRing φ) :=
@@ -629,6 +454,7 @@ def graphFieldMap : F →+* FractionRing (GraphRing φ) :=
     ((IsFractionRing.injective (GraphRing φ) (FractionRing (GraphRing φ))).comp
       (algebraMap_graphRing_injective φ))
 
+omit [IsDomain A] [IsDomain B] in
 theorem graphFieldMap_algebraMap (a : A) :
     graphFieldMap φ F (algebraMap A F a) =
       algebraMap (GraphRing φ) (FractionRing (GraphRing φ)) (algebraMap A (GraphRing φ) a) :=
@@ -688,7 +514,7 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
   let := localizationAlgebra (F := FractionRing C) Q
   have := localization_isScalarTower (F := FractionRing C) Q
   have := localization_isFractionRing (F := FractionRing C) Q
-  have : IsRegularLocalRing C' := isRegularLocalRing_atPrime k C Q
+  have : IsRegularLocalRing C' := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime Q))
   have : IsDomain C' :=
     IsLocalization.isDomain_localization Q.primeCompl_le_nonZeroDivisors
   have : Algebra.EssFiniteType k C' := Algebra.EssFiniteType.comp k C _

@@ -124,7 +124,7 @@ theorem coordinateMap_X (hx : ∀ i, x i ∈ maximalIdeal S) (i : Fin d) :
 /-- At a point with residue field `κ` the differentials over `κ` map onto the cotangent space:
 `ds ↦ s - s(0)`. Hence the rank of `Ω[S⁄κ]`, if it is free, is at least the dimension of the
 cotangent space. -/
-theorem finrank_cotangentSpace_le [IsNoetherianRing S] [Module.Finite S (Ω[S⁄κ])]
+theorem finrank_cotangentSpace_le [Module.Finite S (Ω[S⁄κ])]
     (hres : Function.Bijective (algebraMap κ (ResidueField S))) :
     Module.finrank (ResidueField S) (CotangentSpace S) ≤
       Module.finrank (ResidueField S) (ResidueField S ⊗[S] Ω[S⁄κ]) := by

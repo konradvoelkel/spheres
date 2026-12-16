@@ -143,7 +143,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 `X ↦ GW^{[j]}_1(X)`. -/
 noncomputable def gw1ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
-    ((smScheme S).op ⋙ shrinkPresheaf (gw1ShiftedPresheaf j))
+    ((SmSite.toScheme S).op ⋙ shrinkPresheaf (gw1ShiftedPresheaf j))
 
 end sPerf
 

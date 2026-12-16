@@ -106,21 +106,23 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
   `fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
-- [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`, review of 2026-12-16; nothing changed yet): the
-  clean-up is decided, its packages K1–K8 and their order are in `research/lean-next-steps.md` §2 (upstream is only
-  prepared, no PR). The decisions of its §7.2 and §7.4 wait for Konrad. The points below on `𝔾ₘ`, on the two sites and on the `erw` have checked proofs or routes there.
+- [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`; the clean-up K1–K8 is done): Konrad decides its
+  §7.2 (one orientation of the realization maps; changes signs), §7.3 (`GW_1`), §7.5 (the redesign of §4.8), and when a file
+  of `research/lean-upstream.md` goes upstream (with the licence of its header). Small things left:
+  - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
+    them, in modules that are not built in our copy of its package. The first switch is compiled, one import for about 50 lines.
+  - Two names for one theory: `milnorWittTheory n` and `milnorWittResidueTheory.unramifiedTheory n`.
+  - Long proofs in the Morel files that could be split (the affine line in `MorelB4.lean` and its neighbours).
+  - `stablePiSequence` next to the sphere spectrum's `piSequence` (equal by `rfl`).
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that `Sm/k` of finite type gives the same sheaves.
 - [ ] Lean, behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
-  the literature. The first to try: the space of the contractible complexes is contractible. Style: the six `erw` in
-  `FreePerfectComplexes.lean` and `BottForm.lean`.
+  the literature. The first to try: the space of the contractible complexes is contractible.
 - [ ] Lean, behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
 - [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
   the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
-  placeholders are definitions). Open of 3.1, style only (the file
-  elaborates in 2 s): the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
-  are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
+  placeholders are definitions). Comparisons that are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
 - [ ] Lean, the K-theory sheaves (`research/lean-k-theory-sheaves.md` §4): the order of 2026-12-11 is through; what
   is next is Konrad's to say.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range

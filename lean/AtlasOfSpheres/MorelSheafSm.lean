@@ -68,8 +68,6 @@ theorem algebraMap_stalk_eq :
 instance : IsRegularLocalRing (X.left.presheaf.stalk x) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (SmSite.toBase X) x
 
-instance : IsDomain (X.left.presheaf.stalk x) := TauCeti.IsRegularLocalRing.isDomain
-
 set_option backward.isDefEq.respectTransparency.types false in
 instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
@@ -351,9 +349,6 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
     (X.left.residueField x) (X.left.residueField x) Function.injective_id (RingHom.id _)
     (fun _ ↦ rfl), S.toUnramifiedTheory.map_id_apply, S.coe_step]
   set y := divisorPoint (X.left.residue x).hom hker hπ.ne_zero
-  obtain ⟨ρ, _, hρ⟩ := exists_isReduction y (X.left.residueField η) (X.left.residue x).hom
-    (X.left.residueField x) (X.left.residue_surjective x) rfl
-  rw [S.restrict_eq_specializeTo y _ _ _ _ _ ρ hρ]
   have hval : y.valuation (X.left.residueField η) = generizationValuation hx h hne := by
     obtain ⟨t, ht⟩ := exists_ord_generizationValuation_eq_one hx h hne
     refine (y.eq_valuation _ _ (fun a ↦ ?_) (fun a ↦ ?_) t ht).symm
@@ -362,11 +357,11 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
         a ∈ RingHom.ker (X.left.residue x).hom
       rw [generizationValuation_lt_one_iff, hker, ← hπ.maximalIdeal_eq]
       exact Iff.rfl
-  refine S.specializeTo_congr _ _ ρ _ hval _ (SpecializationTheory.pointReduction hx h hne)
+  refine S.specializeTo_congr _ _ (y.reduction _ _ _) _ hval _ (SpecializationTheory.pointReduction hx h hne)
     (fun a b hab ↦ ?_) _ _
   obtain ⟨c, rfl⟩ := (stalkToValuationSubring_bijective hx h hne).2 b
   rw [SpecializationTheory.pointReduction_stalk]
-  exact hρ c a hab
+  exact (congrArg _ (Subtype.ext hab)).trans (y.reduction_algebraMap _ _ _ c)
 
 /-! ### The restriction along any morphism -/
 

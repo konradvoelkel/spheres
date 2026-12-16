@@ -1,20 +1,20 @@
-import AtlasOfSpheres.MilnorNisnevich
+import AtlasOfSpheres.CodimOnePoints
+import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Basic
+import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.CategoryTheory.Sites.Coverage
 
 /-!
-# The unramified Milnor K-sheaf on smooth schemes with flat morphisms
+# The smooth schemes with flat morphisms as a Nisnevich site
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1) for Milnor K-theory:
-`unramifiedMilnorPresheaf k n` of `MilnorSections.lean` is a sheaf for the Nisnevich topology on
-the smooth `k`-schemes with the flat `k`-morphisms (`isSheaf_unramifiedMilnorPresheaf`,
-`unramifiedMilnorSheaf`). This category contains Morel's, the smooth schemes with the smooth
-morphisms; it does not contain the closed immersions, so this is not yet a sheaf on `Sm/k` with all
-morphisms. `MilnorKM.lean` defines `KM` by this sheaf; the sheaf on all morphisms, over a perfect
-field, is `KMSm` of `SmKTheory.lean`.
+The site of Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1): the smooth
+schemes over `S` with the flat `S`-morphisms. This category contains Morel's, the smooth schemes
+with the smooth morphisms; it does not contain the closed immersions.
 
+* `SmFlat S`, the category; over a field its morphisms keep the points of codimension at most one
+  (`SmFlat.keepsCodimLEOnePoints`).
 * `smFlatNisnevichCoverage S`, `smFlatNisnevichTopology S`: the coverage on `SmFlat S` of the
   families whose underlying morphisms form a Nisnevich covering (TauCeti's `IsNisnevichCovering`),
   and its topology. It is a coverage because the fibre product of a member with a flat morphism is
@@ -25,13 +25,10 @@ field, is `KMSm` of `SmKTheory.lean`.
 * `isSheafFor_coyoneda_of_existsUnique`: a presheaf of abelian groups satisfies the sheaf condition
   for a family if compatible families of elements glue uniquely (the category is large, so
   mathlib's criterion by the forgetful functor does not apply).
-* The sheaf condition is `MilnorNisnevich.lean`: a smooth scheme over a field has regular local
-  rings (TauCeti), and compatibility is used on the fibre products only.
+* `FlatAbSheaf k`: the Nisnevich sheaves of abelian groups on this site over a field;
+  `FlatAbSheaf.sections`, the sections over `Spec k`; `FlatAbSheaf.zero`.
 
-The restriction along closed immersions by the specializations (Morel's Lemma 1.12) is not in this
-file: its first step, the specialization in codimension one, is `MilnorSpecialization.lean`, and the
-sheaf on all morphisms is `KMSm`. Not formalized: that the map from the symbols is an isomorphism on
-local rings (Kerz's Gersten theorem).
+The sheaves on it are in `UnramifiedSheaf.lean`.
 -/
 
 universe u
@@ -43,6 +40,26 @@ open TauCeti.AlgebraicGeometry.Scheme
 noncomputable section
 
 namespace AtlasOfSpheres
+
+/-! ### The category -/
+
+/-- The smooth schemes over `S` with the flat morphisms over `S` between them. It contains the
+smooth schemes with the smooth morphisms, the category of Morel's Proposition 1.8. -/
+abbrev SmFlat (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth @Flat S
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance (S : Scheme.{u}) : Category.{u} (SmFlat S) := inferInstance
+
+/-- The forgetful functor from the smooth `S`-schemes with flat morphisms to schemes. -/
+abbrev SmFlat.toScheme (S : Scheme.{u}) : SmFlat S ⥤ Scheme.{u} :=
+  MorphismProperty.Over.forget @Smooth @Flat S ⋙ Over.forget S
+
+theorem SmFlat.keepsCodimLEOnePoints (k : Type u) [Field k]
+    {X Y : SmFlat (Spec (CommRingCat.of k))} (f : X ⟶ Y) :
+    KeepsCodimLEOnePoints f.left :=
+  have : Flat f.left := f.prop_hom_left
+  have : Smooth Y.hom := Y.prop
+  keepsCodimLEOnePoints_of_flat_of_smooth f.left Y.hom
 
 /-! ### The sheaf condition of a presheaf of abelian groups, on elements -/
 
@@ -135,42 +152,59 @@ def smFlatNisnevichTopology : GrothendieckTopology (SmFlat S) :=
 
 end Topology
 
-/-! ### The sheaf -/
-
 /-- A smooth scheme over a field has regular local rings (TauCeti). -/
 theorem isRegularLocalRing_stalk_of_smooth_field {k : Type u} [Field k] {Y : Scheme.{u}}
     (p : Y ⟶ Spec (CommRingCat.of k)) [Smooth p] (y : Y) :
     IsRegularLocalRing (Y.presheaf.stalk y) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth p y
 
-/-- **Unramified Milnor K-theory is a Nisnevich sheaf on the smooth schemes over a field with the
-flat morphisms** (Morel's Proposition 1.8 for Milnor K-theory). -/
-theorem isSheaf_unramifiedMilnorPresheaf (k : Type u) [Field k] (n : ℕ) :
-    Presheaf.IsSheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k)))
-      (unramifiedMilnorPresheaf k n) := by
-  intro E
-  rw [smFlatNisnevichTopology, Presieve.isSheaf_coverage]
-  rintro X R ⟨ι, U, f, rfl, hf⟩
-  have hE : ∀ i, Etale (f i).left := hf.etale
-  have hX : ∀ x : X.left, IsRegularLocalRing (X.left.presheaf.stalk x) :=
-    have : Smooth X.hom := X.prop
-    isRegularLocalRing_stalk_of_smooth_field X.hom
-  have hU : ∀ i (u : (U i).left), IsRegularLocalRing ((U i).left.presheaf.stalk u) := fun i ↦
-    have : Smooth (U i).hom := (U i).prop
-    isRegularLocalRing_stalk_of_smooth_field (U i).hom
-  refine isSheafFor_coyoneda_of_existsUnique _ f (fun s hs ↦ ?_) E
-  obtain ⟨α, hα⟩ := exists_unramifiedMilnorSections_of_isNisnevichCovering hf s
-    fun i j h₁ h₂ ↦ hs i j (SmFlat.pullbackObj (f i) (f j)) (SmFlat.pullbackFst (f i) (f j))
-      (SmFlat.pullbackSnd (f i) (f j)) (SmFlat.pullback_condition (f i) (f j))
-  exact ⟨α, fun i ↦ hα i (SmFlat.keepsCodimLEOnePoints k (f i)), fun β hβ ↦
-    unramifiedMilnorSections_ext_of_isNisnevichCovering hf fun i hi ↦
-      (hβ i).trans (hα i hi).symm⟩
+/-! ### Sheaves on the smooth schemes with flat morphisms -/
 
-/-- **The unramified Milnor K-sheaf** on the smooth schemes over a field with the flat
-morphisms. -/
-def unramifiedMilnorSheaf (k : Type u) [Field k] (n : ℕ) :
-    Sheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k))) AddCommGrpCat.{u} :=
-  ⟨unramifiedMilnorPresheaf k n, isSheaf_unramifiedMilnorPresheaf k n⟩
+/-- Nisnevich sheaves of abelian groups on the smooth `k`-schemes with the flat morphisms. -/
+abbrev FlatAbSheaf (k : Type u) [Field k] : Type (u + 1) :=
+  Sheaf (smFlatNisnevichTopology (Spec (CommRingCat.of k))) AddCommGrpCat.{u}
+
+/-- The base scheme as a smooth scheme over itself. -/
+def smFlatBase (S : Scheme.{u}) : SmFlat S :=
+  MorphismProperty.Over.mk @Flat (𝟙 S) (inferInstanceAs (Smooth (𝟙 S)))
+
+namespace FlatAbSheaf
+
+variable {k : Type u} [Field k]
+
+/-- The sections over `Spec k`. -/
+def sections (F : FlatAbSheaf k) : Type u := F.obj.obj (op (smFlatBase _))
+
+/-- The group structure on the sections over `Spec k`. -/
+instance sectionsGroup (F : FlatAbSheaf k) : AddCommGroup F.sections :=
+  inferInstanceAs (AddCommGroup (F.obj.obj (op (smFlatBase _))))
+
+variable (k) in
+/-- The zero sheaf. -/
+def zero : FlatAbSheaf k :=
+  ⟨(Functor.const _).obj (AddCommGrpCat.of PUnit.{u + 1}),
+    Presheaf.isSheaf_of_isTerminal _ (AddCommGrpCat.isZero_of_subsingleton _).isTerminal⟩
+
+instance : Unique (zero k).sections := inferInstanceAs (Unique PUnit.{u + 1})
+
+end FlatAbSheaf
+
+/-! ### The spectrum of a field -/
+
+section Spec
+
+variable (k : Type u) [Field k]
+
+instance : Subsingleton (Spec (CommRingCat.of k)) :=
+  inferInstanceAs (Subsingleton (PrimeSpectrum k))
+
+/-- The function field of `Spec k` is `k`. -/
+def functionFieldSpecEquiv : k ≃+* (Spec (CommRingCat.of k)).functionField :=
+  (IsLocalization.atUnits (CommRingCat.of k) (nonZeroDivisors (CommRingCat.of k))
+    (S := (Spec (CommRingCat.of k)).functionField) fun _ hx ↦
+      (isUnit_iff_ne_zero (G₀ := k)).2 (nonZeroDivisors.ne_zero hx)).toRingEquiv
+
+end Spec
 
 end AtlasOfSpheres
 

@@ -186,11 +186,10 @@ theorem valuation_C_of_uniformizer_notMem (y : HeightOnePoint A)
     (hy : algebraMap v.valuationSubring[X] A (C ϖ) ∉ y.asIdeal) {c : F} (hc : c ≠ 0) :
     y.valuation (RatFunc F) (RatFunc.C c) = 1 := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hirr : Irreducible ϖ := by
-    refine ((prime_C_iff.1 (irreducible_iff_prime.1 (irreducible_C_uniformizer hϖ)))).irreducible
   have hO : ∀ r : v.valuationSubring, r ≠ 0 → y.valuation (RatFunc F) (RatFunc.C (r : F)) = 1 := by
     intro r hr
-    obtain ⟨k, e, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hr hirr
+    obtain ⟨k, e, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hr
+      (irreducible_of_ord_eq_one v hϖ)
     have h : RatFunc.C ((e : v.valuationSubring) * ϖ ^ k : F) =
         algebraMap A (RatFunc F) (algebraMap _ A (C (e : v.valuationSubring)) *
           algebraMap _ A (C ϖ) ^ k) := by

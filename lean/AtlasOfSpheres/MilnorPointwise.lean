@@ -1,5 +1,4 @@
 import AtlasOfSpheres.MilnorUnramified
-import Mathlib.AlgebraicGeometry.ResidueField
 
 /-!
 # Milnor symbols up to pointwise vanishing
@@ -22,10 +21,10 @@ point to a point and pulls back along the map of residue fields.
 and `kmSymbolsToPointwise k n : KMSymbols k n ⟶ KMPointwise k n`, the sheafified projection, is an
 epimorphism of sheaves (`epi_kmSymbolsToPointwise`).
 
-**To the unramified classes.** On an integral scheme a class that vanishes at every point vanishes
-in the function field, the residue field of the generic point, so the map from the symbols factors
-as `pointwiseToUnramified X n : K^M_n(Γ(X, 𝒪_X)) / milnorVanishing X n →+ unramifiedMilnorK X n`,
-compatibly with the restrictions (`unramifiedMilnorKMap_pointwiseToUnramified`).
+**To the unramified classes.** A class that vanishes at every point vanishes at the generic points,
+so the map from the symbols to the unramified sections factors as
+`pointwiseToUnramified X n : K^M_n(Γ(X, 𝒪_X)) / milnorVanishing X n →+ (milnorTheory n).sections X`,
+compatibly with the restrictions (`sectionsMap_pointwiseToUnramified`).
 
 **Over `𝔽₂`.** The symbol `{a, a}` of a unit vanishes at every point of a scheme whose residue
 fields have characteristic `2` (`ofUnit_mul_self_mem_milnorVanishing`), so the class that makes
@@ -150,55 +149,27 @@ instance epi_kmSymbolsToPointwise (k : Type u) [CommRing k] (n : ℕ) :
 
 /-! ### To the unramified classes -/
 
-section Unramified
-
-variable (X : Scheme.{u}) [IsIntegral X] (n : ℕ)
-
-/-- A class that vanishes at every point vanishes in the function field: the function field is
-the residue field of the generic point. -/
-theorem symbolToUnramified_eq_zero_of_mem_milnorVanishing {α : MilnorK.degree Γ(X, ⊤) n}
-    (hα : α ∈ milnorVanishing X n) : symbolToUnramified X n α = 0 := by
-  apply Subtype.ext
-  change MilnorK.degreeMap (X.germToFunctionField ⊤).hom n α = 0
-  have h0 := (mem_milnorVanishing_iff α).1 hα (genericPoint X)
-  let e : X.functionField ≃+* X.residueField (genericPoint X) :=
-    RingEquiv.ofBijective (X.residue (genericPoint X)).hom
-      ⟨(X.residue (genericPoint X)).hom.injective, IsLocalRing.residue_surjective⟩
-  have h1 : (X.Γevaluation (genericPoint X)).hom =
-      (e : X.functionField →+* X.residueField (genericPoint X)).comp
-        (X.germToFunctionField ⊤).hom := rfl
-  rw [h1, MilnorK.degreeMap_comp, LinearMap.comp_apply] at h0
-  have h2 := congrArg (MilnorK.degreeMap (e.symm : _ →+* X.functionField) n) h0
-  rw [map_zero, ← LinearMap.comp_apply, ← MilnorK.degreeMap_comp] at h2
-  have h3 : (e.symm : X.residueField (genericPoint X) →+* X.functionField).comp
-      (e : X.functionField →+* X.residueField (genericPoint X)) = RingHom.id _ := by
-    ext a
-    simp
-  rwa [h3, MilnorK.degreeMap_id] at h2
-
-/-- **From the symbols up to pointwise vanishing to the unramified classes** of an integral
-scheme. On a regular local ring containing a field it is an isomorphism by Kerz's theorems (not
-formalized). -/
-def pointwiseToUnramified :
-    MilnorK.degree Γ(X, ⊤) n ⧸ milnorVanishing X n →+ unramifiedMilnorK X n :=
-  QuotientAddGroup.lift _ (symbolToUnramified X n) fun _ hα ↦
-    symbolToUnramified_eq_zero_of_mem_milnorVanishing X n hα
+/-- **From the symbols up to pointwise vanishing to the unramified sections**: a class that
+vanishes at every point vanishes at the generic points. On a regular local ring containing a field
+it is an isomorphism by Kerz's theorems (not formalized). -/
+def pointwiseToUnramified (X : Scheme.{u}) (n : ℕ) :
+    MilnorK.degree Γ(X, ⊤) n ⧸ milnorVanishing X n →+ (milnorTheory n).sections X :=
+  QuotientAddGroup.lift _ (symbolToSections X n) fun α hα ↦
+    Subtype.ext (funext fun η ↦ (mem_milnorVanishing_iff α).1 hα η)
 
 @[simp]
-theorem pointwiseToUnramified_mk (α : MilnorK.degree Γ(X, ⊤) n) :
-    pointwiseToUnramified X n (QuotientAddGroup.mk α) = symbolToUnramified X n α :=
+theorem pointwiseToUnramified_mk (X : Scheme.{u}) (n : ℕ) (α : MilnorK.degree Γ(X, ⊤) n) :
+    pointwiseToUnramified X n (QuotientAddGroup.mk α) = symbolToSections X n α :=
   rfl
 
-/-- The map to the unramified classes is compatible with the restrictions. -/
-theorem unramifiedMilnorKMap_pointwiseToUnramified {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] (f : X ⟶ Y) [IsDominant f] (hf : KeepsCodimLEOne f) (n : ℕ)
+/-- The map to the unramified sections is compatible with the restrictions. -/
+theorem sectionsMap_pointwiseToUnramified {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (hf : KeepsCodimLEOnePoints f) (n : ℕ)
     (α : MilnorK.degree Γ(Y, ⊤) n ⧸ milnorVanishing Y n) :
-    unramifiedMilnorKMap f hf n (pointwiseToUnramified Y n α) =
+    (milnorTheory n).sectionsMap f hf (pointwiseToUnramified Y n α) =
       pointwiseToUnramified X n ((milnorPointwisePresheaf n).map f.op α) := by
   induction α using QuotientAddGroup.induction_on with
-  | H α => exact unramifiedMilnorKMap_symbolToUnramified f hf n α
-
-end Unramified
+  | H α => exact sectionsMap_symbolToSections n f hf α
 
 /-! ### From the field to the residue field, at a discrete valuation -/
 
@@ -214,20 +185,9 @@ the valuation ring of `v`, the map `K^M_*(R) → K^M_*(κ(v))` of the reduction 
 theorem map_residue_comp_eq_milnorSpecialization_comp {R : Type*} [CommRing R]
     (φ : R →+* v.valuationSubring) :
     MilnorK.map ((IsLocalRing.residue v.valuationSubring).comp φ) =
-      (v.milnorSpecialization t ht).comp (MilnorK.map (v.valuationSubring.subtype.comp φ)) := by
-  refine MilnorK.ringHom_ext fun a ↦ ?_
-  rw [MilnorK.map_ofUnit, RingHom.comp_apply, MilnorK.map_ofUnit,
-    v.milnorSpecialization_ofUnit t ht]
-  congr 1
-  have hf : Units.map (v.valuationSubring.subtype.comp φ : R →* F) a ∈
-      v.valuationSubring.unitGroup := by
-    rw [ValuationSubring.mem_unitGroup_iff]
-    exact v.valuationSubring.valuation_unit (Units.map (φ : R →* v.valuationSubring) a)
-  rw [show Units.map (v.valuationSubring.subtype.comp φ : R →* F) a =
-    ((⟨_, hf⟩ : v.valuationSubring.unitGroup) : Fˣ) from rfl, v.unitPartResidue_coe t ht]
-  ext
-  rw [ValuationSubring.coe_unitGroupToResidueFieldUnits_apply]
-  rfl
+      (v.milnorSpecialization t ht).comp (MilnorK.map (v.valuationSubring.subtype.comp φ)) :=
+  RingHom.ext fun x ↦ (milnorSpecialization_map_of_forall_le_one v
+    (v.valuationSubring.subtype.comp φ) (fun r ↦ (φ r).2) t ht x).symm
 
 /-- **A class that vanishes in the field vanishes in the residue field.** -/
 theorem map_residue_comp_eq_zero (t : Fˣ) (ht : v.ord (t : F) = 1) {R : Type*} [CommRing R]

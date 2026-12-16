@@ -39,7 +39,7 @@ are proved for fields only. TauCeti and mathlib have no Milnor–Witt K-theory.
 * Over a field, Morel's Lemma 2.7: `sym_mul_sym_neg` (`[a][-a] = 0`), `sym_mul_self`
   (`[a][a] = [a][-1]`), `form_mul_self` (`⟨a²⟩ = 1`), `form_add_form_neg` (`⟨a⟩ + ⟨-a⟩ = h`),
   `sym_mul_sym_comm` (`[a][b] = ε[b][a]`), and `sym_neg_one_mul` (`[-1]x = σ(x)[-1]`).
-* `SerreDatum`, `SerreExt`: Serre's extension `A[ξ]` of a ring with a sign involution `σ` and an
+* `SerreDatum`, `SerreExt`: Serre's extension `A[ξ]` of a ring with an endomorphism `σ` and an
   element `e`, with `ξa = σ(a)ξ` and `ξξ = eξ`, for any such ring (TauCeti's `SerreAlgebra` is this
   ring for Milnor K-theory). `SerreExt.lift` is its universal property. `MilnorWittK.serreDatum F`
   is the datum of Morel's Lemma 2.16: the sign involution and `e = [-1]`; the residue map into it
@@ -55,17 +55,16 @@ namespace AtlasOfSpheres
 
 /-! ### Serre's extension of a ring by a variable of degree one -/
 
-/-- The data for Serre's extension of a ring `A` by a variable `ξ` of degree one: the sign
-involution `σ` (`ξ a = σ(a) ξ`) and the element `e` with `ξ ξ = e ξ`. For Milnor K-theory and
-for Milnor–Witt K-theory `e = [-1]`. -/
+/-- The data for Serre's extension of a ring `A` by a variable `ξ` of degree one: an endomorphism
+`σ` (`ξ a = σ(a) ξ`) and an element `e` with `ξ ξ = e ξ`. For Milnor K-theory and for Milnor–Witt
+K-theory `σ` is the sign involution and `e = [-1]`; that `σ` is an involution and fixes `e` is not
+needed for the extension to be a ring. -/
 structure SerreDatum (A : Type*) [Ring A] where
-  /-- The sign involution. -/
+  /-- The endomorphism `σ` with `ξ a = σ(a) ξ`; the sign involution in the examples. -/
   σ : A →+* A
   /-- The element `e` with `ξ ξ = e ξ`. -/
   e : A
-  σ_σ : ∀ x, σ (σ x) = x
   e_mul : ∀ x, e * x = σ x * e
-  σ_e : σ e = e
 
 /-- **Serre's extension** `A[ξ]` with `ξ a = σ(a) ξ` and `ξ ξ = e ξ`: the pair `(fst, snd)`
 stands for `fst + snd ξ`. -/
@@ -101,8 +100,11 @@ instance : Mul (SerreExt D) :=
 theorem snd_mul (x y : SerreExt D) : (x * y).snd =
     x.fst * y.snd + x.snd * D.σ y.fst + x.snd * D.σ y.snd * D.e := rfl
 
-theorem mul_e_mul_σ (a z : A) : a * D.e * D.σ z = a * z * D.e := by
-  rw [mul_assoc, D.e_mul, D.σ_σ, mul_assoc]
+theorem mul_e_mul_σ (a z : A) : a * D.e * D.σ z = a * D.σ (D.σ z) * D.e := by
+  rw [mul_assoc, D.e_mul, mul_assoc]
+
+theorem mul_σ_e_mul_e (a : A) : a * D.σ D.e * D.e = a * D.e * D.e := by
+  rw [mul_assoc, ← D.e_mul, mul_assoc]
 
 instance : Ring (SerreExt D) :=
   Ring.ofMinimalAxioms
@@ -112,8 +114,8 @@ instance : Ring (SerreExt D) :=
     (fun x y z ↦ by
       ext
       · simp [mul_assoc]
-      · simp only [snd_mul, fst_mul, map_mul, map_add, D.σ_σ, D.σ_e, mul_add, add_mul,
-          ← mul_assoc, mul_e_mul_σ]
+      · simp only [snd_mul, fst_mul, map_mul, map_add, mul_add, add_mul,
+          ← mul_assoc, mul_e_mul_σ, mul_σ_e_mul_e]
         abel)
     (fun x ↦ by ext <;> simp [snd_mul])
     (fun x ↦ by ext <;> simp [snd_mul])
@@ -801,9 +803,7 @@ variable (F) in
 def serreDatum : SerreDatum (MilnorWittK F) where
   σ := twist
   e := sym (-1)
-  σ_σ := twist_twist
   e_mul := sym_neg_one_mul
-  σ_e := by rw [twist_sym, eps_mul_sym_neg_one]
 
 @[simp] theorem serreDatum_σ {F : Type*} [Field F] : (serreDatum F).σ = twist := rfl
 @[simp] theorem serreDatum_e {F : Type*} [Field F] : (serreDatum F).e = sym (-1) := rfl

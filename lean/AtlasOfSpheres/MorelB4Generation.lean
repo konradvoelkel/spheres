@@ -43,25 +43,8 @@ def lowUnits (ev : v.valuationSubring[X] →+* K) (ϖ : v.valuationSubring) (d :
 
 include hϖ
 
-omit hϖ in
-theorem uniformizer_ne_zero (hϖ : v.ord (ϖ : F) = 1) : ϖ ≠ 0 := fun h ↦ by
-  rw [h] at hϖ
-  change v.ord (0 : F) = 1 at hϖ
-  rw [Valuation.ord_zero] at hϖ
-  exact zero_ne_one hϖ
-
-theorem irreducible_C_uniformizer : Irreducible (C ϖ : v.valuationSubring[X]) := by
-  refine (prime_C_iff.2 ?_).irreducible
-  refine ⟨uniformizer_ne_zero hϖ, fun hu ↦ ?_, fun a b h ↦ ?_⟩
-  · have h1 := (C_uniformizer_dvd_iff hϖ 1).1 (isUnit_C.2 hu).dvd
-    rw [map_one] at h1
-    exact one_ne_zero h1
-  · have h' : resPoly v (C a * C b) = 0 := by
-      rw [← C_mul]
-      exact (C_uniformizer_dvd_iff hϖ _).1 (_root_.map_dvd C h)
-    rw [map_mul, mul_eq_zero, ← C_uniformizer_dvd_iff hϖ, ← C_uniformizer_dvd_iff hϖ] at h'
-    exact h'.imp (fun h ↦ by simpa using C_dvd_iff_dvd_coeff _ _ |>.1 h 0)
-      (fun h ↦ by simpa using C_dvd_iff_dvd_coeff _ _ |>.1 h 0)
+theorem irreducible_C_uniformizer : Irreducible (C ϖ : v.valuationSubring[X]) :=
+  (prime_C_iff.2 (irreducible_of_ord_eq_one v hϖ).prime).irreducible
 
 /-- Every nonzero polynomial over `O` is `ϖ^k` times a primitive one. -/
 theorem exists_eq_C_pow_mul {G : v.valuationSubring[X]} (hG : G ≠ 0) :

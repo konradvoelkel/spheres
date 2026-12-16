@@ -12,6 +12,10 @@
 > through. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
 > `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (2026-12-14) and `GWSheaf` (2026-12-15) are definitions since.
+> Since 2026-12-16 Milnor K-theory is an instance of the general theory: `MilnorSections`,
+> `MilnorNisnevich`, `MilnorSheaf` and `MilnorSpecialization` are gone; what they had is in `CodimOnePoints`, `SmFlatSite`, `UnramifiedSheaf` and
+> `MorelSpecializationSections`, and `KM k n` is `(milnorTheory n).sheaf k`, the same sheaf.
+>
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
 > wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.

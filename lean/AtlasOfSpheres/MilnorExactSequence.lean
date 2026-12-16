@@ -19,7 +19,8 @@ forms*, Invent. Math. 9 (1970); Weibel, *K-book*, chapter III; TauCeti's referen
 not reread for this file). In degree `0` the map
 `K^M_0(F) → K^M_0(F(T))` is onto. The proof is Milnor's: TauCeti has the filtration `L_d` by the
 degrees of the polynomials, `L_0`, exhaustiveness and the graded pieces `L_{d+1}/L_d`; here they
-are put together by induction on `d`.
+are put together by induction on `d`. No other file uses this one: Morel's axiom (HA) for Milnor
+K-theory is obtained from Milnor–Witt K-theory (`MilnorExactSequenceHA.lean`).
 
 * `ratFuncTotalResidue`: the sum of the residues, into the direct sum.
 * `ratFunc_injective_exact_surjective`: the short exact sequence.

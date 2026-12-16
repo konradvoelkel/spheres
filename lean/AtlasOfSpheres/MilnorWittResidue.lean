@@ -359,7 +359,6 @@ theorem milnorWittTheta_sym_of_ord_eq_zero {a : Fˣ} (h : v.ord (a : F) = 0) :
   rw [milnorWittTheta_sym, milnorWittThetaUnit_of_ord_eq_zero v t ht h]
 
 /-- Serre's map sends the symbol of the uniformizer to `ξ`. -/
-@[simp]
 theorem milnorWittTheta_sym_self : milnorWittTheta v t ht (sym t) = SerreExt.X := by
   rw [milnorWittTheta_sym]
   ext

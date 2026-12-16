@@ -5,6 +5,9 @@
 > with a fresh context can take one at a time. Decided by Konrad: definitions, not axioms; the sheaves on all
 > morphisms are Morel's. **Milestone 1 (§3) was built on 2026-12-14**, and milestone 2 (§4) on the same day, except the two statements over ℤ_(r). Where this file
 > says "mine", the argument is Claude's and not from a source; check it before building on it.
+> Since 2026-12-16 Milnor K-theory is an instance of the general theory: `MilnorSections`,
+> `MilnorNisnevich`, `MilnorSheaf` and `MilnorSpecialization` are gone; what they had is in `CodimOnePoints`, `SmFlatSite`, `UnramifiedSheaf` and
+> `MorelSpecializationSections`, and `KM k n` is `(milnorTheory n).sheaf k`, the same sheaf.
 
 Sources and what was read are in the plan, §5, §7, §8, §9. Milestone 2 was rewritten the same day after
 Colliot-Thélène–Hoobler–Kahn's §3 was read (plan §9): packages 2.1 to 2.4 are shorter than first planned.

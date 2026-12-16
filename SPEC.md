@@ -808,32 +808,22 @@ characteristic 2 under `R` (`exists_mem_degree_two_ne_zero_map_eq_zero`; for `�
 `exists_symbol_affineLine_ne_zero_map_eq_zero`). Not formalized: the stalks of `KMSymbols`, hence that the symbol is
 non-zero in the sheaf; any unramified sheaf.
 
-The fourteenth part (2026-12-11, `MilnorUnramified.lean`): the sections of the unramified Milnor K-sheaf and their
-restriction along dominant morphisms, the first two layers of Morel's §1.1 (his data (D1), (D2)), without the
-restriction along closed immersions; `KM` stays a placeholder. For a valuation `v`
+The fourteenth part (2026-12-11, `MilnorUnramified.lean`; since 2026-12-16 an instance of the general theory of the
+twenty-third part): Milnor K-theory with its unramified classes, Morel's data (D1) to (D3) of §1.1. For a valuation `v`
 on a field, `milnorUnramified v n` is the subgroup of `K^M_n(F)` of the classes with residue zero (TauCeti's
 `Valuation.milnorResidue`): all of it in degree 0, the units of the valuation ring in degree 1
 (`degreeOneEquiv_mem_milnorUnramified_iff`); it contains the image of `K^M_n(R)` for a ring whose units have order
-zero (`degreeMap_mem_milnorUnramified`) and is preserved along an extension of valuations, whatever the ramification
-index (`degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension`, by TauCeti's ramification formula); on it the specialization to the
-residue field does not depend on the uniformizer (`milnorSpecialization_eq_of_mem_milnorUnramified`; Morel's (D3)). For an integral scheme `X`,
-`unramifiedMilnorK X n` is the subgroup of `K^M_n(k(X))` of the classes unramified at every point whose local ring is
-a discrete valuation ring (`stalkValuation`): on a regular scheme these are the points of codimension one, which is
-not used. It is everything on a scheme with one point (`unramifiedMilnorK_eq_top`), and `symbolToUnramified` is the
-map `K^M_n(Γ(X, 𝒪_X)) → unramifiedMilnorK X n`. Restriction: a morphism `f : X ⟶ Y` of integral schemes satisfies
-`KeepsCodimLEOne f` if it sends every point whose local ring is a discrete valuation ring to a point whose local ring
-is a field or a discrete valuation ring; for such a dominant `f`, `unramifiedMilnorKMap f` is the pullback of rational
-functions `unramifiedMilnorK Y n →+ unramifiedMilnorK X n` (over the generic point the residue of a pulled-back class
-is zero; over a discrete valuation ring the valuation of `x` extends that of `f x`, `hasExtension_stalkValuation`).
-It is functorial (`unramifiedMilnorKMap_id`, `unramifiedMilnorKMap_comp`) and natural for the symbols
-(`unramifiedMilnorKMap_symbolToUnramified`); open immersions satisfy the condition
-(`keepsCodimLEOne_of_isOpenImmersion`), and so do flat morphisms to a scheme with regular local rings
-(`keepsCodimLEOne_of_flat`: flat morphisms are generalizing, and a regular local ring of dimension at most one is a
-field or a discrete valuation ring), in particular smooth morphisms of smooth schemes over a field
-(`unramifiedMilnorKMapOfSmooth`, the restriction of Morel's Proposition 1.8 on integral schemes). Not formalized:
-the restriction along closed immersions by the specializations (Morel's
-Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
-an isomorphism on local rings.
+zero (`degreeMap_mem_milnorUnramified`), is preserved along an extension of valuations, whatever the ramification
+index (`degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension`, by TauCeti's ramification formula), and descends
+along an extension of index one whose map on the Milnor K-theory of the residue fields is injective
+(`mem_milnorUnramified_of_degreeMap_algebraMap_mem`). On it the specialization to the residue field does not depend
+on the uniformizer (`milnorSpecialization_eq_of_mem_milnorUnramified`; (D3)), and (A3)(ii) and (A3)(i) hold
+(`milnorSpecialization_map_of_forall_le_one`, `milnorSpecialization_map_algebraMap_of_mem_milnorUnramified`).
+`milnorTheory n : UnramifiedTheory` collects the properties that the sheaf needs. `(milnorTheory n).sections X` is
+the group of the families of classes in `K^M_n(κ(η))` over the generic points `η` of the components of `X`, with
+residue zero at every point below whose local ring is a discrete valuation ring (`mem_sections_milnorTheory_iff`).
+The symbols of global units are such sections (`symbolToSections`), compatibly with the restriction
+(`milnorSymbolsToUnramified`). Not formalized: that the map from the symbols is an isomorphism on local rings.
 
 The fifteenth part (2026-12-11, `MilnorPointwise.lean`): Milnor symbols up to pointwise vanishing, its own object
 and not the definition of `KM`, which stays Morel's sheaf (Konrad, 2026-12-11; `research/lean-k-theory-sheaves.md`
@@ -842,8 +832,8 @@ and not the definition of `KM`, which stays Morel's sheaf (Konrad, 2026-12-11; `
 `milnorPointwisePresheaf n` is the quotient, a presheaf on all schemes and all morphisms because evaluation at a
 point is natural (`degreeMap_appTop_mem_milnorVanishing`); `KMPointwise k n` is its Nisnevich sheafification on
 `Sm/k`, and `kmSymbolsToPointwise k n : KMSymbols k n ⟶ KMPointwise k n` is an epimorphism
-(`epi_kmSymbolsToPointwise`). On an integral scheme the map from the symbols factors as `pointwiseToUnramified`
-into `unramifiedMilnorK X n`, compatibly with restriction (`unramifiedMilnorKMap_pointwiseToUnramified`). The symbol
+(`epi_kmSymbolsToPointwise`). On every scheme the map from the symbols factors as `pointwiseToUnramified`
+into `(milnorTheory n).sections X`, compatibly with restriction (`sectionsMap_pointwiseToUnramified`). The symbol
 `{a, a}` of a unit vanishes at every point when the residue fields have characteristic 2
 (`ofUnit_mul_self_mem_milnorVanishing`). For a ring inside the valuation ring of a discrete valuation, a class that
 is zero in `K^M_*` of the field is zero in `K^M_*` of the residue field (`map_residue_comp_eq_zero`, by the
@@ -851,59 +841,38 @@ specialization). Not formalized: that on a regular local ring the classes that v
 vanish in the fraction field (the induction on the dimension with this step); that the image of `K^M_n(A)` in `K^M_n(F)` is the group of
 unramified classes (Kerz 2010, Theorem 13 and Proposition 10 (8)); degrees 0 and 1 as `ZSheaf` and `GmSheaf`.
 
-The sixteenth part (2026-12-11, `MilnorSections.lean`): the unramified Milnor K-theory of a scheme with several
-components, as a presheaf. A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has one proper
-generization `η`, and `κ(η)` is the fraction field of `𝒪_{X,y}` with the valuation `generizationValuation`.
-`unramifiedMilnorSections X n` is the group of the families of classes in `K^M_n(κ(η))` over the points `η` without
-proper generization (`MinimalPoint`), with residue zero at all these valuations; on an integral scheme it is
-`unramifiedMilnorK X n` (`unramifiedMilnorSectionsEquiv`). `unramifiedMilnorSectionsMap f` restricts along a
-morphism that sends generic points of components to such points, and a point with a discrete valuation ring to one
-of the two kinds (`KeepsCodimLEOnePoints`), by the maps of residue fields; it is functorial and natural for the
-symbols (`symbolToSections`). Flat morphisms to a scheme with regular local rings are such morphisms
-(`keepsCodimLEOnePoints_of_flat`), so `unramifiedMilnorPresheaf k n` is a presheaf on `SmFlat (Spec k)`, the smooth
-`k`-schemes with the flat `k`-morphisms, with the map `milnorSymbolsToUnramified` from the symbols: the presheaf of
-Morel's Proposition 1.8. Proved for its sheaf property: unramified classes descend along an extension of valuations
-of index one whose map on the Milnor K-theory of the residue fields is injective
-(`mem_milnorUnramified_of_degreeMap_algebraMap_mem`). Not formalized: the restriction along closed immersions,
-hence `KM`.
+The sixteenth part (2026-12-11; `CodimOnePoints.lean` since 2026-12-16): the points of codimension at most one, without
+K-theory. A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has exactly one proper
+generization `η` (`IsDVRPoint.exists_generization`, `IsDVRPoint.generization_unique`), and `κ(η)` is the fraction
+field of `𝒪_{X,y}` with the valuation `generizationValuation`; `MinimalPoint` are the points without proper
+generization. `KeepsCodimLEOnePoints f`: the morphism sends generic points of components to such points, and a point
+with a discrete valuation ring to one of the two kinds; flat morphisms to a scheme with regular local rings do
+(`keepsCodimLEOnePoints_of_flat`). Along an étale morphism a point over a generic point whose local ring is a domain
+is a generic point (`coheight_eq_zero_of_etale`), and a point over a point with a discrete valuation ring has one,
+where its local ring is a domain (`isDVRPoint_of_etale`).
 
-The seventeenth part (2026-12-11, `MilnorNisnevich.lean`): the sheaf condition of the unramified sections for
-Nisnevich coverings (TauCeti's `IsNisnevichCovering`) of schemes with regular local rings. A point with a discrete
-valuation ring has exactly one proper generization (`IsDVRPoint.exists_generization`,
-`IsDVRPoint.generization_unique`). Along an étale morphism a point over a generic point with a field as local ring
-is a generic point (`coheight_eq_zero_of_etale`), a point over a point with a discrete valuation ring has one
-(`isDVRPoint_of_etale`), and at a point with the residue field of its image a class whose pullback is unramified is
-unramified (`mem_milnorUnramified_of_etale`). For a Nisnevich covering, sections are determined by their
-restrictions (`unramifiedMilnorSections_ext_of_isNisnevichCovering`), and sections on the members that agree on the
-fibre products come from a section of the base (`exists_unramifiedMilnorSections_of_isNisnevichCovering`).
+The seventeenth and eighteenth part (2026-12-11; `SmFlatSite.lean` since 2026-12-16): the site. `SmFlat S` are the
+smooth `S`-schemes with the flat `S`-morphisms. `smFlatNisnevichCoverage S` is the coverage on it of the families
+whose underlying morphisms form a Nisnevich covering (TauCeti's `IsNisnevichCovering`), `smFlatNisnevichTopology S`
+its topology; the fibre product of a member with a flat morphism is an object of `SmFlat S` with flat projections
+(`SmFlat.pullbackObj`). `isSheafFor_coyoneda_of_existsUnique` is the sheaf condition of a presheaf of abelian groups
+on elements. `FlatAbSheaf k` are the Nisnevich sheaves of abelian groups on it over a field, with
+`FlatAbSheaf.sections` over `Spec k`.
 
-The eighteenth part (2026-12-11, `MilnorSheaf.lean`): the sheaf. `smFlatNisnevichCoverage S` is the coverage on
-`SmFlat S` of the families whose underlying morphisms form a Nisnevich covering, `smFlatNisnevichTopology S` its
-topology; the fibre product of a member with a flat morphism is an object of `SmFlat S` with flat projections
-(`SmFlat.pullbackObj`). `isSheaf_unramifiedMilnorPresheaf`: `unramifiedMilnorPresheaf k n` is a sheaf for it,
-`unramifiedMilnorSheaf k n`; Morel's Proposition 1.8 for Milnor K-theory. `isSheafFor_coyoneda_of_existsUnique` is
-the sheaf condition of a presheaf of abelian groups on elements. Not formalized: the restriction along closed
-immersions, so this is not a sheaf on `Sm/k` with all morphisms and not `KM`.
-
-The nineteenth part (2026-12-11, `MilnorSpecialization.lean`): specialization in codimension one, Morel's (D3)
-and (A3) for Milnor K-theory. `milnorUnramifiedSpecialization v t ht n` is $s_v$ on the classes unramified at
-`v`; `milnorSpecialization_map_of_forall_le_one` and `milnorSpecialization_map_algebraMap_of_mem_milnorUnramified`
-are (A3)(ii) and (A3)(i). At a point `y` with a discrete valuation ring, `specializationAt hy h hne n` has values
-in $K^M_n(\kappa(y))$. `valueAt y hy` is the value of a section at a point of codimension at most one
-(`valueAt_symbolToSections`, `valueAt_unramifiedMilnorSectionsMap`). `restrictionToGenericPoints i hi n` is, for
-`i : Z ⟶ X` with `MapsGenericToCodimLEOne i`, the family of the pulled back values over the generic points of `Z`
-(`restrictionToGenericPoints_symbolToSections`, `restrictionToGenericPoints_comp`). Not formalized: that this
-family is unramified for a closed immersion of codimension one (Morel's axiom (A4)(i)), the independence of the
-flag ((A4)(ii)), and with them the restriction along closed immersions.
+The nineteenth part (2026-12-11; general since 2026-12-14, `MorelSpecializationSections.lean`): specialization in
+codimension one, for every `SpecializationTheory` `S`. At a point `y` with a discrete valuation ring,
+`S.specializationAt hy h hne` has values in `S.obj κ(y)`; `S.valueAt y hy` is the value of a section at a point of
+codimension at most one, compatible with the restriction (`valueAt_sectionsMap`). For the symbols of Milnor K-theory
+it is the evaluation (`valueAt_milnorSymbolSection`, `MorelSheafSmKTheory.lean`).
 
 The twentieth part (2026-12-11, `MilnorKM.lean`; Konrad's decision): `KM` is a definition. `KM k n :
-FlatAbSheaf k`, for a field `k` and an integer `n`, is `unramifiedMilnorSheaf k n` for `n ≥ 0` and the zero sheaf
-for `n < 0`; `FlatAbSheaf k` are the Nisnevich sheaves of abelian groups on the smooth `k`-schemes with flat
-morphisms, with `FlatAbSheaf.sections` over `Spec k`. `KM.sectionsEquiv k n : (KM k n).sections ≃+
+FlatAbSheaf k`, for a field `k` and an integer `n`, is `(milnorTheory n).sheaf k` for `n ≥ 0` (Morel's Proposition
+1.8 for Milnor K-theory; until 2026-12-16 the same sheaf under the name `unramifiedMilnorSheaf k n`) and the zero
+sheaf for `n < 0`. `KM.sectionsEquiv k n : (KM k n).sections ≃+
 MilnorK.degree k n`. The atlas's sheaf `KM` is rendered as `(KM k n).sections` where a value over the field is
-meant, and as the placeholder `KMSm k n : AbSheaf k` (the extension to all morphisms, Morel's Theorem 1.11, not
-formalized) where a sheaf on all morphisms is meant (`SHEAF_SECTIONS_LEAN`, `SHEAF_LEAN` in
-`scripts/atlas/lean.py`). No link between `KMSm` and `KM` is stated.
+meant, and as `KMSm k n : AbSheaf k` (the extension to all morphisms, Morel's Theorem 1.11) where a sheaf on all
+morphisms is meant (`SHEAF_SECTIONS_LEAN`, `SHEAF_LEAN` in `scripts/atlas/lean.py`). `KMSm` was a placeholder until
+2026-12-14; its restriction to the flat morphisms is `KM` (`restrictFlatKMSmIso`).
 
 The twenty-first part (2026-12-11, `MilnorComparison.lean`): the comparison from the sheaf of symbols.
 `flatToSm S : SmFlat S ⥤ SmSite S` is cocontinuous for the two Nisnevich topologies; `AbSheaf.restrictFlat k :
@@ -935,14 +904,14 @@ The twenty-third part (2026-12-11, `UnramifiedSheaf.lean`, `MilnorWittSheaf.lean
 `UnramifiedTheory` is a functor `obj`, `map` from fields to abelian groups with a subgroup `unramified v` for
 every valuation with values in $\mathbb{Z}$ and three properties (`map_mem_of_ord_eq_zero`, `map_mem`,
 `descent`); for a theory `T`, `T.sections X`, `T.sectionsMap`, `T.presheaf k`, `T.isSheaf_presheaf` (Morel's
-Proposition 1.8), `T.sheaf k : FlatAbSheaf k` and `T.sectionsEquiv k : (T.sheaf k).sections ≃+ T.obj k`. The
-proofs are those of the Milnor files, which are not yet rewritten as an instance. `milnorWittTheory n` is the
-theory of $K^{MW}_n$, `KMW k n := (milnorWittTheory n).sheaf k` for a field $k$ and every integer $n$, and
+Proposition 1.8), `T.sheaf k : FlatAbSheaf k` and `T.sectionsEquiv k : (T.sheaf k).sections ≃+ T.obj k`. Maps of
+theories give maps of the sheaves (`sheafHom`, `sheafCongr`). Milnor K-theory is an instance since 2026-12-16
+(`milnorTheory n`). `milnorWittTheory n` is the theory of $K^{MW}_n$, `KMW k n := (milnorWittTheory n).sheaf k`
+for a field $k$ and every integer $n$, and
 `KMW.sectionsEquiv k n : (KMW k n).sections ≃+ MilnorWittK.degree k n`. In the atlas's statements the sheaf
-$\mathbf{K}^{MW}_n$ is rendered as `(KMW k n).sections` where the sections over the field are meant, and as the
-placeholder `KMWSm k n : AbSheaf k` (the extension to all morphisms, not formalized) where a sheaf on all
-morphisms is meant (`SHEAF_LEAN`, `SHEAF_SECTIONS_LEAN` in `scripts/atlas/lean.py`). No link between `KMWSm`
-and `KMW` is stated.
+$\mathbf{K}^{MW}_n$ is rendered as `(KMW k n).sections` where the sections over the field are meant, and as
+`KMWSm k n : AbSheaf k` (the extension to all morphisms, a placeholder until 2026-12-14) where a sheaf on all
+morphisms is meant (`SHEAF_LEAN`, `SHEAF_SECTIONS_LEAN` in `scripts/atlas/lean.py`).
 
 The twenty-fourth part (2026-12-11, `MilnorWittForms.lean`, `WittSheaves.lean`): `GW k := KMW k 0` and
 `WittSheaf k := KMW k (-1)` for a field $k$, with `GW.sectionsEquiv k : (GW k).sections ≃+ WittGrothendieckRing k`

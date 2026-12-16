@@ -1,7 +1,7 @@
 # Lean: the next steps after v0.5.0
 
-> **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan; nothing of it is built. Decided: the
-> clean-up happens, and **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
+> **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **The clean-up (§2) is built; nothing else is.** What
+> comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
 State: 2,170 statements, all on definitions; 32 proved (all classical); 108 atlas items have no statement.
@@ -23,7 +23,7 @@ Sizes: S is one or two files, M several files, L a theory of its own. They are e
 
 ## 2. Clean-up
 
-The source is `lean-refactoring.md`; § numbers in this table are its sections. No statement changes, except in K5.
+**Built on 2026-12-16** (what is left of it: `TODO.md`). The source is `lean-refactoring.md`; § numbers in this table are its sections. No statement changes, except in K5.
 
 | Package | Content | Size | Needs | Touches |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ exact goal. No hypothesis is added and no definition is changed to get through.
 
 ## 8. Decisions for Konrad
 
-1. **`𝔾ₘ` as the restriction of TauCeti's sheaf** (K5; `lean-refactoring.md` §7.4). It changes the definition under two generated statements, which
+1. **Decided and built (K5), with a proved isomorphism to the former definition.** `𝔾ₘ` as the restriction of TauCeti's sheaf (`lean-refactoring.md` §7.4). It changes the definition under two generated statements, which
    become sharper. V2 needs it, or a comparison proof instead. Recommended: yes.
 2. **One orientation for the realization maps** (§7.2 there). It changes signs of atlas maps. Nothing in this plan depends on it.
    Recommended: yes, the stable one, in a commit of its own after K6.
