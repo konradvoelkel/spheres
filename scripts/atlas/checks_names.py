@@ -1,5 +1,5 @@
 """Checks of names: ids are unique, and whatever an item names (a base, a reference, a cell, another item) exists
-and fits (SPEC §3.1 and §13)."""
+and fits (SPEC §3.1 and §13). In all of them `A` is the atlas and `P` the path of the checked part in the data."""
 
 from __future__ import annotations
 
@@ -34,6 +34,18 @@ def unknown(A: Atlas, what: str, name: Any, path: Path) -> Findings:
     code, known = NAMED[what]
     if name not in getattr(A, known):
         yield Finding(code, f"unknown {what} {name!r}", path)
+
+
+def _all_known(A: Atlas, what: str, names: Any, P: Path) -> Findings:
+    """`unknown` for each name of a list."""
+    for j, name in enumerate(names or []):
+        yield from unknown(A, what, name, (*P, j))
+
+
+def _all_refs_known(A: Atlas, cits: Any, P: Path) -> Findings:
+    """`unknown` for the reference of each part of a list of citations."""
+    for j, c in enumerate(cits or []):
+        yield from unknown(A, "reference", c.get("ref"), (*P, j, "ref"))
 
 
 # ---- ids and titles
@@ -94,10 +106,7 @@ def check_titles(d: dict[str, Any]) -> Findings:
 
 
 def _citations(A: Atlas, cits: Any, P: Path) -> Findings:
-    for j, c in enumerate(cits or []):
-        yield from unknown(
-            A, "reference", c.get("ref"), (*P, "citations", j, "ref")
-        )
+    yield from _all_refs_known(A, cits, (*P, "citations"))
 
 
 def _verification(it: dict[str, Any], P: Path) -> Findings:
@@ -343,8 +352,7 @@ def _base(A: Atlas, b: dict[str, Any], P: Path) -> Findings:
 
 def _atlas(A: Atlas, a: dict[str, Any], P: Path) -> Findings:
     bases = a.get("bases") or []
-    for j, b in enumerate(bases):
-        yield from unknown(A, "base", b, (*P, "bases", j))
+    yield from _all_known(A, "base", bases, (*P, "bases"))
     base = a.get("default_base")
     if base is not None and base not in bases:
         yield Finding(
@@ -365,8 +373,9 @@ def _technique(A: Atlas, t: dict[str, Any], P: Path) -> Findings:
     yield from unknown(
         A, "technique category", t.get("category"), (*P, "category")
     )
-    for j, ref in enumerate(t.get("references") or []):
-        yield from unknown(A, "reference", ref, (*P, "references", j))
+    yield from _all_known(
+        A, "reference", t.get("references"), (*P, "references")
+    )
     summary = t.get("summary")
     if summary:
         SP: Path = (*P, "summary")
@@ -463,8 +472,9 @@ def _base_use(
             f"base {base['id']!r} is not used by atlas {atlas!r}",
             (*P, "base", "id"),
         )
-    for j, r in enumerate(base.get("requires") or []):
-        yield from unknown(A, "requirement", r, (*P, "base", "requires", j))
+    yield from _all_known(
+        A, "requirement", base.get("requires"), (*P, "base", "requires")
+    )
 
 
 def _item(
@@ -628,10 +638,7 @@ def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> Findings:
     E025), verification (E045), a short statement with located steps (E046), steps in the order of
     time (W087)."""
     history = pr.get("history") or []
-    for j, step in enumerate(history):
-        yield from unknown(
-            A, "reference", step.get("ref"), (*P, "history", j, "ref")
-        )
+    yield from _all_refs_known(A, history, (*P, "history"))
     yield from _verification(pr, P)
     yield from _brief(pr.get("statement") or "", NOTE_WORDS, (*P, "statement"))
     yield from _located(history, (*P, "history"))
@@ -663,8 +670,7 @@ def _erratum(A: Atlas, er: dict[str, Any], P: Path) -> Findings:
             A, "reference", s.get("ref"), (*P, "sources", j, "ref")
         )
         yield from _quotes(s.get("says"), (*P, "sources", j, "says"))
-    for j, s in enumerate(by):
-        yield from unknown(A, "reference", s.get("ref"), (*RP, "by", j, "ref"))
+    yield from _all_refs_known(A, by, (*RP, "by"))
     for field in ("statement", "atlas_choice"):
         yield from _quotes(er.get(field), (*P, field))
     yield from _quotes(resolution.get("text"), (*RP, "text"))

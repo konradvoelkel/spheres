@@ -116,7 +116,7 @@ SHEAF_OVER_RING_LEAN = {
 
 def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
     """The Lean sheaf on all morphisms of smooth schemes over the base `fld`."""
-    if fld is not None and fld in NOT_A_FIELD:
+    if fld in NOT_A_FIELD:
         return SHEAF_OVER_RING_LEAN.get(name, SHEAF_LEAN[name])
     return SHEAF_LEAN[name]
 
@@ -293,6 +293,7 @@ def lean_expr(src: object, names: Names) -> str:
 
 
 def _strip(s: str) -> str:
+    """Without the parentheses around the whole, if there are any."""
     if s.startswith("(") and s.endswith(")"):
         depth = 0
         for i, c in enumerate(s):
@@ -343,6 +344,7 @@ def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
 
 
 def paren_arg(s: str) -> str:
+    """As the argument of a Lean function."""
     return s if re.fullmatch(r"[\w.']+|\(.*\)", s) else f"({s})"
 
 
@@ -358,6 +360,7 @@ def indices(d: Mapping[str, T.Index], ctx: Ctx) -> dict[str, Ix]:
 
 
 def zexpr(i: Ix) -> str:
+    """An index in a slot over ℤ."""
     if isinstance(i, int):
         return str(i) if i >= 0 else f"({i})"
     return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
@@ -368,6 +371,7 @@ ADAMS_M = re.compile(r"adamsM (.+) : ℤ")
 
 
 def nexpr(i: Ix, ctx: Ctx) -> str:
+    """An index in a slot over ℕ; its hypothesis `0 ≤ i` goes to the statement."""
     if isinstance(i, int):
         if i < 0:
             raise Unexpressible(f"negative index {i} in a slot over ℕ", "index")
@@ -395,6 +399,7 @@ _LEAN_PY = (
 
 
 def _py(e: str) -> str:
+    """A Lean condition or expression over ℤ as Python."""
     for a, b in _LEAN_PY:
         e = e.replace(a, b)
     return re.sub(r"(?<![<>!=])=(?!=)", "==", e).replace("/", "//")
@@ -496,27 +501,27 @@ def _eta_periodic(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"EtaPeriodicPi {k} {zexpr(s['m'])}", True
 
 
-def _is_abelian(i: Ix) -> bool:
-    """Whether π_i is a commutative group whatever the hypotheses say; π_0 is no group at all."""
-    if isinstance(i, int) and i < 1:
-        raise Unexpressible("π_0 is not a group", "index")
-    return isinstance(i, int) and i >= 2
+def _degree(i: Ix, ctx: Ctx) -> tuple[str, bool]:
+    """The degree of a π_i as a natural number, and whether the group is commutative whatever the hypotheses say.
+    π_0 is no group at all; a variable i gets `[NeZero i]`."""
+    if isinstance(i, int):
+        if i < 1:
+            raise Unexpressible("π_0 is not a group", "index")
+        return nexpr(i, ctx), i >= 2
+    degree = nexpr(i, ctx)
+    ctx.inst(f"[NeZero {degree}]")
+    return degree, False
 
 
 def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    comm = _is_abelian(s["i"])
-    n, i = nexpr(t["n"], ctx), nexpr(s["i"], ctx)
-    if not isinstance(s["i"], int):
-        ctx.inst(f"[NeZero {i}]")
+    n = nexpr(t["n"], ctx)
+    i, comm = _degree(s["i"], ctx)
     return f"Additive (SpherePi {n} {i})", comm
 
 
 def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """πᵢ of the Bousfield–Kan completion (BousfieldKan.lean): a group for i ≥ 1, abelian for i ≥ 2."""
-    comm = _is_abelian(s["i"])
-    i = nexpr(s["i"], ctx)
-    if not isinstance(s["i"], int):
-        ctx.inst(f"[NeZero {i}]")
+    i, comm = _degree(s["i"], ctx)
     return f"EtalePi ℓ {nexpr(t['n'], ctx)} {i}", comm
 
 
@@ -590,6 +595,8 @@ def quantify(
 
 
 def _fill(pat: str, idx: tuple[T.Index, ...], ctx: Ctx) -> str:
+    """A symbol's Lean pattern with its indices (`#0` over ℤ, `nat#0` over ℕ) and the field `{k}`."""
+
     def slot(m: re.Match[str]) -> str:
         i = ix_of(idx[int(m.group(2))], ctx)
         return nexpr(i, ctx) if m.group(1) else zexpr(i)
@@ -601,6 +608,8 @@ def _fill(pat: str, idx: tuple[T.Index, ...], ctx: Ctx) -> str:
 
 
 def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
+    """A symbol that stands for a cell of an atlas, inside an abelian value; at sheaf level the cell of an atlas
+    without sheaves is the constant sheaf."""
     spec = sym["cell"]
 
     def fill(side: str) -> dict[str, Ix]:
@@ -666,7 +675,7 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
         how = "characteristic inverted"
     if (
         loc.get("eta")  # not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
-        or how == "characteristic inverted"
+        or loc["kind"] == "inversion"
         or dom.atlases[it.atlas].kind not in REAL_KINDS
     ):
         raise Unexpressible(

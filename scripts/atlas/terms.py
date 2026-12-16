@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections import Counter
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 
@@ -40,9 +41,8 @@ import deal
 from .expr import ExprError, compile_expr
 from .expr import is_prime as is_prime  # re-exported: T.is_prime
 
-Index = (
-    int | str
-)  # an integer, or the source of an expression (a family template)
+# an integer, or the source of an expression (a family template)
+Index = int | str
 
 
 class TermError(ValueError):
@@ -328,99 +328,98 @@ def render_latex(t: Term, voc: Vocabulary) -> str:
 
 def well_formed(t: Term, voc: Vocabulary) -> bool:
     """Symbols known with their arity, sums of two or more parts, powers not negative."""
-    if isinstance(t, Zero | Int | Rat | Unknown):
-        return True
-    if isinstance(t, PAdic):
-        return is_prime(t.p)
-    if isinstance(t, Sym):
-        sym = voc.symbols.get(t.id)
-        return sym is not None and sym.arity == len(t.idx)
-    if isinstance(t, Sum):
-        return len(t.parts) >= 2 and all(well_formed(p, voc) for p in t.parts)
-    if isinstance(t, Ext):
-        return well_formed(t.sub, voc) and well_formed(t.quot, voc)
-    if isinstance(t, Quot):
-        return well_formed(t.base, voc)
-    if isinstance(t, Pow):
-        return t.k >= 0 and well_formed(t.base, voc)
-    if isinstance(t, Compl):
-        return well_formed(t.base, voc)
+    match t:
+        case Zero() | Int() | Rat() | Unknown():
+            return True
+        case PAdic(p):
+            return is_prime(p)
+        case Sym(sid, idx):
+            sym = voc.symbols.get(sid)
+            return sym is not None and sym.arity == len(idx)
+        case Sum(parts):
+            return len(parts) >= 2 and all(well_formed(p, voc) for p in parts)
+        case Ext(sub, quot):
+            return well_formed(sub, voc) and well_formed(quot, voc)
+        case Pow(base, k):
+            return k >= 0 and well_formed(base, voc)
+        case Quot(base) | Compl(base):
+            return well_formed(base, voc)
     return False
 
 
 def subterms(t: Term) -> Iterator[Term]:
     """A term and every term inside it."""
     yield t
-    if isinstance(t, Sum):
-        inner = t.parts
-    elif isinstance(t, Ext):
-        inner = (t.sub, t.quot)
-    elif isinstance(t, Quot | Pow | Compl):
-        inner = (t.base,)
-    else:
-        return
+    inner: tuple[Term, ...] = ()
+    match t:
+        case Sum(parts):
+            inner = parts
+        case Ext(sub, quot):
+            inner = (sub, quot)
+        case Quot(base) | Pow(base) | Compl(base):
+            inner = (base,)
     for x in inner:
         yield from subterms(x)
 
 
 def canon(t: Term) -> Term:
     """The parser's form of a term: nested sums flattened, one-part sums dropped."""
-    if isinstance(t, Sum):
-        parts: list[Term] = []
-        for p in t.parts:
-            c = canon(p)
-            parts += list(c.parts) if isinstance(c, Sum) else [c]
-        return parts[0] if len(parts) == 1 else Sum(tuple(parts))
-    if isinstance(t, Ext):
-        return Ext(canon(t.sub), canon(t.quot))
-    if isinstance(t, Quot):
-        return Quot(canon(t.base), t.n)
-    if isinstance(t, Pow):
-        return Pow(canon(t.base), t.k)
-    if isinstance(t, Compl):
-        return Compl(canon(t.base))
+    match t:
+        case Sum(parts):
+            flat: list[Term] = []
+            for p in map(canon, parts):
+                flat += p.parts if isinstance(p, Sum) else [p]
+            return flat[0] if len(flat) == 1 else Sum(tuple(flat))
+        case Ext(sub, quot):
+            return Ext(canon(sub), canon(quot))
+        case Quot(base, n):
+            return Quot(canon(base), n)
+        case Pow(base, k):
+            return Pow(canon(base), k)
+        case Compl(base):
+            return Compl(canon(base))
     return t
 
 
-def _render(t: Term, voc: Vocabulary, latex: bool, ctx: int = 0) -> str:
-    # ctx: 0 top/sum, 1 inside an extension, 2 inside a quotient or power
-    if isinstance(t, Zero):
-        return "0"
-    if isinstance(t, Int):
-        return r"\mathbb{Z}" if latex else "Z"
-    if isinstance(t, Rat):
-        return r"\mathbb{Q}" if latex else "Q"
-    if isinstance(t, PAdic):
-        return rf"\mathbb{{Z}}_{{{t.p}}}" if latex else f"Z_{t.p}"
-    if isinstance(t, Unknown):
-        return "?"
-    if isinstance(t, Sym):
-        sym = voc.symbols[t.id]
-        pat = sym.latex if latex else sym.plain
-        return _SLOT.sub(lambda m: _ix(t.idx[int(m.group(1))]), pat)
-    if isinstance(t, Sum):
-        sep = r"\oplus" if latex else " + "
-        s = sep.join(_render(p, voc, latex, 0) for p in t.parts)
-        return _paren(s, latex) if ctx > 0 else s
-    if isinstance(t, Ext):
-        sep = r"\mathbin{.}" if latex else " . "
-        s = _render(t.sub, voc, latex, 2) + sep + _render(t.quot, voc, latex, 1)
-        return _paren(s, latex) if ctx > 1 else s
-    if isinstance(t, Quot):
-        return f"{_render(t.base, voc, latex, 2)}/{_ix(t.n)}"
-    if isinstance(t, Pow):
-        inner = _render(t.base, voc, latex, 0)
-        return f"({inner})^{{{t.k}}}" if latex else f"({inner})^{t.k}"
-    if isinstance(t, Compl):
-        if isinstance(t.base, Int):
+# where a term stands, for the parentheses it needs: alone or in a sum, in an extension, in a quotient
+_TOP, _IN_EXT, _IN_QUOT = 0, 1, 2
+
+
+def _render(t: Term, voc: Vocabulary, latex: bool, place: int = _TOP) -> str:
+    def sub(part: Term, place: int = _TOP) -> str:
+        return _render(part, voc, latex, place)
+
+    match t:
+        case Zero():
+            return "0"
+        case Int():
+            return r"\mathbb{Z}" if latex else "Z"
+        case Rat():
+            return r"\mathbb{Q}" if latex else "Q"
+        case PAdic(p):
+            return rf"\mathbb{{Z}}_{{{p}}}" if latex else f"Z_{p}"
+        case Unknown():
+            return "?"
+        case Sym(sid, idx):
+            sym = voc.symbols[sid]
+            pattern = sym.latex if latex else sym.plain
+            return _SLOT.sub(lambda m: _ix(idx[int(m.group(1))]), pattern)
+        case Sum(parts):
+            s = (r"\oplus" if latex else " + ").join(map(sub, parts))
+            return f"({s})" if place > _TOP else s
+        case Ext(a, b):
+            dot = r"\mathbin{.}" if latex else " . "
+            s = f"{sub(a, _IN_QUOT)}{dot}{sub(b, _IN_EXT)}"
+            return f"({s})" if place > _IN_EXT else s
+        case Quot(base, n):
+            return f"{sub(base, _IN_QUOT)}/{_ix(n)}"
+        case Pow(base, k):
+            return f"({sub(base)})^{{{k}}}" if latex else f"({sub(base)})^{k}"
+        case Compl(Int()):
             return r"\mathbb{Z}_\ell" if latex else "Z_l"
-        inner = _render(t.base, voc, latex, 0)
-        return f"({inner})^\\wedge_\\ell" if latex else f"({inner})^_l"
+        case Compl(base):
+            return f"({sub(base)})" + (r"^\wedge_\ell" if latex else "^_l")
     raise TermError(f"not a term: {t!r}")
-
-
-def _paren(s: str, latex: bool) -> str:
-    return f"({s})"
 
 
 # ---- instantiation -------------------------------------------------------------------------
@@ -436,37 +435,39 @@ def instantiate(t: Term, env: Mapping[str, int]) -> Term:
             return i
         return int(compile_expr(i, set(env))(env))
 
-    if isinstance(t, Zero | Int | Rat | Unknown | PAdic):
-        return t
-    if isinstance(t, Sym):
-        return Sym(t.id, tuple(ix(i) for i in t.idx))
-    if isinstance(t, Sum):
-        return Sum(tuple(instantiate(p, env) for p in t.parts))
-    if isinstance(t, Ext):
-        return Ext(instantiate(t.sub, env), instantiate(t.quot, env))
-    if isinstance(t, Quot):
-        return Quot(instantiate(t.base, env), ix(t.n))
-    if isinstance(t, Pow):
-        return Pow(instantiate(t.base, env), t.k)
-    if isinstance(t, Compl):
-        return Compl(instantiate(t.base, env))
+    match t:
+        case Zero() | Int() | Rat() | Unknown() | PAdic():
+            return t
+        case Sym(sid, idx):
+            return Sym(sid, tuple(map(ix, idx)))
+        case Sum(parts):
+            return Sum(tuple(instantiate(p, env) for p in parts))
+        case Ext(sub, quot):
+            return Ext(instantiate(sub, env), instantiate(quot, env))
+        case Quot(base, n):
+            return Quot(instantiate(base, env), ix(n))
+        case Pow(base, k):
+            return Pow(instantiate(base, env), k)
+        case Compl(base):
+            return Compl(instantiate(base, env))
     raise TermError(f"not a term: {t!r}")
 
 
 def is_concrete(t: Term) -> bool:
     """No template index left."""
-    if isinstance(t, Zero | Int | Rat | Unknown | PAdic):
-        return True
-    if isinstance(t, Sym):
-        return all(isinstance(i, int) for i in t.idx)
-    if isinstance(t, Sum):
-        return all(is_concrete(p) for p in t.parts)
-    if isinstance(t, Ext):
-        return is_concrete(t.sub) and is_concrete(t.quot)
-    if isinstance(t, Quot):
-        return isinstance(t.n, int) and is_concrete(t.base)
-    if isinstance(t, Pow | Compl):
-        return is_concrete(t.base)
+    match t:
+        case Zero() | Int() | Rat() | Unknown() | PAdic():
+            return True
+        case Sym(_, idx):
+            return all(isinstance(i, int) for i in idx)
+        case Sum(parts):
+            return all(map(is_concrete, parts))
+        case Ext(sub, quot):
+            return is_concrete(sub) and is_concrete(quot)
+        case Quot(base, n):
+            return isinstance(n, int) and is_concrete(base)
+        case Pow(base) | Compl(base):
+            return is_concrete(base)
     raise TermError(f"not a term: {t!r}")
 
 
@@ -714,10 +715,12 @@ def _tensor(a: NF, n: int, t: Quot, voc: Vocabulary) -> NF:
     ltors += [g for q in a.ltorsion if (g := math.gcd(q, n)) > 1]
     # Z_p/n = Z/p^e with p^e the p-part of n
     tors += [g for p in a.padic if (g := _p_part(n, p)) > 1]
-    other = tuple(
-        sorted(render_plain(Quot(parse(o, voc), n), voc) for o in a.other)
+    other = (render_plain(Quot(parse(o, voc), n), voc) for o in a.other)
+    return NF(
+        torsion=tuple(sorted(tors)),
+        other=tuple(sorted(other)),
+        ltorsion=tuple(sorted(ltors)),
     )
-    return NF(0, tuple(sorted(tors)), other, False, 0, tuple(sorted(ltors)))
 
 
 def _p_part(n: int, p: int) -> int:
@@ -838,28 +841,21 @@ def p_exponent(nf: NF, p: int) -> int:
 
 def _summands(t: Term) -> list[Term]:
     """The summands of a value as a flat list (sums and powers unfolded, zeros dropped)."""
-    if isinstance(t, Zero):
-        return []
-    if isinstance(t, Sum):
-        return [q for p in t.parts for q in _summands(p)]
-    if isinstance(t, Pow):
-        return _summands(t.base) * t.k
-    if isinstance(t, Quot) and isinstance(t.base, Int) and isinstance(t.n, int):
-        n = abs(t.n)
-        return [] if n == 1 else [Int()] if n == 0 else [Quot(Int(), n)]
+    match t:
+        case Zero():
+            return []
+        case Sum(parts):
+            return [q for p in parts for q in _summands(p)]
+        case Pow(base, k):
+            return _summands(base) * k
+        case Quot(Int(), int(n)):
+            n = abs(n)
+            return [] if n == 1 else [Int()] if n == 0 else [Quot(Int(), n)]
     return [t]
 
 
 def _has_unknown(t: Term) -> bool:
-    if isinstance(t, Unknown):
-        return True
-    if isinstance(t, Sum):
-        return any(_has_unknown(p) for p in t.parts)
-    if isinstance(t, Ext):
-        return _has_unknown(t.sub) or _has_unknown(t.quot)
-    if isinstance(t, Quot | Pow | Compl):
-        return _has_unknown(t.base)
-    return False
+    return any(isinstance(x, Unknown) for x in subterms(t))
 
 
 def _prime_of(q: int) -> int | None:
@@ -877,15 +873,15 @@ def _display_key(t: Term) -> tuple[int, ...] | None:
     """Where a summand goes when every summand is elementary: Z, Q, then by prime (Z_p before the
     Z/p^e, those from the largest exponent down, as Toda writes Z/8 + Z/2); None for any other
     summand."""
-    if isinstance(t, Int):
-        return (0,)
-    if isinstance(t, Rat):
-        return (1,)
-    if isinstance(t, PAdic):
-        return (2, t.p, 0)
-    if isinstance(t, Quot) and isinstance(t.base, Int) and isinstance(t.n, int):
-        p = _prime_of(t.n)
-        return None if p is None else (2, p, 1, -t.n)
+    match t:
+        case Int():
+            return (0,)
+        case Rat():
+            return (1,)
+        case PAdic(p):
+            return (2, p, 0)
+        case Quot(Int(), int(n)) if prime := _prime_of(n):
+            return (2, prime, 1, -n)
     return None
 
 
@@ -909,10 +905,7 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
         if r is None or not is_concrete(r) or _has_unknown(r):
             break
         t = r
-    parts = _summands(t)
-    counts: dict[Term, int] = {}
-    for p in parts:
-        counts[p] = counts.get(p, 0) + 1
+    counts = Counter(_summands(t))
     order = list(counts)
     keys = {p: _display_key(p) for p in order}
     if all(k is not None for k in keys.values()):
@@ -925,9 +918,9 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
 
 def _shown_parts(t: Term) -> int:
     """How many summands a displayed value has (a power counts once: (Z/2)^3 is one)."""
-    return (
-        0 if isinstance(t, Zero) else len(t.parts) if isinstance(t, Sum) else 1
-    )
+    if isinstance(t, Sum):
+        return len(t.parts)
+    return 0 if isinstance(t, Zero) else 1
 
 
 @deal.pre(lambda t: is_concrete(t))
@@ -943,17 +936,14 @@ def invariant_factors(t: Term) -> Term | None:
     rank = 0
     by_prime: dict[int | None, list[int]] = {}
     for s in _summands(shown):
-        if isinstance(s, Int):
-            rank += 1
-        elif (
-            isinstance(s, Quot)
-            and isinstance(s.base, Int)
-            and isinstance(s.n, int)
-        ):
-            for q in prime_powers(s.n):
-                by_prime.setdefault(_prime_of(q), []).append(q)
-        else:
-            return None
+        match s:
+            case Int():
+                rank += 1
+            case Quot(Int(), int(n)):
+                for q in prime_powers(n):
+                    by_prime.setdefault(_prime_of(q), []).append(q)
+            case _:
+                return None
     if not any(len(qs) >= 2 for qs in by_prime.values()):
         return None
     for qs in by_prime.values():
