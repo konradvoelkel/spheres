@@ -209,7 +209,7 @@ theorem map_residue_gauss_C {m n : ℤ} (h : m + 1 = n) (a : T.obj F n) (t : Fˣ
     set w : Fˣ := (v.unitPart t ht r' : Fˣ) with hw
     have hw0 : v.ord (w : F) = 0 :=
       (v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht r').2
-    have hwO : v (w : F) ≤ 1 := (le_one_iff_zero_le_ord v w.ne_zero).2 hw0.ge
+    have hwO : v (w : F) ≤ 1 := (Valuation.le_one_iff_zero_le_ord v w.ne_zero).2 hw0.ge
     have huw : u.ord (RatFunc.C (w : F)) = 0 := by
       have hres : gaussRed v (C ⟨(w : F), hwO⟩) ≠ 0 := by
         intro h0
@@ -223,7 +223,7 @@ theorem map_residue_gauss_C {m n : ℤ} (h : m + 1 = n) (a : T.obj F n) (t : Fˣ
         have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
         have hb0 : (b : F) ≠ 0 := fun h ↦ w.ne_zero (by rw [hb', h, mul_zero])
         rw [hb', Valuation.ord_mul v (v.ne_zero_iff.2 hϖ0) (v.ne_zero_iff.2 hb0), hϖ] at hw0
-        have := (le_one_iff_zero_le_ord v hb0).1 b.2
+        have := (Valuation.le_one_iff_zero_le_ord v hb0).1 b.2
         omega
       have h1 := hu.ord_ev_eq_zero hres
       rwa [gaussEv_C] at h1

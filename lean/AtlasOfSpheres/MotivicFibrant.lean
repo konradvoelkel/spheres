@@ -121,7 +121,7 @@ lemma cylι_π (F : SPsh S) (i : Fin 2) : cylι F i ≫ cylπ F = 𝟙 F := by
   have h := congrArg (fun g ↦ (ρ_ F).inv ≫ F ◁ g ≫ (ρ_ F).hom) (vertex_cylToUnit (S := S) i)
   simp only [MonoidalCategory.whiskerLeft_comp, Category.assoc,
     MonoidalCategory.whiskerLeft_id, Category.id_comp, Iso.inv_hom_id] at h
-  simp only [cylι, cylπ, Category.assoc]
+  simp only [cylι, cylπ]
   exact h
 
 /-- The mapping cylinder of `s : A ⟶ B`: `A ⊗ Δ[1]` glued to `B` along `A ⊗ {1}`. -/

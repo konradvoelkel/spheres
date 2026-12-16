@@ -40,9 +40,9 @@ namespace AtlasOfSpheres
 theorem ord_algebraMap_nonneg_of_ord_eq_one {F E : Type*} [Field F] [Field E] [Algebra F E]
     (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) [v.HasExtension w] (t : Fˣ)
     (ht : v.ord (t : F) = 1) : 0 ≤ w.ord (algebraMap F E (t : F)) := by
-  refine (le_one_iff_zero_le_ord w ((_root_.map_ne_zero _).2 t.ne_zero)).1 ?_
+  refine (Valuation.le_one_iff_zero_le_ord w ((_root_.map_ne_zero _).2 t.ne_zero)).1 ?_
   refine (Valuation.HasExtension.val_map_le_one_iff v w _).2 ?_
-  exact (le_one_iff_zero_le_ord v t.ne_zero).2 (ht ▸ zero_le_one)
+  exact (Valuation.le_one_iff_zero_le_ord v t.ne_zero).2 (ht ▸ zero_le_one)
 
 /-! ### Milnor–Witt K-theory -/
 
@@ -487,7 +487,7 @@ def milnorResidueTheory : ResidueTheory.{u} where
           ((m.negOnePow : ℤ) • v.milnorResidue t ht _)
     rw [Finset.sum_const, Finset.card_range,
       v.milnorResidue_map_algebraMap w t ht s hs (e := (e : ℤ))
-        (fun r ↦ he ▸ ord_algebraMap_eq_mul_ord v w t ht r), map_zsmul, natCast_zsmul,
+        (fun r ↦ he ▸ Valuation.ord_algebraMap_eq_mul_ord v w t ht r), map_zsmul, natCast_zsmul,
       smul_comm]
 
 /-- **The unramified classes are those of `MilnorUnramified.lean`**, in the degrees `n ≥ 0`. -/

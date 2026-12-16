@@ -554,8 +554,8 @@ theorem exists_residue_lineHom {G : D.v.valuationSubring[X]}
       rcases eq_or_ne (x : RatFunc D.K) 0 with h | h
       · rw [h, map_zero, map_zero]
         exact zero_le
-      rw [Valuation.mem_valuationSubring_iff, le_one_iff_zero_le_ord _ h] at h0
-      rw [le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 h), ord_lineHom D hG hirr]
+      rw [Valuation.mem_valuationSubring_iff, Valuation.le_one_iff_zero_le_ord _ h] at h0
+      rw [Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 h), ord_lineHom D hG hirr]
       exact h0
     rw [hκg x ⟨_, hx⟩ rfl, hκ x ⟨_, hx⟩ rfl]
   have hu : (modelVal D hG hirr).unitPartResidue
@@ -816,7 +816,7 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
             refine hres0 c hc ?_
             have h2 := X_dvd_iff.1 h1
             simpa [resPoly, coeff_map] using h2
-        rw [hbE a ha, ord_div _ (hbp0 _ (hmemnum a ha)) (hbp0 _ (hmemden a ha)),
+        rw [hbE a ha, Valuation.ord_div _ (hbp0 _ (hmemnum a ha)) (hbp0 _ (hmemden a ha)),
           key _ (hmemnum a ha), key _ (hmemden a ha), sub_zero]
       exact (T.mem_unramified_iff _ _ P'.ord_unit β).1 hunit |> fun h0 ↦ by
         obtain rfl : m = n - 1 := by omega
@@ -829,7 +829,7 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
         rw [Valuation.ord_def, hu.valuation_ev_eq_one
           ((map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 (hbpres c hc)),
           WithZero.log_one, neg_zero]
-      rw [hbE a ha, ord_div _ (hbp0 _ (hmemnum a ha)) (hbp0 _ (hmemden a ha)),
+      rw [hbE a ha, Valuation.ord_div _ (hbp0 _ (hmemnum a ha)) (hbp0 _ (hmemden a ha)),
         key _ (hmemnum a ha), key _ (hmemden a ha), sub_zero]
     have h0 := (T.mem_unramified_iff _ _ hu.ord_uniformizer β).1 hunit
     obtain rfl : m = n - 1 := by omega

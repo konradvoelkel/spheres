@@ -1,5 +1,5 @@
 import AtlasOfSpheres.MorelSymbolTheories
-import AtlasOfSpheres.MorelEtaleCoordinates
+import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.EtaleCoordinates
 import AtlasOfSpheres.MorelTheorem146
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.AdicCompletion.Topology
@@ -15,7 +15,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `A` is a regular local ring of dimension two, essentially of finite type over a field `k` with a
 separably generated residue field `κ`, and `π, y` is a regular system of parameters. After the
-étale extension `A → A'` which adds a copy of `κ` (`MorelEtaleCoordinates.lean`), the coordinates
+étale extension `A → A'` which adds a copy of `κ` (`ForTauCeti/RingTheory/RegularLocalRing/EtaleCoordinates.lean`), the coordinates
 `κ[T₁, T₂]_(T) → A'` are essentially étale, so `A'` maps to `κ⟦t⟧⟦X⟧` by `T₁ ↦ X`,
 `T₂ ↦ t + X ^ N`. No structure theorem for the completion is needed:
 
@@ -29,7 +29,7 @@ The result is a `TransversalModel`, so (B5) holds for both K-theories over every
 
 universe u
 
-open IsLocalRing Polynomial
+open TauCeti IsLocalRing Polynomial
 
 open scoped WithZero PowerSeries
 

@@ -1,13 +1,20 @@
-import TauCeti.RingTheory.MilnorK.PolynomialFiltration.GradedPiece
-import TauCeti.RingTheory.MilnorK.TotalResidue
-import TauCeti.RingTheory.MilnorK.Ramification
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+/-
+Copyright (c) 2026 Konrad Völkel. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: Konrad Völkel, Claude (Anthropic)
+-/
+module
+
+public import TauCeti.Algebra.Module.Submodule.Map
+public import TauCeti.Data.DFinsupp.Basic
+public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
+public import TauCeti.RingTheory.MilnorK.PolynomialFiltration.GradedPiece
+public import TauCeti.RingTheory.MilnorK.TotalResidue
+public import TauCeti.RingTheory.MilnorK.Ramification
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 /-!
 # Milnor's exact sequence for `F(T)`
-
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For a field `F` and every `n`, the sequence
 
@@ -15,12 +22,10 @@ For a field `F` and every `n`, the sequence
 
 is exact, `P` over the monic irreducible polynomials, with TauCeti's residues `∂_P`
 (`MilnorK.ratFuncResidue`) as the second map (J. Milnor, *Algebraic K-theory and quadratic
-forms*, Invent. Math. 9 (1970); Weibel, *K-book*, chapter III; TauCeti's references, which were
-not reread for this file). In degree `0` the map
+forms*, Invent. Math. 9 (1970); Weibel, *K-book*, chapter III). In degree `0` the map
 `K^M_0(F) → K^M_0(F(T))` is onto. The proof is Milnor's: TauCeti has the filtration `L_d` by the
 degrees of the polynomials, `L_0`, exhaustiveness and the graded pieces `L_{d+1}/L_d`; here they
-are put together by induction on `d`. No other file uses this one: Morel's axiom (HA) for Milnor
-K-theory is obtained from Milnor–Witt K-theory (`MilnorExactSequenceHA.lean`).
+are put together by induction on `d`.
 
 * `ratFuncTotalResidue`: the sum of the residues, into the direct sum.
 * `ratFunc_injective_exact_surjective`: the short exact sequence.
@@ -30,6 +35,8 @@ K-theory is obtained from Milnor–Witt K-theory (`MilnorExactSequenceHA.lean`).
   takes the uniformizer in the last slot.
 -/
 
+@[expose] public section
+
 universe u
 
 open TauCeti TauCeti.MilnorK Polynomial
@@ -38,7 +45,7 @@ open scoped DirectSum
 
 noncomputable section
 
-namespace AtlasOfSpheres
+namespace TauCeti.MilnorK
 
 variable (F : Type u) [Field F]
 
@@ -93,16 +100,23 @@ theorem finite_setOf_ord_adicOfIrreducible_ne_zero (f : (RatFunc F)ˣ) :
 /-- The residues of a class vanish at all but finitely many finite places. -/
 theorem finite_setOf_ratFuncResidue_ne_zero (x : MilnorK (RatFunc F)) :
     {P : MonicIrreduciblePoly F | ratFuncResidue F P.2.2 x ≠ 0}.Finite := by
-  have ht : ∀ P : MonicIrreduciblePoly F,
-      (Place.adicOfIrreducible P.2.2).valuation.ord
-        (RatFunc.polyUnit (P : F[X]) P.2.1.ne_zero : RatFunc F) = 1 := fun P ↦ by
-    rw [Place.ord_valuation, RatFunc.coe_polyUnit,
-      Place.ord_adicOfIrreducible_algebraMap_irreducible P.2.2 P.2.2]
-    simp
-  refine (finite_setOf_milnorResidue_ne_zero _ _ ht
-    (finite_setOf_ord_adicOfIrreducible_ne_zero F) x).subset fun P hP h ↦ hP ?_
-  change MilnorK.map _ ((Place.adicOfIrreducible P.2.2).valuation.milnorResidue _ (ht P) x) = 0
-  rw [h, map_zero]
+  classical
+  induction x using induction_on_symbol with
+  | symbol l =>
+    refine (l.toFinset.finite_toSet.biUnion fun f _ ↦
+      finite_setOf_ord_adicOfIrreducible_ne_zero F f).subset fun P hP ↦ ?_
+    by_contra h
+    refine hP (ratFuncResidue_symbol_of_forall_ord_eq_zero P.2.2 fun f hf ↦ ?_)
+    by_contra hne
+    exact h (Set.mem_biUnion (List.mem_toFinset.2 hf) ((Place.ord_valuation _ _).trans_ne hne))
+  | zero => simp
+  | add x y hx hy =>
+    refine (hx.union hy).subset fun P hP ↦ ?_
+    by_contra h
+    rw [Set.mem_union, not_or] at h
+    exact hP (by rw [map_add, not_not.1 h.1, not_not.1 h.2, add_zero])
+  | zsmul n x hx =>
+    exact hx.subset fun P hP h ↦ hP (by rw [map_zsmul, h, smul_zero])
 
 /-! ### The maps -/
 
@@ -113,39 +127,37 @@ def ratFuncTotalResidue :
     where
   toFun x := DFinsupp.ofSupportFinite (fun P ↦ ratFuncResidue F P.2.2 x)
     (finite_setOf_ratFuncResidue_ne_zero F x)
-  map_zero' := DFinsupp.ext fun P ↦ map_zero (ratFuncResidue F P.2.2)
+  map_zero' := DFinsupp.ext fun P ↦ by
+    rw [DFinsupp.ofSupportFinite_apply, map_zero, DirectSum.zero_apply]
   map_add' x y := by
     refine DFinsupp.ext fun P ↦ ?_
     rw [DirectSum.add_apply]
-    exact map_add (ratFuncResidue F P.2.2) x y
+    simp only [DFinsupp.ofSupportFinite_apply, map_add]
 
 @[simp]
 theorem ratFuncTotalResidue_apply (x : MilnorK (RatFunc F)) (P : MonicIrreduciblePoly F) :
     ratFuncTotalResidue F x P = ratFuncResidue F P.2.2 x :=
-  rfl
+  DFinsupp.ofSupportFinite_apply _ _ P
 
 theorem ratFuncTotalResidue_eq_zero_iff (x : MilnorK (RatFunc F)) :
     ratFuncTotalResidue F x = 0 ↔ ∀ P : MonicIrreduciblePoly F, ratFuncResidue F P.2.2 x = 0 :=
   ⟨fun h P ↦ by rw [← ratFuncTotalResidue_apply, h, DirectSum.zero_apply],
-    fun h ↦ DFinsupp.ext fun P ↦ h P⟩
+    fun h ↦ DFinsupp.ext fun P ↦ (ratFuncTotalResidue_apply F x P).trans (h P)⟩
 
 /-- The residues of constant classes vanish: the composite of the sequence is zero. -/
 theorem ratFuncResidue_map_C {P : F[X]} (hP : Irreducible P) (x : MilnorK F) :
     ratFuncResidue F hP (MilnorK.map (RatFunc.C : F →+* RatFunc F) x) = 0 := by
-  have ht : (Place.adicOfIrreducible hP).valuation.ord
-      (RatFunc.polyUnit P hP.ne_zero : RatFunc F) = 1 := by
-    rw [Place.ord_valuation, RatFunc.coe_polyUnit,
-      Place.ord_adicOfIrreducible_algebraMap_irreducible hP hP]
-    simp
-  have h : (Place.adicOfIrreducible hP).valuation.milnorResidue _ ht
-      (MilnorK.map (RatFunc.C : F →+* RatFunc F) x) = 0 := by
-    refine Valuation.milnorResidue_map_of_forall_ord_eq_zero _ _ _ ht (fun r ↦ ?_) x
-    rw [Place.ord_valuation, ← RatFunc.algebraMap_C]
+  induction x using induction_on_symbol with
+  | symbol l =>
+    rw [map_symbol]
+    refine ratFuncResidue_symbol_of_forall_ord_eq_zero hP fun f hf ↦ ?_
+    obtain ⟨r, -, rfl⟩ := List.mem_map.1 hf
+    rw [Units.coe_map, MonoidHom.coe_ofClass, ← RatFunc.algebraMap_C]
     exact Place.ord_adicOfIrreducible_algebraMap_eq_zero_of_not_dvd hP fun h ↦
       hP.not_isUnit (isUnit_of_dvd_unit h (isUnit_C.2 (isUnit_iff_ne_zero.2 r.ne_zero)))
-  change MilnorK.map _ ((Place.adicOfIrreducible hP).valuation.milnorResidue _ ht
-    (MilnorK.map (RatFunc.C : F →+* RatFunc F) x)) = 0
-  rw [h, map_zero]
+  | zero => rw [map_zero, map_zero]
+  | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
+  | zsmul n x hx => rw [map_zsmul, map_zsmul, hx, smul_zero]
 
 /-! ### Exactness -/
 
@@ -231,7 +243,7 @@ theorem exists_mem_polynomialFiltration_ratFuncResidue_eq (n d : ℕ)
       rw [LinearEquiv.symm_apply_apply, ← h₁] at this
       have := congrArg Subtype.val this
       rw [coe_polynomialFiltrationResidue_mk] at this
-      exact this.symm
+      rw [← this, DFinsupp.ofSupportFinite_apply]
     -- the places of smaller degree: induction
     have hx₁' : x₁ ∈ degree (RatFunc F) (n + 1) := polynomialFiltration_le_degree _ _ hx₁
     obtain ⟨x₂, hx₂, h₂⟩ := ih (fun P ↦ y P - ratFuncResidue F P.2.2 x₁)
@@ -287,18 +299,22 @@ def ratFuncTotalResidueDegree (n : ℕ) :
   toFun x := DFinsupp.ofSupportFinite
     (fun P ↦ ⟨ratFuncResidue F P.2.2 x, ratFuncResidue_mem_degree P.2.2 x.2⟩)
     ((finite_setOf_ratFuncResidue_ne_zero F x).subset fun _ hP h ↦ hP (Subtype.ext h))
-  map_zero' := DFinsupp.ext fun P ↦ Subtype.ext (map_zero (ratFuncResidue F P.2.2))
+  map_zero' := DFinsupp.ext fun P ↦ Subtype.ext <| by
+    rw [DFinsupp.ofSupportFinite_apply, DirectSum.zero_apply]
+    exact map_zero (ratFuncResidue F P.2.2)
   map_add' x y := by
     refine DFinsupp.ext fun P ↦ Subtype.ext ?_
     rw [DirectSum.add_apply]
+    simp only [DFinsupp.ofSupportFinite_apply]
     exact map_add (ratFuncResidue F P.2.2) x.1 y.1
 
 @[simp]
 theorem coe_ratFuncTotalResidueDegree_apply (n : ℕ) (x : degree (RatFunc F) (n + 1))
     (P : MonicIrreduciblePoly F) :
     (ratFuncTotalResidueDegree F n x P : MilnorK (F[X] ⧸ Ideal.span {(P : F[X])})) =
-      ratFuncResidue F P.2.2 x :=
-  rfl
+      ratFuncResidue F P.2.2 x := by
+  rw [ratFuncTotalResidueDegree, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+    DFinsupp.ofSupportFinite_apply]
 
 /-- **Milnor's exact sequence**:
 `0 → K^M_{n+1}(F) → K^M_{n+1}(F(T)) → ⊕_P K^M_n(F[T]/P) → 0` is exact. -/
@@ -319,7 +335,8 @@ theorem ratFunc_injective_exact_surjective (n : ℕ) :
   · obtain ⟨x, hx, e⟩ := exists_mem_degree_ratFuncResidue_eq F n (fun P ↦ (z P).1)
       (fun P ↦ (z P).2) ((DFinsupp.finite_support z).subset fun P hP h ↦
         hP (by rw [show z P = 0 from h, ZeroMemClass.coe_zero]))
-    exact ⟨⟨x, hx⟩, DFinsupp.ext fun P ↦ Subtype.ext (e P)⟩
+    exact ⟨⟨x, hx⟩, DFinsupp.ext fun P ↦ Subtype.ext
+      ((coe_ratFuncTotalResidueDegree_apply F n ⟨x, hx⟩ P).trans (e P))⟩
 
 /-! ### The residue at `T` -/
 
@@ -368,6 +385,4 @@ theorem ratFuncResidue_X_ofUnit_X_mul {n : ℕ} {α : MilnorK F} (hα : α ∈ d
   · rw [hn.neg_one_pow, hn.neg_one_pow, one_mul, one_mul]
   · rw [hn.neg_one_pow, hn.neg_one_pow, neg_one_mul, neg_one_mul, map_neg]
 
-end AtlasOfSpheres
-
-end
+end TauCeti.MilnorK

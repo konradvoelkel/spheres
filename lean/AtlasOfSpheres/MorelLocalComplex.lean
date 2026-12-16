@@ -348,7 +348,7 @@ theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap 
       rw [Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 ϖ.ne_zero), hϖ,
         ← WithZero.exp_zero, WithZero.exp_le_exp]
       omega)
-    rwa [le_one_iff_zero_le_ord w ϖ.ne_zero] at h
+    rwa [Valuation.le_one_iff_zero_le_ord w ϖ.ne_zero] at h
   have he : w.ord (ϖ : F) = 1 := by
     have h := key t t.ne_zero
     rw [ht] at h
@@ -407,7 +407,7 @@ theorem finite_setOf_ord_ne_zero [IsNoetherianRing A] (f : Fˣ) :
   have ha' := (map_ne_zero_iff _ (IsFractionRing.injective A F)).2 ha0
   have hb' := (map_ne_zero_iff _ (IsFractionRing.injective A F)).2 hb0
   apply hy
-  rw [← e, ord_div (y.valuation F) ha' hb', y.ord_algebraMap_eq_zero F h.1,
+  rw [← e, Valuation.ord_div (y.valuation F) ha' hb', y.ord_algebraMap_eq_zero F h.1,
     y.ord_algebraMap_eq_zero F h.2, sub_zero]
 
 /-! #### The residue field -/

@@ -341,7 +341,7 @@ theorem restrictAlong_comp_step (f₀ : A →+* A') (hf₀ : Function.Surjective
   -- the map of the local rings
   have : IsLocalization.AtPrime C (Q.comap f₀) :=
     inferInstanceAs (IsLocalization.AtPrime (Localization.AtPrime P) P)
-  obtain ⟨g, hga, hg, hgk⟩ := exists_localization_surjective (B := C) (C := C') f₀ hf₀ Q
+  obtain ⟨g, hga, hg, hgk⟩ := IsLocalization.AtPrime.exists_map_surjective (B := C) (C := C') f₀ hf₀ Q
   have hkg : RingHom.ker g = Ideal.span {algebraMap A C π} := by
     rw [hgk, hker, Ideal.map_span, Set.image_singleton]
   have hπC : algebraMap A C π ≠ 0 :=

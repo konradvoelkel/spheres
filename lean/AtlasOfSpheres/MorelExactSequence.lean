@@ -72,7 +72,7 @@ def constantResidue {F : Type*} [Field F] (v : Valuation (RatFunc F) ℤᵐ⁰)
 theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 := by
   rcases eq_or_ne c 0 with rfl | hc
   · simp
-  exact (le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
+  exact (Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
     (ord_tAdic_C F (Units.mk0 c hc)).ge
 
 theorem constantResidue_tAdic_surjective {F : Type*} [Field F] :

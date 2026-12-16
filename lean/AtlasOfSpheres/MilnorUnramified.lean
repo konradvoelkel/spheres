@@ -150,7 +150,7 @@ theorem milnorSpecialization_map_of_forall_le_one {R : Type*} [CommRing R] (φ :
   congr 1
   apply Units.ext
   refine v.coe_unitPartResidue_eq_residue t ht (x := toValuationSubring v φ h a) ?_
-  have h0 : v.ord (φ a) = 0 := ord_eq_zero_of_forall_le_one v φ h a
+  have h0 : v.ord (φ a) = 0 := Valuation.ord_eq_zero_of_forall_le_one v φ h a
   rw [Valuation.coe_unitPart]
   simp [h0]
 
@@ -168,7 +168,7 @@ index. -/
 theorem degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension (t : Fˣ)
     (ht : v.ord (t : F) = 1) {n : ℕ} {α : MilnorK.degree F n} (hα : α ∈ milnorUnramified v n) :
     MilnorK.degreeMap (algebraMap F E) n α ∈ milnorUnramified w n :=
-  degreeMap_algebraMap_mem_milnorUnramified v w t ht (ord_algebraMap_eq_mul_ord v w t ht) hα
+  degreeMap_algebraMap_mem_milnorUnramified v w t ht (Valuation.ord_algebraMap_eq_mul_ord v w t ht) hα
 
 /-- **Specialization commutes with extensions** (Morel's axiom (A3)(i) for Milnor K-theory), for
 every ramification index. -/
@@ -195,7 +195,7 @@ theorem mem_milnorUnramified_of_degreeMap_algebraMap_mem (t : Fˣ) (ht : v.ord (
   have hs : w.ord ((Units.map (algebraMap F E : F →* E) t : Eˣ) : E) = 1 := hw
   have h1 := hα (Units.map (algebraMap F E : F →* E) t) hs
   rw [MilnorK.coe_degreeMap, v.milnorResidue_map_algebraMap w t ht _ hs (e := 1)
-    (fun r ↦ by rw [ord_algebraMap_eq_mul_ord v w t ht r, hw]), one_smul] at h1
+    (fun r ↦ by rw [Valuation.ord_algebraMap_eq_mul_ord v w t ht r, hw]), one_smul] at h1
   exact hinj (h1.trans (map_zero _).symm)
 
 end Extension

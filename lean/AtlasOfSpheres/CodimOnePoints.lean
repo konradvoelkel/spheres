@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForTauCeti.RingTheory.Valuation.OrdExtension
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
@@ -27,8 +28,8 @@ valuation ring, their valuations, and what flat and étale morphisms do to them.
 `UnramifiedSheaf.lean` for every theory of unramified classes.
 
 **Valuations with values in `ℤᵐ⁰`.** The units of a ring that maps into the elements of valuation
-at most one have order zero (`ord_eq_zero_of_forall_le_one`); along an extension of valuations the
-order is multiplied by the ramification index (`ord_algebraMap_eq_mul_ord`).
+at most one have order zero (`Valuation.ord_eq_zero_of_forall_le_one`); along an extension of valuations the
+order is multiplied by the ramification index (`Valuation.ord_algebraMap_eq_mul_ord`).
 
 **Points.** A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has exactly one
 proper generization `η`, a generic point of a component (`IsDVRPoint.exists_generization`,
@@ -64,18 +65,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Orders -/
-
-/-- If a ring maps into the elements of valuation at most one, its units have order zero. -/
-theorem ord_eq_zero_of_forall_le_one {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) {R : Type*}
-    [CommRing R] (φ : R →+* F) (h : ∀ r, v (φ r) ≤ 1) (u : Rˣ) : v.ord (φ u) = 0 := by
-  have h₃ : v (φ u) * v (φ ((u⁻¹ : Rˣ) : R)) = 1 := by
-    rw [← map_mul, ← map_mul, Units.mul_inv, map_one, map_one]
-  have h₄ : v (φ u) = 1 :=
-    le_antisymm (h _) (by
-      rw [← h₃]
-      exact mul_le_of_le_one_right' (h _))
-  simp [Valuation.ord_def, h₄]
+/-! ### Valuation rings -/
 
 /-- A ring homomorphism with values of valuation at most one, to the valuation ring. -/
 def toValuationSubring {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) {R : Type*} [CommRing R]
@@ -87,26 +77,6 @@ theorem coe_toValuationSubring {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
     [CommRing R] (φ : R →+* F) (h : ∀ r, v (φ r) ≤ 1) (r : R) :
     (toValuationSubring v φ h r : F) = φ r :=
   rfl
-
-/-- Along an extension of valuations the order is multiplied by the ramification index, the order
-of a uniformizer. -/
-theorem ord_algebraMap_eq_mul_ord {F E : Type*} [Field F] [Field E] [Algebra F E]
-    (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) [v.HasExtension w] (t : Fˣ)
-    (ht : v.ord (t : F) = 1) (r : F) :
-    w.ord (algebraMap F E r) = w.ord (algebraMap F E (t : F)) * v.ord r := by
-  rcases eq_or_ne r 0 with rfl | hr
-  · simp
-  have ht0 : (t : F) ≠ 0 := t.ne_zero
-  have h0 : r / (t : F) ^ v.ord r ≠ 0 := div_ne_zero hr (zpow_ne_zero _ ht0)
-  have h1 : v (r / (t : F) ^ v.ord r) = 1 := by
-    rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.mpr h0),
-      Valuation.ord_div_zpow v hr ht0, ht, mul_one, sub_self, neg_zero, WithZero.exp_zero]
-  have h2 : w (algebraMap F E (r / (t : F) ^ v.ord r)) = 1 :=
-    (Valuation.HasExtension.val_map_eq_one_iff v w _).2 h1
-  have h3 : w.ord (algebraMap F E r / algebraMap F E (t : F) ^ v.ord r) = 0 := by
-    rw [← map_zpow₀, ← map_div₀, Valuation.ord_def, h2, WithZero.log_one, neg_zero]
-  rw [Valuation.ord_div_zpow w ((map_ne_zero _).2 hr) ((map_ne_zero _).2 ht0)] at h3
-  linarith [mul_comm (v.ord r) (w.ord (algebraMap F E (t : F)))]
 
 /-! ### The valuation of a discrete valuation ring on the residue field of its generic point -/
 
@@ -186,7 +156,7 @@ theorem generizationValuation_lt_one_iff (b : X.presheaf.stalk y) :
 /-- A unit of the local ring has order zero. -/
 theorem ord_generizationValuation_unit (u : (X.presheaf.stalk y)ˣ) :
     (generizationValuation hy h hne).ord (generizationHom h u) = 0 :=
-  ord_eq_zero_of_forall_le_one _ _
+  Valuation.ord_eq_zero_of_forall_le_one _ _
     (fun r ↦ (generizationValuation_le_one_iff hy h hne _).2 ⟨r, rfl⟩) u
 
 /-- The valuation has an element of order one. -/

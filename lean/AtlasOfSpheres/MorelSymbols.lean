@@ -256,7 +256,7 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
     have h4 : 1 ≤ v.ord (1 - (w : K)) := by
       rw [Valuation.valuation_eq_exp_neg_ord v h3, ← WithZero.exp_zero, WithZero.exp_lt_exp] at h2
       omega
-    rw [le_one_iff_zero_le_ord v hc0, ord_div v (sub_ne_zero.2 h1.symm) ht0, ht]
+    rw [Valuation.le_one_iff_zero_le_ord v hc0, Valuation.ord_div v (sub_ne_zero.2 h1.symm) ht0, ht]
     omega
   rcases hcle.lt_or_eq with hlt | heq
   · -- `c` is not a unit: split off `1 - t`

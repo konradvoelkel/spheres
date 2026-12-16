@@ -190,7 +190,7 @@ theorem finite_setOf_ord_ne_zero (f : (RatFunc F)ˣ) :
   have h₁ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).num) h.1
   have h₂ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).denom) h.2
   conv_lhs => rw [← RatFunc.num_div_denom (f : RatFunc F)]
-  rw [ord_div _ ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hn)
+  rw [Valuation.ord_div _ ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hn)
     ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hd), h₁, h₂, sub_zero]
 
 end MonicIrreducible

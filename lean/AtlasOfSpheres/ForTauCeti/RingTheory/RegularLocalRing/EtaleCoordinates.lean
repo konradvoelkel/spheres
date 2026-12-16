@@ -1,23 +1,26 @@
-import AtlasOfSpheres.MorelFlag
-import Mathlib.FieldTheory.TranscendentalSeparable
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Etale.Kaehler
-import Mathlib.RingTheory.Kaehler.JacobiZariski
-import Mathlib.RingTheory.Kaehler.Polynomial
-import Mathlib.RingTheory.Smooth.Field
-import Mathlib.RingTheory.Unramified.LocalRing
-import TauCeti.RingTheory.KrullDimension.Fiber
-import TauCeti.RingTheory.RegularLocalRing.Flat
-import TauCeti.RingTheory.Smooth.Regular
+/-
+Copyright (c) 2026 Konrad Völkel. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: Konrad Völkel, Claude (Anthropic)
+-/
+module
+
+public import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.Parameters
+public import Mathlib.FieldTheory.TranscendentalSeparable
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Etale.Kaehler
+public import Mathlib.RingTheory.Kaehler.JacobiZariski
+public import Mathlib.RingTheory.Kaehler.Polynomial
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.RingTheory.Smooth.Field
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import TauCeti.RingTheory.KrullDimension.Fiber
+public import TauCeti.RingTheory.RegularLocalRing.Flat
+public import TauCeti.RingTheory.RegularLocalRing.Smooth
+public import TauCeti.RingTheory.Smooth.Regular
 
 /-!
 # Étale coordinates at a regular point with separable residue field
-
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three.
-
-The commutative algebra behind Morel's Lemma 1.47 (*`𝔸¹`-algebraic topology over a field*,
-manuscript, pp. 57–59). The route and the proofs are ours, not Morel's.
 
 Let `k₀` be a field and `A` a local `k₀`-algebra, essentially of finite type, whose residue field
 `κ` is separably generated over `k₀`.
@@ -36,16 +39,15 @@ Let `k₀` be a field and `A` a local `k₀`-algebra, essentially of finite type
   `x₁, …, x_d`, the map `κ[T₁, …, T_d]_(T) → S`, `Tᵢ ↦ xᵢ`, is formally étale.
 -/
 
+@[expose] public section
+
 universe u v
 
 open IsLocalRing TensorProduct
 
--- `[IsRegularLocalRing A]` next to the `[IsLocalRing A]` that the types already need (a `Prop`).
-set_option linter.overlappingInstances false
-
 noncomputable section
 
-namespace AtlasOfSpheres
+namespace TauCeti
 
 /-! ### The local ring of affine space at the origin -/
 
@@ -185,10 +187,17 @@ theorem finrank_cotangentSpace_le [Module.Finite S (Ω[S⁄κ])]
   ext
   simp [c, h0]
 
+end Coordinates
+
+section RegularCoordinates
+
+variable {κ S : Type u} [Field κ] [CommRing S] [IsRegularLocalRing S] [Algebra κ S] {d : ℕ}
+  (x : Fin d → S)
+
 /-- **A regular system of parameters is a system of étale coordinates.** Let `S` be a regular local
 ring, essentially of finite type over a field `κ` that maps isomorphically to its residue field.
 Then `S` is formally étale over `κ[T₁, …, T_d]` by `Tᵢ ↦ xᵢ`. -/
-theorem formallyEtale_aeval_of_isRegularParameters [IsRegularLocalRing S]
+theorem formallyEtale_aeval_of_isRegularParameters
     [Algebra.EssFiniteType κ S] (hres : Function.Bijective (algebraMap κ (ResidueField S)))
     (hx : IsRegularParameters x) :
     (MvPolynomial.aeval (R := κ) x).toRingHom.FormallyEtale := by
@@ -226,7 +235,7 @@ theorem formallyEtale_aeval_of_isRegularParameters [IsRegularLocalRing S]
   have : Algebra.FormallyUnramified P S := .comp P R S
   have : Algebra.FormallySmooth κ (ResidueField S) :=
     .of_equiv (AlgEquiv.ofBijective (Algebra.ofId κ (ResidueField S)) hres)
-  have : Algebra.FormallySmooth κ S := TauCeti.formallySmooth_of_isRegularLocalRing
+  have : Algebra.FormallySmooth κ S := formallySmooth_of_isRegularLocalRing
   -- `Ω[S⁄κ]` is free of rank at least `d`, and the `d xᵢ` generate it
   have : Module.Free S (Ω[S⁄κ]) := Module.free_of_flat_of_isLocalRing
   let b := (KaehlerDifferential.mvPolynomialBasis κ (Fin d)).baseChange S
@@ -269,7 +278,7 @@ theorem formallyEtale_aeval_of_isRegularParameters [IsRegularLocalRing S]
 
 /-- **The coordinate map `κ[T₁, …, T_d]_(T) → S` at a regular system of parameters is essentially
 étale**: it is formally étale and essentially of finite type. -/
-theorem formallyEtale_of_isRegularParameters [IsRegularLocalRing S] [Algebra.EssFiniteType κ S]
+theorem formallyEtale_of_isRegularParameters [Algebra.EssFiniteType κ S]
     (hres : Function.Bijective (algebraMap κ (ResidueField S))) (hx : IsRegularParameters x) :
     (coordinateMap (κ := κ) x hx.mem_maximalIdeal).toRingHom.FormallyEtale ∧
       (coordinateMap (κ := κ) x hx.mem_maximalIdeal).toRingHom.EssFiniteType := by
@@ -287,7 +296,7 @@ theorem formallyEtale_of_isRegularParameters [IsRegularLocalRing S] [Algebra.Ess
   have : Algebra.EssFiniteType R S := .of_comp κ R S
   exact ⟨‹Algebra.FormallyEtale R S›, ‹Algebra.EssFiniteType R S›⟩
 
-end Coordinates
+end RegularCoordinates
 
 /-! ### An étale extension with a coefficient field -/
 
@@ -460,6 +469,8 @@ theorem nonempty_coefficientExtension (k₀ : Type v) (A : Type u) [Field k₀] 
 
 namespace CoefficientExtension
 
+section IsLocalRing
+
 variable {k₀ : Type v} {A : Type u} [Field k₀] [CommRing A] [IsLocalRing A] [Algebra k₀ A]
   (C : CoefficientExtension k₀ A)
 
@@ -486,9 +497,6 @@ theorem ringKrullDim_eq [IsNoetherianRing A] :
   have := Algebra.EssFiniteType.isNoetherianRing A C.ring
   TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq C.map_maximalIdeal
 
-theorem isRegularLocalRing [IsRegularLocalRing A] : IsRegularLocalRing C.ring :=
-  TauCeti.IsRegularLocalRing.of_flat_of_formallyUnramified (R := A)
-
 /-- A regular system of parameters of `A` is one of `A'`. -/
 theorem isRegularParameters [IsNoetherianRing A] {d : ℕ} {x : Fin d → A}
     (hx : IsRegularParameters x) :
@@ -497,32 +505,6 @@ theorem isRegularParameters [IsNoetherianRing A] {d : ℕ} {x : Fin d → A}
     rw [← C.map_maximalIdeal, ← hx.span_eq, Ideal.map_span, ← Set.range_comp]
     rfl
   ringKrullDim_eq := C.ringKrullDim_eq.trans hx.ringKrullDim_eq
-
-/-- `A'` is formally smooth over its coefficient field. -/
-theorem formallySmooth_residueField [IsRegularLocalRing A] [Algebra.EssFiniteType k₀ A] :
-    Algebra.FormallySmooth (ResidueField A) C.ring :=
-  have := C.isRegularLocalRing
-  have := C.essFiniteType_residueField
-  letI : Algebra (ResidueField A) (ResidueField C.ring) := ResidueField.algebra C.ring
-  have : Algebra.FormallySmooth (ResidueField A) (ResidueField C.ring) :=
-    .of_equiv (AlgEquiv.ofBijective (Algebra.ofId (ResidueField A) (ResidueField C.ring))
-      C.bijective_residue_algebraMap)
-  TauCeti.formallySmooth_of_isRegularLocalRing
-
-/-- `A'` is formally smooth over `k₀`. -/
-theorem formallySmooth [IsRegularLocalRing A] [Algebra.EssFiniteType k₀ A]
-    [Algebra.IsSeparablyGenerated k₀ (ResidueField A)] :
-    Algebra.FormallySmooth k₀ C.ring := by
-  have : Algebra.FormallySmooth k₀ (ResidueField A) := by
-    obtain ⟨s, hs, hsep⟩ :=
-      Algebra.IsSeparablyGenerated.isSeparable (k := k₀) (K := ResidueField A)
-    have : Algebra.IsSeparable
-        (IntermediateField.adjoin k₀ (Set.range ((↑) : s → ResidueField A))) (ResidueField A) := by
-      rw [Subtype.range_coe]
-      exact hsep
-    exact .of_algebraicIndependent_of_isSeparable hs.1
-  have := C.formallySmooth_residueField
-  exact .comp k₀ (ResidueField A) C.ring
 
 /-- The coordinate map `κ[T₁, …, T_d]_(T) → A'`, `Tᵢ ↦ πᵢ`, of a regular system of parameters
 of `A`. -/
@@ -537,8 +519,45 @@ theorem coordinates_X [IsNoetherianRing A] {d : ℕ} {x : Fin d → A} (hx : IsR
       (OriginLocalRing (ResidueField A) d) (MvPolynomial.X i)) = algebraMap A C.ring (x i) :=
   coordinateMap_X _ _ i
 
+end IsLocalRing
+
+section IsRegularLocalRing
+
+variable {k₀ : Type v} {A : Type u} [Field k₀] [CommRing A] [IsRegularLocalRing A]
+  [Algebra k₀ A] (C : CoefficientExtension k₀ A)
+
+/-- `A'` is regular when `A` is. -/
+theorem isRegularLocalRing : IsRegularLocalRing C.ring :=
+  TauCeti.IsRegularLocalRing.of_flat_of_formallyUnramified (R := A)
+
+/-- `A'` is formally smooth over its coefficient field. -/
+theorem formallySmooth_residueField [Algebra.EssFiniteType k₀ A] :
+    Algebra.FormallySmooth (ResidueField A) C.ring :=
+  have := C.isRegularLocalRing
+  have := C.essFiniteType_residueField
+  letI : Algebra (ResidueField A) (ResidueField C.ring) := ResidueField.algebra C.ring
+  have : Algebra.FormallySmooth (ResidueField A) (ResidueField C.ring) :=
+    .of_equiv (AlgEquiv.ofBijective (Algebra.ofId (ResidueField A) (ResidueField C.ring))
+      C.bijective_residue_algebraMap)
+  formallySmooth_of_isRegularLocalRing
+
+/-- `A'` is formally smooth over `k₀`. -/
+theorem formallySmooth [Algebra.EssFiniteType k₀ A]
+    [Algebra.IsSeparablyGenerated k₀ (ResidueField A)] :
+    Algebra.FormallySmooth k₀ C.ring := by
+  have : Algebra.FormallySmooth k₀ (ResidueField A) := by
+    obtain ⟨s, hs, hsep⟩ :=
+      Algebra.IsSeparablyGenerated.isSeparable (k := k₀) (K := ResidueField A)
+    have : Algebra.IsSeparable
+        (IntermediateField.adjoin k₀ (Set.range ((↑) : s → ResidueField A))) (ResidueField A) := by
+      rw [Subtype.range_coe]
+      exact hsep
+    exact .of_algebraicIndependent_of_isSeparable hs.1
+  have := C.formallySmooth_residueField
+  exact .comp k₀ (ResidueField A) C.ring
+
 /-- **The coordinate map is essentially étale**: formally étale and essentially of finite type. -/
-theorem formallyEtale_coordinates [IsRegularLocalRing A] [Algebra.EssFiniteType k₀ A] {d : ℕ}
+theorem formallyEtale_coordinates [Algebra.EssFiniteType k₀ A] {d : ℕ}
     {x : Fin d → A} (hx : IsRegularParameters x) :
     (C.coordinates hx).toRingHom.FormallyEtale ∧ (C.coordinates hx).toRingHom.EssFiniteType := by
   have := C.isRegularLocalRing
@@ -546,6 +565,8 @@ theorem formallyEtale_coordinates [IsRegularLocalRing A] [Algebra.EssFiniteType 
   exact formallyEtale_of_isRegularParameters _ C.bijective_residue_algebraMap
     (C.isRegularParameters hx)
 
+end IsRegularLocalRing
+
 end CoefficientExtension
 
-end AtlasOfSpheres
+end TauCeti

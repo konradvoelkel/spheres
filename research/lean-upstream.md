@@ -26,6 +26,7 @@ asks that the use of AI is named in the pull request.
 | `Algebra/Category/GrpColimits.lean` | the category of groups has all colimits | none; TauCeti has some filtered ones (`GrpStalk.lean`) |
 | `AlgebraicGeometry/Separated.lean` | a scheme that is separated over a separated scheme is separated | none |
 | `Topology/LocalHomeomorphSection.lean` | a section of a local homeomorphism over a closed set extends to a neighbourhood | none |
+| `RingTheory/LocalizationSurjective.lean` | a surjective ring homomorphism stays surjective on the localizations at a prime and its preimage, with the extended kernel | mathlib has the parts (`IsLocalization.ker_map`), not the statement at a prime |
 
 ## `ForTauCeti/`
 
@@ -36,6 +37,10 @@ asks that the use of AI is named in the pull request.
 | `AlgebraicTopology/KanComplex/Fibration.lean` | the connecting map is natural, and bijective for a total space with trivial homotopy groups; base change | none |
 | `AlgebraicTopology/KanComplex/PathHomotopy.lean` | maps of Kan complexes that a path joins agree on homotopy groups | none |
 | `AlgebraicGeometry/FiniteTypeSmall.lean` | quasi-compact schemes locally of finite type over a base are essentially small | a TODO of mathlib; the proof uses a lemma of TauCeti (`Scheme.exists_family_Spec_locallyOfFiniteType`), which would have to go to mathlib first |
+| `RingTheory/RegularLocalRing/Parameters.lean` | regular systems of parameters of a local ring: quotients, transversal parameters | none as a notion |
+| `RingTheory/RegularLocalRing/EtaleCoordinates.lean` | a regular system of parameters gives étale coordinates, after an essentially étale extension that contains the residue field | none; imports the file above |
+| `RingTheory/MilnorK/PolynomialExactSequence.lean` | Milnor's exact sequence for `F(T)` with all finite places at once | TauCeti has the filtration by degree and its graded pieces (`PolynomialFiltration/GradedPiece.lean`), which the proof puts together |
+| `RingTheory/Valuation/OrdExtension.lean` | the order along an extension of `ℤᵐ⁰`-valued valuations is multiplied by the ramification index, and conversely; equivalent valuations that take the order one are equal | none |
 
 ## Not prepared yet
 

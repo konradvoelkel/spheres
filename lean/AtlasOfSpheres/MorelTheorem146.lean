@@ -1,4 +1,4 @@
-import AtlasOfSpheres.MorelEtaleCoordinates
+import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.EtaleCoordinates
 import AtlasOfSpheres.MorelPullback
 import AtlasOfSpheres.MorelSpecializationAxiom
 import TauCeti.FieldTheory.Separable.GeometricallyReduced

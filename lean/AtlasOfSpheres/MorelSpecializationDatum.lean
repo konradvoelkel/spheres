@@ -70,7 +70,7 @@ structure SpecializationTheory : Type (u + 1) extends UnramifiedTheory.{u} where
     (hv : ∃ t : Fˣ, v.ord (t : F) = 1) (ψ : E →+* v.valuationSubring) (x : obj E),
     specialization v hv ⟨map (v.valuationSubring.subtype.comp ψ) x,
         map_mem_of_ord_eq_zero _ v
-          (fun a ↦ ord_eq_zero_of_forall_le_one v (v.valuationSubring.subtype.comp ψ)
+          (fun a ↦ Valuation.ord_eq_zero_of_forall_le_one v (v.valuationSubring.subtype.comp ψ)
             (fun r ↦ (ψ r).2) a) x⟩ =
       map ((IsLocalRing.residue v.valuationSubring).comp ψ) x
 

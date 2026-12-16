@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-16 — Lean: clean-up, about 2,800 lines fewer
+
+- What mathlib and TauCeti already have is taken from there: the homotopy fibre, homotopy equivalences, square classes, duals of
+  complexes. Milnor K-theory is an instance of the general theory of unramified sheaves, no longer a second construction. The
+  homotopy groups of motivic spaces are taken at the base point of one fibrant replacement.
+- The definitions changed on the way (`KM`, `GWtilde`, the duality of complexes, the homotopy fibre, the motivic homotopy
+  groups) were compared with the former ones. No statement of the atlas changed its meaning.
+- General lemmas are prepared for mathlib and TauCeti in `ForMathlib/` and `ForTauCeti/` (`research/lean-upstream.md`); nothing was
+  sent there.
+
 ## 2026-12-16 — Lean: $\mathbb{G}_m$ is the sheaf of units itself
 
 - `GmSheaf` is now the restriction of TauCeti's sheaf $\mathbb{G}_m$ to smooth schemes, without sheafification: its sections over $U$

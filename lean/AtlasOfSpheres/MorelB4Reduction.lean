@@ -107,7 +107,7 @@ theorem ord_ratFuncMap (P : MonicIrreducible F) (R : MonicIrreducible E)
   conv_lhs => rw [← RatFunc.num_div_denom f, map_div₀, ratFuncMap_algebraMap,
     ratFuncMap_algebraMap]
   conv_rhs => rw [← RatFunc.num_div_denom f]
-  rw [ord_div _ hnE hdE, ord_div _ hnF hdF, key _ hn, key _ hd]
+  rw [Valuation.ord_div _ hnE hdE, Valuation.ord_div _ hnF hdF, key _ hn, key _ hd]
 
 /-- A monic irreducible polynomial over `F(S)` either comes from `F` or divides no polynomial
 over `F`. -/
@@ -205,7 +205,7 @@ theorem residue_isLift_map {R R' : Type*} [CommRing R] [CommRing R'] {L L' K K' 
     have hπ0 : ev' ϖ' ≠ 0 := h'.ev_uniformizer_ne_zero
     conv_lhs => rw [e, map_mul, map_zpow₀, map_div₀, hπ]
     rw [Valuation.ord_mul u' (u'.ne_zero_iff.2 (zpow_ne_zero _ hπ0)) (u'.ne_zero_iff.2 hab),
-      Valuation.ord_zpow, h'.ord_eq_one, ord_div u' (hunit a ha).1 (hunit b hb).1,
+      Valuation.ord_zpow, h'.ord_eq_one, Valuation.ord_div u' (hunit a ha).1 (hunit b hb).1,
       (hunit a ha).2, (hunit b hb).2, mul_one, sub_zero, add_zero]
   obtain ⟨κf, hκ, hB⟩ := T.residue_map_of_ord_eq f u u' h.uniformizer h.ord_uniformizer
     h'.uniformizer h'.ord_uniformizer hπ.symm hord hmn
@@ -405,7 +405,7 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
           ((Polynomial.map_ne_zero_iff (RatFunc.C (K := F)).injective).2 hq)
       conv_lhs => rw [← RatFunc.num_div_denom (a : RatFunc F), map_div₀, ratFuncMap_algebraMap,
         ratFuncMap_algebraMap]
-      rw [ord_div _ (hmap _ hn) (hmap _ hd), R.ord_algebraMap_eq_zero (hR' _ hn),
+      rw [Valuation.ord_div _ (hmap _ hn) (hmap _ hd), R.ord_algebraMap_eq_zero (hR' _ hn),
         R.ord_algebraMap_eq_zero (hR' _ hd), sub_zero]
   -- the data over `F(S)`
   refine ⟨fun ϖ P Pm c hv hP hprim u ι hu Q hQP k m n h₁ h₂ x hx ↦ ?_,

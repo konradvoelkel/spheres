@@ -76,7 +76,7 @@ theorem specializationOfConstants_of_HA (hHA : T.HA) (n : ℤ) : T.Specializatio
   obtain ⟨t, ht⟩ := hv
   set φ : E →+* F := v.valuationSubring.subtype.comp ψ with hφdef
   have hφ : ∀ a : Eˣ, v.ord (φ a) = 0 := fun a ↦
-    ord_eq_zero_of_forall_le_one v φ (fun r ↦ (ψ r).2) a
+    Valuation.ord_eq_zero_of_forall_le_one v φ (fun r ↦ (ψ r).2) a
   set f : RatFunc E →+* F := ratFuncEval v φ hφ ht one_pos with hf
   have hfC : f.comp RatFunc.C = φ := ratFuncEval_comp_C _ _ _ _ _
   obtain ⟨κf, hκ, hB⟩ := T.residue_map f (tAdic E) v (tUnit E) (ord_tAdic_X E) t ht 1 one_pos

@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForTauCeti.RingTheory.Valuation.OrdExtension
 import AtlasOfSpheres.UnramifiedSheaf
 import AtlasOfSpheres.MilnorUnramified
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
@@ -124,29 +125,6 @@ section Order
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
 
-/-- A non-zero element is integral exactly when its order is not negative. -/
-theorem le_one_iff_zero_le_ord {x : F} (hx : x ≠ 0) : v x ≤ 1 ↔ 0 ≤ v.ord x := by
-  rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hx), ← WithZero.exp_zero,
-    WithZero.exp_le_exp]
-  omega
-
-theorem ord_div {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : v.ord (a / b) = v.ord a - v.ord b := by
-  have h := Valuation.ord_mul v (v.ne_zero_iff.2 (div_ne_zero ha hb)) (v.ne_zero_iff.2 hb)
-  rw [div_mul_cancel₀ a hb] at h
-  omega
-
-/-- A homomorphism of fields that multiplies the orders by a positive number is an extension of
-valuations. -/
-theorem hasExtension_of_ord_eq_mul {E : Type*} [Field E] [Algebra F E] (w : Valuation E ℤᵐ⁰)
-    {e : ℤ} (he : 0 < e) (h : ∀ r : F, w.ord (algebraMap F E r) = e * v.ord r) :
-    v.HasExtension w := by
-  refine ⟨Valuation.isEquiv_iff_val_le_one.2 fun {x} ↦ ?_⟩
-  rcases eq_or_ne x 0 with rfl | hx
-  · simp
-  have hx' : algebraMap F E x ≠ 0 := (_root_.map_ne_zero _).2 hx
-  rw [Valuation.comap_apply, le_one_iff_zero_le_ord v hx, le_one_iff_zero_le_ord w hx', h]
-  exact ⟨fun h0 ↦ mul_nonneg he.le h0, fun h0 ↦ nonneg_of_mul_nonneg_right h0 he⟩
-
 /-- **The order of `p(t)`**, for a polynomial `p` over a field on which `v` is trivial and `t` of
 positive order `e`: it is `e` times the order of vanishing of `p` at `0`. -/
 theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
@@ -160,7 +138,7 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
   have hC : ∀ a : K, v (φ a) ≤ 1 := fun a ↦ by
     rcases eq_or_ne a 0 with rfl | ha
     · simp
-    exact (le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2 (hφ (Units.mk0 a ha)).ge
+    exact (Valuation.le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2 (hφ (Units.mk0 a ha)).ge
   have htlt : v t < 1 := by
     rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ht0), ← WithZero.exp_zero,
       WithZero.exp_lt_exp, ht]
@@ -292,7 +270,7 @@ theorem ord_ratFuncEval (f : RatFunc K) :
   obtain ⟨hdv, hdo⟩ := ord_eval₂_of_trivial v φ hφ ht he _ hd
   conv_lhs => rw [hf', map_div₀, ratFuncEval_algebraMap, ratFuncEval_algebraMap]
   conv_rhs => rw [hf']
-  rw [ord_div v hnv hdv, ord_div (tAdic K) hn' hd', hno, hdo, ord_tAdic_algebraMap _ hn,
+  rw [Valuation.ord_div v hnv hdv, Valuation.ord_div (tAdic K) hn' hd', hno, hdo, ord_tAdic_algebraMap _ hn,
     ord_tAdic_algebraMap _ hd, mul_sub]
 
 /-- Every residue of the `T`-adic valuation is the residue of a constant. -/
@@ -302,7 +280,7 @@ theorem exists_residue_eq_residue_C (x : (tAdic K).valuationSubring) :
   have hC : ∀ c : K, tAdic K (RatFunc.C c) ≤ 1 := fun c ↦ by
     rcases eq_or_ne c 0 with rfl | hc
     · simp
-    exact (le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
+    exact (Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
       (ord_tAdic_C K (Units.mk0 c hc)).ge
   set f : RatFunc K := (x : RatFunc K) with hf
   have hd0 : f.denom.coeff 0 ≠ 0 := by
@@ -313,7 +291,7 @@ theorem exists_residue_eq_residue_C (x : (tAdic K).valuationSubring) :
       exact one_ne_zero h0
     have hn0 : f.num.coeff 0 ≠ 0 := fun h ↦ not_isUnit_X
       ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd' (X_dvd_iff.2 h) (X_dvd_iff.2 h0))
-    have h1 : (0 : ℤ) ≤ (tAdic K).ord f := (le_one_iff_zero_le_ord _ hf0).1 x.2
+    have h1 : (0 : ℤ) ≤ (tAdic K).ord f := (Valuation.le_one_iff_zero_le_ord _ hf0).1 x.2
     have h2 : (tAdic K).ord f =
         (f.num.natTrailingDegree : ℤ) - f.denom.natTrailingDegree := by
       have h := Valuation.ord_mul (tAdic K) ((tAdic K).ne_zero_iff.2 hf0)
@@ -405,7 +383,7 @@ theorem residue_map {F E : Type u} [Field F] [Field E] (f : F →+* E) (v : Valu
           (T.act (w.unitPartResidue s hs (Units.map (f : F →* E) t))
             (T.map κf m (T.residue v t ht h α))) := by
   let := f.toAlgebra
-  have : v.HasExtension w := hasExtension_of_ord_eq_mul v w (by exact_mod_cast he) hord
+  have : v.HasExtension w := Valuation.hasExtension_of_ord_eq_mul v w (by exact_mod_cast he) hord
   refine ⟨algebraMap (IsLocalRing.ResidueField v.valuationSubring)
     (IsLocalRing.ResidueField w.valuationSubring), fun x y hxy ↦ ?_, fun α ↦ ?_⟩
   · rw [← IsLocalRing.ResidueField.algebraMap_eq, ← IsLocalRing.ResidueField.algebraMap_eq,

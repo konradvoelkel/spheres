@@ -218,7 +218,7 @@ theorem mem_unitRing_of_milnorWittResidue_eq_zero {x : MilnorWittK K}
       rw [e, map_div₀, h2, div_one]
       exact h1
     have hwo : v.ord (w : K) = 0 := by
-      rw [hw, Units.val_div_eq_div_val, ord_div v (k u').ne_zero (k u).ne_zero, hk0, hk0,
+      rw [hw, Units.val_div_eq_div_val, Valuation.ord_div v (k u').ne_zero (k u).ne_zero, hk0, hk0,
         sub_zero]
     have hmem := R.s_mem_idealOfT v t ht w hwv hwo
     refine (hqI (S u') (S u) ?_).symm

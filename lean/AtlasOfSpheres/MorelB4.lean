@@ -99,7 +99,7 @@ theorem valuation_ev_lt_one {a : R} (ha : red a = 0) : u (ev a) < 1 := by
   exact ha
 
 theorem ord_ev_nonneg {a : R} (ha : ev a ≠ 0) : 0 ≤ u.ord (ev a) :=
-  (le_one_iff_zero_le_ord u ha).1 (h.le_one a)
+  (Valuation.le_one_iff_zero_le_ord u ha).1 (h.le_one a)
 
 variable (hmax : ∀ a, red a = 0 → ∃ s b, red s ≠ 0 ∧ ev s * ev a = ev ϖ * ev b)
 
@@ -149,7 +149,7 @@ theorem exists_eq {r : L} (hr : r ≠ 0) : ∃ a b : R, red a ≠ 0 ∧ red b �
   have hπ := h.ev_uniformizer_ne_zero
   refine ⟨a₁ * b₂, b₁ * a₂, by rw [map_mul]; exact mul_ne_zero ha₁ hb₂,
     by rw [map_mul]; exact mul_ne_zero hb₁ ha₂, ?_⟩
-  rw [ord_div u ha hb, o₁, o₂, zpow_sub₀ hπ, zpow_natCast, zpow_natCast, map_mul, map_mul,
+  rw [Valuation.ord_div u ha hb, o₁, o₂, zpow_sub₀ hπ, zpow_natCast, zpow_natCast, map_mul, map_mul,
     div_mul_div_comm, div_eq_div_iff hb (mul_ne_zero (pow_ne_zero _ hπ)
       (mul_ne_zero hb₁' ha₂'))]
   linear_combination (ev ϖ ^ l * ev a₂) * e₁ - (ev ϖ ^ k * ev a₁) * e₂

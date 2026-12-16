@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.RingTheory.LocalizationSurjective
 import AtlasOfSpheres.MorelSpecializationDatum
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import Mathlib.RingTheory.Ideal.GoingDown
@@ -137,28 +138,6 @@ theorem restrict_map {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommR
 
 /-! ### The local ring at a point of the divisor -/
 
-/-- Localizing a surjection `f : A → A'` at a prime of `A'` gives a surjection, with the kernel of
-`f` extended. -/
-theorem _root_.AtlasOfSpheres.exists_localization_surjective {A A' B C : Type*} [CommRing A]
-    [CommRing A'] [CommRing B] [CommRing C] (f : A →+* A') (hf : Function.Surjective f)
-    (Q : Ideal A') [Q.IsPrime] [Algebra A B] [Algebra A' C] [IsLocalization.AtPrime B (Q.comap f)]
-    [IsLocalization.AtPrime C Q] :
-    ∃ g : B →+* C, (∀ a, g (algebraMap A B a) = algebraMap A' C (f a)) ∧ Function.Surjective g ∧
-      RingHom.ker g = (RingHom.ker f).map (algebraMap A B) := by
-  have hM : (Q.comap f).primeCompl.map f = Q.primeCompl := by
-    ext b
-    refine ⟨?_, fun hb ↦ ?_⟩
-    · rintro ⟨a, ha, rfl⟩
-      exact ha
-    · obtain ⟨a, rfl⟩ := hf b
-      exact ⟨a, hb, rfl⟩
-  have : IsLocalization ((Q.comap f).primeCompl.map f) C := by
-    rw [hM]
-    infer_instance
-  exact ⟨IsLocalization.map C f (Q.comap f).primeCompl.le_comap_map,
-    fun a ↦ IsLocalization.map_eq _ a, IsLocalization.map_surjective_of_surjective _ _ _ hf,
-    IsLocalization.ker_map C f rfl⟩
-
 /-- **The local ring at a point of a smooth divisor.** For the divisor `f : A → A'` and a point
 `q` of codimension one of `A'`, the local ring `B` of `A` at the prime below `q` has dimension
 two, the divisor is a point `y₀` of `B`, and `B ⧸ p₀` is the local ring of `A'` at `q`: a discrete
@@ -175,7 +154,7 @@ theorem exists_point_localization {A A' F K : Type u} [CommRing A] [IsRegularLoc
       (maximalIdeal (B ⧸ y₀.asIdeal)).comap e = q.asIdeal ∧
       ∀ a, θ (algebraMap A' K a) = algebraMap _ (y₀.ResidueField F) (e a) := by
   let C := Localization.AtPrime q.asIdeal
-  obtain ⟨g, hg, hgs, hgk⟩ := exists_localization_surjective (B := B) (C := C) f hf q.asIdeal
+  obtain ⟨g, hg, hgs, hgk⟩ := IsLocalization.AtPrime.exists_map_surjective (B := B) (C := C) f hf q.asIdeal
   obtain ⟨π, hπ, hyπ⟩ := y.exists_prime_asIdeal_eq_span
   have hπ0 : algebraMap A B π ≠ 0 := (map_ne_zero_iff _ (IsLocalization.injective B
     (q.asIdeal.comap f).primeCompl_le_nonZeroDivisors)).2 hπ.ne_zero

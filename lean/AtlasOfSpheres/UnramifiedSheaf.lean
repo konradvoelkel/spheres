@@ -129,7 +129,7 @@ theorem map_residueFieldMap_mem (f : X ⟶ Y) {α : T.obj (Y.residueField (f η)
     T.map (f.residueFieldMap η).hom α ∈ T.unramified (generizationValuation hy h hne) := by
   rcases hα with e | ⟨hy', hne', hα⟩
   · refine T.map_mem_of_ord_eq_zero _ _ (fun u ↦ ?_) α
-    refine ord_eq_zero_of_forall_le_one _ _ (fun r ↦ ?_) u
+    refine Valuation.ord_eq_zero_of_forall_le_one _ _ (fun r ↦ ?_) u
     obtain ⟨b, rfl⟩ := generizationHom_surjective_of_eq (f.base.hom.map_specializes h) e r
     rw [residueFieldMap_generizationHom f h b]
     exact (generizationValuation_le_one_iff hy h hne _).2 ⟨_, rfl⟩
