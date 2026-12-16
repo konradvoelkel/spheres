@@ -48,3 +48,8 @@ test("BibTeX text: accents, the atlas's Greek letters; release and date helpers"
   assert.equal(releaseText("v1.0.0+3"), "v1.0.0+3");
   assert.equal(today(new Date(2026, 0, 5)), "2026-01-05");
 });
+
+test("a backslash in a URL does not escape the escapes of the BibTeX field", () => {
+  const t = citeMisc({ title: "T", authors: [{ family: "F" }] }, { key: "k", title: "t", url: "https://x.org/a\\#b", commit: "c" });
+  assert.ok(t.includes("\\url{https://x.org/a\\%5C\\#b}"), t);
+});

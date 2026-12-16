@@ -11,6 +11,7 @@
 // KaTeX's MathML, so that md.mjs can check every plain formula against KaTeX and fall back on any difference.
 
 import katex from "katex";
+import { htmlText } from "../assets/grid-core.js";
 
 // The italic correction KaTeX adds after a math-italic letter (margin-right, e.g. 0.13889em after F), as KaTeX writes it;
 // a subscript right after the letter is pulled back by it.
@@ -31,7 +32,7 @@ const italicSpan = (ch, src) => {
 // in visually hidden <u> elements (style.css ".ktx u"; short, since /open/ has thousands of scripts). Screen readers read
 // them too, as a reader of TeX would: "π underscore 61".
 const TX = (t) => `<u>${t}</u>`;
-const mark = (op, inner) => ([...inner.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, "x")].length > 1 ? `${TX(`${op}{`)}${inner}${TX("}")}` : `${TX(op)}${inner}`);
+const mark = (op, inner) => ([...htmlText(inner).replace(/&[a-z#0-9]+;/g, "x")].length > 1 ? `${TX(`${op}{`)}${inner}${TX("}")}` : `${TX(op)}${inner}`);
 // scripts are set at 0.7 of the size around them (style.css): a length of the outer size in their own em
 const inScript = (em) => +(em / 0.7).toFixed(4);
 

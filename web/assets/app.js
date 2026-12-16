@@ -1,7 +1,7 @@
 // Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
 // table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, leanShown, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, leanShown, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, sitePath } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { mountMap } from "./gridmap.js";
@@ -937,6 +937,8 @@ function initCopy() {
 const idx = (o) => Object.entries(o || {}).map(([k, x]) => `${k}=${x}`).join(",");
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const lookup = () => JSON.parse(document.getElementById("lookup")?.textContent || '{"atlases":{},"bases":{},"items":{}}');
+// A link to an item of the lookup, [url, title, kind].
+const itemLink = (it) => { const a = el("a", null, it[1]); a.href = sitePath(it[0]); return a; };
 
 // ---------- expert votes (SPEC §14.3) ----------
 // One vote per browser and statement: a random token, made on the first click and kept in this
@@ -1042,7 +1044,7 @@ function initContribute() {
   const it = q.get("item") && L.items[q.get("item")];
   if (it) {
     const p = document.getElementById("started-from");
-    const a = el("a", null, it[1]); a.href = it[0];
+    const a = itemLink(it);
     p.append("You came from ", a, ` (${it[2]}). Everything below can be changed.`);
     p.hidden = false;
     // from /dissent/: say what settles it (the moderator amends the dissent entry by its id)
@@ -1100,7 +1102,7 @@ async function initSubmissions() {
       const dl = el("dl", "facts");
       const row = (k2, v) => { if (v == null || v === "") return; dl.append(el("dt", null, k2)); const dd = el("dd"); dd.append(v); dl.append(dd); };
       row("Where", where || "not specified");
-      if (s.item) { const it = L.items[s.item]; if (it) { const a = el("a", null, it[1]); a.href = it[0]; row("Starting from", a); } else row("Starting from", s.item); }
+      if (s.item) { const it = L.items[s.item]; if (it) { const a = itemLink(it); row("Starting from", a); } else row("Starting from", s.item); }
       row("Reference", s.reference);
       row("Identifier", s.ref_id);
       row("Locator", s.locator);
@@ -1113,7 +1115,7 @@ async function initSubmissions() {
         s.applied.forEach(([act, coll, id], i) => {
           if (i) span.append(", ");
           const it = L.items[id];
-          if (it) { const a = el("a", null, it[1]); a.href = it[0]; span.append(`${act === "add" ? "added" : "amended"} `, a); }
+          if (it) { const a = itemLink(it); span.append(`${act === "add" ? "added" : "amended"} `, a); }
           else span.append(`${act === "add" ? "added" : "amended"} ${coll}/${id}`);
         });
         row("Became", span);
@@ -1152,7 +1154,7 @@ async function initVoteList() {
     const it = L.items[base];
     const li = el("li");
     const p = el("p");
-    if (it) { const a = el("a", null, it[1]); a.href = it[0]; p.append(a); } else p.append(el("code", null, base));
+    if (it) { const a = itemLink(it); p.append(a); } else p.append(el("code", null, base));
     if (cell) p.append(` (value at ${cell})`);
     p.append(" ", el("span", "badge", `${g.open.length} ${kind === "confirm" ? "confirmations" : "open"}`));
     if (g.resolved.length) p.append(" ", el("span", "badge", `${g.resolved.length} resolved`));

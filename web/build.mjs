@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { fitTables } from "./lib/tables.mjs";
 import { familyOf, board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
-import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
+import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine, htmlText } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { factsOf, guessOf, contradiction, fgOfTex } from "./lib/guess.mjs";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
@@ -200,7 +200,7 @@ const descText = (s) => s.replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => {
 /** Plain <sub>/<sup> in a page's HTML (π<sub>17</sub>(S<sup>10</sup>) on the group pages) with TeX's _ and ^ before them in
  *  hidden <u class="tx"> (style.css), as plainmath.mjs writes its formulas: extracted text reads π_{17}(S^{10}), not
  *  "π17(S10)" (SEO audit 2026-12-07). A script that already starts with such a mark is left alone. */
-const scriptMark = (op, x) => ([...x.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, "x")].length > 1
+const scriptMark = (op, x) => ([...htmlText(x).replace(/&[a-z#0-9]+;/g, "x")].length > 1
   ? `<u class="tx">${op}{</u>${x}<u class="tx">}</u>` : `<u class="tx">${op}</u>${x}`);
 const markScripts = (html) => html.replace(/<(sub|sup)>(?!<u)([\s\S]*?)<\/\1>/g, (m, t, x) => `<${t}>${scriptMark(t === "sub" ? "_" : "^", x)}</${t}>`);
 /** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */

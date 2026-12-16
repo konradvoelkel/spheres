@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, FILTERS } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, htmlText, sitePath, FILTERS } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -179,4 +179,16 @@ test("bounds: one line, the bare 'nonzero' left out when the note says it (audit
   assert.equal(boundsLine(true, ["contains Z/3"], null), "nonzero; contains Z/3");
   assert.equal(boundsLine(false, ["contains Z/3", "surjects onto Z/2"], "note"), "contains Z/3; surjects onto Z/2 — note");
   assert.equal(boundsLine(false, [], null), "");
+});
+
+test("htmlText: tags out, no < left, whatever comes in", () => {
+  assert.equal(htmlText('π<sub>3</sub>(S<sup class="a">2</sup>) &lt; x'), "π3(S2) &lt; x");
+  assert.equal(htmlText("a<b>b</b>c", { gap: " " }), "a b c");
+  for (const s of ["<scr<b>ipt>x", "<<b>script>x", "<scr<scriptipt>", "a < b", "x<script"]) assert.ok(!htmlText(s).includes("<"), s);
+  assert.equal(htmlText("a<style>b{}</style>c<SCRIPT src=x>d</script>e", { skip: ["style", "script"] }), "ace");
+});
+
+test("sitePath: always a path on this site", () => {
+  for (const p of ["/", "/classical-stable/e/x/", "/open/#cell-a-1"]) assert.equal(sitePath(p), p);
+  for (const p of ["javascript:alert(1)", "//example.org/x", "/\\\\example.org", "https://example.org"]) assert.match(sitePath(p), /^\/[^/\\]/);
 });

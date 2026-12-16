@@ -225,9 +225,37 @@ export function mergePrimes(props, title) {
  * π₂₆(S²) read "nonzero — nonzero (Ivanov–Mikhailov–Wu, Theorem 1) …" (audit A2, 2026-12-08).
  */
 export function boundsLine(nz, items, note, noteText = note) {
-  const says = nz && /^\s*non-?zero\b/i.test(String(noteText || "").replace(/<[^>]*>/g, ""));
+  const says = nz && /^\s*non-?zero\b/i.test(htmlText(noteText || ""));
   if (says) return items.length ? `${note}; ${items.join("; ")}` : note;
   const parts = [...(nz ? ["nonzero"] : []), ...items];
   if (!note) return parts.join("; ");
   return parts.length ? `${parts.join("; ")} — ${note}` : note;
 }
+
+/**
+ * The text of a piece of the site's own HTML, entities left as they are. A scan and not a regular expression: removing
+ * tags with one replace can join what is left into a new tag; here no "<" is ever in the result. gap stands in place of
+ * each tag; the elements named in skip (lower case) are left out with their content.
+ */
+export function htmlText(html, { gap = "", skip = [] } = {}) {
+  const s = String(html);
+  let out = "", i = 0;
+  for (;;) {
+    const a = s.indexOf("<", i);
+    if (a < 0) return out + s.slice(i);
+    out += s.slice(i, a) + gap;
+    const b = s.indexOf(">", a);
+    if (b < 0) return out;
+    i = b + 1;
+    const name = /^[a-z][a-z0-9]*/i.exec(s.slice(a + 1, b))?.[0].toLowerCase();
+    if (skip.includes(name)) {
+      const end = s.indexOf(`</${name}`, i);
+      if (end < 0) return out;
+      i = end;
+    }
+  }
+}
+
+/** A path on this site as a link target: whatever comes in, the result starts with exactly one "/", so it is neither a
+ *  script URL nor another host. */
+export const sitePath = (u) => "/" + String(u).replace(/^[/\\]+/, "");

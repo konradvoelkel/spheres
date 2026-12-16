@@ -4,6 +4,7 @@
 import katex from "katex";
 import { readFileSync } from "node:fs";
 import { plainTex, compareShape } from "./plainmath.mjs";
+import { htmlText } from "../assets/grid-core.js";
 
 const MACROS = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
 const cache = new Map();
@@ -114,7 +115,7 @@ export function inline(src, where = "") {
 }
 
 export function slug(s) {
-  return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return htmlText(String(s).toLowerCase()).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 /** Block markdown. `vars` replaces {{name}} before parsing; a leftover {{...}} is an error.

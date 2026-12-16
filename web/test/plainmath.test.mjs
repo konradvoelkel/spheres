@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import katex from "katex";
 import { readFileSync } from "node:fs";
 import { plainTex, compareShape } from "../lib/plainmath.mjs";
+import { htmlText } from "../assets/grid-core.js";
 import { tex, allowBreaks, unNot } from "../lib/md.mjs";
 
 const M = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
@@ -27,7 +28,7 @@ test("plainmath: what it does not read is left to KaTeX", () => {
 });
 
 test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around longer scripts), ≠ as one character", () => {
-  const text = (s) => plainTex(s, M).html.replace(/<[^>]*>/g, "");
+  const text = (s) => htmlText(plainTex(s, M).html);
   assert.equal(text("\\pi^s_{61}=0"), "π^s_{61}=0");
   assert.equal(text("\\pi_{3}(S^2)"), "π_3(S^2)");
   assert.equal(text("\\operatorname{char}k\\neq2"), "chark≠2");

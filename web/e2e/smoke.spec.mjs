@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { htmlText } from "../assets/grid-core.js";
 
 const OWN = (u, base) => new URL(u).host === new URL(base).host;
 
@@ -511,7 +512,7 @@ test("titles and descriptions: the value first, the searched words, no echo of t
   expect(zp).not.toBe(z);
   expect(zp).toContain("Spec ℤ₍ₚ₎");
   // headings carry the title's statement (the atlas's own words, "The 61-stem is trivial", were left in them)
-  const h1Of = (html) => unEsc(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]*>/g, ""));
+  const h1Of = (html) => unEsc(htmlText(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]));
   expect(h1Of(await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text())).toMatch(/^π₆₁ˢ = 0: the 61st stable homotopy group of spheres/);
   for (const a of ["classical-unstable", "classical-stable", "motivic-stable", "c2-stable", "eta-periodic", "etale"]) {
     const html = await (await request.get(`/${a}/`)).text();
@@ -1529,8 +1530,7 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
 
 // The words of a page as a text extractor takes them from the HTML: every element's text, folded or visually hidden
 // ones included, without KaTeX's TeX annotations, scripts and templates.
-const extractedWords = (html) => html.replace(/<annotation\b[\s\S]*?<\/annotation>/g, "").replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "")
-  .replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+const extractedWords = (html) => htmlText(html, { gap: " ", skip: ["annotation", "script", "style", "template"] }).split(/\s+/).filter(Boolean).length;
 
 // SEO audit 2026-12-07, fix 10: "In the other atlases" was 55 % of π₆₁ˢ's page (one line per cell, four rules for
 // p = 2, 3, 5, 7 on each). One line per map and recorded rule set, the primes merged, the bare links folded.
