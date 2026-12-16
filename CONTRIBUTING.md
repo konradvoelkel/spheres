@@ -59,11 +59,12 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
 ## Code
 
 The site is generated: `scripts/` (Python 3.14, `uv`) checks the data and builds a bundle, `web/build.mjs` (Node)
-renders the static site, `service/` is the write path (form, moderation, votes), `lean/` holds the Lean statements.
+renders the static site (one module per subject in `web/site/`, the browser's part in `web/assets/`), `service/` is the write path (form, moderation, votes), `lean/` holds the Lean statements.
 `README.md` has the architecture in one paragraph and `SPEC.md` the details; section numbers there are stable, so
 cite them in a pull request.
 
-Please keep to what is there: ruff and mypy `strict` for Python, contracts on the pure core (`SPEC.md` §15), no
+Please keep to what is there: ruff and mypy `strict` for Python, prettier's style for JavaScript and CSS
+(`.prettierrc.json`; prettier itself is not a dependency), contracts on the pure core (`SPEC.md` §15), no
 request to another server from the site, no new dependency without a reason in the pull request (every dependency
 is pinned, and `THIRD_PARTY_NOTICES.md` and `service/requirements.txt` are regenerated from the lockfiles). Changes
 to lockfiles, workflows or the build are read line by line before a merge, so keep them in a pull request of their
