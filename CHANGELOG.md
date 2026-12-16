@@ -7,6 +7,19 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - The release of what stands below down to `v0.5.0`; the entry for readers is on `/news/`.
 
+## 2026-12-16 — The code taken apart and put in order: Python, JavaScript, Lean
+
+- Nothing a reader sees changed: every page and data file is byte-identical, and the statements in Lean are the same (names, types and
+  axioms compared with the state before).
+- JavaScript: the site's generator is in modules under `web/site/` (it was one file of 3,100 lines), the browser's part in
+  `web/assets/` (`app.js` had 1,650 lines), in prettier's format at 120 characters. The head of a page names the modules it loads, so the
+  grid is there sooner than before on a slow connection.
+- Python: the validator's checks, the Lean renderer, the literature program and the bundle's build in smaller modules and functions;
+  ruff checks more (simplifications, time zones, paths, the complexity of a function).
+- Lean: no hand-written proof is longer than 100 lines (the longest had 545), no hand-written line longer than 100 characters.
+- Mistakes found on the way and fixed: a selected cell without a value had no frame; the value `Z_p/0` hung the validator and the
+  moderation's check; `frontier.py` compared rounded with unrounded scores, so that the base it named for a cell could be a worse one.
+
 ## 2026-12-16 — The documents consolidated, before v0.6.0
 
 - The notes that are done are in `research/archive/` (the Lean milestones that replaced the placeholders, the K-theory sheaves, the Stacks
