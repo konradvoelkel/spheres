@@ -35,7 +35,7 @@ function openTarget() {
 openTarget();
 addEventListener("hashchange", openTarget);
 
-// Pages whose items are lines that open (build.mjs, foldRow): "Open all" opens every line, and all are open on paper.
+// Pages whose items are lines that open (web/site/frame.mjs foldRow): "Open all" opens every line, and all are open on paper.
 const rows = [...document.querySelectorAll("details.row")];
 const all = document.querySelector("button[data-fold-all]");
 if (all) {

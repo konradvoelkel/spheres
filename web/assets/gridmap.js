@@ -220,7 +220,7 @@ export function mountMap(wrap, table, cover = null) {
   }
 
   const whole = () => ({ z: minZ, tx: offX(minZ), ty: offY(minZ) });
-  // The start: zoom 1 with the start cell (build.mjs, data-start: π_n(S^n) of the smallest sphere, or stem 0) in the
+  // The start: zoom 1 with the start cell (web/site/explorer.mjs, data-start: π_n(S^n) of the smallest sphere, or stem 0) in the
   // middle of the view; without one the bottom left, where the rows and columns begin (rows run top-down).
   function start() {
     const td = table.querySelector("td[data-start]");

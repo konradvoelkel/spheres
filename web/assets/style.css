@@ -600,7 +600,7 @@ table.plain td {
   overflow-x: auto;
 }
 
-/* A table page's values as the source lays them out (build.mjs valuesMatrix): rows n, columns k */
+/* A table page's values as the source lays them out (web/site/pages/items.mjs valuesMatrix): rows n, columns k */
 table.values-matrix {
   width: auto;
 }
@@ -2066,7 +2066,7 @@ table.data-files td:nth-child(n + 3) {
 }
 
 /* The subnavigation of /open/, /lean/, /notes/ and /dissent/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
-   plain links to the page's sections, below the main menu. Only a row of sister pages (GROUPS in build.mjs) marks the current one. */
+   plain links to the page's sections, below the main menu. Only a row of sister pages (GROUPS in web/site/frame.mjs) marks the current one. */
 nav.lcars.subnav {
   margin: 0.2rem 0 0.8rem;
 }
@@ -2177,7 +2177,7 @@ nav.lcars.subnav .lc:active span + span {
     color: inherit;
   }
 }
-/* Items of a long list, each a line that opens (build.mjs, foldRow). */
+/* Items of a long list, each a line that opens (web/site/frame.mjs foldRow). */
 details.row {
   border-bottom: 1px solid var(--line);
 }

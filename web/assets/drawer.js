@@ -1,0 +1,332 @@
+// What the drawer says of a cell. Order (UX review 2026-12-04): value and source, then the other atlases, then the
+// statement and its citations, then the notes, collapsed to their first sentence.
+// `view` is the Explorer (explorer.js); every formula comes from its data module D, typeset by our own build.
+import { linksBlock } from "./cell-links.js";
+import { citeMisc, citePlain, texPlain, today } from "./cite.js";
+import { coefView, coefWords, groupHtml, tensorWords } from "./coef.js";
+import { button, copyText, el, esc, idx, typeset } from "./dom.js";
+import { boundsLine, parseState } from "./grid-core.js";
+import { WRITE } from "./votes.js";
+import { derivedWords, hypWords, ORIGIN, STATUS_LABEL, valueMark } from "./words.js";
+
+const titleOf = (D, id) => D.items[id]?.title || id;
+const sourceOf = (D, v) => `${ORIGIN[v.o]}: ${titleOf(D, v.i)}`;
+const verifiedBy = (D, v) => v.vf.replace("_", " ") + (D.items[v.i]?.vb ? " by Claude" : "");
+
+/** The drawer's content for the cell c, where the grid shows the value v, or `filled`, a completion computed from the
+ *  integral value (SPEC §13.21), or nothing. */
+export function drawerBody(view, c, v, filled) {
+  const { D, st } = view;
+  const facts = new Facts();
+  facts.row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
+  facts.row("On one page", groupPageLink(D, c));
+  if (v) valueRows(view, facts, v);
+  else if (filled) filledRows(view, facts, filled);
+  else facts.row("Value", "nothing catalogued in this atlas yet");
+  // Constraints without a value (exponent rules, SPEC §2.4.1), for the base shown.
+  for (const [rule, text, status, bases] of c.x || [])
+    if (bases.includes(st.base)) facts.row("Exponent", `${text} (${titleOf(D, rule)}; ${STATUS_LABEL[status]})`);
+  if (!filled && (!v || v.st === "open_unknown")) facts.row("Wild guess", wildGuess(view, c));
+  // An open cell links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07), where its guess
+  // and the other atlases stand too.
+  if (c.op)
+    facts.row(
+      "Open problems",
+      el("a", { href: `${D.openPath}#cell-${D.atlas}-${c.id}` }, "this cell among the open cells →"),
+    );
+  return [
+    facts.dl,
+    WRITE ? actions(view, c, v) : null,
+    c.links.length ? linksBlock(view, c) : null,
+    ...(v ? itemParts(D, v) : []),
+    ...noteParts(c),
+    ...dissentParts(c),
+    citeCell(D, c, st),
+  ].filter(Boolean);
+}
+
+/** The list of facts: a name and what is known. A missing fact has no row. */
+class Facts {
+  dl = el("dl");
+
+  /** A fact as text and nodes. */
+  row(name, ...value) {
+    if (value.some((x) => x != null)) this.dl.append(el("dt", null, name), el("dd", null, ...value));
+  }
+
+  /** A fact with formulas. */
+  html(name, html) {
+    this.dl.append(el("dt", null, name), typeset("dd", null, html));
+  }
+}
+
+/** The page of this cell's sphere or stem: every group with value, status and source (web/site/group-index.mjs). */
+function groupPageLink(D, c) {
+  const url = D.gp && D.gp.urls[c[D.gp.from]?.[D.gp.key]];
+  if (!url) return null;
+  return D.gp.what === "sphere"
+    ? el("a", { href: `${url}#pi-${c.s.i}` }, "every group of this sphere, with its source →")
+    : el("a", { href: url }, "this stem on a page of its own →");
+}
+
+function valueRows(view, facts, v) {
+  const { D, st } = view;
+  // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)
+  const partial = st.coef === "Z" && !!v.lz;
+  const localization = v.lz ? esc(v.lz.w) + (v.lzn ? `. ${v.lzn}` : "") : "";
+  if (partial) {
+    facts.row("Value", "not catalogued integrally");
+    facts.html("Localized value", `${esc(valueMark(v.lz))}: ${D.html[v.h]} — ${localization}`);
+  } else {
+    facts.html("Value", D.html[v.h]);
+    if (v.lz) facts.html("Localized", localization);
+  }
+  // the grid cell shows a long value by prime as its invariant factors; the drawer names both (Konrad, 2026-12-07)
+  if (v.ch !== undefined) facts.html("In the grid", `${D.html[v.ch]} (invariant factors: the same group)`);
+  // the source's own writing where the site shows the group tidied (summands merged and ordered by prime, a
+  // cell symbol replaced by its value)
+  if (v.hp !== undefined) facts.html("As printed", `${D.html[v.hp]} (as the source writes it)`);
+  if (v.rd) facts.html("Read from", v.rd.map((read) => readFrom(D, read)).join("; "));
+  if (v.fallback) facts.row("Note", "No value on sections recorded; this is the sheaf.");
+  if (v.d) facts.row("Derived", derivedWords(v.d, D.levels));
+  const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
+  facts.html("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""));
+  facts.row("Status", STATUS_LABEL[v.st] + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
+  // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
+  facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
+  facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
+  if (v.note) facts.row("How", v.note);
+  facts.row("Lean", ...leanWords(D, v));
+  if (v.ct) facts.html("Sources of this cell", v.ct);
+  if (v.al) facts.row("All values here", allValues(D, v));
+  coefRows(view, facts, v);
+  if (v.bd || v.cb) facts.html("Known", boundsText(D, v.bd || [[], [], null, 0], v.cb));
+}
+
+/** "π₃ = ℤ/24 (its item)": a symbol of the value that another item evaluates. */
+function readFrom(D, [symbol, value, by]) {
+  const title = esc(titleOf(D, by));
+  const url = D.items[by]?.url;
+  return `${D.html[symbol]} = ${D.html[value]} (${url ? `<a href="${esc(url)}">${title}</a>` : title})`;
+}
+
+/** The value's statement in Lean, or its item's. An item page has its statements under #lean, a table its own Lean page
+ *  (item.lu); a map rule's url is already an anchor on /maps/, and its statement sits on /lean/ (leanAnchor in
+ *  web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07). */
+function leanWords(D, v) {
+  const item = D.items[v.i];
+  if (!item?.url) return [];
+  const isAnchor = item.url.includes("#");
+  if (v.lq && !isAnchor)
+    return [el("a", { href: `${item.lu || item.url}#${v.lq}` }, "this cell's statement in Lean 4"), ", proved"];
+  if (!item.ln) return [];
+  const href = isAnchor ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : item.lu || `${item.url}#lean`;
+  return [el("a", { href }, `${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4`)];
+}
+
+/** The coefficients view in the drawer: what the cell shows there and why (SPEC §13.15). */
+function coefRows({ D, st }, facts, v) {
+  const cv = coefView(v, st.coef, st.p, D.chars?.[st.base]);
+  if (!cv) return;
+  const completed = st.coef === "comp";
+  facts.row("Coefficients", coefWords(st.coef, st.p));
+  if (cv.kind === "proved") facts.html("Proved for this localization", `${D.html[cv.x.h]} — ${esc(sourceOf(D, cv.x))}`);
+  if (cv.computed || cv.kind === "computed") {
+    const integral = cv.kind === "computed" ? cv.x : cv.from;
+    facts.html(
+      "Computed by the atlas",
+      `${groupHtml(cv.g || cv.computed)} — the integral value ${D.html[integral.h]} ` +
+        `${esc(tensorWords(st.coef, st.p))} (${esc(STATUS_LABEL[integral.st])}; ${esc(sourceOf(D, integral))})`,
+    );
+    if (completed)
+      facts.row(
+        "Note",
+        `This is the group functor applied to the integral group. It is the group of the ${st.p}-completed ` +
+          `sphere when the group one degree lower is finitely generated too (no Hom(ℤ/${st.p}^∞, π_{n−1}) term); ` +
+          "the atlas does not check that here.",
+      );
+  }
+  if (cv.warn)
+    facts.row(
+      "Warning",
+      "The proved value differs from the integral value localized (as W068 would say). One of them is wrong, or " +
+        "the localizations are not the same.",
+    );
+  if (cv.kind === "none") {
+    facts.row(
+      "Not computed",
+      `${cv.why}. ${cv.x ? "The cell shows the integral value." : "The cell shows nothing in this view."}`,
+    );
+    if (completed)
+      facts.row(
+        "Note",
+        `Completing the sphere and completing this group may differ: π_n of the ${st.p}-completion sits between ` +
+          `Ext(ℤ/${st.p}^∞, π_n) and Hom(ℤ/${st.p}^∞, π_{n−1}) (Ext and lim¹ terms), which is π_n ⊗ ℤ_${st.p} only ` +
+          "for finitely generated groups.",
+      );
+  }
+}
+
+function filledRows({ D, st }, facts, { x, g, p }) {
+  facts.row("Value", `nothing recorded on this base (${D.baseLabels[st.base]})`);
+  facts.html(
+    "Computed by the atlas",
+    `${groupHtml(g)} — the ${p}-completion of the integral value ${D.html[x.h]} ` +
+      `(${esc(STATUS_LABEL[x.st])}; ${esc(sourceOf(D, x))})`,
+  );
+  facts.row(
+    "Note",
+    `For a finitely generated group this is its ${p}-primary part (a ℤ becomes ℤ_${p}). It is ` +
+      `the group of the ${p}-completed sphere when the group one degree lower is finitely generated too, ` +
+      "as it is for spheres; the integral base has the source.",
+  );
+}
+
+/** The wild guess of a cell without a known value (empty, or open_unknown) on the base and level shown, last, after
+ *  everything that is known (Konrad, 2026-12-07: in the drawer instead of a hover-only button over the grid). Muted,
+ *  with the die ⚂ and the words "not mathematics", never in the colours of a value (as on /open/). */
+function wildGuess({ D, st }, c) {
+  const guess = c.g?.[`${st.level}|${st.base}`];
+  if (!guess) return null;
+  const value = typeset("span", "guess-val", D.html[guess[0]]);
+  value.append(el("span", { className: "glyph", "aria-hidden": "true" }, "⚂")); // a die: not "?", which means open
+  return el("p", "open-guess", value, " ", el("span", "legend", `not mathematics: ${D.why[guess[1]]}`));
+}
+
+/** "nonzero; contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note,
+ *  nonzero]. combined (audit B2): [ℤ/N, its summands by prime, the items] where the open values' bounds at single primes
+ *  combine (combinedBound in web/lib/groups.mjs); each bound with its source stays listed under "All values here". */
+function boundsText(D, [contains, onto, note, nonzero], combined = null) {
+  const together = combined
+    ? [
+        `contains ${D.html[combined[0]]} = ${D.html[combined[1]]} <span class="legend">(the bounds of ` +
+          `${combined[2].length} results under “All values here” together)</span>`,
+      ]
+    : [];
+  return boundsLine(
+    !!nonzero,
+    [...together, ...contains.map((i) => `contains ${D.html[i]}`), ...onto.map((i) => `surjects onto ${D.html[i]}`)],
+    note,
+  );
+}
+
+/** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
+ *  decides the order (SPEC §13.11); the first is the one the grid shows. */
+const allValues = (D, v) =>
+  el("ol", "all-values", otherValue(D, v, v, true), ...v.al.map((x) => otherValue(D, v, x, false)));
+
+function otherValue(D, shown, x, first) {
+  // an open value with bounds says what is known instead of a bare "?" (the image of J in stem 23: ℤ/65520)
+  const hasBounds = !first && x.bd && (x.bd[0].length || x.bd[1].length);
+  const nonzero = !first && x.nz;
+  const value = hasBounds ? boundsText(D, [x.bd[0], x.bd[1], null]) : nonzero ? "≠ 0" : D.html[x.h];
+  // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
+  const isBound = x.st === "open_unknown" && (hasBounds || nonzero);
+  const status = !isBound
+    ? STATUS_LABEL[x.st]
+    : shown.st === "open_unknown"
+      ? "bound only"
+      : "bound only; the group is the value above";
+  const item = D.items[x.i];
+  const derived = x.d && derivedWords(x.d, D.levels);
+  return el(
+    "li",
+    null,
+    typeset("span", null, value),
+    ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${status}, ${verifiedBy(D, x)}` +
+      `${x.lq ? "; proved in Lean" : ""}; ${ORIGIN[x.o]}: `,
+    item?.url ? el("a", { href: item.url }, item.title) : titleOf(D, x.i),
+    x.via ? ` (via ${titleOf(D, x.via)})` : null,
+    derived ? `; ${derived}` : null,
+    x.rq ? `; only with ${hypWords(D, x)}` : null,
+  );
+}
+
+/** "Add information" for this cell, and the votes on the value's item. */
+function actions({ D, st }, c, v) {
+  const q = new URLSearchParams();
+  const about = { atlas: D.atlas, target: idx(c.t), source: idx(c.s), base: st.base, item: v?.i };
+  for (const [k, x] of Object.entries(about)) if (x) q.set(k, x);
+  const p = el("p", "actions", el("a", { href: `/contribute/?${q}`, className: "button" }, "Add information"));
+  if (v && v.o !== "transport" && !v.o.startsWith("rule"))
+    p.append(" ", el("span", { className: "votes", "data-vote-key": v.o === "table" ? `${v.i}#${c.id}` : v.i }));
+  return p;
+}
+
+const template = (id) => document.getElementById(id);
+const copyOf = (tpl) => tpl.content.cloneNode(true);
+
+/** The statement with its citations (a template of the page), and the way to the item's page. */
+function itemParts(D, v) {
+  const tpl = template(`item-${v.i}`);
+  const item = D.items[v.i];
+  return [tpl && copyOf(tpl), item?.url && el("p", null, el("a", { href: item.url }, `Open the ${item.kind} page →`))];
+}
+
+const NOTE_HEADINGS = {
+  numerology: "Why this number?",
+  interpretation: "What it means",
+  beyond: "Beyond the atlas",
+  problem: "Problems about this cell",
+};
+
+/** The cell's own notes, then those of the cells suspension carries it to isomorphically, marked so; by kind. */
+function noteParts(c) {
+  const notes = [...(c.n || []).map((id) => [id, false]), ...(c.vn || []).map((id) => [id, true])]
+    .map(([id, viaSuspension]) => [template(`note-${id}`), viaSuspension])
+    .filter(([tpl]) => tpl);
+  return Object.entries(NOTE_HEADINGS).flatMap(([kind, heading]) => {
+    const copies = notes
+      .filter(([tpl]) => tpl.dataset.kind === kind)
+      .map(([tpl, viaSuspension]) => {
+        const note = copyOf(tpl);
+        if (viaSuspension) note.querySelector("summary")?.prepend(el("span", "legend via", "via suspension "));
+        return note;
+      });
+    return copies.length ? [el("h3", null, heading), ...copies] : [];
+  });
+}
+
+/** Dissent about this cell (SPEC §13.14, the errata collection): one line each, linked to /dissent/. */
+function dissentParts(c) {
+  const errata = (c.er || []).map((id) => template(`erratum-${id}`)).filter(Boolean);
+  return errata.length ? [el("h3", null, "Dissent"), ...errata.map(copyOf)] : [];
+}
+
+/** "Cite this cell" (cite.js; UX review 2026-12-06): the cell by atlas, base and indices, its stable address, release,
+ *  commit and today's date, as text and as BibTeX, each with a copy button. Collapsed: the drawer is about the
+ *  mathematics first. */
+function citeCell(D, c, st) {
+  const X = JSON.parse(document.getElementById("cite-data")?.textContent || "null");
+  const box = el("details", "cite-cell");
+  if (!X) return box;
+  // the group as TeX (π_{6,4}(S^{3,2})): the cell's title TeX, since its HTML may be plain (no KaTeX annotation, M10)
+  const group = c.tt || c.id;
+  const query = st.base === parseState("", D).base ? "" : `?base=${encodeURIComponent(st.base)}`;
+  const args = {
+    key: `spheres:${D.atlas}:${c.id}`,
+    url: `${X.origin}${X.path}${query}#cell=${c.id}`,
+    release: X.release,
+    commit: X.commit,
+    date: X.date,
+    accessed: today(),
+  };
+  const text = citePlain(X.cite, { ...args, title: `${texPlain(group)} over ${D.baseLabels[st.base]}, ${X.atlas}` });
+  const bibtex = citeMisc(X.cite, { ...args, title: `$${group}$ over ${X.bases[st.base] || st.base}, ${X.atlasTex}` });
+  const id = `cite-cell-${c.id}`;
+  box.append(
+    el("summary", null, "Cite this cell"),
+    el("p", "legend", "Cite the sources first (above); this points readers to the atlas's cell as of this release."),
+    el("p", { className: "cite-plain", id: `${id}-txt` }, text),
+    el("pre", { id }, bibtex),
+    el(
+      "p",
+      null,
+      button("Copy BibTeX", (ev) => copyText(ev.currentTarget, bibtex)),
+      " ",
+      button("Copy as text", (ev) => copyText(ev.currentTarget, text)),
+      " ",
+    ),
+  );
+  return box;
+}

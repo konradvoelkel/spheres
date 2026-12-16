@@ -155,7 +155,7 @@ export const linkCellId = (l) => l.url.slice(l.url.indexOf("#cell=") + 6);
  * (stabilization: many unstable cells over one stem) or when two maps go the same way (complex and real realization).
  * Ranked, in order: the cell this one was reached from (`last`: a round trip comes back where it started); a map that starts
  * from the base shown here (real realization over ℝ); the map's rank (stabilization, then complex realization or
- * underlying, then the others; `l.r` from build.mjs MAP_RANK); the same value as the cell shown here; the smallest indices
+ * underlying, then the others; `l.r` from web/site/console.mjs MAP_RANK); the same value as the cell shown here; the smallest indices
  * (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
  */
 export function correspond(cell, variant, st, to, last = null) {
@@ -239,7 +239,7 @@ export function cellShows(cell, st, fill) {
 /**
  * What a link knows about its map, with rules that differ only in the completion prime merged (batch 1 of 2026-12-06:
  * the τ-local region after 2-, 3-, 5- and 7-completion made one link four lines long). props: [[what, by]] from
- * build.mjs; title(by): the item's title. Returns [{what, by}] for a single property and
+ * the grid data (web/site/explorer.mjs); title(by): the item's title. Returns [{what, by}] for a single property and
  * [{what: "… (after p-completion)", title (the shared title without its prime), primes: [[p, by]]}] for a merged group.
  * Only properties of the form "X (after N-completion)" whose items' titles agree once the prime is cut off are merged.
  */

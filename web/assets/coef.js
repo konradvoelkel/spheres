@@ -136,7 +136,7 @@ const sameFg = (a, b) =>
   JSON.stringify([...a[1]].sort((x, y) => x - y)) === JSON.stringify([...b[1]].sort((x, y) => x - y)) &&
   JSON.stringify([...(a[2] || [])].sort()) === JSON.stringify([...(b[2] || [])].sort());
 
-/** Does a value's localization mark (lz from build.mjs: k "completion" | "inversion" | "rationalization", at) say it is
+/** Does a value's localization mark (lz from web/site/console.mjs locMark: k "completion" | "inversion" | "rationalization", at) say it is
  * proved for this view? */
 export function markMatches(lz, coef, p) {
   if (!lz) return false;
