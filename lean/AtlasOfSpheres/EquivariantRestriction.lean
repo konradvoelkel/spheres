@@ -204,8 +204,8 @@ theorem evalSouth_succ (b : ℕ) :
 theorem eq_pt_or_eq_southPole (x : RepSphere 0 0) :
     (x = pt 0 0 ∧ (toSphere x : RepSpace 0 0) (Sum.inr 0) = 1) ∨
       (x = southPole 0 0 ∧ (toSphere x : RepSpace 0 0) (Sum.inr 0) = -1) := by
-  have h := sum_sq_eq_one x
-  simp at h
+  have h : (toSphere x : RepSpace 0 0) (Sum.inr 0) = 1 ∨
+      (toSphere x : RepSpace 0 0) (Sum.inr 0) = -1 := by simpa using sum_sq_eq_one x
   refine h.imp (fun h ↦ ⟨ext_toSphere ?_, h⟩) fun h ↦ ⟨ext_toSphere ?_, h⟩ <;>
   · rintro (j | i)
     · exact j.elim0

@@ -370,7 +370,6 @@ theorem residue_mem_unramified_of_B5At [IsLocalRing A] (hB : T.B5At A F) {y₀ y
   change T.residue (y₁.valuation F) _ (y₁.ord_unit F π₁ hπ₁) h (x - w) = _
   rw [map_sub, hw₁, sub_zero]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The computation of pp. 57–58**: for two transversal divisors `y₀`, `y₁` and `α` in `M(A)`,
 if `s_z (s_{y₀} α) = 0` then `s_z (s_{y₁} α) = 0`. (B5) is used in both directions. -/
 theorem closedSpecialization_eq_zero [IsLocalRing A] (hB : T.B5At A F)

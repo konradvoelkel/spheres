@@ -139,7 +139,6 @@ instance (j : ℤ) (X : Scheme.{u}ᵒᵖ) : Small.{u} ((gw1ShiftedPresheaf j).ob
   small_GW1Shifted X.unop j
 
 -- As in `SmoothNisnevich.lean`: needed for the category instance of `SmSite S`.
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The sheaf `𝐆𝐖^{[j]}_1`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ GW^{[j]}_1(X)`. -/
 noncomputable def gw1ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=

@@ -220,7 +220,7 @@ def hoPushout (D : SmFtSite.DistSquare S) : SPsh S :=
 /-- The comparison map from the homotopy pushout of a distinguished square to `y X`. -/
 def hoPushoutπ (D : SmFtSite.DistSquare S) : hoPushout D ⟶ (rep S).obj D.X :=
   pushout.desc (mapCylπ _ ≫ (rep S).map D.j) ((rep S).map D.p) (by
-    erw [mapCylι_π_assoc, ← Functor.map_comp, ← Functor.map_comp, D.comm])
+    rw [mapCylι_π_assoc, ← Functor.map_comp, ← Functor.map_comp, D.comm])
 
 /-- The maps that the motivic localization inverts (Morel–Voevodsky; in this form Dugger–Hollander–
 Isaksen and Blander): the empty presheaf to the empty scheme, the homotopy pushout of a

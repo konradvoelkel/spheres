@@ -311,7 +311,6 @@ theorem value_of_coheight_eq_zero {x : X.left} (hx : Order.coheight x = 0)
     (α : S.sections X.left) : S.value x α = α.1 ⟨x, hx⟩ :=
   S.value_minimalPoint ⟨x, hx⟩ α
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **At a point with a discrete valuation ring the value is the specialization** `s_v`, the
 property by which Morel's Lemma 1.12 characterizes the restriction. -/
 theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
@@ -564,7 +563,6 @@ private theorem exists_covering_family {X : SmSite (Spec (CommRingCat.of k))} {T
   rw [e]
   exact T.downward_closed hh l'
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Sections over `Z` agree if they agree on what lies over a Nisnevich covering of `X`, for
 `Z ⟶ X`: the pullbacks of the covering are flat over `Z`. -/
 private theorem smPresheaf_hom_ext {E : AddCommGrpCat.{u}} {X Z : SmSite (Spec (CommRingCat.of k))}
@@ -598,7 +596,6 @@ private theorem smPresheaf_hom_ext {E : AddCommGrpCat.{u}} {X Z : SmSite (Spec (
     ext
     exact pullback.condition)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The presheaf on all morphisms is a Nisnevich sheaf**: the members of a Nisnevich covering
 are étale, so the sheaf condition is that of the flat presheaf. -/
 theorem isSheaf_smPresheaf :

@@ -170,7 +170,7 @@ theorem finrank_cotangentSpace_le [Module.Finite S (Ω[S⁄κ])]
         rw [RingHom.id_apply, Algebra.smul_def, hmul, hzero, smul_zero, add_zero,
           algebraMap_smul]
       map_one_eq_zero' := by
-        show δ 1 = 0
+        change δ 1 = 0
         rw [← map_one (algebraMap κ S), hzero]
       leibniz' := hmul }
   let f : ResidueField S ⊗[S] Ω[S⁄κ] →ₗ[ResidueField S] CotangentSpace S :=

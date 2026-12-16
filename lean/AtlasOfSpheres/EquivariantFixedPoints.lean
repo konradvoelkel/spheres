@@ -512,8 +512,7 @@ theorem toSphere_smash_sign_castSucc (x : RepSphere m n) (c : RepSphere 0 1) (i 
     simp [repIndex]
   have h2 : (smashIndex m n 0 1).symm (Sum.inr (Fin.castAdd 0 i)) = Sum.inl (Sum.inr i) := by
     rw [Equiv.symm_apply_eq]
-    simp [smashIndex]
-    exact Fin.ext rfl
+    exact congrArg Sum.inr (Fin.ext rfl)
   rw [h1, Option.map_some, h2]
   simp [toPSph_apply, repIndex]
 

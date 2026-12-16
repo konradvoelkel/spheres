@@ -101,7 +101,6 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The flag of a class that comes from a field inside `C` is that class. -/
 theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F₀) {n : ℕ} :
     ∀ {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalRing C] [Algebra k C]

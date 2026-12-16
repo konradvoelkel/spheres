@@ -205,7 +205,7 @@ theorem funDual_triangle_app (A : Arr P ⥤ C) (x : Arr P) :
     rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, ← op_comp]
     exact congrArg (fun g ↦ δ.D.map g.op) (δ.η.hom.naturality a).symm
   rw [e₁, e₂]
-  show (δ.η.hom.app (δ.D.obj (op (A.obj ((Arr.rev σ hσ).obj x).unop))) ≫ dd δ (δ.D.map b.op)) ≫
+  change (δ.η.hom.app (δ.D.obj (op (A.obj ((Arr.rev σ hσ).obj x).unop))) ≫ dd δ (δ.D.map b.op)) ≫
       δ.D.map ((dd δ a).op ≫ (δ.η.hom.app (A.obj ((Arr.rev σ hσ).obj x).unop)).op) =
     𝟙 (δ.D.obj (op (A.obj ((Arr.rev σ hσ).obj x).unop)))
   rw [δ.D.map_comp, ha, hb, Category.assoc, ← Category.assoc (δ.η.hom.app _), δ.triangle,
