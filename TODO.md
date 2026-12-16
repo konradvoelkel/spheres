@@ -23,32 +23,37 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
   models, beside `atlas.json`.
 
-### Search and phone (SEO audits of 2026-12-07 and 2026-12-09, 81/100; local reports in `private/`)
+### Search and phone (SEO audit of 2026-12-16, 80/100; local reports in `private/`)
 
-Look again first: the frame, the menu and the folded pages of 2026-12-16 came after both audits.
-
-- [ ] Speed: main-thread time on `/` and `/classical-unstable/` (Lighthouse TBT 550–680 ms; `gridmap.js` 439 ms, about 16k DOM nodes,
-  2,600 buttons, which also fill an agent's accessibility-tree cap): build the grid in chunks (`scheduler.yield`), delegated handlers,
-  a roving tabindex. Worked: TBT under 200 ms on mobile.
-- [ ] Phone: wide tables scroll sideways or are clipped without a cue (`/classical-unstable/s/10/`, `/lean/`,
-  `/classical-unstable/t/toda_unstable_table/` at 390 px); tap targets under 24 px.
+- [ ] Structured data: Google reports an error on 357 pages, the nested Datasets lack `description` (and `creator`, `license`): add them to
+  `atlasDatasetRef` and `siteDatasetRef` (`web/build.mjs`); no bare `@id` (Google resolves them only within a page). Tables and atlases:
+  version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`.
+- [ ] Sitemap `lastmod` from content changes only: the 283 sphere and stem pages carry the build date.
+- [ ] Stem titles with the value and the "N-stem" form ("π₃ˢ = ℤ/24: …"), set once in the generator; 42 descriptions over 160 characters.
+- [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
+  indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
+- [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,
+  20,000 elements), `/open/classical-unstable/` (34,000 elements): `content-visibility`, the module in bands, the grid in chunks. Worked: TBT
+  under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a window of the grid there would do (Konrad decides).
+- [ ] Extracted text: `u.tx` (`style.css`) is `position: absolute`, so programs that read the page get formulas in pieces; `font-size: 0` inline worked
+  in a test. The 480 formulas KaTeX renders read about three times.
+- [ ] Working notes in public text (task and decision numbers, "Entered on Konrad's word", file hashes, dpi, unlinked item ids): out of the
+  data's notes or rephrased, and a build check. Empty `h2.drawer-title` on 130 pages. `/news/` says the first release is still to come.
+- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
+  classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
+- [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
+  Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
+- [ ] `/lean/` names its proofs by group (π₃(S²)), not `n2_i3`, and before the counts.
 - [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
   textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
-  name the first source (data work). Locators in the classical sphere rows from stem 6 up.
-- [ ] Competing pages that should be named by their source and link each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the
-  20-stem; Mimura and Mimura–Mori–Oda where they cover the same cells. Motivic and C₂ sphere pages overlap (the cell chooser inside `<main>`).
-- [ ] Texts: 33 titles over 70 characters, 38 descriptions over 160; stem titles with the value and the "61-stem" form, set once in the
-  generator; internal ids and audit notes in public text, "τηϵand"; empty `h2.drawer-title` on 130 pages; thin technique pages; "Also written"
-  on the motivic and C₂ sphere pages; the 434 formulas KaTeX renders read about three times in extracted text (MathML and annotation).
-- [ ] For machines: sitemap `lastmod` from content changes only (340 of 655 carried the build date); `/favicon.ico`, a manifest; Datasets with
-  version, dates and keywords, a DataCatalog on `/data/`, DataDownload with name and size; the home page's JSON alternate is the
-  classical unstable cells, not `/data/cells.json`.
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files (the data files have it), a redirect for
-  `//about/` (answers 200), HSTS `includeSubDomains`, `security.txt`.
-- [ ] Search Console, due: sitemap warnings at 0, the home page indexed, the 16 URLs of 2026-12-09 again (9 were indexed, 2 discovered, 5
-  unknown), the first queries. The 36 table `/lean/` pages against the thin-content risk: if Google leaves them unindexed,
-  `noindex: "follow"` for those with nothing proved in `tableLeanPage`.
-- [ ] Konrad: links to the atlas, from konradvoelkel.com first; then the nLab pages on stable and motivic homotopy groups of spheres,
+  name the first source (data work). Locators: 588 of 2,590 classical sphere rows and 88 of 127 stem rows have none.
+- [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
+  (`tabindex`); targets 1–3 px under 24 px.
+- [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); `/favicon.ico`, theme-color; `/refs/`
+  shifts on load (`initRefSort`); scripts and styles with a hash in the name, then immutable.
+- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
+  `includeSubDomains`, `security.txt`.
+- [ ] Konrad: links to the atlas: a DOI (Zenodo), then Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
   Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 
 ## M12 — Submissions
