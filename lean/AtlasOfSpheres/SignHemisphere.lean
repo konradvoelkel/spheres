@@ -291,6 +291,20 @@ theorem hemisphere_toCube {x : RepSphere 0 (b + 1)} (hx : 0 ≤ height x) :
     obtain rfl : i = 0 := Fin.ext (by omega)
     simp [hemisphereCoord, cubeDisk_toCube, diskCoord]
 
+theorem toCube_hemisphere (c : I^(Fin (b + 1))) : toCube (hemisphere c) = c := by
+  have h : WithLp.toLp 2 (diskCoord (hemisphere c)) = cubeDisk c := by
+    refine PiLp.ext fun i ↦ ?_
+    change diskCoord (hemisphere c) i = cubeDisk c i
+    refine Fin.lastCases ?_ (fun j ↦ ?_) i
+    · rw [diskCoord, Fin.snoc_last]
+      exact toSphere_ofCoord _ (sum_sq_hemisphereCoord c) _
+    · rw [diskCoord, Fin.snoc_castSucc]
+      refine (toSphere_ofCoord _ (sum_sq_hemisphereCoord c) _).trans ?_
+      simp [hemisphereCoord]
+  refine (TauCeti.diskHomeomorphCube.{0} (b + 1)).symm.injective
+    (ULift.down_injective (Subtype.ext ?_))
+  exact (cubeDisk_toCube _).trans h
+
 theorem toCube_mem_boundary_iff (x : RepSphere 0 (b + 1)) :
     toCube x ∈ Cube.boundary (Fin (b + 1)) ↔ height x = 0 := by
   rw [← norm_cubeDisk_eq_one_iff, cubeDisk_toCube, ← pow_left_inj₀ (norm_nonneg _) zero_le_one

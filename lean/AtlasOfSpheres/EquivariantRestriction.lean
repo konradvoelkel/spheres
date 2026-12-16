@@ -16,8 +16,8 @@ the south pole: evaluation at the south pole, `SignMaps X x₀ b → X^{C₂}`, 
 `π_j(X, x) = 0` for `j < n + b` (`cubeLifting_evalSouth`).
 
 This is the cofibre sequence `C₂₊ → S⁰ → S^σ` and the fibration it induces on mapping spaces, in the
-form in which the connectivity of `X` uses it. The fibration and its long exact sequence are not
-formalized here.
+form in which the connectivity of `X` uses it. The fibration and its exact sequence are in
+`EquivariantFibration.lean`.
 
 ## References
 
@@ -150,30 +150,42 @@ theorem dropHeight_neg_one_smul {b : ℕ} (x : RepSphere 0 (b + 1)) (hx : height
     Subtype.ext ((equator_smul _ _).trans (by rw [equator_dropHeight])).symm
   rw [h1, dropHeight_equator]
 
+/-- A family of maps on the upper hemisphere that is a given family `α` of equivariant maps on the
+equator extends to a family of equivariant maps whose restriction is `α`. -/
+theorem exists_signMaps_of_hemisphere [ContinuousConstSMul C₂ X] {T : Type*} [TopologicalSpace T]
+    {b : ℕ} (G : C(T × RepSphere 0 (b + 1), X)) (α : T → SignMaps X x₀ b)
+    (hG : ∀ t x (hx : height x = 0), G (t, x) = (α t).1 (dropHeight ⟨x, hx⟩)) :
+    ∃ F : C(T, SignMaps X x₀ (b + 1)), (∀ t x, 0 ≤ height x → (F t).1 x = G (t, x)) ∧
+      ∀ t, restrictEquator b (F t) = α t := by
+  obtain ⟨F, hFG, hFσ⟩ := exists_equivariant_double G fun t x hx ↦ by
+    have hx' : height ((-1 : C₂) • x) = 0 := by simp [hx]
+    rw [hG t x hx, hG t _ hx', dropHeight_neg_one_smul x hx hx', (α t).2.2,
+      neg_one_smul_neg_one_smul]
+  have hFα (t) (y : RepSphere 0 b) : F (t, equator y) = (α t).1 y := by
+    rw [hFG t _ (height_equator y).ge, hG t _ (height_equator y), dropHeight_equator]
+  refine ⟨signFamily F (fun t ↦ ?_) fun t ↦
+    c2_equivariant_of_neg_one (f := fun x ↦ F (t, x)) (hFσ t), hFG, fun t ↦
+      Subtype.ext (ContinuousMap.ext (hFα t))⟩
+  rw [← equator_pt, hFα]
+  exact (α t).2.1
+
+/-- A based `C₂`-map on `S^{(b+1)σ}` is determined by its values on the upper hemisphere. -/
+theorem signMaps_ext {b : ℕ} {f g : SignMaps X x₀ (b + 1)}
+    (h : ∀ x, 0 ≤ height x → f.1 x = g.1 x) : f = g := by
+  refine Subtype.ext (ContinuousMap.ext fun x ↦ ?_)
+  rcases le_total 0 (height x) with hx | hx
+  · exact h x hx
+  · have := h ((-1 : C₂) • x) (by simpa using hx)
+    rw [f.2.2, g.2.2] at this
+    exact smul_left_cancel _ this
+
 /-- **Restriction to the equator lifts cubes**. -/
 theorem cubeLifting_restrictEquator [ContinuousConstSMul C₂ X] {n b : ℕ}
     (hX : ∀ j, j < n + (b + 1) → ∀ x : X, Subsingleton (π_ j X x)) :
     CubeLifting n (restrictEquator (X := X) (x₀ := x₀) b) := fun β α hβα ↦ by
   obtain ⟨G, hGβ, hGα⟩ := exists_hemisphere_extension hX β α hβα
-  obtain ⟨F, hFG, hFσ⟩ := exists_equivariant_double G fun t x hx ↦ by
-    have hx' : height ((-1 : C₂) • x) = 0 := by simp [hx]
-    rw [hGα t x hx, hGα t _ hx', dropHeight_neg_one_smul x hx hx', (α t).2.2,
-      neg_one_smul_neg_one_smul]
-  have hFα (t) (y : RepSphere 0 b) : F (t, equator y) = (α t).1 y := by
-    rw [hFG t _ (height_equator y).ge, hGα t _ (height_equator y), dropHeight_equator]
-  have hFβ (t : Cube.boundary (Fin n)) (x : RepSphere 0 (b + 1)) : F (t, x) = (β t).1 x := by
-    rcases le_total 0 (height x) with h | h
-    · rw [hFG _ x h, hGβ t x h]
-    · have h' : 0 ≤ height ((-1 : C₂) • x) := by simpa using h
-      have := (hFG t _ h').trans (hGβ t _ h')
-      rw [hFσ, (β t).2.2] at this
-      exact smul_left_cancel _ this
-  refine ⟨signFamily F (fun t ↦ ?_) fun t ↦
-    c2_equivariant_of_neg_one (f := fun x ↦ F (t, x)) (hFσ t), fun t ↦ ?_,
-    fun t ↦ ?_⟩
-  · rw [← equator_pt, hFα]; exact (α t).2.1
-  · exact Subtype.ext (ContinuousMap.ext (hFβ t))
-  · exact Subtype.ext (ContinuousMap.ext (hFα t))
+  obtain ⟨F, hFG, hFα⟩ := exists_signMaps_of_hemisphere G α hGα
+  exact ⟨F, fun t ↦ signMaps_ext fun x hx ↦ (hFG t x hx).trans (hGβ t x hx), hFα⟩
 
 variable (X x₀) in
 /-- Evaluation at the south pole of `S^{bσ}`, the other fixed point. -/

@@ -11,6 +11,7 @@ import AtlasOfSpheres.CubeExtension
 import AtlasOfSpheres.CubeLifting
 import AtlasOfSpheres.SignHemisphere
 import AtlasOfSpheres.EquivariantRestriction
+import AtlasOfSpheres.EquivariantFibration
 import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
