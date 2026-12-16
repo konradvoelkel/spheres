@@ -1230,7 +1230,7 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   // π₃(S²) = ℤ: its cell of the Toda table is proved in Lean, though the table as a whole is not
   await page.goto("/classical-unstable/#cell=2_3");
   const c = page.locator('#grid button.cell[aria-label^="i = 3, n = 2:"]');
-  await expect(c.locator(".lean-mark")).toHaveText("∎");
+  await expect(c.locator(".lean-mark")).toHaveText("Lean");
   await expect(c).toHaveAttribute("aria-label", /; proved in Lean/);
   await expect(dd("Verification")).toContainText("proved in Lean");
   await expect(dd("Lean").locator("a")).toHaveAttribute("href", /#lean-toda_unstable_table-n2_i3$/);
@@ -1238,6 +1238,24 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   await page.goto("/classical-unstable/#cell=3_4");
   await expect(page.locator('#grid button.cell[aria-label^="i = 4, n = 3:"] .lean-mark')).toHaveCount(0);
   await expect(dd("Verification")).not.toContainText("proved in Lean");
+  // both kinds of proof can be filtered (Konrad, 2026-12-16)
+  const inLean = page.locator("#grid .cell.lean"), litOnly = page.locator('#grid .cell[data-status="proved"]:not(.lean)');
+  const box = (v) => page.locator(`#controls input[name="status"][value="${v}"]`);
+  await page.goto("/classical-unstable/?verif=checked&status=proved");
+  await expect(box("lean")).toBeChecked();
+  await expect(box("literature")).toBeChecked();
+  expect(await inLean.count()).toBeGreaterThan(0);
+  await expect(page.locator("#grid .cell.lean.filtered")).toHaveCount(0);
+  await page.locator("details#filters > summary").click();
+  await box("literature").uncheck();
+  await expect(page).toHaveURL(/status=lean(&|$)/);
+  await expect(page.locator('#grid .cell[data-status="proved"]:not(.lean):not(.filtered)')).toHaveCount(0);
+  await expect(page.locator("#grid .cell.lean.filtered")).toHaveCount(0);
+  await box("lean").uncheck();
+  await box("literature").check();
+  await expect(page.locator("#grid .cell.lean:not(.filtered)")).toHaveCount(0);
+  expect(await litOnly.count()).toBeGreaterThan(0);
+  await page.goto("/classical-unstable/#cell=3_4");
   // Completeness: a cell with only a p-primary or a rationalized value is not one "with a value"; the parts add up
   const line = await page.locator(".databox [data-complete] [data-view]:visible").textContent();
   expect(line).not.toContain("cells with a value");

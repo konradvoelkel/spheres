@@ -1,8 +1,11 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
-import { COEFS, NEEDS_PRIME, applyCoef } from "./coef.js";
+import { COEFS, NEEDS_PRIME, applyCoef, coefView } from "./coef.js";
 // `D` describes one atlas page: {bases, defaultBase?, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
+// What the status filter tells apart (Konrad, 2026-12-16): the statuses, with "proved" in two disjoint parts: proved in
+// Lean here, and proved in the literature without a Lean proof here. ?status=proved still means both.
+export const FILTERS = ["lean", "literature", ...STATUSES.slice(1)];
 
 export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
@@ -24,7 +27,7 @@ export function parseState(search, D) {
   return {
     base: pick("base"), level: pick("level"), axes: pick("axes"), hl: pick("hl"), verif: pick("verif"),
     coef, p: primes.includes(q.get("p")) ? Number(q.get("p")) : def.p,
-    statuses: new Set(q.has("status") ? list("status", STATUSES) : STATUSES),
+    statuses: new Set(q.has("status") ? list("status", [...FILTERS, "proved"]).flatMap((x) => (x === "proved" ? ["lean", "literature"] : x)) : FILTERS),
     techs: new Set(list("tech", D.techniques)),
   };
 }
@@ -34,7 +37,9 @@ export function serializeState(st, D) {
   const q = new URLSearchParams();
   for (const k of ["base", "level", "axes", "hl", "verif", "coef"]) if (st[k] !== def[k]) q.set(k, st[k]);
   if (NEEDS_PRIME.has(st.coef) && st.p !== def.p) q.set("p", String(st.p));
-  if (st.statuses.size !== STATUSES.length) q.set("status", STATUSES.filter((s) => st.statuses.has(s)).join(","));
+  if (st.statuses.size !== FILTERS.length) {
+    q.set("status", FILTERS.filter((s) => st.statuses.has(s)).join(",").replace("lean,literature", "proved"));
+  }
   if (st.techs.size) q.set("tech", [...st.techs].sort().join(","));
   const s = q.toString();
   return s ? "?" + s : "";
@@ -71,20 +76,34 @@ export function techClass(variant, st) {
   return st.hl === "dim" ? "dim" : "";
 }
 
-export function visible(variant, st) {
+/** Is the value shown, or the same value from another source, proved in Lean (UX review 2026-12-07)? */
+export function leanShown(v) {
+  return !!(v && (v.lq || (!v.lz && (v.al || []).some((x) => x.lq && !x.lz && x.pl === v.pl))));
+}
+
+/** The value a cell shows in a coefficients view is the one the filter asks about: {x, computed}. A value the atlas
+ *  computes from a Lean-proved one is not itself proved in Lean. */
+export function shownIn(variant, st, chars) {
+  const cv = coefView(variant, st.coef, st.p, chars?.[st.base]);
+  return { x: cv?.x ?? variant, computed: cv?.kind === "computed" };
+}
+
+export function visible(variant, st, computed = false) {
   if (!variant) return false;
-  if (!st.statuses.has(variant.st)) return false;
+  const kind = variant.st !== "proved" ? variant.st : leanShown(variant) && !computed ? "lean" : "literature";
+  if (!st.statuses.has(kind)) return false;
   if (st.verif === "checked" && variant.vf === "unverified") return false;
   return true;
 }
 
 /** Counts for the live counter: on this page, and over all catalogued results. */
-export function counts(cells, items, st) {
+export function counts(cells, items, st, chars) {
   let shown = 0;
   let hit = 0;
   for (const c of cells) {
     const v = variantFor(c, st);
-    if (!visible(v, st)) continue;
+    const { x, computed } = shownIn(v, st, chars);
+    if (!visible(x, st, computed)) continue;
     shown++;
     if (techClass(v, st) === "hl") hit++;
   }

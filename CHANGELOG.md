@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Proved in Lean and proved in the literature told apart in the grids
+
+- The status filter has "proved in Lean" and "proved in the literature, not in Lean here" as two choices (Konrad); `?status=lean`,
+  `?status=literature`, and `?status=proved` for both, so older links keep their meaning.
+- A cell proved in Lean says "Lean" in place of the ✓ and is tinted, also when the grid is zoomed out; it had a small ∎ after the ✓.
+
 ## 2026-12-16 — The code is under the Apache License 2.0
 
 - All code of the repository (site, scripts, service, Lean) moves from MIT to Apache 2.0 (Konrad), the licence of mathlib and

@@ -116,12 +116,12 @@ The buttons above each grid stand where the maps put the atlases: the theories f
 
 | mark | meaning |
 |---|---|
-| ✓ | proved |
+| ✓ | proved in the literature |
+| Lean, on a tinted cell | proved in Lean as well: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry` and no placeholder; the drawer links it |
 | ✓* | announced: stated without a published proof |
 | ◐ | conditional |
 | ◇ | conjecture (also a dashed outline) |
 | ? | open / unknown |
-| ∎ after the status mark | proved in Lean: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry` and no placeholder; the drawer links it |
 | ↔ before the status mark | value carried over from another atlas along a proved isomorphism or an $\ell$-completion; it names the map and the source |
 | dotted underline | unverified |
 | grey value | a vanishing given by a rule |

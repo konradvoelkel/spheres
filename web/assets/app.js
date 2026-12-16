@@ -1,7 +1,7 @@
 // Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
 // table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, leanShown, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { mountMap } from "./gridmap.js";
@@ -349,7 +349,7 @@ function initGrid(D, P) {
         td.append(cellButton(c, v, s));
       }
     }
-    const n = counts(D.cells, D.items, s);
+    const n = counts(D.cells, D.items, s, D.chars);
     const techs = [...st.techs];
     counter.textContent = techs.length
       ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${techs.join(" or ")}` +
@@ -402,7 +402,8 @@ function initGrid(D, P) {
     if (v.vf === "unverified") btn.classList.add("unverified");
     const tc = techClass(v, s);
     if (tc) btn.classList.add(tc);
-    if (!visible(v, s)) btn.classList.add("filtered");
+    const shown = shownIn(v, s, D.chars);
+    if (!visible(shown.x, s, shown.computed)) btn.classList.add("filtered");
     // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
     const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
     if (cv) return coefButton(c, v, s, cv, btn);
@@ -432,20 +433,26 @@ function initGrid(D, P) {
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     const hyp = hypWords(v);
     if (hyp) g.prepend(hypMark(hyp));
-    // ∎: the value shown, or the same value from another source, is proved in Lean (UX review 2026-12-07)
-    const lean = !!(v.lq || (!v.lz && (v.al || []).some((x) => x.lq && !x.lz && x.pl === v.pl)));
-    if (lean) {
-      const lm = document.createElement("span");
-      lm.className = "lean-mark";
-      lm.textContent = "∎";
-      lm.title = "proved in Lean";
-      g.append(lm);
-    }
+    const lean = markLean(btn, g, v);
     btn.append(g);
     btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas or base" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
+  }
+
+  /** "Lean" in place of the ✓, on a tinted cell, where the value shown is proved in Lean: the former small ∎ after the
+   *  ✓ was not told apart from proved in the literature (Konrad, 2026-12-16). */
+  function markLean(btn, g, v) {
+    if (!leanShown(v)) return false;
+    const lm = document.createElement("span");
+    lm.className = "lean-mark";
+    lm.textContent = "Lean";
+    lm.title = "proved in Lean";
+    btn.classList.add("lean");
+    g.lastChild.textContent = g.lastChild.textContent.replace(GLYPH.proved, "");
+    g.append(lm);
+    return true;
   }
 
   /** A cell in a coefficients view: "proved" (a source states it for this localization), "computed" (by the atlas, from
@@ -498,8 +505,9 @@ function initGrid(D, P) {
     g.textContent = (x.o === "transport" ? "↔" : "") + GLYPH[x.st];
     const hyp = hypWords(x);
     if (hyp) g.prepend(hypMark(hyp));
+    const lean = cv.kind !== "computed" && markLean(btn, g, x);
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}${hyp ? `; only with ${hyp}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}${lean ? "; proved in Lean" : ""}${hyp ? `; only with ${hyp}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, filled ? null : v, filled); });
     return btn;
@@ -511,7 +519,7 @@ function initGrid(D, P) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cell";
-    if (!visible(f.x, s)) btn.classList.add("filtered");
+    if (!visible(f.x, s, true)) btn.classList.add("filtered");
     return coefButton(c, f.x, { ...s, coef: "comp", p: f.p }, { kind: "computed", x: f.x, g: f.g }, btn, f);
   }
 

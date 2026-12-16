@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, FILTERS } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -15,7 +15,7 @@ test("state round-trips and rejects junk", () => {
   assert.equal(d.base, "perfect_field");
   assert.equal(d.level, "sections");                       // sections first, even where the sheaf is listed first
   assert.equal(serializeState(d, D), "");
-  assert.equal(d.statuses.size, STATUSES.length);
+  assert.equal(d.statuses.size, FILTERS.length);
 });
 
 test("defaults follow the atlas", () => {
@@ -70,6 +70,26 @@ test("visibility and counters", () => {
     { shown: 2, hit: 1, itemHit: 1, items: 2 });
   assert.equal(visible(v1, parseState("?verif=checked", D)), false);
   assert.equal(visible(v2, parseState("?status=proved", D)), false);
+});
+
+test("proved in Lean and proved in the literature are filtered apart (Konrad, 2026-12-16)", () => {
+  const lit = { st: "proved", vf: "citation_checked", pl: "Z" };
+  const lean = { ...lit, lq: "lean-x" };
+  const beside = { ...lit, al: [{ ...lean }] };               // the same value from another source has the Lean proof
+  const other = { ...lit, al: [{ ...lean, pl: "Z/2" }] };     // another value has it
+  const on = (q) => [lit, lean, beside, other].map((v) => visible(v, parseState(q, D)));
+  assert.deepEqual(on("?status=lean"), [false, true, true, false]);
+  assert.deepEqual(on("?status=literature"), [true, false, false, true]);
+  assert.deepEqual(on("?status=proved"), [true, true, true, true]);  // the links made before
+  assert.deepEqual(on("?status=conjecture"), [false, false, false, false]);
+  for (const q of ["?status=lean", "?status=literature", "?status=proved", "?status=proved,conjecture"])
+    assert.equal(decodeURIComponent(serializeState(parseState(q, D), D)), q);
+  // a value the atlas computes from a Lean-proved one is not itself proved in Lean
+  const z = { ...lean, tp: [], tc: [], fg: [[0, 1]] };
+  const st = parseState("?status=lean&coef=Q", D);
+  const { x, computed } = shownIn(z, st, {});
+  assert.equal(computed, true);
+  assert.equal(visible(x, st, computed), false);
 });
 
 test("the corresponding cell in another atlas follows the recorded links", () => {

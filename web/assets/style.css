@@ -426,6 +426,7 @@ table.grid thead th:first-child { left: 0; z-index: 3; }
 .gridwrap.map.far .cell[data-status="conjecture"] { background: color-mix(in oklab, var(--conjecture) 40%, transparent); }
 .gridwrap.map.far .cell[data-status="open_unknown"] { background: color-mix(in oklab, var(--open) 40%, transparent); }
 .gridwrap.map.far .cell[data-origin="rule_vanishing"] { background: color-mix(in oklab, var(--muted) 18%, transparent); }
+.gridwrap.map.far .cell.lean:not(.hl) { background: var(--brand); }
 .gridwrap.map.far .cell.dim, .gridwrap.map.far .cell.filtered { opacity: 0.2; }
 .gridwrap.map.far td.selected::after { border-width: calc(3px / var(--z, 1)); }
 .map-hint { margin: 0.3rem 0 0; }
@@ -606,7 +607,9 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
 .cell.partial { color: var(--muted); }
 .cell.partial .loc { position: static; order: -1; font-size: 0.85em; line-height: inherit; color: var(--brand); }
 .cell .glyph .hyp { color: var(--conditional); margin-right: 0.1rem; }
-.cell .glyph .lean-mark { color: var(--brand); margin-left: 0.1rem; }  /* proved in Lean (UX review 2026-12-07) */
+/* Proved in Lean (UX review 2026-12-07): a word and a tint, not a second small sign beside the ✓ (Konrad, 2026-12-16). */
+.lean-mark { color: var(--brand); font-weight: 700; font-size: 0.9em; letter-spacing: -0.01em; }
+.cell.lean:not(.hl) { background: color-mix(in srgb, var(--brand) 13%, transparent); }
 
 /* Citing and data (UX review 2026-12-06, LMFDB and Belmans): ids, "Cite this cell", the Source / Reliability /
    Completeness box under the grid. */

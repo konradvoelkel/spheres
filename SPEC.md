@@ -1249,7 +1249,8 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 
 ### 6.3 Grid explorer
 
-- Filters: target sphere, base, level, status, verification level, regime, techniques
+- Filters: target sphere, base, level, status ("proved" in two parts since 2026-12-16: `lean`, proved in Lean here, and
+  `literature`, without a Lean proof here; `?status=proved` is both), verification level, regime, techniques
   (grouped by category: realization, comparison, spectral_sequence, operations, obstruction,
   localization, geometric).
 - Highlight modes: *primary only*, *primary + contributory*, *dim non-matching*.
@@ -2312,7 +2313,7 @@ the map of assess (`web/karte.js` there), in `web/assets/gridmap.js`:
   arrow keys, + and −, 0 for the whole grid. A line under the box says so.
 - **Rulers.** The column numbers along the top and the row numbers down the left side stay in view at every zoom and
   position; zoomed out they thin to every n-th label; the selected row and column are marked in them.
-- **Zoomed out** (below half size) the cells are marks coloured by status (proved, announced, conditional,
+- **Zoomed out** (below half size) the cells are marks coloured by status (proved in Lean, proved, announced, conditional,
   conjecture, open; vanishing rules grey; hatched empty), so the shape of an atlas shows: the stable range, the
   zeros, the open cells.
 - **Where it starts.** Zoom 1 at the bottom left, the smallest spheres and stems (rows run top-down from the
