@@ -1,0 +1,303 @@
+/* Explorer */
+/* One column: the grid at full width, the filters folded under it (SEO audit 2026-12-07: the grid started 700 px down,
+   beside an open filter column). */
+.explorer {
+  min-width: 0;
+}
+details.filters {
+  margin: 0.4rem 0 0.8rem;
+}
+details.filters > summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+details.filters > form#controls {
+  max-width: 40rem;
+}
+form#controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  font-size: 0.92rem;
+}
+form#controls fieldset {
+  border: 0;
+  margin: 0 0 0.8rem;
+  padding: 0;
+}
+form#controls legend {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+form#controls label {
+  display: block;
+}
+form#controls select {
+  width: 100%;
+  font: inherit;
+  padding: 0.2rem;
+}
+form#controls details {
+  margin-top: 0.3rem;
+}
+form#controls summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.gridwrap {
+  overflow-x: auto;
+}
+table.grid {
+  font-size: 0.92rem;
+}
+table.grid caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 0.5rem;
+}
+table.grid thead th:first-child {
+  white-space: nowrap;
+}
+table.grid th {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+}
+table.grid td {
+  border: 1px solid var(--line);
+  padding: 0;
+  min-width: 4.5rem;
+  height: 3.2rem;
+  text-align: center;
+}
+table.grid td.empty {
+  background: repeating-linear-gradient(45deg, transparent 0 6px, var(--panel) 6px 7px);
+}
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  min-height: 3.2rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  cursor: pointer;
+  position: relative;
+}
+button.cell:hover {
+  background: var(--brand-ground);
+}
+button.cell:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+.cell .glyph {
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 0.7rem;
+}
+.cell[data-status="proved"] .glyph {
+  color: var(--proved);
+}
+.cell[data-status="conditional"] .glyph {
+  color: var(--conditional);
+}
+.cell[data-status="announced"] .glyph {
+  color: var(--announced);
+}
+.cell[data-status="conjecture"] .glyph {
+  color: var(--conjecture);
+}
+.cell[data-status="conjecture"] {
+  outline: 1px dashed var(--conjecture);
+  outline-offset: -4px;
+}
+.cell[data-status="open_unknown"] .glyph {
+  color: var(--open);
+}
+.cell[data-origin="rule_vanishing"] {
+  color: var(--muted);
+}
+.cell[data-origin="family"],
+.cell[data-origin="rule_iso"],
+.cell[data-origin="rule_sum"] {
+  font-style: normal;
+}
+.cell.fallback {
+  color: var(--muted);
+}
+.cell.fallback::before {
+  content: "sh";
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+.cell.unverified {
+  text-decoration: underline dotted var(--open);
+}
+/* a localized value (SPEC §13.11): completed at a prime (∧₂), rationalized (ℚ) or with the characteristic inverted ([1/p]) */
+/* Two values in one cell (SPEC §13.11): the integral value, and a localized one as a small second line. */
+.cell.two {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.15;
+}
+.cell .alt {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: normal;
+}
+.cell .alt .katex {
+  font-size: 1em;
+}
+/* The coefficients view (SPEC §13.15): computed groups set in the formula font, upright; the integral value where
+   nothing is computed, muted; a warning where a proved value disagrees with the computed one. */
+.cell .cv {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-size: 1.1em;
+  white-space: nowrap;
+}
+.cell .cv sub,
+.cell .cv sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.cell[data-coef="computed"] {
+  font-style: normal;
+}
+.cell[data-coef="computed"] .loc {
+  color: var(--brand);
+}
+.cell[data-coef="none"] {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.cell .warn {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: var(--conditional);
+}
+nav.lcars .lc-prime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-left: 0.3rem;
+}
+nav.lcars .lc-prime select:disabled {
+  opacity: 0.5;
+}
+ol.all-values {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+ol.all-values li + li {
+  margin-top: 0.2rem;
+}
+.cell .loc {
+  position: absolute;
+  left: 3px;
+  bottom: 1px;
+  font-size: 0.6rem;
+  line-height: 1;
+  color: var(--muted);
+  font-style: normal;
+}
+.cell.hl {
+  background: var(--hl);
+}
+.cell.dim,
+.cell.filtered {
+  opacity: 0.28;
+}
+/* The selected cell (SPEC §13.8): a frame in the complement of the brand colour, above whatever the cell paints,
+   and its row and column numbers in the same colour; the console outlines the corresponding cell in a preview. */
+table.grid td.selected {
+  position: relative;
+}
+table.grid td.selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--sel);
+  pointer-events: none;
+}
+table.grid td.selected .cell {
+  font-weight: 650;
+}
+table.grid th.selected {
+  color: var(--sel);
+  font-weight: 800;
+}
+table.grid.preview td.selected::after {
+  border-style: dashed;
+}
+.lg-sel {
+  border: 2px solid var(--sel);
+  padding: 0 0.3rem;
+}
+#counter {
+  color: var(--muted);
+  font-size: 0.9rem;
+  min-height: 1.5rem;
+}
+.legend {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+/* an item stays in one piece on its line, but a long one wraps inside itself instead of widening the page (UX review
+   2026-12-06: the coverage sentence made the atlas pages 1,835 px wide at 1,280) */
+.legend > span.lg {
+  margin-right: 1rem;
+  display: inline-block;
+  max-width: 100%;
+}
+#drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(30rem, 100vw);
+  background: var(--bg);
+  border-left: 3px solid var(--brand);
+  box-shadow: -6px 0 24px rgb(0 0 0 / 0.15);
+  padding: 1rem 1.2rem;
+  overflow-y: auto;
+  z-index: 8;
+}
+#drawer dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.3rem 0.8rem;
+}
+#drawer dt {
+  color: var(--muted);
+}
+#drawer dd {
+  margin: 0;
+  overflow-x: auto;
+}
+#drawer [data-close],
+#drawer [data-copy-link] {
+  float: right;
+  font: inherit;
+  padding: 0.2rem 0.7rem;
+  margin-left: 0.4rem;
+}

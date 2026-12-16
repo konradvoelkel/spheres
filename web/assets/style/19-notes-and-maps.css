@@ -1,0 +1,121 @@
+/* "Start here" on /notes/: the beginner notes, in reading order, above the chapters. */
+.start-here {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4rem 1rem 0.6rem;
+  margin: 1rem 0 1.5rem;
+  max-width: 48rem;
+}
+.start-here h2 {
+  font-size: 1.1rem;
+  margin: 0.4rem 0;
+}
+.start-here ol {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+}
+.start-here li {
+  margin: 0.25rem 0;
+}
+/* "Most wanted" poster above "Sources not yet seen" on /refs/. */
+.wanted {
+  max-width: 22rem;
+  margin: 2.5rem auto 0.5rem;
+  padding: 1rem 1.25rem 1.1rem;
+  text-align: center;
+  transform: rotate(-1.5deg);
+  background: var(--wanted-bg);
+  color: var(--wanted-ink);
+  border: 3px double var(--wanted-line);
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
+  font-family: Rockwell, "Roboto Slab", "Courier New", Georgia, serif;
+}
+.wanted p {
+  margin: 0;
+}
+.wanted-most {
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+.wanted-big {
+  font-size: 2.6rem;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.wanted-sub {
+  margin-top: 0.35rem !important;
+  font-style: italic;
+  border-top: 1px solid var(--wanted-line);
+  padding-top: 0.35rem;
+}
+.wanted-reward {
+  margin-top: 0.35rem !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media print {
+  .wanted {
+    transform: none;
+    box-shadow: none;
+  }
+}
+/* The concept map (/maps/, home): the atlases and the maps between them; scrolls sideways on a phone rather than shrinking its labels. */
+.concept-map {
+  margin: 1rem 0 1.5rem;
+}
+.concept-map-wrap {
+  overflow-x: auto;
+}
+.concept-map-svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  max-width: 1060px;
+  height: auto;
+  font-family: inherit;
+}
+.concept-map-svg .cm-node {
+  fill: var(--brand-ground);
+  stroke: var(--brand);
+  stroke-width: 1.5;
+}
+.concept-map-svg a:hover .cm-node,
+.concept-map-svg a:focus .cm-node {
+  stroke-width: 3;
+}
+.concept-map-svg .cm-fam {
+  fill: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+}
+.concept-map-svg .cm-kind {
+  fill: var(--ink);
+  font-size: 14px;
+}
+.concept-map-svg .cm-count {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+.concept-map-svg .cm-edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+.concept-map-svg .cm-head {
+  fill: var(--muted);
+}
+.concept-map-svg .cm-lab {
+  fill: var(--brand);
+  font-size: 13px;
+}
+.concept-map-svg a:hover .cm-lab,
+.concept-map-svg a:focus .cm-lab {
+  text-decoration: underline;
+}

@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { styleSheet } from "../lib/stylesheet.mjs";
 
-const css = readFileSync(new URL("../assets/style.css", import.meta.url), "utf8");
+const css = styleSheet();
 
 test("dark by the system and dark by the header's button are the same colours", () => {
   const block = (sel) => css.slice(css.indexOf(`${sel} {\n`) + sel.length + 3).split("\n  }\n")[0];

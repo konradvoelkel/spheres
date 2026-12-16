@@ -1,0 +1,101 @@
+/* Brand: 195° petrol, shared with konradvoelkel.com (PLAYBOOK §3.13; ledger hex values). */
+:root {
+  --brand: #007d7e;
+  --brand-ground: #d8f5f5;
+  --ink: #16191d;
+  --muted: #5b6470;
+  --bg: #ffffff;
+  --panel: #f5f7f8;
+  --line: #d6dbe0;
+  --proved: #1d5e3a;
+  --conditional: #8a5a00;
+  --announced: #4d6b1f;
+  --conjecture: #6b3fa0;
+  --open: #6b7280;
+  --hl: #ffe9a8;
+  --sel: #c2410c;
+  /* the theories: the bars of an atlas's sign and its rails (web/lib/signs.mjs) */
+  --t-motivic: #3d58b0;
+  --t-c2: #934489;
+  --t-classical: #a3424a;
+  --t-etale: #4f6377;
+  --staging-bg: #fff3c4;
+  --staging-ink: #3d3000;
+  --guess: #a33d33;
+  --wanted-bg: #f4e4bc;
+  --wanted-ink: #3b2a14;
+  --wanted-line: #6b4f2a;
+  --radius: 6px;
+  --btn-radius: 0.6rem; /* every button, the atlases' plates and the console's alike (Konrad, 2026-12-16) */
+  color-scheme: light dark;
+}
+/* Dark: with the system, unless the reader chose light in the header (theme.js), or by that choice, on the screen only (paper
+   stays light). The two lists are the same (web/test/theme.test.mjs). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #2cc5c5;
+    --brand-ground: #0f2a2b;
+    --ink: #e8ecef;
+    --muted: #a3acb6;
+    --bg: #111417;
+    --panel: #1a1f24;
+    --line: #2f363d;
+    --proved: #7ed3a0;
+    --conditional: #f0c062;
+    --announced: #b9d88a;
+    --conjecture: #c8a6f2;
+    --open: #a3acb6;
+    --hl: #5a4a10;
+    --sel: #fb923c;
+    --t-motivic: #8ea6f5;
+    --t-c2: #dc8fd0;
+    --t-classical: #f0938f;
+    --t-etale: #a9bccd;
+    --staging-bg: #3d3000;
+    --staging-ink: #fff3c4;
+    --guess: #ff8a80;
+    --wanted-bg: #3a2f1c;
+    --wanted-ink: #f1e2bf;
+    --wanted-line: #c9a66b;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --brand: #2cc5c5;
+    --brand-ground: #0f2a2b;
+    --ink: #e8ecef;
+    --muted: #a3acb6;
+    --bg: #111417;
+    --panel: #1a1f24;
+    --line: #2f363d;
+    --proved: #7ed3a0;
+    --conditional: #f0c062;
+    --announced: #b9d88a;
+    --conjecture: #c8a6f2;
+    --open: #a3acb6;
+    --hl: #5a4a10;
+    --sel: #fb923c;
+    --t-motivic: #8ea6f5;
+    --t-c2: #dc8fd0;
+    --t-classical: #f0938f;
+    --t-etale: #a9bccd;
+    --staging-bg: #3d3000;
+    --staging-ink: #fff3c4;
+    --guess: #ff8a80;
+    --wanted-bg: #3a2f1c;
+    --wanted-ink: #f1e2bf;
+    --wanted-line: #c9a66b;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}

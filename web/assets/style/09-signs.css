@@ -1,0 +1,102 @@
+/* An atlas's sign and rails (Konrad, 2026-12-16; web/lib/signs.mjs, SPEC §13.30): as many bars as its maps lead to theories,
+   in pieces for an unstable atlas. On text, borders and fills an atlas has no colour of its own: the bars carry it. */
+.sprite {
+  display: none;
+}
+.sg {
+  width: 1.5em;
+  height: 1em;
+  vertical-align: -0.14em;
+  margin-right: 0.38em;
+  flex: none;
+}
+.tag {
+  white-space: nowrap;
+}
+.frame {
+  --w: 9px;
+  --g: 4px;
+  --span: calc(var(--n) * (var(--w) + var(--g)) - var(--g));
+  --turn: 4.2rem;
+  position: relative;
+  margin: 0.8rem 0 1.1rem;
+  padding: calc(var(--span) + 12px) 0 0 calc(var(--span) + 14px);
+}
+.frame > h1:first-of-type,
+.frame > .heading-row > :is(h1, h2),
+.frame > h2:first-of-type {
+  margin-top: 0;
+}
+.frame nav.lcars {
+  margin-bottom: 0;
+}
+.frame .lede {
+  max-width: 60rem;
+  margin: 0.5rem 0;
+}
+.rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+} /* the cuts too: without this they print unbroken */
+.rails i {
+  --at: calc(var(--i) * (var(--w) + var(--g)));
+  position: absolute;
+  inset: var(--at) 0 0 var(--at);
+  border: 0 solid var(--c);
+  border-width: var(--w) 0 0 var(--w);
+  border-top-left-radius: calc(2.6rem - var(--at));
+}
+/* Unstable: cut into pieces, the corner whole. The mask has three parts: the corner, the rails over the heading, those beside it. */
+.frame[data-kind="unstable"] .rails {
+  mask:
+    linear-gradient(#000 0 0) 0 0 / var(--turn) var(--turn) no-repeat,
+    repeating-linear-gradient(to right, transparent 0 7px, #000 7px 61px) var(--turn) 0 / calc(100% - var(--turn))
+      var(--turn) no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 7px, #000 7px 61px) 0 var(--turn) / var(--turn)
+      calc(100% - var(--turn)) no-repeat;
+}
+.frame[data-kind="eta"] .rails {
+  mask: linear-gradient(to right, #000 0 55%, transparent 55% calc(55% + 26px), #000 0);
+}
+.frame[data-kind="dots"] .rails i {
+  border-style: dotted;
+}
+.plate {
+  position: absolute;
+  right: 3rem;
+  top: calc(var(--span) / 2);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--span) + 2px);
+  background: var(--bg);
+  padding: 0 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.plate span {
+  text-transform: none;
+  font-size: 1.15em;
+  margin: 0 0.3em;
+}
+.frame:has(.previewing) .rails {
+  opacity: 0.3;
+}
+@media (max-width: 40rem) {
+  .frame {
+    --w: 4px;
+    --g: 2px;
+    padding: calc(var(--span) + 10px) 0 0 calc(var(--span) + 7px);
+  }
+  .plate {
+    right: 1rem;
+    font-size: 0.68rem;
+  }
+}

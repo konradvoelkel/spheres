@@ -1,0 +1,55 @@
+/* Drawer: the title and the buttons stay at the top while the body scrolls. */
+#drawer {
+  padding-top: 0;
+}
+#drawer .drawer-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 -1.2rem 0.6rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+#drawer .drawer-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.15rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#drawer .drawer-head button {
+  float: none;
+  margin: 0;
+}
+#drawer dd {
+  overflow-y: hidden;
+  padding-block: 1px;
+}
+#drawer section.links h4 {
+  margin: 0.7rem 0 0.2rem;
+  font-size: 0.95rem;
+}
+#drawer details.more > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0.4rem;
+}
+details.note > summary {
+  cursor: pointer;
+}
+details.note > summary .badge {
+  margin: 0 0.3rem;
+}
+details.note > summary .note-first {
+  display: block;
+  margin-top: 0.2rem;
+}
+details.note[open] > summary {
+  margin-bottom: 0.4rem;
+}

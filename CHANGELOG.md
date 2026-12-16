@@ -12,7 +12,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Nothing a reader sees changed: every page and data file is byte-identical, and the statements in Lean are the same (names, types and
   axioms compared with the state before).
 - JavaScript: the site's generator is in modules under `web/site/` (it was one file of 3,100 lines), the browser's part in
-  `web/assets/` (`app.js` had 1,650 lines), in prettier's format at 120 characters. The head of a page names the modules it loads, so the
+  `web/assets/` (`app.js` had 1,650 lines), in prettier's format at 120 characters. The style sheet is written in nineteen parts
+  (`web/assets/style/`), which the build joins. The head of a page names the modules it loads, so the
   grid is there sooner than before on a slow connection.
 - Python: the validator's checks, the Lean renderer, the literature program and the bundle's build in smaller modules and functions;
   ruff checks more (simplifications, time zones, paths, the complexity of a function).

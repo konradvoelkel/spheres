@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFil
 import { dirname, join } from "node:path";
 import { BUNDLE, DATA_DIR, ORIGIN, OUT, REPO, ROOT, SITE, STAGING } from "./config.mjs";
 import { B, GS, GU, READING_LIST, READING_LIST_FILE, RELEASE, VDATE, VERSION } from "./bundle.mjs";
+import { styleSheet } from "../lib/stylesheet.mjs";
 import { plainLabel } from "./text.mjs";
 import { DATA, pageMeta, pages, writeLater } from "./output.mjs";
 import { atlasPath } from "./links.mjs";
@@ -36,7 +37,6 @@ mkdirSync(join(OUT, "assets/data"), { recursive: true });
 for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of [
-  "style.css",
   "nojs.css",
   "app.js",
   "explorer.js",
@@ -62,6 +62,7 @@ for (const f of [
   "logo-1024.png",
 ])
   cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+writeFileSync(join(OUT, "assets/style.css"), styleSheet());
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 // KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay
 // invisible until their font is loaded); the build fails below if a `block` is left.

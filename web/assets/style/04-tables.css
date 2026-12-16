@@ -1,0 +1,214 @@
+/* A result's key statement and its table of facts on a tinted ground with a rounded edge in the colour of its theory; only
+   these two, so that they stand out. */
+@media screen {
+  main > p.answer,
+  main > dl.facts:not(h2 + dl) {
+    background: var(--panel);
+    border-left: 9px solid var(--edge);
+    border-radius: 1.2rem var(--btn-radius) var(--btn-radius) 1.2rem;
+    padding: 0.7rem 1.1rem 0.75rem 1rem;
+  }
+  main > dl.facts:not(h2 + dl) {
+    max-width: 60rem;
+  }
+  @media (max-width: 40rem) {
+    main > p.answer,
+    main > dl.facts:not(h2 + dl) {
+      border-left-width: 6px;
+      padding-inline: 0.75rem;
+    }
+    main > dl.facts:not(h2 + dl) {
+      display: block;
+    }
+    main > dl.facts:not(h2 + dl) dd {
+      margin: 0 0 0.5rem;
+    }
+  }
+}
+h3 {
+  font-size: 1.08rem;
+  margin-top: 1.5rem;
+} /* clearly below h2: the browser default (1.17em) looked the same */
+.lede {
+  color: var(--muted);
+  max-width: 48rem;
+}
+.note-year {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.badge.proved {
+  color: var(--proved);
+}
+.badge.conditional {
+  color: var(--conditional);
+}
+.badge.announced {
+  color: var(--announced);
+  border-style: dotted;
+}
+.badge.refuted {
+  color: var(--conjecture);
+  text-decoration: line-through;
+}
+ol.history {
+  padding-left: 1.2em;
+}
+ol.history li {
+  margin: 0.2em 0;
+}
+.badge.conjecture {
+  color: var(--conjecture);
+}
+.badge.open_unknown {
+  color: var(--open);
+}
+.badge.unverified {
+  color: var(--open);
+  border-style: dashed;
+}
+.badge.citation_checked,
+.badge.lean_proved {
+  color: var(--brand);
+}
+.badge.lean_proved {
+  font-weight: 600;
+}
+a.badge.lean_proved {
+  text-decoration: none;
+}
+a.badge.lean_proved:hover,
+a.badge.lean_proved:focus-visible {
+  text-decoration: underline;
+}
+/* position: the hidden "^" and "_" of formulas (u.tx) are placed absolutely and would widen the page past the box */
+.tablewrap {
+  overflow-x: auto;
+  position: relative;
+}
+/* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
+   scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/).
+   That alone lets a column shrink to one letter, so the build gives every column the width its content needs
+   (web/lib/tables.mjs, layout review 2026-12-16): --cw, in rem, on the cells of the first row. On a wide screen a table
+   then fits the page; on a phone it scrolls, no column asks for more than 13rem, and a narrow first column and the
+   caption stay (pin). */
+.tablewrap td,
+.tablewrap th {
+  overflow-wrap: anywhere;
+}
+.tablewrap tr > * {
+  min-width: min(var(--cw, 0) * var(--cw-unit, 1rem), var(--cw-max, 100rem));
+}
+@media (max-width: 74rem) {
+  .tablewrap {
+    --cw-unit: clamp(0.85rem, (100vw - 2rem) / 70, 1rem);
+  }
+}
+@media (max-width: 48rem) {
+  .tablewrap {
+    --cw-unit: 1rem;
+    --cw-max: 13rem;
+  }
+}
+.tablewrap caption {
+  text-align: left;
+}
+@media screen {
+  .tablewrap caption {
+    position: sticky;
+    left: 0;
+    max-width: calc(100vw - 2rem);
+  }
+}
+@media screen {
+  :where(.tablewrap table.pin > * > tr > :first-child:not([colspan])) {
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+  }
+}
+/* Where a table must still scroll (narrow screens), a shadow on the edge with more columns says so on every
+   row, not only at the scrollbar below the last one */
+.tablewrap {
+  background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.18), transparent) left / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.18), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+table {
+  border-collapse: collapse;
+}
+.tablewrap table,
+table.plain {
+  width: 100%;
+  font-size: 0.95rem;
+}
+.tablewrap th,
+.tablewrap td,
+table.plain th,
+table.plain td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.display {
+  overflow-x: auto;
+}
+
+/* A table page's values as the source lays them out (web/site/pages/items.mjs valuesMatrix): rows n, columns k */
+table.values-matrix {
+  width: auto;
+}
+table.values-matrix caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 0.4rem;
+}
+.tablewrap table.values-matrix td,
+.tablewrap table.values-matrix th {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.3rem 0.45rem;
+  white-space: nowrap;
+}
+.tablewrap table.values-matrix td {
+  border: 1px solid var(--line);
+}
+table.values-matrix td a {
+  text-decoration: none;
+  color: inherit;
+}
+/* the value is text; the arrow beside it leads to its row (SEO audit 2026-12-07) */
+table.values-matrix td a.to-row {
+  color: var(--muted);
+  font-size: 0.7em;
+  margin-left: 0.15em;
+  vertical-align: super;
+}
+table.values-matrix td a.to-row:hover,
+table.values-matrix td a.to-row:focus-visible {
+  color: var(--brand);
+}
+/* an item page's first sentence: what it states, with its source (SEO audit 2026-12-07) */
+p.answer {
+  font-size: 1.1rem;
+  max-width: 60rem;
+  margin: 0.4rem 0 0.7rem;
+}
+table.values-matrix td a:hover,
+table.values-matrix td a:focus-visible {
+  text-decoration: underline;
+}

@@ -1,0 +1,57 @@
+/* moderation (/mod/, behind basic auth) */
+.modnav {
+  margin-bottom: 1rem;
+}
+table.modlist {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+table.modlist td,
+table.modlist th {
+  border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+}
+textarea.yaml,
+pre.yaml,
+pre.diff,
+pre.notes {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+form.modform {
+  margin: 0.6rem 0;
+  display: grid;
+  gap: 0.4rem;
+}
+form.modform .buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+dl.fields dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-left: 1rem;
+}
+.result .ok {
+  color: var(--proved);
+}
+.result .error,
+.finding.error,
+li.error {
+  color: var(--open);
+}
+form.modform.inline {
+  display: inline-flex;
+  margin: 0 0 0 0.5rem;
+}
+fieldset.readcheck {
+  display: grid;
+  gap: 0.3rem;
+  border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+  border-radius: 0.4rem;
+}

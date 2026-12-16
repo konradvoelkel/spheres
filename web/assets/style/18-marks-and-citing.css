@@ -1,0 +1,80 @@
+/* Values that read as something they are not (UX review 2026-12-06). A cell of the ℤ view with only a localized value
+   (π₃₃(S⁸): the 3-primary 0): muted, its mark at full size before the value. A value that needs hypotheses on the base
+   the base shown lacks: † before the status glyph. */
+.cell.partial {
+  color: var(--muted);
+}
+.cell.partial .loc {
+  position: static;
+  order: -1;
+  font-size: 0.85em;
+  line-height: inherit;
+  color: var(--brand);
+}
+.cell .glyph .hyp {
+  color: var(--conditional);
+  margin-right: 0.1rem;
+}
+/* Proved in Lean (UX review 2026-12-07): a word and a tint, not a second small sign beside the ✓ (Konrad, 2026-12-16). */
+.lean-mark {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.9em;
+  letter-spacing: -0.01em;
+}
+.cell.lean:not(.hl) {
+  background: color-mix(in srgb, var(--brand) 13%, transparent);
+}
+
+/* Citing and data (UX review 2026-12-06, LMFDB and Belmans): ids, "Cite this cell", the Source / Reliability /
+   Completeness box under the grid. */
+code.item-id {
+  font-size: 0.8em;
+  color: var(--muted);
+  background: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.cite-plain {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+pre[data-accessed],
+details.cite-cell pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+details.cite-cell {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+details.cite-cell summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.databox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  max-width: 60rem;
+}
+.databox h2 {
+  font-size: 1rem;
+  margin: 0.3rem 0;
+}
+.databox dl.facts {
+  margin: 0.3rem 0;
+}
+@media (max-width: 40rem) {
+  .databox dl.facts {
+    display: block;
+  }
+  .databox dl.facts dd {
+    margin: 0 0 0.5rem;
+  }
+}

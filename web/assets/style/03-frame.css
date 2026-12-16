@@ -1,0 +1,259 @@
+/* The top of the page as an LCARS elbow (Konrad, 2026-12-16; SPEC §13.32): the site's name on a block that turns into a bar,
+   which ends in the colours of the theories (decoration: nothing is said by colour alone). The menu above the bar; where it
+   does not fit beside the name, under it. */
+header.site {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 0.6rem 1rem 0;
+  --bar: 9px;
+  --turn: 13px;
+  --seg: 5rem;
+}
+header.site .brand {
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 1rem calc(0.3rem + 3px) 0.8rem;
+  border-radius: 1.5rem 0 0 0;
+  background: var(--brand);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header.site .brand:focus-visible {
+  outline-color: var(--ink);
+}
+header.site .brand img {
+  margin-right: 0.45rem;
+}
+header.site .bar {
+  grid-area: 2 / 2 / 3 / 4;
+  position: relative;
+  height: var(--bar);
+  border-radius: 0 5px 5px 0;
+  background:
+    linear-gradient(var(--t-classical) 0 0) 100% 0 / var(--seg) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) calc(100% - var(--seg)) 0 / 4px 100% no-repeat,
+    linear-gradient(var(--t-c2) 0 0) calc(100% - var(--seg) - 4px) 0 / var(--seg) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) calc(100% - 2 * var(--seg) - 4px) 0 / 4px 100% no-repeat,
+    linear-gradient(var(--t-motivic) 0 0) calc(100% - 2 * var(--seg) - 8px) 0 / var(--seg) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) calc(100% - 3 * var(--seg) - 8px) 0 / 4px 100% no-repeat,
+    var(--brand);
+}
+header.site .bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: var(--turn);
+  height: var(--turn);
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--turn) - 0.5px), var(--brand) var(--turn));
+}
+header.site nav {
+  grid-area: 1 / 2 / 2 / 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  font-size: 0.95rem;
+  padding: 0 0.6rem 0.35rem 0.9rem;
+}
+header.site nav a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--btn-radius);
+}
+header.site nav a:hover {
+  background: var(--brand-ground);
+}
+header.site nav a[aria-current="page"] {
+  background: var(--brand);
+  color: var(--bg);
+  font-weight: 600;
+}
+/* light or dark (theme.js): at the right end */
+button.theme {
+  grid-area: 1 / 3 / 2 / 4;
+  display: inline-flex;
+  padding: 0.3rem 0.45rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+button.theme[hidden] {
+  display: none;
+}
+button.theme:hover {
+  color: var(--ink);
+  border-color: var(--brand);
+}
+@media (max-width: 79rem) {
+  header.site .brand {
+    padding-block: 0.45rem calc(0.45rem + 3px);
+  }
+  header.site nav {
+    grid-area: 3 / 1 / 4 / 4;
+    padding: 0.45rem 0 0;
+  }
+}
+@media (max-width: 40rem) {
+  header.site {
+    padding: 0.5rem 0.6rem 0;
+    --seg: 1.8rem;
+  }
+  header.site nav a {
+    padding: 0.2rem 0.45rem;
+  }
+}
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+main.narrow {
+  max-width: 48rem;
+}
+/* "Download raw data [JSON]" and "Download PDF" at the end of every page (Konrad, 2026-12-07); on paper a line that
+   names the page, release and commit takes their place */
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2.5rem 0 0;
+  font-size: 0.85rem;
+}
+.downloads .dl {
+  font: inherit;
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  padding: 0.25rem 0.75rem;
+  background: none;
+  color: var(--brand);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.downloads .dl:hover {
+  background: var(--brand-ground);
+}
+.downloads .dl:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 1px;
+}
+.print-only {
+  display: none;
+}
+/* The foot: the same elbow turned over, with the version, the licences, Impressum and Privacy and nothing else. */
+body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 1rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+body > footer > * {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.9rem;
+  background: var(--panel);
+}
+body > footer a {
+  color: inherit;
+}
+body > footer > a {
+  text-decoration: none;
+}
+body > footer > a:hover {
+  background: var(--brand-ground);
+  color: var(--ink);
+}
+body > footer > a.v {
+  background: var(--brand);
+  color: var(--bg);
+  font-weight: 600;
+  padding-left: 1.3rem;
+  border-radius: 0 0 0 1.5rem;
+}
+body > footer > a.v:hover {
+  background: color-mix(in oklab, var(--brand) 85%, var(--ink));
+  color: var(--bg);
+}
+body > footer .lic {
+  flex: 1 1 auto;
+  display: block;
+  line-height: 1.6rem;
+}
+body > footer > :last-child {
+  border-radius: 0 var(--btn-radius) var(--btn-radius) 0;
+}
+@media (max-width: 40rem) {
+  body > footer {
+    padding-inline: 0.6rem;
+  }
+  body > footer > * {
+    flex: 1 1 auto;
+  }
+}
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 0.5rem 0 0.5rem;
+}
+h2 {
+  font-size: 1.35rem;
+  margin-top: 2.2rem;
+}
+/* A section's heading: a cap in the colour of the page and a thin line to the right end. The line takes no width of its own,
+   so it never starts a new line of the heading. */
+:root {
+  --edge: var(--brand);
+}
+[data-theory="motivic"] {
+  --edge: var(--t-motivic);
+}
+[data-theory="c2"] {
+  --edge: var(--t-c2);
+}
+[data-theory="classical"] {
+  --edge: var(--t-classical);
+}
+[data-theory="etale"] {
+  --edge: var(--t-etale);
+}
+@media screen {
+  main > h2,
+  main > section:not([class]) > h2 {
+    position: relative;
+    padding-left: 1.9rem;
+    overflow-x: clip;
+  }
+  :is(main > h2, main > section:not([class]) > h2)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.28em;
+    width: 1.4rem;
+    height: 1em;
+    border-radius: 0.5em 0 0 0.5em;
+    background: var(--edge);
+  }
+  :is(main > h2, main > section:not([class]) > h2)::after {
+    content: "";
+    display: inline-block;
+    vertical-align: 0.22em;
+    width: 100%;
+    height: 5px;
+    margin: 0 -100% 0 0.8rem;
+    margin-right: calc(-100% - 0.8rem);
+    background: var(--line);
+  }
+}

@@ -1354,7 +1354,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── web/                           # Node, pinned (package-lock), build-time KaTeX
 │   ├── build.mjs  katex-macros.json  lib/                     # the entry; lib/: pure helpers with unit tests
 │   ├── site/                      # the generator: config, bundle, parts of a page, pages/ (one module per kind), write, check
-│   ├── assets/                    # what the browser gets: app.js, explorer.js, drawer.js, grid-core.js, style.css, …
+│   ├── assets/                    # what the browser gets: app.js, explorer.js, drawer.js, grid-core.js, style/ (one style.css in the end), …
 │   ├── content/                   # about, conventions, impressum, privacy (Markdown with {{placeholders}})
 │   ├── test/                      # node:test
 │   └── e2e/                       # the Playwright smoke

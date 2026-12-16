@@ -1,0 +1,47 @@
+/* a paged atlas's landing: the sphere shown, beside its picker, under the atlas's heading and intro */
+h2.sphere-heading {
+  font-size: 1.3rem;
+  margin: 0.6rem 0 0.2rem;
+}
+details.grid-legend > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+/* previews in the grid */
+span.cell {
+  cursor: default;
+}
+table.grid.preview {
+  outline: 2px dashed var(--brand);
+  outline-offset: 3px;
+}
+.atlas-heading.previewing {
+  color: var(--muted);
+}
+.atlas-heading.previewing + .lede {
+  opacity: 0.35;
+}
+.atlas-heading .pv-tag {
+  font-size: 0.7em;
+  vertical-align: middle;
+  color: var(--brand);
+  border: 2px dashed var(--brand);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+}
+.note {
+  border-left: 3px solid var(--muted);
+  padding-left: 0.8rem;
+  margin: 1rem 0;
+}
+/* Errata (SPEC §13.14): open in the colour of open cells, resolved in the brand colour. */
+.badge.e-open {
+  color: var(--open);
+}
+.badge.e-resolved {
+  color: var(--brand);
+}
+#drawer .erratum-line .badge {
+  margin-left: 0.2rem;
+}

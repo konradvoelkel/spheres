@@ -1,0 +1,267 @@
+/* The console: rows of buttons above every explorer, a quiet nod to LCARS (Konrad, 2026-12-04: the idea, then "tone it
+   down"). Hover shows, click keeps. The atlases stand on a board, where the maps put them. */
+nav.lcars {
+  display: grid;
+  gap: 0.35rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  margin: 0.6rem 0 1.1rem;
+  font-size: 0.85rem;
+}
+nav.lcars .lc-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+nav.lcars .lc-row[hidden] {
+  display: none;
+}
+/* The note for readers without JavaScript above the grid: shown by assets/nojs.css only, so that the grid does not move
+   when app.js runs (SEO audit 2026-12-07); app.js shows it when the grid's data fail to load. */
+p.nojs {
+  display: none;
+}
+nav.lcars .lc-cap {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+nav.lcars .lc-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+nav.lcars .lc {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 5.6rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--btn-radius);
+  line-height: 1.2;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--c, var(--brand)) 10%, var(--bg));
+  border: 1px solid color-mix(in oklab, var(--c, var(--brand)) 40%, transparent);
+  transition: background 0.12s;
+}
+nav.lcars .lc span {
+  display: block;
+  white-space: nowrap;
+}
+nav.lcars .lc span + span {
+  font-size: 0.78em;
+  color: var(--muted);
+}
+nav.lcars .lc[data-base],
+nav.lcars .lc[data-level] {
+  min-width: 3.5rem;
+  align-items: center;
+}
+nav.lcars .lc:hover,
+nav.lcars .lc:focus-visible {
+  background: color-mix(in oklab, var(--c, var(--brand)) 24%, var(--bg));
+}
+nav.lcars .lc:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+nav.lcars .lc[aria-current="page"],
+nav.lcars .lc[aria-pressed="true"] {
+  background: var(--c, var(--brand));
+  border-color: var(--c, var(--brand));
+  color: var(--bg);
+  font-weight: 600;
+}
+nav.lcars .lc[aria-current="page"] span + span,
+nav.lcars .lc[aria-pressed="true"] span + span {
+  color: inherit;
+  opacity: 0.85;
+}
+nav.lcars .lc:disabled {
+  cursor: default;
+}
+/* an atlas: a plate with its sign; the one shown is inverted, its sign in the colour of the letters */
+nav.lcars .lc[data-atlas],
+nav.lcars .lc.lc-atlas {
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  min-width: 0;
+  gap: 0 0.35em;
+  padding: 0.28rem 0.45rem;
+  background: var(--bg);
+  border-color: var(--line);
+}
+nav.lcars .lc[data-atlas] .sg,
+nav.lcars .lc.lc-atlas .sg {
+  margin-right: 0.1em;
+  font-size: 0.95em;
+}
+nav.lcars .lc[data-atlas] span,
+nav.lcars .lc.lc-atlas span {
+  font-weight: 600;
+}
+nav.lcars .lc[data-atlas] span + span,
+nav.lcars .lc.lc-atlas span + span {
+  font-weight: 400;
+  font-size: 1em;
+}
+nav.lcars .lc[data-atlas]:hover,
+nav.lcars .lc[data-atlas]:focus-visible,
+nav.lcars .lc.lc-atlas:hover,
+nav.lcars .lc.lc-atlas:focus-visible {
+  background: var(--brand-ground);
+  border-color: var(--brand);
+}
+nav.lcars .lc[data-atlas][aria-current="page"] {
+  --t-motivic: var(--bg);
+  --t-c2: var(--bg);
+  --t-classical: var(--bg);
+  --t-etale: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, max-content);
+  gap: 0.1rem 0.2rem;
+  align-items: center;
+  overflow-x: auto;
+  padding: 5px;
+  margin: -5px;
+}
+nav.lcars .board > .lc,
+.board .ar {
+  grid-column: var(--col);
+  grid-row: var(--row);
+}
+.board-arrows {
+  display: contents;
+}
+.board .ar {
+  color: var(--muted);
+  text-align: center;
+  line-height: 1;
+}
+.board .ar i {
+  display: block;
+  font-style: normal;
+}
+.board .ar small {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  max-width: 4.4rem;
+}
+nav.lcars .board > .lc {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  line-height: 1.15;
+}
+nav.lcars .board > .lc .sg {
+  grid-row: 1 / 3;
+}
+nav.lcars .board > .lc span + span {
+  font-size: 0.85em;
+}
+/* Less room: the arrows without their words. */
+@media (max-width: 74rem) {
+  .board .ar small {
+    display: none;
+  }
+}
+/* The open drawer (30rem, over the page's right side) must not cover the atlases: their buttons carry the open cell along.
+   The board then ends at the drawer, without the arrows' words, and scrolls where that is not enough; its height stays. */
+@media (min-width: 46rem) {
+  body:has(#drawer:not([hidden])) .board {
+    margin-right: max(-5px, 30rem - max(1rem, 50vw - 35rem) - 0.5rem);
+  }
+  body:has(#drawer:not([hidden])) .board .ar small {
+    display: none;
+  }
+}
+/* A phone: the board turned, theories downwards and stable atlases to the right, its arrows with it and with their words. */
+@media (max-width: 46rem) {
+  .board {
+    grid-template-columns: repeat(3, max-content);
+  }
+  nav.lcars .board > .lc,
+  .board .ar {
+    grid-column: var(--row);
+    grid-row: var(--col);
+  }
+  .board .ar.h {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding-left: 0.8rem;
+  }
+  .board .ar.h i {
+    transform: rotate(90deg);
+  }
+  .board .ar small {
+    display: block;
+    max-width: none;
+  }
+  .board .ar.v i {
+    transform: rotate(-90deg);
+  }
+}
+@media (max-width: 40rem) {
+  nav.lcars .lc-atlases > .lc-cap {
+    display: none;
+  }
+} /* the line that folds the console says it */
+/* the legend link and the preview's status share the last line (one line less above the grid) */
+nav.lcars .lc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding-left: 4.5rem;
+}
+nav.lcars .lc-status {
+  margin: 0;
+  min-height: 1.2rem;
+  flex: 1 1 20rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+nav.lcars .lc-legend {
+  margin: 0;
+  font-size: 0.8rem;
+}
+@media (max-width: 40rem) {
+  nav.lcars .lc-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+  nav.lcars .lc-cap {
+    text-align: left;
+  }
+  nav.lcars .lc-foot {
+    padding-left: 0;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+h2.atlas-heading {
+  font-size: 1.4rem;
+  margin: 1.2rem 0 0.2rem;
+}
