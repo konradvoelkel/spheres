@@ -1431,7 +1431,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(w.errors).toEqual([]);
 });
 
-// ---------- the pull-request path and the Lean sources (research/going-public.md) ----------
+// ---------- the pull-request path and the Lean sources (research/archive/going-public.md) ----------
 // The repository is public since 2026-12-08: site/site.env sets PUBLIC_REPO, so /contribute/ and About offer pull
 // requests and every Lean statement links its source. A second tree built with PUBLIC_REPO empty links nothing.
 const REPO_URL = "https://github.com/konradvoelkel/spheres";

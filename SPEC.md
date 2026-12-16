@@ -6,8 +6,7 @@ Schema, Lean stubs, static browser). v0.3 (§13, the same day) widened it to a f
 sections are dated. Where an early passage no longer holds, it says "replaced on <date> by …" and points
 to the section that holds now. Section numbers are stable: other files cite them.
 
-Staging target: **https://spheres.konradvoelkel.com** (`noindex`, banner, `robots.txt` disallows
-everything until publication is decided).
+The site: **https://spheres.konradvoelkel.com** (a staging site with `noindex` until 2026-12-07, public and indexed since).
 
 Markers used below: **⚠ verify** = a mathematical claim or locator that must be checked
 against the primary source before any entry carrying it may leave `verification: unverified`.
@@ -495,16 +494,16 @@ coverage bar. Deterministic output (sorted keys, stable order) so it can be diff
 Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt $K$-theory
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
-are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (none is left since 2026-12-16; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
-§5.1) and
-state each atlas entry against them, proof `sorry`. The value of the track is:
+are defined here since 2026-12-10, below). The Lean files therefore began with
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (axioms that only named a notion) and stated each atlas entry against them, proof `sorry`.
+**Since 2026-12-16 none is left:** every notion of a statement is a definition, on mathlib and TauCeti or built here. Dated passages below
+that speak of a placeholder describe the state of their day; `lean/README.md` lists the files. The value of the track is:
 
 - a **typed statement registry** that stays in sync with the YAML;
 - a **roadmap**: `mathlib_targets` aggregated into `/lean/` ("GW ring: needed by 23
   entries; Nisnevich topology: 41; …"), which is where real formalization would start.
 
-Consequently `lean.status: proved` is unreachable while a statement mentions a placeholder;
+`lean.status: proved` is unreachable while a statement or its proof mentions an axiom of our own;
 the audit enforces that.
 
 The classical atlases are the exception (2026-12-07): their objects are real definitions in the
@@ -799,7 +798,7 @@ The thirteenth part (2026-12-11, `MilnorSymbols.lean`): the sheaf of Milnor symb
 `KMSymbols k n` is the Nisnevich sheafification of `U ↦ K^M_n(Γ(U, 𝒪_U))` on `Sm/k`, with TauCeti's Milnor K-theory of
 a commutative ring (Kerz 2009, Definition 2.1, there for the Zariski topology); in degree 0 it is `ZSheaf` and in
 degree 1 `GmSheaf` (`kmSymbolsZeroIso`, `kmSymbolsOneIso`, proved). `KM` stays a placeholder: it is to be Morel's
-unramified sheaf, with the comparison from `KMSymbols` as a theorem (`research/lean-k-theory-sheaves.md` §4). Proved
+unramified sheaf, with the comparison from `KMSymbols` as a theorem (`research/archive/lean-k-theory-sheaves.md` §4). Proved
 on rings, as the reason: a local ring with residue field `𝔽₂` has no two units with sum 1
 (`IsLocalRing.add_ne_one_of_card_residueField_eq_two`), so its Milnor K-theory is the tensor algebra of its units
 (`milnorK_mk_bijective`); and for a ring `R` with a homomorphism to the dual numbers `𝔽₂[ε]` and a unit `a` with
@@ -826,7 +825,7 @@ The symbols of global units are such sections (`symbolToSections`), compatibly w
 (`milnorSymbolsToUnramified`). Not formalized: that the map from the symbols is an isomorphism on local rings.
 
 The fifteenth part (2026-12-11, `MilnorPointwise.lean`): Milnor symbols up to pointwise vanishing, its own object
-and not the definition of `KM`, which stays Morel's sheaf (Konrad, 2026-12-11; `research/lean-k-theory-sheaves.md`
+and not the definition of `KM`, which stays Morel's sheaf (Konrad, 2026-12-11; `research/archive/lean-k-theory-sheaves.md`
 §3.1 (M4)). `milnorVanishing X n` is the subgroup of
 `K^M_n(Γ(X, 𝒪_X))` of the classes that are zero in `K^M_n` of the residue field of every point;
 `milnorPointwisePresheaf n` is the quotient, a presheaf on all schemes and all morphisms because evaluation at a
@@ -1319,7 +1318,8 @@ incoming edge, grouped by kind, each with the motivic entries that map to it.
   the build stops without it.
 - `site/build.sh` (runs `web/build.mjs`): assemble into `dist/`, stamp version and date from
   git, fail on unfilled placeholders, precompress `.br`/`.zst`/`.gz`.
-- `site/deploy.sh`: completeness check of `dist/`, then the canonical
+- `site/deploy.sh`, two modes: `rebuild` (since 2026-12-06) asks the publisher on the server to build `origin/main` (§14.5); `files`, before
+  the write path: completeness check of `dist/`, then the canonical
   `rsync -a --chmod=D755,F644 --delete --itemize-changes ${DRY_RUN:+--dry-run} …`;
   accepts only `DRY_RUN=1` or unset; first output line says which.
 - **Server repo**: DNS `A`/`AAAA` for `spheres` (and `MX` if the
@@ -1346,7 +1346,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── tests/                         # pytest; fixtures/
 ├── service/                       # the write path (§14): web, mod, publish, dev, store, drafting, fake_claude
 ├── lean/
-│   ├── lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
+│   ├── README.md  lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
 │   └── AtlasOfSpheres/              # Core.lean, Maps.lean, one folder per atlas:
 │                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
 │                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/ (Entries, Tables, Families, Rules)
@@ -1357,7 +1357,7 @@ spheres/                           # repository `spheres` [Q4]
 │   ├── test/                      # node:test
 │   └── e2e/                       # the Playwright smoke
 ├── site/{site.env, build.sh, build-server.sh, quick-check.sh, deploy.sh, deploy-app.sh}   # deploy.local.env gitignored
-├── docs/VERIFICATION.md           # what was read, per item (§12 [Q2])
+├── docs/                          # VERIFICATION.md: what was read, per item (§12 [Q2]); the changelog before v0.4.0
 ├── research/                      # open notes; archive/ (decided); literature/ (README.md tracked, the campaign data local)
 ├── .claude/{agents, skills}/      # the literature reader and the /literature skill
 └── .github/workflows/ci.yml
@@ -1460,7 +1460,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 
 ## 11a. As implemented (2026-12-04)
 
-- Display windows (`atlases[].display` in the YAML; as of 2026-12-07): motivic unstable $p\le14$, $q\le7$,
+- Display windows (`atlases[].display` in the YAML; as of 2026-12-16): motivic unstable $p\le14$, $q\le7$,
   $m\in[-1,4]$, $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable
   $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,12]$, $w\in[-9,16]$; classical
   unstable $n\le35$, $k\in[-1,73]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
@@ -1474,9 +1474,10 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 - The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)
   and keeps its whole state in the URL; nothing is stored in the browser (the write path's vote
   token aside, §6.3, §14.3).
-- Lean: placeholders are `axiom`s in `Core.lean`; mathlib pinned to `v4.36.0`; the audit runs
-  `#print axioms` and classifies `sorry` / `proved modulo placeholders` / `proved` / `foreign axioms`.
-- CI runs on GitHub's `ubuntu-24.04` runner; moving to `ci-eu` needs a line in `ci-server` first.
+- Lean: the toolchain is §5.4; the audit runs `#print axioms` and classifies `sorry` / `proved modulo placeholders` (no longer occurs) /
+  `proved` / `foreign axioms`.
+- CI runs on GitHub's `ubuntu-24.04` runner, and stays there: a public repository must not use the owner's own runner, where a fork's pull request
+  would run.
 
 ## 12. Decisions (Konrad, 2026-12-04)
 
@@ -2466,7 +2467,7 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
 - **Section headings** (`main > h2`): a cap in the same colour and a thin line to the right end.
 - On paper none of this is drawn.
 
-## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
+## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
 server itself; votes are fully anonymous counts with one vote per browser (random token); pending
@@ -2773,7 +2774,7 @@ the Python engine derives something its premises do not give, `lake build` fails
 checks the expression language: for each family and rule, `decide` evaluates the `where` condition
 on the window's cells, and the cell lists must equal Python's.
 
-What this does not do: prove any A¹-homotopy theory; the placeholders stay placeholders.
+What this does not do: prove any A¹-homotopy theory.
 
 ### 15.7 Codes
 

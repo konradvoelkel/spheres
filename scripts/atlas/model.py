@@ -968,10 +968,6 @@ class Atlas:
             and (only is None or b in only)
         ]
 
-    def map_level(self, m: dict[str, Any]) -> tuple[str, str]:
-        """Level used on each side: realizations compare groups, i.e. sections."""
-        return "sections", "sections"
-
     @staticmethod
     def _multiple(
         r: dict[str, Any], kind: str, c: dict[str, int]

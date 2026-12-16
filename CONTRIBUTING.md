@@ -4,12 +4,11 @@ Thank you for helping. There are two ways in, and the same rules behind both.
 
 - **The form on the site** ("Add information" on every cell and result, or `/contribute/`): name a source and say
   in a few words what is in it. A moderator reads the source and turns it into an entry. No account, no YAML.
-  Until the form is open, write to the contact address in the site's Impressum.
 - **A pull request here**: for people at home with git, for data (`data/atlas.yaml`) and for code. This file is
   about that way.
 
-Mathematical errors in the atlas are welcome as issues, pull requests or e-mail. Security problems go to the
-address in [`SECURITY.md`](SECURITY.md), not to a public issue.
+Mathematical errors in the atlas are welcome as issues, pull requests or e-mail. Security problems go the
+way [`SECURITY.md`](SECURITY.md) describes, not to a public issue.
 
 ## The rules for data
 

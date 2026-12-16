@@ -272,16 +272,6 @@ def globe(
     ]
 
 
-def on_slope(
-    x0: float, y0: float, x1: float, y1: float, t: float, lift: float
-) -> tuple[float, float]:
-    """The point at distance t up the slope, lifted by `lift` along its upward normal."""
-    L = math.hypot(x1 - x0, y1 - y0)
-    ux, uy = (x1 - x0) / L, (y1 - y0) / L
-    nx, ny = uy, -ux  # left of the direction of travel: up and back
-    return x0 + t * ux + lift * nx, y0 + t * uy + lift * ny
-
-
 def sisyphus(pts: dict[str, tuple[float, float]]) -> list[str]:
     def seg(a: str, b: str, w: float) -> str:
         (ax, ay), (bx, by) = pts[a], pts[b]

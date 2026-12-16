@@ -298,7 +298,6 @@ table.grid.preview td.selected::after { border-style: dashed; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.8rem; }
 .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.8rem; background: var(--panel); }
 .card h3 { font-size: 0.95rem; margin: 0 0 0.4rem; }
-.card.inapplicable { opacity: 0.6; }
 .card .map { font-weight: 600; }
 ol.cites li { margin-bottom: 0.3rem; }
 button[data-copy] { font: inherit; padding: 0.2rem 0.7rem; }

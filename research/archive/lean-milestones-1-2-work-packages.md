@@ -1,6 +1,6 @@
 # Lean: milestones 1 and 2 as work packages
 
-> **Status (2026-12-14): a plan, nothing of it is built.** It refines milestones 1 and 2 of
+> **Status: built (2026-12-14 and 2026-12-15); archived 2026-12-16.** It refines milestones 1 and 2 of
 > `lean-placeholder-milestones.md` (the plan; read its status header first) into packages that an agent
 > with a fresh context can take one at a time. Decided by Konrad: definitions, not axioms; the sheaves on all
 > morphisms are Morel's. **Milestone 1 (§3) was built on 2026-12-14**, and milestone 2 (§4) on the same day, except the two statements over ℤ_(r). Where this file
@@ -47,7 +47,7 @@ clone of the Stacks formalization) are in the local notes of the machine. The mo
 agent is started, not by the prompt. Start with a small independent package (1.1) before 1.6b, 1.11 or 2.5.
 
 ```text
-Your task is package <NUMBER> of research/lean-milestones-1-2-work-packages.md in this repository (the
+Your task is package <NUMBER> of research/archive/lean-milestones-1-2-work-packages.md in this repository (the
 "Atlas of Spheres"). Do that one package and nothing else.
 
 Background. The atlas records homotopy groups of spheres with their sources, and each entry has a Lean

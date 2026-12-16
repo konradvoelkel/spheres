@@ -1,0 +1,223 @@
+# The Lean side of the Atlas of Spheres
+
+A Lean 4 statement for every item of the atlas that can be stated, on definitions from mathlib and TauCeti or built on them here, and
+the proofs that exist. No statement rests on an axiom of our own. How many statements there are and how many are proved is in
+[`STATUS.md`](../STATUS.md); what each definition says, and what about it is *not* proved, is in [`SPEC.md`](../SPEC.md) §5.1; what comes
+next is in [`research/lean-next-steps.md`](../research/lean-next-steps.md).
+
+```bash
+lake exe cache get && lake build
+```
+
+mathlib comes from its cache, TauCeti is built from source (a few minutes). The pins are `lean-toolchain` and `lakefile.toml` (SPEC §5.4).
+
+## Generated files
+
+`scripts/sync_lean_stubs.py` writes the statements from `data/atlas.yaml`, one folder per atlas: `Unstable/`, `MotivicStable/`,
+`EtaPeriodic/`, `ClassicalUnstable/`, `ClassicalStable/`, `C2Unstable/`, `C2Stable/`, `Etale/`, and `Maps.lean` for the maps. Do not edit a statement
+there. Below the line `ATLAS-PROOF` the file belongs to people: a proof written there survives the next run.
+
+## Files written by hand
+
+In `AtlasOfSpheres/`; the titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here.
+
+### The notions of the statements
+
+What the generated statements are written with. `Core.lean` collects the motivic ones; start here.
+
+| File | What it is |
+|---|---|
+| `Core.lean` | The notions of the Atlas of Spheres |
+| `TauCeti.lean` | The classical spheres of the atlas, on TauCeti |
+| `Companions.lean` | Companions: the values of motivic statements, on TauCeti's definitions |
+| `FieldHypotheses.lean` | Hypotheses on the base field |
+| `GWtilde.lean` | `GWtilde`: the value of `[ℙ¹, ℙ¹]_{𝔸¹,*}` |
+
+### $C_2$-equivariant homotopy
+
+| File | What it is |
+|---|---|
+| `CubeExtension.lean` | Extending maps from the boundary of a cube |
+| `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
+| `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
+| `Equivariant.lean` | Unstable `C₂`-equivariant homotopy groups of representation spheres |
+| `EquivariantArc.lean` | The two collapses of the cube to the sign sphere are equivariantly homotopic |
+| `EquivariantDescent.lean` | The double mapping cylinder with an involution |
+| `EquivariantFibration.lean` | The fibration of equivariant maps on `S^{(b+1)σ}` over those on `S^{bσ}` |
+| `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
+| `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
+| `EquivariantMapping.lean` | Spaces of equivariant maps |
+| `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
+| `EquivariantRestriction.lean` | Restricting equivariant maps to the equator |
+| `EquivariantSmash.lean` | `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*` |
+| `EquivariantStable.lean` | The `C₂`-equivariant stable stems `π^{C₂}_{s,w}` |
+| `EquivariantSuspension.lean` | Equivariant suspension of `π^{C₂}_{a,b}(S^{p,q})` |
+| `RepCubeSign.lean` | The cube map of the sign sphere is equivariant |
+| `RepSphereAssoc.lean` | Associativity of the smash products of representation spheres |
+| `RepSphereSmash.lean` | `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂` |
+| `SignHemisphere.lean` | The equator and the upper hemisphere of `S^{bσ}` |
+| `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
+
+### Towards Freudenthal's theorem
+
+| File | What it is |
+|---|---|
+| `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
+| `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
+
+### Motivic spaces, homotopy sheaves and spectra
+
+| File | What it is |
+|---|---|
+| `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
+| `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
+| `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
+| `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
+| `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |
+| `GmSheaf.lean` | The sheaf `𝔾ₘ` on smooth schemes |
+| `HomotopyFibrePi.lean` | Homotopy groups of the homotopy fibre of a map of simplicial categories |
+| `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
+| `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
+| `MotivicCotensor.lean` | Cotensors of motivically fibrant spaces by simplicial sets |
+| `MotivicFibrant.lean` | The maps whose injective objects are the motivically fibrant spaces |
+| `MotivicFibrantCriterion.lean` | A criterion for motivic fibrancy |
+| `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
+| `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
+| `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
+| `MotivicLoops.lean` | Loop objects of motivically fibrant pointed spaces |
+| `MotivicLoopsPi.lean` | The homotopy groups of `Ω^{2,1} Z` |
+| `MotivicNaturality.lean` | The homotopy sheaves are functorial, and the suspension map is natural |
+| `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
+| `MotivicSpace.lean` | Motivic spaces and motivic spheres |
+| `MotivicSpectrum.lean` | Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)` |
+| `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
+| `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
+| `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
+| `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
+| `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
+| `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
+| `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |
+| `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
+| `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
+| `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
+| `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
+
+### Realizations and completed spheres
+
+| File | What it is |
+|---|---|
+| `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
+| `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
+| `ComplexPoints.lean` | Distinguished squares on complex and real points |
+| `ComplexRealization.lean` | The loop of complex units and the circle |
+| `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |
+| `NisnevichHomotopy.lean` | The double mapping cylinder of a topological Nisnevich square |
+| `PointsRealization.lean` | The points functor is a realization functor |
+| `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
+| `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
+| `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
+| `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
+| `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
+| `SingularLoops.lean` | The simplicial loop isomorphism of a singular simplicial set, on cubes |
+| `SingularPath.lean` | The singular simplicial set of a path space |
+| `SingularPointed.lean` | Based paths in the singular simplicial set of a pointed space |
+| `SingularSmash.lean` | Maps from smash products and from the circle to singular simplicial sets |
+| `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
+| `SphereRealization.lean` | The map from the motivic spheres to the points of the spheres |
+| `SphereSuspension.lean` | The suspensions of the motivic spheres under a realization functor |
+| `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
+| `StableRealization.lean` | Stable complex realization |
+
+### Milnor and Milnor–Witt K-theory, and their sheaves
+
+| File | What it is |
+|---|---|
+| `CodimOnePoints.lean` | Points of codimension at most one and their valuations |
+| `MilnorComparison.lean` | The comparison from the sheaf of symbols to `KM` |
+| `MilnorExactSequenceHA.lean` | Morel's axiom (HA) for Milnor K-theory |
+| `MilnorImproved.lean` | Improved Milnor K-theory (Gabber, Kerz) and its sheaf |
+| `MilnorKM.lean` | `KM`: unramified Milnor K-theory, on the smooth schemes with flat morphisms |
+| `MilnorPointwise.lean` | Milnor symbols up to pointwise vanishing |
+| `MilnorSymbols.lean` | The sheaf of Milnor symbols on smooth schemes, and why it is not `𝐊^M_n` over `𝔽₂` |
+| `MilnorUnramified.lean` | Milnor K-theory as a theory of unramified classes |
+| `MilnorWitt.lean` | Milnor–Witt K-theory: the ring, its first identities, Serre's extension |
+| `MilnorWittB4.lean` | Axiom (B4) for Milnor–Witt and Milnor K-theory (Morel, Theorem 2.27) |
+| `MilnorWittComparison.lean` | The map of unramified sheaves from Milnor–Witt to Milnor K-theory |
+| `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
+| `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
+| `MilnorWittForms.lean` | Milnor–Witt K-theory in degrees `≤ 0`: the Grothendieck–Witt ring and the Witt ring |
+| `MilnorWittGrading.lean` | The grading of Milnor–Witt K-theory |
+| `MilnorWittResidue.lean` | The residue of Milnor–Witt K-theory at a discrete valuation |
+| `MilnorWittSheaf.lean` | `KMW`: unramified Milnor–Witt K-theory, on the smooth schemes with flat morphisms |
+| `MilnorWittToMilnor.lean` | From Milnor–Witt K-theory to Milnor K-theory |
+| `SmFlatSite.lean` | The smooth schemes with flat morphisms as a Nisnevich site |
+| `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
+| `UnramifiedSheaf.lean` | The unramified sheaf of a theory of unramified classes |
+| `WittSheaves.lean` | `GW` and `WittSheaf`: the unramified Grothendieck–Witt and Witt sheaves |
+
+### Morel's unramified sheaves on all morphisms
+
+| File | What it is |
+|---|---|
+| `MorelAffineLine.lean` | The affine line over a discrete valuation ring: Morel's diagram (1.3) and Lemma 1.39 |
+| `MorelAffineLocal.lean` | The local ring of the affine line: Morel's Corollary 1.40 and Lemma 1.43 |
+| `MorelB4.lean` | Morel's axiom (B4): the residue of the special fibre against the residue of a point |
+| `MorelB4Generation.lean` | Generators of `(F[T]/P)ˣ` by polynomials of low degree (Morel, Lemma 2.28) |
+| `MorelB4Reduction.lean` | Axiom (B4): reduction to infinite residue fields, and passage to quotients |
+| `MorelCompletionB5.lean` | The axiom (B5) through a power series ring |
+| `MorelDatum.lean` | Morel's graded data with residues |
+| `MorelDatumInstances.lean` | Milnor–Witt and Milnor K-theory as data with residues |
+| `MorelDivisor.lean` | Restriction of unramified classes to a smooth divisor, over a ring |
+| `MorelExactSequence.lean` | Morel's axiom (HA): the exact sequence of `F(T)` |
+| `MorelFlag.lean` | The restriction along a flag of smooth divisors does not depend on the flag |
+| `MorelLocalComplex.lean` | Morel's complex of a local ring of dimension two |
+| `MorelPullback.lean` | Pullback of unramified classes along a local homomorphism |
+| `MorelRestriction.lean` | Restriction of unramified classes along a surjection of regular local rings |
+| `MorelSheafSm.lean` | Morel's unramified sheaf on all morphisms of smooth schemes |
+| `MorelSheafSmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes, from (A4) or (B5) |
+| `MorelSpecializationAxiom.lean` | Morel's Lemma 1.38: the axiom (A3) for data with residues |
+| `MorelSpecializationDatum.lean` | Morel's unramified datum with specializations |
+| `MorelSpecializationSections.lean` | Specialization of unramified sections in codimension one |
+| `MorelSymbolTheories.lean` | The axiom (B5) for Milnor–Witt and Milnor K-theory |
+| `MorelSymbols.lean` | Symbols: substitution and purity for Milnor–Witt and Milnor K-theory |
+| `MorelTheorem146.lean` | Morel's Theorem 1.46: the axiom (A4) from residues, modulo (B5) |
+| `MorelTransversalModel.lean` | The power series model of a divisor, and (B5) over every field |
+
+### Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
+
+| File | What it is |
+|---|---|
+| `AlgebraicSimplices.lean` | The algebraic simplices |
+| `AsokFaselSheaves.lean` | Asok–Fasel's sheaves `𝐓'_{2n+2}` and `𝐅_{2n+1}` |
+| `BasedFreeModules.lean` | Free modules with a coded basis |
+| `BottForm.lean` | The Bott form on the two-term complex of a function |
+| `ComplexDuality.lean` | The shifted dualities of cochain complexes |
+| `DualQuasiIso.lean` | The dual of a quasi-isomorphism of bounded complexes of vector bundles |
+| `FreeBaseChange.lean` | Base change and the Bott form functor on free complexes |
+| `FreeGWSpaces.lean` | Grothendieck–Witt spaces of free complexes, as functors |
+| `FreePerfectComplexes.lean` | Bounded complexes of free modules, with duality |
+| `GrothendieckWitt.lean` | The Grothendieck–Witt group and the Witt group, by generators and relations |
+| `GrothendieckWittDeloop.lean` | The homotopy groups of `&#124;(wR• 𝓔)_h&#124;` |
+| `GrothendieckWittFunctor.lean` | Functoriality of the Grothendieck–Witt and Witt groups |
+| `GrothendieckWittHigher.lean` | `GW^{[j]}_n` of schemes for `n ≥ 2` |
+| `GrothendieckWittOne.lean` | `GW^{[j]}_1` of schemes, and its Nisnevich sheaf |
+| `GrothendieckWittPresheaf.lean` | The Grothendieck–Witt and Witt presheaves |
+| `GrothendieckWittSheaf.lean` | Smallness of the Grothendieck–Witt groups, and their Nisnevich sheaves |
+| `GrothendieckWittSpace.lean` | The Grothendieck–Witt space and the higher Grothendieck–Witt groups |
+| `GrothendieckWittSpaceFunctor.lean` | Functoriality of the Grothendieck–Witt space along exact form functors |
+| `HermitianKSpectrum.lean` | The hermitian K-theory spectrum `𝐊𝐐` |
+| `HermitianR.lean` | The hermitian `R•`-construction |
+| `KRing.lean` | Quillen's K-groups of a ring |
+| `QuillenK.lean` | Quillen's K-groups of an exact category |
+| `SimplicialCategoryPi.lean` | Homotopy groups of the realization of a simplicial category |
+| `StrictFormFunctors.lean` | Equalities of form functors |
+| `VectorBundleDuality.lean` | The duality of vector bundles, and the shifted dualities of their complexes |
+| `VectorBundleExact.lean` | The exact category of vector bundles, and its K-groups |
+| `VectorBundleQuasiIso.lean` | Quasi-isomorphisms of bounded complexes of vector bundles |
+| `VectorBundleSheaf.lean` | Vector bundles are essentially small, and the Nisnevich sheaves of their K-groups |
+| `WaldhausenS.lean` | Flags in an exact category, and Waldhausen's `wS•` |
+
+### Prepared for mathlib and TauCeti
+
+`ForMathlib/` and `ForTauCeti/`: general results that import only their target library. The list, with what is known of counterparts there, is
+[`research/lean-upstream.md`](../research/lean-upstream.md). Nothing has been offered yet.

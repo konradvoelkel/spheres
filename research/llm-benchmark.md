@@ -9,7 +9,7 @@
 >
 > §6 lists the decisions that are Konrad's. About has a short version under "A benchmark for autoformalization".
 
-This note builds on `research/archive/lean-proof-campaign.md` (the ladder of difficulty), `research/lean-stacks-comparison.md`
+This note builds on `research/archive/lean-proof-campaign.md` (the ladder of difficulty), `research/archive/lean-stacks-comparison.md`
 (what cannot be stated yet) and SPEC §5 (the Lean track) and §13.26 (the cells as data).
 
 ## 1. What exists today
@@ -144,7 +144,7 @@ against each other, and a frontier that is genuinely open.
 4. **A results page**, `/lean/bench/`, static, built from the result files in the repository: per release, per run,
    the proved cells on the grid, and the union of all runs.
 5. **Going public first.** The Lean project is in the repository, which is private until M11
-   (`research/going-public.md`). Without the public repository there is nothing to run against.
+   (`research/archive/going-public.md`). Without the public repository there is nothing to run against.
 
 Running models is not part of this. The atlas offers the target, the checker and the results page; labs, groups and
 individuals run their own models and send the result file; proposed: Konrad pays for no run. A capped run of our own
@@ -165,7 +165,7 @@ individuals run their own models and send the result file; proposed: Konrad pays
 6. **The 283 statements with placeholders**: left out until mathlib or TauCeti have the definitions (proposed), or a
    separate track "proved modulo placeholders"? Placeholders carry their structure as axioms, so such a track would
    need care against proofs that use those axioms in unintended ways.
-7. **Growing the set first?** `research/lean-stacks-comparison.md` §4: 42 classical localized statements and about 54
+7. **Growing the set first?** `research/archive/lean-stacks-comparison.md` §4: 42 classical localized statements and about 54
    bounds can be stated with mathlib alone. They would enlarge the benchmark before it starts.
 8. **Name and credit.** "Atlas of Spheres benchmark", credited to Max Völkel on About and in this note. Should
    `CITATION.cff` name him for the benchmark once it exists?

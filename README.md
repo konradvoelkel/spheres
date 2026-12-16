@@ -7,7 +7,7 @@ motivic (unstable, stable and η-periodic), classical (unstable and stable), $C_
 stable) and étale. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
 locators and techniques; the atlases are joined by the maps between the theories (realizations, stabilization,
 fixed points, completion), along which values are carried and checked. Every value says whether its source was
-read at the stated locator. 
+read at the stated locator, and whether it is proved in Lean.
 
 ## Architecture
 
@@ -16,9 +16,9 @@ against `schema/atlas.schema.json` and against itself (references, indices, stat
 consistency within and across atlases). `scripts/build_browser_data.py` expands families, rules and transport
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
-every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/AtlasOfSpheres/`;
+every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/`;
 39 are proved (32 classical ones with TauCeti's theorems, seven over $C_2$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
-commits and rebuilds) is live since 2026-12-06: the contribution form, `/submissions/` and the moderation behind a login.
+commits and rebuilds) is live.
 
 ## Quick start
 
@@ -51,14 +51,15 @@ Everything at once, as CI runs it: `./check.sh`.
 | `docs/VERIFICATION.md` | How an item becomes `citation_checked`, and the log of what was read. |
 | `SECURITY.md` | What the site exposes; how to report a problem. |
 | `CONTRIBUTING.md` | How to contribute data or code as a pull request, and the rules for data. |
-| `research/going-public.md` | Pull requests beside the form, the audit before the repository goes public, the checklist. |
+| `lean/README.md` | The Lean side: what is generated, what is written by hand, file by file. |
+| `research/` | Open plans and proposals; each says at its top what is decided. `research/archive/` has those that are done or decided. |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
-| `research/archive/` | Notes whose decision is taken (PaperLib and TauCeti for the Lean side, the Lean proof campaign, the data API); the decisions are in `DEVELOPMENT_PLAN.md`. |
+| `THIRD_PARTY_NOTICES.md` | Licences of the dependencies. |
 
 ## Contributing
 
 Corrections, sources and values are welcome. The site's ["Add information"](https://spheres.konradvoelkel.com/contribute/)
-page needs only a reference and a few words (until its form opens, the contact address in the Impressum). Pull
+page needs only a reference and a few words. Pull
 requests to this repository are welcome too, for data and for code: [`CONTRIBUTING.md`](CONTRIBUTING.md) has the
 rules. Security problems: [`SECURITY.md`](SECURITY.md).
 

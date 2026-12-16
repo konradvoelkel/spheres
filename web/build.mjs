@@ -47,7 +47,7 @@ const STAGING = env.STAGING === "1";
 // no vote buttons, no "Add information" links, and the three pages say the write path opens soon.
 if (!["", "0", "1"].includes(process.env.SPHERES_WRITE ?? "")) throw new Error("SPHERES_WRITE must be 0 or 1");
 const WRITE = process.env.SPHERES_WRITE !== "0";
-// The public repository (research/going-public.md): empty while it is private, and then no page links it. Set, the
+// The public repository (research/archive/going-public.md): empty while it is private, and then no page links it. Set, the
 // site offers pull requests beside the form: a section on /contribute/ (with the write path off too) and on About.
 const REPO = (env.PUBLIC_REPO ?? "").replace(/\/$/, "");
 if (REPO && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(REPO)) throw new Error("site.env: PUBLIC_REPO must be empty or https://github.com/<owner>/<repo>");
@@ -2439,7 +2439,6 @@ const openRowId = (aid, c) => {
   openRowSeen.add(id);
   return ` id="${esc(id)}"`;
 };
-const openCellCount = B.open_cells.length;
 // Open problems first, then the partly solved, then the settled (UX review 2026-12-07: the page opened with a refuted
 // conjecture and three proved ones); the data's order within each group.
 const PROBLEM_RANK = { open: 0, partly: 1 };
@@ -2483,13 +2482,8 @@ ${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th sc
 const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
 const LS = LN.summary, TC = LN.toolchain;
 const proofSummary = (ss) => Object.entries(countOf(ss.map(proofLabel))).map(([k, n]) => (n === ss.length ? `all ${esc(k)}` : `${n} ${esc(k)}`)).join(", ");
-const allSorry = LS.statements > 0 && LS.proof.sorry === LS.statements;
 // An item link that lands on the item's Lean section; a map rule's statement is on this page, below.
 const leanLink = (id) => `<a href="${kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? `#${leanAnchor(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
-const itemsCell = (items) => {
-  const links = Object.entries(items).map(([id, n]) => `${leanLink(id)}${n > 1 ? ` <span class="legend">(${n})</span>` : ""}`);
-  return links.length > 6 ? `<details class="lean"><summary>${plural(links.length, "item")}</summary>${links.join(", ")}</details>` : links.join(", ");
-};
 const skipCount = (cat) => LN.skipped.filter((s) => s.category === cat).length;
 const leanAtlases = ATLAS_ORDER.filter((aid) => atlases[aid]);
 const atlasLean = (aid) => {

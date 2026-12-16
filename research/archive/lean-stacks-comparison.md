@@ -1,6 +1,7 @@
 # The formalized Stacks project, companion statements, and the gaps in the Lean track
 
-> **Note, 2026-12-07. Nothing here is decided.** Konrad asked three things:
+> **Decided and archived 2026-12-16:** Stacks is not a dependency (`DEVELOPMENT_PLAN.md` §1), the companions are built, and the gaps that are left are
+> sorted into packages in `research/lean-next-steps.md` §3. The text is of 2026-12-07. Konrad asked three things:
 > - whether Axiom's formalization of the Stacks project should be a base for our definitions, beside
 >   mathlib and TauCeti;
 > - whether placeholder-free "companions" such as GW(ℝ) ≅ ℤ² and K₂ᴹ(𝔽_q) = 0 can sit next to the

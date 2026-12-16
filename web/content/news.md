@@ -11,7 +11,8 @@ What the first release will contain, counted on this build:
 - {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [dissent](/dissent/): misprints and disagreements in the literature, with what the atlas enters;
-- the whole dataset as [atlas.json](/atlas.json), under CC BY 4.0.
+- the first [proofs in Lean](/lean/), of classical and $C_2$-equivariant values;
+- the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
 ## v0.5.0 — 16 December 2026, a preview
 

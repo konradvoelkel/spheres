@@ -1,8 +1,15 @@
 # TODO
 
 Open tasks only. Finished work goes to `CHANGELOG.md`. The order of work is `DEVELOPMENT_PLAN.md` §2:
-M10 (the site), M11 (the repository), M12 (submissions), M13 (data, as much as possible), M14 (public, DOI); the
-sections below follow it.
+M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public, DOI); the sections below follow it.
+
+## Every release (tag `vMAJOR.MINOR.PATCH`)
+
+- [ ] `v0.6.0` (Konrad says when): version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`),
+  `lean/lakefile.toml` and `CITATION.cff` (with `date-released`); an entry in `web/content/news.md`, in readers' terms; a line in
+  `DEVELOPMENT_PLAN.md` §1; the full check and the Lean build; tag, push, deploy.
+- [ ] With it: `site/deploy-app.sh`. The service on the server runs the code of 2026-12-07 (`1fdc119`); since then the data model has
+  changed (`scripts/atlas/`, `schema/`), so a contribution would be checked there against old rules.
 
 ## M10 — Ready to show
 
@@ -11,66 +18,44 @@ sections below follow it.
 - [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
-- [ ] End-to-end smoke on the `SPHERES_WRITE=0` tree as deployed (CI and `check.sh` test only the tree with the
-  write path).
-- [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
-  `date-released` in `CITATION.cff`; at `v1.0.0` the first entry loses "not yet released".
 - [ ] The grid map (SPEC §13.28), what is left: draw only the cells in view; the current view in the address. The
   static HTML table of the default view (in the atlas page since M10's page size, each value also as plain text)
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
   models, beside `atlas.json`.
 
-### Search (SEO audit 2026-12-07, second round: 83/100; local report `private/SEO-AUDIT-2026-12-07.md`)
+### Search and phone (SEO audits of 2026-12-07 and 2026-12-09, 81/100; local reports in `private/`)
 
-- [ ] Main-thread time on `/` and `/classical-unstable/` (Lighthouse TBT 550–680 ms; `gridmap.js` 439 ms, about
-  16k DOM nodes, 2,600 buttons, which also fill an agent's accessibility-tree cap): build the grid in chunks
-  (`scheduler.yield`), delegated handlers, a roving tabindex. Worked: TBT under 200 ms on mobile.
-- [ ] `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data
-  mark a textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher), name the first source instead (data work).
-- [ ] Phone: wide tables clipped with no scroll cue (`/classical-unstable/s/10/`, `/lean/`); tap targets under 24 px;
-  the main navigation wraps to three rows.
-- [ ] Extracted text: the 434 formulas KaTeX renders carry their MathML and TeX annotation into extracted text (each
-  reads about three times); 33 titles are still over 70 characters (long qualifiers kept to tell items apart, 3 over 90).
-- [ ] Smaller: the Mimura and Mimura–Mori–Oda table pages that cover the same cells do not link each other; stem pages
-  0–19 name Hatcher in their first sentence (the original is Toda 1962); π₃(S²) cites Hatcher, not Hopf 1931, and does
-  not link `classical_hopf_iso`; `//about/` answers 200 instead of a redirect; HSTS without `includeSubDomains`; no
-  `security.txt`; the home page's JSON alternate is the classical unstable cells, not `/data/cells.json`.
-- [ ] Full audit 2026-12-09 (81/100; local report `private/seo-audit-2026-12-09/`), left open from its plan: stem titles with
-  the value and the "61-stem" form, set once in the generator; the two pairs of competing table pages (Hatcher p. 339 and
-  Toda 1962; the two Mimura–Toda 20-stem pages) named by source and linked to each other; sitemap `lastmod` from content
-  changes only (340 of 655 carry the build date); `.tablewrap` containment (`/classical-unstable/t/toda_unstable_table/`
-  scrolls sideways at 390 px) and a scroll cue; nav of three rows on a phone; `/favicon.ico`, a manifest, theme-color,
-  twitter:image; public text with internal ids, audit notes, "τηϵand", empty `h2.drawer-title` on 130 pages, 38
-  descriptions over 160; motivic and C₂ sphere pages overlap (the cell chooser inside `<main>`); locators in the
-  classical sphere rows from stem 6 up; thin technique pages; Datasets with version, dates and keywords, a DataCatalog
-  on `/data/`, DataDownload with name and size; "Also written" on the motivic and C₂ sphere pages.
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files (the data files have it), an
-  ETag on `/atlas.json` and `/data/cells.json`, `//about/` redirect, HSTS `includeSubDomains`, `security.txt`.
-- [ ] Search Console, about 2026-12-16: of 16 URLs inspected on 2026-12-09, 9 were indexed, 2 discovered and 5 unknown
-  (`/refs/`, an item page, an `/f/` page, a table `/lean/` page); the first queries.
-- [ ] Search Console, about 2026-12-14: sitemap warnings at 0 (they date from the staging robots.txt), the home page
-  indexed; then the queries.
-- [ ] Konrad: a link from konradvoelkel.com to the atlas (the subdomain has no links of its own yet). The external
-  SEO report of 2026-12-09 (section E) adds, all yours to do: the nLab pages on stable and motivic homotopy groups of
-  spheres and Wikipedia's "Homotopy groups of spheres" (a reference or external link), Lean Zulip (`#maths`) and the
-  Tau Ceti / mathlib community project lists, an arXiv or survey citation (`CITATION.cff`), a Zenodo DOI
-  (`.zenodo.json`, M11).
-- [ ] Search Console, two weeks after the deploy: the 36 table `/lean/` pages (indexable, with their own text since
-  2026-12-09) against the thin-content risk the report names; if Google leaves them unindexed, `noindex: "follow"`
-  for those with nothing proved in `tableLeanPage`.
+Look again first: the frame, the menu and the folded pages of 2026-12-16 came after both audits.
 
-## M11 — Ready to publish the repository (PLAYBOOK §5.10)
-
-- [ ] On the day of the flip, if much has landed since 2026-12-08: gitleaks once more over all refs
-  (`research/going-public.md` §3, B2).
-- [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, Apache 2.0 code).
+- [ ] Speed: main-thread time on `/` and `/classical-unstable/` (Lighthouse TBT 550–680 ms; `gridmap.js` 439 ms, about 16k DOM nodes,
+  2,600 buttons, which also fill an agent's accessibility-tree cap): build the grid in chunks (`scheduler.yield`), delegated handlers,
+  a roving tabindex. Worked: TBT under 200 ms on mobile.
+- [ ] Phone: wide tables scroll sideways or are clipped without a cue (`/classical-unstable/s/10/`, `/lean/`,
+  `/classical-unstable/t/toda_unstable_table/` at 390 px); tap targets under 24 px.
+- [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
+  textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
+  name the first source (data work). Locators in the classical sphere rows from stem 6 up.
+- [ ] Competing pages that should be named by their source and link each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the
+  20-stem; Mimura and Mimura–Mori–Oda where they cover the same cells. Motivic and C₂ sphere pages overlap (the cell chooser inside `<main>`).
+- [ ] Texts: 33 titles over 70 characters, 38 descriptions over 160; stem titles with the value and the "61-stem" form, set once in the
+  generator; internal ids and audit notes in public text, "τηϵand"; empty `h2.drawer-title` on 130 pages; thin technique pages; "Also written"
+  on the motivic and C₂ sphere pages; the 434 formulas KaTeX renders read about three times in extracted text (MathML and annotation).
+- [ ] For machines: sitemap `lastmod` from content changes only (340 of 655 carried the build date); `/favicon.ico`, a manifest; Datasets with
+  version, dates and keywords, a DataCatalog on `/data/`, DataDownload with name and size; the home page's JSON alternate is the
+  classical unstable cells, not `/data/cells.json`.
+- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files (the data files have it), a redirect for
+  `//about/` (answers 200), HSTS `includeSubDomains`, `security.txt`.
+- [ ] Search Console, due: sitemap warnings at 0, the home page indexed, the 16 URLs of 2026-12-09 again (9 were indexed, 2 discovered, 5
+  unknown), the first queries. The 36 table `/lean/` pages against the thin-content risk: if Google leaves them unindexed,
+  `noindex: "follow"` for those with nothing proved in `tableLeanPage`.
+- [ ] Konrad: links to the atlas, from konradvoelkel.com first; then the nLab pages on stable and motivic homotopy groups of spheres,
+  Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 
 ## M12 — Submissions
 
-- [ ] Konrad: the go-live test draft (suggested: one, at go-live), question 20.
 - [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
   and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then one real
-  "Draft with Claude" on Konrad's word (up to $1.50) and a check of `/mod/ledger`, then the Playwright smoke
+  "Draft with Claude" on Konrad's word (question 20, up to $1.50) and a check of `/mod/ledger`, then the Playwright smoke
   against the live origin. Konrad: review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
 - [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
@@ -78,17 +63,17 @@ sections below follow it.
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
-  code pull request is merged: a merge runs its scripts and lockfiles in that unit (`research/going-public.md` §1).
+  code pull request is merged: a merge runs its scripts and lockfiles in that unit (`research/archive/going-public.md` §1).
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 
-## M13 — Data, and the rest (before going public)
+## M13 — Data, Lean, and the rest
 
 Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 ### Needs Konrad
 
-- [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Contact for both formal-conjectures and the Tau Ceti homotopy roadmaps: Paul Lezeau. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list. Details: the formalization register of 2026-12-05 (scratchpad, not in git).
+- [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
   Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's
   Handbook chapter, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
@@ -116,10 +101,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
 - [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
   the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
-- [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
-  placeholders are definitions). Comparisons that are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
-- [ ] Lean, the K-theory sheaves (`research/lean-k-theory-sheaves.md` §4): the order of 2026-12-11 is through; what
-  is next is Konrad's to say.
+- [ ] Lean, after milestone 3 (`research/archive/lean-milestone-3-work-packages.md`; 3.2–3.5 are built). Comparisons that are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
@@ -164,8 +146,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
-- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 108 items without a statement, none classical; sorted into
-  the packages M1–M9 in `research/lean-next-steps.md` §3. Definitions, no placeholders.
+- [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 108 items without a statement, none classical; sorted into
+  the packages M1–M9 in `research/lean-next-steps.md` §3.
 - [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3 and F1 are done): the next C₂ statements (§4, E4a,
   E4b), Freudenthal and Blakers–Massey (§5, from F2 on), the homotopy sheaves of `𝔾ₘ` (§6).
 
@@ -240,7 +222,6 @@ Finding one's way:
   prime" beside "char 0", "ℂ"): short labels, the long form as tooltip.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
-- [ ] `/news/`, "What the first release will contain", names neither `/data/` nor the Lean proofs.
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
   cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 - [ ] The cell hash is `n_i` while the drawer says "i = 14, n = 6": document it in Conventions or accept `i,n`.
@@ -255,7 +236,7 @@ Citing and data (LMFDB, Belmans):
 
 Lean and AI provers:
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
-  without a statement or with placeholders in a list of their own.
+  without a statement in a list of their own.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
@@ -279,7 +260,7 @@ Needs Konrad:
 
 ### Code
 
-- [ ] Sphere stories (second step): a Lean placeholder for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
+- [ ] Sphere stories (second step): a Lean statement for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
   complex numbers) as a `formalization_target`; more stories (S⁶: almost complex structure from the octonions, Borel–Serre, and the open question
   of a complex structure, no source in the library yet; S⁵ = SU(3)/SU(2); S⁹ and others only with a source worth
   citing; other constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
@@ -289,7 +270,6 @@ Needs Konrad:
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups.
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
@@ -307,28 +287,22 @@ Needs Konrad:
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
   `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and
   prove the matching cells (about 56 by the comparison).
-- [ ] Lean CI: watch the first GitHub run of the TauCeti cache, keyed on the pins and on the imports of `TauCeti.lean`
-  and `Companions.lean` (a miss builds TauCeti from source within the job's 60 minutes; then a hit, or a restore of
-  the same pins when only the imports changed).
-- [ ] Lean, the formalized Stacks project (`research/lean-stacks-comparison.md` §1): not a dependency; re-check when
+- [ ] Lean, the formalized Stacks project (`research/archive/lean-stacks-comparison.md` §1): not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
-- [ ] Speed of the checks (Konrad, 2026-12-08: later, after the test-suite speedup): `family_candidates` is about
-  half of `check_all` (14 million `expr.cmp` calls on the real atlas), and `contrib.apply` parses and checks the atlas
-  twice more for its contract. The 3 s parse: `ruamel.yaml.clib` speeds the safe loader, not the round-trip one
-  `load_rt` uses, so measure before adding it. Both change product code, not tests.
-- [ ] Konrad: drop "CI on the owner's runner `ci-eu`" (needs the runner line in `ci-server` first): once the
-  repository is public, a fork's pull request would run as root there (PLAYBOOK §3.7).
+- [ ] Speed of the checks (2026-12-16: expressions and terms are parsed once, the bundle takes half the time). Next: `_family_candidates` in
+  `scripts/atlas/model.py` tries 31 million parameter combinations where the conditions would narrow the loops; `fit_windows` builds the
+  table three times; `contrib.apply` parses and checks the atlas twice more for its contract.
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.
 
-## M14 — Public (after M13)
+## M14 — `v1.0.0`, with a DOI (after M13)
 
-- [ ] Konrad: link the repository (public since 2026-12-08) to Zenodo; then publish `v1.0.0` as a GitHub release
-  (Zenodo archives releases, not bare tags), and the concept DOI goes into README, `CITATION.cff` and the about page.
-- [ ] Konrad, now that the repository is public (`research/going-public.md` §3 C1): the GitHub settings (a ruleset on
-  `main` without required checks, secret scanning and push protection, Dependabot, private vulnerability reporting
-  (off on 2026-12-08), approval of fork workflows, allowed actions with SHA pinning, label `data`, description,
-  homepage, topics). Once private vulnerability reporting is on, `SECURITY.md` names it.
+- [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
+  decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
+  goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
+- [ ] Konrad: the GitHub settings still missing on 2026-12-16 (`research/archive/going-public.md` §2.6): a ruleset on `main` (no force push, no
+  deletion; no required checks), push protection for secrets, approval of fork workflows, SHA pinning for actions, the label `data`
+  that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy

@@ -155,6 +155,3 @@ class FakeClaude:
                 content=[NS(type="text", text=text)],
             )
         )
-
-    def tasks(self) -> list[str]:
-        return [task_of(c) for c in self.calls]

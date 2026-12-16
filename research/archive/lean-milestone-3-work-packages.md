@@ -1,6 +1,6 @@
 # Milestone 3: hermitian K-theory, as work packages (2026-12-15)
 
-> **Status: a plan.** Step 1 (vector bundles, their K-groups and sheaves) is built; of the hermitian part nothing is.
+> **Status: built (2026-12-15), except 3.6 (negative degrees); archived 2026-12-16.**
 > Konrad decided the point of §3 on 2026-12-15. Replaces steps 2–5 of `lean-k-theory-sheaves.md` §4.4; the rules for agents are those
 > of `lean-milestones-1-2-work-packages.md`.
 

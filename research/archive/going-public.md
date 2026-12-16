@@ -1,6 +1,7 @@
 # Going public: pull requests beside the form, and the audit before the flip (2026-12-07)
 
-**The repository is public since 2026-12-08** (Konrad). §3 marks what is done; what is left is listed there.
+**Done; archived 2026-12-16.** The repository is public since 2026-12-08 (Konrad). What is left (GitHub settings, Zenodo, the split of the build from the
+deploy key) is in `TODO.md`.
 
 Konrad's idea (2026-12-07): once the repository is public, people may contribute code and information as pull
 requests too, not only through the site's "Add information" form (SPEC §14). This note gives the recommendation
