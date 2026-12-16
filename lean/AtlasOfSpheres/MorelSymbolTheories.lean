@@ -66,10 +66,12 @@ section Points
 variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] {F : Type u} [Field F]
   [Algebra A F] [IsFractionRing A F]
 
+omit [IsLocalRing A] in
 theorem ord_algebraMap_of_isUnit (y : HeightOnePoint A) {a : A} (ha : IsUnit a) :
     (y.valuation F).ord (algebraMap A F a) = 0 :=
   y.ord_algebraMap_eq_zero F fun h ↦ y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h ha)
 
+omit [IsLocalRing A] in
 theorem ord_generator_of_ne {y y₀ : HeightOnePoint A} (hy : y ≠ y₀) {π : A}
     (hπ : y₀.asIdeal = Ideal.span {π}) : (y.valuation F).ord (algebraMap A F π) = 0 := by
   refine y.ord_algebraMap_eq_zero F fun h ↦ hy (HeightOnePoint.ext ?_)

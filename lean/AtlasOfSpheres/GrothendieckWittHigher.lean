@@ -306,7 +306,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 `X ↦ GW^{[j]}_{n+2}(X)`. -/
 noncomputable def gwShiftedSheaf (S : Scheme.{u}) (j : ℤ) (n : ℕ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
-    ((smScheme S).op ⋙ shrinkPresheaf (gwShiftedPresheaf j n))
+    ((SmSite.toScheme S).op ⋙ shrinkPresheaf (gwShiftedPresheaf j n))
 
 /-- **The sheaf `𝐆𝐖^j_n`**, for all integers `j`, `n`: the Nisnevich sheaf on the smooth `S`-schemes of
 

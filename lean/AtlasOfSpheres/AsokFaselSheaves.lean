@@ -84,7 +84,7 @@ def cosetToCoset {H K : SubgroupFunctor G} (h : ∀ R, H.obj R ≤ K.obj R) :
 
 /-- The global functions `U ↦ 𝒪(U)` on the smooth `S`-schemes of finite type. -/
 def smFtFunctions (S : Scheme.{u}) : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmFtSite.toSm S ⋙ smScheme S).op ⋙ Scheme.Γ
+  (SmFtSite.toSm S ⋙ SmSite.toScheme S).op ⋙ Scheme.Γ
 
 /-- The pointed motivic space `U ↦ P(𝒪(U))`, simplicially discrete. -/
 def ringSpace (S : Scheme.{u}) : (CommRingCat.{u} ⥤ Pointed.{u}) ⥤ MotSpaceFtOn S :=

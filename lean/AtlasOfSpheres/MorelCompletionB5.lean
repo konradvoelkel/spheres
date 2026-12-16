@@ -97,6 +97,40 @@ def Substitution : Prop :=
           (∀ a ∈ E, q (φ (a : F) / ψ (b a : K) - 1) < 1) → ∀ (m : ℤ) (h : m + 1 = n),
             T.residue q t ht h (T.map φ n α) = T.residue q t ht h (T.map ψ n β)
 
+variable {T} in
+/-- **No residue below, no residue above**: for `φ : A → B` and a point `q` of `B` over the point
+`p` of `A`, a class of `Frac A` without residue at `p` has none at `q` after `Frac A → Frac B`. -/
+theorem residue_map_eq_zero_of_comap {A B F L : Type u} [CommRing A] [IsDomain A]
+    [IsNoetherianRing A] [CommRing B] [IsDomain B] [Field F] [Algebra A F] [IsFractionRing A F]
+    [Field L] [Algebra B L] [IsFractionRing B L] (φ : A →+* B) (f : F →+* L)
+    (hf : ∀ a, f (algebraMap A F a) = algebraMap B L (φ a)) (q : HeightOnePoint B)
+    (p : HeightOnePoint A) (hp : p.asIdeal = q.asIdeal.comap φ)
+    (π' : A) (hπ' : p.asIdeal = Ideal.span {π'}) {m n : ℤ} (h : m + 1 = n)
+    (α : T.obj F n) (t : Lˣ) (ht : (q.valuation L).ord (t : L) = 1)
+    (hα : T.residue (p.valuation F) (p.unit F π' hπ') (p.ord_unit F π' hπ') h α = 0) :
+    T.residue (q.valuation L) t ht h (T.map f n α) = 0 := by
+  have h1 : ∀ s : A, s ∉ p.asIdeal → q.valuation L (f (algebraMap A F s)) = 1 := fun s hs ↦ by
+    rw [hf]
+    exact q.valuation_algebraMap_eq_one _ fun h ↦ hs (by rw [hp]; exact h)
+  have hord := ord_map_heightOnePoint p (F := F) π' hπ' f (q.valuation L) h1
+  have hmem : φ π' ∈ q.asIdeal := by
+    have : π' ∈ p.asIdeal := hπ' ▸ Ideal.mem_span_singleton_self π'
+    rwa [hp] at this
+  have hpos : 0 < (q.valuation L).ord (f (algebraMap A F π')) := by
+    have hlt := (q.valuation_algebraMap_lt_one_iff L _).2 hmem
+    rw [← hf] at hlt
+    have h0 : f (algebraMap A F π') ≠ 0 := (_root_.map_ne_zero f).2
+      ((map_ne_zero_iff _ (IsFractionRing.injective A F)).2 fun h0 ↦
+        p.asIdeal_ne_bot (by rw [hπ', h0, Ideal.span_singleton_eq_bot]))
+    rw [Valuation.valuation_eq_exp_neg_ord _ ((q.valuation L).ne_zero_iff.2 h0),
+      ← WithZero.exp_zero, WithZero.exp_lt_exp] at hlt
+    omega
+  obtain ⟨e, he⟩ := Int.eq_ofNat_of_zero_le hpos.le
+  obtain ⟨κf, -, hB⟩ := T.residue_map f (p.valuation F) (q.valuation L)
+    (p.unit F π' hπ') (p.ord_unit F π' hπ') t ht e (by omega) (fun r ↦ by rw [hord r, he]) h
+  rw [hB α, hα]
+  simp
+
 end ResidueTheory
 
 /-! ### The models -/
@@ -135,12 +169,13 @@ section Distinguished
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (maximalIdeal O) O]
 
+omit [IsAdicComplete (maximalIdeal O) O] in
 /-- A monic divisor of a distinguished polynomial is distinguished. -/
 theorem isDistinguishedAt_of_dvd {G P : O[X]} (hG : G.Monic) (hP : P.Monic)
     (hPd : P.IsDistinguishedAt (maximalIdeal O)) (h : G ∣ P) :
     G.IsDistinguishedAt (maximalIdeal O) := by
   have hPm : P.map (residue O) = X ^ P.natDegree := by
-    refine Polynomial.ext fun i ↦ ?_
+    ext i
     rw [coeff_map, coeff_X_pow]
     split_ifs with hi
     · rw [hi, hP.coeff_natDegree, map_one]
@@ -205,7 +240,7 @@ variable (T : ResidueTheory.{u})
 
 section Model
 
-variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A] {π : A}
+variable {A : Type u} [CommRing A] [IsLocalRing A] {π : A}
   (D : TransversalModel A π)
 
 local instance : IsDiscreteValuationRing D.v.valuationSubring :=
@@ -392,7 +427,8 @@ theorem ord_lineHom (r : RatFunc D.K) :
 end Point
 
 /-- The point of `A` under a distinguished point of the model. -/
-theorem exists_contraction [UniqueFactorizationMonoid A] (hdim : ringKrullDim A = 2)
+theorem exists_contraction [IsDomain A] [IsNoetherianRing A] [UniqueFactorizationMonoid A]
+    (hdim : ringKrullDim A = 2)
     {G : D.v.valuationSubring[X]}
     (hG : G.IsDistinguishedAt (maximalIdeal D.v.valuationSubring)) (hirr : Irreducible G)
     {c : A} (hc : c ≠ 0) (hGc : (G : PowerSeries D.v.valuationSubring) ∣ D.φ c) :
@@ -452,48 +488,6 @@ theorem ringHomOfModel_algebraMap (F : Type u) [Field F] [Algebra A F] [IsFracti
     (a : A) : ringHomOfModel D F (algebraMap A F a) = algebraMap _ (FractionRing (PowerSeries
         D.v.valuationSubring)) (D.φ a) :=
   IsFractionRing.lift_algebraMap _ a
-
-/-- The residues along `Frac A → Frac O⟦X⟧` at a distinguished point. -/
-theorem exists_residue_ringHomOfModel (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
-    {G : D.v.valuationSubring[X]}
-    (hG : G.IsDistinguishedAt (maximalIdeal D.v.valuationSubring)) (hirr : Irreducible G)
-    (p : HeightOnePoint A) (hp : p.asIdeal = (modelPoint D hG hirr).asIdeal.comap D.φ)
-    (π' : A) (hπ' : p.asIdeal = Ideal.span {π'}) {m n : ℤ} (h : m + 1 = n)
-    (α : T.obj F n) (t : (FractionRing (PowerSeries D.v.valuationSubring))ˣ)
-    (ht : (modelVal D hG hirr).ord (t : FractionRing _) = 1)
-    (hα : T.residue (p.valuation F) (p.unit F π' hπ') (p.ord_unit F π' hπ') h α = 0) :
-    T.residue (modelVal D hG hirr) t ht h
-      (T.map (ringHomOfModel D F) n α) = 0 := by
-  set z := modelPoint D hG hirr with hz
-  set f := ringHomOfModel D F with hf
-  have h1 : ∀ s : A, s ∉ p.asIdeal → modelVal D hG hirr (f (algebraMap A F s)) = 1 := by
-    intro s hs
-    rw [hf, ringHomOfModel_algebraMap]
-    refine z.valuation_algebraMap_eq_one _ fun h ↦ hs ?_
-    rw [hp]
-    exact h
-  have hord := ord_map_heightOnePoint p (F := F) π' hπ' f (modelVal D hG hirr) h1
-  have hpos : 0 < (modelVal D hG hirr).ord (f (algebraMap A F π')) := by
-    have hmem : D.φ π' ∈ z.asIdeal := by
-      have : π' ∈ p.asIdeal := hπ' ▸ Ideal.mem_span_singleton_self π'
-      rw [hp] at this
-      exact this
-    have hlt : modelVal D hG hirr (algebraMap _ _ (D.φ π')) < 1 :=
-      (z.valuation_algebraMap_lt_one_iff (FractionRing (PowerSeries D.v.valuationSubring)) _).2 hmem
-    rw [← ringHomOfModel_algebraMap D F, ← hf] at hlt
-    have h0 : f (algebraMap A F π') ≠ 0 := by
-      refine (_root_.map_ne_zero f).2 ((map_ne_zero_iff _ (IsFractionRing.injective A F)).2 ?_)
-      intro h0
-      exact p.asIdeal_ne_bot (by rw [hπ', h0, Ideal.span_singleton_eq_bot])
-    rw [Valuation.valuation_eq_exp_neg_ord _ ((modelVal D hG hirr).ne_zero_iff.2 h0),
-      ← WithZero.exp_zero, WithZero.exp_lt_exp] at hlt
-    omega
-  obtain ⟨e, he⟩ := Int.eq_ofNat_of_zero_le hpos.le
-  obtain ⟨κf, -, hB⟩ := T.residue_map f (p.valuation F) (modelVal D hG hirr)
-    (p.unit F π' hπ') (p.ord_unit F π' hπ') t ht e (by omega)
-    (fun r ↦ by rw [hord r, he]) h
-  rw [hB α, hα]
-  simp
 
 /-- The residues along `K(X) → Frac O⟦X⟧` at a distinguished point: the residue field is the
 same. -/
@@ -559,7 +553,7 @@ theorem exists_residue_lineHom {G : D.v.valuationSubring[X]}
       have h0 := x.2
       rcases eq_or_ne (x : RatFunc D.K) 0 with h | h
       · rw [h, map_zero, map_zero]
-        exact zero_le'
+        exact zero_le
       rw [Valuation.mem_valuationSubring_iff, le_one_iff_zero_le_ord _ h] at h0
       rw [le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 h), ord_lineHom D hG hirr]
       exact h0
@@ -612,9 +606,7 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
   have : IsDiscreteValuationRing D.v.valuationSubring :=
     isDiscreteValuationRing_of_ord_eq_one D.v D.ord_ϖ
   have hmaxO : maximalIdeal D.v.valuationSubring = Ideal.span {D.ϖ} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer _).1
-      ((prime_C_iff.1 (irreducible_iff_prime.1
-        (irreducible_C_uniformizer D.ord_ϖ))).irreducible)
+    maximalIdeal_eq_span_of_ord_eq_one D.v D.ord_ϖ
   -- Weierstrass preparation
   have hW : ∀ c ∈ Cs, ∃ (W : D.v.valuationSubring[X]) (U : PowerSeries D.v.valuationSubring),
       W.IsDistinguishedAt (maximalIdeal D.v.valuationSubring) ∧ IsUnit U ∧
@@ -692,7 +684,7 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
   have hbE : ∀ a ∈ E, (b a : RatFunc D.K) =
       gaussEv D.v (bp (num a)) / gaussEv D.v (bp (den a)) := fun a ha ↦ by
     rw [hb]
-    simp only [dif_pos ha, Units.val_div_eq_div_val, Units.val_mk0]
+    simp only [dite_eq_left ha, Units.val_div_eq_div_val, Units.val_mk0]
   obtain ⟨β, hβunr, hβres⟩ := hE (RatFunc D.K) (FractionRing (PowerSeries D.v.valuationSubring))
     (ringHomOfModel D F) (lineHom D) b
   -- at the distinguished points dividing `P` the new and the old entries agree
@@ -798,9 +790,11 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
           (((T.unramifiedTheory n).mem_unramifiedAway_iff y₀ α).1 hα p hpy) |> fun h0 ↦ by
             obtain rfl : m = n - 1 := by omega
             exact h0
-      have h0 := exists_residue_ringHomOfModel T D F hGd hGirr p hp π' hπ' h α
-        (modelUnit D hGd hGirr)
-        (ord_modelUnit D hGd hGirr) hαp
+      have h0 : T.residue (modelVal D hGd hGirr) (modelUnit D hGd hGirr)
+          (ord_modelUnit D hGd hGirr) h (T.map (ringHomOfModel D F) n α) = 0 :=
+        residue_map_eq_zero_of_comap D.φ (ringHomOfModel D F)
+        (ringHomOfModel_algebraMap D F) (modelPoint D hGd hGirr) p hp π' hπ' h α
+        (modelUnit D hGd hGirr) (ord_modelUnit D hGd hGirr) hαp
       rw [hβres _ _ _ (hprinc G hGd hGirr hGP) m h] at h0
       obtain ⟨κf, hκ, -, hline⟩ := exists_residue_lineHom T D hGd hGirr
       rw [hline m n h β] at h0

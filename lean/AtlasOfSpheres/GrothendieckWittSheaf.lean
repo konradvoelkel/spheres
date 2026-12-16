@@ -197,13 +197,13 @@ noncomputable def wShiftedPresheafSmall (j : ℤ) : Scheme.{u}ᵒᵖ ⥤ AddComm
 `X ↦ GW^{[j]}_0(X)`. -/
 noncomputable def gw0ShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
-    ((smScheme S).op ⋙ gw0ShiftedPresheafSmall j)
+    ((SmSite.toScheme S).op ⋙ gw0ShiftedPresheafSmall j)
 
 /-- **The sheaf `𝐖^{[j]}`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `X ↦ W^{[j]}(X)`. -/
 noncomputable def wShiftedSheaf (S : Scheme.{u}) (j : ℤ) : AbSheafOn S :=
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
-    ((smScheme S).op ⋙ wShiftedPresheafSmall j)
+    ((SmSite.toScheme S).op ⋙ wShiftedPresheafSmall j)
 
 /-- **`𝐆𝐖^j_n` for `n ≤ 0`**: the sheaf of `GW^{[j]}_0` for `n = 0`, of `W^{[j - n]}` for
 `n < 0`. For `n < 0` this is a definition, not Schlichting's negative hermitian K-theory; the two

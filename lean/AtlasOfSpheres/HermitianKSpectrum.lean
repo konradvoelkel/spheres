@@ -192,7 +192,7 @@ variable (S : Scheme.{u})
 
 /-- The ring of global functions. -/
 def smFtGlobal : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmFtSite.toSm S).op ⋙ (smScheme S).op ⋙ Scheme.Γ
+  (SmFtSite.toSm S).op ⋙ (SmSite.toScheme S).op ⋙ Scheme.Γ
 
 variable {S}
 

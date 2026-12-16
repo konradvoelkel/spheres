@@ -129,7 +129,7 @@ theorem aeval_X_pow_ne_zero {P : MvPolynomial (Fin 2) κ} (hP : P ≠ 0) {N : �
   · rw [hmono, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow_self, mul_one] at h
     exact MvPolynomial.mem_support_iff.1 hd h
   · intro e he hne
-    rw [hmono, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow, if_neg, mul_zero]
+    rw [hmono, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow, ite_eq_right, mul_zero]
     intro heq
     have h0 := congrArg (· % N) heq
     simp only [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (hlt d hd),
@@ -141,6 +141,31 @@ theorem aeval_X_pow_ne_zero {P : MvPolynomial (Fin 2) κ} (hP : P ≠ 0) {N : �
     fin_cases i
     exacts [h0.symm, h1.symm]
   · exact fun h ↦ (h hd).elim
+
+/-- **Lifting along the constant coefficient**: for `S` formally smooth over `R`, a homomorphism
+`g : S → B` that agrees on `R` with the constant term of `h : R → B⟦X⟧` lifts to `S → B⟦X⟧`
+over `h`. -/
+theorem exists_lift_powerSeries {R S B : Type*} [CommRing R] [CommRing S] [CommRing B]
+    [Algebra R S] [Algebra.FormallySmooth R S] (h : R →+* PowerSeries B) (g : S →+* B)
+    (hg : g.comp (algebraMap R S) = PowerSeries.constantCoeff.comp h) :
+    ∃ f : S →+* PowerSeries B, f.comp (algebraMap R S) = h ∧
+      PowerSeries.constantCoeff.comp f = g := by
+  let : Algebra R (PowerSeries B) := h.toAlgebra
+  set I : Ideal (PowerSeries B) := Ideal.span {PowerSeries.X} with hI
+  have hmC : ∀ s : PowerSeries B, Ideal.Quotient.mk I s =
+      Ideal.Quotient.mk I (PowerSeries.C (PowerSeries.constantCoeff s)) := fun s ↦ by
+    refine Ideal.Quotient.eq.2 (Ideal.mem_span_singleton.2 (PowerSeries.X_dvd_iff.2 ?_))
+    rw [map_sub, PowerSeries.constantCoeff_C, sub_self]
+  let f0 : S →ₐ[R] PowerSeries B ⧸ I :=
+    { (Ideal.Quotient.mk I).comp (PowerSeries.C.comp g) with
+      commutes' := fun r ↦ (congrArg (fun z ↦ Ideal.Quotient.mk I (PowerSeries.C z))
+        (RingHom.congr_fun hg r)).trans (hmC (h r)).symm }
+  obtain ⟨f, hf⟩ := Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete (I := I) f0
+  refine ⟨f.toRingHom, RingHom.ext f.commutes, RingHom.ext fun a ↦ ?_⟩
+  have h1 : Ideal.Quotient.mk I (f a) = Ideal.Quotient.mk I (PowerSeries.C (g a)) :=
+    AlgHom.congr_fun hf a
+  have h2 := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 h1)
+  rwa [PowerSeries.X_dvd_iff, map_sub, PowerSeries.constantCoeff_C, sub_eq_zero] at h2
 
 end Series
 
@@ -212,7 +237,7 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
     refine (mem_maximalIdeal _).2 fun h ↦ ?_
     have := h.map (PowerSeries.constantCoeff (R := κ⟦X⟧))
     rw [PowerSeries.constantCoeff_C] at this
-    exact PowerSeries.X_prime.not_unit this
+    exact PowerSeries.prime_X.not_isUnit this
   have hmem2 : ∀ i, (![(PowerSeries.X : κ⟦X⟧⟦X⟧),
       PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ N]) i ∈
         maximalIdeal κ⟦X⟧⟦X⟧ := by
@@ -269,60 +294,20 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
   have heX : ∀ i, e (algebraMap _ (OriginLocalRing κ 2) (MvPolynomial.X i)) =
       algebraMap A C.ring (![π, y] i) := fun i ↦ C.coordinates_X hx i
   -- lift to `κ⟦t⟧`
-  obtain ⟨g1, hg1⟩ : ∃ g1 : C.ring →+* κ⟦X⟧,
-      (∀ r, g1 (e r) = h0 r) ∧ ∀ a, PowerSeries.constantCoeff (g1 a) = ρ a := by
-    let : Algebra (OriginLocalRing κ 2) κ⟦X⟧ := h0.toRingHom.toAlgebra
-    set I : Ideal κ⟦X⟧ := Ideal.span {PowerSeries.X} with hI
-    set m : κ⟦X⟧ →+* κ⟦X⟧ ⧸ I := Ideal.Quotient.mk I with hm
-    have hmC : ∀ s : κ⟦X⟧, m s = m (PowerSeries.C (PowerSeries.constantCoeff s)) := fun s ↦ by
-      refine Ideal.Quotient.eq.2 (Ideal.mem_span_singleton.2 (PowerSeries.X_dvd_iff.2 ?_))
-      rw [map_sub, PowerSeries.constantCoeff_C, sub_self]
-    set f0 : C.ring →+* κ⟦X⟧ ⧸ I := m.comp (PowerSeries.C.comp ρ) with hf0
-    have hcomm : f0.comp e.toRingHom = m.comp h0.toRingHom := by
-      refine hpoly _ _ _ (fun c ↦ ?_) fun i ↦ ?_
-      · rw [hconst]
-        change m (PowerSeries.C (ρ (e (algebraMap κ _ c)))) = m (h0 (algebraMap κ _ c))
-        rw [e.commutes, hρκ, h0.commutes]
-        rfl
-      · change m (PowerSeries.C (ρ (e _))) = m (h0 _)
-        rw [heX, hρx, map_zero, hmC (h0 _)]
-        congr 2
-        rw [hh0, coordinateMap_X]
-        fin_cases i <;> simp
-    set f0' : C.ring →ₐ[OriginLocalRing κ 2] κ⟦X⟧ ⧸ I :=
-      { f0 with commutes' := fun r ↦ RingHom.congr_fun hcomm r } with hf0'
-    obtain ⟨g, hg⟩ := Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete
-      (I := I) f0'
-    refine ⟨g.toRingHom, fun r ↦ g.commutes r, fun a ↦ ?_⟩
-    have h1 : m (g a) = m (PowerSeries.C (ρ a)) := AlgHom.congr_fun hg a
-    have h2 := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 h1)
-    rw [PowerSeries.X_dvd_iff, map_sub, PowerSeries.constantCoeff_C, sub_eq_zero] at h2
-    exact h2
+  obtain ⟨g1, hg1, hg1ρ⟩ := exists_lift_powerSeries (S := C.ring) h0.toRingHom ρ <| by
+    refine hpoly _ _ _ (fun c ↦ ?_) fun i ↦ ?_
+    · rw [hconst]
+      change ρ (e (algebraMap κ _ c)) = PowerSeries.constantCoeff (h0 (algebraMap κ _ c))
+      rw [e.commutes, hρκ, h0.commutes]
+      rfl
+    · change ρ (e _) = PowerSeries.constantCoeff (h0 _)
+      rw [heX, hρx, hh0, coordinateMap_X]
+      fin_cases i <;> simp
   -- lift to `κ⟦t⟧⟦X⟧`
-  obtain ⟨f, hfe, hf1⟩ : ∃ f : C.ring →+* κ⟦X⟧⟦X⟧,
-      (∀ r, f (e r) = h r) ∧ ∀ a, PowerSeries.constantCoeff (f a) = g1 a := by
-    let : Algebra (OriginLocalRing κ 2) κ⟦X⟧⟦X⟧ := h.toRingHom.toAlgebra
-    set I : Ideal κ⟦X⟧⟦X⟧ := Ideal.span {PowerSeries.X} with hI
-    set m : κ⟦X⟧⟦X⟧ →+* κ⟦X⟧⟦X⟧ ⧸ I := Ideal.Quotient.mk I with hm
-    have hmC : ∀ s : κ⟦X⟧⟦X⟧, m s = m (PowerSeries.C (PowerSeries.constantCoeff s)) :=
-      fun s ↦ by
-        refine Ideal.Quotient.eq.2 (Ideal.mem_span_singleton.2 (PowerSeries.X_dvd_iff.2 ?_))
-        rw [map_sub, PowerSeries.constantCoeff_C, sub_self]
-    set f0 : C.ring →+* κ⟦X⟧⟦X⟧ ⧸ I := m.comp (PowerSeries.C.comp g1) with hf0
-    have hcomm : f0.comp e.toRingHom = m.comp h.toRingHom := by
-      refine RingHom.ext fun r ↦ ?_
-      change m (PowerSeries.C (g1 (e r))) = m (h r)
-      rw [hmC (h r), hg1.1]
-      exact congrArg (fun z ↦ m (PowerSeries.C z)) (RingHom.congr_fun hhh0 r).symm
-    set f0' : C.ring →ₐ[OriginLocalRing κ 2] κ⟦X⟧⟦X⟧ ⧸ I :=
-      { f0 with commutes' := fun r ↦ RingHom.congr_fun hcomm r } with hf0'
-    obtain ⟨g, hg⟩ := Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete
-      (I := I) f0'
-    refine ⟨g.toRingHom, fun r ↦ g.commutes r, fun a ↦ ?_⟩
-    have h1 : m (g a) = m (PowerSeries.C (g1 a)) := AlgHom.congr_fun hg a
-    have h2 := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 h1)
-    rw [PowerSeries.X_dvd_iff, map_sub, PowerSeries.constantCoeff_C, sub_eq_zero] at h2
-    exact h2
+  obtain ⟨f, hf, hf1⟩ := exists_lift_powerSeries (S := C.ring) h.toRingHom g1 (hg1.trans hhh0.symm)
+  have hfe : ∀ r, f (e r) = h r := RingHom.congr_fun hf
+  have hfg1 : ∀ a, PowerSeries.constantCoeff (f a) = g1 a := RingHom.congr_fun hf1
+  have hgρ : ∀ a, PowerSeries.constantCoeff (g1 a) = ρ a := RingHom.congr_fun hg1ρ
   have hfinj : Function.Injective f := by
     have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
     have hhinj : Function.Injective h := by
@@ -383,23 +368,9 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
   set K := FractionRing κ⟦X⟧
   set yc := HeightOnePoint.closed κ⟦X⟧ with hyc
   set v : Valuation K ℤᵐ⁰ := yc.valuation K with hv
-  set ι : κ⟦X⟧ →+* v.valuationSubring :=
-    (algebraMap κ⟦X⟧ K).codRestrict v.valuationSubring.toSubring
-      (yc.valuation_algebraMap_le_one K) with hι
-  have hιbij : Function.Bijective ι := by
-    refine ⟨fun a c h ↦ IsFractionRing.injective κ⟦X⟧ K (congrArg Subtype.val h), fun z ↦ ?_⟩
-    obtain ⟨c, s, hs, hz⟩ := (yc.valuation_le_one_iff K _).1 z.2
-    have hsu : IsUnit s := by
-      by_contra h
-      exact hs ((mem_maximalIdeal _).2 h)
-    obtain ⟨s', hs'⟩ := hsu.exists_left_inv
-    refine ⟨c * s', Subtype.ext ?_⟩
-    change algebraMap κ⟦X⟧ K (c * s') = (z : K)
-    have h := congrArg (· * algebraMap κ⟦X⟧ K s') hz
-    simp only [mul_assoc, ← map_mul] at h
-    rw [mul_comm s s', hs', map_one, mul_one] at h
-    exact h.symm
-  set eO : κ⟦X⟧ ≃+* v.valuationSubring := RingEquiv.ofBijective ι hιbij with heO
+  set eO : κ⟦X⟧ ≃+* v.valuationSubring :=
+    (IsLocalization.atUnits κ⟦X⟧ yc.asIdeal.primeCompl fun _ hs ↦
+      notMem_maximalIdeal.1 hs).toRingEquiv with heO
   have hmax : (maximalIdeal κ⟦X⟧).map eO.toRingHom = maximalIdeal v.valuationSubring :=
     by
       have : ((maximalIdeal κ⟦X⟧).map eO.toRingHom).IsMaximal :=
@@ -460,11 +431,11 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
     have h1 : PowerSeries.constantCoeff (φ a) = eO (g1 (algebraMap A C.ring a)) := by
       change PowerSeries.constantCoeff (PowerSeries.map eO.toRingHom (f _)) = _
       rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-        PowerSeries.coeff_zero_eq_constantCoeff_apply, hf1]
+        PowerSeries.coeff_zero_eq_constantCoeff_apply, hfg1]
       rfl
     have h2 : g1 (algebraMap A C.ring a) - eO.symm c ∈ maximalIdeal κ⟦X⟧ := by
       rw [PowerSeries.maximalIdeal_eq_span_X, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff,
-        map_sub, hg1.2, hρA, ha, sub_self]
+        map_sub, hgρ, hρA, ha, sub_self]
     have h3 := Ideal.mem_map_of_mem eO.toRingHom h2
     rw [hmax, map_sub] at h3
     change PowerSeries.constantCoeff (φ a) - c ∈ _
