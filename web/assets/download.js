@@ -25,14 +25,17 @@ function openTarget() {
   if (!t) return;
   let opened = false;
   for (let d = t.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
-    if (!d.open) { d.open = true; opened = true; }
+    if (!d.open) {
+      d.open = true;
+      opened = true;
+    }
   }
   if (opened) t.scrollIntoView();
 }
 openTarget();
 addEventListener("hashchange", openTarget);
 
-// Pages whose items are lines that open (build.mjs, foldRow): "Open all" opens every line, and all are open on paper.
+// Pages whose items are lines that open (web/site/frame.mjs foldRow): "Open all" opens every line, and all are open on paper.
 const rows = [...document.querySelectorAll("details.row")];
 const all = document.querySelector("button[data-fold-all]");
 if (all) {
@@ -45,18 +48,37 @@ if (all) {
   });
 }
 let closed = [];
-addEventListener("beforeprint", () => { closed = rows.filter((d) => !d.open); for (const d of closed) d.open = true; });
-addEventListener("afterprint", () => { for (const d of closed) d.open = false; closed = []; });
+addEventListener("beforeprint", () => {
+  closed = rows.filter((d) => !d.open);
+  for (const d of closed) d.open = true;
+});
+addEventListener("afterprint", () => {
+  for (const d of closed) d.open = false;
+  closed = [];
+});
 
 // Beside such a page the section in view is marked in the list of sections.
-const spots = [...document.querySelectorAll('main.sided > nav.subnav a[href^="#"]')].map((a) => [a, document.getElementById(a.hash.slice(1))]).filter(([, t]) => t);
+const spots = [...document.querySelectorAll('main.sided > nav.subnav a[href^="#"]')]
+  .map((a) => [a, document.getElementById(a.hash.slice(1))])
+  .filter(([, t]) => t);
 if (spots.length) {
   let due = false;
   const mark = () => {
     due = false;
     const here = spots.filter(([, t]) => t.getBoundingClientRect().top < innerHeight / 3).at(-1);
-    for (const [a] of spots) if (a === here?.[0]) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    for (const [a] of spots)
+      if (a === here?.[0]) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
   };
-  addEventListener("scroll", () => { if (!due) { due = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener(
+    "scroll",
+    () => {
+      if (!due) {
+        due = true;
+        requestAnimationFrame(mark);
+      }
+    },
+    { passive: true },
+  );
   mark();
 }

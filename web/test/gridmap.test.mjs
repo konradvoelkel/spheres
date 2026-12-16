@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { clampPan, fitZoom, zoomAbout, rulerStep, MAX_Z } from "../assets/gridmap.js";
 
 test("a world larger than the view cannot be pulled away from its edges; a smaller one sits at the top left", () => {
-  assert.equal(clampPan(50, 800, 2000, 1), 0);        // not past the left edge
+  assert.equal(clampPan(50, 800, 2000, 1), 0); // not past the left edge
   assert.equal(clampPan(-5000, 800, 2000, 1), -1200); // not past the right edge
   assert.equal(clampPan(-300, 800, 2000, 1), -300);
-  assert.equal(clampPan(-300, 800, 2000, 0.2), 0);    // 400 px wide in an 800 px view
+  assert.equal(clampPan(-300, 800, 2000, 0.2), 0); // 400 px wide in an 800 px view
 });
 
 test("the whole grid fits, never enlarged", () => {
@@ -32,6 +32,6 @@ test("ruler labels thin out when zoomed out", () => {
 });
 
 test("zoomed out, the world starts below and right of rulers that reach over it", () => {
-  assert.equal(clampPan(0, 800, 2000, 0.1, 20), 20);   // 200 px wide: placed after the ruler
+  assert.equal(clampPan(0, 800, 2000, 0.1, 20), 20); // 200 px wide: placed after the ruler
   assert.equal(clampPan(100, 800, 2000, 1, 0), 0);
 });

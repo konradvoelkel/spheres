@@ -26,8 +26,8 @@ test("the group functors on explicit groups", () => {
   assert.equal(groupHtml(applyCoef([1, [3, 8]], "inv", 2, [2, null])), "ℤ[1/2] ⊕ ℤ/3");
   assert.equal(groupHtml(applyCoef([1, [8]], "inv", 2, [null, 3])), "ℤ[1/p] ⊕ ℤ/8");
   assert.equal(applyCoef([0, [3]], "inv", 2, [null, 3]), null);
-  assert.equal(applyCoef(null, "Q", 2, null), null);                  // GW(k), K^MW, `?`: nothing computed
-  assert.equal(applyCoef([0, [], [2]], "comp", 2, null), null);       // a 2-complete value is not integral
+  assert.equal(applyCoef(null, "Q", 2, null), null); // GW(k), K^MW, `?`: nothing computed
+  assert.equal(applyCoef([0, [], [2]], "comp", 2, null), null); // a 2-complete value is not integral
 });
 
 test("invariant factors", () => {
@@ -41,10 +41,10 @@ test("marks", () => {
   assert.equal(coefMark("loc", 13), "ℤ₍₁₃₎");
   assert.ok(markMatches({ k: "completion", at: 2 }, "comp", 2));
   assert.ok(!markMatches({ k: "completion", at: 2 }, "comp", 3));
-  assert.ok(!markMatches({ k: "completion", at: 2 }, "loc", 2));     // completed is not localized
-  assert.ok(!markMatches({ k: "completion", at: 2, eta: true }, "comp", 2));  // completed at 2 and η is not ∧₂ (SPEC §13.29)
+  assert.ok(!markMatches({ k: "completion", at: 2 }, "loc", 2)); // completed is not localized
+  assert.ok(!markMatches({ k: "completion", at: 2, eta: true }, "comp", 2)); // completed at 2 and η is not ∧₂ (SPEC §13.29)
   assert.ok(markMatches({ k: "inversion" }, "inv", 2));
-  assert.ok(markMatches({ k: "rationalization" }, "Q", 2));         // a rationalized value is proved for ⊗ℚ
+  assert.ok(markMatches({ k: "rationalization" }, "Q", 2)); // a rationalized value is proved for ⊗ℚ
   assert.ok(!markMatches({ k: "rationalization" }, "loc", 2));
 });
 
@@ -74,7 +74,7 @@ test("a cell in a coefficients view: proved, computed, none, and the warning", (
   // only a localized value, of another kind: nothing integral to compute from
   const only = { h: 3, pl: "Z/8", st: "proved", lz: TWO, fg: [0, [8]] };
   const none = coefView(only, "Q", 2, null);
-  assert.deepEqual([none.kind, none.x], ["none", null]);             // not shown as if it were the integral value
+  assert.deepEqual([none.kind, none.x], ["none", null]); // not shown as if it were the integral value
   assert.match(none.why, /no integral value/);
   assert.equal(coefView(only, "comp", 2, null).kind, "proved");
   // a 2-complete ℤ₂ against the integral ℤ
@@ -82,17 +82,23 @@ test("a cell in a coefficients view: proved, computed, none, and the warning", (
   assert.equal(coefView(z, "comp", 2, null).warn, false);
 });
 
-const D = { bases: ["C", "F_q", "perfect_field"], levels: ["sections"], modes: { mw: ["m", "w"] }, techniques: [], primes: [2, 3, 5, 7, 11],
-  chars: { C: [1, null], F_q: [null, 3], perfect_field: null } };
+const D = {
+  bases: ["C", "F_q", "perfect_field"],
+  levels: ["sections"],
+  modes: { mw: ["m", "w"] },
+  techniques: [],
+  primes: [2, 3, 5, 7, 11],
+  chars: { C: [1, null], F_q: [null, 3], perfect_field: null },
+};
 
 test("the coefficients view lives in the address bar", () => {
   const st = parseState("?coef=comp&p=3", D);
   assert.deepEqual([st.coef, st.p], ["comp", 3]);
   assert.equal(serializeState(st, D), "?coef=comp&p=3");
-  assert.equal(serializeState(parseState("?coef=Q&p=3", D), D), "?coef=Q");          // p only where it matters
+  assert.equal(serializeState(parseState("?coef=Q&p=3", D), D), "?coef=Q"); // p only where it matters
   assert.deepEqual([parseState("?coef=evil&p=4", D).coef, parseState("?coef=evil&p=4", D).p], ["Z", 2]);
   assert.equal(parseState("?coef=inv", D).coef, "inv");
-  assert.equal(parseState("?coef=inv", { ...D, chars: { integral: null } }).coef, "Z");  // no base fixes a characteristic
+  assert.equal(parseState("?coef=inv", { ...D, chars: { integral: null } }).coef, "Z"); // no base fixes a characteristic
   assert.equal(serializeState(parseState("", D), D), "");
 });
 

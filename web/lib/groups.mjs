@@ -9,7 +9,8 @@ export const supNum = (n) => [...String(n)].map((c) => (c === "-" ? "⁻" : SUP_
 export const subNum = (n) => [...String(n)].map((c) => (c === "-" ? "₋" : SUB_DIGITS[+c])).join("");
 /** 1 -> "1st", 2 -> "2nd", 11 -> "11th", 23 -> "23rd" */
 export function ordinal(n) {
-  const s = ["th", "st", "nd", "rd"], v = n % 100;
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 /** "the circle" for n = 1, else "the n-sphere". */
@@ -44,7 +45,9 @@ export function cellValues(cell, baseIds, baseLoc = {}, level = "sections") {
   const z = seen.get("Z");
   if (z && z.x.status === "proved") return [z];
   const at = (v) => (Number.isFinite(v.loc?.at) ? v.loc.at : Infinity);
-  const local = [...seen.values()].filter((v) => v.key !== "Z" && v.key !== "Q").sort((p, q) => at(p) - at(q) || p.key.localeCompare(q.key));
+  const local = [...seen.values()]
+    .filter((v) => v.key !== "Z" && v.key !== "Q")
+    .sort((p, q) => at(p) - at(q) || p.key.localeCompare(q.key));
   const q = seen.get("Q");
   return [...(z ? [z] : []), ...local, ...(q && (!z || z.x.status === "open_unknown") ? [q] : [])];
 }
@@ -88,9 +91,15 @@ const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 export function primePowers(n) {
   const out = [];
   for (let p = 2; n > 1; p++) {
-    if (p * p > n) { out.push(n); break; }
+    if (p * p > n) {
+      out.push(n);
+      break;
+    }
     let q = 1;
-    while (n % p === 0) { n /= p; q *= p; }
+    while (n % p === 0) {
+      n /= p;
+      q *= p;
+    }
     if (q > 1) out.push(q);
   }
   return out;
@@ -99,15 +108,20 @@ export function primePowers(n) {
  * Where several results each bound an open group from below by a cyclic group at one prime (Toda's α families: ℤ/3, ℤ/5,
  * ℤ/7, ℤ/13 in π₂₆(S²)), the bound they give together (audit B2, 2026-12-08). An abelian group with elements of orders
  * a and b has one of order lcm(a, b), so it contains ℤ/N, N the lcm of the orders; ℤ/N ≅ ⊕ ℤ/q over the prime powers q
- * of N. Only the open values ("?") without a localization or a hypothesis on the base and level, of abelian groups, and only when the
- * shown value is one of them. Returns null unless two or more bounds combine to a group larger than each;
- * else { latex: "\mathbb{Z}/N", parts: "\mathbb{Z}/q₁\oplus…", by: [the items, as each value names its origin] }.
+ * of N. Only the open values ("?") without a localization or a hypothesis on the base and level, of abelian groups, and only
+ * when the shown value is one of them. Returns null unless two or more bounds combine to a group larger than each; else
+ * { latex: "\mathbb{Z}/N", parts: "\mathbb{Z}/q₁\oplus…", by: [the items, as each value names its origin] }.
  */
 export function combinedBound(cell, base, level = "sections") {
   const s = cell.view?.[level]?.[base];
   if (!s) return null;
   // a value that needs a hypothesis on the base (char ≠ 2, …) is left out: the bound would hold only under it
-  const open = (c) => c && !c.localization && c.status === "open_unknown" && String(c.plain).trim() === "?" && c.group_kind === "abelian" &&
+  const open = (c) =>
+    c &&
+    !c.localization &&
+    c.status === "open_unknown" &&
+    String(c.plain).trim() === "?" &&
+    c.group_kind === "abelian" &&
     !(c.hypotheses || []).length;
   if (!open(cell.cands[s.c])) return null;
   const orders = [];
@@ -126,7 +140,13 @@ export function combinedBound(cell, base, level = "sections") {
   if (orders.length < 2) return null;
   const n = orders.reduce((a, b) => (a / gcd(a, b)) * b);
   if (n === Math.max(...orders)) return null;
-  return { latex: `\\mathbb{Z}/${n}`, parts: primePowers(n).map((q) => `\\mathbb{Z}/${q}`).join("\\oplus"), by };
+  return {
+    latex: `\\mathbb{Z}/${n}`,
+    parts: primePowers(n)
+      .map((q) => `\\mathbb{Z}/${q}`)
+      .join("\\oplus"),
+    by,
+  };
 }
 
 /** A value's own bounds with what a combined bound (combinedBound) took over left out: its cyclic "contains", and its note
@@ -141,8 +161,12 @@ export function absorbed(bounds, cb) {
 /** A group's TeX as the plain-text form people type into a search box: `\pi_{9,5}(S^{6,3})` -> `pi_{9,5}(S^{6,3})`,
  *  `\pi^s_{86}` -> `pi^s_{86}`, `\pi_{0,0}(\mathbb{1})` -> `pi_{0,0}(1)`; no backslash is left. */
 export function asciiTex(tex) {
-  return String(tex).replace(/\\(?:mathbb|mathbf|mathrm|mathcal|operatorname)\{([^{}]*)\}/g, "$1").replace(/\\[,;:! ]/g, " ")
-    .replace(/\\([A-Za-z]+)/g, "$1").replace(/\s+/g, " ").trim();
+  return String(tex)
+    .replace(/\\(?:mathbb|mathbf|mathrm|mathcal|operatorname)\{([^{}]*)\}/g, "$1")
+    .replace(/\\[,;:! ]/g, " ")
+    .replace(/\\([A-Za-z]+)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** A title within `max` characters for a search result (the report of 2026-12-09: 190 titles were over 70): whole, else cut
@@ -151,11 +175,18 @@ export function asciiTex(tex) {
  *  better than one that loses its claim). The page's heading keeps the whole title. */
 export function shortTitle(t, max = 70) {
   if (t.length <= max) return t;
-  let depth = 0, cut = -1;
+  let depth = 0;
+  let cut = -1;
   for (let i = 0; i < max; i++) {
     const c = t[i];
-    if ("([{".includes(c)) depth++; else if (")]}".includes(c)) depth--;
-    else if (!depth && i >= 25 && (/^(, |: )/.test(t.slice(i, i + 2)) || /^ (over|in|for|at|and|with|after) /.test(t.slice(i, i + 9)))) cut = i;
+    if ("([{".includes(c)) depth++;
+    else if (")]}".includes(c)) depth--;
+    else if (
+      !depth &&
+      i >= 25 &&
+      (/^(, |: )/.test(t.slice(i, i + 2)) || /^ (over|in|for|at|and|with|after) /.test(t.slice(i, i + 9)))
+    )
+      cut = i;
   }
   return cut > 0 ? t.slice(0, cut) : t;
 }

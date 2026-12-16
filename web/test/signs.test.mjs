@@ -3,11 +3,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { board, familyOf, frame, kindOf, sign, signBars, sprite } from "../lib/signs.mjs";
 
-const IDS = ["classical_unstable", "classical_stable", "motivic_unstable", "motivic_stable", "eta_periodic", "c2_unstable", "c2_stable", "etale"];
+const IDS = [
+  "classical_unstable",
+  "classical_stable",
+  "motivic_unstable",
+  "motivic_stable",
+  "eta_periodic",
+  "c2_unstable",
+  "c2_stable",
+  "etale",
+];
 const count = (s, re) => (s.match(re) || []).length;
 
 test("the theory is the number of bars, the kind their shape", () => {
-  assert.deepEqual(IDS.map((id) => count(signBars(id), /<g /g)), [1, 1, 3, 3, 3, 2, 2, 1]);
+  assert.deepEqual(
+    IDS.map((id) => count(signBars(id), /<g /g)),
+    [1, 1, 3, 3, 3, 2, 2, 1],
+  );
   assert.deepEqual(IDS.map(kindOf), ["unstable", "stable", "unstable", "stable", "eta", "unstable", "stable", "dots"]);
   assert.equal(familyOf("eta_periodic"), "motivic");
   assert.equal(count(signBars("classical_stable"), /<rect/g), 1);
@@ -28,18 +40,37 @@ test("a page gets each drawing it uses once, and none it does not use", () => {
 });
 
 test("the board: rows as they look, arrows only for recorded maps between neighbours", () => {
-  const maps = [{ from: "motivic_unstable", to: "c2_unstable", label: "C₂-realization" }, { from: "motivic_unstable", to: "classical_unstable", label: "Complex realization" },
-    { from: "c2_unstable", to: "classical_unstable", label: "Fixed points" }, { from: "c2_unstable", to: "classical_unstable", label: "Underlying" },
-    { from: "motivic_stable", to: "eta_periodic", label: "Inverting η" }, { from: "motivic_unstable", to: "motivic_stable", label: "Stabilization" }];
+  const maps = [
+    { from: "motivic_unstable", to: "c2_unstable", label: "C₂-realization" },
+    { from: "motivic_unstable", to: "classical_unstable", label: "Complex realization" },
+    { from: "c2_unstable", to: "classical_unstable", label: "Fixed points" },
+    { from: "c2_unstable", to: "classical_unstable", label: "Underlying" },
+    { from: "motivic_stable", to: "eta_periodic", label: "Inverting η" },
+    { from: "motivic_unstable", to: "motivic_stable", label: "Stabilization" },
+  ];
   const html = board(IDS, (id, at) => `<a data-atlas="${id}" style="${at}"></a>`, maps);
-  assert.deepEqual([...html.matchAll(/data-atlas="(\w+)"/g)].map((m) => m[1]),
-    ["motivic_unstable", "c2_unstable", "classical_unstable", "etale", "eta_periodic", "motivic_stable", "c2_stable", "classical_stable"]);
+  assert.deepEqual(
+    [...html.matchAll(/data-atlas="(\w+)"/g)].map((m) => m[1]),
+    [
+      "motivic_unstable",
+      "c2_unstable",
+      "classical_unstable",
+      "etale",
+      "eta_periodic",
+      "motivic_stable",
+      "c2_stable",
+      "classical_stable",
+    ],
+  );
   assert.equal(count(html, /class="ar /g), 4);
   assert.match(html, /fixed points, underlying/);
   assert.doesNotMatch(html, /omplex realization/);
   assert.match(html, /←/);
   // an atlas that has no place yet still gets its button
-  assert.match(board([...IDS, "new_atlas"], (id) => `<a data-atlas="${id}"></a>`, []), /data-atlas="new_atlas"/);
+  assert.match(
+    board([...IDS, "new_atlas"], (id) => `<a data-atlas="${id}"></a>`, []),
+    /data-atlas="new_atlas"/,
+  );
 });
 
 test("the plate keeps a small η: its capital reads as H", () => {

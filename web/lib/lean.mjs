@@ -9,12 +9,19 @@ export const companionAnchor = (name) => `lean-companion-${name.replace(/[.']/g,
 export const leanDefAnchor = (name) => `lean-def-${name.replace(/[.']/g, "-")}`;
 
 export const KIND_ORDER = ["entry", "family", "rule", "table", "map_rule"];
-export const KIND_WORDS = { entry: ["entry", "entries"], family: ["family", "families"], rule: ["rule", "rules"],
-  table: ["table cell", "table cells"], map_rule: ["map rule", "map rules"] };
+export const KIND_WORDS = {
+  entry: ["entry", "entries"],
+  family: ["family", "families"],
+  rule: ["rule", "rules"],
+  table: ["table cell", "table cells"],
+  map_rule: ["map rule", "map rules"],
+};
 
 /** Statements and skipped items by item id. */
 export function byItem(LN) {
-  const statements = {}, skipped = {}, companions = {};
+  const statements = {};
+  const skipped = {};
+  const companions = {};
   for (const s of LN.statements) (statements[s.item] ??= []).push(s);
   for (const s of LN.skipped) (skipped[s.item] ??= []).push(s);
   for (const c of LN.companions || []) for (const id of c.items) (companions[id] ??= []).push(c);
@@ -69,8 +76,14 @@ export function stmtCode(s, withDoc) {
  *  `page` (the glossary on /lean/, which item pages link instead of repeating it). */
 export function linkDecls(html, names, page = "") {
   if (!names?.length) return html;
-  const alt = [...names].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  return html.replace(new RegExp(`(?<![\\p{L}\\p{N}_.'])(${alt})(?![\\p{L}\\p{N}_'])`, "gu"), (n) => `<a href="${page}#${leanDefAnchor(n)}">${n}</a>`);
+  const alt = [...names]
+    .sort((a, b) => b.length - a.length)
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  return html.replace(
+    new RegExp(`(?<![\\p{L}\\p{N}_.'])(${alt})(?![\\p{L}\\p{N}_'])`, "gu"),
+    (n) => `<a href="${page}#${leanDefAnchor(n)}">${n}</a>`,
+  );
 }
 
 /** One statement to show for an atlas: an entry, else a family, a rule, a table cell; the shortest of its kind. */
@@ -108,17 +121,70 @@ export function itemRows(LN, atlasId, kinds = KIND_ORDER) {
     if (s.atlas !== atlasId || !kinds.includes(s.kind) || !rows.has(s.item)) continue;
     rows.get(s.item).skipped += 1;
   }
-  return [...rows.values()].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.item.localeCompare(b.item));
+  return [...rows.values()].sort(
+    (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.item.localeCompare(b.item),
+  );
 }
 
 // ---- doc strings: Lean's Unicode notation in backticks, rendered as math where it is math ----
-const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
-  "ₐ": "a", "ₑ": "e", "ₒ": "o", "ₓ": "x", "ₕ": "h", "ₖ": "k", "ₗ": "l", "ₘ": "m", "ₙ": "n", "ₚ": "p", "ₛ": "s", "ₜ": "t",
-  "ᵢ": "i", "ⱼ": "j" };
-const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "ⁿ": "n", "ⁱ": "i" };
-const SYM = { "∧": "\\wedge ", "⊗": "\\otimes ", "→": "\\to ", "π": "\\pi ", "ℓ": "\\ell ", "ℤ": "\\mathbb{Z}", "ℙ": "\\mathbb{P}",
-  "ℚ": "\\mathbb{Q}", "ℝ": "\\mathbb{R}", "ℂ": "\\mathbb{C}", "ℕ": "\\mathbb{N}", "𝟙": "\\mathbf{1}", "≥": "\\geq ", "≤": "\\leq ",
-  "≃": "\\simeq ", "×": "\\times " };
+const SUB = {
+  "₀": "0",
+  "₁": "1",
+  "₂": "2",
+  "₃": "3",
+  "₄": "4",
+  "₅": "5",
+  "₆": "6",
+  "₇": "7",
+  "₈": "8",
+  "₉": "9",
+  ₐ: "a",
+  ₑ: "e",
+  ₒ: "o",
+  ₓ: "x",
+  ₕ: "h",
+  ₖ: "k",
+  ₗ: "l",
+  ₘ: "m",
+  ₙ: "n",
+  ₚ: "p",
+  ₛ: "s",
+  ₜ: "t",
+  ᵢ: "i",
+  ⱼ: "j",
+};
+const SUP = {
+  "⁰": "0",
+  "¹": "1",
+  "²": "2",
+  "³": "3",
+  "⁴": "4",
+  "⁵": "5",
+  "⁶": "6",
+  "⁷": "7",
+  "⁸": "8",
+  "⁹": "9",
+  ⁿ: "n",
+  ⁱ: "i",
+};
+const SYM = {
+  "∧": "\\wedge ",
+  "⊗": "\\otimes ",
+  "→": "\\to ",
+  π: "\\pi ",
+  ℓ: "\\ell ",
+  ℤ: "\\mathbb{Z}",
+  ℙ: "\\mathbb{P}",
+  ℚ: "\\mathbb{Q}",
+  ℝ: "\\mathbb{R}",
+  ℂ: "\\mathbb{C}",
+  ℕ: "\\mathbb{N}",
+  "𝟙": "\\mathbf{1}",
+  "≥": "\\geq ",
+  "≤": "\\leq ",
+  "≃": "\\simeq ",
+  "×": "\\times ",
+};
 const MATHY = /[\^_\\∧⊗→πℓℤℙℚℝℂℕ𝟙≃₀-₉ₐ-ₜᵢⱼ⁰-⁹¹²³ⁿⁱ]|[\u{1D400}-\u{1D419}\u{1D538}-\u{1D551}]/u;
 
 /** A backticked span of a doc string as TeX, or null where it is code (a name, `Spec k`). One letter is math. */
@@ -130,7 +196,8 @@ export function docTex(span) {
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i];
     const cp = ch.codePointAt(0);
-    if (SUB[ch] || SUP[ch]) {   // a run of sub- or superscripts is one group
+    if (SUB[ch] || SUP[ch]) {
+      // a run of sub- or superscripts is one group
       const map = SUB[ch] ? SUB : SUP;
       let run = "";
       while (i < chars.length && map[chars[i]]) run += map[chars[i++]];
@@ -139,7 +206,8 @@ export function docTex(span) {
     } else if (SYM[ch]) out += SYM[ch];
     else if (cp >= 0x1d400 && cp <= 0x1d419) out += `\\mathbf{${String.fromCharCode(65 + cp - 0x1d400)}}`;
     else if (cp >= 0x1d538 && cp <= 0x1d551) out += `\\mathbb{${String.fromCharCode(65 + cp - 0x1d538)}}`;
-    else if (cp > 0x7f && ch !== "'") return null;   // anything else non-ASCII: leave it as code
+    else if (cp > 0x7f && ch !== "'")
+      return null; // anything else non-ASCII: leave it as code
     else out += ch;
   }
   return out.replace(/ +([_^}),\]])/g, "$1").trim();

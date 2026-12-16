@@ -1,0 +1,104 @@
+// The marks beside a statement: status in the literature, verification here, proved in Lean.
+import { esc } from "../lib/md.mjs";
+import { atlases, BOUND_ONLY, LEAN_BY } from "./bundle.mjs";
+import { plainMath } from "./text.mjs";
+import { leanHref } from "./links.mjs";
+
+// The top of the trust ladder (Konrad, 2026-12-07): every Lean statement of the item proved, by the audit's
+// classification (Lean's standard axioms only, no sorry). Above citation checked; no expert step.
+export const leanProved = (id) => {
+  const ss = LEAN_BY.statements[id] || [];
+  return ss.length > 0 && ss.every((s) => s.audit === "proved");
+};
+// the level (sheaf or sections) only where the atlas has both; a classical page has groups only (UX review 2026-12-07)
+export const levelBadge = (it) =>
+  atlases[it.atlas]?.levels.length > 1
+    ? ' <span class="badge" title="' +
+      (it.level === "sheaf"
+        ? "a statement about the homotopy sheaf"
+        : "a statement about the groups of sections over the base") +
+      `">${esc(it.level)}</span>`
+    : "";
+
+// The badge links what it claims (SEO audit 2026-12-07: plain text on the group rows): the item's Lean section, or the
+// statement itself where one is named.
+const LEAN_TITLE =
+  "Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no axiom of its own.";
+export const leanBadge = (id) =>
+  leanProved(id) ? ` <a class="badge lean_proved" href="${leanHref(id)}" title="${LEAN_TITLE}">proved in Lean</a>` : "";
+
+// ---------- helpers ----------
+export const STATUS_LABEL = {
+  proved: "proved",
+  announced: "announced",
+  conditional: "conditional",
+  conjecture: "conjecture",
+  open_unknown: "open / unknown",
+};
+// The explorer's status filter, with the marks of the cells: "proved" in two disjoint parts (grid-core.js FILTERS).
+export const STATUS_FILTERS = [
+  ["lean", '<span class="lean-mark">Lean</span>', "proved in Lean"],
+  ["literature", "✓", "proved in the literature, not in Lean here"],
+  ["announced", "✓*", STATUS_LABEL.announced],
+  ["conditional", "◐", STATUS_LABEL.conditional],
+  ["conjecture", "◇", STATUS_LABEL.conjecture],
+  ["open_unknown", "?", STATUS_LABEL.open_unknown],
+];
+const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked" };
+export const PROP_LABEL = {
+  iso: "isomorphism",
+  injective: "injective",
+  surjective: "surjective",
+  split_surjective: "split surjective",
+  nonzero: "non-zero",
+  zero: "zero",
+  unknown: "unknown",
+  completion: "ℓ-completion (⊗ ℤ_ℓ)",
+  image_in: "image in n·ℤ",
+};
+/** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
+export const propLabel = (p) =>
+  p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property];
+/** What a property holds after, plain text: its qualifier, or its localization (SPEC §13.19); "" for neither. */
+export const afterText = (p) =>
+  p.qualifier
+    ? p.qualifier
+    : p.localization?.kind === "completion" && p.localization.eta
+      ? `after completion at ${p.localization.at} and η`
+      : p.localization?.kind === "completion"
+        ? `after ${p.localization.at}-completion`
+        : p.localization?.kind === "rationalization"
+          ? "after rationalization"
+          : "";
+export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
+
+// "proved" is the state of the mathematics (the cited source proves it), not of Lean: beside a Lean link that says
+// "not proved yet" a bare "proved" read as a contradiction (Konrad, 2026-12-07, on /maps/). The Lean side has its own
+// badge, "proved in Lean".
+export const statusBadge = (s) =>
+  s === "proved"
+    ? '<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ' +
+      '&quot;proved in Lean&quot;.">proved in the literature</span>'
+    : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
+
+export const itemBadge = (it) =>
+  BOUND_ONLY.has(it.id)
+    ? '<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ' +
+      'their value from other sources.">bound only</span>'
+    : statusBadge(it.status);
+// Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
+export const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");
+
+export const verifBadge = (v) =>
+  `<span class="badge ${v.level}" title="` +
+  esc(
+    plainMath(
+      [
+        v.by && v.level !== "unverified" ? `${VERIF_LABEL[v.level]} by ${v.by}${v.date ? ` on ${v.date}` : ""}.` : "",
+        v.note || "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    ),
+  ) +
+  `">${VERIF_LABEL[v.level]}${byModel(v) ? " by Claude" : ""}</span>`;

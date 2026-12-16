@@ -1,0 +1,324 @@
+// The page frame: menu, subnavigation, preview image, footer; page() adds a page to the output.
+import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { esc } from "../lib/md.mjs";
+import { familyOf, sign, sprite } from "../lib/signs.mjs";
+import { fitTables } from "../lib/tables.mjs";
+import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./config.mjs";
+import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
+import { descText, markScripts, plainLabel } from "./text.mjs";
+import { pageMeta, pages } from "./output.mjs";
+import { ATLAS_BUTTON } from "./console.mjs";
+import { atlasCanon, atlasHead } from "./group-index.mjs";
+import { breadcrumbs, jsonLd } from "./jsonld.mjs";
+
+const NAV = [
+  ["/", "Atlases"],
+  ["/maps/", "Maps"],
+  ["/open/", "Open problems"],
+  ["/lean/", "Lean"],
+  ["/tools/", "Tools"],
+  ["/techniques/", "Techniques"],
+  ["/notes/", "Notes"],
+  ["/dissent/", "Dissent"],
+  ["/refs/", "References"],
+  ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []),
+  ["/about/", "About"],
+];
+// Pages under an entry of the menu (Konrad, 2026-12-16; SPEC §13.32): a row of buttons names them on each of them, and the
+// menu marks the entry. The footer has only the version, the licences, Impressum and Privacy.
+const GROUPS = [
+  [
+    "References",
+    [
+      ["/refs/", "References"],
+      ["/tables/", "Source tables"],
+    ],
+  ],
+  [
+    "About",
+    [
+      ["/about/", "About"],
+      ["/conventions/", "Conventions"],
+      ["/data/", "Data"],
+      ["/news/", "What's new"],
+    ],
+  ],
+  ...(WRITE
+    ? [
+        [
+          "Contribute",
+          [
+            ["/contribute/", "Add information"],
+            ["/submissions/", "Submissions"],
+            ["/votes/doubts/", "Expert votes"],
+          ],
+        ],
+      ]
+    : []),
+];
+const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
+
+// The two KaTeX fonts nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
+// shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen.
+// Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
+const KATEX_PRELOAD = (body) =>
+  (/class="katex[ "]/.test(body)
+    ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])]
+    : []
+  )
+    .map((f) => `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`)
+    .join("");
+
+/**
+ * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
+ * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
+ * ld: schema.org data for this page (without @context).
+ * sided: on a wide screen the subnavigation stands beside the page and stays in view.
+ */
+/**
+ * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
+ * links to the page's own sections, right below the main menu. Links only, so it works without JavaScript and with the
+ * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas id?], …]].
+ */
+export function subnav(label, rows) {
+  return (
+    `<nav class="lcars subnav" aria-label="${esc(label)}">` +
+    rows
+      .filter(([, ls]) => ls.length)
+      .map(
+        ([cap, ls]) =>
+          `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" ` +
+          `aria-label="${esc(cap)}">` +
+          ls
+            .map(
+              ([href, text, sub, aid, current]) =>
+                `<li><a class="lc${aid ? " lc-atlas" : ""}" href="${href}"${current ? ' aria-current="page"' : ""}>` +
+                `${aid ? sign(aid) : ""}<span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`,
+            )
+            .join("") +
+          "</ul></div>",
+      )
+      .join("\n") +
+    "</nav>\n"
+  );
+}
+/**
+ * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §13.31): its heading, with `tags` beside it, and
+ * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
+ * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
+ */
+export const foldRow = ({ id, title, body, tags = "", h = "h3" }) =>
+  `<details class="row"><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
+  `<div class="in" id="${esc(id)}">${body}</div></details>`;
+/** "Open all": for reading through, and for searching in the page where a browser does not look into closed
+ *  lines (download.js). */
+export const foldAll =
+  '<p class="fold-all" hidden><button type="button" data-fold-all aria-pressed="false">Open all</button></p>';
+export const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
+// Preview images (og:image), drawn by web/og.mjs from a built site and committed: an atlas's pages get its
+// grid's corner, a section its card, every other page the default card.
+export const OG_DIR = join(ROOT, "web/assets/og");
+export const OG = new Set(
+  existsSync(OG_DIR)
+    ? readdirSync(OG_DIR)
+        .filter((f) => f.endsWith(".png"))
+        .map((f) => f.slice(0, -4))
+    : [],
+);
+export const OG_LOGO = "The logo of the Atlas of Spheres (a figure pushing a sphere up a staircase of books)";
+function ogImage(path) {
+  const seg = path.split("/")[1];
+  const a = atlasesByPath[seg];
+  if (a && OG.has(`atlas-${seg}`))
+    return [
+      `atlas-${seg}`,
+      `${plainLabel(a.label)}: a corner of the grid at low indices, as the Atlas of Spheres shows it`,
+    ];
+  if (OG.has(`section-${seg}`)) return [`section-${seg}`, `${OG_LOGO} and the heading of the section`];
+  return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
+}
+// Sections whose pages have subpages of their own (/techniques/<id>/, /votes/doubts/).
+const SECTION_TITLES = { techniques: "Techniques", votes: "Expert votes" };
+/** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
+export function defaultTrail(path, title) {
+  const top = path.split("/")[1];
+  const trail = [["Atlases", "/"]];
+  if (atlasesByPath[top] && path !== `/${top}/`)
+    trail.push([atlasHead(atlasesByPath[top].id), atlasCanon(atlasesByPath[top].id)]);
+  else if (top && path !== `/${top}/` && SECTION_TITLES[top]) trail.push([SECTION_TITLES[top], `/${top}/`]);
+  return [...trail, [plainLabel(title), null]];
+}
+/** Adds a page to the site: its frame around `body`, with what search engines and social networks read. */
+export function page(
+  path,
+  {
+    title,
+    fullTitle = false,
+    description,
+    body,
+    narrow = false,
+    script = false,
+    canonical = path,
+    noindex = false,
+    ld = null,
+    sub = "",
+    sided = false,
+    lastmod = VDATE,
+  },
+) {
+  if (pages.has(path)) throw new Error(`duplicate page ${path}`);
+  const group = groupOf(path);
+  const top = path.split("/")[1];
+  const atlas = atlasesByPath[top]?.id;
+  const nav = markScripts(group ? groupNav(path, group, sub) : sub);
+  // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
+  const content = fitTables(markScripts(body), narrow ? 45 : 69);
+  const main = nav + content + sprite(nav + content);
+  const current = group ? group[1][0][0] : path === "/" || atlas ? "/" : `/${top}/`;
+  const name = descText(title);
+  const meta = {
+    // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
+    title: fullTitle || name.length > 50 ? name : `${name} · ${SITE}`,
+    description: descText(description),
+    canonical,
+    noindex,
+    og: ogImage(path)?.[0],
+    lastmod, // the item's own newest date on an item page (SEO audit 2026-12-07), the build's date elsewhere
+  };
+  pageMeta.set(path, meta);
+  const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));
+  const width = narrow ? ' class="narrow"' : sided ? ' class="sided"' : "";
+  pages.set(
+    path,
+    `<!doctype html>\n<html lang="en">\n${head(path, name, meta, { content, jsonld, script })}` +
+      // the colour of an atlas's pages (style.css: --edge)
+      `<body${atlas ? ` data-theory="${familyOf(atlas)}"` : ""}>\n` +
+      '<a class="skip" href="#main">Skip to content</a>\n' +
+      (STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : "") +
+      header(current) +
+      `<main id="main"${width}>\n${main}\n${downloads(path, canonical)}</main>\n` +
+      FOOTER +
+      (script ? '<script type="module" src="/assets/app.js"></script>\n' : "") +
+      '<script type="module" src="/assets/download.js"></script>\n</body>\n</html>\n',
+  );
+}
+
+/** The row of the pages of a group, before the page's own subnavigation `sub` or inside it. */
+function groupNav(path, [label, members], sub) {
+  const nav = subnav(`Pages: ${label}`, [["Pages", members.map(([p, t]) => [p, t, "", null, p === path])]]);
+  return sub ? sub.replace(/(<nav [^>]*>)/, (m) => `${m}${/<div[\s\S]*<\/div>/.exec(nav)[0]}\n`) : nav;
+}
+
+/** The modules app.js imports, directly or not: named in the head, they load at once instead of one after the other. */
+function modulesOf(file, seen = new Set()) {
+  const source = readFileSync(join(ROOT, "web/assets", file), "utf8");
+  for (const [, imported] of source.matchAll(/^(?:import|\}) .*?"\.\/([\w-]+\.js)";$/gm))
+    if (!seen.has(imported)) modulesOf(imported, seen.add(imported));
+  return seen;
+}
+const modulePreload = (url) => `<link rel="modulepreload" href="${url}">`;
+const APP_PRELOAD = [...modulesOf("app.js")].map((file) => modulePreload(`/assets/${file}`)).join("");
+
+function head(path, name, { title, description, canonical, noindex }, { content, jsonld, script }) {
+  // noindex "follow": a page that points on to the one to index (a superseded entry)
+  const robots = STAGING ? "noindex, nofollow" : noindex === "follow" ? "noindex, follow" : noindex ? "noindex" : "";
+  const meta = (key, value) => `<meta name="${key}" content="${value}">`;
+  const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
+  const image = ogImage(path);
+  const gridData = /<table id="grid"[^>]* data-src="([^"]+)"/.exec(content)?.[1];
+  // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
+  const json = path === "/404/" ? null : dataHref(path);
+  const lines = [
+    "<head>",
+    '<meta charset="utf-8">',
+    meta("viewport", "width=device-width, initial-scale=1"),
+    `<title>${esc(title)}</title>`,
+    meta("description", esc(description)),
+    path === "/" && BING && meta("msvalidate.01", BING),
+    robots && meta("robots", robots),
+    !WRITE && meta("spheres-write", "off"),
+    canonical && `<link rel="canonical" href="${ORIGIN}${canonical}">`,
+    json &&
+      `<link rel="alternate" type="application/json" href="${json}" title="This page's raw data (JSON, CC BY 4.0)">`,
+    og("site_name", SITE),
+    og("type", "website"),
+    og("title", esc(name)),
+    og("description", esc(description)),
+    canonical && og("url", `${ORIGIN}${canonical}`),
+    ...(image
+      ? [
+          og("image", `${ORIGIN}/assets/og/${image[0]}.png`),
+          og("image:width", 1200),
+          og("image:height", 630),
+          og("image:alt", esc(image[1])),
+          meta("twitter:card", "summary_large_image"),
+        ]
+      : []),
+    '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">' +
+      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
+    '<script src="/assets/theme.js"></script>',
+    script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
+    `${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
+    '<link rel="stylesheet" href="/assets/style.css">',
+    content.includes(" data-js") && '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>',
+  ];
+  return `${lines.filter(Boolean).join("\n")}\n${jsonld}</head>\n`;
+}
+
+function header(current) {
+  const links = NAV.map(
+    ([href, text]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${text}</a>`,
+  );
+  return (
+    '<header class="site">\n' +
+    `<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>\n` +
+    `<nav aria-label="Main">${links.join("")}</nav>\n` +
+    '<button type="button" class="theme" data-theme-switch hidden>' +
+    '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">' +
+    '<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>\n' +
+    '<i class="bar" aria-hidden="true"></i>\n</header>\n'
+  );
+}
+
+const BUILD = `commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""}`;
+const FOOTER =
+  "<footer>\n" +
+  `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span>${BUILD}</span>` +
+  '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
+  'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
+  '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +
+  "</footer>\n";
+
+export const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]));
+// "Download raw data [JSON]" and "Download PDF" on every page (Konrad, 2026-12-07). The JSON: the page's own file under
+// /data/ (scripts/export_pages.py); an atlas's page and / its atlas's cells file; /data/ all cells; /lean/ its targets;
+// text pages have none. The PDF: the print stylesheet, through the browser's print dialog (assets/download.js), so it
+// is always the page as built; on paper a line names the page, release and commit.
+function dataHref(path) {
+  if (path === "/") return `/data/${atlases[ATLAS_ORDER[0]].path}-cells.json`;
+  if (path === "/data/") return "/data/cells.json";
+  if (path === "/lean/") return "/lean/targets.json";
+  const a = atlasesByPath[path.split("/")[1]];
+  if (a && path === `/${a.path}/`) return `/data/${a.path}-cells.json`;
+  const rel = path.replace(/^\/|\/$/g, "") + ".json";
+  return existsSync(join(DATA_DIR, rel)) ? `/data/${rel}` : null;
+}
+function downloads(path, canonical) {
+  if (path === "/404/") return "";
+  const href = dataHref(path);
+  const name = `atlas-of-spheres-${href ? href.replace(/^\/(data\/)?|\.json$/g, "").replace(/\//g, "-") : ""}.json`;
+  return (
+    '<p class="downloads">' +
+    (href
+      ? `<a class="dl" href="${href}" download="${name}" type="application/json">Download raw data [JSON]</a> ` +
+        (path === "/data/" ? "" : '<a class="dl" href="/data/">All data</a> ')
+      : "") +
+    `<button type="button" class="dl" data-print hidden title="Opens your browser's print dialog: choose “Save as ` +
+    'PDF”">Download PDF</button></p>\n' +
+    `<p class="print-only">${esc(SITE)}, ${ORIGIN}${canonical || path} · ` +
+    (RELEASE ? `release ${esc(RELEASE)}` : "unreleased") +
+    `, ${BUILD} · data CC BY 4.0</p>\n`
+  );
+}

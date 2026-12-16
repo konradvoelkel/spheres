@@ -1,0 +1,95 @@
+// Addresses of items, cells and pages, and links to them.
+import { leanAnchor } from "../lib/lean.mjs";
+import { esc, inline } from "../lib/md.mjs";
+import { sign } from "../lib/signs.mjs";
+import {
+  atlases,
+  B,
+  bases,
+  cellId,
+  entries,
+  families,
+  LEAN_PAGE,
+  mapRules,
+  NOTES_BY_ID,
+  PROBLEMS_BY_ID,
+  rules,
+  tables,
+} from "./bundle.mjs";
+import { metaText, plainLabel } from "./text.mjs";
+
+export const leanPageUrl = (id) => `${itemUrl(id)}lean/`;
+/** The page that shows an item's Lean statements, with a statement's anchor (leanAnchor) where one is given. */
+export const leanHref = (id, anchor = "lean") =>
+  LEAN_PAGE.has(id)
+    ? `${leanPageUrl(id)}${anchor === "lean" ? "" : `#${anchor}`}`
+    : kindOf(id)[0] === "map_rule"
+      ? `/lean/#${anchor === "lean" ? leanAnchor(id) : anchor}`
+      : `${itemUrl(id)}#${anchor}`;
+
+const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
+
+/** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
+export const atlasWords = (aid) =>
+  metaText(atlases[aid].label)
+    .replace(/, /g, " ")
+    .replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+
+export const titleHtml = (it) => inline(it.title, `title of ${it.id}`);
+export const titlePlain = (it) => plainLabel(it.title);
+export const baseLabel = (id) => inline(bases[id]?.label ?? id, `base ${id}`);
+export const atlasPath = (aid) => `/${atlases[aid].path}/`;
+export const pageUrl = (aid, page) => (atlases[aid].paged && page ? `${atlasPath(aid)}s/${page}/` : atlasPath(aid));
+
+export const cellUrl = (aid, page, t, s) => `${pageUrl(aid, page)}#cell=${cellId(t, s, atlases[aid])}`;
+
+// An atlas's name with its sign (web/lib/signs.mjs); `id`: the item it stands in, for error messages.
+export const atlasTag = (aid, id = aid) => `<span class="tag">${sign(aid)}${inline(atlases[aid].label, id)}</span>`;
+
+export const openAnchor = (aid, id) => `cell-${aid}-${id}`;
+// The open cells of one atlas have a page of their own (2026-12-07: all of them on /open/ passed the 2 MB a page may have).
+export const openPath = (aid) => `/open${atlasPath(aid)}`;
+
+export function kindOf(id) {
+  if (entries[id]) return ["entry", entries[id]];
+  if (families[id]) return ["family", families[id]];
+  if (rules[id]) return ["rule", rules[id]];
+  if (tables[id]) return ["table", tables[id]];
+  if (mapRules[id]) return ["map_rule", mapRules[id]];
+  return [null, null];
+}
+export function itemUrl(id) {
+  const [kind, it] = kindOf(id);
+  if (!kind) return null;
+  if (kind === "map_rule") return `/maps/#rule-${id}`;
+  return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
+}
+
+export function shortRef(r) {
+  return `${r.authors.map((a) => a.split(" ").slice(-1)[0]).join("–")} ${r.year}`;
+}
+
+/** A link to a catalogued item, named by its title; the internal id stays in the tooltip (UX review 2026-12-04). */
+/** An item's title without a link, for a <summary>: a link there navigates instead of opening the details (Konrad,
+ *  2026-12-07, on /lean/#map-rules). */
+export function itemTitleText(id) {
+  const [, it] = kindOf(id);
+  return it ? inline(plainLabel(it.title), id) : `<code>${esc(id)}</code>`;
+}
+export function itemLink(id) {
+  const [, it] = kindOf(id);
+  const n = NOTES_BY_ID[id];
+  const pb = !it && !n && PROBLEMS_BY_ID[id];
+  if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
+  // `conditional_on` may name a machine effort (SPEC §13.27): link its row on /lean/ or /tools/.
+  const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
+  if (ef)
+    return (
+      `<a href="/${ef.kind === "tool" ? "tools" : "lean"}/#effort-${esc(id)}" title="${esc(id)}">` +
+      `${inline(ef.title, id)}</a>`
+    );
+  if (!it && !n) return `<code>${esc(id)}</code>`;
+  return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
+}
+
+export const problemUrl = (id) => `/open/#problem-${id}`;

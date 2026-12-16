@@ -11,23 +11,49 @@ export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
   const level = D.levels.includes("sections") ? "sections" : D.levels[0];
   // the base the atlas opens on (atlas.yaml default_base), else its first
-  return { base: D.bases.includes(D.defaultBase) ? D.defaultBase : D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all", coef: "Z", p: 2 };
+  return {
+    base: D.bases.includes(D.defaultBase) ? D.defaultBase : D.bases[0],
+    level,
+    axes: Object.keys(D.modes)[0],
+    hl: "primary",
+    verif: "all",
+    coef: "Z",
+    p: 2,
+  };
 }
 
 /** URL query -> state. Unknown values fall back to the atlas's defaults; nothing from the URL is trusted further. */
 export function parseState(search, D) {
   const q = new URLSearchParams(search);
   const def = defaults(D);
-  const allowed = { base: D.bases, level: D.levels, axes: Object.keys(D.modes), hl: ["primary", "contrib", "dim"], verif: ["all", "checked"] };
+  const allowed = {
+    base: D.bases,
+    level: D.levels,
+    axes: Object.keys(D.modes),
+    hl: ["primary", "contrib", "dim"],
+    verif: ["all", "checked"],
+  };
   const pick = (k) => (allowed[k].includes(q.get(k)) ? q.get(k) : def[k]);
   const list = (k, ok) => (q.get(k) || "").split(",").filter((x) => ok.includes(x));
   // the coefficients view (SPEC §13.15): ?coef=Q|loc|comp|inv, and ?p=<prime> for loc and comp
   const primes = (D.primes || [2]).map(String);
-  const coef = COEFS.includes(q.get("coef")) && (q.get("coef") !== "inv" || Object.values(D.chars || {}).some(Boolean)) ? q.get("coef") : def.coef;
+  const coef =
+    COEFS.includes(q.get("coef")) && (q.get("coef") !== "inv" || Object.values(D.chars || {}).some(Boolean))
+      ? q.get("coef")
+      : def.coef;
   return {
-    base: pick("base"), level: pick("level"), axes: pick("axes"), hl: pick("hl"), verif: pick("verif"),
-    coef, p: primes.includes(q.get("p")) ? Number(q.get("p")) : def.p,
-    statuses: new Set(q.has("status") ? list("status", [...FILTERS, "proved"]).flatMap((x) => (x === "proved" ? ["lean", "literature"] : x)) : FILTERS),
+    base: pick("base"),
+    level: pick("level"),
+    axes: pick("axes"),
+    hl: pick("hl"),
+    verif: pick("verif"),
+    coef,
+    p: primes.includes(q.get("p")) ? Number(q.get("p")) : def.p,
+    statuses: new Set(
+      q.has("status")
+        ? list("status", [...FILTERS, "proved"]).flatMap((x) => (x === "proved" ? ["lean", "literature"] : x))
+        : FILTERS,
+    ),
     techs: new Set(list("tech", D.techniques)),
   };
 }
@@ -38,7 +64,12 @@ export function serializeState(st, D) {
   for (const k of ["base", "level", "axes", "hl", "verif", "coef"]) if (st[k] !== def[k]) q.set(k, st[k]);
   if (NEEDS_PRIME.has(st.coef) && st.p !== def.p) q.set("p", String(st.p));
   if (st.statuses.size !== FILTERS.length) {
-    q.set("status", FILTERS.filter((s) => st.statuses.has(s)).join(",").replace("lean,literature", "proved"));
+    q.set(
+      "status",
+      FILTERS.filter((s) => st.statuses.has(s))
+        .join(",")
+        .replace("lean,literature", "proved"),
+    );
   }
   if (st.techs.size) q.set("tech", [...st.techs].sort().join(","));
   const s = q.toString();
@@ -124,8 +155,8 @@ export const linkCellId = (l) => l.url.slice(l.url.indexOf("#cell=") + 6);
  * (stabilization: many unstable cells over one stem) or when two maps go the same way (complex and real realization).
  * Ranked, in order: the cell this one was reached from (`last`: a round trip comes back where it started); a map that starts
  * from the base shown here (real realization over ℝ); the map's rank (stabilization, then complex realization or
- * underlying, then the others; `l.r` from build.mjs MAP_RANK); the same value as the cell shown here; the smallest indices
- * (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
+ * underlying, then the others; `l.r` from web/site/console.mjs MAP_RANK); the same value as the cell shown here; the
+ * smallest indices (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
  */
 export function correspond(cell, variant, st, to, last = null) {
   const key = (l) => [
@@ -133,10 +164,14 @@ export function correspond(cell, variant, st, to, last = null) {
     l.ab === st.base ? 0 : (l.abs || []).includes(st.base) ? 1 : 2,
     l.r ?? 9,
     variant && l.val !== null && l.val === variant.h ? 0 : 1,
-    ...linkCellId(l).split(/[._]/).filter((x) => x !== "").map(Number),
+    ...linkCellId(l)
+      .split(/[._]/)
+      .filter((x) => x !== "")
+      .map(Number),
   ];
   const before = (a, b) => {
-    for (let j = 0; j < Math.max(a.length, b.length); j++) if ((a[j] ?? -Infinity) !== (b[j] ?? -Infinity)) return (a[j] ?? -Infinity) < (b[j] ?? -Infinity);
+    for (let j = 0; j < Math.max(a.length, b.length); j++)
+      if ((a[j] ?? -Infinity) !== (b[j] ?? -Infinity)) return (a[j] ?? -Infinity) < (b[j] ?? -Infinity);
     return false;
   };
   let best = null;
@@ -144,7 +179,10 @@ export function correspond(cell, variant, st, to, last = null) {
   for (const l of cell?.links || []) {
     if (l.to !== to) continue;
     const k = key(l);
-    if (!bestKey || before(k, bestKey)) { best = l; bestKey = k; }
+    if (!bestKey || before(k, bestKey)) {
+      best = l;
+      bestKey = k;
+    }
   }
   return best;
 }
@@ -158,7 +196,9 @@ export function secondValue(variant) {
   if (!variant?.al) return null;
   // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §13.20). Nor is a localized zero: "∧₅ 0"
   // under an open "?" read as the answer (π^s₁₂₆, cross-check of 2026-12-06); that a p-part vanishes stays in the drawer
-  return variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m && o.pl !== "0") || null;
+  return (
+    variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m && o.pl !== "0") || null
+  );
 }
 
 const isRational = (x) => x?.lz?.k === "rationalization";
@@ -177,7 +217,9 @@ export function cellShows(cell, st, fill) {
   let v = full;
   if (v && st.coef !== "Q" && isRational(v)) {
     const rest = (v.al || []).filter((x) => !isRational(x));
-    v = rest.length ? { ...rest[0], al: [v, ...rest.slice(1), ...(v.al || []).filter((x) => isRational(x))], fallback: full.fallback } : null;
+    v = rest.length
+      ? { ...rest[0], al: [v, ...rest.slice(1), ...(v.al || []).filter((x) => isRational(x))], fallback: full.fallback }
+      : null;
   }
   // the ℚ view shows the rationalized value, also where a p-complete one is listed first
   if (v && st.coef === "Q" && v.lz && !isRational(v)) {
@@ -197,7 +239,7 @@ export function cellShows(cell, st, fill) {
 /**
  * What a link knows about its map, with rules that differ only in the completion prime merged (batch 1 of 2026-12-06:
  * the τ-local region after 2-, 3-, 5- and 7-completion made one link four lines long). props: [[what, by]] from
- * build.mjs; title(by): the item's title. Returns [{what, by}] for a single property and
+ * the grid data (web/site/explorer.mjs); title(by): the item's title. Returns [{what, by}] for a single property and
  * [{what: "… (after p-completion)", title (the shared title without its prime), primes: [[p, by]]}] for a merged group.
  * Only properties of the form "X (after N-completion)" whose items' titles agree once the prime is cut off are merged.
  */
@@ -244,7 +286,8 @@ export function boundsLine(nz, items, note, noteText = note) {
  */
 export function htmlText(html, { gap = "", skip = [] } = {}) {
   const s = String(html);
-  let out = "", i = 0;
+  let out = "";
+  let i = 0;
   for (;;) {
     const a = s.indexOf("<", i);
     if (a < 0) return out + s.slice(i);

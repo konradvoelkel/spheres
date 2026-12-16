@@ -1351,8 +1351,9 @@ spheres/                           # repository `spheres` [Q4]
 │                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
 │                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/ (Entries, Tables, Families, Rules)
 ├── web/                           # Node, pinned (package-lock), build-time KaTeX
-│   ├── build.mjs  katex-macros.json  lib/{md.mjs, lean.mjs}
-│   ├── assets/{app.js, grid-core.js, coef.js, style.css, favicon.svg}
+│   ├── build.mjs  katex-macros.json  lib/                     # the entry; lib/: pure helpers with unit tests
+│   ├── site/                      # the generator: config, bundle, parts of a page, pages/ (one module per kind), write, check
+│   ├── assets/                    # what the browser gets: app.js, explorer.js, drawer.js, grid-core.js, style.css, …
 │   ├── content/                   # about, conventions, impressum, privacy (Markdown with {{placeholders}})
 │   ├── test/                      # node:test
 │   └── e2e/                       # the Playwright smoke
@@ -2114,7 +2115,7 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
 - Only in the views ℤ and ∧ₚ (the same $p$); in another coefficients view the base shows only its own values.
 - Display only, like every computed value: no statement, no transport, no Lean. The base stays what its description in `data/atlas.yaml` says (not a
   specialization of `integral`, no map evaluates there).
-- **Code.** `fillBases` (web/build.mjs) gives the page `fill = {base: [from, p]}`; `cellShows` (web/assets/grid-core.js)
+- **Code.** `fillBases` (web/site/console.mjs) gives the page `fill = {base: [from, p]}`; `cellShows` (web/assets/grid-core.js)
   decides per cell what the grid shows (§13.20, this section); tests in `web/test/grid.test.mjs`.
 
 ### 13.22 Subnavigation, and wild guesses on `/open/` (Konrad, 2026-12-06; implemented the same day)
@@ -2205,7 +2206,7 @@ level in the data changes.
 - **Words.** The classical, $C_2$ and étale atlases have no sheaves: a vanishing there is "zero (a vanishing statement)",
   not "zero sheaf".
 - **Code.** `tidy` in `scripts/atlas/terms.py`; `finish`, `display_form`, `link_value` in `scripts/build_browser_data.py`;
-  `shownExtras` and `REQ` in `web/build.mjs`; `cellButton`, `openDrawer`, `linkItem` in `web/assets/app.js`.
+  `shownExtras` and `REQ` in `web/site/grid-data.mjs`; `cells.js`, `drawer.js` and `cell-links.js` in `web/assets/`.
   Tests: `tests/test_terms.py` (tidy), `tests/test_display_values.py`, Playwright "values read as what they are".
 
 ### 13.25 Citing, and Source / Reliability / Completeness (UX review 2026-12-06; implemented the same day)
@@ -2231,7 +2232,7 @@ release it is; say per section where the values come from, how far they are chec
   (the commit date, not the wall clock), then the data; `atlas.schema.json` allows the three (written by the build,
   never in `data/atlas.yaml`), and a test validates the published file against it.
 - **Source / Reliability / Completeness** ("About these values", under the grid's legend, `dataBox()` in
-  `web/build.mjs`), all from the data. *Source*: the atlas's tables with cells on the page and the range each covers,
+  `web/site/about-values.mjs`), all from the data. *Source*: the atlas's tables with cells on the page and the range each covers,
   the number of results used on the page and the works they cite (the first eight by year, linked to `/refs/`), and
   "↔" values carried over along maps. *Reliability*: the atlas's entries, families, rules and tables by verification
   level, and who set the checks ("all by Claude" while that is so, computed as About does). *Completeness*: of the
@@ -2271,7 +2272,7 @@ key, nothing counted.
   `schema/page.schema.json`. An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/`
   `/lean/targets.json`; the text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions, votes)
   have no JSON. 410 files, 70 MB in all (gzipped a small fraction).
-- **Download buttons** (`downloads()` in `web/build.mjs`, at the end of every page's `main`): "Download raw data
+- **Download buttons** (`downloads()` in `web/site/frame.mjs`, at the end of every page's `main`): "Download raw data
   [JSON]" (`download="atlas-of-spheres-….json"`) and "Download PDF", which opens the print dialog (`assets/download.js`;
   hidden without JavaScript): the PDF is the page in its print layout, always the page as built, no PDF files on the
   server (Konrad chose this over prebuilt PDFs). Print layout (`@media print`): no header, console, drawer, buttons or
@@ -2437,7 +2438,7 @@ Konrad: "Our pages are also too long, we need to find a better way of structurin
 fold them". First on `/dissent/`, `/refs/`, `/notes/` and `/maps/`; `/lean/`, `/open/`, the open cells by atlas and the sphere
 pages are still long.
 
-- **A line per item** (`foldRow` in `web/build.mjs`): a `<details class="row">` whose summary is the item's heading, with one fact
+- **A line per item** (`foldRow` in `web/site/frame.mjs`): a `<details class="row">` whose summary is the item's heading, with one fact
   beside it (the sources, the year, "cited by 8", the property). No link stands in a summary, since it would navigate
   instead of opening. All of the text is in the page, so search engines and readers without JavaScript have it.
 - **Addresses stay.** The item's id sits on the hidden part, not on the summary: a link to it then opens the line in Chromium,
@@ -2459,7 +2460,7 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
   a filled button.
 - **Menu and groups.** Eleven entries. *Source tables* stand under References; *Conventions*, *Data* and *What's new* under About;
   *Submissions* and *Expert votes* under Contribute (with the write path on). Each page of a group begins with a row of buttons
-  naming its sisters, the current one filled (`GROUPS` in `web/build.mjs`), and the menu marks the group's entry.
+  naming its sisters, the current one filled (`GROUPS` in `web/site/frame.mjs`), and the menu marks the group's entry.
 - **Foot.** The elbow turned over: version (to What's new), commit, licences, Impressum, Privacy, nothing else.
   "All data" stands beside "Download raw data [JSON]".
 - **Panels.** On an item's page its key statement (`p.answer`) and its table of facts stand on a tinted ground with a rounded

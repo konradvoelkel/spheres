@@ -33,7 +33,11 @@ export function tensorWords(coef, p) {
   return { Z: "", Q: "⊗ ℚ", loc: `⊗ ℤ₍${sub(p)}₎`, comp: `⊗ ℤ${sub(p)}`, inv: "⊗ ℤ[1/p]" }[coef];
 }
 
-const primeOf = (q) => { let p = 2; while (q % p) p++; return p; };
+const primeOf = (q) => {
+  let p = 2;
+  while (q % p) p++;
+  return p;
+};
 
 /**
  * The group functor applied to an explicit integral group, or null where the atlas does not compute (SPEC §13.15):
@@ -43,29 +47,35 @@ const primeOf = (q) => { let p = 2; while (q % p) p++; return p; };
  * of the free part over that ring and t the torsion prime powers.
  */
 export function applyCoef(fg, coef, p, ch) {
-  if (!fg || (fg[2] && fg[2].length)) return null;          // not explicit, or not integral
+  if (!fg || (fg[2] && fg[2].length)) return null; // not explicit, or not integral
   const [r, t] = fg;
   const pp = (q) => q % p === 0;
   switch (coef) {
-    case "Z": return { ring: "Z", r, t: [...t] };
-    case "Q": return { ring: "Q", r, t: [] };
-    case "loc": return { ring: `Z_(${p})`, r, t: t.filter(pp) };
-    case "comp": return { ring: `Z_${p}`, r, t: t.filter(pp) };
+    case "Z":
+      return { ring: "Z", r, t: [...t] };
+    case "Q":
+      return { ring: "Q", r, t: [] };
+    case "loc":
+      return { ring: `Z_(${p})`, r, t: t.filter(pp) };
+    case "comp":
+      return { ring: `Z_${p}`, r, t: t.filter(pp) };
     case "inv": {
-      if (!ch) return null;                                  // the base does not fix its characteristic
+      if (!ch) return null; // the base does not fix its characteristic
       const [exact, atLeast] = ch;
-      if (exact === 1) return { ring: "Z", r, t: [...t] };    // characteristic 0: nothing is inverted
+      if (exact === 1) return { ring: "Z", r, t: [...t] }; // characteristic 0: nothing is inverted
       if (exact) return { ring: `Z[1/${exact}]`, r, t: t.filter((q) => q % exact) };
-      if (t.some((q) => primeOf(q) >= atLeast)) return null;  // depends on which prime p is
+      if (t.some((q) => primeOf(q) >= atLeast)) return null; // depends on which prime p is
       return { ring: "Z[1/p]", r, t: [...t] };
     }
-    default: return null;
+    default:
+      return null;
   }
 }
 
 /** Why applyCoef gave nothing, in words (the drawer). */
 export function whyNot(fg, coef, ch) {
-  if (!fg) return "the integral value is not a finitely generated group given explicitly, so the atlas computes nothing";
+  if (!fg)
+    return "the integral value is not a finitely generated group given explicitly, so the atlas computes nothing";
   if (fg[2] && fg[2].length) return "the value is not integral";
   if (coef === "inv" && !ch) return "the base does not fix its characteristic";
   if (coef === "inv") return "the answer depends on which prime the characteristic is";
@@ -75,7 +85,11 @@ export function whyNot(fg, coef, ch) {
 /** Invariant factors n₁ | n₂ | … of a finite group given by its prime powers. */
 export function invariantFactors(t) {
   const byP = new Map();
-  for (const q of t) { const p = primeOf(q); if (!byP.has(p)) byP.set(p, []); byP.get(p).push(q); }
+  for (const q of t) {
+    const p = primeOf(q);
+    if (!byP.has(p)) byP.set(p, []);
+    byP.get(p).push(q);
+  }
   for (const qs of byP.values()) qs.sort((a, b) => b - a);
   const n = Math.max(0, ...[...byP.values()].map((qs) => qs.length));
   const out = [];
@@ -117,18 +131,20 @@ export function asFg(g, coef, p) {
   return [g.r, t, []];
 }
 
-const sameFg = (a, b) => a[0] === b[0] && JSON.stringify([...a[1]].sort((x, y) => x - y)) === JSON.stringify([...b[1]].sort((x, y) => x - y))
-  && JSON.stringify([...(a[2] || [])].sort()) === JSON.stringify([...(b[2] || [])].sort());
+const sameFg = (a, b) =>
+  a[0] === b[0] &&
+  JSON.stringify([...a[1]].sort((x, y) => x - y)) === JSON.stringify([...b[1]].sort((x, y) => x - y)) &&
+  JSON.stringify([...(a[2] || [])].sort()) === JSON.stringify([...(b[2] || [])].sort());
 
-/** Does a value's localization mark (lz from build.mjs: k "completion" | "inversion" | "rationalization", at) say it is
- * proved for this view? */
+/** Does a value's localization mark (lz, web/site/console.mjs locMark: k "completion" | "inversion" | "rationalization",
+ *  at) say it is proved for this view? */
 export function markMatches(lz, coef, p) {
   if (!lz) return false;
   // a value completed at p and η is not a value of the ∧ₚ view (SPEC §13.29)
   if (coef === "comp") return lz.k === "completion" && lz.at === p && !lz.eta;
   if (coef === "inv") return lz.k === "inversion";
   if (coef === "Q") return lz.k === "rationalization";
-  return false;                                              // no data marker for ⊗ℤ_(p) (yet)
+  return false; // no data marker for ⊗ℤ_(p) (yet)
 }
 
 /**
@@ -155,5 +171,11 @@ export function coefView(v, coef, p, ch) {
   // No integral value: a value localized otherwise (2-complete, say) is not shown as if it were one; the cell shows
   // nothing in this view (Konrad, 2026-12-06: a grey (ℤ/2)² under ℚ "doesn't make sense").
   const loc = all.find((x) => x.lz);
-  return { kind: "none", x: null, why: loc ? `the cell has no integral value, only a ${(loc.lz.w || "localized value").split(/[:,]/)[0]}` : "no integral value is known here" };
+  return {
+    kind: "none",
+    x: null,
+    why: loc
+      ? `the cell has no integral value, only a ${(loc.lz.w || "localized value").split(/[:,]/)[0]}`
+      : "no integral value is known here",
+  };
 }

@@ -1,0 +1,254 @@
+// The explorer of an atlas page, as it is without JavaScript: heading, console, the grid of the default view, filters,
+// legend, "About these values", the results used; and the templates and data the browser's explorer works from.
+import { cellShows, layout, parseState, secondValue } from "../assets/grid-core.js";
+import { esc, inline, tex } from "../lib/md.mjs";
+import { frame } from "../lib/signs.mjs";
+import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
+import { STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
+import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
+import { CIT } from "./citation.mjs";
+import { ORIGIN, WRITE } from "./config.mjs";
+import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES, PREVIEW_SRC } from "./console.mjs";
+import { contribUrl } from "./contribute.mjs";
+import { erratumTemplate } from "./errata.mjs";
+import { gridData } from "./grid-data.mjs";
+import { atlasTitle, groupIndex } from "./group-index.mjs";
+import { atlasWords, kindOf, pageUrl, titleHtml } from "./links.mjs";
+import { noteTemplate } from "./notes.mjs";
+import { dataModule } from "./output.mjs";
+import { problemTemplate } from "./problems.mjs";
+import { allItems, itemTemplate } from "./templates.mjs";
+import { plainLabel, plural } from "./text.mjs";
+
+/** What the drawer's "Cite this cell" needs (app.js): the atlas's citation, this build, the page's canonical address, and
+ *  the atlas and its bases in words (plain) and in TeX (BibTeX). */
+const citeData = (a, pg) =>
+  JSON.stringify({
+    cite: CIT,
+    origin: ORIGIN,
+    path: pageUrl(a.id, pg.key),
+    release: RELEASE,
+    commit: VERSION,
+    date: VDATE,
+    atlas: atlasWords(a.id),
+    atlasTex: atlases[a.id].label.replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase()),
+    bases: Object.fromEntries(a.bases.map((b) => [b, bases[b].label])),
+  }).replace(/</g, "\\u003c");
+
+/** The grid of the default view, for readers without JavaScript. */
+function staticGrid(a, D, st) {
+  const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
+  const [xl, yl] = a.mode_labels[st.axes];
+  const rows = ys.map(
+    (y) => `<tr><th scope="row">${y}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
+  );
+  return (
+    `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +
+    `over ${esc(D.baseLabels[st.base])}. <a href="#databox-${a.id}">What the tables cover</a>; ` +
+    '<a href="/conventions/">indexing conventions</a>.</caption>\n' +
+    `<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>` +
+    `<tbody>${rows.join("\n")}</tbody>`
+  );
+}
+
+function staticCell(D, c, st) {
+  const v = c && cellShows(c, st, D.fill).v;
+  if (!v) return '<td class="empty"></td>';
+  const sv = secondValue(v);
+  const mark = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
+  const second = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${D.html[sv.ch ?? sv.h]}</span>` : "";
+  // the value as plain text ("Z/84 + (Z/2)^2") in the link's name, for screen readers, as in the explorer's grid. Not a
+  // second time in the cell (SEO audit 2026-12-07: a hidden copy beside the typeset value made extracted text read
+  // "Z/24Z/24", 1,819 times on /); the typeset value carries its _ and ^ in hidden <u> (plainmath.mjs)
+  const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
+  return (
+    `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${allItems[v.i]?.url || "#"}" ` +
+    `data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">` +
+    `${D.html[v.ch ?? v.h]}${second}${mark}</a></td>`
+  );
+}
+
+/** Folded under the grid (SEO audit 2026-12-07: on a desktop the grid started 700 px down, behind the filters). */
+function filters(a, st) {
+  const fieldset = (legend, inner) => `<fieldset><legend>${legend}</legend>${inner}</fieldset>`;
+  const hidden = (name, value) => `<input type="hidden" name="${name}" value="${value}">`;
+  const modes = Object.keys(a.modes);
+  const axes = modes.map(
+    (m) => `<label><input type="radio" name="axes" value="${m}"> ${esc(a.mode_labels[m][0])}</label>`,
+  );
+  const statuses = STATUS_FILTERS.map(
+    ([k, mark, label]) => `<label><input type="checkbox" name="status" value="${k}"> ${mark} ${label}</label>`,
+  );
+  const techniquesOf = (category) =>
+    V.techniques
+      .filter((t) => t.category === category && ATLAS_TECHS.get(a.id).has(t.id))
+      .map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`);
+  const categories = V.technique_categories
+    .map(({ id, label }) => [label, techniquesOf(id)])
+    .filter(([, boxes]) => boxes.length)
+    .map(([label, boxes]) => `<details><summary>${esc(label)} (${boxes.length})</summary>${boxes.join("")}</details>`);
+  return [
+    '<details id="filters" class="filters"><summary>Filters: status, proved in Lean, verification, ' +
+      'techniques</summary><form id="controls" hidden aria-label="Filters">',
+    hidden("base", st.base) + hidden("level", st.level),
+    hidden("coef", st.coef) + hidden("p", st.p),
+    modes.length > 1 ? fieldset("Axes", axes.join("")) : "",
+    modes.length > 1 ? "" : hidden("axes", modes[0]),
+    fieldset(
+      "Status",
+      statuses.join("") +
+        '<label>Verification <select name="verif"><option value="all">all</option>' +
+        '<option value="checked">only checked</option></select></label>',
+    ),
+    fieldset(
+      "Techniques",
+      '<label>Highlight the cells that use the techniques ticked below <select name="hl">' +
+        '<option value="primary">as their main technique</option>' +
+        '<option value="contrib">as main or supporting technique</option>' +
+        '<option value="dim">as main or supporting technique, and dim the rest</option></select></label>' +
+        `${categories.join("")}<p><button type="button" data-clear-tech>Clear techniques</button></p>`,
+    ),
+    "</form></details>",
+  ].join("\n");
+}
+
+/** The sphere selector sits next to the S^{p,q} heading (UX review 2026-12-04: it was a collapsed table at the bottom of
+ *  the sidebar, clipped, its links bare counts). Every link names its sphere; the count of cells with a value is
+ *  secondary. A <details> popover: works without JavaScript, scrolls inside itself on a phone. */
+function spherePicker(a, pg) {
+  if (!a.paged) return "";
+  const [kx, ky] = a.target_keys;
+  const indices = (k) => [...new Set(a.pages.map((p) => p.target[k]))].sort((x, y) => x - y);
+  // The sphere as its page names it (S^{3,2}; S^{1+σ} in the C₂ atlas), as HTML: KaTeX for 91 links would weigh 100 kB.
+  const exponent = (p) => /^S\^\{(.*)\}$/.exec(p.sphere_tex)?.[1].replace(/\\sigma/g, "σ");
+  const cell = (x, y) => {
+    const p = a.pages.find(({ target }) => target[kx] === x && target[ky] === y);
+    if (!p) return "<td></td>";
+    const n = PAGE_VALUES.get(`${a.id}#${p.key}`);
+    const exp = exponent(p);
+    const [html, aria] =
+      exp === undefined
+        ? [esc(plainLabel(p.sphere_tex)), plainLabel(p.sphere_tex)]
+        : [`S<sup>${esc(exp)}</sup>`, `S^(${exp})`];
+    const url = pageUrl(a.id, p.key);
+    return (
+      `<td><a data-keep-state data-path="${url}" href="${url}"${p.key === pg.key ? ' aria-current="page"' : ""} ` +
+      `aria-label="${esc(aria)}, ${plural(n, "cell")} with a value">${html}<small>${n}</small></a></td>`
+    );
+  };
+  const columns = indices(kx);
+  const rows = indices(ky).map((y) => `<tr><th scope="row">${y}</th>${columns.map((x) => cell(x, y)).join("")}</tr>`);
+  return (
+    `<details class="sphere-pick"><summary><span class="sp-label">S<sup>${a.target_keys.join(",")}</sup></span> ` +
+    `<span class="legend">choose a sphere (${a.pages.length})</span></summary>\n` +
+    `<div class="pick-panel"><table><caption class="legend">Rows ${ky}, columns ${kx}. Small number: cells with a ` +
+    "value.</caption>\n" +
+    `<thead><tr><th scope="col">${ky} \\ ${kx}</th>${columns.map((x) => `<th scope="col">${x}</th>`).join("")}</tr>` +
+    `</thead><tbody>${rows.join("")}</tbody></table></div></details>`
+  );
+}
+
+const LEGEND =
+  '<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend">' +
+  '<span class="lg">✓ proved in the literature</span> <span class="lg">' +
+  `<span class="lean-mark">Lean</span> proved in Lean too (the cell's own statement), on a tinted cell</span> ` +
+  '<span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> ' +
+  '<span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted ' +
+  'underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span ' +
+  'class="lg">↔: value carried over from another atlas, or from another base by a base rule</span> <span ' +
+  'class="lg">∧₂: 2-complete value, ∧₂,η: completed at 2 and η (not the 2-complete group), ℚ: rationalized ' +
+  "value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not " +
+  'the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds ' +
+  "only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span " +
+  'class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes ' +
+  "from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value " +
+  'differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span ' +
+  'class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg">' +
+  '<span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>\n' +
+  '<p class="legend">All of it, with the status words and the indexing: <a ' +
+  'href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>';
+
+const DRAWER =
+  '<aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2>' +
+  '<button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div>' +
+  "<div data-body></div></aside>";
+
+/** The note above the grid of an atlas without results. */
+function emptyNote(a) {
+  if (B.counts.per_atlas[a.id]) return "";
+  return (
+    '<p class="empty-atlas" role="note"><strong>Nothing is catalogued in this atlas yet.</strong> The grid shows ' +
+    "where the maps from the other atlases land (·): open a cell to see what they say about it." +
+    (WRITE ? ` Know a value? <a href="${esc(contribUrl({ atlas: a.id }))}">Add information</a>.` : "") +
+    "</p>"
+  );
+}
+
+function usedItems(ids) {
+  if (!ids.length) return "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
+  const lines = ids.map((id) => {
+    const [kind, it] = kindOf(id);
+    return (
+      `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ` +
+      `${statusBadge(it.status)}</li>`
+    );
+  });
+  return `<ul>${lines.join("")}</ul>`;
+}
+
+/** The heading and the answer first, then the console and the grid; the filters folded under the grid (SEO audit
+ *  2026-12-07, "answer before controls"). The page's title is its heading (second pass: "Classical, stable" under "Table
+ *  of classical stable homotopy groups of spheres"). A paged atlas's landing page is the atlas's, not its default
+ *  sphere's (second round: /motivic-unstable/ was headed "S^{3,2} in Motivic, unstable"): the atlas's heading, what the
+ *  atlas holds, then the sphere shown with the picker; its sphere pages name the sphere. */
+function pageHead(a, pg, { isIndex, home, answer }) {
+  const tag = home ? "h2" : "h1";
+  const title = isIndex
+    ? esc(atlasTitle(a.id))
+    : `Homotopy groups of ${tex(pg.sphere_tex, false, "h1")}, ${esc(atlasWords(a.id))}`;
+  const heading = `<${tag} class="atlas-heading">${title}</${tag}>`;
+  const description = inline(a.description || "", a.id);
+  const picker = spherePicker(a, pg);
+  if (!a.paged || !isIndex)
+    return `<div class="heading-row">${heading}${picker}</div>\n<p class="lede">${description} ${answer}</p>`;
+  return (
+    `${heading}\n<p class="lede">${description} ${esc(atlasIntro(a))}</p>\n` +
+    `<div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} ` +
+    `<span class="legend">one of its ${a.pages.length} spheres</span></h2>${picker}</div>\n` +
+    `<p class="lede">${answer}</p>`
+  );
+}
+
+/** The body of an atlas page. `afterGrid`: what the home page shows right under the grid. */
+export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
+  const { D, items, notes, errata } = gridData(a, pg);
+  const st = parseState("", D); // the default view
+  const answer =
+    `<span class="answer">${esc(answerLine(a, pg, D.cells, st))}</span> Click a cell for its value, status and ` +
+    "source, and for what the other atlases say.";
+  const name = ATLAS_BUTTON[a.id] || [plainLabel(a.label)];
+  const src = dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D);
+  return [
+    frame(
+      a.id,
+      name.filter(Boolean).map(esc).join(" · "),
+      `${pageHead(a, pg, { isIndex, home, answer })}\n${consoleBar(a)}`,
+    ),
+    '<div class="explorer">',
+    `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
+      "source.</p>",
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}" data-preview="${PREVIEW_SRC}">` +
+      `${staticGrid(a, D, st)}</table></div>`,
+    `${afterGrid}<p id="counter" aria-live="polite"></p>`,
+    filters(a, st),
+    LEGEND,
+    dataBox(a, pg, D.cells, items, st),
+    `${groupIndex(a)}<h2>Results used here</h2>${usedItems(items)}`,
+    "</div>",
+    DRAWER,
+    `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
+    items.map(itemTemplate).join("\n"),
+    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n"),
+    errata.map(erratumTemplate).join("\n"),
+  ].join("\n");
+}

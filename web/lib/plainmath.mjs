@@ -25,38 +25,127 @@ function italic(ch, src) {
 }
 const italicSpan = (ch, src) => {
   const ic = italic(ch, src);
-  return { html: `<span class="mathnormal"${ic ? ` style="margin-right:${ic}em"` : ""}>${ch}</span>`, ic: ic ? Number(ic) : 0 };
+  return {
+    html: `<span class="mathnormal"${ic ? ` style="margin-right:${ic}em"` : ""}>${ch}</span>`,
+    ic: ic ? Number(ic) : 0,
+  };
 };
 // A script's plain-text form for text extracted from the page (search engines, readers' copy and paste; SEO audit
 // 2026-12-07: π_{61}^s = 0 came out as "πs61=0"): TeX's "_" or "^" before it, braces around more than one character,
 // in visually hidden <u> elements (style.css ".ktx u"; short, since /open/ has thousands of scripts). Screen readers read
 // them too, as a reader of TeX would: "π underscore 61".
 const TX = (t) => `<u>${t}</u>`;
-const mark = (op, inner) => ([...htmlText(inner).replace(/&[a-z#0-9]+;/g, "x")].length > 1 ? `${TX(`${op}{`)}${inner}${TX("}")}` : `${TX(op)}${inner}`);
+const mark = (op, inner) =>
+  [...htmlText(inner).replace(/&[a-z#0-9]+;/g, "x")].length > 1
+    ? `${TX(`${op}{`)}${inner}${TX("}")}`
+    : `${TX(op)}${inner}`;
 // scripts are set at 0.7 of the size around them (style.css): a length of the outer size in their own em
 const inScript = (em) => +(em / 0.7).toFixed(4);
 
 // [character, atom class, font]: font "i" math italic (KaTeX_Math), "n" upright (KaTeX_Main), "a" KaTeX_AMS
 const SYM = {
-  infty: ["∞", "ord", "n"], ell: ["ℓ", "ord", "n"], emptyset: ["∅", "ord", "n"], partial: ["∂", "ord", "n"],
-  oplus: ["⊕", "bin", "n"], otimes: ["⊗", "bin", "n"], times: ["×", "bin", "n"], cdot: ["⋅", "bin", "n"], wedge: ["∧", "bin", "n"],
-  vee: ["∨", "bin", "n"], setminus: ["∖", "bin", "n"], smallsetminus: ["∖", "bin", "a"], circ: ["∘", "bin", "n"], pm: ["±", "bin", "n"],
-  to: ["→", "rel", "n"], rightarrow: ["→", "rel", "n"], leftarrow: ["←", "rel", "n"], gets: ["←", "rel", "n"], cong: ["≅", "rel", "n"],
-  simeq: ["≃", "rel", "n"], le: ["≤", "rel", "n"], leq: ["≤", "rel", "n"], ge: ["≥", "rel", "n"], geq: ["≥", "rel", "n"],
-  equiv: ["≡", "rel", "n"], sim: ["∼", "rel", "n"], approx: ["≈", "rel", "n"], in: ["∈", "rel", "n"], subset: ["⊂", "rel", "n"],
-  subseteq: ["⊆", "rel", "n"], neq: ["≠", "rel", "n"], ne: ["≠", "rel", "n"], twoheadrightarrow: ["↠", "rel", "a"], mid: ["∣", "rel", "n"],
-  langle: ["⟨", "open", "n"], rangle: ["⟩", "close", "n"], "{": ["{", "open", "n"], "}": ["}", "close", "n"],
+  infty: ["∞", "ord", "n"],
+  ell: ["ℓ", "ord", "n"],
+  emptyset: ["∅", "ord", "n"],
+  partial: ["∂", "ord", "n"],
+  oplus: ["⊕", "bin", "n"],
+  otimes: ["⊗", "bin", "n"],
+  times: ["×", "bin", "n"],
+  cdot: ["⋅", "bin", "n"],
+  wedge: ["∧", "bin", "n"],
+  vee: ["∨", "bin", "n"],
+  setminus: ["∖", "bin", "n"],
+  smallsetminus: ["∖", "bin", "a"],
+  circ: ["∘", "bin", "n"],
+  pm: ["±", "bin", "n"],
+  to: ["→", "rel", "n"],
+  rightarrow: ["→", "rel", "n"],
+  leftarrow: ["←", "rel", "n"],
+  gets: ["←", "rel", "n"],
+  cong: ["≅", "rel", "n"],
+  simeq: ["≃", "rel", "n"],
+  le: ["≤", "rel", "n"],
+  leq: ["≤", "rel", "n"],
+  ge: ["≥", "rel", "n"],
+  geq: ["≥", "rel", "n"],
+  equiv: ["≡", "rel", "n"],
+  sim: ["∼", "rel", "n"],
+  approx: ["≈", "rel", "n"],
+  in: ["∈", "rel", "n"],
+  subset: ["⊂", "rel", "n"],
+  subseteq: ["⊆", "rel", "n"],
+  neq: ["≠", "rel", "n"],
+  ne: ["≠", "rel", "n"],
+  twoheadrightarrow: ["↠", "rel", "a"],
+  mid: ["∣", "rel", "n"],
+  langle: ["⟨", "open", "n"],
+  rangle: ["⟩", "close", "n"],
+  "{": ["{", "open", "n"],
+  "}": ["}", "close", "n"],
 };
-const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ϵ", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ",
-  iota: "ι", kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ",
-  phi: "ϕ", varphi: "φ", chi: "χ", psi: "ψ", omega: "ω" };
+const GREEK = {
+  alpha: "α",
+  beta: "β",
+  gamma: "γ",
+  delta: "δ",
+  epsilon: "ϵ",
+  varepsilon: "ε",
+  zeta: "ζ",
+  eta: "η",
+  theta: "θ",
+  iota: "ι",
+  kappa: "κ",
+  lambda: "λ",
+  mu: "μ",
+  nu: "ν",
+  xi: "ξ",
+  pi: "π",
+  rho: "ρ",
+  sigma: "σ",
+  tau: "τ",
+  upsilon: "υ",
+  phi: "ϕ",
+  varphi: "φ",
+  chi: "χ",
+  psi: "ψ",
+  omega: "ω",
+};
 for (const [k, c] of Object.entries(GREEK)) SYM[k] = [c, "ord", "i"];
-for (const [k, c] of Object.entries({ Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π", Sigma: "Σ",
-  Upsilon: "Υ", Phi: "Φ", Psi: "Ψ", Omega: "Ω" })) SYM[k] = [c, "ord", "n"];
+for (const [k, c] of Object.entries({
+  Gamma: "Γ",
+  Delta: "Δ",
+  Theta: "Θ",
+  Lambda: "Λ",
+  Xi: "Ξ",
+  Pi: "Π",
+  Sigma: "Σ",
+  Upsilon: "Υ",
+  Phi: "Φ",
+  Psi: "Ψ",
+  Omega: "Ω",
+}))
+  SYM[k] = [c, "ord", "n"];
 // single characters: class and the character shown
-const CHAR = { "+": ["bin", "+"], "-": ["bin", "−"], "*": ["bin", "∗"], "=": ["rel", "="], "<": ["rel", "<"], ">": ["rel", ">"],
-  ":": ["rel", ":"], "(": ["open", "("], "[": ["open", "["], ")": ["close", ")"], "]": ["close", "]"], ",": ["punct", ","],
-  ";": ["punct", ";"], "/": ["ord", "/"], ".": ["ord", "."], "|": ["ord", "∣"], "!": ["close", "!"], "?": ["close", "?"] };
+const CHAR = {
+  "+": ["bin", "+"],
+  "-": ["bin", "−"],
+  "*": ["bin", "∗"],
+  "=": ["rel", "="],
+  "<": ["rel", "<"],
+  ">": ["rel", ">"],
+  ":": ["rel", ":"],
+  "(": ["open", "("],
+  "[": ["open", "["],
+  ")": ["close", ")"],
+  "]": ["close", "]"],
+  ",": ["punct", ","],
+  ";": ["punct", ";"],
+  "/": ["ord", "/"],
+  ".": ["ord", "."],
+  "|": ["ord", "∣"],
+  "!": ["close", "!"],
+  "?": ["close", "?"],
+};
 // explicit spaces: spacer class
 const SPACE = { ",": "s1", ":": "s2", ";": "s3", "!": "sn", quad: "s4", qquad: "s5" };
 // TeX's spacing between atoms (TeXbook ch. 18): 1 thin, 2 medium, 3 thick; negative: only in display and text style
@@ -68,19 +157,25 @@ const TABLE = [
   [-3, -3, 0, 0, -3, 0, 0],
   [0, 0, 0, 0, 0, 0, 0],
   [0, 1, -2, -3, 0, 0, 0],
-  [-1, -1, 0, -1, -1, -1, -1]];
+  [-1, -1, 0, -1, -1, -1, -1],
+];
 const SPACER = ["", "s1", "s2", "s3"];
 
 const escHtml = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 
 class Unsupported extends Error {}
-const no = () => { throw new Unsupported(); };
+const no = () => {
+  throw new Unsupported();
+};
 
 function tokens(src) {
   const out = [];
   for (let i = 0; i < src.length;) {
     const c = src[i];
-    if (/\s/.test(c)) { i++; continue; }
+    if (/\s/.test(c)) {
+      i++;
+      continue;
+    }
     if (c === "\\") {
       const m = /^\\([a-zA-Z]+|.)/.exec(src.slice(i));
       if (!m) no();
@@ -107,7 +202,11 @@ function parse(toks, macros) {
     const t = take();
     if (t === "{") {
       let s = "";
-      while (peek() !== "}") { const x = take(); if (x === undefined || !/^[A-Za-z0-9]$/.test(x)) no(); s += x; }
+      while (peek() !== "}") {
+        const x = take();
+        if (x === undefined || !/^[A-Za-z0-9]$/.test(x)) no();
+        s += x;
+      }
       take();
       return s;
     }
@@ -123,25 +222,41 @@ function parse(toks, macros) {
       take();
       return { cls: "ord", html: inner.html, shape: inner.shape, group: true };
     }
-    if (/^[A-Za-z]$/.test(t)) { const x = italicSpan(t, t); return { cls: "ord", html: x.html, shape: `i:${t}`, ic: x.ic }; }
+    if (/^[A-Za-z]$/.test(t)) {
+      const x = italicSpan(t, t);
+      return { cls: "ord", html: x.html, shape: `i:${t}`, ic: x.ic };
+    }
     if (/^[0-9]$/.test(t)) return { cls: "ord", html: t, shape: `n:${t}` };
     if (CHAR[t]) return { cls: CHAR[t][0], html: escHtml(CHAR[t][1]), shape: `n:${CHAR[t][1]}` };
     if (!t || t[0] !== "\\") no();
     const name = t.slice(1);
-    if (macros[t]) no();          // expanded before parsing; a macro with arguments is not read here
+    if (macros[t]) no(); // expanded before parsing; a macro with arguments is not read here
     if (name in SPACE) return { cls: "space", html: `<span class="${SPACE[name]}"></span>`, shape: "" };
     if (SYM[name]) {
       const [ch, cls, f] = SYM[name];
-      if (f === "i") { const x = italicSpan(ch, t); return { cls, html: x.html, shape: `i:${ch}`, ic: x.ic }; }
+      if (f === "i") {
+        const x = italicSpan(ch, t);
+        return { cls, html: x.html, shape: `i:${ch}`, ic: x.ic };
+      }
       return { cls, html: f === "a" ? `<span class="amsrm">${ch}</span>` : escHtml(ch), shape: `n:${ch}` };
     }
     if (name === "mathbb") {
       const w = word();
       // KaTeX_AMS has the letters only; KaTeX shows \mathbb{1} as an upright 1, and so do we
-      return { cls: "ord", html: w.replace(/[A-Za-z]+/g, (x) => `<span class="mathbb">${x}</span>`), shape: [...w].map((c) => (/[0-9]/.test(c) ? `n:${c}` : `d:${c}`)).join("") };
+      return {
+        cls: "ord",
+        html: w.replace(/[A-Za-z]+/g, (x) => `<span class="mathbb">${x}</span>`),
+        shape: [...w].map((c) => (/[0-9]/.test(c) ? `n:${c}` : `d:${c}`)).join(""),
+      };
     }
-    if (name === "mathbf") { const w = word(); return { cls: "ord", html: `<span class="mathbf">${w}</span>`, shape: fontShape(w, "b") }; }
-    if (name === "mathrm") { const w = word(); return { cls: "ord", html: w, shape: fontShape(w, "n") }; }
+    if (name === "mathbf") {
+      const w = word();
+      return { cls: "ord", html: `<span class="mathbf">${w}</span>`, shape: fontShape(w, "b") };
+    }
+    if (name === "mathrm") {
+      const w = word();
+      return { cls: "ord", html: w, shape: fontShape(w, "n") };
+    }
     // \mathbin{.} of an extension (ℤ/24.(ℤ/2)): the argument with the class named
     if (name === "mathbin" || name === "mathrel" || name === "mathord") {
       const x = atom();
@@ -149,7 +264,10 @@ function parse(toks, macros) {
       delete x.ic;
       return { ...x, cls: { mathbin: "bin", mathrel: "rel", mathord: "ord" }[name] };
     }
-    if (name === "operatorname") { const w = word(); return { cls: "op", html: w, shape: fontShape(w, "n") }; }
+    if (name === "operatorname") {
+      const w = word();
+      return { cls: "op", html: w, shape: fontShape(w, "n") };
+    }
     return no();
   }
 
@@ -162,8 +280,11 @@ function parse(toks, macros) {
       take();
       const k = t === "^" ? "sup" : "sub";
       if (a[k]) no();
-      if (peek() === "{") { take(); a[k] = list("}", true); take(); }
-      else {
+      if (peek() === "{") {
+        take();
+        a[k] = list("}", true);
+        take();
+      } else {
         const x = atom();
         if (x.cls === "space") no();
         a[k] = { html: x.html, shape: x.shape };
@@ -184,28 +305,52 @@ function parse(toks, macros) {
     const real = atoms.filter((a) => a.cls !== "space");
     real.forEach((a, k) => {
       if (a.cls !== "bin") return;
-      const prev = real[k - 1]?.cls, next = real[k + 1]?.cls;
-      if (!prev || ["bin", "op", "rel", "open", "punct"].includes(prev) || !next || ["rel", "close", "punct"].includes(next)) a.cls = "ord";
+      const prev = real[k - 1]?.cls;
+      const next = real[k + 1]?.cls;
+      if (
+        !prev ||
+        ["bin", "op", "rel", "open", "punct"].includes(prev) ||
+        !next ||
+        ["rel", "close", "punct"].includes(next)
+      )
+        a.cls = "ord";
     });
     // At the top level a line may break after a relation or a binary operator, as KaTeX allows in inline math, and after
     // a comma (a list {26,48,72,…} is wider than a phone; UX review 2026-12-07): the
     // formula becomes unbreakable segments joined by <wbr> (style.css lets such a formula wrap, except in the grid).
-    const top = end === undefined && !script, segs = [];
-    let html = "", shape = "", last = null;
+    const top = end === undefined && !script;
+    const segs = [];
+    let html = "";
+    let shape = "";
+    let last = null;
     for (const a of atoms) {
-      if (a.cls === "space") { html += a.html; last = null; continue; }
+      if (a.cls === "space") {
+        html += a.html;
+        last = null;
+        continue;
+      }
       if (last) {
         const sp = TABLE[ORDER.indexOf(last.cls)][ORDER.indexOf(a.cls)];
         if (sp > 0 || (sp < 0 && !script)) html += `<span class="${SPACER[Math.abs(sp)]}"></span>`;
-        if (top && ["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)) { segs.push(html); html = ""; }
+        if (top && ["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)) {
+          segs.push(html);
+          html = "";
+        }
       }
       html += a.html;
       shape += a.shape;
       // a subscript right after an italic letter starts under the letter's italic correction
       const subOpen = a.ic ? `<sub style="margin-left:-${inScript(a.ic)}em">` : "<sub>";
-      if (a.sub && a.sup) { html += `<span class="ss"><sup>${mark("^", a.sup.html)}</sup>${subOpen}${mark("_", a.sub.html)}</sub></span>`; shape += `_{${a.sub.shape}}^{${a.sup.shape}}`; }
-      else if (a.sup) { html += `<sup>${mark("^", a.sup.html)}</sup>`; shape += `^{${a.sup.shape}}`; }
-      else if (a.sub) { html += `${subOpen}${mark("_", a.sub.html)}</sub>`; shape += `_{${a.sub.shape}}`; }
+      if (a.sub && a.sup) {
+        html += `<span class="ss"><sup>${mark("^", a.sup.html)}</sup>${subOpen}${mark("_", a.sub.html)}</sub></span>`;
+        shape += `_{${a.sub.shape}}^{${a.sup.shape}}`;
+      } else if (a.sup) {
+        html += `<sup>${mark("^", a.sup.html)}</sup>`;
+        shape += `^{${a.sup.shape}}`;
+      } else if (a.sub) {
+        html += `${subOpen}${mark("_", a.sub.html)}</sub>`;
+        shape += `_{${a.sub.shape}}`;
+      }
       last = a;
     }
     if (segs.length) html = [...segs, html].map((h) => `<span class="kb">${h}</span>`).join("<wbr>");
@@ -251,7 +396,10 @@ export function compareShape(katexHtml) {
   const root = { tag: "root", attrs: "", kids: [] };
   const stack = [root];
   for (const t of m[1].match(/<[^>]+>|[^<]+/g) || []) {
-    if (t.startsWith("</")) { stack.pop(); continue; }
+    if (t.startsWith("</")) {
+      stack.pop();
+      continue;
+    }
     if (t.startsWith("<")) {
       const [, tag, attrs] = /^<([\w-]+)([^>]*?)\/?>$/.exec(t);
       const node = { tag, attrs, kids: [] };
@@ -263,14 +411,17 @@ export function compareShape(katexHtml) {
   }
   const walk = (n, variant) => {
     if (typeof n === "string") {
-      return [...n.replace(/[\s​⁡⁢⁣]/g, "")].map((c) => {
-        // a single letter in <mi> is italic unless the element says otherwise; digits in a double-struck <mn> are upright
-        const v = variant === "mi1" ? (/^[A-Za-z]$/.test(c) || Object.values(GREEK).includes(c) ? "i" : "n") : variant;
-        return `${v === "d" && /[0-9]/.test(c) ? "n" : v}:${c}`;
-      }).join("");
+      return [...n.replace(/[\s​⁡⁢⁣]/g, "")]
+        .map((c) => {
+          // a single letter in <mi> is italic unless the element says otherwise; digits in a double-struck <mn> are upright
+          const v =
+            variant === "mi1" ? (/^[A-Za-z]$/.test(c) || Object.values(GREEK).includes(c) ? "i" : "n") : variant;
+          return `${v === "d" && /[0-9]/.test(c) ? "n" : v}:${c}`;
+        })
+        .join("");
     }
     const mv = /mathvariant="([^"]+)"/.exec(n.attrs)?.[1];
-    let v = mv ? VARIANT[mv] ?? "?" : variant;
+    let v = mv ? (VARIANT[mv] ?? "?") : variant;
     if (!mv && n.tag === "mi") v = [...n.kids.join("")].length === 1 ? "mi1" : "n";
     if (!mv && ["mn", "mo", "mtext"].includes(n.tag)) v = "n";
     const k = n.kids.map((x) => walk(x, v));
