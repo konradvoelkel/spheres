@@ -797,15 +797,19 @@ def group(t: T.Term, ctx: Ctx) -> str:
         case T.Ext():
             return _extension(t, ctx, group)
         case T.Compl(base):
-            if ctx.ell is None:
-                raise Unexpressible(
-                    "an ℓ-adic completion needs the base l_adic", "completed"
-                )
-            ring = f"ℤ_[{ctx.ell}]"
-            if isinstance(base, T.Int):
-                return ring
-            return f"TensorProduct ℤ ({group(base, ctx)}) {ring}"
+            return _completion(base, ctx)
     raise _unexpressible(t)
+
+
+def _completion(base: T.Term, ctx: Ctx) -> str:
+    if ctx.ell is None:
+        raise Unexpressible(
+            "an ℓ-adic completion needs the base l_adic", "completed"
+        )
+    ring = f"ℤ_[{ctx.ell}]"
+    if isinstance(base, T.Int):
+        return ring
+    return f"TensorProduct ℤ ({group(base, ctx)}) {ring}"
 
 
 def _symbol(t: T.Sym, ctx: Ctx) -> str:

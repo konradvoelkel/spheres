@@ -448,52 +448,53 @@ class Mod:
             r"/mod/s/(\d+)/(draft|validate|accept|reject|retry)", path
         )
         if m:
-            sid, act = int(m.group(1)), m.group(2)
-            s = self.store.submission(sid)
-            if not s:
-                return self.out(h, "Not found", "<h1>Not found</h1>", 404)
-            if act == "accept":
-                # the accept button submits the validate form with a second token
-                f = self.check_accept(h, sid)
-            else:
-                f = self.check(h, path)
-            if f is None:
-                return self.out(
-                    h,
-                    "Refused",
-                    "<h1>Refused</h1><p>Stale or foreign form.</p>",
-                    403,
-                )
-            getattr(self, "do_" + act)(h, s, f)
-            return None
-        if path == "/mod/doubts/reason":
-            f = self.check(h, path)
-            if f is None:
-                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
-            if (f.get("id") or "").isdigit():
-                self.store.set_reason_public(
-                    int(f["id"]), f.get("public") == "1"
-                )
-            return self.redirect(h, "/mod/doubts")
-        if path in ("/mod/doubts/show", "/mod/doubts/discard"):
-            f = self.check(h, path)
-            if f is None:
-                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
-            if (f.get("id") or "").isdigit():
-                if path.endswith("show"):
-                    self.store.show_doubt(int(f["id"]))
-                else:
-                    self.store.discard_doubt(int(f["id"]))
-            return self.redirect(h, "/mod/doubts")
-        if path == "/mod/doubts/resolve":
-            f = self.check(h, path)
-            if f is None:
-                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
-            res = (f.get("resolution") or "").strip()
-            if f.get("key") and res:
-                self.store.resolve_doubts(f["key"], res[:2000])
-            return self.redirect(h, "/mod/doubts")
-        return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+            return self.post_submission(h, path, int(m.group(1)), m.group(2))
+        m = re.fullmatch(r"/mod/doubts/(reason|show|discard|resolve)", path)
+        if not m:
+            return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+        f = self.check(h, path)
+        if f is None:
+            return self.out(h, "Refused", "<h1>Refused</h1>", 403)
+        self.change_doubts(m.group(1), f)
+        return self.redirect(h, "/mod/doubts")
+
+    def post_submission(
+        self, h: BaseHTTPRequestHandler, path: str, sid: int, act: str
+    ) -> None:
+        s = self.store.submission(sid)
+        if not s:
+            return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+        # the accept button submits the validate form with a second token
+        f = (
+            self.check_accept(h, sid)
+            if act == "accept"
+            else self.check(h, path)
+        )
+        if f is None:
+            return self.out(
+                h,
+                "Refused",
+                "<h1>Refused</h1><p>Stale or foreign form.</p>",
+                403,
+            )
+        getattr(self, "do_" + act)(h, s, f)
+        return None
+
+    def change_doubts(self, act: str, f: dict[str, Any]) -> None:
+        if act == "resolve":
+            resolution = (f.get("resolution") or "").strip()
+            if f.get("key") and resolution:
+                self.store.resolve_doubts(f["key"], resolution[:2000])
+            return
+        if not (f.get("id") or "").isdigit():
+            return
+        doubt = int(f["id"])
+        if act == "reason":
+            self.store.set_reason_public(doubt, f.get("public") == "1")
+        elif act == "show":
+            self.store.show_doubt(doubt)
+        else:
+            self.store.discard_doubt(doubt)
 
     def check_accept(
         self, h: BaseHTTPRequestHandler, sid: int

@@ -6,7 +6,8 @@ efforts, the TauCeti pin and the TauCeti declarations the atlas uses). Pure: the
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections import defaultdict
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -141,6 +142,53 @@ def short_name(decl: str) -> str:
     return decl.rsplit(".", 1)[-1]
 
 
+def _index[K: (str, int)](
+    pairs: Iterable[tuple[K, str]],
+) -> dict[K, tuple[str, ...]]:
+    """Key -> the sorted values it comes with, keys sorted."""
+    out: defaultdict[K, set[str]] = defaultdict(set)
+    for key, value in pairs:
+        out[key].add(value)
+    return {k: tuple(sorted(v)) for k, v in sorted(out.items())}
+
+
+def _dois(refs: Iterable[dict[str, Any]]) -> Iterator[tuple[str, str]]:
+    """(DOI, reference id), with the DOI arXiv gives each preprint."""
+    for r in refs:
+        if arxiv := norm_arxiv(r.get("arxiv")):
+            yield arxiv_doi(arxiv), r["id"]
+        if r.get("doi"):
+            yield str(r["doi"]).lower(), r["id"]
+
+
+def _citing(plain: Mapping[str, Any]) -> Iterator[tuple[str, str]]:
+    """(reference id, id of an item that cites it)"""
+    for coll in ITEM_COLLECTIONS:
+        for it in plain.get(coll) or []:
+            if isinstance(it, dict) and "id" in it:
+                for ref in _refs_in(it):
+                    yield ref, str(it["id"])
+
+
+def _needs(plain: Mapping[str, Any]) -> Iterator[tuple[str, str]]:
+    """(Lean declaration, id of an item whose formalization waits for it)"""
+    for t in plain.get("formalization_targets") or []:
+        for n in (
+            *(t.get("needs") or []),
+            *_TAUCETI_NAME.findall(str(t.get("why") or "")),
+        ):
+            yield str(n), str(t["item"])
+
+
+def _pulls(plain: Mapping[str, Any], status: str) -> Iterator[tuple[int, str]]:
+    """(mathlib pull request, id of the effort) for the efforts of this status."""
+    for e in plain.get("efforts") or []:
+        if e.get("status") == status:
+            for w in e.get("where") or []:
+                if m := _PULL.search(str(w.get("url") or "")):
+                    yield int(m.group(1)), str(e["id"])
+
+
 @deal.ensure(
     lambda plain, config, lean_files, lakefile, result: (
         set(result.items_by_ref)
@@ -156,56 +204,10 @@ def build_profile(
     """The profile from the atlas (plain data, validated), the configuration, the text of the
     atlas's Lean files (path -> text) and of `lean/lakefile.toml`."""
     refs = [r for r in plain.get("references") or [] if isinstance(r, dict)]
-    ref_ids = {r["id"] for r in refs}
-    authors: dict[str, set[str]] = {}
-    ref_dois: dict[str, str] = {}
-    arxiv_ids, dois, tkeys = set(), set(), set()
-    for r in refs:
-        for name in r.get("authors") or []:
-            slug = author_slug(str(name))
-            if slug:
-                authors.setdefault(slug, set()).add(r["id"])
-        a = norm_arxiv(r.get("arxiv"))
-        if a:
-            arxiv_ids.add(a)
-            ref_dois[arxiv_doi(a)] = r["id"]
-        if r.get("doi"):
-            d = str(r["doi"]).lower()
-            dois.add(d)
-            ref_dois[d] = r["id"]
-        if r.get("title"):
-            tkeys.add(title_key(str(r["title"])))
-    items: dict[str, set[str]] = {rid: set() for rid in ref_ids}
-    for coll in ITEM_COLLECTIONS:
-        for it in plain.get(coll) or []:
-            if not isinstance(it, dict) or "id" not in it:
-                continue
-            for ref in _refs_in(it):
-                if ref in items:
-                    items[ref].add(str(it["id"]))
-    needs: dict[str, set[str]] = {}
-    for t in plain.get("formalization_targets") or []:
-        for n in t.get("needs") or []:
-            needs.setdefault(str(n), set()).add(str(t["item"]))
-        for n in _TAUCETI_NAME.findall(str(t.get("why") or "")):
-            needs.setdefault(n, set()).add(str(t["item"]))
-    open_prs: dict[int, set[str]] = {}
-    merged_prs: set[int] = set()
-    for e in plain.get("efforts") or []:
-        urls = [str(w.get("url") or "") for w in e.get("where") or []]
-        prs = {int(m.group(1)) for u in urls for m in [_PULL.search(u)] if m}
-        if e.get("status") == "mathlib_pr_open":
-            for pr in prs:
-                open_prs.setdefault(pr, set()).add(str(e["id"]))
-        elif e.get("status") == "in_mathlib":
-            merged_prs |= prs
-    used = {
-        n
-        for path, text in lean_files.items()
-        if path.startswith("lean/AtlasOfSpheres")
-        for n in _TAUCETI_NAME.findall(text)
-    }
-    m = re.search(
+    ref_ids = sorted(r["id"] for r in refs)
+    known = set(ref_ids)
+    citing = _index((ref, item) for ref, item in _citing(plain) if ref in known)
+    pin = re.search(
         r'name\s*=\s*"TauCeti"[^\[]*?rev\s*=\s*"([^"]+)"', lakefile, re.S
     )
     return Profile(
@@ -215,19 +217,31 @@ def build_profile(
                 {lean_words(str(k)) for k in config.get("lean_keywords") or []}
             )
         ),
-        authors={k: tuple(sorted(v)) for k, v in sorted(authors.items())},
-        items_by_ref={k: tuple(sorted(v)) for k, v in sorted(items.items())},
-        ref_dois=dict(sorted(ref_dois.items())),
-        lean_needs={k: tuple(sorted(v)) for k, v in sorted(needs.items())},
-        tauceti_used=frozenset(used),
-        tauceti_pin=m.group(1) if m else "",
-        mathlib_open_prs={
-            k: tuple(sorted(v)) for k, v in sorted(open_prs.items())
-        },
+        authors=_index(
+            (slug, r["id"])
+            for r in refs
+            for name in r.get("authors") or []
+            if (slug := author_slug(str(name)))
+        ),
+        items_by_ref={rid: citing.get(rid, ()) for rid in ref_ids},
+        ref_dois=dict(sorted(dict(_dois(refs)).items())),
+        lean_needs=_index(_needs(plain)),
+        tauceti_used=frozenset(
+            n
+            for path, text in lean_files.items()
+            if path.startswith("lean/AtlasOfSpheres")
+            for n in _TAUCETI_NAME.findall(text)
+        ),
+        tauceti_pin=pin.group(1) if pin else "",
+        mathlib_open_prs=_index(_pulls(plain, "mathlib_pr_open")),
         known=Known(
-            arxiv_ids=frozenset(arxiv_ids),
-            dois=frozenset(dois),
-            title_keys=frozenset(tkeys),
-            mathlib_prs=frozenset(merged_prs),
+            arxiv_ids=frozenset(
+                a for r in refs if (a := norm_arxiv(r.get("arxiv")))
+            ),
+            dois=frozenset(str(r["doi"]).lower() for r in refs if r.get("doi")),
+            title_keys=frozenset(
+                title_key(str(r["title"])) for r in refs if r.get("title")
+            ),
+            mathlib_prs=frozenset(pr for pr, _ in _pulls(plain, "in_mathlib")),
         ),
     )

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import difflib
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
 import deal
@@ -150,6 +150,28 @@ def check_lean(path: str, before: str | None, after: str | None) -> list[str]:
     return out
 
 
+def _check_verification(
+    before: str, after: str | None
+) -> tuple[list[str], str]:
+    """Problems of the log of checks, and the text that the PR appends to it."""
+    if after is None or not after.startswith(before):
+        return [f"{VERIFICATION}: lines changed or removed (append only)"], ""
+    appended = after[len(before) :]
+    n = appended.count("\n")
+    if n <= MAX_VERIFICATION_LINES:
+        return [], appended
+    return [
+        f"{VERIFICATION}: {n} lines added (at most {MAX_VERIFICATION_LINES})"
+    ], appended
+
+
+def _check_labels(labels: set[str]) -> Iterator[str]:
+    if APPROVED not in labels:
+        yield f"label {APPROVED} missing (the reviewer has not approved)"
+    if NEEDS_HUMAN in labels:
+        yield f"label {NEEDS_HUMAN} present"
+
+
 @deal.ensure(
     lambda before, after, labels, result: all(
         isinstance(x, str) for x in result
@@ -162,25 +184,18 @@ def check(
 ) -> list[str]:
     """Problems of a bot PR; [] means it passes. `before`/`after` hold the changed paths only.
     `labels=None` skips the label rule (the weekly run's own check before it pushes)."""
-    out: list[str] = []
     paths = sorted(set(before) | set(after))
-    for p in paths:
-        if not allowed_path(p):
-            out.append(f"{p}: not a path the bot may change")
+    out = [
+        f"{p}: not a path the bot may change"
+        for p in paths
+        if not allowed_path(p)
+    ]
     appended = ""
     if VERIFICATION in paths:
-        vb, va = before.get(VERIFICATION) or "", after.get(VERIFICATION)
-        if va is None or not va.startswith(vb):
-            out.append(
-                f"{VERIFICATION}: lines changed or removed (append only)"
-            )
-        else:
-            appended = va[len(vb) :]
-            n = appended.count("\n")
-            if n > MAX_VERIFICATION_LINES:
-                out.append(
-                    f"{VERIFICATION}: {n} lines added (at most {MAX_VERIFICATION_LINES})"
-                )
+        problems, appended = _check_verification(
+            before.get(VERIFICATION) or "", after.get(VERIFICATION)
+        )
+        out += problems
     if STATUS in paths:
         sb, sa = before.get(STATUS), after.get(STATUS)
         if (
@@ -199,11 +214,5 @@ def check(
         if _LEAN.match(p):
             out += check_lean(p, before.get(p), after.get(p))
     if labels is not None:
-        ls = set(labels)
-        if APPROVED not in ls:
-            out.append(
-                f"label {APPROVED} missing (the reviewer has not approved)"
-            )
-        if NEEDS_HUMAN in ls:
-            out.append(f"label {NEEDS_HUMAN} present")
+        out += _check_labels(set(labels))
     return out

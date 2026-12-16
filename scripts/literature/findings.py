@@ -136,14 +136,11 @@ def check_findings(
         errs += [f"{w}.{e}" for e in _finding_errors(x, refs)]
         if x.get("action") == "propose" and isinstance(x.get("entry"), dict):
             proposed.append((w, x))
-    for i, ct in enumerate(f.get("cites") or []):
-        if (
-            not isinstance(ct, dict)
-            or not ct.get("title")
-            or not ct.get("authors")
-            or not isinstance(ct["authors"], list)
-        ):
-            errs.append(f"cites[{i}]: needs title and a list of authors")
+    errs += [
+        f"cites[{i}]: needs title and a list of authors"
+        for i, ct in enumerate(f.get("cites") or [])
+        if not _is_work(ct)
+    ]
     if not proposed:
         return errs, finds, None
     rid, ref = reference_item(p, doc)
@@ -166,6 +163,14 @@ def check_findings(
             }
         )
     return errs, finds, {"changes": changes}
+
+
+def _is_work(cited: Any) -> bool:
+    return (
+        isinstance(cited, dict)
+        and bool(cited.get("title") and cited.get("authors"))
+        and isinstance(cited["authors"], list)
+    )
 
 
 def _finding_errors(x: dict[str, Any], refs: set[str]) -> Iterator[str]:

@@ -611,47 +611,53 @@ def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
 def _nf(t: Term, voc: Vocabulary, resolve: Resolver | None, depth: int) -> NF:
     if depth > 20:
         raise TermError("symbol resolution does not terminate")
-    if isinstance(t, Zero):
-        return NF()
-    if isinstance(t, Int):
-        return NF(rank=1)
-    if isinstance(t, Rat):
-        return NF(qrank=1)
-    if isinstance(t, PAdic):
-        return NF(padic=(t.p,))
-    if isinstance(t, Unknown):
-        return NF(unknown=True)
-    if isinstance(t, Sym):
-        n = _normalize_sym(t, voc)
-        if n != t:
-            return _nf(n, voc, resolve, depth + 1)
-        if resolve is not None:
-            r = resolve(t)
-            if r is not None:
-                return _nf(r, voc, resolve, depth + 1)
-        return NF(other=(render_plain(t, voc),))
-    if isinstance(t, Sum):
-        return _add([_nf(p, voc, resolve, depth) for p in t.parts])
-    if isinstance(t, Pow):
-        return _add([_nf(t.base, voc, resolve, depth)] * t.k)
-    if isinstance(t, Quot):
-        assert isinstance(t.n, int), "is_concrete checked the indices"
-        return _tensor(_nf(t.base, voc, resolve, depth), t.n, t, voc)
-    if isinstance(t, Ext):
-        a = _nf(t.sub, voc, resolve, depth)
-        b = _nf(t.quot, voc, resolve, depth)
-        if a.zero:
-            return b
-        if b.zero:
-            return a
-        if a.unknown or b.unknown:
+
+    def nf(part: Term) -> NF:
+        return _nf(part, voc, resolve, depth)
+
+    match t:
+        case Zero():
+            return NF()
+        case Int():
+            return NF(rank=1)
+        case Rat():
+            return NF(qrank=1)
+        case PAdic(p):
+            return NF(padic=(p,))
+        case Unknown():
             return NF(unknown=True)
-        if _splits(a, b):
-            return _add([a, b])
-        return NF(other=(render_plain(t, voc),))
-    if isinstance(t, Compl):
-        return _complete(_nf(t.base, voc, resolve, depth), voc)
+        case Sym():
+            to: Term | None = _normalize_sym(t, voc)
+            if to == t:
+                to = resolve(t) if resolve is not None else None
+            if to is None:
+                return NF(other=(render_plain(t, voc),))
+            return _nf(to, voc, resolve, depth + 1)
+        case Sum(parts):
+            return _add([nf(p) for p in parts])
+        case Pow(base, k):
+            return _add([nf(base)] * k)
+        case Quot(base, n):
+            assert isinstance(n, int), "is_concrete checked the indices"
+            return _tensor(nf(base), n, t, voc)
+        case Ext(sub, quot):
+            return _extension(nf(sub), nf(quot), t, voc)
+        case Compl(base):
+            return _complete(nf(base), voc)
     raise TermError(f"not a term: {t!r}")
+
+
+def _extension(a: NF, b: NF, t: Ext, voc: Vocabulary) -> NF:
+    """0 -> a -> t -> b -> 0"""
+    if a.zero:
+        return b
+    if b.zero:
+        return a
+    if a.unknown or b.unknown:
+        return NF(unknown=True)
+    if _splits(a, b):
+        return _add([a, b])
+    return NF(other=(render_plain(t, voc),))
 
 
 def _complete(a: NF, voc: Vocabulary) -> NF:

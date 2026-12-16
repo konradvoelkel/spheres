@@ -69,6 +69,71 @@ def rests_on(cells: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     return out
 
 
+def _technique_users(
+    plain: dict[str, Any],
+) -> dict[str, list[dict[str, Any]]]:
+    """Technique id -> the items that use it, with the role it has there."""
+    users: dict[str, list[dict[str, Any]]] = {}
+    for coll in ("entries", "families", "tables", "rules"):
+        for it in plain.get(coll, []):
+            for t in it.get("techniques", []):
+                users.setdefault(t["id"], []).append(
+                    {
+                        "id": it["id"],
+                        "kind": ITEM_KIND[coll],
+                        "atlas": it["atlas"],
+                        "role": t["role"],
+                    }
+                )
+    return users
+
+
+def _list_pages(
+    bundle: dict[str, Any], plain: dict[str, Any]
+) -> dict[str, tuple[str, dict[str, Any]]]:
+    """Path -> (kind, content) of the pages that list a whole collection."""
+    voc = plain["vocabularies"]
+    open_cells = [
+        {
+            k: oc[k]
+            for k in (
+                "atlas",
+                "target",
+                "source",
+                "base",
+                "level",
+                "group_tex",
+                "latex",
+                "status",
+                "origin_id",
+            )
+        }
+        for oc in bundle.get("open_cells", [])
+    ]
+    return {
+        "/maps/": (
+            "maps",
+            {"maps": voc.get("maps", []), "list": plain.get("map_rules", [])},
+        ),
+        "/open/": (
+            "problems",
+            {"list": plain.get("problems", []), "open_cells": open_cells},
+        ),
+        "/refs/": ("references", {"list": plain.get("references", [])}),
+        "/notes/": ("notes", {"list": plain.get("notes", [])}),
+        "/dissent/": ("errata", {"list": plain.get("errata", [])}),
+        "/techniques/": (
+            "techniques",
+            {
+                "categories": voc.get("technique_categories", []),
+                "list": voc.get("techniques", []),
+            },
+        ),
+        "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
+        "/tables/": ("tables", {"list": plain.get("tables", [])}),
+    }
+
+
 def documents(
     bundle: dict[str, Any],
     plain: dict[str, Any],
@@ -142,20 +207,8 @@ def documents(
             write(path, doc, on.get(it["id"], []))
 
     # techniques
-    voc = plain["vocabularies"]
-    users: dict[str, list[dict[str, Any]]] = {}
-    for coll in ("entries", "families", "tables", "rules"):
-        for it in plain.get(coll, []):
-            for t in it.get("techniques", []):
-                users.setdefault(t["id"], []).append(
-                    {
-                        "id": it["id"],
-                        "kind": ITEM_KIND[coll],
-                        "atlas": it["atlas"],
-                        "role": t["role"],
-                    }
-                )
-    for t in voc.get("techniques", []):
+    users = _technique_users(plain)
+    for t in plain["vocabularies"].get("techniques", []):
         path = f"/techniques/{t['id']}/"
         doc = head(path, "technique", t["id"])
         doc["item"] = t
@@ -163,46 +216,7 @@ def documents(
         write(path, doc)
 
     # the list pages
-    open_cells = [
-        {
-            k: oc[k]
-            for k in (
-                "atlas",
-                "target",
-                "source",
-                "base",
-                "level",
-                "group_tex",
-                "latex",
-                "status",
-                "origin_id",
-            )
-        }
-        for oc in bundle.get("open_cells", [])
-    ]
-    lists: dict[str, tuple[str, dict[str, Any]]] = {
-        "/maps/": (
-            "maps",
-            {"maps": voc.get("maps", []), "list": plain.get("map_rules", [])},
-        ),
-        "/open/": (
-            "problems",
-            {"list": plain.get("problems", []), "open_cells": open_cells},
-        ),
-        "/refs/": ("references", {"list": plain.get("references", [])}),
-        "/notes/": ("notes", {"list": plain.get("notes", [])}),
-        "/dissent/": ("errata", {"list": plain.get("errata", [])}),
-        "/techniques/": (
-            "techniques",
-            {
-                "categories": voc.get("technique_categories", []),
-                "list": voc.get("techniques", []),
-            },
-        ),
-        "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
-        "/tables/": ("tables", {"list": plain.get("tables", [])}),
-    }
-    for path, (kind, content) in lists.items():
+    for path, (kind, content) in _list_pages(bundle, plain).items():
         doc = head(path, kind, kind)
         doc.update(content)
         write(path, doc)

@@ -588,36 +588,41 @@ class Atlas:
     # ---- window ------------------------------------------------------------------------
     def window(self, atlas_id: str) -> list[tuple[Idx, Idx]]:
         """All (target, source) cells shown for an atlas, from its `display`."""
-        a = self.atlases.get(atlas_id) or {}
-        d = a.get("display") or {}
-        k = self.kind(atlas_id)
-        out: list[tuple[Idx, Idx]] = []
-        if k in ("motivic_unstable", "c2_unstable"):
-            for p in range(1, d.get("p_max", 0) + 1):
-                for q in range(0, min(p, d.get("q_max", 0)) + 1):
-                    for t in range(-q, d.get("t_max", 0) + 1):
-                        for m in range(-1, d.get("m_max", 0) + 1):
-                            b, a_ = q + t, p + m + t
-                            if a_ >= b >= 0:
-                                out.append(
-                                    ({"p": p, "q": q}, {"a": a_, "b": b})
-                                )
-        elif k in ("motivic_stable", "c2_stable"):
-            for w in range(d.get("w_min", 0), d.get("w_max", 0) + 1):
-                for m in range(d.get("m_min", 0), d.get("m_max", 0) + 1):
-                    out.append(({}, {"s": m + w, "w": w}))
-        elif k in ("classical_unstable", "etale"):
-            for n in range(1, d.get("n_max", 0) + 1):
-                for kk in range(d.get("k_min", 0), d.get("k_max", 0) + 1):
-                    if n + kk >= 0:
-                        out.append(({"n": n}, {"i": n + kk}))
-        elif k == "classical_stable":
-            for kk in range(d.get("k_min", 0), d.get("k_max", 0) + 1):
-                out.append(({}, {"k": kk}))
-        elif k == "eta_periodic":
-            for m in range(d.get("m_min", 0), d.get("m_max", 0) + 1):
-                out.append(({}, {"m": m}))
-        return out
+        d = (self.atlases.get(atlas_id) or {}).get("display") or {}
+
+        def span(axis: str, start: int | None = None) -> range:
+            if start is None:
+                start = d.get(f"{axis}_min", 0)
+            return range(start, d.get(f"{axis}_max", 0) + 1)
+
+        match self.kind(atlas_id):
+            case "motivic_unstable" | "c2_unstable":
+                return [
+                    ({"p": p, "q": q}, {"a": p + m + t, "b": q + t})
+                    for p in span("p", 1)
+                    for q in range(min(p, d.get("q_max", 0)) + 1)
+                    for t in span("t", -q)
+                    for m in span("m", -1)
+                    if p + m >= q
+                ]
+            case "motivic_stable" | "c2_stable":
+                return [
+                    ({}, {"s": m + w, "w": w})
+                    for w in span("w")
+                    for m in span("m")
+                ]
+            case "classical_unstable" | "etale":
+                return [
+                    ({"n": n}, {"i": n + k})
+                    for n in span("n", 1)
+                    for k in span("k")
+                    if n + k >= 0
+                ]
+            case "classical_stable":
+                return [({}, {"k": k}) for k in span("k")]
+            case "eta_periodic":
+                return [({}, {"m": m}) for m in span("m")]
+        return []
 
     def in_window(self, atlas_id: str, t: Idx, s: Idx) -> bool:
         if atlas_id not in self._win:

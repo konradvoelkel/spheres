@@ -363,6 +363,18 @@ class Domain:
                 m.from_ in self.atlases and m.to in self.atlases,
                 f"map {m.id}: unknown atlas",
             )
+        self._check_items()
+        for mr in self.map_rules.values():
+            _inv(mr.map in self.maps, f"{mr.id}: unknown map {mr.map}")
+            self._check_use(mr.base, mr.citations, mr.id)
+        for n in self.notes.values():
+            self._check_refs(n.citations, n.id)
+        for er in self.errata.values():
+            self._check_refs((*er.sources, *er.by), er.id)
+            for cell in er.about:
+                _inv(cell["atlas"] in self.atlases, f"{er.id}: unknown atlas")
+
+    def _check_items(self) -> None:
         items: list[Item] = [
             *self.entries.values(),
             *self.tables.values(),
@@ -387,10 +399,7 @@ class Domain:
             for c in tb.cells:
                 self._check_cell(tb.atlas, c.target, c.source, tb.id)
                 self._check_value(c.value, tb.id)
-                for ci in c.citations:
-                    _inv(
-                        ci.ref in self.references, f"{tb.id}: unknown {ci.ref}"
-                    )
+                self._check_refs(c.citations, tb.id)
         for f in self.families.values():
             k = KINDS[self.atlases[f.atlas].kind]
             _inv(
@@ -399,17 +408,10 @@ class Domain:
                 f"{f.id}: indices not those of {self.atlases[f.atlas].kind}",
             )
             self._check_value(f.value, f.id)
-        for mr in self.map_rules.values():
-            _inv(mr.map in self.maps, f"{mr.id}: unknown map {mr.map}")
-            self._check_use(mr.base, mr.citations, mr.id)
-        for n in self.notes.values():
-            for ci in n.citations:
-                _inv(ci.ref in self.references, f"{n.id}: unknown {ci.ref}")
-        for er in self.errata.values():
-            for ci in (*er.sources, *er.by):
-                _inv(ci.ref in self.references, f"{er.id}: unknown {ci.ref}")
-            for cell in er.about:
-                _inv(cell["atlas"] in self.atlases, f"{er.id}: unknown atlas")
+
+    def _check_refs(self, cites: Iterable[Citation], iid: str) -> None:
+        for c in cites:
+            _inv(c.ref in self.references, f"{iid}: unknown {c.ref}")
 
     def _check_use(
         self, base: BaseUse, cites: Iterable[Citation], iid: str
