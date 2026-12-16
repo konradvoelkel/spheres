@@ -1,10 +1,10 @@
 # Lean: the next steps after v0.5.0
 
-> **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **The clean-up (§2) is built; nothing else is.** What
-> comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
+> **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **Built: the clean-up (§2), the first C₂ proofs E1–E3
+> (§4) and the Freudenthal spike F1 (§5).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State: 2,170 statements, all on definitions; 32 proved (all classical); 108 atlas items have no statement.
+State: 2,170 statements, all on definitions; 39 proved (32 classical, 7 over `C₂`); 108 atlas items have no statement.
 
 ## 1. The result in short
 
@@ -118,6 +118,13 @@ where the third map restricts to `S^{(b−1)σ}`. At `b = 0`, `M_0 = X^{C₂} = 
 | E4b | `c2_equivariant_degree`, `c2_sign_suspended_self_maps` | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
 | E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 |
 
+**E1–E3 are built (2026-12-16)**; the seven statements are proved unchanged. The lifting form alone proves them: strict lifting composes, so
+neither exact sequences nor base points enter (`CubeLifting.lean`, `EquivariantRestriction.lean`, `EquivariantRange.lean`). E3 was not only
+formal: the two colimits have different index shifts, and the comparison needs that a class that dies stably dies after finitely many
+suspensions (`exists_suspendsToOne`). The fibration, its fibre and the exact sequence for E4 are in `EquivariantFibration.lean`: the
+fibre is `Ω^{b+1} X`, TauCeti's `piLoopSpaceMulEquiv` turns its groups into those of `X`. Not there yet: that the boundary and the fibre map are
+homomorphisms in this form, and the identification of the composite with the underlying map, which E4b needs.
+
 E1–E4 use only `Equivariant.lean`, `EquivariantHomotopy.lean` and proved classical facts, so they are independent of all other
 parts. In E3 the zero of the colimit and the isomorphism are formal; the two identities for `c2FixedPoints` under suspension exist.
 
@@ -172,7 +179,18 @@ says that `σ` is bijective on `π_i` for `i < 2n−1` and onto for `i = 2n−1`
 F1, F3 and F4 can run in parallel. F4 is the step where a careful reader of Rezk stops: he gives it in one sentence. The open-cover form
 avoids the question whether pullback preserves homotopy pushouts, since the preimages of two open sets are two open sets.
 
-**Decision after F1.** If 4K.1 resists, there are two other ways:
+**F1 is built (2026-12-16): the route works.** `CartesianUpTo.lean` (with `CubeSubdivision.lean`) defines `IsCartesianUpTo` by Hatcher's
+condition, with path spaces instead of mapping cylinders, and proves 4K.1 for a map `p : X → Y` and two open sets that cover `Y`
+(`IsCartesianUpTo.of_isOpen_cover`). The hypothesis is on the squares from the part over `U ∩ V` to the parts over `U` and `V`; a condition
+on the three parts of a square one at a time is not enough (the counterexample is in the header). What it means for the next packages:
+
+- **F2 starts with the equivalence**: `IsCartesianUpTo h (m+1)` if and only if all maps of homotopy fibres are `IsNConnected m`. It is checked
+  on paper only, and is probably the main cost of F2. Pasting and invariance then follow from the fibres, not from cubes.
+- **Indices**: Freudenthal for `Sⁿ` uses degree `2n`; Blakers–Massey, in Rezk's `m`, `n`, degree `m + n + 2`.
+- **F5**: the right square of Rezk's (2.2) does not commute strictly for ordinary loops, and our definition needs strict squares. Use Moore
+  loops (TauCeti has them) or take the bottom row from the open-cover form of F4. Settle this before F5.
+
+**The other ways** (written before F1, not needed now):
 (a) homotopy excision after May or Hatcher; TauCeti has the approximation lemma that avoids a point (`AvoidPoint`), but not the dimension
 count that the proof needs;
 (b) homology: compare `Sⁿ → ΩSⁿ⁺¹` by the Serre spectral sequence and the relative Hurewicz theorem, with `n = 1` by hand. This gives
@@ -228,4 +246,4 @@ exact goal. No hypothesis is added and no definition is changed to get through.
    become sharper. V2 needs it, or a comparison proof instead. Recommended: yes.
 2. **One orientation for the realization maps** (§7.2 there). It changes signs of atlas maps. Nothing in this plan depends on it.
    Recommended: yes, the stable one, in a commit of its own after K6.
-3. **After F1**: if the spike fails, route (a) or (b) of §5.
+3. **Settled**: the spike F1 succeeded, so the routes (a) and (b) of §5 are not needed.

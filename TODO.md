@@ -105,7 +105,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   TauCeti's under the underlying map (up to the sign of the cube identification), and then the underlying map of the
   stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
-  `fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+  `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
 - [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`; the clean-up K1–K8 is done): Konrad decides its
   §7.2 (one orientation of the realization maps; changes signs), §7.3 (`GW_1`), §7.5 (the redesign of §4.8), and when a file
   of `research/lean-upstream.md` goes upstream (with the licence of its header). Small things left:
@@ -171,8 +171,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 108 items without a statement, none classical; sorted into
   the packages M1–M9 in `research/lean-next-steps.md` §3. Definitions, no placeholders.
-- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`, planned 2026-12-16, nothing built): the first C₂
-  statements (§4), Freudenthal and Blakers–Massey (§5), the homotopy sheaves of `𝔾ₘ` (§6).
+- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3 and F1 are done): the next C₂ statements (§4, E4a,
+  E4b), Freudenthal and Blakers–Massey (§5, from F2 on), the homotopy sheaves of `𝔾ₘ` (§6).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow

@@ -1067,8 +1067,15 @@ suspension for spheres of dimension `≥ 2` in degrees `≥ 2` (`stabClassical_s
 start with fixed points `S⁰` or `S¹`, so the legs of the cocone go through two further `ρ`-suspensions; from the term
 on where the fixed points are a sphere of dimension `≥ 2` the map is the direct one (`c2StableFixedPoints_ι`). The
 generator states `fixed_points_c2_stable` rules with it. Not formalized: that it commutes with `c2Stab` and the
-unstable fixed points, that it is the map of the geometric fixed-point functor of spectra, and any statement about it
-(`fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w` are stated, not proved).
+unstable fixed points, that it is the map of the geometric fixed-point functor of spectra, and its
+splittings (`fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w` are stated, not proved).
+
+The first `C₂` proofs (2026-12-16, `EquivariantRange.lean`): `fixed_points_negative`, `c2_stable_negative_vanishing`,
+`c2_fixed_points_trivial_source`, `c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`,
+`c2_unstable_vanishing`, `c2_unstable_sign_target_vanishing`, as generated. An equivariant map on `S^{(b+1)σ}` is one on the
+equator `S^{bσ}` with an extension to one hemisphere, so the restriction lifts cubes relative to their boundary when the
+target is connected enough (`EquivariantRestriction.lean`). The restriction is a Hurewicz fibration with fibre `Ω^{b+1}`
+of the underlying space, and its exact sequence is there (`EquivariantFibration.lean`); no statement uses it yet.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

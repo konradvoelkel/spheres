@@ -17,7 +17,7 @@ consistency within and across atlases). `scripts/build_browser_data.py` expands 
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
 every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/AtlasOfSpheres/`;
-32 of the classical ones are proved with TauCeti's theorems, every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
+39 are proved (32 classical ones with TauCeti's theorems, seven over $C_2$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
 commits and rebuilds) is live since 2026-12-06: the contribution form, `/submissions/` and the moderation behind a login.
 
 ## Quick start

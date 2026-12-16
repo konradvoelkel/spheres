@@ -13,6 +13,8 @@ import AtlasOfSpheres.SignHemisphere
 import AtlasOfSpheres.EquivariantRestriction
 import AtlasOfSpheres.EquivariantFibration
 import AtlasOfSpheres.EquivariantRange
+import AtlasOfSpheres.CubeSubdivision
+import AtlasOfSpheres.CartesianUpTo
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-16 — Lean: the first C₂ proofs, and the test for Freudenthal's theorem
+
+- Seven statements over $C_2$ are proved, the first outside the classical atlases (39 in all): the fixed-point map
+  $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$ is bijective for $a<p$ and for $b=0$, onto for $a=p$, and
+  $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is bijective for $s<0$; three vanishing rules follow (`EquivariantRange.lean`).
+- Behind them: restricting equivariant maps from $S^{(b+1)\sigma}$ to the equator $S^{b\sigma}$ is a fibration with fibre
+  $\Omega^{b+1}$ of the underlying space, with its exact sequence (`EquivariantRestriction.lean`, `EquivariantFibration.lean`).
+- Hatcher's Proposition 4K.1 for two open sets (`CartesianUpTo.lean`): the gluing step of Rezk's proofs of the theorems of
+  Freudenthal and Blakers–Massey. Neither theorem is proved yet.
+
 ## 2026-12-16 — the site's frame in LCARS style
 
 - Konrad, from a mock-up: an elbow with the site's name and a bar over every page, its counterpart at the foot, a result's key
