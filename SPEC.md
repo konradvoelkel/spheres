@@ -574,10 +574,12 @@ subsite (affine open covers, whose members have pullbacks in `Sm/k` although `Sm
 the sheaves on the two sites agree and mathlib's sheafification on the small site carries over. On it are real:
 isomorphism (`AbSheaf.Iso`), the sections over `Spec k` (`AbSheaf.sections`, with their group), the direct sum
 (`AbSheaf.sum`), `F ⊗ ℤ/n` as the cokernel of `n` (`AbSheaf.modN`), constant sheaves (`AbSheaf.const`, `ZSheaf`), short
-exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and `𝔾ₘ` (`GmSheaf`): TauCeti's units of the big structure
-sheaf, restricted to `Sm/k` and sheafified, since that the restriction is already a sheaf (continuity of the forgetful
-functor for the Nisnevich topologies) is not yet formalized. Not yet formalized either: that `Sm/k` of finite type
-(Morel–Voevodsky's choice) gives the same sheaves. `AbSheafOn S` is the same for any scheme `S`; `AbSheaf k`
+exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and, in `AtlasOfSpheres/GmSheaf.lean`, `𝔾ₘ` (`GmSheaf`): TauCeti's
+units of the big structure sheaf, restricted to `Sm/k`. The restriction is a sheaf because the forgetful functor is
+continuous for the Nisnevich topologies (proved there), so the sections over `U` are the units of `U` by definition, over
+`Spec k` they are `kˣ`. Until 2026-12-16 the restriction was sheafified; that sheaf is kept as `GmSheafified`, with the
+isomorphism `gmSheafIsoSheafified`. Not yet formalized: that `Sm/k` of finite type (Morel–Voevodsky's choice) gives the same
+sheaves. `AbSheafOn S` is the same for any scheme `S`; `AbSheaf k`
 is `AbSheafOn (Spec k)` for a commutative ring `k`, so the bases ℤ and ℤ_(p) are covered.
 
 The motivic spaces and spheres followed the same day, in `AtlasOfSpheres/MotivicSpace.lean`: a pointed space over `S`

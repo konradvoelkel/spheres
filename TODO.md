@@ -109,10 +109,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`, review of 2026-12-16; nothing changed yet): the
   clean-up is decided, its packages K1–K8 and their order are in `research/lean-next-steps.md` §2 (upstream is only
   prepared, no PR). The decisions of its §7.2 and §7.4 wait for Konrad. The points below on `𝔾ₘ`, on the two sites and on the `erw` have checked proofs or routes there.
-- [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
-  already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
-  that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
-  same sheaves.
+- [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that `Sm/k` of finite type gives the same sheaves.
 - [ ] Lean, behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
   the literature. The first to try: the space of the contractible complexes is contractible. Style: the six `erw` in
   `FreePerfectComplexes.lean` and `BottForm.lean`.

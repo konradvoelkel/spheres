@@ -1,4 +1,4 @@
-import AtlasOfSpheres.SmoothNisnevich
+import AtlasOfSpheres.GmSheaf
 import TauCeti.RingTheory.MilnorK.Grading
 import Mathlib.Algebra.DualNumber
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
@@ -142,7 +142,7 @@ def milnorSymbolsPresheafOneIso (S : Scheme.{u}) :
 
 /-- In degree `1` the sheaf of symbols is `𝔾ₘ`. -/
 def kmSymbolsOneIso (k : Type u) [CommRing k] : GmSheaf k ≅ KMSymbols k 1 :=
-  (presheafToSheaf _ _).mapIso (milnorSymbolsPresheafOneIso _)
+  gmSheafIsoSheafified k ≪≫ (presheafToSheaf _ _).mapIso (milnorSymbolsPresheafOneIso _)
 
 /-! ### Rings without Steinberg pairs -/
 

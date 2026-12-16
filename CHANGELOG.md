@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 — Lean: $\mathbb{G}_m$ is the sheaf of units itself
+
+- `GmSheaf` is now the restriction of TauCeti's sheaf $\mathbb{G}_m$ to smooth schemes, without sheafification: its sections over $U$
+  are the units of $U$ by definition, over $\mathrm{Spec}\,k$ they are $k^\times$. Proved for it: the inclusion of the smooth $S$-schemes
+  into all $S$-schemes is continuous for the Nisnevich topologies.
+- The former definition is kept as `GmSheafified`, and the two are proved isomorphic by the sheafification map, so the atlas
+  statements about $\mathbb{G}_m$ mean the same as before.
+
 ## 2026-12-16 — v0.5.0: every Lean statement on definitions, and new stable stems
 
 - Release `v0.5.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,

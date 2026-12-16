@@ -77,7 +77,7 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   axioms under them. Every other proof is `sorry`.
 - The motivic sheaves are a real category since 2026-12-10 (`SmoothNisnevich.lean`: sheaves of abelian groups on
   smooth $k$-schemes with the Nisnevich topology, abelian through sheafification), with sections, sums, $\otimes\mathbb{Z}/n$,
-  extensions, $\mathbb{Z}$, $0$ and $\mathbb{G}_m$ (sheafified; that it is already a sheaf is open); the pointed motivic
+  extensions, $\mathbb{Z}$, $0$ and $\mathbb{G}_m$ (`GmSheaf.lean`: the sheaf of units, with sections $k^\times$ over $k$); the pointed motivic
   spaces (simplicial presheaves on smooth schemes) and the spheres $S^{p,q}$ too (`MotivicSpace.lean`), over any base;
   over `Spec k` on the smooth separated schemes of finite type (separated since 2026-12-15), an essentially small site (`SmFtSite.lean`).
   The unstable homotopy sheaves $\pi_{a,b}$ are definitions for $a\ge b+1$ since 2026-12-10 (`MotivicHomotopy.lean`:

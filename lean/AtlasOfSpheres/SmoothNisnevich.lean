@@ -32,11 +32,8 @@ sheafified with values in `AddCommGrpCat` (`hasSheafify_smNisnevichTopology`), w
 
 On it: isomorphism (`AbSheaf.Iso`), the sections over `Spec k` (`AbSheaf.sections`, at the terminal
 object `smBase`), direct sums (`AbSheaf.sum`), `F ⊗ ℤ/n` as the cokernel of `n` (`AbSheaf.modN`),
-constant sheaves (`AbSheaf.const`, `ZSheaf`), short exact sequences (`AbSheaf.IsExtension`), the zero
-sheaf, and `𝔾ₘ` (`GmSheaf`): TauCeti's units of the big structure sheaf, restricted to `Sm/k` and
-sheafified. The restriction is already a sheaf, but that needs the continuity of the forgetful functor
-`Sm/k ⥤ Sch/k`, not formalized yet; until then the sections of `GmSheaf` over a field are not known
-in Lean to be `kˣ`. These replace the placeholders of the same names in `Core.lean` (2026-12-10).
+constant sheaves (`AbSheaf.const`, `ZSheaf`), short exact sequences (`AbSheaf.IsExtension`) and the
+zero sheaf. The sheaf `𝔾ₘ` is in `GmSheaf.lean`.
 -/
 
 universe u
@@ -333,12 +330,6 @@ def ZSheaf (k : Type u) [CommRing k] : AbSheaf k := AbSheaf.const k ℤ
 open ZeroObject in
 /-- The zero sheaf. -/
 def ZeroSheaf (k : Type u) [CommRing k] : AbSheaf k := 0
-
-/-- The sheaf of units `𝔾ₘ : X ↦ Γ(X, 𝒪_X)ˣ`: TauCeti's `𝔾ₘ` on all `k`-schemes, restricted to
-`Sm/k` and sheafified. -/
-def GmSheaf (k : Type u) [CommRing k] : AbSheaf k :=
-  (presheafToSheaf _ _).obj
-    ((MorphismProperty.Over.forget @Smooth ⊤ _).op ⋙ (Scheme.Gm (Spec (CommRingCat.of k))).obj)
 
 end AtlasOfSpheres
 

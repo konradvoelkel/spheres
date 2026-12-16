@@ -8,6 +8,7 @@ import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.SmoothNisnevich
+import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.SmFtSite
 import AtlasOfSpheres.PointedZero
 import AtlasOfSpheres.PointedCircle
