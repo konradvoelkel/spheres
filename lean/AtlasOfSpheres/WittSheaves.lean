@@ -21,8 +21,8 @@ What the names contain beyond what is proved: in characteristic 2, that `K^{MW}_
 `K^{MW}_{-1}(k)` are the Grothendieck–Witt and Witt rings of symmetric bilinear forms (Morel's
 Lemma 2.10; neither library has these rings); in every characteristic, that the classes
 unramified at a valuation are those with zero second residue in the Witt ring of the residue
-field (the second residue is not in TauCeti). The sheaves on the smooth schemes with all morphisms
-are the placeholders `GWSm` and `WittSheafSm` of `Core.lean`, with no link stated.
+field (the second residue is not in TauCeti). The sheaves on the smooth schemes with all morphisms,
+over a perfect field, are `GWSm` and `WittSheafSm` of `SmKTheory.lean`.
 -/
 
 universe u

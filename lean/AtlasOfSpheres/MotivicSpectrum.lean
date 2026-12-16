@@ -32,7 +32,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 ## What is and is not proved
 
-`SH(S)` is a definition. That it is the stable motivic homotopy category of the literature rests
+`SH(S)` is a definition. It inverts the maps that induce isomorphisms of homotopy *sheaves*, while
+the fibrant spaces here satisfy descent for distinguished squares only. The two fit together over a
+noetherian base of finite dimension, such as a field; over another base this could be a further
+localization (our argument; no source was checked for it). That it is the stable motivic homotopy category of the literature rests
 on the statement that the stable equivalences of `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms
 (Jardine, *Motivic symmetric spectra*; not checked against a locator here, and not formalized:
 there is no model structure on the spectra), and on what the unstable sheaves rest on

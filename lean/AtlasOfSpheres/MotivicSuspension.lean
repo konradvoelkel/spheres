@@ -35,7 +35,7 @@ choice (`MotivicLiftUnique.lean`). The homotopy groups of the values of `Ω^{2,1
 `MotivicLoopsPi.lean`, the suspension map on the homotopy groups in `MotivicSuspensionMap.lean`,
 and the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾ₘ ⟶ S^{2n+2,n+1}` of the spheres in
 `MotivicStable.lean`. The circle `S¹` is `PtSSet.circle`
-(`Δ[1]/∂Δ[1]` in every universe), not the universe lift of TauCeti's circle that `MotSphere` uses.
+(`Δ[1]/∂Δ[1]` in every universe), the same circle as in `MotSphere`.
 -/
 
 universe u

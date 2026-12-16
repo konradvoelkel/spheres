@@ -49,11 +49,10 @@ descend along an extension of valuations of index one whose map on the Milnor K-
 residue fields is injective, the case of a Nisnevich neighbourhood (the second half of Morel's
 axiom (A1)); by TauCeti's ramification formula.
 
-The sheaf condition is in `MilnorNisnevich.lean` and `MilnorSheaf.lean`. Not formalized: the
-restriction along closed immersions by the specializations (Morel's Lemma 1.12, axiom (A4)), hence
-the sheaf on all morphisms (the placeholder `KMSm`); that the map from the symbols is an
-isomorphism on local rings
-(Kerz's Gersten theorem).
+The sheaf condition is in `MilnorNisnevich.lean` and `MilnorSheaf.lean`. The restriction along
+closed immersions (Morel's Lemma 1.12, from his axiom (A4)), hence the sheaf on all morphisms over a
+perfect field, is `KMSm` of `SmKTheory.lean`. Not formalized: that the map from the symbols is an
+isomorphism on local rings (Kerz's Gersten theorem).
 -/
 
 universe u

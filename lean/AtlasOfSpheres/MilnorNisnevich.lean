@@ -44,8 +44,8 @@ are those of the local rings, `residueField_algebraMap_surjective_of_etale`).
   the second if the first has that of the base (TauCeti;
   `degreeMap_residueFieldMap_eq_of_pullback`); it is unramified by the descent.
 
-Not formalized: the restriction along closed immersions (Morel's Lemma 1.12, axiom (A4)), hence
-the sheaf on all morphisms (the placeholder `KMSm` of `Core.lean`).
+The restriction along closed immersions (Morel's Lemma 1.12, from his axiom (A4)), hence the sheaf
+on all morphisms over a perfect field, is `KMSm` of `SmKTheory.lean`.
 -/
 
 universe u

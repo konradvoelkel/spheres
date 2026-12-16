@@ -15,8 +15,8 @@ functors `(Sm/S)ᵒᵖ ⥤ PointedSSet` into TauCeti's pointed simplicial sets):
 the unstable motivic homotopy theory of Morel–Voevodsky lives (they use simplicial sheaves, which
 give the same homotopy theory; simplicial presheaves are the usual choice since Jardine and
 Dugger–Hollander–Isaksen). The homotopy theory itself (Nisnevich-local and `𝔸¹`-weak
-equivalences, the homotopy category) is not defined here: it stays inside the placeholder
-`UnstablePi` of `Core.lean`.
+equivalences, the homotopy category) is not in this file: the homotopy sheaves are defined with a
+fibrant replacement in `MotivicHomotopy.lean`.
 
 The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`motSphereOn`) is defined for every base the
 same way: the constant presheaf on the simplicial sphere `S^{p-q} = (S¹)^{∧(p-q)}`, the smash
@@ -112,7 +112,7 @@ def gmSmashPow (S : Scheme.{u}) : ℕ → MotSpaceOn S
   | q + 1 => gmSmashPow S q ⊗ gmSpace S
 
 /-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` over `S`: the constant simplicial sphere
-`S^{p-q} = (S¹)^{∧(p-q)}` smashed with `q` copies of `𝔾_m`. For `q > p` this is `S^{0,q}`. -/
+`S^{p-q} = (S¹)^{∧(p-q)}` smashed with `q` copies of `𝔾_m`. For `q > p` this is `S^{q,q}`. -/
 def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
   MotSpaceOn.const S (PtSSet.sphere (p - q)) ⊗ gmSmashPow S q
 

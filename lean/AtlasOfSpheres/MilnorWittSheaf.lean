@@ -14,9 +14,9 @@ groups `K^{MW}_n(F)` of `MilnorWitt.lean` with the classes of residue zero of
 `MilnorWittResidue.lean`. Its sections over `Spec k` are `K^{MW}_n(k)` (`KMW.sectionsEquiv`), and
 these are what the atlas's values over a field denote.
 
-This is not yet the sheaf on the smooth schemes with all morphisms (Morel's Theorem 1.11 and his
-§2.2). The atlas's statements about sheaves on all morphisms use the placeholder `KMWSm` of
-`Core.lean` for that extension. No link between `KMWSm` and `KMW` is stated.
+The sheaf on the smooth schemes with all morphisms (Morel's Theorem 1.11 and his §2.2) is
+`KMWSm k n` of `SmKTheory.lean`, for a perfect field `k`. The atlas's statements about sheaves on all
+morphisms use it. On the flat morphisms it is `KMW k n` (`restrictFlatKMWSmIso`).
 
 What the definition does not show by itself, and what is not proved here: that `K^{MW}_n(k)` for
 `n ≤ 0` is the Grothendieck–Witt group for `n = 0` and the Witt group for `n < 0` (Morel's

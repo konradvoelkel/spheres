@@ -454,8 +454,6 @@ theorem ringHomOfModel_algebraMap (F : Type u) [Field F] [Algebra A F] [IsFracti
         D.v.valuationSubring)) (D.φ a) :=
   IsFractionRing.lift_algebraMap _ a
 
-set_option maxHeartbeats 1000000 in
--- The valuation of a point of `O⟦X⟧` is expensive to unify.
 /-- The residues along `Frac A → Frac O⟦X⟧` at a distinguished point. -/
 theorem exists_residue_ringHomOfModel (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
     {G : D.v.valuationSubring[X]}
@@ -498,8 +496,6 @@ theorem exists_residue_ringHomOfModel (F : Type u) [Field F] [Algebra A F] [IsFr
   rw [hB α, hα]
   simp
 
-set_option maxHeartbeats 1000000 in
--- The valuation of a point of `O⟦X⟧` is expensive to unify.
 /-- The residues along `K(X) → Frac O⟦X⟧` at a distinguished point: the residue field is the
 same. -/
 theorem exists_residue_lineHom {G : D.v.valuationSubring[X]}
@@ -580,8 +576,6 @@ theorem exists_residue_lineHom {G : D.v.valuationSubring[X]}
 
 end Model
 
-set_option maxHeartbeats 2000000 in
--- One proof with many terms in the residue fields of the points of `O⟦X⟧`.
 /-- **The inclusion `⊆` of (B5)**, for a ring with enough models: the residue at `(π)` of a class
 that is unramified at all other points of codimension one is unramified at the closed point of the
 divisor. -/

@@ -8,9 +8,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Morel's datum (D3) and axiom (A3) for Milnor K-theory (*`𝔸¹`-algebraic topology over a field*,
 Definition 1.9), and the first step of his Lemma 1.12: the restriction of an unramified section
-to a point of codimension one. The restriction along closed immersions is not reached: it needs
-his axiom (A4), which is not proved here; the sheaf on all morphisms stays the placeholder `KMSm`
-of `Core.lean` (`KM` itself is defined on the flat morphisms, `MilnorKM.lean`).
+to a point of codimension one. The restriction along closed immersions is not in this file: it needs
+his axiom (A4), which is proved later, over a perfect field, for all theories at once; the sheaf on
+all morphisms is `KMSm` of `SmKTheory.lean` (`KM` itself is defined on the flat morphisms,
+`MilnorKM.lean`).
 
 At a valuation:
 
@@ -46,10 +47,10 @@ On sections:
   such a morphism of the target (`restrictionToGenericPoints_comp`, the square in the proof of
   Lemma 1.12).
 
-Not formalized: that for a closed immersion of codimension one of smooth schemes this family is
+Not in this file: that for a closed immersion of codimension one of smooth schemes this family is
 unramified, that is a section over `Z` (Morel's axiom (A4)(i)); the independence of the flag
-((A4)(ii), Lemma 1.13); hence the restriction along closed immersions, the sheaf on all morphisms
-(`KMSm`). Morel proves (A4) from Milnor's exact sequence for `F(T)` (his (HA)), his axioms (B4)
+((A4)(ii), Lemma 1.13); hence the restriction along closed immersions and the sheaf on all morphisms
+(`KMSm`). See `MorelSheafSmKTheory.lean` and `MorelTransversalModel.lean`. Morel proves (A4) from Milnor's exact sequence for `F(T)` (his (HA)), his axioms (B4)
 and (B5) and Gabber's presentation lemma (Theorem 1.46).
 -/
 
@@ -470,7 +471,7 @@ theorem mapsGenericToCodimLEOne_of_coheight_le_one
 /-- **The restriction of a section to the generic points** of a scheme that maps into the points
 of codimension at most one: the pullback of the values at the images. For a closed immersion of
 codimension one this is the candidate for Morel's `s(i)` of Lemma 1.12; that its values are
-unramified is his axiom (A4)(i), which is not proved here. -/
+unramified is his axiom (A4)(i), which is not proved in this file. -/
 def restrictionToGenericPoints (i : Z ⟶ X) (hi : MapsGenericToCodimLEOne i) (n : ℕ) :
     unramifiedMilnorSections X n →+ ∀ ζ : MinimalPoint Z, MilnorK.degree (Z.residueField ζ) n :=
   AddMonoidHom.pi fun ζ ↦ (MilnorK.degreeMap (i.residueFieldMap ζ).hom n).toAddMonoidHom.comp

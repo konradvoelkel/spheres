@@ -13,10 +13,9 @@ K-theory on the smooth `k`-schemes with the flat morphisms, his Proposition 1.8
 `n ≥ 0`, and the zero sheaf for `n < 0`. Its sections over `Spec k` are TauCeti's Milnor K-group
 `K^M_n(k)` (`KM.sectionsEquiv`), and these are what the atlas's values over a field denote.
 
-This is not yet the sheaf on the smooth schemes with all morphisms (Morel's Theorem 1.11): the
-restriction along closed immersions needs his axiom (A4), which is not proved (see
-`MilnorSpecialization.lean`). The atlas's statements about sheaves on all morphisms use the
-placeholder `KMSm` of `Core.lean` for that extension. No link between `KMSm` and `KM` is stated.
+The sheaf on the smooth schemes with all morphisms (Morel's Theorem 1.11) is `KMSm k n` of
+`SmKTheory.lean`, for a perfect field `k`. The atlas's statements about sheaves on all morphisms use
+it. On the flat morphisms it is `KM k n` (`restrictFlatKMSmIso`).
 
 * `FlatAbSheaf k`: the Nisnevich sheaves of abelian groups on the smooth `k`-schemes with flat
   morphisms; `FlatAbSheaf.sections`, the sections over `Spec k`; `FlatAbSheaf.zero`.

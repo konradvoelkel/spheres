@@ -42,7 +42,7 @@ statements, the first two not formalized:
   sequence of the fibration `R X(𝔾ₘ × V) ⟶ R X(V)` splits into short exact sequences and
   `[S^s ∧ 𝔾ₘ ∧ V₊, X]` is the kernel of `π_s(R X(𝔾ₘ × V)) ⟶ π_s(R X(V))`, for `s ≥ 1`. For
   `s = 0` this fails in general (away from the base component the map on `π₁` need not be
-  surjective), which is why there is no sheaf of sets `π_{b,b}` here.
+  surjective). The sheaves of sets, `π_{b,b}` included, are in `MotivicHomotopySet.lean`.
 * `π_s` of a Kan complex is commutative for `s ≥ 2` (proved, `KanPiComm.lean`). The abelian level is
   defined as the sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the
   presheaf are commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for
@@ -50,7 +50,7 @@ statements, the first two not formalized:
 
 The site is the smooth `S`-schemes of finite type; that the sheaf on all of `Sm/S` obtained from
 the affine smooth schemes is the one of the literature (smooth of finite type) is not formalized
-either. Functoriality in `X` is not built.
+either. Functoriality in `X` is in `MotivicNaturality.lean`.
 -/
 
 universe u

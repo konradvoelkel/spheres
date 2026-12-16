@@ -12,8 +12,8 @@ Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1) for 
 the smooth `k`-schemes with the flat `k`-morphisms (`isSheaf_unramifiedMilnorPresheaf`,
 `unramifiedMilnorSheaf`). This category contains Morel's, the smooth schemes with the smooth
 morphisms; it does not contain the closed immersions, so this is not yet a sheaf on `Sm/k` with all
-morphisms. `MilnorKM.lean` defines `KM` by this sheaf; the sheaf on all morphisms is the
-placeholder `KMSm` of `Core.lean`.
+morphisms. `MilnorKM.lean` defines `KM` by this sheaf; the sheaf on all morphisms, over a perfect
+field, is `KMSm` of `SmKTheory.lean`.
 
 * `smFlatNisnevichCoverage S`, `smFlatNisnevichTopology S`: the coverage on `SmFlat S` of the
   families whose underlying morphisms form a Nisnevich covering (TauCeti's `IsNisnevichCovering`),
@@ -28,10 +28,10 @@ placeholder `KMSm` of `Core.lean`.
 * The sheaf condition is `MilnorNisnevich.lean`: a smooth scheme over a field has regular local
   rings (TauCeti), and compatibility is used on the fibre products only.
 
-Not formalized: the restriction along closed immersions by the specializations (Morel's
-Lemma 1.12; its first step, the specialization in codimension one, is `MilnorSpecialization.lean`,
-his axiom (A4) is open), hence the sheaf on all morphisms (`KMSm`); that the map from the symbols
-is an isomorphism on local rings (Kerz's Gersten theorem).
+The restriction along closed immersions by the specializations (Morel's Lemma 1.12) is not in this
+file: its first step, the specialization in codimension one, is `MilnorSpecialization.lean`, and the
+sheaf on all morphisms is `KMSm`. Not formalized: that the map from the symbols is an isomorphism on
+local rings (Kerz's Gersten theorem).
 -/
 
 universe u

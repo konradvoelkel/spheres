@@ -8,11 +8,9 @@ import TauCeti.FieldTheory.MilnorK.FiniteField
 # Companions: the values of motivic statements, on TauCeti's definitions
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data (SPEC §5.6).
-A motivic statement of the atlas is stated against
-placeholders (`Core.lean`), because neither mathlib nor TauCeti has 𝔸¹-homotopy theory. Its value,
-though, is often a group that TauCeti does define over a field: the Grothendieck–Witt ring, the Witt
-ring, Milnor K-theory. A *companion* states that group, on TauCeti's definitions and without any
-placeholder, and proves what the atlas says it is.
+A motivic statement of the atlas is about our definitions of 𝔸¹-homotopy theory (`Core.lean`), which
+neither mathlib nor TauCeti has. Its value, though, is often a group that TauCeti does define over a field: the Grothendieck–Witt ring, the Witt
+ring, Milnor K-theory. A *companion* states that group, on TauCeti's definitions only, and proves what the atlas says it is.
 
 A companion does not prove the atlas statement, and never changes its proof status. It proves that
 the value the statement names is the group the atlas writes down. Each companion's doc string
