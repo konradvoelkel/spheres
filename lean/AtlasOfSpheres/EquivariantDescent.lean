@@ -157,7 +157,7 @@ theorem exists_isEquivariant [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     (hU : IsOpen U) (hp : IsLocalHomeomorph p) (hu : ∀ x ∉ U, ∃! v, p v = x)
     (i : Involution U p) : ∃ D : Datum U p, D.IsEquivariant i := by
   obtain ⟨O, s, hO, hZO, hs, hsec⟩ :=
-    exists_section_of_isLocalHomeomorph hp hU.isClosed_compl hu
+    hp.exists_section_of_isClosed hU.isClosed_compl hu
   let O' : Set X := {x | (x ∈ O ∧ i.onX x ∈ O) ∧ s (i.onX x) = i.onV (s x)}
   have hZO' : Uᶜ ⊆ O' := fun x hx ↦ by
     have hx' : i.onX x ∈ Uᶜ := fun h ↦ hx ((i.mem_iff x).1 h)

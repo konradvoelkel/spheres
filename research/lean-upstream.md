@@ -1,0 +1,46 @@
+# Lean files prepared for mathlib and TauCeti
+
+**Status (2026-12-16): prepared only.** No fork, no branch elsewhere, no pull request and no issue; Konrad decides about each
+step outside of this repository. The files are package K8 of `lean-next-steps.md` §2; the review behind them is
+`lean-refactoring.md` §6.
+
+Each file below imports only its target library (or another file of the same folder), is a `module`, has a copyright header,
+the namespace of its subject and no `set_option`, and its docstrings do not mention the atlas. The atlas uses these files itself,
+so a copy cannot go stale unnoticed. Path: `lean/AtlasOfSpheres/`.
+
+**Licence.** The headers name the licence of this repository (MIT). Both libraries need Apache 2.0 headers; only the copyright
+holder can license the files that way, so this is a decision of Konrad's when the first file goes upstream. mathlib also
+asks that the use of AI is named in the pull request.
+
+**Counterparts.** "None" means: no counterpart found by text search in the pinned versions (mathlib of 2026-11-30, TauCeti of
+2026-12-06), searched on 2026-12-16. Search the current versions again before a pull request.
+
+## `ForMathlib/`
+
+| File | What | Counterpart |
+|---|---|---|
+| `CategoryTheory/Sites/OverForget.lean` | pullbacks in `P.Over ⊤ S` along a morphism in `P`; the forgetful functor `P.Over ⊤ S ⥤ Over S` is continuous | mathlib has the continuity only if `P` has the postcomposition property (`MorphismProperty.isContinuous_comap_forget`), which smooth morphisms do not have. The general statement could replace it |
+| `CategoryTheory/SmallObject.lean` | a small family of maps with presentable domains permits the small object argument | none in general; TauCeti has the finitely presentable case for free cells of symmetric spectra (`hasSmallObjectArgument_freeCells`) |
+| `CategoryTheory/SequentialSpectrum.lean` | sequential spectra of an endofunctor: levels, colimits, suspension spectra, shifts, free spectra with their adjunction | none; TauCeti's `SymmetricSpectrum` is a different notion (symmetric spectra of pointed simplicial sets), so its roadmap should be asked first |
+| `CategoryTheory/Monoidal/ConstFunctor.lean` | `Functor.const J : D ⥤ J ⥤ D` is monoidal | none |
+| `Algebra/Category/GrpColimits.lean` | the category of groups has all colimits | none; TauCeti has some filtered ones (`GrpStalk.lean`) |
+| `AlgebraicGeometry/Separated.lean` | a scheme that is separated over a separated scheme is separated | none |
+| `Topology/LocalHomeomorphSection.lean` | a section of a local homeomorphism over a closed set extends to a neighbourhood | none |
+
+## `ForTauCeti/`
+
+| File | What | Counterpart |
+|---|---|---|
+| `AlgebraicTopology/KanComplex/GroupOne.lean` | the class of the constant simplex is the unit of the group `π (n + 1) X x` | missing in TauCeti: its group structure is not exposed and no lemma compares the two elements `1` |
+| `AlgebraicTopology/KanComplex/Commutative.lean` | `π_n` of a Kan complex is commutative for `n ≥ 2` | none |
+| `AlgebraicTopology/KanComplex/Fibration.lean` | the connecting map is natural, and bijective for a total space with trivial homotopy groups; base change | none |
+| `AlgebraicTopology/KanComplex/PathHomotopy.lean` | maps of Kan complexes that a path joins agree on homotopy groups | none |
+| `AlgebraicGeometry/FiniteTypeSmall.lean` | quasi-compact schemes locally of finite type over a base are essentially small | a TODO of mathlib; the proof uses a lemma of TauCeti (`Scheme.exists_family_Spec_locallyOfFiniteType`), which would have to go to mathlib first |
+
+## Not prepared yet
+
+| To | What | Why not |
+|---|---|---|
+| TauCeti | `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` (`PointedLoops.lean`) | rests on our circle in every universe (`PointedCircle.lean`); TauCeti's lives in universe 0 because mathlib's `SSet.S1` does. First make both polymorphic |
+| TauCeti | smash products of one-point compactifications | not built (`lean-refactoring.md` §3.4) |
+| later | `MilnorWittK` with grading and residues | after the redesign of `lean-refactoring.md` §4.2 |

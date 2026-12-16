@@ -8,10 +8,13 @@ import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
+import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Sites.OverForget
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
+import AtlasOfSpheres.ForMathlib.Topology.LocalHomeomorphSection
+import AtlasOfSpheres.ForTauCeti.AlgebraicGeometry.FiniteTypeSmall
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne

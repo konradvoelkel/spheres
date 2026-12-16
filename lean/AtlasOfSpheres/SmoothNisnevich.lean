@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Sites.OverForget
 import Mathlib.AlgebraicGeometry.Sites.Affine
 import Mathlib.AlgebraicGeometry.Sites.Small
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
@@ -90,17 +91,7 @@ theorem ofArrows_mem_smNisnevichTopology {X : SmSite S} {ι : Type*} {Y : ι →
 pullback of schemes, which is smooth over `S`. (`Sm/S` does not have all pullbacks.) -/
 theorem hasPullback_of_smooth {A B X : SmSite S} (f : A ⟶ X) (g : B ⟶ X) [Smooth f.left] :
     HasPullback f g := by
-  have hB : Smooth B.hom := B.prop
-  let P : SmSite S := MorphismProperty.Over.mk ⊤ (pullback.snd f.left g.left ≫ B.hom)
-    (inferInstanceAs (Smooth (pullback.snd f.left g.left ≫ B.hom)))
-  have w : pullback.fst f.left g.left ≫ A.hom = pullback.snd f.left g.left ≫ B.hom := by
-    rw [← MorphismProperty.Over.w f, ← MorphismProperty.Over.w g, pullback.condition_assoc]
-  let fst : P ⟶ A := MorphismProperty.Over.homMk (pullback.fst f.left g.left) w
-  let snd : P ⟶ B := MorphismProperty.Over.homMk (pullback.snd f.left g.left)
-  have h : IsPullback fst snd f g := by
-    refine IsPullback.of_map (MorphismProperty.Over.forget @Smooth ⊤ S ⋙ CategoryTheory.Over.forget S)
-      (by ext; exact pullback.condition) ?_
-    exact IsPullback.of_hasPullback f.left g.left
+  obtain ⟨_, _, _, h, _⟩ := MorphismProperty.Over.exists_isPullback f g ‹Smooth f.left›
   exact h.hasPullback
 
 
