@@ -14,25 +14,44 @@ export function valueBlock(it, rendered, inAnswer = false) {
   let out = inAnswer ? "" : `<div class="value">${tex(rendered.latex, true, `value ${it.id}`)}</div>`;
   if (v.extension) {
     const x = v.extension;
-    out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
+    out +=
+      `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}` +
+      (x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : "") +
+      `${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
   }
-  if (v.generators?.length) out += `<p>Generators: ${v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ")}</p>`;
+  if (v.generators?.length)
+    out +=
+      "<p>Generators: " +
+      v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ") +
+      "</p>";
   if (v.bounds && !inAnswer) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
   return out;
 }
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
 export function boundsHtml(b, where, template = false, extra = []) {
   const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
-  return boundsLine(!!b.nonzero, [...extra, ...(b.contains || []).map((x) => `contains ${f(x)}`),
-    ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)],
-    b.note ? (template ? esc(b.note) : inline(b.note, where)) : null, b.note);
+  return boundsLine(
+    !!b.nonzero,
+    [
+      ...extra,
+      ...(b.contains || []).map((x) => `contains ${f(x)}`),
+      ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`),
+    ],
+    b.note ? (template ? esc(b.note) : inline(b.note, where)) : null,
+    b.note,
+  );
 }
 export function baseFacts(it) {
   const req = it.base.requires || [];
   const loc = it.localization || bases[it.base.id]?.localization;
   const lm = locMark(loc);
-  return `${baseLabel(it.base.id)}${req.length ? `, with ${req.map((r) => inline(V.requirements.find((x) => x.id === r).label, it.id)).join(", ")}` : ""}` +
-    (lm ? `; <strong>localized</strong>: ${esc(lm.w)}${loc.note ? ` (${inline(loc.note, it.id)})` : ""}` : "");
+  return (
+    `${baseLabel(it.base.id)}` +
+    (req.length
+      ? `, with ${req.map((r) => inline(V.requirements.find((x) => x.id === r).label, it.id)).join(", ")}`
+      : "") +
+    (lm ? `; <strong>localized</strong>: ${esc(lm.w)}${loc.note ? ` (${inline(loc.note, it.id)})` : ""}` : "")
+  );
 }
 export function relatedList(it) {
   const parts = [];
@@ -46,8 +65,11 @@ export function relatedList(it) {
 }
 // Titles and descriptions of item pages. Two items of the same title (one rule in two atlases) get their atlas.
 const titleCount = {};
-for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) titleCount[metaText(it.title)] = (titleCount[metaText(it.title)] || 0) + 1;
-export const itemTitle = (it) => metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables])
+  titleCount[metaText(it.title)] = (titleCount[metaText(it.title)] || 0) + 1;
+export const itemTitle = (it) =>
+  metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
 
 /** "Also written pi_{9,5}(S^{6,3})": the plain-text spelling of the group, as it is typed into a search box (SEO report 2026-12-09). */
-export const alsoWritten = (...forms) => `<p class="legend also-written">Also written ${forms.map((f) => `<code>${esc(f)}</code>`).join(", ")}.</p>`;
+export const alsoWritten = (...forms) =>
+  `<p class="legend also-written">Also written ${forms.map((f) => `<code>${esc(f)}</code>`).join(", ")}.</p>`;

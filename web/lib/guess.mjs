@@ -4,21 +4,34 @@
 // and stops when contradiction() finds anything.
 import { primePowers } from "./groups.mjs";
 
-const primeOf = (q) => { let p = 2; while (q % p) p++; return p; };
+const primeOf = (q) => {
+  let p = 2;
+  while (q % p) p++;
+  return p;
+};
 const desc = (x, y) => y - x;
 
 /** [rank, torsion as prime powers] of a plain group in TeX (0, ℤ, ℤ_p, ℚ, ℤ/n, their powers and ⊕), else null. ℤ_p and ℚ
  *  count as rank 1: they are what a ℤ becomes in a completed or rationalized value. */
 export function fgOfTex(latex) {
-  const s = String(latex).replace(/\s+/g, "").replace(/\\left|\\right/g, "");
+  const s = String(latex)
+    .replace(/\s+/g, "")
+    .replace(/\\left|\\right/g, "");
   if (!s) return null;
   let r = 0;
   const t = [];
   for (const part of s.split("\\oplus")) {
     let m;
     if (part === "0") continue;
-    if ((m = /^\(?\\mathbb\{[ZQ]\}(?:_\{?\(?\d+\)?\}?)?\)?(?:\^\{?(\d+)\}?)?$/.exec(part))) { r += Number(m[1] || 1); continue; }
-    if ((m = /^\(?\\mathbb\{Z\}\/\{?(\d+)\}?\)?(?:\^\{?(\d+)\}?)?$/.exec(part)) && +m[1] > 0 && (!m[2] || part.startsWith("("))) {
+    if ((m = /^\(?\\mathbb\{[ZQ]\}(?:_\{?\(?\d+\)?\}?)?\)?(?:\^\{?(\d+)\}?)?$/.exec(part))) {
+      r += Number(m[1] || 1);
+      continue;
+    }
+    if (
+      (m = /^\(?\\mathbb\{Z\}\/\{?(\d+)\}?\)?(?:\^\{?(\d+)\}?)?$/.exec(part)) &&
+      +m[1] > 0 &&
+      (!m[2] || part.startsWith("("))
+    ) {
       for (let k = 0; k < Number(m[2] || 1); k++) t.push(...primePowers(Number(m[1])));
       continue;
     }
@@ -57,12 +70,27 @@ export function texOfFg([r, t], at = null) {
  */
 export function factsOf(cell, base, primeAt) {
   const at = primeAt(base);
-  const f = { at, exact: new Map(), rank: null, contains: [], onto: [], exponents: [], nonzero: false, opaque: [], bounds: new Set() };
-  const exact = (p, fg) => { f.exact.set(p, part(fg, p)); f.rank ??= fg[0]; };
+  const f = {
+    at,
+    exact: new Map(),
+    rank: null,
+    contains: [],
+    onto: [],
+    exponents: [],
+    nonzero: false,
+    opaque: [],
+    bounds: new Set(),
+  };
+  const exact = (p, fg) => {
+    f.exact.set(p, part(fg, p));
+    f.rank ??= fg[0];
+  };
   const bound = (list, latex, p) => {
     const fg = fgOfTex(latex);
-    if (!fg) { f.opaque.push(latex); f.bounds.add(latex); }
-    else list.push([fg[0], p ? part(fg, p) : fg[1]]);
+    if (!fg) {
+      f.opaque.push(latex);
+      f.bounds.add(latex);
+    } else list.push([fg[0], p ? part(fg, p) : fg[1]]);
   };
   for (const x of cell.cands || []) {
     // the same base, or one that is this one's p-primary part, or the base whose p-primary part this one is
@@ -76,7 +104,10 @@ export function factsOf(cell, base, primeAt) {
     if (lz?.eta) continue; // another sphere's group, not a part of this one
     if (x.status === "open_unknown") {
       const q = p || (["completion", "localization"].includes(lz?.kind) ? lz.at : null);
-      if (lz && !q) { if (x.bounds) f.opaque.push(x.latex); continue; }
+      if (lz && !q) {
+        if (x.bounds) f.opaque.push(x.latex);
+        continue;
+      }
       for (const g of x.bounds?.contains || []) bound(f.contains, g, q);
       for (const g of x.bounds?.surjects_onto || []) bound(f.onto, g, q);
       if (x.bounds?.nonzero && !(at && !x.bases.includes(base))) f.nonzero = true;
@@ -84,28 +115,46 @@ export function factsOf(cell, base, primeAt) {
     }
     if (x.status !== "proved") continue;
     const fg = fgOfTex(x.latex);
-    if (!fg) { f.opaque.push(x.latex); continue; }
+    if (!fg) {
+      f.opaque.push(x.latex);
+      continue;
+    }
     if (lz?.kind === "rationalization") f.rank ??= fg[0];
-    else if (lz?.kind === "inversion") f.inverted = fg; // equal away from one prime, the characteristic
-    else if (p || lz?.at) { if (!at || !lz?.at || lz.at === at) exact(p || lz.at, fg); }
+    else if (lz?.kind === "inversion")
+      f.inverted = fg; // equal away from one prime, the characteristic
+    else if (p || lz?.at) {
+      if (!at || !lz?.at || lz.at === at) exact(p || lz.at, fg);
+    }
   }
   for (const k of cell.constraints || []) {
     if (k.e && k.status === "proved" && k.bases.includes(at ? "integral" : base)) f.exponents.push([k.primes, k.e]);
   }
   for (const l of cell.links || []) {
-    if (!l.map.startsWith("stab") || l.at_base !== base || !l.value || l.value === "?" || l.value_localization || l.value_status !== "proved") continue;
+    if (
+      !l.map.startsWith("stab") ||
+      l.at_base !== base ||
+      !l.value ||
+      l.value === "?" ||
+      l.value_localization ||
+      l.value_status !== "proved"
+    )
+      continue;
     const fg = fgOfTex(l.value);
     if (!fg) continue;
     for (const pr of l.props || []) {
       if (pr.status !== "proved" || pr.localization) continue;
       // out: this group maps to the other one; in: the other one maps to this
-      if (pr.property === "iso" || /surjective$/.test(pr.property) && l.dir === "out") f.onto.push(fg);
-      if (pr.property === "iso" || pr.property === "injective" && l.dir === "in") f.contains.push(fg);
+      if (pr.property === "iso" || (/surjective$/.test(pr.property) && l.dir === "out")) f.onto.push(fg);
+      if (pr.property === "iso" || (pr.property === "injective" && l.dir === "in")) f.contains.push(fg);
     }
   }
   return f;
 }
-const expAt = (f, p) => Math.min(Infinity, ...f.exponents.filter(([ps]) => ps === "all" || (ps === "odd" ? p > 2 : ps.includes(p))).map(([, e]) => p ** e));
+const expAt = (f, p) =>
+  Math.min(
+    Infinity,
+    ...f.exponents.filter(([ps]) => ps === "all" || (ps === "odd" ? p > 2 : ps.includes(p))).map(([, e]) => p ** e),
+  );
 
 /** Why a group [rank, torsion] cannot be the cell's, given its facts; null when nothing is against it. */
 export function contradiction(fg, f) {
@@ -117,11 +166,17 @@ export function contradiction(fg, f) {
   let off = 0;
   for (const p of ps) {
     const t = part(fg, p);
-    if (f.at && p !== f.at) { if (t.length) return `${p}-torsion in a ${f.at}-primary part`; continue; }
-    if (f.exact.has(p) && !same(t, f.exact.get(p))) return `${p}-primary part ${t.join("+") || 0}, known ${f.exact.get(p).join("+") || 0}`;
+    if (f.at && p !== f.at) {
+      if (t.length) return `${p}-torsion in a ${f.at}-primary part`;
+      continue;
+    }
+    if (f.exact.has(p) && !same(t, f.exact.get(p)))
+      return `${p}-primary part ${t.join("+") || 0}, known ${f.exact.get(p).join("+") || 0}`;
     if (t[0] > expAt(f, p)) return `order ${t[0]}, killed by ${expAt(f, p)}`;
     for (const h of f.contains) if (!covers(t, part(h, p))) return `does not contain ${texOfFg(h)}`;
-    for (const h of f.onto) if (!covers([...Array(Math.max(0, r - h[0])).fill(Infinity), ...t], part(h, p))) return `does not map onto ${texOfFg(h)}`;
+    for (const h of f.onto)
+      if (!covers([...Array(Math.max(0, r - h[0])).fill(Infinity), ...t], part(h, p)))
+        return `does not map onto ${texOfFg(h)}`;
   }
   for (const h of [...f.contains, ...f.onto]) if (h[0] > r) return `rank ${r}, at least ${h[0]}`;
   if (f.inverted) {
@@ -142,13 +197,28 @@ export function corrected(fg, f) {
   const t = [];
   for (const p of [...ps].sort((x, y) => x - y)) {
     if (f.at && p !== f.at) continue;
-    if (f.exact.has(p)) { t.push(...f.exact.get(p)); continue; }
-    t.push(...bounds.reduce((a, h) => join(a, part(h, p)), part(fg, p).map((q) => Math.min(q, expAt(f, p)))));
+    if (f.exact.has(p)) {
+      t.push(...f.exact.get(p));
+      continue;
+    }
+    t.push(
+      ...bounds.reduce(
+        (a, h) => join(a, part(h, p)),
+        part(fg, p).map((q) => Math.min(q, expAt(f, p))),
+      ),
+    );
   }
   if (f.nonzero && !r && !t.length) t.push(f.at || [2, 3, 5, 7, 11].find((p) => !f.exact.has(p)));
   return [r, t];
 }
-const anything = (f) => f.rank !== null || f.nonzero || f.exact.size || f.contains.length || f.onto.length || f.exponents.length || f.inverted;
+const anything = (f) =>
+  f.rank !== null ||
+  f.nonzero ||
+  f.exact.size ||
+  f.contains.length ||
+  f.onto.length ||
+  f.exponents.length ||
+  f.inverted;
 
 /**
  * The guess for a cell: { latex, link, how } or null when the atlas knows something here that no guess can be compared
@@ -165,7 +235,8 @@ export function guessOf(links, f) {
   if (whole) return { latex: whole.fg && f.at ? texOfFg(whole.fg, f.at) : whole.l.value, link: whole.l, how: "link" };
   if (f.opaque.length) {
     // the one group it maps onto or contains, unless only a part of it (⊗ ℚ, [1/p]) or a formula with a free letter
-    const only = f.bounds.size === 1 && f.opaque.every((x) => f.bounds.has(x)) && !anything(f) && !f.at && [...f.bounds][0];
+    const only =
+      f.bounds.size === 1 && f.opaque.every((x) => f.bounds.has(x)) && !anything(f) && !f.at && [...f.bounds][0];
     return only && !/\\otimes|\[1\/|[_^]\{?[a-z]|\?/.test(only) ? { latex: only, link: null, how: "bound" } : null;
   }
   const near = read.find(({ l, fg }) => fg && l.value_localization?.kind !== "rationalization");

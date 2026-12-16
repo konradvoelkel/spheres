@@ -9,23 +9,46 @@ import { itemUrl } from "./links.mjs";
 // `citation`), release and commit of this build. The access date is the build's commit date in the HTML; app.js puts in
 // the reader's today wherever an element carries data-accessed.
 export const CIT = B.citation;
-export const citeArgs = (key, title, path) => ({ key, title, url: `${ORIGIN}${path}`, release: RELEASE, commit: VERSION, date: VDATE, accessed: VDATE });
+export const citeArgs = (key, title, path) => ({
+  key,
+  title,
+  url: `${ORIGIN}${path}`,
+  release: RELEASE,
+  commit: VERSION,
+  date: VDATE,
+  accessed: VDATE,
+});
 /** Plain text and BibTeX of a citation, with copy buttons; `id` names the <pre>. */
 export function citeBlock(id, args, what) {
-  return `<p class="cite-plain" id="${id}-txt" data-accessed="${esc(VDATE)}">${esc(citePlain(CIT, args))}</p>` +
+  return (
+    `<p class="cite-plain" id="${id}-txt" data-accessed="${esc(VDATE)}">${esc(citePlain(CIT, args))}</p>` +
     `<pre id="${id}" data-accessed="${esc(VDATE)}">${esc(citeMisc(CIT, args))}</pre>` +
-    `<p><button type="button" data-copy="${id}" hidden>Copy BibTeX of ${what}</button> <button type="button" data-copy="${id}-txt" hidden>Copy as text</button></p>`;
+    `<p><button type="button" data-copy="${id}" hidden>Copy BibTeX of ${what}</button> <button type="button" ` +
+    `data-copy="${id}-txt" hidden>Copy as text</button></p>`
+  );
 }
 function refBibtex(r) {
   const f = [];
-  const add = (k, v) => { if (v) f.push(`  ${k.padEnd(13)}= {${v}},`); };
+  const add = (k, v) => {
+    if (v) f.push(`  ${k.padEnd(13)}= {${v}},`);
+  };
   add("author", r.authors.map(bibText).join(" and "));
   add("title", `{${bibText(r.title)}}`);
-  if (r.type === "article") { add("journal", bibText(r.venue)); add("volume", r.volume); add("pages", r.pages ? r.pages.replace("–", "--") : ""); }
-  if (r.type === "book") { add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue)); add("volume", r.volume); }
+  if (r.type === "article") {
+    add("journal", bibText(r.venue));
+    add("volume", r.volume);
+    add("pages", r.pages ? r.pages.replace("–", "--") : "");
+  }
+  if (r.type === "book") {
+    add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue));
+    add("volume", r.volume);
+  }
   add("year", String(r.year));
   add("doi", r.doi);
-  if (r.arxiv) { add("eprint", r.arxiv); add("archiveprefix", "arXiv"); }
+  if (r.arxiv) {
+    add("eprint", r.arxiv);
+    add("archiveprefix", "arXiv");
+  }
   if (r.url && !r.doi && !r.arxiv) add("url", r.url);
   return `@${{ article: "article", book: "book" }[r.type] || "misc"}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
 }
@@ -34,10 +57,22 @@ export function citeBox(it) {
   const keys = [...new Set(cits.map((c) => c.ref))];
   const cmds = cits.map((c) => `\\cite${c.locator ? `[${c.locator}]` : ""}{${c.ref}}`).join("\n");
   const ms = cits.some((c) => /^ms\b/.test(c.locator || ""))
-    ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its chapters 5–7 are chapters 6–8 (see <a href="/refs/#ref-Morel2012">References</a>).</p>` : "";
-  return `<h2>How to cite</h2>
-<p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is.${keys.length ? "" : " This item has no source yet."}</p>
-${ms}${keys.length ? `<pre id="cite-${it.id}">${esc(cmds)}</pre><pre id="srcbib-${it.id}">${esc(keys.map((k) => refBibtex(refs[k])).join("\n\n"))}</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>` : ""}
-<p>To point readers to this page of the atlas as well (release, commit and the day you read it):</p>
-${citeBlock(`bib-${it.id}`, citeArgs(`spheres:${it.id}`, it.title, itemUrl(it.id)), "this page")}`;
+    ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its ` +
+      `chapters 5–7 are chapters 6–8 (see <a href="/refs/#ref-Morel2012">References</a>).</p>`
+    : "";
+  return (
+    "<h2>How to cite</h2>\n" +
+    "<p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is." +
+    (keys.length ? "" : " This item has no source yet.") +
+    "</p>\n" +
+    `${ms}` +
+    (keys.length
+      ? `<pre id="cite-${it.id}">${esc(cmds)}</pre><pre id="srcbib-${it.id}">` +
+        esc(keys.map((k) => refBibtex(refs[k])).join("\n\n")) +
+        `</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>`
+      : "") +
+    "\n" +
+    "<p>To point readers to this page of the atlas as well (release, commit and the day you read it):</p>\n" +
+    citeBlock(`bib-${it.id}`, citeArgs(`spheres:${it.id}`, it.title, itemUrl(it.id)), "this page")
+  );
 }

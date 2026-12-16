@@ -8,25 +8,40 @@ import { citeList } from "./sources.mjs";
 export const NOTE_KIND = {
   numerology: ["Numerology", "Where a number in the tables comes from."],
   interpretation: ["Interpretation", "What an element or a group is: manifolds, maps, structure."],
-  beyond: ["Beyond the atlas", "What the literature knows about homotopy groups of spheres that the atlases do not yet show as cells: other completions, localizations and bases."],
+  beyond: [
+    "Beyond the atlas",
+    "What the literature knows about homotopy groups of spheres that the atlases do not yet show as cells: other " +
+      "completions, localizations and bases.",
+  ],
 };
-export const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
-export const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
-  && (!c.target || sameIdx(c.target, target)))).map((n) => n.id);
+export const sameIdx = (a, b) =>
+  JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+export const notesFor = (atlas, target, source) =>
+  NOTES.filter((n) =>
+    n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target))),
+  ).map((n) => n.id);
 // When a note's subject was found: its `discovered` year if set, else the year of its oldest original source (role `original`, or no role), else of its
 // oldest source at all. /notes/ lists each section in that order, old to new, like a textbook. The heading shows the year
 // only when it is a real date of discovery (`discovered`, or an original source): an exposition's year is not one.
 export function noteYear(n, strict = false) {
   if (Number.isInteger(n.discovered)) return n.discovered;
-  const years = (pick) => n.citations.filter(pick).map((c) => refs[c.ref]?.year).filter((y) => Number.isFinite(y) && y > 0);
+  const years = (pick) =>
+    n.citations
+      .filter(pick)
+      .map((c) => refs[c.ref]?.year)
+      .filter((y) => Number.isFinite(y) && y > 0);
   const own = years((c) => !c.role || c.role === "original");
   const all = own.length || strict ? own : years(() => true);
   return all.length ? Math.min(...all) : 9999;
 }
 export function noteBody(n, h = "h3") {
   const y = noteYear(n, true);
-  return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)}${y < 9999 ? ` <span class="note-year">${y}</span>` : ""} ${verifBadge(n.verification)}</${h}>` +
-    `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}`;
+  return (
+    `<${h} id="${esc(n.id)}">${inline(n.title, n.id)}` +
+    (y < 9999 ? ` <span class="note-year">${y}</span>` : "") +
+    ` ${verifBadge(n.verification)}</${h}>` +
+    `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}`
+  );
 }
 /** Markdown with $math$ split after its first sentence: a full stop outside math, followed by a space and a capital,
  *  a digit or math, and not ending a common abbreviation. [first, rest]; rest is "" for a one-sentence text. */
@@ -34,10 +49,17 @@ export function splitFirstSentence(md) {
   const s = String(md);
   let math = false;
   for (let i = 0; i < s.length; i++) {
-    if (s[i] === "\\" ) { i++; continue; }
-    if (s[i] === "$") { math = !math; continue; }
+    if (s[i] === "\\") {
+      i++;
+      continue;
+    }
+    if (s[i] === "$") {
+      math = !math;
+      continue;
+    }
     if (math || s[i] !== "." || !/\s/.test(s[i + 1] || "")) continue;
-    if (/(?:\b(?:e\.g|i\.e|cf|resp|Thm|Prop|Lem|Cor|Def|Rem|Ex|Sec|Ch|vol|p|pp|no|et al)|\b[A-Z])$/.test(s.slice(0, i))) continue;
+    if (/(?:\b(?:e\.g|i\.e|cf|resp|Thm|Prop|Lem|Cor|Def|Rem|Ex|Sec|Ch|vol|p|pp|no|et al)|\b[A-Z])$/.test(s.slice(0, i)))
+      continue;
     const rest = s.slice(i + 1).trimStart();
     if (rest && /^[A-Z0-9$(“"]/.test(rest)) return [s.slice(0, i + 1), rest];
   }
@@ -48,8 +70,11 @@ export function splitFirstSentence(md) {
 export function noteTemplate(id) {
   const n = NOTES_BY_ID[id];
   const [first, rest] = splitFirstSentence(n.text);
-  return `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>${inline(n.title, n.id)}</strong> ` +
+  return (
+    `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>` +
+    `${inline(n.title, n.id)}</strong> ` +
     `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
     `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${citeList(n.citations, n.id)}` +
-    `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
+    `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`
+  );
 }

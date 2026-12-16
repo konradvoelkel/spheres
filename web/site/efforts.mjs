@@ -11,29 +11,101 @@ import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock }
 const TARGETS = B.formalization_targets || [];
 const EFFORTS_BY = {};
 for (const ef of EFFORTS) for (const id of ef.about || []) (EFFORTS_BY[id] ||= []).push(ef);
-const SYSTEM_LABEL = { lean4_mathlib: "mathlib", lean4_project: "Lean 4 project", lean3: "Lean 3", lean2_hott: "Lean 2 (HoTT)",
-  coq: "Coq/Rocq", coq_hott: "Coq/Rocq HoTT library", unimath: "UniMath (Coq/Rocq)", agda_hott: "HoTT-Agda", agda_unimath: "agda-unimath",
-  cubical_agda: "Cubical Agda", arend: "Arend", rzk: "Rzk", isabelle: "Isabelle/HOL", other_prover: "other prover", program: "program" };
-const EFFORT_STATUS = { in_mathlib: "in mathlib", mathlib_pr_open: "pull request to mathlib open", project_in_progress: "in progress",
-  project_complete: "complete", announced: "announced", available: "available", unmaintained: "not maintained", abandoned: "abandoned" };
+const SYSTEM_LABEL = {
+  lean4_mathlib: "mathlib",
+  lean4_project: "Lean 4 project",
+  lean3: "Lean 3",
+  lean2_hott: "Lean 2 (HoTT)",
+  coq: "Coq/Rocq",
+  coq_hott: "Coq/Rocq HoTT library",
+  unimath: "UniMath (Coq/Rocq)",
+  agda_hott: "HoTT-Agda",
+  agda_unimath: "agda-unimath",
+  cubical_agda: "Cubical Agda",
+  arend: "Arend",
+  rzk: "Rzk",
+  isabelle: "Isabelle/HOL",
+  other_prover: "other prover",
+  program: "program",
+};
+const EFFORT_STATUS = {
+  in_mathlib: "in mathlib",
+  mathlib_pr_open: "pull request to mathlib open",
+  project_in_progress: "in progress",
+  project_complete: "complete",
+  announced: "announced",
+  available: "available",
+  unmaintained: "not maintained",
+  abandoned: "abandoned",
+};
 const urlLabel = (u) => u.replace(/^https:\/\//, "").replace(/\/$/, "");
-const whereHtml = (ef) => ef.where.map((w) => `<a href="${esc(w.url)}">${esc(w.label || urlLabel(w.url))}</a>` +
-  (w.decls?.length ? ` <span class="legend">${w.decls.map((d) => `<code>${esc(d)}</code>`).join(", ")}</span>` : "")).join("<br>");
+const whereHtml = (ef) =>
+  ef.where
+    .map(
+      (w) =>
+        `<a href="${esc(w.url)}">${esc(w.label || urlLabel(w.url))}</a>` +
+        (w.decls?.length
+          ? ` <span class="legend">${w.decls.map((d) => `<code>${esc(d)}</code>`).join(", ")}</span>`
+          : ""),
+    )
+    .join("<br>");
 // Items whose value rests on the effort (`conditional_on`, SPEC §13.27), listed after those it is about.
 const RESTS_ON = {};
-for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
-const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ") +
-  (RESTS_ON[ef.id] ? `${ef.about?.length ? "<br>" : ""}<span class="legend">Conditional on it:</span> ${RESTS_ON[ef.id].map(itemLink).join(", ")}` : "");
-export const effortsChecked = (efs) => `<p class="legend">Each row was checked against its sources on the date given there (${[...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ")}); what happened since may be missing. Corrections are welcome.</p>`;
-export const effortTable = (efs, tool = false, checked = true) => !efs.length ? "<p>None recorded yet.</p>" :
-  `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">${tool ? "Computes" : "States"}</th>` +
-  `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th scope="col">Atlas items</th></tr></thead><tbody>${efs.map((ef) =>
-    `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>${ef.unconfirmed ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see the note.">partly unconfirmed</span>` : ""}${ef.year ? ` <span class="legend">${ef.year}</span>` : ""}</th>` +
-    `<td>${inline(ef.what, ef.id)}${ef.translatable ? `<br><span class="legend">To mathlib: ${esc(ef.translatable.to_mathlib)}${ef.translatable.note ? `, ${inline(ef.translatable.note, ef.id)}` : ""}</span>` : ""}` +
-    `${tool && ef.extend ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>` : ""}${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>` +
-    `<td>${tool ? `${ef.range ? inline(ef.range, ef.id) : ""}${ef.language ? `<br><span class="legend">${esc(ef.language)}${ef.license ? `, ${esc(ef.license)}` : ""}${ef.maintained === false ? ", not maintained" : ""}</span>` : ""}` : esc(SYSTEM_LABEL[ef.system])}</td>` +
-    `<td>${whereHtml(ef)}</td><td>${esc((ef.people || []).join(", "))}</td><td>${aboutHtml(ef)}</td></tr>`).join("")}</tbody></table></div>` +
-  (checked ? effortsChecked(efs) : "");
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables])
+  for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
+const aboutHtml = (ef) =>
+  (ef.about || []).map(itemLink).join(", ") +
+  (RESTS_ON[ef.id]
+    ? `${ef.about?.length ? "<br>" : ""}<span class="legend">Conditional on it:</span> ` +
+      `${RESTS_ON[ef.id].map(itemLink).join(", ")}`
+    : "");
+export const effortsChecked = (efs) =>
+  `<p class="legend">Each row was checked against its sources on the date given there (` +
+  [...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ") +
+  "); what happened since may be missing. Corrections are welcome.</p>";
+export const effortTable = (efs, tool = false, checked = true) =>
+  !efs.length
+    ? "<p>None recorded yet.</p>"
+    : `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">` +
+      `${tool ? "Computes" : "States"}</th>` +
+      `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th ` +
+      `scope="col">Atlas items</th></tr></thead><tbody>` +
+      efs
+        .map(
+          (ef) =>
+            `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">` +
+            `${esc(EFFORT_STATUS[ef.status])}</span>` +
+            (ef.unconfirmed
+              ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see ` +
+                `the note.">partly unconfirmed</span>`
+              : "") +
+            (ef.year ? ` <span class="legend">${ef.year}</span>` : "") +
+            "</th>" +
+            `<td>${inline(ef.what, ef.id)}` +
+            (ef.translatable
+              ? `<br><span class="legend">To mathlib: ${esc(ef.translatable.to_mathlib)}` +
+                (ef.translatable.note ? `, ${inline(ef.translatable.note, ef.id)}` : "") +
+                "</span>"
+              : "") +
+            ((tool && ef.extend
+              ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>`
+              : "") +
+              `${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>`) +
+            "<td>" +
+            (tool
+              ? `${ef.range ? inline(ef.range, ef.id) : ""}` +
+                (ef.language
+                  ? `<br><span class="legend">${esc(ef.language)}${ef.license ? `, ${esc(ef.license)}` : ""}` +
+                    (ef.maintained === false ? ", not maintained" : "") +
+                    "</span>"
+                  : "")
+              : esc(SYSTEM_LABEL[ef.system])) +
+            "</td>" +
+            `<td>${whereHtml(ef)}</td><td>${esc((ef.people || []).join(", "))}</td><td>${aboutHtml(ef)}</td></tr>`,
+        )
+        .join("") +
+      "</tbody></table></div>" +
+      (checked ? effortsChecked(efs) : "");
 const STATUS_RANK = Object.keys(EFFORT_STATUS);
 EFFORTS.sort((a, b) => STATUS_RANK.indexOf(a.status) - STATUS_RANK.indexOf(b.status) || (b.year || 0) - (a.year || 0));
 const FORMAL = EFFORTS.filter((ef) => ef.kind === "formalization");
@@ -65,11 +137,24 @@ export const provedTargets = targetRows.filter((t) => t.proved);
 const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
 const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
 export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
-  item: t.item, title: metaText(targetObj(t)?.title || t.item),
-  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`), status: t.it?.status,
-  ...(t.cell ? { cell: t.cell } : {}), lean_proved: t.proved,
-  verification: t.it?.verification?.level, why: t.why, needs: t.needs || [], difficulty: t.difficulty || null,
-  lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs, audit: s.audit || null, lean_proved: s.audit === "proved" })),
+  item: t.item,
+  title: metaText(targetObj(t)?.title || t.item),
+  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`),
+  status: t.it?.status,
+  ...(t.cell ? { cell: t.cell } : {}),
+  lean_proved: t.proved,
+  verification: t.it?.verification?.level,
+  why: t.why,
+  needs: t.needs || [],
+  difficulty: t.difficulty || null,
+  lean: t.stmts.map((s) => ({
+    decl: s.decl,
+    file: s.file,
+    statement: s.head,
+    needs_placeholders: s.needs,
+    audit: s.audit || null,
+    lean_proved: s.audit === "proved",
+  })),
   sources: (targetObj(t)?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
 }));
 
@@ -78,44 +163,93 @@ export function leanFacts(ss, facts = "") {
   const one = ss.length === 1;
   const files = [...new Set(ss.map((s) => s.file))];
   const proofs = Object.entries(countOf(ss.map(proofLabel)));
-  return `<dl class="facts">${facts}${one ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
-    : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
-    `<dt>File</dt><dd>${files.map((f) => (leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`)).join(", ")}</dd>` +
+  return (
+    `<dl class="facts">${facts}` +
+    (one
+      ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
+      : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>` +
+        `${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`) +
+    "<dt>File</dt><dd>" +
+    files
+      .map((f) =>
+        leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`,
+      )
+      .join(", ") +
+    "</dd>" +
     // one statement: its proof line under the code says it (UX review 2026-12-07: "Proof: proved", then "✓ proved")
-    `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`;
+    `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`
+  );
 }
 export const provedOf = (ss) => ss.filter((s) => s.audit === "proved").length;
-export const LEAN_LEGEND = `<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written by hand below them, ` +
+export const LEAN_LEGEND =
+  `<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written ` +
+  "by hand below them, " +
   `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
-  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a <code>sorry</code>.</p>`;
+  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a ` +
+  "<code>sorry</code>.</p>";
 export function leanSection(id, facts = "") {
-  const ss = LEAN_BY.statements[id] || [], sk = LEAN_BY.skipped[id] || [];
+  const ss = LEAN_BY.statements[id] || [],
+    sk = LEAN_BY.skipped[id] || [];
   const out = [];
   if (ss.length) {
     const one = ss.length === 1;
     out.push(leanFacts(ss, facts));
     const nProved = provedOf(ss);
     if (LEAN_PAGE.has(id)) {
-      out.push(`<p><a href="${leanPageUrl(id)}">The ${plural(ss.length, "statement")} in Lean 4</a>, one per ${kindWord(ss[0].kind, 1)}` +
-        `${nProved ? ` (${nProved === ss.length ? "all" : nProved} proved)` : ""}, are on a page of their own; each value's row above links its statement.</p>`);
+      out.push(
+        `<p><a href="${leanPageUrl(id)}">The ${plural(ss.length, "statement")} in Lean 4</a>, one per ` +
+          `${kindWord(ss[0].kind, 1)}` +
+          ((nProved ? ` (${nProved === ss.length ? "all" : nProved} proved)` : "") +
+            ", are on a page of their own; each value's row above links its statement.</p>"),
+      );
     } else {
       const pres = ss.map((s) => stmtBlock(s, one)).join("");
-      out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy statement</button></p>`
-        : ss.length > 3 ? `<details class="lean"><summary>The ${ss.length} statements${nProved ? `, ${nProved === ss.length ? "all" : nProved} proved` : ", none proved yet"}</summary>${pres}</details>` : pres);
+      out.push(
+        one
+          ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy ` +
+              "statement</button></p>"
+          : ss.length > 3
+            ? `<details class="lean"><summary>The ${ss.length} statements` +
+              (nProved ? `, ${nProved === ss.length ? "all" : nProved} proved` : ", none proved yet") +
+              `</summary>${pres}</details>`
+            : pres,
+      );
       out.push(adapterLine(ss));
     }
-  }
-  else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
+  } else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
   out.push(companionsHtml(LEAN_BY.companions[id] || []));
   if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
   else if (sk.length) {
-    const lis = sk.map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`).join("");
-    out.push(`<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
-      (sk.length > 5 ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>` : `<ul>${lis}</ul>`));
+    const lis = sk
+      .map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`)
+      .join("");
+    out.push(
+      `<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
+        (sk.length > 5
+          ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>`
+          : `<ul>${lis}</ul>`),
+    );
   }
   const efs = EFFORTS_BY[id] || [];
-  if (efs.length) out.push(`<p>Formalized or computed elsewhere:</p><ul>${efs.map((ef) => `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> <span class="legend">(${esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})</span></li>`).join("")}</ul>`);
-  if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item whose statement is not formalized here.</p>`;
+  if (efs.length)
+    out.push(
+      "<p>Formalized or computed elsewhere:</p><ul>" +
+        efs
+          .map(
+            (ef) =>
+              `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">` +
+              `${inline(ef.title, ef.id)}</a> <span class="legend">(` +
+              esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system]) +
+              `, ${esc(EFFORT_STATUS[ef.status])})</span></li>`,
+          )
+          .join("") +
+        "</ul>",
+    );
+  if (!ss.length)
+    return (
+      `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a ` +
+      `href="/lean/#skipped">formalization roadmap</a> lists every item whose statement is not formalized here.</p>`
+    );
   return `${out.join("\n")}${LEAN_LEGEND}`;
 }
 /** A table's Lean page: every statement, one per value, unfolded; the table's page keeps the values. */
@@ -123,6 +257,11 @@ export function leanSection(id, facts = "") {
  *  then shorter words, so that what tells the tables apart (the range of stems) stays. */
 export function leanTitle(name) {
   const bare = name.replace(/ \([^()]*\)$/, "");
-  const tries = [`Lean 4 statements of the table ${name}`, `Lean 4 statements of the table ${bare}`, `Lean 4 statements: table ${bare}`, `Lean 4: table ${bare}`];
+  const tries = [
+    `Lean 4 statements of the table ${name}`,
+    `Lean 4 statements of the table ${bare}`,
+    `Lean 4 statements: table ${bare}`,
+    `Lean 4: table ${bare}`,
+  ];
   return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
 }

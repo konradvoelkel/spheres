@@ -9,7 +9,10 @@ import { foldAll, foldRow, page } from "../frame.mjs";
 import { workLd } from "../item-search.mjs";
 
 const citedBy = {};
-const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??= new Set()).add(id); });
+const noteCite = (cits, id) =>
+  (cits || []).forEach((c) => {
+    (citedBy[c.ref] ??= new Set()).add(id);
+  });
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
   noteCite(it.citations, it.id);
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
@@ -19,42 +22,99 @@ for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
 for (const p of PROBLEMS) noteCite(p.history, p.id);
 // Errata whose sources, or what settles them, include a reference: "Errata here" on /refs/.
 const errataOf = {};
-for (const e of ERRATA) for (const s of [...e.sources, ...(e.resolution.by || [])]) (errataOf[s.ref] ??= new Set()).add(e.id);
+for (const e of ERRATA)
+  for (const s of [...e.sources, ...(e.resolution.by || [])]) (errataOf[s.ref] ??= new Set()).add(e.id);
 
 const refUses = (r) => (citedBy[r.id] || new Set()).size;
-const refsNewest = [...B.references].sort((a, b) => (b.year - a.year) || refAlpha(a).localeCompare(refAlpha(b)));
+const refsNewest = [...B.references].sort((a, b) => b.year - a.year || refAlpha(a).localeCompare(refAlpha(b)));
 // Works cited only at second hand because nobody here has a copy (`not_seen`): a call for help below the list.
-const refWhere = (r) => `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
-const refCite = (r) => `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${refWhere(r)}, ${r.year}.`;
+const refWhere = (r) =>
+  `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
+const refCite = (r) =>
+  `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${refWhere(r)}, ${r.year}.`;
 
-const unseenSection = !UNSEEN.length ? "" :
-  // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
-  `<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>` +
-  `<p class="wanted-sub">Dead or alive, preferably as a PDF</p>` +
-  `<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>` +
-  `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
-  `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not found a copy. ` +
-  `If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ` +
-  `please ${WRITE ? `use <a href="/contribute/">Add information</a> or ` : ""}write to the address in the <a href="/impressum/">Impressum</a>. ` +
-  `When a copy turns up, the cited statement is read at its page (so far always by Claude) and only then marked <em>citation checked</em>, with who read it and when; a reader's report alone does not mark it checked.</p>` +
-  `<ol class="unseen">${UNSEEN.map((r) => `<li id="unseen-${esc(r.id)}">${refCite(r)} <a href="#ref-${esc(r.id)}">In the list</a>` +
-    `<br>Would settle: ${inline(r.not_seen.wanted, r.id)}` +
-    `<br><span class="legend">${r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet."}</span></li>`).join("")}</ol>`;
+const unseenSection = !UNSEEN.length
+  ? ""
+  : // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
+    `<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>` +
+    `<p class="wanted-sub">Dead or alive, preferably as a PDF</p>` +
+    `<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>` +
+    `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
+    `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not ` +
+    "found a copy. " +
+    "If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited " +
+    "statement at its page, " +
+    "please " +
+    (WRITE ? `use <a href="/contribute/">Add information</a> or ` : "") +
+    `write to the address in the <a href="/impressum/">Impressum</a>. ` +
+    "When a copy turns up, the cited statement is read at its page (so far always by Claude) and only then marked " +
+    "<em>citation checked</em>, with who read it and when; a reader's report alone does not mark it checked.</p>" +
+    `<ol class="unseen">` +
+    UNSEEN.map(
+      (r) =>
+        `<li id="unseen-${esc(r.id)}">${refCite(r)} <a href="#ref-${esc(r.id)}">In the list</a>` +
+        `<br>Would settle: ${inline(r.not_seen.wanted, r.id)}` +
+        `<br><span class="legend">` +
+        (r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet.") +
+        "</span></li>",
+    ).join("") +
+    "</ol>";
 page("/refs/", {
-  title: "References", description: "The literature cited by the atlases, with the results that cite each source.", script: true,
-  ld: { "@graph": [...refsNewest.map(workLd), breadcrumbs([["Atlases", "/"], ["References", null]])] },
-  body: `<h1>References</h1>${UNSEEN.length ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
-    `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>` : ""}<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
-    `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
-    `${foldAll}<ol id="reflist">${refsNewest.map((r) => {
-    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
-    const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
-    return `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` + foldRow({ id: `ref-${r.id}`, h: "span",
-      title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
-      tags: `${r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : ""}${by.length ? `cited by ${by.length}` : ""}`,
-      body: `<p>${refWhere(r) ? `${refWhere(r).replace(/^,? /, "")}. ` : ""}${refLinks(r)}` +
-      `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
-      `${errataOf[r.id] ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</p>` }) + `</li>`;
-  }).join("")}</ol>` + unseenSection,
+  title: "References",
+  description: "The literature cited by the atlases, with the results that cite each source.",
+  script: true,
+  ld: {
+    "@graph": [
+      ...refsNewest.map(workLd),
+      breadcrumbs([
+        ["Atlases", "/"],
+        ["References", null],
+      ]),
+    ],
+  },
+  body:
+    "<h1>References</h1>" +
+    (UNSEEN.length
+      ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
+        `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>`
+      : "") +
+    `<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ` +
+    "first</button> " +
+    `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ` +
+    `data-sort="uses" aria-pressed="false">most cited</button></p>` +
+    `${foldAll}<ol id="reflist">` +
+    refsNewest
+      .map((r) => {
+        const url = (id) =>
+          id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
+        const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
+        return (
+          `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` +
+          foldRow({
+            id: `ref-${r.id}`,
+            h: "span",
+            title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
+            tags:
+              (r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : "") +
+              `${by.length ? `cited by ${by.length}` : ""}`,
+            body:
+              `<p>${refWhere(r) ? `${refWhere(r).replace(/^,? /, "")}. ` : ""}${refLinks(r)}` +
+              `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
+              ((r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
+                `${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}`) +
+              `${
+                errataOf[r.id]
+                  ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]]
+                      .sort()
+                      .map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`)
+                      .join(", ")}`
+                  : ""
+              }</p>`,
+          }) +
+          `</li>`
+        );
+      })
+      .join("") +
+    "</ol>" +
+    unseenSection,
 });

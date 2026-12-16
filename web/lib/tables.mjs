@@ -10,8 +10,10 @@ const SKIP = /^(?:sr-only|katex-mathml|tx)$/;
 const BLOCK = new Set(["br", "p", "div", "li", "ul", "ol", "details", "summary", "pre", "dl", "dt", "dd"]);
 const VOID = new Set(["br", "wbr", "img", "hr", "input", "use"]);
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", thinsp: " " };
-const decode = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|\w+);/gi, (m, e) => (e[0] !== "#" ? ENT[e] ?? "x"
-  : String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1))));
+const decode = (s) =>
+  s.replace(/&(#\d+|#x[0-9a-f]+|\w+);/gi, (m, e) =>
+    e[0] !== "#" ? (ENT[e] ?? "x") : String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)),
+  );
 
 /** Roughly how wide a character is in a sans-serif system font, in em; on the generous side. */
 function charWidth(c) {
@@ -29,16 +31,31 @@ export function cellLines(html) {
   html = html.replace(/<details\b(?![^>]*\bopen\b)[^>]*>\s*(<summary\b[\s\S]*?<\/summary>)[\s\S]*?<\/details>/g, "$1");
   const lines = [[]];
   const stack = [];
-  let word = 0, open = false, solidMax = 0;
+  let word = 0,
+    open = false,
+    solidMax = 0;
   const top = () => stack.at(-1) || { scale: 1, skip: false, solid: false };
-  const flush = () => { if (open) { lines.at(-1).push(word); if (top().solid) solidMax = Math.max(solidMax, word); } word = 0; open = false; };
-  const newline = () => { flush(); if (lines.at(-1).length) lines.push([]); };
+  const flush = () => {
+    if (open) {
+      lines.at(-1).push(word);
+      if (top().solid) solidMax = Math.max(solidMax, word);
+    }
+    word = 0;
+    open = false;
+  };
+  const newline = () => {
+    flush();
+    if (lines.at(-1).length) lines.push([]);
+  };
   for (const [, close, tag, attrs, text] of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>|([^<]+)/gi)) {
     if (text !== undefined) {
       const { scale, skip, solid } = top();
       if (skip) continue;
       for (const c of decode(text)) {
-        if (/[ \n\t]/.test(c) && !solid) { flush(); continue; }
+        if (/[ \n\t]/.test(c) && !solid) {
+          flush();
+          continue;
+        }
         word += charWidth(c) * scale;
         open = true;
       }
@@ -51,23 +68,45 @@ export function cellLines(html) {
       if (BLOCK.has(t)) newline();
       continue;
     }
-    if (t === "wbr") { if (!top().whole) flush(); continue; }
+    if (t === "wbr") {
+      if (!top().whole) flush();
+      continue;
+    }
     if (BLOCK.has(t)) newline();
     if (VOID.has(t)) continue;
     const cls = (/class="([^"]*)"/.exec(attrs)?.[1] || "").split(" ");
     const up = top();
     const frame = { ...up, ends: false };
     if (t === "u" || cls.some((c) => SKIP.test(c))) frame.skip = true;
-    if (cls.includes("katex")) { frame.scale *= 1.21; frame.solid = true; }
+    if (cls.includes("katex")) {
+      frame.scale *= 1.21;
+      frame.solid = true;
+    }
     if (cls.includes("ss") || t === "sub" || t === "sup") frame.scale *= 0.75;
     if (t === "code") frame.scale *= 1.05;
     if (cls.includes("legend")) frame.scale *= 0.9;
     if (cls.includes("to-row")) frame.scale *= 0.7;
-    if (cls.includes("badge") || cls.includes("guess-val")) { flush(); word = 1.3; open = true; frame.solid = frame.whole = frame.ends = true; }
-    if (cls.includes("tag")) { flush(); frame.solid = frame.ends = true; } // an atlas's name with its sign
-    if (cls.includes("sg")) { word += 1.9; open = true; }
-    if (t === "summary") { word = 1.3; open = true; }
-    if (attrs.includes("data-vote-key")) { lines.at(-1).push(6); } // the two buttons app.js puts there
+    if (cls.includes("badge") || cls.includes("guess-val")) {
+      flush();
+      word = 1.3;
+      open = true;
+      frame.solid = frame.whole = frame.ends = true;
+    }
+    if (cls.includes("tag")) {
+      flush();
+      frame.solid = frame.ends = true;
+    } // an atlas's name with its sign
+    if (cls.includes("sg")) {
+      word += 1.9;
+      open = true;
+    }
+    if (t === "summary") {
+      word = 1.3;
+      open = true;
+    }
+    if (attrs.includes("data-vote-key")) {
+      lines.at(-1).push(6);
+    } // the two buttons app.js puts there
     stack.push(frame);
   }
   flush();
@@ -77,19 +116,31 @@ export function cellLines(html) {
 const SPACE = 0.32;
 /** How many lines the pieces take at a width; a piece wider than that (a URL, a Lean name) breaks inside. */
 function wrapped(pieces, width) {
-  let n = 1, x = 0;
+  let n = 1,
+    x = 0;
   for (const p of pieces) {
-    if (x && x + SPACE + p > width) { n++; x = 0; }
-    if (p > width) { n += Math.ceil(p / width) - 1; x = p % width; } else x += (x ? SPACE : 0) + p;
+    if (x && x + SPACE + p > width) {
+      n++;
+      x = 0;
+    }
+    if (p > width) {
+      n += Math.ceil(p / width) - 1;
+      x = p % width;
+    } else x += (x ? SPACE : 0) + p;
   }
   return n;
 }
 const onOneLine = (pieces) => pieces.reduce((s, p) => s + p, 0) + SPACE * Math.max(0, pieces.length - 1);
 /** The least width at which the pieces fit on at most `n` lines (n > 1) without breaking one. */
 export function widthFor(pieces, n) {
-  let lo = Math.max(0, ...pieces), hi = Math.max(lo, onOneLine(pieces));
+  let lo = Math.max(0, ...pieces),
+    hi = Math.max(lo, onOneLine(pieces));
   if (wrapped(pieces, lo) <= n) return lo;
-  for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2; if (wrapped(pieces, mid) <= n) hi = mid; else lo = mid; }
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2;
+    if (wrapped(pieces, mid) <= n) hi = mid;
+    else lo = mid;
+  }
   return hi;
 }
 
@@ -107,13 +158,15 @@ const CELL = /<(t[hd])\b([^>]*)>([\s\S]*?)(?=<\/t[hd]>|<t[hd]\b|$)/g;
 
 /** The table's cells by row, each with its column; cells over several columns say nothing about one and are left out. */
 function cellsOf(table) {
-  const rows = [], busy = []; // busy: how many more rows a rowspan covers, by column
+  const rows = [],
+    busy = []; // busy: how many more rows a rowspan covers, by column
   for (const [, row] of table.matchAll(ROW)) {
     const cells = [];
     let i = 0;
     for (const [, , attrs, html] of row.matchAll(CELL)) {
       while (busy[i] > 0) busy[i++]--;
-      const colspan = +(/colspan="(\d+)"/.exec(attrs)?.[1] || 1), rowspan = +(/rowspan="(\d+)"/.exec(attrs)?.[1] || 1);
+      const colspan = +(/colspan="(\d+)"/.exec(attrs)?.[1] || 1),
+        rowspan = +(/rowspan="(\d+)"/.exec(attrs)?.[1] || 1);
       if (colspan === 1) cells.push({ col: i, rowspan, ...cellLines(html), more: html.includes("<details") });
       for (let k = 0; k < colspan; k++, i++) if (rowspan > 1) busy[i] = rowspan - 1;
     }
@@ -125,14 +178,20 @@ function cellsOf(table) {
 
 /** The columns' minimum widths in rem (the cell's padding included), for a page whose text is `budget` rem wide. */
 export function columnWidths(table, budget, matrix = false) {
-  const rows = cellsOf(table), cells = rows.flat();
-  const w = Array(Math.max(0, ...cells.map((c) => c.col + 1))).fill(2), long = new Set();
+  const rows = cellsOf(table),
+    cells = rows.flat();
+  const w = Array(Math.max(0, ...cells.map((c) => c.col + 1))).fill(2),
+    long = new Set();
   for (const { col, lines } of cells) if (lines.some((l) => onOneLine(l) > (matrix ? 7 : SHORT))) long.add(col);
   for (const { col, lines, solid, more } of cells) {
     for (const pieces of lines) {
       // a table of values keeps short ones on one line and sets the others on three at most
-      const need = matrix && onOneLine(pieces) > 7 ? widthFor(pieces, 3)
-        : matrix || !long.has(col) ? onOneLine(pieces) : Math.max(Math.min(solid, SOLID), Math.min(WORD, Math.max(...pieces)));
+      const need =
+        matrix && onOneLine(pieces) > 7
+          ? widthFor(pieces, 3)
+          : matrix || !long.has(col)
+            ? onOneLine(pieces)
+            : Math.max(Math.min(solid, SOLID), Math.min(WORD, Math.max(...pieces)));
       w[col] = Math.max(w[col], toRem(need));
     }
     if (long.has(col) && !matrix) w[col] = Math.max(w[col], more ? MORE : MIN);
@@ -142,7 +201,8 @@ export function columnWidths(table, budget, matrix = false) {
   while (!matrix && left < 0) {
     const k = [...long].filter((c) => w[c] > MIN).sort((a, b) => w[b] - w[a])[0];
     if (k === undefined) break;
-    w[k]--; left++;
+    w[k]--;
+    left++;
   }
   // The width that is left, where it makes the table lowest: a row is as high as its highest cell.
   const memo = new Map();
@@ -156,14 +216,34 @@ export function columnWidths(table, budget, matrix = false) {
   while (left > 0 && long.size) {
     let best = null;
     // per row, the highest cell and the highest of the other columns
-    const tops = rows.map((r) => { let a = 0, b = 0, col = -1; for (const c of r) { const h = height(c, w[c.col]); if (h > a) { b = a; a = h; col = c.col; } else if (h > b) b = h; } return { a, b, col }; });
-    for (const k of long) for (let step = 1; step <= Math.min(left, 8); step++) {
-      let gain = 0;
-      rows.forEach((r, i) => { const t = tops[i]; if (t.col !== k) return; const c = r.find((x) => x.col === k); gain += t.a - Math.max(t.b, height(c, w[k] + step)); });
-      if (gain > 0 && (!best || gain / step > best.rate)) best = { k, step, rate: gain / step };
-    }
+    const tops = rows.map((r) => {
+      let a = 0,
+        b = 0,
+        col = -1;
+      for (const c of r) {
+        const h = height(c, w[c.col]);
+        if (h > a) {
+          b = a;
+          a = h;
+          col = c.col;
+        } else if (h > b) b = h;
+      }
+      return { a, b, col };
+    });
+    for (const k of long)
+      for (let step = 1; step <= Math.min(left, 8); step++) {
+        let gain = 0;
+        rows.forEach((r, i) => {
+          const t = tops[i];
+          if (t.col !== k) return;
+          const c = r.find((x) => x.col === k);
+          gain += t.a - Math.max(t.b, height(c, w[k] + step));
+        });
+        if (gain > 0 && (!best || gain / step > best.rate)) best = { k, step, rate: gain / step };
+      }
     if (!best) break;
-    w[best.k] += best.step; left -= best.step;
+    w[best.k] += best.step;
+    left -= best.step;
   }
   return w;
 }
@@ -175,11 +255,18 @@ export function fitTables(html, budget = 69) {
     if (!first || /colspan=/.test(first[1])) return m;
     const w = columnWidths(rest, budget, /values-matrix/.test(tag));
     let i = 0;
-    const row = first[0].replace(CELL, (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++] ?? 2}">${c.slice(t.length + attrs.length + 2)}`);
+    const row = first[0].replace(
+      CELL,
+      (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++] ?? 2}">${c.slice(t.length + attrs.length + 2)}`,
+    );
     const sum = w.reduce((s, x) => s + x, 0);
     // pin: the first column stays in view where the table scrolls; wide: set smaller on paper
     const cls = [w[0] <= 9 && w.length > 2 && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
-    const open = !cls ? tag : /class="/.test(tag) ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`) : tag.replace(/^<table/, `<table class="${cls}"`);
+    const open = !cls
+      ? tag
+      : /class="/.test(tag)
+        ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`)
+        : tag.replace(/^<table/, `<table class="${cls}"`);
     return wrap + open + rest.slice(0, first.index) + row + rest.slice(first.index + first[0].length);
   });
 }

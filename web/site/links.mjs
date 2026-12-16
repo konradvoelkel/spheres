@@ -3,20 +3,37 @@ import { leanAnchor } from "../lib/lean.mjs";
 import { esc, inline } from "../lib/md.mjs";
 import { sign } from "../lib/signs.mjs";
 import {
-  atlases, B, bases, cellId, entries, families, LEAN_PAGE, mapRules, NOTES_BY_ID, PROBLEMS_BY_ID, rules,
+  atlases,
+  B,
+  bases,
+  cellId,
+  entries,
+  families,
+  LEAN_PAGE,
+  mapRules,
+  NOTES_BY_ID,
+  PROBLEMS_BY_ID,
+  rules,
   tables,
 } from "./bundle.mjs";
 import { metaText, plainLabel } from "./text.mjs";
 
 export const leanPageUrl = (id) => `${itemUrl(id)}lean/`;
 /** The page that shows an item's Lean statements, with a statement's anchor (leanAnchor) where one is given. */
-export const leanHref = (id, anchor = "lean") => (LEAN_PAGE.has(id) ? `${leanPageUrl(id)}${anchor === "lean" ? "" : `#${anchor}`}`
-  : kindOf(id)[0] === "map_rule" ? `/lean/#${anchor === "lean" ? leanAnchor(id) : anchor}` : `${itemUrl(id)}#${anchor}`);
+export const leanHref = (id, anchor = "lean") =>
+  LEAN_PAGE.has(id)
+    ? `${leanPageUrl(id)}${anchor === "lean" ? "" : `#${anchor}`}`
+    : kindOf(id)[0] === "map_rule"
+      ? `/lean/#${anchor === "lean" ? leanAnchor(id) : anchor}`
+      : `${itemUrl(id)}#${anchor}`;
 
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 
 /** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
-export const atlasWords = (aid) => metaText(atlases[aid].label).replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+export const atlasWords = (aid) =>
+  metaText(atlases[aid].label)
+    .replace(/, /g, " ")
+    .replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
 
 export const titleHtml = (it) => inline(it.title, `title of ${it.id}`);
 export const titlePlain = (it) => plainLabel(it.title);
@@ -66,7 +83,11 @@ export function itemLink(id) {
   if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
   // `conditional_on` may name a machine effort (SPEC §13.27): link its row on /lean/ or /tools/.
   const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
-  if (ef) return `<a href="/${ef.kind === "tool" ? "tools" : "lean"}/#effort-${esc(id)}" title="${esc(id)}">${inline(ef.title, id)}</a>`;
+  if (ef)
+    return (
+      `<a href="/${ef.kind === "tool" ? "tools" : "lean"}/#effort-${esc(id)}" title="${esc(id)}">` +
+      `${inline(ef.title, id)}</a>`
+    );
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }

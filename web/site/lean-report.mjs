@@ -7,22 +7,35 @@ import { kindOf, leanHref } from "./links.mjs";
 
 // Everything here comes from build/lean.json, computed by the code that writes the stubs (lean_report.py).
 export const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
-export const LS = LN.summary, TC = LN.toolchain;
+export const LS = LN.summary,
+  TC = LN.toolchain;
 
 // Everything proved in one place (Konrad, 2026-12-07: "31 proved" should be clickable): the section #proved on this
 // page and /lean-proved.json, both from the audit's classification; the count in the first card links here.
 export const PROVED = provedRows(LN);
 export const leanStmtUrl = (s) => leanHref(s.item, leanAnchor(s.key));
 
-export const PROVED_JSON = LN.audited ? PROVED.flatMap(({ audit, statements }) => statements.map((x) => ({
-  item: x.item, kind: kindOf(x.item)[0], title: plainLabel(kindOf(x.item)[1]?.title || x.item), atlas: x.atlas,
-  page: `${ORIGIN}${leanStmtUrl(x)}`, declaration: x.decl, file: x.file, audit,
-}))) : null;
+export const PROVED_JSON = LN.audited
+  ? PROVED.flatMap(({ audit, statements }) =>
+      statements.map((x) => ({
+        item: x.item,
+        kind: kindOf(x.item)[0],
+        title: plainLabel(kindOf(x.item)[1]?.title || x.item),
+        atlas: x.atlas,
+        page: `${ORIGIN}${leanStmtUrl(x)}`,
+        declaration: x.decl,
+        file: x.file,
+        audit,
+      })),
+    )
+  : null;
 export const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
 export const COMPS = LN.companions || [];
 
 export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 // the classical proofs are TauCeti's theorems, the others are proved in this project (EquivariantRange.lean)
-export const nProofsClassical = LN.statements.filter((s) => s.proof === "edited" && s.atlas.startsWith("classical_")).length;
+export const nProofsClassical = LN.statements.filter(
+  (s) => s.proof === "edited" && s.atlas.startsWith("classical_"),
+).length;
 // proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this number first)
 export const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;

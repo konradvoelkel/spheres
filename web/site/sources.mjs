@@ -12,7 +12,12 @@ export function refLinks(r) {
 }
 // Citations that only explain or confirm: a value's source line and an item's answer name the others first.
 export const SRC_SKIP = new Set(["exposition", "confirmation"]);
-const ROLE_LABEL = { transcribed_from: "transcribed from", original: "original", exposition: "exposition", confirmation: "confirmation" };
+const ROLE_LABEL = {
+  transcribed_from: "transcribed from",
+  original: "original",
+  exposition: "exposition",
+  confirmation: "confirmation",
+};
 /** What a citation is for, and whether it was read: "(original; second hand)". */
 export const citeRole = (c) => {
   const w = [c.role && ROLE_LABEL[c.role], c.second_hand && "second hand, not read"].filter(Boolean);
@@ -20,21 +25,52 @@ export const citeRole = (c) => {
 };
 export function citeList(cits, where) {
   if (!cits || !cits.length) return "<p>No citation.</p>";
-  return `<ol class="cites">${cits.map((c) => {
-    const r = refs[c.ref];
-    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
-  }).join("")}</ol>`;
+  return (
+    `<ol class="cites">` +
+    cits
+      .map((c) => {
+        const r = refs[c.ref];
+        return (
+          `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}` +
+          `${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`
+        );
+      })
+      .join("") +
+    "</ol>"
+  );
 }
 /** A cell's own sources on one line, for a table row and the drawer. */
-export const citeInline = (cits, where) => cits.map((c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
-  `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`).join("; ");
+export const citeInline = (cits, where) =>
+  cits
+    .map(
+      (c) =>
+        `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
+        `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`,
+    )
+    .join("; ");
 export function techList(ts) {
   if (!ts || !ts.length) return "<p>None recorded.</p>";
-  return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
+  return (
+    "<ul>" +
+    ts
+      .map(
+        (t) =>
+          `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}` +
+          "</span></li>",
+      )
+      .join("") +
+    "</ul>"
+  );
 }
 
 // Sort keys of the reference list: first author's surname (last word, accents dropped), year, number of citing items.
 // The page is built newest first; app.js re-sorts on the buttons (alphabetical, most cited).
-export const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+export const refAlpha = (r) =>
+  `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
-export const UNSEEN = [...B.references].filter((r) => r.not_seen).sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
+export const UNSEEN = [...B.references]
+  .filter((r) => r.not_seen)
+  .sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));

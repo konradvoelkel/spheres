@@ -31,7 +31,11 @@ const want = Object.fromEntries(JOBS.map(([out, src]) => [out, sha(readFileSync(
 
 if (CHECK) {
   let have = {};
-  try { have = JSON.parse(readFileSync(MANIFEST, "utf8")); } catch { /* no manifest yet */ }
+  try {
+    have = JSON.parse(readFileSync(MANIFEST, "utf8"));
+  } catch {
+    /* no manifest yet */
+  }
   const stale = JOBS.map(([out]) => out).filter((out) => have[out] !== want[out]);
   if (stale.length) {
     console.error(`icons.mjs --check: out of date: ${stale.join(", ")}; run node web/icons.mjs and commit the PNGs`);
@@ -42,15 +46,27 @@ if (CHECK) {
 }
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1024, height: 1024 }, deviceScaleFactor: 1, colorScheme: "light" });
+const page = await browser.newPage({
+  viewport: { width: 1024, height: 1024 },
+  deviceScaleFactor: 1,
+  colorScheme: "light",
+});
 for (const [out, src, size, pad] of JOBS) {
   const svg = readFileSync(join(ASSETS, src), "utf8");
   const inner = Math.round(size * (1 - 2 * pad));
   await page.setViewportSize({ width: size, height: size });
-  await page.setContent(`<!doctype html><html><body style="margin:0;background:#fff;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center">
-<img alt="" style="width:${inner}px;height:${inner}px;object-fit:contain" src="data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}"></body></html>`);
+  await page.setContent(
+    `<!doctype html><html><body style="margin:0;background:#fff;width:${size}px;height:${size}` +
+      `px;display:flex;align-items:center;justify-content:center">\n` +
+      `<img alt="" style="width:${inner}px;height:${inner}px;object-fit:contain" src="data:image/svg+xml;base64,` +
+      `${Buffer.from(svg).toString("base64")}"></body></html>`,
+  );
   await page.waitForFunction(() => document.querySelector("img").complete);
-  await page.screenshot({ path: join(ASSETS, out), clip: { x: 0, y: 0, width: size, height: size }, omitBackground: false });
+  await page.screenshot({
+    path: join(ASSETS, out),
+    clip: { x: 0, y: 0, width: size, height: size },
+    omitBackground: false,
+  });
   console.log(`icons.mjs: ${out} (${size}×${size}, from ${src})`);
 }
 await browser.close();

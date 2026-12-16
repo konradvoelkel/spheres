@@ -6,16 +6,36 @@ import { cellUrl, shortRef } from "./links.mjs";
 import { verifBadge } from "./badges.mjs";
 import { sameIdx } from "./notes.mjs";
 
-export const ERRATUM_KIND = { disagreement: "Disagreements", unclear: "Didn't understand", error: "Errors", misprint: "Misprints", citation: "Wrong citations" };
-const ERRATUM_WORD = { disagreement: "disagreement", unclear: "didn't understand", error: "error", misprint: "misprint", citation: "wrong citation" };
-export const errataFor = (atlas, target, source) => ERRATA.filter((e) => (e.about || []).some((c) => c.atlas === atlas && sameIdx(c.source, source)
-  && (!c.target || sameIdx(c.target, target)))).map((e) => e.id);
+export const ERRATUM_KIND = {
+  disagreement: "Disagreements",
+  unclear: "Didn't understand",
+  error: "Errors",
+  misprint: "Misprints",
+  citation: "Wrong citations",
+};
+const ERRATUM_WORD = {
+  disagreement: "disagreement",
+  unclear: "didn't understand",
+  error: "error",
+  misprint: "misprint",
+  citation: "wrong citation",
+};
+export const errataFor = (atlas, target, source) =>
+  ERRATA.filter((e) =>
+    (e.about || []).some(
+      (c) => c.atlas === atlas && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target)),
+    ),
+  ).map((e) => e.id);
 const errStateBadge = (e) => `<span class="badge e-${esc(e.resolution.state)}">${esc(e.resolution.state)}</span>`;
 // In the drawer: one line per erratum about the cell, linked to the errata page (like the notes, shorter).
 export function erratumTemplate(id) {
   const e = ERRATA_BY_ID[id];
-  return `<template id="erratum-${id}"><p class="erratum-line"><a href="/dissent/#${esc(id)}">${inline(e.title, e.id)}</a> ` +
-    `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p></template>`;
+  return (
+    `<template id="erratum-${id}"><p class="erratum-line"><a href="/dissent/#${esc(id)}">${inline(e.title, e.id)}` +
+    "</a> " +
+    `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
+    "</template>"
+  );
 }
 /** The cell's group as the explorer names it (from the bundle's pages), if the cell is shown. */
 function groupTexOf(a, c) {
@@ -27,24 +47,45 @@ function groupTexOf(a, c) {
 }
 /** Where an erratum is: a link to each cell it is about. */
 function errataAboutLinks(about, where) {
-  return about.map((c) => {
-    const a = atlases[c.atlas];
-    const pgKey = a.paged ? a.pages.find((p) => sameIdx(p.target, c.target))?.key : null;
-    const g = c.target || !a.target_keys.length ? groupTexOf(a, c) : null;
-    const label = g ? tex(g, false, where) : esc(Object.entries(c.source).map(([k, x]) => `${k} = ${x}`).join(", "));
-    return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${label}</a> <span class="legend">in ${esc(plainLabel(a.label))}</span>`;
-  }).join("; ");
+  return about
+    .map((c) => {
+      const a = atlases[c.atlas];
+      const pgKey = a.paged ? a.pages.find((p) => sameIdx(p.target, c.target))?.key : null;
+      const g = c.target || !a.target_keys.length ? groupTexOf(a, c) : null;
+      const label = g
+        ? tex(g, false, where)
+        : esc(
+            Object.entries(c.source)
+              .map(([k, x]) => `${k} = ${x}`)
+              .join(", "),
+          );
+      return (
+        `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${label}</a> <span class="legend">in ` +
+        `${esc(plainLabel(a.label))}</span>`
+      );
+    })
+    .join("; ");
 }
 function srcList(xs, where, says = true) {
-  return `<ul class="cites">${xs.map((s) => `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${esc(s.locator)}` +
-    `${says && s.says ? `: ${inline(s.says, where)}` : ""}</li>`).join("")}</ul>`;
+  return `<ul class="cites">${xs
+    .map(
+      (s) =>
+        `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${esc(s.locator)}` +
+        `${says && s.says ? `: ${inline(s.says, where)}` : ""}</li>`,
+    )
+    .join("")}</ul>`;
 }
 export function erratumBody(e) {
   const r = e.resolution;
-  return `<p><span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
+  return (
+    `<p><span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
     `<p>${inline(e.statement, e.id)}</p><h5>What the sources say</h5>${srcList(e.sources, e.id)}` +
-    `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>${r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : ""}` +
+    `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>` +
+    (r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : "") +
     `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
     `${e.about?.length ? `<p class="legend">About: ${errataAboutLinks(e.about, e.id)}</p>` : ""}` +
-    `<p class="legend">Recorded ${esc(e.added)}.${e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : ""}</p>`;
+    `<p class="legend">Recorded ${esc(e.added)}.` +
+    (e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : "") +
+    "</p>"
+  );
 }
