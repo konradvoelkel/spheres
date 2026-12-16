@@ -25,7 +25,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 ### Search and phone (SEO audit of 2026-12-16, 80/100; local reports in `private/`)
 
 - [ ] Structured data: Google reports an error on 357 pages, the nested Datasets lack `description` (and `creator`, `license`): add them to
-  `atlasDatasetRef` and `siteDatasetRef` (`web/build.mjs`); no bare `@id` (Google resolves them only within a page). Tables and atlases:
+  `atlasDatasetRef` and `siteDatasetRef` (`web/site/jsonld.mjs`); no bare `@id` (Google resolves them only within a page). Tables and atlases:
   version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`.
 - [ ] Sitemap `lastmod` from content changes only: the 283 sphere and stem pages carry the build date.
 - [ ] Stem titles with the value and the "N-stem" form ("π₃ˢ = ℤ/24: …"), set once in the generator; 42 descriptions over 160 characters.
@@ -34,7 +34,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,
   20,000 elements), `/open/classical-unstable/` (34,000 elements): `content-visibility`, the module in bands, the grid in chunks. Worked: TBT
   under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a window of the grid there would do (Konrad decides).
-- [ ] Extracted text: `u.tx` (`style.css`) is `position: absolute`, so programs that read the page get formulas in pieces; `font-size: 0` inline worked
+- [ ] Extracted text: `u.tx` (`web/assets/style/`) is `position: absolute`, so programs that read the page get formulas in pieces; `font-size: 0` inline worked
   in a test. The 480 formulas KaTeX renders read about three times.
 - [ ] Working notes in public text (task and decision numbers, "Entered on Konrad's word", file hashes, dpi, unlinked item ids): out of the
   data's notes or rephrased, and a build check. Empty `h2.drawer-title` on 130 pages. `/news/` says the first release is still to come.
