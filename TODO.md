@@ -106,6 +106,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
   `fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+- [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`, review of 2026-12-16; nothing changed yet): the
+  safe small points (§2), the three replaced proofs that already build (§3), then the order of its §8. Waits for
+  Konrad's word (§7). The points below on `𝔾ₘ`, on the two sites and on the `erw` have checked proofs or routes there.
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
