@@ -114,6 +114,13 @@ def test_parse_errors(bad: str, atlas: Atlas) -> None:
         T.normalize(T.parse(bad, atlas.voc), atlas.voc)
 
 
+@pytest.mark.parametrize("bad", ["Z/0", "Z_2/0", "Z/2 + (Z/4)/0"])
+def test_the_parser_refuses_a_quotient_by_zero(bad: str, atlas: Atlas) -> None:
+    """The validator only parses a value (W067), so the parser has to say it."""
+    with pytest.raises(T.TermError, match="quotient by 0"):
+        T.parse(bad, atlas.voc)
+
+
 def test_prime_powers() -> None:
     assert T.prime_powers(504) == (8, 9, 7)
     assert T.prime_powers(1) == ()

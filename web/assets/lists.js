@@ -2,9 +2,13 @@
 import { button, el, groupBy, idx } from "./dom.js";
 import { sitePath } from "./grid-core.js";
 
-/** What the pages need to name and link items, written into them at build time. */
-const lookup = () =>
-  JSON.parse(document.getElementById("lookup")?.textContent || '{"atlases":{},"bases":{},"items":{}}');
+/** What the pages need to name and link items, written into them at build time. Anyone may submit any text as an id, so
+    the tables have no prototype: "constructor" is in none of them. */
+function lookup() {
+  const tables = JSON.parse(document.getElementById("lookup")?.textContent || "{}");
+  const own = (table) => Object.assign(Object.create(null), table);
+  return { atlases: own(tables.atlases), bases: own(tables.bases), items: own(tables.items) };
+}
 /** A link to an item of the lookup, [url, title, kind]. */
 const itemLink = ([url, title]) => el("a", { href: sitePath(url) }, title);
 const day = (timestamp) => timestamp.slice(0, 10);

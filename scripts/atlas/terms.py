@@ -236,7 +236,10 @@ class _Parser:
     def quot(self) -> Term:
         t = self.power()
         while self.eat("/"):
-            t = Quot(t, self.index())
+            n = self.index()
+            if n == 0:
+                raise TermError("a quotient by 0: write the group itself")
+            t = Quot(t, n)
         return t
 
     def index(self) -> Index:

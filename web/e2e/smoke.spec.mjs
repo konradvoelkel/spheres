@@ -2370,3 +2370,18 @@ test("the head names every module the page loads, so that none waits for another
   expect(loaded.filter((f) => !named.includes(f) && !f.includes("/data/preview."))).toEqual([]);
   expect(new Set(loaded).size).toBe(loaded.length); // each once
 });
+
+test("a submission that names no item, but a word JavaScript knows, hides no other", async ({ page }) => {
+  const words = ["constructor", "__proto__", "toString"];
+  const row = { status: "pending", created: "2026-12-16T12:00:00Z", description: "x" };
+  const rows = words.map((word, i) => ({ ...row, id: i + 1, item: word, atlas: word, base: word }));
+  await page.route("**/api/submissions", (route) => route.fulfill({ json: rows }));
+  await page.goto("/submissions/");
+  const listed = page.locator("ol.submissions > li");
+  await expect(listed).toHaveCount(words.length);
+  for (const [i, word] of words.entries())
+    await expect(listed.nth(i).locator("dt:text-is('Starting from') + dd")).toHaveText(word);
+  await page.goto("/contribute/?atlas=classical_unstable&item=constructor");
+  await expect(page.locator("#keys-hint")).not.toBeEmpty();
+  await expect(page.locator("#started-from")).toBeHidden();
+});
