@@ -191,27 +191,29 @@ def frontier(
             unknown = [b for b in abases if (pk, x, y) not in known[b]]
             if not unknown:
                 continue
-            best: dict[str, Any] | None = None
+            rated = []
             for base in unknown:
-                v = _value(c, base)
                 adj = sum(
                     (pk, x + dx, y + dy) in known[base]
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                 )
+                said = _said(c, base, anc, vmaps)
                 score, row = _rate(
-                    c, v, adj, _said(c, base, anc, vmaps), base, abs(x) + abs(y)
+                    c, _value(c, base), adj, said, base, abs(x) + abs(y)
                 )
-                if best is None or score > best["score"]:
-                    best = {
-                        "cell": cell_label(a["id"], base, c),
-                        "atlas": a["id"],
-                        "base": base,
-                        "bases": unknown,
-                        "group_tex": c["group_tex"],
-                        **row,
-                    }
-            assert best is not None
-            rows.append(best)
+                rated.append((score, base, row))
+            # of equally promising bases the first one
+            _, base, row = max(rated, key=lambda r: r[0])
+            rows.append(
+                {
+                    "cell": cell_label(a["id"], base, c),
+                    "atlas": a["id"],
+                    "base": base,
+                    "bases": unknown,
+                    "group_tex": c["group_tex"],
+                    **row,
+                }
+            )
     rows.sort(key=lambda r: (-r["score"], r["cell"]))
     return rows
 

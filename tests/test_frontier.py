@@ -71,6 +71,17 @@ def test_the_edge_of_the_known_ranks_first_and_isomorphisms_are_derivable() -> (
     assert by["a integral n=9 i=9"]["score"] < by["a integral n=0 i=8"]["score"]
 
 
+def test_of_equally_promising_bases_the_first_is_named() -> None:
+    """The score was once compared with the rounded best one, and the noise of the rounding chose the base."""
+    b = bundle()
+    b["atlases"][0]["bases"] = ["integral", "C"]
+    b["atlases"][0]["pages"][0]["cells"] = [cell(x, 0) for x in range(40)]
+    rows = F.frontier(b)
+    assert len(rows) == 40
+    assert {r["base"] for r in rows} == {"integral"}
+    assert all(r["score"] == round(r["score"], 2) for r in rows)
+
+
 def test_searched_cells_drop_out(tmp_path: Path, capsys: Any) -> None:
     import json
 
