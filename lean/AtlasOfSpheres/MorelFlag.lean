@@ -261,7 +261,6 @@ theorem IsRegularParameters.exists_of_transversal {A : Type*} [CommRing A] [IsRe
     ∃ w : Fin (n + 2) → A, IsRegularParameters w ∧ w 0 = x 0 ∧ w 1 = z := by
   obtain ⟨_, hx'⟩ := hx.quotient
   have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-  have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
   let f := Ideal.Quotient.mk (Ideal.span {x 0})
   have hf : Function.Surjective f := Ideal.Quotient.mk_surjective
   have : IsLocalHom f := hf.isLocalHom
@@ -372,7 +371,6 @@ def flag : ∀ {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalR
     have hx' := hx.tail (Ideal.Quotient.mk (Ideal.span {x 0})) Ideal.Quotient.mk_surjective
       Ideal.mk_ker
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
       rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
       exact hle
@@ -440,8 +438,6 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
     obtain ⟨_, hy₂⟩ := hx₂.quotient
     have : IsRegularLocalRing (A₁ ⧸ Ideal.span {x₁ 0}) := hy₁.isRegularLocalRing
     have : IsRegularLocalRing (A₂ ⧸ Ideal.span {x₂ 0}) := hy₂.isRegularLocalRing
-    have : IsDomain (A₁ ⧸ Ideal.span {x₁ 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have : IsDomain (A₂ ⧸ Ideal.span {x₂ 0}) := TauCeti.IsRegularLocalRing.isDomain
     let ε' : FractionRing (A₁ ⧸ Ideal.span {x₁ 0}) ≃+* FractionRing (A₂ ⧸ Ideal.span {x₂ 0}) :=
       IsFractionRing.ringEquivOfRingEquiv e'
     have hε' : ∀ a, ε' (algebraMap _ _ a) = algebraMap _ _ (e' a) := fun a ↦
@@ -467,7 +463,6 @@ theorem flag_succ {n : ℕ} {A A' : Type u} [CommRing A] [IsDomain A] [IsRegular
         (S.step (F' := F') f hf hker (hx.apply_ne_zero 0) α) := by
   obtain ⟨_, hx'⟩ := hx.quotient
   have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-  have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
   let e : A ⧸ Ideal.span {x 0} ≃+* A' :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf)
   have he : ∀ a, e (Ideal.Quotient.mk _ a) = f a := fun _ ↦ rfl
@@ -499,7 +494,6 @@ theorem map_flag {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegul
     intro A _ _ _ _ _ x hx F _ _ _ K L _ _ χ hχ j hj α
     obtain ⟨_, hx'⟩ := hx.quotient
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
       rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
       exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)
@@ -543,8 +537,6 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
   obtain ⟨_, hy₀⟩ := hy.quotient
   have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx₀.isRegularLocalRing
   have : IsRegularLocalRing (A ⧸ Ideal.span {y 0}) := hy₀.isRegularLocalRing
-  have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-  have : IsDomain (A ⧸ Ideal.span {y 0}) := TauCeti.IsRegularLocalRing.isDomain
   set C := A ⧸ Ideal.span {x 0, x 1} with hC
   have h0C : Ideal.span {x 0} ≤ Ideal.span {x 0, x 1} := Ideal.span_mono (by simp)
   have h1C : Ideal.span {y 0} ≤ Ideal.span {x 0, x 1} := by
@@ -571,7 +563,6 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
   have hxC : IsRegularParameters fun i : Fin n ↦ g₀ (Ideal.Quotient.mk _ (x i.succ.succ)) :=
     hx₀.tail g₀ hg₀ hkg₀
   have : IsRegularLocalRing C := hxC.isRegularLocalRing
-  have : IsDomain C := TauCeti.IsRegularLocalRing.isDomain
   have hχker : Ideal.span {x 0, x 1} ≤ RingHom.ker χ := by
     rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
     exact hIle
@@ -624,7 +615,6 @@ private theorem flag_eq_flag_aux {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDo
       refine AddMonoidHom.ext fun α ↦ ?_
       obtain ⟨_, hx'⟩ := hx.quotient
       have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-      have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
       have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
         rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
         exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)

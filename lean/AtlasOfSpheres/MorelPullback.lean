@@ -64,8 +64,6 @@ theorem IsRegularParameters.injective_of_castLE {d : ℕ} : ∀ {A C : Type u} [
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {x 0} ≤ (Ideal.span {z 0}).comap φ := by
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, ← h0]
       exact Ideal.mem_span_singleton_self _
@@ -123,7 +121,6 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     intro C _ _ _ _ _ z hz F _ _ _ χ hχ ψ β hβ
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hχker : Ideal.span {z 0} ≤ RingHom.ker χ := by
       rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
       exact (Ideal.span_singleton_le_iff_mem _).2 (hz.mem_maximalIdeal 0)
@@ -184,8 +181,6 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have : IsDomain (C ⧸ Ideal.span {z 0}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {x 0} ≤ (Ideal.span {z 0}).comap φ := by
       rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_comap, ← h0]
       exact Ideal.mem_span_singleton_self _
@@ -427,8 +422,6 @@ instance : IsRegularLocalRing (GraphRing φ) := by
   have : Algebra.FormallySmooth k (GraphRing φ) := Algebra.FormallySmooth.comp k A _
   exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := k)
 
-instance : IsDomain (GraphRing φ) := TauCeti.IsRegularLocalRing.isDomain
-
 variable [IsLocalHom φ]
 
 instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
@@ -516,7 +509,7 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
   let := localizationAlgebra (F := FractionRing C) Q
   have := localization_isScalarTower (F := FractionRing C) Q
   have := localization_isFractionRing (F := FractionRing C) Q
-  have : IsRegularLocalRing C' := isRegularLocalRing_atPrime k C Q
+  have : IsRegularLocalRing C' := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime Q))
   have : IsDomain C' :=
     IsLocalization.isDomain_localization Q.primeCompl_le_nonZeroDivisors
   have : Algebra.EssFiniteType k C' := Algebra.EssFiniteType.comp k C _

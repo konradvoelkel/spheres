@@ -595,14 +595,12 @@ theorem a4At_of_B5At (n : ℤ) (h₁ : T.SpecializationCommutes n)
 theorem a4_of_B5 (n : ℤ) (h₁ : T.SpecializationCommutes n) (h₂ : T.SpecializationOfConstants n)
     {k₀ : Type u} [Field k₀] (hB : T.B5 k₀) : (T.specializationTheory n h₁ h₂).A4 k₀ := by
   intro A F _ _ _ _ _ _ _ _ hdim hsm
-  have : IsDomain A := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k₀ (ResidueField A) :=
     Algebra.EssFiniteType.of_surjective (IsScalarTower.toAlgHom k₀ A (ResidueField A))
       IsLocalRing.residue_surjective
   have := isSeparablyGenerated_of_formallySmooth k₀ (ResidueField A)
   obtain ⟨C⟩ := nonempty_coefficientExtension k₀ A
   have := C.isRegularLocalRing
-  have : IsDomain C.ring := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k₀ C.ring := .comp k₀ A C.ring
   have := C.formallySmooth
   have hsm' : Algebra.FormallySmooth k₀ (ResidueField C.ring) := by

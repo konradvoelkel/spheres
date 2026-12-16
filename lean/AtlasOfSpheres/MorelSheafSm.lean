@@ -68,8 +68,6 @@ theorem algebraMap_stalk_eq :
 instance : IsRegularLocalRing (X.left.presheaf.stalk x) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (SmSite.toBase X) x
 
-instance : IsDomain (X.left.presheaf.stalk x) := TauCeti.IsRegularLocalRing.isDomain
-
 set_option backward.isDefEq.respectTransparency.types false in
 instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=

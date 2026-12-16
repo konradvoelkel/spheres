@@ -45,25 +45,12 @@ theorem exists_parameter_mem_ker {A B : Type*} [CommRing A] [IsRegularLocalRing 
     [IsRegularLocalRing B] (f : A →+* B) (hf : Function.Surjective f) (h : RingHom.ker f ≠ ⊥) :
     ∃ π ∈ RingHom.ker f, π ≠ 0 ∧ ∃ _ : IsLocalRing (A ⧸ Ideal.span {π}),
       IsRegularLocalRing (A ⧸ Ideal.span {π}) := by
-  have := TauCeti.IsRegularLocalRing.isDomain (R := A)
   have : IsRegularLocalRing (A ⧸ RingHom.ker f) :=
     IsRegularLocalRing.of_ringEquiv (RingHom.quotientKerEquivOfSurjective hf).symm
-  obtain ⟨size, count, z, hle, hspan, hsize, hI⟩ :=
-    Ideal.exists_regularSystem_of_quotient (RingHom.ker f)
-  have hz : IsRegularParameters z :=
-    ⟨hspan, by rw [← hsize]; exact (IsRegularLocalRing.spanFinrank_maximalIdeal (R := A)).symm⟩
-  have hcount : 0 < count := by
-    refine Nat.pos_of_ne_zero fun h0 ↦ h ?_
-    have : z '' {i | (i : ℕ) < count} = ∅ := by
-      refine Set.image_eq_empty.2 (Set.eq_empty_of_forall_notMem fun i hi ↦ ?_)
-      simp [h0] at hi
-    rw [hI, this, Ideal.span_empty]
-  obtain ⟨n, rfl⟩ : ∃ n, size = n + 1 := ⟨size - 1, by omega⟩
-  refine ⟨z 0, ?_, hz.apply_ne_zero 0, ?_⟩
-  · rw [hI]
-    exact Ideal.subset_span ⟨0, hcount, rfl⟩
-  · obtain ⟨hl, hy⟩ := hz.quotient
-    exact ⟨hl, hy.isRegularLocalRing⟩
+  obtain ⟨π, hπ, hπ2⟩ := Ideal.exists_mem_notMem_maximalIdeal_sq_of_quotient _ h
+  have hπm : π ∈ maximalIdeal A := le_maximalIdeal (RingHom.ker_ne_top f) hπ
+  have := IsRegularLocalRing.quotient_span_singleton hπm hπ2
+  exact ⟨π, hπ, fun h0 ↦ hπ2 (h0 ▸ zero_mem _), inferInstance, this⟩
 
 /-! ### Transport along an isomorphism -/
 
@@ -118,14 +105,6 @@ variable {A B : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [Algebr
   (hf : Function.Surjective f) (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
   (K : Type u) [Field K] [Algebra B K] [IsFractionRing B K]
 
-/-- What there is to choose for `restrictAlong`: the local ring of `A` at `ker f` and a regular
-system of parameters of it. -/
-theorem exists_parameters_atPrime (k : Type u) [Field k] [PerfectField k] [Algebra k A]
-    [Algebra.EssFiniteType k A] (P : Ideal A) [P.IsPrime] :
-    ∃ (n : ℕ) (x : Fin n → Localization.AtPrime P), IsRegularParameters x :=
-  have := isRegularLocalRing_atPrime k A P
-  exists_isRegularParameters _
-
 /-- **The restriction along a surjection** `f : A → B` of regular local rings,
 `M(A) → M(Frac B)`: the restriction along a flag of smooth divisors of the local ring of `A` at
 `ker f`, down to its residue field (Morel's `s(i)`, Lemma 1.12, at the generic point). -/
@@ -134,11 +113,9 @@ def restrictAlong : S.unramifiedOn A F →+ S.obj K :=
   letI := localizationAlgebra (F := F) (RingHom.ker f)
   have := localization_isScalarTower (F := F) (RingHom.ker f)
   have := localization_isFractionRing (F := F) (RingHom.ker f)
-  have := isRegularLocalRing_atPrime k A (RingHom.ker f)
-  have : IsDomain (Localization.AtPrime (RingHom.ker f)) := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k (Localization.AtPrime (RingHom.ker f)) :=
     Algebra.EssFiniteType.comp k A _
-  have hx := (exists_parameters_atPrime k (RingHom.ker f)).choose_spec.choose_spec
+  have hx := (exists_isRegularParameters (Localization.AtPrime (RingHom.ker f))).choose_spec.choose_spec
   have hχ := (exists_residueMap f hf (Localization.AtPrime (RingHom.ker f)) K (RingHom.ker f)
     rfl).choose_spec
   (S.flag _ hx F _ hχ.1).comp
@@ -160,11 +137,9 @@ theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalR
   let := localizationAlgebra (F := F) (RingHom.ker f)
   have := localization_isScalarTower (F := F) (RingHom.ker f)
   have := localization_isFractionRing (F := F) (RingHom.ker f)
-  have := isRegularLocalRing_atPrime k A (RingHom.ker f)
-  have : IsDomain (Localization.AtPrime (RingHom.ker f)) := TauCeti.IsRegularLocalRing.isDomain
   have : Algebra.EssFiniteType k (Localization.AtPrime (RingHom.ker f)) :=
     Algebra.EssFiniteType.comp k A _
-  have hc := exists_parameters_atPrime k (RingHom.ker f)
+  have hc := exists_isRegularParameters (Localization.AtPrime (RingHom.ker f))
   have hχ' := exists_residueMap f hf (Localization.AtPrime (RingHom.ker f)) K (RingHom.ker f)
     rfl
   let e := IsLocalization.algEquiv (RingHom.ker f).primeCompl
@@ -265,14 +240,12 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
   let := localizationAlgebra (F := F) P
   have := localization_isScalarTower (F := F) P
   have := localization_isFractionRing (F := F) P
-  have : IsRegularLocalRing C₁ := isRegularLocalRing_atPrime k A P
-  have : IsDomain C₁ := TauCeti.IsRegularLocalRing.isDomain
+  have : IsRegularLocalRing C₁ := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime P))
   have : Algebra.EssFiniteType k C₁ := Algebra.EssFiniteType.comp k A _
   let := localizationAlgebra (F := F') Q
   have := localization_isScalarTower (F := F') Q
   have := localization_isFractionRing (F := F') Q
-  have : IsRegularLocalRing C₂ := isRegularLocalRing_atPrime k B Q
-  have : IsDomain C₂ := TauCeti.IsRegularLocalRing.isDomain
+  have : IsRegularLocalRing C₂ := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime Q))
   have : Algebra.EssFiniteType k C₂ := Algebra.EssFiniteType.comp k B _
   have hmap : P.primeCompl.map e.toMonoidHom = Q.primeCompl := by
     ext b
@@ -358,14 +331,12 @@ theorem restrictAlong_comp_step (f₀ : A →+* A') (hf₀ : Function.Surjective
   let := localizationAlgebra (F := F) P
   have := localization_isScalarTower (F := F) P
   have := localization_isFractionRing (F := F) P
-  have : IsRegularLocalRing C := isRegularLocalRing_atPrime k A P
-  have : IsDomain C := TauCeti.IsRegularLocalRing.isDomain
+  have : IsRegularLocalRing C := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime P))
   have : Algebra.EssFiniteType k C := Algebra.EssFiniteType.comp k A _
   let := localizationAlgebra (F := F') Q
   have := localization_isScalarTower (F := F') Q
   have := localization_isFractionRing (F := F') Q
-  have : IsRegularLocalRing C' := isRegularLocalRing_atPrime k A' Q
-  have : IsDomain C' := TauCeti.IsRegularLocalRing.isDomain
+  have : IsRegularLocalRing C' := inferInstanceAs (IsRegularLocalRing (Localization.AtPrime Q))
   have : Algebra.EssFiniteType k C' := Algebra.EssFiniteType.comp k A' _
   -- the map of the local rings
   have : IsLocalization.AtPrime C (Q.comap f₀) :=
@@ -424,7 +395,6 @@ theorem restrictAlong_mem {A B F K : Type u} [CommRing A] [IsRegularLocalRing A]
     rw [S.restrictAlong_of_injective f hf F K hi θ.toRingHom hθ]
     exact S.toUnramifiedTheory.map_mem_unramifiedOn e θ.toRingHom hθ α.2
   · obtain ⟨π, hπf, hπ, _, _⟩ := exists_parameter_mem_ker f hf h0
-    have : IsDomain (A ⧸ Ideal.span {π}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {π} ≤ RingHom.ker f := (Ideal.span_singleton_le_iff_mem _).2 hπf
     let h : A ⧸ Ideal.span {π} →+* B := Ideal.Quotient.lift _ f fun a ha ↦ hle ha
     have hh : Function.Surjective h := Ideal.Quotient.lift_surjective_of_surjective _ _ hf
@@ -468,7 +438,6 @@ theorem restrictAlong_comp {A B C F F' K : Type u} [CommRing A] [IsRegularLocalR
     rw [h1]
     exact S.restrictAlong_comp_equiv e g hg F F' K θ hθ _ α _ rfl
   · obtain ⟨π, hπf, hπ, _, _⟩ := exists_parameter_mem_ker f hf h0
-    have : IsDomain (A ⧸ Ideal.span {π}) := TauCeti.IsRegularLocalRing.isDomain
     have hle : Ideal.span {π} ≤ RingHom.ker f := (Ideal.span_singleton_le_iff_mem _).2 hπf
     let h : A ⧸ Ideal.span {π} →+* B := Ideal.Quotient.lift _ f fun a ha ↦ hle ha
     have hh : Function.Surjective h := Ideal.Quotient.lift_surjective_of_surjective _ _ hf

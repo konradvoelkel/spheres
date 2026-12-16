@@ -1,4 +1,5 @@
 import AtlasOfSpheres.MorelSpecializationDatum
+import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import Mathlib.RingTheory.Ideal.GoingDown
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import TauCeti.RingTheory.RegularLocalRing.Smooth
@@ -55,19 +56,6 @@ theorem formallySmooth_of_perfectField (k : Type u) [Field k] [PerfectField k] (
     Algebra.EssFiniteType.of_surjective (IsScalarTower.toAlgHom k A (ResidueField A))
       IsLocalRing.residue_surjective
   exact TauCeti.formallySmooth_of_isRegularLocalRing
-
-/-- A local ring of a regular local ring that is essentially of finite type over a perfect field
-is regular. -/
-theorem isRegularLocalRing_atPrime (k : Type u) [Field k] [PerfectField k] (A : Type u)
-    [CommRing A] [IsRegularLocalRing A] [Algebra k A] [Algebra.EssFiniteType k A] (P : Ideal A)
-    [P.IsPrime] : IsRegularLocalRing (Localization.AtPrime P) := by
-  have := formallySmooth_of_perfectField k A
-  have : Algebra.FormallySmooth A (Localization.AtPrime P) :=
-    Algebra.FormallySmooth.of_isLocalization P.primeCompl
-  have : Algebra.FormallySmooth k (Localization.AtPrime P) :=
-    Algebra.FormallySmooth.comp k A _
-  have : Algebra.EssFiniteType k (Localization.AtPrime P) := Algebra.EssFiniteType.comp k A _
-  exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := k)
 
 /-! ### Flat local homomorphisms -/
 
@@ -254,7 +242,6 @@ theorem a4At_localization (P : Ideal A) [P.IsPrime] [IsDomain (Localization.AtPr
     [Algebra (Localization.AtPrime P) F] [IsFractionRing (Localization.AtPrime P) F]
     [IsLocalRing (Localization.AtPrime P)] (hdim : ringKrullDim (Localization.AtPrime P) = 2) :
     S.A4At (Localization.AtPrime P) F := by
-  have := isRegularLocalRing_atPrime k A P
   have : Algebra.EssFiniteType k (Localization.AtPrime P) := Algebra.EssFiniteType.comp k A _
   have := formallySmooth_of_perfectField k (Localization.AtPrime P)
   have : Algebra.EssFiniteType k (ResidueField (Localization.AtPrime P)) :=
@@ -263,18 +250,14 @@ theorem a4At_localization (P : Ideal A) [P.IsPrime] [IsDomain (Localization.AtPr
   exact S.a4 (Localization.AtPrime P) F hdim inferInstance
 
 /-- The local ring of `A` at `P` inside the fraction field. -/
-@[instance_reducible]
-def localizationAlgebra (P : Ideal A) [P.IsPrime] : Algebra (Localization.AtPrime P) F :=
-  (IsLocalization.lift (M := P.primeCompl) (g := algebraMap A F) fun s ↦
-    isUnit_iff_ne_zero.2 <| (map_ne_zero_iff _ (IsFractionRing.injective A F)).2
-      fun h ↦ s.2 (h ▸ zero_mem _)).toAlgebra
+abbrev localizationAlgebra (P : Ideal A) [P.IsPrime] : Algebra (Localization.AtPrime P) F :=
+  IsLocalization.localizationAlgebraOfSubmonoidLe _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
-omit [IsRegularLocalRing A] [IsDomain A] in
+omit [IsRegularLocalRing A] in
 theorem localization_isScalarTower (P : Ideal A) [P.IsPrime] :
     letI := localizationAlgebra (F := F) P
     IsScalarTower A (Localization.AtPrime P) F :=
-  letI := localizationAlgebra (F := F) P
-  IsScalarTower.of_algebraMap_eq fun a ↦ (IsLocalization.lift_eq _ a).symm
+  IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
 omit [IsRegularLocalRing A] in
 theorem localization_isFractionRing (P : Ideal A) [P.IsPrime] :
@@ -282,8 +265,7 @@ theorem localization_isFractionRing (P : Ideal A) [P.IsPrime] :
     IsFractionRing (Localization.AtPrime P) F :=
   letI := localizationAlgebra (F := F) P
   have := localization_isScalarTower (F := F) P
-  IsFractionRing.isFractionRing_of_isDomain_of_isLocalization P.primeCompl
-    (Localization.AtPrime P) F
+  IsFractionRing.isFractionRing_of_isDomain_of_isLocalization P.primeCompl _ F
 
 variable {A' K : Type u} [CommRing A'] [IsDomain A'] [Field K] [Algebra A' K]
   [IsFractionRing A' K]
