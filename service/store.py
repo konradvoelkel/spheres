@@ -76,7 +76,8 @@ PUBLIC_PENDING = (
     "reference",
     "ref_id",
 )
-PUBLIC_DECIDED = PUBLIC_PENDING + (
+PUBLIC_DECIDED = (
+    *PUBLIC_PENDING,
     "description",
     "proposed_value",
     "proposed_status",

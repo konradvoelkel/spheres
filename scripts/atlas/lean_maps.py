@@ -1,0 +1,339 @@
+"""The maps of the atlas in Lean 4: each map's homomorphism between two cells, and what a map rule says of it.
+
+`stab_classical` is the real stabilization `stabClassical`, `fixed_points_c2_unstable` the real fixed-point map
+`c2FixedPoints`, `stab_c2` the real stabilization `c2Stab` (`EquivariantStable.lean`), `fixed_points_c2_stable` the
+real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `stab_motivic` the real stabilization
+`motivicStab` (`MotivicStabilization.lean`, out of the abelian level), `completion` the map `etaleCompletion` into the
+homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
+`real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`);
+a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective; `complex_stable`
+and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
+(`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
+definition gets no statement.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Mapping
+from dataclasses import replace
+
+from .domain import Domain, MapRule
+from .kinds import KINDS, MAPS, transform
+from .lean_terms import (
+    BASE_ELL,
+    BASE_FIELD,
+    REAL_KINDS,
+    Ctx,
+    Ix,
+    Unexpressible,
+    Z,
+    c2_set,
+    cell,
+    lean_expr,
+    mot_sub,
+    nexpr,
+    quantify,
+)
+
+
+def affine(
+    map_kind: str, fk: str, tk: str
+) -> tuple[dict[str, str], dict[str, str]]:
+    """The map's index transform (kinds.MAPS) as Lean ℤ expressions over the source indices.
+
+    Every transform is affine, so evaluating it at 0 and at the unit vectors determines it;
+    a further point checks that it really is affine."""
+    FK = KINDS[fk]
+    names = [*FK.target, *FK.source]
+
+    def at(v: Mapping[str, int]) -> dict[str, int]:
+        t = {n: v.get(n, 0) for n in FK.target}
+        s = {n: v.get(n, 0) for n in FK.source}
+        out = transform(map_kind, fk, tk, t, s)
+        if out is None:
+            raise Unexpressible(f"no {map_kind} map from {fk} to {tk}", "map")
+        return {
+            **{f"t.{n}": x for n, x in out[0].items()},
+            **{f"s.{n}": x for n, x in out[1].items()},
+        }
+
+    zero = at({})
+    coef = {n: {o: at({n: 1})[o] - zero[o] for o in zero} for n in names}
+    probe = {n: 3 + i for i, n in enumerate(names)}
+    want = {
+        o: zero[o] + sum(coef[n][o] * probe[n] for n in names) for o in zero
+    }
+    if at(probe) != want:
+        raise Unexpressible(f"the {map_kind} map is not affine", "map")
+
+    def expr(o: str) -> str:
+        terms = []
+        for n in names:
+            c = coef[n][o]
+            if c:
+                terms.append(
+                    n if c == 1 else f"-{n}" if c == -1 else f"{c} * {n}"
+                )
+        if zero[o] or not terms:
+            terms.append(str(zero[o]))
+        return " + ".join(terms).replace("+ -", "- ")
+
+    tt = {o[2:]: expr(o) for o in zero if o.startswith("t.")}
+    ss = {o[2:]: expr(o) for o in zero if o.startswith("s.")}
+    return tt, ss
+
+
+# the properties of a map that need no group structure on its source
+C2_PROPERTIES = frozenset({"iso", "injective", "surjective"})
+
+PROPERTY = {
+    "iso": "Function.Bijective ({f})",
+    "injective": "Function.Injective ({f})",
+    "surjective": "Function.Surjective ({f})",
+    "split_surjective": "∃ g : {b} →+ {a}, ({f}).comp g = AddMonoidHom.id _",
+    "nonzero": "({f}) ≠ 0",
+    # the image lies in n · B (SPEC §13.12)
+    "image_in": "∀ x : {a}, ∃ y : {b}, ({f}) x = ({n} : ℤ) • y",
+    # the map induces A ⊗ ℤ_ℓ ≅ B
+    "completion": (
+        "∃ e : TensorProduct ℤ ({a}) ℤ_[{ell}] ≃+ {b}, "
+        "∀ x : {a}, e (TensorProduct.tmul ℤ x 1) = ({f}) x"
+    ),
+}
+
+
+# the atlases whose cells are real definitions at all: the classical ones and the C₂ groups (Equivariant.lean,
+# EquivariantStable.lean)
+REAL_CELLS = REAL_KINDS | {"c2_unstable", "c2_stable"}
+
+
+def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
+    """The atlas a map rule counts for: the one it starts from, unless that atlas is stated on real
+    definitions and the target on placeholders; then the target, whose placeholder the statement
+    needs (Konrad, 2026-12-07: `bousfield_kan_completion` is an étale statement, not a classical
+    one)."""
+    m = dom.maps[mr.map]
+    fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
+    return m.to if fk in REAL_CELLS and tk not in REAL_CELLS else m.from_
+
+
+def map_statement(
+    dom: Domain, mr: MapRule, ctx: Ctx, binder: str
+) -> tuple[str, str, list[str]]:
+    """What a map rule says of its map, the base binders it needs, and the index names it quantifies over."""
+    m = dom.maps[mr.map]
+    fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
+    if ctx.fld in KINDS[fk].target or ctx.fld in KINDS[fk].source:
+        raise Unexpressible(
+            f"index {ctx.fld} clashes with the base field", "name"
+        )
+    names, t, s = quantify(fk, mr.where, ctx)
+    a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
+    if MAPS.get((m.kind, fk), ("", None))[0] != tk:
+        raise Unexpressible("the map's kinds do not match kinds.py", "map")
+    tt, ss = affine(m.kind, fk, tk)
+    to_base = m.to_base or ""
+    # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
+    ell = BASE_ELL.get(to_base)
+    if ell:
+        binder = " ".join(x for x in (binder, BASE_FIELD[to_base][1]) if x)
+    if mr.property == "completion":
+        if ell is None:
+            raise Unexpressible(
+                "a completion needs a map into the base l_adic", "completed"
+            )
+        if not comm:
+            if fk != "classical_unstable":
+                raise Unexpressible(
+                    "A ⊗ ℤ_ℓ needs a commutative group", "completed"
+                )
+            # π_i is commutative for i ≥ 2 (mathlib: `HomotopyGroup.commGroup`)
+            ctx.inst(f"[Nontrivial (Fin {nexpr(s['i'], ctx)})]")
+    b = ""
+    if m.id == "fixed_points_c2_unstable":
+        # the real map (Equivariant.lean); its target `π_{a-b}(S^{p-q})` is part of its type
+        f = "c2FixedPoints " + a.removeprefix("C2Pi ")
+    elif fk == "c2_unstable" and m.id != "stab_c2":
+        # the source is only a pointed set for a = b, so a placeholder homomorphism does not fit
+        raise Unexpressible(
+            f"the map {m.id} out of an unstable C₂ cell has no Lean function yet",
+            "map",
+        )
+    else:
+        no_field = to_base in BASE_FIELD and BASE_FIELD[to_base][0] is None
+        there = replace(ctx, fld=None, env={}, ell=ell) if no_field else ctx
+        b, _ = cell(tk, "sections", _integers(tt), _integers(ss), there)
+        f = map_term(m.id, a, b)
+    n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
+    statement = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
+    return statement, binder, names
+
+
+def _source_cell(
+    mr: MapRule,
+    map_id: str,
+    kind: str,
+    t: dict[str, Ix],
+    s: dict[str, Ix],
+    ctx: Ctx,
+) -> tuple[str, bool]:
+    """The cell a map starts from, and whether it is a commutative group."""
+    if kind == "c2_unstable":
+        # a map out of an unstable C₂ cell is a function: the cell is a group only for a - b ≥ 1
+        if mr.property not in C2_PROPERTIES:
+            raise Unexpressible(
+                f"property {mr.property} of a map out of a pointed set", "map"
+            )
+        return c2_set(t, s, ctx), False
+    a, comm = cell(kind, "sections", t, s, ctx)
+    if mot_sub(a) == "Set":
+        raise Unexpressible(
+            f"the map {map_id} out of a sheaf of sets has no Lean function yet",
+            "map",
+        )
+    return a, comm
+
+
+def _integers(d: dict[str, str]) -> dict[str, Ix]:
+    return {
+        n: int(x) if re.fullmatch(r"-?\d+", x) else Z(x) for n, x in d.items()
+    }
+
+
+# ---- the homomorphisms. Each reads the indices off the two cells as `cell` writes them; their conditions on the
+# indices follow from the statement's hypotheses.
+
+OMEGA = " (by omega)"
+# a Lean argument: a name, a number, or something in parentheses
+_ARG = r"(\([^()]*\)|\S+)"
+
+
+def _stab_classical(a: str, b: str) -> str | None:
+    """`stabClassical` (TauCeti.lean)."""
+    src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
+    dst = re.fullmatch(r"StableStem (.+)", b)
+    if src and dst:
+        return f"stabClassical {src[1]} {src[2]} ({dst[1].strip('()')})"
+    return None
+
+
+def _stab_c2(a: str, b: str) -> str:
+    """`c2Stab` (EquivariantStable.lean), into `C2StablePi s w` with s = a - p, w = b - q."""
+    indices, stable = a.removeprefix("C2Pi "), b.removeprefix("C2StablePi ")
+    return f"c2Stab {indices} {stable}{OMEGA * 4}"
+
+
+def _stab_motivic(a: str, b: str) -> str | None:
+    """`motivicStab` (MotivicStabilization.lean) of the sheaves of abelian groups, into `StablePi k s w` with
+    s = a - p, w = b - q. The group level (a = b + 1) has no map into the abelian sheaf yet."""
+    src = re.fullmatch(
+        r"\(UnstablePi (\S+) \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+        a,
+    )
+    dst = re.fullmatch(r"\(StablePi \S+ (.+)\)\.sections", b)
+    if src and dst:
+        return f"motivicStab {' '.join(src.groups())} {dst[1]}{OMEGA * 4}"
+    return None
+
+
+def _fixed_points_c2_stable(a: str, b: str) -> str | None:
+    """`c2StableFixedPoints` (EquivariantFixedPoints.lean), `C2StablePi s w →+ StableStem (s - w)`;
+    a target written otherwise is reached by the cast of stems."""
+    src = re.fullmatch(rf"C2StablePi {_ARG} {_ARG}", a)
+    dst = re.fullmatch(r"StableStem (.+)", b)
+    if not (src and dst):
+        return None
+    f = f"c2StableFixedPoints {src[1]} {src[2]}"
+    if dst[1] == f"({src[1]} - {src[2]})":
+        return f
+    return f"(StableStem.castHom (k' := {dst[1]}){OMEGA}).comp ({f})"
+
+
+def _completion(a: str, b: str) -> str | None:
+    """`etaleCompletion`, into the Bousfield–Kan completion (BousfieldKan.lean)."""
+    src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
+    dst = re.fullmatch(r"EtalePi (\S+) (\S+) (\S+)", b)
+    if src and dst and src.groups() == dst.groups()[1:]:
+        return f"etaleCompletion {' '.join(dst.groups())}"
+    return None
+
+
+def _unstable_realization(
+    a: str, b: str, field: str
+) -> tuple[str, str, re.Match[str]] | None:
+    """(`Grp` or nothing, p q a b, the sphere and degree of the target) for a motivic unstable cell over `field`
+    and a classical one (RealizationMaps.lean)."""
+    src = re.fullmatch(
+        rf"\(UnstablePi(Grp)? {field} \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+        a,
+    )
+    arg = r"(\(.+\)|\S+)"
+    dst = re.fullmatch(rf"Additive \(SpherePi {arg} {arg}\)", b)
+    if src and dst:
+        return src[1] or "", " ".join(src.groups()[1:]), dst
+    return None
+
+
+def _real_unstable(a: str, b: str) -> str | None:
+    hit = _unstable_realization(a, b, "ℝ")
+    if hit is None:
+        return None
+    grp, indices, dst = hit
+    conditions = OMEGA * (4 if grp else 3)
+    return f"motivicReal{grp} {indices} {dst[1]} {dst[2]}{conditions}"
+
+
+def _complex_unstable(a: str, b: str) -> str | None:
+    hit = _unstable_realization(a, b, "ℂ")
+    if hit is None:
+        return None
+    grp, indices, dst = hit
+    p, _, i, _ = indices.split(" ")
+    if grp or (dst[1], dst[2]) != (p, i):
+        return None
+    return f"motivicComplex {indices}{OMEGA * 2}"
+
+
+def _complex_stable(a: str, b: str) -> str | None:
+    """`motivicComplexStable` (StableRealization.lean)."""
+    src = re.fullmatch(rf"\(StablePi ℂ {_ARG} {_ARG}\)\.sections", a)
+    if src and b == f"StableStem {src[1]}":
+        return f"motivicComplexStable {src[1]} {src[2]}"
+    return None
+
+
+def _c2_stable_realization(a: str, b: str) -> str | None:
+    """`motivicC2Stable` (StableC2Realization.lean)."""
+    src = re.fullmatch(rf"\(StablePi ℝ {_ARG} {_ARG}\)\.sections", a)
+    if src and b == f"C2StablePi {src[1]} {src[2]}":
+        return f"motivicC2Stable {src[1]} {src[2]}"
+    return None
+
+
+MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
+    "stab_classical": _stab_classical,
+    "stab_c2": _stab_c2,
+    "stab_motivic": _stab_motivic,
+    "fixed_points_c2_stable": _fixed_points_c2_stable,
+    "completion": _completion,
+    "real_unstable": _real_unstable,
+    "complex_unstable": _complex_unstable,
+    "complex_stable": _complex_stable,
+    "c2_stable_realization": _c2_stable_realization,
+}
+# the maps defined between all their cells: two cells they do not fit are an error of the generator
+DEFINED_EVERYWHERE = ("stab_classical", "fixed_points_c2_stable", "completion")
+
+
+def map_term(map_id: str, a: str, b: str) -> str:
+    """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`, a real definition. A rule of a map
+    without one gets no statement."""
+    f = MAP_TERMS[map_id](a, b) if map_id in MAP_TERMS else None
+    if f is not None:
+        return f
+    if map_id in DEFINED_EVERYWHERE:
+        raise ValueError(f"{map_id} between unexpected cells: {a!r} → {b!r}")
+    raise Unexpressible(
+        f"the map {map_id} has no Lean definition between these cells", "map"
+    )

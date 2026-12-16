@@ -19,11 +19,14 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from . import lean as L
+from . import lean_terms as LT
 from .domain import Domain
 
 _AXIOM = re.compile(
@@ -261,6 +264,109 @@ def proof_state(proof: str | None) -> str:
     return "sorry" if proof.strip() == "sorry" else "edited"
 
 
+def _read(path: Path) -> str:
+    """A file's text, empty if there is none."""
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def _axioms(got: dict[str, Any]) -> dict[str, Any]:
+    """The axioms of a declaration, where the audit ran."""
+    return {"axioms": got["axioms"]} if "axioms" in got else {}
+
+
+def _statements(
+    blocks: list[L.Block],
+    lean_dir: Path,
+    needs: Needs,
+    uses: Uses,
+    audited: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """One row per generated statement, with its proof as the file holds it."""
+    proofs = {
+        f: L.proofs_in(_read(lean_dir / f.removeprefix("lean/")))
+        for f in {b.file for b in blocks}
+    }
+    rows = []
+    for b in blocks:
+        bind = f" {b.binders}" if b.binders else ""
+        head = f"theorem {b.key}{bind} :\n    {b.statement}"
+        proof = proofs[b.file].get(b.key)
+        state = proof_state(proof)
+        got = audited.get(b.key) or {}
+        rows.append(
+            {
+                "key": b.key,
+                "decl": L.decl(b),
+                "file": b.file,
+                "item": b.item,
+                "kind": b.item_kind,
+                "atlas": b.atlas,
+                "needs": needs(f"{b.binders} {b.statement}"),
+                "proof": state,
+                "audit": got.get("classification"),
+                "head": head,
+                "uses": uses(f"{head}\n{proof or ''}"),
+                **({"proof_text": proof} if state == "edited" else {}),
+                **_axioms(got),
+                **(
+                    {"doc": b.doc}
+                    if b.cell is None
+                    else {"cell": {k: dict(v) for k, v in b.cell.items()}}
+                ),
+            }
+        )
+    return rows
+
+
+def _companions(
+    lean_dir: Path, known: set[str], audited: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """The companions with what the audit says of them.
+
+    An id that is not an item of this data is listed, not linked (test fixtures have fewer items;
+    tests/test_lean_report.py checks that the real data has none)."""
+    return [
+        {
+            **c,
+            "unknown": [i for i in c["items"] if i not in known],
+            "items": [i for i in c["items"] if i in known],
+            "file": f"lean/{COMPANIONS}",
+            "audit": got.get("classification"),
+            **_axioms(got),
+        }
+        for c in companions(_read(lean_dir / COMPANIONS))
+        for got in [audited.get(c["name"]) or {}]
+    ]
+
+
+def _count(rows: Iterable[dict[str, Any]], key: str) -> dict[str, int]:
+    """How many rows have each value of `key`, the most frequent first."""
+    n = Counter(r[key] for r in rows)
+    return dict(sorted(n.items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+def _placeholders(
+    phs: list[Placeholder], needs: Needs, statements: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """The placeholders with the statements that need them, the most needed first."""
+    rows = []
+    for p in phs:
+        users = [s for s in statements if p.name in s["needs"]]
+        rows.append(
+            {
+                "name": p.name,
+                "decl": f"AtlasOfSpheres.{p.name}",
+                "doc": p.doc,
+                "section": p.section,
+                # set for an axiom that only gives its group a group structure
+                "instance_of": sorted(needs.instance_of.get(p.name, set())),
+                "statements": len(users),
+                "items": _count(users, "item"),
+            }
+        )
+    return sorted(rows, key=lambda r: (-r["statements"], r["name"]))
+
+
 def report(
     dom: Domain,
     plain: dict[str, Any],
@@ -268,74 +374,15 @@ def report(
     audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Everything the /lean/ page and the item pages show of the Lean track."""
+    audit = audit or {}
+    audited = audit.get("entries") or {}
     blocks, skipped = L.inventory(dom, plain)
-    phs = core_placeholders(
-        (lean_dir / "AtlasOfSpheres" / "Core.lean").read_text(encoding="utf-8")
-    )
+    core = lean_dir / "AtlasOfSpheres" / "Core.lean"
+    phs = core_placeholders(core.read_text(encoding="utf-8"))
     needs = Needs(phs)
-    adapter_path = lean_dir / ADAPTER
-    adapter = (
-        adapter_decls(adapter_path.read_text(encoding="utf-8"))
-        if adapter_path.exists()
-        else {}
-    )
-    uses = Uses(adapter)
-    proofs: dict[str, dict[str, str]] = {}
-    audited = (audit or {}).get("entries") or {}
-    statements = []
-    for b in blocks:
-        rel = b.file.removeprefix("lean/")
-        if rel not in proofs:
-            path = lean_dir / rel
-            proofs[rel] = (
-                L.proofs_in(path.read_text(encoding="utf-8"))
-                if path.exists()
-                else {}
-            )
-        bind = f" {b.binders}" if b.binders else ""
-        head = f"theorem {b.key}{bind} :\n    {b.statement}"
-        proof = proofs[rel].get(b.key)
-        got = audited.get(b.key) or {}
-        st: dict[str, Any] = {
-            "key": b.key,
-            "decl": L.decl(b),
-            "file": b.file,
-            "item": b.item,
-            "kind": b.item_kind,
-            "atlas": b.atlas,
-            "needs": needs(f"{b.binders} {b.statement}"),
-            "proof": proof_state(proof),
-            "audit": got.get("classification"),
-            "head": head,
-            "uses": uses(f"{head}\n{proof or ''}"),
-        }
-        if proof_state(proof) == "edited":
-            st["proof_text"] = proof
-        if "axioms" in got:
-            st["axioms"] = got["axioms"]
-        if b.cell is not None:
-            st["cell"] = {k: dict(v) for k, v in b.cell.items()}
-        else:
-            st["doc"] = b.doc
-        statements.append(st)
-    known = {b.item for b in blocks} | {s.item for s in skipped}
-    comp_path = lean_dir / COMPANIONS
-    comps = (
-        companions(comp_path.read_text(encoding="utf-8"))
-        if comp_path.exists()
-        else []
-    )
-    audited_comps = (audit or {}).get("companions") or {}
-    for c in comps:
-        # an id that is not an item of this data is listed, not linked (test fixtures have fewer
-        # items; tests/test_lean_report.py checks that the real data has none)
-        c["unknown"] = [i for i in c["items"] if i not in known]
-        c["items"] = [i for i in c["items"] if i in known]
-        c["file"] = f"lean/{COMPANIONS}"
-        got = audited_comps.get(c["name"]) or {}
-        c["audit"] = got.get("classification")
-        if "axioms" in got:
-            c["axioms"] = got["axioms"]
+    adapter = adapter_decls(_read(lean_dir / ADAPTER))
+    statements = _statements(blocks, lean_dir, needs, Uses(adapter), audited)
+    used = {name for s in statements for name in s["uses"]}
     skips = [
         {
             "key": s.key,
@@ -347,29 +394,6 @@ def report(
         }
         for s in skipped
     ]
-
-    def count(xs: list[dict[str, Any]], k: str) -> dict[str, int]:
-        out: dict[str, int] = {}
-        for x in xs:
-            out[x[k]] = out.get(x[k], 0) + 1
-        return dict(sorted(out.items(), key=lambda kv: (-kv[1], kv[0])))
-
-    ph_rows: list[dict[str, Any]] = []
-    for p in phs:
-        users = [s for s in statements if p.name in s["needs"]]
-        ph_rows.append(
-            {
-                "name": p.name,
-                "decl": f"AtlasOfSpheres.{p.name}",
-                "doc": p.doc,
-                "section": p.section,
-                # set for an axiom that only gives its group a group structure
-                "instance_of": sorted(needs.instance_of.get(p.name, set())),
-                "statements": len(users),
-                "items": count(users, "item"),
-            }
-        )
-    ph_rows.sort(key=lambda r: (-r["statements"], r["name"]))
     with_ph = sum(1 for s in statements if s["needs"])
     return {
         "toolchain": toolchain(lean_dir),
@@ -379,18 +403,18 @@ def report(
             "skipped": len(skips),
             "with_placeholders": with_ph,
             "mathlib_only": len(statements) - with_ph,
-            "by_atlas": count(statements, "atlas"),
-            "by_kind": count(statements, "kind"),
-            "skipped_by_category": count(skips, "category"),
-            "proof": count(statements, "proof"),
-            "audit": count([s for s in statements if s["audit"]], "audit"),
+            "by_atlas": _count(statements, "atlas"),
+            "by_kind": _count(statements, "kind"),
+            "skipped_by_category": _count(skips, "category"),
+            "proof": _count(statements, "proof"),
+            "audit": _count((s for s in statements if s["audit"]), "audit"),
             "files": len({s["file"] for s in statements}),
         },
         "categories": {
-            c: L.SKIP_CATEGORIES[c]
+            c: LT.SKIP_CATEGORIES[c]
             for c in sorted({s.category for s in skipped})
         },
-        "placeholders": ph_rows,
+        "placeholders": _placeholders(phs, needs, statements),
         # the adapter's declarations that some statement uses, in file order
         "adapter": {
             "file": f"lean/{ADAPTER}",
@@ -399,11 +423,15 @@ def report(
                 for n, d in sorted(
                     adapter.items(), key=lambda kv: kv[1]["line"]
                 )
-                if any(n in s["uses"] for s in statements)
+                if n in used
             },
         },
         "statements": statements,
         "skipped": skips,
         # placeholder-free statements of the values, on TauCeti's definitions (SPEC §5.6)
-        "companions": comps,
+        "companions": _companions(
+            lean_dir,
+            {b.item for b in blocks} | {s.item for s in skipped},
+            audit.get("companions") or {},
+        ),
     }

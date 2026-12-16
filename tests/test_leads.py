@@ -35,7 +35,7 @@ from leads.model import (
 )
 from leads.net import FetchError, PoliteFetcher, ReplayFetcher
 from leads.profile import Keyword, Profile, lean_words, normalize
-from lit import title_key
+from literature.names import title_key
 
 ROOT = Path(__file__).resolve().parents[1]
 FX = ROOT / "tests" / "fixtures" / "leads"

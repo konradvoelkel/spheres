@@ -12,6 +12,7 @@ steps and the sphere (for 16-32 px).
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import sys
 from pathlib import Path
@@ -109,10 +110,10 @@ def tome(
         out.append(
             f'<line x1="{f(bx - 0.6)}" y1="{f(y + 1.5)}" x2="{f(bx - 0.6)}" y2="{f(y + h - 1.5)}" stroke="{GILT}" stroke-width="1"/>'
         )
-    for yy in (y + 3, y + h - 3):
-        out.append(
-            f'<line x1="{f(bands[1] + 3)}" y1="{f(yy)}" x2="{f(bands[2] - 3)}" y2="{f(yy)}" stroke="{GILT}" stroke-width="1"/>'
-        )
+    out += [
+        f'<line x1="{f(bands[1] + 3)}" y1="{f(yy)}" x2="{f(bands[2] - 3)}" y2="{f(yy)}" stroke="{GILT}" stroke-width="1"/>'
+        for yy in (y + 3, y + h - 3)
+    ]
     out.append(
         rect(x + w * 0.38, y + h * 0.32, w * 0.24, h * 0.36, rx=1.0, fill=GILT)
     )
@@ -130,10 +131,10 @@ def book(
         rect(x, y, w, h, rx=h * 0.12, fill=colour, stroke=INK, stroke_width=sw)
     ]
     if detail and w > 22:
-        for bx in (x + 5, x + w - 5):
-            out.append(
-                f'<line x1="{f(bx)}" y1="{f(y + 2.5)}" x2="{f(bx)}" y2="{f(y + h - 2.5)}" stroke="{PAGES}" stroke-width="1.6" opacity=".75"/>'
-            )
+        out += [
+            f'<line x1="{f(bx)}" y1="{f(y + 2.5)}" x2="{f(bx)}" y2="{f(y + h - 2.5)}" stroke="{PAGES}" stroke-width="1.6" opacity=".75"/>'
+            for bx in (x + 5, x + w - 5)
+        ]
         if j % 3 == 0:
             out.append(
                 rect(
@@ -230,7 +231,7 @@ def staircase(
             ]
             + [xr]
         )
-        for a, b in zip(cuts, cuts[1:], strict=False):
+        for a, b in itertools.pairwise(cuts):
             out += DRAW[kind](a, top, b - a, h, count[kind], detail)
             count[kind] += 5 if kind == "book" and detail else 1
     return out, corners
@@ -244,10 +245,10 @@ def globe(
         f'<g transform="rotate({f(tilt)} {f(cx)} {f(cy)})" fill="none" stroke="{BRAND}" stroke-width="{f(sw * 0.62)}">'
     ]
     if lines >= 2:
-        for phi in (30, 60):
-            g.append(
-                f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(r * math.sin(math.radians(phi)))}" ry="{f(r)}"/>'
-            )
+        g += [
+            f'<ellipse cx="{f(cx)}" cy="{f(cy)}" rx="{f(r * math.sin(math.radians(phi)))}" ry="{f(r)}"/>'
+            for phi in (30, 60)
+        ]
         g.append(
             f'<line x1="{f(cx)}" y1="{f(cy - r)}" x2="{f(cx)}" y2="{f(cy + r)}"/>'
         )

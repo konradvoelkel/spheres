@@ -6,15 +6,16 @@ and expressions that Hypothesis generates over the atlas's own vocabulary.
 
 from __future__ import annotations
 
+import contextlib
 import random
 from pathlib import Path
 
 import deal
 import pytest
 from atlas import terms as T
+from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, MAPS, transform
-from atlas.model import STATUS_ORDER, VERIF_ORDER, weaker
 from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
@@ -195,10 +196,8 @@ def test_compiled_expressions_read_only_allowed_names(
 ) -> None:
     f = compile_expr(src, frozenset(NAMES))  # the contract checks the names
     full = {n: env.get(n, 1) for n in NAMES}
-    try:
+    with contextlib.suppress(ZeroDivisionError):
         f(full)
-    except ZeroDivisionError:
-        pass
 
 
 @given(st.sampled_from(["__import__('os')", "x.y", "f(1)", "[1]", "1.5"]))
@@ -215,8 +214,8 @@ def cells(
 ) -> st.SearchStrategy[tuple[dict[str, int], dict[str, int]]]:
     k = KINDS[kind]
     return st.tuples(
-        st.fixed_dictionaries({n: small for n in k.target}),
-        st.fixed_dictionaries({n: small for n in k.source}),
+        st.fixed_dictionaries(dict.fromkeys(k.target, small)),
+        st.fixed_dictionaries(dict.fromkeys(k.source, small)),
     ).filter(lambda ts: k.valid(*ts))
 
 

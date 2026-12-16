@@ -5,8 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from atlas import domain
+from atlas.candidates import STATUS_ORDER, weaker
 from atlas.kinds import cell_key
-from atlas.model import STATUS_ORDER, Atlas, weaker
+from atlas.model import Atlas
 from conftest import ValidateCodes, minimal
 
 

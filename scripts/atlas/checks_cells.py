@@ -1,0 +1,374 @@
+"""Checks of the values on one cell: entries, table cells and families against each other and against the rules that
+speak of the cell (SPEC §2.4, §13.11)."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Iterable
+from typing import Any
+
+from . import terms as T
+from .candidates import Candidate, same_localization
+from .coefficients import loc_key
+from .compare import compare_values, localized_differs
+from .expr import ExprError, compile_expr
+from .findings import Finding, Findings, Path, items
+from .kinds import KINDS
+from .model import Atlas
+
+# A value as the data give it: the candidate, its path and the item it belongs to.
+Value = tuple[Candidate, Path, dict[str, Any]]
+# The candidates of every family or rule, by its id.
+ById = dict[str, list[Candidate]]
+
+
+def _explicit(A: Atlas, d: dict[str, Any]) -> list[Value]:
+    """The values of the entries in force and of the table cells."""
+    index = {e.get("id"): i for i, e in items(d, "entries")}
+    entries = [
+        (A.entry_candidate(e), ("entries", index[e["id"]]), e)
+        for e in A.active_entries()
+    ]
+    cells = [
+        (c, ("tables", i, "cells", j), tb)
+        for i, tb in items(d, "tables")
+        for j, c in enumerate(A.table_candidates(tb))
+    ]
+    return [*entries, *cells]
+
+
+def check_cells(A: Atlas, d: dict[str, Any]) -> Findings:
+    explicit = _explicit(A, d)
+    yield from _same_cell_twice(explicit)
+    yield from _against_each_other(A, explicit)
+    yield from _implication_bases(A, d)
+    try:
+        families = {
+            f["id"]: A.family_candidates(f) for f in A.families.values()
+        }
+        vanishing = {
+            r["id"]: A.vanishing_candidates(r)
+            for r in A.rules.values()
+            if r.get("kind") == "vanishing"
+        }
+    except (ExprError, KeyError) as ex:
+        yield Finding("E050", f"expansion failed: {ex}")
+        return
+    yield from _nonzero_against_zero(A, explicit, families, vanishing)
+    yield from _without_cells(A, families, vanishing)
+    by_cell = _by_cell(c for cs in families.values() for c in cs)
+    for value in explicit:
+        yield from _against_vanishing(A, value)
+        yield from _against_families(A, value, by_cell[value[0].pos])
+
+
+def _by_cell(
+    cands: Iterable[Candidate],
+) -> defaultdict[tuple[Any, ...], list[Candidate]]:
+    out = defaultdict(list)
+    for c in cands:
+        out[c.pos].append(c)
+    return out
+
+
+def _same_cell_twice(explicit: list[Value]) -> Findings:
+    """E060. An announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them."""
+    seen: dict[tuple[Any, ...], str] = {}
+    for c, P, it in explicit:
+        key = (
+            c.pos,
+            it["base"]["id"],
+            loc_key(c.localization),
+            c.status == "announced",
+        )
+        if key in seen:
+            yield Finding(
+                "E060",
+                f"same cell, base and level as {seen[key]!r}; use `supersedes`",
+                P,
+            )
+        else:
+            seen[key] = c.origin_id
+
+
+def _against_each_other(A: Atlas, explicit: list[Value]) -> Findings:
+    """W043, W068: two values of one cell on a shared base."""
+    by_cell: defaultdict[tuple[Any, ...], list[Value]] = defaultdict(list)
+    for value in explicit:
+        by_cell[value[0].pos].append(value)
+    for group in by_cell.values():
+        for i, (c, P, _) in enumerate(group):
+            for other, _, _ in group[:i]:
+                if not set(c.bases) & set(other.bases):
+                    continue
+                says = f"{other.origin_id!r} says {other.plain!r}, here {c.plain!r}; "
+                if same_localization(c.localization, other.localization):
+                    announced = (c.status == "announced") != (
+                        other.status == "announced"
+                    )
+                    if (
+                        announced
+                        and compare_values(
+                            A, c.term, c.plain, other.term, other.plain
+                        )
+                        == "different"
+                    ):
+                        yield Finding(
+                            "W043",
+                            says + "one of them is only announced",
+                            (*P, "value"),
+                        )
+                elif localized_differs(A, c, other):
+                    yield Finding(
+                        "W068",
+                        says + "they differ after localizing",
+                        (*P, "value"),
+                    )
+
+
+def _implication_bases(A: Atlas, d: dict[str, Any]) -> Findings:
+    """E064: the base of an implication is one its entry holds over."""
+    index = {e.get("id"): i for i, e in items(d, "entries")}
+    for e in A.active_entries():
+        base = e["base"]
+        holds_over = A.applicable_bases(base, e["atlas"])
+        for j, im in enumerate(e.get("implications") or []):
+            at = im.get("at_base")
+            if at and at in A.bases and at not in holds_over:
+                yield Finding(
+                    "E064",
+                    f"at_base {at!r} is not a specialization of {base['id']!r} "
+                    f"meeting {base.get('requires', [])}",
+                    ("entries", index[e["id"]], "implications", j, "at_base"),
+                )
+
+
+def _nonzero_against_zero(
+    A: Atlas, explicit: list[Value], families: ById, vanishing: ById
+) -> Findings:
+    """E094: an open value bounded `nonzero` (SPEC §2.3.1) on a cell where an entry, table cell,
+    family or vanishing rule says 0, on a shared base and in the same localization."""
+    family_index = {fid: i for i, fid in enumerate(A.families)}
+    placed = [(c, (*P, "value")) for c, P, _ in explicit]
+    placed += [
+        (c, ("families", family_index[fid], "value"))
+        for fid, cs in families.items()
+        for c in cs
+    ]
+    vanish = [c for cs in vanishing.values() for c in cs]
+    zeros = _by_cell(c for c in [*(c for c, _ in placed), *vanish] if c.zero)
+    for c, P in placed:
+        if not (c.bounds or {}).get("nonzero"):
+            continue
+        for z in zeros[c.pos]:
+            if same_localization(z.localization, c.localization) and set(
+                z.bases
+            ) & set(c.bases):
+                yield Finding(
+                    "E094",
+                    f"{c.origin_id!r} is bounded nonzero, but {z.origin_id!r} says 0 here",
+                    (*P, "bounds", "nonzero"),
+                )
+                break
+
+
+def _without_cells(A: Atlas, families: ById, vanishing: ById) -> Findings:
+    """W052: a family or rule that says nothing inside the display window."""
+    for i, fid in enumerate(A.families):
+        if not families[fid]:
+            yield Finding(
+                "W052",
+                f"family {fid!r} has no cell in the display window",
+                ("families", i),
+            )
+    rules = list(A.rules)
+    regions = [
+        r["id"]
+        for r in A.rules.values()
+        if r.get("kind") in ("exponent", "direct_sum", "base_change")
+        and not A.region(r)
+    ]
+    for rid in [*regions, *(rid for rid, cs in vanishing.items() if not cs)]:
+        yield Finding(
+            "W052",
+            f"rule {rid!r} has no cell in the display window",
+            ("rules", rules.index(rid)),
+        )
+
+
+def _against_vanishing(A: Atlas, value: Value) -> Findings:
+    """E061: a nonzero value where a vanishing rule says 0."""
+    c, P, it = value
+    if c.zero:
+        return
+    k = KINDS[A.kind(c.atlas)]
+    coords = k.coords(c.target, c.source)
+    for r in A.rules.values():
+        if r.get("kind") != "vanishing" or r["atlas"] != c.atlas:
+            continue
+        loc = A.localization(r)
+        if loc and not same_localization(loc, c.localization):
+            continue  # a localized group may vanish where the integral one does not
+        if (c.localization or {}).get("eta") and not loc:
+            continue  # 0 is not assumed to complete at η to 0 (SPEC §13.29)
+        if it["base"]["id"] in A.applicable_bases(
+            r["base"], r["atlas"]
+        ) and compile_expr(r["where"], k.vanishing_names)(coords):
+            yield Finding(
+                "E061",
+                f"nonzero value where rule {r['id']!r} says 0",
+                (*P, "value"),
+            )
+
+
+def _against_families(
+    A: Atlas, value: Value, families: list[Candidate]
+) -> Findings:
+    """E062, W063, W066, W068: a value beside the family values of its cell, on its own base."""
+    c, P, it = value
+    for fc in families:
+        if it["base"]["id"] not in fc.bases:
+            continue
+        says = f"family {fc.origin_id!r} says {fc.plain!r}, here {c.plain!r}"
+        code = None
+        if not same_localization(fc.localization, c.localization):
+            if localized_differs(A, fc, c):
+                code = "W068"
+                says += "; they differ after localizing"
+        elif fc.zero != c.zero:
+            code = "E062"
+        else:
+            how = compare_values(A, fc.term, fc.plain, c.term, c.plain)
+            code = {"different": "W063", "incomparable": "W066"}.get(how)
+        if code:
+            yield Finding(code, says, (*P, "value"))
+
+
+# ---- exponent rules
+
+
+def check_exponents(A: Atlas, d: dict[str, Any]) -> Findings:
+    """E069: a value whose p-primary part has a summand Z/p^f with f > e inside the region of an
+    exponent rule `p^e` (SPEC §2.4.1). Checked against entries, table cells and family values on
+    a base the rule applies to. A value completed at q has no p-part for p != q; a rule completed
+    at q speaks only of q; an inverted characteristic is not checked (the prime is unknown).
+    E056: a free, p-adic, ℓ-adic or rational summand inside the region of a rule with an unnamed
+    bound (the groups there are torsion); checked whatever the localizations, since completing,
+    rationalizing or inverting a prime keeps a torsion group torsion (or makes it 0)."""
+    rules = [
+        (i, r)
+        for i, r in enumerate(A.rules.values())
+        if r.get("kind") == "exponent"
+    ]
+    if not rules:
+        return
+    values = _explicit(A, d)
+    for i, fam in items(d, "families"):
+        try:
+            values += [
+                (c, ("families", i), fam) for c in A.family_candidates(fam)
+            ]
+        except (ExprError, KeyError):
+            continue  # check_cells reports the expansion
+    for i, r in rules:
+        try:
+            if (r.get("exponent") or {}).get("bound") == "unnamed":
+                yield from _unnamed_bound(A, r, values)
+            else:
+                yield from _named_bound(A, r, values, ("rules", i))
+        except ExprError:
+            continue  # check_expressions reports it
+
+
+def _in_region(
+    A: Atlas, r: dict[str, Any], values: list[Value]
+) -> list[tuple[Candidate, T.NF, Path]]:
+    """The values that are terms, on a base of the rule and inside its region, in normal form."""
+    k = KINDS[A.kind(r["atlas"])]
+    where = compile_expr(r["where"], k.vanishing_names)
+    bases = A.applicable_bases(r["base"], r["atlas"])
+    out = []
+    for c, P, it in values:
+        if (
+            c.atlas == r["atlas"]
+            and it["base"]["id"] in bases
+            and c.term is not None
+            and where(k.coords(c.target, c.source))
+        ):
+            try:
+                nf = T.normalize(c.term, A.voc)
+            except (T.TermError, ExprError):
+                continue
+            out.append((c, nf, (*P, "value")))
+    return out
+
+
+def _at_a_prime(loc: dict[str, Any] | None) -> bool:
+    """Integral, or completed at one prime; an η-completion may add η-adic summands (SPEC §13.29)."""
+    return not loc or (loc.get("kind") == "completion" and not loc.get("eta"))
+
+
+def _named_bound(
+    A: Atlas, r: dict[str, Any], values: list[Value], RP: Path
+) -> Findings:
+    """E069 for one exponent rule, E050 where its exponent is negative."""
+    rule_loc = A.localization(r)
+    if not _at_a_prime(rule_loc):
+        return
+    k = KINDS[A.kind(r["atlas"])]
+    negative = [
+        k.group_tex(t, s)
+        for t, s in A.region(r)
+        if (A.exponent_of(r, t, s)[1] or 0) < 0
+    ]
+    if negative:
+        yield Finding(
+            "E050",
+            f"exponent < 0 at {negative[0]}",
+            (*RP, "exponent", "power"),
+        )
+        return
+    for c, nf, P in _in_region(A, r, values):
+        if not _at_a_prime(c.localization):
+            continue
+        try:
+            primes, e = A.exponent_of(r, c.target, c.source)
+        except ExprError:
+            continue
+        ps = primes if isinstance(primes, list) else _torsion_primes(nf, primes)
+        for loc in (rule_loc, c.localization):
+            if loc:
+                ps = [p for p in ps if p == loc["at"]]
+        for p in ps:
+            f = T.p_exponent(nf, p)
+            if e is not None and f > e:
+                yield Finding(
+                    "E069",
+                    f"{c.plain!r} has the summand Z/{p**f}; rule {r['id']!r} "
+                    f"says {p}^{e} kills its {p}-primary part",
+                    P,
+                )
+
+
+def _torsion_primes(nf: T.NF, which: str) -> list[int]:
+    """The primes of the known torsion of a normal form; without 2 for 'odd'."""
+    top = max(nf.torsion, default=1)
+    return [
+        p
+        for p in range(2 if which == "all" else 3, top + 1)
+        if T.is_prime(p) and any(q % p == 0 for q in nf.torsion)
+    ]
+
+
+def _unnamed_bound(
+    A: Atlas, r: dict[str, Any], values: list[Value]
+) -> Findings:
+    """E056 for one exponent rule with an unnamed bound (SPEC §2.4.1)."""
+    for c, nf, P in _in_region(A, r, values):
+        if nf.rank or nf.lrank or nf.padic or nf.qrank:
+            yield Finding(
+                "E056",
+                f"{c.plain!r} has a summand that is not torsion; rule {r['id']!r} says "
+                "some N kills every group there",
+                P,
+            )

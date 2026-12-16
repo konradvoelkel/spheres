@@ -121,6 +121,44 @@ def _said(
     return sorted(set(maps_)), iso
 
 
+def _rate(
+    cell: dict[str, Any],
+    value: dict[str, Any] | None,
+    neighbours: int,
+    said: tuple[list[str], bool],
+    base: str,
+    size: int,
+) -> tuple[float, dict[str, Any]]:
+    """How promising an unknown cell is over a base, and what its row says about it."""
+    maps, iso = said
+    bounded = bool(cell.get("constraints")) or bool(
+        value and value.get("latex") not in (None, "?")
+    )
+    score = (
+        3.0 * neighbours
+        + 1.5 * min(len(maps), 2)
+        + 2.0 * bounded
+        + (1.0 if value else 0.0)
+        + (1.5 if base in MAIN_BASES else 0.0)
+        - 0.12 * size
+    )
+    why = []
+    if neighbours:
+        why.append(f"{neighbours} known neighbour{'s' * (neighbours > 1)}")
+    if maps:
+        why.append("values from " + ", ".join(maps[:3]))
+    if bounded:
+        why.append("bound or constraint recorded")
+    if value:
+        why.append(f"recorded {value['status'].replace('_', ' ')}")
+    return score, {
+        "kind": "derivable" if iso else ("open" if value else "empty"),
+        "value": value.get("plain") if value else None,
+        "score": round(score, 2),
+        "why": "; ".join(why) or "inside the window, nothing near",
+    }
+
+
 def frontier(
     bundle: dict[str, Any],
     atlases: Iterable[str] | None = None,
@@ -153,52 +191,29 @@ def frontier(
             unknown = [b for b in abases if (pk, x, y) not in known[b]]
             if not unknown:
                 continue
-            best: dict[str, Any] | None = None
+            rated = []
             for base in unknown:
-                v = _value(c, base)
                 adj = sum(
                     (pk, x + dx, y + dy) in known[base]
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                 )
-                maps, iso = _said(c, base, anc, vmaps)
-                bounded = bool(c.get("constraints")) or bool(
-                    v and v.get("latex") not in (None, "?")
+                said = _said(c, base, anc, vmaps)
+                score, row = _rate(
+                    c, _value(c, base), adj, said, base, abs(x) + abs(y)
                 )
-                size = abs(x) + abs(y)
-                score = (
-                    3.0 * adj
-                    + 1.5 * min(len(maps), 2)
-                    + 2.0 * bounded
-                    + (1.0 if v else 0.0)
-                    + (1.5 if base in MAIN_BASES else 0.0)
-                    - 0.12 * size
-                )
-                if best is None or score > best["score"]:
-                    why = []
-                    if adj:
-                        why.append(f"{adj} known neighbour{'s' * (adj > 1)}")
-                    if maps:
-                        why.append("values from " + ", ".join(maps[:3]))
-                    if bounded:
-                        why.append("bound or constraint recorded")
-                    if v:
-                        why.append(f"recorded {v['status'].replace('_', ' ')}")
-                    best = {
-                        "cell": cell_label(a["id"], base, c),
-                        "atlas": a["id"],
-                        "base": base,
-                        "bases": unknown,
-                        "group_tex": c["group_tex"],
-                        "kind": "derivable"
-                        if iso
-                        else ("open" if v else "empty"),
-                        "value": v.get("plain") if v else None,
-                        "score": round(score, 2),
-                        "why": "; ".join(why)
-                        or "inside the window, nothing near",
-                    }
-            assert best is not None
-            rows.append(best)
+                rated.append((score, base, row))
+            # of equally promising bases the first one
+            _, base, row = max(rated, key=lambda r: r[0])
+            rows.append(
+                {
+                    "cell": cell_label(a["id"], base, c),
+                    "atlas": a["id"],
+                    "base": base,
+                    "bases": unknown,
+                    "group_tex": c["group_tex"],
+                    **row,
+                }
+            )
     rows.sort(key=lambda r: (-r["score"], r["cell"]))
     return rows
 

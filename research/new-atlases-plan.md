@@ -155,7 +155,7 @@ would each fill a whole column.
 | G6 | SO(n) for 16 ≤ i ≤ 29, with π₂₈(SO(11)) as an open entry | L | the two candidates are shown with their source |
 | G7 | Motivic SLₙ and Sp₂ₙ | L | the statements of §3.4 are entries; the row SL₂ is an isomorphism to the S^{3,2} page |
 
-G2 is what adding an atlas takes today: `kinds.py`, `lean.py`, the schema's enums, `checks.py`, `model.py`, `build_browser_data.py`,
+G2 is what adding an atlas takes today: `kinds.py`, `lean.py`, `lean_terms.py`, `lean_maps.py`, the schema's enums, `checks_*.py`, `model.py`, `build_browser_data.py`,
 `frontier.py`, `web/build.mjs`, `web/lib/signs.mjs`, the browser tests. SPEC §13.16 (the η-periodic atlas) is the precedent.
 
 ## 4. Pilot 2: Ext over the Steenrod algebra in Lean

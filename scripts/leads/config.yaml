@@ -32,7 +32,7 @@ authors:
 citation_ignore: [Hopf1931, MilnorMoore1965, KervaireMilnor1963, Adams1963, Adams1966, Browder1969,
                   Serre1951, Serre1953, Quillen1971]
 
-# A phrase, its weight (1-3), and the atlases it points to. Matched on lit.title_key normal forms
+# A phrase, its weight (1-3), and the atlases it points to. Matched on literature.names.title_key normal forms
 # (LaTeX, Unicode and ASCII spellings agree), as whole words, in the title (weight x2) and the abstract.
 keywords:
   - {term: homotopy groups of spheres, weight: 3}

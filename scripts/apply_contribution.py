@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas.contrib import ContributionError, apply  # noqa: E402
+from atlas.contrib import ContributionError, apply
 
 ROOT = Path(__file__).resolve().parents[1]
 

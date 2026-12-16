@@ -8,12 +8,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from atlas.candidates import Candidate, Table
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, Idx, cell_key, transform
-from atlas.model import Atlas, Candidate
+from atlas.model import Atlas
 from conftest import ATLAS, ROOT, SCHEMA, real_atlas, real_plain, real_table
-
-Table = dict[tuple[Any, ...], dict[str, Any]]
 
 
 @pytest.fixture(scope="module")
@@ -76,7 +75,7 @@ def test_cli_exit_codes(tmp_path: Path) -> None:
     v = [sys.executable, str(ROOT / "scripts/validate_atlas.py")]
     assert (
         subprocess.run(
-            v + [str(tmp_path / "missing.yaml"), str(SCHEMA)],
+            [*v, str(tmp_path / "missing.yaml"), str(SCHEMA)],
             capture_output=True,
         ).returncode
         == 2
@@ -84,7 +83,7 @@ def test_cli_exit_codes(tmp_path: Path) -> None:
     bad = tmp_path / "bad.yaml"
     bad.write_text("schema_version: 9\n")
     r = subprocess.run(
-        v + [str(bad), str(SCHEMA), "--format", "github"],
+        [*v, str(bad), str(SCHEMA), "--format", "github"],
         capture_output=True,
         text=True,
     )
@@ -283,13 +282,13 @@ def test_transforms() -> None:
 
 def test_an_etale_value_against_its_completion_is_checked() -> None:
     """W065 also compares an étale cell with the completion of its classical cell."""
-    from atlas.checks import check_maps_agree
+    from atlas.checks_maps import check_maps_agree
 
     plain = real_plain()
-    assert check_maps_agree(Atlas(plain)) == []
+    assert list(check_maps_agree(Atlas(plain))) == []
     fam = next(f for f in plain["families"] if f["id"] == "etale_s1_aspherical")
     fam["value"] = {"latex": r"\mathbb{Z}_\ell", "plain": "Z_l"}
-    found = check_maps_agree(Atlas(plain))
+    found = list(check_maps_agree(Atlas(plain)))
     assert found and {f.code for f in found} == {"W065"}
     assert "ℓ-completion by bousfield_kan_completion" in found[0].message
 
@@ -298,7 +297,8 @@ def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
     """The cells the note `hopf_fibration_splittings` checked by hand: each integral value of
     pi_i(S^4), 6 <= i <= 26, and pi_i(S^8), 26 <= i <= 30, is the sum of its two summands
     (SPEC §2.4.2); the rule finds no conflict and fills only cells without a value."""
-    from atlas.checks import check_direct_sums, compare_values
+    from atlas.checks_maps import check_direct_sums
+    from atlas.compare import compare_values
 
     base = atlas.resolve(atlas.base_candidates())
     r = atlas.rules["hopf_splitting_s4_s8"]
@@ -319,7 +319,7 @@ def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
             d["plain"],
         )
         assert how == "equal", (n, i, have["plain"], d["plain"])
-    assert check_direct_sums(atlas) == []
+    assert list(check_direct_sums(atlas)) == []
     derived = [c for c in atlas.candidates() if c.origin_id == r["id"]]
 
     def free(c: Any) -> bool:

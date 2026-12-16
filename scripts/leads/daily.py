@@ -15,7 +15,7 @@ from typing import Any
 
 from atlas.loader import load_rt, to_plain
 from jsonschema import Draft202012Validator
-from lit import title_key
+from literature.names import title_key
 from ruamel.yaml import YAML
 
 from . import sources
@@ -91,11 +91,11 @@ def schema_errors(text: str, schema_path: Path = SCHEMA) -> list[str]:
     v = Draft202012Validator(
         json.loads(schema_path.read_text(encoding="utf-8"))
     )
-    out = []
-    for i, line in enumerate(text.splitlines(), 1):
-        for e in v.iter_errors(json.loads(line)):
-            out.append(f"line {i}: {'/'.join(map(str, e.path))}: {e.message}")
-    return out
+    return [
+        f"line {i}: {'/'.join(map(str, e.path))}: {e.message}"
+        for i, line in enumerate(text.splitlines(), 1)
+        for e in v.iter_errors(json.loads(line))
+    ]
 
 
 def run_day(
@@ -142,16 +142,17 @@ def run_day(
 
 def write_atomic(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    fd, name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    tmp = Path(name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(text)
             fh.flush()
             os.fsync(fh.fileno())
-        os.chmod(tmp, 0o640)
-        os.replace(tmp, path)
+        tmp.chmod(0o640)
+        tmp.replace(path)
     except BaseException:
-        Path(tmp).unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
         raise
 
 

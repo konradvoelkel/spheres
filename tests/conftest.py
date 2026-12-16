@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 if TYPE_CHECKING:
+    from atlas.candidates import Table
     from atlas.model import Atlas
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ def _cache_key() -> str:
 def _shared(name: str, make: Callable[[], Any]) -> Any:
     TEST_CACHE.mkdir(parents=True, exist_ok=True)
     f = TEST_CACHE / f"{name}-{_cache_key()}.pickle"
-    with open(TEST_CACHE / f"{name}.lock", "w") as lock:
+    with (TEST_CACHE / f"{name}.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if f.exists():
             return pickle.loads(f.read_bytes())
@@ -53,7 +54,7 @@ def _shared(name: str, make: Callable[[], Any]) -> Any:
             old.unlink(missing_ok=True)
         tmp = f.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_bytes(pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL))
-        os.replace(tmp, f)
+        tmp.replace(f)
         return obj
 
 
@@ -77,19 +78,19 @@ def real_atlas() -> Atlas:
     return Atlas(real_plain())
 
 
-def real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
+def real_table() -> Table:
     """The real atlas's resolved cells, `Atlas.resolve(Atlas.candidates())`: a fresh copy."""
     return copy.deepcopy(_real_table())
 
 
 @functools.cache
-def _real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
-    def make() -> dict[tuple[Any, ...], dict[str, Any]]:
+def _real_table() -> Table:
+    def make() -> Table:
         a = real_atlas()
-        t: dict[tuple[Any, ...], dict[str, Any]] = a.resolve(a.candidates())
+        t: Table = a.resolve(a.candidates())
         return t
 
-    table: dict[tuple[Any, ...], dict[str, Any]] = _shared("table", make)
+    table: Table = _shared("table", make)
     return table
 
 

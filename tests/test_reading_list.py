@@ -9,8 +9,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import lit  # noqa: E402
 import reading_list  # noqa: E402
+from literature.campaign import Campaign  # noqa: E402
 
 ATLAS = "entries: []\nreferences:\n  - id: Known2001\n    title: A work already in the atlas\n"
 
@@ -37,7 +37,7 @@ def paper(pid: str, **kw: Any) -> dict[str, Any]:
 
 @pytest.fixture
 def no_holds(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(lit, "held_back", lambda c, p: p.get("lead"))
+    monkeypatch.setattr(reading_list, "held_back", lambda c, p: p.get("lead"))
 
 
 def test_only_low_triaged_and_unavailable_and_nothing_internal(
@@ -58,7 +58,7 @@ def test_only_low_triaged_and_unavailable_and_nothing_internal(
             ),
         ]
     )
-    d = reading_list.build(cast(lit.Campaign, c), ATLAS, "2026-12-07")
+    d = reading_list.build(cast(Campaign, c), ATLAS, "2026-12-07")
     assert [r["id"] for r in d["to_read"]] == ["ref-a", "ref-note"]
     assert [r["id"] for r in d["to_find"]] == ["ref-gone"]
     assert d["to_find"][0]["missing"]

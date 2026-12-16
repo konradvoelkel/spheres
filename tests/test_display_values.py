@@ -7,7 +7,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from atlas.model import Atlas, Candidate
+from atlas.candidates import Candidate, Table
+from atlas.model import Atlas
 from build_browser_data import finish
 from conftest import real_atlas
 
@@ -25,9 +26,7 @@ def cands(atlas: Atlas) -> list[Candidate]:
 
 
 @pytest.fixture(scope="module")
-def table(
-    atlas: Atlas, cands: list[Candidate]
-) -> dict[tuple[Any, ...], dict[str, Any]]:
+def table(atlas: Atlas, cands: list[Candidate]) -> Table:
     return atlas.resolve(cands)
 
 
@@ -53,7 +52,7 @@ def cand(cands: list[Candidate], origin: str, **idx: int) -> Candidate:
 def test_a_value_keeps_the_hypotheses_the_base_lacks(
     atlas: Atlas,
     cands: list[Candidate],
-    table: dict[tuple[Any, ...], dict[str, Any]],
+    table: Table,
 ) -> None:
     """pi_{6,4}(S^{3,2}) = Z/3 (3-primary) needs char != 2 and k nonreal: under "perfect field k"
     they go with it; over C (char 0, algebraically closed) nothing is missing."""
@@ -69,7 +68,7 @@ def test_a_value_keeps_the_hypotheses_the_base_lacks(
 def test_weight_zero_over_c_shows_the_classical_stem(
     atlas: Atlas,
     cands: list[Candidate],
-    table: dict[tuple[Any, ...], dict[str, Any]],
+    table: Table,
 ) -> None:
     """Motivic stable over C, weight 0: pi^s_3 is printed as Z/24, read from the classical stable
     atlas (Toda's table); the family's own writing is kept."""
@@ -92,15 +91,17 @@ def test_weight_zero_over_c_shows_the_classical_stem(
         (32, r"(\mathbb{Z}/2)^{4}"),
         (
             23,
-            r"\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/3"
-            r"\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13",
+            (
+                r"\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/3"
+                r"\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13"
+            ),
         ),
     ],
 )
 def test_stable_stems_are_shown_normalized(
     atlas: Atlas,
     cands: list[Candidate],
-    table: dict[tuple[Any, ...], dict[str, Any]],
+    table: Table,
     k: int,
     latex: str,
 ) -> None:

@@ -78,7 +78,7 @@ def credential(name: str, explicit: Path | None) -> Path:
     )
 
 
-def main(argv: list[str] | None = None) -> int:
+def arguments() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[1])
     ap.add_argument("command", choices=["run"])
     ap.add_argument(
@@ -105,47 +105,50 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--replay", type=Path, help="answer HTTP (the PDFs) from recorded files"
     )
-    a = ap.parse_args(argv)
+    return ap
+
+
+def refuse_contradictions(a: argparse.Namespace) -> None:
+    if a.dry_run and a.github == "real":
+        raise LeadsError("--dry-run never writes to GitHub")
+    if a.github == "real" and a.clone is None:
+        raise LeadsError("--github real needs --clone")
+    if not a.dry_run and a.ledger is None:
+        raise LeadsError("a real run books in the project's ledger: --ledger")
+
+
+def claude(a: argparse.Namespace) -> Any:
+    """What makes a client: the fake one, or the real one with its key."""
+    if a.claude == "fake":
+        return FakeClaude
+    return anthropic_client(credential("leads-anthropic", a.anthropic_key))
+
+
+def github(
+    a: argparse.Namespace, weekly: dict[str, Any]
+) -> tuple[Hub, Clone | None, Path]:
+    """The hub, the bot's clone (real runs) and the checkout the run works in."""
+    if a.github == "dry":
+        copy_tree(a.repo, a.out / "tree")
+        return FakeHub(), None, a.out / "tree"
+    token_file = credential("leads-github-token", a.github_token)
+    token = token_file.read_text(encoding="utf-8").strip()
+    repository = str(weekly["repository"])
+    hub = RealHub(repository, token, bot_login=str(weekly["bot_login"]))
+    return hub, Clone(a.clone, repository, token), a.clone
+
+
+def main(argv: list[str] | None = None) -> int:
+    a = arguments().parse_args(argv)
     try:
         today = dt.date.fromisoformat(a.today)
         config = load_config(a.config)
-        w = config["weekly"]
-        if a.dry_run and a.github == "real":
-            raise LeadsError("--dry-run never writes to GitHub")
-        if a.github == "real" and a.clone is None:
-            raise LeadsError("--github real needs --clone")
-        if not a.dry_run and a.ledger is None:
-            raise LeadsError(
-                "a real run books in the project's ledger: --ledger"
-            )
-        client_factory: Any
-        if a.claude == "real":
-            client_factory = anthropic_client(
-                credential("leads-anthropic", a.anthropic_key)
-            )
-        else:
-            client_factory = FakeClaude
-        hub: Hub
-        clone = None
-        if a.github == "real":
-            token = (
-                credential("leads-github-token", a.github_token)
-                .read_text(encoding="utf-8")
-                .strip()
-            )
-            hub = RealHub(
-                str(w["repository"]), token, bot_login=str(w["bot_login"])
-            )
-            clone = Clone(a.clone, str(w["repository"]), token)
-            root = a.clone
-        else:
-            hub = FakeHub()
-            root = a.out / "tree"
-            copy_tree(a.repo, root)
+        weekly = config["weekly"]
+        refuse_contradictions(a)
+        client_factory = claude(a)
+        hub, clone, root = github(a, weekly)
         a.out.mkdir(parents=True, exist_ok=True)
-        ledger = Store(
-            a.ledger if a.ledger and not a.dry_run else a.out / "ledger.db"
-        )
+        ledger = Store(a.out / "ledger.db" if a.dry_run else a.ledger)
     except (LeadsError, ValueError, OSError) as ex:
         print(f"leads_pr: {ex}", file=sys.stderr)
         return 2
@@ -157,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
         today=today,
         config=config,
         client_factory=client_factory,
-        budget=Budget(ledger, a.cap, float(w["budget_per_run"])),
+        budget=Budget(ledger, a.cap, float(weekly["budget_per_run"])),
         fetcher=fetcher,
         hub=hub,
         clone=clone,

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+import contextlib
 import html
 import ipaddress
 import json
-import os
 import socket
 import socketserver
 import stat
@@ -13,6 +13,7 @@ import sys
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any
 
 SECURITY_HEADERS = {
@@ -49,7 +50,7 @@ def read_body(h: BaseHTTPRequestHandler, limit: int) -> bytes:
             if not chunk:
                 break
             left -= len(chunk)
-        raise BodyTooLarge()
+        raise BodyTooLarge
     return h.rfile.read(n) if n else b""
 
 
@@ -120,18 +121,14 @@ class BoundedUnixServer(BoundedServer):
     address_family = socket.AF_UNIX
 
     def server_bind(self) -> None:
-        path = str(self.server_address)
-        try:
-            if stat.S_ISSOCK(
-                os.lstat(path).st_mode
-            ):  # a stale socket from the last run; never another file
-                os.unlink(path)
-        except FileNotFoundError:
-            pass
-        socketserver.TCPServer.server_bind(
-            self
-        )  # not HTTPServer's: a file has no host name or port
-        os.chmod(path, 0o660)
+        path = Path(str(self.server_address))
+        with contextlib.suppress(FileNotFoundError):
+            # a stale socket from the last run; never another file
+            if stat.S_ISSOCK(path.lstat().st_mode):
+                path.unlink()
+        # not HTTPServer's: a file has no host name or port
+        socketserver.TCPServer.server_bind(self)
+        path.chmod(0o660)
         self.server_name, self.server_port = "localhost", 0
 
 

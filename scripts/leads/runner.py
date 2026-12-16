@@ -199,21 +199,23 @@ def manifest(
 def pr_body(m: Mapping[str, Any], papers: Sequence[Paper]) -> str:
     n = sum(len(p.applied) for p in papers)
     lines = [
-        f"Leads {m['week']}: {n} changes from {sum(p.status == 'applied' for p in papers)} papers, "
-        "drafted by the weekly leads pipeline (`research/leads-pipeline.md`). The review follows as a "
-        "comment; the gate (`leads-gate`) and the usual checks decide the merge.",
+        (
+            f"Leads {m['week']}: {n} changes from {sum(p.status == 'applied' for p in papers)} papers, "
+            "drafted by the weekly leads pipeline (`research/leads-pipeline.md`). The review follows as a "
+            "comment; the gate (`leads-gate`) and the usual checks decide the merge."
+        ),
         "",
         "### Papers",
         "",
         "| arXiv | status | changes | lowered to unverified | note |",
         "|---|---|---|---|---|",
     ]
-    for p in papers:
-        lines.append(
-            f"| {p.arxiv} | {p.status} | "
-            + (", ".join(f"{a} {c}/`{i}`" for a, c, i in p.applied) or "-")
-            + f" | {len(p.lowered)} | {safe(p.reason or p.notes, 300)} |"
-        )
+    lines += [
+        f"| {p.arxiv} | {p.status} | "
+        + (", ".join(f"{a} {c}/`{i}`" for a, c, i in p.applied) or "-")
+        + f" | {len(p.lowered)} | {safe(p.reason or p.notes, 300)} |"
+        for p in papers
+    ]
     lines += ["", "### Triage", ""]
     lines += [
         f"- {t['key']}: **{t['decision']}**: {safe(t['reason'], 300)}"

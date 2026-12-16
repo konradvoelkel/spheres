@@ -22,9 +22,9 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain  # noqa: E402
-from atlas import lean as L  # noqa: E402
-from atlas.loader import load_rt, to_plain  # noqa: E402
+from atlas import domain
+from atlas import lean as L
+from atlas.loader import load_rt, to_plain
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas.yaml"
@@ -87,33 +87,43 @@ def render(plain: dict[str, Any]) -> str:
         ("Atlases", f"{len(atlases)}: " + ", ".join(a["id"] for a in atlases)),
         (
             "Entries",
-            f"{len(_items(plain, 'entries'))} "
-            f"({_split(_count(_items(plain, 'entries'), 'status'))})",
+            (
+                f"{len(_items(plain, 'entries'))} "
+                f"({_split(_count(_items(plain, 'entries'), 'status'))})"
+            ),
         ),
         ("Families", str(len(_items(plain, "families")))),
         (
             "Tables",
-            f"{len(tables)}, with "
-            f"{sum(len(t.get('cells') or []) for t in tables)} values",
+            (
+                f"{len(tables)}, with "
+                f"{sum(len(t.get('cells') or []) for t in tables)} values"
+            ),
         ),
         ("Rules", str(len(_items(plain, "rules")))),
         ("Maps", str(len(_items(plain, "maps")))),
         ("Map rules", str(len(_items(plain, "map_rules")))),
         (
             "References",
-            f"{len(refs)} ({sum(1 for r in refs if r.get('not_seen'))} "
-            "not yet seen)",
+            (
+                f"{len(refs)} ({sum(1 for r in refs if r.get('not_seen'))} "
+                "not yet seen)"
+            ),
         ),
         ("Techniques", str(len(vocab.get("techniques") or []))),
         (
             "Notes",
-            f"{len(_items(plain, 'notes'))} "
-            f"({_split(_count(_items(plain, 'notes'), 'kind'))})",
+            (
+                f"{len(_items(plain, 'notes'))} "
+                f"({_split(_count(_items(plain, 'notes'), 'kind'))})"
+            ),
         ),
         (
             "Problems",
-            f"{len(_items(plain, 'problems'))} "
-            f"({_split(_count(_items(plain, 'problems'), 'status'))})",
+            (
+                f"{len(_items(plain, 'problems'))} "
+                f"({_split(_count(_items(plain, 'problems'), 'status'))})"
+            ),
         ),
         (
             "Errata",
@@ -128,9 +138,11 @@ def render(plain: dict[str, Any]) -> str:
         ),
         (
             "Efforts",
-            f"{len(efforts)} ({_split(_count(efforts, 'kind'))}; "
-            f"{sum(1 for e in efforts if e.get('unconfirmed'))} "
-            "partly unconfirmed)",
+            (
+                f"{len(efforts)} ({_split(_count(efforts, 'kind'))}; "
+                f"{sum(1 for e in efforts if e.get('unconfirmed'))} "
+                "partly unconfirmed)"
+            ),
         ),
         (
             "Formalization targets",
@@ -138,8 +150,10 @@ def render(plain: dict[str, Any]) -> str:
         ),
         (
             "Lean statements",
-            f"{n_stmt} generated, {sum(skipped.values())} items skipped "
-            f"({_split(skipped)})",
+            (
+                f"{n_stmt} generated, {sum(skipped.values())} items skipped "
+                f"({_split(skipped)})"
+            ),
         ),
     ]
     out = [

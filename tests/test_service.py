@@ -4,7 +4,7 @@ moderation, publisher. No test talks to the network or to the Claude API."""
 from __future__ import annotations
 
 import json
-import re
+import os
 import shutil
 import subprocess
 import sys
@@ -278,7 +278,7 @@ def test_submit(api: tuple[str, Store, web.App]) -> None:
 
 
 def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
-    base, store, _ = api
+    base, _store, _ = api
     codes = [req(base + "/api/submit", FORM)[0] for _ in range(11)]
     assert codes[:10] == [200] * 10 and codes[10] == 429
 
@@ -647,7 +647,7 @@ def test_publisher_sync_fetches_new_tags(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:
     """The build names its release by `git describe`: a tag pushed after the clone must arrive."""
-    origin, clone = repos
+    _origin, clone = repos
     seed = tmp_path / "seed"
     git(
         seed,
@@ -721,7 +721,7 @@ def test_an_unexpected_error_fails_the_item_not_the_publisher(
 def test_rebuild_request_is_served_once(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:
-    origin, clone = repos
+    _origin, clone = repos
     inc = tmp_path / "incoming"
     inc.mkdir()
     calls = tmp_path / "calls"
@@ -864,7 +864,7 @@ def test_accept_refuses_raised_verification_without_statement(
     assert VERIFIED != CONTRIB
     sid = store.add_submission({"reference": "R", "description": "D"})
     acc = f"/mod/s/{sid}/accept"
-    st, page = req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc)})
+    _st, page = req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc)})
     assert (
         "Not accepted" in page
         and "test_pi_4_0_of_s_3_2 (citation_checked)" in page
@@ -927,7 +927,6 @@ def test_unverified_contribution_needs_no_statement(
 
 def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
     import http.client
-    import os
     import socket
     import stat
 
@@ -946,7 +945,7 @@ def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
         modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)),
     )
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o660
+    assert stat.S_IMODE(path.stat().st_mode) == 0o660
 
     class Conn(http.client.HTTPConnection):
         def connect(self) -> None:
@@ -998,32 +997,70 @@ def test_server_requirements_match_the_lockfile() -> None:
     assert "--hash=sha256:" in have
 
 
-def test_deploy_app_ships_every_script_the_service_imports(
-    tmp_path: Path,
-) -> None:
-    """The allowlist of site/deploy-app.sh is all the server gets: import from a copy of it."""
-    app = tmp_path / "app"
-    (app / "service").mkdir(parents=True)
-    (app / "scripts" / "atlas").mkdir(parents=True)
+@pytest.fixture(scope="module")
+def shipped(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """What site/deploy-app.sh puts on the server: its own lines from the first `mkdir` to the first connection."""
+    app = tmp_path_factory.mktemp("app")
     text = (ROOT / "site/deploy-app.sh").read_text(encoding="utf-8")
-    mods = re.search(r"for f in ([\w ]+); do", text)
-    assert mods
-    for m in mods.group(1).split():
-        shutil.copy(ROOT / f"service/{m}.py", app / "service")
-    for f in (ROOT / "scripts/atlas").glob("*.py"):
-        shutil.copy(f, app / "scripts/atlas")
-    for f in re.findall(r"cp ((?:scripts/\w+\.py ?)+) ", text):
-        for one in f.split():
-            shutil.copy(ROOT / one, app / "scripts")
-    code = (
-        f"import sys; sys.path.insert(0, {str(app)!r})\n"
-        "import service.web, service.mod, service.publish, service.drafting\n"
-        "import fmt_atlas, validate_atlas, sync_lean_stubs\n"
+    start, end = (
+        text.index('mkdir -p "$out/service"'),
+        text.index("step='connect'"),
     )
+    assert start < end and "ssh" not in text[start:end].lower()
+    subprocess.run(
+        ["bash", "-euc", text[start:end]],
+        cwd=ROOT,
+        env={**os.environ, "out": str(app)},
+        check=True,
+    )
+    return app
+
+
+def isolated(app: Path, *args: str) -> None:
+    """Python in the copy, with no path to this checkout."""
     r = subprocess.run(
-        [sys.executable, "-I", "-c", code],
-        cwd=app,
-        capture_output=True,
-        text=True,
+        [sys.executable, "-I", *args], cwd=app, capture_output=True, text=True
     )
     assert r.returncode == 0, r.stderr
+
+
+def test_deploy_app_ships_every_script_the_service_imports(
+    shipped: Path,
+) -> None:
+    """The allowlist of site/deploy-app.sh is all the server gets: import from a copy of it."""
+    isolated(
+        shipped,
+        "-c",
+        f"import sys; sys.path.insert(0, {str(shipped)!r})\n"
+        "import service.web, service.mod, service.publish, service.drafting\n"
+        "import fmt_atlas, validate_atlas, sync_lean_stubs\n",
+    )
+
+
+def test_deploy_app_ships_every_script_the_leads_import(shipped: Path) -> None:
+    """Each module of the leads pipeline and of what it ships with can be imported from the copy alone."""
+    modules = [
+        f"{package}.{f.stem}"
+        for package in ("leads", "literature", "atlas")
+        for f in sorted((shipped / "scripts" / package).glob("[!_]*.py"))
+    ]
+    assert {"leads.daily", "leads.weekly", "literature.arxiv"} <= set(modules)
+    isolated(
+        shipped,
+        "-c",
+        "import importlib, sys\n"
+        f"sys.path[:0] = [{str(shipped / 'scripts')!r}, {str(shipped)!r}]\n"
+        f"for name in {modules!r}:\n"
+        "    importlib.import_module(name)\n"
+        "from leads.daily import load_config, schema_errors\n"
+        "load_config(), schema_errors('')  # the two files they read\n",
+    )
+
+
+@pytest.mark.parametrize(
+    "program", ["find_leads", "leads_pr", "status_numbers"]
+)
+def test_the_leads_programs_start_from_what_is_shipped(
+    shipped: Path, program: str
+) -> None:
+    isolated(shipped, f"scripts/{program}.py", "--help")

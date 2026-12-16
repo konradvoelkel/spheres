@@ -19,6 +19,22 @@ from typing import Any, Literal
 import lit
 import pytest
 from conftest import small_repo
+from literature import arxiv
+from literature.backup import BACKUP_NAME, cmd_backup
+from literature.campaign import Campaign, now
+from literature.findings import cmd_check, ref_id_for
+from literature.leads import cmd_sync_leads, known_arxiv, lead_kind, match_leads
+from literature.names import (
+    anchor_quote,
+    arxiv_query_for,
+    author_slug,
+    norm_arxiv,
+    paper_id_for,
+    same_work,
+    split_name,
+    title_key,
+)
+from literature.texts import fetched_text
 
 ATOM = b"""<?xml version='1.0' encoding='UTF-8'?>
 <feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
@@ -80,20 +96,21 @@ ENTRY: dict[str, Any] = {
 
 
 @pytest.fixture
-def camp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> lit.Campaign:
+def camp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Campaign:
     # proposals are validated against the small atlas (the real one takes ~25 s a check)
     monkeypatch.setattr(
-        lit, "ATLAS_FILE", small_repo(tmp_path / "repo") / "data" / "atlas.yaml"
+        "literature.findings.ATLAS_FILE",
+        small_repo(tmp_path / "repo") / "data" / "atlas.yaml",
     )
     d = tmp_path / "lit"
     d.mkdir()
     (d / "seeds.yaml").write_text(SEEDS, encoding="utf-8")
-    c = lit.Campaign(d, cache=tmp_path / "cache")
+    c = Campaign(d, cache=tmp_path / "cache")
     c.atlas_file = tmp_path / "atlas.yaml"  # none: no reference counts as done
     return c
 
 
-def started(c: lit.Campaign, text: str = TEXT) -> dict[str, Any]:
+def started(c: Campaign, text: str = TEXT) -> dict[str, Any]:
     p = c.add_paper(
         title="A paper about spheres",
         authors=["Ada Lovelace", "Alan Turing"],
@@ -119,7 +136,7 @@ def started(c: lit.Campaign, text: str = TEXT) -> dict[str, Any]:
 
 
 def findings(
-    c: lit.Campaign, pid: str, finds: list[Any], cites: list[Any] | None = None
+    c: Campaign, pid: str, finds: list[Any], cites: list[Any] | None = None
 ) -> None:
     (c.dir / "findings").mkdir(exist_ok=True)
     doc = {
@@ -151,19 +168,15 @@ def finding(**kw: Any) -> dict[str, Any]:
 
 
 def test_names_and_ids() -> None:
-    assert lit.split_name("Ole Kristian Østby") == ("Ole Kristian", "Østby")
-    assert lit.split_name("Müller, Jörg") == ("Jörg", "Müller")
-    assert lit.split_name("Ludwig van Beethoven") == ("Ludwig", "van Beethoven")
+    assert split_name("Ole Kristian Østby") == ("Ole Kristian", "Østby")
+    assert split_name("Müller, Jörg") == ("Jörg", "Müller")
+    assert split_name("Ludwig van Beethoven") == ("Ludwig", "van Beethoven")
+    assert author_slug("Jörg Müller") == author_slug("J. Müller") == "muller-j"
+    assert author_slug("Ole Kristian Østby") == "ostby-o"
+    assert arxiv_query_for("Alan Turing") == '"Turing, Alan"'
+    assert paper_id_for("math/0601001") == "arxiv-math_0601001"
     assert (
-        lit.author_slug("Jörg Müller")
-        == lit.author_slug("J. Müller")
-        == "muller-j"
-    )
-    assert lit.author_slug("Ole Kristian Østby") == "ostby-o"
-    assert lit.arxiv_query_for("Alan Turing") == '"Turing, Alan"'
-    assert lit.paper_id_for("math/0601001") == "arxiv-math_0601001"
-    assert (
-        lit.paper_id_for(
+        paper_id_for(
             None, "Homotopy theory of examples!", ["Emmy Noether"], 1999
         )
         == "ref-noether-1999-homotopy-theory-of-examples"
@@ -172,7 +185,7 @@ def test_names_and_ids() -> None:
 
 def test_title_key_reads_latex_and_greek() -> None:
     # the two papers that came out "unavailable" on 2026-12-05 for want of these
-    k = lit.title_key
+    k = title_key
     assert k(r"$\mathbb{R}$-motivic $v_1$-periodic homotopy") == k(
         "R-motivic v1-periodic homotopy"
     )
@@ -193,15 +206,15 @@ def test_title_key_reads_latex_and_greek() -> None:
         "title": "Smooth models of motivic spheres",
         "authors": ["A. Asok", "B. Doran", "J. Fasel"],
     }
-    assert lit.same_work(adf, arx)
-    assert not lit.same_work(adf, {**arx, "authors": ["Someone Else"]})
-    assert not lit.same_work(
+    assert same_work(adf, arx)
+    assert not same_work(adf, {**arx, "authors": ["Someone Else"]})
+    assert not same_work(
         {"title": "Motivic spheres", "authors": ["A. Asok"]}, arx
     )  # under three words
-    assert lit.same_work(
+    assert same_work(
         {**adf, "authors": ["Aravind Asok", "Brent Doran", "Jean Fasel"]}, arx
     )  # full author lists that agree
-    assert lit.same_work(
+    assert same_work(
         {**adf, "authors": ["Asok, Aravind", "Doran, Brent", "Fasel, Jean"]},
         arx,
     )
@@ -219,12 +232,12 @@ def test_title_key_reads_latex_and_greek() -> None:
         "title": "Topological modular forms and conformal nets",
         "authors": ["Christopher L. Douglas", "André G. Henriques"],
     }
-    assert not lit.same_work(book, nets)
-    assert not lit.same_work(nets, book)
+    assert not same_work(book, nets)
+    assert not same_work(nets, book)
 
 
 def test_parse_atom() -> None:
-    total, rows = lit.parse_atom(ATOM)
+    total, rows = arxiv.parse_atom(ATOM)
     assert total == 2 and len(rows) == 2
     r = rows[0]
     assert (r["arxiv"], r["version"], r["year"]) == ("2101.00001", "v2", 2016)
@@ -238,31 +251,31 @@ def test_parse_atom() -> None:
 
 def test_anchor_quote() -> None:
     assert (
-        lit.anchor_quote(
+        anchor_quote(
             TEXT,
             "The group π4,2 (S 3,2 ) is isomorphic to Z/2 over the complex numbers",
         )
         == 2
     )
     assert (
-        lit.anchor_quote(
+        anchor_quote(
             TEXT,
             "Theorem 1.2. The group ... over the complex numbers, as one sees",
         )
         == 2
     )
-    assert lit.anchor_quote(TEXT, "We prove the following.") == 1
+    assert anchor_quote(TEXT, "We prove the following.") == 1
     assert (
-        lit.anchor_quote(
+        anchor_quote(
             TEXT,
             "The group π4,2 (S 3,2 ) is isomorphic to Z/3 over the complex numbers",
         )
         is None
     )
-    assert lit.anchor_quote(TEXT, "Z/2") is None  # too short to anchor anything
+    assert anchor_quote(TEXT, "Z/2") is None  # too short to anchor anything
 
 
-def test_init_and_dedupe(camp: lit.Campaign) -> None:
+def test_init_and_dedupe(camp: Campaign) -> None:
     lit.cmd_init(camp, argparse.Namespace())
     assert set(camp.authors) == {"muller-j", "lovelace-a"}
     assert camp.authors["muller-j"]["queries"] == ['"Müller, Jörg"']
@@ -300,7 +313,7 @@ def test_init_and_dedupe(camp: lit.Campaign) -> None:
 
 
 def test_a_cite_whose_title_differs_does_not_replace_the_record(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     """2026-12-06: a cite with the same author, year and first six title words but another title
     made the same id and replaced the checked record with a fresh `new` one."""
@@ -327,7 +340,7 @@ def test_a_cite_whose_title_differs_does_not_replace_the_record(
         "The order of the image of the J-homomorphisms"
     ]
     camp.save()
-    reloaded = lit.Campaign(camp.dir, cache=camp.cache)
+    reloaded = Campaign(camp.dir, cache=camp.cache)
     assert (
         reloaded.find_paper(
             None, "The order of the image of the J-homomorphisms"
@@ -356,7 +369,7 @@ def test_a_cite_whose_title_differs_does_not_replace_the_record(
     assert back is first and len(camp.papers) == 1
 
 
-def test_priority_and_jobs(camp: lit.Campaign) -> None:
+def test_priority_and_jobs(camp: Campaign) -> None:
     lit.cmd_init(camp, argparse.Namespace())
     js = lit.jobs(camp)
     assert [j[1] for j in js] == ["crawl", "crawl"]
@@ -388,7 +401,7 @@ def test_priority_and_jobs(camp: lit.Campaign) -> None:
 
 
 def test_check_builds_a_valid_proposal_and_queues_cites(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     p = started(camp)
     cites = [
@@ -420,7 +433,7 @@ def test_check_builds_a_valid_proposal_and_queues_cites(
         ],
         cites,
     )
-    rc = lit.cmd_check(camp, argparse.Namespace(id=p["id"]))
+    rc = cmd_check(camp, argparse.Namespace(id=p["id"]))
     assert rc == 0, p.get("check_errors")
     assert p["state"] == "checked" and p["findings"]["proposed"] == 1
     prop = (camp.dir / "proposals" / f"{p['id']}.yaml").read_text(
@@ -443,7 +456,7 @@ def test_check_builds_a_valid_proposal_and_queues_cites(
 
 
 def test_check_rejects_unanchored_quotes_and_verified_entries(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     p = started(camp)
     e = dict(ENTRY, verification={"level": "citation_checked"})
@@ -457,16 +470,16 @@ def test_check_rejects_unanchored_quotes_and_verified_entries(
             )
         ],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     errs = " ".join(p["check_errors"])
     assert "quote: not found" in errs
     assert p["state"] == "reading"
     findings(camp, p["id"], [finding(entry=e)])
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     assert "unverified entries only" in " ".join(p["check_errors"])
 
 
-def test_conflicts_go_to_konrad(camp: lit.Campaign) -> None:
+def test_conflicts_go_to_konrad(camp: Campaign) -> None:
     p = started(camp)
     findings(
         camp,
@@ -478,7 +491,7 @@ def test_conflicts_go_to_konrad(camp: lit.Campaign) -> None:
             )
         ],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     findings(
         camp,
         p["id"],
@@ -490,24 +503,24 @@ def test_conflicts_go_to_konrad(camp: lit.Campaign) -> None:
             )
         ],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     assert p["state"] == "needs_konrad" and p["findings"]["needs_konrad"] == [
         "f1"
     ]
 
 
 def test_proposal_that_does_not_validate_fails_check(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     p = started(camp)
     findings(
         camp, p["id"], [finding(entry=dict(ENTRY, base={"id": "no_such_base"}))]
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     assert any(e.startswith("proposal:") for e in p["check_errors"])
 
 
-def test_state_files_are_sorted_jsonl(camp: lit.Campaign) -> None:
+def test_state_files_are_sorted_jsonl(camp: Campaign) -> None:
     camp.add_paper(
         title="B", authors=["Y"], year=1, depth=0, via="v", arxiv="2"
     )
@@ -517,12 +530,12 @@ def test_state_files_are_sorted_jsonl(camp: lit.Campaign) -> None:
     camp.save()
     lines = (camp.dir / "papers.jsonl").read_text(encoding="utf-8").splitlines()
     assert [json.loads(x)["id"] for x in lines] == ["arxiv-1", "arxiv-2"]
-    again = lit.Campaign(camp.dir, cache=camp.cache)
+    again = Campaign(camp.dir, cache=camp.cache)
     assert again.papers.keys() == camp.papers.keys()
 
 
 def test_cell_shows_values_from_families(
-    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert (
         lit.cmd_cell(
@@ -541,9 +554,9 @@ def test_reference_year_follows_the_journal() -> None:
         "year": 2021,
         "journal_ref": "Duke Math. J. 173, no. 6 (2024), 1019-1086",
     }
-    assert lit.ref_id_for(p) == "Lovelace2024"
+    assert ref_id_for(p) == "Lovelace2024"
     assert (
-        lit.ref_id_for({"authors": ["Ada Lovelace"], "year": 2021})
+        ref_id_for({"authors": ["Ada Lovelace"], "year": 2021})
         == "Lovelace2021"
     )
 
@@ -578,7 +591,7 @@ def _fake_urlopen(
         )
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    monkeypatch.setattr(lit, "_throttle", lambda cache: None)
+    monkeypatch.setattr(arxiv, "_throttle", lambda cache: None)
     monkeypatch.setattr(time, "sleep", lambda s: None)
     return calls
 
@@ -587,26 +600,26 @@ def test_one_off_4xx_is_retried_once(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     calls = _fake_urlopen(monkeypatch, [406, None])
-    assert lit.http_get("https://arxiv.org/pdf/1", tmp_path) == b"%PDF data"
+    assert arxiv.http_get("https://arxiv.org/pdf/1", tmp_path) == b"%PDF data"
     assert len(calls) == 2
     calls = _fake_urlopen(monkeypatch, [406, 406, None])
     with pytest.raises(urllib.error.HTTPError):
-        lit.http_get("https://arxiv.org/pdf/1", tmp_path)
+        arxiv.http_get("https://arxiv.org/pdf/1", tmp_path)
     assert len(calls) == 2
 
 
 def test_gone_is_not_retried(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    for code in lit.GONE:
+    for code in arxiv.GONE:
         calls = _fake_urlopen(monkeypatch, [code, None])
         with pytest.raises(urllib.error.HTTPError):
-            lit.http_get("https://arxiv.org/pdf/1", tmp_path)
+            arxiv.http_get("https://arxiv.org/pdf/1", tmp_path)
         assert len(calls) == 1
 
 
 def test_unavailable_after_an_http_error_gets_a_recheck(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     p = camp.add_paper(
         title="Homotopy groups of spheres",
@@ -627,7 +640,7 @@ def test_unavailable_after_an_http_error_gets_a_recheck(
         unavailable_code=406,
     )
     assert [j[1] for j in lit.jobs(camp)] == ["recheck"]
-    p["unavailable_at"] = lit.now()
+    p["unavailable_at"] = now()
     assert lit.jobs(camp) == []
     p.update(unavailable_at=long_ago, unavailable_code=404)
     assert lit.jobs(camp) == []
@@ -693,7 +706,7 @@ LEADS = """\
 """
 
 
-def lead_campaign(c: lit.Campaign) -> dict[str, dict[str, Any]]:
+def lead_campaign(c: Campaign) -> dict[str, dict[str, Any]]:
     """Five papers for the five leads above; the rejected one is the best read."""
     rows = [
         ("2101.00001", "A rejected paper on spheres", 2021, "high"),
@@ -703,14 +716,14 @@ def lead_campaign(c: lit.Campaign) -> dict[str, dict[str, Any]]:
         ("2101.00005", "Unrelated", 2020, "low"),
     ]
     out = {}
-    for arxiv, title, year, rel in rows:
+    for arxiv_id, title, year, rel in rows:
         p = c.add_paper(
             title=title,
             authors=["A"],
             year=year,
             depth=1,
             via="v",
-            arxiv=arxiv,
+            arxiv=arxiv_id,
         )
         assert p is not None, "depth 1 is within max_paper_depth"
         p["state"], p["relevance"] = "triaged", rel
@@ -720,32 +733,32 @@ def lead_campaign(c: lit.Campaign) -> dict[str, dict[str, Any]]:
     return out
 
 
-def sync(c: lit.Campaign, write: bool) -> int:
-    return lit.cmd_sync_leads(c, argparse.Namespace(write=write))
+def sync(c: Campaign, write: bool) -> int:
+    return cmd_sync_leads(c, argparse.Namespace(write=write))
 
 
-def state_bytes(c: lit.Campaign) -> list[bytes]:
+def state_bytes(c: Campaign) -> list[bytes]:
     return [
         (c.dir / f).read_bytes() for f in ("papers.jsonl", "leads/leads.yaml")
     ]
 
 
 def test_lead_kind_and_arxiv_ids() -> None:
-    assert lit.lead_kind("rejected: no cell: none") == (
+    assert lead_kind("rejected: no cell: none") == (
         "rejected",
         "no cell: none",
     )
-    assert lit.lead_kind("used") == ("used", "")
-    assert lit.lead_kind("taken-by-A") == ("taken", "taken-by-A")
-    assert lit.lead_kind("rejected-by-E: x") == ("rejected", "rejected-by-E: x")
-    assert lit.lead_kind(None) == ("", "")
-    assert lit.norm_arxiv("arXiv:1407.8418v3") == "1407.8418"
-    assert lit.norm_arxiv("math/0601001v2") == "math/0601001"
-    assert lit.norm_arxiv(None) == ""
+    assert lead_kind("used") == ("used", "")
+    assert lead_kind("taken-by-A") == ("taken", "taken-by-A")
+    assert lead_kind("rejected-by-E: x") == ("rejected", "rejected-by-E: x")
+    assert lead_kind(None) == ("", "")
+    assert norm_arxiv("arXiv:1407.8418v3") == "1407.8418"
+    assert norm_arxiv("math/0601001v2") == "math/0601001"
+    assert norm_arxiv(None) == ""
 
 
 def test_sync_leads_dry_run_changes_nothing(
-    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign, capsys: pytest.CaptureFixture[str]
 ) -> None:
     ps = lead_campaign(camp)
     camp.save()
@@ -763,7 +776,7 @@ def test_sync_leads_dry_run_changes_nothing(
 
 
 def test_sync_leads_holds_back_handled_papers_and_writes_campaign_state(
-    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign, capsys: pytest.CaptureFixture[str]
 ) -> None:
     from atlas.loader import yaml_rt
 
@@ -805,7 +818,7 @@ def test_sync_leads_holds_back_handled_papers_and_writes_campaign_state(
     )
 
     # the state is on disk, and a second run changes nothing
-    again = lit.Campaign(camp.dir, cache=camp.cache)
+    again = Campaign(camp.dir, cache=camp.cache)
     again.atlas_file = camp.atlas_file
     assert again.papers[rejected["id"]]["lead"]["id"] == "L001"
     before = state_bytes(camp)
@@ -830,7 +843,7 @@ def test_sync_leads_holds_back_handled_papers_and_writes_campaign_state(
     assert "campaign_state: checked" in path.read_text(encoding="utf-8")
 
 
-def test_start_refuses_a_held_back_paper(camp: lit.Campaign) -> None:
+def test_start_refuses_a_held_back_paper(camp: Campaign) -> None:
     ps = lead_campaign(camp)
     assert sync(camp, write=True) == 0
     p = ps["A rejected paper on spheres"]
@@ -840,7 +853,7 @@ def test_start_refuses_a_held_back_paper(camp: lit.Campaign) -> None:
 
 
 def test_papers_already_in_the_atlas_or_a_queue_package_are_not_offered(
-    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign, capsys: pytest.CaptureFixture[str]
 ) -> None:
     camp.atlas_file.write_text(
         "references:\n  - id: X2021\n    arxiv: '2101.00002'\n"
@@ -866,7 +879,7 @@ def test_papers_already_in_the_atlas_or_a_queue_package_are_not_offered(
         assert p is not None, "depth 1 is within max_paper_depth"
         p["state"], p["relevance"] = "triaged", rel
         ids[n] = p["id"]
-    assert lit.known_arxiv(camp) == {
+    assert known_arxiv(camp) == {
         "2101.00002": "data/atlas.yaml",
         "2101.00003": "queue package A-01-Y2021",
     }  # a note's "arXiv:..." is not a reference
@@ -885,9 +898,9 @@ def test_papers_already_in_the_atlas_or_a_queue_package_are_not_offered(
 
 
 def backup(
-    c: lit.Campaign, dest: Path | None, keep: int = 20, min_free: int = 0
+    c: Campaign, dest: Path | None, keep: int = 20, min_free: int = 0
 ) -> int:
-    return lit.cmd_backup(
+    return cmd_backup(
         c,
         argparse.Namespace(
             dest=str(dest) if dest else None, keep=keep, min_free=min_free
@@ -910,7 +923,7 @@ def members(path: Path) -> set[str]:
 
 @pytest.mark.parametrize("zstd", [True, False])
 def test_backup_snapshots_the_campaign_and_keeps_the_newest(
-    camp: lit.Campaign,
+    camp: Campaign,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     zstd: bool,
@@ -936,9 +949,7 @@ def test_backup_snapshots_the_campaign_and_keeps_the_newest(
     monkeypatch.setenv("LIT_BACKUP_DIR", str(dest))
     assert backup(camp, None, keep=2) == 0
     assert backup(camp, dest, keep=2) == 0
-    snaps = sorted(
-        f for f in dest.iterdir() if lit.BACKUP_NAME.fullmatch(f.name)
-    )
+    snaps = sorted(f for f in dest.iterdir() if BACKUP_NAME.fullmatch(f.name))
     assert len(snaps) == 2 and old not in snaps and other.exists()
     assert not list(dest.glob(".*partial"))
     ext = ".tar.zst" if zstd else ".tar.gz"
@@ -954,7 +965,7 @@ def test_backup_snapshots_the_campaign_and_keeps_the_newest(
 
 
 def test_backup_refuses_without_room_or_destination(
-    camp: lit.Campaign,
+    camp: Campaign,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -970,7 +981,7 @@ def test_backup_refuses_without_room_or_destination(
 
 
 def test_lead_matches_journal_year_of_its_arxiv_title(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     """arXiv 2016, journal 2018, same first author: one candidate, so it matches; a closed duplicate
     does not count, another surname does not match."""
@@ -997,16 +1008,16 @@ def test_lead_matches_journal_year_of_its_arxiv_title(
         "year": 2016,
         "authors": ["Oliver Röndigs"],
     }
-    out, amb = lit.match_leads(camp, [lead])
+    out, amb = match_leads(camp, [lead])
     assert out == {"L9": (p["id"], "title")} and not amb
-    out, amb = lit.match_leads(camp, [{**lead, "authors": ["Someone Else"]}])
+    out, amb = match_leads(camp, [{**lead, "authors": ["Someone Else"]}])
     assert not out and "L9" in amb
-    out, amb = lit.match_leads(camp, [{**lead, "year": 2005}])
+    out, amb = match_leads(camp, [{**lead, "year": 2005}])
     assert not out and "L9" in amb
 
 
 def test_start_with_a_local_pdf(
-    camp: lit.Campaign, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    camp: Campaign, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """`start ID --pdf PATH` reads a work without an arXiv version from the local library: the PDF is
     copied into the cache under its hash, its path recorded, and nothing is fetched."""
@@ -1035,7 +1046,7 @@ def test_start_with_a_local_pdf(
         raise AssertionError("no download for a local PDF")
 
     monkeypatch.setattr(subprocess, "run", fake_pdftotext)
-    monkeypatch.setattr(lit, "http_get", no_network)
+    monkeypatch.setattr(arxiv, "http_get", no_network)
     ns = argparse.Namespace(
         id=p["id"], by="t", limit=5, force=False, pdf=str(src)
     )
@@ -1045,11 +1056,11 @@ def test_start_with_a_local_pdf(
     assert f["source_version"].startswith("local:hopf31.pdf (sha256 ")
     assert f["local_path"] == str(src.resolve()) and f["pages"] == 1
     assert (camp.cache / f["pdf"]).read_bytes() == src.read_bytes()
-    assert "pi_3" in lit.fetched_text(camp, p)
+    assert "pi_3" in fetched_text(camp, p)
 
 
 def test_start_refuses_a_local_file_that_is_not_a_pdf(
-    camp: lit.Campaign, tmp_path: Path
+    camp: Campaign, tmp_path: Path
 ) -> None:
     p = camp.add_paper(
         title="A classic", authors=["A B"], year=1950, depth=1, via="ref:x"
@@ -1066,7 +1077,7 @@ def test_start_refuses_a_local_file_that_is_not_a_pdf(
 
 
 def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
-    camp: lit.Campaign, monkeypatch: pytest.MonkeyPatch
+    camp: Campaign, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """2026-12-06: a cited work whose arXiv title is longer (or shorter) stayed `triaged` next to its
     arXiv record, so `next` offered it again after the arXiv record was checked, and `start` claimed the
@@ -1098,12 +1109,12 @@ def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
         "abstract": "",
         "categories": ["math.GT"],
     }
-    monkeypatch.setattr(lit, "arxiv_search", lambda *_, **__: (1, [row]))
+    monkeypatch.setattr(arxiv, "search", lambda *_, **__: (1, [row]))
 
     def no_network(*_: Any, **__: Any) -> bytes:
         raise AssertionError("nothing to download for a paper read already")
 
-    monkeypatch.setattr(lit, "http_get", no_network)
+    monkeypatch.setattr(arxiv, "http_get", no_network)
     ns = argparse.Namespace(
         id=ref["id"], by="t", limit=5, force=False, pdf=None
     )
@@ -1116,7 +1127,7 @@ def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
     )
     assert all(ref["id"] not in j[2] for j in lit.jobs(camp))
     camp.save()
-    again = lit.Campaign(camp.dir, cache=camp.cache)
+    again = Campaign(camp.dir, cache=camp.cache)
     assert (
         again.find_paper(None, "Three-manifolds class field theory")
         == arx["id"]
@@ -1134,7 +1145,7 @@ def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
 
 
 def test_relevance_before_depth_shards_and_merged(
-    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign, capsys: pytest.CaptureFixture[str]
 ) -> None:
     # Konrad, 2026-12-06: every medium paper is read before every low one, whatever the depth
     deep = camp.add_paper(
@@ -1189,7 +1200,7 @@ def test_relevance_before_depth_shards_and_merged(
 
 
 def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
-    camp: lit.Campaign,
+    camp: Campaign,
 ) -> None:
     """2026-12-06: a conflict the literature has settled is `conflicts_settled`, with the source that settles it."""
     p = started(camp)
@@ -1201,7 +1212,7 @@ def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
     findings(
         camp, p["id"], [finding(compare=settled, action="note", entry=None)]
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     assert any("settled_by" in e for e in p["check_errors"])
     by = {"ref": "NoSuchRef2099", "locator": "Table 1"}
     findings(
@@ -1213,7 +1224,7 @@ def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
             )
         ],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     assert any("not an atlas reference" in e for e in p["check_errors"])
     by = {
         "work": "Mimura 1965, On the generalized Hopf homomorphism",
@@ -1224,7 +1235,7 @@ def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
         p["id"],
         [finding(compare=dict(settled, settled_by=by), action="propose")],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
     findings(
         camp,
         p["id"],
@@ -1236,25 +1247,25 @@ def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
             )
         ],
     )
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     assert p["state"] == "checked"
     assert p["findings"]["settled_conflicts"] == ["f1"]
 
 
-def test_check_keeps_a_proposal_edited_by_hand(camp: lit.Campaign) -> None:
+def test_check_keeps_a_proposal_edited_by_hand(camp: Campaign) -> None:
     p = started(camp)
     findings(camp, p["id"], [finding()])
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     prop = camp.dir / "proposals" / f"{p['id']}.yaml"
     assert "# generated-sha256: " in prop.read_text(encoding="utf-8")
     # unchanged: a second check rewrites it in place
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     assert not prop.with_suffix(".new.yaml").exists()
     # edited by a verifier: kept, the new draft goes beside it
     edited = (
         prop.read_text(encoding="utf-8") + "# verifier: locator corrected\n"
     )
     prop.write_text(edited, encoding="utf-8")
-    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     assert prop.read_text(encoding="utf-8") == edited
     assert prop.with_suffix(".new.yaml").exists()

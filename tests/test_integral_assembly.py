@@ -38,7 +38,8 @@ def group(plain: str) -> Group:
         if a in ("Z", "Z_2"):
             rank += e
         elif a != "0":
-            assert (q := re.fullmatch(r"Z/(\d+)", a)), plain
+            q = re.fullmatch(r"Z/(\d+)", a)
+            assert q, plain
             x = int(q[1])
             for p in (2, *ODD, 23, 29, 31):
                 k = 1

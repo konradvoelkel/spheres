@@ -5,8 +5,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from atlas.candidates import Candidate
 from atlas.kinds import cell_key
-from atlas.model import Atlas, Candidate
+from atlas.model import Atlas
 from conftest import CHECKED, minimal
 
 UNCHECKED = {"level": "unverified"}

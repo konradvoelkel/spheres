@@ -7,6 +7,8 @@ from pathlib import Path
 import pytest
 from atlas import domain
 from atlas import lean as L
+from atlas import lean_maps as LM
+from atlas import lean_terms as LT
 from atlas import terms as T
 from atlas.kinds import KINDS, MAPS, transform
 from conftest import real_plain
@@ -19,9 +21,9 @@ DOM = domain.build(PLAIN)
 SYMBOLS = {s["id"]: s for s in PLAIN["vocabularies"]["symbols"]}
 
 
-def ctx(fld: str | None = "k") -> L.Ctx:
+def ctx(fld: str | None = "k") -> LT.Ctx:
     kinds = {a.id: a.kind for a in DOM.atlases.values()}
-    return L.Ctx(fld, DOM.voc, SYMBOLS, kinds)
+    return LT.Ctx(fld, DOM.voc, SYMBOLS, kinds)
 
 
 @pytest.mark.parametrize(
@@ -37,7 +39,7 @@ def ctx(fld: str | None = "k") -> L.Ctx:
 )
 def test_conditions(src: str, lean: str) -> None:
     names = {n: n for n in ("s", "q", "i", "n", "w")}
-    assert L.lean_expr(src, names) == lean
+    assert LT.lean_expr(src, names) == lean
 
 
 @pytest.mark.parametrize(
@@ -56,7 +58,7 @@ def test_conditions(src: str, lean: str) -> None:
     ],
 )
 def test_groups(plain: str, group: str) -> None:
-    assert L.group(T.parse(plain, DOM.voc), ctx()) == group
+    assert LT.group(T.parse(plain, DOM.voc), ctx()) == group
 
 
 @pytest.mark.parametrize(
@@ -80,19 +82,19 @@ def test_groups(plain: str, group: str) -> None:
     ],
 )
 def test_sheaf_sections_need_a_field(plain: str, fld: str, group: str) -> None:
-    assert L.group(T.parse(plain, DOM.voc), ctx(fld)) == group
+    assert LT.group(T.parse(plain, DOM.voc), ctx(fld)) == group
 
 
 def test_extensions_become_existentials() -> None:
     c = ctx()
     v = domain.Value("", "", T.parse("Z/3 + (Z/2 . Z)", DOM.voc))
-    out = L.iso("G", v, "sections", True, c)
+    out = LT.iso("G", v, "sections", True, c)
     assert out == (
         "∃ (X1 : Type) (_ : AddCommGroup X1), IsExtension (ZMod 2) X1 (ℤ)"
         " ∧ Nonempty (G ≃+ ZMod 3 × X1)"
     )
     top = domain.Value("", "", T.parse("Z/2 . Z", DOM.voc))
-    assert L.iso("G", top, "sections", False, ctx()) == (
+    assert LT.iso("G", top, "sections", False, ctx()) == (
         "IsExtension' (ZMod 2) (G) (ℤ)"
     )
 
@@ -102,8 +104,8 @@ def test_open_and_free_text_values_have_no_statement() -> None:
         domain.Value("?", "?", T.Unknown()),
         domain.Value("x", "x", None),
     ):
-        with pytest.raises(L.Unexpressible):
-            L.iso("G", v, "sections", True, ctx())
+        with pytest.raises(LT.Unexpressible):
+            LT.iso("G", v, "sections", True, ctx())
 
 
 def test_bounds_become_injections_and_surjections() -> None:
@@ -117,20 +119,20 @@ def test_bounds_become_injections_and_surjections() -> None:
             ("surjects_onto", r"\mathbb{Z}/2"),
         ),
     )
-    assert L.iso("G", v, "sections", True, ctx()) == (
+    assert LT.iso("G", v, "sections", True, ctx()) == (
         "(∃ f : ZMod 8 × (ZMod 3 × ZMod 3) →+ G, Function.Injective f)"
         " ∧ (∃ f : G →+ ZMod 2, Function.Surjective f)"
     )
     # `nonzero` is `Nontrivial G`; an open value without bounds has no statement
     nz = domain.Value("?", "?", T.Unknown(), bounds=(("nonzero", ""),))
-    assert L.iso("G", nz, "sections", True, ctx()) == "Nontrivial (G)"
+    assert LT.iso("G", nz, "sections", True, ctx()) == "Nontrivial (G)"
     # a templated order in a family reads the parameter
     c = ctx()
     c.env = {"p": "p"}
     one = domain.Value(
         "?", "?", T.Unknown(), bounds=(("contains", r"\mathbb{Z}/@{p}"),)
     )
-    assert L.iso("G", one, "sections", True, c) == (
+    assert LT.iso("G", one, "sections", True, c) == (
         "∃ f : ZMod p.toNat →+ G, Function.Injective f"
     )
     # adams_m is `adamsM : ℤ → ℕ` (Core.lean): the slot over ℕ takes it without a hypothesis
@@ -142,7 +144,7 @@ def test_bounds_become_injections_and_surjections() -> None:
     )
     c = ctx()
     c.env = {"p": "p"}
-    assert L.iso("G", fn, "sections", True, c) == (
+    assert LT.iso("G", fn, "sections", True, c) == (
         "∃ f : ZMod (adamsM p) →+ G, Function.Injective f"
     )
     assert c.hyps == []
@@ -153,8 +155,8 @@ def test_bounds_become_injections_and_surjections() -> None:
         T.Unknown(),
         bounds=(("contains", r"\mathbb{Z}/@{two_part(p)}"),),
     )
-    with pytest.raises(L.Unexpressible):
-        L.iso("G", tp, "sections", True, c)
+    with pytest.raises(LT.Unexpressible):
+        LT.iso("G", tp, "sections", True, c)
 
 
 @pytest.mark.parametrize(
@@ -170,7 +172,7 @@ def test_bounds_become_injections_and_surjections() -> None:
 def test_localized_values(loc: tuple[str, int], plain: str, group: str) -> None:
     c = ctx(None)
     c.loc = loc
-    assert L.group(T.parse(plain, DOM.voc), c) == group
+    assert LT.group(T.parse(plain, DOM.voc), c) == group
 
 
 @pytest.mark.parametrize(
@@ -188,35 +190,35 @@ def test_localized_values_that_are_not_the_localized_group(
 ) -> None:
     c = ctx(None)
     c.loc = loc
-    with pytest.raises(L.Unexpressible):
-        L.group(T.parse(plain, DOM.voc), c)
+    with pytest.raises(LT.Unexpressible):
+        LT.group(T.parse(plain, DOM.voc), c)
 
 
 def test_localized_cells_are_tensored() -> None:
     c = ctx(None)
     c.loc = ("completion", 3)
-    lhs, comm = L.cell("classical_stable", "sections", {}, {"k": 110}, c)
-    assert L.localize(lhs, comm, "classical_stable", {"k": 110}, c) == (
+    lhs, comm = LT.cell("classical_stable", "sections", {}, {"k": 110}, c)
+    assert LT.localize(lhs, comm, "classical_stable", {"k": 110}, c) == (
         "TensorProduct ℤ (StableStem 110) ℤ_[3]"
     )
     # π_i with a variable i is commutative for i ≥ 2: the hypothesis is an instance
     c = ctx(None)
     c.loc = ("rationalization", 0)
     c.env = {"n": "n", "i": "i"}
-    src = {"i": L.Z("i")}
-    lhs, comm = L.cell(
-        "classical_unstable", "sections", {"n": L.Z("n")}, src, c
+    src = {"i": LT.Z("i")}
+    lhs, comm = LT.cell(
+        "classical_unstable", "sections", {"n": LT.Z("n")}, src, c
     )
     assert not comm
-    out = L.localize(lhs, comm, "classical_unstable", src, c)
+    out = LT.localize(lhs, comm, "classical_unstable", src, c)
     assert out == "TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℚ"
     assert "[Nontrivial (Fin i.toNat)]" in c.insts
     # π_1 is not commutative as written: no statement
     c = ctx(None)
     c.loc = ("completion", 2)
-    lhs, comm = L.cell("classical_unstable", "sections", {"n": 2}, {"i": 1}, c)
-    with pytest.raises(L.Unexpressible):
-        L.localize(lhs, comm, "classical_unstable", {"i": 1}, c)
+    lhs, comm = LT.cell("classical_unstable", "sections", {"n": 2}, {"i": 1}, c)
+    with pytest.raises(LT.Unexpressible):
+        LT.localize(lhs, comm, "classical_unstable", {"i": 1}, c)
 
 
 def test_localized_items_of_the_classical_atlases_are_stated() -> None:
@@ -250,21 +252,21 @@ def test_localized_items_elsewhere_stay_unstated() -> None:
     loc = [s for s in skipped if s.category == "localized"]
     assert loc
     assert all(
-        kinds[s.atlas] not in L.REAL_KINDS
+        kinds[s.atlas] not in LT.REAL_KINDS
         or s.item_kind in ("rule", "map_rule")
         for s in loc
     )
 
 
 def test_pi_0_is_not_a_group() -> None:
-    with pytest.raises(L.Unexpressible):
-        L.cell("classical_unstable", "sections", {"n": 2}, {"i": 0}, ctx(None))
+    with pytest.raises(LT.Unexpressible):
+        LT.cell("classical_unstable", "sections", {"n": 2}, {"i": 0}, ctx(None))
 
 
 @pytest.mark.parametrize(("map_kind", "fk"), sorted(MAPS))
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
-    tt, ss = L.affine(map_kind, fk, tk)
+    tt, ss = LM.affine(map_kind, fk, tk)
     names = [*KINDS[fk].target, *KINDS[fk].source]
 
     @given(
@@ -307,9 +309,9 @@ def test_completions_need_and_use_l(plain: str, group: str) -> None:
     t = T.parse(plain, DOM.voc)
     c = ctx(None)
     c.ell = "ℓ"
-    assert L.group(t, c) == group
-    with pytest.raises(L.Unexpressible):  # no ℓ bound: no statement
-        L.group(t, ctx(None))
+    assert LT.group(t, c) == group
+    with pytest.raises(LT.Unexpressible):  # no ℓ bound: no statement
+        LT.group(t, ctx(None))
 
 
 def test_the_completion_map_rule_binds_l() -> None:
@@ -354,23 +356,25 @@ def test_map_rule_docs_and_binders_read_well() -> None:
 def test_c2_unstable_cells_are_real_groups_for_a_minus_b_at_least_one() -> None:
     # π^{C₂}_{a,b}(S^{p,q}) = π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂}) (Equivariant.lean)
     c = ctx(None)
-    g, comm = L.cell(
+    g, comm = LT.cell(
         "c2_unstable", "sections", {"p": 4, "q": 1}, {"a": 3, "b": 1}, c
     )
     assert (g, comm) == ("Additive (C2Pi 4 1 3 1)", True)
     assert not c.insts
-    g, comm = L.cell(
+    g, comm = LT.cell(
         "c2_unstable", "sections", {"p": 4, "q": 1}, {"a": 3, "b": 2}, c
     )
     assert not comm  # π_1 of the mapping space
-    with pytest.raises(L.Unexpressible):  # a = b: a pointed set
-        L.cell("c2_unstable", "sections", {"p": 2, "q": 1}, {"a": 1, "b": 1}, c)
+    with pytest.raises(LT.Unexpressible):  # a = b: a pointed set
+        LT.cell(
+            "c2_unstable", "sections", {"p": 2, "q": 1}, {"a": 1, "b": 1}, c
+        )
     c = ctx(None)
-    g, _ = L.cell(
+    g, _ = LT.cell(
         "c2_unstable",
         "sections",
-        {"p": L.Z("p"), "q": 1},
-        {"a": L.Z("p"), "b": 1},
+        {"p": LT.Z("p"), "q": 1},
+        {"a": LT.Z("p"), "b": 1},
         c,
     )
     assert g == "Additive (C2Pi p.toNat 1 p.toNat 1)"
@@ -403,11 +407,11 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
 def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:
     # π_{a,b} is abelian for a - b ≥ 2, a sheaf of groups for a - b = 1, of sets for a = b (Core.lean)
     def lvl(
-        a: L.Ix, b: L.Ix, facts: list[str] | None = None
+        a: LT.Ix, b: LT.Ix, facts: list[str] | None = None
     ) -> tuple[str, bool]:
         c = ctx()
         c.facts = facts or []
-        return L.cell(
+        return LT.cell(
             "motivic_unstable", "sheaf", {"p": 3, "q": 2}, {"a": a, "b": b}, c
         )
 
@@ -415,27 +419,30 @@ def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:
     assert lvl(3, 2) == ("UnstablePiGrp k (MotSphere k 3 2) 3 2", False)
     assert lvl(2, 2) == ("UnstablePiSet k (MotSphere k 3 2) 2 2", False)
     # symbolic: the least degree over the instances that the hypotheses allow
-    assert lvl(L.Z("s + b"), L.Z("b"), ["s ≥ 2 ∧ b ≥ 0"])[0].startswith(
+    assert lvl(LT.Z("s + b"), LT.Z("b"), ["s ≥ 2 ∧ b ≥ 0"])[0].startswith(
         "UnstablePi "
     )
-    assert lvl(L.Z("1 + b"), L.Z("b"), ["b ≥ 0"])[0].startswith(
+    assert lvl(LT.Z("1 + b"), LT.Z("b"), ["b ≥ 0"])[0].startswith(
         "UnstablePiGrp "
     )
-    assert lvl(L.Z("a"), L.Z("b"), ["(a - 3) - (b - 2) < 0 ∨ a = b", "b ≤ a"])[
-        0
-    ].startswith("UnstablePiSet ")
+    assert lvl(
+        LT.Z("a"), LT.Z("b"), ["(a - 3) - (b - 2) < 0 ∨ a = b", "b ≤ a"]
+    )[0].startswith("UnstablePiSet ")
 
 
 def test_degree_floor() -> None:
-    assert L.degree_floor(7, 3, []) == 4
+    assert LT.degree_floor(7, 3, []) == 4
     assert (
-        L.degree_floor(L.Z("a"), L.Z("b"), ["a - b = 3 ∧ b ≤ 4", "0 ≤ b"]) == 3
+        LT.degree_floor(LT.Z("a"), LT.Z("b"), ["a - b = 3 ∧ b ≤ 4", "0 ≤ b"])
+        == 3
     )
-    assert L.degree_floor(L.Z("q - 1"), L.Z("0"), ["q ≥ 2"]) == 1
+    assert LT.degree_floor(LT.Z("q - 1"), LT.Z("0"), ["q ≥ 2"]) == 1
     assert (
-        L.degree_floor(L.Z("a"), L.Z("b"), ["a ≠ a"]) is None
+        LT.degree_floor(LT.Z("a"), LT.Z("b"), ["a ≠ a"]) is None
     )  # no instance in the box
-    assert L.degree_floor(L.Z("adamsM n"), L.Z("0"), []) is None  # not read off
+    assert (
+        LT.degree_floor(LT.Z("adamsM n"), LT.Z("0"), []) is None
+    )  # not read off
 
 
 def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves() -> (
@@ -459,13 +466,13 @@ def test_the_stable_fixed_point_map_is_the_real_one() -> None:
     # EquivariantFixedPoints.lean: `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`;
     # a target written otherwise is reached by the cast of stems
     assert (
-        L.map_term(
+        LM.map_term(
             "fixed_points_c2_stable", "C2StablePi s w", "StableStem (s - w)"
         )
         == "c2StableFixedPoints s w"
     )
     assert (
-        L.map_term(
+        LM.map_term(
             "fixed_points_c2_stable",
             "C2StablePi (s + 1) w",
             "StableStem (-w + s + 1)",
@@ -474,4 +481,4 @@ def test_the_stable_fixed_point_map_is_the_real_one() -> None:
         " (c2StableFixedPoints (s + 1) w)"
     )
     with pytest.raises(ValueError):
-        L.map_term("fixed_points_c2_stable", "C2Pi p q a b", "StableStem s")
+        LM.map_term("fixed_points_c2_stable", "C2Pi p q a b", "StableStem s")

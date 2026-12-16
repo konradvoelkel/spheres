@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from leads.daily import (  # noqa: E402
+from leads.daily import (
     CONFIG,
     LeadsError,
     check_date,
@@ -26,7 +26,7 @@ from leads.daily import (  # noqa: E402
     load_config,
     load_profile,
 )
-from leads.net import Fetcher, PoliteFetcher, RecordingFetcher, ReplayFetcher  # noqa: E402
+from leads.net import Fetcher, PoliteFetcher, RecordingFetcher, ReplayFetcher
 
 ROOT = Path(__file__).resolve().parents[1]
 
