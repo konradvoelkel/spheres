@@ -4510,6 +4510,26 @@ Read by claude-opus-5-5, in the text layer; "image" marks the pages read on the 
 The proofs of Dong's Propositions 3.1 (both papers), 3.2–3.4 and 5.2 were not checked. The ranks were compared by a script with
 all 229 determined cells of the $C_2$-stable atlas: no disagreement.
 
+## Log, 2026-12-16 (Claude, the stem $\pi^{C_2}_{15,8}$)
+
+Computed and read by claude-fable-5-2; "image" marks the pages read on the rendered page. The result was written down before
+the Dissent entry, Mahowald's memoir and the atlas's computation of 2026-12-15 were opened.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| GI v1 | Figure 14.5, coweight 7 (p. 99, image, 700 dpi) | 14 classes in stem 15, with the undrawn ρ-multiples of $h_1^2h_4$ and $h_1^3h_4$; 8 in stem 16; none in stem 19, filtrations 5 to 7 | `c2_stable_pi_15_8`, `gi_bi_two_extension_stem_15_coweight_7` |
+| GI v1 | Figure 14.6, coweight 7 (p. 107, image); Prop. 3.7, Table 12.1 (p. 55), Theorem 13.1 (p. 57), Table 13.2 (p. 60), text | the underlying map is onto in stem 15; hidden ρ- and η-extensions on $h_0^3h_4$, no hidden $h$-extension in this degree | the same |
+| BI v1 | Table 1 (p. 3), Table 7 (p. 29), Tables 14–16 (p. 35), text | $R(\sigma)=\sigma^2$, $R(2\sigma)=\eta_4$; hidden $h_0$ from $h_0^7h_4$ to $\rho^7h_1^5e_0$; the same hidden extensions | the same |
+| Belmont–Guillou–Isaksen, arXiv 2001.02251v1 | Theorem 1.1(1) (p. 2), text | realization is an isomorphism for $2w-s<5$, $(s,w)\neq(0,2)$ | `motivic_stable_pi_15_8_r` |
+| Mahowald 1967, Memoir 72 | Table 4.1 (p. 7, image); p. 51, text; Table 8.9, stem 15 (p. 61, image) | $\mathbb{Z}/32\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^2$, between $\mathbb{Z}/2\oplus\mathbb{Z}/32$ (bottom cell) and $\mathbb{Z}/16\oplus\mathbb{Z}/2$ | the same |
+
+The atlas's own steps: the e-invariant in $C_2$-equivariant KO-theory, with the group
+$\mathbb{Z}_2[s]/(s^2-1,81(2+s)^4-1)\cong\mathbb{Z}/64\oplus\mathbb{Z}/8$ (the Bott class of $8+8\sigma$ and $\psi^3$ on it are used without a
+locator; a second Claude session went through this step), and the order $8$ of the corrected $\rho\eta_4$ (a second Claude
+session read Figure 14.5 on the page image, 300 dpi: 14 classes in stem 15, nothing in stem 19 below filtration 8). The same formula gives the known summands at $(7,4)$, $(7,0)$ and
+$(15,12)$. Konrad's decision of 2026-12-16: the group is entered, over $C_2$ and over
+$\mathbb{R}$, marked as the atlas's conclusion.
+
 ## Log, 2026-12-16 (Claude, the fixed point map on $s=2w$)
 
 Read by claude-fable-5-2; "image" marks the pages read on the rendered page. The scan of Crabb has two printed pages per PDF

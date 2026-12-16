@@ -10,7 +10,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 8: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale |
-| Entries | 96 (proved 72, open_unknown 24) |
+| Entries | 98 (proved 74, open_unknown 24) |
 | Families | 141 |
 | Tables | 41, with 2066 values |
 | Rules | 25 |
@@ -20,16 +20,16 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
-| Errata | 58 (resolved 54, open 4) |
+| Errata | 58 (resolved 55, open 3) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2170 generated, 106 items skipped (localized 74, open 18, symbol 9, map 2, qualifier 2, expression 1) |
+| Lean statements | 2170 generated, 108 items skipped (localized 76, open 18, symbol 9, map 2, qualifier 2, expression 1) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 95 | 1 |
+| Entries | 97 | 1 |
 | Families | 139 | 2 |
 | Tables | 40 | 1 |
 | Rules | 25 | 0 |
