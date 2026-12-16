@@ -52,7 +52,6 @@ open TauCeti IsLocalRing
 
 open scoped WithZero TensorProduct
 
-
 -- `[IsRegularLocalRing A]` next to the `[IsLocalRing A]` that the types already need.
 set_option linter.overlappingInstances false
 
@@ -95,6 +94,16 @@ theorem HeightOnePoint.asIdeal_ne_maximalIdeal (y : HeightOnePoint A)
   have h1 := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)
   rw [← h, y.height_asIdeal, hdim] at h1
   exact absurd h1 (by decide)
+
+/-- The divisors of two transversal parameters are different. -/
+theorem HeightOnePoint.ne_of_span_pair_eq_maximalIdeal {y₀ y₁ : HeightOnePoint A}
+    (hdim : ringKrullDim A = 2) {π₀ π₁ : A} (hπ₀ : π₀ ∈ y₀.asIdeal) (hπ₁ : π₁ ∈ y₁.asIdeal)
+    (htr : Ideal.span {π₀, π₁} = maximalIdeal A) : y₁ ≠ y₀ := by
+  rintro rfl
+  refine y₁.asIdeal_ne_maximalIdeal hdim (le_antisymm (le_maximalIdeal y₁.isPrime.ne_top) ?_)
+  rw [← htr, Ideal.span_le]
+  rintro w (rfl | rfl)
+  exacts [hπ₀, hπ₁]
 
 omit [IsLocalRing A] in
 /-- A point of codimension one does not contain the generator of another. -/
@@ -227,6 +236,28 @@ theorem bracket_mem_unramified {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰
   rw [T.unramified_eq_ker v t ht h, AddMonoidHom.mem_ker,
     T.residue_bracket v t ht h₁ h a ha, hα, map_zero, map_zero, neg_zero]
 
+/-- For an unramified class `α` and `t` of order one, `[t]α` is unramified if and only if the
+specialization of `α` vanishes. -/
+theorem bracket_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
+    (hv : ∃ t : Fˣ, v.ord (t : F) = 1) {t : Fˣ} (ht : v.ord (t : F) = 1) {n : ℤ} {α : T.obj F n}
+    (hα : α ∈ T.unramified v n) :
+    T.bracket rfl t α ∈ T.unramified v (n + 1) ↔ T.unramifiedSpecialization v hv n ⟨α, hα⟩ = 0 := by
+  rw [T.unramified_eq_ker v t ht rfl, AddMonoidHom.mem_ker,
+    T.unramifiedSpecialization_eq v hv n t ht]
+  rfl
+
+/-- The sign `-⟨-1⟩` does not change whether a class is unramified. -/
+theorem neg_act_neg_one_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) {t : Fˣ}
+    (ht : v.ord (t : F) = 1) {n : ℤ} {α : T.obj F n} :
+    -T.act (-1) α ∈ T.unramified v n ↔ α ∈ T.unramified v n := by
+  have hm : v.ord ((-1 : Fˣ) : F) = 0 := by
+    rw [Units.val_neg, Units.val_one, Valuation.ord_neg, Valuation.ord_one]
+  have em : v.unitPartResidue t ht (-1) = -1 := by rw [Valuation.unitPartResidue_neg, map_one]
+  rw [T.unramified_eq_ker v t ht (sub_add_cancel n 1), AddMonoidHom.mem_ker, AddMonoidHom.mem_ker,
+    map_neg, neg_eq_zero, T.residue_act v t ht _ (-1) hm, em]
+  refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, map_zero]⟩
+  rw [← T.act_neg_one_act_neg_one (T.residue v t ht _ α), h, map_zero]
+
 variable {A F : Type u} [CommRing A] [IsDomain A] [Field F] [Algebra A F] [IsFractionRing A F]
 
 /-- `[π]α` for `α` in `M(A)` and the generator `π` of the prime of `y` is unramified away from
@@ -269,6 +300,27 @@ theorem asIdeal_closed_quotient [IsLocalRing A] (y : HeightOnePoint A)
       Ideal.Quotient.eq_zero_iff_mem.2 (hπ ▸ Ideal.mem_span_singleton_self _),
     Ideal.span_insert_zero]
 
+/-- The residue of `[a][π]α` at the divisor `y` of `π` is `-⟨-1⟩[ā] s_y α`, for `a` not in `y`. -/
+theorem residue_bracket_bracket_unit (y : HeightOnePoint A) {π a : A}
+    (hπ : y.asIdeal = Ideal.span {π}) (ha : a ∉ y.asIdeal) (u : Fˣ)
+    (hu : (u : F) = algebraMap A F a) (ū : (y.ResidueField F)ˣ)
+    (hū : (ū : y.ResidueField F) = y.toResidueField F a) {n : ℤ} (α : T.obj F n)
+    (hα : α ∈ T.unramified (y.valuation F) n) (h : (n + 1) + 1 = n + 2) :
+    T.residue (y.valuation F) (y.unit F π hπ) (y.ord_unit F π hπ) h
+        (T.bracket h u (T.bracket rfl (y.unit F π hπ) α)) =
+      -T.act (-1) (T.bracket rfl ū (T.unramifiedSpecialization (y.valuation F)
+        (y.exists_ord_eq_one F) n ⟨α, hα⟩)) := by
+  have h0 : (y.valuation F).ord (u : F) = 0 := by
+    rw [hu]
+    exact y.ord_algebraMap_eq_zero F ha
+  have eū : (y.valuation F).unitPartResidue (y.unit F π hπ) (y.ord_unit F π hπ) u = ū := by
+    refine Units.ext ?_
+    rw [hū, y.toResidueField_eq_residue F a ⟨_, y.valuation_algebraMap_le_one F a⟩ rfl]
+    exact coe_unitPartResidue_of_ord_eq_zero (y.valuation F) _ _ h0 _ hu.symm
+  rw [T.residue_bracket _ _ _ (rfl : n + 1 = n + 1) h u h0, eū, ← T.specialization_apply,
+    ← T.unramifiedSpecialization_eq (y.valuation F) (y.exists_ord_eq_one F) n _
+      (y.ord_unit F π hπ) ⟨α, hα⟩]
+
 /-- **The residue of `[π₀][π₁]α` at `y₀`** is `[π̄₁] s_{y₀} α`, with `π̄₁` the image of `π₁` in
 `κ(y₀)`. -/
 theorem residue_bracket_bracket (y : HeightOnePoint A) {π₀ π₁ : A}
@@ -280,26 +332,43 @@ theorem residue_bracket_bracket (y : HeightOnePoint A) {π₀ π₁ : A}
         (T.bracket h (y.unit F π₀ hπ) (T.bracket rfl u₁ α)) =
       T.bracket rfl ū (T.unramifiedSpecialization (y.valuation F) (y.exists_ord_eq_one F) n
         ⟨α, hα⟩) := by
-  have h0 : (y.valuation F).ord (u₁ : F) = 0 := by
-    rw [hu]
-    exact y.ord_algebraMap_eq_zero F h₁
   have hm : (y.valuation F).ord ((-1 : Fˣ) : F) = 0 := by
     rw [Units.val_neg, Units.val_one, Valuation.ord_neg, Valuation.ord_one]
-  have eū : (y.valuation F).unitPartResidue (y.unit F π₀ hπ) (y.ord_unit F π₀ hπ) u₁ = ū := by
-    refine Units.ext ?_
-    rw [hū, y.toResidueField_eq_residue F π₁ ⟨algebraMap A F π₁,
-      y.valuation_algebraMap_le_one F π₁⟩ rfl]
-    refine (y.valuation F).coe_unitPartResidue_eq_residue _ _ ?_
-    rw [Valuation.coe_unitPart, h0, neg_zero, zpow_zero, mul_one]
-    exact hu.symm
   have em : (y.valuation F).unitPartResidue (y.unit F π₀ hπ) (y.ord_unit F π₀ hπ) (-1) =
       -1 := by rw [Valuation.unitPartResidue_neg, map_one]
   rw [T.bracket_comm (rfl : n + 1 = n + 1) h (y.unit F π₀ hπ) u₁ α, map_neg,
-    T.residue_act _ _ _ h (-1) hm, em,
-    T.residue_bracket _ _ _ (rfl : n + 1 = n + 1) h u₁ h0, eū, map_neg, neg_neg,
-    T.act_neg_one_act_neg_one, ← T.specialization_apply,
-    ← T.unramifiedSpecialization_eq (y.valuation F) (y.exists_ord_eq_one F) n _
-      (y.ord_unit F π₀ hπ) ⟨α, hα⟩]
+    T.residue_act _ _ _ h (-1) hm, em, T.residue_bracket_bracket_unit y hπ h₁ u₁ hu ū hū α hα h,
+    map_neg, neg_neg, T.act_neg_one_act_neg_one]
+
+/-- **(B5) in both directions**: if `x` is unramified away from two divisors and its residue at
+the first is unramified at the closed point, so is its residue at the second. -/
+theorem residue_mem_unramified_of_B5At [IsLocalRing A] (hB : T.B5At A F) {y₀ y₁ : HeightOnePoint A}
+    [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] [IsDiscreteValuationRing (A ⧸ y₁.asIdeal)]
+    (hne : y₁ ≠ y₀) {π₀ π₁ : A} (hπ₀ : y₀.asIdeal = Ideal.span {π₀})
+    (hπ₁ : y₁.asIdeal = Ideal.span {π₁}) {m n : ℤ} (h : m + 1 = n) {x : T.obj F n}
+    (hx : ∀ y : HeightOnePoint A, y ≠ y₀ → y ≠ y₁ → x ∈ T.unramified (y.valuation F) n)
+    (hr₀ : T.residue (y₀.valuation F) (y₀.unit F π₀ hπ₀) (y₀.ord_unit F π₀ hπ₀) h x ∈
+      T.unramified (y₀.closedValuation F) m) :
+    T.residue (y₁.valuation F) (y₁.unit F π₁ hπ₁) (y₁.ord_unit F π₁ hπ₁) h x ∈
+      T.unramified (y₁.closedValuation F) m := by
+  obtain ⟨w, hw, hwx⟩ := (hB y₀ π₀ hπ₀ h).ge hr₀
+  have hw' := ((T.unramifiedTheory n).mem_unramifiedAway_iff y₀ w).1 hw
+  -- `x - w` is unramified away from `y₁`
+  have hxw : x - w ∈ (T.unramifiedTheory n).unramifiedAway F y₁ := by
+    refine ((T.unramifiedTheory n).mem_unramifiedAway_iff y₁ _).2 fun y hy ↦ ?_
+    by_cases hy₀ : y = y₀
+    · subst hy₀
+      change x - w ∈ T.unramified (y.valuation F) n
+      rw [T.unramified_eq_ker _ _ (y.ord_unit F π₀ hπ₀) h, AddMonoidHom.mem_ker, map_sub,
+        sub_eq_zero]
+      exact hwx.symm
+    · exact sub_mem (hx y hy₀ hy) (hw' y hy₀)
+  -- and `w` has no residue at `y₁`
+  have hw₁ : w ∈ T.unramified (y₁.valuation F) n := hw' y₁ hne
+  rw [T.unramified_eq_ker _ _ (y₁.ord_unit F π₁ hπ₁) h, AddMonoidHom.mem_ker] at hw₁
+  refine (hB y₁ π₁ hπ₁ h).le ⟨x - w, hxw, ?_⟩
+  change T.residue (y₁.valuation F) _ (y₁.ord_unit F π₁ hπ₁) h (x - w) = _
+  rw [map_sub, hw₁, sub_zero]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **The computation of pp. 57–58**: for two transversal divisors `y₀`, `y₁` and `α` in `M(A)`,
@@ -323,95 +392,36 @@ theorem closedSpecialization_eq_zero [IsLocalRing A] (hB : T.B5At A F)
       ⟨_, hm₁⟩ = 0 := by
   have htr' : Ideal.span {π₁, π₀} = maximalIdeal A := by rwa [Set.pair_comm]
   -- the two divisors are different, and each parameter is a unit at the other
-  have hne : y₁ ≠ y₀ := by
-    rintro rfl
-    refine y₁.asIdeal_ne_maximalIdeal hdim (le_antisymm (le_maximalIdeal y₁.isPrime.ne_top) ?_)
-    rw [← htr, Ideal.span_le]
-    rintro w (rfl | rfl)
-    · exact hπ₀ ▸ Ideal.mem_span_singleton_self _
-    · exact hπ₁ ▸ Ideal.mem_span_singleton_self _
+  have hne : y₁ ≠ y₀ := HeightOnePoint.ne_of_span_pair_eq_maximalIdeal hdim
+    (hπ₀ ▸ Ideal.mem_span_singleton_self _) (hπ₁ ▸ Ideal.mem_span_singleton_self _) htr
   have hn₁ : π₁ ∉ y₀.asIdeal := HeightOnePoint.generator_notMem hne.symm hπ₁
   have hn₀ : π₀ ∉ y₁.asIdeal := HeightOnePoint.generator_notMem hne hπ₀
-  -- the element `x = [π₀][π₁]α`
-  have h2 : (n + 1) + 1 = n + 2 := by ring
-  set t₀ : Fˣ := y₀.unit F π₀ hπ₀ with ht₀
-  set t₁ : Fˣ := y₁.unit F π₁ hπ₁ with ht₁
-  set x : T.obj F (n + 2) := T.bracket h2 t₀ (T.bracket rfl t₁ α) with hx
-  have hxaway : ∀ y : HeightOnePoint A, y ≠ y₀ → y ≠ y₁ →
-      x ∈ T.unramified (y.valuation F) (n + 2) := fun y hy₀ hy₁ ↦ by
-    obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
-    refine T.bracket_mem_unramified _ (a := t₀) (y.ord_algebraMap_eq_zero F
-      (HeightOnePoint.generator_notMem hy₀ hπ₀)) t ht h2 ?_
-    exact T.bracket_mem_unramified _ (a := t₁) (y.ord_algebraMap_eq_zero F
-      (HeightOnePoint.generator_notMem hy₁ hπ₁)) t ht rfl
-      (((T.unramifiedTheory n).mem_unramifiedOn_iff α).1 hα y)
   -- the closed points of the two divisors
   have hgen₀ := asIdeal_closed_quotient y₀ hπ₀ htr
   have hgen₁ := asIdeal_closed_quotient y₁ hπ₁ htr'
-  set ū₁ := (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).unit (y₀.ResidueField F) _ hgen₀ with hū₁
-  set ū₀ := (HeightOnePoint.closed (A ⧸ y₁.asIdeal)).unit (y₁.ResidueField F) _ hgen₁ with hū₀
-  have hord₁ : (y₀.closedValuation F).ord (ū₁ : y₀.ResidueField F) = 1 :=
-    (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).ord_unit (y₀.ResidueField F) _ hgen₀
-  have hord₀ : (y₁.closedValuation F).ord (ū₀ : y₁.ResidueField F) = 1 :=
-    (HeightOnePoint.closed (A ⧸ y₁.asIdeal)).ord_unit (y₁.ResidueField F) _ hgen₁
+  have hord₁ := (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).ord_unit (y₀.ResidueField F) _ hgen₀
+  have hord₀ := (HeightOnePoint.closed (A ⧸ y₁.asIdeal)).ord_unit (y₁.ResidueField F) _ hgen₁
+  -- the element `x = [π₀][π₁]α`
+  have h2 : (n + 1) + 1 = n + 2 := by ring
+  set x : T.obj F (n + 2) :=
+    T.bracket h2 (y₀.unit F π₀ hπ₀) (T.bracket rfl (y₁.unit F π₁ hπ₁) α) with hx
+  have hxaway : ∀ y : HeightOnePoint A, y ≠ y₀ → y ≠ y₁ →
+      x ∈ T.unramified (y.valuation F) (n + 2) := fun y hy₀ hy₁ ↦ by
+    obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
+    refine T.bracket_mem_unramified _ (y.ord_algebraMap_eq_zero F
+      (HeightOnePoint.generator_notMem hy₀ hπ₀)) t ht h2 ?_
+    exact T.bracket_mem_unramified _ (y.ord_algebraMap_eq_zero F
+      (HeightOnePoint.generator_notMem hy₁ hπ₁)) t ht rfl
+      (((T.unramifiedTheory n).mem_unramifiedOn_iff α).1 hα y)
   -- `∂_{y₀} x = [π̄₁] s_{y₀} α` is unramified at the closed point, by the hypothesis
-  have hr₀ : T.residue (y₀.valuation F) t₀ (y₀.ord_unit F π₀ hπ₀) h2 x ∈
-      T.unramified (y₀.closedValuation F) (n + 1) := by
-    rw [hx, T.residue_bracket_bracket y₀ hπ₀ hn₁ t₁ rfl ū₁ rfl α h₀ h2,
-      T.unramified_eq_ker _ ū₁ hord₁ (rfl : n + 1 = n + 1), AddMonoidHom.mem_ker]
-    refine Eq.trans ?_ hz
-    rw [T.unramifiedSpecialization_eq (y₀.closedValuation F) _ n ū₁ hord₁]
-    rfl
-  obtain ⟨w, hw, hwx⟩ := (hB y₀ π₀ hπ₀ h2).ge hr₀
-  -- `x - w` is unramified away from `y₁`
-  have hxw : x - w ∈ (T.unramifiedTheory (n + 2)).unramifiedAway F y₁ := by
-    refine ((T.unramifiedTheory (n + 2)).mem_unramifiedAway_iff y₁ _).2 fun y hy ↦ ?_
-    by_cases hy₀ : y = y₀
-    · subst hy₀
-      change x - w ∈ T.unramified (y.valuation F) (n + 2)
-      rw [T.unramified_eq_ker _ t₀ (y.ord_unit F π₀ hπ₀) h2, AddMonoidHom.mem_ker, map_sub,
-        sub_eq_zero]
-      exact hwx.symm
-    · exact sub_mem (hxaway y hy₀ hy)
-        (((T.unramifiedTheory (n + 2)).mem_unramifiedAway_iff y₀ w).1 hw y hy₀)
-  -- hence `∂_{y₁} x = ∂_{y₁} (x - w)` is unramified at the closed point
-  have hw₁ : T.residue (y₁.valuation F) t₁ (y₁.ord_unit F π₁ hπ₁) h2 w = 0 := by
-    have h : w ∈ T.unramified (y₁.valuation F) (n + 2) :=
-      ((T.unramifiedTheory (n + 2)).mem_unramifiedAway_iff y₀ w).1 hw y₁ hne
-    rwa [T.unramified_eq_ker _ t₁ (y₁.ord_unit F π₁ hπ₁) h2, AddMonoidHom.mem_ker] at h
-  have hr₁ : T.residue (y₁.valuation F) t₁ (y₁.ord_unit F π₁ hπ₁) h2 x ∈
-      T.unramified (y₁.closedValuation F) (n + 1) := by
-    refine (hB y₁ π₁ hπ₁ h2).le ⟨x - w, hxw, ?_⟩
-    change T.residue (y₁.valuation F) t₁ (y₁.ord_unit F π₁ hπ₁) h2 (x - w) =
-      T.residue (y₁.valuation F) t₁ (y₁.ord_unit F π₁ hπ₁) h2 x
-    rw [map_sub, hw₁, sub_zero]
-  -- and `∂_{y₁} x = -⟨-1⟩ [π̄₀] s_{y₁} α`
-  have ex : T.residue (y₁.valuation F) t₁ (y₁.ord_unit F π₁ hπ₁) h2 x =
-      -T.act (-1) (T.bracket rfl ū₀ (T.unramifiedSpecialization (y₁.valuation F)
-        (y₁.exists_ord_eq_one F) n ⟨α, h₁⟩)) := by
-    have h00 : (y₁.valuation F).ord (t₀ : F) = 0 := y₁.ord_algebraMap_eq_zero F hn₀
-    have eū : (y₁.valuation F).unitPartResidue t₁ (y₁.ord_unit F π₁ hπ₁) t₀ = ū₀ := by
-      refine Units.ext ?_
-      change _ = y₁.toResidueField F π₀
-      rw [y₁.toResidueField_eq_residue F π₀ ⟨algebraMap A F π₀,
-        y₁.valuation_algebraMap_le_one F π₀⟩ rfl]
-      refine (y₁.valuation F).coe_unitPartResidue_eq_residue _ _ ?_
-      rw [Valuation.coe_unitPart, h00, neg_zero, zpow_zero, mul_one]
-      rfl
-    rw [hx, T.residue_bracket _ _ _ (rfl : n + 1 = n + 1) h2 t₀ h00, eū,
-      ← T.specialization_apply,
-      ← T.unramifiedSpecialization_eq (y₁.valuation F) (y₁.exists_ord_eq_one F) n t₁
-        (y₁.ord_unit F π₁ hπ₁) ⟨α, h₁⟩]
-  rw [T.unramified_eq_ker _ ū₀ hord₀ (rfl : n + 1 = n + 1), AddMonoidHom.mem_ker] at hr₁
-  have hm : (y₁.closedValuation F).ord ((-1 : (y₁.ResidueField F)ˣ) : y₁.ResidueField F) = 0 := by
-    rw [Units.val_neg, Units.val_one, Valuation.ord_neg, Valuation.ord_one]
-  have em : (y₁.closedValuation F).unitPartResidue ū₀ hord₀ (-1) = -1 := by
-    rw [Valuation.unitPartResidue_neg, map_one]
-  rw [ex, map_neg, neg_eq_zero, T.residue_act _ _ _ _ (-1) hm, em] at hr₁
-  have h4 := congrArg (T.act (-1)) hr₁
-  rw [T.act_neg_one_act_neg_one, map_zero] at h4
-  rw [T.unramifiedSpecialization_eq (y₁.closedValuation F) _ n ū₀ hord₀]
-  exact h4
+  have hr₀ := (T.bracket_mem_unramified_iff (y₀.closedValuation F) _ hord₁ hm₀).2 hz
+  rw [← T.residue_bracket_bracket y₀ hπ₀ hn₁ (y₁.unit F π₁ hπ₁) rfl _ rfl α h₀ h2, ← hx] at hr₀
+  -- hence so is `∂_{y₁} x = -⟨-1⟩ [π̄₀] s_{y₁} α`
+  have hr₁ := T.residue_mem_unramified_of_B5At hB hne hπ₀ hπ₁ h2 hxaway hr₀
+  rw [hx, T.residue_bracket_bracket_unit y₁ hπ₁ hn₀ (y₀.unit F π₀ hπ₀) rfl
+      ((HeightOnePoint.closed (A ⧸ y₁.asIdeal)).unit (y₁.ResidueField F) _ hgen₁) rfl α h₁ h2] at hr₁
+  exact (T.bracket_mem_unramified_iff (y₁.closedValuation F) _ hord₀ hm₁).1
+    ((T.neg_act_neg_one_mem_unramified_iff (y₁.closedValuation F) hord₀).1 hr₁)
 
 /-! ### A ring that contains its residue field -/
 

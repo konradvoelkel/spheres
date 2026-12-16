@@ -44,6 +44,17 @@ theorem continuousOn_piecewise_union {A D : Set X} [∀ x, Decidable (x ∈ A)]
   · rw [piecewise_eq_of_mem _ _ _ hxA, h x hxA hx]
   · rw [piecewise_eq_of_notMem _ _ _ hxA]
 
+/-- `continuousOn_piecewise_union` without naming the glued map. -/
+theorem exists_continuousOn_union {A D : Set X} (hA : IsClosed A) (hD : IsClosed D) {f g : X → Y}
+    (hf : ContinuousOn f A) (hg : ContinuousOn g D) (h : ∀ x ∈ A, x ∈ D → f x = g x) :
+    ∃ k : X → Y, ContinuousOn k (A ∪ D) ∧ EqOn k f A ∧ EqOn k g D := by
+  classical
+  refine ⟨A.piecewise f g, continuousOn_piecewise_union hA hD hf hg h, piecewise_eqOn _ _ _,
+    fun x hx ↦ ?_⟩
+  by_cases hxA : x ∈ A
+  · rw [piecewise_eq_of_mem _ _ _ hxA, h x hxA hx]
+  · exact piecewise_eq_of_notMem _ _ _ hxA
+
 end Glue
 
 /-- The bottom and the sides of the cube `I × I^N`: all faces but `{1} × I^N`. -/

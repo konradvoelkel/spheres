@@ -491,6 +491,41 @@ theorem exists_forall_residue_eq
   · rw [map_add, map_add, T.map_residue_gauss_C hϖ hu h₁ a (Units.mk0 _ hϖ0) hϖ rfl, ha, hc, hz',
       add_sub_cancel]
 
+/-- The sum of the `∂_Q^{ϖ,P} r_P` vanishes if no point of the support of `r` goes through `Q`. -/
+theorem pointBoundarySum_eq_zero (hB : T.B4) {r : Π₀ P : MonicIrreducible F,
+      T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m}
+    (h : ∀ P, r P ≠ 0 → ¬ Meets Q P) : T.pointBoundarySum hϖ hu Q h₁ h₂ hHA r = 0 := by
+  classical
+  change DFinsupp.sumAddHom (fun P ↦ T.pointBoundary hϖ hu Q h₁ h₂ hHA P) r = 0
+  rw [DFinsupp.sumAddHom_apply]
+  refine Finset.sum_eq_zero fun P hP ↦ ?_
+  change T.pointBoundary hϖ hu Q h₁ h₂ hHA P (r P) = 0
+  rw [T.pointBoundary_eq_zero hϖ hu Q h₁ h₂ hHA hB (h P (DFinsupp.mem_support_iff.1 hP)),
+    AddMonoidHom.zero_apply]
+
+/-- The equation `∂_Q z = Σ_P ∂_Q^{ϖ,P} r_P` holds at almost every point `Q`. -/
+theorem finite_setOf_residue_ne_pointBoundarySum (hB : T.B4)
+    (z : T.obj (RatFunc (IsLocalRing.ResidueField v.valuationSubring)) m)
+    (r : Π₀ P : MonicIrreducible F,
+      T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m) :
+    {Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring) |
+      T.residue Q.valuation Q.unit Q.ord_unit h₂ z -
+        T.pointBoundarySum hϖ hu Q h₁ h₂ hHA r ≠ 0}.Finite := by
+  classical
+  have hP (P : MonicIrreducible F) : {Q : MonicIrreducible
+      (IsLocalRing.ResidueField v.valuationSubring) | Meets Q P}.Finite := by
+    obtain ⟨P₀, c, hP₀, hprim₀⟩ := exists_primitive hϖ P
+    exact (MonicIrreducible.finite_setOf_dvd hprim₀).subset fun Q hQ ↦
+      (meets_iff hϖ hP₀ hprim₀).1 hQ
+  refine ((T.finite_setOf_residue_ne_zero h₂ z).union
+    (r.support.finite_toSet.biUnion fun P _ ↦ hP P)).subset fun Q hQ ↦ ?_
+  by_contra hc
+  rw [Set.mem_union, not_or] at hc
+  refine hQ ?_
+  rw [show T.residue Q.valuation Q.unit Q.ord_unit h₂ z = 0 from not_not.1 hc.1,
+    T.pointBoundarySum_eq_zero hϖ hu Q h₁ h₂ hHA hB fun P hPr hm ↦
+      hc.2 (Set.mem_biUnion (DFinsupp.mem_support_iff.2 hPr) hm), sub_zero]
+
 /-- **Lemma 1.39**: at a closed point `Q` of the special fibre only the points of the generic
 fibre through `Q` matter. Residues `r` at those points and a class `z` of `κ(v)(T)` with
 `∂_Q z = Σ_P ∂_Q^{ϖ,P} r_P` come from a class of `F(T)`. -/
@@ -518,27 +553,8 @@ theorem exists_forall_residue_eq_of_meets (hB : T.B4)
       T.obj (IsLocalRing.ResidueField Q'.valuation.valuationSubring) k := fun Q' ↦
     T.residue Q'.valuation Q'.unit Q'.ord_unit h₂ z - T.pointBoundarySum hϖ hu Q' h₁ h₂ hHA r
     with hδ
-  have hfin : {Q' | δ Q' ≠ 0}.Finite := by
-    have hP : ∀ P : MonicIrreducible F, {Q' | Meets Q' P}.Finite := fun P ↦ by
-      obtain ⟨P₀, c, hP₀, hprim₀⟩ := exists_primitive hϖ P
-      exact (MonicIrreducible.finite_setOf_dvd hprim₀).subset fun Q' hQ' ↦
-        (meets_iff hϖ hP₀ hprim₀).1 hQ'
-    refine ((T.finite_setOf_residue_ne_zero h₂ z).union
-      (r.support.finite_toSet.biUnion fun P _ ↦ hP P)).subset fun Q' hQ' ↦ ?_
-    by_contra hc
-    rw [Set.mem_union, not_or] at hc
-    refine hQ' ?_
-    have h1 : T.residue Q'.valuation Q'.unit Q'.ord_unit h₂ z = 0 := not_not.1 hc.1
-    have h2 : T.pointBoundarySum hϖ hu Q' h₁ h₂ hHA r = 0 := by
-      change DFinsupp.sumAddHom (fun P ↦ T.pointBoundary hϖ hu Q' h₁ h₂ hHA P) r = 0
-      rw [DFinsupp.sumAddHom_apply]
-      refine Finset.sum_eq_zero fun P hPs ↦ ?_
-      change T.pointBoundary hϖ hu Q' h₁ h₂ hHA P (r P) = 0
-      rw [T.pointBoundary_eq_zero hϖ hu Q' h₁ h₂ hHA hB, AddMonoidHom.zero_apply]
-      exact fun hm ↦ hc.2 (Set.mem_biUnion hPs hm)
-    rw [hδ]
-    change _ - _ = 0
-    rw [h1, h2, sub_zero]
+  have hfin : {Q' | δ Q' ≠ 0}.Finite :=
+    T.finite_setOf_residue_ne_pointBoundarySum hϖ hu h₁ h₂ hHA hB z r
   choose y hy using fun Q' ↦ T.pointBoundary_surjective hϖ hu Q' h₁ h₂ hHA hB (hL Q') (hprim Q')
     (R := 1) (by rw [hG, mul_one]) (fun hd ↦ Q'.2.2.not_isUnit (isUnit_of_dvd_one hd)) (δ Q')
   set r' := r + ∑ Q' ∈ hfin.toFinset, DFinsupp.single (L Q') (y Q') with hr'
