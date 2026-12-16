@@ -22,7 +22,7 @@ commits and rebuilds) is live since 2026-12-06: the contribution form, `/submiss
 
 ## Quick start
 
-Python 3.13 with `uv`, Node with `npm`; Lean, TauCeti and mathlib only for the Lean build (TauCeti is built from source, a few minutes).
+Python 3.14 with `uv` (3.13 works too), Node with `npm`; Lean, TauCeti and mathlib only for the Lean build (TauCeti is built from source, a few minutes).
 
 ```bash
 uv sync --frozen

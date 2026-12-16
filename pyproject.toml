@@ -2,7 +2,8 @@
 name = "spheres"
 version = "0.5.0"
 description = "Tooling for the Atlas of Spheres: validation, formatting, browser bundle, Lean stub sync"
-requires-python = ">=3.13,<3.14"
+# 3.14 here and in CI (.python-version); 3.13 is the server's (Debian 13), where the site is built and served
+requires-python = ">=3.13,<3.15"
 dependencies = ["ruamel.yaml==0.19.1", "jsonschema==4.26.0", "anthropic==2.14.0", "deal==4.24.6"]
 
 [dependency-groups]

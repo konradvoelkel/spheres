@@ -171,6 +171,10 @@ class Vocabulary:
     normalize_rules: Mapping[str, tuple[tuple[str, str], ...]] = field(
         default_factory=dict
     )
+    # text -> term, filled by parse()
+    parsed: dict[str, Term] = field(
+        default_factory=dict, compare=False, repr=False
+    )
 
     def by_length(self) -> list[Symbol]:
         return sorted(
@@ -181,9 +185,18 @@ class Vocabulary:
 # ---- parsing -------------------------------------------------------------------------------
 
 
+def parse(text: str, voc: Vocabulary) -> Term:
+    """The term a plain value writes; each text is read once per vocabulary (terms are immutable). Raises
+    TermError."""
+    t = voc.parsed.get(text)
+    if t is None:
+        t = voc.parsed[text] = _parse(text, voc)
+    return t
+
+
 @deal.raises(TermError)
 @deal.ensure(lambda text, voc, result: well_formed(result, voc))
-def parse(text: str, voc: Vocabulary) -> Term:
+def _parse(text: str, voc: Vocabulary) -> Term:
     p = _Parser(text, voc)
     t = p.sum()
     p.ws()

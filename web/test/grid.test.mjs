@@ -143,6 +143,10 @@ test("rationalized values stay in the ℚ view; a completed base is filled from 
   // a rationalized main value gives way to a 2-complete one
   const both = { v: { "sections|integral": { h: 0, pl: "0", st: "proved", lz: Q, al: [{ h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO }] } } };
   assert.equal(cellShows(both, st(""), fill).v.h, 1);
+  // and the other way round: a 2-complete main value gives way to the rationalized one in the ℚ view
+  const turned = { v: { "sections|integral": { h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO, al: [{ h: 0, pl: "0", st: "proved", lz: Q }] } } };
+  assert.equal(cellShows(turned, st("?coef=Q"), fill).v.h, 0);
+  assert.deepEqual(cellShows(turned, st("?coef=Q"), fill).v.al.map((x) => x.h), [1]);
   // no second line for a rationalized value
   assert.equal(secondValue({ h: 0, al: [{ h: 1, lz: Q }] }), null);
   // the 2-primary base, nothing of its own: the 2-completion of the integral value, computed

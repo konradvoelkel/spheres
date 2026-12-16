@@ -1332,7 +1332,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── SECURITY.md  LICENSE  LICENSE-DATA.md  check.sh
 ├── data/atlas.yaml
 ├── schema/atlas.schema.json
-├── scripts/                       # Python 3.13, uv, pinned (pyproject.toml + uv.lock)
+├── scripts/                       # Python 3.14, uv, pinned (pyproject.toml + uv.lock)
 │   ├── atlas/                     # package: loader, model, terms, domain, checks, kinds, coefficients, lean, contrib, …
 │   ├── validate_atlas.py  fmt_atlas.py  build_browser_data.py  sync_lean_stubs.py
 │   └── apply_contribution.py  frontier.py  lit.py  status_numbers.py
@@ -1441,7 +1441,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 ## 11. Assumptions taken unless you say otherwise
 
 1. English-only site and data.
-2. Python 3.13 + uv for data/Lean tooling, Node (version as in `assess`) for the site; all
+2. Python 3.14 + uv for data/Lean tooling (3.13, the server's, stays supported), Node (version as in `assess`) for the site; all
    dependencies pinned with lockfiles; Lean pinned to a mathlib release tag.
 3. Staging (`STAGING=1`) until you decide to publish; no analytics; no third-party requests.
 4. Impressum/privacy built from `site.env` the way `assess` does it, contact
@@ -1455,7 +1455,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 
 - Display windows (`atlases[].display` in the YAML; as of 2026-12-07): motivic unstable $p\le14$, $q\le7$,
   $m\in[-1,4]$, $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable
-  $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,7]$, $w\in[-9,16]$; classical
+  $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,12]$, $w\in[-9,16]$; classical
   unstable $n\le35$, $k\in[-1,73]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
   authoritative. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
 - The boundary of the known stays visible (Konrad, 2026-12-04): `display` is the minimum window. If the last

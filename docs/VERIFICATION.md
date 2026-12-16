@@ -4564,3 +4564,12 @@ free on J-STAGE (SHA-256 `4dd1bbeb3fd87a62`). Read by claude-opus-5-5; "image" m
 | Abe, Jap. J. Math. 16 (1940) 169–176 | §§2–8 (image) | the group $\kappa^n(Y)$, a split extension of $\pi_1(Y)$ by $\pi_n(Y)$; free homotopy classes of maps $S^n\to Y$; examples $P^n$ and topological groups | reference note only; no homotopy group of a sphere beyond $\pi_n(S^n)$ |
 
 Smith's proofs (§§3–5) were not checked. $2tp^2-2p-2t=2(p^2-1)t-2p$, the stem the atlas has.
+
+## Log, 2026-12-16 (Claude, the integral unstable groups of stems 23 to 31)
+
+The tables `integral_unstable_stems_23_24` and `integral_unstable_stems_25_31` are the atlas's own sums, not transcriptions: the 2-primary
+parts of `mimura_mori_oda_1975_stems_23_24` and `oda_stems_25_31`, and the odd parts of the seven tables `toda_1966_<p>_primary_…`, for even
+$n$ through Serre's isomorphism (`serre_odd_primes_even_and_odd_spheres`). No source was opened for this: each part was checked at its own
+source when its table was entered, and the locators are those of these checks. Primes above 19 have no torsion below stem 43.
+`tests/test_integral_assembly.py` does the sum again from the parts and compares it with the tables, and with the integral groups of stems
+20 to 22 of Mimura–Toda (1963) and Mimura (1965): 63 groups, no difference.

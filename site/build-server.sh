@@ -12,6 +12,8 @@ mkdir -p build
 rm -f build/lean-audit.json
 if [ -f "$audit" ]; then cp "$audit" build/lean-audit.json; fi
 
+# the server's own Python, not the newer one of .python-version (the role allows no downloads)
+export UV_PYTHON=${UV_PYTHON:-/usr/bin/python3}
 uv sync --frozen --quiet
 stamp=node_modules/.lock-sha
 want=$(sha256sum package-lock.json | cut -d' ' -f1)

@@ -12,7 +12,7 @@ import ast
 import operator
 from collections.abc import Callable, Mapping
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from math import comb, isqrt
 from typing import Any
 
@@ -117,23 +117,35 @@ def names_read(src: object) -> set[str]:
     }
 
 
-@deal.raises(ExprError)
-@deal.ensure(lambda src, names, result: names_read(src) <= set(names))
 def compile_expr(
     src: object, names: frozenset[str] | set[str]
+) -> Callable[[Mapping[str, int]], int | bool]:
+    """The expression as a function of its names. A build asks for a few hundred expressions several
+    hundred thousand times, so each is compiled (and its contract checked) once; the result holds no
+    state. Raises ExprError."""
+    if isinstance(src, (str, int)):
+        return _compiled(src, frozenset(names))
+    raise ExprError("empty expression")
+
+
+@lru_cache(maxsize=None, typed=True)  # typed: True is not the constant 1
+@deal.raises(ExprError)
+@deal.ensure(lambda src, names, result: names_read(src) <= names)
+def _compiled(
+    src: str | int, names: frozenset[str]
 ) -> Callable[[Mapping[str, int]], int | bool]:
     if isinstance(src, bool):
         raise ExprError("booleans are not expressions")
     if isinstance(src, int):
         const = src
         return lambda env: const
-    if not isinstance(src, str) or not src.strip():
+    if not src.strip():
         raise ExprError("empty expression")
     try:
         tree = ast.parse(src.strip(), mode="eval").body
     except SyntaxError as e:
         raise ExprError(f"syntax error in {src!r}: {e.msg}") from None
-    _check(tree, frozenset(names), src)
+    _check(tree, names, src)
     return _closure(tree)
 
 

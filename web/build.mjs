@@ -1030,7 +1030,7 @@ function answerLine(a, pg, cells, st) {
   const v = n.value + n.partial;
   if (!v && !n.local) return `The table below covers ${where}; no group there has a value yet.`;
   return `The table below covers ${where}: ${fmtN(v)} ${v === 1 ? "group has" : "groups have"} a value, each with its source theorem` +
-    `${n.local ? `; ${fmtN(n.local)} more only a p-primary or other localized part` : ""}${n.open ? `; ${fmtN(n.open)} ${n.open === 1 ? "is" : "are"} open` : ""}.`;
+    `${n.local ? `; ${fmtN(n.local)} more only a p-primary or other localized part` : ""}${n.open ? `; ${fmtN(n.open)} ${n.open === 1 ? "is" : "are"} open` : ""}${n.none + n.rational ? `; ${fmtN(n.none + n.rational)} without a value here yet` : ""}.`;
 }
 
 /** What a paged atlas holds, on its landing page before the sphere picker (SEO audit 2026-12-07, second round). */

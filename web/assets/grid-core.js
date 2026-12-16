@@ -179,6 +179,11 @@ export function cellShows(cell, st, fill) {
     const rest = (v.al || []).filter((x) => !isRational(x));
     v = rest.length ? { ...rest[0], al: [v, ...rest.slice(1), ...(v.al || []).filter((x) => isRational(x))], fallback: full.fallback } : null;
   }
+  // the ℚ view shows the rationalized value, also where a p-complete one is listed first
+  if (v && st.coef === "Q" && v.lz && !isRational(v)) {
+    const q = (v.al || []).find(isRational);
+    if (q) v = { ...q, al: [v, ...v.al.filter((x) => x !== q)].map(({ al, ...x }) => x), fallback: full.fallback };
+  }
   const f = fill?.[st.base];
   if (!v && f && (st.coef === "Z" || (st.coef === "comp" && st.p === f[1]))) {
     const from = variantFor(cell, { ...st, base: f[0] });

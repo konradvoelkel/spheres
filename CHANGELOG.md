@@ -17,6 +17,26 @@
   (π₂₇(S⁴): ℤ/8⊕ℤ/4⊕ℤ/9⊕ℤ/3⊕ℤ/5⊕ℤ/7⊕ℤ/13); where the known facts cannot be compared with a guess (sheaves, K-groups), there is
   none. The build stops on a contradiction (`web/lib/guess.mjs`). Display only: no value of the atlas changed.
 - Layout: the header, the table on `/tables/` and the start page hold with wide system fonts too (GitHub's checks had failed on them).
+## 2026-12-16 — The integral unstable groups of stems 23 to 31, and what is unknown over C₂
+
+- The atlas had every primary part of $\pi_{n+k}(S^n)$ for $23\le k\le31$, but not the integral groups, so 242 cells of the classical
+  unstable atlas and the étale cells behind them said "unknown" (Konrad's question about $\pi_{28}((S^5)^\wedge_\ell)$). Two tables now hold
+  the sums (234 groups; $n=2$ follows by the Hopf fibration). The same sum gives the 63 groups of stems 20 to 22 as Mimura and Toda
+  print them (`tests/test_integral_assembly.py`). The étale table now reaches to stem 32.
+- The table of $C_2$-stable stems goes to Milnor–Witt stem 12 (it stopped at 7, the last column with many values), and the sentence above
+  every table says how many of its groups have no value.
+- In the ℚ view a cell with a $p$-complete and a rational value shows the rational one.
+
+## 2026-12-16 — Python 3.14, and a faster build
+
+- Python 3.14 here and in CI. 3.13 stays supported: the server builds and serves the site with Debian's Python 3.13. Both write the same files.
+- Each expression and each group of the data is parsed once and not again for every cell; the build of the browser data needs about half the
+  processor time it needed before.
+
+## 2026-12-16 — Code scanning: tags, links and backslashes
+
+- The places that GitHub's code scanning marks are rewritten: HTML is turned into text by a scan instead of by repeated replacement, the links of
+  the lookup only lead to this site, and a backslash in a cited URL is escaped.
 
 ## 2026-12-16 — No more "placeholders" on the site, a light/dark switch, one shape of button
 

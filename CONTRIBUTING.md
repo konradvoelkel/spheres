@@ -59,7 +59,7 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
 
 ## Code
 
-The site is generated: `scripts/` (Python 3.13, `uv`) checks the data and builds a bundle, `web/build.mjs` (Node)
+The site is generated: `scripts/` (Python 3.14, `uv`) checks the data and builds a bundle, `web/build.mjs` (Node)
 renders the static site, `service/` is the write path (form, moderation, votes), `lean/` holds the Lean statements.
 `README.md` has the architecture in one paragraph and `SPEC.md` the details; section numbers there are stable, so
 cite them in a pull request.
