@@ -262,5 +262,6 @@ export function htmlText(html, { gap = "", skip = [] } = {}) {
 }
 
 /** A path on this site as a link target: whatever comes in, the result starts with exactly one "/", so it is neither a
- *  script URL nor another host. */
-export const sitePath = (u) => "/" + String(u).replace(/^[/\\]+/, "");
+ *  script URL nor another host. encodeURI also takes care of what browsers drop (tab, line break) or read as "/"
+ *  (backslash). The addresses of the lookup hold no "%", which it would encode again. */
+export const sitePath = (u) => "/" + encodeURI(String(u)).replace(/^\/+/, "");

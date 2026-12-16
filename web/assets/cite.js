@@ -26,7 +26,7 @@ export function citeMisc(C, { key, title, url, release, commit, date, accessed }
   add("author", `{${C.authors.map((a) => bibText(a.given ? `${a.family}, ${a.given}` : a.family)).join(" and ")}}`);
   add("title", `{{${bibText(title)}}}`);
   // \url inside a field: # and % escaped, as the url package wants them in an argument; a backslash, which no URL has, as %5C
-  add("howpublished", `{${bibText(C.title)}, \\url{${url.replace(/\\/g, "%5C").replace(/[#%]/g, "\\$&")}}}`);
+  add("howpublished", `{${bibText(C.title)}, \\url{${url.replace(/[\\#%]/g, (c) => (c === "\\" ? "\\%5C" : `\\${c}`))}}}`);
   add("year", date ? `{${date.slice(0, 4)}}` : "");
   add("month", date ? MONTHS[Number(date.slice(5, 7)) - 1] : "");
   add("version", `{${releaseText(release)}}`);

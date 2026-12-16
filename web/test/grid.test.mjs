@@ -195,4 +195,8 @@ test("htmlText: tags out, no < left, whatever comes in", () => {
 test("sitePath: always a path on this site", () => {
   for (const p of ["/", "/classical-stable/e/x/", "/open/#cell-a-1"]) assert.equal(sitePath(p), p);
   for (const p of ["javascript:alert(1)", "//example.org/x", "/\\\\example.org", "https://example.org"]) assert.match(sitePath(p), /^\/[^/\\]/);
+  // browsers drop tabs and line breaks in an address, so what counts is where the link leads
+  for (const p of ["\t//example.org/x", "\n/\t/example.org", "\\\t\\example.org", " //example.org", "//example.org"]) {
+    assert.equal(new URL(sitePath(p), "https://spheres.test/").host, "spheres.test", JSON.stringify(p));
+  }
 });
