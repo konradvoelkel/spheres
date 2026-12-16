@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — v0.5.0: every Lean statement on definitions, and new stable stems
+
+- Release `v0.5.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,
+  `pyproject.toml` and `lean/lakefile.toml` say 0.5.0; `/news/` announces the main changes since v0.4.0, all below: no
+  placeholder is left in Lean, the stable stems 70, 71, 84, 87 and 90 are determined and 40 is corrected, the rational
+  $C_2$-stems are complete, and $\pi_{15,8}$ is entered as the atlas's own conclusion.
+
 ## 2026-12-16 — The fixed point map on the line $s=2w$
 
 - The map rule `fixed_points_split` claimed a splitting for $s\geq2w$ on Dugger–Isaksen's sentence. It now has the proved region
