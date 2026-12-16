@@ -32,7 +32,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 
 import deal
@@ -346,6 +346,21 @@ def well_formed(t: Term, voc: Vocabulary) -> bool:
     if isinstance(t, Compl):
         return well_formed(t.base, voc)
     return False
+
+
+def subterms(t: Term) -> Iterator[Term]:
+    """A term and every term inside it."""
+    yield t
+    if isinstance(t, Sum):
+        inner = t.parts
+    elif isinstance(t, Ext):
+        inner = (t.sub, t.quot)
+    elif isinstance(t, Quot | Pow | Compl):
+        inner = (t.base,)
+    else:
+        return
+    for x in inner:
+        yield from subterms(x)
 
 
 def canon(t: Term) -> Term:

@@ -29,8 +29,8 @@ import export_pages  # noqa: E402
 from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas import terms as T  # noqa: E402
-from atlas.checks import cell_resolver  # noqa: E402
 from atlas.coefficients import fg_form  # noqa: E402
+from atlas.compare import cell_resolver  # noqa: E402
 from atlas.expr import ExprError  # noqa: E402
 from atlas.kinds import KINDS, cell_key, transform  # noqa: E402
 from atlas.model import (  # noqa: E402

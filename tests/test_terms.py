@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from atlas import terms as T
-from atlas.checks import cell_resolver, compare_values
+from atlas.compare import cell_resolver, compare_values
 from atlas.model import Atlas
 from conftest import real_atlas
 

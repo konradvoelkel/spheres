@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import Any
 
 # Where in the data a finding points: keys and list indices from the top.
 Path = tuple[str | int, ...]
@@ -83,8 +85,21 @@ CODES: dict[str, str] = {
 class Finding:
     code: str
     message: str
-    path: Path = field(default=())
+    path: Path = ()
 
     @property
     def severity(self) -> str:
         return "warning" if self.code.startswith("W") else "error"
+
+
+# What a check yields, in the order of the data.
+Findings = Iterator[Finding]
+
+ITEM_LISTS = ("entries", "tables", "families", "rules")
+
+
+def items(d: dict[str, Any], key: str) -> Iterator[tuple[int, dict[str, Any]]]:
+    """The mappings in the list `d[key]`, each with its index there (for a finding's path)."""
+    for i, it in enumerate(d.get(key) or []):
+        if isinstance(it, dict):
+            yield i, it
