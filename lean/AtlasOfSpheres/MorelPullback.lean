@@ -356,7 +356,7 @@ end UnramifiedDatum
 
 namespace UnramifiedDatum
 
-variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
+variable {k : Type u} [Field k] (S : UnramifiedDatum k)
 
 /-! ### The graph of a local homomorphism -/
 
@@ -364,9 +364,8 @@ section Graph
 
 open Algebra.TensorProduct
 
-variable {A B : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [Algebra k A]
-  [Algebra.EssFiniteType k A] [CommRing B] [IsRegularLocalRing B] [IsDomain B] [Algebra k B]
-  [Algebra.EssFiniteType k B] (φ : A →ₐ[k] B)
+variable {A B : Type u} [CommRing A] [Algebra k A] [CommRing B] [IsRegularLocalRing B] [Algebra k B]
+  (φ : A →ₐ[k] B)
 
 /-- The multiplication of the graph, `A ⊗[k] B → B`. -/
 def graphMul : A ⊗[k] B →ₐ[k] B :=
@@ -401,6 +400,9 @@ theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing 
   change graphMul φ (a ⊗ₜ 1) = φ a
   simp [graphMul]
 
+variable [PerfectField k] [IsRegularLocalRing A] [IsDomain A] [Algebra.EssFiniteType k A]
+  [IsDomain B] [Algebra.EssFiniteType k B]
+
 instance : Algebra.EssFiniteType k (A ⊗[k] B) := Algebra.EssFiniteType.comp k A _
 
 instance : IsNoetherianRing (A ⊗[k] B) := Algebra.EssFiniteType.isNoetherianRing k _
@@ -430,6 +432,8 @@ instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
     rw [graphMap_algebraMap_left] at h'
     exact isUnit_of_map_unit φ a h'⟩
 
+omit [PerfectField k] [IsDomain A] [Algebra.EssFiniteType k A] [IsDomain B]
+  [Algebra.EssFiniteType k B] in
 theorem algebraMap_graphRing_injective :
     Function.Injective (algebraMap A (GraphRing φ)) :=
   have : Module.FaithfullyFlat A (GraphRing φ) :=
@@ -450,6 +454,7 @@ def graphFieldMap : F →+* FractionRing (GraphRing φ) :=
     ((IsFractionRing.injective (GraphRing φ) (FractionRing (GraphRing φ))).comp
       (algebraMap_graphRing_injective φ))
 
+omit [IsDomain A] [IsDomain B] in
 theorem graphFieldMap_algebraMap (a : A) :
     graphFieldMap φ F (algebraMap A F a) =
       algebraMap (GraphRing φ) (FractionRing (GraphRing φ)) (algebraMap A (GraphRing φ) a) :=

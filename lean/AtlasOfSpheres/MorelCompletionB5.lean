@@ -101,7 +101,7 @@ variable {T} in
 /-- **No residue below, no residue above**: for `φ : A → B` and a point `q` of `B` over the point
 `p` of `A`, a class of `Frac A` without residue at `p` has none at `q` after `Frac A → Frac B`. -/
 theorem residue_map_eq_zero_of_comap {A B F L : Type u} [CommRing A] [IsDomain A]
-    [IsNoetherianRing A] [CommRing B] [IsDomain B] [Field F] [Algebra A F] [IsFractionRing A F]
+    [CommRing B] [IsDomain B] [Field F] [Algebra A F] [IsFractionRing A F]
     [Field L] [Algebra B L] [IsFractionRing B L] (φ : A →+* B) (f : F →+* L)
     (hf : ∀ a, f (algebraMap A F a) = algebraMap B L (φ a)) (q : HeightOnePoint B)
     (p : HeightOnePoint A) (hp : p.asIdeal = q.asIdeal.comap φ)

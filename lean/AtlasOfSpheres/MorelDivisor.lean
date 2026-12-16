@@ -164,7 +164,7 @@ theorem _root_.AtlasOfSpheres.exists_localization_surjective {A A' B C : Type*} 
 two, the divisor is a point `y₀` of `B`, and `B ⧸ p₀` is the local ring of `A'` at `q`: a discrete
 valuation ring with `K = Frac A'` as fraction field. -/
 theorem exists_point_localization {A A' F K : Type u} [CommRing A] [IsRegularLocalRing A]
-    [IsDomain A] [CommRing A'] [IsDomain A'] [Field F] [Algebra A F] [IsFractionRing A F]
+    [IsDomain A] [CommRing A'] [IsDomain A'] [Field F]
     [Field K] [Algebra A' K] [IsFractionRing A' K] (y : HeightOnePoint A) (f : A →+* A')
     (hf : Function.Surjective f) (hker : RingHom.ker f = y.asIdeal) (q : HeightOnePoint A')
     (B : Type u) [CommRing B] [IsDomain B] [Algebra A B] [IsNoetherianRing B] [IsLocalRing B]
@@ -276,7 +276,7 @@ divisor, read in the residue field of `y₀` by `θ`. -/
 theorem specializeAt_localization {A F A' : Type u} [CommRing A] [IsDomain A] [Field F]
     [Algebra A F] [IsFractionRing A F] [CommRing A'] (y : HeightOnePoint A) (f : A →+* A')
     (hker : RingHom.ker f = y.asIdeal) (K : Type u) [Field K] [Algebra A' K]
-    [IsFractionRing A' K] {B : Type u} [CommRing B] [IsDomain B] [IsLocalRing B] [Algebra A B]
+    [IsFractionRing A' K] {B : Type u} [CommRing B] [IsDomain B] [Algebra A B]
     [Algebra B F] [IsScalarTower A B F] [IsFractionRing B F] (y₀ : HeightOnePoint B)
     (e : A' →+* B ⧸ y₀.asIdeal) (he : ∀ a, e (f a) = Ideal.Quotient.mk _ (algebraMap A B a))
     (θ : K →+* y₀.ResidueField F)
@@ -355,7 +355,7 @@ theorem restrict_restrict_eq_closed {A F A' C K L B : Type u} [CommRing A] [IsDo
 are two smooth divisors of `Spec A`, and `g₀`, `g₁` divisors of them that are the same
 `Spec C ⊆ Spec A`. -/
 theorem restrict_restrict_eq {A₀ A₁ C K₀ K₁ L : Type u} [CommRing A₀] [IsDomain A₀]
-    [CommRing A₁] [IsDomain A₁] [CommRing C] [IsDomain C] [Field K₀] [Algebra A₀ K₀]
+    [CommRing A₁] [IsDomain A₁] [CommRing C] [Field K₀] [Algebra A₀ K₀]
     [IsFractionRing A₀ K₀] [Field K₁] [Algebra A₁ K₁] [IsFractionRing A₁ K₁] [Field L]
     [Algebra C L] [IsFractionRing C L] (y₀ y₁ : HeightOnePoint A) (f₀ : A →+* A₀)
     (hf₀ : Function.Surjective f₀) (hker₀ : RingHom.ker f₀ = y₀.asIdeal) (f₁ : A →+* A₁)

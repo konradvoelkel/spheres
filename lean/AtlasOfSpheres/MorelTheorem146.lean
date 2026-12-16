@@ -231,7 +231,7 @@ variable {A F : Type u} [CommRing A] [IsDomain A] [Field F] [Algebra A F] [IsFra
 
 /-- `[π]α` for `α` in `M(A)` and the generator `π` of the prime of `y` is unramified away from
 `y`. -/
-theorem bracket_mem_unramifiedAway [IsNoetherianRing A] (y : HeightOnePoint A) {π : A}
+theorem bracket_mem_unramifiedAway (y : HeightOnePoint A) {π : A}
     (hπ : y.asIdeal = Ideal.span {π}) {n p : ℤ} (h : n + 1 = p) {α : T.obj F n}
     (hα : α ∈ (T.unramifiedTheory n).unramifiedOn A F) :
     T.bracket h (y.unit F π hπ) α ∈ (T.unramifiedTheory p).unramifiedAway F y := by
@@ -242,7 +242,7 @@ theorem bracket_mem_unramifiedAway [IsNoetherianRing A] (y : HeightOnePoint A) {
     (((T.unramifiedTheory n).mem_unramifiedOn_iff α).1 hα z)
 
 /-- **(A4) (i) from (B5)**: `s_{y}` maps `M(A)` into `M(O_{y,z})`. -/
-theorem unramifiedSpecialization_mem_of_B5At [IsNoetherianRing A] [UniqueFactorizationMonoid A]
+theorem unramifiedSpecialization_mem_of_B5At [UniqueFactorizationMonoid A]
     (hB : T.B5At A F) (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)] (n : ℤ)
     (α : (T.unramifiedTheory n).unramifiedOn A F) :
     T.unramifiedSpecialization (y.valuation F) (y.exists_ord_eq_one F) n
@@ -304,7 +304,7 @@ theorem residue_bracket_bracket (y : HeightOnePoint A) {π₀ π₁ : A}
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **The computation of pp. 57–58**: for two transversal divisors `y₀`, `y₁` and `α` in `M(A)`,
 if `s_z (s_{y₀} α) = 0` then `s_z (s_{y₁} α) = 0`. (B5) is used in both directions. -/
-theorem closedSpecialization_eq_zero [IsNoetherianRing A] [IsLocalRing A] (hB : T.B5At A F)
+theorem closedSpecialization_eq_zero [IsLocalRing A] (hB : T.B5At A F)
     (hdim : ringKrullDim A = 2) (y₀ y₁ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] [IsDiscreteValuationRing (A ⧸ y₁.asIdeal)]
     {π₀ π₁ : A} (hπ₀ : y₀.asIdeal = Ideal.span {π₀}) (hπ₁ : y₁.asIdeal = Ideal.span {π₁})

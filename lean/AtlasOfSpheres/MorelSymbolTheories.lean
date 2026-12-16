@@ -79,7 +79,7 @@ theorem ord_generator_of_ne {y y₀ : HeightOnePoint A} (hy : y ≠ y₀) {π : 
   rwa [hπ, Ideal.span_le, Set.singleton_subset_iff]
 
 /-- A unit of the local ring of the closed point of the divisor comes from a unit of `A`. -/
-theorem exists_isUnit_toResidueField [IsNoetherianRing A] (y₀ : HeightOnePoint A)
+theorem exists_isUnit_toResidueField (y₀ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (u : (y₀.ResidueField F)ˣ)
     (hu : (y₀.closedValuation F).ord (u : y₀.ResidueField F) = 0) :
     ∃ a : A, IsUnit a ∧ y₀.toResidueField F a = u := by
@@ -526,7 +526,7 @@ theorem milnorWittResidueTheory_substitution :
       fun q t ht hw ↦ by rw [map_neg, map_neg, map_neg, map_neg, h2 q t ht hw]⟩
 
 /-- The unit of the residue field at `y₀` which a unit of `A` gives. -/
-theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
+theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A]
     [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A) (t : Fˣ)
     (ht : (y₀.valuation F).ord (t : F) = 1) (a : Aˣ) :
     (y₀.valuation F).unitPartResidue t ht (Units.map (algebraMap A F : A →* F) a) =
@@ -542,7 +542,7 @@ theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A] [IsLo
   rfl
 
 theorem exists_list_units_toResidueField {A F : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
-    [IsNoetherianRing A] [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
+    [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (l : List (y₀.ResidueField F)ˣ)
     (hl : ∀ u ∈ l, (y₀.closedValuation F).ord (u : y₀.ResidueField F) = 0) :
     ∃ l' : List Aˣ, l'.map (Units.map (y₀.toResidueField F : A →* y₀.ResidueField F)) = l := by

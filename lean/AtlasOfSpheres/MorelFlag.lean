@@ -136,7 +136,7 @@ theorem apply_ne_zero (i : Fin (n + 1)) : x i ≠ 0 := fun h ↦ by
 
 /-- **The other parameters are a regular system of `A' = A ⧸ (x 0)`**, for any model `f` of the
 quotient. -/
-theorem tail {A' : Type*} [CommRing A'] [IsLocalRing A'] [IsNoetherianRing A'] (f : A →+* A')
+theorem tail {A' : Type*} [CommRing A'] [IsLocalRing A'] (f : A →+* A')
     (hf : Function.Surjective f) (hker : RingHom.ker f = Ideal.span {x 0}) :
     IsRegularParameters fun i : Fin n ↦ f (x i.succ) := by
   have hmax : (maximalIdeal A).map f = maximalIdeal A' := by

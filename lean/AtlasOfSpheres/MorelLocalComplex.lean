@@ -567,7 +567,7 @@ def closedValuation : Valuation (y₀.ResidueField F) ℤᵐ⁰ :=
   (closed (A ⧸ y₀.asIdeal)).valuation (y₀.ResidueField F)
 
 /-- `A → κ(z)`, through the divisor. -/
-def toClosedResidueField [IsLocalRing A] :
+def toClosedResidueField :
     A →+* IsLocalRing.ResidueField (y₀.closedValuation F).valuationSubring :=
   ((closed (A ⧸ y₀.asIdeal)).toResidueField (y₀.ResidueField F)).comp
     (Ideal.Quotient.mk y₀.asIdeal)

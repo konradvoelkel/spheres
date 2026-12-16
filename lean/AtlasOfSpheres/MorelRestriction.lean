@@ -79,7 +79,7 @@ variable {A B : Type u} [CommRing A] [CommRing B] [IsDomain B] (f : A →+* B)
 
 include hf in
 /-- The map from the local ring at `ker f` onto the fraction field of `B`. -/
-theorem exists_residueMap (P : Ideal A) [P.IsPrime] (hP : P = RingHom.ker f) [IsLocalRing C]
+theorem exists_residueMap (P : Ideal A) [P.IsPrime] (hP : P = RingHom.ker f)
     [IsLocalization.AtPrime C P] :
     ∃ χ : C →+* K, Function.Surjective χ ∧
       ∀ a, χ (algebraMap A C a) = algebraMap B K (f a) := by
