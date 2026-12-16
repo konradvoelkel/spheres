@@ -33,48 +33,6 @@ namespace AtlasOfSpheres
 
 /-! ### Parameters -/
 
-/-- **A parameter in front**: if `A ⧸ (π)` is regular with regular system `y`, and `x i.succ`
-lifts `y i`, then `(π, x 1, …)` is a regular system of `A`. -/
-theorem IsRegularParameters.of_quotient {A A' : Type*} [CommRing A] [IsDomain A] [IsLocalRing A]
-    [IsNoetherianRing A] [CommRing A'] [IsLocalRing A'] {n : ℕ} (f : A →+* A')
-    (hf : Function.Surjective f) (x : Fin (n + 1) → A) (hker : RingHom.ker f = Ideal.span {x 0})
-    (h0 : x 0 ≠ 0) (hy : IsRegularParameters fun i : Fin n ↦ f (x i.succ)) :
-    IsRegularParameters x := by
-  have : IsLocalHom f := hf.isLocalHom
-  have hx0 : x 0 ∈ maximalIdeal A := by
-    have : RingHom.ker f ≤ maximalIdeal A := le_maximalIdeal (RingHom.ker_ne_top f)
-    exact this (hker ▸ Ideal.mem_span_singleton_self _)
-  have hmax : (maximalIdeal A).map f = maximalIdeal A' :=
-    IsLocalRing.map_maximalIdeal_of_surjective f hf
-  have hle : ∀ i, x i ∈ maximalIdeal A := fun i ↦ by
-    induction i using Fin.cases with
-    | zero => exact hx0
-    | succ i =>
-      rw [IsLocalRing.mem_maximalIdeal]
-      intro hu
-      exact (IsLocalRing.mem_maximalIdeal _).1 (hy.mem_maximalIdeal i) (hu.map f)
-  have hspan : Ideal.span (Set.range x) = maximalIdeal A := by
-    refine le_antisymm (Ideal.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hle i)) fun a ha ↦ ?_
-    have h1 : f a ∈ (Ideal.span (Set.range x)).map f := by
-      have : f a ∈ maximalIdeal A' := hmax ▸ Ideal.mem_map_of_mem f ha
-      rw [← hy.span_eq] at this
-      refine Ideal.span_le.2 ?_ this
-      rintro _ ⟨i, rfl⟩
-      exact Ideal.mem_map_of_mem f (Ideal.subset_span ⟨i.succ, rfl⟩)
-    obtain ⟨b, hb, e⟩ := (Ideal.mem_map_iff_of_surjective f hf).1 h1
-    have h2 : a - b ∈ Ideal.span (Set.range x) := by
-      have : a - b ∈ RingHom.ker f := by rw [RingHom.mem_ker, map_sub, e, sub_self]
-      rw [hker] at this
-      exact Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_range_self 0)) this
-    simpa using add_mem h2 hb
-  refine ⟨hspan, ?_⟩
-  let e : A ⧸ Ideal.span {x 0} ≃+* A' :=
-    (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf)
-  have h := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
-    (mem_nonZeroDivisors_of_ne_zero h0) hx0
-  rw [ringKrullDim_eq_of_ringEquiv e, hy.ringKrullDim_eq] at h
-  exact h.symm.trans (by push_cast; rfl)
-
 /-- A regular local ring has a regular system of parameters of some length. -/
 theorem exists_isRegularParameters (A : Type*) [CommRing A] [IsRegularLocalRing A] :
     ∃ (n : ℕ) (x : Fin n → A), IsRegularParameters x := by

@@ -1,7 +1,4 @@
 import AtlasOfSpheres.MorelDivisor
-import Mathlib.GroupTheory.Perm.Sign
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.SpecialLinear
-import TauCeti.RingTheory.StableRange
 
 /-!
 # The restriction along a flag of smooth divisors does not depend on the flag
@@ -30,7 +27,7 @@ the flag.
 
 universe u
 
-open TauCeti IsLocalRing Matrix
+open TauCeti IsLocalRing
 
 
 noncomputable section
@@ -193,6 +190,106 @@ theorem quotient : ∃ _ : IsLocalRing (A ⧸ Ideal.span {x 0}),
 end Succ
 
 end IsRegularParameters
+
+/-- **A parameter in front**: if `A ⧸ (π)` is regular with regular system `y`, and `x i.succ`
+lifts `y i`, then `(π, x 1, …)` is a regular system of `A`. -/
+theorem IsRegularParameters.of_quotient {A A' : Type*} [CommRing A] [IsDomain A] [IsLocalRing A]
+    [IsNoetherianRing A] [CommRing A'] [IsLocalRing A'] {n : ℕ} (f : A →+* A')
+    (hf : Function.Surjective f) (x : Fin (n + 1) → A) (hker : RingHom.ker f = Ideal.span {x 0})
+    (h0 : x 0 ≠ 0) (hy : IsRegularParameters fun i : Fin n ↦ f (x i.succ)) :
+    IsRegularParameters x := by
+  have : IsLocalHom f := hf.isLocalHom
+  have hx0 : x 0 ∈ maximalIdeal A := by
+    have : RingHom.ker f ≤ maximalIdeal A := le_maximalIdeal (RingHom.ker_ne_top f)
+    exact this (hker ▸ Ideal.mem_span_singleton_self _)
+  have hmax : (maximalIdeal A).map f = maximalIdeal A' :=
+    IsLocalRing.map_maximalIdeal_of_surjective f hf
+  have hle : ∀ i, x i ∈ maximalIdeal A := fun i ↦ by
+    induction i using Fin.cases with
+    | zero => exact hx0
+    | succ i =>
+      rw [IsLocalRing.mem_maximalIdeal]
+      intro hu
+      exact (IsLocalRing.mem_maximalIdeal _).1 (hy.mem_maximalIdeal i) (hu.map f)
+  have hspan : Ideal.span (Set.range x) = maximalIdeal A := by
+    refine le_antisymm (Ideal.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hle i)) fun a ha ↦ ?_
+    have h1 : f a ∈ (Ideal.span (Set.range x)).map f := by
+      have : f a ∈ maximalIdeal A' := hmax ▸ Ideal.mem_map_of_mem f ha
+      rw [← hy.span_eq] at this
+      refine Ideal.span_le.2 ?_ this
+      rintro _ ⟨i, rfl⟩
+      exact Ideal.mem_map_of_mem f (Ideal.subset_span ⟨i.succ, rfl⟩)
+    obtain ⟨b, hb, e⟩ := (Ideal.mem_map_iff_of_surjective f hf).1 h1
+    have h2 : a - b ∈ Ideal.span (Set.range x) := by
+      have : a - b ∈ RingHom.ker f := by rw [RingHom.mem_ker, map_sub, e, sub_self]
+      rw [hker] at this
+      exact Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_range_self 0)) this
+    simpa using add_mem h2 hb
+  refine ⟨hspan, ?_⟩
+  let e : A ⧸ Ideal.span {x 0} ≃+* A' :=
+    (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf)
+  have h := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
+    (mem_nonZeroDivisors_of_ne_zero h0) hx0
+  rw [ringKrullDim_eq_of_ringEquiv e, hy.ringKrullDim_eq] at h
+  exact h.symm.trans (by push_cast; rfl)
+
+/-- in dimension at least two there is a parameter transversal to two given ones -/
+theorem IsRegularParameters.exists_transversal {A : Type*} [CommRing A] [IsLocalRing A]
+    [IsNoetherianRing A] {n : ℕ} {x y : Fin (n + 2) → A} (hx : IsRegularParameters x)
+    (hy : IsRegularParameters y) : ∃ z ∈ maximalIdeal A,
+      z ∉ maximalIdeal A ^ 2 ⊔ Ideal.span {x 0} ∧ z ∉ maximalIdeal A ^ 2 ⊔ Ideal.span {y 0} := by
+  have key : ∀ {x : Fin (n + 2) → A}, IsRegularParameters x →
+      ¬ maximalIdeal A ≤ maximalIdeal A ^ 2 ⊔ Ideal.span {x 0} := fun {x} hx h ↦ by
+    have h1 : maximalIdeal A ≤ Ideal.span {x 0} := by
+      refine Submodule.le_of_le_smul_of_le_jacobson (I := maximalIdeal A)
+        (maximalIdeal A).fg_of_isNoetherianRing (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge ?_
+      rwa [smul_eq_mul, ← pow_two, sup_comm]
+    have h2 := ringKrullDim_le_of_span_eq {x 0} (by
+      rw [Finset.coe_singleton]
+      exact le_antisymm ((Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)) h1)
+    rw [hx.ringKrullDim_eq, Finset.card_singleton, Nat.cast_le] at h2
+    omega
+  by_contra! h
+  rcases Ideal.subset_union.1 (fun z hz ↦ or_iff_not_imp_left.2 (h z hz) :
+    (maximalIdeal A : Set A) ⊆ _ ∪ _) with h | h
+  exacts [key hx h, key hy h]
+
+/-- a system that starts with a given parameter and a given transversal one -/
+theorem IsRegularParameters.exists_of_transversal {A : Type*} [CommRing A] [IsRegularLocalRing A]
+    [IsDomain A] {n : ℕ} {x : Fin (n + 2) → A} (hx : IsRegularParameters x) {z : A}
+    (hz : z ∈ maximalIdeal A) (hz' : z ∉ maximalIdeal A ^ 2 ⊔ Ideal.span {x 0}) :
+    ∃ w : Fin (n + 2) → A, IsRegularParameters w ∧ w 0 = x 0 ∧ w 1 = z := by
+  obtain ⟨_, hx'⟩ := hx.quotient
+  have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
+  have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
+  let f := Ideal.Quotient.mk (Ideal.span {x 0})
+  have hf : Function.Surjective f := Ideal.Quotient.mk_surjective
+  have : IsLocalHom f := hf.isLocalHom
+  have hm := IsLocalRing.map_maximalIdeal_of_surjective f hf
+  have h1 : f z ∈ maximalIdeal _ := hm ▸ Ideal.mem_map_of_mem f hz
+  have h2 : f z ∉ maximalIdeal (A ⧸ Ideal.span {x 0}) ^ 2 := by
+    rwa [← hm, ← Ideal.map_pow, ← Ideal.mem_comap, Ideal.comap_map_of_surjective' f hf,
+      Ideal.mk_ker]
+  have : IsRegularLocalRing ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) :=
+    TauCeti.IsRegularLocalRing.quotient_span_singleton h1 h2
+  have hdim : ringKrullDim ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) = n := by
+    have h := TauCeti.IsRegularLocalRing.spanFinrank_maximalIdeal_quotient_span_singleton_add_one
+      (x := f z) fun h ↦ h2 (h ▸ zero_mem _)
+    have h3 := IsRegularLocalRing.spanFinrank_maximalIdeal (R := A ⧸ Ideal.span {x 0})
+    rw [hx'.ringKrullDim_eq] at h3
+    rw [← IsRegularLocalRing.spanFinrank_maximalIdeal]
+    have h3' : (maximalIdeal (A ⧸ Ideal.span {x 0})).spanFinrank = n + 1 := by exact_mod_cast h3
+    exact_mod_cast Nat.add_right_cancel (h.trans h3')
+  obtain ⟨t, ht⟩ := IsRegularParameters.exists_of_isRegularLocalRing hdim
+  choose t' ht' using fun i ↦ Ideal.Quotient.mk_surjective (t i)
+  choose s hs using fun i ↦ hf (t' i)
+  have hz0 : f z ≠ 0 := fun h ↦ h2 (h ▸ zero_mem _)
+  refine ⟨Fin.cons (x 0) (Fin.cons z s), ?_, rfl, rfl⟩
+  refine IsRegularParameters.of_quotient f hf _ Ideal.mk_ker (hx.apply_ne_zero 0) ?_
+  refine IsRegularParameters.of_quotient (Ideal.Quotient.mk (Ideal.span {f z}))
+    Ideal.Quotient.mk_surjective _ Ideal.mk_ker hz0 ?_
+  convert ht using 2 with i
+  exact (congrArg _ (hs i)).trans (ht' i)
 
 /-! ### The flag -/
 
@@ -416,72 +513,6 @@ theorem map_flag {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegul
         Ideal.mk_ker (FractionRing (A ⧸ Ideal.span {x 0})) (j.comp χ') hj' (fun _ ↦ rfl)]
     exact ih _ hx' _ χ' hχ' j hj' _
 
-/-- **The flag depends only on the ideals** `(x 0, …, x (j-1))`. -/
-theorem flag_eq_of_span {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
-    [Algebra k A] [Algebra.EssFiniteType k A] (x y : Fin n → A) (hx : IsRegularParameters x)
-    (hy : IsRegularParameters y)
-    (_ : ∀ j : ℕ, Ideal.span (x '' {i | (i : ℕ) < j}) = Ideal.span (y '' {i | (i : ℕ) < j}))
-    (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K]
-    (χ : A →+* K) (hχ : Function.Surjective χ), S.flag x hx F χ hχ = S.flag y hy F χ hχ := by
-  induction n with
-  | zero =>
-    intro A _ _ _ _ _ x y hx hy _ F _ _ _ K _ χ hχ
-    exact S.flag_heq (Subsingleton.elim x y) hx hy F χ hχ
-  | succ n ih =>
-    intro A _ _ _ _ _ x y hx hy h F _ _ _ K _ χ hχ
-    refine AddMonoidHom.ext fun α ↦ ?_
-    have h1 : ∀ z : Fin (n + 1) → A, z '' {i | (i : ℕ) < 1} = {z 0} := fun z ↦ by
-      have : {i : Fin (n + 1) | (i : ℕ) < 1} = {0} := by
-        ext i
-        exact Nat.lt_one_iff.trans Fin.val_eq_zero_iff
-      rw [this, Set.image_singleton]
-    have h01 : Ideal.span {x 0} = Ideal.span {y 0} := by
-      have := h 1
-      rwa [h1, h1] at this
-    obtain ⟨_, -⟩ := hx.quotient
-    set f := Ideal.Quotient.mk (Ideal.span {x 0}) with hf
-    have hfs : Function.Surjective f := Ideal.Quotient.mk_surjective
-    have hkx : RingHom.ker f = Ideal.span {x 0} := Ideal.mk_ker
-    have hky : RingHom.ker f = Ideal.span {y 0} := hkx.trans h01
-    have hx' := hx.tail f hfs hkx
-    have hy' := hy.tail f hfs hky
-    have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-    have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-    have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
-      rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
-      exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)
-    let χ' : A ⧸ Ideal.span {x 0} →+* K := Ideal.Quotient.lift _ χ fun a ha ↦ hχker ha
-    have hχ' : Function.Surjective χ' := Ideal.Quotient.lift_surjective_of_surjective _ _ hχ
-    rw [S.flag_succ x hx F χ hχ f hfs hkx (FractionRing (A ⧸ Ideal.span {x 0})) χ' hχ'
-        (fun _ ↦ rfl),
-      S.flag_succ y hy F χ hχ f hfs hky (FractionRing (A ⧸ Ideal.span {x 0})) χ' hχ'
-        (fun _ ↦ rfl)]
-    have hstep : S.step (F' := FractionRing (A ⧸ Ideal.span {x 0})) f hfs hkx
-          (hx.apply_ne_zero 0) α =
-        S.step (F' := FractionRing (A ⧸ Ideal.span {x 0})) f hfs hky (hy.apply_ne_zero 0) α :=
-      rfl
-    rw [hstep]
-    refine DFunLike.congr_fun (ih _ _ hx' hy' (fun j ↦ ?_) _ χ' hχ') _
-    -- the images of the ideals
-    have key : ∀ z : Fin (n + 1) → A, f (z 0) = 0 →
-        Ideal.span ((fun i : Fin n ↦ f (z i.succ)) '' {i | (i : ℕ) < j}) =
-          (Ideal.span (z '' {i | (i : ℕ) < j + 1})).map f := fun z hz ↦ by
-      rw [Ideal.map_span]
-      refine le_antisymm (Ideal.span_mono ?_) (Ideal.span_le.2 ?_)
-      · rintro _ ⟨i, hi, rfl⟩
-        exact ⟨_, ⟨i.succ, Nat.succ_lt_succ hi, rfl⟩, rfl⟩
-      · rintro _ ⟨_, ⟨i, hi, rfl⟩, rfl⟩
-        induction i using Fin.cases with
-        | zero =>
-          rw [hz]
-          exact zero_mem _
-        | succ i => exact Ideal.subset_span ⟨i, Nat.lt_of_succ_lt_succ hi, rfl⟩
-    have hz : ∀ z : Fin (n + 1) → A, RingHom.ker f = Ideal.span {z 0} → f (z 0) = 0 :=
-      fun z hz ↦ by
-        rw [← RingHom.mem_ker, hz]
-        exact Ideal.mem_span_singleton_self _
-    rw [key x (hz x hkx), key y (hz y hky), h (j + 1)]
-
 /-! ### Permutations -/
 
 omit [PerfectField k] in
@@ -573,297 +604,56 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
     (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective rfl
     (divisorPoint g₀ hkg₀ hx01) g₀ hg₀ rfl (divisorPoint g₁ hkg₁ hy01) g₁ hg₁ rfl rfl α
 
-/-- **Permuting the parameters** does not change the flag. -/
-theorem flag_perm {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
-    [Algebra k A] [Algebra.EssFiniteType k A] (x : Fin n → A) (hx : IsRegularParameters x)
-    (σ : Equiv.Perm (Fin n)) (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
+/-- **Lemma 1.13 without permutations, matrices and `SL_n = E_n`.** -/
+private theorem flag_eq_flag_aux {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] (x y : Fin n → A) (hx : IsRegularParameters x)
+    (hy : IsRegularParameters y) (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
     {K : Type u} [Field K] (χ : A →+* K) (hχ : Function.Surjective χ),
-    S.flag x hx F χ hχ = S.flag (x ∘ σ) (hx.comp_equiv σ) F χ hχ := by
+    S.flag x hx F χ hχ = S.flag y hy F χ hχ := by
   induction n with
   | zero =>
-    intro A _ _ _ _ _ x hx σ F _ _ _ K _ χ hχ
-    exact S.flag_heq (Subsingleton.elim _ _) _ _ F χ hχ
+    intro A _ _ _ _ _ x y hx hy F _ _ _ K _ χ hχ
+    exact S.flag_heq (Subsingleton.elim x y) hx hy F χ hχ
   | succ n ih =>
-    intro A _ _ _ _ _ x hx σ F _ _ _ K _ χ hχ
-    -- the adjacent transpositions generate
-    have hσ : σ ∈ Submonoid.closure
-        (Set.range fun i : Fin n ↦ Equiv.swap i.castSucc i.succ) := by
-      rw [Equiv.Perm.mclosure_swap_castSucc_succ]
-      trivial
-    revert x
-    induction hσ using Submonoid.closure_induction with
-    | one => intro x hx; rfl
-    | mul σ τ _ _ h₁ h₂ =>
-      intro x hx
-      rw [h₁ x hx, h₂ (x ∘ σ) (hx.comp_equiv σ)]
-      rfl
-    | mem τ hτ =>
-      obtain ⟨i, rfl⟩ := hτ
-      intro x hx
-      cases n with
-      | zero => exact i.elim0
-      | succ m =>
-        induction i using Fin.cases with
-        | zero => exact S.flag_swap_zero_one x hx F χ hχ
-        | succ i =>
-          refine AddMonoidHom.ext fun α ↦ ?_
-          obtain ⟨_, -⟩ := hx.quotient
-          set f := Ideal.Quotient.mk (Ideal.span {x 0}) with hf
-          have hfs : Function.Surjective f := Ideal.Quotient.mk_surjective
-          have hkx : RingHom.ker f = Ideal.span {x 0} := Ideal.mk_ker
-          set τ := Equiv.swap i.succ.castSucc i.succ.succ with hτ
-          have hτ0 : τ 0 = 0 := Equiv.swap_apply_of_ne_of_ne
-            (Fin.castSucc_succ i ▸ (Fin.succ_ne_zero _).symm) (Fin.succ_ne_zero _).symm
-          have hτs : ∀ j : Fin (m + 1), τ j.succ = (Equiv.swap i.castSucc i.succ j).succ :=
-            fun j ↦ by
-              rw [hτ, ← Fin.succ_castSucc]
-              exact (Fin.succ_injective _).swap_apply _ _ _
-          have hky : RingHom.ker f = Ideal.span {(x ∘ τ) 0} := by
-            rw [Function.comp_apply, hτ0, hkx]
-          have hx' := hx.tail f hfs hkx
-          have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
-          have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
-          have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
-            rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
-            exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)
-          let χ' : A ⧸ Ideal.span {x 0} →+* K :=
-            Ideal.Quotient.lift _ χ fun a ha ↦ hχker ha
-          have hχ' : Function.Surjective χ' :=
-            Ideal.Quotient.lift_surjective_of_surjective _ _ hχ
-          rw [S.flag_succ x hx F χ hχ f hfs hkx (FractionRing (A ⧸ Ideal.span {x 0})) χ' hχ'
-              (fun _ ↦ rfl),
-            S.flag_succ (x ∘ τ) (hx.comp_equiv τ) F χ hχ f hfs hky
-              (FractionRing (A ⧸ Ideal.span {x 0})) χ' hχ' (fun _ ↦ rfl)]
-          have htail : (fun j : Fin (m + 1) ↦ f ((x ∘ τ) j.succ)) =
-              (fun j : Fin (m + 1) ↦ f (x j.succ)) ∘ Equiv.swap i.castSucc i.succ :=
-            funext fun j ↦ by rw [Function.comp_apply, hτs]; rfl
-          have hstep : S.step (F' := FractionRing (A ⧸ Ideal.span {x 0})) f hfs hkx
-                (hx.apply_ne_zero 0) α =
-              S.step (F' := FractionRing (A ⧸ Ideal.span {x 0})) f hfs hky
-                ((hx.comp_equiv τ).apply_ne_zero 0) α :=
-            Subtype.ext (by
-              rw [S.coe_step, S.coe_step]
-              rfl)
-          rw [← hstep, S.flag_heq htail _ (hx'.comp_equiv _)]
-          exact DFunLike.congr_fun (ih _ hx' _ _ χ' hχ') _
-
-/-! ### Lemma 1.13 -/
-
-/-- A matrix between two regular systems of parameters is invertible. -/
-theorem _root_.AtlasOfSpheres.IsRegularParameters.isUnit_det {A : Type*} [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] {n : ℕ} {x y : Fin n → A} (hx : IsRegularParameters x)
-    (hy : IsRegularParameters y) {M : Matrix (Fin n) (Fin n) A} (hM : M *ᵥ x = y) :
-    IsUnit M.det := by
-  have hmem : ∀ i, x i ∈ Ideal.span (Set.range y) := fun i ↦ by
-    rw [hy.span_eq]
-    exact hx.mem_maximalIdeal i
-  choose N hN using fun i ↦ Ideal.mem_span_range_iff_exists_fun.1 (hmem i)
-  have hNy : Matrix.of N *ᵥ y = x := funext fun i ↦ by
-    simpa [Matrix.mulVec, dotProduct] using hN i
-  have h0 : (1 - Matrix.of N * M) *ᵥ x = 0 := by
-    rw [Matrix.sub_mulVec, Matrix.one_mulVec, ← Matrix.mulVec_mulVec, hM, hNy, sub_self]
-  have h1 : (residue A).mapMatrix (Matrix.of N * M) = 1 := by
-    refine Matrix.ext fun i j ↦ ?_
-    have h := hx.coeff_mem_maximalIdeal (c := fun j ↦ (1 - Matrix.of N * M) i j)
-      (congrFun h0 i) j
-    rw [← residue_eq_zero_iff, Matrix.sub_apply, map_sub, sub_eq_zero] at h
-    rw [RingHom.mapMatrix_apply, Matrix.map_apply, ← h]
-    rcases eq_or_ne i j with rfl | hij
-    · simp
-    · simp [hij]
-  have h2 : IsUnit (Matrix.of N * M).det := by
-    have : IsUnit (residue A (Matrix.of N * M).det) := by
-      rw [RingHom.map_det, h1, Matrix.det_one]
-      exact isUnit_one
-    exact isUnit_of_map_unit (residue A) _ this
-  rw [Matrix.det_mul] at h2
-  exact isUnit_of_mul_isUnit_right h2
-
-omit [PerfectField k] in
-/-- An invertible matrix takes a regular system of parameters to one. -/
-theorem _root_.AtlasOfSpheres.IsRegularParameters.mulVec {A : Type*} [CommRing A]
-    [IsLocalRing A] {n : ℕ} {x : Fin n → A} (hx : IsRegularParameters x)
-    (g : GL (Fin n) A) : IsRegularParameters ((g : Matrix (Fin n) (Fin n) A) *ᵥ x) := by
-  have key : ∀ (M : Matrix (Fin n) (Fin n) A) (z : Fin n → A),
-      Ideal.span (Set.range (M *ᵥ z)) ≤ Ideal.span (Set.range z) := fun M z ↦ by
-    rw [Ideal.span_le]
-    rintro _ ⟨i, rfl⟩
-    change ∑ j, M i j * z j ∈ Ideal.span (Set.range z)
-    exact sum_mem fun j _ ↦ Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, rfl⟩)
-  refine ⟨?_, hx.ringKrullDim_eq⟩
-  rw [← hx.span_eq]
-  refine le_antisymm (key _ x) ?_
-  have h := key ((g⁻¹ : GL (Fin n) A) : Matrix (Fin n) (Fin n) A)
-    ((g : Matrix (Fin n) (Fin n) A) *ᵥ x)
-  rwa [Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one,
-    Matrix.one_mulVec] at h
-
-section Lemma113
-
-variable {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A] [Algebra k A]
-  [Algebra.EssFiniteType k A] (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
-  {K : Type u} [Field K] (χ : A →+* K) (hχ : Function.Surjective χ)
-
-/-- The flag does not change when a multiple of an earlier parameter is added to a later one, or
-a parameter is multiplied by a unit. -/
-theorem flag_eq_of_triangular (x y : Fin n → A) (hx : IsRegularParameters x)
-    (hy : IsRegularParameters y) (i₀ : Fin n) (u : Aˣ) (a : A) (j₀ : Fin n) (hj : j₀ < i₀)
-    (h₀ : y i₀ = u * x i₀ + a * x j₀) (h : ∀ i, i ≠ i₀ → y i = x i) :
-    S.flag x hx F χ hχ = S.flag y hy F χ hχ := by
-  refine S.flag_eq_of_span x y hx hy (fun j ↦ ?_) F χ hχ
-  have key : ∀ (z w : Fin n → A), (∀ i, i ≠ i₀ → w i = z i) →
-      ((i₀ : ℕ) < j → w i₀ ∈ Ideal.span (z '' {i | (i : ℕ) < j})) →
-      Ideal.span (w '' {i | (i : ℕ) < j}) ≤ Ideal.span (z '' {i | (i : ℕ) < j}) := by
-    intro z w hw h₀
-    rw [Ideal.span_le]
-    rintro _ ⟨i, hi, rfl⟩
-    rcases eq_or_ne i i₀ with rfl | hne
-    · exact h₀ hi
-    · rw [hw i hne]
-      exact Ideal.subset_span ⟨i, hi, rfl⟩
-  have hjx : y j₀ = x j₀ := h j₀ hj.ne
-  refine le_antisymm (key y x (fun i hi ↦ (h i hi).symm) fun hi ↦ ?_)
-    (key x y h fun hi ↦ ?_)
-  · have hj' : (j₀ : ℕ) < j := lt_trans (by exact_mod_cast hj) hi
-    have e : x i₀ = (↑u⁻¹ : A) * (y i₀ - a * y j₀) := by
-      rw [h₀, hjx, add_sub_cancel_right, ← mul_assoc, u.inv_mul, one_mul]
-    rw [e]
-    exact Ideal.mul_mem_left _ _ (sub_mem (Ideal.subset_span ⟨i₀, hi, rfl⟩)
-      (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j₀, hj', rfl⟩)))
-  · have hj' : (j₀ : ℕ) < j := lt_trans (by exact_mod_cast hj) hi
-    rw [h₀]
-    exact add_mem (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i₀, hi, rfl⟩))
-      (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j₀, hj', rfl⟩))
-
-/-- Multiplying a parameter by a unit does not change the flag. -/
-theorem flag_update_unit (x : Fin n → A) (hx : IsRegularParameters x) (i₀ : Fin n) (u : Aˣ)
-    (hy : IsRegularParameters (Function.update x i₀ (u * x i₀))) :
-    S.flag x hx F χ hχ = S.flag (Function.update x i₀ (u * x i₀)) hy F χ hχ := by
-  refine S.flag_eq_of_span _ _ hx hy (fun j ↦ ?_) F χ hχ
-  refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_)
-  · rintro _ ⟨i, hi, rfl⟩
-    rcases eq_or_ne i i₀ with rfl | hne
-    · rw [SetLike.mem_coe, ← Ideal.unit_mul_mem_iff_mem _ u.isUnit]
-      exact Ideal.subset_span ⟨i, hi, Function.update_self ..⟩
-    · exact Ideal.subset_span ⟨i, hi, Function.update_of_ne hne ..⟩
-  · rintro _ ⟨i, hi, rfl⟩
-    rcases eq_or_ne i i₀ with rfl | hne
-    · rw [Function.update_self]
-      exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, hi, rfl⟩)
-    · rw [Function.update_of_ne hne]
-      exact Ideal.subset_span ⟨i, hi, rfl⟩
-
-/-- An elementary operation `x i ↦ x i + a x j` does not change the flag. -/
-theorem flag_transvection (x : Fin n → A) (hx : IsRegularParameters x) {i j : Fin n}
-    (hij : i ≠ j) (a : A)
-    (hy : IsRegularParameters (Function.update x i (x i + a * x j))) :
-    S.flag x hx F χ hχ = S.flag (Function.update x i (x i + a * x j)) hy F χ hχ := by
-  -- bring `j` before `i`
-  obtain ⟨σ, hσ⟩ : ∃ σ : Equiv.Perm (Fin n), σ.symm j < σ.symm i := by
-    rcases lt_or_gt_of_ne hij with h | h
-    · exact ⟨Equiv.swap i j, by simpa using h⟩
-    · exact ⟨Equiv.refl _, h⟩
-  set y := Function.update x i (x i + a * x j) with hydef
-  rw [S.flag_perm x hx σ F χ hχ, S.flag_perm y hy σ F χ hχ]
-  refine S.flag_eq_of_triangular F χ hχ _ _ _ _ (σ.symm i) 1 a (σ.symm j) hσ ?_ fun l hl ↦ ?_
-  · rw [Function.comp_apply, Function.comp_apply, Function.comp_apply, σ.apply_symm_apply,
-      σ.apply_symm_apply, hydef, Function.update_self, Units.val_one, one_mul]
-  · rw [Function.comp_apply, Function.comp_apply, hydef, Function.update_of_ne]
-    exact fun h ↦ hl (by rw [← h, σ.symm_apply_apply])
-
-/-- A matrix of determinant one does not change the flag: `SL_n = E_n` over a local ring. -/
-theorem flag_mulVec_of_det_eq_one (x : Fin n → A) (hx : IsRegularParameters x)
-    (g : GL (Fin n) A) (hg : (g : Matrix (Fin n) (Fin n) A).det = 1) :
-    S.flag x hx F χ hχ = S.flag _ (hx.mulVec g) F χ hχ := by
-  have hmem : g ∈ TauCeti.elementarySubgroup (Fin n) A := by
-    rw [TauCeti.elementarySubgroup_eq_ker_det_of_hasStableRangeLE_one
-      (TauCeti.hasStableRangeLE_one_of_isLocalRing A), MonoidHom.mem_ker]
-    exact Units.ext hg
-  clear hg
-  rw [TauCeti.elementarySubgroup_def] at hmem
-  revert x
-  induction hmem using Subgroup.closure_induction with
-  | mem g hg =>
-    obtain ⟨i, j, hij, a, rfl⟩ := hg
-    intro x hx
-    have e : ((TauCeti.transvectionUnit hij a : GL (Fin n) A) : Matrix (Fin n) (Fin n) A) *ᵥ x =
-        Function.update x i (x i + a * x j) := by
-      rw [TauCeti.coe_transvectionUnit]
-      refine funext fun l ↦ ?_
-      rcases eq_or_ne l i with rfl | hl
-      · rw [Function.update_self, Matrix.transvection, Matrix.add_mulVec, Matrix.one_mulVec,
-          Pi.add_apply, Matrix.single_mulVec]
-        simp
-      · rw [Function.update_of_ne hl, Matrix.transvection, Matrix.add_mulVec, Matrix.one_mulVec,
-          Pi.add_apply, Matrix.single_mulVec]
-        simp [hl]
-    have hy : IsRegularParameters (Function.update x i (x i + a * x j)) := e ▸ hx.mulVec _
-    rw [S.flag_heq e _ hy]
-    exact S.flag_transvection F χ hχ x hx hij a hy
-  | one =>
-    intro x hx
-    exact S.flag_heq (by rw [Units.val_one, Matrix.one_mulVec]) _ _ F χ hχ
-  | mul g h _ _ ihg ihh =>
-    intro x hx
-    rw [ihh x hx, ihg _ (hx.mulVec h)]
-    exact S.flag_heq (by rw [Matrix.mulVec_mulVec, ← Units.val_mul]) _ _ F χ hχ
-  | inv g _ ih =>
-    intro x hx
-    have h := ih _ (hx.mulVec g⁻¹)
-    rw [h]
-    exact S.flag_heq (by
-      rw [Matrix.mulVec_mulVec, ← Units.val_mul, mul_inv_cancel, Units.val_one,
-        Matrix.one_mulVec]) _ _ F χ hχ
+    intro A _ _ _ _ _ x y hx hy F _ _ _ K _ χ hχ
+    -- flags with the same first divisor
+    have head : ∀ (x y : Fin (n + 1) → A) (hx : IsRegularParameters x) (hy : IsRegularParameters y),
+        Ideal.span {x 0} = Ideal.span {y 0} → S.flag x hx F χ hχ = S.flag y hy F χ hχ := by
+      intro x y hx hy h
+      refine AddMonoidHom.ext fun α ↦ ?_
+      obtain ⟨_, hx'⟩ := hx.quotient
+      have : IsRegularLocalRing (A ⧸ Ideal.span {x 0}) := hx'.isRegularLocalRing
+      have : IsDomain (A ⧸ Ideal.span {x 0}) := TauCeti.IsRegularLocalRing.isDomain
+      have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
+        rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
+        exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)
+      let f := Ideal.Quotient.mk (Ideal.span {x 0})
+      have hf : Function.Surjective f := Ideal.Quotient.mk_surjective
+      have hχ' := Ideal.Quotient.lift_surjective_of_surjective (Ideal.span {x 0})
+        (fun a ha ↦ hχker ha) hχ
+      rw [S.flag_succ x hx F χ hχ f hf Ideal.mk_ker (FractionRing (A ⧸ Ideal.span {x 0})) _ hχ' (fun _ ↦ rfl),
+        S.flag_succ y hy F χ hχ f hf (Ideal.mk_ker.trans h) (FractionRing (A ⧸ Ideal.span {x 0})) _ hχ' (fun _ ↦ rfl)]
+      exact DFunLike.congr_fun (ih _ _ _ _ _ _ _) _
+    cases n with
+    | zero =>
+      refine head x y hx hy ?_
+      have h : ∀ z : Fin 1 → A, Set.range z = {z 0} := fun z ↦ by simp [Set.range_unique]
+      rw [← h, ← h, hx.span_eq, hy.span_eq]
+    | succ n =>
+      obtain ⟨z, hz, hzx, hzy⟩ := hx.exists_transversal hy
+      obtain ⟨w, hw, w0, w1⟩ := hx.exists_of_transversal hz hzx
+      obtain ⟨v, hv, v0, v1⟩ := hy.exists_of_transversal hz hzy
+      rw [head x w hx hw (by rw [w0]), head y v hy hv (by rw [v0]),
+        S.flag_swap_zero_one w hw, S.flag_swap_zero_one v hv]
+      exact head _ _ _ _ (by simp [w1, v1])
 
 /-- **Morel's Lemma 1.13: the restriction along a flag of smooth divisors down to the closed
 point does not depend on the flag.** -/
-theorem flag_eq_flag (x y : Fin n → A) (hx : IsRegularParameters x)
-    (hy : IsRegularParameters y) : S.flag x hx F χ hχ = S.flag y hy F χ hχ := by
-  cases n with
-  | zero => exact S.flag_heq (Subsingleton.elim x y) hx hy F χ hχ
-  | succ n =>
-    have hmem : ∀ i, y i ∈ Ideal.span (Set.range x) := fun i ↦ by
-      rw [hx.span_eq]
-      exact hy.mem_maximalIdeal i
-    choose M hM using fun i ↦ Ideal.mem_span_range_iff_exists_fun.1 (hmem i)
-    have hMx : Matrix.of M *ᵥ x = y := funext fun i ↦ by
-      simpa [Matrix.mulVec, dotProduct] using hM i
-    obtain ⟨u, hu⟩ := hx.isUnit_det hy hMx
-    -- scale the first parameter by the determinant
-    set D : Matrix (Fin (n + 1)) (Fin (n + 1)) A :=
-      Matrix.diagonal (Function.update 1 0 (u : A)) with hD
-    set D' : Matrix (Fin (n + 1)) (Fin (n + 1)) A :=
-      Matrix.diagonal (Function.update 1 0 (↑u⁻¹ : A)) with hD'
-    have hD'D : D' * D = 1 := by
-      rw [hD, hD', Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-      refine congrArg _ (funext fun i ↦ ?_)
-      rcases eq_or_ne i 0 with rfl | hi
-      · rw [Function.update_self, Function.update_self, u.inv_mul]
-      · rw [Function.update_of_ne hi, Function.update_of_ne hi, Pi.one_apply, one_mul]
-    have hDx : D *ᵥ x = Function.update x 0 (u * x 0) := funext fun i ↦ by
-      rw [hD, Matrix.mulVec_diagonal]
-      rcases eq_or_ne i 0 with rfl | hi
-      · rw [Function.update_self, Function.update_self]
-      · rw [Function.update_of_ne hi, Function.update_of_ne hi, Pi.one_apply, one_mul]
-    have hdetD' : D'.det = ↑u⁻¹ := by
-      rw [hD', Matrix.det_diagonal, Finset.prod_update_of_mem (Finset.mem_univ 0)]
-      simp
-    have hdet : (Matrix.of M * D').det = 1 := by
-      rw [Matrix.det_mul, hdetD', ← hu, u.mul_inv]
-    let g : GL (Fin (n + 1)) A :=
-      (Matrix.isUnit_iff_isUnit_det _).2 (hdet ▸ isUnit_one) |>.unit
-    have hg : (g : Matrix (Fin (n + 1)) (Fin (n + 1)) A) = Matrix.of M * D' := rfl
-    have hgx : (g : Matrix (Fin (n + 1)) (Fin (n + 1)) A) *ᵥ Function.update x 0 (u * x 0) = y := by
-      rw [hg, ← hDx, Matrix.mulVec_mulVec, Matrix.mul_assoc, hD'D, Matrix.mul_one, hMx]
-    have hz : IsRegularParameters (Function.update x 0 (u * x 0)) := by
-      have h := hy.mulVec g⁻¹
-      rwa [← hgx, Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one,
-        Matrix.one_mulVec] at h
-    rw [S.flag_update_unit F χ hχ x hx 0 u hz,
-      S.flag_mulVec_of_det_eq_one F χ hχ _ hz g (hg ▸ hdet)]
-    exact S.flag_heq hgx _ _ F χ hχ
-
-end Lemma113
+theorem flag_eq_flag {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] (F : Type u) [Field F] [Algebra A F]
+    [IsFractionRing A F] {K : Type u} [Field K] (χ : A →+* K) (hχ : Function.Surjective χ)
+    (x y : Fin n → A) (hx : IsRegularParameters x) (hy : IsRegularParameters y) :
+    S.flag x hx F χ hχ = S.flag y hy F χ hχ := S.flag_eq_flag_aux x y hx hy F χ hχ
 
 end UnramifiedDatum
 

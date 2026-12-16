@@ -672,525 +672,79 @@ theorem milnorWittResidueTheory_lifts : (milnorWittResidueTheory.{u}).Lifts := b
 
 /-! ### Milnor K-theory -/
 
-section Milnor
+namespace ResidueTheory
 
-open MilnorK
+theorem Substitution.of_surjective {T T' : ResidueTheory.{u}} (hS : T.Substitution)
+    (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
+    (hsurj : ∀ (F : Type u) [Field F] (n : ℤ), Function.Surjective (f F n))
+    (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (n : ℤ) (x : T.obj F n),
+      f E n (T.map φ n x) = T'.map φ n (f F n x))
+    (hres : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+      {m n : ℤ} (h : m + 1 = n) (x : T.obj F n),
+      f _ m (T.residue v t ht h x) = T'.residue v t ht h (f F n x)) :
+    T'.Substitution := by
+  intro F _ n α'
+  obtain ⟨α, rfl⟩ := hsurj F n α'
+  obtain ⟨E, hE⟩ := hS F n α
+  refine ⟨E, fun K L _ _ φ ψ b ↦ ?_⟩
+  obtain ⟨β, h1, h2⟩ := hE K L φ ψ b
+  refine ⟨f K n β, fun y hy ↦ fun t ht ↦ ?_, fun q t ht hw m h ↦ ?_⟩
+  · rw [← hres, h1 y hy t ht, map_zero]
+  · rw [← hmap, ← hmap, ← hres, ← hres, h2 q t ht hw m h]
 
-variable (K : Type u) [Field K]
+theorem Lifts.of_surjective {T T' : ResidueTheory.{u}} (hL : T.Lifts)
+    (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
+    (hsurj : ∀ (F : Type u) [Field F] (n : ℤ), Function.Surjective (f F n))
+    (hres : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+      {m n : ℤ} (h : m + 1 = n) (x : T.obj F n),
+      f _ m (T.residue v t ht h x) = T'.residue v t ht h (f F n x))
+    (hker : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+      {m n : ℤ} (h : m + 1 = n) (y : T.obj (ResidueField v.valuationSubring) m), f _ m y = 0 →
+      ∃ x, f F n x = 0 ∧ T.residue v t ht h x = y) :
+    T'.Lifts := by
+  intro A F _ _ _ _ _ _ _ y₀ _ π hπ m n h β' hβ'
+  obtain ⟨β, rfl⟩ := hsurj _ m β'
+  obtain ⟨t, ht⟩ := (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).exists_ord_eq_one (y₀.ResidueField F)
+  have ht' : (y₀.closedValuation F).ord (t : y₀.ResidueField F) = 1 := ht
+  obtain ⟨x, hx, hxβ⟩ := hker (y₀.closedValuation F) t ht' (sub_add_cancel m 1)
+    (T.residue (y₀.closedValuation F) t ht' (sub_add_cancel m 1) β)
+    (by rw [hres]; exact (T'.mem_unramified_iff _ t ht' _).1 hβ')
+  obtain ⟨α, hα, e⟩ := hL A F y₀ π hπ m n h (x := β - x)
+    ((T.mem_unramified_iff _ t ht' _).2 (by rw [map_sub, hxβ, sub_self]))
+  refine ⟨f F n α, ((T'.unramifiedTheory n).mem_unramifiedAway_iff y₀ _).2 fun y hy t ht ↦ ?_, ?_⟩
+  · have := ((T.unramifiedTheory n).mem_unramifiedAway_iff y₀ _).1 hα y hy t ht
+    rw [← hres, this, map_zero]
+  · rw [← hres, e, map_sub, hx, sub_zero]
 
-/-- The symbols of Milnor K-theory: the forms are `1`. -/
-def milnorSymbolRing : SymbolRing K (MilnorK K) where
-  s := ofUnit
-  f _ := 1
-  e := -1
-  c := ∅
-  c_central _ hx := hx.elim
-  e_central y := by rw [neg_one_mul, mul_neg_one]
-  f_central _ y := by rw [one_mul, mul_one]
-  s_mul a b := by rw [one_mul, ofUnit_mul]
-  s_comm a b := by rw [neg_one_mul, ofUnit_mul_ofUnit_comm]
-  s_self a := by
-    conv_lhs => arg 2; rw [← ofUnit_neg_one_add_ofUnit_neg a]
-    rw [mul_add, ofUnit_mul_ofUnit_neg_self, add_zero]
-  s_steinberg _ _ h := ofUnit_mul_ofUnit_of_add_eq_one h
-  f_mul _ _ := (one_mul _).symm
-  f_sq _ := rfl
-  f_mem _ := one_mem _
-  e_mem := neg_mem (one_mem _)
+end ResidueTheory
 
-variable {K}
+theorem morelResidue_eta_mul {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
+    (ht : v.ord (t : F) = 1) (x : MilnorWittK F) :
+    morelResidue v t ht (MilnorWittK.eta F * x) = MilnorWittK.eta _ * morelResidue v t ht x := by
+  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
+    map_mul, milnorWittTheta_eta, SerreExt.C_mul, map_mul, MilnorWittK.twist_eta]
 
-/-- `{a} ↦ {a} X`, which separates the degrees. -/
-def milnorDegreeSeries : MilnorK K →+* Polynomial (MilnorK K) :=
-  MilnorK.lift
-    { toFun := fun a ↦ Polynomial.C (ofUnit a.toMul) * Polynomial.X
-      map_zero' := by rw [toMul_zero, ofUnit_one, map_zero, zero_mul]
-      map_add' := fun a b ↦ by rw [toMul_add, ofUnit_mul, map_add, add_mul] }
-    fun a b h ↦ by
-      change Polynomial.C (ofUnit a) * Polynomial.X * (Polynomial.C (ofUnit b) * Polynomial.X) = 0
-      rw [mul_assoc, ← mul_assoc Polynomial.X, Polynomial.X_mul_C, mul_assoc, ← mul_assoc,
-        ← map_mul, ofUnit_mul_ofUnit_of_add_eq_one h, map_zero, zero_mul]
+theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution :=
+  milnorWittResidueTheory_substitution.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
+    (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
+    (fun φ n x ↦ Subtype.ext (MilnorWittK.toMilnor_map φ (show MilnorWittK.degree _ n from x).1))
+    (fun v t ht _ _ h x ↦
+      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).2))
 
-theorem milnorDegreeSeries_symbol (l : List Kˣ) :
-    milnorDegreeSeries (symbol l) = Polynomial.C (symbol l) * Polynomial.X ^ l.length := by
-  induction l with
-  | nil => rw [symbol_nil, map_one, map_one, List.length_nil, pow_zero, mul_one]
-  | cons a l ih =>
-    have h : milnorDegreeSeries (ofUnit a) = Polynomial.C (ofUnit a) * Polynomial.X := by
-      rw [milnorDegreeSeries, lift_ofUnit]
-      rfl
-    rw [symbol_cons, map_mul, h, ih, List.length_cons, pow_succ', map_mul, mul_assoc,
-      ← mul_assoc Polynomial.X, Polynomial.X_mul_C, mul_assoc, mul_assoc]
-
-variable (v : Valuation K ℤᵐ⁰)
-
-/-- The symbols of length `k` in units of the valuation ring. -/
-def unitSymbols (k : ℕ) : Set (MilnorK K) :=
-  {x | ∃ l : List Kˣ, (∀ a ∈ l, v.ord (a : K) = 0) ∧ l.length = k ∧ x = symbol l}
-
-theorem unitSymbols_subset_degree (k : ℕ) : unitSymbols v k ⊆ MilnorK.degree K k := by
-  rintro _ ⟨l, -, rfl, rfl⟩
-  exact symbol_mem_degree l
-
-local notation "R₀" => SymbolRing.unitRing (milnorSymbolRing K) v
-
-theorem mem_closure_iUnion_unitSymbols {x : MilnorK K} (hx : x ∈ R₀) :
-    x ∈ AddSubgroup.closure (⋃ k, unitSymbols v k) := by
-  have hmon : ∀ l : List Kˣ, (∀ a ∈ l, v.ord (a : K) = 0) →
-      symbol l ∈ AddSubgroup.closure (⋃ k, unitSymbols v k) := fun l hl ↦
-    AddSubgroup.subset_closure (Set.mem_iUnion.2 ⟨_, l, hl, rfl, rfl⟩)
-  have hmul : ∀ a ∈ AddSubgroup.closure (⋃ k, unitSymbols v k),
-      ∀ b ∈ AddSubgroup.closure (⋃ k, unitSymbols v k),
-      a * b ∈ AddSubgroup.closure (⋃ k, unitSymbols v k) := by
-    intro a ha b hb
-    induction ha, hb using AddSubgroup.closure_induction₂ with
-    | mem a b ha hb =>
-      obtain ⟨_, l, hl, -, rfl⟩ := Set.mem_iUnion.1 ha
-      obtain ⟨_, l', hl', -, rfl⟩ := Set.mem_iUnion.1 hb
-      have e : symbol l * symbol l' = symbol (l ++ l') := by
-        simp only [symbol, List.map_append, List.prod_append]
-      rw [e]
-      exact hmon _ fun c hc ↦ (List.mem_append.1 hc).elim (hl c) (hl' c)
-    | zero_left b _ => rw [zero_mul]; exact zero_mem _
-    | zero_right a _ => rw [mul_zero]; exact zero_mem _
-    | add_left a b c _ _ _ h h' => rw [add_mul]; exact add_mem h h'
-    | add_right a b c _ _ _ h h' => rw [mul_add]; exact add_mem h h'
-    | neg_left a b _ _ h => rw [neg_mul]; exact neg_mem h
-    | neg_right a b _ _ h => rw [mul_neg]; exact neg_mem h
-  induction hx using Subring.closure_induction with
-  | mem x hx =>
-    rcases hx with hx | ⟨u, hu, rfl⟩
-    · exact hx.elim
-    · change ofUnit u ∈ AddSubgroup.closure (⋃ k, unitSymbols v k)
-      rw [← symbol_singleton]
-      exact hmon [u] (by simpa using hu)
-  | zero => exact zero_mem _
-  | one => simpa using hmon [] (by simp)
-  | add x y _ _ hx hy => exact add_mem hx hy
-  | neg x _ hx => exact neg_mem hx
-  | mul x y _ _ hx hy => exact hmul x hx y hy
-
-theorem coeff_milnorDegreeSeries {k : ℕ} {x : MilnorK K} (hx : x ∈ MilnorK.degree K k) :
-    (milnorDegreeSeries x).coeff k = x := by
-  change x ∈ Submodule.span ℤ _ at hx
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨l, rfl, rfl⟩ := hx
-    rw [milnorDegreeSeries_symbol, Polynomial.coeff_C_mul_X_pow, if_pos rfl]
-  | zero => rw [map_zero, Polynomial.coeff_zero]
-  | add a b _ _ ha hb => rw [map_add, Polynomial.coeff_add, ha, hb]
-  | smul n a _ ha => rw [map_zsmul, Polynomial.coeff_smul, ha]
-
-theorem mem_closure_unitSymbols_of_mem_unitRing {k : ℕ} {x : MilnorK K}
-    (hk : x ∈ MilnorK.degree K k) (hx : x ∈ R₀) :
-    x ∈ AddSubgroup.closure (unitSymbols v k) := by
-  have key : ∀ y ∈ AddSubgroup.closure (⋃ j, unitSymbols v j),
-      (milnorDegreeSeries y).coeff k ∈ AddSubgroup.closure (unitSymbols v k) := by
-    intro y hy
-    induction hy using AddSubgroup.closure_induction with
-    | mem y hy =>
-      obtain ⟨j, l, hl, hlen, rfl⟩ := Set.mem_iUnion.1 hy
-      rw [milnorDegreeSeries_symbol, Polynomial.coeff_C_mul_X_pow]
-      split_ifs with h
-      · exact AddSubgroup.subset_closure ⟨l, hl, h.symm, rfl⟩
-      · exact zero_mem _
-    | zero => rw [map_zero, Polynomial.coeff_zero]; exact zero_mem _
-    | add a b _ _ ha hb => rw [map_add, Polynomial.coeff_add]; exact add_mem ha hb
-    | neg a _ ha => rw [map_neg, Polynomial.coeff_neg]; exact neg_mem ha
-  have h := key x (mem_closure_iUnion_unitSymbols v hx)
-  rwa [coeff_milnorDegreeSeries hk] at h
-
-variable (t : Kˣ) (ht : v.ord (t : K) = 1)
-
-include ht in
-/-- On classes of units Serre's map is the specialization. -/
-theorem serreMap_of_mem_unitRing {x : MilnorK K} (hx : x ∈ R₀) :
-    v.serreMap t ht x = SerreAlgebra.C (v.milnorSpecialization t ht x) := by
-  suffices v.serreMap t ht x ∈
-      (SerreAlgebra.C (k := IsLocalRing.ResidueField v.valuationSubring)).range by
-    obtain ⟨y, hy⟩ := this
-    rw [v.milnorSpecialization_apply, ← hy, SerreAlgebra.fst_C]
-  induction hx using Subring.closure_induction with
-  | mem x hx =>
-    rcases hx with hx | ⟨u, hu, rfl⟩
-    · exact hx.elim
-    · refine ⟨ofUnit (v.unitPartResidue t ht u), ?_⟩
-      change _ = v.serreMap t ht (ofUnit u)
-      rw [v.serreMap_ofUnit, hu, zero_smul, add_zero]
-  | zero => rw [map_zero]; exact zero_mem _
-  | one => rw [map_one]; exact one_mem _
-  | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-  | neg x _ hx => rw [map_neg]; exact neg_mem hx
-  | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy
-
-include ht in
-/-- **Purity for Milnor K-theory**: a class with residue zero is a class of units. -/
-theorem mem_unitRing_of_milnorResidue_eq_zero {k : ℕ} {x : MilnorK K}
-    (hk : x ∈ MilnorK.degree K k) (hx : v.milnorResidue t ht x = 0) : x ∈ R₀ := by
-  set R := milnorSymbolRing K with hR
-  set I := R.idealOfT v t with hI
-  set q := I.ringCon.mk' with hq
-  have hsurj := IsLocalRing.surjective_units_map_of_local_ringHom
-    (IsLocalRing.residue v.valuationSubring) IsLocalRing.residue_surjective inferInstance
-  choose ℓ hℓ using hsurj
-  set c : v.valuationSubringˣ → Kˣ := fun u ↦
-    Units.map (v.valuationSubring.subtype : v.valuationSubring →* K) u with hc
-  have hc0 : ∀ u, v.ord ((c u : Kˣ) : K) = 0 := ord_coe_units_valuationSubring v
-  set S : v.valuationSubringˣ → R.unitRing v := fun u ↦ ⟨ofUnit (c u), R.s_mem v (hc0 u)⟩ with hS
-  have hres : ∀ a, IsLocalRing.residue v.valuationSubring (ℓ a : v.valuationSubring) = a :=
-    fun a ↦ congrArg Units.val (hℓ a)
-  have key : ∀ u u' : v.valuationSubringˣ,
-      IsLocalRing.residue v.valuationSubring u = IsLocalRing.residue _ (u' : v.valuationSubring) →
-        q (S u) = q (S u') := by
-    intro u u' h
-    set w : Kˣ := c u' / c u with hw
-    have hwv : v ((w : K) - 1) < 1 := by
-      have h1 : ((u' : v.valuationSubring) - u) ∈ maximalIdeal v.valuationSubring := by
-        rw [← IsLocalRing.residue_eq_zero_iff, map_sub, ← h, sub_self]
-      rw [Valuation.mem_maximalIdeal_iff] at h1
-      have h2 : v ((c u : Kˣ) : K) = 1 := by
-        rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 (c u).ne_zero), hc0, neg_zero,
-          WithZero.exp_zero]
-      have e : (w : K) - 1 = (((u' : v.valuationSubring) - u : v.valuationSubring) : K) /
-          (c u : K) := by
-        rw [hw, Units.val_div_eq_div_val, div_sub_one (c u).ne_zero]
-        rfl
-      rw [e, map_div₀, h2, div_one]
-      exact h1
-    have hwo : v.ord (w : K) = 0 := by
-      rw [hw, Units.val_div_eq_div_val, ord_div v (c u').ne_zero (c u).ne_zero, hc0, hc0,
-        sub_zero]
-    have hmem := R.s_mem_idealOfT v t ht w hwv hwo
-    have e : S u' - S u = ⟨ofUnit w, R.s_mem v hwo⟩ := by
-      refine Subtype.ext ?_
-      change ofUnit (c u') - ofUnit (c u) = ofUnit w
-      have : c u' = c u * w := by rw [hw, mul_div_cancel]
-      rw [this, ofUnit_mul, add_sub_cancel_left]
-    refine ((RingCon.eq _).2 ((TwoSidedIdeal.rel_iff I _ _).2 ?_)).symm
-    rw [e]
-    exact hmem
-  have hGu : ∀ (a : (IsLocalRing.ResidueField v.valuationSubring)ˣ) (u : v.valuationSubringˣ),
-      IsLocalRing.residue v.valuationSubring u = a → q (S (ℓ a)) = q (S u) := fun a u h ↦
-    key _ _ ((hres a).trans h.symm)
-  have hmul : ∀ a b : (IsLocalRing.ResidueField v.valuationSubring)ˣ,
-      q (S (ℓ (a * b))) = q (S (ℓ a)) + q (S (ℓ b)) := by
-    intro a b
-    rw [hGu (a * b) (ℓ a * ℓ b) (by rw [Units.val_mul, map_mul, hres, hres, Units.val_mul]),
-      ← map_add]
-    refine congrArg q (Subtype.ext ?_)
-    change ofUnit (c (ℓ a * ℓ b)) = ofUnit (c (ℓ a)) + ofUnit (c (ℓ b))
-    rw [show c (ℓ a * ℓ b) = c (ℓ a) * c (ℓ b) from map_mul _ _ _, ofUnit_mul]
-  set G : Additive (IsLocalRing.ResidueField v.valuationSubring)ˣ →+ I.ringCon.Quotient :=
-    AddMonoidHom.mk' (fun a ↦ q (S (ℓ a.toMul))) fun a b ↦ hmul a.toMul b.toMul with hG
-  have h1 : ∀ a b : (IsLocalRing.ResidueField v.valuationSubring)ˣ,
-      (a : IsLocalRing.ResidueField v.valuationSubring) + b = 1 →
-        G (.ofMul a) * G (.ofMul b) = 0 := by
-    intro a b hab
-    have hb : IsLocalRing.residue v.valuationSubring (1 - (ℓ a : v.valuationSubring)) = b := by
-      rw [map_sub, map_one, hres, ← hab, add_sub_cancel_left]
-    have hbu : IsUnit (1 - (ℓ a : v.valuationSubring)) :=
-      (IsLocalRing.residue_ne_zero_iff_isUnit _).1 (hb ▸ b.ne_zero)
-    change q (S (ℓ a)) * q (S (ℓ b)) = 0
-    rw [hGu b hbu.unit hb]
-    have h0 : S (ℓ a) * S hbu.unit = 0 := by
-      refine Subtype.ext ?_
-      change ofUnit (c (ℓ a)) * ofUnit (c hbu.unit) = 0
-      refine ofUnit_mul_ofUnit_of_add_eq_one ?_
-      change ((ℓ a : v.valuationSubring) : K) +
-        ((1 - (ℓ a : v.valuationSubring) : v.valuationSubring) : K) = 1
-      push_cast
-      ring
-    rw [← map_mul, h0, map_zero]
-  set g : MilnorK (IsLocalRing.ResidueField v.valuationSubring) →+* I.ringCon.Quotient :=
-    MilnorK.lift G h1 with hg
-  have hgs : ∀ (y : MilnorK K) (hy : y ∈ R.unitRing v),
-      g (v.milnorSpecialization t ht y) = q ⟨y, hy⟩ := by
-    intro y hy
-    induction hy using Subring.closure_induction with
-    | mem y hy =>
-      rcases hy with hy | ⟨u, hu, rfl⟩
-      · exact hy.elim
-      · have hu1 : v (u : K) = 1 := by
-          rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 u.ne_zero), hu, neg_zero,
-            WithZero.exp_zero]
-        set x₀ : v.valuationSubring := ⟨u, hu1.le⟩ with hx₀
-        have hx₀u : IsUnit x₀ := by
-          refine IsUnit.of_mul_eq_one (⟨(u : K)⁻¹, ?_⟩ : v.valuationSubring)
-            (Subtype.ext (mul_inv_cancel₀ u.ne_zero))
-          change v (u : K)⁻¹ ≤ 1
-          rw [map_inv₀, hu1, inv_one]
-        have e1 : (v.unitPartResidue t ht u : IsLocalRing.ResidueField v.valuationSubring) =
-            IsLocalRing.residue v.valuationSubring x₀ := by
-          refine v.coe_unitPartResidue_eq_residue t ht (x := x₀) ?_
-          rw [Valuation.coe_unitPart, hu, neg_zero, zpow_zero, mul_one]
-        have e2 : v.milnorSpecialization t ht (ofUnit u) =
-            ofUnit (v.unitPartResidue t ht u) := by
-          rw [v.milnorSpecialization_apply, v.serreMap_ofUnit, hu, zero_smul, add_zero,
-            SerreAlgebra.fst_C]
-        change g (v.milnorSpecialization t ht (ofUnit u)) = _
-        rw [e2, hg, lift_ofUnit]
-        change q (S (ℓ (v.unitPartResidue t ht u))) = _
-        rw [hGu _ hx₀u.unit e1.symm]
-        exact congrArg q (Subtype.ext (congrArg ofUnit (Units.ext rfl)))
-    | zero =>
-      rw [map_zero, map_zero]
-      exact (map_zero q).symm
-    | one =>
-      rw [map_one, map_one]
-      exact (map_one q).symm
-    | add a b ha hb iha ihb =>
-      rw [map_add, map_add, iha, ihb, ← map_add]
-      rfl
-    | neg a ha ih =>
-      rw [map_neg, map_neg, ih, ← map_neg]
-      rfl
-    | mul a b ha hb iha ihb =>
-      rw [map_mul, map_mul, iha, ihb, ← map_mul]
-      rfl
-  have hsplit : ∀ y ∈ MilnorK.degree K k, y ∈ R.splitRing v t := by
-    intro y hy
-    change y ∈ Submodule.span ℤ _ at hy
-    induction hy using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨l, -, rfl⟩ := hy
-      refine list_prod_mem fun z hz ↦ ?_
-      obtain ⟨a, -, rfl⟩ := List.mem_map.1 hz
-      exact R.s_mem_splitRing v t ht a
-    | zero => exact zero_mem _
-    | add a b _ _ ha hb => exact add_mem ha hb
-    | smul n a _ ha => exact zsmul_mem ha n
-  obtain ⟨r₀, h₀, r₁, h₁, rfl⟩ := hsplit x hk
-  change r₀ + ofUnit t * r₁ ∈ R.unitRing v
-  have hs : v.milnorSpecialization t ht r₁ = 0 := by
-    have h : v.milnorResidue t ht (r₀ + ofUnit t * r₁) =
-        involute (v.milnorSpecialization t ht r₁) := by
-      rw [v.milnorResidue_apply, map_add, map_mul, serreMap_of_mem_unitRing v t ht h₀,
-        serreMap_of_mem_unitRing v t ht h₁, v.serreMap_ofUnit, ht, one_smul,
-        v.unitPartResidue_self, ofUnit_one, map_zero, zero_add, SerreAlgebra.X_mul_C,
-        SerreAlgebra.snd_add, SerreAlgebra.snd_mul]
-      simp
-    have h' := congrArg involute (h.symm.trans hx)
-    rwa [involute_involute, map_zero] at h'
-  have hmem : (⟨r₁, h₁⟩ : R.unitRing v) ∈ I := by
-    have h := hgs r₁ h₁
-    rw [hs, map_zero] at h
-    have h' : q ⟨r₁, h₁⟩ = q 0 := by rw [← h, map_zero]
-    have h'' := (TwoSidedIdeal.rel_iff I _ _).1 ((RingCon.eq _).1 h')
-    rwa [sub_zero] at h''
-  have h := (R.mem_idealOfT v t _).1 hmem 1 1
-  simp only [OneMemClass.coe_one, one_mul, mul_one] at h
-  exact add_mem h₀ h
-
-include ht in
-/-- **Purity in degree `k`**. -/
-theorem mem_closure_unitSymbols {k : ℕ} {x : MilnorK K} (hk : x ∈ MilnorK.degree K k)
-    (hx : v.milnorResidue t ht x = 0) : x ∈ AddSubgroup.closure (unitSymbols v k) :=
-  mem_closure_unitSymbols_of_mem_unitRing v hk
-    (mem_unitRing_of_milnorResidue_eq_zero v t ht hk hx)
-
-end Milnor
-
-open MilnorK in
-/-- **Substitution of the entries** for Milnor K-theory. -/
-theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution := by
-  intro F _ n α
-  classical
-  obtain ⟨γ, hγ⟩ := (show milnorDegree F n from α)
-  suffices ∃ E : Finset Fˣ, ∀ (K L : Type u) [Field K] [Field L] (φ : F →+* L) (ψ : K →+* L)
-      (b : Fˣ → Kˣ), ∃ β ∈ milnorDegree K n,
-      (∀ y : Valuation K ℤᵐ⁰, (∀ a ∈ E, y.ord (b a : K) = 0) →
-        ∀ (t : Kˣ) (ht : y.ord (t : K) = 1), y.milnorResidue t ht β = 0) ∧
-      ∀ (q : Valuation L ℤᵐ⁰) (t : Lˣ) (ht : q.ord (t : L) = 1),
-        (∀ a ∈ E, q (φ (a : F) / ψ (b a : K) - 1) < 1) →
-          q.serreMap t ht (MilnorK.map φ γ) = q.serreMap t ht (MilnorK.map ψ β) by
-    obtain ⟨E, hE⟩ := this
-    refine ⟨E, fun K L _ _ φ ψ b ↦ ?_⟩
-    obtain ⟨β, hβ, h1, h2⟩ := hE K L φ ψ b
-    refine ⟨(⟨β, hβ⟩ : milnorDegree K n), fun y hy t ht ↦ ?_, fun q t ht hw m h ↦ ?_⟩
-    · refine Subtype.ext ?_
-      change (_ : ℤ) • y.milnorResidue t ht β = 0
-      rw [h1 y hy t ht, smul_zero]
-    · refine Subtype.ext ?_
-      change (m.negOnePow : ℤ) • q.milnorResidue t ht (MilnorK.map φ γ) =
-        (m.negOnePow : ℤ) • q.milnorResidue t ht (MilnorK.map ψ β)
-      rw [q.milnorResidue_apply, q.milnorResidue_apply, h2 q t ht hw]
-  cases n with
-  | negSucc k =>
-    have h0 : γ = 0 := (AddSubgroup.mem_bot (G := MilnorK F)).1 hγ
-    refine ⟨∅, fun K L _ _ φ ψ b ↦ ⟨0, zero_mem _, ?_, ?_⟩⟩
-    · intro y _ t ht
-      simp only [y.milnorResidue_apply, map_zero]
-      rfl
-    · intro q t ht _
-      simp only [h0, map_zero]
-  | ofNat k =>
-    change γ ∈ Submodule.span ℤ _ at hγ
-    change ∃ E : Finset Fˣ, ∀ (K L : Type u) [Field K] [Field L] (φ : F →+* L) (ψ : K →+* L)
-      (b : Fˣ → Kˣ), ∃ β ∈ MilnorK.degree K k, _
-    induction hγ using Submodule.span_induction with
-    | mem x hx =>
-      obtain ⟨l, hl, rfl⟩ := hx
-      refine ⟨l.toFinset, fun K L _ _ φ ψ b ↦ ?_⟩
-      refine ⟨symbol (l.map b), ?_, fun y hy t ht ↦ ?_, fun q t ht hw ↦ ?_⟩
-      · have := symbol_mem_degree (l.map b)
-        rwa [List.length_map, hl] at this
-      · refine y.milnorResidue_symbol_of_forall_ord_eq_zero t ht fun c hc ↦ ?_
-        obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hc
-        exact hy a (List.mem_toFinset.2 ha)
-      · have hsym : ∀ a ∈ l, q.serreMap t ht (MilnorK.map φ (ofUnit a)) =
-            q.serreMap t ht (MilnorK.map ψ (ofUnit (b a))) := by
-          intro a ha
-          set x : Lˣ := Units.map (φ : F →* L) a with hx
-          set y : Lˣ := Units.map (ψ : K →* L) (b a) with hy
-          set w : Lˣ := x / y with hw'
-          have hwv : q ((w : L) - 1) < 1 := by
-            rw [hw', Units.val_div_eq_div_val]
-            exact hw a (List.mem_toFinset.2 ha)
-          have hw1 : q (w : L) = 1 := by
-            have := q.map_one_add_of_lt hwv
-            rwa [add_sub_cancel] at this
-          have hwo : q.ord (w : L) = 0 := by
-            rw [Valuation.ord_def, hw1, WithZero.log_one, neg_zero]
-          have hwr : q.unitPartResidue t ht w = 1 := by
-            refine Units.ext ?_
-            rw [q.coe_unitPartResidue_eq_residue t ht (x := ⟨w, hw1.le⟩)
-              (by rw [Valuation.coe_unitPart, hwo, neg_zero, zpow_zero, mul_one]), Units.val_one,
-              ← sub_eq_zero, ← map_one (IsLocalRing.residue q.valuationSubring), ← map_sub,
-              IsLocalRing.residue_eq_zero_iff, Valuation.mem_maximalIdeal_iff]
-            exact hwv
-          have h0 : q.serreMap t ht (ofUnit w) = 0 := by
-            rw [q.serreMap_ofUnit, hwo, zero_smul, add_zero, hwr, ofUnit_one, map_zero]
-          have e : x = y * w := by rw [hw', mul_div_cancel]
-          rw [MilnorK.map_ofUnit, MilnorK.map_ofUnit, ← hx, ← hy, e, ofUnit_mul, map_add, h0,
-            add_zero]
-        simp only [MilnorK.map_symbol, symbol, List.map_map, map_list_prod]
-        refine congrArg List.prod (List.map_congr_left fun a ha ↦ ?_)
-        have h := hsym a ha
-        rwa [MilnorK.map_ofUnit, MilnorK.map_ofUnit] at h
-    | zero =>
-      exact ⟨∅, fun K L _ _ φ ψ b ↦ ⟨0, zero_mem _, fun y _ t ht ↦ by
-        rw [y.milnorResidue_apply, map_zero]; rfl, fun q t ht _ ↦ by simp only [map_zero]⟩⟩
-    | add x y _ _ hx hy =>
-      obtain ⟨E, hE⟩ := hx
-      obtain ⟨E', hE'⟩ := hy
-      refine ⟨E ∪ E', fun K L _ _ φ ψ b ↦ ?_⟩
-      obtain ⟨β, hβ, h1, h2⟩ := hE K L φ ψ b
-      obtain ⟨β', hβ', h1', h2'⟩ := hE' K L φ ψ b
-      refine ⟨β + β', add_mem hβ hβ', fun v hv t ht ↦ ?_, fun q t ht hw ↦ ?_⟩
-      · rw [map_add, h1 v (fun a ha ↦ hv a (Finset.mem_union_left _ ha)) t ht,
-          h1' v (fun a ha ↦ hv a (Finset.mem_union_right _ ha)) t ht, add_zero]
-      · rw [map_add, map_add, map_add, map_add,
-          h2 q t ht fun a ha ↦ hw a (Finset.mem_union_left _ ha),
-          h2' q t ht fun a ha ↦ hw a (Finset.mem_union_right _ ha)]
-    | smul z x _ hx =>
-      obtain ⟨E, hE⟩ := hx
-      refine ⟨E, fun K L _ _ φ ψ b ↦ ?_⟩
-      obtain ⟨β, hβ, h1, h2⟩ := hE K L φ ψ b
-      refine ⟨z • β, zsmul_mem hβ z, fun v hv t ht ↦ by rw [map_zsmul, h1 v hv t ht, smul_zero],
-        fun q t ht hw ↦ by rw [map_zsmul, map_zsmul, map_zsmul, map_zsmul, h2 q t ht hw]⟩
-
-open MilnorK in
-/-- **Lifting of unramified classes** for Milnor K-theory: `{π}` times a lift. -/
 theorem milnorResidueTheory_lifts : (milnorResidueTheory.{u}).Lifts := by
-  intro A F _ _ _ _ _ _ _ y₀ _ π hπ m n h β hβ
-  set tπ : Fˣ := y₀.unit F π hπ with htπ
-  have htord := y₀.ord_unit F π hπ
-  obtain ⟨tc, htc⟩ := (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).exists_ord_eq_one
-    (y₀.ResidueField F)
-  have htc' : (y₀.closedValuation F).ord (tc : y₀.ResidueField F) = 1 := htc
-  let b : MilnorK (y₀.ResidueField F) := (show milnorDegree (y₀.ResidueField F) m from β).1
-  have hbm : b ∈ milnorDegree (y₀.ResidueField F) m :=
-    (show milnorDegree (y₀.ResidueField F) m from β).2
-  have h0 : (y₀.closedValuation F).milnorResidue tc htc' b = 0 := by
-    have e : (_ : ℤ) • (y₀.closedValuation F).milnorResidue tc htc' b = 0 :=
-      congrArg Subtype.val (hβ tc htc')
-    rwa [← Units.smul_def, smul_eq_zero_iff_eq] at e
-  suffices ∃ α : MilnorK F, ∃ hα : α ∈ milnorDegree F n,
-      (show milnorResidueTheory.obj F n from ⟨α, hα⟩) ∈
-          (milnorResidueTheory.unramifiedTheory n).unramifiedAway F y₀ ∧
-        (m.negOnePow : ℤ) • (y₀.valuation F).milnorResidue tπ htord α = b by
-    obtain ⟨α, hα, hαV, e⟩ := this
-    exact ⟨_, hαV, Subtype.ext e⟩
-  cases m with
-  | negSucc k =>
-    refine ⟨0, zero_mem _, zero_mem _, ?_⟩
-    rw [map_zero, smul_zero, (AddSubgroup.mem_bot.1 hbm : b = 0)]
-  | ofNat k =>
-    obtain rfl : n = Int.ofNat (k + 1) := h.symm
-    have hcl := mem_closure_unitSymbols (y₀.closedValuation F) tc htc' (k := k) hbm h0
-    suffices ∀ z ∈ AddSubgroup.closure (unitSymbols (y₀.closedValuation F) k),
-        ∃ α : MilnorK F, ∃ hα : α ∈ MilnorK.degree F (k + 1),
-          (show milnorResidueTheory.obj F (Int.ofNat (k + 1)) from ⟨α, hα⟩) ∈
-              (milnorResidueTheory.unramifiedTheory (Int.ofNat (k + 1))).unramifiedAway F y₀ ∧
-            ((Int.ofNat k).negOnePow : ℤ) •
-              (y₀.valuation F).milnorResidue tπ htord α = z from this b hcl
-    intro z hz
-    induction hz using AddSubgroup.closure_induction with
-    | mem z hz =>
-      obtain ⟨l, hl, hlen, rfl⟩ := hz
-      obtain ⟨l', hl'⟩ := exists_list_units_toResidueField y₀ l hl
-      set g : Aˣ →* Fˣ := Units.map (algebraMap A F : A →* F) with hg
-      set X : MilnorK F := symbol (l'.map g) with hX
-      have hXdeg : X ∈ MilnorK.degree F k := by
-        have := symbol_mem_degree (l'.map g)
-        rwa [List.length_map, ← List.length_map (f := Units.map
-          (y₀.toResidueField F : A →* y₀.ResidueField F)), hl', hlen] at this
-      have hα : ofUnit tπ * X ∈ MilnorK.degree F (k + 1) :=
-        ofUnit_mul_mem_milnorDegree tπ (m := Int.ofNat k) (n := Int.ofNat (k + 1)) rfl hXdeg
-      have hg0 : ∀ (y : HeightOnePoint A) (a : Aˣ), (y.valuation F).ord (g a : F) = 0 :=
-        fun y a ↦ ord_algebraMap_of_isUnit y a.isUnit
-      have hXunit : ∀ y : Valuation F ℤᵐ⁰, (∀ a : Aˣ, y.ord (g a : F) = 0) →
-          X ∈ (milnorSymbolRing F).unitRing y := by
-        intro y hy
-        refine list_prod_mem fun w hw ↦ ?_
-        obtain ⟨c, hc, rfl⟩ := List.mem_map.1 hw
-        obtain ⟨a, -, rfl⟩ := List.mem_map.1 hc
-        exact (milnorSymbolRing F).s_mem y (hy a)
-      refine ⟨_, hα, ((milnorResidueTheory.unramifiedTheory _).mem_unramifiedAway_iff y₀ _).2
-        fun y hy t ht ↦ ?_, ?_⟩
-      · have hmem : ofUnit tπ * X ∈ (milnorSymbolRing F).unitRing (y.valuation F) :=
-          mul_mem ((milnorSymbolRing F).s_mem _ (ord_generator_of_ne hy hπ))
-            (hXunit _ (hg0 y))
-        refine Subtype.ext ?_
-        change (_ : ℤ) • (y.valuation F).milnorResidue t ht (ofUnit tπ * X) = 0
-        rw [(y.valuation F).milnorResidue_apply,
-          serreMap_of_mem_unitRing (y.valuation F) t ht hmem, SerreAlgebra.snd_C, smul_zero]
-      · have hspec : (y₀.valuation F).milnorSpecialization tπ htord X = symbol l := by
-          rw [(y₀.valuation F).milnorSpecialization_apply, hX,
-            (y₀.valuation F).serreMap_symbol_of_forall_ord_eq_zero tπ htord (fun c hc ↦ by
-              obtain ⟨a, -, rfl⟩ := List.mem_map.1 hc
-              exact hg0 y₀ a), SerreAlgebra.fst_C, ← hl', List.map_map]
-          refine congrArg symbol (List.map_congr_left fun a _ ↦ ?_)
-          exact unitPartResidue_of_isUnit y₀ tπ htord a
-        have hres : (y₀.valuation F).milnorResidue tπ htord (ofUnit tπ * X) =
-            involute (symbol l) := by
-          rw [(y₀.valuation F).milnorResidue_apply, map_mul,
-            serreMap_of_mem_unitRing _ _ _ (hXunit _ (hg0 y₀)), hspec,
-            (y₀.valuation F).serreMap_ofUnit, htord, one_smul,
-            (y₀.valuation F).unitPartResidue_self, ofUnit_one, map_zero, zero_add,
-            SerreAlgebra.X_mul_C, SerreAlgebra.snd_mul]
-          simp
-        have hl : symbol l ∈ MilnorK.degree (y₀.ResidueField F) k := by
-          have := symbol_mem_degree l
-          rwa [hlen] at this
-        have hsign : (-1 : MilnorK (y₀.ResidueField F)) ^ k =
-            (((Int.ofNat k).negOnePow : ℤ) : MilnorK (y₀.ResidueField F)) := by
-          rw [show (Int.ofNat k) = (k : ℤ) from rfl, Int.coe_negOnePow_natCast]
-          push_cast
-          rfl
-        change ((Int.ofNat k).negOnePow : ℤ) •
-          (y₀.valuation F).milnorResidue tπ htord (ofUnit tπ * X) = symbol l
-        rw [hres, involute_of_mem_degree hl, hsign, ← zsmul_eq_mul, smul_smul,
-          ← Units.val_mul, Int.units_mul_self, Units.val_one, one_smul]
-    | zero =>
-      exact ⟨0, zero_mem _, zero_mem _, by rw [map_zero, smul_zero]⟩
-    | add a b _ _ ha hb =>
-      obtain ⟨α, hα, hαV, e⟩ := ha
-      obtain ⟨α', hα', hαV', e'⟩ := hb
-      exact ⟨α + α', add_mem hα hα', add_mem hαV hαV', by rw [map_add, smul_add, e, e']⟩
-    | neg a _ ha =>
-      obtain ⟨α, hα, hαV, e⟩ := ha
-      exact ⟨-α, neg_mem hα, neg_mem hαV, by rw [map_neg, smul_neg, e]⟩
+  refine milnorWittResidueTheory_lifts.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
+    (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
+    (fun v t ht _ _ h x ↦
+      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).2)) ?_
+  rintro F _ v t ht m n rfl ⟨y, hy⟩ h0
+  obtain ⟨z, hz⟩ := MilnorWittK.toMilnor_eq_zero_iff.1 (congrArg Subtype.val h0)
+  obtain ⟨z, hzm, rfl⟩ := MilnorWittK.exists_eq_eta_mul_of_mem_degree hy hz
+  obtain ⟨x, hx, e⟩ := exists_morelResidue_eq v t ht ⟨z, hzm⟩
+  have hd : MilnorWittK.eta F * x ∈ MilnorWittK.degree F (m + 1) := by
+    have := MilnorWittK.mul_mem_degree (MilnorWittK.eta_mem_degree (R := F)) hx
+    rwa [show (-1 : ℤ) + (m + 1 + 1) = m + 1 by ring] at this
+  refine ⟨⟨_, hd⟩, Subtype.ext (MilnorWittK.toMilnor_eta_mul x), Subtype.ext ?_⟩
+  exact (morelResidue_eta_mul v t ht x).trans (congrArg _ e)
 
 end AtlasOfSpheres
 
