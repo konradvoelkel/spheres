@@ -18,7 +18,9 @@ Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_sign_suspen
 theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) [NeZero (p.toNat - 1)] :
     Nonempty (Additive (C2Pi p.toNat 1 p.toNat 1) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  generalize hP : p.toNat = P at *
+  obtain ⟨m, rfl⟩ : ∃ m, P = m + 2 + 2 := ⟨P - 4, by omega⟩
+  exact c2_row_one m
 -- ATLAS-STUB-END: c2_sign_suspended_self_maps
 
 -- ATLAS-STUB-BEGIN: c2_trivial_target_two_sign_row  sha256:a260ad04e7561397

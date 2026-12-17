@@ -23,6 +23,7 @@ import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.EquivariantTrivialTarget
+import AtlasOfSpheres.EquivariantSignRow
 import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.MotivicSpace

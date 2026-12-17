@@ -10,6 +10,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   from TauCeti's connectivity of the Stiefel fibrations. The generator renders a cell of the row $n=\infty$ as the stable group.
 - `c2_trivial_target_sign_row` and `c2_trivial_target_two_sign_row` (E4a) are proved: for a trivial action, $\mathrm{Map}_*(S^\sigma,X)^{C_2}$ is
   contractible, and the exact sequence of the equator restriction gives $\pi^{C_2}_{a,2}(S^{p,0})\cong\pi_a(S^p)$.
+- `c2_sign_suspended_self_maps` (E4b, $q=1$) is proved: $\pi^{C_2}_{p,1}(S^{p,1})\cong\mathbb Z\times\mathbb Z$ for $p\ge4$. The first $\mathbb Z$ embeds because its
+  composite with the underlying map is the square (a reflection acts by $-1$ on $\pi_p(S^p)$, also proved, `SphereReflection.lean`); the second is the fixed-point map.
 
 ## 2026-12-17 — The site ships its text font
 

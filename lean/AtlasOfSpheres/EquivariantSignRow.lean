@@ -1,4 +1,5 @@
 import AtlasOfSpheres.EquivariantSignCircle
+import AtlasOfSpheres.EquivariantRange
 
 open MulAction Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
@@ -242,5 +243,51 @@ theorem c2FixedPoints_eq_one_iff (p : ℕ) (hp : 1 ≤ p) [NeZero (p - 1)] (a : 
   exact hb.1.eq_iff
 
 end Kernel
+
+section Main
+
+/-- A class of `π_p(S^p)` with trivial square is trivial. -/
+theorem spherePi_sq_eq_one (n : ℕ) (g : SpherePi (n + 2) (n + 2)) (h : g ^ 2 = 1) : g = 1 := by
+  obtain ⟨e⟩ := spherePi_self n
+  have h2 : e (Additive.ofMul g) + e (Additive.ofMul g) = 0 := by
+    rw [← map_add, ← ofMul_mul, ← sq, h]; simp
+  have : e (Additive.ofMul g) = 0 := by omega
+  have := e.injective (this.trans (map_zero e).symm)
+  exact Additive.ofMul.injective this
+
+/-- **`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ`** for `p ≥ 4`. -/
+theorem c2_row_one (m : ℕ) [NeZero (m + 2 + 2 - 1)] :
+    Nonempty (Additive (C2Pi (m + 2 + 2) 1 (m + 2 + 2) 1) ≃+ ℤ × ℤ) := by
+  haveI : Nontrivial (Fin (m + 2 + 2 - 1)) := ⟨⟨0, ⟨1, by omega⟩, by simp [Fin.ext_iff]⟩⟩
+  have hx₀ := RepSphere.pt_mem_fixedPoints (m := m + 2 + 2 - 1) (n := 1)
+  obtain ⟨eA⟩ := spherePi_self (m + 2)
+  obtain ⟨eB⟩ := spherePi_self (m + 1)
+  let i := signFiberMapHom (N := Fin (m + 2 + 2 - 1)) hx₀ 0
+  let φ := c2FixedPointsHom (m + 2 + 2) 1 (m + 2 + 2) 1
+  have hi : Function.Injective i := by
+    refine (injective_iff_map_eq_one i).2 fun a ha ↦ ?_
+    have h1 := c2UnderlyingHom_signFiberMap (m + 2) a
+    have h2 : c2UnderlyingHom (m + 2 + 2) 1 (m + 2 + 2) 1 (by omega) (by omega) (i a) = 1 := by
+      rw [ha, map_one]
+    have h3 := spherePi_sq_eq_one (m + 2) _ (h1.symm.trans h2)
+    rw [MulEquiv.map_eq_one_iff, MulEquiv.map_eq_one_iff, MulEquiv.map_eq_one_iff] at h3
+    exact h3
+  have hφ : Function.Surjective φ := fun y ↦
+    c2FixedPoints_surjective (p := m + 2 + 2) (q := 1) (a := m + 2 + 2) (b := 1) (by omega)
+      (by omega) (Or.inr le_rfl) y
+  have hker : ∀ g, φ g = 1 ↔ g ∈ i.range := fun g ↦ c2FixedPoints_eq_one_iff _ (by omega) g
+  let e1 := (HomotopyGroup.loopSpaceMulEquiv (M := Fin (m + 2 + 2 - 1)) (N := Fin (0 + 1))
+    (X := RepSphere (m + 2 + 2 - 1) 1) (x := RepSphere.pt (m + 2 + 2 - 1) 1))
+  let e2 := (HomotopyGroup.congrMulEquiv (X := RepSphere (m + 2 + 2 - 1) 1)
+    (x := RepSphere.pt (m + 2 + 2 - 1) 1) (c2UnderlyingIndex (m + 2 + 2) 1 (by omega)))
+  let e3 := HomotopyGroup.homeomorphMulEquivOfEq (N := Fin (m + 2 + 2)) (c2UnderlyingHomeomorph (m + 2 + 2) 1 (by omega))
+    (c2UnderlyingHomeomorph_pt (m + 2 + 2) 1 (by omega))
+  let eG : HomotopyGroup (Fin (m + 2 + 2 - 1)) (Ω^ (Fin (0 + 1)) (RepSphere (m + 2 + 2 - 1) 1)
+      (RepSphere.pt (m + 2 + 2 - 1) 1)) GenLoop.const ≃* SpherePi (m + 2 + 2) (m + 2 + 2) :=
+    e1.trans (e2.trans e3)
+  exact nonempty_addEquiv_prod_int (eG.toAdditive.trans eA) eB (MonoidHom.toAdditive i)
+    (MonoidHom.toAdditive φ) hi hφ (fun g ↦ hker g)
+
+end Main
 
 end AtlasOfSpheres

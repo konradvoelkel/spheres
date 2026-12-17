@@ -124,7 +124,7 @@ where the third map restricts to `S^{(b−1)σ}`. At `b = 0`, `M_0 = X^{C₂} = 
 | E2 | `c2_fixed_points_trivial_source`, `c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`, `c2_unstable_vanishing`, `c2_unstable_sign_target_vanishing` | `π_i(S^p) = 0` for `i < p` (proved). So restriction is bijective for `a ≤ p−1` and onto for `a = p` | S | E1 |
 | E3 | `fixed_points_negative`, `c2_stable_negative_vanishing` | E2 on each term of the colimit | S | E2 |
 | E4a | `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` | **Built (2026-12-17, `EquivariantTrivialTarget.lean`).** For a trivial action on `X`, `M_1` is a space of based maps on an interval, so contractible (the contraction `f ↦ f ∘ P_t` pulls the trivial coordinate to 1); then the sequence for `b = 2` | S | E1 |
-| E4b | `c2_equivariant_degree`, `c2_sign_suspended_self_maps` | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
+| E4b | `c2_equivariant_degree` (open), `c2_sign_suspended_self_maps` (**built** 2026-12-17) | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
 | E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 (done) |
 
 **E1–E3 are built (2026-12-16)**; the seven statements are proved unchanged. The lifting form alone proves them: strict lifting composes, so
@@ -133,12 +133,14 @@ formal: the two colimits have different index shifts, and the comparison needs t
 suspensions (`exists_suspendsToOne`). The fibration, its fibre and the exact sequence for E4 are in `EquivariantFibration.lean`: the
 fibre is `Ω^{b+1} X`, TauCeti's `piLoopSpaceMulEquiv` turns its groups into those of `X`. Not there yet: that the boundary and the fibre map are
 homomorphisms in this form, and the identification of the composite with the underlying map, which E4b needs.
-E4b, looked at on 2026-12-17 (no Lean written): even for `q = 1` the route needs the degree. The first map `π_p(S^p) → C2Pi p 1 p 1` is
-injective only if either `π_p(S^{p-1})` is known to be torsion (Freudenthal reduces it to `π^s_1`, whose finiteness is not in the repository;
-`serre_rational_stable_zero` is `sorry`), or the composite with the underlying map is `x ↦ x + (−1)^? x` on `π_p(S^p)`, which needs
-"a reflection acts by −1 on `π_p(S^p)`". TauCeti gives `π_n(S^n) ≃ ℤ` (`homotopyGroupSphereAddEquiv`) only for a chosen basis, and has no
-lemma on the action of a reflection. That lemma is proved (2026-12-17, `SphereReflection.lean`: `homotopyGroupMap_unitSphereMap_eq_inv`, from TauCeti's sign-of-determinant on `Hₙ` and the Hurewicz map); what is left of E4b is the group-law
-compatibilities named above and the identification of the composite with the underlying map.
+E4b, `q = 1`: **built (2026-12-17, `SphereReflection.lean`, `EquivariantSignCircle.lean`, `EquivariantSignRow.lean`)**: `c2_sign_suspended_self_maps`
+is proved. The route: `0 → π_p(S^p) → C2Pi p 1 p 1 → π_{p-1}(S^{p-1}) → 0` is exact (`c2FixedPoints_eq_one_iff`, evaluation at the
+south pole of `S^0` lifts all cubes). The first map is injective because its composite with the underlying map is the square
+(`c2UnderlyingHom_signFiberMap`): the underlying class of `signFiberMap γ` is `[Γ]·(τ_*[Γ])⁻¹` (`underlying_signFiberMap`, an explicit
+homotopy of the two halves of the circle `S^σ`), the action `τ` of `-1` is a determinant `-1` reflection of `S^p` (`c2Underlying_smul`), which
+acts by inversion on `π_p(S^p)` (`SphereReflection.lean`: TauCeti's sign of the determinant on `Hₙ` and the Hurewicz map), and `π_p(S^p) ≅ ℤ` has no
+torsion. Open: `c2_equivariant_degree` (`q ≥ 2`), which needs the same degree computation for `b = q`, with the circle replaced by `S^{qσ}` and an
+induction on `q`; the homotopy of the two halves is the part that does not generalise.
 
 E1–E4 use only `Equivariant.lean`, `EquivariantHomotopy.lean` and proved classical facts, so they are independent of all other
 parts. In E3 the zero of the colimit and the isomorphism are formal; the two identities for `c2FixedPoints` under suspension exist.
