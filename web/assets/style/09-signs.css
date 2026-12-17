@@ -30,6 +30,11 @@
 .frame nav.lcars {
   margin-bottom: 0;
 }
+/* The home page's introduction is as wide as the text in the frame below it: at 48rem it took a fifth line in DejaVu Sans
+   (GitHub's runner, many Linux systems) and pushed the grid below the first 700px. */
+.lede:has(+ .frame) {
+  max-width: 60rem;
+}
 .frame .lede {
   max-width: 60rem;
   margin: 0.5rem 0;
