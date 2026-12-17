@@ -1715,4 +1715,74 @@ theorem so_degree_15.n10_i15 :
   sorry
 -- ATLAS-STUB-END: so_degree_15.n10_i15
 
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n10_i16  sha256:f80a35e87c71f720
+/-- Atlas table cell `so_degrees_16_to_21.n10_i16`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n10_i16 :
+    Nonempty (Additive (SOPi 10 16) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n10_i16
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n11_i16  sha256:0def8d9ccc488621
+/-- Atlas table cell `so_degrees_16_to_21.n11_i16`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n11_i16 :
+    Nonempty (Additive (SOPi 11 16) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n11_i16
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n11_i20  sha256:ba6e97ba34c217e9
+/-- Atlas table cell `so_degrees_16_to_21.n11_i20`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n11_i20 :
+    Nonempty (Additive (SOPi 11 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n11_i20
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n12_i17  sha256:37b0a908d37c679e
+/-- Atlas table cell `so_degrees_16_to_21.n12_i17`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n12_i17 :
+    Nonempty (Additive (SOPi 12 17) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n12_i17
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n12_i20  sha256:3e4b8ecef0fa697b
+/-- Atlas table cell `so_degrees_16_to_21.n12_i20`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n12_i20 :
+    Nonempty (Additive (SOPi 12 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n12_i20
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n13_i18  sha256:11d6c3e3ece7570f
+/-- Atlas table cell `so_degrees_16_to_21.n13_i18`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n13_i18 :
+    Nonempty (Additive (SOPi 13 18) ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n13_i18
+
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n14_i21  sha256:b0ef9de3ab3900e2
+/-- Atlas table cell `so_degrees_16_to_21.n14_i21`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
+theorem so_degrees_16_to_21.n14_i21 :
+    Nonempty (Additive (SOPi 14 21) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degrees_16_to_21.n14_i21
+
 end AtlasOfSpheres.ClassicalSO
