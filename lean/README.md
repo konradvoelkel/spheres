@@ -82,10 +82,12 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
 | `VeryEffectiveCover.lean` | The very effective cover of a motivic spectrum, for `𝐤𝐪` |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
+| `GmLaurent.lean` | Invertible functions on `𝔾ₘ × V`, `𝔾ₘ × 𝔾ₘ × V` and `𝔸¹ × V`, by Laurent polynomials |
 | `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
 | `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |
 | `GmSheaf.lean` | The sheaf `𝔾ₘ` on smooth schemes |
 | `HomotopyFibrePi.lean` | Homotopy groups of the homotopy fibre of a map of simplicial categories |
+| `LaurentUnits.lean` | Units of Laurent polynomial rings over a reduced ring |
 | `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
 | `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
 | `MotivicCotensor.lean` | Cotensors of motivically fibrant spaces by simplicial sets |

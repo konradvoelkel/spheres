@@ -58,6 +58,8 @@ import AtlasOfSpheres.MotivicPoint
 import AtlasOfSpheres.DiscreteSSet
 import AtlasOfSpheres.MotivicDiscrete
 import AtlasOfSpheres.MotivicDiscreteLoops
+import AtlasOfSpheres.LaurentUnits
+import AtlasOfSpheres.GmLaurent
 import AtlasOfSpheres.MilnorSymbols
 import AtlasOfSpheres.CodimOnePoints
 import AtlasOfSpheres.SmFlatSite
