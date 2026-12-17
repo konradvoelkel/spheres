@@ -18004,6 +18004,29 @@ tables:
       - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+  - id: kachi_mimura_1999_f4_22
+    atlas: exceptional
+    title: '$\pi_{22}(F_4)$ (Kachi–Mimura 1999 with Mimura 1967)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{22}(F_4)\cong\mathbb{Z}/27$. Mimura (1967) has the group as $\mathbb{Z}/9$ or $\mathbb{Z}/27$ and nothing else, with no 2-primary part; Kachi and Mimura (1999) find the 3-primary component to be $\mathbb{Z}/27$.
+    techniques: []
+    citations:
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, row $\pi_i(F_4:3)$, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27; by Harper''s splitting of F₄ at 3 (not read)'}
+      - {ref: Mimura1967, locator: '(3.7) (p. 147), cases 1 and 2 (pp. 148–149), the table (p. 132)', role: original, note: 'the group is Z/9 or Z/27 and has no other odd component; the 2-primary part is 0 (`mimura_1967_f4_22`)'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The row $\pi_i(F_4:3)$ read on the rendered page 48 (200 dpi). The rows of $G_2$ and $F_4$ for $i\leq21$ agree with the atlas's integral groups at the prime 3: $\pi_{18}(F_4)=\mathbb{Z}/720\oplus\mathbb{Z}/3$ has 3-part $9+3$, $\pi_{21}(F_4)=(\mathbb{Z}/3)^2$, $\pi_{18}(G_2)=\mathbb{Z}/240$ has $3$, $\pi_{22}(G_2)$ has $9$. That no prime $\geq5$ contributes is Mimura's statement, taken from the atlas's reading of his table.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
