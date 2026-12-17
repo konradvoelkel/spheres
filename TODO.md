@@ -151,8 +151,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
 - [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 83 items without a statement, none classical; the packages
   M4–M9 in `research/lean-next-steps.md` §3 are open.
-- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3, E4a, E4b for `q = 1` and Freudenthal's theorem are done): the next C₂ statements
-  (§4, E4b for `q ≥ 2` (`c2_equivariant_degree`), and E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
+- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3, E4a, E4b and Freudenthal's theorem are done): the next C₂ statements
+  (§4, E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow

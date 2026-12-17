@@ -12,6 +12,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   contractible, and the exact sequence of the equator restriction gives $\pi^{C_2}_{a,2}(S^{p,0})\cong\pi_a(S^p)$.
 - `c2_sign_suspended_self_maps` (E4b, $q=1$) is proved: $\pi^{C_2}_{p,1}(S^{p,1})\cong\mathbb Z\times\mathbb Z$ for $p\ge4$. The first $\mathbb Z$ embeds because its
   composite with the underlying map is the square (a reflection acts by $-1$ on $\pi_p(S^p)$, also proved, `SphereReflection.lean`); the second is the fixed-point map.
+- `c2_equivariant_degree` (E4b, $q\ge2$, $p-q\ge2$) is proved: $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb Z\times\mathbb Z$. The first $\mathbb Z$ embeds because the class of the
+  identity has an underlying class of infinite order and the reflection of one sign coordinate keeps the fixed-point class and inverts the underlying class
+  (`EquivariantDegreeRow.lean`).
 
 ## 2026-12-17 — The site ships its text font
 

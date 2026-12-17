@@ -40,7 +40,11 @@ Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_equivariant
 theorem c2_equivariant_degree (p q : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2) (h1 : 0 ≤ p) (h2 : 0 ≤ q) [NeZero (p.toNat - q.toNat)] :
     Nonempty (Additive (C2Pi p.toNat q.toNat p.toNat q.toNat) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have hPQ : p.toNat - q.toNat ≥ 2 ∧ q.toNat ≥ 2 := by omega
+  generalize p.toNat = P at *
+  generalize q.toNat = Q at *
+  obtain ⟨b, rfl⟩ : ∃ b, Q = b + 1 := ⟨Q - 1, by omega⟩
+  exact c2_degree_main P b (by omega) (by omega)
 -- ATLAS-STUB-END: c2_equivariant_degree
 
 end AtlasOfSpheres.C2Unstable

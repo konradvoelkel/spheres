@@ -128,6 +128,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         "c2_fixed_points_below_underlying",
         "c2_fixed_points_trivial_source",
         "c2_fixed_points_underlying_edge",
+        "c2_equivariant_degree",
         "c2_sign_suspended_self_maps",
         "c2_stable_negative_vanishing",
         "c2_trivial_target_sign_row",

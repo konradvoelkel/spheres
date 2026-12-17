@@ -24,6 +24,7 @@ import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantSignRow
+import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.MotivicSpace

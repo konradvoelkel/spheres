@@ -348,6 +348,90 @@ theorem c2UnderlyingHom_rhoHom [NeZero p] (a : C2Pi p q p q) :
 
 end Reflection
 
+section Assembly
+
+theorem spherePi_self' (k : ℕ) [NeZero k] (hk : 2 ≤ k) : Nonempty (Additive (SpherePi k k) ≃+ ℤ) := by
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
+  exact spherePi_self m
+
+theorem spherePi_flip_inv (p : ℕ) [NeZero p] (hp : 2 ≤ p) (a : SpherePi p p) :
+    HomotopyGroup.map (⟨(flipFirst p).toLinearIsometry.unitSphereMap,
+      (flipFirst p).toLinearIsometry.continuous_unitSphereMap⟩ : C(Sphere p, Sphere p))
+      (flipFirst_pt p (by omega)) a = a⁻¹ := by
+  obtain ⟨n, rfl⟩ : ∃ n, p = n + 2 := ⟨p - 2, by omega⟩
+  exact spherePi_map_unitSphereMap_eq_inv n (flipFirst (n + 2)).toLinearIsometry
+    (det_flipFirst (n + 2)) (flipFirst_pt _ (by omega)) a
+
+/-- **Exactness of the fixed-point map**, `π^{C₂}_{p,b+1}(S^{p,b+1})`. -/
+theorem c2FixedPointsHom_eq_one_iff_gen (P b : ℕ) (hPb : b + 1 + 1 ≤ P) [NeZero (P - (b + 1))]
+    (a : C2Pi P (b + 1) P (b + 1)) :
+    c2FixedPointsHom P (b + 1) P (b + 1) a = 1 ↔
+      a ∈ Set.range (signFiberMap (RepSphere.pt_mem_fixedPoints (m := P - (b + 1)) (n := b + 1)) b
+        (N := Fin (P - (b + 1)))) := by
+  have hx₀ := RepSphere.pt_mem_fixedPoints (m := P - (b + 1)) (n := b + 1)
+  rw [← evalSouth_succ_eq_one_iff (n := P - (b + 1)) (b := b) hx₀ (Or.inr fun j hj x ↦
+    subsingleton_pi_repSphere (by omega) x) a]
+  unfold c2FixedPointsHom
+  rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.map_eq_one_iff]
+  rfl
+
+/-- **`π^{C₂}_{p,q}(S^{p,q}) ≅ ℤ × ℤ`** for `q ≥ 2` and `p - q ≥ 2`. -/
+theorem c2_degree_main (P b : ℕ) (hb : 1 ≤ b) (hPb : b + 1 + 2 ≤ P) :
+    haveI : NeZero (P - (b + 1)) := ⟨by omega⟩
+    Nonempty (Additive (C2Pi P (b + 1) P (b + 1)) ≃+ ℤ × ℤ) := by
+  haveI : NeZero (P - (b + 1)) := ⟨by omega⟩
+  haveI : NeZero P := ⟨by omega⟩
+  haveI : Nontrivial (Fin (P - (b + 1))) := ⟨⟨0, ⟨1, by omega⟩, by simp [Fin.ext_iff]⟩⟩
+  have hx₀ := RepSphere.pt_mem_fixedPoints (m := P - (b + 1)) (n := b + 1)
+  obtain ⟨eP⟩ := spherePi_self' P (by omega)
+  obtain ⟨eB⟩ := spherePi_self' (P - (b + 1)) (by omega)
+  let i := signFiberMapHom (N := Fin (P - (b + 1))) hx₀ b
+  let φ := c2FixedPointsHom P (b + 1) P (b + 1)
+  have hq : b + 1 ≤ P := by omega
+  have hker : ∀ g, φ g = 1 ↔ g ∈ i.range := fun g ↦
+    c2FixedPointsHom_eq_one_iff_gen P b (by omega) g
+  have hφ : Function.Surjective φ := fun y ↦
+    c2FixedPoints_surjective (p := P) (q := b + 1) (a := P) (b := b + 1) hq hq (Or.inr le_rfl) y
+  let e1 := (HomotopyGroup.loopSpaceMulEquiv (M := Fin (P - (b + 1))) (N := Fin (b + 1))
+    (X := RepSphere (P - (b + 1)) (b + 1)) (x := RepSphere.pt (P - (b + 1)) (b + 1)))
+  let e2 := (HomotopyGroup.congrMulEquiv (X := RepSphere (P - (b + 1)) (b + 1))
+    (x := RepSphere.pt (P - (b + 1)) (b + 1)) (c2UnderlyingIndex P (b + 1) hq))
+  let e3 := HomotopyGroup.homeomorphMulEquivOfEq (N := Fin P) (c2UnderlyingHomeomorph P (b + 1) hq)
+    (c2UnderlyingHomeomorph_pt P (b + 1) hq)
+  let eG : HomotopyGroup (Fin (P - (b + 1))) (Ω^ (Fin (b + 1)) (RepSphere (P - (b + 1)) (b + 1))
+      (RepSphere.pt (P - (b + 1)) (b + 1))) GenLoop.const ≃* SpherePi P P := e1.trans (e2.trans e3)
+  -- the element of infinite order in the image of `i`
+  have hi : Function.Injective i := by
+    let e : C2Pi P (b + 1) P (b + 1) := ⟦idLoop P (b + 1)⟧
+    have hq1 : 1 ≤ b + 1 := by omega
+    let x := e * (rhoHom P (b + 1) hq hq1 e)⁻¹
+    have hx : φ x = 1 := by
+      change c2FixedPointsHom P (b + 1) P (b + 1) (e * (rhoHom P (b + 1) hq hq1 e)⁻¹) = 1
+      rw [map_mul, map_inv, c2FixedPointsHom_rhoHom, mul_inv_cancel]
+    have hxi : x ∈ i.range := (hker x).1 hx
+    have hux : c2UnderlyingHom P (b + 1) P (b + 1) hq hq x =
+        c2UnderlyingHom P (b + 1) P (b + 1) hq hq e ^ 2 := by
+      change c2UnderlyingHom P (b + 1) P (b + 1) hq hq (e * (rhoHom P (b + 1) hq hq1 e)⁻¹) = _
+      rw [map_mul, map_inv, c2UnderlyingHom_rhoHom P (b + 1) hq hq1,
+        spherePi_flip_inv P (by omega)]
+      simp only [inv_inv, sq]
+    have hord : orderOf (c2UnderlyingHom P (b + 1) P (b + 1) hq hq x) = 0 := by
+      rw [hux, orderOf_pow' _ (by norm_num), c2UnderlyingHom_idLoop_orderOf]
+      simp
+    have hinf : ¬ IsOfFinAddOrder (Additive.ofMul x) := by
+      rw [isOfFinAddOrder_ofMul_iff]
+      intro h
+      have := (MonoidHom.isOfFinOrder (c2UnderlyingHom P (b + 1) P (b + 1) hq hq) h)
+      exact (orderOf_eq_zero_iff.1 hord) this
+    have hinj := injective_of_infinite_order (eG.toAdditive.trans eP) (MonoidHom.toAdditive i)
+      (Additive.ofMul x) (by obtain ⟨a, ha⟩ := hxi; exact ⟨Additive.ofMul a, ha⟩) hinf
+    intro a a' h
+    exact Additive.ofMul.injective (hinj (congrArg Additive.ofMul h))
+  exact nonempty_addEquiv_prod_int (eG.toAdditive.trans eP) eB (MonoidHom.toAdditive i)
+    (MonoidHom.toAdditive φ) hi hφ (fun g ↦ hker g)
+
+end Assembly
+
 end AtlasOfSpheres
 
 end
