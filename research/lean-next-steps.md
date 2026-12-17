@@ -226,7 +226,15 @@ on the three parts of a square one at a time is not enough (the counterexample i
   maps of fibres are connected (Lemmas 1.10, 3.5), and the output (`X₀ → Y₀` highly connected) is read off from a square whose bottom
   map is a weak equivalence. TauCeti's `isNConnected_iff_of_mem_serreFibrations` (`SerreFibration/Connected.lean`) is the bridge for
   the fibre statement of a Serre fibration; applied to `MappingPathSpace f → Y` it should turn the lifting condition into connectivity of
-  the maps of fibres. This is a file of its own (estimate 400–600 lines), then F7 and F8 on top; nothing of it is started.
+  the maps of fibres. This is a file of its own (estimate 400–600 lines), then F7 and F8 on top.
+- **F2, 2026-12-17: the output direction is built** (`CartesianFibres.lean`). `IsCartesianUpTo.isNConnected`: a square cartesian up to
+  `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the fibres of `endpoint f'` are filled by `exists_extension`;
+  then TauCeti's Serre criterion). Used: the homotopy extension property of the cube boundary and `isNConnected_iff_of_mem_serreFibrations`.
+  **Open, the exact goals.** (1) For the weak case, extension of cube-boundary maps into weakly contractible spaces (and "the fibres of a
+  fibration that is a homotopy equivalence are contractible" to start from a homotopy equivalence `f`). (2) The converse, `IsCartesianUpTo`
+  from connected maps of homotopy fibres: a finite five lemma for maps of Serre fibrations over the identity base (about 400 lines, adapting
+  TauCeti's 469-line `isWeakHomotopyEquivalence_iff_forall_fiberMap`) and the step from an `m`-connected comparison map to the cube
+  condition. (3) Pasting and invariance. Nothing of (1)–(3) is started.
 - **F5**: the right square of Rezk's (2.2) does not commute strictly for ordinary loops, and our definition needs strict squares. Use Moore
   loops (TauCeti has them) or take the bottom row from the open-cover form of F4. Settle this before F5.
 
