@@ -4684,7 +4684,7 @@ against $\operatorname{SO}(2m+1)\times S^{2m+1}$ (degrees 23 to 25, by hand); $n
 
 ## Log, 2026-12-17 (Claude, $E_6$, $E_7$, $E_8$ at the prime 2)
 
-Konrad put six PDFs in `~/Sciebo/hhu/tmp` and said to use them; they are copied into the library (`~/files/math/docs/`, new files only). Read here:
+Konrad supplied six PDFs and said to use them; they went into his library as new files. Read here:
 Kachi, Nagoya Math. J. 32 (1968), pp. 109–110, on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi, the tables), and Kachi–Mimura, Proc. Japan Acad. 75A
 (1999), pp. 47–48, through the text layer.
 
