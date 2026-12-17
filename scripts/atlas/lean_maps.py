@@ -321,6 +321,15 @@ def _evaluation(a: str, b: str) -> str | None:
     return None
 
 
+def _j_homomorphism(a: str, b: str) -> str | None:
+    """`jHom` (JHomomorphism.lean), πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)."""
+    src = re.fullmatch(rf"Additive \(SOPi {_ARG} {_ARG}\)", a)
+    dst = re.fullmatch(rf"Additive \(SpherePi {_ARG} (\(.+\)|\S+)\)", b)
+    if src and dst and src[1] == dst[1]:
+        return f"jHom {src[1]} {src[2]} {dst[2]}{OMEGA * 2}"
+    return None
+
+
 MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_classical": _stab_classical,
     "stab_c2": _stab_c2,
@@ -334,6 +343,7 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "eval_so": _evaluation,
     "eval_su": _evaluation,
     "eval_sp": _evaluation,
+    "j_homomorphism": _j_homomorphism,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = ("stab_classical", "fixed_points_c2_stable", "completion")

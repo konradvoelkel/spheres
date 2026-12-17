@@ -67,7 +67,7 @@ CODES: dict[str, str] = {
     "E081": "map rule or implication localization misplaced (an inversion, on a property that carries no value, or beside a qualifier)",
     "E083": "implication uses a map that does not start at the entry's atlas",
     "E084": "map rule property `completion` on a map that is not an ℓ-completion",
-    "E085": "map rule contradicts its cells: nonzero where a group is 0 or the map is zero, or an image in n·B of a map onto B",
+    "E085": "map rule contradicts its cells: nonzero where a group is 0 or the map is zero, an image in n·B of a map onto B, or a one-to-one or surjective map where the groups allow none",
     "E088": "a citation both `transcribed_from` and `second_hand`",
     "E089": "citation_checked resting on second-hand citations only",
     "E090": "an effort or formalization target names an unknown atlas item",

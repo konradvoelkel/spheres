@@ -156,3 +156,48 @@ def test_lean_statements() -> None:
     assert st["st_image_in"].endswith("x = (2 * n : ℤ) • y")
     (sk,) = [s for s in skipped if s.item == "st_landweber"]
     assert sk.category == "expression"
+
+
+@pytest.mark.parametrize(
+    ("prop", "source", "target", "bad"),
+    [
+        ("surjective", "Z", "Z/24", False),
+        ("surjective", "Z", "Z/2 + Z/2", True),
+        ("surjective", "Z/2", "Z/4", True),
+        ("surjective", "Z/2", "Z", True),
+        ("split_surjective", "Z/4 + Z/2", "Z/4", False),
+        ("injective", "Z/2", "Z/2 + Z/2", False),
+        ("injective", "Z", "Z/24", True),
+        # a finite group goes into the torsion
+        ("injective", "Z/2", "Z", True),
+        ("injective", "Z/2", "Z + Z/12", False),
+        ("injective", "Z/4", "Z/2 + Z/2", True),
+    ],
+)
+def test_one_to_one_and_onto(
+    prop: str,
+    source: str,
+    target: str,
+    bad: bool,
+    validate_codes: ValidateCodes,
+) -> None:
+    """A rule that says one-to-one or onto fails where the two groups have no such map."""
+    d = minimal()
+    d["map_rules"].append(map_rule(prop, "n == 2 and i == 6"))
+    d["entries"].append(
+        {
+            **d["entries"][0],
+            "id": "cl_pi6_s2",
+            "atlas": "cl",
+            "target": {"n": 2},
+            "source": {"i": 6},
+            "base": {"id": "integral"},
+            "value": {
+                "latex": source.replace("Z", "\\mathbb{Z}"),
+                "plain": source,
+            },
+            "lean": {"status": "none"},
+        }
+    )
+    stable_values(d, k4=target)
+    assert ("E085" in validate_codes(d)) is bad

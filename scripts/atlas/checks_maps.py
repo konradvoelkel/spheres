@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from dataclasses import replace
 from typing import Any
 
 from . import terms as T
@@ -14,6 +15,7 @@ from .expr import ExprError
 from .findings import Finding, Findings, Path, items
 from .kinds import KINDS, cell_key
 from .model import Atlas, proved_props
+from .sequences import Group, impossible
 
 # The resolved cells, `Atlas.resolve`.
 # The finding for two values that should agree, by how they compare.
@@ -73,22 +75,27 @@ def _end_values(
     )
 
 
-# ---- map rules that say `nonzero` or `image_in`
+# ---- map rules that say `nonzero`, `image_in`, `injective` or `surjective`
+
+CONSTRAINTS = frozenset(
+    {"nonzero", "image_in", "injective", "surjective", "split_surjective"}
+)
 
 
 def check_map_constraints(A: Atlas, d: dict[str, Any]) -> Findings:
-    """Map rules that say `nonzero` or `image_in` (SPEC §13.12), against the cells they join.
+    """Map rules that say `nonzero`, `image_in` (SPEC §13.12), `injective` or `surjective`, against the cells they join.
 
     E050 a multiple that is not positive on a cell of the region; E085 a nonzero map with a zero
     source or target, or with an entry saying the map is zero there, and an image in n·B (n > 1)
-    of a map that is also an isomorphism or surjective onto a nonzero B; W086 an image_in whose
+    of a map that is also an isomorphism or surjective onto a nonzero B, and a one-to-one or
+    surjective map between two known groups that have none; W086 an image_in whose
     target is known and is not ℤ. One finding per map rule (the first cell). Localized values are
     not used: a group that vanishes after completion need not vanish."""
     index = {r.get("id"): i for i, r in items(d, "map_rules")}
     rules = {
         rid
         for rid, r in A.map_rules.items()
-        if r.get("property") in ("nonzero", "image_in")
+        if r.get("property") in CONSTRAINTS
     }
     if not rules:
         return
@@ -140,6 +147,8 @@ def _edge_constraints(
                 continue
             if p["property"] == "nonzero":
                 found = _nonzero_map(a, b, holds)
+            elif p["property"] != "image_in":
+                found = _no_such_map(p["property"] == "injective", a, b)
             else:
                 found = _image_in(p["multiple"], b, holds)
             for code, message in found:
@@ -172,6 +181,28 @@ def _nonzero_map(
                 "E085",
                 f"the map is nonzero, but {o['by']!r} says it is zero",
             )
+
+
+def _no_such_map(
+    injective: bool, a: T.NF | None, b: T.NF | None
+) -> Iterator[tuple[str, str]]:
+    """What speaks against a one-to-one map a → b, or against a surjective one, as (code, message): 0 → a → b or
+    a → b → 0 is no exact sequence of these groups (`sequences.impossible`)."""
+    if a is None or b is None or any(g.padic or g.qrank for g in (a, b)):
+        return
+    if injective and not (a.rank or a.lrank):
+        # a finite group goes into the torsion of b
+        b = replace(b, rank=0, lrank=0)
+    ga, gb, zero = (
+        Group(g, T.nf_plain(g), None, "proved", "unverified")
+        for g in (a, b, T.NF())
+    )
+    why = impossible(zero, ga, gb) if injective else impossible(ga, gb, zero)
+    if why:
+        yield (
+            "E085",
+            f"no {'one-to-one' if injective else 'surjective'} map: {why},",
+        )
 
 
 def _image_in(

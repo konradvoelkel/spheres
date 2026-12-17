@@ -129,6 +129,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |
 | `ComplexRealization.lean` | The loop of complex units and the circle |
+| `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
 | `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |
 | `NisnevichHomotopy.lean` | The double mapping cylinder of a topological Nisnevich square |
 | `PointsRealization.lean` | The points functor is a realization functor |

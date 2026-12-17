@@ -323,4 +323,24 @@ theorem su2_is_s3 (n i : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 
   exact bijective_evalSU_two i.toNat
 -- ATLAS-STUB-END: su2_is_s3
 
+-- ATLAS-STUB-BEGIN: j_stable_injective  sha256:c470da2630ea1f8c
+/-- Atlas map rule `j_stable_injective`: The stable J-homomorphism is one-to-one in degrees 0 and 1 mod 8 (Adams).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: injective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem j_stable_injective (n i : ℤ) (h : i ≥ 1 ∧ n ≥ i + 2 ∧ (i % 8 = 0 ∨ i % 8 = 1)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n + i) [NeZero i.toNat] [NeZero (Int.toNat (n + i))] :
+    Function.Injective (jHom n.toNat i.toNat (Int.toNat (n + i)) (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_stable_injective
+
+-- ATLAS-STUB-BEGIN: j_stable_surjective  sha256:587e2c2b5d867c66
+/-- Atlas map rule `j_stable_surjective`: The image of J is the whole stem in degrees 1, 3, 7 and 11 (Adams).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem j_stable_surjective (n i : ℤ) (h : n ≥ i + 2 ∧ (i = 1 ∨ i = 3 ∨ i = 7 ∨ i = 11)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n + i) [NeZero i.toNat] [NeZero (Int.toNat (n + i))] :
+    Function.Surjective (jHom n.toNat i.toNat (Int.toNat (n + i)) (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_stable_surjective
+
 end AtlasOfSpheres.Maps

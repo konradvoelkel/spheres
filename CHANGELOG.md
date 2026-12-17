@@ -12,6 +12,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   Ôguchi (1964) and Yang et al. (2026). Every place of the fibre sequences that can be checked agrees. Four misprints are recorded.
 - Proved in Lean: $\operatorname{SO}(n)\cong S^{n-1}\times\operatorname{SO}(n-1)$ for $n=2,4,8$ on homotopy groups, the maps
   $\operatorname{SU}(2)\to S^3$ and $\operatorname{Sp}(1)\to S^3$, $\pi_1(\operatorname{SO}(2))$, and eight values in degrees 2 and 3.
+- The J-homomorphism with Adams's theorems on its stable image, and its definition in Lean. The validator now rejects a rule that calls a map
+  one-to-one or onto where the two groups have no such map.
 - A map between atlases may now exist for some cells only, and a direct sum may have summands in another atlas.
 
 ## 2026-12-17 — Exact sequences as data

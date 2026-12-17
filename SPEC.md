@@ -1823,7 +1823,8 @@ the shape only; its regions and multiples are not checked against the paper.
   that holds only after a completion (§13.19) does not count for E085: the map need not be onto integrally.
 - Checks, one finding per map rule: **E085** a nonzero map whose source or target is $0$ there, or that an entry's
   implication calls `zero`; an `image_in` with $n>1$ on an edge where an unqualified `iso`, `surjective` or
-  `split_surjective` holds onto a nonzero target. **W086** an `image_in` whose target is known and is not $\mathbb{Z}$.
+  `split_surjective` holds onto a nonzero target; since 2026-12-17 also an `injective`, `surjective` or `split_surjective` between two known
+  groups that have no such map (rank, order, exponent, number of generators at each prime, as for the sequences of §13.33). **W086** an `image_in` whose target is known and is not $\mathbb{Z}$.
   **E050** `image_in` missing or on another property, a multiple that does not compile or is below 1 in the region.
   Localized values are not used (a group that vanishes after completion need not vanish).
 - Shown on `/maps/` (property and $n$), in the drawer ("image in 16ℤ by …") and on entry pages. Lean (`Maps.lean`):
@@ -2526,6 +2527,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
 - **Sequences** (§13.33): the fibrations above, one per family of groups.
 - **Direct sums across atlases.** A summand of a rule of kind `direct_sum` may name its `atlas`; without it, it is the rule's own. So
   $\pi_i(\operatorname{SO}(8))$ is the sum of a cell of $\operatorname{SO}(7)$ and a cell of $S^7$. E023 for an unknown atlas.
+- **J.** Two map rules from Adams (1966), in the stable range $n\ge i+2$: one-to-one for $i\equiv0,1\pmod8$, onto for $i=1,3,7,11$. In the other
+  degrees $i=4s-1$ the image is the summand of `adams_image_of_j_summand`.
 - **Values completed at 2.** Part of the literature gives 2-primary components only; they are entered with
   `localization: {kind: completion, at: 2}` (§13.11), never as integral groups.
 - **Beyond the stable range.** $\pi_{2n}$ to $\pi_{2n+3}$ of $\operatorname{SU}(n)$ and $\pi_{4n+2}$ of $\operatorname{Sp}(n)$ are families in $n$;
@@ -2534,7 +2537,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
 - **Lean.** `lean/AtlasOfSpheres/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
   The evaluation maps are defined in `ClassicalGroupsEval.lean`; `ClassicalGroupsValues.lean` proves first values: the splittings of
   $\operatorname{SO}(2)$, $\operatorname{SO}(4)$, $\operatorname{SO}(8)$, $\operatorname{SU}(2)=\operatorname{Sp}(1)=S^3$, $\pi_3(\operatorname{SU}(n))$ for
-  $n\ge2$. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
+  $n\ge2$. `JHomomorphism.lean` defines J: a rotation acts on $S^n=\mathbb{R}^n\cup\{\infty\}$, hence on the collapse $q\colon I^n\to S^n$; the loop
+  $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
