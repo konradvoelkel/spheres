@@ -203,7 +203,9 @@ def test_report_counts_agree_with_the_generator() -> None:
         for s in edited
         if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
     } == groups
-    assert len(edited) == 32 + sum(map(len, (freudenthal, hopf, stem_one, groups, c2, gm)))
+    assert len(edited) == 32 + sum(
+        map(len, (freudenthal, hopf, stem_one, groups, c2, gm))
+    )
     # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), pi^s_0, pi^s_1
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
         "classical_stable_vanishing",
