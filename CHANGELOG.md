@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — SO(n) in degrees 24 to 26
+
+- $\pi_i(\operatorname{SO}(n))$ in degree 23 integrally (the odd components added) and in degrees 24 and 25 integrally, degree 26 at the prime 2, from
+  Yang et al. (2026), Theorems 9.1.1, 10.1.1, 11.1.1 and Propositions 8.6.1, 9.7.1, 10.8.1. The grid of $\operatorname{SO}$ now reaches $i=26$ and $n=27$
+  (SPEC §13.34). The odd components of degree 26 are not in the book and stay open; so do degrees 27 to 29.
+
 ## 2026-12-17 — The site ships its text font
 
 - Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the

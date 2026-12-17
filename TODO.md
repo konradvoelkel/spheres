@@ -253,8 +253,9 @@ Mathematics (to read before entering):
 Needs Konrad:
 - [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): Kachi 1968 (J. Fac. Sci. Shinshu Univ. 3, 13–33, not at
   hand) replaces the second-hand citation for degree 16 in `kachi_mukai_1999_so` and should have $\pi_{15}(\operatorname{SO}(10))$, the atlas's own
-  argument in `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
-  degrees 24 to 29 from Yang et al. (G6).
+  argument in `so_degree_15`. $\operatorname{SO}(n)$, degrees 27 and 28 at 2 from Yang et al., Theorems 12.1.1 and 13.1.1 ($\pi_{28}(\operatorname{SO}(11))$ has two
+  candidates: an open entry), degree 29 where the book decides ($n\leq6$, $n\geq15$); the odd components of degrees 26 to 29 are not in the book (they need
+  Fu 1978 for $\operatorname{Sp}(2)$ and $\operatorname{SU}(3)$, and Bott for large $n$: to be fetched). No table at hand for $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ in degrees 24 to 29.
 - [ ] The exceptional groups (SPEC §13.37). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
   (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
   and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
