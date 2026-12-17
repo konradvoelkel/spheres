@@ -157,6 +157,20 @@ of infinite order in `C2Pi p q p q`.** Analysis, same day:
   `i^Y_1 γ̃` has infinite order for `γ̃ ≠ 1`; it lies in `ker φ` (its value at the south pole is constant), and `φ_q` corresponds to evaluation
   at the south pole under the homeomorphism; with `injective_of_infinite_order` this gives injectivity of `i^X_q`. Estimate 700–1000 lines:
   the oddness of `repCube q`, the homeomorphism of mapping spaces, the action on `Ω^{q-1} X`, the two inversion lemmas, the casts.
+- **Survey for the `Y = Ω^{q-1}X` route (2026-12-17, after Konrad's go-ahead).** Already there: `repCube_symm` (`RepCubeSign.lean`: reversing all cube
+  coordinates is the `C₂`-action on `S^{qσ}`; so the oddness step is done), `descendFun` (a map on the cube constant on the boundary descends to
+  the sphere, continuous in a parameter), `EqSpace.loops`/`toBased` (`EqLoopsEval.lean`: the fixed points of the `w`-fold reversing loops give based
+  equivariant maps, **one direction only**, no homeomorphism). Missing: the converse (a continuous inverse of `toBased`, i.e. restriction along
+  `repCube`), a `MulAction C₂` on `Ω^{Fin m} X` (conjugation; `EqSpace` has only a self-map, and `underlying_signFiberMap` needs a group action),
+  the identification `i^X_q = i^Y_1` on the nose (pointwise on the cube), and the inversion of `τ` on `Ω^{q-1}X`. Honest size: 700–1000 lines, four to
+  six files, none of them started. Not a continuation of a session, a project of its own.
+- **Reduction that is cheaper and independent of both routes** (not built): with `ρ_*` = postcomposition with `flipFirst` (an equivariant based
+  self-map of `X = S^{p-q,q}` acting trivially on the fixed points), `φ ∘ ρ_* = φ` and `u ∘ ρ_* = inv ∘ u` (`spherePi_map_unitSphereMap_eq_inv`),
+  so `x = e · ρ_*(e)⁻¹ ∈ ker φ = range i` has `u(x) = u(e)²`. Hence **`i` is injective as soon as one `e ∈ C2Pi p q p q` has `u(e) ≠ 1`** (with
+  `injective_of_infinite_order`). Candidates for `e`: the `(q-1)`-fold sign suspension of the `q = 1` element (needs `u ∘ c2SignSuspension =
+  suspension ∘ u`, "not formalized" in `EquivariantSuspension.lean`; the row `p - q + 1 ≥ 3` is covered because `c2UnderlyingHom_signFiberMap` holds
+  for `p ≥ 2`), or the adjoint of the smash homeomorphism `S^{p-q} ∧ S^{qσ} ≅ S^{p,q}` (needs: the product of two cube collapses is homotopic rel
+  boundary to the collapse of the product cube; `EquivariantArc.lean` has the equivariant version for `w` and `1` only). Either is about 300 lines.
 - The route through the sign suspension (induction on `q` with `c2SignSuspensionHom`, base `c2_row_one`) needs `u ∘ c2SignSuspension` to be
   TauCeti's suspension (up to coordinates); not formalized (`EquivariantSuspension.lean`, "Not formalized here"), same size.
 - No shortcut found: `π_{p-q+1}(S^{p-q})` is not torsion for `p - q = 2`, so killing the boundary map by torsion is not available; and any
