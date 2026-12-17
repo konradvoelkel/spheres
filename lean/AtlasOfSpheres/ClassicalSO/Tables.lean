@@ -2095,4 +2095,804 @@ theorem kachi_mukai_1999_so.n13_i18 :
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n13_i18
 
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n10_i23  sha256:571a612da06e3371
+/-- Atlas table cell `yang_2026_so_23_integral.n10_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/32 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n10_i23 :
+    Nonempty (Additive (SOPi 10 23) ≃+ ZMod 32 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n10_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n11_i23  sha256:d1ae2eefecac5c49
+/-- Atlas table cell `yang_2026_so_23_integral.n11_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n11_i23 :
+    Nonempty (Additive (SOPi 11 23) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n11_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n12_i23  sha256:02cc1f19394c837f
+/-- Atlas table cell `yang_2026_so_23_integral.n12_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n12_i23 :
+    Nonempty (Additive (SOPi 12 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n12_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n13_i23  sha256:0b88fd6581fa1bd3
+/-- Atlas table cell `yang_2026_so_23_integral.n13_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n13_i23 :
+    Nonempty (Additive (SOPi 13 23) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n13_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n14_i23  sha256:5117c9f8e7abe69d
+/-- Atlas table cell `yang_2026_so_23_integral.n14_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/6. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n14_i23 :
+    Nonempty (Additive (SOPi 14 23) ≃+ ℤ × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n14_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n15_i23  sha256:75c4309af86c788c
+/-- Atlas table cell `yang_2026_so_23_integral.n15_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n15_i23 :
+    Nonempty (Additive (SOPi 15 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n15_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n16_i23  sha256:186d57c069e7a838
+/-- Atlas table cell `yang_2026_so_23_integral.n16_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n16_i23 :
+    Nonempty (Additive (SOPi 16 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n16_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n17_i23  sha256:d13c2d6fb26d4d72
+/-- Atlas table cell `yang_2026_so_23_integral.n17_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n17_i23 :
+    Nonempty (Additive (SOPi 17 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n17_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n18_i23  sha256:95feb6d6ffcf65dd
+/-- Atlas table cell `yang_2026_so_23_integral.n18_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n18_i23 :
+    Nonempty (Additive (SOPi 18 23) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n18_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n3_i23  sha256:c72f307b7d65e412
+/-- Atlas table cell `yang_2026_so_23_integral.n3_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n3_i23 :
+    Nonempty (Additive (SOPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n3_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n5_i23  sha256:7013a3346646894c
+/-- Atlas table cell `yang_2026_so_23_integral.n5_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n5_i23 :
+    Nonempty (Additive (SOPi 5 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n5_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n6_i23  sha256:aaa0e6ba51c0ad3b
+/-- Atlas table cell `yang_2026_so_23_integral.n6_i23`: $\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^4. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/ -/
+theorem yang_2026_so_23_integral.n6_i23 :
+    Nonempty (Additive (SOPi 6 23) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_23_integral.n6_i23
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n10_i24  sha256:849fbcc669bff9b6
+/-- Atlas table cell `yang_2026_so_24.n10_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n10_i24 :
+    Nonempty (Additive (SOPi 10 24) ≃+ ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n10_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n11_i24  sha256:5d9c6793fbf05e27
+/-- Atlas table cell `yang_2026_so_24.n11_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n11_i24 :
+    Nonempty (Additive (SOPi 11 24) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n11_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n12_i24  sha256:5c98b09bc1e3c8e8
+/-- Atlas table cell `yang_2026_so_24.n12_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n12_i24 :
+    Nonempty (Additive (SOPi 12 24) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n12_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n13_i24  sha256:5f5ca14b7fa18ae8
+/-- Atlas table cell `yang_2026_so_24.n13_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n13_i24 :
+    Nonempty (Additive (SOPi 13 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n13_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n14_i24  sha256:6a8a151e89962ff9
+/-- Atlas table cell `yang_2026_so_24.n14_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n14_i24 :
+    Nonempty (Additive (SOPi 14 24) ≃+ ZMod 504 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n14_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n15_i24  sha256:4d015e592eb91c7f
+/-- Atlas table cell `yang_2026_so_24.n15_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n15_i24 :
+    Nonempty (Additive (SOPi 15 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n15_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n16_i24  sha256:7be41995e20d07d5
+/-- Atlas table cell `yang_2026_so_24.n16_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n16_i24 :
+    Nonempty (Additive (SOPi 16 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n16_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n17_i24  sha256:c4c9901dd357789b
+/-- Atlas table cell `yang_2026_so_24.n17_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n17_i24 :
+    Nonempty (Additive (SOPi 17 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n17_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n18_i24  sha256:6c6e91bee698fbc2
+/-- Atlas table cell `yang_2026_so_24.n18_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n18_i24 :
+    Nonempty (Additive (SOPi 18 24) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n18_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n19_i24  sha256:83cf5b3ef7383412
+/-- Atlas table cell `yang_2026_so_24.n19_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n19_i24 :
+    Nonempty (Additive (SOPi 19 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n19_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n20_i24  sha256:01aa1aeddaa6adf5
+/-- Atlas table cell `yang_2026_so_24.n20_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n20_i24 :
+    Nonempty (Additive (SOPi 20 24) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n20_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n21_i24  sha256:883fdac83c6caa05
+/-- Atlas table cell `yang_2026_so_24.n21_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n21_i24 :
+    Nonempty (Additive (SOPi 21 24) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n21_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n22_i24  sha256:430887fb1a18e159
+/-- Atlas table cell `yang_2026_so_24.n22_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n22_i24 :
+    Nonempty (Additive (SOPi 22 24) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n22_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n23_i24  sha256:636d5a6e1c628b35
+/-- Atlas table cell `yang_2026_so_24.n23_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n23_i24 :
+    Nonempty (Additive (SOPi 23 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n23_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n24_i24  sha256:a33cb1616dad235b
+/-- Atlas table cell `yang_2026_so_24.n24_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n24_i24 :
+    Nonempty (Additive (SOPi 24 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n24_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n25_i24  sha256:fb095cbe3ebba110
+/-- Atlas table cell `yang_2026_so_24.n25_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n25_i24 :
+    Nonempty (Additive (SOPi 25 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n25_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n3_i24  sha256:5377fded4cb540ee
+/-- Atlas table cell `yang_2026_so_24.n3_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n3_i24 :
+    Nonempty (Additive (SOPi 3 24) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n3_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n5_i24  sha256:978dff3b8de5d0f0
+/-- Atlas table cell `yang_2026_so_24.n5_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n5_i24 :
+    Nonempty (Additive (SOPi 5 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n5_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n6_i24  sha256:a14409aaf65d5891
+/-- Atlas table cell `yang_2026_so_24.n6_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n6_i24 :
+    Nonempty (Additive (SOPi 6 24) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n6_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n7_i24  sha256:fee4f7a3f77278cf
+/-- Atlas table cell `yang_2026_so_24.n7_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^6. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n7_i24 :
+    Nonempty (Additive (SOPi 7 24) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n7_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n9_i24  sha256:52c424951727db9f
+/-- Atlas table cell `yang_2026_so_24.n9_i24`: $\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/ -/
+theorem yang_2026_so_24.n9_i24 :
+    Nonempty (Additive (SOPi 9 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_24.n9_i24
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n10_i25  sha256:c520f3806631aec6
+/-- Atlas table cell `yang_2026_so_25.n10_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/96 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n10_i25 :
+    Nonempty (Additive (SOPi 10 25) ≃+ ZMod 96 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n10_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n11_i25  sha256:645841f875255d6b
+/-- Atlas table cell `yang_2026_so_25.n11_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n11_i25 :
+    Nonempty (Additive (SOPi 11 25) ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n11_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n12_i25  sha256:63eeed2f63a01c17
+/-- Atlas table cell `yang_2026_so_25.n12_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + (Z/4)^2 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n12_i25 :
+    Nonempty (Additive (SOPi 12 25) ≃+ ZMod 16 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n12_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n13_i25  sha256:ca266d12194f515c
+/-- Atlas table cell `yang_2026_so_25.n13_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n13_i25 :
+    Nonempty (Additive (SOPi 13 25) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n13_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n14_i25  sha256:74fb4b0517cfaacb
+/-- Atlas table cell `yang_2026_so_25.n14_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n14_i25 :
+    Nonempty (Additive (SOPi 14 25) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n14_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n15_i25  sha256:cd4c7609c34d9601
+/-- Atlas table cell `yang_2026_so_25.n15_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n15_i25 :
+    Nonempty (Additive (SOPi 15 25) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n15_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n16_i25  sha256:5f93920b74da01ed
+/-- Atlas table cell `yang_2026_so_25.n16_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n16_i25 :
+    Nonempty (Additive (SOPi 16 25) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n16_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n17_i25  sha256:3024dee27c887cf4
+/-- Atlas table cell `yang_2026_so_25.n17_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n17_i25 :
+    Nonempty (Additive (SOPi 17 25) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n17_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n18_i25  sha256:88ab9b6ba7992300
+/-- Atlas table cell `yang_2026_so_25.n18_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n18_i25 :
+    Nonempty (Additive (SOPi 18 25) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n18_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n19_i25  sha256:3dcee1bf7f831263
+/-- Atlas table cell `yang_2026_so_25.n19_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n19_i25 :
+    Nonempty (Additive (SOPi 19 25) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n19_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n20_i25  sha256:ef2f46d62cca381e
+/-- Atlas table cell `yang_2026_so_25.n20_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n20_i25 :
+    Nonempty (Additive (SOPi 20 25) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n20_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n21_i25  sha256:3f0981c2a9d5aa0c
+/-- Atlas table cell `yang_2026_so_25.n21_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n21_i25 :
+    Nonempty (Additive (SOPi 21 25) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n21_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n22_i25  sha256:7a435b9c6db8e047
+/-- Atlas table cell `yang_2026_so_25.n22_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n22_i25 :
+    Nonempty (Additive (SOPi 22 25) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n22_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n23_i25  sha256:8788a8b2290d3f7b
+/-- Atlas table cell `yang_2026_so_25.n23_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n23_i25 :
+    Nonempty (Additive (SOPi 23 25) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n23_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n24_i25  sha256:6822b23e6e0fb6d1
+/-- Atlas table cell `yang_2026_so_25.n24_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n24_i25 :
+    Nonempty (Additive (SOPi 24 25) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n24_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n25_i25  sha256:c923e6a7507bbbe3
+/-- Atlas table cell `yang_2026_so_25.n25_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n25_i25 :
+    Nonempty (Additive (SOPi 25 25) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n25_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n26_i25  sha256:a625bd189887d2b5
+/-- Atlas table cell `yang_2026_so_25.n26_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n26_i25 :
+    Nonempty (Additive (SOPi 26 25) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n26_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n3_i25  sha256:520c2a34456427c6
+/-- Atlas table cell `yang_2026_so_25.n3_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/210. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n3_i25 :
+    Nonempty (Additive (SOPi 3 25) ≃+ ZMod 210) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n3_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n5_i25  sha256:9851091fd9e1b874
+/-- Atlas table cell `yang_2026_so_25.n5_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/840 + Z/2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n5_i25 :
+    Nonempty (Additive (SOPi 5 25) ≃+ ZMod 840 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n5_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n6_i25  sha256:ace49bea7a0dfd69
+/-- Atlas table cell `yang_2026_so_25.n6_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/840 + Z/6 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n6_i25 :
+    Nonempty (Additive (SOPi 6 25) ≃+ ZMod 840 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n6_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n7_i25  sha256:0e44e5245f50f2be
+/-- Atlas table cell `yang_2026_so_25.n7_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/672 + Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n7_i25 :
+    Nonempty (Additive (SOPi 7 25) ≃+ ZMod 672 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n7_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n9_i25  sha256:207c288862d395cd
+/-- Atlas table cell `yang_2026_so_25.n9_i25`: $\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/96 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/ -/
+theorem yang_2026_so_25.n9_i25 :
+    Nonempty (Additive (SOPi 9 25) ≃+ ZMod 96 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_25.n9_i25
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n10_i26  sha256:fb098037fb6eef25
+/-- Atlas table cell `yang_2026_so_26.n10_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/64 + Z/8 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n10_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 10 26)) ℤ_[2] ≃+ ZMod 64 × ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n10_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n11_i26  sha256:7c1d2b17ef986331
+/-- Atlas table cell `yang_2026_so_26.n11_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/64 + Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n11_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 11 26)) ℤ_[2] ≃+ ZMod 64 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n11_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n12_i26  sha256:793b2d3a76d474ba
+/-- Atlas table cell `yang_2026_so_26.n12_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/128 + Z/16 + Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n12_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 12 26)) ℤ_[2] ≃+ ZMod 128 × ZMod 16 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n12_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n13_i26  sha256:3447ec2bba117869
+/-- Atlas table cell `yang_2026_so_26.n13_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/128 + Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n13_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 13 26)) ℤ_[2] ≃+ ZMod 128 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n13_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n14_i26  sha256:deac79e661b7079c
+/-- Atlas table cell `yang_2026_so_26.n14_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/256 + Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n14_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 14 26)) ℤ_[2] ≃+ ZMod 256 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n14_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n15_i26  sha256:3c6a509907e0905d
+/-- Atlas table cell `yang_2026_so_26.n15_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n15_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 15 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n15_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n16_i26  sha256:1f0d615eaf2f3768
+/-- Atlas table cell `yang_2026_so_26.n16_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n16_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 16 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n16_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n17_i26  sha256:09f3fd9d427c78ca
+/-- Atlas table cell `yang_2026_so_26.n17_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n17_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 17 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n17_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n18_i26  sha256:0a9a970105ce7758
+/-- Atlas table cell `yang_2026_so_26.n18_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n18_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 18 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n18_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n19_i26  sha256:2332635701d2e028
+/-- Atlas table cell `yang_2026_so_26.n19_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n19_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 19 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n19_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n20_i26  sha256:a791f41a6b439d9c
+/-- Atlas table cell `yang_2026_so_26.n20_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n20_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 20 26)) ℤ_[2] ≃+ ZMod 16 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n20_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n21_i26  sha256:e09e3db7caaac193
+/-- Atlas table cell `yang_2026_so_26.n21_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n21_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 21 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n21_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n22_i26  sha256:3af7d7b7d015bc74
+/-- Atlas table cell `yang_2026_so_26.n22_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n22_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 22 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n22_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n23_i26  sha256:223239976dd2768e
+/-- Atlas table cell `yang_2026_so_26.n23_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n23_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 23 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n23_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n24_i26  sha256:db598c6dfdc4ab34
+/-- Atlas table cell `yang_2026_so_26.n24_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n24_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 24 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n24_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n25_i26  sha256:069a2496d039df0f
+/-- Atlas table cell `yang_2026_so_26.n25_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n25_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 25 26)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n25_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n26_i26  sha256:a475034eb5b5791c
+/-- Atlas table cell `yang_2026_so_26.n26_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n26_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 26 26)) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n26_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n27_i26  sha256:8f6a2971ffb35ed0
+/-- Atlas table cell `yang_2026_so_26.n27_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n27_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 27 26)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n27_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n3_i26  sha256:2cd54179b5660c65
+/-- Atlas table cell `yang_2026_so_26.n3_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n3_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 3 26)) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n3_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n4_i26  sha256:6ebd27d861880b26
+/-- Atlas table cell `yang_2026_so_26.n4_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n4_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 4 26)) ℤ_[2] ≃+ ZMod 4 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n4_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n5_i26  sha256:befc326a1bd88c30
+/-- Atlas table cell `yang_2026_so_26.n5_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n5_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 5 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n5_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n6_i26  sha256:6422b2c030d1bb2c
+/-- Atlas table cell `yang_2026_so_26.n6_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n6_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 6 26)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n6_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n7_i26  sha256:aa452049502d67d9
+/-- Atlas table cell `yang_2026_so_26.n7_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n7_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 7 26)) ℤ_[2] ≃+ ZMod 32 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n7_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n8_i26  sha256:889bf3a224ff6519
+/-- Atlas table cell `yang_2026_so_26.n8_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/32 + (Z/8)^2 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n8_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 8 26)) ℤ_[2] ≃+ ZMod 32 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n8_i26
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n9_i26  sha256:1965fda9eda5b8ae
+/-- Atlas table cell `yang_2026_so_26.n9_i26`: 2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/ -/
+theorem yang_2026_so_26.n9_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 9 26)) ℤ_[2] ≃+ ZMod 32 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_26.n9_i26
+
 end AtlasOfSpheres.ClassicalSO

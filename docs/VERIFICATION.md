@@ -4664,3 +4664,20 @@ PDF's text.
 
 That $\pi_{23}(F_4)$ has the torsion $\mathbb{Z}/4$ is the atlas's argument; no source read states it. Cross-checks by the validator: both exact
 sequences of $G_2$ against the groups of $\operatorname{SU}(3)$, $S^6$, $\operatorname{SO}(7)$ and $S^7$, and the map rules; no conflict.
+
+## Log, 2026-12-17 (Claude, $\operatorname{SO}(n)$ in degrees 23 to 26)
+
+Yang et al. (arXiv:2610.28447v4, the cache's PDF `includer/2610.28447/paper.pdf`) read on the page images; page numbers are the printed ones (the PDF's
+page is 18 more). The proofs of the theorems were not read; the odd-primary propositions were read with their proofs.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Yang et al. 2026 (v4) | Proposition 8.6.1 (p. 89) | the odd part of $\pi_{23}(\operatorname{SO}(n))$ is $\mathbb{Z}/3$ for $n=6,14$, else $0$ | `yang_2026_so_23_integral` |
+| Yang et al. 2026 (v4) | Theorem 9.1.1 (pp. 90–91), Proposition 9.7.1 (pp. 105–106) | $\pi_{24}(\operatorname{SO}(n))$ at 2, all $n$; the odd part ($33$ at $n=6$; $3$ at $7,8,12,22$; $15$ at $10,18$; $63$ at $14$) | `yang_2026_so_24` |
+| Yang et al. 2026 (v4) | Theorem 10.1.1 (pp. 107–108), Proposition 10.8.1 (p. 132) | $\pi_{25}(\operatorname{SO}(n))$ at 2, all $n$ (with $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$ at $n=26$); the odd part ($105$ at $3,5$; $105^2$ at $4$; $3^2\cdot5\cdot7$ at $6$; $21$ at $7$; $3^2\cdot7$ at $8$; $3$ at $9,10,16$) | `yang_2026_so_25` |
+| Yang et al. 2026 (v4) | Theorem 11.1.1 (pp. 133–134) | $\pi_{26}(\operatorname{SO}(n))$ at 2, all $n$ | `yang_2026_so_26` |
+
+The integral groups of degrees 24 and 25 are the sum of the two components; each cyclic summand of order $2^a$ and the odd summands were merged by the
+Chinese remainder theorem into invariant factors. Cross-checks: the validator's exact sequences of $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$ against the sphere groups
+(a deliberately wrong $\pi_{24}(\operatorname{SO}(14))$ is caught as E096); the odd parts of $\operatorname{SO}(6)$ against $\operatorname{SU}(4)$ (degree 23) and of $\operatorname{SO}(2m+2)$
+against $\operatorname{SO}(2m+1)\times S^{2m+1}$ (degrees 23 to 25, by hand); $n=3$ against $\pi_i(S^3)$ ($\mathbb{Z}/210$ in degree 25, $\mathbb{Z}/4$ at 2 in degree 26). Not entered: the odd components of degree 26 and above (the book has none), degree 27 to 29.
