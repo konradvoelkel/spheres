@@ -75,8 +75,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 ### Needs Konrad
 
-- [ ] Pictures of the progress (`research/progress-charts.md`, drafts in `research/progress-charts/progress-charts.html`): which picture, which
-  goals, where on the site. Recommended: one square per group on a page `/progress/`, with the bars on top.
+- [ ] The progress picture (`research/progress-charts.md`, second draft in `research/progress-charts/progress-charts.html`): build it into the site?
+  Recommended: a page `/progress/`, the bar of the stable stems on the home page, the Lean graph on "What's new". The goals other than 128 stems.
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
   Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's

@@ -1,4 +1,4 @@
-"""Counts how much of a fixed goal window each atlas fills (research/progress-charts.md).
+"""Counts how much of its goal each atlas fills (research/progress-charts.md).
 
 A goal is a finite window of cells per atlas. The windows are larger than the ones the site shows, so the atlas is
 expanded here with a larger `display` (families, rules and maps then speak about the new cells too); `data/atlas.yaml`
@@ -15,7 +15,6 @@ is only read. Every cell gets one letter, the best thing known about it:
     .  open: nothing (a rational value alone counts as nothing, as on the site)
 
     uv run python research/progress-charts/count.py            # writes build/progress-counts.json
-    uv run python research/progress-charts/count.py --repo DIR --out FILE   # for another checkout (history.py)
 """
 
 from __future__ import annotations
@@ -89,59 +88,33 @@ def box(p: int, q: int, m: int) -> dict[str, int]:
     return {"p_max": p, "q_max": q, "m_max": m, "t_max": 4}
 
 
-# atlas -> goal -> window; `display`: what the atlas is expanded to
-GOALS: dict[str, dict[str, Where]] = {
-    "classical_stable": {"far": line("k", 300), "near": line("k", 126)},
-    "classical_unstable": {
-        "far": rows("classical_unstable", 2, "k", 0, 100),
-        "near": rows("classical_unstable", 2, "k", 0, 32),
-    },
-    "etale": {
-        "far": rows("etale", 2, "k", 0, 100),
-        "near": rows("etale", 2, "k", 0, 32),
-    },
-    "motivic_stable": {
-        "far": lambda c: triangle(c) and c["s"] <= 100,
-        "near": lambda c: triangle(c) and c["s"] <= 30,
-    },
-    "c2_stable": {
-        "far": lambda c: triangle(c) and c["s"] <= 100,
-        "near": lambda c: triangle(c) and c["s"] <= 30,
-    },
-    "motivic_unstable": {
-        "far": unstable_spheres(10, 5, 19),
-        "near": unstable_spheres(8, 4, 4),
-    },
-    "c2_unstable": {
-        "far": unstable_spheres(10, 5, 19),
-        "near": unstable_spheres(8, 4, 4),
-    },
-    "eta_periodic": {"far": line("m", 300), "near": line("m", 126)},
-    "classical_su": {
-        "far": rows("classical_su", 2, "i", 3, 50),
-        "near": rows("classical_su", 2, "i", 3, 23),
-    },
-    "classical_so": {
-        "far": rows("classical_so", 3, "i", 1, 50),
-        "near": rows("classical_so", 3, "i", 1, 23),
-    },
-    "classical_sp": {
-        "far": rows("classical_sp", 1, "i", 3, 50),
-        "near": rows("classical_sp", 1, "i", 3, 23),
-    },
+# atlas -> its goal
+GOALS: dict[str, Where] = {
+    "classical_stable": line("k", 128),
+    "eta_periodic": line("m", 128),
+    "classical_unstable": rows("classical_unstable", 2, "k", 0, 64),
+    "etale": rows("etale", 2, "k", 0, 64),
+    "motivic_stable": lambda c: triangle(c) and c["s"] <= 32,
+    "c2_stable": lambda c: triangle(c) and c["s"] <= 32,
+    "motivic_unstable": unstable_spheres(8, 4, 8),
+    "c2_unstable": unstable_spheres(8, 4, 8),
+    "classical_su": rows("classical_su", 2, "i", 3, 32),
+    "classical_so": rows("classical_so", 3, "i", 1, 32),
+    "classical_sp": rows("classical_sp", 1, "i", 3, 32),
 }
+# what the atlas is expanded to: the goals, and enough around them for the maps between the atlases
 DISPLAY: dict[str, dict[str, int]] = {
-    "classical_stable": {"k_max": 300},
-    "classical_unstable": {"n_max": 102, "k_max": 100},
-    "etale": {"n_max": 102, "k_max": 100},
-    "eta_periodic": {"m_max": 300},
-    "motivic_stable": {"m_max": 100, "w_max": 100},
-    "c2_stable": {"m_max": 100, "w_max": 100},
-    "motivic_unstable": box(14, 7, 19),
-    "c2_unstable": box(10, 5, 19),
-    "classical_su": {"n_max": 27, "i_max": 50},
-    "classical_so": {"n_max": 52, "i_max": 50},
-    "classical_sp": {"n_max": 13, "i_max": 50},
+    "classical_stable": {"k_max": 128},
+    "classical_unstable": {"n_max": 66, "k_max": 73},
+    "etale": {"n_max": 66, "k_max": 64},
+    "eta_periodic": {"m_max": 128},
+    "motivic_stable": {"m_max": 64, "w_max": 32},
+    "c2_stable": {"m_max": 32, "w_max": 32},
+    "motivic_unstable": box(14, 7, 8),
+    "c2_unstable": box(8, 4, 8),
+    "classical_su": {"n_max": 18, "i_max": 32},
+    "classical_so": {"n_max": 34, "i_max": 32},
+    "classical_sp": {"n_max": 9, "i_max": 32},
 }
 
 
@@ -201,29 +174,13 @@ class Counting:
             )
         return self.memo[aid, key]
 
-    def cell_ref(self, x: Any) -> tuple[str, Any] | None:
-        """The cell a symbol names (`pi^s_3`), also for a checkout whose model does not say so yet."""
-        if hasattr(self.A, "cell_ref"):
-            return self.A.cell_ref(x)
-        cell = (self.A.symbols.get(x.id) or {}).get("cell")
-        if not cell or not all(isinstance(i, int) for i in x.idx):
-            return None
-        t, s = (
-            {
-                k: int(x.idx[int(str(v)[1:])] if str(v).startswith("#") else v)
-                for k, v in (cell.get(part) or {}).items()
-            }
-            for part in ("target", "source")
-        )
-        return cell["atlas"], self.cell_key(t, s)
-
     def named(self, term: Any) -> list[str]:
         """The letters of the cells that a value names (`pi^s_3 + Z/2`)."""
         T, out, stack = self.T, [], [term]
         while stack:
             x = stack.pop()
             if isinstance(x, T.Sym):
-                ref = self.cell_ref(x)
+                ref = self.A.cell_ref(x)
                 if ref is None and x.id in FROM_STEM:
                     ref = (
                         "classical_stable",
@@ -295,16 +252,6 @@ class Counting:
         carried = c.via or c.origin in ("transport", "rule_iso", "rule_sum")
         return not carried and c.origin_id in self.lean_items
 
-    def primes(self, aid: str, key: Any) -> set[int]:
-        return {
-            int(c.localization["at"])
-            for c in self.cands(aid, key)
-            if c.localization
-            and c.localization.get("kind") == "completion"
-            and "?" not in c.plain
-            and c.status == "proved"
-        }
-
     def atlas(self, aid: str) -> list[tuple[Coords, Any, str]]:
         """Every cell of the far goal: coordinates, key, letter."""
         kind = self.A.kind(aid)
@@ -321,7 +268,7 @@ class Counting:
                     stable.setdefault(c[axis], []).append(self.letter(aid, key))
         out = []
         for c, key in own:
-            if not GOALS[aid]["far"](c):
+            if not GOALS[aid](c):
                 continue
             x = self.letter(aid, key)
             if first and c["n"] == first(c):
@@ -345,12 +292,6 @@ SHOW = {  # the coordinates a cell is drawn at
 }
 
 
-def needed_primes(k: int) -> set[int]:
-    """The primes that can divide the order of the torsion in stem k: p <= (k + 3) / 2 (Serre)."""
-    top = (k + 3) // 2
-    return {p for p in range(2, top + 1) if all(p % d for d in range(2, p))}
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     here = Path(__file__).resolve()
@@ -360,37 +301,20 @@ def main() -> None:
         type=Path,
         default=here.parents[2] / "build" / "progress-counts.json",
     )
-    ap.add_argument("--no-cells", action="store_true")
     args = ap.parse_args()
     K = Counting(args.repo.resolve())
     out: dict[str, Any] = {"lean_statements": K.lean_total, "atlases": {}}
-    for aid, goals in GOALS.items():
-        if aid not in K.A.atlases:
-            continue
+    for aid in GOALS:
         cells = K.atlas(aid)
+        found = Counter(x for _, _, x in cells)
         rec: dict[str, Any] = {
-            goal: dict(
-                sorted(
-                    Counter(x for c, _, x in cells if inside(c)).items(),
-                    key=lambda kv: ORDER.index(kv[0]),
-                )
-            )
-            for goal, inside in goals.items()
+            "counts": {x: found[x] for x in ORDER if found[x]},
+            "lean": [K.lean_stated[aid], K.lean_proved[aid]],
+            "axes": SHOW[aid],
+            "cells": [[*(c[a] for a in SHOW[aid]), x] for c, _, x in cells],
         }
-        rec["every_prime_separately"] = sum(
-            x == "p" and needed_primes(c["k"]) <= K.primes(aid, key)
-            for c, key, x in cells
-            if aid in ("classical_stable", "classical_unstable")
-        )
-        rec["lean"] = [K.lean_stated[aid], K.lean_proved[aid]]
-        if not args.no_cells:
-            rec["axes"] = SHOW[aid]
-            rec["cells"] = [
-                [*(c[a] for a in SHOW[aid]), x, int(goals["near"](c))]
-                for c, _, x in cells
-            ]
         out["atlases"][aid] = rec
-        print(aid, {g: rec[g] for g in goals}, rec["every_prime_separately"])
+        print(aid, len(cells), rec["counts"])
     args.out.write_text(json.dumps(out, separators=(",", ":")) + "\n")
 
 

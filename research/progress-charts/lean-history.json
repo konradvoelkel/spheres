@@ -1,0 +1,11 @@
+[
+{"commit": "87e94a0", "time": "2026-12-04T02:59:05+01:00", "stated": 4, "proved": 0},
+{"commit": "b1ecaf6", "time": "2026-12-07T13:47:33+01:00", "stated": 740, "proved": 30},
+{"commit": "8eaa77a", "time": "2026-12-07T20:06:38+01:00", "stated": 741, "proved": 31},
+{"commit": "f3c1d20", "time": "2026-12-10T23:34:19+01:00", "stated": 2155, "proved": 32},
+{"commit": "78db7d5", "time": "2026-12-16T16:27:35+01:00", "stated": 2404, "proved": 39},
+{"commit": "f6def7c", "time": "2026-12-17T01:01:48+01:00", "stated": 2404, "proved": 43},
+{"commit": "7e24a43", "time": "2026-12-17T01:41:03+01:00", "stated": 2478, "proved": 47},
+{"commit": "517cf82", "time": "2026-12-17T03:06:18+01:00", "stated": 2785, "proved": 61},
+{"commit": "8414049", "time": "2026-12-17T03:46:08+01:00", "stated": 2787, "proved": 61}
+]
