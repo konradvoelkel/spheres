@@ -345,6 +345,23 @@ theorem pointC_piece {q : ℤ} (hq : q ≠ 0) : pointC.grading.piece q = ⊥ := 
   change piecesFτ q = ⊥
   simp [piecesFτ, hq]
 
+/-! ### Basis elements -/
+
+open Classical in
+/-- The element with the scaled coordinate `1` at `ξ^r` and `0` elsewhere. -/
+noncomputable def mil (r : ℕ →₀ ℕ) : MotivicSteenrod :=
+  ofSc (fun m ↦ if m = r then 1 else 0) (Finsupp.weight wt r) fun m hm ↦ by
+    simp [show m ≠ r by rintro rfl; omega]
+
+open Classical in
+theorem coeff_mil (r m : ℕ →₀ ℕ) : coeff m (mil r) = τ ^ mwt m * if m = r then 1 else 0 :=
+  coeff_ofSc _ _ _ m
+
+open Classical in
+theorem mil_mem (r : ℕ →₀ ℕ) : mil r ∈ deg (Finsupp.weight wt r) :=
+  mem_deg.2 fun m hm ↦ by
+    rw [coeff_mil, ite_eq_right_iff.2 (fun h ↦ absurd (by rw [h]) hm), mul_zero]
+
 end MotivicSteenrod
 
 end AtlasOfSpheres
