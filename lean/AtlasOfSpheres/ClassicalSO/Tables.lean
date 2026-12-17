@@ -1715,8 +1715,8 @@ theorem so_degree_15.n10_i15 :
   sorry
 -- ATLAS-STUB-END: so_degree_15.n10_i15
 
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n10_i16  sha256:f80a35e87c71f720
-/-- Atlas table cell `so_degrees_16_to_21.n10_i16`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n10_i16  sha256:c83c961f957c3724
+/-- Atlas table cell `so_degrees_16_to_21.n10_i16`: Five groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/240 + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
 theorem so_degrees_16_to_21.n10_i16 :
@@ -1725,8 +1725,8 @@ theorem so_degrees_16_to_21.n10_i16 :
   sorry
 -- ATLAS-STUB-END: so_degrees_16_to_21.n10_i16
 
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n11_i16  sha256:0def8d9ccc488621
-/-- Atlas table cell `so_degrees_16_to_21.n11_i16`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n11_i16  sha256:f78e19d628a9b429
+/-- Atlas table cell `so_degrees_16_to_21.n11_i16`: Five groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
 theorem so_degrees_16_to_21.n11_i16 :
@@ -1735,18 +1735,8 @@ theorem so_degrees_16_to_21.n11_i16 :
   sorry
 -- ATLAS-STUB-END: so_degrees_16_to_21.n11_i16
 
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n11_i20  sha256:ba6e97ba34c217e9
-/-- Atlas table cell `so_degrees_16_to_21.n11_i20`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
-Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
-theorem so_degrees_16_to_21.n11_i20 :
-    Nonempty (Additive (SOPi 11 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: so_degrees_16_to_21.n11_i20
-
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n12_i17  sha256:37b0a908d37c679e
-/-- Atlas table cell `so_degrees_16_to_21.n12_i17`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n12_i17  sha256:726615f79d18b418
+/-- Atlas table cell `so_degrees_16_to_21.n12_i17`: Five groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/2. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
 theorem so_degrees_16_to_21.n12_i17 :
@@ -1755,18 +1745,8 @@ theorem so_degrees_16_to_21.n12_i17 :
   sorry
 -- ATLAS-STUB-END: so_degrees_16_to_21.n12_i17
 
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n12_i20  sha256:3e4b8ecef0fa697b
-/-- Atlas table cell `so_degrees_16_to_21.n12_i20`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
-Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
-theorem so_degrees_16_to_21.n12_i20 :
-    Nonempty (Additive (SOPi 12 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: so_degrees_16_to_21.n12_i20
-
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n13_i18  sha256:11d6c3e3ece7570f
-/-- Atlas table cell `so_degrees_16_to_21.n13_i18`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n13_i18  sha256:20d5bc3d8a969e2f
+/-- Atlas table cell `so_degrees_16_to_21.n13_i18`: Five groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/8. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
 theorem so_degrees_16_to_21.n13_i18 :
@@ -1775,8 +1755,8 @@ theorem so_degrees_16_to_21.n13_i18 :
   sorry
 -- ATLAS-STUB-END: so_degrees_16_to_21.n13_i18
 
--- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n14_i21  sha256:b0ef9de3ab3900e2
-/-- Atlas table cell `so_degrees_16_to_21.n14_i21`: Seven groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
+-- ATLAS-STUB-BEGIN: so_degrees_16_to_21.n14_i21  sha256:bf4cf49f05a8c5af
+/-- Atlas table cell `so_degrees_16_to_21.n14_i21`: Five groups of $\operatorname{SO}(n)$ in degrees $16$ to $21$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/4. See https://spheres.konradvoelkel.com/so/t/so_degrees_16_to_21/ -/
 theorem so_degrees_16_to_21.n14_i21 :
@@ -1804,5 +1784,115 @@ theorem so_degree_21.n11_i21 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degree_21.n11_i21
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i19  sha256:d7372a9a99b6fced
+/-- Atlas table cell `kachi_mukai_2000_so.n10_i19`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n10_i19 :
+    Nonempty (Additive (SOPi 10 19) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n10_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i20  sha256:d4d5e7108f43bad0
+/-- Atlas table cell `kachi_mukai_2000_so.n10_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/2. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n10_i20 :
+    Nonempty (Additive (SOPi 10 20) ≃+ ZMod 504 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n10_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i19  sha256:b492aee50035893f
+/-- Atlas table cell `kachi_mukai_2000_so.n11_i19`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n11_i19 :
+    Nonempty (Additive (SOPi 11 19) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n11_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i20  sha256:13806ab54f9ddb6b
+/-- Atlas table cell `kachi_mukai_2000_so.n11_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n11_i20 :
+    Nonempty (Additive (SOPi 11 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n11_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i19  sha256:4792e14aaa1b2e41
+/-- Atlas table cell `kachi_mukai_2000_so.n12_i19`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n12_i19 :
+    Nonempty (Additive (SOPi 12 19) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n12_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i20  sha256:0d3084547512a0cc
+/-- Atlas table cell `kachi_mukai_2000_so.n12_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n12_i20 :
+    Nonempty (Additive (SOPi 12 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n12_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i19  sha256:a48749306a2f087e
+/-- Atlas table cell `kachi_mukai_2000_so.n13_i19`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n13_i19 :
+    Nonempty (Additive (SOPi 13 19) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n13_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i20  sha256:aaed7ded52b6ff30
+/-- Atlas table cell `kachi_mukai_2000_so.n13_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n13_i20 :
+    Nonempty (Additive (SOPi 13 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n13_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i19  sha256:07a4ffb3cb540b00
+/-- Atlas table cell `kachi_mukai_2000_so.n14_i19`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/4. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n14_i19 :
+    Nonempty (Additive (SOPi 14 19) ≃+ ℤ × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n14_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i20  sha256:e3474b969396d260
+/-- Atlas table cell `kachi_mukai_2000_so.n14_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n14_i20 :
+    Nonempty (Additive (SOPi 14 20) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n14_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n15_i20  sha256:6c14b77ac285818d
+/-- Atlas table cell `kachi_mukai_2000_so.n15_i20`: $\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/ -/
+theorem kachi_mukai_2000_so.n15_i20 :
+    Nonempty (Additive (SOPi 15 20) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mukai_2000_so.n15_i20
 
 end AtlasOfSpheres.ClassicalSO
