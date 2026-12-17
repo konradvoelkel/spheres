@@ -10,7 +10,7 @@ namespace AtlasOfSpheres
 universe u v u' v'
 
 /-- **A map from the boundary of a cube into a contractible space extends over the cube.** -/
-theorem exists_extension_cubeBoundary {N : Type} [Finite N] {W : Type*} [TopologicalSpace W]
+theorem exists_extension_cubeBoundary_contractible {N : Type} [Finite N] {W : Type*} [TopologicalSpace W]
     [ContractibleSpace W] (g : C(Cube.boundary N, W)) :
     ∃ G : C(N → I, W), ∀ z : Cube.boundary N, G z = g z := by
   obtain ⟨c, ⟨Hh⟩⟩ := (contractible_iff_id_nullhomotopic W).1 inferInstance
@@ -116,7 +116,7 @@ theorem IsCartesianUpTo.exists_extension {f' : C(X', Y')} {f : C(X, Y)} {a : C(X
   have hend (w : MappingPathSpace f') (hw : MappingPathSpace.endpoint f' w = y') :
       MappingPathSpace.endpoint f (MappingPathSpace.map a b h w) = b y' := by
     rw [← hw]; rfl
-  obtain ⟨G, hG⟩ := exists_extension_cubeBoundary (N := Fin i)
+  obtain ⟨G, hG⟩ := exists_extension_cubeBoundary_contractible (N := Fin i)
     (W := hoFibre f (b y'))
     ⟨fun z ↦ ⟨MappingPathSpace.map a b h (ψ' z), hend _ (hψ' z)⟩, by fun_prop⟩
   obtain ⟨-, Ψ', -, h₂, -, h₄, -⟩ := H i hi (.const _ (b y')) (.const _ y')
