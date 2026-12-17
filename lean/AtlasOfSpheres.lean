@@ -187,10 +187,13 @@ import AtlasOfSpheres.C2Unstable.Families
 import AtlasOfSpheres.C2Unstable.Rules
 import AtlasOfSpheres.ClassicalSO.Families
 import AtlasOfSpheres.ClassicalSO.Rules
+import AtlasOfSpheres.ClassicalSO.Tables
 import AtlasOfSpheres.ClassicalSU.Families
 import AtlasOfSpheres.ClassicalSU.Rules
+import AtlasOfSpheres.ClassicalSU.Tables
 import AtlasOfSpheres.ClassicalSp.Families
 import AtlasOfSpheres.ClassicalSp.Rules
+import AtlasOfSpheres.ClassicalSp.Tables
 import AtlasOfSpheres.ClassicalStable.Entries
 import AtlasOfSpheres.ClassicalStable.Families
 import AtlasOfSpheres.ClassicalStable.Rules

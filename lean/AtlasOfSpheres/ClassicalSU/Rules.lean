@@ -21,4 +21,24 @@ theorem su_stable_zero (n i : ℤ) (h : i ≥ 1 ∧ i < 2 * n ∧ (i % 2 = 0 ∨
   sorry
 -- ATLAS-STUB-END: su_stable_zero
 
+-- ATLAS-STUB-BEGIN: su_2n_plus_1_zero  sha256:30fb42a7de1a95e2
+/-- Atlas vanishing rule `su_2n_plus_1_zero`: $\pi_{2n+1}(\operatorname{SU}(n))=0$ for odd $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/su/r/su_2n_plus_1_zero/ -/
+theorem su_2n_plus_1_zero (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ i = (2 * n) + 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_1_zero
+
+-- ATLAS-STUB-BEGIN: su_2n_plus_3_zero  sha256:b8d2516542817bfe
+/-- Atlas vanishing rule `su_2n_plus_3_zero`: $\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/su/r/su_2n_plus_3_zero/ -/
+theorem su_2n_plus_3_zero (n i : ℤ) (h : n ≥ 3 ∧ n % 4 = 3 ∧ n % 3 ≠ 0 ∧ i = (2 * n) + 3) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_2n_plus_3_zero
+
 end AtlasOfSpheres.ClassicalSU

@@ -4595,3 +4595,26 @@ the text layer of arXiv:2610.28447v4.
 | Mimura–Toda 1991, Ch. IV | (6.12) (p. 216); proof of Corollary 6.14 (p. 218) | the homotopy sequence of $G(n)\to G(n+1)\to S^{d(n+1)-1}$ | `eval_su`, `eval_so`, `eval_sp`, `su_fibration`, `so_fibration`, `sp_fibration` |
 | Mimura–Toda 1991, Ch. IV | 6.17 (p. 218) | for $k>1$ the groups $\pi_k$ of Sp(1), SU(2), SO(3) agree, of Sp(2) and SO(5), of SU(4) and SO(6) | `su2_is_s3`, `spin_cover_sp`, `spin_cover_su`, `spin_cover_sp_iso`, `spin_cover_su_iso` |
 | Yang et al. 2026 (v4) | §5.3 (p. 41), §5.4 (p. 42), §1.1 (p. 2) | J as the map $\operatorname{SO}(n)\to\Omega^nS^n$ up to translation and sign; the two products; $\operatorname{SO}(2)\cong S^1$ | `j_homomorphism`, `so4_splitting`, `so8_splitting`, `so2_circle` |
+
+## Log, 2026-12-17 (Claude, the groups of SU(n), SO(n) and Sp(n) to degree 23)
+
+All read on page images of scans; the text layers garble exponents and indices. SHA-256 (first 16 digits): Bott 1958 `4ce32fb96ce7dead`, Bott
+1959 `e7bcf9c0f1dae70c`, Kervaire 1960 `a26ce467abca3159`, Mimura–Toda 1964 `775ff7c84e1d51d4`, Mimura 1967 `fe4f687d855a48b7`, Toda 1960
+`90186f6f42bb7980`.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bott 1959 | Corollary to Theorem II, (1.5) (pp. 314–315) | the periods 2 and 4 + 4 of the stable groups, with the table of one period | `su_stable_zero`, `su_stable_z`, `so_stable_zero`, `so_stable_z`, `so_stable_z2`, `sp_stable_zero`, `sp_stable_z`, `sp_stable_z2` |
+| Bott 1958 | Theorem 5, (8.2) and its proof (p. 56) | $\pi_{2n-1}(\Omega\operatorname{SU}(n))=\mathbb{Z}/n!=\pi_{2n}(U(n))$ | `su_2n` |
+| Toda 1960 | p. 1103 | $\pi_{2n}(\operatorname{SU}(n))\approx Z_{n!}$ | `su_2n` |
+| Mimura–Toda 1991, Ch. IV | Theorem 6.13 (3), Corollary 6.14 (pp. 216–218) | $\pi_{2n}(U(n))$, $\pi_{4n+2}(\operatorname{Sp}(n))$, $\pi_{n-1}(\operatorname{SO}(n))$; two misprints for $\operatorname{Sp}$ | `su_2n`, `sp_4n_plus_2_even`, `sp_4n_plus_2_odd`, `kervaire_1960_so`; errata `mimura_toda_1991_thm_6_13_3`, `mimura_toda_1991_cor_6_14_3` |
+| Mimura–Toda 1991, Ch. IV | Remark 6.16 (p. 218) | $\pi_{2n+1}$, $\pi_{2n+2}$, $\pi_{2n+3}$ of $U(n)$, $n\geq3$, stated without proof | `su_2n_plus_1`, `su_2n_plus_1_zero`, `su_2n_plus_2_even`, `su_2n_plus_2_odd`, `su_2n_plus_3_even`, `su_2n_plus_3_odd`, `su_2n_plus_3_zero` |
+| Kervaire 1960 | the tables on pp. 161 and 162 | $\pi_{m+r}(U(m))$ for $r=1,2$; $\pi_{m+r}(\operatorname{SO}(m))$ for $-1\leq r\leq4$, by $m$ modulo 8 and for $m=3,\dots,7$; three groups up to a factor $d\in\{1,2\}$ | `su_2n_plus_1` and the next three, `kervaire_1960_so`, `so_degree_14` |
+| Mimura–Toda 1964 | §1, the table (p. 217) | $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$ in degrees 3 to 23 | `mimura_toda_1964_su`, `mimura_toda_1964_sp`; erratum `mimura_toda_1964_su3_fibre` |
+| Mimura 1967 | §1, the table (p. 132) and p. 133 | $\operatorname{Spin}(7)$, $\operatorname{Spin}(9)$ in degrees 1 to 23; degree 23 up to an extension | `mimura_1967_so`, `kervaire_1960_so`, `so_degree_14` |
+| Ôguchi 1964 (scan) | Theorems (6.6), (6.11), (7.2), (7.6), (7.10) (pp. 95–103) | 2-primary components of $\pi_k(U_n)$, $14\leq k\leq22$, $n\geq5$ | `oguchi_1964_unitary`; erratum `oguchi_1964_thm_7_6_bound` |
+| Yang et al. 2026 (v4, text layer) | Theorem 8.1.1 (pp. 66–67) | $\pi_{23}(\operatorname{SO}(n))$ localized at 2, all $n$ | `yang_2026_so_23`, `mimura_1967_so` |
+
+Cross-checks by the validator: the fibre sequences (E096), the coverings and the two products (W065), no conflict; where Kervaire and Mimura
+both have a group ($n=7,9$), they agree. Not at hand: Mimura–Toda, *Homotopy groups of symplectic groups* (1964); Kachi (1968); Lundell (1992);
+Matsunaga (1961).

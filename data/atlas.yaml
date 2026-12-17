@@ -78,8 +78,8 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
       $\operatorname{U}(n)$.
-    bases: [integral]
-    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 15}
+    bases: [integral, two_primary]
+    display: {n_min: 2, n_max: 12, i_min: 1, i_max: 23}
   - id: classical_so
     label: Rotation groups
     kind: classical_so
@@ -87,15 +87,15 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
       $\operatorname{Spin}(n)$.
-    bases: [integral]
-    display: {n_min: 2, n_max: 17, i_min: 1, i_max: 15}
+    bases: [integral, two_primary]
+    display: {n_min: 2, n_max: 25, i_min: 1, i_max: 23}
   - id: classical_sp
     label: Symplectic groups
     kind: classical_sp
     path: sp
     description: Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity.
     bases: [integral]
-    display: {n_min: 1, n_max: 4, i_min: 1, i_max: 15}
+    display: {n_min: 1, n_max: 6, i_min: 1, i_max: 23}
 vocabularies:
   bases:
     - id: perfect_field
@@ -4316,6 +4316,66 @@ references:
     pages: 823–871
     arxiv: '1307.6596'
     note: 'Read as arXiv v2: the introduction and Proposition 5.4 ($\eta\nu=0$, stably).'
+  - id: Bott1958
+    type: article
+    authors: [Raoul Bott]
+    title: The space of loops on a Lie group
+    year: 1958
+    venue: Michigan Mathematical Journal
+    volume: '5'
+    pages: 35–61
+    doi: 10.1307/mmj/1028998010
+    note: Read on the page images of a scan without text layer; §8 (pp. 52–56) computes the homotopy of the unitary groups.
+  - id: Bott1959
+    type: article
+    authors: [Raoul Bott]
+    title: The stable homotopy of the classical groups
+    year: 1959
+    venue: Annals of Mathematics
+    volume: '70'
+    pages: 313–337
+    doi: 10.2307/1970106
+    note: Read in the JSTOR scan, pp. 313–315 (the statements); the proofs were not read.
+  - id: Kervaire1960
+    type: article
+    authors: [Michel A. Kervaire]
+    title: Some nonstable homotopy groups of Lie groups
+    year: 1960
+    venue: Illinois Journal of Mathematics
+    volume: '4'
+    pages: 161–169
+    doi: 10.1215/ijm/1255455861
+    note: Read on the page images of pp. 161–162, where the tables are. The paper writes $Z_q$ for the cyclic group of order $q$.
+  - id: MimuraToda1964
+    type: article
+    authors: [Mamoru Mimura, Hirosi Toda]
+    title: Homotopy groups of $\mathrm{SU}(3)$, $\mathrm{SU}(4)$ and $\mathrm{Sp}(2)$
+    year: 1964
+    venue: Journal of Mathematics of Kyoto University
+    volume: '3'
+    pages: 217–250
+    doi: 10.1215/kjm/1250524818
+    note: Read on the page image of p. 217, which has the table of results; the proofs (§§4–6) were not read.
+  - id: Mimura1967
+    type: article
+    authors: [Mamoru Mimura]
+    title: The homotopy groups of Lie groups of low rank
+    year: 1967
+    venue: Journal of Mathematics of Kyoto University
+    volume: '6'
+    pages: 131–176
+    doi: 10.1215/kjm/1250524375
+    note: Read on the page images of pp. 131–133, which have the table of results; the proofs were not read.
+  - id: Oguchi1964
+    type: article
+    authors: [Kunio Ôguchi]
+    title: >-
+      Generators of 2-primary components of homotopy groups of spheres, unitary groups and symplectic groups
+    year: 1964
+    venue: Journal of the Faculty of Science, University of Tokyo, Section I
+    volume: '11'
+    pages: 65–111
+    note: Read on the page images of a scan, pp. 95–98 and 100–103 (§§6–7, the unitary groups). All groups there are 2-primary components.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5042,13 +5102,14 @@ rules:
       $S^{2n+1}$; Bott's theorem gives the limit.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: so_stable_zero
     atlas: classical_so
@@ -5064,13 +5125,14 @@ rules:
       $S^{n}$; Bott's theorem gives the limit.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: sp_stable_zero
     atlas: classical_sp
@@ -5086,13 +5148,14 @@ rules:
       $S^{4n+3}$; Bott's theorem gives the limit.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: so2_circle_zero
     atlas: classical_so
@@ -5163,6 +5226,45 @@ rules:
       date: '2026-12-17'
       note: >-
         The theorem read on the page image of p. 213, the preprint in its text layer.
+    added: '2026-12-17'
+  - id: su_2n_plus_1_zero
+    atlas: classical_su
+    title: '$\pi_{2n+1}(\operatorname{SU}(n))=0$ for odd $n$'
+    kind: vanishing
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 1
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{2n+1}(\operatorname{SU}(n))=0$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1', note: 'm is the atlas’s n'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', role: confirmation, note: 'stated without proof, for n ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
+    added: '2026-12-17'
+  - id: su_2n_plus_3_zero
+    atlas: classical_su
+    title: '$\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$'
+    kind: vanishing
+    where: n >= 3 and n % 4 == 3 and n % 3 != 0 and i == 2*n + 3
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_{2n+3}(\operatorname{SU}(n))=0$ for $n\equiv7,11\pmod{12}$, where $\gcd(n+3,24)/2=1$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', note: 'stated without proof, for n ≥ 3, with d(n) = gcd(n(3n + 1), 24)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 218; the formula as in `su_2n_plus_3_odd`.
     added: '2026-12-17'
 map_rules:
   - id: bousfield_kan_completion
@@ -11699,13 +11801,14 @@ families:
       $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ for $1\leq i<2n$ and $i\geq3$ odd.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: so_stable_z
     atlas: classical_so
@@ -11724,13 +11827,14 @@ families:
       $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ for $1\leq i<n-1$ and $i\equiv3\pmod4$.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: so_stable_z2
     atlas: classical_so
@@ -11749,13 +11853,14 @@ families:
       $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ for $1\leq i<n-1$ and $i\equiv0,1\pmod8$.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: sp_stable_z
     atlas: classical_sp
@@ -11774,13 +11879,14 @@ families:
       $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ for $1\leq i<4n+2$ and $i\equiv3\pmod4$.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: sp_stable_z2
     atlas: classical_sp
@@ -11799,13 +11905,14 @@ families:
       $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for $1\leq i<4n+2$ and $i\equiv4,5\pmod8$.
     techniques: []
     citations:
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+        Mimura–Toda read on the page images of the DjVu scan (AMS 1991), pp. 211–218; Bott in the JSTOR scan, pp. 313–315.
     added: '2026-12-17'
   - id: so2_circle
     atlas: classical_so
@@ -11831,6 +11938,213 @@ families:
       date: '2026-12-17'
       note: >-
         Both read: the preprint in its text layer, the book on the page image of p. 215.
+    added: '2026-12-17'
+  - id: su_2n
+    atlas: classical_su
+    title: '$\pi_{2n}(\operatorname{SU}(n))$ is cyclic of order $n!$'
+    params: [n, i]
+    where: n >= 2 and i == 2*n
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n)}', plain: 'Z/@{factorial(n)}'}
+    statement: >-
+      $\pi_{2n}(\operatorname{SU}(n))\cong\mathbb{Z}/n!$.
+    techniques: []
+    citations:
+      - {ref: Bott1958, locator: 'Theorem 5, (8.2), proved on p. 56', role: original, note: 'π_2n(U(n)) = Z/n!Z'}
+      - {ref: Toda1960, locator: p. 1103 (before Lemma 2), role: confirmation, note: 'another proof'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (2) (pp. 217–218)', role: confirmation}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Each read on the page images: Bott p. 56, Toda p. 1103, Mimura–Toda pp. 217–218.
+    added: '2026-12-17'
+  - id: su_2n_plus_1
+    atlas: classical_su
+    title: '$\pi_{2n+1}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 2*n + 1
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{2n+1}(\operatorname{SU}(n))\cong\mathbb{Z}/2$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1', note: 'm is the atlas’s n'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', role: confirmation, note: 'stated without proof, for n ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
+    added: '2026-12-17'
+  - id: su_2n_plus_2_even
+    atlas: classical_su
+    title: '$\pi_{2n+2}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and i == 2*n + 2
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+1)}\oplus\mathbb{Z}/2', plain: 'Z/@{factorial(n+1)} + Z/2'}
+    statement: >-
+      $\pi_{2n+2}(\operatorname{SU}(n))\cong\mathbb{Z}/(n+1)!\oplus\mathbb{Z}/2$ for even $n\geq4$.
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 2', note: 'm is the atlas’s n'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', role: confirmation, note: 'stated without proof, for n ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
+    added: '2026-12-17'
+  - id: su_2n_plus_2_odd
+    atlas: classical_su
+    title: '$\pi_{2n+2}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and i == 2*n + 2
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+1)//2}', plain: 'Z/@{factorial(n+1)//2}'}
+    statement: >-
+      $\pi_{2n+2}(\operatorname{SU}(n))$ is cyclic of order $(n+1)!/2$ for odd $n\geq3$.
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 2', note: 'm is the atlas’s n'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', role: confirmation, note: 'stated without proof, for n ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Kervaire read on the page image of p. 161, Mimura–Toda on that of p. 218.
+    added: '2026-12-17'
+  - id: su_2n_plus_3_even
+    atlas: classical_su
+    title: '$\pi_{2n+3}(\operatorname{SU}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 4 and n % 2 == 0 and i == 2*n + 3
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n)}', plain: 'Z/@{gcd24(n)}'}
+    statement: >-
+      $\pi_{2n+3}(\operatorname{SU}(n))$ is cyclic of order $\gcd(n,24)$ for even $n\geq4$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', note: 'stated without proof, for n ≥ 3, with d(n) = gcd(n(3n + 1), 24)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 218. For even $n$ the book's $d(n)$ is $\gcd(n,24)$, since $3n+1$ is prime to 24 (it is odd, and 1 modulo 3).
+    added: '2026-12-17'
+  - id: su_2n_plus_3_odd
+    atlas: classical_su
+    title: '$\pi_{2n+3}(\operatorname{SU}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 3 and n % 2 == 1 and (n % 4 == 1 or n % 3 == 0) and i == 2*n + 3
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{gcd24(n+3)//2}', plain: 'Z/@{gcd24(n+3)//2}'}
+    statement: >-
+      $\pi_{2n+3}(\operatorname{SU}(n))$ is cyclic of order $\gcd(n+3,24)/2$ for odd $n\geq3$; it is $0$ where that is $1$ (`su_2n_plus_3_zero`).
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Remark 6.16 (p. 218)', note: 'stated without proof, for n ≥ 3, with d(n) = gcd(n(3n + 1), 24)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 218. For odd $n$ the book's $d(n)=\gcd(n(3n+1),24)$ is $\gcd(n+3,24)$: $3(n+3)-(3n+1)=8$ for the prime 2, and modulo 3 both are $n$.
+    added: '2026-12-17'
+  - id: sp_4n_plus_2_even
+    atlas: classical_sp
+    title: '$\pi_{4n+2}(\operatorname{Sp}(n))$ for even $n$'
+    params: [n, i]
+    where: n >= 2 and n % 2 == 0 and i == 4*n + 2
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(2*n+1)}', plain: 'Z/@{factorial(2*n+1)}'}
+    statement: >-
+      $\pi_{4n+2}(\operatorname{Sp}(n))\cong\mathbb{Z}/(2n+1)!$ for even $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) with its proof (p. 218)', note: 'printed for π_(4n−2)(Sp(n)), a misprint for π_(4n+2) (erratum mimura_toda_1991_cor_6_14_3)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.13 (3) with its proof (pp. 216–217)', note: 'the image of π_(4n+3)(Sp(n + 1)) in π_(4n+3)(S^(4n+3)); one factorial is misprinted (erratum mimura_toda_1991_thm_6_13_3)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 216–218, with the correction of two misprints. The cases $n=1$ ($\mathbb{Z}/12=\pi_6(S^3)$) and $n=2$ ($\mathbb{Z}/120$, Mimura–Toda 1964) agree.
+    added: '2026-12-17'
+  - id: sp_4n_plus_2_odd
+    atlas: classical_sp
+    title: '$\pi_{4n+2}(\operatorname{Sp}(n))$ for odd $n$'
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i == 4*n + 2
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{2*factorial(2*n+1)}', plain: 'Z/@{2*factorial(2*n+1)}'}
+    statement: >-
+      $\pi_{4n+2}(\operatorname{Sp}(n))\cong\mathbb{Z}/2(2n+1)!$ for odd $n$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) with its proof (p. 218)', note: 'printed for π_(4n−2)(Sp(n)), a misprint for π_(4n+2) (erratum mimura_toda_1991_cor_6_14_3)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.13 (3) with its proof (pp. 216–217)', note: 'the image of π_(4n+3)(Sp(n + 1)) in π_(4n+3)(S^(4n+3)); one factorial is misprinted (erratum mimura_toda_1991_thm_6_13_3)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 216–218, with the correction of two misprints. The cases $n=1$ ($\mathbb{Z}/12=\pi_6(S^3)$) and $n=2$ ($\mathbb{Z}/120$, Mimura–Toda 1964) agree.
     added: '2026-12-17'
 tables:
   - id: toda_unstable_table
@@ -16175,6 +16489,440 @@ tables:
       - {target: {n: 33}, source: {i: 106}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 35}, source: {i: 108}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
     localization: {kind: completion, at: 3}
+  - id: mimura_toda_1964_su
+    atlas: classical_su
+    title: '$\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ up to degree 23 (Mimura–Toda 1964)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $3\leq i\leq23$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1964, locator: '§1, the table (p. 217); Theorems 4.1 and 6.1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        All 42 groups read on the page image of p. 217; the text layer garbles several. The theorems with the generators were not read.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 3}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 3}, source: {i: 6}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 3}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 8}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 3}, source: {i: 9}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 3}, source: {i: 10}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 3}, source: {i: 11}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 3}, source: {i: 12}, value: {latex: '\mathbb{Z}/60', plain: 'Z/60'}}
+      - {target: {n: 3}, source: {i: 13}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 3}, source: {i: 14}, value: {latex: '\mathbb{Z}/84\oplus\mathbb{Z}/2', plain: 'Z/84 + Z/2'}}
+      - {target: {n: 3}, source: {i: 15}, value: {latex: '\mathbb{Z}/36', plain: 'Z/36'}}
+      - {target: {n: 3}, source: {i: 16}, value: {latex: '\mathbb{Z}/252\oplus\mathbb{Z}/6', plain: 'Z/252 + Z/6'}}
+      - {target: {n: 3}, source: {i: 17}, value: {latex: '\mathbb{Z}/30\oplus\mathbb{Z}/2', plain: 'Z/30 + Z/2'}}
+      - {target: {n: 3}, source: {i: 18}, value: {latex: '\mathbb{Z}/30\oplus\mathbb{Z}/6', plain: 'Z/30 + Z/6'}}
+      - {target: {n: 3}, source: {i: 19}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6', plain: 'Z/12 + Z/6'}}
+      - {target: {n: 3}, source: {i: 20}, value: {latex: '\mathbb{Z}/60\oplus\mathbb{Z}/6', plain: 'Z/60 + Z/6'}}
+      - {target: {n: 3}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 3}, source: {i: 22}, value: {latex: '\mathbb{Z}/66\oplus\mathbb{Z}/2', plain: 'Z/66 + Z/2'}}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {n: 4}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 10}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/2'}}
+      - {target: {n: 4}, source: {i: 11}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 4}, source: {i: 12}, value: {latex: '\mathbb{Z}/60', plain: 'Z/60'}}
+      - {target: {n: 4}, source: {i: 13}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 4}, source: {i: 14}, value: {latex: '\mathbb{Z}/1680\oplus\mathbb{Z}/2', plain: 'Z/1680 + Z/2'}}
+      - {target: {n: 4}, source: {i: 15}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/2', plain: 'Z/72 + Z/2'}}
+      - {target: {n: 4}, source: {i: 16}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/504 + (Z/2)^4'}}
+      - {target: {n: 4}, source: {i: 17}, value: {latex: '\mathbb{Z}/40\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/40 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 18}, value: {latex: '\mathbb{Z}/2520\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/2520 + Z/12 + Z/2'}}
+      - {target: {n: 4}, source: {i: 19}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 4}, source: {i: 20}, value: {latex: '\mathbb{Z}/60\oplus\mathbb{Z}/2', plain: 'Z/60 + Z/2'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/2640\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/2640 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
+  - id: mimura_toda_1964_sp
+    atlas: classical_sp
+    title: '$\operatorname{Sp}(2)$ up to degree 23 (Mimura–Toda 1964)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{Sp}(2))$ for $3\leq i\leq23$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1964, locator: '§1, the table (p. 217); Theorems 5.1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        All 21 groups read on the page image of p. 217.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 2}, source: {i: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 2}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 10}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {n: 2}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 13}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 2}, source: {i: 14}, value: {latex: '\mathbb{Z}/1680', plain: 'Z/1680'}}
+      - {target: {n: 2}, source: {i: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 17}, value: {latex: '\mathbb{Z}/40', plain: 'Z/40'}}
+      - {target: {n: 2}, source: {i: 18}, value: {latex: '\mathbb{Z}/2520\oplus\mathbb{Z}/2', plain: 'Z/2520 + Z/2'}}
+      - {target: {n: 2}, source: {i: 19}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 21}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/2'}}
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/5280\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/5280 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: kervaire_1960_so
+    atlas: classical_so
+    title: '$\pi_{n+r}(\operatorname{SO}(n))$ for $-1\leq r\leq4$ (Kervaire 1960)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{n+r}(\operatorname{SO}(n))$ for $-1\leq r\leq4$. For $n\geq8$ the group depends on $r$ and on $n$ modulo $8$ only; the cells here are those with $n+r\leq23$. Three of the $48$ classes are known there only up to an undetermined $d\in\{1,2\}$, which may depend on $n$, and have no cell here: $\pi_{n+2}$ for $n\equiv4$ is $\mathbb{Z}/4\oplus\mathbb{Z}/24d$, and $\pi_{n+3}$ for $n\equiv3$ and $\pi_{n+4}$ for $n\equiv2\pmod8$ are $\mathbb{Z}/8d$. In degree $14$ the fibre sequences give $d=1$ (`so_degree_14`).
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (1) (p. 217)', role: confirmation, note: 'r = −1'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: confirmation, note: 'n = 7 and n = 9'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both tables read on the page images; the cells for $n\geq8$ are written out by script from the residue classes.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 3}, source: {i: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 3}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 3}, source: {i: 6}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 3}, source: {i: 7}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '(\mathbb{Z}/12)^{2}', plain: '(Z/12)^2'}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 5}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 5}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 5}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/2'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8', plain: 'Z/24 + Z/8'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 9}, source: {i: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 9}, source: {i: 10}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 9}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 9}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 10}, source: {i: 9}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 10}, source: {i: 10}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 10}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 10}, source: {i: 12}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 10}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 11}, source: {i: 10}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 11}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 11}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 11}, source: {i: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 12}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 12}, source: {i: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 12}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 13}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 13}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 14}, source: {i: 13}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 14}, source: {i: 14}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 14}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 14}, source: {i: 16}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 14}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 14}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 15}, source: {i: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 15}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 15}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 15}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 15}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 15}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 16}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 16}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 18}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8', plain: 'Z/24 + Z/8'}}
+      - {target: {n: 16}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 16}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 17}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 17}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 17}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 17}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 17}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 17}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 18}, source: {i: 17}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 18}, source: {i: 18}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 18}, source: {i: 19}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 18}, source: {i: 20}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 18}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 19}, source: {i: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 19}, source: {i: 19}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 19}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 19}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 20}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+      - {target: {n: 20}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 21}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 21}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 21}, source: {i: 22}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 21}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 22}, source: {i: 21}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 22}, source: {i: 22}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 22}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 23}, source: {i: 22}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 23}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 24}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}}
+  - id: mimura_1967_so
+    atlas: classical_so
+    title: '$\operatorname{SO}(7)$ and $\operatorname{SO}(9)$ up to degree 23 (Mimura 1967)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SO}(7))$ and $\pi_i(\operatorname{SO}(9))$ for $2\leq i\leq23$; the cells with $n-1\leq i\leq n+4$ are in `kervaire_1960_so`, where the two papers agree. The paper has them for ${\operatorname{Spin}}(7)$ and ${\operatorname{Spin}}(9)$. In degree $23$ it leaves one summand of order $4$ open, which Yang, Hirato, Lee, Miyauchi, Mukai and Ohara find cyclic.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: '∞ is Z, n is Z/n, (2)^k the sum of k copies of Z/2; G = 4 or (2)²'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, p. 66)', note: 'the 2-primary groups in degree 23, with the extension'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        All groups read on the page image of p. 132, the degree 23 also in the text layer of the preprint (v4, p. 66).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 7}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '\mathbb{Z}/2520\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/2520 + Z/8 + Z/2'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/8)^2 + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/945\oplus\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/945 + Z/16 + Z/8 + Z/2'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/10395\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/10395 + (Z/8)^2 + (Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}, note: 'Mimura leaves the summand Z/4 as "4 or (2)²"; Yang et al., Theorem 8.1.1, find Z/4'}
+      - {target: {n: 9}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 9}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 9}, source: {i: 14}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 9}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 9}, source: {i: 17}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 9}, source: {i: 18}, value: {latex: '\mathbb{Z}/2835\oplus\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/2835 + Z/16 + Z/8 + Z/2'}}
+      - {target: {n: 9}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 9}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 9}, source: {i: 21}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 9}, source: {i: 22}, value: {latex: '\mathbb{Z}/1247400\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/1247400 + Z/8 + (Z/2)^2'}, note: 'the first summand is printed 11!/32'}
+      - {target: {n: 9}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}, note: 'Mimura leaves the summand Z/4 as "4 or (2)²"; Yang et al., Theorem 8.1.1, find Z/4'}
+  - id: oguchi_1964_unitary
+    atlas: classical_su
+    title: '2-primary components for $\operatorname{SU}(5)$ to $\operatorname{SU}(11)$ (Ôguchi 1964)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_i(\operatorname{SU}(n))$ for $5\leq n\leq11$ and $i\leq22$, beyond the range of Mimura–Toda's $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$. The paper writes $Z$ for an infinite cyclic group; the atlas writes $\mathbb{Z}_2$, the group completed at 2.
+    techniques: []
+    citations:
+      - {ref: Oguchi1964, locator: 'Theorems (6.6) (pp. 95–96), (6.11) (p. 98), (7.2) (p. 100), (7.6) (pp. 101–102), (7.10) (p. 103)', note: 'π_k(U_n), which is π_k(SU(n)) for k ≥ 2; π_17(U_5) corrects the author’s earlier formula (6.1), as a footnote says'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Every group read on 200 dpi page images. For $i\leq2n+3$ they agree with the general formulas (`su_2n` to `su_2n_plus_3_odd`).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 5}, source: {i: 14}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 5}, source: {i: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 16}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: 'Z/2 + Z/16'}}
+      - {target: {n: 5}, source: {i: 17}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 5}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 5}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 20}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}}
+      - {target: {n: 5}, source: {i: 21}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 5}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/32', plain: 'Z/32'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + (Z/2)^2'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '\mathbb{Z}/64', plain: 'Z/64'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/32', plain: 'Z/32'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/2', plain: 'Z/128 + Z/2'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/2', plain: 'Z/128 + Z/2'}}
+      - {target: {n: 9}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 9}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 17}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 9}, source: {i: 18}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 9}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 20}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 9}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 9}, source: {i: 22}, value: {latex: '\mathbb{Z}/128', plain: 'Z/128'}}
+      - {target: {n: 10}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 10}, source: {i: 19}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 10}, source: {i: 20}, value: {latex: '\mathbb{Z}/256', plain: 'Z/256'}}
+      - {target: {n: 10}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 10}, source: {i: 22}, value: {latex: '\mathbb{Z}/256\oplus\mathbb{Z}/2', plain: 'Z/256 + Z/2'}}
+      - {target: {n: 11}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 11}, source: {i: 21}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 11}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+  - id: so_degree_14
+    atlas: classical_so
+    title: '$\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{14}(\operatorname{SO}(10))\cong\pi_{14}(\operatorname{SO}(11))\cong\mathbb{Z}/8$ and $\pi_{14}(\operatorname{SO}(12))\cong\mathbb{Z}/4\oplus\mathbb{Z}/24$. Kervaire has them as $\mathbb{Z}/8d$ and $\mathbb{Z}/4\oplus\mathbb{Z}/24d$ with $d\in\{1,2\}$; the atlas settles $d=1$ by the fibre sequences `so_fibration`. Since $\pi_{14}(S^9)=0$, $\pi_{14}(\operatorname{SO}(10))$ is a quotient of $\pi_{14}(\operatorname{SO}(9))=\mathbb{Z}/8\oplus\mathbb{Z}/2$, so cyclic only with order at most $8$. Since $\pi_{15}(S^{10})=\pi_{14}(S^{10})=0$, $\pi_{14}(\operatorname{SO}(11))$ is the same group. For $n=12$, $\pi_{15}(S^{11})=0$, and counting orders from $\pi_{14}(\operatorname{SO}(11))$ down to $\pi_{12}(S^{11})$ shows that $\pi_{14}(\operatorname{SO}(12))\to\pi_{14}(S^{11})=\mathbb{Z}/24$ has image of index $2$, so the order is $8\cdot12=96$.
+    techniques: []
+    citations:
+      - {ref: Kervaire1960, locator: 'p. 161, the table, r = 2, 3, 4', note: 'the three groups up to d; also π_12 and π_13 of SO(11) and SO(12)'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both tables read on the page images. That $d=1$ is the atlas's own argument from them and the homotopy of spheres, not a statement of either paper.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 11}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 12}, source: {i: 14}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/24', plain: 'Z/4 + Z/24'}}
+  - id: yang_2026_so_23
+    atlas: classical_so
+    title: '2-primary components of $\pi_{23}(\operatorname{SO}(n))$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{23}(\operatorname{SO}(n))$ for $3\leq n\leq25$. The paper localizes at 2; the atlas writes $\mathbb{Z}_2$, the group completed at 2, for $\mathbb{Z}_{(2)}$.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', note: 'with generators; degrees 24 to 29 are in the chapters after it'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read in the text layer of arXiv:2610.28447v4.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 5}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/8 + (Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: '(Z/2)^5 + Z/4'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{9}\oplus\mathbb{Z}/4', plain: '(Z/2)^9 + Z/4'}}
+      - {target: {n: 9}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 10}, source: {i: 23}, value: {latex: '\mathbb{Z}/32\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + (Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 13}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 14}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 15}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z_2 + (Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z_2 + (Z/2)^5'}}
+      - {target: {n: 17}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z_2 + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z_2 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 20}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 21}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 22}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 23}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 24}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}_{2}', plain: 'Z_2 + Z_2'}}
+      - {target: {n: 25}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -24873,6 +25621,108 @@ errata:
       date: '2026-12-15'
       note: Read on the page image of arXiv 2503.19816v1, p. 29. The correction is the atlas's. On p. 3 the quadratic map is printed as $x\mapsto x^{-1}$ and should be $x\mapsto x^2$.
     added: '2026-12-15'
+  - id: mimura_toda_1991_thm_6_13_3
+    kind: misprint
+    title: 'Mimura–Toda, Topology of Lie groups, Theorem 6.13 (3): $2(2n-1)!$ should be $2(2n+1)!$'
+    statement: >-
+      For $\operatorname{Sp}(n+1)\to S^{4n+3}$ the theorem prints $2(2n-1)!$ as the degree of the image in $\pi_{4n+3}(S^{4n+3})$ for odd $n$. The proof gives $2(2n+1)!$, as for even $n$ without the factor $2$.
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.13 (3) (p. 216)', says: 'the degree is $2(2n-1)!$ for odd $n$'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) (p. 218)', says: 'the cokernel has order $2(2n+1)!$ for odd $n$'}
+    about:
+      - {atlas: classical_sp, target: {n: 1}, source: {i: 6}}
+      - {atlas: classical_sp, target: {n: 3}, source: {i: 14}}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=1$ the printed degree $2$ would give $\pi_6(S^3)$ of order $2$; it is $\mathbb{Z}/12$, and $12=2\cdot3!$.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) (p. 218)'}
+        - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186'}
+    atlas_choice: >-
+      The families `sp_4n_plus_2_odd` and `sp_4n_plus_2_even` use the corrected degrees.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 216–218.
+    added: '2026-12-17'
+  - id: mimura_toda_1991_cor_6_14_3
+    kind: misprint
+    title: 'Mimura–Toda, Topology of Lie groups, Corollary 6.14 (3): $\pi_{4n-2}$ should be $\pi_{4n+2}$'
+    statement: >-
+      The corollary prints $\pi_{4n-2}(\operatorname{Sp}(n))\cong\mathbb{Z}_{2(2n+1)!}$ for odd and $\mathbb{Z}_{(2n+1)!}$ for even $n$. Its proof computes $\pi_{d(n+1)-2}(G(n))$, which is $\pi_{4n+2}(\operatorname{Sp}(n))$ for $d=4$.
+    sources:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (3) (p. 218)', says: 'the groups are $\pi_{4n-2}(\operatorname{Sp}(n))$'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, proof of Corollary 6.14 (p. 218)', says: 'the sequence ends in $\pi_{d(n+1)-2}(G(n))$'}
+    about:
+      - {atlas: classical_sp, target: {n: 2}, source: {i: 10}}
+    resolution:
+      state: resolved
+      text: >-
+        The degree $4n-2$ is stable, where the group is $0$ or $\mathbb{Z}/2$; $\pi_{10}(\operatorname{Sp}(2))=\mathbb{Z}/120$ is $\mathbb{Z}/5!$.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. IV, proof of Corollary 6.14 (p. 218)'}
+    atlas_choice: >-
+      The families `sp_4n_plus_2_odd` and `sp_4n_plus_2_even` are in degree $4n+2$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 218.
+    added: '2026-12-17'
+  - id: mimura_toda_1964_su3_fibre
+    kind: misprint
+    title: 'Mimura–Toda, Homotopy groups of SU(3), SU(4) and Sp(2), p. 217: $\operatorname{SU}(3)/\operatorname{SU}(2)$ is $S^5$, not $S^3$'
+    statement: >-
+      The introduction prints $\operatorname{SU}(3)/\operatorname{SU}(2)=S^3$. The quotient is the unit sphere of $\mathbb{C}^3$, $S^5$.
+    sources:
+      - {ref: MimuraToda1964, locator: '§1 (p. 217)', says: '$SU(3)/SU(2)=S^3$'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 216)', says: '$SU(n+1)/SU(n)=S^{2n+1}$'}
+    about:
+      - {atlas: classical_su, target: {n: 3}, source: {i: 5}}
+    resolution:
+      state: resolved
+      text: >-
+        By dimension: $8-3=5$.
+      by:
+        - {ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 216)'}
+    atlas_choice: >-
+      The sequence `su_fibration` has $S^{2n+1}$ as base.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 217.
+    added: '2026-12-17'
+  - id: oguchi_1964_thm_7_6_bound
+    kind: misprint
+    title: 'Ôguchi, Generators of 2-primary components, Theorem (7.6): $n\geqq18$ should be $n\geqq8$'
+    statement: >-
+      Theorem (7.6) prints $\pi_{14}(U_n)=0$ for $n\geqq18$, in a list for $U_8$. The group is stable, hence $0$, from $n=8$ on.
+    sources:
+      - {ref: Oguchi1964, locator: 'Theorem (7.6) (p. 101)', says: '$\pi_{14}(U_n)=0$ for $n\geqq18$'}
+      - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) (pp. 314–315)', says: '$\pi_{2k}(U)=0$'}
+    about:
+      - {atlas: classical_su, target: {n: 8}, source: {i: 14}}
+    resolution:
+      state: resolved
+      text: >-
+        $\pi_{14}(\operatorname{SU}(n))$ is stable for $14<2n$, and the paper's own list for $n=7$ stops at $\pi_{14}(U_7)=Z_{16}$ (Theorem (7.2)).
+      by:
+        - {ref: Oguchi1964, locator: 'Theorems (7.2) and (7.6) (pp. 100–101)'}
+    atlas_choice: >-
+      The atlas takes the stable value (`su_stable_zero`).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of p. 101.
+    added: '2026-12-17'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

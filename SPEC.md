@@ -260,8 +260,8 @@ agrees for a positive divisor), and two functions of one argument, computed exac
 `adams_m(k)`, Adams' $m(2s)$ for the stem $k=4s-1$ (the denominator of $B_{2s}/4s$, so 24, 240, 504, 480, 264 for
 $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
-$4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering, except `is_prime(n)`, which is
-`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7), `two_part(n)`, which is `twoPart n` (2026-12-17), and `adams_m(k)`, which is `adamsM k` in `Core.lean`, the denominator of
+$4\mid n$). Later added: `two_part(n)`, `is_prime(n)` (false below 2), and for the classical groups (§13.34) `factorial(n)` and `gcd24(n)`, $\gcd(n,24)$. A function has no Lean rendering, except `is_prime(n)`, which is
+`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7), `two_part(n)`, `factorial(n)` and `gcd24(n)`, which are `twoPart n`, `factorialZ n` and `gcd24 n` (2026-12-17), and `adams_m(k)`, which is `adamsM k` in `Core.lean`, the denominator of
 mathlib's `bernoulli (2s) / 4s` as a natural number (2026-12-10): an item that needs another one in Lean is skipped
 (category `expression`).
 
@@ -2517,7 +2517,8 @@ $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{
 atlas stays an atlas of spheres: the title of the site and its counts of "atlases of spheres" do not include them.
 
 - **Kinds** `classical_su`, `classical_so`, `classical_sp`, from one function in `scripts/atlas/kinds.py`: target $n$ (the size of the
-  matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the first window is $i\le15$ with $n\le8$, $17$, $4$.
+  matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the window is $i\le23$ with $n\le12$, $25$, $6$,
+  as far as the tables of Mimura–Toda (1964) and Mimura (1967) go.
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$. Two families and a vanishing rule per group.
 - **Maps.** `evaluation` $A\mapsto Ae$ to the sphere $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to
   $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$, $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and
@@ -2527,6 +2528,9 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $\pi_i(\operatorname{SO}(8))$ is the sum of a cell of $\operatorname{SO}(7)$ and a cell of $S^7$. E023 for an unknown atlas.
 - **Values completed at 2.** Part of the literature gives 2-primary components only; they are entered with
   `localization: {kind: completion, at: 2}` (§13.11), never as integral groups.
+- **Beyond the stable range.** $\pi_{2n}$ to $\pi_{2n+3}$ of $\operatorname{SU}(n)$ and $\pi_{4n+2}$ of $\operatorname{Sp}(n)$ are families in $n$;
+  their orders are `factorial` and `gcd24` (§2.3). Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as
+  cells of the window. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
 - **Lean.** `lean/AtlasOfSpheres/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 

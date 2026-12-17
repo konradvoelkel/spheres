@@ -354,7 +354,12 @@ def _lean(n: ast.AST, names: Names) -> str:
 
 
 # the functions of expr.py that are functions `ℤ → ℕ` in Core.lean
-NAT_FUNCS = {"adams_m": "adamsM", "two_part": "twoPart"}
+NAT_FUNCS = {
+    "adams_m": "adamsM",
+    "two_part": "twoPart",
+    "factorial": "factorialZ",
+    "gcd24": "gcd24",
+}
 
 
 def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
@@ -392,7 +397,7 @@ def zexpr(i: Ix) -> str:
     return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
 
 
-# a whole index that is `adams_m(…)` or `two_part(…)`, as `lean_expr` renders it (the outer parentheses stripped)
+# a whole index that is a call of one of NAT_FUNCS, as `lean_expr` renders it (the outer parentheses stripped)
 NAT_CALL = re.compile(rf"((?:{'|'.join(NAT_FUNCS.values())}) .+) : ℤ")
 
 

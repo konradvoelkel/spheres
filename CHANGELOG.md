@@ -8,6 +8,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$ and $\pi_i(\operatorname{Sp}(n))$ have atlases of their own (SPEC §13.34), under the
   heading "Groups acting on spheres": Bott's stable groups, the evaluation maps to the spheres with their exact sequences, the
   J-homomorphism, the spin coverings, and $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ as products.
+- Their groups to degree 23, from the original papers: Bott, Kervaire (1960), Mimura–Toda (1964), Mimura (1967), and 2-primary components from
+  Ôguchi (1964) and Yang et al. (2026). Every place of the fibre sequences that can be checked agrees. Four misprints are recorded.
 - A map between atlases may now exist for some cells only, and a direct sum may have summands in another atlas.
 
 ## 2026-12-17 — Exact sequences as data

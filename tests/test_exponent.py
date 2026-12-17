@@ -13,6 +13,8 @@ from atlas.expr import (
     ExprError,
     adams_m,
     compile_expr,
+    factorial,
+    gcd24,
     is_prime,
     landweber_b,
     names_read,
@@ -74,6 +76,28 @@ def test_adams_m_is_the_image_of_j() -> None:
         adams_m(5)
 
 
+def test_factorial_and_gcd24() -> None:
+    assert [factorial(n) for n in range(7)] == [1, 1, 2, 6, 24, 120, 720]
+    assert [gcd24(n) for n in (1, 4, 6, 8, 9, 12, 48)] == [
+        1,
+        4,
+        6,
+        8,
+        3,
+        12,
+        24,
+    ]
+    # the book's d(n) = gcd(n(3n + 1), 24) (Mimura–Toda 1991, Remark 6.16) in the atlas's form
+    for n in range(1, 200):
+        d = gcd24(n * (3 * n + 1))
+        assert d == (gcd24(n + 3) if n % 2 else gcd24(n))
+    for n in (-1, 1001):
+        with pytest.raises(ExprError):
+            factorial(n)
+    with pytest.raises(ExprError):
+        gcd24(0)
+
+
 def test_landweber_b() -> None:
     assert [landweber_b(n) for n in range(1, 9)] == [
         2,
@@ -120,7 +144,7 @@ def test_functions_and_floor_division_in_expressions() -> None:
             compile_expr(bad, {"n", "m"})
 
 
-def test_lean_renders_floor_division_and_three_functions_only() -> None:
+def test_lean_renders_floor_division_and_the_functions_of_core() -> None:
     assert LT.lean_expr("(n - 1) // 2", {"n": "n"}) == "(n - 1) / 2"
     assert (
         LT.lean_expr("adams_m(4 * s - 1)", {"s": "s"})
@@ -130,6 +154,9 @@ def test_lean_renders_floor_division_and_three_functions_only() -> None:
     assert LT.lean_expr("is_prime(n)", {"n": "n"}) == "Nat.Prime (Int.toNat n)"
     assert LT.lean_expr("two_part(8 * n)", {"n": "n"}) == (
         "twoPart (8 * n) : ℤ"
+    )
+    assert LT.lean_expr("factorial(n + 1) // 2", {"n": "n"}) == (
+        "(factorialZ (n + 1) : ℤ) / 2"
     )
     with pytest.raises(LT.Unexpressible):
         LT.lean_expr("landweber_b(n)", {"n": "n"})

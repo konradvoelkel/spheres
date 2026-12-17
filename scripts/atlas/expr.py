@@ -2,7 +2,7 @@
 
 Grammar: integer constants, names from an allowlist, + - * %, integer division `//` by a positive
 constant, unary -, comparisons (chained), and / or / not, and calls of the functions in FUNCS
-(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`, `is_prime(n)`) on one argument. Interpreted
+(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`, `factorial(n)`, `gcd24(n)`, `is_prime(n)`) on one argument. Interpreted
 node by node; nothing is ever passed to eval().
 """
 
@@ -13,7 +13,8 @@ import operator
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cache, lru_cache
-from math import comb, isqrt
+from math import comb, gcd, isqrt
+from math import factorial as _factorial
 from typing import Any
 
 import deal
@@ -82,6 +83,20 @@ def two_part(n: int) -> int:
     return n & -n
 
 
+def factorial(n: int) -> int:
+    """n!, the order of pi_2n(SU(n)) (Bott 1958)."""
+    if not 0 <= n <= 1000:
+        raise ExprError(f"factorial({n}): n must be between 0 and 1000")
+    return _factorial(n)
+
+
+def gcd24(n: int) -> int:
+    """gcd(n, 24), the order of pi_2n+3(SU(n)) for even n >= 4 (SPEC §13.34)."""
+    if n < 1:
+        raise ExprError(f"gcd24({n}): n must be positive")
+    return gcd(n, 24)
+
+
 def is_prime(n: int) -> bool:
     """Whether n is a prime number; False for every n < 2, negative n included, so a family may
     say `is_prime(p) and p >= 5` while its parameters run over negative values too."""
@@ -92,6 +107,8 @@ FUNCS: dict[str, Callable[[int], int]] = {
     "adams_m": adams_m,
     "landweber_b": landweber_b,
     "two_part": two_part,
+    "factorial": factorial,
+    "gcd24": gcd24,
     "is_prime": is_prime,
 }
 
