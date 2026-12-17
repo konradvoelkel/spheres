@@ -251,8 +251,8 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): $\operatorname{SO}(n)$, degrees 27 and 28 at 2 from Yang et al., Theorems 12.1.1 and 13.1.1 ($\pi_{28}(\operatorname{SO}(11))$ has two
-  candidates: an open entry), degree 29 where the book decides ($n\leq6$, $n\geq15$); the odd components of degrees 26 to 29 are not in the book (they need
+- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): $\operatorname{SO}(n)$, degree 29 where the book decides ($n\leq6$, $n\geq15$); $\pi_{28}(\operatorname{SO}(11))$ is open in the source (entry `yang_2026_so_28_n11`);
+  the odd components of degrees 26 to 29 are not in the book (they need
   Fu 1978 for $\operatorname{Sp}(2)$ and $\operatorname{SU}(3)$, and Bott for large $n$: to be fetched). No table at hand for $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ in degrees 24 to 29.
 - [ ] The exceptional groups (SPEC §13.37). $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing, and so is
   everything of $F_4$ above degree 23 at the primes 2 and $\geq5$ (the 3-primary components of $G_2$ to $E_8$ are in, to degree 36 or 34; the primes $\geq5$ are in no source at hand).

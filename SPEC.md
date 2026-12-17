@@ -2516,8 +2516,8 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
 
 - **Kinds** `classical_su`, `classical_so`, `classical_sp`, from one function in `scripts/atlas/kinds.py`: target $n$ (the size of the
   matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the window is $i\le23$ with $n\le12$, $25$, $6$,
-  as far as the tables of Mimura–Toda (1964) and Mimura (1967) go; for $\operatorname{SO}$ it is $i\le26$ with $n\le27$ (2026-12-17: Yang et al. have
-  the groups in degrees 23 to 28; degrees 24 and 25 integrally, 26 at 2).
+  as far as the tables of Mimura–Toda (1964) and Mimura (1967) go; for $\operatorname{SO}$ it is $i\le28$ with $n\le27$ (2026-12-17: Yang et al. have
+  the groups in degrees 23 to 28; degrees 24 and 25 integrally, 26 to 28 at 2; $\pi_{28}(\operatorname{SO}(11))$ is open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$. Two families and a vanishing rule per group.
 - **Maps.** `evaluation` $A\mapsto Ae$ to the sphere $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to
   $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$, $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and

@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — SO(n) in degrees 27 and 28 at the prime 2
+
+- Tables `yang_2026_so_27` and `yang_2026_so_28` (Yang et al., Theorems 12.1.1 and 13.1.1) for $3\leq n\leq27$; the window of the SO atlas reaches degree 28.
+  $\pi_{28}(\operatorname{SO}(11))$ is undecided in the source (two groups): open entry. Kachi (1968, Shinshu), degrees 15 and 16, is read and agrees with the atlas.
+
 ## 2026-12-17 — The 3-primary components of the exceptional groups
 
 - New base `three_primary` (completion at 3, like `two_primary`). The exceptional atlas has Kachi–Mimura's (1999) table for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ to degrees 36, 34, 34,

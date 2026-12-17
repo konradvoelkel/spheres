@@ -4714,3 +4714,10 @@ Kachi, On the homotopy groups of rotation groups $R_n$ (J. Fac. Sci. Shinshu Uni
 the atlas, 2-primary part by 2-primary part: $\pi_{15}(R_n)$ for $n=7,9,10,11,12,13,14,15,16$ and $\pi_{16}(R_n)$ for $n=5,7,9,10,\dots,17$ agree (with $\mathbb{Z}_2^k$ against $(\mathbb{Z}/2)^k$ and
 $\mathbb{Z}$ for $\mathbb{Z}_{(2)}$); no disagreement. `so_degree_15` and `kachi_mukai_1999_so` now cite it as a read source (the second-hand flag is gone), and it also gives
 $\pi_{16}(R_5:2)=\mathbb{Z}_2+\mathbb{Z}_2$, the value of erratum `kachi_mukai_1999_so5_table`.
+
+## Log, 2026-12-17 (Claude, SO(n) in degrees 27 and 28 at the prime 2)
+
+Yang et al. (arXiv 2610.28447v4), Theorem 12.1.1 (printed pp. 162–163) and Theorem 13.1.1 (pp. 172–173), read on the page images next to the text layer (no difference):
+`yang_2026_so_27` ($3\leq n\leq27$; $\mathbb{Z}_{(2)}$ written $\mathbb{Z}_2$ for $n\geq15$) and `yang_2026_so_28` ($3\leq n\leq27$ except $n=11$). The proofs were not read.
+$\pi_{28}(\operatorname{SO}(11))$ is $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ in the source itself: `yang_2026_so_28_n11` (open, cell `?`). The rank of
+degree 27 is 1 from $n=15$ (rational type); degree 28 has rank 0. The odd components are not in the source. The validator's exact-sequence checks (E096) pass with the new cells.
