@@ -29,11 +29,23 @@
  },
  "atlas-classical-stable": {
   "path": "/classical-stable/",
-  "inputs": "3ec2498d852d1500"
+  "inputs": "22378c93661223d5"
+ },
+ "atlas-su": {
+  "path": "/su/",
+  "inputs": "305d8fc441028c72"
+ },
+ "atlas-so": {
+  "path": "/so/",
+  "inputs": "95b94185475a9033"
+ },
+ "atlas-sp": {
+  "path": "/sp/",
+  "inputs": "89f7d2cef235323c"
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "0c323ec8ce60317a"
+  "inputs": "05979251e0f5e653"
  },
  "section-open": {
   "path": "/open/",
@@ -53,7 +65,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "389ab58459c1fb8d"
+  "inputs": "8ecf1c45b91e671b"
  },
  "section-notes": {
   "path": "/notes/",
