@@ -16921,6 +16921,29 @@ tables:
       - {target: {n: 10}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 11}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 12}, source: {i: 14}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/24', plain: 'Z/4 + Z/24'}}
+  - id: so_degree_15
+    atlas: classical_so
+    title: '$\pi_{15}(\operatorname{SO}(10))$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. The atlas derives it from the groups of $\operatorname{SO}(9)$ (Mimura) and $\operatorname{SO}(11)$ (Kervaire) by the fibre sequences `so_fibration`. From below: $\pi_{14}(\operatorname{SO}(9))=\mathbb{Z}/8\oplus\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(10))=\mathbb{Z}/8$ is onto, since $\pi_{14}(S^9)=0$, so its kernel has order $2$ and $\pi_{15}(S^9)=\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(9))$ is injective. Hence $\pi_{15}(\operatorname{SO}(10))$ is the quotient of $\pi_{15}(\operatorname{SO}(9))=\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ by the image of $\pi_{16}(S^9)=\mathbb{Z}/240$, which is cyclic and lies in $(\mathbb{Z}/2)^3$: it is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ or $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. From above: $\pi_{15}(\operatorname{SO}(10))\to\pi_{15}(\operatorname{SO}(11))=\mathbb{Z}\oplus\mathbb{Z}/2$ is onto, since $\pi_{15}(S^{10})=0$, and its kernel is a quotient of $\pi_{16}(S^{10})=\mathbb{Z}/2$; so the torsion has order at most $4$, which leaves the second group.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2 and π_15(Spin(9)) = Z + (Z/2)³'}
+      - {ref: Kervaire1960, locator: 'p. 161, the table, r = 4, m = 8s + 3', note: 'π_15(SO(11)) = Z + Z/2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968) determined the 2-primary groups in degrees 15 and 16 (so the survey in arXiv:2610.28447v4, Table 1.1); that paper is not at hand.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
   - id: yang_2026_so_23
     atlas: classical_so
     title: '2-primary components of $\pi_{23}(\operatorname{SO}(n))$ (Yang et al. 2026)'

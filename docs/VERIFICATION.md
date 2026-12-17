@@ -4619,3 +4619,16 @@ All read on page images of scans; the text layers garble exponents and indices. 
 Cross-checks by the validator: the fibre sequences (E096), the coverings and the two products (W065), no conflict; where Kervaire and Mimura
 both have a group ($n=7,9$), they agree. Not at hand: Mimura–Toda, *Homotopy groups of symplectic groups* (1964); Kachi (1968); Lundell (1992);
 Matsunaga (1961).
+
+## Log, 2026-12-17 (Claude, $\operatorname{SO}(n)$ between Kervaire's range and degree 22)
+
+The tables of Mimura 1967 (`fe4f687d855a48b7`, p. 132) and Kervaire 1960 (`a26ce467abca3159`, p. 161) read again on page images.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura 1967 | §1, the table (p. 132) | $\pi_{14}$, $\pi_{15}$ of $\operatorname{Spin}(9)$: $8+2$, $\infty+(2)^3$ | `so_degree_15` |
+| Kervaire 1960 | the table on p. 161, $r=4$, $m=8s+3$ | $Z+Z_2$, so $\pi_{15}(\operatorname{SO}(11))$ | `so_degree_15` |
+
+No paper at hand states $\pi_{15}(\operatorname{SO}(10))$. The atlas's argument is in `so_degree_15`. The nLab page "orthogonal group" (read 2026-12-17)
+has the same group, $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$, and credits the *Encyclopedic Dictionary of Mathematics*, Appendix A, Table 6.VII; the
+Dictionary itself was not read, so neither is cited.

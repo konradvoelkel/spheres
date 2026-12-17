@@ -1705,4 +1705,14 @@ theorem so_degree_14.n12_i14 :
   sorry
 -- ATLAS-STUB-END: so_degree_14.n12_i14
 
+-- ATLAS-STUB-BEGIN: so_degree_15.n10_i15  sha256:82c8902868c64110
+/-- Atlas table cell `so_degree_15.n10_i15`: $\pi_{15}(\operatorname{SO}(10))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degree_15/ -/
+theorem so_degree_15.n10_i15 :
+    Nonempty (Additive (SOPi 10 15) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degree_15.n10_i15
+
 end AtlasOfSpheres.ClassicalSO
