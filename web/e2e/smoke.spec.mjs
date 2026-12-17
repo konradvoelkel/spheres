@@ -718,6 +718,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   await expect(d.locator("section.links > h4")).toHaveText([
     "Motivic, stable",
     "C₂-equivariant, stable",
+    "Rotation groups",
     "Classical, unstable",
   ]);
   const more = d.locator("section.links > details.more").first();

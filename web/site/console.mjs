@@ -1,7 +1,6 @@
 // The console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04).
 import { board, isGroupAtlas, sign } from "../lib/signs.mjs";
-import { esc, tex } from "../lib/md.mjs";
-import { parseState } from "../assets/grid-core.js";
+import { esc } from "../lib/md.mjs";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
 import { ATLAS_ORDER, atlases, B, bases, CELL_OF, cellId, V } from "./bundle.mjs";
 import { plainLabel } from "./text.mjs";

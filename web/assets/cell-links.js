@@ -5,12 +5,12 @@ import { valueMark } from "./words.js";
 
 /** A link's URL, over the base shown here when the map starts from it and the other atlas has it (stabilization
  *  over ℂ opens the stable atlas over ℂ); otherwise as built (the base the link is evaluated at). */
-export function linkUrl({ P, st }, l) {
-  const bases = P?.atlases[l.to]?.bases;
+export function linkUrl({ D, st }, l) {
+  const { bases, defaultBase } = D.atlases[l.to] ?? {};
   const startsHere = l.ab === st.base || (l.abs || []).includes(st.base);
   if (l.dir !== "out" || !bases?.includes(st.base) || !startsHere) return l.url;
   const u = new URL(l.url, location.origin);
-  if (st.base === (P.atlases[l.to].defaultBase || bases[0])) u.searchParams.delete("base");
+  if (st.base === defaultBase) u.searchParams.delete("base");
   else u.searchParams.set("base", st.base);
   return u.pathname + u.search + u.hash;
 }

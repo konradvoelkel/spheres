@@ -4,7 +4,7 @@ import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
 import { inline, tex } from "../lib/md.mjs";
 import { afterParen, leanProved, propLabel } from "./badges.mjs";
-import { atlases, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
+import { atlases, B, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
@@ -300,6 +300,8 @@ export function gridData(a, pg) {
     items: allItems,
     bases: a.bases,
     defaultBase: defaultBase(a),
+    // the bases of every atlas, for the links into it (cell-links.js linkUrl)
+    atlases: Object.fromEntries(B.atlases.map((o) => [o.id, { bases: o.bases, defaultBase: defaultBase(o) }])),
     levels: a.levels,
     modes: a.modes,
     ranges: pg.ranges || a.ranges,
