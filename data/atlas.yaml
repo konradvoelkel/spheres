@@ -4510,6 +4510,16 @@ references:
     volume: '80'
     pages: 964–1029
     note: Not read; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from Kachi 1968, §1 (p. 109), which attributes them to it.
+  - id: Harper1974
+    type: incollection
+    authors: [John R. Harper]
+    title: The mod 3 homotopy type of $F_4$
+    year: 1974
+    venue: 'Localization in group theory and homotopy theory, and related topics (Battelle Seattle 1974), Lecture Notes in Mathematics 418, Springer'
+    pages: 58–67
+    doi: 10.1007/BFb0070642
+    note: >-
+      Read on the page image of p. 58 (the theorem and the statement of the cohomology of $K$); the two constructions of $K$ (pp. 59–67) were not read.
   - id: KachiMimura1999
     type: article
     authors: [Hideyuki Kachi, Mamoru Mimura]
@@ -18016,7 +18026,8 @@ tables:
       $\pi_{22}(F_4)\cong\mathbb{Z}/27$. Mimura (1967) has the group as $\mathbb{Z}/9$ or $\mathbb{Z}/27$ and nothing else, with no 2-primary part; Kachi and Mimura (1999) find the 3-primary component to be $\mathbb{Z}/27$.
     techniques: []
     citations:
-      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, the row of F₄ at the prime 3, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27; by Harper''s splitting of F₄ at 3 (not read)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, the row of F₄ at the prime 3, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27, computed from Harper''s splitting of F₄ at 3'}
+      - {ref: Harper1974, locator: 'the Theorem (p. 58)', role: confirmation, note: 'F₄ is mod 3 equivalent to K × B₅(3), the S¹¹-bundle over S¹⁵ classified by α₁, as Kachi–Mimura use it; the homotopy groups of K are not in this paper'}
       - {ref: Mimura1967, locator: '(3.7) (p. 147), cases 1 and 2 (pp. 148–149), the table (p. 132)', role: original, note: 'the group is Z/9 or Z/27 and has no other odd component; the 2-primary part is 0 (`mimura_1967_f4_22`)'}
     verification:
       level: citation_checked
