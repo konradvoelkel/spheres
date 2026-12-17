@@ -18,6 +18,7 @@ import AtlasOfSpheres.CartesianUpTo
 import AtlasOfSpheres.SimplyConnectedCW
 import AtlasOfSpheres.FibreHomology
 import AtlasOfSpheres.Freudenthal
+import AtlasOfSpheres.SphereReflection
 import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives

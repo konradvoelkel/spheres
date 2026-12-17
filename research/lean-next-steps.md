@@ -137,8 +137,8 @@ E4b, looked at on 2026-12-17 (no Lean written): even for `q = 1` the route needs
 injective only if either `π_p(S^{p-1})` is known to be torsion (Freudenthal reduces it to `π^s_1`, whose finiteness is not in the repository;
 `serre_rational_stable_zero` is `sorry`), or the composite with the underlying map is `x ↦ x + (−1)^? x` on `π_p(S^p)`, which needs
 "a reflection acts by −1 on `π_p(S^p)`". TauCeti gives `π_n(S^n) ≃ ℤ` (`homotopyGroupSphereAddEquiv`) only for a chosen basis, and has no
-lemma on the action of a reflection. That lemma (or the torsion of `π^s_1`) is the next thing to prove; then the group-law
-compatibilities named above.
+lemma on the action of a reflection. That lemma is proved (2026-12-17, `SphereReflection.lean`: `homotopyGroupMap_unitSphereMap_eq_inv`, from TauCeti's sign-of-determinant on `Hₙ` and the Hurewicz map); what is left of E4b is the group-law
+compatibilities named above and the identification of the composite with the underlying map.
 
 E1–E4 use only `Equivariant.lean`, `EquivariantHomotopy.lean` and proved classical facts, so they are independent of all other
 parts. In E3 the zero of the colimit and the isomorphism are formal; the two identities for `c2FixedPoints` under suspension exist.

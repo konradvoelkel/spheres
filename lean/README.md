@@ -66,6 +66,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
 | `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
 
 Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5):
 
