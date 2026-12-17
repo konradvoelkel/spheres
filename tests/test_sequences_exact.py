@@ -64,6 +64,9 @@ factors = st.sampled_from([0, 2, 2, 4, 8, 3])
 images: st.SearchStrategy[Atoms] = st.one_of(
     st.just([]), st.lists(factors, max_size=2).map(sorted)
 )
+solid: st.SearchStrategy[Atoms] = st.lists(factors, min_size=1, max_size=2).map(
+    sorted
+)
 LOC = {"2": AT2, "Q": {"kind": "rationalization"}}
 
 
@@ -96,8 +99,9 @@ def chains(
     triples = draw(st.integers(1, 4))
     size = 3 * triples
     imgs: list[Atoms] = [[]]
+    zeros = draw(st.sampled_from([1, 2, 3]))  # how many of 4 images are 0
     for _ in range(size - 1):
-        k = draw(images)
+        k = [] if draw(st.integers(0, 3)) < zeros else draw(solid)
         imgs.append([q for q in k if q] if torsion or mode == "2" else k)
     imgs.append([])
     groups = [
@@ -158,6 +162,14 @@ def known(ch: dict[str, Any], k: int) -> Atoms | None:
         return []
     got: Atoms | None = ch["given"].get(k)
     return got
+
+
+def known_after(ch: dict[str, Any], k: int, hidden: int) -> Atoms | None:
+    """What the atlas knows of the k-th group once `derived` has been added to the table: a free-text or missing group
+    that was forced is known."""
+    if k in ch["free"] or k == hidden:
+        return ch["groups"][k] if forced(ch, k) else None
+    return known(ch, k)
 
 
 def exact(ch: dict[str, Any], k: int) -> bool:
@@ -302,7 +314,7 @@ def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
     """§13.33: the order of the group at h is known when, on both sides, finite groups follow up to a zero, at exact places."""
     k = h + step
     while True:
-        g = known(ch, k)
+        g = known_after(ch, k, h)
         if g is None or order(local(g, ch["mode"])) is None:
             return False
         if local(g, ch["mode"]) == []:
@@ -318,7 +330,7 @@ def expected_says(ch: dict[str, Any], h: int) -> tuple[str, Any] | None:
     mode = ch["mode"]
     a, c = (
         None if g is None else local(g, mode)
-        for g in (known(ch, h - 1), known(ch, h + 1))
+        for g in (known_after(ch, h - 1, h), known_after(ch, h + 1, h))
     )
     if a is None and c is None:
         return None
@@ -398,24 +410,30 @@ def gens(a: Atoms, p: int) -> int:
     return sum(q == 0 or q % p == 0 for q in a)
 
 
+def why_not(a: Atoms, b: Atoms, c: Atoms) -> str | None:
+    """The first necessary condition (rank, order, exponent, generators at a prime) that A → B → C exact fails."""
+    if rank(b) > rank(a) + rank(c):
+        return "rank"
+    if None not in (order(a), order(b), order(c)):
+        if (order(a) or 1) * (order(c) or 1) % (order(b) or 1):
+            return "order"
+        if math.lcm(1, *a) * math.lcm(1, *c) % math.lcm(1, *b):
+            return "exponent"
+    if rank(b) > rank(a) + rank(c):
+        return "generators"
+    for p in (2, 3):
+        if gens(b, p) > gens(a, p) + gens(c, p):
+            return "generators"
+    return None
+
+
 @RUN
-@given(
-    st.lists(factors, max_size=3),
-    st.lists(factors, max_size=3),
-    st.sampled_from([0, 2, 3]),
-)
-def test_more_generators_than_the_neighbours_have_is_impossible(
-    a: Atoms, c: Atoms, extra: int
-) -> None:
-    """B with a factor more than A and C together have of ℤ (the rank) or of dim ·/p: no exact sequence A → B → C."""
-    more = (
-        rank(a) + rank(c) + 1
-        if extra == 0
-        else gens(a, extra) + gens(c, extra) + 1
-    )
-    assert (
-        impossible(
-            group(plain(a)), group(plain([extra] * more)), group(plain(c))
-        )
-        is not None
-    )
+@given(*[st.lists(factors, max_size=4)] * 3)
+def test_what_an_exact_triple_cannot_be(a: Atoms, b: Atoms, c: Atoms) -> None:
+    """`impossible` names the first of the conditions rank, order, exponent, generators that the three groups fail, and
+    none when they all hold."""
+    got = impossible(group(plain(a)), group(plain(b)), group(plain(c)))
+    want = why_not(a, b, c)
+    assert (got is None) == (want is None)
+    if want:
+        assert got is not None and want in got
