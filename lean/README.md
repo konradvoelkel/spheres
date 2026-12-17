@@ -246,6 +246,7 @@ No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.
 | `DualSteenrod.lean` | The dual Steenrod algebra at 2, `𝔽₂[ξ₁, ξ₂, …]` with Milnor's coproduct, as a bialgebra |
 | `DualSteenrodGrading.lean` | Its grading, which the coproduct respects |
 | `DualSteenrodPrimitives.lean` | Its primitive elements are the sums of the `ξ₁^(2ⁱ)` |
+| `TruncatedResolution.lean` | A free complex that is exact up to degree `N` already gives `Ext` up to degree `N` |
 
 ### Prepared for mathlib and TauCeti
 
