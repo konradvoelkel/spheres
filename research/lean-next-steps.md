@@ -6,6 +6,17 @@
 
 State (2026-12-17): 2,478 statements, all on definitions; 47 proved (36 classical, 7 over `C₂`, 4 motivic); 83 atlas items have no statement.
 
+> **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
+> the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
+> 1. **F2 converse** (`IsCartesianUpTo` from `m`-connected maps of homotopy fibres): step 1, the five lemma (`SerreFiveLemma.lean`), is built but is *not
+>    needed* by the cheaper route; step 2 (fibrewise mapping-path space, sections extend over the cube, assembly; 600–900 lines, three files) is not started.
+>    Then F7 (Freudenthal for `n`-connected spaces) and F8 (Blakers–Massey); no atlas statement depends on them.
+> 2. **E5** (`c2_freudenthal_iso`, `c2_freudenthal_edge`): five lemma over the exact sequences down to `π₀`/`π₁`, now that E4b has the homomorphism
+>    lemmas and `underlying` of the suspensions is known. L.
+> 3. **The two Adams rules** `j_so_injective/surjective` (`jHomStable`; compatibility of `jHom` with the block embeddings, sign choice is Konrad's, §7.2 of `lean-refactoring.md`).
+> 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
+> 5. 83 atlas items still have no statement; 106 statements are unproved (`STATUS.md`).
+
 ## 1. The result in short
 
 1. **Clean-up** (§2, K1–K8). The built parts go first, because they touch many files. Two points (`𝔾ₘ` without
