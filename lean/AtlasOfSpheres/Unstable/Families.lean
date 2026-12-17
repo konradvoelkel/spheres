@@ -231,4 +231,74 @@ theorem fasel_first_stem_p1_wedge_2 (k : Type*) [Field k] [PerfectField k] (r : 
   sorry
 -- ATLAS-STUB-END: fasel_first_stem_p1_wedge_2
 
+-- ATLAS-STUB-BEGIN: abh_first_stem_punctured_low  sha256:36699695d51a8ae6
+/-- Atlas family `abh_first_stem_punctured_low`: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$, at $j=d-5,d-4$.
+Status open_unknown; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: ? (contains K^M_@{d+2-j}/24). See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_punctured_low/ -/
+theorem abh_first_stem_punctured_low (k : Type*) [Field k] [CharZero k] (d j : ℤ) (h : d ≥ 4 ∧ j ≥ 0 ∧ j ≥ d - 5 ∧ j ≤ d - 4) (h1 : 0 ≤ (2 * d) - 1) (h2 : 0 ≤ d) (h3 : 0 ≤ d + j) (h4 : 0 ≤ j) :
+    AbSheaf.Contains (UnstablePi k (MotSphere k (Int.toNat ((2 * d) - 1)) d.toNat) (Int.toNat (d + j)) j.toNat) (AbSheaf.modN (KMSm k ((d + 2) - j)) 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_first_stem_punctured_low
+
+-- ATLAS-STUB-BEGIN: abh_first_stem_s3_low  sha256:55e0ef6af8cba0e9
+/-- Atlas family `abh_first_stem_s3_low`: First stem of $S^{3+d,d}$ at $r=d-5,d-4$.
+Status open_unknown; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: ? (contains K^M_@{d+2-r}/24). See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_s3_low/ -/
+theorem abh_first_stem_s3_low (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d ≥ 5 ∧ r ≥ 0 ∧ r ≥ d - 5 ∧ r ≤ d - 4) (h1 : 0 ≤ 3 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 4 + r) (h4 : 0 ≤ r) :
+    AbSheaf.Contains (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) (AbSheaf.modN (KMSm k ((d + 2) - r)) 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_first_stem_s3_low
+
+-- ATLAS-STUB-BEGIN: abh_rso_first_stem_stable_range  sha256:7bdb9ddd74037d8e
+/-- Atlas family `abh_rso_first_stem_stable_range`: First stem of $S^{s+d,d}$ in weight $r-d\leq-6$, from the stable first stem.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_@{d+2-r}/24 . pi_{@{r-d+1},@{r-d}} kq. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_rso_first_stem_stable_range/ -/
+theorem abh_rso_first_stem_stable_range (k : Type*) [Field k] [CharZero k] (s d r : ℤ) (h : s ≥ 3 ∧ d ≥ 6 ∧ r ≥ 0 ∧ r ≤ d - 6) (h1 : 0 ≤ s + d) (h2 : 0 ≤ d) (h3 : 0 ≤ (s + 1) + r) (h4 : 0 ≤ r) :
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (s + d)) d.toNat) (Int.toNat ((s + 1) + r)) r.toNat) (PiKQ k ((r - d) + 1) (r - d)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_rso_first_stem_stable_range
+
+-- ATLAS-STUB-BEGIN: abh_s2_first_stem_even  sha256:afa2e09af6cd49aa
+/-- Atlas family `abh_s2_first_stem_even`: First stem of $S^{2+d,d}$, $d$ even.
+Status open_unknown; verification citation_checked; base perfect field k (requires: none).
+Value: ? (surjects onto pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})). See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_s2_first_stem_even/ -/
+theorem abh_s2_first_stem_even (k : Type*) [Field k] [PerfectField k] (d r : ℤ) (h : d ≥ 2 ∧ d % 2 = 0 ∧ r ≥ 0) (h1 : 0 ≤ 2 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 3 + r) (h4 : 0 ≤ r) (h5 : 0 ≤ 3 + d) (h6 : 0 ≤ 4 + r) :
+    AbSheaf.SurjectsOnto (UnstablePi k (MotSphere k (Int.toNat (2 + d)) d.toNat) (Int.toNat (3 + r)) r.toNat) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_s2_first_stem_even
+
+-- ATLAS-STUB-BEGIN: abh_s2_first_stem_odd  sha256:aac3ac5c1b4ced52
+/-- Atlas family `abh_s2_first_stem_odd`: First stem of $S^{2+d,d}$, $d$ odd.
+Status open_unknown; verification citation_checked; base perfect field k (requires: none).
+Value: ? (surjects onto pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})). See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_s2_first_stem_odd/ -/
+theorem abh_s2_first_stem_odd (k : Type*) [Field k] [PerfectField k] (d r : ℤ) (h : d ≥ 1 ∧ d % 2 = 1 ∧ r ≥ 0) (h1 : 0 ≤ 2 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 3 + r) (h4 : 0 ≤ r) (h5 : 0 ≤ 3 + d) (h6 : 0 ≤ 4 + r) :
+    AbSheaf.SurjectsOnto (UnstablePi k (MotSphere k (Int.toNat (2 + d)) d.toNat) (Int.toNat (3 + r)) r.toNat) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_s2_first_stem_odd
+
+-- ATLAS-STUB-BEGIN: af_ko_degree_onto_punctured  sha256:9cfa49b5607e195a
+/-- Atlas family `af_ko_degree_onto_punctured`: The KO-degree map of $\mathbb{A}^n\smallsetminus0$ is onto after $(n-3)$-fold contraction (Asok–Fasel).
+Status open_unknown; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: ? (surjects onto GW^@{n-j}_@{n+1-j}). See https://spheres.konradvoelkel.com/motivic-unstable/f/af_ko_degree_onto_punctured/ -/
+theorem af_ko_degree_onto_punctured (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n j : ℤ) (h : n ≥ 2 ∧ j ≥ 1 ∧ j ≥ n - 3 ∧ j ≤ n + 2) (h1 : 0 ≤ (2 * n) - 1) (h2 : 0 ≤ n) (h3 : 0 ≤ n + j) (h4 : 0 ≤ j) :
+    AbSheaf.SurjectsOnto (UnstablePi k (MotSphere k (Int.toNat ((2 * n) - 1)) n.toNat) (Int.toNat (n + j)) j.toNat) (GWSheaf k (n - j) ((n + 1) - j)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: af_ko_degree_onto_punctured
+
+-- ATLAS-STUB-BEGIN: afw_nu_kernel  sha256:77062dde95c55e40
+/-- Atlas family `afw_nu_kernel`: $\KM_{n+2}/24$ inside $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, $n\geq4$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
+Value: K^M_@{n+2}/24 . ? (contains K^M_@{n+2}/24). See https://spheres.konradvoelkel.com/motivic-unstable/f/afw_nu_kernel/ -/
+theorem afw_nu_kernel (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) (n : ℤ) (h : n ≥ 4) (h1 : 0 ≤ 2 * n) (h2 : 0 ≤ n + 1) :
+    AbSheaf.Contains (UnstablePi k (MotSphere k (Int.toNat (2 * n)) n.toNat) (Int.toNat (n + 1)) 0) (AbSheaf.modN (KMSm k (n + 2)) 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_nu_kernel
+
 end AtlasOfSpheres.Unstable

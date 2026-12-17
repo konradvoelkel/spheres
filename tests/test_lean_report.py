@@ -186,7 +186,8 @@ def test_skips_carry_a_category() -> None:
     assert sk["dugger_isaksen_iso"]["category"] == "localized"
     assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
     assert sk["bgi_iso"]["category"] == "qualifier"
-    assert sk["bh_eta_periodic_stems_4n_minus_1"]["category"] == "expression"
+    assert sk["bh_eta_periodic_stems_4n_minus_1"]["category"] == "symbol"
+    assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
     assert sk["aery_uniform_torsion_bound"]["category"] == "localized"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
     # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
@@ -207,6 +208,13 @@ def test_skips_carry_a_category() -> None:
         "selick_odd_exponent_s3",
         "hopf_splitting_s4_s8",
         "classical_stable_pi_125_nonzero",  # `nonzero` as `Nontrivial G`
+        # localized C₂ groups, 𝐤𝐪, π^s[1/2], π^s[1/p] and bounds of sheaves (2026-12-17)
+        "segal_rational_c2_finite",
+        "rso_first_stem_kq",
+        "bh_eta_periodic_over_r_4n_minus_1",
+        "zargar_weight_zero_away_from_p",
+        "afw_nu_kernel",
+        "rondigs_z_p_first_stem",
     } <= keys
 
 

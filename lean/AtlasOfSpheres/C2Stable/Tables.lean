@@ -1771,4 +1771,504 @@ theorem iriye_stems_12_13.s13_w16 :
   sorry
 -- ATLAS-STUB-END: iriye_stems_12_13.s13_w16
 
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w10  sha256:626649fd174f9d5f
+/-- Atlas table cell `gi_c2_stable_stems.s12_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 10) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w11  sha256:ca737e16ea8e84a2
+/-- Atlas table cell `gi_c2_stable_stems.s12_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 11) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w12  sha256:85628a26bc84e6f8
+/-- Atlas table cell `gi_c2_stable_stems.s12_w12`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z_2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 12) ℤ_[2] ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w12
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w13  sha256:6b2d2e4e6b5eb71e
+/-- Atlas table cell `gi_c2_stable_stems.s12_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 13) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w5  sha256:d8819df23d9bd540
+/-- Atlas table cell `gi_c2_stable_stems.s12_w5`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w5 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 5) ℤ_[2] ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w5
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w6  sha256:08838807bbf3afea
+/-- Atlas table cell `gi_c2_stable_stems.s12_w6`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w6 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 6) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w6
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w7  sha256:299913d097834405
+/-- Atlas table cell `gi_c2_stable_stems.s12_w7`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w7 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 7) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w7
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w8  sha256:8c764c741d71c57d
+/-- Atlas table cell `gi_c2_stable_stems.s12_w8`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 8) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w8
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s12_w9  sha256:ced0805387114d83
+/-- Atlas table cell `gi_c2_stable_stems.s12_w9`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s12_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 12 9) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s12_w9
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w10  sha256:ce603c12ae78b2fa
+/-- Atlas table cell `gi_c2_stable_stems.s13_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 10) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w11  sha256:b5fb958a7ae873c7
+/-- Atlas table cell `gi_c2_stable_stems.s13_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 11) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w12  sha256:c43c727193be0e1a
+/-- Atlas table cell `gi_c2_stable_stems.s13_w12`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 12) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w12
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w13  sha256:3857ad0668ceeb70
+/-- Atlas table cell `gi_c2_stable_stems.s13_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z_2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 13) ℤ_[2] ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w14  sha256:cf1804913e5a7105
+/-- Atlas table cell `gi_c2_stable_stems.s13_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 14) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w6  sha256:cf6d5738825c7707
+/-- Atlas table cell `gi_c2_stable_stems.s13_w6`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/16)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w6 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 6) ℤ_[2] ≃+ ZMod 16 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w6
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w7  sha256:1b8deba9633ce820
+/-- Atlas table cell `gi_c2_stable_stems.s13_w7`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w7 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 7) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w7
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w8  sha256:e2864a3bad24c03c
+/-- Atlas table cell `gi_c2_stable_stems.s13_w8`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 8) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w8
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s13_w9  sha256:84196d0a57ef2eac
+/-- Atlas table cell `gi_c2_stable_stems.s13_w9`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s13_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 13 9) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s13_w9
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w10  sha256:cee40bdfa22d3d70
+/-- Atlas table cell `gi_c2_stable_stems.s14_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 10) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w11  sha256:4905b51c90f6a277
+/-- Atlas table cell `gi_c2_stable_stems.s14_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 11) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w12  sha256:dac86850994672d4
+/-- Atlas table cell `gi_c2_stable_stems.s14_w12`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 12) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w12
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w13  sha256:7361682944dbc255
+/-- Atlas table cell `gi_c2_stable_stems.s14_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 13) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w14  sha256:64423b2fc9445d7d
+/-- Atlas table cell `gi_c2_stable_stems.s14_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z_2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 14) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w7  sha256:b49d901fc0eff6af
+/-- Atlas table cell `gi_c2_stable_stems.s14_w7`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/16)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w7 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 7) ℤ_[2] ≃+ (ZMod 16 × ZMod 16) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w7
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w8  sha256:5c142aca66adfb63
+/-- Atlas table cell `gi_c2_stable_stems.s14_w8`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w8 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 8) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w8
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s14_w9  sha256:d7866d57ddefea26
+/-- Atlas table cell `gi_c2_stable_stems.s14_w9`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s14_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 14 9) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s14_w9
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s15_w10  sha256:deab4b5f7214e2b4
+/-- Atlas table cell `gi_c2_stable_stems.s15_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/32; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s15_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 10) ℤ_[2] ≃+ ZMod 32) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s15_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s15_w11  sha256:5c8bb850b1ca7f68
+/-- Atlas table cell `gi_c2_stable_stems.s15_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s15_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 11) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s15_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s15_w13  sha256:f9e0c649ffeb3973
+/-- Atlas table cell `gi_c2_stable_stems.s15_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s15_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 13) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s15_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s15_w14  sha256:c9f2f5bb773103d2
+/-- Atlas table cell `gi_c2_stable_stems.s15_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/32 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s15_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 14) ℤ_[2] ≃+ ZMod 32 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s15_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s15_w9  sha256:9067d2587fdb7f1c
+/-- Atlas table cell `gi_c2_stable_stems.s15_w9`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s15_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 15 9) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s15_w9
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s16_w10  sha256:531059639f5ffc00
+/-- Atlas table cell `gi_c2_stable_stems.s16_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s16_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 10) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s16_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s16_w11  sha256:783d7e9f9ad901b3
+/-- Atlas table cell `gi_c2_stable_stems.s16_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s16_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 11) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s16_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s16_w13  sha256:313b9d61119fe5ba
+/-- Atlas table cell `gi_c2_stable_stems.s16_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s16_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 13) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s16_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s16_w14  sha256:03d771f17840a8ea
+/-- Atlas table cell `gi_c2_stable_stems.s16_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s16_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 14) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s16_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s16_w9  sha256:3797e2a91475e29d
+/-- Atlas table cell `gi_c2_stable_stems.s16_w9`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s16_w9 :
+    Nonempty (TensorProduct ℤ (C2StablePi 16 9) ℤ_[2] ≃+ ZMod 16 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s16_w9
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s17_w10  sha256:8f71fddcfcb814e5
+/-- Atlas table cell `gi_c2_stable_stems.s17_w10`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s17_w10 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 10) ℤ_[2] ≃+ ZMod 16 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s17_w10
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s17_w11  sha256:9f5904577f7b80ec
+/-- Atlas table cell `gi_c2_stable_stems.s17_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s17_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 11) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s17_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s17_w13  sha256:5733497840bd6369
+/-- Atlas table cell `gi_c2_stable_stems.s17_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s17_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 13) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s17_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s17_w14  sha256:8841de7243ef787a
+/-- Atlas table cell `gi_c2_stable_stems.s17_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s17_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 17 14) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s17_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s18_w11  sha256:72903b9281668029
+/-- Atlas table cell `gi_c2_stable_stems.s18_w11`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s18_w11 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 11) ℤ_[2] ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s18_w11
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s18_w12  sha256:e9b0a045f66a5688
+/-- Atlas table cell `gi_c2_stable_stems.s18_w12`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s18_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 12) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s18_w12
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s18_w13  sha256:36f2b5bad0bbb6d6
+/-- Atlas table cell `gi_c2_stable_stems.s18_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s18_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 13) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s18_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s18_w14  sha256:d2c6373ccca79792
+/-- Atlas table cell `gi_c2_stable_stems.s18_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s18_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 14) ℤ_[2] ≃+ ZMod 8 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s18_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s19_w12  sha256:7210643b3176822e
+/-- Atlas table cell `gi_c2_stable_stems.s19_w12`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/32 + Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s19_w12 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 12) ℤ_[2] ≃+ ZMod 32 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s19_w12
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s19_w13  sha256:31c63cd08b6c3422
+/-- Atlas table cell `gi_c2_stable_stems.s19_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s19_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 13) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s19_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s19_w14  sha256:93ce2b25e263ee88
+/-- Atlas table cell `gi_c2_stable_stems.s19_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s19_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 14) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s19_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s20_w13  sha256:debf5f648ffd7bd7
+/-- Atlas table cell `gi_c2_stable_stems.s20_w13`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s20_w13 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 13) ℤ_[2] ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s20_w13
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s20_w14  sha256:151b822438def308
+/-- Atlas table cell `gi_c2_stable_stems.s20_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s20_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 20 14) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s20_w14
+
+-- ATLAS-STUB-BEGIN: gi_c2_stable_stems.s21_w14  sha256:ce42d822a8b9be81
+/-- Atlas table cell `gi_c2_stable_stems.s21_w14`: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/c2-stable/t/gi_c2_stable_stems/ -/
+theorem gi_c2_stable_stems.s21_w14 :
+    Nonempty (TensorProduct ℤ (C2StablePi 21 14) ℤ_[2] ≃+ ZMod 16 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gi_c2_stable_stems.s21_w14
+
 end AtlasOfSpheres.C2Stable

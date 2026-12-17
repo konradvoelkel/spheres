@@ -4,11 +4,12 @@ Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `M
 extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
-item of a classical atlas completed at p (rationalized) states its cell as `TensorProduct ℤ G ℤ_[p]`
-(`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any other localized
-item (motivic, C₂, η-periodic, étale; the characteristic inverted; a rule) has no statement. An open
-value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A;
-`nonzero`: `Nontrivial G`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
+item of a classical atlas or of the stable C₂ atlas completed at p (rationalized) states its cell as
+`TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any
+other localized item (motivic, unstable C₂, η-periodic, étale; the characteristic inverted; a rule) has no
+statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
+surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
+as `contains A`, `? . B` as `surjects_onto B`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
 real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
 
 Cells: the motivic atlases use `UnstablePi` (`UnstablePiGrp` for a - b = 1, definitions since 2026-12-10 in
@@ -124,6 +125,13 @@ def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
 # the atlases whose cells are finitely generated real definitions (AtlasOfSpheres/TauCeti.lean), so that a
 # completed or rationalized item can be stated as `G ⊗ ℤ_p`
 REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
+# the atlases whose localized items are stated with a tensor product. That G ⊗ ℤ_p is the p-completion needs finitely
+# generated groups: Serre for the classical groups, Segal 1971 (Proposition 5 and the sentence after it) for the
+# stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
+LOCALIZED_KINDS = REAL_KINDS | {"c2_stable"}
+# bases in which 2 is not invertible. The Lean spectrum `KQ` is meant for 2 invertible (HermitianKSpectrum.lean)
+TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
+KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # the atlas's Lean namespace and folder
 FOLDER = {
     "motivic_unstable": "Unstable",
@@ -242,6 +250,8 @@ class Ctx:
     exts: list[tuple[str, str, str]] = field(default_factory=list)
     # the prime of an ℓ-adic base, if the statement binds one
     ell: str | None = None
+    # whether 2 is invertible in the base (`TWO_NOT_INVERTIBLE`)
+    half: bool = True
     # the item's localization: ("completion", p) or ("rationalization", 0); values are read in it (`localize`)
     loc: tuple[str, int] | None = None
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
@@ -332,12 +342,17 @@ def _lean(n: ast.AST, names: Names) -> str:
     raise Unexpressible(f"cannot render {type(n).__name__}", "expression")
 
 
+# the functions of expr.py that are functions `ℤ → ℕ` in Core.lean
+NAT_FUNCS = {"adams_m": "adamsM", "two_part": "twoPart"}
+
+
 def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
     if name == "is_prime" and len(args) == 1:
         return f"Nat.Prime (Int.toNat {paren_arg(_lean(args[0], names))})"
-    if name == "adams_m" and len(args) == 1:
-        # `adamsM : ℤ → ℕ` (Core.lean), read over ℤ here; `nexpr` takes it as ℕ directly
-        return f"(adamsM {paren_arg(_strip(_lean(args[0], names)))} : ℤ)"
+    if name in NAT_FUNCS and len(args) == 1:
+        # a function ℤ → ℕ, read over ℤ here; `nexpr` takes it as ℕ directly
+        arg = paren_arg(_strip(_lean(args[0], names)))
+        return f"({NAT_FUNCS[name]} {arg} : ℤ)"
     raise Unexpressible(
         f"the function {name} has no Lean rendering", "expression"
     )
@@ -366,8 +381,8 @@ def zexpr(i: Ix) -> str:
     return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
 
 
-# a whole index that is `adams_m(…)`, as `lean_expr` renders it (the outer parentheses stripped)
-ADAMS_M = re.compile(r"adamsM (.+) : ℤ")
+# a whole index that is `adams_m(…)` or `two_part(…)`, as `lean_expr` renders it (the outer parentheses stripped)
+NAT_CALL = re.compile(rf"((?:{'|'.join(NAT_FUNCS.values())}) .+) : ℤ")
 
 
 def nexpr(i: Ix, ctx: Ctx) -> str:
@@ -376,9 +391,9 @@ def nexpr(i: Ix, ctx: Ctx) -> str:
         if i < 0:
             raise Unexpressible(f"negative index {i} in a slot over ℕ", "index")
         return str(i)
-    nat = ADAMS_M.fullmatch(i.e)
+    nat = NAT_CALL.fullmatch(i.e)
     if nat:  # a natural number already: no `0 ≤` hypothesis, no `toNat`
-        return f"(adamsM {nat[1]})"
+        return f"({nat[1]})"
     ctx.hyp(f"0 ≤ {i.e}")
     if re.fullmatch(r"\w+", i.e):
         return f"{i.e}.toNat"
@@ -661,9 +676,9 @@ def _local_order(n: T.Index, ctx: Ctx) -> None:
 
 
 def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
-    """The item's localization as `Ctx.loc`, or None for an integral item. Only the classical atlases
-    state localized values (their groups are finitely generated, so the p-completion is G ⊗ ℤ_p);
-    the others, an inverted characteristic and a prime without a `Fact` instance stay unstated."""
+    """The item's localization as `Ctx.loc`, or None for an integral item. Only the atlases of
+    `LOCALIZED_KINDS` state localized values (their groups are finitely generated, so the p-completion is
+    G ⊗ ℤ_p); the others, an inverted characteristic and a prime without a `Fact` instance stay unstated."""
     loc = it.localization or dom.bases[it.base.id].localization
     if not loc:
         return None
@@ -676,7 +691,7 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     if (
         loc.get("eta")  # not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
         or loc["kind"] == "inversion"
-        or dom.atlases[it.atlas].kind not in REAL_KINDS
+        or dom.atlases[it.atlas].kind not in LOCALIZED_KINDS
     ):
         raise Unexpressible(
             f"localized ({how}), not an integral value", "localized"
@@ -716,43 +731,89 @@ BOUND_LATEX = (
 )
 
 
-def bound_plain(latex: str) -> str:
-    """A bound's LaTeX in the plain notation of values (`Z/8 + (Z/3)^2`)."""
+def bound_plain(latex: str, voc: T.Vocabulary) -> str:
+    """A bound's LaTeX in the plain notation of values (`Z/8 + (Z/3)^2`, `K^M_@{n+2}/24`): the LaTeX pattern of every
+    symbol of the vocabulary is read back, the longest first, with its indices (numbers or templates)."""
+    for sym in sorted(voc.symbols.values(), key=lambda s: -len(s.latex)):
+        if "\\" not in sym.latex:
+            continue  # nothing that only LaTeX would write
+        parts = re.split(r"#(\d+)", sym.latex)
+        rx = "".join(
+            f"(?P<s{x}>{T.INDEX})" if i % 2 else re.escape(x)
+            for i, x in enumerate(parts)
+        )
+        # the plain pattern as a template of `re`: `#0` is the group `s0`
+        plain = re.sub(r"#(\d+)", r"\\g<s\1>", sym.plain)
+        latex = re.sub(rx, plain, latex)
     for rx, sub in BOUND_LATEX:
         latex = re.sub(rx, sub, latex)
     return latex
 
 
-def _bound(latex: str, ctx: Ctx) -> str:
-    """The group a bound names (LaTeX as in the data: `\\mathbb{Z}/8\\oplus(\\mathbb{Z}/3)^{2}`)."""
-    plain = bound_plain(latex)
+def _bound(latex: str, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
+    """The group or sheaf (`read`) a bound names (LaTeX as in the data:
+    `\\mathbb{Z}/8\\oplus(\\mathbb{Z}/3)^{2}`)."""
+    plain = bound_plain(latex, ctx.voc)
     try:
         t = T.parse(plain, ctx.voc)
     except T.TermError as ex:
         raise Unexpressible(f"the bound {latex} is not a term", "open") from ex
+    return _without_extension(t, ctx, read)
+
+
+def _without_extension(
+    t: T.Term, ctx: Ctx, read: Callable[[T.Term, Ctx], str]
+) -> str:
     n = len(ctx.exts)
-    g = group(t, ctx)
+    g = read(t, ctx)
     if len(ctx.exts) != n:
         raise Unexpressible("an extension in a bound", "open")
     return g
 
 
-def bounds_statement(lhs: str, value: Value, ctx: Ctx) -> str:
+def known_end(t: T.Term | None) -> tuple[str, T.Term] | None:
+    """The bound that an extension with one unknown end states: `A . ?` contains A, `? . B` surjects onto B."""
+    if not isinstance(t, T.Ext):
+        return None
+    sub, quot = (isinstance(x, T.Unknown) for x in (t.sub, t.quot))
+    if sub == quot:
+        return None
+    return ("surjects_onto", t.quot) if sub else ("contains", t.sub)
+
+
+def _bound_statement(
+    kind: str, lhs: str, bound: str, level: str, ctx: Ctx
+) -> str:
+    """One bound of a cell: `contains`, `surjects_onto` or `nonzero`."""
+    if level == "sheaf":
+        if kind == "nonzero":
+            zero = f"ZeroSheaf {need_field(ctx, 'a sheaf')}"
+            return f"¬ AbSheaf.Iso ({lhs}) ({zero})"
+        name = "Contains" if kind == "contains" else "SurjectsOnto"
+        return f"AbSheaf.{name} ({lhs}) ({bound})"
+    if kind == "nonzero":
+        return f"Nontrivial ({lhs})"
+    if kind == "contains":
+        return f"∃ f : {bound} →+ {lhs}, Function.Injective f"
+    return f"∃ f : {lhs} →+ {bound}, Function.Surjective f"
+
+
+def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
-    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). Without bounds the value is open and has no statement."""
-    if not value.bounds:
-        raise Unexpressible("the value is open", "open")
+    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). An extension with one unknown end states the other
+    (`known_end`). Without a bound the value is open and has no statement."""
+    read = sheaf if level == "sheaf" else group
     parts = []
+    end = known_end(value.term)
+    if end:
+        bound = _without_extension(end[1], ctx, read)
+        parts.append(_bound_statement(end[0], lhs, bound, level, ctx))
     for k, latex in value.bounds:
-        if k == "nonzero":
-            parts.append(f"Nontrivial ({lhs})")
-            continue
-        a = _bound(latex, ctx)
-        parts.append(
-            f"∃ f : {a} →+ {lhs}, Function.Injective f"
-            if k == "contains"
-            else f"∃ f : {lhs} →+ {a}, Function.Surjective f"
-        )
+        bound = "" if k == "nonzero" else _bound(latex, ctx, read)
+        parts.append(_bound_statement(k, lhs, bound, level, ctx))
+    if not parts:
+        raise Unexpressible("the value is open", "open")
+    parts = list(dict.fromkeys(parts))
     return " ∧ ".join(f"({x})" for x in parts) if len(parts) > 1 else parts[0]
 
 
@@ -821,6 +882,15 @@ def _completion(base: T.Term, ctx: Ctx) -> str:
     return f"TensorProduct ℤ ({group(base, ctx)}) {ring}"
 
 
+def _two_invertible(t: T.Sym, ctx: Ctx) -> None:
+    """The symbols built on `KQ` have a rendering only over a base in which 2 is invertible."""
+    if t.id in KQ_SYMBOLS and not ctx.half:
+        raise Unexpressible(
+            f"symbol {t.id} has no Lean rendering over a base in which 2 is not invertible",
+            "symbol",
+        )
+
+
 def _symbol(t: T.Sym, ctx: Ctx) -> str:
     """The group a symbol denotes: the sections of a sheaf, a cell, or its own rendering."""
     if t.id in SHEAF_LEAN:
@@ -828,6 +898,7 @@ def _symbol(t: T.Sym, ctx: Ctx) -> str:
         if ctx.fld not in NOT_A_FIELD:
             sh = SHEAF_SECTIONS_LEAN.get(t.id, sh)
         return f"({_fill(sh, t.idx, ctx)}).sections"
+    _two_invertible(t, ctx)
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
         return _cell_symbol(sym, t, ctx, "sections")
@@ -868,6 +939,7 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
 def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
     if t.id in SHEAF_LEAN:
         return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
+    _two_invertible(t, ctx)
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
         return _cell_symbol(sym, t, ctx, "sheaf")
@@ -896,8 +968,8 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     sub = mot_sub(lhs)
     if sub:
         return _iso_below_abelian(sub, lhs, t, value, level, ctx)
-    if isinstance(t, T.Unknown) and level != "sheaf":
-        return bounds_statement(lhs, value, ctx)
+    if isinstance(t, T.Unknown) or known_end(t):
+        return bounds_statement(lhs, value, level, ctx)
     if level == "sheaf":
         k = need_field(ctx, "a sheaf")
         if isinstance(t, T.Ext):
@@ -936,7 +1008,7 @@ def _iso_below_abelian(
             raise Unexpressible(
                 f"a bound by a group on a sheaf of {what}", "index"
             )
-        return bounds_statement(lhs, value, ctx)
+        return bounds_statement(lhs, value, level, ctx)
     if isinstance(t, T.Ext):
         raise Unexpressible(f"an extension of a sheaf of {what}", "index")
     if level == "sheaf":

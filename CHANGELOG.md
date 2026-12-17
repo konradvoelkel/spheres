@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: 25 more items have a statement
+
+- 2,478 statements instead of 2,404; 83 items have none, 25 fewer. New are the stable $C_2$ groups completed at 2 or rationalized, the first
+  stem with $\pi_{n+1,n}\mathbf{kq}$, the $\eta$-periodic groups over $\mathbb{R}$, and the bounds of open motivic values, as a mono or an
+  epi of sheaves.
+- New definitions: the very effective cover of a motivic spectrum, for $\mathbf{kq}$, and $\pi^s_m[1/n]$.
+
 ## 2026-12-17 — Lean: Freudenthal's suspension theorem
 
 - $\pi_i(S^n)\to\pi^s_{i-n}$ is bijective for $i<2n-1$ and onto for $i=2n-1$: the two map rules `freudenthal_iso` and `freudenthal_edge` are

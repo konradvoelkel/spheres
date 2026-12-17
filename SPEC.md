@@ -261,7 +261,7 @@ agrees for a positive divisor), and two functions of one argument, computed exac
 $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
 $4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering, except `is_prime(n)`, which is
-`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7), and `adams_m(k)`, which is `adamsM k` in `Core.lean`, the denominator of
+`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7), `two_part(n)`, which is `twoPart n` (2026-12-17), and `adams_m(k)`, which is `adamsM k` in `Core.lean`, the denominator of
 mathlib's `bernoulli (2s) / 4s` as a natural number (2026-12-10): an item that needs another one in Lean is skipped
 (category `expression`).
 
@@ -1201,15 +1201,22 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   `Z/n` must be a power of $p$ (completed) or absent (rationalized); anything else is no statement (category
   `localized`). `π_i` with a variable `i` takes `[Nontrivial (Fin i)]`, so that mathlib's `HomotopyGroup.commGroup`
   makes the tensor product defined; the cell $i=1$ drops out of such a family. `ℤ_[p]` needs `Fact p.Prime`: mathlib
-  has 2 and 3, `Core.lean` the primes up to 19, `lean_terms.py` (`FACT_PRIMES`) lists them. Localized items of the other
+  has 2 and 3, `Core.lean` the primes up to 19, `lean_terms.py` (`FACT_PRIMES`) lists them. The same holds for the
+  stable $C_2$ atlas since 2026-12-17: the stable maps $\{S^V;S^W\}_G$ are finitely generated (Segal 1971, Proposition 5 and the
+  sentence after it). Localized items of the other
   atlases stay unstated: their groups are not known to be finitely generated, so $G\otimes\mathbb{Z}_p$ need not be
-  their completion. Localized rules and map rules stay unstated too.
+  their completion. The stem with a number inverted, $\pi^s_m[1/2]$ and $\pi^s_m[1/p]$ for the characteristic $p$, is a symbol
+  of values: `TensorProduct ℤ (StableStem m) (Localization.Away (2 : ℤ))`. Localized rules and map rules stay unstated too.
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
   `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
   (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound
-  with `adams_m` reads it as `adamsM` (a natural number, no hypothesis); one with another function (`two_part`) has no
+  with `adams_m` or `two_part` reads it as `adamsM`, `twoPart` (natural numbers, no hypothesis); one with another function has no
   statement (category `expression`); an open value whose bounds are only a `note`
-  has none (category `open`).
+  has none (category `open`). Since 2026-12-17 the LaTeX of a bound is read with all symbols of the vocabulary
+  (`\KM_{@{n+2}}/24`), a bound of a sheaf is `AbSheaf.Contains` or `AbSheaf.SurjectsOnto` (a mono, an epi of sheaves), and a
+  value with one unknown end (`A . ?`, `? . B`) states the other end in the same way.
+- **Very effective hermitian K-theory**: `pi_kq` is `PiKQ`, the very effective cover of `KQ` (`VeryEffectiveCover.lean`). Like `KQ` it
+  is meant for $2$ invertible: over $\operatorname{Spec}\mathbb{Z}$ and in characteristic $2$ the symbol has no rendering.
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 
 ---

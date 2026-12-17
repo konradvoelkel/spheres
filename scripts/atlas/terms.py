@@ -121,7 +121,8 @@ Term = Zero | Int | Rat | Unknown | Sym | Sum | Ext | Quot | Pow | Compl | PAdic
 # ---- vocabulary ----------------------------------------------------------------------------
 
 _SLOT = re.compile(r"#(\d+)")
-_INDEX = r"(-?\d+|@\{[^{}]*\})"
+INDEX = r"-?\d+|@\{[^{}]*\}"  # an index of a symbol: a number or a template
+_INDEX = f"({INDEX})"
 
 
 @dataclass(frozen=True)
@@ -153,7 +154,7 @@ def make_symbol(
     pos = 0
     for m in _SLOT.finditer(plain):
         parts.append(_literal(plain[pos : m.start()]))
-        parts.append(f"(?P<s{m.group(1)}>{_INDEX[1:-1]})")
+        parts.append(f"(?P<s{m.group(1)}>{INDEX})")
         pos = m.end()
     parts.append(_literal(plain[pos:]))
     rx = re.compile("".join(parts))

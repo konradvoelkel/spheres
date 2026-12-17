@@ -148,15 +148,89 @@ def test_bounds_become_injections_and_surjections() -> None:
         "∃ f : ZMod (adamsM p) →+ G, Function.Injective f"
     )
     assert c.hyps == []
+    # two_part is `twoPart : ℤ → ℕ` in the same way
+    c = ctx()
+    c.env = {"n": "n"}
+    tp = domain.Value("", "", T.parse("Z/@{two_part(8*n)}", DOM.voc))
+    assert LT.iso("G", tp, "sections", True, c) == (
+        "Nonempty (G ≃+ ZMod (twoPart (8 * n)))"
+    )
+    assert c.hyps == []
     # another function still has no rendering
-    tp = domain.Value(
+    lb = domain.Value(
         "?",
         "?",
         T.Unknown(),
-        bounds=(("contains", r"\mathbb{Z}/@{two_part(p)}"),),
+        bounds=(("contains", r"\mathbb{Z}/@{landweber_b(p)}"),),
     )
     with pytest.raises(LT.Unexpressible):
-        LT.iso("G", tp, "sections", True, c)
+        LT.iso("G", lb, "sections", True, c)
+
+
+def test_bounds_of_sheaves_and_of_half_known_extensions() -> None:
+    # at sheaf level a bound is a mono or an epi of sheaves; its LaTeX is read with the vocabulary
+    c = ctx()
+    c.env = {"n": "n"}
+    v = domain.Value(
+        "?", "?", T.Unknown(), bounds=(("contains", r"\KM_{@{n+2}}/24"),)
+    )
+    assert LT.iso("G", v, "sheaf", True, c) == (
+        "AbSheaf.Contains (G) (AbSheaf.modN (KMSm k (n + 2)) 24)"
+    )
+    v = domain.Value(
+        "?", "?", T.Unknown(), bounds=(("surjects_onto", r"\GWsh^{2}_{3}"),)
+    )
+    assert LT.iso("G", v, "sheaf", True, ctx()) == (
+        "AbSheaf.SurjectsOnto (G) (GWSheaf k 2 3)"
+    )
+    nz = domain.Value("?", "?", T.Unknown(), bounds=(("nonzero", ""),))
+    assert LT.iso("G", nz, "sheaf", True, ctx()) == (
+        "¬ AbSheaf.Iso (G) (ZeroSheaf k)"
+    )
+    # an extension with one unknown end states the other end, once if the bounds repeat it
+    sub = domain.Value(
+        "",
+        "",
+        T.parse("K^M_4/24 . ?", DOM.voc),
+        bounds=(("contains", r"\KM_{4}/24"),),
+    )
+    assert LT.iso("G", sub, "sheaf", True, ctx()) == (
+        "AbSheaf.Contains (G) (AbSheaf.modN (KMSm k 4) 24)"
+    )
+    quot = domain.Value("", "", T.parse("? . Z/2", DOM.voc))
+    assert LT.iso("G", quot, "sections", True, ctx()) == (
+        "∃ f : G →+ ZMod 2, Function.Surjective f"
+    )
+    both = domain.Value("", "", T.parse("? . ?", DOM.voc))
+    with pytest.raises(LT.Unexpressible):
+        LT.iso("G", both, "sections", True, ctx())
+
+
+def test_every_bound_of_the_data_is_read_back() -> None:
+    # not terms: the two rational bounds (K^MW ⊗ ℚ), and a 2-complete one by a quotient of motivic cohomology
+    bad = set()
+    for it in [*DOM.entries.values(), *DOM.families.values()]:
+        for _, latex in it.value.bounds:
+            if latex:
+                try:
+                    T.parse(LT.bound_plain(latex, DOM.voc), DOM.voc)
+                except T.TermError:
+                    bad.add(it.id)
+    assert bad == {
+        "aww_rational_hopf",
+        "aww_rational_hopf_real",
+        "ormsby_padic_hz_quotient",
+    }
+
+
+def test_kq_needs_two_invertible() -> None:
+    c = ctx()
+    t = T.parse("pi_{1,0} kq", DOM.voc)
+    assert LT.sheaf(t, c) == "PiKQ k 1 0"
+    c.half = False
+    for read in (LT.sheaf, LT.group):
+        with pytest.raises(LT.Unexpressible):
+            read(t, c)
 
 
 @pytest.mark.parametrize(
@@ -221,9 +295,17 @@ def test_localized_cells_are_tensored() -> None:
         LT.localize(lhs, comm, "classical_unstable", {"i": 1}, c)
 
 
-def test_localized_items_of_the_classical_atlases_are_stated() -> None:
+def test_localized_items_of_the_classical_and_stable_c2_atlases_are_stated() -> (
+    None
+):
     blocks, _ = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
+    assert by["c2_stable_pi_17_12"].statement.startswith(
+        "Nonempty (TensorProduct ℤ (C2StablePi 17 12) ℤ_[2] ≃+ ZMod 2 × "
+    )
+    assert by["heller_ormsby_rational_c2_zero"].statement == (
+        "Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ ℚ × ℚ)"
+    )
     e = by["classical_stable_pi_30_two_primary"]
     assert (
         e.statement
@@ -246,13 +328,14 @@ def test_localized_items_of_the_classical_atlases_are_stated() -> None:
 
 def test_localized_items_elsewhere_stay_unstated() -> None:
     # the motivic groups are not known to be finitely generated, so G ⊗ ℤ_p is not their
-    # completion; an inverted characteristic is not a localization at a number
+    # completion; an inverted characteristic is not a localization at a number. The stable C₂ groups are
+    # finitely generated (Segal 1971), so their localized items are stated
     _, skipped = L.inventory(DOM, PLAIN)
     kinds = {a.id: a.kind for a in DOM.atlases.values()}
     loc = [s for s in skipped if s.category == "localized"]
     assert loc
     assert all(
-        kinds[s.atlas] not in LT.REAL_KINDS
+        kinds[s.atlas] not in LT.LOCALIZED_KINDS
         or s.item_kind in ("rule", "map_rule")
         for s in loc
     )

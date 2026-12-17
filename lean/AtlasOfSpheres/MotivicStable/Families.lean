@@ -181,4 +181,54 @@ theorem ormsby_padic_witt_line_q3 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k]
   sorry
 -- ATLAS-STUB-END: ormsby_padic_witt_line_q3
 
+-- ATLAS-STUB-BEGIN: af_ko_degree_onto_first_stem  sha256:ec23fc8af4004859
+/-- Atlas family `af_ko_degree_onto_first_stem`: The first Milnor–Witt stem maps onto $\mathbf{GW}^{-j}_{1-j}$ (Asok–Fasel).
+Status open_unknown; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: ? (surjects onto GW^@{-j}_@{1-j}). See https://spheres.konradvoelkel.com/motivic-stable/f/af_ko_degree_onto_first_stem/ -/
+theorem af_ko_degree_onto_first_stem (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (j : ℤ) (h : j ≥ -3 ∧ j ≤ 3) :
+    AbSheaf.SurjectsOnto (StablePi k (1 + j) j) (GWSheaf k (-j) (1 - j)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: af_ko_degree_onto_first_stem
+
+-- ATLAS-STUB-BEGIN: levine_weight_zero_faithful  sha256:ca95e1e861e523b6
+/-- Atlas family `levine_weight_zero_faithful`: The classical stem embeds into weight zero in characteristic $0$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: pi^s_@{n} . ?. See https://spheres.konradvoelkel.com/motivic-stable/f/levine_weight_zero_faithful/ -/
+theorem levine_weight_zero_faithful (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 0) :
+    ∃ f : StableStem n →+ (StablePi k n 0).sections, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: levine_weight_zero_faithful
+
+-- ATLAS-STUB-BEGIN: rondigs_z_p_first_stem  sha256:d227a81145209a1c
+/-- Atlas family `rondigs_z_p_first_stem`: The first Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$ surjects onto $\mathbf{kq}$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
+Value: ? . pi_{@{n+1},@{n}} kq. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_z_p_first_stem/ -/
+theorem rondigs_z_p_first_stem (r : ℕ) [Fact r.Prime] (hr : 5 < r) (n : ℤ) (h : n = n) :
+    ∃ f : (StablePi (IntLocalization r) (n + 1) n).sections →+ (PiKQ (IntLocalization r) (n + 1) n).sections, Function.Surjective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_z_p_first_stem
+
+-- ATLAS-STUB-BEGIN: rso_first_stem_kq  sha256:4f8efd13893bb4f6
+/-- Atlas family `rso_first_stem_kq`: The first motivic stable stem in very negative weight.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_@{2-n}/24 . pi_{@{n+1},@{n}} kq. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_first_stem_kq/ -/
+theorem rso_first_stem_kq (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≤ -5) :
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k (2 - n)) 24) (StablePi k (n + 1) n) (PiKQ k (n + 1) n) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_first_stem_kq
+
+-- ATLAS-STUB-BEGIN: zargar_weight_zero_away_from_p  sha256:a4466c9f51b52ce4
+/-- Atlas family `zargar_weight_zero_away_from_p`: Weight zero over an algebraically closed field of characteristic $p>0$, away from $p$.
+Status open_unknown; verification citation_checked; base algebraically closed field k (requires: char_pos).
+Value: ? (contains pi^s_@{n}[1/p]). See https://spheres.konradvoelkel.com/motivic-stable/f/zargar_weight_zero_away_from_p/ -/
+theorem zargar_weight_zero_away_from_p (k : Type*) [Field k] [IsAlgClosed k] (hcharp : ringChar k ≠ 0) (n : ℤ) (h : n ≥ 1) :
+    ∃ f : TensorProduct ℤ (StableStem n) (Localization.Away (ringChar k : ℤ)) →+ (StablePi k n 0).sections, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: zargar_weight_zero_away_from_p
+
 end AtlasOfSpheres.MotivicStable

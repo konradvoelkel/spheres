@@ -39,6 +39,7 @@ from .lean_terms import (
     BASE_FIELD,
     FOLDER,
     REQUIRE,
+    TWO_NOT_INVERTIBLE,
     Ctx,
     Indices,
     Ix,
@@ -107,7 +108,11 @@ def _ctx(dom: Domain, base: str, symbols: Symbols) -> tuple[Ctx, str]:
         )
     fld, binder = BASE_FIELD[base]
     kinds = {a.id: a.kind for a in dom.atlases.values()}
-    return Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base)), binder
+    half = base not in TWO_NOT_INVERTIBLE
+    return (
+        Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base), half=half),
+        binder,
+    )
 
 
 _LOWER = (
@@ -190,7 +195,7 @@ def _value_text(value: Value, ctx: Ctx) -> str:
     out = value.plain
     if value.bounds:
         bounds = (
-            f"{k.replace('_', ' ')} {bound_plain(x)}".strip()
+            f"{k.replace('_', ' ')} {bound_plain(x, ctx.voc)}".strip()
             for k, x in value.bounds
         )
         out += f" ({'; '.join(bounds)})"

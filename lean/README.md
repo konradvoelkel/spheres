@@ -79,6 +79,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 |---|---|
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
 | `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
+| `VeryEffectiveCover.lean` | The very effective cover of a motivic spectrum, for `𝐤𝐪` |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
 | `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
 | `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |

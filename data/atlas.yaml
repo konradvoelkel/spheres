@@ -1106,6 +1106,7 @@ vocabularies:
       plain: pi_{#0,#1} kq
       latex: \pi_{#0,#1}\mathbf{kq}
       role: sheaf
+      lean: 'PiKQ {k} #0 #1'
       description: Homotopy groups of very effective hermitian K-theory $\mathbf{kq}$ over the same base.
     - id: pi_mot_stable
       plain: stable pi_{#0,#1}
@@ -1154,7 +1155,16 @@ vocabularies:
       plain: pi^s_#0[1/2]
       latex: \pi^s_{#0}[1/2]
       role: group
+      lean: 'TensorProduct ℤ (StableStem #0) (Localization.Away (2 : ℤ))'
       description: The classical stable stem $\pi^s_m$ with 2 inverted; for $m>0$ its odd-primary part.
+    - id: pi_s_away_char
+      plain: pi^s_#0[1/p]
+      latex: \pi^s_{#0}[1/p]
+      role: group
+      lean: 'TensorProduct ℤ (StableStem #0) (Localization.Away (ringChar {k} : ℤ))'
+      description: >-
+        The classical stable stem $\pi^s_m$ with the characteristic $p>0$ of the base field inverted; for $m>0$ its
+        prime-to-$p$ part.
     - id: KadamsQ
       plain: KQ^(#0)_#1
       latex: K^{(#0)}_{#1}\otimes\mathbb{Q}
@@ -7268,7 +7278,7 @@ families:
     value:
       latex: \KM_{@{n+2}}/24\mathbin{.}?
       plain: K^M_@{n+2}/24 . ?
-      bounds: {contains: ['\KM_{n+2}/24'], note: 'only the subsheaf is stated; the quotient is not determined in the source'}
+      bounds: {contains: ['\KM_{@{n+2}}/24'], note: 'only the subsheaf is stated; the quotient is not determined in the source'}
     statement: >-
       For $n\geq4$ and a field of characteristic $\neq2,3$, the map $\nu_{n*}\colon\KMW_{n+2}\to\pi^{\mathbb{A}^1}_{n+1}((\mathbb{P}^1)^{\wedge n})$
       factors through an injection $0\to\KM_{n+2}/24\to\pi_{n+1,0}(S^{2n,n})$, where
@@ -7625,7 +7635,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {contains: ['\pi^s_n[1/p]'], note: 'as a direct summand: the prime-to-$p$ part is $\pi^s_n[1/p]$ (proved); the $p$-primary part is not determined in the source'}
+      bounds: {contains: ['\pi^s_{@{n}}[1/p]'], note: 'as a direct summand: the prime-to-$p$ part is $\pi^s_n[1/p]$ (proved); the $p$-primary part is not determined in the source'}
     statement: >-
       For an algebraically closed field $k$ of characteristic $p>0$ the constant functor
       $c[1/p]\colon\mathcal{SH}[1/p]\to\mathcal{SH}(k)[1/p]$ is fully faithful, so $c$ induces
