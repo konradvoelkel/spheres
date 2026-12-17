@@ -29,7 +29,9 @@ def monomials(t: int, i: int = 0) -> tuple[int, ...]:
     if w > t:
         return ()
     return tuple(
-        PRIMES[i] ** a * m for a in range(t // w + 1) for m in monomials(t - a * w, i + 1)
+        PRIMES[i] ** a * m
+        for a in range(t // w + 1)
+        for m in monomials(t - a * w, i + 1)
     )
 
 
@@ -63,14 +65,25 @@ class Resolution:
             self._extend(t)
 
     def basis(self, s: int, t: int) -> list[Pair]:
-        return [(i, m) for i, d in enumerate(self.gens[s]) if d <= t for m in monomials(t - d)]
+        return [
+            (i, m)
+            for i, d in enumerate(self.gens[s])
+            if d <= t
+            for m in monomials(t - d)
+        ]
 
     def rows(self, s: int, t: int) -> dict[Pair, list[Pair]]:
         """(d z)(j, T) = the sum of z over the listed places, for z in C_{s+1} of degree t."""
         out: dict[Pair, list[Pair]] = {}
         for j, m in self.basis(s, t):
-            terms = [(i, a) for i, terms in enumerate(self.diff[s]) for k, c in terms if k == j
-                     for a, b in sorted(coproduct(m)) if b == c]
+            terms = [
+                (i, a)
+                for i, terms in enumerate(self.diff[s])
+                for k, c in terms
+                if k == j
+                for a, b in sorted(coproduct(m))
+                if b == c
+            ]
             out[j, m] = terms
         return out
 
@@ -90,9 +103,13 @@ class Resolution:
         project = [1 << n for n in range(size)] if t else [0]
         for s in range(t + 1):
             base = self.basis(s, t)
-            echelon: dict[int, tuple[int, int]] = {}  # leading bit -> (cycle, preimage)
+            echelon: dict[
+                int, tuple[int, int]
+            ] = {}  # leading bit -> (cycle, preimage)
 
-            def reduce(v: int, e: dict[int, tuple[int, int]] = echelon) -> tuple[int, int]:
+            def reduce(
+                v: int, e: dict[int, tuple[int, int]] = echelon
+            ) -> tuple[int, int]:
                 pre = 0
                 for b in sorted(e, reverse=True):
                     if v >> b & 1:
@@ -110,17 +127,26 @@ class Resolution:
                 rest, pre = reduce(v)
                 if rest:
                     self.gens[s + 1].append(t)
-                    self.diff[s].append([base[n] for n in range(len(base)) if rest >> n & 1])
+                    self.diff[s].append(
+                        [base[n] for n in range(len(base)) if rest >> n & 1]
+                    )
                     # generators of degree t come last in the basis of C_{s+1} in degree t
-                    echelon[rest.bit_length() - 1] = (rest, pre ^ 1 << len(cols) + new)
+                    echelon[rest.bit_length() - 1] = (
+                        rest,
+                        pre ^ 1 << len(cols) + new,
+                    )
                     new += 1
             target = self.basis(s + 1, t)
             cols = self.images(s, t)
             # H_s = section . projection
             sections = [reduce(v)[1] for v in project]
-            table = {q: [base[n] for n, v in enumerate(sections) if v >> k & 1]
-                     for k, q in enumerate(target)}
-            self.contraction[s, t] = {q: places for q, places in table.items() if places}
+            table = {
+                q: [base[n] for n, v in enumerate(sections) if v >> k & 1]
+                for k, q in enumerate(target)
+            }
+            self.contraction[s, t] = {
+                q: places for q, places in table.items() if places
+            }
             # the projection of C_{s+1} to its cycles: 1 - section . d
             project = [1 << n ^ reduce(v)[1] for n, v in enumerate(cols)]
 
@@ -138,20 +164,42 @@ def lean(r: Resolution) -> str:
         return "[" + ", ".join(items) + "]"
 
     def wrapped(text: str) -> str:
-        return "\n".join(textwrap.wrap(text, 98, initial_indent="    ", subsequent_indent="      ",
-                                       break_long_words=False, break_on_hyphens=False))
+        return "\n".join(
+            textwrap.wrap(
+                text,
+                98,
+                initial_indent="    ",
+                subsequent_indent="      ",
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+        )
 
     length = max(s for s, g in enumerate(r.gens) if g) + 1
     contraction = [
-        block([block([entry(q, x) for q, x in r.contraction.get((s, t), {}).items()])
-               for t in range(r.top + 1)])
+        block(
+            [
+                block(
+                    [
+                        entry(q, x)
+                        for q, x in r.contraction.get((s, t), {}).items()
+                    ]
+                )
+                for t in range(r.top + 1)
+            ]
+        )
         for s in range(length)
     ]
     return HEADER.format(
         top=r.top,
         gens=wrapped(block([str(r.gens[s]) for s in range(length)])),
-        diff=wrapped(block([block([pairs(x) for x in r.diff[s]]) for s in range(length)])),
-        contraction=wrapped("[") + "\n" + ",\n".join(map(wrapped, contraction)) + "]",
+        diff=wrapped(
+            block([block([pairs(x) for x in r.diff[s]]) for s in range(length)])
+        ),
+        contraction=wrapped("[")
+        + "\n"
+        + ",\n".join(map(wrapped, contraction))
+        + "]",
     )
 
 

@@ -25,9 +25,13 @@ def test_the_places_in_the_theorem_are_the_generators() -> None:
     text = (LEAN / "SteenrodExt.lean").read_text(encoding="utf-8")
     listed = re.search(r"def extPlaces .*?:=\n(.*?)\n\n", text, re.DOTALL)
     assert listed
-    places = [(int(s), int(t)) for s, t in re.findall(r"\((\d+), (\d+)\)", listed[1])]
+    places = [
+        (int(s), int(t)) for s, t in re.findall(r"\((\d+), (\d+)\)", listed[1])
+    ]
     resolution = Resolution(18)
-    assert places == [(s, t) for s, g in enumerate(resolution.gens) for t in g if s != t]
+    assert places == [
+        (s, t) for s, g in enumerate(resolution.gens) for t in g if s != t
+    ]
 
 
 def test_coproducts_preserve_the_degree() -> None:
