@@ -55,7 +55,9 @@ function tableLeanPage(t) {
   const nProved = provedOf(ss);
   const name = descText(metaText(t.title));
   const leanDesc = clip(
-    `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: ` +
+    (ss.length === 1
+      ? `The one value of the table ${name} as a Lean 4 theorem on mathlib and TauCeti: `
+      : `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: `) +
       (nProved ? `${nProved} proved in Lean` : "none proved in Lean yet") +
       ".",
     165,
@@ -82,7 +84,7 @@ function tableLeanPage(t) {
       `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${atlasTag(t.atlas, t.id)}</a> ` +
       `› table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>\n` +
       `<h1>Lean 4 statements of the table ${titleHtml(t)}</h1>\n` +
-      `<p class="lede">Each of the ${plural(ss.length, "value")} of <a href="${itemUrl(t.id)}">the table</a> as a ` +
+      `<p class="lede">${ss.length === 1 ? "The one value" : `Each of the ${ss.length} values`} of <a href="${itemUrl(t.id)}">the table</a> as a ` +
       "Lean 4 theorem, generated from the data: " +
       (nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : "") +
       (ss.length - nProved
