@@ -54,6 +54,7 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
     # localized (completed at 2): the statement tensors the cell with ℤ_[2] (`localize`)
     "two_primary": (None, ""),
+    "three_primary": (None, ""),
     # not fields: the placeholders take a commutative ring (Core.lean)
     "Spec_Z": ("ℤ", ""),
     "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),

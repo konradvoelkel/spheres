@@ -4698,3 +4698,11 @@ Kachi, Nagoya Math. J. 32 (1968), pp. 109–110, on the page images (p. 109 at 1
 | Kachi–Mimura 1999 | the rest of the table (pp. 47–48) | 3-primary components of $\pi_i(G_2,F_4,E_6,E_7,E_8)$, $i\leq36$ | not entered (needs a base for the prime 3); the integral groups also need the primes $\geq5$, which no source at hand treats |
 
 Cross-checks: the free summands sit in the degrees of the rational type ($E_6$: 3, 9, 11, 15, 17; $E_7$: 3, 11, 15, 19; $E_8$: 3, 15, 23, 27) except the printed $\pi_{23}(E_7)$; $\pi_{12}(E_7)=\pi_{13}(E_7)=\mathbb{Z}/2$ and $\pi_{14}(E_7)=0$ agree with Mimura–Toda's Corollary 7.20 and Remark 7.20′ (text layer, not the page images).
+
+## Log, 2026-12-17 (Claude, the 3-primary components of the exceptional groups)
+
+Kachi–Mimura 1999 (Proc. Japan Acad. 75A, pp. 47–48), Theorem 1, the four tables, read on the rendered page 48 at 200 to 230 dpi: `kachi_mimura_1999_three_primary`
+(rows $G_2$, $F_4$, $E_6$, $E_7$, $E_8$). The proofs (cell complexes, exact sequences) were not checked. Checks made: free summands lie in the rational degrees of each group,
+except $E_6$ in degrees 11 and 15 (printed 0; rank 1 by the exponents and by $E_6\simeq_{(3)}F_4\times B_2(9,17)$, erratum `kachi_mimura_1999_e6_degrees_11_15`); the
+3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) equal the table cell by cell (script, no mismatch). Cells the paper leaves empty
+($F_4$, $E_6$ from 35, $E_7$ from 34) or prints as "9 or 3" ($\pi_{26}(E_7:3)$) are not entered.

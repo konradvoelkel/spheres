@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — The 3-primary components of the exceptional groups
+
+- New base `three_primary` (completion at 3, like `two_primary`). The exceptional atlas has Kachi–Mimura's (1999) table for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ to degrees 36, 34, 34,
+  33, 36, window to degree 36. The table prints 0 for $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$, but both have rank 1: entered as $\mathbb{Z}_3$ with an erratum.
+  Harper (1974), the splitting of $F_4$ at 3, is read at p. 58.
+
 ## 2026-12-17 — $E_6$, $E_7$, $E_8$ at the prime 2, and $\pi_{22}(F_4)$
 
 - Rows 6, 7, 8 of the exceptional atlas hold the 2-primary components from Kachi (1968), to degrees 22, 25 and 28, and the first groups (Bott–Samelson) integrally.
