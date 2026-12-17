@@ -19,7 +19,7 @@ from atlas import terms as T
 from atlas.kinds import cell_key
 from atlas.model import Atlas
 from atlas.sequences import impossible
-from hypothesis import HealthCheck, event, given, settings
+from hypothesis import HealthCheck, event, example, given, settings
 from hypothesis import strategies as st
 from test_contracts import isomorphic, orders
 from test_sequences import AT2, group, with_sequence
@@ -117,6 +117,7 @@ def chains(
         inside = 3 * jlo <= k <= 3 * jhi + 4
         given[k] = genuine if inside else draw(images)
     return {
+        "h": hide_index(draw, size),
         "triples": triples,
         "groups": groups,
         "jlo": jlo,
@@ -128,9 +129,8 @@ def chains(
     }
 
 
-def hide_index(draw: Any, ch: dict[str, Any]) -> int:
+def hide_index(draw: Any, size: int) -> int:
     """The hidden group, often one at an end of the chain."""
-    size = len(ch["groups"])
     return draw(
         st.one_of(
             st.integers(0, size - 1),
@@ -263,15 +263,27 @@ def says(d: dict[str, Any], n: int, i: int) -> list[str]:
 
 
 modes = st.sampled_from([None, None, "2", "Q"])
+EXAMPLE: dict[str, Any] = {
+    "h": 0,
+    "triples": 2,
+    "groups": [[], [], [2], [2], [], []],
+    "jlo": -1,
+    "jhi": 2,
+    "free": set(),
+    "rule": [],
+    "given": {-1: [], 0: [], 1: [], 2: [2], 3: [2], 4: [], 5: [], 6: []},
+    "mode": None,
+}
 
 
 @RUN
-@given(st.data(), modes)
-def test_what_is_forced_is_the_hidden_group(
-    data: Any, mode: str | None
-) -> None:
-    ch = data.draw(chains(mode))
-    h = hide_index(data.draw, ch)
+@example(
+    # 0 → 0 → ℤ/2 → ℤ/2 → 0 → ? with the zero after the sixth group by a vanishing rule: the zero before it gives its value
+    ch=dict(EXAMPLE, h=5, rule=["hi"])
+)
+@given(modes.flatmap(chains))
+def test_what_is_forced_is_the_hidden_group(ch: dict[str, Any]) -> None:
+    mode, h = ch["mode"], ch["h"]
     ch["free"].discard(h)
     got = pick(atlas_of(ch, h), *cells(h))
     want = forced(ch, h)
@@ -326,12 +338,11 @@ def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
 
 
 @RUN
-@given(st.data(), modes)
+@given(modes.flatmap(chains))
 def test_what_a_place_says_of_the_hidden_group_is_true(
-    data: Any, mode: str | None
+    ch: dict[str, Any],
 ) -> None:
-    ch = data.draw(chains(mode))
-    h = hide_index(data.draw, ch)
+    mode, h = ch["mode"], ch["h"]
     ch[
         "free"
     ].clear()  # a cell of free text may be derived, and then it is known
@@ -355,11 +366,18 @@ def test_what_a_place_says_of_the_hidden_group_is_true(
 
 
 @RUN
-@given(st.data(), modes)
-def test_an_exact_sequence_is_never_objected_to(
-    data: Any, mode: str | None
-) -> None:
-    ch = data.draw(chains(mode))
+@example(
+    # the run ℤ/2 → (ℤ/2)² has no zero in sight where the sequence is exact: it says nothing
+    ch=dict(
+        EXAMPLE,
+        triples=2,
+        groups=[[], [], [2], [2], [2, 2], [2]],
+        jhi=0,
+        given={-1: [], 0: [], 1: [], 2: [], 3: [2], 4: [2, 2], 5: [], 6: []},
+    )
+)
+@given(modes.flatmap(chains))
+def test_an_exact_sequence_is_never_objected_to(ch: dict[str, Any]) -> None:
     A = Atlas(atlas_of(ch, None))
     table = A.resolve(A.candidates())
     assert [m for _, m in A.exact_sequences().violations(table)] == []
