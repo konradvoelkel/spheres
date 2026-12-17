@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — SO(n) in degree 29 at the prime 2
+
+- `yang_2026_so_29` for $n\leq6$ and $15\leq n\leq27$ (the book leaves $7\leq n\leq14$ open); the window of the SO atlas reaches degree 29.
+
+## 2026-12-17 — SU(3), SU(4), Sp(2) at the prime 2, degrees 24 to 36
+
+- Oda (1978): the 2-primary components; the SU and Sp windows reach degree 36, and the Sp atlas gets the base `two_primary`.
+
 ## 2026-12-17 — SU(3), SU(4), Sp(2) in degrees 24, 25, 27
 
 - Furukawa (1978): the integral groups, so $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ have their odd parts in degree 27 too. Degree 26 is left out: the printed groups

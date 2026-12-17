@@ -4728,3 +4728,14 @@ Furukawa 1978 (Bull. Aichi Univ. Education 27, pp. 71–79), Theorem 1.1, the ta
 degrees 24, 25 and 27. The 2-primary parts agree with Yang et al.'s $\pi_i(\operatorname{SO}(5))$ and $\pi_i(\operatorname{SO}(6))$ (degrees 24 to 27) and the odd parts with the atlas's integral
 groups of $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ in degrees 24 and 25. Degree 26 is not entered: all three printed groups lack odd summands that the exact sequences of the bundles force
 ($\mathbb{Z}/13$ in all three, $\mathbb{Z}/5$ and $\mathbb{Z}/7$ in $\operatorname{SU}(3)$): erratum `furukawa_1978_degree_26`. The proofs (pp. 73–79) were not read; Oda 1978, which treats the same groups, is not read.
+
+## Log, 2026-12-17 (Claude, Oda 1978: SU(3), SU(4), Sp(2) at 2 in degrees 24 to 36)
+
+Oda, Some homotopy groups of $SU(3)$, $SU(4)$ and $Sp(2)$ (Fukuoka Univ. Sci. Reports 8(2), 77–89): the table of p. 77 and Theorems 4.1, 5.1, 6.1 (pp. 82, 85, 88) read on the page images:
+`oda_1978_su`, `oda_1978_sp`. The table's small superscripts were checked against the numbers of generators in the theorems ($\pi_{32}(SU(4))=8^2+2^6$, $\pi_{29}(Sp(2))=16+2^3$). Degrees 24 to 27 agree with
+the 2-primary parts of Furukawa 1978 and with Yang et al.'s $\operatorname{SO}(5)$, $\operatorname{SO}(6)$. The paper has no odd components, so the erratum `furukawa_1978_degree_26` stays open. The proofs were not read.
+
+## Log, 2026-12-17 (Claude, SO(n) in degree 29 at the prime 2)
+
+Yang et al., Theorem 14.1.1 (printed p. 197), the page image against the text layer: `yang_2026_so_29`, $n=3,\dots,6$ and $15,\dots,27$ (the cases $7\leq n\leq14$ are open in the book, no cells).
+The exact-sequence checks pass. The odd components are not in the source.

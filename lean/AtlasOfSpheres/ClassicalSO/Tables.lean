@@ -3385,4 +3385,174 @@ theorem yang_2026_so_28.n9_i28 :
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n9_i28
 
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n15_i29  sha256:bad2e97d133293b5
+/-- Atlas table cell `yang_2026_so_29.n15_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n15_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 15 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n15_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n16_i29  sha256:024c5d21d428d01d
+/-- Atlas table cell `yang_2026_so_29.n16_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n16_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 16 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n16_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n17_i29  sha256:db5059fe247b678b
+/-- Atlas table cell `yang_2026_so_29.n17_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n17_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 17 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n17_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n18_i29  sha256:36126b33b19820a2
+/-- Atlas table cell `yang_2026_so_29.n18_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n18_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 18 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n18_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n19_i29  sha256:79c7a6b9dbacf9e0
+/-- Atlas table cell `yang_2026_so_29.n19_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n19_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 19 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n19_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n20_i29  sha256:bd14d5cb730b1841
+/-- Atlas table cell `yang_2026_so_29.n20_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n20_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 20 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n20_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n21_i29  sha256:959455696d9acaca
+/-- Atlas table cell `yang_2026_so_29.n21_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n21_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 21 29)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n21_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n22_i29  sha256:40f61a1ce5f24763
+/-- Atlas table cell `yang_2026_so_29.n22_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n22_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 22 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n22_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n23_i29  sha256:2621169839a1692a
+/-- Atlas table cell `yang_2026_so_29.n23_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n23_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 23 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n23_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n24_i29  sha256:6551feceb2166b7c
+/-- Atlas table cell `yang_2026_so_29.n24_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n24_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 24 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n24_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n25_i29  sha256:6fea749fb8a0c74d
+/-- Atlas table cell `yang_2026_so_29.n25_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n25_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 25 29)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n25_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n26_i29  sha256:7aa58bdc3ea65c34
+/-- Atlas table cell `yang_2026_so_29.n26_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n26_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 26 29)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n26_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n27_i29  sha256:660467fcf6c039c8
+/-- Atlas table cell `yang_2026_so_29.n27_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n27_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 27 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n27_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n3_i29  sha256:eb29c452a47d6c1d
+/-- Atlas table cell `yang_2026_so_29.n3_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n3_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 3 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n3_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n4_i29  sha256:9e2ff496a4113e7d
+/-- Atlas table cell `yang_2026_so_29.n4_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + (Z/2)^6; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n4_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 4 29)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n4_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n5_i29  sha256:87e7fd48b8bac333
+/-- Atlas table cell `yang_2026_so_29.n5_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n5_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 5 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n5_i29
+
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n6_i29  sha256:d7d3093118a0eb7e
+/-- Atlas table cell `yang_2026_so_29.n6_i29`: 2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/ -/
+theorem yang_2026_so_29.n6_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 6 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: yang_2026_so_29.n6_i29
+
 end AtlasOfSpheres.ClassicalSO

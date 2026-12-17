@@ -251,15 +251,24 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): $\operatorname{SO}(n)$, degree 29 where the book decides ($n\leq6$, $n\geq15$); $\pi_{28}(\operatorname{SO}(11))$ is open in the source (entry `yang_2026_so_28_n11`);
-  the odd components of degrees 26 to 29 are not in the book (Furukawa 1978 has them for $n=5,6$ in degrees 24, 25, 27; degree 26 there is incomplete, erratum `furukawa_1978_degree_26`, Oda 1978 to be read; for the other $n$ they need Bott and the sphere groups). No table at hand for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29, nor for degrees 28 and 29 of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$.
-- [ ] The exceptional groups (SPEC §13.37). $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing, and so is
-  everything of $F_4$ above degree 23 at the primes 2 and $\geq5$ (the 3-primary components of $G_2$ to $E_8$ are in, to degree 36 or 34; the primes $\geq5$ are in no source at hand).
-  $E_6$, $E_7$, $E_8$: 2- and 3-primary only, no integral groups above the first ones; $\pi_{23}(E_7)$ is empty
-  (erratum `kachi_1968_e7_degree_23`, to be settled in Kachi's proof). The table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$, $\pi_{15}(E_6:3)$; the atlas has
-  $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$). Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
-- [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
-  $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
+- [ ] The groups acting on spheres, what is left (SPEC §13.34; `research/new-atlases-plan.md` §3.6). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
+  SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
+  groups (entry `yang_2026_so_28_n11`). (2) The odd components of $\pi_i(\operatorname{SO}(n))$ for $i=26,\dots,29$ and all $n$ except $n=5,6$ in degree 27
+  (Yang et al.'s odd sections stop at degree 25): by the comparison $\operatorname{SO}(2m+1)\sim\operatorname{Sp}(m)$, $\operatorname{SO}(2m+2)\sim\operatorname{SO}(2m+1)\times S^{2m+1}$ at odd primes, they follow from
+  $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (3) Degree 26 of
+  SU(3), SU(4), Sp(2) at odd primes: Furukawa's printed groups lack summands the bundle sequences force (erratum `furukawa_1978_degree_26`, open); Oda 1978 has only 2-primary parts. (4) No table at hand
+  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); degrees 28 and 29 integrally
+  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978, the proofs were not read; Mimura–Toda 1970 (in the library) is not cited yet.
+- [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
+  the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`). Open: $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.), the odd parts of $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$
+  (they need SU(3): Furukawa/Oda), everything of $F_4$ above 23 at 2 and at primes $\geq5$, integral groups of $E_6$, $E_7$, $E_8$ above the first ones (they need the primes $\geq5$: no source at hand; Mimura's Handbook chapter
+  has tables), $\pi_{23}(E_7)$ is empty (erratum `kachi_1968_e7_degree_23`: the printed $\mathbb{Z}_2^3$ has rank 0, the rank is 1; Kachi's proof, §§2 to 5, would settle it), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
+  $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
+  Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
+- [ ] The motivic groups (G7): $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, then $\operatorname{SO}(n)$. Not started; the design is in the plan of 2026-12-17 (sources: Asok–Fasel arXiv 1204.4538 Thm 3.2, Thm 3.14, Prop. 3.15, §5 on realization;
+  arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Konrad has to decide first: (a) index $\operatorname{Sp}_{2n}$ by the matrix size (recommended) or by $n$; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...);
+  (c) first portion $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ only, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; and whether the motivic fibrations may stay out of `sequences` (the checker E096 works with
+  orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
   $\mathbb{C}$-motivic version, or nothing for now.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
