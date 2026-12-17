@@ -200,4 +200,47 @@ theorem c2UnderlyingHom_signFiberMap (n : ℕ) [NeZero (n + 2 - 1)]
 
 end Degree
 
+section Kernel
+
+/-- **Exactness at `π_N(M_1)`**, for `S^{p,1}`: an element has trivial fixed-point class exactly
+when it comes from `π_N(Ω X)`. -/
+theorem c2FixedPoints_eq_one_iff (p : ℕ) (hp : 1 ≤ p) [NeZero (p - 1)] (a : C2Pi p 1 p 1) :
+    c2FixedPointsHom p 1 p 1 a = 1 ↔
+      a ∈ Set.range (signFiberMap (RepSphere.pt_mem_fixedPoints (m := p - 1) (n := 1)) 0
+        (N := Fin (p - 1))) := by
+  rw [mem_range_signFiberMap_iff]
+  have hx₀ := RepSphere.pt_mem_fixedPoints (m := p - 1) (n := 1)
+  have hb : Function.Bijective (HomotopyGroup.map (N := Fin (p - 1))
+      (evalSouth (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) 0)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
+      rfl) :=
+    (cubeLifting_evalSouth_zero (p - 1) hx₀).bijective_map (cubeLifting_evalSouth_zero (p - 1 + 1) hx₀)
+      rfl
+  have h1 : HomotopyGroup.map (N := Fin (p - 1))
+      (BasedEquivariantMaps.evalFixed (RepSphere.southPole 0 1) RepSphere.southPole_mem_fixedPoints)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
+      rfl a =
+      HomotopyGroup.map (evalSouth (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) 0)
+        (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
+        rfl (HomotopyGroup.map (restrictEquator 0) rfl a) :=
+    (HomotopyGroup.map_congr (evalSouth_succ 0) _ _ a).trans
+      (HomotopyGroup.map_comp_apply _ _ _ _ a).symm
+  have h2 : HomotopyGroup.map (N := Fin (p - 1))
+      (evalSouth (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) 0)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
+      rfl (⟦GenLoop.const⟧ : EquivariantHomotopyGroup C₂ (RepSphere 0 0) (RepSphere.pt 0 0)
+        (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) (Fin (p - 1)) hx₀) = 1 := rfl
+  have h3 : c2FixedPointsHom p 1 p 1 a = 1 ↔
+      HomotopyGroup.map (N := Fin (p - 1))
+      (BasedEquivariantMaps.evalFixed (RepSphere.southPole 0 1) RepSphere.southPole_mem_fixedPoints)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
+      rfl a = 1 := by
+    unfold c2FixedPointsHom
+    rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.map_eq_one_iff]
+    rfl
+  rw [h3, h1, ← h2]
+  exact hb.1.eq_iff
+
+end Kernel
+
 end AtlasOfSpheres
