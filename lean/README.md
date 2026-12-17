@@ -237,6 +237,16 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `VectorBundleSheaf.lean` | Vector bundles are essentially small, and the Nisnevich sheaves of their K-groups |
 | `WaldhausenS.lean` | Flags in an exact category, and Waldhausen's `wS•` |
 
+### Ext over the Steenrod algebra
+
+No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.md` §4) for proving a computed table.
+
+| File | What it is |
+|---|---|
+| `DualSteenrod.lean` | The dual Steenrod algebra at 2, `𝔽₂[ξ₁, ξ₂, …]` with Milnor's coproduct, as a bialgebra |
+| `DualSteenrodGrading.lean` | Its grading, which the coproduct respects |
+| `DualSteenrodPrimitives.lean` | Its primitive elements are the sums of the `ξ₁^(2ⁱ)` |
+
 ### Prepared for mathlib and TauCeti
 
 `ForMathlib/` and `ForTauCeti/`: general results that import only their target library. The list, with what is known of counterparts there, is

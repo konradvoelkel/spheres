@@ -18,6 +18,9 @@ import AtlasOfSpheres.CartesianUpTo
 import AtlasOfSpheres.SimplyConnectedCW
 import AtlasOfSpheres.FibreHomology
 import AtlasOfSpheres.Freudenthal
+import AtlasOfSpheres.DualSteenrod
+import AtlasOfSpheres.DualSteenrodGrading
+import AtlasOfSpheres.DualSteenrodPrimitives
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
