@@ -16,11 +16,11 @@ from typing import Any
 from atlas import terms as T
 from atlas.kinds import cell_key
 from atlas.model import Atlas
-from atlas.sequences import impossible
+from atlas.sequences import Group, impossible
 from hypothesis import HealthCheck, event, example, given, settings
 from hypothesis import strategies as st
 from test_contracts import isomorphic, orders
-from test_sequences import AT2, group, with_sequence
+from test_sequences import AT2, with_sequence
 
 EMPTY = T.Vocabulary({}, {})
 PRIMARY = [2, 4, 8, 3]  # the factors `isomorphic` can tell apart
@@ -31,6 +31,11 @@ RUN = settings(
 )
 
 Atoms = list[int]
+
+
+def group(text: str) -> Group:
+    nf = T.normalize(T.parse(text, EMPTY), EMPTY)
+    return Group(nf, text, None, "proved", "citation_checked")
 
 
 def plain(atoms: Atoms) -> str:
@@ -308,6 +313,7 @@ def test_what_is_forced_is_the_hidden_group(ch: dict[str, Any]) -> None:
             atoms_of(got.plain, mode), local(ch["groups"][h], mode)
         )
         assert got.via == "ehp"
+        assert (got.status, got.verification) == ("proved", "citation_checked")
 
 
 def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
