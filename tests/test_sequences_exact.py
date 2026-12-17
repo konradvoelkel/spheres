@@ -39,11 +39,6 @@ def plain(atoms: Atoms) -> str:
     return " + ".join("Z" if q == 0 else f"Z/{q}" for q in atoms) or "0"
 
 
-def atoms_of(text: str) -> Atoms:
-    """The factors of a plain value the atlas printed (the same groups, whatever the form)."""
-    return orders(T.parse(text, EMPTY))[0]
-
-
 def rank(a: Atoms) -> int:
     return a.count(0)
 
@@ -69,45 +64,109 @@ def cyclic(sub: Atoms, quot: Atoms, merge: bool) -> Atoms:
 
 factors = st.sampled_from([0, 2, 2, 4, 8, 3])
 images = st.lists(factors, max_size=2).map(sorted)
+LOC = {"2": AT2, "Q": {"kind": "rationalization"}}
+
+
+def local(a: Atoms, mode: str | None) -> Atoms:
+    """The group as the sequence reads it at its localization: at 2 its 2-part, rationalized one Q for every Z."""
+    if mode == "2":
+        return two_part(a)
+    return [0] * rank(a) if mode == "Q" else a
+
+
+def atoms_of(text: str, mode: str | None) -> Atoms:
+    """The factors of a plain value the atlas printed (the same groups, whatever the form); a Q counts as a 0."""
+    if mode == "Q":
+        return [0] * T.normalize(T.parse(text, EMPTY), EMPTY).qrank
+    return orders(T.parse(text, EMPTY))[0]
 
 
 @st.composite
-def chains(draw: Any, torsion: bool = False) -> dict[str, Any]:
-    """The groups G_0 … G_{3T-1} of T triples as lists of factors, and whether the zero before them is a vanishing rule."""
+def chains(
+    draw: Any,
+    mode: str | None = None,
+    rough: bool = True,
+    torsion: bool = False,
+) -> dict[str, Any]:
+    """T triples' worth of groups G_0 … G_{3T-1} that make 0 → … → 0 exact, and what the atlas is given of them.
+
+    The sequence is exact only for the triples j = jlo … jhi (`where`); the groups outside the places that exactness
+    reads are junk, some values are free text (unknown to the sequence), and the zero beyond an end is a vanishing rule,
+    outside the window, or a value."""
     triples = draw(st.integers(1, 4))
     size = 3 * triples
     imgs: list[Atoms] = [[]]
     for _ in range(size - 1):
         k = draw(images)
-        imgs.append([q for q in k if q] if torsion else k)
+        imgs.append([q for q in k if q] if torsion or mode == "2" else k)
     imgs.append([])
-    merge = [draw(st.booleans()) for _ in range(size)]
+    groups = [
+        cyclic(imgs[k], imgs[k + 1], draw(st.booleans())) for k in range(size)
+    ]
+    jlo, jhi = -1, triples
+    free: set[int] = set()
+    rule = ""
+    if rough:
+        jlo = draw(st.integers(-1, triples - 1))
+        jhi = draw(st.integers(jlo, triples))
+        free = set(draw(st.lists(st.integers(0, size - 1), max_size=2)))
+        rule = draw(st.sampled_from(["", "lo", "hi", "lo hi"]))
+    given: dict[int, Atoms | None] = {}
+    for k in range(-1, size + 1):
+        genuine = groups[k] if 0 <= k < size else []
+        inside = 3 * jlo <= k <= 3 * jhi + 4
+        given[k] = genuine if inside else draw(st.lists(factors, max_size=2))
     return {
         "triples": triples,
-        "groups": [cyclic(imgs[k], imgs[k + 1], merge[k]) for k in range(size)],
-        "rule": draw(
-            st.booleans()
-        ),  # the zero before the first group is a vanishing rule, outside the window
+        "groups": groups,
+        "jlo": jlo,
+        "jhi": jhi,
+        "free": free,
+        "rule": rule.split(),
+        "given": given,
+        "mode": mode,
     }
 
 
 def cells(k: int) -> tuple[int, int]:
     """(n, i) of the k-th group: the triples j = k // 3 are π_{j+2}(S^2) → π_{j+3}(S^3) → π_{j+4}(S^4), each cell its
-    own, so that the sequence is nothing but the chain; j runs through the window of k = i - n."""
+    own, so that the sequence is nothing but the chain; the window is k = i - n in [-1, 4]."""
     j = k // 3
     return [(2, j + 2), (3, j + 3), (4, j + 4)][k % 3]
 
 
-def atlas_of(
-    ch: dict[str, Any], hide: int | None, loc: dict[str, Any] | None = None
-) -> dict[str, Any]:
-    """The fixture holding the chain, flanked by the zeros of 0 → … → 0, except the hidden group."""
+def known(ch: dict[str, Any], k: int) -> Atoms | None:
+    """What the atlas knows of the k-th group (before localizing): None, a value, or a zero by a vanishing rule."""
     size = len(ch["groups"])
-    vals: dict[tuple[int, int], str] = {}
-    for k in range(-1 if not ch["rule"] else 0, size + 1):
-        if k != hide:
-            vals[cells(k)] = plain(ch["groups"][k] if 0 <= k < size else [])
-    d = with_sequence({}, **({"localization": loc} if loc else {}))
+    if k in ch["free"]:
+        return None
+    if (k < 0 and "lo" in ch["rule"]) or (k >= size and "hi" in ch["rule"]):
+        return []
+    return ch["given"].get(k)
+
+
+def exact(ch: dict[str, Any], k: int) -> bool:
+    """Whether the place k is exact for the sequence: the places of the triples jlo … jhi."""
+    return 3 * ch["jlo"] + 1 <= k <= 3 * ch["jhi"] + 3
+
+
+def atlas_of(ch: dict[str, Any], hide: int | None) -> dict[str, Any]:
+    """The fixture holding the sequence and the values, without the hidden group."""
+    size = len(ch["groups"])
+    d = with_sequence(
+        {}, **({"localization": LOC[ch["mode"]]} if ch["mode"] else {})
+    )
+    vals = {}
+    for k in range(-1, size + 1):
+        g = known(ch, k) if k not in ch["free"] else None
+        outside = (k < 0 and "lo" in ch["rule"]) or (
+            k >= size and "hi" in ch["rule"]
+        )
+        if k == hide or outside:
+            continue
+        vals[cells(k)] = (
+            "no group of ours" if k in ch["free"] else plain(g or [])
+        )
     d["tables"][0]["cells"] = [
         {
             "target": {"n": n},
@@ -118,34 +177,58 @@ def atlas_of(
     ]
     seq = d["sequences"][0]
     seq["params"] = ["j"]
-    seq["where"] = f"j >= -1 and j <= {ch['triples']}"
+    seq["where"] = f"j >= {ch['jlo']} and j <= {ch['jhi']}"
     seq["shift"] = {"j": 1}
     for t, (n, off) in zip(seq["terms"], ((2, 2), (3, 3), (4, 4)), strict=True):
         t["target"], t["source"] = {"n": str(n)}, {"i": f"j + {off}"}
     if ch["rule"]:
-        d["atlases"][1]["display"]["k_min"] = 0
-        rule = dict(d["rules"][0], id="vanish-cl", atlas="cl", where="k < 0")
-        rule["base"] = {"id": "integral"}
-        d["rules"] = [*d.get("rules", []), rule]
+        disp = d["atlases"][1]["display"]
+        rules = [d["rules"][0]]
+        if "lo" in ch["rule"]:
+            disp["k_min"] = 0
+            rules.append(
+                dict(rules[0], id="vanish-lo", atlas="cl", where="k < 0")
+            )
+        if "hi" in ch["rule"]:
+            disp["k_max"] = ch["triples"] - 1
+            rules.append(
+                dict(
+                    rules[0],
+                    id="vanish-hi",
+                    atlas="cl",
+                    where=f"k > {ch['triples'] - 1}",
+                )
+            )
+        for r in rules[1:]:
+            r["base"] = {"id": "integral"}
+        d["rules"] = rules
     return d
 
 
-def flanked(ch: dict[str, Any], k: int, f: Any = lambda a: a) -> Atoms:
-    """The k-th group, a zero beyond the ends."""
-    return f(ch["groups"][k]) if 0 <= k < len(ch["groups"]) else []
+def zero(ch: dict[str, Any], k: int) -> bool:
+    g = known(ch, k)
+    return g is not None and local(g, ch["mode"]) == []
 
 
-def forced(ch: dict[str, Any], h: int, f: Any = lambda a: a) -> bool:
-    """Whether `Sequences.derived` has to give the hidden group h: the neighbours that §13.33 reads are the zeros
-    (0 between two zeros; an isomorphism between two zeros)."""
-
-    def z(k: int) -> bool:
-        return flanked(ch, k, f) == []
-
+def forced(ch: dict[str, Any], h: int) -> bool:
+    """Whether `Sequences.derived` has to give the hidden group h (§13.33): 0 between two zeros at an exact place; an
+    isomorphism between two exact places that have a zero before and a zero after."""
     return (
-        (z(h - 1) and z(h + 1))
-        or (z(h - 1) and z(h + 2))
-        or (z(h - 2) and z(h + 1))
+        (exact(ch, h) and zero(ch, h - 1) and zero(ch, h + 1))
+        or (
+            exact(ch, h)
+            and exact(ch, h + 1)
+            and known(ch, h + 1) is not None
+            and zero(ch, h - 1)
+            and zero(ch, h + 2)
+        )
+        or (
+            exact(ch, h - 1)
+            and exact(ch, h)
+            and known(ch, h - 1) is not None
+            and zero(ch, h - 2)
+            and zero(ch, h + 1)
+        )
     )
 
 
@@ -166,36 +249,39 @@ def says(d: dict[str, Any], n: int, i: int) -> list[str]:
     ]
 
 
-def hideable(ch: dict[str, Any]) -> st.SearchStrategy[int]:
-    return st.integers(0, len(ch["groups"]) - 1)
+modes = st.sampled_from([None, None, "2", "Q"])
 
 
 @RUN
-@given(st.data(), st.booleans())
-def test_what_is_forced_is_the_hidden_group(data: Any, localized: bool) -> None:
-    ch = data.draw(chains(torsion=localized))
-    h = data.draw(hideable(ch))
-    f = two_part if localized else (lambda a: a)
-    d = atlas_of(ch, h, AT2 if localized else None)
-    got = pick(d, *cells(h))
-    want = forced(ch, h, f)
+@given(st.data(), modes)
+def test_what_is_forced_is_the_hidden_group(
+    data: Any, mode: str | None
+) -> None:
+    ch = data.draw(chains(mode))
+    h = data.draw(st.integers(0, len(ch["groups"]) - 1))
+    ch["free"].discard(h)
+    got = pick(atlas_of(ch, h), *cells(h))
+    want = forced(ch, h)
     event(f"forced={want}")
     assert (got is not None) == want
     if got is not None:
-        assert isomorphic(atoms_of(got.plain), f(ch["groups"][h]))
+        assert isomorphic(
+            atoms_of(got.plain, mode), local(ch["groups"][h], mode)
+        )
         assert got.via == "ehp"
 
 
-def holds(text: str, hidden: Atoms) -> None:
+def holds(text: str, hidden: Atoms, mode: str | None) -> None:
     """The statement `says` made is true of the hidden group."""
-    if m := re.fullmatch(r"the (?:2-primary )?order is (\d+)", text):
+    part = "2-primary " if mode == "2" else ""
+    if m := re.fullmatch(rf"the {part}order is (\d+)", text):
         assert order(hidden) == int(m[1])
-    elif m := re.fullmatch(r"the (?:2-primary )?order divides (\d+)", text):
+    elif m := re.fullmatch(rf"the {part}order divides (\d+)", text):
         assert (o := order(hidden)) is not None and int(m[1]) % o == 0
     elif m := re.fullmatch(r"the rank is at most (\d+)", text):
         assert rank(hidden) <= int(m[1])
     elif m := re.fullmatch(r"a subgroup of (.+)", text):
-        big = atoms_of(m[1])
+        big = atoms_of(m[1], mode)
         assert rank(hidden) <= rank(big)
         for q in (
             PRIMARY
@@ -204,58 +290,68 @@ def holds(text: str, hidden: Atoms) -> None:
                 x % q == 0 for x in big if x
             )
     elif m := re.fullmatch(r"a quotient of (.+)", text):
-        big = atoms_of(m[1])
+        big = atoms_of(m[1], mode)
         assert rank(hidden) <= rank(big)
         for p in (2, 3):  # dim A/p does not grow in a quotient
-            assert sum(x % p == 0 for x in hidden) <= sum(
-                x % p == 0 for x in big
-            )
+            assert gens(hidden, p) <= gens(big, p)
     else:
         pytest.fail(text)
 
 
-def run(ch: dict[str, Any], h: int, step: int) -> list[Atoms]:
-    """The groups from h (not itself) to the next zero, in a direction."""
-    out, k = [], h + step
-    while flanked(ch, k):
-        out.append(flanked(ch, k))
+def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
+    """§13.33: the order of the group at h is known when, on both sides, finite groups follow up to a zero, at exact places."""
+    k = h + step
+    while True:
+        g = known(ch, k)
+        if g is None or order(local(g, ch["mode"])) is None:
+            return False
+        if local(g, ch["mode"]) == []:
+            return True
+        if not exact(ch, k):
+            return False
         k += step
-    return out
 
 
 @RUN
-@given(st.data())
-def test_what_a_place_says_of_the_hidden_group_is_true(data: Any) -> None:
-    ch = data.draw(chains())
-    h = data.draw(hideable(ch))
-    d = atlas_of(ch, h)
-    n, i = cells(h)
-    got = says(d, n, i)
-    if forced(ch, h):
-        assert got == []  # it has a value
+@given(st.data(), modes)
+def test_what_a_place_says_of_the_hidden_group_is_true(
+    data: Any, mode: str | None
+) -> None:
+    ch = data.draw(chains(mode))
+    h = data.draw(st.integers(0, len(ch["groups"]) - 1))
+    ch["free"].discard(h)
+    got = says(atlas_of(ch, h), *cells(h))
+    hidden = local(ch["groups"][h], mode)
+    if forced(ch, h) or not exact(ch, h):
+        assert (
+            got == []
+        )  # it has a value, or the place is not one of the sequence's
         return
     assert len(got) <= 1
     for text in got:
-        holds(text, ch["groups"][h])
-    # all the groups between the hidden one and the zeros on both sides are finite: the order is known
-    if all(order(g) is not None for g in run(ch, h, -1) + run(ch, h, 1)):
-        assert got == [f"the order is {order(ch['groups'][h])}"]
+        holds(text, hidden, mode)
+    if (
+        run_is_finite(ch, h, -1)
+        and run_is_finite(ch, h, 1)
+        and (known(ch, h - 1) is not None or known(ch, h + 1) is not None)
+    ):
+        part = "2-primary " if mode == "2" else ""
+        assert got == [f"the {part}order is {order(hidden)}"]
 
 
 @RUN
-@given(st.data(), st.booleans())
+@given(st.data(), modes)
 def test_an_exact_sequence_is_never_objected_to(
-    data: Any, localized: bool
+    data: Any, mode: str | None
 ) -> None:
-    ch = data.draw(chains(torsion=localized))
-    d = atlas_of(ch, None, AT2 if localized else None)
-    A = Atlas(d)
+    ch = data.draw(chains(mode))
+    A = Atlas(atlas_of(ch, None))
     table = A.resolve(A.candidates())
     assert [m for _, m in A.exact_sequences().violations(table)] == []
-    g = ch["groups"]
-    for k in range(len(g)):
-        a, b, c = (group(plain(flanked(ch, j))) for j in (k - 1, k, k + 1))
-        assert impossible(a, b, c) is None
+    for k in range(len(ch["groups"])):
+        a, b, c = (group(plain(ch["given"][j])) for j in (k - 1, k, k + 1))
+        if all(exact(ch, x) or x < 0 or x > len(ch["groups"]) for x in (k,)):
+            assert impossible(a, b, c) is None or not exact(ch, k)
 
 
 @RUN
@@ -263,11 +359,11 @@ def test_an_exact_sequence_is_never_objected_to(
 def test_a_group_too_big_for_its_run_is_an_error(data: Any, extra: int) -> None:
     """Add a summand to one group of an exact run: the ranks (extra = 0: ℤ) or, in a run of finite groups, the orders
     no longer cancel."""
-    ch = data.draw(chains(torsion=extra != 0))
-    j = data.draw(hideable(ch))
+    ch = data.draw(chains(rough=False, torsion=extra != 0))
+    j = data.draw(st.integers(0, len(ch["groups"]) - 1))
     ch["groups"][j] = sorted([*ch["groups"][j], extra])
-    d = atlas_of(ch, None)
-    A = Atlas(d)
+    ch["given"][j] = ch["groups"][j]
+    A = Atlas(atlas_of(ch, None))
     table = A.resolve(A.candidates())
     msgs = [m for _, m in A.exact_sequences().violations(table)]
     want = "ranks" if extra == 0 else "orders"
