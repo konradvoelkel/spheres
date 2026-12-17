@@ -60,6 +60,9 @@ const GROUPS = [
 ];
 const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
 
+const preloadFont = (url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>\n`;
+// The site's text font in the two weights every page starts with (the others follow with the style sheet).
+const TEXT_PRELOAD = ["Regular", "Bold"].map((w) => preloadFont(`/assets/fonts/NotoSans-${w}.woff2`)).join("");
 // The two KaTeX fonts nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
 // shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen.
 // Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
@@ -68,7 +71,7 @@ const KATEX_PRELOAD = (body) =>
     ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])]
     : []
   )
-    .map((f) => `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`)
+    .map((f) => preloadFont(`/assets/katex/fonts/${f}.woff2`))
     .join("");
 
 /**
@@ -265,7 +268,7 @@ function head(path, name, { title, description, canonical, noindex }, { content,
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
     '<script src="/assets/theme.js"></script>',
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
-    `${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
+    `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
     '<link rel="stylesheet" href="/assets/style.css">',
     content.includes(" data-js") && '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>',
   ];

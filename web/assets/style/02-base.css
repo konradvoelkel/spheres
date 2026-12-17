@@ -6,12 +6,57 @@
   unicode-range: U+2260;
   font-display: swap;
 }
+/* The site's own text font, cut from the Noto fonts (web/assets/fonts/subset.sh): the same line breaks for every reader and
+   on GitHub's runner. Noto Sans has no mathematical signs; they and the marks come from its two sisters, which are fetched
+   only on pages that use them. */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/assets/fonts/NotoSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Math";
+  src: url("/assets/fonts/NotoSansMath-Regular.woff2") format("woff2");
+  unicode-range:
+    U+2190-22FF, U+2308-230B, U+27E6-27EF, U+27F5-27FF, U+2925, U+2964, U+2A00-2A06, U+2A2F, U+2A7D, U+2A7E,
+    U+1D400-1D419, U+1D49C-1D4B5, U+1D4D0-1D4E9, U+1D538-1D550, U+1D7D8-1D7E1;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Symbols 2";
+  src: url("/assets/fonts/NotoSansSymbols2-Regular.woff2") format("woff2");
+  unicode-range: U+25A0-25FF, U+2605, U+2606, U+2630, U+26A0, U+2713-2717;
+  font-display: swap;
+}
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font:
     16px/1.55 "Spheres Symbols",
+    "Noto Sans",
+    "Noto Sans Math",
+    "Noto Sans Symbols 2",
     system-ui,
     -apple-system,
     "Segoe UI",

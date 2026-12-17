@@ -58,10 +58,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   expect(w.errors).toEqual([]);
 });
 
-test("console: no wild-guess button, the guess is in the drawer of an open cell", async ({
-  page,
-  baseURL,
-}) => {
+test("console: no wild-guess button, the guess is in the drawer of an open cell", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-unstable/");
   const grid = page.locator("#grid");
@@ -610,7 +607,10 @@ test("dates: an item page's lastmod is its own newest date, shown in a <time> an
   const groups = [...lastmod].filter(([p]) => /\/(s|stem)\/[^/]+\/$/.test(p));
   expect(groups.length).toBeGreaterThan(200);
   expect(new Set(groups.map(([, d]) => d)).size).toBeGreaterThan(2);
-  const newestItem = items.map(([, d]) => d).sort().at(-1);
+  const newestItem = items
+    .map(([, d]) => d)
+    .sort()
+    .at(-1);
   for (const [p, d] of groups) expect(d <= newestItem, `${p} ${d}`).toBe(true);
   const stem = await (await request.get("/classical-stable/stem/3/")).text();
   expect(ldOf(stem)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified).toBe(
@@ -2032,6 +2032,26 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
   expect(css).toContain("@font-face");
   expect(css.match(/font-display:\s*swap/g)?.length).toBe(css.match(/@font-face/g).length);
   expect(css).not.toMatch(/font-display:\s*block/);
+});
+
+// The site ships its text font (web/assets/fonts/), so that line breaks do not depend on the reader's system: four runs of
+// GitHub's checks failed on 2026-12-17 because DejaVu Sans is wider than Noto Sans.
+test("the text is set in the site's own font, signs and marks too", async ({ page }) => {
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  const { root } = await cdp.send("DOM.getDocument");
+  for (const selector of ["h1", ".lede", "nav.lcars .lc-atlases", "nav.lcars a[aria-current]", "footer"]) {
+    await expect
+      .poll(async () => {
+        const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+        const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+        return fonts.length ? fonts.filter((f) => !f.isCustomFont).map((f) => f.familyName) : ["no text"];
+      }, selector)
+      .toEqual([]);
+  }
 });
 
 // SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the

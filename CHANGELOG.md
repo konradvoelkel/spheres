@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — The site ships its text font
+
+- Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the
+  reader's system font: the same line breaks everywhere. GitHub's checks had failed since the morning because the home page was one line longer
+  in the runner's font.
+
 ## 2026-12-17 — Faster site build and checks
 
 - The site build takes 1 minute instead of about 4 to 6, with the same pages to the byte: the cells are worked out three times but the bundle is made

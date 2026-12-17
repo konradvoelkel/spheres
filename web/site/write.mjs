@@ -65,6 +65,11 @@ for (const f of [
 ])
   cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 writeFileSync(join(OUT, "assets/style.css"), styleSheet());
+// the text fonts with their licence; subset.sh, which cuts them, stays here
+cpSync(join(ROOT, "web/assets/fonts"), join(OUT, "assets/fonts"), {
+  recursive: true,
+  filter: (f) => !f.endsWith(".sh"),
+});
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 // KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay
 // invisible until their font is loaded); the build fails below if a `block` is left.
