@@ -22,6 +22,7 @@ import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.EquivariantRange
+import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.MotivicSpace

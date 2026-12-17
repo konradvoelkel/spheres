@@ -44,7 +44,11 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_trivial_target_
 theorem c2_trivial_target_sign_row (p q a b : ℤ) (h : q = 0 ∧ b = 1 ∧ a ≥ 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨hq, hb, ha⟩ := h
+  have e1 : q.toNat = 0 := by omega
+  have e2 : b.toNat = 1 := by omega
+  rw [e1, e2]
+  exact subsingleton_c2Pi_zero_one _ _
 -- ATLAS-STUB-END: c2_trivial_target_sign_row
 
 end AtlasOfSpheres.C2Unstable

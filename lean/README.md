@@ -48,6 +48,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
 | `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
+| `EquivariantTrivialTarget.lean` | A trivial action on the target: `Map_*(S^σ, X)^{C₂}` is contractible, `π_N(Ω² X) ≅ π_N(Map_*(S^{2σ}, X)^{C₂})`; the rows `C2Pi p 0 a 1` and `C2Pi p 0 a 2` |
 | `EquivariantRestriction.lean` | Restricting equivariant maps to the equator |
 | `EquivariantSmash.lean` | `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*` |
 | `EquivariantStable.lean` | The `C₂`-equivariant stable stems `π^{C₂}_{s,w}` |

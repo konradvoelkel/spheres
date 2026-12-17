@@ -28,7 +28,7 @@ Value: pi_@{a}(S^@{p}). See https://spheres.konradvoelkel.com/c2-unstable/f/c2_t
 theorem c2_trivial_target_two_sign_row (p a : ℤ) (h : p ≥ 1 ∧ a ≥ 3) (h1 : 0 ≤ a) (h2 : 0 ≤ p) [NeZero (a.toNat - 2)] [NeZero a.toNat] :
     Nonempty (Additive (C2Pi p.toNat 0 a.toNat 2) ≃+ Additive (SpherePi p.toNat a.toNat)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact ⟨(c2PiTwoEquiv p.toNat a.toNat (by omega)).toAdditive⟩
 -- ATLAS-STUB-END: c2_trivial_target_two_sign_row
 
 -- ATLAS-STUB-BEGIN: c2_equivariant_degree  sha256:4ece567e95ae5d7f
