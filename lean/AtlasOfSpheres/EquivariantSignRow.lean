@@ -96,4 +96,108 @@ theorem c2Underlying_smul (p : ℕ) (hp : 1 ≤ p) (x : RepSphere (p - 1) 1) :
     obtain ⟨i, hi⟩ := this
     rw [hi, signInvolution_inr]
 
+section Algebra
+
+/-- **A split extension of `ℤ` by `ℤ`.** -/
+theorem nonempty_addEquiv_prod_int {G A B : Type*} [AddCommGroup G] [AddCommGroup A]
+    [AddCommGroup B] (eA : A ≃+ ℤ) (eB : B ≃+ ℤ) (i : A →+ G) (φ : G →+ B)
+    (hi : Function.Injective i) (hφ : Function.Surjective φ)
+    (hker : ∀ g, φ g = 0 ↔ g ∈ i.range) : Nonempty (G ≃+ ℤ × ℤ) := by
+  obtain ⟨g0, hg0⟩ := hφ (eB.symm 1)
+  have hz : ∀ k : ℤ, φ (k • g0) = eB.symm k := fun k ↦ by
+    rw [map_zsmul, hg0, ← map_zsmul]; simp
+  let f : A × B →+ G :=
+    { toFun := fun x ↦ i x.1 + (eB x.2) • g0
+      map_zero' := by simp
+      map_add' := fun x y ↦ by simp [add_smul]; abel }
+  have hf : Function.Bijective f := by
+    constructor
+    · intro x y hxy
+      have h1 : φ (f x) = φ (f y) := by rw [hxy]
+      have hx : φ (f x) = x.2 := by
+        change φ (i x.1 + (eB x.2) • g0) = _
+        rw [map_add, (hker _).2 ⟨x.1, rfl⟩, hz]; simp
+      have hy : φ (f y) = y.2 := by
+        change φ (i y.1 + (eB y.2) • g0) = _
+        rw [map_add, (hker _).2 ⟨y.1, rfl⟩, hz]; simp
+      have h2 : x.2 = y.2 := by rw [← hx, ← hy, h1]
+      refine Prod.ext (hi ?_) h2
+      have := hxy
+      change i x.1 + (eB x.2) • g0 = i y.1 + (eB y.2) • g0 at this
+      rw [h2] at this
+      exact add_right_cancel this
+    · intro g
+      have : g - (eB (φ g)) • g0 ∈ i.range := by
+        rw [← hker, map_sub, hz]; simp
+      obtain ⟨a, ha⟩ := this
+      exact ⟨(a, φ g), by change i a + (eB (φ g)) • g0 = g; rw [ha]; abel⟩
+  exact ⟨(AddEquiv.ofBijective f hf).symm.trans (eA.prodCongr eB)⟩
+
+end Algebra
+
+section Degree
+
+/-- The underlying class of `i γ`, read in `π_p(S^p)`, is the square of the class of `γ`: the action
+of `-1` is a reflection, hence inversion. -/
+theorem c2UnderlyingHom_signFiberMap (n : ℕ) [NeZero (n + 2 - 1)]
+    (a : HomotopyGroup (Fin (n + 2 - 1)) (Ω^ (Fin (0 + 1)) (RepSphere (n + 2 - 1) 1)
+      (RepSphere.pt (n + 2 - 1) 1)) GenLoop.const) :
+    c2UnderlyingHom (n + 2) 1 (n + 2) 1 (by omega) (by omega)
+        (signFiberMap (RepSphere.pt_mem_fixedPoints) 0 a) =
+      (HomotopyGroup.homeomorphMulEquivOfEq (c2UnderlyingHomeomorph (n + 2) 1 (by omega))
+          (c2UnderlyingHomeomorph_pt (n + 2) 1 (by omega)))
+        ((HomotopyGroup.congrMulEquiv (c2UnderlyingIndex (n + 2) 1 (by omega)))
+          (HomotopyGroup.loopSpaceMulEquiv a)) ^ 2 := by
+  induction a using Quotient.inductionOn with
+  | h γ =>
+  have hu := underlying_signFiberMap (RepSphere.pt_mem_fixedPoints (m := n + 2 - 1) (n := 1)) γ
+  have hcl : HomotopyGroup.loopSpaceMulEquiv (⟦γ⟧ : HomotopyGroup (Fin (n + 2 - 1))
+      (Ω^ (Fin (0 + 1)) (RepSphere (n + 2 - 1) 1) (RepSphere.pt (n + 2 - 1) 1)) GenLoop.const) =
+        curryClass γ := rfl
+  rw [hcl]
+  let A := (HomotopyGroup.congrMulEquiv (c2UnderlyingIndex (n + 2) 1 (by omega))).trans
+    (HomotopyGroup.homeomorphMulEquivOfEq (c2UnderlyingHomeomorph (n + 2) 1 (by omega))
+          (c2UnderlyingHomeomorph_pt (n + 2) 1 (by omega)))
+  have hL : c2UnderlyingHom (n + 2) 1 (n + 2) 1 (by omega) (by omega)
+        (signFiberMap (RepSphere.pt_mem_fixedPoints) 0 ⟦γ⟧) =
+      A (underlying (repCube 1) (repCube_boundary 1) (signFiberMap (RepSphere.pt_mem_fixedPoints) 0
+        (⟦γ⟧ : HomotopyGroup (Fin (n + 2 - 1)) (Ω^ (Fin (0 + 1)) (RepSphere (n + 2 - 1) 1)
+          (RepSphere.pt (n + 2 - 1) 1)) GenLoop.const))) := rfl
+  have hR : (HomotopyGroup.homeomorphMulEquivOfEq (c2UnderlyingHomeomorph (n + 2) 1 (by omega))
+          (c2UnderlyingHomeomorph_pt (n + 2) 1 (by omega)))
+        ((HomotopyGroup.congrMulEquiv (c2UnderlyingIndex (n + 2) 1 (by omega))) (curryClass γ)) =
+      A (curryClass γ) := rfl
+  rw [hL, hR, hu, map_mul, map_inv]
+  have hτ : A (HomotopyGroup.map (tauMap (RepSphere (n + 2 - 1) 1))
+      (RepSphere.pt_mem_fixedPoints (m := n + 2 - 1) (n := 1) (-1)) (curryClass γ)) =
+      (A (curryClass γ))⁻¹ := by
+    have hpt : (flipFirst (n + 2)).toLinearIsometry.unitSphereMap (Sphere.pt (n + 2)) =
+        Sphere.pt (n + 2) := by
+      refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+      change flipFirst (n + 2) (Sphere.pt (n + 2) : EuclideanSpace ℝ (Fin (n + 2 + 1))) k = _
+      rw [flipFirst_apply]
+      split_ifs with hk
+      · subst hk; simp [Sphere.pt, TauCeti.sphereNorthPole]
+      · rfl
+    have hcomp : (⟨_, (c2UnderlyingHomeomorph (n + 2) 1 (by omega)).continuous⟩ :
+          C(RepSphere (n + 2 - 1) 1, Sphere (n + 2))).comp (tauMap (RepSphere (n + 2 - 1) 1)) =
+        (⟨(flipFirst (n + 2)).toLinearIsometry.unitSphereMap,
+          (flipFirst (n + 2)).toLinearIsometry.continuous_unitSphereMap⟩ :
+          C(Sphere (n + 2), Sphere (n + 2))).comp ⟨_, (c2UnderlyingHomeomorph (n + 2) 1
+            (by omega)).continuous⟩ :=
+      ContinuousMap.ext fun z ↦ c2Underlying_smul (n + 2) (by omega) z
+    simp only [A, MulEquiv.trans_apply, HomotopyGroup.congrMulEquiv_apply,
+      HomotopyGroup.homeomorphMulEquivOfEq_apply]
+    erw [← HomotopyGroup.map_congrEquiv]
+    refine ((HomotopyGroup.map_comp_apply _ _ _ _ _).trans
+      ((HomotopyGroup.map_congr hcomp _ (by
+          change (flipFirst (n + 2)).toLinearIsometry.unitSphereMap
+            (c2UnderlyingHomeomorph (n + 2) 1 _ _) = _
+          rw [c2UnderlyingHomeomorph_pt]; exact hpt) _).trans
+        (HomotopyGroup.map_comp_apply _ hpt _ (c2UnderlyingHomeomorph_pt _ _ _) _).symm)).trans ?_
+    exact spherePi_map_unitSphereMap_eq_inv n _ (det_flipFirst (n + 2)) hpt _
+  rw [hτ, inv_inv, sq]
+
+end Degree
+
 end AtlasOfSpheres
