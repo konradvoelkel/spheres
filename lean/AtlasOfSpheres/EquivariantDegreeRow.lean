@@ -191,6 +191,163 @@ theorem c2UnderlyingHom_idLoop_orderOf :
 
 end Identity
 
+section Reflection
+
+variable (p q : ℕ) (hq : q ≤ p)
+
+/-- The reflection of `S^{p,q}` in the first sign coordinate (for `q ≥ 1`), through `Sᵖ`. -/
+noncomputable def rhoMap (x : RepSphere (p - q) q) : RepSphere (p - q) q :=
+  (c2UnderlyingHomeomorph p q hq).symm
+    ((flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p q hq x))
+
+lemma continuous_rhoMap : Continuous (rhoMap p q hq) :=
+  (c2UnderlyingHomeomorph p q hq).symm.continuous.comp
+    ((flipFirst p).toLinearIsometry.continuous_unitSphereMap.comp
+      (c2UnderlyingHomeomorph p q hq).continuous)
+
+lemma c2UH_rhoMap (x : RepSphere (p - q) q) :
+    c2UnderlyingHomeomorph p q hq (rhoMap p q hq x) =
+      (flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p q hq x) :=
+  Homeomorph.apply_symm_apply _ _
+
+/-- The coordinates of the underlying sphere: the first `q` are the sign coordinates. -/
+lemma c2UH_smul_coord (x : RepSphere (p - q) q) (k : Fin (p + 1)) :
+    (c2UnderlyingHomeomorph p q hq ((-1 : C₂) • x) : EuclideanSpace ℝ (Fin (p + 1))) k =
+      if k.val < q then -(c2UnderlyingHomeomorph p q hq x : EuclideanSpace ℝ (Fin (p + 1))) k
+      else (c2UnderlyingHomeomorph p q hq x : EuclideanSpace ℝ (Fin (p + 1))) k := by
+  change (sphereCongr (Nat.add_sub_of_le hq) (RepSphere.underlyingHomeomorph (p - q) q
+    ((-1 : C₂) • x)) : EuclideanSpace ℝ (Fin (p + 1))) k = if k.val < q then
+      -(sphereCongr (Nat.add_sub_of_le hq) (RepSphere.underlyingHomeomorph (p - q) q x) :
+        EuclideanSpace ℝ (Fin (p + 1))) k else (sphereCongr (Nat.add_sub_of_le hq)
+          (RepSphere.underlyingHomeomorph (p - q) q x) : EuclideanSpace ℝ (Fin (p + 1))) k
+  simp only [sphereCongr_apply_coord, underlyingHomeomorph_apply_coord]
+  have hs : (RepSphere.toSphere ((-1 : C₂) • x) : RepSpace (p - q) q) =
+      signRep (p - q) q (-1) (RepSphere.toSphere x) := RepSphere.toSphere_smul _ _
+  rw [hs]
+  have hneg : signRep (p - q) q (-1) = signInvolution (p - q) q := by simp [signRep]
+  rw [hneg]
+  by_cases hk : k.val < q
+  · have : (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin q ⊕ Fin (p - q + 1)) =
+        Sum.inl ⟨k.val, hk⟩ := by
+      rw [Equiv.symm_apply_eq]; exact Fin.ext (by simp)
+    rw [if_pos hk, this, signInvolution_inl]
+  · have : (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin q ⊕ Fin (p - q + 1)) =
+        Sum.inr ⟨k.val - q, by omega⟩ := by
+      rw [Equiv.symm_apply_eq]; exact Fin.ext (by simp; omega)
+    rw [if_neg hk, this, signInvolution_inr]
+
+variable (hq1 : 1 ≤ q)
+include hq1
+
+lemma rhoMap_smul (x : RepSphere (p - q) q) :
+    rhoMap p q hq ((-1 : C₂) • x) = (-1 : C₂) • rhoMap p q hq x := by
+  apply (c2UnderlyingHomeomorph p q hq).injective
+  refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+  rw [c2UH_rhoMap]
+  change (flipFirst p) (c2UnderlyingHomeomorph p q hq ((-1 : C₂) • x) :
+      EuclideanSpace ℝ (Fin (p + 1))) k = _
+  rw [c2UH_smul_coord, flipFirst_apply, c2UH_smul_coord, c2UH_rhoMap]
+  have hflip : ∀ y : Sphere p, ((flipFirst p).toLinearIsometry.unitSphereMap y :
+      EuclideanSpace ℝ (Fin (p + 1))) k = flipFirst p (y : EuclideanSpace ℝ (Fin (p + 1))) k :=
+    fun y ↦ rfl
+  simp only [hflip, flipFirst_apply]
+  by_cases h0 : k = 0
+  · subst h0
+    have : 0 < q := hq1
+    simp [this]
+  · simp only [h0, if_false]
+    rw [c2UH_smul_coord]
+
+lemma rhoMap_of_fixed (x : RepSphere (p - q) q) (hx : (-1 : C₂) • x = x) : rhoMap p q hq x = x := by
+  apply (c2UnderlyingHomeomorph p q hq).injective
+  refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+  rw [c2UH_rhoMap]
+  change (flipFirst p) (c2UnderlyingHomeomorph p q hq x : EuclideanSpace ℝ (Fin (p + 1))) k = _
+  rw [flipFirst_apply]
+  by_cases h0 : k = 0
+  · subst h0
+    have h := c2UH_smul_coord p q hq x 0
+    rw [hx] at h
+    have : (0 : Fin (p + 1)).val < q := hq1
+    rw [if_pos this] at h
+    simp only [if_true]
+    linarith
+  · rw [if_neg h0]
+
+/-- Postcomposition with `ρ` on the based equivariant maps `S^{bσ} → S^{p,q}`. -/
+noncomputable def rhoMaps (b : ℕ) : C(SignMaps (RepSphere (p - q) q) (RepSphere.pt (p - q) q) b,
+    SignMaps (RepSphere (p - q) q) (RepSphere.pt (p - q) q) b) where
+  toFun f := ⟨(⟨rhoMap p q hq, continuous_rhoMap p q hq⟩ : C(RepSphere (p - q) q,
+      RepSphere (p - q) q)).comp f.1, by
+    change rhoMap p q hq (f.1 (RepSphere.pt 0 b)) = RepSphere.pt (p - q) q
+    rw [f.2.1]
+    exact rhoMap_of_fixed p q hq hq1 _ (RepSphere.pt_mem_fixedPoints (-1)), fun u y ↦ by
+    change rhoMap p q hq (f.1 (u • y)) = u • rhoMap p q hq (f.1 y)
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · simp
+    · rw [f.2.2, rhoMap_smul p q hq hq1]⟩
+  continuous_toFun :=
+    ((ContinuousMap.continuous_postcomp ⟨rhoMap p q hq, continuous_rhoMap p q hq⟩).comp
+      continuous_subtypeVal).subtype_mk _
+
+lemma rhoMaps_const (b : ℕ) :
+    rhoMaps p q hq hq1 b (BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints) =
+      BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints :=
+  Subtype.ext (ContinuousMap.ext fun _ ↦
+    rhoMap_of_fixed p q hq hq1 _ (RepSphere.pt_mem_fixedPoints (-1)))
+
+variable [NeZero (p - q)]
+
+/-- The reflection acts on `π^{C₂}_{p,q}(S^{p,q})`. -/
+noncomputable def rhoHom : C2Pi p q p q →* C2Pi p q p q :=
+  HomotopyGroup.mapHom (rhoMaps p q hq hq1 q) (rhoMaps_const p q hq hq1 q)
+
+/-- The reflection does not change the fixed-point class. -/
+theorem c2FixedPointsHom_rhoHom (a : C2Pi p q p q) :
+    c2FixedPointsHom p q p q (rhoHom p q hq hq1 a) = c2FixedPointsHom p q p q a := by
+  unfold c2FixedPointsHom rhoHom
+  simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, HomotopyGroup.coe_mapHom]
+  congr 1
+  refine (HomotopyGroup.map_comp_apply _ _ _ _ a).trans (HomotopyGroup.map_congr ?_ _ _ a)
+  refine ContinuousMap.ext fun f ↦ Subtype.ext ?_
+  have h := f.2.2 (-1) (RepSphere.southPole 0 q)
+  rw [RepSphere.southPole_mem_fixedPoints (-1)] at h
+  exact rhoMap_of_fixed p q hq hq1 _ h.symm
+
+omit hq1 in
+lemma flipFirst_pt (p : ℕ) (hp : 1 ≤ p) :
+    (flipFirst p).toLinearIsometry.unitSphereMap (Sphere.pt p) = Sphere.pt p := by
+  refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+  change flipFirst p (Sphere.pt p : EuclideanSpace ℝ (Fin (p + 1))) k = _
+  rw [flipFirst_apply]
+  split_ifs with hk
+  · subst hk
+    have : (0 : Fin (p + 1)) ≠ Fin.last p := fun h ↦ by
+      have := congrArg Fin.val h; simp at this; omega
+    simp [Sphere.pt, TauCeti.sphereNorthPole, this]
+  · rfl
+
+/-- The reflection acts on the underlying class by the reflection of `Sᵖ`. -/
+theorem c2UnderlyingHom_rhoHom [NeZero p] (a : C2Pi p q p q) :
+    c2UnderlyingHom p q p q hq hq (rhoHom p q hq hq1 a) =
+      HomotopyGroup.map (⟨(flipFirst p).toLinearIsometry.unitSphereMap,
+        (flipFirst p).toLinearIsometry.continuous_unitSphereMap⟩ : C(Sphere p, Sphere p))
+        (flipFirst_pt p (by omega)) (c2UnderlyingHom p q p q hq hq a) := by
+  induction a using Quotient.inductionOn with
+  | h γ =>
+  unfold c2UnderlyingHom rhoHom
+  simp only [MonoidHom.coe_comp, Function.comp_def, MulEquiv.coe_toMonoidHom,
+    HomotopyGroup.coe_mapHom, coe_underlyingHom, HomotopyGroup.map_mk, underlying_mk,
+    HomotopyGroup.congrMulEquiv_apply, HomotopyGroup.congrEquiv_mk,
+    HomotopyGroup.homeomorphMulEquivOfEq_apply]
+  erw [HomotopyGroup.homeomorphMulEquivOfEq_apply, HomotopyGroup.homeomorphMulEquivOfEq_apply,
+    HomotopyGroup.map_mk, HomotopyGroup.map_mk]
+  congr 1
+  refine Subtype.ext (ContinuousMap.ext fun t ↦ ?_)
+  exact c2UH_rhoMap p q hq _
+
+end Reflection
+
 end AtlasOfSpheres
 
 end
