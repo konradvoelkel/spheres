@@ -2303,6 +2303,42 @@ test("light or dark: the header's button switches, remembers, and follows the sy
   await ctx.close();
 });
 
+test("progress: a bar per atlas, every group on demand, and what stands under the pointer", async ({
+  page,
+  baseURL,
+  browser,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/progress/");
+  const { list } = await (await page.request.get("/data/progress.json")).json();
+  await expect(page.locator(".pg-bar")).toHaveCount(list.length);
+  const tip = page.locator("#pg-tip");
+  await page.locator("#classical_stable .pg-bar").hover({ position: { x: 1, y: 10 } });
+  await expect(tip).toHaveText("π0sproved in Lean");
+  const squares = page.locator("#classical_su .pg-squares");
+  await expect(squares).toBeHidden();
+  await page.locator("#classical_su summary").click();
+  await squares.hover({ position: { x: 2, y: 2 } });
+  await expect(tip).toHaveText("π3(SU(2))proved in Lean");
+  await page.mouse.move(2, 2);
+  await expect(tip).toBeHidden();
+  for (const path of ["/", "/news/"]) {
+    await page.goto(path);
+    await expect(page.locator('main a[href="/progress/"]').last()).toBeVisible();
+  }
+  await expect(page.locator(".lean-graph svg")).toBeVisible();
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+  // without JavaScript the squares open too, and the page never gets wider than a phone
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 }, baseURL });
+  const plain = await ctx.newPage();
+  await plain.goto("/progress/");
+  await plain.locator("#classical_su summary").click();
+  await expect(plain.locator("#classical_su .pg-squares")).toBeVisible();
+  expect(await plain.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await ctx.close();
+});
+
 test("the console's buttons share one rounding, the atlases' plates too (Konrad, 2026-12-16)", async ({ page }) => {
   await page.goto("/");
   const radii = await page
@@ -2339,6 +2375,7 @@ test(
       ["/refs/", "References", "References"],
       ["/conventions/", "About", "Conventions"],
       ["/data/", "About", "Data"],
+      ["/progress/", "About", "Progress"],
       ["/news/", "About", "What's new"],
     ]) {
       await page.goto(path);

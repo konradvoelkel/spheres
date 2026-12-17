@@ -53,6 +53,8 @@ for (const f of [
   "coef.js",
   "cite.js",
   "download.js",
+  "progress.js",
+  "progress-core.js",
   "theme.js",
   "favicon.svg",
   "logo.svg",
@@ -151,6 +153,7 @@ writeFileSync(
       : "") +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
+    `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
     `- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved\n` +
     `- [References](${ORIGIN}/refs/)\n` +
     "\n" +

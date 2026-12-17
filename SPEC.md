@@ -2541,6 +2541,26 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
+### 13.35 Progress against a goal (Konrad, 2026-12-17)
+
+`/progress/`, a page under About, says how far each atlas is. Konrad chose the picture and the goal of 128 stems; the other goals are
+proposals he agreed to the same day.
+
+- **Goals.** One finite window per atlas, larger than the one in the grids (`GOALS` in `scripts/atlas/progress.py`, with the reason for each):
+  stems 0–128 for the classical stable and the $\eta$-periodic atlas, 0–64 for the classical unstable and the étale one, $0\le w\le s\le32$ for
+  the motivic and the $C_2$-stable one, small spheres with stems 0–8 for the two unstable bigraded ones, degrees to 32 for the groups. The
+  atlas is expanded to the goals a second time during the build; `display` in the data does not change.
+- **What counts.** Each group once, by the best thing known: proved in Lean; wholly known (the integral group, proved in the literature, over
+  every perfect field); partly known (some primes, some fields, a hypothesis, an unknown piece, announced); a trace (a bound); open. A value at 2 is
+  never the whole group, and a rational value alone is open (§13.20). Left out: groups that are 0 for reasons of dimension, spheres of
+  dimension 1, $\operatorname{SO}(2)$, and all but one of the copies of a stable group.
+- **Picture.** A bar per atlas, its length the goal, a column per stem filled by the share of its groups in each class; under it a line as far as
+  there is no gap; on demand every group as a square in the same columns. Drawn as SVG at build time, so it needs no JavaScript;
+  `progress.js` adds what stands under the pointer. The bar of the stable stems is also on the home page.
+- **Over time** only the number of statements proved in Lean, on `/news/` and `/progress/`. Its days are in `web/content/lean-history.json`,
+  because the server builds without the whole git history; `scripts/lean_history.py` adds a line, and a test fails when the last one is stale.
+- **Data.** `/data/progress.json` has every cell of every goal as a letter (schema `page.schema.json`, kind `progress`).
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

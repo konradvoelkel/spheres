@@ -2,6 +2,10 @@
 
 One entry per release, newest first. Each release is a tag of the repository; the footer of every page names the release it was built from, or "Unreleased" with the commit.
 
+The statements of the atlas proved in Lean, day by day ([progress](/progress/) has the rest):
+
+{{lean_graph}}
+
 ## First public release, v1.0.0 — not yet released
 
 The first public version of the Atlas of Spheres, with a DOI. Until it is out, this site is a preview: its content changes without notice, and its addresses may still change. This build is {{release}}, commit {{commit}} ({{date}}).

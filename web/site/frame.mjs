@@ -41,6 +41,7 @@ const GROUPS = [
       ["/about/", "About"],
       ["/conventions/", "Conventions"],
       ["/data/", "Data"],
+      ["/progress/", "Progress"],
       ["/news/", "What's new"],
     ],
   ],
@@ -74,6 +75,7 @@ const KATEX_PRELOAD = (body) =>
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
+ * module: a script of its own beside app.js (progress.js).
  * sided: on a wide screen the subnavigation stands beside the page and stays in view.
  */
 /**
@@ -159,6 +161,7 @@ export function page(
     body,
     narrow = false,
     script = false,
+    module = null,
     canonical = path,
     noindex = false,
     ld = null,
@@ -202,6 +205,7 @@ export function page(
       `<main id="main"${width}>\n${main}\n${downloads(path, canonical)}</main>\n` +
       FOOTER +
       (script ? '<script type="module" src="/assets/app.js"></script>\n' : "") +
+      (module ? `<script type="module" src="/assets/${module}"></script>\n` : "") +
       '<script type="module" src="/assets/download.js"></script>\n</body>\n</html>\n',
   );
 }

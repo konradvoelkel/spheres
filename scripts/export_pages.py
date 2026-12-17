@@ -7,7 +7,8 @@ the cells files, so that /motivic-unstable/s/3-2/ has /data/motivic-unstable/s/3
 - an item's page (entry, family, table, rule): the item as in atlas.json, the cells with values that rest on it (from
   it, first carried from it, or carried by a rule from it), each with those values only, and the references it cites;
 - a technique's page: the technique, the items that use it and the references;
-- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/, /tables/): their list.
+- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/, /tables/): their list;
+- /progress/: for each atlas its goal, and every cell of the goal as a letter (scripts/atlas/progress.py).
 
 Every file but the cells files has the head of a cells file without atlases and counts, then `page`, `kind` and its
 content (schema/page.schema.json, published as /data/page.schema.json); `references` holds every work the content
@@ -20,6 +21,7 @@ import json
 from typing import Any
 
 import export_cells as C
+from atlas import progress
 
 PAGE_SCHEMA = "page.schema.json"
 ITEM_PATH = {"entries": "e", "families": "f", "tables": "t", "rules": "r"}
@@ -143,9 +145,10 @@ def documents(
     plain: dict[str, Any],
     header: dict[str, Any],
     pages: dict[str, dict[str, list[dict[str, Any]]]],
+    goals: list[dict[str, Any]],
 ) -> dict[str, str]:
     """Path under /data/ -> file text, for every page with raw data of its own. `pages` is atlas id ->
-    export_cells.cells_by_page."""
+    export_cells.cells_by_page, `goals` progress.report."""
     origin = C.origin_of(bundle)
     refs = {r["id"]: r for r in plain.get("references", [])}
     by_id = {a["id"]: a for a in bundle["atlases"]}
@@ -219,8 +222,13 @@ def documents(
         doc["used_by"] = users.get(t["id"], [])
         write(path, doc)
 
-    # the list pages
-    for path, (kind, content) in _list_pages(bundle, plain).items():
+    # the list pages, and how far each atlas is
+    lists = _list_pages(bundle, plain)
+    lists["/progress/"] = (
+        "progress",
+        {"letters": progress.MEANING, "list": goals},
+    )
+    for path, (kind, content) in lists.items():
         doc = head(path, kind, kind)
         doc.update(content)
         write(path, doc)

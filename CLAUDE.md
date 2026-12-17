@@ -30,8 +30,7 @@ Open notes in `research/` (each says at its top what is decided): `lean-next-ste
 first C₂ proofs and the Freudenthal spike are done), `lean-refactoring.md` (review of the Lean code towards mathlib; its §7.2, §7.3, §7.5 are
 open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti; nothing goes there without Konrad), `lean-wanted-lemmas.md` (parked),
 `new-atlases-plan.md` (two pilots: the groups acting on spheres, built to degree 23 with J, and Ext over the Steenrod algebra in Lean, proved for t ≤ 18), `k1-local-page.md` (parked),
-`leads-pipeline.md` (daily leads, weekly PRs, the merge gate; built, not live), `llm-benchmark.md` (Max Völkel's proposal; nothing built),
-`progress-charts.md` (pictures of the progress with goal windows and counts; drafts, nothing on the site), and
+`leads-pipeline.md` (daily leads, weekly PRs, the merge gate; built, not live), `llm-benchmark.md` (Max Völkel's proposal; nothing built), and
 `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
 `.claude/agents/literature-reader.md`; seeds, state, findings and proposals there are local and gitignored: never add
 them to git). Notes that are done or decided are in `research/archive/` (PaperLib, TauCeti, Stacks, the Lean proof campaign, the milestones
@@ -98,6 +97,13 @@ if they are stale; `tests/test_status_numbers.py` runs it):
 
 ```bash
 uv run python scripts/status_numbers.py
+```
+
+After a change of the number of Lean proofs, the graph on `/news/` and `/progress/` needs its line (`tests/test_lean_history.py` fails
+without it; `what`, the label, is written by hand):
+
+```bash
+uv run python scripts/lean_history.py
 ```
 
 ```bash
