@@ -17891,7 +17891,7 @@ tables:
       - {target: {n: 27}, source: {i: 26}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
   - id: kachi_1968_e678_two_primary
     atlas: exceptional
-    title: 'The 2-primary components of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)'
+    title: '2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)'
     base: {id: two_primary}
     level: sections
     group_kind: abelian
@@ -17987,7 +17987,7 @@ tables:
       - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
   - id: bott_samelson_e678_low
     atlas: exceptional
-    title: 'The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson, as stated by Kachi)'
+    title: 'The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson)'
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -18069,7 +18069,7 @@ tables:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
   - id: kachi_mimura_1999_three_primary
     atlas: exceptional
-    title: 'The 3-primary components of $\pi_i(G_2)$, $\pi_i(F_4)$, $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi–Mimura 1999)'
+    title: '3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999)'
     base: {id: three_primary}
     level: sections
     group_kind: abelian
@@ -18417,7 +18417,7 @@ tables:
       - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: oda_1978_su
     atlas: classical_su
-    title: '2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978)'
+    title: '2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978)'
     base: {id: two_primary}
     level: sections
     group_kind: abelian

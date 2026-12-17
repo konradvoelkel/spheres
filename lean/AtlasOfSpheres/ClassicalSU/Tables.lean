@@ -1001,8 +1001,8 @@ theorem furukawa_1978_su.n4_i27 :
   sorry
 -- ATLAS-STUB-END: furukawa_1978_su.n4_i27
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i24  sha256:b60670c1eda707c1
-/-- Atlas table cell `oda_1978_su.n3_i24`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i24  sha256:61516fb10c9d37ef
+/-- Atlas table cell `oda_1978_su.n3_i24`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i24 :
@@ -1011,8 +1011,8 @@ theorem oda_1978_su.n3_i24 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i24
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i25  sha256:e8b981ca44e61d75
-/-- Atlas table cell `oda_1978_su.n3_i25`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i25  sha256:c3173b4ef4558dca
+/-- Atlas table cell `oda_1978_su.n3_i25`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i25 :
@@ -1021,8 +1021,8 @@ theorem oda_1978_su.n3_i25 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i25
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i26  sha256:a5568ce53c9b73a7
-/-- Atlas table cell `oda_1978_su.n3_i26`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i26  sha256:de0e62dd7ac2d301
+/-- Atlas table cell `oda_1978_su.n3_i26`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i26 :
@@ -1031,8 +1031,8 @@ theorem oda_1978_su.n3_i26 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i26
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i27  sha256:50389f74c6ac7e55
-/-- Atlas table cell `oda_1978_su.n3_i27`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i27  sha256:923390fb0bb53abc
+/-- Atlas table cell `oda_1978_su.n3_i27`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i27 :
@@ -1041,8 +1041,8 @@ theorem oda_1978_su.n3_i27 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i27
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i28  sha256:27726af1a8ede0be
-/-- Atlas table cell `oda_1978_su.n3_i28`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i28  sha256:c0cea686f315909e
+/-- Atlas table cell `oda_1978_su.n3_i28`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/4)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i28 :
@@ -1051,8 +1051,8 @@ theorem oda_1978_su.n3_i28 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i28
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i29  sha256:c66e8b6cde052dd1
-/-- Atlas table cell `oda_1978_su.n3_i29`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i29  sha256:dd0b17ed2f8241e9
+/-- Atlas table cell `oda_1978_su.n3_i29`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i29 :
@@ -1061,8 +1061,8 @@ theorem oda_1978_su.n3_i29 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i29
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i30  sha256:d68685871d0e2235
-/-- Atlas table cell `oda_1978_su.n3_i30`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i30  sha256:4660d8a4a8ed14f4
+/-- Atlas table cell `oda_1978_su.n3_i30`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i30 :
@@ -1071,8 +1071,8 @@ theorem oda_1978_su.n3_i30 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i30
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i31  sha256:06b82f948698dd07
-/-- Atlas table cell `oda_1978_su.n3_i31`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i31  sha256:010960ab1b5e5568
+/-- Atlas table cell `oda_1978_su.n3_i31`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i31 :
@@ -1081,8 +1081,8 @@ theorem oda_1978_su.n3_i31 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i31
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i32  sha256:ccf4b9043d61099d
-/-- Atlas table cell `oda_1978_su.n3_i32`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i32  sha256:e9af7931f33c2bf0
+/-- Atlas table cell `oda_1978_su.n3_i32`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i32 :
@@ -1091,8 +1091,8 @@ theorem oda_1978_su.n3_i32 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i32
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i33  sha256:bbf6c531cd72c1da
-/-- Atlas table cell `oda_1978_su.n3_i33`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i33  sha256:eb998fa9dbfa6cf9
+/-- Atlas table cell `oda_1978_su.n3_i33`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i33 :
@@ -1101,8 +1101,8 @@ theorem oda_1978_su.n3_i33 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i33
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i34  sha256:1f871c59c2c9a9ef
-/-- Atlas table cell `oda_1978_su.n3_i34`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i34  sha256:93dff6fb07c637d7
+/-- Atlas table cell `oda_1978_su.n3_i34`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i34 :
@@ -1111,8 +1111,8 @@ theorem oda_1978_su.n3_i34 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i34
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i35  sha256:ea8b2788ead5af5d
-/-- Atlas table cell `oda_1978_su.n3_i35`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i35  sha256:c5f23410c95edf92
+/-- Atlas table cell `oda_1978_su.n3_i35`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i35 :
@@ -1121,8 +1121,8 @@ theorem oda_1978_su.n3_i35 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i35
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n3_i36  sha256:cd8cfdc988021394
-/-- Atlas table cell `oda_1978_su.n3_i36`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i36  sha256:3da2fdc4f8b78b69
+/-- Atlas table cell `oda_1978_su.n3_i36`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n3_i36 :
@@ -1131,8 +1131,8 @@ theorem oda_1978_su.n3_i36 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n3_i36
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i24  sha256:58d5310eeb85f38f
-/-- Atlas table cell `oda_1978_su.n4_i24`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i24  sha256:2dbb7d0806a27501
+/-- Atlas table cell `oda_1978_su.n4_i24`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i24 :
@@ -1141,8 +1141,8 @@ theorem oda_1978_su.n4_i24 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i24
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i25  sha256:c9cfe755421ad4b6
-/-- Atlas table cell `oda_1978_su.n4_i25`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i25  sha256:984d6743e731283f
+/-- Atlas table cell `oda_1978_su.n4_i25`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i25 :
@@ -1151,8 +1151,8 @@ theorem oda_1978_su.n4_i25 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i25
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i26  sha256:8929cf1709edc6c3
-/-- Atlas table cell `oda_1978_su.n4_i26`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i26  sha256:6dfa7a4accf69796
+/-- Atlas table cell `oda_1978_su.n4_i26`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i26 :
@@ -1161,8 +1161,8 @@ theorem oda_1978_su.n4_i26 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i26
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i27  sha256:fd34082d3df61416
-/-- Atlas table cell `oda_1978_su.n4_i27`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i27  sha256:c8819013fe6f0703
+/-- Atlas table cell `oda_1978_su.n4_i27`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/4)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i27 :
@@ -1171,8 +1171,8 @@ theorem oda_1978_su.n4_i27 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i27
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i28  sha256:b1e6c4d2911403f8
-/-- Atlas table cell `oda_1978_su.n4_i28`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i28  sha256:29756c9e05180eda
+/-- Atlas table cell `oda_1978_su.n4_i28`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i28 :
@@ -1181,8 +1181,8 @@ theorem oda_1978_su.n4_i28 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i28
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i29  sha256:cb5e28963d9c1c69
-/-- Atlas table cell `oda_1978_su.n4_i29`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i29  sha256:13c6cdff3e1afdd1
+/-- Atlas table cell `oda_1978_su.n4_i29`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/16 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i29 :
@@ -1191,8 +1191,8 @@ theorem oda_1978_su.n4_i29 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i29
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i30  sha256:3f9d5f5ccf39e802
-/-- Atlas table cell `oda_1978_su.n4_i30`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i30  sha256:f86c61ad9946c429
+/-- Atlas table cell `oda_1978_su.n4_i30`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/16 + (Z/8)^2 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i30 :
@@ -1201,8 +1201,8 @@ theorem oda_1978_su.n4_i30 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i30
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i31  sha256:a462bfd3ea77b11c
-/-- Atlas table cell `oda_1978_su.n4_i31`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i31  sha256:50e9aa726308e2ef
+/-- Atlas table cell `oda_1978_su.n4_i31`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^7; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i31 :
@@ -1211,8 +1211,8 @@ theorem oda_1978_su.n4_i31 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i31
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i32  sha256:2f08804b34e5a87a
-/-- Atlas table cell `oda_1978_su.n4_i32`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i32  sha256:49e42d0d31c0e31e
+/-- Atlas table cell `oda_1978_su.n4_i32`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/8)^2 + (Z/2)^6; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i32 :
@@ -1221,8 +1221,8 @@ theorem oda_1978_su.n4_i32 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i32
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i33  sha256:d512fd5d6fd01c99
-/-- Atlas table cell `oda_1978_su.n4_i33`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i33  sha256:b47d9d69a22f50e0
+/-- Atlas table cell `oda_1978_su.n4_i33`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + (Z/4)^2 + (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i33 :
@@ -1231,8 +1231,8 @@ theorem oda_1978_su.n4_i33 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i33
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i34  sha256:4306152cfb8d1cb1
-/-- Atlas table cell `oda_1978_su.n4_i34`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i34  sha256:11d28b5f90ec4efe
+/-- Atlas table cell `oda_1978_su.n4_i34`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: (Z/8)^2 + (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i34 :
@@ -1241,8 +1241,8 @@ theorem oda_1978_su.n4_i34 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i34
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i35  sha256:90c912697d87b42a
-/-- Atlas table cell `oda_1978_su.n4_i35`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i35  sha256:d15d5921eb4c4a09
+/-- Atlas table cell `oda_1978_su.n4_i35`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i35 :
@@ -1251,8 +1251,8 @@ theorem oda_1978_su.n4_i35 :
   sorry
 -- ATLAS-STUB-END: oda_1978_su.n4_i35
 
--- ATLAS-STUB-BEGIN: oda_1978_su.n4_i36  sha256:95594f9885c4510b
-/-- Atlas table cell `oda_1978_su.n4_i36`: 2-primary components of $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$, $24\leq i\leq36$ (Oda 1978).
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i36  sha256:92fe32247d7d85c6
+/-- Atlas table cell `oda_1978_su.n4_i36`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
 Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
 Value: Z/8 + Z/4 + (Z/2)^6; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
 theorem oda_1978_su.n4_i36 :
