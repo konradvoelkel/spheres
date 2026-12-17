@@ -14,8 +14,10 @@ export const NOTE_KIND = {
       "completions, localizations and bases.",
   ],
 };
-export const sameIdx = (a, b) =>
-  JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+export const sameIdx = (a, b) => {
+  const keys = Object.keys(a || {});
+  return keys.length === Object.keys(b || {}).length && keys.every((k) => a[k] === b[k]);
+};
 export const notesFor = (atlas, target, source) =>
   NOTES.filter((n) =>
     n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target))),

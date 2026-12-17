@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Build the site tree that site/deploy.sh uploads: validate, bundle, render, precompress.
+# Build the site tree that site/deploy.sh uploads: validate and bundle, render, precompress.
 # Output: dist/ (what was checked is what ships). Needs uv, node (after npm ci), brotli, zstd, gzip.
 # PRECOMPRESS=0 skips the compressed siblings (checks and CI: no test reads them, and they cost minutes);
 # site/deploy.sh refuses such a tree.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
-uv run python scripts/fmt_atlas.py --check data/atlas.yaml
+uv run python scripts/fmt_atlas.py --check data/atlas.yaml &
+formatted=$!
 audit=()
 [ -f build/lean-audit.json ] && audit=(--lean-audit build/lean-audit.json)
-uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json "${audit[@]}"
+uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json --strict "${audit[@]}"
+wait "$formatted"
 node web/build.mjs
 
 if [ "${PRECOMPRESS:-1}" = 0 ]; then
@@ -18,9 +19,10 @@ if [ "${PRECOMPRESS:-1}" = 0 ]; then
   exit 0
 fi
 # Caddy serves these with `precompressed br zstd gzip`; a file without siblings would serve stale text.
-# One file per job, as many jobs as cores: brotli -q 11 on the biggest pages takes seconds each.
+# One file per job, as many jobs as cores. Not the highest levels: brotli 11 and zstd 19 took 30 times as long, a third of the
+# server's build, for files 10 % smaller (2026-12-17).
 compress() {
-  brotli -f -q 11 -o "$1.br" "$1" && zstd -q -f -19 -o "$1.zst" "$1" && gzip -f -9 -k -n "$1"
+  brotli -f -q 9 -o "$1.br" "$1" && zstd -q -f -12 -o "$1.zst" "$1" && gzip -f -9 -k -n "$1"
 }
 export -f compress
 list=$(mktemp)

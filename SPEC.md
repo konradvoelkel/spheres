@@ -2800,8 +2800,8 @@ tests over the atlas's own vocabulary (`tests/test_contracts.py`). Contracts on,
   values;
 - Lean rendering: the human-owned proof region is unchanged by a rewrite.
 
-Contracts stay on in tests, `check.sh` and CI; the site build may switch them off for speed
-(`deal.disable()`), never the validator or the service.
+Contracts stay on in tests, the validator and the service. The site build switches them off in the process that makes
+the bundle (`deal.disable()`, since 2026-12-17); the validator runs beside it in its own process and keeps them.
 
 ### 15.5 Lean for every item and atlas
 

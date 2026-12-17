@@ -154,12 +154,10 @@ class Publisher:
         if not (self.repo / "lean/AtlasOfSpheres.lean").exists():
             return []
         import sync_lean_stubs
-        from atlas.loader import to_plain, yaml_rt
+        from atlas.loader import parse_plain
 
         try:
-            return sync_lean_stubs.generate(
-                self.repo, to_plain(yaml_rt().load(atlas_text))
-            )
+            return sync_lean_stubs.generate(self.repo, parse_plain(atlas_text))
         except ValueError as ex:
             raise PublishError(f"Lean stubs: {ex}"[:800]) from None
 

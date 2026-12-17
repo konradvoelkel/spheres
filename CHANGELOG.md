@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Faster site build and checks
+
+- The site build takes 1 minute instead of about 4 to 6, with the same pages to the byte: the cells are worked out three times but the bundle is made
+  once, the search over a family's parameters stops as soon as its condition cannot hold, the validator and the count for `/progress/`
+  run beside the build, and the contracts are off in the process that builds (SPEC §15.4).
+- The compressed copies use brotli 9 and zstd 12 instead of 11 and 19: 10 % larger, 30 times faster.
+- `check.sh` without Lean takes under 3 minutes: the data are no longer checked three times over, a text of the atlas is parsed once
+  per process, and the browser tests run in parallel.
+
 ## 2026-12-17 — A page on the progress
 
 - `/progress/`, under About: each atlas has a goal (128 stems for the stable stems), and a bar shows how many of its groups are proved in Lean,

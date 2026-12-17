@@ -8,8 +8,6 @@ if [ -n "$(git status --porcelain -- data/ web/ scripts/ schema/ site/)" ]; then
   echo "quick-check.sh: uncommitted changes in the tree that ships; commit them first" >&2
   exit 1
 fi
-uv run python scripts/fmt_atlas.py --check data/atlas.yaml
-uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
 uv run pytest -q -n auto
 npm test
 SPHERES_WRITE=0 site/build.sh

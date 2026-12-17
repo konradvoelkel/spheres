@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import datetime
+import functools
+import pickle
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +45,17 @@ def to_plain(node: Any) -> Any:
     if isinstance(node, str):
         return str(node)
     return node
+
+
+@functools.lru_cache(maxsize=4)
+def _parsed(text: str) -> bytes:
+    return pickle.dumps(to_plain(yaml_rt().load(text)))
+
+
+def parse_plain(text: str) -> Any:
+    """The atlas's text as plain data, a fresh copy for every caller. Parsing takes 4 s and a copy 8 ms; a
+    contribution's check, the weekly run and its gate ask for the same two texts about 15 times."""
+    return pickle.loads(_parsed(text))
 
 
 def line_of(root: Any, path: tuple[Any, ...]) -> int:

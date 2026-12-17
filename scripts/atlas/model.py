@@ -38,7 +38,7 @@ from .candidates import (
     weaker,
 )
 from .coefficients import characteristic, localize_nf
-from .expr import ExprError, compile_expr
+from .expr import ExprError, compile_expr, early_tests, possible
 from .kinds import KINDS, Idx, cell_key, transform
 from .sequences import Sequences
 
@@ -557,6 +557,7 @@ class Atlas:
         params = f["params"]
         names = set(params)
         where = compile_expr(f["where"], names)
+        early = early_tests(f["where"], params)
         tgt = {
             k: compile_expr(v, names)
             for k, v in (f.get("target") or {}).items()
@@ -595,7 +596,8 @@ class Atlas:
                 return
             for v in range(-bound, bound + 1):
                 env[params[i]] = v
-                rec(i + 1, env)
+                if possible(early[i], env):
+                    rec(i + 1, env)
             env.pop(params[i], None)
 
         rec(0, {})

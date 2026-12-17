@@ -14,7 +14,7 @@ import deal
 import pytest
 from atlas import terms as T
 from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
-from atlas.expr import ExprError, compile_expr
+from atlas.expr import ExprError, compile_expr, early_tests, possible
 from atlas.kinds import KINDS, MAPS, transform
 from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
@@ -198,6 +198,46 @@ def test_compiled_expressions_read_only_allowed_names(
     full = {n: env.get(n, 1) for n in NAMES}
     with contextlib.suppress(ZeroDivisionError):
         f(full)
+
+
+conditions = st.recursive(
+    exprs,
+    lambda c: st.one_of(
+        st.tuples(c, st.sampled_from(["and", "or"]), c).map(
+            lambda x: f"({x[0]} {x[1]} {x[2]})"
+        ),
+        c.map(lambda x: f"(not {x})"),
+        st.tuples(exprs, exprs, exprs).map(
+            lambda x: f"({x[0]} <= {x[1]} < {x[2]})"
+        ),
+    ),
+    max_leaves=6,
+)
+
+
+@FAST
+@given(
+    conditions,
+    st.permutations(NAMES),
+    st.fixed_dictionaries(dict.fromkeys(NAMES, small)),
+)
+def test_early_tests_never_drop_a_solution(
+    src: str, params: list[str], env: dict[str, int]
+) -> None:
+    """The search over a family's parameters stops early only where the condition fails, in every order."""
+    early = early_tests(src, params)
+    stopped = any(
+        not possible(early[i], {p: env[p] for p in params[: i + 1]})
+        for i in range(len(params))
+    )
+    if stopped:
+        with contextlib.suppress(ZeroDivisionError):
+            assert not compile_expr(src, set(NAMES))(env)
+
+
+def test_early_tests_decide_as_soon_as_they_can() -> None:
+    early = early_tests("0 <= a <= b and c > 0", ["a", "b", "c"])
+    assert [len(x) for x in early] == [1, 1, 1]
 
 
 @given(st.sampled_from(["__import__('os')", "x.y", "f(1)", "[1]", "1.5"]))

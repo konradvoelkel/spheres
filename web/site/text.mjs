@@ -128,7 +128,12 @@ export const SUB = Object.fromEntries(
 export const SUP = Object.fromEntries(
   [..."0123456789+-=()niabcdekmts"].map((c, i) => [c, [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᵏᵐᵗˢ"][i]]),
 );
+const PLAIN = new Map(); // the same few thousand labels are asked for again and again
 export function plainLabel(md) {
+  if (!PLAIN.has(md)) PLAIN.set(md, toPlain(md));
+  return PLAIN.get(md);
+}
+function toPlain(md) {
   let s = String(md)
     .replace(/\$/g, "")
     .replace(/\\mathbb\{1\}/g, "𝟙");
