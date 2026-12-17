@@ -127,6 +127,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
 | `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
 | `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
+| `ClassicalStableGroups.lean` | The stable groups `SU`, `SO`, `Sp` (row `n = ∞`) as colimits of `πᵢ(G(n))` along the block embeddings; the stable range of the maps `πᵢ(G(n)) → πᵢ(G)` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |
 | `ComplexRealization.lean` | The loop of complex units and the circle |
 | `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
