@@ -6,11 +6,11 @@ import TauCeti.Algebra.Category.GradedModuleCat.Free
 # Resolutions known up to a degree
 
 Let `A` be a graded algebra with `Aₚ = 0` for `p < 0`. A complex of graded free modules that
-resolves `M` in the internal degrees `≤ N` (`TruncatedResolution`) extends to a resolution of `M` by
-new generators in degrees `> N` only: take every homogeneous cycle of degree `> N` as a generator.
-Into a module `Y` that lives in one degree `≤ N` there are no maps from the new generators, so if the
-differentials vanish into `Y`, then `Extˢ(M, Y)` is `Hom(Cₛ, Y)` for the given complex
-(`TruncatedResolution.extSuccEquiv`, `TruncatedResolution.homEquiv`).
+resolves `M` in the internal degrees `≤ N` (`TruncatedResolution`) extends to a resolution of `M`
+by new generators in degrees `> N` only: take every homogeneous cycle of degree `> N` as a
+generator. Into a module `Y` that lives in one degree `≤ N` there are no maps from the new
+generators, so if the differentials vanish into `Y`, then `Extˢ(M, Y)` is `Hom(Cₛ, Y)` for the
+given complex (`TruncatedResolution.extSuccEquiv`, `TruncatedResolution.homEquiv`).
 
 This is what makes a finite computation up to `N` prove a theorem on `Ext`: no minimality of the
 extended resolution is needed, and no finiteness of `A`.
@@ -112,7 +112,8 @@ theorem exists_incl (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) {t : ℤ} (hδ : ∀ i, t 
     exact hi
   have h := congrArg (fun f ↦ f.hom x) (proj_add (𝒜 := 𝒜) deg δ)
   simpa only [GradedModuleCat.hom_add, GradedModuleCat.hom_comp, LinearMap.add_apply,
-    LinearMap.comp_apply, h0, map_zero, add_zero, GradedModuleCat.hom_id, LinearMap.id_apply] using h
+    LinearMap.comp_apply, h0, map_zero, add_zero, GradedModuleCat.hom_id,
+    LinearMap.id_apply] using h
 
 end Sum
 

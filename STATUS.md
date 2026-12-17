@@ -83,6 +83,8 @@ server comes from `site/deploy-app.sh`, last run with `v0.6.0` (2026-12-17); its
     without sign coordinates, at the edge, and in negative stable stems; three vanishing rules follow;
   - four motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
+- Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
+  $t\le18$ (`SteenrodExt.lean`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
 - What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md` M13):
 
   | Area | Defined here | Proved about it | Not proved |

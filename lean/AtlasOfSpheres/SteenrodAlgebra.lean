@@ -6,10 +6,10 @@ import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 /-!
 # The Steenrod algebra at the prime 2
 
-`SteenrodAlgebra` is the graded dual of the dual Steenrod algebra: the functionals on `A_*` that vanish
-in all large degrees, with the convolution product `(f g)(x) = ∑ f(x') g(x'')`. `deg n` is its part of
-degree `n`, the functionals that live on the degree `n` of `A_*`; this makes it a graded algebra
-(`SteenrodAlgebra.gradedAlgebra`), zero in negative degrees and `𝔽₂` in degree `0`.
+`SteenrodAlgebra` is the graded dual of the dual Steenrod algebra: the functionals on `A_*` that
+vanish in all large degrees, with the convolution product `(f g)(x) = ∑ f(x') g(x'')`. `deg n` is
+its part of degree `n`, the functionals that live on the degree `n` of `A_*`; this makes it a
+graded algebra (`SteenrodAlgebra.gradedAlgebra`), zero in negative degrees and `𝔽₂` in degree `0`.
 `milnor r` is the Milnor basis element dual to the monomial `ξ^r`.
 
 Its action on the cohomology of spaces is not part of this file.
@@ -75,9 +75,11 @@ def steenrodSubalgebra : Subalgebra (ZMod 2) DualSteenrodDual where
   add_mem' := by
     rintro f g ⟨n, hn⟩ ⟨n', hn'⟩
     refine ⟨max n n', fun m hm x hx ↦ ?_⟩
-    rw [WithConv.ofConv_add, LinearMap.add_apply, hn m (by omega) x hx, hn' m (by omega) x hx, add_zero]
+    rw [WithConv.ofConv_add, LinearMap.add_apply, hn m (by omega) x hx,
+      hn' m (by omega) x hx, add_zero]
   algebraMap_mem' c := ⟨0, fun m hm x hx ↦ by
-    rw [Algebra.algebraMap_eq_smul_one, WithConv.ofConv_smul, LinearMap.smul_apply, one_apply, counitAlg_eq_zero hm.ne' hx, smul_zero]⟩
+    rw [Algebra.algebraMap_eq_smul_one, WithConv.ofConv_smul, LinearMap.smul_apply, one_apply,
+      counitAlg_eq_zero hm.ne' hx, smul_zero]⟩
 
 /-- **The Steenrod algebra at `2`.** -/
 def SteenrodAlgebra : Type := steenrodSubalgebra
@@ -216,6 +218,64 @@ noncomputable def aug : SteenrodAlgebra →ₐ[ZMod 2] ZMod 2 :=
 
 theorem aug_eq_zero {p : ℤ} (hp : p ≠ 0) {a : SteenrodAlgebra} (ha : a ∈ deg p) : aug a = 0 :=
   mem_deg.1 ha 0 (by simpa using hp.symm)
+
+/-! ### The module `𝔽₂` -/
+
+/-- The module `𝔽₂`, on which elements of nonzero degree act as `0`. -/
+def F2 : Type := ZMod 2
+
+instance : AddCommGroup F2 := inferInstanceAs (AddCommGroup (ZMod 2))
+
+instance : Module (ZMod 2) F2 := inferInstanceAs (Module (ZMod 2) (ZMod 2))
+
+instance : Module.Free (ZMod 2) F2 := inferInstanceAs (Module.Free (ZMod 2) (ZMod 2))
+
+theorem finrank_F2 : Module.finrank (ZMod 2) F2 = 1 := Module.finrank_self (ZMod 2)
+
+noncomputable instance : Module SteenrodAlgebra F2 := Module.compHom F2 aug.toRingHom
+
+theorem smul_F2 (a : SteenrodAlgebra) (x : F2) : a • x = aug a • x := rfl
+
+instance : IsScalarTower (ZMod 2) SteenrodAlgebra F2 :=
+  ⟨fun c a x ↦ by rw [smul_F2, smul_F2, map_smul, smul_assoc]⟩
+
+/-- The pieces of `𝔽₂`, which lives in degree `0`. -/
+def piecesF2 (p : ℤ) : Submodule (ZMod 2) F2 := if p = 0 then ⊤ else ⊥
+
+theorem isInternal_piecesF2 : DirectSum.IsInternal piecesF2 := by
+  refine DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top ?_ ?_
+  · rw [iSupIndep_def]
+    intro i
+    by_cases hi : i = 0
+    · have : ⨆ j, ⨆ (_ : j ≠ i), piecesF2 j = ⊥ := by
+        simp only [iSup_eq_bot]
+        intro j hj
+        simp [piecesF2, show j ≠ 0 by rintro rfl; exact hj hi.symm]
+      rw [this]
+      exact disjoint_bot_right
+    · simp [piecesF2, hi]
+  · exact top_unique (le_iSup_of_le 0 (by simp [piecesF2]))
+
+/-- `𝔽₂` as a graded module over the Steenrod algebra, in degree `0`. -/
+noncomputable def point : TauCeti.GradedModuleCat.{0} deg where
+  carrier := F2
+  grading := ⟨piecesF2, isInternal_piecesF2⟩
+  gradedSMul := ⟨fun {i j} a x ha hx ↦ by
+    change a • x ∈ piecesF2 (i + j)
+    by_cases hi : i = 0
+    · subst hi
+      rw [zero_add, smul_F2]
+      exact Submodule.smul_mem _ _ hx
+    · rw [smul_F2, aug_eq_zero hi ha, zero_smul]
+      exact zero_mem _⟩
+
+theorem point_piece_zero : point.grading.piece 0 = ⊤ := by
+  change piecesF2 0 = ⊤
+  simp [piecesF2]
+
+theorem point_piece {q : ℤ} (hq : q ≠ 0) : point.grading.piece q = ⊥ := by
+  change piecesF2 q = ⊥
+  simp [piecesF2, hq]
 
 end SteenrodAlgebra
 

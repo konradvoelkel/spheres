@@ -14,8 +14,8 @@ elements; the `ξ₁^(2ⁱ)` are the classes `hᵢ`. (That identification is not
 
 Let `Lₖ` be the coefficient of `ξₖ` at the origin. `(Lₖ ⊗ 1) Δ` is the partial derivative `∂ₖ`, so
 the derivatives of a primitive element are constants `cₖ`, and `x = ∑ cₖ ξₖ + y²`. `(1 ⊗ L₁) Δ` is
-the derivation `ξₙ ↦ ξₙ₋₁²`, and `∑ cₙ ξₙ₋₁² = c₁` leaves only `c₁`. Then `y` is primitive, of smaller
-degree.
+the derivation `ξₙ ↦ ξₙ₋₁²`, and `∑ cₙ ξₙ₋₁² = c₁` leaves only `c₁`. Then `y` is primitive, of
+smaller degree.
 -/
 
 namespace AtlasOfSpheres.DualSteenrod

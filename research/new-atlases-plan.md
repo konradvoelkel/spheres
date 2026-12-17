@@ -1,7 +1,7 @@
 # Two pilots: homotopy of the classical groups, and Ext over the Steenrod algebra in Lean
 
 > **Plan, 2026-12-16; Konrad started both pilots on 2026-12-17, with the proposals of §6. Built: N1 (§2; SPEC §13.33), G1–G5 (§3;
-> SPEC §13.34).** Open: G6 and G7. Konrad asked which further pages would make sense because they have maps to the
+> SPEC §13.34), X1–X6 (§4; result in §4.7).** Open: G6, G7 and the choice in §4.6. Konrad asked which further pages would make sense because they have maps to the
 > present ones, and then for this plan. How sure each statement is: **read** = read at the
 > locator given; **tested** = run in Lean or in a script on 2026-12-16; **from memory** = standard, but to be looked up before
 > it enters the data; **ours** = an argument of this plan, not checked in Lean.
@@ -232,6 +232,33 @@ X1 and X2 are worth having even if X4 or X5 fails.
   π_{s,w+1}(S) –τ→ π_{s,w}(S) → Ext^{2w−s,2w} → π_{s−1,w+1}(S),
   this table would constrain every cell of the motivic stable atlas over ℂ (completed).
 - ℝ-motivic and C₂ Ext next, with the same checker.
+
+### 4.7 Result (2026-12-17)
+
+All of X1–X6 is done; the files are listed in `lean/README.md`, "Ext over the Steenrod algebra". The theorem is `finrank_extA`: for t ≤ 18 and
+every s, Ext^{s,t} is 𝔽₂ for s = t and at 26 further places, and 0 elsewhere. What differs from §4.4:
+
+- **Step 3 does not need a minimal resolution.** Every homogeneous cycle of degree > N becomes a new generator. The result is far from minimal,
+  but maps into a module in one degree t ≤ N do not see the new generators, and that is all Ext needs. So no finiteness and no choice of
+  bases: `TruncatedResolution.extEquiv`, for any graded algebra that is zero in negative degrees.
+- **Products are read off the coproduct** of the monomials instead of Milnor's matrix formula; monomials are numbers 2ᵃ3ᵇ5ᶜ7ᵈ, so that the
+  kernel multiplies them natively. This limits the present check to t ≤ 30.
+- X2 proves the primitive elements; that they are Ext¹ is not proved (Ext¹ for t ≤ 18 follows from the table).
+
+Time for one Lean file with the certificate and its check (`decide +kernel`, one core):
+
+| t ≤ | 8 | 13 | 16 | 18 | 20 | 22 |
+|---|---|---|---|---|---|---|
+| seconds | 2 | 6 | 13 | 27 | 50 | 95 |
+| size of the data | 3 kB | 10 kB | 19 kB | 29 kB | 43 kB | 65 kB |
+
+It doubles with every two degrees. The check recomputes each matrix three times and each coproduct table for every generator, so putting the
+matrices into the certificate should help; not tried. The range 18 is a compromise between the build time and what it shows (it contains h₄, h₃² and d₀).
+
+**On §4.6:** the method works, so the choice is open. Recommendation: not the page "Adams E₂" for its own sake (the classical stems of the
+atlas are known far beyond this range), but the ℂ-motivic version next: there the table would bear on cells of the motivic stable atlas. The
+resolution theorem holds over any commutative ring; the check would have to be rewritten over 𝔽₂[τ], which is not a field (**ours**, not
+tested).
 
 ## 5. Other ideas, for later
 

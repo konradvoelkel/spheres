@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: Ext over the Steenrod algebra
+
+- The dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra at 2, the $E_2$ page of the classical Adams
+  spectral sequence, is proved in Lean for $t\le18$ and all $s$ (`lean/AtlasOfSpheres/SteenrodExt.lean`, on the three standard axioms). It is
+  the first computed table proved here: `scripts/ext_certificate.py` finds a minimal resolution, and Lean's kernel checks it.
+- On the way: the dual Steenrod algebra as a bialgebra, its primitive elements (the sums of $\xi_1^{2^i}$), the Steenrod algebra with its
+  Milnor basis, and a general theorem: a free complex that is exact up to degree $N$ gives Ext up to degree $N$.
+- It is not yet connected to the atlas: the Adams spectral sequence is not formalized, so nothing follows about stable stems.
+
 ## 2026-12-17 — Three atlases of the groups acting on spheres
 
 - $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$ and $\pi_i(\operatorname{Sp}(n))$ have atlases of their own (SPEC §13.34), under the
