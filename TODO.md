@@ -239,7 +239,7 @@ Citing and data (LMFDB, Belmans):
 
 Lean and AI provers:
 - [ ] The stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ in Lean, as colimits along the inclusions like `StableStem`;
-  then the eight map rules of the row $n=\infty$ (SPEC §13.35) can be stated.
+  then the eight map rules of the row $n=\infty$ (SPEC §13.36) can be stated.
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
   without a statement in a list of their own.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.

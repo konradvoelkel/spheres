@@ -11,10 +11,18 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## 2026-12-17 — The stable groups SU, SO and Sp
 
-- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.35): the stable groups, with Bott's values.
+- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.36): the stable groups, with Bott's values.
 - New maps: the inclusions $\pi_i(G(n))\to\pi_i(G)$, with their stable range, and the stable J-homomorphism
   $\pi_i(\operatorname{SO})\to\pi^s_i$ into the classical stable atlas, with Adams's theorems.
 - In the data files (`/data/`) the index $n$ of these rows is the string `"inf"`, also in a cell's address.
+
+## 2026-12-17 — A page on the progress
+
+- `/progress/`, under About: each atlas has a goal (128 stems for the stable stems), and a bar shows how many of its groups are proved in Lean,
+  wholly known, partly known or open, and how far there is no gap. Every group is a square on demand. SPEC §13.35.
+- Today 89 of the 129 stable stems to 128 are wholly known, without a gap to 84; over all goals it is 2,591 of 10,098 groups.
+- The bar of the stable stems is on the home page, and "What's new" starts with a graph of the statements proved in Lean.
+- New data file `/data/progress.json`. After a new Lean proof, `scripts/lean_history.py` brings the graph up to date (a test asks for it).
 
 ## 2026-12-17 — Lean: Ext over the Steenrod algebra
 

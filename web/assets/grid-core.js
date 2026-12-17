@@ -87,7 +87,7 @@ export function variantFor(cell, st) {
   return null;
 }
 
-/** A row's heading: its number, or its name ("∞" for the stable group, SPEC §13.35). */
+/** A row's heading: its number, or its name ("∞" for the stable group, SPEC §13.36). */
 export const rowName = (y, names) => names?.[y] ?? String(y);
 
 /** Columns and rows for a mode; rows run top-down from the largest y. The stable stems are one row (Konrad,

@@ -17,7 +17,7 @@ import deal
 
 Idx = dict[str, int]
 
-# The size n of the stable groups SU = SU(∞), SO(∞), Sp(∞) (SPEC §13.35): an integer above every window, so that a
+# The size n of the stable groups SU = SU(∞), SO(∞), Sp(∞) (SPEC §13.36): an integer above every window, so that a
 # region such as `i < n - 1` holds there as it should. Outside this package it is written "inf" (`shown_index`).
 INFTY = 10**6
 

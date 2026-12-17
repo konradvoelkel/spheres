@@ -43,6 +43,7 @@ def test_a_file_per_page_with_data(tmp_path: Path) -> None:
         "techniques.json",
         "tools.json",
         "tables.json",
+        "progress.json",
         "mot/s/3-2.json",
     ):
         assert want in rel, want

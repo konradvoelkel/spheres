@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_cells
 import export_pages
-from atlas import domain, lean_report
+from atlas import domain, lean_report, progress
 from atlas import lean as leanmod
 from atlas import terms as T
 from atlas.candidates import (
@@ -981,7 +981,10 @@ def fit_windows(
 
 
 def write_data_files(
-    out: Path, bundle: dict[str, Any], plain: dict[str, Any]
+    out: Path,
+    bundle: dict[str, Any],
+    plain: dict[str, Any],
+    goals: list[dict[str, Any]],
 ) -> None:
     """The cells as data (/data/, research/archive/data-api.md): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
@@ -998,7 +1001,7 @@ def write_data_files(
     cells = export_cells.documents(bundle, plain, header, pages)
     files = {
         **{name: export_cells.render(*doc) for name, doc in cells.items()},
-        **export_pages.documents(bundle, plain, header, pages),
+        **export_pages.documents(bundle, plain, header, pages, goals),
     }
     for name, text in files.items():
         (out / name).parent.mkdir(parents=True, exist_ok=True)
@@ -1055,10 +1058,15 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    write_data_files(args.data_out or args.out.with_name("data"), bundle, plain)
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")
     rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
+    write_data_files(
+        args.data_out or args.out.with_name("data"),
+        bundle,
+        plain,
+        progress.report(plain, rep),
+    )
     for c in rep["companions"]:
         if c["unknown"]:
             print(
