@@ -112,7 +112,7 @@ page("/", {
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
     "<h2>The atlases</h2>\n" +
-    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n).</p>\n' +
+    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂ and F₄.</p>\n' +
     `${CONCEPT_MAP}\n` +
     '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])

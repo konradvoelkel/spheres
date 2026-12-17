@@ -19,7 +19,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from .domain import Domain, MapRule
-from .kinds import KINDS, MAPS, transform
+from .kinds import GROUPS, KINDS, MAPS, transform
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
@@ -44,6 +44,10 @@ def affine(
 
     Every transform is affine, so evaluating it at 0 and at the unit vectors determines it;
     a further point checks that it really is affine."""
+    if fk in GROUPS and map_kind in ("stabilization", "stable_j_homomorphism"):
+        raise Unexpressible(
+            "the stable group (n = ∞) has no Lean definition yet", "map"
+        )
     FK = KINDS[fk]
     names = [*FK.target, *FK.source]
 

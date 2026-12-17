@@ -15,7 +15,14 @@ import pytest
 from atlas import terms as T
 from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr, early_tests, possible
-from atlas.kinds import KINDS, MAPS, transform
+from atlas.kinds import (
+    GROUPS,
+    INFTY,
+    KINDS,
+    MAPS,
+    SINGLE_GROUPS,
+    transform,
+)
 from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
@@ -253,8 +260,9 @@ def cells(
     kind: str,
 ) -> st.SearchStrategy[tuple[dict[str, int], dict[str, int]]]:
     k = KINDS[kind]
+    size = small | st.just(INFTY) if kind in GROUPS else small
     return st.tuples(
-        st.fixed_dictionaries(dict.fromkeys(k.target, small)),
+        st.fixed_dictionaries(dict.fromkeys(k.target, size)),
         st.fixed_dictionaries(dict.fromkeys(k.source, small)),
     ).filter(lambda ts: k.valid(*ts))
 
@@ -269,7 +277,13 @@ def test_transform_lands_in_the_target_kind(
     @given(cells(from_kind))
     def run(ts: tuple[dict[str, int], dict[str, int]]) -> None:
         out = transform(map_kind, from_kind, to_kind, *ts)  # contracts check
-        assert (out is not None) or map_kind == "covering"
+        if (map_kind, from_kind) in SINGLE_GROUPS:
+            return
+        # between the groups of matrices: every map but the stable J starts at a finite size, the stable J at n = ∞
+        stable = from_kind in GROUPS and ts[0]["n"] == INFTY
+        assert (out is not None) == (
+            stable == (map_kind == "stable_j_homomorphism")
+        )
 
     run()
 

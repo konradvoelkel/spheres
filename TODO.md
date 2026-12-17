@@ -238,6 +238,8 @@ Citing and data (LMFDB, Belmans):
   pp. 186–189 (`/classical-stable/t/toda_stable_stems/`).
 
 Lean and AI provers:
+- [ ] The stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ in Lean, as colimits along the inclusions like `StableStem`;
+  then the eight map rules of the row $n=\infty$ (SPEC §13.36) can be stated.
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
   without a statement in a list of their own.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
@@ -249,9 +251,16 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): the groups of $\operatorname{SO}(n)$ in degrees 15 to 22
-  beyond Spin(7), Spin(9) and the stable range need the papers named in `docs/VERIFICATION.md` (2026-12-17); then degrees 24 to 29 from
-  Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
+- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): Kachi 1968 (J. Fac. Sci. Shinshu Univ. 3, 13–33, not at
+  hand) replaces the second-hand citation for degree 16 in `kachi_mukai_1999_so` and should have $\pi_{15}(\operatorname{SO}(10))$, the atlas's own
+  argument in `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
+  degrees 24 to 29 from Yang et al. (G6).
+- [ ] The exceptional groups (SPEC §13.37). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
+  (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
+  and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
+  a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
+- [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
+  $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
   $\mathbb{C}$-motivic version, or nothing for now.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,

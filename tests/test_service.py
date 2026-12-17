@@ -261,6 +261,8 @@ def test_submit(api: tuple[str, Store, web.App]) -> None:
         req(base + "/api/submit", {**FORM, "consent": "yes"})[0] == 400
     )  # version 1 is no longer accepted
     assert req(base + "/api/submit", {**FORM, "target": "p=2;rm -rf"})[0] == 400
+    assert req(base + "/api/submit", {**FORM, "target": "p=inf"})[0] == 400
+    assert web.parse_index("n=inf") == '{"n": "inf"}'  # the stable group
     assert (
         req(base + "/api/submit", FORM, {"Sec-Fetch-Site": "cross-site"})[0]
         == 403

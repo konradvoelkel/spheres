@@ -587,6 +587,7 @@
             "classical_unstable",
             "eta_periodic",
             "etale",
+            "exceptional",
             "motivic_stable",
             "motivic_unstable"
           ]
@@ -817,9 +818,11 @@
             "etale",
             "evaluation",
             "fixed_points",
+            "inclusion",
             "j_homomorphism",
             "real_betti",
             "stabilization",
+            "stable_j_homomorphism",
             "underlying"
           ]
         },

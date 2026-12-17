@@ -47,7 +47,16 @@ from atlas.candidates import (
 from atlas.coefficients import fg_form
 from atlas.compare import cell_resolver
 from atlas.expr import ExprError
-from atlas.kinds import KINDS, Idx, Kind, cell_key, transform
+from atlas.kinds import (
+    GROUPS,
+    INFTY,
+    KINDS,
+    Idx,
+    Kind,
+    cell_key,
+    shown_indices,
+    transform,
+)
 from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas, levels_of
 from validate_atlas import validate
@@ -508,13 +517,17 @@ def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
                 }
             )
     # first the maps with a property, then those to a value that is known and not 0
-    for lk in links.values():
+    for (aid, _), lk in links.items():
         lk.sort(
             key=lambda x: (
                 not x["props"],
                 x["value"] in (None, "0"),
                 x["dir"],
                 x["map"],
+                # into a stable group: the smallest size first
+                x["target"]["n"]
+                if x["target"].get("n") != "inf" and x["atlas"] == aid
+                else 0,
                 x["group_tex"],
             )
         )
@@ -542,7 +555,7 @@ def cell_place(A: Atlas, aid: str, t: Idx, s: Idx) -> dict[str, Any]:
     """Where a cell is: its indices, its group as TeX and its page."""
     kind = A.kind(aid)
     return {
-        "target": t,
+        "target": shown_indices(t),
         "source": s,
         "group_tex": KINDS[kind].group_tex(t, s),
         "page": page_key(kind, t),
@@ -635,15 +648,24 @@ def atlas_grid(
     K = KINDS[kind]
     pages: dict[str, dict[str, Any]] = {}
     cells = []
+    # the row n = ∞ stands above the largest size
+    top = int(A.atlases[aid]["display"].get("n_max", 0)) + 1
+
+    def at(x: int) -> int:
+        return top if x == INFTY else x
+
     for t, s in A.window(aid):
         key = cell_key(t, s)
         cands, view = cell_values(A, table, aid, key, resolver)
         coords = K.coords(t, s)
         cell = {
-            "target": t,
+            "target": shown_indices(t),
             "source": s,
-            "coords": coords,
-            "xy": {m: [coords[x], coords[y]] for m, (x, y) in K.modes.items()},
+            "coords": shown_indices(coords),
+            "xy": {
+                m: [at(coords[x]), at(coords[y])]
+                for m, (x, y) in K.modes.items()
+            },
             "cands": [c.to_json() for c in cands],
             "view": view,
             "links": links.get((aid, key), []),
@@ -670,6 +692,11 @@ def atlas_grid(
         "mode_labels": {m: list(v) for m, v in K.mode_labels.items()},
         "levels": list(levels_of(kind)),
         "ranges": ranges(K, cells),
+        **(
+            {"row_names": K.row_names or {top: "∞"}}
+            if K.row_names or kind in GROUPS
+            else {}
+        ),
         "pages": list(pages.values()),
         "target_keys": list(K.target),
         "source_keys": list(K.source),
@@ -709,7 +736,7 @@ def entry_record(
 def family_record(A: Atlas, f: dict[str, Any]) -> dict[str, Any]:
     cells = [
         {
-            "target": c.target,
+            "target": shown_indices(c.target),
             "source": c.source,
             "latex": c.latex,
             "page": page_key(A.kind(f["atlas"]), c.target),

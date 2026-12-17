@@ -9,21 +9,21 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 <!-- status-numbers:begin -->
 | What | Count |
 |---|---|
-| Atlases | 11: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp |
+| Atlases | 12: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional |
 | Entries | 98 (proved 74, open_unknown 24) |
 | Families | 155 |
-| Tables | 50, with 2583 values |
+| Tables | 59, with 2671 values |
 | Rules | 33 |
-| Maps | 22 |
-| Map rules | 52 |
-| References | 248 (5 not yet seen) |
+| Maps | 30 |
+| Map rules | 62 |
+| References | 253 (5 not yet seen) |
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
-| Errata | 62 (resolved 59, open 3) |
+| Errata | 68 (resolved 65, open 3) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2787 generated, 85 items skipped (localized 65, symbol 8, open 6, map 4, qualifier 2) |
+| Lean statements | 2826 generated, 142 items skipped (localized 68, exceptional 45, map 13, symbol 8, open 6, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -31,14 +31,14 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 |---|---:|---:|
 | Entries | 97 | 1 |
 | Families | 153 | 2 |
-| Tables | 49 | 1 |
+| Tables | 58 | 1 |
 | Rules | 33 | 0 |
-| Map rules | 51 | 1 |
-| Exact sequences | 5 | 0 |
-| Maps | 22 | 0 |
+| Map rules | 61 | 1 |
+| Exact sequences | 7 | 0 |
+| Maps | 30 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |
-| Errata | 62 | 0 |
+| Errata | 68 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -63,7 +63,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 The site at `spheres.konradvoelkel.com` is public and indexed since 2026-12-07, with the write path on since 2026-12-06 (server TODO
 B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
 builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
-server comes from `site/deploy-app.sh`, last run with `v0.6.0` (2026-12-17); its dry run shows what differs.
+server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); its dry run shows what differs.
 
 ## What is checked
 

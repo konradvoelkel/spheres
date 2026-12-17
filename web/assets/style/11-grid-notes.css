@@ -8,28 +8,6 @@ details.grid-legend > summary {
   color: var(--muted);
   font-size: 0.9rem;
 }
-/* previews in the grid */
-span.cell {
-  cursor: default;
-}
-table.grid.preview {
-  outline: 2px dashed var(--brand);
-  outline-offset: 3px;
-}
-.atlas-heading.previewing {
-  color: var(--muted);
-}
-.atlas-heading.previewing + .lede {
-  opacity: 0.35;
-}
-.atlas-heading .pv-tag {
-  font-size: 0.7em;
-  vertical-align: middle;
-  color: var(--brand);
-  border: 2px dashed var(--brand);
-  border-radius: 999px;
-  padding: 0 0.5rem;
-}
 .note {
   border-left: 3px solid var(--muted);
   padding-left: 0.8rem;

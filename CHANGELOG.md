@@ -12,6 +12,35 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - `check.sh` without Lean takes under 3 minutes: the data are no longer checked three times over, a text of the atlas is parsed once
   per process, and the browser tests run in parallel.
 
+## 2026-12-17 — An atlas of the exceptional groups, starting with G₂ and F₄
+
+- $\pi_i(G_2)$ to degree 23 and $\pi_i(F_4)$ to degree 21 and in degree 23, from Mimura (1967), with later 2-primary groups of $G_2$ from Yang et al.
+  (2026) (SPEC §13.37). They are tied to $\operatorname{SU}(3)$, $\operatorname{SO}(7)$, $\operatorname{SO}(9)$ and $S^6$ by maps and two exact sequences.
+- Mimura left two extensions open in degree 23. $\pi_{23}(G_2)\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$ is due to Miyauchi–Mukai–Ohara;
+  $\pi_{23}(F_4)\cong\mathbb{Z}\oplus\mathbb{Z}/4$ is the atlas's own argument, found in no source at hand. Two misprints are recorded.
+- The table pages of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ were captioned as tables of spheres; they now show group against degree.
+
+## 2026-12-17 — SO(n) up to degree 22
+
+- 39 more groups of $\operatorname{SO}(n)$, $10\le n\le20$, in degrees 15 to 22: from Kachi–Mukai (1999, 2000), Hirato–Kachi–Mukai (2006) and Yang et al. (2026), with
+  the odd components added by the atlas; $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ is derived from Mimura's and Kervaire's groups. No
+  cell up to degree 22 is empty any more.
+- Corrected: $\pi_{22}(\operatorname{SO}(9))$ is twice as large as Mimura's table of 1967 has it. The mistake is recorded with a count of orders,
+  with three mistakes in the tables of Kachi–Mukai.
+
+## 2026-12-17 — No previews on hovering the console
+
+- Resting the pointer on a console button no longer shows another atlas, base or view in the place of the grid, and the code for it is gone
+  (Konrad: more distracting than useful). A click on an atlas still leads to the corresponding cell there. An atlas page loads half a
+  megabyte less.
+
+## 2026-12-17 — The stable groups SU, SO and Sp
+
+- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.36): the stable groups, with Bott's values.
+- New maps: the inclusions $\pi_i(G(n))\to\pi_i(G)$, with their stable range, and the stable J-homomorphism
+  $\pi_i(\operatorname{SO})\to\pi^s_i$ into the classical stable atlas, with Adams's theorems.
+- In the data files (`/data/`) the index $n$ of these rows is the string `"inf"`, also in a cell's address.
+
 ## 2026-12-17 — A page on the progress
 
 - `/progress/`, under About: each atlas has a goal (128 stems for the stable stems), and a bar shows how many of its groups are proved in Lean,
