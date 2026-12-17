@@ -22,7 +22,7 @@ Sizes: S is one or two files, M several, L a theory of its own.
 | # | Goal | Statements | Files | Size | Needs |
 |---|---|---|---|---|---|
 | T1 ✓ | Spheres with a multiplication: the suspension `πᵢ(Sⁿ) → πᵢ₊₁(Sⁿ⁺¹)` is injective for `n = 1, 3, 7`, and splits off | `hopf_edge_suspension_iso`, `hopf_splitting_s4_s8` | new: `HopfBundle.lean`, `HopfSplitting.lean`; `Maps.lean`, `ClassicalUnstable/Rules.lean` | M | – |
-| T2 | The first stem: `πₙ₊₁(Sⁿ) ≅ ℤ/2` | `serre_stem_1`; the cells of stem 1 of the sphere tables, `π₄(S²)`, `toda_stable_stems.k1`, and what follows from `S³` for `SO(3)`, `SO(4)`, `SO(5)`, `Sp(2)` | new: `LoopSphereCup.lean`, `FirstStem.lean` | M to L | – |
+| T2 ✓ | The first stem: `πₙ₊₁(Sⁿ) ≅ ℤ/2` | `serre_stem_1`; the cells of stem 1 of the sphere tables, `π₄(S²)`, `toda_stable_stems.k1`, and what follows from `S³` for `SO(3)`, `SO(4)`, `Sp(2)` | new: `LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean` | M to L | – |
 | T3 | One step past the edge for even spheres | `freudenthal_even_sphere_2n_surjective` | new: `FreudenthalEven.lean` | M | the cup product of T2 |
 | T4 | Serre's theorem: the rational homotopy of spheres | `serre_rational_unstable_zero`, `serre_rational_unstable_q`, `serre_rational_stable_zero` | new: `RationalEilenbergMacLane.lean`, `SerreRational.lean` | L | T2 |
 | T5 | The equivariant Freudenthal theorem (E5) | `c2_freudenthal_iso`, `c2_freudenthal_edge` | new: `EquivariantFreudenthal.lean` | L | – |

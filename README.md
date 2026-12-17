@@ -18,7 +18,7 @@ consistency within and across atlases). `scripts/build_browser_data.py` expands 
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
 every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/`;
-73 are proved (38 classical ones, with TauCeti's theorems and our proofs of Freudenthal's suspension theorem and of the splitting of $\pi_i(S^4)$ and $\pi_i(S^8)$, 20 about the classical groups, eleven over $C_2$, four motivic ones about $\mathbb{G}_m$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
+88 are proved (50 classical ones, with TauCeti's theorems and our proofs of Freudenthal's suspension theorem, of the first stem $\mathbb{Z}/2$ and of the splitting of $\pi_i(S^4)$ and $\pi_i(S^8)$, 23 about the classical groups, eleven over $C_2$, four motivic ones about $\mathbb{G}_m$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
 commits and rebuilds) is live.
 
 ## Quick start

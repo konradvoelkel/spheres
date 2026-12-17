@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: the first stem is $\mathbb{Z}/2$
+
+- `serre_stem_1` is proved: $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$, with the twelve cells of the sphere tables it settles (also $\pi_4(S^2)$ and $\pi^s_1$), and $\pi_4$ of
+  $\operatorname{SO}(3)$, $\operatorname{SO}(4)$, $\operatorname{Sp}(2)$. The group is not zero because the square of the generator of $H^2(\mathbb{CP}^2;\mathbb{F}_2)$ is not zero, while every
+  square in degree two of $\Omega S^3$ is zero (`ProjectivePlane.lean`, `LoopCup.lean`); twice the suspension of the Hopf map is zero by the complex
+  conjugation of $S^3$ (`FirstStem.lean`).
+
 ## 2026-12-17 — Lean: the Hopf fibrations split the homotopy groups of $S^4$ and $S^8$
 
 - `hopf_splitting_s4_s8` is proved: $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$ and $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$. The Hopf map of

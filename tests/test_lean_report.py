@@ -156,9 +156,28 @@ def test_report_counts_agree_with_the_generator() -> None:
     # the splitting by the Hopf fibrations (2026-12-17, lean/AtlasOfSpheres/HopfSplitting.lean)
     hopf = {"hopf_edge_suspension_iso", "hopf_splitting_s4_s8"}
     assert hopf <= {s["key"] for s in edited}
+    # the first stem (2026-12-17, lean/AtlasOfSpheres/FirstStem.lean)
+    stem_one = {
+        "serre_stem_1",
+        "toda_unstable_table.n2_i4",
+        "toda_unstable_table.n3_i4",
+        "toda_unstable_table.n4_i5",
+        "toda_unstable_table.n5_i6",
+        "toda_unstable_table.n6_i7",
+        "toda_unstable_table.n7_i8",
+        "toda_unstable_table.n8_i9",
+        "toda_1962_unstable_tables.n9_i10",
+        "toda_1962_unstable_tables.n10_i11",
+        "toda_1962_unstable_tables.n11_i12",
+        "toda_stable_stems.k1",
+    }
+    assert stem_one <= {s["key"] for s in edited}
     # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/ClassicalGroupsValues.lean)
     groups = {
         "kervaire_1960_so.n3_i2",
+        "kervaire_1960_so.n3_i4",
+        "kervaire_1960_so.n4_i4",
+        "mimura_toda_1964_sp.n2_i4",
         "kervaire_1960_so.n3_i3",
         "kervaire_1960_so.n4_i3",
         "mimura_1967_so.n7_i2",
@@ -184,12 +203,13 @@ def test_report_counts_agree_with_the_generator() -> None:
         for s in edited
         if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
     } == groups
-    assert len(edited) == 32 + sum(map(len, (freudenthal, hopf, groups, c2, gm)))
-    # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), and pi^s_0
+    assert len(edited) == 32 + sum(map(len, (freudenthal, hopf, stem_one, groups, c2, gm)))
+    # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), pi^s_0, pi^s_1
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
         "classical_stable_vanishing",
         "serre_rational_stable_q",
         "toda_stable_stems.k0",
+        "toda_stable_stems.k1",
     }
     assert not REP["audited"]
 
@@ -343,7 +363,7 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     f = tmp_path / "lean" / "AtlasOfSpheres" / "ClassicalStable" / "Tables.lean"
     text = f.read_text(encoding="utf-8")
     block = re.search(
-        r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k3\n",
+        r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k9\n",
         text,
     )
     assert block
@@ -353,14 +373,14 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    audit = {"entries": {"toda_stable_stems.k1": {"classification": "sorry"}}}
+    audit = {"entries": {"toda_stable_stems.k7": {"classification": "sorry"}}}
     rep = R.report(DOM, PLAIN, tmp_path / "lean", audit)
     by = {s["key"]: s for s in rep["statements"]}
-    assert by["toda_stable_stems.k3"]["proof"] == "edited"
-    assert by["toda_stable_stems.k3"]["proof_text"] == "  exact foo"
-    assert "proof_text" not in by["toda_stable_stems.k1"]
-    assert by["toda_stable_stems.k1"]["audit"] == "sorry"
-    assert by["toda_stable_stems.k2"]["audit"] is None
+    assert by["toda_stable_stems.k9"]["proof"] == "edited"
+    assert by["toda_stable_stems.k9"]["proof_text"] == "  exact foo"
+    assert "proof_text" not in by["toda_stable_stems.k7"]
+    assert by["toda_stable_stems.k7"]["audit"] == "sorry"
+    assert by["toda_stable_stems.k8"]["audit"] is None
     assert rep["audited"] and rep["summary"]["audit"] == {"sorry": 1}
     (tmp_path / "lean" / "AtlasOfSpheres" / "Maps.lean").unlink()
     rep = R.report(DOM, PLAIN, tmp_path / "lean")
