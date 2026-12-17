@@ -37,7 +37,7 @@ from typing import Any
 
 from . import terms as T
 from .domain import Domain, Item, Value
-from .kinds import KINDS
+from .kinds import INFTY, KINDS
 
 # base id -> (field term or None, binders)
 BASE_FIELD: dict[str, tuple[str | None, str]] = {
@@ -555,10 +555,17 @@ def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive (SpherePi {n} {i})", comm
 
 
+# the stable group of each: the colimit over n (ClassicalStableGroups.lean), the row n = ∞ (SPEC §13.36)
+STABLE_GROUP_PI = {"SUPi": "SUStablePi", "SOPi": "SOStablePi", "CompactSpPi": "SpStablePi"}
+
+
 def _classical_group(name: str) -> Cell:
-    """π_i of SU(n), SO(n) or Sp(n) at the identity (ClassicalGroups.lean)."""
+    """π_i of SU(n), SO(n) or Sp(n) at the identity (ClassicalGroups.lean), of SU, SO or Sp for n = ∞."""
 
     def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+        if t["n"] == INFTY:
+            i, comm = _degree(s["i"], ctx)
+            return f"Additive ({STABLE_GROUP_PI[name]} {i})", comm
         n = nexpr(t["n"], ctx)
         i, comm = _degree(s["i"], ctx)
         return f"Additive ({name} {n} {i})", comm
