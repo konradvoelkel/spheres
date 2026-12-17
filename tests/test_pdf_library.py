@@ -149,6 +149,14 @@ def test_an_arxiv_number_alone_does_not_identify_a_file() -> None:
     assert shelf.match_arxiv(PREPRINT, {"0" * 64: other}) is None
 
 
+def test_the_version_read_is_the_reference_s_own() -> None:
+    assert shelf.version_read(PREPRINT) == "v2"
+    quoted = "Bibliography from arXiv:2002.00002v4."
+    assert shelf.version_read({**PAPER, "note": quoted}) == ""
+    both = f"{quoted} Read as arXiv v1."
+    assert shelf.version_read({**PREPRINT, "note": both}) == "v1"
+
+
 def test_opens_with_needs_title_and_author_at_the_top() -> None:
     title = PAPER["title"]
     assert shelf.opens_with(facts(f"{title}\nMary Moe"), PAPER)

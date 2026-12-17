@@ -192,9 +192,14 @@ def opens_with(f: dict[str, Any], work: dict[str, Any]) -> bool:
 
 
 def version_read(ref: dict[str, Any]) -> str:
-    """The arXiv version the reference's note says was read ('v4'), or ''."""
-    m = re.search(r"arXiv(?::[\w./-]+?)? ?(v\d+)", ref.get("note") or "")
-    return m[1] if m else ""
+    """The arXiv version the reference's note says was read ('v4'), or ''. A number in the note must be the
+    reference's own: notes also name the paper a bibliography was taken from."""
+    own = norm_arxiv(ref.get("arxiv"))
+    note = ref.get("note") or ""
+    for m in re.finditer(r"arXiv(?::([\w./-]+?))? ?(v\d+)", note):
+        if own and norm_arxiv(m[1]) in ("", own):
+            return m[2]
+    return ""
 
 
 def match_arxiv(ref: dict[str, Any], files: Scan) -> str | None:
