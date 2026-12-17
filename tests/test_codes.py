@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from typing import Any
 
 import pytest
+from atlas.checks import check_all
 from atlas.findings import CODES
-from conftest import ValidateCodes, minimal
+from atlas.loader import format_path
+from conftest import SCHEMA, ValidateCodes, minimal
+from validate_atlas import schema_findings
+
+SCHEMA_JSON = json.loads(SCHEMA.read_text(encoding="utf-8"))
 
 
 def entry(d: dict[str, Any]) -> dict[str, Any]:
@@ -592,6 +598,112 @@ CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     for name, fn in list(globals().items())
     if name.startswith("m_")
 }
+
+
+# ---- the same codes at their other places: code, what is changed, where the finding points
+
+
+def sequence_term(d: dict[str, Any], j: int, **kw: Any) -> None:
+    terms = d["sequences"][0]["terms"]
+    terms[j] = {**terms[j], **kw}
+
+
+def x_sequence_index(d: dict[str, Any]) -> None:
+    sequence(d)
+    sequence_term(d, 0, target={"n": "j"})  # no parameter j
+
+
+def x_sequence_source(d: dict[str, Any]) -> None:
+    sequence(d)
+    sequence_term(d, 0, source={"i": "i +"})
+
+
+def x_sequence_cell(d: dict[str, Any]) -> None:
+    sequence(d)
+    sequence_term(d, 1, source={"k": "i"})  # S^n has pi_i
+
+
+def x_sheaf_pattern(d: dict[str, Any]) -> None:
+    d["vocabularies"]["sheaves"].append(
+        {"id": "X", "latex": "X_{#1}", "plain": "X_#1", "indexed": True}
+    )
+
+
+def x_lean_slot(d: dict[str, Any]) -> None:
+    d["vocabularies"]["symbols"] = [
+        {
+            "id": "X",
+            "plain": "X_#0",
+            "latex": "X_{#0}",
+            "role": "group",
+            "lean": "X #1",
+        }
+    ]
+
+
+def x_base_prime(d: dict[str, Any]) -> None:
+    d["vocabularies"]["bases"][2]["localization"] = {
+        "kind": "completion",
+        "at": 4,
+    }
+
+
+def x_base_parent(d: dict[str, Any]) -> None:
+    d["vocabularies"]["bases"][1]["localization"] = {
+        "kind": "completion",
+        "at": 2,
+    }
+
+
+def x_padic_after_text(d: dict[str, Any]) -> None:
+    cells = d["tables"][0]["cells"]
+    cells[0]["value"] = {"latex": "X", "plain": "some group nobody named"}
+    cells[1]["value"] = {"latex": "\\mathbb{Z}_{2}", "plain": "Z_2"}
+
+
+def x_rational_family(d: dict[str, Any]) -> None:
+    d["families"][0].update(
+        localization={"kind": "rationalization"},
+        value={"latex": "\\mathbb{Z}/@{q}", "plain": "Z/@{q}"},
+    )
+
+
+def x_map_property(d: dict[str, Any]) -> None:
+    d["map_rules"][0].update(
+        property="nonzero", localization={"kind": "completion", "at": 2}
+    )
+
+
+ELSEWHERE: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
+    ("E050", x_sequence_index, "sequences[seq].terms[0].target.n"),
+    ("E050", x_sequence_source, "sequences[seq].terms[0].source.i"),
+    ("E025", x_sequence_cell, "sequences[seq].terms[1]"),
+    ("E053", x_sheaf_pattern, "vocabularies.sheaves[X]"),
+    ("E053", x_lean_slot, "vocabularies.symbols[X].lean"),
+    ("E034", x_base_prime, "vocabularies.bases[integral].localization"),
+    ("E034", x_base_parent, "vocabularies.bases[C].localization"),
+    ("E035", x_padic_after_text, "tables[tab].cells[1].value"),
+    ("E037", x_rational_family, "families[line].value"),
+    ("E081", x_map_property, "map_rules[freud].localization"),
+]
+
+
+@pytest.mark.parametrize(
+    ("code", "change", "where"),
+    ELSEWHERE,
+    ids=lambda x: getattr(x, "__name__", None),
+)
+def test_code_at_its_place(
+    code: str, change: Callable[[dict[str, Any]], None], where: str
+) -> None:
+    """The finding points at the place that is wrong, and nothing else is of this code."""
+    d = minimal()
+    change(d)
+    found = [
+        (x.code, format_path(d, x.path))
+        for x in (schema_findings(d, SCHEMA_JSON) or check_all(d))
+    ]
+    assert [p for c, p in found if c == code] == [where], found
 
 
 def test_every_code_has_a_case() -> None:

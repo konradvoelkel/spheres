@@ -26,7 +26,7 @@ import status_numbers
 import sync_lean_stubs
 from atlas import contrib
 from atlas.domain import LEVELS
-from atlas.loader import to_plain, yaml_rt
+from atlas.loader import load_plain, to_plain, yaml_rt
 from literature.names import norm_arxiv
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
@@ -131,7 +131,7 @@ def reference_index(plain: Mapping[str, Any]) -> str:
 
 def load_context(root: Path) -> Context:
     text = (root / ATLAS).read_text(encoding="utf-8")
-    plain = to_plain(yaml_rt().load(text))
+    plain = load_plain(text)
     vocab = {
         "atlases": [
             {k: a.get(k) for k in ("id", "name", "kind") if k in a}
@@ -744,7 +744,7 @@ def write_tree(root: Path, atlas_text: str, log: str) -> list[str]:
     that changed."""
     before = tracked_files(root)
     (root / ATLAS).write_text(atlas_text, encoding="utf-8")
-    plain = to_plain(yaml_rt().load(atlas_text))
+    plain = load_plain(atlas_text)
     if (root / "lean/AtlasOfSpheres.lean").exists():
         try:
             sync_lean_stubs.generate(root, plain)

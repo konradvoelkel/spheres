@@ -8,13 +8,12 @@ from typing import Any
 
 import pytest
 from atlas import domain, lean_report, progress
-from atlas.loader import load_rt, to_plain
-from conftest import ROOT
+from conftest import ROOT, real_plain
 
 
 @pytest.fixture(scope="module")
 def records() -> dict[str, dict[str, Any]]:
-    plain = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
+    plain = real_plain()
     shown = [dict(a["display"]) for a in plain["atlases"]]
     lean = lean_report.report(domain.build(plain), plain, Path(ROOT / "lean"))
     out = progress.report(plain, lean)

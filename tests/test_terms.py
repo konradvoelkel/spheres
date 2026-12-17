@@ -47,31 +47,21 @@ def test_every_value_in_the_atlas_is_a_term_and_round_trips(
 @pytest.mark.parametrize(
     ("a", "b"),
     [
-        ("Z/24 + Z/3", "Z/8 + Z/3 + Z/3"),
-        ("(Z/2)^2", "Z/2 + Z/2"),
-        ("Z/6", "Z/2 + Z/3"),
-        ("Z + Z/2", "Z/2 + Z"),
-        ("(Z + Z/4)/2", "Z/2 + Z/2"),
-        ("Z/4/6", "Z/2"),
         ("0 . Z/2", "Z/2"),
         ("Z/3 . 0", "Z/3"),
         ("K^MW_0", "GW"),
         ("K^MW_-2", "W"),
         ("K^M_3/2 + mu_24", "mu_24 + K^M_3/2"),
-        ("Z + 0", "Z"),
     ],
 )
 def test_equal(a: str, b: str, atlas: Atlas) -> None:
+    """Only what has a symbol or an extension: test_contracts compares every finitely generated group."""
     assert T.compare(nf(a, atlas), nf(b, atlas)) == "equal"
 
 
 @pytest.mark.parametrize(
     ("a", "b", "how"),
     [
-        ("Z/24", "Z/12", "different"),
-        ("Z", "Z/2", "different"),
-        ("Z/4", "Z/2 + Z/2", "different"),
-        ("0", "Z/2", "different"),
         ("Z", "GW", "incomparable"),
         ("Z + GW", "Z/2 + GW", "incomparable"),
         ("F_5 . GW^3_4", "F_5 + GW^3_4", "incomparable"),
@@ -178,32 +168,19 @@ def test_z_l_is_the_completion_of_z(atlas: Atlas) -> None:
 @pytest.mark.parametrize(
     ("a", "b"),
     [
-        ("(0)^_l", "0"),  # 0 -> 0
-        ("(Z)^_l", "Z_l"),  # Z -> Z_l
-        ("(Z/12 + Z/2)^_l", "(Z/12)^_l + (Z/2)^_l"),  # + distributes
-        ("(Z/12)^_l", "(Z/4)^_l + (Z/3)^_l"),  # primary parts
-        ("((Z/2)^2)^_l", "(Z/2)^_l + (Z/2)^_l"),
-        ("((Z/12)^_l)^_l", "(Z/12)^_l"),  # idempotent
-        ("(Z_l + Z/2)^_l", "Z_l + (Z/2)^_l"),
-        ("Z_l/12", "(Z/12)^_l"),  # Z_l (x) Z/n
-        ("(Z/8)^_l/2", "(Z/2)^_l"),
         ("(K^MW_0)^_l", "(GW)^_l"),
         ("(GW + Z)^_l", "Z_l + (GW)^_l"),
         ("Z_l . Z", "Z_l + Z"),  # a free quotient splits
     ],
 )
 def test_completion_normal_form(a: str, b: str, atlas: Atlas) -> None:
+    """Only what has a symbol or an extension: test_contracts compares every finitely generated group."""
     assert T.compare(nf(a, atlas), nf(b, atlas)) == "equal"
 
 
 @pytest.mark.parametrize(
     ("a", "b", "how"),
     [
-        ("Z_l", "Z", "different"),
-        ("(Z/3)^_l", "0", "different"),  # differs for l = 3
-        ("(Z/3)^_l", "Z/3", "different"),  # differs for l != 3
-        ("(Z/12)^_l", "(Z/4)^_l", "different"),
-        ("(Z/2)^_l + (Z/2)^_l", "(Z/4)^_l", "different"),
         ("(GW)^_l", "Z_l", "incomparable"),
         ("Z/2 . Z_l", "Z/2 + Z_l", "incomparable"),  # Z_l is not free
         ("(?)^_l", "Z_l", "open"),

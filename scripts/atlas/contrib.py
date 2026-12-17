@@ -25,7 +25,7 @@ import deal
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from ruamel.yaml.error import YAMLError
 
-from .loader import to_plain, yaml_rt
+from .loader import load_plain, yaml_rt
 
 COLLECTIONS = (
     "entries",
@@ -136,8 +136,8 @@ def verified_items(contribution_text: str) -> list[tuple[str, str]]:
 
 def _untouched_keep_values(atlas_text: str, result: Result) -> bool:
     """Items the contribution does not name are the same after applying it."""
-    before = to_plain(yaml_rt().load(atlas_text))
-    after = to_plain(yaml_rt().load(result.text))
+    before = load_plain(atlas_text)
+    after = load_plain(result.text)
     named = {(coll, iid) for _, coll, iid in result.applied}
     for coll in COLLECTIONS:
         old = {

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import deal
-from atlas.loader import to_plain, yaml_rt
+from atlas.loader import load_plain
 from ruamel.yaml import YAML
 
 from . import gate
@@ -161,7 +161,7 @@ def gate_data_files() -> tuple[str, ...]:
 def _old_items_of(text: str | None) -> dict[tuple[str, str], Any]:
     if text is None:
         return {}
-    return dict(_old_items(to_plain(yaml_rt().load(text))))
+    return dict(_old_items(load_plain(text)))
 
 
 @dataclass(frozen=True)

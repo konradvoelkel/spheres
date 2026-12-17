@@ -15,7 +15,6 @@ from fractions import Fraction
 from functools import cache, lru_cache
 from math import comb, gcd, isqrt
 from math import factorial as _factorial
-from typing import Any
 
 import deal
 
@@ -254,52 +253,3 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
 
         return cmp
     raise ExprError(f"cannot evaluate {type(n).__name__}")
-
-
-def _eval(n: ast.AST, env: Mapping[str, int]) -> Any:
-    if isinstance(n, ast.Constant):
-        return n.value
-    if isinstance(n, ast.Name):
-        return env[n.id]
-    if isinstance(n, ast.BinOp):
-        return _BIN[type(n.op)](_eval(n.left, env), _eval(n.right, env))
-    if isinstance(n, ast.UnaryOp):
-        v = _eval(n.operand, env)
-        return -v if isinstance(n.op, ast.USub) else (not v)
-    if isinstance(n, ast.BoolOp):
-        if isinstance(n.op, ast.And):
-            return all(_eval(v, env) for v in n.values)
-        return any(_eval(v, env) for v in n.values)
-    if isinstance(n, ast.Call):
-        assert isinstance(n.func, ast.Name), (
-            "_check admits named functions only"
-        )
-        return FUNCS[n.func.id](int(_eval(n.args[0], env)))
-    if isinstance(n, ast.Compare):
-        left = _eval(n.left, env)
-        for op, c in zip(n.ops, n.comparators, strict=True):
-            right = _eval(c, env)
-            if not _CMP[type(op)](left, right):
-                return False
-            left = right
-        return True
-    raise ExprError(f"cannot evaluate {type(n).__name__}")
-
-
-def coords(p: int, q: int, a: int, b: int) -> dict[str, int]:
-    """All coordinate names of SPEC §1.3 for pi_{a,b}(S^{p,q})."""
-    s, k, t = p - q, a - p, b - q
-    return {
-        "p": p,
-        "q": q,
-        "a": a,
-        "b": b,
-        "s": s,
-        "w": q,
-        "k": k,
-        "t": t,
-        "m": k - t,
-    }
-
-
-CELL_NAMES = frozenset({"p", "q", "a", "b", "s", "w", "k", "t", "m"})

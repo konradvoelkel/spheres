@@ -1,0 +1,206 @@
+"""The index rules of every atlas kind (scripts/atlas/kinds.py) against cells worked out by hand.
+
+Each kind has one cell whose indices are all different, so that an exchanged or wrongly signed index shows; the numbers
+come from the definitions in SPEC §1.1-1.3 and §13, not from the code."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from atlas.kinds import GROUPS, INFTY, KINDS, MAPS, transform
+
+MOT: Any = ({"p": 5, "q": 2}, {"a": 9, "b": 3})
+MOT_AT = {"p": 5, "q": 2, "a": 9, "b": 3, "s": 3, "w": 2, "k": 4, "t": 1}
+STAB: Any = ({}, {"s": 7, "w": 3})
+CL: Any = ({"n": 4}, {"i": 7})
+SO_INF: Any = ({"n": INFTY}, {"i": 7})
+
+# kind: a cell, its coordinates, where each view of the grid puts it (x, y), the sphere and the group in LaTeX
+CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
+    "motivic_unstable": (
+        MOT,
+        {**MOT_AT, "m": 3},
+        {"mw": (3, 1), "top": (4, 1)},
+        "S^{5,2}",
+        r"\pi_{9,3}(S^{5,2})",
+    ),
+    "motivic_stable": (
+        STAB,
+        {"s": 7, "w": 3, "m": 4},
+        {"mw": (4, 3), "top": (7, 3)},
+        r"\mathbb{1}",
+        r"\pi_{7,3}(\mathbb{1})",
+    ),
+    "classical_unstable": (
+        CL,
+        {"n": 4, "i": 7, "k": 3},
+        {"stem": (3, 4)},
+        "S^{4}",
+        r"\pi_{7}(S^{4})",
+    ),
+    "classical_stable": (
+        ({}, {"k": 3}),
+        {"k": 3, "row": 0},
+        {"stem": (3, 0)},
+        r"\mathbb{S}",
+        r"\pi^s_{3}",
+    ),
+    "eta_periodic": (
+        ({}, {"m": 3}),
+        {"m": 3, "row": 0},
+        {"stem": (3, 0)},
+        r"\mathbb{1}[\eta^{-1}]",
+        r"\pi_{3}(\mathbb{1}[\eta^{-1}])",
+    ),
+    "c2_unstable": (
+        MOT,
+        {**MOT_AT, "m": 3},
+        {"mw": (3, 1), "top": (4, 1)},
+        r"S^{3+2\sigma}",
+        r"\pi^{C_2}_{6+3\sigma}(S^{3+2\sigma})",
+    ),
+    "c2_stable": (
+        STAB,
+        {"s": 7, "w": 3, "m": 4},
+        {"mw": (4, 3), "top": (7, 3)},
+        r"\mathbb{S}_{C_2}",
+        r"\pi^{C_2}_{7,3}",
+    ),
+    "etale": (
+        CL,
+        {"n": 4, "i": 7, "k": 3},
+        {"stem": (3, 4)},
+        r"(S^{4})^\wedge_\ell",
+        r"\pi_{7}((S^{4})^\wedge_\ell)",
+    ),
+    **{
+        kind: (
+            CL,
+            {"n": 4, "i": 7},
+            {"rank": (7, 4)},
+            f"\\operatorname{{{name}}}(4)",
+            f"\\pi_{{7}}(\\operatorname{{{name}}}(4))",
+        )
+        for kind, name in [
+            ("classical_su", "SU"),
+            ("classical_so", "SO"),
+            ("classical_sp", "Sp"),
+        ]
+    },
+}
+
+
+@pytest.mark.parametrize("kind", sorted(KINDS))
+def test_a_cell_of_each_kind(kind: str) -> None:
+    (t, s), coords, places, sphere, group = CELLS[kind]
+    k = KINDS[kind]
+    assert k.coords(t, s) == coords
+    assert {m: tuple(coords[c] for c in k.modes[m]) for m in k.modes} == places
+    assert (k.sphere_tex(t), k.group_tex(t, s)) == (sphere, group)
+    assert k.vanishing_names == set(coords) - {"row"}
+    # a page per sphere where the sphere has two indices, one table for all spheres otherwise
+    assert k.paged == (len(t) == 2)
+
+
+# S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §1.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
+EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
+    ("p", "q", "a", "b"): (
+        [(1, 0, 0, 0), (1, 1, 0, 0), (2, 1, 1, 1)],
+        [
+            (0, 0, 1, 0),
+            (1, 2, 1, 0),
+            (1, -1, 1, 0),
+            (2, 1, 0, 1),
+            (2, 1, 1, -1),
+            (2, 1, -1, -1),
+        ],
+    ),
+    ("n", "i"): ([(1, 0), (1, 1), (2, 0)], [(0, 1), (0, 0), (1, -1)]),
+    ("s", "w"): ([(-3, -5), (0, 0), (2, 7)], []),
+    ("k",): ([(-2,), (0,)], []),
+    ("m",): ([(-2,), (0,)], []),
+}
+
+
+@pytest.mark.parametrize("kind", sorted(KINDS))
+def test_which_cells_exist(kind: str) -> None:
+    k = KINDS[kind]
+    exist, not_there = EDGES[(*k.target, *k.source)]
+
+    def valid(v: tuple[int, ...]) -> bool:
+        n = len(k.target)
+        return k.valid(
+            dict(zip(k.target, v[:n], strict=True)),
+            dict(zip(k.source, v[n:], strict=True)),
+        )
+
+    assert [v for v in exist if not valid(v)] == []
+    assert [v for v in not_there if valid(v)] == []
+
+
+@pytest.mark.parametrize(
+    ("p", "q", "tex"),
+    [
+        (2, 0, "S^{2}"),
+        (1, 1, r"S^{\sigma}"),
+        (2, 1, r"S^{1+\sigma}"),
+        (3, 3, r"S^{3\sigma}"),
+    ],
+)
+def test_representation_spheres(p: int, q: int, tex: str) -> None:
+    assert KINDS["c2_unstable"].sphere_tex({"p": p, "q": q}) == tex
+
+
+# where each map sends the cell above
+IMAGES: dict[tuple[str, str], Any] = {
+    ("complex_betti", "motivic_unstable"): ({"n": 5}, {"i": 9}),
+    ("complex_betti", "motivic_stable"): ({}, {"k": 7}),
+    ("real_betti", "motivic_unstable"): ({"n": 3}, {"i": 6}),
+    ("real_betti", "motivic_stable"): ({}, {"k": 4}),
+    ("c2_betti", "motivic_unstable"): MOT,
+    ("c2_betti", "motivic_stable"): STAB,
+    ("etale", "motivic_unstable"): ({"n": 5}, {"i": 9}),
+    ("eta_periodization", "motivic_stable"): ({}, {"m": 4}),
+    ("stabilization", "motivic_unstable"): ({}, {"s": 4, "w": 1}),
+    ("stabilization", "c2_unstable"): ({}, {"s": 4, "w": 1}),
+    ("stabilization", "classical_unstable"): ({}, {"k": 3}),
+    ("fixed_points", "c2_unstable"): ({"n": 3}, {"i": 6}),
+    ("fixed_points", "c2_stable"): ({}, {"k": 4}),
+    ("underlying", "c2_unstable"): ({"n": 5}, {"i": 9}),
+    ("underlying", "c2_stable"): ({}, {"k": 7}),
+    ("completion", "classical_unstable"): CL,
+    # SU(4) acts on S^7, SO(4) on S^3, Sp(4) on S^15; J: pi_7(SO(4)) -> pi_11(S^4); Spin(6) = SU(4)
+    ("evaluation", "classical_su"): ({"n": 7}, {"i": 7}),
+    ("evaluation", "classical_so"): ({"n": 3}, {"i": 7}),
+    ("evaluation", "classical_sp"): ({"n": 15}, {"i": 7}),
+    ("j_homomorphism", "classical_so"): ({"n": 4}, {"i": 11}),
+    ("covering", "classical_su"): ({"n": 6}, {"i": 7}),
+    ("covering", "classical_sp"): None,  # Spin(m) = Sp(n) for n <= 2 only
+    ("stable_j_homomorphism", "classical_so"): None,  # from n = ∞ only
+    **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},
+}
+# ... and the cells on which the maps of the groups behave differently
+MORE: list[tuple[str, str, Any, Any]] = [
+    ("covering", "classical_sp", ({"n": 1}, {"i": 7}), ({"n": 3}, {"i": 7})),
+    ("covering", "classical_sp", ({"n": 2}, {"i": 7}), ({"n": 5}, {"i": 7})),
+    ("covering", "classical_su", ({"n": 3}, {"i": 7}), None),
+    ("stable_j_homomorphism", "classical_so", SO_INF, ({}, {"k": 7})),
+    ("j_homomorphism", "classical_so", SO_INF, None),
+    ("evaluation", "classical_so", SO_INF, None),
+    ("stabilization", "classical_so", SO_INF, None),
+]
+
+
+def test_every_map_has_a_case() -> None:
+    assert set(IMAGES) == set(MAPS)
+
+
+@pytest.mark.parametrize(
+    ("map_kind", "kind", "cell", "image"),
+    [(m, k, CELLS[k][0], out) for (m, k), out in IMAGES.items()] + MORE,
+)
+def test_where_a_map_sends_a_cell(
+    map_kind: str, kind: str, cell: Any, image: Any
+) -> None:
+    assert transform(map_kind, kind, MAPS[map_kind, kind][0], *cell) == image

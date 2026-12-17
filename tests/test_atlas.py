@@ -12,7 +12,7 @@ from atlas.candidates import Candidate, Table
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, Idx, cell_key, transform
 from atlas.model import Atlas
-from conftest import ATLAS, ROOT, SCHEMA, real_atlas, real_plain, real_table
+from conftest import ROOT, SCHEMA, real_atlas, real_plain, real_table
 
 
 @pytest.fixture(scope="module")
@@ -40,35 +40,6 @@ def pick(
 
 def mot(p: int, q: int, a: int, b: int) -> tuple[Idx, Idx]:
     return {"p": p, "q": q}, {"a": a, "b": b}
-
-
-def test_atlas_validates_strict() -> None:
-    r = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "scripts/validate_atlas.py"),
-            str(ATLAS),
-            str(SCHEMA),
-            "--strict",
-        ],
-        capture_output=True,
-        text=True,
-    )
-    assert r.returncode == 0, r.stdout + r.stderr
-
-
-def test_atlas_is_canonical() -> None:
-    r = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "scripts/fmt_atlas.py"),
-            "--check",
-            str(ATLAS),
-        ],
-        capture_output=True,
-        text=True,
-    )
-    assert r.returncode == 0, r.stdout + r.stderr
 
 
 def test_cli_exit_codes(tmp_path: Path) -> None:

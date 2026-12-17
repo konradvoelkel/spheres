@@ -6,7 +6,8 @@ and expressions that Hypothesis generates over the atlas's own vocabulary.
 
 from __future__ import annotations
 
-import contextlib
+import itertools
+import math
 import random
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import GROUPS, INFTY, KINDS, MAPS, transform
 from conftest import real_atlas
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, event, given, settings
 from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +86,93 @@ def grow_split(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
 known = st.recursive(
     st.one_of(st.just(T.Zero()), st.just(T.Int())), grow_split, max_leaves=8
 )
+
+
+# The groups the known terms stand for, worked out without atlas.terms: the orders of cyclic summands (0 for Z), the
+# integral ones and the l-adically completed ones. Two finite lists give isomorphic groups exactly when every Z/m
+# receives equally many homomorphisms from them.
+Orders = tuple[list[int], list[int]]
+few = st.sampled_from([1, 2, 3, 4, 6, 8, 12, 24])
+
+
+def grow_few(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
+    """Few orders, so that two drawn groups are often isomorphic."""
+    return st.one_of(
+        st.lists(child, min_size=2, max_size=3).map(
+            lambda ps: T.Sum(tuple(ps))
+        ),
+        st.builds(T.Quot, child, few),
+        st.builds(T.Pow, child, st.integers(min_value=0, max_value=2)),
+        st.builds(T.Compl, child),
+    )
+
+
+cyclic = st.one_of(
+    st.just(T.Zero()),
+    st.just(T.Int()),
+    few.map(lambda n: T.Quot(T.Int(), n)),
+)
+groups = st.recursive(cyclic, grow_few, max_leaves=4)
+
+
+def orders(t: T.Term) -> Orders:
+    match t:
+        case T.Zero():
+            return [], []
+        case T.Int():
+            return [0], []
+        case T.Quot(base, int(n)):
+            a, c = orders(base)
+            return [math.gcd(x, n) for x in a], [math.gcd(x, n) for x in c]
+        case T.Compl(base):
+            a, c = orders(base)
+            return [], a + c
+        case T.Pow(base, k):
+            a, c = orders(base)
+            return a * k, c * k
+        case T.Sum(parts):
+            each = [orders(p) for p in parts]
+            return [x for a, _ in each for x in a], [
+                x for _, c in each for x in c
+            ]
+    raise AssertionError(t)
+
+
+def isomorphic(a: list[int], b: list[int]) -> bool:
+    def homs(to: int, xs: list[int]) -> int:
+        return math.prod(math.gcd(x, to) for x in xs)
+
+    # every prime power that can occur, and 5 for the rank: it divides no order
+    return all(homs(m, a) == homs(m, b) for m in (2, 4, 8, 3, 5))
+
+
+@settings(FAST, max_examples=600)
+@given(groups, groups)
+def test_compare_decides_isomorphism(a: T.Term, b: T.Term) -> None:
+    (a0, a1), (b0, b1) = orders(a), orders(b)
+    same = isomorphic(a0, b0) and isomorphic(a1, b1)
+    event("isomorphic" if same else "not isomorphic")
+    how = T.compare(T.normalize(a, VOC), T.normalize(b, VOC))
+    assert how == ("equal" if same else "different")
+
+
+@FAST
+@given(groups)
+def test_the_forms_shown_in_a_cell_are_the_same_group(t: T.Term) -> None:
+    want = orders(t)
+    tidy = T.tidy(t)
+    assert all(
+        isomorphic(x, y) for x, y in zip(orders(tidy), want, strict=True)
+    )
+    assert T.tidy(tidy) == tidy
+    short = T.invariant_factors(t)
+    if short is not None:
+        # each order divides the one before, and that is shorter than what it replaces
+        integral, completed = orders(short)
+        assert isomorphic(integral, want[0]) and not completed
+        finite = [x for x in integral if x]
+        assert all(x % y == 0 for x, y in itertools.pairwise(finite))
+        assert len(T.render_plain(short, VOC)) < len(T.render_plain(tidy, VOC))
 
 
 @FAST
@@ -181,9 +269,17 @@ exprs = st.recursive(
         st.tuples(c, st.sampled_from(["+", "-", "*", "%"]), c).map(
             lambda x: f"({x[0]} {x[1]} {x[2]})"
         ),
-        st.tuples(c, st.sampled_from(["<", "<=", "==", "!=", ">"]), c).map(
-            lambda x: f"({x[0]} {x[1]} {x[2]})"
+        st.tuples(
+            c, st.sampled_from(["<", "<=", "==", "!=", ">", ">="]), c
+        ).map(lambda x: f"({x[0]} {x[1]} {x[2]})"),
+        # a chain, the connectives, division by a constant
+        st.tuples(c, c, c).map(lambda x: f"({x[0]} < {x[1]} <= {x[2]})"),
+        # between conditions: `3 and 4` is 4 in Python, true here
+        st.tuples(c, st.sampled_from(["and", "or"]), c).map(
+            lambda x: f"({x[0]} != 0 {x[1]} {x[2]} != 0)"
         ),
+        c.map(lambda x: f"(not {x})"),
+        st.tuples(c, st.integers(1, 3)).map(lambda x: f"({x[0]} // {x[1]})"),
     ),
     max_leaves=6,
 )
@@ -191,13 +287,18 @@ exprs = st.recursive(
 
 @FAST
 @given(exprs, st.dictionaries(st.sampled_from(NAMES), small))
-def test_compiled_expressions_read_only_allowed_names(
+def test_compiled_expressions_mean_what_python_means(
     src: str, env: dict[str, int]
 ) -> None:
     f = compile_expr(src, frozenset(NAMES))  # the contract checks the names
     full = {n: env.get(n, 1) for n in NAMES}
-    with contextlib.suppress(ZeroDivisionError):
-        f(full)
+    try:
+        want = eval(src, {"__builtins__": {}}, full)
+    except ZeroDivisionError:
+        with pytest.raises(ZeroDivisionError):
+            f(full)
+    else:
+        assert f(full) == want
 
 
 @given(st.sampled_from(["__import__('os')", "x.y", "f(1)", "[1]", "1.5"]))

@@ -467,7 +467,7 @@ def _localized_values(
 
 def _is_rational(A: Atlas, t: T.Term, P: Path) -> Findings:
     try:
-        nf = T.normalize(T.instantiate(t, _ones(t)), A.voc)
+        nf = T.normalize(T.instantiate(t, _sample(t)), A.voc)
     except (T.TermError, ExprError, KeyError):
         return
     if nf.rank or nf.torsion or nf.padic or nf.lrank or nf.ltorsion:
@@ -478,8 +478,9 @@ def _is_rational(A: Atlas, t: T.Term, P: Path) -> Findings:
         )
 
 
-def _ones(t: T.Term) -> dict[str, int]:
-    """An environment giving 1 to every name of a family's templates in t (to read its shape)."""
+def _sample(t: T.Term) -> dict[str, int]:
+    """An environment giving 5 to every name of a family's templates in t, to read its shape (with 1 a `Z/@{n}` would
+    be 0)."""
     indices: list[T.Index] = []
     for x in T.subterms(t):
         if isinstance(x, T.Sym):
@@ -487,7 +488,7 @@ def _ones(t: T.Term) -> dict[str, int]:
         elif isinstance(x, T.Quot):
             indices.append(x.n)
     templates = " ".join(i for i in indices if isinstance(i, str))
-    return dict.fromkeys(re.findall(r"[A-Za-z_]\w*", templates), 1)
+    return dict.fromkeys(re.findall(r"[A-Za-z_]\w*", templates), 5)
 
 
 def _map_localization(it: dict[str, Any], P: Path) -> Findings:
