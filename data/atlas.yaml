@@ -4497,7 +4497,8 @@ references:
     venue: Journal of the Faculty of Science, Shinshu University
     volume: '3'
     pages: 13–33
-    note: Not read; the bibliography and the theorem number are from arXiv:2610.28447v4. The 2-primary groups in degrees 15 and 16.
+    note: >-
+      Read on the page images of the scan (pp. 13–33): Proposition 2.1 (degree 15, p. 16) and Proposition 4.1 (degree 16, pp. 24–25), the proofs of the cases $R_{10}$, $R_{15}$, $R_{16}$ (pp. 28–32) looked at. The paper treats the degrees 15 and 16 only, all groups 2-primary; the introduction also announces degree 17, which the paper does not contain.
   - id: KachiNagoya1968
     type: article
     authors: [Hideyuki Kachi]
@@ -17539,12 +17540,13 @@ tables:
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2 and π_15(Spin(9)) = Z + (Z/2)³'}
       - {ref: Kervaire1960, locator: 'p. 161, the table, r = 4, m = 8s + 3', note: 'π_15(SO(11)) = Z + Z/2'}
+      - {ref: Kachi1968, locator: 'Proposition 2.1 (p. 16)', role: confirmation, note: 'π_15(R_10:2) = Z + Z_2 + Z_2, and the 2-primary groups of R_n for the other n in the table of this degree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968) determined the 2-primary groups in degrees 15 and 16 (so the survey in arXiv:2610.28447v4, Table 1.1); that paper is not at hand, and Kachi–Mukai (1999), which starts in degree 16, does not restate them.
+        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968), Proposition 2.1 (p. 16), read on the page image, has $\pi_{15}(R_{10}:2)=\mathbb{Z}+\mathbb{Z}_2+\mathbb{Z}_2$ (with $\mathbb{Z}$ for $\mathbb{Z}_{(2)}$), which agrees; he does not state the integral group, and the odd part is not in his paper.
     added: '2026-12-17'
     cells:
       - {target: {n: 10}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
@@ -17557,12 +17559,12 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_{16}(\operatorname{SO}(n))$ for $n=10,11$, $\pi_{17}(\operatorname{SO}(n))$ for $10\leq n\leq12$ and $\pi_{18}(\operatorname{SO}(n))$ for $10\leq n\leq13$, where $\operatorname{SO}(n)$ is written $R_n$. The tables at the end of the paper give the integral groups. Its Theorems 1 and 2 prove the 2-primary components in degrees $17$ and $18$, with generators; those in degree $16$ are from Kachi (1968), and the odd components are stated without proof.
+      $\pi_{16}(\operatorname{SO}(n))$ for $n=10,11$, $\pi_{17}(\operatorname{SO}(n))$ for $10\leq n\leq12$ and $\pi_{18}(\operatorname{SO}(n))$ for $10\leq n\leq13$, where $\operatorname{SO}(n)$ is written $R_n$. The tables at the end of the paper give the integral groups. Its Theorems 1 and 2 prove the 2-primary components in degrees $17$ and $18$, with generators; those in degree $16$ are from Kachi (1968), which agrees with them for $n=10,11$, and the odd components are stated without proof.
     techniques: []
     citations:
       - {ref: KachiMukai1999, locator: 'Remark 1 (p. 343) and the tables (p. 344)', role: original, note: 'the integral groups in degrees 16 to 18 for 3 ≤ n ≤ 20'}
       - {ref: KachiMukai1999, locator: 'Theorems 1 (iii) (p. 328) and 2 (iii), (iv) (pp. 328–329)', note: 'the 2-primary components in degrees 17 and 18, with generators'}
-      - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups in degree 16; locator as given by Yang et al.; not read', second_hand: true}
+      - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups of $\pi_{16}(R_n)$, $n\leq17$ and $n\geq18$ (pp. 24–25); read on the page image'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(8.21) (v4, p. 79), §5.6 (p. 45)', role: confirmation, note: 'the 2-primary parts of π_16(SO(10)) and π_18(SO(13)), restated'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd components: at odd primes SO(2m+1) has the groups of Sp(m), and SO(2m+2) those of SO(2m+1) × S^(2m+1)'}
     verification:
@@ -27048,6 +27050,7 @@ errata:
         $\operatorname{Sp}(2)$ covers $\operatorname{SO}(5)$, and Mimura and Toda have two summands. Eight are impossible: in the fibre sequence of $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group lies between a quotient of $\pi_{16}(S^3)=\mathbb{Z}/6$ and a subgroup of $\pi_{16}(S^7)=(\mathbb{Z}/2)^4$.
       by:
         - {ref: MimuraToda1964, locator: '§1, the table (p. 217)'}
+        - {ref: Kachi1968, locator: 'Proposition 4.1 (p. 24)'}
     atlas_choice: >-
       The cell has $(\mathbb{Z}/2)^2$, from `mimura_toda_1964_sp` through the covering.
     verification:
@@ -27055,7 +27058,7 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        The table read on the page image at high resolution.
+        The table read on the page image at high resolution. Kachi (1968), Proposition 4.1 (p. 24), read on the page image, has $\pi_{16}(R_5:2)=\mathbb{Z}_2+\mathbb{Z}_2$ as well.
     added: '2026-12-17'
   - id: kachi_mukai_2000_so5_table
     kind: misprint

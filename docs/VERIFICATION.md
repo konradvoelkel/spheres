@@ -4706,3 +4706,11 @@ Kachi–Mimura 1999 (Proc. Japan Acad. 75A, pp. 47–48), Theorem 1, the four ta
 except $E_6$ in degrees 11 and 15 (printed 0; rank 1 by the exponents and by $E_6\simeq_{(3)}F_4\times B_2(9,17)$, erratum `kachi_mimura_1999_e6_degrees_11_15`); the
 3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) equal the table cell by cell (script, no mismatch). Cells the paper leaves empty
 ($F_4$, $E_6$ from 35, $E_7$ from 34) or prints as "9 or 3" ($\pi_{26}(E_7:3)$) are not entered.
+
+## Log, 2026-12-17 (Claude, Kachi 1968, Shinshu)
+
+Kachi, On the homotopy groups of rotation groups $R_n$ (J. Fac. Sci. Shinshu Univ. 3, 13–33), read on the page images: Proposition 2.1 (degree 15, p. 16) and Proposition 4.1
+(degree 16, pp. 24–25); the proofs for $R_{10}$, $R_{15}$, $R_{16}$ (pp. 28–32) were looked at. The paper treats degrees 15 and 16 only (the introduction also names 17). Compared with
+the atlas, 2-primary part by 2-primary part: $\pi_{15}(R_n)$ for $n=7,9,10,11,12,13,14,15,16$ and $\pi_{16}(R_n)$ for $n=5,7,9,10,\dots,17$ agree (with $\mathbb{Z}_2^k$ against $(\mathbb{Z}/2)^k$ and
+$\mathbb{Z}$ for $\mathbb{Z}_{(2)}$); no disagreement. `so_degree_15` and `kachi_mukai_1999_so` now cite it as a read source (the second-hand flag is gone), and it also gives
+$\pi_{16}(R_5:2)=\mathbb{Z}_2+\mathbb{Z}_2$, the value of erratum `kachi_mukai_1999_so5_table`.
