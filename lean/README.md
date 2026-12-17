@@ -67,6 +67,8 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
 | `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
+| `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 | `EquivariantSignRow.lean` | E4b for `q = 1`: the reflection `flipFirst` of determinant `-1`, the action of `-1 ∈ C₂` on `S^{(p-1)+σ}` read as `S^p`, the underlying class of the image of `signFiberMap` is the square of the loop's class, exactness of the fixed-point map there (`evalSouth_succ_eq_one_iff`, in every degree `b`, for E4b with `q ≥ 2`), and `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` (`c2_row_one`, used by `c2_sign_suspended_self_maps`) |

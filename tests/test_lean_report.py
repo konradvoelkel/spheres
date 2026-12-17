@@ -153,6 +153,9 @@ def test_report_counts_agree_with_the_generator() -> None:
         "toda_stable_stems.k0",
     }
     assert freudenthal <= {s["key"] for s in edited}
+    # the splitting by the Hopf fibrations (2026-12-17, lean/AtlasOfSpheres/HopfSplitting.lean)
+    hopf = {"hopf_edge_suspension_iso", "hopf_splitting_s4_s8"}
+    assert hopf <= {s["key"] for s in edited}
     # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/ClassicalGroupsValues.lean)
     groups = {
         "kervaire_1960_so.n3_i2",
@@ -181,7 +184,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         for s in edited
         if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
     } == groups
-    assert len(edited) == 32 + sum(map(len, (freudenthal, groups, c2, gm)))
+    assert len(edited) == 32 + sum(map(len, (freudenthal, hopf, groups, c2, gm)))
     # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), and pi^s_0
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
         "classical_stable_vanishing",

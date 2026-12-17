@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: the Hopf fibrations split the homotopy groups of $S^4$ and $S^8$
+
+- `hopf_splitting_s4_s8` is proved: $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$ and $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$. The Hopf map of
+  any bilinear multiplication with $\lVert ab\rVert=\lVert a\rVert\lVert b\rVert$ is locally trivial, without associativity (`HopfBundle.lean`); the suspension map lifts
+  to its total space, and the end of the lift shows that the boundary map after the suspension is bijective (`HopfSplitting.lean`).
+- `hopf_edge_suspension_iso` is proved: $\pi_{2n-1}(S^n)\to\pi^s_{n-1}$ is bijective for $n=1,3,7$.
+
 ## 2026-12-17 — The stable groups SU, SO, Sp in Lean; the first two $C_2$ rows with a trivial target
 
 - $\pi_i(\operatorname{SU})$, $\pi_i(\operatorname{SO})$, $\pi_i(\operatorname{Sp})$ are colimits of $\pi_i(G(n))$ along the block embeddings

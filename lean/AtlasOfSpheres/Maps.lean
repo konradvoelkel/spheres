@@ -238,7 +238,7 @@ Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem hopf_edge_suspension_iso (n i : ℤ) (h : i = (2 * n) - 1 ∧ (n = 1 ∨ n = 3 ∨ n = 7)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Function.Bijective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact HopfSplitting.bijective_stabClassical_hopf (by omega) (by omega) (by omega)
 -- ATLAS-STUB-END: hopf_edge_suspension_iso
 
 -- ATLAS-STUB-BEGIN: afh_alpha1_squared_realization_onto_pi_9_s3  sha256:d2eb6a0ce5df96de

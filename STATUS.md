@@ -72,15 +72,17 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **61 are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **73 are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
-  - 33 classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
+  - 35 classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
-    bijective below the edge of the stable range, onto at the edge); three classical stable: $\pi^s_k=0$ for $k<0$,
+    bijective below the edge of the stable range, onto at the edge), bijective at the edge for $S^1$, $S^3$, $S^7$, and
+    $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$ (`HopfSplitting.lean`); three classical stable: $\pi^s_k=0$ for $k<0$,
     $\pi^s_0\cong\mathbb{Z}$ and its rational version;
-  - 14 about the groups acting on spheres (`ClassicalGroupsValues.lean`): $\pi_i(\operatorname{SO}(n))$ as a direct sum for $n=2,4,8$,
+  - 20 about the groups acting on spheres (`ClassicalGroupsValues.lean`, `ClassicalStableGroups.lean`): the stable range of the stabilization, $\pi_i(\operatorname{SO}(n))$ as a direct sum for $n=2,4,8$,
     $\operatorname{SU}(2)\to S^3$ and $\operatorname{Sp}(1)\to S^3$, and values in degrees 1 to 3;
-  - seven $C_2$-equivariant (`EquivariantRange.lean`): the fixed-point map below the underlying dimension, for a source
+  - eleven $C_2$-equivariant (`EquivariantRange.lean`, `EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`, `EquivariantDegreeRow.lean`):
+    the degree $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$, the rows with a trivial target, the fixed-point map below the underlying dimension, for a source
     without sign coordinates, at the edge, and in negative stable stems; three vanishing rules follow;
   - four motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.

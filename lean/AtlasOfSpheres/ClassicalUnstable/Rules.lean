@@ -38,7 +38,10 @@ Value: a direct sum of cells. See https://spheres.konradvoelkel.com/classical-un
 theorem hopf_splitting_s4_s8 (n i : ℤ) (h : (n = 4 ∨ n = 8) ∧ i ≥ 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ i - 1) (h5 : 0 ≤ (2 * n) - 1) [NeZero i.toNat] [NeZero (Int.toNat (i - 1))] :
     Nonempty (Additive (SpherePi n.toNat i.toNat) ≃+ (Additive (SpherePi (Int.toNat (n - 1)) (Int.toNat (i - 1)))) × (Additive (SpherePi (Int.toNat ((2 * n) - 1)) i.toNat))) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have hi := NeZero.ne (i - 1).toNat
+  obtain ⟨rfl | rfl, -⟩ := h
+  · exact HopfSplitting.nonempty_splitting_four' (by omega)
+  · exact HopfSplitting.nonempty_splitting_eight' (by omega)
 -- ATLAS-STUB-END: hopf_splitting_s4_s8
 
 -- ATLAS-STUB-BEGIN: selick_odd_exponent_s3  sha256:7ae4a890cb9db4c6

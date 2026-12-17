@@ -26,6 +26,7 @@ import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantSignRow
 import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.Freudenthal
+import AtlasOfSpheres.HopfSplitting
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
