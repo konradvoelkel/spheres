@@ -17651,6 +17651,40 @@ tables:
       - {target: {n: 23}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
       - {target: {n: 24}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}_{2}', plain: 'Z_2 + Z_2'}}
       - {target: {n: 25}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+  - id: yang_2026_so_23_integral
+    atlas: classical_so
+    title: '$\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{23}(\operatorname{SO}(n))$ for $n=3,5,6$ and $10\leq n\leq18$, the cases not in other tables (for $n=4,8$ the splittings give the group, for $n=7,9$ and $n\geq19$ other tables have it). The 2-primary components are those of the table `yang_2026_so_23`, with $\mathbb{Z}_{(2)}$ read as $\mathbb{Z}$: the rank is that of the rational homotopy of $\operatorname{SO}(n)$, one for $13\leq n\leq23$. The odd component is $\mathbb{Z}/3$ for $n=6,14$ and $0$ otherwise, Proposition 8.6.1.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', role: original, note: 'the 2-primary components, as in the table `yang_2026_so_23`'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 8.6.1 (v4, p. 89)', role: original, note: 'the odd components, with the proof from Sp(m) and spheres, relations (7.25), (7.26)'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Proposition 8.6.1 read in the text layer of arXiv:2610.28447v4. Cross-checks: the odd part for $n=6$ is that of $\pi_{23}(\operatorname{SU}(4))\cong\mathbb{Z}/24\oplus(\mathbb{Z}/2)^4$ (Mimura–Toda 1964, in the atlas) and $\pi_{23}(\operatorname{SO}(5))=\pi_{23}(\operatorname{Sp}(2))$ has no odd part; $n=14$ is $\pi_{23}(S^{13})$ (Z/6 in stem 10) next to $\operatorname{SO}(13)$, which has none; the ranks agree with the rational type.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
+      - {target: {n: 10}, source: {i: 23}, value: {latex: '\mathbb{Z}/32\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + (Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 13}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 14}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {n: 15}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+      - {target: {n: 17}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
