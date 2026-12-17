@@ -35,6 +35,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+import deal
+
 from . import terms as T
 from .domain import Domain, Item, Value
 from .kinds import INFTY, KINDS
@@ -54,6 +56,7 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
     # localized (completed at 2): the statement tensors the cell with ℤ_[2] (`localize`)
     "two_primary": (None, ""),
+    "three_primary": (None, ""),
     # not fields: the placeholders take a commutative ring (Core.lean)
     "Spec_Z": ("ℤ", ""),
     "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
@@ -274,11 +277,15 @@ class Ctx:
     # by `degree_floor` to choose the level of a motivic unstable cell
     facts: list[str] = field(default_factory=list)
 
+    @deal.ensure(lambda self, h, result: len(set(self.hyps)) == len(self.hyps))
     def hyp(self, h: str) -> None:
         stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
         if h not in self.hyps and stronger not in self.hyps:
             self.hyps.append(h)
 
+    @deal.ensure(
+        lambda self, i, result: len(set(self.insts)) == len(self.insts)
+    )
     def inst(self, i: str) -> None:
         if i not in self.insts:
             self.insts.append(i)
@@ -305,6 +312,43 @@ _CMPS: dict[type, str] = {
 }
 
 
+def _enclosed(s: str) -> bool:
+    """Whether one pair of parentheses encloses the whole of `s`: `(a)` but not `(a) + (b)`."""
+    if not (s.startswith("(") and s.endswith(")")):
+        return False
+    depth = 0
+    for i, c in enumerate(s):
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if depth == 0 and i < len(s) - 1:
+            return False
+    return True
+
+
+def _strip(s: str) -> str:
+    """Without the parentheses around the whole, if there are any."""
+    return s[1:-1] if _enclosed(s) else s
+
+
+def _balanced(s: str) -> bool:
+    """Every parenthesis closes, and none closes before it opens."""
+    depth = 0
+    for c in s:
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def _closed(s: str) -> bool:
+    """A Lean term that can be an argument as it is: a name or number, or enclosed in parentheses."""
+    return bool(re.fullmatch(r"[\w.']+", s)) or _enclosed(s)
+
+
+# what Python writes and Lean does not
+_PYTHON_ONLY = re.compile(r"\b(?:and|or|not)\b|//|==|!=|<=|>=")
+
+
+@deal.post(lambda r: _balanced(r) and not _PYTHON_ONLY.search(r))
 def lean_expr(src: object, names: Names) -> str:
     """An expression of the closed language (expr.py) as Lean over ℤ; names are substituted."""
     if isinstance(src, bool):
@@ -313,18 +357,6 @@ def lean_expr(src: object, names: Names) -> str:
         return str(src) if src >= 0 else f"({src})"
     tree = ast.parse(str(src).strip(), mode="eval").body
     return _strip(_lean(tree, names))
-
-
-def _strip(s: str) -> str:
-    """Without the parentheses around the whole, if there are any."""
-    if s.startswith("(") and s.endswith(")"):
-        depth = 0
-        for i, c in enumerate(s):
-            depth += {"(": 1, ")": -1}.get(c, 0)
-            if depth == 0 and i < len(s) - 1:
-                return s
-        return s[1:-1]
-    return s
 
 
 def _lean(n: ast.AST, names: Names) -> str:
@@ -376,9 +408,11 @@ def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
     )
 
 
+@deal.post(_closed)
+@deal.ensure(lambda s, result: result in (s, f"({s})"))
 def paren_arg(s: str) -> str:
     """As the argument of a Lean function."""
-    return s if re.fullmatch(r"[\w.']+|\(.*\)", s) else f"({s})"
+    return s if re.fullmatch(r"[\w.']+", s) or _enclosed(s) else f"({s})"
 
 
 def ix_of(i: T.Index, ctx: Ctx) -> Ix:
@@ -392,6 +426,7 @@ def indices(d: Mapping[str, T.Index], ctx: Ctx) -> dict[str, Ix]:
     return {name: ix_of(i, ctx) for name, i in d.items()}
 
 
+@deal.post(_closed)
 def zexpr(i: Ix) -> str:
     """An index in a slot over ℤ."""
     if isinstance(i, int):
@@ -403,6 +438,14 @@ def zexpr(i: Ix) -> str:
 NAT_CALL = re.compile(rf"((?:{'|'.join(NAT_FUNCS.values())}) .+) : ℤ")
 
 
+@deal.post(_balanced)
+@deal.ensure(
+    lambda i, ctx, result: (
+        isinstance(i, int)
+        or NAT_CALL.fullmatch(i.e)
+        or any(h.endswith(f"≤ {i.e}") for h in ctx.hyps)
+    )
+)
 def nexpr(i: Ix, ctx: Ctx) -> str:
     """An index in a slot over ℕ; its hypothesis `0 ≤ i` goes to the statement."""
     if isinstance(i, int):
@@ -849,6 +892,7 @@ def _bound_statement(
     return f"∃ f : {lhs} →+ {bound}, Function.Surjective f"
 
 
+@deal.post(lambda r: r and _balanced(r) and "?" not in r)
 def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
     G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). An extension with one unknown end states the other
@@ -886,6 +930,7 @@ def _extension(t: T.Ext, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     return x
 
 
+@deal.post(_balanced)
 def group(t: T.Term, ctx: Ctx) -> str:
     """The Lean type of the group the term denotes (sections level)."""
     match t:
@@ -1005,6 +1050,7 @@ def _paren(s: str) -> str:
     return f"({s})" if " × " in s else s
 
 
+@deal.post(lambda r: r and _balanced(r))
 def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     """`lhs` is the value: an isomorphism, or an extension statement."""
     t = value.term

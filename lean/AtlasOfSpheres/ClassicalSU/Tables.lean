@@ -941,4 +941,324 @@ theorem oguchi_1964_unitary.n9_i22 :
   sorry
 -- ATLAS-STUB-END: oguchi_1964_unitary.n9_i22
 
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n3_i24  sha256:48cffae2c27ae557
+/-- Atlas table cell `furukawa_1978_su.n3_i24`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/132. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n3_i24 :
+    Nonempty (Additive (SUPi 3 24) ≃+ ZMod 132) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n3_i24
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n3_i25  sha256:430f0ee7d9832286
+/-- Atlas table cell `furukawa_1978_su.n3_i25`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/210 + Z/6. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n3_i25 :
+    Nonempty (Additive (SUPi 3 25) ≃+ ZMod 210 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n3_i25
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n3_i27  sha256:09c6ce3e456b00de
+/-- Atlas table cell `furukawa_1978_su.n3_i27`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/180 + Z/2. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n3_i27 :
+    Nonempty (Additive (SUPi 3 27) ≃+ ZMod 180 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n3_i27
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n4_i24  sha256:bc0babac17632cba
+/-- Atlas table cell `furukawa_1978_su.n4_i24`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^3. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n4_i24 :
+    Nonempty (Additive (SUPi 4 24) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n4_i24
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n4_i25  sha256:636a7a3e3ebfc3ab
+/-- Atlas table cell `furukawa_1978_su.n4_i25`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/840 + Z/6 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n4_i25 :
+    Nonempty (Additive (SUPi 4 25) ≃+ ZMod 840 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n4_i25
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_su.n4_i27  sha256:de813de0cce9fe29
+/-- Atlas table cell `furukawa_1978_su.n4_i27`: $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/180 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/su/t/furukawa_1978_su/ -/
+theorem furukawa_1978_su.n4_i27 :
+    Nonempty (Additive (SUPi 4 27) ≃+ ZMod 180 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_su.n4_i27
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i24  sha256:61516fb10c9d37ef
+/-- Atlas table cell `oda_1978_su.n3_i24`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i24 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 24)) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i24
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i25  sha256:c3173b4ef4558dca
+/-- Atlas table cell `oda_1978_su.n3_i25`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i25 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 25)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i25
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i26  sha256:de0e62dd7ac2d301
+/-- Atlas table cell `oda_1978_su.n3_i26`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 26)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i26
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i27  sha256:923390fb0bb53abc
+/-- Atlas table cell `oda_1978_su.n3_i27`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i27 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 27)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i27
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i28  sha256:c0cea686f315909e
+/-- Atlas table cell `oda_1978_su.n3_i28`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i28 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 28)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i28
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i29  sha256:dd0b17ed2f8241e9
+/-- Atlas table cell `oda_1978_su.n3_i29`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i29
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i30  sha256:4660d8a4a8ed14f4
+/-- Atlas table cell `oda_1978_su.n3_i30`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i30 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 30)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i30
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i31  sha256:010960ab1b5e5568
+/-- Atlas table cell `oda_1978_su.n3_i31`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i31 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 31)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i31
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i32  sha256:e9af7931f33c2bf0
+/-- Atlas table cell `oda_1978_su.n3_i32`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i32 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 32)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i32
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i33  sha256:eb998fa9dbfa6cf9
+/-- Atlas table cell `oda_1978_su.n3_i33`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 33)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i33
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i34  sha256:93dff6fb07c637d7
+/-- Atlas table cell `oda_1978_su.n3_i34`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 34)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i34
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i35  sha256:c5f23410c95edf92
+/-- Atlas table cell `oda_1978_su.n3_i35`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i35 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 35)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i35
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n3_i36  sha256:3da2fdc4f8b78b69
+/-- Atlas table cell `oda_1978_su.n3_i36`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n3_i36 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 3 36)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n3_i36
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i24  sha256:2dbb7d0806a27501
+/-- Atlas table cell `oda_1978_su.n4_i24`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i24 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 24)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i24
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i25  sha256:984d6743e731283f
+/-- Atlas table cell `oda_1978_su.n4_i25`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i25 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 25)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i25
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i26  sha256:6dfa7a4accf69796
+/-- Atlas table cell `oda_1978_su.n4_i26`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i26 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 26)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i26
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i27  sha256:c8819013fe6f0703
+/-- Atlas table cell `oda_1978_su.n4_i27`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i27 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 27)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i27
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i28  sha256:29756c9e05180eda
+/-- Atlas table cell `oda_1978_su.n4_i28`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i28 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 28)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i28
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i29  sha256:13c6cdff3e1afdd1
+/-- Atlas table cell `oda_1978_su.n4_i29`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i29 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i29
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i30  sha256:f86c61ad9946c429
+/-- Atlas table cell `oda_1978_su.n4_i30`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/8)^2 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i30 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 30)) ℤ_[2] ≃+ ZMod 16 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i30
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i31  sha256:50e9aa726308e2ef
+/-- Atlas table cell `oda_1978_su.n4_i31`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^7; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i31 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 31)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i31
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i32  sha256:49e42d0d31c0e31e
+/-- Atlas table cell `oda_1978_su.n4_i32`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2 + (Z/2)^6; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i32 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 32)) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i32
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i33  sha256:b47d9d69a22f50e0
+/-- Atlas table cell `oda_1978_su.n4_i33`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/4)^2 + (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 33)) ℤ_[2] ≃+ ZMod 8 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i33
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i34  sha256:11d28b5f90ec4efe
+/-- Atlas table cell `oda_1978_su.n4_i34`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2 + (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 34)) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i34
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i35  sha256:d15d5921eb4c4a09
+/-- Atlas table cell `oda_1978_su.n4_i35`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i35 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 35)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i35
+
+-- ATLAS-STUB-BEGIN: oda_1978_su.n4_i36  sha256:92fe32247d7d85c6
+/-- Atlas table cell `oda_1978_su.n4_i36`: 2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^6; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/su/t/oda_1978_su/ -/
+theorem oda_1978_su.n4_i36 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 4 36)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_su.n4_i36
+
 end AtlasOfSpheres.ClassicalSU

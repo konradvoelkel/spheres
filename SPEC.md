@@ -2515,8 +2515,9 @@ $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{
 atlas stays an atlas of spheres: the title of the site and its counts of "atlases of spheres" do not include them.
 
 - **Kinds** `classical_su`, `classical_so`, `classical_sp`, from one function in `scripts/atlas/kinds.py`: target $n$ (the size of the
-  matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the window is $i\le23$ with $n\le12$, $25$, $6$,
-  as far as the tables of Mimura–Toda (1964) and Mimura (1967) go.
+  matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the window is $i\le36$ for $\operatorname{SU}$ and $\operatorname{Sp}$ with $n\le12$, $6$ (for $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$ the tables of Mimura–Toda (1964) end at degree 23, Furukawa (1978) integrally to 27, Oda (1978) at 2 to 36),
+  as far as the tables of Mimura (1967) go; for $\operatorname{SO}$ it is $i\le29$ with $n\le27$ (2026-12-17: Yang et al. have
+  the groups in degrees 23 to 29; degrees 24 and 25 integrally, 26 to 29 at 2, degree 29 only for $n\le6$ and $n\ge15$; $\pi_{28}(\operatorname{SO}(11))$ is open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$. Two families and a vanishing rule per group.
 - **Maps.** `evaluation` $A\mapsto Ae$ to the sphere $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to
   $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$, $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and
@@ -2578,7 +2579,7 @@ rows of the same atlases, not atlases of their own: one look shows where a colum
 ### 13.37 The exceptional groups (2026-12-17)
 
 One small atlas, `exceptional`, with a row for each compact, simply connected exceptional group; it starts with $G_2$ and $F_4$ (Konrad,
-2026-12-17). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to
+2026-12-17); $E_6$, $E_7$, $E_8$ follow at the prime 2 from Kachi (1968): $i\le22$, $25$, $28$, with $E_7$ in degree 23 left empty (a misprint, erratum `kachi_1968_e7_degree_23`). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to
 $\operatorname{SO}(9)$.
 
 - **Index.** The target is the rank $n$: $2$ for $G_2$, $4$ for $F_4$, and $6,7,8$ kept for $E_6,E_7,E_8$. A rank without a group in the atlas
@@ -2825,6 +2826,10 @@ tests over the atlas's own vocabulary (`tests/test_contracts.py`). Contracts on,
   `prime_powers` multiplies back to `n`, in coprime prime powers;
 - expressions: the compiled function reads only the allowed names (`names_read`); Python and Lean evaluate a
   condition to the same truth value (checked in the Lean build, §15.6);
+- Lean rendering of expressions, indices and groups (`lean_terms.py`): the text has balanced parentheses, no Python
+  syntax, and closed arguments (`paren_arg`); no hypothesis or instance twice; bound and iso statements are not
+  empty and have no `?`. Tests read the text back with an evaluator of their own (`tests/test_lean_terms.py`): a condition
+  has the same truth value in Lean as in Python, a group is the one that `orders` computes;
 - `transform` (maps between kinds): the image carries the target kind's index names;
   stabilization keeps the stem;
 - `weaker` and every derivation step: the derived status and verification are never stronger

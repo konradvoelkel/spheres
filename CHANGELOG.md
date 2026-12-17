@@ -20,6 +20,67 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   permutation `signPerm` of the sphere's coordinates (the new sign coordinate stands before the trivial ones, degree $(-1)^{p-q}$). The cube maps of
   $S^{(b+1)\sigma}$ and $S^{b\sigma}\wedge S^\sigma$ are nowhere antipodal, hence homotopic.
 
+## 2026-12-17 — SO(n) in degree 29 at the prime 2
+
+- `yang_2026_so_29` for $n\leq6$ and $15\leq n\leq27$ (the book leaves $7\leq n\leq14$ open); the window of the SO atlas reaches degree 29.
+
+## 2026-12-17 — SU(3), SU(4), Sp(2) at the prime 2, degrees 24 to 36
+
+- Oda (1978): the 2-primary components; the SU and Sp windows reach degree 36, and the Sp atlas gets the base `two_primary`.
+
+## 2026-12-17 — SU(3), SU(4), Sp(2) in degrees 24, 25, 27
+
+- Furukawa (1978): the integral groups, so $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ have their odd parts in degree 27 too. Degree 26 is left out: the printed groups
+  lack summands that the bundle sequences force (erratum). Windows of the SU and Sp atlases reach degree 27.
+
+## 2026-12-17 — SO(n) in degrees 27 and 28 at the prime 2
+
+- Tables `yang_2026_so_27` and `yang_2026_so_28` (Yang et al., Theorems 12.1.1 and 13.1.1) for $3\leq n\leq27$; the window of the SO atlas reaches degree 28.
+  $\pi_{28}(\operatorname{SO}(11))$ is undecided in the source (two groups): open entry. Kachi (1968, Shinshu), degrees 15 and 16, is read and agrees with the atlas.
+
+## 2026-12-17 — The 3-primary components of the exceptional groups
+
+- New base `three_primary` (completion at 3, like `two_primary`). The exceptional atlas has Kachi–Mimura's (1999) table for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ to degrees 36, 34, 34,
+  33, 36, window to degree 36. The table prints 0 for $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$, but both have rank 1: entered as $\mathbb{Z}_3$ with an erratum.
+  Harper (1974), the splitting of $F_4$ at 3, is read at p. 58.
+
+## 2026-12-17 — $E_6$, $E_7$, $E_8$ at the prime 2, and $\pi_{22}(F_4)$
+
+- Rows 6, 7, 8 of the exceptional atlas hold the 2-primary components from Kachi (1968), to degrees 22, 25 and 28, and the first groups (Bott–Samelson) integrally.
+  $\pi_{23}(E_7)$ is empty: the printed group has no free summand (erratum). $\pi_{22}(F_4)=\mathbb{Z}/27$: Kachi–Mimura (1999) decide the case Mimura left as
+  $\mathbb{Z}/9$ or $\mathbb{Z}/27$.
+
+## 2026-12-17 — SO(n) in degrees 24 to 26
+
+- $\pi_i(\operatorname{SO}(n))$ in degree 23 integrally (the odd components added) and in degrees 24 and 25 integrally, degree 26 at the prime 2, from
+  Yang et al. (2026), Theorems 9.1.1, 10.1.1, 11.1.1 and Propositions 8.6.1, 9.7.1, 10.8.1. The grid of $\operatorname{SO}$ now reaches $i=26$ and $n=27$
+  (SPEC §13.34). The odd components of degree 26 are not in the book and stay open; so do degrees 27 to 29.
+## 2026-12-17 — Property tests for exact sequences and Lean terms
+
+- `tests/test_sequences_exact.py`: sequences that are exact by construction (random finitely generated abelian groups, the groups of a long exact
+  sequence as extensions of its images), one group hidden. What `derived` forces is exactly the hidden group, what `says` claims is exactly what the
+  neighbours allow, an exact sequence is never objected to, an added summand is an error. 16 example tests of `test_sequences.py` went; planted errors
+  in `sequences.py` that the tests did not notice: 13 of 45 before, 8 of 45 after (5 of those equivalent mutants).
+- `lean_terms.py` has contracts (`deal`: balanced, no Python syntax, closed arguments) and `tests/test_lean_terms.py` reads its text back with an evaluator of
+  its own. A bug found on the way: `adams_m(a*b + c*d)` was rendered `adamsM (a * b) + (c * d)`, which Lean reads as `(adamsM (a * b)) + …`; no
+  expression of the data has that shape, the generated Lean files do not change.
+
+## 2026-12-17 — Ext tables over the Steenrod algebra and over ℂ, as generated data
+
+- `data/ext/classical-2.json` (360 classes) and `data/ext/motivic-c-2.json` (732 classes, 372 of them killed by a power of τ), $t\le 60$, from
+  `scripts/ext_motivic.py` (43 s): generators of Ext as a module over $\mathbb{F}_2[\tau]$ with the power of τ that kills them, products
+  with $h_0,h_1,h_2$ and the names of Isaksen's Table 8 (arXiv 1407.8418v2) where the degree decides. Computed here, not copied; the tests compare
+  with the minimal resolution of `ext_certificate.py`, with Isaksen–Wang–Xu Theorem 2.13 and with all 76 generators of Table 8. Not yet on the
+  site or in `data/atlas.yaml`; `research/ext-pages-plan.md` P1.
+- `lean/AtlasOfSpheres/DualSteenrodWeight.lean`: over ℂ the power of τ at every term of the coproduct is non-negative, for all monomials
+  (the first step of the Lean trial over $\mathbb{F}_2[\tau]$, P4).
+- Lean trial over $\mathbb{F}_2[\tau]$ (P4) done for $t\le 8$: the ℂ-motivic Steenrod algebra as a graded $\mathbb{F}_2[\tau]$-algebra
+  with the module $\mathbb{F}_2[\tau]$ (`MotivicSteenrod.lean`), a weighted certificate (`scripts/ext_certificate_motivic.py`) whose check in the
+  kernel gives a resolution (`MotivicResolution*.lean`), and `Ext^{s,t}` over ℂ read off the complex whose entries are powers of τ
+  (`MotivicExt.lean`): free of the stated rank, except $\mathrm{Ext}^{3,8}=0$ and $\mathrm{Ext}^{4,8}\cong\mathbb{F}_2[\tau]/\tau$ (the class $h_1^4$
+  killed by τ). The resolution is not minimal over $\mathbb{F}_2[\tau]$ (one unit term $\tau\,e_2$ in $d\,e_1$ from $C_4$ to $C_3$), so
+  `TruncatedResolution.extEquiv` does not apply; the cohomology description (`extOf`) replaces it. Three standard axioms, no `sorry`.
+
 ## 2026-12-17 — The site ships its text font
 
 - Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the

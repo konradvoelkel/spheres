@@ -4664,3 +4664,78 @@ PDF's text.
 
 That $\pi_{23}(F_4)$ has the torsion $\mathbb{Z}/4$ is the atlas's argument; no source read states it. Cross-checks by the validator: both exact
 sequences of $G_2$ against the groups of $\operatorname{SU}(3)$, $S^6$, $\operatorname{SO}(7)$ and $S^7$, and the map rules; no conflict.
+
+## Log, 2026-12-17 (Claude, $\operatorname{SO}(n)$ in degrees 23 to 26)
+
+Yang et al. (arXiv:2610.28447v4, the cache's PDF `includer/2610.28447/paper.pdf`) read on the page images; page numbers are the printed ones (the PDF's
+page is 18 more). The proofs of the theorems were not read; the odd-primary propositions were read with their proofs.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Yang et al. 2026 (v4) | Proposition 8.6.1 (p. 89) | the odd part of $\pi_{23}(\operatorname{SO}(n))$ is $\mathbb{Z}/3$ for $n=6,14$, else $0$ | `yang_2026_so_23_integral` |
+| Yang et al. 2026 (v4) | Theorem 9.1.1 (pp. 90–91), Proposition 9.7.1 (pp. 105–106) | $\pi_{24}(\operatorname{SO}(n))$ at 2, all $n$; the odd part ($33$ at $n=6$; $3$ at $7,8,12,22$; $15$ at $10,18$; $63$ at $14$) | `yang_2026_so_24` |
+| Yang et al. 2026 (v4) | Theorem 10.1.1 (pp. 107–108), Proposition 10.8.1 (p. 132) | $\pi_{25}(\operatorname{SO}(n))$ at 2, all $n$ (with $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$ at $n=26$); the odd part ($105$ at $3,5$; $105^2$ at $4$; $3^2\cdot5\cdot7$ at $6$; $21$ at $7$; $3^2\cdot7$ at $8$; $3$ at $9,10,16$) | `yang_2026_so_25` |
+| Yang et al. 2026 (v4) | Theorem 11.1.1 (pp. 133–134) | $\pi_{26}(\operatorname{SO}(n))$ at 2, all $n$ | `yang_2026_so_26` |
+
+The integral groups of degrees 24 and 25 are the sum of the two components; each cyclic summand of order $2^a$ and the odd summands were merged by the
+Chinese remainder theorem into invariant factors. Cross-checks: the validator's exact sequences of $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$ against the sphere groups
+(a deliberately wrong $\pi_{24}(\operatorname{SO}(14))$ is caught as E096); the odd parts of $\operatorname{SO}(6)$ against $\operatorname{SU}(4)$ (degree 23) and of $\operatorname{SO}(2m+2)$
+against $\operatorname{SO}(2m+1)\times S^{2m+1}$ (degrees 23 to 25, by hand); $n=3$ against $\pi_i(S^3)$ ($\mathbb{Z}/210$ in degree 25, $\mathbb{Z}/4$ at 2 in degree 26). Not entered: the odd components of degree 26 and above (the book has none), degree 27 to 29.
+
+## Log, 2026-12-17 (Claude, $E_6$, $E_7$, $E_8$ at the prime 2)
+
+Konrad supplied six PDFs and said to use them; they went into his library as new files. Read here:
+Kachi, Nagoya Math. J. 32 (1968), pp. 109–110, on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi, the tables), and Kachi–Mimura, Proc. Japan Acad. 75A
+(1999), pp. 47–48, through the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kachi 1968 (Cambridge's PDF) | §1, the three tables (pp. 109–110) | $\pi_j(E_6:2)$ for $j\leq22$, $\pi_j(E_7:2)$ for $j\leq25$, $\pi_j(E_8:2)$ for $j\leq28$; the first table is headed $E_8$ | `kachi_1968_e678_two_primary` |
+| Kachi 1968 | §1 (p. 109) | $\pi_2=0$, $\pi_3=\mathbb{Z}$; the first non-zero groups after $\pi_3$ (Bott–Samelson): $\pi_9(E_6)$, $\pi_{11}(E_7)$, $\pi_{15}(E_8)$ are $\mathbb{Z}$ | `bott_samelson_e678_low` |
+| Kachi 1968 | p. 110, the table of $E_7$, degree 23 | prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, rank 0 against rank 1 | erratum `kachi_1968_e7_degree_23` (`unclear`; no cell) |
+| Kachi–Mimura 1999 (page 48 at 200 dpi) | Theorem 1, the table, $\pi_i(F_4:3)$, $i=22$ | the 3-primary component of $\pi_{22}(F_4)$ is $27$; the rows of $G_2$, $F_4$ for $i\leq21$ agree with the atlas at 3 | `kachi_mimura_1999_f4_22` |
+| Harper 1974 (LNM 418, page image of p. 58) | the Theorem | $F_4\simeq_{(3)}K\times B_5(3)$, $B_5(3)$ the $S^{11}$-bundle over $S^{15}$ classified by $\alpha_1$, $H^*(K;\mathbb{Z}_3)=\Lambda(x_3,x_7)\otimes\mathbb{Z}_3[x_8]/(x_8^3)$ | `kachi_mimura_1999_f4_22` (the splitting Kachi–Mimura start from) |
+| Kachi–Mimura 1999 | the rest of the table (pp. 47–48) | 3-primary components of $\pi_i(G_2,F_4,E_6,E_7,E_8)$, $i\leq36$ | not entered (needs a base for the prime 3); the integral groups also need the primes $\geq5$, which no source at hand treats |
+
+Cross-checks: the free summands sit in the degrees of the rational type ($E_6$: 3, 9, 11, 15, 17; $E_7$: 3, 11, 15, 19; $E_8$: 3, 15, 23, 27) except the printed $\pi_{23}(E_7)$; $\pi_{12}(E_7)=\pi_{13}(E_7)=\mathbb{Z}/2$ and $\pi_{14}(E_7)=0$ agree with Mimura–Toda's Corollary 7.20 and Remark 7.20′ (text layer, not the page images).
+
+## Log, 2026-12-17 (Claude, the 3-primary components of the exceptional groups)
+
+Kachi–Mimura 1999 (Proc. Japan Acad. 75A, pp. 47–48), Theorem 1, the four tables, read on the rendered page 48 at 200 to 230 dpi: `kachi_mimura_1999_three_primary`
+(rows $G_2$, $F_4$, $E_6$, $E_7$, $E_8$). The proofs (cell complexes, exact sequences) were not checked. Checks made: free summands lie in the rational degrees of each group,
+except $E_6$ in degrees 11 and 15 (printed 0; rank 1 by the exponents and by $E_6\simeq_{(3)}F_4\times B_2(9,17)$, erratum `kachi_mimura_1999_e6_degrees_11_15`); the
+3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) equal the table cell by cell (script, no mismatch). Cells the paper leaves empty
+($F_4$, $E_6$ from 35, $E_7$ from 34) or prints as "9 or 3" ($\pi_{26}(E_7:3)$) are not entered.
+
+## Log, 2026-12-17 (Claude, Kachi 1968, Shinshu)
+
+Kachi, On the homotopy groups of rotation groups $R_n$ (J. Fac. Sci. Shinshu Univ. 3, 13–33), read on the page images: Proposition 2.1 (degree 15, p. 16) and Proposition 4.1
+(degree 16, pp. 24–25); the proofs for $R_{10}$, $R_{15}$, $R_{16}$ (pp. 28–32) were looked at. The paper treats degrees 15 and 16 only (the introduction also names 17). Compared with
+the atlas, 2-primary part by 2-primary part: $\pi_{15}(R_n)$ for $n=7,9,10,11,12,13,14,15,16$ and $\pi_{16}(R_n)$ for $n=5,7,9,10,\dots,17$ agree (with $\mathbb{Z}_2^k$ against $(\mathbb{Z}/2)^k$ and
+$\mathbb{Z}$ for $\mathbb{Z}_{(2)}$); no disagreement. `so_degree_15` and `kachi_mukai_1999_so` now cite it as a read source (the second-hand flag is gone), and it also gives
+$\pi_{16}(R_5:2)=\mathbb{Z}_2+\mathbb{Z}_2$, the value of erratum `kachi_mukai_1999_so5_table`.
+
+## Log, 2026-12-17 (Claude, SO(n) in degrees 27 and 28 at the prime 2)
+
+Yang et al. (arXiv 2610.28447v4), Theorem 12.1.1 (printed pp. 162–163) and Theorem 13.1.1 (pp. 172–173), read on the page images next to the text layer (no difference):
+`yang_2026_so_27` ($3\leq n\leq27$; $\mathbb{Z}_{(2)}$ written $\mathbb{Z}_2$ for $n\geq15$) and `yang_2026_so_28` ($3\leq n\leq27$ except $n=11$). The proofs were not read.
+$\pi_{28}(\operatorname{SO}(11))$ is $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ in the source itself: `yang_2026_so_28_n11` (open, cell `?`). The rank of
+degree 27 is 1 from $n=15$ (rational type); degree 28 has rank 0. The odd components are not in the source. The validator's exact-sequence checks (E096) pass with the new cells.
+
+## Log, 2026-12-17 (Claude, SU(3), SU(4), Sp(2) in degrees 24 to 27)
+
+Furukawa 1978 (Bull. Aichi Univ. Education 27, pp. 71–79), Theorem 1.1, the tables on pp. 71–72, read on the page images: `furukawa_1978_su` ($n=3,4$) and `furukawa_1978_sp` ($n=2$),
+degrees 24, 25 and 27. The 2-primary parts agree with Yang et al.'s $\pi_i(\operatorname{SO}(5))$ and $\pi_i(\operatorname{SO}(6))$ (degrees 24 to 27) and the odd parts with the atlas's integral
+groups of $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ in degrees 24 and 25. Degree 26 is not entered: all three printed groups lack odd summands that the exact sequences of the bundles force
+($\mathbb{Z}/13$ in all three, $\mathbb{Z}/5$ and $\mathbb{Z}/7$ in $\operatorname{SU}(3)$): erratum `furukawa_1978_degree_26`. The proofs (pp. 73–79) were not read; Oda 1978, which treats the same groups, is not read.
+
+## Log, 2026-12-17 (Claude, Oda 1978: SU(3), SU(4), Sp(2) at 2 in degrees 24 to 36)
+
+Oda, Some homotopy groups of $SU(3)$, $SU(4)$ and $Sp(2)$ (Fukuoka Univ. Sci. Reports 8(2), 77–89): the table of p. 77 and Theorems 4.1, 5.1, 6.1 (pp. 82, 85, 88) read on the page images:
+`oda_1978_su`, `oda_1978_sp`. The table's small superscripts were checked against the numbers of generators in the theorems ($\pi_{32}(SU(4))=8^2+2^6$, $\pi_{29}(Sp(2))=16+2^3$). Degrees 24 to 27 agree with
+the 2-primary parts of Furukawa 1978 and with Yang et al.'s $\operatorname{SO}(5)$, $\operatorname{SO}(6)$. The paper has no odd components, so the erratum `furukawa_1978_degree_26` stays open. The proofs were not read.
+
+## Log, 2026-12-17 (Claude, SO(n) in degree 29 at the prime 2)
+
+Yang et al., Theorem 14.1.1 (printed p. 197), the page image against the text layer: `yang_2026_so_29`, $n=3,\dots,6$ and $15,\dots,27$ (the cases $7\leq n\leq14$ are open in the book, no cells).
+The exact-sequence checks pass. The odd components are not in the source.

@@ -27,6 +27,12 @@ import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives
+import AtlasOfSpheres.DualSteenrodWeight
+import AtlasOfSpheres.MotivicResolution
+import AtlasOfSpheres.MotivicResolutionCheck
+import AtlasOfSpheres.MotivicResolutionData
+import AtlasOfSpheres.MotivicExt
+import AtlasOfSpheres.MotivicSteenrod
 import AtlasOfSpheres.SteenrodAlgebra
 import AtlasOfSpheres.TruncatedResolution
 import AtlasOfSpheres.SteenrodExt

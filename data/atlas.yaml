@@ -79,7 +79,7 @@ atlases:
       Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
       $\operatorname{U}(n)$. The row $n=\infty$ is the stable group $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$.
     bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 12, i_min: 1, i_max: 23}
+    display: {n_min: 2, n_max: 12, i_min: 1, i_max: 36}
   - id: classical_so
     label: Rotation groups
     kind: classical_so
@@ -88,7 +88,7 @@ atlases:
       Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
       $\operatorname{Spin}(n)$. The row $n=\infty$ is the stable group $\operatorname{SO}=\bigcup_n\operatorname{SO}(n)$.
     bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 25, i_min: 1, i_max: 23}
+    display: {n_min: 2, n_max: 27, i_min: 1, i_max: 29}
   - id: classical_sp
     label: Symplectic groups
     kind: classical_sp
@@ -96,17 +96,17 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity. The row $n=\infty$ is the stable
       group $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$.
-    bases: [integral]
-    display: {n_min: 1, n_max: 6, i_min: 1, i_max: 23}
+    bases: [integral, two_primary]
+    display: {n_min: 1, n_max: 6, i_min: 1, i_max: 36}
   - id: exceptional
     label: Exceptional groups
     kind: exceptional
     path: exceptional
     description: >-
-      Homotopy groups $\pi_i(G_2)$ and $\pi_i(F_4)$ of the compact, simply connected exceptional groups; one row per group, named by its
+      Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
-    bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 4, i_min: 1, i_max: 28}
+    bases: [integral, two_primary, three_primary]
+    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 36}
 vocabularies:
   bases:
     - id: perfect_field
@@ -216,6 +216,15 @@ vocabularies:
       symbol: '2'
       properties: [two_primary]
       localization: {kind: completion, at: 2}
+    - id: three_primary
+      label: 3-primary part (3-completed)
+      description: >-
+        The 3-primary part of a group: for a finitely generated abelian group $A$, its 3-completion $A\otimes\mathbb{Z}_3$ (the 3-primary
+        component when $A$ is finite; a free summand becomes $\mathbb{Z}_3$). Like `two_primary`, deliberately not a specialization of
+        `integral`. Added 2026-12-17 for Kachi–Mimura's table of the 3-primary components of the exceptional groups.
+      symbol: '3'
+      properties: [three_primary]
+      localization: {kind: completion, at: 3}
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
@@ -4459,6 +4468,24 @@ references:
     pages: 217–250
     doi: 10.1215/kjm/1250524818
     note: Read on the page image of p. 217, which has the table of results; the proofs (§§4–6) were not read.
+  - id: Furukawa1978
+    type: article
+    authors: [Yasukuni Furukawa]
+    title: The homotopy groups $\pi_i(SU(3))$, $\pi_i(SU(4))$ and $\pi_i(Sp(2))$ for $i=24,25,26$ and $27$
+    year: 1978
+    venue: The Bulletin of Aichi University of Education, Natural Science
+    volume: '27'
+    pages: 71–79
+    note: Read on the page images of pp. 71–72 (Theorem 1.1, the tables); the proofs (pp. 73–79) were not read.
+  - id: Oda1978
+    type: article
+    authors: [Nobuyuki Oda]
+    title: Some homotopy groups of $SU(3)$, $SU(4)$ and $Sp(2)$
+    year: 1978
+    venue: Memoirs of the Faculty of Science, Kyushu University / Fukuoka University Science Reports
+    volume: '8'
+    pages: 77–89
+    note: Read on the page images of pp. 77 (the table), 82 (Theorem 4.1), 85 (Theorem 5.1) and 88 (Theorem 6.1); the proofs were not read. Fukuoka Univ. Sci. Reports 8(2).
   - id: Mimura1967
     type: article
     authors: [Mamoru Mimura]
@@ -4488,7 +4515,50 @@ references:
     venue: Journal of the Faculty of Science, Shinshu University
     volume: '3'
     pages: 13–33
-    note: Not read; the bibliography and the theorem number are from arXiv:2610.28447v4. The 2-primary groups in degrees 15 and 16.
+    note: >-
+      Read on the page images of the scan (pp. 13–33): Proposition 2.1 (degree 15, p. 16) and Proposition 4.1 (degree 16, pp. 24–25), the proofs of the cases $R_{10}$, $R_{15}$, $R_{16}$ (pp. 28–32) looked at. The paper treats the degrees 15 and 16 only, all groups 2-primary; the introduction also announces degree 17, which the paper does not contain.
+  - id: KachiNagoya1968
+    type: article
+    authors: [Hideyuki Kachi]
+    title: Homotopy groups of compact Lie groups $E_6$, $E_7$ and $E_8$
+    year: 1968
+    venue: Nagoya Mathematical Journal
+    volume: '32'
+    pages: 109–139
+    doi: 10.1017/S0027763000026611
+    note: >-
+      Read on the page images of Cambridge University Press's PDF (Konrad's copy, `kachi68b` in the library): §1 (pp. 109–110), the tables of the 2-primary groups. The proofs
+      (§2 on, killing homotopy) were not read. Received April 3, 1967.
+  - id: BottSamelson1958
+    type: article
+    authors: [Raoul Bott, Hans Samelson]
+    title: Applications of the theory of Morse to symmetric spaces
+    year: 1958
+    venue: American Journal of Mathematics
+    volume: '80'
+    pages: 964–1029
+    note: Not read; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from Kachi 1968, §1 (p. 109), which attributes them to it.
+  - id: Harper1974
+    type: incollection
+    authors: [John R. Harper]
+    title: The mod 3 homotopy type of $F_4$
+    year: 1974
+    venue: 'Localization in group theory and homotopy theory, and related topics (Battelle Seattle 1974), Lecture Notes in Mathematics 418, Springer'
+    pages: 58–67
+    doi: 10.1007/BFb0070642
+    note: >-
+      Read on the page image of p. 58 (the theorem and the statement of the cohomology of $K$); the two constructions of $K$ (pp. 59–67) were not read.
+  - id: KachiMimura1999
+    type: article
+    authors: [Hideyuki Kachi, Mamoru Mimura]
+    title: Homotopy groups of compact exceptional Lie groups
+    year: 1999
+    venue: Proceedings of the Japan Academy, Series A
+    volume: '75'
+    pages: 47–49
+    doi: 10.3792/pjaa.75.47
+    note: >-
+      Read in the PDF (a copy of Konrad's, `kachimimura99` in the library) through the text layer: the table of the 3-primary components (pp. 47–48).
   - id: KachiMukai1999
     type: article
     authors: [Hideyuki Kachi, Juno Mukai]
@@ -16989,7 +17059,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
+      The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`; settled as $\mathbb{Z}/27$ by Kachi–Mimura 1999 in `kachi_mimura_1999_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
     techniques: []
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: original, note: 'n is Z/n, ∞ is Z, (2)^k is (Z/2)^k'}
@@ -17488,12 +17558,13 @@ tables:
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2 and π_15(Spin(9)) = Z + (Z/2)³'}
       - {ref: Kervaire1960, locator: 'p. 161, the table, r = 4, m = 8s + 3', note: 'π_15(SO(11)) = Z + Z/2'}
+      - {ref: Kachi1968, locator: 'Proposition 2.1 (p. 16)', role: confirmation, note: 'π_15(R_10:2) = Z + Z_2 + Z_2, and the 2-primary groups of R_n for the other n in the table of this degree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968) determined the 2-primary groups in degrees 15 and 16 (so the survey in arXiv:2610.28447v4, Table 1.1); that paper is not at hand, and Kachi–Mukai (1999), which starts in degree 16, does not restate them.
+        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968), Proposition 2.1 (p. 16), read on the page image, has $\pi_{15}(R_{10}:2)=\mathbb{Z}+\mathbb{Z}_2+\mathbb{Z}_2$ (with $\mathbb{Z}$ for $\mathbb{Z}_{(2)}$), which agrees; he does not state the integral group, and the odd part is not in his paper.
     added: '2026-12-17'
     cells:
       - {target: {n: 10}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
@@ -17506,12 +17577,12 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_{16}(\operatorname{SO}(n))$ for $n=10,11$, $\pi_{17}(\operatorname{SO}(n))$ for $10\leq n\leq12$ and $\pi_{18}(\operatorname{SO}(n))$ for $10\leq n\leq13$, where $\operatorname{SO}(n)$ is written $R_n$. The tables at the end of the paper give the integral groups. Its Theorems 1 and 2 prove the 2-primary components in degrees $17$ and $18$, with generators; those in degree $16$ are from Kachi (1968), and the odd components are stated without proof.
+      $\pi_{16}(\operatorname{SO}(n))$ for $n=10,11$, $\pi_{17}(\operatorname{SO}(n))$ for $10\leq n\leq12$ and $\pi_{18}(\operatorname{SO}(n))$ for $10\leq n\leq13$, where $\operatorname{SO}(n)$ is written $R_n$. The tables at the end of the paper give the integral groups. Its Theorems 1 and 2 prove the 2-primary components in degrees $17$ and $18$, with generators; those in degree $16$ are from Kachi (1968), which agrees with them for $n=10,11$, and the odd components are stated without proof.
     techniques: []
     citations:
       - {ref: KachiMukai1999, locator: 'Remark 1 (p. 343) and the tables (p. 344)', role: original, note: 'the integral groups in degrees 16 to 18 for 3 ≤ n ≤ 20'}
       - {ref: KachiMukai1999, locator: 'Theorems 1 (iii) (p. 328) and 2 (iii), (iv) (pp. 328–329)', note: 'the 2-primary components in degrees 17 and 18, with generators'}
-      - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups in degree 16; locator as given by Yang et al.; not read', second_hand: true}
+      - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups of $\pi_{16}(R_n)$, $n\leq17$ and $n\geq18$ (pp. 24–25); read on the page image'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(8.21) (v4, p. 79), §5.6 (p. 45)', role: confirmation, note: 'the 2-primary parts of π_16(SO(10)) and π_18(SO(13)), restated'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd components: at odd primes SO(2m+1) has the groups of Sp(m), and SO(2m+2) those of SO(2m+1) × S^(2m+1)'}
     verification:
@@ -17651,6 +17722,818 @@ tables:
       - {target: {n: 23}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
       - {target: {n: 24}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}_{2}', plain: 'Z_2 + Z_2'}}
       - {target: {n: 25}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+  - id: yang_2026_so_23_integral
+    atlas: classical_so
+    title: '$\pi_{23}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{23}(\operatorname{SO}(n))$ for $n=3,5,6$ and $10\leq n\leq18$, the cases not in other tables (for $n=4,8$ the splittings give the group, for $n=7,9$ and $n\geq19$ other tables have it). The 2-primary components are those of the table `yang_2026_so_23`, with $\mathbb{Z}_{(2)}$ read as $\mathbb{Z}$: the rank is that of the rational homotopy of $\operatorname{SO}(n)$, one for $13\leq n\leq23$. The odd component is $\mathbb{Z}/3$ for $n=6,14$ and $0$ otherwise, Proposition 8.6.1.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', role: original, note: 'the 2-primary components, as in the table `yang_2026_so_23`'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 8.6.1 (v4, p. 89)', role: original, note: 'the odd components, with the proof from Sp(m) and spheres, relations (7.25), (7.26)'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Proposition 8.6.1 read in the text layer of arXiv:2610.28447v4. Cross-checks: the odd part for $n=6$ is that of $\pi_{23}(\operatorname{SU}(4))\cong\mathbb{Z}/24\oplus(\mathbb{Z}/2)^4$ (Mimura–Toda 1964, in the atlas) and $\pi_{23}(\operatorname{SO}(5))=\pi_{23}(\operatorname{Sp}(2))$ has no odd part; $n=14$ is $\pi_{23}(S^{13})$ (Z/6 in stem 10) next to $\operatorname{SO}(13)$, which has none; the ranks agree with the rational type.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
+      - {target: {n: 10}, source: {i: 23}, value: {latex: '\mathbb{Z}/32\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + (Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 13}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 14}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/6', plain: 'Z + Z/6'}}
+      - {target: {n: 15}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 16}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+      - {target: {n: 17}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 18}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+  - id: yang_2026_so_24
+    atlas: classical_so
+    title: '$\pi_{24}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{24}(\operatorname{SO}(n))$ for $3\leq n\leq25$ except $n=4,8$, where the splittings of $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ give the group. The groups are finite. For $n\geq26$ the group is the stable one, $\mathbb{Z}/2$. The 2-primary components are Theorem 9.1.1, the odd components Proposition 9.7.1: $\mathbb{Z}/33$ for $n=6$, $\mathbb{Z}/3$ for $n=7,8,12,22$, $\mathbb{Z}/15$ for $n=10,18$, $\mathbb{Z}/63$ for $n=14$, $0$ otherwise.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 9.1.1 (v4, pp. 90–91)', role: original, note: '2-primary components with generators; for n ≥ 20 the paper writes the groups as π_24(SO(20 + n))'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 9.7.1 (v4, pp. 105–106)', role: original, note: 'odd components'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Both statements read on the page images of arXiv:2610.28447v4 (printed pp. 90, 91, 105); the proofs were not read in full. Cross-checks: the odd components of $\operatorname{SO}(2m+2)$ for $m=2,4,5,6,8,10$ are those of $\pi_{24}(S^{2m+1})$ as the atlas has them ($\mathbb{Z}/264\oplus\mathbb{Z}/2$, $\mathbb{Z}/240\oplus(\mathbb{Z}/2)^3$, $\mathbb{Z}/6\oplus\mathbb{Z}/2$, $\mathbb{Z}/504$) added to the odd part of $\operatorname{SO}(2m+1)$; $\pi_{24}(\operatorname{SO}(3))$ is that of $S^3$ and the splitting of $\operatorname{SO}(4)$ gives $(\mathbb{Z}/2)^2$ and of $\operatorname{SO}(8)$ the order of Theorem 9.1.1; the validator's exact-sequence checks pass.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 6}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/6 + (Z/2)^6'}}
+      - {target: {n: 9}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 10}, source: {i: 24}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/240 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 11}, source: {i: 24}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/6 + (Z/2)^5'}}
+      - {target: {n: 13}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 14}, source: {i: 24}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/504 + (Z/2)^3'}}
+      - {target: {n: 15}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 16}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: '(Z/2)^8'}}
+      - {target: {n: 17}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 18}, source: {i: 24}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 24}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 21}, source: {i: 24}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 22}, source: {i: 24}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 23}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 24}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 25}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+  - id: yang_2026_so_25
+    atlas: classical_so
+    title: '$\pi_{25}(\operatorname{SO}(n))$, the integral groups (Yang et al. 2026)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{25}(\operatorname{SO}(n))$ for $3\leq n\leq26$ except $n=4,8$, where the splittings of $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ give the group. The group is finite except for $n=26$, where the Euler class gives a free summand: $\mathbb{Z}\oplus\mathbb{Z}/2$ (the paper's $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$). For $n\geq27$ it is the stable group $\mathbb{Z}/2$. The 2-primary components are Theorem 10.1.1, the odd components Proposition 10.8.1: $\mathbb{Z}/105$ for $n=3,5$, $(\mathbb{Z}/3)^2\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7$ for $n=6$, $\mathbb{Z}/21$ for $n=7$, $\mathbb{Z}/3$ for $n=9,10,16$, $0$ otherwise.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 10.1.1 (v4, pp. 107–108)', role: original, note: '2-primary components with generators'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 10.8.1 (v4, p. 132)', role: original, note: 'odd components, with the list of the groups of Sp(m), spheres and SO(n−1) it rests on'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Both statements read on the page images of arXiv:2610.28447v4 (printed pp. 107, 108, 132); the proofs were not read in full. Cross-checks: $\pi_{25}(\operatorname{SO}(6))$ has the odd part of $\pi_{25}(\operatorname{SO}(5))=\pi_{25}(\operatorname{Sp}(2))=\mathbb{Z}/105$ and of $\pi_{25}(S^5)$ (the atlas has $\mathbb{Z}/6\oplus(\mathbb{Z}/2)^2$); $\operatorname{SO}(3)$ and $S^3$ agree; the rank at $n=26$ is that of the Euler class; the validator's exact-sequence checks pass.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/210', plain: 'Z/210'}}
+      - {target: {n: 5}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/2', plain: 'Z/840 + Z/2'}}
+      - {target: {n: 6}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/840 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '\mathbb{Z}/672\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/672 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 9}, source: {i: 25}, value: {latex: '\mathbb{Z}/96\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/96 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 25}, value: {latex: '\mathbb{Z}/96\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/96 + (Z/2)^3'}}
+      - {target: {n: 11}, source: {i: 25}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/4)^2 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 25}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + (Z/4)^2 + (Z/2)^2'}}
+      - {target: {n: 13}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 14}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 15}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 25}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
+      - {target: {n: 17}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 18}, source: {i: 25}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 19}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 21}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 22}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 23}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 24}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 25}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 26}, source: {i: 25}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+  - id: yang_2026_so_26
+    atlas: classical_so
+    title: '2-primary components of $\pi_{26}(\operatorname{SO}(n))$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{26}(\operatorname{SO}(n))$ for $3\leq n\leq27$; for $n\geq28$ the group is $0$ (the stable group $\pi_{26}(\operatorname{SO})=0$ has no 2-primary part). The paper localizes at 2. The groups are finite. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 11.1.1 (v4, pp. 133–134)', note: 'with generators and relations; the groups are written π_26(SO(m))'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of arXiv:2610.28447v4 (printed pp. 133, 134); the proofs were not read. Cross-checks: $n=3$ is the 2-part of $\pi_{26}(S^3)=\mathbb{Z}/4$ (Mimura–Mori–Oda, in the atlas); the validator's exact-sequence checks against the sphere groups pass.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
+      - {target: {n: 5}, source: {i: 26}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/32 + (Z/8)^2 + (Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 26}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/64 + Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 11}, source: {i: 26}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/64 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 26}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/128 + Z/16 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 13}, source: {i: 26}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/128 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 26}, value: {latex: '\mathbb{Z}/256\oplus\mathbb{Z}/8', plain: 'Z/256 + Z/8'}}
+      - {target: {n: 15}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 16}, source: {i: 26}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {target: {n: 17}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 18}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 19}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 20}, source: {i: 26}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: 'Z/16 + Z/4'}}
+      - {target: {n: 21}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 22}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 23}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 24}, source: {i: 26}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {target: {n: 25}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 26}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 27}, source: {i: 26}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+  - id: kachi_1968_e678_two_primary
+    atlas: exceptional
+    title: '2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_i(E_6)$ for $i\leq22$, $\pi_i(E_7)$ for $i\leq25$ (except $i=23$, see the erratum `kachi_1968_e7_degree_23`), $\pi_i(E_8)$ for $i\leq28$. Kachi writes $\pi_i(G:2)$ for the group made of the 2-component and a free part of index prime to 2; the atlas writes $\mathbb{Z}_2$ for $\mathbb{Z}_{(2)}$. The groups for $i\leq3$ are classical.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the three tables (pp. 109–110)', role: original, note: 'the groups of $E_8$ are on p. 109, those of $E_7$ and $E_6$ on p. 110; the first table is headed $E_8$'}
+      - {ref: MimuraToda1991, locator: 'Chapter VI, Theorems 7.15, 7.19 and Corollary 7.20 with Remark 7.20′ (pp. 361–364)', role: confirmation, note: 'the low degrees of $E_6$, $E_7$, $E_8$; the text layer of the scan is poor and this was not compared cell by cell'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The three tables read on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the paper prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; that cell is left out. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+  - id: bott_samelson_e678_low
+    atlas: exceptional
+    title: 'The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_1=\pi_2=0$ and $\pi_3\cong\mathbb{Z}$ for every compact simply connected simple group; $\pi_i(E_6)=0$ for $4\leq i\leq8$ and $\pi_9(E_6)\cong\mathbb{Z}$; $\pi_i(E_7)=0$ for $4\leq i\leq10$ and $\pi_{11}(E_7)\cong\mathbb{Z}$; $\pi_i(E_8)=0$ for $4\leq i\leq14$ and $\pi_{15}(E_8)\cong\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1 (p. 109)', role: original, note: 'the statement, "according to Bott–Samelson"'}
+      - {ref: BottSamelson1958, locator: null, role: original, second_hand: true, note: 'attributed by Kachi; not read'}
+      - {ref: MimuraToda1991, locator: 'Theorems 7.15 and 7.19, Corollary 7.20 (pp. 361–364)', role: confirmation, note: 'the same ranges, in the text layer of the scan'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Kachi's statement read on the page image of p. 109. Bott–Samelson 1958 was not read; the citation of it is second-hand and supports nothing here.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+  - id: kachi_mimura_1999_f4_22
+    atlas: exceptional
+    title: '$\pi_{22}(F_4)$ (Kachi–Mimura 1999 with Mimura 1967)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{22}(F_4)\cong\mathbb{Z}/27$. Mimura (1967) has the group as $\mathbb{Z}/9$ or $\mathbb{Z}/27$ and nothing else, with no 2-primary part; Kachi and Mimura (1999) find the 3-primary component to be $\mathbb{Z}/27$.
+    techniques: []
+    citations:
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, the row of F₄ at the prime 3, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27, computed from Harper''s splitting of F₄ at 3'}
+      - {ref: Harper1974, locator: 'the Theorem (p. 58)', role: confirmation, note: 'F₄ is mod 3 equivalent to K × B₅(3), the S¹¹-bundle over S¹⁵ classified by α₁, as Kachi–Mimura use it; the homotopy groups of K are not in this paper'}
+      - {ref: Mimura1967, locator: '(3.7) (p. 147), cases 1 and 2 (pp. 148–149), the table (p. 132)', role: original, note: 'the group is Z/9 or Z/27 and has no other odd component; the 2-primary part is 0 (`mimura_1967_f4_22`)'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The row $\pi_i(F_4:3)$ read on the rendered page 48 (200 dpi). The rows of $G_2$ and $F_4$ for $i\leq21$ agree with the atlas's integral groups at the prime 3: $\pi_{18}(F_4)=\mathbb{Z}/720\oplus\mathbb{Z}/3$ has 3-part $9+3$, $\pi_{21}(F_4)=(\mathbb{Z}/3)^2$, $\pi_{18}(G_2)=\mathbb{Z}/240$ has $3$, $\pi_{22}(G_2)$ has $9$. That no prime $\geq5$ contributes is Mimura's statement, taken from the atlas's reading of his table.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+  - id: kachi_mimura_1999_three_primary
+    atlas: exceptional
+    title: '3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999)'
+    base: {id: three_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **3-primary components, not the integral groups:** $\pi_i(G:3)$ for $3\leq i\leq36$ ($G_2$, $E_8$), $i\leq34$ ($F_4$, $E_6$), $i\leq33$ ($E_7$). Kachi and Mimura write $\pi_i(G:3)$ for the group made of the 3-component and a free part of index prime to 3; the atlas writes $\mathbb{Z}_3$ for $\mathbb{Z}_{(3)}$. The paper's table has empty places for $F_4$ and $E_6$ in degrees 35, 36 and for $E_7$ from degree 34, and prints "9 or 3" for $\pi_{26}(E_7:3)$ (no cell). For $E_6$ in degrees 11 and 15 the table prints $0$; the groups are $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`). $G_2$ and $F_4$ in degrees $\leq23$ were compared with the atlas's integral groups (Mimura 1967).
+    techniques: []
+    citations:
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', role: original, note: 'the three tables, degrees 3 to 16, 17 to 25, 26 to 30 and 31 to 36'}
+      - {ref: Harper1974, locator: 'the Theorem (p. 58)', role: confirmation, note: 'the splitting of F₄ at 3 on which the rows of F₄ and E₆ rest'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        All four tables read on the rendered page 48 (200 to 230 dpi); the proofs (pp. 47–48, the cell complexes and exact sequences) were not checked. Cross-checks: the free summands lie in the rational degrees of each group ($G_2$: 3, 11; $F_4$: 3, 11, 15, 23; $E_6$: 3, 9, 11, 15, 17, 23; $E_7$: 3, 11, 15, 19, 23, 27; $E_8$: 3, 15, 23, 27, 35), except $E_6$ in degrees 11 and 15; the 3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) agree with the table cell by cell; $E_6$ at $i=3,9,17,23$ and $E_7$, $E_8$ agree with the ranks of the 2-primary groups of Kachi 1968.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 2}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 6}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 9}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 11}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 2}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 14}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 15}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 16}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 18}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 19}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
+      - {target: {n: 2}, source: {i: 23}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 30}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 34}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 36}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 11}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 4}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 15}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 4}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 18}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 4}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}, note: 'the paper prints 0; see the erratum'}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}, note: 'the paper prints 0; see the erratum'}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 6}, source: {i: 24}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
+      - {target: {n: 6}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 6}, source: {i: 27}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 28}, value: {latex: '\mathbb{Z}/27\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/27 + (Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 29}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 30}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 32}, value: {latex: '\mathbb{Z}/27\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/27 + (Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 33}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 7}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/9', plain: 'Z/27 + Z/9'}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 8}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 30}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}_{3}\oplus\mathbb{Z}/3', plain: 'Z_3 + Z/3'}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+  - id: yang_2026_so_27
+    atlas: classical_so
+    title: '2-primary components of $\pi_{27}(\operatorname{SO}(n))$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{27}(\operatorname{SO}(n))$ for $3\leq n\leq27$ with the free summands $\mathbb{Z}_2$ for $n\geq15$ (the rank is 1 from $n=15$ on; $n=28$, where it is 2, lies outside the window; $\pi_{27}(\operatorname{SO}(n))$ for $n\geq29$ is $\mathbb{Z}$). The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 12.1.1 (v4, pp. 162–163)', note: 'with generators and relations; the groups are written π_27(SO(m))'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of arXiv:2610.28447v4 (printed pp. 162, 163); the proofs were not read. The free ranks agree with the rational type ($\pi_{27}(\operatorname{SO}(n))\otimes\mathbb{Q}$ is $\mathbb{Q}$ for $15\leq n\leq27$). The validator's exact-sequence checks pass against the neighbouring degrees.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 5}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 27}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/2', plain: '(Z/8)^2 + Z/2'}}
+      - {target: {n: 9}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 10}, source: {i: 27}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
+      - {target: {n: 11}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 12}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 13}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 14}, source: {i: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 15}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 16}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 17}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 18}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 19}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z_2 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z_2 + (Z/2)^4'}}
+      - {target: {n: 21}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z_2 + (Z/2)^2'}}
+      - {target: {n: 22}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/4', plain: 'Z_2 + Z/4'}}
+      - {target: {n: 23}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 24}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 25}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 26}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 27}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+  - id: yang_2026_so_28
+    atlas: classical_so
+    title: '2-primary components of $\pi_{28}(\operatorname{SO}(n))$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{28}(\operatorname{SO}(n))$ for $3\leq n\leq27$ except $n=11$, where the paper leaves two groups, $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ (open entry `yang_2026_so_28_n11`); $\pi_{28}(\operatorname{SO}(12))$ is given there without generators (as $(\mathbb{Z}/2)^6$). For $n\geq30$ the group is $0$. The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25) and stay open here.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 13.1.1 (v4, pp. 172–173)', note: 'with generators and relations; the groups are written π_28(SO(m))'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of arXiv:2610.28447v4 (printed pp. 172, 173); the proofs were not read. The rank is 0 throughout (stable $\pi_{28}(\operatorname{SO})=0$). The validator's exact-sequence checks pass against the neighbouring degrees.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/4)^2 + (Z/2)^6'}}
+      - {target: {n: 5}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 9}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 10}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 13}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 14}, source: {i: 28}, value: {latex: '\mathbb{Z}/32', plain: 'Z/32'}}
+      - {target: {n: 15}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 16}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 17}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 18}, source: {i: 28}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 19}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 21}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 22}, source: {i: 28}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 23}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 24}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 25}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 26}, source: {i: 28}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 27}, source: {i: 28}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+  - id: yang_2026_so_28_n11
+    atlas: classical_so
+    title: '$\pi_{28}(\operatorname{SO}(11))$, 2-primary component (open in Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    statement: >-
+      Yang et al. (Theorem 13.1.1, v4 p. 172) determine the generators of $\pi_{28}(\operatorname{SO}(11))$ but not the extension: the group is $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$, according to whether the element $4t\xi''+(\xi''\pm\lambda'')$ ($t\in\mathbb{Z}$, $\operatorname{ord}(\xi''\pm\lambda'')=2$) has order 2 or 4. The image of $\pi_{28}(\operatorname{SO}(10))$ is $(\mathbb{Z}/2)^3$ and the image in $\pi_{28}(S^{10})$ is $(\mathbb{Z}/2)^2$. The cell stays empty.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 13.1.1 (v4, p. 172)', note: 'the two remaining possibilities'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of arXiv:2610.28447v4 (printed p. 172).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 11}, source: {i: 28}, value: {latex: '?', plain: '?'}, note: '(Z/2)^5 or (Z/2)^3 + Z/4; not decided in the source'}
+  - id: furukawa_1978_su
+    atlas: classical_su
+    title: '$\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24, 25, 27$. Degree 26 is left out: the printed groups are incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+    techniques: []
+    citations:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 71–72 (the text layer garbles the tables); the proofs were not read. The 2-primary parts agree with Yang et al.'s groups of $\operatorname{SO}(6)\cong\operatorname{SU}(4)/\pm1$ and $\operatorname{SO}(5)\cong\operatorname{Sp}(2)/\pm1$ in degrees 24 to 27, and the odd parts with the atlas's integral groups of $\operatorname{SO}(5)$, $\operatorname{SO}(6)$ in degrees 24 and 25.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/132', plain: 'Z/132'}}
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/210\oplus\mathbb{Z}/6', plain: 'Z/210 + Z/6'}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/2'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/840 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/4 + Z/2'}}
+  - id: furukawa_1978_sp
+    atlas: classical_sp
+    title: '$\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{Sp}(2))$ for $i=24, 25, 27$. Degree 26 is left out: the printed group is incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+    techniques: []
+    citations:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 71–72 (the text layer garbles the tables); the proofs were not read. The 2-primary parts agree with Yang et al.'s groups of $\operatorname{SO}(6)\cong\operatorname{SU}(4)/\pm1$ and $\operatorname{SO}(5)\cong\operatorname{Sp}(2)/\pm1$ in degrees 24 to 27, and the odd parts with the atlas's integral groups of $\operatorname{SO}(5)$, $\operatorname{SO}(6)$ in degrees 24 and 25.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/2', plain: 'Z/840 + Z/2'}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: oda_1978_su
+    atlas: classical_su
+    title: '2-primary parts of SU(3), SU(4), $24\leq i\leq36$ (Oda 1978)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $24\leq i\leq36$. The groups are finite; the odd components are not in the paper.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', role: original, note: 'with generators'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the introduction's table (p. 77) and of the theorem with the generators; where the superscripts of the table are small, the number of generators in the theorem decides ($\pi_{32}(\operatorname{SU}(4))$: $8^2+2^6$; $\pi_{29}(\operatorname{Sp}(2))$: $16+2^3$). The proofs were not read. The groups of degrees 24 to 27 agree with the 2-primary parts of Furukawa (1978) and with Yang et al.'s $\operatorname{SO}(5)$, $\operatorname{SO}(6)$.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 3}, source: {i: 31}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/4)^2 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 32}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/4)^2 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/4)^2 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/16 + (Z/2)^4'}}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/16 + (Z/8)^2 + (Z/2)^4'}}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: 'Z/8 + Z/4 + (Z/2)^7'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/8)^2 + (Z/2)^6'}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/8 + (Z/4)^2 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/8)^2 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/8 + Z/4 + (Z/2)^6'}}
+  - id: oda_1978_sp
+    atlas: classical_sp
+    title: '2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_i(\operatorname{Sp}(2))$ for $24\leq i\leq36$. The groups are finite; the odd components are not in the paper.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', role: original, note: 'with generators'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the introduction's table (p. 77) and of the theorem with the generators; where the superscripts of the table are small, the number of generators in the theorem decides ($\pi_{32}(\operatorname{SU}(4))$: $8^2+2^6$; $\pi_{29}(\operatorname{Sp}(2))$: $16+2^3$). The proofs were not read. The groups of degrees 24 to 27 agree with the 2-primary parts of Furukawa (1978) and with Yang et al.'s $\operatorname{SO}(5)$, $\operatorname{SO}(6)$.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/16 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 30}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + Z/8 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 2}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + Z/4 + (Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 2}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 2}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/4 + (Z/2)^5'}}
+  - id: yang_2026_so_29
+    atlas: classical_so
+    title: '2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{29}(\operatorname{SO}(n))$ for $3\leq n\leq6$ and $15\leq n\leq27$. The cases $7\leq n\leq14$ are not determined in the book ("remain under investigation"): no cell. Free summands do not occur in this range (rank 0 for $n\leq29$). The odd components are not in the paper and stay open here.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 14.1.1 (v4, pp. 197–198)', note: 'with generators and relations; the groups are written π_29(SO(m))'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of arXiv:2610.28447v4 (printed p. 197, the text layer for the rest of the theorem checked against its page). The proofs were not read. The validator's exact-sequence checks pass.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}', plain: '(Z/4)^2 + (Z/2)^6'}}
+      - {target: {n: 5}, source: {i: 29}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/16 + (Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 29}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/16 + (Z/2)^4'}}
+      - {target: {n: 15}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 17}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 18}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 19}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 20}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {target: {n: 21}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/2', plain: '(Z/4)^2 + Z/2'}}
+      - {target: {n: 22}, source: {i: 29}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
+      - {target: {n: 23}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 24}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 25}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 26}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 27}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -26468,6 +27351,7 @@ errata:
         $\operatorname{Sp}(2)$ covers $\operatorname{SO}(5)$, and Mimura and Toda have two summands. Eight are impossible: in the fibre sequence of $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group lies between a quotient of $\pi_{16}(S^3)=\mathbb{Z}/6$ and a subgroup of $\pi_{16}(S^7)=(\mathbb{Z}/2)^4$.
       by:
         - {ref: MimuraToda1964, locator: '§1, the table (p. 217)'}
+        - {ref: Kachi1968, locator: 'Proposition 4.1 (p. 24)'}
     atlas_choice: >-
       The cell has $(\mathbb{Z}/2)^2$, from `mimura_toda_1964_sp` through the covering.
     verification:
@@ -26475,7 +27359,7 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        The table read on the page image at high resolution.
+        The table read on the page image at high resolution. Kachi (1968), Proposition 4.1 (p. 24), read on the page image, has $\pi_{16}(R_5:2)=\mathbb{Z}_2+\mathbb{Z}_2$ as well.
     added: '2026-12-17'
   - id: kachi_mukai_2000_so5_table
     kind: misprint
@@ -26602,6 +27486,81 @@ errata:
       date: '2026-12-17'
       note: >-
         Read on the page image of p. 101.
+    added: '2026-12-17'
+  - id: kachi_1968_e7_degree_23
+    kind: unclear
+    title: 'Kachi, Homotopy groups of $E_6$, $E_7$, $E_8$, p. 110: $\pi_{23}(E_7:2)$ has no free summand'
+    statement: >-
+      The table of the 2-primary groups of $E_7$ prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$ in degree 23 (and the same in degree 24). The rank of $\pi_{23}(E_7)$ is 1: the exponents of $E_7$ give generators of $H^*(E_7;\mathbb{Q})$ in degrees $3, 11, 15, 19, 23, 27, 35$, which Kachi himself states in §1 (Serre's $\mathcal{C}$-theory). A group without a free summand cannot be right in degree 23; the correct group is probably $\mathbb{Z}+\mathbb{Z}_2+\mathbb{Z}_2$, but nothing read says so.
+    sources:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_7:2)$ (p. 110)', says: '$\pi_{23}(E_7:2)=Z_2+Z_2+Z_2$, $\pi_{24}(E_7:2)=Z_2+Z_2+Z_2$'}
+      - {ref: KachiNagoya1968, locator: '§1 (p. 109)', says: 'the rank of $\pi_q(G)$ is the number of generators of $H^*(G;k)$ of degree $q$'}
+    about:
+      - {atlas: exceptional, target: {n: 7}, source: {i: 23}}
+    resolution:
+      state: open
+      text: >-
+        Not resolved. Degree 23 of $E_7$ is left empty; the neighbouring cells of the table do have the rank the rational type gives. The proof in §§2 to 5 of the paper would settle which summand is meant.
+    atlas_choice: >-
+      `kachi_1968_e678_two_primary` has no cell for $E_7$ in degree 23.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the page image of p. 110 at 220 dpi. The rational degrees of $E_7$ are the standard ones (exponents $1,5,7,9,11,13,17$), not read in a source here; Kachi's rank statement on p. 109 and his own entries in degrees 11, 15, 19 agree with them.
+    added: '2026-12-17'
+  - id: kachi_mimura_1999_e6_degrees_11_15
+    kind: misprint
+    title: 'Kachi–Mimura, Homotopy groups of compact exceptional Lie groups, p. 47: $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$ are $\mathbb{Z}$, not $0$'
+    statement: >-
+      The table of the 3-primary components prints $0$ for $E_6$ in degrees 11 and 15. Both groups have rank 1: the rational generators of $E_6$ lie in the degrees $3, 9, 11, 15, 17, 23$, and the paper itself has $E_6$ 3-equivalent to $F_4\times B_2(9,17)$, where $F_4$ has $\mathbb{Z}$ in degrees 11 and 15 (the row of $F_4$ in the same table). Kachi 1968 has $\pi_{11}(E_6:2)=\pi_{15}(E_6:2)=\mathbb{Z}$.
+    sources:
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the first table (p. 47)', says: 'π_i(E₆:3) = 0 for i = 10, 11 and for i = 13 to 16; ∞ in degrees 3 and 9; 3 in degree 12'}
+      - {ref: KachiMimura1999, locator: 'the text before Theorem 1 (p. 47)', says: 'E₆ is 3-equivalent to F₄ × B₂(9,17) (Harris)'}
+      - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_6:2)$ (p. 110)', says: 'π_11(E₆:2) = Z and π_15(E₆:2) = Z'}
+    about:
+      - {atlas: exceptional, target: {n: 6}, source: {i: 11}}
+      - {atlas: exceptional, target: {n: 6}, source: {i: 15}}
+    resolution:
+      state: resolved
+      text: >-
+        $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$ are $\mathbb{Z}_3$: by the rank, by the product $F_4\times B_2(9,17)$ (the groups of $B_2(9,17)$ start in degree 9 and have no free summand in degrees 11 and 15 that would cancel those of $F_4$) and by the 2-primary groups of Kachi 1968. The atlas's own argument that no finite 3-primary summand accompanies them: $B_2(9,17)$ is an $S^9$-bundle over $S^{17}$, and in degrees 11 and 15 it contributes nothing at 3 ($\pi_{11}(S^9)$ and $\pi_{15}(S^9)$, stems 2 and 6, are 2-groups; $\pi_i(S^{17})=0$ for $i\leq16$ and $\pi_{12}(S^{17})=0$); so $\pi_{i}(E_6:3)=\pi_{i}(F_4:3)$ for $i=11,15$, and the row of $F_4$ in the same table has one free summand there and nothing else.
+      by:
+        - {ref: KachiNagoya1968, locator: '§1 (pp. 109–110)'}
+        - {ref: KachiMimura1999, locator: the text before Theorem 1 (p. 47)}
+    atlas_choice: >-
+      `kachi_mimura_1999_three_primary` enters $\mathbb{Z}_3$ in both cells, with a note.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the rendered page; the rank is the standard one for $E_6$ (exponents $1,4,5,7,8,11$), not read in a source here.
+    added: '2026-12-17'
+  - id: furukawa_1978_degree_26
+    kind: unclear
+    title: 'Furukawa, Bull. Aichi Univ. Education 27, p. 71: the groups $\pi_{26}$ of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$ are incomplete at the odd primes'
+    statement: >-
+      Theorem 1.1 prints $\pi_{26}(\operatorname{SU}(3))=(2)^2+3$, $\pi_{26}(\operatorname{SU}(4))=(2)^2+8+(3)^2+5+7+11$ and $\pi_{26}(\operatorname{Sp}(2))=2+8+3+5+7+11$ (orders of cyclic summands). These contradict the exact sequences of the bundles with the atlas's sphere groups. In $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group $\pi_{27}(S^7)=\mathbb{Z}/24$ has no summand of order 13, so $\pi_{26}(S^3)=\mathbb{Z}/5460\oplus\mathbb{Z}/3$ (which has $13\mid5460$) maps injectively at the prime 13 into $\pi_{26}(\operatorname{Sp}(2))$; the printed group has no 13. The same holds for $\operatorname{SU}(4)\simeq_{(13)}S^3\times S^5\times S^7$. For $\operatorname{SU}(3)$ the primes 5, 7 and 13 are all missing: $\pi_{27}(S^5)$ has no 5-, 7- or 13-torsion (stem 22), so the 5-, 7- and 13-parts of $\pi_{26}(S^3)$ inject into $\pi_{26}(\operatorname{SU}(3))$. The validator's check E096 on `su_fibration`, `so_fibration` and `sp_fibration` fails with the printed groups. The groups in degrees 24, 25 and 27 pass.
+    sources:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72), column $i=26$', says: 'π_26(SU(3)) = (2)²+3; π_26(SU(4)) = (2)²+8+(3)²+5+7+11; π_26(Sp(2)) = 2+8+3+5+7+11'}
+    about:
+      - {atlas: classical_su, target: {n: 3}, source: {i: 26}}
+      - {atlas: classical_su, target: {n: 4}, source: {i: 26}}
+      - {atlas: classical_sp, target: {n: 2}, source: {i: 26}}
+    resolution:
+      state: open
+      text: >-
+        Not resolved. The likely cause is an omission of the primes from the first stem in which they occur ($13$ from degree 26 on), but Oda (1978), who treats the same groups, gives the 2-primary components only (his 2-primary parts agree with Furukawa's) and says the odd ones are 'easily obtained', and nothing read says so. The three cells stay empty. The 2-primary components of $\pi_{26}(\operatorname{SO}(5))$ and $\pi_{26}(\operatorname{SO}(6))$ are in `yang_2026_so_26` and agree with Furukawa's.
+    atlas_choice: >-
+      `furukawa_1978_su` and `furukawa_1978_sp` have no cells in degree 26.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the page image of p. 71. The argument uses the atlas's own groups $\pi_{26}(S^3)$ and $\pi_{27}(S^7)$ and the primary decomposition of the spheres (first $p$-torsion of $S^3$ in the stem $2p-3$); it does not depend on Furukawa's other entries.
     added: '2026-12-17'
 efforts:
   - id: mathlib_homotopy_group

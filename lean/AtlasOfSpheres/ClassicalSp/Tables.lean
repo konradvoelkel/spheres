@@ -223,4 +223,164 @@ theorem mimura_toda_1964_sp.n2_i9 :
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i9
 
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i24  sha256:8586cd2021d9e9a6
+/-- Atlas table cell `furukawa_1978_sp.n2_i24`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i24 :
+    Nonempty (Additive (CompactSpPi 2 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i24
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i25  sha256:49fe5feb1455ac3f
+/-- Atlas table cell `furukawa_1978_sp.n2_i25`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/840 + Z/2. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i25 :
+    Nonempty (Additive (CompactSpPi 2 25) ≃+ ZMod 840 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i25
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i27  sha256:92c11958449dc044
+/-- Atlas table cell `furukawa_1978_sp.n2_i27`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i27 :
+    Nonempty (Additive (CompactSpPi 2 27) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i27
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i24  sha256:3faa314accaa3549
+/-- Atlas table cell `oda_1978_sp.n2_i24`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i24 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 24)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i24
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i25  sha256:a3bbeee6581b77f2
+/-- Atlas table cell `oda_1978_sp.n2_i25`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i25 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 25)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i25
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i26  sha256:33779de676b04c60
+/-- Atlas table cell `oda_1978_sp.n2_i26`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i26 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i26
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i27  sha256:ea04a46d07e7e8ba
+/-- Atlas table cell `oda_1978_sp.n2_i27`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i27 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 27)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i27
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i28  sha256:efc7016cfd5bb3e9
+/-- Atlas table cell `oda_1978_sp.n2_i28`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i28 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 28)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i28
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i29  sha256:62d4a05cc5753454
+/-- Atlas table cell `oda_1978_sp.n2_i29`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i29 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i29
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i30  sha256:99925492ebd30ccb
+/-- Atlas table cell `oda_1978_sp.n2_i30`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i30 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 30)) ℤ_[2] ≃+ ZMod 16 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i30
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i31  sha256:3536310a5cbddb64
+/-- Atlas table cell `oda_1978_sp.n2_i31`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i31 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 31)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i31
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i32  sha256:238735345bbca18b
+/-- Atlas table cell `oda_1978_sp.n2_i32`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i32 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 32)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i32
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i33  sha256:a5d9dc90b50cc97b
+/-- Atlas table cell `oda_1978_sp.n2_i33`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i33 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 33)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i33
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i34  sha256:b5154370acafc08d
+/-- Atlas table cell `oda_1978_sp.n2_i34`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i34 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 34)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i34
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i35  sha256:fb919b9d401bee9f
+/-- Atlas table cell `oda_1978_sp.n2_i35`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i35 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 35)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i35
+
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i36  sha256:0553193d04af03c9
+/-- Atlas table cell `oda_1978_sp.n2_i36`: 2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/ -/
+theorem oda_1978_sp.n2_i36 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 36)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oda_1978_sp.n2_i36
+
 end AtlasOfSpheres.ClassicalSp

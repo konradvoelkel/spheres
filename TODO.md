@@ -253,18 +253,29 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): Kachi 1968 (J. Fac. Sci. Shinshu Univ. 3, 13–33, not at
-  hand) replaces the second-hand citation for degree 16 in `kachi_mukai_1999_so` and should have $\pi_{15}(\operatorname{SO}(10))$, the atlas's own
-  argument in `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
-  degrees 24 to 29 from Yang et al. (G6).
-- [ ] The exceptional groups (SPEC §13.37). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
-  (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
-  and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
-  a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
-- [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
-  $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
-- [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
-  $\mathbb{C}$-motivic version, or nothing for now.
+- [ ] The groups acting on spheres, what is left (SPEC §13.34; `research/new-atlases-plan.md` §3.6). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
+  SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
+  groups (entry `yang_2026_so_28_n11`). (2) The odd components of $\pi_i(\operatorname{SO}(n))$ for $i=26,\dots,29$ and all $n$ except $n=5,6$ in degree 27
+  (Yang et al.'s odd sections stop at degree 25): by the comparison $\operatorname{SO}(2m+1)\sim\operatorname{Sp}(m)$, $\operatorname{SO}(2m+2)\sim\operatorname{SO}(2m+1)\times S^{2m+1}$ at odd primes, they follow from
+  $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (3) Degree 26 of
+  SU(3), SU(4), Sp(2) at odd primes: Furukawa's printed groups lack summands the bundle sequences force (erratum `furukawa_1978_degree_26`, open); Oda 1978 has only 2-primary parts. (4) No table at hand
+  for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); degrees 28 and 29 integrally
+  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978, the proofs were not read; Mimura–Toda 1970 (in the library) is not cited yet.
+- [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
+  the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`). Open: $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.), the odd parts of $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$
+  (they need SU(3): Furukawa/Oda), everything of $F_4$ above 23 at 2 and at primes $\geq5$, integral groups of $E_6$, $E_7$, $E_8$ above the first ones (they need the primes $\geq5$: no source at hand; Mimura's Handbook chapter
+  has tables), $\pi_{23}(E_7)$ is empty (erratum `kachi_1968_e7_degree_23`: the printed $\mathbb{Z}_2^3$ has rank 0, the rank is 1; Kachi's proof, §§2 to 5, would settle it), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
+  $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
+  Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
+- [ ] The motivic groups (G7): $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, then $\operatorname{SO}(n)$. Not started; the design is in the plan of 2026-12-17 (sources: Asok–Fasel arXiv 1204.4538 Thm 3.2, Thm 3.14, Prop. 3.15, §5 on realization;
+  arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Konrad has to decide first: (a) index $\operatorname{Sp}_{2n}$ by the matrix size (recommended) or by $n$; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...);
+  (c) first portion $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ only, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; and whether the motivic fibrations may stay out of `sequences` (the checker E096 works with
+  orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
+- [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
+  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. Waits for Konrad's decisions D1 (change of `SPEC.md`), D4–D8 (§8).
+  Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
+  (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
+  the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for what the
@@ -287,12 +298,10 @@ Needs Konrad:
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Property tests for exact sequences and Lean terms (Konrad, 2026-12-17; contracts as in SPEC §15.4):
-  - `scripts/atlas/sequences.py` first: 11 of 45 planted errors go unnoticed, the most of eight core modules (`model.py` 10 of 45). Build a
-    sequence that is exact from random finitely generated abelian groups, hide one group, and check that a forced value is the hidden group and
-    that no contradiction is reported. `orders` and `isomorphic` in `tests/test_contracts.py` decide isomorphism independently.
-  - `scripts/atlas/lean_terms.py`: its invariants as contracts, with tests on the random terms and expressions of `tests/test_contracts.py`.
-  - Then remove example tests, each only after a planted error shows that a property covers it; cases quoting a value from the literature stay.
+- [ ] Property tests, what is left of the round of 2026-12-17: `model.py` (10 of 45 planted errors unnoticed: the transport and completion engine and
+  `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
+  (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
+  `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
