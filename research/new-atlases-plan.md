@@ -255,7 +255,7 @@ Time for one Lean file with the certificate and its check (`decide +kernel`, one
 It doubles with every two degrees. The check recomputes each matrix three times and each coproduct table for every generator, so putting the
 matrices into the certificate should help; not tried. The range 18 is a compromise between the build time and what it shows (it contains h₄, h₃² and d₀).
 
-**On §4.6:** the method works, so the choice is open. Recommendation: not the page "Adams E₂" for its own sake (the classical stems of the
+**On §4.6** (continued in `ext-pages-plan.md`, which corrects the reason given here: over ℂ only seven cells are empty)**:** the method works, so the choice is open. Recommendation: not the page "Adams E₂" for its own sake (the classical stems of the
 atlas are known far beyond this range), but the ℂ-motivic version next: there the table would bear on cells of the motivic stable atlas. The
 resolution theorem holds over any commutative ring; the check would have to be rewritten over 𝔽₂[τ], which is not a field (**ours**, not
 tested).
