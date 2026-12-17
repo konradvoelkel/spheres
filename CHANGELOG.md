@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: the first motivic values
+
+- The homotopy sheaves of $S^{1,1}=\mathbb{G}_m$ are proved in Lean over every field: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
+  $\pi_{b,b}$ for $b\ge2$, and $0$ off that line. 47 statements are proved now, and these four are the first motivic ones.
+- The reason is that $\mathbb{G}_m$ is discrete, a sheaf and $\mathbb{A}^1$-invariant, so it is its own fibrant replacement; the rest is the
+  computation of the invertible functions on $\mathbb{G}_m\times U$ for a reduced scheme $U$.
+
 ## 2026-12-17 — Lean: 25 more items have a statement
 
 - 2,478 statements instead of 2,404; 83 items have none, 25 fewer. New are the stable $C_2$ groups completed at 2 or rationalized, the first

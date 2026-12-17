@@ -1,10 +1,10 @@
 # Lean: the next steps after v0.5.0
 
 > **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **Built: the clean-up (§2), the first C₂ proofs E1–E3
-> (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
+> (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5) and the first motivic values V1–V3 (§6).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (2026-12-17): 2,478 statements, all on definitions; 43 proved (36 classical, 7 over `C₂`); 83 atlas items have no statement.
+State (2026-12-17): 2,478 statements, all on definitions; 47 proved (36 classical, 7 over `C₂`, 4 motivic); 83 atlas items have no statement.
 
 ## 1. The result in short
 
@@ -242,7 +242,12 @@ homotopy of `R Y` is that of `Y`. For `𝔾ₘ` the conditions hold: it is a Nis
 | V4 | `gm_smash_discrete_vanishing`, `gm_smash_higher_contractions` | `𝔾ₘ^{∧q}` is discrete and `𝔸¹`-invariant, but not a sheaf. Needed: sheafification is invisible to `R`, and keeps `𝔸¹`-invariance | M to L | V1 |
 | V5 | `simplicial_circle_contracted`, `simplicial_circle_higher_vanishing` | The circle is `Bℤ`; fibrant up to equivalence if `H¹_Nis(U, ℤ) = 0` for smooth `U` | L | V3 |
 
-V1–V3 are the goal of this part. V4 and V5 each start with a page that checks the route against the definitions. Not planned:
+**V1–V3 are proved (2026-12-17), with the statements unchanged.** V1 is `MotivicDiscrete.lean` (local discrete spaces are fibrant, and the
+comparison with `R Y`, including `π₀`) and `MotivicDiscreteLoops.lean` (the `𝔾ₘ`-loops); V2 is `MotivicGm.lean`; V3 is `LaurentUnits.lean`,
+`GmLaurent.lean` (the units of `A[t, t⁻¹]` for reduced `A`, locally `u tⁿ`) and `MotivicGmValues.lean` (the sheaves). `k` need not be perfect.
+They cost CI five small TauCeti modules, each under a second.
+
+V4 and V5 are open. Each starts with a page that checks the route against the definitions. Not planned:
 `morel_vanishing`, `motivic_stable_vanishing` and every value with `K^MW`; they need Morel's connectivity and Hurewicz theorems.
 
 These proofs are about our definitions. That the definitions are those of the literature rests on what the headers of

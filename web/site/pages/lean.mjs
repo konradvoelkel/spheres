@@ -26,6 +26,7 @@ import {
   LS,
   mapRuleStmts,
   nProofs,
+  nProofsC2,
   nProofsClassical,
   nProvedLean,
   PROVED,
@@ -181,7 +182,7 @@ const AGDA_AHEAD_HTML = AGDA_AHEAD.some((id) => !kindOf(id)[1] || leanProved(id)
     'href="#effort-cubical_pi4s3_brunerie"><code>Cubical/Homotopy/Group/Pi4S3/Summary.agda</code>' +
     "</a>). On the classical table of this atlas (n ≤ 35, stems −1 to 73) cubical Agda reaches 178 values and Lean " +
     "144; the 34 between them are π₄(S³), π₄(S²) (by the Hopf fibration), and the first stem π<sub>n+1</sub>(Sⁿ) ≅ " +
-    'ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal\'s theorem to π₄(S³). That theorem is in <a ' +
+    "ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal's theorem to π₄(S³). That theorem is in <a " +
     'href="#effort-cubical_hopf_freudenthal_les">cubical Agda</a> (<code>Cubical/Homotopy/Freudenthal.agda</code>) ' +
     "and, since 2026-12-17, proved in this project. (πₙ(Sⁿ) ≅ ℤ for every n, also in cubical Agda " +
     "as <code>Cubical/Homotopy/Group/PinSn.agda</code>, is on TauCeti as the degree.) The Lean statement that is " +
@@ -204,7 +205,8 @@ page("/lean/", {
     (nProofs
       ? `${nProofs} statements have a proof: ${nProofsClassical} classical ones, most of them with TauCeti's ` +
         "theorems, some with Freudenthal's suspension theorem, which is proved in this project, and " +
-        `${nProofs - nProofsClassical} C₂-equivariant ones, also proved here; every other proof is still ` +
+        `${nProofsC2} C₂-equivariant and ${nProofs - nProofsClassical - nProofsC2} motivic ones (the homotopy ` +
+        "sheaves of 𝔾ₘ), also proved here; every other proof is still " +
         "<code>sorry</code>."
       : "Every proof is still <code>sorry</code>.") +
     " Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, " +

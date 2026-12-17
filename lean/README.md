@@ -95,6 +95,8 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MotivicDiscreteLoops.lean` | The homotopy groups of such a space: zero in positive degrees, the `𝔾ₘ`-loops of its points in degree `0` |
 | `MotivicFibrant.lean` | The maps whose injective objects are the motivically fibrant spaces |
 | `MotivicFibrantCriterion.lean` | A criterion for motivic fibrancy |
+| `MotivicGm.lean` | `𝔾ₘ` is a local discrete space, so motivically fibrant |
+| `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |

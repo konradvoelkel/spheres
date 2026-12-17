@@ -29,6 +29,7 @@ import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicHomotopySet
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
+import AtlasOfSpheres.MotivicGmValues
 import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorWittSheaf
 import AtlasOfSpheres.GWtilde

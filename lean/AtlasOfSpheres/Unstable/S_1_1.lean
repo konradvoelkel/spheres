@@ -19,7 +19,7 @@ See https://spheres.konradvoelkel.com/motivic-unstable/e/gm_pi_0_0/ -/
 theorem gm_pi_0_0 (k : Type*) [Field k] [PerfectField k] :
     SetSheaf.Iso (UnstablePiSet k (MotSphere k 1 1) 0 0) (AbSheaf.toSet (GmSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_motivicPiSet_gm_zero k
 -- ATLAS-STUB-END: gm_pi_0_0
 
 -- ATLAS-STUB-BEGIN: gm_pi_1_1  sha256:52d47f3050b4d8e4
@@ -30,7 +30,7 @@ See https://spheres.konradvoelkel.com/motivic-unstable/e/gm_pi_1_1/ -/
 theorem gm_pi_1_1 (k : Type*) [Field k] [PerfectField k] :
     SetSheaf.Iso (UnstablePiSet k (MotSphere k 1 1) 1 1) (AbSheaf.toSet (ZSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_motivicPiSet_gm_one k
 -- ATLAS-STUB-END: gm_pi_1_1
 
 end AtlasOfSpheres.Unstable

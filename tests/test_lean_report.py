@@ -116,8 +116,9 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
     # the classical statements TauCeti proves (2026-12-07), the first C_2 proofs (2026-12-16,
-    # lean/AtlasOfSpheres/EquivariantRange.lean) and what Freudenthal's theorem gives (2026-12-17,
-    # lean/AtlasOfSpheres/Freudenthal.lean); the audit checks them
+    # lean/AtlasOfSpheres/EquivariantRange.lean), what Freudenthal's theorem gives (2026-12-17,
+    # lean/AtlasOfSpheres/Freudenthal.lean) and the homotopy sheaves of G_m (2026-12-17,
+    # lean/AtlasOfSpheres/MotivicGmValues.lean); the audit checks them
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
     assert sm["proof"] == {
         "sorry": sm["statements"] - len(edited),
@@ -132,9 +133,15 @@ def test_report_counts_agree_with_the_generator() -> None:
         "c2_unstable_vanishing",
         "fixed_points_negative",
     }
+    gm = {
+        "gm_discrete_vanishing",
+        "gm_higher_contractions",
+        "gm_pi_0_0",
+        "gm_pi_1_1",
+    }
     assert {
         s["key"] for s in edited if not s["atlas"].startswith("classical_")
-    } == c2
+    } == c2 | gm
     freudenthal = {
         "freudenthal_edge",
         "freudenthal_iso",
@@ -142,7 +149,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         "toda_stable_stems.k0",
     }
     assert freudenthal <= {s["key"] for s in edited}
-    assert len(edited) == 32 + len(freudenthal) + len(c2)
+    assert len(edited) == 32 + len(freudenthal) + len(c2) + len(gm)
     # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), and pi^s_0
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
         "classical_stable_vanishing",

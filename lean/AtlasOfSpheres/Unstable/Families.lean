@@ -98,7 +98,7 @@ Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_discrete_v
 theorem gm_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ s + b) (h2 : 0 ≤ b) :
     GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 1 1) (Int.toNat (s + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_motivicPiGrp_gm k _ _
 -- ATLAS-STUB-END: gm_discrete_vanishing
 
 -- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:2f985e15b21a432c
@@ -108,7 +108,9 @@ Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_higher_con
 theorem gm_higher_contractions (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 2) :
     SetSheaf.Iso (UnstablePiSet k (MotSphere k 1 1) b.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨w, rfl⟩ : ∃ w : ℕ, b = ((w + 2 : ℕ) : ℤ) := ⟨(b - 2).toNat, by omega⟩
+  simp only [Int.toNat_natCast, UnstablePiSet, Nat.sub_self]
+  exact nonempty_motivicPiSet_gm_add_two k w
 -- ATLAS-STUB-END: gm_higher_contractions
 
 -- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:04f5957cef5c1ae5

@@ -33,10 +33,12 @@ export const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
 export const COMPS = LN.companions || [];
 
 export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
-// the classical proofs use TauCeti's theorems and our Freudenthal.lean, the others our EquivariantRange.lean
+// the classical proofs use TauCeti's theorems and our Freudenthal.lean
 export const nProofsClassical = LN.statements.filter(
   (s) => s.proof === "edited" && s.atlas.startsWith("classical_"),
 ).length;
+// proved in this project: EquivariantRange.lean
+export const nProofsC2 = LN.statements.filter((s) => s.proof === "edited" && s.atlas.startsWith("c2_")).length;
 // proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this
 // number first)
 export const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;

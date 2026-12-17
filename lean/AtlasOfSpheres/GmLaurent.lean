@@ -14,8 +14,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   polynomial rings (`laurent_gmMap`).
 * `exists_unitsMap_gmMap_eq_zpow`: **an invertible function on `𝔾ₘ × Spec A` that is `1` on the unit
   section is locally on `Spec A` a power of the coordinate**, for a reduced ring `A`.
-* `eq_one_of_unitsMap_gmSec`: **an invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` that is `1` on both unit
-  sections is `1`**, for a reduced ring `A`.
+* `eq_one_of_unitsMap_gmSec`: **an invertible function on `𝔾ₘ × 𝔾ₘ × Spec A` that is `1` on both
+  unit sections is `1`**, for a reduced ring `A`.
 * `eq_one_of_unitsMap_zero`: an invertible function on `𝔸¹ × X` that is `1` on the zero section is
   `1`, for a reduced scheme `X`: the units are `𝔸¹`-invariant.
 -/
