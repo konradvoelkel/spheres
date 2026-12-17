@@ -116,7 +116,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
     # the classical statements TauCeti proves (2026-12-07), the first C_2 proofs (2026-12-16,
-    # lean/AtlasOfSpheres/EquivariantRange.lean), what Freudenthal's theorem gives (2026-12-17,
+    # lean/AtlasOfSpheres/EquivariantRange.lean, and E4a, EquivariantTrivialTarget.lean, 2026-12-17), what Freudenthal's theorem gives (2026-12-17,
     # lean/AtlasOfSpheres/Freudenthal.lean) and the homotopy sheaves of G_m (2026-12-17,
     # lean/AtlasOfSpheres/MotivicGmValues.lean); the audit checks them
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
@@ -129,6 +129,8 @@ def test_report_counts_agree_with_the_generator() -> None:
         "c2_fixed_points_trivial_source",
         "c2_fixed_points_underlying_edge",
         "c2_stable_negative_vanishing",
+        "c2_trivial_target_sign_row",
+        "c2_trivial_target_two_sign_row",
         "c2_unstable_sign_target_vanishing",
         "c2_unstable_vanishing",
         "fixed_points_negative",
@@ -164,6 +166,12 @@ def test_report_counts_agree_with_the_generator() -> None:
         "so4_splitting",
         "so8_splitting",
         "sp1_is_s3",
+        "stab_so_edge",
+        "stab_so_iso",
+        "stab_sp_edge",
+        "stab_sp_iso",
+        "stab_su_edge",
+        "stab_su_iso",
         "su2_is_s3",
     }
     assert {
