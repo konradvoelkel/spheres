@@ -1,8 +1,33 @@
 # The Lean track: ten milestones
 
-> **Plan, 2026-12-17, in progress.** Konrad asked for this plan and for work on it without waiting for approval. A route marked **ours** is
+> **Plan of 2026-12-17, in progress; the report of 2026-12-18 is below.** Konrad asked for this plan and for work on it without waiting for approval. A route marked **ours** is
 > an argument checked by reading, not in Lean. Decisions that are his are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
+
+## Report (2026-12-18)
+
+Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
+
+**Proved** (61 → 89 statements):
+
+- T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
+- T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
+  (`LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean`).
+- T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
+
+**Stated, not proved** (3,026 → 3,164 statements):
+
+- T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
+- 116 statements of the exceptional atlas: `G₂` and `F₄` are defined (`ExceptionalGroups.lean`).
+
+**Open:**
+
+- T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
+- T5 (equivariant Freudenthal), T6 (the cells that need `η` as a boundary map), T8, T9: not started.
+- T10: 67 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, `K^MW` of a ring, the Adams eigenspaces) or for a decision.
+
+**Decisions waiting for Konrad** (at the end): the cohomological dimension in `cd k ≤ 2` (blocks seven items); to confirm, the statements with the characteristic inverted on
+the groups of sections, the two data edits of notation, `ringChar k ≠ 2` over `F_q`, and the definitions of `G₂` and `F₄`; from before, the orientation of the realization maps.
 
 ## State at the start (`279739a`)
 
