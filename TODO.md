@@ -261,8 +261,11 @@ Needs Konrad:
   a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
 - [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
   $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
-- [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
-  $\mathbb{C}$-motivic version, or nothing for now.
+- [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
+  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. Waits for Konrad's decisions D1 (change of `SPEC.md`), D4–D8 (§8).
+  Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
+  (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
+  the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for what the
