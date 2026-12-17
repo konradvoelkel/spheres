@@ -12,7 +12,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Atlases | 12: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional |
 | Entries | 98 (proved 74, open_unknown 24) |
 | Families | 155 |
-| Tables | 59, with 2666 values |
+| Tables | 59, with 2671 values |
 | Rules | 33 |
 | Maps | 26 |
 | Map rules | 54 |
@@ -20,10 +20,10 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
-| Errata | 67 (resolved 64, open 3) |
+| Errata | 68 (resolved 65, open 3) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2821 generated, 134 items skipped (localized 68, exceptional 45, symbol 8, open 6, map 5, qualifier 2) |
+| Lean statements | 2826 generated, 134 items skipped (localized 68, exceptional 45, symbol 8, open 6, map 5, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -38,7 +38,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Maps | 26 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |
-| Errata | 67 | 0 |
+| Errata | 68 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

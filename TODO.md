@@ -249,10 +249,9 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): five cells of $\operatorname{SO}(n)$ have no value,
-  $\pi_{17}$ for $n=10,11$ and $\pi_{18}$ for $n=10,11,12$. They are in Kachi–Mukai 1999 (Hiroshima Math. J. 29, open on Project Euclid, which
-  refuses automated downloads: Konrad fetches it). With it, and with Kachi 1968, replace the second-hand citations in `so_degrees_16_to_18` and
-  compare `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
+- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): Kachi 1968 (J. Fac. Sci. Shinshu Univ. 3, 13–33, not at
+  hand) replaces the second-hand citation for degree 16 in `kachi_mukai_1999_so` and should have $\pi_{15}(\operatorname{SO}(10))$, the atlas's own
+  argument in `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
   degrees 24 to 29 from Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
 - [ ] The exceptional groups (SPEC §13.36). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
   (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,

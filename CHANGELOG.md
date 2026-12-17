@@ -13,11 +13,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## 2026-12-17 — SO(n) up to degree 22
 
-- 34 more groups of $\operatorname{SO}(n)$, $10\le n\le20$, in degrees 15 to 22: from Kachi–Mukai (2000), Hirato–Kachi–Mukai (2006) and Yang et al. (2026), with
-  the odd components added by the atlas; $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ is derived from Mimura's and Kervaire's groups. Five
-  cells stay open, in degrees 17 and 18.
+- 39 more groups of $\operatorname{SO}(n)$, $10\le n\le20$, in degrees 15 to 22: from Kachi–Mukai (1999, 2000), Hirato–Kachi–Mukai (2006) and Yang et al. (2026), with
+  the odd components added by the atlas; $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ is derived from Mimura's and Kervaire's groups. No
+  cell up to degree 22 is empty any more.
 - Corrected: $\pi_{22}(\operatorname{SO}(9))$ is twice as large as Mimura's table of 1967 has it. The mistake is recorded with a count of orders,
-  with two mistakes in the table of Kachi–Mukai.
+  with three mistakes in the tables of Kachi–Mukai.
 
 ## 2026-12-17 — Lean: Ext over the Steenrod algebra
 
