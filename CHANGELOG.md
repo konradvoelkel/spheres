@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Ten more groups of SO(n)
+
+- $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$, derived by the atlas from Mimura's group for $\operatorname{SO}(9)$ and Kervaire's for
+  $\operatorname{SO}(11)$; and nine groups in degrees 16 to 21, from 2-primary groups restated in two preprints (Hirato et al. 2021, Yang et al. 2026)
+  and an argument for the odd components. 29 cells of $\operatorname{SO}(n)$ up to degree 23 still have no value.
+
 ## 2026-12-17 — Lean: Ext over the Steenrod algebra
 
 - The dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra at 2, the $E_2$ page of the classical Adams

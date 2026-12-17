@@ -249,9 +249,12 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): the groups of $\operatorname{SO}(n)$ in degrees 15 to 22
-  beyond Spin(7), Spin(9) and the stable range need the papers named in `docs/VERIFICATION.md` (2026-12-17); then degrees 24 to 29 from
-  Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
+- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): 29 cells of $\operatorname{SO}(n)$, $10\le n\le20$, have no
+  value. They need three papers (2-primary groups; the odd components follow from $\operatorname{Sp}(n)$ as in `so_degrees_16_to_21`):
+  Kachi–Mukai 1999 for $\pi_{17}$ ($n=10,11$) and $\pi_{18}$ ($n=10,11,12$); Kachi–Mukai 2000 for $\pi_{19}$ ($n=10,\dots,14$) and $\pi_{20}$
+  ($n=10,13,14,15$); Hirato–Kachi–Mukai 2006 for $\pi_{21}$ ($n=12,13,15,16$) and $\pi_{22}$ ($n=10,\dots,20$). With them and Kachi 1968, replace the
+  second-hand citations in `so_degrees_16_to_21` and `so_degree_21`, and compare `so_degree_15`. Then degrees 24 to 29 from Yang et al. (G6), and
+  the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
   $\mathbb{C}$-motivic version, or nothing for now.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
