@@ -343,4 +343,64 @@ theorem j_stable_surjective (n i : ℤ) (h : n ≥ i + 2 ∧ (i = 1 ∨ i = 3 �
   sorry
 -- ATLAS-STUB-END: j_stable_surjective
 
+-- ATLAS-STUB-BEGIN: stab_so_edge  sha256:a5efb7e44aff2e94
+/-- Atlas map rule `stab_so_edge`: Edge of the stable range of $\pi_i(\operatorname{SO}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_so_edge (n i : ℤ) (h : i = n - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective (stabSO n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSO_surjective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_so_edge
+
+-- ATLAS-STUB-BEGIN: stab_so_iso  sha256:83de7f75d5c0a67b
+/-- Atlas map rule `stab_so_iso`: Stable range of $\pi_i(\operatorname{SO}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_so_iso (n i : ℤ) (h : i < n - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Bijective (stabSO n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSO_bijective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_so_iso
+
+-- ATLAS-STUB-BEGIN: stab_sp_edge  sha256:51e3331f3b2327da
+/-- Atlas map rule `stab_sp_edge`: Edge of the stable range of $\pi_i(\operatorname{Sp}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_sp_edge (n i : ℤ) (h : i = (4 * n) + 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective (stabSp n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSp_surjective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_sp_edge
+
+-- ATLAS-STUB-BEGIN: stab_sp_iso  sha256:c8a0fb41bb91f2da
+/-- Atlas map rule `stab_sp_iso`: Stable range of $\pi_i(\operatorname{Sp}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_sp_iso (n i : ℤ) (h : i < (4 * n) + 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Bijective (stabSp n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSp_bijective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_sp_iso
+
+-- ATLAS-STUB-BEGIN: stab_su_edge  sha256:89da931726e33fe1
+/-- Atlas map rule `stab_su_edge`: Edge of the stable range of $\pi_i(\operatorname{SU}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_su_edge (n i : ℤ) (h : i = 2 * n) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective (stabSU n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSU_surjective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_su_edge
+
+-- ATLAS-STUB-BEGIN: stab_su_iso  sha256:24878097726fb23e
+/-- Atlas map rule `stab_su_iso`: Stable range of $\pi_i(\operatorname{SU}(n))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem stab_su_iso (n i : ℤ) (h : i < 2 * n) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Bijective (stabSU n.toNat i.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact stabSU_bijective n.toNat i.toNat (by omega)
+-- ATLAS-STUB-END: stab_su_iso
+
 end AtlasOfSpheres.Maps

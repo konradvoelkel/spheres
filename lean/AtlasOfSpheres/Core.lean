@@ -41,6 +41,7 @@ import AtlasOfSpheres.BousfieldKan
 import AtlasOfSpheres.ClassicalGroups
 import AtlasOfSpheres.ClassicalGroupsEval
 import AtlasOfSpheres.ClassicalGroupsValues
+import AtlasOfSpheres.ClassicalStableGroups
 import AtlasOfSpheres.JHomomorphism
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization

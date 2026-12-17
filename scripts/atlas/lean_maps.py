@@ -44,9 +44,9 @@ def affine(
 
     Every transform is affine, so evaluating it at 0 and at the unit vectors determines it;
     a further point checks that it really is affine."""
-    if fk in GROUPS and map_kind in ("stabilization", "stable_j_homomorphism"):
+    if fk in GROUPS and map_kind == "stable_j_homomorphism":
         raise Unexpressible(
-            "the stable group (n = ∞) has no Lean definition yet", "map"
+            "the stable J-homomorphism has no Lean definition yet", "map"
         )
     FK = KINDS[fk]
     names = [*FK.target, *FK.source]
@@ -334,6 +334,19 @@ def _j_homomorphism(a: str, b: str) -> str | None:
     return None
 
 
+def _stab_group(group: str, stable: str, name: str) -> Callable[[str, str], str | None]:
+    """`stabSU`, `stabSO`, `stabSp` (ClassicalStableGroups.lean), πᵢ(G(n)) → πᵢ(G)."""
+
+    def term(a: str, b: str) -> str | None:
+        src = re.fullmatch(rf"Additive \({group} {_ARG} {_ARG}\)", a)
+        dst = re.fullmatch(rf"Additive \({stable} {_ARG}\)", b)
+        if src and dst and src[2] == dst[1]:
+            return f"{name} {src[1]} {src[2]}"
+        return None
+
+    return term
+
+
 MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_classical": _stab_classical,
     "stab_c2": _stab_c2,
@@ -348,9 +361,19 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "eval_su": _evaluation,
     "eval_sp": _evaluation,
     "j_homomorphism": _j_homomorphism,
+    "stab_su": _stab_group("SUPi", "SUStablePi", "stabSU"),
+    "stab_so": _stab_group("SOPi", "SOStablePi", "stabSO"),
+    "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
-DEFINED_EVERYWHERE = ("stab_classical", "fixed_points_c2_stable", "completion")
+DEFINED_EVERYWHERE = (
+    "stab_classical",
+    "fixed_points_c2_stable",
+    "completion",
+    "stab_su",
+    "stab_so",
+    "stab_sp",
+)
 
 
 def map_term(map_id: str, a: str, b: str) -> str:
