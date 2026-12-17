@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of Spheres: pictures of our progress</title>
+<style>
+:root{--ink:#16191d;--muted:#5b6470;--bg:#fff;--panel:#f5f7f8;--line:#d6dbe0;--brand:#007d7e;--brand-ground:#d8f5f5;
+--t-motivic:#3d58b0;--t-c2:#934489;--t-classical:#a3424a;--t-etale:#4f6377;
+/* the states of a cell: the same in both themes, because they always lie on the black goal */
+--field:#0b0e12;--open:#20272e;--trace:#4a5560;--part:#35609f;--whole:#5b9bf0;--lean:#d6f3ff;--edge:transparent;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8ecef;--muted:#a3acb6;--bg:#111417;--panel:#1a1f24;--line:#2f363d;
+--brand:#2cc5c5;--brand-ground:#0f2a2b;--t-motivic:#8ea6f5;--t-c2:#dc8fd0;--t-classical:#f0938f;--t-etale:#a9bccd;--field:#000;--edge:#3a434c;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#e8ecef;--muted:#a3acb6;--bg:#111417;--panel:#1a1f24;--line:#2f363d;
+--brand:#2cc5c5;--brand-ground:#0f2a2b;--t-motivic:#8ea6f5;--t-c2:#dc8fd0;--t-classical:#f0938f;--t-etale:#a9bccd;--field:#000;--edge:#3a434c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1120px;margin:0 auto;padding:1.2rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{font-size:1.25rem;margin:3rem 0 .3rem;line-height:1.3}
+h3{font-size:1rem;margin:0}
+p{max-width:46rem;margin:.5rem 0}
+sub,sup{line-height:0;font-size:.72em}
+.muted,figcaption,.why{color:var(--muted);font-size:.9rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.seg button{font:inherit;font-size:.9rem;border:0;background:var(--bg);color:var(--ink);padding:.4rem .8rem;min-height:2.4rem;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand-ground);font-weight:600}
+button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;padding:.8rem 1rem;margin:1rem 0}
+.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.6rem 0;font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--muted);flex:none;background:var(--c)}
+.name{display:flex;align-items:baseline;gap:.45rem}
+.name i{width:.65rem;height:.65rem;border-radius:2px;background:var(--t);flex:none;align-self:center}
+.rec{font-size:.75rem;font-weight:600;background:var(--brand-ground);border:1px solid var(--brand);border-radius:1rem;padding:.1rem .6rem;vertical-align:.15em;white-space:nowrap}
+@media (max-width:640px){#sum{display:none}.bar{gap:.5rem}.seg button{padding:.4rem .55rem;font-size:.85rem}}
+/* A */
+.nest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.3rem 1rem;margin:1rem 0;align-items:end}
+.nest .sq{position:relative;aspect-ratio:1;max-width:190px;background:var(--field);border:1px solid var(--edge);margin:.4rem 0}
+.nest .sq b{position:absolute;left:0;bottom:0;display:block}
+.nest .num{font-size:.85rem;color:var(--muted)}
+/* B, D, F */
+.rows{margin:1rem 0;display:grid;gap:.55rem}
+.row{display:grid;grid-template-columns:13.5rem 1fr 4.2rem;gap:.8rem;align-items:center}
+.row .v{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right}
+.track{position:relative;height:20px;background:var(--field);border:1px solid var(--edge);border-radius:0 4px 4px 0;overflow:hidden;display:flex}
+.track b{display:block;height:100%;flex:none;box-shadow:inset -1px 0 0 var(--field)}
+.line{position:relative;height:20px}
+.line::before{content:"";position:absolute;left:0;right:calc(100% - var(--goal));top:9px;height:2px;background:var(--line)}
+.line b{position:absolute;left:0;top:4px;height:12px;border-radius:0 4px 4px 0}
+.line u{position:absolute;top:2px;height:16px;width:2px;background:var(--ink);text-decoration:none}
+@media (max-width:640px){.row{grid-template-columns:1fr auto;gap:.1rem .6rem}.row>:nth-child(2){grid-column:1/-1;grid-row:2}.row .v{grid-row:1;grid-column:2}}
+/* C */
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.6rem;margin:1rem 0}
+.maps .wide{grid-column:1/-1}
+@media (max-width:800px){.maps{grid-template-columns:minmax(0,1fr)}}
+.maps figure,.times figure{margin:0;min-width:0}
+canvas{display:block;max-width:100%;touch-action:pan-y;cursor:crosshair}
+.maps .frame{margin:.4rem 0 .2rem;max-width:100%}
+.ax{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);gap:1rem}
+/* E */
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem;margin:1rem 0}
+.times svg{display:block;width:100%;height:auto;overflow:visible}
+#F .row{grid-template-columns:13.5rem 1fr 6.5rem}
+@media (max-width:640px){#F .row{grid-template-columns:1fr auto}}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-size:.88rem;width:100%;margin:.6rem 0}
+th,td{text-align:right;padding:.35rem .5rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td.l,th.l{text-align:left}
+thead th{font-size:.82rem;color:var(--muted);font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.85rem;padding:.3rem .55rem;border-radius:5px;max-width:17rem;opacity:0;transition:opacity .1s}
+#tip.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Pictures of our progress</h1>
+<p>Six ways to show how far the Atlas of Spheres is, all drawn from the data of 17 December 2026 (commit <code>9fc1c6c</code>). This is a draft to choose from; nothing here is on the site.</p>
+<div class="box" id="reco"></div>
+<div class="bar">
+<span class="seg" role="group" aria-label="Goal"><button data-goal="far" aria-pressed="true">Distant goal</button><button data-goal="near" aria-pressed="false">Nearer goal</button></span>
+<span class="seg" role="group" aria-label="Theme"><button data-th="light">Light</button><button data-th="dark">Dark</button></span>
+<span class="muted" id="sum"></span>
+</div>
+<div class="legend" id="legend"></div>
+
+<h2>A. Your idea: rectangles inside each other</h2>
+<p>Black is the goal, blue is what is proved in the literature, light blue what is proved in Lean. The areas are true to the numbers. The blue is lighter than the dark blue you described, because dark blue on black is hard to see.</p>
+<div class="nest" id="A"></div>
+<p class="muted">Good: one look, and the small Lean part stays visible. Weak: areas are hard to compare (a quarter of the area is half the side), and the picture does not say which groups are missing. Partly known groups stay black here.</p>
+
+<h2>B. Your idea: bars for all atlases</h2>
+<p>Each bar is one goal, from 0 to 100 %. The number at the end is the share that is wholly known.</p>
+<div class="rows" id="B"></div>
+<p class="muted">Good: compares the atlases, and has room for the partly known groups. Weak: the Lean part is thinner than a hair, so it is drawn at least 3 px wide. The share depends on the goal: press “Nearer goal”.</p>
+
+<h2>C. Every group is one small square <span class="rec">My recommendation</span></h2>
+<p>The same black rectangle, but each group sits at its place. So you see how much is known, where the edge is and what its shape is. Point at a square, or tap it, to read it.</p>
+<div class="maps" id="C"></div>
+<p class="muted">Good: no square is hidden in a sum, the white line shows the nearer goal inside the distant one, and each new result lights up at its place. Weak: it needs space, and you do not read a percentage from it, so the number stands beside it. Squares proved in Lean are drawn larger.</p>
+
+<h2>D. How far without a gap</h2>
+<p>The bar ends at the last stem (or degree) up to which <em>every</em> group of the window is wholly known. The dark part goes on to where every group is at least partly known. The tick is the goal.</p>
+<div class="rows" id="D"></div>
+<p class="muted">Good: this is how people in the field talk (“known up to stem 84”), and it hardly depends on the goal. Weak: one open group stops the bar. Stems 87 to 90 are known, but 85 and 86 are not.</p>
+
+<h2>E. Progress over time</h2>
+<p>The share of the goal that is wholly known, at the end of each day, counted from the git history with today's rules.</p>
+<div class="times" id="E"></div>
+<p class="muted">Good: shows that something happens. Weak: there are only two weeks of it so far, and the share moves in jumps, when a whole table comes in: the stable stems on 5 December, the unstable stems 20 to 31 on 16 December, the three groups on 17 December. It will say more after some months.</p>
+
+<h2>F. Lean against its own goal</h2>
+<p>Next to 300 stems, Lean looks like nothing. A fairer goal for it is what the atlas already states in Lean: how many of these statements are proved?</p>
+<div class="rows" id="F"></div>
+<p class="muted">Many of the proved statements say that a group is 0 for a simple reason, or that two groups are isomorphic. They lie outside the windows above or are not about a single group. That is why only 9 squares in C are light blue.</p>
+
+<h2>The numbers</h2>
+<div class="tbl"><table id="T"></table></div>
+<h2>The goals</h2>
+<p>A goal is a choice, not a fact.</p>
+<div class="tbl"><table id="G"></table></div>
+<h2>How a group is counted</h2>
+<ul>
+<li><b>Proved in Lean:</b> the whole group, by a proof without <code>sorry</code> for this very group (for a stable group: for one <i>n</i> in the stable range).</li>
+<li><b>Wholly known:</b> the whole group, proved in the literature. Over fields: for every perfect field. In these windows all of them were read at their source.</li>
+<li><b>Partly known:</b> only at some primes, only over some fields, or with an unknown piece (an extension, a summand). A value at the prime 2 never counts as the whole group.</li>
+<li><b>A trace:</b> we only know that something is in the group, or that it is not 0.</li>
+<li><b>Open here:</b> the atlas has nothing. The literature may have more. A rational value alone counts as open, because Serre's theorem gives it for every sphere.</li>
+<li>Groups that are 0 for reasons of dimension are left out, and so are spheres of dimension 1. All stable groups of one stem count once. Otherwise the numbers would look better than they are.</li>
+</ul>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=(s)=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const root=document.documentElement,css=(v)=>getComputedStyle(root).getPropertyValue(v).trim();
+let goal="far";
+const STATE={L:["lean","proved in Lean"],W:["whole","wholly known, proved in the literature"],U:["whole","wholly known, source not yet checked"],
+b:["part","partly: only over some fields"],e:["part","partly: with an unknown piece"],p:["part","partly: only at some primes"],
+a:["part","announced, not proved"],t:["trace","only a trace: something is in it"],".":["open","open here"]};
+const GROUPS=[["lean","Proved in Lean","L"],["whole","Wholly known (literature)","WU"],["part","Partly known","bepa"],["trace","Only a trace","t"],["open","Open here","."]];
+const n=(c,ls)=>[...ls].reduce((s,l)=>s+(c[l]||0),0),total=(c)=>Object.values(c).reduce((a,b)=>a+b,0);
+const fmt=(x)=>x.toLocaleString("en-US");
+const pct=(x)=>x===0?"0 %":x<.001?"<0.1 %":x<.1?(100*x).toFixed(1)+" %":Math.round(100*x)+" %";
+const title=(a)=>`<span class="name" style="--t:var(--t-${a.theory})"><i></i>${a.name}</span>`;
+const exp=(s)=>s.replace("S^{p,q}","S<sup>p,q</sup>");
+$("#legend").innerHTML=GROUPS.map(([k,l])=>`<span><i class="sw" style="--c:var(--${k})"></i>${l}</span>`).join("");
+// tooltip
+const tip=$("#tip");
+function say(ev,h){if(!h){tip.classList.remove("on");return}tip.innerHTML=h;tip.classList.add("on");const w=tip.offsetWidth,t=tip.offsetHeight;
+ tip.style.left=Math.max(6,Math.min(innerWidth-w-6,ev.clientX+12))+"px";tip.style.top=(ev.clientY-t-12<4?ev.clientY+16:ev.clientY-t-12)+"px"}
+const hover=(e,h)=>{e.addEventListener("pointermove",(ev)=>say(ev,h));e.addEventListener("pointerdown",(ev)=>say(ev,h));e.addEventListener("pointerleave",()=>say())};
+addEventListener("scroll",()=>say(),{passive:true});
+// A
+function drawA(){const A=$("#A");A.innerHTML="";for(const a of D.atlases){const c=a.counts[goal],T=total(c),L=n(c,"L"),K=L+n(c,"WU");
+ const side=(x)=>(100*Math.sqrt(x/T)).toFixed(2)+"%";const d=el("div");
+ d.innerHTML=title(a)+`<div class="sq"><b style="width:${side(K)};height:${side(K)};background:var(--whole)"></b><b style="width:${side(L)};height:${side(L)};background:var(--lean)"></b></div>`+
+ `<div class="num">${fmt(K)} of ${fmt(T)} known<br>${L} in Lean</div>`;A.append(d)}}
+// B
+function drawB(){const B=$("#B");B.innerHTML="";for(const a of D.atlases){const c=a.counts[goal],T=total(c),r=el("div","row",title(a));const t=el("div","track");
+ for(const [k,l,ls] of GROUPS){const x=n(c,ls);if(!x||k==="open")continue;const b=el("b");b.style.cssText=`width:${100*x/T}%;background:var(--${k});${k==="lean"?"min-width:3px":""}`;hover(b,`${l}: ${fmt(x)} of ${fmt(T)}`);t.append(b)}
+ t.setAttribute("role","img");t.setAttribute("aria-label",`${a.name}: `+GROUPS.map(([,l,ls])=>`${l} ${n(c,ls)}`).join(", "));
+ r.append(t,el("div","v",pct(n(c,"LWU")/T)));B.append(r)}}
+// C: one canvas per atlas
+function layout(a){ // cells as [col,row,letter,near,html] in a grid of cols x rows
+ const out=[],cell=(o)=>a.cell.replace(/\{([^}]+)\}/g,(_,e)=>e.split(/(?=[+-])/).reduce((s,t)=>{const sg=t[0]==="-"?-1:1;return s+sg*o[t.replace(/^[+-]/,"")]},0));
+ const R=goal==="far"?a.rows:a.rows.filter((r)=>r[r.length-1]).map((r)=>[...r.slice(0,-2),r[r.length-2].slice(0,r[r.length-1]),r[r.length-1]]);
+ let cols=0,rows=0;const put=(x,y,l,nr,o)=>{cols=Math.max(cols,x+1);rows=Math.max(rows,y+1);out.push([x,y,l,nr,cell(o)])};
+ if(R[0].length===3){const [x0,s,nn]=R[0],W=50;[...s].forEach((l,i)=>put((x0+i)%W,Math.floor((x0+i)/W),l,i<nn,{x:x0+i}));return{out,cols,rows,wrap:W,last:x0+s.length-1}}
+ if(R[0].length===6){const P=Math.max(...R.map((r)=>r[0])),Q=Math.max(...R.map((r)=>r[1])),w=R[0][4].length+1,ht=Q+6;
+  for(const [p,q,b,x0,s,nn] of R){const X=(p-2)*w,Y=(Q-q)*ht+(Q+4-b);[...s].forEach((l,i)=>put(X+i,Y,l,i<nn,{p,q,b,x:x0+i}))}return{out,cols,rows,blocks:1,P,Q}}
+ const ys=R.map((r)=>r[0]),lo=Math.min(...ys),hi=Math.max(...ys),up=a.ylabel.startsWith("weight"),left=Math.min(...R.map((r)=>r[1]));
+ for(const [y,x0,s,nn] of R)[...s].forEach((l,i)=>put(x0+i-left,up?hi-y:y-lo,l,i<nn,{x:x0+i,y}));return{out,cols,rows,up,lo,hi,left}}
+function drawC(){const C=$("#C");C.innerHTML="";const col=Object.fromEntries(GROUPS.map(([k])=>[k,css("--"+k)]));
+ const ORDER=["classical_stable","eta_periodic","classical_unstable","etale","motivic_stable","c2_stable","classical_su","classical_so","motivic_unstable","c2_unstable","classical_sp"];
+ for(const a of ORDER.map((i)=>D.atlases.find((x)=>x.id===i))){const L=layout(a),c=a.counts[goal],T=total(c),f=el("figure",L.blocks||L.wrap?"wide":"");f.append(el("h3","",title(a)));
+ f.append(el("div","muted",`${fmt(n(c,"LWU"))} of ${fmt(T)} wholly known (${pct(n(c,"LWU")/T)}), ${fmt(n(c,"bepa"))} partly, ${n(c,"L")} in Lean`));
+ const fr=el("div","frame"),cv=el("canvas");fr.append(cv);f.append(fr);C.append(f);
+ const dpr=devicePixelRatio||1,wide=f.clientWidth,cap=L.wrap?18:L.blocks?(goal==="far"?5.4:9):L.cols>60?5:9;
+ const u=Math.max(1,Math.floor(Math.min(cap,wide/L.cols)*dpr)),gap=u>=8?2:u>=4?1:0,w=L.cols*u,h=L.rows*u;cv.width=w;cv.height=h;cv.style.width=w/dpr+"px";cv.style.height=h/dpr+"px";
+ const g=cv.getContext("2d"),css0=css("--field");const at=new Map();
+ for(const [x,y,l,nr,t] of L.out){at.set(x+","+y,[t,l]);if(goal==="near"&&!nr)continue;g.fillStyle=css0;g.fillRect(x*u,y*u,u,u);g.fillStyle=col[STATE[l][0]];g.fillRect(x*u,y*u,u-gap,u-gap)}
+ // the nearer goal as a line: every side between a cell inside it and one outside
+ if(goal==="far"&&!L.wrap){const inn=new Set(L.out.filter((o)=>o[3]).map((o)=>o[0]+","+o[1]));g.fillStyle="#fff";const lw=Math.max(1,Math.round(dpr*.9));
+  for(const o of L.out){if(!o[3])continue;const[x,y]=o;if(!inn.has(x+1+","+y)&&at.has(x+1+","+y))g.fillRect((x+1)*u-lw,y*u,lw,u);if(!inn.has(x+","+(y+1))&&at.has(x+","+(y+1)))g.fillRect(x*u,(y+1)*u-lw,u,lw);if(!inn.has(x+","+(y-1))&&at.has(x+","+(y-1)))g.fillRect(x*u,y*u-lw,u,lw)}}
+ if(goal==="far"&&L.wrap){const last=L.out.filter((o)=>o[3]).pop();g.fillStyle="#fff";g.fillRect((last[0]+1)*u-gap,last[1]*u,Math.max(2,gap),u)}
+ for(const [x,y,l,nr] of L.out)if(l==="L"&&(nr||goal==="far")){const m=Math.max(u-gap,Math.round(6*dpr)),o=(m-(u-gap))/2;const X=Math.max(0,Math.min(w-m,x*u-o)),Y=Math.max(0,Math.min(h-m,y*u-o));if(m>u-gap){g.fillStyle=css("--field");g.fillRect(X-1,Y-1,m+2,m+2)}g.fillStyle=col.lean;g.fillRect(X,Y,m,m)}
+ cv.setAttribute("role","img");cv.setAttribute("aria-label",`${a.name}, one square per group: ${n(c,"LWU")} of ${T} wholly known, ${n(c,"bepa")} partly, ${n(c,"t")} a trace, ${n(c,".")} open`);
+ const read=(ev)=>{const r=cv.getBoundingClientRect(),x=Math.floor((ev.clientX-r.left)*dpr/u),y=Math.floor((ev.clientY-r.top)*dpr/u),o=at.get(x+","+y);say(ev,o?`${o[0]}<br>${STATE[o[1]][1]}`:null)};
+ cv.addEventListener("pointermove",read);cv.addEventListener("pointerdown",read);cv.addEventListener("pointerleave",()=>say());
+ f.append(el("figcaption","",L.wrap?`${a.xlabel}, 50 in each row, from 0 to ${L.last}`:L.blocks?`One block per sphere S<sup>p,q</sup>: p = 2 to ${L.P} to the right, q = 0 to ${L.Q} upwards. In a block: ${a.xlabel} to the right, ${a.ylabel} upwards`:`${a.xlabel} to the right, from ${L.left} to ${L.left+L.cols-1}; ${a.ylabel} ${L.up?"upwards":"downwards"}, from ${L.up?0:L.lo}`))}}
+// D
+function reach(a,ok){const by=new Map();for(const r of a.rows){const [x0,s]=r.slice(-3);[...s].forEach((l,i)=>by.set(x0+i,(by.get(x0+i)||"")+l))}
+ let last=null;for(const x of [...by.keys()].sort((p,q)=>p-q)){if([...by.get(x)].every((l)=>ok.includes(l)))last=x;else break}return{last,max:Math.max(...by.keys())}}
+function drawD(){const E=$("#D");E.innerHTML="";const M=300;for(const a of D.atlases){const w=reach(a,"LWU"),p=reach(a,"LWUbep"),r=el("div","row",title(a)),t=el("div","line");t.style.setProperty("--goal",100*w.max/M+"%");
+ if(p.last>w.last||(p.last!=null&&w.last==null))t.insertAdjacentHTML("beforeend",`<b style="width:${100*p.last/M}%;background:var(--part)"></b>`);
+ if(w.last!=null)t.insertAdjacentHTML("beforeend",`<b style="width:max(3px,${100*w.last/M}%);background:var(--whole)"></b>`);
+ t.insertAdjacentHTML("beforeend",`<u style="left:calc(${100*w.max/M}% - 2px)"></u>`);
+ hover(t,`${a.name}: ${w.last==null?"not even the first stem is whole":"whole up to "+w.last}${p.last>(w.last??-1)?", at least partly up to "+p.last:""}; goal ${w.max}`);
+ r.append(t,el("div","v",w.last==null?"none":"to "+w.last));E.append(r)}
+ }
+// E
+function drawE(){const E=$("#E");E.innerHTML="";const H=D.history;if(!H.length)return;const W=230,HT=84,x=(i)=>4+i*(W-44)/(H.length-1),y=(v)=>HT-18-v*(HT-26);
+ const chart=(name,vals,label,tipf)=>{const f=el("figure","",name);const pts=vals.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean),end=pts[pts.length-1];
+  f.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${label}"><line x1="4" x2="${W-40}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><line x1="4" x2="${W-40}" y1="${y(1)}" y2="${y(1)}" stroke="var(--line)"/>`+
+  `<polyline fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p)=>p.map((z)=>z.toFixed(1)).join()).join(" ")}"/><circle cx="${end[0]}" cy="${end[1]}" r="4" fill="var(--brand)" stroke="var(--bg)" stroke-width="2"/>`+
+  `<text x="${end[0]+7}" y="${end[1]+4}" font-size="12" fill="var(--ink)">${label}</text><text x="4" y="${HT-3}" font-size="11" fill="var(--muted)">${H[0].date.slice(8).replace(/^0/,"")} Dec</text><text x="${W-40}" y="${HT-3}" font-size="11" fill="var(--muted)" text-anchor="end">${H[H.length-1].date.slice(8)} Dec</text></svg>`);
+  const s=f.querySelector("svg");const mv=(ev)=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(H.length-1,Math.round(((ev.clientX-r.left)*W/r.width-4)/((W-44)/(H.length-1)))));say(ev,vals[i]==null?`${H[i].date}: no such atlas yet`:`${H[i].date}: ${tipf(i)}`)};
+  s.addEventListener("pointermove",mv);s.addEventListener("pointerdown",mv);s.addEventListener("pointerleave",()=>say());E.append(f)};
+ for(const a of D.atlases){const c=H.map((h)=>h.atlases[a.id]?.[goal]);const v=c.map((q)=>q?n(q,"LWU")/total(q):null);chart(title(a),v,pct(v[v.length-1]),(i)=>`${fmt(n(c[i],"LWU"))} of ${fmt(total(c[i]))}`)}
+ const top=Math.max(...H.map((h)=>h.lean));chart(`<span class="name">Proved in Lean, all statements</span>`,H.map((h)=>h.lean/top),String(H[H.length-1].lean),(i)=>`${H[i].lean} statements`)}
+// F
+function drawF(){const F=$("#F");F.innerHTML="";const S=D.atlases.reduce((s,a)=>s+a.lean[0],0);
+ for(const a of [{name:"<b>All atlases</b>",theory:"etale",lean:[S,D.leanStatements],all:1},...D.atlases]){const [s,p]=a.lean,r=el("div","row",a.all?`<span>${a.name}</span>`:title(a)),t=el("div","track");
+ t.innerHTML=p?`<b style="width:${100*p/s}%;min-width:3px;background:var(--lean)"></b>`:"";hover(t,`${p} of ${fmt(s)} statements proved`);r.append(t,el("div","v",`${p} of ${fmt(s)}`));F.append(r)}}
+function table(){$("#T").innerHTML=`<thead><tr><th>Atlas</th><th>Goal</th>${GROUPS.map(([,l])=>`<th>${l}</th>`).join("")}<th>Whole, share</th></tr></thead><tbody>`+
+ D.atlases.map((a)=>{const c=a.counts[goal],T=total(c);return`<tr><th scope="row">${a.name}</th><td>${fmt(T)}</td>${GROUPS.map(([,,ls])=>`<td>${fmt(n(c,ls))}</td>`).join("")}<td>${pct(n(c,"LWU")/T)}</td></tr>`}).join("")+
+ (()=>{const all={};for(const a of D.atlases)for(const[k,v]of Object.entries(a.counts[goal]))all[k]=(all[k]||0)+v;const T=total(all);return`<tr><th scope="row">All together</th><td>${fmt(T)}</td>${GROUPS.map(([,,ls])=>`<td>${fmt(n(all,ls))}</td>`).join("")}<td>${pct(n(all,"LWU")/T)}</td></tr>`})()+"</tbody>";
+ const K=D.atlases.reduce((s,a)=>s+n(a.counts[goal],"LWU"),0),T=D.atlases.reduce((s,a)=>s+total(a.counts[goal]),0),L=D.atlases.reduce((s,a)=>s+n(a.counts[goal],"L"),0);
+ $("#sum").textContent=`${fmt(K)} of ${fmt(T)} groups wholly known, ${L} of them in Lean`}
+$("#G").innerHTML=`<thead><tr><th>Atlas</th><th class="l">Distant goal</th><th class="l">Nearer goal</th><th class="l">Why</th></tr></thead><tbody>`+D.atlases.map((a)=>`<tr><th scope="row">${a.name}</th><td class="l">${exp(a.far)}</td><td class="l">${exp(a.near)}</td><td class="l">${a.why}</td></tr>`).join("")+"</tbody>";
+const S0=D.atlases[0].counts.far;
+$("#reco").innerHTML=`<p><b>My recommendation: picture C</b>, on a new page <code>/progress/</code>, with the bars (B) on top as a summary and the strip of stable stems also on the home page. Take the distant goals; the nearer ones are the white line inside them.</p>
+<p>In the stable stems from 0 to 300, ${n(S0,"LWU")} of 301 are wholly known, ${n(S0,"L")} of them in Lean, and ${n(S0,"bepa")} are partly known.</p>
+<p>You choose: which picture, which goals, and where on the site.</p>`;
+function draw(){drawA();drawB();drawC();drawD();drawE();drawF();table()}
+for(const b of document.querySelectorAll("[data-goal]"))b.onclick=()=>{goal=b.dataset.goal;document.querySelectorAll("[data-goal]").forEach((x)=>x.setAttribute("aria-pressed",x===b));draw()};
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+const mark=()=>document.querySelectorAll("[data-th]").forEach((x)=>x.setAttribute("aria-pressed",(x.dataset.th==="dark")===isDark()));
+for(const b of document.querySelectorAll("[data-th]"))b.onclick=()=>{root.dataset.theme=b.dataset.th;mark();draw()};
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{mark();draw()});
+let wd=innerWidth;addEventListener("resize",()=>{if(innerWidth!==wd){wd=innerWidth;drawC()}});
+mark();draw();
+</script>
+</body>
+</html>
