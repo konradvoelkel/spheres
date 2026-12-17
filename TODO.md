@@ -151,8 +151,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
 - [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 83 items without a statement, none classical; the packages
   M4–M9 in `research/lean-next-steps.md` §3 are open.
-- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3 and Freudenthal's theorem are done): the next C₂ statements
-  (§4, E4a, E4b, and E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
+- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3, E4a and Freudenthal's theorem are done): the next C₂ statements
+  (§4, E4b, and E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
@@ -238,8 +238,9 @@ Citing and data (LMFDB, Belmans):
   pp. 186–189 (`/classical-stable/t/toda_stable_stems/`).
 
 Lean and AI provers:
-- [ ] The stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ in Lean, as colimits along the inclusions like `StableStem`;
-  then the eight map rules of the row $n=\infty$ (SPEC §13.36) can be stated.
+- [ ] The stable J-homomorphism $\pi_i(\operatorname{SO})\to\pi^s_i$ in Lean (the two rules `j_so_injective`, `j_so_surjective`): the map out of
+  the colimit `SOStablePi i` needs `jHom (n+1)` after the inclusion `SO(n) → SO(n+1)` equal to `jHom n` followed by the suspension,
+  up to a sign that Konrad would have to choose (`research/lean-refactoring.md` §7.2); the statements are Adams' theorems.
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
   without a statement in a list of their own.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.

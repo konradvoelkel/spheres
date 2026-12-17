@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — The stable groups SU, SO, Sp in Lean; the first two $C_2$ rows with a trivial target
+
+- $\pi_i(\operatorname{SU})$, $\pi_i(\operatorname{SO})$, $\pi_i(\operatorname{Sp})$ are colimits of $\pi_i(G(n))$ along the block embeddings
+  (`ClassicalStableGroups.lean`, SPEC §13.36); the six rules of the stable range of `stabilization` (Mimura–Toda IV (6.11), (6.12)) are stated and proved in Lean
+  from TauCeti's connectivity of the Stiefel fibrations. The generator renders a cell of the row $n=\infty$ as the stable group.
+- `c2_trivial_target_sign_row` and `c2_trivial_target_two_sign_row` (E4a) are proved: for a trivial action, $\mathrm{Map}_*(S^\sigma,X)^{C_2}$ is
+  contractible, and the exact sequence of the equator restriction gives $\pi^{C_2}_{a,2}(S^{p,0})\cong\pi_a(S^p)$.
+
 ## 2026-12-17 — The site ships its text font
 
 - Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the

@@ -1,7 +1,7 @@
 # Lean: the next steps after v0.5.0
 
 > **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **Built: the clean-up (§2), the first C₂ proofs E1–E3
-> (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5) and the first motivic values V1–V3 (§6).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
+> (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
 State (2026-12-17): 2,478 statements, all on definitions; 47 proved (36 classical, 7 over `C₂`, 4 motivic); 83 atlas items have no statement.
@@ -123,7 +123,7 @@ where the third map restricts to `S^{(b−1)σ}`. At `b = 0`, `M_0 = X^{C₂} = 
 | E1 | – | The pullback and the sequence, for any target `X`; also the lifting form: `M_b → M_{b−1}` lifts `(Iⁿ, ∂Iⁿ)` when `X` is `(n+b−1)`-connected. This covers `n = 0` and every base point | M | – |
 | E2 | `c2_fixed_points_trivial_source`, `c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`, `c2_unstable_vanishing`, `c2_unstable_sign_target_vanishing` | `π_i(S^p) = 0` for `i < p` (proved). So restriction is bijective for `a ≤ p−1` and onto for `a = p` | S | E1 |
 | E3 | `fixed_points_negative`, `c2_stable_negative_vanishing` | E2 on each term of the colimit | S | E2 |
-| E4a | `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` | For a trivial action on `X`, `M_1` is a space of based maps on an interval, so contractible; then the sequence for `b = 2` | S | E1 |
+| E4a | `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` | **Built (2026-12-17, `EquivariantTrivialTarget.lean`).** For a trivial action on `X`, `M_1` is a space of based maps on an interval, so contractible (the contraction `f ↦ f ∘ P_t` pulls the trivial coordinate to 1); then the sequence for `b = 2` | S | E1 |
 | E4b | `c2_equivariant_degree`, `c2_sign_suspended_self_maps` | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
 | E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 (done) |
 

@@ -2570,8 +2570,10 @@ rows of the same atlases, not atlases of their own: one look shows where a colum
 - **Maps.** `stabilization` from $G(n)$ to the row $\infty$ of the same atlas, with the isomorphism for $i<d(n+1)-2$ and the edge
   $i=d(n+1)-2$, where it is onto; `stable_j_homomorphism` from $\pi_i(\operatorname{SO})$ to $\pi^s_i$, the only map defined on the row $\infty$.
   The drawer lists maps within the atlas under "In this atlas"; the concept map leaves them out.
-- **Lean.** The stable groups have no Lean definition yet, so these eight map rules have no statement. The Lean statements of Bott's items
-  are about finite $n$; a cell of the row $\infty$ never counts as proved in Lean.
+- **Lean.** The stable groups are the colimits of $\pi_i(G(n))$ along the block embeddings (`ClassicalStableGroups.lean`, in the category of
+  groups, as for `StableStem`; that this is $\pi_i$ of the union is the usual compactness argument, not proved). The six rules of the stable range
+  of `stabilization` are statements and proved in Lean; the two rules of `stable_j_homomorphism` have none yet. The Lean statements of Bott's items
+  are about finite $n$.
 
 ### 13.37 The exceptional groups (2026-12-17)
 
