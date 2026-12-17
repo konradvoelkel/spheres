@@ -290,4 +290,41 @@ theorem c2_row_one (m : ℕ) [NeZero (m + 2 + 2 - 1)] :
 
 end Main
 
+section GeneralKernel
+
+variable {X : Type*} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSMul C₂ X] {x₀ : X}
+
+/-- **Exactness at `π_n(M_{b+1})` for the fixed-point map, in every degree `b`.** If
+`π_j(X) = 0` for `j < n + 1 + b` (or `b = 0`), a class of `π_n(M_{b+1})` has trivial image under
+evaluation at the south pole exactly when it comes from `π_n(Ω^{b+1} X)`. -/
+theorem evalSouth_succ_eq_one_iff {n b : ℕ} (hx₀ : x₀ ∈ fixedPoints C₂ X)
+    (hb : b = 0 ∨ ∀ j, j < n + 1 + b → ∀ x : X, Subsingleton (π_ j X x))
+    (a : EquivariantHomotopyGroup C₂ (RepSphere 0 (b + 1)) (RepSphere.pt 0 (b + 1)) X x₀
+      (Fin n) hx₀) :
+    HomotopyGroup.map (N := Fin n) (evalSouth X x₀ (b + 1))
+        (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl a =
+        (⟦GenLoop.const⟧ : HomotopyGroup (Fin n) (fixedPoints C₂ X) ⟨x₀, hx₀⟩) ↔
+      a ∈ Set.range (signFiberMap hx₀ b (N := Fin n)) := by
+  rw [mem_range_signFiberMap_iff]
+  have hb' : ∀ k, k ≤ n + 1 → b = 0 ∨ ∀ j, j < k + b → ∀ x : X, Subsingleton (π_ j X x) :=
+    fun k hk ↦ hb.imp id fun h j hj ↦ h j (by omega)
+  have hbij : Function.Injective (HomotopyGroup.map (N := Fin n) (evalSouth X x₀ b)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl) :=
+    (cubeLifting_evalSouth hx₀ b (hb' _ le_rfl)).injective_map rfl
+  have h1 : HomotopyGroup.map (N := Fin n) (evalSouth X x₀ (b + 1))
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl a =
+      HomotopyGroup.map (N := Fin n) (evalSouth X x₀ b)
+        (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl
+        (HomotopyGroup.map (restrictEquator b) rfl a) :=
+    (HomotopyGroup.map_congr (evalSouth_succ b) _ _ a).trans
+      (HomotopyGroup.map_comp_apply _ _ _ _ a).symm
+  have h2 : HomotopyGroup.map (N := Fin n) (evalSouth X x₀ b)
+      (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl
+      (⟦GenLoop.const⟧ : EquivariantHomotopyGroup C₂ (RepSphere 0 b) (RepSphere.pt 0 b) X x₀
+        (Fin n) hx₀) = ⟦GenLoop.const⟧ := rfl
+  rw [h1, ← h2]
+  exact hbij.eq_iff
+
+end GeneralKernel
+
 end AtlasOfSpheres

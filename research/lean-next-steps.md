@@ -139,7 +139,7 @@ south pole of `S^0` lifts all cubes). The first map is injective because its com
 (`c2UnderlyingHom_signFiberMap`): the underlying class of `signFiberMap γ` is `[Γ]·(τ_*[Γ])⁻¹` (`underlying_signFiberMap`, an explicit
 homotopy of the two halves of the circle `S^σ`), the action `τ` of `-1` is a determinant `-1` reflection of `S^p` (`c2Underlying_smul`), which
 acts by inversion on `π_p(S^p)` (`SphereReflection.lean`: TauCeti's sign of the determinant on `Hₙ` and the Hurewicz map), and `π_p(S^p) ≅ ℤ` has no
-torsion. Open: `c2_equivariant_degree` (`q ≥ 2`), which needs the same degree computation for `b = q`, with the circle replaced by `S^{qσ}` and an
+torsion. Open: `c2_equivariant_degree` (`q ≥ 2`). Done for it: exactness of evaluation at the south pole in every degree (`evalSouth_succ_eq_one_iff`, so `ker φ = range i` once `π_{p-q}(M_{q-1}) → π_{p-q}(S^{p-q})` is injective, which is `c2FixedPoints_bijective` for `a = p - 1 < p`; the casts `p-1-(q-1) = p-q` are the only work). Not done: the degree computation, which needs the same degree computation for `b = q`, with the circle replaced by `S^{qσ}` and an
 induction on `q`; the homotopy of the two halves is the part that does not generalise.
 
 E1–E4 use only `Equivariant.lean`, `EquivariantHomotopy.lean` and proved classical facts, so they are independent of all other
@@ -235,6 +235,13 @@ on the three parts of a square one at a time is not enough (the counterexample i
   from connected maps of homotopy fibres: a finite five lemma for maps of Serre fibrations over the identity base (about 400 lines, adapting
   TauCeti's 469-line `isWeakHomotopyEquivalence_iff_forall_fiberMap`) and the step from an `m`-connected comparison map to the cube
   condition. (3) Pasting and invariance. Nothing of (1)–(3) is started.
+  **The reduction for (2), worked out 2026-12-17.** Put `Q = Y' ×_Y P` (pairs `(y', w)` with `b y' = endpoint w`, `P = MappingPathSpace f`) and
+  `g : P' → Q`, `w' ↦ (endpoint w', map a b h w')`. Both `P' → Y'` and `Q → Y'` are Hurewicz fibrations (`Q → Y'` is the base change of
+  `endpoint f`), `g` is a map over `Y'`, and its map of fibres over `y'` is the comparison `hoFibre f' y' → hoFibre f (b y')`. The data of
+  `IsCartesianUpTo` in degree `i` is exactly a relative lifting problem for `g` (a path in `P` ending at `g(Ψ' z)` over `b φ' z` is the same as a
+  point of `Q` up to path lifting). So: fibre maps `m`-connected ⟹ (finite five lemma, TauCeti has only the weak-equivalence case,
+  `SerreFibration/WeakHomotopyEquivalence.lean`) `g` is `m`-connected ⟹ (relative lifting for `m`-connected maps, strict on the boundary up to
+  homotopy extension) the cube condition. Neither implication has a Lean proof; each is a file.
 - **F5**: the right square of Rezk's (2.2) does not commute strictly for ordinary loops, and our definition needs strict squares. Use Moore
   loops (TauCeti has them) or take the bottom row from the open-cover form of F4. Settle this before F5.
 
