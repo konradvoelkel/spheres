@@ -1651,7 +1651,8 @@ corresponding cell there, so that the same place can be compared across atlases.
   the base), else the only base the map is defined over (real realization: ℝ); a map out of this atlas
   defined over the base shown here, into an atlas that has it, uses that base. Clicking a cell writes
   its address (`?base=…#cell=…`); "Copy link" in the drawer copies it without `&from=`.
-- Console previews (UX review, 2026-12-04): a pointer has to rest 250 ms on a button before a preview
+- Console previews, switched off since 2026-12-17 (Konrad: more distracting than useful, and the same viewpoint on every atlas does not
+  exist; `PREVIEWS` in `web/site/config.mjs`; everything here about previews and hovering describes the switched-off code): a pointer has to rest 250 ms on a button before a preview
   shows (passing over the console to the grid previews nothing); once one shows, the next button
   shows at once; keyboard focus at once. While an atlas is previewed the heading reads "Preview"
   and names that atlas, and the lede is dimmed.

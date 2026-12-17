@@ -5,6 +5,7 @@ import { parseState } from "../assets/grid-core.js";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
 import { ATLAS_ORDER, atlases, B, bases, CELL_OF, cellId, V } from "./bundle.mjs";
 import { plainLabel } from "./text.mjs";
+import { PREVIEWS } from "./config.mjs";
 import { dataModule } from "./output.mjs";
 import { atlasPath } from "./links.mjs";
 
@@ -254,15 +255,15 @@ export const PAGE_VALUES = new Map(
 );
 export const valuesIn = (a) => a.pages.reduce((n, p) => n + PAGE_VALUES.get(`${a.id}#${p.key}`), 0);
 
-const previews = Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
 // Where a cell sits in its atlas's preview (default page, default axes): the console outlines the cell that
 // corresponds to the selected one while the pointer is on that atlas's button.
 export const PREVIEW_XY = new Map();
-for (const a of B.atlases) {
+for (const a of PREVIEWS ? B.atlases : []) {
   const mode = Object.keys(a.modes)[0];
   for (const c of defaultPage(a).cells) PREVIEW_XY.set(`${a.id}#${cellId(c.target, c.source, a)}`, c.xy[mode]);
 }
-export const PREVIEW_SRC = dataModule("preview", { html: PH, atlases: previews });
+const previews = () => Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
+export const PREVIEW_SRC = PREVIEWS ? dataModule("preview", { atlases: previews(), html: PH }) : null;
 
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.

@@ -6,6 +6,7 @@ import { inline, tex } from "../lib/md.mjs";
 import { afterParen, leanProved, propLabel } from "./badges.mjs";
 import { atlases, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK, PREVIEW_XY } from "./console.mjs";
+import { PREVIEWS } from "./config.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { openPath, pageUrl } from "./links.mjs";
@@ -239,7 +240,7 @@ class GridData {
       r: MAP_RANK(l.map),
       ab: l.dir === "out" ? l.at_base || null : null,
       ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
-      pv: PREVIEW_XY.get(`${l.atlas}#${id}`) || null,
+      ...(PREVIEWS ? { pv: PREVIEW_XY.get(`${l.atlas}#${id}`) || null } : {}),
       // [what is known, by which item]: the drawer names the item by its title (D.items), the id only in the tooltip
       props: (l.props || []).map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]),
     };

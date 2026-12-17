@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — No previews on hovering the console
+
+- Resting the pointer on a console button no longer shows another atlas, base or view in the place of the grid (Konrad: more distracting than
+  useful). A click still leads to the corresponding cell of the other atlas. A switch in `web/site/config.mjs`; each atlas page loads half a
+  megabyte less.
+
 ## 2026-12-17 — The stable groups SU, SO and Sp
 
 - The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.35): the stable groups, with Bott's values.

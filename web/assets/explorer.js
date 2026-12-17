@@ -303,7 +303,7 @@ class Explorer {
     );
   }
 
-  // ---------- the console: hover shows, click keeps (atlas buttons are links) ----------
+  // ---------- the console: a click chooses (atlas buttons are links); with previews, hover shows ----------
   setupConsole() {
     const { console: lc, form, P } = this;
     for (const n of lc.querySelectorAll("[data-js]")) n.hidden = false;
@@ -389,6 +389,7 @@ class Explorer {
   /** `show` after the pointer has rested on the button. Once a preview shows, the next button shows at once; keyboard
    *  focus shows at once. */
   previewOn(btn, show) {
+    if (!this.P) return; // built without previews (web/site/config.mjs PREVIEWS)
     const now = () => {
       clearTimeout(this.timer);
       show();

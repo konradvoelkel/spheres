@@ -58,7 +58,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   expect(w.errors).toEqual([]);
 });
 
-test("console: hovering an atlas previews it; no wild-guess button, the guess is in the drawer of an open cell", async ({
+test("console: hovering a button changes nothing; no wild-guess button, the guess is in the drawer of an open cell", async ({
   page,
   baseURL,
 }) => {
@@ -66,13 +66,13 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await page.goto("/classical-unstable/");
   const grid = page.locator("#grid");
   await expect(grid.locator("caption")).toContainText("Showing groups");
-  await page.locator('nav.lcars a[data-atlas="motivic_stable"]').hover();
-  await expect(grid).toHaveClass(/preview/);
-  await expect(grid.locator("caption")).toContainText("Preview of Motivic, stable");
-  await expect(page.locator(".atlas-heading")).toContainText("Preview"); // the heading names the previewed atlas
-  await expect(page.locator("#lc-status")).toContainText("Click to open");
-  await page.locator("p.lede").hover();
-  await expect(grid).not.toHaveClass(/preview/);
+  // the previews are off (Konrad, 2026-12-17; web/site/config.mjs PREVIEWS)
+  const before = await grid.innerHTML();
+  for (const button of ['a[data-atlas="motivic_stable"]', 'button[data-coef="Q"]']) {
+    await page.locator(`nav.lcars ${button}`).hover();
+    await page.waitForTimeout(400); // longer than a preview waited (250 ms)
+    expect(await grid.innerHTML(), button).toBe(before);
+  }
   await expect(page.locator(".atlas-heading")).toHaveText("Table of classical unstable homotopy groups of spheres");
   // Konrad, 2026-12-07: the hover-only "Wild guesses" button is gone; an open cell's drawer ends with its wild guess
   await expect(page.locator("nav.lcars [data-guess]")).toHaveCount(0);
@@ -1029,12 +1029,9 @@ test("a selected cell stays framed, and the console opens the corresponding cell
   await expect(page.locator("#grid td.selected")).toHaveCount(1);
   await expect(page.locator("#grid td.selected button")).toContainText("Z/12");
   await expect(page.locator("#grid td.selected button")).toBeFocused();
-  // complex realization: pi_{6,4}(S^{3,2}) over C -> pi_6(S^3), outlined in the preview, opened on click
+  // complex realization: pi_{6,4}(S^{3,2}) over C -> pi_6(S^3), opened on click
   const cu = page.locator('nav.lcars a[data-atlas="classical_unstable"]');
   await expect(cu).toHaveAttribute("href", "/classical-unstable/#sel=3_6&from=motivic_unstable:3.2_6.4");
-  await cu.hover();
-  await expect(page.locator("#grid.preview td.selected")).toHaveCount(1);
-  await expect(page.locator("#lc-status")).toContainText("Complex realization");
   await cu.click();
   await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /n = 3: Z\/12/);
   await expect(page.locator("#drawer")).toBeHidden();
@@ -1372,10 +1369,9 @@ test(
       await expect(page.locator("html[data-grid=ready]")).toHaveCount(1);
       await expect(page.locator("#grid button.cell").first()).toBeVisible();
     }
-    const grids = [...new Set(modules.filter((m) => !/\/preview\./.test(m)))];
+    const grids = [...new Set(modules)];
     expect(grids).toHaveLength(1);
     expect(grids[0]).toMatch(/^\/assets\/data\/classical-unstable\.[0-9a-f]{12}\.js$/);
-    expect(modules.some((m) => /^\/assets\/data\/preview\.[0-9a-f]{12}\.js$/.test(m))).toBeTruthy();
     // simple values are plain HTML in KaTeX's fonts, no KaTeX markup
     const cell = page.locator("#grid button.cell .katex").first();
     await expect(cell).toHaveClass(/ktx/);
@@ -2046,7 +2042,7 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
 
 // SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the
 // first screen, the sentence that says what the table gives stands above the console, the filters are folded under the
-// grid; on a phone /lean/'s heading is in the first screen. The stable stems are one row, as the preview shows them
+// grid; on a phone /lean/'s heading is in the first screen. The stable stems are one row
 // (Konrad, 2026-12-08: rows of ten were confusing).
 test("answer before controls: grid in the first screen, answer above the console, filters folded, stems in one row", async ({
   browser,
@@ -2071,18 +2067,9 @@ test("answer before controls: grid in the first screen, answer above the console
     await expect(page.locator("details#filters"), path).not.toHaveAttribute("open", "");
     expect(await top("details#filters"), path).toBeGreaterThan(await top(".gridwrap"));
   }
-  // /classical-stable/: one row of stems, as in the console's preview of it from another atlas
+  // /classical-stable/: one row of stems
   await expect(page.locator("#grid tbody tr")).toHaveCount(1);
   await expect(page.locator("#grid thead th").nth(2)).toHaveText("0");
-  await page.goto("/classical-unstable/");
-  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
-  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().hover();
-  await expect(page.locator("#grid.preview")).toHaveCount(1);
-  const rowsPreview = await page.locator("#grid tbody tr").count();
-  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().click();
-  await expect(page).toHaveURL(/\/classical-stable\//);
-  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
-  expect(await page.locator("#grid tbody tr").count()).toBe(rowsPreview);
   await page.locator("details#filters > summary").click();
   await expect(page.locator("form#controls")).toBeVisible();
   await page.goto("/lean/");
@@ -2395,7 +2382,7 @@ test("the head names every module the page loads, so that none waits for another
   const named = await page.$$eval("head link[rel=modulepreload], script[src]", (es) =>
     es.map((e) => e.getAttribute("href") ?? e.getAttribute("src")),
   );
-  expect(loaded.filter((f) => !named.includes(f) && !f.includes("/data/preview."))).toEqual([]);
+  expect(loaded.filter((f) => !named.includes(f))).toEqual([]);
   expect(new Set(loaded).size).toBe(loaded.length); // each once
 });
 
