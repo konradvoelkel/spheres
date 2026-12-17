@@ -269,8 +269,11 @@ Needs Konrad:
   arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Konrad has to decide first: (a) index $\operatorname{Sp}_{2n}$ by the matrix size (recommended) or by $n$; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...);
   (c) first portion $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ only, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; and whether the motivic fibrations may stay out of `sequences` (the checker E096 works with
   orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
-- [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
-  $\mathbb{C}$-motivic version, or nothing for now.
+- [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
+  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. Waits for Konrad's decisions D1 (change of `SPEC.md`), D4–D8 (§8).
+  Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
+  (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
+  the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for what the
@@ -293,12 +296,10 @@ Needs Konrad:
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Property tests for exact sequences and Lean terms (Konrad, 2026-12-17; contracts as in SPEC §15.4):
-  - `scripts/atlas/sequences.py` first: 11 of 45 planted errors go unnoticed, the most of eight core modules (`model.py` 10 of 45). Build a
-    sequence that is exact from random finitely generated abelian groups, hide one group, and check that a forced value is the hidden group and
-    that no contradiction is reported. `orders` and `isomorphic` in `tests/test_contracts.py` decide isomorphism independently.
-  - `scripts/atlas/lean_terms.py`: its invariants as contracts, with tests on the random terms and expressions of `tests/test_contracts.py`.
-  - Then remove example tests, each only after a planted error shows that a property covers it; cases quoting a value from the literature stay.
+- [ ] Property tests, what is left of the round of 2026-12-17: `model.py` (10 of 45 planted errors unnoticed: the transport and completion engine and
+  `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
+  (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
+  `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could

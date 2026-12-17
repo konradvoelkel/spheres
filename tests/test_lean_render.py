@@ -578,3 +578,15 @@ def test_the_stable_fixed_point_map_is_the_real_one() -> None:
     )
     with pytest.raises(ValueError):
         LM.map_term("fixed_points_c2_stable", "C2Pi p q a b", "StableStem s")
+
+
+def test_the_argument_of_a_function_is_parenthesized_as_a_whole() -> None:
+    """Found 2026-12-17 by a property test: `(a * b) + (c * d)` begins and ends with a parenthesis and was taken for one
+    parenthesized argument, so `adamsM (a * b) + (c * d)` read as `adamsM (a * b)` plus something."""
+    names = {n: n for n in "abcd"}
+    assert (
+        LT.lean_expr("adams_m(a*b + c*d)", names)
+        == "adamsM ((a * b) + (c * d)) : ℤ"
+    )
+    assert LT.lean_expr("adams_m(a*b)", names) == "adamsM (a * b) : ℤ"
+    assert LT.paren_arg("(x)") == "(x)"
