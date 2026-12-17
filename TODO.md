@@ -83,9 +83,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
   `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1): that `C2StablePi` does not depend on the start of its sequence, and
-  that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; that the trivial suspension is
-  TauCeti's under the underlying map (up to the sign of the cube identification), and then the underlying map of the
-  stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
+  that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; the underlying map of the stable stems:
+  both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
+  the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
+  on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
   `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
 - [ ] Lean, refactoring towards mathlib (`research/lean-refactoring.md`; the clean-up K1–K8 is done): Konrad decides its

@@ -15,6 +15,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - `c2_equivariant_degree` (E4b, $q\ge2$, $p-q\ge2$) is proved: $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb Z\times\mathbb Z$. The first $\mathbb Z$ embeds because the class of the
   identity has an underlying class of infinite order and the reflection of one sign coordinate keeps the fixed-point class and inverts the underlying class
   (`EquivariantDegreeRow.lean`).
+- The underlying map and the two equivariant suspensions are compared with TauCeti's suspension (`EquivariantUnderlying.lean`): the trivial suspension
+  is TauCeti's up to the cube permutation `trivRot` (the new coordinate stands before the sign coordinates), the sign suspension (for $b\ge1$) up to the
+  permutation `signPerm` of the sphere's coordinates (the new sign coordinate stands before the trivial ones, degree $(-1)^{p-q}$). The cube maps of
+  $S^{(b+1)\sigma}$ and $S^{b\sigma}\wedge S^\sigma$ are nowhere antipodal, hence homotopic.
 
 ## 2026-12-17 — The site ships its text font
 

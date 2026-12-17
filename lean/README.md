@@ -53,6 +53,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `EquivariantSmash.lean` | `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*` |
 | `EquivariantStable.lean` | The `C₂`-equivariant stable stems `π^{C₂}_{s,w}` |
 | `EquivariantSuspension.lean` | Equivariant suspension of `π^{C₂}_{a,b}(S^{p,q})` |
+| `EquivariantUnderlying.lean` | The underlying map and the two suspensions of `π^{C₂}_{a,b}(S^{p,q})`, up to the coordinate permutations |
 | `RepCubeSign.lean` | The cube map of the sign sphere is equivariant |
 | `RepSphereAssoc.lean` | Associativity of the smash products of representation spheres |
 | `RepSphereSmash.lean` | `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂` |

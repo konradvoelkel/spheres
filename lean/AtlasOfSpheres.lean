@@ -7,6 +7,7 @@ import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
+import AtlasOfSpheres.EquivariantUnderlying
 import AtlasOfSpheres.CubeExtension
 import AtlasOfSpheres.CubeLifting
 import AtlasOfSpheres.SignHemisphere
