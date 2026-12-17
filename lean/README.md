@@ -52,6 +52,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `EquivariantRestriction.lean` | Restricting equivariant maps to the equator |
 | `EquivariantSmash.lean` | `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*` |
 | `EquivariantStable.lean` | The `C₂`-equivariant stable stems `π^{C₂}_{s,w}` |
+| `EquivariantStableRange.lean` | The stabilization is bijective in the stable range if the trivial and the sign suspension are: the equivariant Freudenthal statements, reduced to the two suspensions |
 | `EquivariantSuspension.lean` | Equivariant suspension of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantUnderlying.lean` | The underlying map and the two suspensions of `π^{C₂}_{a,b}(S^{p,q})`, up to the coordinate permutations |
 | `RepCubeSign.lean` | The cube map of the sign sphere is equivariant |

@@ -24,7 +24,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T5 (equivariant Freudenthal), T6 (the cells that need `η` as a boundary map), T8, T9: not started.
+- T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`); that these are bijective in the range is not started.
+- T6 (the cells that need `η` as a boundary map), T8, T9: not started.
 - T10: 67 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, `K^MW` of a ring, the Adams eigenspaces) or for a decision.
 
 **Decisions waiting for Konrad** (at the end): the cohomological dimension in `cd k ≤ 2` (blocks seven items); to confirm, the statements with the characteristic inverted on
@@ -114,9 +115,11 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
      bijective on `π_n` for `n ≤ p − 1`, which is where the third condition `a − b ≤ p − 2` comes from (M);
   3. the five lemma on the ladder for `n ≥ 1` (`SerreFiveLemma.lean` has it for groups), and by hand at `n = 0`, where `[S^{bσ}, X]^{C₂}` is a pointed set and exactness at the
      fibre is an orbit statement (M);
-  4. from the terms to the colimit (the pattern of `c2StableFixedPoints_bijective`, S).
+  4. from the two suspensions to `c2Stab` and the colimit: **built** (`EquivariantStableRange.lean`). The range is closed under both suspensions, and one `ρ`-suspension
+     leads from the edge into it; so `c2_freudenthal_iso` and `c2_freudenthal_edge` follow from "both suspensions are bijective in the range, and onto up to its edge"
+     (`c2_freudenthal_iso_of_suspensions`, `c2_freudenthal_edge_of_suspensions`, with these as hypotheses).
 
-  Together L, more than a thousand lines; not started.
+  Steps 1 to 3 together are L, more than a thousand lines; not started.
 
 ## Not reachable, and why
 

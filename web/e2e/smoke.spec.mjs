@@ -1196,7 +1196,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await page.goto("/classical-unstable/t/toda_unstable_table/");
   const lp = "/classical-unstable/t/toda_unstable_table/lean/";
   await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n1_i1"]`)).toHaveText("✓ proved in Lean");
-  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n2_i4"]`)).toHaveText(
+  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n2_i5"]`)).toHaveText(
     "proof not yet formalized",
   );
   await expect(page.locator('h2#lean ~ p a[href="/classical-unstable/t/toda_unstable_table/lean/"]')).toHaveCount(1);
@@ -1207,8 +1207,8 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await expect(n1i1.locator(".lean-proof")).toContainText("✓ proved");
   await expect(n1i1.locator("pre")).toContainText("exact spherePi_one_one");
   await expect(n1i1.locator("pre")).not.toContainText("…");
-  await expect(page.locator("#lean-toda_unstable_table-n2_i4 .lean-proof")).toContainText("proof not yet formalized");
-  await expect(page.locator("#lean-toda_unstable_table-n2_i4 pre")).toContainText("sorry");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i5 .lean-proof")).toContainText("proof not yet formalized");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i5 pre")).toContainText("sorry");
   await n1i1.locator('pre a[href="/lean/#lean-def-spherePi_one_one"]').click();
   await expect(page).toHaveURL(/\/lean\/#lean-def-spherePi_one_one$/);
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
@@ -1480,9 +1480,9 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   await expect(c).toHaveAttribute("aria-label", /; proved in Lean/);
   await expect(dd("Verification")).toContainText("proved in Lean");
   await expect(dd("Lean").locator("a")).toHaveAttribute("href", /#lean-toda_unstable_table-n2_i3$/);
-  // π₄(S³) = ℤ/2: not proved in Lean, no mark
-  await page.goto("/classical-unstable/#cell=3_4");
-  await expect(page.locator('#grid button.cell[aria-label^="i = 4, n = 3:"] .lean-mark')).toHaveCount(0);
+  // π₅(S³) = ℤ/2: not proved in Lean, no mark (π₄(S³) is proved since 2026-12-17)
+  await page.goto("/classical-unstable/#cell=3_5");
+  await expect(page.locator('#grid button.cell[aria-label^="i = 5, n = 3:"] .lean-mark')).toHaveCount(0);
   await expect(dd("Verification")).not.toContainText("proved in Lean");
   // both kinds of proof can be filtered (Konrad, 2026-12-16)
   const inLean = page.locator("#grid .cell.lean");
