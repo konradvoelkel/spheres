@@ -365,3 +365,23 @@ def _carried_agrees(
                     f"but {c.plain} from {c.origin_id} over {over}",
                     P,
                 )
+
+
+# ---- exact sequences (SPEC §13.33)
+
+
+def check_sequences(A: Atlas, d: dict[str, Any]) -> Findings:
+    """E096: three neighbouring groups that no exact sequence has, or a run between two zeros whose ranks or orders do
+    not cancel. One finding per sequence (the first place)."""
+    index = {q.get("id"): i for i, q in items(d, "sequences")}
+    if not index:
+        return
+    try:
+        table = A.resolve(A.candidates())
+        reported: set[str] = set()
+        for seq, message in A.exact_sequences().violations(table):
+            if seq.id not in reported:
+                reported.add(seq.id)
+                yield Finding("E096", message, ("sequences", index[seq.id]))
+    except (ExprError, KeyError) as ex:
+        yield Finding("E050", f"sequence evaluation failed: {ex}")

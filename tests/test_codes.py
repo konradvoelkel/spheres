@@ -161,6 +161,37 @@ def m_w039(d: dict[str, Any]) -> None:
     )
 
 
+def sequence(d: dict[str, Any], **kw: Any) -> None:
+    """π_3(S^3) = ℤ → π_5(S^4) = ℤ/2 → π_3(S^3) → …, which is exact nowhere."""
+    s3 = {"atlas": "cl", "target": {"n": 3}, "source": {"i": "i"}, "map": "f"}
+    s4 = {**s3, "target": {"n": 4}, "source": {"i": 5}}
+    d["sequences"] = [
+        {
+            "id": "seq",
+            "title": "T",
+            "params": ["i"],
+            "where": "i == 3",
+            "terms": [s4, s3, s4],
+            "shift": {"i": -1},
+            "base": {"id": "integral"},
+            "status": "proved",
+            "statement": "s",
+            "citations": [{"ref": "Ref1", "locator": "Thm 4"}],
+            "verification": dict(d["rules"][0]["verification"]),
+            "added": "2026-12-17",
+            **kw,
+        }
+    ]
+
+
+def m_e096(d: dict[str, Any]) -> None:
+    sequence(d)  # Z/2 -> Z -> Z/2
+
+
+def m_e097(d: dict[str, Any]) -> None:
+    sequence(d, where="i == 2", shift={"j": -1})
+
+
 def m_e095(d: dict[str, Any]) -> None:
     # a base rule without a completion: integral values are not carried between bases
     d["rules"].append(

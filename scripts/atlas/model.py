@@ -40,6 +40,7 @@ from .candidates import (
 from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
+from .sequences import Sequences
 
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
@@ -186,8 +187,10 @@ class Atlas:
         self.families = by_id(plain.get("families"))
         self.rules = by_id(plain.get("rules"))
         self.map_rules = by_id(plain.get("map_rules"))
+        self.sequences = by_id(plain.get("sequences"))
         self._anc: dict[str, list[str]] = {}
         self._win: dict[str, set[tuple[Any, ...]]] = {}
+        self._seq: Sequences | None = None
 
     def kind(self, atlas_id: str) -> str:
         return str((self.atlases.get(atlas_id) or {}).get("kind", ""))
@@ -1003,7 +1006,7 @@ class Atlas:
         (along an isomorphism after localization, localized first, SPEC §13.19; along one of
         homotopy sheaves, sheaf values too) and values completed along proved, unqualified
         ℓ-completions (forward only), and values carried from one base to another by base rules
-        (SPEC §13.29). Each pass reads the values of the passes before it, so a
+        (SPEC §13.29), and the values exact sequences force (SPEC §13.33). Each pass reads the values of the passes before it, so a
         value goes along a chain of maps (motivic → classical → stable); it fills only a slot that
         holds no value, never one it already passed through, and at most MAX_PASSES maps far."""
         cands = self.base_candidates()
@@ -1023,12 +1026,22 @@ class Atlas:
                 + unique(self._completions(table, edges))
                 + unique(self._base_changes(table))
                 if carried_as(c) not in seen
+            ] or [  # what the maps give comes first
+                c
+                for c in unique(self.exact_sequences().derived(table))
+                if carried_as(c) not in seen
             ]
             if not new:
                 break
             seen.update(carried_as(c) for c in new)
             out += new
         return out
+
+    def exact_sequences(self) -> Sequences:
+        """The exact sequences of the data (SPEC §13.33), laid out once."""
+        if self._seq is None:
+            self._seq = Sequences(self)
+        return self._seq
 
     def _isomorphisms(
         self,
@@ -1085,7 +1098,7 @@ class Atlas:
                     if lv is None:
                         continue  # free text or opaque: not localized, not carried
                     extra.append(
-                        self._transport(
+                        self.carry(
                             lv, to, t, s, [b], ed["map"], prop, fb, level=level
                         )
                     )
@@ -1220,7 +1233,7 @@ class Atlas:
                 ]
                 if not bs:
                     continue
-                c = self._transport(
+                c = self.carry(
                     gv,
                     atlas,
                     t,
@@ -1415,7 +1428,7 @@ class Atlas:
                     continue  # free text (W067) is not completed
                 done = T.complete(term)
                 out.append(
-                    self._transport(
+                    self.carry(
                         {
                             **src,
                             "latex": T.render_latex(done, self.voc),
@@ -1433,7 +1446,7 @@ class Atlas:
                 )
         return out
 
-    def _transport(
+    def carry(
         self,
         gv: dict[str, Any],
         atlas_id: str,

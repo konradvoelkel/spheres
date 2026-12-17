@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Exact sequences as data
+
+- A long exact sequence between cells is an item of its own (`sequences`, SPEC §13.33). The validator checks every place whose three groups
+  are known, the model fills a cell between zeros, and the drawer of an open cell says what its neighbours leave. Extensions are not chosen.
+- First data: James's EHP sequence, integrally for odd spheres and at 2 for all. The classical unstable table agrees with it at every place
+  where it can be checked.
+
 ## 2026-12-17 — Lean: the first motivic values
 
 - The homotopy sheaves of $S^{1,1}=\mathbb{G}_m$ are proved in Lean over every field: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in

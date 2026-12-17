@@ -41,6 +41,8 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> Findings:
             yield from _map_rule_expressions(
                 r, KINDS[A.kind(m["from"])], ("map_rules", i)
             )
+    for i, q in items(d, "sequences"):
+        yield from _sequence_expressions(A, q, ("sequences", i))
     for i, sh in items(d.get("vocabularies") or {}, "sheaves"):
         P: Path = ("vocabularies", "sheaves", i)
         for j, n in enumerate(sh.get("normalize") or []):
@@ -74,6 +76,30 @@ def _family_expressions(f: dict[str, Any], P: Path) -> Findings:
     for where, text in [*texts, *bounds_texts(value)]:
         for src in template_exprs(text):
             yield from _compiles(src, names, (*P, "value", *where))
+
+
+def _sequence_expressions(A: Atlas, q: dict[str, Any], P: Path) -> Findings:
+    """E050 for the expressions, E025 for the index names of the three groups, E097 for the shift."""
+    names = set(q.get("params", []))
+    yield from _compiles(q.get("where"), names, (*P, "where"))
+    for j, t in enumerate(q.get("terms") or []):
+        for side in ("target", "source"):
+            for k, src in (t.get(side) or {}).items():
+                yield from _compiles(src, names, (*P, "terms", j, side, k))
+        if t.get("atlas") in A.atlases:
+            kind = KINDS[A.kind(t["atlas"])]
+            if set(t.get("target") or {}) != set(kind.target) or set(
+                t.get("source") or {}
+            ) != set(kind.source):
+                yield Finding(
+                    "E025",
+                    f"the group needs target {list(kind.target)} and source {list(kind.source)}",
+                    (*P, "terms", j),
+                )
+    for k in set(q.get("shift") or {}) - names:
+        yield Finding(
+            "E097", f"shift of an unknown parameter {k!r}", (*P, "shift", k)
+        )
 
 
 def _rule_expressions(r: dict[str, Any], k: Kind, P: Path) -> Findings:

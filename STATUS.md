@@ -34,6 +34,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Tables | 42 | 1 |
 | Rules | 25 | 0 |
 | Map rules | 45 | 1 |
+| Exact sequences | 2 | 0 |
 | Maps | 16 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |

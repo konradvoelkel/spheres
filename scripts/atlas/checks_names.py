@@ -53,7 +53,14 @@ def _all_refs_known(A: Atlas, cits: Any, P: Path) -> Findings:
 
 def check_ids(d: dict[str, Any]) -> Findings:
     seen: dict[str, str] = {}
-    for key in (*ITEM_LISTS, "map_rules", "notes", "problems", "errata"):
+    for key in (
+        *ITEM_LISTS,
+        "map_rules",
+        "sequences",
+        "notes",
+        "problems",
+        "errata",
+    ):
         for i, it in items(d, key):
             iid = str(it.get("id"))
             if iid in seen:
@@ -175,7 +182,7 @@ def _all_citations(
 ) -> Iterator[tuple[Path, dict[str, Any], list[Any]]]:
     """(path of the citations list, its item, the list) for every list of citations an item has:
     its own, its implications', its table cells'."""
-    for key in (*ITEM_LISTS, "map_rules", "notes"):
+    for key in (*ITEM_LISTS, "map_rules", "sequences", "notes"):
         for i, it in items(d, key):
             yield (key, i, "citations"), it, it.get("citations") or []
             for part in ("implications", "cells"):
@@ -459,6 +466,8 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> Findings:
     yield from _efforts(A, d)
     for i, r in items(d, "map_rules"):
         yield from _map_rule(A, r, ("map_rules", i))
+    for i, q in items(d, "sequences"):
+        yield from _sequence(A, q, ("sequences", i))
 
 
 def _base_use(
@@ -706,7 +715,7 @@ def _efforts(A: Atlas, d: dict[str, Any]) -> Findings:
     is used once (E020)."""
     known = {
         str(it.get("id"))
-        for key in (*ITEM_LISTS, "map_rules", "problems", "notes")
+        for key in (*ITEM_LISTS, "map_rules", "sequences", "problems", "notes")
         for _, it in items(d, key)
     }
     seen: set[str] = set()
@@ -746,6 +755,21 @@ def _map_rule(A: Atlas, r: dict[str, Any], P: Path) -> Findings:
             (*P, "property"),
         )
     yield from _sources(A, r, P)
+
+
+def _sequence(A: Atlas, q: dict[str, Any], P: Path) -> Findings:
+    """The three groups lie in known atlases that all use the sequence's base."""
+    bases: list[set[str]] = []
+    for j, t in enumerate(q.get("terms") or []):
+        aid = t.get("atlas")
+        if aid not in A.atlases:
+            yield from unknown(A, "atlas", aid, (*P, "terms", j, "atlas"))
+            continue
+        yield from _base_use(A, q.get("base") or {}, aid, P)
+        bases.append(set(A.applicable_bases(q.get("base") or {}, aid)))
+    if any(b != bases[0] for b in bases):
+        yield Finding("E097", "the three groups are not over the same bases", P)
+    yield from _sources(A, q, P)
 
 
 def check_graph(A: Atlas, d: dict[str, Any]) -> Findings:

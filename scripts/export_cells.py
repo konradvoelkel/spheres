@@ -27,7 +27,14 @@ def item_index(plain: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Every item that a value can rest on, by id (ids are unique across the collections, as the validator checks)."""
     return {
         it["id"]: it
-        for coll in ("entries", "families", "tables", "rules", "map_rules")
+        for coll in (
+            "entries",
+            "families",
+            "tables",
+            "rules",
+            "map_rules",
+            "sequences",
+        )
         for it in plain.get(coll, [])
     }
 

@@ -6273,6 +6273,63 @@ map_rules:
         Freudenthal states the surjectivity of the first step himself (p. 301, for even $k$); the step to $\pi^s_n$ by
         `freudenthal_edge` and `freudenthal_iso` and the example for odd $n$ (atlas values) are the atlas's.
     added: '2026-12-07'
+sequences:
+  - id: james_ehp_odd
+    title: James's EHP sequence for odd spheres
+    params: [n, i]
+    where: n >= 1 and n % 2 == 1 and i >= 1
+    terms:
+      - {atlas: classical_unstable, target: {n: n}, source: {i: i}, map: E}
+      - {atlas: classical_unstable, target: {n: n + 1}, source: {i: i + 1}, map: H}
+      - {atlas: classical_unstable, target: {n: 2*n + 1}, source: {i: i + 1}, map: P}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For odd $n$ the sequence $\pi_i(S^n)\xrightarrow{E}\pi_{i+1}(S^{n+1})\xrightarrow{H}\pi_{i+1}(S^{2n+1})
+      \xrightarrow{P}\pi_{i-1}(S^n)\to\cdots$ is exact: $E$ is the suspension, $H$ the Hopf invariant.
+    sketch: >-
+      It is the exact sequence of the suspension triad $(S^{n+1};E_+,E_-)$; for odd $n$ James's homomorphism from the homotopy
+      of the triad to that of $S^{2n+1}$ is an isomorphism.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: James1957, locator: '§1 Introduction (p. 74): the suspension sequence; Theorem (1.1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: Read again for this item on the JSTOR scan, p. 74.
+    added: '2026-12-17'
+  - id: james_ehp_2
+    title: James's EHP sequence at 2
+    params: [n, i]
+    where: n >= 1 and i >= 1
+    terms:
+      - {atlas: classical_unstable, target: {n: n}, source: {i: i}, map: E}
+      - {atlas: classical_unstable, target: {n: n + 1}, source: {i: i + 1}, map: H}
+      - {atlas: classical_unstable, target: {n: 2*n + 1}, source: {i: i + 1}, map: P}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      Localized at 2, $S^n\xrightarrow{E}\Omega S^{n+1}\xrightarrow{H}\Omega S^{2n+1}$ is a fibration for every $n\geq1$, so
+      $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})\to\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\cdots$ is exact at 2.
+    sketch: >-
+      The atlas writes the groups completed at 2 instead of localized; they are finitely generated, and $\mathbb{Z}_2$ is flat, so the
+      sequence stays exact.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Mahowald1982, locator: '§1, Introduction (p. 65)', note: 'S^n → ΩS^{n+1} → ΩS^{2n+1} is a fibration when localized at 2, after James'}
+      - {ref: James1957, locator: '§1 Introduction (p. 74): Theorems (1.1), (1.2)', role: original, note: 'for even n kernel and cokernel of the comparison have odd order'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: Both passages read again for this item on the JSTOR scans.
+    added: '2026-12-17'
+    localization: {kind: completion, at: 2}
 families:
   - id: etale_s1_aspherical
     atlas: etale

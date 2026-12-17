@@ -14,6 +14,7 @@ import {
   NOTES_BY_ID,
   PROBLEMS_BY_ID,
   rules,
+  sequences,
   tables,
 } from "./bundle.mjs";
 import { metaText, plainLabel } from "./text.mjs";
@@ -56,12 +57,14 @@ export function kindOf(id) {
   if (rules[id]) return ["rule", rules[id]];
   if (tables[id]) return ["table", tables[id]];
   if (mapRules[id]) return ["map_rule", mapRules[id]];
+  if (sequences[id]) return ["sequence", sequences[id]];
   return [null, null];
 }
 export function itemUrl(id) {
   const [kind, it] = kindOf(id);
   if (!kind) return null;
   if (kind === "map_rule") return `/maps/#rule-${id}`;
+  if (kind === "sequence") return `/maps/#sequence-${id}`;
   return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
 }
 

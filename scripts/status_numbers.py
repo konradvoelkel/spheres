@@ -39,6 +39,7 @@ VERIFIED = (
     ("tables", "Tables"),
     ("rules", "Rules"),
     ("map_rules", "Map rules"),
+    ("sequences", "Exact sequences"),
     ("maps", "Maps"),
     ("notes", "Notes"),
     ("problems", "Problems"),

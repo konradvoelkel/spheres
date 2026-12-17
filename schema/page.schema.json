@@ -38,6 +38,7 @@
     },
     "list": { "type": "array", "items": { "type": "object" }, "description": "A list page: its objects as in /atlas.json." },
     "maps": { "type": "array", "items": { "type": "object" }, "description": "maps: the maps between the atlases (vocabularies.maps); list holds their map rules." },
+    "sequences": { "type": "array", "items": { "type": "object" }, "description": "maps: the exact sequences between cells, as in /atlas.json." },
     "categories": { "type": "array", "items": { "type": "object" }, "description": "techniques: the categories." },
     "open_cells": {
       "type": "array",

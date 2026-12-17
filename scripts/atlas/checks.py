@@ -21,6 +21,7 @@ from .checks_maps import (
     check_implications,
     check_map_constraints,
     check_maps_agree,
+    check_sequences,
 )
 from .checks_names import (
     check_citation_roles,
@@ -44,6 +45,7 @@ NOT_EXPANDABLE = {
     "E050",
     "E053",
     "E095",
+    "E097",
 }
 
 
@@ -70,6 +72,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
         *check_maps_agree(A),
         *check_direct_sums(A),
         *check_base_rules(A),
+        *check_sequences(A, plain),
         *check_map_constraints(A, plain),
         *check_citation_roles(plain),
     ]

@@ -378,9 +378,18 @@ def exponent_text(
     return f"p{sup} kills the p-primary part for every {which} p"
 
 
-def constraints(A: Atlas) -> Constraints:
-    """Per cell, what exponent rules say about it (SPEC §2.4.1): shown in the drawer."""
+def constraints(A: Atlas, table: Table) -> Constraints:
+    """Per cell, what exponent rules (SPEC §2.4.1) and, where the group is not known, exact sequences (§13.33) say
+    about it: shown in the drawer."""
     out: Constraints = {}
+    for atlas, key, said in A.exact_sequences().says(table):
+        base = said.pop("base")
+        here = out.setdefault((atlas, key), [])
+        same = next((x for x in here if x.items() >= said.items()), None)
+        if same:
+            same["bases"].append(base)
+        else:
+            here.append({**said, "bases": [base]})
     for r in A.rules.values():
         if r.get("kind") != "exponent":
             continue
@@ -402,6 +411,25 @@ def constraints(A: Atlas) -> Constraints:
                 }
             )
     return out
+
+
+def sequence_tex(A: Atlas, q: dict[str, Any]) -> str:
+    """An exact sequence as TeX over its parameters (SPEC §13.33), up to the group where it starts again."""
+
+    def group(t: dict[str, Any], env: dict[str, str]) -> str:
+        def idx(d: dict[str, Any] | None) -> dict[str, str]:
+            return {
+                k: env.get(str(v), str(v)).replace("*", "").replace(" ", "")
+                for k, v in (d or {}).items()
+            }
+
+        tex: Any = KINDS[A.kind(t["atlas"])].group_tex
+        return str(tex(idx(t.get("target")), idx(t.get("source"))))
+
+    moved = {p: f"{p}{n:+d}" for p, n in q["shift"].items() if n}
+    return "".join(
+        f"{group(t, {})}\\xrightarrow{{{t['map']}}}" for t in q["terms"]
+    ) + group(q["terms"][0], moved)
 
 
 def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
@@ -721,7 +749,7 @@ def counts(bundle: dict[str, Any]) -> dict[str, Any]:
         for k in ("entries", "families", "rules", "tables")
         for it in bundle[k]
     ]
-    items = [*in_atlases, *bundle["map_rules"]]
+    items = [*in_atlases, *bundle["map_rules"], *bundle["sequences"]]
     per_atlas = Counter(it.get("atlas") for it in in_atlases)
     sizes = {
         k: len(bundle[k])
@@ -757,7 +785,7 @@ def build(
     table = A.resolve(cands)
     edges = A.edges()
     links = cell_links(A, edges, table)
-    limits = constraints(A)
+    limits = constraints(A, table)
     resolver = functools.cache(functools.partial(cell_resolver, A, table))
     atlases = [
         atlas_grid(A, aid, table, links, limits, resolver) for aid in A.atlases
@@ -792,6 +820,14 @@ def build(
         "map_rules": [
             {**r, "edge_count": edges_by_rule[r["id"]]}
             for r in A.map_rules.values()
+        ],
+        "sequences": [
+            {
+                **q.item,
+                "places": len(q.exact),
+                "tex": sequence_tex(A, q.item),
+            }
+            for q in A.exact_sequences().all
         ],
         "families": [family_record(A, f) for f in A.families.values()],
         "tables": [table_record(A, tb) for tb in A.tables.values()],

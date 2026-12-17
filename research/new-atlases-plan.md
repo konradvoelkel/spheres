@@ -1,7 +1,7 @@
 # Two pilots: homotopy of the classical groups, and Ext over the Steenrod algebra in Lean
 
-> **Plan, 2026-12-16. Nothing is built.** Konrad asked which further pages would make sense because they have maps to the
-> present ones, and then for this plan. The decisions in §6 are open. How sure each statement is: **read** = read at the
+> **Plan, 2026-12-16; Konrad started both pilots on 2026-12-17, with the proposals of §6. Built: N1 (§2; SPEC §13.33).** Konrad asked which further pages would make sense because they have maps to the
+> present ones, and then for this plan. How sure each statement is: **read** = read at the
 > locator given; **tested** = run in Lean or in a script on 2026-12-16; **from memory** = standard, but to be looked up before
 > it enters the data; **ours** = an argument of this plan, not checked in Lean.
 

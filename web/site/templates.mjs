@@ -1,6 +1,6 @@
 // The items, for counters and for the drawer's templates.
 import { inline } from "../lib/md.mjs";
-import { entries, families, LEAN_BY, LEAN_PAGE, mapRules, rules, tables } from "./bundle.mjs";
+import { entries, families, LEAN_BY, LEAN_PAGE, mapRules, rules, sequences, tables } from "./bundle.mjs";
 import { itemUrl, kindOf, leanPageUrl, titleHtml, titlePlain } from "./links.mjs";
 import { byModel, itemBadge, leanBadge, leanProved, verifBadge } from "./badges.mjs";
 import { citeList } from "./sources.mjs";
@@ -24,6 +24,8 @@ for (const [kind, coll] of [
 }
 for (const r of Object.values(mapRules))
   allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
+for (const q of Object.values(sequences))
+  allItems[q.id] = { kind: "exact sequence", title: titlePlain(q), url: itemUrl(q.id), tp: [], tc: [] };
 // The drawer links a value to its item's Lean section (M10): ln is the number of Lean statements of the item.
 // lu: the page with the statements where it is not the item's own (a table's Lean page), for the drawer's links to them.
 for (const [id, it] of Object.entries(allItems)) {
@@ -33,7 +35,7 @@ for (const [id, it] of Object.entries(allItems)) {
   if (LEAN_PAGE.has(id)) it.lu = leanPageUrl(id);
 }
 // vb: the item's level was set by Claude (the drawer's Verification row says so)
-for (const coll of [entries, families, rules, tables, mapRules])
+for (const coll of [entries, families, rules, tables, mapRules, sequences])
   for (const it of Object.values(coll)) if (byModel(it.verification)) allItems[it.id].vb = 1;
 
 export function itemTemplate(id) {

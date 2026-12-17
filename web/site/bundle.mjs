@@ -16,7 +16,8 @@ export const atlases = byId(B.atlases),
   families = byId(B.families),
   rules = byId(B.rules);
 export const tables = byId(B.tables),
-  mapRules = byId(B.map_rules);
+  mapRules = byId(B.map_rules),
+  sequences = byId(B.sequences);
 // An entry that a newer one `supersedes` (SPEC §13): out of the grids already (scripts/atlas/model.py active_entries);
 // its page stays, says so under its heading and stays out of search (SEO audit 2026-12-07: "π₈₂ˢ not determined" was
 // indexed with no pointer to the complete value).

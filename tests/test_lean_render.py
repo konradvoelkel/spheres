@@ -209,7 +209,11 @@ def test_bounds_of_sheaves_and_of_half_known_extensions() -> None:
 def test_every_bound_of_the_data_is_read_back() -> None:
     # not terms: the two rational bounds (K^MW ⊗ ℚ), and a 2-complete one by a quotient of motivic cohomology
     bad = set()
-    for it in [*DOM.entries.values(), *DOM.families.values()]:
+    valued: list[domain.Entry | domain.Family] = [
+        *DOM.entries.values(),
+        *DOM.families.values(),
+    ]
+    for it in valued:
         for _, latex in it.value.bounds:
             if latex:
                 try:

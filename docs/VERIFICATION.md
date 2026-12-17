@@ -4573,3 +4573,10 @@ $n$ through Serre's isomorphism (`serre_odd_primes_even_and_odd_spheres`). No so
 source when its table was entered, and the locators are those of these checks. Primes above 19 have no torsion below stem 43.
 `tests/test_integral_assembly.py` does the sum again from the parts and compares it with the tables, and with the integral groups of stems
 20 to 22 of Mimura–Toda (1963) and Mimura (1965): 63 groups, no difference.
+
+## Log, 2026-12-17 (Claude, James's EHP sequence as data)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1982 (JSTOR scan) | §1 (p. 65) | after James: $S^n\to\Omega S^{n+1}\to\Omega S^{2n+1}$ is a fibration when localized at 2; the maps are called $E$, $H$, the boundary $P$ | `james_ehp_2` |
+| James 1957 (JSTOR scan) | §1 (p. 74), Theorems (1.1), (1.2) | the suspension sequence is the exact sequence of the triad; $h$ to $\pi_{r+1}(S^{2n+1})$ is an isomorphism for odd $n$, kernel and cokernel of odd order for even $n$ | `james_ehp_odd`, `james_ehp_2` |

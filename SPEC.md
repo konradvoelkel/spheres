@@ -2476,6 +2476,38 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
 - **Section headings** (`main > h2`): a cap in the same colour and a thin line to the right end.
 - On paper none of this is drawn.
 
+### 13.33 Exact sequences (2026-12-17)
+
+A map rule speaks about one map. A fibration says more: three maps in a row are exact.
+
+```yaml
+sequences:
+- id: james_ehp_2
+  params: [n, i]
+  where: n >= 1 and i >= 1
+  terms:                      # three groups that follow one another; `map` leaves the group
+  - {atlas: classical_unstable, target: {n: n}, source: {i: i}, map: E}
+  - {atlas: classical_unstable, target: {n: n + 1}, source: {i: i + 1}, map: H}
+  - {atlas: classical_unstable, target: {n: 2*n + 1}, source: {i: i + 1}, map: P}
+  shift: {i: -1}              # after the third group the first one again, with i - 1
+  localization: {kind: completion, at: 2}   # optional
+```
+
+- **Meaning.** Where `where` holds, the sequence is exact at the second group, at the third, and at the first one of the next
+  round. The groups may lie in different atlases over the same bases. With a `localization` all values are brought to it first.
+- **Forced values** (`scripts/atlas/sequences.py`). Both neighbours 0: the group is 0. A map $A\to B$ with a 0 before $A$ and a 0
+  after $B$, exact at both: an isomorphism, which carries a value into an empty cell, with origin `transport` and the sequence as
+  `via`. Status and verification are the weakest of the value's, the zeros' and the sequence's. The maps between the atlases go
+  first: a sequence adds only what they leave open. Outside the window a group is known only if a vanishing rule says 0.
+- **Bounds** for a cell without a value, shown in its drawer ("By exactness"): a quotient of, a subgroup of, the order divides, the rank is
+  at most; and the order itself where the other groups of a run between two zeros are known and finite.
+- **Not derived:** extensions.
+- **Checks.** **E096**: three neighbouring groups that no exact sequence has (rank, order, exponent, number of generators at
+  each prime), or a run between two zeros whose ranks or orders do not cancel. These are necessary conditions only. **E097**: the three groups
+  over different bases, or a shift of an unknown parameter.
+- **Shown** on `/maps/#sequences`. No Lean statement yet.
+- **Data.** James's EHP sequence, integrally for odd $n$ and completed at 2 for every $n$.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -2803,6 +2835,7 @@ E081: a map rule's or implication's localization misplaced (§13.19).
 E036, E037: `Q` outside a rationalized item; a rationalized value with an integral, finite or $p$-adic summand (§13.20).
 E038, W039: a completion at $\eta$ outside a motivic atlas, or on a base where it is the $\ell$-completion; E095: a base
 rule ill-formed; W065 also for a base rule against the target base's own value (§13.29).
+E096, E097: an exact sequence contradicted by its groups, or ill-formed (§13.33).
 
 ### 15.8 Order (milestones M5–M9)
 

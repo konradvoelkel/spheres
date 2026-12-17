@@ -113,7 +113,11 @@ def _list_pages(
     return {
         "/maps/": (
             "maps",
-            {"maps": voc.get("maps", []), "list": plain.get("map_rules", [])},
+            {
+                "maps": voc.get("maps", []),
+                "list": plain.get("map_rules", []),
+                "sequences": plain.get("sequences", []),
+            },
         ),
         "/open/": (
             "problems",

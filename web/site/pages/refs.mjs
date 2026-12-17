@@ -13,7 +13,7 @@ const noteCite = (cits, id) =>
   (cits || []).forEach((c) => {
     (citedBy[c.ref] ??= new Set()).add(id);
   });
-for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules, ...B.sequences]) {
   noteCite(it.citations, it.id);
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
   (it.cells || []).forEach((c) => noteCite(c.citations, it.id));

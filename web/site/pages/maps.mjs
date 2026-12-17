@@ -18,6 +18,7 @@ const MAPS_SUB = subnav("Sections of this page", [
     [
       ["#maps", "Maps", plural(V.maps.length, "map")],
       ["#map-rules", "Map rules", plural(B.map_rules.length, "rule")],
+      ["#sequences", "Exact sequences", plural(B.sequences.length, "sequence")],
     ],
   ],
   [
@@ -32,6 +33,30 @@ const MAPS_SUB = subnav("Sections of this page", [
       ]),
   ],
 ]);
+// Exact sequences (SPEC §13.33): three groups that follow one another, then again with the parameters shifted.
+const sequencesSection = () =>
+  '\n<h2 id="sequences">Exact sequences</h2><p>Three maps in a row, each with the image of the one before it as its ' +
+  "kernel. The build checks every place whose three groups are known: rank, order, exponent and number of generators " +
+  "must be possible there. Where both neighbours of a group are 0 the group is 0, and a map between two zeros is an " +
+  "isomorphism and carries a value. Where a sequence leaves an extension, the atlas does not choose one; the drawer " +
+  "of an open cell says what its neighbours leave.</p>" +
+  B.sequences
+    .map((q) =>
+      foldRow({
+        id: `sequence-${q.id}`,
+        h: "h3",
+        title: titleHtml(q),
+        tags: [...new Set(q.terms.map((t) => t.atlas))].map((a) => atlasTag(a, q.id)).join(" "),
+        body:
+          `<p>${inline(`$${q.tex}$`, q.id)}</p><p>${inline(q.statement, q.id)}</p>` +
+          (q.sketch ? `<p>${inline(q.sketch, q.id)}</p>` : "") +
+          `<dl class="facts"><dt>Where</dt><dd><code>${esc(q.where)}</code></dd>` +
+          (q.localization ? `<dt>After</dt><dd>completion at ${esc(q.localization.at)}</dd>` : "") +
+          `<dt>Places</dt><dd>${q.places}</dd></dl>` +
+          `${citeList(q.citations, q.id)}<p>${statusBadge(q.status)} ${verifBadge(q.verification)}</p>`,
+      }),
+    )
+    .join("");
 page("/maps/", {
   sub: MAPS_SUB,
   sided: true,
@@ -106,6 +131,7 @@ page("/maps/", {
             })
             .join(""),
       )
-      .join(""),
+      .join("") +
+    sequencesSection(),
   script: true,
 });

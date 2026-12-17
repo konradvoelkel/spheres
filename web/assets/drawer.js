@@ -23,9 +23,13 @@ export function drawerBody(view, c, v, filled) {
   if (v) valueRows(view, facts, v);
   else if (filled) filledRows(view, facts, filled);
   else facts.row("Value", "nothing catalogued in this atlas yet");
-  // Constraints without a value (exponent rules, SPEC §2.4.1), for the base shown.
+  // Constraints without a value, for the base shown: exponent rules (SPEC §2.4.1), exact sequences (§13.33).
   for (const [rule, text, status, bases] of c.x || [])
-    if (bases.includes(st.base)) facts.row("Exponent", `${text} (${titleOf(D, rule)}; ${STATUS_LABEL[status]})`);
+    if (bases.includes(st.base))
+      facts.row(
+        D.items[rule]?.kind === "exact sequence" ? "By exactness" : "Exponent",
+        `${text} (${titleOf(D, rule)}; ${STATUS_LABEL[status]})`,
+      );
   if (!filled && (!v || v.st === "open_unknown")) facts.row("Wild guess", wildGuess(view, c));
   // An open cell links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07), where its guess
   // and the other atlases stand too.
