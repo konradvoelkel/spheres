@@ -16,6 +16,7 @@ import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.CubeSubdivision
 import AtlasOfSpheres.CartesianUpTo
 import AtlasOfSpheres.CartesianFibres
+import AtlasOfSpheres.SerreFiveLemma
 import AtlasOfSpheres.SimplyConnectedCW
 import AtlasOfSpheres.FibreHomology
 import AtlasOfSpheres.Freudenthal

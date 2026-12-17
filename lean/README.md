@@ -77,6 +77,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 |---|---|
 | `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
 | `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
+| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected (TauCeti proves only the weak-equivalence case); first half of the converse of F2 |
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 
 ### Motivic spaces, homotopy sheaves and spectra
