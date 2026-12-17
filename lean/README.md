@@ -67,6 +67,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
+| `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 
 Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5):
 
