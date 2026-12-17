@@ -258,6 +258,25 @@ on the three parts of a square one at a time is not enough (the counterexample i
   from connected maps of homotopy fibres: a finite five lemma for maps of Serre fibrations over the identity base (about 400 lines, adapting
   TauCeti's 469-line `isWeakHomotopyEquivalence_iff_forall_fiberMap`) and the step from an `m`-connected comparison map to the cube
   condition. (3) Pasting and invariance. Nothing of (1)–(3) is started.
+  **F2 converse, state of 2026-12-17.** Done: `SerreFiveLemma.lean`, `isNConnected_of_commSq` (a map of Serre fibrations over a weak
+  equivalence of bases whose maps of fibres are `m`-connected is `m`-connected; TauCeti's proof with the degrees counted: onto on `π_k` uses
+  onto on `π_k` and one-to-one on `π_{k-1}` of the fibres, one-to-one on `π_k` uses one-to-one on `π_k` and onto on `π_k`). Open: the step
+  from connectivity to `IsCartesianUpTo h (m+1)`, in the form `(∀ y', (MappingPathSpace.map a b h restricted to hoFibre f' y' → hoFibre f (b y')).IsNConnected m) →
+  IsCartesianUpTo h (m+1)`. What was found while planning it:
+  * TauCeti has no relative lifting for `m`-connected maps (`RelHomotopyGroup` is pointed, sides constant), so the route through `g : P' → Q`
+    needs a general compression lemma. **A cheaper route avoids `g` and the five lemma:** use the *fibrewise* mapping-path space
+    `W = {(w', Γ) | Γ : I → P, endpoint ∘ Γ constant = b (endpoint w'), Γ 0 = map w'}` with `W → Q = Y' ×_Y P`, `(w', Γ) ↦ (endpoint w', Γ 1)`.
+    Its fibre over `(y', w)` is the homotopy fibre of the fibre map over `w`, so it is `(m-1)`-connected by hypothesis (via
+    `isNConnected_iff_of_mem_serreFibrations` and `MappingPathSpace.isWeakHomotopyEquivalence_incl`, as in `CartesianFibres.lean`).
+  * (a) `W → Q` is a Serre fibration: a relative lift of a 2-cube `(τ, s)` with `openBox` data, from `exists_lift_pathsIn`, family version.
+  * (b) Sections extend: for `v : I^i → Q` and `ŵ : ∂I^i → W` over `v`, `i ≤ m`, there is `w : I^i → W` over `v` extending `ŵ`
+    (contract `v` linearly, lift the homotopy on `∂ × I`, fill the end in the fibre by `exists_extension_cubeBoundary`, then lift over the
+    pair `(I^i × I, ∂ × I ∪ I^i × 1)`, which is an `openBox`).
+  * (c) Assemble: `Ψ₀` from `exists_lift_pathsIn` (`W := univ`); `v z = (φ' z, Ψ₀ (1, z))`, `ŵ z = (ψ' z, const)`; (b) gives `Ψ'` and fibre paths
+    `Γ_z` from `map (Ψ' z)` to `Ψ₀ (1, z)`. Then `Ψ` comes from one more `openBox` lift over `I_s × I_{t} × I^i`: at `s = 0` the lift
+    `Ψ₀ (2t, ·)` followed by `Γ`, over the base homotopy `K_s (t) = φ ((1-s) min (2t, 1) + s t, z)`, the sides fixed (`ψ`, and `map Ψ'` at `t = 1`);
+    the lift at `s = 1` is `Ψ`. Estimate: 600-900 lines, three files. Nothing of (a)-(c) is written.
+
   **The reduction for (2), worked out 2026-12-17.** Put `Q = Y' ×_Y P` (pairs `(y', w)` with `b y' = endpoint w`, `P = MappingPathSpace f`) and
   `g : P' → Q`, `w' ↦ (endpoint w', map a b h w')`. Both `P' → Y'` and `Q → Y'` are Hurewicz fibrations (`Q → Y'` is the base change of
   `endpoint f`), `g` is a map over `Y'`, and its map of fibres over `y'` is the comparison `hoFibre f' y' → hoFibre f (b y')`. The data of
