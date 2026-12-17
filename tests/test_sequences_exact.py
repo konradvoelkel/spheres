@@ -63,7 +63,7 @@ def cyclic(sub: Atoms, quot: Atoms, merge: bool) -> Atoms:
 
 
 factors = st.sampled_from([0, 2, 2, 4, 8, 3])
-images = st.lists(factors, max_size=2).map(sorted)
+images = st.one_of(st.just([]), st.lists(factors, max_size=2).map(sorted))
 LOC = {"2": AT2, "Q": {"kind": "rationalization"}}
 
 
@@ -115,7 +115,7 @@ def chains(
     for k in range(-1, size + 1):
         genuine = groups[k] if 0 <= k < size else []
         inside = 3 * jlo <= k <= 3 * jhi + 4
-        given[k] = genuine if inside else draw(st.lists(factors, max_size=2))
+        given[k] = genuine if inside else draw(images)
     return {
         "triples": triples,
         "groups": groups,
@@ -126,6 +126,19 @@ def chains(
         "given": given,
         "mode": mode,
     }
+
+
+def hide_index(draw: Any, ch: dict[str, Any]) -> int:
+    """The hidden group, often one at an end of the chain."""
+    size = len(ch["groups"])
+    return draw(
+        st.one_of(
+            st.integers(0, size - 1),
+            st.sampled_from([0, 1, size - 2, size - 1]).map(
+                lambda k: min(max(k, 0), size - 1)
+            ),
+        )
+    )
 
 
 def cells(k: int) -> tuple[int, int]:
@@ -258,7 +271,7 @@ def test_what_is_forced_is_the_hidden_group(
     data: Any, mode: str | None
 ) -> None:
     ch = data.draw(chains(mode))
-    h = data.draw(st.integers(0, len(ch["groups"]) - 1))
+    h = hide_index(data.draw, ch)
     ch["free"].discard(h)
     got = pick(atlas_of(ch, h), *cells(h))
     want = forced(ch, h)
@@ -318,8 +331,10 @@ def test_what_a_place_says_of_the_hidden_group_is_true(
     data: Any, mode: str | None
 ) -> None:
     ch = data.draw(chains(mode))
-    h = data.draw(st.integers(0, len(ch["groups"]) - 1))
-    ch["free"].discard(h)
+    h = hide_index(data.draw, ch)
+    ch[
+        "free"
+    ].clear()  # a cell of free text may be derived, and then it is known
     got = says(atlas_of(ch, h), *cells(h))
     hidden = local(ch["groups"][h], mode)
     if forced(ch, h) or not exact(ch, h):
