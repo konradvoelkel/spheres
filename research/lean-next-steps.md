@@ -139,8 +139,28 @@ south pole of `S^0` lifts all cubes). The first map is injective because its com
 (`c2UnderlyingHom_signFiberMap`): the underlying class of `signFiberMap γ` is `[Γ]·(τ_*[Γ])⁻¹` (`underlying_signFiberMap`, an explicit
 homotopy of the two halves of the circle `S^σ`), the action `τ` of `-1` is a determinant `-1` reflection of `S^p` (`c2Underlying_smul`), which
 acts by inversion on `π_p(S^p)` (`SphereReflection.lean`: TauCeti's sign of the determinant on `Hₙ` and the Hurewicz map), and `π_p(S^p) ≅ ℤ` has no
-torsion. Open: `c2_equivariant_degree` (`q ≥ 2`). Done for it: exactness of evaluation at the south pole in every degree (`evalSouth_succ_eq_one_iff`, so `ker φ = range i` once `π_{p-q}(M_{q-1}) → π_{p-q}(S^{p-q})` is injective, which is `c2FixedPoints_bijective` for `a = p - 1 < p`; the casts `p-1-(q-1) = p-q` are the only work). Not done: the degree computation, which needs the same degree computation for `b = q`, with the circle replaced by `S^{qσ}` and an
-induction on `q`; the homotopy of the two halves is the part that does not generalise.
+torsion. Open: `c2_equivariant_degree` (`q ≥ 2`). **Done for it** (2026-12-17): exactness of evaluation at the south pole in every degree
+(`evalSouth_succ_eq_one_iff`; `ker φ = range i` once `π_{p-q}(M_{q-1}) → π_{p-q}(S^{p-q})` is injective, which is `c2FixedPoints_bijective` for
+`a = p - 1 < p`; the casts `p-1-(q-1) = p-q` are the only work), and the algebra: `injective_of_infinite_order` (if `A ≅ ℤ` and the image of
+`i : A → G` has an element of infinite order, `i` is injective) with `nonempty_addEquiv_prod_int`. **What is left is one element of `ker φ`
+of infinite order in `C2Pi p q p q`.** Analysis, same day:
+- A direct generalisation of `underlying_signFiberMap` to the `q`-dimensional sign cube (`u (i γ) = [Γ]·(τ_*[Γ])^{(-1)^q·…}`, total `[Γ]²`
+  for every `q`; no `q` gives 0) needs a homotopy between `γ ∘ h` (`h` the radial half-ball → cube map of `toCube ∘ repCube`) and the
+  standard half-cube scaling, rel boundary. The straight line does not stay in `∂I^q` for `q ≥ 2` (the two maps send a boundary point to
+  different faces); this is the real obstacle, not the sign bookkeeping.
+- **The route that avoids it** (no pointwise identification of the two `i`'s, no comparison of `toCube` with a scaling): put `Y = Ω^{Fin(q-1)} X`
+  (cube loops) with `C₂` acting by `(g • γ)(s) = g • γ(g⁻¹ • s)`, `s ↦ 1 - s` on `I^{q-1}`. Currying (`GenLoop.genLoopGenLoopEquiv`) and
+  `repCube q (1 - s) = (-1) • repCube q s` give a homeomorphism `SignMaps X x₀ q ≃ₜ SignMaps Y c 1` (through the cube models of both sides),
+  hence a group isomorphism `C2Pi p q p q ≅ π_N(M_1(Y))`. Apply the *generic* `underlying_signFiberMap` to `Y`: `u(i γ̃) = [Γ̃]·(τ^Y_*[Γ̃])⁻¹` in
+  `π_{N⊕1}(Y) ≅ π_p(S^p)` (`loopSpaceMulEquiv`). `τ^Y_*` is inversion: it is `τ_X` (`q` coordinate reflections, each inverting by
+  `SphereReflection.lean`) composed with the reversal of `q - 1` cube coordinates (each inverting, `symmAt`), total `(-1)^{2q-1}`. So
+  `i^Y_1 γ̃` has infinite order for `γ̃ ≠ 1`; it lies in `ker φ` (its value at the south pole is constant), and `φ_q` corresponds to evaluation
+  at the south pole under the homeomorphism; with `injective_of_infinite_order` this gives injectivity of `i^X_q`. Estimate 700–1000 lines:
+  the oddness of `repCube q`, the homeomorphism of mapping spaces, the action on `Ω^{q-1} X`, the two inversion lemmas, the casts.
+- The route through the sign suspension (induction on `q` with `c2SignSuspensionHom`, base `c2_row_one`) needs `u ∘ c2SignSuspension` to be
+  TauCeti's suspension (up to coordinates); not formalized (`EquivariantSuspension.lean`, "Not formalized here"), same size.
+- No shortcut found: `π_{p-q+1}(S^{p-q})` is not torsion for `p - q = 2`, so killing the boundary map by torsion is not available; and any
+  element of `G` with nontrivial underlying class (the class of the identity, say) needs `u` of an explicit map anyway.
 
 E1–E4 use only `Equivariant.lean`, `EquivariantHomotopy.lean` and proved classical facts, so they are independent of all other
 parts. In E3 the zero of the colimit and the isomorphism are formal; the two identities for `c2FixedPoints` under suspension exist.

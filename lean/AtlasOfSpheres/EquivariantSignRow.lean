@@ -134,6 +134,27 @@ theorem nonempty_addEquiv_prod_int {G A B : Type*} [AddCommGroup G] [AddCommGrou
       exact ⟨(a, φ g), by change i a + (eB (φ g)) • g0 = g; rw [ha]; abel⟩
   exact ⟨(AddEquiv.ofBijective f hf).symm.trans (eA.prodCongr eB)⟩
 
+/-- **Injectivity from one element of infinite order.** If `A ≅ ℤ` and the image of `i : A → G`
+contains an element of infinite order, then `i` is injective (a nonzero kernel would leave a finite
+quotient of `ℤ`). -/
+theorem injective_of_infinite_order {G A : Type*} [AddCommGroup G] [AddCommGroup A]
+    (eA : A ≃+ ℤ) (i : A →+ G) (x : G) (hx : x ∈ i.range) (hinf : ¬ IsOfFinAddOrder x) :
+    Function.Injective i := by
+  refine (injective_iff_map_eq_zero i).2 fun a ha ↦ ?_
+  by_contra hne
+  obtain ⟨b, rfl⟩ := hx
+  have hk : eA a ≠ 0 := fun h ↦ hne (eA.injective (h.trans (map_zero eA).symm))
+  apply hinf
+  rw [isOfFinAddOrder_iff_nsmul_eq_zero]
+  refine ⟨(eA a).natAbs, Int.natAbs_pos.2 hk, ?_⟩
+  have h1 : (eA a).natAbs • b = (eA b * (eA a).sign) • a := by
+    apply eA.injective
+    simp only [map_nsmul, map_zsmul, smul_eq_mul, nsmul_eq_mul]
+    rcases lt_or_gt_of_ne hk with h | h
+    · rw [Int.sign_eq_neg_one_of_neg h, Int.ofNat_natAbs_of_nonpos h.le]; ring
+    · rw [Int.sign_eq_one_of_pos h, Int.natAbs_of_nonneg h.le]; ring
+  rw [← map_nsmul, h1, map_zsmul, ha, smul_zero]
+
 end Algebra
 
 section Degree
