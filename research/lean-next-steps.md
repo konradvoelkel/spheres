@@ -219,6 +219,12 @@ on the three parts of a square one at a time is not enough (the counterexample i
 - **F2 starts with the equivalence**: `IsCartesianUpTo h (m+1)` if and only if all maps of homotopy fibres are `IsNConnected m`. It is checked
   on paper only, and is probably the main cost of F2. Pasting and invariance then follow from the fibres, not from cubes.
 - **Indices**: Freudenthal for `Sⁿ` uses degree `2n`; Blakers–Massey, in Rezk's `m`, `n`, degree `m + n + 2`.
+- **F2, looked at on 2026-12-17 (no Lean written).** `IsNConnected` in TauCeti speaks of `π_k(X,x) → π_k(Y,f x)`, our `IsCartesianUpTo` of
+  cube lifting into mapping-path spaces. Both directions are needed: the input squares of Rezk's (2.2) and (3.3) are cartesian because the
+  maps of fibres are connected (Lemmas 1.10, 3.5), and the output (`X₀ → Y₀` highly connected) is read off from a square whose bottom
+  map is a weak equivalence. TauCeti's `isNConnected_iff_of_mem_serreFibrations` (`SerreFibration/Connected.lean`) is the bridge for
+  the fibre statement of a Serre fibration; applied to `MappingPathSpace f → Y` it should turn the lifting condition into connectivity of
+  the maps of fibres. This is a file of its own (estimate 400–600 lines), then F7 and F8 on top; nothing of it is started.
 - **F5**: the right square of Rezk's (2.2) does not commute strictly for ordinary loops, and our definition needs strict squares. Use Moore
   loops (TauCeti has them) or take the bottom row from the open-cover form of F4. Settle this before F5.
 
