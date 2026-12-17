@@ -176,4 +176,37 @@ theorem motivic_stable_pi_0_0_spec_z_p (r : ℕ) [Fact r.Prime] (hr : 5 < r) :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_0_0_spec_z_p
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_alg_closed  sha256:559c137b868af1b6
+/-- Atlas `motivic_stable_pi_1_0_alg_closed`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over an algebraically closed field.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_ne_2).
+Value: pi^s_1; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_alg_closed/ -/
+theorem motivic_stable_pi_1_0_alg_closed (k : Type*) [Field k] [IsAlgClosed k] (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k 1 0).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (StableStem 1) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_alg_closed
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_2_char_p  sha256:ad9d73769379aa3d
+/-- Atlas `motivic_stable_pi_3_2_char_p`: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$ in odd characteristic, characteristic inverted.
+Status proved; verification citation_checked; base perfect field k (requires: char_pos, char_ne_2).
+Value: Z/24; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_2_char_p/ -/
+theorem motivic_stable_pi_3_2_char_p (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) :
+    AbSheaf.Iso (AbSheaf.tensor (StablePi k 3 2) (Localization.Away (ringExpChar k : ℤ))) (AbSheaf.tensor (AbSheaf.const k (ZMod 24)) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_3_2_char_p
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_6_4_char_p  sha256:0f8dc87f3fbdb8d7
+/-- Atlas `motivic_stable_pi_6_4_char_p`: The motivic stable group $\pi_{6,4}(\mathbb{1})$ in odd characteristic, characteristic inverted.
+Status proved; verification citation_checked; base perfect field k (requires: char_pos, char_ne_2).
+Value: Z/2; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_6_4_char_p/ -/
+theorem motivic_stable_pi_6_4_char_p (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k 6 4).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (ZMod 2) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_6_4_char_p
+
 end AtlasOfSpheres.MotivicStable

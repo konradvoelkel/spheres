@@ -5,9 +5,12 @@ extension `A . B` is `IsExtension A G B`, as an existential where it is not the 
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
 item of a classical atlas or of the stable C₂ atlas completed at p (rationalized) states its cell as
-`TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any
-other localized item (motivic, unstable C₂, η-periodic, étale; the characteristic inverted; a rule) has no
-statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
+`TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7). An
+item of a motivic atlas with the characteristic inverted, or rationalized, tensors the cell and the value with
+`Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`: `TensorProduct ℤ G A` on the level of sections,
+`AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
+value 0 (`TENSOR_KINDS`). Any other localized item (a motivic one completed at a prime, unstable C₂, étale; a
+rule that is not a vanishing rule) has no statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
 surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
 as `contains A`, `? . B` as `surjects_onto B`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
 real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
@@ -46,7 +49,8 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "perfect_field": ("k", "(k : Type*) [Field k] [PerfectField k]"),
     "char0_field": ("k", "(k : Type*) [Field k] [CharZero k]"),
     "number_field": ("k", "(k : Type*) [Field k] [NumberField k]"),
-    "F_q": ("k", "(k : Type*) [Field k] [Fintype k]"),
+    # q is odd (the base's label and `characteristic: {at_least: 3}`)
+    "F_q": ("k", "(k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2)"),
     "char2_field": ("k", "(k : Type*) [Field k] [CharP k 2]"),
     "alg_closed": ("k", "(k : Type*) [Field k] [IsAlgClosed k]"),
     "C": ("ℂ", ""),
@@ -138,6 +142,10 @@ REAL_KINDS = frozenset({"classical_unstable", "classical_stable", *GROUP_PI})
 # stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
 LOCALIZED_KINDS = REAL_KINDS | {"c2_stable"}
 # bases in which 2 is not invertible. The Lean spectrum `KQ` is meant for 2 invertible (HermitianKSpectrum.lean)
+# the motivic atlases: an item with the characteristic inverted, or rationalized, tensors cell and value with
+# ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
+# generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
+TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # the atlas's Lean namespace and folder
@@ -231,6 +239,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "completed": "a completed value outside an ℓ-adic statement",
     "symbol": "a symbol of the value has no Lean rendering",
     "base": "the placeholders know no ring for the base",
+    "requirement": "a requirement of the base has no Lean rendering yet",
     "qualifier": "the map rule's qualifier has no Lean rendering",
     "index": "an index outside the range where the group is defined",
     "level": "the atlas has no sheaves",
@@ -268,8 +277,11 @@ class Ctx:
     ell: str | None = None
     # whether 2 is invertible in the base (`TWO_NOT_INVERTIBLE`)
     half: bool = True
-    # the item's localization: ("completion", p) or ("rationalization", 0); values are read in it (`localize`)
+    # the item's localization: ("completion", p), ("rationalization", 0) or ("inversion", 0); values are read
+    # in it (`localize`)
     loc: tuple[str, int] | None = None
+    # the localization tensors the cell and the value, read integrally, with a ring (`TENSOR_KINDS`)
+    tensor: bool = False
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
     # again when the value is 0 and the statement is `Subsingleton` (`iso`)
     c2_inst: str | None = None
@@ -747,9 +759,19 @@ def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
 
 
 def _local_ring(ctx: Ctx) -> str:
-    """ℤ_[p] for an item completed at p, ℚ for a rationalized one."""
+    """ℤ_[p] for an item completed at p, ℚ for a rationalized one, ℤ[1/e] for one with the characteristic
+    inverted: e is the exponential characteristic of the base field (1 in characteristic 0, so that
+    nothing is inverted there)."""
     assert ctx.loc is not None
     kind, p = ctx.loc
+    if kind == "inversion":
+        k = need_field(ctx, "an inverted characteristic")
+        if k in NOT_A_FIELD:
+            raise Unexpressible(
+                "an inverted characteristic over a base that is not a field",
+                "localized",
+            )
+        return f"(Localization.Away (ringExpChar {k} : ℤ))"
     return f"ℤ_[{p}]" if kind == "completion" else "ℚ"
 
 
@@ -769,9 +791,10 @@ def _local_order(n: T.Index, ctx: Ctx) -> None:
 
 
 def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
-    """The item's localization as `Ctx.loc`, or None for an integral item. Only the atlases of
-    `LOCALIZED_KINDS` state localized values (their groups are finitely generated, so the p-completion is
-    G ⊗ ℤ_p); the others, an inverted characteristic and a prime without a `Fact` instance stay unstated."""
+    """The item's localization as `Ctx.loc`, or None for an integral item. The atlases of
+    `LOCALIZED_KINDS` state completed and rationalized values (their groups are finitely generated, so the
+    p-completion is G ⊗ ℤ_p), those of `TENSOR_KINDS` rationalized values and values with the characteristic
+    inverted (`Ctx.tensor`); the others and a prime without a `Fact` instance stay unstated."""
     loc = it.localization or dom.bases[it.base.id].localization
     if not loc:
         return None
@@ -781,6 +804,11 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
         how = "rationalized"
     else:
         how = "characteristic inverted"
+    if dom.atlases[it.atlas].kind in TENSOR_KINDS and not loc.get("eta"):
+        if loc["kind"] == "inversion":
+            return ("inversion", 0)
+        if loc["kind"] == "rationalization":
+            return ("rationalization", 0)
     if (
         loc.get("eta")  # not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
         or loc["kind"] == "inversion"
@@ -800,11 +828,32 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     return ("completion", p)
 
 
-def localize(lhs: str, comm: bool, kind: str, s: Indices, ctx: Ctx) -> str:
-    """The cell of a localized item: `G ⊗ ℤ_[p]` (completed at p) or `G ⊗ ℚ` (rationalized).
+def tensored(x: str, level: str, ctx: Ctx) -> str:
+    """`x ⊗ A` for the ring `A` of the item's localization: a group, or a sheaf (`AbSheaf.tensor`)."""
+    if level == "sheaf":
+        return f"AbSheaf.tensor ({x}) {_local_ring(ctx)}"
+    return f"TensorProduct ℤ ({x}) {_local_ring(ctx)}"
+
+
+def localize(
+    lhs: str,
+    comm: bool,
+    kind: str,
+    s: Indices,
+    ctx: Ctx,
+    level: str = "sections",
+) -> str:
+    """The cell of a localized item: `G ⊗ ℤ_[p]` (completed at p), `G ⊗ ℚ` (rationalized) or `G ⊗ ℤ[1/e]`
+    (the characteristic inverted), for a sheaf `AbSheaf.tensor`.
     π_i with a variable i is commutative under the hypothesis `[Nontrivial (Fin i)]` (i ≥ 2)."""
     if ctx.loc is None:
         return lhs
+    if ctx.tensor:
+        if not comm:
+            raise Unexpressible(
+                "a localization needs a sheaf of abelian groups", "localized"
+            )
+        return tensored(lhs, level, ctx)
     if not comm:
         i = s.get("i")
         unstable = kind == "classical_unstable" or kind in GROUP_PI
@@ -821,6 +870,7 @@ BOUND_LATEX = (
     (r"\\mathbb\{Z\}", "Z"),
     (r"\\mathbb\{Q\}", "Q"),
     (r"\\oplus", " + "),
+    (r"\\otimes", " (x) "),
     (r"\^\{(\d+)\}", r"^\1"),
 )
 
@@ -892,6 +942,35 @@ def _bound_statement(
     return f"∃ f : {lhs} →+ {bound}, Function.Surjective f"
 
 
+# a bound `A ⊗ ℚ` (and a second name of the same sheaf after `=`): it bounds the rationalized cell
+RATIONAL_BOUND = re.compile(r"(.+?)\\otimes\\mathbb\{Q\}(?:=.*)?")
+
+
+def _rational_bound(
+    kind: str, lhs: str, latex: str, level: str, ctx: Ctx
+) -> str:
+    """A bound `A ⊗ ℚ` of an integral cell `G` bounds `G ⊗ ℚ`: an injection `A ⊗ ℚ → G ⊗ ℚ` or a surjection
+    `G ⊗ ℚ → A ⊗ ℚ`. (A surjection of `G` itself onto `A ⊗ ℚ` would say more than the source does.)"""
+    if ctx.loc is not None or mot_sub(lhs):
+        raise Unexpressible(
+            "a rational bound of a localized cell or of a sheaf of sets or groups",
+            "localized",
+        )
+    read = sheaf if level == "sheaf" else group
+    bound = _bound(latex, ctx, read)
+    ctx.loc = ("rationalization", 0)
+    try:
+        return _bound_statement(
+            kind,
+            tensored(lhs, level, ctx),
+            tensored(bound, level, ctx),
+            level,
+            ctx,
+        )
+    finally:
+        ctx.loc = None
+
+
 @deal.post(lambda r: r and _balanced(r) and "?" not in r)
 def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
@@ -904,6 +983,10 @@ def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
         bound = _without_extension(end[1], ctx, read)
         parts.append(_bound_statement(end[0], lhs, bound, level, ctx))
     for k, latex in value.bounds:
+        rational = RATIONAL_BOUND.fullmatch(latex)
+        if k != "nonzero" and rational:
+            parts.append(_rational_bound(k, lhs, rational[1], level, ctx))
+            continue
         bound = "" if k == "nonzero" else _bound(latex, ctx, read)
         parts.append(_bound_statement(k, lhs, bound, level, ctx))
     if not parts:
@@ -1056,6 +1139,8 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     t = value.term
     if t is None:
         raise Unexpressible("the value is free text (W067)", "free_text")
+    if ctx.tensor and ctx.loc:
+        return _iso_tensor(lhs, t, level, ctx)
     c2 = C2_GROUP.fullmatch(lhs)
     if c2 and isinstance(t, T.Zero) and not ctx.exts:
         # an unstable C₂ cell is 0: one point, for a = b too, so without the group structure
@@ -1090,6 +1175,40 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in ctx.exts)
     conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in ctx.exts)
     return f"∃ {xs}, {conds} ∧ {main}"
+
+
+def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
+    """`iso` for a cell tensored with the ring `A` of its item's localization (`Ctx.tensor`; `lhs` is `G ⊗ A`
+    already): every group or sheaf of the value is read integrally and tensored with `A`, and 0 stays 0.
+    `ℤ[1/e]` and `ℚ` are flat, so an extension stays one."""
+    if isinstance(t, T.Unknown) or known_end(t):
+        raise Unexpressible(
+            "the bounds of a localized value have no rendering yet", "localized"
+        )
+    read = sheaf if level == "sheaf" else group
+    loc = ctx.loc
+
+    def side(x: T.Term) -> str:
+        n = len(ctx.exts)
+        ctx.loc = None
+        try:
+            g = read(x, ctx)
+        finally:
+            ctx.loc = loc
+        if len(ctx.exts) != n:
+            raise Unexpressible(
+                "an extension inside a localized value", "localized"
+            )
+        if isinstance(x, T.Zero) or (isinstance(x, T.Pow) and x.k == 0):
+            return g
+        return tensored(g, level, ctx)
+
+    if isinstance(t, T.Ext):
+        ext = "AbSheaf.IsExtension" if level == "sheaf" else "IsExtension"
+        return f"{ext} ({side(t.sub)}) ({lhs}) ({side(t.quot)})"
+    if level == "sheaf":
+        return f"AbSheaf.Iso ({lhs}) ({side(t)})"
+    return f"Nonempty ({lhs} ≃+ {side(t)})"
 
 
 def _iso_below_abelian(

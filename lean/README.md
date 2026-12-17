@@ -125,6 +125,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
+| `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
 | `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
 | `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |

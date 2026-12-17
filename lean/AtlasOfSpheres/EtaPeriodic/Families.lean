@@ -61,4 +61,34 @@ theorem bh_eta_periodic_over_r_other (m : ℤ) (h : m ≥ 1 ∧ m % 4 ≠ 3) :
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_over_r_other
 
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_stems_4n  sha256:9238471541f38ada
+/-- Atlas family `bh_eta_periodic_stems_4n`: Stems $4n$, the torsion of the Witt ring.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: W[1/2] (x) pi^s_@{4*n} + W[@{two_part(8*n)}]. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_stems_4n/ -/
+theorem bh_eta_periodic_stems_4n (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 1) :
+    AbSheaf.Iso (EtaPeriodicPi k (4 * n)) (AbSheaf.sum (AbSheaf.tensor (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (StableStem (4 * n))) (AbSheaf.torsion (WittSheafSm k) (twoPart (8 * n)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bh_eta_periodic_stems_4n
+
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_stems_4n_minus_1  sha256:150a0619ffc65bdf
+/-- Atlas family `bh_eta_periodic_stems_4n_minus_1`: Stems $4n-1$, an image of J in the Witt ring.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: W[1/2] (x) pi^s_@{4*n-1} + W/@{two_part(8*n)}. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_stems_4n_minus_1/ -/
+theorem bh_eta_periodic_stems_4n_minus_1 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 1) :
+    AbSheaf.Iso (EtaPeriodicPi k ((4 * n) - 1)) (AbSheaf.sum (AbSheaf.tensor (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (StableStem ((4 * n) - 1))) (AbSheaf.modN (WittSheafSm k) (twoPart (8 * n)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bh_eta_periodic_stems_4n_minus_1
+
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_stems_odd_only  sha256:e49ab67d0e2fc7da
+/-- Atlas family `bh_eta_periodic_stems_odd_only`: Stems $\equiv1,2\pmod4$, the part away from 2.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: W[1/2] (x) pi^s_@{4*n+r}. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_stems_odd_only/ -/
+theorem bh_eta_periodic_stems_odd_only (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n r : ℤ) (h : n ≥ 0 ∧ (r = 1 ∨ r = 2)) :
+    AbSheaf.Iso (EtaPeriodicPi k ((4 * n) + r)) (AbSheaf.tensor (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (StableStem ((4 * n) + r))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bh_eta_periodic_stems_odd_only
+
 end AtlasOfSpheres.EtaPeriodic

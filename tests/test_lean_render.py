@@ -332,8 +332,8 @@ def test_localized_items_of_the_classical_and_stable_c2_atlases_are_stated() -> 
 
 def test_localized_items_elsewhere_stay_unstated() -> None:
     # the motivic groups are not known to be finitely generated, so G ⊗ ℤ_p is not their
-    # completion; an inverted characteristic is not a localization at a number. The stable C₂ groups are
-    # finitely generated (Segal 1971), so their localized items are stated
+    # completion (rationalizing and inverting the characteristic are tensor products, and stated). The
+    # stable C₂ groups are finitely generated (Segal 1971), so their localized items are stated
     _, skipped = L.inventory(DOM, PLAIN)
     kinds = {a.id: a.kind for a in DOM.atlases.values()}
     loc = [s for s in skipped if s.category == "localized"]
@@ -343,6 +343,63 @@ def test_localized_items_elsewhere_stay_unstated() -> None:
         or s.item_kind in ("rule", "map_rule")
         for s in loc
     )
+
+
+def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
+    None
+):
+    """Cell and value are tensored with ℤ[1/e] or ℚ: groups on the level of sections, `AbSheaf.tensor` on the
+    level of sheaves; 0 stays 0, an extension stays one, and a finite field has odd characteristic."""
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    away = "(Localization.Away (ringExpChar k : ℤ))"
+    b = by["wilson_ostvaer_fq_weight_zero"]
+    assert b.statement == (
+        f"Nonempty (TensorProduct ℤ ((StablePi k n 0).sections) {away} ≃+ "
+        f"TensorProduct ℤ (StableStem n × StableStem (n + 1)) {away})"
+    )
+    assert "[Fintype k] (hchar : ringChar k ≠ 2)" in b.binders
+    assert by["rso_second_stem_vanishing_char_p"].statement == (
+        f"Nonempty (TensorProduct ℤ ((StablePi k (w + 2) w).sections) {away} ≃+ Unit)"
+    )
+    assert by["rso_first_stem_vanishing_char_p"].statement == (
+        f"AbSheaf.Iso (AbSheaf.tensor (StablePi k (n + 1) n) {away}) (ZeroSheaf k)"
+    )
+    assert by["rso_first_stem_char_p"].statement == (
+        f"AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k (2 - n)) 24) {away}) "
+        f"(AbSheaf.tensor (StablePi k (n + 1) n) {away}) "
+        f"(AbSheaf.tensor (PiKQ k (n + 1) n) {away})"
+    )
+    # vanishing rules, with the characteristic inverted and rationalized
+    assert by["oro_vanishing_fq"].statement == (
+        f"AbSheaf.Iso (AbSheaf.tensor (StablePi k s w) {away}) (ZeroSheaf k)"
+    )
+    assert by["oo_rational_vanishing_nonreal"].statement == (
+        "Nonempty (TensorProduct ℤ ((StablePi k s w).sections) ℚ ≃+ Unit)"
+    )
+    # a bound `A ⊗ ℚ` bounds the rationalized cell, not the cell
+    st = by["aww_rational_hopf"].statement
+    assert st.startswith("AbSheaf.SurjectsOnto (AbSheaf.tensor (UnstablePi k ")
+    assert st.endswith("ℚ) (AbSheaf.tensor (KMWSm k ((2 * q) - j)) ℚ)")
+    # W[1/2] ⊗ π^s_m and the N-torsion of W
+    st = by["bh_eta_periodic_stems_4n"].statement
+    assert (
+        "AbSheaf.tensor (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) "
+        "(StableStem (4 * n))" in st
+    )
+    assert "AbSheaf.torsion (WittSheafSm k) (twoPart (8 * n))" in st
+    # a motivic item completed at a prime stays unstated: the completion is no tensor product
+    sk = {s.key: s for s in skipped}
+    assert sk["quigley_v1_periodic_eta_fq"].category == "localized"
+    # a sheaf of sets or of groups has no rationalization
+    assert sk["afh_rational_vanishing_above_weight"].category == "localized"
+
+
+def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
+    _, skipped = L.inventory(DOM, PLAIN)
+    sk = {s.key: s for s in skipped}
+    assert sk["oo_low_dim_first_stem_vanishing"].category == "requirement"
+    assert "cd_le_2" in sk["oo_low_dim_first_stem_vanishing"].reason
 
 
 def test_pi_0_is_not_a_group() -> None:

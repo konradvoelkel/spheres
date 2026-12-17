@@ -61,4 +61,24 @@ theorem rondigs_z_p_vanishing (r : ℕ) [Fact r.Prime] (hr : 5 < r) (s w : ℤ) 
   sorry
 -- ATLAS-STUB-END: rondigs_z_p_vanishing
 
+-- ATLAS-STUB-BEGIN: oo_rational_vanishing_nonreal  sha256:7267e68bc0fcd794
+/-- Atlas vanishing rule `oo_rational_vanishing_nonreal`: Rationally, the stems of weight $\geq-1$ vanish over nonreal fields.
+Status proved; verification citation_checked; base perfect field k (requires: nonreal).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/oo_rational_vanishing_nonreal/ -/
+theorem oo_rational_vanishing_nonreal (k : Type*) [Field k] [PerfectField k] (hnonreal : ¬ IsFormallyReal k) (s w : ℤ) (h : w ≥ -1 ∧ s - w ≥ 0 ∧ (¬(s - w = 0 ∧ w ≤ 0))) :
+    Nonempty (TensorProduct ℤ ((StablePi k s w).sections) ℚ ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oo_rational_vanishing_nonreal
+
+-- ATLAS-STUB-BEGIN: oro_vanishing_fq  sha256:0591aa3fe4a9662c
+/-- Atlas vanishing rule `oro_vanishing_fq`: Vanishing above a line over $\mathbb{F}_q$, characteristic inverted.
+Status proved; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/oro_vanishing_fq/ -/
+theorem oro_vanishing_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (s w : ℤ) (h : s - w > 0 ∧ ((s - w) % 4 = 1 ∨ (s - w) % 4 = 2) ∧ 2 * w > (3 * (s - w)) + 5 ∧ 2 * w > 4 * (s - w)) :
+    AbSheaf.Iso (AbSheaf.tensor (StablePi k s w) (Localization.Away (ringExpChar k : ℤ))) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oro_vanishing_fq
+
 end AtlasOfSpheres.MotivicStable

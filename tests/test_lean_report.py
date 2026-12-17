@@ -251,9 +251,12 @@ def test_skips_carry_a_category() -> None:
     assert sk["dugger_isaksen_iso"]["category"] == "localized"
     assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
     assert sk["bgi_iso"]["category"] == "qualifier"
-    assert sk["bh_eta_periodic_stems_4n_minus_1"]["category"] == "symbol"
+    assert sk["rso_second_stem_kernel"]["category"] == "symbol"  # Hmot
     assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
-    assert sk["aery_uniform_torsion_bound"]["category"] == "localized"
+    # its localization has a rendering since 2026-12-18; a bound that names no number has none
+    assert sk["aery_uniform_torsion_bound"]["category"] == "exponent"
+    # cd k ≤ 2 has no Lean rendering: a requirement is never dropped from a statement
+    assert sk["oo_low_dim_first_stem_vanishing"]["category"] == "requirement"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
     # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
     assert not any(s["category"] == "base" for s in REP["skipped"])

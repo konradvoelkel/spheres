@@ -303,4 +303,24 @@ theorem afw_nu_kernel (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k
   sorry
 -- ATLAS-STUB-END: afw_nu_kernel
 
+-- ATLAS-STUB-BEGIN: aww_rational_hopf  sha256:23219808045c480d
+/-- Atlas family `aww_rational_hopf`: Rational non-triviality of $\pi_{2n-1+j,j}(S^n_s\wedge\mathbb{G}_m^{\wedge q})$.
+Status open_unknown; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: ? (surjects onto K^MW_@{2*q-j} (x) Q). See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_rational_hopf/ -/
+theorem aww_rational_hopf (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n q j : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ q ≥ 2 ∧ q % 2 = 0 ∧ j ≥ 0 ∧ j ≤ 2 * q) (h1 : 0 ≤ n + q) (h2 : 0 ≤ q) (h3 : 0 ≤ ((2 * n) - 1) + j) (h4 : 0 ≤ j) :
+    AbSheaf.SurjectsOnto (AbSheaf.tensor (UnstablePi k (MotSphere k (Int.toNat (n + q)) q.toNat) (Int.toNat (((2 * n) - 1) + j)) j.toNat) ℚ) (AbSheaf.tensor (KMWSm k ((2 * q) - j)) ℚ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_rational_hopf
+
+-- ATLAS-STUB-BEGIN: aww_rational_hopf_real  sha256:17eedc6b8dbcc30a
+/-- Atlas family `aww_rational_hopf_real`: Rational non-triviality over $\mathbb{R}$ beyond weight $2q$.
+Status open_unknown; verification citation_checked; base \mathbb{R} (requires: none).
+Value: ? (surjects onto K^MW_@{2*q-j} (x) Q=W (x) Q). See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_rational_hopf_real/ -/
+theorem aww_rational_hopf_real (n q j : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ q ≥ 2 ∧ q % 2 = 0 ∧ j > 2 * q) (h1 : 0 ≤ n + q) (h2 : 0 ≤ q) (h3 : 0 ≤ ((2 * n) - 1) + j) (h4 : 0 ≤ j) :
+    AbSheaf.SurjectsOnto (AbSheaf.tensor (UnstablePi ℝ (MotSphere ℝ (Int.toNat (n + q)) q.toNat) (Int.toNat (((2 * n) - 1) + j)) j.toNat) ℚ) (AbSheaf.tensor (KMWSm ℝ ((2 * q) - j)) ℚ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_rational_hopf_real
+
 end AtlasOfSpheres.Unstable

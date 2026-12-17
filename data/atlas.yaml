@@ -1342,6 +1342,7 @@ vocabularies:
       plain: W[1/2] (x) pi^s_#0
       latex: \W[1/2]\otimes\pi^s_{#0}
       role: sheaf
+      lean: 'AbSheaf.tensor (AbSheaf.tensor (WittSheafSm {k}) (Localization.Away (2 : ℤ))) (StableStem #0)'
       description: >-
         The Witt sheaf with 2 inverted, tensored with the classical stable stem $\pi^s_m$. Its sections over $k$ are
         $C(\operatorname{Sper}k,\mathbb{Z}[1/2])\otimes\pi^s_m$: $0$ if $k$ has no ordering, the odd part of $\pi^s_m$
@@ -1350,6 +1351,7 @@ vocabularies:
       plain: W[#0]
       latex: '{}_{#0}\W'
       role: sheaf
+      lean: 'AbSheaf.torsion (WittSheafSm {k}) nat#0'
       description: The $N$-torsion of the Witt sheaf, the kernel of multiplication by $N$.
     - id: pi_s_odd
       plain: pi^s_#0[1/2]
@@ -8592,7 +8594,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {surjects_onto: ['\KMW_{2q-j}\otimes\mathbb{Q}'], note: 'after tensoring with Q; the rationalized sheaf is non-zero'}
+      bounds: {surjects_onto: ['\KMW_{@{2*q-j}}\otimes\mathbb{Q}'], note: 'after tensoring with Q; the rationalized sheaf is non-zero'}
     statement: >-
       For even $n>2$, even $q\geq2$ and $0\leq j\leq2q$, the James–Hopf invariant gives a surjection
       $\pi_{2n-1+j,j}(S^{n+q,q})\otimes\mathbb{Q}\twoheadrightarrow\KMW_{2q-j}\otimes\mathbb{Q}$, exact after the rationalized
@@ -8626,7 +8628,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {surjects_onto: ['\KMW_{2q-j}\otimes\mathbb{Q}=\W\otimes\mathbb{Q}'], note: 'after tensoring with Q; non-zero over a formally real field'}
+      bounds: {surjects_onto: ['\KMW_{@{2*q-j}}\otimes\mathbb{Q}=\W\otimes\mathbb{Q}'], note: 'after tensoring with Q; non-zero over a formally real field'}
     statement: >-
       Over a formally real field, for even $n>2$, even $q\geq2$ and every $j\geq0$, $\pi_{2n-1+j,j}(S^{n+q,q})\otimes\mathbb{Q}$
       surjects onto $\KMW_{2q-j}\otimes\mathbb{Q}$ and is non-zero; recorded here over $\mathbb{R}$ for $j>2q$, where

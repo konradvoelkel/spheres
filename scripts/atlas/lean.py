@@ -39,6 +39,7 @@ from .lean_terms import (
     BASE_FIELD,
     FOLDER,
     REQUIRE,
+    TENSOR_KINDS,
     TWO_NOT_INVERTIBLE,
     Ctx,
     Indices,
@@ -158,9 +159,13 @@ def _binders(
 ) -> str:
     """The theorem's arguments: the base, what it requires, the variables over ℤ, the hypotheses, the instances."""
     out = [base] if base else []
-    out += [
-        REQUIRE[r] for r in requires if r in REQUIRE and REQUIRE[r] not in base
-    ]
+    for r in requires:
+        if r not in REQUIRE:
+            raise Unexpressible(
+                f"the requirement {r} of the base has no Lean rendering",
+                "requirement",
+            )
+    out += [REQUIRE[r] for r in requires if REQUIRE[r] not in base]
     if variables:
         out.append(f"({' '.join(variables)} : ℤ)")
     hyps = _dedupe_hyps([*ctx.facts, *ctx.hyps])
@@ -201,11 +206,14 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         out += f" ({'; '.join(bounds)})"
     if ctx.loc:
         kind, p = ctx.loc
-        out += (
-            f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
-            if kind == "completion"
-            else "; rationalized: the cell is G ⊗ ℚ"
-        )
+        if kind == "inversion":
+            out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
+        elif kind == "completion":
+            out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
+        elif ctx.tensor:
+            out += "; rationalized: cell and value are tensored with ℚ"
+        else:
+            out += "; rationalized: the cell is G ⊗ ℚ"
     return out
 
 
@@ -221,8 +229,16 @@ def _cell_is_value(
 ) -> str:
     """The statement that a cell, localized as its item is, has a value."""
     lhs, comm = cell(kind, level, t, s, ctx)
-    lhs = localize(lhs, comm, kind, s, ctx)
+    lhs = localize(lhs, comm, kind, s, ctx, level)
     return iso(lhs, value, level, comm or ctx.loc is not None, ctx)
+
+
+def _localized(dom: Domain, it: Item, ctx: Ctx) -> None:
+    """The item's localization, for the cell and the value (`Ctx.loc`, `Ctx.tensor`)."""
+    ctx.loc = localization(dom, it)
+    ctx.tensor = (
+        ctx.loc is not None and dom.atlases[it.atlas].kind in TENSOR_KINDS
+    )
 
 
 # ---- items -----------------------------------------------------------------------------------
@@ -244,7 +260,7 @@ def entry_block(dom: Domain, e: Entry, symbols: Symbols) -> Block:
     atlas = dom.atlases[e.atlas]
     kind = atlas.kind
     ctx, binder = _ctx(dom, e.base.id, symbols)
-    ctx.loc = localization(dom, e)
+    _localized(dom, e, ctx)
     level = e.level or levels_of(kind)[0]
     given = str(e.lean.get("statement") or "").strip()
     statement = given or _cell_is_value(
@@ -308,7 +324,7 @@ def _table_cell(
     atlas = dom.atlases[tb.atlas]
     kind = atlas.kind
     ctx, binder = _ctx(dom, tb.base.id, symbols)
-    ctx.loc = localization(dom, tb)
+    _localized(dom, tb, ctx)
     level = tb.level or levels_of(kind)[0]
     statement = _cell_is_value(kind, level, c.target, c.source, c.value, ctx)
     value, page = _value_text(c.value, ctx), f"{atlas.path}/t/{tb.id}/"
@@ -338,7 +354,7 @@ def family_block(dom: Domain, f: Family, symbols: Symbols) -> Block:
     ctx.env = {p: p for p in f.params}
     ctx.facts = [lean_expr(f.where, ctx.env)]
     t, s = indices(f.target, ctx), indices(f.source, ctx)
-    ctx.loc = localization(dom, f)
+    _localized(dom, f, ctx)
     level = f.level or levels_of(kind)[0]
     statement = _cell_is_value(kind, level, t, s, f.value, ctx)
     value, page = _value_text(f.value, ctx), f"{atlas.path}/f/{f.id}/"
@@ -422,9 +438,15 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         raise Unexpressible(
             f"an {r.kind} rule at sheaf level has no rendering yet", r.kind
         )
+    _localized(dom, r, ctx)
+    if ctx.loc and not (ctx.tensor and r.kind == "vanishing"):
+        raise Unexpressible(
+            "a localized rule has no rendering yet", "localized"
+        )
     if r.kind in RULE_VALUE:
         names, t, s = quantify(kind, r.where, ctx)
-        lhs, _ = cell(kind, level, t, s, ctx)
+        lhs, comm = cell(kind, level, t, s, ctx)
+        lhs = localize(lhs, comm, kind, s, ctx, level)
         if r.kind == "exponent":
             statement = exponent_statement(lhs, r.exponent or {}, ctx)
         elif r.kind == "direct_sum":
@@ -503,7 +525,7 @@ def _item_blocks(
     if isinstance(it, MapRule):
         _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
-    localized = localization(dom, it)
+    localization(dom, it)
     match it:
         case Entry():
             return [entry_block(dom, it, symbols)]
@@ -512,10 +534,6 @@ def _item_blocks(
         case Family():
             return [family_block(dom, it, symbols)]
         case Rule():
-            if localized:
-                raise Unexpressible(
-                    "a localized rule has no rendering yet", "localized"
-                )
             return [rule_block(dom, it, symbols)]
     raise TypeError(f"no item of the atlas: {it!r}")
 

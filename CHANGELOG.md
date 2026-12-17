@@ -3,6 +3,18 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: statements with the characteristic inverted, and rationalized
+
+- 22 new statements, for 16 motivic items and six cells of a table: 3,048 statements instead of 3,026, and 67 motivic items have none, 16 fewer.
+  An item with the characteristic inverted, or rationalized, tensors its cell and its value with $\mathbb{Z}[1/e]$ ($e$ the exponential
+  characteristic) or with $\mathbb{Q}$: groups on the level of sections, and on the level of sheaves `AbSheaf.tensor`, the sheaf associated
+  to $U\mapsto F(U)\otimes A$ (`LocalizedSheaves.lean`, SPEC §5.7). New too: $W[1/2]\otimes\pi^s_m$ and the $N$-torsion of $W$ in the
+  η-periodic values, and the two rational bounds of Asok–Wickelgren–Williams.
+- The base $\mathbb{F}_q$ carries `ringChar k ≠ 2` in Lean ($q$ is odd; no statement over it existed before). A requirement of a base that
+  has no Lean rendering (`cd_le_2`) now leaves the item without a statement; the generator dropped such a requirement silently before, which
+  no statement had met.
+- Data: the two bounds `\KMW_{2q-j}\otimes\mathbb{Q}` are written with the template `@{2*q-j}`, as every other bound with a parameter.
+
 ## 2026-12-18 — Lean: Freudenthal's theorem one step past the edge
 
 - `freudenthal_even_sphere_2n_surjective` is proved: $\pi_{2n}(S^n)\to\pi^s_n$ is onto for $n$ even. A map $S^{2n}\to\Omega S^{n+1}$ is zero on $H_{2n}$, because the

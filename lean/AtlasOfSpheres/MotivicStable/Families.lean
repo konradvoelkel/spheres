@@ -231,4 +231,64 @@ theorem zargar_weight_zero_away_from_p (k : Type*) [Field k] [IsAlgClosed k] (hc
   sorry
 -- ATLAS-STUB-END: zargar_weight_zero_away_from_p
 
+-- ATLAS-STUB-BEGIN: or_eta_periodic_witt_fq  sha256:c9b90f79fd5d3c6f
+/-- Atlas family `or_eta_periodic_witt_fq`: Witt groups in the η-periodic range over $\mathbb{F}_q$, characteristic inverted.
+Status proved; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: W; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/or_eta_periodic_witt_fq/ -/
+theorem or_eta_periodic_witt_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (m w : ℤ) (h : m ≥ 0 ∧ (m % 4 = 0 ∨ m % 4 = 3) ∧ w ≥ (3 * m) + 5 ∧ w ≥ 4 * m) :
+    Nonempty (TensorProduct ℤ ((StablePi k (m + w) w).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ ((WittSheaf k).sections) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: or_eta_periodic_witt_fq
+
+-- ATLAS-STUB-BEGIN: rso_first_stem_char_p  sha256:4173324040b1c721
+/-- Atlas family `rso_first_stem_char_p`: The first motivic stable stem in odd characteristic, characteristic inverted.
+Status proved; verification citation_checked; base perfect field k (requires: char_pos, char_ne_2).
+Value: K^M_@{2-n}/24 . pi_{@{n+1},@{n}} kq; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_first_stem_char_p/ -/
+theorem rso_first_stem_char_p (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≤ 1) :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k (2 - n)) 24) (Localization.Away (ringExpChar k : ℤ))) (AbSheaf.tensor (StablePi k (n + 1) n) (Localization.Away (ringExpChar k : ℤ))) (AbSheaf.tensor (PiKQ k (n + 1) n) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_first_stem_char_p
+
+-- ATLAS-STUB-BEGIN: rso_first_stem_vanishing_char_p  sha256:d01a033852da254a
+/-- Atlas family `rso_first_stem_vanishing_char_p`: The first motivic stable stem vanishes in high weight, odd characteristic, characteristic inverted.
+Status proved; verification citation_checked; base perfect field k (requires: char_pos, char_ne_2).
+Value: 0; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_first_stem_vanishing_char_p/ -/
+theorem rso_first_stem_vanishing_char_p (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 3) :
+    AbSheaf.Iso (AbSheaf.tensor (StablePi k (n + 1) n) (Localization.Away (ringExpChar k : ℤ))) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_first_stem_vanishing_char_p
+
+-- ATLAS-STUB-BEGIN: rso_second_stem_vanishing_char_p  sha256:e89a39de3be5340a
+/-- Atlas family `rso_second_stem_vanishing_char_p`: The second Milnor–Witt stem vanishes in weight above $4$, odd characteristic, characteristic inverted.
+Status proved; verification citation_checked; base perfect field k (requires: char_pos, char_ne_2).
+Value: 0; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_second_stem_vanishing_char_p/ -/
+theorem rso_second_stem_vanishing_char_p (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) (w : ℤ) (h : w ≥ 5) :
+    Nonempty (TensorProduct ℤ ((StablePi k (w + 2) w).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_second_stem_vanishing_char_p
+
+-- ATLAS-STUB-BEGIN: wilson_ostvaer_fq_weight_zero  sha256:c0a3f999accdbaa1
+/-- Atlas family `wilson_ostvaer_fq_weight_zero`: The weight-zero stems over a finite field are $\pi^s_n\oplus\pi^s_{n+1}$ for $n\le18$, characteristic inverted.
+Status proved; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: pi^s_@{n} + pi^s_@{n+1}; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/wilson_ostvaer_fq_weight_zero/ -/
+theorem wilson_ostvaer_fq_weight_zero (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 2 ∧ n ≤ 18) :
+    Nonempty (TensorProduct ℤ ((StablePi k n 0).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (StableStem n × StableStem (n + 1)) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: wilson_ostvaer_fq_weight_zero
+
+-- ATLAS-STUB-BEGIN: wo_weight_zero_alg_closed_char_p  sha256:2835f569fb69b443
+/-- Atlas family `wo_weight_zero_alg_closed_char_p`: Weight zero over an algebraically closed field of characteristic $p>0$, characteristic inverted.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_pos).
+Value: pi^s_@{n}; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/wo_weight_zero_alg_closed_char_p/ -/
+theorem wo_weight_zero_alg_closed_char_p (k : Type*) [Field k] [IsAlgClosed k] (hcharp : ringChar k ≠ 0) (n : ℤ) (h : n ≥ 0) :
+    Nonempty (TensorProduct ℤ ((StablePi k n 0).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (StableStem n) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: wo_weight_zero_alg_closed_char_p
+
 end AtlasOfSpheres.MotivicStable

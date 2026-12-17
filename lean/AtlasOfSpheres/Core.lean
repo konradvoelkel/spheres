@@ -30,6 +30,7 @@ import AtlasOfSpheres.HopfSplitting
 import AtlasOfSpheres.FirstStem
 import AtlasOfSpheres.FreudenthalEven
 import AtlasOfSpheres.GmSheaf
+import AtlasOfSpheres.LocalizedSheaves
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicHomotopySet

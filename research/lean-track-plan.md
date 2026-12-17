@@ -24,13 +24,13 @@ Sizes: S is one or two files, M several, L a theory of its own.
 | T1 ✓ | Spheres with a multiplication: the suspension `πᵢ(Sⁿ) → πᵢ₊₁(Sⁿ⁺¹)` is injective for `n = 1, 3, 7`, and splits off | `hopf_edge_suspension_iso`, `hopf_splitting_s4_s8` | new: `HopfBundle.lean`, `HopfSplitting.lean`; `Maps.lean`, `ClassicalUnstable/Rules.lean` | M | – |
 | T2 ✓ | The first stem: `πₙ₊₁(Sⁿ) ≅ ℤ/2` | `serre_stem_1`; the cells of stem 1 of the sphere tables, `π₄(S²)`, `toda_stable_stems.k1`, and what follows from `S³` for `SO(3)`, `SO(4)`, `Sp(2)` | new: `LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean` | M to L | – |
 | T3 ✓ | One step past the edge for even spheres | `freudenthal_even_sphere_2n_surjective` | new: `FibreLifting.lean`, `FreudenthalEven.lean` | M | the cup product of T2 |
-| T4 | Serre's theorem: the rational homotopy of spheres | `serre_rational_unstable_zero`, `serre_rational_unstable_q`, `serre_rational_stable_zero` | new: `RationalEilenbergMacLane.lean`, `SerreRational.lean` | L | T2 |
+| T4 (waits, see below) | Serre's theorem: the rational homotopy of spheres | `serre_rational_unstable_zero`, `serre_rational_unstable_q`, `serre_rational_stable_zero` | new: `RationalEilenbergMacLane.lean`, `SerreRational.lean` | L | T2 |
 | T5 | The equivariant Freudenthal theorem (E5) | `c2_freudenthal_iso`, `c2_freudenthal_edge` | new: `EquivariantFreudenthal.lean` | L | – |
 | T6 | Values that follow from the low stems and the fibrations between the groups | cells of degree `≤ 5` of `SU`, `SO`, `Sp` | `ClassicalGroupsValues.lean` and the generated tables | M | T2 |
 | T7 | The second stem, and `p`-local vanishing below the first `p`-torsion | `serre_stem_2`; the cells `⊗ ℤ_p ≅ 0` of low stem | new | L | T2, T3, T4 |
 | T8 | F2 converse, then Freudenthal for `n`-connected spaces and Blakers–Massey (F7, F8) | none | `CartesianUpTo.lean` and new files | L | – |
 | T9 | V4, V5: the smash powers of `𝔾ₘ` and the simplicial circle | `gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`, `simplicial_circle_contracted`, `simplicial_circle_higher_vanishing` | a design page, then `Motivic*.lean` | L | – |
-| T10 | The 83 items without a statement (M4–M9 of `lean-next-steps.md` §3), the localized sheaves (M4) first | new statements, no proofs | the generator, `SmoothNisnevich.lean`, new files | L | – |
+| T10 (M4 ✓) | The 83 items without a statement (M4–M9 of `lean-next-steps.md` §3), the localized sheaves (M4) first: 67 are left | new statements, no proofs | the generator, `SmoothNisnevich.lean`, new files | L | – |
 
 Order: T1, T2, T3, T4; then T5; T6 whenever a value it needs is proved. T7–T10 as far as the budget goes, T10 (M4) before T8, because T8 proves no
 statement of the atlas.
@@ -54,6 +54,24 @@ numbers of `ΩSⁿ⁺²`; the map `ΩSⁿ⁺² → K(ℤ, n+1)` is not zero in t
 top class; so it is an isomorphism, its fibre is rationally acyclic (`isZero_fibre` over `ℚ`), and the rational Hurewicz theorem gives `π_i(Sⁿ⁺²) ⊗ ℚ = 0`. For even `n` the
 unit tangent bundle `Sⁿ⁻¹ → V → Sⁿ` has the rational homology of `S²ⁿ⁻¹`.
 
+**T4 waits for a Gysin sequence (2026-12-18).** The route above needs the rational homology of `K(ℤ, 2m)`, and that needs the fibration
+`K(ℤ, 2m−1) → * → K(ℤ, 2m)`, whose base is not a sphere. What the pinned TauCeti has: the Wang sequence of a Serre fibration over a sphere
+(`Singular/Fibration/Sphere/`), the Gysin sequence of the sphere bundle of a vector bundle (`Topology/VectorBundle/Thom/Gysin.lean`), the comparison
+theorem "fibre and base give the total space", also modulo a Serre class (`Singular/Fibration/Comparison.lean`), and of the Serre spectral sequence
+over a CW complex the convergence and the row `q = 0` of the second page only (`Singular/Fibration/BaseRow.lean`). None of them gives the homology of the
+base of a fibration whose fibre is a rational homology sphere and whose total space is contractible. Every route I tried comes back to this: the
+Wang sequence of `K(ℤ, n−1) → Sⁿ⟨n⟩ → Sⁿ` compared with the path fibration of `Sⁿ` shows only that `H_*(ΩSⁿ; ℚ) → H_*(K(ℤ, n−1); ℚ)` is injective as far as the cup
+powers of the generator reach; that it is onto is the same question again. Only `n = 3` is within reach without it, with `K(ℤ, 2) = ℂP^∞` and
+the powers `x^k = k!·γ_k` in `H^*(ΩS³)`, the square of T3 for every `k`. What would unblock T4: the row `q = d` of the second page of the Serre
+spectral sequence for a fibre with the rational homology of `S^d` over a simply connected base, or a Thom isomorphism for such a fibration
+(either is a TauCeti-sized project, L). The three statements of T4 and the `p`-local vanishing of T7 wait for it; `serre_stem_2` needs in addition
+`H₅(K(ℤ/2, 3); ℤ)`.
+
+**T10, M4 (built 2026-12-18).** `LocalizedSheaves.lean`: `AbSheaf.tensor F A`, the sheaf associated to `U ↦ F(U) ⊗ A`, and `AbSheaf.torsion F n`. The generator
+tensors the cell and the value of a motivic item with the characteristic inverted (`ℤ[1/e]`, `e` the exponential characteristic) or rationalized (`ℚ`): groups
+on the level of sections, sheaves on the level of sheaves (SPEC §5.7). 22 statements for 16 items and six cells of a table; what stays without one and why is in
+`lean-next-steps.md` §3.
+
 **T5.** `lean-next-steps.md` §4, E5: the five lemma along the sequences that remove one free cell, from the underlying spheres and the fixed points.
 
 ## Not reachable, and why
@@ -66,7 +84,20 @@ unit tangent bundle `Sⁿ⁻¹ → V → Sⁿ` has the rational homology of `S²
 
 ## Decisions for Konrad
 
-None is needed for T1–T8. Open from before:
+None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
+
+- **Which cohomological dimension is `cd k ≤ 2`?** Seven items over "low-dimensional fields" (Ormsby–Østvær) require `cd_le_2`, which has no Lean rendering; they
+  stay without a statement. Options: `TauCeti.cohomologicalDimension (Field.absoluteGaloisGroup k) ≤ 2` (the supremum over all primes, as in `FiniteCdLevelFour`), or
+  the 2-cohomological dimension only, or what the paper defines (to be read at its §2). Recommended: read the definition in the paper, then the first if it agrees.
+  Blocked: `oo_low_dim_first_stem_vanishing`, `oo_low_dim_second_stem_vanishing` and five entries `motivic_stable_pi_*_low_dim*`.
+- **A section-level item with the characteristic inverted is stated on the groups**, `π(k) ⊗ ℤ[1/e] ≅ V ⊗ ℤ[1/e]`, not on the sections of the localized sheaf
+  `(π ⊗ ℤ[1/e])(k)`. Over a field the two agree (a Nisnevich covering of the spectrum of a field splits), which is not proved in Lean. I took the groups, as the
+  sources state them and as M1 did for the classical atlases. The other option changes one function of the generator (`tensored`).
+- **Two data edits of notation**, no change of content: the bounds of `aww_rational_hopf` and `aww_rational_hopf_real` are written `\KMW_{@{2*q-j}}\otimes\mathbb{Q}`
+  (they were `\KMW_{2q-j}…`, which the reader of bounds cannot parse), and the symbols `W_half_pi_s` and `W_tors` got a `lean:` rendering. Say if either should be undone.
+- **The base `F_q` now carries `ringChar k ≠ 2` in Lean** (its label says `q` odd; no statement over it existed before M4).
+
+Open from before:
 
 1. **One orientation of the realization maps** (`lean-refactoring.md` §7.2). Options: leave the two orientations, or take the stable one everywhere. Recommended: the stable one,
    in a commit of its own. Blocked by it: only the comparison of `jHom` with the block embeddings and a sign-free comparison of the stable with the unstable realization.

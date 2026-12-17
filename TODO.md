@@ -150,8 +150,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
-- [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 83 items without a statement, none classical; the packages
-  M4–M9 in `research/lean-next-steps.md` §3 are open.
+- [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 67 motivic items without a statement; the packages
+  M5–M9 in `research/lean-next-steps.md` §3 are open, and of M4 the items that wait for `cd k ≤ 2` and for the rational Adams eigenspaces of K-theory.
 - [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3, E4a, E4b and Freudenthal's theorem are done): the next C₂ statements
   (§4, E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
 

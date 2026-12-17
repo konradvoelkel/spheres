@@ -1207,6 +1207,18 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   atlases stay unstated: their groups are not known to be finitely generated, so $G\otimes\mathbb{Z}_p$ need not be
   their completion. The stem with a number inverted, $\pi^s_m[1/2]$ and $\pi^s_m[1/p]$ for the characteristic $p$, is a symbol
   of values: `TensorProduct ℤ (StableStem m) (Localization.Away (2 : ℤ))`. Localized rules and map rules stay unstated too.
+- **Motivic values with the characteristic inverted, or rationalized** (2026-12-18). Inverting a number and rationalizing
+  are tensor products, whatever the group: an item of the motivic atlases (stable, unstable, η-periodic) with
+  `localization: {kind: inversion}` or `{kind: rationalization}` tensors the cell and the value with
+  `Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`. `ringExpChar` is the exponential characteristic, 1 in
+  characteristic 0, so that nothing is inverted there. On the level of sections this is `TensorProduct ℤ G A` on both
+  sides, on the level of sheaves `AbSheaf.tensor F A`, the sheaf associated to $U\mapsto F(U)\otimes A$
+  (`LocalizedSheaves.lean`); the value 0 stays `Unit` or the zero sheaf, and an extension stays one ($A$ is flat). A
+  vanishing rule is stated the same way. A bound of the form $A\otimes\mathbb{Q}$ on an integral item bounds the
+  rationalized cell: `SurjectsOnto (tensor G ℚ) (tensor A ℚ)`. Completed motivic items stay unstated (§13.29: the
+  completion is not a tensor product), and so does the rationalization of a sheaf of sets or of groups. The base
+  $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd), and a requirement of a base without a Lean rendering
+  (`cd_le_2`) leaves the item without a statement (category `requirement`) instead of being dropped.
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
   `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
   (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound

@@ -228,6 +228,7 @@ import AtlasOfSpheres.Maps
 import AtlasOfSpheres.MotivicStable.Entries
 import AtlasOfSpheres.MotivicStable.Families
 import AtlasOfSpheres.MotivicStable.Rules
+import AtlasOfSpheres.MotivicStable.Tables
 import AtlasOfSpheres.Unstable.Families
 import AtlasOfSpheres.Unstable.Rules
 import AtlasOfSpheres.Unstable.S_1_1
