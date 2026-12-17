@@ -18016,7 +18016,7 @@ tables:
       $\pi_{22}(F_4)\cong\mathbb{Z}/27$. Mimura (1967) has the group as $\mathbb{Z}/9$ or $\mathbb{Z}/27$ and nothing else, with no 2-primary part; Kachi and Mimura (1999) find the 3-primary component to be $\mathbb{Z}/27$.
     techniques: []
     citations:
-      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, row $\pi_i(F_4:3)$, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27; by Harper''s splitting of F₄ at 3 (not read)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table, the row of F₄ at the prime 3, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27; by Harper''s splitting of F₄ at 3 (not read)'}
       - {ref: Mimura1967, locator: '(3.7) (p. 147), cases 1 and 2 (pp. 148–149), the table (p. 132)', role: original, note: 'the group is Z/9 or Z/27 and has no other odd component; the 2-primary part is 0 (`mimura_1967_f4_22`)'}
     verification:
       level: citation_checked
