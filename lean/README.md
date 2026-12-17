@@ -247,6 +247,7 @@ No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.
 | `DualSteenrod.lean` | The dual Steenrod algebra at 2, `𝔽₂[ξ₁, ξ₂, …]` with Milnor's coproduct, as a bialgebra |
 | `DualSteenrodGrading.lean` | Its grading, which the coproduct respects |
 | `DualSteenrodPrimitives.lean` | Its primitive elements are the sums of the `ξ₁^(2ⁱ)` |
+| `DualSteenrodWeight.lean` | The weight of the ℂ-motivic dual algebra: the coproduct never lowers it (the power of `τ` is not negative) |
 | `SteenrodAlgebra.lean` | The Steenrod algebra at 2 as the graded dual of the former, with its Milnor basis |
 | `SteenrodExt.lean` | **The dimension of `Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 18` and all `s`** |
 | `SteenrodResolution.lean` | A certificate that passes the check gives a resolution up to its degree |

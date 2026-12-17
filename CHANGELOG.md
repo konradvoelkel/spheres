@@ -3,6 +3,16 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Ext tables over the Steenrod algebra and over ℂ, as generated data
+
+- `data/ext/classical-2.json` (360 classes) and `data/ext/motivic-c-2.json` (732 classes, 372 of them killed by a power of τ), $t\le 60$, from
+  `scripts/ext_motivic.py` (43 s): generators of Ext as a module over $\mathbb{F}_2[\tau]$ with the power of τ that kills them, products
+  with $h_0,h_1,h_2$ and the names of Isaksen's Table 8 (arXiv 1407.8418v2) where the degree decides. Computed here, not copied; the tests compare
+  with the minimal resolution of `ext_certificate.py`, with Isaksen–Wang–Xu Theorem 2.13 and with all 76 generators of Table 8. Not yet on the
+  site or in `data/atlas.yaml`; `research/ext-pages-plan.md` P1.
+- `lean/AtlasOfSpheres/DualSteenrodWeight.lean`: over ℂ the power of τ at every term of the coproduct is non-negative, for all monomials
+  (the first step of the Lean trial over $\mathbb{F}_2[\tau]$, P4).
+
 ## 2026-12-17 — The site ships its text font
 
 - Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the

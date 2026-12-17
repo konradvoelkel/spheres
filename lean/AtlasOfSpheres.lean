@@ -21,6 +21,7 @@ import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives
+import AtlasOfSpheres.DualSteenrodWeight
 import AtlasOfSpheres.SteenrodAlgebra
 import AtlasOfSpheres.TruncatedResolution
 import AtlasOfSpheres.SteenrodExt
