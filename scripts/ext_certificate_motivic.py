@@ -14,16 +14,19 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ext_certificate import lean  # noqa: E402
-from ext_motivic import WeightedResolution, weight  # noqa: E402
+from ext_certificate import lean
+from ext_motivic import WeightedResolution, weight
 
 Place = tuple[int, int]
 
 
-def contraction(r: WeightedResolution) -> dict[tuple[int, int], dict[Place, list[Place]]]:
+def contraction(
+    r: WeightedResolution,
+) -> dict[tuple[int, int], dict[Place, list[Place]]]:
     """H^s : C_s -> C_{s+1} in each degree t, with `H d + d H = 1` and no place of larger weight in `H p`."""
     out: dict[tuple[int, int], dict[Place, list[Place]]] = {}
     for t in range(r.top + 1):
@@ -34,7 +37,14 @@ def contraction(r: WeightedResolution) -> dict[tuple[int, int], dict[Place, list
             target = r.basis(s + 1, t)
             cols = r._columns(s, target, base)  # d of the basis of C_{s+1}
 
-            def solve(v: int, level: int, s: int = s, target: list = target, cols: list = cols) -> int:
+            def solve(
+                v: int,
+                level: int,
+                s: int = s,
+                t: int = t,
+                target: list[Any] = target,
+                cols: list[Any] = cols,
+            ) -> int:
                 """A preimage of v under d, using only sources of weight <= level."""
                 ech: dict[int, tuple[int, int]] = {}
                 for n, (w, _, _) in enumerate(target):
@@ -52,7 +62,9 @@ def contraction(r: WeightedResolution) -> dict[tuple[int, int], dict[Place, list
                 while v:
                     b = v.bit_length() - 1
                     if b not in ech:
-                        raise AssertionError(f"not exact below weight {level} at s={s}, t={t}")
+                        raise AssertionError(
+                            f"not exact below weight {level} at s={s}, t={t}"
+                        )
                     v ^= ech[b][0]
                     pre ^= ech[b][1]
                 return pre
@@ -60,12 +72,18 @@ def contraction(r: WeightedResolution) -> dict[tuple[int, int], dict[Place, list
             sections = [solve(v, base[n][0]) for n, v in enumerate(project)]
             table: dict[Place, list[Place]] = {}
             for k, (_, i, m) in enumerate(target):
-                places = [(base[n][1], base[n][2]) for n, v in enumerate(sections) if v >> k & 1]
+                places = [
+                    (base[n][1], base[n][2])
+                    for n, v in enumerate(sections)
+                    if v >> k & 1
+                ]
                 if places:
                     table[i, m] = places
                     for n, v in enumerate(sections):
                         if v >> k & 1:
-                            assert target[k][0] <= base[n][0], "H raises the weight"
+                            assert target[k][0] <= base[n][0], (
+                                "H raises the weight"
+                            )
             out[s, t] = table
             project = [
                 1 << n ^ solve(v, target[n][0]) for n, v in enumerate(cols)
@@ -95,7 +113,10 @@ def render(top: int) -> str:
     obj, weights = certificate(top)
     text = lean(obj)  # type: ignore[arg-type]
     body = text[text.index("/-- Generators") :]
-    body = body.replace("def steenrodCertificate : ExtCertificate", "def motivicBase : ExtCertificate")
+    body = body.replace(
+        "def steenrodCertificate : ExtCertificate",
+        "def motivicBase : ExtCertificate",
+    )
     body = body.replace("end AtlasOfSpheres\n", "")
     length = max(s for s, g in enumerate(obj.gens) if g) + 1
     ws = "[" + ", ".join(str(weights[s]) for s in range(length)) + "]"

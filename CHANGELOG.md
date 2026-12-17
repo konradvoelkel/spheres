@@ -12,6 +12,12 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   site or in `data/atlas.yaml`; `research/ext-pages-plan.md` P1.
 - `lean/AtlasOfSpheres/DualSteenrodWeight.lean`: over ℂ the power of τ at every term of the coproduct is non-negative, for all monomials
   (the first step of the Lean trial over $\mathbb{F}_2[\tau]$, P4).
+- Lean trial over $\mathbb{F}_2[\tau]$ (P4) done for $t\le 8$: the ℂ-motivic Steenrod algebra as a graded $\mathbb{F}_2[\tau]$-algebra
+  with the module $\mathbb{F}_2[\tau]$ (`MotivicSteenrod.lean`), a weighted certificate (`scripts/ext_certificate_motivic.py`) whose check in the
+  kernel gives a resolution (`MotivicResolution*.lean`), and `Ext^{s,t}` over ℂ read off the complex whose entries are powers of τ
+  (`MotivicExt.lean`): free of the stated rank, except $\mathrm{Ext}^{3,8}=0$ and $\mathrm{Ext}^{4,8}\cong\mathbb{F}_2[\tau]/\tau$ (the class $h_1^4$
+  killed by τ). The resolution is not minimal over $\mathbb{F}_2[\tau]$ (one unit term $\tau\,e_2$ in $d\,e_1$ from $C_4$ to $C_3$), so
+  `TruncatedResolution.extEquiv` does not apply; the cohomology description (`extOf`) replaces it. Three standard axioms, no `sorry`.
 
 ## 2026-12-17 — The site ships its text font
 
