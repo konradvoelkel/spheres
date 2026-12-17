@@ -443,11 +443,12 @@ def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
     def idx(d: dict[str, Any] | None) -> dict[str, str]:
         return {k: str(v).replace("*", "") for k, v in (d or {}).items()}
 
+    def summand(x: dict[str, Any]) -> str:
+        at: Any = KINDS[A.kind(x.get("atlas") or r["atlas"])].group_tex
+        return str(at(idx(x.get("target")), idx(x.get("source"))))
+
     cell = tex({n: n for n in K.target}, {n: n for n in K.source})
-    parts = [
-        tex(idx(x.get("target")), idx(x.get("source"))) for x in r["summands"]
-    ]
-    return f"{cell}\\cong " + "\\oplus ".join(parts)
+    return f"{cell}\\cong " + "\\oplus ".join(summand(x) for x in r["summands"])
 
 
 def link_value(

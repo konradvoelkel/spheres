@@ -580,7 +580,10 @@
           "enum": [
             "c2_stable",
             "c2_unstable",
+            "classical_so",
+            "classical_sp",
             "classical_stable",
+            "classical_su",
             "classical_unstable",
             "eta_periodic",
             "etale",
@@ -809,9 +812,12 @@
             "c2_betti",
             "completion",
             "complex_betti",
+            "covering",
             "eta_periodization",
             "etale",
+            "evaluation",
             "fixed_points",
+            "j_homomorphism",
             "real_betti",
             "stabilization",
             "underlying"
@@ -1917,6 +1923,12 @@
               "source"
             ],
             "properties": {
+              "atlas": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$",
+                "maxLength": 80,
+                "description": "The atlas of the summed cell; the rule's own if absent."
+              },
               "target": {
                 "type": "object",
                 "propertyNames": {

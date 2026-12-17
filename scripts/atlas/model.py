@@ -443,6 +443,12 @@ class Atlas:
                     for k in span("k")
                     if n + k >= 0
                 ]
+            case "classical_su" | "classical_so" | "classical_sp":
+                return [
+                    ({"n": n}, {"i": i})
+                    for n in span("n", d.get("n_min", 1))
+                    for i in span("i")
+                ]
             case "classical_stable":
                 return [({}, {"k": k}) for k in span("k")]
             case "eta_periodic":
@@ -1251,9 +1257,9 @@ class Atlas:
     # ---- direct sums (SPEC §2.4.2) ------------------------------------------------------
     def summand_cells(
         self, r: dict[str, Any], t: Idx, s: Idx
-    ) -> list[tuple[Idx, Idx]]:
+    ) -> list[tuple[str, Idx, Idx]]:
         """The cells a direct-sum rule sums at the cell (t, s), its `summands` evaluated over the
-        cell's coordinates."""
+        cell's coordinates: (atlas, target, source), the rule's own atlas unless a summand names another."""
         K = KINDS[self.kind(r["atlas"])]
         env = K.coords(t, s)
         out = []
@@ -1266,13 +1272,13 @@ class Atlas:
                 k: int(compile_expr(v, K.vanishing_names)(env))
                 for k, v in (sm.get("source") or {}).items()
             }
-            out.append((tt, ss))
+            out.append((sm.get("atlas") or r["atlas"], tt, ss))
         return out
 
     def direct_sum(
         self,
         r: dict[str, Any],
-        cells: list[tuple[Idx, Idx]],
+        cells: list[tuple[str, Idx, Idx]],
         base: str,
         table: Table,
     ) -> dict[str, Any] | None:
@@ -1280,12 +1286,12 @@ class Atlas:
         zero, status, verification, localization, parts}. None unless every summand is in the
         window and holds a concrete value (no `?`, no opaque summand, no free text); localized
         summands must share one localization, to which the integral ones are brought."""
-        K = KINDS[self.kind(r["atlas"])]
         parts: list[tuple[dict[str, Any], T.NF]] = []
-        for tt, ss in cells:
-            if not (K.valid(tt, ss) and self.in_window(r["atlas"], tt, ss)):
+        for atlas, tt, ss in cells:
+            K = KINDS[self.kind(atlas)]
+            if not (K.valid(tt, ss) and self.in_window(atlas, tt, ss)):
                 return None
-            gv = self.group_value(table, r["atlas"], cell_key(tt, ss), base)
+            gv = self.group_value(table, atlas, cell_key(tt, ss), base)
             if gv is None or gv["cand"].origin == "transport":
                 return None
             t = self.plain_term(str(gv["plain"]))
@@ -1382,11 +1388,12 @@ class Atlas:
                         note="the direct sum of the cells "
                         + " and ".join(
                             "("
+                            + ("" if a == r["atlas"] else f"{a}: ")
                             + ", ".join(
                                 f"{k} = {v}" for k, v in {**tt, **ss}.items()
                             )
                             + ")"
-                            for tt, ss in cells
+                            for a, tt, ss in cells
                         ),
                         term=d["term"],
                         localization=d["localization"],

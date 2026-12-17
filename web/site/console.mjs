@@ -1,5 +1,5 @@
 // The console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04), and the previews of the atlases.
-import { board, sign } from "../lib/signs.mjs";
+import { board, isGroupAtlas, sign } from "../lib/signs.mjs";
 import { esc, tex } from "../lib/md.mjs";
 import { parseState } from "../assets/grid-core.js";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
@@ -17,6 +17,9 @@ export const ATLAS_BUTTON = {
   c2_unstable: ["C₂", "unstable"],
   c2_stable: ["C₂", "stable"],
   etale: ["Étale", "ℓ-adic"],
+  classical_su: ["SU(n)", "unitary"],
+  classical_so: ["SO(n)", "rotations"],
+  classical_sp: ["Sp(n)", "symplectic"],
 };
 
 const BASE_BUTTON = {
@@ -45,16 +48,17 @@ export function defaultPage(a) {
 }
 
 export function consoleBar(a) {
+  const button = (id, at = "") => {
+    const [fam, kind] = ATLAS_BUTTON[id] || [plainLabel(atlases[id].label), ""];
+    return (
+      `<a class="lc" href="${atlasPath(id)}" data-atlas="${id}"${at && ` style="${at}"`}` +
+      `${id === a.id ? ' aria-current="page"' : ""}>` +
+      `${sign(id)}<span>${esc(fam)}</span><span>${esc(kind)}</span></a>`
+    );
+  };
   const atl = board(
-    ATLAS_ORDER,
-    (id, at) => {
-      const [fam, kind] = ATLAS_BUTTON[id] || [plainLabel(atlases[id].label), ""];
-      return (
-        `<a class="lc" href="${atlasPath(id)}" data-atlas="${id}" style="${at}"` +
-        `${id === a.id ? ' aria-current="page"' : ""}>` +
-        `${sign(id)}<span>${esc(fam)}</span><span>${esc(kind)}</span></a>`
-      );
-    },
+    ATLAS_ORDER.filter((id) => !isGroupAtlas(id)),
+    button,
     V.maps.map((m) => ({ from: m.from, to: m.to, label: esc(plainLabel(m.label)) })),
   );
   const one = (xs) => (xs.length === 1 ? " disabled" : "");
@@ -82,6 +86,11 @@ export function consoleBar(a) {
     '<button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false">' +
     '<span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>\n' +
     `<div class="lc-row lc-atlases"><span class="lc-cap">Atlas</span>${atl}</div>\n` +
+    `<div class="lc-row lc-atlases lc-groups"><span class="lc-cap" title="Groups acting on spheres">Groups</span>` +
+    `<div class="lc-btns" role="group" aria-label="Groups acting on spheres">` +
+    `${ATLAS_ORDER.filter(isGroupAtlas)
+      .map((id) => button(id))
+      .join("")}</div></div>\n` +
     '<div class="lc-row" data-js><span class="lc-cap">Base</span>' +
     `<div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>\n` +
     '<div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span>' +

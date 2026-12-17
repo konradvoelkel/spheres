@@ -1,7 +1,7 @@
 // The addresses of the group pages, one per classical sphere and one per stable stem, and the names of the atlases' pages.
 import { B, GS, GU, V } from "./bundle.mjs";
 import { cap, fmtN, metaText, plural } from "./text.mjs";
-import { atlasPath, atlasWords } from "./links.mjs";
+import { atlasPath, homotopyGroups } from "./links.mjs";
 import { valuesIn } from "./console.mjs";
 
 export const BASE_LOC = Object.fromEntries(V.bases.map((b) => [b.id, b.localization || null]));
@@ -67,17 +67,17 @@ export const valueCount = (pg) =>
       .concat(Object.values(c.view.sections || {}))
       .some((v) => v && c.cands[v.c].origin !== "rule_vanishing"),
   ).length;
-export const atlasHead = (aid) => `${cap(atlasWords(aid))} homotopy groups of spheres`;
+export const atlasHead = (aid) => cap(homotopyGroups(aid));
 // An atlas's landing page in search: "table" and "homotopy groups of spheres" in its title, what the table holds in its
 // description, the atlas's own description added where it fits whole (SEO audit 2026-12-07).
-export const atlasTitle = (aid) => `Table of ${atlasWords(aid)} homotopy groups of spheres`;
+export const atlasTitle = (aid) => `Table of ${homotopyGroups(aid)}`;
 export function atlasDesc(a) {
   const v = valuesIn(a);
   const n = B.counts.per_atlas[a.id] || 0;
   let d = v
-    ? `${fmtN(v)} ${atlasWords(a.id)} homotopy groups of spheres with a value, from ${plural(n, "result")}, each ` +
+    ? `${fmtN(v)} ${homotopyGroups(a.id, v)} with a value, from ${plural(n, "result")}, each ` +
       "with its status and its source down to the theorem."
-    : `The ${atlasWords(a.id)} homotopy groups of spheres: nothing catalogued yet; each cell shows what the maps ` +
+    : `The ${homotopyGroups(a.id)}: nothing catalogued yet; each cell shows what the maps ` +
       "from the other atlases say about it.";
   const own = metaText(a.description || "").split(/(?<=\.) /)[0];
   for (const more of [own && ` ${own}`, " With the maps to the other atlases."])

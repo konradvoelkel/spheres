@@ -353,6 +353,10 @@ def test_pi_0_is_not_a_group() -> None:
 @pytest.mark.parametrize(("map_kind", "fk"), sorted(MAPS))
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
+    if map_kind == "covering":  # three single groups, no formula in n
+        with pytest.raises(LT.Unexpressible):
+            LM.affine(map_kind, fk, tk)
+        return
     tt, ss = LM.affine(map_kind, fk, tk)
     names = [*KINDS[fk].target, *KINDS[fk].source]
 

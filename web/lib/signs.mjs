@@ -1,7 +1,8 @@
 // The sign of an atlas, the rails around its heading and the board of all atlases (layout review 2026-12-16, SPEC §13.30).
 // Two facts about an atlas, each with a shape of its own, so that neither depends on a colour:
 //   the theory: one bar for every theory its maps lead to (motivic → C₂ → classical): three, two, one; étale has dots;
-//   the kind: unbroken bars for a stable atlas, bars in pieces for an unstable one; η inverted is stable with one gap.
+//   the kind: unbroken bars for a stable atlas, bars in pieces for an unstable one; η inverted is stable with one gap;
+//   rings for the groups acting on spheres.
 // The colours (--t-motivic, …) are in style.css. Pure; web/build.mjs puts the pieces into the pages.
 
 const BARS = {
@@ -11,8 +12,18 @@ const BARS = {
   etale: ["etale"],
 };
 export const familyOf = (aid) => (aid.startsWith("c2") ? "c2" : aid === "eta_periodic" ? "motivic" : aid.split("_")[0]);
+/** The atlases of the groups acting on spheres, SU(n), SO(n) and Sp(n) (SPEC §13.34). */
+export const isGroupAtlas = (aid) => /^classical_(su|so|sp)$/.test(aid);
 export const kindOf = (aid) =>
-  aid === "eta_periodic" ? "eta" : aid === "etale" ? "dots" : aid.endsWith("_stable") ? "stable" : "unstable";
+  isGroupAtlas(aid)
+    ? "group"
+    : aid === "eta_periodic"
+      ? "eta"
+      : aid === "etale"
+        ? "dots"
+        : aid.endsWith("_stable")
+          ? "stable"
+          : "unstable";
 // The colours for a file that has no style.css (the concept map as an SVG of its own): those of the light theme.
 export const LIGHT = { motivic: "#3d58b0", c2: "#934489", classical: "#a3424a", etale: "#4f6377" };
 
@@ -33,9 +44,16 @@ export function signBars(aid, color = (t) => `var(--t-${t})`) {
           ? [2, 8.7, 15.4, 22].map((x) => `<circle cx="${x}" cy="${y + 2}" r="2"/>`).join("")
           : kind === "unstable"
             ? rect(0, 7) + rect(8.5, 7) + rect(17, 7)
-            : kind === "eta"
-              ? rect(0, 15) + rect(20, 4)
-              : rect(0, 24, ' rx="2"');
+            : kind === "group"
+              ? [4, 12, 20]
+                  .map(
+                    (x) =>
+                      `<path d="M${x - 4},${y + 2}a4,4 0 1 0 8,0a4,4 0 1 0 -8,0zm2,0a2,2 0 1 1 4,0a2,2 0 1 1 -4,0z"/>`,
+                  )
+                  .join("")
+              : kind === "eta"
+                ? rect(0, 15) + rect(20, 4)
+                : rect(0, 24, ' rx="2"');
       return `<g style="fill:${color(t)}">${shape}</g>`;
     })
     .join("");
@@ -53,18 +71,18 @@ export function sprite(html) {
 }
 
 /** The rails over and beside an atlas's heading and console; `name` is the plate on them. Both repeat the heading.
- *  The plate is in capitals, except η: its capital looks like an H. */
+ *  The plate is in capitals, except η, whose capital looks like an H, and the n of SU(n). */
 export function frame(aid, name, html) {
   const bars = BARS[familyOf(aid)] || [];
   return (
     `<div class="frame" data-kind="${kindOf(aid)}" style="--n:${bars.length}"><div class="rails" aria-hidden="true">` +
     bars.map((t, i) => `<i style="--i:${i};--c:var(--t-${t})"></i>`).join("") +
-    `</div><span class="plate" aria-hidden="true">${name.replace(/η/g, "<span>η</span>")}</span>\n${html}\n</div>`
+    `</div><span class="plate" aria-hidden="true">${name.replace(/η|\(n\)/g, "<span>$&</span>")}</span>\n${html}\n</div>`
   );
 }
 
 // The board: the atlases where the maps put them. Columns the theories, upper row unstable, lower row stable; an atlas
-// without a place here comes after the others.
+// without a place here comes after the others. The groups acting on spheres have a row of their own (web/site/console.mjs).
 const PLACE = {
   motivic_unstable: [2, 1],
   c2_unstable: [3, 1],

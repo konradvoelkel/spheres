@@ -8,7 +8,7 @@ import { cap, clip, descText, fmtN, metaText, plainLabel, plural } from "../text
 import {
   atlasPath,
   atlasTag,
-  atlasWords,
+  homotopyGroups,
   baseLabel,
   cellUrl,
   itemUrl,
@@ -285,8 +285,8 @@ function tableAnswer(t, matrix) {
       ? `, ${STATUS_PHRASE[t.status]}`
       : "";
   return answerP(
-    `This table gives ${fmtN(cs.length)} ${esc(atlasWords(t.atlas))} homotopy group${cs.length === 1 ? "" : "s"} ` +
-      `of spheres${scope}${st}, ` +
+    `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
+      `${scope}${st}, ` +
       (matrix ? "laid out as in its source" : "as its source gives them"),
     t,
   );

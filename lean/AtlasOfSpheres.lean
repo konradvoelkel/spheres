@@ -185,6 +185,12 @@ import AtlasOfSpheres.C2Stable.Rules
 import AtlasOfSpheres.C2Stable.Tables
 import AtlasOfSpheres.C2Unstable.Families
 import AtlasOfSpheres.C2Unstable.Rules
+import AtlasOfSpheres.ClassicalSO.Families
+import AtlasOfSpheres.ClassicalSO.Rules
+import AtlasOfSpheres.ClassicalSU.Families
+import AtlasOfSpheres.ClassicalSU.Rules
+import AtlasOfSpheres.ClassicalSp.Families
+import AtlasOfSpheres.ClassicalSp.Rules
 import AtlasOfSpheres.ClassicalStable.Entries
 import AtlasOfSpheres.ClassicalStable.Families
 import AtlasOfSpheres.ClassicalStable.Rules

@@ -38,6 +38,7 @@ import AtlasOfSpheres.SmKTheory
 import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
+import AtlasOfSpheres.ClassicalGroups
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization
 import AtlasOfSpheres.StableC2Realization

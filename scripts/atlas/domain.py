@@ -187,8 +187,8 @@ class Rule(Item):
     # kind exponent: {prime: p | odd | all, power: e} or {bound: unnamed, depends_on: [...]}
     # (SPEC §2.4.1)
     exponent: Mapping[str, Any] | None = None
-    # kind direct_sum: the summed cells, (target, source) with templated indices (SPEC §2.4.2)
-    summands: tuple[tuple[Template, Template], ...] = ()
+    # kind direct_sum: the summed cells, (atlas, target, source) with templated indices (SPEC §2.4.2)
+    summands: tuple[tuple[str, Template, Template], ...] = ()
     # kind base_change: the base whose values the rule carries to `base` (SPEC §13.29)
     from_base: str | None = None
 
@@ -564,7 +564,11 @@ def _rule(r: Mapping[str, Any]) -> Rule:
         between=tuple(_frozen(x) for x in r.get("between") or []),
         exponent=_frozen_or_none(r.get("exponent")),
         summands=tuple(
-            (_frozen(x.get("target")), _frozen(x.get("source")))
+            (
+                x.get("atlas") or r["atlas"],
+                _frozen(x.get("target")),
+                _frozen(x.get("source")),
+            )
             for x in r.get("summands") or []
         ),
         from_base=r.get("from_base"),

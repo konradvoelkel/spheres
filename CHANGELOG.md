@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Three atlases of the groups acting on spheres
+
+- $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$ and $\pi_i(\operatorname{Sp}(n))$ have atlases of their own (SPEC §13.34), under the
+  heading "Groups acting on spheres": Bott's stable groups, the evaluation maps to the spheres with their exact sequences, the
+  J-homomorphism, the spin coverings, and $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ as products.
+- A map between atlases may now exist for some cells only, and a direct sum may have summands in another atlas.
+
 ## 2026-12-17 — Exact sequences as data
 
 - A long exact sequence between cells is an item of its own (`sequences`, SPEC §13.33). The validator checks every place whose three groups

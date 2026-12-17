@@ -124,7 +124,12 @@ def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
 
 # the atlases whose cells are finitely generated real definitions (AtlasOfSpheres/TauCeti.lean), so that a
 # completed or rationalized item can be stated as `G ⊗ ℤ_p`
-REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
+GROUP_PI = {
+    "classical_su": "SUPi",
+    "classical_so": "SOPi",
+    "classical_sp": "CompactSpPi",
+}
+REAL_KINDS = frozenset({"classical_unstable", "classical_stable", *GROUP_PI})
 # the atlases whose localized items are stated with a tensor product. That G ⊗ ℤ_p is the p-completion needs finitely
 # generated groups: Serre for the classical groups, Segal 1971 (Proposition 5 and the sentence after it) for the
 # stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
@@ -142,6 +147,9 @@ FOLDER = {
     "c2_stable": "C2Stable",
     "etale": "Etale",
     "eta_periodic": "EtaPeriodic",
+    "classical_su": "ClassicalSU",
+    "classical_so": "ClassicalSO",
+    "classical_sp": "ClassicalSp",
 }
 Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
 
@@ -166,6 +174,9 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "c2_unstable": _bigraded_valid,
     "classical_unstable": _sphere_valid,
     "etale": _sphere_valid,
+    "classical_su": _sphere_valid,
+    "classical_so": _sphere_valid,
+    "classical_sp": _sphere_valid,
 }
 
 
@@ -516,6 +527,9 @@ def _eta_periodic(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"EtaPeriodicPi {k} {zexpr(s['m'])}", True
 
 
+Cell = Callable[[Indices, Indices, Ctx], tuple[str, bool]]
+
+
 def _degree(i: Ix, ctx: Ctx) -> tuple[str, bool]:
     """The degree of a π_i as a natural number, and whether the group is commutative whatever the hypotheses say.
     π_0 is no group at all; a variable i gets `[NeZero i]`."""
@@ -532,6 +546,17 @@ def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     n = nexpr(t["n"], ctx)
     i, comm = _degree(s["i"], ctx)
     return f"Additive (SpherePi {n} {i})", comm
+
+
+def _classical_group(name: str) -> Cell:
+    """π_i of SU(n), SO(n) or Sp(n) at the identity (ClassicalGroups.lean)."""
+
+    def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+        n = nexpr(t["n"], ctx)
+        i, comm = _degree(s["i"], ctx)
+        return f"Additive ({name} {n} {i})", comm
+
+    return group
 
 
 def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
@@ -563,7 +588,6 @@ def _c2_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
 
 
-Cell = Callable[[Indices, Indices, Ctx], tuple[str, bool]]
 # the kinds whose cells are sheaves (their groups: the sections over the base field), and those with groups only
 SHEAF_CELLS: dict[str, Cell] = {
     "motivic_unstable": _motivic_unstable,
@@ -576,6 +600,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_unstable": _c2_unstable,
     "c2_stable": _c2_stable,
     "etale": _etale,
+    **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
 }
 
 
@@ -714,7 +739,8 @@ def localize(lhs: str, comm: bool, kind: str, s: Indices, ctx: Ctx) -> str:
         return lhs
     if not comm:
         i = s.get("i")
-        if kind != "classical_unstable" or i is None or isinstance(i, int):
+        unstable = kind == "classical_unstable" or kind in GROUP_PI
+        if not unstable or i is None or isinstance(i, int):
             raise Unexpressible(
                 "a localization needs a commutative group", "localized"
             )

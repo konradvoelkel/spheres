@@ -1,7 +1,8 @@
 """Kinds of atlases (SPEC §13.1): index names, coordinates, validity, grid axes, notation.
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
-(target sphere, source) with integer indices; stable kinds have no target (the sphere spectrum).
+(target, source) with integer indices. The target is a sphere, or the rank of a classical group (SU(n), SO(n),
+Sp(n): the groups that act on spheres, SPEC §13.34); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
 """
@@ -68,6 +69,10 @@ def _eta_coords(t: Idx, s: Idx) -> Idx:
     return {"m": s["m"], "row": 0}
 
 
+def _group_coords(t: Idx, s: Idx) -> Idx:
+    return {"n": t["n"], "i": s["i"]}
+
+
 def _rep(n: int, m: int) -> str:
     if m == 0:
         return str(n)
@@ -86,7 +91,33 @@ STABLE_LABELS = {
     "top": ("stem s", "weight w"),
 }
 
+# the classical groups: kind -> (name in LaTeX, dimension d of the division algebra). G(n) acts transitively on the
+# sphere S^{dn-1} with stabilizer G(n-1), so π_i(G(n-1)) → π_i(G(n)) is an isomorphism for i < dn - 2
+GROUPS: dict[str, tuple[str, int]] = {
+    "classical_su": (r"\operatorname{SU}", 2),
+    "classical_so": (r"\operatorname{SO}", 1),
+    "classical_sp": (r"\operatorname{Sp}", 4),
+}
+
+
+def _group_kind(name: str) -> Kind:
+    """π_i(G(n)) at the identity: one row per n, one column per degree i."""
+    return Kind(
+        target=("n",),
+        source=("i",),
+        coords=_group_coords,
+        valid=lambda t, s: t["n"] >= 1 and s["i"] >= 0,
+        modes={"rank": ("i", "n")},
+        mode_labels={"rank": ("degree i", "size n of the matrices")},
+        paged=False,
+        sphere_tex=lambda t: f"{name}({t['n']})",
+        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}({name}({t['n']}))",
+        vanishing_names=frozenset({"n", "i"}),
+    )
+
+
 KINDS: dict[str, Kind] = {
+    **{kind: _group_kind(name) for kind, (name, _) in GROUPS.items()},
     "motivic_unstable": Kind(
         target=("p", "q"),
         source=("a", "b"),
@@ -201,10 +232,34 @@ KINDS: dict[str, Kind] = {
     ),
 }
 
-# (map kind, from kind) -> (to kind, transform)
+
+def _evaluation(d: int) -> Callable[[Idx, Idx], tuple[Idx, Idx]]:
+    return lambda t, s: ({"n": d * t["n"] - 1}, dict(s))
+
+
+def _covering(
+    ranks: dict[int, int],
+) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
+    return lambda t, s: (
+        ({"n": ranks[t["n"]]}, dict(s)) if t["n"] in ranks else None
+    )
+
+
+# (map kind, from kind) -> (to kind, transform); the transform gives None where the map does not exist
 MAPS: dict[
-    tuple[str, str], tuple[str, Callable[[Idx, Idx], tuple[Idx, Idx]]]
+    tuple[str, str], tuple[str, Callable[[Idx, Idx], tuple[Idx, Idx] | None]]
 ] = {
+    **{
+        ("evaluation", kind): ("classical_unstable", _evaluation(d))
+        for kind, (_, d) in GROUPS.items()
+    },
+    ("j_homomorphism", "classical_so"): (
+        "classical_unstable",
+        lambda t, s: (dict(t), {"i": s["i"] + t["n"]}),
+    ),
+    # Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4)
+    ("covering", "classical_sp"): ("classical_so", _covering({1: 3, 2: 5})),
+    ("covering", "classical_su"): ("classical_so", _covering({4: 6})),
     ("complex_betti", "motivic_unstable"): (
         "classical_unstable",
         lambda t, s: ({"n": t["p"]}, {"i": s["a"]}),

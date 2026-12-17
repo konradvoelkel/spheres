@@ -379,18 +379,18 @@ def exponent_statement(lhs: str, ex: Mapping[str, Any], ctx: Ctx) -> str:
 
 
 def direct_sum_statement(
-    kind: str,
+    kinds: Mapping[str, str],
     level: str,
     lhs: str,
-    summands: tuple[tuple[Template, Template], ...],
+    summands: tuple[tuple[str, Template, Template], ...],
     ctx: Ctx,
 ) -> str:
     """SPEC §2.4.2: the cell is the product of the summed cells."""
     if not summands:
         raise Unexpressible("a direct sum without summands", "direct_sum")
     parts = [
-        cell(kind, level, indices(t, ctx), indices(s, ctx), ctx)[0]
-        for t, s in summands
+        cell(kinds[a], level, indices(t, ctx), indices(s, ctx), ctx)[0]
+        for a, t, s in summands
     ]
     return f"Nonempty ({lhs} ≃+ {' × '.join(f'({x})' for x in parts)})"
 
@@ -428,7 +428,9 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         if r.kind == "exponent":
             statement = exponent_statement(lhs, r.exponent or {}, ctx)
         elif r.kind == "direct_sum":
-            statement = direct_sum_statement(kind, level, lhs, r.summands, ctx)
+            statement = direct_sum_statement(
+                ctx.kinds, level, lhs, r.summands, ctx
+            )
         else:
             statement = iso(lhs, Value("0", "0", T.Zero()), level, True, ctx)
     else:

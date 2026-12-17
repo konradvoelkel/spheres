@@ -1,5 +1,6 @@
 // The home page.
 import { esc, inline } from "../../lib/md.mjs";
+import { isGroupAtlas } from "../../lib/signs.mjs";
 import { env, ORIGIN, SITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, B, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
 import { plainLabel, plural } from "../text.mjs";
@@ -15,7 +16,7 @@ const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
-const HOME_TITLE = `Homotopy groups of spheres: tables in ${ATLAS_ORDER.length} atlases`;
+const HOME_TITLE = `Homotopy groups of spheres: tables in ${ATLAS_ORDER.filter((id) => !isGroupAtlas(id)).length} atlases`;
 // The author's ORCID iD from CITATION.cff (through the bundle's citation), the one place it is written down.
 const ORCID = (CIT.authors.find((x) => String(env.SITE_AUTHOR || "").includes(x.family)) || CIT.authors[0])?.orcid;
 const author = {
@@ -109,6 +110,7 @@ page("/", {
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
     "<h2>The atlases</h2>\n" +
+    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n).</p>\n' +
     `${CONCEPT_MAP}\n` +
     '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])

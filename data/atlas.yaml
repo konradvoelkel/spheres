@@ -71,6 +71,31 @@ atlases:
       field of characteristic $\neq\ell$. Galois weights over finite fields are not recorded yet.
     bases: [l_adic]
     display: {n_max: 10, k_min: -1, k_max: 13}
+  - id: classical_su
+    label: Special unitary groups
+    kind: classical_su
+    path: su
+    description: >-
+      Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
+      $\operatorname{U}(n)$.
+    bases: [integral]
+    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 15}
+  - id: classical_so
+    label: Rotation groups
+    kind: classical_so
+    path: so
+    description: >-
+      Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
+      $\operatorname{Spin}(n)$.
+    bases: [integral]
+    display: {n_min: 2, n_max: 17, i_min: 1, i_max: 15}
+  - id: classical_sp
+    label: Symplectic groups
+    kind: classical_sp
+    path: sp
+    description: Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity.
+    bases: [integral]
+    display: {n_min: 1, n_max: 4, i_min: 1, i_max: 15}
 vocabularies:
   bases:
     - id: perfect_field
@@ -977,6 +1002,69 @@ vocabularies:
         $\pi_{s,w}(\mathbb{1})\to\pi_{s-w}(\mathbb{1}[\eta^{-1}])$.
       citations: [{ref: BachmannHopkins2020EtaPeriodic, locator: '§1.1 (v4, p. 2)', note: 'the η-periodization E ↦ E[η⁻¹], left adjoint to the inclusion of η-periodic spectra'}]
       verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
+    - id: eval_su
+      label: Evaluation at a vector
+      kind: evaluation
+      from: classical_su
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: '$A\mapsto Ae$ for a unit vector $e$: the bundle $\operatorname{SU}(n)\to S^{2n-1}$ with fibre $\operatorname{SU}(n-1)$.'
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 216)', note: 'p: G(n + 1) → G(n + 1)/G(n) = S^{d(n+1)−1}, d = 1, 2, 4 for SO, SU, Sp'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: eval_so
+      label: Evaluation at a vector
+      kind: evaluation
+      from: classical_so
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: '$A\mapsto Ae$ for a unit vector $e$: the bundle $\operatorname{SO}(n)\to S^{n-1}$ with fibre $\operatorname{SO}(n-1)$.'
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 216)', note: 'p: G(n + 1) → G(n + 1)/G(n) = S^{d(n+1)−1}, d = 1, 2, 4 for SO, SU, Sp'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: eval_sp
+      label: Evaluation at a vector
+      kind: evaluation
+      from: classical_sp
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: '$A\mapsto Ae$ for a unit vector $e$: the bundle $\operatorname{Sp}(n)\to S^{4n-1}$ with fibre $\operatorname{Sp}(n-1)$.'
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 216)', note: 'p: G(n + 1) → G(n + 1)/G(n) = S^{d(n+1)−1}, d = 1, 2, 4 for SO, SU, Sp'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: j_homomorphism
+      label: J-homomorphism
+      kind: j_homomorphism
+      from: classical_so
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: >-
+        $J\colon\pi_i(\operatorname{SO}(n))\to\pi_{i+n}(S^n)$: a rotation of $\mathbb{R}^n$ acts on $S^n=\mathbb{R}^n\cup\{\infty\}$.
+      citations: [{ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§5.3 (v4, p. 41)', note: 'J, due to G. W. Whitehead, as the map SO(n) → Ωⁿ Sⁿ up to translation and sign'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: spin_cover_sp
+      label: Spin covering
+      kind: covering
+      from: classical_sp
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: >-
+        The double coverings $\operatorname{Sp}(1)=\operatorname{Spin}(3)\to\operatorname{SO}(3)$ and
+        $\operatorname{Sp}(2)=\operatorname{Spin}(5)\to\operatorname{SO}(5)$.
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV, 6.17 and the sentence before it (p. 218)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: spin_cover_su
+      label: Spin covering
+      kind: covering
+      from: classical_su
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: The double covering $\operatorname{SU}(4)=\operatorname{Spin}(6)\to\operatorname{SO}(6)$.
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV, 6.17 and the sentence before it (p. 218)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -4940,6 +5028,142 @@ rules:
         is left out of `where` (integral vanishing, `motivic_stable_vanishing`).
     added: '2026-12-06'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ ($\pi_\star(E\wedge\mathbb{S}_{\mathbb{Q}})\cong\pi_\star E\otimes\mathbb{Q}$, Proposition 6.1)'}
+  - id: su_stable_zero
+    atlas: classical_su
+    title: 'Bott periodicity: $\pi_i(\operatorname{SU}(n))=0$ in the stable range'
+    kind: vanishing
+    where: i >= 1 and i < 2*n and (i % 2 == 0 or i == 1)
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SU}(n))=0$ for $1\leq i<2n$ and $i$ even, and for $i=1$.
+    sketch: >-
+      $\pi_i(\operatorname{SU}(n))\to\pi_i(\operatorname{SU}(n+1))$ is an isomorphism for $i<2n$, since the quotient is the sphere
+      $S^{2n+1}$; Bott's theorem gives the limit.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: so_stable_zero
+    atlas: classical_so
+    title: 'Bott periodicity: $\pi_i(\operatorname{SO}(n))=0$ in the stable range'
+    kind: vanishing
+    where: i >= 1 and i < n - 1 and (i % 8 == 2 or i % 8 == 4 or i % 8 == 5 or i % 8 == 6)
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SO}(n))=0$ for $1\leq i<n-1$ and $i\equiv2,4,5,6\pmod8$.
+    sketch: >-
+      $\pi_i(\operatorname{SO}(n))\to\pi_i(\operatorname{SO}(n+1))$ is an isomorphism for $i<n-1$, since the quotient is the sphere
+      $S^{n}$; Bott's theorem gives the limit.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: sp_stable_zero
+    atlas: classical_sp
+    title: 'Bott periodicity: $\pi_i(\operatorname{Sp}(n))=0$ in the stable range'
+    kind: vanishing
+    where: i >= 1 and i < 4*n + 2 and (i % 8 == 0 or i % 8 == 1 or i % 8 == 2 or i % 8 == 6)
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{Sp}(n))=0$ for $1\leq i<4n+2$ and $i\equiv0,1,2,6\pmod8$.
+    sketch: >-
+      $\pi_i(\operatorname{Sp}(n))\to\pi_i(\operatorname{Sp}(n+1))$ is an isomorphism for $i<4n+2$, since the quotient is the sphere
+      $S^{4n+3}$; Bott's theorem gives the limit.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: so2_circle_zero
+    atlas: classical_so
+    title: $\operatorname{SO}(2)$ is a circle
+    kind: vanishing
+    where: n == 2 and i >= 2
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\operatorname{SO}(2)=S^1$, whose universal covering $\mathbb{R}$ is contractible: $\pi_i(\operatorname{SO}(2))=0$ for $i\geq2$.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§1.1 (v4, p. 2)', note: 'SO(2) ≅ S¹, so π_1 is the integers (there 2-local) and π_i = 0 for i ≥ 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 215)', note: 'R contractible, so π_k(S¹) = 0 for k > 1 and π_1(S¹) ≅ Z'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both read: the preprint in its text layer, the book on the page image of p. 215.
+    added: '2026-12-17'
+  - id: so4_splitting
+    atlas: classical_so
+    title: $\operatorname{SO}(4)$ is $\operatorname{SO}(3)\times S^3$
+    kind: direct_sum
+    where: n == 4 and i >= 2
+    summands:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: i}}
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: i}}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\operatorname{SO}(4)\cong\operatorname{SO}(3)\times S^3$ as spaces, and $S^3\to\operatorname{SO}(3)$ is a covering; so $\pi_i(\operatorname{SO}(4))\cong\pi_i(S^3)\oplus\pi_i(S^3)$ for $i\geq2$.
+    sketch: >-
+      Multiplication of quaternions and of Cayley numbers gives a section of $\operatorname{SO}(n)\to S^{n-1}$ for $n=4,8$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.5 (p. 213)', note: 'S^{n−1} × SO(n − 1) ≅ SO(n), a homeomorphism, for n = 2, 4, 8'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§5.4 (v4, p. 42)', role: confirmation, note: 'SO(4) ≅ SO(3) × S³, SO(8) ≅ SO(7) × S⁷'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        The theorem read on the page image of p. 213, the preprint in its text layer.
+    added: '2026-12-17'
+  - id: so8_splitting
+    atlas: classical_so
+    title: $\operatorname{SO}(8)$ is $\operatorname{SO}(7)\times S^7$
+    kind: direct_sum
+    where: n == 8 and i >= 2
+    summands:
+      - {target: {n: 7}, source: {i: i}}
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: i}}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\operatorname{SO}(8)\cong\operatorname{SO}(7)\times S^7$ as spaces, so $\pi_i(\operatorname{SO}(8))\cong\pi_i(\operatorname{SO}(7))\oplus\pi_i(S^7)$.
+    sketch: >-
+      Multiplication of quaternions and of Cayley numbers gives a section of $\operatorname{SO}(n)\to S^{n-1}$ for $n=4,8$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.5 (p. 213)', note: 'S^{n−1} × SO(n − 1) ≅ SO(n), a homeomorphism, for n = 2, 4, 8'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§5.4 (v4, p. 42)', role: confirmation, note: 'SO(4) ≅ SO(3) × S³, SO(8) ≅ SO(7) × S⁷'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        The theorem read on the page image of p. 213, the preprint in its text layer.
+    added: '2026-12-17'
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -6273,6 +6497,74 @@ map_rules:
         Freudenthal states the surjectivity of the first step himself (p. 301, for even $k$); the step to $\pi^s_n$ by
         `freudenthal_edge` and `freudenthal_iso` and the example for odd $n$ (atlas values) are the atlas's.
     added: '2026-12-07'
+  - id: su2_is_s3
+    title: $\operatorname{SU}(2)$ is $S^3$
+    map: eval_su
+    where: n == 2
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: $\operatorname{SU}(2)\to S^3$, $A\mapsto Ae_1$, is a homeomorphism.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, 6.17 (p. 218); §6 (p. 215): S³ as Sp(1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
+    added: '2026-12-17'
+  - id: sp1_is_s3
+    title: $\operatorname{Sp}(1)$ is $S^3$
+    map: eval_sp
+    where: n == 1
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: $\operatorname{Sp}(1)$ is the group of unit quaternions, the sphere $S^3$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 215): S³ as Sp(1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
+    added: '2026-12-17'
+  - id: spin_cover_sp_iso
+    title: The coverings $\operatorname{Sp}(1)\to\operatorname{SO}(3)$ and $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
+    map: spin_cover_sp
+    where: (n == 1 or n == 2) and i >= 2
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: A covering induces isomorphisms on $\pi_i$ for $i\geq2$, so $\pi_i(\operatorname{Sp}(1))\cong\pi_i(\operatorname{SO}(3))$ and $\pi_i(\operatorname{Sp}(2))\cong\pi_i(\operatorname{SO}(5))$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, 6.17 (p. 218)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
+    added: '2026-12-17'
+  - id: spin_cover_su_iso
+    title: The covering $\operatorname{SU}(4)\to\operatorname{SO}(6)$
+    map: spin_cover_su
+    where: n == 4 and i >= 2
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: A covering induces isomorphisms on $\pi_i$ for $i\geq2$, so $\pi_i(\operatorname{SU}(4))\cong\pi_i(\operatorname{SO}(6))$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, 6.17 (p. 218)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
+    added: '2026-12-17'
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -6330,6 +6622,75 @@ sequences:
       note: Both passages read again for this item on the JSTOR scans.
     added: '2026-12-17'
     localization: {kind: completion, at: 2}
+  - id: su_fibration
+    title: The fibration of $\operatorname{SU}(n)$ over a sphere
+    params: [n, i]
+    where: n >= 3 and i >= 1
+    terms:
+      - {atlas: classical_su, target: {n: n - 1}, source: {i: i}, map: i_*}
+      - {atlas: classical_su, target: {n: n}, source: {i: i}, map: p_*}
+      - {atlas: classical_unstable, target: {n: 2*n - 1}, source: {i: i}, map: \Delta}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the bundle $\operatorname{SU}(n-1)\to\operatorname{SU}(n)\to S^{2n-1}$ is exact.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 216 and 218.
+    added: '2026-12-17'
+  - id: so_fibration
+    title: The fibration of $\operatorname{SO}(n)$ over a sphere
+    params: [n, i]
+    where: n >= 3 and i >= 1
+    terms:
+      - {atlas: classical_so, target: {n: n - 1}, source: {i: i}, map: i_*}
+      - {atlas: classical_so, target: {n: n}, source: {i: i}, map: p_*}
+      - {atlas: classical_unstable, target: {n: n - 1}, source: {i: i}, map: \Delta}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the bundle $\operatorname{SO}(n-1)\to\operatorname{SO}(n)\to S^{n-1}$ is exact.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 216 and 218.
+    added: '2026-12-17'
+  - id: sp_fibration
+    title: The fibration of $\operatorname{Sp}(n)$ over a sphere
+    params: [n, i]
+    where: n >= 2 and i >= 1
+    terms:
+      - {atlas: classical_sp, target: {n: n - 1}, source: {i: i}, map: i_*}
+      - {atlas: classical_sp, target: {n: n}, source: {i: i}, map: p_*}
+      - {atlas: classical_unstable, target: {n: 4*n - 1}, source: {i: i}, map: \Delta}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the bundle $\operatorname{Sp}(n-1)\to\operatorname{Sp}(n)\to S^{4n-1}$ is exact.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 216 and 218.
+    added: '2026-12-17'
 families:
   - id: etale_s1_aspherical
     atlas: etale
@@ -11321,6 +11682,156 @@ families:
     localization:
       kind: rationalization
       note: the groups tensored with $\mathbb{Q}$
+  - id: su_stable_z
+    atlas: classical_su
+    title: 'Bott periodicity: $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ in the stable range'
+    params: [n, i]
+    where: i >= 1 and i < 2*n and (i % 2 == 1 and i >= 3)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: >-
+      $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ for $1\leq i<2n$ and $i\geq3$ odd.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: so_stable_z
+    atlas: classical_so
+    title: 'Bott periodicity: $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ in the stable range'
+    params: [n, i]
+    where: i >= 1 and i < n - 1 and (i % 4 == 3)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: >-
+      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ for $1\leq i<n-1$ and $i\equiv3\pmod4$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: so_stable_z2
+    atlas: classical_so
+    title: 'Bott periodicity: $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ in the stable range'
+    params: [n, i]
+    where: i >= 1 and i < n - 1 and (i % 8 == 0 or i % 8 == 1)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ for $1\leq i<n-1$ and $i\equiv0,1\pmod8$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: sp_stable_z
+    atlas: classical_sp
+    title: 'Bott periodicity: $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ in the stable range'
+    params: [n, i]
+    where: i >= 1 and i < 4*n + 2 and (i % 4 == 3)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: >-
+      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ for $1\leq i<4n+2$ and $i\equiv3\pmod4$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: sp_stable_z2
+    atlas: classical_sp
+    title: 'Bott periodicity: $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ in the stable range'
+    params: [n, i]
+    where: i >= 1 and i < 4*n + 2 and (i % 8 == 4 or i % 8 == 5)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for $1\leq i<4n+2$ and $i\equiv4,5\pmod8$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of the DjVu scan (AMS 1991), pp. 211–218.
+    added: '2026-12-17'
+  - id: so2_circle
+    atlas: classical_so
+    title: $\pi_1(\operatorname{SO}(2))\cong\mathbb{Z}$
+    params: [n, i]
+    where: n == 2 and i == 1
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: $\operatorname{SO}(2)=S^1$, so $\pi_1(\operatorname{SO}(2))\cong\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§1.1 (v4, p. 2)', note: 'SO(2) ≅ S¹; the group is written 2-locally there'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6 (p. 215)', note: 'π_1(S¹) ≅ Z'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both read: the preprint in its text layer, the book on the page image of p. 215.
+    added: '2026-12-17'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

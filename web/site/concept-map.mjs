@@ -9,12 +9,12 @@ import { atlasPath } from "./links.mjs";
 import { ATLAS_BUTTON, valuesIn } from "./console.mjs";
 
 // Unstable atlases in the upper row, stable ones in the lower, stabilization between them; the motivic column
-// realizes to C₂ and to classical, the classical column completes to étale. Built from the data: a map between
+// realizes to C₂ and to classical, the classical column completes to étale; the groups acting on spheres stand above. Built from the data: a map between
 // two atlases becomes an arrow with its label; an atlas without a place here goes to the end of the lower row.
 // Inline on /maps/ and the home page (styled by style.css), and standalone at /assets/atlas-map.svg (own colours).
 const BOX = { w: 170, h: 70 };
 const COLUMNS = [95, 415, 735, 1055];
-const ROWS = [190, 420, 590];
+const ROWS = [350, 580, 750, 50];
 const PLACE = {
   motivic_unstable: [0, 0],
   c2_unstable: [1, 0],
@@ -24,6 +24,9 @@ const PLACE = {
   c2_stable: [1, 1],
   classical_stable: [2, 1],
   eta_periodic: [0, 2],
+  classical_su: [1, 3],
+  classical_so: [2, 3],
+  classical_sp: [3, 3],
 };
 
 /** {atlas: {x, y, row}}, the centre of each box. */
@@ -113,10 +116,13 @@ function arrowShape(e) {
   const dir = Math.sign(b.y - a.y);
   const y1 = a.y + (dir * BOX.h) / 2;
   const y2 = b.y - dir * (BOX.h / 2 + 3);
+  // halfway down; from the groups above nearer to them, clear of the arcs of the upper row
+  const at = a.row === 3 ? 0.3 : 0.5;
+  const [xm, ym] = [a.x + at * (b.x - a.x), y1 + at * (y2 - y1)];
   const labels =
     a.x === b.x
-      ? maps.map((m, i) => [m, a.x + 10, (y1 + y2) / 2 + 5 + 17 * i, "start"]) // stabilization, inverting η: down a column
-      : [[m1, (a.x + b.x) / 2 + 8, (y1 + y2) / 2, "start"]];
+      ? maps.map((m, i) => [m, a.x + 10, ym + 5 + 17 * i, "start"]) // stabilization, inverting η: down a column
+      : [[m1, xm + (b.x < a.x ? 16 : 8), ym, "start"]];
   return { path: `M${a.x},${y1} L${b.x},${y2}`, labels };
 }
 

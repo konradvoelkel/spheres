@@ -1528,6 +1528,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `equivariant_stable` (as built: `c2_stable`) | $\pi^G_V(\mathbb{S})$ | $V\in RO(G)$ | $G$ | Araki–Iriye; Bredon; Landweber |
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
+| `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -2507,6 +2508,27 @@ sequences:
   over different bases, or a shift of an unknown parameter.
 - **Shown** on `/maps/#sequences`. No Lean statement yet.
 - **Data.** James's EHP sequence, integrally for odd $n$ and completed at 2 for every $n$.
+
+### 13.34 The groups acting on spheres (2026-12-17)
+
+The homotopy groups of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ are three atlases beside those of the
+spheres, under a heading of their own, "Groups acting on spheres": each group acts transitively on a sphere, and the fibration
+$G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{SU}$, $\operatorname{Sp}$) ties its homotopy to theirs. The
+atlas stays an atlas of spheres: the title of the site and its counts of "atlases of spheres" do not include them.
+
+- **Kinds** `classical_su`, `classical_so`, `classical_sp`, from one function in `scripts/atlas/kinds.py`: target $n$ (the size of the
+  matrices), source $i$, the group at the identity. One grid, $n$ against $i$; the first window is $i\le15$ with $n\le8$, $17$, $4$.
+- **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$. Two families and a vanishing rule per group.
+- **Maps.** `evaluation` $A\mapsto Ae$ to the sphere $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to
+  $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$, $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and
+  $\operatorname{SU}(4)\to\operatorname{SO}(6)$. A map kind may be defined for some cells only: the coverings exist for these $n$.
+- **Sequences** (§13.33): the fibrations above, one per family of groups.
+- **Direct sums across atlases.** A summand of a rule of kind `direct_sum` may name its `atlas`; without it, it is the rule's own. So
+  $\pi_i(\operatorname{SO}(8))$ is the sum of a cell of $\operatorname{SO}(7)$ and a cell of $S^7$. E023 for an unknown atlas.
+- **Values completed at 2.** Part of the literature gives 2-primary components only; they are entered with
+  `localization: {kind: completion, at: 2}` (§13.11), never as integral groups.
+- **Lean.** `lean/AtlasOfSpheres/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
+- **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

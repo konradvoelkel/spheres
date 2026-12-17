@@ -1,4 +1,5 @@
 // Titles, descriptions and structured data of item pages (SEO audit 2026-12-07).
+import { isGroupAtlas } from "../lib/signs.mjs";
 import { asciiTex, titleWithTail } from "../lib/groups.mjs";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { ORIGIN } from "./config.mjs";
@@ -73,6 +74,7 @@ export function titleParts(it, kind) {
   const t = stemWords(itemTitle(it));
   const words = atlasWords(it.atlas);
   const stable = STABLE_ATLASES.has(it.atlas);
+  const groups = isGroupAtlas(it.atlas) && [`: homotopy groups of the ${words}`, ": homotopy groups"];
   if (kind === "entry" && valueStmt(it)) {
     // the item's title after the statement, without the group it names again ("the motivic stable group π₁,₀(𝟙) over ℝ"),
     // and the localization in the statement only where the title does not say it ("2-completed", "at the prime 2")
@@ -83,6 +85,7 @@ export function titleParts(it, kind) {
       "",
     );
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
+    if (!rest && groups) return [stmt, groups];
     if (!rest) return [stmt, [`: a ${words} homotopy group`, ...(stable ? [`: ${words} stem`] : [])]];
     if (rest.startsWith(",")) return [stmt + rest, []];
     return [`${stmt}${/^(over|in|for|at) /.test(rest) ? "" : ":"} ${rest}`, []];
@@ -91,9 +94,10 @@ export function titleParts(it, kind) {
   // "stems"
   if (kind === "table") {
     if (KEYWORD.test(t)) return [t, []];
-    return [t, [`: table of ${words} homotopy groups`, ": table"]];
+    return [t, [groups ? ": table of homotopy groups" : `: table of ${words} homotopy groups`, ": table"]];
   }
   if (/homotopy group/i.test(t)) return [t, []];
+  if (groups) return [t, groups];
   return [t, [`: ${words} homotopy groups`, ...(stable ? [`: ${words} stems`] : [])]];
 }
 function seoTitle(it, kind, room = 70) {

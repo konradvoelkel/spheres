@@ -33,7 +33,7 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> Findings:
     for i, r in items(d, "rules"):
         if r.get("atlas") in A.atlases:
             yield from _rule_expressions(
-                r, KINDS[A.kind(r["atlas"])], ("rules", i)
+                A, r, KINDS[A.kind(r["atlas"])], ("rules", i)
             )
     for i, r in items(d, "map_rules"):
         m = A.maps.get(r.get("map") or "")
@@ -102,7 +102,9 @@ def _sequence_expressions(A: Atlas, q: dict[str, Any], P: Path) -> Findings:
         )
 
 
-def _rule_expressions(r: dict[str, Any], k: Kind, P: Path) -> Findings:
+def _rule_expressions(
+    A: Atlas, r: dict[str, Any], k: Kind, P: Path
+) -> Findings:
     kind = r.get("kind")
     if r.get("where") or kind != "base_change":
         names = k.source if kind == "isomorphism" else k.vanishing_names
@@ -123,14 +125,23 @@ def _rule_expressions(r: dict[str, Any], k: Kind, P: Path) -> Findings:
         )
     elif kind == "direct_sum":
         for j, summand in enumerate(r["summands"]):
-            yield from _summand(summand, k, (*P, "summands", j))
+            at = summand.get("atlas") or r["atlas"]
+            if A.kind(at) not in KINDS:
+                yield Finding(
+                    "E023", f"unknown atlas {at!r}", (*P, "summands", j)
+                )
+                continue
+            yield from _summand(
+                summand, KINDS[A.kind(at)], k, (*P, "summands", j)
+            )
     if kind == "isomorphism" and len(r.get("between") or []) != 2:
         yield Finding(
             "E050", "isomorphism rule needs `between` with two spheres", P
         )
 
 
-def _summand(x: dict[str, Any], k: Kind, P: Path) -> Findings:
+def _summand(x: dict[str, Any], k: Kind, own: Kind, P: Path) -> Findings:
+    """A summand: the indices of its kind `k`, as expressions in the coordinates of the rule's `own` kind."""
     target, source = x.get("target") or {}, x.get("source") or {}
     if set(target) != set(k.target) or set(source) != set(k.source):
         yield Finding(
@@ -141,7 +152,7 @@ def _summand(x: dict[str, Any], k: Kind, P: Path) -> Findings:
         return
     for side, indices in (("target", target), ("source", source)):
         for key, src in indices.items():
-            yield from _compiles(src, k.vanishing_names, (*P, side, key))
+            yield from _compiles(src, own.vanishing_names, (*P, side, key))
 
 
 def _exponent(ex: dict[str, Any], k: Kind, P: Path) -> Findings:

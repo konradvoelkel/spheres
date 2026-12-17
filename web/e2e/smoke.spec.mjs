@@ -23,10 +23,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(8);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(11);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(8);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(11);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -450,7 +450,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(8);
+  expect(ds.hasPart.length).toBe(11);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);
@@ -523,7 +523,7 @@ test(
       titles.filter((t) => t.includes("…")),
       "a title cut with an ellipsis",
     ).toEqual([]);
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(160);
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(165);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut
@@ -1389,7 +1389,7 @@ test(
     ]) {
       await np.setViewportSize(vp);
       for (const n of await np.locator("nav.lcars [data-js]").all()) await expect(n).toBeHidden();
-      await expect(np.locator("nav.lcars .lc-row:not([data-js])")).toBeVisible();
+      await expect(np.locator("nav.lcars .lc-row:not([data-js])").first()).toBeVisible();
     }
     await nojs.close();
   },

@@ -4580,3 +4580,18 @@ source when its table was entered, and the locators are those of these checks. P
 |---|---|---|---|
 | Mahowald 1982 (JSTOR scan) | §1 (p. 65) | after James: $S^n\to\Omega S^{n+1}\to\Omega S^{2n+1}$ is a fibration when localized at 2; the maps are called $E$, $H$, the boundary $P$ | `james_ehp_2` |
 | James 1957 (JSTOR scan) | §1 (p. 74), Theorems (1.1), (1.2) | the suspension sequence is the exact sequence of the triad; $h$ to $\pi_{r+1}(S^{2n+1})$ is an isomorphism for odd $n$, kernel and cokernel of odd order for even $n$ | `james_ehp_odd`, `james_ehp_2` |
+
+## Log, 2026-12-17 (Claude, the classical groups: stable range, fibrations, products)
+
+Mimura–Toda 1991 was read on the page images of a DjVu scan (SHA-256 `bb177956ba6195c1`; no text layer used), pp. 210–221; Yang et al. 2026 in
+the text layer of arXiv:2610.28447v4.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura–Toda 1991, Ch. IV | Theorem 6.2, Table 4.1 (p. 212), with p. 211 | the homotopy of U, O, Sp has period 2, 8, 8; the table of one period; SO and SU differ from O and U in degrees 0 and 1 only | `su_stable_zero`, `su_stable_z`, `so_stable_zero`, `so_stable_z`, `so_stable_z2`, `sp_stable_zero`, `sp_stable_z`, `sp_stable_z2` |
+| Mimura–Toda 1991, Ch. IV | (6.11) (p. 216) | $\pi_k(G(n))\cong\pi_k(G)$ for $k<d(n+1)-2$, $d=1,2,4$ for SO, SU, Sp | the same |
+| Mimura–Toda 1991, Ch. IV | Theorem 6.5 (p. 213) | $S^{n-1}\times\operatorname{SO}(n-1)\cong\operatorname{SO}(n)$ for $n=2,4,8$ | `so4_splitting`, `so8_splitting` |
+| Mimura–Toda 1991, Ch. IV | p. 215 | $\pi_1(S^1)\cong\mathbb{Z}$, the higher groups vanish since $\mathbb{R}$ is contractible; $S^3$ is $\operatorname{Sp}(1)$ | `so2_circle`, `so2_circle_zero`, `su2_is_s3`, `sp1_is_s3` |
+| Mimura–Toda 1991, Ch. IV | (6.12) (p. 216); proof of Corollary 6.14 (p. 218) | the homotopy sequence of $G(n)\to G(n+1)\to S^{d(n+1)-1}$ | `eval_su`, `eval_so`, `eval_sp`, `su_fibration`, `so_fibration`, `sp_fibration` |
+| Mimura–Toda 1991, Ch. IV | 6.17 (p. 218) | for $k>1$ the groups $\pi_k$ of Sp(1), SU(2), SO(3) agree, of Sp(2) and SO(5), of SU(4) and SO(6) | `su2_is_s3`, `spin_cover_sp`, `spin_cover_su`, `spin_cover_sp_iso`, `spin_cover_su_iso` |
+| Yang et al. 2026 (v4) | §5.3 (p. 41), §5.4 (p. 42), §1.1 (p. 2) | J as the map $\operatorname{SO}(n)\to\Omega^nS^n$ up to translation and sign; the two products; $\operatorname{SO}(2)\cong S^1$ | `j_homomorphism`, `so4_splitting`, `so8_splitting`, `so2_circle` |
