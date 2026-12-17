@@ -223,19 +223,8 @@ nav.lcars .board > .lc span + span {
     display: none;
   }
 } /* the line that folds the console says it */
-/* the legend link and the preview's status share the last line (one line less above the grid) */
 nav.lcars .lc-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
   padding-left: 4.5rem;
-}
-nav.lcars .lc-status {
-  margin: 0;
-  min-height: 1.2rem;
-  flex: 1 1 20rem;
-  color: var(--muted);
-  font-size: 0.8rem;
 }
 nav.lcars .lc-legend {
   margin: 0;

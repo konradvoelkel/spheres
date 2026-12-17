@@ -113,13 +113,16 @@ class Keys:
 
 
 def parse_index(s: str) -> str | None:
-    """'p=3,q=2' -> JSON object string; None if empty or malformed."""
+    """'p=3,q=2' -> JSON object string; None if empty or malformed. A size n may be 'inf' (the stable group)."""
     s = (s or "").strip()
     if not s:
         return None
-    out = {}
+    out: dict[str, int | str] = {}
     for part in s.split(","):
         k, _, v = part.strip().partition("=")
+        if (k.strip(), v.strip()) == ("n", "inf"):
+            out["n"] = "inf"
+            continue
         if not re.fullmatch(r"[a-z][a-z0-9]?", k.strip()) or not re.fullmatch(
             r"-?\d{1,3}", v.strip()
         ):

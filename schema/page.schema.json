@@ -18,7 +18,7 @@
     "items": { "type": "string", "format": "uri", "description": "/atlas.json, where every id here is defined." },
     "page": { "type": "string", "format": "uri", "description": "The page this is the data of." },
     "kind": {
-      "enum": ["entry", "family", "table", "rule", "technique", "maps", "problems", "references", "notes", "errata", "techniques", "efforts", "tables"]
+      "enum": ["entry", "family", "table", "rule", "technique", "maps", "problems", "references", "notes", "errata", "techniques", "efforts", "tables", "progress"]
     },
     "item": { "type": "object", "required": ["id"], "description": "entry, family, table, rule: the item as in /atlas.json; technique: its entry in vocabularies.techniques." },
     "used_by": {
@@ -36,7 +36,8 @@
         }
       }
     },
-    "list": { "type": "array", "items": { "type": "object" }, "description": "A list page: its objects as in /atlas.json." },
+    "list": { "type": "array", "items": { "type": "object" }, "description": "A list page: its objects as in /atlas.json. progress: one record per atlas (goal, why, groups, wholly_known, no_gap_to, counts by letter, axes, rows); a row is its coordinates, its first column and one letter per column, with the first of the axes as the column (the third of four)." },
+    "letters": { "type": "object", "additionalProperties": { "type": "string" }, "description": "progress: what each letter says about a group, best first." },
     "maps": { "type": "array", "items": { "type": "object" }, "description": "maps: the maps between the atlases (vocabularies.maps); list holds their map rules." },
     "sequences": { "type": "array", "items": { "type": "object" }, "description": "maps: the exact sequences between cells, as in /atlas.json." },
     "categories": { "type": "array", "items": { "type": "object" }, "description": "techniques: the categories." },

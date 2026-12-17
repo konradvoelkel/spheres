@@ -58,7 +58,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   expect(w.errors).toEqual([]);
 });
 
-test("console: hovering an atlas previews it; no wild-guess button, the guess is in the drawer of an open cell", async ({
+test("console: no wild-guess button, the guess is in the drawer of an open cell", async ({
   page,
   baseURL,
 }) => {
@@ -66,13 +66,6 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await page.goto("/classical-unstable/");
   const grid = page.locator("#grid");
   await expect(grid.locator("caption")).toContainText("Showing groups");
-  await page.locator('nav.lcars a[data-atlas="motivic_stable"]').hover();
-  await expect(grid).toHaveClass(/preview/);
-  await expect(grid.locator("caption")).toContainText("Preview of Motivic, stable");
-  await expect(page.locator(".atlas-heading")).toContainText("Preview"); // the heading names the previewed atlas
-  await expect(page.locator("#lc-status")).toContainText("Click to open");
-  await page.locator("p.lede").hover();
-  await expect(grid).not.toHaveClass(/preview/);
   await expect(page.locator(".atlas-heading")).toHaveText("Table of classical unstable homotopy groups of spheres");
   // Konrad, 2026-12-07: the hover-only "Wild guesses" button is gone; an open cell's drawer ends with its wild guess
   await expect(page.locator("nav.lcars [data-guess]")).toHaveCount(0);
@@ -144,6 +137,18 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
     "pi_3_2_of_s_2_1",
   );
   expect(w.errors).toEqual([]);
+});
+
+test("the stable groups: the row ∞, a cell's address, the stable J and the inclusions", async ({ page, baseURL }) => {
+  await page.goto(`${baseURL}/so/#cell=inf_3`);
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toContainText("n = ∞");
+  await expect(drawer.locator("section.links h3")).toHaveText(["In other atlases", "In this atlas"]);
+  await expect(drawer).toContainText("surjective by J on the stable group SO");
+  await expect(page.locator("#grid tbody th").first()).toHaveText("∞");
+  // the first link back is to the smallest size in the stable range, π₃(SO(5))
+  await drawer.locator('a[href*="#cell=5_3"]').first().click();
+  await expect(drawer).toContainText("n = 5");
 });
 
 test("the drawer of stem 19 explains 264, and the notes page lists the note", async ({ page, baseURL }) => {
@@ -713,6 +718,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   await expect(d.locator("section.links > h4")).toHaveText([
     "Motivic, stable",
     "C₂-equivariant, stable",
+    "Rotation groups",
     "Classical, unstable",
   ]);
   const more = d.locator("section.links > details.more").first();
@@ -1017,12 +1023,9 @@ test("a selected cell stays framed, and the console opens the corresponding cell
   await expect(page.locator("#grid td.selected")).toHaveCount(1);
   await expect(page.locator("#grid td.selected button")).toContainText("Z/12");
   await expect(page.locator("#grid td.selected button")).toBeFocused();
-  // complex realization: pi_{6,4}(S^{3,2}) over C -> pi_6(S^3), outlined in the preview, opened on click
+  // complex realization: pi_{6,4}(S^{3,2}) over C -> pi_6(S^3), opened on click
   const cu = page.locator('nav.lcars a[data-atlas="classical_unstable"]');
   await expect(cu).toHaveAttribute("href", "/classical-unstable/#sel=3_6&from=motivic_unstable:3.2_6.4");
-  await cu.hover();
-  await expect(page.locator("#grid.preview td.selected")).toHaveCount(1);
-  await expect(page.locator("#lc-status")).toContainText("Complex realization");
   await cu.click();
   await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /n = 3: Z\/12/);
   await expect(page.locator("#drawer")).toBeHidden();
@@ -1360,10 +1363,9 @@ test(
       await expect(page.locator("html[data-grid=ready]")).toHaveCount(1);
       await expect(page.locator("#grid button.cell").first()).toBeVisible();
     }
-    const grids = [...new Set(modules.filter((m) => !/\/preview\./.test(m)))];
+    const grids = [...new Set(modules)];
     expect(grids).toHaveLength(1);
     expect(grids[0]).toMatch(/^\/assets\/data\/classical-unstable\.[0-9a-f]{12}\.js$/);
-    expect(modules.some((m) => /^\/assets\/data\/preview\.[0-9a-f]{12}\.js$/.test(m))).toBeTruthy();
     // simple values are plain HTML in KaTeX's fonts, no KaTeX markup
     const cell = page.locator("#grid button.cell .katex").first();
     await expect(cell).toHaveClass(/ktx/);
@@ -2034,7 +2036,7 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
 
 // SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the
 // first screen, the sentence that says what the table gives stands above the console, the filters are folded under the
-// grid; on a phone /lean/'s heading is in the first screen. The stable stems are one row, as the preview shows them
+// grid; on a phone /lean/'s heading is in the first screen. The stable stems are one row
 // (Konrad, 2026-12-08: rows of ten were confusing).
 test("answer before controls: grid in the first screen, answer above the console, filters folded, stems in one row", async ({
   browser,
@@ -2059,18 +2061,9 @@ test("answer before controls: grid in the first screen, answer above the console
     await expect(page.locator("details#filters"), path).not.toHaveAttribute("open", "");
     expect(await top("details#filters"), path).toBeGreaterThan(await top(".gridwrap"));
   }
-  // /classical-stable/: one row of stems, as in the console's preview of it from another atlas
+  // /classical-stable/: one row of stems
   await expect(page.locator("#grid tbody tr")).toHaveCount(1);
   await expect(page.locator("#grid thead th").nth(2)).toHaveText("0");
-  await page.goto("/classical-unstable/");
-  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
-  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().hover();
-  await expect(page.locator("#grid.preview")).toHaveCount(1);
-  const rowsPreview = await page.locator("#grid tbody tr").count();
-  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().click();
-  await expect(page).toHaveURL(/\/classical-stable\//);
-  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
-  expect(await page.locator("#grid tbody tr").count()).toBe(rowsPreview);
   await page.locator("details#filters > summary").click();
   await expect(page.locator("form#controls")).toBeVisible();
   await page.goto("/lean/");
@@ -2303,6 +2296,42 @@ test("light or dark: the header's button switches, remembers, and follows the sy
   await ctx.close();
 });
 
+test("progress: a bar per atlas, every group on demand, and what stands under the pointer", async ({
+  page,
+  baseURL,
+  browser,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/progress/");
+  const { list } = await (await page.request.get("/data/progress.json")).json();
+  await expect(page.locator(".pg-bar")).toHaveCount(list.length);
+  const tip = page.locator("#pg-tip");
+  await page.locator("#classical_stable .pg-bar").hover({ position: { x: 1, y: 10 } });
+  await expect(tip).toHaveText("π0sproved in Lean");
+  const squares = page.locator("#classical_su .pg-squares");
+  await expect(squares).toBeHidden();
+  await page.locator("#classical_su summary").click();
+  await squares.hover({ position: { x: 2, y: 2 } });
+  await expect(tip).toHaveText("π3(SU(2))proved in Lean");
+  await page.mouse.move(2, 2);
+  await expect(tip).toBeHidden();
+  for (const path of ["/", "/news/"]) {
+    await page.goto(path);
+    await expect(page.locator('main a[href="/progress/"]').last()).toBeVisible();
+  }
+  await expect(page.locator(".lean-graph svg")).toBeVisible();
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+  // without JavaScript the squares open too, and the page never gets wider than a phone
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 }, baseURL });
+  const plain = await ctx.newPage();
+  await plain.goto("/progress/");
+  await plain.locator("#classical_su summary").click();
+  await expect(plain.locator("#classical_su .pg-squares")).toBeVisible();
+  expect(await plain.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+  await ctx.close();
+});
+
 test("the console's buttons share one rounding, the atlases' plates too (Konrad, 2026-12-16)", async ({ page }) => {
   await page.goto("/");
   const radii = await page
@@ -2339,6 +2368,7 @@ test(
       ["/refs/", "References", "References"],
       ["/conventions/", "About", "Conventions"],
       ["/data/", "About", "Data"],
+      ["/progress/", "About", "Progress"],
       ["/news/", "About", "What's new"],
     ]) {
       await page.goto(path);
@@ -2383,7 +2413,7 @@ test("the head names every module the page loads, so that none waits for another
   const named = await page.$$eval("head link[rel=modulepreload], script[src]", (es) =>
     es.map((e) => e.getAttribute("href") ?? e.getAttribute("src")),
   );
-  expect(loaded.filter((f) => !named.includes(f) && !f.includes("/data/preview."))).toEqual([]);
+  expect(loaded.filter((f) => !named.includes(f))).toEqual([]);
   expect(new Set(loaded).size).toBe(loaded.length); // each once
 });
 

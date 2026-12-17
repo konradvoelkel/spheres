@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_cells
 import export_pages
-from atlas import domain, lean_report
+from atlas import domain, lean_report, progress
 from atlas import lean as leanmod
 from atlas import terms as T
 from atlas.candidates import (
@@ -44,7 +44,16 @@ from atlas.candidates import (
 from atlas.coefficients import fg_form
 from atlas.compare import cell_resolver
 from atlas.expr import ExprError
-from atlas.kinds import KINDS, Idx, Kind, cell_key, transform
+from atlas.kinds import (
+    GROUPS,
+    INFTY,
+    KINDS,
+    Idx,
+    Kind,
+    cell_key,
+    shown_indices,
+    transform,
+)
 from atlas.model import Atlas, levels_of
 from validate_atlas import validate
 
@@ -504,13 +513,17 @@ def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
                 }
             )
     # first the maps with a property, then those to a value that is known and not 0
-    for lk in links.values():
+    for (aid, _), lk in links.items():
         lk.sort(
             key=lambda x: (
                 not x["props"],
                 x["value"] in (None, "0"),
                 x["dir"],
                 x["map"],
+                # into a stable group: the smallest size first
+                x["target"]["n"]
+                if x["target"].get("n") != "inf" and x["atlas"] == aid
+                else 0,
                 x["group_tex"],
             )
         )
@@ -538,7 +551,7 @@ def cell_place(A: Atlas, aid: str, t: Idx, s: Idx) -> dict[str, Any]:
     """Where a cell is: its indices, its group as TeX and its page."""
     kind = A.kind(aid)
     return {
-        "target": t,
+        "target": shown_indices(t),
         "source": s,
         "group_tex": KINDS[kind].group_tex(t, s),
         "page": page_key(kind, t),
@@ -631,15 +644,24 @@ def atlas_grid(
     K = KINDS[kind]
     pages: dict[str, dict[str, Any]] = {}
     cells = []
+    # the row n = ∞ stands above the largest size
+    top = int(A.atlases[aid]["display"].get("n_max", 0)) + 1
+
+    def at(x: int) -> int:
+        return top if x == INFTY else x
+
     for t, s in A.window(aid):
         key = cell_key(t, s)
         cands, view = cell_values(A, table, aid, key, resolver)
         coords = K.coords(t, s)
         cell = {
-            "target": t,
+            "target": shown_indices(t),
             "source": s,
-            "coords": coords,
-            "xy": {m: [coords[x], coords[y]] for m, (x, y) in K.modes.items()},
+            "coords": shown_indices(coords),
+            "xy": {
+                m: [at(coords[x]), at(coords[y])]
+                for m, (x, y) in K.modes.items()
+            },
             "cands": [c.to_json() for c in cands],
             "view": view,
             "links": links.get((aid, key), []),
@@ -666,7 +688,11 @@ def atlas_grid(
         "mode_labels": {m: list(v) for m, v in K.mode_labels.items()},
         "levels": list(levels_of(kind)),
         "ranges": ranges(K, cells),
-        **({"row_names": K.row_names} if K.row_names else {}),
+        **(
+            {"row_names": K.row_names or {top: "∞"}}
+            if K.row_names or kind in GROUPS
+            else {}
+        ),
         "pages": list(pages.values()),
         "target_keys": list(K.target),
         "source_keys": list(K.source),
@@ -706,7 +732,7 @@ def entry_record(
 def family_record(A: Atlas, f: dict[str, Any]) -> dict[str, Any]:
     cells = [
         {
-            "target": c.target,
+            "target": shown_indices(c.target),
             "source": c.source,
             "latex": c.latex,
             "page": page_key(A.kind(f["atlas"]), c.target),
@@ -959,7 +985,10 @@ def fit_windows(
 
 
 def write_data_files(
-    out: Path, bundle: dict[str, Any], plain: dict[str, Any]
+    out: Path,
+    bundle: dict[str, Any],
+    plain: dict[str, Any],
+    goals: list[dict[str, Any]],
 ) -> None:
     """The cells as data (/data/, research/archive/data-api.md): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
@@ -976,7 +1005,7 @@ def write_data_files(
     cells = export_cells.documents(bundle, plain, header, pages)
     files = {
         **{name: export_cells.render(*doc) for name, doc in cells.items()},
-        **export_pages.documents(bundle, plain, header, pages),
+        **export_pages.documents(bundle, plain, header, pages, goals),
     }
     for name, text in files.items():
         (out / name).parent.mkdir(parents=True, exist_ok=True)
@@ -1033,10 +1062,15 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    write_data_files(args.data_out or args.out.with_name("data"), bundle, plain)
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")
     rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
+    write_data_files(
+        args.data_out or args.out.with_name("data"),
+        bundle,
+        plain,
+        progress.report(plain, rep),
+    )
     for c in rep["companions"]:
         if c["unknown"]:
             print(

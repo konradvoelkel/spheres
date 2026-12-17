@@ -4,8 +4,8 @@ import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
 import { inline, tex } from "../lib/md.mjs";
 import { afterParen, leanProved, propLabel } from "./badges.mjs";
-import { atlases, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
-import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK, PREVIEW_XY } from "./console.mjs";
+import { atlases, B, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
+import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { openPath, pageUrl } from "./links.mjs";
@@ -39,6 +39,8 @@ const STMT_AT = new Map(
     .map((s) => [`${s.item}|${cellId(s.cell.target || {}, s.cell.source || {}, atlases[s.atlas])}`, s]),
 );
 export function leanOf(a, c, cand) {
+  // the statements are about the groups of matrices of a size n; the stable group is not one of them
+  if (Object.values(c.target || {}).includes("inf")) return {};
   const s = STMT_AT.get(`${cand.origin_id}|${cellId(c.target || {}, c.source || {}, a)}`);
   if (s) return s.audit === "proved" ? { lq: leanAnchor(s.key) } : {};
   const own = !cand.via && !["transport", "rule_iso", "rule_sum"].includes(cand.origin);
@@ -85,7 +87,7 @@ export function coordsOf(a, c) {
   const fmt = (ks) =>
     ks
       .filter((k) => k in c.coords)
-      .map((k) => `${k} = ${c.coords[k]}`)
+      .map((k) => `${k} = ${c.coords[k] === "inf" ? "∞" : c.coords[k]}`)
       .join(", ");
   const rest = Object.keys(c.coords)
     .filter((k) => !own.includes(k) && k !== "row" && k !== "group")
@@ -232,12 +234,11 @@ class GridData {
       ...(l.value && l.value_localization ? { vl: locMark(l.value_localization) } : {}),
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       // for the corresponding cell when the reader switches atlas (grid-core.js correspond): target atlas, map rank,
-      // the base of this atlas the map starts from, and the place in the target's preview
+      // the base of this atlas the map starts from
       to: l.atlas,
       r: MAP_RANK(l.map),
       ab: l.dir === "out" ? l.at_base || null : null,
       ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
-      pv: PREVIEW_XY.get(`${l.atlas}#${id}`) || null,
       // [what is known, by which item]: the drawer names the item by its title (D.items), the id only in the tooltip
       props: (l.props || []).map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]),
     };
@@ -299,6 +300,8 @@ export function gridData(a, pg) {
     items: allItems,
     bases: a.bases,
     defaultBase: defaultBase(a),
+    // the bases of every atlas, for the links into it (cell-links.js linkUrl)
+    atlases: Object.fromEntries(B.atlases.map((o) => [o.id, { bases: o.bases, defaultBase: defaultBase(o) }])),
     levels: a.levels,
     modes: a.modes,
     ranges: pg.ranges || a.ranges,

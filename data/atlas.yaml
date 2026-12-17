@@ -77,7 +77,7 @@ atlases:
     path: su
     description: >-
       Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
-      $\operatorname{U}(n)$.
+      $\operatorname{U}(n)$. The row $n=\infty$ is the stable group $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$.
     bases: [integral, two_primary]
     display: {n_min: 2, n_max: 12, i_min: 1, i_max: 23}
   - id: classical_so
@@ -86,14 +86,16 @@ atlases:
     path: so
     description: >-
       Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
-      $\operatorname{Spin}(n)$.
+      $\operatorname{Spin}(n)$. The row $n=\infty$ is the stable group $\operatorname{SO}=\bigcup_n\operatorname{SO}(n)$.
     bases: [integral, two_primary]
     display: {n_min: 2, n_max: 25, i_min: 1, i_max: 23}
   - id: classical_sp
     label: Symplectic groups
     kind: classical_sp
     path: sp
-    description: Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity.
+    description: >-
+      Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity. The row $n=\infty$ is the stable
+      group $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$.
     bases: [integral]
     display: {n_min: 1, n_max: 6, i_min: 1, i_max: 23}
   - id: exceptional
@@ -1051,6 +1053,54 @@ vocabularies:
       description: >-
         $J\colon\pi_i(\operatorname{SO}(n))\to\pi_{i+n}(S^n)$: a rotation of $\mathbb{R}^n$ acts on $S^n=\mathbb{R}^n\cup\{\infty\}$.
       citations: [{ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '§5.3 (v4, p. 41)', note: 'J, due to G. W. Whitehead, as the map SO(n) → Ωⁿ Sⁿ up to translation and sign'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: stab_su
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: classical_su
+      to: classical_su
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi_i(\operatorname{SU}(n))\to\pi_i(\operatorname{SU})$, induced by the inclusion into the union
+        $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$, the row $n=\infty$.
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV, (6.11) and (6.12) (p. 216)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: stab_so
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: classical_so
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi_i(\operatorname{SO}(n))\to\pi_i(\operatorname{SO})$, induced by the inclusion into the union
+        $\operatorname{SO}=\bigcup_n\operatorname{SO}(n)$, the row $n=\infty$.
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV, (6.11) and (6.12) (p. 216)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: stab_sp
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: classical_sp
+      to: classical_sp
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\pi_i(\operatorname{Sp}(n))\to\pi_i(\operatorname{Sp})$, induced by the inclusion into the union
+        $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$, the row $n=\infty$.
+      citations: [{ref: MimuraToda1991, locator: 'Ch. IV, (6.11) and (6.12) (p. 216)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: j_stable
+      label: J-homomorphism
+      kind: stable_j_homomorphism
+      from: classical_so
+      to: classical_stable
+      requires_property: null
+      to_base: integral
+      description: >-
+        $J\colon\pi_i(\operatorname{SO})\to\pi^s_i$, the limit of the maps $\pi_i(\operatorname{SO}(n))\to\pi_{i+n}(S^n)$; it starts
+        from the row $n=\infty$.
+      citations: [{ref: Adams1966, locator: '§1 (p. 21)', note: 'the stable J-homomorphism J: π_r(SO) → π^S_r'}]
       verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
     - id: spin_cover_sp
       label: Spin covering
@@ -5197,7 +5247,7 @@ rules:
     base: {id: integral}
     status: proved
     statement: >-
-      $\pi_i(\operatorname{SU}(n))=0$ for $1\leq i<2n$ and $i$ even, and for $i=1$.
+      $\pi_i(\operatorname{SU}(n))=0$ for $1\leq i<2n$ and $i$ even, and for $i=1$. The stable group, $n=\infty$, is included.
     sketch: >-
       $\pi_i(\operatorname{SU}(n))\to\pi_i(\operatorname{SU}(n+1))$ is an isomorphism for $i<2n$, since the quotient is the sphere
       $S^{2n+1}$; Bott's theorem gives the limit.
@@ -5220,7 +5270,7 @@ rules:
     base: {id: integral}
     status: proved
     statement: >-
-      $\pi_i(\operatorname{SO}(n))=0$ for $1\leq i<n-1$ and $i\equiv2,4,5,6\pmod8$.
+      $\pi_i(\operatorname{SO}(n))=0$ for $1\leq i<n-1$ and $i\equiv2,4,5,6\pmod8$. The stable group, $n=\infty$, is included.
     sketch: >-
       $\pi_i(\operatorname{SO}(n))\to\pi_i(\operatorname{SO}(n+1))$ is an isomorphism for $i<n-1$, since the quotient is the sphere
       $S^{n}$; Bott's theorem gives the limit.
@@ -5243,7 +5293,7 @@ rules:
     base: {id: integral}
     status: proved
     statement: >-
-      $\pi_i(\operatorname{Sp}(n))=0$ for $1\leq i<4n+2$ and $i\equiv0,1,2,6\pmod8$.
+      $\pi_i(\operatorname{Sp}(n))=0$ for $1\leq i<4n+2$ and $i\equiv0,1,2,6\pmod8$. The stable group, $n=\infty$, is included.
     sketch: >-
       $\pi_i(\operatorname{Sp}(n))\to\pi_i(\operatorname{Sp}(n+1))$ is an isomorphism for $i<4n+2$, since the quotient is the sphere
       $S^{4n+3}$; Bott's theorem gives the limit.
@@ -6735,7 +6785,7 @@ map_rules:
         Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
     added: '2026-12-17'
   - id: j_stable_injective
-    title: The stable J-homomorphism is one-to-one in degrees 0 and 1 mod 8 (Adams)
+    title: J on $\operatorname{SO}(n)$ in the stable range is one-to-one in degrees 0 and 1 mod 8 (Adams)
     map: j_homomorphism
     where: i >= 1 and n >= i + 2 and (i % 8 == 0 or i % 8 == 1)
     property: injective
@@ -6775,6 +6825,156 @@ map_rules:
         Adams, pp. 21–22, read on the page images of the journal version. He states the theorems for
         $J\colon\pi_i(\operatorname{SO})\to\pi^s_i$; both groups are stable for $n\geq i+2$, and the comparison with the orders of the
         stems is the atlas's.
+    added: '2026-12-17'
+  - id: stab_su_iso
+    title: Stable range of $\pi_i(\operatorname{SU}(n))$
+    map: stab_su
+    where: i < 2*n
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{SU}(n))\to\pi_i(\operatorname{SU})$ is an isomorphism for $i<2n$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.11) (p. 216)', note: 'i_*: π_k(G(n)) ≅ π_k(G) for k < d(n + 1) − 2, here d = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216.
+    added: '2026-12-17'
+  - id: stab_su_edge
+    title: Edge of the stable range of $\pi_i(\operatorname{SU}(n))$
+    map: stab_su
+    where: i == 2*n
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{SU}(n))\to\pi_i(\operatorname{SU})$ is onto for $i=2n$.
+    sketch: >-
+      In the exact sequence of $G(n)\to G(N)\to G(N)/G(n)$, $N$ large, the next group is $\pi_i(G(N)/G(n))$, and the quotient is
+      $i$-connected.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.12) and the line after it (p. 216)', note: 'the exact sequence; G(N)/G(n) is (d(n + 1) − 2)-connected, here d = 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216; the book does not state the consequence for the edge.
+    added: '2026-12-17'
+  - id: stab_so_iso
+    title: Stable range of $\pi_i(\operatorname{SO}(n))$
+    map: stab_so
+    where: i < n - 1
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{SO}(n))\to\pi_i(\operatorname{SO})$ is an isomorphism for $i<n-1$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.11) (p. 216)', note: 'i_*: π_k(G(n)) ≅ π_k(G) for k < d(n + 1) − 2, here d = 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216.
+    added: '2026-12-17'
+  - id: stab_so_edge
+    title: Edge of the stable range of $\pi_i(\operatorname{SO}(n))$
+    map: stab_so
+    where: i == n - 1
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{SO}(n))\to\pi_i(\operatorname{SO})$ is onto for $i=n-1$.
+    sketch: >-
+      In the exact sequence of $G(n)\to G(N)\to G(N)/G(n)$, $N$ large, the next group is $\pi_i(G(N)/G(n))$, and the quotient is
+      $i$-connected.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.12) and the line after it (p. 216)', note: 'the exact sequence; G(N)/G(n) is (d(n + 1) − 2)-connected, here d = 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216; the book does not state the consequence for the edge.
+    added: '2026-12-17'
+  - id: stab_sp_iso
+    title: Stable range of $\pi_i(\operatorname{Sp}(n))$
+    map: stab_sp
+    where: i < 4*n + 2
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{Sp}(n))\to\pi_i(\operatorname{Sp})$ is an isomorphism for $i<4n+2$.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.11) (p. 216)', note: 'i_*: π_k(G(n)) ≅ π_k(G) for k < d(n + 1) − 2, here d = 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216.
+    added: '2026-12-17'
+  - id: stab_sp_edge
+    title: Edge of the stable range of $\pi_i(\operatorname{Sp}(n))$
+    map: stab_sp
+    where: i == 4*n + 2
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(\operatorname{Sp}(n))\to\pi_i(\operatorname{Sp})$ is onto for $i=4n+2$.
+    sketch: >-
+      In the exact sequence of $G(n)\to G(N)\to G(N)/G(n)$, $N$ large, the next group is $\pi_i(G(N)/G(n))$, and the quotient is
+      $i$-connected.
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, (6.12) and the line after it (p. 216)', note: 'the exact sequence; G(N)/G(n) is (d(n + 1) − 2)-connected, here d = 4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image of the DjVu scan (AMS 1991), p. 216; the book does not state the consequence for the edge.
+    added: '2026-12-17'
+  - id: j_so_injective
+    title: J on the stable group $\operatorname{SO}$ is one-to-one in degrees 0 and 1 mod 8 (Adams)
+    map: j_stable
+    where: i >= 1 and (i % 8 == 0 or i % 8 == 1)
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $i\equiv0,1\pmod 8$, $i\geq1$, the map $J\colon\pi_i(\operatorname{SO})\cong\mathbb{Z}/2\to\pi^s_i$ is one-to-one, onto a
+      direct summand.
+    citations:
+      - {ref: Adams1966, locator: 'Theorem 1.1 (p. 21), Theorem 1.3 and the sentence after it (p. 22)', role: original, note: 'i ≡ 0 mod 8; i ≡ 1 mod 8, i > 1; for i = 1 the image of J is the summand generated by μ₁ = η'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Adams, pp. 21–22, read on the page images of the journal version.
+    added: '2026-12-17'
+  - id: j_so_surjective
+    title: J on the stable group $\operatorname{SO}$ is onto in degrees 1, 3, 7 and 11 (Adams)
+    map: j_stable
+    where: i == 1 or i == 3 or i == 7 or i == 11
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $J\colon\pi_i(\operatorname{SO})\to\pi^s_i$ is onto for $i=1,3,7,11$. For $i=4s-1$ its image is cyclic of order $m(2s)$, the
+      denominator of $B_{2s}/4s$ (`adams_image_of_j_summand`): $24$, $240$ and $504$ for $i=3,7,11$, which are the orders of
+      $\pi^s_3$, $\pi^s_7$ and $\pi^s_{11}$.
+    citations:
+      - {ref: Adams1966, locator: 'Theorems 1.5 and 1.6, and the sentences after Theorems 1.3 and 1.6 (p. 22)', role: original, note: 'the order m(2s) of the image for i = 3, 11 and, as i = 7 is named there, for i = 7; i = 1: the image is generated by μ₁ = η'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Adams, pp. 21–22, read on the page images of the journal version; the comparison with the orders of the stems is the atlas's.
     added: '2026-12-17'
   - id: spin_cover_sp_iso
     title: The coverings $\operatorname{Sp}(1)\to\operatorname{SO}(3)$ and $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
@@ -12026,7 +12226,7 @@ families:
     status: proved
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
-      $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ for $1\leq i<2n$ and $i\geq3$ odd.
+      $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ for $1\leq i<2n$ and $i\geq3$ odd. The stable group, $n=\infty$, is included.
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
@@ -12052,7 +12252,7 @@ families:
     status: proved
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
-      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ for $1\leq i<n-1$ and $i\equiv3\pmod4$.
+      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ for $1\leq i<n-1$ and $i\equiv3\pmod4$. The stable group, $n=\infty$, is included.
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
@@ -12078,7 +12278,7 @@ families:
     status: proved
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
-      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ for $1\leq i<n-1$ and $i\equiv0,1\pmod8$.
+      $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ for $1\leq i<n-1$ and $i\equiv0,1\pmod8$. The stable group, $n=\infty$, is included.
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
@@ -12104,7 +12304,7 @@ families:
     status: proved
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
-      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ for $1\leq i<4n+2$ and $i\equiv3\pmod4$.
+      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ for $1\leq i<4n+2$ and $i\equiv3\pmod4$. The stable group, $n=\infty$, is included.
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
@@ -12130,7 +12330,7 @@ families:
     status: proved
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
-      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for $1\leq i<4n+2$ and $i\equiv4,5\pmod8$.
+      $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for $1\leq i<4n+2$ and $i\equiv4,5\pmod8$. The stable group, $n=\infty$, is included.
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}

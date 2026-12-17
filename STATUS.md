@@ -14,8 +14,8 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Families | 155 |
 | Tables | 59, with 2671 values |
 | Rules | 33 |
-| Maps | 26 |
-| Map rules | 54 |
+| Maps | 30 |
+| Map rules | 62 |
 | References | 253 (5 not yet seen) |
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
@@ -23,7 +23,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 68 (resolved 65, open 3) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2826 generated, 134 items skipped (localized 68, exceptional 45, symbol 8, open 6, map 5, qualifier 2) |
+| Lean statements | 2826 generated, 142 items skipped (localized 68, exceptional 45, map 13, symbol 8, open 6, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -33,9 +33,9 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Families | 153 | 2 |
 | Tables | 58 | 1 |
 | Rules | 33 | 0 |
-| Map rules | 53 | 1 |
+| Map rules | 61 | 1 |
 | Exact sequences | 7 | 0 |
-| Maps | 26 | 0 |
+| Maps | 30 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |
 | Errata | 68 | 0 |
@@ -49,7 +49,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `data/atlas.yaml`, `schema/atlas.schema.json` | the single source of truth, schema 2 | the validator; `scripts/fmt_atlas.py --check` |
 | `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
 | `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
-| `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer, with a wild guess for a cell without a known value; selection carried across atlases), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/tables/`, `/notes/`, `/dissent/`, `/refs/`, text pages (with `/news/`, what's new); the release or "Unreleased" and the commit in every footer; "Cite this cell" in the drawer and the same `@misc` on item pages and About; per atlas a Source / Reliability / Completeness box; `atlas.json` with release, commit and build date; `/data/` with every cell as JSON, one file for all atlases and one per atlas, and each page's raw data, schema-checked (`tests/test_export_cells.py`, `tests/test_export_pages.py`), readable from other sites (CORS); "Download raw data [JSON]" and "Download PDF" (print layout) at the end of every page; with the write path also `/contribute/`, `/submissions/`, `/votes/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD, no page above 2 MB, every plain-HTML formula read as KaTeX reads it); looked at in light, dark and phone width |
+| `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer, with a wild guess for a cell without a known value; selection carried across atlases), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/tables/`, `/notes/`, `/dissent/`, `/refs/`, text pages (with `/news/`, what's new), `/progress/` (how much of its goal each atlas fills, `scripts/atlas/progress.py`, `tests/test_progress.py`); the release or "Unreleased" and the commit in every footer; "Cite this cell" in the drawer and the same `@misc` on item pages and About; per atlas a Source / Reliability / Completeness box; `atlas.json` with release, commit and build date; `/data/` with every cell as JSON, one file for all atlases and one per atlas, and each page's raw data, schema-checked (`tests/test_export_cells.py`, `tests/test_export_pages.py`), readable from other sites (CORS); "Download raw data [JSON]" and "Download PDF" (print layout) at the end of every page; with the write path also `/contribute/`, `/submissions/`, `/votes/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD, no page above 2 MB, every plain-HTML formula read as KaTeX reads it); looked at in light, dark and phone width |
 | `lean/` | a Lean 4 statement for every item that can be stated, generated, on definitions from mathlib and TauCeti or built here; `lean/README.md` lists the files, SPEC §5.1 says what each definition means and what about it is not proved | `lake build`, the axiom audit (`AtlasAudit.lean`), `scripts/sync_lean_stubs.py --check` |
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/` | `tests/test_efforts.py`, E090 |
 | `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
@@ -63,7 +63,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 The site at `spheres.konradvoelkel.com` is public and indexed since 2026-12-07, with the write path on since 2026-12-06 (server TODO
 B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
 builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
-server comes from `site/deploy-app.sh`, last run with `v0.6.0` (2026-12-17); its dry run shows what differs.
+server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); its dry run shows what differs.
 
 ## What is checked
 

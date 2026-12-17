@@ -11,6 +11,7 @@ import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
 import { CONCEPT_MAP } from "../concept-map.mjs";
+import { progressLegend, progressOf } from "../progress.mjs";
 
 const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
@@ -50,6 +51,7 @@ page("/", {
   title: HOME_TITLE,
   description: SITE_DESC,
   script: true,
+  module: "progress.js",
   // The atlas as a dataset (CC BY 4.0, atlas.json); schema.org Dataset, as Google Dataset Search reads it.
   ld: {
     "@graph": [
@@ -139,6 +141,11 @@ page("/", {
       )
       .join("") +
     "</div>\n" +
+    "<h2>How far are we?</h2>\n" +
+    "<p>The stable stems up to our goal: each column is one group.</p>\n" +
+    progressLegend() +
+    progressOf("classical_stable") +
+    '<p><a href="/progress/">The same for every atlas</a>, with one square for each group.</p>\n' +
     "<h2>Two roadmaps</h2>\n" +
     '<ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the ' +
     "other atlases say about them.</li>\n" +

@@ -19,7 +19,7 @@ export const familyOf = (aid) =>
       : aid === "exceptional"
         ? "classical"
         : aid.split("_")[0];
-/** The atlases of Lie groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), and the exceptional ones (§13.36). */
+/** The atlases of Lie groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), and the exceptional ones (§13.37). */
 export const isGroupAtlas = (aid) => /^(classical_(su|so|sp)|exceptional)$/.test(aid);
 export const kindOf = (aid) =>
   isGroupAtlas(aid)

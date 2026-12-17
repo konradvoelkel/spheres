@@ -1,11 +1,9 @@
-// The console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04), and the previews of the atlases.
+// The console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04).
 import { board, isGroupAtlas, sign } from "../lib/signs.mjs";
-import { esc, tex } from "../lib/md.mjs";
-import { parseState } from "../assets/grid-core.js";
+import { esc } from "../lib/md.mjs";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
 import { ATLAS_ORDER, atlases, B, bases, CELL_OF, cellId, V } from "./bundle.mjs";
 import { plainLabel } from "./text.mjs";
-import { dataModule } from "./output.mjs";
 import { atlasPath } from "./links.mjs";
 
 export const ATLAS_BUTTON = {
@@ -99,7 +97,7 @@ export function consoleBar(a) {
     '<div class="lc-row" data-js><span class="lc-cap">Show</span>' +
     `<div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>\n` +
     '<div class="lc-foot"><p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the ' +
-    'cells mean</a></p><p class="lc-status" id="lc-status" aria-live="polite"></p></div>\n' +
+    'cells mean</a></p></div>\n' +
     "</nav>"
   );
 }
@@ -204,48 +202,6 @@ export function locMark(loc) {
     w: "value with the characteristic p of the base inverted, not the integral group",
   };
 }
-const PH = [];
-const phIdx = new Map();
-const ph = (latex) => {
-  if (!phIdx.has(latex)) {
-    phIdx.set(latex, PH.length);
-    PH.push(tex(latex, false, "preview"));
-  }
-  return phIdx.get(latex);
-};
-function previewOf(a) {
-  const pg = defaultPage(a);
-  const st = parseState("", {
-    bases: a.bases,
-    defaultBase: defaultBase(a),
-    levels: a.levels,
-    modes: a.modes,
-    techniques: [],
-  });
-  const cells = [];
-  for (const c of pg.cells) {
-    const [x, y] = c.xy[st.axes];
-    const own = c.view[st.level]?.[st.base];
-    const s = own || (st.level === "sections" ? c.view.sheaf?.[st.base] : null);
-    if (s) {
-      const lm = locMark(c.cands[s.c].localization);
-      cells.push([x, y, ph(s.latex), s.status, c.cands[s.c].origin, own ? 0 : 1, ...(lm ? [lm.m] : [])]);
-    } else if ((c.links || []).length) cells.push([x, y]);
-  }
-  const [xl, yl] = a.mode_labels[st.axes];
-  return {
-    label: plainLabel(a.label),
-    sphere: a.paged ? ph(pg.sphere_tex) : null,
-    range: (pg.ranges || a.ranges)[st.axes],
-    xl,
-    yl,
-    base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label),
-    level: levelButton(a, st.level),
-    cells,
-    bases: a.bases,
-    defaultBase: defaultBase(a),
-  };
-}
 // Cells with a value at some level and base, per page: the sphere selector's counts and the home cards (UX review
 // 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
 const hasValue = (c) => Object.values(c.view || {}).some((lv) => Object.values(lv || {}).some(Boolean));
@@ -253,16 +209,6 @@ export const PAGE_VALUES = new Map(
   B.atlases.flatMap((a) => a.pages.map((p) => [`${a.id}#${p.key}`, p.cells.filter(hasValue).length])),
 );
 export const valuesIn = (a) => a.pages.reduce((n, p) => n + PAGE_VALUES.get(`${a.id}#${p.key}`), 0);
-
-const previews = Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
-// Where a cell sits in its atlas's preview (default page, default axes): the console outlines the cell that
-// corresponds to the selected one while the pointer is on that atlas's button.
-export const PREVIEW_XY = new Map();
-for (const a of B.atlases) {
-  const mode = Object.keys(a.modes)[0];
-  for (const c of defaultPage(a).cells) PREVIEW_XY.set(`${a.id}#${cellId(c.target, c.source, a)}`, c.xy[mode]);
-}
-export const PREVIEW_SRC = dataModule("preview", { html: PH, atlases: previews });
 
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.

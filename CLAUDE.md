@@ -99,6 +99,13 @@ if they are stale; `tests/test_status_numbers.py` runs it):
 uv run python scripts/status_numbers.py
 ```
 
+After a change of the number of Lean proofs, the graph on `/news/` and `/progress/` needs its line (`tests/test_lean_history.py` fails
+without it; `what`, the label, is written by hand):
+
+```bash
+uv run python scripts/lean_history.py
+```
+
 ```bash
 cd lean && lake exe cache get && lake build
 ```

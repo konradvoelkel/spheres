@@ -131,8 +131,7 @@ nav.lcars .lc-toggle {
     outline: 3px solid var(--brand);
     outline-offset: 2px;
   }
-  nav.lcars[data-folded] .lc-row,
-  nav.lcars[data-folded] .lc-status {
+  nav.lcars[data-folded] .lc-row {
     display: none;
   }
 }

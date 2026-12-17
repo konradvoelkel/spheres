@@ -11,6 +11,7 @@ import { defaultBase } from "../console.mjs";
 import { OG_LOGO, page } from "../frame.mjs";
 import { CIT, citeArgs, citeBlock } from "../citation.mjs";
 import { LS } from "../lean-report.mjs";
+import { leanGraph } from "../progress.mjs";
 
 const textVars = {
   contact: env.SITE_CONTACT,
@@ -56,6 +57,7 @@ const textVars = {
   lean_proved: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => leanProved(it.id))
     .length,
 };
+textVars.lean_graph = { html: leanGraph() };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
 // /conventions/, "Bases" (UX review 2026-12-07): every base from the data, the atlases that show it (opened over it), the

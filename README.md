@@ -34,6 +34,7 @@ uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.j
 npm ci --ignore-scripts && node web/build.mjs        # the site in dist/
 uv run python scripts/sync_lean_stubs.py --check
 uv run python scripts/status_numbers.py               # the numbers in STATUS.md
+uv run python scripts/lean_history.py                 # the graph of the Lean proofs, after a new one
 cd lean && lake exe cache get && lake build
 ```
 

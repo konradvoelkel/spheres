@@ -134,14 +134,18 @@ function reliabilityText(a) {
   );
 }
 
-/** A row's number, or its name where it has one (the exceptional groups). */
-const rowWord = (a, y) => a.row_names?.[y] ?? minus(y);
+/** The rows' range in words, by name where a row has one: ["2", "25 and ∞"] for the rows 2 to 26 of SU(n), the last one the
+ *  stable group; ["G₂", "F₄"] where all rows have names. */
+const rowRange = (a, [lo, hi]) => {
+  const name = (y) => a.row_names?.[y] ?? minus(y);
+  return a.row_names?.[hi] && !a.row_names[lo] ? [minus(lo), `${minus(hi - 1)} and ${name(hi)}`] : [name(lo), name(hi)];
+};
 
 /** Per level and base, over the range the grid shows first; explorer.js shows the one of the current view. */
 function completenessSpans(a, pg, cells, st) {
   const r = (pg.ranges || a.ranges)[st.axes];
   const [xl, yl] = a.mode_labels[st.axes];
-  const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${r.y.map((y) => rowWord(a, y)).join("…")}` : ""}`;
+  const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${rowRange(a, r.y).join("…")}` : ""}`;
   return a.levels
     .flatMap((level) =>
       a.bases.map((b) => {
@@ -169,8 +173,7 @@ export function answerLine(a, pg, cells, st) {
     a.levels.length > 1
       ? ` over ${plainLabel(bases[st.base].label)} (${st.level === "sheaf" ? "sheaves" : "groups of sections"})`
       : "";
-  const rows = r.y.map((y) => rowWord(a, y));
-  const where = `${span(xl, r.x.map(minus))}${yl ? ` and ${span(yl, rows)}` : ""}${over}`;
+  const where = `${span(xl, r.x.map(minus))}${yl ? ` and ${span(yl, rowRange(a, r.y))}` : ""}${over}`;
   const v = n.value + n.partial;
   if (!v && !n.local) return `The table below covers ${where}; no group there has a value yet.`;
   const unknown = n.none + n.rational;

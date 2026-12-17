@@ -147,9 +147,16 @@
   "$defs": {
     "index": {
       "type": "object",
-      "description": "Indices by name, as the atlas's target_keys and source_keys name them.",
+      "description": "Indices by name, as the atlas's target_keys and source_keys name them; n = \"inf\" is the stable group SU, SO or Sp.",
       "additionalProperties": {
-        "type": "integer"
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "const": "inf"
+          }
+        ]
       }
     },
     "atlas": {

@@ -1529,7 +1529,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 | `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
-| `exceptional` (2026-12-17, §13.36) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
+| `exceptional` (2026-12-17, §13.37) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -1635,9 +1635,7 @@ corresponding cell there, so that the same place can be compared across atlases.
   `#cell=<id>` with the drawer open, `#sel=<id>` without. Escape closes the drawer and keeps the
   selection; Escape again clears it.
 - The atlas buttons of the console then lead to the corresponding cell, with the drawer open if it is
-  open here; hovering one outlines that cell in the preview (dashed) when it is on the previewed page,
-  and the status line names it and the map. No recorded link into that atlas: the button leads to the
-  atlas as before, and the status line says so. No guessing.
+  open here. No recorded link into that atlas: the button leads to the atlas as before. No guessing.
 - The corresponding cell is one of the cell's recorded links (`grid-core.js` `correspond`), ranked:
   the cell this one was reached from (a round trip returns); a map starting from the base shown
   (real realization over ℝ); stabilization, then complex realization or underlying, then the others
@@ -1652,10 +1650,8 @@ corresponding cell there, so that the same place can be compared across atlases.
   the base), else the only base the map is defined over (real realization: ℝ); a map out of this atlas
   defined over the base shown here, into an atlas that has it, uses that base. Clicking a cell writes
   its address (`?base=…#cell=…`); "Copy link" in the drawer copies it without `&from=`.
-- Console previews (UX review, 2026-12-04): a pointer has to rest 250 ms on a button before a preview
-  shows (passing over the console to the grid previews nothing); once one shows, the next button
-  shows at once; keyboard focus at once. While an atlas is previewed the heading reads "Preview"
-  and names that atlas, and the lede is dimmed.
+- The console had previews from 2026-12-04 to 2026-12-17: another atlas, base or view in the place of the grid while the pointer rested
+  on its button. Removed (Konrad): more distracting than useful, and no viewpoint is the same on every atlas.
 
 ### 13.9 Reading the explorer: UX review of staging (2026-12-04)
 
@@ -2161,9 +2157,9 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
   12,422 of 12,774 formulas are plain. Screen readers get the value as plain text (`Z/84 + (Z/2)^2`): the explorer's
   cells had it as their label already, the static table now too, and as visually hidden text for readers that take
   the page's text (a superscript would otherwise be lost there).
-- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js` (`export default {…}`), and
-  the previews in one, `assets/data/preview.<hash>.js`. The table names them (`data-src`, `data-preview`); app.js
-  imports them relative to itself, so the paths hold wherever the site is copied (M14). The hash of the content in the
+- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js` (`export default {…}`).
+  The table names it (`data-src`); app.js
+  imports it relative to itself, so the paths hold wherever the site is copied (M14). The hash of the content in the
   name keeps caches right. `/` and `/classical-unstable/` load the same module. An ES module and not JSON: while the
   write path is off the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source, as
@@ -2429,7 +2425,7 @@ directions drawn the same day Konrad chose "Rails + board". `web/lib/signs.mjs` 
 - **Where.** Beside the atlas's name wherever an atlas is named as a place to go (breadcrumbs, lists, tables, cards, subnavigation,
   drawer, concept map), `aria-hidden`, since the name says the same. Each drawing is in a page once and only if used.
 - **The rails.** On the explorer pages the same bars run over and beside the heading and the console, with the atlas's name
-  on them; they fade while another atlas is previewed. CSS borders and a mask, no script; on paper they print with
+  on them. CSS borders and a mask, no script; on paper they print with
   their cuts.
 - **The board.** The console's atlas buttons stand where the maps put them: theories from left to right, unstable over
   stable, η inverted left of motivic stable. The arrows are the recorded maps between neighbours (`vocabularies.maps`),
@@ -2542,7 +2538,42 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
-### 13.36 The exceptional groups (2026-12-17)
+### 13.35 Progress against a goal (Konrad, 2026-12-17)
+
+`/progress/`, a page under About, says how far each atlas is. Konrad chose the picture and the goal of 128 stems; the other goals are
+proposals he agreed to the same day.
+
+- **Goals.** One finite window per atlas, larger than the one in the grids (`GOALS` in `scripts/atlas/progress.py`, with the reason for each):
+  stems 0–128 for the classical stable and the $\eta$-periodic atlas, 0–64 for the classical unstable and the étale one, $0\le w\le s\le32$ for
+  the motivic and the $C_2$-stable one, small spheres with stems 0–8 for the two unstable bigraded ones, degrees to 32 for the groups. The
+  atlas is expanded to the goals a second time during the build; `display` in the data does not change.
+- **What counts.** Each group once, by the best thing known: proved in Lean; wholly known (the integral group, proved in the literature, over
+  every perfect field); partly known (some primes, some fields, a hypothesis, an unknown piece, announced); a trace (a bound); open. A value at 2 is
+  never the whole group, and a rational value alone is open (§13.20). Left out: groups that are 0 for reasons of dimension, spheres of
+  dimension 1, $\operatorname{SO}(2)$, and all but one of the copies of a stable group.
+- **Picture.** A bar per atlas, its length the goal, a column per stem filled by the share of its groups in each class; under it a line as far as
+  there is no gap; on demand every group as a square in the same columns. Drawn as SVG at build time, so it needs no JavaScript;
+  `progress.js` adds what stands under the pointer. The bar of the stable stems is also on the home page.
+- **Over time** only the number of statements proved in Lean, on `/news/` and `/progress/`. Its days are in `web/content/lean-history.json`,
+  because the server builds without the whole git history; `scripts/lean_history.py` adds a line, and a test fails when the last one is stale.
+- **Data.** `/data/progress.json` has every cell of every goal as a letter (schema `page.schema.json`, kind `progress`).
+
+### 13.36 The stable groups: the row $n=\infty$ (2026-12-17)
+
+The atlases of §13.34 have one row more, the stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ (the unions over $n$). They are
+rows of the same atlases, not atlases of their own: one look shows where a column becomes constant.
+
+- **Index.** The size $n=\infty$ is the integer `INFTY` ($10^6$) in `scripts/atlas/kinds.py`, above every window. So the regions of families and
+  vanishing rules, such as $i<n-1$, hold there without a case of their own, and Bott's items give the whole row. An item whose region contains
+  large $n$ must be true for the stable group too. Outside Python the index is the string `"inf"`: in the bundle, in `/data/` and in
+  addresses (`/so/#cell=inf_3`).
+- **Maps.** `stabilization` from $G(n)$ to the row $\infty$ of the same atlas, with the isomorphism for $i<d(n+1)-2$ and the edge
+  $i=d(n+1)-2$, where it is onto; `stable_j_homomorphism` from $\pi_i(\operatorname{SO})$ to $\pi^s_i$, the only map defined on the row $\infty$.
+  The drawer lists maps within the atlas under "In this atlas"; the concept map leaves them out.
+- **Lean.** The stable groups have no Lean definition yet, so these eight map rules have no statement. The Lean statements of Bott's items
+  are about finite $n$; a cell of the row $\infty$ never counts as proved in Lean.
+
+### 13.37 The exceptional groups (2026-12-17)
 
 One small atlas, `exceptional`, with a row for each compact, simply connected exceptional group; it starts with $G_2$ and $F_4$ (Konrad,
 2026-12-17). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to

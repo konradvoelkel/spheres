@@ -87,7 +87,7 @@ export function variantFor(cell, st) {
   return null;
 }
 
-/** A row's heading: its number, or its name ("G₂" for the rank 2 of the exceptional groups, SPEC §13.36). */
+/** A row's heading: its number, or its name ("∞" for the stable group, SPEC §13.36; "G₂" in the exceptional atlas, §13.37). */
 export const rowName = (y, names) => names?.[y] ?? String(y);
 
 /** Columns and rows for a mode; rows run top-down from the largest y. The stable stems are one row (Konrad,
@@ -170,7 +170,7 @@ export function correspond(cell, variant, st, to, last = null) {
     ...linkCellId(l)
       .split(/[._]/)
       .filter((x) => x !== "")
-      .map(Number),
+      .map((x) => (x === "inf" ? Infinity : Number(x))),
   ];
   const before = (a, b) => {
     for (let j = 0; j < Math.max(a.length, b.length); j++)
