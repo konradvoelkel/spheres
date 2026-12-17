@@ -22,6 +22,7 @@ import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives
 import AtlasOfSpheres.DualSteenrodWeight
+import AtlasOfSpheres.MotivicSteenrod
 import AtlasOfSpheres.SteenrodAlgebra
 import AtlasOfSpheres.TruncatedResolution
 import AtlasOfSpheres.SteenrodExt
