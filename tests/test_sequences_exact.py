@@ -354,6 +354,27 @@ def expected_says(ch: dict[str, Any], h: int) -> tuple[str, Any] | None:
 
 
 @RUN
+@example(
+    # 0 → ℤ → ? → ℤ → 0: the rank of the middle is at most 2
+    ch=dict(
+        EXAMPLE,
+        h=1,
+        triples=1,
+        groups=[[0], [0, 0], [0]],
+        given={-1: [], 0: [0], 1: [0, 0], 2: [0], 3: []},
+    )
+)
+@example(
+    # ℤ/2 → ? → ℤ/2 with nothing known on either side: the order divides 4
+    ch=dict(
+        EXAMPLE,
+        h=1,
+        triples=1,
+        groups=[[2], [2, 2], [2]],
+        jlo=0,
+        given={-1: [2], 0: [2], 1: [2, 2], 2: [2], 3: [2]},
+    )
+)
 @given(modes.flatmap(chains))
 def test_what_a_place_says_of_the_hidden_group(ch: dict[str, Any]) -> None:
     mode, h = ch["mode"], ch["h"]
