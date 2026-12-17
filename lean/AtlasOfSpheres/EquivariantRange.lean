@@ -295,4 +295,18 @@ theorem c2StableFixedPoints_bijective {s w : ℤ} (hs : s < 0) :
     exact ⟨(C2StablePi.ι s w n).hom (Additive.ofMul x),
       (c2StableFixedPoints_ι s w n (by omega) _).trans hy⟩
 
+/-- For `s < 0` the stable stem `π^{C₂}_{s,w}` is the classical stable stem `π^s_{s-w}`, by the
+fixed-point map. -/
+theorem c2StablePi_addEquiv_of_neg {s w : ℤ} (hs : s < 0) {k : ℤ} (hk : s - w = k) :
+    Nonempty (C2StablePi s w ≃+ StableStem k) := by
+  subst hk
+  exact ⟨AddEquiv.ofBijective _ (c2StableFixedPoints_bijective hs)⟩
+
+/-- For `s < 0` and `s < w` the stable stem `π^{C₂}_{s,w}` vanishes. -/
+theorem c2StablePi_addEquiv_unit_of_neg {s w : ℤ} (hs : s < 0) (hw : s - w < 0) :
+    Nonempty (C2StablePi s w ≃+ Unit) := by
+  have := stableStem_subsingleton_of_neg hw
+  have := (c2StableFixedPoints_bijective (w := w) hs).1.subsingleton
+  exact ⟨addEquivUnitOfSubsingleton _⟩
+
 end AtlasOfSpheres

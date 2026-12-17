@@ -508,7 +508,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm1_w0 :
     Nonempty (C2StablePi (-1) 0 ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_w0
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_w1  sha256:db4b97c4feb9eb3a
@@ -518,7 +518,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm1_w1 :
     Nonempty (C2StablePi (-1) 1 ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_w1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_w2  sha256:c2aae4f45fa164e5
@@ -528,7 +528,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm1_w2 :
     Nonempty (C2StablePi (-1) 2 ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_w2
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_wm1  sha256:040400754c487a43
@@ -538,7 +538,7 @@ Value: pi^s_0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm1_wm1 :
     Nonempty (C2StablePi (-1) (-1) ≃+ StableStem 0) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_wm1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_wm2  sha256:7d2197442bb3f489
@@ -548,7 +548,7 @@ Value: pi^s_1. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm1_wm2 :
     Nonempty (C2StablePi (-1) (-2) ≃+ StableStem 1) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_wm2
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_wm3  sha256:576f212a6d249183
@@ -558,7 +558,7 @@ Value: pi^s_2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm1_wm3 :
     Nonempty (C2StablePi (-1) (-3) ≃+ StableStem 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_wm3
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm1_wm4  sha256:f175f163ee7ede8f
@@ -568,7 +568,7 @@ Value: pi^s_3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm1_wm4 :
     Nonempty (C2StablePi (-1) (-4) ≃+ StableStem 3) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm1_wm4
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_w0  sha256:b0ce1562259d3fc5
@@ -578,7 +578,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm2_w0 :
     Nonempty (C2StablePi (-2) 0 ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_w0
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_w1  sha256:9cda73e48120f100
@@ -588,7 +588,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm2_w1 :
     Nonempty (C2StablePi (-2) 1 ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_w1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_wm1  sha256:bd09b63d717ab9d2
@@ -598,7 +598,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_stem
 theorem araki_iriye_low_stems.sm2_wm1 :
     Nonempty (C2StablePi (-2) (-1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_unit_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_wm2  sha256:5f1e222c444e0898
@@ -608,7 +608,7 @@ Value: pi^s_0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm2_wm2 :
     Nonempty (C2StablePi (-2) (-2) ≃+ StableStem 0) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm2
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_wm3  sha256:dd44a5198cc91dd1
@@ -618,7 +618,7 @@ Value: pi^s_1. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm2_wm3 :
     Nonempty (C2StablePi (-2) (-3) ≃+ StableStem 1) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm3
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_wm4  sha256:5cca40f2f1d62904
@@ -628,7 +628,7 @@ Value: pi^s_2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm2_wm4 :
     Nonempty (C2StablePi (-2) (-4) ≃+ StableStem 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm4
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.sm2_wm5  sha256:ba2c2d8f6cd3c563
@@ -638,7 +638,7 @@ Value: pi^s_3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low
 theorem araki_iriye_low_stems.sm2_wm5 :
     Nonempty (C2StablePi (-2) (-5) ≃+ StableStem 3) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm5
 
 -- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s0_wm4  sha256:5abcb32cb72255d8
@@ -1018,7 +1018,7 @@ Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_mor
 theorem araki_iriye_more_stems.sm1_wm5 :
     Nonempty (C2StablePi (-1) (-5) ≃+ StableStem 4) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_more_stems.sm1_wm5
 
 -- ATLAS-STUB-BEGIN: araki_iriye_more_stems.sm2_wm6  sha256:5cce9cd4d174ece8
@@ -1028,7 +1028,7 @@ Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_mor
 theorem araki_iriye_more_stems.sm2_wm6 :
     Nonempty (C2StablePi (-2) (-6) ≃+ StableStem 4) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_more_stems.sm2_wm6
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm5  sha256:a59ba8ff681c217a
@@ -1498,7 +1498,7 @@ Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm1_wm6 :
     Nonempty (C2StablePi (-1) (-6) ≃+ StableStem 5) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm6
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm1_wm7  sha256:8b6ba0efd21bc143
@@ -1508,7 +1508,7 @@ Value: pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm1_wm7 :
     Nonempty (C2StablePi (-1) (-7) ≃+ StableStem 6) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm7
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm1_wm8  sha256:d03446823dc5f50c
@@ -1518,7 +1518,7 @@ Value: pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm1_wm8 :
     Nonempty (C2StablePi (-1) (-8) ≃+ StableStem 7) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm8
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm7  sha256:0ec7a852e38ce6c4
@@ -1528,7 +1528,7 @@ Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm2_wm7 :
     Nonempty (C2StablePi (-2) (-7) ≃+ StableStem 5) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm7
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm8  sha256:f2ad814b22a8df81
@@ -1538,7 +1538,7 @@ Value: pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm2_wm8 :
     Nonempty (C2StablePi (-2) (-8) ≃+ StableStem 6) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm8
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm9  sha256:701338aa1919ca8b
@@ -1548,7 +1548,7 @@ Value: pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wid
 theorem araki_iriye_wide_stems.sm2_wm9 :
     Nonempty (C2StablePi (-2) (-9) ≃+ StableStem 7) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_addEquiv_of_neg (by norm_num) (by norm_num)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm9
 
 -- ATLAS-STUB-BEGIN: iriye_stems_12_13.s12_w10  sha256:52b3d46e361a81d7

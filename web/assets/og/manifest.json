@@ -9,7 +9,7 @@
  },
  "atlas-classical-unstable": {
   "path": "/classical-unstable/",
-  "inputs": "7eb2556f4d8a963a"
+  "inputs": "190928d82cf40227"
  },
  "atlas-etale": {
   "path": "/etale/",
@@ -25,11 +25,11 @@
  },
  "atlas-c2-stable": {
   "path": "/c2-stable/",
-  "inputs": "3ef97a1074af8a86"
+  "inputs": "edc7f8a937c4f001"
  },
  "atlas-classical-stable": {
   "path": "/classical-stable/",
-  "inputs": "17e2eea62b223b07"
+  "inputs": "c78bd812061918a6"
  },
  "atlas-su": {
   "path": "/su/",
@@ -37,11 +37,11 @@
  },
  "atlas-so": {
   "path": "/so/",
-  "inputs": "a4dc3d4736f6f414"
+  "inputs": "45793e67a11a33bd"
  },
  "atlas-sp": {
   "path": "/sp/",
-  "inputs": "8e6d2485d6194d26"
+  "inputs": "d9cb119622e438d1"
  },
  "atlas-exceptional": {
   "path": "/exceptional/",

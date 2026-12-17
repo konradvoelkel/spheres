@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the stable $C_2$ stems $-1$ and $-2$
+
+- 22 cells of the tables of Araki–Iriye are proved, 111 proofs in all: for $s<0$ the fixed-point map $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is bijective (proved on
+  2026-12-16), so the cell is the classical stable stem, or zero for $s<w$.
+
 ## 2026-12-18 — Lean: $G_2$ and $F_4$ are defined
 
 - `ExceptionalGroups.lean`: $G_2$ is the group of automorphisms of the real octonions and $F_4$ that of the compact Albert algebra $H_3(\mathbb{O})$

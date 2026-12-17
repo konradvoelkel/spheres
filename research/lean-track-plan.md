@@ -8,12 +8,13 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 89 statements):
+**Proved** (61 → 111 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
   (`LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean`).
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
+- 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
 **Stated, not proved** (3,026 → 3,164 statements):
 
@@ -98,6 +99,24 @@ on the level of sections, sheaves on the level of sheaves (SPEC §5.7). 22 state
 `lean-next-steps.md` §3.
 
 **T5.** `lean-next-steps.md` §4, E5: the five lemma along the sequences that remove one free cell, from the underlying spheres and the fixed points.
+
+**T5, what is there and what is missing (2026-12-18, read, nothing built).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
+over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.
+
+- *The part `a ≤ p − 1` is within reach of what is proved*: there the fixed-point map is bijective unstably (`c2FixedPoints_bijective`) and stably
+  (`c2StableFixedPoints_bijective`), the fixed points of a `ρ`-suspension are a suspension (`cast_c2FixedPoints_c2StableStep`), and the classical
+  Freudenthal theorem does the rest. It is a lemma, not a statement of the atlas: the statement asks for `a ≤ 2p − 2`.
+- *The part `p ≤ a ≤ 2p − 2`* needs the cells of `S^{bσ}`, by induction on `b` along the fibration `M_{b+1}(X) → M_b(X)` with fibre `Ω^{b+1}X` (`EquivariantFibration.lean`):
+  1. both suspensions as maps of these fibrations (they commute with the restriction to the equator; on the fibres they are the classical suspension up to the
+     coordinate permutations of `EquivariantUnderlying.lean`), and with that the commuting ladder of the two exact sequences, boundary maps included (M to L:
+     TauCeti's sequence is not stated as natural);
+  2. the start `b = 0` of the sign suspension: `X^{C₂} → M_1(Σ^σ X)` is a section of the restriction `M_1(Σ^σ X) → (Σ^σ X)^{C₂} = X^{C₂}`, whose fibre is `ΩS^{p+1}`; so it is
+     bijective on `π_n` for `n ≤ p − 1`, which is where the third condition `a − b ≤ p − 2` comes from (M);
+  3. the five lemma on the ladder for `n ≥ 1` (`SerreFiveLemma.lean` has it for groups), and by hand at `n = 0`, where `[S^{bσ}, X]^{C₂}` is a pointed set and exactness at the
+     fibre is an orbit statement (M);
+  4. from the terms to the colimit (the pattern of `c2StableFixedPoints_bijective`, S).
+
+  Together L, more than a thousand lines; not started.
 
 ## Not reachable, and why
 

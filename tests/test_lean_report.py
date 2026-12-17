@@ -137,6 +137,36 @@ def test_report_counts_agree_with_the_generator() -> None:
         "c2_unstable_vanishing",
         "fixed_points_negative",
     }
+    # the cells of the stable C_2 tables in the stems -1 and -2 (2026-12-18): the fixed-point map is bijective there
+    c2_negative = {
+        "araki_iriye_low_stems.sm1_w0",
+        "araki_iriye_low_stems.sm1_w1",
+        "araki_iriye_low_stems.sm1_w2",
+        "araki_iriye_low_stems.sm1_wm1",
+        "araki_iriye_low_stems.sm1_wm2",
+        "araki_iriye_low_stems.sm1_wm3",
+        "araki_iriye_low_stems.sm1_wm4",
+        "araki_iriye_low_stems.sm2_w0",
+        "araki_iriye_low_stems.sm2_w1",
+        "araki_iriye_low_stems.sm2_wm1",
+        "araki_iriye_low_stems.sm2_wm2",
+        "araki_iriye_low_stems.sm2_wm3",
+        "araki_iriye_low_stems.sm2_wm4",
+        "araki_iriye_low_stems.sm2_wm5",
+        "araki_iriye_more_stems.sm1_wm5",
+        "araki_iriye_more_stems.sm2_wm6",
+        "araki_iriye_wide_stems.sm1_wm6",
+        "araki_iriye_wide_stems.sm1_wm7",
+        "araki_iriye_wide_stems.sm1_wm8",
+        "araki_iriye_wide_stems.sm2_wm7",
+        "araki_iriye_wide_stems.sm2_wm8",
+        "araki_iriye_wide_stems.sm2_wm9",
+    }
+    assert c2_negative == {
+        s["key"]
+        for s in edited
+        if s["atlas"] == "c2_stable" and s["kind"] == "table"
+    }
     gm = {
         "gm_discrete_vanishing",
         "gm_higher_contractions",
@@ -145,7 +175,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     }
     assert {
         s["key"] for s in edited if not s["atlas"].startswith("classical_")
-    } == c2 | gm
+    } == c2 | c2_negative | gm
     freudenthal = {
         "freudenthal_edge",
         "freudenthal_even_sphere_2n_surjective",
@@ -205,7 +235,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
     } == groups
     assert len(edited) == 32 + sum(
-        map(len, (freudenthal, hopf, stem_one, groups, c2, gm))
+        map(len, (freudenthal, hopf, stem_one, groups, c2, c2_negative, gm))
     )
     # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), pi^s_0, pi^s_1
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
