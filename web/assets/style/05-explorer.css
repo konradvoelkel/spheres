@@ -228,7 +228,7 @@ ol.all-values li + li {
   opacity: 0.28;
 }
 /* The selected cell (SPEC §13.8): a frame in the complement of the brand colour, above whatever the cell paints,
-   and its row and column numbers in the same colour; the console outlines the corresponding cell in a preview. */
+   and its row and column numbers in the same colour. */
 table.grid td.selected {
   position: relative;
 }
@@ -245,9 +245,6 @@ table.grid td.selected .cell {
 table.grid th.selected {
   color: var(--sel);
   font-weight: 800;
-}
-table.grid.preview td.selected::after {
-  border-style: dashed;
 }
 .lg-sel {
   border: 2px solid var(--sel);

@@ -323,8 +323,8 @@ theorem su2_is_s3 (n i : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 
   exact bijective_evalSU_two i.toNat
 -- ATLAS-STUB-END: su2_is_s3
 
--- ATLAS-STUB-BEGIN: j_stable_injective  sha256:c470da2630ea1f8c
-/-- Atlas map rule `j_stable_injective`: The stable J-homomorphism is one-to-one in degrees 0 and 1 mod 8 (Adams).
+-- ATLAS-STUB-BEGIN: j_stable_injective  sha256:a1150e8e5b134ebb
+/-- Atlas map rule `j_stable_injective`: J on $\operatorname{SO}(n)$ in the stable range is one-to-one in degrees 0 and 1 mod 8 (Adams).
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: injective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem j_stable_injective (n i : ℤ) (h : i ≥ 1 ∧ n ≥ i + 2 ∧ (i % 8 = 0 ∨ i % 8 = 1)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n + i) [NeZero i.toNat] [NeZero (Int.toNat (n + i))] :

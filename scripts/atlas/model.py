@@ -39,7 +39,7 @@ from .candidates import (
 )
 from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr, early_tests, possible
-from .kinds import KINDS, Idx, cell_key, transform
+from .kinds import GROUPS, INFTY, KINDS, Idx, cell_key, transform
 from .sequences import Sequences
 
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
@@ -446,7 +446,7 @@ class Atlas:
             case "classical_su" | "classical_so" | "classical_sp":
                 return [
                     ({"n": n}, {"i": i})
-                    for n in span("n", d.get("n_min", 1))
+                    for n in (*span("n", d.get("n_min", 1)), INFTY)
                     for i in span("i")
                 ]
             case "classical_stable":
@@ -566,6 +566,9 @@ class Atlas:
         app = self.applicable_bases(f["base"], f["atlas"])
         disp = (self.atlases.get(f["atlas"]) or {}).get("display") or {}
         bound = max([abs(v) for v in disp.values()] + [1]) * 2 + 2
+        box = [*range(-bound, bound + 1)]
+        if self.kind(f["atlas"]) in GROUPS:
+            box.append(INFTY)  # the row of the stable group
         out: list[Candidate] = []
         seen: set[Any] = set()
 
@@ -594,7 +597,7 @@ class Atlas:
                     )
                 )
                 return
-            for v in range(-bound, bound + 1):
+            for v in box:
                 env[params[i]] = v
                 if possible(early[i], env):
                     rec(i + 1, env)

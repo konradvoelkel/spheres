@@ -1,6 +1,6 @@
 // The explorer of an atlas page, as it is without JavaScript: heading, console, the grid of the default view, filters,
 // legend, "About these values", the results used; and the templates and data the browser's explorer works from.
-import { cellShows, layout, parseState, secondValue } from "../assets/grid-core.js";
+import { cellShows, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
@@ -8,7 +8,7 @@ import { STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
 import { CIT } from "./citation.mjs";
 import { ORIGIN, WRITE } from "./config.mjs";
-import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES, PREVIEW_SRC } from "./console.mjs";
+import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES } from "./console.mjs";
 import { contribUrl } from "./contribute.mjs";
 import { erratumTemplate } from "./errata.mjs";
 import { gridData } from "./grid-data.mjs";
@@ -40,7 +40,7 @@ function staticGrid(a, D, st) {
   const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
   const [xl, yl] = a.mode_labels[st.axes];
   const rows = ys.map(
-    (y) => `<tr><th scope="row">${y}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
+    (y) => `<tr><th scope="row">${rowName(y, D.rowNames)}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
   );
   return (
     `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +
@@ -237,7 +237,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}" data-preview="${PREVIEW_SRC}">` +
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` +
       `${staticGrid(a, D, st)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),

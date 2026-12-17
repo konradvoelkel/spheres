@@ -12,6 +12,19 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - `check.sh` without Lean takes under 3 minutes: the data are no longer checked three times over, a text of the atlas is parsed once
   per process, and the browser tests run in parallel.
 
+## 2026-12-17 — No previews on hovering the console
+
+- Resting the pointer on a console button no longer shows another atlas, base or view in the place of the grid, and the code for it is gone
+  (Konrad: more distracting than useful). A click on an atlas still leads to the corresponding cell there. An atlas page loads half a
+  megabyte less.
+
+## 2026-12-17 — The stable groups SU, SO and Sp
+
+- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.36): the stable groups, with Bott's values.
+- New maps: the inclusions $\pi_i(G(n))\to\pi_i(G)$, with their stable range, and the stable J-homomorphism
+  $\pi_i(\operatorname{SO})\to\pi^s_i$ into the classical stable atlas, with Adams's theorems.
+- In the data files (`/data/`) the index $n$ of these rows is the string `"inf"`, also in a cell's address.
+
 ## 2026-12-17 — A page on the progress
 
 - `/progress/`, under About: each atlas has a goal (128 stems for the stable stems), and a bar shows how many of its groups are proved in Lean,
