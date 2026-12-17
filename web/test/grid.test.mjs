@@ -10,6 +10,7 @@ import {
   shownIn,
   counts,
   correspond,
+  rowName,
   secondValue,
   cellShows,
   mergePrimes,
@@ -115,6 +116,15 @@ test("proved in Lean and proved in the literature are filtered apart (Konrad, 20
   const { x, computed } = shownIn(z, st, {});
   assert.equal(computed, true);
   assert.equal(visible(x, st, computed), false);
+});
+
+test("the row of the stable group: named ∞, and last among the sizes", () => {
+  assert.equal(rowName(26, { 26: "∞" }), "∞");
+  assert.equal(rowName(-2, undefined), "-2");
+  const link = (id) => ({ to: "classical_so", url: `/so/#cell=${id}`, ab: "integral", val: null });
+  const c = { links: [link("inf_3"), link("12_3"), link("5_3")] };
+  const st = { base: "integral" };
+  assert.equal(correspond(c, null, st, "classical_so").url, "/so/#cell=5_3");
 });
 
 test("the corresponding cell in another atlas follows the recorded links", () => {

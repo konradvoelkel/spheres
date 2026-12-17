@@ -238,6 +238,8 @@ Citing and data (LMFDB, Belmans):
   pp. 186–189 (`/classical-stable/t/toda_stable_stems/`).
 
 Lean and AI provers:
+- [ ] The stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ in Lean, as colimits along the inclusions like `StableStem`;
+  then the eight map rules of the row $n=\infty$ (SPEC §13.35) can be stated.
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
   without a statement in a list of their own.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
@@ -252,6 +254,8 @@ Needs Konrad:
 - [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): the groups of $\operatorname{SO}(n)$ in degrees 15 to 22
   beyond Spin(7), Spin(9) and the stable range need the papers named in `docs/VERIFICATION.md` (2026-12-17); then degrees 24 to 29 from
   Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
+- [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
+  $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
   $\mathbb{C}$-motivic version, or nothing for now.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,

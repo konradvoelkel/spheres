@@ -7,7 +7,7 @@ import { cellButton, emptyButton, filledButton } from "./cells.js";
 import { coefMark, coefWords, NEEDS_PRIME } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { drawerBody } from "./drawer.js";
-import { cellShows, correspond, counts, layout, parseState, serializeState, variantFor } from "./grid-core.js";
+import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
 import { mountVotes } from "./votes.js";
 import { GLYPH } from "./words.js";
@@ -186,7 +186,7 @@ class Explorer {
   }
 
   openFromHash() {
-    const m = location.hash.match(/^#(cell|sel)=([-0-9._]+)(?:&from=([a-z0-9_]+):([-0-9._]+))?$/);
+    const m = location.hash.match(/^#(cell|sel)=((?:inf|[-0-9._])+)(?:&from=([a-z0-9_]+):((?:inf|[-0-9._])+))?$/);
     const c = m && this.D.cells.find((x) => x.id === m[2]);
     if (!c) return;
     this.from = m[3] ? { atlas: m[3], id: m[4] } : null;
@@ -251,7 +251,7 @@ class Explorer {
     const body = table.createTBody();
     for (const y of ys) {
       const row = body.insertRow();
-      row.append(el("th", { scope: "row", className: y === sy ? "selected" : null }, yLabel ? String(y) : ""));
+      row.append(el("th", { scope: "row", className: y === sy ? "selected" : null }, yLabel ? rowName(y, D.rowNames) : ""));
       for (const x of xs) this.fillCell(row.insertCell(), at.get(`${x},${y}`), s);
     }
     this.counter.textContent = this.countWords(s);
@@ -460,7 +460,7 @@ function fillPreview(table, p, html, [sx, sy]) {
   const body = table.createTBody();
   for (let y = yMax; y >= yMin; y--) {
     const row = body.insertRow();
-    row.append(head(p.yl ? String(y) : "", y === sy));
+    row.append(head(p.yl ? rowName(y, p.rowNames) : "", y === sy));
     for (const x of xs) {
       const td = row.insertCell();
       const c = at.get(`${x},${y}`);

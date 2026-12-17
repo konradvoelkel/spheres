@@ -39,6 +39,8 @@ const STMT_AT = new Map(
     .map((s) => [`${s.item}|${cellId(s.cell.target || {}, s.cell.source || {}, atlases[s.atlas])}`, s]),
 );
 export function leanOf(a, c, cand) {
+  // the statements are about the groups of matrices of a size n; the stable group is not one of them
+  if (Object.values(c.target || {}).includes("inf")) return {};
   const s = STMT_AT.get(`${cand.origin_id}|${cellId(c.target || {}, c.source || {}, a)}`);
   if (s) return s.audit === "proved" ? { lq: leanAnchor(s.key) } : {};
   const own = !cand.via && !["transport", "rule_iso", "rule_sum"].includes(cand.origin);
@@ -85,7 +87,7 @@ export function coordsOf(a, c) {
   const fmt = (ks) =>
     ks
       .filter((k) => k in c.coords)
-      .map((k) => `${k} = ${c.coords[k]}`)
+      .map((k) => `${k} = ${c.coords[k] === "inf" ? "∞" : c.coords[k]}`)
       .join(", ");
   const rest = Object.keys(c.coords)
     .filter((k) => !own.includes(k) && k !== "row")
@@ -302,6 +304,7 @@ export function gridData(a, pg) {
     levels: a.levels,
     modes: a.modes,
     ranges: pg.ranges || a.ranges,
+    ...(a.row_names ? { rowNames: a.row_names } : {}),
     start: startCell(a, cells),
     modeLabels: a.mode_labels,
     techniques: Object.keys(techniques),

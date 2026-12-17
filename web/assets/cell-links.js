@@ -15,10 +15,21 @@ export function linkUrl({ P, st }, l) {
   return u.pathname + u.search + u.hash;
 }
 
-/** "In other atlases": one group per atlas. At most three links per atlas show at once, isomorphisms first; the rest, and
+/** "In other atlases", and the maps within the atlas (into the stable group) under a heading of their own. */
+export function linkSections(view, c) {
+  const inside = (l) => l.to === view.D.atlas;
+  return [
+    ["In other atlases", c.links.filter((l) => !inside(l))],
+    ["In this atlas", c.links.filter(inside)],
+  ]
+    .filter(([, links]) => links.length)
+    .map(([heading, links]) => linksBlock(view, { ...c, links }, heading));
+}
+
+/** One group per atlas. At most three links per atlas show at once, isomorphisms first; the rest, and
  *  every link about whose map nothing is recorded, wait behind "+N more". */
-export function linksBlock(view, c) {
-  const box = el("section", "links", el("h3", null, "In other atlases"));
+function linksBlock(view, c, heading) {
+  const box = el("section", "links", el("h3", null, heading));
   for (const [atlas, links] of groupBy(c.links, (l) => l.atlas)) {
     const sign = view.console?.querySelector(`a[data-atlas="${links[0].to}"] .sg`);
     box.append(el("h4", null, sign?.cloneNode(true), atlas));

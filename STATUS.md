@@ -14,8 +14,8 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Families | 155 |
 | Tables | 50, with 2583 values |
 | Rules | 33 |
-| Maps | 22 |
-| Map rules | 52 |
+| Maps | 26 |
+| Map rules | 60 |
 | References | 248 (5 not yet seen) |
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
@@ -23,7 +23,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 62 (resolved 59, open 3) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2787 generated, 85 items skipped (localized 65, symbol 8, open 6, map 4, qualifier 2) |
+| Lean statements | 2787 generated, 93 items skipped (localized 65, map 12, symbol 8, open 6, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -33,9 +33,9 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Families | 153 | 2 |
 | Tables | 49 | 1 |
 | Rules | 33 | 0 |
-| Map rules | 51 | 1 |
+| Map rules | 59 | 1 |
 | Exact sequences | 5 | 0 |
-| Maps | 22 | 0 |
+| Maps | 26 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |
 | Errata | 62 | 0 |
@@ -63,7 +63,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 The site at `spheres.konradvoelkel.com` is public and indexed since 2026-12-07, with the write path on since 2026-12-06 (server TODO
 B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
 builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
-server comes from `site/deploy-app.sh`, last run with `v0.6.0` (2026-12-17); its dry run shows what differs.
+server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); its dry run shows what differs.
 
 ## What is checked
 

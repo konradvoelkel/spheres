@@ -17,6 +17,19 @@ import deal
 
 Idx = dict[str, int]
 
+# The size n of the stable groups SU = SU(∞), SO(∞), Sp(∞) (SPEC §13.35): an integer above every window, so that a
+# region such as `i < n - 1` holds there as it should. Outside this package it is written "inf" (`shown_index`).
+INFTY = 10**6
+
+
+def shown_index(x: int) -> int | str:
+    return "inf" if x == INFTY else x
+
+
+def shown_indices(d: Idx) -> dict[str, int | str]:
+    """Indices as the bundle and the data files give them."""
+    return {k: shown_index(v) for k, v in d.items()}
+
 
 @dataclass(frozen=True)
 class Kind:
@@ -101,7 +114,11 @@ GROUPS: dict[str, tuple[str, int]] = {
 
 
 def _group_kind(name: str) -> Kind:
-    """π_i(G(n)) at the identity: one row per n, one column per degree i."""
+    """π_i(G(n)) at the identity: one row per n, one column per degree i; the stable group G = G(∞) has a row too."""
+
+    def group(t: Idx) -> str:
+        return name if t["n"] == INFTY else f"{name}({t['n']})"
+
     return Kind(
         target=("n",),
         source=("i",),
@@ -110,8 +127,8 @@ def _group_kind(name: str) -> Kind:
         modes={"rank": ("i", "n")},
         mode_labels={"rank": ("degree i", "size n of the matrices")},
         paged=False,
-        sphere_tex=lambda t: f"{name}({t['n']})",
-        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}({name}({t['n']}))",
+        sphere_tex=group,
+        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}({group(t)})",
         vanishing_names=frozenset({"n", "i"}),
     )
 
@@ -233,8 +250,14 @@ KINDS: dict[str, Kind] = {
 }
 
 
-def _evaluation(d: int) -> Callable[[Idx, Idx], tuple[Idx, Idx]]:
-    return lambda t, s: ({"n": d * t["n"] - 1}, dict(s))
+def _evaluation(d: int) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
+    return lambda t, s: (
+        None if t["n"] == INFTY else ({"n": d * t["n"] - 1}, dict(s))
+    )
+
+
+def _into_stable_group(t: Idx, s: Idx) -> tuple[Idx, Idx] | None:
+    return None if t["n"] == INFTY else ({"n": INFTY}, dict(s))
 
 
 def _covering(
@@ -255,7 +278,15 @@ MAPS: dict[
     },
     ("j_homomorphism", "classical_so"): (
         "classical_unstable",
-        lambda t, s: (dict(t), {"i": s["i"] + t["n"]}),
+        lambda t, s: (
+            None if t["n"] == INFTY else (dict(t), {"i": s["i"] + t["n"]})
+        ),
+    ),
+    # G(n) → G(∞), and J on the stable group SO
+    **{("stabilization", kind): (kind, _into_stable_group) for kind in GROUPS},
+    ("stable_j_homomorphism", "classical_so"): (
+        "classical_stable",
+        lambda t, s: ({}, {"k": s["i"]}) if t["n"] == INFTY else None,
     ),
     # Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4)
     ("covering", "classical_sp"): ("classical_so", _covering({1: 3, 2: 5})),
@@ -343,6 +374,8 @@ def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
         return (s["i"] - t["n"],)
     if kind == "eta_periodic":
         return (s["m"],)
+    if kind in GROUPS:
+        return (s["i"],)
     return (s["k"],)
 
 

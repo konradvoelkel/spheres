@@ -46,7 +46,7 @@ function arrows() {
   const pairs = new Map();
   for (const m of V.maps) {
     const [a, b] = [POS[m.from], POS[m.to]];
-    if (!a || !b) continue;
+    if (!a || !b || a === b) continue; // the inclusions into a stable group stay within their atlas
     const key = `${m.from}>${m.to}`;
     if (!pairs.has(key)) pairs.set(key, { a, b, maps: [] });
     pairs.get(key).maps.push(m);
@@ -104,6 +104,7 @@ function arrowShape(e) {
   const { a, b, maps } = e;
   const [m1, m2] = maps;
   if (ARCS.has(e)) return arcShape(e);
+  if (a.x === b.x && Object.values(POS).some((p) => p.x === a.x && p.y > a.y && p.y < b.y)) return bypass(e);
   if (a.y === b.y) {
     // neighbours in a row: one label above and one below
     const dir = Math.sign(b.x - a.x);
@@ -124,6 +125,16 @@ function arrowShape(e) {
       ? maps.map((m, i) => [m, a.x + 10, ym + 5 + 17 * i, "start"]) // stabilization, inverting η: down a column
       : [[m1, xm + (b.x < a.x ? 16 : 8), ym, "start"]];
   return { path: `M${a.x},${y1} L${b.x},${y2}`, labels };
+}
+
+/** Down a column past the atlases in between, close to the next column, where no label is; its label in the lower part. */
+function bypass({ a, b, maps }) {
+  const top = a.y + BOX.h / 2;
+  const side = a.x + 212;
+  const path =
+    `M${a.x + 70},${top} C${a.x + 85},${top + 45} ${side},${top + 15} ${side},${top + 90} ` +
+    `L${side},${b.y - 70} C${side},${b.y - 15} ${side - 30},${b.y} ${a.x + BOX.w / 2 + 3},${b.y}`;
+  return { path, labels: maps.map((m, i) => [m, side + 9, b.y - 100 + 17 * i, "start"]) };
 }
 
 /** Over (upper row) or under (lower row) the atlases in between. */

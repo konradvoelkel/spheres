@@ -146,6 +146,18 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   expect(w.errors).toEqual([]);
 });
 
+test("the stable groups: the row ∞, a cell's address, the stable J and the inclusions", async ({ page, baseURL }) => {
+  await page.goto(`${baseURL}/so/#cell=inf_3`);
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toContainText("n = ∞");
+  await expect(drawer.locator("section.links h3")).toHaveText(["In other atlases", "In this atlas"]);
+  await expect(drawer).toContainText("surjective by J on the stable group SO");
+  await expect(page.locator("#grid tbody th").first()).toHaveText("∞");
+  // the first link back is to the smallest size in the stable range, π₃(SO(5))
+  await drawer.locator('a[href*="#cell=5_3"]').first().click();
+  await expect(drawer).toContainText("n = 5");
+});
+
 test("the drawer of stem 19 explains 264, and the notes page lists the note", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/#cell=_.19");

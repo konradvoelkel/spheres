@@ -236,6 +236,7 @@ function previewOf(a) {
     label: plainLabel(a.label),
     sphere: a.paged ? ph(pg.sphere_tex) : null,
     range: (pg.ranges || a.ranges)[st.axes],
+    ...(a.row_names ? { rowNames: a.row_names } : {}),
     xl,
     yl,
     base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label),

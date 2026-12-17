@@ -1,7 +1,7 @@
 // What the drawer says of a cell. Order (UX review 2026-12-04): value and source, then the other atlases, then the
 // statement and its citations, then the notes, collapsed to their first sentence.
 // `view` is the Explorer (explorer.js); every formula comes from its data module D, typeset by our own build.
-import { linksBlock } from "./cell-links.js";
+import { linkSections } from "./cell-links.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { coefView, coefWords, groupHtml, tensorWords } from "./coef.js";
 import { button, copyText, el, esc, idx, typeset } from "./dom.js";
@@ -41,7 +41,7 @@ export function drawerBody(view, c, v, filled) {
   return [
     facts.dl,
     WRITE ? actions(view, c, v) : null,
-    c.links.length ? linksBlock(view, c) : null,
+    ...linkSections(view, c),
     ...(v ? itemParts(D, v) : []),
     ...noteParts(c),
     ...dissentParts(c),

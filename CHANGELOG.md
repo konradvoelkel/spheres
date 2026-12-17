@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — The stable groups SU, SO and Sp
+
+- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.35): the stable groups, with Bott's values.
+- New maps: the inclusions $\pi_i(G(n))\to\pi_i(G)$, with their stable range, and the stable J-homomorphism
+  $\pi_i(\operatorname{SO})\to\pi^s_i$ into the classical stable atlas, with Adams's theorems.
+- In the data files (`/data/`) the index $n$ of these rows is the string `"inf"`, also in a cell's address.
+
 ## 2026-12-17 — Lean: Ext over the Steenrod algebra
 
 - The dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra at 2, the $E_2$ page of the classical Adams

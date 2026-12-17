@@ -820,6 +820,7 @@
             "j_homomorphism",
             "real_betti",
             "stabilization",
+            "stable_j_homomorphism",
             "underlying"
           ]
         },

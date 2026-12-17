@@ -158,6 +158,13 @@ def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
         ]["plain"]
         == "Z/12"
     )
+    # pi_9(SO), the row n = ∞: an id and indices that are JSON, not the number the model uses
+    so = cell(real, "classical_so", "inf_9")
+    assert (so["group"], so["target"]) == (
+        "\\pi_{9}(\\operatorname{SO})",
+        {"n": "inf"},
+    )
+    assert so["shown"]["sections"]["integral"]["plain"] == "Z/2"
     # pi_{6,4}(S^{3,2}): Z/12 over C; the 3-primary Z/3 on a perfect field only with char != 2 and k nonreal
     m = cell(real, "motivic_unstable", "3.2_6.4")
     assert m["group"] == "\\pi_{6,4}(S^{3,2})"

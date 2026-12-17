@@ -2541,6 +2541,21 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
+### 13.35 The stable groups: the row $n=\infty$ (2026-12-17)
+
+The atlases of §13.34 have one row more, the stable groups $\operatorname{SU}$, $\operatorname{SO}$, $\operatorname{Sp}$ (the unions over $n$). They are
+rows of the same atlases, not atlases of their own: one look shows where a column becomes constant.
+
+- **Index.** The size $n=\infty$ is the integer `INFTY` ($10^6$) in `scripts/atlas/kinds.py`, above every window. So the regions of families and
+  vanishing rules, such as $i<n-1$, hold there without a case of their own, and Bott's items give the whole row. An item whose region contains
+  large $n$ must be true for the stable group too. Outside Python the index is the string `"inf"`: in the bundle, in `/data/` and in
+  addresses (`/so/#cell=inf_3`).
+- **Maps.** `stabilization` from $G(n)$ to the row $\infty$ of the same atlas, with the isomorphism for $i<d(n+1)-2$ and the edge
+  $i=d(n+1)-2$, where it is onto; `stable_j_homomorphism` from $\pi_i(\operatorname{SO})$ to $\pi^s_i$, the only map defined on the row $\infty$.
+  The drawer lists maps within the atlas under "In this atlas"; the concept map leaves them out.
+- **Lean.** The stable groups have no Lean definition yet, so these eight map rules have no statement. The Lean statements of Bott's items
+  are about finite $n$; a cell of the row $\infty$ never counts as proved in Lean.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
