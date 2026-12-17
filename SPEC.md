@@ -2604,7 +2604,13 @@ $\operatorname{SO}(9)$.
 - **Values.** Mimura (1967) to degree 22 for $G_2$ and 21 for $F_4$; degree 23 settles his two open extensions, for $G_2$ by
   Miyauchi–Mukai–Ohara, for $F_4$ by an argument of the atlas's own, written out in `f4_degree_23`. $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or
   $\mathbb{Z}/27$ and has only its 2-primary value.
-- **Lean.** No definition of these groups yet; the items are skipped with the reason `exceptional`.
+- **Lean** (2026-12-18). $G_2$ is the group of automorphisms of the real octonions, $F_4$ that of the compact Albert algebra
+  $H_3(\mathbb{O})$, each with the topology of the linear automorphisms of a finite-dimensional real vector space
+  (`ExceptionalGroups.lean`, on TauCeti's octonions and Albert algebra); a cell is `Additive (G2Pi i)` or `Additive (F4Pi i)`, and
+  a cell completed at a prime is tensored with `ℤ_[p]` as for the classical groups (§5.7: the groups of a compact Lie group are
+  finitely generated). That these are the compact, simply connected groups of type $G_2$ and $F_4$ is classical and not proved in Lean.
+  $E_6$, $E_7$, $E_8$ have no definition; their cells are skipped with the reason `exceptional`. The maps to and from the
+  exceptional groups have no Lean rendering yet.
 - **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
   of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.
 

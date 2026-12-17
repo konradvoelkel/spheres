@@ -46,6 +46,7 @@ import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
 import AtlasOfSpheres.ClassicalGroups
+import AtlasOfSpheres.ExceptionalGroups
 import AtlasOfSpheres.ClassicalGroupsEval
 import AtlasOfSpheres.ClassicalGroupsValues
 import AtlasOfSpheres.ClassicalStableGroups

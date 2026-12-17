@@ -138,9 +138,10 @@ GROUP_PI = {
 }
 REAL_KINDS = frozenset({"classical_unstable", "classical_stable", *GROUP_PI})
 # the atlases whose localized items are stated with a tensor product. That G ⊗ ℤ_p is the p-completion needs finitely
-# generated groups: Serre for the classical groups, Segal 1971 (Proposition 5 and the sentence after it) for the
+# generated groups: Serre for the spheres and the compact Lie groups (simply connected finite complexes, or with
+# such a covering), the exceptional ones included, Segal 1971 (Proposition 5 and the sentence after it) for the
 # stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
-LOCALIZED_KINDS = REAL_KINDS | {"c2_stable"}
+LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 # bases in which 2 is not invertible. The Lean spectrum `KQ` is meant for 2 invertible (HermitianKSpectrum.lean)
 # the motivic atlases: an item with the characteristic inverted, or rationalized, tensors cell and value with
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
@@ -248,7 +249,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "expression": "a condition has no Lean rendering",
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
-    "exceptional": "G₂ and F₄ have no Lean definition yet",
+    "exceptional": "E₆, E₇ and E₈ have no Lean definition yet",
     "other": "other",
 }
 
@@ -632,10 +633,20 @@ def _classical_group(name: str) -> Cell:
     return group
 
 
+# the exceptional groups with a Lean definition, by their rank (ExceptionalGroups.lean): the automorphisms of the
+# octonions and of the compact Albert algebra
+EXCEPTIONAL_PI = {2: "G2Pi", 4: "F4Pi"}
+
+
 def _exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    raise Unexpressible(
-        "the exceptional groups have no Lean definition yet", "exceptional"
-    )
+    """π_i of G₂ or F₄ at the identity (ExceptionalGroups.lean); E₆, E₇, E₈ have no Lean definition."""
+    name = EXCEPTIONAL_PI.get(t["n"]) if isinstance(t["n"], int) else None
+    if name is None:
+        raise Unexpressible(
+            "E₆, E₇ and E₈ have no Lean definition yet", "exceptional"
+        )
+    i, comm = _degree(s["i"], ctx)
+    return f"Additive ({name} {i})", comm
 
 
 def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
@@ -856,7 +867,11 @@ def localize(
         return tensored(lhs, level, ctx)
     if not comm:
         i = s.get("i")
-        unstable = kind == "classical_unstable" or kind in GROUP_PI
+        unstable = (
+            kind == "classical_unstable"
+            or kind in GROUP_PI
+            or kind == "exceptional"
+        )
         if not unstable or i is None or isinstance(i, int):
             raise Unexpressible(
                 "a localization needs a commutative group", "localized"

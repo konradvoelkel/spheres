@@ -224,6 +224,7 @@ import AtlasOfSpheres.ClassicalUnstable.Tables
 import AtlasOfSpheres.EtaPeriodic.Families
 import AtlasOfSpheres.EtaPeriodic.Rules
 import AtlasOfSpheres.Etale.Families
+import AtlasOfSpheres.Exceptional.Tables
 import AtlasOfSpheres.Maps
 import AtlasOfSpheres.MotivicStable.Entries
 import AtlasOfSpheres.MotivicStable.Families

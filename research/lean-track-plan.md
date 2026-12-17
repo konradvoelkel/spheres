@@ -97,6 +97,11 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   (they were `\KMW_{2q-j}…`, which the reader of bounds cannot parse), and the symbols `W_half_pi_s` and `W_tors` got a `lean:` rendering. Say if either should be undone.
 - **The base `F_q` now carries `ringChar k ≠ 2` in Lean** (its label says `q` odd; no statement over it existed before M4).
 
+- **`G₂` and `F₄` are defined as groups of automorphisms** (`ExceptionalGroups.lean`): of the real octonions (as `TODO.md` asked), and of the compact Albert algebra
+  `H₃(𝕆)`, the usual definition of `F₄` (my choice). That these are the compact, simply connected groups of that type is classical and not in Lean; no statement
+  is proved from the definitions. 116 statements stand on them. Options: keep; or take another model of `F₄` (the isometries of the octonionic projective plane);
+  or remove the commit. Recommended: keep.
+
 Open from before:
 
 1. **One orientation of the realization maps** (`lean-refactoring.md` §7.2). Options: leave the two orientations, or take the stable one everywhere. Recommended: the stable one,

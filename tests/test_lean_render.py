@@ -395,6 +395,24 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     assert sk["afh_rational_vanishing_above_weight"].category == "localized"
 
 
+def test_exceptional_groups_with_a_definition_are_stated() -> None:
+    """G₂ and F₄ (ranks 2 and 4) are groups of automorphisms in Lean; E₆, E₇, E₈ have no definition."""
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert (
+        by["mimura_1967_exceptional.n2_i3"].statement
+        == "Nonempty (Additive (G2Pi 3) ≃+ ℤ)"
+    )
+    assert (
+        by["kachi_mimura_1999_three_primary.n4_i22"].statement
+        == "Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) ℤ_[3] ≃+ ZMod 27)"
+    )
+    exc = [s for s in skipped if s.category == "exceptional"]
+    assert exc and all(
+        ".n6_" in s.key or ".n7_" in s.key or ".n8_" in s.key for s in exc
+    )
+
+
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
     _, skipped = L.inventory(DOM, PLAIN)
     sk = {s.key: s for s in skipped}

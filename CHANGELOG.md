@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: $G_2$ and $F_4$ are defined
+
+- `ExceptionalGroups.lean`: $G_2$ is the group of automorphisms of the real octonions and $F_4$ that of the compact Albert algebra $H_3(\mathbb{O})$
+  (both algebras are TauCeti's), as topological groups. 116 new statements, 3,164 in all: every value of the exceptional atlas for $G_2$ and
+  $F_4$, integral, at 2 and at 3 (SPEC §13.37). $E_6$, $E_7$, $E_8$ and the maps of that atlas stay without a statement.
+
 ## 2026-12-18 — Lean: statements with the characteristic inverted, and rationalized
 
 - 22 new statements, for 16 motivic items and six cells of a table: 3,048 statements instead of 3,026, and 67 motivic items have none, 16 fewer.

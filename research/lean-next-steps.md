@@ -4,7 +4,7 @@
 > (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (2026-12-18): 3,048 statements, all on definitions; 89 proved (51 classical, 23 about the groups, 11 over `C₂`, 4 motivic); 67 motivic atlas items have no statement.
+State (2026-12-18): 3,164 statements, all on definitions; 89 proved (51 classical, 23 about the groups, 11 over `C₂`, 4 motivic); 67 motivic atlas items have no statement, and of the exceptional atlas the cells of `E₆`, `E₇`, `E₈` and the maps (`G₂` and `F₄` are defined since 2026-12-18, `ExceptionalGroups.lean`).
 
 > **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
 > the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
