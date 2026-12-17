@@ -260,7 +260,7 @@ Needs Konrad:
   everything of $F_4$ above degree 23 at the primes 2 and $\geq5$ (the 3-primary components of $G_2$ to $E_8$ are in, to degree 36 or 34; the primes $\geq5$ are in no source at hand).
   $E_6$, $E_7$, $E_8$: 2- and 3-primary only, no integral groups above the first ones; $\pi_{23}(E_7)$ is empty
   (erratum `kachi_1968_e7_degree_23`, to be settled in Kachi's proof). The table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$, $\pi_{15}(E_6:3)$; the atlas has
-  $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; a possible finite summand is not read). Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
+  $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$). Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
 - [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
   $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the

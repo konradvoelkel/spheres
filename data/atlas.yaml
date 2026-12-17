@@ -27221,7 +27221,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$ are $\mathbb{Z}_3$: by the rank, by the product $F_4\times B_2(9,17)$ (the groups of $B_2(9,17)$ start in degree 9 and have no free summand in degrees 11 and 15 that would cancel those of $F_4$) and by the 2-primary groups of Kachi 1968. Whether a finite 3-primary summand accompanies them is not read; the paper's table has none, and none is entered.
+        $\pi_{11}(E_6:3)$ and $\pi_{15}(E_6:3)$ are $\mathbb{Z}_3$: by the rank, by the product $F_4\times B_2(9,17)$ (the groups of $B_2(9,17)$ start in degree 9 and have no free summand in degrees 11 and 15 that would cancel those of $F_4$) and by the 2-primary groups of Kachi 1968. The atlas's own argument that no finite 3-primary summand accompanies them: $B_2(9,17)$ is an $S^9$-bundle over $S^{17}$, and in degrees 11 and 15 it contributes nothing at 3 ($\pi_{11}(S^9)$ and $\pi_{15}(S^9)$, stems 2 and 6, are 2-groups; $\pi_i(S^{17})=0$ for $i\leq16$ and $\pi_{12}(S^{17})=0$); so $\pi_{i}(E_6:3)=\pi_{i}(F_4:3)$ for $i=11,15$, and the row of $F_4$ in the same table has one free summand there and nothing else.
       by:
         - {ref: KachiNagoya1968, locator: '§1 (pp. 109–110)'}
         - {ref: KachiMimura1999, locator: the text before Theorem 1 (p. 47)}
