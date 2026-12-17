@@ -149,7 +149,29 @@ def test_report_counts_agree_with_the_generator() -> None:
         "toda_stable_stems.k0",
     }
     assert freudenthal <= {s["key"] for s in edited}
-    assert len(edited) == 32 + len(freudenthal) + len(c2) + len(gm)
+    # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/ClassicalGroupsValues.lean)
+    groups = {
+        "kervaire_1960_so.n3_i2",
+        "kervaire_1960_so.n3_i3",
+        "kervaire_1960_so.n4_i3",
+        "mimura_1967_so.n7_i2",
+        "mimura_1967_so.n9_i2",
+        "mimura_toda_1964_sp.n2_i3",
+        "mimura_toda_1964_su.n3_i3",
+        "mimura_toda_1964_su.n4_i3",
+        "so2_circle",
+        "so2_circle_zero",
+        "so4_splitting",
+        "so8_splitting",
+        "sp1_is_s3",
+        "su2_is_s3",
+    }
+    assert {
+        s["key"]
+        for s in edited
+        if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
+    } == groups
+    assert len(edited) == 32 + sum(map(len, (freudenthal, groups, c2, gm)))
     # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), and pi^s_0
     assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
         "classical_stable_vanishing",

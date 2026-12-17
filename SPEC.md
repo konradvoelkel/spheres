@@ -2532,6 +2532,9 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
   their orders are `factorial` and `gcd24` (§2.3). Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as
   cells of the window. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
 - **Lean.** `lean/AtlasOfSpheres/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
+  The evaluation maps are defined in `ClassicalGroupsEval.lean`; `ClassicalGroupsValues.lean` proves first values: the splittings of
+  $\operatorname{SO}(2)$, $\operatorname{SO}(4)$, $\operatorname{SO}(8)$, $\operatorname{SU}(2)=\operatorname{Sp}(1)=S^3$, $\pi_3(\operatorname{SU}(n))$ for
+  $n\ge2$. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 - **Site.** The console has a row "Groups" under the board; the sign is a row of rings (§13.30); on the concept map they stand above.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)

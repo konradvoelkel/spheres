@@ -39,6 +39,8 @@ import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
 import AtlasOfSpheres.ClassicalGroups
+import AtlasOfSpheres.ClassicalGroupsEval
+import AtlasOfSpheres.ClassicalGroupsValues
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization
 import AtlasOfSpheres.StableC2Realization

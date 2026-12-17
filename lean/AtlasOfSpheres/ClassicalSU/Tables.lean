@@ -158,7 +158,7 @@ Value: Z. See https://spheres.konradvoelkel.com/su/t/mimura_toda_1964_su/ -/
 theorem mimura_toda_1964_su.n3_i3 :
     Nonempty (Additive (SUPi 3 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact suPi_three (by omega)
 -- ATLAS-STUB-END: mimura_toda_1964_su.n3_i3
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_su.n3_i4  sha256:91d9e0168ad7594f
@@ -368,7 +368,7 @@ Value: Z. See https://spheres.konradvoelkel.com/su/t/mimura_toda_1964_su/ -/
 theorem mimura_toda_1964_su.n4_i3 :
     Nonempty (Additive (SUPi 4 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact suPi_three (by omega)
 -- ATLAS-STUB-END: mimura_toda_1964_su.n4_i3
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_su.n4_i4  sha256:9d1ebd42c73af45b

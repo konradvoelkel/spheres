@@ -311,6 +311,16 @@ def _c2_stable_realization(a: str, b: str) -> str | None:
     return None
 
 
+def _evaluation(a: str, b: str) -> str | None:
+    """`evalSO`, `evalSU`, `evalSp` (ClassicalGroupsEval.lean): A ↦ Ae from πᵢ of the group to πᵢ of the sphere."""
+    src = re.fullmatch(rf"Additive \((SO|SU|CompactSp)Pi {_ARG} {_ARG}\)", a)
+    dst = re.fullmatch(rf"Additive \(SpherePi (\(.+\)|\S+) {_ARG}\)", b)
+    if src and dst and src[3] == dst[2]:
+        name = {"SO": "evalSO", "SU": "evalSU", "CompactSp": "evalSp"}[src[1]]
+        return f"{name} {src[2]} {dst[1]} {src[3]}{OMEGA * 2}"
+    return None
+
+
 MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_classical": _stab_classical,
     "stab_c2": _stab_c2,
@@ -321,6 +331,9 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "complex_unstable": _complex_unstable,
     "complex_stable": _complex_stable,
     "c2_stable_realization": _c2_stable_realization,
+    "eval_so": _evaluation,
+    "eval_su": _evaluation,
+    "eval_sp": _evaluation,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = ("stab_classical", "fixed_points_c2_stable", "completion")

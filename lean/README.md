@@ -125,6 +125,8 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 | `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
 | `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
+| `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
+| `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |
 | `ComplexRealization.lean` | The loop of complex units and the circle |
 | `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |

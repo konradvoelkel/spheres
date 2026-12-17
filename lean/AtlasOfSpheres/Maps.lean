@@ -301,4 +301,26 @@ theorem fixed_points_split_2w (s w : ℤ) (h : s = 2 * w ∧ w ≥ 0 ∧ w ≤ 3
   sorry
 -- ATLAS-STUB-END: fixed_points_split_2w
 
+-- ATLAS-STUB-BEGIN: sp1_is_s3  sha256:742ecc2a19a1c2c6
+/-- Atlas map rule `sp1_is_s3`: $\operatorname{Sp}(1)$ is $S^3$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem sp1_is_s3 (n i : ℤ) (h : n = 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ 4 * n - 1) [NeZero i.toNat] :
+    Function.Bijective (evalSp n.toNat (Int.toNat (4 * n - 1)) i.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  subst h
+  exact bijective_evalSp_one i.toNat
+-- ATLAS-STUB-END: sp1_is_s3
+
+-- ATLAS-STUB-BEGIN: su2_is_s3  sha256:de8b9454982a9cbd
+/-- Atlas map rule `su2_is_s3`: $\operatorname{SU}(2)$ is $S^3$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem su2_is_s3 (n i : ℤ) (h : n = 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ 2 * n - 1) [NeZero i.toNat] :
+    Function.Bijective (evalSU n.toNat (Int.toNat (2 * n - 1)) i.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  subst h
+  exact bijective_evalSU_two i.toNat
+-- ATLAS-STUB-END: su2_is_s3
+
 end AtlasOfSpheres.Maps

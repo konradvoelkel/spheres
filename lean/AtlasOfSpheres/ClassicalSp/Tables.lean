@@ -158,7 +158,9 @@ Value: Z. See https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/ -/
 theorem mimura_toda_1964_sp.n2_i3 :
     Nonempty (Additive (CompactSpPi 2 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := spPi_low (n := 2) (i := 3) (by omega) (by omega)
+  obtain ⟨e'⟩ := spherePi_three_three
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i3
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i4  sha256:b7179f38a48f4de4

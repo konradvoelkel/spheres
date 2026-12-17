@@ -28,6 +28,7 @@ import {
   nProofs,
   nProofsC2,
   nProofsClassical,
+  nProofsGroups,
   nProvedLean,
   PROVED,
   TC,
@@ -205,8 +206,9 @@ page("/lean/", {
     (nProofs
       ? `${nProofs} statements have a proof: ${nProofsClassical} classical ones, most of them with TauCeti's ` +
         "theorems, some with Freudenthal's suspension theorem, which is proved in this project, and " +
-        `${nProofsC2} C₂-equivariant and ${nProofs - nProofsClassical - nProofsC2} motivic ones (the homotopy ` +
-        "sheaves of 𝔾ₘ), also proved here; every other proof is still " +
+        `${nProofsGroups} about SU(n), SO(n) and Sp(n), ${nProofsC2} C₂-equivariant and ` +
+        `${nProofs - nProofsClassical - nProofsGroups - nProofsC2} motivic ones (the homotopy sheaves of 𝔾ₘ), ` +
+        "also proved here; every other proof is still " +
         "<code>sorry</code>."
       : "Every proof is still <code>sorry</code>.") +
     " Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, " +

@@ -18,7 +18,10 @@ Value: 0. See https://spheres.konradvoelkel.com/so/r/so2_circle_zero/ -/
 theorem so2_circle_zero (n i : ℤ) (h : n = 2 ∧ i ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, hi⟩ := h
+  obtain ⟨e⟩ := soPi_two i.toNat
+  obtain ⟨e'⟩ := spherePi_one_unit (i := i.toNat) (by omega)
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: so2_circle_zero
 
 -- ATLAS-STUB-BEGIN: so4_splitting  sha256:d2d2f60053b88d10
@@ -28,7 +31,8 @@ Value: a direct sum of cells. See https://spheres.konradvoelkel.com/so/r/so4_spl
 theorem so4_splitting (n i : ℤ) (h : n = 4 ∧ i ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ (Additive (SpherePi 3 i.toNat)) × (Additive (SpherePi 3 i.toNat))) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, hi⟩ := h
+  exact soPi_four (i := i.toNat) (by omega)
 -- ATLAS-STUB-END: so4_splitting
 
 -- ATLAS-STUB-BEGIN: so8_splitting  sha256:50325e0c1f78f57b
@@ -38,7 +42,8 @@ Value: a direct sum of cells. See https://spheres.konradvoelkel.com/so/r/so8_spl
 theorem so8_splitting (n i : ℤ) (h : n = 8 ∧ i ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ (Additive (SOPi 7 i.toNat)) × (Additive (SpherePi 7 i.toNat))) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, -⟩ := h
+  exact soPi_eight i.toNat
 -- ATLAS-STUB-END: so8_splitting
 
 -- ATLAS-STUB-BEGIN: so_stable_zero  sha256:6fa61a19069281a6

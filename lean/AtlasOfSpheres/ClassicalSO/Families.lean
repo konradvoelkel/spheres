@@ -18,7 +18,10 @@ Value: Z. See https://spheres.konradvoelkel.com/so/f/so2_circle/ -/
 theorem so2_circle (n i : ℤ) (h : n = 2 ∧ i = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, rfl⟩ := h
+  obtain ⟨e⟩ := soPi_two 1
+  obtain ⟨e'⟩ := spherePi_one_one
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: so2_circle
 
 -- ATLAS-STUB-BEGIN: so_stable_z  sha256:09586429394a625e

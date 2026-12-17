@@ -708,7 +708,7 @@ Value: 0. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n3_i2 :
     Nonempty (Additive (SOPi 3 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_two le_rfl
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i2
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i3  sha256:3339f29f8f6555a5
@@ -718,7 +718,9 @@ Value: Z. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n3_i3 :
     Nonempty (Additive (SOPi 3 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := soPi_three (i := 3) (by omega)
+  obtain ⟨e'⟩ := spherePi_three_three
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i3
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i4  sha256:512a4c75f8e29c61
@@ -768,7 +770,9 @@ Value: Z + Z. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n4_i3 :
     Nonempty (Additive (SOPi 4 3) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := soPi_four (i := 3) (by omega)
+  obtain ⟨e'⟩ := spherePi_three_three
+  exact ⟨e.trans (e'.prodCongr e')⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i3
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i4  sha256:0551fa9518477a48
@@ -1208,7 +1212,7 @@ Value: 0. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n7_i2 :
     Nonempty (Additive (SOPi 7 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_two (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i2
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i20  sha256:afc462d416f8c653
@@ -1348,7 +1352,7 @@ Value: 0. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n9_i2 :
     Nonempty (Additive (SOPi 9 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_two (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i2
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i20  sha256:6551c6faeac31827

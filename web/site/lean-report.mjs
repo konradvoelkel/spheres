@@ -35,7 +35,11 @@ export const COMPS = LN.companions || [];
 export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 // the classical proofs use TauCeti's theorems and our Freudenthal.lean
 export const nProofsClassical = LN.statements.filter(
-  (s) => s.proof === "edited" && s.atlas.startsWith("classical_"),
+  (s) => s.proof === "edited" && ["classical_unstable", "classical_stable"].includes(s.atlas),
+).length;
+// proved in this project on TauCeti's fibrations: ClassicalGroupsValues.lean
+export const nProofsGroups = LN.statements.filter(
+  (s) => s.proof === "edited" && /^classical_(su|so|sp)$/.test(s.atlas),
 ).length;
 // proved in this project: EquivariantRange.lean
 export const nProofsC2 = LN.statements.filter((s) => s.proof === "edited" && s.atlas.startsWith("c2_")).length;
