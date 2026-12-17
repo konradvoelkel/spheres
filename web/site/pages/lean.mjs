@@ -170,20 +170,22 @@ const LEAN_SUB = subnav("Sections of this page", [
 // 2026-12-10 over the classical unstable grid (n ≤ 35, stems −1..73): a cell counts for Lean when one of its integral
 // values rests only on statements the audit calls proved, for Agda when it also may rest on the two theorems below.
 // πₙ(Sⁿ) ≅ ℤ was a third theorem until it turned out to be on TauCeti (`classical_degree`, proved the same day).
-// The paragraph is shown only while neither theorem is proved in Lean, so it cannot outlive its claim.
-const AGDA_AHEAD = ["freudenthal_iso", "serre_stem_1"];
+// Freudenthal's theorem left the list on 2026-12-17 (lean/AtlasOfSpheres/Freudenthal.lean); it adds no value by itself.
+// The paragraph is shown only while the theorem is not proved in Lean, so it cannot outlive its claim.
+const AGDA_AHEAD = ["serre_stem_1"];
 const AGDA_AHEAD_HTML = AGDA_AHEAD.some((id) => !kindOf(id)[1] || leanProved(id))
   ? ""
-  : '<h3 id="agda-ahead">Where cubical Agda is ahead (as of 2026-12-10)</h3>\n' +
-    '<p>Two classical theorems are formalized in <a href="#effort-cubical_hopf_freudenthal_les">cubical Agda</a> ' +
-    "and not yet on mathlib or TauCeti: the Freudenthal suspension theorem " +
-    "(<code>Cubical/Homotopy/Freudenthal.agda</code>) and Brunerie's π₄(S³) ≅ ℤ/2 (<a " +
+  : '<h3 id="agda-ahead">Where cubical Agda is ahead (as of 2026-12-17)</h3>\n' +
+    "<p>One theorem behind the classical table is formalized in cubical Agda and not yet in Lean: Brunerie's " +
+    "π₄(S³) ≅ ℤ/2 (<a " +
     'href="#effort-cubical_pi4s3_brunerie"><code>Cubical/Homotopy/Group/Pi4S3/Summary.agda</code>' +
     "</a>). On the classical table of this atlas (n ≤ 35, stems −1 to 73) cubical Agda reaches 178 values and Lean " +
     "144; the 34 between them are π₄(S³), π₄(S²) (by the Hopf fibration), and the first stem π<sub>n+1</sub>(Sⁿ) ≅ " +
-    "ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal to π₄(S³). (πₙ(Sⁿ) ≅ ℤ for every n, also in cubical Agda " +
-    "as <code>Cubical/Homotopy/Group/PinSn.agda</code>, is on TauCeti as the degree.) Their Lean statements, still " +
-    "<code>sorry</code>: " +
+    'ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal\'s theorem to π₄(S³). That theorem is in <a ' +
+    'href="#effort-cubical_hopf_freudenthal_les">cubical Agda</a> (<code>Cubical/Homotopy/Freudenthal.agda</code>) ' +
+    "and, since 2026-12-17, proved in this project. (πₙ(Sⁿ) ≅ ℤ for every n, also in cubical Agda " +
+    "as <code>Cubical/Homotopy/Group/PinSn.agda</code>, is on TauCeti as the degree.) The Lean statement that is " +
+    "missing, still <code>sorry</code>: " +
     AGDA_AHEAD.map((id) => leanLink(id)).join("; ") +
     ". The Agda proofs are about the spheres of homotopy type theory; that these agree with the classical ones is " +
     "a known theorem, not itself formalized.</p>";
@@ -200,8 +202,9 @@ page("/lean/", {
     "The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable " +
     "stems. " +
     (nProofs
-      ? `${nProofs} statements have a proof: ${nProofsClassical} classical ones, with TauCeti's theorems, and ` +
-        `${nProofs - nProofsClassical} C₂-equivariant ones, proved in this project; every other proof is still ` +
+      ? `${nProofs} statements have a proof: ${nProofsClassical} classical ones, most of them with TauCeti's ` +
+        "theorems, some with Freudenthal's suspension theorem, which is proved in this project, and " +
+        `${nProofs - nProofsClassical} C₂-equivariant ones, also proved here; every other proof is still ` +
         "<code>sorry</code>."
       : "Every proof is still <code>sorry</code>.") +
     " Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, " +

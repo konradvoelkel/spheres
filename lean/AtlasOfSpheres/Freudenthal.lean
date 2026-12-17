@@ -23,7 +23,9 @@ has `m`-connected fibres (`FibreHomology.isZero_fibre` and Hurewicz's theorem). 
 
 * `isNConnected_succ`: the step from `m`-connected to `(m + 1)`-connected, for any map;
 * `isNConnected_suspensionLoop`: `σ` is `(2n - 1)`-connected;
-* `bijective_sphereSuspensionHom`, `surjective_sphereSuspensionHom`: **Freudenthal's theorem**.
+* `bijective_sphereSuspensionHom`, `surjective_sphereSuspensionHom`: **Freudenthal's theorem**;
+* `bijective_stabClassical`, `surjective_stabClassical`: the same for the stabilization
+  `πᵢ(Sⁿ) → πˢᵢ₋ₙ` of the atlas.
 
 Source of the statement: H. Freudenthal, *Über die Klassen der Sphärenabbildungen I*, Compositio
 Math. 5 (1938). The proof by the fibre of `σ` is the usual one with the homology of the loop space.
@@ -80,7 +82,8 @@ theorem isNConnected_succ [SimplyConnectedSpace Y] {f : C(X, Y)} {m : ℕ}
   have i (k : ℕ) : IsIso ((H ℤ k).map (TopCat.ofHom (MappingPathSpace.incl f))) :=
     hi.isIso_singularHomologyMap _ k
   have hmap (k : ℕ) : (H ℤ k).map p =
-      inv ((H ℤ k).map (TopCat.ofHom (MappingPathSpace.incl f))) ≫ (H ℤ k).map (TopCat.ofHom f) := by
+      inv ((H ℤ k).map (TopCat.ofHom (MappingPathSpace.incl f))) ≫
+        (H ℤ k).map (TopCat.ofHom f) := by
     rw [IsIso.eq_inv_comp, ← Functor.map_comp]
     exact congrArg (fun g ↦ (H ℤ k).map (TopCat.ofHom g)) hcomp
   have hc (b : Y) : PathConnectedSpace (p ⁻¹' {b}) := by
@@ -263,5 +266,78 @@ theorem surjective_sphereSuspensionHom {n k : ℕ} [NeZero n] (hk : k + 2 ≤ 2 
     exact h.surjective _ (by omega) _
   rw [show ⇑(sphereSuspensionHom (m + 2) k) = _ from funext (sphereSuspensionHom_eq (m + 2) k)]
   exact (HomotopyGroup.pathLoopSpaceMulEquiv k).surjective.comp (aux _ (suspensionLoop_pt _))
+
+/-! ### The stabilization -/
+
+/-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is bijective for `k ≤ j`. -/
+theorem bijective_stableStemι {k j : ℕ} (h : k ≤ j) : Function.Bijective (stableStemι k j) := by
+  have hstep (i : ℕ) (hi : j ≤ i) :
+      IsIso ((stableStemSequence k).map (homOfLE (i.le_add_right 1))) := by
+    have h' : IsIso (AddCommGrpCat.ofHom (sphereSuspensionHom (i + 2) (k + i + 1)).toAdditive) :=
+      (ConcreteCategory.isIso_iff_bijective _).2
+        (bijective_sphereSuspensionHom (by omega) (by omega))
+    rw [stableStemSequence_map_succ]
+    exact h'
+  have hmap (d : ℕ) : IsIso ((stableStemSequence k).map (homOfLE (j.le_add_right d))) := by
+    induction d with
+    | zero => exact (stableStemSequence k).map_isIso (𝟙 j)
+    | succ d ih =>
+      have := hstep (j + d) (by omega)
+      rw [← homOfLE_comp (j.le_add_right d) ((j + d).le_add_right 1), Functor.map_comp]
+      infer_instance
+  have hc : (stableStemSequence k).IsEventuallyConstantFrom j := fun i f ↦ by
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (leOfHom f)
+    exact hmap d
+  have : IsIso (stableStem.ι k j) := hc.isIso_ι_of_isColimit (colimit.isColimit _)
+  exact (ConcreteCategory.isIso_iff_bijective _).1 this
+
+/-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is onto for `k ≤ j + 1`. -/
+theorem surjective_stableStemι {k j : ℕ} (h : k ≤ j + 1) :
+    Function.Surjective (stableStemι k j) := fun b ↦ by
+  obtain ⟨c, rfl⟩ := (bijective_stableStemι h).surjective b
+  obtain ⟨a, ha⟩ := surjective_sphereSuspensionHom (n := j + 2) (k := k + j + 1) (by omega)
+    (Additive.toMul c)
+  exact ⟨Additive.ofMul a, (stableStem.ι_sphereSuspensionHom k j a).symm.trans
+    (congrArg (stableStemι k (j + 1)) (congrArg Additive.ofMul ha))⟩
+
+lemma bijective_spherePiCastHom {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i = i') :
+    Function.Bijective (SpherePi.castHom (n := n) h) := by
+  subst h; exact Function.bijective_id
+
+lemma bijective_stableStemCastHom {k k' : ℤ} (h : k = k') :
+    Function.Bijective (StableStem.castHom h) := by
+  subst h; exact Function.bijective_id
+
+/-- **Freudenthal's theorem for the stabilization**: `πᵢ(Sⁿ) → πˢᵢ₋ₙ` is bijective for
+`i < 2n - 1`. -/
+theorem bijective_stabClassical {n i : ℕ} [NeZero i] {k : ℤ} (hk : k = (i : ℤ) - n)
+    (h : i + 1 < 2 * n) : Function.Bijective (stabClassical n i k) := by
+  have hi := NeZero.ne i
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' (show 2 ≤ n by omega)
+  rcases Nat.lt_or_ge i (j + 2) with hij | hij
+  · have h1 := subsingleton_spherePi hij (Sphere.pt (j + 2))
+    have h2 := stableStem_subsingleton_of_neg (k := k) (by omega)
+    exact ⟨fun _ _ _ ↦ h1.elim _ _, fun b ↦ ⟨0, h2.elim _ _⟩⟩
+  · rw [stabClassical, dite_eq_left ⟨hij, hk⟩]
+    exact (bijective_stableStemCastHom _).comp
+      ((bijective_stableStemι (by omega)).comp (bijective_spherePiCastHom _))
+
+/-- **Freudenthal's theorem for the stabilization, the edge**: `πᵢ(Sⁿ) → πˢᵢ₋ₙ` is onto for
+`i = 2n - 1`. -/
+theorem surjective_stabClassical {n i : ℕ} [NeZero i] {k : ℤ} (hk : k = (i : ℤ) - n)
+    (h : i + 1 = 2 * n) : Function.Surjective (stabClassical n i k) := by
+  have hi := NeZero.ne i
+  match n, h, hk with
+  | 1, h, hk =>
+    obtain rfl : i = 1 := by omega
+    rw [stabClassical, dite_eq_left (by simpa using hk)]
+    exact (bijective_stableStemCastHom _).surjective.comp
+      ((surjective_stableStemι (by omega)).comp
+        ((surjective_sphereSuspensionHom (n := 1) (k := 0) (by omega)).comp
+          (bijective_spherePiCastHom (i' := 0 + 1) rfl).surjective))
+  | j + 2, h, hk =>
+    rw [stabClassical, dite_eq_left ⟨by omega, hk⟩]
+    exact (bijective_stableStemCastHom _).surjective.comp
+      ((surjective_stableStemι (by omega)).comp (bijective_spherePiCastHom _).surjective)
 
 end AtlasOfSpheres.Freudenthal

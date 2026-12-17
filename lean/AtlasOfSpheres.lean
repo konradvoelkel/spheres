@@ -15,6 +15,9 @@ import AtlasOfSpheres.EquivariantFibration
 import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.CubeSubdivision
 import AtlasOfSpheres.CartesianUpTo
+import AtlasOfSpheres.SimplyConnectedCW
+import AtlasOfSpheres.FibreHomology
+import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor

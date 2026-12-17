@@ -33,7 +33,7 @@ export const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
 export const COMPS = LN.companions || [];
 
 export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
-// the classical proofs are TauCeti's theorems, the others are proved in this project (EquivariantRange.lean)
+// the classical proofs use TauCeti's theorems and our Freudenthal.lean, the others our EquivariantRange.lean
 export const nProofsClassical = LN.statements.filter(
   (s) => s.proof === "edited" && s.atlas.startsWith("classical_"),
 ).length;

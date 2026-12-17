@@ -58,7 +58,15 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `SignHemisphere.lean` | The equator and the upper hemisphere of `S^{bσ}` |
 | `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
 
-### Towards Freudenthal's theorem
+### Freudenthal's theorem
+
+| File | What it is |
+|---|---|
+| `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
+| `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
+| `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+
+Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5):
 
 | File | What it is |
 |---|---|

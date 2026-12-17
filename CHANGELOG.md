@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Lean: Freudenthal's suspension theorem
+
+- $\pi_i(S^n)\to\pi^s_{i-n}$ is bijective for $i<2n-1$ and onto for $i=2n-1$: the two map rules `freudenthal_iso` and `freudenthal_edge` are
+  proved in Lean, and with them $\pi^s_0\cong\mathbb{Z}$ and its rational version. 43 statements are proved now.
+- The proof is new in three files (`SimplyConnectedCW.lean`, `FibreHomology.lean`, `Freudenthal.lean`). It studies the fibre of
+  $S^n\to\Omega S^{n+1}$ by homology and needs neither a spectral sequence nor the route planned on 2026-12-16
+  (`research/lean-next-steps.md` §5). Blakers–Massey stays open.
+
 ## 2026-12-17 — Search: complete Dataset entries, values in the stem titles, true dates
 
 - Every schema.org Dataset has a description, a creator and a licence, also where a page only names the atlas it belongs to (Google

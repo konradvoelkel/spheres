@@ -115,8 +115,9 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert set(REP["categories"]) == set(sm["skipped_by_category"])
     assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
-    # the classical statements TauCeti proves (2026-12-07) and the first C_2 proofs (2026-12-16,
-    # lean/AtlasOfSpheres/EquivariantRange.lean); the audit checks them
+    # the classical statements TauCeti proves (2026-12-07), the first C_2 proofs (2026-12-16,
+    # lean/AtlasOfSpheres/EquivariantRange.lean) and what Freudenthal's theorem gives (2026-12-17,
+    # lean/AtlasOfSpheres/Freudenthal.lean); the audit checks them
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
     assert sm["proof"] == {
         "sorry": sm["statements"] - len(edited),
@@ -134,11 +135,20 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert {
         s["key"] for s in edited if not s["atlas"].startswith("classical_")
     } == c2
-    assert len(edited) == 32 + len(c2)
-    # the one classical stable proof: pi^s_k = 0 for k < 0, from connectivity, not by definition
-    assert [s["key"] for s in edited if s["atlas"] == "classical_stable"] == [
-        "classical_stable_vanishing"
-    ]
+    freudenthal = {
+        "freudenthal_edge",
+        "freudenthal_iso",
+        "serre_rational_stable_q",
+        "toda_stable_stems.k0",
+    }
+    assert freudenthal <= {s["key"] for s in edited}
+    assert len(edited) == 32 + len(freudenthal) + len(c2)
+    # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), and pi^s_0
+    assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
+        "classical_stable_vanishing",
+        "serre_rational_stable_q",
+        "toda_stable_stems.k0",
+    }
     assert not REP["audited"]
 
 
@@ -283,7 +293,7 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     f = tmp_path / "lean" / "AtlasOfSpheres" / "ClassicalStable" / "Tables.lean"
     text = f.read_text(encoding="utf-8")
     block = re.search(
-        r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k0\n",
+        r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k3\n",
         text,
     )
     assert block
@@ -296,8 +306,8 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     audit = {"entries": {"toda_stable_stems.k1": {"classification": "sorry"}}}
     rep = R.report(DOM, PLAIN, tmp_path / "lean", audit)
     by = {s["key"]: s for s in rep["statements"]}
-    assert by["toda_stable_stems.k0"]["proof"] == "edited"
-    assert by["toda_stable_stems.k0"]["proof_text"] == "  exact foo"
+    assert by["toda_stable_stems.k3"]["proof"] == "edited"
+    assert by["toda_stable_stems.k3"]["proof_text"] == "  exact foo"
     assert "proof_text" not in by["toda_stable_stems.k1"]
     assert by["toda_stable_stems.k1"]["audit"] == "sorry"
     assert by["toda_stable_stems.k2"]["audit"] is None

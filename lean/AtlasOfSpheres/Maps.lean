@@ -38,7 +38,7 @@ Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_edge (n i : ℤ) (h : i = (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Function.Surjective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact Freudenthal.surjective_stabClassical (by omega) (by omega)
 -- ATLAS-STUB-END: freudenthal_edge
 
 -- ATLAS-STUB-BEGIN: freudenthal_iso  sha256:b904c68ebda1920f
@@ -48,7 +48,7 @@ Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Function.Bijective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact Freudenthal.bijective_stabClassical (by omega) (by omega)
 -- ATLAS-STUB-END: freudenthal_iso
 
 -- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:b8399b78b9d498ce

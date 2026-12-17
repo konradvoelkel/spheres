@@ -9,13 +9,24 @@ import TauCeti.Algebra.Homology.HomologySequenceLemmas
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
+
+Let `p : E ⟶ B` be a Serre fibration over a simply connected base, with path-connected fibres that
+have no homology in the degrees `1, …, m - 1`. If `p` is injective on `Hₘ` and onto on `Hₘ₊₁`, then
+the fibres have no homology in degree `m` either (`isZero_fibre`).
+
+The proof replaces `B` by a CW complex with one `0`-cell `w` and no `1`-cells
+(`AtlasOfSpheres.HighCW`). There the map `Hₖ(E, p⁻¹(w)) ⟶ Hₖ(B, w)` is an isomorphism for
+`k ≤ m + 1` (`isIso_complex`): over two consecutive skeleta this is TauCeti's comparison of
+fibrations, applied to `p` and the identity of `B`, and the five lemma for triples does the rest.
+The usual argument reads the same off the Serre spectral sequence, which is not needed here.
 -/
 
 noncomputable section
 
 universe u
 
-open CategoryTheory Limits Set Topology Topology.RelCWComplex AlgebraicTopology TauCeti TauCeti.TopCat
+open CategoryTheory Limits Set Topology Topology.RelCWComplex AlgebraicTopology
+open TauCeti TauCeti.TopCat
 
 namespace AtlasOfSpheres.FibreHomology
 

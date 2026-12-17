@@ -11,8 +11,8 @@ Let `f : Z → X` be a map of path-connected spaces, `Z` Hausdorff, which is ont
 relative CW approximation (`TauCeti.relCWApproximation`) attaches to `Z` a circle for every loop of
 `X`. Here this first step is left out, as `f` does not need it: the result `W` is a relative CW
 complex over `Z` whose cells all have dimension at least two, with a weak homotopy equivalence to
-`X` that extends `f` (`HighCW.map_isWeakHomotopyEquivalence`). The construction and the proofs follow
-TauCeti's file `AlgebraicTopology/Homotopy/CWApproximation/Relative.lean`.
+`X` that extends `f` (`HighCW.map_isWeakHomotopyEquivalence`). The construction and the proofs
+follow TauCeti's file `AlgebraicTopology/Homotopy/CWApproximation/Relative.lean`.
 
 For `Z` a point, this is a CW approximation of a simply connected space with a single `0`-cell and
 no `1`-cells. Over such a base, the homology of the fibre of a Serre fibration is compared with that

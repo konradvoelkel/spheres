@@ -18,7 +18,9 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-stable/t/toda_stable_s
 theorem toda_stable_stems.k0 :
     Nonempty (StableStem 0 ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := spherePi_self 0
+  exact ⟨(AddEquiv.ofBijective (stableStemι 0 0)
+    (Freudenthal.bijective_stableStemι le_rfl)).symm.trans e⟩
 -- ATLAS-STUB-END: toda_stable_stems.k0
 
 -- ATLAS-STUB-BEGIN: toda_stable_stems.k1  sha256:4201c0e1177edffc

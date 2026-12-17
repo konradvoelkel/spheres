@@ -78,7 +78,12 @@ Value: Q; rationalized: the cell is G ⊗ ℚ. See https://spheres.konradvoelkel
 theorem serre_rational_stable_q (k : ℤ) (h : k = 0) :
     Nonempty (TensorProduct ℤ (StableStem k) ℚ ≃+ ℚ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  subst h
+  obtain ⟨e⟩ := spherePi_self 0
+  let e' : StableStem 0 ≃+ ℤ := (AddEquiv.ofBijective (stableStemι 0 0)
+    (Freudenthal.bijective_stableStemι le_rfl)).symm.trans e
+  exact ⟨((TensorProduct.congr e'.toIntLinearEquiv (LinearEquiv.refl ℤ ℚ)).trans
+    (TensorProduct.lid ℤ ℚ)).toAddEquiv⟩
 -- ATLAS-STUB-END: serre_rational_stable_q
 
 -- ATLAS-STUB-BEGIN: serre_rational_stable_zero  sha256:89d465d65c3ff9fc

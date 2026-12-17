@@ -151,8 +151,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
 - [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 108 items without a statement, none classical; sorted into
   the packages M1–M9 in `research/lean-next-steps.md` §3.
-- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3 and F1 are done): the next C₂ statements (§4, E4a,
-  E4b), Freudenthal and Blakers–Massey (§5, from F2 on), the homotopy sheaves of `𝔾ₘ` (§6).
+- [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3 and Freudenthal's theorem are done): the next C₂ statements
+  (§4, E4a, E4b, and E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the homotopy sheaves of `𝔾ₘ` (§6).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
@@ -287,9 +287,8 @@ Needs Konrad:
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
-  HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
-  `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and
-  prove the matching cells (about 56 by the comparison).
+  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells and
+  `hopf_edge_suspension_iso`. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
 - [ ] Lean, the formalized Stacks project (`research/archive/lean-stacks-comparison.md` §1): not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.

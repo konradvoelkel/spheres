@@ -1,10 +1,10 @@
 # Lean: the next steps after v0.5.0
 
 > **Plan, 2026-12-16.** Konrad chose the five parts and asked for this plan. **Built: the clean-up (§2), the first C₂ proofs E1–E3
-> (§4) and the Freudenthal spike F1 (§5).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
+> (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State: 2,170 statements, all on definitions; 39 proved (32 classical, 7 over `C₂`); 108 atlas items have no statement.
+State (2026-12-17): 2,404 statements, all on definitions; 43 proved (36 classical, 7 over `C₂`); 108 atlas items have no statement.
 
 ## 1. The result in short
 
@@ -116,7 +116,7 @@ where the third map restricts to `S^{(b−1)σ}`. At `b = 0`, `M_0 = X^{C₂} = 
 | E3 | `fixed_points_negative`, `c2_stable_negative_vanishing` | E2 on each term of the colimit | S | E2 |
 | E4a | `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` | For a trivial action on `X`, `M_1` is a space of based maps on an interval, so contractible; then the sequence for `b = 2` | S | E1 |
 | E4b | `c2_equivariant_degree`, `c2_sign_suspended_self_maps` | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
-| E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 |
+| E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 (done) |
 
 **E1–E3 are built (2026-12-16)**; the seven statements are proved unchanged. The lifting form alone proves them: strict lifting composes, so
 neither exact sequences nor base points enter (`CubeLifting.lean`, `EquivariantRestriction.lean`, `EquivariantRange.lean`). E3 was not only
@@ -134,6 +134,23 @@ Not planned: `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_spli
 changing any definition.
 
 ## 5. Freudenthal, then Blakers–Massey
+
+**Freudenthal's theorem is proved (2026-12-17), by route (b) below, not by F2–F5.** `freudenthal_iso` and `freudenthal_edge` hold
+unchanged, and with them `π₀ˢ ≅ ℤ` and its rational version. The proof, in three new files:
+
+1. `SimplyConnectedCW.lean`: a simply connected space has a CW approximation with one `0`-cell and no `1`-cells (TauCeti's
+   construction without its first step).
+2. `FibreHomology.lean`: over a simply connected base, if the fibres have no homology in degrees `1 … m−1`, and `p` is injective on `Hₘ`
+   and onto on `Hₘ₊₁`, then `Hₘ` of the fibres vanishes. TauCeti's comparison of two fibrations over the cells of a skeleton, applied to
+   `p` and the identity of the base, replaces the spectral sequence.
+3. `Freudenthal.lean`: this and Hurewicz's theorem, applied to `σ : Sⁿ → ΩSⁿ⁺¹`. TauCeti has the homology of `ΩSⁿ⁺¹`, which is zero in the
+   degrees `n+1 … 2n−1`.
+
+Why the change of route: the packages F2–F5 rebuild a calculus of squares, while route (b) uses what TauCeti has proved since. **What it does
+not give**: Freudenthal for `n`-connected spaces (F7) and Blakers–Massey (F8). For those, F1 stands and F2 is next; `isNConnected_succ` in
+`Freudenthal.lean` holds for every map to a simply connected space and may shorten F7.
+
+The rest of this section is the plan as it was before.
 
 ### Sources
 
@@ -194,7 +211,7 @@ on the three parts of a square one at a time is not enough (the counterexample i
 (a) homotopy excision after May or Hatcher; TauCeti has the approximation lemma that avoids a point (`AvoidPoint`), but not the dimension
 count that the proof needs;
 (b) homology: compare `Sⁿ → ΩSⁿ⁺¹` by the Serre spectral sequence and the relative Hurewicz theorem, with `n = 1` by hand. This gives
-F6 but not F8. Try (b) first if only the two atlas statements matter.
+F6 but not F8. Try (b) first if only the two atlas statements matter. (**This is the way that was taken.**)
 
 **What it unlocks.** F6 proves two map rules and opens E5. It is also a prerequisite for `hopf_edge_suspension_iso` and the first stems; those
 need more (`lean-wanted-lemmas.md`). F8 proves no atlas statement by itself. Its value is for homotopy theory in Lean, and for later
@@ -246,4 +263,4 @@ exact goal. No hypothesis is added and no definition is changed to get through.
    become sharper. V2 needs it, or a comparison proof instead. Recommended: yes.
 2. **One orientation for the realization maps** (§7.2 there). It changes signs of atlas maps. Nothing in this plan depends on it.
    Recommended: yes, the stable one, in a commit of its own after K6.
-3. **Settled**: the spike F1 succeeded, so the routes (a) and (b) of §5 are not needed.
+3. **Settled**: Freudenthal's theorem is proved by route (b) of §5; F1 stays the start for Blakers–Massey.
