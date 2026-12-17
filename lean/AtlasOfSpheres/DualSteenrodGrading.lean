@@ -28,6 +28,13 @@ noncomputable def gr (d : ℕ) : Submodule (ZMod 2) DualSteenrod :=
 /-- The monomial with exponents `m`. -/
 noncomputable def mono (m : ℕ →₀ ℕ) : DualSteenrod := (monomial m 1 : MvPolynomial ℕ (ZMod 2))
 
+/-- The monomials as a basis. -/
+noncomputable def monoBasis : Module.Basis (ℕ →₀ ℕ) (ZMod 2) DualSteenrod :=
+  (basisMonomials ℕ (ZMod 2) : Module.Basis (ℕ →₀ ℕ) (ZMod 2) (MvPolynomial ℕ (ZMod 2)))
+
+theorem monoBasis_apply (m : ℕ →₀ ℕ) : monoBasis m = mono m :=
+  congrFun (coe_basisMonomials ℕ (ZMod 2)) m
+
 theorem mono_add (m n : ℕ →₀ ℕ) : mono (m + n) = mono m * mono n :=
   (by simp : monomial (m + n) (1 : ZMod 2) = monomial m 1 * monomial n 1)
 

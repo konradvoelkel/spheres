@@ -21,6 +21,7 @@ import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives
+import AtlasOfSpheres.SteenrodAlgebra
 import AtlasOfSpheres.TruncatedResolution
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
