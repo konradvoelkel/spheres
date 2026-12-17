@@ -4628,10 +4628,10 @@ The tables of Mimura 1967 (`fe4f687d855a48b7`, p. 132) and Kervaire 1960 (`a26ce
 |---|---|---|---|
 | Mimura 1967 | §1, the table (p. 132) | $\pi_{14}$, $\pi_{15}$ of $\operatorname{Spin}(9)$: $8+2$, $\infty+(2)^3$ | `so_degree_15` |
 | Kervaire 1960 | the table on p. 161, $r=4$, $m=8s+3$ | $Z+Z_2$, so $\pi_{15}(\operatorname{SO}(11))$ | `so_degree_15` |
-| Kervaire 1960 | the table on p. 161, $r=4$, $m=8s+5$ | $Z_2$, so $\pi_{17}(\operatorname{SO}(13))$ | `so_degrees_16_to_21` |
-| Yang et al. 2026 (v4, PDF and LaTeX source) | (8.21) (p. 79); p. 83; §5.6 (p. 45); pp. 168, 169, 195 | restated, 2-primary: $\pi_{16}$ of $\operatorname{SO}(10)$ and generators for $\operatorname{SO}(11)$; $\pi_{18}(\operatorname{SO}(13))$; $\pi_{20}$ of $\operatorname{SO}(11)$, $\operatorname{SO}(12)$ (now from the original); $\pi_{21}(\operatorname{SO}(14))$ | `so_degrees_16_to_21` |
-| Yang et al. 2026 (v4) | (7.25), (7.26) (p. 65) | at odd primes $\operatorname{SO}(2n+1)$ has the homotopy groups of $\operatorname{Sp}(n)$, $\operatorname{SO}(2n+2)$ those of $\operatorname{SO}(2n+1)\times S^{2n+1}$ | `so_degrees_16_to_21` |
-| Hirato et al. 2021 (arXiv:2107.00154v1) | (4.9) (p. 27) | restated, 2-primary: $\pi_{21}$ of $\operatorname{SO}(10)$ and $\operatorname{SO}(11)$ | `so_degree_21` |
+| Kervaire 1960 | the table on p. 161, $r=4$, $m=8s+5$ | $Z_2$, so $\pi_{17}(\operatorname{SO}(13))$ | `so_degrees_16_to_18` |
+| Yang et al. 2026 (v4, PDF and LaTeX source) | (8.21) (p. 79); p. 83; §5.6 (p. 45); pp. 168, 169, 195 | restated, 2-primary: $\pi_{16}$ of $\operatorname{SO}(10)$ and generators for $\operatorname{SO}(11)$; $\pi_{18}(\operatorname{SO}(13))$; also, as the originals have them, $\pi_{20}$ of $\operatorname{SO}(11)$, $\operatorname{SO}(12)$ and $\pi_{21}(\operatorname{SO}(14))$ | `so_degrees_16_to_18` |
+| Yang et al. 2026 (v4) | (7.25), (7.26) (p. 65) | at odd primes $\operatorname{SO}(2n+1)$ has the homotopy groups of $\operatorname{Sp}(n)$, $\operatorname{SO}(2n+2)$ those of $\operatorname{SO}(2n+1)\times S^{2n+1}$ | `so_degrees_16_to_18` |
+| Hirato–Kachi–Mukai 2006 (scan of the university's repository, `e0f6e4cada9ef736`) | Theorems 0.1, 0.2 (pp. 2–3) | 2-primary $\pi_{21}$, $\pi_{22}$ of all $\operatorname{SO}(n)$; $\pi_{22}(\operatorname{SO}(9))$ corrects Mimura | `hirato_kachi_mukai_2006_so`, `mimura_1967_so`; erratum `mimura_1967_spin9_22` |
 | Kachi–Mukai 2000 (journal's PDF, `13f40d182b68f341`) | the table (p. 89), Theorems 2.1 (p. 93), 3.2 (pp. 101–102) | $\pi_{19}$, $\pi_{20}$ of all $\operatorname{SO}(n)$; two mistakes in the table | `kachi_mukai_2000_so`; errata `kachi_mukai_2000_so10_odd`, `kachi_mukai_2000_so5_table` |
 
 No paper at hand states $\pi_{15}(\operatorname{SO}(10))$. The atlas's argument is in `so_degree_15`. The nLab page "orthogonal group" (read 2026-12-17)
