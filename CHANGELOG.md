@@ -3,6 +3,16 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Property tests for exact sequences and Lean terms
+
+- `tests/test_sequences_exact.py`: sequences that are exact by construction (random finitely generated abelian groups, the groups of a long exact
+  sequence as extensions of its images), one group hidden. What `derived` forces is exactly the hidden group, what `says` claims is exactly what the
+  neighbours allow, an exact sequence is never objected to, an added summand is an error. 16 example tests of `test_sequences.py` went; planted errors
+  in `sequences.py` that the tests did not notice: 13 of 45 before, 8 of 45 after (5 of those equivalent mutants).
+- `lean_terms.py` has contracts (`deal`: balanced, no Python syntax, closed arguments) and `tests/test_lean_terms.py` reads its text back with an evaluator of
+  its own. A bug found on the way: `adams_m(a*b + c*d)` was rendered `adamsM (a * b) + (c * d)`, which Lean reads as `(adamsM (a * b)) + …`; no
+  expression of the data has that shape, the generated Lean files do not change.
+
 ## 2026-12-17 — The site ships its text font
 
 - Noto Sans, with the signs of Noto Sans Math, comes with the site (`web/assets/fonts/`, 45 kB per file, SIL Open Font License) instead of the

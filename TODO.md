@@ -285,12 +285,10 @@ Needs Konrad:
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Property tests for exact sequences and Lean terms (Konrad, 2026-12-17; contracts as in SPEC §15.4):
-  - `scripts/atlas/sequences.py` first: 11 of 45 planted errors go unnoticed, the most of eight core modules (`model.py` 10 of 45). Build a
-    sequence that is exact from random finitely generated abelian groups, hide one group, and check that a forced value is the hidden group and
-    that no contradiction is reported. `orders` and `isomorphic` in `tests/test_contracts.py` decide isomorphism independently.
-  - `scripts/atlas/lean_terms.py`: its invariants as contracts, with tests on the random terms and expressions of `tests/test_contracts.py`.
-  - Then remove example tests, each only after a planted error shows that a property covers it; cases quoting a value from the literature stay.
+- [ ] Property tests, what is left of the round of 2026-12-17: `model.py` (10 of 45 planted errors unnoticed: the transport and completion engine and
+  `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
+  (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
+  `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could

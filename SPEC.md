@@ -2823,6 +2823,10 @@ tests over the atlas's own vocabulary (`tests/test_contracts.py`). Contracts on,
   `prime_powers` multiplies back to `n`, in coprime prime powers;
 - expressions: the compiled function reads only the allowed names (`names_read`); Python and Lean evaluate a
   condition to the same truth value (checked in the Lean build, §15.6);
+- Lean rendering of expressions, indices and groups (`lean_terms.py`): the text has balanced parentheses, no Python
+  syntax, and closed arguments (`paren_arg`); no hypothesis or instance twice; bound and iso statements are not
+  empty and have no `?`. Tests read the text back with an evaluator of their own (`tests/test_lean_terms.py`): a condition
+  has the same truth value in Lean as in Python, a group is the one that `orders` computes;
 - `transform` (maps between kinds): the image carries the target kind's index names;
   stabilization keeps the stem;
 - `weaker` and every derivation step: the derived status and verification are never stronger
