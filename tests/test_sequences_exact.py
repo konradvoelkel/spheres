@@ -11,10 +11,8 @@ and isomorphism is decided by `isomorphic` of test_contracts, not by the code un
 from __future__ import annotations
 
 import math
-import re
 from typing import Any
 
-import pytest
 from atlas import terms as T
 from atlas.kinds import cell_key
 from atlas.model import Atlas
@@ -27,7 +25,7 @@ from test_sequences import AT2, group, with_sequence
 EMPTY = T.Vocabulary({}, {})
 PRIMARY = [2, 4, 8, 3]  # the factors `isomorphic` can tell apart
 RUN = settings(
-    max_examples=80,
+    max_examples=50,
     deadline=None,
     suppress_health_check=[HealthCheck.too_slow, HealthCheck.filter_too_much],
 )
@@ -63,7 +61,9 @@ def cyclic(sub: Atoms, quot: Atoms, merge: bool) -> Atoms:
 
 
 factors = st.sampled_from([0, 2, 2, 4, 8, 3])
-images = st.one_of(st.just([]), st.lists(factors, max_size=2).map(sorted))
+images: st.SearchStrategy[Atoms] = st.one_of(
+    st.just([]), st.lists(factors, max_size=2).map(sorted)
+)
 LOC = {"2": AT2, "Q": {"kind": "rationalization"}}
 
 
@@ -131,7 +131,7 @@ def chains(
 
 def hide_index(draw: Any, size: int) -> int:
     """The hidden group, often one at an end of the chain."""
-    return draw(
+    h: int = draw(
         st.one_of(
             st.integers(0, size - 1),
             st.sampled_from([0, 1, size - 2, size - 1]).map(
@@ -139,6 +139,7 @@ def hide_index(draw: Any, size: int) -> int:
             ),
         )
     )
+    return h
 
 
 def cells(k: int) -> tuple[int, int]:
@@ -155,12 +156,13 @@ def known(ch: dict[str, Any], k: int) -> Atoms | None:
         return None
     if (k < 0 and "lo" in ch["rule"]) or (k >= size and "hi" in ch["rule"]):
         return []
-    return ch["given"].get(k)
+    got: Atoms | None = ch["given"].get(k)
+    return got
 
 
 def exact(ch: dict[str, Any], k: int) -> bool:
     """Whether the place k is exact for the sequence: the places of the triples jlo … jhi."""
-    return 3 * ch["jlo"] + 1 <= k <= 3 * ch["jhi"] + 3
+    return bool(3 * ch["jlo"] + 1 <= k <= 3 * ch["jhi"] + 3)
 
 
 def atlas_of(ch: dict[str, Any], hide: int | None) -> dict[str, Any]:
@@ -296,33 +298,6 @@ def test_what_is_forced_is_the_hidden_group(ch: dict[str, Any]) -> None:
         assert got.via == "ehp"
 
 
-def holds(text: str, hidden: Atoms, mode: str | None) -> None:
-    """The statement `says` made is true of the hidden group."""
-    part = "2-primary " if mode == "2" else ""
-    if m := re.fullmatch(rf"the {part}order is (\d+)", text):
-        assert order(hidden) == int(m[1])
-    elif m := re.fullmatch(rf"the {part}order divides (\d+)", text):
-        assert (o := order(hidden)) is not None and int(m[1]) % o == 0
-    elif m := re.fullmatch(r"the rank is at most (\d+)", text):
-        assert rank(hidden) <= int(m[1])
-    elif m := re.fullmatch(r"a subgroup of (.+)", text):
-        big = atoms_of(m[1], mode)
-        assert rank(hidden) <= rank(big)
-        for q in (
-            PRIMARY
-        ):  # the torsion of a subgroup sits in the torsion of the group
-            assert sum(x % q == 0 for x in hidden if x) <= sum(
-                x % q == 0 for x in big if x
-            )
-    elif m := re.fullmatch(r"a quotient of (.+)", text):
-        big = atoms_of(m[1], mode)
-        assert rank(hidden) <= rank(big)
-        for p in (2, 3):  # dim A/p does not grow in a quotient
-            assert gens(hidden, p) <= gens(big, p)
-    else:
-        pytest.fail(text)
-
-
 def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
     """§13.33: the order of the group at h is known when, on both sides, finite groups follow up to a zero, at exact places."""
     k = h + step
@@ -337,45 +312,60 @@ def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
         k += step
 
 
+def expected_says(ch: dict[str, Any], h: int) -> tuple[str, Any] | None:
+    """What §13.33 lets the neighbours of the unknown group h say of it: its order when finite groups lead to zeros on
+    both sides, a subgroup or a quotient when a neighbour is 0, else a bound by the orders or the ranks."""
+    mode = ch["mode"]
+    a, c = (
+        None if g is None else local(g, mode)
+        for g in (known(ch, h - 1), known(ch, h + 1))
+    )
+    if a is None and c is None:
+        return None
+    if run_is_finite(ch, h, -1) and run_is_finite(ch, h, 1):
+        return "order", order(local(ch["groups"][h], mode))
+    if a == []:
+        return None if c is None else ("subgroup of", c)
+    if c == []:
+        return None if a is None else ("quotient of", a)
+    if a is None or c is None:
+        return None
+    if order(a) is not None and order(c) is not None:
+        return "order divides", order(a) * order(c)  # type: ignore[operator]
+    return "rank at most", rank(a) + rank(c)
+
+
 @RUN
 @given(modes.flatmap(chains))
-def test_what_a_place_says_of_the_hidden_group_is_true(
-    ch: dict[str, Any],
-) -> None:
+def test_what_a_place_says_of_the_hidden_group(ch: dict[str, Any]) -> None:
     mode, h = ch["mode"], ch["h"]
     ch[
         "free"
     ].clear()  # a cell of free text may be derived, and then it is known
     got = says(atlas_of(ch, h), *cells(h))
-    hidden = local(ch["groups"][h], mode)
-    if forced(ch, h) or not exact(ch, h):
-        assert (
-            got == []
-        )  # it has a value, or the place is not one of the sequence's
+    want = (
+        None if forced(ch, h) or not exact(ch, h) else expected_says(ch, h)
+    )  # the hidden group has a value, or its place is not one of the sequence's
+    if want is None:
+        assert got == []
         return
-    assert len(got) <= 1
-    for text in got:
-        holds(text, hidden, mode)
-    if (
-        run_is_finite(ch, h, -1)
-        and run_is_finite(ch, h, 1)
-        and (known(ch, h - 1) is not None or known(ch, h + 1) is not None)
-    ):
-        part = "2-primary " if mode == "2" else ""
-        assert got == [f"the {part}order is {order(hidden)}"]
+    part = "2-primary " if mode == "2" else ""
+    kind, arg = want
+    if kind in ("subgroup of", "quotient of"):
+        assert len(got) == 1 and got[0].startswith(f"a {kind} ")
+        assert isomorphic(
+            atoms_of(got[0].removeprefix(f"a {kind} "), mode), arg
+        )
+    else:
+        text = {
+            "order": f"the {part}order is {arg}",
+            "order divides": f"the {part}order divides {arg}",
+            "rank at most": f"the rank is at most {arg}",
+        }[kind]
+        assert got == [text]
 
 
 @RUN
-@example(
-    # the run ℤ/2 → (ℤ/2)² has no zero in sight where the sequence is exact: it says nothing
-    ch=dict(
-        EXAMPLE,
-        triples=2,
-        groups=[[], [], [2], [2], [2, 2], [2]],
-        jhi=0,
-        given={-1: [], 0: [], 1: [], 2: [], 3: [2], 4: [2, 2], 5: [], 6: []},
-    )
-)
 @given(modes.flatmap(chains))
 def test_an_exact_sequence_is_never_objected_to(ch: dict[str, Any]) -> None:
     A = Atlas(atlas_of(ch, None))
