@@ -90,7 +90,8 @@ Cells without any value in the present windows (**tested**; the five empty ones 
 - **The ℂ page brings almost no new values.** This corrects `new-atlases-plan.md` §4.7, which recommended it because it "would bear on cells". For the seven cells it gives the
   bounds 2³, 2³, 2², 2², 2³, 2⁴, 2³ on the order. Its worth is different: it is the input of every other page, its maps are the clearest, and it can be proved.
 - **The ℝ page is where values are missing.** Belmont–Isaksen computed the stems over ℝ for s − w ≤ 11, but the groups are only in their charts, not in the paper. A page with Ext, differentials and
-  extensions is the form in which that can be entered at all.
+  extensions is the form in which that could be entered. **But:** the atlas does not read charts (Konrad, 2026-12-08, `TODO.md`, "Not doing"). So this page needs either the data behind the charts as
+  a file, or the steps worked out from the tables and arguments printed in the paper, or a new decision (D8).
 - **The BP_*BP page explains differentials.** Isaksen–Wang–Xu get most differentials over ℂ by comparison with S/τ (arXiv 2001.04247v1, §6, steps 1–7, **read**). It belongs
   to layer 2 more than to layer 1.
 
@@ -121,7 +122,7 @@ shows its weights. The drawer of a stem links to its classes, and back.
 | P4 | **Trial in Lean:** the algebra over ℂ, and a certificate for t ≤ 8, which contains the first class killed by τ, h₁⁴ in (4, 4, 4) | M | – | Ext over ℂ for t ≤ 8 is a theorem, or it is clear why not |
 | P5 | Lean over ℂ for t ≤ 18 (complete for stems 1 to 9; the classical table for 1 to 13), and the map τ = 1 | M | P4 | as for the classical table |
 | P6 | Layer 2 and 3: differentials and extensions, classical and over ℂ, first to stem 22 | L | P2 | E∞ and the extensions give exactly the values the atlas has |
-| P7 | ℝ: Ext_ℝ for s − w ≤ 11, then differentials and the 91 cells | L | P6 | each new value has its source |
+| P7 | ℝ: Ext_ℝ for s − w ≤ 11, then differentials and the 91 cells | L | P6, D8 | each new value has its source |
 | P8 | Ext over BP_*BP, and the exact sequence with the stems over ℂ | L | P2 | SPEC §13.33 checks it against the atlas |
 | P9 | C₂: the negative cone, after Guillou–Isaksen | L | P7 | the splitting is a rule |
 
@@ -173,3 +174,4 @@ and in the first non-goal, "Not a computation engine: no spectral sequence solve
 | D5 | ℝ before BP_*BP? | yes: over ℝ more than 1000 cells are empty, over ℂ seven (§4) |
 | D6 | How far do layers 2 and 3 go at first? | stem 22 (P6) |
 | D7 | May the files of Isaksen–Wang–Xu be downloaded from Zenodo, for comparison? | yes, after a look at the licence |
+| D8 | The stems over ℝ are in charts only: does the rule of 2026-12-08 (tables, no charts) stay? | yes; look first for the data behind the charts, and decide again before P7 |
