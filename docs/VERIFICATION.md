@@ -4721,3 +4721,10 @@ Yang et al. (arXiv 2610.28447v4), Theorem 12.1.1 (printed pp. 162–163) and The
 `yang_2026_so_27` ($3\leq n\leq27$; $\mathbb{Z}_{(2)}$ written $\mathbb{Z}_2$ for $n\geq15$) and `yang_2026_so_28` ($3\leq n\leq27$ except $n=11$). The proofs were not read.
 $\pi_{28}(\operatorname{SO}(11))$ is $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ in the source itself: `yang_2026_so_28_n11` (open, cell `?`). The rank of
 degree 27 is 1 from $n=15$ (rational type); degree 28 has rank 0. The odd components are not in the source. The validator's exact-sequence checks (E096) pass with the new cells.
+
+## Log, 2026-12-17 (Claude, SU(3), SU(4), Sp(2) in degrees 24 to 27)
+
+Furukawa 1978 (Bull. Aichi Univ. Education 27, pp. 71–79), Theorem 1.1, the tables on pp. 71–72, read on the page images: `furukawa_1978_su` ($n=3,4$) and `furukawa_1978_sp` ($n=2$),
+degrees 24, 25 and 27. The 2-primary parts agree with Yang et al.'s $\pi_i(\operatorname{SO}(5))$ and $\pi_i(\operatorname{SO}(6))$ (degrees 24 to 27) and the odd parts with the atlas's integral
+groups of $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ in degrees 24 and 25. Degree 26 is not entered: all three printed groups lack odd summands that the exact sequences of the bundles force
+($\mathbb{Z}/13$ in all three, $\mathbb{Z}/5$ and $\mathbb{Z}/7$ in $\operatorname{SU}(3)$): erratum `furukawa_1978_degree_26`. The proofs (pp. 73–79) were not read; Oda 1978, which treats the same groups, is not read.

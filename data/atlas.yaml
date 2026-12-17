@@ -79,7 +79,7 @@ atlases:
       Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
       $\operatorname{U}(n)$. The row $n=\infty$ is the stable group $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$.
     bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 12, i_min: 1, i_max: 23}
+    display: {n_min: 2, n_max: 12, i_min: 1, i_max: 27}
   - id: classical_so
     label: Rotation groups
     kind: classical_so
@@ -97,7 +97,7 @@ atlases:
       Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity. The row $n=\infty$ is the stable
       group $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$.
     bases: [integral]
-    display: {n_min: 1, n_max: 6, i_min: 1, i_max: 23}
+    display: {n_min: 1, n_max: 6, i_min: 1, i_max: 27}
   - id: exceptional
     label: Exceptional groups
     kind: exceptional
@@ -4468,6 +4468,15 @@ references:
     pages: 217–250
     doi: 10.1215/kjm/1250524818
     note: Read on the page image of p. 217, which has the table of results; the proofs (§§4–6) were not read.
+  - id: Furukawa1978
+    type: article
+    authors: [Yasukuni Furukawa]
+    title: The homotopy groups $\pi_i(SU(3))$, $\pi_i(SU(4))$ and $\pi_i(Sp(2))$ for $i=24,25,26$ and $27$
+    year: 1978
+    venue: The Bulletin of Aichi University of Education, Natural Science
+    volume: '27'
+    pages: 71–79
+    note: Read on the page images of pp. 71–72 (Theorem 1.1, the tables); the proofs (pp. 73–79) were not read.
   - id: Mimura1967
     type: article
     authors: [Mamoru Mimura]
@@ -18346,6 +18355,57 @@ tables:
     added: '2026-12-17'
     cells:
       - {target: {n: 11}, source: {i: 28}, value: {latex: '?', plain: '?'}, note: '(Z/2)^5 or (Z/2)^3 + Z/4; not decided in the source'}
+  - id: furukawa_1978_su
+    atlas: classical_su
+    title: '$\operatorname{SU}(3)$ and $\operatorname{SU}(4)$ in degrees 24 to 27 (Furukawa 1978)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24, 25, 27$. Degree 26 is left out: the printed groups are incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+    techniques: []
+    citations:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 71–72 (the text layer garbles the tables); the proofs were not read. The 2-primary parts agree with Yang et al.'s groups of $\operatorname{SO}(6)\cong\operatorname{SU}(4)/\pm1$ and $\operatorname{SO}(5)\cong\operatorname{Sp}(2)/\pm1$ in degrees 24 to 27, and the odd parts with the atlas's integral groups of $\operatorname{SO}(5)$, $\operatorname{SO}(6)$ in degrees 24 and 25.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/132', plain: 'Z/132'}}
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/210\oplus\mathbb{Z}/6', plain: 'Z/210 + Z/6'}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/2'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/840 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/4 + Z/2'}}
+  - id: furukawa_1978_sp
+    atlas: classical_sp
+    title: '$\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_i(\operatorname{Sp}(2))$ for $i=24, 25, 27$. Degree 26 is left out: the printed group is incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+    techniques: []
+    citations:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images of pp. 71–72 (the text layer garbles the tables); the proofs were not read. The 2-primary parts agree with Yang et al.'s groups of $\operatorname{SO}(6)\cong\operatorname{SU}(4)/\pm1$ and $\operatorname{SO}(5)\cong\operatorname{Sp}(2)/\pm1$ in degrees 24 to 27, and the odd parts with the atlas's integral groups of $\operatorname{SO}(5)$, $\operatorname{SO}(6)$ in degrees 24 and 25.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/2', plain: 'Z/840 + Z/2'}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -27349,6 +27409,30 @@ errata:
       date: '2026-12-17'
       note: >-
         The table read on the rendered page; the rank is the standard one for $E_6$ (exponents $1,4,5,7,8,11$), not read in a source here.
+    added: '2026-12-17'
+  - id: furukawa_1978_degree_26
+    kind: unclear
+    title: 'Furukawa, Bull. Aichi Univ. Education 27, p. 71: the groups $\pi_{26}$ of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$ are incomplete at the odd primes'
+    statement: >-
+      Theorem 1.1 prints $\pi_{26}(\operatorname{SU}(3))=(2)^2+3$, $\pi_{26}(\operatorname{SU}(4))=(2)^2+8+(3)^2+5+7+11$ and $\pi_{26}(\operatorname{Sp}(2))=2+8+3+5+7+11$ (orders of cyclic summands). These contradict the exact sequences of the bundles with the atlas's sphere groups. In $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group $\pi_{27}(S^7)=\mathbb{Z}/24$ has no summand of order 13, so $\pi_{26}(S^3)=\mathbb{Z}/5460\oplus\mathbb{Z}/3$ (which has $13\mid5460$) maps injectively at the prime 13 into $\pi_{26}(\operatorname{Sp}(2))$; the printed group has no 13. The same holds for $\operatorname{SU}(4)\simeq_{(13)}S^3\times S^5\times S^7$. For $\operatorname{SU}(3)$ the primes 5, 7 and 13 are all missing: $\pi_{27}(S^5)$ has no 5-, 7- or 13-torsion (stem 22), so the 5-, 7- and 13-parts of $\pi_{26}(S^3)$ inject into $\pi_{26}(\operatorname{SU}(3))$. The validator's check E096 on `su_fibration`, `so_fibration` and `sp_fibration` fails with the printed groups. The groups in degrees 24, 25 and 27 pass.
+    sources:
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72), column $i=26$', says: 'π_26(SU(3)) = (2)²+3; π_26(SU(4)) = (2)²+8+(3)²+5+7+11; π_26(Sp(2)) = 2+8+3+5+7+11'}
+    about:
+      - {atlas: classical_su, target: {n: 3}, source: {i: 26}}
+      - {atlas: classical_su, target: {n: 4}, source: {i: 26}}
+      - {atlas: classical_sp, target: {n: 2}, source: {i: 26}}
+    resolution:
+      state: open
+      text: >-
+        Not resolved. The likely cause is an omission of the primes from the first stem in which they occur ($13$ from degree 26 on), but the table of Oda (1978), which treats the same groups, is not read, and nothing read says so. The three cells stay empty. The 2-primary components of $\pi_{26}(\operatorname{SO}(5))$ and $\pi_{26}(\operatorname{SO}(6))$ are in `yang_2026_so_26` and agree with Furukawa's.
+    atlas_choice: >-
+      `furukawa_1978_su` and `furukawa_1978_sp` have no cells in degree 26.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the page image of p. 71. The argument uses the atlas's own groups $\pi_{26}(S^3)$ and $\pi_{27}(S^7)$ and the primary decomposition of the spheres (first $p$-torsion of $S^3$ in the stem $2p-3$); it does not depend on Furukawa's other entries.
     added: '2026-12-17'
 efforts:
   - id: mathlib_homotopy_group

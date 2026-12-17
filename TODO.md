@@ -252,8 +252,7 @@ Mathematics (to read before entering):
 
 Needs Konrad:
 - [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): $\operatorname{SO}(n)$, degree 29 where the book decides ($n\leq6$, $n\geq15$); $\pi_{28}(\operatorname{SO}(11))$ is open in the source (entry `yang_2026_so_28_n11`);
-  the odd components of degrees 26 to 29 are not in the book (they need
-  Fu 1978 for $\operatorname{Sp}(2)$ and $\operatorname{SU}(3)$, and Bott for large $n$: to be fetched). No table at hand for $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ in degrees 24 to 29.
+  the odd components of degrees 26 to 29 are not in the book (Furukawa 1978 has them for $n=5,6$ in degrees 24, 25, 27; degree 26 there is incomplete, erratum `furukawa_1978_degree_26`, Oda 1978 to be read; for the other $n$ they need Bott and the sphere groups). No table at hand for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29, nor for degrees 28 and 29 of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$.
 - [ ] The exceptional groups (SPEC §13.37). $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing, and so is
   everything of $F_4$ above degree 23 at the primes 2 and $\geq5$ (the 3-primary components of $G_2$ to $E_8$ are in, to degree 36 or 34; the primes $\geq5$ are in no source at hand).
   $E_6$, $E_7$, $E_8$: 2- and 3-primary only, no integral groups above the first ones; $\pi_{23}(E_7)$ is empty

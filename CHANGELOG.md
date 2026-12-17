@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — SU(3), SU(4), Sp(2) in degrees 24, 25, 27
+
+- Furukawa (1978): the integral groups, so $\operatorname{SO}(5)$ and $\operatorname{SO}(6)$ have their odd parts in degree 27 too. Degree 26 is left out: the printed groups
+  lack summands that the bundle sequences force (erratum). Windows of the SU and Sp atlases reach degree 27.
+
 ## 2026-12-17 — SO(n) in degrees 27 and 28 at the prime 2
 
 - Tables `yang_2026_so_27` and `yang_2026_so_28` (Yang et al., Theorems 12.1.1 and 13.1.1) for $3\leq n\leq27$; the window of the SO atlas reaches degree 28.

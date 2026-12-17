@@ -223,4 +223,34 @@ theorem mimura_toda_1964_sp.n2_i9 :
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i9
 
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i24  sha256:8586cd2021d9e9a6
+/-- Atlas table cell `furukawa_1978_sp.n2_i24`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i24 :
+    Nonempty (Additive (CompactSpPi 2 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i24
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i25  sha256:49fe5feb1455ac3f
+/-- Atlas table cell `furukawa_1978_sp.n2_i25`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/840 + Z/2. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i25 :
+    Nonempty (Additive (CompactSpPi 2 25) ≃+ ZMod 840 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i25
+
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i27  sha256:92c11958449dc044
+/-- Atlas table cell `furukawa_1978_sp.n2_i27`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i27 :
+    Nonempty (Additive (CompactSpPi 2 27) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i27
+
 end AtlasOfSpheres.ClassicalSp
