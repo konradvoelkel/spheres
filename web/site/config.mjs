@@ -55,6 +55,3 @@ export const ORIGIN = env.SITE_ORIGIN.replace(/\/$/, "");
 export const BING = (env.BING_SITE_VERIFICATION ?? "").trim();
 if (BING && !/^[0-9A-F]{32}$/.test(BING)) throw new Error("site.env: BING_SITE_VERIFICATION must be 32 hex digits");
 export const SITE = "Atlas of Spheres";
-// The console's previews (SPEC §13.8): another atlas, base or view in the place of the grid while the pointer rests on its
-// button. Off since 2026-12-17 (Konrad: more distracting than useful); without their data the browser's code shows none.
-export const PREVIEWS = false;

@@ -5,8 +5,7 @@ import { leanAnchor } from "../lib/lean.mjs";
 import { inline, tex } from "../lib/md.mjs";
 import { afterParen, leanProved, propLabel } from "./badges.mjs";
 import { atlases, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
-import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK, PREVIEW_XY } from "./console.mjs";
-import { PREVIEWS } from "./config.mjs";
+import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { openPath, pageUrl } from "./links.mjs";
@@ -235,12 +234,11 @@ class GridData {
       ...(l.value && l.value_localization ? { vl: locMark(l.value_localization) } : {}),
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       // for the corresponding cell when the reader switches atlas (grid-core.js correspond): target atlas, map rank,
-      // the base of this atlas the map starts from, and the place in the target's preview
+      // the base of this atlas the map starts from
       to: l.atlas,
       r: MAP_RANK(l.map),
       ab: l.dir === "out" ? l.at_base || null : null,
       ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
-      ...(PREVIEWS ? { pv: PREVIEW_XY.get(`${l.atlas}#${id}`) || null } : {}),
       // [what is known, by which item]: the drawer names the item by its title (D.items), the id only in the tooltip
       props: (l.props || []).map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]),
     };

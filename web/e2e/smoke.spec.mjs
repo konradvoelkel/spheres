@@ -58,7 +58,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   expect(w.errors).toEqual([]);
 });
 
-test("console: hovering a button changes nothing; no wild-guess button, the guess is in the drawer of an open cell", async ({
+test("console: no wild-guess button, the guess is in the drawer of an open cell", async ({
   page,
   baseURL,
 }) => {
@@ -66,13 +66,6 @@ test("console: hovering a button changes nothing; no wild-guess button, the gues
   await page.goto("/classical-unstable/");
   const grid = page.locator("#grid");
   await expect(grid.locator("caption")).toContainText("Showing groups");
-  // the previews are off (Konrad, 2026-12-17; web/site/config.mjs PREVIEWS)
-  const before = await grid.innerHTML();
-  for (const button of ['a[data-atlas="motivic_stable"]', 'button[data-coef="Q"]']) {
-    await page.locator(`nav.lcars ${button}`).hover();
-    await page.waitForTimeout(400); // longer than a preview waited (250 ms)
-    expect(await grid.innerHTML(), button).toBe(before);
-  }
   await expect(page.locator(".atlas-heading")).toHaveText("Table of classical unstable homotopy groups of spheres");
   // Konrad, 2026-12-07: the hover-only "Wild guesses" button is gone; an open cell's drawer ends with its wild guess
   await expect(page.locator("nav.lcars [data-guess]")).toHaveCount(0);

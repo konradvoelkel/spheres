@@ -8,7 +8,7 @@ import { STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
 import { CIT } from "./citation.mjs";
 import { ORIGIN, WRITE } from "./config.mjs";
-import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES, PREVIEW_SRC } from "./console.mjs";
+import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES } from "./console.mjs";
 import { contribUrl } from "./contribute.mjs";
 import { erratumTemplate } from "./errata.mjs";
 import { gridData } from "./grid-data.mjs";
@@ -237,7 +237,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}"${PREVIEW_SRC ? ` data-preview="${PREVIEW_SRC}"` : ""}>` +
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` +
       `${staticGrid(a, D, st)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),

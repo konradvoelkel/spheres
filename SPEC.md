@@ -1634,9 +1634,7 @@ corresponding cell there, so that the same place can be compared across atlases.
   `#cell=<id>` with the drawer open, `#sel=<id>` without. Escape closes the drawer and keeps the
   selection; Escape again clears it.
 - The atlas buttons of the console then lead to the corresponding cell, with the drawer open if it is
-  open here; hovering one outlines that cell in the preview (dashed) when it is on the previewed page,
-  and the status line names it and the map. No recorded link into that atlas: the button leads to the
-  atlas as before, and the status line says so. No guessing.
+  open here. No recorded link into that atlas: the button leads to the atlas as before. No guessing.
 - The corresponding cell is one of the cell's recorded links (`grid-core.js` `correspond`), ranked:
   the cell this one was reached from (a round trip returns); a map starting from the base shown
   (real realization over ℝ); stabilization, then complex realization or underlying, then the others
@@ -1651,11 +1649,8 @@ corresponding cell there, so that the same place can be compared across atlases.
   the base), else the only base the map is defined over (real realization: ℝ); a map out of this atlas
   defined over the base shown here, into an atlas that has it, uses that base. Clicking a cell writes
   its address (`?base=…#cell=…`); "Copy link" in the drawer copies it without `&from=`.
-- Console previews, switched off since 2026-12-17 (Konrad: more distracting than useful, and the same viewpoint on every atlas does not
-  exist; `PREVIEWS` in `web/site/config.mjs`; everything here about previews and hovering describes the switched-off code): a pointer has to rest 250 ms on a button before a preview
-  shows (passing over the console to the grid previews nothing); once one shows, the next button
-  shows at once; keyboard focus at once. While an atlas is previewed the heading reads "Preview"
-  and names that atlas, and the lede is dimmed.
+- The console had previews from 2026-12-04 to 2026-12-17: another atlas, base or view in the place of the grid while the pointer rested
+  on its button. Removed (Konrad): more distracting than useful, and no viewpoint is the same on every atlas.
 
 ### 13.9 Reading the explorer: UX review of staging (2026-12-04)
 
@@ -2161,9 +2156,9 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
   12,422 of 12,774 formulas are plain. Screen readers get the value as plain text (`Z/84 + (Z/2)^2`): the explorer's
   cells had it as their label already, the static table now too, and as visually hidden text for readers that take
   the page's text (a superscript would otherwise be lost there).
-- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js` (`export default {…}`), and
-  the previews in one, `assets/data/preview.<hash>.js`. The table names them (`data-src`, `data-preview`); app.js
-  imports them relative to itself, so the paths hold wherever the site is copied (M14). The hash of the content in the
+- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js` (`export default {…}`).
+  The table names it (`data-src`); app.js
+  imports it relative to itself, so the paths hold wherever the site is copied (M14). The hash of the content in the
   name keeps caches right. `/` and `/classical-unstable/` load the same module. An ES module and not JSON: while the
   write path is off the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source, as
@@ -2429,7 +2424,7 @@ directions drawn the same day Konrad chose "Rails + board". `web/lib/signs.mjs` 
 - **Where.** Beside the atlas's name wherever an atlas is named as a place to go (breadcrumbs, lists, tables, cards, subnavigation,
   drawer, concept map), `aria-hidden`, since the name says the same. Each drawing is in a page once and only if used.
 - **The rails.** On the explorer pages the same bars run over and beside the heading and the console, with the atlas's name
-  on them; they fade while another atlas is previewed. CSS borders and a mask, no script; on paper they print with
+  on them. CSS borders and a mask, no script; on paper they print with
   their cuts.
 - **The board.** The console's atlas buttons stand where the maps put them: theories from left to right, unstable over
   stable, η inverted left of motivic stable. The arrows are the recorded maps between neighbours (`vocabularies.maps`),
