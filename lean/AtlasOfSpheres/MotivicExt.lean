@@ -14,7 +14,7 @@ the description of `Ext` as the cohomology of this complex (`extOf`, `extOf_eq_z
 `extOf_surjective`), which holds degree by degree.
 
 Results, for `t ≤ 8` (all by `decide +kernel` on the checked certificate, no `sorry`):
-`finrank_extC_table` (free of the stated rank except at two places), `subsingleton_extC_three_eight`
+`finrank_extC_table` with `free_extC` (free of the stated rank except at two places), `subsingleton_extC_three_eight`
 (`Ext³,⁸ = 0`) and `nonempty_extC_four_eight` (`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`, the class `h₁⁴` killed by `τ`).
 The Adams–Novikov and Adams spectral sequences are not formalized, so this is only the `E₂` page.
 -/
@@ -507,18 +507,18 @@ theorem noUnitAt_motivic {s t : ℕ} (ht : t ≤ 8) (h : (s, t) ≠ (3, 8)) :
     simp [ExtCertificateC.noUnitAt, h1]
 
 open MotivicSteenrod in
-/-- **`Extˢ,ᵗ` over ℂ for `t ≤ 8` is free of finite rank, except at `(3, 8)` and `(4, 8)`**: its rank is
-the number of generators of degree `t` in the weighted minimal-up-to-`τ` resolution, which agrees with
-the classical `Extˢ,ᵗ` (at `τ = 1`) there. -/
-theorem finrank_extC (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
-    Module.finrank F2τ (ExtC s t) = (motivicCertificate.base.degs s).count t := by
+/-- For `t ≤ 8`, except at `(3, 8)` and `(4, 8)`, `Extˢ,ᵗ` over ℂ is `𝔽₂[τ]ⁿ`, `n` the number of generators of
+degree `t` in the resolution. -/
+theorem nonempty_extC_equiv (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
+    Nonempty (ExtC s t ≃ₗ[F2τ] (Fin ((motivicCertificate.base.degs s).count t) → F2τ)) := by
   have hv := motivicValid
   have htop : t ≤ motivicCertificate.base.top := by
     have : motivicCertificate.base.top = 8 := by decide
     omega
   rcases s with _ | s
   · have e := ExtCertificateC.extZeroEquiv hv htop (noUnitAt_motivic ht (by simp))
-    rw [e.finrank_eq, Module.finrank_fintype_fun_eq_card, card_subtype_dgr]
+    exact ⟨e.trans (LinearEquiv.funCongrLeft F2τ F2τ
+      (Fintype.equivFinOfCardEq (card_subtype_dgr _ _ _)).symm)⟩
   · have e := ExtCertificateC.extFreeEquiv hv htop
       (noUnitAt_motivic ht (by simpa using h3))
       (noUnitAt_motivic ht (by
@@ -526,17 +526,34 @@ theorem finrank_extC (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (
         apply h4
         simp only [Prod.mk.injEq] at h ⊢
         omega))
-    rw [e.finrank_eq, Module.finrank_fintype_fun_eq_card, card_subtype_dgr]
+    exact ⟨e.trans (LinearEquiv.funCongrLeft F2τ F2τ
+      (Fintype.equivFinOfCardEq (card_subtype_dgr _ _ _)).symm)⟩
+
+/-- **`Extˢ,ᵗ` over ℂ for `t ≤ 8` is free, except at `(4, 8)`** (at `(3, 8)` it is zero): no `τ`-torsion. -/
+theorem free_extC (s t : ℕ) (ht : t ≤ 8) (h4 : (s, t) ≠ (4, 8)) : Module.Free F2τ (ExtC s t) := by
+  by_cases h3 : (s, t) = (3, 8)
+  · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h3
+    have := subsingleton_extC_three_eight
+    exact Module.Free.of_subsingleton F2τ _
+  · obtain ⟨e⟩ := nonempty_extC_equiv s t ht h3 h4
+    exact Module.Free.of_equiv e.symm
+
+/-- **The rank of `Extˢ,ᵗ` over ℂ for `t ≤ 8`, except at `(3, 8)` and `(4, 8)`**: the number of generators of
+degree `t` in the resolution, which is the classical dimension (at `τ = 1`) there. -/
+theorem finrank_extC (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
+    Module.finrank F2τ (ExtC s t) = (motivicCertificate.base.degs s).count t := by
+  obtain ⟨e⟩ := nonempty_extC_equiv s t ht h3 h4
+  rw [e.finrank_eq, Module.finrank_fin_fun]
 
 /-- The places `(s, t)`, `t ≤ 8`, where `Extˢ,ᵗ` over ℂ is free of rank `1`, other than `(3, 8)` and
-`(4, 8)`: the powers of `h₀`, the classes `h₁`, `h₂`, `h₃`, `h₁²`, `h₂²`, `h₀h₂`, `h₀²h₂`, `h₀h₃`,
-`h₀²h₃`, `h₀³h₃` as they are placed in the table. -/
+`(4, 8)`: the powers of `h₀`, the classes `h₁`, `h₂`, `h₃`, `h₁²`, `h₀h₂`, `h₂²` and, at `(3, 6)`, `h₁³`
+(`τ h₁³ = h₀²h₂`). The names are the usual ones for these places; the theorem is about the groups only. -/
 def extCPlaces : List (ℕ × ℕ) :=
   [(0, 0), (1, 1), (1, 2), (1, 4), (1, 8), (2, 2), (2, 4), (2, 5), (2, 8), (3, 3), (3, 6), (4, 4),
     (5, 5), (6, 6), (7, 7), (8, 8)]
 
-/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra, `t ≤ 8`, all `s`**: free of rank `1` at the places
-of `extCPlaces` and `0` elsewhere, except at `(3, 8)` (zero, `subsingleton_extC_three_eight`) and at
+/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra, `t ≤ 8`, all `s`**: rank `1` at the places
+of `extCPlaces` and `0` elsewhere (and free, `free_extC`), except at `(3, 8)` (zero, `subsingleton_extC_three_eight`) and at
 `(4, 8)` (`𝔽₂[τ]/τ`, the class `h₁⁴`, `nonempty_extC_four_eight`). -/
 theorem finrank_extC_table (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
     Module.finrank F2τ (ExtC s t) = if (s, t) ∈ extCPlaces then 1 else 0 := by

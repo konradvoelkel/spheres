@@ -9,7 +9,7 @@ import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 
 `MotivicSteenrod` is the algebra of the functionals `f` on `A_*` with values in `𝔽₂[τ]`, with the
 convolution product, that vanish in all large degrees and have `τ ^ mwt m ∣ f(ξ^m)` for every
-monomial. Dually, it is the algebra with `𝔽₂[τ]`-basis `milnor' m` (the functional with value
+monomial. Dually, it is the algebra with `𝔽₂[τ]`-basis `mil m` (the functional with value
 `τ ^ mwt m` at `ξ^m` and `0` at the other monomials), and the product of two basis elements is the
 classical one with the power `τ ^ (mwt a + mwt c - mwt m)` at the term of `m`. That this power is not
 negative, that is that the functionals with the divisibility are closed under the product, is
