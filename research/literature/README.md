@@ -48,6 +48,22 @@ authors ──crawl──▶ papers: new ──triage──▶ triaged ──sta
 
 Progress is not written by hand anywhere: `uv run python scripts/lit.py status` computes it from the state.
 
+### The PDF library
+
+A second local folder, outside every checkout, holds one PDF (or DjVu) per work that `data/atlas.yaml` cites, named
+`Author Year - Title [ReferenceKey].pdf`. `scripts/pdf_library.py` keeps it: it copies what is new, writes the index
+(checksum, origin, version read, the items that cite it, what has no file), and lists the papers on this machine that the
+atlas does not cite, ranked by hand in the folder's `judgements.yaml`. Run it after new references; without `--write` it
+only says what would change:
+
+```bash
+uv run python -I scripts/pdf_library.py "$SPHERES_LIBRARY" --write
+```
+
+A reference with an arXiv number finds its file by itself. Every other one needs a line in the folder's `choices.yaml`
+after a look at the first page; the program prints the candidates. It only reads the folders the papers come from, and
+refuses a library inside a git checkout: the files are copyrighted and the index names local paths.
+
 ## Rules
 
 1. **Never edit** `papers.jsonl`, `authors.jsonl`, `proposals/`, `data/atlas.yaml` or `docs/VERIFICATION.md`
