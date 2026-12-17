@@ -4631,6 +4631,7 @@ The tables of Mimura 1967 (`fe4f687d855a48b7`, p. 132) and Kervaire 1960 (`a26ce
 | Kervaire 1960 | the table on p. 161, $r=4$, $m=8s+5$ | $Z_2$, so $\pi_{17}(\operatorname{SO}(13))$ | `so_degrees_16_to_21` |
 | Yang et al. 2026 (v4, PDF and LaTeX source) | (8.21) (p. 79); p. 83; §5.6 (p. 45); pp. 168, 169, 195 | restated, 2-primary: $\pi_{16}$ of $\operatorname{SO}(10)$ and generators for $\operatorname{SO}(11)$; $\pi_{18}(\operatorname{SO}(13))$; $\pi_{20}$ of $\operatorname{SO}(11)$, $\operatorname{SO}(12)$; $\pi_{21}(\operatorname{SO}(14))$ | `so_degrees_16_to_21` |
 | Yang et al. 2026 (v4) | (7.25), (7.26) (p. 65) | at odd primes $\operatorname{SO}(2n+1)$ has the homotopy groups of $\operatorname{Sp}(n)$, $\operatorname{SO}(2n+2)$ those of $\operatorname{SO}(2n+1)\times S^{2n+1}$ | `so_degrees_16_to_21` |
+| Hirato et al. 2021 (arXiv:2107.00154v1) | (4.9) (p. 27) | restated, 2-primary: $\pi_{21}$ of $\operatorname{SO}(10)$ and $\operatorname{SO}(11)$ | `so_degree_21` |
 
 No paper at hand states $\pi_{15}(\operatorname{SO}(10))$. The atlas's argument is in `so_degree_15`. The nLab page "orthogonal group" (read 2026-12-17)
 has the same group, $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$, and credits the *Encyclopedic Dictionary of Mathematics*, Appendix A, Table 6.VII; the

@@ -1785,4 +1785,24 @@ theorem so_degrees_16_to_21.n14_i21 :
   sorry
 -- ATLAS-STUB-END: so_degrees_16_to_21.n14_i21
 
+-- ATLAS-STUB-BEGIN: so_degree_21.n10_i21  sha256:b8c262ead8a9d9eb
+/-- Atlas table cell `so_degree_21.n10_i21`: $\pi_{21}(\operatorname{SO}(10))$ and $\pi_{21}(\operatorname{SO}(11))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/so/t/so_degree_21/ -/
+theorem so_degree_21.n10_i21 :
+    Nonempty (Additive (SOPi 10 21) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degree_21.n10_i21
+
+-- ATLAS-STUB-BEGIN: so_degree_21.n11_i21  sha256:e3a17d9c1eb42618
+/-- Atlas table cell `so_degree_21.n11_i21`: $\pi_{21}(\operatorname{SO}(10))$ and $\pi_{21}(\operatorname{SO}(11))$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/so_degree_21/ -/
+theorem so_degree_21.n11_i21 :
+    Nonempty (Additive (SOPi 11 21) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_degree_21.n11_i21
+
 end AtlasOfSpheres.ClassicalSO

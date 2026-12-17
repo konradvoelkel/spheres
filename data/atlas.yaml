@@ -4394,6 +4394,22 @@ references:
     volume: '42'
     pages: 89–113
     note: Not read; the bibliography and the theorem number are from arXiv:2610.28447v4. The 2-primary groups in degrees 19 and 20.
+  - id: HiratoLeeMiyauchiMukaiOhara2021
+    type: preprint
+    authors: [Yoshihiro Hirato, Jin-ho Lee, Toshiyuki Miyauchi, Juno Mukai, Mariko Ohara]
+    title: The 23-rd and 24-th homotopy groups of the $n$-th rotation group
+    year: 2021
+    arxiv: '2107.00154'
+    note: Read as arXiv v1, p. 27 only. All groups there are 2-primary components. Its main results are also in the book of Yang et al. (2026).
+  - id: HiratoKachiMukai2006
+    type: article
+    authors: [Yoshihiro Hirato, Hideyuki Kachi, Juno Mukai]
+    title: 21-st and 22-nd homotopy groups of the $n$-th rotation group
+    year: 2006
+    venue: Journal of the Faculty of Science, Shinshu University
+    volume: '41'
+    pages: 1–28
+    note: Not read; the bibliography is from arXiv:2610.28447v4, the theorem number from arXiv:2107.00154v1. The 2-primary groups in degrees 21 and 22.
   - id: Oguchi1964
     type: article
     authors: [Kunio Ôguchi]
@@ -17010,6 +17026,32 @@ tables:
       - {target: {n: 12}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {target: {n: 13}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 14}, source: {i: 21}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+  - id: so_degree_21
+    atlas: classical_so
+    title: '$\pi_{21}(\operatorname{SO}(10))$ and $\pi_{21}(\operatorname{SO}(11))$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components are $\mathbb{Z}/2$ and $(\mathbb{Z}/2)^2$, stated by Hirato, Lee, Miyauchi, Mukai and Ohara, who quote them from Hirato–Kachi–Mukai (2006). The odd components are the atlas's own argument: at odd primes $\pi_{21}(\operatorname{SO}(10))\cong\pi_{21}(\operatorname{SO}(9))\oplus\pi_{21}(S^9)$ with $\pi_{21}(\operatorname{SO}(9))=\mathbb{Z}/12$ and $\pi_{21}(S^9)=0$, which gives $\mathbb{Z}/3$, and $\pi_{21}(\operatorname{SO}(11))\cong\pi_{21}(\operatorname{Sp}(5))=\mathbb{Z}/2$, which has no odd component.
+    techniques: []
+    citations:
+      - {ref: HiratoLeeMiyauchiMukaiOhara2021, locator: '(4.9) (p. 27)', note: 'the 2-primary groups with generators; there R_n is SO(n)'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_21(Spin(9)) = Z/12'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(n) and spheres, after Harris 1961'}
+      - {ref: HiratoKachiMukai2006, locator: 'Theorem 0.1(ii), (iii) (pp. 15–16)', role: original, note: 'locator as given in the preprint of 2021; not read', second_hand: true}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read in the LaTeX source and the PDF of arXiv:2107.00154v1, which restates the two groups and does not prove them; the original paper was not read. The odd components are the atlas's own argument.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 11}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
   - id: yang_2026_so_23
     atlas: classical_so
     title: '2-primary components of $\pi_{23}(\operatorname{SO}(n))$ (Yang et al. 2026)'
