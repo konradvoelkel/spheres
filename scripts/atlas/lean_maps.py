@@ -334,7 +334,9 @@ def _j_homomorphism(a: str, b: str) -> str | None:
     return None
 
 
-def _stab_group(group: str, stable: str, name: str) -> Callable[[str, str], str | None]:
+def _stab_group(
+    group: str, stable: str, name: str
+) -> Callable[[str, str], str | None]:
     """`stabSU`, `stabSO`, `stabSp` (ClassicalStableGroups.lean), πᵢ(G(n)) → πᵢ(G)."""
 
     def term(a: str, b: str) -> str | None:

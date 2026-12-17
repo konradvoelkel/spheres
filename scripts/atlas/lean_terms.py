@@ -556,7 +556,11 @@ def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 
 # the stable group of each: the colimit over n (ClassicalStableGroups.lean), the row n = ∞ (SPEC §13.36)
-STABLE_GROUP_PI = {"SUPi": "SUStablePi", "SOPi": "SOStablePi", "CompactSpPi": "SpStablePi"}
+STABLE_GROUP_PI = {
+    "SUPi": "SUStablePi",
+    "SOPi": "SOStablePi",
+    "CompactSpPi": "SpStablePi",
+}
 
 
 def _classical_group(name: str) -> Cell:
