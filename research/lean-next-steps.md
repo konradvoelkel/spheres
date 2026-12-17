@@ -156,6 +156,23 @@ Not planned: `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_spli
 **Stop rule.** If the hemisphere pullback is awkward with `RepSphere`, use `EqMaps` and `CylinderModel` (`EquivariantMapping.lean`) before
 changing any definition.
 
+### The underlying map and the suspensions (2026-12-17)
+
+Done (`EquivariantUnderlying.lean`): `c2Underlying_c2SignSuspension` and `c2Underlying_c2Suspension`, up to the coordinate permutations
+`signPerm` (sphere, degree `(-1)^{p-q}`) and `trivRot` (cube). What remains, in this order:
+
+1. **The sign suspension for `b = 0`.** The proof needs `NeZero b` only for `repCube_succ_ne_neg` (`smash_ne_neg` wants `NeZero k`). For `b = 0`:
+   `repCube 0` is the non-base point of `S⁰` (the south pole); show `smash 0 0 0 1 (southPole, c) = c` coordinatewise (`dep (southPole) = 2`,
+   so `den = 4`, and `vec` is `c` reindexed), hence `signCubeSmash 0 = repCube 1` and the homotopy is `refl`.
+2. **The permutations act by `±1` in the stable range.** `permSphere (signPerm p q)` is a homeomorphism of degree `(-1)^{p-q}`: its action on
+   `π_n(S^{p+1})` is `±1` only stably (in general `(-ι)∘α = -α + [ι,ι]∘H(α)`); on `stabClassical` it is `±1`. Likewise `congrEquiv (trivRot a b)`
+   is `(-1)^b` on `π_n`, `n ≥ 2` (a transposition of two cube coordinates is the inverse). Neither is in the library yet.
+3. **The `ρ`-suspension.** `c2RhoSuspensionHom` is sign after trivial: needs that `sphereSuspensionHom` commutes with a reindexing of the cube that fixes
+   the last coordinate (not proved), then the underlying map of a `ρ`-suspension is `perm_* Σ² (underlying)`.
+4. **The cocone and the map out of the colimit.** With 2 and 3 the maps `±stabClassical ∘ c2UnderlyingHom` on the terms of `c2StableSequence` are
+   compatible for a choice of signs `ε_n`; define them out of `C2StablePi`, then the stable underlying map `π^{C₂}_{s,w} → π^s_s`.
+   Also open there: that `C2StablePi` does not depend on the start, and that `c2Stab` is a homomorphism and independent of the term (TODO).
+
 ## 5. Freudenthal, then Blakers–Massey
 
 **Freudenthal's theorem is proved (2026-12-17), by route (b) below, not by F2–F5.** `freudenthal_iso` and `freudenthal_edge` hold
