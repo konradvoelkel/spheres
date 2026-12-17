@@ -98,7 +98,7 @@ textVars.signs_table = {
       ["c2_stable", "two bars: its maps lead on to the classical atlas; unbroken: stable"],
       ["c2_unstable", "two bars in pieces: unstable"],
       ["classical_stable", "one bar, unbroken: stable"],
-      ["classical_so", "rings: the groups acting on spheres"],
+      ["classical_so", "rings: the Lie groups, SU(n), SO(n), Sp(n), G₂ and F₄"],
       ["classical_unstable", "one bar in pieces: unstable"],
       ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
     ]

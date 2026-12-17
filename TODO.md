@@ -254,6 +254,10 @@ Needs Konrad:
   refuses automated downloads: Konrad fetches it). With it, and with Kachi 1968, replace the second-hand citations in `so_degrees_16_to_18` and
   compare `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
   degrees 24 to 29 from Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
+- [ ] The exceptional groups (SPEC §13.36). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
+  (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
+  and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
+  a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
   $\mathbb{C}$-motivic version, or nothing for now.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,

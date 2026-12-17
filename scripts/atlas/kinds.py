@@ -1,8 +1,8 @@
 """Kinds of atlases (SPEC §13.1): index names, coordinates, validity, grid axes, notation.
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
-(target, source) with integer indices. The target is a sphere, or the rank of a classical group (SU(n), SO(n),
-Sp(n): the groups that act on spheres, SPEC §13.34); stable kinds have no target (the sphere spectrum).
+(target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
+Sp(n): the groups that act on spheres, SPEC §13.34) or the rank of an exceptional group (SPEC §13.36); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
 """
@@ -10,7 +10,7 @@ Maps between atlases (realizations, stabilization, fixed points, completion) tra
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import deal
@@ -36,6 +36,8 @@ class Kind:
     vanishing_names: frozenset[
         str
     ]  # names usable in `where` of rules for this kind
+    # headings of the rows that are not headed by their number
+    row_names: dict[int, str] = field(default_factory=dict)
 
 
 def _mot_coords(t: Idx, s: Idx) -> Idx:
@@ -116,8 +118,36 @@ def _group_kind(name: str) -> Kind:
     )
 
 
+# the compact, simply connected exceptional groups by rank, which determines the group: G_2, F_4, E_6, E_7, E_8
+EXCEPTIONAL = {2: "G", 4: "F", 6: "E", 7: "E", 8: "E"}
+_EXCEPTIONAL_ROW = {n: row for row, n in enumerate(EXCEPTIONAL, start=1)}
+
+
+def _exceptional_tex(t: Idx) -> str:
+    return f"{EXCEPTIONAL.get(t['n'], 'X')}_{{{t['n']}}}"
+
+
 KINDS: dict[str, Kind] = {
     **{kind: _group_kind(name) for kind, (name, _) in GROUPS.items()},
+    "exceptional": Kind(
+        target=("n",),
+        source=("i",),
+        coords=lambda t, s: {
+            **_group_coords(t, s),
+            "group": _EXCEPTIONAL_ROW.get(t["n"], 0),
+        },
+        valid=lambda t, s: t["n"] in EXCEPTIONAL and s["i"] >= 0,
+        modes={"rank": ("i", "group")},
+        mode_labels={"rank": ("degree i", "group")},
+        paged=False,
+        sphere_tex=_exceptional_tex,
+        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}({_exceptional_tex(t)})",
+        vanishing_names=frozenset({"n", "i"}),
+        row_names={
+            row: EXCEPTIONAL[n] + chr(ord("₀") + n)
+            for n, row in _EXCEPTIONAL_ROW.items()
+        },
+    ),
     "motivic_unstable": Kind(
         target=("p", "q"),
         source=("a", "b"),
@@ -237,9 +267,10 @@ def _evaluation(d: int) -> Callable[[Idx, Idx], tuple[Idx, Idx]]:
     return lambda t, s: ({"n": d * t["n"] - 1}, dict(s))
 
 
-def _covering(
+def _between(
     ranks: dict[int, int],
 ) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
+    """A map that exists for single groups only: the index of its source -> that of its target."""
     return lambda t, s: (
         ({"n": ranks[t["n"]]}, dict(s)) if t["n"] in ranks else None
     )
@@ -258,8 +289,13 @@ MAPS: dict[
         lambda t, s: (dict(t), {"i": s["i"] + t["n"]}),
     ),
     # Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4)
-    ("covering", "classical_sp"): ("classical_so", _covering({1: 3, 2: 5})),
-    ("covering", "classical_su"): ("classical_so", _covering({4: 6})),
+    ("covering", "classical_sp"): ("classical_so", _between({1: 3, 2: 5})),
+    ("covering", "classical_su"): ("classical_so", _between({4: 6})),
+    # SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄ (SPEC §13.36)
+    ("evaluation", "exceptional"): ("classical_unstable", _between({2: 6})),
+    ("inclusion", "classical_su"): ("exceptional", _between({3: 2})),
+    ("inclusion", "classical_so"): ("exceptional", _between({9: 4})),
+    ("inclusion", "exceptional"): ("classical_so", _between({2: 7})),
     ("complex_betti", "motivic_unstable"): (
         "classical_unstable",
         lambda t, s: ({"n": t["p"]}, {"i": s["a"]}),
@@ -324,6 +360,17 @@ MAPS: dict[
 }
 
 MAP_KINDS = sorted({k for k, _ in MAPS})
+# the maps that exist for single groups only
+SINGLE_GROUPS = frozenset(
+    {
+        ("covering", "classical_sp"),
+        ("covering", "classical_su"),
+        ("evaluation", "exceptional"),
+        ("inclusion", "classical_su"),
+        ("inclusion", "classical_so"),
+        ("inclusion", "exceptional"),
+    }
+)
 
 
 def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:

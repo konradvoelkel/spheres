@@ -87,6 +87,9 @@ export function variantFor(cell, st) {
   return null;
 }
 
+/** A row's heading: its number, or its name ("G₂" for the rank 2 of the exceptional groups, SPEC §13.36). */
+export const rowName = (y, names) => names?.[y] ?? String(y);
+
 /** Columns and rows for a mode; rows run top-down from the largest y. The stable stems are one row (Konrad,
  *  2026-12-08: rows of ten, stem = row + column, were dropped as confusing). */
 export function layout(cells, mode, ranges) {

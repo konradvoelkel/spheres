@@ -15,7 +15,7 @@ import pytest
 from atlas import terms as T
 from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr
-from atlas.kinds import KINDS, MAPS, transform
+from atlas.kinds import KINDS, MAPS, SINGLE_GROUPS, transform
 from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
@@ -229,7 +229,7 @@ def test_transform_lands_in_the_target_kind(
     @given(cells(from_kind))
     def run(ts: tuple[dict[str, int], dict[str, int]]) -> None:
         out = transform(map_kind, from_kind, to_kind, *ts)  # contracts check
-        assert (out is not None) or map_kind == "covering"
+        assert (out is not None) or (map_kind, from_kind) in SINGLE_GROUPS
 
     run()
 

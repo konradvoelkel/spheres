@@ -79,7 +79,7 @@ function otherVariant(cand, o, h, lean = {}) {
 }
 /** A cell's indices the same way in every atlas (UX review 2026-12-04): first those of the group and the sphere, in the
  *  atlas's own order (coords: also the start of every cell's aria-label), then the derived ones the grid's axes use (cx),
- *  without the layout-only "row" of the stable atlases. */
+ *  without the layout-only "row" of the stable atlases and "group" of the exceptional one. */
 export function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys]; // as in π_i(S^n): the group, then the sphere
   const fmt = (ks) =>
@@ -88,7 +88,7 @@ export function coordsOf(a, c) {
       .map((k) => `${k} = ${c.coords[k]}`)
       .join(", ");
   const rest = Object.keys(c.coords)
-    .filter((k) => !own.includes(k) && k !== "row")
+    .filter((k) => !own.includes(k) && k !== "row" && k !== "group")
     .sort();
   return { coords: fmt(own), ...(rest.length ? { cx: fmt(rest) } : {}) };
 }
@@ -304,6 +304,7 @@ export function gridData(a, pg) {
     ranges: pg.ranges || a.ranges,
     start: startCell(a, cells),
     modeLabels: a.mode_labels,
+    ...(a.row_names ? { rowNames: a.row_names } : {}),
     techniques: Object.keys(techniques),
     why: data.why,
     req: REQ,

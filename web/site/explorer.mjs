@@ -1,6 +1,6 @@
 // The explorer of an atlas page, as it is without JavaScript: heading, console, the grid of the default view, filters,
 // legend, "About these values", the results used; and the templates and data the browser's explorer works from.
-import { cellShows, layout, parseState, secondValue } from "../assets/grid-core.js";
+import { cellShows, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
@@ -40,7 +40,8 @@ function staticGrid(a, D, st) {
   const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
   const [xl, yl] = a.mode_labels[st.axes];
   const rows = ys.map(
-    (y) => `<tr><th scope="row">${y}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
+    (y) =>
+      `<tr><th scope="row">${rowName(y, D.rowNames)}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
   );
   return (
     `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +

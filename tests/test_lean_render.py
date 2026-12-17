@@ -10,7 +10,7 @@ from atlas import lean as L
 from atlas import lean_maps as LM
 from atlas import lean_terms as LT
 from atlas import terms as T
-from atlas.kinds import KINDS, MAPS, transform
+from atlas.kinds import KINDS, MAPS, SINGLE_GROUPS, transform
 from conftest import real_plain
 from hypothesis import given
 from hypothesis import strategies as st
@@ -353,7 +353,7 @@ def test_pi_0_is_not_a_group() -> None:
 @pytest.mark.parametrize(("map_kind", "fk"), sorted(MAPS))
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
-    if map_kind == "covering":  # three single groups, no formula in n
+    if (map_kind, fk) in SINGLE_GROUPS:  # no formula in n
         with pytest.raises(LT.Unexpressible):
             LM.affine(map_kind, fk, tk)
         return

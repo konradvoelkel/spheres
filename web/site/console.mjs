@@ -20,6 +20,7 @@ export const ATLAS_BUTTON = {
   classical_su: ["SU(n)", "unitary"],
   classical_so: ["SO(n)", "rotations"],
   classical_sp: ["Sp(n)", "symplectic"],
+  exceptional: ["G₂, F₄", "exceptional"],
 };
 
 const BASE_BUTTON = {
@@ -86,8 +87,8 @@ export function consoleBar(a) {
     '<button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false">' +
     '<span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>\n' +
     `<div class="lc-row lc-atlases"><span class="lc-cap">Atlas</span>${atl}</div>\n` +
-    `<div class="lc-row lc-atlases lc-groups"><span class="lc-cap" title="Groups acting on spheres">Groups</span>` +
-    `<div class="lc-btns" role="group" aria-label="Groups acting on spheres">` +
+    `<div class="lc-row lc-atlases lc-groups"><span class="lc-cap" title="Lie groups">Groups</span>` +
+    `<div class="lc-btns" role="group" aria-label="Lie groups">` +
     `${ATLAS_ORDER.filter(isGroupAtlas)
       .map((id) => button(id))
       .join("")}</div></div>\n` +
@@ -192,7 +193,7 @@ export function locMark(loc) {
       m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`,
       k: "completion",
       at: loc.at,
-      w: `${p}-complete value: a group of the ${p}-completed sphere, not the integral group`,
+      w: `${p}-complete value: a homotopy group after completion at ${p}, not the integral group`,
     };
   }
   if (loc.kind === "rationalization")

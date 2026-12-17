@@ -9,12 +9,12 @@ import { atlasPath } from "./links.mjs";
 import { ATLAS_BUTTON, valuesIn } from "./console.mjs";
 
 // Unstable atlases in the upper row, stable ones in the lower, stabilization between them; the motivic column
-// realizes to C₂ and to classical, the classical column completes to étale; the groups acting on spheres stand above. Built from the data: a map between
+// realizes to C₂ and to classical, the classical column completes to étale; the Lie groups stand above. Built from the data: a map between
 // two atlases becomes an arrow with its label; an atlas without a place here goes to the end of the lower row.
 // Inline on /maps/ and the home page (styled by style.css), and standalone at /assets/atlas-map.svg (own colours).
 const BOX = { w: 170, h: 70 };
 const COLUMNS = [95, 415, 735, 1055];
-const ROWS = [350, 580, 750, 50];
+const ROWS = [430, 660, 830, 130];
 const PLACE = {
   motivic_unstable: [0, 0],
   c2_unstable: [1, 0],
@@ -24,9 +24,10 @@ const PLACE = {
   c2_stable: [1, 1],
   classical_stable: [2, 1],
   eta_periodic: [0, 2],
-  classical_su: [1, 3],
+  classical_su: [0, 3],
   classical_so: [2, 3],
   classical_sp: [3, 3],
+  exceptional: [1, 3],
 };
 
 /** {atlas: {x, y, row}}, the centre of each box. */
@@ -109,7 +110,9 @@ function arrowShape(e) {
     const dir = Math.sign(b.x - a.x);
     const x1 = a.x + (dir * BOX.w) / 2;
     const x2 = b.x - dir * (BOX.w / 2 + 3);
-    const labels = [[m1, (x1 + x2) / 2, a.y - 9, "middle"]];
+    // a map the other way shares the line: its label goes below
+    const back = dir < 0 && ARROWS.some((f) => f.a === b && f.b === a);
+    const labels = [[m1, (x1 + x2) / 2, a.y + (back ? 20 : -9), "middle"]];
     if (m2) labels.push([m2, (x1 + x2) / 2, a.y + 20, "middle"]);
     return { path: `M${x1},${a.y} L${x2},${b.y}`, labels };
   }
@@ -126,10 +129,10 @@ function arrowShape(e) {
   return { path: `M${a.x},${y1} L${b.x},${y2}`, labels };
 }
 
-/** Over (upper row) or under (lower row) the atlases in between. */
+/** Over (upper row, groups) or under (lower row) the atlases in between. */
 function arcShape(e) {
   const { a, b, maps } = e;
-  const up = a.row === 0;
+  const up = a.row === 0 || a.row === 3;
   const side = up ? -1 : 1;
   const dir = Math.sign(b.x - a.x);
   const [slotA, slotB] = ARCS.get(e);

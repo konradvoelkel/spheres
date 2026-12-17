@@ -39,7 +39,7 @@ from .candidates import (
 )
 from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr
-from .kinds import KINDS, Idx, cell_key, transform
+from .kinds import EXCEPTIONAL, KINDS, Idx, cell_key, transform
 from .sequences import Sequences
 
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
@@ -447,6 +447,13 @@ class Atlas:
                 return [
                     ({"n": n}, {"i": i})
                     for n in span("n", d.get("n_min", 1))
+                    for i in span("i")
+                ]
+            case "exceptional":
+                return [
+                    ({"n": n}, {"i": i})
+                    for n in span("n")
+                    if n in EXCEPTIONAL
                     for i in span("i")
                 ]
             case "classical_stable":

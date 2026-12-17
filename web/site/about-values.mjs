@@ -134,11 +134,14 @@ function reliabilityText(a) {
   );
 }
 
+/** A row's number, or its name where it has one (the exceptional groups). */
+const rowWord = (a, y) => a.row_names?.[y] ?? minus(y);
+
 /** Per level and base, over the range the grid shows first; explorer.js shows the one of the current view. */
 function completenessSpans(a, pg, cells, st) {
   const r = (pg.ranges || a.ranges)[st.axes];
   const [xl, yl] = a.mode_labels[st.axes];
-  const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${minus(r.y[0])}…${minus(r.y[1])}` : ""}`;
+  const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${r.y.map((y) => rowWord(a, y)).join("…")}` : ""}`;
   return a.levels
     .flatMap((level) =>
       a.bases.map((b) => {
@@ -161,12 +164,13 @@ export function answerLine(a, pg, cells, st) {
   const r = (pg.ranges || a.ranges)[st.axes];
   const [xl, yl] = a.mode_labels[st.axes];
   const n = completeness(cells, st.axes, pg.ranges || a.ranges, st.level, st.base, fillBases(a));
-  const span = (l, [lo, hi]) => `${l.replace(/ = .*$/, "")} from ${minus(lo)} to ${minus(hi)}`;
+  const span = (l, [lo, hi]) => `${l.replace(/ = .*$/, "")} from ${lo} to ${hi}`;
   const over =
     a.levels.length > 1
       ? ` over ${plainLabel(bases[st.base].label)} (${st.level === "sheaf" ? "sheaves" : "groups of sections"})`
       : "";
-  const where = `${span(xl, r.x)}${yl ? ` and ${span(yl, r.y)}` : ""}${over}`;
+  const rows = r.y.map((y) => rowWord(a, y));
+  const where = `${span(xl, r.x.map(minus))}${yl ? ` and ${span(yl, rows)}` : ""}${over}`;
   const v = n.value + n.partial;
   if (!v && !n.local) return `The table below covers ${where}; no group there has a value yet.`;
   const unknown = n.none + n.rational;

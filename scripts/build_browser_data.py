@@ -666,6 +666,7 @@ def atlas_grid(
         "mode_labels": {m: list(v) for m, v in K.mode_labels.items()},
         "levels": list(levels_of(kind)),
         "ranges": ranges(K, cells),
+        **({"row_names": K.row_names} if K.row_names else {}),
         "pages": list(pages.values()),
         "target_keys": list(K.target),
         "source_keys": list(K.source),

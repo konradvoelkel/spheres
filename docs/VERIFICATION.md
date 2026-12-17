@@ -4637,3 +4637,22 @@ The tables of Mimura 1967 (`fe4f687d855a48b7`, p. 132) and Kervaire 1960 (`a26ce
 No paper at hand states $\pi_{15}(\operatorname{SO}(10))$. The atlas's argument is in `so_degree_15`. The nLab page "orthogonal group" (read 2026-12-17)
 has the same group, $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$, and credits the *Encyclopedic Dictionary of Mathematics*, Appendix A, Table 6.VII; the
 Dictionary itself was not read, so neither is cited.
+
+## Log, 2026-12-17 (Claude, the exceptional groups $G_2$ and $F_4$)
+
+Mimura 1967 (scan, `fe4f687d855a48b7`) and Toda 1962 read on page images; Miyauchi–Mukai–Ohara (arXiv:1705.00273v1, `9ea1dbd031dcab6f`) in the
+PDF's text.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura 1967 | §1, the table (p. 132) | $\pi_i(G_2)$, $\pi_i(F_4)$ for $i\leq23$; $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$, degree 23 up to an extension of order 4 for both; $F_4/\operatorname{Spin}(9)=\Pi$ | `mimura_1967_exceptional`, `g2_degree_23`, `f4_degree_23`, `spin9_f4_iso` |
+| Mimura 1967 | Theorems 6.1 (pp. 159–160), 8.1 (pp. 171–172) | the 2-primary components, with generators | the same, `mimura_1967_f4_22`; erratum `mimura_1967_f4_degree_23` |
+| Mimura 1967 | §3 (pp. 142–149) | the odd components | the same; erratum `mimura_1967_f4_degree_12` |
+| Mimura 1967 | Lemma 5.1 (p. 154), (8.1)′, (8.3), (8.5) and the case $i=22$ (pp. 170–171) | the groups of $S^{15}\cup_\sigma e^{23}$ and the boundary maps to $\pi_i(G_2)$ | `f4_degree_23` |
+| Mimura 1967 | (6.1) (p. 159), p. 143, Proposition 9.1 (p. 172) | the two bundles of $G_2$; $\operatorname{Spin}(7)$ splits off $S^7$ at every prime but 3 | `g2_fibration`, `spin7_g2_fibration`, `g2_spin7_injective_at_2` |
+| Miyauchi–Mukai–Ohara 2018 (v1) | Proposition 1.2, Theorem 1.3 (p. 2) | $\pi_{23}(G_2:2)\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$, with twice the generator of order 4 | `g2_degree_23`, `f4_degree_23` |
+| Toda 1962 | Lemma 6.4 (p. 54), Theorem 12.17 (p. 155) | $\eta_n\sigma_{n+1}=\sigma_n\eta_{n+7}=\bar\nu_n+\varepsilon_n$ for $n\geq10$; the groups $\pi_{n+17}(S^n)$ | `f4_degree_23` |
+| Yang et al. 2026 (v4, text layer) | p. 70; Lemma 10.3.4 (p. 114), Proposition 11.2.4 (p. 136), Proposition 13.3.11 (p. 184) | 2-primary $\pi_{23}$, $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ | `g2_degree_23`, `yang_2026_g2` |
+
+That $\pi_{23}(F_4)$ has the torsion $\mathbb{Z}/4$ is the atlas's argument; no source read states it. Cross-checks by the validator: both exact
+sequences of $G_2$ against the groups of $\operatorname{SU}(3)$, $S^6$, $\operatorname{SO}(7)$ and $S^7$, and the map rules; no conflict.

@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — An atlas of the exceptional groups, starting with G₂ and F₄
+
+- $\pi_i(G_2)$ to degree 23 and $\pi_i(F_4)$ to degree 21 and in degree 23, from Mimura (1967), with later 2-primary groups of $G_2$ from Yang et al.
+  (2026) (SPEC §13.36). They are tied to $\operatorname{SU}(3)$, $\operatorname{SO}(7)$, $\operatorname{SO}(9)$ and $S^6$ by maps and two exact sequences.
+- Mimura left two extensions open in degree 23. $\pi_{23}(G_2)\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$ is due to Miyauchi–Mukai–Ohara;
+  $\pi_{23}(F_4)\cong\mathbb{Z}\oplus\mathbb{Z}/4$ is the atlas's own argument, found in no source at hand. Two misprints are recorded.
+- The table pages of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ were captioned as tables of spheres; they now show group against degree.
+
 ## 2026-12-17 — SO(n) up to degree 22
 
 - 34 more groups of $\operatorname{SO}(n)$, $10\le n\le20$, in degrees 15 to 22: from Kachi–Mukai (2000), Hirato–Kachi–Mukai (2006) and Yang et al. (2026), with

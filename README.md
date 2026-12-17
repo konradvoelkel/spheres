@@ -5,7 +5,7 @@
 The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories:
 motivic (unstable, stable and η-periodic), classical (unstable and stable), $C_2$-equivariant (unstable and
 stable) and étale; three more atlases hold the homotopy of the groups acting on spheres,
-$\mathrm{SU}(n)$, $\mathrm{SO}(n)$ and $\mathrm{Sp}(n)$. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
+$\mathrm{SU}(n)$, $\mathrm{SO}(n)$ and $\mathrm{Sp}(n)$, and a small one that of the exceptional groups $G_2$ and $F_4$. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
 locators and techniques; the atlases are joined by the maps between the theories (realizations, stabilization,
 fixed points, completion), along which values are carried and checked. Every value says whether its source was
 read at the stated locator, and whether it is proved in Lean.

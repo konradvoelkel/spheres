@@ -150,6 +150,7 @@ FOLDER = {
     "classical_su": "ClassicalSU",
     "classical_so": "ClassicalSO",
     "classical_sp": "ClassicalSp",
+    "exceptional": "Exceptional",
 }
 Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
 
@@ -235,6 +236,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "expression": "a condition has no Lean rendering",
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
+    "exceptional": "G₂ and F₄ have no Lean definition yet",
     "other": "other",
 }
 
@@ -564,6 +566,12 @@ def _classical_group(name: str) -> Cell:
     return group
 
 
+def _exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    raise Unexpressible(
+        "the exceptional groups have no Lean definition yet", "exceptional"
+    )
+
+
 def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """πᵢ of the Bousfield–Kan completion (BousfieldKan.lean): a group for i ≥ 1, abelian for i ≥ 2."""
     i, comm = _degree(s["i"], ctx)
@@ -606,6 +614,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_stable": _c2_stable,
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
+    "exceptional": _exceptional,
 }
 
 
