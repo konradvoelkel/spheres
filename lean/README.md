@@ -78,6 +78,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | File | What it is |
 |---|---|
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
+| `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
 | `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
 | `VeryEffectiveCover.lean` | The very effective cover of a motivic spectrum, for `𝐤𝐪` |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
@@ -88,6 +89,8 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
 | `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
 | `MotivicCotensor.lean` | Cotensors of motivically fibrant spaces by simplicial sets |
+| `MotivicDiscrete.lean` | Discrete spaces that satisfy descent and `𝔸¹`-invariance are motivically fibrant |
+| `MotivicDiscreteLoops.lean` | The homotopy groups of such a space: zero in positive degrees, the `𝔾ₘ`-loops of its points in degree `0` |
 | `MotivicFibrant.lean` | The maps whose injective objects are the motivically fibrant spaces |
 | `MotivicFibrantCriterion.lean` | A criterion for motivic fibrancy |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |

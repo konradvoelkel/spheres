@@ -55,6 +55,9 @@ import AtlasOfSpheres.MotivicLiftUnique
 import AtlasOfSpheres.MotivicNaturality
 import AtlasOfSpheres.MotivicHomotopySet
 import AtlasOfSpheres.MotivicPoint
+import AtlasOfSpheres.DiscreteSSet
+import AtlasOfSpheres.MotivicDiscrete
+import AtlasOfSpheres.MotivicDiscreteLoops
 import AtlasOfSpheres.MilnorSymbols
 import AtlasOfSpheres.CodimOnePoints
 import AtlasOfSpheres.SmFlatSite
