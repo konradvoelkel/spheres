@@ -7,6 +7,16 @@ import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth
 import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
 import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
 
+/-!
+# Squares in the cohomology of the loops on a sphere
+
+The cup square of a class of degree `m + 2` on `ΩS^(m+3)`, evaluated on the products of the
+Pontryagin ring: `⟨x ⌣ x, γ · z⟩ = 2 ⟨b ⌣ c, z⟩` (`kronecker_square`), where `γ` is the fundamental
+class of the bottom sphere and `b`, `c` are the two components of the pullback of `x` along
+`S^(m+2) × ΩS^(m+3) → ΩS^(m+3)`. Over a field of characteristic two every such square is zero
+(`singularCup_self_eq_zero`).
+-/
+
 noncomputable section
 
 open CategoryTheory MonoidalCategory TauCeti AlgebraicTopology Metric TensorProduct

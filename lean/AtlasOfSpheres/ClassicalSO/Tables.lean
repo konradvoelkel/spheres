@@ -730,7 +730,9 @@ Value: Z/2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n3_i4 :
     Nonempty (Additive (SOPi 3 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := soPi_three (i := 4) (by omega)
+  obtain ⟨e'⟩ := FirstStem.spherePi_three_four
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i4
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i5  sha256:fbd33a0cab5ef13e
@@ -782,7 +784,9 @@ Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n4_i4 :
     Nonempty (Additive (SOPi 4 4) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := soPi_four (i := 4) (by omega)
+  obtain ⟨e'⟩ := FirstStem.spherePi_three_four
+  exact ⟨e.trans (e'.prodCongr e')⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i4
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i5  sha256:c5946438a11535a8

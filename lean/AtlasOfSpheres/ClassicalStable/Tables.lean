@@ -30,7 +30,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/toda_stable
 theorem toda_stable_stems.k1 :
     Nonempty (StableStem 1 ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.stableStem_one
 -- ATLAS-STUB-END: toda_stable_stems.k1
 
 -- ATLAS-STUB-BEGIN: toda_stable_stems.k10  sha256:98e646e291634392

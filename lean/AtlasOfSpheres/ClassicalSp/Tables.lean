@@ -170,7 +170,9 @@ Value: Z/2. See https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/ -/
 theorem mimura_toda_1964_sp.n2_i4 :
     Nonempty (Additive (CompactSpPi 2 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := spPi_low (n := 2) (i := 4) (by omega) (by omega)
+  obtain ⟨e'⟩ := FirstStem.spherePi_three_four
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i4
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i5  sha256:eca496e1492d7857

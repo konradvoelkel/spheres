@@ -198,7 +198,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n2_i4 :
     Nonempty (Additive (SpherePi 2 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_two_four
 -- ATLAS-STUB-END: toda_unstable_table.n2_i4
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i5  sha256:41f2bb0cedc653a9
@@ -308,7 +308,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n3_i4 :
     Nonempty (Additive (SpherePi 3 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 0
 -- ATLAS-STUB-END: toda_unstable_table.n3_i4
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n3_i5  sha256:d18615bd3c63aa0d
@@ -418,7 +418,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n4_i5 :
     Nonempty (Additive (SpherePi 4 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 1
 -- ATLAS-STUB-END: toda_unstable_table.n4_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n4_i6  sha256:2851cb2c416d4f48
@@ -518,7 +518,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n5_i6 :
     Nonempty (Additive (SpherePi 5 6) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 2
 -- ATLAS-STUB-END: toda_unstable_table.n5_i6
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n5_i7  sha256:b098289772627803
@@ -608,7 +608,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n6_i7 :
     Nonempty (Additive (SpherePi 6 7) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 3
 -- ATLAS-STUB-END: toda_unstable_table.n6_i7
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n6_i8  sha256:2f440989f16577f7
@@ -688,7 +688,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n7_i8 :
     Nonempty (Additive (SpherePi 7 8) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 4
 -- ATLAS-STUB-END: toda_unstable_table.n7_i8
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n7_i9  sha256:07aaeacc3baf5823
@@ -758,7 +758,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n8_i9 :
     Nonempty (Additive (SpherePi 8 9) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 5
 -- ATLAS-STUB-END: toda_unstable_table.n8_i9
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i11  sha256:59ebcad9e68db431
@@ -768,7 +768,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n10_i11 :
     Nonempty (Additive (SpherePi 10 11) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 7
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i11
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i12  sha256:21063b341879828c
@@ -958,7 +958,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n11_i12 :
     Nonempty (Additive (SpherePi 11 12) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 8
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i12
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i13  sha256:d90a2c91b28ee376
@@ -2798,7 +2798,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n9_i10 :
     Nonempty (Additive (SpherePi 9 10) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact FirstStem.spherePi_succ 6
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i10
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i11  sha256:cfa197d00b0d192b
