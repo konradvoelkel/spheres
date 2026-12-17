@@ -18,7 +18,7 @@ import deal
 from atlas.contrib import COLLECTIONS
 from atlas.domain import LEVELS
 from atlas.lean import proofs_in
-from atlas.loader import load_plain
+from atlas.loader import parse_plain
 from ruamel.yaml.error import YAMLError
 
 ATLAS = "data/atlas.yaml"
@@ -57,7 +57,7 @@ def is_bot_pr(
 def _items(text: str | None) -> dict[tuple[str, str], Any]:
     if text is None:
         return {}
-    plain = load_plain(text)
+    plain = parse_plain(text)
     return {
         (coll, str(x["id"])): x
         for coll in COLLECTIONS

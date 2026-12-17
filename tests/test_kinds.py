@@ -74,6 +74,13 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
         r"(S^{4})^\wedge_\ell",
         r"\pi_{7}((S^{4})^\wedge_\ell)",
     ),
+    "exceptional": (
+        CL,
+        {"n": 4, "i": 7, "group": 2},  # F₄ is in the second row
+        {"rank": (7, 2)},
+        "F_{4}",
+        r"\pi_{7}(F_{4})",
+    ),
     **{
         kind: (
             CL,
@@ -98,7 +105,7 @@ def test_a_cell_of_each_kind(kind: str) -> None:
     assert k.coords(t, s) == coords
     assert {m: tuple(coords[c] for c in k.modes[m]) for m in k.modes} == places
     assert (k.sphere_tex(t), k.group_tex(t, s)) == (sphere, group)
-    assert k.vanishing_names == set(coords) - {"row"}
+    assert k.vanishing_names == set(coords) - {"row", "group"}
     # a page per sphere where the sphere has two indices, one table for all spheres otherwise
     assert k.paged == (len(t) == 2)
 
@@ -117,6 +124,11 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
         ],
     ),
     ("n", "i"): ([(1, 0), (1, 1), (2, 0)], [(0, 1), (0, 0), (1, -1)]),
+    # by rank: G₂, F₄, E₆, E₇, E₈
+    ("exceptional",): (
+        [(2, 0), (4, 3), (6, 1), (7, 1), (8, 1)],
+        [(1, 3), (3, 3), (5, 3), (9, 3), (2, -1)],
+    ),
     ("s", "w"): ([(-3, -5), (0, 0), (2, 7)], []),
     ("k",): ([(-2,), (0,)], []),
     ("m",): ([(-2,), (0,)], []),
@@ -126,7 +138,7 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
 @pytest.mark.parametrize("kind", sorted(KINDS))
 def test_which_cells_exist(kind: str) -> None:
     k = KINDS[kind]
-    exist, not_there = EDGES[(*k.target, *k.source)]
+    exist, not_there = EDGES.get((kind,)) or EDGES[(*k.target, *k.source)]
 
     def valid(v: tuple[int, ...]) -> bool:
         n = len(k.target)
@@ -177,6 +189,10 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("j_homomorphism", "classical_so"): ({"n": 4}, {"i": 11}),
     ("covering", "classical_su"): ({"n": 6}, {"i": 7}),
     ("covering", "classical_sp"): None,  # Spin(m) = Sp(n) for n <= 2 only
+    ("evaluation", "exceptional"): None,  # G₂ only
+    ("inclusion", "exceptional"): None,  # G₂ only
+    ("inclusion", "classical_su"): None,  # SU(3) only
+    ("inclusion", "classical_so"): None,  # Spin(9) only
     ("stable_j_homomorphism", "classical_so"): None,  # from n = ∞ only
     **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},
 }
@@ -185,6 +201,11 @@ MORE: list[tuple[str, str, Any, Any]] = [
     ("covering", "classical_sp", ({"n": 1}, {"i": 7}), ({"n": 3}, {"i": 7})),
     ("covering", "classical_sp", ({"n": 2}, {"i": 7}), ({"n": 5}, {"i": 7})),
     ("covering", "classical_su", ({"n": 3}, {"i": 7}), None),
+    # SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄
+    ("inclusion", "classical_su", ({"n": 3}, {"i": 7}), ({"n": 2}, {"i": 7})),
+    ("evaluation", "exceptional", ({"n": 2}, {"i": 7}), ({"n": 6}, {"i": 7})),
+    ("inclusion", "exceptional", ({"n": 2}, {"i": 7}), ({"n": 7}, {"i": 7})),
+    ("inclusion", "classical_so", ({"n": 9}, {"i": 7}), ({"n": 4}, {"i": 7})),
     ("stable_j_homomorphism", "classical_so", SO_INF, ({}, {"k": 7})),
     ("j_homomorphism", "classical_so", SO_INF, None),
     ("evaluation", "classical_so", SO_INF, None),

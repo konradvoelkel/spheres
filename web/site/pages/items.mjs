@@ -2,6 +2,7 @@
 import { leanAnchor, leanDefAnchor, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
+import { isGroupAtlas } from "../../lib/signs.mjs";
 import { ORIGIN } from "../config.mjs";
 import { atlases, B, bases, BOUND_ONLY, cellId, LEAN_BY, LEAN_PAGE, maps, refs } from "../bundle.mjs";
 import { cap, clip, descText, fmtN, metaText, plainLabel, plural } from "../text.mjs";
@@ -55,7 +56,9 @@ function tableLeanPage(t) {
   const nProved = provedOf(ss);
   const name = descText(metaText(t.title));
   const leanDesc = clip(
-    `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: ` +
+    (ss.length === 1
+      ? `The one value of the table ${name} as a Lean 4 theorem on mathlib and TauCeti: `
+      : `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: `) +
       (nProved ? `${nProved} proved in Lean` : "none proved in Lean yet") +
       ".",
     165,
@@ -82,7 +85,7 @@ function tableLeanPage(t) {
       `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${atlasTag(t.atlas, t.id)}</a> ` +
       `› table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>\n` +
       `<h1>Lean 4 statements of the table ${titleHtml(t)}</h1>\n` +
-      `<p class="lede">Each of the ${plural(ss.length, "value")} of <a href="${itemUrl(t.id)}">the table</a> as a ` +
+      `<p class="lede">${ss.length === 1 ? "The one value" : `Each of the ${ss.length} values`} of <a href="${itemUrl(t.id)}">the table</a> as a ` +
       "Lean 4 theorem, generated from the data: " +
       (nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : "") +
       (ss.length - nProved
@@ -252,6 +255,13 @@ for (const f of B.families) {
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "family"), body, script: true });
 }
 
+/** The Lie group of a cell of SU(n), SO(n), Sp(n) or the exceptional groups: "SO(10)", "G₂". */
+const groupName = (c) => plainLabel(c.group_tex.replace(/^.*?\}\((.*)\)$/, "$1"));
+/** One cell for each Lie group of a table, in the order of n. */
+const byRow = (cs) => [...new Map(cs.map((c) => [c.target.n, c])).values()].sort((x, y) => x.target.n - y.target.n);
+/** "G₂", "G₂ and F₄", "SO(10) to SO(16)". */
+const listed = (xs) => (xs.length > 2 ? `${xs[0]} to ${xs.at(-1)}` : xs.join(" and "));
+
 /** A table's answer: how many groups it gives, over which indices, laid out how, from which source. */
 function tableAnswer(t, matrix) {
   const a = atlases[t.atlas];
@@ -265,20 +275,25 @@ function tableAnswer(t, matrix) {
   };
   const scope = !cs.length
     ? ""
-    : sk.length === 1 && tk.length === 1
-      ? `, for ${span(
-          tk[0],
-          cs.map((c) => c.target[tk[0]]),
-        )} and stems ${span(
-          "k",
-          cs.map((c) => c.source[sk[0]] - c.target[tk[0]]),
+    : isGroupAtlas(t.atlas)
+      ? `, for ${listed(byRow(cs).map(groupName))}, in ${span(
+          "degree i",
+          cs.map((c) => c.source.i),
         )}`
-      : sk.length === 1 && !tk.length
-        ? `, in stems ${span(
-            sk[0],
-            cs.map((c) => c.source[sk[0]]),
+      : sk.length === 1 && tk.length === 1
+        ? `, for ${span(
+            tk[0],
+            cs.map((c) => c.target[tk[0]]),
+          )} and stems ${span(
+            "k",
+            cs.map((c) => c.source[sk[0]] - c.target[tk[0]]),
           )}`
-        : "";
+        : sk.length === 1 && !tk.length
+          ? `, in stems ${span(
+              sk[0],
+              cs.map((c) => c.source[sk[0]]),
+            )}`
+          : "";
   const st = BOUND_ONLY.has(t.id)
     ? ", bounds only"
     : t.status !== "proved" && STATUS_PHRASE[t.status]
@@ -293,7 +308,7 @@ function tableAnswer(t, matrix) {
 }
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
  *  under the statement and above 222 Lean theorems): spheres with rows n and columns k = i − n, as Toda's tables;
- *  stable stems in one row, columns k (Konrad, 2026-12-08: rows of ten were confusing). Each value links to its row
+ *  Lie groups with one row each, columns i; stable stems in one row, columns k (Konrad, 2026-12-08: rows of ten were confusing). Each value links to its row
  *  in the list below (note, sources, Lean).
  *  "" for a table of another shape (two target or source indices). */
 function valuesMatrix(t) {
@@ -305,29 +320,39 @@ function valuesMatrix(t) {
   // the indices the table has, in order (the odd spheres of a p-primary table, the stems k ≡ 0, 1 mod 4 of Toda 2003)
   const range = (xs) => [...new Set(xs)].sort((x, y) => x - y);
   // [row, column] of a cell, the row and column labels, the corner, the caption
-  const [pos, rows, cols, corner, caption] = tk
+  const groups = isGroupAtlas(t.atlas);
+  const rowName = groups ? new Map(byRow(cs).map((c) => [c.target.n, groupName(c)])) : null;
+  const [pos, rows, cols, corner, caption] = groups
     ? [
-        (c) => [c.target[tk], c.source[sk] - c.target[tk]],
-        range(cs.map((c) => c.target[tk])),
-        range(cs.map((c) => c.source[sk] - c.target[tk])),
-        `${tk} \\ k`,
-        `Rows: the sphere dimension ${tk}; columns: the stem k = ${sk} − ${tk}; each cell is π<sub>${tk}` +
-          `+k</sub>(S<sup>${tk}</sup>).`,
+        (c) => [c.target.n, c.source.i],
+        [...rowName.keys()],
+        range(cs.map((c) => c.source.i)),
+        "group \\ i",
+        "Rows: the group; columns: the degree i; each cell is π<sub>i</sub> of the group.",
       ]
-    : [
-        (c) => [0, c.source[sk]],
-        [0],
-        range(cs.map((c) => c.source[sk])),
-        sk,
-        `Columns: the stem ${sk}; each cell is π<sup>s</sup><sub>${sk}</sub>.`,
-      ];
+    : tk
+      ? [
+          (c) => [c.target[tk], c.source[sk] - c.target[tk]],
+          range(cs.map((c) => c.target[tk])),
+          range(cs.map((c) => c.source[sk] - c.target[tk])),
+          `${tk} \\ k`,
+          `Rows: the sphere dimension ${tk}; columns: the stem k = ${sk} − ${tk}; each cell is π<sub>${tk}` +
+            `+k</sub>(S<sup>${tk}</sup>).`,
+        ]
+      : [
+          (c) => [0, c.source[sk]],
+          [0],
+          range(cs.map((c) => c.source[sk])),
+          sk,
+          `Columns: the stem ${sk}; each cell is π<sup>s</sup><sub>${sk}</sub>.`,
+        ];
   const at = new Map(cs.map((c) => [pos(c).join(","), c]));
   const head = cols.map((k) => `<th scope="col">${minus(k)}</th>`).join("");
   const body = rows
     .map(
       (r) =>
         '<tr><th scope="row">' +
-        (tk ? minus(r) : `π<sup>s</sup><sub>${sk}</sub>`) +
+        (rowName?.get(r) ?? (tk ? minus(r) : `π<sup>s</sup><sub>${sk}</sub>`)) +
         "</th>" +
         cols
           .map((k) => {

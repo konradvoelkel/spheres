@@ -236,7 +236,9 @@ class Explorer {
     const body = table.createTBody();
     for (const y of ys) {
       const row = body.insertRow();
-      row.append(el("th", { scope: "row", className: y === sy ? "selected" : null }, yLabel ? rowName(y, D.rowNames) : ""));
+      row.append(
+        el("th", { scope: "row", className: y === sy ? "selected" : null }, yLabel ? rowName(y, D.rowNames) : ""),
+      );
       for (const x of xs) this.fillCell(row.insertCell(), at.get(`${x},${y}`), s);
     }
     this.counter.textContent = this.countWords(s);

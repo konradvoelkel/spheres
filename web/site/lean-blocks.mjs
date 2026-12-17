@@ -67,15 +67,13 @@ function declLine(file, decl) {
   // the name as declared: the full name less the namespaces it sits in (Tables.lean declares `table.k20`), longest first
   const parts = decl.split(".");
   for (let j = 1; j < parts.length; j++) {
-    const name = parts
-      .slice(j)
-      .join(".")
-      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const plain = parts.slice(j).join(".");
+    const name = plain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const re = new RegExp(
       "^\\s*(?:@\\[[^\\]]*\\]\\s*)?(?:private |protected |noncomputable " +
         `)*(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque) ${name}(?![\\w'.])`,
     );
-    const i = LEAN_LINES.get(file).findIndex((l) => re.test(l));
+    const i = LEAN_LINES.get(file).findIndex((l) => l.includes(plain) && re.test(l));
     if (i >= 0) return i + 1;
   }
   return null;

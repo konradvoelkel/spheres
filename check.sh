@@ -13,8 +13,7 @@ uv sync --frozen
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
-uv run python scripts/fmt_atlas.py --check data/atlas.yaml
-uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
+# pytest also checks the data (valid without warnings, canonical format), and so does the site build
 uv run pytest -q -n auto
 uv run python scripts/sync_lean_stubs.py --check
 lean_changed() {

@@ -22,11 +22,14 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import deal
 import export_cells
 import export_pages
 from atlas import domain, lean_report, progress
@@ -54,6 +57,7 @@ from atlas.kinds import (
     shown_indices,
     transform,
 )
+from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas, levels_of
 from validate_atlas import validate
 
@@ -688,7 +692,11 @@ def atlas_grid(
         "mode_labels": {m: list(v) for m, v in K.mode_labels.items()},
         "levels": list(levels_of(kind)),
         "ranges": ranges(K, cells),
-        **({"row_names": {str(top): "∞"}} if kind in GROUPS else {}),
+        **(
+            {"row_names": K.row_names or {top: "∞"}}
+            if K.row_names or kind in GROUPS
+            else {}
+        ),
         "pages": list(pages.values()),
         "target_keys": list(K.target),
         "source_keys": list(K.source),
@@ -801,12 +809,29 @@ def counts(bundle: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build(
-    plain: dict[str, Any], lean_audit: dict[str, Any] | None
-) -> dict[str, Any]:
+@dataclass(frozen=True)
+class Expanded:
+    """An atlas with every value of its windows: half the work of a bundle, and all that the choice of the windows needs."""
+
+    atlas: Atlas
+    cands: list[Candidate]
+    table: Table
+
+
+def expand(plain: dict[str, Any]) -> Expanded:
     A = Atlas(plain)
     cands = A.candidates()
-    table = A.resolve(cands)
+    return Expanded(A, cands, A.resolve(cands))
+
+
+def build(
+    plain: dict[str, Any],
+    lean_audit: dict[str, Any] | None,
+    expanded: Expanded | None = None,
+) -> dict[str, Any]:
+    """The bundle. `expanded`: the same atlas, if it is there already."""
+    e = expanded or expand(plain)
+    A, cands, table = e.atlas, e.cands, e.table
     edges = A.edges()
     links = cell_links(A, edges, table)
     limits = constraints(A, table)
@@ -890,23 +915,21 @@ FIT_AXIS: dict[str, tuple[str, str]] = {
 FIT_MAX = 120
 
 
-def open_columns(
-    bundle: dict[str, Any], atlas_id: str, coord: str
-) -> dict[int, bool]:
-    """Column -> whether it has a cell with no candidate at all, for one atlas of a bundle. A rationalized
-    value does not count (SPEC §13.20): Serre's rational groups fill every column of the classical atlases."""
+def open_columns(e: Expanded, atlas_id: str, coord: str) -> dict[int, bool]:
+    """Column -> whether it has a cell with no candidate at all, for one atlas. A rationalized value does not
+    count (SPEC §13.20): Serre's rational groups fill every column of the classical atlases."""
+    if atlas_id not in e.atlas.atlases:
+        return {}
+    kind = e.atlas.kind(atlas_id)
     cols: dict[int, bool] = {}
-    for a in bundle["atlases"]:
-        if a["id"] != atlas_id:
-            continue
-        for pg in a["pages"]:
-            for c in pg["cells"]:
-                x = c["coords"][coord]
-                cols[x] = cols.get(x, False) or not any(
-                    (k.get("localization") or {}).get("kind")
-                    != "rationalization"
-                    for k in c["cands"]
-                )
+    for t, s in e.atlas.window(atlas_id):
+        x = KINDS[kind].coords(t, s)[coord]
+        key = cell_key(t, s)
+        cols[x] = cols.get(x, False) or not any(
+            (c.localization or {}).get("kind") != "rationalization"
+            for level in levels_of(kind)
+            for c in e.table.get((atlas_id, key, level), {"cands": []})["cands"]
+        )
     return cols
 
 
@@ -922,15 +945,15 @@ def first_open_column(cols: dict[int, bool], last: int, limit: int) -> int:
 
 
 def fit_windows(
-    plain: dict[str, Any], audit: dict[str, Any] | None
-) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[int, int]]]:
-    """Build the bundle; widen windows whose last column is full.
+    plain: dict[str, Any],
+) -> tuple[Expanded, dict[str, Any], dict[str, tuple[int, int]]]:
+    """Expand the atlas; widen windows whose last column is full.
 
-    One probe build widens every such window by FIT_MAX at once and gives each its first open
+    One probe widens every such window by FIT_MAX at once and gives each its first open
     column. The probe can overstate: a value it carries along a map out of one widened window into
     another (the weight-zero stems `pi^s_k` of the motivic window into the classical one) is gone
-    once the first window ends where it will. So the bundle is built with those ends and every end
-    moves back to the first open column of that bundle, until none moves (ends only move back, so
+    once the first window ends where it will. So the atlas is expanded with those ends and every end
+    moves back to the first open column there, until none moves (ends only move back, so
     this stops): the columns a window gains are full in the bundle that is shipped."""
     axis = {
         a["id"]: FIT_AXIS[a["kind"]]
@@ -945,19 +968,17 @@ def fit_windows(
                 a["display"][axis[a["id"]][0]] = ends[a["id"]]
         return out
 
-    def open_ends(
-        bundle: dict[str, Any], ends: dict[str, int]
-    ) -> dict[str, int]:
+    def open_ends(e: Expanded, ends: dict[str, int]) -> dict[str, int]:
         return {
             aid: first_open_column(
-                open_columns(bundle, aid, axis[aid][1]),
+                open_columns(e, aid, axis[aid][1]),
                 last[aid],
                 end - last[aid],
             )
             for aid, end in ends.items()
         }
 
-    bundle = build(plain, audit)
+    e = expand(plain)
     last = {
         a["id"]: a["display"].get(axis[a["id"]][0], 0)
         for a in plain["atlases"]
@@ -966,17 +987,17 @@ def fit_windows(
     far = {
         aid: end + FIT_MAX
         for aid, end in last.items()
-        if not open_columns(bundle, aid, axis[aid][1]).get(end, True)
+        if not open_columns(e, aid, axis[aid][1]).get(end, True)
     }
     if not far:
-        return bundle, plain, {}
-    ends = open_ends(build(widened(far), audit), far)
+        return e, plain, {}
+    ends = open_ends(expand(widened(far)), far)
     while True:
         out = widened(ends)
-        bundle = build(out, audit)
-        back = open_ends(bundle, ends)
+        e = expand(out)
+        back = open_ends(e, ends)
         if back == ends:
-            return bundle, out, {aid: (last[aid], ends[aid]) for aid in ends}
+            return e, out, {aid: (last[aid], ends[aid]) for aid in ends}
         ends = back
 
 
@@ -1008,6 +1029,45 @@ def write_data_files(
         (out / name).write_text(text, encoding="utf-8")
 
 
+def bad_findings(atlas: Path, schema: Path, strict: bool) -> int:
+    """The validator's errors, with `strict` its warnings too."""
+    found, _, _ = validate(atlas, schema)
+    return sum(strict or f.severity == "error" for f in found)
+
+
+def compiled(
+    args: argparse.Namespace, audit: dict[str, Any] | None
+) -> tuple[Any, ...] | None:
+    """(bundle, data with the windows as shown, windows that grew, Lean report, progress); None for an atlas that does
+    not validate. The validator and the count for /progress/ take as long as half of the rest and need nothing from it: they
+    run beside it."""
+    with ProcessPoolExecutor(2) as pool:
+        bad = pool.submit(bad_findings, args.atlas, args.schema, args.strict)
+        try:
+            plain = to_plain(load_rt(args.atlas))
+            rep = lean_report.report(
+                domain.build(plain), plain, args.lean_dir, audit
+            )
+            goals = pool.submit(progress.report, plain, rep)
+            expanded, plain, grown = fit_windows(plain)
+            bundle = build(plain, audit, expanded)
+            rep = lean_report.report(
+                domain.build(plain), plain, args.lean_dir, audit
+            )
+            made = (bundle, plain, grown, rep, goals.result())
+        except Exception:
+            if not bad.result():
+                raise  # not the data's fault
+            made = None
+        if n := bad.result():
+            print(
+                f"build_browser_data: atlas has {n} finding(s); run validate_atlas.py",
+                file=sys.stderr,
+            )
+            return None
+        return made
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="compile the atlas into the browser bundle"
@@ -1022,22 +1082,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lean-out", type=Path, default=None)
     ap.add_argument("--data-out", type=Path, default=None)
     ap.add_argument("--lean-dir", type=Path, default=ROOT / "lean")
+    ap.add_argument("--strict", action="store_true", help="refuse warnings too")
     args = ap.parse_args(argv)
-    found, _, plain = validate(args.atlas, args.schema)
-    errors = [f for f in found if f.severity == "error"]
-    if errors:
-        print(
-            f"build_browser_data: atlas has {len(errors)} error(s); run validate_atlas.py",
-            file=sys.stderr,
-        )
-        return 1
-    assert isinstance(plain, dict), "an atlas without errors is a mapping"
     audit = (
         json.loads(args.lean_audit.read_text())
         if args.lean_audit and args.lean_audit.is_file()
         else None
     )
-    bundle, plain, grown = fit_windows(plain, audit)
+    made = compiled(args, audit)
+    if made is None:
+        return 1
+    bundle, plain, grown, rep, goals = made
     for aid, (old, new) in grown.items():
         print(
             f"build_browser_data: {aid}: window widened to {new} (column {old} was full)"
@@ -1060,12 +1115,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")
-    rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
     write_data_files(
         args.data_out or args.out.with_name("data"),
         bundle,
         plain,
-        progress.report(plain, rep),
+        goals,
     )
     for c in rep["companions"]:
         if c["unknown"]:
@@ -1087,4 +1141,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    # A fifth of the time. The tests check the contracts on the same data, and the validator, in a process of its own,
+    # keeps them (SPEC §15.4).
+    deal.disable()
     sys.exit(main())

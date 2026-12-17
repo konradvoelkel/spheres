@@ -23,10 +23,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(11);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(12);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(11);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(12);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -455,7 +455,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(11);
+  expect(ds.hasPart.length).toBe(12);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);
@@ -2430,4 +2430,21 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
   await page.goto("/contribute/?atlas=classical_unstable&item=constructor");
   await expect(page.locator("#keys-hint")).not.toBeEmpty();
   await expect(page.locator("#started-from")).toBeHidden();
+});
+
+test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({
+  page,
+}) => {
+  await page.goto("/exceptional/#cell=4_23");
+  await page.waitForSelector("html[data-grid=ready]");
+  await expect(page.locator("#grid")).toContainText("F₄");
+  await expect(page.locator("#grid")).toContainText("G₂");
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toContainText("i = 23, n = 4");
+  await expect(drawer).not.toContainText("group = ");
+  await page.goto("/exceptional/t/mimura_1967_exceptional/");
+  const rows = page.locator("table.values-matrix tbody th[scope=row]");
+  await expect(rows).toHaveText(["G₂", "F₄"]);
+  await page.goto("/so/t/kachi_mukai_2000_so/");
+  await expect(rows.first()).toHaveText("SO(10)");
 });

@@ -2,24 +2,54 @@
 
 from __future__ import annotations
 
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, ClassVar
 
-from build_browser_data import first_open_column, open_columns
+from atlas.kinds import cell_key
+from build_browser_data import Expanded, first_open_column, open_columns
 
 
-def _bundle(cols: dict[int, list[bool]]) -> dict[str, Any]:
-    cells = [
-        {"coords": {"k": k}, "cands": [] if is_open else [{"plain": "0"}]}
-        for k, opens in cols.items()
-        for is_open in opens
-    ]
-    return {"atlases": [{"id": "x", "pages": [{"cells": cells}]}]}
+class Grid:
+    """The cells pi_{n+k}(S^n) of an atlas "x", for the stems and spheres given."""
+
+    atlases: ClassVar[dict[str, Any]] = {"x": {}}
+
+    def __init__(self, cells: list[tuple[int, int]]) -> None:
+        self.cells = cells
+
+    def kind(self, aid: str) -> str:
+        return "classical_unstable"
+
+    def window(self, aid: str) -> list[tuple[dict[str, int], dict[str, int]]]:
+        return [({"n": n}, {"i": n + k}) for k, n in self.cells]
+
+
+def _expanded(cells: dict[tuple[int, int], str | None]) -> Expanded:
+    """(stem, sphere) -> None for an open cell, else the kind of its value's localization ("" for none)."""
+    table = {
+        ("x", cell_key({"n": n}, {"i": n + k}), "sections"): {
+            "cands": [
+                SimpleNamespace(localization={"kind": loc} if loc else None)
+            ]
+        }
+        for (k, n), loc in cells.items()
+        if loc is not None
+    }
+    grid: Any = Grid(list(cells))
+    return Expanded(grid, [], table)
 
 
 def test_open_columns_marks_a_column_open_if_any_cell_is() -> None:
-    b = _bundle({0: [False, False], 1: [False, True], 2: [True]})
-    assert open_columns(b, "x", "k") == {0: False, 1: True, 2: True}
-    assert open_columns(b, "y", "k") == {}
+    e = _expanded(
+        {(0, 2): "", (0, 3): "", (1, 2): "", (1, 3): None, (2, 2): None}
+    )
+    assert open_columns(e, "x", "k") == {0: False, 1: True, 2: True}
+    assert open_columns(e, "y", "k") == {}
+
+
+def test_a_rational_value_leaves_a_cell_open() -> None:
+    e = _expanded({(0, 2): "rationalization", (1, 2): "completion"})
+    assert open_columns(e, "x", "k") == {0: True, 1: False}
 
 
 def test_last_column_with_an_open_cell_stays() -> None:
@@ -50,35 +80,19 @@ def test_a_window_does_not_keep_columns_another_probe_filled(
     real = {"X": 7, "Y": 4}  # the last column each atlas fills by itself
     builds: list[dict[str, int]] = []
 
-    def fake(plain: dict[str, Any], audit: Any) -> dict[str, Any]:
+    def expand(plain: dict[str, Any]) -> dict[str, int]:
         ends = {
             a["id"]: next(iter(a["display"].values())) for a in plain["atlases"]
         }
         builds.append(ends)
-        full = {"X": max(real["X"], ends["Y"]), "Y": real["Y"]}
-        return {
-            "atlases": [
-                {
-                    "id": aid,
-                    "pages": [
-                        {
-                            "cells": [
-                                {
-                                    "coords": {"k": k},
-                                    "cands": [{"plain": "Z"}]
-                                    if k <= full[aid]
-                                    else [],
-                                }
-                                for k in range(end + 1)
-                            ]
-                        }
-                    ],
-                }
-                for aid, end in ends.items()
-            ]
-        }
+        return ends
 
-    monkeypatch.setattr(B, "build", fake)
+    def columns(ends: dict[str, int], aid: str, coord: str) -> dict[int, bool]:
+        full = {"X": max(real["X"], ends["Y"]), "Y": real["Y"]}
+        return {k: k > full[aid] for k in range(ends[aid] + 1)}
+
+    monkeypatch.setattr(B, "expand", expand)
+    monkeypatch.setattr(B, "open_columns", columns)
     monkeypatch.setattr(
         B, "FIT_AXIS", {"cs": ("k_max", "k"), "ms": ("m_max", "k")}
     )
@@ -88,7 +102,7 @@ def test_a_window_does_not_keep_columns_another_probe_filled(
             {"id": "Y", "kind": "ms", "display": {"m_max": 3}},
         ]
     }
-    _, out, grown = B.fit_windows(plain, None)
+    _, out, grown = B.fit_windows(plain)
     assert grown == {"X": (5, 8), "Y": (3, 5)}
     assert [a["display"] for a in out["atlases"]] == [
         {"k_max": 8},

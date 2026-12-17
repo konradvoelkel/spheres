@@ -2,7 +2,7 @@
 // Two facts about an atlas, each with a shape of its own, so that neither depends on a colour:
 //   the theory: one bar for every theory its maps lead to (motivic → C₂ → classical): three, two, one; étale has dots;
 //   the kind: unbroken bars for a stable atlas, bars in pieces for an unstable one; η inverted is stable with one gap;
-//   rings for the groups acting on spheres.
+//   rings for the Lie groups.
 // The colours (--t-motivic, …) are in style.css. Pure; web/build.mjs puts the pieces into the pages.
 
 const BARS = {
@@ -11,9 +11,16 @@ const BARS = {
   classical: ["classical"],
   etale: ["etale"],
 };
-export const familyOf = (aid) => (aid.startsWith("c2") ? "c2" : aid === "eta_periodic" ? "motivic" : aid.split("_")[0]);
-/** The atlases of the groups acting on spheres, SU(n), SO(n) and Sp(n) (SPEC §13.34). */
-export const isGroupAtlas = (aid) => /^classical_(su|so|sp)$/.test(aid);
+export const familyOf = (aid) =>
+  aid.startsWith("c2")
+    ? "c2"
+    : aid === "eta_periodic"
+      ? "motivic"
+      : aid === "exceptional"
+        ? "classical"
+        : aid.split("_")[0];
+/** The atlases of Lie groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), and the exceptional ones (§13.37). */
+export const isGroupAtlas = (aid) => /^(classical_(su|so|sp)|exceptional)$/.test(aid);
 export const kindOf = (aid) =>
   isGroupAtlas(aid)
     ? "group"
@@ -82,7 +89,7 @@ export function frame(aid, name, html) {
 }
 
 // The board: the atlases where the maps put them. Columns the theories, upper row unstable, lower row stable; an atlas
-// without a place here comes after the others. The groups acting on spheres have a row of their own (web/site/console.mjs).
+// without a place here comes after the others. The Lie groups have a row of their own (web/site/console.mjs).
 const PLACE = {
   motivic_unstable: [2, 1],
   c2_unstable: [3, 1],

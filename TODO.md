@@ -251,9 +251,14 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): the groups of $\operatorname{SO}(n)$ in degrees 15 to 22
-  beyond Spin(7), Spin(9) and the stable range need the papers named in `docs/VERIFICATION.md` (2026-12-17); then degrees 24 to 29 from
-  Yang et al. (G6), and the motivic groups $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (G7).
+- [ ] The groups acting on spheres (SPEC §13.34; `research/new-atlases-plan.md` §3.6): Kachi 1968 (J. Fac. Sci. Shinshu Univ. 3, 13–33, not at
+  hand) replaces the second-hand citation for degree 16 in `kachi_mukai_1999_so` and should have $\pi_{15}(\operatorname{SO}(10))$, the atlas's own
+  argument in `so_degree_15`. $\pi_{23}$ is 2-primary only for $n=3,\dots,6$, $8$ and $10,\dots,18$ in `yang_2026_so_23`: add the odd components. Then
+  degrees 24 to 29 from Yang et al. (G6).
+- [ ] The exceptional groups (SPEC §13.37). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
+  (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
+  and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
+  a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
 - [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
   $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the
@@ -299,9 +304,6 @@ Needs Konrad:
 - [ ] Lean, the formalized Stacks project (`research/archive/lean-stacks-comparison.md` §1): not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
-- [ ] Speed of the checks (2026-12-16: expressions and terms are parsed once, the bundle takes half the time). Next: `_family_candidates` in
-  `scripts/atlas/model.py` tries 31 million parameter combinations where the conditions would narrow the loops; `fit_windows` builds the
-  table three times; `contrib.apply` parses and checks the atlas twice more for its contract.
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.
 
 ## M14 — `v1.0.0`, with a DOI (after M13)

@@ -1529,6 +1529,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 | `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
+| `exceptional` (2026-12-17, §13.37) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -2572,6 +2573,26 @@ rows of the same atlases, not atlases of their own: one look shows where a colum
 - **Lean.** The stable groups have no Lean definition yet, so these eight map rules have no statement. The Lean statements of Bott's items
   are about finite $n$; a cell of the row $\infty$ never counts as proved in Lean.
 
+### 13.37 The exceptional groups (2026-12-17)
+
+One small atlas, `exceptional`, with a row for each compact, simply connected exceptional group; it starts with $G_2$ and $F_4$ (Konrad,
+2026-12-17). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to
+$\operatorname{SO}(9)$.
+
+- **Index.** The target is the rank $n$: $2$ for $G_2$, $4$ for $F_4$, and $6,7,8$ kept for $E_6,E_7,E_8$. A rank without a group in the atlas
+  is no cell. The grid's rows are numbered without gaps (`group`) and headed by name: a kind may give `row_names`, which the bundle and the
+  explorer pass on.
+- **Maps.** `evaluation` $G_2\to S^6$; `inclusion` (a new map kind) for $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{Spin}(7)$ and
+  $\operatorname{Spin}(9)\to F_4$, the last two read on $\operatorname{SO}$, which has the same groups for $i\geq2$. Each is defined for one $n$.
+- **Sequences** (§13.33): $\operatorname{SU}(3)\to G_2\to S^6$ and $G_2\to\operatorname{Spin}(7)\to S^7$. The fibration over
+  $F_4/\operatorname{Spin}(9)$, the octonionic projective plane, is not entered: the plane has no atlas.
+- **Values.** Mimura (1967) to degree 22 for $G_2$ and 21 for $F_4$; degree 23 settles his two open extensions, for $G_2$ by
+  Miyauchi–Mukai–Ohara, for $F_4$ by an argument of the atlas's own, written out in `f4_degree_23`. $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or
+  $\mathbb{Z}/27$ and has only its 2-primary value.
+- **Lean.** No definition of these groups yet; the items are skipped with the reason `exceptional`.
+- **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
+  of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -2811,8 +2832,8 @@ tests over the atlas's own vocabulary (`tests/test_contracts.py`). Contracts on,
   values;
 - Lean rendering: the human-owned proof region is unchanged by a rewrite.
 
-Contracts stay on in tests, `check.sh` and CI; the site build may switch them off for speed
-(`deal.disable()`), never the validator or the service.
+Contracts stay on in tests, the validator and the service. The site build switches them off in the process that makes
+the bundle (`deal.disable()`, since 2026-12-17); the validator runs beside it in its own process and keeps them.
 
 ### 15.5 Lean for every item and atlas
 

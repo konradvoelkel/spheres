@@ -14,6 +14,7 @@ const host = live ? new URL(live).host : null;
 
 export default defineConfig({
   testDir: "web/e2e",
+  fullyParallel: true, // all tests are in one file; 102 s -> 32 s (2026-12-17)
   timeout: 30_000,
   retries: 0,
   reporter: "line",

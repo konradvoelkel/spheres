@@ -178,11 +178,11 @@ def test_p_adic_fields_take_the_char_0_items_and_their_own(
 
 
 def test_plain_data_is_read_once_and_handed_out_as_copies() -> None:
-    """load_plain parses a text once (the atlas takes seconds), and no caller sees what another one changed."""
+    """parse_plain parses a text once (the atlas takes seconds), and no caller sees what another one changed."""
     text = "entries: [{id: a, added: 2026-12-04}]\n"
-    before = loader._plain_pickle.cache_info()
-    one, two = loader.load_plain(text), loader.load_plain(text)
-    after = loader._plain_pickle.cache_info()
+    before = loader._parsed.cache_info()
+    one, two = loader.parse_plain(text), loader.parse_plain(text)
+    after = loader._parsed.cache_info()
     assert (after.misses - before.misses, after.hits - before.hits) == (1, 1)
     one["entries"][0]["id"] = "b"
     assert two == {"entries": [{"id": "a", "added": "2026-12-04"}]}

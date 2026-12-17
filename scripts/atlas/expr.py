@@ -165,6 +165,49 @@ def _compiled(
     return _closure(tree)
 
 
+def _parts(n: ast.AST) -> list[ast.AST]:
+    """Conditions that all hold where `n` does: the members of an `and`, the links of a chain `0 <= a <= b`."""
+    if isinstance(n, ast.BoolOp) and isinstance(n.op, ast.And):
+        return [p for v in n.values for p in _parts(v)]
+    if isinstance(n, ast.Compare):
+        terms = [n.left, *n.comparators]
+        return [
+            ast.Compare(left=terms[i], ops=[op], comparators=[terms[i + 1]])
+            for i, op in enumerate(n.ops)
+        ]
+    return [n]
+
+
+def early_tests(
+    src: str, params: list[str]
+) -> list[list[Callable[[Mapping[str, int]], int | bool]]]:
+    """For each parameter, in their order, the parts of a condition that can be decided once it is set: where one is
+    false the whole condition is, whatever the later parameters are. A search over the parameters skips those
+    (31 million combinations of the families, 2026-12-17). A part may raise where the whole, read from left to
+    right, would have stopped before it: then it decides nothing."""
+    compile_expr(src, set(params))  # checked as a whole
+    out: list[list[Callable[[Mapping[str, int]], int | bool]]] = [
+        [] for _ in params
+    ]
+    for part in _parts(ast.parse(src.strip(), mode="eval").body):
+        read = {x.id for x in ast.walk(part) if isinstance(x, ast.Name)}
+        at = max((params.index(x) for x in read if x in params), default=None)
+        if at is not None:
+            out[at].append(_closure(part))
+    return out
+
+
+def possible(
+    tests: list[Callable[[Mapping[str, int]], int | bool]],
+    env: Mapping[str, int],
+) -> bool:
+    """False where one of the early tests fails."""
+    try:
+        return all(test(env) for test in tests)
+    except (ArithmeticError, ExprError, ValueError):
+        return True
+
+
 def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
     if isinstance(n, ast.Constant):
         if type(n.value) is not int:

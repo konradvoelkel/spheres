@@ -143,6 +143,7 @@ function drawCard({ css, logo, title, desc, excerpt, big, figure, rows, cols }) 
       .map((tr) => [tr, number(tr.cells[0])])
       .filter(([, v]) => !Number.isNaN(v))
       .sort((a, b) => a[1] - b[1]);
+    if (!sorted.length) return new Set(body.slice(-rows)); // rows with names (the exceptional groups): the lowest
     const zero = sorted.reduce((b, r) => (Math.abs(r[1]) < Math.abs(b[1]) ? r : b), sorted[0]);
     const filled = ([tr]) =>
       [...tr.cells].filter((c, i) => columns.has(i) && i > 0 && c.querySelector(".katex")).length;

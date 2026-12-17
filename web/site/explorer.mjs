@@ -40,7 +40,8 @@ function staticGrid(a, D, st) {
   const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
   const [xl, yl] = a.mode_labels[st.axes];
   const rows = ys.map(
-    (y) => `<tr><th scope="row">${rowName(y, D.rowNames)}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
+    (y) =>
+      `<tr><th scope="row">${rowName(y, D.rowNames)}</th>${xs.map((x) => staticCell(D, at.get(`${x},${y}`), st)).join("")}</tr>`,
   );
   return (
     `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +

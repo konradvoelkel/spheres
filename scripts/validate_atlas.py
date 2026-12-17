@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas.checks import check_all
 from atlas.findings import Finding
-from atlas.loader import format_path, line_of, load_rt, to_plain
+from atlas.loader import format_path, line_of, load_rt, parse_plain
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import best_match
 from ruamel.yaml.error import MarkedYAMLError
@@ -41,8 +41,10 @@ def schema_findings(plain: object, schema: dict[str, Any]) -> list[Finding]:
 def validate(
     yaml_path: Path, schema_path: Path
 ) -> tuple[list[Finding], Any, Any]:
+    """The findings, the tree with the line numbers (None without a finding: nothing asks for a line then) and the
+    plain data."""
     try:
-        rt = load_rt(yaml_path)
+        plain = parse_plain(Path(yaml_path).read_text(encoding="utf-8"))
     except MarkedYAMLError as ex:
         line = (ex.problem_mark.line + 1) if ex.problem_mark else 1
         return (
@@ -50,12 +52,11 @@ def validate(
             None,
             None,
         )
-    plain = to_plain(rt)
     schema = json.loads(Path(schema_path).read_text(encoding="utf-8"))
     found = schema_findings(plain, schema)
     if not found:
         found = check_all(plain)
-    return found, rt, plain
+    return found, load_rt(yaml_path) if found else None, plain
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -38,8 +38,16 @@ from .candidates import (
     weaker,
 )
 from .coefficients import characteristic, localize_nf
-from .expr import ExprError, compile_expr
-from .kinds import GROUPS, INFTY, KINDS, Idx, cell_key, transform
+from .expr import ExprError, compile_expr, early_tests, possible
+from .kinds import (
+    EXCEPTIONAL,
+    GROUPS,
+    INFTY,
+    KINDS,
+    Idx,
+    cell_key,
+    transform,
+)
 from .sequences import Sequences
 
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
@@ -449,6 +457,13 @@ class Atlas:
                     for n in (*span("n", d.get("n_min", 1)), INFTY)
                     for i in span("i")
                 ]
+            case "exceptional":
+                return [
+                    ({"n": n}, {"i": i})
+                    for n in span("n")
+                    if n in EXCEPTIONAL
+                    for i in span("i")
+                ]
             case "classical_stable":
                 return [({}, {"k": k}) for k in span("k")]
             case "eta_periodic":
@@ -557,6 +572,7 @@ class Atlas:
         params = f["params"]
         names = set(params)
         where = compile_expr(f["where"], names)
+        early = early_tests(f["where"], params)
         tgt = {
             k: compile_expr(v, names)
             for k, v in (f.get("target") or {}).items()
@@ -598,7 +614,8 @@ class Atlas:
                 return
             for v in box:
                 env[params[i]] = v
-                rec(i + 1, env)
+                if possible(early[i], env):
+                    rec(i + 1, env)
             env.pop(params[i], None)
 
         rec(0, {})

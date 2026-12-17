@@ -98,6 +98,15 @@ atlases:
       group $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$.
     bases: [integral]
     display: {n_min: 1, n_max: 6, i_min: 1, i_max: 23}
+  - id: exceptional
+    label: Exceptional groups
+    kind: exceptional
+    path: exceptional
+    description: >-
+      Homotopy groups $\pi_i(G_2)$ and $\pi_i(F_4)$ of the compact, simply connected exceptional groups; one row per group, named by its
+      rank.
+    bases: [integral, two_primary]
+    display: {n_min: 2, n_max: 4, i_min: 1, i_max: 28}
 vocabularies:
   bases:
     - id: perfect_field
@@ -1114,6 +1123,50 @@ vocabularies:
       to_base: integral
       description: The double covering $\operatorname{SU}(4)=\operatorname{Spin}(6)\to\operatorname{SO}(6)$.
       citations: [{ref: MimuraToda1991, locator: 'Ch. IV, 6.17 and the sentence before it (p. 218)'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: eval_g2
+      label: Evaluation at a vector
+      kind: evaluation
+      from: exceptional
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: >-
+        $G_2$ acts transitively on the unit sphere $S^6$ of the imaginary octonions, with stabilizer $\operatorname{SU}(3)$: the bundle $G_2\to S^6$.
+      citations: [{ref: Mimura1967, locator: '§1 (p. 132) and (6.1) (p. 159)', note: 'the fibering G₂/SU(3) = S⁶'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: su3_in_g2
+      label: Inclusion
+      kind: inclusion
+      from: classical_su
+      to: exceptional
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\operatorname{SU}(3)\subset G_2$, the stabilizer of a unit vector of $S^6$.
+      citations: [{ref: Mimura1967, locator: '§1 (p. 132) and (6.1) (p. 159)', note: 'the fibering G₂/SU(3) = S⁶'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: g2_in_spin7
+      label: Inclusion
+      kind: inclusion
+      from: exceptional
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: >-
+        $G_2\subset\operatorname{Spin}(7)$, the stabilizer of a unit vector of $S^7$, followed by the covering $\operatorname{Spin}(7)\to\operatorname{SO}(7)$, an isomorphism on $\pi_i$ for $i\geq2$.
+      citations: [{ref: Mimura1967, locator: '§3 (p. 143) and §9 (p. 172)', note: 'the fibering Spin(7)/G₂ = S⁷'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: spin9_in_f4
+      label: Inclusion
+      kind: inclusion
+      from: classical_so
+      to: exceptional
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\operatorname{Spin}(9)\subset F_4$, the stabilizer of a point of the octonionic projective plane. For $i\geq2$, where $\pi_i(\operatorname{SO}(9))=\pi_i(\operatorname{Spin}(9))$.
+      citations: [{ref: Mimura1967, locator: '§1 (p. 132)', note: 'F₄ acts transitively on Π, with isotropy group Spin(9)'}]
       verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
   sheaves:
     - id: KMW
@@ -4415,7 +4468,55 @@ references:
     volume: '6'
     pages: 131–176
     doi: 10.1215/kjm/1250524375
-    note: Read on the page images of pp. 131–133, which have the table of results; the proofs were not read.
+    note: >-
+      Read on the page images: the table of results (pp. 131–133), §3 on the odd components (pp. 142–149), and the statements of §§6, 8 and 9 (pp. 159–160, 170–172); the other proofs were not read.
+  - id: MiyauchiMukaiOhara2018
+    type: article
+    authors: [Toshiyuki Miyauchi, Juno Mukai, Mariko Ohara]
+    title: On Mimura's extension problem
+    year: 2018
+    venue: Topology and its Applications
+    volume: '243'
+    pages: 135–145
+    arxiv: '1705.00273'
+    note: Read as arXiv v1 (30 Apr 2017, 15 pages), pp. 1–2; the proof was not read in full. The journal data are from the bibliography of arXiv:2610.28447v4.
+  - id: Kachi1968
+    type: article
+    authors: [Hideyuki Kachi]
+    title: On the homotopy groups of rotation groups $R_n$
+    year: 1968
+    venue: Journal of the Faculty of Science, Shinshu University
+    volume: '3'
+    pages: 13–33
+    note: Not read; the bibliography and the theorem number are from arXiv:2610.28447v4. The 2-primary groups in degrees 15 and 16.
+  - id: KachiMukai1999
+    type: article
+    authors: [Hideyuki Kachi, Juno Mukai]
+    title: Some homotopy groups of the rotation group $R_n$
+    year: 1999
+    venue: Hiroshima Mathematical Journal
+    volume: '29'
+    pages: 327–345
+    note: >-
+      Read in the PDF of Project Euclid (fetched by Konrad): pp. 327–329 (introduction, Theorems 1 and 2) and 343–344 (Remark 1 and the tables) on the page images; the proofs were not checked. Remark 1 writes $\pi_{n+k}(R_n)$ for $\pi_k(R_n)$. Yang et al. (§5.6, p. 45) correct a relation on p. 343, which no group depends on.
+  - id: KachiMukai2000
+    type: article
+    authors: [Hideyuki Kachi, Juno Mukai]
+    title: The 19 and 20-th homotopy groups of the rotation groups $R_n$
+    year: 2000
+    venue: Mathematical Journal of Okayama University
+    volume: '42'
+    pages: 89–113
+    note: Read in the PDF of the journal's site, pp. 89–91, 93 and 101–102 (table, Theorems 2.1 and 3.2); the proofs were not read.
+  - id: HiratoKachiMukai2006
+    type: article
+    authors: [Yoshihiro Hirato, Hideyuki Kachi, Juno Mukai]
+    title: 21-st and 22-nd homotopy groups of the $n$-th rotation group
+    year: 2006
+    venue: Journal of the Faculty of Science, Shinshu University
+    volume: '41'
+    pages: 1–28
+    note: Read on the page images of the scan in the repository of Shinshu University, pp. 1–3 (Theorems 0.1 and 0.2); of the proofs only pp. 10–13 were looked at. All groups there are 2-primary components.
   - id: Oguchi1964
     type: article
     authors: [Kunio Ôguchi]
@@ -6909,6 +7010,45 @@ map_rules:
       note: >-
         Read on the page images of the DjVu scan (AMS 1991), pp. 215 and 218.
     added: '2026-12-17'
+  - id: g2_spin7_injective_at_2
+    title: $G_2\to\operatorname{Spin}(7)$ is one-to-one at 2
+    map: g2_in_spin7
+    where: n == 2 and i >= 2
+    property: injective
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For every prime $p\neq3$ the $p$-components satisfy $\pi_i(\operatorname{Spin}(7))\cong\pi_i(G_2)\oplus\pi_i(S^7)$, the first summand
+      being the image of the inclusion; entered here at $p=2$. At $p=3$ this fails: $\pi_6(G_2)=\mathbb{Z}/3$, but $\pi_6(\operatorname{Spin}(7))=0$.
+    citations:
+      - {ref: Mimura1967, locator: 'Proposition 9.1 (p. 172)', role: original, note: 'for each prime p ≠ 3; the characteristic class of Spin(7)/G₂ = S⁷ lies in π₆(G₂) = Z₃'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image.
+    added: '2026-12-17'
+    localization: {kind: completion, at: 2}
+  - id: spin9_f4_iso
+    title: $\operatorname{Spin}(9)\to F_4$ in low degrees
+    map: spin9_in_f4
+    where: n == 9 and i >= 2 and i <= 6
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $F_4/\operatorname{Spin}(9)$ is the octonionic projective plane $\Pi$, and $\pi_i(\Pi)=0$ for $i\leq7$; so
+      $\pi_i(\operatorname{Spin}(9))\to\pi_i(F_4)$ is an isomorphism for $i\leq6$.
+    citations:
+      - {ref: Mimura1967, locator: '§1 (p. 132): F₄/Spin(9) = Π, and the row Π of the table'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image; the conclusion is the exact sequence of the bundle.
+    added: '2026-12-17'
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -7034,6 +7174,52 @@ sequences:
       date: '2026-12-17'
       note: >-
         Read on the page images of the DjVu scan (AMS 1991), pp. 216 and 218.
+    added: '2026-12-17'
+  - id: g2_fibration
+    title: The fibration of $G_2$ over $S^6$
+    params: [i]
+    where: i >= 1
+    terms:
+      - {atlas: classical_su, target: {n: 3}, source: {i: i}, map: i_*}
+      - {atlas: exceptional, target: {n: 2}, source: {i: i}, map: p_*}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: i}, map: \Delta}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the bundle $\operatorname{SU}(3)\to G_2\to S^6$ is exact.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '(6.1) (p. 159)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page image.
+    added: '2026-12-17'
+  - id: spin7_g2_fibration
+    title: The fibration of $\operatorname{Spin}(7)$ over $S^7$ with fibre $G_2$
+    params: [i]
+    where: i >= 2
+    terms:
+      - {atlas: exceptional, target: {n: 2}, source: {i: i}, map: i_*}
+      - {atlas: classical_so, target: {n: 7}, source: {i: i}, map: p_*}
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: i}, map: \Delta}
+    shift: {i: -1}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      The homotopy sequence of the bundle $G_2\to\operatorname{Spin}(7)\to S^7$ is exact; for $i\geq2$ the group of $\operatorname{Spin}(7)$ is that of $\operatorname{SO}(7)$.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '§3, the sequence on p. 143; §9 (p. 172)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images.
     added: '2026-12-17'
 families:
   - id: etale_s1_aspherical
@@ -16794,6 +16980,172 @@ tables:
       - {target: {n: 4}, source: {i: 21}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
       - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/2640\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/2640 + Z/4 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
+  - id: mimura_1967_exceptional
+    atlas: exceptional
+    title: '$\pi_i(G_2)$ for $i\leq22$ and $\pi_i(F_4)$ for $i\leq21$ (Mimura 1967)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: original, note: 'n is Z/n, ∞ is Z, (2)^k is (Z/2)^k'}
+      - {ref: Mimura1967, locator: 'Theorems 6.1 (pp. 159–160) and 8.1 (pp. 171–172)', note: 'the 2-primary components'}
+      - {ref: Mimura1967, locator: 'Corollary 3.2, (3.1), Proposition 3.3, (3.3) (pp. 142–144) for G₂; (3.4)–(3.6), (3.11) (pp. 145–149) for F₄', note: 'the odd components'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        The table, both theorems and §3 read on the page images; the table agrees with them in every cell entered here. The groups of $G_2$ fit those of $\operatorname{SU}(3)$, $S^6$, $\operatorname{Spin}(7)$ and $S^7$ in the two exact sequences.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 2}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 6}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 2}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 9}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 2}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 2}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 14}, value: {latex: '\mathbb{Z}/168\oplus\mathbb{Z}/2', plain: 'Z/168 + Z/2'}}
+      - {target: {n: 2}, source: {i: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 16}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 17}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 2}, source: {i: 18}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 2}, source: {i: 19}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 2}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 2}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/1386\oplus\mathbb{Z}/8', plain: 'Z/1386 + Z/8'}}
+      - {target: {n: 4}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 11}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 4}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 18}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/3', plain: 'Z/720 + Z/3'}}
+      - {target: {n: 4}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+  - id: g2_degree_23
+    atlas: exceptional
+    title: '$\pi_{23}(G_2)$ (Miyauchi–Mukai–Ohara 2018)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{23}(G_2)\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$. Mimura found $G\oplus\mathbb{Z}/2$ with $G=\mathbb{Z}/4$ or $(\mathbb{Z}/2)^2$; Miyauchi, Mukai and Ohara show $2\langle P(E\theta)+\nu_6\kappa_9\rangle=i_*[\nu_5\bar\varepsilon_8]$, so $G=\mathbb{Z}/4$. There is no odd torsion.
+    techniques: []
+    citations:
+      - {ref: MiyauchiMukaiOhara2018, locator: 'Proposition 1.2 and Theorem 1.3 (arXiv v1, p. 2)', role: original, note: 'the 2-primary component'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132); Theorem 6.1 (pp. 159–160); (3.3) (p. 144)', note: 'the group up to the extension; no odd component in degree 23'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Chapter 8 (v4, p. 70)', role: confirmation, note: 'π_23(G₂) = Z/4 + Z/2, with another argument for the extension'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Mimura on the page images; Miyauchi–Mukai–Ohara in the PDF of arXiv:1705.00273v1, pp. 1–2; Yang et al. in the text layer.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+  - id: f4_degree_23
+    atlas: exceptional
+    title: '$\pi_{23}(F_4)$, from Mimura and the extension for $G_2$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{23}(F_4)\cong\mathbb{Z}\oplus\mathbb{Z}/4$. Mimura has $\mathbb{Z}\oplus G$ with $G=\mathbb{Z}/4$ or $(\mathbb{Z}/2)^2$. That $G=\mathbb{Z}/4$ is the atlas's own argument; no source at hand states it.
+
+      At 2 the sequence $\pi_{24}(X_{15})\xrightarrow{\Delta}\pi_{23}(G_2)\to\pi_{23}(F_4)\to\pi_{23}(X_{15})\xrightarrow{\Delta}\pi_{22}(G_2)$ is exact, where $X_{15}=S^{15}\cup_{\sigma}e^{23}$. Its last map sends $\mathbb{Z}\oplus\mathbb{Z}/2$ onto $\mathbb{Z}/8\oplus\mathbb{Z}/2$ and is not zero on the torsion, so its kernel is $\mathbb{Z}$ and the torsion of $\pi_{23}(F_4)$ is the cokernel of the first map, of order $4$ by Mimura. By `g2_degree_23`, $\pi_{23}(G_2)=\mathbb{Z}/4\{a\}\oplus\mathbb{Z}/2\{b\}$ with $2a=i_*[\nu_5\bar\varepsilon_8]$, which the projection $p\colon G_2\to S^6$ sends to $0$. The image of the first $\Delta$ has order $2$.
+
+      It contains $\Delta(\mu_{15})=\Delta(\iota_{15})\circ\mu_{14}$, and $p_*\Delta(\iota_{15})=\bar\nu_6+\varepsilon_6$. The eighth suspension of $(\bar\nu_6+\varepsilon_6)\circ\mu_{14}$ is $(\bar\nu_{14}+\varepsilon_{14})\circ\mu_{22}=\sigma_{14}\circ\eta_{21}\circ\mu_{22}\neq0$. So $p_*\Delta(\mu_{15})\neq0$, and the image of $\Delta$ is generated by an element of order $2$ other than $2a$, that is by $b$ or $b+2a$. In both cases the cokernel is $\mathbb{Z}/4$, generated by $a$.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '(8.1)′, (8.3), (8.5) and the case i = 22 (pp. 170–171); Lemma 5.1 (p. 154) for X₁₅', note: 'the exact sequence, Δι₁₅ = ⟨ν̄₆ + ε₆⟩ + a i_*[ν₅²]ν₁₁, the cokernel of order 4, and Δ on π_23(X₁₅)'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132); (3.4)–(3.6), (3.11) (pp. 145–149)', note: 'Z + G; no odd torsion in degree 23'}
+      - {ref: MiyauchiMukaiOhara2018, locator: 'Theorem 1.3 (arXiv v1, p. 2)', note: '2a = i_*[ν₅ε̄₈]'}
+      - {ref: Toda1962, locator: 'Lemma 6.4 (p. 54): η_n σ_{n+1} = σ_n η_{n+7} = ν̄_n + ε_n for n ≥ 10; Theorem 12.17 (p. 155)', note: 'σ₁₄η₂₁μ₂₂ generates a summand Z/2 of π_31(S¹⁴)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Mimura, pp. 132, 145–149 and 170–172, and Toda's two places read on the page images, Miyauchi–Mukai–Ohara in the PDF of arXiv v1. The conclusion $G=\mathbb{Z}/4$ is the atlas's own.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
+  - id: mimura_1967_f4_22
+    atlas: exceptional
+    title: '$\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ (Mimura 1967)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **Only the 2-primary component is entered:** it is $0$. The whole group is $\mathbb{Z}/27$ or $\mathbb{Z}/9$, according to whether a coefficient $A$ in the relation $\mathcal{P}^2b_{15}=b_{23}+A\,\mathcal{P}^1\delta y_{18}$ in the mod 3 cohomology of the 11-connected cover of $F_4$ is zero; Mimura could not decide it.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: 'Theorem 8.1 (p. 171)', role: original, note: 'π_22(F₄:2) = 0'}
+      - {ref: Mimura1967, locator: '(3.7) (p. 147), cases 1 and 2 (pp. 148–149), (3.11) (p. 149); the table (p. 132)', note: 'π_22(F₄:3) = Z/9 or Z/27; no other odd component'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+  - id: yang_2026_g2
+    atlas: exceptional
+    title: '2-primary components of $\pi_i(G_2)$ for $i=25,26,28$ (Yang et al. 2026)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{25}(G_2)$, $\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, computed from the bundle $\operatorname{SU}(3)\to G_2\to S^6$. The book states no group in degree $27$, and leaves degree $29$ open (§14.4).
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Lemma 10.3.4 (v4, p. 114), Proposition 11.2.4 (p. 136), Proposition 13.3.11 (p. 184)', role: original, note: 'with generators'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read in the text layer of arXiv:2610.28447v4.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/2'}}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/2'}}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: mimura_toda_1964_sp
     atlas: classical_sp
     title: '$\operatorname{Sp}(2)$ up to degree 23 (Mimura–Toda 1964)'
@@ -16979,11 +17331,12 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_i(\operatorname{SO}(7))$ and $\pi_i(\operatorname{SO}(9))$ for $2\leq i\leq23$; the cells with $n-1\leq i\leq n+4$ are in `kervaire_1960_so`, where the two papers agree. The paper has them for ${\operatorname{Spin}}(7)$ and ${\operatorname{Spin}}(9)$. In degree $23$ it leaves one summand of order $4$ open, which Yang, Hirato, Lee, Miyauchi, Mukai and Ohara find cyclic.
+      $\pi_i(\operatorname{SO}(7))$ and $\pi_i(\operatorname{SO}(9))$ for $2\leq i\leq23$; the cells with $n-1\leq i\leq n+4$ are in `kervaire_1960_so`, where the two papers agree. The paper has them for ${\operatorname{Spin}}(7)$ and ${\operatorname{Spin}}(9)$. In degree $22$ its group of $\operatorname{SO}(9)$ is too small and is corrected here (erratum `mimura_1967_spin9_22`). In degree $23$ it leaves one summand of order $4$ open, which Yang, Hirato, Lee, Miyauchi, Mukai and Ohara find cyclic.
     techniques: []
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: '∞ is Z, n is Z/n, (2)^k the sum of k copies of Z/2; G = 4 or (2)²'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, p. 66)', note: 'the 2-primary groups in degree 23, with the extension'}
+      - {ref: HiratoKachiMukai2006, locator: 'Theorem 0.2 (ii) and the remark after the theorem (p. 3)', note: 'the 2-primary part of π_22(SO(9)), which corrects the one of this table'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -17022,7 +17375,7 @@ tables:
       - {target: {n: 9}, source: {i: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 9}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 9}, source: {i: 21}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
-      - {target: {n: 9}, source: {i: 22}, value: {latex: '\mathbb{Z}/1247400\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/1247400 + Z/8 + (Z/2)^2'}, note: 'the first summand is printed 11!/32'}
+      - {target: {n: 9}, source: {i: 22}, value: {latex: '\mathbb{Z}/2494800\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/2494800 + Z/8 + (Z/2)^2'}, note: 'the first summand is printed 11!/32, half of this; corrected by Hirato, Kachi and Mukai (erratum mimura_1967_spin9_22)'}
       - {target: {n: 9}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}, note: 'Mimura leaves the summand Z/4 as "4 or (2)²"; Yang et al., Theorem 8.1.1, find Z/4'}
   - id: oguchi_1964_unitary
     atlas: classical_su
@@ -17121,6 +17474,139 @@ tables:
       - {target: {n: 10}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 11}, source: {i: 14}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 12}, source: {i: 14}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/24', plain: 'Z/4 + Z/24'}}
+  - id: so_degree_15
+    atlas: classical_so
+    title: '$\pi_{15}(\operatorname{SO}(10))$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. The atlas derives it from the groups of $\operatorname{SO}(9)$ (Mimura) and $\operatorname{SO}(11)$ (Kervaire) by the fibre sequences `so_fibration`. From below: $\pi_{14}(\operatorname{SO}(9))=\mathbb{Z}/8\oplus\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(10))=\mathbb{Z}/8$ is onto, since $\pi_{14}(S^9)=0$, so its kernel has order $2$ and $\pi_{15}(S^9)=\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(9))$ is injective. Hence $\pi_{15}(\operatorname{SO}(10))$ is the quotient of $\pi_{15}(\operatorname{SO}(9))=\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ by the image of $\pi_{16}(S^9)=\mathbb{Z}/240$, which is cyclic and lies in $(\mathbb{Z}/2)^3$: it is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ or $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. From above: $\pi_{15}(\operatorname{SO}(10))\to\pi_{15}(\operatorname{SO}(11))=\mathbb{Z}\oplus\mathbb{Z}/2$ is onto, since $\pi_{15}(S^{10})=0$, and its kernel is a quotient of $\pi_{16}(S^{10})=\mathbb{Z}/2$; so the torsion has order at most $4$, which leaves the second group.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2 and π_15(Spin(9)) = Z + (Z/2)³'}
+      - {ref: Kervaire1960, locator: 'p. 161, the table, r = 4, m = 8s + 3', note: 'π_15(SO(11)) = Z + Z/2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both tables read again on the page images for this item. The group of $\operatorname{SO}(10)$ is the atlas's own argument from them, from `so_degree_14` and from the homotopy of spheres; neither paper states it. Kachi (1968) determined the 2-primary groups in degrees 15 and 16 (so the survey in arXiv:2610.28447v4, Table 1.1); that paper is not at hand, and Kachi–Mukai (1999), which starts in degree 16, does not restate them.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+  - id: kachi_mukai_1999_so
+    atlas: classical_so
+    title: '$\pi_{16}$, $\pi_{17}$ and $\pi_{18}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 1999)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{16}(\operatorname{SO}(n))$ for $n=10,11$, $\pi_{17}(\operatorname{SO}(n))$ for $10\leq n\leq12$ and $\pi_{18}(\operatorname{SO}(n))$ for $10\leq n\leq13$, where $\operatorname{SO}(n)$ is written $R_n$. The tables at the end of the paper give the integral groups. Its Theorems 1 and 2 prove the 2-primary components in degrees $17$ and $18$, with generators; those in degree $16$ are from Kachi (1968), and the odd components are stated without proof.
+    techniques: []
+    citations:
+      - {ref: KachiMukai1999, locator: 'Remark 1 (p. 343) and the tables (p. 344)', role: original, note: 'the integral groups in degrees 16 to 18 for 3 ≤ n ≤ 20'}
+      - {ref: KachiMukai1999, locator: 'Theorems 1 (iii) (p. 328) and 2 (iii), (iv) (pp. 328–329)', note: 'the 2-primary components in degrees 17 and 18, with generators'}
+      - {ref: Kachi1968, locator: 'Proposition 4.1', role: original, note: 'the 2-primary groups in degree 16; locator as given by Yang et al.; not read', second_hand: true}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(8.21) (v4, p. 79), §5.6 (p. 45)', role: confirmation, note: 'the 2-primary parts of π_16(SO(10)) and π_18(SO(13)), restated'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd components: at odd primes SO(2m+1) has the groups of Sp(m), and SO(2m+2) those of SO(2m+1) × S^(2m+1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both theorems and the tables read on the page images. The odd components agree with the comparison with $\operatorname{Sp}(m)$ and spheres. The other cells of the tables agree with the groups the atlas has from Mimura, Mimura–Toda and Kervaire, except $\pi_{16}(R_5)$ (erratum `kachi_mukai_1999_so5_table`).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 16}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 17}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 10}, source: {i: 18}, value: {latex: '\mathbb{Z}/90720\oplus\mathbb{Z}/8', plain: 'Z/90720 + Z/8'}}
+      - {target: {n: 11}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 12}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 12}, source: {i: 18}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/4', plain: 'Z/240 + Z/4'}}
+      - {target: {n: 13}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+  - id: kachi_mukai_2000_so
+    atlas: classical_so
+    title: '$\pi_{19}$ and $\pi_{20}$ of $\operatorname{SO}(n)$ (Kachi–Mukai 2000)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{19}(\operatorname{SO}(n))$ for $10\leq n\leq14$ and $\pi_{20}(\operatorname{SO}(n))$ for $10\leq n\leq15$, where $\operatorname{SO}(n)$ is written $R_n$. The table of the paper gives the integral groups, its Theorems 2.1 and 3.2 the 2-primary components with generators. In one cell the atlas departs from the table: for $\pi_{20}(\operatorname{SO}(10))$ it prints the 2-primary group $Z_8\oplus Z_2$ only, and the odd component $\mathbb{Z}/63$ of $\pi_{20}(S^9)$ is missing (erratum `kachi_mukai_2000_so10_odd`).
+    techniques: []
+    citations:
+      - {ref: KachiMukai2000, locator: 'Introduction, the table (p. 89)', role: original, note: 'the integral groups for all n'}
+      - {ref: KachiMukai2000, locator: 'Theorems 2.1 (p. 93) and 3.2 (pp. 101–102)', note: 'the 2-primary components, with generators'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.26) (v4, p. 65)', note: 'at odd primes π_k(SO(10)) is π_k(SO(9)) + π_k(S⁹)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        The table and both theorems read on the page images. For $n\geq15$ in degree 19 and $n\geq16$ in degree 20 the table agrees with Kervaire's groups (`kervaire_1960_so`).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 19}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 10}, source: {i: 20}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}, note: 'printed Z_8 ⊕ Z_2, the 2-primary group; with the odd component Z/63 of π_20(S⁹)'}
+      - {target: {n: 11}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 12}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 13}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {target: {n: 13}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 14}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
+      - {target: {n: 14}, source: {i: 20}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 15}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+  - id: hirato_kachi_mukai_2006_so
+    atlas: classical_so
+    title: '$\pi_{21}$ and $\pi_{22}$ of $\operatorname{SO}(n)$ (Hirato–Kachi–Mukai 2006)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{21}(\operatorname{SO}(n))$ for $10\leq n\leq16$ and $\pi_{22}(\operatorname{SO}(n))$ for $10\leq n\leq20$. The paper determines the 2-primary components. The odd components are the atlas's own argument: at odd primes $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. In degree $21$, $\operatorname{Sp}(m)$ has no odd torsion for $m\geq5$, $\operatorname{SO}(9)$ has $\mathbb{Z}/3$ (Mimura), and $\pi_{21}(S^{11})$ adds $\mathbb{Z}/3$ for $n=12$. In degree $22$ the odd components are $\mathbb{Z}/155925$ for $\operatorname{SO}(9)$ and for $\operatorname{Sp}(5)$ (`sp_4n_plus_2_odd`) and $0$ for $\operatorname{Sp}(m)$, $m\geq6$; the spheres add $\mathbb{Z}/3$ for $n=10$, $\mathbb{Z}/63$ for $n=12$, $\mathbb{Z}/15$ for $n=16$ and $\mathbb{Z}/3$ for $n=20$. For $n=18,19,20$ in degree $22$ these are the groups Kervaire has up to $d\in\{1,2\}$; here $d=2$, while $d=1$ in degree $14$ (`so_degree_14`).
+    techniques: []
+    citations:
+      - {ref: HiratoKachiMukai2006, locator: 'Theorems 0.1 (p. 2) and 0.2 (pp. 2–3)', role: original, note: 'the 2-primary components for all n, with generators; there R_n is SO(n)'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(n) and spheres, after Harris 1961'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'the odd parts of π_21 and π_22 of Spin(9)'}
+      - {ref: Kervaire1960, locator: 'p. 161, the table, r = 2, 3, 4', role: confirmation, note: 'π_22 for n = 18, 19, 20 up to d'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both theorems read on the page images of the repository's scan; the proofs were not read in full. The odd components are the atlas's own argument. The paper's groups agree with Kervaire's for $n\geq17$ in degree 21 and for $n\geq21$ in degree 22, and with Mimura–Toda's and Mimura's for $n\leq8$.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 10}, source: {i: 21}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 10}, source: {i: 22}, value: {latex: '\mathbb{Z}/2494800\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/2494800 + Z/24 + Z/2'}}
+      - {target: {n: 11}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 11}, source: {i: 22}, value: {latex: '\mathbb{Z}/4989600\oplus\mathbb{Z}/16', plain: 'Z/4989600 + Z/16'}}
+      - {target: {n: 12}, source: {i: 21}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 22}, value: {latex: '\mathbb{Z}/4989600\oplus\mathbb{Z}/2016\oplus\mathbb{Z}/4', plain: 'Z/4989600 + Z/2016 + Z/4'}}
+      - {target: {n: 13}, source: {i: 21}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 13}, source: {i: 22}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 14}, source: {i: 21}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 14}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 15}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 15}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 16}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 22}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/16 + Z/2'}}
+      - {target: {n: 17}, source: {i: 22}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 18}, source: {i: 22}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 19}, source: {i: 22}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {target: {n: 20}, source: {i: 22}, value: {latex: '\mathbb{Z}/48\oplus\mathbb{Z}/4', plain: 'Z/48 + Z/4'}}
   - id: yang_2026_so_23
     atlas: classical_so
     title: '2-primary components of $\pi_{23}(\operatorname{SO}(n))$ (Yang et al. 2026)'
@@ -25939,6 +26425,158 @@ errata:
       date: '2026-12-17'
       note: >-
         Read on the page image of p. 217.
+    added: '2026-12-17'
+  - id: kachi_mukai_2000_so10_odd
+    kind: error
+    title: 'Kachi–Mukai, The 19 and 20-th homotopy groups of the rotation groups, p. 89: $\pi_{20}(R_{10})$ lacks its odd component'
+    statement: >-
+      The table of integral groups prints $\pi_{20}(R_{10})=Z_8\oplus Z_2$. That is the 2-primary component only (Theorem 3.2); the group also contains $\mathbb{Z}/63$.
+    sources:
+      - {ref: KachiMukai2000, locator: 'Introduction, the table (p. 89)', says: '$\pi_{20}(R_{10})=Z_8\oplus Z_2$, among integral groups such as $Z_{12}$ and $Z_{240}$'}
+      - {ref: KachiMukai2000, locator: 'Theorem 3.2 (p. 101)', says: '$\pi_{20}(R_{10}:2)\cong Z_2\oplus Z_8$'}
+    about:
+      - {atlas: classical_so, target: {n: 10}, source: {i: 20}}
+    resolution:
+      state: resolved
+      text: >-
+        $\pi_{20}(S^9)=\mathbb{Z}/504\oplus\mathbb{Z}/2$ maps to $\pi_{19}(\operatorname{SO}(9))=\mathbb{Z}/2$ with kernel of order at least $504$, and this kernel is a quotient of $\pi_{20}(\operatorname{SO}(10))$. At odd primes $\pi_{20}(\operatorname{SO}(10))$ is the sum of $\pi_{20}(\operatorname{SO}(9))=\mathbb{Z}/2$, which has no odd part, and $\pi_{20}(S^9)$, so the odd component is $\mathbb{Z}/63$.
+      by:
+        - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187'}
+        - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.26) (v4, p. 65)'}
+    atlas_choice: >-
+      `kachi_mukai_2000_so` enters $\mathbb{Z}/504\oplus\mathbb{Z}/2$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both places read on the page images. That the odd component is missing is the atlas's own argument.
+    added: '2026-12-17'
+  - id: kachi_mukai_1999_so5_table
+    kind: misprint
+    title: 'Kachi–Mukai, Some homotopy groups of the rotation group, p. 344: $\pi_{16}(R_5)$ is $(Z_2)^2$, not $(Z_2)^8$'
+    statement: >-
+      The table prints $\pi_{16}(R_5)=(2)^8$, that is $(Z_2)^8$. It should be $(2)^2$.
+    sources:
+      - {ref: KachiMukai1999, locator: 'the first table (p. 344)', says: '$\pi_{16}(R_5)=(2)^8$'}
+      - {ref: MimuraToda1964, locator: '§1, the table (p. 217)', says: '$\pi_{16}(\operatorname{Sp}(2))=(Z_2)^2$'}
+    about:
+      - {atlas: classical_so, target: {n: 5}, source: {i: 16}}
+    resolution:
+      state: resolved
+      text: >-
+        $\operatorname{Sp}(2)$ covers $\operatorname{SO}(5)$, and Mimura and Toda have two summands. Eight are impossible: in the fibre sequence of $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group lies between a quotient of $\pi_{16}(S^3)=\mathbb{Z}/6$ and a subgroup of $\pi_{16}(S^7)=(\mathbb{Z}/2)^4$.
+      by:
+        - {ref: MimuraToda1964, locator: '§1, the table (p. 217)'}
+    atlas_choice: >-
+      The cell has $(\mathbb{Z}/2)^2$, from `mimura_toda_1964_sp` through the covering.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the page image at high resolution.
+    added: '2026-12-17'
+  - id: kachi_mukai_2000_so5_table
+    kind: misprint
+    title: 'Kachi–Mukai, The 19 and 20-th homotopy groups of the rotation groups, p. 89: $\pi_{20}(R_5)$ is $(Z_2)^3$, not $(Z_2)^2$'
+    statement: >-
+      The table prints $\pi_{20}(R_5)=(Z_2)^2$. Theorem 3.2 of the same paper has three summands $Z_2$.
+    sources:
+      - {ref: KachiMukai2000, locator: 'Introduction, the table (p. 89)', says: '$\pi_{20}(R_5)=(Z_2)^2$'}
+      - {ref: KachiMukai2000, locator: 'Theorem 3.2 (p. 101)', says: '$\pi_{20}(R_5:2)\cong Z_2\oplus Z_2\oplus Z_2$'}
+    about:
+      - {atlas: classical_so, target: {n: 5}, source: {i: 20}}
+    resolution:
+      state: resolved
+      text: >-
+        Mimura and Toda have $\pi_{20}(\operatorname{Sp}(2))=(\mathbb{Z}/2)^3$, and $\operatorname{Sp}(2)$ covers $\operatorname{SO}(5)$.
+      by:
+        - {ref: KachiMukai2000, locator: 'Theorem 3.2 (p. 101)'}
+        - {ref: MimuraToda1964, locator: '§1, the table (p. 217)'}
+    atlas_choice: >-
+      The cell has $(\mathbb{Z}/2)^3$, from `mimura_toda_1964_sp` through the covering.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both places of the paper read on the page images.
+    added: '2026-12-17'
+  - id: mimura_1967_spin9_22
+    kind: error
+    title: 'Mimura, The homotopy groups of Lie groups of low rank, p. 132: $\pi_{22}(\operatorname{Spin}(9))$ is twice as large'
+    statement: >-
+      The table prints $\pi_{22}(\operatorname{Spin}(9))=11!/32+8+(2)^2$. Its 2-primary part, $8+8+(2)^2$, has order $2^8$; it should be $16+8+(2)^2$, of order $2^9$, so that the first summand is $11!/16$.
+    sources:
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', says: '$\pi_{22}(\operatorname{Spin}(9))=11!/32+8+(2)^2$'}
+      - {ref: HiratoKachiMukai2006, locator: 'Theorem 0.2 (ii) and the remark after the theorem (p. 3)', says: '$\pi_{22}(R_9:2)=\mathbb{Z}_{16}\oplus\mathbb{Z}_8\oplus\mathbb{Z}_2\oplus\mathbb{Z}_2$; it corrects the group of $\operatorname{Spin}(9)$'}
+    about:
+      - {atlas: classical_so, target: {n: 9}, source: {i: 22}}
+    resolution:
+      state: resolved
+      text: >-
+        Hirato, Kachi and Mukai say that their group corrects Mimura's. The order confirms it, with the other groups of Mimura's own table in the fibration $\operatorname{Spin}(7)\to\operatorname{Spin}(9)\to S^{15}$, at the prime 2: $\pi_{20}(\operatorname{Spin}(7))\to\pi_{20}(\operatorname{Spin}(9))$ maps $(\mathbb{Z}/2)^2$ onto $\mathbb{Z}/2$, so $\pi_{21}(S^{15})=\mathbb{Z}/2$ injects into $\pi_{20}(\operatorname{Spin}(7))$ and $\pi_{21}(\operatorname{Spin}(7))$, of order $32$, maps onto $\pi_{21}(\operatorname{Spin}(9))$, of order $4$. Its kernel has order $8$ and is the image of $\pi_{22}(S^{15})=\mathbb{Z}/16$, so $\pi_{22}(\operatorname{Spin}(9))$ has an image of order $2$ in $\pi_{22}(S^{15})$. The rest is the quotient of $\pi_{22}(\operatorname{Spin}(7))$, of order $2^{10}$, by the image of $\pi_{23}(S^{15})=(\mathbb{Z}/2)^2$. So the order is at least $2\cdot2^{10}/4=2^9$.
+      by:
+        - {ref: HiratoKachiMukai2006, locator: 'Theorem 0.2 (ii) (p. 3)'}
+    atlas_choice: >-
+      The cell has $\mathbb{Z}/2494800\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$, where $2494800=11!/16$: the later paper's 2-primary part with Mimura's odd part.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Both places read on the page images. The count of orders is the atlas's own argument.
+    added: '2026-12-17'
+  - id: mimura_1967_f4_degree_12
+    kind: misprint
+    title: 'Mimura, The homotopy groups of Lie groups of low rank, p. 148: $\pi_i(F_4:3)=Z_3\oplus Z_3$ for $i=21$, not $i=12$'
+    statement: >-
+      In the list for case 2 ($A\neq0$) the group $Z_3\oplus Z_3$ stands at $i=12$. It belongs to $i=21$.
+    sources:
+      - {ref: Mimura1967, locator: '§3, case 2 (p. 148)', says: '$\pi_i(F_4:3)=Z_3\oplus Z_3$ for $i=12$'}
+      - {ref: Mimura1967, locator: '(3.11) (p. 149)', says: '$Z_3\oplus Z_3$ for $i=21$'}
+    about:
+      - {atlas: exceptional, target: {n: 4}, source: {i: 21}}
+    resolution:
+      state: resolved
+      text: >-
+        The summary (3.11) and case 1 have $i=21$, and the page itself has $\pi_i(F_4:3)=0$ for $12\leq i\leq14$.
+      by:
+        - {ref: Mimura1967, locator: '(3.11) (p. 149)'}
+    atlas_choice: >-
+      $\pi_{12}(F_4)=0$ and $\pi_{21}(F_4)=(\mathbb{Z}/3)^2$, as in the table.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images.
+    added: '2026-12-17'
+  - id: mimura_1967_f4_degree_23
+    kind: misprint
+    title: 'Mimura, The homotopy groups of Lie groups of low rank, Theorem 8.1: $\pi_{23}(F_4:2)$ lacks its infinite summand'
+    statement: >-
+      Theorem 8.1 prints $\pi_{23}(F_4:2)=G$, a group of order $4$. It should be $Z\oplus G$; the theorem does list the infinite summands in degrees $3$, $11$ and $15$.
+    sources:
+      - {ref: Mimura1967, locator: 'Theorem 8.1 (p. 171)', says: '$\pi_{23}(F_4:2)=G$, with $G\cong Z_4$ or $Z_2\oplus Z_2$'}
+      - {ref: Mimura1967, locator: '§1, the table (p. 132)', says: '$\pi_{23}(F_4)=G+\infty$'}
+    about:
+      - {atlas: exceptional, target: {n: 4}, source: {i: 23}}
+    resolution:
+      state: resolved
+      text: >-
+        The table of the introduction has the infinite summand, and $H^*(F_4;\mathbb{Q})$ has generators in degrees $3$, $11$, $15$ and $23$ (p. 142). The group of order $4$ is the cokernel in (8.5).
+      by:
+        - {ref: Mimura1967, locator: '§1, the table (p. 132)'}
+    atlas_choice: >-
+      `f4_degree_23` has $\mathbb{Z}\oplus\mathbb{Z}/4$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-17'
+      note: >-
+        Read on the page images.
     added: '2026-12-17'
   - id: oguchi_1964_thm_7_6_bound
     kind: misprint

@@ -134,9 +134,12 @@ function reliabilityText(a) {
   );
 }
 
-/** The rows' range in words, the stable group's row named: ["2", "25 and ∞"] for the rows 2 to 26. */
-const rowRange = (a, [lo, hi]) =>
-  a.row_names?.[hi] ? [minus(lo), `${minus(hi - 1)} and ${a.row_names[hi]}`] : [minus(lo), minus(hi)];
+/** The rows' range in words, by name where a row has one: ["2", "25 and ∞"] for the rows 2 to 26 of SU(n), the last one the
+ *  stable group; ["G₂", "F₄"] where all rows have names. */
+const rowRange = (a, [lo, hi]) => {
+  const name = (y) => a.row_names?.[y] ?? minus(y);
+  return a.row_names?.[hi] && !a.row_names[lo] ? [minus(lo), `${minus(hi - 1)} and ${name(hi)}`] : [name(lo), name(hi)];
+};
 
 /** Per level and base, over the range the grid shows first; explorer.js shows the one of the current view. */
 function completenessSpans(a, pg, cells, st) {

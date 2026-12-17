@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import datetime
+import functools
 import pickle
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -47,18 +47,15 @@ def to_plain(node: Any) -> Any:
     return node
 
 
-@lru_cache(maxsize=4)
-def _plain_pickle(text: str) -> bytes:
-    return pickle.dumps(
-        to_plain(yaml_rt().load(text)), protocol=pickle.HIGHEST_PROTOCOL
-    )
+@functools.lru_cache(maxsize=4)
+def _parsed(text: str) -> bytes:
+    return pickle.dumps(to_plain(yaml_rt().load(text)))
 
 
-def load_plain(text: str) -> Any:
-    """The YAML text of an atlas as plain data, parsed once per text: parsing data/atlas.yaml takes seconds, a
-    contribution or a leads run asks for the same two or three versions again and again. Every caller gets its own
-    copy."""
-    return pickle.loads(_plain_pickle(text))
+def parse_plain(text: str) -> Any:
+    """The atlas's text as plain data, a fresh copy for every caller. Parsing takes 4 s and a copy 8 ms; a
+    contribution's check, the weekly run and its gate ask for the same two texts about 15 times."""
+    return pickle.loads(_parsed(text))
 
 
 def line_of(root: Any, path: tuple[Any, ...]) -> int:
