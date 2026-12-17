@@ -1,4 +1,5 @@
 import AtlasOfSpheres.CartesianUpTo
+import AtlasOfSpheres.CubeExtension
 import TauCeti.Topology.Homotopy.Extension.Cube
 import TauCeti.Topology.Homotopy.SerreFibration.Connected
 import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
@@ -108,7 +109,9 @@ contractible and the square is cartesian up to degree `n`, then every map of the
 `i`-cube, `i < n`, into the homotopy fibre of `f'` over `y'` extends over the cube. -/
 theorem IsCartesianUpTo.exists_extension {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)}
     {b : C(Y', Y)} {h : b.comp f' = f.comp a} {n : ℕ} (H : IsCartesianUpTo h n) {i : ℕ}
-    (hi : i < n) (y' : Y') [ContractibleSpace (hoFibre f (b y'))]
+    (hi : i < n) (y' : Y')
+    (hfill : ∀ g : C(Cube.boundary (Fin i), hoFibre f (b y')),
+      ∃ G : C(Fin i → I, hoFibre f (b y')), ∀ z : Cube.boundary (Fin i), G z = g z)
     (ψ' : C(Cube.boundary (Fin i), MappingPathSpace f'))
     (hψ' : ∀ z, MappingPathSpace.endpoint f' (ψ' z) = y') :
     ∃ Ψ' : C(Fin i → I, MappingPathSpace f'),
@@ -116,8 +119,7 @@ theorem IsCartesianUpTo.exists_extension {f' : C(X', Y')} {f : C(X, Y)} {a : C(X
   have hend (w : MappingPathSpace f') (hw : MappingPathSpace.endpoint f' w = y') :
       MappingPathSpace.endpoint f (MappingPathSpace.map a b h w) = b y' := by
     rw [← hw]; rfl
-  obtain ⟨G, hG⟩ := exists_extension_cubeBoundary_contractible (N := Fin i)
-    (W := hoFibre f (b y'))
+  obtain ⟨G, hG⟩ := hfill
     ⟨fun z ↦ ⟨MappingPathSpace.map a b h (ψ' z), hend _ (hψ' z)⟩, by fun_prop⟩
   obtain ⟨-, Ψ', -, h₂, -, h₄, -⟩ := H i hi (.const _ (b y')) (.const _ y')
     ⟨fun x ↦ (G x.1.2).1, by fun_prop⟩ ψ' (fun _ ↦ rfl) (fun x ↦ (G x.1.2).2) hψ'
@@ -131,9 +133,11 @@ commutative square `b ∘ f' = f ∘ a` that is cartesian up to degree `m + 1`, 
 of `f` over the points `b y'` are contractible, then `f'` is `m`-connected. (This is the form in
 which Rezk's proofs of the theorems of Freudenthal and of Blakers and Massey use the gluing
 step: the map `f` goes between contractible homotopy pushouts.) -/
-theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
+theorem IsCartesianUpTo.isNConnected_of_fillers {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
     {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)} {h : b.comp f' = f.comp a}
-    {m : ℕ} (H : IsCartesianUpTo h (m + 1)) (hF : ∀ y', ContractibleSpace (hoFibre f (b y'))) :
+    {m : ℕ} (H : IsCartesianUpTo h (m + 1))
+    (hF : ∀ y' {i : ℕ}, i < m + 1 → ∀ g : C(Cube.boundary (Fin i), hoFibre f (b y')),
+      ∃ G : C(Fin i → I, hoFibre f (b y')), ∀ z : Cube.boundary (Fin i), G z = g z) :
     f'.IsNConnected m := by
   let p : TopCat.of (MappingPathSpace f') ⟶ TopCat.of Y' :=
     TopCat.ofHom (MappingPathSpace.endpoint f')
@@ -141,8 +145,7 @@ theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [Top
     (MappingPathSpace.isHurewiczFibration_endpoint.{u, u, u} f').mem_serreFibrations
   have hext (y' : Y') {i : ℕ} (hi : i < m + 1) (g : C(Cube.boundary (Fin i), p.fiber y')) :
       ∃ G : C(Fin i → I, p.fiber y'), ∀ z : Cube.boundary (Fin i), G z = g z := by
-    have := hF y'
-    obtain ⟨Ψ', h₂, h₄⟩ := H.exists_extension hi y'
+    obtain ⟨Ψ', h₂, h₄⟩ := H.exists_extension hi y' (hF y' hi)
       ⟨fun z ↦ (g z).1, continuous_subtypeVal.comp g.continuous⟩ (fun z ↦ (g z).2)
     exact ⟨⟨fun x ↦ ⟨Ψ' x, h₂ x⟩, by fun_prop⟩, fun z ↦ Subtype.ext (h₄ z)⟩
   have hconn : (MappingPathSpace.endpoint f').IsNConnected m := by
@@ -155,6 +158,27 @@ theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [Top
         (fun g ↦ hext y' (i := k + 1) (by omega) g)
   have := (MappingPathSpace.isWeakHomotopyEquivalence_incl f').isNConnected_comp_iff'.2 hconn
   rwa [MappingPathSpace.endpoint_comp_incl] at this
+
+/-- **Theorem A** for contractible homotopy fibres of `f`. -/
+theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
+    {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)} {h : b.comp f' = f.comp a}
+    {m : ℕ} (H : IsCartesianUpTo h (m + 1)) (hF : ∀ y', ContractibleSpace (hoFibre f (b y'))) :
+    f'.IsNConnected m :=
+  H.isNConnected_of_fillers fun y' _ _ g ↦ by
+    have := hF y'
+    exact exists_extension_cubeBoundary_contractible g
+
+/-- **Theorem A** for weakly contractible homotopy fibres of `f`: non-empty, with all homotopy groups
+trivial (so it applies when `f` is a weak homotopy equivalence and a fibration up to homotopy). -/
+theorem IsCartesianUpTo.isNConnected_of_weaklyContractible {X' Y' : Type u}
+    [TopologicalSpace X'] [TopologicalSpace Y']
+    {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)} {h : b.comp f' = f.comp a}
+    {m : ℕ} (H : IsCartesianUpTo h (m + 1)) (hne : ∀ y', Nonempty (hoFibre f (b y')))
+    (hπ : ∀ y' (j : ℕ) (w : hoFibre f (b y')), Subsingleton (π_ j (hoFibre f (b y')) w)) :
+    f'.IsNConnected m :=
+  H.isNConnected_of_fillers fun y' {i} _ g ↦ by
+    have := hne y'
+    exact exists_extension_cubeBoundary (fun j _ w ↦ hπ y' j w) g
 
 end Square
 
