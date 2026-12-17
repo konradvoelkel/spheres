@@ -103,10 +103,10 @@ atlases:
     kind: exceptional
     path: exceptional
     description: >-
-      Homotopy groups $\pi_i(G_2)$ and $\pi_i(F_4)$ of the compact, simply connected exceptional groups; one row per group, named by its
+      Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
     bases: [integral, two_primary]
-    display: {n_min: 2, n_max: 4, i_min: 1, i_max: 28}
+    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 28}
 vocabularies:
   bases:
     - id: perfect_field
@@ -4489,6 +4489,38 @@ references:
     volume: '3'
     pages: 13–33
     note: Not read; the bibliography and the theorem number are from arXiv:2610.28447v4. The 2-primary groups in degrees 15 and 16.
+  - id: KachiNagoya1968
+    type: article
+    authors: [Hideyuki Kachi]
+    title: Homotopy groups of compact Lie groups $E_6$, $E_7$ and $E_8$
+    year: 1968
+    venue: Nagoya Mathematical Journal
+    volume: '32'
+    pages: 109–139
+    doi: 10.1017/S0027763000026611
+    note: >-
+      Read on the page images of Cambridge University Press's PDF (Konrad's copy, `kachi68b` in the library): §1 (pp. 109–110), the tables of the 2-primary groups. The proofs
+      (§2 on, killing homotopy) were not read. Received April 3, 1967.
+  - id: BottSamelson1958
+    type: article
+    authors: [Raoul Bott, Hans Samelson]
+    title: Applications of the theory of Morse to symmetric spaces
+    year: 1958
+    venue: American Journal of Mathematics
+    volume: '80'
+    pages: 964–1029
+    note: Not read; the statements on the first non-zero homotopy groups of $E_6$, $E_7$, $E_8$ are taken from Kachi 1968, §1 (p. 109), which attributes them to it.
+  - id: KachiMimura1999
+    type: article
+    authors: [Hideyuki Kachi, Mamoru Mimura]
+    title: Homotopy groups of compact exceptional Lie groups
+    year: 1999
+    venue: Proceedings of the Japan Academy, Series A
+    volume: '75'
+    pages: 47–49
+    doi: 10.3792/pjaa.75.47
+    note: >-
+      Read in the PDF (a copy of Konrad's, `kachimimura99` in the library) through the text layer: the table of the 3-primary components (pp. 47–48).
   - id: KachiMukai1999
     type: article
     authors: [Hideyuki Kachi, Juno Mukai]
@@ -16989,7 +17021,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
+      The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`; settled as $\mathbb{Z}/27$ by Kachi–Mimura 1999 in `kachi_mimura_1999_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
     techniques: []
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: original, note: 'n is Z/n, ∞ is Z, (2)^k is (Z/2)^k'}
@@ -17818,6 +17850,160 @@ tables:
       - {target: {n: 25}, source: {i: 26}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
       - {target: {n: 26}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
       - {target: {n: 27}, source: {i: 26}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+  - id: kachi_1968_e678_two_primary
+    atlas: exceptional
+    title: 'The 2-primary components of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_i(E_6)$ for $i\leq22$, $\pi_i(E_7)$ for $i\leq25$ (except $i=23$, see the erratum `kachi_1968_e7_degree_23`), $\pi_i(E_8)$ for $i\leq28$. Kachi writes $\pi_i(G:2)$ for the group made of the 2-component and a free part of index prime to 2; the atlas writes $\mathbb{Z}_2$ for $\mathbb{Z}_{(2)}$. The groups for $i\leq3$ are classical.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the three tables (pp. 109–110)', role: original, note: 'the groups of $E_8$ are on p. 109, those of $E_7$ and $E_6$ on p. 110; the first table is headed $E_8$'}
+      - {ref: MimuraToda1991, locator: 'Chapter VI, Theorems 7.15, 7.19 and Corollary 7.20 with Remark 7.20′ (pp. 361–364)', role: confirmation, note: 'the low degrees of $E_6$, $E_7$, $E_8$; the text layer of the scan is poor and this was not compared cell by cell'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The three tables read on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the paper prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; that cell is left out. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+  - id: bott_samelson_e678_low
+    atlas: exceptional
+    title: 'The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson, as stated by Kachi)'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_1=\pi_2=0$ and $\pi_3\cong\mathbb{Z}$ for every compact simply connected simple group; $\pi_i(E_6)=0$ for $4\leq i\leq8$ and $\pi_9(E_6)\cong\mathbb{Z}$; $\pi_i(E_7)=0$ for $4\leq i\leq10$ and $\pi_{11}(E_7)\cong\mathbb{Z}$; $\pi_i(E_8)=0$ for $4\leq i\leq14$ and $\pi_{15}(E_8)\cong\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1 (p. 109)', role: original, note: 'the statement, "according to Bott–Samelson"'}
+      - {ref: BottSamelson1958, locator: null, role: original, second_hand: true, note: 'attributed by Kachi; not read'}
+      - {ref: MimuraToda1991, locator: 'Theorems 7.15 and 7.19, Corollary 7.20 (pp. 361–364)', role: confirmation, note: 'the same ranges, in the text layer of the scan'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        Kachi's statement read on the page image of p. 109. Bott–Samelson 1958 was not read; the citation of it is second-hand and supports nothing here.
+    added: '2026-12-17'
+    cells:
+      - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -26769,6 +26955,29 @@ errata:
       date: '2026-12-17'
       note: >-
         Read on the page image of p. 101.
+    added: '2026-12-17'
+  - id: kachi_1968_e7_degree_23
+    kind: unclear
+    title: 'Kachi, Homotopy groups of $E_6$, $E_7$, $E_8$, p. 110: $\pi_{23}(E_7:2)$ has no free summand'
+    statement: >-
+      The table of the 2-primary groups of $E_7$ prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$ in degree 23 (and the same in degree 24). The rank of $\pi_{23}(E_7)$ is 1: the exponents of $E_7$ give generators of $H^*(E_7;\mathbb{Q})$ in degrees $3, 11, 15, 19, 23, 27, 35$, which Kachi himself states in §1 (Serre's $\mathcal{C}$-theory). A group without a free summand cannot be right in degree 23; the correct group is probably $\mathbb{Z}+\mathbb{Z}_2+\mathbb{Z}_2$, but nothing read says so.
+    sources:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_7:2)$ (p. 110)', says: '$\pi_{23}(E_7:2)=Z_2+Z_2+Z_2$, $\pi_{24}(E_7:2)=Z_2+Z_2+Z_2$'}
+      - {ref: KachiNagoya1968, locator: '§1 (p. 109)', says: 'the rank of $\pi_q(G)$ is the number of generators of $H^*(G;k)$ of degree $q$'}
+    about:
+      - {atlas: exceptional, target: {n: 7}, source: {i: 23}}
+    resolution:
+      state: open
+      text: >-
+        Not resolved. Degree 23 of $E_7$ is left empty; the neighbouring cells of the table do have the rank the rational type gives. The proof in §§2 to 5 of the paper would settle which summand is meant.
+    atlas_choice: >-
+      `kachi_1968_e678_two_primary` has no cell for $E_7$ in degree 23.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-17'
+      note: >-
+        The table read on the page image of p. 110 at 220 dpi. The rational degrees of $E_7$ are the standard ones (exponents $1,5,7,9,11,13,17$), not read in a source here; Kachi's rank statement on p. 109 and his own entries in degrees 11, 15, 19 agree with them.
     added: '2026-12-17'
 efforts:
   - id: mathlib_homotopy_group

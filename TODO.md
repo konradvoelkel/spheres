@@ -256,10 +256,10 @@ Needs Konrad:
   argument in `so_degree_15`. $\operatorname{SO}(n)$, degrees 27 and 28 at 2 from Yang et al., Theorems 12.1.1 and 13.1.1 ($\pi_{28}(\operatorname{SO}(11))$ has two
   candidates: an open entry), degree 29 where the book decides ($n\leq6$, $n\geq15$); the odd components of degrees 26 to 29 are not in the book (they need
   Fu 1978 for $\operatorname{Sp}(2)$ and $\operatorname{SU}(3)$, and Bott for large $n$: to be fetched). No table at hand for $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ in degrees 24 to 29.
-- [ ] The exceptional groups (SPEC §13.37). $\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ in Mimura 1967: Harper's splitting of $F_4$ at 3
-  (*H-spaces with torsion*, not at hand) may settle it. $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing,
-  and so is everything of $F_4$ above degree 23. Next rows: $E_6$, $E_7$, $E_8$, starting from Mimura–Toda 1991, Ch. VI §7 and the papers it cites. Lean:
-  a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
+- [ ] The exceptional groups (SPEC §13.37). $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$ are 2-primary only, $\pi_{24}$ and $\pi_{27}$ are missing, and so is
+  everything of $F_4$ above degree 23 (Kachi–Mimura 1999 has the 3-primary components of $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ to degree 36: a base for the prime 3
+  is needed to enter them; the primes $\geq5$ are not in any source at hand). $E_6$, $E_7$, $E_8$: 2-primary only, to degrees 22, 25, 28; $\pi_{23}(E_7)$ is empty
+  (erratum `kachi_1968_e7_degree_23`, to be settled in Kachi's proof). Lean: a definition of $G_2$ (the automorphisms of the octonions) and of $F_4$.
 - [ ] The motivic groups (G7) with $\operatorname{SO}(n)$ next to $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$: J is a map from
   $\operatorname{SO}(n)$, and the split quadrics $\operatorname{SO}(n)/\operatorname{SO}(n-1)$ are motivic spheres (from memory; to be read).
 - [ ] What follows the proof of Ext over the Steenrod algebra in Lean (`research/new-atlases-plan.md` §4.6, §4.7): a page "Adams $E_2$", the

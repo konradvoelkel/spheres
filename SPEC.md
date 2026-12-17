@@ -2577,7 +2577,7 @@ rows of the same atlases, not atlases of their own: one look shows where a colum
 ### 13.37 The exceptional groups (2026-12-17)
 
 One small atlas, `exceptional`, with a row for each compact, simply connected exceptional group; it starts with $G_2$ and $F_4$ (Konrad,
-2026-12-17). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to
+2026-12-17); $E_6$, $E_7$, $E_8$ follow at the prime 2 from Kachi (1968): $i\le22$, $25$, $28$, with $E_7$ in degree 23 left empty (a misprint, erratum `kachi_1968_e7_degree_23`). Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to
 $\operatorname{SO}(9)$.
 
 - **Index.** The target is the rank $n$: $2$ for $G_2$, $4$ for $F_4$, and $6,7,8$ kept for $E_6,E_7,E_8$. A rank without a group in the atlas

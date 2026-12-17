@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — $E_6$, $E_7$, $E_8$ at the prime 2, and $\pi_{22}(F_4)$
+
+- Rows 6, 7, 8 of the exceptional atlas hold the 2-primary components from Kachi (1968), to degrees 22, 25 and 28, and the first groups (Bott–Samelson) integrally.
+  $\pi_{23}(E_7)$ is empty: the printed group has no free summand (erratum). $\pi_{22}(F_4)=\mathbb{Z}/27$: Kachi–Mimura (1999) decide the case Mimura left as
+  $\mathbb{Z}/9$ or $\mathbb{Z}/27$.
+
 ## 2026-12-17 — SO(n) in degrees 24 to 26
 
 - $\pi_i(\operatorname{SO}(n))$ in degree 23 integrally (the odd components added) and in degrees 24 and 25 integrally, degree 26 at the prime 2, from

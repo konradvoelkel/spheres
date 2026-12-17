@@ -4681,3 +4681,19 @@ The integral groups of degrees 24 and 25 are the sum of the two components; each
 Chinese remainder theorem into invariant factors. Cross-checks: the validator's exact sequences of $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$ against the sphere groups
 (a deliberately wrong $\pi_{24}(\operatorname{SO}(14))$ is caught as E096); the odd parts of $\operatorname{SO}(6)$ against $\operatorname{SU}(4)$ (degree 23) and of $\operatorname{SO}(2m+2)$
 against $\operatorname{SO}(2m+1)\times S^{2m+1}$ (degrees 23 to 25, by hand); $n=3$ against $\pi_i(S^3)$ ($\mathbb{Z}/210$ in degree 25, $\mathbb{Z}/4$ at 2 in degree 26). Not entered: the odd components of degree 26 and above (the book has none), degree 27 to 29.
+
+## Log, 2026-12-17 (Claude, $E_6$, $E_7$, $E_8$ at the prime 2)
+
+Konrad put six PDFs in `~/Sciebo/hhu/tmp` and said to use them; they are copied into the library (`~/files/math/docs/`, new files only). Read here:
+Kachi, Nagoya Math. J. 32 (1968), pp. 109–110, on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi, the tables), and Kachi–Mimura, Proc. Japan Acad. 75A
+(1999), pp. 47–48, through the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kachi 1968 (Cambridge's PDF) | §1, the three tables (pp. 109–110) | $\pi_j(E_6:2)$ for $j\leq22$, $\pi_j(E_7:2)$ for $j\leq25$, $\pi_j(E_8:2)$ for $j\leq28$; the first table is headed $E_8$ | `kachi_1968_e678_two_primary` |
+| Kachi 1968 | §1 (p. 109) | $\pi_2=0$, $\pi_3=\mathbb{Z}$; the first non-zero groups after $\pi_3$ (Bott–Samelson): $\pi_9(E_6)$, $\pi_{11}(E_7)$, $\pi_{15}(E_8)$ are $\mathbb{Z}$ | `bott_samelson_e678_low` |
+| Kachi 1968 | p. 110, the table of $E_7$, degree 23 | prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, rank 0 against rank 1 | erratum `kachi_1968_e7_degree_23` (`unclear`; no cell) |
+| Kachi–Mimura 1999 (page 48 at 200 dpi) | Theorem 1, the table, $\pi_i(F_4:3)$, $i=22$ | the 3-primary component of $\pi_{22}(F_4)$ is $27$; the rows of $G_2$, $F_4$ for $i\leq21$ agree with the atlas at 3 | `kachi_mimura_1999_f4_22` |
+| Kachi–Mimura 1999 | the rest of the table (pp. 47–48) | 3-primary components of $\pi_i(G_2,F_4,E_6,E_7,E_8)$, $i\leq36$ | not entered (needs a base for the prime 3); the integral groups also need the primes $\geq5$, which no source at hand treats |
+
+Cross-checks: the free summands sit in the degrees of the rational type ($E_6$: 3, 9, 11, 15, 17; $E_7$: 3, 11, 15, 19; $E_8$: 3, 15, 23, 27) except the printed $\pi_{23}(E_7)$; $\pi_{12}(E_7)=\pi_{13}(E_7)=\mathbb{Z}/2$ and $\pi_{14}(E_7)=0$ agree with Mimura–Toda's Corollary 7.20 and Remark 7.20′ (text layer, not the page images).
