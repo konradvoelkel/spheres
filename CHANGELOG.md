@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: Freudenthal's theorem one step past the edge
+
+- `freudenthal_even_sphere_2n_surjective` is proved: $\pi_{2n}(S^n)\to\pi^s_n$ is onto for $n$ even. A map $S^{2n}\to\Omega S^{n+1}$ is zero on $H_{2n}$, because the
+  square of a class of $H^n(\Omega S^{n+1};\mathbb{Z})$ is twice a class that does not vanish on the generator (`FreudenthalEven.lean`); and a map which is zero on
+  homology lifts one step past the connectivity of $S^n\to\Omega S^{n+1}$ (`FibreLifting.lean`).
+
 ## 2026-12-17 — Lean: the first stem is $\mathbb{Z}/2$
 
 - `serre_stem_1` is proved: $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$, with the twelve cells of the sphere tables it settles (also $\pi_4(S^2)$ and $\pi^s_1$), and $\pi_4$ of

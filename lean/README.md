@@ -72,6 +72,8 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `ProjectivePlane.lean` | The square of a nonzero class of `H²(CP²; k)` is not zero (Poincaré duality); maps from the projective line extend over the plane if `π₃` of the target vanishes |
 | `LoopCup.lean` | Cup squares on `ΩS^(m+3)` evaluated on products of the Pontryagin ring: `⟨x ⌣ x, γ·z⟩ = 2⟨b ⌣ c, z⟩`; they vanish modulo two |
 | `FirstStem.lean` | `π₄(S³) ≅ ℤ/2`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, `πˢ₁ ≅ ℤ/2`; a reflection changes the sign of the suspension homomorphism |
+| `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
+| `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 | `EquivariantSignRow.lean` | E4b for `q = 1`: the reflection `flipFirst` of determinant `-1`, the action of `-1 ∈ C₂` on `S^{(p-1)+σ}` read as `S^p`, the underlying class of the image of `signFiberMap` is the square of the loop's class, exactness of the fixed-point map there (`evalSouth_succ_eq_one_iff`, in every degree `b`, for E4b with `q ≥ 2`), and `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` (`c2_row_one`, used by `c2_sign_suspended_self_maps`) |

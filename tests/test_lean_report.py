@@ -148,6 +148,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     } == c2 | gm
     freudenthal = {
         "freudenthal_edge",
+        "freudenthal_even_sphere_2n_surjective",
         "freudenthal_iso",
         "serre_rational_stable_q",
         "toda_stable_stems.k0",

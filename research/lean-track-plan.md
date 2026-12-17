@@ -23,7 +23,7 @@ Sizes: S is one or two files, M several, L a theory of its own.
 |---|---|---|---|---|---|
 | T1 ✓ | Spheres with a multiplication: the suspension `πᵢ(Sⁿ) → πᵢ₊₁(Sⁿ⁺¹)` is injective for `n = 1, 3, 7`, and splits off | `hopf_edge_suspension_iso`, `hopf_splitting_s4_s8` | new: `HopfBundle.lean`, `HopfSplitting.lean`; `Maps.lean`, `ClassicalUnstable/Rules.lean` | M | – |
 | T2 ✓ | The first stem: `πₙ₊₁(Sⁿ) ≅ ℤ/2` | `serre_stem_1`; the cells of stem 1 of the sphere tables, `π₄(S²)`, `toda_stable_stems.k1`, and what follows from `S³` for `SO(3)`, `SO(4)`, `Sp(2)` | new: `LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean` | M to L | – |
-| T3 | One step past the edge for even spheres | `freudenthal_even_sphere_2n_surjective` | new: `FreudenthalEven.lean` | M | the cup product of T2 |
+| T3 ✓ | One step past the edge for even spheres | `freudenthal_even_sphere_2n_surjective` | new: `FibreLifting.lean`, `FreudenthalEven.lean` | M | the cup product of T2 |
 | T4 | Serre's theorem: the rational homotopy of spheres | `serre_rational_unstable_zero`, `serre_rational_unstable_q`, `serre_rational_stable_zero` | new: `RationalEilenbergMacLane.lean`, `SerreRational.lean` | L | T2 |
 | T5 | The equivariant Freudenthal theorem (E5) | `c2_freudenthal_iso`, `c2_freudenthal_edge` | new: `EquivariantFreudenthal.lean` | L | – |
 | T6 | Values that follow from the low stems and the fibrations between the groups | cells of degree `≤ 5` of `SU`, `SO`, `Sp` | `ClassicalGroupsValues.lean` and the generated tables | M | T2 |
@@ -46,7 +46,7 @@ more suspension is already stable.
 `S²`, so `Eη = −Eη`. It is not zero: if `S² → ΩS³` were trivial on `η`, it would extend over `ℂP² = S² ∪_η D⁴`, where the generator `x` of
 `H²( ; 𝔽₂)` has `x² ≠ 0`. But in `ΩS³` this square is zero, because the product map `S² × S² → ΩS³` is onto on `H₄` and pulls `x` back to `a + b`, with `(a + b)² = 2ab = 0`.
 
-**T3 (ours).** The same square over `ℚ`, for `Sⁿ → ΩSⁿ⁺¹` with `n` even, is `2ab ≠ 0`, hence generates `H²ⁿ(ΩSⁿ⁺¹; ℚ)`. A map `S²ⁿ → ΩSⁿ⁺¹` pulls it back to a square of
+**T3 (ours; built over `ℤ`, where the square is twice a class that does not vanish on the generator).** The same square over `ℚ`, for `Sⁿ → ΩSⁿ⁺¹` with `n` even, is `2ab ≠ 0`, hence generates `H²ⁿ(ΩSⁿ⁺¹; ℚ)`. A map `S²ⁿ → ΩSⁿ⁺¹` pulls it back to a square of
 a class in `Hⁿ(S²ⁿ) = 0`. So the Hurewicz map of `ΩSⁿ⁺¹` vanishes in degree `2n`, and by the relative Hurewicz theorem every class of `π₂ₙ(ΩSⁿ⁺¹)` comes from `Sⁿ`.
 
 **T4 (ours).** For odd `n` by induction: if `Sⁿ → K(ℤ, n)` is an isomorphism on rational homology, then the fibration `K(ℤ, n) → * → K(ℤ, n+1)` gives `K(ℤ, n+1)` the Betti

@@ -1,5 +1,20 @@
 import AtlasOfSpheres.Freudenthal
 
+/-!
+# Lifting a class with zero Hurewicz image
+
+Let `f : X → Y` be `(m + 2)`-connected and `Y` simply connected. A map `g : Sᵐ⁺³ → Y` which is zero
+on `Hₘ₊₃` lifts to `X` up to homotopy
+(`AtlasOfSpheres.Freudenthal.exists_map_eq_of_homology_eq_zero`): `π_{m+3}` is the first degree in
+which `f` need not be onto, and there the homology of `Y` decides.
+
+The proof replaces `f` by a fibration `p` and pulls it back along `g`. The fibre has no homology in
+degrees `1, …, m + 1`, so `H_k(E, p⁻¹(b)) → H_k(B, b)` is an isomorphism for `k ≤ m + 3`
+(`AtlasOfSpheres.FibreHomology.isIso_relMap`), and `H_{m+2}` of the fibre injects into `H_{m+2}` of
+the pullback (`AtlasOfSpheres.FibreHomology.mono_fibre_pullback`). By Hurewicz the same holds for
+`π_{m+2}`, hence the boundary map of the pullback vanishes on the class of the sphere.
+-/
+
 noncomputable section
 
 universe u

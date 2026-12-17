@@ -278,7 +278,9 @@ Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_even_sphere_2n_surjective (n i : ℤ) (h : i = 2 * n ∧ n % 2 = 0 ∧ n ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Function.Surjective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, hn, h2⟩ := h
+  exact Freudenthal.surjective_stabClassical_of_even (by omega)
+    (Nat.even_iff.2 (by omega)) (by omega) (by omega)
 -- ATLAS-STUB-END: freudenthal_even_sphere_2n_surjective
 
 -- ATLAS-STUB-BEGIN: fixed_points_onto_2w  sha256:a94358a7a947b7be

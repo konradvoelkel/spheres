@@ -28,6 +28,7 @@ import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.HopfSplitting
 import AtlasOfSpheres.FirstStem
+import AtlasOfSpheres.FreudenthalEven
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
