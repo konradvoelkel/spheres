@@ -315,16 +315,21 @@ def lean_expr(src: object, names: Names) -> str:
     return _strip(_lean(tree, names))
 
 
+def _enclosed(s: str) -> bool:
+    """Whether one pair of parentheses encloses the whole of `s`: `(a)` but not `(a) + (b)`."""
+    if not (s.startswith("(") and s.endswith(")")):
+        return False
+    depth = 0
+    for i, c in enumerate(s):
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if depth == 0 and i < len(s) - 1:
+            return False
+    return True
+
+
 def _strip(s: str) -> str:
     """Without the parentheses around the whole, if there are any."""
-    if s.startswith("(") and s.endswith(")"):
-        depth = 0
-        for i, c in enumerate(s):
-            depth += {"(": 1, ")": -1}.get(c, 0)
-            if depth == 0 and i < len(s) - 1:
-                return s
-        return s[1:-1]
-    return s
+    return s[1:-1] if _enclosed(s) else s
 
 
 def _lean(n: ast.AST, names: Names) -> str:
@@ -378,7 +383,7 @@ def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
 
 def paren_arg(s: str) -> str:
     """As the argument of a Lean function."""
-    return s if re.fullmatch(r"[\w.']+|\(.*\)", s) else f"({s})"
+    return s if re.fullmatch(r"[\w.']+", s) or _enclosed(s) else f"({s})"
 
 
 def ix_of(i: T.Index, ctx: Ctx) -> Ix:
