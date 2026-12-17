@@ -69,6 +69,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 | `EquivariantSignRow.lean` | E4b for `q = 1`: the reflection `flipFirst` of determinant `-1`, the action of `-1 ∈ C₂` on `S^{(p-1)+σ}` read as `S^p`, the underlying class of the image of `signFiberMap` is the square of the loop's class, exactness of the fixed-point map there (`evalSouth_succ_eq_one_iff`, in every degree `b`, for E4b with `q ≥ 2`), and `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` (`c2_row_one`, used by `c2_sign_suspended_self_maps`) |
+| `EquivariantDegreeRow.lean` | E4b for `q ≥ 2`, the element of infinite order: a relative homeomorphism `(Iⁿ, ∂) → (Sⁿ, *)` is TauCeti's collapse up to a self-homeomorphism (`exists_homeomorph_of_relHomeo`); the underlying class of the identity of `S^{p,q}` has infinite order in `π_p(S^p)` (`c2UnderlyingHom_idLoop_orderOf`) |
 
 Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5):
 

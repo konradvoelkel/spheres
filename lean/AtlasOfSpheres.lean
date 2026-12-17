@@ -22,6 +22,7 @@ import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.SphereReflection
 import AtlasOfSpheres.EquivariantSignCircle
 import AtlasOfSpheres.EquivariantSignRow
+import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.DualSteenrod
 import AtlasOfSpheres.DualSteenrodGrading
 import AtlasOfSpheres.DualSteenrodPrimitives
