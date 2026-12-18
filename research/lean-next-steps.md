@@ -17,7 +17,8 @@ State (2026-12-18): 3,437 statements, all on definitions; 130 proved (51 classic
 > 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
 > 5. 43 motivic atlas items still have no statement (M4 is built, `KMW_naive` of M9, and M5 with most of M6 by a universal property, 2026-12-18); the unproved statements are counted in `STATUS.md`.
 >
-> The order of work since then is in `research/lean-track-plan.md` (ten milestones T1–T10).
+> The order of work since then is in `research/lean-track-plan.md` (ten milestones T1–T10); the plan from here, in work packages for several
+> sessions, is proposed there (2026-12-18) and waits for Konrad.
 
 ## 1. The result in short
 
@@ -67,8 +68,8 @@ and six cells of a table, 22 statements; 83 became 67. The tables below are the 
 
 - M4: one definition, `AbSheaf.tensor F A` (the sheaf associated to `U ↦ F(U) ⊗ A`, `LocalizedSheaves.lean`), gives `F[1/n]`, `F ⊗ ℚ` and
   `W[1/2] ⊗ π^s_m`; `AbSheaf.torsion F n` is the kernel of `n`. An item on the level of sections tensors the groups, `F(k) ⊗ A` (SPEC §5.7).
-  Without a statement stay: the seven items over a field with `cd k ≤ 2` (the requirement has no Lean rendering: which cohomological
-  dimension the sources mean is a question for Konrad, `research/lean-track-plan.md`); the three with the rational Adams eigenspaces of
+  Without a statement stay: the seven items over a field with `cd k ≤ 2` (the requirement has no Lean rendering yet; decided 2026-12-18: the
+  cohomological dimension of the absolute Galois group, package A3 of `research/lean-track-plan.md`); the three with the rational Adams eigenspaces of
   K-theory (`KadamsQ`, no definition); `afh_rational_vanishing_above_weight` (it rationalizes sheaves of sets and of groups too);
   `aery_uniform_torsion_bound` (its bound names no number, and it is uniform over all fields).
 

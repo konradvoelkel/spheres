@@ -1217,7 +1217,7 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   (`LocalizedSheaves.lean`); the value 0 stays `Unit` or the zero sheaf, and an extension stays one ($A$ is flat). A
   vanishing rule is stated the same way. A bound of the form $A\otimes\mathbb{Q}$ on an integral item bounds the
   rationalized cell: `SurjectsOnto (tensor G ℚ) (tensor A ℚ)`. A completed motivic item is
-  not a tensor product (§13.29). Since 2026-12-18 (built; Konrad's confirmation is open, `research/lean-track-plan.md`) an item of the
+  not a tensor product (§13.29). Since 2026-12-18 (built; confirmed by Konrad the same day, `research/lean-track-plan.md`) an item of the
   stable motivic atlas completed at a prime $\ell$ is stated on a completion of the sphere: `SphereCompletion k ℓ`
   (`MotivicCompletion.lean`) is an object of $\operatorname{SH}(k)$ with a map from the sphere that has the universal property
   of the localization at $\mathbb{1}/\ell$, the cell is `(CompletedStablePi k S_k s w).sections`, and the statement holds for

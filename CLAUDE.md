@@ -27,7 +27,8 @@ are in the gitignored `CLAUDE.local.md`.
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 
 Open notes in `research/` (each says at its top what is decided): `lean-next-steps.md` (the plan of the Lean track after v0.5.0; clean-up, the
-first C₂ proofs and the Freudenthal spike are done), `lean-refactoring.md` (review of the Lean code towards mathlib; its §7.2, §7.3, §7.5 are
+first C₂ proofs and the Freudenthal spike are done), `lean-track-plan.md` (the plan from here in work packages and lanes for several sessions, proposed;
+the ten milestones behind it; the decisions for Konrad), `lean-refactoring.md` (review of the Lean code towards mathlib; its §7.2, §7.3, §7.5 are
 open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti; nothing goes there without Konrad), `lean-wanted-lemmas.md` (parked),
 `new-atlases-plan.md` (two pilots: the groups acting on spheres, built to degree 23 with J, and Ext over the Steenrod algebra in Lean, proved for t ≤ 18),
 `ext-pages-plan.md` (pages for Ext, differentials and extensions; the Ext tables and Ext over ℂ in Lean for t ≤ 8 are built, the pages not), `k1-local-page.md` (parked),

@@ -1,16 +1,21 @@
 # The Lean track: the plan from here, and the ten milestones behind it
 
-> **Two plans in one file.** *The plan from here* (2026-12-18) is proposed and waits for Konrad: nothing of it is started. *The ten milestones*
+> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is proposed and waits for Konrad: nothing of it is started. *The ten milestones*
 > (2026-12-17) were worked on without waiting for approval; their report and their routes follow. A route marked **ours** is an argument checked by
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## The plan from here (proposed 2026-12-18; nothing of it is started)
+## The plan from here (detailed 2026-12-18; nothing of it is started)
+
+Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
+architecture that has to come first; for proofs at the level of generality at which the different homotopy theories can share them, close to
+the quality of mathlib; and named the end goal: **a human can follow a plain-text argument that is generated from beautiful Lean code.** This
+section is that plan. His twelve decisions of the same day are recorded at the end of this file.
 
 Sizes: S is one or two files, M several files (some hundred lines of Lean), L a theory of its own (a thousand lines or more, and a route that
 may fail).
 
-### Where the track stands
+### 1. Where the track stands
 
 | Atlas | Statements | Proved |
 |---|---|---|
@@ -28,98 +33,270 @@ may fail).
 | maps between the atlases | 40 | 19 |
 | **all** | **3,437** | **130** |
 
-49 items have no statement.
+49 items have no statement. What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
+or more for one to four statements), and about 2,900 of the 3,307 unproved statements are out of reach of any plan of this size (table cells from
+the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
+`citation_checked` stays the top for the foreseeable future.
 
-### What the ten milestones showed
+### 2. What the code looks like (measured 2026-12-18)
 
-- **The cheap layer is used up.** Since the first stem, every proof cost a file or more for one to four statements. The search for statements that
-  follow from proved ones finds nothing.
-- **About 2,900 of the 3,307 unproved statements are out of reach of any plan of this size.** They are table cells from the third stem on (Toda's
-  composition method, the Adams spectral sequence), the classical groups above degree 6, the exceptional groups, and the motivic values, which rest on Morel's
-  theorems. For them `citation_checked` stays the top for the foreseeable future. The numbers behind this: of Toda's integral tables, 9 unproved cells
-  are in stem 2, ten in each of the stems 3 to 10, nineteen in each stem from 11 on; the `p`-primary tables start at stem 20.
-- **The first goal, every item on formalized notions, is close:** 49 items are left, and for each the reason is known.
-- **The pinned TauCeti (2026-12-07) is larger than this track has used:** Serre's theorems modulo a class, Eilenberg–Mac Lane spaces through the path
-  fibration, a Serre spectral sequence with more files than the bottom row I surveyed, Thom and Gysin for vector bundles, symmetric spectra, a
-  Bousfield localization of categories. It has no Steenrod operations beyond `Sq¹` on degree one, the James–Hopf map but no EHP sequence, and no Bott periodicity of the groups.
+237 hand-written Lean files with 70,552 lines, and 35,086 generated lines. All hand-written files lie flat in one folder. By subject:
 
-So three kinds of work are left: finishing the statements, a short list of proofs within reach of the tools built here, and single tools that each
-open a group of statements. In that order below; the order between phases 2 and 3 is yours.
+| Area | Files | Lines |
+|---|---|---|
+| Motivic: Milnor and Milnor–Witt K-theory, Morel's residues, Grothendieck–Witt, vector bundles | 75 | 27,042 |
+| Motivic: sites, spaces, loops, spectra | 55 | 13,544 |
+| Equivariant (`C₂`) | 31 | 10,019 |
+| Groups: classical, coverings, Bott map, exceptional | 11 | 4,021 |
+| Realization (motivic to classical and to `C₂`) | 14 | 3,663 |
+| Classical spheres: Freudenthal, Hopf, first stem | 12 | 3,425 |
+| Prepared for mathlib and TauCeti (`ForMathlib/`, `ForTauCeti/`) | 17 | 3,016 |
+| Steenrod algebra and Ext | 11 | 2,882 |
+| Foundations: cubes, compression, fibrations | 8 | 2,281 |
+| The interface to the generated statements (`Core.lean` and two more) | 3 | 659 |
 
-### Phase 0: done (2026-12-18)
+What the measurement says about quality and about working in parallel:
 
-1. **What TauCeti added since the pin.** The pin is the tag `main-2026-12-06`; the newest is `main-2026-12-17` (12,567 files added, 243 of them in
-   algebraic topology; read from the file lists of the two tags and the headers of the files named here).
-   - **The whole second page of the Serre spectral sequence over any base:** `E²_{n,q} ≅ H_n(B; H_q(F))` for every row and column, the fibre homology as
-     a local system (`AlgebraicTopology/Singular/Fibration/ArbitraryBase/SecondPage.lean`, through Brown's model in
-     `DGLocalSystem/Path/BrownModel/SpectralSequence/ArbitraryBase.lean`). The pinned version has the bottom row and the column 0 only. This is what T4
-     waited for: with two rows the spectral sequence is a Gysin sequence. It is also the entrance to the homology of `K(ℤ/2, n)` (phase 3a).
-   - Smaller: path-connected H-spaces are abelian spaces (`Topology/Homotopy/HomotopyGroup/HSpace.lean`), pointed homotopies of James' reduced
-     product, the cohomology ring of `ℂPⁿ` in its own folder, cross products, reduced generalized homology theories, stable quasicategories.
-   - Not there: Steenrod squares, an EHP sequence, Bott periodicity of the groups, anything motivic beyond a base change of the Nisnevich site; the new
-     octonion files are about the split octonions.
-   - What raising the pin costs: Lean `v4.37.0-rc1 → v4.37.0`, mathlib eleven days on; of our 166 direct imports from TauCeti one file moved
-     (`Cellular/ComplexProjective/Cohomology.lean` became a folder) and 47 changed; the part of TauCeti we import is rebuilt once, locally and in CI.
-     Whether to raise it is Konrad's decision (at the end).
-2. **The source's definition behind `cd k ≤ 2`** is read (at the end, first decision).
+- **Documentation.** 3,475 of 5,513 declarations (63%) have a docstring; three files have no module docstring. The module docstrings of the better
+  files already read like the argument (`FirstStem.lean`: four sentences, each naming the theorem that carries it).
+- **Length of proofs.** 3,561 theorems, median seven lines; 68 are longer than 50 lines, one longer than 100. 17 uses of `erw` in 11 files. No raised
+  heartbeat limit.
+- **The proofs inside generated files are thin.** Of the 130, 103 are one line (they cite a theorem of a hand-written file), the longest has 11. So two
+  sessions that prove different statements touch different lines of the generated files, and git merges them.
+- **`Core.lean` is the bottleneck.** It imports 68 files, every generated file imports it, and it defines the terms of all atlases at once. Any new file
+  that a statement needs is imported there, so every package edits it, and a change of the classical part rebuilds the motivic tables.
+- **The same construction several times.** Four stabilizations, each with its own colimit and its own "in the stable range the colimit is the term"
+  (classical groups, `C₂`, motivic `S¹` and `ℙ¹`, next to TauCeti's stable stems); three block embeddings `soBlock`, `suBlock`, `spBlock` with three
+  connectivity theorems; long exact sequences of fibrations used through a different lemma in each of 12 files; casts along equalities of indices under
+  four names in 18 files (120 uses); the completion only on the motivic side.
+- **Bookkeeping by hand.** The count of proofs is written in the prose of `README.md`, `STATUS.md` and `lean-next-steps.md`, the proved keys in hand-written
+  sets of `tests/test_lean_report.py`, one line a day in `web/content/lean-history.json`. Two sessions that each add a proof collide there, not in Lean.
+- **Build.** `lean/.lake` is 17 GB in each worktree (mathlib 7.0, the part of TauCeti we import 5.6, ours 1.4, sources). Free: 97 GB on the system disk,
+  332 GB on the larger disk, both ext4 (no copy-on-write). One session at a time may edit the generator; a full check is ten minutes.
 
-### Phase 1: every item stated (49 → between 12 and 25)
+#### TauCeti since the pin (read 2026-12-18)
 
-| # | Items | What is needed | Size |
+The pin is the tag `main-2026-12-06`; the newest is `main-2026-12-17` (12,567 files added, 243 of them in
+algebraic topology; read from the file lists of the two tags and the headers of the files named here).
+
+- **The whole second page of the Serre spectral sequence over any base:** `E²_{n,q} ≅ H_n(B; H_q(F))` for every row and column, the fibre homology as
+  a local system (`AlgebraicTopology/Singular/Fibration/ArbitraryBase/SecondPage.lean`, through Brown's model in
+  `DGLocalSystem/Path/BrownModel/SpectralSequence/ArbitraryBase.lean`). The pinned version has the bottom row and the column 0 only. This is what T4
+  waited for: with two rows the spectral sequence is a Gysin sequence (C3). It is also the entrance to the homology of `K(ℤ/2, n)` (C1).
+- Smaller: path-connected H-spaces are abelian spaces (`Topology/Homotopy/HomotopyGroup/HSpace.lean`), pointed homotopies of James' reduced
+  product, the cohomology ring of `ℂPⁿ` in its own folder, cross products, reduced generalized homology theories, stable quasicategories.
+- Not there: Steenrod squares, an EHP sequence, Bott periodicity of the groups, anything motivic beyond a base change of the Nisnevich site; the new
+  octonion files are about the split octonions.
+- What raising the pin costs: Lean `v4.37.0-rc1 → v4.37.0`, mathlib eleven days on; of our 166 direct imports from TauCeti one file moved
+  (`Cellular/ComplexProjective/Cohomology.lean` became a folder) and 47 changed; the part of TauCeti we import is rebuilt once, locally and in CI.
+  Decided: it is raised (A1).
+
+The pinned version already has more than this track has used: Serre's theorems modulo a class, Eilenberg–Mac Lane spaces through the path fibration,
+Thom and Gysin for vector bundles, symmetric spectra, a Bousfield localization of categories.
+
+### 3. The rules for every package
+
+**Generality: a lemma is stated where its proof lives.** Before a proof is written, the package writes down the statement it will prove and asks
+three questions. Does the proof use the particular number (`n = 5`), group (`C₂`), field (`ℝ` instead of `ℝ`, `ℂ`, `ℍ`), or homotopy theory? If not, the
+lemma is stated without it. Is there a second instance in the atlas, or is the general statement the one of the textbook? Then the general one is
+proved and the atlas statement is a corollary of one or two lines. If neither holds, the special statement stays: no generality on speculation. Each
+module docstring gets a paragraph "Generality" that says which hypotheses are used where, which instances the atlas uses, and what the next instance
+would be.
+
+**The level of mathlib.** Names and layout by mathlib's conventions; every declaration has a docstring and every file a module docstring with main
+definitions, main results and references (the source with the locator that was read); no `erw`, no non-terminal `simp`, no raised heartbeats; a proof
+longer than about 50 lines is split into named lemmas; mathlib's style linters and `#lint` pass on new files. A general lemma goes to `ForMathlib/` or
+`ForTauCeti/` under the path it would have there, a theory to its folder; nothing leaves the repository without Konrad.
+
+**The text is the proof.** The docstring of a theorem is its statement as a sentence of mathematics, with LaTeX. The docstring of a lemma on the way
+is the sentence that would stand at that step in a written proof. A proof is cut into lemmas where a written proof would begin a new sentence. This is
+the same rule as the one about length, and it is what makes the generated argument (§4) readable.
+
+**Done** means, for every package: `lake build` of its modules; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no
+new `axiom`; the rules above; the generated argument of each newly proved atlas statement was read from top to bottom and can be followed; a hand-over
+note in the shared notes folder (what is merged, what the package exports, which generator edits it asks for, what is Konrad's to decide). A package does
+not edit the bookkeeping files, the generator, or another lane's folder.
+
+### 4. The argument, generated from the Lean code
+
+**The goal.** For every proved statement of the atlas a page "Proof" that a mathematician can read: the statement, then the steps in order, each a
+sentence with its formula, each linked to the Lean declaration that carries it, and at the leaves the theorems of mathlib and TauCeti that are cited.
+The text cannot drift from the proof, because it is made from the declarations the proof uses.
+
+**The design.** A Lean program (an extension of `lean/AtlasAudit.lean`, which already walks the environment for `#print axioms`) takes a proved atlas
+theorem, follows the constants of its proof term through our declarations, and stops at mathlib and TauCeti. It writes, for each of our declarations on
+the way: name, kind, docstring, the pretty-printed statement, file and line, and what it uses; for each leaf outside: name and docstring. The site build
+makes the page from that: the steps in the order of dependency, definitions introduced where they are first used, the leaves as "by … (mathlib)" or
+"(TauCeti)". The grain is the lemma, not the tactic: what happens inside one lemma is not narrated.
+
+**What exists elsewhere** (searched 2026-12-18; read: abstracts and summaries only, to be looked at properly in the pilot):
+
+- *leanblueprint* (Massot): the prose is written by hand in LaTeX next to the code and linked to declarations by name; the dependency graph is written
+  by hand. Used by the large formalization projects. The text can drift from the code.
+- *LeanArchitect* (Zhu, Monticone, Avigad, Welleck, arXiv:2601.22554, ITP 2026): an attribute `@[blueprint]` on a Lean declaration holds the statement and
+  the proof in natural language; dependencies and the state of the proof are read from the Lean environment. This is the design above. Whether the library
+  builds on our toolchain (TauCeti fixes the version of Lean) is the first question of the pilot.
+- *Verso Blueprint* (Lean FRO): blueprints written in Lean's own document language; on the FRO's roadmap for September 2026 to February 2027, so it may
+  become the standard.
+- Translating each tactic by a template and summarizing along the proof tree (Hattori, Matsuzaki, Fujiwara, arXiv:2509.09726), and language models that
+  write the prose: both produce text that nobody has checked against the proof. Not planned. A language model at build time would also cost money on each build.
+
+Recommended: the prose stays in docstrings, written by the session that writes the proof and read by a reviewer; the structure comes from Lean. If
+LeanArchitect fits the toolchain, its attribute carries the proof sketch; if not, our own exporter (about 200 lines of Lean) reads the docstrings. Both
+give the same page.
+
+**What it asks of the code:** exactly the rules of §3, and a check: every declaration that a proved atlas statement uses has a docstring, and none
+is longer than the limit. The check starts as a report (today it would fail in many places) and becomes a test area by area.
+
+### 5. Architecture first
+
+Two steps for one session, because they touch every file; then four packages that can already run side by side.
+
+**Step 1, alone, in this order:**
+
+| # | Package | What | Size |
 |---|---|---|---|
-| 1a | 9: seven over fields with `cd k ≤ 2`, and two completed entries over such fields | your decision, then one term in the generator | S |
-| 1b | 3 completed at `(2, η)` (a base rule from `ℂ`, and two map rules that also need 1c) | the completion at `η` by the same universal property as at `ℓ`: `η` acting on the homotopy sheaves of an object of `SH(k)` | M |
-| 1c | 14 map rules that hold after completion (Dugger–Isaksen, Gheorghe–Isaksen, Heller–Ormsby, Stahn; one of `G₂ → Spin(7)`) | the `p`-completion on the classical and `C₂` side (for finitely generated groups: `⊗ ℤ_p`), and the realization of a completed sphere | M to L |
-| 1d | 6 maps | the covering `SU(4) → SO(6)` (with its proof, phase 2b); `J` compatible with suspension for its two stable rules; `Spin(9) → F₄`; the stabilization and the complex realization out of a sheaf of sets | M each |
-| 1e | 7 symbols | `FA1` by its universal property, `pi_kq` where 2 is not invertible (M, 3 items); `Hmot` and `KadamsQ` need motivic cohomology and Adams operations (L, 4 items) | M, L |
-| 1f | 4 others | an unstable item completed at 3; a value with a symbol inside a localization; two rationalizations of sheaves of sets and of groups | M |
-| 1g | 6 without a value | five are open (four values, one cell) and have no statement: to be said on the page instead of counted as missing; one bound the generator cannot read | S |
+| A1 | Raise the pin | TauCeti `main-2026-12-06 → main-2026-12-17` (decision 2), a commit of its own; one import moved, 47 imported files changed; full check | S to M |
+| A2 | Folders and interfaces | The 220 files outside `ForMathlib/` and `ForTauCeti/` move into `AtlasOfSpheres/Theory/<Area>/` (`Foundations`, `Classical`, `Groups`, `Equivariant`, `Stable`, `Realization`, `Motivic`, `MilnorWitt`, `Steenrod`); `Core.lean` is split into one interface file per atlas, and a generated file imports only its own. Mechanical (`git mv`, the import lines, one line of the generator, `lean/README.md` by area, the paths in the notes); no statement changes. After it a folder has one owner, and a classical package no longer rebuilds the motivic tables | M |
 
-Left after it: the five open values, `Hmot`, `KadamsQ`, `Spin(9) → F₄`, `G₂ → Spin(7)`, and what of 1c does not close.
+**Step 2, four sessions side by side** (the first run of the parallel procedure of §6):
 
-### Phase 2: proofs within reach (each M; eleven statements, then a row of the `C₂` table)
+| # | Package | What | Size | Lane |
+|---|---|---|---|---|
+| A3 | Bookkeeping that merges, and the first statements | The counts in the prose are written by `status_numbers.py`; the hand-written sets of proved keys become one sorted file that git merges by union, and the test compares it with the audit; `CHANGELOG.md` and the history graph are written by the integrator only. Then: the term for `cd k ≤ 2` (decision 1; nine items stated), the five open values counted out (decision 3), the one bound the generator cannot read. **49 → 34 without a statement** | M | G |
+| A4 | The argument | `lean/STYLE.md` (the rules of §3 with examples from our files); the exporter and the page of §4; the report of missing docstrings and long proofs on the paths of the 130 proved statements; the pilot: the page of the first stem, `π_{n+1}(Sⁿ) ≅ ℤ/2`, shown to Konrad before the page type goes on the site | M | U |
+| A5 | Fibre sequences, once | One interface for the long exact sequence of a Serre fibration: the maps, exactness in every degree down to `π₀`, naturality, and the consequences everybody re-derives (an isomorphism when two groups of the fibre vanish, the boundary onto, the image as a kernel). TauCeti's theorems on sphere bundles, coverings, the Hopf maps and path fibrations become instances; the 12 files that use their own lemma move to it. With it: one way to cast along an equality of indices instead of four | M | C |
+| A6 | One orientation of the realization maps | The stable one everywhere (decision 11): the sign `(−1)^{(n+1)(n+2)/2}` of `SphereSuspension.lean` disappears, the 19 proved map statements are checked again | M | K |
 
-| # | Statement | Route | Statements |
+### 6. How the parallel work is organized
+
+- **Lanes.** A lane is one session in its own worktree and on its own branch, and owns folders. Inside a lane the packages are done one after the
+  other; between lanes nothing is shared but the trunk. What a lane needs from another lane is named in the tables below ("needs"); everything else is
+  independent.
+- **The trunk** is a local branch. The integrator (lane G) merges a lane's package into it when the package reports done: rebase, full check
+  (`LEAN=1 ./check.sh`), a review by a fresh reader against `lean/STYLE.md` and the generality rule, then merge, regenerate the numbers and the history line,
+  write the changelog entry. The lanes rebase on the trunk after each merge. `main` gets the trunk in batches, each push and deploy on Konrad's word.
+- **The generator has one editor**, lane G. A lane that needs a new term or symbol delivers the Lean definition and a note with the term; lane G
+  writes the generator, the statement and the tests. So "state the item" is always two packages in two lanes, with a narrow hand-over.
+- **Disk.** A worktree with its own `lean/.lake` costs 17 GB. Six of them fit on the larger disk (332 GB free) with room to spare; whether the packages
+  folder can be shared between worktrees by hard links (then a worktree costs 1.4 GB) is tested in A1, not assumed.
+- **Decisions.** A lane that meets a decision of Konrad's writes it into "Decisions for Konrad" (through its hand-over note; the integrator edits the
+  file), takes the reversible option, and goes on.
+
+### 7. The lanes and their packages
+
+In each table the packages are in the lane's order. "Opens" counts atlas statements proved (P) or items stated (S).
+
+#### Lane G: generator, statements, integration (owns `scripts/`, the generated statements, the bookkeeping files, the site)
+
+| # | Package | Needs | Opens | Size |
+|---|---|---|---|---|
+| A3 | as above | A2 | 10 S, 5 counted out | M |
+| G1 | The six maps: the covering `SU(4) → SO(6)`; `J` on the stable groups for its two rules; `Spin(9) → F₄`; the stabilization and the complex realization out of a sheaf of sets | L2, L1 (`J`), M4; `Spin(9) → F₄` waits for L5 | up to 6 S | S each |
+| G2 | The items completed at `(2, η)` and the 14 map rules that hold after completion | K1, K2 | up to 17 S | S each |
+| G3 | The symbols `FA1` and `pi_kq`, and four more: an unstable item completed at 3, a symbol inside a localization, two rationalizations | M1, M2 | 7 S | S each |
+| G4 | The page type "Proof" on the site, after the pilot | A4, Konrad | | M |
+
+Not stated by any package here: `Hmot` and `KadamsQ` (4 items; motivic cohomology and Adams operations, each a theory), and of the 14 map rules the one
+about `G₂ → Spin(7)` (it waits for L5).
+
+#### Lane U: quality, the argument, upstream (owns `lean/STYLE.md`, the exporter, `lean-upstream.md`)
+
+| # | Package | Needs | Size |
 |---|---|---|---|
-| 2a | `π₅(SO(7)) = π₅(SO(9)) = 0` | `x ↦ r_x r_b : S⁵ → SO(6)` dies in `SO(7)` and has degree 2 on `S⁵`; route under "Open" in the report, the pieces of TauCeti are found | 2 |
-| 2b | `spin_cover_su_iso` | `SU(4)` acts on the real form of `Λ²ℂ⁴`; kernel `±1`, onto by dimension and connectedness, or by generators as for `Sp(2) → SO(5)` | 1 rule |
-| 2c | `π₁` to `π₄` of `G₂` | `G₂` acts on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)`; the orbit map is a fibration, and `π₄(SU(3)) = 0` is proved. The first proofs of the exceptional atlas, and a check of the definition of `G₂` | 6 |
-| 2d | `π^{C₂}_{1,4}`, `π^{C₂}_{2,4}` | the extension by `π_{p+1}(Sᵖ)` splits; then the row `b` in general, from the degree of `−1` on `S^{(b−1)σ}` | 2, then a row |
+| A4 | as above | A2 | M |
+| U1 | The review of each package before its merge: a fresh reader, the diff, `STYLE.md`, the generated argument | running | S each |
+| U2 | The debt on the proof paths, area by area, as a list for each lane (docstrings, the 68 long proofs, the 17 `erw`); the lane fixes its own files as its first package; then the report becomes a test for that area | A4 | S per area |
+| U3 | `lean-upstream.md`: each general file of the track with what it would need for mathlib or TauCeti; nothing is sent. A file in `ForMathlib/` or `ForTauCeti/` belongs to the lane whose theory it serves; this lane reads them all | after the lanes' first packages | M |
 
-### Phase 3: one tool (each L; one at a time, a spike before the commitment)
+#### Lane C: classical spheres and foundations (owns `Theory/Foundations`, `Theory/Classical`, `Theory/Steenrod`)
 
-| # | Tool | Opens | Risk |
-|---|---|---|---|
-| 3a | **The second stem**: `η₃η₄ ≠ 0` (`π₅(S³)` is already a quotient of `ℤ/2`, by T3) | `serre_stem_2`, 9 cells of Toda's table, `π^s_2`, `π₅` of `SO(3)`, `SO(4)`, `SO(5)`, `Sp(2)`: 15 statements, and it is the door to every later stem | Three routes, none short: `H₅(K(ℤ/2, 3))` by the path fibrations, which needs the spectral sequence beyond its exact sequence; the EHP sequence, from TauCeti's James–Hopf map; `Sq²` with the Adem relation `Sq²Sq² = Sq³Sq¹` on a complex with three cells. The spike decides |
-| 3b | **A Gysin sequence for a fibration with a rational sphere as fibre** | T4, Serre's rational theorem: three families (`serre_rational_unstable_zero`, `_q`, `serre_rational_stable_zero`) | TauCeti has the whole second page since `main-2026-12-17` (phase 0); with the pin raised, what is left is the Gysin sequence of a spectral sequence with two rows, and the route of T4 |
-| 3c | **Bott periodicity of `U`** | `su_stable_z`, `su_stable_zero`, ten cells of `SU(n)`; the real case (six statements, ten cells) is a second theory | Larger than 3a and 3b together; only if TauCeti moves there |
-| 3d | **V4, V5**: `𝔾ₘ^{∧q}` and the simplicial circle | four motivic families, the first motivic values beyond `𝔾ₘ` | The `𝔸¹`-invariance of a sheafified quotient, and `H¹_Nis(U, ℤ) = 0`; a design page first |
+| # | Package | Generality | Needs | Opens | Size |
+|---|---|---|---|---|---|
+| A5 | Fibre sequences, once | any Serre fibration; naturality | A2 | | M |
+| C1 | **The spike for the second stem**: the three routes written out against the raised pin, each with its missing lemmas as Lean statements, an estimate, and what else the tool opens. `H₅(K(ℤ/2, 3))` by path fibrations and the second page of the spectral sequence (now in TauCeti); the EHP sequence from TauCeti's James–Hopf map; `Sq²` with `Sq²Sq² = Sq³Sq¹` | the criterion is reuse: the EHP sequence is the tool of the unstable tables, the squares the tool of the stable ones | A1 | a recommendation | S |
+| C2 | The second stem, by the route of C1: `η₃η₄ ≠ 0` (`π₅(S³)` is a quotient of `ℤ/2` already) | the tool in general, the stem as its corollary | C1, A5 | 15 P | L |
+| C3 | The Gysin sequence of a fibration whose fibre has the homology of a sphere, from a spectral sequence with two rows; with it Serre's rational theorem (T4) | any coefficient ring; lane L can use it for the groups | A1, A5 | 3 families P | L |
+| C4 | Freudenthal's theorem for an `(n−1)`-connected space instead of a sphere | the statement of the textbooks; no atlas statement needs it | A5 | for upstream only | M to L |
 
-Recommended: 3a.
+#### Lane L: the groups (owns `Theory/Groups`)
 
-### Phase 4: what is stated is what the literature means
+| # | Package | Generality | Needs | Opens | Size |
+|---|---|---|---|---|---|
+| L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
+| L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ` | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
+| L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴` | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P | M |
+| L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) |
+| L4 | Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean (decision 9) | pure algebra; **independent of everything, any free session can take it** | | the definitions of `E₇`, `E₈` no longer rest on a numerical test | M to L |
+| L5 | `Spin(9)` in `F₄` (the stabilizer of a point of the octonionic plane), `G₂` in `Spin(7)` | | L3 | 2 S | L, parked |
+| L6 | Bott periodicity of `U` | | a theory nobody has in Lean | 2 rules, 10 cells | parked until TauCeti moves there |
 
-- **A completion of the sphere exists in our `SH(k)`** (L). Until then the 65 statements about it would be empty if none existed.
-- **Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean** (M to L): the definitions of `E₇` and `E₈` contain formulas that are checked numerically only.
-- 2c serves this phase for `G₂`.
+#### Lane E: equivariant (owns `Theory/Equivariant`)
 
-### Phase 5: towards mathlib and TauCeti (prepared only; nothing leaves without you)
+| # | Package | Generality | Needs | Opens | Size |
+|---|---|---|---|---|---|
+| E1 | The extension by `π_{p+1}(Sᵖ)` splits | stated for all `(p, q, a, b)` in the range where the proof works, not for the two cells | A2 | `π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`: 2 P | M |
+| E2 | The row `b` in general, from the degree of `−1` on `S^{(b−1)σ}` | | E1 | a row of the `C₂` table | M |
+| E3 | Representation spheres `S^V` for an orthogonal representation `V` of a finite group, with fixed points and underlying space; `RepSphere m n` becomes the instance `V = m + nσ` of `C₂` | the based equivariant maps are already written for a group `G`; the spheres and everything after them are not. This is the mathlib-level form, and a refactoring of 31 files | E1, E2 | for reuse and upstream; no new statement | L |
 
-The general files of this track, to be listed in `lean-upstream.md` with what each would need: cubes compressed relative to the boundary
-(`CubeCompression.lean`), lifting in fibres (`FibreLifting.lean`), the splitting for spheres with a multiplication, the first stem, the coverings
-`Sp(2) → SO(5)` and `Sp(1) → SO(3)` on matrices, the Bott map of `SU(2)`, the completion by its universal property. The open points of
-`lean-refactoring.md` (§7.2, §7.3, §7.5) belong here.
+Rule from now on, before E3: a new equivariant file is written for `G` and `V` wherever its proof does not use `C₂`.
 
-### Not planned
+#### Lane K: stable homotopy, completions, realization (owns `Theory/Stable`, `Theory/Realization`)
 
-- T7, the half on `p`-local vanishing: no cell of the atlas is such a statement.
-- T8 (Freudenthal for `n`-connected spaces, Blakers–Massey): no statement of the atlas needs it. Only if it is wanted for TauCeti.
+| # | Package | Generality | Needs | Opens | Size |
+|---|---|---|---|---|---|
+| A6 | One orientation | | A2 | | M |
+| K1 | Completion as a localization: in any category, for a property of objects ("`ℓ` acts invertibly"), the objects that receive at most one map from each of them, and the initial map to such an object; uniqueness. On mathlib's local objects and TauCeti's Bousfield localization. `MotivicCompletion.lean` becomes the instance for `ℓ`; `η` and `(2, η)` are new instances | one notion for the motivic completions at `ℓ` and at `η`, and for the completion at `p` on the classical and the `C₂` side | A2 | 1 S (with G2), and two more with K2 | S to M |
+| K2 | The completion at `p` on the classical and `C₂` side, and the realization of a completed sphere | the same notion; for finitely generated groups the value is `⊗ ℤ_p`, which is a theorem (Bousfield–Kan) and will be a question for Konrad if a statement wants to use it as a definition | K1, A6 | 14 S and the two of K1 (with G2) | M to L |
+| K3 | One stabilization: a sequence that is constant from some index on has that term as its colimit; the four stabilizations use it | `ℕ ⥤ C`; classical groups, `C₂`, motivic `S¹` and `ℙ¹` | A2 | replaces four copies | S to M |
+| K4 | Spectra of an endofunctor (`lean-refactoring.md` §4.5): classical, `C₂` (suspension by the regular representation) and motivic (`ℙ¹`) spectra as instances of `ForMathlib.CategoryTheory.SequentialSpectrum`, their homotopy groups as the colimit of K3 | this is where the homotopy theories share the most | K3 | the stable statements of three atlases on one definition | M to L |
+| K5 | A completion of the sphere exists in our `SH(k)` (decision 4) | from a small-object argument (`lean-refactoring.md` §4.6) | K1, K4 | the 65 statements about it are not empty | L |
+
+#### Lane M: motivic (owns `Theory/Motivic`, `Theory/MilnorWitt`)
+
+| # | Package | Generality | Needs | Opens | Size |
+|---|---|---|---|---|---|
+| M1 | `FA1`, the free strongly `𝔸¹`-invariant sheaf of groups on a sheaf of sets, by its universal property; `pi_kq` where 2 is not invertible | | A2 | 3 S (with G3) | M |
+| M2 | The rationalization of sheaves of sets and of groups; the unstable item completed at 3 (with K1); the symbol inside a localization | | A2, K1 | 4 S (with G3) | M |
+| M3 | V4 and V5: a design page first, then `𝔾ₘ^{∧q}` and the simplicial circle | the `𝔸¹`-invariance of a sheafified quotient, `H¹_Nis(U, ℤ) = 0` | A2 | 4 families P, the first motivic values beyond `𝔾ₘ` | L |
+| M4 | The stabilization and the complex realization out of a sheaf of sets | | A6 | 2 S (with G1) | M |
+| M5 | Discrete valuation rings instead of valuations in Morel's files (`lean-refactoring.md` §4.8, decision 12) | closer to mathlib; touches the largest area of the code (27,000 lines) and proves nothing new | | for upstream | L |
+| M6 | One definition of `GW_n` for `n ≥ 1` (`lean-refactoring.md` §7.3, decision 12) | needs the H-space structure of the Grothendieck–Witt space | | removes a warning where 2 is not invertible | L |
+
+### 8. What depends on what
+
+```
+A1 pin ─→ A2 folders, interfaces ─┬─→ A3 (G) ──────────────→ G1, G2, G3  ←─ definitions from L, K, M
+                                  ├─→ A4 (U) ─→ U1 reviews, U2 debt lists ─→ G4 proof pages
+                                  ├─→ A5 (C) ─→ C1 ─→ C2 ;  C3 ;  C4
+                                  ├─→ A6 (K) ─→ K1 ─→ K2 ;  K3 ─→ K4 ─→ K5
+                                  ├─→ L0 ─→ L2 ;  L0 + A5 ─→ L1, L3 ;  L4 (free)
+                                  ├─→ E1 ─→ E2 ─→ E3
+                                  └─→ M1 ;  M3 ;  M2 (after K1) ;  M4 (after A6)
+```
+
+Between lanes there are five hand-overs: A5 to L1 and L3; A6 to M4; K1 to M2; C3 offered to L; and the definitions that lane G turns into statements.
+Everything else is independent.
+
+### 9. Waves
+
+- **Wave 0** (one session): A1, A2. A full check, a report.
+- **Wave 1** (five sessions recommended, up to seven possible): A3 (G), A4 (U), A5 (C), A6 (K), and L0 (L), which needs nothing of the others. E1 (E) and
+  M1 (M) can start at the same time if the budget allows; otherwise they open wave 2. Ends with the pilot page of the first stem in front of Konrad, and 34 items without a statement.
+- **Wave 2**: C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
+  each merge, U2.
+- **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
+
+What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 6 without a
+statement (`Hmot`, `KadamsQ`, the two rules with `Spin(9) → F₄` and `G₂ → Spin(7)`), more if the map rules after completion do not all close, and the five
+open values counted as open; every proved statement with a page of its argument; the three families of groups and the completions each on one definition
+(the four stabilizations with K3 and K4).
+
+### 10. Not planned
+
+- The half of T7 on `p`-local vanishing: no cell of the atlas is such a statement.
 - The image of `J`, the values with `K^MW`, the stems from 3 on: as under "Not reachable" below.
-
-### Order
-
-Phase 0, then phase 1 (1a, 1g, 1b, 1f, the M items of 1e, 1d with 2b, then 1c), then phase 2 (2a, 2c, 2d), then the spike of 3a. Phases 4 and 5 where a step of
-theirs is cheap next to another one (2c for `G₂`), otherwise after phase 3. A full check and a report after each phase; push and deploy only on your word.
+- A language model that writes the prose of the proofs (§4).
 
 ## Report on the ten milestones (2026-12-18)
 
@@ -345,10 +522,42 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
 
 ## Decisions for Konrad
 
-- **Raise the pin of TauCeti from `main-2026-12-06` to `main-2026-12-17`?** What it brings and what it costs is under "Phase 0" above. Recommended: yes, in a
-  commit of its own, before any other work starts on the next plan, so that every work package builds on the same versions.
+### Open with the plan from here
 
-None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
+1. **Start wave 0** (the pin, then the folders and the interface files)? Both are in the plan because of decisions 2 and 11 and the parallel work; the
+   move of the files touches every hand-written file and every path in the notes. Recommended: yes.
+2. **How many sessions at once** in wave 1: each is a session on Fable for the length of its packages. Recommended: five (G, U, C, K, L); E and M from
+   wave 2.
+3. **The page "Proof" on the public site**: a new page type, linked from every proved item. Recommended: decide on the pilot (A4), which shows one page.
+4. **LeanArchitect as a dependency**, if it builds on our toolchain, or our own exporter. A dependency must follow TauCeti's version of Lean at every
+   raise of the pin. Recommended: our own exporter unless the pilot shows a clear gain.
+5. **Decision 12, the two redesigns** (`lean-refactoring.md` §7.3, §7.5): they are M6 and M5 of the plan. Recommended: both last; M5 when Morel's files
+   are prepared for upstream, M6 only if a statement where 2 is not invertible needs it.
+6. **Representation spheres for any finite group** (E3): a refactoring of the equivariant area with no new statement. Recommended: the rule for new files
+   now, E3 in wave 3.
+7. **The route to the second stem** comes back to you with the comparison of C1.
+
+### Decided on 2026-12-18 (all as recommended)
+
+| # | Question | Decision | Where it is carried out |
+|---|---|---|---|
+| 1 | Which cohomological dimension is `cd k ≤ 2`? | `TauCeti.cohomologicalDimension (Field.absoluteGaloisGroup k) ≤ 2` | A3 |
+| 2 | Raise the pin of TauCeti to `main-2026-12-17`? | yes, in a commit of its own, before the parallel work | A1 |
+| 3 | The five open values without a statement | counted as open, not as missing | A3 |
+| 4 | The completed motivic sphere by its universal property | keep; existence later, as a package | K5 |
+| 5 | Items with the characteristic inverted, stated on the groups | keep | |
+| 6 | The two data edits of notation | keep | |
+| 7 | `ringChar k ≠ 2` on the base `F_q` | keep | |
+| 8 | `G₂ = Aut(𝕆)`, `F₄ = Aut(H₃(𝕆))` | keep | L3 checks `G₂` |
+| 9 | `E₆`, `E₇`, `E₈` in Yokota's forms | keep; the numerical test stays out of `check.sh`; the lemma and the Jacobi identity in Lean | L4 |
+| 10 | Yokota's misprint | nothing is entered | |
+| 11 | One orientation of the realization maps | the stable one, before the parallel packages | A6 |
+| 12 | `GW_1` and the redesign with discrete valuation rings | open until the detailed plan; now point 5 above | M5, M6 |
+
+### The background of the decided points, as they were put
+
+- **Raise the pin of TauCeti from `main-2026-12-06` to `main-2026-12-17`?** What it brings and what it costs is under "TauCeti since the pin" above. Recommended: yes, in a
+  commit of its own, before any other work starts on the next plan, so that every work package builds on the same versions.
 
 - **Which cohomological dimension is `cd k ≤ 2`?** Seven items over "low-dimensional fields" (Ormsby–Østvær) require `cd_le_2`, which has no Lean rendering; they
   stay without a statement. Options: `TauCeti.cohomologicalDimension (Field.absoluteGaloisGroup k) ≤ 2` (the supremum over all primes, as in `FiniteCdLevelFour`), or
@@ -408,7 +617,5 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   it must be `− 4t₁s₂ − 4s₁t₂`, as his Theorem 5.3.2 (`60 t₁s₂ + 60 s₁t₂`) and the proof of Proposition 5.5.1 (`4 (τs₁)s₂ + 4 (τt₁)t₂`) have it; only then is the
   form invariant (numerical test). The Lean definition uses the corrected form. Yokota is not a reference of the atlas data, so nothing is entered.
 
-Open from before:
-
-1. **One orientation of the realization maps** (`lean-refactoring.md` §7.2). Options: leave the two orientations, or take the stable one everywhere. Recommended: the stable one,
-   in a commit of its own. Blocked by it: only the comparison of `jHom` with the block embeddings and a sign-free comparison of the stable with the unstable realization.
+- **One orientation of the realization maps** (`lean-refactoring.md` §7.2). Options: leave the two orientations, or take the stable one everywhere. Recommended: the stable one,
+  in a commit of its own. Blocked by it: only the comparison of `jHom` with the block embeddings and a sign-free comparison of the stable with the unstable realization.
