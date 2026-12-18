@@ -264,4 +264,81 @@ theorem wo_pi_20_0_fq_1mod4 (k : Type*) [Field k] [Fintype k] (hchar : ringChar 
   sorry
 -- ATLAS-STUB-END: wo_pi_20_0_fq_1mod4
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_m1_low_dim  sha256:9fe6f30724affdcf
+/-- Atlas `motivic_stable_pi_0_m1_low_dim`: The motivic stable group $\pi_{0,-1}(\mathbb{1})$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: K^M_2/2 + K^M_1/2; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_m1_low_dim/ -/
+theorem motivic_stable_pi_0_m1_low_dim (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k 0 (-1)).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (ModN ((KM k 2).sections) 2 × ModN ((KM k 1).sections) 2) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_0_m1_low_dim
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_low_dim  sha256:e145b84e3514a243
+/-- Atlas `motivic_stable_pi_1_0_low_dim`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: K^M_2/24 . (K^M_1/2 + Z/2); the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_low_dim/ -/
+theorem motivic_stable_pi_1_0_low_dim (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) :
+    IsExtension (TensorProduct ℤ (ModN ((KM k 2).sections) 24) (Localization.Away (ringExpChar k : ℤ))) (TensorProduct ℤ ((StablePi k 1 0).sections) (Localization.Away (ringExpChar k : ℤ))) (TensorProduct ℤ (ModN ((KM k 1).sections) 2 × ZMod 2) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_low_dim
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_low_dim_2_complete  sha256:1259582ad4d377e5
+/-- Atlas `motivic_stable_pi_1_0_low_dim_2_complete`: The $2$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_2)$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: K^M_2/8 . (K^M_1/2 + Z/2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_low_dim_2_complete/ -/
+theorem motivic_stable_pi_1_0_low_dim_2_complete (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) (S_k : SphereCompletion k 2) :
+    IsExtension (ModN ((KM k 2).sections) 8) ((CompletedStablePi k S_k 1 0).sections) (ModN ((KM k 1).sections) 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_low_dim_2_complete
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_low_dim_3_complete  sha256:45b27402afa9a33b
+/-- Atlas `motivic_stable_pi_1_0_low_dim_3_complete`: The $3$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_3)$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_3).
+Value: K^M_2/3; completed at 3: the cell is the homotopy of a 3-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_low_dim_3_complete/ -/
+theorem motivic_stable_pi_1_0_low_dim_3_complete (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar3 : ringChar k ≠ 3) (S_k : SphereCompletion k 3) :
+    Nonempty ((CompletedStablePi k S_k 1 0).sections ≃+ ModN ((KM k 2).sections) 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_low_dim_3_complete
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_low_dim_char2  sha256:657eca874cb8482d
+/-- Atlas `motivic_stable_pi_1_0_low_dim_char2`: The motivic stable group $\pi_{1,0}(\mathbb{1}[1/2])$ over a low-dimensional field of characteristic $2$.
+Status proved; verification citation_checked; base field k of characteristic 2 (requires: cd_le_2).
+Value: K^M_2/3; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_low_dim_char2/ -/
+theorem motivic_stable_pi_1_0_low_dim_char2 (k : Type*) [Field k] [CharP k 2] (hcd2 : IsLowDimensional k) :
+    Nonempty (TensorProduct ℤ ((StablePi k 1 0).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (ModN ((KM k 2).sections) 3) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_low_dim_char2
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1_low_dim  sha256:a95b3491c1875125
+/-- Atlas `motivic_stable_pi_2_1_low_dim`: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: K^M_1/24 + Z/2; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_2_1_low_dim/ -/
+theorem motivic_stable_pi_2_1_low_dim (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k 2 1).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (ModN ((KM k 1).sections) 24 × ZMod 2) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_2_1_low_dim
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_2_low_dim  sha256:20b858c3cbc42af1
+/-- Atlas `motivic_stable_pi_3_2_low_dim`: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$ over a low-dimensional field.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: Z/24; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_2_low_dim/ -/
+theorem motivic_stable_pi_3_2_low_dim (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k 3 2).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (ZMod 24) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_3_2_low_dim
+
 end AtlasOfSpheres.MotivicStable

@@ -454,10 +454,55 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
-    _, skipped = L.inventory(DOM, PLAIN)
-    sk = {s.key: s for s in skipped}
-    assert sk["oo_low_dim_first_stem_vanishing"].category == "requirement"
-    assert "cd_le_2" in sk["oo_low_dim_first_stem_vanishing"].reason
+    """A requirement of the base is never dropped: without a Lean rendering the item has no statement. Every
+    requirement that an item with a statement names has one since `cd_le_2` (2026-12-18)."""
+    with pytest.raises(LT.Unexpressible) as ex:
+        L._binders("(k : Type*) [Field k]", ("no_such_requirement",), [], ctx())
+    assert ex.value.category == "requirement"
+    assert "no_such_requirement" in str(ex.value)
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    assert not [s for s in skipped if s.category == "requirement"]
+    by = {b.key: b for b in blocks}
+    # cd k ≤ 2 is `IsLowDimensional k` (Interface/Motivic.lean): TauCeti's cohomological dimension of the
+    # absolute Galois group, the supremum over all primes (Konrad, 2026-12-18)
+    low = [b for b in blocks if "(hcd2 : IsLowDimensional k)" in b.binders]
+    assert {b.key for b in low} == {
+        "motivic_stable_pi_0_m1_low_dim",
+        "motivic_stable_pi_1_0_low_dim",
+        "motivic_stable_pi_1_0_low_dim_2_complete",
+        "motivic_stable_pi_1_0_low_dim_3_complete",
+        "motivic_stable_pi_1_0_low_dim_char2",
+        "motivic_stable_pi_2_1_low_dim",
+        "motivic_stable_pi_3_2_low_dim",
+        "oo_low_dim_first_stem_vanishing",
+        "oo_low_dim_second_stem_vanishing",
+    }
+    assert by["oo_low_dim_second_stem_vanishing"].binders == (
+        "(k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) "
+        "(hchar : ringChar k ≠ 2) (w : ℤ) (h : w ≥ 5)"
+    )
+
+
+def test_a_quotient_of_a_symbol_in_a_completed_value() -> None:
+    """`A/n` in a value completed at p, n a power of p, is the same group before and after the completion, so the
+    symbol `A` is read as it stands; a symbol that stands alone in a completed value has no reading."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    assert by["motivic_stable_pi_1_0_low_dim_2_complete"].statement == (
+        "IsExtension (ModN ((KM k 2).sections) 8) ((CompletedStablePi k S_k 1 0).sections) "
+        "(ModN ((KM k 1).sections) 2 × ZMod 2)"
+    )
+    assert by["motivic_stable_pi_1_0_low_dim_3_complete"].statement == (
+        "Nonempty ((CompletedStablePi k S_k 1 0).sections ≃+ ModN ((KM k 2).sections) 3)"
+    )
+    voc = DOM.voc
+    c = ctx()
+    c.loc = ("completion", 2)
+    assert LT.group(T.parse("K^M_2/8", voc), c) == "ModN ((KM k 2).sections) 8"
+    assert c.loc == ("completion", 2)
+    for value in ("K^M_2", "K^M_2/3", "K^M_2/24"):
+        with pytest.raises(LT.Unexpressible) as ex:
+            LT.group(T.parse(value, voc), c)
+        assert ex.value.category == "localized"
 
 
 def test_pi_0_is_not_a_group() -> None:

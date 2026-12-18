@@ -411,4 +411,24 @@ theorem quigley_v1_periodic_tau_eta3_number_field (k : Type*) [Field k] [NumberF
   sorry
 -- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_number_field
 
+-- ATLAS-STUB-BEGIN: oo_low_dim_first_stem_vanishing  sha256:114d2fb3a42d1cf5
+/-- Atlas family `oo_low_dim_first_stem_vanishing`: The first Milnor–Witt stem of a low-dimensional field vanishes in high and very negative weight.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: 0; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/oo_low_dim_first_stem_vanishing/ -/
+theorem oo_low_dim_first_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 3 ∨ n ≤ -5) :
+    Nonempty (TensorProduct ℤ ((StablePi k (n + 1) n).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oo_low_dim_first_stem_vanishing
+
+-- ATLAS-STUB-BEGIN: oo_low_dim_second_stem_vanishing  sha256:533bab63bbff01e7
+/-- Atlas family `oo_low_dim_second_stem_vanishing`: The second Milnor–Witt stem of a low-dimensional field vanishes in weight above $4$.
+Status proved; verification citation_checked; base perfect field k (requires: cd_le_2, char_ne_2).
+Value: 0; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic. See https://spheres.konradvoelkel.com/motivic-stable/f/oo_low_dim_second_stem_vanishing/ -/
+theorem oo_low_dim_second_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hcd2 : IsLowDimensional k) (hchar : ringChar k ≠ 2) (w : ℤ) (h : w ≥ 5) :
+    Nonempty (TensorProduct ℤ ((StablePi k (w + 2) w).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: oo_low_dim_second_stem_vanishing
+
 end AtlasOfSpheres.MotivicStable

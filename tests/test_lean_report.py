@@ -311,8 +311,9 @@ def test_skips_carry_a_category() -> None:
     assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
     # a bound that names no number is stated when it is uniform in the base (2026-12-18)
     assert "aery_uniform_torsion_bound" not in sk
-    # cd k ≤ 2 has no Lean rendering: a requirement is never dropped from a statement
-    assert sk["oo_low_dim_first_stem_vanishing"]["category"] == "requirement"
+    # cd k ≤ 2 is rendered since 2026-12-18 (`IsLowDimensional`): no requirement is without a rendering
+    assert "oo_low_dim_first_stem_vanishing" not in sk
+    assert not any(s["category"] == "requirement" for s in REP["skipped"])
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
     # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
     assert not any(s["category"] == "base" for s in REP["skipped"])

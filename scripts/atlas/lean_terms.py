@@ -82,6 +82,8 @@ REQUIRE = {
     "char_0": "[CharZero k]",
     "nonreal": "(hnonreal : ¬ IsFormallyReal k)",
     "finite_cd_level_4": "(hcd : FiniteCdLevelFour k)",
+    # Ormsby–Østvær's low-dimensional fields: cd k ≤ 2, the supremum over all primes (Interface/Motivic.lean)
+    "cd_le_2": "(hcd2 : IsLowDimensional k)",
     "char_pos": "(hcharp : ringChar k ≠ 0)",
     "contains_quad_closed": "(hqc : ContainsQuadClosedSubfield k)",
     # the residue characteristic of a finite extension of ℚ_p is p
@@ -1086,12 +1088,26 @@ def group(t: T.Term, ctx: Ctx) -> str:
                 _local_order(n, ctx)
             if isinstance(base, T.Int):
                 return f"ZMod {nexpr(ix_of(n, ctx), ctx)}"
-            return f"ModN ({group(base, ctx)}) {nexpr(ix_of(n, ctx), ctx)}"
+            return f"ModN ({_killed(base, ctx)}) {nexpr(ix_of(n, ctx), ctx)}"
         case T.Ext():
             return _extension(t, ctx, group)
         case T.Compl(base):
             return _completion(base, ctx)
     raise _unexpressible(t)
+
+
+def _killed(base: T.Term, ctx: Ctx) -> str:
+    """The group `A` of a quotient `A/n`. In a value completed at p, n is a power of p (`_local_order`), so `A/n`
+    is the same group before and after the completion, and a symbol `A` is read as it stands: `K^M_2/8` in a
+    2-complete value is `K^M_2(k)/8`. A symbol that stands alone in a localized value stays unread, because
+    there the data do not say whether the group or its localization is meant."""
+    if isinstance(base, T.Sym) and ctx.loc and ctx.loc[0] == "completion":
+        loc, ctx.loc = ctx.loc, None
+        try:
+            return group(base, ctx)
+        finally:
+            ctx.loc = loc
+    return group(base, ctx)
 
 
 def _completion(base: T.Term, ctx: Ctx) -> str:

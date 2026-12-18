@@ -231,6 +231,19 @@ def FiniteCdLevelFour (k : Type u) [Field k] : Prop :=
   (∃ a b c d : k, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = -1) ∧
     TauCeti.cohomologicalDimension.{0} (Field.absoluteGaloisGroup k) ≠ ⊤
 
+/-- `k` is low-dimensional: `cd k ≤ 2`, where `cd k` is TauCeti's `cohomologicalDimension` of the
+absolute Galois group of `k`, the supremum over all primes `p` of the `p`-cohomological dimension
+(the vanishing of `Hⁱ(G, M)` for `i > n` and `p`-primary torsion `M`, as in Serre, *Galois
+cohomology*, I §3.1).
+
+The hypothesis of Ormsby–Østvær, arXiv 1310.2970v2, Definition 1.1 (p. 3): "A field `k` is
+low-dimensional if `cd k ≤ 2`", with Serre's book (I §3, II §2) as the reference for `cd`. The
+characteristic is a separate hypothesis of the atlas's statements. The paper's results at one prime
+`ℓ` need only `cd_ℓ k ≤ 2`; the atlas records them for `cd k ≤ 2`, which is stronger.
+`AtlasOfSpheres/FieldHypotheses.lean` says for which fields it holds. A real definition. -/
+def IsLowDimensional (k : Type u) [Field k] : Prop :=
+  TauCeti.cohomologicalDimension.{0} (Field.absoluteGaloisGroup k) ≤ 2
+
 /-- `k` contains a quadratically closed subfield: a subfield in which every element is a square.
 
 The hypothesis of Asok–Wickelgren–Williams, arXiv 1507.05152v2, Theorem 5.2.5 and Corollary 5.2.7.

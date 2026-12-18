@@ -22,6 +22,18 @@ definitions are in `Core.lean`; the arguments here are elementary and not taken 
 * `finiteCdLevelFour_of_isSepClosed`, `Complex.finiteCdLevelFour`: `FiniteCdLevelFour` holds for a
   separably closed field, and so for `ℂ`; it fails for `ℝ` and `ℚ`, where `-1` is not a sum of
   squares (`not_finiteCdLevelFour_real`, `not_finiteCdLevelFour_rat`).
+* `isLowDimensional_of_isSepClosed`, `Complex.isLowDimensional`: `IsLowDimensional` (`cd k ≤ 2`)
+  holds for a separably closed field, and so for `ℂ`; `IsLowDimensional.cohomologicalDimensionAt_le`
+  and `IsLowDimensional.cohomologicalDimension_ne_top`: it bounds the `p`-cohomological dimension
+  at every prime, and the dimension is finite.
+
+## Generality
+
+The statements about the cohomological dimension use nothing of a field but its absolute Galois
+group; they are stated for fields because the atlas's hypotheses are. The only fields for which
+the two hypotheses on `cd k` are proved here are the separably closed ones (`cd k = 0`). The next
+instances would be the finite fields (`cd k = 1`) and the `p`-adic fields (`cd k = 2`), which need
+the cohomology of `\hat{ℤ}` and local class field theory.
 -/
 
 universe u v
@@ -98,6 +110,29 @@ theorem finiteCdLevelFour_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k] 
 /-- `ℂ` satisfies `FiniteCdLevelFour`. -/
 theorem _root_.Complex.finiteCdLevelFour : FiniteCdLevelFour ℂ :=
   finiteCdLevelFour_of_isSepClosed ℂ
+
+/-- A separably closed field is low-dimensional: `cd k = 0 ≤ 2`. -/
+theorem isLowDimensional_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k] :
+    IsLowDimensional k := by
+  rw [IsLowDimensional, cohomologicalDimension_absoluteGaloisGroup_of_isSepClosed]
+  exact zero_le
+
+/-- `ℂ` is low-dimensional. -/
+theorem _root_.Complex.isLowDimensional : IsLowDimensional ℂ :=
+  isLowDimensional_of_isSepClosed ℂ
+
+/-- Over a low-dimensional field the `p`-cohomological dimension is at most `2` for every prime
+`p`: `cd_p k ≤ cd k`. -/
+theorem IsLowDimensional.cohomologicalDimensionAt_le {k : Type u} [Field k]
+    (h : IsLowDimensional k) {p : ℕ} (hp : p.Prime) :
+    TauCeti.cohomologicalDimensionAt.{0} p (Field.absoluteGaloisGroup k) ≤ 2 :=
+  (TauCeti.cohomologicalDimensionAt_le_cohomologicalDimension p _ hp).trans h
+
+/-- A low-dimensional field has finite cohomological dimension. -/
+theorem IsLowDimensional.cohomologicalDimension_ne_top {k : Type u} [Field k]
+    (h : IsLowDimensional k) :
+    TauCeti.cohomologicalDimension.{0} (Field.absoluteGaloisGroup k) ≠ ⊤ :=
+  ne_top_of_le_ne_top (by simp) h
 
 /-- `ℝ` does not satisfy `FiniteCdLevelFour`: `-1` is not a sum of squares. -/
 theorem not_finiteCdLevelFour_real : ¬ FiniteCdLevelFour ℝ := by

@@ -1223,11 +1223,15 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   of the localization at $\mathbb{1}/\ell$, the cell is `(CompletedStablePi k S_k s w).sections`, and the statement holds for
   every such completion (that one exists is not proved in Lean). The value is read as a completed one ($\mathbb{Z}$ is
   `ℤ_[ℓ]`, $\mathbb{Z}/n$ needs $n$ a power of $\ell$), a `nonzero` bound is `Nontrivial`, a vanishing rule is stated the
-  same way, and a base rule from $\mathbb{C}$ compares the cells of two completions, one over each field. Without a
-  statement stay: a completion at $\ell$ and $\eta$, a completed value with a symbol, the completed unstable items and the
+  same way, and a base rule from $\mathbb{C}$ compares the cells of two completions, one over each field. A quotient
+  $A/n$ of a symbol in a completed value is read as it stands (`ModN A n`: $n$ is a power of $\ell$, so the group is the same
+  before and after the completion; 2026-12-18). Without a
+  statement stay: a completion at $\ell$ and $\eta$, a completed value in which a symbol stands alone, the completed unstable items and the
   completed map rules; and the rationalization of a sheaf of sets or of groups. The base
   $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd), and a requirement of a base without a Lean rendering
-  (`cd_le_2`) leaves the item without a statement (category `requirement`) instead of being dropped.
+  leaves the item without a statement (category `requirement`) instead of being dropped. Every requirement in use has one
+  since 2026-12-18: `cd_le_2` is `IsLowDimensional k`, that is `TauCeti.cohomologicalDimension (Field.absoluteGaloisGroup k) ≤ 2`,
+  the supremum over all primes (Ormsby–Østvær, Definition 1.1; `Interface/Motivic.lean`).
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
   `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
   (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound
