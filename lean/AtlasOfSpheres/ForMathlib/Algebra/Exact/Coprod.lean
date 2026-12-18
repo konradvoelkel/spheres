@@ -21,11 +21,14 @@ be a homomorphism such that `d ∘ s` is bijective. If `G` is commutative, then
 
 ## Generality
 
-The groups `A`, `C` and `H` are arbitrary; `G` is commutative, since `MonoidHom.coprod` is a
-homomorphism only into a commutative monoid. For `G` not commutative the map `(a, c) ↦ s a * j c`
-is still a bijection of sets (the same proof), and a homomorphism from the semidirect product; that
-form is not stated here. The map `d` need not be surjective by assumption: it is, since `d ∘ s`
-is.
+A statement about abelian groups: `G` is commutative, since `MonoidHom.coprod` is a homomorphism
+only into a commutative monoid, and then so are `A` and `C`, which embed in `G`, and `H`, which
+`d ∘ s` identifies with `A`. Commutativity is asked of `G` alone, so that the lemma applies to
+groups whose commutativity is not an instance. For `G` not commutative the map
+`(a, c) ↦ s a * j c` is still a bijection of sets (the same proof), and a homomorphism from the
+semidirect product; that form is not stated here. The map `d` need not be surjective by
+assumption: it is, since `d ∘ s` is. The additive form is
+`AddMonoidHom.bijective_coprod_of_exact`.
 -/
 
 public section
@@ -36,7 +39,14 @@ variable {A C G H : Type*} [Group A] [Group C] [CommGroup G] [Group H]
 
 /-- **A split exact sequence of groups is a product.** If `C --j--> G --d--> H` is exact with `j`
 injective, `G` is commutative and `s : A →* G` is a homomorphism such that `d ∘ s` is bijective,
-then `s.coprod j : A × C →* G` is bijective. -/
+then `s.coprod j : A × C →* G` is bijective.
+
+Proof: if `s a * j c = 1`, then `d (s a) = 1` by exactness, so `a = 1` as `d ∘ s` is injective,
+and then `c = 1` as `j` is. For `g` in `G` choose `a` with `d (s a) = d g`; then `(s a)⁻¹ * g`
+is in the kernel of `d`, hence `j c` for some `c`, and `g = s a * j c`. -/
+@[to_additive /-- **A split exact sequence of additive groups is a product.** If
+`C --j--> G --d--> H` is exact with `j` injective, `G` is commutative and `s : A →+ G` is a
+homomorphism such that `d ∘ s` is bijective, then `s.coprod j : A × C →+ G` is bijective. -/]
 theorem bijective_coprod_of_mulExact (s : A →* G) (j : C →* G) (d : G →* H)
     (hj : Function.Injective j) (hex : Function.MulExact j d)
     (hds : Function.Bijective (d ∘ s)) : Function.Bijective (s.coprod j) := by

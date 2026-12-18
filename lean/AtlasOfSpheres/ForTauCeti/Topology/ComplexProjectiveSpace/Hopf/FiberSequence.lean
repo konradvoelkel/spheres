@@ -26,6 +26,15 @@ cube (`TauCeti.ComplexProjectiveSpace.boundaryOf_hopf`).
 * `TauCeti.ComplexProjectiveSpace.bijective_map_mk`: `π_k(S²ⁿ⁺¹) → π_k(CPⁿ)` is bijective for
   `k ≥ 3`; an example of use, and TauCeti's `bijective_homotopyGroupMap_mk` in degrees indexed by
   `ℕ`.
+
+## Generality
+
+Any `n` and any unit vector `v`, which is the base point of the sphere and whose line is the base
+point of `CPⁿ`. The fibre sequence is TauCeti's Hopf fibration with its identification of the
+fibre with the circle, passed through `TauCeti.IsFiberSequence.of_homeomorph`; nothing is proved
+again. `bijective_map_mk` uses of the circle only that `π_k(S¹)` is trivial for `k ≥ 2`. The
+same construction over the quaternions is
+`TauCeti.QuaternionicProjectiveSpace.isFiberSequence_hopf`; the atlas uses neither yet.
 -/
 
 @[expose] public section
@@ -57,7 +66,7 @@ theorem isFiberSequence_hopf :
 
 /-- The boundary map of the Hopf fibre sequence is TauCeti's boundary map of the Hopf fibration,
 after reindexing the cube `I^M` by `Option N`. -/
-theorem boundaryOf_hopf {M N : Type*} [Finite N] (c : M ≃ Option N)
+lemma boundaryOf_hopf {M N : Type*} [Finite N] (c : M ≃ Option N)
     (a : HomotopyGroup M (ComplexProjectiveSpace n) (mk n v)) :
     (isFiberSequence_hopf v).boundaryOf c 1 a =
       hopfBoundary v N (HomotopyGroup.congrEquiv c a) := by

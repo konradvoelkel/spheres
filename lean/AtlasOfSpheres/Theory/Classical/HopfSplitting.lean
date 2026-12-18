@@ -245,25 +245,29 @@ theorem injective_suspension (hp : serreFibrations p)
     (HomotopyGroup.congrEquiv finSuccEquivLast b))
     (bijective_boundary_comp_suspension hp e h he hE k).injective
 
-/-- **The splitting.** `πₖ₊₁(Sⁿ) × πₖ₊₂(E) ≅ πₖ₊₂(Sⁿ⁺¹)`, by the suspension and the projection. -/
+/-- **The splitting.** `πₖ₊₁(Sⁿ) × πₖ₊₂(E) ≅ πₖ₊₂(Sⁿ⁺¹)`, by the suspension and the projection.
+
+Proof: the sequence $\pi_{k+2}(E) \to \pi_{k+2}(S^{n+1}) \to \pi_{k+1}(S^n)$ of the fibration is
+exact (`TauCeti.TopCat.mulExact_proj_boundaryOf_fiberι`), and the boundary map after the suspension
+is bijective (`bijective_boundary_comp_suspension`), so the suspension splits the boundary map.
+One degree up the boundary map is therefore onto, which makes the projection injective
+(`TauCeti.TopCat.injective_map_proj_of_surjective_boundaryOf_fiberι`). An exact sequence of
+abelian groups with injective first map that splits in this way is a product
+(`MonoidHom.bijective_coprod_of_mulExact`). -/
 theorem bijective_coprod (hp : serreFibrations p)
     (e : p.fiber (Sphere.pt (m + 2 + 1))) (h : p.fiber (Sphere.pt (m + 2 + 1)) ≃ₜ Sphere (m + 2))
     (he : h e = Sphere.pt (m + 2)) (hE : Subsingleton (π_ (m + 2) E e.val)) (k : ℕ) :
     Function.Bijective ((sphereSuspensionHom (m + 2) k).coprod
       (HomotopyGroup.mapHom (N := Fin (k + 2)) p.hom (Set.mem_singleton_iff.1 e.property))) := by
-  let S := isFiberSequence_fiberι hp (Sphere.pt (m + 2 + 1))
-  have he' : (p.fiberι _).hom e = e.val := TopCat.Hom.fiberι_apply p _ e
-  have hD (k : ℕ) (b : SpherePi (m + 2 + 1) (k + 2)) : S.boundaryOf finSuccEquivLast e b =
-      fibrationBoundary hp e (HomotopyGroup.congrEquiv finSuccEquivLast b) :=
-    boundaryOf_fiberι hp finSuccEquivLast e b
+  have S := isFiberSequence_fiberι hp (Sphere.pt (m + 2 + 1))
   have hb (k : ℕ) : Function.Bijective
       (S.boundaryOf finSuccEquivLast e ∘ sphereSuspensionHom (m + 2) k) := by
-    simpa only [Function.comp_def, hD] using bijective_boundary_comp_suspension hp e h he hE k
-  -- the projection is injective, since all classes of the fibre are boundaries
-  have hP := S.injective_map_proj_of_surjective_boundaryOf (c := finSuccEquivLast) he'
-    (Function.Surjective.of_comp (hb (k + 1)).surjective)
-  refine MonoidHom.bijective_coprod_of_mulExact _ _ (S.boundaryOfHom finSuccEquivLast e) hP
-    (S.mulExact_proj_boundaryOf he') ?_
+    simpa only [Function.comp_def, boundaryOf_fiberι hp finSuccEquivLast e] using
+      bijective_boundary_comp_suspension hp e h he hE k
+  refine MonoidHom.bijective_coprod_of_mulExact _ _ (S.boundaryOfHom finSuccEquivLast e)
+    (injective_map_proj_of_surjective_boundaryOf_fiberι hp e finSuccEquivLast
+      (Function.Surjective.of_comp (hb (k + 1)).surjective))
+    (mulExact_proj_boundaryOf_fiberι hp e finSuccEquivLast) ?_
   rw [IsFiberSequence.coe_boundaryOfHom]
   exact hb k
 
