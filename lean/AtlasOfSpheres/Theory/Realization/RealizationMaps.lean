@@ -2,6 +2,7 @@ import AtlasOfSpheres.Theory.Realization.ComplexRealization
 import AtlasOfSpheres.Theory.Realization.SphereValue
 import AtlasOfSpheres.Theory.Motivic.BaseSections
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStable
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
 
 /-!
 # Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres
@@ -164,10 +165,12 @@ lemma spherePi_comm {m i : ℕ} [NeZero i] (h : 2 ≤ i) (x y : SpherePi m i) : 
   have : Nontrivial (Fin i) := Fin.nontrivial_iff_two_le.2 h
   exact mul_comm x y
 
-/-- The homotopy groups of spheres along equalities of the dimension and of the degree. -/
+/-- The homotopy groups of spheres along equalities of the dimension and of the degree: for the
+degree the reindexing of the cube (`HomotopyGroup.castMulEquiv`), for the dimension the transport
+of the sphere along the equality. -/
 def spherePiCast {m m' i j : ℕ} [NeZero i] [NeZero j] (hm : m = m') (h : i = j) :
     SpherePi m i →* SpherePi m' j := by
-  subst hm h; exact MonoidHom.id _
+  subst hm; exact (HomotopyGroup.castMulEquiv h).toMonoidHom
 
 /-- **Complex realization** `π_{a,b}(S^{p,q})(ℂ) ⟶ π_a(S^p)`, the atlas map `complex_unstable`, for
 `a ≥ b + 2` (the abelian level) and `q ≤ p`. A class is represented by a map of motivic spaces; it
