@@ -27,11 +27,16 @@ $\pi_5(S^3) \neq 0$ (equivalently $\eta_3 \circ \eta_4 \neq 0$) is not proved in
   $\pi_5(S^3) \neq 0$.
 * `nonempty_addEquiv_three_five`: $\pi_{n+2}(S^n) \cong \pi_5(S^3)$ for $n \geq 3$.
 * `nonempty_stableStem_two_addEquiv`: $\pi^s_2 \cong \pi_5(S^3)$.
+* `singularCohomologyMap_eq_zero_of_span_sphericalProducts`: on a topological monoid with
+  $\pi_3 = 0$ whose $H_4(-; \mathbb{F}_2)$ is spanned by products with spherical classes, every
+  map from $\mathbb{CP}^1$ is zero on $H^2(-; \mathbb{F}_2)$. This is the step of the proof of
+  $\pi_5(S^3) \neq 0$ that is done; what is missing is named there.
 
 ## Generality
 
-The statements are about these groups only. The pattern (a quotient of a group of prime order
-is that group or trivial) is `AddMonoidHom.bijective_of_surjective_of_isSimpleAddGroup`.
+The statements about spheres are about these groups only. The pattern (a quotient of a group of
+prime order is that group or trivial) is `AddMonoidHom.bijective_of_surjective_of_isSimpleAddGroup`.
+The test with the projective plane holds for every topological monoid.
 
 ## References
 
@@ -114,5 +119,36 @@ theorem nonempty_stableStem_two_addEquiv :
   let φ : Additive (SpherePi 4 6) ≃+ StableStem (2 : ℕ) :=
     AddEquiv.ofBijective (stableStemι 2 2) (bijective_stableStemι le_rfl)
   exact ⟨φ.symm.trans e⟩
+
+/-! ### The test with the projective plane, for a topological monoid -/
+
+section Monoid
+
+open CategoryTheory MonoidalCategory AlgebraicTopology LoopCup ProjectivePlane
+
+/-- **The test with $\mathbb{CP}^2$.** Let $G$ be a topological monoid with $\pi_3(G) = 0$ at
+every base point, whose homology $H_4(G; \mathbb{F}_2)$ is spanned by the Pontryagin products of
+classes of degree two with spherical classes (`LoopCup.sphericalProducts`). Then every map
+$\mathbb{CP}^1 \to G$ is zero on $H^2(-; \mathbb{F}_2)$.
+
+Proof: every class of degree two on $G$ has square zero modulo two
+(`LoopCup.singularCup_self_eq_zero_of_span_sphericalProducts`), and a class of square zero
+restricts to zero along every map from $\mathbb{CP}^1$ when $\pi_3$ vanishes, because the map
+extends over $\mathbb{CP}^2$ (`ProjectivePlane.map_eq_zero_of_singularCup_self_eq_zero`).
+
+For the Moore loops on $S^3$ this is the argument of `FirstStem.not_subsingleton_pi_four`. For the
+loops on a $2$-connected space $X$ with $H_5(X; \mathbb{F}_2) = 0$ the hypothesis on $H_4$ is
+expected to hold (the kernel of the homology suspension consists of such products), and the
+statement then says $\pi_4(X) \neq 0$ as soon as $H_3(X; \mathbb{F}_2) \neq 0$; that hypothesis
+is not proved in this repository. -/
+theorem singularCohomologyMap_eq_zero_of_span_sphericalProducts {G : Type} [TopologicalSpace G]
+    [Monoid G] [ContinuousMul G] (hπ : ∀ x : G, Subsingleton (HomotopyGroup (Fin 3) G x))
+    (hspan : Submodule.span (ZMod 2) (sphericalProducts (ZMod 2) (G := G) 1) = ⊤)
+    (x : Coh (ZMod 2) (TopCat.of G) 2) (f : C(ComplexProjectiveSpace 1, G)) :
+    TopCat.singularCohomologyMap (TopCat.ofHom f) 2 x = 0 :=
+  map_eq_zero_of_singularCup_self_eq_zero (ZMod 2) hπ x
+    (singularCup_self_eq_zero_of_span_sphericalProducts (ZMod 2) (by decide) (by decide) hspan x) f
+
+end Monoid
 
 end AtlasOfSpheres.SecondStem
