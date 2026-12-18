@@ -62,7 +62,7 @@ def rotCoord (i j : Fin n ⊕ Fin (m + 1)) (θ : ℝ) (v : Fin n ⊕ Fin (m + 1)
     else if k = j then Real.sin θ * v i + Real.cos θ * v j else v k
 
 /-- A rotation does not change the sum of the squares of the coordinates. -/
-theorem sum_sq_rotCoord {i j : Fin n ⊕ Fin (m + 1)} (hij : i ≠ j) (θ : ℝ)
+lemma sum_sq_rotCoord {i j : Fin n ⊕ Fin (m + 1)} (hij : i ≠ j) (θ : ℝ)
     (v : Fin n ⊕ Fin (m + 1) → ℝ) : ∑ k, rotCoord i j θ v k ^ 2 = ∑ k, v k ^ 2 := by
   have hj : j ∈ Finset.univ.erase i := Finset.mem_erase.2 ⟨hij.symm, Finset.mem_univ j⟩
   have h : ∑ k ∈ (Finset.univ.erase i).erase j, rotCoord i j θ v k ^ 2 =
@@ -83,13 +83,13 @@ def rot (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (θ : ℝ) (x : RepSphere 
     ((sum_sq_rotCoord hij θ _).trans (sum_sq_eq_one x))
 
 /-- The coordinates of a rotated point. -/
-theorem toSphere_rot (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (θ : ℝ) (x : RepSphere m n)
+lemma toSphere_rot (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (θ : ℝ) (x : RepSphere m n)
     (k : Fin n ⊕ Fin (m + 1)) :
     (toSphere (rot i j hij θ x) : RepSpace m n) k =
       rotCoord i j θ (fun s ↦ (toSphere x : RepSpace m n) s) k := rfl
 
 /-- The rotation is continuous in the angle and the point. -/
-theorem continuous_rot {T : Type*} [TopologicalSpace T] {i j : Fin n ⊕ Fin (m + 1)} (hij : i ≠ j)
+lemma continuous_rot {T : Type*} [TopologicalSpace T] {i j : Fin n ⊕ Fin (m + 1)} (hij : i ≠ j)
     {θ : T → ℝ} {x : T → RepSphere m n} (hθ : Continuous θ) (hx : Continuous x) :
     Continuous fun t ↦ rot i j hij (θ t) (x t) :=
   continuous_ofCoord _ fun k ↦ by
@@ -103,7 +103,7 @@ theorem continuous_rot {T : Type*} [TopologicalSpace T] {i j : Fin n ⊕ Fin (m 
 
 /-- The rotation by the angle `0` is the identity. -/
 @[simp]
-theorem rot_zero (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSphere m n) :
+lemma rot_zero (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSphere m n) :
     rot i j hij 0 x = x := by
   refine ext_toSphere fun k ↦ ?_
   rw [toSphere_rot, rotCoord]
@@ -113,7 +113,7 @@ theorem rot_zero (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSphere m 
   · rfl
 
 /-- The rotation by the angle `π` changes the sign of the two coordinates of its plane. -/
-theorem toSphere_rot_pi (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSphere m n)
+lemma toSphere_rot_pi (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSphere m n)
     (k : Fin n ⊕ Fin (m + 1)) :
     (toSphere (rot i j hij Real.pi x) : RepSpace m n) k =
       if k = i ∨ k = j then -(toSphere x : RepSpace m n) k else (toSphere x : RepSpace m n) k := by
@@ -128,18 +128,18 @@ theorem toSphere_rot_pi (i j : Fin n ⊕ Fin (m + 1)) (hij : i ≠ j) (x : RepSp
 
 /-- The sign coordinates of the base point vanish. -/
 @[simp]
-theorem toSphere_pt_inl (j : Fin n) : (toSphere (pt m n) : RepSpace m n) (Sum.inl j) = 0 := by
+lemma toSphere_pt_inl (j : Fin n) : (toSphere (pt m n) : RepSpace m n) (Sum.inl j) = 0 := by
   simp [pt]
 
 /-- The trivial coordinate of the base point of `S^{nσ}` is `1`. -/
 @[simp]
-theorem toSphere_pt_inr (i : Fin (0 + 1)) : (toSphere (pt 0 n) : RepSpace 0 n) (Sum.inr i) = 1 := by
+lemma toSphere_pt_inr (i : Fin (0 + 1)) : (toSphere (pt 0 n) : RepSpace 0 n) (Sum.inr i) = 1 := by
   obtain rfl : i = 0 := Fin.ext (by omega)
   simp [pt]
 
 /-- A rotation in a plane of two sign coordinates fixes the base point. -/
 @[simp]
-theorem rot_pt (a b : Fin n) (hab : (Sum.inl a : Fin n ⊕ Fin (m + 1)) ≠ Sum.inl b) (θ : ℝ) :
+lemma rot_pt (a b : Fin n) (hab : (Sum.inl a : Fin n ⊕ Fin (m + 1)) ≠ Sum.inl b) (θ : ℝ) :
     rot (Sum.inl a) (Sum.inl b) hab θ (pt m n) = pt m n := by
   refine ext_toSphere fun k ↦ ?_
   rw [toSphere_rot, rotCoord]
@@ -183,7 +183,7 @@ def signHopfCoord (x : RepSphere 0 4) : Fin 3 ⊕ Fin (0 + 1) → ℝ :=
       (toSphere x : RepSpace 0 4) (Sum.inl 3) ^ 2)
 
 /-- The values of `signHopf` lie on the unit sphere. -/
-theorem sum_sq_signHopfCoord (x : RepSphere 0 4) : ∑ s, signHopfCoord x s ^ 2 = 1 := by
+lemma sum_sq_signHopfCoord (x : RepSphere 0 4) : ∑ s, signHopfCoord x s ^ 2 = 1 := by
   have h := sum_sq_eq_one x
   have hq : 0 ≤ (toSphere x : RepSpace 0 4) (Sum.inl 2) ^ 2 +
       (toSphere x : RepSpace 0 4) (Sum.inl 3) ^ 2 := by positivity
@@ -194,7 +194,8 @@ theorem sum_sq_signHopfCoord (x : RepSphere 0 4) : ∑ s, signHopfCoord x s ^ 2 
   linear_combination (4 * ((toSphere x : RepSpace 0 4) (Sum.inl 2) ^ 2 +
     (toSphere x : RepSpace 0 4) (Sum.inl 3) ^ 2)) * h
 
-theorem continuous_signHopfCoord (s : Fin 3 ⊕ Fin (0 + 1)) :
+/-- The coordinates of `signHopf` are continuous. -/
+lemma continuous_signHopfCoord (s : Fin 3 ⊕ Fin (0 + 1)) :
     Continuous fun x : RepSphere 0 4 ↦ signHopfCoord x s := by
   have hc (k : Fin 4 ⊕ Fin (0 + 1)) :
       Continuous fun x : RepSphere 0 4 ↦ (toSphere x : RepSpace 0 4) k := continuous_coord k
@@ -217,12 +218,12 @@ def signHopf : C(RepSphere 0 4, RepSphere 0 3) :=
     continuous_ofCoord _ continuous_signHopfCoord⟩
 
 /-- The coordinates of a value of `signHopf`. -/
-theorem toSphere_signHopf (x : RepSphere 0 4) (s : Fin 3 ⊕ Fin (0 + 1)) :
+lemma toSphere_signHopf (x : RepSphere 0 4) (s : Fin 3 ⊕ Fin (0 + 1)) :
     (toSphere (signHopf x) : RepSpace 0 3) s = signHopfCoord x s := rfl
 
 /-- `signHopf` sends the base point to the base point. -/
 @[simp]
-theorem signHopf_pt : signHopf (pt 0 4) = pt 0 3 := by
+lemma signHopf_pt : signHopf (pt 0 4) = pt 0 3 := by
   refine ext_toSphere fun s ↦ ?_
   rw [toSphere_signHopf]
   rcases s with j | j

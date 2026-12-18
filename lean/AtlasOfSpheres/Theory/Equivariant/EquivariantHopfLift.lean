@@ -65,6 +65,7 @@ variable {b : ℕ}
 def genLoopEval (b : ℕ) : C((Fin b → I) × Ω^ (Fin b) X x₀, X) :=
   ⟨fun w ↦ w.2 w.1, (continuous_subtypeVal.comp continuous_snd).eval continuous_fst⟩
 
+/-- A generalized loop sends the boundary of the cube to the base point. -/
 lemma genLoopEval_boundary (s : Fin b → I) (hs : s ∈ Cube.boundary (Fin b))
     (γ : Ω^ (Fin b) X x₀) : genLoopEval b (s, γ) = x₀ := γ.2 s hs
 

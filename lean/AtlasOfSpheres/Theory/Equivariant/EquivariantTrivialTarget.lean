@@ -31,26 +31,32 @@ noncomputable def trivCoord (x : RepSphere 0 1) : ℝ := (toSphere x : RepSpace 
 /-- The sign coordinate of a point of `S^σ`. -/
 noncomputable def signCoord (x : RepSphere 0 1) : ℝ := (toSphere x : RepSpace 0 1) (Sum.inl 0)
 
-theorem continuous_trivCoord : Continuous trivCoord := continuous_coord _
+/-- The trivial coordinate is continuous. -/
+lemma continuous_trivCoord : Continuous trivCoord := continuous_coord _
 
-theorem continuous_signCoord : Continuous signCoord := continuous_coord _
+/-- The sign coordinate is continuous. -/
+lemma continuous_signCoord : Continuous signCoord := continuous_coord _
 
-theorem signCoord_sq_add_trivCoord_sq (x : RepSphere 0 1) :
+/-- The two coordinates of a point of `S^σ` lie on the unit circle. -/
+lemma signCoord_sq_add_trivCoord_sq (x : RepSphere 0 1) :
     signCoord x ^ 2 + trivCoord x ^ 2 = 1 := by
   have h := EuclideanSpace.real_norm_sq_eq (toSphere x : RepSpace 0 1)
   rw [norm_eq_of_mem_sphere (toSphere x), Fintype.sum_sum_type] at h
   simpa [signCoord, trivCoord, sq_abs] using h.symm
 
-theorem trivCoord_neg_one_smul (x : RepSphere 0 1) :
+/-- The action of `-1` does not change the trivial coordinate. -/
+lemma trivCoord_neg_one_smul (x : RepSphere 0 1) :
     trivCoord ((-1 : C₂) • x) = trivCoord x :=
   toSphere_neg_one_smul_inr x 0
 
-theorem trivCoord_smul (u : C₂) (x : RepSphere 0 1) : trivCoord (u • x) = trivCoord x := by
+/-- The action of `C₂` does not change the trivial coordinate. -/
+lemma trivCoord_smul (u : C₂) (x : RepSphere 0 1) : trivCoord (u • x) = trivCoord x := by
   rcases Int.units_eq_one_or u with rfl | rfl
   · rw [one_smul]
   · exact trivCoord_neg_one_smul x
 
-theorem abs_trivCoord_le (x : RepSphere 0 1) : |trivCoord x| ≤ 1 := by
+/-- The trivial coordinate lies in `[-1, 1]`. -/
+lemma abs_trivCoord_le (x : RepSphere 0 1) : |trivCoord x| ≤ 1 := by
   have := signCoord_sq_add_trivCoord_sq x
   refine abs_le_one_iff_mul_self_le_one.2 ?_
   nlinarith [sq_nonneg (signCoord x)]
@@ -62,47 +68,56 @@ noncomputable def circlePt (s h : ℝ) (hsh : s ^ 2 + h ^ 2 = 1) : RepSphere 0 1
       EuclideanSpace.real_norm_sq_eq, Fintype.sum_sum_type]
     simpa using hsh⟩
 
-theorem trivCoord_circlePt (s h : ℝ) (hsh : s ^ 2 + h ^ 2 = 1) :
+/-- The trivial coordinate of the point `(s, h)` is `h`. -/
+lemma trivCoord_circlePt (s h : ℝ) (hsh : s ^ 2 + h ^ 2 = 1) :
     trivCoord (circlePt s h hsh) = h := by
   simp [trivCoord, circlePt]
 
-theorem signCoord_circlePt (s h : ℝ) (hsh : s ^ 2 + h ^ 2 = 1) :
+/-- The sign coordinate of the point `(s, h)` is `s`. -/
+lemma signCoord_circlePt (s h : ℝ) (hsh : s ^ 2 + h ^ 2 = 1) :
     signCoord (circlePt s h hsh) = s := by
   simp [signCoord, circlePt]
 
-theorem eq_circlePt (x : RepSphere 0 1) :
+/-- A point of `S^σ` is the point of the circle with its two coordinates. -/
+lemma eq_circlePt (x : RepSphere 0 1) :
     x = circlePt (signCoord x) (trivCoord x) (signCoord_sq_add_trivCoord_sq x) := by
   ext1
   ext i
   rcases i with i | i <;> fin_cases i <;> simp [circlePt, signCoord, trivCoord]
 
-theorem circlePt_ext {x y : RepSphere 0 1} (hs : signCoord x = signCoord y)
+/-- Two points of `S^σ` with the same two coordinates are equal. -/
+lemma circlePt_ext {x y : RepSphere 0 1} (hs : signCoord x = signCoord y)
     (ht : trivCoord x = trivCoord y) : x = y := by
   rw [eq_circlePt x, eq_circlePt y]
   simp only [hs, ht]
 
-theorem pt_eq_circlePt : pt 0 1 = circlePt 0 1 (by norm_num) := by
+/-- The base point of `S^σ` is the point `(0, 1)`. -/
+lemma pt_eq_circlePt : pt 0 1 = circlePt 0 1 (by norm_num) := by
   ext1
   ext i
   rcases i with i | i <;> fin_cases i <;> simp [circlePt, pt]
 
-theorem signCoord_neg_one_smul (x : RepSphere 0 1) :
+/-- The action of `-1` changes the sign of the sign coordinate. -/
+lemma signCoord_neg_one_smul (x : RepSphere 0 1) :
     signCoord ((-1 : C₂) • x) = -signCoord x := toSphere_neg_one_smul_inl x 0
 
-theorem trivCoord_pt : trivCoord (pt 0 1) = 1 := by
+/-- The trivial coordinate of the base point is `1`. -/
+lemma trivCoord_pt : trivCoord (pt 0 1) = 1 := by
   rw [pt_eq_circlePt, trivCoord_circlePt]
 
 /-- The trivial coordinate pulled towards the base point `1`: `t h + (1 - t)`. -/
 noncomputable def pullH (t : I) (x : RepSphere 0 1) : ℝ := t * trivCoord x + (1 - t)
 
-theorem abs_pullH_le (t : I) (x : RepSphere 0 1) : |pullH t x| ≤ 1 := by
+/-- The pulled coordinate lies in `[-1, 1]`. -/
+lemma abs_pullH_le (t : I) (x : RepSphere 0 1) : |pullH t x| ≤ 1 := by
   have h1 := abs_le.1 (abs_trivCoord_le x)
   have ht0 := t.2.1
   have ht1 := t.2.2
   rw [abs_le, pullH]
   constructor <;> nlinarith
 
-theorem pullH_sq_le (t : I) (x : RepSphere 0 1) : pullH t x ^ 2 ≤ 1 := by
+/-- The square of the pulled coordinate is at most `1`. -/
+lemma pullH_sq_le (t : I) (x : RepSphere 0 1) : pullH t x ^ 2 ≤ 1 := by
   have := abs_pullH_le t x
   nlinarith [abs_nonneg (pullH t x), sq_abs (pullH t x)]
 
@@ -111,12 +126,14 @@ noncomputable def pullPt (z : I × RepSphere 0 1) : RepSphere 0 1 :=
   circlePt (Real.sqrt (1 - pullH z.1 z.2 ^ 2)) (pullH z.1 z.2) (by
     rw [Real.sq_sqrt (by linarith [pullH_sq_le z.1 z.2])]; ring)
 
-theorem continuous_pullH : Continuous fun z : I × RepSphere 0 1 ↦ pullH z.1 z.2 := by
+/-- The pulled coordinate is continuous in the time and the point. -/
+lemma continuous_pullH : Continuous fun z : I × RepSphere 0 1 ↦ pullH z.1 z.2 := by
   unfold pullH
   have := continuous_trivCoord.comp continuous_snd (X := I × RepSphere 0 1)
   fun_prop
 
-theorem continuous_pullPt : Continuous pullPt := by
+/-- The pulled point is continuous in the time and the point. -/
+lemma continuous_pullPt : Continuous pullPt := by
   have hs : Continuous fun z : I × RepSphere 0 1 ↦ Real.sqrt (1 - pullH z.1 z.2 ^ 2) :=
     (continuous_const.sub (continuous_pullH.pow 2)).sqrt
   refine homeomorphSphere.symm.continuous.comp (Continuous.subtype_mk ?_ _)
@@ -125,19 +142,24 @@ theorem continuous_pullPt : Continuous pullPt := by
   · exact hs
   · exact continuous_pullH
 
-theorem pullPt_smul (t : I) (u : C₂) (x : RepSphere 0 1) : pullPt (t, u • x) = pullPt (t, x) := by
+/-- The two points of an orbit are pulled to the same point: the pulled point depends on the
+trivial coordinate only. -/
+lemma pullPt_smul (t : I) (u : C₂) (x : RepSphere 0 1) : pullPt (t, u • x) = pullPt (t, x) := by
   simp only [pullPt, pullH, trivCoord_smul]
 
-theorem pullPt_zero (x : RepSphere 0 1) : pullPt (0, x) = pt 0 1 := by
+/-- At the time `0` every point is pulled to the base point. -/
+lemma pullPt_zero (x : RepSphere 0 1) : pullPt (0, x) = pt 0 1 := by
   rw [pt_eq_circlePt]
   refine circlePt_ext ?_ ?_ <;> simp [pullPt, trivCoord_circlePt, signCoord_circlePt, pullH]
 
-theorem pullPt_pt (t : I) : pullPt (t, pt 0 1) = pt 0 1 := by
+/-- The base point is not moved. -/
+lemma pullPt_pt (t : I) : pullPt (t, pt 0 1) = pt 0 1 := by
   rw [pt_eq_circlePt]
   refine circlePt_ext ?_ ?_ <;>
     simp [pullPt, trivCoord_circlePt, signCoord_circlePt, pullH]
 
-theorem pullPt_one (x : RepSphere 0 1) : pullPt (1, x) = x ∨ pullPt (1, x) = (-1 : C₂) • x := by
+/-- At the time `1` a point is pulled to itself or to the other point of its orbit. -/
+lemma pullPt_one (x : RepSphere 0 1) : pullPt (1, x) = x ∨ pullPt (1, x) = (-1 : C₂) • x := by
   have hsq := signCoord_sq_add_trivCoord_sq x
   have hs : Real.sqrt (1 - trivCoord x ^ 2) = |signCoord x| := by
     rw [← Real.sqrt_sq_eq_abs]; congr 1; linarith
@@ -167,6 +189,8 @@ noncomputable def signContraction (htriv : ∀ (g : C₂) (z : X), g • z = z) 
       change z.2.1 (pullPt (σ z.1, u • y)) = u • z.2.1 (pullPt (σ z.1, y))
       rw [pullPt_smul, htriv])
 
+/-- The contraction starts at the identity: a map that is constant on the orbits does not change
+under `P_1`, which moves a point within its orbit. -/
 theorem signContraction_zero (htriv : ∀ (g : C₂) (z : X), g • z = z) (f : SignMaps X x₀ 1) :
     signContraction htriv (0, f) = f := by
   refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
@@ -176,6 +200,7 @@ theorem signContraction_zero (htriv : ∀ (g : C₂) (z : X), g • z = z) (f : 
   · rw [h]
   · rw [h, f.2.2, htriv]
 
+/-- The contraction ends at the constant map: `P_0` sends every point to the base point. -/
 theorem signContraction_one (htriv : ∀ (g : C₂) (z : X), g • z = z) (f : SignMaps X x₀ 1) :
     signContraction htriv (1, f) = BasedEquivariantMaps.const (fun g ↦ htriv g x₀) := by
   refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
@@ -234,6 +259,7 @@ end Exact
 
 section Rows
 
+/-- `C₂` acts trivially on `S^{m,0}`: the sphere has no sign coordinate. -/
 theorem repSphere_zero_smul {m : ℕ} (u : C₂) (x : RepSphere m 0) : u • x = x := by
   ext1
   rw [toSphere_smul]

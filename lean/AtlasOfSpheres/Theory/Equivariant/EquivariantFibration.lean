@@ -17,17 +17,29 @@ The restriction `M_{b+1} → M_b` to the equator is a Hurewicz fibration
 hemisphere, where the restriction `C(I^{b+1}, X) → C(∂I^{b+1}, X)` is a fibration (TauCeti), and
 extended equivariantly. Its fibre over the constant map is the space `Ω^{b+1} X` of generalized
 loops of the underlying space (`signFiberHomeomorph`): the values on the upper hemisphere. So
-TauCeti's exact sequence of a Serre fibration reads
+
+  `Ω^{b+1} X → M_{b+1} → M_b`
+
+is a fibre sequence (`isFiberSequence_restrictEquator`, with the inclusion `signFiberIncl` of the
+fibre), and its long exact sequence, with all consequences, is that of `TauCeti.IsFiberSequence`:
 
   `π_{n+1}(M_b) → π_n(Ω^{b+1} X) → π_n(M_{b+1}) → π_n(M_b)`
 
-(`mem_range_signBoundary_iff`, `mem_range_signFiberMap_iff`, `mem_range_restrictEquator_iff`), where
-`π_n(Ω^{b+1} X) ≅ π_{n+b+1}(X)` by the exponential law (TauCeti). For `X = S^{p,q}` and
-`n = a - b - 1` the groups `π_n(M_{b+1})` and `π_n(M_b)` are `C2Pi p q a (b + 1)` and
-`C2Pi p q (a - 1) b`.
+(`mem_range_signBoundary_iff`, `mem_range_signFiberMap_iff`, `mem_range_restrictEquator_iff` are
+the three places of it, kept under their names), where `π_n(Ω^{b+1} X) ≅ π_{n+b+1}(X)` by the
+exponential law (TauCeti). For `X = S^{p,q}` and `n = a - b - 1` the groups `π_n(M_{b+1})` and
+`π_n(M_b)` are `C2Pi p q a (b + 1)` and `C2Pi p q (a - 1) b`.
 
-No atlas statement uses the sequence yet; below the stable range the strict lifting of
-`EquivariantRestriction.lean` is enough.
+## Generality
+
+Any `C₂`-space `X` on which every element acts continuously, and any fixed base point. The proof
+of the fibration uses that the group has two elements: a `C₂`-map on `S^{(b+1)σ}` is given by its
+values on the upper hemisphere. For a group `G` and a representation `V ⊕ L` the same statement
+holds with the unit sphere of `L` in place of the two hemispheres; it is not proved here.
+
+The sequence is used by the rows of the `C₂` table with a trivial action on the target
+(`EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`) and by the stable stems in weights
+`3` and `4` (`EquivariantStableThree.lean`, `EquivariantStableFour.lean`).
 -/
 
 open MulAction Topology ContinuousMap Set
@@ -81,6 +93,7 @@ noncomputable abbrev restrictEquatorHom :
     TopCat.of (SignMaps X x₀ (b + 1)) ⟶ TopCat.of (SignMaps X x₀ b) :=
   TopCat.ofHom (restrictEquator b)
 
+/-- The restriction to the equator is a Serre fibration: it is a Hurewicz fibration. -/
 theorem restrictEquator_mem_serreFibrations [ContinuousConstSMul C₂ X] :
     TauCeti.TopCat.serreFibrations (restrictEquatorHom (X := X) (x₀ := x₀) b) :=
   (isHurewiczFibration_restrictEquator.{u, 0} b).mem_serreFibrations
@@ -92,7 +105,8 @@ noncomputable abbrev SignFiber : TopCat :=
 /-- The constant map, as a point of the fibre. -/
 noncomputable def SignFiber.pt : SignFiber hx₀ b := ⟨BasedEquivariantMaps.const hx₀, rfl⟩
 
-theorem signFiber_apply (f : SignFiber hx₀ b) {x : RepSphere 0 (b + 1)} (hx : height x = 0) :
+/-- A map in the fibre sends the equator of `S^{(b+1)σ}` to the base point. -/
+lemma signFiber_apply (f : SignFiber hx₀ b) {x : RepSphere 0 (b + 1)} (hx : height x = 0) :
     f.1.1 x = x₀ := by
   have h := congrArg (fun g : SignMaps X x₀ b ↦ g.1 (dropHeight ⟨x, hx⟩)) f.2
   exact (congrArg f.1.1 (equator_dropHeight ⟨x, hx⟩)).symm.trans h
@@ -119,7 +133,9 @@ noncomputable def signFiberHomeomorph [ContinuousConstSMul C₂ X] :
       (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk _
     continuous_invFun := hF.choose.continuous.subtype_mk _ }
 
-theorem signFiberHomeomorph_pt [ContinuousConstSMul C₂ X] :
+/-- The identification of the fibre with `Ω^{b+1} X` sends the constant map to the constant
+loop. -/
+lemma signFiberHomeomorph_pt [ContinuousConstSMul C₂ X] :
     signFiberHomeomorph hx₀ b (SignFiber.pt hx₀ b) = GenLoop.const :=
   rfl
 
