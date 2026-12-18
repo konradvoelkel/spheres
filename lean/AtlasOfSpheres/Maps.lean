@@ -416,4 +416,14 @@ theorem spin_cover_sp_iso (n i : ℤ) (h : (n = 1 ∨ n = 2) ∧ i ≥ 2) (h1 : 
   exact spinCoverSp_bijective _ _ _ _ (by omega)
 -- ATLAS-STUB-END: spin_cover_sp_iso
 
+-- ATLAS-STUB-BEGIN: spin_cover_su_iso  sha256:99e60e83203cac91
+/-- Atlas map rule `spin_cover_su_iso`: The covering $\operatorname{SU}(4)\to\operatorname{SO}(6)$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem spin_cover_su_iso (n i : ℤ) (h : n = 4 ∧ i ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n + 2) [NeZero i.toNat] :
+    Function.Bijective (spinCoverSU n.toNat (Int.toNat (n + 2)) i.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  exact spinCoverSU_bijective _ _ _ _ (by omega)
+-- ATLAS-STUB-END: spin_cover_su_iso
+
 end AtlasOfSpheres.Maps

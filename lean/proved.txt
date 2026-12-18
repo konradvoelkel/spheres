@@ -85,6 +85,7 @@ so4_splitting
 so8_splitting
 sp1_is_s3
 spin_cover_sp_iso
+spin_cover_su_iso
 stab_so_edge
 stab_so_iso
 stab_sp_edge
