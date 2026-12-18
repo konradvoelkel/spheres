@@ -302,6 +302,10 @@ Everything else is independent.
   the session of lane G with the generated statement of `spin_cover_su_iso` and M2 (the terms at `(2, η)` wait for lane K's renames); lane K with K2;
   lane C with C2 from the kernel of the suspension on; the session of lane U with the lift of E1 in the weights `4j` and U2 for the equivariant area.
   The three replacements of K3 are with lanes L, E, C.
+  **Narrowed the same day** (Konrad: the sessions run on Opus 5.5 from here and stop soon, to spare the budget): each lane does the corrections of its
+  review and the small asks (the replacements of K3, lane E's interface lemma, lane L's duplicate), lane G also the statement and proof of
+  `spin_cover_su_iso`, lane K also the renames and the bridge to mathlib; then a report and a pause. L3, K2, M2, C2 from (a2) on, the lift of E1 in
+  the weights `4j` and U2 wait for the next wave.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
