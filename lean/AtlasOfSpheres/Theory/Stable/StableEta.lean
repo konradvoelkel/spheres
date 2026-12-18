@@ -281,7 +281,9 @@ lemma stablePiEta_app_toSH (s w : ℤ) (E : MotSpectrumOn S) :
 
 /-- **`η` acts invertibly on all homotopy sheaves of `Z`**: the maps
 `η : π_{s,w}(Z) ⟶ π_{s+1,w+1}(Z)` are isomorphisms for all `s`, `w`. A property of the objects of
-`SH(S)`; in the literature these are the `η`-periodic objects, the ones with `Z/η = 0`. -/
+`SH(S)`. It is meant to be the class of the `η`-periodic objects of the literature, the ones with
+`Z/η = 0` (not formalized: there is no cofibre in our `SH(S)`, and the map `η` here is the
+multiplication by the Hopf map only as far as `EtaMotivic.lean` says). -/
 def IsEtaPeriodic : ObjectProperty (SH S) :=
   fun Z ↦ ∀ s w : ℤ, IsIso ((stablePiEta s w).app Z)
 
