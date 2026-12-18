@@ -27,6 +27,7 @@ import AtlasOfSpheres.EquivariantStableRange
 import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantSignRow
 import AtlasOfSpheres.EquivariantDegreeRow
+import AtlasOfSpheres.EquivariantStableZero
 import AtlasOfSpheres.Freudenthal
 import AtlasOfSpheres.HopfSplitting
 import AtlasOfSpheres.FirstStem

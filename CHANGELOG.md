@@ -11,6 +11,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   $S^{p,q}\to\Omega^\sigma S^{p+1,q+1}$; a map of $C_2$-spaces that is connected on the underlying spaces and on the fixed points induces a bijection on the
   homotopy groups of the based $C_2$-maps out of $S^{b\sigma}$ in a range, one free cell at a time (`EquivariantCompression.lean`, by compressing cubes
   relative to their boundary, `CubeCompression.lean`), and the connectivity is Freudenthal's theorem on the underlying spheres and on the fixed points.
+- With it three cells of the Araki–Iriye table in the stem $0$ are proved, 116 proofs in all: $\pi^{C_2}_{0,0}\cong\mathbb{Z}\oplus\pi^s_0$,
+  $\pi^{C_2}_{0,1}=0$ and $\pi^{C_2}_{0,2}\cong\mathbb{Z}$ (`EquivariantStableZero.lean`), from the unstable values $\pi^{C_2}_{4,2}(S^{4,2})$,
+  $\pi^{C_2}_{2,1}(S^{2,0})$ and $\pi^{C_2}_{4,2}(S^{4,0})$; the second one is at the edge of the stable range, where the stabilization is onto.
 
 ## 2026-12-18 — Lean: the stable $C_2$ stems $-1$ and $-2$
 
