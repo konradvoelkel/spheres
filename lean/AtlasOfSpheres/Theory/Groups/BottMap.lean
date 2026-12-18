@@ -759,6 +759,12 @@ theorem fiberHomeomorph_fiberOne : fiberHomeomorph fiberOne = 1 :=
 abbrev blockMap : C(specialUnitaryGroup (Fin 2) ℂ, specialUnitaryGroup (Fin (1 + 2)) ℂ) :=
   ⟨specialUnitaryGroup.fromBlocksOne ℂ 1 2, specialUnitaryGroup.continuous_fromBlocksOne 2⟩
 
+/-- TauCeti's block embedding, in the coordinates `Fin (1 + 2)`, is `suBlock 2`. -/
+theorem blockMap_eq_suBlock : blockMap = suBlock 2 :=
+  ContinuousMap.ext fun B ↦ Subtype.ext <| by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+
 /-- `π₅(SU(2)) → π₅(SU(3))` is zero, on the cubes indexed by `Option (Fin 4)`. -/
 theorem map_blockMap_eq_one (c : HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin 2) ℂ) 1) :
     HomotopyGroup.map blockMap (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2)) c = 1 := by
@@ -768,7 +774,8 @@ theorem map_blockMap_eq_one (c : HomotopyGroup (Option (Fin 4)) (specialUnitaryG
   have h := map_suBlock_five (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c)
   have h' : HomotopyGroup.map (N := Fin 5) blockMap
       (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2))
-      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := h
+      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := by
+    simpa only [blockMap_eq_suBlock] using h
   rw [h']
   exact (HomotopyGroup.congrMulEquiv (finSuccEquiv 4).symm).symm.map_one
 

@@ -314,6 +314,15 @@ theorem mul_self_soPi_five_four (b : SOPi 5 4) : b * b = 1 := by
     rw [map_add]; exact CharTwo.add_self_eq_zero _
   exact (e.trans e').injective (h.trans (map_zero _).symm)
 
+/-- TauCeti's block embedding, in the coordinates `Fin (1 + 5)`, is `soBlock 5`. -/
+theorem fromBlocksOne_eq_soBlock :
+    (⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5,
+        finiteOrthonormalFrame.continuous_fromBlocksOne 5⟩ :
+        C(specialOrthogonalGroup (Fin 5) ℝ, specialOrthogonalGroup (Fin (1 + 5)) ℝ)) = soBlock 5 :=
+  ContinuousMap.ext fun B ↦ Subtype.ext <| by
+    ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+
 /-- `π₅(SO(5)) → π₅(SO(6))` is zero, on the cubes indexed by `Option (Fin 4)`. -/
 theorem map_fromBlocksOne_eq_one
     (c : HomotopyGroup (Option (Fin 4)) (specialOrthogonalGroup (Fin 5) ℝ) 1) :
@@ -329,7 +338,8 @@ theorem map_fromBlocksOne_eq_one
         finiteOrthonormalFrame.continuous_fromBlocksOne 5⟩ :
         C(specialOrthogonalGroup (Fin 5) ℝ, specialOrthogonalGroup (Fin (1 + 5)) ℝ))
       (map_one (SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5))
-      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := h
+      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := by
+    simpa only [fromBlocksOne_eq_soBlock] using h
   rw [h']
   exact (HomotopyGroup.congrMulEquiv (finSuccEquiv 4).symm).symm.map_one
 

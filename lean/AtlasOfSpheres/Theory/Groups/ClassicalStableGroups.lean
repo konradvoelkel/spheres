@@ -14,12 +14,35 @@ colimit is the homotopy group of the union `⋃ₙ G(n)` (compactness of the sph
 proved, it is the definition. The groups are taken in `GrpCat`, not `AddCommGrpCat`: `π₁` of a
 topological group is abelian, but not as an instance.
 
-* `stablePi G B hB i`: the colimit for a sequence of pointed spaces `G n` and maps `B n : G n → G (n+1)`;
-* `SUStablePi i`, `SOStablePi i`, `SpStablePi i` and the colimit inclusions `stabSU n i`, `stabSO n i`,
-  `stabSp n i`, homomorphisms of the additive groups;
+## Main definitions
+
+* `stablePi G B hB i`: the colimit for a sequence of pointed spaces `G n` and maps
+  `B n : G n → G (n+1)`, with the inclusions `stablePi.ι G B hB i n`.
+* `unitaryStablePi K i`, `specialUnitaryStablePi K i`: the stable homotopy groups of the unitary
+  and of the special unitary groups over `K`, with the inclusions `unitaryStab K n i`,
+  `specialUnitaryStab K n i`, homomorphisms of the additive groups.
+* `SpStablePi i`, `SUStablePi i`, `SOStablePi i` and `stabSp n i`, `stabSU n i`, `stabSO n i`: these
+  for `K = ℍ`, `ℂ`, `ℝ`.
+
+## Main results
+
+* `stablePi_ι_bijective_of_isNConnected`, `stablePi_ι_surjective_of_isNConnected`: **stabilization**.
+  If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is bijective for
+  `i + 3 ≤ d (n + 1)` and onto for `i + 2 ≤ d (n + 1)`.
+* `unitaryStab_bijective`, `unitaryStab_surjective`, `specialUnitaryStab_bijective`,
+  `specialUnitaryStab_surjective`: this for the classical groups over `K`, with `d` the real
+  dimension of `K`.
 * `stabSU_bijective`, `stabSU_surjective` and the same for `SO` and `Sp`: the stable range of
-  Mimura–Toda, Ch. IV (6.11), (6.12), from the connectivity of the block embeddings (TauCeti and
-  `ClassicalGroupsValues.lean`).
+  Mimura–Toda, Ch. IV (6.11), (6.12).
+
+## Generality
+
+The colimit and the stabilization theorem are stated for any sequence of pointed spaces; the
+stabilization theorem takes the connectivity of the maps as a hypothesis, in the form in which a
+tower of sphere bundles gives it. The classical groups enter through
+`isNConnected_unitaryBlock` and `isNConnected_specialUnitaryBlock` (`ClassicalGroups.lean`), over a
+real normed division algebra `K` with `StarNormSqClass K`, of finite dimension; `K : Type`
+because the colimit is taken in `GrpCat.{0}`.
 -/
 
 namespace AtlasOfSpheres
@@ -102,195 +125,171 @@ theorem stablePi_ι_surjective {i : ℕ} [NeZero i] {n : ℕ}
 /-- A map of spaces that is `m`-connected is bijective on `πᵢ` for `i < m`. -/
 theorem stepPi_bijective {i : ℕ} [NeZero i] {j m : ℕ} (hf : (B j).IsNConnected m) (hi : i < m) :
     Function.Bijective (stepPi G B hB i j) := by
-  have key : ∀ y (h : B j 1 = y), Function.Bijective (HomotopyGroup.mapHom (N := Fin i) (B j) h) := by
+  have key : ∀ y (h : B j 1 = y),
+      Function.Bijective (HomotopyGroup.mapHom (N := Fin i) (B j) h) := by
     intro y h; subst h; exact ⟨hf.injective i hi 1, hf.surjective i hi.le 1⟩
   exact key 1 (hB j)
 
+/-- A map of spaces that is `m`-connected is onto on `πᵢ` for `i ≤ m`. -/
 theorem stepPi_surjective {i : ℕ} [NeZero i] {j m : ℕ} (hf : (B j).IsNConnected m) (hi : i ≤ m) :
     Function.Surjective (stepPi G B hB i j) := by
-  have key : ∀ y (h : B j 1 = y), Function.Surjective (HomotopyGroup.mapHom (N := Fin i) (B j) h) := by
+  have key : ∀ y (h : B j 1 = y),
+      Function.Surjective (HomotopyGroup.mapHom (N := Fin i) (B j) h) := by
     intro y h; subst h; exact hf.surjective i hi 1
   exact key 1 (hB j)
 
+/-- **Stabilization, the isomorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
+`m + 2 ≤ d (j + 1)`, as the fibre inclusions of sphere bundles over `S^{d(j+1)-1}` are, then
+`πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)`. -/
+theorem stablePi_ι_bijective_of_isNConnected {i n d : ℕ} [NeZero i]
+    (hconn : ∀ j m, m + 2 ≤ (j + 1) * d → (B j).IsNConnected m) (h : i + 3 ≤ (n + 1) * d) :
+    Function.Bijective (stablePi.ι G B hB i n) :=
+  stablePi_ι_bijective fun j hj ↦ stepPi_bijective (hconn j (i + 1) (by
+    have := Nat.mul_le_mul_right d (show n + 1 ≤ j + 1 by omega)
+    omega)) (Nat.lt_succ_self i)
+
+/-- **Stabilization, the epimorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
+`m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is onto for `i + 2 ≤ d (n + 1)`. -/
+theorem stablePi_ι_surjective_of_isNConnected {i n d : ℕ} [NeZero i]
+    (hconn : ∀ j m, m + 2 ≤ (j + 1) * d → (B j).IsNConnected m) (h : i + 2 ≤ (n + 1) * d) :
+    Function.Surjective (stablePi.ι G B hB i n) :=
+  stablePi_ι_surjective (stepPi_surjective (hconn n i h) le_rfl) fun j hj ↦
+    stepPi_bijective (hconn j (i + 1) (by
+      have h1 := Nat.mul_le_mul_right d (show n + 1 + 1 ≤ j + 1 by omega)
+      have h2 : (n + 1 + 1) * d = (n + 1) * d + d := Nat.succ_mul _ _
+      have h3 : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; simp at h)
+      omega)) (Nat.lt_succ_self i)
+
 end Generic
 
-/-! ## The block embeddings -/
+/-! ## The classical groups over `K` -/
 
-section Blocks
+section Unitary
 
-open Matrix TauCeti Metric
+variable (K : Type) [NormedDivisionRing K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
+
+/-- `πᵢ(U(∞))` over `K`: the colimit of `πᵢ(U(n))` along the block embeddings. For `K = ℍ` this is
+`πᵢ(Sp)`. -/
+abbrev unitaryStablePi (i : ℕ) [NeZero i] : Type :=
+  ↑(stablePi (fun n ↦ unitary (Matrix (Fin n) (Fin n) K)) (unitaryBlock K) (unitaryBlock_one K) i)
+
+/-- The inclusion `πᵢ(U(n)) → πᵢ(U(∞))` over `K`, a homomorphism of the additive groups. -/
+def unitaryStab (n i : ℕ) [NeZero i] :
+    Additive (HomotopyGroup.Pi i (unitary (Matrix (Fin n) (Fin n) K)) 1) →+
+      Additive (unitaryStablePi K i) :=
+  (stablePi.ι (fun n ↦ unitary (Matrix (Fin n) (Fin n) K)) (unitaryBlock K) (unitaryBlock_one K)
+    i n).hom.toAdditive
+
+variable [FiniteDimensional ℝ K]
+
+/-- **`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`**, `d` the real
+dimension of `K`. -/
+theorem unitaryStab_bijective (n i : ℕ) [NeZero i] (h : i + 3 ≤ (n + 1) * Module.finrank ℝ K) :
+    Function.Bijective (unitaryStab K n i) :=
+  stablePi_ι_bijective_of_isNConnected (hB := unitaryBlock_one K)
+    (fun j _ hm ↦ isNConnected_unitaryBlock K j hm) h
+
+/-- **`πᵢ(U(n)) → πᵢ(U(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`**, `d` the real dimension of
+`K`. -/
+theorem unitaryStab_surjective (n i : ℕ) [NeZero i] (h : i + 2 ≤ (n + 1) * Module.finrank ℝ K) :
+    Function.Surjective (unitaryStab K n i) :=
+  stablePi_ι_surjective_of_isNConnected (hB := unitaryBlock_one K)
+    (fun j _ hm ↦ isNConnected_unitaryBlock K j hm) h
+
+end Unitary
+
+section SpecialUnitary
+
+variable (K : Type) [NormedField K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
+
+/-- `πᵢ(SU(∞))` over a commutative `K`: the colimit of `πᵢ(SU(n))` along the block embeddings. For
+`K = ℂ` this is `πᵢ(SU)`, for `K = ℝ` it is `πᵢ(SO)`. -/
+abbrev specialUnitaryStablePi (i : ℕ) [NeZero i] : Type :=
+  ↑(stablePi (fun n ↦ Matrix.specialUnitaryGroup (Fin n) K) (specialUnitaryBlock K)
+    (specialUnitaryBlock_one K) i)
+
+/-- The inclusion `πᵢ(SU(n)) → πᵢ(SU(∞))` over `K`, a homomorphism of the additive groups. -/
+def specialUnitaryStab (n i : ℕ) [NeZero i] :
+    Additive (HomotopyGroup.Pi i (Matrix.specialUnitaryGroup (Fin n) K) 1) →+
+      Additive (specialUnitaryStablePi K i) :=
+  (stablePi.ι (fun n ↦ Matrix.specialUnitaryGroup (Fin n) K) (specialUnitaryBlock K)
+    (specialUnitaryBlock_one K) i n).hom.toAdditive
+
+variable [FiniteDimensional ℝ K]
+
+/-- **`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is bijective for `i + 3 ≤ d (n + 1)`**, `d` the real
+dimension of `K`. -/
+theorem specialUnitaryStab_bijective (n i : ℕ) [NeZero i]
+    (h : i + 3 ≤ (n + 1) * Module.finrank ℝ K) : Function.Bijective (specialUnitaryStab K n i) :=
+  stablePi_ι_bijective_of_isNConnected (hB := specialUnitaryBlock_one K)
+    (fun j _ hm ↦ isNConnected_specialUnitaryBlock K j hm) h
+
+/-- **`πᵢ(SU(n)) → πᵢ(SU(∞))` over `K` is onto for `i + 2 ≤ d (n + 1)`**, `d` the real dimension
+of `K`. -/
+theorem specialUnitaryStab_surjective (n i : ℕ) [NeZero i]
+    (h : i + 2 ≤ (n + 1) * Module.finrank ℝ K) : Function.Surjective (specialUnitaryStab K n i) :=
+  stablePi_ι_surjective_of_isNConnected (hB := specialUnitaryBlock_one K)
+    (fun j _ hm ↦ isNConnected_specialUnitaryBlock K j hm) h
+
+end SpecialUnitary
+
+/-! ## The three families -/
+
 open scoped Quaternion
 
-/-- `SU m` along `m = m'`. -/
-def SU.castHomeo {m m' : ℕ} (h : m = m') : SU m ≃ₜ SU m' := by subst h; exact Homeomorph.refl _
-
-@[simp] theorem SU.castHomeo_one {m m' : ℕ} (h : m = m') : SU.castHomeo h 1 = 1 := by
-  subst h; rfl
-
-/-- `SO m` along `m = m'`. -/
-def SO.castHomeo {m m' : ℕ} (h : m = m') : SO m ≃ₜ SO m' := by subst h; exact Homeomorph.refl _
-
-@[simp] theorem SO.castHomeo_one {m m' : ℕ} (h : m = m') : SO.castHomeo h 1 = 1 := by
-  subst h; rfl
-
-/-- The block embedding `SU(n) → SU(n + 1)`, `A ↦ diag(1, A)`. -/
-def suBlock (n : ℕ) : C(SU n, SU (n + 1)) :=
-  (SU.castHomeo (Nat.add_comm 1 n)).toContinuousMap.comp
-    ⟨specialUnitaryGroup.fromBlocksOne ℂ 1 n, specialUnitaryGroup.continuous_fromBlocksOne n⟩
-
-theorem suBlock_one (n : ℕ) : suBlock n 1 = 1 := by
-  simp [suBlock]
-
-/-- The block embedding `SO(n) → SO(n + 1)`, `A ↦ diag(1, A)`. -/
-def soBlock (n : ℕ) : C(SO n, SO (n + 1)) :=
-  (SO.castHomeo (Nat.add_comm 1 n)).toContinuousMap.comp
-    ⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 1 n, finiteOrthonormalFrame.continuous_fromBlocksOne n⟩
-
-theorem soBlock_one (n : ℕ) : soBlock n 1 = 1 := by
-  simp [soBlock]
-
-/-- The block embedding `Sp(n) → Sp(n + 1)`, `A ↦ diag(1, A)`. -/
-def spBlock (n : ℕ) : C(CompactSp n, CompactSp (n + 1)) :=
-  ⟨unitaryOneBlockSucc ℍ[ℝ] n, continuous_unitaryOneBlockSucc⟩
-
-theorem spBlock_one (n : ℕ) : spBlock n 1 = 1 := map_one (unitaryOneBlockSucc ℍ[ℝ] n)
-
-end Blocks
-
-/-! ## Connectivity of the block embeddings -/
-
-section Connectivity
-
-open Matrix TauCeti Metric
-open scoped Quaternion
-
-/-- `diag(1, ·) : SU(n) → SU(1 + n)` is `m`-connected if the sphere `SU(1 + n) / SU(n)` has
-dimension at least `m + 1` (the proof of `isNConnected_fromBlocksOne`, keeping the map). -/
-theorem isNConnected_suFromBlocksOne (n : ℕ) [NeZero n] {m : ℕ}
-    (hm : m + 2 ≤ Module.finrank ℝ (EuclideanSpace ℂ (Fin (1 + n)))) :
-    (⟨specialUnitaryGroup.fromBlocksOne ℂ 1 n, specialUnitaryGroup.continuous_fromBlocksOne n⟩ :
-      C(specialUnitaryGroup (Fin n) ℂ, specialUnitaryGroup (Fin (1 + n)) ℂ)).IsNConnected m := by
-  let p : _root_.TopCat.of (specialUnitaryGroup (Fin (1 + n)) ℂ) ⟶
-      _root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1) :=
-    _root_.TopCat.ofHom ⟨specialUnitarySphereMap n, continuous_specialUnitarySphereMap ℂ n⟩
-  have hfib : (p.fiberι (specialUnitarySphereMap n 1)).hom.IsNConnected m :=
-    TopCat.isNConnected_fiberι_of_mem_serreFibrations
-      specialUnitarySphereMap_mem_serreFibrations fun k hk ↦
-        subsingleton_homotopyGroup_sphere_of_lt
-          (n := Module.finrank ℝ (EuclideanSpace ℂ (Fin (1 + n))) - 1) (by omega)
-          (by rw [Nat.card_fin]; omega) _
-  let φ := specialUnitarySphereFiberHomeomorph ℂ n
-  have := hfib.comp (φ.toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m)
-  convert this using 1
-  refine ContinuousMap.ext fun B ↦ ?_
-  exact (coe_specialUnitarySphereFiberHomeomorph_apply B).symm
-
-theorem isNConnected_suBlock (n : ℕ) [NeZero n] (m : ℕ) (hm : m ≤ 2 * n) :
-    (suBlock n).IsNConnected m := by
-  refine ContinuousMap.IsNConnected.comp
-    ((SU.castHomeo (Nat.add_comm 1 n)).toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m)
-    (isNConnected_suFromBlocksOne n (m := m) ?_)
-  rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex, finrank_euclideanSpace_fin]
-  omega
-
-theorem isNConnected_soBlock (n : ℕ) (m : ℕ) (hm : m ≤ n - 1) :
-    (soBlock n).IsNConnected m :=
-  ContinuousMap.IsNConnected.comp
-    ((SO.castHomeo (Nat.add_comm 1 n)).toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m)
-    ((Matrix.SpecialOrthogonalGroup.isNConnected_fromBlocksOne 1 n).mono hm)
-
-theorem isNConnected_spBlock (n : ℕ) (m : ℕ) (hm : m ≤ 4 * n + 2) :
-    (spBlock n).IsNConnected m :=
-  (isNConnected_unitaryOneBlockSucc_quaternion n).mono hm
-
-end Connectivity
-
-
-/-- `πᵢ(SU)`, the stable group: the colimit of `πᵢ(SU(n))` along the block embeddings (the row `n = ∞`). -/
-abbrev SUStablePi (i : ℕ) [NeZero i] : Type := ↑(stablePi (fun n ↦ SU n) suBlock suBlock_one i)
+/-- `πᵢ(SU)`, the stable group: the colimit of `πᵢ(SU(n))` along the block embeddings (the row
+`n = ∞`). -/
+abbrev SUStablePi (i : ℕ) [NeZero i] : Type := specialUnitaryStablePi ℂ i
 
 /-- The inclusion `πᵢ(SU(n)) → πᵢ(SU)`, a homomorphism of the additive groups. -/
 def stabSU (n i : ℕ) [NeZero i] : Additive (SUPi n i) →+ Additive (SUStablePi i) :=
-  (stablePi.ι (fun n ↦ SU n) suBlock suBlock_one i n).hom.toAdditive
+  specialUnitaryStab ℂ n i
 
 /-- `πᵢ(SU(n)) → πᵢ(SU)` is bijective for `i < 2 * n` (Mimura–Toda, Ch. IV (6.11)). -/
 theorem stabSU_bijective (n i : ℕ) [NeZero i] (h : i < 2 * n) :
-    Function.Bijective (stabSU n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Bijective (stablePi.ι (fun n ↦ SU n) suBlock suBlock_one i n) :=
-    stablePi_ι_bijective fun j hj ↦ by
-      have : NeZero j := ⟨by omega⟩
-      exact stepPi_bijective (isNConnected_suBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Bijective (stabSU n i) :=
+  specialUnitaryStab_bijective ℂ n i (by rw [Complex.finrank_real_complex]; omega)
 
 /-- `πᵢ(SU(n)) → πᵢ(SU)` is onto for `i ≤ 2 * n` (Mimura–Toda, Ch. IV (6.12)). -/
 theorem stabSU_surjective (n i : ℕ) [NeZero i] (h : i ≤ 2 * n) :
-    Function.Surjective (stabSU n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Surjective (stablePi.ι (fun n ↦ SU n) suBlock suBlock_one i n) := by
-    refine stablePi_ι_surjective ?_ fun j hj ↦ ?_
-    · have : NeZero n := ⟨by omega⟩
-      exact stepPi_surjective (isNConnected_suBlock n i (by omega)) le_rfl
-    · have : NeZero j := ⟨by omega⟩
-      exact stepPi_bijective (isNConnected_suBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Surjective (stabSU n i) :=
+  specialUnitaryStab_surjective ℂ n i (by rw [Complex.finrank_real_complex]; omega)
 
-
-/-- `πᵢ(SO)`, the stable group: the colimit of `πᵢ(SO(n))` along the block embeddings (the row `n = ∞`). -/
-abbrev SOStablePi (i : ℕ) [NeZero i] : Type := ↑(stablePi (fun n ↦ SO n) soBlock soBlock_one i)
+/-- `πᵢ(SO)`, the stable group: the colimit of `πᵢ(SO(n))` along the block embeddings (the row
+`n = ∞`). -/
+abbrev SOStablePi (i : ℕ) [NeZero i] : Type := specialUnitaryStablePi ℝ i
 
 /-- The inclusion `πᵢ(SO(n)) → πᵢ(SO)`, a homomorphism of the additive groups. -/
 def stabSO (n i : ℕ) [NeZero i] : Additive (SOPi n i) →+ Additive (SOStablePi i) :=
-  (stablePi.ι (fun n ↦ SO n) soBlock soBlock_one i n).hom.toAdditive
+  specialUnitaryStab ℝ n i
 
 /-- `πᵢ(SO(n)) → πᵢ(SO)` is bijective for `i + 1 < n` (Mimura–Toda, Ch. IV (6.11)). -/
 theorem stabSO_bijective (n i : ℕ) [NeZero i] (h : i + 1 < n) :
-    Function.Bijective (stabSO n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Bijective (stablePi.ι (fun n ↦ SO n) soBlock soBlock_one i n) :=
-    stablePi_ι_bijective fun j hj ↦ by
-      have : NeZero j := ⟨by omega⟩
-      exact stepPi_bijective (isNConnected_soBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Bijective (stabSO n i) :=
+  specialUnitaryStab_bijective ℝ n i (by rw [Module.finrank_self]; omega)
 
 /-- `πᵢ(SO(n)) → πᵢ(SO)` is onto for `i + 1 ≤ n` (Mimura–Toda, Ch. IV (6.12)). -/
 theorem stabSO_surjective (n i : ℕ) [NeZero i] (h : i + 1 ≤ n) :
-    Function.Surjective (stabSO n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Surjective (stablePi.ι (fun n ↦ SO n) soBlock soBlock_one i n) := by
-    refine stablePi_ι_surjective ?_ fun j hj ↦ ?_
-    · have : NeZero n := ⟨by omega⟩
-      exact stepPi_surjective (isNConnected_soBlock n i (by omega)) le_rfl
-    · have : NeZero j := ⟨by omega⟩
-      exact stepPi_bijective (isNConnected_soBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Surjective (stabSO n i) :=
+  specialUnitaryStab_surjective ℝ n i (by rw [Module.finrank_self]; omega)
 
+/-- `πᵢ(Sp)`, the stable group: the colimit of `πᵢ(Sp(n))` along the block embeddings (the row
+`n = ∞`). -/
+abbrev SpStablePi (i : ℕ) [NeZero i] : Type := unitaryStablePi ℍ[ℝ] i
 
-/-- `πᵢ(CompactSp)`, the stable group: the colimit of `πᵢ(CompactSp(n))` along the block embeddings (the row `n = ∞`). -/
-abbrev SpStablePi (i : ℕ) [NeZero i] : Type := ↑(stablePi (fun n ↦ CompactSp n) spBlock spBlock_one i)
-
-/-- The inclusion `πᵢ(CompactSp(n)) → πᵢ(CompactSp)`, a homomorphism of the additive groups. -/
+/-- The inclusion `πᵢ(Sp(n)) → πᵢ(Sp)`, a homomorphism of the additive groups. -/
 def stabSp (n i : ℕ) [NeZero i] : Additive (CompactSpPi n i) →+ Additive (SpStablePi i) :=
-  (stablePi.ι (fun n ↦ CompactSp n) spBlock spBlock_one i n).hom.toAdditive
+  unitaryStab ℍ[ℝ] n i
 
-/-- `πᵢ(CompactSp(n)) → πᵢ(CompactSp)` is bijective for `i < 4 * n + 2` (Mimura–Toda, Ch. IV (6.11)). -/
+/-- `πᵢ(Sp(n)) → πᵢ(Sp)` is bijective for `i < 4 * n + 2` (Mimura–Toda, Ch. IV (6.11)). -/
 theorem stabSp_bijective (n i : ℕ) [NeZero i] (h : i < 4 * n + 2) :
-    Function.Bijective (stabSp n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Bijective (stablePi.ι (fun n ↦ CompactSp n) spBlock spBlock_one i n) :=
-    stablePi_ι_bijective fun j hj ↦ by
-      exact stepPi_bijective (isNConnected_spBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Bijective (stabSp n i) :=
+  unitaryStab_bijective ℍ[ℝ] n i (by rw [Quaternion.finrank_eq_four]; omega)
 
-/-- `πᵢ(CompactSp(n)) → πᵢ(CompactSp)` is onto for `i ≤ 4 * n + 2` (Mimura–Toda, Ch. IV (6.12)). -/
+/-- `πᵢ(Sp(n)) → πᵢ(Sp)` is onto for `i ≤ 4 * n + 2` (Mimura–Toda, Ch. IV (6.12)). -/
 theorem stabSp_surjective (n i : ℕ) [NeZero i] (h : i ≤ 4 * n + 2) :
-    Function.Surjective (stabSp n i) := by
-  have hi := NeZero.ne i
-  have key : Function.Surjective (stablePi.ι (fun n ↦ CompactSp n) spBlock spBlock_one i n) := by
-    refine stablePi_ι_surjective ?_ fun j hj ↦ ?_
-    · exact stepPi_surjective (isNConnected_spBlock n i (by omega)) le_rfl
-    · exact stepPi_bijective (isNConnected_spBlock j (i + 1) (by omega)) (by omega)
-  exact key
+    Function.Surjective (stabSp n i) :=
+  unitaryStab_surjective ℍ[ℝ] n i (by rw [Quaternion.finrank_eq_four]; omega)
 
 end
 
