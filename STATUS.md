@@ -72,16 +72,17 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **122 are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **124 are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
   - 47 classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
     bijective below the edge of the stable range, onto at the edge, and for $n$ even also one step past it, `FreudenthalEven.lean`), bijective at the edge for $S^1$, $S^3$, $S^7$, and
     $\pi_i(S^4)\cong\pi_{i-1}(S^3)\oplus\pi_i(S^7)$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$ (`HopfSplitting.lean`), and $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$ (`FirstStem.lean`); four classical stable: $\pi^s_1\cong\mathbb{Z}/2$, $\pi^s_k=0$ for $k<0$,
     $\pi^s_0\cong\mathbb{Z}$ and its rational version;
-  - 26 about the groups acting on spheres (`ClassicalGroupsValues.lean`, `ClassicalStableGroups.lean`, `SpinFive.lean`): the stable range of the stabilization, $\pi_i(\operatorname{SO}(n))$ as a direct sum for $n=2,4,8$,
+  - 28 about the groups acting on spheres (`ClassicalGroupsValues.lean`, `ClassicalStableGroups.lean`, `SpinFive.lean`, `BottMap.lean`): the stable range of the stabilization, $\pi_i(\operatorname{SO}(n))$ as a direct sum for $n=2,4,8$,
     $\operatorname{SU}(2)\to S^3$ and $\operatorname{Sp}(1)\to S^3$, and values in degrees 1 to 4; the covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
-    (conjugation on the Hermitian quaternion matrices of trace zero) with $\pi_4(\operatorname{SO}(5))\cong\mathbb{Z}/2$ and $\pi_3(\operatorname{SO}(n))\cong\mathbb{Z}$ for $n\geq5$;
+    (conjugation on the Hermitian quaternion matrices of trace zero) with $\pi_4(\operatorname{SO}(5))\cong\mathbb{Z}/2$ and $\pi_3(\operatorname{SO}(n))\cong\mathbb{Z}$ for $n\geq5$; $\pi_4(\operatorname{SU}(n))=0$ for $n\geq3$ by the Bott map
+    $\Sigma S^2\cong\operatorname{SU}(2)$, which carries the suspended Hopf map into the image of $\Sigma S^5$ in $\operatorname{SU}(3)$;
   - 41 $C_2$-equivariant (`EquivariantRange.lean`, `EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`, `EquivariantDegreeRow.lean`, `EquivariantFreudenthal.lean`,
     `EquivariantStableZero.lean`, `EquivariantStableThree.lean`):
     the degree $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$, the rows with a trivial target, the fixed-point map below the underlying dimension, for a source

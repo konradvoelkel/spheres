@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 122 statements):
+**Proved** (61 → 124 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -25,6 +25,9 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - The covering `Sp(2) → SO(5)` (`SpinFive.lean`): conjugation on the Hermitian quaternion matrices of trace zero; kernel `±1`, onto because pairs of
   reflections generate `SO(5)` (TauCeti) and a unit vector acts as minus a reflection. So `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2`, and three cells:
   `π₄(SO(5)) ≅ ℤ/2`, `π₃(SO(7)) ≅ π₃(SO(9)) ≅ ℤ` (`π₃(SO(n)) ≅ ℤ` for `n ≥ 5`).
+- T6, the first part (`BottMap.lean`): `π₄(SU(3)) = 0`, so `π₄(SU(n)) = 0` for `n ≥ 3` and the cells `π₄(SU(3))`, `π₄(SU(4))`. The Bott map
+  `(v, t) ↦ R_v(2πt) R_b(2πt)⁻¹` is a homeomorphism `ΣS² ≃ SU(2)` and extends from the equator `S³ ⊂ S⁵` to `ΣS⁵ → SU(3)`; the route is under
+  "T6, as built" below.
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
   `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
@@ -38,7 +41,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T6 (the cells that need `η` as a boundary map), T8, T9: not started.
+- T6: `π₄(SU(3)) = 0` is proved (above). Not proved: `π₄(SO(6)) = 0` (below) and the cells that need the second stem. T8, T9: not started.
 - More cells of the stable `C₂` tables: the two of weight 3 without an extension problem are proved. The next ones with a trivial target
   (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
   `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
@@ -46,8 +49,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - The rule `spin_cover_sp_iso` has no statement yet: the covering `Sp(2) → SO(5)` is defined now (`SpinFive.rotSO`), and TauCeti has `Sp(1) → SO(3)`
   (`Quaternion.unitaryToSpecialOrthogonalGroup`), so the generator can state it once it knows a Lean term for the map `spin_cover_sp` (`lean_terms.py`);
   both cases are proved as theorems (`soPi_five`, `soPi_three`). `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.
-- The other cells of `SO(5)` to `SO(9)` in degrees 4 and 5 need `π₄(SO(6)) = 0`, that is the boundary map `π₅(S⁵) → π₄(SO(5))` to be onto (T6), and
-  `π₅(S³)` (the second stem, not proved).
+- The other cells of `SO(5)` to `SO(9)` in degrees 4 and 5 need `π₄(SO(6)) = 0` and `π₅(S³)` (the second stem, not proved). `π₄(SO(6)) = 0` follows
+  from `π₄(SU(3)) = 0` in one of two ways, neither built: the covering `SU(4) → SO(6)` (with it the rule `spin_cover_su_iso`), or the realification
+  `SU(3) → SO(6)`, which restricts on `SU(2)` to the left multiplication of unit quaternions in `SO(4) ⊂ SO(5)`, the image of `diag(a, 1)` under
+  `Sp(2) → SO(5)`; that factor is onto on `π₄`.
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
   The uniform torsion bound `aery_uniform_torsion_bound` is stated as `∃ N > 0, ∀ k perfect, N • 𝟙 = 0` on the sheaf with the characteristic inverted,
@@ -160,6 +165,17 @@ So the boundary map is the doubling on `π_*(X)`, and the exact sequence reads
 `π_{n+3}(X) →2→ π_{n+3}(X) → π_n(Map_*(S^{3σ}, X)^{C₂}) → π_{n+2}(X) →2→ π_{n+2}(X)`. The two cases without an extension problem are formalized
 (`EquivariantLoopFixed.lean`). The same three facts give the row `b` once the action of `τ` on `π_*(Ω^{(b-1)σ} X)` is known (the degree `(-1)^{b-1}` of
 `-1` on `S^{(b-1)σ}`, not formalized for `b ≥ 3`), with fixed points that are no longer contractible.
+
+**T6, as built (2026-12-18): `π₄(SU(3)) = 0`.** For a unit vector `v` of `ℂⁿ` let `R_v(θ) = 1 + (e^{iθ} − 1) v v*`. The map
+`β(v, t) = R_v(2πt) R_b(2πt)⁻¹` from `S^{2n−1} × I` to `SU(n)` is `1` on `S^{2n−1} × ∂I ∪ {b} × I`, so it is a map `ΣS^{2n−1} → SU(n)`, and it depends
+only on the line of `v`. (1) For `n = 2`, written on the lines (`x ∈ S²`, the projector `P_x = (1 + x·σ)/2`), it is a bijection `ΣS² → SU(2)`: the second
+column of `β(x, t)` is `((u−1)(x₁ + i x₀)/2, 1 + (u−1)(1−x₂)/2)` with `u = e^{2πit}`, its lower entry `d` gives `u(1 − d̄) = d − 1`, hence `u` and then `x`;
+conversely a matrix of `SU(2)` is determined by its second column `(c, d)`, and for `d ≠ 1` the numbers `u = (d−1)/(1−d̄)`, `x₂ = 1 − |1−d|²/(1−Re d)`,
+`x₁ + i x₀ = −c(1−d̄)/(1−Re d)` solve the equations. A continuous bijection from a compact space to a Hausdorff space is a homeomorphism; no degree is
+computed. (2) `diag(1, β₂(w, t)) = β₃((0, w), t)`, by `diag(1, R_w) = R_{(0,w)}`. (3) Every element of `π₄(SU(2))` is `β₂ ∘ Σ(h) ∘ Σ(a)` with `h` the
+Hopf map and `a ∈ π₃(S³)`: `β₂` is a homeomorphism, the suspension `π₃(S²) → π₄(ΣS²)` is onto (Freudenthal at the edge) and `h` is bijective on `π₃`. Its
+image in `SU(3)` is `β₃ ∘ Σ(incl) ∘ Σ(a)`, and `incl ∘ a ∈ π₃(S⁵) = 0`; the suspension homomorphism is natural (TauCeti). (4) `π₄(SU(2)) → π₄(SU(3))` is
+onto (the block embedding is 4-connected). The exact sequence of `SU(2) → SU(3) → S⁵` is not used; in its terms, `∂ : π₅(S⁵) → π₄(S³)` hits `η`.
 
 **T5, the plan before (2026-12-18, read; superseded by the above).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
 over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.

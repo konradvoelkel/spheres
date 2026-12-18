@@ -168,7 +168,7 @@ Value: 0. See https://spheres.konradvoelkel.com/su/t/mimura_toda_1964_su/ -/
 theorem mimura_toda_1964_su.n3_i4 :
     Nonempty (Additive (SUPi 3 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact suPi_four le_rfl
 -- ATLAS-STUB-END: mimura_toda_1964_su.n3_i4
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_su.n3_i5  sha256:ce2346f42c8fec22
@@ -378,7 +378,7 @@ Value: 0. See https://spheres.konradvoelkel.com/su/t/mimura_toda_1964_su/ -/
 theorem mimura_toda_1964_su.n4_i4 :
     Nonempty (Additive (SUPi 4 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact suPi_four (by omega)
 -- ATLAS-STUB-END: mimura_toda_1964_su.n4_i4
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_su.n4_i5  sha256:e8b4f1c27d63cb20
