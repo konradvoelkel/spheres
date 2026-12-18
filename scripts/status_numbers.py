@@ -69,10 +69,12 @@ def _level(x: Mapping[str, Any]) -> str:
     return str(v.get("level", "unverified"))
 
 
-def lean_counts(plain: dict[str, Any]) -> tuple[int, Counter[str]]:
-    """Statements the generator writes, and the skipped items by category."""
+def lean_counts(plain: dict[str, Any]) -> tuple[int, Counter[str], int]:
+    """Statements the generator writes, the items without a statement by category, and the open values (no
+    bound either, so nothing to state: counted as open, not as missing)."""
     blocks, skipped = L.inventory(domain.build(plain), plain)
-    return len(blocks), Counter(s.category for s in skipped)
+    missing = Counter(s.category for s in L.missing(skipped))
+    return len(blocks), missing, len(L.open_values(skipped))
 
 
 def render(plain: dict[str, Any]) -> str:
@@ -83,7 +85,7 @@ def render(plain: dict[str, Any]) -> str:
     refs = _items(plain, "references")
     vocab = plain.get("vocabularies") or {}
     errata = _items(plain, "errata")
-    n_stmt, skipped = lean_counts(plain)
+    n_stmt, missing, n_open = lean_counts(plain)
     rows = [
         ("Atlases", f"{len(atlases)}: " + ", ".join(a["id"] for a in atlases)),
         (
@@ -152,8 +154,9 @@ def render(plain: dict[str, Any]) -> str:
         (
             "Lean statements",
             (
-                f"{n_stmt} generated, {sum(skipped.values())} items skipped "
-                f"({_split(skipped)})"
+                f"{n_stmt} generated; {sum(missing.values())} items without a "
+                f"statement ({_split(missing)}); {n_open} open values, counted "
+                "as open"
             ),
         ),
     ]

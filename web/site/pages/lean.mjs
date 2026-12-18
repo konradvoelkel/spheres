@@ -58,6 +58,17 @@ const leanLink = (id) =>
   (kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? `#${leanAnchor(id)}` : itemUrl(id)) +
   `" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
 const skipCount = (cat) => LN.skipped.filter((s) => s.category === cat).length;
+// The open values without a bound (Konrad, 2026-12-18): nothing to state, so they are counted as open, not among the
+// items whose statement is missing.
+const OPEN_VALUES = LN.open || [];
+// What an atlas has besides its statements: items whose statement is missing, and open values.
+const withoutNotes = (sm) =>
+  [
+    sm.skipped
+      ? `${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)`
+      : "",
+    sm.open ? `${plural(sm.open, "open value")} with nothing to state (<a href="#open-values">see below</a>)` : "",
+  ].filter(Boolean);
 const leanAtlases = ATLAS_ORDER.filter((aid) => atlases[aid]);
 const atlasLean = (aid) => {
   const sm = atlasSummary(LN, aid);
@@ -67,19 +78,16 @@ const atlasLean = (aid) => {
     .filter((k) => sm.kinds[k])
     .map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
   const head = `<h3 id="atlas-${aid}">${atlasTag(aid)}</h3>`;
+  const notes = withoutNotes(sm);
   if (!sm.statements)
     return (
       `${head}<p>No statements` +
-      (sm.skipped
-        ? `; ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)`
-        : ": nothing with a value is catalogued here yet") +
+      (notes.length ? `; ${notes.join("; ")}` : ": nothing with a value is catalogued here yet") +
       ".</p>"
     );
   return (
     `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}.` +
-    (sm.skipped
-      ? ` ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>).`
-      : "") +
+    (notes.length ? ` ${notes.join("; ")}.` : "") +
     "</p>" +
     (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
     (rows.length
@@ -94,6 +102,7 @@ const atlasLean = (aid) => {
               `${itemBadge(it)}</th><td>${esc(KIND_WORDS[r.kind][0])}</td>` +
               `<td>${r.statements.length}` +
               (r.skipped ? ` <span class="legend">(${r.skipped} without)</span>` : "") +
+              (r.open ? ` <span class="legend">(${r.open} open)</span>` : "") +
               `</td><td>${proofSummary(r.statements)}</td>` +
               "<td>" +
               [...r.files].map((f) => `<code>${esc(f.replace(/^lean\/AtlasOfSpheres\//, ""))}</code>`).join(", ") +
@@ -364,6 +373,19 @@ page("/lean/", {
       )
       .join("") +
     "</tbody></table></div>\n" +
+    (OPEN_VALUES.length
+      ? '<h3 id="open-values">Open values</h3>\n' +
+        `<p>${cap(plural(OPEN_VALUES.length, "value"))} of the atlas ${OPEN_VALUES.length === 1 ? "is" : "are"} open, ` +
+        "with no bound that could be stated: there is nothing to formalize until the mathematics is done. They are " +
+        "counted as open, not among the statements that are missing above.</p>\n<ul>" +
+        OPEN_VALUES.map(
+          (s) =>
+            `<li>${leanLink(s.item)}` +
+            (s.key !== s.item ? ` <code>${esc(s.key)}</code>` : "") +
+            ` <span class="legend">(${esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas))})</span></li>`,
+        ).join("") +
+        "</ul>\n"
+      : "") +
     '<h2 id="named">Notions named by hand</h2>\n' +
     "<p>Some entries also record, by hand, the mathlib notions a proof would need " +
     "(<code>lean.mathlib_targets</code>) and how far a human formalization has got.</p>\n" +

@@ -108,7 +108,12 @@ def test_report_counts_agree_with_the_generator() -> None:
     blocks, skipped = L.blocks(DOM, PLAIN)
     sm = REP["summary"]
     assert sm["statements"] == len(blocks) == len(REP["statements"])
-    assert sm["skipped"] == len(skipped) == len(REP["skipped"])
+    # an open value without a bound is counted as open, not as a missing statement (Konrad, 2026-12-18)
+    assert sm["skipped"] == len(REP["skipped"])
+    assert sm["open"] == len(REP["open"]) == 5
+    assert sm["skipped"] + sm["open"] == len(skipped)
+    assert {s["category"] for s in REP["open"]} == {"open"}
+    assert "open" not in sm["skipped_by_category"]
     assert sm["with_placeholders"] + sm["mathlib_only"] == sm["statements"]
     assert sum(sm["by_atlas"].values()) == sum(sm["by_kind"].values())
     assert sum(sm["skipped_by_category"].values()) == sm["skipped"]
@@ -301,7 +306,21 @@ def test_statements_name_their_item() -> None:
 
 def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
-    assert sk["pi1_s1_gm_open"]["category"] == "open"
+    # the five open values without a bound: four items and one table cell
+    assert {s["key"] for s in REP["open"]} == {
+        "abh_s3_first_stem_desuspends",
+        "pi1_s1_gm_contractions_open",
+        "pi1_s1_gm_open",
+        "spec_z_pi_3_2_of_s_3_2",
+        "yang_2026_so_28_n11.n11_i28",
+    }
+    assert "pi1_s1_gm_open" not in sk
+    # an open value with a bound has a statement to get: its bound. One bound is not a term the generator reads
+    # (Z/2^{ν_2(q^{m+1}-1)}, q the order of the residue field of a p-adic field)
+    assert sk["ormsby_padic_hz_quotient"]["category"] == "bound"
+    assert [s["key"] for s in REP["skipped"] if s["category"] == "bound"] == [
+        "ormsby_padic_hz_quotient"
+    ]
     # a map rule after 2-completion is localized (SPEC §13.19); one after (2, η)-completion is
     # still a qualifier in words
     assert sk["dugger_isaksen_iso"]["category"] == "localized"

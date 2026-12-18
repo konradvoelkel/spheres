@@ -45,9 +45,11 @@ const LN = {
     ]),
     st("mr", "mr", "map_rule", "cu", "theorem mr :\n    Y", ["AtlasMap"]),
   ],
-  skipped: [
-    { key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" },
+  skipped: [{ key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" }],
+  // open values without a bound: nothing to state, counted apart from the missing statements
+  open: [
     { key: "open1", item: "open1", kind: "entry", atlas: "ms", reason: "the value is open", category: "open" },
+    { key: "t.n9_i20", item: "t", kind: "table", atlas: "cu", reason: "the value is open", category: "open" },
   ],
   companions: [{ name: "gw_real", items: ["e1", "open1"] }],
 };
@@ -132,13 +134,19 @@ test("the representative prefers an entry, then a family, then the shortest of i
 });
 
 test("per atlas: kinds, statements, skipped items; rows group a table's cells", () => {
-  assert.deepEqual(atlasSummary(LN, "cu"), { statements: 4, kinds: { table: 2, family: 1, map_rule: 1 }, skipped: 1 });
+  assert.deepEqual(atlasSummary(LN, "cu"), {
+    statements: 4,
+    kinds: { table: 2, family: 1, map_rule: 1 },
+    skipped: 1,
+    open: 1,
+  });
+  assert.deepEqual(atlasSummary(LN, "ms"), { statements: 1, kinds: { entry: 1 }, skipped: 0, open: 1 });
   const rows = itemRows(LN, "cu", ["entry", "family", "rule", "table"]);
   assert.deepEqual(
-    rows.map((r) => [r.item, r.statements.length, r.skipped]),
+    rows.map((r) => [r.item, r.statements.length, r.skipped, r.open]),
     [
-      ["fam", 1, 0],
-      ["t", 2, 1],
+      ["fam", 1, 0, 0],
+      ["t", 2, 1, 1],
     ],
   );
 });

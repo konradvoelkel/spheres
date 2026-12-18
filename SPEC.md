@@ -1237,7 +1237,9 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound
   with `adams_m` or `two_part` reads it as `adamsM`, `twoPart` (natural numbers, no hypothesis); one with another function has no
   statement (category `expression`); an open value whose bounds are only a `note`
-  has none (category `open`). Since 2026-12-17 the LaTeX of a bound is read with all symbols of the vocabulary
+  has none (category `open`). Such a value is counted as open, not among the items whose statement is missing
+  (Konrad, 2026-12-18): the report lists it under `open`, `/lean/` under "Open values", `STATUS.md` in a count of its own.
+  A bound that is not a term leaves its item among the missing ones (category `bound`). Since 2026-12-17 the LaTeX of a bound is read with all symbols of the vocabulary
   (`\KM_{@{n+2}}/24`), a bound of a sheaf is `AbSheaf.Contains` or `AbSheaf.SurjectsOnto` (a mono, an epi of sheaves), and a
   value with one unknown end (`A . ?`, `? . B`) states the other end in the same way.
 - **Very effective hermitian K-theory**: `pi_kq` is `PiKQ`, the very effective cover of `KQ` (`VeryEffectiveCover.lean`). Like `KQ` it

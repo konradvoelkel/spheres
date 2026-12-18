@@ -1135,7 +1135,7 @@ def main(argv: list[str] | None = None) -> int:
         f"build_browser_data: {args.out} ({args.out.stat().st_size // 1024} KiB, {bundle['counts']['cells']} cells, "
         f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells); "
         f"{lean_out.name} ({lean_out.stat().st_size // 1024} KiB, {rep['summary']['statements']} Lean statements, "
-        f"{rep['summary']['skipped']} skipped)"
+        f"{rep['summary']['skipped']} without one, {rep['summary']['open']} open)"
     )
     return 0
 

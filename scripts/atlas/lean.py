@@ -98,6 +98,21 @@ class Skip:
     category: str
 
 
+# The category of an open value that has no bound either: nothing is known that a statement could say. Such an
+# item is counted as open, not as an item whose statement is missing (Konrad, 2026-12-18).
+OPEN = "open"
+
+
+def missing(skipped: Sequence[Skip]) -> list[Skip]:
+    """The items without a statement that could have one: all but the open values."""
+    return [s for s in skipped if s.category != OPEN]
+
+
+def open_values(skipped: Sequence[Skip]) -> list[Skip]:
+    """The items whose value is open and has no bound: there is nothing to state."""
+    return [s for s in skipped if s.category == OPEN]
+
+
 # ---- the parts of a block --------------------------------------------------------------------
 
 Symbols = Mapping[str, Mapping[str, Any]]  # vocabularies.symbols by id

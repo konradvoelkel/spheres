@@ -17,13 +17,14 @@ export const KIND_WORDS = {
   map_rule: ["map rule", "map rules"],
 };
 
-/** Statements and skipped items by item id. */
+/** Statements and items without one, by item id. An item page says why its item has no statement, so the open
+ *  values (`LN.open`: nothing to state, counted apart from the missing statements) are among the skipped here. */
 export function byItem(LN) {
   const statements = {};
   const skipped = {};
   const companions = {};
   for (const s of LN.statements) (statements[s.item] ??= []).push(s);
-  for (const s of LN.skipped) (skipped[s.item] ??= []).push(s);
+  for (const s of [...LN.skipped, ...(LN.open || [])]) (skipped[s.item] ??= []).push(s);
   for (const c of LN.companions || []) for (const id of c.items) (companions[id] ??= []).push(c);
   return { statements, skipped, companions };
 }
@@ -95,7 +96,7 @@ export function representative(statements) {
   return null;
 }
 
-/** Per atlas: statements by kind, how many items were skipped. */
+/** Per atlas: statements by kind, how many items have no statement yet, how many values are open. */
 export function atlasSummary(LN, atlasId) {
   const ss = LN.statements.filter((s) => s.atlas === atlasId);
   const kinds = {};
@@ -104,6 +105,7 @@ export function atlasSummary(LN, atlasId) {
     statements: ss.length,
     kinds,
     skipped: LN.skipped.filter((s) => s.atlas === atlasId).length,
+    open: (LN.open || []).filter((s) => s.atlas === atlasId).length,
   };
 }
 
@@ -112,15 +114,19 @@ export function itemRows(LN, atlasId, kinds = KIND_ORDER) {
   const rows = new Map();
   for (const s of LN.statements) {
     if (s.atlas !== atlasId || !kinds.includes(s.kind)) continue;
-    const r = rows.get(s.item) || { item: s.item, kind: s.kind, statements: [], files: new Set(), skipped: 0 };
+    const r = rows.get(s.item) || { item: s.item, kind: s.kind, statements: [], files: new Set(), skipped: 0, open: 0 };
     r.statements.push(s);
     r.files.add(s.file);
     rows.set(s.item, r);
   }
-  for (const s of LN.skipped) {
-    if (s.atlas !== atlasId || !kinds.includes(s.kind) || !rows.has(s.item)) continue;
-    rows.get(s.item).skipped += 1;
-  }
+  for (const [list, count] of [
+    [LN.skipped, "skipped"],
+    [LN.open || [], "open"],
+  ])
+    for (const s of list) {
+      if (s.atlas !== atlasId || !kinds.includes(s.kind) || !rows.has(s.item)) continue;
+      rows.get(s.item)[count] += 1;
+    }
   return [...rows.values()].sort(
     (a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.item.localeCompare(b.item),
   );

@@ -245,7 +245,9 @@ class Unexpressible(Exception):
 
 # why an item has no statement, by category (the site's /lean/ page groups the skipped items so)
 SKIP_CATEGORIES: dict[str, str] = {
+    # an open value with no bound to state: counted as open, not as a missing statement (`lean.open_values`)
     "open": "the value is open",
+    "bound": "a bound of the open value is not a term",
     "free_text": "the value is free text, not a term (W067)",
     "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §13.11, §13.19)",
     "completed": "a completed value outside an ℓ-adic statement",
@@ -947,7 +949,7 @@ def _bound(latex: str, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     try:
         t = T.parse(plain, ctx.voc)
     except T.TermError as ex:
-        raise Unexpressible(f"the bound {latex} is not a term", "open") from ex
+        raise Unexpressible(f"the bound {latex} is not a term", "bound") from ex
     return _without_extension(t, ctx, read)
 
 
@@ -957,7 +959,7 @@ def _without_extension(
     n = len(ctx.exts)
     g = read(t, ctx)
     if len(ctx.exts) != n:
-        raise Unexpressible("an extension in a bound", "open")
+        raise Unexpressible("an extension in a bound", "bound")
     return g
 
 

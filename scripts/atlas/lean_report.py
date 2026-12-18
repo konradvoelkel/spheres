@@ -1,7 +1,8 @@
 """What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.4).
 
 Computed by the same code that writes the stubs (`lean.inventory`): every statement with its item,
-file and the placeholders it needs, every item without a statement with the reason, the
+file and the placeholders it needs, every item without a statement with the reason (`skipped`; an
+open value without a bound is listed apart, as `open`: there is nothing to state), the
 placeholders of `Core.lean` ranked by the number of statements that need them, and the toolchain.
 
 Which placeholders a statement needs is read off the statement that `lean.py` generated (the names
@@ -347,6 +348,18 @@ def _companions(
     ]
 
 
+def _skip_row(s: L.Skip) -> dict[str, Any]:
+    """An item without a statement, as the pages show it."""
+    return {
+        "key": s.key,
+        "item": s.item,
+        "kind": s.item_kind,
+        "atlas": s.atlas,
+        "reason": s.reason,
+        "category": s.category,
+    }
+
+
 def _count(rows: Iterable[dict[str, Any]], key: str) -> dict[str, int]:
     """How many rows have each value of `key`, the most frequent first."""
     n = Counter(r[key] for r in rows)
@@ -390,24 +403,17 @@ def report(
     adapter = adapter_decls(_read(lean_dir / ADAPTER))
     statements = _statements(blocks, lean_dir, needs, Uses(adapter), audited)
     used = {name for s in statements for name in s["uses"]}
-    skips = [
-        {
-            "key": s.key,
-            "item": s.item,
-            "kind": s.item_kind,
-            "atlas": s.atlas,
-            "reason": s.reason,
-            "category": s.category,
-        }
-        for s in skipped
-    ]
+    skips = [_skip_row(s) for s in L.missing(skipped)]
+    open_rows = [_skip_row(s) for s in L.open_values(skipped)]
     with_ph = sum(1 for s in statements if s["needs"])
     return {
         "toolchain": toolchain(lean_dir),
         "audited": bool(audited),
         "summary": {
             "statements": len(statements),
+            # items whose statement is missing; the open values are counted apart
             "skipped": len(skips),
+            "open": len(open_rows),
             "with_placeholders": with_ph,
             "mathlib_only": len(statements) - with_ph,
             "by_atlas": _count(statements, "atlas"),
@@ -419,7 +425,7 @@ def report(
         },
         "categories": {
             c: LT.SKIP_CATEGORIES[c]
-            for c in sorted({s.category for s in skipped})
+            for c in sorted({s["category"] for s in skips})
         },
         "placeholders": _placeholders(phs, needs, statements),
         # the adapter's declarations that some statement uses, in file order
@@ -435,6 +441,8 @@ def report(
         },
         "statements": statements,
         "skipped": skips,
+        # open values without a bound: nothing to state, so not among the skipped
+        "open": open_rows,
         # placeholder-free statements of the values, on TauCeti's definitions (SPEC §5.6)
         "companions": _companions(
             lean_dir,
