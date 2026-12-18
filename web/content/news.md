@@ -12,11 +12,15 @@ The first public version of the Atlas of Spheres, with a DOI. Until it is out, t
 
 What the first release will contain, counted on this build:
 
-- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
+- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale, and the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [dissent](/dissent/): misprints and disagreements in the literature, with what the atlas enters;
-- the first [proofs in Lean](/lean/), of classical and $C_2$-equivariant values;
+- the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
+
+## v0.7.0 — 18 December 2026, a preview
+
+The seventh tagged version. Four new atlases, of the groups acting on spheres: the homotopy groups of [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/) and [$\operatorname{Sp}(n)$](/sp/) to degree 23 and further at the prime 2, with Bott's stable groups, the maps to the spheres and the $J$-homomorphism, and those of the [exceptional groups](/exceptional/) $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ as far as the sources go. Long exact sequences are now data: the atlas checks its tables against the EHP sequence and the sequences of the fibrations at every place where three neighbouring groups are known. In [Lean](/lean/), 130 statements are proved, after 39 in v0.6.0. Among them are Freudenthal's suspension theorem, the first stem $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$, the splitting of the homotopy groups of $S^4$ and $S^8$ by the Hopf fibrations, the stable groups of $\operatorname{SU}$, $\operatorname{SO}$ and $\operatorname{Sp}$ in low degrees, the suspension theorem over $C_2$ with the stems it reaches, and the first motivic values, the homotopy sheaves of $\mathbb{G}_m$ over every field. The exceptional groups are defined in Lean, so every cell of their atlas has a statement. A new page shows the [progress](/progress/) of every atlas towards its goal, and this page starts with the graph of the proofs.
 
 ## v0.6.0 — 17 December 2026, a preview
 

@@ -5,7 +5,7 @@
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## The plan from here (detailed 2026-12-18; nothing of it is started)
+## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is ordered)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
 architecture that has to come first; for proofs at the level of generality at which the different homotopy theories can share them, close to
@@ -282,8 +282,8 @@ Everything else is independent.
 
 ### 9. Waves
 
-- **Wave 0** (one session): A1, A2. A full check, a report.
-- **Wave 1** (five sessions recommended, up to seven possible): A3 (G), A4 (U), A5 (C), A6 (K), and L0 (L), which needs nothing of the others. E1 (E) and
+- **Wave 0** (one session): A1, A2. A full check, a report. **Done 2026-12-18**, on `main` and released as `v0.7.0`.
+- **Wave 1** (five sessions, ordered by Konrad on 2026-12-18; the trunk is the integrator's branch): A3 (G), A4 (U), A5 (C), A6 (K), and L0 (L), which needs nothing of the others. E1 (E) and
   M1 (M) can start at the same time if the budget allows; otherwise they open wave 2. Ends with the pilot page of the first stem in front of Konrad, and 34 items without a statement.
 - **Wave 2**: C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
   each merge, U2.
@@ -526,10 +526,9 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
 
 ### Open with the plan from here
 
-1. **Start wave 0** (the pin, then the folders and the interface files)? Both are in the plan because of decisions 2 and 11 and the parallel work; the
-   move of the files touches every hand-written file and every path in the notes. Recommended: yes.
-2. **How many sessions at once** in wave 1: each is a session on Fable for the length of its packages. Recommended: five (G, U, C, K, L); E and M from
-   wave 2.
+Points 1 and 2 are decided (Konrad, 2026-12-18): wave 0 was started and is done; wave 1 runs with five sessions side by side, each in its own
+worktree and on its own branch (G, U, C, K, L; E and M from wave 2), after `v0.7.0`. Open:
+
 3. **The page "Proof" on the public site**: a new page type, linked from every proved item. Recommended: decide on the pilot (A4), which shows one page.
 4. **LeanArchitect as a dependency**, if it builds on our toolchain, or our own exporter. A dependency must follow TauCeti's version of Lean at every
    raise of the pin. Recommended: our own exporter unless the pilot shows a clear gain.

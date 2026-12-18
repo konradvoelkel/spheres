@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — v0.7.0: the groups acting on spheres, exact sequences, 130 proofs in Lean
+
+- The release of what stands below down to `v0.6.0`; the entry for readers is on `/news/`. It is the state before several sessions work on the
+  Lean track at once (`research/lean-track-plan.md`, wave 1).
+
 ## 2026-12-18 — Lean: the files by area, the notions by atlas
 
 - The 216 hand-written theory files moved from one flat folder into `lean/AtlasOfSpheres/Theory/<Area>/` (eleven areas; `lean/README.md` lists them by
