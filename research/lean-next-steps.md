@@ -4,7 +4,7 @@
 > (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (2026-12-18): 3,370 statements, all on definitions; 111 proved (51 classical, 23 about the groups, 33 over `C₂`, 4 motivic); 66 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
+State (2026-12-18): 3,371 statements, all on definitions; 111 proved (51 classical, 23 about the groups, 33 over `C₂`, 4 motivic); 65 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
 
 > **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
 > the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
@@ -16,7 +16,7 @@ State (2026-12-18): 3,370 statements, all on definitions; 111 proved (51 classic
 >    the range, onto up to its edge" (`EquivariantStableRange.lean`); what these two need is in `lean-track-plan.md`, T5.
 > 3. **The two Adams rules** `j_so_injective/surjective` (`jHomStable`; compatibility of `jHom` with the block embeddings, sign choice is Konrad's, §7.2 of `lean-refactoring.md`).
 > 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
-> 5. 66 motivic atlas items still have no statement (M4 is built, and `KMW_naive` of M9, 2026-12-18); the unproved statements are counted in `STATUS.md`.
+> 5. 65 motivic atlas items still have no statement (M4 is built, and `KMW_naive` of M9, 2026-12-18); the unproved statements are counted in `STATUS.md`.
 >
 > The order of work since then is in `research/lean-track-plan.md` (ten milestones T1–T10).
 

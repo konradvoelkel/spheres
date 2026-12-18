@@ -685,3 +685,17 @@ def test_naive_milnor_witt_k_theory_of_a_ring_is_stated() -> None:
         in by["rondigs_z_p_zero_line"].statement
     )
     assert not [s for s in skipped if "KMW_naive" in s.reason]
+
+
+def test_a_uniform_bound_quantifies_the_base_after_the_number() -> None:
+    """`bound: unnamed` over a family of bases: one N for all of them, depending on the indices only."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    (b,) = [x for x in blocks if x.key == "aery_uniform_torsion_bound"]
+    assert "k" not in b.binders.split()
+    assert "(k : " not in b.binders
+    assert b.statement.startswith(
+        "∃ N : ℕ, 0 < N ∧ ∀ (k : Type*) [Field k] [PerfectField k], N • "
+    )
+    assert b.statement.endswith(
+        "(AbSheaf.tensor (StablePi k s w) (Localization.Away (ringExpChar k : ℤ))) = 0"
+    )

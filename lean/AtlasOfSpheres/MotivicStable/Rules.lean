@@ -81,4 +81,14 @@ theorem oro_vanishing_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k �
   sorry
 -- ATLAS-STUB-END: oro_vanishing_fq
 
+-- ATLAS-STUB-BEGIN: aery_uniform_torsion_bound  sha256:59e77b3ac28254bc
+/-- Atlas exponent rule `aery_uniform_torsion_bound`: The higher motivic stems are torsion, with a bound that does not depend on the field.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: an exponent bound. See https://spheres.konradvoelkel.com/motivic-stable/r/aery_uniform_torsion_bound/ -/
+theorem aery_uniform_torsion_bound (s w : ℤ) (h : s - w ≥ 1 ∧ w ≥ 1) :
+    ∃ N : ℕ, 0 < N ∧ ∀ (k : Type*) [Field k] [PerfectField k], N • CategoryTheory.CategoryStruct.id (AbSheaf.tensor (StablePi k s w) (Localization.Away (ringExpChar k : ℤ))) = 0 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aery_uniform_torsion_bound
+
 end AtlasOfSpheres.MotivicStable

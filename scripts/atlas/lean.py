@@ -372,9 +372,21 @@ def family_block(dom: Domain, f: Family, symbols: Symbols) -> Block:
     )
 
 
+def uniform_bound_statement(lhs: str, level: str, base: str) -> str:
+    """SPEC §2.4.1, `bound: unnamed`: one positive number, the same for every base, kills the cell. The
+    base is quantified after the number; the indices the number may depend on stay outside. A sheaf is
+    killed when the multiple of its identity is zero."""
+    kills = (
+        f"N • CategoryTheory.CategoryStruct.id ({lhs}) = 0"
+        if level == "sheaf"
+        else f"∀ x : {lhs}, N • x = 0"
+    )
+    return f"∃ N : ℕ, 0 < N ∧ ∀ {base}, {kills}"
+
+
 def exponent_statement(lhs: str, ex: Mapping[str, Any], ctx: Ctx) -> str:
     """SPEC §2.4.1: p^e kills the p-primary torsion of the cell, for the primes `prime` names
-    (a prime, `odd` or `all`). An unnamed bound (`bound: unnamed`) has no rendering yet."""
+    (a prime, `odd` or `all`). An unnamed bound (`bound: unnamed`) is `uniform_bound_statement`."""
     if ex.get("bound") == "unnamed" or "power" not in ex:
         raise Unexpressible(
             "an exponent bound that names no number has no rendering yet",
@@ -434,20 +446,38 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
     kind = atlas.kind
     level = r.level or levels_of(kind)[0]
     ctx, binder = _ctx(dom, r.base.id, symbols)
-    if level == "sheaf" and r.kind in ("exponent", "direct_sum"):
+    # a bound that names no number but holds for every base at once (`bound: unnamed`)
+    uniform = (
+        r.kind == "exponent"
+        and (r.exponent or {}).get("bound") == "unnamed"
+        and bool(binder)
+    )
+    if (
+        level == "sheaf"
+        and r.kind in ("exponent", "direct_sum")
+        and not uniform
+    ):
         raise Unexpressible(
             f"an {r.kind} rule at sheaf level has no rendering yet", r.kind
         )
     _localized(dom, r, ctx)
-    if ctx.loc and not (ctx.tensor and r.kind == "vanishing"):
+    if ctx.loc and not (ctx.tensor and (r.kind == "vanishing" or uniform)):
         raise Unexpressible(
             "a localized rule has no rendering yet", "localized"
         )
+    requires = r.base.requires
     if r.kind in RULE_VALUE:
         names, t, s = quantify(kind, r.where, ctx)
         lhs, comm = cell(kind, level, t, s, ctx)
         lhs = localize(lhs, comm, kind, s, ctx, level)
-        if r.kind == "exponent":
+        if uniform:
+            # the base and what it requires move behind the number
+            inner = _binders(
+                binder, requires, (), replace(ctx, facts=[], hyps=[], insts=[])
+            )
+            statement = uniform_bound_statement(lhs, level, inner)
+            binder, requires = "", ()
+        elif r.kind == "exponent":
             statement = exponent_statement(lhs, r.exponent or {}, ctx)
         elif r.kind == "direct_sum":
             statement = direct_sum_statement(
@@ -472,7 +502,7 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         namespace=namespace(kind),
         title=f"rules of the {kind} atlas",
         doc=_doc(dom, r, what, value, page),
-        binders=_binders(binder, r.base.requires, names, ctx),
+        binders=_binders(binder, requires, names, ctx),
         statement=statement,
         item=r.id,
         item_kind="rule",

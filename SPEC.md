@@ -350,8 +350,9 @@ part of $\pi_k(S^3)$, $k>3$, $p$ odd; Cohen–Moore–Neisendorfer: $p^n$ for $S
   with the characteristic inverted is not checked. E050: `exponent` missing or on another kind, a power that does not
   compile or is negative in the region, a `prime` that is not one; W052: no cell in the window.
 - Lean (2026-12-07, §5.7): `∀ x : G, (∃ m : ℕ, p ^ m • x = 0) → p ^ e • x = 0`, under `∀ p : ℕ, p.Prime → p ≠ 2 →`
-  for `odd` (without `p ≠ 2` for `all`), quantified over the region like a vanishing rule. An unnamed bound has no
-  statement yet (skip category `exponent`).
+  for `odd` (without `p ≠ 2` for `all`), quantified over the region like a vanishing rule. An unnamed bound over a family of
+  bases (2026-12-18) is `∃ N : ℕ, 0 < N ∧ ∀ (k : Type*) [Field k] …, N • 𝟙 F = 0` for the sheaf `F` of the cell, with the
+  indices outside: the base is quantified after the number. Over one fixed base it has no statement (skip category `exponent`).
 - **Unnamed bound** (2026-12-05). Some sources prove the groups of a region torsion with a bound they do not name
   (Ananyevskiy–Elmanto–Röndigs–Yakerson: one $N(m,w)$, the same for every field, kills $\pi_{s,w}(\mathbb{1})[1/e]$
   for $m,w\geq1$). Such a rule writes `exponent: {bound: unnamed, depends_on: [m, w]}`: no `power`, no single prime

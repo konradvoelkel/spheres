@@ -16,7 +16,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,370 statements; 73 items of the atlas have none, 217 before):
+**Stated, not proved** (3,026 → 3,371 statements; 72 items of the atlas have none, 217 before):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
 - 321 statements of the exceptional atlas, every cell of it: `G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined (`ExceptionalGroups.lean`); the maps are not.
@@ -29,8 +29,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`), and the stabilization is proved bijective for `a < p`,
   where the fixed points decide; that the suspensions are bijective for `p ≤ a ≤ 2p − 2` is not started.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
-- T10: 66 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
+- T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
+  The uniform torsion bound `aery_uniform_torsion_bound` is stated as `∃ N > 0, ∀ k perfect, N • 𝟙 = 0` on the sheaf with the characteristic inverted,
+  for each stem and weight: the field is quantified after the number.
 
 **Decisions waiting for Konrad** (at the end): the cohomological dimension in `cd k ≤ 2` (blocks seven items); to confirm, the statements with the characteristic inverted on
 the groups of sections, the two data edits of notation, `ringChar k ≠ 2` over `F_q`, and the definitions of `G₂` and `F₄`; from before, the orientation of the realization maps.

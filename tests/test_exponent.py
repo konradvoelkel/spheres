@@ -295,7 +295,7 @@ def test_exponent_rule_in_lean() -> None:
     assert b.statement.endswith(
         "(∃ m : ℕ, 3 ^ m • x = 0) → 3 ^ Int.toNat (n - 2) • x = 0"
     )
-    # an unnamed bound has no statement
+    # an unnamed bound over one fixed base has no statement
     d = minimal()
     d["rules"].append(
         exponent_rule(exponent={"bound": "unnamed", "depends_on": ["n"]})

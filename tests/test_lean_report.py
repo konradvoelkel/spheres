@@ -283,8 +283,8 @@ def test_skips_carry_a_category() -> None:
     assert sk["bgi_iso"]["category"] == "qualifier"
     assert sk["rso_second_stem_kernel"]["category"] == "symbol"  # Hmot
     assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
-    # its localization has a rendering since 2026-12-18; a bound that names no number has none
-    assert sk["aery_uniform_torsion_bound"]["category"] == "exponent"
+    # a bound that names no number is stated when it is uniform in the base (2026-12-18)
+    assert "aery_uniform_torsion_bound" not in sk
     # cd k ≤ 2 has no Lean rendering: a requirement is never dropped from a statement
     assert sk["oo_low_dim_first_stem_vanishing"]["category"] == "requirement"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
