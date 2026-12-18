@@ -1,4 +1,5 @@
 import AtlasOfSpheres.Theory.Classical.Freudenthal
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 
 /-!
 # Lifting a class with zero Hurewicz image
@@ -12,7 +13,8 @@ The proof replaces `f` by a fibration `p` and pulls it back along `g`. The fibre
 degrees `1, …, m + 1`, so `H_k(E, p⁻¹(b)) → H_k(B, b)` is an isomorphism for `k ≤ m + 3`
 (`AtlasOfSpheres.FibreHomology.isIso_relMap`), and `H_{m+2}` of the fibre injects into `H_{m+2}` of
 the pullback (`AtlasOfSpheres.FibreHomology.mono_fibre_pullback`). By Hurewicz the same holds for
-`π_{m+2}`, hence the boundary map of the pullback vanishes on the class of the sphere.
+`π_{m+2}`, hence the class of the sphere comes from the total space of the pullback
+(`TauCeti.IsFiberSequence.surjective_map_proj_of_injective_map_incl`).
 -/
 
 noncomputable section
@@ -253,29 +255,23 @@ theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [Top
     have h := congrArg (fun a ↦ (HomotopyGroup.hurewicz (ModuleCat.of ℤ ℤ) (m + 1) a).hom 1) hab
     simp only [HomotopyGroup.hurewicz_map] at h
     exact h
-  let c : HomotopyGroup (Option (Fin (m + 2))) S s :=
-    HomotopyGroup.congrEquiv (finSuccEquiv (m + 2)) (sphereGenLoopClass (m + 3))
-  have hδ : fibrationBoundary hp' e c = (⟦GenLoop.const⟧ : HomotopyGroup (Fin (m + 2)) _ e) := by
-    refine hinj (((mem_range_fibrationBoundary_iff hp').1 ⟨c, rfl⟩).trans ?_)
-    exact ((HomotopyGroup.map_mk _ _ _).trans (congrArg _ (GenLoop.map_const _ _))).symm
-  obtain ⟨a', ha'⟩ := (mem_range_homotopyGroupMap_iff_fibrationBoundary_eq hp').2 hδ
-  let ε := HomotopyGroup.congrEquiv (X := X) (x := x) (finSuccEquiv (m + 2))
-  obtain ⟨a'', ha''⟩ := (hi.map_bijective (Option (Fin (m + 2))) x).2
+  -- the class of the sphere comes from the total space of the base change: the fibre injects into
+  -- it one degree down
+  obtain ⟨a', ha'⟩ := (TopCat.isFiberSequence_fiberι hp' s).surjective_map_proj_of_injective_map_incl
+    (TopCat.Hom.fiberι_apply p' s e) hinj (sphereGenLoopClass (m + 3))
+  obtain ⟨a'', ha''⟩ := (hi.map_bijective (Fin (m + 3)) x).2
     (HomotopyGroup.map (TopCat.pullbackSnd g' p).hom rfl a')
   have hpe : p (MappingPathSpace.incl f x) = y := (DFunLike.congr_fun hcomp x).trans hxy
-  have key : HomotopyGroup.map f hxy a'' = HomotopyGroup.map g hgy c := by
-    have h₁ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Option (Fin (m + 2))) hcomp
-      hpe rfl hxy) a''
-    have h₂ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Option (Fin (m + 2)))
-      (g := p.hom) (f := (TopCat.pullbackSnd g' p).hom) (x := e.val) (z := y)
-      (h := g'.hom.comp p'.hom) (congrArg TopCat.Hom.hom (TopCat.pullbackCone g' p).condition.symm)
-      hpe rfl hgy) a'
-    have h₃ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Option (Fin (m + 2)))
-      (g := g'.hom) (f := p'.hom) (x := e.val) (y := s) (z := y) rfl hgy rfl hgy) a'
-    rw [← h₁, Function.comp_apply, ha'']
-    exact h₂.trans (h₃.symm.trans (congrArg _ ha'))
-  refine ⟨ε.symm a'', (HomotopyGroup.congrEquiv (finSuccEquiv (m + 2))).injective ?_⟩
-  rw [← HomotopyGroup.map_congrEquiv, ← HomotopyGroup.map_congrEquiv]
-  exact (congrArg _ (ε.apply_symm_apply a'')).trans key
+  have h₁ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3)) hcomp
+    hpe rfl hxy) a''
+  have h₂ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3))
+    (g := p.hom) (f := (TopCat.pullbackSnd g' p).hom) (x := e.val) (z := y)
+    (h := g'.hom.comp p'.hom) (congrArg TopCat.Hom.hom (TopCat.pullbackCone g' p).condition.symm)
+    hpe rfl hgy) a'
+  have h₃ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3))
+    (g := g'.hom) (f := p'.hom) (x := e.val) (y := s) (z := y) rfl hgy rfl hgy) a'
+  refine ⟨a'', ?_⟩
+  rw [← h₁, Function.comp_apply, ha'']
+  exact h₂.trans (h₃.symm.trans (congrArg _ ha'))
 
 end AtlasOfSpheres.Freudenthal
