@@ -144,7 +144,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `ExceptionalGroups.lean` | `G₂`, `F₄`, `E₆`, `E₇` and `E₈` as topological groups: the automorphisms of the octonions and of the compact Albert algebra `H₃(𝕆)`, the automorphisms of the complex Albert algebra that preserve the determinant and the Hermitian form, those of Freudenthal's 56-dimensional space that preserve its cross product and its Hermitian form, and those of the Lie algebra `𝔢₈^ℂ` that preserve its Hermitian form; their homotopy groups. The formulas of `E₇` and `E₈` are checked numerically by `numerics/yokota_check.py` (`uv run --with numpy python lean/numerics/yokota_check.py`) |
 | `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
 | `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
-| `TopologicalGroupPi.lean` | The homotopy groups of a topological group at `1` are commutative, the fundamental group included (Eckmann–Hilton with the pointwise product of loops) |
+| `TopologicalGroupPi.lean` | The homotopy groups of an H-space at its unit are commutative, the fundamental group included (Eckmann–Hilton with the pointwise product of loops); as an instance for a topological group at `1` |
 | `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
 | `ClassicalStableGroups.lean` | The stable groups `SU`, `SO`, `Sp` (row `n = ∞`) as colimits of `πᵢ(G(n))` along the block embeddings; the stable range of the maps `πᵢ(G(n)) → πᵢ(G)` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |

@@ -20,8 +20,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   $\mathfrak{e}_8^{\mathbb{C}}$, and that the Hermitian form is positive and invariant under the compact real form. Lean proves only special cases of these.
 - Two more motivic statements, 3,371 in all: the uniform torsion bound of the higher stems (one number for all perfect fields), and the zeroth Milnor–Witt stem over $\mathbb{Z}_{(p)}$, $p>5$, on the naive Milnor–Witt K-theory of the ring
   (`MilnorWittK.degree`).
-- `TopologicalGroupPi.lean`, proved: the homotopy groups of a topological group at $1$ are commutative, $\pi_1$ included. With it the values of
-  $\pi_1(E_6)$ and $\pi_1(E_7)$ at 2 are stated as tensor products.
+- `TopologicalGroupPi.lean`, proved: the homotopy groups of an H-space at its unit are commutative, $\pi_1$ included; so those of a topological group
+  at $1$. With it the values of $\pi_1(E_6)$, $\pi_1(E_7)$, $\pi_1(E_8)$ at 2 are stated as tensor products.
 
 ## 2026-12-18 — Lean: $G_2$ and $F_4$ are defined
 
