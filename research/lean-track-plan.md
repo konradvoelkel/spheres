@@ -6,7 +6,7 @@
 
 ## Report (2026-12-18)
 
-Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
+Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
 **Proved** (61 → 130 statements):
 
@@ -59,7 +59,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   follows in the same way (the square makes `π₅(SO(5)) → π₅(SO(6))` zero). Left in degree 5: `π₅(SO(3))`, `π₅(SO(4))`, `π₅(SO(5))` need `π₅(S³)` (the
   second stem, not proved); `π₅(SO(7)) = π₅(SO(9)) = 0` needs that the boundary `π₆(S⁶) → π₅(SO(6))` is onto. A route for that without unwinding the
   boundary map: `T(x) = r_x r_{e₀} : S⁵ → SO(6)` (two reflections) extends over a hemisphere of `S⁶` in `SO(7)`, so its class dies in `SO(7)`, and
-  `T(x) e₀ = 2⟨x, e₀⟩x − e₀` doubles the angle from `e₀`; what is missing is that this map is the square on `π₅(S⁵)` (degree 2). The rule
+  `T(x) e₀ = 2⟨x, e₀⟩x − e₀` doubles the angle from `e₀`; what is missing is that this map is the square on `π₅(S⁵)` (degree 2). Worked out, not coded: with the base point `b` on the equator (`b ⊥ e₀`) and a
+  generalized loop of `S⁵` at `b` that is symmetric under `t ↦ 1 − t` and the reflection in `e₀`, the composite is the concatenation of two loops that are
+  each bijective off the boundary (generators, by TauCeti's `isIso_hurewicz_of_forall_ne`), and the second is the first up to the reflection and the
+  reversal; that a reflection acts by `−1` is in TauCeti on homology (`reducedSingularHomologyFunctor_map_reflection_unitSphereMap`), not on `π₅`. The rule
   `spin_cover_su_iso` needs the covering `SU(4) → SO(6)` (not built).
 - No cell of the tables is a `p`-local vanishing below the first `p`-torsion (stem `< 2p − 3`): the `p`-primary tables start at stem 20. So that half of
   T7 would prove no cell.
