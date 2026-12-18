@@ -112,14 +112,17 @@ def toSO [NeZero n] (x : ColSphere n) : SO (1 + n) :=
   ⟨s.mat x, mem_specialOrthogonalGroup_iff.2
     ⟨(mem_orthogonalGroup_iff _ _).2 (s.mul_transpose x), s.det_mat x⟩⟩
 
+/-- The section is continuous as a map to `SO(1 + n)`. -/
 theorem continuous_toSO [NeZero n] : Continuous s.toSO := s.continuous_mat.subtype_mk _
 
+/-- The matrix of the section at `x` has first column `x`. -/
 theorem sphereMap_toSO [NeZero n] (x : ColSphere n) :
     specialOrthogonalSphereMap n (s.toSO x) = x := by
   apply Subtype.ext
   rw [coe_specialOrthogonalSphereMap]
   exact congrArg (WithLp.toLp 2) (s.col_zero x)
 
+/-- The section is the unit matrix at the base point. -/
 theorem toSO_one [NeZero n] : s.toSO (specialOrthogonalSphereMap n 1) = 1 := Subtype.ext s.mat_one
 
 /-- The evaluation map is determined on products by its value on the second factor. -/
@@ -130,6 +133,8 @@ theorem sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
   apply WithLp.ofLp_injective
   rw [ofLp_specialOrthogonalSphereMap_mul, ofLp_specialOrthogonalSphereMap_mul, h]
 
+/-- Multiplying `A` by the inverse of the section at its first column gives a matrix of the
+fibre over the base point. -/
 theorem sphereMap_inv_mul [NeZero n] (A : SO (1 + n)) :
     specialOrthogonalSphereMap n ((s.toSO (specialOrthogonalSphereMap n A))⁻¹ * A) =
       specialOrthogonalSphereMap n 1 := by
@@ -159,6 +164,7 @@ noncomputable def splittingHomeomorph [NeZero n] : SO (1 + n) ≃ₜ ColSphere n
     (continuous_subtypeVal.comp
       ((specialOrthogonalSphereFiberHomeomorph n).continuous.comp continuous_snd))
 
+/-- The splitting sends the unit matrix to the base point of the product. -/
 theorem splittingHomeomorph_one [NeZero n] :
     s.splittingHomeomorph 1 = (specialOrthogonalSphereMap n 1, 1) := by
   refine Prod.ext rfl ?_
@@ -178,6 +184,7 @@ end ColumnSection
 
 /-! ### The three frames -/
 
+/-- The squares of the coordinates of a point of the sphere sum to `1`. -/
 theorem sum_sq_colSphere (x : ColSphere n) : ∑ i, x.1.ofLp i ^ 2 = 1 := by
   have h : ‖x.1‖ = 1 := by simp
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one] at h
@@ -188,6 +195,7 @@ def complexMat (x : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![x 0, -x 1;
     x 1, x 0]
 
+/-- Multiplication by a complex number of norm `1` is orthogonal. -/
 theorem complexMat_mul_transpose (x : Fin 2 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     complexMat x * (complexMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_two] at h
@@ -217,12 +225,14 @@ def quaternionMat (x : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
     x 2, x 3, x 0, -x 1;
     x 3, -x 2, x 1, x 0]
 
+/-- Left multiplication by a quaternion of norm `1` is orthogonal. -/
 theorem quaternionMat_mul_transpose (x : Fin 4 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     quaternionMat x * (quaternionMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_four] at h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [quaternionMat, Matrix.mul_apply, Fin.sum_univ_succ] <;> first | ring1 | linear_combination h
+    simp [quaternionMat, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+      first | ring1 | linear_combination h
 
 /-- The frame of `S³` by multiplication. -/
 def quaternionSection : ColumnSection 3 where
@@ -250,6 +260,7 @@ def octonionMat (x : Fin 8 → ℝ) : Matrix (Fin 8) (Fin 8) ℝ :=
     x 6, -x 7, -x 4, x 5, x 2, -x 3, x 0, x 1;
     x 7, x 6, -x 5, -x 4, x 3, x 2, -x 1, x 0]
 
+/-- Left multiplication by an octonion of norm `1` is orthogonal. -/
 theorem octonionMat_mul_transpose (x : Fin 8 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     octonionMat x * (octonionMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_eight] at h
@@ -315,6 +326,7 @@ section Values
 
 open TauCeti
 
+/-- `π₃(S³) ≅ ℤ`. -/
 theorem spherePi_three_three : Nonempty (Additive (SpherePi 3 3) ≃+ ℤ) := spherePi_self 1
 
 /-- `π₃(SU(n)) ≅ ℤ` for `n ≥ 2`. -/
@@ -361,8 +373,8 @@ theorem soPi_two (i : ℕ) [NeZero i] :
 theorem soPi_four {i : ℕ} [NeZero i] (hi : 2 ≤ i) : Nonempty
     (Additive (SOPi 4 i) ≃+ Additive (SpherePi 3 i) × Additive (SpherePi 3 i)) := by
   obtain ⟨e⟩ := soPi_three hi
-  exact ⟨((quaternionSection.splittingMulEquiv i).toAdditive.trans (AddEquiv.prodAdditive _ _)).trans
-    ((spherePiMove (n := 3) _).toAdditive.prodCongr e)⟩
+  exact ⟨((quaternionSection.splittingMulEquiv i).toAdditive.trans
+    (AddEquiv.prodAdditive _ _)).trans ((spherePiMove (n := 3) _).toAdditive.prodCongr e)⟩
 
 /-- `πᵢ(SO(8)) ≅ πᵢ(SO(7)) × πᵢ(S⁷)`. -/
 theorem soPi_eight (i : ℕ) [NeZero i] : Nonempty
