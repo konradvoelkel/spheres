@@ -63,9 +63,9 @@ The special unitary groups over a commutative $K$ are in
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §23 (the
-  characteristic map of the bundle $O(n+1) \to S^n$ as $x \mapsto r_x r_{e}$ and the boundary of
-  the generator): not read for this file; the lift used here was written down directly.
+* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951: named for the
+  characteristic map of the bundle $O(n+1) \to S^n$; not read for this file, the lift used here
+  was written down directly.
 -/
 
 @[expose] public section

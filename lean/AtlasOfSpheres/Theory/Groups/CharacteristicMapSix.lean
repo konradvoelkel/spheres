@@ -37,7 +37,7 @@ $\pi_5(SO(n)) = 0$ for $n \ge 7$.
   values $\pi_5(SO(7)) = \pi_5(SO(9)) = 0$ are entries of the atlas (`mimura_1967_so`), checked
   there (`docs/VERIFICATION.md`); not read again for this file.
 * The proof is the classical one through the characteristic map (N. Steenrod, *The Topology of
-  Fibre Bundles*, Princeton University Press, 1951, §23: not read).
+  Fibre Bundles*, Princeton University Press, 1951: not read).
 -/
 
 noncomputable section

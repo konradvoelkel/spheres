@@ -39,7 +39,7 @@ differs by a reindexing of the source (`TauCeti.IsFiberSequence.boundaryOf_congr
 ## References
 
 No source was read for this file; the statement is the definition of the boundary map, as in
-A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 4.41 (not read).
+A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002 (not read).
 -/
 
 @[expose] public section

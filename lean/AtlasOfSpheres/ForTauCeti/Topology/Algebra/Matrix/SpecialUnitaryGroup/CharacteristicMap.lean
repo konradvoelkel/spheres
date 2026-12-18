@@ -44,8 +44,8 @@ file for the unitary groups; what is said there about the generator holds here a
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §23: not read
-  for this file.
+* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951: named for the
+  characteristic map; not read for this file.
 -/
 
 @[expose] public section

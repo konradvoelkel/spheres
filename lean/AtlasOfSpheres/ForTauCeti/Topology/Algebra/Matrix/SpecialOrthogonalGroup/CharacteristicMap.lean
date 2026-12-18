@@ -41,8 +41,8 @@ is not here: there the first column of $r_x r_w$ is $e_0 - 2 \bar{x}_0 x$, of de
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §23: not read
-  for this file.
+* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951: named for the
+  characteristic map; not read for this file.
 -/
 
 @[expose] public section

@@ -70,9 +70,9 @@ degree is $0$ in any case.
 
 ## References
 
-No source was read for this file. The fact is classical: N. Steenrod, *The Topology of Fibre
-Bundles*, Princeton University Press, 1951, §23 (the characteristic map of $SO(m+1) \to S^m$ and
-the degree of its first column), not read.
+No source was read for this file. The fact is classical; a textbook that treats the
+characteristic map of $SO(m+1) \to S^m$ is N. Steenrod, *The Topology of Fibre Bundles*,
+Princeton University Press, 1951 (not read).
 -/
 
 @[expose] public section
