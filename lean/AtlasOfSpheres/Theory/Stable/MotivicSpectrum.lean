@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
+import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 import Mathlib.CategoryTheory.Localization.Construction
 
 /-!
@@ -24,6 +25,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   `motivicStablePi_eq_stablePi_sphere`: `π_{s,w}(𝟙)` of `MotivicStable.lean` is its homotopy
   sheaf, by definition. The suspension spectrum of a pointed space is
   `SequentialSpectrum.suspension`.
+* `MotSpectrumOn.stablePi.isIso_ι`: **stabilization**, if the suspension maps of the sheaves are
+  isomorphisms from a term of the sequence on, that term is `π_{s,w}(E)` (the general statement
+  about a sequence that is constant from some index on,
+  `ForTauCeti/CategoryTheory/Limits/Constructions/EventuallyConstant.lean`).
 * `MotSpectrumOn.piIsomorphisms S`: the maps of spectra that induce isomorphisms of all
   `π_{s,w}`.
 * `MotSpectrumOn.SH S`: **the stable motivic homotopy category**, defined as the localization of
@@ -103,6 +108,18 @@ def stablePi.ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ) :
       E.stablePi s w :=
   colimit.ι (E.piSequence (stablePiStart s w) (stablePiDegree s w) (stablePiWeight s w) ⋙
     abSheafifyFunctor S) n
+
+/-- **Stabilization for a motivic spectrum**: if the suspension maps of the sheaves
+`π_{s+2M,w+M}(E_M)` are isomorphisms from the `n`-th term of the sequence on, the `n`-th term is
+`π_{s,w}(E)`: the inclusion into the colimit is an isomorphism
+(`Functor.isIso_ι_of_isIso_map_succ`). -/
+theorem stablePi.isIso_ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ)
+    (h : ∀ j, n ≤ j → IsIso ((abSheafifyFunctor S).map (motivicSuspension
+      (E.σ (stablePiStart s w + j)) (stablePiDegree s w + j) (stablePiWeight s w + j)))) :
+    IsIso (stablePi.ι E s w n) :=
+  Functor.isIso_ι_of_isIso_map_succ (colimit.isColimit _) fun j hj ↦ by
+    have := h j hj
+    exact (congrArg (abSheafifyFunctor S).map (Functor.ofSequence_map_homOfLE_succ _ j)).symm ▸ this
 
 variable (S) in
 /-- **The motivic sphere spectrum** `𝟙 = (S^{0,0}, S^{2,1}, S^{4,2}, …)` over `S`, with the
