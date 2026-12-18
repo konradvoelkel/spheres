@@ -47,6 +47,7 @@ authors ──crawl──▶ papers: new ──triage──▶ triaged ──sta
 | cache (`seeds.yaml: cache`, a local directory with room; the path is in `CLAUDE.local.md`) | PDFs and extracted text, with SHA-256 in the state | `scripts/lit.py` only |
 
 Progress is not written by hand anywhere: `uv run python scripts/lit.py status` computes it from the state.
+The site shows three of these counts (papers considered, sorted, read in full) on the home page, `/about/` and `/refs/`; after a session, `uv run python scripts/literature_numbers.py` writes them to the tracked `web/literature-numbers.json`, and nothing else of the state leaves this machine.
 
 ### The PDF library
 

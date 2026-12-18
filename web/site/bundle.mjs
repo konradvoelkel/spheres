@@ -101,3 +101,6 @@ export const EFFORTS = B.efforts || [];
 // not a page, temporary, not part of the data package); written by scripts/reading_list.py, shown only if present.
 export const READING_LIST_FILE = join(ROOT, "web/contribute/reading-list.json");
 export const READING_LIST = !existsSync(READING_LIST_FILE) ? null : JSON.parse(readFileSync(READING_LIST_FILE, "utf8"));
+
+// How much literature stands behind the atlas: the literature campaign's counts (scripts/literature_numbers.py).
+export const LIT_NUMBERS = JSON.parse(readFileSync(join(ROOT, "web/literature-numbers.json"), "utf8"));

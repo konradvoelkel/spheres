@@ -2,7 +2,7 @@
 import { esc, inline } from "../../lib/md.mjs";
 import { isGroupAtlas } from "../../lib/signs.mjs";
 import { env, ORIGIN, SITE } from "../config.mjs";
-import { ATLAS_ORDER, atlases, B, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
+import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
 import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { defaultPage, valuesIn } from "../console.mjs";
@@ -116,8 +116,9 @@ page("/", {
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
     // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
-    '<p class="lede">I built it with Claude, which read more than 4,000 research papers and wrote down each value ' +
-    "together with its source. Because the theories are related, a group known in one of them often determines a " +
+    '<p class="lede">I built it with Claude, which went through ' +
+    `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them in full and wrote down ` +
+    "each value together with its source. Because the theories are related, a group known in one of them often determines a " +
     "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +
     "still unknown. Nearly every group is also stated in Lean" +
     // a build without the Lean audit knows no proofs: leave the count out rather than print 0
