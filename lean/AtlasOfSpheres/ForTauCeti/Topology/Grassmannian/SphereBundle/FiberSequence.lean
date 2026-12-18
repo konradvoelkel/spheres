@@ -77,7 +77,7 @@ variable {n}
 
 /-- The boundary map of the fibre sequence `SO(n) → SO(1 + n) → Sⁿ` is TauCeti's boundary map of
 the sphere bundle, after reindexing the cube `I^M` by `Option N`. -/
-theorem boundaryOf_specialOrthogonalSphereMap {M N : Type*} [Finite N] (c : M ≃ Option N)
+lemma boundaryOf_specialOrthogonalSphereMap {M N : Type*} [Finite N] (c : M ≃ Option N)
     (a : HomotopyGroup M (sphere (0 : EuclideanSpace ℝ (Fin (1 + n))) 1)
       (specialOrthogonalSphereMap n 1)) :
     (isFiberSequence_specialOrthogonalSphereMap n).boundaryOf c 1 a =
@@ -132,7 +132,7 @@ variable {𝕜 n}
 /-- The boundary map of the fibre sequence `SU(n) → SU(1 + n) → S` is TauCeti's boundary map of
 the Serre fibration `A ↦ A e₀`, read in `SU(n)` through the block embedding, after reindexing the
 cube `I^M` by `Option N`. -/
-theorem boundaryOf_specialUnitarySphereMap {M N : Type*} [Finite N] (c : M ≃ Option N)
+lemma boundaryOf_specialUnitarySphereMap {M N : Type*} [Finite N] (c : M ≃ Option N)
     (a : HomotopyGroup M (sphere (0 : EuclideanSpace 𝕜 (Fin (1 + n))) 1)
       (specialUnitarySphereMap n 1)) :
     (isFiberSequence_specialUnitarySphereMap 𝕜 n).boundaryOf c 1 a =

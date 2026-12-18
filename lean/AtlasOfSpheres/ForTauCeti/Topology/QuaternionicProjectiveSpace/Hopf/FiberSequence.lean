@@ -57,7 +57,7 @@ theorem isFiberSequence_hopf :
 
 /-- The boundary map of the quaternionic Hopf fibre sequence is TauCeti's boundary map of the Hopf
 fibration, after reindexing the cube `I^M` by `Option N`. -/
-theorem boundaryOf_hopf {M N : Type*} [Finite N] (c : M ≃ Option N)
+lemma boundaryOf_hopf {M N : Type*} [Finite N] (c : M ≃ Option N)
     (a : HomotopyGroup M (QuaternionicProjectiveSpace n) (mk n v)) :
     (isFiberSequence_hopf v).boundaryOf c 1 a =
       hopfBoundary v N (HomotopyGroup.congrEquiv c a) := by

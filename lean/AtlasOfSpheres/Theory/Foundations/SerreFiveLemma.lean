@@ -14,15 +14,9 @@ weak homotopy equivalence (in the application: the identity), if for every `b` t
 ## Generality
 
 This is the case of a weak homotopy equivalence `g` of TauCeti's
-`TauCeti.TopCat.isNConnected_of_commSq`, which asks only that `g` be `m`-connected; TauCeti has
-it since its version `main-2026-12-17`. Until then this file carried the diagram chase in the two
-long exact sequences. New uses should cite TauCeti's theorem; this one is kept for the plan of the
-theorem of Blakers and Massey, which names it.
-
-## References
-
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 4.41 (the exact
-  sequences) and the five lemma.
+`TauCeti.TopCat.isNConnected_of_commSq`, which asks only that `g` be `m`-connected, and is proved
+from it in one line. No file of the library uses this form; a new use should cite TauCeti's
+theorem.
 -/
 
 open CategoryTheory
