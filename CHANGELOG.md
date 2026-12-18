@@ -18,6 +18,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   §5.5). 77 new statements; every cell of the exceptional atlas has one now. The maps of that atlas stay without a statement.
 - `lean/numerics/yokota_check.py` checks the transcribed formulas of $E_7$ and $E_8$ numerically on random elements: Yokota's Lemma 4.1.1, the Jacobi identity of
   $\mathfrak{e}_8^{\mathbb{C}}$, and that the Hermitian form is positive and invariant under the compact real form. Lean proves only special cases of these.
+  Proved in Lean: Yokota's $\lambda$ is an element of $E_7$ with $\lambda^2=-1$ (his Lemma 4.3.3), the first element of the group that is not a scalar.
 - Two more motivic statements, 3,371 in all: the uniform torsion bound of the higher stems (one number for all perfect fields), and the zeroth Milnor–Witt stem over $\mathbb{Z}_{(p)}$, $p>5$, on the naive Milnor–Witt K-theory of the ring
   (`MilnorWittK.degree`).
 - `TopologicalGroupPi.lean`, proved: the homotopy groups of an H-space at its unit are commutative, $\pi_1$ included; so those of a topological group

@@ -52,7 +52,8 @@ formulas: `P × Q = Q × P` (his Lemma 4.1.1 (1), `freudenthalCross_comm`); his 
 `(P × Q) P − (P × P) Q + ⅜ {P, Q} P = 0`, on the elements with scalar matrices
 (`freudenthalCross_scalar`), and `1 ∨ 1 = 0` (`albertVee_one_one`), which test the coefficients; `P × Q`
 applied to `R` is homogeneous of degree three, so `-1` is in the group (`smul_mem_e7Subgroup`;
-classically `±1` is its centre).
+classically `±1` is its centre); and `λ (X, Y, ξ, η) = (Y, −X, η, −ξ)` is in the group, with `λ² = −1`
+(his Lemma 4.3.3, `freudenthalLambda_mem_e7Subgroup`): an element of order four that is not a scalar.
 
 About `E8`: the bracket is Yokota's Theorem 5.1.1 and the Hermitian form his Definition in §5.5, in the
 form of the proof of his Proposition 5.5.1, `⟨R₁, R₂⟩ = (τλΦ₁λ⁻¹τ, Φ₂)₇ + ⟨P₁, P₂⟩ + ⟨Q₁, Q₂⟩ + 8 r̄₁r₂ +
@@ -61,7 +62,7 @@ from his text and are part of the definition here. First, `𝔢₇^ℂ` is the s
 that contains the `P × Q` and is closed under the commutator; by his Lemma 4.4.3 the `P × Q` span `𝔢₇^ℂ`,
 but that their span is closed is not proved here. Second, the form on `𝔢₇^ℂ` is written with the trace,
 which is defined on all endomorphisms. Checked in Lean: the bracket is alternating (`e8Bracket_self`),
-`(τλ)² = −1` (`freudenthalKappa_freudenthalKappa`), and no scalar other than `1` is in the group
+`(τλ)² = −1` (`freudenthalKappa_freudenthalKappa`), `⟨P, Q⟩ = {τλP, Q}` (`freudenthalHermitian_eq_skew`), and no scalar other than `1` is in the group
 (`eq_one_of_smul_mem_e8Subgroup`; classically the centre of `E₈` is trivial). Not checked in Lean, only
 numerically on random elements (double precision, relative error `1e-15`): the Jacobi identity; that the
 `P × Q` span a space of dimension `133`; that `τλ̃` is an automorphism of the bracket; and that the
@@ -535,6 +536,81 @@ theorem smul_mem_e7Subgroup {ω : ℂˣ} (hω : (ω : ℂ) ^ 2 = 1) :
       Complex.norm_eq_one_of_pow_eq_one hω (by norm_num)]
     simp
 
+/-- Yokota's `λ`, `(X, Y, ξ, η) ↦ (Y, −X, η, −ξ)`, a linear automorphism of Freudenthal's space with
+`λ² = −1`. -/
+noncomputable def freudenthalLambda : FreudenthalSpace ≃ₗ[ℂ] FreudenthalSpace where
+  toFun P := (P.2.1, (-1 : ℂ) • P.1, P.2.2.2, -P.2.2.1)
+  invFun P := ((-1 : ℂ) • P.2.1, P.1, -P.2.2.2, P.2.2.1)
+  map_add' P Q := by
+    refine Prod.ext rfl (Prod.ext ?_ (Prod.ext rfl ?_))
+    · exact smul_add (-1 : ℂ) P.1 Q.1
+    · exact neg_add _ _
+  map_smul' c P := by
+    refine Prod.ext rfl (Prod.ext ?_ (Prod.ext rfl ?_))
+    · exact smul_comm (-1 : ℂ) c P.1
+    · exact (mul_neg _ _).symm
+  left_inv P := by
+    refine Prod.ext ?_ (Prod.ext rfl (Prod.ext ?_ rfl))
+    · change (-1 : ℂ) • (-1 : ℂ) • P.1 = P.1
+      module
+    · exact neg_neg _
+  right_inv P := by
+    refine Prod.ext rfl (Prod.ext ?_ (Prod.ext rfl ?_))
+    · change (-1 : ℂ) • (-1 : ℂ) • P.2.1 = P.2.1
+      module
+    · exact neg_neg _
+
+theorem freudenthalLambda_apply (P : FreudenthalSpace) :
+    freudenthalLambda P = (P.2.1, (-1 : ℂ) • P.1, P.2.2.2, -P.2.2.1) := rfl
+
+theorem freudenthalA_lambda (P Q : FreudenthalSpace) :
+    freudenthalA (freudenthalLambda P) (freudenthalLambda Q) = (-1 : ℂ) • freudenthalB P Q := by
+  simp only [freudenthalA, freudenthalB, freudenthalLambda_apply, albertCross_smul_left,
+    albertCross_smul_right]
+  module
+
+theorem freudenthalB_lambda (P Q : FreudenthalSpace) :
+    freudenthalB (freudenthalLambda P) (freudenthalLambda Q) = (-1 : ℂ) • freudenthalA P Q := by
+  simp only [freudenthalA, freudenthalB, freudenthalLambda_apply]
+  module
+
+theorem freudenthalNu_lambda (P Q : FreudenthalSpace) :
+    freudenthalNu (freudenthalLambda P) (freudenthalLambda Q) = -freudenthalNu P Q := by
+  simp only [freudenthalNu, freudenthalLambda_apply, albertForm_smul_right]
+  rw [albertForm_comm P.2.1 Q.1, albertForm_comm Q.2.1 P.1]
+  ring
+
+/-- `λ (P × Q) λ⁻¹ = λP × λQ` (Yokota, Lemma 4.3.3 (1)). -/
+theorem freudenthalLambda_cross (P Q R : FreudenthalSpace) :
+    freudenthalLambda (freudenthalCross P Q R) =
+      freudenthalCross (freudenthalLambda P) (freudenthalLambda Q) (freudenthalLambda R) := by
+  simp only [freudenthalCross, freudenthalA_lambda, freudenthalB_lambda, freudenthalNu_lambda]
+  simp only [freudenthalLambda_apply, albertCross_smul_left, albertCross_smul_right,
+    albertForm_smul_left, albertForm_smul_right, Prod.mk.injEq]
+  have v1 : ∀ A B X : CompactAlbertAlgebra ℂ,
+      albertVee A ((-1 : ℂ) • B) X = (-1 : ℂ) • albertVee A B X := fun A B X => by
+    simpa using albertVee_smul 1 (-1) 1 A B X
+  have v2 : ∀ A B X : CompactAlbertAlgebra ℂ,
+      albertVee ((-1 : ℂ) • A) B ((-1 : ℂ) • X) = albertVee A B X := fun A B X => by
+    simpa using albertVee_smul (-1) 1 (-1) A B X
+  simp only [v1, v2]
+  refine ⟨by module, by module, by ring, by ring⟩
+
+theorem freudenthalHermitian_lambda (P Q : FreudenthalSpace) :
+    freudenthalHermitian (freudenthalLambda P) (freudenthalLambda Q) = freudenthalHermitian P Q := by
+  simp only [freudenthalHermitian, freudenthalLambda_apply, albertHermitian_smul_left,
+    albertHermitian_smul_right, map_neg, map_one]
+  ring
+
+/-- **`λ` is an element of `E₇`** (Yokota, Lemma 4.3.3). -/
+theorem freudenthalLambda_mem_e7Subgroup : freudenthalLambda ∈ e7Subgroup :=
+  ⟨freudenthalLambda_cross, freudenthalHermitian_lambda⟩
+
+/-- `λ² = −1`: the square of `λ` is the central element `−1` of `E₇`. -/
+theorem freudenthalLambda_freudenthalLambda (P : FreudenthalSpace) :
+    freudenthalLambda (freudenthalLambda P) = (-1 : ℂ) • P := by
+  refine Prod.ext rfl (Prod.ext rfl (Prod.ext ?_ ?_)) <;> simp [freudenthalLambda_apply]
+
 /-- The compact, simply connected group `E₇`. -/
 def E7 : Type := e7Subgroup
 
@@ -655,6 +731,15 @@ theorem freudenthalKappa_freudenthalKappa (P : FreudenthalSpace) :
   simp only [freudenthalKappa, albertConj_smul, albertConj_albertConj, map_neg, map_one,
     Complex.conj_conj]
   refine Prod.ext rfl (Prod.ext rfl (Prod.ext ?_ ?_)) <;> simp
+
+/-- `⟨P, Q⟩ = {τλP, Q}` (Yokota, Lemma 4.3.3 (2)): the Hermitian form of Freudenthal's space is its
+skew-symmetric form twisted by `τλ`. -/
+theorem freudenthalHermitian_eq_skew (P Q : FreudenthalSpace) :
+    freudenthalHermitian P Q = freudenthalSkew (freudenthalKappa P) Q := by
+  simp only [freudenthalHermitian, freudenthalSkew, freudenthalKappa]
+  rw [albertForm_smul_right, albertForm_comm Q.1]
+  simp only [albertHermitian, albertForm]
+  ring
 
 /-- `Φ ↦ τλ ∘ Φ ∘ τλ`, the negative of the conjugate `τλ Φ (τλ)⁻¹`. On `𝔢₇^ℂ` it is the adjoint
 for the Hermitian form of Freudenthal's space. -/
