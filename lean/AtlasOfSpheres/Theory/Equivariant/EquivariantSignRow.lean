@@ -1,6 +1,41 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
 import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
 
+/-!
+# The row `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ`
+
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+## Main results
+
+* `c2Underlying_smul`: on the underlying sphere of `S^{p,1}` the generator of `C₂` is the
+  reflection `flipFirst` in one coordinate, of determinant `-1` (`det_flipFirst`).
+* `c2UnderlyingHom_signFiberMap`: **the underlying class of the image of `γ ∈ π_p(Sᵖ)` under the
+  inclusion of the fibre `π_{p-1}(Ω S^{p,1}) → π^{C₂}_{p,1}(S^{p,1})` is the square of `γ`.** It is
+  `[Γ] · (τ_* [Γ])⁻¹` (`underlying_signFiberMap`), and a reflection of `Sᵖ` acts on `π_p(Sᵖ)` by
+  the inverse (`SphereReflection.lean`).
+* `c2FixedPoints_eq_one_iff`: exactness at `π^{C₂}_{p,1}(S^{p,1})`: a class has trivial fixed-point
+  class exactly if it comes from the fibre; `evalSouth_succ_eq_one_iff` is the same for
+  `S^{(b+1)σ}` and any `X` that is connected enough.
+* `c2_row_one`: **`π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` for `p ≥ 4`.** The sequence
+  `0 → π_p(Sᵖ) → π^{C₂}_{p,1}(S^{p,1}) → π_{p-1}(S^{p-1}) → 0` is exact: the first map is injective
+  because its composition with the underlying map is the square on `π_p(Sᵖ) ≅ ℤ`
+  (`injective_of_infinite_order`, `spherePi_sq_eq_one`), the second is onto
+  (`c2FixedPoints_surjective`), and an extension of `ℤ` by `ℤ` is `ℤ × ℤ`
+  (`nonempty_addEquiv_prod_int`).
+
+## Generality
+
+The row is for `C₂` and the spheres `S^{p,1}`. The exactness statements use the fibre sequence of
+`EquivariantFibration.lean` through `mem_range_signFiberMap_iff`, which is derived from
+`TauCeti.IsFiberSequence`.
+
+## References
+
+No source was read for this file.
+-/
+
 open MulAction Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
 

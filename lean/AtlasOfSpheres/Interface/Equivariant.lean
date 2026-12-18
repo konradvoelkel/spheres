@@ -9,6 +9,8 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
 import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableZero
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
+import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
+import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
 
 /-!
 # The notions of the `C₂`-equivariant atlases
