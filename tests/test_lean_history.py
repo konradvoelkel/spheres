@@ -34,9 +34,13 @@ def test_one_line_per_day() -> None:
         *rows,
         {"date": "2026-01-02", "proved": 2, "what": "second"},
     ]
+    # two merges on one day are one point: the label of the day's line is kept, the new one follows it
     assert H.updated(rows, 2, "2026-01-01", "second") == [
-        {"date": "2026-01-01", "proved": 2, "what": "second"}
+        {"date": "2026-01-01", "proved": 2, "what": "first, second"}
     ]
+    assert H.updated(
+        [{"date": "2026-01-01", "proved": 1}], 2, "2026-01-01", "x"
+    ) == [{"date": "2026-01-01", "proved": 2, "what": "x"}]
     assert H.updated(rows, 1, "2026-01-02", "second") == rows
 
 

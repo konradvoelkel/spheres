@@ -43,13 +43,18 @@ def updated(
     rows: list[dict[str, Any]], now: int, today: str, what: str | None = None
 ) -> list[dict[str, Any]]:
     """The history with the number `now`: a new line, or today's line changed; as it is if the number is the last one.
-    `what` is the label of the line that is added or changed (a line that stays keeps its own)."""
+    `what` is the label of the line that is added; a line of today that is changed keeps its label and gets `what`
+    after it (two merges on one day are one point of the graph). A line that stays keeps its own."""
     if rows and rows[-1]["proved"] == now:
         return rows
-    label = {"what": what} if what else {}
     if rows and rows[-1]["date"] == today:
+        both = ", ".join(x for x in (rows[-1].get("what"), what) if x)
+        label = {"what": both} if both else {}
         return [*rows[:-1], {**rows[-1], "proved": now, **label}]
-    return [*rows, {"date": today, "proved": now, **label}]
+    return [
+        *rows,
+        {"date": today, "proved": now, **({"what": what} if what else {})},
+    ]
 
 
 def render(rows: list[dict[str, Any]]) -> str:
