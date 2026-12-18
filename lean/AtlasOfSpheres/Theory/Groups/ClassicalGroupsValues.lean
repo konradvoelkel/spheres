@@ -11,14 +11,18 @@ import TauCeti.Topology.Algebra.Quaternion.Symplectic.SimplyConnected
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data.
 
-* `SU(2) → S³` and `Sp(1) → S³` are homeomorphisms (`bijective_evalSU_two`, `bijective_evalSp_one`).
+* `SO(2) → S¹`, `SU(2) → S³` and `Sp(1) → S³` are bijective and induce isomorphisms of homotopy
+  groups (`bijective_evalSO_two`, `bijective_evalSU_two`, `bijective_evalSp_one`): the fibre of the
+  first column is a point.
 * `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`: multiplication by a unit complex number, quaternion
   or octonion is a section of `SO(n) → S^{n-1}` (`splittingHomeomorph`).
-* `SU(n) → SU(n+1)` is `2n`-connected and `SO(n) → SO(n+1)` is `(n-1)`-connected, from the Serre
-  fibrations over the spheres; so `π₃(SU(n)) ≅ ℤ` for `n ≥ 2`, and `π₂(SO(n)) = 0`.
+* `πᵢ(G(n)) ≅ πᵢ(G(n + 1))` in the stable range (`nonempty_suPi_succ`, `nonempty_soPi_succ`,
+  `nonempty_spPi_succ`), from the connectivity of the block embeddings; so `π₃(SU(n)) ≅ ℤ` for
+  `n ≥ 2`, and `π₂(SO(n)) = 0`.
 
-The inputs are TauCeti's: the fibrations, the long exact sequence, `π₃(S³) ≅ ℤ` and
-`πᵢ(SO(3)) ≅ πᵢ(S³)` for `i ≥ 2`.
+The first and the third item are the statements over `K = ℝ, ℂ, ℍ` of `ClassicalGroups.lean` and
+`ClassicalGroupsEval.lean` at the three algebras. The other inputs are TauCeti's: the frame
+bundle `SO(1 + n) → Sⁿ` of the splittings, `π₃(S³) ≅ ℤ` and `πᵢ(SO(3)) ≅ πᵢ(S³)` for `i ≥ 2`.
 -/
 
 namespace AtlasOfSpheres
@@ -36,86 +40,28 @@ theorem bijective_homotopyGroupMap {X Y N : Type*} [TopologicalSpace X] [Topolog
   (HomotopyGroup.homeomorphEquivOfEq (N := N)
     (Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hf) f.continuous) h).bijective
 
-theorem bijective_evalSUMap_two : Function.Bijective (evalSUMap (n := 2) (d := 3) two_pos rfl) := by
-  constructor
-  · intro A B h
-    have h' := (realCoords coordsComplex (n := 2) (d := 3) rfl).injective (congrArg Subtype.val h)
-    have h0 : A.1 0 1 = B.1 0 1 := congrFun (congrArg WithLp.ofLp h') 0
-    have h1 : A.1 1 1 = B.1 1 1 := congrFun (congrArg WithLp.ofLp h') 1
-    have key (C : SU 2) : star C.1 = C.1.adjugate := by
-      have hC := Matrix.mem_specialUnitaryGroup_iff.1 C.2
-      have h2 := Matrix.mem_unitaryGroup_iff.1 hC.1
-      calc star C.1 = C.1.adjugate * C.1 * star C.1 := by rw [Matrix.adjugate_mul, hC.2]; simp
-        _ = _ := by rw [Matrix.mul_assoc, h2, Matrix.mul_one]
-    have k (C : SU 2) : star (C.1 0 0) = C.1 1 1 ∧ star (C.1 1 0) = - C.1 0 1 := by
-      have := key C
-      rw [Matrix.adjugate_fin_two] at this
-      exact ⟨by simpa using congrFun (congrFun this 0) 0, by simpa using congrFun (congrFun this 0) 1⟩
-    apply Subtype.ext
-    ext i j
-    fin_cases j
-    · fin_cases i
-      · exact star_injective ((k A).1.trans (h1.trans (k B).1.symm))
-      · exact star_injective ((k A).2.trans ((congrArg Neg.neg h0).trans (k B).2.symm))
-    · fin_cases i
-      · exact h0
-      · exact h1
-  · intro x
-    let v := (realCoords coordsComplex (n := 2) (d := 3) rfl).symm x.1
-    have hv : v 0 * star (v 0) + v 1 * star (v 1) = 1 := by
-      have h : ‖v‖ = 1 := by rw [LinearIsometryEquiv.norm_map]; simp
-      rw [PiLp.norm_eq_of_L2, Real.sqrt_eq_one, Fin.sum_univ_two] at h
-      have h' := congrArg (algebraMap ℝ ℂ) h
-      rw [map_add, map_one, ← star_mul_self_complex, ← star_mul_self_complex] at h'
-      rw [mul_comm (v 0), mul_comm (v 1)]
-      exact h'
-    refine ⟨⟨!![star (v 1), v 0; -star (v 0), v 1], ?_⟩, ?_⟩
-    · rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
-      constructor
-      · ext i j
-        fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply] <;>
-          simp at hv <;> first | ring1 | linear_combination hv
-      · rw [Matrix.det_fin_two]
-        simp at hv ⊢
-        linear_combination hv
-    · apply Subtype.ext
-      change realCoords coordsComplex (n := 2) (d := 3) rfl _ = x.1
-      rw [← LinearIsometryEquiv.eq_symm_apply]
-      ext i
-      fin_cases i <;> rfl
+/-- `SU(2) → S³` is bijective: the fibre `SU(1)` of the first column is a point. -/
+theorem bijective_evalSUMap_two : Function.Bijective (evalSUMap (n := 2) (d := 3) two_pos rfl) :=
+  bijective_specialUnitaryEvalMap_two _ _
 
 /-- `πᵢ(SU(2)) → πᵢ(S³)` is an isomorphism. -/
 theorem bijective_evalSU_two (i : ℕ) [NeZero i] :
     Function.Bijective (evalSU 2 3 i two_pos rfl) :=
   bijective_homotopyGroupMap _ bijective_evalSUMap_two (evalSUMap_one _ _)
 
+/-- `SO(2) → S¹` is bijective: the fibre `SO(1)` of the first column is a point. -/
+theorem bijective_evalSOMap_two : Function.Bijective (evalSOMap (n := 2) (d := 1) two_pos rfl) :=
+  bijective_specialUnitaryEvalMap_two _ _
+
+/-- `πᵢ(SO(2)) → πᵢ(S¹)` is an isomorphism. -/
+theorem bijective_evalSO_two (i : ℕ) [NeZero i] :
+    Function.Bijective (evalSO 2 1 i two_pos rfl) :=
+  bijective_homotopyGroupMap _ bijective_evalSOMap_two (evalSOMap_one _ _)
+
+/-- `Sp(1) → S³` is bijective: a unitary quaternionic matrix of size `1` is a unit quaternion. -/
 theorem bijective_evalSpMap_one :
-    Function.Bijective (evalSpMap (n := 1) (d := 3) one_pos rfl) := by
-  constructor
-  · intro A B h
-    have h' := (realCoords coordsQuaternion (n := 1) (d := 3) rfl).injective
-      (congrArg Subtype.val h)
-    apply Subtype.ext
-    ext1 i j
-    rw [Subsingleton.elim j 0]
-    exact congrFun (congrArg WithLp.ofLp h') i
-  · intro x
-    let v := (realCoords coordsQuaternion (n := 1) (d := 3) rfl).symm x.1
-    have hv : ‖v 0‖ = 1 := by
-      have h : ‖v‖ = 1 := by rw [LinearIsometryEquiv.norm_map]; simp
-      rw [PiLp.norm_eq_of_L2, Real.sqrt_eq_one, Fin.sum_univ_one] at h
-      exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h
-    refine ⟨(TauCeti.unitaryMatrixQuaternionUniqueHomeomorphSphere (Fin 1)).symm
-      ⟨v 0, by simpa using hv⟩, ?_⟩
-    apply Subtype.ext
-    change realCoords coordsQuaternion (n := 1) (d := 3) rfl _ = x.1
-    rw [← LinearIsometryEquiv.eq_symm_apply]
-    ext1 i
-    rw [Subsingleton.elim i 0]
-    change ((TauCeti.unitaryMatrixQuaternionUniqueHomeomorphSphere (Fin 1)).symm _).val 0 _ = _
-    rw [TauCeti.coe_unitaryMatrixQuaternionUniqueHomeomorphSphere_symm_apply]
-    rfl
+    Function.Bijective (evalSpMap (n := 1) (d := 3) one_pos rfl) :=
+  bijective_unitaryEvalMap_one _ _
 
 /-- `πᵢ(Sp(1)) → πᵢ(S³)` is an isomorphism. -/
 theorem bijective_evalSp_one (i : ℕ) [NeZero i] :
@@ -166,14 +112,17 @@ def toSO [NeZero n] (x : ColSphere n) : SO (1 + n) :=
   ⟨s.mat x, mem_specialOrthogonalGroup_iff.2
     ⟨(mem_orthogonalGroup_iff _ _).2 (s.mul_transpose x), s.det_mat x⟩⟩
 
+/-- The section is continuous as a map to `SO(1 + n)`. -/
 theorem continuous_toSO [NeZero n] : Continuous s.toSO := s.continuous_mat.subtype_mk _
 
+/-- The matrix of the section at `x` has first column `x`. -/
 theorem sphereMap_toSO [NeZero n] (x : ColSphere n) :
     specialOrthogonalSphereMap n (s.toSO x) = x := by
   apply Subtype.ext
   rw [coe_specialOrthogonalSphereMap]
   exact congrArg (WithLp.toLp 2) (s.col_zero x)
 
+/-- The section is the unit matrix at the base point. -/
 theorem toSO_one [NeZero n] : s.toSO (specialOrthogonalSphereMap n 1) = 1 := Subtype.ext s.mat_one
 
 /-- The evaluation map is determined on products by its value on the second factor. -/
@@ -184,6 +133,8 @@ theorem sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
   apply WithLp.ofLp_injective
   rw [ofLp_specialOrthogonalSphereMap_mul, ofLp_specialOrthogonalSphereMap_mul, h]
 
+/-- Multiplying `A` by the inverse of the section at its first column gives a matrix of the
+fibre over the base point. -/
 theorem sphereMap_inv_mul [NeZero n] (A : SO (1 + n)) :
     specialOrthogonalSphereMap n ((s.toSO (specialOrthogonalSphereMap n A))⁻¹ * A) =
       specialOrthogonalSphereMap n 1 := by
@@ -213,6 +164,7 @@ noncomputable def splittingHomeomorph [NeZero n] : SO (1 + n) ≃ₜ ColSphere n
     (continuous_subtypeVal.comp
       ((specialOrthogonalSphereFiberHomeomorph n).continuous.comp continuous_snd))
 
+/-- The splitting sends the unit matrix to the base point of the product. -/
 theorem splittingHomeomorph_one [NeZero n] :
     s.splittingHomeomorph 1 = (specialOrthogonalSphereMap n 1, 1) := by
   refine Prod.ext rfl ?_
@@ -232,6 +184,7 @@ end ColumnSection
 
 /-! ### The three frames -/
 
+/-- The squares of the coordinates of a point of the sphere sum to `1`. -/
 theorem sum_sq_colSphere (x : ColSphere n) : ∑ i, x.1.ofLp i ^ 2 = 1 := by
   have h : ‖x.1‖ = 1 := by simp
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one] at h
@@ -242,6 +195,7 @@ def complexMat (x : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![x 0, -x 1;
     x 1, x 0]
 
+/-- Multiplication by a complex number of norm `1` is orthogonal. -/
 theorem complexMat_mul_transpose (x : Fin 2 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     complexMat x * (complexMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_two] at h
@@ -271,12 +225,14 @@ def quaternionMat (x : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
     x 2, x 3, x 0, -x 1;
     x 3, -x 2, x 1, x 0]
 
+/-- Left multiplication by a quaternion of norm `1` is orthogonal. -/
 theorem quaternionMat_mul_transpose (x : Fin 4 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     quaternionMat x * (quaternionMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_four] at h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [quaternionMat, Matrix.mul_apply, Fin.sum_univ_succ] <;> first | ring1 | linear_combination h
+    simp [quaternionMat, Matrix.mul_apply, Fin.sum_univ_succ] <;>
+      first | ring1 | linear_combination h
 
 /-- The frame of `S³` by multiplication. -/
 def quaternionSection : ColumnSection 3 where
@@ -304,6 +260,7 @@ def octonionMat (x : Fin 8 → ℝ) : Matrix (Fin 8) (Fin 8) ℝ :=
     x 6, -x 7, -x 4, x 5, x 2, -x 3, x 0, x 1;
     x 7, x 6, -x 5, -x 4, x 3, x 2, -x 1, x 0]
 
+/-- Left multiplication by an octonion of norm `1` is orthogonal. -/
 theorem octonionMat_mul_transpose (x : Fin 8 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     octonionMat x * (octonionMat x)ᵀ = 1 := by
   rw [Fin.sum_univ_eight] at h
@@ -343,51 +300,23 @@ noncomputable def homotopyGroupEquivOfIsNConnected {X Y : Type*} [TopologicalSpa
     subst h
     exact ⟨hf.injective i hi x, hf.surjective i hi.le x⟩)
 
-/-- The inclusion `A ↦ diag(1, A)` of `SU(n)` over `ℝ` or `ℂ` is `m`-connected if the sphere
-`SU(1 + n) / SU(n)` has dimension at least `m + 1`. -/
-theorem isNConnected_fromBlocksOne (𝕜 : Type) [RCLike 𝕜] (n : ℕ) [NeZero n] {m : ℕ}
-    (hm : m + 2 ≤ Module.finrank ℝ (EuclideanSpace 𝕜 (Fin (1 + n)))) :
-    ∃ f : C(specialUnitaryGroup (Fin n) 𝕜, specialUnitaryGroup (Fin (1 + n)) 𝕜),
-      f 1 = 1 ∧ f.IsNConnected m := by
-  let p : _root_.TopCat.of (specialUnitaryGroup (Fin (1 + n)) 𝕜) ⟶
-      _root_.TopCat.of (sphere (0 : EuclideanSpace 𝕜 (Fin (1 + n))) 1) :=
-    _root_.TopCat.ofHom ⟨specialUnitarySphereMap n, continuous_specialUnitarySphereMap 𝕜 n⟩
-  have hfib : (p.fiberι (specialUnitarySphereMap n 1)).hom.IsNConnected m :=
-    TopCat.isNConnected_fiberι_of_mem_serreFibrations
-      specialUnitarySphereMap_mem_serreFibrations fun k hk ↦
-        subsingleton_homotopyGroup_sphere_of_lt
-          (n := Module.finrank ℝ (EuclideanSpace 𝕜 (Fin (1 + n))) - 1) (by omega)
-          (by rw [Nat.card_fin]; omega) _
-  let φ := specialUnitarySphereFiberHomeomorph 𝕜 n
-  refine ⟨(p.fiberι (specialUnitarySphereMap n 1)).hom.comp ⟨φ, φ.continuous⟩, ?_,
-    hfib.comp (φ.toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m)⟩
-  change (φ 1).1 = 1
-  rw [specialUnitarySphereFiberHomeomorph_one]
-
 /-- `πᵢ(SU(n)) ≅ πᵢ(SU(n + 1))` for `1 ≤ i < 2n`. -/
 theorem nonempty_suPi_succ {n i : ℕ} [NeZero i] (h : i < 2 * n) :
-    Nonempty (Additive (SUPi n i) ≃+ Additive (SUPi (n + 1) i)) := by
-  have : NeZero n := ⟨by omega⟩
-  obtain ⟨f, h1, hf⟩ := isNConnected_fromBlocksOne ℂ n (m := 2 * n) (by
-    rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex, finrank_euclideanSpace_fin]
-    omega)
-  rw [Nat.add_comm n 1]
-  exact ⟨(homotopyGroupEquivOfIsNConnected hf h1 i h).toAdditive⟩
+    Nonempty (Additive (SUPi n i) ≃+ Additive (SUPi (n + 1) i)) :=
+  ⟨(homotopyGroupEquivOfIsNConnected (isNConnected_suBlock n (2 * n) le_rfl) (suBlock_one n) i
+    h).toAdditive⟩
 
 /-- `πᵢ(SO(n)) ≅ πᵢ(SO(n + 1))` for `1 ≤ i < n - 1`. -/
 theorem nonempty_soPi_succ {n i : ℕ} [NeZero i] (h : i + 1 < n) :
-    Nonempty (Additive (SOPi n i) ≃+ Additive (SOPi (n + 1) i)) := by
-  have : NeZero n := ⟨by omega⟩
-  obtain ⟨f, h1, hf⟩ := isNConnected_fromBlocksOne ℝ n (m := n - 1) (by
-    rw [finrank_euclideanSpace_fin]; omega)
-  rw [Nat.add_comm n 1]
-  exact ⟨(homotopyGroupEquivOfIsNConnected hf h1 i (by omega)).toAdditive⟩
+    Nonempty (Additive (SOPi n i) ≃+ Additive (SOPi (n + 1) i)) :=
+  ⟨(homotopyGroupEquivOfIsNConnected (isNConnected_soBlock n (n - 1) (by omega)) (soBlock_one n) i
+    (by omega)).toAdditive⟩
 
 /-- `πᵢ(Sp(n)) ≅ πᵢ(Sp(n + 1))` for `1 ≤ i < 4n + 2`. -/
 theorem nonempty_spPi_succ {n i : ℕ} [NeZero i] (h : i < 4 * n + 2) :
     Nonempty (Additive (CompactSpPi n i) ≃+ Additive (CompactSpPi (n + 1) i)) :=
-  ⟨(homotopyGroupEquivOfIsNConnected (isNConnected_unitaryOneBlockSucc_quaternion n)
-    (map_one (Matrix.unitaryOneBlockSucc ℍ[ℝ] n)) i h).toAdditive⟩
+  ⟨(homotopyGroupEquivOfIsNConnected (isNConnected_spBlock n (4 * n + 2) le_rfl) (spBlock_one n) i
+    h).toAdditive⟩
 
 end Connectivity
 
@@ -397,6 +326,7 @@ section Values
 
 open TauCeti
 
+/-- `π₃(S³) ≅ ℤ`. -/
 theorem spherePi_three_three : Nonempty (Additive (SpherePi 3 3) ≃+ ℤ) := spherePi_self 1
 
 /-- `π₃(SU(n)) ≅ ℤ` for `n ≥ 2`. -/
@@ -436,29 +366,15 @@ theorem soPi_three {i : ℕ} [NeZero i] (hi : 2 ≤ i) :
 
 /-- `πᵢ(SO(2)) ≅ πᵢ(S¹)`. -/
 theorem soPi_two (i : ℕ) [NeZero i] :
-    Nonempty (Additive (SOPi 2 i) ≃+ Additive (SpherePi 1 i)) := by
-  have : Subsingleton (SO 1) := ⟨fun A B ↦ by
-    have h (C : SO 1) : C.1 = 1 := by
-      ext a b
-      have := (Matrix.mem_specialOrthogonalGroup_iff.1 C.2).2
-      rw [Subsingleton.elim a 0, Subsingleton.elim b 0, ← Matrix.det_fin_one C.1, this]
-      simp
-    exact Subtype.ext ((h A).trans (h B).symm)⟩
-  have : Subsingleton (SOPi 1 i) := by
-    refine ⟨fun a b ↦ ?_⟩
-    induction a using Quotient.inductionOn
-    induction b using Quotient.inductionOn
-    exact congrArg _ (GenLoop.ext _ _ fun _ ↦ Subsingleton.elim _ _)
-  have : Unique (SOPi 1 i) := Unique.mk' _
-  exact ⟨((complexSection.splittingMulEquiv i).trans
-    (MulEquiv.prodUnique.trans (spherePiMove (n := 1) _))).toAdditive⟩
+    Nonempty (Additive (SOPi 2 i) ≃+ Additive (SpherePi 1 i)) :=
+  ⟨AddEquiv.ofBijective _ (bijective_evalSO_two i)⟩
 
 /-- `πᵢ(SO(4)) ≅ πᵢ(S³) × πᵢ(S³)` for `i ≥ 2`. -/
 theorem soPi_four {i : ℕ} [NeZero i] (hi : 2 ≤ i) : Nonempty
     (Additive (SOPi 4 i) ≃+ Additive (SpherePi 3 i) × Additive (SpherePi 3 i)) := by
   obtain ⟨e⟩ := soPi_three hi
-  exact ⟨((quaternionSection.splittingMulEquiv i).toAdditive.trans (AddEquiv.prodAdditive _ _)).trans
-    ((spherePiMove (n := 3) _).toAdditive.prodCongr e)⟩
+  exact ⟨((quaternionSection.splittingMulEquiv i).toAdditive.trans
+    (AddEquiv.prodAdditive _ _)).trans ((spherePiMove (n := 3) _).toAdditive.prodCongr e)⟩
 
 /-- `πᵢ(SO(8)) ≅ πᵢ(SO(7)) × πᵢ(S⁷)`. -/
 theorem soPi_eight (i : ℕ) [NeZero i] : Nonempty
