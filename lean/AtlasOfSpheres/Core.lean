@@ -22,6 +22,7 @@ import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.EquivariantRange
+import AtlasOfSpheres.CubeCompression
 import AtlasOfSpheres.EquivariantStableRange
 import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantSignRow

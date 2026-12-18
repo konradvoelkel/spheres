@@ -39,6 +39,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 |---|---|
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
+| `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
 | `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
 | `Equivariant.lean` | Unstable `C₂`-equivariant homotopy groups of representation spheres |
 | `EquivariantArc.lean` | The two collapses of the cube to the sign sphere are equivariantly homotopic |
