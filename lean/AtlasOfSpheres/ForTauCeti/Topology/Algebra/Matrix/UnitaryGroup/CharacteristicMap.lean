@@ -118,7 +118,8 @@ lemma reflectionMatrix_mul_self {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
   rwa [star_reflectionMatrix] at h
 
 omit [StarNormSqClass K] in
-/-- The reflection in the vector $(0, v)$ of $K^{n+1}$ is the block $\operatorname{diag}(1, r_v)$. -/
+/-- The reflection in the vector $(0, v)$ of $K^{n+1}$ is the block
+$\operatorname{diag}(1, r_v)$. -/
 lemma reflectionMatrix_cons_zero {n : ℕ} (v : Fin n → K) :
     reflectionMatrix (Fin.cons 0 v : Fin (n + 1) → K) =
       cornerBlockSucc 1 (reflectionMatrix v) := by
