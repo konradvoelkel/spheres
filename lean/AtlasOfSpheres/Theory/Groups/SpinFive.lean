@@ -373,10 +373,24 @@ theorem surjective_rotSO : Function.Surjective rotSO := fun S ↦ by
   obtain ⟨A, hA⟩ := exists_rot_eq S.2
   exact ⟨A, Subtype.ext hA⟩
 
-/-- The kernel of `Sp(2) → SO(5)` is `{±1}`. -/
+/-- The matrix `-1` acts trivially: `(-1) X (-1)* = X`. -/
+theorem rot_neg_one : rot (-1 : M2) = 1 := by
+  refine rot_eq_of_conjLin fun v ↦ ?_
+  rw [conjLin_apply, star_neg, star_one, mul_neg, mul_one, neg_mul, one_mul, neg_neg,
+    coord_vecMat, one_mulVec]
+
+/-- **A unitary matrix has trivial rotation exactly if it is `±1`**
+(`eq_one_or_neg_one_of_rot_eq_one`, `rot_one`, `rot_neg_one`). -/
+theorem rot_eq_one_iff {A : M2} (hA : A ∈ unitary M2) : rot A = 1 ↔ A = 1 ∨ A = -1 :=
+  ⟨eq_one_or_neg_one_of_rot_eq_one hA, by rintro (rfl | rfl); exacts [rot_one, rot_neg_one]⟩
+
+/-- **The kernel of `Sp(2) → SO(5)` is `{±1}`** (`rot_eq_one_iff`). -/
+theorem coe_ker_rotSO : (rotSO.ker : Set (CompactSp 2)) = Subtype.val ⁻¹' ({1, -1} : Set M2) :=
+  Set.ext fun A ↦ (MonoidHom.mem_ker.trans Subtype.ext_iff).trans (rot_eq_one_iff A.property)
+
+/-- The kernel of `Sp(2) → SO(5)` is contained in `{±1}` (`coe_ker_rotSO`). -/
 theorem ker_rotSO_subset :
-    (rotSO.ker : Set (CompactSp 2)) ⊆ Subtype.val ⁻¹' ({1, -1} : Set M2) := fun A hA ↦
-  eq_one_or_neg_one_of_rot_eq_one A.2 (congrArg Subtype.val (MonoidHom.mem_ker.1 hA))
+    (rotSO.ker : Set (CompactSp 2)) ⊆ Subtype.val ⁻¹' ({1, -1} : Set M2) := coe_ker_rotSO.subset
 
 /-- **`Sp(2) → SO(5)` is a covering map**: a continuous surjective homomorphism of a compact group
 with a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`). -/

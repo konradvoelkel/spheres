@@ -31,6 +31,17 @@ $\pi_5(SO(n)) = 0$ for $n \ge 7$.
 * `AtlasOfSpheres.subsingleton_soPi_seven_five`: $\pi_5(SO(7)) = 0$.
 * `AtlasOfSpheres.soPi_degree_five`: $\pi_5(SO(n)) = 0$ for $n \ge 7$.
 
+## Generality
+
+One case, $n = 6$ and degree $5$: the file uses $\pi_5(SO(6)) \cong \mathbb{Z}$,
+$\pi_4(SO(6)) = 0$ and $\pi_4(SO(5)) \cong \mathbb{Z}/2$, which are special to these groups. The
+general statements it rests on are in the files prepared for TauCeti: the boundary of the cone
+loop is the class of the characteristic map, for every $n$
+(`TauCeti.boundaryOf_refl_specialConeGenLoop`), and the degree of its first column, for every
+$n \ge 3$ (`TauCeti.exists_generators_map_firstColumn_map_characteristicMap`). The boundary map
+used in `exists_mul_self_eq_map_firstColumn_six` is that of the coordinate $0$ of the cube
+(`finSuccEquiv 4`); only its kernel and its image enter, and they do not depend on that choice.
+
 ## References
 
 * M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967): the
@@ -72,10 +83,18 @@ theorem injective_map_firstColumn_six :
     exact RealSix.map_soBlock_five c
   rwa [HomotopyGroup.coe_mapHom] at h
 
-/-- **Every class of $\pi_5(S^5)$ in the image of $\pi_5(SO(6))$ is a square.** The image is the
-kernel of the boundary map $\pi_5(S^5) \to \pi_4(SO(5))$. That map is onto, since
-$\pi_4(SO(6)) = 0$, and $\pi_4(SO(5)) \cong \mathbb{Z}/2$ is not trivial, so it does not kill the
-generator $b$; a power $b^m$ in its kernel has even $m$. -/
+/-- **Every class of $\pi_5(S^5)$ in the image of $\pi_5(SO(6))$ is a square.**
+
+Proof: the image of the first column is the kernel of the boundary map
+$\partial : \pi_5(S^5) \to \pi_4(SO(5))$ of $SO(5) \to SO(6) \to S^5$
+(`IsFiberSequence.mem_range_map_proj_iff`). That map is a homomorphism
+(`IsFiberSequence.boundaryOfHom`) and it is onto, since $\pi_4(SO(6)) = 0$
+(`IsFiberSequence.surjective_boundaryOf`, `RealSix.subsingleton_soPi_six_four`). The group
+$\pi_4(SO(5)) \cong \pi_4(S^3) \cong \mathbb{Z}/2$ is not trivial (`soPi_five_low`,
+`FirstStem.spherePi_three_four`), so $\partial$ does not kill a generator $b$ of $\pi_5(S^5)$
+(`exists_generators_map_firstColumn_map_characteristicMap` provides one). Every element of
+$\pi_4(SO(5))$ has order two (`RealSix.mul_self_soPi_five_four`), so a power $b^m$ in the kernel
+has even $m = 2j$, and it is the square of $b^j$. -/
 theorem exists_mul_self_eq_map_firstColumn_six (d : SOPi 6 5) :
     ∃ y, HomotopyGroup.map (N := Fin 5) (x := 1) firstColumnSix rfl d = y * y := by
   have S := isFiberSequence_specialUnitaryFirstColumn ℝ (n := 5) (by norm_num)
@@ -108,10 +127,13 @@ theorem exists_mul_self_eq_map_firstColumn_six (d : SOPi 6 5) :
       RealSix.mul_self_soPi_five_four, _root_.one_zpow, one_mul] at hker
     exact absurd hker hb1
 
-/-- **The characteristic map $S^5 \to SO(6)$ is onto $\pi_5(SO(6))$.** For a class $d$, its first
-column is a square $y^2$ (`exists_mul_self_eq_map_firstColumn_six`), every square is the first
-column of $T_* z$ (`exists_map_firstColumn_map_characteristicMap_eq_mul_self`, degree $\pm 2$),
-and the first column is injective on $\pi_5(SO(6))$ (`injective_map_firstColumn_six`). -/
+/-- **The characteristic map $S^5 \to SO(6)$ is onto $\pi_5(SO(6))$.**
+
+Proof: for a class $d$, its first column is a square $y^2$
+(`exists_mul_self_eq_map_firstColumn_six`); every square is the first column of $T_* z$ for some
+$z$, because the first column of $T$ has degree $\pm 2$
+(`exists_map_firstColumn_map_characteristicMap_eq_mul_self`); and the first column is injective
+on $\pi_5(SO(6))$ (`injective_map_firstColumn_six`), so $d = T_* z$. -/
 theorem surjective_map_characteristicMap_six :
     Function.Surjective (HomotopyGroup.map (N := Fin 5)
       (specialUnitaryCharacteristicMap sphereSixBase)
@@ -121,8 +143,10 @@ theorem surjective_map_characteristicMap_six :
     (by decide) sphereSixBase_zero y
   exact ⟨z, injective_map_firstColumn_six (hz.trans hy.symm)⟩
 
-/-- **$\pi_5(SO(7)) = 0$.** Every class comes from $\pi_5(SO(6))$, since $SO(6) \to SO(7)$ is
-$5$-connected; every class of $\pi_5(SO(6))$ is $T_* z$ for the characteristic map $T$
+/-- **$\pi_5(SO(7)) = 0$.**
+
+Proof: every class comes from $\pi_5(SO(6))$, since $SO(6) \to SO(7)$ is $5$-connected
+(`isNConnected_soBlock`); every class of $\pi_5(SO(6))$ is $T_* z$ for the characteristic map $T$
 (`surjective_map_characteristicMap_six`); and the classes of the characteristic map are
 boundaries of $SO(6) \to SO(7) \to S^6$, so they die in $SO(7)$
 (`map_specialUnitaryOneBlockSucc_map_characteristicMap`). -/
@@ -139,7 +163,11 @@ theorem subsingleton_soPi_seven_five : Subsingleton (SOPi 7 5) := by
   rw [HomotopyGroup.mapHom_apply, HomotopyGroup.one_def]
   exact map_specialUnitaryOneBlockSucc_map_characteristicMap sphereSixBase (by norm_num) z
 
-/-- `π₅(SO(n)) = 0` for `n ≥ 7`: the group is stable from `n = 7` on. -/
+/-- **$\pi_5(SO(n)) = 0$ for $n \ge 7$.**
+
+Proof: $\pi_5(SO(7)) = 0$ (`subsingleton_soPi_seven_five`), and for $n \ge 7$ the map from
+$\pi_5(SO(n))$ to the stable group $\pi_5(SO)$ is bijective (`stabSO_bijective`, the stable
+range $5 \le n - 2$), so $\pi_5(SO(n)) \cong \pi_5(SO) \cong \pi_5(SO(7))$. -/
 theorem soPi_degree_five {n : ℕ} (hn : 7 ≤ n) : Nonempty (Additive (SOPi n 5) ≃+ Unit) := by
   have h7 : Subsingleton (Additive (SOPi 7 5)) := subsingleton_soPi_seven_five
   have e7 := AddEquiv.ofBijective _ (stabSO_bijective 7 5 (by norm_num))

@@ -88,11 +88,16 @@ quaternion). -/
 theorem surjective_rotThree : Function.Surjective rotThree :=
   unitaryToSpecialOrthogonalGroup_surjective.comp entry.surjective
 
-/-- The kernel of `Sp(1) → SO(3)` is `{±1}` (TauCeti: a unit quaternion that acts trivially is
-`±1`). -/
+/-- **The kernel of `Sp(1) → SO(3)` is `{±1}`** (TauCeti: a unit quaternion acts trivially
+exactly if it is `±1`). -/
+theorem coe_ker_rotThree :
+    (rotThree.ker : Set (CompactSp 1)) = entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) :=
+  Set.ext fun _ ↦ MonoidHom.mem_ker.trans unitaryToSpecialOrthogonalGroup_eq_one_iff
+
+/-- The kernel of `Sp(1) → SO(3)` is contained in `{±1}` (`coe_ker_rotThree`). -/
 theorem ker_rotThree_subset :
-    (rotThree.ker : Set (CompactSp 1)) ⊆ entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) := fun A hA ↦
-  unitaryToSpecialOrthogonalGroup_eq_one_iff.1 (MonoidHom.mem_ker.1 hA)
+    (rotThree.ker : Set (CompactSp 1)) ⊆ entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) :=
+  coe_ker_rotThree.subset
 
 /-- **`Sp(1) → SO(3)` is a covering map**: a continuous surjective homomorphism of a compact group
 with a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`). -/

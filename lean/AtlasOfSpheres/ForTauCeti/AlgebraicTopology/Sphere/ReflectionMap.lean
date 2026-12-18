@@ -11,17 +11,18 @@ public import TauCeti.AlgebraicTopology.Sphere.TangentCircle
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
 
 /-!
-# The map `x ↦ r_x(u)` of a sphere has degree `1 + (-1)ᵐ`
+# The map `x ↦ r_x(u)` of a sphere has degree `1 + (-1)ᵐ` up to sign
 
 Let $S^{m-1}$ be the unit sphere of a real inner product space $V$ of dimension $m$ and $u$ a
 unit vector. The map
 $$g : S^{m-1} \to S^{m-1}, \qquad g(x) = r_x(u) = u - 2 \langle x, u \rangle x,$$
 sends $x$ to the image of $u$ under the reflection in the hyperplane orthogonal to $x$. It is the
 first column of the characteristic map $x \mapsto r_x r_w$ of the bundle $SO(m+1) \to S^m$ (for
-$w$ orthogonal to $u = e_0$), so its degree is the boundary map
-$\pi_m(S^m) \to \pi_{m-1}(SO(m))$ followed by $\pi_{m-1}(SO(m)) \to \pi_{m-1}(S^{m-1})$. This file
-shows that the degree is $1 + (-1)^m$ up to the choice of generators: $\pm 2$ for even $m$ and $0$
-for odd $m$.
+$w$ orthogonal to $u = e_0$). Classically its degree is therefore the boundary map
+$\pi_m(S^m) \to \pi_{m-1}(SO(m))$ followed by $\pi_{m-1}(SO(m)) \to \pi_{m-1}(S^{m-1})$, on
+generators; that step needs the boundary of a generator and is not proved in this file. This file
+shows that the degree of $g$ is $1 + (-1)^m$ up to the choice of generators: $\pm 2$ for even $m$
+and $0$ for odd $m$.
 
 The proof cuts the sphere along the equator orthogonal to $u$. The map $g$ sends the equator to
 $u$ and each open hemisphere bijectively onto the complement of $u$, and it is even. TauCeti's

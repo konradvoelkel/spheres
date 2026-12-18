@@ -9,7 +9,7 @@ public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.Sphere.ReflectionMap
 public import AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.CharacteristicMap
 
 /-!
-# The characteristic map `Sᵐ⁻¹ → SO(m) → Sᵐ⁻¹` has degree `1 + (-1)ᵐ`
+# The characteristic map `Sᵐ⁻¹ → SO(m) → Sᵐ⁻¹` has degree `1 + (-1)ᵐ` up to sign
 
 Over the real numbers the characteristic map $T_w : S^{m-1} \to SO(m)$, $x \mapsto r_x r_w$
 (`TauCeti.specialUnitaryCharacteristicMap`), followed by the first column
@@ -37,7 +37,9 @@ image contains every square, for odd $m$ it is trivial on the cone loops.
 
 Every $m \ge 3$, written $m = N + 3$. The sign that compares the two generators is not proved
 (see the file on the map $x \mapsto r_x(u)$). The complex case, $S^{2m-1} \to SU(m) \to S^{2m-1}$,
-is not here: there the first column of $r_x r_w$ is $e_0 - 2 \bar{x}_0 x$, of degree $0$.
+is not here: there the first column of $r_x r_w$ is $e_0 - 2 \bar{x}_0 x$
+(`TauCeti.coe_specialUnitaryFirstColumn_characteristicMap`), and no degree is proved for it (it
+is $0$, since $x \mapsto r_x r_w$ is null-homotopic over $\mathbb{C}$; not in Lean).
 
 ## References
 
