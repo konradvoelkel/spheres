@@ -5,6 +5,7 @@ import AtlasOfSpheres.Theory.Groups.ClassicalGroupsEval
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
 import AtlasOfSpheres.Theory.Groups.ClassicalStableGroups
 import AtlasOfSpheres.Theory.Groups.SpinFive
+import AtlasOfSpheres.Theory.Groups.SpinSix
 import AtlasOfSpheres.Theory.Groups.BottMap
 import AtlasOfSpheres.Theory.Groups.RealificationSix
 import AtlasOfSpheres.Theory.Groups.CharacteristicMapSix
