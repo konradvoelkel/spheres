@@ -113,6 +113,9 @@ page("/", {
     "groups, it covers their motivic, C₂-equivariant and étale versions, and shows how these are related, for example " +
     "by complex realization or by taking fixed points. For every group you can see the paper and the theorem its " +
     "value comes from.</p>\n" +
+    explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
+    "\n" +
+    // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
     '<p class="lede">I built it with Claude, which read more than 4,000 research papers and wrote down each value ' +
     "together with its source. Because the theories are related, a group known in one of them often determines a " +
     "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +
@@ -120,8 +123,6 @@ page("/", {
     // a build without the Lean audit knows no proofs: leave the count out rather than print 0
     (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
     ".</p>\n" +
-    explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
-    "\n" +
     "<h2>The atlases</h2>\n" +
     '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂ and F₄.</p>\n' +
     `${CONCEPT_MAP}\n` +
