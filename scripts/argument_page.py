@@ -801,7 +801,9 @@ lemmas and instances, which are folded. It cites by name {by_lib["TauCeti"]} the
 and {by_lib["mathlib"]} of mathlib.</p>
 <details class="howto"><summary>How to read this page</summary>
 <p>Every sentence below is the docstring of a Lean declaration, and every formula is the statement that Lean checked,
-printed by Lean. Nothing was written for this page, so the text cannot drift from the proof. A step is one
+printed by Lean. Nothing was written for this page. Lean checked the formulas, and the lines "Proof from" and "By" are
+read from the proof itself; the sentences are the words of the author of the proof, and where a sentence names a step
+that the proof does not use, the line below it shows that. A step is one
 declaration; what happens inside its proof is not told, only what it rests on: earlier steps (by number), and the
 theorems of <a href="https://github.com/leanprover-community/mathlib4">mathlib</a> and
 <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> that it cites. Of those, the ones with a sentence
