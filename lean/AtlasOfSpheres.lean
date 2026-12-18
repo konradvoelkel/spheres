@@ -60,6 +60,7 @@ import AtlasOfSpheres.ForTauCeti.Topology.ComplexProjectiveSpace.Hopf.FiberSeque
 import AtlasOfSpheres.ForTauCeti.Topology.Grassmannian.SphereBundle.FiberSequence
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.MappingPath.FiberSequence
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 import AtlasOfSpheres.ForTauCeti.Topology.QuaternionicProjectiveSpace.Hopf.FiberSequence

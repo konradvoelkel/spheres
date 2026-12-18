@@ -128,7 +128,7 @@ Value: (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_lo
 theorem araki_iriye_low_stems.s1_w4 :
     Nonempty (C2StablePi 1 4 ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_one_four
 -- ATLAS-STUB-END: araki_iriye_low_stems.s1_w4
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s1_wm1  sha256:0fd21fabee403605
