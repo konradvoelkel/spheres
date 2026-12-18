@@ -24,7 +24,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`); that these are bijective in the range is not started.
+- T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`), and the stabilization is proved bijective for `a < p`,
+  where the fixed points decide; that the suspensions are bijective for `p ≤ a ≤ 2p − 2` is not started.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
 - T10: 67 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, `K^MW` of a ring, the Adams eigenspaces) or for a decision.
 
@@ -104,9 +105,10 @@ on the level of sections, sheaves on the level of sheaves (SPEC §5.7). 22 state
 **T5, what is there and what is missing (2026-12-18, read, nothing built).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
 over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.
 
-- *The part `a ≤ p − 1` is within reach of what is proved*: there the fixed-point map is bijective unstably (`c2FixedPoints_bijective`) and stably
-  (`c2StableFixedPoints_bijective`), the fixed points of a `ρ`-suspension are a suspension (`cast_c2FixedPoints_c2StableStep`), and the classical
-  Freudenthal theorem does the rest. It is a lemma, not a statement of the atlas: the statement asks for `a ≤ 2p − 2`.
+- *The part `a ≤ p − 1` is proved* (`c2Stab_bijective_of_lt`, `EquivariantStableRange.lean`): for `a < p` and `a − b ≤ 2(p − q) − 2` the fixed-point map is bijective
+  (`c2FixedPoints_bijective`), the fixed points of a trivial suspension are the suspension of the fixed points and those of a sign suspension are the fixed points, and the
+  classical Freudenthal theorem does the rest; so both suspensions are bijective there, and with step 4 the stabilization. It is a lemma, not a statement of the atlas: the
+  statement asks for `a ≤ 2p − 2`.
 - *The part `p ≤ a ≤ 2p − 2`* needs the cells of `S^{bσ}`, by induction on `b` along the fibration `M_{b+1}(X) → M_b(X)` with fibre `Ω^{b+1}X` (`EquivariantFibration.lean`):
   1. both suspensions as maps of these fibrations (they commute with the restriction to the equator; on the fibres they are the classical suspension up to the
      coordinate permutations of `EquivariantUnderlying.lean`), and with that the commuting ladder of the two exact sequences, boundary maps included (M to L:
