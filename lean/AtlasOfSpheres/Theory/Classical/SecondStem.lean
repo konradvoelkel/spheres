@@ -23,9 +23,9 @@ $\pi_5(S^3) \neq 0$ (equivalently $\eta_3 \circ \eta_4 \neq 0$) is not proved in
 
 ## Main results
 
-* `nonempty_addEquiv_zmod_two_iff`: $\pi_5(S^3) \cong \mathbb{Z}/2$ if and only if
-  $\pi_5(S^3) \neq 0$.
-* `nonempty_addEquiv_three_five`: $\pi_{n+2}(S^n) \cong \pi_5(S^3)$ for $n \geq 3$.
+* `nonempty_spherePi_three_five_addEquiv_zmod_two_iff`: $\pi_5(S^3) \cong \mathbb{Z}/2$ if and
+  only if $\pi_5(S^3) \neq 0$.
+* `nonempty_spherePi_add_two_addEquiv`: $\pi_{n+2}(S^n) \cong \pi_5(S^3)$ for $n \geq 3$.
 * `nonempty_stableStem_two_addEquiv`: $\pi^s_2 \cong \pi_5(S^3)$.
 * `singularCohomologyMap_eq_zero_of_span_sphericalProducts`: on a topological monoid with
   $\pi_3 = 0$ whose $H_4(-; \mathbb{F}_2)$ is spanned by products with spherical classes, every
@@ -64,7 +64,7 @@ Proof: $\pi_4(S^2) \cong \mathbb{Z}/2$ (`FirstStem.spherePi_two_four`) maps onto
 (`surjective_sphereSuspensionHom_two_three`), and a homomorphism from a group of prime order onto a
 nontrivial group is bijective
 (`AddMonoidHom.bijective_of_surjective_of_isSimpleAddGroup`). -/
-theorem nonempty_addEquiv_zmod_two_iff :
+theorem nonempty_spherePi_three_five_addEquiv_zmod_two_iff :
     Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2) ↔ ¬ Subsingleton (SpherePi 3 5) := by
   refine ⟨fun ⟨e⟩ h ↦ ?_, fun h ↦ ?_⟩
   · have : Subsingleton (Additive (SpherePi 3 5)) := h
@@ -77,10 +77,12 @@ theorem nonempty_addEquiv_zmod_two_iff :
     exact ⟨(AddEquiv.ofBijective f (f.bijective_of_surjective_of_isSimpleAddGroup
       (surjective_sphereSuspensionHom_two_three.comp e.symm.surjective))).symm⟩
 
-/-- **$\pi_6(S^4) \cong \pi_5(S^3)$**: the quaternionic Hopf fibration gives
+/-- **$\pi_6(S^4) \cong \pi_5(S^3)$.**
+
+Proof: the quaternionic Hopf fibration gives
 $\pi_6(S^4) \cong \pi_5(S^3) \times \pi_6(S^7)$ (`HopfSplitting.nonempty_splitting_four'`), and
-$\pi_6(S^7) = 0$. -/
-theorem nonempty_addEquiv_four_six :
+$\pi_6(S^7) = 0$ (`Freudenthal.subsingleton_spherePi`). -/
+theorem nonempty_spherePi_four_six_addEquiv :
     Nonempty (Additive (SpherePi 4 6) ≃+ Additive (SpherePi 3 5)) := by
   obtain ⟨e⟩ := nonempty_splitting_four' (i := 6) (j := 5) rfl
   have : Subsingleton (Additive (SpherePi 7 6)) :=
@@ -90,32 +92,36 @@ theorem nonempty_addEquiv_four_six :
 
 /-- **$\pi_{n+2}(S^n) \cong \pi_5(S^3)$ for $n \geq 3$**, written with $n = m + 3$.
 
-Proof: by induction on $m$. For $m = 1$ this is `nonempty_addEquiv_four_six`. From there on the
-suspension $\pi_{m+6}(S^{m+4}) \to \pi_{m+7}(S^{m+5})$ is bijective by Freudenthal's theorem
-(`Freudenthal.bijective_sphereSuspensionHom`), because $m + 6 < 2(m + 4) - 1$. -/
-theorem nonempty_addEquiv_three_five :
+Proof: by induction on $m$. For $m = 0$ there is nothing to show, and $m = 1$ is
+`nonempty_spherePi_four_six_addEquiv`. For $m \geq 2$ the suspension
+$\pi_{m+4}(S^{m+2}) \to \pi_{m+5}(S^{m+3})$ is bijective by Freudenthal's theorem
+(`Freudenthal.bijective_sphereSuspensionHom`), because $m + 4 < 2(m + 2) - 1$. -/
+theorem nonempty_spherePi_add_two_addEquiv :
     ∀ m : ℕ, Nonempty (Additive (SpherePi (m + 3) (m + 5)) ≃+ Additive (SpherePi 3 5))
   | 0 => ⟨AddEquiv.refl _⟩
-  | 1 => nonempty_addEquiv_four_six
+  | 1 => nonempty_spherePi_four_six_addEquiv
   | m + 2 => by
-    obtain ⟨e⟩ := nonempty_addEquiv_three_five (m + 1)
+    obtain ⟨e⟩ := nonempty_spherePi_add_two_addEquiv (m + 1)
     exact ⟨(MulEquiv.ofBijective (sphereSuspensionHom (m + 4) (m + 5))
       (bijective_sphereSuspensionHom (by omega) (by omega))).toAdditive.symm.trans e⟩
 
-/-- $\pi_i(S^n) \cong \pi_5(S^3)$ for $n \geq 3$ and $i = n + 2$: `nonempty_addEquiv_three_five`
-with the two indices free, in the form the statements of the atlas have. -/
-theorem nonempty_addEquiv_three_five' {n i : ℕ} [NeZero i] (hn : 3 ≤ n) (hi : i = n + 2) :
+/-- $\pi_i(S^n) \cong \pi_5(S^3)$ for $n \geq 3$ and $i = n + 2$:
+`nonempty_spherePi_add_two_addEquiv` with the two indices free, in the form the statements of the
+atlas have. -/
+lemma nonempty_spherePi_add_two_addEquiv' {n i : ℕ} [NeZero i] (hn : 3 ≤ n) (hi : i = n + 2) :
     Nonempty (Additive (SpherePi n i) ≃+ Additive (SpherePi 3 5)) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
   obtain rfl : i = m + 5 := by omega
-  exact nonempty_addEquiv_three_five m
+  exact nonempty_spherePi_add_two_addEquiv m
 
-/-- **$\pi^s_2 \cong \pi_5(S^3)$**: $\pi_6(S^4)$ is in the stable range
+/-- **$\pi^s_2 \cong \pi_5(S^3)$.**
+
+Proof: $\pi_6(S^4) \to \pi^s_2$ is bijective, since $\pi_6(S^4)$ is in the stable range
 (`Freudenthal.bijective_stableStemι`), and $\pi_6(S^4) \cong \pi_5(S^3)$
-(`nonempty_addEquiv_four_six`). -/
+(`nonempty_spherePi_four_six_addEquiv`). -/
 theorem nonempty_stableStem_two_addEquiv :
     Nonempty (StableStem 2 ≃+ Additive (SpherePi 3 5)) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_four_six
+  obtain ⟨e⟩ := nonempty_spherePi_four_six_addEquiv
   let φ : Additive (SpherePi 4 6) ≃+ StableStem (2 : ℕ) :=
     AddEquiv.ofBijective (stableStemι 2 2) (bijective_stableStemι le_rfl)
   exact ⟨φ.symm.trans e⟩
@@ -147,7 +153,7 @@ theorem singularCohomologyMap_eq_zero_of_span_sphericalProducts {G : Type} [Topo
     (x : Coh (ZMod 2) (TopCat.of G) 2) (f : C(ComplexProjectiveSpace 1, G)) :
     TopCat.singularCohomologyMap (TopCat.ofHom f) 2 x = 0 :=
   map_eq_zero_of_singularCup_self_eq_zero (ZMod 2) hπ x
-    (singularCup_self_eq_zero_of_span_sphericalProducts (ZMod 2) (by decide) (by decide) hspan x) f
+    (singularCup_self_eq_zero_of_span_sphericalProducts (ZMod 2) (by decide) hspan x) f
 
 end Monoid
 

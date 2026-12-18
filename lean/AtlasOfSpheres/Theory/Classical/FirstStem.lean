@@ -361,7 +361,7 @@ theorem not_subsingleton_pi_four : ¬ Subsingleton (SpherePi 3 4) := by
     (R := 𝟙_ (ModuleCat.{0} k)) (k := k) (M := 𝟙_ (ModuleCat.{0} k)) (TopCat.ofHom f) 2)).2 u
   refine hu (hx.symm.trans ?_)
   exact map_eq_zero_of_singularCup_self_eq_zero k (subsingleton_pi_three_moore h) x
-    (LoopCup.singularCup_self_eq_zero k (by decide) 0 (by decide) x) f
+    (LoopCup.singularCup_self_eq_zero k (by decide) 0 x) f
 
 /-- Every element of $\pi_4(S^3)$ has order two: the suspension $\pi_3(S^2) \to \pi_4(S^3)$ is
 onto (`Freudenthal.surjective_sphereSuspensionHom`) and its values have order two

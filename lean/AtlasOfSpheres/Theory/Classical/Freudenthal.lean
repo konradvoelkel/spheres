@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
+import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
@@ -310,27 +311,18 @@ theorem surjective_sphereSuspensionHom {n k : ℕ} [NeZero n] (hk : k + 2 ≤ 2 
 
 /-! ### The stabilization -/
 
-/-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is bijective for `k ≤ j`. -/
-theorem bijective_stableStemι {k j : ℕ} (h : k ≤ j) : Function.Bijective (stableStemι k j) := by
-  have hstep (i : ℕ) (hi : j ≤ i) :
-      IsIso ((stableStemSequence k).map (homOfLE (i.le_add_right 1))) := by
-    have h' : IsIso (AddCommGrpCat.ofHom (sphereSuspensionHom (i + 2) (k + i + 1)).toAdditive) :=
-      (ConcreteCategory.isIso_iff_bijective _).2
-        (bijective_sphereSuspensionHom (by omega) (by omega))
-    rw [stableStemSequence_map_succ]
-    exact h'
-  have hmap (d : ℕ) : IsIso ((stableStemSequence k).map (homOfLE (j.le_add_right d))) := by
-    induction d with
-    | zero => exact (stableStemSequence k).map_isIso (𝟙 j)
-    | succ d ih =>
-      have := hstep (j + d) (by omega)
-      rw [← homOfLE_comp (j.le_add_right d) ((j + d).le_add_right 1), Functor.map_comp]
-      infer_instance
-  have hc : (stableStemSequence k).IsEventuallyConstantFrom j := fun i f ↦ by
-    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (leOfHom f)
-    exact hmap d
-  have : IsIso (stableStem.ι k j) := hc.isIso_ι_of_isColimit (colimit.isColimit _)
-  exact (ConcreteCategory.isIso_iff_bijective _).1 this
+/-- **The stabilization $\pi_{k+j+2}(S^{j+2}) \to \pi^s_k$ is bijective for $k \leq j$.**
+
+Proof: the stable stem is the colimit of the sequence of the suspensions
+$\pi_{k+i+2}(S^{i+2}) \to \pi_{k+i+3}(S^{i+3})$, which are bijective for $i \geq j$ by
+Freudenthal's theorem (`bijective_sphereSuspensionHom`); the map from a term to the colimit of a
+sequence that is bijective from that term on is bijective
+(`CategoryTheory.Functor.bijective_ι_ofSequence`). -/
+theorem bijective_stableStemι {k j : ℕ} (h : k ≤ j) : Function.Bijective (stableStemι k j) :=
+  Functor.bijective_ι_ofSequence _ (colimit.isColimit (stableStemSequence k)) fun i hi ↦
+    (ConcreteCategory.isIso_iff_bijective _).1 ((ConcreteCategory.isIso_iff_bijective
+      (AddCommGrpCat.ofHom (sphereSuspensionHom (i + 2) (k + i + 1)).toAdditive)).2
+        (bijective_sphereSuspensionHom (by omega) (by omega)))
 
 /-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is onto for `k ≤ j + 1`. -/
 theorem surjective_stableStemι {k j : ℕ} (h : k ≤ j + 1) :
