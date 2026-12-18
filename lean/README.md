@@ -264,6 +264,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
+| `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
 
 ### `Theory/MilnorWitt/`: Milnor and Milnor–Witt K-theory, and their sheaves
 

@@ -188,7 +188,8 @@ def test_skips_carry_a_category() -> None:
     # cd k ≤ 2 is rendered since 2026-12-18 (`IsLowDimensional`): no requirement is without a rendering
     assert "oo_low_dim_first_stem_vanishing" not in sk
     assert not any(s["category"] == "requirement" for s in REP["skipped"])
-    assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
+    # F^A1(1) is stated since 2026-12-18: there is a free strongly 𝔸¹-invariant sheaf of groups on 𝔾ₘ (`FA1Gm`)
+    assert "pi_1_0_of_s_2_1" not in sk
     # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
     assert not any(s["category"] == "base" for s in REP["skipped"])
     keys = {s["key"] for s in REP["statements"]}

@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Interface.Classical
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 import AtlasOfSpheres.Theory.Motivic.GmSheaf
+import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
 import AtlasOfSpheres.Theory.Stable.MotivicCompletion
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
@@ -95,6 +96,23 @@ presheaves, `isCommPresheaf_motivicPiPresheaf`). A real definition. -/
 noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
     (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
   motivicPiAb X (a - b - 1) b
+
+/-- **A free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m$**, the atlas's
+symbol $\mathbf{F}^{\mathbb{A}^1}(1)$: a strongly $\mathbb{A}^1$-invariant Nisnevich sheaf of groups
+`obj` on the smooth `k`-schemes with a map `unit` from the sheaf of units, pointed by the unit $1$,
+through which every pointed map from $\mathbb{G}_m$ to a strongly $\mathbb{A}^1$-invariant sheaf
+of groups factors by exactly one homomorphism (`FreeStronglyA1Invariant`,
+`AtlasOfSpheres/Theory/Motivic/StronglyA1Invariant.lean`).
+
+Morel's $\mathbf{F}^{\mathbb{A}^1}(1)$ is $\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$, which has this
+property by his Lemma 6.23 (manuscript, p. 219); the structure is the property, not his sheaf. Any
+two terms have isomorphic sheaves of groups (`FreeStronglyA1Invariant.exists_iso`). That a term
+exists is not proved: a statement of the atlas says "there is one whose sheaf of groups is …" and
+so has the existence as a part of what is to be proved. The base point is `0` because the sheaf of
+units is written additively. A real definition since 2026-12-18. -/
+abbrev FA1Gm (k : Type u) [CommRing k] : Type (u + 1) :=
+  FreeStronglyA1Invariant (S := AlgebraicGeometry.Spec (CommRingCat.of k)) (GmSheaf k).toSet
+    (0 : (GmSheaf k).sections)
 
 /-! Unramified Milnor–Witt and Milnor K-theory are real definitions. Over a field, `KMW k n` and
 `KM k n` (`AtlasOfSpheres/Theory/MilnorWitt/MilnorWittSheaf.lean`, `MilnorKM.lean`) are Morel's unramified sheaves on

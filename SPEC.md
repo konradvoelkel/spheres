@@ -1243,7 +1243,18 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   (`\KM_{@{n+2}}/24`), a bound of a sheaf is `AbSheaf.Contains` or `AbSheaf.SurjectsOnto` (a mono, an epi of sheaves), and a
   value with one unknown end (`A . ?`, `? . B`) states the other end in the same way.
 - **Very effective hermitian K-theory**: `pi_kq` is `PiKQ`, the very effective cover of `KQ` (`VeryEffectiveCover.lean`). Like `KQ` it
-  is meant for $2$ invertible: over $\operatorname{Spec}\mathbb{Z}$ and in characteristic $2$ the symbol has no rendering.
+  is meant for $2$ invertible: over $\operatorname{Spec}\mathbb{Z}$ and in characteristic $2$ the symbol has no rendering. The two
+  items there (Röndigs, arXiv 2610.03069v2) take $\mathbf{KQ}$ from Calmès–Harpaz–Nardin, built on homotopy symmetric forms
+  (his §4, first sentence, and the proof of Proposition 4.6); our `KQ` has the symmetric forms of Schlichting's complexes, and that the
+  two agree where $2$ is not invertible is a theorem we do not have. So the symbol stays without a rendering there (2026-12-18).
+- **The free strongly $\mathbb{A}^1$-invariant sheaf of groups**: `FA1` with the index $1$ is `FA1Gm k` (`Interface/Motivic.lean`), a
+  structure with Morel's universal property: a strongly $\mathbb{A}^1$-invariant sheaf of groups (bijections on the sections and on
+  $H^1_{Nis}$ along $X\times\mathbb{A}^1\to X$, his Definition 7) with a pointed map from $\mathbb{G}_m$ through which every pointed
+  map to such a sheaf of groups factors by exactly one homomorphism (`Theory/Motivic/StronglyA1Invariant.lean`). It is a property and not
+  a sheaf with a name, so a cell of groups with this value states `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`: that a free one exists is a
+  part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as given).
+  Any two are isomorphic (proved). Other indices would need the smash powers of $\mathbb{G}_m$ and have no rendering; the `extension`
+  of a value (here the central extension by $\mathbf{K}^{MW}_2$) is for display and is in no statement.
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 
 ---
