@@ -148,6 +148,7 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
 | `SphereRealization.lean` | The map from the motivic spheres to the points of the spheres |
 | `SphereSuspension.lean` | The suspensions of the motivic spheres under a realization functor |
+| `SphereValue.lean` | The class of a motivic sphere on the points, as a class of a sphere: the one map behind the unstable and the stable realization maps, for an order of the coordinates of the cube and of the sphere; the two suspensions without a sign |
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
 

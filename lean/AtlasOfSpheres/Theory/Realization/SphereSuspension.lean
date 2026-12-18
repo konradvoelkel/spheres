@@ -8,16 +8,40 @@ import AtlasOfSpheres.Theory.Realization.SphereRealization
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The maps `Realization.sphereMap : S^{d+q,q} ⟶ Map(T(-), S^{d+qσ})` commute with the structure maps
-of the motivic sphere spectrum (`sphereCircleMap_sphereMap`, `sphereGmMap_sphereMap`). So the maps
-`Realization.spherePi` of the homotopy presheaves turn the simplicial suspension into the suspension
-in the last simplicial coordinate (`spherePi_circleSuspension`) and the `𝔾ₘ`-suspension into the
-suspension by `S^σ` in the new loop coordinate (`spherePi_gmSuspension`).
+## Main definitions
 
-No sign appears: `spherePi` reverses and flips the simplicial coordinates (`revOp`), an
-antiautomorphism of the homotopy group that undoes the order of TauCeti's comparison of the
-simplicial with the topological homotopy groups. It differs from `piGrpToFix` by the sign
-`(-1)^{(n+1)(n+2)/2}` where the group is commutative.
+* `Realization.spherePi`: the homotopy presheaf `π_{n+1+w,w}(S^{d+q,q})`, at a fixed point of
+  `T(U)`, to `π_{n+1}` of the fixed points of the `w`-fold loops of `S^{d+qσ}`. Every realization
+  map of the atlas is this homomorphism followed by a map of spaces.
+
+## Main results
+
+* `Realization.sphereCircleMap_sphereMap`, `Realization.sphereGmMap_sphereMap`: the maps
+  `Realization.sphereMap : S^{d+q,q} ⟶ Map(T(-), S^{d+qσ})` commute with the structure maps of the
+  motivic sphere spectrum.
+* `Realization.spherePi_circleSuspension`: the simplicial suspension goes to the suspension in the
+  last simplicial coordinate of the cube.
+* `Realization.spherePi_gmSuspension`: the `𝔾ₘ`-suspension goes to the suspension by `S^σ` in the
+  new loop coordinate.
+
+## The orientation
+
+A simplicial class is read on the cube by `TopCat.toSSetPiMulEquivHomotopyGroupReverse`: TauCeti's
+comparison, precomposition with its quotient map `Iⁿ⁺¹ → Δⁿ⁺¹`, followed by the reversal
+`t ↦ (1 - tₙ, …, 1 - t₀)` of the cube (`RealizationPi.lean`). With the reversal the simplicial
+suspension is the product with the circle in the last coordinate of the cube, the convention of
+TauCeti's suspension homomorphism, so both theorems hold without a sign and without a reversed
+loop. Until 2026-12-18 only the stable maps used the reversal, and this file carried it as a map
+`revOp` after an evaluation with values in the opposite group; the unstable maps used TauCeti's
+comparison alone and the commutativity of the target. Now the reversal is part of the one
+comparison (`Realization.piGrpToFix`), and `RealizationMaps.lean` has the list of what each map
+used before and uses now.
+
+## Generality
+
+Any realization functor with a loop in the points of `𝔾ₘ` and a map of these points to the circle
+`S^σ` (`GmSphere`); the atlas uses the complex points over `ℂ` and over `ℝ`. `param`, `midParam`
+and `family_map_eq` are statements about the interval and about families of based maps.
 -/
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval
@@ -250,143 +274,24 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
         (fibrePath_lift _ _ V n _ w _)
   · exact congrArg (fun r ↦ RepSphere.smash d q 0 1 (_, repCube 1 fun _ ↦ r)) (param_left t).symm
 
-/-! ### The reversal of the simplicial coordinates -/
-
-section Rev
-
-variable {M : Type*} [TopologicalSpace M] {m₀ : M}
-
-/-- The generalized loop with all coordinates flipped and in the opposite order. -/
-def revLoop {n : ℕ} (γ : GenLoop (Fin n) M m₀) : GenLoop (Fin n) M m₀ :=
-  ⟨γ.1.comp ⟨fun t i ↦ unitInterval.symm (t i.rev), by fun_prop⟩, by
-    rintro t ⟨i, hi⟩
-    refine γ.2 _ ⟨i.rev, ?_⟩
-    change unitInterval.symm (t i.rev.rev) = 0 ∨ unitInterval.symm (t i.rev.rev) = 1
-    rw [Fin.rev_rev]
-    rcases hi with hi | hi <;> rw [hi] <;> simp⟩
-
-lemma revLoop_apply {n : ℕ} (γ : GenLoop (Fin n) M m₀) (t : Fin n → I) :
-    revLoop γ t = γ fun i ↦ unitInterval.symm (t i.rev) := rfl
-
-lemma revLoop_homotopic {n : ℕ} {γ γ' : GenLoop (Fin n) M m₀} (h : GenLoop.Homotopic γ γ') :
-    GenLoop.Homotopic (revLoop γ) (revLoop γ') := by
-  obtain ⟨H⟩ := h
-  refine ⟨{ toFun := fun p ↦ H (p.1, fun i ↦ unitInterval.symm (p.2 i.rev))
-            continuous_toFun := by fun_prop
-            map_zero_left := fun t ↦ H.map_zero_left _
-            map_one_left := fun t ↦ H.map_one_left _
-            prop' := ?_ }⟩
-  rintro u t ⟨i, hi⟩
-  refine H.prop' u _ ⟨i.rev, ?_⟩
-  change unitInterval.symm (t i.rev.rev) = 0 ∨ unitInterval.symm (t i.rev.rev) = 1
-  rw [Fin.rev_rev]
-  rcases hi with hi | hi <;> rw [hi] <;> simp
-
-lemma revLoop_transAt {n : ℕ} (i : Fin n) (p q : GenLoop (Fin n) M m₀) :
-    revLoop (GenLoop.transAt i.rev p q) = GenLoop.transAt i (revLoop q) (revLoop p) := by
-  have hu (t : Fin n → I) (a b : I) (hab : b = unitInterval.symm a) :
-      Function.update (fun j ↦ unitInterval.symm (t j.rev)) i.rev b =
-        fun j ↦ unitInterval.symm (Function.update t i a j.rev) := by
-    ext j
-    by_cases hj : j = i.rev
-    · subst hj
-      simp [hab]
-    · have hj' : j.rev ≠ i := fun h ↦ hj (by rw [← h, Fin.rev_rev])
-      simp [Function.update_of_ne hj, Function.update_of_ne hj']
-  have hb (r : GenLoop (Fin n) M m₀) (t : Fin n → I) (a : I) (ha : a = 0 ∨ a = 1) :
-      r (Function.update t i.rev a) = m₀ := r.2 _ ⟨i.rev, by simpa using ha⟩
-  refine GenLoop.ext _ _ fun t ↦ ?_
-  rw [revLoop_apply]
-  simp only [GenLoop.transAt, GenLoop.coe_copy, Fin.rev_rev, revLoop_apply,
-    unitInterval.coe_symm_eq]
-  rcases lt_trichotomy (t i : ℝ) (1 / 2) with h | h | h
-  · rw [ite_eq_right (by linarith), ite_eq_left h.le]
-    refine congrArg q (hu t _ _ (Subtype.ext ?_))
-    rw [unitInterval.coe_symm_eq, Set.coe_projIcc, Set.coe_projIcc]
-    have := (t i).2.1
-    rw [min_eq_right (by linarith), max_eq_right (by linarith), min_eq_right (by linarith),
-      max_eq_right (by linarith)]
-    ring
-  · rw [ite_eq_left (by linarith), ite_eq_left h.le, hb p, ← hu t _ _ rfl, hb q]
-    · left
-      apply Subtype.ext
-      rw [unitInterval.coe_symm_eq, Set.coe_projIcc, h]
-      norm_num
-    · right
-      rw [h]
-      exact Set.projIcc_of_right_le zero_le_one (by norm_num)
-  · rw [ite_eq_left (by linarith), ite_eq_right (by linarith)]
-    refine congrArg p (hu t _ _ (Subtype.ext ?_))
-    rw [unitInterval.coe_symm_eq, Set.coe_projIcc, Set.coe_projIcc]
-    have := (t i).2.2
-    rw [min_eq_right (by linarith), max_eq_right (by linarith), min_eq_right (by linarith),
-      max_eq_right (by linarith)]
-    ring
-
-/-- **The reversal of all simplicial coordinates** `π_{n+1}(M)ᵒᵖ ⟶ π_{n+1}(M)`: flipping the
-coordinate of the multiplication reverses products, as TauCeti's comparison of the simplicial with
-the topological homotopy groups does. -/
-def revOp (n : ℕ) : (HomotopyGroup (Fin (n + 1)) M m₀)ᵐᵒᵖ →* HomotopyGroup (Fin (n + 1)) M m₀ :=
-  MonoidHom.mk' (fun a ↦ Quotient.map revLoop (fun _ _ ↦ revLoop_homotopic) a.unop) fun a b ↦ by
-    induction a using MulOpposite.rec' with | h a
-    induction b using MulOpposite.rec' with | h b
-    induction a using Quotient.inductionOn with | h p
-    induction b using Quotient.inductionOn with | h q
-    have h₁ := HomotopyGroup.mul_spec (N := Fin (n + 1)) (i := (0 : Fin (n + 1)).rev) (p := q)
-      (q := p)
-    have h₂ := HomotopyGroup.mul_spec (N := Fin (n + 1)) (i := (0 : Fin (n + 1))) (p := revLoop p)
-      (q := revLoop q)
-    refine (congrArg (Quotient.map revLoop fun _ _ ↦ revLoop_homotopic) h₁).trans
-      (Eq.trans ?_ h₂.symm)
-    exact congrArg (Quotient.mk _) (revLoop_transAt 0 p q)
-
-lemma revOp_op_mk (n : ℕ) (γ : GenLoop (Fin (n + 1)) M m₀) :
-    revOp n (MulOpposite.op (⟦γ⟧ : HomotopyGroup (Fin (n + 1)) M m₀)) = ⟦revLoop γ⟧ := rfl
-
-lemma revOp_map {M' : Type*} [TopologicalSpace M'] {m₀' : M'} (f : C(M, M')) (hf : f m₀ = m₀')
-    (n : ℕ) (a : (HomotopyGroup (Fin (n + 1)) M m₀)ᵐᵒᵖ) :
-    revOp n (MulOpposite.op (HomotopyGroup.map f hf a.unop)) =
-      HomotopyGroup.map f hf (revOp n a) := by
-  induction a using MulOpposite.rec' with | h a
-  induction a using Quotient.inductionOn with | h γ
-  rfl
-
-/-- **The reversal turns a suspension with reversed loop in the first coordinate into the suspension
-in the last coordinate.** -/
-lemma revOp_firstProd {C : TopCat.{0}} {M' : Type*} [TopologicalSpace M'] {c₀ : C} {m₀' : M'}
-    (ν : C(C × M, M')) (hl : ∀ m, ν (c₀, m) = m₀') (hr : ∀ c, ν (c, m₀) = m₀') (κ : C(Fin 1 → I, C))
-    (hκ : ∀ s ∈ Cube.boundary (Fin 1), κ s = c₀) (κ' : C(I, C)) (h₀ : κ' 0 = c₀) (h₁ : κ' 1 = c₀)
-    (h : ∀ s, κ s = κ' (s 0)) (n : ℕ) (a : (HomotopyGroup (Fin (n + 1)) M m₀)ᵐᵒᵖ) :
-    revOp (n + 1) (MulOpposite.op (firstProd ν hl hr (PtSSet.revCube κ')
-      (PtSSet.revCube_boundary κ' h₀ h₁) n a.unop)) =
-      HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom ν hl hr κ hκ (revOp n a)) := by
-  induction a using MulOpposite.rec' with | h a
-  induction a using Quotient.inductionOn with | h γ
-  refine (congrArg (fun x ↦ revOp (n + 1) (MulOpposite.op x))
-    (HomotopyGroup.congrEquiv_mk _ _)).trans ?_
-  refine Eq.trans ?_ (HomotopyGroup.congrEquiv_mk _ _).symm
-  refine congrArg (Quotient.mk _) (GenLoop.ext _ _ fun t ↦ congrArg ν (Prod.ext ?_ ?_))
-  · refine Eq.trans ?_ (h _).symm
-    exact congrArg κ' (unitInterval.symm_symm _)
-  · exact congrArg γ (funext fun i ↦ congrArg (fun j ↦ unitInterval.symm (t j)) (Fin.rev_succ i))
-
-end Rev
-
 /-! ### The suspensions on the fixed points of the iterated loops -/
 
 section Fix
 
 variable {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- The homotopy presheaves of a motivic sphere, at a fixed point, to the homotopy groups of the
-fixed points of the iterated loops of the representation sphere, with the simplicial coordinates
-reversed. -/
+/-- **The homotopy presheaves of a motivic sphere, at a fixed point, go to the homotopy groups of
+the fixed points of the iterated loops of the representation sphere**: the map of the motivic
+sphere to `Map(T(-), S^{d+qσ})` on homotopy presheaves (`piMap`), evaluated at the fixed point
+(`piGrpToFix`). A homomorphism in every degree; the unstable and the stable realization maps of the
+atlas are both built on it. -/
 def spherePi (d q n w : ℕ) : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U) →*
     HomotopyGroup (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt :=
-  (revOp n).comp ((R.piGrpToFix _ x hx n).comp ((piMap l (sphereMap G d q) n w).app (op U)).hom)
+  (R.piGrpToFix _ x hx n).comp ((piMap l (sphereMap G d q) n w).app (op U)).hom
 
 /-- **The simplicial suspension of the motivic spheres** goes to the suspension in the last
-simplicial coordinate. -/
+simplicial coordinate: the class of `γ` goes to the class of `(t, s) ↦ γ t ∧ κ s`, with `κ`
+TauCeti's cube map `I ⟶ S¹`. -/
 theorem spherePi_circleSuspension (d q n w : ℕ)
     (a : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U)) :
     spherePi G x hx (d + 1) q (n + 1) w
@@ -400,10 +305,9 @@ theorem spherePi_circleSuspension (d q n w : ℕ)
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (circleSuspension_piMap l (sphereMap G d q)
     (sphereMap G (d + 1) q) (circlePairing c d q) circleLoop circleLoop_zero circleLoop_one _
       (sphereCircleMap_sphereMap G d q) n w)
-  refine (congrArg (fun b ↦ revOp (n + 1) (R.piGrpToFix _ x hx (n + 1) b)) h).trans ?_
-  refine (congrArg (revOp (n + 1)) (piGrpToFix_pairPi x hx _ _ _ _ n _)).trans ?_
-  refine revOp_firstProd _ _ _ _ _ circleLoop circleLoop_zero circleLoop_one
-    (fun s ↦ congrArg circleCube (funext fun i ↦ ?_)) n _
+  refine (congrArg (R.piGrpToFix _ x hx (n + 1)) h).trans ?_
+  refine piGrpToFix_pairPi x hx _ circleLoop circleLoop_zero circleLoop_one circleCube
+    circleCube_boundary (fun s ↦ congrArg circleCube (funext fun i ↦ ?_)) n _
   rw [Subsingleton.elim i 0]
   rfl
 
@@ -422,8 +326,9 @@ lemma family_map_eq {K K' : EqSpace.{0}} (Φ : Family (TopCat.of I) K K') (n : �
   refine (congrArg (fun k ↦ Φ.fix (r, k)) h).trans ((Φ.fix_pt r).trans ?_)
   exact ((congrArg (fun k ↦ Φ.fix ((0 : I), k)) h).trans (Φ.fix_pt _)).symm
 
-/-- **The `𝔾ₘ`-suspension of the motivic spheres** goes to the suspension by `S^σ` in the loop
-coordinate. -/
+/-- **The `𝔾ₘ`-suspension of the motivic spheres** goes to the suspension by `S^σ` in the new loop
+coordinate: a point `x` of the `w`-fold loops goes to the loop `t ↦ x ∧ κ t`, with `κ` TauCeti's
+cube map `I ⟶ S^σ`. -/
 theorem spherePi_gmSuspension (d q n w : ℕ)
     (a : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U)) :
     spherePi G x hx d (q + 1) n (w + 1)
@@ -434,9 +339,8 @@ theorem spherePi_gmSuspension (d q n w : ℕ)
         (((gmFamily G d q).loopsIter ε w).fix_pt _) (spherePi G x hx d q n w a) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (gmSuspension_piMap l (sphereMap G d q)
     (sphereMap G d (q + 1)) (gmFamily G d q) (0 : I) _ (sphereGmMap_sphereMap G d q) n w)
-  refine (congrArg (fun b ↦ revOp n (R.piGrpToFix _ x hx n b)) h).trans ?_
-  refine (congrArg (revOp n) (piGrpToFix_spaceMap x hx _ _ n _)).trans ?_
-  refine (revOp_map _ _ n _).trans ?_
+  refine (congrArg (R.piGrpToFix _ x hx n) h).trans ?_
+  refine (piGrpToFix_spaceMap x hx _ _ n _).trans ?_
   exact family_map_eq _ n _
 
 end Fix

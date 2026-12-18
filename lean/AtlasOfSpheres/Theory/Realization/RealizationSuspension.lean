@@ -207,38 +207,46 @@ section Eval
 
 variable {K K' : EqSpace.{u}} {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
+/-- The evaluation at a fixed point on cubes: the class of a map `Δⁿ⁺¹ → Map(T(U), K)`, as a
+generalized loop of TauCeti's comparison, evaluated and read on the reversed cube. -/
 lemma piGrpToFix_eq (K : EqSpace.{u}) (n : ℕ) (b : (piGrp (R.space K) n).obj (op U)) :
-    R.piGrpToFix K x hx n b = MulOpposite.op (HomotopyGroup.map (R.evalFix K x hx).hom
+    R.piGrpToFix K x hx n b = HomotopyGroup.reverse (HomotopyGroup.map (R.evalFix K x hx).hom
       (rfl : _ = K.fixPt) (R.topPi K U n b)) :=
-  (TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite_apply _).trans
-    (congrArg MulOpposite.op (toSSetPiEquiv_map (R.evalFix K x hx) rfl b))
+  (TopCat.toSSetPiMulEquivHomotopyGroupReverse_apply _).trans
+    (congrArg HomotopyGroup.reverse (toSSetPiEquiv_map (R.evalFix K x hx) rfl b))
 
 lemma _root_.AtlasOfSpheres.EqSpace.Family.fix_pt {A : TopCat.{u}} (Φ : Family A K K') (a : A) :
     Φ.fix (a, K.fixPt) = K'.fixPt := Subtype.ext (Φ.right a)
 
-/-- The evaluation is natural in the target. -/
+/-- The evaluation at a fixed point is natural in the target: a member of a family of based maps
+`K → K'` acts on the homotopy groups of the fixed points by the map it induces. -/
 lemma piGrpToFix_spaceMap {A : TopCat.{u}} (Φ : Family A K K') (a : A) (n : ℕ)
     (b : (piGrp (R.space K) n).obj (op U)) :
     R.piGrpToFix K' x hx n (((piGrpMap (R.spaceMap Φ a) n).app (op U)).hom b) =
-      MulOpposite.op (HomotopyGroup.map (Φ.fix.comp ⟨fun k ↦ (a, k), by fun_prop⟩)
-        (Φ.fix_pt a) (R.piGrpToFix K x hx n b).unop) := by
+      HomotopyGroup.map (Φ.fix.comp ⟨fun k ↦ (a, k), by fun_prop⟩) (Φ.fix_pt a)
+        (R.piGrpToFix K x hx n b) := by
   rw [piGrpToFix_eq, piGrpToFix_eq]
-  refine congrArg MulOpposite.op ?_
+  refine Eq.trans (congrArg HomotopyGroup.reverse ?_) (HomotopyGroup.reverse_map _ _ _)
   refine (congrArg _ (toSSetPiEquiv_map (mapsHom Φ a U) (R.mapsPair₁_right Φ U a) b)).trans ?_
   refine (HomotopyGroup.map_comp_apply (R.evalFix K' x hx).hom rfl (mapsHom Φ a U).hom
     (R.mapsPair₁_right Φ U a) _).trans ?_
   exact (HomotopyGroup.map_comp_apply (Φ.fix.comp ⟨fun k ↦ (a, k), by fun_prop⟩)
     (Φ.fix_pt a) (R.evalFix K x hx).hom rfl _).symm
 
-/-- The evaluation of the suspension map of a pairing. -/
+/-- **The suspension map of a pairing, evaluated at a fixed point, is the product with the loop in
+the last coordinate of the cube**: for a pairing `P : C × K → K'` and a loop `κ` in `C`, a class
+`[γ]` of `π_{n+1}` goes to the class of `(t, s) ↦ P (κ s, γ t)` in `π_{n+2}`. No sign and no
+reversed loop appear, because `piGrpToFix` reads the simplicial classes on the reversed cube. -/
 lemma piGrpToFix_pairPi {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') (κ : C(I, C))
-    (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀) (n : ℕ) (b : (piGrp (R.space K) n).obj (op U)) :
+    (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀) (κ' : C(Fin 1 → I, C))
+    (hκ' : ∀ s ∈ Cube.boundary (Fin 1), κ' s = c₀) (h : ∀ s, κ' s = κ (s 0)) (n : ℕ)
+    (b : (piGrp (R.space K) n).obj (op U)) :
     R.piGrpToFix K' x hx (n + 1) (((R.pairPi P κ h₀ h₁ n).app (op U)).hom b) =
-      MulOpposite.op (firstProd (m₀ := K.fixPt) (m₀' := K'.fixPt) P.fix
-        (fun k ↦ Subtype.ext (P.left k.1)) P.fix_pt (revCube κ) (revCube_boundary κ h₀ h₁) n
-        (R.piGrpToFix K x hx n b).unop) := by
+      HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom (m₀ := K.fixPt) (m₀' := K'.fixPt)
+        P.fix (fun k ↦ Subtype.ext (P.left k.1)) P.fix_pt κ' hκ' (R.piGrpToFix K x hx n b)) := by
   rw [piGrpToFix_eq, piGrpToFix_eq]
-  refine congrArg MulOpposite.op ?_
+  refine Eq.trans (congrArg HomotopyGroup.reverse ?_)
+    (reverse_firstProd _ _ _ κ h₀ h₁ κ' hκ' h n _)
   refine (congrArg _ (R.topPi_pairPi P κ h₀ h₁ U n b)).trans ?_
   exact firstProd_natural _ _ _ _ _ _ _ _ n _ _ _ _ (fun _ _ ↦ rfl) _
 

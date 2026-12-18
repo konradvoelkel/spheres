@@ -18,6 +18,10 @@ points of the iterated loops of `S^{d+qσ}` are the based equivariant maps `S^{b
 * the suspension by `𝔾ₘ` goes to the sign suspension (`c2Val_sign`), up to the homotopy of
   `EquivariantArc.lean` between two collapses of the cube to `S^{(b+1)σ}`.
 
+The orientation is the one of all realization maps of the atlas (the list is in
+`RealizationMaps.lean`): a term uses the same `spherePi` and the same exponential law `toBased` as
+the unstable `c2PiHom`, from which real realization is defined.
+
 Not formalized: that it is the map of a realization functor on the stable homotopy category, and
 that it commutes with the stabilizations from the unstable groups.
 -/
