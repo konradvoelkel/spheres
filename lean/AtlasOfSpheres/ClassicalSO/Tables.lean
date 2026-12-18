@@ -1278,7 +1278,7 @@ Value: 0. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n7_i4 :
     Nonempty (Additive (SOPi 7 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_four (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i4
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i5  sha256:dcb6fbb74776bfd9
@@ -1418,7 +1418,7 @@ Value: 0. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n9_i4 :
     Nonempty (Additive (SOPi 9 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_four (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i4
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i5  sha256:0db77b37208d14ac

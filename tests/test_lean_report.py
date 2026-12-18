@@ -221,6 +221,9 @@ def test_report_counts_agree_with_the_generator() -> None:
         "mimura_toda_1964_su.n4_i4",
         "mimura_toda_1964_su.n3_i5",
         "mimura_toda_1964_su.n4_i5",
+        # pi_4(SO(n)) = 0 for n >= 6 by the realification SU(3) -> SO(6) (RealificationSix.lean)
+        "mimura_1967_so.n7_i4",
+        "mimura_1967_so.n9_i4",
         "kervaire_1960_so.n3_i2",
         "kervaire_1960_so.n3_i4",
         "kervaire_1960_so.n4_i4",
