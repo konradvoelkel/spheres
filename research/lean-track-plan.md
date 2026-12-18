@@ -35,7 +35,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   for each stem and weight: the field is quantified after the number.
 
 **Decisions waiting for Konrad** (at the end): the cohomological dimension in `cd k ≤ 2` (blocks seven items); to confirm, the statements with the characteristic inverted on
-the groups of sections, the two data edits of notation, `ringChar k ≠ 2` over `F_q`, and the definitions of `G₂` and `F₄`; from before, the orientation of the realization maps.
+the groups of sections, the two data edits of notation, `ringChar k ≠ 2` over `F_q`, and the definitions of `G₂`, `F₄`, `E₆`, `E₇` and `E₈` (the last two
+contain transcribed formulas whose identities are checked numerically, not in Lean); from before, the orientation of the realization maps.
 
 ## State at the start (`279739a`)
 
