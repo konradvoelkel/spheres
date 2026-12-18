@@ -1,7 +1,7 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
 
 /-!
-# The degree of `-1` on `S^{cσ}` and the row of stem `0` in every weight
+# The action of `-1` on `π_*(Ω^{cσ} X)` and the row of stem `0` in every weight
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
@@ -16,8 +16,9 @@ conjugation (`ConjMaps`), and `M_b = Map_*(S^{bσ}, X)^{C₂}`.
 * `map_tauMap_conjSphere`: **the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}`.**
   On loops it is the flip of all `c` coordinates of the cube, since `-1` on `S^{cσ}` is that flip
   on the cube (`repCube_symm`), and the flip of `c` loop coordinates is the `(-1)^c`-th power
-  (`HomotopyGroup.map_flipOn`). This is the degree `(-1)^c` of `-1` on `S^{cσ}`.
-* `signFiberMapHom_conjSphere`: **the attaching degree `1 + (-1)^{c+1}`.** In the fibre sequence
+  (`HomotopyGroup.map_flipOn`). In words that Lean does not have: `-1` has the degree `(-1)^c`
+  on `S^{cσ}`.
+* `signFiberMapHom_conjSphere`: **the kernel of the map from the fibre.** In the fibre sequence
   `Ω Ω^σ Ω^{cσ} X → Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂} → (Ω^σ Ω^{cσ} X)^{C₂}`, whose three terms are
   `Ω^{2+c} X → M_{2+c} → M_{1+c}`: if `π_M(M_{1+c})` and `π_{M+1}(M_c)` are trivial, the first map
   is onto on `π_M` and its kernel are the `((-1)^c - 1)`-th powers. So it is injective for even
@@ -35,15 +36,16 @@ conjugation (`ConjMaps`), and `M_b = Map_*(S^{bσ}, X)^{C₂}`.
 
 `M_{2+c} = Map_*(S^σ, Ω^σ W)^{C₂}` for `W = Ω^{cσ} X` (the adjunction of
 `EquivariantConjMaps.lean`, twice). For any `C₂`-space `W`, the boundary map of the fibre sequence
-over `(Ω^σ W)^{C₂} = Map_*(S^σ, W)^{C₂}` is the underlying map, and on the image of
+over `(Ω^σ W)^{C₂} = Map_*(S^σ, W)^{C₂}` is the inverse of the underlying map, and on the image of
 `π_{N+1}(Ω W)` it is `Γ ↦ (Γ · (τ Γ)⁻¹)⁻¹` (`EquivariantLoopFixed.lean`). With `τ Γ = Γ^{(-1)^c}`
 the boundary map is the `((-1)^c - 1)`-th power there. The image of `π_{N+1}(Ω W)` is everything
 if `π_{N+1}(W^{C₂}) = π_{N+1}(M_c)` is trivial. For `X = Sᵖ` and the group `π^{C₂}_{p,b}`, both
 groups that have to vanish are groups `π^{C₂}_{p-1,b'}(S^{p,0})`, which are trivial
 (`c2FixedPoints_bijective`), and the fibre contributes `π_p(Sᵖ) ≅ ℤ`.
 
-In the language of cells: `S^{bσ}/C₂` is the suspension of the real projective space of dimension
-`b - 1`, and its top cell is attached with degree `1 + (-1)^{b-1}` to the cell below.
+In the language of cells, which Lean does not have here: `S^{bσ}/C₂` is the suspension of the
+real projective space of dimension `b - 1`, and its top cell is attached with degree
+`1 + (-1)^{b-1}` to the cell below, up to the sign.
 
 ## Generality
 
@@ -116,8 +118,9 @@ lemma conjSphereHomeomorph_const :
 variable [ContinuousConstSMul C₂ X] (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
 
 include htriv in
-/-- **The degree of `-1` on `S^{cσ}`: for a trivial action on `X`, the generator of `C₂` acts on
-`π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}`.** Proof: the generator sends a based map `f` on `S^{cσ}` to
+/-- **For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by
+`z ↦ z^{(-1)^c}`.** (In words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.)
+Proof: the generator sends a based map `f` on `S^{cσ}` to
 `y ↦ f(-y)`; the cube map turns the flip `s_i ↦ 1 - s_i` of all coordinates into `-1`
 (`repCube_symm`), so on the loops `Ω^c X` the generator is the flip of all `c` coordinates, which
 acts by the `(-1)^c`-th power (`HomotopyGroup.map_flipOn`). -/
@@ -187,10 +190,11 @@ lemma signMapsAddOneHomeomorph_const :
 variable (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
 
 include htriv in
-/-- **The attaching degree `1 + (-1)^{c+1}` of the top cell of `S^{(2+c)σ}/C₂`.** Let `C₂` act
-trivially on `X`, and let `π_M(M_{1+c})` and `π_{M+1}(M_c)` be trivial. Then the map
-`π_M(Ω Ω^σ Ω^{cσ} X) → π_M(Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂})` from the fibre, that is
-`π_{M+2+c}(X) → π_M(M_{2+c})`, is onto, and its kernel are the `((-1)^c - 1)`-th powers.
+/-- **The map `π_{M+2+c}(X) → π_M(M_{2+c})` from the fibre is onto, and its kernel are the
+`((-1)^c - 1)`-th powers**, if `C₂` acts trivially on `X` and `π_M(M_{1+c})` and `π_{M+1}(M_c)` are
+trivial. The map is `π_M(Ω Ω^σ Ω^{cσ} X) → π_M(Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂})`. (In words that
+Lean does not have: the top cell of `S^{(2+c)σ}/C₂` is attached with a degree that is `0` for even
+`c` and `±2` for odd `c`; the powers above are the multiples of `-(1 + (-1)^{c+1})`.)
 Proof: the next term of the exact sequence is `π_M` of the fixed points of `Ω^σ Ω^{cσ} X`, which
 are `M_{1+c}`, so the map is onto. For the kernel, `signFiberMapHom_eq_one_iff_of_tau` applies to
 `W = Ω^{cσ} X`: the generator acts on `π_*(W)` by the `(-1)^c`-th power

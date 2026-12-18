@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
 import AtlasOfSpheres.Theory.Classical.Freudenthal
+import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 
 /-!
 # The stabilization `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` from the two suspensions
@@ -158,30 +159,10 @@ theorem stableStep {P Q A B : ℕ} (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : ℕ)
 theorem ι_bijective (s w : ℤ) (n : ℕ)
     (h : R ((c2StableStart s w).1 + 2 * n) ((c2StableStart s w).2.1 + n)
       ((c2StableStart s w).2.2.1 + 2 * n) ((c2StableStart s w).2.2.2 + n)) :
-    Function.Bijective (C2StablePi.ι s w n) := by
-  have hQ := c2StableStart_le s w
-  have h2 := c2StableStart_two_le s w
-  have key : (c2StableSequence (c2StableStart s w).1 (c2StableStart s w).2.1
-      (c2StableStart s w).2.2.1 (c2StableStart s w).2.2.2 hQ h2).IsEventuallyConstantFrom n := by
-    intro j φ
-    have hle : n ≤ j := leOfHom φ
-    induction j, hle using Nat.le_induction with
-    | base =>
-      have : φ = 𝟙 _ := Subsingleton.elim _ _
-      rw [this, CategoryTheory.Functor.map_id]
-      infer_instance
-    | succ j hj ih =>
-      have e : φ = homOfLE hj ≫ homOfLE (Nat.le_add_right j 1) := Subsingleton.elim _ _
-      rw [e, CategoryTheory.Functor.map_comp]
-      have h1 := ih (homOfLE hj)
-      have h3 : IsIso (c2StableStep (c2StableStart s w).1 (c2StableStart s w).2.1
-          (c2StableStart s w).2.2.1 (c2StableStart s w).2.2.2 hQ h2 j) := by
-        rw [ConcreteCategory.isIso_iff_bijective]
-        exact H.stableStep hR hQ h2 j (hR.term hj h)
-      rw [c2StableSequence_map_succ]
-      exact @IsIso.comp_isIso _ _ _ _ _ _ _ h1 h3
-  have := key.isIso_ι_of_isColimit (Limits.colimit.isColimit _)
-  exact (ConcreteCategory.isIso_iff_bijective _).1 this
+    Function.Bijective (C2StablePi.ι s w n) :=
+  Functor.bijective_ι_ofSequence (c2StableStep _ _ _ _ (c2StableStart_le s w)
+    (c2StableStart_two_le s w)) (Limits.colimit.isColimit _) fun j hj ↦
+      H.stableStep hR (c2StableStart_le s w) (c2StableStart_two_le s w) j (hR.term hj h)
 
 /-- **The stabilization is bijective on `R`**, if both suspensions are. -/
 theorem c2Stab_bijective {p q a b : ℕ} {s w : ℤ} (hq : q ≤ p) (hb : b ≤ a)
@@ -316,16 +297,13 @@ include H
 theorem ι_surjective (s w : ℤ) (n : ℕ)
     (h : C2EdgeRange ((c2StableStart s w).1 + 2 * n) ((c2StableStart s w).2.1 + n)
       ((c2StableStart s w).2.2.1 + 2 * n) ((c2StableStart s w).2.2.2 + n)) :
-    Function.Surjective (C2StablePi.ι s w n) := by
-  have h1 := (H.ι_bijective c2StableRange_closed s w (n + 1) h.rho).2
-  have h0 := H'.stableStep (c2StableStart_le s w) (c2StableStart_two_le s w) n h
-  have e : C2StablePi.ι s w n = c2StableStep (c2StableStart s w).1 (c2StableStart s w).2.1
-      (c2StableStart s w).2.2.1 (c2StableStart s w).2.2.2 (c2StableStart_le s w)
-      (c2StableStart_two_le s w) n ≫ C2StablePi.ι s w (n + 1) := by
-    rw [← c2StableSequence_map_succ]
-    exact (Limits.colimit.w _ (homOfLE (Nat.le_add_right n 1))).symm
-  rw [e]
-  exact h1.comp h0
+    Function.Surjective (C2StablePi.ι s w n) :=
+  Functor.surjective_ι_ofSequence (c2StableStep _ _ _ _ (c2StableStart_le s w)
+    (c2StableStart_two_le s w)) (Limits.colimit.isColimit _) fun j hj ↦
+      hj.eq_or_lt.elim
+        (fun e ↦ e ▸ H'.stableStep (c2StableStart_le s w) (c2StableStart_two_le s w) n h)
+        fun hlt ↦ (H.stableStep c2StableRange_closed (c2StableStart_le s w)
+          (c2StableStart_two_le s w) j (c2StableRange_closed.term hlt h.rho)).2
 
 /-- **The stabilization is surjective up to the edge of the stable range**, if both suspensions
 are, and are bijective in the range. -/

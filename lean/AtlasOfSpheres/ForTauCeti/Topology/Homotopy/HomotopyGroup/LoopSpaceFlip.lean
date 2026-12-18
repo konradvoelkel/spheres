@@ -28,7 +28,14 @@ number of elements, the identity otherwise (`HomotopyGroup.map_flipOn`).
 Any space and base point, any index type `N` for the loops, any index type `M` with an element for
 the homotopy group; `S` is a finite set of coordinates. The proof needs the loop-space shift
 `π_M(Ω^N X) ≅ π_{M ⊕ N}(X)` of TauCeti and that the inverse of a homotopy class may be taken in
-any coordinate (mathlib). For `M` empty the statement has no meaning: `π₀` is not a group.
+any coordinate (mathlib). For `M` empty and `N` nonempty, `π₀(Ω^N X)` is a group too, but it has
+no group instance here, so that case is not stated.
+
+TauCeti has the first case: `HomotopyGroup.fundamentalGroupLoopSpaceMulEquiv_fromPath_mk_map_symm`
+(`TauCeti/Topology/Homotopy/HomotopyGroup/LoopSpace/Reversal.lean`) says that reversing each loop
+of a double loop inverts its class in `π₂(X)`. That is `HomotopyGroup.map_flipOn_singleton` for
+`π₁(ΩX)`, written for paths instead of cubes. The statement here is for every pair of index types
+and every set of coordinates; it is not derived from that lemma.
 
 ## References
 

@@ -38,8 +38,9 @@ lower, and the classes `Λ(a)` have order at most two.
 
 The first four statements are for every space `X` with the trivial action of `C₂`, every base
 point and every finite index type `N` (nonempty; with two elements where the group has to be
-commutative). They are statements about `M_4` and `M_3` only: the lift exists only on `S^{4σ}`
-(see `SignHopf.lean`), so the same proof does not split the extensions in other weights. The
+commutative). They are statements about `M_4` and `M_3` only, because the lift is stated on `S^{4σ}` only; by
+the computation by hand in `SignHopf.lean` the same proof would split the extension in the weights
+`4, 8, 12, …`, and it says nothing in the weights `6, 10, …`. The
 sphere `Sᵖ` enters through three values: `π_{p-1}(Sᵖ) = 0`, `π_p(Sᵖ) = ℤ` and `π_{p+1}(Sᵖ) = ℤ/2`.
 
 ## What is missing for `π^{C₂}_{2,4}`
