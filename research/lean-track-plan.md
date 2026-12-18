@@ -229,7 +229,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
-| L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances. **Done 2026-12-18**: the fibration by the *first* column (its fibre is the block `diag(1, B)`), for a normed division `ℝ`-algebra `K` with `ā a = ‖a‖²` (`StarNormSqClass`); no statement changed | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
+| L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances. **Done 2026-12-18**: the fibration by the *first* column (its fibre is the block `diag(1, B)`), for a normed division `ℝ`-algebra `K` with `ā a = ‖a‖²` (`StarNormSqClass`); the fibrations of `U(n+1)` and `SU(n+1)` are fibre sequences of A5, by the orbit map of a continuous action with a local section (`TauCeti.isFiberSequence_orbitMap`, which is the start of L3); no statement changed | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
 | L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ` | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
 | L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴` | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P | M |
 | L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) |
@@ -289,7 +289,9 @@ Everything else is independent.
 - **Wave 0** (one session): A1, A2. A full check, a report. **Done 2026-12-18**, on `main` and released as `v0.7.0`.
 - **Wave 1** (five sessions, ordered by Konrad on 2026-12-18; the trunk is the integrator's branch): A3 (G), A4 (U), A5 (C), A6 (K), and L0 (L), which needs nothing of the others. E1 (E) and
   M1 (M) can start at the same time if the budget allows; otherwise they open wave 2. Ends with the pilot page of the first stem in front of Konrad, and 34 items without a statement.
-  **Done 2026-12-18**: the five branches are merged into the trunk (35 items without a statement, the bound is the one more); E1 and M1 open wave 2.
+  **Done 2026-12-18**: the five branches are merged into the trunk (35 items without a statement, the bound is the one more); A5, A6 and L0 were each
+  read by a fresh reader against `lean/STYLE.md`, and the lanes corrected what was found (no statement was wrong; the reports are `wave-1-review-lane-*.md`
+  in the notes folder of the sessions, and what was left is in the section "After the review" of each lane's note). E1 and M1 open wave 2.
 - **Wave 2**: C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
   each merge, U2.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
@@ -571,7 +573,12 @@ Each lane took the reversible option and said how to undo it; the hand-over note
 | 18 | The interface is called `TauCeti.IsFiberSequence`, a `Prop`-valued structure in TauCeti's namespace | A5 | one rename, before anything is offered |
 | 19 | **The unstable realization maps changed by a sign**: `complex_unstable` and `real_unstable` on `π_{a,b}` are `(−1)^{i(i+1)/2}` times the maps before, `i = a − b`. This is decision 11 carried out. The sign is a computation by hand, not in Lean, and the docstrings say so. The atlas records for these maps only injective, surjective, bijective, so no value changes; the cited sources give the functor on homotopy categories, and no coordinate convention was looked for at a locator | A6 | the convention sits in one definition (`Realization.piGrpToFix`) |
 | 20 | The evaluation maps of the classical groups are the **first** column `A ↦ A e₀`, not the last: the fibre of the first column is the block `diag(1, B)` that the atlas stabilizes along. The atlas says only "`A ↦ Ae` for a unit vector `e`", so no datum changes | L0 | two definitions (`unitaryEvalMap`, `realCoords`) |
-| 21 | `StarNormSqClass K` (`ā a = ‖a‖²`) is a new class, with instances for every `RCLike` field and for `ℍ`; name and shape are the lane's | L0 | replace by an explicit hypothesis; to decide before anything is offered upstream |
+| 21 | `StarNormSqClass K` (`ā a = ‖a‖²`) is a new class, with instances for every `RCLike` field and for `ℍ`; name and shape are the lane's. The reader of the review found no such class in mathlib (`CStarRing` gives only the norm) | L0 | replace by an explicit hypothesis; to decide before anything is offered upstream |
+
+Left for wave 2 by the reviews, each in the lane's note: the users of exact sequences in `Theory/Groups` (`BottMap.lean`, `RealificationSix.lean`, on TauCeti's
+`Fin (1 + n)`; L1) and in `Theory/Equivariant` (E2) move to `IsFiberSequence`; `SpherePi.castHom` and the three other transports of degrees become
+`HomotopyGroup.castEquiv`; `GenLoop.reverse` for any index type; the hypotheses `Subsingleton` of the interface as instance arguments and `@[expose]` in the
+files prepared for TauCeti; one definition for the three evaluation maps `evalSO`, `evalSU`, `evalSp`; the debt report of `Groups`, to be made again.
 
 ### Decided on 2026-12-18 (all as recommended)
 
