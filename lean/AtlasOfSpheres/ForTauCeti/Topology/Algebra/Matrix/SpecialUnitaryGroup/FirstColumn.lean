@@ -35,9 +35,12 @@ for `n ≥ 1`, the same first column.
 
 * `Matrix.mem_range_specialUnitaryOneBlockSucc_iff`: the block subgroup `diag(1, SU(n))` is the
   stabilizer of `e₀` in `SU(n + 1)`.
+* `TauCeti.specialUnitaryFirstColumn_eq_iff`: the fibres of the first column are the cosets of
+  the block subgroup.
 * `TauCeti.exists_specialUnitaryFirstColumn_localSection`,
   `TauCeti.surjective_specialUnitaryFirstColumn`: for `n ≥ 1` the first column of `SU(n + 1)` has
   a continuous section near `e₀` and is surjective.
+* `TauCeti.bijective_specialUnitaryFirstColumn_one`: `SU(2) → S(K²)` is bijective.
 * `TauCeti.exists_trivialization_specialUnitaryFirstColumn`,
   `TauCeti.specialUnitaryFirstColumn_mem_serreFibrations`: for `n ≥ 1` it is locally trivial with
   fibre `SU(n)`, and a Serre fibration.
@@ -210,6 +213,15 @@ private theorem mem_range_iff_inclusion (g : specialUnitaryGroup (Fin (n + 1)) K
         Pi.single 0 1 :=
   Matrix.mem_range_specialUnitaryOneBlockSucc_iff
 
+/-- **The fibres of the first column of `SU(n + 1)` are the left cosets of the block subgroup
+`diag(1, SU(n))`.** -/
+theorem specialUnitaryFirstColumn_eq_iff {A B : specialUnitaryGroup (Fin (n + 1)) K} :
+    specialUnitaryFirstColumn K n A = specialUnitaryFirstColumn K n B ↔
+      A⁻¹ * B ∈ (Matrix.specialUnitaryOneBlockSucc K n).range :=
+  unitaryFirstColumn_comp_eq_iff (G := specialUnitaryGroup (Fin (n + 1)) K)
+    (ι := Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup)
+    (H := (Matrix.specialUnitaryOneBlockSucc K n).range) mem_range_iff_inclusion A B
+
 variable (K) in
 /-- **A continuous local section of the first column of `SU(n + 1)`**, for `n ≥ 1`: the section
 `s` of the first column of `U(n + 1)`, with its last column multiplied by `det s(x)⁻¹`. -/
@@ -236,6 +248,16 @@ theorem surjective_specialUnitaryFirstColumn (hn : n ≠ 0) :
   have h0 : (0 : Fin (n + 1)) ≠ Fin.last n := fun h ↦ hn (Fin.last_eq_zero_iff.1 h.symm)
   exact ⟨UnitaryGroup.toSpecialUnitaryAt (Fin.last n) A, Subtype.ext (congrArg (WithLp.toLp 2)
     (UnitaryGroup.toSpecialUnitaryAt_mulVec_single h0 A))⟩
+
+variable (K) in
+/-- **The first column `SU(2) → S(K²)` is bijective**: the fibre `SU(1)` is a point. Over `ℝ` this
+is `SO(2) ≅ S¹`, over `ℂ` it is `SU(2) ≅ S³`. -/
+theorem bijective_specialUnitaryFirstColumn_one :
+    Function.Bijective (specialUnitaryFirstColumn K 1) := by
+  refine ⟨fun A B h ↦ ?_, surjective_specialUnitaryFirstColumn K one_ne_zero⟩
+  obtain ⟨C, hC⟩ := specialUnitaryFirstColumn_eq_iff.1 h
+  rw [Subsingleton.elim C 1, map_one] at hC
+  exact inv_mul_eq_one.1 hC.symm
 
 /-- **The first column of `SU(n + 1)` is locally trivial**, for `n ≥ 1`: around every point of the
 sphere the map `SU(n + 1) → S(Kⁿ⁺¹)` has a local trivialization with fibre `SU(n)`. -/

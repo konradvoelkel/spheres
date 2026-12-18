@@ -56,6 +56,7 @@ around every point (`Subgroup.localSectionTrivializationOfCosetFibers`).
   `diag(1, U(n))`.
 * `TauCeti.exists_unitaryFirstColumn_localSection`: the section over `{x | x₀ ≠ 0}`.
 * `TauCeti.surjective_unitaryFirstColumn`: every unit vector is a first column.
+* `TauCeti.bijective_unitaryFirstColumn_zero`: `U(1) → S(K)` is bijective.
 * `TauCeti.exists_trivialization_unitaryFirstColumn`,
   `TauCeti.unitaryFirstColumn_mem_serreFibrations`: the first column is locally trivial with fibre
   `U(n)`, and a Serre fibration.
@@ -248,6 +249,12 @@ theorem unitarySphereHomeomorph_apply_inv_apply (A : unitary (Matrix ι ι K))
     unitarySphereHomeomorph A (unitarySphereHomeomorph A⁻¹ x) = x := by
   rw [← unitarySphereHomeomorph_mul_apply, mul_inv_cancel, unitarySphereHomeomorph_one_apply]
 
+/-- The action on a point of the sphere is continuous in the matrix. -/
+theorem continuous_unitarySphereHomeomorph_apply (x : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
+    Continuous fun A : unitary (Matrix ι ι K) ↦ unitarySphereHomeomorph A x :=
+  Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
+    (continuous_subtypeVal.matrix_mulVec continuous_const)) _
+
 end Sphere
 
 /-! ### The first column, its fibres and the block subgroup -/
@@ -284,8 +291,7 @@ variable (K n) in
 /-- The first column `U(n + 1) → S(Kⁿ⁺¹)` is continuous. -/
 @[fun_prop]
 theorem continuous_unitaryFirstColumn : Continuous (unitaryFirstColumn K n) :=
-  Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
-    (continuous_subtypeVal.matrix_mulVec continuous_const)) _
+  continuous_unitarySphereHomeomorph_apply _
 
 /-- **The fibre of the first column over `e₀` is the block subgroup `diag(1, U(n))`**: a unitary
 matrix fixes `e₀` if and only if it is `diag(1, B)` for a unitary matrix `B`. -/
@@ -651,6 +657,15 @@ theorem unitaryFirstColumn_mem_serreFibrations :
         _root_.TopCat.of (unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) ⟶
           _root_.TopCat.of (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1)) :=
   TopCat.mem_serreFibrations_of_exists_trivialization exists_trivialization_unitaryFirstColumn
+
+variable (K) in
+/-- **The first column `U(1) → S(K)` is bijective**: a unitary matrix of size `1` is a scalar of
+norm `1`. The fibre `U(0)` is a point. -/
+theorem bijective_unitaryFirstColumn_zero : Function.Bijective (unitaryFirstColumn K 0) := by
+  refine ⟨fun A B h ↦ ?_, surjective_unitaryFirstColumn K 0⟩
+  obtain ⟨C, hC⟩ := unitaryFirstColumn_eq_unitaryFirstColumn_iff.1 h
+  rw [Subsingleton.elim C 1, map_one] at hC
+  exact inv_mul_eq_one.1 hC.symm
 
 variable (K) in
 /-- **The block embedding `U(n) → U(n + 1)`, `B ↦ diag(1, B)`, is `(d (n + 1) - 2)`-connected**,
