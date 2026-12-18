@@ -544,7 +544,7 @@ def summary(
         "",
         (
             f"Made by `scripts/lean_debt.py report` at `{rev}`, from the proof paths of {roots} proved statements. "
-            "One file per area has the lists (`wave-1-debt-<area>.md`)."
+            "One file per area, beside this one, has the lists."
         ),
         "",
         _row(("area", *COLUMNS)),
@@ -597,7 +597,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--json", type=Path, default=CACHE / "paths.json")
     ap.add_argument("--cache", type=Path, default=CACHE)
     ap.add_argument("--out", type=Path, default=CACHE)
-    ap.add_argument("--prefix", default="wave-1-debt-")
+    ap.add_argument("--prefix", default="debt-")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--rev", default=None)
     ap.add_argument(

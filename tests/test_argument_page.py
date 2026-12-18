@@ -78,7 +78,13 @@ def export() -> dict[str, Any]:
             20,
             doc="**The space is not empty.** As `X` shows; see `A.second`.",
             uses_s=["AtlasOfSpheres.X"],
-            leaves_b=["Nat.succ_le", "TauCeti.big", "instFoo", "Eq.trans"],
+            leaves_b=[
+                "Nat.succ_le",
+                "TauCeti.big",
+                "instFoo",
+                "Eq.trans",
+                "LT.lt.ne",
+            ],
         ),
         decl(
             "AtlasOfSpheres.A.second",
@@ -131,6 +137,13 @@ def export() -> dict[str, Any]:
                 "library": "TauCeti",
                 "module": "TauCeti.Big",
                 "doc": "**The big theorem.**",
+            },
+            "LT.lt.ne": {
+                "name": "LT.lt.ne",
+                "kind": "theorem",
+                "library": "mathlib",
+                "module": "Mathlib.Order.Basic",
+                "doc": "**Alias** of `ne_of_lt`.",
             },
             "instFoo": {
                 "name": "instFoo",
@@ -283,8 +296,8 @@ def test_page() -> None:
     assert (
         "A number below its successor." in first and "More words" not in first
     )
-    assert "1 of Lean’s core" in first
-    assert "instFoo" not in first
+    assert "1 of Lean’s core" in first and "1 of mathlib" in first
+    assert "instFoo" not in first and "LT.lt.ne" not in first
     # the definition with its body; the link to the file at the commit
     assert "X : Type :=\n  Unit" in text
     assert (

@@ -641,7 +641,7 @@ def _suffix_anchors(ds: Sequence[Decl]) -> dict[str, str]:
 
 def cited(ex: Export, d: Decl) -> tuple[list[Leaf], dict[str, int]]:
     """Of the leaves of a proof: the theorems of TauCeti and mathlib that are named on the page (those with a
-    docstring; tactics' own lemmas left out), and how many other lemmas each library contributes."""
+    docstring; tactics' own lemmas and aliases left out), and how many other lemmas each library contributes."""
     named: list[Leaf] = []
     rest: dict[str, int] = {}
     for n in d.leaves_body:
@@ -652,6 +652,7 @@ def cited(ex: Export, d: Decl) -> tuple[list[Leaf], dict[str, int]]:
             leaf.library in _NAMED_LIBRARIES
             and leaf.doc
             and not leaf.module.startswith("Mathlib.Tactic")
+            and not leaf.doc.lstrip().startswith("**Alias**")
         ):
             named.append(leaf)
         else:
