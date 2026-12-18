@@ -4,5 +4,5 @@
   { "date": "2026-12-10", "proved": 32 },
   { "date": "2026-12-16", "proved": 39, "what": "C₂-equivariant" },
   { "date": "2026-12-17", "proved": 88, "what": "Freudenthal, the first stem, stable SU, SO, Sp, C₂ rows" },
-  { "date": "2026-12-18", "proved": 111, "what": "negative C₂ stems" }
+  { "date": "2026-12-18", "proved": 113, "what": "negative C₂ stems, the C₂ suspension theorem" }
 ]

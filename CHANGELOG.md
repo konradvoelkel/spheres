@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the equivariant suspension theorem for $C_2$
+
+- Proved in Lean: `c2_freudenthal_iso` and `c2_freudenthal_edge`, 113 proofs in all. The stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,b-q}$ is
+  bijective for $a\leq2p-2$, $a-b\leq2(p-q)-2$, $a-b\leq p-2$, and onto when each bound is one larger. Both suspensions are
+  (`EquivariantFreudenthal.lean`): the trivial one is induced by the map of $C_2$-spaces $S^{p,q}\to\Omega S^{p+1,q}$, the sign one by
+  $S^{p,q}\to\Omega^\sigma S^{p+1,q+1}$; a map of $C_2$-spaces that is connected on the underlying spaces and on the fixed points induces a bijection on the
+  homotopy groups of the based $C_2$-maps out of $S^{b\sigma}$ in a range, one free cell at a time (`EquivariantCompression.lean`, by compressing cubes
+  relative to their boundary, `CubeCompression.lean`), and the connectivity is Freudenthal's theorem on the underlying spheres and on the fixed points.
+
 ## 2026-12-18 — Lean: the stable $C_2$ stems $-1$ and $-2$
 
 - 22 cells of the tables of Araki–Iriye are proved, 111 proofs in all: for $s<0$ the fixed-point map $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is bijective (proved on

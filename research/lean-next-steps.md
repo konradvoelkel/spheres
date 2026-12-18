@@ -4,16 +4,15 @@
 > (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (2026-12-18): 3,371 statements, all on definitions; 111 proved (51 classical, 23 about the groups, 33 over `C₂`, 4 motivic); 65 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
+State (2026-12-18): 3,371 statements, all on definitions; 113 proved (51 classical, 23 about the groups, 35 over `C₂`, 4 motivic); 65 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
 
 > **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
 > the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
 > 1. **F2 converse** (`IsCartesianUpTo` from `m`-connected maps of homotopy fibres): step 1, the five lemma (`SerreFiveLemma.lean`), is built but is *not
 >    needed* by the cheaper route; step 2 (fibrewise mapping-path space, sections extend over the cube, assembly; 600–900 lines, three files) is not started.
 >    Then F7 (Freudenthal for `n`-connected spaces) and F8 (Blakers–Massey); no atlas statement depends on them.
-> 2. **E5** (`c2_freudenthal_iso`, `c2_freudenthal_edge`): five lemma over the exact sequences down to `π₀`/`π₁`, now that E4b has the homomorphism
->    lemmas and `underlying` of the suspensions is known. L. Since 2026-12-18 both statements are reduced to "the trivial and the sign suspension are bijective in
->    the range, onto up to its edge" (`EquivariantStableRange.lean`); what these two need is in `lean-track-plan.md`, T5.
+> 2. **E5** (`c2_freudenthal_iso`, `c2_freudenthal_edge`): **proved 2026-12-18** (`EquivariantFreudenthal.lean`), not by the five lemma but by compressing cubes
+>    cell by cell of `S^{bσ}` (`CubeCompression.lean`, `EquivariantCompression.lean`); the route is in `lean-track-plan.md`, T5.
 > 3. **The two Adams rules** `j_so_injective/surjective` (`jHomStable`; compatibility of `jHom` with the block embeddings, sign choice is Konrad's, §7.2 of `lean-refactoring.md`).
 > 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
 > 5. 65 motivic atlas items still have no statement (M4 is built, and `KMW_naive` of M9, 2026-12-18); the unproved statements are counted in `STATUS.md`.
@@ -146,7 +145,7 @@ where the third map restricts to `S^{(b−1)σ}`. At `b = 0`, `M_0 = X^{C₂} = 
 | E3 | `fixed_points_negative`, `c2_stable_negative_vanishing` | E2 on each term of the colimit | S | E2 |
 | E4a | `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` | **Built (2026-12-17, `EquivariantTrivialTarget.lean`).** For a trivial action on `X`, `M_1` is a space of based maps on an interval, so contractible (the contraction `f ↦ f ∘ P_t` pulls the trivial coordinate to 1); then the sequence for `b = 2` | S | E1 |
 | E4b | `c2_equivariant_degree`, `c2_sign_suspended_self_maps` (both **built** 2026-12-17) | `0 → ℤ → C2Pi p q p q → ℤ → 0`: the first map is injective because its composite with the underlying degree is `1 + (−1)^{b+q} = 2` for `b = q` | M | E2 |
-| E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` | Compare the sequences before and after a suspension; the three conditions of the statement should come from the underlying sphere, the fixed points, and the fibre of `(Ω^σ Σ^σ X)^{C₂} → X^{C₂}` | L | E1, F6 (done) |
+| E5 | `c2_freudenthal_iso`, `c2_freudenthal_edge` (both **built** 2026-12-18, `EquivariantFreudenthal.lean`) | Each suspension is induced by a map of `C₂`-spaces `X → ΩΣX`, `X → Ω^σΣ^σX`; such a map, connected on the underlying spaces and on the fixed points, induces a bijection on `π_n` of the based `C₂`-maps out of `S^{bσ}` in a range (one free cell at a time, by compressing cubes relative to their boundary; no exact sequence, so `π₀` and all base points come along). The three conditions come from the underlying sphere, the fixed points of the trivial suspension (`S^{p−q}`), and the fixed points of the sign suspension (the fixed-point map of `S^{p+1,q+1}` below `p`) | L | E1, F6 (done) |
 
 **E1–E3 are built (2026-12-16)**; the seven statements are proved unchanged. The lifting form alone proves them: strict lifting composes, so
 neither exact sequences nor base points enter (`CubeLifting.lean`, `EquivariantRestriction.lean`, `EquivariantRange.lean`). E3 was not only

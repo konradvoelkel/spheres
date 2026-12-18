@@ -26,9 +26,9 @@ the trivial and the sign suspension are bijective on `R` (`C2SuspensionsBijectiv
   `c2_freudenthal_edge` to the two suspensions (`c2_freudenthal_iso_of_suspensions`,
   `c2_freudenthal_edge_of_suspensions`).
 
-Not proved here: that the suspensions are bijective in the whole stable range, where `a ≥ p` and
-the free cells of `S^{bσ}` matter (the equivariant Freudenthal theorem; the plan is in
-`research/lean-track-plan.md`, T5).
+That the suspensions are bijective in the whole stable range, where `a ≥ p` and the free cells of
+`S^{bσ}` matter (the equivariant Freudenthal theorem), is proved in `EquivariantFreudenthal.lean`
+(`c2SuspensionsBijective`, `c2SuspensionsSurjective`).
 -/
 
 namespace AtlasOfSpheres

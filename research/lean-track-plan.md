@@ -8,13 +8,16 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 111 statements):
+**Proved** (61 → 113 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
   (`LoopCup.lean`, `ProjectivePlane.lean`, `FirstStem.lean`).
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
+- T5: `c2_freudenthal_iso` and `c2_freudenthal_edge`, the equivariant suspension theorem for `C₂` and the representation spheres (`CubeCompression.lean`,
+  `EquivariantCompression.lean`, `SphereLoopMap.lean`, `EquivariantLoops.lean`, `EquivariantConjMaps.lean`, `EquivariantFreudenthal.lean`). Not by the five lemma of
+  the plan but by compressing cubes one free cell at a time; the route is under T5 below.
 
 **Stated, not proved** (3,026 → 3,371 statements; 72 items of the atlas have none, 217 before):
 
@@ -26,8 +29,6 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`), and the stabilization is proved bijective for `a < p`,
-  where the fixed points decide; that the suspensions are bijective for `p ≤ a ≤ 2p − 2` is not started.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
@@ -108,7 +109,25 @@ on the level of sections, sheaves on the level of sheaves (SPEC §5.7). 22 state
 
 **T5.** `lean-next-steps.md` §4, E5: the five lemma along the sequences that remove one free cell, from the underlying spheres and the fixed points.
 
-**T5, what is there and what is missing (2026-12-18, read, nothing built).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
+**T5, as built (2026-12-18).** The plan below (exact sequences and the five lemma) was not followed; the proof compresses cubes instead, which treats `π₀`, the
+base points and the group structures uniformly.
+
+1. `CubeCompression n φ` (`CubeCompression.lean`): every `n`-cube in the target of `φ` whose boundary is lifted is homotopic, relative to the boundary, to the image
+   of a cube with that boundary. An `m`-connected map compresses `n`-cubes for `n ≤ m` (TauCeti's disk compression in the mapping cylinder); a map that compresses
+   `n`- and `(n+1)`-cubes is bijective on `π_n` at every base point.
+2. One free cell (`EquivariantCompression.lean`): for a based map `e : X → Y` of `C₂`-spaces, if `e` compresses `(n + b + 1)`-cubes and the induced map on
+   `Map_*(S^{bσ}, −)^{C₂}` compresses `n`-cubes, the induced map on `Map_*(S^{(b+1)σ}, −)^{C₂}` compresses `n`-cubes: compress on the equator, lift the homotopy
+   along the restriction (a fibration, `EquivariantFibration.lean`), compress the remaining cube on the upper hemisphere, double it equivariantly.
+3. The suspensions as such maps (`EquivariantLoops.lean`, `EquivariantConjMaps.lean`, `EquivariantFreudenthal.lean`): the trivial one is induced by
+   `S^{p,q} → ΩS^{p+1,q}` (loops with the action on the values; maps into loops are loops of maps), the sign one by `S^{p,q} → Ω^σ S^{p+1,q+1}` (based maps out of
+   `S^σ` with the conjugation action; maps into them are maps out of the smash product).
+4. Connectivity: on the underlying spheres both are the map of Freudenthal's theorem, `(2p − 1)`-connected (`SphereLoopMap.lean`, from
+   `underlying_suspension_core`); on the fixed points the case `b = 0` of the theorem itself is used, which was known: the trivial suspension is the suspension of
+   `S^{p−q}` there, and the sign suspension does not change the fixed points while the fixed-point map of `S^{p+1,q+1}` is bijective below `p`.
+
+TauCeti's boundary map of a fibration is natural (`fibrationBoundary_map`), contrary to what the note below says; it was not needed.
+
+**T5, the plan before (2026-12-18, read; superseded by the above).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
 over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.
 
 - *The part `a ≤ p − 1` is proved* (`c2Stab_bijective_of_lt`, `EquivariantStableRange.lean`): for `a < p` and `a − b ≤ 2(p − q) − 2` the fixed-point map is bijective
