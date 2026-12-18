@@ -1,6 +1,41 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
 import AtlasOfSpheres.Theory.Classical.SphereReflection
 
+/-!
+# The underlying class of the image of the fibre, for the circle `S^σ`
+
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+For a `C₂`-space `X` with a fixed base point `x₀`, the fibre of the restriction
+`Map_*(S^σ, X)^{C₂} → X^{C₂}` is `Ω X` (`EquivariantFibration.lean`, `b = 0`): a loop `c` goes to
+the map on the circle `S^σ` that is `c` on the upper half and `τ ∘ c` on the lower half, `τ` the
+action of the generator of `C₂` (`signFiberFun`, `signFiberFun_upper`, `signFiberFun_lower`).
+
+## Main result
+
+`underlying_signFiberMap`: **the underlying class of the image of `[γ] ∈ π_N(Ω X)` in
+`π_N(Map_*(S^σ, X)^{C₂})` is `[Γ] · (τ_* [Γ])⁻¹` in `π_{N ⊕ 1}(X)`**, where `Γ` is `γ` read as a
+loop of dimension `N ⊕ 1` (`curryLoop`, `curryClass`) and `τ` is `tauMap`.
+
+Proof: on the cube map of `S^σ` (`toSphere_repCube_sign`, `toCube_repCube_one`) the underlying
+loop is `τ ∘ Γ` on the half `s ≤ 1/2` of the last coordinate and `Γ` on the other half, each run
+with the parameter `(2s - 1)²`. The homotopy `Hfun` changes the parameter linearly to `|2s - 1|`
+(`rhoPt`, `continuous_Hfun`, `Hfun_boundary`), and with that parameter the loop is the
+concatenation of the reversed `τ ∘ Γ` and `Γ` in the last coordinate (`transAt_eq_Hfun`).
+
+## Generality
+
+Any `C₂`-space `X` with continuous action and fixed base point, any index type `N` (nonempty for
+the statement in the group). The statement is for the circle `S^σ` only. For `S^{bσ}` the same
+question is answered through the adjunction, by applying this file to `Ω^{(b-1)σ} X`
+(`EquivariantLoopFixed.lean`, `EquivariantSignDegree.lean`).
+
+## References
+
+No source was read for this file.
+-/
+
 open MulAction Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
 
@@ -220,8 +255,7 @@ theorem continuous_Hfun : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦ Hfun
       (γ.1 fun i ↦ p.2 (Sum.inl i)).1 (fun _ ↦ rhoPt p.1 (p.2 (Sum.inr 0)))
     rw [h0]
     have e := loop_apply_boundary (γ.1 fun i ↦ p.2 (Sum.inl i)) 0 (Or.inl rfl)
-    erw [e]
-    exact hx₀ (-1)
+    exact (congrArg ((-1 : C₂) • ·) e).trans ((hx₀ (-1)).trans e.symm)
 
 theorem rhoPt_of_boundary (u s : I) (hs : s = 0 ∨ s = 1) : rhoPt u s = 1 := by
   refine Subtype.ext ?_
@@ -245,7 +279,7 @@ theorem Hfun_boundary (u : I) (t : I^(N ⊕ Fin (0 + 1))) (ht : t ∈ Cube.bound
       exact loop_apply_boundary (γ.1 fun i ↦ t (Sum.inl i)) 1 (Or.inr rfl)
   unfold Hfun
   split_ifs
-  · erw [key]; exact hx₀ (-1)
+  · exact (congrArg ((-1 : C₂) • ·) key).trans (hx₀ (-1))
   · exact key
 
 include hx₀ in

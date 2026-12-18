@@ -26,6 +26,10 @@ conjugation (`ConjMaps`), and `M_b = Map_*(S^{bσ}, X)^{C₂}`.
   `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`**, for `p > b`.
 * `c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`: **the stable stems `π^{C₂}_{0,w}` are `ℤ`
   for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`.**
+* `c2StablePi_zero_rat_of_even`, `c2StablePi_zero_rat_of_odd`: rationally they are `ℚ` for even
+  `w ≥ 2` and `0` for odd `w ≥ 1`. These are the parts of positive weight of the atlas families
+  `greenlees_quigley_rational_c2_stem_zero_even` and `greenlees_quigley_rational_c2_stem_zero_odd`;
+  the families include the negative weights, which are not proved.
 
 ## The argument
 
@@ -342,5 +346,41 @@ theorem c2StablePi_zero_of_odd (w : ℕ) (hw : 3 ≤ w) (ho : Odd w) :
   obtain ⟨e'⟩ := c2Pi_addEquiv_c2StablePi (p := w + 1) (q := 0) (a := w + 1) (b := w) (s := 0)
     (w := w) (Nat.zero_le _) (by omega) (by simp) (by simp) ⟨by omega, by omega, by omega⟩
   exact ⟨e'.symm.trans e⟩
+
+/-! ## Rationally -/
+
+/-- A group in which every element is killed by `2` vanishes rationally: `a ⊗ q = 2a ⊗ q/2`. -/
+lemma subsingleton_tensorProduct_rat_of_add_self {A : Type*} [AddCommGroup A]
+    (h : ∀ a : A, a + a = 0) : Subsingleton (TensorProduct ℤ A ℚ) := by
+  refine subsingleton_of_forall_eq 0 fun x ↦ ?_
+  refine TensorProduct.inductionOn x (fun a q ↦ ?_) fun x y hx hy ↦ by rw [hx, hy, add_zero]
+  have hq : a ⊗ₜ[ℤ] q = (a + a) ⊗ₜ[ℤ] (q / 2) := by
+    rw [TensorProduct.add_tmul, ← TensorProduct.tmul_add, add_halves]
+  rw [hq, h, TensorProduct.zero_tmul]
+
+/-- **Rationally `π^{C₂}_{0,w}` is `ℚ` for even `w ≥ 2`**: the part of positive weight of the
+atlas family `greenlees_quigley_rational_c2_stem_zero_even`. -/
+theorem c2StablePi_zero_rat_of_even (w : ℕ) (hw : 2 ≤ w) (he : Even w) :
+    Nonempty (TensorProduct ℤ (C2StablePi 0 w) ℚ ≃+ ℚ) := by
+  obtain ⟨e⟩ := c2StablePi_zero_of_even w hw he
+  exact ⟨((TensorProduct.congr e.toIntLinearEquiv (LinearEquiv.refl ℤ ℚ)).trans
+    (TensorProduct.lid ℤ ℚ)).toAddEquiv⟩
+
+/-- **Rationally `π^{C₂}_{0,w}` vanishes for odd `w ≥ 1`**: the part of positive weight of the
+atlas family `greenlees_quigley_rational_c2_stem_zero_odd`. Proof: the group is trivial for
+`w = 1` and `ℤ/2` for `w ≥ 3`, so `2` kills it. -/
+theorem c2StablePi_zero_rat_of_odd (w : ℕ) (ho : Odd w) :
+    Nonempty (TensorProduct ℤ (C2StablePi 0 w) ℚ ≃+ Unit) := by
+  have h2 : ∀ a : C2StablePi 0 w, a + a = 0 := by
+    rcases Nat.lt_or_ge w 3 with h | h
+    · obtain rfl : w = 1 := by
+        rcases ho with ⟨k, rfl⟩
+        omega
+      obtain ⟨e⟩ := c2StablePi_zero_one
+      exact fun a ↦ e.injective (Subsingleton.elim _ _)
+    · obtain ⟨e⟩ := c2StablePi_zero_of_odd w h ho
+      exact fun a ↦ e.injective (by rw [map_add, map_zero]; exact CharTwo.add_self_eq_zero _)
+  have := subsingleton_tensorProduct_rat_of_add_self h2
+  exact ⟨addEquivUnitOfSubsingleton _⟩
 
 end AtlasOfSpheres
