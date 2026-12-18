@@ -45,6 +45,7 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `EquivariantArc.lean` | The two collapses of the cube to the sign sphere are equivariantly homotopic |
 | `EquivariantDescent.lean` | The double mapping cylinder with an involution |
 | `EquivariantFibration.lean` | The fibration of equivariant maps on `S^{(b+1)σ}` over those on `S^{bσ}` |
+| `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
