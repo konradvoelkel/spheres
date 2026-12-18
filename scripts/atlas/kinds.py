@@ -299,6 +299,17 @@ def _between(
     )
 
 
+# the maps that exist for single groups only, (map kind, from kind) -> the index of the source -> that of the target:
+# Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4); SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄ (SPEC §13.37)
+RANKS: dict[tuple[str, str], dict[int, int]] = {
+    ("covering", "classical_sp"): {1: 3, 2: 5},
+    ("covering", "classical_su"): {4: 6},
+    ("evaluation", "exceptional"): {2: 6},
+    ("inclusion", "classical_su"): {3: 2},
+    ("inclusion", "classical_so"): {9: 4},
+    ("inclusion", "exceptional"): {2: 7},
+}
+
 # (map kind, from kind) -> (to kind, transform); the transform gives None where the map does not exist
 MAPS: dict[
     tuple[str, str], tuple[str, Callable[[Idx, Idx], tuple[Idx, Idx] | None]]
@@ -319,14 +330,30 @@ MAPS: dict[
         "classical_stable",
         lambda t, s: ({}, {"k": s["i"]}) if t["n"] == INFTY else None,
     ),
-    # Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4)
-    ("covering", "classical_sp"): ("classical_so", _between({1: 3, 2: 5})),
-    ("covering", "classical_su"): ("classical_so", _between({4: 6})),
-    # SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄ (SPEC §13.37)
-    ("evaluation", "exceptional"): ("classical_unstable", _between({2: 6})),
-    ("inclusion", "classical_su"): ("exceptional", _between({3: 2})),
-    ("inclusion", "classical_so"): ("exceptional", _between({9: 4})),
-    ("inclusion", "exceptional"): ("classical_so", _between({2: 7})),
+    ("covering", "classical_sp"): (
+        "classical_so",
+        _between(RANKS["covering", "classical_sp"]),
+    ),
+    ("covering", "classical_su"): (
+        "classical_so",
+        _between(RANKS["covering", "classical_su"]),
+    ),
+    ("evaluation", "exceptional"): (
+        "classical_unstable",
+        _between(RANKS["evaluation", "exceptional"]),
+    ),
+    ("inclusion", "classical_su"): (
+        "exceptional",
+        _between(RANKS["inclusion", "classical_su"]),
+    ),
+    ("inclusion", "classical_so"): (
+        "exceptional",
+        _between(RANKS["inclusion", "classical_so"]),
+    ),
+    ("inclusion", "exceptional"): (
+        "classical_so",
+        _between(RANKS["inclusion", "exceptional"]),
+    ),
     ("complex_betti", "motivic_unstable"): (
         "classical_unstable",
         lambda t, s: ({"n": t["p"]}, {"i": s["a"]}),
@@ -392,16 +419,7 @@ MAPS: dict[
 
 MAP_KINDS = sorted({k for k, _ in MAPS})
 # the maps that exist for single groups only
-SINGLE_GROUPS = frozenset(
-    {
-        ("covering", "classical_sp"),
-        ("covering", "classical_su"),
-        ("evaluation", "exceptional"),
-        ("inclusion", "classical_su"),
-        ("inclusion", "classical_so"),
-        ("inclusion", "exceptional"),
-    }
-)
+SINGLE_GROUPS = frozenset(RANKS)
 
 
 def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:

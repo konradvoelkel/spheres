@@ -1,0 +1,127 @@
+import AtlasOfSpheres.SpinFive
+import TauCeti.Topology.Algebra.Quaternion.SpecialOrthogonal
+
+/-!
+# The spin coverings `Sp(1) → SO(3)` and `Sp(2) → SO(5)` as one map
+
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+The atlas map `spin_cover_sp` exists between two pairs of groups. `SpinCover.map n m h` is that map
+`Sp(n) → SO(m)`, where `h` says that `(n, m)` is `(1, 3)` or `(2, 5)`:
+
+* `rotThree : Sp(1) → SO(3)`, the conjugation of the imaginary quaternions by a unit quaternion
+  (TauCeti, `Quaternion.unitaryToSpecialOrthogonalGroup`) on the entry of a `1 × 1` matrix
+  (`entry : Sp(1) ≃ₜ unitary ℍ`); a covering map by TauCeti's
+  `Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`.
+* `SpinFive.rotSO : Sp(2) → SO(5)` (`SpinFive.lean`).
+
+`spinCoverSp n m i h` is the induced homomorphism `πᵢ(Sp(n)) → πᵢ(SO(m))`, and it is bijective for
+`i ≥ 2` (`spinCoverSp_bijective`), because a covering map induces isomorphisms on the higher homotopy
+groups (TauCeti, `HomotopyGroup.map_bijective`). This proves the map rule `spin_cover_sp_iso`.
+
+## References
+
+* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, 6.17.
+-/
+
+open Matrix Quaternion TauCeti
+open scoped Quaternion
+
+noncomputable section
+
+namespace AtlasOfSpheres.SpinCover
+
+open SpinFive
+
+/-- The entry of a `1 × 1` matrix of `Sp(1)` is a unit quaternion. -/
+theorem entry_mem (A : CompactSp 1) : A.1 0 0 ∈ unitary ℍ[ℝ] := by
+  have h1 : (star A.1 * A.1) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
+    rw [Unitary.star_mul_self_of_mem A.2]
+  have h2 : (A.1 * star A.1) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
+    rw [Unitary.mul_star_self_of_mem A.2]
+  simp [Matrix.mul_apply] at h1 h2
+  exact Unitary.mem_iff.2 ⟨h1, h2⟩
+
+/-- A unit quaternion, as a `1 × 1` matrix of `Sp(1)`. -/
+theorem of_mem (q : unitary ℍ[ℝ]) :
+    (Matrix.of fun _ _ : Fin 1 ↦ (q : ℍ[ℝ])) ∈ unitary (Matrix (Fin 1) (Fin 1) ℍ[ℝ]) := by
+  refine Unitary.mem_iff.2 ⟨?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Unitary.star_mul_self_of_mem q.2, Unitary.mul_star_self_of_mem q.2]
+
+/-- `Sp(1)` is the group of unit quaternions. -/
+def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
+  toFun A := ⟨A.1 0 0, entry_mem A⟩
+  invFun q := ⟨Matrix.of fun _ _ ↦ (q : ℍ[ℝ]), of_mem q⟩
+  left_inv A := by
+    refine Subtype.ext (Matrix.ext fun i j ↦ ?_)
+    fin_cases i; fin_cases j; rfl
+  right_inv q := rfl
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact (continuous_apply 0).comp ((continuous_apply 0).comp continuous_subtypeVal)
+  continuous_invFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact continuous_pi fun _ ↦ continuous_pi fun _ ↦ continuous_subtypeVal
+
+theorem entry_mul (A B : CompactSp 1) : entry (A * B) = entry A * entry B := by
+  refine Subtype.ext ?_
+  change (A.1 * B.1) 0 0 = A.1 0 0 * B.1 0 0
+  simp [Matrix.mul_apply]
+
+/-- **The covering `Sp(1) → SO(3)`**: the conjugation of the imaginary quaternions by a unit
+quaternion (TauCeti), on the `1 × 1` matrices. -/
+def rotThree : CompactSp 1 →* SO 3 where
+  toFun A := unitaryToSpecialOrthogonalGroup (R := ℝ) (entry A)
+  map_one' := by
+    have : entry 1 = 1 := Subtype.ext (by
+      change (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 = 1
+      simp)
+    rw [this, map_one]
+  map_mul' A B := by rw [entry_mul, map_mul]
+
+theorem continuous_rotThree : Continuous rotThree :=
+  continuous_unitaryToSpecialOrthogonalGroup.comp entry.continuous
+
+theorem isCoveringMap_rotThree : IsCoveringMap rotThree :=
+  isCoveringMap_unitaryToSpecialOrthogonalGroup.comp_homeomorph entry
+
+/-- The spin coverings in low rank: `Sp(1) → SO(3)` and `Sp(2) → SO(5)`. -/
+def map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : C(CompactSp n, SO m) :=
+  if h1 : n = 1 ∧ m = 3 then by
+    obtain ⟨rfl, rfl⟩ := h1
+    exact ⟨rotThree, continuous_rotThree⟩
+  else by
+    obtain ⟨rfl, rfl⟩ := h.resolve_left h1
+    exact ⟨rotSO, continuous_rotSO⟩
+
+theorem map_one' (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : map n m h 1 = 1 := by
+  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h
+  · exact map_one rotThree
+  · exact map_one rotSO
+
+theorem isCoveringMap_map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) :
+    IsCoveringMap (map n m h) := by
+  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h
+  · exact isCoveringMap_rotThree
+  · exact isCoveringMap_rotSO
+
+end AtlasOfSpheres.SpinCover
+
+namespace AtlasOfSpheres
+
+/-- The map of `πᵢ` induced by the spin covering `Sp(n) → SO(m)`, for `(n, m) = (1, 3)` and `(2, 5)`,
+a homomorphism of the additive groups. -/
+def spinCoverSp (n m i : ℕ) [NeZero i] (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) :
+    Additive (CompactSpPi n i) →+ Additive (SOPi m i) :=
+  (HomotopyGroup.mapHom (N := Fin i) (SpinCover.map n m h) (SpinCover.map_one' n m h)).toAdditive
+
+/-- **A covering induces isomorphisms on `πᵢ` for `i ≥ 2`**: `πᵢ(Sp(1)) ≅ πᵢ(SO(3))` and
+`πᵢ(Sp(2)) ≅ πᵢ(SO(5))`. -/
+theorem spinCoverSp_bijective (n m i : ℕ) [NeZero i] (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5)
+    (hi : 2 ≤ i) : Function.Bijective (spinCoverSp n m i h) := by
+  have : Nontrivial (Fin i) := Fin.nontrivial_iff_two_le.2 hi
+  exact HomotopyGroup.map_bijective (N := Fin i) (SpinCover.isCoveringMap_map n m h)
+    (SpinCover.map_one' n m h)
+
+end AtlasOfSpheres

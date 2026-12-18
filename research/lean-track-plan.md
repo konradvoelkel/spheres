@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 129 statements):
+**Proved** (61 → 130 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -33,7 +33,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
   `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
-**Stated, not proved** (3,026 → 3,371 statements; 72 items of the atlas have none, 217 before):
+**Stated, not proved** (3,026 → 3,372 statements; 71 items of the atlas have none, 217 before):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
 - 321 statements of the exceptional atlas, every cell of it: `G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined (`ExceptionalGroups.lean`); the maps are not.
@@ -48,9 +48,9 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
   `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
   Not started.
-- The rule `spin_cover_sp_iso` has no statement yet: the covering `Sp(2) → SO(5)` is defined now (`SpinFive.rotSO`), and TauCeti has `Sp(1) → SO(3)`
-  (`Quaternion.unitaryToSpecialOrthogonalGroup`), so the generator can state it once it knows a Lean term for the map `spin_cover_sp` (`lean_terms.py`);
-  both cases are proved as theorems (`soPi_five`, `soPi_three`). `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.
+- The rule `spin_cover_sp_iso` is stated and proved (2026-12-18, `SpinCover.lean`): `spinCoverSp n m i h` is the map of `πᵢ` of the covering `Sp(n) → SO(m)`,
+  where `h` says that `(n, m)` is `(1, 3)` or `(2, 5)`; the generator writes the target index of a map that exists for single groups as the line through
+  its points (`2n + 1`), and the statement's condition `n = 1 ∨ n = 2` gives `h`. `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.
 - `π₄(SO(n)) = 0` for `n ≥ 6` is proved (2026-12-18, `RealificationSix.lean`): the realification `SU(3) → SO(6)` restricts on `SU(2)` to the image of
   `diag(1, a)` under `Sp(2) → SO(5)` (right multiplication by `ā` on `ℍ = ℂ ⊕ ℂ j`), and `Sp(1) → Sp(2) → SO(5) → SO(6)` is onto on `π₄`. `π₅(SO(6)) ≅ ℤ`
   follows in the same way (the square makes `π₅(SO(5)) → π₅(SO(6))` zero). Left in degree 5: `π₅(SO(3))`, `π₅(SO(4))`, `π₅(SO(5))` need `π₅(S³)` (the

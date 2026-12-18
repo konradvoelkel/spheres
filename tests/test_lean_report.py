@@ -245,6 +245,8 @@ def test_report_counts_agree_with_the_generator() -> None:
         "so4_splitting",
         "so8_splitting",
         "sp1_is_s3",
+        # the coverings Sp(1) -> SO(3) and Sp(2) -> SO(5) as one map (SpinCover.lean)
+        "spin_cover_sp_iso",
         "stab_so_edge",
         "stab_so_iso",
         "stab_sp_edge",

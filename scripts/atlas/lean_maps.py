@@ -19,7 +19,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from .domain import Domain, MapRule
-from .kinds import GROUPS, KINDS, MAPS, transform
+from .kinds import GROUPS, KINDS, MAPS, RANKS, transform
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
@@ -38,18 +38,23 @@ from .lean_terms import (
 
 
 def affine(
-    map_kind: str, fk: str, tk: str
+    map_kind: str, fk: str, tk: str, single: bool = False
 ) -> tuple[dict[str, str], dict[str, str]]:
     """The map's index transform (kinds.MAPS) as Lean ℤ expressions over the source indices.
 
     Every transform is affine, so evaluating it at 0 and at the unit vectors determines it;
-    a further point checks that it really is affine."""
+    a further point checks that it really is affine. A map that exists for single groups only
+    (kinds.RANKS) has no value at 0: with `single`, for a map with a Lean term, its transform is the
+    line through its points."""
     if fk in GROUPS and map_kind == "stable_j_homomorphism":
         raise Unexpressible(
             "the stable J-homomorphism has no Lean definition yet", "map"
         )
     FK = KINDS[fk]
     names = [*FK.target, *FK.source]
+    ranks = RANKS.get((map_kind, fk))
+    if single and ranks is not None and MAPS[map_kind, fk][0] == tk:
+        return {"n": _through(ranks)}, {n: n for n in FK.source}
 
     def at(v: Mapping[str, int]) -> dict[str, int]:
         t = {n: v.get(n, 0) for n in FK.target}
@@ -86,6 +91,22 @@ def affine(
     tt = {o[2:]: expr(o) for o in zero if o.startswith("t.")}
     ss = {o[2:]: expr(o) for o in zero if o.startswith("s.")}
     return tt, ss
+
+
+def _through(ranks: Mapping[int, int]) -> str:
+    """The index of the target of a map that exists for single groups (kinds.RANKS), as a Lean ℤ expression in
+    `n`: the line through its one or two points. The statement's condition names the groups, and the Lean map
+    asks for a proof that `n` is one of them."""
+    (a, b), *more = sorted(ranks.items())
+    slope = 1
+    if more:
+        ((c, d),) = more
+        slope, rest = divmod(d - b, c - a)
+        if rest:
+            raise Unexpressible("the map's indices are not on a line", "map")
+    head = "n" if slope == 1 else f"{slope} * n"
+    shift = b - slope * a
+    return head if not shift else f"{head} + {shift}".replace("+ -", "- ")
 
 
 # the properties of a map that need no group structure on its source
@@ -136,7 +157,7 @@ def map_statement(
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
-    tt, ss = affine(m.kind, fk, tk)
+    tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     to_base = m.to_base or ""
     # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
     ell = BASE_ELL.get(to_base)
@@ -334,6 +355,15 @@ def _j_homomorphism(a: str, b: str) -> str | None:
     return None
 
 
+def _spin_cover_sp(a: str, b: str) -> str | None:
+    """`spinCoverSp` (SpinCover.lean), πᵢ(Sp(n)) → πᵢ(SO(m)) for (n, m) = (1, 3) and (2, 5)."""
+    src = re.fullmatch(rf"Additive \(CompactSpPi {_ARG} {_ARG}\)", a)
+    dst = re.fullmatch(rf"Additive \(SOPi (\(.+\)|\S+) {_ARG}\)", b)
+    if src and dst and src[2] == dst[2]:
+        return f"spinCoverSp {src[1]} {dst[1]} {src[2]}{OMEGA}"
+    return None
+
+
 def _stab_group(
     group: str, stable: str, name: str
 ) -> Callable[[str, str], str | None]:
@@ -366,6 +396,7 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_su": _stab_group("SUPi", "SUStablePi", "stabSU"),
     "stab_so": _stab_group("SOPi", "SOStablePi", "stabSO"),
     "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),
+    "spin_cover_sp": _spin_cover_sp,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = (

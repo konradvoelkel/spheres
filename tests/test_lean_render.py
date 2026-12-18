@@ -10,7 +10,7 @@ from atlas import lean as L
 from atlas import lean_maps as LM
 from atlas import lean_terms as LT
 from atlas import terms as T
-from atlas.kinds import KINDS, MAPS, SINGLE_GROUPS, transform
+from atlas.kinds import KINDS, MAPS, RANKS, SINGLE_GROUPS, transform
 from conftest import real_plain
 from hypothesis import given
 from hypothesis import strategies as st
@@ -464,6 +464,27 @@ def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
                 assert eval(expr, {}, dict(env)) == x  # our own output
 
     run()
+
+
+@pytest.mark.parametrize(("map_kind", "fk"), sorted(SINGLE_GROUPS))
+def test_a_map_of_single_groups_is_the_line_through_them(
+    map_kind: str, fk: str
+) -> None:
+    tk = MAPS[(map_kind, fk)][0]
+    tt, ss = LM.affine(map_kind, fk, tk, single=True)
+    assert ss == {n: n for n in KINDS[fk].source}
+    for n, m in RANKS[(map_kind, fk)].items():
+        assert eval(tt["n"], {}, {"n": n}) == m  # our own output
+
+
+def test_the_spin_covering_is_stated_on_its_two_groups() -> None:
+    by = {b.key: b for b in L.blocks(DOM, PLAIN)[0]}
+    rule = by["spin_cover_sp_iso"]
+    assert "(n = 1 ∨ n = 2)" in rule.binders
+    assert (
+        "spinCoverSp n.toNat (Int.toNat (2 * n + 1)) i.toNat (by omega)"
+        in rule.statement
+    )
 
 
 def test_every_item_kind_renders() -> None:

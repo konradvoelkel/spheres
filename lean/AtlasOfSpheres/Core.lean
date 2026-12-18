@@ -57,6 +57,7 @@ import AtlasOfSpheres.ClassicalStableGroups
 import AtlasOfSpheres.SpinFive
 import AtlasOfSpheres.BottMap
 import AtlasOfSpheres.RealificationSix
+import AtlasOfSpheres.SpinCover
 import AtlasOfSpheres.JHomomorphism
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization

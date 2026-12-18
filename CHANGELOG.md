@@ -3,6 +3,12 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the map rule of the coverings $\operatorname{Sp}(1)\to\operatorname{SO}(3)$ and $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
+
+- `spin_cover_sp_iso` is stated and proved (`SpinCover.lean`): the two coverings are one Lean map, defined for the two pairs of groups, and a covering
+  induces isomorphisms on $\pi_i$ for $i\geq2$. 3,372 statements, 130 proofs.
+- The generator writes the index of the target of a map that exists for single groups only (`kinds.RANKS`) as the line through its points, here $2n+1$.
+
 ## 2026-12-18 — Lean: $\pi_4(\operatorname{SO}(6))=0$ and $\pi_5(\operatorname{SO}(6))\cong\mathbb{Z}$
 
 - `RealificationSix.lean`: the realification $\operatorname{SU}(3)\to\operatorname{SO}(6)$. The covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ sends
