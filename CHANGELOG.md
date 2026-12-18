@@ -3,13 +3,17 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
-## 2026-12-18 — Lean: $\pi_4(\operatorname{SU}(3))=0$
+## 2026-12-18 — Lean: $\pi_4(\operatorname{SU}(3))=0$ and $\pi_5(\operatorname{SU}(3))\cong\mathbb{Z}$
 
 - `BottMap.lean`: the Bott map $\Sigma S^{2n-1}\to\operatorname{SU}(n)$, $(v,t)\mapsto R_v(2\pi t)R_b(2\pi t)^{-1}$ with $R_v(\theta)$ the rotation of the
   line of $v$. For $n=2$ it is a homeomorphism $\Sigma S^2\cong\operatorname{SU}(2)$, and the block embedding carries it to the Bott map of
   $\operatorname{SU}(3)$ on the equator $S^3\subset S^5$. So the suspended Hopf map, the generator of $\pi_4(\operatorname{SU}(2))$, dies in
   $\operatorname{SU}(3)$ because $\pi_3(S^5)=0$: the boundary map $\pi_5(S^5)\to\pi_4(S^3)$ hits $\eta$.
-- Two cells follow, 124 proofs in all: $\pi_4(\operatorname{SU}(3))=\pi_4(\operatorname{SU}(4))=0$ ($\pi_4(\operatorname{SU}(n))=0$ for every $n\geq3$).
+- Two cells follow: $\pi_4(\operatorname{SU}(3))=\pi_4(\operatorname{SU}(4))=0$ ($\pi_4(\operatorname{SU}(n))=0$ for every $n\geq3$).
+- One degree up the same argument (the suspension $\pi_4(S^2)\to\pi_5(S^3)$ is onto, $\pi_4(S^5)=0$) makes $\pi_5(\operatorname{SU}(2))\to\pi_5(\operatorname{SU}(3))$
+  zero. By the exact sequence of $\operatorname{SU}(2)\to\operatorname{SU}(3)\to S^5$, $\pi_5(\operatorname{SU}(3))$ is the kernel of
+  $\pi_5(S^5)\to\pi_4(\operatorname{SU}(2))$, a subgroup of $\mathbb{Z}$ containing $2\mathbb{Z}$: two more cells,
+  $\pi_5(\operatorname{SU}(3))\cong\pi_5(\operatorname{SU}(4))\cong\mathbb{Z}$, 126 proofs in all.
 
 ## 2026-12-18 — Lean: the covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
 

@@ -1,8 +1,11 @@
 import AtlasOfSpheres.ClassicalStableGroups
 import AtlasOfSpheres.FirstStem
+import AtlasOfSpheres.FreudenthalEven
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
 import TauCeti.AlgebraicTopology.Sphere.Suspension
+import TauCeti.Topology.Grassmannian.SphereBundle.SpecialUnitary
+import TauCeti.Topology.Homotopy.SerreFibration.Exact
 
 /-!
 # The Bott map and `π₄(SU(3)) = 0`
@@ -26,6 +29,12 @@ So the suspension of the Hopf map, read in `SU(2)` and pushed to `SU(3)`, factor
 words the boundary map `π₅(S⁵) → π₄(S³)` of `SU(2) → SU(3) → S⁵` hits `η`.
 
 No degree is computed: that the Bott map of `SU(2)` is a homeomorphism replaces it.
+
+The same argument one degree up, with the suspension `π₄(S²) → π₅(S³)` onto (`S²` is an even sphere)
+and `π₄(S⁵) = 0`, shows that `π₅(SU(2)) → π₅(SU(3))` is zero (`BottMap.map_suBlock_five`). So in
+the exact sequence of `SU(2) → SU(3) → S⁵` the group `π₅(SU(3))` embeds in `π₅(S⁵) ≅ ℤ`, with image
+the kernel of the boundary map to `π₄(SU(2))`, a group of exponent two: **`π₅(SU(3)) ≅ ℤ`**
+(`BottMap.nonempty_suPi_three_five`), and `π₅(SU(n)) ≅ ℤ` for `n ≥ 3` (`suPi_five`).
 -/
 
 set_option autoImplicit false
@@ -33,7 +42,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Matrix Complex Metric TauCeti
-open scoped unitInterval ComplexConjugate
+open scoped unitInterval ComplexConjugate Topology.Homotopy
 
 namespace AtlasOfSpheres.BottMap
 
@@ -607,24 +616,24 @@ lemma suBlock_bott (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (t : I) :
 
 /-! ### `π₄(SU(3)) = 0` -/
 
-lemma bijective_map_hopfPt :
-    Function.Bijective (HomotopyGroup.map (N := Fin 3) hopfPt hopfPt_v₀) := by
+lemma bijective_map_hopfPt (N : Type) [Finite N] (hN : 3 ≤ Nat.card N) :
+    Function.Bijective (HomotopyGroup.map (N := N) hopfPt hopfPt_v₀) := by
   let P := sphereHomeomorphOfLinearIsometryEquiv
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))
-  have h := (HomotopyGroup.homeomorphEquivOfEq (N := Fin 3) P hopfPt_v₀).bijective.comp
-    (bijective_homotopyGroupMap_hopfSphere2 (N := Fin 3) (by simp) v₀)
+  have h := (HomotopyGroup.homeomorphEquivOfEq (N := N) P hopfPt_v₀).bijective.comp
+    (bijective_homotopyGroupMap_hopfSphere2 (N := N) hN v₀)
   refine (congrArg Function.Bijective ?_).mp h
   exact HomotopyGroup.map_comp_map _ _ _ _
 
-/-- The suspension `π₃(S²) → π₄(ΣS²)` is onto. -/
-lemma surjective_suspension :
-    Function.Surjective (HomotopyGroup.suspension (Sphere 2) (Sphere.pt 2) 2) := by
+/-- The suspension `πₖ₊₁(S²) → πₖ₊₂(ΣS²)` is onto when the suspension of spheres is. -/
+lemma surjective_suspension_of (k : ℕ) (h : Function.Surjective (sphereSuspensionHom 2 k)) :
+    Function.Surjective (HomotopyGroup.suspension (Sphere 2) (Sphere.pt 2) k) := by
   intro c
-  have hφ := (HomotopyGroup.homeomorphEquivOfEq (N := Fin 4) (sphereReducedSuspensionHomeomorph 2)
+  have hφ := (HomotopyGroup.homeomorphEquivOfEq (N := Fin (k + 2))
+    (sphereReducedSuspensionHomeomorph 2)
     (sphereReducedSuspensionHomeomorph_basepoint (n := 2))).bijective
-  obtain ⟨d, hd⟩ := Freudenthal.surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)
-    (HomotopyGroup.homeomorphEquivOfEq (N := Fin 4) (sphereReducedSuspensionHomeomorph 2)
-      (sphereReducedSuspensionHomeomorph_basepoint (n := 2)) c)
+  obtain ⟨d, hd⟩ := h (HomotopyGroup.homeomorphEquivOfEq (N := Fin (k + 2))
+    (sphereReducedSuspensionHomeomorph 2) (sphereReducedSuspensionHomeomorph_basepoint (n := 2)) c)
   exact ⟨d, hφ.1 hd⟩
 
 /-- The composite `ΣS³ → ΣS² → SU(2) → SU(3)` of the suspended Hopf map, the Bott map and the block
@@ -637,6 +646,28 @@ lemma suBlock_comp_bottSLift :
   simp only [ContinuousMap.comp_apply, ReducedSuspension.map_mk, bottSLift, bottLift,
     ReducedSuspension.lift_mk, bottS_hopfPt, suBlock_bott]
 
+/-- The suspended Hopf map, read in `SU(2)` by the Bott map and pushed to `SU(3)`, is trivial on
+`πₖ₊₁(S³)` as long as `πₖ₊₁(S⁵) = 0`. -/
+theorem map_suBlock_bottSLift_suspension (k : ℕ) (hk : k + 1 < 5)
+    (x : HomotopyGroup (Fin (k + 1)) (sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) v₀) :
+    HomotopyGroup.map (suBlock 2) (suBlock_one 2) (HomotopyGroup.map bottSLift bottSLift_basepoint
+      (HomotopyGroup.suspension (Sphere 2) (Sphere.pt 2) k
+        (HomotopyGroup.map hopfPt hopfPt_v₀ x))) = 1 := by
+  have h5 : Subsingleton (HomotopyGroup (Fin (k + 1)) (sphere (0 : EuclideanSpace ℂ (Fin 3)) 1)
+      (incl v₀)) :=
+    subsingleton_homotopyGroup_sphere_of_lt (n := 5)
+      (by rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex,
+        finrank_euclideanSpace_fin]) (by rw [Nat.card_fin]; omega) _
+  have h1 : HomotopyGroup.map (N := Fin (k + 1)) incl rfl x = 1 := Subsingleton.elim _ _
+  rw [HomotopyGroup.suspension_map, HomotopyGroup.map_comp_apply, HomotopyGroup.map_comp_apply]
+  have h2 := HomotopyGroup.map_comp_apply (N := Fin (k + 2)) (bottLift (incl v₀))
+    (bottLift_basepoint _) (ReducedSuspension.map incl rfl)
+    (ReducedSuspension.map_basepoint incl rfl)
+    (HomotopyGroup.suspension _ v₀ k x)
+  rw [← HomotopyGroup.suspension_map, h1, map_one] at h2
+  exact (HomotopyGroup.map_congr suBlock_comp_bottSLift _ _ _).trans
+    (h2.symm.trans (HomotopyGroup.map_one _ _))
+
 /-- **`π₄(SU(3)) = 0`.** The group `π₄(SU(2)) = ℤ/2` maps onto it, and its generator is the
 suspension of the Hopf map followed by the Bott map `ΣS² ≃ SU(2)`. In `SU(3)` this is the Bott map
 on the suspension of `S³ ⊂ S⁵`, which extends over the suspension of `S⁵`; and `π₃(S⁵) = 0`. -/
@@ -648,25 +679,154 @@ theorem subsingleton_suPi_three_four : Subsingleton (SUPi 3 4) := by
     intro y h; subst h; exact (isNConnected_suBlock 2 4 (by norm_num)).surjective 4 le_rfl 1
   obtain ⟨b, rfl⟩ := key 1 (suBlock_one 2) a
   obtain ⟨c, rfl⟩ := (bijective_map_bottSLift (Fin 4)).2 b
-  obtain ⟨d, rfl⟩ := surjective_suspension c
-  obtain ⟨x, rfl⟩ := bijective_map_hopfPt.2 d
-  have h5 : Subsingleton (HomotopyGroup (Fin 3) (sphere (0 : EuclideanSpace ℂ (Fin 3)) 1)
-      (incl v₀)) :=
-    subsingleton_homotopyGroup_sphere_of_lt (n := 5)
+  obtain ⟨d, rfl⟩ := surjective_suspension_of 2
+    (Freudenthal.surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)) c
+  obtain ⟨x, rfl⟩ := (bijective_map_hopfPt (Fin 3) (by simp)).2 d
+  exact map_suBlock_bottSLift_suspension 2 (by norm_num) x
+
+/-- **`π₅(SU(2)) → π₅(SU(3))` is zero.** -/
+theorem map_suBlock_five (b : SUPi 2 5) :
+    HomotopyGroup.map (N := Fin 5) (suBlock 2) (suBlock_one 2) b = 1 := by
+  obtain ⟨c, rfl⟩ := (bijective_map_bottSLift (Fin 5)).2 b
+  obtain ⟨d, rfl⟩ := surjective_suspension_of 3
+    (Freudenthal.surjective_sphereSuspensionHom_of_even 0 (by decide)) c
+  obtain ⟨x, rfl⟩ := (bijective_map_hopfPt (Fin 4) (by simp)).2 d
+  exact map_suBlock_bottSLift_suspension 3 (by norm_num) x
+
+/-- Every element of `π₄(SU(2))` has order two. -/
+theorem mul_self_suPi_two_four (b : SUPi 2 4) : b * b = 1 := by
+  obtain ⟨c, rfl⟩ := (bijective_map_bottSLift (Fin 4)).2 b
+  obtain ⟨d, rfl⟩ := surjective_suspension_of 2
+    (Freudenthal.surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)) c
+  let hφ := (HomotopyGroup.homeomorphMulEquivOfEq (N := Fin 4)
+    (sphereReducedSuspensionHomeomorph 2)
+    (sphereReducedSuspensionHomeomorph_basepoint (n := 2)))
+  have h1 : HomotopyGroup.suspension (Sphere 2) (Sphere.pt 2) 2 d *
+      HomotopyGroup.suspension (Sphere 2) (Sphere.pt 2) 2 d = 1 := by
+    apply hφ.injective
+    rw [map_mul, map_one]
+    have h := sphereSuspensionHom_mul_self d
+    rw [sphereSuspensionHom_eq_mapHom_comp_suspension] at h
+    exact h
+  rw [← HomotopyGroup.map_mul, h1, HomotopyGroup.map_one]
+
+/-- A group that embeds in `ℤ` with every even number in the image is `ℤ`. -/
+theorem nonempty_addEquiv_int_of_two_mul {A : Type} [AddGroup A] (f : A →+ ℤ)
+    (hf : Function.Injective f) (h2 : ∀ n : ℤ, ∃ a, f a = 2 * n) : Nonempty (A ≃+ ℤ) := by
+  by_cases h1 : ∃ a, f a = 1
+  · obtain ⟨a, ha⟩ := h1
+    exact ⟨AddEquiv.ofBijective f ⟨hf, fun n ↦ ⟨n • a, by simp [ha]⟩⟩⟩
+  · have heven : ∀ a, 2 ∣ f a := by
+      intro a
+      by_contra hodd
+      obtain ⟨k, hk⟩ := Int.not_even_iff_odd.1 (fun h ↦ hodd (even_iff_two_dvd.1 h))
+      obtain ⟨b, hb⟩ := h2 k
+      exact h1 ⟨a - b, by rw [map_sub, hb, hk]; ring⟩
+    let g : A →+ ℤ :=
+      { toFun := fun a ↦ f a / 2
+        map_zero' := by simp
+        map_add' := fun a b ↦ by rw [map_add, Int.add_ediv_of_dvd_left (heven a)] }
+    refine ⟨AddEquiv.ofBijective g ⟨fun a b hab ↦ hf ?_, fun n ↦ ?_⟩⟩
+    · have h3 : f a / 2 = f b / 2 := hab
+      rw [← Int.ediv_mul_cancel (heven a), ← Int.ediv_mul_cancel (heven b), h3]
+    · obtain ⟨a, ha⟩ := h2 n
+      exact ⟨a, by simp [g, ha]⟩
+
+/-! ### `π₅(SU(3)) ≅ ℤ` -/
+
+section Exact
+
+open CategoryTheory
+
+/-- The evaluation `SU(3) → S⁵`, `A ↦ A e₀`, as a morphism of `TopCat`. -/
+abbrev sphereHom : _root_.TopCat.of (specialUnitaryGroup (Fin (1 + 2)) ℂ) ⟶
+    _root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1) :=
+  _root_.TopCat.ofHom ⟨specialUnitarySphereMap 2, continuous_specialUnitarySphereMap ℂ 2⟩
+
+/-- The identity, in the fibre over `e₀`. -/
+abbrev fiberOne : sphereHom.fiber (specialUnitarySphereMap 2 1) := ⟨1, rfl⟩
+
+/-- The fibre over `e₀` is `SU(2)`. -/
+def fiberHomeomorph : sphereHom.fiber (specialUnitarySphereMap 2 1) ≃ₜ
+    specialUnitaryGroup (Fin 2) ℂ :=
+  (specialUnitarySphereFiberHomeomorph ℂ 2).symm
+
+theorem fiberHomeomorph_fiberOne : fiberHomeomorph fiberOne = 1 :=
+  (specialUnitarySphereFiberHomeomorph ℂ 2).symm_apply_eq.2
+    specialUnitarySphereFiberHomeomorph_one.symm
+
+/-- The block embedding `SU(2) → SU(1 + 2)`. -/
+abbrev blockMap : C(specialUnitaryGroup (Fin 2) ℂ, specialUnitaryGroup (Fin (1 + 2)) ℂ) :=
+  ⟨specialUnitaryGroup.fromBlocksOne ℂ 1 2, specialUnitaryGroup.continuous_fromBlocksOne 2⟩
+
+/-- `π₅(SU(2)) → π₅(SU(3))` is zero, on the cubes indexed by `Option (Fin 4)`. -/
+theorem map_blockMap_eq_one (c : HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin 2) ℂ) 1) :
+    HomotopyGroup.map blockMap (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2)) c = 1 := by
+  rw [HomotopyGroup.map_eq_congrEquiv_symm_comp (M := Option (Fin 4)) (N := Fin 5) blockMap _
+    (finSuccEquiv 4).symm]
+  simp only [Function.comp_apply]
+  have h := map_suBlock_five (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c)
+  have h' : HomotopyGroup.map (N := Fin 5) blockMap
+      (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2))
+      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := h
+  rw [h']
+  exact (HomotopyGroup.congrMulEquiv (finSuccEquiv 4).symm).symm.map_one
+
+/-- **`π₅(SU(3)) ≅ ℤ`.** In the exact sequence of `SU(2) → SU(3) → S⁵` the map from `π₅(SU(2))` is
+zero, so `π₅(SU(3))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the boundary map to
+`π₄(SU(2))`, in which every element has order two, so it contains every square. -/
+theorem nonempty_suPi_three_five : Nonempty (Additive (SUPi 3 5) ≃+ ℤ) := by
+  have hp : TauCeti.TopCat.serreFibrations sphereHom :=
+    specialUnitarySphereMap_mem_serreFibrations
+  -- the map to the sphere, as a homomorphism
+  let P : HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin (1 + 2)) ℂ) 1 →*
+      HomotopyGroup (Option (Fin 4)) (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
+        (specialUnitarySphereMap 2 1) :=
+    HomotopyGroup.mapHom sphereHom.hom rfl
+  have hP : Function.Injective P := by
+    refine (injective_iff_map_eq_one P).2 fun d hd ↦ ?_
+    have h1 : HomotopyGroup.map sphereHom.hom
+        (Set.mem_singleton_iff.1 (fiberOne : sphereHom.fiber _).property) d =
+          (⟦GenLoop.const⟧ : HomotopyGroup (Option (Fin 4)) _ _) :=
+      hd.trans HomotopyGroup.mk_const_eq_one.symm
+    obtain ⟨c, rfl⟩ := (TauCeti.TopCat.mem_range_homotopyGroupMap_of_homeomorph_iff hp
+      fiberHomeomorph_fiberOne (i := blockMap)
+      (fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm)
+      (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2))).2 h1
+    exact map_blockMap_eq_one c
+  -- squares come from `SU(3)`
+  have hsq : ∀ y, ∃ d, P d = y * y := by
+    intro y
+    refine (TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq hp
+      fiberHomeomorph_fiberOne (N := Fin 4)).2 ?_
+    rw [TauCeti.TopCat.fibrationBoundaryOfHomeomorph_mul, HomotopyGroup.mk_const_eq_one]
+    exact mul_self_suPi_two_four _
+  -- `π₅(S⁵) ≅ ℤ`
+  let e5 : Additive (HomotopyGroup (Fin 5) (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
+      (specialUnitarySphereMap 2 1)) ≃+ ℤ :=
+    homotopyGroupSphereAddEquivOfFinrankEq (n := 3)
       (by rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex,
-        finrank_euclideanSpace_fin]) (by rw [Nat.card_fin]; omega) _
-  have h1 : HomotopyGroup.map (N := Fin 3) incl rfl x = 1 := Subsingleton.elim _ _
-  rw [HomotopyGroup.suspension_map]
-  change HomotopyGroup.map (suBlock 2) (suBlock_one 2) (HomotopyGroup.map bottSLift _
-    (HomotopyGroup.map (ReducedSuspension.map hopfPt hopfPt_v₀) _ _)) = 1
-  rw [HomotopyGroup.map_comp_apply, HomotopyGroup.map_comp_apply]
-  have h2 := HomotopyGroup.map_comp_apply (N := Fin 4) (bottLift (incl v₀))
-    (bottLift_basepoint _) (ReducedSuspension.map incl rfl)
-    (ReducedSuspension.map_basepoint incl rfl)
-    (HomotopyGroup.suspension _ v₀ 2 x)
-  rw [← HomotopyGroup.suspension_map, h1, map_one] at h2
-  exact (HomotopyGroup.map_congr suBlock_comp_bottSLift _ _ _).trans
-    (h2.symm.trans (HomotopyGroup.map_one _ _))
+        finrank_euclideanSpace_fin]) _
+  let c5 := (HomotopyGroup.congrMulEquiv (X := sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
+    (x := specialUnitarySphereMap 2 1) (finSuccEquiv 4).symm).toAdditive
+  let f : Additive (HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin (1 + 2)) ℂ) 1) →+ ℤ :=
+    (e5.toAddMonoidHom.comp c5.toAddMonoidHom).comp P.toAdditive
+  have hf : Function.Injective f := e5.injective.comp (c5.injective.comp hP)
+  have h2 : ∀ n : ℤ, ∃ a, f a = 2 * n := by
+    intro n
+    obtain ⟨y, hy⟩ := (e5.surjective.comp c5.surjective) n
+    obtain ⟨d, hd⟩ := hsq (Additive.toMul y)
+    refine ⟨Additive.ofMul d, ?_⟩
+    change e5 (c5 (Additive.ofMul (P d))) = 2 * n
+    rw [hd]
+    change e5 (c5 (y + y)) = 2 * n
+    rw [map_add, map_add, show e5 (c5 y) = n from hy]
+    ring
+  obtain ⟨g⟩ := nonempty_addEquiv_int_of_two_mul f hf h2
+  exact ⟨((HomotopyGroup.congrMulEquiv (X := specialUnitaryGroup (Fin (1 + 2)) ℂ) (x := 1)
+    (finSuccEquiv 4)).toAdditive).trans g⟩
+
+end Exact
 
 end AtlasOfSpheres.BottMap
 
@@ -679,5 +839,12 @@ theorem suPi_four {n : ℕ} (hn : 3 ≤ n) : Nonempty (Additive (SUPi n 4) ≃+ 
   have en := AddEquiv.ofBijective _ (stabSU_bijective n 4 (by omega))
   have : Subsingleton (Additive (SUPi n 4)) := (en.trans e3.symm).toEquiv.subsingleton
   exact ⟨addEquivUnitOfSubsingleton _⟩
+
+/-- `π₅(SU(n)) ≅ ℤ` for `n ≥ 3` (Mimura–Toda 1964). -/
+theorem suPi_five {n : ℕ} (hn : 3 ≤ n) : Nonempty (Additive (SUPi n 5) ≃+ ℤ) := by
+  obtain ⟨e⟩ := BottMap.nonempty_suPi_three_five
+  have e3 := AddEquiv.ofBijective _ (stabSU_bijective 3 5 (by norm_num))
+  have en := AddEquiv.ofBijective _ (stabSU_bijective n 5 (by omega))
+  exact ⟨(en.trans e3.symm).trans e⟩
 
 end AtlasOfSpheres

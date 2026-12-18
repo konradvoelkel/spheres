@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 124 statements):
+**Proved** (61 → 126 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -25,7 +25,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - The covering `Sp(2) → SO(5)` (`SpinFive.lean`): conjugation on the Hermitian quaternion matrices of trace zero; kernel `±1`, onto because pairs of
   reflections generate `SO(5)` (TauCeti) and a unit vector acts as minus a reflection. So `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2`, and three cells:
   `π₄(SO(5)) ≅ ℤ/2`, `π₃(SO(7)) ≅ π₃(SO(9)) ≅ ℤ` (`π₃(SO(n)) ≅ ℤ` for `n ≥ 5`).
-- T6, the first part (`BottMap.lean`): `π₄(SU(3)) = 0`, so `π₄(SU(n)) = 0` for `n ≥ 3` and the cells `π₄(SU(3))`, `π₄(SU(4))`. The Bott map
+- T6, the first part (`BottMap.lean`): `π₄(SU(3)) = 0` and `π₅(SU(3)) ≅ ℤ`, so `π₄(SU(n)) = 0` and `π₅(SU(n)) ≅ ℤ` for `n ≥ 3`, four cells of `SU(3)` and
+  `SU(4)`. The Bott map
   `(v, t) ↦ R_v(2πt) R_b(2πt)⁻¹` is a homeomorphism `ΣS² ≃ SU(2)` and extends from the equator `S³ ⊂ S⁵` to `ΣS⁵ → SU(3)`; the route is under
   "T6, as built" below.
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
@@ -41,7 +42,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T6: `π₄(SU(3)) = 0` is proved (above). Not proved: `π₄(SO(6)) = 0` (below) and the cells that need the second stem. T8, T9: not started.
+- T6: `π₄(SU(3)) = 0` and `π₅(SU(3)) ≅ ℤ` are proved (above). Not proved: `π₄(SO(6)) = 0` (below) and the cells that need the second stem. T8, T9: not started.
 - More cells of the stable `C₂` tables: the two of weight 3 without an extension problem are proved. The next ones with a trivial target
   (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
   `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
@@ -176,6 +177,12 @@ computed. (2) `diag(1, β₂(w, t)) = β₃((0, w), t)`, by `diag(1, R_w) = R_{(
 Hopf map and `a ∈ π₃(S³)`: `β₂` is a homeomorphism, the suspension `π₃(S²) → π₄(ΣS²)` is onto (Freudenthal at the edge) and `h` is bijective on `π₃`. Its
 image in `SU(3)` is `β₃ ∘ Σ(incl) ∘ Σ(a)`, and `incl ∘ a ∈ π₃(S⁵) = 0`; the suspension homomorphism is natural (TauCeti). (4) `π₄(SU(2)) → π₄(SU(3))` is
 onto (the block embedding is 4-connected). The exact sequence of `SU(2) → SU(3) → S⁵` is not used; in its terms, `∂ : π₅(S⁵) → π₄(S³)` hits `η`.
+
+**`π₅(SU(3)) ≅ ℤ` (2026-12-18).** Step (3) holds one degree up: `π₄(S²) → π₅(ΣS²)` is onto because `S²` is an even sphere (T3), `h` is bijective on `π₄`,
+and `π₄(S⁵) = 0`; so `π₅(SU(2)) → π₅(SU(3))` is zero, without knowing `π₅(S³)`. The exact sequence of the fibration (TauCeti, read in `SU(2)` through the
+homeomorphism of the fibre) then gives `π₅(SU(3)) ≅ ker(∂ : π₅(S⁵) → π₄(SU(2)))`. Every element of `π₄(SU(2))` has order two (`2 E(a) = 0`, proved for
+T2), so the kernel contains the squares, and a subgroup of `ℤ` that contains `2ℤ` is `ℤ`. Which of `ℤ` and `2ℤ` it is, is not needed (it is `2ℤ`, by
+`π₄(SU(3)) = 0`). The argument stops at degree 5: `π₅(S⁵) ≠ 0`.
 
 **T5, the plan before (2026-12-18, read; superseded by the above).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
 over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.
