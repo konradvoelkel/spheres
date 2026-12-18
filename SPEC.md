@@ -785,9 +785,14 @@ so `a = b` is covered. For `a ≥ b + 1` it is the underlying sheaf of sets of t
 are the iterated kernels by the ninth part (`MotSpaceFtOn.gmLoopSpacePiIso`), and sheafification commutes with the
 underlying sets (`grpSheafifyToSetIso`, by mathlib's `PreservesSheafification`; the underlying sheaf of sets of a
 sheaf of groups on the large site is built by hand, the forgetful functor being corepresented by `ℤ`). The base point
-of the sheaf is not recorded. Not formalized: the comparison with the abelian level, functoriality in
-`X`, and any map of the atlas on the set level; so the map rule `abh_p1_freudenthal_iso`, whose range reaches
-`a = b`, still has no statement (it needs the stabilization as a map of sheaves of sets).
+of the sheaf is not recorded. On maps (`MotivicSuspensionSet.lean`, 2026-12-18): the sheaf of sets is a functor of
+`X` (`motivicPiSetMap`), and the suspension by `𝔾_m` is defined on it in every degree `n ≥ 0`
+(`MotSpaceFtOn.gmSuspensionSet`, `sphereGmSuspensionSet`); in positive degree it is the suspension of the groups on
+the underlying sets (`MotSpaceFtOn.gmSuspensionSet_succ`, proved). Not formalized: the comparison with the abelian
+level, and the simplicial suspension in degree `n = 0`, so no stabilization and no realization out of a sheaf of sets:
+it needs `π_0(Map_*(S¹, K)) ≃ π_1(K)` and a map from the homotopy fibre of the loops to the loops of the homotopy
+fibre, neither in the library. So the two map rules whose range reaches `a = b` (`abh_p1_freudenthal_iso`,
+`abh_quadrics_complex_realization_onto`) still have no statement.
 A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
 the constant map agree on `pt`, so on homotopy groups by the eighth part: `π_{n+1}(R pt(V))` is trivial
 (`MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one`), hence the presheaves behind `π_{a,b}(pt)`, `a ≥ b + 1`, are

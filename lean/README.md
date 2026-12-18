@@ -254,6 +254,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
+| `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |

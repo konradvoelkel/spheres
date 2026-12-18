@@ -165,6 +165,7 @@ import AtlasOfSpheres.Theory.MilnorWitt.WittSheaves
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorPointwise
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
+import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
 import AtlasOfSpheres.Theory.Stable.MotivicSpectrum
 import AtlasOfSpheres.Theory.Motivic.MappingPath
 import AtlasOfSpheres.Theory.Motivic.MappingObject
