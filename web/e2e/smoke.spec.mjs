@@ -1218,7 +1218,8 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await expect(page).toHaveURL(/\/lean\/#lean-def-spherePi_one_one$/);
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
   await expect(page.locator("#lean-def-spherePi_one_one")).toContainText("Circle.fundamentalGroupMulEquiv");
-  await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
+  // an item whose value is open has no statement (pi_1_0_of_s_2_1 stood here until it got one, 2026-12-18)
+  await page.goto("/motivic-unstable/e/spec_z_pi_3_2_of_s_3_2/");
   await expect(page.locator("h2#lean + p")).toContainText("No Lean statement");
   await expect(page.locator(".badge.lean_proved")).toHaveCount(0);
   expect(w.foreign).toEqual([]);
