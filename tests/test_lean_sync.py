@@ -132,3 +132,23 @@ def test_missing_declaration_is_generated(repo: Path) -> None:
 )
 def test_classify(axioms: list[str], expected: str) -> None:
     assert S.classify(axioms, {"AtlasOfSpheres.GW"})[0] == expected
+
+
+def test_generated_files_import_the_interface_of_their_atlas() -> None:
+    """A generated file imports only its atlas's notions, so that work on one atlas rebuilds no other."""
+    lean = S.ROOT / "lean" / "AtlasOfSpheres"
+    generated = [
+        p
+        for p in sorted(lean.rglob("*.lean"))
+        if "ATLAS-STUB-BEGIN" in p.read_text(encoding="utf-8")
+    ]
+    assert len(generated) >= 40
+    for p in generated:
+        rel = p.relative_to(S.ROOT).as_posix()
+        first = p.read_text(encoding="utf-8").split("\n", 1)[0]
+        assert first == f"import {S.interface_module(rel)}", rel
+        assert (
+            lean
+            / "Interface"
+            / (S.interface_module(rel).rsplit(".", 1)[1] + ".lean")
+        ).exists()

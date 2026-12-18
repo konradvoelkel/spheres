@@ -19,11 +19,13 @@ there. Below the line `ATLAS-PROOF` the file belongs to people: a proof written 
 
 ## Files written by hand
 
-In `AtlasOfSpheres/`; the titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here.
+In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
-### The notions of the statements
+### At the top and in `Interface/`: the notions of the statements
 
-What the generated statements are written with. `Core.lean` collects the motivic ones; start here.
+What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
+atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
+atlas), `Groups.lean`, `Equivariant.lean`, `Motivic.lean`, `Maps.lean`. `Core.lean` imports them all; start there.
 
 | File | What it is |
 |---|---|
@@ -31,15 +33,45 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `TauCeti.lean` | The classical spheres of the atlas, on TauCeti |
 | `Companions.lean` | Companions: the values of motivic statements, on TauCeti's definitions |
 | `FieldHypotheses.lean` | Hypotheses on the base field |
-| `GWtilde.lean` | `GWtilde`: the value of `[ℙ¹, ℙ¹]_{𝔸¹,*}` |
 
-### $C_2$-equivariant homotopy
+The theories are in `Theory/`, one folder per area. A folder has one owner when several sessions work at once (`research/lean-track-plan.md`).
+
+### `Theory/Foundations/`: Cubes and fibrations
+
+Maps of cubes relative to their boundary (extension, lifting, compression, subdivision), squares that are cartesian up to a degree, lifting in fibres. Used by the classical and the equivariant files. `CartesianUpTo.lean`, `CartesianFibres.lean`, `SerreFiveLemma.lean` and `CubeSubdivision.lean` are not used by Freudenthal's theorem; they are meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5).
 
 | File | What it is |
 |---|---|
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
+| `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
+| `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
+| `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
+| `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
+| `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
+| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected (TauCeti proves only the weak-equivalence case); first half of the converse of F2 |
+| `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
+
+### `Theory/Classical/`: Classical spheres
+
+Freudenthal's theorem, the Hopf fibrations and the splitting they give, the first stem.
+
+| File | What it is |
+|---|---|
+| `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
+| `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
+| `ProjectivePlane.lean` | The square of a nonzero class of `H²(CP²; k)` is not zero (Poincaré duality); maps from the projective line extend over the plane if `π₃` of the target vanishes |
+| `LoopCup.lean` | Cup squares on `ΩS^(m+3)` evaluated on products of the Pontryagin ring: `⟨x ⌣ x, γ·z⟩ = 2⟨b ⌣ c, z⟩`; they vanish modulo two |
+| `FirstStem.lean` | `π₄(S³) ≅ ℤ/2`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, `πˢ₁ ≅ ℤ/2`; a reflection changes the sign of the suspension homomorphism |
+| `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
+| `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
+
+### `Theory/Equivariant/`: $C_2$-equivariant homotopy
+
+| File | What it is |
+|---|---|
 | `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
 | `Equivariant.lean` | Unstable `C₂`-equivariant homotopy groups of representation spheres |
 | `EquivariantArc.lean` | The two collapses of the cube to the sign sphere are equivariantly homotopic |
@@ -70,43 +102,74 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `RepSphereSmash.lean` | `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂` |
 | `SignHemisphere.lean` | The equator and the upper hemisphere of `S^{bσ}` |
 | `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
-
-### Freudenthal's theorem
-
-| File | What it is |
-|---|---|
-| `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
-| `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
-| `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
-| `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
-| `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
-| `ProjectivePlane.lean` | The square of a nonzero class of `H²(CP²; k)` is not zero (Poincaré duality); maps from the projective line extend over the plane if `π₃` of the target vanishes |
-| `LoopCup.lean` | Cup squares on `ΩS^(m+3)` evaluated on products of the Pontryagin ring: `⟨x ⌣ x, γ·z⟩ = 2⟨b ⌣ c, z⟩`; they vanish modulo two |
-| `FirstStem.lean` | `π₄(S³) ≅ ℤ/2`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, `πˢ₁ ≅ ℤ/2`; a reflection changes the sign of the suspension homomorphism |
-| `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
-| `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
-| `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 | `EquivariantSignRow.lean` | E4b for `q = 1`: the reflection `flipFirst` of determinant `-1`, the action of `-1 ∈ C₂` on `S^{(p-1)+σ}` read as `S^p`, the underlying class of the image of `signFiberMap` is the square of the loop's class, exactness of the fixed-point map there (`evalSouth_succ_eq_one_iff`, in every degree `b`, for E4b with `q ≥ 2`), and `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` (`c2_row_one`, used by `c2_sign_suspended_self_maps`) |
 | `EquivariantDegreeRow.lean` | E4b for `q ≥ 2`: a relative homeomorphism `(Iⁿ, ∂) → (Sⁿ, *)` is TauCeti's collapse up to a self-homeomorphism (`exists_homeomorph_of_relHomeo`); the underlying class of the identity of `S^{p,q}` has infinite order (`c2UnderlyingHom_idLoop_orderOf`); the reflection `rhoHom` of the first sign coordinate keeps the fixed-point class and inverts the underlying class; `π^{C₂}_{p,q}(S^{p,q}) ≅ ℤ × ℤ` (`c2_degree_main`, used by `c2_equivariant_degree`) |
 
-Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next-steps.md` §5):
+### `Theory/Groups/`: The groups acting on spheres
+
+The classical groups, their maps to the spheres and their stable groups, the coverings in low rank, the Bott map, the `J`-homomorphism, the exceptional groups.
 
 | File | What it is |
 |---|---|
-| `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
-| `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
-| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected (TauCeti proves only the weak-equivalence case); first half of the converse of F2 |
-| `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
+| `ExceptionalGroups.lean` | `G₂`, `F₄`, `E₆`, `E₇` and `E₈` as topological groups: the automorphisms of the octonions and of the compact Albert algebra `H₃(𝕆)`, the automorphisms of the complex Albert algebra that preserve the determinant and the Hermitian form, those of Freudenthal's 56-dimensional space that preserve its cross product and its Hermitian form, and those of the Lie algebra `𝔢₈^ℂ` that preserve its Hermitian form; their homotopy groups. The formulas of `E₇` and `E₈` are checked numerically by `numerics/yokota_check.py` (`uv run --with numpy python lean/numerics/yokota_check.py`) |
+| `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
+| `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
+| `TopologicalGroupPi.lean` | The homotopy groups of an H-space at its unit are commutative, the fundamental group included (Eckmann–Hilton with the pointwise product of loops); as an instance for a topological group at `1` |
+| `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
+| `ClassicalStableGroups.lean` | The stable groups `SU`, `SO`, `Sp` (row `n = ∞`) as colimits of `πᵢ(G(n))` along the block embeddings; the stable range of the maps `πᵢ(G(n)) → πᵢ(G)` |
+| `BottMap.lean` | **`π₄(SU(3)) = 0`**: the Bott map `ΣS²ⁿ⁻¹ → SU(n)`, `(v, t) ↦ R_v(2πt) R_b(2πt)⁻¹` with `R_v(θ)` the rotation of the line of `v` (`bott`, `bottLift`); for `n = 2` it is a homeomorphism `ΣS² ≃ SU(2)` (`bottSHomeomorph`, the fibres and the surjectivity computed on `2 × 2` matrices, no degree), and the block embedding carries it to the Bott map of `SU(3)` on the equator `S³ ⊂ S⁵` (`suBlock_bott`); so the suspended Hopf map dies in `SU(3)` because `π₃(S⁵) = 0` (`subsingleton_suPi_three_four`), and `π₄(SU(n)) = 0` for `n ≥ 3` (`suPi_four`). One degree up, `π₅(SU(2)) → π₅(SU(3))` is zero (`map_suBlock_five`; the suspension `π₄(S²) → π₅(S³)` is onto and `π₄(S⁵) = 0`), so by the exact sequence of `SU(2) → SU(3) → S⁵` the group `π₅(SU(3))` is the kernel of `π₅(S⁵) → π₄(SU(2))`, a subgroup of `ℤ` that contains `2ℤ`: `π₅(SU(n)) ≅ ℤ` for `n ≥ 3` (`nonempty_suPi_three_five`, `suPi_five`) |
+| `RealificationSix.lean` | **`π₄(SO(6)) = 0`**: the realification `SU(3) → SO(6)` (`RealSix.realSO`), and the square `Sp(1) → Sp(2) → SO(5) → SO(6)` = `Sp(1) → SU(2) → SU(3) → SO(6)` (`soBlock_rotSO_spBlock`): the covering of `SpinFive.lean` sends `diag(1, a)` to `q ↦ q ā` on `ℍ = ℂ ⊕ ℂ j`, a matrix of `SU(2)`. The first composite is onto on `π₄`, the second passes through `π₄(SU(3)) = 0` (`subsingleton_soPi_six_four`); `π₄(SO(n)) = 0` for `n ≥ 6` (`soPi_degree_four`). In degree 5 the same square makes `π₅(SO(5)) → π₅(SO(6))` zero (`map_soBlock_five`), and the exact sequence of `SO(5) → SO(6) → S⁵` gives `π₅(SO(6)) ≅ ℤ` (`nonempty_soPi_six_five`) |
+| `SpinCover.lean` | **The atlas map `spin_cover_sp`**: the coverings `Sp(1) → SO(3)` (TauCeti's conjugation by unit quaternions, on `1 × 1` matrices) and `Sp(2) → SO(5)` (`SpinFive.lean`) as one map `SpinCover.map n m h`, and the homomorphism `spinCoverSp n m i h` of `πᵢ`, bijective for `i ≥ 2` (`spinCoverSp_bijective`). Proves the map rule `spin_cover_sp_iso` |
+| `SpinFive.lean` | **The covering `Sp(2) → SO(5)`**: `Sp(2)` acts by conjugation on the Hermitian `2 × 2` quaternion matrices of trace zero, a Euclidean `ℝ⁵` (`rotSO`); the kernel is `±1`, every rotation is reached (unit vectors act as minus reflections, and pairs of reflections generate `SO(5)`), so it is a covering map (`isCoveringMap_rotSO`) and `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2` (`soPi_five`); `π₃(SO(n)) ≅ ℤ` for `n ≥ 5`, `π₄(SO(5)) ≅ ℤ/2` |
+| `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
 
-### Motivic spaces, homotopy sheaves and spectra
+### `Theory/Realization/`: Realizations
+
+From motivic spaces to spaces and to `C₂`-spaces: complex points, singular complexes, the maps on homotopy groups and their compatibility with the suspensions.
+
+| File | What it is |
+|---|---|
+| `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
+| `ComplexPoints.lean` | Distinguished squares on complex and real points |
+| `ComplexRealization.lean` | The loop of complex units and the circle |
+| `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |
+| `NisnevichHomotopy.lean` | The double mapping cylinder of a topological Nisnevich square |
+| `PointsRealization.lean` | The points functor is a realization functor |
+| `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
+| `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
+| `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
+| `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
+| `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
+| `SingularLoops.lean` | The simplicial loop isomorphism of a singular simplicial set, on cubes |
+| `SingularPath.lean` | The singular simplicial set of a path space |
+| `SingularPointed.lean` | Based paths in the singular simplicial set of a pointed space |
+| `SingularSmash.lean` | Maps from smash products and from the circle to singular simplicial sets |
+| `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
+| `SphereRealization.lean` | The map from the motivic spheres to the points of the spheres |
+| `SphereSuspension.lean` | The suspensions of the motivic spheres under a realization functor |
+| `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
+| `StableRealization.lean` | Stable complex realization |
+
+### `Theory/Stable/`: Spectra and completions
+
+The completed classical spheres of Bousfield and Kan, motivic spectra, the completion of a motivic spectrum by its universal property, the effective covers.
+
+| File | What it is |
+|---|---|
+| `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
+| `VeryEffectiveCover.lean` | The very effective cover of a motivic spectrum, for `𝐤𝐪` |
+| `MotivicSpectrum.lean` | Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)` |
+| `MotivicCompletion.lean` | **The completed motivic sphere, by its universal property**: `SH.IsComplete ℓ E` (at most one map from every object on whose homotopy sheaves `ℓ` is invertible), `SH.IsCompletion ℓ c` (initial among the maps to complete objects), uniqueness (`SH.IsCompletion.iso`), `SphereCompletion k ℓ` and its homotopy sheaf `CompletedStablePi k C s w`. No construction: that a completion exists is not proved |
+| `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
+| `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
+
+### `Theory/Motivic/`: Motivic spaces and homotopy sheaves
 
 | File | What it is |
 |---|---|
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
 | `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
-| `EffectiveCover.lean` | The effective cover `f₀ E` of a motivic spectrum |
-| `VeryEffectiveCover.lean` | The very effective cover of a motivic spectrum, for `𝐤𝐪` |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
 | `GmLaurent.lean` | Invertible functions on `𝔾ₘ × V`, `𝔾ₘ × 𝔾ₘ × V` and `𝔸¹ × V`, by Laurent polynomials |
 | `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
@@ -131,8 +194,6 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MotivicNaturality.lean` | The homotopy sheaves are functorial, and the suspension map is natural |
 | `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
-| `MotivicSpectrum.lean` | Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)` |
-| `MotivicCompletion.lean` | **The completed motivic sphere, by its universal property**: `SH.IsComplete ℓ E` (at most one map from every object on whose homotopy sheaves `ℓ` is invertible), `SH.IsCompletion ℓ c` (initial among the maps to complete objects), uniqueness (`SH.IsCompletion.iso`), `SphereCompletion k ℓ` and its homotopy sheaf `CompletedStablePi k C s w`. No construction: that a completion exists is not proved |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
@@ -144,49 +205,12 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
-| `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
 
-### Realizations and completed spheres
-
-| File | What it is |
-|---|---|
-| `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
-| `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
-| `ExceptionalGroups.lean` | `G₂`, `F₄`, `E₆`, `E₇` and `E₈` as topological groups: the automorphisms of the octonions and of the compact Albert algebra `H₃(𝕆)`, the automorphisms of the complex Albert algebra that preserve the determinant and the Hermitian form, those of Freudenthal's 56-dimensional space that preserve its cross product and its Hermitian form, and those of the Lie algebra `𝔢₈^ℂ` that preserve its Hermitian form; their homotopy groups. The formulas of `E₇` and `E₈` are checked numerically by `numerics/yokota_check.py` (`uv run --with numpy python lean/numerics/yokota_check.py`) |
-| `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
-| `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
-| `TopologicalGroupPi.lean` | The homotopy groups of an H-space at its unit are commutative, the fundamental group included (Eckmann–Hilton with the pointwise product of loops); as an instance for a topological group at `1` |
-| `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
-| `ClassicalStableGroups.lean` | The stable groups `SU`, `SO`, `Sp` (row `n = ∞`) as colimits of `πᵢ(G(n))` along the block embeddings; the stable range of the maps `πᵢ(G(n)) → πᵢ(G)` |
-| `BottMap.lean` | **`π₄(SU(3)) = 0`**: the Bott map `ΣS²ⁿ⁻¹ → SU(n)`, `(v, t) ↦ R_v(2πt) R_b(2πt)⁻¹` with `R_v(θ)` the rotation of the line of `v` (`bott`, `bottLift`); for `n = 2` it is a homeomorphism `ΣS² ≃ SU(2)` (`bottSHomeomorph`, the fibres and the surjectivity computed on `2 × 2` matrices, no degree), and the block embedding carries it to the Bott map of `SU(3)` on the equator `S³ ⊂ S⁵` (`suBlock_bott`); so the suspended Hopf map dies in `SU(3)` because `π₃(S⁵) = 0` (`subsingleton_suPi_three_four`), and `π₄(SU(n)) = 0` for `n ≥ 3` (`suPi_four`). One degree up, `π₅(SU(2)) → π₅(SU(3))` is zero (`map_suBlock_five`; the suspension `π₄(S²) → π₅(S³)` is onto and `π₄(S⁵) = 0`), so by the exact sequence of `SU(2) → SU(3) → S⁵` the group `π₅(SU(3))` is the kernel of `π₅(S⁵) → π₄(SU(2))`, a subgroup of `ℤ` that contains `2ℤ`: `π₅(SU(n)) ≅ ℤ` for `n ≥ 3` (`nonempty_suPi_three_five`, `suPi_five`) |
-| `RealificationSix.lean` | **`π₄(SO(6)) = 0`**: the realification `SU(3) → SO(6)` (`RealSix.realSO`), and the square `Sp(1) → Sp(2) → SO(5) → SO(6)` = `Sp(1) → SU(2) → SU(3) → SO(6)` (`soBlock_rotSO_spBlock`): the covering of `SpinFive.lean` sends `diag(1, a)` to `q ↦ q ā` on `ℍ = ℂ ⊕ ℂ j`, a matrix of `SU(2)`. The first composite is onto on `π₄`, the second passes through `π₄(SU(3)) = 0` (`subsingleton_soPi_six_four`); `π₄(SO(n)) = 0` for `n ≥ 6` (`soPi_degree_four`). In degree 5 the same square makes `π₅(SO(5)) → π₅(SO(6))` zero (`map_soBlock_five`), and the exact sequence of `SO(5) → SO(6) → S⁵` gives `π₅(SO(6)) ≅ ℤ` (`nonempty_soPi_six_five`) |
-| `SpinCover.lean` | **The atlas map `spin_cover_sp`**: the coverings `Sp(1) → SO(3)` (TauCeti's conjugation by unit quaternions, on `1 × 1` matrices) and `Sp(2) → SO(5)` (`SpinFive.lean`) as one map `SpinCover.map n m h`, and the homomorphism `spinCoverSp n m i h` of `πᵢ`, bijective for `i ≥ 2` (`spinCoverSp_bijective`). Proves the map rule `spin_cover_sp_iso` |
-| `SpinFive.lean` | **The covering `Sp(2) → SO(5)`**: `Sp(2)` acts by conjugation on the Hermitian `2 × 2` quaternion matrices of trace zero, a Euclidean `ℝ⁵` (`rotSO`); the kernel is `±1`, every rotation is reached (unit vectors act as minus reflections, and pairs of reflections generate `SO(5)`), so it is a covering map (`isCoveringMap_rotSO`) and `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2` (`soPi_five`); `π₃(SO(n)) ≅ ℤ` for `n ≥ 5`, `π₄(SO(5)) ≅ ℤ/2` |
-| `ComplexPoints.lean` | Distinguished squares on complex and real points |
-| `ComplexRealization.lean` | The loop of complex units and the circle |
-| `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
-| `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |
-| `NisnevichHomotopy.lean` | The double mapping cylinder of a topological Nisnevich square |
-| `PointsRealization.lean` | The points functor is a realization functor |
-| `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
-| `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
-| `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
-| `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
-| `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
-| `SingularLoops.lean` | The simplicial loop isomorphism of a singular simplicial set, on cubes |
-| `SingularPath.lean` | The singular simplicial set of a path space |
-| `SingularPointed.lean` | Based paths in the singular simplicial set of a pointed space |
-| `SingularSmash.lean` | Maps from smash products and from the circle to singular simplicial sets |
-| `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
-| `SphereRealization.lean` | The map from the motivic spheres to the points of the spheres |
-| `SphereSuspension.lean` | The suspensions of the motivic spheres under a realization functor |
-| `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
-| `StableRealization.lean` | Stable complex realization |
-
-### Milnor and Milnor–Witt K-theory, and their sheaves
+### `Theory/MilnorWitt/`: Milnor and Milnor–Witt K-theory, and their sheaves
 
 | File | What it is |
 |---|---|
+| `GWtilde.lean` | `GWtilde`: the value of `[ℙ¹, ℙ¹]_{𝔸¹,*}` |
 | `CodimOnePoints.lean` | Points of codimension at most one and their valuations |
 | `MilnorComparison.lean` | The comparison from the sheaf of symbols to `KM` |
 | `MilnorExactSequenceHA.lean` | Morel's axiom (HA) for Milnor K-theory |
@@ -210,7 +234,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `UnramifiedSheaf.lean` | The unramified sheaf of a theory of unramified classes |
 | `WittSheaves.lean` | `GW` and `WittSheaf`: the unramified Grothendieck–Witt and Witt sheaves |
 
-### Morel's unramified sheaves on all morphisms
+### `Theory/Morel/`: Morel's unramified sheaves on all morphisms
 
 | File | What it is |
 |---|---|
@@ -238,7 +262,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MorelTheorem146.lean` | Morel's Theorem 1.46: the axiom (A4) from residues, modulo (B5) |
 | `MorelTransversalModel.lean` | The power series model of a divisor, and (B5) over every field |
 
-### Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
+### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 
 | File | What it is |
 |---|---|
@@ -272,7 +296,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `VectorBundleSheaf.lean` | Vector bundles are essentially small, and the Nisnevich sheaves of their K-groups |
 | `WaldhausenS.lean` | Flags in an exact category, and Waldhausen's `wS•` |
 
-### Ext over the Steenrod algebra
+### `Theory/Steenrod/`: Ext over the Steenrod algebra
 
 No statement of the atlas uses these files: a pilot (`research/new-atlases-plan.md` §4) for proving a computed table. The result is
 `finrank_extA` in `SteenrodExt.lean`.

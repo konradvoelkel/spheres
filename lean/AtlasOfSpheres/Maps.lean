@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Maps
 
 /-!
 # Atlas statements: map rules

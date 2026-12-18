@@ -16,9 +16,9 @@ from conftest import real_plain
 ROOT = Path(__file__).resolve().parents[1]
 PLAIN = real_plain()
 DOM = domain.build(PLAIN)
-CORE = (ROOT / "lean" / "AtlasOfSpheres" / "Core.lean").read_text(
-    encoding="utf-8"
-)
+CORE = R.notions_text(
+    ROOT / "lean"
+)  # Core.lean and the interface file of each atlas
 PHS = R.core_placeholders(CORE)
 REP = R.report(DOM, PLAIN, ROOT / "lean")
 BY_KEY = {s["key"]: s for s in REP["statements"]}
@@ -116,9 +116,9 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
     # the classical statements TauCeti proves (2026-12-07), the first C_2 proofs (2026-12-16,
-    # lean/AtlasOfSpheres/EquivariantRange.lean, and E4a, EquivariantTrivialTarget.lean, 2026-12-17), what Freudenthal's theorem gives (2026-12-17,
-    # lean/AtlasOfSpheres/Freudenthal.lean) and the homotopy sheaves of G_m (2026-12-17,
-    # lean/AtlasOfSpheres/MotivicGmValues.lean); the audit checks them
+    # lean/AtlasOfSpheres/Theory/Equivariant/EquivariantRange.lean, and E4a, EquivariantTrivialTarget.lean, 2026-12-17), what Freudenthal's theorem gives (2026-12-17,
+    # lean/AtlasOfSpheres/Theory/Classical/Freudenthal.lean) and the homotopy sheaves of G_m (2026-12-17,
+    # lean/AtlasOfSpheres/Theory/Motivic/MotivicGmValues.lean); the audit checks them
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
     assert sm["proof"] == {
         "sorry": sm["statements"] - len(edited),
@@ -194,10 +194,10 @@ def test_report_counts_agree_with_the_generator() -> None:
         "toda_stable_stems.k0",
     }
     assert freudenthal <= {s["key"] for s in edited}
-    # the splitting by the Hopf fibrations (2026-12-17, lean/AtlasOfSpheres/HopfSplitting.lean)
+    # the splitting by the Hopf fibrations (2026-12-17, lean/AtlasOfSpheres/Theory/Classical/HopfSplitting.lean)
     hopf = {"hopf_edge_suspension_iso", "hopf_splitting_s4_s8"}
     assert hopf <= {s["key"] for s in edited}
-    # the first stem (2026-12-17, lean/AtlasOfSpheres/FirstStem.lean)
+    # the first stem (2026-12-17, lean/AtlasOfSpheres/Theory/Classical/FirstStem.lean)
     stem_one = {
         "serre_stem_1",
         "toda_unstable_table.n2_i4",
@@ -213,7 +213,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         "toda_stable_stems.k1",
     }
     assert stem_one <= {s["key"] for s in edited}
-    # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/ClassicalGroupsValues.lean)
+    # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/Theory/Groups/ClassicalGroupsValues.lean)
     # and three cells of SO(5), SO(7), SO(9) from the covering Sp(2) -> SO(5) (2026-12-18, SpinFive.lean),
     # and pi_4(SU(n)) = 0, pi_5(SU(n)) = Z for n = 3, 4 from the Bott map (2026-12-18, BottMap.lean)
     groups = {

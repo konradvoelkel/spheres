@@ -44,8 +44,16 @@ class Placeholder:
     section: str  # the Core.lean section it is declared in
 
 
+def notions_text(lean_dir: Path) -> str:
+    """The text of the files with the notions of the statements: `Core.lean` and the interface file of each
+    atlas (`Interface/`, since 2026-12-18). A placeholder would be an axiom in one of them."""
+    top = lean_dir / "AtlasOfSpheres"
+    files = [top / "Core.lean", *sorted((top / "Interface").glob("*.lean"))]
+    return "\n".join(f.read_text(encoding="utf-8") for f in files)
+
+
 def core_placeholders(text: str) -> list[Placeholder]:
-    """The axioms of Core.lean with their doc strings, in file order."""
+    """The axioms of the notions' files (`notions_text`) with their doc strings, in file order."""
     sections = [(m.start(), m.group("title")) for m in _SECTION.finditer(text)]
     out = []
     for m in _AXIOM.finditer(text):
@@ -377,8 +385,7 @@ def report(
     audit = audit or {}
     audited = audit.get("entries") or {}
     blocks, skipped = L.inventory(dom, plain)
-    core = lean_dir / "AtlasOfSpheres" / "Core.lean"
-    phs = core_placeholders(core.read_text(encoding="utf-8"))
+    phs = core_placeholders(notions_text(lean_dir))
     needs = Needs(phs)
     adapter = adapter_decls(_read(lean_dir / ADAPTER))
     statements = _statements(blocks, lean_dir, needs, Uses(adapter), audited)

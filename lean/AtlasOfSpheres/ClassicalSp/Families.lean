@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Groups
 
 /-!
 # Atlas statements: families of the classical_sp atlas

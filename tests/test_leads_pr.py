@@ -602,6 +602,13 @@ def test_gate_passes_a_good_bot_pr() -> None:
         ("scripts/x.py", "a", "b", "not a path the bot may change"),
         (".github/workflows/ci.yml", "a", "b", "not a path"),
         ("lean/AtlasOfSpheres/Core.lean", "a", "b", "not a path"),
+        ("lean/AtlasOfSpheres/Interface/Motivic.lean", "a", "b", "not a path"),
+        (
+            "lean/AtlasOfSpheres/Theory/Classical/FirstStem.lean",
+            "a",
+            "b",
+            "not a path",
+        ),
         ("lean/AtlasOfSpheres/TauCeti.lean", "a", "b", "not a path"),
         (gate.VERIFICATION, "a\nb\n", "a\nc\n", "append only"),
         (

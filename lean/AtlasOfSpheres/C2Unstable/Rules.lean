@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Equivariant
 
 /-!
 # Atlas statements: rules of the c2_unstable atlas

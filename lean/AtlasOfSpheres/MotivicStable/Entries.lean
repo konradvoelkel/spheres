@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Motivic
 
 /-!
 # Atlas statements: entries of the motivic_stable atlas

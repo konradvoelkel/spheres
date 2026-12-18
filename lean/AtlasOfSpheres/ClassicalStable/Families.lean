@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Classical
 
 /-!
 # Atlas statements: families of the classical_stable atlas

@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Motivic
 
 /-!
 # Atlas statements: families of the eta_periodic atlas

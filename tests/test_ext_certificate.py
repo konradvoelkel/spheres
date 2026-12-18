@@ -1,4 +1,4 @@
-"""The data of the Ext computation in Lean (`scripts/ext_certificate.py`, `lean/AtlasOfSpheres/SteenrodExt.lean`)."""
+"""The data of the Ext computation in Lean (`scripts/ext_certificate.py`, `lean/AtlasOfSpheres/Theory/Steenrod/SteenrodExt.lean`)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from ext_certificate import Resolution, coproduct, lean, monomials  # noqa: E402
 
-LEAN = ROOT / "lean" / "AtlasOfSpheres"
+LEAN = ROOT / "lean" / "AtlasOfSpheres" / "Theory" / "Steenrod"
 
 
 def test_the_lean_data_is_what_the_script_writes() -> None:

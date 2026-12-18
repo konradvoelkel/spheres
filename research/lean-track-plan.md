@@ -157,7 +157,7 @@ Two steps for one session, because they touch every file; then four packages tha
 | # | Package | What | Size |
 |---|---|---|---|
 | A1 | Raise the pin (**done 2026-12-18**) | TauCeti `main-2026-12-06 → main-2026-12-17` (decision 2), a commit of its own. Ten files needed a change; TauCeti now has Milnor's exact sequence for `F(T)`, so our file that proved it keeps only what TauCeti lacks. Full check green | S to M |
-| A2 | Folders and interfaces | The 220 files outside `ForMathlib/` and `ForTauCeti/` move into `AtlasOfSpheres/Theory/<Area>/` (`Foundations`, `Classical`, `Groups`, `Equivariant`, `Stable`, `Realization`, `Motivic`, `MilnorWitt`, `Steenrod`); `Core.lean` is split into one interface file per atlas, and a generated file imports only its own. Mechanical (`git mv`, the import lines, one line of the generator, `lean/README.md` by area, the paths in the notes); no statement changes. After it a folder has one owner, and a classical package no longer rebuilds the motivic tables | M |
+| A2 | Folders and interfaces (**done 2026-12-18**) | The 216 theory files are in `AtlasOfSpheres/Theory/<Area>/` (`Foundations` 10, `Classical` 8, `Equivariant` 33, `Groups` 11, `Realization` 20, `Stable` 6, `Motivic` 37, `MilnorWitt` 23, `Morel` 23, `KTheory` 29, `Steenrod` 16); `Core.lean` is split into `Interface/` (`Values`, `Classical`, `Groups`, `Equivariant`, `Motivic`, `Maps`), and a generated file imports only the interface of its atlas (the generator knows which, a test checks it). No statement changed. A folder has one owner; `Interface/Values.lean` and `Core.lean` belong to lane G | M |
 
 **Step 2, four sessions side by side** (the first run of the parallel procedure of §6):
 
@@ -211,7 +211,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 | U2 | The debt on the proof paths, area by area, as a list for each lane (docstrings, the 68 long proofs, the 17 `erw`); the lane fixes its own files as its first package; then the report becomes a test for that area | A4 | S per area |
 | U3 | `lean-upstream.md`: each general file of the track with what it would need for mathlib or TauCeti; nothing is sent. A file in `ForMathlib/` or `ForTauCeti/` belongs to the lane whose theory it serves; this lane reads them all | after the lanes' first packages | M |
 
-#### Lane C: classical spheres and foundations (owns `Theory/Foundations`, `Theory/Classical`, `Theory/Steenrod`)
+#### Lane C: classical spheres and foundations (owns `Theory/Foundations`, `Theory/Classical`, `Theory/Steenrod`, `Interface/Classical.lean`)
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
@@ -221,7 +221,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 | C3 | The Gysin sequence of a fibration whose fibre has the homology of a sphere, from a spectral sequence with two rows; with it Serre's rational theorem (T4) | any coefficient ring; lane L can use it for the groups | A1, A5 | 3 families P | L |
 | C4 | Freudenthal's theorem for an `(n−1)`-connected space instead of a sphere | the statement of the textbooks; no atlas statement needs it | A5 | for upstream only | M to L |
 
-#### Lane L: the groups (owns `Theory/Groups`)
+#### Lane L: the groups (owns `Theory/Groups`, `Interface/Groups.lean`)
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
@@ -233,7 +233,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 | L5 | `Spin(9)` in `F₄` (the stabilizer of a point of the octonionic plane), `G₂` in `Spin(7)` | | L3 | 2 S | L, parked |
 | L6 | Bott periodicity of `U` | | a theory nobody has in Lean | 2 rules, 10 cells | parked until TauCeti moves there |
 
-#### Lane E: equivariant (owns `Theory/Equivariant`)
+#### Lane E: equivariant (owns `Theory/Equivariant`, `Interface/Equivariant.lean`)
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
@@ -243,7 +243,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 
 Rule from now on, before E3: a new equivariant file is written for `G` and `V` wherever its proof does not use `C₂`.
 
-#### Lane K: stable homotopy, completions, realization (owns `Theory/Stable`, `Theory/Realization`)
+#### Lane K: stable homotopy, completions, realization (owns `Theory/Stable`, `Theory/Realization`, `Interface/Maps.lean`)
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
@@ -254,7 +254,7 @@ Rule from now on, before E3: a new equivariant file is written for `G` and `V` w
 | K4 | Spectra of an endofunctor (`lean-refactoring.md` §4.5): classical, `C₂` (suspension by the regular representation) and motivic (`ℙ¹`) spectra as instances of `ForMathlib.CategoryTheory.SequentialSpectrum`, their homotopy groups as the colimit of K3 | this is where the homotopy theories share the most | K3 | the stable statements of three atlases on one definition | M to L |
 | K5 | A completion of the sphere exists in our `SH(k)` (decision 4) | from a small-object argument (`lean-refactoring.md` §4.6) | K1, K4 | the 65 statements about it are not empty | L |
 
-#### Lane M: motivic (owns `Theory/Motivic`, `Theory/MilnorWitt`)
+#### Lane M: motivic (owns `Theory/Motivic`, `Theory/MilnorWitt`, `Theory/Morel`, `Theory/KTheory`, `Interface/Motivic.lean`)
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|

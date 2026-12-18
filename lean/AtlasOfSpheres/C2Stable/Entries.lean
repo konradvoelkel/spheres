@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Equivariant
 
 /-!
 # Atlas statements: entries of the c2_stable atlas

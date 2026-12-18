@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Motivic
 
 /-!
 # Atlas statements about `S^{2,1}`

@@ -1,4 +1,4 @@
-"""Numerical check of the formulas of `AtlasOfSpheres/ExceptionalGroups.lean` for E₇ and E₈.
+"""Numerical check of the formulas of `AtlasOfSpheres/Theory/Groups/ExceptionalGroups.lean` for E₇ and E₈.
 
 The Lean file transcribes formulas of I. Yokota, *Exceptional Lie groups* (arXiv:0902.0431v1): the cross
 product `P × Q` of Freudenthal's space (§4.1), the bracket of `𝔢₈^ℂ` (Theorem 5.1.1) and its Hermitian form

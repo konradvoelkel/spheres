@@ -172,7 +172,7 @@ const LEAN_SUB = subnav("Sections of this page", [
 // 2026-12-10 over the classical unstable grid (n ≤ 35, stems −1..73): a cell counts for Lean when one of its integral
 // values rests only on statements the audit calls proved, for Agda when it also may rest on the two theorems below.
 // πₙ(Sⁿ) ≅ ℤ was a third theorem until it turned out to be on TauCeti (`classical_degree`, proved the same day).
-// Freudenthal's theorem left the list on 2026-12-17 (lean/AtlasOfSpheres/Freudenthal.lean); it adds no value by itself.
+// Freudenthal's theorem left the list on 2026-12-17 (lean/AtlasOfSpheres/Theory/Classical/Freudenthal.lean); it adds no value by itself.
 // The paragraph is shown only while the theorem is not proved in Lean, so it cannot outlive its claim.
 const AGDA_AHEAD = ["serre_stem_1"];
 const AGDA_AHEAD_HTML = AGDA_AHEAD.some((id) => !kindOf(id)[1] || leanProved(id))

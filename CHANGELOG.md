@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the files by area, the notions by atlas
+
+- The 216 hand-written theory files moved from one flat folder into `lean/AtlasOfSpheres/Theory/<Area>/` (eleven areas; `lean/README.md` lists them by
+  folder). Module names change with the paths (`AtlasOfSpheres.Theory.Classical.FirstStem`); namespaces and declarations do not.
+- `Core.lean` is split into `Interface/`, one file per atlas (`Values`, `Classical`, `Groups`, `Equivariant`, `Motivic`, `Maps`). A generated file imports
+  only the interface of its atlas, so work on one atlas no longer rebuilds the statements of the others. `Core.lean` imports them all.
+- Both are the architecture step of the plan for several sessions at once (`research/lean-track-plan.md`, A2). No statement changes.
+
 ## 2026-12-18 — Lean: TauCeti raised to `main-2026-12-17`
 
 - The pin moves from `main-2026-12-06` to `main-2026-12-17` (Lean `v4.37.0`, mathlib `b19a33d`). TauCeti now has the whole second page of the Serre

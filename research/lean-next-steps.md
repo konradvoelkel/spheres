@@ -363,7 +363,8 @@ These proofs are about our definitions. That the definitions are those of the li
 | 4 | F7 → F8 · M5 → M6, M7 · M8 · K8 · V4, V5 | |
 
 - The C₂ and Freudenthal tracks need new files only. They can start now, next to the clean-up.
-- **Files that everybody touches**: `Core.lean`, the generated library, `STATUS.md`, `TODO.md`, `CHANGELOG.md`. Whoever proves or adds a
+- **Files that everybody touches** (as of 2026-12-16; since 2026-12-18 the notions are in one file per atlas and the theories in one folder per area,
+  `research/lean-track-plan.md` §6): `Core.lean`, the generated library, `STATUS.md`, `TODO.md`, `CHANGELOG.md`. Whoever proves or adds a
   statement regenerates and commits them in one step, right after the build.
 - If only some of it is done: K1–K3, E1–E3 and F1 give the most for the least work.
 

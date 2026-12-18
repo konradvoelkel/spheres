@@ -515,7 +515,7 @@ stabilization between them (`stabClassical`, the map of `stab_classical`; of the
 definitions too, and since 2026-12-15 the realizations, so no map is a placeholder any more). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
-The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Equivariant.lean`. For
+The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Theory/Equivariant/Equivariant.lean`. For
 any group `G`, the based `G`-maps `Y → X` form a subspace of `C(Y, X)` (`BasedEquivariantMaps`, the fixed
 points of the based mapping space), and `EquivariantHomotopyGroup` is mathlib's `HomotopyGroup` of it: by
 the exponential law the `G`-homotopy classes of based `G`-maps `S^N ∧ Y → X`. `C₂` is `ℤˣ`; the
@@ -526,13 +526,13 @@ file). Then `C2Pi p q a b = π_{a-b}(Map_*(S^{bσ}, S^{(p-q)+qσ})^{C₂}) = π^
 for `a - b ≥ 1` and only a pointed set for `a = b`; the fixed-point map `c2FixedPoints` (the map of
 `fixed_points_c2_unstable`) evaluates at the south pole of `S^{bσ}`, whose fixed points are
 `S⁰ = {pt, southPole}`, and reads the result in `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a
-homomorphism (`c2FixedPointsHom`). `AtlasOfSpheres/EquivariantSmash.lean` proves that `C2Pi` is what its
+homomorphism (`c2FixedPointsHom`). `AtlasOfSpheres/Theory/Equivariant/EquivariantSmash.lean` proves that `C2Pi` is what its
 name says, without `sorry` and on the standard axioms only: for any group `G`, a smash map `Iᴺ × Y → W`
 (onto `W`, collapsing exactly `∂Iᴺ × Y ∪ Iᴺ × {y₀}`, injective off it) gives
 `π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G)` (the exponential law); the cube smash map `Iᴺ × S^{bσ} → S^{N+bσ}` is
 TauCeti's cube map `Iᴺ → Sᴺ` followed by the case `S^{N+0σ} ∧ S^{0+bσ}` of the smash of representation spheres
-(`cubeSmashMap_apply`), which `AtlasOfSpheres/RepSphereSmash.lean` defines for all of them; together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
-S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. `AtlasOfSpheres/EquivariantHomotopy.lean`
+(`cubeSmashMap_apply`), which `AtlasOfSpheres/Theory/Equivariant/RepSphereSmash.lean` defines for all of them; together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
+S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. `AtlasOfSpheres/Theory/Equivariant/EquivariantHomotopy.lean`
 completes it, on the same terms: paths of based `G`-maps are based `G`-homotopies (by currying, for `W` locally
 compact), so `c2PiEquivClasses : C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*`, the `C₂`-homotopy classes; the group law
 of `C2Pi` (mathlib's concatenation along a cube coordinate) is the pinch sum along any of the `a - b` trivial
@@ -540,13 +540,13 @@ coordinates of `S^{a,b}` (`pinchAt_apply`, `c2PiEquivClasses_symm_mul`); and the
 `c2Underlying : π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)` (for `q ≤ p`, `b ≤ a`; a homomorphism `c2UnderlyingHom` for `a > b`)
 forgets the action, `(t, s) ↦ γ t (κ s)` with `κ` TauCeti's cube map `Iᵇ → Sᵇ`, reindexed to `Iᵃ`; it is defined
 for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` these cube maps give, which fixes its sign. No map rule uses it yet.
-`AtlasOfSpheres/RepSphereSmash.lean` proves `S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}` for all representation
+`AtlasOfSpheres/Theory/Equivariant/RepSphereSmash.lean` proves `S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}` for all representation
 spheres, a homeomorphism from TauCeti's pointed quotient by the wedge (`RepSphere.smashHomeomorph`; one formula in
 stereographic coordinates, `(x, y) ↦ s⁻¹(s x, s y)`, that commutes with every sign change), and
-`AtlasOfSpheres/EquivariantSuspension.lean` defines with it the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
+`AtlasOfSpheres/Theory/Equivariant/EquivariantSuspension.lean` defines with it the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
 `(t, s) ↦ [γ t, κ s]` with `κ : I → S¹` TauCeti's cube map and the suspension coordinate last, and the sign one
 `c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`, `f ↦ f ∧ id_{S^σ}` (`smashRight`); both
-homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). `AtlasOfSpheres/EquivariantStable.lean`
+homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). `AtlasOfSpheres/Theory/Equivariant/EquivariantStable.lean`
 defines the stable stems with them, replacing the placeholder: `C2StablePi s w = colim_n π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})`
 under the `ρ`-suspension (`c2RhoSuspensionHom`, trivial then sign), for all integers `s`, `w`, with `A - P = s`,
 `B - Q = w` (`c2StableStart_stem`) and `A - B ≥ 2`, so every term is abelian; a colimit in `AddCommGrpCat`, like
@@ -564,7 +564,7 @@ convention, which the bijectivity and surjectivity the two Freudenthal rules sta
 statement is placeholder-free since.
 
 The sheaves of the motivic atlases followed on 2026-12-10, in the non-generated
-`AtlasOfSpheres/SmoothNisnevich.lean`: `AbSheaf k` is the category of sheaves of abelian groups (`AddCommGrpCat`) on
+`AtlasOfSpheres/Theory/Motivic/SmoothNisnevich.lean`: `AbSheaf k` is the category of sheaves of abelian groups (`AddCommGrpCat`) on
 `Sm/k`, mathlib's category of smooth schemes over `Spec k` (`MorphismProperty.Over @Smooth ⊤`, smooth meaning locally
 of finite presentation), with the Nisnevich topology restricted from TauCeti's (`nisnevichTopology`, Morel–Voevodsky
 §3.1 Definition 1.2) along the forgetful functor; a Nisnevich covering of a smooth scheme consists of smooth schemes,
@@ -574,7 +574,7 @@ subsite (affine open covers, whose members have pullbacks in `Sm/k` although `Sm
 the sheaves on the two sites agree and mathlib's sheafification on the small site carries over. On it are real:
 isomorphism (`AbSheaf.Iso`), the sections over `Spec k` (`AbSheaf.sections`, with their group), the direct sum
 (`AbSheaf.sum`), `F ⊗ ℤ/n` as the cokernel of `n` (`AbSheaf.modN`), constant sheaves (`AbSheaf.const`, `ZSheaf`), short
-exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and, in `AtlasOfSpheres/GmSheaf.lean`, `𝔾ₘ` (`GmSheaf`): TauCeti's
+exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and, in `AtlasOfSpheres/Theory/Motivic/GmSheaf.lean`, `𝔾ₘ` (`GmSheaf`): TauCeti's
 units of the big structure sheaf, restricted to `Sm/k`. The restriction is a sheaf because the forgetful functor is
 continuous for the Nisnevich topologies (proved there), so the sections over `U` are the units of `U` by definition, over
 `Spec k` they are `kˣ`. Until 2026-12-16 the restriction was sheafified; that sheaf is kept as `GmSheafified`, with the
@@ -582,7 +582,7 @@ isomorphism `gmSheafIsoSheafified`. Not yet formalized: that `Sm/k` of finite ty
 sheaves. `AbSheafOn S` is the same for any scheme `S`; `AbSheaf k`
 is `AbSheafOn (Spec k)` for a commutative ring `k`, so the bases ℤ and ℤ_(p) are covered.
 
-The motivic spaces and spheres followed the same day, in `AtlasOfSpheres/MotivicSpace.lean`: a pointed space over `S`
+The motivic spaces and spheres followed the same day, in `AtlasOfSpheres/Theory/Motivic/MotivicSpace.lean`: a pointed space over `S`
 is a pointed simplicial presheaf on `Sm/S` (`MotSpaceOn S`, functors into TauCeti's pointed simplicial sets; `MotSpace k`
 for `S = Spec k`), the objects of Morel–Voevodsky's unstable theory (they use simplicial sheaves, with the same homotopy
 theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is the simplicial sphere `(S¹)^{∧(p-q)}` as a
@@ -596,7 +596,7 @@ since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy 
 that the structure maps of the sphere spectrum are associativity isomorphisms.
 
 `MotSpace k` lives on Morel–Voevodsky's site, the smooth separated `k`-schemes of finite type (2026-12-10,
-`AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact and separated total space (the
+`AtlasOfSpheres/Theory/Motivic/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact and separated total space (the
 smooth separated `S`-schemes of finite type when `S` is quasi-compact and separated; separated since 2026-12-15, Konrad,
 because the realizations need Hausdorff spaces of complex points), is essentially small, the first thing the small object argument behind
 any model structure or localization needs. The proof covers a gap of mathlib, which has essential smallness only for
@@ -607,7 +607,7 @@ since each is glued from finitely many affine schemes of TauCeti's small family 
 all of `Sm/k`; that the two sites have the same sheaves is not formalized.
 
 The third step towards a real `π_{a,b}` is the set `J` for the small object argument (2026-12-10,
-`AtlasOfSpheres/MotivicFibrant.lean`, `motivicJ`, pointed `motivicJPointed`): on simplicial presheaves on `SmFtSite S`,
+`AtlasOfSpheres/Theory/Motivic/MotivicFibrant.lean`, `motivicJ`, pointed `motivicJPointed`): on simplicial presheaves on `SmFtSite S`,
 the horn inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]` (`F_U K = K ⊗ y U`, the left adjoint of evaluation at `U`) and, for each map the motivic localization inverts (`y ∅` under
 the empty presheaf, the double mapping cylinder of an elementary distinguished square over `y X`, `y (U × 𝔸¹) ⟶ y U`),
 the pushout products of its mapping cylinder inclusion with `∂Δ[n] ⟶ Δ[n]` (Hirschhorn 4.2.1). Its injective objects
@@ -634,7 +634,7 @@ The fifth step (2026-12-10, same file): a motivically fibrant presheaf is object
 (`SPsh.IsMotivicFibrant.kanComplex`; by the adjunction of evaluation, a lift against a horn generator is a horn filler in
 `X(U)`), so the values of the fibrant replacement have homotopy groups.
 
-The sixth step (2026-12-10, `AtlasOfSpheres/MotivicHomotopy.lean`): the homotopy sheaves `π_{a,b}(X)` for
+The sixth step (2026-12-10, `AtlasOfSpheres/Theory/Motivic/MotivicHomotopy.lean`): the homotopy sheaves `π_{a,b}(X)` for
 `a ≥ b + 1`, so `UnstablePiGrp` and `UnstablePi` are definitions and no longer placeholders. With `s = a − b ≥ 1` and
 `w = b`: the presheaf of groups `V ↦ π_s(R X(V))` (TauCeti's simplicial homotopy groups of the values of the fibrant
 replacement of the underlying presheaf of `X`, at the image of its base point; `SPsh.piGrp`); `𝔾_m`-loops `w` times,
@@ -661,7 +661,7 @@ The stable sheaf `π_{s,w}(𝟙)` (`StablePi`, a definition since 2026-12-10, th
 start where `s − w + n ≥ 2`, so the set level is not needed. The suspension map
 `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'` needs an extension of `E ⟶ Ω^{2,1} R E'` to `R E`, so a
 model of `Ω^{2,1} R E'` that is motivically fibrant: the loops of the homotopy fibre of `R E'(𝔾_m × −) ⟶ R E'`. Its
-first part is done (2026-12-10, `AtlasOfSpheres/MotivicCotensor.lean`): for a map `p` with the right lifting property
+first part is done (2026-12-10, `AtlasOfSpheres/Theory/Motivic/MotivicCotensor.lean`): for a map `p` with the right lifting property
 against `J` and a monomorphism `i : K ⟶ L` of simplicial sets, the corner map of the objectwise cotensors
 `X^L ⟶ X^K ×_{Y^K} Y^L` has it too (`SPsh.rlp_cotensor_π`), so for a motivically fibrant `Y` the restriction
 `Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` has it (the path object, with `Y^{∂Δ[1]} = Y × Y`; its fibres, the loop objects, are then
@@ -676,7 +676,7 @@ part (2026-12-10, `MotivicFibrant.lean`): `Y(𝔾_m × −)` is motivically fibr
 have the same injective objects and that the left Kan extension of a generating map is one, both with isomorphisms of
 homotopy pushouts to build, and is left out. The cotensor theorem holds for the larger `J` (an extended generating
 map lifts against the corner map of `p` when the generating map lifts against the corner map of `p(𝔾_m^k × −)`).
-The third part (2026-12-10, `AtlasOfSpheres/MotivicLoops.lean`): the loop object `Ω^{2,1} Z` of a pointed space
+The third part (2026-12-10, `AtlasOfSpheres/Theory/Motivic/MotivicLoops.lean`): the loop object `Ω^{2,1} Z` of a pointed space
 `Z`, motivically fibrant when `Z` is (`MotSpaceFtOn.isMotivicFibrant_loopsP1`). It is objectwise TauCeti's pointed
 mapping simplicial set `Map_*(K, −)`, so that TauCeti's fibration sequences apply to the values:
 `Z ↦ Map_*(K, Z(−))` (`MotSpaceFtOn.mapsFrom`) is the fibre of `Z^K ⟶ Z^{Δ[0]}` over the base point, so fibrant by
@@ -685,7 +685,7 @@ property against `J`. The homotopy fibre of the restriction `Z(𝔾_m × −) �
 (`MotSpaceFtOn.gmHomotopyFiber`) is the pullback of the based paths `Map_*(Δ[1], Z) ⟶ Map_*(∂Δ[1], Z)` along
 `Z(𝔾_m × −) ⟶ Z ⟶ Map_*(∂Δ[1], Z)`, the second map `z ↦ (0 ↦ z, 1 ↦ *)`; the restriction itself is not a fibration,
 so the strict fibre is not the right object. `Ω^{2,1} Z` is `Map_*(S¹, −)` of it.
-The fourth part (2026-12-10, `AtlasOfSpheres/MotivicSuspension.lean`, with `PointedZero.lean`): for a map
+The fourth part (2026-12-10, `AtlasOfSpheres/Theory/Motivic/MotivicSuspension.lean`, with `PointedZero.lean`): for a map
 `σ : (S¹ ∧ E) ∧ 𝔾_m ⟶ E'` of pointed spaces, a map of pointed spaces `R E ⟶ Ω^{2,1} R E'`
 (`MotSpaceFtOn.suspensionLift`). The fibrant replacement of a pointed space is that of the underlying presheaf,
 pointed by the image of the base point. The adjoint of a map `A ∧ 𝔾_m ⟶ Z` is `A ⟶ Z(𝔾_m × −)`, over `V` the map
@@ -1376,9 +1376,13 @@ spheres/                           # repository `spheres` [Q4]
 ├── service/                       # the write path (§14): web, mod, publish, dev, store, drafting, fake_claude
 ├── lean/
 │   ├── README.md  lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
-│   └── AtlasOfSpheres/              # Core.lean, Maps.lean, one folder per atlas:
+│   └── AtlasOfSpheres/              # generated: Maps.lean and one folder per atlas:
 │                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
-│                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/ (Entries, Tables, Families, Rules)
+│                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/, ClassicalSO/, ClassicalSU/, ClassicalSp/,
+│                                  # Exceptional/ (Entries, Tables, Families, Rules).
+│                                  # By hand: Core.lean and Interface/ (the notions, one file per atlas; a generated
+│                                  # file imports only its own), TauCeti.lean, Theory/<Area>/ (the proofs, one folder
+│                                  # per area), ForMathlib/, ForTauCeti/ (lean/README.md)
 ├── web/                           # Node, pinned (package-lock), build-time KaTeX
 │   ├── build.mjs  katex-macros.json  lib/                     # the entry; lib/: pure helpers with unit tests
 │   ├── site/                      # the generator: config, bundle, parts of a page, pages/ (one module per kind), write, check
@@ -2553,7 +2557,7 @@ atlas stays an atlas of spheres: the title of the site and its counts of "atlase
 - **Beyond the stable range.** $\pi_{2n}$ to $\pi_{2n+3}$ of $\operatorname{SU}(n)$ and $\pi_{4n+2}$ of $\operatorname{Sp}(n)$ are families in $n$;
   their orders are `factorial` and `gcd24` (§2.3). Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as
   cells of the window. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
-- **Lean.** `lean/AtlasOfSpheres/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
+- **Lean.** `lean/AtlasOfSpheres/Theory/Groups/ClassicalGroups.lean`: the groups are mathlib's matrix groups with the topology of matrices.
   The evaluation maps are defined in `ClassicalGroupsEval.lean`; `ClassicalGroupsValues.lean` proves first values: the splittings of
   $\operatorname{SO}(2)$, $\operatorname{SO}(4)$, $\operatorname{SO}(8)$, $\operatorname{SU}(2)=\operatorname{Sp}(1)=S^3$, $\pi_3(\operatorname{SU}(n))$ for
   $n\ge2$. `JHomomorphism.lean` defines J: a rotation acts on $S^n=\mathbb{R}^n\cup\{\infty\}$, hence on the collapse $q\colon I^n\to S^n$; the loop

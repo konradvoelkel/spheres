@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Classical
 
 /-!
 # Atlas statements: tables of the classical_unstable atlas

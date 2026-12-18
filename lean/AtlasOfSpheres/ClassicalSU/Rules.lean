@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Groups
 
 /-!
 # Atlas statements: rules of the classical_su atlas

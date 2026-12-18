@@ -348,7 +348,7 @@ down human or contributor PRs, which merge only by a human anyway. For a bot PR 
 
 1. **Paths** ⊆ `data/atlas.yaml`, `docs/VERIFICATION.md`, `STATUS.md`, and the generated Lean files
    (`lean/AtlasOfSpheres.lean`, `lean/AtlasOfSpheres/Maps.lean`, `lean/AtlasOfSpheres/<Atlas>/{Entries,Tables,
-   Families,Rules}.lean`, `lean/AtlasOfSpheres/Unstable/*.lean`); never `Core.lean`, `TauCeti.lean`, the
+   Families,Rules}.lean`, `lean/AtlasOfSpheres/Unstable/*.lean`); never `Core.lean`, `Interface/`, `Theory/`, `TauCeti.lean`, the
    lakefile, manifest or toolchain, code, workflows, schema.
 2. **Size**: ≤ 20 items added or changed; ≤ 800 changed lines in `data/atlas.yaml`; `docs/VERIFICATION.md`
    only appended (no line removed), ≤ 200 lines; `STATUS.md` changed only inside the status-numbers block.

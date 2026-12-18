@@ -1,4 +1,4 @@
-"""The data of the weighted Ext certificate (`scripts/ext_certificate_motivic.py`, `lean/AtlasOfSpheres/MotivicExt.lean`)."""
+"""The data of the weighted Ext certificate (`scripts/ext_certificate_motivic.py`, `lean/AtlasOfSpheres/Theory/Steenrod/MotivicExt.lean`)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAN = ROOT / "lean" / "AtlasOfSpheres"
+LEAN = ROOT / "lean" / "AtlasOfSpheres" / "Theory" / "Steenrod"
 
 
 def test_the_lean_data_is_what_the_script_writes() -> None:

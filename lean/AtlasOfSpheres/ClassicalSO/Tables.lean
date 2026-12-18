@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Core
+import AtlasOfSpheres.Interface.Groups
 
 /-!
 # Atlas statements: tables of the classical_so atlas
