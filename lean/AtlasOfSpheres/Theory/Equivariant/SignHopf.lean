@@ -296,4 +296,47 @@ theorem signHopf_rot_pi (x : RepSphere 0 4) :
   · rw [toSphere_neg_one_smul_inr, toSphere_signHopf]
     simp [signHopfCoord, toSphere_rot_pi]
 
+/-! ## The path from `signHopf` to its composite with the antipodal action -/
+
+/-- **A path of maps `S^{4σ} → S³` from `signHopf` to `signHopf` followed by the action of `-1`
+on `S^{3σ}`**: at the time `t` it is $R_{\pi t} \circ \mathrm{signHopf} \circ c_{\pi t}$, where
+$c_\theta$ rotates the plane of the coordinates $x_1$, $x_3$ of `S^{4σ}` and $R_\theta$ the plane
+of the first and the third coordinate of `S³`. -/
+def signHopfPath : C(I × RepSphere 0 4, RepSphere 0 3) :=
+  ⟨fun z ↦ rot (Sum.inl 0) (Sum.inl 2) (by decide) (Real.pi * z.1)
+      (signHopf (rot (Sum.inl 1) (Sum.inl 3) (by decide) (Real.pi * z.1) z.2)),
+    continuous_rot (i := Sum.inl 0) (j := Sum.inl 2) (by decide) (by fun_prop)
+      (signHopf.continuous.comp
+        (continuous_rot (i := Sum.inl 1) (j := Sum.inl 3) (by decide) (by fun_prop)
+          continuous_snd))⟩
+
+/-- The value of a stage of the path. -/
+lemma signHopfPath_apply (t : I) (x : RepSphere 0 4) :
+    signHopfPath (t, x) = rot (Sum.inl 0) (Sum.inl 2) (by decide) (Real.pi * t)
+      (signHopf (rot (Sum.inl 1) (Sum.inl 3) (by decide) (Real.pi * t) x)) := rfl
+
+/-- The path starts at `signHopf`. -/
+@[simp]
+lemma signHopfPath_zero (x : RepSphere 0 4) : signHopfPath (0, x) = signHopf x := by
+  rw [signHopfPath_apply, Set.Icc.coe_zero, mul_zero, rot_zero, rot_zero]
+
+/-- The path ends at `signHopf` followed by the action of `-1` on `S^{3σ}`. -/
+@[simp]
+lemma signHopfPath_one (x : RepSphere 0 4) : signHopfPath (1, x) = (-1 : C₂) • signHopf x := by
+  rw [signHopfPath_apply, Set.Icc.coe_one, mul_one, signHopf_rot_pi]
+
+/-- Every stage of the path sends the base point to the base point. -/
+@[simp]
+lemma signHopfPath_pt (t : I) : signHopfPath (t, pt 0 4) = pt 0 3 := by
+  rw [signHopfPath_apply, rot_pt, signHopf_pt, rot_pt]
+
+/-- Every stage of the path is constant on the orbits of `C₂`: the rotation of the source
+commutes with the action, and `signHopf` is constant on the orbits. -/
+@[simp]
+lemma signHopfPath_smul (t : I) (u : C₂) (x : RepSphere 0 4) :
+    signHopfPath (t, u • x) = signHopfPath (t, x) := by
+  rcases Int.units_eq_one_or u with rfl | rfl
+  · rw [one_smul]
+  · rw [signHopfPath_apply, signHopfPath_apply, rot_neg_one_smul, signHopf_neg_one_smul]
+
 end AtlasOfSpheres

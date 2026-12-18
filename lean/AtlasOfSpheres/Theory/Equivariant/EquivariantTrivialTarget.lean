@@ -202,43 +202,31 @@ variable {X : Type*} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
   {N : Type*} [Finite N] [DecidableEq N] [Nonempty N]
 
 omit [DecidableEq N] [Nonempty N] in
+/-- The boundary map sends the class of the constant loop to the class of the constant loop. -/
 theorem signBoundary_const :
     signBoundary (N := N) hx₀ b ⟦GenLoop.const⟧ = ⟦GenLoop.const⟧ := by
-  unfold signBoundary
-  change HomotopyGroup.map _ _ (TauCeti.TopCat.fibrationBoundary
-    (restrictEquator_mem_serreFibrations (X := X) (x₀ := x₀) b) (SignFiber.pt hx₀ b)
-    ⟦GenLoop.const⟧) = _
-  rw [TauCeti.TopCat.fibrationBoundary_const]
-  exact congrArg (Quotient.mk _) (GenLoop.ext _ _ fun _ ↦ signFiberHomeomorph_pt hx₀ b)
+  rw [signBoundary_eq_boundaryOf]
+  exact (isFiberSequence_restrictEquator hx₀ b).boundaryOf_const _
 
 variable (N) in
 /-- `π_N(Ω^{b+1} X) → π_N(M_{b+1})` as a homomorphism (`signFiberMap`). -/
 noncomputable def signFiberMapHom :
     HomotopyGroup N (Ω^ (Fin (b + 1)) X x₀) GenLoop.const →*
       EquivariantHomotopyGroup C₂ (RepSphere 0 (b + 1)) (pt 0 (b + 1)) X x₀ N hx₀ :=
-  HomotopyGroup.mapHom ((⟨Subtype.val, continuous_subtypeVal⟩ : C(SignFiber hx₀ b, _)).comp
-    (signFiberHomeomorph hx₀ b).symm.toContinuousMap)
-    (congrArg Subtype.val ((signFiberHomeomorph hx₀ b).symm_apply_apply (SignFiber.pt hx₀ b)))
+  HomotopyGroup.mapHom (signFiberIncl hx₀ b) (signFiberIncl_const hx₀ b)
 
 omit [Finite N] in
-theorem coe_signFiberMapHom : ⇑(signFiberMapHom (N := N) hx₀ b) = signFiberMap hx₀ b := rfl
+/-- The homomorphism `signFiberMapHom` is the map `signFiberMap`. -/
+lemma coe_signFiberMapHom : ⇑(signFiberMapHom (N := N) hx₀ b) = signFiberMap hx₀ b := rfl
 
-/-- `π_N(Ω^{b+1} X) → π_N(M_{b+1})` is bijective if `π_N(M_b)` and `π_{N+1}(M_b)` vanish:
-exactness at both ends. -/
+/-- **`π_N(Ω^{b+1} X) → π_N(M_{b+1})` is bijective if `π_N(M_b)` and `π_{N+1}(M_b)` vanish**:
+exactness at both ends of the fibre sequence `isFiberSequence_restrictEquator`. -/
 theorem bijective_signFiberMap_of_subsingleton
     [Subsingleton (EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ N hx₀)]
     [Subsingleton (EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ (Option N) hx₀)] :
-    Function.Bijective (signFiberMapHom (N := N) hx₀ b) := by
-  rw [coe_signFiberMapHom]
-  refine ⟨(injective_iff_map_eq_one (signFiberMapHom (N := N) hx₀ b)).2 fun a ha ↦ ?_,
-    fun y ↦ ?_⟩
-  · rw [coe_signFiberMapHom, HomotopyGroup.one_def] at ha
-    obtain ⟨c, hc⟩ := (mem_range_signBoundary_iff hx₀ b).2 ha
-    rw [Subsingleton.elim c ⟦GenLoop.const⟧, signBoundary_const] at hc
-    rw [← hc, HomotopyGroup.one_def]
-  · obtain ⟨a, ha⟩ := (mem_range_signFiberMap_iff hx₀ b (a := y)).2
-      (Subsingleton.elim (α := EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ N hx₀) _ _)
-    exact ⟨a, ha⟩
+    Function.Bijective (signFiberMapHom (N := N) hx₀ b) :=
+  (isFiberSequence_restrictEquator hx₀ b).bijective_map_incl_of_equiv (Equiv.refl (Option N))
+    (signFiberIncl_const hx₀ b) inferInstance inferInstance
 
 end Exact
 
