@@ -449,9 +449,10 @@ theorem surjective_map_proj_of_equiv (c : M ≃ Option N)
   (S.mem_range_map_proj_iff (c := c) he).2 (Subsingleton.elim _ _)
 
 /-- **A trivial `π_N(F)` makes `π_N(E) → π_N(B)` injective,** `N` nonempty. -/
-theorem injective_map_proj [DecidableEq N] [Nonempty N] (he : i f = e)
+theorem injective_map_proj [Nonempty N] (he : i f = e)
     (hF : Subsingleton (HomotopyGroup N F f)) :
     Injective (HomotopyGroup.map (N := N) p (S.proj_eq he)) := by
+  classical
   refine (injective_iff_map_eq_one (HomotopyGroup.mapHom (N := N) p (S.proj_eq he))).2
     fun a ha ↦ ?_
   obtain ⟨d, rfl⟩ := (S.mulExact_incl_proj he a).1 ha
@@ -465,10 +466,10 @@ theorem surjective_map_incl (he : i f = e) (hB : Subsingleton (HomotopyGroup N B
 
 include S in
 /-- **A trivial `π_M(B)` makes `π_N(F) → π_N(E)` injective,** `N` nonempty. -/
-theorem injective_map_incl_of_equiv (c : M ≃ Option N)
-    [DecidableEq N] [Nonempty N] [DecidableEq M] [Nonempty M]
-    (he : i f = e) (hB : Subsingleton (HomotopyGroup M B b)) :
-    Injective (HomotopyGroup.map (N := N) i he) := by
+theorem injective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f = e)
+    (hB : Subsingleton (HomotopyGroup M B b)) : Injective (HomotopyGroup.map (N := N) i he) := by
+  classical
+  have : Nonempty M := ⟨c.symm none⟩
   refine (injective_iff_map_eq_one (HomotopyGroup.mapHom (N := N) i he)).2 fun a ha ↦ ?_
   obtain ⟨d, rfl⟩ := (S.mulExact_boundaryOf_incl (c := c) he a).1 ha
   rw [Subsingleton.elim d 1, map_one]
@@ -481,8 +482,10 @@ theorem surjective_boundaryOf (he : i f = e) (hE : Subsingleton (HomotopyGroup N
 
 variable (c) in
 /-- **A trivial `π_M(E)` makes the boundary map `π_M(B) → π_N(F)` injective,** `N` nonempty. -/
-theorem injective_boundaryOf [DecidableEq N] [Nonempty N] [DecidableEq M] [Nonempty M]
-    (he : i f = e) (hE : Subsingleton (HomotopyGroup M E e)) : Injective (S.boundaryOf c f) := by
+theorem injective_boundaryOf [Nonempty N] (he : i f = e)
+    (hE : Subsingleton (HomotopyGroup M E e)) : Injective (S.boundaryOf c f) := by
+  classical
+  have : Nonempty M := ⟨c.symm none⟩
   rw [← coe_boundaryOfHom]
   refine (injective_iff_map_eq_one (S.boundaryOfHom c f)).2 fun a ha ↦ ?_
   obtain ⟨d, rfl⟩ := (S.mulExact_proj_boundaryOf he a).1 ha
@@ -492,18 +495,18 @@ theorem injective_boundaryOf [DecidableEq N] [Nonempty N] [DecidableEq M] [Nonem
 
 /-- **The projection is bijective where the fibre has no homotopy.** If `π_N(F, f)` and
 `π_M(F, f)` are trivial, then `p` induces a bijection `π_M(E, e) → π_M(B, b)`. -/
-theorem bijective_map_proj_of_equiv (c : M ≃ Option N)
-    [DecidableEq M] [Nonempty M] [Finite M] (he : i f = e)
+theorem bijective_map_proj_of_equiv (c : M ≃ Option N) (he : i f = e)
     (hF₀ : Subsingleton (HomotopyGroup N F f)) (hF₁ : Subsingleton (HomotopyGroup M F f)) :
-    Bijective (HomotopyGroup.map (N := M) p (S.proj_eq he)) :=
-  ⟨S.injective_map_proj he hF₁, S.surjective_map_proj_of_equiv c he hF₀⟩
+    Bijective (HomotopyGroup.map (N := M) p (S.proj_eq he)) := by
+  have : Nonempty M := ⟨c.symm none⟩
+  have : Finite M := Finite.of_equiv _ c.symm
+  exact ⟨S.injective_map_proj he hF₁, S.surjective_map_proj_of_equiv c he hF₀⟩
 
 include S in
 /-- **The inclusion of the fibre is bijective where the base has no homotopy,** `N` nonempty. If
 `π_N(B, b)` and `π_M(B, b)` are trivial, then `i` induces a bijection `π_N(F, f) → π_N(E, e)`. -/
-theorem bijective_map_incl_of_equiv (c : M ≃ Option N)
-    [DecidableEq N] [Nonempty N] [DecidableEq M] [Nonempty M]
-    (he : i f = e) (hB₀ : Subsingleton (HomotopyGroup N B b))
+theorem bijective_map_incl_of_equiv (c : M ≃ Option N) [Nonempty N] (he : i f = e)
+    (hB₀ : Subsingleton (HomotopyGroup N B b))
     (hB₁ : Subsingleton (HomotopyGroup M B b)) :
     Bijective (HomotopyGroup.map (N := N) i he) :=
   ⟨S.injective_map_incl_of_equiv c he hB₁, S.surjective_map_incl he hB₀⟩
@@ -512,8 +515,8 @@ variable (c) in
 /-- **The boundary map is bijective where the total space has no homotopy,** `N` nonempty. If
 `π_N(E, e)` and `π_M(E, e)` are trivial, then the boundary map `π_M(B, b) → π_N(F, f)` is
 bijective. -/
-theorem bijective_boundaryOf [DecidableEq N] [Nonempty N] [DecidableEq M] [Nonempty M]
-    (he : i f = e) (hE₀ : Subsingleton (HomotopyGroup N E e))
+theorem bijective_boundaryOf [Nonempty N] (he : i f = e)
+    (hE₀ : Subsingleton (HomotopyGroup N E e))
     (hE₁ : Subsingleton (HomotopyGroup M E e)) : Bijective (S.boundaryOf c f) :=
   ⟨S.injective_boundaryOf c he hE₁, S.surjective_boundaryOf c he hE₀⟩
 
@@ -553,9 +556,10 @@ theorem map_incl_eq_const_of_surjective_boundaryOf (he : i f = e)
 
 /-- **A surjective boundary map makes the projection injective,** `N` nonempty. If
 `π_M(B) → π_N(F)` is surjective, then `π_N(E) → π_N(B)` is injective. -/
-theorem injective_map_proj_of_surjective_boundaryOf [DecidableEq N] [Nonempty N] (he : i f = e)
+theorem injective_map_proj_of_surjective_boundaryOf [Nonempty N] (he : i f = e)
     (h : Surjective (S.boundaryOf c f)) :
     Injective (HomotopyGroup.map (N := N) p (S.proj_eq he)) := by
+  classical
   refine (injective_iff_map_eq_one (HomotopyGroup.mapHom (N := N) p (S.proj_eq he))).2
     fun a ha ↦ ?_
   obtain ⟨d, rfl⟩ := (S.mulExact_incl_proj he a).1 ha

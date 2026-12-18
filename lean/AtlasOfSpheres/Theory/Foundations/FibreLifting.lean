@@ -257,9 +257,10 @@ theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [Top
     exact h
   -- the class of the sphere comes from the total space of the base change: the fibre injects into
   -- it one degree down
-  obtain ⟨a', ha'⟩ := (TopCat.isFiberSequence_fiberι hp' s).surjective_map_proj_of_injective_map_incl
-    (TopCat.Hom.fiberι_apply p' s e) hinj (sphereGenLoopClass (m + 3))
-  obtain ⟨a'', ha''⟩ := (hi.map_bijective (Fin (m + 3)) x).2
+  obtain ⟨a', ha'⟩ :=
+    (TopCat.isFiberSequence_fiberι hp' s).surjective_map_proj_of_injective_map_incl
+      (TopCat.Hom.fiberι_apply p' s e) hinj (sphereGenLoopClass (m + 3))
+  obtain ⟨a'', ha''⟩ := (hi.map_bijective (Fin (m + 3)) x).surjective
     (HomotopyGroup.map (TopCat.pullbackSnd g' p).hom rfl a')
   have hpe : p (MappingPathSpace.incl f x) = y := (DFunLike.congr_fun hcomp x).trans hxy
   have h₁ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3)) hcomp
