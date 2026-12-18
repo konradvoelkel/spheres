@@ -117,11 +117,12 @@ theorem homotopicRel_of_map_eq {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
 pointed map that acts on $\pi_n(S^n)$ by inversion. Then $E(f_* a) = E(a)^{-1}$ for every
 $a \in \pi_{k+1}(S^n)$, where $E \colon \pi_{k+1}(S^n) \to \pi_{k+2}(S^{n+1})$ is the suspension.
 
-Proof: $E$ is induced by $\sigma \colon S^n \to \Omega S^{n+1}$ (`Freudenthal.sphereSuspensionHom_eq`).
-The maps $\sigma \circ f$ and $\bar\sigma$ (the reversed loops) take the same value on $\iota_n$,
-since $f$ inverts it by hypothesis and the reversal inverts everything (`map_reverseLoop`). So they
-are homotopic relative to the base point (`homotopicRel_of_map_eq`) and induce the same map on
-every homotopy group, where the reversal is again the inversion. -/
+Proof: $E$ is induced by $\sigma \colon S^n \to \Omega S^{n+1}$
+(`Freudenthal.sphereSuspensionHom_eq`). The maps $\sigma \circ f$ and $\bar\sigma$ (the reversed
+loops) take the same value on $\iota_n$, since $f$ inverts it by hypothesis and the reversal inverts
+everything (`map_reverseLoop`). So they are homotopic relative to the base point
+(`homotopicRel_of_map_eq`) and induce the same map on every homotopy group, where the reversal is
+again the inversion. -/
 theorem sphereSuspensionHom_map_eq_inv (m k : ℕ) (f : C(Sphere (m + 2), Sphere (m + 2)))
     (hf : f (Sphere.pt (m + 2)) = Sphere.pt (m + 2))
     (h : ∀ a : SpherePi (m + 2) (m + 2), HomotopyGroup.map f hf a = a⁻¹)
@@ -226,7 +227,8 @@ lemma conjSphere_homotopicRel :
       exact Subtype.ext (rotVec_v₀ t) }⟩
 
 /-- The Hopf map $h \colon S^3 \to S^2$, followed by the exchange of the first and the last
-coordinate of $\mathbb{R}^3$, so that it sends the base point $(1, 0)$ to the base point of $S^2$. -/
+coordinate of $\mathbb{R}^3$, so that it sends the base point $(1, 0)$ to the base point of
+$S^2$. -/
 def hopfPt : C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, Sphere 2) :=
   (sphereHomeomorphOfLinearIsometryEquiv
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))).toContinuousMap.comp hopfSphere2
