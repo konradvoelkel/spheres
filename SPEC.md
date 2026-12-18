@@ -785,9 +785,14 @@ so `a = b` is covered. For `a ≥ b + 1` it is the underlying sheaf of sets of t
 are the iterated kernels by the ninth part (`MotSpaceFtOn.gmLoopSpacePiIso`), and sheafification commutes with the
 underlying sets (`grpSheafifyToSetIso`, by mathlib's `PreservesSheafification`; the underlying sheaf of sets of a
 sheaf of groups on the large site is built by hand, the forgetful functor being corepresented by `ℤ`). The base point
-of the sheaf is not recorded. Not formalized: the comparison with the abelian level, functoriality in
-`X`, and any map of the atlas on the set level; so the map rule `abh_p1_freudenthal_iso`, whose range reaches
-`a = b`, still has no statement (it needs the stabilization as a map of sheaves of sets).
+of the sheaf is not recorded. On maps (`MotivicSuspensionSet.lean`, 2026-12-18): the sheaf of sets is a functor of
+`X` (`motivicPiSetMap`), and the suspension by `𝔾_m` is defined on it in every degree `n ≥ 0`
+(`MotSpaceFtOn.gmSuspensionSet`, `sphereGmSuspensionSet`); in positive degree it is the suspension of the groups on
+the underlying sets (`MotSpaceFtOn.gmSuspensionSet_succ`, proved). Not formalized: the comparison with the abelian
+level, and the simplicial suspension in degree `n = 0`, so no stabilization and no realization out of a sheaf of sets:
+it needs `π_0(Map_*(S¹, K)) ≃ π_1(K)` and a map from the homotopy fibre of the loops to the loops of the homotopy
+fibre, neither in the library. So the two map rules whose range reaches `a = b` (`abh_p1_freudenthal_iso`,
+`abh_quadrics_complex_realization_onto`) still have no statement.
 A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
 the constant map agree on `pt`, so on homotopy groups by the eighth part: `π_{n+1}(R pt(V))` is trivial
 (`MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one`), hence the presheaves behind `π_{a,b}(pt)`, `a ≥ b + 1`, are
@@ -1243,7 +1248,18 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   (`\KM_{@{n+2}}/24`), a bound of a sheaf is `AbSheaf.Contains` or `AbSheaf.SurjectsOnto` (a mono, an epi of sheaves), and a
   value with one unknown end (`A . ?`, `? . B`) states the other end in the same way.
 - **Very effective hermitian K-theory**: `pi_kq` is `PiKQ`, the very effective cover of `KQ` (`VeryEffectiveCover.lean`). Like `KQ` it
-  is meant for $2$ invertible: over $\operatorname{Spec}\mathbb{Z}$ and in characteristic $2$ the symbol has no rendering.
+  is meant for $2$ invertible: over $\operatorname{Spec}\mathbb{Z}$ and in characteristic $2$ the symbol has no rendering. The two
+  items there (Röndigs, arXiv 2610.03069v2) take $\mathbf{KQ}$ from Calmès–Harpaz–Nardin, built on homotopy symmetric forms
+  (his §4, first sentence, and the proof of Proposition 4.6); our `KQ` has the symmetric forms of Schlichting's complexes, and that the
+  two agree where $2$ is not invertible is a theorem we do not have. So the symbol stays without a rendering there (2026-12-18).
+- **The free strongly $\mathbb{A}^1$-invariant sheaf of groups**: `FA1` with the index $1$ is `FA1Gm k` (`Interface/Motivic.lean`), a
+  structure with Morel's universal property: a strongly $\mathbb{A}^1$-invariant sheaf of groups (bijections on the sections and on
+  $H^1_{Nis}$ along $X\times\mathbb{A}^1\to X$, his Definition 7) with a pointed map from $\mathbb{G}_m$ through which every pointed
+  map to such a sheaf of groups factors by exactly one homomorphism (`Theory/Motivic/StronglyA1Invariant.lean`). It is a property and not
+  a sheaf with a name, so a cell of groups with this value states `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`: that a free one exists is a
+  part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as given).
+  Any two are isomorphic (proved). Other indices would need the smash powers of $\mathbb{G}_m$ and have no rendering; the `extension`
+  of a value (here the central extension by $\mathbf{K}^{MW}_2$) is for display and is in no statement.
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 
 ---

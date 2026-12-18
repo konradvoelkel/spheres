@@ -55,4 +55,15 @@ theorem pi_2_1_of_s_2_1_alg_closed (k : Type*) [Field k] [IsAlgClosed k] :
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_alg_closed
 
+-- ATLAS-STUB-BEGIN: pi_1_0_of_s_2_1  sha256:de04a87e379f101b
+/-- Atlas `pi_1_0_of_s_2_1`: The $\mathbb{A}^1$-fundamental sheaf of $\mathbb{P}^1$.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: F^A1(1).
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_1_0_of_s_2_1/ -/
+theorem pi_1_0_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
+    ∃ F : FA1Gm k, GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 1 0) F.obj := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_1_0_of_s_2_1
+
 end AtlasOfSpheres.Unstable

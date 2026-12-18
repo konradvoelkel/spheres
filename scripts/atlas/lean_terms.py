@@ -154,6 +154,11 @@ TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
 # completion, and that one exists is not proved (SPEC §13.29)
 SPHERE_KINDS = frozenset({"motivic_stable"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
+# Morel's F^{𝔸¹}(1), the free strongly 𝔸¹-invariant sheaf of groups on 𝔾ₘ: in Lean a structure with the universal
+# property (`FA1Gm`, Interface/Motivic.lean), not a sheaf with a name. A cell whose value is this symbol states
+# that there is such a structure with the cell as its sheaf of groups, so that one exists is a part of the
+# statement and no hypothesis of it (SPEC §5)
+FREE_A1 = "FA1"
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
 # K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
@@ -1275,12 +1280,31 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
     return f"Nonempty ({lhs} ≃+ {side(t)})"
 
 
+def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
+    """`iso` for a cell of groups whose value is `F^A1(1)`: there is a free strongly 𝔸¹-invariant sheaf of groups
+    on 𝔾ₘ whose sheaf of groups is the cell. Other indices would need the smash powers of 𝔾ₘ as pointed sheaves
+    of sets, which Lean does not have."""
+    if sub != "Grp" or level != "sheaf":
+        raise Unexpressible(
+            f"symbol {t.id} is a sheaf of groups, and the cell is not stated as one",
+            "symbol",
+        )
+    if t.idx != (1,):
+        raise Unexpressible(
+            f"symbol {t.id} has a Lean rendering for the index 1 only", "symbol"
+        )
+    k = need_field(ctx, "a sheaf")
+    return f"∃ F : FA1Gm {k}, GrpSheaf.Iso ({lhs}) F.obj"
+
+
 def _iso_below_abelian(
     sub: str, lhs: str, t: T.Term, value: Value, level: str, ctx: Ctx
 ) -> str:
     """`iso` for a motivic cell that is a sheaf of sets or of groups (`mot_sub`): the abelian value is compared as
     a set or a group, and nothing in it may be an extension."""
     what = "sets" if sub == "Set" else "groups"
+    if isinstance(t, T.Sym) and t.id == FREE_A1:
+        return _free_a1(sub, lhs, t, level, ctx)
     if isinstance(t, T.Unknown):
         if level == "sheaf":
             raise _unexpressible(t)

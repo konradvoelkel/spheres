@@ -505,6 +505,33 @@ def test_a_quotient_of_a_symbol_in_a_completed_value() -> None:
         assert ex.value.category == "localized"
 
 
+def test_the_free_strongly_a1_invariant_sheaf_of_groups() -> None:
+    """`F^A1(1)` is a structure with the universal property, not a sheaf with a name: the cell is the sheaf of
+    groups of one, and that one exists is a part of the statement. Only for the index 1, and only for a cell
+    that is stated as a sheaf of groups."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    assert by["pi_1_0_of_s_2_1"].statement == (
+        "∃ F : FA1Gm k, GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 1 0) F.obj"
+    )
+    grp = "UnstablePiGrp k (MotSphere k 2 1) 1 0"
+
+    def value(plain: str) -> domain.Value:
+        return domain.Value("", plain, T.parse(plain, DOM.voc))
+
+    assert LT.iso(grp, value("F^A1(1)"), "sheaf", False, ctx()).startswith(
+        "∃ F : FA1Gm k, "
+    )
+    for lhs, plain, level in (
+        (grp, "F^A1(2)", "sheaf"),
+        (grp, "F^A1(1)", "sections"),
+        ("UnstablePiSet k (MotSphere k 1 1) 1 1", "F^A1(1)", "sheaf"),
+        ("UnstablePi k (MotSphere k 2 1) 3 0", "F^A1(1)", "sheaf"),
+    ):
+        with pytest.raises(LT.Unexpressible) as ex:
+            LT.iso(lhs, value(plain), level, False, ctx())
+        assert ex.value.category == "symbol", (lhs, plain, level)
+
+
 def test_pi_0_is_not_a_group() -> None:
     with pytest.raises(LT.Unexpressible):
         LT.cell("classical_unstable", "sections", {"n": 2}, {"i": 0}, ctx(None))
