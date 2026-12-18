@@ -5,7 +5,7 @@ Authors: Konrad Völkel, Claude (Anthropic)
 -/
 module
 
-public import TauCeti.Topology.Homotopy.SerreFibration.Exact
+public import TauCeti.Topology.Homotopy.SerreFibration.Connected
 public import Mathlib.Algebra.Exact.Basic
 
 /-!
@@ -59,6 +59,8 @@ applies to `S.boundary f n` as it stands, since the latter is an abbreviation.
 * Two trivial groups: `S.bijective_map_proj`, `S.bijective_map_incl`, `S.bijective_boundary`.
 * A group between two trivial groups is trivial: `S.subsingleton_total`, `S.subsingleton_fiber`,
   `S.subsingleton_base`.
+* Connectivity: `S.isNConnected_incl`, the inclusion of the fibre is `n`-connected if `π_k(B)` is
+  trivial for `k ≤ n`.
 * A surjection next to an injection: `S.injective_map_proj_of_surjective_boundaryOf`,
   `S.surjective_map_proj_of_injective_map_incl`, `S.map_incl_eq_const_of_surjective_boundaryOf`.
 * `TauCeti.TopCat.isFiberSequence_fiberι`: the fibre of a Serre fibration with its inclusion, in
@@ -66,7 +68,8 @@ applies to `S.boundary f n` as it stands, since the latter is an abbreviation.
   the boundary map `TauCeti.TopCat.fibrationBoundary` (`TauCeti.TopCat.boundaryOf_fiberι`);
   `TauCeti.IsFiberSequence.of_homeomorph`: a space identified with the fibre by a homeomorphism,
   which is how TauCeti presents its fibrations (`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`),
-  with the boundary maps compared in `S.boundaryOf_eq_fibrationBoundaryOfHomeomorph`.
+  with the boundary maps compared in `S.boundaryOf_eq_fibrationBoundaryOfHomeomorph` and, for
+  the index types `Option N` and `N` of TauCeti, in `S.boundaryOf_refl`.
 
 The consequences that relate two degrees without naming the boundary map are stated for the
 degrees `n` and `n + 1`; each has a form for index types, with the suffix `_of_equiv`.
@@ -226,6 +229,18 @@ theorem boundaryOf_eq_fibrationBoundaryOfHomeomorph (ψ : (_root_.TopCat.ofHom p
   obtain rfl := S.fiberHomeomorph_eq ψ hψ
   obtain rfl : e' = S.fiberPoint f := (Homeomorph.symm_apply_eq _).2 he'.symm |>.symm
   rfl
+
+/-- For the identity of `Option N` the boundary map is TauCeti's boundary map read in `F`, with
+no reindexing. -/
+theorem boundaryOf_refl (a : HomotopyGroup (Option N) B b) :
+    S.boundaryOf (Equiv.refl (Option N)) f a =
+      TopCat.fibrationBoundaryOfHomeomorph N S.mem_serreFibrations S.fiberHomeomorph
+        (S.fiberHomeomorph.apply_symm_apply f) a := by
+  rw [boundaryOf_apply]
+  congr 1
+  induction a using Quotient.inductionOn with | h γ => ?_
+  rw [HomotopyGroup.congrEquiv_mk]
+  exact congrArg _ (GenLoop.ext _ _ fun t ↦ rfl)
 
 /-- The boundary map sends the class of the constant loop to the class of the constant loop. -/
 @[simp]
@@ -694,6 +709,23 @@ theorem surjective_map_proj_of_injective_map_incl (he : i f = e)
   S.surjective_map_proj_of_injective_map_incl_of_equiv (finSuccEquiv n) he h
 
 end Nat
+
+/-! ### Connectivity -/
+
+include S in
+/-- **The inclusion of the fibre over an `n`-connected base is an `n`-connected map.** If
+`π_k(B, b)` is trivial for every `k ≤ n` (for `k = 0` this says that `B` is path-connected), then
+`i : F → E` induces bijections on `π_k` for `k < n` and surjections on `π_n`, at every base point,
+and every point of `E` is joined to the fibre. -/
+theorem isNConnected_incl {n : ℕ} (hB : ∀ k ≤ n, Subsingleton (π_ k B b)) : i.IsNConnected n := by
+  have h := (TopCat.isNConnected_fiberι_of_mem_serreFibrations S.mem_serreFibrations hB).comp
+    (S.fiberHomeomorph.symm.toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected n)
+  convert h using 1
+  refine ContinuousMap.ext fun x ↦ ?_
+  have hx : ((_root_.TopCat.ofHom p).fiberι b).hom (S.fiberHomeomorph.symm x) =
+      (S.fiberHomeomorph.symm x : E) :=
+    _root_.TopCat.Hom.fiberι_apply (_root_.TopCat.ofHom p) b (S.fiberHomeomorph.symm x)
+  exact (S.coe_fiberHomeomorph_symm_apply x).symm.trans hx.symm
 
 end IsFiberSequence
 

@@ -8,6 +8,7 @@ module
 public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 public import TauCeti.Topology.Grassmannian.SphereBundle.Exact
 public import TauCeti.Topology.Grassmannian.SphereBundle.SpecialUnitary
+import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 
 /-!
 # The fibre sequences `SO(n) → SO(1 + n) → Sⁿ` and `SU(n) → SU(1 + n) → S²ⁿ⁺¹`
@@ -31,6 +32,8 @@ indexed by natural numbers. The boundary map of the first is TauCeti's
 * `TauCeti.isFiberSequence_specialUnitarySphereMap`: the fibre sequence of `SU`.
 * `TauCeti.boundaryOf_specialUnitarySphereMap`: its boundary map is TauCeti's boundary map read in
   `SU(n)` (`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`), after reindexing the cube.
+* `TauCeti.isNConnected_specialUnitaryBlockMap`: the block embedding `SU(n) → SU(1 + n)` is
+  `m`-connected if the sphere has dimension at least `m + 1`.
 
 ## Generality
 
@@ -141,6 +144,17 @@ theorem boundaryOf_specialUnitarySphereMap {M N : Type*} [Finite N] (c : M ≃ O
   (isFiberSequence_specialUnitarySphereMap 𝕜 n).boundaryOf_eq_fibrationBoundaryOfHomeomorph c
     (specialUnitarySphereFiberHomeomorph 𝕜 n).symm
     (fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm) _ a
+
+/-- **The block embedding `SU(n) → SU(1 + n)` is `m`-connected** if the sphere `SU(1 + n) / SU(n)`
+has dimension at least `m + 1`: over `ℂ` it is `2n`-connected. An example of use of
+`TauCeti.IsFiberSequence.isNConnected_incl`. -/
+theorem isNConnected_specialUnitaryBlockMap {m : ℕ}
+    (hm : m + 2 ≤ Module.finrank ℝ (EuclideanSpace 𝕜 (Fin (1 + n)))) :
+    (specialUnitaryBlockMap 𝕜 n).IsNConnected m :=
+  (isFiberSequence_specialUnitarySphereMap 𝕜 n).isNConnected_incl fun k hk ↦
+    subsingleton_homotopyGroup_sphere_of_lt
+      (n := Module.finrank ℝ (EuclideanSpace 𝕜 (Fin (1 + n))) - 1) (by omega)
+      (by rw [Nat.card_fin]; omega) _
 
 end SpecialUnitary
 
