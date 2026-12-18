@@ -4,7 +4,7 @@
 > (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (the numbers are written by `scripts/status_numbers.py`): <!--n:lean.statements-->3,446<!--/n--> statements, all on definitions; <!--n:lean.proved-->130<!--/n--> proved (<!--n:lean.proved.classical-->51<!--/n--> classical, <!--n:lean.proved.groups-->34<!--/n--> about the groups, <!--n:lean.proved.c2-->41<!--/n--> over `C₂`, <!--n:lean.proved.motivic-->4<!--/n--> motivic); <!--n:lean.missing.motivic-->30<!--/n--> motivic atlas items have no statement, nor have <!--n:lean.missing.groups-->5<!--/n--> items about the groups, among them the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement); <!--n:lean.open-->5<!--/n--> open values have nothing to state and are counted as open.
+State (the numbers are written by `scripts/status_numbers.py`): <!--n:lean.statements-->3,447<!--/n--> statements, all on definitions; <!--n:lean.proved-->133<!--/n--> proved (<!--n:lean.proved.classical-->51<!--/n--> classical, <!--n:lean.proved.groups-->36<!--/n--> about the groups, <!--n:lean.proved.c2-->42<!--/n--> over `C₂`, <!--n:lean.proved.motivic-->4<!--/n--> motivic); <!--n:lean.missing.motivic-->29<!--/n--> motivic atlas items have no statement, nor have <!--n:lean.missing.groups-->5<!--/n--> items about the groups, among them the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement); <!--n:lean.open-->5<!--/n--> open values have nothing to state and are counted as open.
 
 > **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
 > the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
@@ -85,8 +85,8 @@ and six cells of a table, 22 statements; 83 became 67. The tables below are the 
 |---|---|---|
 | C₂-stable, rational 6 and 2-complete 5 | 11 | nothing: groups only |
 | Over ℝ, η-periodic, `π^s_m[1/2]` | 2 | nothing: groups only |
-| `pi_kq` | 2 | nothing: `KQ` is defined |
-| Maps out of a sheaf of sets (`abh_p1_freudenthal_iso`, `abh_quadrics_complex_realization_onto`) | 2 | functions on the set level |
+| `pi_kq` | 2 | `KQ` on homotopy symmetric forms: the two items are over `Spec ℤ` and in characteristic 2, where the source's `KQ` (Calmès–Harpaz–Nardin) is not known to be ours (found 2026-12-18, `lean-track-plan.md`, decision 24) |
+| Maps out of a sheaf of sets (`abh_p1_freudenthal_iso`, `abh_quadrics_complex_realization_onto`) | 2 | the `𝔾ₘ`-suspension on the set level is built (2026-12-18); missing is the simplicial suspension in degree 0 (`π₀(ΩK) ≃ π₁(K)`, the exchange of loops with the homotopy fibre), or the two rules cut at the level of groups (`lean-track-plan.md`, decision 25) |
 | Open values | 17 | see M3 |
 | A bound by `π^s_n[1/p]` (`zargar_weight_zero_away_from_p`) | 1 | nothing: groups only |
 | `KMW_naive`, `Hmot`, `FA1` | 3 | one definition each |

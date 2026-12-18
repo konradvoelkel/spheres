@@ -1,11 +1,11 @@
 # The Lean track: the plan from here, and the ten milestones behind it
 
-> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is ordered by Konrad wave by wave: waves 0 and 1 are done, wave 2 runs since 2026-12-18 (his instruction for the track: do not wait for a decision, go on with another part). *The ten milestones*
+> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is ordered by Konrad wave by wave: waves 0 and 1 are done; wave 2 runs since 2026-12-18 (his instruction for the track: do not wait for a decision, go on with another part), and its first ten packages were merged into the trunk on the same day, at his word, before anything goes on. *The ten milestones*
 > (2026-12-17) were worked on without waiting for approval; their report and their routes follow. A route marked **ours** is an argument checked by
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, wave 2 runs)
+## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
 architecture that has to come first; for proofs at the level of generality at which the different homotopy theories can share them, close to
@@ -22,23 +22,23 @@ may fail).
 |---|---|---|
 | classical unstable | 1,859 | 43 |
 | classical stable | 247 | 4 |
-| `SO(n)` | 361 | 17 |
+| `SO(n)` | 361 | 19 |
 | `SU(n)` | 135 | 6 |
 | `Sp(n)` | 42 | 2 |
 | exceptional groups | 321 | 0 |
-| `C₂` stable | 237 | 29 |
+| `C₂` stable | 237 | 30 |
 | `C₂` unstable | 6 | 6 |
 | motivic stable | 135 | 0 |
-| motivic unstable | 53 | 4 |
+| motivic unstable | 54 | 4 |
 | `η`-periodic | 9 | 0 |
 | étale | 1 | 0 |
 | maps between the atlases | 40 | 19 |
-| **all** | **3,446** | **130** |
+| **all** | **3,447** | **133** |
 <!-- numbers:lean-by-atlas:end -->
 
-<!--n:lean.missing-->35<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
+<!--n:lean.missing-->34<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,316<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,314<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 
@@ -230,8 +230,8 @@ about `G₂ → Spin(7)` (it waits for L5).
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
 | L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances. **Done 2026-12-18**: the fibration by the *first* column (its fibre is the block `diag(1, B)`), for a normed division `ℝ`-algebra `K` with `ā a = ‖a‖²` (`StarNormSqClass`); the fibrations of `U(n+1)` and `SU(n+1)` are fibre sequences of A5, by the orbit map of a continuous action with a local section (`TauCeti.isFiberSequence_orbitMap`, which is the start of L3); no statement changed | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
-| L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ` | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
-| L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴` | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P | M |
+| L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ`. **Done 2026-12-18** (2 P): over `ℝ`, `ℂ`, `ℍ` and for every `n` and every degree the boundary of the cone loop is the class of the characteristic map (`boundaryOf_refl_coneGenLoop`); over `ℝ` its first column `x ↦ r_x(e₀)` has degree `1 + (−1)ᵐ`, stated with two generators (the sign between two base points is not proved); from the two, `π₅(SO(n)) = 0` for `n ≥ 7`. Not proved: that the cone loop of a generator is a generator (about 60 lines, stated in the lane's note), so the kernel of `π_{n−1}(SO(n)) → π_{n−1}(SO(n+1))` is not yet tied to the stable group in every degree; the case of the circle. `BottMap.lean` and `RealificationSix.lean` are on the fibre sequences of A5 | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
+| L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴`. **Done 2026-12-18** on the Lean side: mathlib has the theorem for a quotient map; new is the form for a compact group and a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`); `SU(4) → SO(6)` is a homomorphism onto with kernel `±1`, a covering, bijective on `πᵢ` for `i ≥ 2` (`Theory/Groups/SpinSix.lean`, `spinCoverSU_bijective`). The generated statement of `spin_cover_su_iso` is not written yet (G1, the session of lane G); its proof is then one line | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P, both after the generator | M |
 | L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) |
 | L4 | Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean (decision 9) | pure algebra; **independent of everything, any free session can take it** | | the definitions of `E₇`, `E₈` no longer rest on a numerical test | M to L |
 | L5 | `Spin(9)` in `F₄` (the stabilizer of a point of the octonionic plane), `G₂` in `Spin(7)` | | L3 | 2 S | L, parked |
@@ -241,7 +241,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
-| E1 | The extension by `π_{p+1}(Sᵖ)` splits. **Done 2026-12-18** for `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2` (1 P): the Hopf construction on `S^{4σ}` is invariant under `−1` and lifts the fibre inclusion; the splitting is a theorem for every space with trivial action under three hypotheses, in weight 4 only (the next such lift is on `S^{8σ}`). `π^{C₂}_{2,4}` is `ℤ/2 ×` a kernel and waits for the second stem (C2) | stated for all `(p, q, a, b)` in the range where the proof works, not for the two cells | A2 | `π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`: 2 P | M |
+| E1 | The extension by `π_{p+1}(Sᵖ)` splits. **Done 2026-12-18** for `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2` (1 P): the Hopf construction on `S^{4σ}` is invariant under `−1` and lifts the fibre inclusion; the splitting is a theorem for every space with trivial action under three hypotheses, stated in weight 4 only. The review found by hand that the same formula lifts the fibre inclusion for every even weight and that the step "of order two" works in the weights 4, 8, 12, …; the docstrings that say "only on `S^{4σ}`" are to be corrected, the generalization is not written. `π^{C₂}_{2,4}` is `ℤ/2 ×` a kernel and waits for the second stem (C2) | stated for all `(p, q, a, b)` in the range where the proof works, not for the two cells | A2 | `π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`: 2 P | M |
 | E2 | The row `b` in general, from the degree of `−1` on `S^{(b−1)σ}`. **Done 2026-12-18** for stem 0: `π^{C₂}_{0,w}` is `ℤ` for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`, for every weight (`EquivariantSignDegree.lean`); no atlas key (the cells of stem 0 end at weight 3, and the two rational families need the stable stems to be finite for negative weight). Stem 1 in every weight is not covered: the boundary map is no longer onto there | | E1 | a row of the `C₂` table | M |
 | E3 | Representation spheres `S^V` for an orthogonal representation `V` of a finite group, with fixed points and underlying space; `RepSphere m n` becomes the instance `V = m + nσ` of `C₂` | the based equivariant maps are already written for a group `G`; the spheres and everything after them are not. This is the mathlib-level form, and a refactoring of 31 files | E1, E2 | for reuse and upstream; no new statement | L |
 
@@ -296,6 +296,10 @@ Everything else is independent.
   of lane K; E1 then E2 in the session of lane U, which works as lane E; M1 and M4 with their statements in the session of lane G, which works as lane M
   too; the rules are `wave-2-rules.md` in the notes folder of the sessions): C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
   each merge, U2.
+  **Merged 2026-12-18, at Konrad's word, before anything goes on**: C1 and the first two steps of C2; L1, L2; K1, K3; E1, E2; M1, M4a. 133 proved (130), 3,447 statements (3,446),
+  34 items without one (35). Each lane was read by a fresh reader (`wave-2-review-lane-*.md` in the notes folder). What the packages left is in their rows above and in
+  "From wave 2" under the decisions. Next in wave 2: the generated statement of `spin_cover_su_iso` and the terms for the item at `(2, η)` (G1, G2); the three replacements
+  of K3 in lanes L, E, C; C2 from the kernel of the suspension on; L3; K2; M2; E has no package left that does not wait for the second stem or for E3.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
@@ -483,7 +487,8 @@ suspension of `RP^{b-1}`. The formalization does not form the quotient. It uses 
 So the boundary map is the doubling on `π_*(X)`, and the exact sequence reads
 `π_{n+3}(X) →2→ π_{n+3}(X) → π_n(Map_*(S^{3σ}, X)^{C₂}) → π_{n+2}(X) →2→ π_{n+2}(X)`. The two cases without an extension problem are formalized
 (`EquivariantLoopFixed.lean`). The same three facts give the row `b` once the action of `τ` on `π_*(Ω^{(b-1)σ} X)` is known (the degree `(-1)^{b-1}` of
-`-1` on `S^{(b-1)σ}`, not formalized for `b ≥ 3`), with fixed points that are no longer contractible.
+`-1` on `S^{(b-1)σ}`; formalized for every `b` on 2026-12-18, `EquivariantSignDegree.lean`, where the hypothesis `hsurj` of
+`signFiberMapHom_eq_one_iff_of_tau` takes the place of contractible fixed points), which gives stem 0 in every weight; from stem 1 on the fixed points are no longer contractible and the hypothesis fails.
 
 **T6, as built (2026-12-18): `π₄(SU(3)) = 0`.** For a unit vector `v` of `ℂⁿ` let `R_v(θ) = 1 + (e^{iθ} − 1) v v*`. The map
 `β(v, t) = R_v(2πt) R_b(2πt)⁻¹` from `S^{2n−1} × I` to `SU(n)` is `1` on `S^{2n−1} × ∂I ∪ {b} × I`, so it is a map `ΣS^{2n−1} → SU(n)`, and it depends
@@ -553,7 +558,14 @@ worktree and on its own branch (G, U, C, K, L; E and M from wave 2), after `v0.7
    are prepared for upstream, M6 only if a statement where 2 is not invertible needs it.
 6. **Representation spheres for any finite group** (E3): a refactoring of the equivariant area with no new statement. Recommended: the rule for new files
    now, E3 in wave 3.
-7. **The route to the second stem** comes back to you with the comparison of C1.
+7. **The route to the second stem.** The comparison of C1 is there (2026-12-18, `wave-2-lane-c.md` in the notes folder of the sessions; the row C1 above
+   has its summary). Every route ends in one missing statement, `π₅(S³) ≠ 0`. (a) Serre's method as the first unstable step of the homology
+   suspension, on TauCeti's Wang maps of cells, covers and Hurewicz theorem: 2,500 to 4,000 lines, and it gives `π_{c+2}` of a `c`-connected space
+   from homology and the first odd torsion. (b) The EHP sequence from James' theorem: 3,500 to 5,500 lines, the tool of the unstable tables, but
+   beyond the first range it needs the 2-localization of spaces that no library has. (c) Steenrod squares with one Adem relation: 5,000 to 7,000
+   lines, the tool of the stable tables. Lane C recommends (a) and works on it; what it built so far (the reduction of the stem to `π₅(S³)`, cup
+   squares on Pontryagin products) holds on every route. Yours: which general tool the track should own next. Recommended: (a) now; (c) when the
+   Adams spectral sequence gets its topological side.
 
 ### From wave 1 (2026-12-18): taken in the form that can be undone
 
@@ -576,6 +588,24 @@ Each lane took the reversible option and said how to undo it; the hand-over note
 | 19 | **The unstable realization maps changed by a sign**: `complex_unstable` and `real_unstable` on `π_{a,b}` are `(−1)^{i(i+1)/2}` times the maps before, `i = a − b`. This is decision 11 carried out. The sign is a computation by hand, not in Lean, and the docstrings say so. The atlas records for these maps only injective, surjective, bijective, so no value changes; the cited sources give the functor on homotopy categories, and no coordinate convention was looked for at a locator | A6 | the convention sits in one definition (`Realization.piGrpToFix`) |
 | 20 | The evaluation maps of the classical groups are the **first** column `A ↦ A e₀`, not the last: the fibre of the first column is the block `diag(1, B)` that the atlas stabilizes along. The atlas says only "`A ↦ Ae` for a unit vector `e`", so no datum changes | L0 | two definitions (`unitaryEvalMap`, `realCoords`) |
 | 21 | `StarNormSqClass K` (`ā a = ‖a‖²`) is a new class, with instances for every `RCLike` field and for `ℍ`; name and shape are the lane's. The reader of the review found no such class in mathlib (`CStarRing` gives only the norm) | L0 | replace by an explicit hypothesis; to decide before anything is offered upstream |
+
+### From wave 2 (2026-12-18): taken in the form that can be undone, and what is yours
+
+As for wave 1: each lane took the reversible option; the detail is in `wave-2-lane-*.md` and `wave-2-review-lane-*.md` in the notes folder of the
+sessions. None of these changes a value or a `verification.level` of the atlas. Points 24, 25 and 27 are decisions about data or about a
+definition that would hide a theorem, and wait for you.
+
+| # | What was taken, or what is asked | By | To undo, or what is yours |
+|---|---|---|---|
+| 22 | **"Complete at `ℓ` and `η`"** is defined as: receives at most one map from every object on which `ℓ` acts invertibly and from every object on which `η` acts invertibly (`SH.isCompleteEta_iff`: the same as `ℓ`-complete and `η`-complete). That this is the localization at `𝟙/(ℓ, η)` of the literature is a remark, not formalized (no smash product, no cofibre on our `SH(S)`). "`η` acts invertibly" is a statement about the homotopy sheaves, as "`ℓ` acts invertibly" was, and rests on the unstable `η` of `EtaMotivic.lean`, whose identification with the Hopf map is not formalized either | K1 | accept as the definition, or wait with the item at `(2, η)` until `SH(S)` is triangulated in Lean |
+| 23 | **The general notion is the orthogonal, and a completion only in a stable setting** (review): `ObjectProperty.complete P` says "at most one map from every `P`-object". In abelian groups `ℤ` has this property for `ℓ` and is not `ℓ`-complete; unstably the same fails. So K2 (completion at `p` on the classical and `C₂` side) cannot take `complete` as it is: it would use `IsReflection` with the local objects of the homology equivalences. And `IsReflection` states by other words what mathlib has as a corepresentability (`OrthogonalReflection.corepresentableBy`). The notion exists at all because our `SH(S)` has no zero morphisms in Lean | K1 | yours: keep the new name aimed at mathlib, or give `SH(S)` zero morphisms and use mathlib's `rightOrthogonal`; the name `complete` for an orthogonal. The docstrings are corrected either way |
+| 24 | **`𝐤𝐪` where 2 is not invertible is not stated** (`rondigs_spec_z_first_stem`, `rondigs_char2_first_stem`): the source takes `KQ` from Calmès–Harpaz–Nardin (homotopy symmetric forms); ours is Schlichting's, on classical symmetric forms. That the two agree over `ℤ` or in characteristic 2 is a theorem nobody here has read, so a definition `PiKQ` there would hide it | M1 | (a) leave unstated (taken); (b) a package "homotopy symmetric forms and their Grothendieck–Witt space", L, after which `KQ` is the spectrum of the literature over every base; (c) state both with our `KQ` and a warning: not recommended, the statements would not be the cited theorems |
+| 25 | **The two map rules that reach `π_{b,b}`** have no statement, because one function down to degree 0 needs the simplicial suspension on sheaves of sets (M4b, L). A change of the data states them today: `abh_p1_freudenthal_iso` with `a − b ≥ 2` added to its range (the cells cut off are `0 → 0` by connectivity, by hand); `abh_quadrics_complex_realization_onto` with `a ≥ b + 1` and a realization on the sheaves of groups (ten lines in lane K's folder, tested), which drops only `π_{1,1}(𝔾ₘ)(ℂ) → π₁(S¹)`. Tested on a copy of the data; nothing in `data/` changed | M4 | yours (data): cut both as described (recommended by the lane), or wait for M4b and M4c |
+| 26 | **The statement of `π₁(ℙ¹)` is an existence statement**: "there is a free strongly `𝔸¹`-invariant sheaf of groups on `𝔾ₘ` whose sheaf of groups is `π_{1,0}(S^{2,1})`". Existence of a free one is not assumed anywhere (it is Morel's theorem that `π₁^{𝔸¹}` is strongly `𝔸¹`-invariant); two free ones are isomorphic (proved). `H¹_Nis` in Morel's definition is taken as Čech cocycles on covering sieves up to refinement; for a sheaf of groups this is the `H¹` of torsors by a classical theorem that is not formalized. The review found that TauCeti has torsors under a sheaf of groups and their classes (`NonabelianH1`, with pullback along a morphism and functoriality in the sheaf), so torsor classes are available as the definition without a new package. The isomorphism in the statement is abstract: Morel's map `θ : 𝔾ₘ → π₁(Σ𝔾ₘ)` is not named, and the central extension by `K^MW_2` of the same item is in no Lean statement | M1 | yours, before anything is proved on it: Čech cocycles (taken) or TauCeti's torsor classes in the definition; the abstract form or "`θ` is universal" (needs `θ` in Lean). One function of the generator (`_free_a1`) for "for every free one" |
+| 27 | **Locators of `pi_1_0_of_s_2_1`**: the item cites Theorem 6.29(2), (6.4) and Remark 6.31 of Morel's manuscript (the central extension); the sentence the Lean statement formalizes is Lemma 6.23 with the paragraph after it and Definition 7 of the introduction, read by the lane in the text layer | M1 | yours (data): add these locators to the item; the verification level does not change |
+| 28 | The degree of the characteristic map is stated with two generators, one at each base point, not as an integer: the sign between the two base points is not proved. The two proofs do not need it (for even `m` the image is the squares for either sign, for odd `m` the degree is 0). Decision 17 (the sign of the boundary map) is untouched by L1 for the same reason: the statements are about `boundaryOf (Equiv.refl _)` | L1 | one lemma in homology, stated in the lane's note |
+| 29 | E2 proves the row in the model `Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂}`; its fibre sequence is not compared with the one of the restriction to the equator (the three spaces are identified, and the final statements do not depend on it). The splitting of E1 is stated for `S^{4σ}` and `C₂`, where the lift exists; `sphereEval`, the flip lemma and the splitting are for any space with trivial action | E1, E2 | – |
+| 30 | K3 did not prove the statement a second time: mathlib and TauCeti hold it in two halves. The three copies in other lanes' folders are not replaced yet | K3 | the three replacements, one line each, by lanes L, E, C |
 
 Left for wave 2 by the reviews, each in the lane's note: the users of exact sequences in `Theory/Groups` (`BottMap.lean`, `RealificationSix.lean`, on TauCeti's
 `Fin (1 + n)`; L1) and in `Theory/Equivariant` (E2) move to `IsFiberSequence`; `SpherePi.castHom` and the three other transports of degrees become

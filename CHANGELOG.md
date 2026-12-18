@@ -3,6 +3,49 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the first packages of wave 2, merged from five sessions
+
+133 proved statements (130 before), 3,447 statements (3,446), 34 items without a statement (35), 5 open values counted apart.
+
+- **Three new proofs.** $\pi_5(SO(7)) = 0$ and $\pi_5(SO(9)) = 0$ (`mimura_1967_so.n7_i5`, `n9_i5`; in Lean $\pi_5(SO(n)) = 0$ for every
+  $n \geq 7$), and the $C_2$-equivariant stable stem $\pi^{C_2}_{1,4} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ (`araki_iriye_low_stems.s1_w4`).
+- **The characteristic map (L1).** Over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$, for every $n$ and every degree: in the fibre sequence of the
+  first column the boundary of the cone of a loop of the sphere is the class of its image under $x \mapsto r_x r_w$. Over $\mathbb{R}$ the first
+  column of that map, $x \mapsto r_x(e_0)$, has degree $1 + (-1)^m$ on the sphere of $\mathbb{R}^m$, stated up to the choice of generators (the
+  sign between two base points is not proved). Not proved: that the cone of a generator is a generator.
+- **Coverings of groups, and $SU(4) \to SO(6)$ (L2).** A continuous surjective homomorphism from a compact group with finite kernel is a
+  covering map (on mathlib's theorem for quotient maps). $SU(4) \to SO(6)$ on the real form of $\Lambda^2\mathbb{C}^4$ is a homomorphism onto
+  with kernel $\pm 1$ and bijective on $\pi_i$ for $i \geq 2$; the generated statement of the map rule `spin_cover_su_iso` is not written yet.
+- **The extension in weight 4 splits, and stem 0 in every weight (E1, E2).** A map $S^{4\sigma} \to S^3$ invariant under $-1$ lifts the fibre
+  inclusion, and the lift has order two; this splits $\pi^{C_2}_{1,4}$. $\pi^{C_2}_{2,4}$ is reduced to the second stem. The generator of $C_2$
+  acts on the homotopy groups of $\operatorname{Map}_*(S^{c\sigma}, X)$ by the $(-1)^c$-th power, and from it
+  $\pi^{C_2}_{0,w} \cong \mathbb{Z}$ for even $w \geq 2$ and $\mathbb{Z}/2$ for odd $w \geq 3$, for every weight (no new atlas statement: the
+  tables have stem 0 up to weight 3).
+- **The second stem: the route, and its first two steps (C1, C2).** Three routes to $\pi_5(S^3) \neq 0$ are compared against what TauCeti
+  has; the one taken is Serre's method as the first unstable step of the homology suspension (the exact sequence
+  $H_c \otimes H_c \to H_{2c}(\Omega X) \to H_{2c+1}(X) \to 0$ from the Wang maps of cells). Built: $\pi_{n+2}(S^n) \cong \pi_5(S^3)$ for
+  $n \geq 3$, $\pi^s_2 \cong \pi_5(S^3)$, and $\pi_5(S^3) \cong \mathbb{Z}/2$ if and only if it is not zero; cup squares of even degree vanish
+  modulo two on Pontryagin products with spherical classes, in every topological monoid. $\pi_5(S^3) \neq 0$ is not proved.
+- **Completion as a localization, $\eta$ on the stable homotopy sheaves, one stabilization (K1, K3).** A reflection of an object into a
+  property of objects, on mathlib's local maps, with uniqueness; the motivic completions at $\ell$, at $\eta$ and at $(\ell, \eta)$ are its
+  instances (existence still not proved, and the identification of "complete at $\ell$ and $\eta$" with the localization of the literature is
+  not formalized). $\eta : \pi_{s,w}(E) \to \pi_{s+1,w+1}(E)$ for every motivic spectrum. A sequence whose maps are isomorphisms (injective,
+  surjective) from some index on has that term as its colimit, in the form the four stabilizations need; three older copies of the argument are
+  not replaced yet.
+- **The free strongly $\mathbb{A}^1$-invariant sheaf of groups, and the statement of $\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)$ (M1).** Morel's notion
+  as he defines it (bijections on the sections and on $H^1_{Nis}$ along $X \times \mathbb{A}^1 \to X$, with a first Čech cohomology at an object
+  of a site on mathlib's cocycles), and the free one on a pointed sheaf of sets as a structure with the universal property; two free ones are
+  isomorphic. `pi_1_0_of_s_2_1` has its statement: there is a free one on $\mathbb{G}_m$ whose sheaf of groups is $\pi_{1,0}(S^{2,1})$.
+  $\mathbf{kq}$ over $\operatorname{Spec}\mathbb{Z}$ and in characteristic 2 stays unstated: the source builds $\mathbf{KQ}$ on homotopy
+  symmetric forms, and our spectrum is not known to agree with it where 2 is not invertible.
+- **The motivic homotopy sheaves of sets on maps (M4, first part).** They are defined on maps of spaces, and the suspension by $\mathbb{G}_m$ is
+  defined on them in every degree; in positive degree it is the suspension of the groups (proved). The simplicial suspension in degree 0 is
+  missing, so the two map rules whose range reaches $\pi_{b,b}$ stay without a statement.
+- **Reviews.** Each lane was read by a fresh reader against `lean/STYLE.md`. No Lean statement was found wrong; docstrings that say more than
+  Lean proves are listed for the lanes (among them: the general "completion" is only the orthogonal outside a stable setting; the lift of E1 is
+  not special to $S^{4\sigma}$; TauCeti has torsors under a sheaf of groups, which the note of M1 missed). `research/lean-track-plan.md` has the
+  open decisions (7 and 22 to 30).
+
 ## 2026-12-18 — Lean: wave 1 of the plan, five packages from five sessions
 
 No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a statement (49 before), 5 open values counted apart.
