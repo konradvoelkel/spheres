@@ -168,6 +168,7 @@ def ownerOf (n : Name) : M (Option Name) := do
 
 /-- The kind of a declaration, in the words of the page. -/
 def kindOf (env : Environment) (n : Name) (info : ConstantInfo) : String :=
+  if Meta.isInstanceCore env n then "instance" else
   match info with
   | .thmInfo _ => "theorem"
   | .axiomInfo _ => "axiom"
@@ -175,9 +176,7 @@ def kindOf (env : Environment) (n : Name) (info : ConstantInfo) : String :=
   | .inductInfo _ =>
     if isClass env n then "class" else if isStructure env n then "structure" else "inductive"
   | .defnInfo _ =>
-    if Meta.isInstanceCore env n then "instance"
-    else if getReducibilityStatusCore env n == .reducible then "abbreviation"
-    else "definition"
+    if getReducibilityStatusCore env n == .reducible then "abbreviation" else "definition"
   | _ => "other"
 
 /-- The constants of the terms that make up a declaration: of what it states, and of its body.
