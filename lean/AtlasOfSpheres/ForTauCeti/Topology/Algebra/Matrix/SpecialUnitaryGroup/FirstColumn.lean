@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Konrad Völkel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Konrad Völkel
+Authors: Konrad Völkel, Claude (Anthropic)
 -/
 module
 
@@ -30,6 +30,7 @@ for `n ≥ 1`, the same first column.
 * `Matrix.specialUnitaryOneBlockSuccEquivRange α n`: `SU(n)` is isomorphic, as a topological
   group, to the image of the block embedding.
 * `TauCeti.specialUnitaryFirstColumn K n`: the first column `SU(n + 1) → S(Kⁿ⁺¹)`.
+* `TauCeti.specialUnitaryFirstColumnFiberHomeomorph K n`: `SU(n)` is the fibre over `e₀`.
 
 ## Main results
 
@@ -161,6 +162,7 @@ def specialUnitaryOneBlockSuccEquivRange :
   (⟨specialUnitaryOneBlockSucc α m, continuous_specialUnitaryOneBlockSucc⟩ :
     _ →ₜ* _).equivRangeOfIsEmbedding isEmbedding_specialUnitaryOneBlockSucc
 
+/-- The isomorphism onto the image sends `B` to `diag(1, B)`. -/
 @[simp]
 theorem coe_specialUnitaryOneBlockSuccEquivRange_apply (B : specialUnitaryGroup (Fin m) α) :
     (specialUnitaryOneBlockSuccEquivRange α m B : specialUnitaryGroup (Fin (m + 1)) α) =
@@ -187,6 +189,7 @@ def specialUnitaryFirstColumn :
     specialUnitaryGroup (Fin (n + 1)) K → sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 :=
   unitaryFirstColumn K n ∘ Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup
 
+/-- The first column of `A` is `A e₀`. -/
 @[simp]
 theorem coe_specialUnitaryFirstColumn (A : specialUnitaryGroup (Fin (n + 1)) K) :
     (specialUnitaryFirstColumn K n A : PiLp 2 fun _ : Fin (n + 1) ↦ K) =
@@ -207,6 +210,7 @@ theorem continuous_specialUnitaryFirstColumn : Continuous (specialUnitaryFirstCo
   (continuous_unitaryFirstColumn K n).comp continuous_inclusion_specialUnitaryGroup
 
 omit [NormedAlgebra ℝ K] [StarNormSqClass K] in
+/-- The block subgroup is the stabilizer of `e₀`, in the form the general statement takes. -/
 private theorem mem_range_iff_inclusion (g : specialUnitaryGroup (Fin (n + 1)) K) :
     g ∈ (Matrix.specialUnitaryOneBlockSucc K n).range ↔
       (Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup g).val *ᵥ Pi.single 0 1 =
@@ -221,6 +225,31 @@ theorem specialUnitaryFirstColumn_eq_iff {A B : specialUnitaryGroup (Fin (n + 1)
   unitaryFirstColumn_comp_eq_iff (G := specialUnitaryGroup (Fin (n + 1)) K)
     (ι := Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup)
     (H := (Matrix.specialUnitaryOneBlockSucc K n).range) mem_range_iff_inclusion A B
+
+/-- **The fibre of the first column of `SU(n + 1)` over `e₀` is the block subgroup
+`diag(1, SU(n))`.** -/
+theorem specialUnitaryFirstColumn_eq_one_iff {A : specialUnitaryGroup (Fin (n + 1)) K} :
+    specialUnitaryFirstColumn K n A = specialUnitaryFirstColumn K n 1 ↔
+      A ∈ (Matrix.specialUnitaryOneBlockSucc K n).range := by
+  rw [eq_comm, specialUnitaryFirstColumn_eq_iff, inv_one, one_mul]
+
+variable (K n) in
+/-- **The fibre of the first column of `SU(n + 1)` over `e₀` is `SU(n)`**, through
+`B ↦ diag(1, B)`. -/
+def specialUnitaryFirstColumnFiberHomeomorph :
+    specialUnitaryGroup (Fin n) K ≃ₜ
+      specialUnitaryFirstColumn K n ⁻¹' {specialUnitaryFirstColumn K n 1} :=
+  (Matrix.specialUnitaryOneBlockSuccEquivRange K n).toHomeomorph.trans
+    ((Homeomorph.refl _).subtype fun _ ↦ by
+      rw [Set.mem_preimage, Set.mem_singleton_iff, specialUnitaryFirstColumn_eq_one_iff]
+      rfl)
+
+/-- The fibre homeomorphism sends `B` to `diag(1, B)`. -/
+@[simp]
+theorem coe_specialUnitaryFirstColumnFiberHomeomorph_apply (B : specialUnitaryGroup (Fin n) K) :
+    (specialUnitaryFirstColumnFiberHomeomorph K n B : specialUnitaryGroup (Fin (n + 1)) K) =
+      Matrix.specialUnitaryOneBlockSucc K n B := by
+  simp [specialUnitaryFirstColumnFiberHomeomorph, ContinuousMulEquiv.toHomeomorph_eq_ofClass]
 
 variable (K) in
 /-- **A continuous local section of the first column of `SU(n + 1)`**, for `n ≥ 1`: the section

@@ -8,10 +8,10 @@ import TauCeti.Topology.Grassmannian.StiefelFibration.Stability
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data.
 
-`πᵢ(SU) = colim_n πᵢ(SU(n))`, and likewise for `SO` and `Sp`: the colimit, in the category of groups,
-along the maps induced by the block embeddings `A ↦ diag(1, A)`. As for `StableStem`, that this
-colimit is the homotopy group of the union `⋃ₙ G(n)` (compactness of the spheres mapped in) is not
-proved, it is the definition. The groups are taken in `GrpCat`, not `AddCommGrpCat`: `π₁` of a
+`πᵢ(SU) = colim_n πᵢ(SU(n))`, and likewise for `SO` and `Sp`: the colimit, in the category of
+groups, along the maps induced by the block embeddings `A ↦ diag(1, A)`. As for `StableStem`, that
+this colimit is the homotopy group of the union `⋃ₙ G(n)` (compactness of the spheres mapped in) is
+not proved, it is the definition. The groups are taken in `GrpCat`, not `AddCommGrpCat`: `π₁` of a
 topological group is abelian, but not as an instance.
 
 ## Main definitions
@@ -26,8 +26,8 @@ topological group is abelian, but not as an instance.
 
 ## Main results
 
-* `stablePi_ι_bijective_of_isNConnected`, `stablePi_ι_surjective_of_isNConnected`: **stabilization**.
-  If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is bijective for
+* `stablePi_ι_bijective_of_isNConnected`, `stablePi_ι_surjective_of_isNConnected`:
+  **stabilization**. If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is bijective for
   `i + 3 ≤ d (n + 1)` and onto for `i + 2 ≤ d (n + 1)`.
 * `unitaryStab_bijective`, `unitaryStab_surjective`, `specialUnitaryStab_bijective`,
   `specialUnitaryStab_surjective`: this for the classical groups over `K`, with `d` the real

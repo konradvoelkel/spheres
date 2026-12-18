@@ -216,6 +216,7 @@ def unitarySphereHomeomorph (A : unitary (Matrix ι ι K)) :
   continuous_invFun := Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_const.matrix_mulVec ((PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal))) _
 
+/-- The homeomorphism is `x ↦ A x`. -/
 @[simp]
 theorem coe_unitarySphereHomeomorph_apply (A : unitary (Matrix ι ι K))
     (x : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
@@ -270,6 +271,7 @@ def unitaryFirstColumn (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
     sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 :=
   unitarySphereHomeomorph A ⟨WithLp.toLp 2 (Pi.single 0 1), by simp⟩
 
+/-- The first column of `A` is `A e₀`. -/
 @[simp]
 theorem coe_unitaryFirstColumn (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
     (unitaryFirstColumn K n A : PiLp 2 fun _ : Fin (n + 1) ↦ K) =
@@ -326,6 +328,7 @@ def unitaryFirstColumnFiberHomeomorph :
         unitaryFirstColumn_eq_unitaryFirstColumn_one_iff]
       rfl)
 
+/-- The fibre homeomorphism sends `B` to `diag(1, B)`. -/
 @[simp]
 theorem coe_unitaryFirstColumnFiberHomeomorph_apply (B : unitary (Matrix (Fin n) (Fin n) K)) :
     (unitaryFirstColumnFiberHomeomorph K n B : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) =
@@ -345,6 +348,7 @@ private def coord (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) (i : Fin
   x.val.ofLp i
 
 omit [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K] in
+/-- A coordinate is continuous on the sphere. -/
 private theorem continuous_coord (i : Fin (n + 1)) :
     Continuous fun x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 ↦ coord x i :=
   (continuous_apply i).comp ((PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal)
@@ -355,6 +359,7 @@ private def sectionDomain (K : Type*) [NormedDivisionRing K] [NormedAlgebra ℝ 
   {x | coord x 0 ≠ 0}
 
 omit [StarRing K] [StarNormSqClass K] in
+/-- The domain of the section is open. -/
 private theorem isOpen_sectionDomain : IsOpen (sectionDomain K n) :=
   isOpen_compl_singleton.preimage (continuous_coord 0)
 
@@ -362,16 +367,19 @@ private theorem isOpen_sectionDomain : IsOpen (sectionDomain K n) :=
 private def phase (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) : K :=
   ‖coord x 0‖⁻¹ • star (coord x 0)
 
+/-- The scalar `u(x)` depends continuously on `x`, where `x₀ ≠ 0`. -/
 private theorem continuousOn_phase : ContinuousOn (phase (K := K) (n := n)) (sectionDomain K n) :=
   ((continuous_coord 0).norm.continuousOn.inv₀ fun _ hx ↦ norm_ne_zero_iff.2 hx).smul
     (continuous_coord 0).star.continuousOn
 
+/-- `x₀ u(x) = ‖x₀‖`. -/
 private theorem mul_phase {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) : coord x 0 * phase x = algebraMap ℝ K ‖coord x 0‖ := by
   have h0 : ‖coord x 0‖ ≠ 0 := norm_ne_zero_iff.2 hx
   rw [phase, mul_smul_comm, StarNormSqClass.mul_star_self, Algebra.smul_def, ← map_mul, sq,
     inv_mul_cancel_left₀ h0]
 
+/-- The scalar `u(x)` is unitary: `ū u = 1`. -/
 private theorem star_phase_mul_phase {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) : star (phase x) * phase x = 1 := by
   have h0 : ‖coord x 0‖ ≠ 0 := norm_ne_zero_iff.2 hx
@@ -380,6 +388,7 @@ private theorem star_phase_mul_phase {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1)
   congr 1
   field_simp
 
+/-- The scalar `u(x)` is unitary: `u ū = 1`. -/
 private theorem phase_mul_star_phase {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) : phase x * star (phase x) = 1 := by
   have h0 : ‖coord x 0‖ ≠ 0 := norm_ne_zero_iff.2 hx
@@ -392,6 +401,7 @@ private theorem phase_mul_star_phase {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1)
 private def aligned (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) : Fin (n + 1) → K :=
   fun i ↦ coord x i * phase x
 
+/-- The vector `y(x)` depends continuously on `x`, where `x₀ ≠ 0`. -/
 private theorem continuousOn_aligned :
     ContinuousOn (aligned (K := K) (n := n)) (sectionDomain K n) :=
   continuousOn_pi.2 fun i ↦ (continuous_coord i).continuousOn.mul continuousOn_phase
@@ -415,14 +425,17 @@ private def rawSection (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
   householder 0 (-aligned x) (-‖coord x 0‖) * Matrix.cornerBlockSucc (-star (phase x)) 1
 
+/-- The coordinate `0` of `-y(x)` is the real number `-‖x₀‖`. -/
 private theorem neg_aligned_zero {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) : (-aligned x) 0 = algebraMap ℝ K (-‖coord x 0‖) := by
   rw [Pi.neg_apply, aligned, mul_phase hx, map_neg]
 
 omit [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K] in
+/-- A number `-‖a‖` is not `1`. -/
 private theorem neg_norm_ne_one (a : K) : -‖a‖ ≠ 1 := by
   linarith [norm_nonneg a]
 
+/-- The matrix of the section is unitary. -/
 private theorem rawSection_mem_unitary {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) :
     rawSection x ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K) := by
@@ -432,6 +445,7 @@ private theorem rawSection_mem_unitary {x : sphere (0 : PiLp 2 fun _ : Fin (n + 
   · rw [Unitary.mem_iff, star_neg, star_star, neg_mul_neg, neg_mul_neg]
     exact ⟨phase_mul_star_phase hx, star_phase_mul_phase hx⟩
 
+/-- The matrix of the section depends continuously on `x`, where `x₀ ≠ 0`. -/
 private theorem continuousOn_rawSection :
     ContinuousOn (rawSection (K := K) (n := n)) (sectionDomain K n) :=
   (continuousOn_householder continuousOn_aligned.neg (continuous_coord 0).norm.neg.continuousOn
@@ -457,6 +471,7 @@ private def firstColumnSection (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K
     unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K) :=
   if hx : x ∈ sectionDomain K n then ⟨rawSection x, rawSection_mem_unitary hx⟩ else 1
 
+/-- On its domain the section is the matrix `rawSection`. -/
 private theorem coe_firstColumnSection {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1}
     (hx : x ∈ sectionDomain K n) : (firstColumnSection x).val = rawSection x := by
   simp only [firstColumnSection, hx, ↓reduceDIte]
@@ -624,11 +639,13 @@ section Unitary
 variable {n : ℕ}
 
 omit [NormedAlgebra ℝ K] [StarNormSqClass K] in
+/-- The block subgroup is the stabilizer of `e₀`, in the form the general statement takes. -/
 private theorem mem_range_iff_id (g : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
     g ∈ (Matrix.unitaryOneBlockSucc K n).range ↔
       (MonoidHom.id _ g).val *ᵥ Pi.single 0 1 = Pi.single 0 1 :=
   Matrix.mem_range_unitaryOneBlockSucc_iff
 
+/-- The local section, in the form the general statement takes. -/
 private theorem exists_localSection_id :
     ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
       IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧

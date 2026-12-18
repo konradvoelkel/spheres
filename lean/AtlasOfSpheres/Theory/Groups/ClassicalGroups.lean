@@ -75,6 +75,7 @@ def unitaryBlock (n : ℕ) :
     C(unitary (Matrix (Fin n) (Fin n) K), unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :=
   ⟨Matrix.unitaryOneBlockSucc K n, Matrix.continuous_unitaryOneBlockSucc⟩
 
+/-- The block embedding sends `1` to `1`. -/
 theorem unitaryBlock_one (n : ℕ) : unitaryBlock K n 1 = 1 :=
   map_one (Matrix.unitaryOneBlockSucc K n)
 
@@ -103,6 +104,7 @@ def specialUnitaryBlock (n : ℕ) :
     C(Matrix.specialUnitaryGroup (Fin n) K, Matrix.specialUnitaryGroup (Fin (n + 1)) K) :=
   ⟨Matrix.specialUnitaryOneBlockSucc K n, Matrix.continuous_specialUnitaryOneBlockSucc⟩
 
+/-- The block embedding sends `1` to `1`. -/
 theorem specialUnitaryBlock_one (n : ℕ) : specialUnitaryBlock K n 1 = 1 :=
   map_one (Matrix.specialUnitaryOneBlockSucc K n)
 
@@ -126,16 +128,19 @@ end SpecialUnitary
 /-- The block embedding `SU(n) → SU(n + 1)`, `A ↦ diag(1, A)`. -/
 noncomputable abbrev suBlock (n : ℕ) : C(SU n, SU (n + 1)) := specialUnitaryBlock ℂ n
 
+/-- `suBlock n` sends `1` to `1`. -/
 theorem suBlock_one (n : ℕ) : suBlock n 1 = 1 := specialUnitaryBlock_one ℂ n
 
 /-- The block embedding `SO(n) → SO(n + 1)`, `A ↦ diag(1, A)`. -/
 noncomputable abbrev soBlock (n : ℕ) : C(SO n, SO (n + 1)) := specialUnitaryBlock ℝ n
 
+/-- `soBlock n` sends `1` to `1`. -/
 theorem soBlock_one (n : ℕ) : soBlock n 1 = 1 := specialUnitaryBlock_one ℝ n
 
 /-- The block embedding `Sp(n) → Sp(n + 1)`, `A ↦ diag(1, A)`. -/
 noncomputable abbrev spBlock (n : ℕ) : C(CompactSp n, CompactSp (n + 1)) := unitaryBlock ℍ[ℝ] n
 
+/-- `spBlock n` sends `1` to `1`. -/
 theorem spBlock_one (n : ℕ) : spBlock n 1 = 1 := unitaryBlock_one ℍ[ℝ] n
 
 /-- `SU(n) → SU(n + 1)` is `2n`-connected: the sphere `SU(n + 1) / SU(n)` is `S^{2n+1}`. -/

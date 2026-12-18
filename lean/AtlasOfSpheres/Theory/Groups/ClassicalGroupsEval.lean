@@ -61,6 +61,8 @@ noncomputable def realCoords (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (
         ((Equiv.sigmaEquivProd _ _).trans ((Equiv.prodCongr Fin.revPerm (Equiv.refl _)).trans
           (finProdFinEquiv.trans (finCongr h))))
 
+/-- The coordinate `j` of the entry `i` of `x` is the coordinate `(n - 1 - i, j)` of
+`realCoords c h x`. -/
 theorem realCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
     (x : PiLp 2 fun _ : Fin n ↦ K) (i : Fin n) (j : Fin k) :
     realCoords c h x (finCongr h (finProdFinEquiv (Fin.rev i, j))) = c (x i) j := by
@@ -97,6 +99,7 @@ noncomputable def sphereCoords (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
     sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1 ≃ₜ Sphere d :=
   (realCoords c h).toHomeomorph.subtype fun x ↦ by simp
 
+/-- On the sphere the homeomorphism is `realCoords c h`. -/
 @[simp]
 theorem coe_sphereCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
     (x : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1) :
@@ -118,6 +121,7 @@ noncomputable def coordsQuaternion : ℍ[ℝ] ≃ₗᵢ[ℝ] EuclideanSpace ℝ 
   Quaternion.linearIsometryEquivTuple.trans
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap 0 3))
 
+/-- `1` is the last, and only, coordinate of `ℝ`. -/
 theorem coordsReal_one : coordsReal 1 = EuclideanSpace.single (Fin.last 0) 1 := by
   ext i; fin_cases i
   have h : (1 : ℝ) = OrthonormalBasis.singleton (Fin 1) ℝ 0 := by simp
@@ -125,10 +129,12 @@ theorem coordsReal_one : coordsReal 1 = EuclideanSpace.single (Fin.last 0) 1 := 
   conv_lhs => rw [h, OrthonormalBasis.repr_self]
   simp
 
+/-- `1` is the last coordinate of `ℂ`. -/
 theorem coordsComplex_one : coordsComplex 1 = EuclideanSpace.single (Fin.last 1) 1 := by
   ext i
   fin_cases i <;> simp [coordsComplex, Complex.orthonormalBasisOneI, Equiv.swap_apply_def]
 
+/-- `1` is the last coordinate of `ℍ`. -/
 theorem coordsQuaternion_one : coordsQuaternion 1 = EuclideanSpace.single (Fin.last 3) 1 := by
   ext i
   fin_cases i <;>
@@ -214,12 +220,15 @@ noncomputable def evalSUMap (hn : 0 < n) (h : n * 2 = d + 1) : C(SU n, Sphere d)
 noncomputable def evalSpMap (hn : 0 < n) (h : n * 4 = d + 1) : C(CompactSp n, Sphere d) :=
   unitaryEvalMap coordsQuaternion hn h
 
+/-- The identity matrix of `SO(n)` goes to the base point. -/
 theorem evalSOMap_one (hn : 0 < n) (h : n * 1 = d + 1) : evalSOMap hn h 1 = Sphere.pt d :=
   specialUnitaryEvalMap_one _ coordsReal_one hn h
 
+/-- The identity matrix of `SU(n)` goes to the base point. -/
 theorem evalSUMap_one (hn : 0 < n) (h : n * 2 = d + 1) : evalSUMap hn h 1 = Sphere.pt d :=
   specialUnitaryEvalMap_one _ coordsComplex_one hn h
 
+/-- The identity matrix of `Sp(n)` goes to the base point. -/
 theorem evalSpMap_one (hn : 0 < n) (h : n * 4 = d + 1) : evalSpMap hn h 1 = Sphere.pt d :=
   unitaryEvalMap_one _ coordsQuaternion_one hn h
 
