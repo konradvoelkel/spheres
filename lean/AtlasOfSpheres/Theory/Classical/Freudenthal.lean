@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.TauCeti
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
@@ -300,10 +301,26 @@ theorem surjective_stableStemι {k j : ℕ} (h : k ≤ j + 1) :
   exact ⟨Additive.ofMul a, (stableStem.ι_sphereSuspensionHom k j a).symm.trans
     (congrArg (stableStemι k (j + 1)) (congrArg Additive.ofMul ha))⟩
 
+/-- **The cast of `πᵢ(Sⁿ)` along an equality of degrees is the general one.** The homomorphism
+`SpherePi.castHom`, which the stabilization maps of the atlas are written with, is
+`HomotopyGroup.castEquiv` on elements. -/
+theorem spherePiCastHom_apply {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i = i')
+    (a : Additive (SpherePi n i)) :
+    SpherePi.castHom (n := n) h a = Additive.ofMul (HomotopyGroup.castEquiv h a.toMul) := by
+  subst h
+  rw [HomotopyGroup.castEquiv_rfl]
+  rfl
+
+/-- The cast of `πᵢ(Sⁿ)` along an equality of degrees is bijective. -/
 lemma bijective_spherePiCastHom {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i = i') :
     Function.Bijective (SpherePi.castHom (n := n) h) := by
-  subst h; exact Function.bijective_id
+  rw [show ⇑(SpherePi.castHom (n := n) h) =
+    Additive.ofMul ∘ HomotopyGroup.castEquiv h ∘ Additive.toMul from
+      funext (spherePiCastHom_apply h)]
+  exact Additive.ofMul.bijective.comp ((HomotopyGroup.castEquiv h).bijective.comp
+    Additive.toMul.bijective)
 
+/-- The cast of a stable stem along an equality of stems is bijective. -/
 lemma bijective_stableStemCastHom {k k' : ℤ} (h : k = k') :
     Function.Bijective (StableStem.castHom h) := by
   subst h; exact Function.bijective_id

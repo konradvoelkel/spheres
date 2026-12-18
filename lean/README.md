@@ -104,7 +104,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
 | `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
 | `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
-| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected (TauCeti proves only the weak-equivalence case); first half of the converse of F2 |
+| `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected; since the pin `main-2026-12-17` a case of TauCeti's `isNConnected_of_commSq`, kept under its name; first half of the converse of F2 |
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 
 ### `Theory/Classical/`: Classical spheres

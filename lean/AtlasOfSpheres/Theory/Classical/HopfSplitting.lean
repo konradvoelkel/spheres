@@ -1,3 +1,5 @@
+import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.HopfBundle
@@ -15,7 +17,10 @@ map `Sⁿ × I → Sⁿ⁺¹` lifts to `E`, constantly at the base point, and th
 `φ : Sⁿ → F` to the fibre. The boundary map `∂ : πₖ₊₁(Sⁿ⁺¹) → πₖ(F)` after the suspension
 `E : πₖ(Sⁿ) → πₖ₊₁(Sⁿ⁺¹)` is `φ_*`. It is onto for `k = n`, so `φ` is a weak homotopy equivalence,
 and `∂ ∘ E` is bijective for all `k`. Hence the suspension is injective and the long exact sequence
-splits.
+splits. The suspension of TauCeti is in the last coordinate of the cube, so the boundary map here
+is `TauCeti.IsFiberSequence.boundaryOf` for `finSuccEquivLast`; the splitting is read off the long
+exact sequence of `ForTauCeti/Topology/Homotopy/SerreFibration/FiberSequence.lean` by
+`MonoidHom.bijective_coprod_of_mulExact`.
 
 * `bijective_of_surjective`: a self-map of `Sⁿ` which is onto on `πₙ` is bijective on every `πₖ`;
 * `fibrationBoundary_suspension`: `∂ ∘ E = φ_*`;
@@ -246,49 +251,21 @@ theorem bijective_coprod (hp : serreFibrations p)
     (he : h e = Sphere.pt (m + 2)) (hE : Subsingleton (π_ (m + 2) E e.val)) (k : ℕ) :
     Function.Bijective ((sphereSuspensionHom (m + 2) k).coprod
       (HomotopyGroup.mapHom (N := Fin (k + 2)) p.hom (Set.mem_singleton_iff.1 e.property))) := by
-  let D : SpherePi (m + 2 + 1) (k + 2) →* HomotopyGroup (Fin (k + 1)) (p.fiber _) e :=
-    (fibrationBoundaryHom hp e).comp (HomotopyGroup.congrMulEquiv finSuccEquivLast).toMonoidHom
-  have hD (b) : D b = fibrationBoundary hp e (HomotopyGroup.congrEquiv finSuccEquivLast b) := by
-    simp only [D, MonoidHom.comp_apply]
-    exact congrArg _ (HomotopyGroup.congrMulEquiv_apply _ _)
-  have hb (k : ℕ) := bijective_boundary_comp_suspension hp e h he hE k
-  have hDE : Function.Bijective fun a ↦ D (sphereSuspensionHom (m + 2) k a) := by
-    simpa only [hD] using hb k
-  let P := HomotopyGroup.mapHom (N := Fin (k + 2)) p.hom (Set.mem_singleton_iff.1 e.property)
-  -- exactness at the base
-  have hex (b : SpherePi (m + 2 + 1) (k + 2)) : D b = 1 ↔ ∃ c, P c = b := by
-    rw [hD, _root_.HomotopyGroup.one_def, ← mem_range_homotopyGroupMap_iff_fibrationBoundary_eq hp]
-    constructor
-    · rintro ⟨c, hc⟩
-      refine ⟨(HomotopyGroup.congrEquiv finSuccEquivLast).symm c,
-        (HomotopyGroup.congrEquiv finSuccEquivLast).injective ?_⟩
-      rw [← hc]
-      change HomotopyGroup.congrEquiv _ (HomotopyGroup.map _ _ _) = _
-      rw [← HomotopyGroup.map_congrEquiv, Equiv.apply_symm_apply]
-    · rintro ⟨c, rfl⟩
-      exact ⟨HomotopyGroup.congrEquiv finSuccEquivLast c, HomotopyGroup.map_congrEquiv _ _ _ _⟩
+  let S := isFiberSequence_fiberι hp (Sphere.pt (m + 2 + 1))
+  have he' : (p.fiberι _).hom e = e.val := TopCat.Hom.fiberι_apply p _ e
+  have hD (k : ℕ) (b : SpherePi (m + 2 + 1) (k + 2)) : S.boundaryOf finSuccEquivLast e b =
+      fibrationBoundary hp e (HomotopyGroup.congrEquiv finSuccEquivLast b) :=
+    boundaryOf_fiberι hp finSuccEquivLast e b
+  have hb (k : ℕ) : Function.Bijective
+      (S.boundaryOf finSuccEquivLast e ∘ sphereSuspensionHom (m + 2) k) := by
+    simpa only [Function.comp_def, hD] using bijective_boundary_comp_suspension hp e h he hE k
   -- the projection is injective, since all classes of the fibre are boundaries
-  have hP : Function.Injective P := by
-    refine (injective_iff_map_eq_one P).2 fun c hc ↦ ?_
-    obtain ⟨f, rfl⟩ := (mem_range_homotopyGroupMap_fiberι_iff hp).2
-      (hc.trans _root_.HomotopyGroup.one_def)
-    obtain ⟨a, rfl⟩ := (hb (k + 1)).surjective f
-    exact ((mem_range_fibrationBoundary_iff hp).1 ⟨_, rfl⟩).trans _root_.HomotopyGroup.one_def.symm
-  constructor
-  · refine (injective_iff_map_eq_one _).2 fun ⟨a, c⟩ hac ↦ ?_
-    have hac' : sphereSuspensionHom (m + 2) k a * P c = 1 := hac
-    have h1 : D (sphereSuspensionHom (m + 2) k a) = 1 := by
-      have := congrArg D hac'
-      rwa [map_mul, (hex (P c)).2 ⟨c, rfl⟩, mul_one, map_one] at this
-    have ha : a = 1 := hDE.injective (by simp only [h1, map_one])
-    subst ha
-    rw [map_one, one_mul] at hac'
-    exact Prod.ext rfl (hP (hac'.trans (map_one P).symm))
-  · intro b
-    obtain ⟨a, ha⟩ := hDE.surjective (D b)
-    obtain ⟨c, hc⟩ := (hex ((sphereSuspensionHom (m + 2) k a)⁻¹ * b)).1 (by
-      rw [map_mul, map_inv]; exact inv_mul_eq_one.2 ha)
-    exact ⟨(a, c), by rw [MonoidHom.coprod_apply]; exact (congrArg _ hc).trans (mul_inv_cancel_left _ _)⟩
+  have hP := S.injective_map_proj_of_surjective_boundaryOf (c := finSuccEquivLast) he'
+    (Function.Surjective.of_comp (hb (k + 1)).surjective)
+  refine MonoidHom.bijective_coprod_of_mulExact _ _ (S.boundaryOfHom finSuccEquivLast e) hP
+    (S.mulExact_proj_boundaryOf he') ?_
+  rw [IsFiberSequence.coe_boundaryOfHom]
+  exact hb k
 
 end Splitting
 
