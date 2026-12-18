@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 128 statements):
+**Proved** (61 → 129 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -29,7 +29,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   `SU(4)`. The Bott map
   `(v, t) ↦ R_v(2πt) R_b(2πt)⁻¹` is a homeomorphism `ΣS² ≃ SU(2)` and extends from the equator `S³ ⊂ S⁵` to `ΣS⁵ → SU(3)`; the route is under
   "T6, as built" below. Then `π₄(SO(n)) = 0` for `n ≥ 6` (`RealificationSix.lean`), two cells of `SO(7)` and `SO(9)`: the realification
-  `SU(3) → SO(6)` and the covering `Sp(2) → SO(5)` agree on `Sp(1)`.
+  `SU(3) → SO(6)` and the covering `Sp(2) → SO(5)` agree on `Sp(1)`. The same square in degree 5 gives the cell `π₅(SO(6)) ≅ ℤ`.
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
   `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
@@ -43,7 +43,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 **Open:**
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
-- T6: `π₄(SU(3)) = 0`, `π₅(SU(3)) ≅ ℤ` and `π₄(SO(6)) = 0` are proved (above). Not proved: the cells that need the second stem (below). T8, T9: not started.
+- T6: `π₄(SU(3)) = 0`, `π₅(SU(3)) ≅ ℤ`, `π₄(SO(6)) = 0` and `π₅(SO(6)) ≅ ℤ` are proved (above). Not proved: the cells that need the second stem (below). T8, T9: not started.
 - More cells of the stable `C₂` tables: the two of weight 3 without an extension problem are proved. The next ones with a trivial target
   (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
   `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
@@ -52,9 +52,12 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   (`Quaternion.unitaryToSpecialOrthogonalGroup`), so the generator can state it once it knows a Lean term for the map `spin_cover_sp` (`lean_terms.py`);
   both cases are proved as theorems (`soPi_five`, `soPi_three`). `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.
 - `π₄(SO(n)) = 0` for `n ≥ 6` is proved (2026-12-18, `RealificationSix.lean`): the realification `SU(3) → SO(6)` restricts on `SU(2)` to the image of
-  `diag(1, a)` under `Sp(2) → SO(5)` (right multiplication by `ā` on `ℍ = ℂ ⊕ ℂ j`), and `Sp(1) → Sp(2) → SO(5) → SO(6)` is onto on `π₄`. The other
-  cells of `SO(5)` to `SO(9)` in degree 5 need `π₅(S³)` (the second stem, not proved) or the covering `SU(4) → SO(6)` (`π₅(SO(6)) ≅ ℤ`, and the rule
-  `spin_cover_su_iso`; not built).
+  `diag(1, a)` under `Sp(2) → SO(5)` (right multiplication by `ā` on `ℍ = ℂ ⊕ ℂ j`), and `Sp(1) → Sp(2) → SO(5) → SO(6)` is onto on `π₄`. `π₅(SO(6)) ≅ ℤ`
+  follows in the same way (the square makes `π₅(SO(5)) → π₅(SO(6))` zero). Left in degree 5: `π₅(SO(3))`, `π₅(SO(4))`, `π₅(SO(5))` need `π₅(S³)` (the
+  second stem, not proved); `π₅(SO(7)) = π₅(SO(9)) = 0` needs that the boundary `π₆(S⁶) → π₅(SO(6))` is onto. A route for that without unwinding the
+  boundary map: `T(x) = r_x r_{e₀} : S⁵ → SO(6)` (two reflections) extends over a hemisphere of `S⁶` in `SO(7)`, so its class dies in `SO(7)`, and
+  `T(x) e₀ = 2⟨x, e₀⟩x − e₀` doubles the angle from `e₀`; what is missing is that this map is the square on `π₅(S⁵)` (degree 2). The rule
+  `spin_cover_su_iso` needs the covering `SU(4) → SO(6)` (not built).
 - No cell of the tables is a `p`-local vanishing below the first `p`-torsion (stem `< 2p − 3`): the `p`-primary tables start at stem 20. So that half of
   T7 would prove no cell.
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.

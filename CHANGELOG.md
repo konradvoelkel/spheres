@@ -3,13 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
-## 2026-12-18 — Lean: $\pi_4(\operatorname{SO}(6))=0$
+## 2026-12-18 — Lean: $\pi_4(\operatorname{SO}(6))=0$ and $\pi_5(\operatorname{SO}(6))\cong\mathbb{Z}$
 
 - `RealificationSix.lean`: the realification $\operatorname{SU}(3)\to\operatorname{SO}(6)$. The covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ sends
   $\operatorname{diag}(1,a)$ to the right multiplication by $\bar a$ on $\mathbb{H}=\mathbb{C}\oplus\mathbb{C}j$, a matrix of $\operatorname{SU}(2)$, so
   $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to\operatorname{SO}(5)\to\operatorname{SO}(6)$ equals $\operatorname{Sp}(1)\to\operatorname{SU}(2)\to\operatorname{SU}(3)\to\operatorname{SO}(6)$.
   The first is onto on $\pi_4$, the second passes through $\pi_4(\operatorname{SU}(3))=0$.
-- Two cells follow, 128 proofs in all: $\pi_4(\operatorname{SO}(7))=\pi_4(\operatorname{SO}(9))=0$ ($\pi_4(\operatorname{SO}(n))=0$ for every $n\geq6$).
+- Two cells follow: $\pi_4(\operatorname{SO}(7))=\pi_4(\operatorname{SO}(9))=0$ ($\pi_4(\operatorname{SO}(n))=0$ for every $n\geq6$).
+- In degree 5 the same square makes $\pi_5(\operatorname{SO}(5))\to\pi_5(\operatorname{SO}(6))$ zero, and the exact sequence of
+  $\operatorname{SO}(5)\to\operatorname{SO}(6)\to S^5$ gives the cell $\pi_5(\operatorname{SO}(6))\cong\mathbb{Z}$: 129 proofs in all.
 
 ## 2026-12-18 — Lean: $\pi_4(\operatorname{SU}(3))=0$ and $\pi_5(\operatorname{SU}(3))\cong\mathbb{Z}$
 

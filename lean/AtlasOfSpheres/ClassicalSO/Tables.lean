@@ -908,7 +908,7 @@ Value: Z. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n6_i5 :
     Nonempty (Additive (SOPi 6 5) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact RealSix.nonempty_soPi_six_five
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i5
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i6  sha256:d56adcf8c5e0c91e
