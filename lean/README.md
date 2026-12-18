@@ -11,6 +11,10 @@ lake exe cache get && lake build
 
 mathlib comes from its cache, TauCeti is built from source (a few minutes). The pins are `lean-toolchain` and `lakefile.toml` (SPEC §5.4).
 
+How the files are written is in [`STYLE.md`](STYLE.md): read it before a package. `ArgumentExport.lean` (run by `scripts/argument_page.py`)
+follows the proof of a proved statement through our declarations and writes what the page of its argument is made from; `scripts/lean_debt.py`
+lists what the files on those ways still owe to the style.
+
 ## Generated files
 
 `scripts/sync_lean_stubs.py` writes the statements from `data/atlas.yaml`, one folder per atlas: `Unstable/`, `MotivicStable/`,
