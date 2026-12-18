@@ -3,6 +3,34 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: wave 1 of the plan, five packages from five sessions
+
+No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a statement (49 before), 5 open values counted apart.
+
+- **Statements over low-dimensional fields, and bookkeeping that several branches can share (A3).** The requirement $\operatorname{cd}k\leq2$ has
+  its Lean term (`IsLowDimensional`: TauCeti's cohomological dimension of the absolute Galois group, the supremum over all primes, as in
+  Ormsby–Østvær, Definition 1.1), and a quotient $A/n$ inside a completed value is read; nine items of the stable motivic atlas get their
+  statements. The five values that are open and have no bound are counted as open, not as missing statements. The proved statements are listed in
+  `lean/proved.txt`; the counts in `README.md`, `STATUS.md` and the research notes are written by `scripts/status_numbers.py`; the graph and
+  these counts are written on the trunk by `scripts/lean_bookkeeping.py`, and a branch checks with `LANE=1` (`lean/README.md`, "Working in
+  parallel").
+- **The argument of a proved statement as a page generated from the Lean code (A4).** `lean/ArgumentExport.lean` follows the proof through our
+  declarations to mathlib and TauCeti, `scripts/argument_page.py` makes one HTML file from the docstrings and the statements. The pilot is the
+  first stem; the page type is not on the site. `lean/STYLE.md` has the rules of the Lean files, each with an example that keeps it and one that
+  breaks it. `scripts/lean_debt.py` reports what the files on the proof paths owe (629 of 1,712 declarations without a docstring).
+- **Fibre sequences behind one interface (A5).** `TauCeti.IsFiberSequence`: the maps of the long exact sequence of a Serre fibration, exactness
+  as pointed sets and as groups, naturality, the consequences of trivial groups; the sphere bundles of `SO` and `SU`, both Hopf fibrations,
+  coverings and the homotopy fibre are instances. Homotopy groups are transported along an equality of degrees by `HomotopyGroup.castEquiv`.
+  The users in `Theory/Classical` and `Theory/Foundations` moved to it; those in `Theory/Groups` and `Theory/Equivariant` have not yet.
+- **One orientation of the realization maps (A6).** The unstable and the stable realization maps use one identification of the simplicial with
+  the topological homotopy groups (the reversal of the cube, `TopCat.toSSetPiMulEquivHomotopyGroupReverse`). The first term of the stable
+  complex realization is the unstable map followed by stabilization, by definition (`complexStable_ι_zero`). By a computation by hand, not in
+  Lean, the unstable complex and real realization maps changed by the sign $(-1)^{i(i+1)/2}$, $i = a - b$; no value of the atlas depends on it.
+- **The classical groups over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$ at once (L0).** The fibration $U(n) \to U(n+1) \to S(K^{n+1})$ by the
+  first column, its local section (a Householder matrix), the connectivity of $B \mapsto \operatorname{diag}(1, B)$ and the stable range are
+  proved once for a normed division algebra $K$ with $\bar a a = \lVert a\rVert^2$; `SO`, `SU`, `Sp` are the three instances, with the
+  determinant where $K$ is commutative. No statement changed.
+
 ## 2026-12-18 — v0.7.0: the groups acting on spheres, exact sequences, 130 proofs in Lean
 
 - The release of what stands below down to `v0.6.0`; the entry for readers is on `/news/`. It is the state before several sessions work on the

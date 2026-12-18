@@ -1,11 +1,11 @@
 # The Lean track: the plan from here, and the ten milestones behind it
 
-> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is proposed and waits for Konrad: nothing of it is started. *The ten milestones*
+> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is ordered by Konrad wave by wave: waves 0 and 1 are done, wave 2 waits for his word. *The ten milestones*
 > (2026-12-17) were worked on without waiting for approval; their report and their routes follow. A route marked **ours** is an argument checked by
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is ordered)
+## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
 architecture that has to come first; for proofs at the level of generality at which the different homotopy theories can share them, close to
@@ -73,8 +73,8 @@ What the measurement says about quality and about working in parallel:
   (classical groups, `C₂`, motivic `S¹` and `ℙ¹`, next to TauCeti's stable stems); three block embeddings `soBlock`, `suBlock`, `spBlock` with three
   connectivity theorems; long exact sequences of fibrations used through a different lemma in each of 12 files; casts along equalities of indices under
   four names in 18 files (120 uses); the completion only on the motivic side.
-- **Bookkeeping by hand.** The count of proofs is written in the prose of `README.md`, `STATUS.md` and `lean-next-steps.md`, the proved keys in hand-written
-  sets of `tests/test_lean_report.py`, one line a day in `web/content/lean-history.json`. Two sessions that each add a proof collide there, not in Lean.
+- **Bookkeeping by hand** (until A3, 2026-12-18; now `lean/README.md`, "Working in parallel"). The count of proofs was written in the prose of `README.md`, `STATUS.md` and `lean-next-steps.md`, the proved keys in hand-written
+  sets of `tests/test_lean_report.py`, one line a day in `web/content/lean-history.json`. Two sessions that each added a proof collided there, not in Lean.
 - **Build.** `lean/.lake` is 17 GB in each worktree (mathlib 7.0, the part of TauCeti we import 5.6, ours 1.4, sources). Free: 97 GB on the system disk,
   332 GB on the larger disk, both ext4 (no copy-on-write). One session at a time may edit the generator; a full check is ten minutes.
 
@@ -167,10 +167,10 @@ Two steps for one session, because they touch every file; then four packages tha
 
 | # | Package | What | Size | Lane |
 |---|---|---|---|---|
-| A3 | Bookkeeping that merges, and the first statements | The counts in the prose are written by `status_numbers.py`; the hand-written sets of proved keys become one sorted file that git merges by union, and the test compares it with the audit; `CHANGELOG.md` and the history graph are written by the integrator only. Then: the term for `cd k ≤ 2` (decision 1; nine items stated), the five open values counted out (decision 3), the one bound the generator cannot read. **49 → 34 without a statement** | M | G |
-| A4 | The argument | `lean/STYLE.md` (the rules of §3 with examples from our files); the exporter and the page of §4; the report of missing docstrings and long proofs on the paths of the 130 proved statements; the pilot: the page of the first stem, `π_{n+1}(Sⁿ) ≅ ℤ/2`, shown to Konrad before the page type goes on the site | M | U |
-| A5 | Fibre sequences, once | One interface for the long exact sequence of a Serre fibration: the maps, exactness in every degree down to `π₀`, naturality, and the consequences everybody re-derives (an isomorphism when two groups of the fibre vanish, the boundary onto, the image as a kernel). TauCeti's theorems on sphere bundles, coverings, the Hopf maps and path fibrations become instances; the 12 files that use their own lemma move to it. With it: one way to cast along an equality of indices instead of four | M | C |
-| A6 | One orientation of the realization maps | The stable one everywhere (decision 11): the sign `(−1)^{(n+1)(n+2)/2}` of `SphereSuspension.lean` disappears, the 19 proved map statements are checked again | M | K |
+| A3 | Bookkeeping that merges, and the first statements | The counts in the prose are written by `status_numbers.py`; the hand-written sets of proved keys become one sorted file that git merges by union, and the test compares it with the audit; `CHANGELOG.md` and the history graph are written by the integrator only. Then: the term for `cd k ≤ 2` (decision 1; nine items stated), the five open values counted out (decision 3), the one bound the generator cannot read. **49 → 34 without a statement.** **Done 2026-12-18**, with 49 → 35 and 5 open values counted apart: nine items are stated (seven by the term alone, two more by reading `K^M_2/8` inside a completed value); the bound is not stated (it needs a definition of the order of the residue field, see the decisions) | M | G |
+| A4 | The argument | `lean/STYLE.md` (the rules of §3 with examples from our files); the exporter and the page of §4; the report of missing docstrings and long proofs on the paths of the 130 proved statements; the pilot: the page of the first stem, `π_{n+1}(Sⁿ) ≅ ℤ/2`, shown to Konrad before the page type goes on the site. **Done 2026-12-18** with our own exporter (`lean/ArgumentExport.lean`, `scripts/argument_page.py`, `scripts/lean_debt.py`); the pilot page is not in the repository | M | U |
+| A5 | Fibre sequences, once | One interface for the long exact sequence of a Serre fibration: the maps, exactness in every degree down to `π₀`, naturality, and the consequences everybody re-derives (an isomorphism when two groups of the fibre vanish, the boundary onto, the image as a kernel). TauCeti's theorems on sphere bundles, coverings, the Hopf maps and path fibrations become instances; the 12 files that use their own lemma move to it. With it: one way to cast along an equality of indices instead of four. **Done 2026-12-18** for the interface (`TauCeti.IsFiberSequence`), the instances and the cast (`HomotopyGroup.castEquiv`); moved are the users in `Theory/Classical` and `Theory/Foundations`, not yet those in `Theory/Groups` (L1) and `Theory/Equivariant` (E2), nor the three older casts (the hand-over note of the lane lists each place with its replacement) | M | C |
+| A6 | One orientation of the realization maps | The stable one everywhere (decision 11): the sign `(−1)^{(n+1)(n+2)/2}` of `SphereSuspension.lean` disappears, the 19 proved map statements are checked again. **Done 2026-12-18**: none of the 19 depends on the realization maps, so nothing had to be proved again; the comparison of the stable with the unstable map beyond the first term waits for K3 | M | K |
 
 ### 6. How the parallel work is organized
 
@@ -179,7 +179,7 @@ Two steps for one session, because they touch every file; then four packages tha
   independent.
 - **The trunk** is a local branch. The integrator (lane G) merges a lane's package into it when the package reports done: rebase, full check
   (`LEAN=1 ./check.sh`), a review by a fresh reader against `lean/STYLE.md` and the generality rule, then merge, regenerate the numbers and the history line,
-  write the changelog entry. The lanes rebase on the trunk after each merge. `main` gets the trunk in batches, each push and deploy on Konrad's word.
+  write the changelog entry (the numbers, the list of proved statements and the graph are one command since A3: `uv run python scripts/lean_bookkeeping.py --what LABEL`; a lane checks with `LANE=1`; `lean/README.md`, "Working in parallel"). The lanes rebase on the trunk after each merge. `main` gets the trunk in batches, each push and deploy on Konrad's word.
 - **The generator has one editor**, lane G. A lane that needs a new term or symbol delivers the Lean definition and a note with the term; lane G
   writes the generator, the statement and the tests. So "state the item" is always two packages in two lanes, with a narrow hand-over.
 - **Disk.** A worktree needs its own `lean/.lake`, 17 GB. Sharing the packages folder by hard links does not work (tested with A1, 2026-12-18: Lake
@@ -229,7 +229,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
-| L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
+| L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances. **Done 2026-12-18**: the fibration by the *first* column (its fibre is the block `diag(1, B)`), for a normed division `ℝ`-algebra `K` with `ā a = ‖a‖²` (`StarNormSqClass`); no statement changed | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
 | L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ` | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
 | L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴` | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P | M |
 | L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) |
@@ -289,12 +289,13 @@ Everything else is independent.
 - **Wave 0** (one session): A1, A2. A full check, a report. **Done 2026-12-18**, on `main` and released as `v0.7.0`.
 - **Wave 1** (five sessions, ordered by Konrad on 2026-12-18; the trunk is the integrator's branch): A3 (G), A4 (U), A5 (C), A6 (K), and L0 (L), which needs nothing of the others. E1 (E) and
   M1 (M) can start at the same time if the budget allows; otherwise they open wave 2. Ends with the pilot page of the first stem in front of Konrad, and 34 items without a statement.
+  **Done 2026-12-18**: the five branches are merged into the trunk (35 items without a statement, the bound is the one more); E1 and M1 open wave 2.
 - **Wave 2**: C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
   each merge, U2.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
-What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 6 without a
-statement (`Hmot`, `KadamsQ`, the two rules with `Spin(9) → F₄` and `G₂ → Spin(7)`), more if the map rules after completion do not all close, and the five
+What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
+statement (`Hmot`, `KadamsQ`, the two rules with `Spin(9) → F₄` and `G₂ → Spin(7)`, the bound over a `p`-adic field), more if the map rules after completion do not all close, and the five
 open values counted as open; every proved statement with a page of its argument; the three families of groups and the completions each on one definition
 (the four stabilizations with K3 and K4).
 
@@ -510,7 +511,7 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
      TauCeti's sequence is not stated as natural);
   2. the start `b = 0` of the sign suspension: `X^{C₂} → M_1(Σ^σ X)` is a section of the restriction `M_1(Σ^σ X) → (Σ^σ X)^{C₂} = X^{C₂}`, whose fibre is `ΩS^{p+1}`; so it is
      bijective on `π_n` for `n ≤ p − 1`, which is where the third condition `a − b ≤ p − 2` comes from (M);
-  3. the five lemma on the ladder for `n ≥ 1` (`SerreFiveLemma.lean` has it for groups), and by hand at `n = 0`, where `[S^{bσ}, X]^{C₂}` is a pointed set and exactness at the
+  3. the five lemma on the ladder for `n ≥ 1` (TauCeti's `TopCat.isNConnected_of_commSq` since the pin `main-2026-12-17`; `SerreFiveLemma.lean` is its corollary), and by hand at `n = 0`, where `[S^{bσ}, X]^{C₂}` is a pointed set and exactness at the
      fibre is an orbit statement (M);
   4. from the two suspensions to `c2Stab` and the colimit: **built** (`EquivariantStableRange.lean`). The range is closed under both suspensions, and one `ρ`-suspension
      leads from the edge into it; so `c2_freudenthal_iso` and `c2_freudenthal_edge` follow from "both suspensions are bijective in the range, and onto up to its edge"
@@ -533,14 +534,44 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
 Points 1 and 2 are decided (Konrad, 2026-12-18): wave 0 was started and is done; wave 1 runs with five sessions side by side, each in its own
 worktree and on its own branch (G, U, C, K, L; E and M from wave 2), after `v0.7.0`. Open:
 
-3. **The page "Proof" on the public site**: a new page type, linked from every proved item. Recommended: decide on the pilot (A4), which shows one page.
-4. **LeanArchitect as a dependency**, if it builds on our toolchain, or our own exporter. A dependency must follow TauCeti's version of Lean at every
-   raise of the pin. Recommended: our own exporter unless the pilot shows a clear gain.
+3. **The page "Proof" on the public site**: a new page type, linked from every proved item (package G4). The pilot exists: the page of the first
+   stem (`uv run python scripts/argument_page.py serre_stem_1`). Its outline at the top can be followed as a proof; below it the statements show the
+   encoding (`Nonempty (Additive (SpherePi 3 4) ≃+ ZMod 2)`), 31 steps are plumbing of a CW tower, and the steps stand in the order of the files, so
+   the argument proper begins at step 99 of 129. Only 43 of the 130 proved statements have a sentence on every step today. Recommended: not on the
+   site yet; first U2 (the debt on the proof paths, area by area) and the changes of code the pilot asks for (notation for "is isomorphic to" on the
+   homotopy groups of spheres, `theorem` against `lemma`, the general lemmas to `ForMathlib/`), then G4 for the statements whose page has a sentence
+   on every step.
+4. **Our own exporter, not LeanArchitect** (taken by A4, reversible). LeanArchitect keeps its text in an attribute and never reads the docstring, makes
+   the library import it, and must have a tag for every Lean version TauCeti moves to; Verso Blueprint reads docstrings and can live in a package
+   of its own, but has no licence file and calls its formats unstable (the Lean FRO hardens it until February 2027). Ours is one file on Lean's own
+   API. Recommended: keep ours; look at Verso Blueprint again when it has a licence and a release for our Lean version.
 5. **Decision 12, the two redesigns** (`lean-refactoring.md` §7.3, §7.5): they are M6 and M5 of the plan. Recommended: both last; M5 when Morel's files
    are prepared for upstream, M6 only if a statement where 2 is not invertible needs it.
 6. **Representation spheres for any finite group** (E3): a refactoring of the equivariant area with no new statement. Recommended: the rule for new files
    now, E3 in wave 3.
 7. **The route to the second stem** comes back to you with the comparison of C1.
+
+### From wave 1 (2026-12-18): taken in the form that can be undone
+
+Each lane took the reversible option and said how to undo it; the hand-over notes of the lanes have the detail. None of these changes a value or a
+`verification.level` of the atlas.
+
+| # | What was taken | By | To undo, or what is yours |
+|---|---|---|---|
+| 8 | A quotient `A/n` of a symbol inside a value completed at `p` is read as it stands (`K^M_2/8` in a 2-complete value is `ModN (K^M_2(k)) 8`), because the group is the same before and after completion. Two of the nine new statements rest on it | A3 | remove `_killed` in `scripts/atlas/lean_terms.py` and regenerate; the two items lose their statements |
+| 9 | Those two completed items carry `IsLowDimensional k` (all primes), as the data record it (`requires: [cd_le_2]`); the paper needs the bound at one prime only. The statements are weaker than the theorem, not wrong | A3 | a requirement `cd_2_le_2` would be a change of the data |
+| 10 | **The one bound** (`ormsby_padic_hz_quotient`, `ℤ/2^{ν₂(q^{m+1}−1)}`) is not stated: it needs a Lean definition of `q`, the order of the residue field of a `p`-adic field, which is a definition that rests on a theorem (the ring of integers is local). Then powers and `q` in the expression language, and the bound rewritten in the data | A3 | yours: the definition of `q` (or lane M's proposal for it), and the data edit of notation |
+| 11 | CI checks a pull request with `LANE=1` (the tests do not ask a pull request for the graph and the counts in prose). The workflow could not be run before a push, so this is untested | A3 | three `env` lines in `.github/workflows/ci.yml` |
+| 12 | After an automated data commit to `main` the counts of statements in the two research notes go stale until `status_numbers.py` runs, as the block of `STATUS.md` already did | A3 | if it is a nuisance once the leads bot is live: let the bot's program write the counts |
+| 13 | `theorem` and `lemma` decide what the page of an argument shows: a `theorem` is a step, a `lemma` or `instance` is folded. mathlib treats the two words as the same | A4 | one constant in `scripts/argument_page.py` and a paragraph of `lean/STYLE.md` |
+| 14 | LaTeX in new docstrings (plan §3; mathlib does it); the older docstrings in Unicode are left and both are rendered. A second paragraph "Proof: …" in the docstring of a theorem that combines steps: prose that only a reader checks, but the page prints below it what the proof term uses | A4 | converting the old docstrings is taste and about a day |
+| 15 | When does the debt report become a test? Proposed, not done: `Classical` first, after the 14 lemmas of `HopfBundle.lean` have their sentences | A4 | yours, or with U2 |
+| 16 | `SerreFiveLemma.lean` stays as a corollary of 46 lines of TauCeti's theorem under its old name; no Lean file uses it | A5 | delete the file, its import and its line in `lean/README.md` |
+| 17 | The boundary map of a fibre sequence is defined for every identification of the cube coordinates (`boundaryOf c`); TauCeti lifts coordinate 0, the suspension needs the last one. That the two differ by the sign `(−1)ⁿ` is **not proved**; no atlas statement depends on it. It will matter for a statement that names the image of a generator under the boundary (L1) | A5 | a lemma for TauCeti first: a permutation of cube coordinates acts on `π_n` by its sign |
+| 18 | The interface is called `TauCeti.IsFiberSequence`, a `Prop`-valued structure in TauCeti's namespace | A5 | one rename, before anything is offered |
+| 19 | **The unstable realization maps changed by a sign**: `complex_unstable` and `real_unstable` on `π_{a,b}` are `(−1)^{i(i+1)/2}` times the maps before, `i = a − b`. This is decision 11 carried out. The sign is a computation by hand, not in Lean, and the docstrings say so. The atlas records for these maps only injective, surjective, bijective, so no value changes; the cited sources give the functor on homotopy categories, and no coordinate convention was looked for at a locator | A6 | the convention sits in one definition (`Realization.piGrpToFix`) |
+| 20 | The evaluation maps of the classical groups are the **first** column `A ↦ A e₀`, not the last: the fibre of the first column is the block `diag(1, B)` that the atlas stabilizes along. The atlas says only "`A ↦ Ae` for a unit vector `e`", so no datum changes | L0 | two definitions (`unitaryEvalMap`, `realCoords`) |
+| 21 | `StarNormSqClass K` (`ā a = ‖a‖²`) is a new class, with instances for every `RCLike` field and for `ℍ`; name and shape are the lane's | L0 | replace by an explicit hypothesis; to decide before anything is offered upstream |
 
 ### Decided on 2026-12-18 (all as recommended)
 

@@ -310,8 +310,8 @@ on the three parts of a square one at a time is not enough (the counterexample i
   `g : P' → Q`, `w' ↦ (endpoint w', map a b h w')`. Both `P' → Y'` and `Q → Y'` are Hurewicz fibrations (`Q → Y'` is the base change of
   `endpoint f`), `g` is a map over `Y'`, and its map of fibres over `y'` is the comparison `hoFibre f' y' → hoFibre f (b y')`. The data of
   `IsCartesianUpTo` in degree `i` is exactly a relative lifting problem for `g` (a path in `P` ending at `g(Ψ' z)` over `b φ' z` is the same as a
-  point of `Q` up to path lifting). So: fibre maps `m`-connected ⟹ (finite five lemma, TauCeti has only the weak-equivalence case,
-  `SerreFibration/WeakHomotopyEquivalence.lean`) `g` is `m`-connected ⟹ (relative lifting for `m`-connected maps, strict on the boundary up to
+  point of `Q` up to path lifting). So: fibre maps `m`-connected ⟹ (finite five lemma: since the pin `main-2026-12-17` TauCeti's
+  `TopCat.isNConnected_of_commSq`, of which `SerreFiveLemma.lean` is now a corollary) `g` is `m`-connected ⟹ (relative lifting for `m`-connected maps, strict on the boundary up to
   homotopy extension) the cube condition. Neither implication has a Lean proof; each is a file.
 - **F5**: the right square of Rezk's (2.2) does not commute strictly for ordinary loops, and our definition needs strict squares. Use Moore
   loops (TauCeti has them) or take the bottom row from the open-cover form of F4. Settle this before F5.

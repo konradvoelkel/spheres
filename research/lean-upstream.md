@@ -12,7 +12,9 @@ so a copy cannot go stale unnoticed. Path: `lean/AtlasOfSpheres/`.
 the use of AI is named in the pull request.
 
 **Counterparts.** "None" means: no counterpart found by text search in the pinned versions (mathlib of 2026-11-30, TauCeti of
-2026-12-06), searched on 2026-12-16. Search the current versions again before a pull request.
+2026-12-06), searched on 2026-12-16. Search the current versions again before a pull request. The rows added on 2026-12-18 (fibre sequences, the cast and the
+reversal of homotopy groups, the first-column files, `Coprod.lean`) were searched in the pin of that day (mathlib `b19a33d`, TauCeti
+`main-2026-12-17`) by the sessions that wrote the files.
 
 ## `ForMathlib/`
 
@@ -26,6 +28,7 @@ the use of AI is named in the pull request.
 | `AlgebraicGeometry/Separated.lean` | a scheme that is separated over a separated scheme is separated | none |
 | `Topology/LocalHomeomorphSection.lean` | a section of a local homeomorphism over a closed set extends to a neighbourhood | none |
 | `RingTheory/LocalizationSurjective.lean` | a surjective ring homomorphism stays surjective on the localizations at a prime and its preimage, with the extended kernel | mathlib has the parts (`IsLocalization.ker_map`), not the statement at a prime |
+| `Algebra/Exact/Coprod.lean` | a split exact sequence of groups with commutative middle is a product (`MonoidHom.bijective_coprod_of_mulExact`) | none found by name in the pinned mathlib (`b19a33d`); to search for the splitting lemma again before a pull request |
 
 ## `ForTauCeti/`
 
@@ -40,6 +43,14 @@ the use of AI is named in the pull request.
 | `RingTheory/RegularLocalRing/EtaleCoordinates.lean` | a regular system of parameters gives étale coordinates, after an essentially étale extension that contains the residue field | none; imports the file above |
 | `RingTheory/MilnorK/RatFuncResidueAtX.lean` | in degree 0 the map `K^M_0(F) → K^M_0(F(T))` is onto; the residue at `T` of `α{T}` and of `{T}α` for a constant class `α` | Until 2026-12-18 this file proved Milnor's exact sequence for `F(T)`; TauCeti has it since `main-2026-12-17` (`RingTheory/MilnorK/BassTate.lean`, with the splitting), so only what that file does not state is kept |
 | `RingTheory/Valuation/OrdExtension.lean` | the order along an extension of `ℤᵐ⁰`-valued valuations is multiplied by the ramification index, and conversely; equivalent valuations that take the order one are equal | none |
+| `Topology/Homotopy/SerreFibration/FiberSequence.lean` | fibre sequences (`IsFiberSequence`): the long exact sequence in degrees `ℕ` or any pair of index types, naturality, the consequences of trivial groups | TauCeti has the sequence for the fibre and `N`/`Option N` (`SerreFibration/Exact.lean`) and repeats the three exactness statements per fibration; no structure, no statement in degrees `ℕ` |
+| `Topology/Grassmannian/SphereBundle/FiberSequence.lean`, `Topology/ComplexProjectiveSpace/Hopf/FiberSequence.lean`, `Topology/QuaternionicProjectiveSpace/Hopf/FiberSequence.lean`, `Topology/Homotopy/MappingPath/FiberSequence.lean` | the fibre sequence of that fibration (`SO` and `SU` over the sphere, the two Hopf fibrations, the homotopy fibre) | import the file above |
+| `Topology/Homotopy/HomotopyGroup/Cast.lean` | `π_m ≃ π_n` along `m = n`, as a group isomorphism for positive degrees | none; TauCeti has `congrEquiv` for any equivalence of index types |
+| `Topology/Homotopy/HomotopyGroup/Reverse.lean` | the reversal of a coordinate of the cube on loops and on homotopy groups (`GenLoop.reverse_transAt` is the lemma behind the next file) | none |
+| `AlgebraicTopology/Homotopy/SingularSetReverse.lean` | the simplicial homotopy groups of a space as a group isomorphism to its homotopy groups in every positive degree, natural (`toSSetPiMulEquivHomotopyGroupReverse`) | TauCeti has the comparison into the opposite group in every degree (`toSSetPiMulEquivHomotopyGroupMulOpposite`) and into the group only in degree ≥ 2, by commutativity; in degree ≥ 2 ours differs from that one by the degree of the reversal (not proved) |
+| `Analysis/Normed/Algebra/StarNormSq.lean` | the class `StarNormSqClass`: `star a * a = ‖a‖²` in a normed `ℝ`-algebra, with instances for `RCLike` and `ℍ` | none; mathlib has `CStarRing` (`‖ā a‖ = ‖a‖²`, not that `ā a` is real). Rather for mathlib than TauCeti, if a class is wanted at all; the alternative is the identity as a hypothesis (Konrad's, before anything is offered) |
+| `Topology/Algebra/Matrix/UnitaryGroup/FirstColumn.lean` | the fibration `U(n) → U(n+1) → S(Kⁿ⁺¹)` by the first column for such `K`, its local section, the connectivity of the block embedding, orbit maps through `U(n+1)` | generalizes TauCeti's quaternionic first-column file (the case `K = ℍ`) and the case `r = 1` of its `RCLike` frame map; adds the connectivity for `U(n)` over `ℂ` and `O(n)` over `ℝ`. To offer as a replacement of the quaternionic file |
+| `Topology/Algebra/Matrix/SpecialUnitaryGroup/FirstColumn.lean` | `specialUnitaryOneBlockSucc`, the fibration of `SU(n+1)` and its connectivity | TauCeti has the block only as `fromBlocksOne α 1 m` on `Fin (1 + m)`, and no connectivity over `ℂ`. A wish that would remove our two bridge lemmas: `fromBlocksOne α 1 m` is `cornerBlockSucc 1 B` after reindexing, for all `m` |
 
 ## Not prepared yet
 
