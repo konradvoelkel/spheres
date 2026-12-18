@@ -22,6 +22,12 @@ For `W = Ω^σ X` with a trivial action on `X`:
   `π_M(Ω Ω^σ X) → π_M(Map_*(S^σ, Ω^σ X)^{C₂})` is bijective (`bijective_signFiberMap_signLoop`);
 * the underlying map composed with it is `x ↦ x · (τ x)⁻¹ = x²` (`underlying_signFiberMap`).
 
+For any `W`, if the generator acts on `π_*(W)` by `z ↦ z^ε` and
+`π_{N+1}(Ω W) → π_{N+1}(Map_*(S^σ, W)^{C₂})` is onto, the kernel of
+`π_N(Ω Ω^σ W) → π_N(Map_*(S^σ, Ω^σ W)^{C₂})` are the `(ε - 1)`-th powers
+(`loopLoopMulEquiv_signBoundary_of_signFiberMap`, `signFiberMapHom_eq_one_iff_of_tau`);
+`EquivariantSignDegree.lean` uses this for `W = Ω^{cσ} X` and `ε = (-1)^c`.
+
 Hence the boundary map `π_{M+1}((Ω^σ Ω^σ X)^{C₂}) → π_M(Ω Ω^σ Ω^σ X)` is `a ↦ φ a · φ a` for a
 bijection `φ` (`exists_signBoundary_eq_mul_self`): the attaching map of the free `3`-cell of
 `S^{3σ}` has degree `2` on the quotient. With the exact sequence of `EquivariantFibration.lean`
@@ -54,7 +60,8 @@ variable {Z : Type} [TopologicalSpace Z] [MulAction C₂ Z] {z₀ : Z} [Continuo
   {X' : Type u} [TopologicalSpace X'] [MulAction C₂ X'] {x₀' : X'} [ContinuousConstSMul C₂ X']
   (hz₀ : z₀ ∈ fixedPoints C₂ Z) (hx₀' : x₀' ∈ fixedPoints C₂ X')
 
-theorem ConjMaps.const_mem_fixedPoints :
+/-- The constant map is a fixed point of the conjugation action. -/
+lemma ConjMaps.const_mem_fixedPoints :
     ConjMaps.const hz₀ hx₀' ∈ fixedPoints C₂ (ConjMaps hz₀ hx₀') := fun u ↦
   ConjMaps.ext fun _ ↦ hx₀' u
 
@@ -82,11 +89,14 @@ def conjSouthHomeomorph :
       BasedEquivariantMaps C₂ Z z₀ X' x₀' :=
   (southHomeomorph (ConjMaps.const_mem_fixedPoints hz₀ hx₀')).trans (conjFixedHomeomorph hz₀ hx₀')
 
-theorem conjSouthHomeomorph_apply
+/-- The based `C₂`-map `Z → X'` of a based `C₂`-map `S⁰ → Map_*(Z, X')` is its value at the south
+pole. -/
+lemma conjSouthHomeomorph_apply
     (a : SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') 0) (z : Z) :
     (conjSouthHomeomorph hz₀ hx₀' a).1 z = (a.1 (southPole 0 0)).map z := rfl
 
-theorem conjSouthHomeomorph_const :
+/-- The constant map goes to the constant map. -/
+lemma conjSouthHomeomorph_const :
     conjSouthHomeomorph hz₀ hx₀'
         (BasedEquivariantMaps.const (ConjMaps.const_mem_fixedPoints hz₀ hx₀')) =
       BasedEquivariantMaps.const hx₀' := rfl
@@ -101,7 +111,8 @@ variable {W : Type u} [TopologicalSpace W] [MulAction C₂ W] [ContinuousConstSM
 local notation "hpt" => pt_mem_fixedPoints (m := 0) (n := 1)
 
 omit [ContinuousConstSMul C₂ W] in
-theorem signLoopHomeomorph_const :
+/-- The constant map on `S^σ` is the constant loop. -/
+lemma signLoopHomeomorph_const :
     signLoopHomeomorph hw₀ (ConjMaps.const hpt hw₀) = GenLoop.const := rfl
 
 /-- `Option N ≃ N ⊕ Fin 1`, the new coordinate last. -/
@@ -129,7 +140,8 @@ def signLoopMulEquiv {M : Type*} [DecidableEq M] [Nonempty M] :
     (signLoopHomeomorph_const hw₀)).trans HomotopyGroup.loopSpaceMulEquiv
 
 omit [ContinuousConstSMul C₂ W] in
-theorem signLoopMulEquiv_apply {M : Type*} [DecidableEq M] [Nonempty M]
+/-- The isomorphism of groups is the bijection `signLoopEquiv`. -/
+lemma signLoopMulEquiv_apply {M : Type*} [DecidableEq M] [Nonempty M]
     (a : HomotopyGroup M (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀)) :
     signLoopMulEquiv hw₀ a = signLoopEquiv hw₀ a := by
   induction a using Quotient.inductionOn with | h ζ => ?_
@@ -148,7 +160,8 @@ def loopLoopMulEquiv [DecidableEq N] [Nonempty N] :
   HomotopyGroup.loopSpaceMulEquiv.trans (signLoopMulEquiv hw₀)
 
 omit [ContinuousConstSMul C₂ W] in
-theorem loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
+/-- The isomorphism of groups is the bijection `loopLoopEquiv`. -/
+lemma loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
     (a : HomotopyGroup N (Ω^ (Fin (0 + 1)) (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀))
       GenLoop.const) :
     loopLoopMulEquiv hw₀ a = loopLoopEquiv hw₀ a := by
@@ -157,6 +170,12 @@ theorem loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
   rw [signLoopMulEquiv_apply, HomotopyGroup.loopSpaceMulEquiv_mk]
   rfl
 
+/-- **The boundary map over the fixed points of `Ω^σ W` is the underlying map.** The boundary of a
+class `[α]` of `π_{N+1}((Ω^σ W)^{C₂})` is, after the two loop-space shifts, the inverse of the
+underlying class of `α` read as a cube of based `C₂`-maps `S^σ → W`: the boundary map is the
+inclusion of the fixed points with one coordinate reversed (`signBoundary_zero_mk`), and the
+inclusion of `Map_*(S^σ, W)^{C₂}` into `Ω^σ W`, read on the cube map of `S^σ`, is the underlying
+map. -/
 theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
     (α : Ω^ (Option N) (SignMaps (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀) 0)
       (BasedEquivariantMaps.const (ConjMaps.const_mem_fixedPoints hpt hw₀))) :
@@ -193,6 +212,76 @@ theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
     simp
   rw [hu, hv]
   rfl
+
+/-- **The boundary map on the image of the fibre of the fixed points.** Let `a` be a class of
+`π_{N+1}((Ω^σ W)^{C₂})` that, read in `π_{N+1}(Map_*(S^σ, W)^{C₂})`, is the image of a class `g`
+of `π_{N+1}(Ω W)` under the inclusion of the fibre. Then the boundary of `a` is, after the
+loop-space shifts, the inverse of `Γ · (τ Γ)⁻¹` for the class `Γ` of `g` in `π_{N+2}(W)` and the
+action `τ` of the generator of `C₂` on `W`: the boundary map is the underlying map
+(`loopLoopEquiv_signBoundary`), and the underlying map of the image of the fibre is
+`Γ · (τ Γ)⁻¹` (`underlying_signFiberMap`). -/
+theorem loopLoopMulEquiv_signBoundary_of_signFiberMap [Finite N] [DecidableEq N] [Nonempty N]
+    (a : HomotopyGroup (Option N) (SignMaps (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀) 0)
+      (BasedEquivariantMaps.const (ConjMaps.const_mem_fixedPoints hpt hw₀)))
+    (g : HomotopyGroup (Option N) (Ω^ (Fin (0 + 1)) W w₀) GenLoop.const)
+    (h : HomotopyGroup.homeomorphEquivOfEq (conjSouthHomeomorph hpt hw₀)
+      (conjSouthHomeomorph_const hpt hw₀) a = signFiberMap hw₀ 0 g) :
+    loopLoopMulEquiv hw₀ (signBoundary (ConjMaps.const_mem_fixedPoints hpt hw₀) 0 a) =
+      (HomotopyGroup.congrMulEquiv (Equiv.sumCongr optionSumFin (Equiv.refl (Fin 1)))
+        (HomotopyGroup.loopSpaceMulEquiv g *
+          (HomotopyGroup.map (tauMap W) (hw₀ (-1)) (HomotopyGroup.loopSpaceMulEquiv g))⁻¹))⁻¹ := by
+  induction a using Quotient.inductionOn with | h α => ?_
+  induction g using Quotient.inductionOn with | h γ => ?_
+  have key := loopLoopEquiv_signBoundary hw₀ α
+  have hu := underlying_signFiberMap hw₀ γ
+  rw [← h] at hu
+  refine (loopLoopMulEquiv_apply hw₀ _).trans (key.trans ?_)
+  congr 1
+  refine Eq.trans ?_ (HomotopyGroup.congrMulEquiv_apply _ _).symm
+  refine congrArg _ (hu.trans ?_)
+  rw [HomotopyGroup.loopSpaceMulEquiv_mk]
+  rfl
+
+/-- **The kernel of the fibre map over `Ω^σ W`, from the action of `C₂` on `π_*(W)`.** Let the
+generator of `C₂` act on `π_{N+2}(W)` by `z ↦ z^ε`, and let `π_{N+1}(Ω W) → π_{N+1}(Map_*(S^σ,
+W)^{C₂})` be onto. Then a class `h` of `π_N(Ω Ω^σ W)` dies in `π_N(Map_*(S^σ, Ω^σ W)^{C₂})` exactly
+if it is an `(ε - 1)`-th power: by exactness the kernel is the image of the boundary map, every
+class of `π_{N+1}((Ω^σ W)^{C₂})` comes from the fibre, and there the boundary map is
+`Γ ↦ (Γ · (Γ^ε)⁻¹)⁻¹ = Γ^{ε - 1}` (`loopLoopMulEquiv_signBoundary_of_signFiberMap`). -/
+theorem signFiberMapHom_eq_one_iff_of_tau [Finite N] [DecidableEq N] [Nonempty N] (ε : ℤ)
+    (hτ : ∀ z : HomotopyGroup (Option N ⊕ Fin (0 + 1)) W w₀,
+      HomotopyGroup.map (tauMap W) (hw₀ (-1)) z = z ^ ε)
+    (hsurj : Function.Surjective (signFiberMap (N := Option N) hw₀ 0))
+    (h : HomotopyGroup N (Ω^ (Fin (0 + 1)) (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀))
+      GenLoop.const) :
+    signFiberMapHom (N := N) (ConjMaps.const_mem_fixedPoints hpt hw₀) 0 h = 1 ↔
+      ∃ k, h = k ^ (ε - 1) := by
+  let lf := HomotopyGroup.homeomorphEquivOfEq (N := Option N) (conjSouthHomeomorph hpt hw₀)
+    (conjSouthHomeomorph_const hpt hw₀)
+  let Γ : HomotopyGroup (Option N) (Ω^ (Fin (0 + 1)) W w₀) GenLoop.const ≃*
+      HomotopyGroup (Option N ⊕ Fin (0 + 1)) W w₀ := HomotopyGroup.loopSpaceMulEquiv
+  let ce : HomotopyGroup (Option N ⊕ Fin (0 + 1)) W w₀ ≃*
+      HomotopyGroup ((N ⊕ Fin (0 + 1)) ⊕ Fin 1) W w₀ :=
+    HomotopyGroup.congrMulEquiv (Equiv.sumCongr optionSumFin (Equiv.refl (Fin 1)))
+  let Θ := loopLoopMulEquiv (N := N) hw₀
+  have key (a) (g) (hag : lf a = signFiberMap hw₀ 0 g) :
+      signBoundary (ConjMaps.const_mem_fixedPoints hpt hw₀) 0 a =
+        (Θ.symm (ce (Γ g))) ^ (ε - 1) := by
+    apply Θ.injective
+    rw [map_zpow, MulEquiv.apply_symm_apply]
+    refine (loopLoopMulEquiv_signBoundary_of_signFiberMap hw₀ a g hag).trans ?_
+    change (ce (Γ g * (HomotopyGroup.map (tauMap W) (hw₀ (-1)) (Γ g))⁻¹))⁻¹ = _
+    rw [hτ, ← map_inv, mul_inv_rev, inv_inv, map_mul, map_zpow, map_inv, zpow_sub_one]
+  rw [coe_signFiberMapHom, HomotopyGroup.one_def,
+    ← mem_range_signBoundary_iff (ConjMaps.const_mem_fixedPoints hpt hw₀) 0]
+  constructor
+  · rintro ⟨a, rfl⟩
+    obtain ⟨g, hg⟩ := hsurj (lf a)
+    exact ⟨_, key a g hg.symm⟩
+  · rintro ⟨k, rfl⟩
+    refine ⟨lf.symm (signFiberMap hw₀ 0 (Γ.symm (ce.symm (Θ k)))), ?_⟩
+    rw [key _ _ (lf.apply_symm_apply _), MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply,
+      MulEquiv.symm_apply_apply]
 
 end LoopBoundary
 
@@ -275,26 +364,12 @@ theorem exists_signBoundary_eq_mul_self [Finite M] [DecidableEq M] [Nonempty M] 
   let Θ := loopLoopMulEquiv (N := M) hW
   refine ⟨(lf.trans iW.symm).trans (((Γ.trans ce).toEquiv.trans (Equiv.inv _)).trans
     Θ.symm.toEquiv), fun a ↦ ?_⟩
-  induction a using Quotient.inductionOn with | h α => ?_
-  have key := loopLoopEquiv_signBoundary hW α
-  obtain ⟨γ, hγ⟩ := Quotient.exists_rep (iW.symm (lf ⟦α⟧))
-  have hx : signFiberMap hW 0 ⟦γ⟧ = lf ⟦α⟧ := by
-    rw [hγ]; exact iW.apply_symm_apply _
-  have hu := underlying_signFiberMap hW γ
-  rw [hx, map_tauMap_signLoop hx₀ htriv, inv_inv] at hu
-  have hφ : ((lf.trans iW.symm).trans (((Γ.trans ce).toEquiv.trans (Equiv.inv _)).trans
-      Θ.symm.toEquiv)) ⟦α⟧ = Θ.symm ((ce (Γ ⟦γ⟧))⁻¹) := by
-    change Θ.symm ((ce (Γ (iW.symm (lf ⟦α⟧))))⁻¹) = _
-    rw [← hγ]
-  rw [hφ]
+  change _ = Θ.symm ((ce (Γ (iW.symm (lf a))))⁻¹) * Θ.symm ((ce (Γ (iW.symm (lf a))))⁻¹)
   apply Θ.injective
   rw [map_mul, MulEquiv.apply_symm_apply, ← mul_inv_rev, ← map_mul]
-  refine (loopLoopMulEquiv_apply hW _).trans (key.trans ?_)
-  congr 1
-  refine Eq.trans ?_ (HomotopyGroup.congrMulEquiv_apply _ _).symm
-  refine congrArg _ (hu.trans ?_)
-  rw [HomotopyGroup.loopSpaceMulEquiv_mk]
-  rfl
+  refine (loopLoopMulEquiv_signBoundary_of_signFiberMap hW a (iW.symm (lf a))
+    (iW.apply_symm_apply _).symm).trans ?_
+  rw [map_tauMap_signLoop hx₀ htriv, inv_inv]
 
 /-- The three loop-space shifts `π_M(Ω Ω^σ Ω^σ X) ≃* π_{((M ⊕ 1) ⊕ 1) ⊕ 1}(X)`. -/
 def loopLoopLoopMulEquiv [DecidableEq M] [Nonempty M] :
