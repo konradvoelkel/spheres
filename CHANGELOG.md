@@ -8,14 +8,17 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - 22 cells of the tables of Araki–Iriye are proved, 111 proofs in all: for $s<0$ the fixed-point map $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is bijective (proved on
   2026-12-16), so the cell is the classical stable stem, or zero for $s<w$.
 
-## 2026-12-18 — Lean: $E_6$ and $E_7$ are defined
+## 2026-12-18 — Lean: $E_6$, $E_7$ and $E_8$ are defined
 
 - `ExceptionalGroups.lean`: $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra $H_3(\mathbb{O})\otimes\mathbb{C}$
   that preserve the determinant and the Hermitian form, and $E_7$ that of the automorphisms of Freudenthal's 56-dimensional space that preserve
   its cross product and its Hermitian form (Yokota's forms of the compact, simply connected groups, read in *Exceptional Lie groups*, §§3.1, 4.1,
-  4.2), as Hausdorff topological groups. 128 new statements, 3,292 in all at that point: the values of $E_6$ and $E_7$ at 2 and at 3 and their first groups.
-  $E_8$ and the maps stay without a statement.
-- One more motivic statement, 3,293 in all: the zeroth Milnor–Witt stem over $\mathbb{Z}_{(p)}$, $p>5$, on the naive Milnor–Witt K-theory of the ring
+  4.2), as Hausdorff topological groups. 128 new statements: the values of $E_6$ and $E_7$ at 2 and at 3 and their first groups.
+- $E_8$ is the group of automorphisms of the Lie algebra $\mathfrak{e}_8^{\mathbb{C}}$ of dimension 248 that preserve its Hermitian form (Yokota, Theorem 5.1.1 and
+  §5.5). 77 new statements; every cell of the exceptional atlas has one now, 3,370 statements in all. The maps of that atlas stay without a statement.
+- `lean/numerics/yokota_check.py` checks the transcribed formulas of $E_7$ and $E_8$ numerically on random elements: Yokota's Lemma 4.1.1, the Jacobi identity of
+  $\mathfrak{e}_8^{\mathbb{C}}$, and that the Hermitian form is positive and invariant under the compact real form. Lean proves only special cases of these.
+- One more motivic statement: the zeroth Milnor–Witt stem over $\mathbb{Z}_{(p)}$, $p>5$, on the naive Milnor–Witt K-theory of the ring
   (`MilnorWittK.degree`).
 - `TopologicalGroupPi.lean`, proved: the homotopy groups of a topological group at $1$ are commutative, $\pi_1$ included. With it the values of
   $\pi_1(E_6)$ and $\pi_1(E_7)$ at 2 are stated as tensor products.

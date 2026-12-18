@@ -2451,4 +2451,774 @@ theorem kachi_1968_e678_two_primary.n7_i1 :
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i1
 
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i1  sha256:52ab6ef7e8676b1a
+/-- Atlas table cell `bott_samelson_e678_low.n8_i1`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i1 :
+    Nonempty (Additive (E8Pi 1) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i1
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i10  sha256:f3c63105ffc856a3
+/-- Atlas table cell `bott_samelson_e678_low.n8_i10`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i10 :
+    Nonempty (Additive (E8Pi 10) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i10
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i11  sha256:b032c82c79572203
+/-- Atlas table cell `bott_samelson_e678_low.n8_i11`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i11 :
+    Nonempty (Additive (E8Pi 11) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i11
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i12  sha256:85d7226a595fbc13
+/-- Atlas table cell `bott_samelson_e678_low.n8_i12`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i12 :
+    Nonempty (Additive (E8Pi 12) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i12
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i13  sha256:4bfc933d62e9f0e1
+/-- Atlas table cell `bott_samelson_e678_low.n8_i13`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i13 :
+    Nonempty (Additive (E8Pi 13) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i13
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i14  sha256:1586cd5336f9943a
+/-- Atlas table cell `bott_samelson_e678_low.n8_i14`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i14 :
+    Nonempty (Additive (E8Pi 14) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i14
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i15  sha256:017a4d1f90f188cd
+/-- Atlas table cell `bott_samelson_e678_low.n8_i15`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i15 :
+    Nonempty (Additive (E8Pi 15) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i15
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i2  sha256:d632e246f36a3aed
+/-- Atlas table cell `bott_samelson_e678_low.n8_i2`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i2 :
+    Nonempty (Additive (E8Pi 2) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i2
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i3  sha256:4603368f19f92215
+/-- Atlas table cell `bott_samelson_e678_low.n8_i3`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i3 :
+    Nonempty (Additive (E8Pi 3) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i3
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i4  sha256:fc45f901316243dc
+/-- Atlas table cell `bott_samelson_e678_low.n8_i4`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i4 :
+    Nonempty (Additive (E8Pi 4) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i4
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i5  sha256:c7a151b8c1d97562
+/-- Atlas table cell `bott_samelson_e678_low.n8_i5`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i5 :
+    Nonempty (Additive (E8Pi 5) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i5
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i6  sha256:d23de0e19ec17476
+/-- Atlas table cell `bott_samelson_e678_low.n8_i6`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i6 :
+    Nonempty (Additive (E8Pi 6) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i6
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i7  sha256:4ef452ce1cd8c4c8
+/-- Atlas table cell `bott_samelson_e678_low.n8_i7`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i7 :
+    Nonempty (Additive (E8Pi 7) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i7
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i8  sha256:c580de0e6e47109b
+/-- Atlas table cell `bott_samelson_e678_low.n8_i8`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i8 :
+    Nonempty (Additive (E8Pi 8) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i8
+
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i9  sha256:561b9cab2a305ed6
+/-- Atlas table cell `bott_samelson_e678_low.n8_i9`: The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/ -/
+theorem bott_samelson_e678_low.n8_i9 :
+    Nonempty (Additive (E8Pi 9) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bott_samelson_e678_low.n8_i9
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i1  sha256:f8d53b77e2732984
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i1`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i1 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 1)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i1
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i10  sha256:cf590ed638270ba8
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i10`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i10 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i10
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i11  sha256:bac26d4c72e57959
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i11`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i11 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i11
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i12  sha256:676ccdfc8f16e9c4
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i12`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i12 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i12
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i13  sha256:a210244aa8bcafc8
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i13`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i13 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i13
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i14  sha256:68278e2ce87cd418
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i14`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i14 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i14
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i15  sha256:6f15f13fa50fba81
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i15`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z_2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i15 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) ℤ_[2] ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i15
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i16  sha256:e822cec853384108
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i16`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i16 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i16
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i17  sha256:d8b5ef4fb4f7e1cc
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i17`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i17 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i17
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i18  sha256:91e82521d85c51fc
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i18`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i18 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i18
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i19  sha256:619294493573544d
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i19`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i19 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i19
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i2  sha256:c5b42203922f4fb1
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i2`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i2 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 2)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i2
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i20  sha256:5ea7030ba05cba09
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i20`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i20 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i20
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i21  sha256:645f4adec79d63b4
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i21`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i21 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i21
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i22  sha256:5865521fa3710deb
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i22`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i22 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i22
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i23  sha256:d197ecfdac0fe611
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i23`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z_2 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i23 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i23
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i24  sha256:2e63925601624949
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i24`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i24 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i24
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i25  sha256:0ec2e17b121f86ac
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i25`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i25 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i25
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i26  sha256:4182d0d965059194
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i26`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i26 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i26
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i27  sha256:df767837680b7528
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i27`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z_2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i27 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) ℤ_[2] ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i27
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i28  sha256:dab0f26bec55a26d
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i28`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i28 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i28
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i3  sha256:52f8ca0e0c3b2936
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i3`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z_2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i3 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) ℤ_[2] ≃+ ℤ_[2]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i3
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i4  sha256:7d091c47bbbd903e
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i4`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i4 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i4
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i5  sha256:157223599aab17d0
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i5`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i5 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i5
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i6  sha256:3b009a2ebc4dad6d
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i6`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i6 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i6
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i7  sha256:33dd6e8c9bab090e
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i7`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i7 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i7
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i8  sha256:cfe0a3448fe61cee
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i8`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i8 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i8
+
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i9  sha256:7f0b763cceda2066
+/-- Atlas table cell `kachi_1968_e678_two_primary.n8_i9`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n8_i9 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i9
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i10  sha256:e91032430d2bc787
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i10`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i10 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i10
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i11  sha256:334483529511a69a
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i11`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i11 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i11
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i12  sha256:29b0f3319bbe6761
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i12`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i12 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i12
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i13  sha256:e2eb44d59093a410
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i13`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i13 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i13
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i14  sha256:61768185055c9bb7
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i14`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i14 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i14
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i15  sha256:eeb861c1e9af2b9c
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i15`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i15 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) ℤ_[3] ≃+ ℤ_[3]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i15
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i16  sha256:3b35b7aea0e7bd60
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i16`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i16 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i16
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i17  sha256:da487a145ce0a4b7
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i17`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i17 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i17
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i18  sha256:1f2fec48bbd06c8a
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i18`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i18 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i18
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i19  sha256:62f98f3c3fd9317c
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i19`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i19 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i19
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i20  sha256:d5b5a753f4ac9b66
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i20`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i20 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i20
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i21  sha256:9845e40f4133310a
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i21`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i21 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i21
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i22  sha256:f3f882b133577c76
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i22`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i22 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i22
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i23  sha256:859c6ef51e41ccd5
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i23`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i23 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) ℤ_[3] ≃+ ℤ_[3]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i23
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i24  sha256:7b08c084e6196196
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i24`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i24 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i24
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i25  sha256:2391774e84ad7fca
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i25`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i25 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i25
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i26  sha256:8f134838404e10ba
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i26`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i26 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i26
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i27  sha256:06c426b61ca46586
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i27`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i27 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) ℤ_[3] ≃+ ℤ_[3]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i27
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i28  sha256:e08e367893793199
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i28`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i28 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i28
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i29  sha256:0fc0998a2c69a108
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i29`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i29 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 29)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i29
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i3  sha256:a4f58e0f7ce0fe28
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i3`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i3 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i3
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i30  sha256:c053e0cf31d0c400
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i30`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i30 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 30)) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i30
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i31  sha256:c245d12675580f3c
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i31`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i31 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 31)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i31
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i32  sha256:79623e2a57498af9
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i32`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i32 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 32)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i32
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i33  sha256:8aee844f775ca144
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i33`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i33 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 33)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i33
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i34  sha256:25561eb9870f2ae1
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i34`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i34 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 34)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i34
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i35  sha256:c40a9132bc834159
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i35`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: Z_3 + Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i35 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 35)) ℤ_[3] ≃+ ℤ_[3] × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i35
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i36  sha256:67994ff5dc162b00
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i36`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i36 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 36)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i36
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i4  sha256:037cd99869d96eb3
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i4`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i4 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i4
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i5  sha256:d2f4aeb0b1748041
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i5`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i5 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i5
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i6  sha256:3a04828b3e005649
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i6`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i6 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i6
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i7  sha256:ffc6e9b84dc93853
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i7`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i7 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i7
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i8  sha256:87e36b0e8ea06e4b
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i8`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i8 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i8
+
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i9  sha256:3241e255cec743b9
+/-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i9`: 3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999).
+Status proved; verification citation_checked; base 3-primary part (3-completed) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/ -/
+theorem kachi_mimura_1999_three_primary.n8_i9 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i9
+
 end AtlasOfSpheres.Exceptional

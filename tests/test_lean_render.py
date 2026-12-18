@@ -401,7 +401,7 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
 
 
 def test_exceptional_groups_with_a_definition_are_stated() -> None:
-    """G₂, F₄, E₆ and E₇ (ranks 2, 4, 6, 7) are groups of automorphisms in Lean; E₈ has no definition."""
+    """G₂, F₄, E₆, E₇ and E₈ (ranks 2, 4, 6, 7, 8) are groups of automorphisms in Lean."""
     blocks, skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert (
@@ -412,13 +412,12 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
         by["kachi_mimura_1999_three_primary.n4_i22"].statement
         == "Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) ℤ_[3] ≃+ ZMod 27)"
     )
-    for n, name in ((6, "E6Pi"), (7, "E7Pi")):
+    for n, name in ((6, "E6Pi"), (7, "E7Pi"), (8, "E8Pi")):
         cells = [
             b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
-    exc = [s for s in skipped if s.category == "exceptional"]
-    assert exc and all(".n8_" in s.key for s in exc)
+    assert not [s for s in skipped if s.category == "exceptional"]
     # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
     by = {b.key: b for b in blocks}
     assert (

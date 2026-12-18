@@ -16,11 +16,12 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,293 statements):
+**Stated, not proved** (3,026 → 3,370 statements; 73 items of the atlas have none, 217 before):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
-- 244 statements of the exceptional atlas: `G₂`, `F₄`, `E₆` and `E₇` are defined (`ExceptionalGroups.lean`); `E₈` and the maps are not.
-  Two of them (`π₁` of `E₆`, `E₇` at 2) need `π₁` of a topological group to be commutative, which is proved (`TopologicalGroupPi.lean`).
+- 321 statements of the exceptional atlas, every cell of it: `G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined (`ExceptionalGroups.lean`); the maps are not.
+  Three of them (`π₁` of `E₆`, `E₇`, `E₈` at 2) need `π₁` of a topological group to be commutative, which is proved (`TopologicalGroupPi.lean`).
+  The definitions of `E₇` and `E₈` contain transcribed formulas; `lean/numerics/yokota_check.py` checks them numerically (below, Decisions).
 
 **Open:**
 
@@ -156,18 +157,29 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   `H₃(𝕆) ⊗ ℂ` (`TauCeti.CompactAlbertAlgebra ℂ`) that preserve the determinant and the Hermitian form `⟨X, Y⟩ = T(τX ∘ Y)`. Read in Yokota, *Exceptional Lie
   groups* (arXiv:0902.0431v1, text layer of the PDF): §3.1, Definition, is this definition word for word; §2.13 has `⟨X, Y⟩ = (τX, Y)`, §2.1 the determinant and
   `(X, Y) = tr(X ∘ Y)`; Theorem 3.1.1 says compact, Theorem 3.9.2 simply connected of type `E₆`. None of that is in Lean. Checked in Lean: the Hermitian form is a
-  sum of squares of absolute values; the cube roots of unity are in the group and `−1` is not (so it is not the adjoint form). 62 statements stand on it.
+  sum of squares of absolute values; the cube roots of unity are in the group and `−1` is not (so it is not the adjoint form). 63 statements stand on it.
   Options: keep, or remove the commit. Recommended: keep.
 - **`E₇` is defined in Yokota's form too** (same file, my choice): the `ℂ`-linear automorphisms `α` of Freudenthal's space `𝔓 = 𝔍 ⊕ 𝔍 ⊕ ℂ ⊕ ℂ` with
   `α (P × Q) α⁻¹ = αP × αQ` that preserve the Hermitian form (§4.2, Definition; Theorem 4.9.2: simply connected of type `E₇`). Here the definition contains
   formulas I transcribed: `X × Y` (§2.1), `A ∨ B` (Lemma 3.4.1), `Φ(φ, A, B, ν)` and `P × Q` (§4.1), with `ᵗ(X ∨ W) = W ∨ X`. What checks the transcription: in Lean,
   `P × Q = Q × P`, `1 ∨ 1 = 0`, and his Lemma 4.1.1 (2) on the elements with scalar matrices; outside Lean, a numerical test of Lemma 4.1.1 (2) and (3) and of the
-  transpose on random elements of the whole space (complex octonions in numpy, errors of `1e-14`; the script is not in the repository, numpy is no dependency).
-  A wrong coefficient that survives all of that is unlikely, but nothing proves the lemma in general. 64 statements stand on it. Options: keep; keep and add the
-  numerical test to the repository (numpy as a development dependency); or remove the commit. Recommended: keep.
-- **`E₈` has no definition.** Yokota §5 needs the Lie algebra `𝔢₈^ℂ = 𝔢₇^ℂ ⊕ 𝔓 ⊕ 𝔓 ⊕ ℂ³` with its bracket, its Killing form and two involutions before the group can be
-  written down: several pages of formulas, and a Jacobi identity that should be proved in Lean before 70 statements stand on it. The other route, a compact real form
-  of mathlib's Serre construction `LieAlgebra.e₈`, hides Serre's theorem (finite dimension is not known in Lean).
+  transpose on random elements of the whole space (`lean/numerics/yokota_check.py`, complex octonions in numpy, relative errors of `1e-15`; numpy is no dependency
+  of the project, the script is run with `uv run --with numpy`, and `check.sh` does not run it).
+  A wrong coefficient that survives all of that is unlikely, but nothing proves the lemma in general. 65 statements stand on it. Options: keep; keep and let
+  `check.sh` run the numerical test (numpy as a development dependency); or remove the commit. Recommended: keep.
+- **`E₈` is defined in Yokota's form** (same file, my choice): the `ℂ`-linear automorphisms of the Lie algebra `𝔢₈^ℂ = 𝔢₇^ℂ ⊕ 𝔓 ⊕ 𝔓 ⊕ ℂ³` (bracket of his
+  Theorem 5.1.1) that preserve the Hermitian form of §5.5 (Theorem 5.5.5: simply connected). 77 statements stand on it. Three things to know:
+  1. `𝔢₇^ℂ` is the smallest space of endomorphisms of `𝔓` that contains the `P × Q` and is closed under the commutator. Classically that is `𝔢₇^ℂ`
+     (his Lemma 4.4.3 and Proposition 4.3.2); in Lean the closure is part of the definition, so that the bracket needs no proof.
+  2. The Hermitian form on `𝔢₇^ℂ` is `⅓ tr(τλ Φ₁ τλ Φ₂)`; this uses his Theorem 4.5.2 (`(Φ₁, Φ₂)₇ = −⅓ tr(Φ₁Φ₂)`) and `(τλ)⁻¹ = −τλ`. A wrong constant
+     here would give a smaller group. The numerical test pins it: `(·, ·)₈` with this constant is invariant under the bracket.
+  3. Lean proves only that the bracket is alternating, `(τλ)² = −1`, and that no scalar but `1` is in the group. The Jacobi identity, the dimension 133,
+     that `τλ̃` is an automorphism and that the form is positive and invariant under the compact real form are checked numerically only (same script).
+  The other route, a compact real form of mathlib's Serre construction `LieAlgebra.e₈`, hides Serre's theorem (finite dimension is not known in Lean).
+  Options: keep; or remove the commit until the Jacobi identity is proved in Lean. Recommended: keep, the statements are marked unproved anyway.
+- **A misprint in Yokota** (for the errata, if you want it there): the Definition of `(R₁, R₂)₈` in §5.3 (p. 159 of arXiv v1) ends with `− 4t₁s₂ − s₁t₂`;
+  it must be `− 4t₁s₂ − 4s₁t₂`, as his Theorem 5.3.2 (`60 t₁s₂ + 60 s₁t₂`) and the proof of Proposition 5.5.1 (`4 (τs₁)s₂ + 4 (τt₁)t₂`) have it; only then is the
+  form invariant (numerical test). The Lean definition uses the corrected form. Yokota is not a reference of the atlas data, so nothing is entered.
 
 Open from before:
 
