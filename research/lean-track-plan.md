@@ -16,10 +16,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,226 statements):
+**Stated, not proved** (3,026 → 3,290 statements):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
-- 178 statements of the exceptional atlas: `G₂`, `F₄` and `E₆` are defined (`ExceptionalGroups.lean`); `E₇`, `E₈` and the maps are not.
+- 242 statements of the exceptional atlas: `G₂`, `F₄`, `E₆` and `E₇` are defined (`ExceptionalGroups.lean`); `E₈` and the maps are not.
 
 **Open:**
 
@@ -155,9 +155,17 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   groups* (arXiv:0902.0431v1, text layer of the PDF): §3.1, Definition, is this definition word for word; §2.13 has `⟨X, Y⟩ = (τX, Y)`, §2.1 the determinant and
   `(X, Y) = tr(X ∘ Y)`; Theorem 3.1.1 says compact, Theorem 3.9.2 simply connected of type `E₆`. None of that is in Lean. Checked in Lean: the Hermitian form is a
   sum of squares of absolute values; the cube roots of unity are in the group and `−1` is not (so it is not the adjoint form). 62 statements stand on it.
-  Options: keep, or remove the commit. Recommended: keep. `E₇` (Freudenthal's 56-dimensional space with its quartic form) and `E₈` (a compact real form of the Lie algebra)
-  have no definition: for both I would have to write formulas from memory that nothing here checks, and for `E₈` the Serre construction of mathlib is not
-  known to be finite-dimensional in Lean.
+  Options: keep, or remove the commit. Recommended: keep.
+- **`E₇` is defined in Yokota's form too** (same file, my choice): the `ℂ`-linear automorphisms `α` of Freudenthal's space `𝔓 = 𝔍 ⊕ 𝔍 ⊕ ℂ ⊕ ℂ` with
+  `α (P × Q) α⁻¹ = αP × αQ` that preserve the Hermitian form (§4.2, Definition; Theorem 4.9.2: simply connected of type `E₇`). Here the definition contains
+  formulas I transcribed: `X × Y` (§2.1), `A ∨ B` (Lemma 3.4.1), `Φ(φ, A, B, ν)` and `P × Q` (§4.1), with `ᵗ(X ∨ W) = W ∨ X`. What checks the transcription: in Lean,
+  `P × Q = Q × P`, `1 ∨ 1 = 0`, and his Lemma 4.1.1 (2) on the elements with scalar matrices; outside Lean, a numerical test of Lemma 4.1.1 (2) and (3) and of the
+  transpose on random elements of the whole space (complex octonions in numpy, errors of `1e-14`; the script is not in the repository, numpy is no dependency).
+  A wrong coefficient that survives all of that is unlikely, but nothing proves the lemma in general. 64 statements stand on it. Options: keep; keep and add the
+  numerical test to the repository (numpy as a development dependency); or remove the commit. Recommended: keep.
+- **`E₈` has no definition.** Yokota §5 needs the Lie algebra `𝔢₈^ℂ = 𝔢₇^ℂ ⊕ 𝔓 ⊕ 𝔓 ⊕ ℂ³` with its bracket, its Killing form and two involutions before the group can be
+  written down: several pages of formulas, and a Jacobi identity that should be proved in Lean before 70 statements stand on it. The other route, a compact real form
+  of mathlib's Serre construction `LieAlgebra.e₈`, hides Serre's theorem (finite dimension is not known in Lean).
 
 Open from before:
 

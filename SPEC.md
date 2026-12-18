@@ -2611,9 +2611,13 @@ $\operatorname{SO}(9)$.
   finitely generated). $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra
   $H_3(\mathbb{O})\otimes\mathbb{C}$ that preserve the determinant (a cubic form) and the Hermitian form $\langle X,Y\rangle=T(\tau X\circ Y)$,
   $\tau$ the complex conjugation of the coefficients (Yokota, *Exceptional Lie groups*, arXiv:0902.0431, §3.1 and Theorem 3.9.2), with the topology of the units of the
-  endomorphisms in their module topology; a cell is `Additive (E6Pi i)`. That these are the compact, simply connected groups of type
-  $G_2$, $F_4$ and $E_6$ is classical and not proved in Lean; checked for $E_6$: the Hermitian form is a sum of squares of absolute values, the
-  cube roots of unity are in the group, $-1$ is not. $E_7$, $E_8$ have no definition; their cells are skipped with the reason `exceptional`.
+  endomorphisms in their module topology; a cell is `Additive (E6Pi i)`. That these, and $E_7$ below, are the compact, simply connected groups of
+  their type is classical and not proved in Lean; checked for $E_6$: the Hermitian form is a sum of squares of absolute values, the
+  cube roots of unity are in the group, $-1$ is not. $E_7$ is the group of $\mathbb{C}$-linear automorphisms $\alpha$ of Freudenthal's space
+  $\mathfrak{P}=\mathfrak{J}\oplus\mathfrak{J}\oplus\mathbb{C}\oplus\mathbb{C}$ with $\alpha(P\times Q)\alpha^{-1}=\alpha P\times\alpha Q$ that preserve
+  its Hermitian form (Yokota §§4.1, 4.2 and Theorem 4.9.2; the formulas of $P\times Q$ are transcribed, and checked in Lean on the scalar
+  matrices against his Lemma 4.1.1); a cell is `Additive (E7Pi i)`. $E_8$ has no definition; its cells are skipped with the reason
+  `exceptional`, and so are $\pi_1(E_6)$, $\pi_1(E_7)$ at 2 (`localized`: $\pi_1$ of a topological group is no commutative group in Lean).
   The maps to and from the exceptional groups have no Lean rendering yet.
 - **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
   of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.

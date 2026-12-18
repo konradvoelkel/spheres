@@ -141,7 +141,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 |---|---|
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 | `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
-| `ExceptionalGroups.lean` | `G₂`, `F₄` and `E₆` as topological groups: the automorphisms of the octonions and of the compact Albert algebra `H₃(𝕆)`, and the automorphisms of the complex Albert algebra that preserve the determinant and the Hermitian form; their homotopy groups |
+| `ExceptionalGroups.lean` | `G₂`, `F₄`, `E₆` and `E₇` as topological groups: the automorphisms of the octonions and of the compact Albert algebra `H₃(𝕆)`, the automorphisms of the complex Albert algebra that preserve the determinant and the Hermitian form, and those of Freudenthal's 56-dimensional space that preserve its cross product and its Hermitian form; their homotopy groups |
 | `ClassicalGroups.lean` | `SU(n)`, `SO(n)`, `Sp(n)` as topological groups of matrices, and their homotopy groups |
 | `ClassicalGroupsEval.lean` | The evaluation maps `A ↦ A e` from them to the spheres |
 | `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
