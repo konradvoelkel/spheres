@@ -28,6 +28,8 @@ noncomputable def e0 : EuclideanSpace ℝ (Fin (n + 1)) := EuclideanSpace.single
 noncomputable def flipFirst : EuclideanSpace ℝ (Fin (n + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   (ℝ ∙ e0 n)ᗮ.reflection
 
+/-- The coordinates of the reflection: `flipFirst` negates the coordinate $0$ and leaves the others
+as they are. -/
 theorem flipFirst_apply (v : EuclideanSpace ℝ (Fin (n + 1))) (k : Fin (n + 1)) :
     flipFirst n v k = if k = 0 then -v 0 else v k := by
   have h0 : e0 n ∈ (ℝ ∙ e0 n) := Submodule.mem_span_singleton_self _
@@ -45,6 +47,7 @@ theorem flipFirst_apply (v : EuclideanSpace ℝ (Fin (n + 1))) (k : Fin (n + 1))
   · subst hk; simp [e0]
   · simp [e0, hk]
 
+/-- The reflection `flipFirst` has determinant $-1$. -/
 theorem det_flipFirst : LinearMap.det (flipFirst n).toLinearEquiv.toLinearMap = -1 := by
   have h := Submodule.det_reflection (ℝ ∙ e0 n)ᗮ
   have h1 := Submodule.finrank_add_finrank_orthogonal (ℝ ∙ e0 n)ᗮ
