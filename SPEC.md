@@ -2610,7 +2610,7 @@ $\operatorname{SO}(9)$.
   a cell completed at a prime is tensored with `ℤ_[p]` as for the classical groups (§5.7: the groups of a compact Lie group are
   finitely generated). $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra
   $H_3(\mathbb{O})\otimes\mathbb{C}$ that preserve the determinant (a cubic form) and the Hermitian form $\langle X,Y\rangle=T(\tau X\circ Y)$,
-  $\tau$ the complex conjugation of the coefficients (Yokota, *Exceptional Lie groups*, §3), with the topology of the units of the
+  $\tau$ the complex conjugation of the coefficients (Yokota, *Exceptional Lie groups*, arXiv:0902.0431, §3.1 and Theorem 3.9.2), with the topology of the units of the
   endomorphisms in their module topology; a cell is `Additive (E6Pi i)`. That these are the compact, simply connected groups of type
   $G_2$, $F_4$ and $E_6$ is classical and not proved in Lean; checked for $E_6$: the Hermitian form is a sum of squares of absolute values, the
   cube roots of unity are in the group, $-1$ is not. $E_7$, $E_8$ have no definition; their cells are skipped with the reason `exceptional`.

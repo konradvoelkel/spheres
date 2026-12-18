@@ -28,8 +28,8 @@ topology (`linearAutModuleTopology`; no norm is chosen). In finite dimension bot
 pointwise convergence. All three are Hausdorff topological groups.
 
 That these groups are the compact, connected, simply connected Lie groups of type `G₂`, `F₄` and `E₆` is
-classical (É. Cartan for `G₂`, Chevalley–Schafer for `F₄`; for `E₆` in this form Yokota, *Exceptional Lie
-groups*, §3) and is not proved here; nothing below uses it. What is checked about `E6`: the Hermitian form
+classical (É. Cartan for `G₂`, Chevalley–Schafer for `F₄`; for `E₆` in this form Yokota, §3.1, Definition,
+and Theorems 3.1.1 and 3.9.2) and is not proved here; nothing below uses it. What is checked about `E6`: the Hermitian form
 is the sum of the squares of the absolute values of the coefficients, the off-diagonal ones twice
 (`albertHermitian_self`); the cube roots of unity are in the group (`smul_mem_e6Subgroup`; classically
 they are its centre `ℤ/3`, the centre of the simply connected form); and `-1` is not
@@ -48,7 +48,10 @@ The groups `E₇`, `E₈` have no definition here.
 
 ## References
 
-* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431, §3 (the group `E₆`).
+* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1: §2.1 (the determinant
+  `det X = ξ₁ξ₂ξ₃ + 2 Re(x₁x₂x₃) − Σ ξᵢ xᵢ x̄ᵢ` and `(X, Y) = tr(X ∘ Y)`), §2.13 (the Hermitian form
+  `⟨X, Y⟩ = (τX, Y)`), §3.1, Definition (`E₆`), Theorem 3.1.1 (compact), Theorem 3.9.1 (the centre) and
+  Theorem 3.9.2 (simply connected of type `E₆`).
 -/
 
 namespace AtlasOfSpheres

@@ -151,11 +151,11 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   is proved from the definitions. 116 statements stand on them. Options: keep; or take another model of `F₄` (the isometries of the octonionic projective plane);
   or remove the commit. Recommended: keep.
 - **`E₆` is defined in Yokota's form** (`ExceptionalGroups.lean`, my choice; nobody asked for it): the `ℂ`-linear automorphisms of the complex Albert algebra
-  `H₃(𝕆) ⊗ ℂ` (`TauCeti.CompactAlbertAlgebra ℂ`) that preserve the determinant and the Hermitian form `⟨X, Y⟩ = T(τX ∘ Y)`. I wrote the definition from memory of
-  Yokota, *Exceptional Lie groups* (arXiv:0902.0431), §3, and did not read it at the locator; that this group is compact, connected and simply connected of type
-  `E₆` is his theorem and not in Lean. Checked in Lean: the Hermitian form is a sum of squares of absolute values; the cube roots of unity are in the group and
-  `−1` is not (so it is not the adjoint form). 62 statements stand on it. Options: keep; keep after reading Yokota §3 at the locator; or remove the commit.
-  Recommended: read the locator, then keep. `E₇` (Freudenthal's 56-dimensional space with its quartic form) and `E₈` (a compact real form of the Lie algebra)
+  `H₃(𝕆) ⊗ ℂ` (`TauCeti.CompactAlbertAlgebra ℂ`) that preserve the determinant and the Hermitian form `⟨X, Y⟩ = T(τX ∘ Y)`. Read in Yokota, *Exceptional Lie
+  groups* (arXiv:0902.0431v1, text layer of the PDF): §3.1, Definition, is this definition word for word; §2.13 has `⟨X, Y⟩ = (τX, Y)`, §2.1 the determinant and
+  `(X, Y) = tr(X ∘ Y)`; Theorem 3.1.1 says compact, Theorem 3.9.2 simply connected of type `E₆`. None of that is in Lean. Checked in Lean: the Hermitian form is a
+  sum of squares of absolute values; the cube roots of unity are in the group and `−1` is not (so it is not the adjoint form). 62 statements stand on it.
+  Options: keep, or remove the commit. Recommended: keep. `E₇` (Freudenthal's 56-dimensional space with its quartic form) and `E₈` (a compact real form of the Lie algebra)
   have no definition: for both I would have to write formulas from memory that nothing here checks, and for `E₈` the Serre construction of mathlib is not
   known to be finite-dimensional in Lean.
 
