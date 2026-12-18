@@ -23,6 +23,12 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 The first and the third item are the statements over `K = ℝ, ℂ, ℍ` of `ClassicalGroups.lean` and
 `ClassicalGroupsEval.lean` at the three algebras. The other inputs are TauCeti's: the frame
 bundle `SO(1 + n) → Sⁿ` of the splittings, `π₃(S³) ≅ ℤ` and `πᵢ(SO(3)) ≅ πᵢ(S³)` for `i ≥ 2`.
+
+## References
+
+* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, Theorem 6.5 (p. 213:
+  the cross sections for `n = 2, 4, 8`) and (6.11) (p. 216: the stable range). Read for the atlas
+  (`docs/VERIFICATION.md`), not again for this file.
 -/
 
 namespace AtlasOfSpheres
@@ -41,7 +47,7 @@ theorem bijective_homotopyGroupMap {X Y N : Type*} [TopologicalSpace X] [Topolog
     (Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hf) f.continuous) h).bijective
 
 /-- `SU(2) → S³` is bijective: the fibre `SU(1)` of the first column is a point. -/
-theorem bijective_evalSUMap_two : Function.Bijective (evalSUMap (n := 2) (d := 3) two_pos rfl) :=
+lemma bijective_evalSUMap_two : Function.Bijective (evalSUMap (n := 2) (d := 3) two_pos rfl) :=
   bijective_specialUnitaryEvalMap_two _ _
 
 /-- `πᵢ(SU(2)) → πᵢ(S³)` is an isomorphism. -/
@@ -50,7 +56,7 @@ theorem bijective_evalSU_two (i : ℕ) [NeZero i] :
   bijective_homotopyGroupMap _ bijective_evalSUMap_two (evalSUMap_one _ _)
 
 /-- `SO(2) → S¹` is bijective: the fibre `SO(1)` of the first column is a point. -/
-theorem bijective_evalSOMap_two : Function.Bijective (evalSOMap (n := 2) (d := 1) two_pos rfl) :=
+lemma bijective_evalSOMap_two : Function.Bijective (evalSOMap (n := 2) (d := 1) two_pos rfl) :=
   bijective_specialUnitaryEvalMap_two _ _
 
 /-- `πᵢ(SO(2)) → πᵢ(S¹)` is an isomorphism. -/
@@ -59,7 +65,7 @@ theorem bijective_evalSO_two (i : ℕ) [NeZero i] :
   bijective_homotopyGroupMap _ bijective_evalSOMap_two (evalSOMap_one _ _)
 
 /-- `Sp(1) → S³` is bijective: a unitary quaternionic matrix of size `1` is a unit quaternion. -/
-theorem bijective_evalSpMap_one :
+lemma bijective_evalSpMap_one :
     Function.Bijective (evalSpMap (n := 1) (d := 3) one_pos rfl) :=
   bijective_unitaryEvalMap_one _ _
 
@@ -113,20 +119,20 @@ def toSO [NeZero n] (x : ColSphere n) : SO (1 + n) :=
     ⟨(mem_orthogonalGroup_iff _ _).2 (s.mul_transpose x), s.det_mat x⟩⟩
 
 /-- The section is continuous as a map to `SO(1 + n)`. -/
-theorem continuous_toSO [NeZero n] : Continuous s.toSO := s.continuous_mat.subtype_mk _
+lemma continuous_toSO [NeZero n] : Continuous s.toSO := s.continuous_mat.subtype_mk _
 
 /-- The matrix of the section at `x` has first column `x`. -/
-theorem sphereMap_toSO [NeZero n] (x : ColSphere n) :
+lemma sphereMap_toSO [NeZero n] (x : ColSphere n) :
     specialOrthogonalSphereMap n (s.toSO x) = x := by
   apply Subtype.ext
   rw [coe_specialOrthogonalSphereMap]
   exact congrArg (WithLp.toLp 2) (s.col_zero x)
 
 /-- The section is the unit matrix at the base point. -/
-theorem toSO_one [NeZero n] : s.toSO (specialOrthogonalSphereMap n 1) = 1 := Subtype.ext s.mat_one
+lemma toSO_one [NeZero n] : s.toSO (specialOrthogonalSphereMap n 1) = 1 := Subtype.ext s.mat_one
 
 /-- The evaluation map is determined on products by its value on the second factor. -/
-theorem sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
+lemma sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
     (h : specialOrthogonalSphereMap n B = specialOrthogonalSphereMap n C) :
     specialOrthogonalSphereMap n (A * B) = specialOrthogonalSphereMap n (A * C) := by
   apply Subtype.ext
@@ -135,7 +141,7 @@ theorem sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
 
 /-- Multiplying `A` by the inverse of the section at its first column gives a matrix of the
 fibre over the base point. -/
-theorem sphereMap_inv_mul [NeZero n] (A : SO (1 + n)) :
+lemma sphereMap_inv_mul [NeZero n] (A : SO (1 + n)) :
     specialOrthogonalSphereMap n ((s.toSO (specialOrthogonalSphereMap n A))⁻¹ * A) =
       specialOrthogonalSphereMap n 1 := by
   rw [sphereMap_mul_congr _ (s.sphereMap_toSO (specialOrthogonalSphereMap n A)).symm,
@@ -165,7 +171,7 @@ noncomputable def splittingHomeomorph [NeZero n] : SO (1 + n) ≃ₜ ColSphere n
       ((specialOrthogonalSphereFiberHomeomorph n).continuous.comp continuous_snd))
 
 /-- The splitting sends the unit matrix to the base point of the product. -/
-theorem splittingHomeomorph_one [NeZero n] :
+lemma splittingHomeomorph_one [NeZero n] :
     s.splittingHomeomorph 1 = (specialOrthogonalSphereMap n 1, 1) := by
   refine Prod.ext rfl ?_
   change (specialOrthogonalSphereFiberHomeomorph n).symm _ = 1
@@ -185,7 +191,7 @@ end ColumnSection
 /-! ### The three frames -/
 
 /-- The squares of the coordinates of a point of the sphere sum to `1`. -/
-theorem sum_sq_colSphere (x : ColSphere n) : ∑ i, x.1.ofLp i ^ 2 = 1 := by
+lemma sum_sq_colSphere (x : ColSphere n) : ∑ i, x.1.ofLp i ^ 2 = 1 := by
   have h : ‖x.1‖ = 1 := by simp
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one] at h
   simpa using h
@@ -329,7 +335,11 @@ open TauCeti
 /-- `π₃(S³) ≅ ℤ`. -/
 theorem spherePi_three_three : Nonempty (Additive (SpherePi 3 3) ≃+ ℤ) := spherePi_self 1
 
-/-- `π₃(SU(n)) ≅ ℤ` for `n ≥ 2`. -/
+/-- `π₃(SU(n)) ≅ ℤ` for `n ≥ 2`.
+
+Proof: `π₃(SU(2)) ≅ π₃(S³)` by the first column (`bijective_evalSU_two`), which is `ℤ`
+(`spherePi_three_three`), and from `n = 2` on the block embeddings are bijective on `π₃`
+(`nonempty_suPi_succ`). -/
 theorem suPi_three {n : ℕ} (hn : 2 ≤ n) : Nonempty (Additive (SUPi n 3) ≃+ ℤ) := by
   induction n, hn using Nat.le_induction with
   | base =>
@@ -382,7 +392,11 @@ theorem soPi_eight (i : ℕ) [NeZero i] : Nonempty
   ⟨(((octonionSection.splittingMulEquiv i).toAdditive.trans (AddEquiv.prodAdditive _ _)).trans
     ((spherePiMove (n := 7) _).toAdditive.prodCongr (AddEquiv.refl _))).trans AddEquiv.prodComm⟩
 
-/-- `π₂(SO(n)) = 0` for `n ≥ 3`. -/
+/-- `π₂(SO(n)) = 0` for `n ≥ 3`.
+
+Proof: `π₂(S³) = 0` (`spherePi_unit_of_lt`). For `n = 3` the group is that of `S³`
+(`soPi_three`), for `n = 4` it is the product of two copies (`soPi_four`), and from `n = 4` on the
+block embeddings are bijective on `π₂` (`nonempty_soPi_succ`). -/
 theorem soPi_degree_two {n : ℕ} (hn : 3 ≤ n) : Nonempty (Additive (SOPi n 2) ≃+ Unit) := by
   obtain ⟨e0⟩ := spherePi_unit_of_lt (n := 3) (i := 2) (by omega)
   rcases hn.lt_or_eq with h | rfl

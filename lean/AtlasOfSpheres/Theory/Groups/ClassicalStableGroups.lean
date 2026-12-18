@@ -1,7 +1,6 @@
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
 import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 import Mathlib.Algebra.Category.Grp.Colimits
-import TauCeti.Topology.Grassmannian.StiefelFibration.Stability
 
 /-!
 # The stable classical groups `SU`, `SO`, `Sp`: the row `n = ∞`
@@ -27,8 +26,8 @@ topological group is abelian, but not as an instance.
 ## Main results
 
 * `stablePi_ι_bijective_of_isNConnected`, `stablePi_ι_surjective_of_isNConnected`:
-  **stabilization**. If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is bijective for
-  `i + 3 ≤ d (n + 1)` and onto for `i + 2 ≤ d (n + 1)`.
+  **stabilization**. If `B j` is `m`-connected whenever `m + 2 ≤ d (j + 1)`, then
+  `πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)` and onto for `i + 2 ≤ d (n + 1)`.
 * `unitaryStab_bijective`, `unitaryStab_surjective`, `specialUnitaryStab_bijective`,
   `specialUnitaryStab_surjective`: this for the classical groups over `K`, with `d` the real
   dimension of `K`.
@@ -39,10 +38,18 @@ topological group is abelian, but not as an instance.
 
 The colimit and the stabilization theorem are stated for any sequence of pointed spaces; the
 stabilization theorem takes the connectivity of the maps as a hypothesis, in the form in which a
-tower of sphere bundles gives it. The classical groups enter through
+tower of sphere bundles gives it, so that the arithmetic of the range is done once for the unitary
+and the special unitary towers; without that form the statement is `stablePi_ι_bijective` with
+`stepPi_bijective`. The classical groups enter through
 `isNConnected_unitaryBlock` and `isNConnected_specialUnitaryBlock` (`ClassicalGroups.lean`), over a
 real normed division algebra `K` with `StarNormSqClass K`, of finite dimension; `K : Type`
 because the colimit is taken in `GrpCat.{0}`.
+
+## References
+
+* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+  (p. 216): `πₖ(G(n)) → πₖ(G)` is bijective for `k < d(n + 1) - 2`, `d = 1, 2, 4`.
+  Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
 
 namespace AtlasOfSpheres
@@ -79,7 +86,12 @@ def stablePi.ι (i : ℕ) [NeZero i] (n : ℕ) : stagePi G i n ⟶ stablePi G B 
 
 variable {G B hB}
 
-/-- If the maps `πᵢ(G j) → πᵢ(G (j+1))` are bijective for `j ≥ n`, so is `πᵢ(G n) → πᵢ(G ∞)`. -/
+/-- If the maps `πᵢ(G j) → πᵢ(G (j+1))` are bijective for `j ≥ n`, so is `πᵢ(G n) → πᵢ(G ∞)`.
+
+Proof: by induction on `j` the sequence of groups is eventually constant from `n`, every map
+`πᵢ(G n) → πᵢ(G j)` being a composite of bijections. The inclusion of the term `n` in the colimit of
+such a sequence is an isomorphism (mathlib's
+`CategoryTheory.Functor.IsEventuallyConstantFrom.isIso_ι_of_isColimit`). -/
 theorem stablePi_ι_bijective {i : ℕ} [NeZero i] {n : ℕ}
     (h : ∀ j, n ≤ j → Function.Bijective (stepPi G B hB i j)) :
     Function.Bijective (stablePi.ι G B hB i n) := by
@@ -105,7 +117,10 @@ theorem stablePi_ι_bijective {i : ℕ} [NeZero i] {n : ℕ}
   exact (ConcreteCategory.isIso_iff_bijective _).1 this
 
 /-- If the map `πᵢ(G n) → πᵢ(G (n+1))` is onto and the later ones are bijective, `πᵢ(G n) → πᵢ(G ∞)`
-is onto. -/
+is onto.
+
+Proof: the inclusion of the term `n` is the step `πᵢ(G n) → πᵢ(G (n+1))`, onto by hypothesis,
+followed by the inclusion of the term `n + 1`, bijective by `stablePi_ι_bijective`. -/
 theorem stablePi_ι_surjective {i : ℕ} [NeZero i] {n : ℕ}
     (h0 : Function.Surjective (stepPi G B hB i n))
     (h : ∀ j, n < j → Function.Bijective (stepPi G B hB i j)) :
@@ -140,7 +155,11 @@ theorem stepPi_surjective {i : ℕ} [NeZero i] {j m : ℕ} (hf : (B j).IsNConnec
 
 /-- **Stabilization, the isomorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
 `m + 2 ≤ d (j + 1)`, as the fibre inclusions of sphere bundles over `S^{d(j+1)-1}` are, then
-`πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)`. -/
+`πᵢ(G n) → πᵢ(G ∞)` is bijective for `i + 3 ≤ d (n + 1)`.
+
+Proof: for `j ≥ n` the map `B j` is `(i + 1)`-connected, since `d (j + 1) ≥ d (n + 1)`, so it is
+bijective on `πᵢ` (`stepPi_bijective`); then `stablePi_ι_bijective`. Of the hypothesis only this is
+used: the bound `d (j + 1)` grows with `j`. -/
 theorem stablePi_ι_bijective_of_isNConnected {i n d : ℕ} [NeZero i]
     (hconn : ∀ j m, m + 2 ≤ (j + 1) * d → (B j).IsNConnected m) (h : i + 3 ≤ (n + 1) * d) :
     Function.Bijective (stablePi.ι G B hB i n) :=
@@ -149,7 +168,11 @@ theorem stablePi_ι_bijective_of_isNConnected {i n d : ℕ} [NeZero i]
     omega)) (Nat.lt_succ_self i)
 
 /-- **Stabilization, the epimorphism.** If `B j : G j → G (j + 1)` is `m`-connected whenever
-`m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is onto for `i + 2 ≤ d (n + 1)`. -/
+`m + 2 ≤ d (j + 1)`, then `πᵢ(G n) → πᵢ(G ∞)` is onto for `i + 2 ≤ d (n + 1)`.
+
+Proof: `B n` is `i`-connected, so onto on `πᵢ` (`stepPi_surjective`); for `j > n` the map `B j` is
+`(i + 1)`-connected, since `d (j + 1) ≥ d (n + 1) + d` and `d ≥ 1`, so bijective on `πᵢ`
+(`stepPi_bijective`); then `stablePi_ι_surjective`. -/
 theorem stablePi_ι_surjective_of_isNConnected {i n d : ℕ} [NeZero i]
     (hconn : ∀ j m, m + 2 ≤ (j + 1) * d → (B j).IsNConnected m) (h : i + 2 ≤ (n + 1) * d) :
     Function.Surjective (stablePi.ι G B hB i n) :=

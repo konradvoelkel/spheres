@@ -27,8 +27,9 @@ compact symplectic groups are the groups of matrices `A` with `Aᴴ A = 1`.
 * `StarNormSqClass.mul_star_self`, `StarNormSqClass.norm_star`: `a ā = ‖a‖²` and `‖ā‖ = ‖a‖`.
 * `StarNormSqClass.star_dotProduct_self_ofLp`: the Hermitian square `xᴴ x` of a vector of
   `Kⁿ = PiLp 2 (fun _ ↦ K)` is the square of its norm.
-* The instances for an `RCLike` field and for the quaternions, and the instances `StarModule ℝ K`
-  and `NormedStarGroup K` that follow from the class.
+* The instances for an `RCLike` field and for the quaternions.
+* `StarNormSqClass.toStarModule`, `StarNormSqClass.toNormedStarGroup`: the conjugation is real
+  linear and an isometry (theorems, to be made local instances where a proof needs them).
 
 ## Generality
 
@@ -75,25 +76,27 @@ theorem star_algebraMap (r : ℝ) : star (algebraMap ℝ K r) = algebraMap ℝ K
     rw [norm_algebraMap', Real.norm_eq_abs, sq_abs, sq, map_mul] at h
     exact mul_right_cancel₀ ((map_ne_zero _).2 hr) h
 
-/-- The conjugation is real linear. -/
-instance (priority := 100) toStarModule : StarModule ℝ K where
+/-- The conjugation is real linear. A theorem and not a global instance: as an instance it would
+be tried at every search for a `StarModule ℝ _`. Where a proof needs it for a general `K`, make it
+a local instance. -/
+theorem toStarModule : StarModule ℝ K where
   star_smul r a := by
     rw [Algebra.smul_def, star_mul, star_algebraMap, ← Algebra.commutes, Algebra.smul_def,
       star_trivial r]
 
-/-- The conjugation is an isometry. -/
-instance (priority := 100) toNormedStarGroup : NormedStarGroup K where
+/-- The conjugation is an isometry. A theorem and not a global instance, as `toStarModule`. -/
+theorem toNormedStarGroup : NormedStarGroup K where
   norm_star_le a := (norm_star a).le
 
 variable {ι : Type*} [Fintype ι]
 
 /-- The Hermitian square `vᴴ v = ∑ₖ v̄ₖ vₖ` of a vector is the real number `∑ₖ ‖vₖ‖²`. -/
-theorem star_dotProduct_self (v : ι → K) :
+lemma star_dotProduct_self (v : ι → K) :
     star v ⬝ᵥ v = algebraMap ℝ K (∑ k, ‖v k‖ ^ 2) := by
   simp only [dotProduct, Pi.star_apply, star_mul_self, map_sum]
 
 /-- The Hermitian square of a vector of `Kⁿ = PiLp 2 (fun _ ↦ K)` is the square of its norm. -/
-theorem star_dotProduct_self_ofLp (x : PiLp 2 fun _ : ι ↦ K) :
+lemma star_dotProduct_self_ofLp (x : PiLp 2 fun _ : ι ↦ K) :
     star x.ofLp ⬝ᵥ x.ofLp = algebraMap ℝ K (‖x‖ ^ 2) := by
   rw [star_dotProduct_self, PiLp.norm_sq_eq_of_L2]
 
