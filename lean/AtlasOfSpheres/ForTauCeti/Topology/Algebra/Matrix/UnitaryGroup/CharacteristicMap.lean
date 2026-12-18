@@ -28,7 +28,7 @@ of $S(K^{n+1})$, the *cone loop* of $c$, and the lift ends in the block of $T_w 
 
 ## Main definitions
 
-* `TauCeti.reflectionMatrix`: the reflection $r_v = 1 - 2 v v^*$.
+* `TauCeti.unitaryReflectionMatrix`: the reflection $r_v = 1 - 2 v v^*$.
 * `TauCeti.unitaryCharacteristicMap`: the characteristic map $T_w : S(K^\iota) \to U(\iota)$.
 * `TauCeti.discLiftMatrix`: the matrix $\Phi(z) = r_{\nu(z)} r_{(0, w)}$ over a point of the disc.
 * `TauCeti.coneLift`: the cube $(s, t) \mapsto \Phi((1 - s) w + s\, c(t))$ of $U(n+1)$.
@@ -36,7 +36,7 @@ of $S(K^{n+1})$, the *cone loop* of $c$, and the lift ends in the block of $T_w 
 
 ## Main results
 
-* `TauCeti.reflectionMatrix_mem_unitary`: the reflection in a unit vector is unitary.
+* `TauCeti.unitaryReflectionMatrix_mem_unitary`: the reflection in a unit vector is unitary.
 * `TauCeti.discLiftMatrix_coe_sphere`: on the unit sphere, $\Phi$ is the characteristic map in the
   block.
 * `TauCeti.boundaryOf_refl_coneGenLoop`: $\partial\,[\operatorname{cone}(c)] = (T_w)_*[c]$, for
@@ -91,47 +91,50 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The **reflection** $r_v = 1 - 2 v v^*$ in the hyperplane orthogonal to a unit vector $v$ of
 $K^\iota$, as a matrix. -/
-def reflectionMatrix (v : ι → K) : Matrix ι ι K :=
+def unitaryReflectionMatrix (v : ι → K) : Matrix ι ι K :=
   1 - (2 : ℝ) • vecMulVec v (star v)
 
 omit [Fintype ι] [StarNormSqClass K] in
 /-- The entries of the reflection: $\delta_{ij} - 2 v_i \bar v_j$. -/
-lemma reflectionMatrix_apply (v : ι → K) (i j : ι) :
-    reflectionMatrix v i j = (1 : Matrix ι ι K) i j - (2 : ℝ) • (v i * star (v j)) := by
-  simp [reflectionMatrix, vecMulVec_apply]
+lemma unitaryReflectionMatrix_apply (v : ι → K) (i j : ι) :
+    unitaryReflectionMatrix v i j = (1 : Matrix ι ι K) i j - (2 : ℝ) • (v i * star (v j)) := by
+  simp [unitaryReflectionMatrix, vecMulVec_apply]
 
 /-- **The reflection in a unit vector is unitary** (`Matrix.one_sub_smul_vecMulVec_mem_unitary`,
 TauCeti). -/
-theorem reflectionMatrix_mem_unitary {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
-    reflectionMatrix v ∈ unitary (Matrix ι ι K) :=
+theorem unitaryReflectionMatrix_mem_unitary {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
+    unitaryReflectionMatrix v ∈ unitary (Matrix ι ι K) :=
   Matrix.one_sub_smul_vecMulVec_mem_unitary (s := 1) (by rw [hv, map_one]) (by norm_num)
 
 /-- The reflection is Hermitian. -/
-lemma star_reflectionMatrix (v : ι → K) : star (reflectionMatrix v) = reflectionMatrix v := by
-  rw [reflectionMatrix, star_sub, star_one, star_smul, star_trivial, star_eq_conjTranspose,
+lemma star_unitaryReflectionMatrix (v : ι → K) :
+    star (unitaryReflectionMatrix v) = unitaryReflectionMatrix v := by
+  rw [unitaryReflectionMatrix, star_sub, star_one, star_smul, star_trivial, star_eq_conjTranspose,
     conjTranspose_vecMulVec, star_star]
 
 /-- The reflection in a unit vector is an involution. -/
-lemma reflectionMatrix_mul_self {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
-    reflectionMatrix v * reflectionMatrix v = 1 := by
-  have h := Unitary.star_mul_self_of_mem (reflectionMatrix_mem_unitary hv)
-  rwa [star_reflectionMatrix] at h
+lemma unitaryReflectionMatrix_mul_self {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
+    unitaryReflectionMatrix v * unitaryReflectionMatrix v = 1 := by
+  have h := Unitary.star_mul_self_of_mem (unitaryReflectionMatrix_mem_unitary hv)
+  rwa [star_unitaryReflectionMatrix] at h
 
 omit [StarNormSqClass K] in
 /-- The reflection in the vector $(0, v)$ of $K^{n+1}$ is the block
 $\operatorname{diag}(1, r_v)$. -/
-lemma reflectionMatrix_cons_zero {n : ℕ} (v : Fin n → K) :
-    reflectionMatrix (Fin.cons 0 v : Fin (n + 1) → K) =
-      cornerBlockSucc 1 (reflectionMatrix v) := by
+lemma unitaryReflectionMatrix_cons_zero {n : ℕ} (v : Fin n → K) :
+    unitaryReflectionMatrix (Fin.cons 0 v : Fin (n + 1) → K) =
+      cornerBlockSucc 1 (unitaryReflectionMatrix v) := by
   ext i j
   refine Fin.cases ?_ (fun i ↦ ?_) i <;> refine Fin.cases ?_ (fun j ↦ ?_) j <;>
-    simp [reflectionMatrix_apply, Matrix.one_apply, Fin.succ_ne_zero, (Fin.succ_ne_zero _).symm]
+    simp [unitaryReflectionMatrix_apply, Matrix.one_apply, Fin.succ_ne_zero,
+      (Fin.succ_ne_zero _).symm]
 
 omit [Fintype ι] in
 /-- The reflection depends continuously on the vector. -/
-lemma continuous_reflectionMatrix : Continuous (reflectionMatrix : (ι → K) → Matrix ι ι K) := by
+lemma continuous_unitaryReflectionMatrix :
+    Continuous (unitaryReflectionMatrix : (ι → K) → Matrix ι ι K) := by
   refine continuous_pi fun i ↦ continuous_pi fun j ↦ ?_
-  simp only [reflectionMatrix_apply]
+  simp only [unitaryReflectionMatrix_apply]
   exact continuous_const.sub (((continuous_apply i).mul (continuous_apply j).star).const_smul _)
 
 omit [DecidableEq ι] in
@@ -145,23 +148,23 @@ lemma star_dotProduct_ofLp_sphere (x : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
 the reflections in $x$ and in a fixed unit vector $w$. It sends $w$ to $1$. -/
 def unitaryCharacteristicMap (w : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
     C(sphere (0 : PiLp 2 fun _ : ι ↦ K) 1, unitary (Matrix ι ι K)) where
-  toFun x := ⟨reflectionMatrix x.val.ofLp * reflectionMatrix w.val.ofLp,
-    mul_mem (reflectionMatrix_mem_unitary (star_dotProduct_ofLp_sphere x))
-      (reflectionMatrix_mem_unitary (star_dotProduct_ofLp_sphere w))⟩
-  continuous_toFun := Continuous.subtype_mk ((continuous_reflectionMatrix.comp
+  toFun x := ⟨unitaryReflectionMatrix x.val.ofLp * unitaryReflectionMatrix w.val.ofLp,
+    mul_mem (unitaryReflectionMatrix_mem_unitary (star_dotProduct_ofLp_sphere x))
+      (unitaryReflectionMatrix_mem_unitary (star_dotProduct_ofLp_sphere w))⟩
+  continuous_toFun := Continuous.subtype_mk ((continuous_unitaryReflectionMatrix.comp
     ((PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal)).mul continuous_const) _
 
 /-- The matrix of the characteristic map: $T_w(x) = r_x r_w$. -/
 lemma coe_unitaryCharacteristicMap_apply (w x : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
     (unitaryCharacteristicMap w x : Matrix ι ι K) =
-      reflectionMatrix x.val.ofLp * reflectionMatrix w.val.ofLp :=
+      unitaryReflectionMatrix x.val.ofLp * unitaryReflectionMatrix w.val.ofLp :=
   rfl
 
 /-- The characteristic map sends $w$ to the unit matrix. -/
 @[simp]
 lemma unitaryCharacteristicMap_self (w : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
     unitaryCharacteristicMap w w = 1 :=
-  Subtype.ext (reflectionMatrix_mul_self (star_dotProduct_ofLp_sphere w))
+  Subtype.ext (unitaryReflectionMatrix_mul_self (star_dotProduct_ofLp_sphere w))
 
 end Reflection
 
@@ -210,15 +213,15 @@ column is $r_{\nu(z)} e_0$, and for $z$ on the unit sphere it is the block
 $\operatorname{diag}(1, T_w(z))$. -/
 def discLiftMatrix (w : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1)
     (z : PiLp 2 fun _ : Fin n ↦ K) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  reflectionMatrix (discNormal z) * reflectionMatrix (Fin.cons 0 w.val.ofLp)
+  unitaryReflectionMatrix (discNormal z) * unitaryReflectionMatrix (Fin.cons 0 w.val.ofLp)
 
 /-- The lift over a point of the unit disc is unitary. -/
 lemma discLiftMatrix_mem_unitary (w : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1)
     {z : PiLp 2 fun _ : Fin n ↦ K} (hz : ‖z‖ ≤ 1) :
     discLiftMatrix w z ∈ unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K) := by
   have hw := mem_sphere_zero_iff_norm.1 w.property
-  refine mul_mem (reflectionMatrix_mem_unitary (star_dotProduct_discNormal hz))
-    (reflectionMatrix_mem_unitary ?_)
+  refine mul_mem (unitaryReflectionMatrix_mem_unitary (star_dotProduct_discNormal hz))
+    (unitaryReflectionMatrix_mem_unitary ?_)
   rw [← discNormal_of_norm_eq_one hw]
   exact star_dotProduct_discNormal hw.le
 
@@ -227,13 +230,13 @@ $r_{(0, x)} r_{(0, w)} = \operatorname{diag}(1, r_x r_w)$. -/
 lemma discLiftMatrix_coe_sphere (w x : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1) :
     discLiftMatrix w x.val = cornerBlockSucc 1 (unitaryCharacteristicMap w x : Matrix _ _ K) := by
   rw [discLiftMatrix, discNormal_of_norm_eq_one (mem_sphere_zero_iff_norm.1 x.property),
-    reflectionMatrix_cons_zero, reflectionMatrix_cons_zero, cornerBlockSucc_mul_cornerBlockSucc,
-    one_mul, coe_unitaryCharacteristicMap_apply]
+    unitaryReflectionMatrix_cons_zero, unitaryReflectionMatrix_cons_zero,
+    cornerBlockSucc_mul_cornerBlockSucc, one_mul, coe_unitaryCharacteristicMap_apply]
 
 /-- The lift depends continuously on the point of the disc. -/
 lemma continuous_discLiftMatrix (w : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1) :
     Continuous (discLiftMatrix w) :=
-  (continuous_reflectionMatrix.comp continuous_discNormal).mul continuous_const
+  (continuous_unitaryReflectionMatrix.comp continuous_discNormal).mul continuous_const
 
 end Disc
 

@@ -30,7 +30,7 @@ $SO(n+1) \to S^n$.
 
 ## Main results
 
-* `TauCeti.det_reflectionMatrix`: a reflection in a unit vector has determinant $-1$.
+* `TauCeti.det_unitaryReflectionMatrix`: a reflection in a unit vector has determinant $-1$.
 * `TauCeti.boundaryOf_refl_specialConeGenLoop`:
   $\partial\,[\operatorname{cone}(c)] = (T_w)_*[c]$ in $\pi_N(SU(n))$.
 * `TauCeti.coe_specialUnitaryFirstColumn_characteristicMap`: for $w$ orthogonal to $e_0$ the
@@ -69,12 +69,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [StarNormSqClass K] in
 /-- **A reflection in a unit vector has determinant $-1$**: $\det(1 - 2 v v^*) = 1 - 2 v^* v$. -/
-theorem det_reflectionMatrix {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
-    (reflectionMatrix v).det = -1 := by
-  have h : reflectionMatrix v =
+theorem det_unitaryReflectionMatrix {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
+    (unitaryReflectionMatrix v).det = -1 := by
+  have h : unitaryReflectionMatrix v =
       1 + replicateCol (Fin 1) (-((2 : ℝ) • v)) * replicateRow (Fin 1) (star v) := by
     ext i j
-    simp [reflectionMatrix_apply, Matrix.mul_apply, sub_eq_add_neg]
+    simp [unitaryReflectionMatrix_apply, Matrix.mul_apply, sub_eq_add_neg]
   rw [h]
   refine (det_one_add_replicateCol_mul_replicateRow _ _).trans ?_
   rw [dotProduct_neg, dotProduct_smul, hv, Algebra.smul_def, mul_one, map_ofNat]
@@ -82,9 +82,9 @@ theorem det_reflectionMatrix {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
 
 omit [StarNormSqClass K] in
 /-- The reflection $r_v$ sends $x$ to $x - 2 (v^* x)\, v$. -/
-lemma reflectionMatrix_mulVec (v x : ι → K) :
-    reflectionMatrix v *ᵥ x = x - ((2 : ℝ) • (star v ⬝ᵥ x)) • v := by
-  rw [reflectionMatrix, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
+lemma unitaryReflectionMatrix_mulVec (v x : ι → K) :
+    unitaryReflectionMatrix v *ᵥ x = x - ((2 : ℝ) • (star v ⬝ᵥ x)) • v := by
+  rw [unitaryReflectionMatrix, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
     Matrix.vecMulVec_mulVec, smul_assoc]
   congr 2
   funext i
@@ -97,8 +97,8 @@ def specialUnitaryCharacteristicMap (w : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1)
   toFun x := ⟨(unitaryCharacteristicMap w x).val, mem_specialUnitaryGroup_iff.2
     ⟨(unitaryCharacteristicMap w x).property, by
       rw [coe_unitaryCharacteristicMap_apply, det_mul,
-        det_reflectionMatrix (star_dotProduct_ofLp_sphere x),
-        det_reflectionMatrix (star_dotProduct_ofLp_sphere w)]
+        det_unitaryReflectionMatrix (star_dotProduct_ofLp_sphere x),
+        det_unitaryReflectionMatrix (star_dotProduct_ofLp_sphere w)]
       norm_num⟩⟩
   continuous_toFun := Continuous.subtype_mk
     (continuous_subtypeVal.comp (unitaryCharacteristicMap w).continuous) _
@@ -106,14 +106,14 @@ def specialUnitaryCharacteristicMap (w : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1)
 /-- The matrix of the characteristic map: $T_w(x) = r_x r_w$. -/
 lemma coe_specialUnitaryCharacteristicMap_apply (w x : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
     (specialUnitaryCharacteristicMap w x : Matrix ι ι K) =
-      reflectionMatrix x.val.ofLp * reflectionMatrix w.val.ofLp :=
+      unitaryReflectionMatrix x.val.ofLp * unitaryReflectionMatrix w.val.ofLp :=
   rfl
 
 /-- The characteristic map sends $w$ to the unit matrix. -/
 @[simp]
 lemma specialUnitaryCharacteristicMap_self (w : sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) :
     specialUnitaryCharacteristicMap w w = 1 :=
-  Subtype.ext (reflectionMatrix_mul_self (star_dotProduct_ofLp_sphere w))
+  Subtype.ext (unitaryReflectionMatrix_mul_self (star_dotProduct_ofLp_sphere w))
 
 end Reflection
 
@@ -126,8 +126,8 @@ variable {n : ℕ} {N : Type*} (w : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1)
 lemma det_discLiftMatrix {z : PiLp 2 fun _ : Fin n ↦ K} (hz : ‖z‖ ≤ 1) :
     (discLiftMatrix w z).det = 1 := by
   have hw := mem_sphere_zero_iff_norm.1 w.property
-  rw [discLiftMatrix, det_mul, det_reflectionMatrix (star_dotProduct_discNormal hz),
-    det_reflectionMatrix (by
+  rw [discLiftMatrix, det_mul, det_unitaryReflectionMatrix (star_dotProduct_discNormal hz),
+    det_unitaryReflectionMatrix (by
       rw [← discNormal_of_norm_eq_one hw]
       exact star_dotProduct_discNormal hw.le)]
   norm_num
@@ -223,7 +223,8 @@ theorem coe_specialUnitaryFirstColumn_characteristicMap
         PiLp 2 fun _ : Fin (n + 1) ↦ K) =
       WithLp.toLp 2 (Pi.single 0 1 - ((2 : ℝ) • star (x.val.ofLp 0)) • x.val.ofLp) := by
   rw [coe_specialUnitaryFirstColumn, coe_specialUnitaryCharacteristicMap_apply,
-    ← Matrix.mulVec_mulVec, reflectionMatrix_mulVec w.val.ofLp, reflectionMatrix_mulVec]
+    ← Matrix.mulVec_mulVec, unitaryReflectionMatrix_mulVec w.val.ofLp,
+    unitaryReflectionMatrix_mulVec]
   simp [hw]
 
 end FirstColumn

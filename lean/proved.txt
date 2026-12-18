@@ -62,9 +62,11 @@ kervaire_1960_so.n6_i5
 mimura_1967_so.n7_i2
 mimura_1967_so.n7_i3
 mimura_1967_so.n7_i4
+mimura_1967_so.n7_i5
 mimura_1967_so.n9_i2
 mimura_1967_so.n9_i3
 mimura_1967_so.n9_i4
+mimura_1967_so.n9_i5
 mimura_toda_1964_sp.n2_i3
 mimura_toda_1964_sp.n2_i4
 mimura_toda_1964_su.n3_i3

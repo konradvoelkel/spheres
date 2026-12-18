@@ -7,6 +7,7 @@ import AtlasOfSpheres.Theory.Groups.ClassicalStableGroups
 import AtlasOfSpheres.Theory.Groups.SpinFive
 import AtlasOfSpheres.Theory.Groups.BottMap
 import AtlasOfSpheres.Theory.Groups.RealificationSix
+import AtlasOfSpheres.Theory.Groups.CharacteristicMapSix
 import AtlasOfSpheres.Theory.Groups.SpinCover
 import AtlasOfSpheres.Theory.Groups.JHomomorphism
 
