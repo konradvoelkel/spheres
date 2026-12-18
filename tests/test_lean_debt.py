@@ -204,3 +204,41 @@ def test_the_lint_is_kept_by_the_text_of_the_file(tmp_path: Path) -> None:
     assert D.lint_file("lean/AtlasOfSpheres/A.lean", cache, lean) == "kept"
     file.write_text("theorem a : True := by trivial\n", encoding="utf-8")
     assert D.cached_lint("lean/AtlasOfSpheres/A.lean", cache, lean) is None
+
+
+BUILD_LOG = """\
+⚠ [3/9] Replayed AtlasOfSpheres.Theory.Morel.MorelDivisor
+warning: AtlasOfSpheres/Theory/Morel/MorelDivisor.lean:65:8: Overlapping instance parameters in `a.b`:
+
+⚠️ `[IsDomain A]` may be removed.
+warning: AtlasOfSpheres/Theory/Morel/MorelDivisor.lean:70:8: Overlapping instance parameters in `c`:
+warning: AtlasOfSpheres/Maps.lean:12:4: Variable name `h` is not explicitly referenced.
+warning: AtlasOfSpheres/Maps.lean:30:8: declaration uses `sorry`
+Build completed successfully (9 jobs).
+"""
+
+
+def test_warnings_of_the_plain_build(tmp_path: Path) -> None:
+    ws = D.build_warnings(BUILD_LOG)
+    assert ws == {
+        "AtlasOfSpheres/Theory/Morel/MorelDivisor.lean": {
+            "Overlapping instance parameters in `…`": 2
+        },
+        "AtlasOfSpheres/Maps.lean": {
+            "Variable name `…` is not explicitly referenced.": 1
+        },
+    }
+    lean = tmp_path / "lean"
+    (lean / "AtlasOfSpheres").mkdir(parents=True)
+    (lean / "AtlasOfSpheres" / "Maps.lean").write_text(
+        "-- ATLAS-STUB-BEGIN: x\n", encoding="utf-8"
+    )
+    text = D.build_section(BUILD_LOG, lean)
+    assert (
+        "| `Morel` | 2 | Overlapping instance parameters in `…` (2) |" in text
+    )
+    assert "| `generated statements` | 1 |" in text
+    assert "`AtlasOfSpheres/Theory/Morel/MorelDivisor.lean` (2)" in text
+    assert "None." in D.build_section("Build completed successfully.", lean)
+    fd = file_debt()
+    assert text.rstrip() in D.summary({"Classical": [fd]}, 1, "x", text)

@@ -4,6 +4,7 @@
     uv run python scripts/lean_debt.py export --json build/lean-debt/paths.json    # the proof paths (20 s)
     uv run python scripts/lean_debt.py lint --json build/lean-debt/paths.json      # mathlib's linters (slow)
     uv run python scripts/lean_debt.py report --json build/lean-debt/paths.json --out DIR
+    (cd lean && lake build) > BUILD.log 2>&1; uv run python scripts/lean_debt.py report --build-log BUILD.log --out DIR
 
 The proof paths are the declarations of ours that the proved statements of the atlas use (`lean/ArgumentExport.lean`).
 For each of them the report says: no docstring; a proof longer than 50 lines; `erw`; a `simp` that is not the last
@@ -13,6 +14,10 @@ tactic (mathlib's linter `linter.flexible`); a raised `maxHeartbeats`; and what 
 
 `lint` elaborates each file once more with the linters on (`lake env lean -Dweak.linter… FILE`; nothing is written
 into the build) and keeps the output by the hash of the file, so a second run reads what has not changed.
+
+With `--build-log` the summary also counts the warnings of the plain build (`lake build` prints them again from its
+cache), for every hand-written file, on a proof path or not; "declaration uses `sorry`" is left out, as that is the
+count of the statements that are not proved.
 
 The length of a proof is counted in lines after the line that ends the statement (`:= by`, `:=`, `where`), up to the
 last line of the declaration.
@@ -120,6 +125,63 @@ def warnings(output: str) -> list[Warning]:
             block.append(ln)
     close()
     return out
+
+
+_BUILD_WARNING = re.compile(
+    r"^warning: (?P<file>\S+\.lean):(?P<line>\d+):(?P<col>\d+): (?P<text>.*)$"
+)
+_QUOTED = re.compile(r"`[^`]*`")
+_SORRY = "declaration uses"
+
+
+def build_warnings(log: str) -> dict[str, Counter[str]]:
+    """The warnings in the output of `lake build`, by file (as Lake names it, from `lean/`) and by kind: the text of
+    the warning without the names it quotes. "declaration uses `sorry`" is not counted."""
+    out: dict[str, Counter[str]] = {}
+    for ln in log.split("\n"):
+        m = _BUILD_WARNING.match(ln)
+        if m is None or m.group("text").startswith(_SORRY):
+            continue
+        kind = _QUOTED.sub("`…`", m.group("text")).strip().rstrip(":")
+        out.setdefault(m.group("file"), Counter())[kind] += 1
+    return out
+
+
+def build_section(log: str, lean_dir: Path = LEAN) -> str:
+    """The paragraph of the summary on the warnings of the plain build, by area and by kind."""
+    by_area: dict[str, Counter[str]] = {}
+    files: dict[str, int] = {}
+    for file, kinds in build_warnings(log).items():
+        path = lean_dir / file
+        if path.exists() and BEGIN in path.read_text(encoding="utf-8"):
+            name = "generated statements"
+        else:
+            name = area(file.removesuffix(".lean").replace("/", ".")) or "other"
+        by_area.setdefault(name, Counter()).update(kinds)
+        files[file] = sum(kinds.values())
+    out = [
+        "## The warnings of the plain build",
+        "",
+        (
+            "What `lake build` prints with the options of `lakefile.toml`, for every file (on a proof path or not), "
+            'without "declaration uses `sorry`".'
+        ),
+        "",
+    ]
+    if not by_area:
+        return "\n".join([*out, "None."]) + "\n"
+    out += [_row(("area", "warnings", "by kind")), _row(("---",) * 3)]
+    for name, kinds in sorted(by_area.items()):
+        what = "; ".join(f"{k} ({v})" for k, v in kinds.most_common())
+        out.append(_row((f"`{name}`", sum(kinds.values()), what)))
+    worst = sorted(files.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
+    out += [
+        "",
+        "The files with the most: "
+        + ", ".join(f"`{f}` ({n})" for f, n in worst)
+        + ".",
+    ]
+    return "\n".join(out) + "\n"
 
 
 def _lint_path(text: str, cache: Path) -> Path:
@@ -470,7 +532,12 @@ def area_report(name: str, fds: Sequence[FileDebt], rev: str) -> str:
     return "\n".join(head) + "\n\n" + "\n".join(file_section(f) for f in ranked)
 
 
-def summary(areas: dict[str, list[FileDebt]], roots: int, rev: str) -> str:
+def summary(
+    areas: dict[str, list[FileDebt]],
+    roots: int,
+    rev: str,
+    build: str | None = None,
+) -> str:
     """The counts of all areas."""
     out = [
         "# Debt on the proof paths: summary",
@@ -516,6 +583,8 @@ def summary(areas: dict[str, list[FileDebt]], roots: int, rev: str) -> str:
             "",
             f"**Not linted** ({len(unlinted)} files): the linter columns are too low.",
         ]
+    if build is not None:
+        out += ["", build.rstrip("\n")]
     return "\n".join(out) + "\n"
 
 
@@ -531,6 +600,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--prefix", default="wave-1-debt-")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--rev", default=None)
+    ap.add_argument(
+        "--build-log",
+        type=Path,
+        default=None,
+        help="the output of `lake build`, for the warnings of the plain build",
+    )
     args = ap.parse_args(argv)
     if args.what == "export":
         names = [s.name for s in A.statements() if s.proved]
@@ -556,7 +631,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         target = args.out / f"{args.prefix}{name.lower()}.md"
         target.write_text(area_report(name, fds, rev), encoding="utf-8")
     target = args.out / f"{args.prefix}summary.md"
-    target.write_text(summary(areas, len(ex.roots), rev), encoding="utf-8")
+    build = (
+        build_section(args.build_log.read_text(encoding="utf-8"))
+        if args.build_log
+        else None
+    )
+    target.write_text(
+        summary(areas, len(ex.roots), rev, build), encoding="utf-8"
+    )
     print(f"{len(areas)} areas and the summary in {args.out}")
     return 0
 
