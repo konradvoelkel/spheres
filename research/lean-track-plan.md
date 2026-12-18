@@ -34,6 +34,11 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
+- More cells of the stable `C₂` tables: every unstable value we have is used. The next ones (`π^{C₂}_{0,3}`, `π^{C₂}_{1,3}`, the rows with a trivial target)
+  need the boundary map of `EquivariantFibration.lean` identified with the underlying map: the obstruction to extending over the free cell is the underlying
+  class. Not started.
+- `π₃` and `π₄` of `SO(5)`, `π₃` of `SO(6)` and `SO(7)` would follow from the values of `Sp(2)` by the covering `Sp(2) → SO(5)`, which is not defined
+  (`spin_cover_sp_iso` has no statement for that reason).
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
   The uniform torsion bound `aery_uniform_torsion_bound` is stated as `∃ N > 0, ∀ k perfect, N • 𝟙 = 0` on the sheaf with the characteristic inverted,
