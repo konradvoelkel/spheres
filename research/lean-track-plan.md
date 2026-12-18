@@ -1,10 +1,116 @@
-# The Lean track: ten milestones
+# The Lean track: the plan from here, and the ten milestones behind it
 
-> **Plan of 2026-12-17, in progress; the report of 2026-12-18 is below.** Konrad asked for this plan and for work on it without waiting for approval. A route marked **ours** is
-> an argument checked by reading, not in Lean. Decisions that are his are at the end; nothing here waits for them silently.
+> **Two plans in one file.** *The plan from here* (2026-12-18) is proposed and waits for Konrad: nothing of it is started. *The ten milestones*
+> (2026-12-17) were worked on without waiting for approval; their report and their routes follow. A route marked **ours** is an argument checked by
+> reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## Report (2026-12-18)
+## The plan from here (proposed 2026-12-18; nothing of it is started)
+
+Sizes: S is one or two files, M several files (some hundred lines of Lean), L a theory of its own (a thousand lines or more, and a route that
+may fail).
+
+### Where the track stands
+
+| Atlas | Statements | Proved |
+|---|---|---|
+| classical unstable | 1,859 | 43 |
+| classical stable | 247 | 4 |
+| `SO(n)` | 361 | 17 |
+| `SU(n)` | 135 | 6 |
+| `Sp(n)` | 42 | 2 |
+| exceptional groups | 321 | 0 |
+| `C₂` stable | 237 | 29 |
+| `C₂` unstable | 6 | 6 |
+| motivic stable | 126 | 0 |
+| motivic unstable | 53 | 4 |
+| `η`-periodic, étale | 10 | 0 |
+| maps between the atlases | 40 | 19 |
+| **all** | **3,437** | **130** |
+
+49 items have no statement.
+
+### What the ten milestones showed
+
+- **The cheap layer is used up.** Since the first stem, every proof cost a file or more for one to four statements. The search for statements that
+  follow from proved ones finds nothing.
+- **About 2,900 of the 3,307 unproved statements are out of reach of any plan of this size.** They are table cells from the third stem on (Toda's
+  composition method, the Adams spectral sequence), the classical groups above degree 6, the exceptional groups, and the motivic values, which rest on Morel's
+  theorems. For them `citation_checked` stays the top for the foreseeable future. The numbers behind this: of Toda's integral tables, 9 unproved cells
+  are in stem 2, ten in each of the stems 3 to 10, nineteen in each stem from 11 on; the `p`-primary tables start at stem 20.
+- **The first goal, every item on formalized notions, is close:** 49 items are left, and for each the reason is known.
+- **The pinned TauCeti (2026-12-07) is larger than this track has used:** Serre's theorems modulo a class, Eilenberg–Mac Lane spaces through the path
+  fibration, a Serre spectral sequence with more files than the bottom row I surveyed, Thom and Gysin for vector bundles, symmetric spectra, a
+  Bousfield localization of categories. It has no Steenrod operations beyond `Sq¹` on degree one, the James–Hopf map but no EHP sequence, and no Bott periodicity of the groups.
+
+So three kinds of work are left: finishing the statements, a short list of proofs within reach of the tools built here, and single tools that each
+open a group of statements. In that order below; the order between phases 2 and 3 is yours.
+
+### Phase 0: before anything else (S)
+
+1. **Read what TauCeti added since the pin.** If it has a tool of phase 3 (a Gysin sequence over a general base, the homology of `K(ℤ/2, n)` in low
+   degrees, an EHP sequence), raise the pin in a commit of its own (about 10 GB of cache; mathlib moves with it) and take that tool's phase first.
+2. **Your decisions** (at the end of this file): the cohomological dimension in `cd k ≤ 2` unblocks nine items at once (1a).
+
+### Phase 1: every item stated (49 → between 12 and 25)
+
+| # | Items | What is needed | Size |
+|---|---|---|---|
+| 1a | 9: seven over fields with `cd k ≤ 2`, and two completed entries over such fields | your decision, then one term in the generator | S |
+| 1b | 3 completed at `(2, η)` (a base rule from `ℂ`, and two map rules that also need 1c) | the completion at `η` by the same universal property as at `ℓ`: `η` acting on the homotopy sheaves of an object of `SH(k)` | M |
+| 1c | 14 map rules that hold after completion (Dugger–Isaksen, Gheorghe–Isaksen, Heller–Ormsby, Stahn; one of `G₂ → Spin(7)`) | the `p`-completion on the classical and `C₂` side (for finitely generated groups: `⊗ ℤ_p`), and the realization of a completed sphere | M to L |
+| 1d | 6 maps | the covering `SU(4) → SO(6)` (with its proof, phase 2b); `J` compatible with suspension for its two stable rules; `Spin(9) → F₄`; the stabilization and the complex realization out of a sheaf of sets | M each |
+| 1e | 7 symbols | `FA1` by its universal property, `pi_kq` where 2 is not invertible (M, 3 items); `Hmot` and `KadamsQ` need motivic cohomology and Adams operations (L, 4 items) | M, L |
+| 1f | 4 others | an unstable item completed at 3; a value with a symbol inside a localization; two rationalizations of sheaves of sets and of groups | M |
+| 1g | 6 without a value | five are open (four values, one cell) and have no statement: to be said on the page instead of counted as missing; one bound the generator cannot read | S |
+
+Left after it: the five open values, `Hmot`, `KadamsQ`, `Spin(9) → F₄`, `G₂ → Spin(7)`, and what of 1c does not close.
+
+### Phase 2: proofs within reach (each M; eleven statements, then a row of the `C₂` table)
+
+| # | Statement | Route | Statements |
+|---|---|---|---|
+| 2a | `π₅(SO(7)) = π₅(SO(9)) = 0` | `x ↦ r_x r_b : S⁵ → SO(6)` dies in `SO(7)` and has degree 2 on `S⁵`; route under "Open" in the report, the pieces of TauCeti are found | 2 |
+| 2b | `spin_cover_su_iso` | `SU(4)` acts on the real form of `Λ²ℂ⁴`; kernel `±1`, onto by dimension and connectedness, or by generators as for `Sp(2) → SO(5)` | 1 rule |
+| 2c | `π₁` to `π₄` of `G₂` | `G₂` acts on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)`; the orbit map is a fibration, and `π₄(SU(3)) = 0` is proved. The first proofs of the exceptional atlas, and a check of the definition of `G₂` | 6 |
+| 2d | `π^{C₂}_{1,4}`, `π^{C₂}_{2,4}` | the extension by `π_{p+1}(Sᵖ)` splits; then the row `b` in general, from the degree of `−1` on `S^{(b−1)σ}` | 2, then a row |
+
+### Phase 3: one tool (each L; one at a time, a spike before the commitment)
+
+| # | Tool | Opens | Risk |
+|---|---|---|---|
+| 3a | **The second stem**: `η₃η₄ ≠ 0` (`π₅(S³)` is already a quotient of `ℤ/2`, by T3) | `serre_stem_2`, 9 cells of Toda's table, `π^s_2`, `π₅` of `SO(3)`, `SO(4)`, `SO(5)`, `Sp(2)`: 15 statements, and it is the door to every later stem | Three routes, none short: `H₅(K(ℤ/2, 3))` by the path fibrations, which needs the spectral sequence beyond its exact sequence; the EHP sequence, from TauCeti's James–Hopf map; `Sq²` with the Adem relation `Sq²Sq² = Sq³Sq¹` on a complex with three cells. The spike decides |
+| 3b | **A Gysin sequence for a fibration with a rational sphere as fibre** | T4, Serre's rational theorem: three families (`serre_rational_unstable_zero`, `_q`, `serre_rational_stable_zero`) | The second page of TauCeti's spectral sequence beyond the bottom row; to be surveyed again |
+| 3c | **Bott periodicity of `U`** | `su_stable_z`, `su_stable_zero`, ten cells of `SU(n)`; the real case (six statements, ten cells) is a second theory | Larger than 3a and 3b together; only if TauCeti moves there |
+| 3d | **V4, V5**: `𝔾ₘ^{∧q}` and the simplicial circle | four motivic families, the first motivic values beyond `𝔾ₘ` | The `𝔸¹`-invariance of a sheafified quotient, and `H¹_Nis(U, ℤ) = 0`; a design page first |
+
+Recommended: 3a.
+
+### Phase 4: what is stated is what the literature means
+
+- **A completion of the sphere exists in our `SH(k)`** (L). Until then the 65 statements about it would be empty if none existed.
+- **Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean** (M to L): the definitions of `E₇` and `E₈` contain formulas that are checked numerically only.
+- 2c serves this phase for `G₂`.
+
+### Phase 5: towards mathlib and TauCeti (prepared only; nothing leaves without you)
+
+The general files of this track, to be listed in `lean-upstream.md` with what each would need: cubes compressed relative to the boundary
+(`CubeCompression.lean`), lifting in fibres (`FibreLifting.lean`), the splitting for spheres with a multiplication, the first stem, the coverings
+`Sp(2) → SO(5)` and `Sp(1) → SO(3)` on matrices, the Bott map of `SU(2)`, the completion by its universal property. The open points of
+`lean-refactoring.md` (§7.2, §7.3, §7.5) belong here.
+
+### Not planned
+
+- T7, the half on `p`-local vanishing: no cell of the atlas is such a statement.
+- T8 (Freudenthal for `n`-connected spaces, Blakers–Massey): no statement of the atlas needs it. Only if it is wanted for TauCeti.
+- The image of `J`, the values with `K^MW`, the stems from 3 on: as under "Not reachable" below.
+
+### Order
+
+Phase 0, then phase 1 (1a, 1g, 1b, 1f, the M items of 1e, 1d with 2b, then 1c), then phase 2 (2a, 2c, 2d), then the spike of 3a. Phases 4 and 5 where a step of
+theirs is cheap next to another one (2c for `G₂`), otherwise after phase 3. A full check and a report after each phase; push and deploy only on your word.
+
+## Report on the ten milestones (2026-12-18)
 
 Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -43,7 +149,7 @@ Every proof below builds with `lake build` and depends only on `propext`, `Class
   Three of them (`π₁` of `E₆`, `E₇`, `E₈` at 2) need `π₁` of a topological group to be commutative, which is proved (`TopologicalGroupPi.lean`).
   The definitions of `E₇` and `E₈` contain transcribed formulas; `lean/numerics/yokota_check.py` checks them numerically (below, Decisions).
 
-**Open:**
+**Open** (what of it is planned is in the plan above):
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
 - T6: `π₄(SU(3)) = 0`, `π₅(SU(3)) ≅ ℤ`, `π₄(SO(6)) = 0` and `π₅(SO(6)) ≅ ℤ` are proved (above). Not proved: the cells that need the second stem (below). T8, T9: not started.
