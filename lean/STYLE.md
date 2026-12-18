@@ -141,7 +141,7 @@ uv run python scripts/argument_page.py AtlasOfSpheres.ClassicalUnstable.serre_st
 
 A package is done when the page of each statement it proved was read from top to bottom and can be followed, and no
 declaration on it is without a sentence. What the files on the proof paths owe to this page, area by area (the second
-command runs mathlib's linters over every file and takes long the first time; it keeps its results by file):
+command runs mathlib's linters over every file on the paths, a few minutes the first time; it keeps its results by file):
 
 ```bash
 uv run python scripts/lean_debt.py export
