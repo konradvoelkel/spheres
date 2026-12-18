@@ -61,6 +61,13 @@ around every point (`Subgroup.localSectionTrivializationOfCosetFibers`).
   `U(n)`, and a Serre fibration.
 * `TauCeti.isNConnected_unitaryOneBlockSucc`: the block embedding is `m`-connected for
   `m + 2 ≤ d (n + 1)`.
+* `TauCeti.exists_trivialization_unitaryFirstColumn_comp`,
+  `TauCeti.unitaryFirstColumn_comp_mem_serreFibrations`,
+  `TauCeti.isNConnected_subtype_of_unitaryFirstColumn_comp`: the same three statements for a
+  topological group `G` with a continuous homomorphism to `U(n + 1)`, the orbit map `g ↦ g e₀` and
+  the stabilizer `H` of `e₀`, if the orbit map is surjective and has a continuous section near
+  `e₀`. The unitary group is the case `G = U(n + 1)`; the special unitary groups and the
+  exceptional groups acting on spheres are others.
 
 ## Generality
 
@@ -100,7 +107,9 @@ open Matrix Metric MulOpposite Set Topology
 
 namespace TauCeti
 
-variable {K : Type*} [NormedDivisionRing K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
+universe u
+
+variable {K : Type u} [NormedDivisionRing K] [StarRing K] [NormedAlgebra ℝ K] [StarNormSqClass K]
 
 /-! ### Householder matrices -/
 
@@ -481,26 +490,157 @@ theorem surjective_unitaryFirstColumn : Function.Surjective (unitaryFirstColumn 
   · obtain ⟨U, -, -, hU, s, -, hs⟩ := exists_unitaryFirstColumn_localSection K n
     exact ⟨s x, hs x (hU x hx)⟩
 
+end LocalSection
+
+/-! ### Groups acting on the sphere through the unitary group -/
+
+section Orbit
+
+variable {n : ℕ} {G : Type*} [Group G]
+  {ι : G →* unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)} {H : Subgroup G}
+
+/-- The fibres of the orbit map `g ↦ ι(g) e₀` are the left cosets of the stabilizer of `e₀`. -/
+theorem unitaryFirstColumn_comp_eq_iff
+    (hH : ∀ g, g ∈ H ↔ (ι g).val *ᵥ Pi.single 0 1 = Pi.single 0 1) (a b : G) :
+    (unitaryFirstColumn K n ∘ ι) a = (unitaryFirstColumn K n ∘ ι) b ↔ a⁻¹ * b ∈ H := by
+  rw [Function.comp_apply, Function.comp_apply, unitaryFirstColumn_eq_unitaryFirstColumn_iff,
+    Matrix.mem_range_unitaryOneBlockSucc_iff, hH, map_mul, map_inv]
+
+variable [TopologicalSpace G] [IsTopologicalGroup G]
+
+/-- **The orbit map of a group acting on the sphere through `U(n + 1)` is locally trivial.** Let
+`ι : G → U(n + 1)` be a continuous homomorphism of a topological group and `H` the stabilizer of
+`e₀`. If the orbit map `g ↦ ι(g) e₀` to the unit sphere of `Kⁿ⁺¹` is surjective and has a
+continuous section on an open neighbourhood of `e₀`, then it has a local trivialization with fibre
+`H` around every point: the section is carried to a neighbourhood of `ι(g) e₀` by the
+homeomorphism `x ↦ ι(g) x`. -/
+theorem exists_trivialization_unitaryFirstColumn_comp (hι : Continuous ι)
+    (hH : ∀ g, g ∈ H ↔ (ι g).val *ᵥ Pi.single 0 1 = Pi.single 0 1)
+    (hsurj : Function.Surjective (unitaryFirstColumn K n ∘ ι))
+    (hsec : ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
+      IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧
+      ∃ s : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 → G,
+        ContinuousOn s U ∧ ∀ x ∈ U, unitaryFirstColumn K n (ι (s x)) = x)
+    (b : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
+    ∃ e : Bundle.Trivialization H (unitaryFirstColumn K n ∘ ι), b ∈ e.baseSet := by
+  obtain ⟨g, rfl⟩ := hsurj b
+  obtain ⟨U, hU, h1, s, hs, hsec⟩ := hsec
+  let t := unitarySphereHomeomorph (ι g)⁻¹
+  refine ⟨Subgroup.localSectionTrivializationOfCosetFibers H
+    ((continuous_unitaryFirstColumn K n).comp hι) (unitaryFirstColumn_comp_eq_iff hH) (t ⁻¹' U)
+    (hU.preimage t.continuous) (fun x ↦ g * s (t x))
+    (continuousOn_const.mul (hs.comp t.continuous.continuousOn fun _ hx ↦ hx))
+    fun x hx ↦ by
+      rw [Function.comp_apply, map_mul, unitaryFirstColumn_mul, hsec _ hx,
+        unitarySphereHomeomorph_apply_inv_apply], ?_⟩
+  rw [Subgroup.localSectionTrivializationOfCosetFibers_baseSet, Set.mem_preimage,
+    Function.comp_apply]
+  change unitarySphereHomeomorph (ι g)⁻¹ (unitaryFirstColumn K n (ι g)) ∈ U
+  rwa [← unitaryFirstColumn_mul, inv_mul_cancel]
+
+end Orbit
+
+section OrbitFibration
+
+variable {n : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  {ι : G →* unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)} {H : Subgroup G}
+
+/-- **The orbit map of a group acting on the sphere through `U(n + 1)` is a Serre fibration**, if
+it is surjective and has a continuous section near `e₀`. -/
+theorem unitaryFirstColumn_comp_mem_serreFibrations (hι : Continuous ι)
+    (hH : ∀ g, g ∈ H ↔ (ι g).val *ᵥ Pi.single 0 1 = Pi.single 0 1)
+    (hsurj : Function.Surjective (unitaryFirstColumn K n ∘ ι))
+    (hsec : ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
+      IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧
+      ∃ s : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 → G,
+        ContinuousOn s U ∧ ∀ x ∈ U, unitaryFirstColumn K n (ι (s x)) = x) :
+    TopCat.serreFibrations
+      (_root_.TopCat.ofHom
+        ⟨unitaryFirstColumn K n ∘ ι, (continuous_unitaryFirstColumn K n).comp hι⟩ :
+        _root_.TopCat.of G ⟶ _root_.TopCat.of (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1)) :=
+  TopCat.mem_serreFibrations_of_exists_trivialization
+    (exists_trivialization_unitaryFirstColumn_comp hι hH hsurj hsec)
+
+omit [StarRing K] [StarNormSqClass K] in
+variable (K) in
+/-- The real dimension of `Kⁿ` is `n` times that of `K`. -/
+theorem finrank_piLp_fin [FiniteDimensional ℝ K] (n : ℕ) :
+    Module.finrank ℝ (PiLp 2 fun _ : Fin n ↦ K) = n * Module.finrank ℝ K := by
+  rw [(WithLp.linearEquiv 2 ℝ (Fin n → K)).finrank_eq, Module.finrank_pi_fintype, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+
+omit [StarRing K] [StarNormSqClass K] in
+variable (K) in
+/-- **The unit sphere of `Kⁿ⁺¹` is `(d (n + 1) - 2)`-connected**, with `d` the real dimension of
+`K`: its homotopy groups vanish in the degrees `k` with `k + 2 ≤ d (n + 1)`. -/
+theorem subsingleton_homotopyGroup_sphere_piLp_fin [FiniteDimensional ℝ K] {n : ℕ} {N : Type*}
+    (hN : Nat.card N + 2 ≤ (n + 1) * Module.finrank ℝ K)
+    (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
+    Subsingleton (HomotopyGroup N (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) x) :=
+  subsingleton_homotopyGroup_sphere_of_lt (n := (n + 1) * Module.finrank ℝ K - 1)
+    (by rw [finrank_piLp_fin]; omega) (by omega) x
+
+/-- **The stabilizer of `e₀` in a group acting on the sphere is as connected as the sphere
+allows.** Let `ι : G → U(n + 1)` be a continuous homomorphism whose orbit map `g ↦ ι(g) e₀` is
+surjective with a continuous section near `e₀`, and `H` the stabilizer of `e₀`. Then the inclusion
+`H → G` is `m`-connected for `m + 2 ≤ d (n + 1)`, with `d` the real dimension of `K`: it is the
+inclusion of the fibre of a Serre fibration over a sphere of dimension `d (n + 1) - 1`. -/
+theorem isNConnected_subtype_of_unitaryFirstColumn_comp [FiniteDimensional ℝ K]
+    (hι : Continuous ι) (hH : ∀ g, g ∈ H ↔ (ι g).val *ᵥ Pi.single 0 1 = Pi.single 0 1)
+    (hsurj : Function.Surjective (unitaryFirstColumn K n ∘ ι))
+    (hsec : ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
+      IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧
+      ∃ s : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 → G,
+        ContinuousOn s U ∧ ∀ x ∈ U, unitaryFirstColumn K n (ι (s x)) = x)
+    {m : ℕ} (hm : m + 2 ≤ (n + 1) * Module.finrank ℝ K) :
+    (⟨H.subtype, continuous_subtypeVal⟩ : C(H, G)).IsNConnected m := by
+  let p : _root_.TopCat.of G ⟶ _root_.TopCat.of (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :=
+    _root_.TopCat.ofHom ⟨unitaryFirstColumn K n ∘ ι, (continuous_unitaryFirstColumn K n).comp hι⟩
+  have hfib : (p.fiberι ((unitaryFirstColumn K n ∘ ι) 1)).hom.IsNConnected m :=
+    TopCat.isNConnected_fiberι_of_mem_serreFibrations
+      (unitaryFirstColumn_comp_mem_serreFibrations hι hH hsurj hsec) fun k hk ↦
+        subsingleton_homotopyGroup_sphere_piLp_fin K (by rw [Nat.card_fin]; omega) _
+  let φ : H ≃ₜ (unitaryFirstColumn K n ∘ ι) ⁻¹' {(unitaryFirstColumn K n ∘ ι) 1} :=
+    (Homeomorph.refl G).subtype fun g ↦ by
+      rw [Set.mem_preimage, Set.mem_singleton_iff, unitaryFirstColumn_comp_eq_iff hH, mul_one,
+        inv_mem_iff]
+      rfl
+  convert hfib.comp (φ.toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m) using 1
+  ext h : 1
+  exact (TopCat.Hom.fiberι_apply p _ (φ h)).symm
+
+end OrbitFibration
+
+/-! ### The unitary group itself -/
+
+section Unitary
+
+variable {n : ℕ}
+
+omit [NormedAlgebra ℝ K] [StarNormSqClass K] in
+private theorem mem_range_iff_id (g : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
+    g ∈ (Matrix.unitaryOneBlockSucc K n).range ↔
+      (MonoidHom.id _ g).val *ᵥ Pi.single 0 1 = Pi.single 0 1 :=
+  Matrix.mem_range_unitaryOneBlockSucc_iff
+
+private theorem exists_localSection_id :
+    ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
+      IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧
+      ∃ s : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 →
+          unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K),
+        ContinuousOn s U ∧ ∀ x ∈ U, unitaryFirstColumn K n (MonoidHom.id _ (s x)) = x :=
+  let ⟨U, hU, h1, _, s, hs, hsec⟩ := exists_unitaryFirstColumn_localSection K n
+  ⟨U, hU, h1, s, hs, hsec⟩
+
 /-- **The first column is locally trivial**: around every point of the sphere the map
 `U(n + 1) → S(Kⁿ⁺¹)` has a local trivialization with fibre `U(n)`. -/
 theorem exists_trivialization_unitaryFirstColumn
     (b : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
     ∃ e : Bundle.Trivialization (unitary (Matrix (Fin n) (Fin n) K)) (unitaryFirstColumn K n),
-      b ∈ e.baseSet := by
-  obtain ⟨g, rfl⟩ := surjective_unitaryFirstColumn K n b
-  obtain ⟨U, hU, h1, -, s, hs, hsec⟩ := exists_unitaryFirstColumn_localSection K n
-  let t := unitarySphereHomeomorph (g⁻¹)
-  let e := Subgroup.localSectionTrivializationOfCosetFibers
-    (Matrix.unitaryOneBlockSucc K n).range (continuous_unitaryFirstColumn K n)
-    (fun _ _ ↦ unitaryFirstColumn_eq_unitaryFirstColumn_iff) (t ⁻¹' U)
-    (hU.preimage t.continuous) (fun x ↦ g * s (t x))
-    (continuousOn_const.mul (hs.comp t.continuous.continuousOn fun _ hx ↦ hx))
-    fun x hx ↦ by
-      rw [unitaryFirstColumn_mul, hsec _ hx, unitarySphereHomeomorph_apply_inv_apply]
-  refine ⟨e.transFiberHomeomorph (Matrix.unitaryOneBlockSuccEquivRange K n).symm.toHomeomorph, ?_⟩
-  simp only [Bundle.Trivialization.transFiberHomeomorph, e,
-    Subgroup.localSectionTrivializationOfCosetFibers_baseSet, Set.mem_preimage, t]
-  rwa [← unitaryFirstColumn_mul, inv_mul_cancel]
+      b ∈ e.baseSet :=
+  let ⟨e, he⟩ := exists_trivialization_unitaryFirstColumn_comp continuous_id mem_range_iff_id
+    (surjective_unitaryFirstColumn K n) exists_localSection_id b
+  ⟨e.transFiberHomeomorph (Matrix.unitaryOneBlockSuccEquivRange K n).symm.toHomeomorph, he⟩
 
 variable (K n) in
 /-- **The first column `U(n + 1) → S(Kⁿ⁺¹)` is a Serre fibration**: it is locally trivial with
@@ -512,56 +652,23 @@ theorem unitaryFirstColumn_mem_serreFibrations :
           _root_.TopCat.of (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1)) :=
   TopCat.mem_serreFibrations_of_exists_trivialization exists_trivialization_unitaryFirstColumn
 
-end LocalSection
-
-/-! ### Connectivity of the block embedding -/
-
-section Connectivity
-
-variable [FiniteDimensional ℝ K]
-
-omit [StarRing K] [StarNormSqClass K] in
-variable (K) in
-/-- The real dimension of `Kⁿ` is `n` times that of `K`. -/
-theorem finrank_piLp_fin (n : ℕ) :
-    Module.finrank ℝ (PiLp 2 fun _ : Fin n ↦ K) = n * Module.finrank ℝ K := by
-  rw [(WithLp.linearEquiv 2 ℝ (Fin n → K)).finrank_eq, Module.finrank_pi_fintype, Finset.sum_const,
-    Finset.card_univ, Fintype.card_fin, smul_eq_mul]
-
-omit [StarRing K] [StarNormSqClass K] in
-variable (K) in
-/-- **The unit sphere of `Kⁿ⁺¹` is `(d (n + 1) - 2)`-connected**, with `d` the real dimension of
-`K`: its homotopy groups vanish in the degrees `k` with `k + 2 ≤ d (n + 1)`. -/
-theorem subsingleton_homotopyGroup_sphere_piLp_fin {n : ℕ} {N : Type*}
-    (hN : Nat.card N + 2 ≤ (n + 1) * Module.finrank ℝ K)
-    (x : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
-    Subsingleton (HomotopyGroup N (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) x) :=
-  subsingleton_homotopyGroup_sphere_of_lt (n := (n + 1) * Module.finrank ℝ K - 1)
-    (by rw [finrank_piLp_fin]; omega) (by omega) x
-
 variable (K) in
 /-- **The block embedding `U(n) → U(n + 1)`, `B ↦ diag(1, B)`, is `(d (n + 1) - 2)`-connected**,
 with `d` the real dimension of `K`: it is the inclusion of the fibre of the first column, a Serre
 fibration over a sphere of dimension `d (n + 1) - 1`. So it is bijective on `π_k` for
 `k + 2 < d (n + 1)` and onto for `k + 2 = d (n + 1)`. -/
-theorem isNConnected_unitaryOneBlockSucc (n : ℕ) {m : ℕ}
+theorem isNConnected_unitaryOneBlockSucc [FiniteDimensional ℝ K] (n : ℕ) {m : ℕ}
     (hm : m + 2 ≤ (n + 1) * Module.finrank ℝ K) :
     (⟨Matrix.unitaryOneBlockSucc K n, Matrix.continuous_unitaryOneBlockSucc⟩ :
       C(unitary (Matrix (Fin n) (Fin n) K),
         unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K))).IsNConnected m := by
-  let p : _root_.TopCat.of (unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) ⟶
-      _root_.TopCat.of (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :=
-    _root_.TopCat.ofHom ⟨unitaryFirstColumn K n, continuous_unitaryFirstColumn K n⟩
-  have hfib : (p.fiberι (unitaryFirstColumn K n 1)).hom.IsNConnected m :=
-    TopCat.isNConnected_fiberι_of_mem_serreFibrations
-      (unitaryFirstColumn_mem_serreFibrations K n) fun k hk ↦
-        subsingleton_homotopyGroup_sphere_piLp_fin K (by rw [Nat.card_fin]; omega) _
-  let φ := unitaryFirstColumnFiberHomeomorph K n
-  convert hfib.comp (φ.toHomotopyEquiv.isWeakHomotopyEquivalence.isNConnected m) using 1
+  convert (isNConnected_subtype_of_unitaryFirstColumn_comp continuous_id mem_range_iff_id
+    (surjective_unitaryFirstColumn K n) exists_localSection_id hm).comp
+    ((Matrix.unitaryOneBlockSuccEquivRange K n).toHomeomorph.toHomotopyEquiv
+      |>.isWeakHomotopyEquivalence.isNConnected m) using 1
   ext B : 1
-  exact (coe_unitaryFirstColumnFiberHomeomorph_apply B).symm.trans
-    (TopCat.Hom.fiberι_apply p _ (φ B)).symm
+  exact (Matrix.coe_unitaryOneBlockSuccEquivRange_apply B).symm
 
-end Connectivity
+end Unitary
 
 end TauCeti
