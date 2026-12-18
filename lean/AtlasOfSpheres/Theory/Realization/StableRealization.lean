@@ -11,22 +11,38 @@ The atlas map `complex_stable` (`complexStable`): the homomorphism `π_{s,w}(�
 sections over `ℂ` of the stable homotopy sheaf (`motivicStablePi`, the colimit of the sheaves
 `π_{s+2M,w+M}(S^{2M,M})` along the `ℙ¹`-suspension) to the classical stable stem.
 
-* A class of `π_{s+2M,w+M}(S^{2M,M})(ℂ)` goes to the class in `π_{s+2M}(S^{2M})` of its map on
-  complex points (`sphereVal`), as for the unstable map `complexUnstable`, and then to the stable
-  stem.
-* **The `ℙ¹`-suspension goes to the twofold suspension** (`sphereVal_suspension`): the simplicial
-  suspension and the `𝔾ₘ`-suspension are smash products with a circle on complex points
-  (`SphereSuspension.lean`), and these are TauCeti's suspension when the new coordinates of the cube
-  and of the sphere come last (`StableEval.lean`, `SmashSuspension.lean`). So the order of the
-  coordinates is chosen along the sequence (`cubeOrder`, `sphereOrder`).
-* The sections over `ℂ` commute with the colimit of sheaves, and those of the sheaf of a presheaf
-  are its value (`BaseSections.lean`), so compatible homomorphisms on the presheaves are a
-  homomorphism on the sections of the colimit (`colimSectionsHom`, `colimSectionsHom_ι`).
+## Main definitions and results
 
-Because of the order of the coordinates, the map on a term agrees with `complexUnstable` followed by
-the stabilization only up to a sign that depends on the degrees; that comparison is not formalized.
-Not formalized either: the realization as a functor on `SH(ℂ)`, and that this map is the one it
-induces.
+* `stableTerm`: a class of `π_{s+2M,w+M}(S^{2M,M})(ℂ)` goes to the class in `π_{s+2M}(S^{2M})` of
+  its map on complex points (`sphereVal`, the map behind the unstable `complexUnstable` too), and
+  then to the stable stem.
+* `stableTerm_step`: **the `ℙ¹`-suspension goes to the twofold suspension**
+  (`sphereVal_suspension`, `SphereValue.lean`): the simplicial suspension and the `𝔾ₘ`-suspension
+  are smash products with a circle on complex points (`SphereSuspension.lean`), and these are
+  TauCeti's suspension when the new coordinates of the cube and of the sphere come last
+  (`StableEval.lean`, `SmashSuspension.lean`). So the order of the coordinates is chosen along the
+  sequence (`cubeOrder`, `sphereOrder`), starting from the block order.
+* `colimSectionsHom`, `colimSectionsHom_ι`: the sections over `ℂ` commute with the colimit of
+  sheaves, and those of the sheaf of a presheaf are its value (`BaseSections.lean`), so compatible
+  homomorphisms on the presheaves are a homomorphism on the sections of the colimit.
+* `complexStable`, `complexStable_ι`: the map, and its value on a term.
+* `stableTerm_zero`, `complexStable_ι_zero`: **on the first term of the sequence, stable complex
+  realization is unstable complex realization followed by the stabilization**, with no sign: the
+  two maps use the same identifications (the list is in `RealizationMaps.lean`).
+
+## Not formalized
+
+The comparison with `complexUnstable` on the later terms and for a sphere off the diagonal
+`S^{2M,M}`: there the stable map orders the coordinates along the sequence and the unstable map in
+blocks, and the motivic stabilization (`MotivicStabilization.lean`) fixes an order of the
+suspensions; the three differ by permutations of the coordinates. Not formalized either: the
+realization as a functor on `SH(ℂ)`, and that this map is the one it induces.
+
+## Generality
+
+`abSectionsLift` and `colimSectionsHom` are statements about a sequence of presheaves of groups over
+a Henselian local ring. The terms (`stableTerm`, `stableLeg`) are defined for any realization
+functor with a map of the points of `𝔾ₘ` to the circle; only `complexStable` fixes `ℂ`.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry
@@ -109,40 +125,16 @@ section Terms
 variable {S : Scheme.{0}} {R : Realization S Unit} {ε c : Bool} {l : R.GmLoop ε} (G : GmSphere l c)
   {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- The map of the homotopy presheaf of a motivic sphere, at a fixed point, to the homotopy group of
-the sphere, for an order of the coordinates of the cube and of the sphere. -/
-def sphereVal (d q n w : ℕ) {i k : ℕ} (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
-    (β : Fin q ⊕ Fin d ≃ Fin k) :
-    (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U) →* SpherePi k (i + 1) :=
-  (cubeVal ε c cb β).comp (spherePi G x hx d q n w)
-
-/-- **The `ℙ¹`-suspension goes to the twofold suspension**, with the new coordinates last. -/
-theorem sphereVal_suspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
-    (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
-    (a : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U)) :
-    sphereVal G x hx (d + 1) (q + 1) (n + 1) (w + 1) (stepIndex 1 0 (stepIndex 0 1 cb))
-        (stepIndex 0 1 (stepIndex 1 0 β))
-        (((motivicSuspension (sphereStructureMap S d q) n w).app (op U)).hom a) =
-      sphereSuspensionHom (k + 1) (i + 1)
-        (sphereSuspensionHom k i (sphereVal G x hx d q n w cb β a)) := by
-  have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (motivicSuspension_sphereStructureMap
-    (S := S) d q n w)
-  refine (congrArg (fun b ↦ cubeVal ε c _ _ (spherePi G x hx (d + 1) (q + 1) (n + 1) (w + 1) b))
-    h).trans ?_
-  refine (congrArg _ (spherePi_gmSuspension G x hx (d + 1) q (n + 1) w _)).trans ?_
-  refine (cubeVal_sign ε c G (stepIndex 0 1 cb) (stepIndex 1 0 β) _).trans ?_
-  refine congrArg (sphereSuspensionHom (k + 1) (i + 1)) ?_
-  refine (congrArg _ (spherePi_circleSuspension G x hx d q n w a)).trans ?_
-  exact cubeVal_circle ε c cb β _
-
-/-- The order of the coordinates of the cube in the terms of the sequence. -/
+/-- The order of the coordinates of the cube in the terms of the sequence: the block order at the
+first term, and each `ℙ¹`-suspension adds its simplicial and then its loop coordinate at the end. -/
 def cubeOrder (m w : ℕ) : (n : ℕ) → Fin (m + n + 1) ⊕ Fin (w + n) ≃ Fin (m + w + 2 * n + 1)
-  | 0 => finSumFinEquiv.trans (finCongr (by omega))
+  | 0 => blockIndex (by omega)
   | n + 1 => stepIndex 1 0 (stepIndex 0 1 (cubeOrder m w n))
 
-/-- The order of the coordinates of the sphere in the terms of the sequence. -/
+/-- The order of the coordinates of the sphere in the terms of the sequence: the block order at the
+first term, and each `ℙ¹`-suspension adds its trivial and then its sign coordinate at the end. -/
 def sphereOrder (N : ℕ) : (n : ℕ) → Fin (N + n) ⊕ Fin (N + n) ≃ Fin (2 * N + 2 * n)
-  | 0 => finSumFinEquiv.trans (finCongr (by omega))
+  | 0 => blockIndex (by omega)
   | n + 1 => stepIndex 0 1 (stepIndex 1 0 (sphereOrder N n))
 
 lemma stabClassical_suspension {k i : ℕ} [NeZero k] (hk : 2 ≤ k) (hi : 1 ≤ i) (s : ℤ)
@@ -157,6 +149,16 @@ def stableTerm (N m w : ℕ) (s : ℤ) (n : ℕ) :
     ((stablePiSequence S N m w).obj n).obj (op U) →* Multiplicative (StableStem s) :=
   (AddMonoidHom.toMultiplicativeRight (stabClassical (2 * N + 2 * n) (m + w + 2 * n + 1) s)).comp
     (sphereVal G x hx (N + n) (N + n) (m + n) (w + n) (cubeOrder m w n) (sphereOrder N n))
+
+/-- **On the first term of the sequence the stable map is the unstable map followed by the
+stabilization**: the same map on the points, in the same (block) orders of the coordinates of the
+cube and of the sphere. -/
+theorem stableTerm_zero (N m w : ℕ) (s : ℤ) :
+    stableTerm G x hx N m w s 0 =
+      (AddMonoidHom.toMultiplicativeRight (stabClassical (2 * N) (m + w + 1) s)).comp
+        (sphereVal G x hx N N m w (blockIndex (Nat.add_right_comm m 1 w))
+          (blockIndex (two_mul N).symm)) :=
+  rfl
 
 lemma stableTerm_step (N m w : ℕ) (s : ℤ) (n : ℕ) (hN : 1 ≤ N + n) (hm : 1 ≤ m)
     (hs : s = ((m + w + 1 : ℕ) : ℤ) - (2 * N : ℕ))
@@ -223,6 +225,18 @@ theorem complexStable_ι (s w : ℤ) (n : ℕ) (hn : 1 ≤ stablePiStart s w + n
   refine Eq.trans ?_ (congrArg (fun f ↦ (abSectionsLift (A := StableStem s) (.of ℂ) _ f).hom x) h)
   exact colimSectionsHom_ι (A := StableStem s) (.of ℂ) _ _ (fun n ↦ stableLeg_step _ _ _ _ _ _ _ n
     (one_le_stablePiDegree s w) (stablePi_stem s w)) n x
+
+/-- **Stable complex realization on the first term of its sequence is unstable complex
+realization followed by the stabilization** `π_{m+1+w}(S^{2N}) ⟶ π^s_s`, when the first sphere
+`S^{2N,N}` has positive dimension. No sign: the two maps use the same identifications. -/
+theorem complexStable_ι_zero (s w : ℤ) (hN : 1 ≤ stablePiStart s w) (x) :
+    complexStable s w (((baseSections (.of ℂ) AddCommGrpCat.{0}).map
+      (motivicStablePi.ι (Spec (.of ℂ)) s w 0)).hom x) =
+        (abSectionsLift (.of ℂ) _ ((AddMonoidHom.toMultiplicativeRight
+          (stabClassical (2 * stablePiStart s w) (stablePiDegree s w + stablePiWeight s w + 1)
+            s)).comp (complexPiHom (stablePiStart s w) (stablePiStart s w) (stablePiDegree s w)
+              (stablePiWeight s w) (Nat.add_right_comm _ 1 _) (two_mul _).symm))).hom x :=
+  complexStable_ι s w 0 hN x
 
 end AtlasOfSpheres
 

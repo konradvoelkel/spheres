@@ -1,12 +1,36 @@
 import AtlasOfSpheres.Theory.Realization.RealizationLoops
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
-import TauCeti.AlgebraicTopology.Homotopy.SingularSet
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.Homotopy.SingularSetReverse
 
 /-!
 # The motivic homotopy presheaves under a realization functor
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+## Main definitions
+
+* `Realization.piMap`: the map `π_{n+1+w,w}(X) ⟶ π_{n+1} Map(T(-), Ω^w K)` of the motivic homotopy
+  presheaves that a map of pointed spaces `X ⟶ Map(T(-), K)` induces; `𝔾ₘ`-loops go to loops
+  (`Realization.loopStep`, `Realization.loopIter`).
+* `Realization.piGrpToFix`: the simplicial homotopy groups of `Map(T(U), K)` to the homotopy groups
+  of the fixed points of `K`, by evaluation at a fixed point of `T(U)`.
+
+## The orientation
+
+`piGrpToFix` is where a simplicial homotopy class becomes a class of maps of the cube, and it is the
+only such place on the way of a realization map. It uses
+`TopCat.toSSetPiMulEquivHomotopyGroupReverse`: TauCeti's comparison followed by the reversal
+`t ↦ (1 - tₙ, …, 1 - t₀)` of the cube. This is a homomorphism in every degree, and with it the
+simplicial suspension is the suspension in the last coordinate of the cube
+(`Realization.piGrpToFix_pairPi`, `RealizationSuspension.lean`). Until 2026-12-18 `piGrpToFix` had
+values in the opposite group, and the unstable and the stable maps left it in two different ways;
+`RealizationMaps.lean` has the list.
+
+## Generality
+
+Any realization functor `R` on smooth schemes of finite type over a base, any pointed space `K` with
+a self-map (`EqSpace`), every degree.
 -/
 
 universe u
@@ -63,13 +87,14 @@ def evalFix (K : EqSpace.{u}) {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U (
 
 variable (R) in
 /-- **The homotopy groups of `Map(T(U), K)` go to those of the fixed points of `K`**, by evaluation
-at a fixed point of `T(U)`. The order of the products is reversed, as in TauCeti's comparison of the
-simplicial with the topological homotopy groups. -/
+at a fixed point of `T(U)`: a homomorphism in every degree. The simplicial homotopy groups are read
+on the cube by `TopCat.toSSetPiMulEquivHomotopyGroupReverse`, TauCeti's comparison followed by the
+reversal of the cube; every realization map of the atlas, unstable or stable, goes through this one
+identification. -/
 def piGrpToFix (K : EqSpace.{u}) {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
     (n : ℕ) :
-    (piGrp (R.space K) n).obj (op U) →*
-      (HomotopyGroup (Fin (n + 1)) K.Fix K.fixPt)ᵐᵒᵖ :=
-  (TopCat.toSSetPiMulEquivHomotopyGroupMulOpposite K.Fix K.fixPt n).toMonoidHom.comp
+    (piGrp (R.space K) n).obj (op U) →* HomotopyGroup (Fin (n + 1)) K.Fix K.fixPt :=
+  (TopCat.toSSetPiMulEquivHomotopyGroupReverse K.Fix K.fixPt n).toMonoidHom.comp
     (SSet.KanComplex.π.mapHom (TopCat.toSSet.map (R.evalFix K x hx)) rfl)
 
 end Realization

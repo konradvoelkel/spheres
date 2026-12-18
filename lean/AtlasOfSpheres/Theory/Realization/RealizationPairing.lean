@@ -7,6 +7,21 @@ import TauCeti.Topology.Homotopy.MappingPath.Exact
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+A pairing `C × K → K'` of spaces, based in each variable, and a loop in `C` give a map
+`π_{n+1} → π_{n+2}` on the mapping presheaves of a realization functor (`Realization.pairPi`): the
+simplicial suspension along the loop. On the cube it is the product with the reversed loop in the
+first coordinate (`firstProd`, `Realization.topPi_pairPi`), and it commutes with the passage from
+`𝔾ₘ`-loops to loops (`Realization.gmLoopsIterMap_pairPi_loopIter`). `reverse_firstProd`: on the
+reversed cube (`HomotopyGroup.reverse`) the same map is the product with the loop itself in the last
+coordinate. This is why the realization maps read the simplicial classes on the reversed cube.
+
+## Generality
+
+`firstProd`, `firstProd_natural` and `reverse_firstProd` are statements about a continuous pairing
+`ν : C × M → M'` of topological spaces that is based in each variable and a loop in `C`; no
+realization functor and no sphere enters. The rest is for any realization functor over any base
+scheme and any pairing or family of maps of pointed spaces with a based self-map.
 -/
 
 universe u
@@ -49,6 +64,28 @@ lemma firstProd_natural (ν : C(C × M, M')) (hl : ∀ m, ν (c₀, m) = m₀')
   exact congrArg _ (GenLoop.ext _ _ fun t ↦ h _ _)
 
 end RevProd
+
+/-- **The reversal of the cube turns the product with a reversed loop in the first coordinate into
+the product with the loop in the last coordinate.** For a pairing `ν : C × M → M'` that is based in
+each variable and a loop `κ` in `C`: the class of `(t₀, t) ↦ ν (κ (1 - t₀), γ t)`, read on the
+reversed cube, is the class of `(t, s) ↦ ν (κ s, γ' t)`, with `γ'` the loop `γ` on the reversed
+cube. -/
+lemma reverse_firstProd {C : TopCat.{u}} {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M']
+    {c₀ : C} {m₀ : M} {m₀' : M'} (ν : C(C × M, M')) (hl : ∀ m, ν (c₀, m) = m₀')
+    (hr : ∀ c, ν (c, m₀) = m₀') (κ : C(I, C)) (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀)
+    (κ' : C(Fin 1 → I, C)) (hκ' : ∀ s ∈ Cube.boundary (Fin 1), κ' s = c₀)
+    (h : ∀ s, κ' s = κ (s 0)) (n : ℕ) (a : HomotopyGroup (Fin (n + 1)) M m₀) :
+    HomotopyGroup.reverse (firstProd ν hl hr (PtSSet.revCube κ)
+        (PtSSet.revCube_boundary κ h₀ h₁) n a) =
+      HomotopyGroup.congrMulEquiv finSumFinEquiv
+        (extProdHom ν hl hr κ' hκ' (HomotopyGroup.reverse a)) := by
+  induction a using Quotient.inductionOn with | h γ
+  refine (congrArg HomotopyGroup.reverse (HomotopyGroup.congrEquiv_mk _ _)).trans ?_
+  refine Eq.trans ?_ (HomotopyGroup.congrEquiv_mk _ _).symm
+  refine congrArg (Quotient.mk _) (GenLoop.ext _ _ fun t ↦ congrArg ν (Prod.ext ?_ ?_))
+  · refine Eq.trans ?_ (h _).symm
+    exact congrArg κ (unitInterval.symm_symm _)
+  · exact congrArg γ (funext fun i ↦ congrArg (fun j ↦ unitInterval.symm (t j)) (Fin.rev_succ i))
 
 /-- The comparison of homotopy groups is natural in based maps, for any name of the base point. -/
 lemma toSSetPiEquiv_map {X Y : TopCat.{u}} (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) {n : ℕ}
