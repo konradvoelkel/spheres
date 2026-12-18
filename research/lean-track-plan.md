@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 117 statements):
+**Proved** (61 → 119 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -22,6 +22,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   stabilization is additive, so a group in the stable range is the stable stem; the unstable values were proved before (the equivariant degree, the two rows
   with a trivial target), the middle one sits at the edge of the range, where the stabilization is onto.
   With the first, the family `heller_ormsby_rational_c2_zero` (`π^{C₂}_{0,0} ⊗ ℚ ≅ ℚ ⊕ ℚ`).
+- Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
+  `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
 **Stated, not proved** (3,026 → 3,371 statements; 72 items of the atlas have none, 217 before):
 
@@ -34,9 +36,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
-- More cells of the stable `C₂` tables: every unstable value we have is used. The next ones (`π^{C₂}_{0,3}`, `π^{C₂}_{1,3}`, the rows with a trivial target)
-  need the boundary map of `EquivariantFibration.lean` identified with the underlying map: the obstruction to extending over the free cell is the underlying
-  class. Not started.
+- More cells of the stable `C₂` tables: the two of weight 3 without an extension problem are proved. The next ones with a trivial target
+  (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
+  `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
+  Not started.
 - `π₃` and `π₄` of `SO(5)`, `π₃` of `SO(6)` and `SO(7)` would follow from the values of `Sp(2)` by the covering `Sp(2) → SO(5)`, which is not defined
   (`spin_cover_sp_iso` has no statement for that reason).
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
@@ -135,6 +138,22 @@ base points and the group structures uniformly.
    `S^{p−q}` there, and the sign suspension does not change the fixed points while the fixed-point map of `S^{p+1,q+1}` is bijective below `p`.
 
 TauCeti's boundary map of a fibration is natural (`fibrationBoundary_map`), contrary to what the note below says; it was not needed.
+
+**The cells of weight 3, as built (2026-12-18).** For a target with trivial action, `π^{C₂}_{a,b}(S^{p,0})` is the cohomotopy of `S^{a-b} ∧ S^{bσ}/C₂`, a
+suspension of `RP^{b-1}`. The formalization does not form the quotient. It uses three facts:
+
+1. `Map_*(S^σ, Y)^{C₂}` is the homotopy fibre of `Y^{C₂} → Y` for any `C₂`-space `Y`: a based `C₂`-map on `S^σ` is a path from the base point to a fixed
+   point. The fibration of `EquivariantFibration.lean` for `b = 0` is this path fibration, and its boundary map is the inclusion of the fixed points,
+   read as a cube of loops with one coordinate reversed (`signBoundary_zero_mk`, by an explicit boundary lift `(s, t, u) ↦ α(s·u, t)`).
+2. `Map_*(S^{3σ}, X)^{C₂} = Map_*(S^σ, Ω^σ Ω^σ X)^{C₂}` (the adjunction of `EquivariantConjMaps.lean`, twice), and the fixed points of `Ω^σ W` are
+   `Map_*(S^σ, W)^{C₂}`, whose inclusion into `Ω^σ W` is the underlying map.
+3. For `W = Ω^σ X` with trivial action on `X`: the fixed points of `W` are contractible, so `π_*(Map_*(S^σ, W)^{C₂}) = π_*(Ω W)`; the underlying map
+   composed with this is `x ↦ x·(τx)⁻¹` (proved before, `underlying_signFiberMap`), and `τ` reverses the loops of `Ω^σ X`, so it is `x ↦ x²`.
+
+So the boundary map is the doubling on `π_*(X)`, and the exact sequence reads
+`π_{n+3}(X) →2→ π_{n+3}(X) → π_n(Map_*(S^{3σ}, X)^{C₂}) → π_{n+2}(X) →2→ π_{n+2}(X)`. The two cases without an extension problem are formalized
+(`EquivariantLoopFixed.lean`). The same three facts give the row `b` once the action of `τ` on `π_*(Ω^{(b-1)σ} X)` is known (the degree `(-1)^{b-1}` of
+`-1` on `S^{(b-1)σ}`, not formalized for `b ≥ 3`), with fixed points that are no longer contractible.
 
 **T5, the plan before (2026-12-18, read; superseded by the above).** `c2Stab` suspends `k` times trivially and `l` times by the sign and maps to the colimit
 over the `ρ`-suspensions. So the statement needs both suspensions bijective in the range, and the range closed under them.

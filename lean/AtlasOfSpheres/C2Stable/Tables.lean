@@ -48,7 +48,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_st
 theorem araki_iriye_low_stems.s0_w3 :
     Nonempty (C2StablePi 0 3 ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_three
 -- ATLAS-STUB-END: araki_iriye_low_stems.s0_w3
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s0_wm1  sha256:64a1503d9f7ed973
@@ -118,7 +118,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_low_st
 theorem araki_iriye_low_stems.s1_w3 :
     Nonempty (C2StablePi 1 3 ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_one_three
 -- ATLAS-STUB-END: araki_iriye_low_stems.s1_w3
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s1_w4  sha256:4be47d57a9e11609

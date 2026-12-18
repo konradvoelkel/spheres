@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: $\pi^{C_2}_{0,3}$ and $\pi^{C_2}_{1,3}$
+
+- Two more cells of the Araki–Iriye table are proved, 119 proofs in all: $\pi^{C_2}_{0,3}\cong\mathbb{Z}/2$ and $\pi^{C_2}_{1,3}\cong\mathbb{Z}/2$
+  (`EquivariantStableThree.lean`). For a $C_2$-space $Y$ the based $C_2$-maps $S^\sigma\to Y$ are the homotopy fibre of $Y^{C_2}\to Y$, and the boundary
+  map of that fibration is the inclusion of the fixed points (`EquivariantFixedBoundary.lean`). For $Y=\Omega^\sigma\Omega^\sigma S^p$ with $C_2$ acting
+  trivially on $S^p$ the fixed points have the homotopy groups of $\Omega^2S^p$ and the inclusion is the doubling, because $C_2$ reverses the loops of
+  $\Omega^\sigma S^p$ (`EquivariantLoopFixed.lean`): the free 3-cell of $S^{3\sigma}$ is attached by degree 2. So $\pi^{C_2}_{p,3}(S^{p,0})\cong\pi_p(S^p)/2$ and
+  $\pi^{C_2}_{p+1,3}(S^{p,0})\cong\pi_{p+1}(S^p)$ for $p\geq4$, both in the stable range of the suspension theorem.
+
 ## 2026-12-18 — Lean: the equivariant suspension theorem for $C_2$
 
 - Proved in Lean: `c2_freudenthal_iso` and `c2_freudenthal_edge`, 113 proofs in all. The stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,b-q}$ is
