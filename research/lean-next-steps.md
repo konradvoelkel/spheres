@@ -12,7 +12,8 @@ State (2026-12-18): 3,164 statements, all on definitions; 111 proved (51 classic
 >    needed* by the cheaper route; step 2 (fibrewise mapping-path space, sections extend over the cube, assembly; 600–900 lines, three files) is not started.
 >    Then F7 (Freudenthal for `n`-connected spaces) and F8 (Blakers–Massey); no atlas statement depends on them.
 > 2. **E5** (`c2_freudenthal_iso`, `c2_freudenthal_edge`): five lemma over the exact sequences down to `π₀`/`π₁`, now that E4b has the homomorphism
->    lemmas and `underlying` of the suspensions is known. L.
+>    lemmas and `underlying` of the suspensions is known. L. Since 2026-12-18 both statements are reduced to "the trivial and the sign suspension are bijective in
+>    the range, onto up to its edge" (`EquivariantStableRange.lean`); what these two need is in `lean-track-plan.md`, T5.
 > 3. **The two Adams rules** `j_so_injective/surjective` (`jHomStable`; compatibility of `jHom` with the block embeddings, sign choice is Konrad's, §7.2 of `lean-refactoring.md`).
 > 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
 > 5. 67 motivic atlas items still have no statement (M4 is built, 2026-12-18); the unproved statements are counted in `STATUS.md`.

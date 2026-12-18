@@ -153,7 +153,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean gaps (`research/archive/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 67 motivic items without a statement; the packages
   M5–M9 in `research/lean-next-steps.md` §3 are open, and of M4 the items that wait for `cd k ≤ 2` and for the rational Adams eigenspaces of K-theory.
 - [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E3, E4a, E4b and Freudenthal's theorem are done): the next C₂ statements
-  (§4, E5, which Freudenthal's theorem opens), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
+  (§4, E5, which Freudenthal's theorem opens; reduced to the two suspensions in `EquivariantStableRange.lean`, their bijectivity in the range is open), Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
