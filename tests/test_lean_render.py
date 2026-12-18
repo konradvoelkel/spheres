@@ -675,3 +675,14 @@ def test_the_argument_of_a_function_is_parenthesized_as_a_whole() -> None:
     )
     assert LT.lean_expr("adams_m(a*b)", names) == "adamsM (a * b) : ℤ"
     assert LT.paren_arg("(x)") == "(x)"
+
+
+def test_naive_milnor_witt_k_theory_of_a_ring_is_stated() -> None:
+    """`KMW_naive` is the degree-n part of the Milnor–Witt presentation over the base ring (MilnorWitt.lean)."""
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert (
+        "≃+ ↥(MilnorWittK.degree (IntLocalization r) (-w))"
+        in by["rondigs_z_p_zero_line"].statement
+    )
+    assert not [s for s in skipped if "KMW_naive" in s.reason]

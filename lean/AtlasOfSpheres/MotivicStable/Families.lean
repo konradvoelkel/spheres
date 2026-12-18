@@ -291,4 +291,14 @@ theorem wo_weight_zero_alg_closed_char_p (k : Type*) [Field k] [IsAlgClosed k] (
   sorry
 -- ATLAS-STUB-END: wo_weight_zero_alg_closed_char_p
 
+-- ATLAS-STUB-BEGIN: rondigs_z_p_zero_line  sha256:ee124684f56aaa07
+/-- Atlas family `rondigs_z_p_zero_line`: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
+Value: K^MW,naive_@{-w}. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_z_p_zero_line/ -/
+theorem rondigs_z_p_zero_line (r : ℕ) [Fact r.Prime] (hr : 5 < r) (w : ℤ) (h : w < 0) :
+    Nonempty ((StablePi (IntLocalization r) w w).sections ≃+ ↥(MilnorWittK.degree (IntLocalization r) (-w))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_z_p_zero_line
+
 end AtlasOfSpheres.MotivicStable

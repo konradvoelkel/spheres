@@ -16,7 +16,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,292 statements):
+**Stated, not proved** (3,026 → 3,293 statements):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
 - 244 statements of the exceptional atlas: `G₂`, `F₄`, `E₆` and `E₇` are defined (`ExceptionalGroups.lean`); `E₈` and the maps are not.
@@ -28,7 +28,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T5 (equivariant Freudenthal): the two statements are reduced to the two suspensions (`EquivariantStableRange.lean`), and the stabilization is proved bijective for `a < p`,
   where the fixed points decide; that the suspensions are bijective for `p ≤ a ≤ 2p − 2` is not started.
 - T6 (the cells that need `η` as a boundary map), T8, T9: not started.
-- T10: 67 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, `K^MW` of a ring, the Adams eigenspaces) or for a decision.
+- T10: 66 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
+  The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
 
 **Decisions waiting for Konrad** (at the end): the cohomological dimension in `cd k ≤ 2` (blocks seven items); to confirm, the statements with the characteristic inverted on
 the groups of sections, the two data edits of notation, `ringChar k ≠ 2` over `F_q`, and the definitions of `G₂` and `F₄`; from before, the orientation of the realization maps.

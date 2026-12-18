@@ -149,6 +149,11 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
+# symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
+# K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
+RING_GROUP_LEAN = {
+    "KMW_naive": "↥(MilnorWittK.degree {k} #0)",
+}
 # the atlas's Lean namespace and folder
 FOLDER = {
     "motivic_unstable": "Unstable",
@@ -1093,6 +1098,8 @@ def _symbol(t: T.Sym, ctx: Ctx) -> str:
         if ctx.fld not in NOT_A_FIELD:
             sh = SHEAF_SECTIONS_LEAN.get(t.id, sh)
         return f"({_fill(sh, t.idx, ctx)}).sections"
+    if t.id in RING_GROUP_LEAN:
+        return _fill(RING_GROUP_LEAN[t.id], t.idx, ctx)
     _two_invertible(t, ctx)
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
