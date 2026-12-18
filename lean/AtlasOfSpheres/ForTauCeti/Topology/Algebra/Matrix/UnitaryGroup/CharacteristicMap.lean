@@ -9,15 +9,21 @@ public import AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.Fir
 public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.BoundaryLift
 
 /-!
-# The characteristic map of `U(n) → U(n + 1) → S(Kⁿ⁺¹)`
+# The map `x ↦ r_x r_w` and the boundary map of `U(n) → U(n + 1) → S(Kⁿ⁺¹)`
 
 Let $K$ be a real normed division algebra with an involution whose norm form is the norm
 (`StarNormSqClass K`): the real numbers, the complex numbers, the quaternions. The first-column
 fibration $U(n) \to U(n+1) \to S(K^{n+1})$ (`TauCeti.isFiberSequence_unitaryFirstColumn`) has a
 boundary map $\pi_{N+1}(S(K^{n+1})) \to \pi_N(U(n))$. This file computes it on the cone of a
-generalized loop of $S(K^n)$: it is the map induced by the **characteristic map**
+generalized loop of $S(K^n)$: it is the map induced by
 $$T_w : S(K^n) \to U(n), \qquad x \mapsto r_x\, r_w, \qquad r_v = 1 - 2\, v v^*,$$
-the product of the reflections in $x$ and in a fixed unit vector $w$.
+the product of the reflections in $x$ and in a fixed unit vector $w$. For $K = \mathbb{R}$ this is
+the **characteristic map** $S^{n-1} \to O(n)$ of the bundle $O(n+1) \to S^n$.
+
+The statement has content over $\mathbb{R}$ only. Over $\mathbb{C}$ and $\mathbb{H}$ it is true
+and says $1 = 1$ (see "Generality"), and $T_w$ is *not* the characteristic map of
+$U(n+1) \to S^{2n+1}$ or of $Sp(n+1) \to S^{4n+3}$: those are maps $S^{2n} \to U(n)$ and
+$S^{4n+2} \to Sp(n)$, and they are not in this file.
 
 The proof is one explicit lift. Over a point $z$ of the unit disc of $K^n$ lies the unit vector
 $\nu(z) = (-\sqrt{1 - \|z\|^2}, z)$ of $K^{n+1}$, and $\Phi(z) = r_{\nu(z)}\, r_{(0, w)}$ is a
@@ -44,21 +50,32 @@ of $S(K^{n+1})$, the *cone loop* of $c$, and the lift ends in the block of $T_w 
 
 ## Generality
 
-Every $n$, every finite index type of the cube, and $K = \mathbb{R}, \mathbb{C}, \mathbb{H}$ at
-once. The boundary map is `TauCeti.IsFiberSequence.boundaryOf (Equiv.refl (Option N))`: the
+The statements are proved for every $n$, every finite index type of the cube, and
+$K = \mathbb{R}, \mathbb{C}, \mathbb{H}$ at once, because the proof does not use which $K$ it is.
+They have content for $K = \mathbb{R}$ only. For $d = \dim_{\mathbb{R}} K \ge 2$ both sides of
+`TauCeti.boundaryOf_refl_coneGenLoop` are trivial, by an argument on paper that is not in Lean:
+
+* the first column of $\Phi(z)$ is $r_{\nu(z)} e_0 = (2\|z\|^2 - 1, 2\sqrt{1 - \|z\|^2}\, z)$,
+  with a real first entry, so the cone loop lies in a proper subsphere of $S(K^{n+1})$ and is
+  null-homotopic;
+* $T_w$ is null-homotopic relative to the base point, through
+  $x \mapsto (1 + x (\lambda - 1) x^*)(1 + w (\bar\lambda - 1) w^*)$ with $\lambda$ on the unit
+  circle of $\mathbb{C} \subseteq K$ from $-1$ to $1$ (each factor is unitary, and the product is
+  $1$ at $x = w$; for $K = \mathbb{C}$ it has determinant $1$).
+
+The boundary map is `TauCeti.IsFiberSequence.boundaryOf (Equiv.refl (Option N))`: the
 coordinate of the cube that is lifted is the cone parameter $s$, from the constant face at $s = 0$
 to the end at $s = 1$. The boundary map for another identification of the cube coordinates differs
 by a reindexing of the source (`TauCeti.IsFiberSequence.boundaryOf_congrEquiv`), which is a sign
 that is not proved here.
 
-What is not here: that the cone loop of a loop representing a generator of $\pi_{n d - 1}(S(K^n))$
-represents a generator of $\pi_{n d}(S(K^{n+1}))$, $d = \dim_{\mathbb{R}} K$. For $K = \mathbb{R}$
-the first column $z \mapsto r_{\nu(z)} e_0 = (2\|z\|^2 - 1, 2\sqrt{1 - \|z\|^2}\, z)$ collapses the
-boundary of the disc to $e_0$ and is injective inside, so there the cone loop is a model of the
-suspension; this is not proved. Without it the theorem says: the image of $(T_w)_*$ lies in the
-image of the boundary map.
+What is not here, for $K = \mathbb{R}$: that the cone loop of a loop representing a generator of
+$\pi_{n-1}(S^{n-1})$ represents a generator of $\pi_n(S^n)$. The first column
+$z \mapsto (2\|z\|^2 - 1, 2\sqrt{1 - \|z\|^2}\, z)$ collapses the boundary of the disc to $e_0$
+and is injective inside, so the cone loop is a model of the suspension; this is not proved.
+Without it the theorem says: the image of $(T_w)_*$ lies in the image of the boundary map.
 
-The special unitary groups over a commutative $K$ are in
+The special unitary groups over a commutative $K$ (so $SO(n)$ for $K = \mathbb{R}$) are in
 `AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.CharacteristicMap`.
 
 ## References

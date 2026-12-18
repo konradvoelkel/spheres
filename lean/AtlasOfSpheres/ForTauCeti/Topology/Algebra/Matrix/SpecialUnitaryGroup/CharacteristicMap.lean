@@ -7,24 +7,29 @@ module
 
 public import AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.FirstColumn
 public import AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.CharacteristicMap
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 
 /-!
-# The characteristic map of `SU(n) → SU(n + 1) → S(Kⁿ⁺¹)` over `K = ℝ, ℂ`
+# The map `x ↦ r_x r_w` and the boundary map of `SU(n) → SU(n + 1) → S(Kⁿ⁺¹)`, `K = ℝ, ℂ`
 
 Over a commutative $K$ (the real or the complex numbers) a reflection $r_v = 1 - 2 v v^*$ in a unit
-vector has determinant $-1$, so the characteristic map $T_w(x) = r_x r_w$ of
+vector has determinant $-1$, so the map $T_w(x) = r_x r_w$ of
 `AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.CharacteristicMap` takes values in
 the special unitary group, and so does the lift $\Phi(z) = r_{\nu(z)} r_{(0, w)}$ over the disc.
 The boundary map of the fibre sequence $SU(n) \to SU(n+1) \to S(K^{n+1})$
 (`TauCeti.isFiberSequence_specialUnitaryFirstColumn`) is therefore computed by the same lift: for
-$K = \mathbb{R}$ this is the characteristic map $S^{n-1} \to SO(n)$ of the bundle
+$K = \mathbb{R}$ this is the **characteristic map** $S^{n-1} \to SO(n)$ of the bundle
 $SO(n+1) \to S^n$.
+
+The statements have content over $\mathbb{R}$ only. Over $\mathbb{C}$ they are true and say
+$1 = 1$: the cone loop and $T_w$ are null-homotopic there (the file for the unitary groups,
+"Generality"), and $T_w$ is not the characteristic map of $SU(n+1) \to S^{2n+1}$, which is a map
+$S^{2n} \to SU(n)$ and is not in this file.
 
 ## Main definitions
 
-* `TauCeti.specialUnitaryCharacteristicMap`: the characteristic map
-  $T_w : S(K^\iota) \to SU(\iota)$, $x \mapsto r_x r_w$.
+* `TauCeti.specialUnitaryCharacteristicMap`: the map $T_w : S(K^\iota) \to SU(\iota)$,
+  $x \mapsto r_x r_w$; the characteristic map for $K = \mathbb{R}$.
 * `TauCeti.specialConeLift`, `TauCeti.specialConeGenLoop`: the lift of the cone on a generalized
   loop $c$ of $S(K^n)$, and its first column, a generalized loop of $S(K^{n+1})$.
 
@@ -38,9 +43,10 @@ $SO(n+1) \to S^n$.
 
 ## Generality
 
-Every $n \ge 1$, every finite index type of the cube, $K = \mathbb{R}$ and $K = \mathbb{C}$ at
-once. The boundary map is `TauCeti.IsFiberSequence.boundaryOf (Equiv.refl (Option N))`, as in the
-file for the unitary groups; what is said there about the generator holds here as well.
+Proved for every $n \ge 1$, every finite index type of the cube, $K = \mathbb{R}$ and
+$K = \mathbb{C}$ at once; with content for $K = \mathbb{R}$ only, as said above. The boundary map
+is `TauCeti.IsFiberSequence.boundaryOf (Equiv.refl (Option N))`, as in the file for the unitary
+groups; what is said there about the generator holds here as well.
 
 ## References
 
@@ -68,24 +74,20 @@ section Reflection
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [StarNormSqClass K] in
-/-- **A reflection in a unit vector has determinant $-1$**: $\det(1 - 2 v v^*) = 1 - 2 v^* v$. -/
+/-- **A reflection in a unit vector has determinant $-1$**: $\det(1 - 2 v v^*) = 1 - 2 v^* v$
+(TauCeti, `TauCeti.det_one_sub_vecMulVec`). -/
 theorem det_unitaryReflectionMatrix {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
     (unitaryReflectionMatrix v).det = -1 := by
-  have h : unitaryReflectionMatrix v =
-      1 + replicateCol (Fin 1) (-((2 : ℝ) • v)) * replicateRow (Fin 1) (star v) := by
-    ext i j
-    simp [unitaryReflectionMatrix_apply, Matrix.mul_apply, sub_eq_add_neg]
-  rw [h]
-  refine (det_one_add_replicateCol_mul_replicateRow _ _).trans ?_
-  rw [dotProduct_neg, dotProduct_smul, hv, Algebra.smul_def, mul_one, map_ofNat]
+  rw [unitaryReflectionMatrix, ← smul_vecMulVec, det_one_sub_vecMulVec, dotProduct_smul, hv,
+    Algebra.smul_def, mul_one, map_ofNat]
   norm_num
 
 omit [StarNormSqClass K] in
-/-- The reflection $r_v$ sends $x$ to $x - 2 (v^* x)\, v$. -/
+/-- The reflection $r_v$ sends $x$ to $x - 2 (v^* x)\, v$ (TauCeti,
+`Matrix.one_sub_smul_vecMulVec_mulVec`, with the scalar moved to the left). -/
 lemma unitaryReflectionMatrix_mulVec (v x : ι → K) :
     unitaryReflectionMatrix v *ᵥ x = x - ((2 : ℝ) • (star v ⬝ᵥ x)) • v := by
-  rw [unitaryReflectionMatrix, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
-    Matrix.vecMulVec_mulVec, smul_assoc]
+  rw [unitaryReflectionMatrix, Matrix.one_sub_smul_vecMulVec_mulVec, smul_assoc]
   congr 2
   funext i
   simp [mul_comm]

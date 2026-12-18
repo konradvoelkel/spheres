@@ -34,7 +34,8 @@ rotations. This is the map $SU(4) = \operatorname{Spin}(6) \to SO(6)$ of the atl
 
 * `SpinSix.vecMat_conjLin`: $A Z A^{\mathsf T}$ is in $V$ for $Z$ in $V$ and $A$ in $SU(4)$.
 * `SpinSix.rot_mem_orthogonalGroup`, `SpinSix.det_rot`: the action is by rotations.
-* `SpinSix.eq_one_or_neg_one_of_rot_eq_one`: the kernel is $\{\pm 1\}$. A matrix in the kernel
+* `SpinSix.coe_ker_rotSO`: the kernel is $\{\pm 1\}$
+  (`SpinSix.eq_one_or_neg_one_of_rot_eq_one`, `SpinSix.rot_neg_one`). A matrix in the kernel
   has $A Z = Z \bar A$ for every antisymmetric $Z$, so it is a real multiple of the identity.
 * `SpinSix.rot_pairMat`, `SpinSix.exists_rot_eq`: the map is onto. For nonzero $x$, $y$ the
   matrix $X Y^* / (|x| |y|)$ is in $SU(4)$ and acts as the product of the reflections in the
@@ -496,10 +497,25 @@ theorem eq_one_or_neg_one_of_rot_eq_one {A : M4} (hA : A ∈ specialUnitaryGroup
   · exact Or.inl (by rw [h1, one_smul])
   · exact Or.inr (by rw [h1, neg_smul, one_smul])
 
-/-- The kernel of $SU(4) \to SO(6)$ is $\{\pm 1\}$. -/
-theorem ker_rotSO_subset :
-    (rotSO.ker : Set (SU 4)) ⊆ Subtype.val ⁻¹' ({1, -1} : Set M4) := fun A hA ↦
-  eq_one_or_neg_one_of_rot_eq_one A.property (congrArg Subtype.val (MonoidHom.mem_ker.1 hA))
+/-- The matrix $-1$ acts trivially: $(-1) Z (-1)^{\mathsf T} = Z$. -/
+theorem rot_neg_one : rot (-1 : M4) = 1 := by
+  refine rot_eq_of_conjLin fun v ↦ ?_
+  rw [conjLin_apply, transpose_neg, transpose_one, mul_neg, mul_one, neg_mul, one_mul, neg_neg,
+    coord_vecMat, one_mulVec]
+
+/-- **A matrix of $SU(4)$ has trivial rotation exactly if it is $\pm 1$**
+(`eq_one_or_neg_one_of_rot_eq_one`, `rot_one`, `rot_neg_one`). -/
+theorem rot_eq_one_iff {A : M4} (hA : A ∈ specialUnitaryGroup (Fin 4) ℂ) :
+    rot A = 1 ↔ A = 1 ∨ A = -1 :=
+  ⟨eq_one_or_neg_one_of_rot_eq_one hA, by rintro (rfl | rfl); exacts [rot_one, rot_neg_one]⟩
+
+/-- **The kernel of $SU(4) \to SO(6)$ is $\{\pm 1\}$** (`rot_eq_one_iff`). -/
+theorem coe_ker_rotSO : (rotSO.ker : Set (SU 4)) = Subtype.val ⁻¹' ({1, -1} : Set M4) :=
+  Set.ext fun A ↦ (MonoidHom.mem_ker.trans Subtype.ext_iff).trans (rot_eq_one_iff A.property)
+
+/-- The kernel of $SU(4) \to SO(6)$ is contained in $\{\pm 1\}$ (`coe_ker_rotSO`). -/
+lemma ker_rotSO_subset :
+    (rotSO.ker : Set (SU 4)) ⊆ Subtype.val ⁻¹' ({1, -1} : Set M4) := coe_ker_rotSO.subset
 
 /-! ## Reflections -/
 

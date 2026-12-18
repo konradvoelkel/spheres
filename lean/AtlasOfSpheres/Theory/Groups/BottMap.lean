@@ -743,7 +743,8 @@ Proof: by exactness at `π_{n+1}(E)` the map to `π_{n+1}(B)` is injective
 `π_{n+1}(B) → π_n(F)` (`IsFiberSequence.mem_range_map_proj_iff`; the boundary map is that of the
 coordinate `0` of the cube, and the statement does not depend on that choice), which is
 multiplicative (`IsFiberSequence.boundaryOf_mul`), so the image contains every square. A subgroup
-of `ℤ` that contains the even numbers is `ℤ` (`nonempty_addEquiv_int_of_two_mul`). -/
+of `ℤ` that contains the even numbers is isomorphic to `ℤ`
+(`nonempty_addEquiv_int_of_two_mul`). -/
 theorem nonempty_addEquiv_int_of_isFiberSequence {F E B : Type} [TopologicalSpace F]
     [TopologicalSpace E] [TopologicalSpace B] {i : C(F, E)} {p : C(E, B)} {b : B}
     (S : IsFiberSequence i p b) {f : F} {e : E} (he : i f = e) {n : ℕ} [NeZero n]
