@@ -786,7 +786,7 @@ are the iterated kernels by the ninth part (`MotSpaceFtOn.gmLoopSpacePiIso`), an
 underlying sets (`grpSheafifyToSetIso`, by mathlib's `PreservesSheafification`; the underlying sheaf of sets of a
 sheaf of groups on the large site is built by hand, the forgetful functor being corepresented by `ℤ`). The base point
 of the sheaf is not recorded. On maps (`MotivicSuspensionSet.lean`, 2026-12-18): the sheaf of sets is a functor of
-`X` (`motivicPiSetMap`), and the suspension by `𝔾_m` is defined on it in every degree `n ≥ 0`
+`X` (`motivicPiSetMap`, with identities and composition), and the suspension by `𝔾_m` is defined on it in every degree `n ≥ 0`
 (`MotSpaceFtOn.gmSuspensionSet`, `sphereGmSuspensionSet`); in positive degree it is the suspension of the groups on
 the underlying sets (`MotSpaceFtOn.gmSuspensionSet_succ`, proved). Not formalized: the comparison with the abelian
 level, and the simplicial suspension in degree `n = 0`, so no stabilization and no realization out of a sheaf of sets:
@@ -1258,7 +1258,10 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   map to such a sheaf of groups factors by exactly one homomorphism (`Theory/Motivic/StronglyA1Invariant.lean`). It is a property and not
   a sheaf with a name, so a cell of groups with this value states `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`: that a free one exists is a
   part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as given).
-  Any two are isomorphic (proved). Other indices would need the smash powers of $\mathbb{G}_m$ and have no rendering; the `extension`
+  Any two are isomorphic (proved). The statement is an abstract isomorphism of sheaves of groups: it does not name Morel's map
+  $\theta\colon\mathbb{G}_m\to\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$ or say that it is the universal one, and until
+  `IsStronglyA1Invariant` is shown to pass to isomorphic sheaves of groups it does not give in Lean that the cell itself is strongly
+  $\mathbb{A}^1$-invariant. Other indices would need the smash powers of $\mathbb{G}_m$ and have no rendering; the `extension`
   of a value (here the central extension by $\mathbf{K}^{MW}_2$) is for display and is in no statement.
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 

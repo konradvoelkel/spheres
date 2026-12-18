@@ -108,8 +108,12 @@ Morel's $\mathbf{F}^{\mathbb{A}^1}(1)$ is $\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}
 property by his Lemma 6.23 (manuscript, p. 219); the structure is the property, not his sheaf. Any
 two terms have isomorphic sheaves of groups (`FreeStronglyA1Invariant.exists_iso`). That a term
 exists is not proved: a statement of the atlas says "there is one whose sheaf of groups is …" and
-so has the existence as a part of what is to be proved. The base point is `0` because the sheaf of
-units is written additively. A real definition since 2026-12-18. -/
+so has the existence as a part of what is to be proved. Such a statement gives an isomorphism of
+sheaves of groups and no more: it does not name Morel's map $\theta : \mathbb{G}_m \to
+\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$ or say that it is the universal one, and as long as
+`IsStronglyA1Invariant` is not shown to pass to isomorphic sheaves of groups, it does not give in
+Lean that the homotopy sheaf itself is strongly $\mathbb{A}^1$-invariant. The base point is `0`
+because the sheaf of units is written additively. A real definition since 2026-12-18. -/
 abbrev FA1Gm (k : Type u) [CommRing k] : Type (u + 1) :=
   FreeStronglyA1Invariant (S := AlgebraicGeometry.Spec (CommRingCat.of k)) (GmSheaf k).toSet
     (0 : (GmSheaf k).sections)

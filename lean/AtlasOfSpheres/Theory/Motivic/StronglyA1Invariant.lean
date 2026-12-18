@@ -43,6 +43,11 @@ with that property.
   theorems of his book. No statement here assumes it.
 * That `IsStronglyA1Invariant` is invariant under isomorphisms of sheaves of groups (it is; the
   proof needs the functoriality of `H1At` in the presheaf of groups, which is not written).
+* That `H1At` of a sheaf of groups is the set of isomorphism classes of its torsors. TauCeti has
+  torsors and their classes (`CategoryTheory.Sheaf.NonabelianH1`, with the restriction along a map
+  and the map of a homomorphism of sheaves of groups); with them as the definition of $H^1$ the
+  invariance under isomorphisms would come with the library. The definition here uses the Čech
+  set, and the two are not compared.
 * Morel's Remark 8(2): $G$ is strongly `𝔸¹`-invariant if and only if its classifying space is
   `𝔸¹`-local.
 
@@ -115,22 +120,17 @@ structure IsStronglyA1Invariant (G : GrpSheafOn S) : Prop where
     Function.Bijective (PresheafOfGroups.H1At.pullback (J := smNisnevichTopology S)
       (G := G.toPresheafOfGroups) ((SmFtSite.toSm S).map X.affineLineπ))
 
-/-- A map between two sets with exactly one element each is bijective. -/
-lemma bijective_of_subsingleton {α β : Type*} [Subsingleton α] [Subsingleton β] [Nonempty α]
-    (f : α → β) : Function.Bijective f :=
-  ⟨fun _ _ _ ↦ Subsingleton.elim _ _, fun _ ↦ ⟨Classical.arbitrary α, Subsingleton.elim _ _⟩⟩
-
 /-- **The trivial sheaf of groups is strongly $\mathbb{A}^1$-invariant**: its sections and its
 first cohomology are points (`PresheafOfGroups.H1At.subsingleton`). -/
 theorem isStronglyA1Invariant_of_subsingleton (G : GrpSheafOn S)
     [∀ X : (SmSite S)ᵒᵖ, Subsingleton (G.obj.obj X)] : IsStronglyA1Invariant G where
-  bijective_map _ := bijective_of_subsingleton _
+  bijective_map _ := Function.bijective_of_subsingleton' _
   bijective_pullback X := by
     have : ∀ T : (SmSite S)ᵒᵖ, Subsingleton (G.toPresheafOfGroups.obj T) := fun T ↦
       inferInstanceAs (Subsingleton (Multiplicative (G.obj.obj T)))
     have := PresheafOfGroups.H1At.subsingleton (smNisnevichTopology S) G.toPresheafOfGroups
     have : Nonempty (nisnevichH1 G ((SmFtSite.toSm S).obj X)) := ⟨1⟩
-    exact bijective_of_subsingleton _
+    exact Function.bijective_of_subsingleton' _
 
 /-- **A free strongly $\mathbb{A}^1$-invariant sheaf of groups on a pointed sheaf of sets**
 $(P, p)$: a strongly $\mathbb{A}^1$-invariant sheaf of groups `obj` with a pointed map
@@ -147,8 +147,12 @@ structure FreeStronglyA1Invariant (P : SetSheafOn S) (p : P.obj.obj (op (smBase 
   obj : GrpSheafOn S
   /-- The map from the generators. -/
   unit : P ⟶ (grpSheafToSetFunctor S).obj obj
+  /-- The map from the generators is pointed. -/
   unit_base : unit.hom.app (op (smBase S)) p = (0 : obj.obj.obj (op (smBase S)))
+  /-- The sheaf of groups is strongly $\mathbb{A}^1$-invariant. -/
   isStronglyA1Invariant : IsStronglyA1Invariant obj
+  /-- Every pointed map to a strongly $\mathbb{A}^1$-invariant sheaf of groups is `unit` followed
+  by exactly one homomorphism. -/
   existsUnique_lift (G : GrpSheafOn S) (_ : IsStronglyA1Invariant G)
     (φ : P ⟶ (grpSheafToSetFunctor S).obj G)
     (_ : φ.hom.app (op (smBase S)) p = (0 : G.obj.obj (op (smBase S)))) :
@@ -163,6 +167,7 @@ to another that is compatible with the maps from $P$. -/
 def comparison (F F' : FreeStronglyA1Invariant P p) : F.obj ⟶ F'.obj :=
   (F.existsUnique_lift F'.obj F'.isStronglyA1Invariant F'.unit F'.unit_base).exists.choose
 
+/-- The comparison homomorphism is compatible with the maps from the generators. -/
 lemma unit_comparison (F F' : FreeStronglyA1Invariant P p) :
     F.unit ≫ (grpSheafToSetFunctor S).map (F.comparison F') = F'.unit :=
   (F.existsUnique_lift F'.obj F'.isStronglyA1Invariant F'.unit F'.unit_base).exists.choose_spec
@@ -179,6 +184,7 @@ lemma hom_ext (F : FreeStronglyA1Invariant P p) {G : GrpSheafOn S} (hG : IsStron
     rw [F.unit_base, map_zero]
   exact (F.existsUnique_lift G hG _ h0).unique h rfl
 
+/-- The comparison homomorphisms of two free sheaves of groups are inverse to each other. -/
 lemma comparison_comp (F F' : FreeStronglyA1Invariant P p) :
     F.comparison F' ≫ F'.comparison F = 𝟙 F.obj :=
   F.hom_ext F.isStronglyA1Invariant <| by

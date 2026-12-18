@@ -530,6 +530,16 @@ def test_the_free_strongly_a1_invariant_sheaf_of_groups() -> None:
         with pytest.raises(LT.Unexpressible) as ex:
             LT.iso(lhs, value(plain), level, False, ctx())
         assert ex.value.category == "symbol", (lhs, plain, level)
+    # inside a sum the symbol is read as a sheaf with a name, which it is not
+    with pytest.raises(LT.Unexpressible) as ex:
+        LT.iso(grp, value("F^A1(1)+Z"), "sheaf", False, ctx())
+    assert ex.value.category == "symbol"
+    # a localized item: sheaves of groups have no localization in Lean
+    c = ctx()
+    c.loc = ("completion", 2)
+    with pytest.raises(LT.Unexpressible) as ex:
+        LT.iso(grp, value("F^A1(1)"), "sheaf", False, c)
+    assert ex.value.category == "localized"
 
 
 def test_pi_0_is_not_a_group() -> None:
