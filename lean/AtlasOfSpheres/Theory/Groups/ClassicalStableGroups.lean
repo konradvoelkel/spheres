@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
-import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
+import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 import Mathlib.Algebra.Category.Grp.Colimits
 
 /-!
@@ -86,56 +86,25 @@ def stablePi.ι (i : ℕ) [NeZero i] (n : ℕ) : stagePi G i n ⟶ stablePi G B 
 
 variable {G B hB}
 
-/-- If the maps `πᵢ(G j) → πᵢ(G (j+1))` are bijective for `j ≥ n`, so is `πᵢ(G n) → πᵢ(G ∞)`.
-
-Proof: by induction on `j` the sequence of groups is eventually constant from `n`, every map
-`πᵢ(G n) → πᵢ(G j)` being a composite of bijections. The inclusion of the term `n` in the colimit of
-such a sequence is an isomorphism (mathlib's
-`CategoryTheory.Functor.IsEventuallyConstantFrom.isIso_ι_of_isColimit`). -/
+/-- If the maps `πᵢ(G j) → πᵢ(G (j+1))` are bijective for `j ≥ n`, so is `πᵢ(G n) → πᵢ(G ∞)`: the
+map from a term of a sequence to its colimit is bijective when all later steps are
+(`CategoryTheory.Functor.bijective_ι_ofSequence`). -/
 theorem stablePi_ι_bijective {i : ℕ} [NeZero i] {n : ℕ}
     (h : ∀ j, n ≤ j → Function.Bijective (stepPi G B hB i j)) :
-    Function.Bijective (stablePi.ι G B hB i n) := by
-  have key : (stagePiSequence G B hB i).IsEventuallyConstantFrom n := by
-    intro j φ
-    have hle : n ≤ j := leOfHom φ
-    induction j, hle using Nat.le_induction with
-    | base =>
-      have : φ = 𝟙 _ := Subsingleton.elim _ _
-      rw [this, CategoryTheory.Functor.map_id]
-      infer_instance
-    | succ j hj ih =>
-      have e : φ = homOfLE hj ≫ homOfLE (Nat.le_add_right j 1) := Subsingleton.elim _ _
-      rw [e, CategoryTheory.Functor.map_comp]
-      have h1 := ih (homOfLE hj)
-      have h2 : IsIso (stepPi G B hB i j) := by
-        rw [ConcreteCategory.isIso_iff_bijective]; exact h j hj
-      have h3 : (stagePiSequence G B hB i).map (homOfLE (Nat.le_add_right j 1)) =
-          stepPi G B hB i j := Functor.ofSequence_map_homOfLE_succ _ j
-      rw [h3]
-      exact @IsIso.comp_isIso _ _ _ _ _ _ _ h1 h2
-  have := key.isIso_ι_of_isColimit (GrpCat.FilteredColimits.colimitCoconeIsColimit.{0, 0} _)
-  exact (ConcreteCategory.isIso_iff_bijective _).1 this
+    Function.Bijective (stablePi.ι G B hB i n) :=
+  Functor.bijective_ι_ofSequence (stepPi G B hB i)
+    (GrpCat.FilteredColimits.colimitCoconeIsColimit.{0, 0} _) h
 
 /-- If the map `πᵢ(G n) → πᵢ(G (n+1))` is onto and the later ones are bijective, `πᵢ(G n) → πᵢ(G ∞)`
-is onto.
-
-Proof: the inclusion of the term `n` is the step `πᵢ(G n) → πᵢ(G (n+1))`, onto by hypothesis,
-followed by the inclusion of the term `n + 1`, bijective by `stablePi_ι_bijective`. -/
+is onto: the map from a term of a sequence to its colimit is onto when all later steps are
+(`CategoryTheory.Functor.surjective_ι_ofSequence`). -/
 theorem stablePi_ι_surjective {i : ℕ} [NeZero i] {n : ℕ}
     (h0 : Function.Surjective (stepPi G B hB i n))
     (h : ∀ j, n < j → Function.Bijective (stepPi G B hB i j)) :
-    Function.Surjective (stablePi.ι G B hB i n) := by
-  have h1 := (stablePi_ι_bijective (G := G) (B := B) (hB := hB) (i := i) (n := n + 1)
-    fun j hj ↦ h j hj).2
-  have e : stablePi.ι G B hB i n = stepPi G B hB i n ≫ stablePi.ι G B hB i (n + 1) := by
-    have w := (GrpCat.FilteredColimits.colimitCocone.{0, 0} (stagePiSequence G B hB i)).w
-      (homOfLE (Nat.le_add_right n 1))
-    have h3 : (stagePiSequence G B hB i).map (homOfLE (Nat.le_add_right n 1)) =
-        stepPi G B hB i n := Functor.ofSequence_map_homOfLE_succ _ n
-    rw [h3] at w
-    exact w.symm
-  rw [e]
-  exact h1.comp h0
+    Function.Surjective (stablePi.ι G B hB i n) :=
+  Functor.surjective_ι_ofSequence (stepPi G B hB i)
+    (GrpCat.FilteredColimits.colimitCoconeIsColimit.{0, 0} _) fun j hj ↦
+      hj.eq_or_lt.elim (fun e ↦ e ▸ h0) fun hlt ↦ (h j hlt).2
 
 /-- A map of spaces that is `m`-connected is bijective on `πᵢ` for `i < m`. -/
 theorem stepPi_bijective {i : ℕ} [NeZero i] {j m : ℕ} (hf : (B j).IsNConnected m) (hi : i < m) :
