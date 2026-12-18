@@ -34,12 +34,19 @@ no class for these three algebras, and a normed division algebra alone has no in
 unitary group `U(n)` of the standard Hermitian form on `Kⁿ` is `unitary (Matrix (Fin n) (Fin n) K)`:
 it is `O(n)`, `U(n)`, `Sp(n)`. For it, before any determinant, the following is proved once
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.FirstColumn`): the first column
-`U(n + 1) → S(Kⁿ⁺¹)` is locally trivial with fibre `U(n)`, embedded by `B ↦ diag(1, B)`, and this
-embedding is `(d (n + 1) - 2)`-connected. The determinant exists for commutative `K`, that is for
-`ℝ` and `ℂ`, and then the same holds for its kernel `SU(n)`, for `n ≥ 1`
+`U(n + 1) → S(Kⁿ⁺¹)` and the embedding `B ↦ diag(1, B)` of `U(n)` are a fibre sequence
+(`TauCeti.isFiberSequence_unitaryFirstColumn`), and this embedding is `(d (n + 1) - 2)`-connected.
+The determinant exists for commutative `K`, that is for `ℝ` and `ℂ`, and then the same holds for
+its kernel `SU(n)`, for `n ≥ 1`
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.FirstColumn`). So
 `Sp(n)` is the unitary group over `ℍ`, and `SO(n)`, `SU(n)` are the special unitary groups over `ℝ`,
 `ℂ`; the names of this file are abbreviations of these instances.
+
+## References
+
+* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+  (p. 216): the bundles `G(n) → G(n + 1) → S^{d(n+1)-1}` for `d = 1, 2, 4` and the stable range.
+  Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
 
 namespace AtlasOfSpheres
@@ -76,12 +83,12 @@ def unitaryBlock (n : ℕ) :
   ⟨Matrix.unitaryOneBlockSucc K n, Matrix.continuous_unitaryOneBlockSucc⟩
 
 /-- The block embedding sends `1` to `1`. -/
-theorem unitaryBlock_one (n : ℕ) : unitaryBlock K n 1 = 1 :=
+lemma unitaryBlock_one (n : ℕ) : unitaryBlock K n 1 = 1 :=
   map_one (Matrix.unitaryOneBlockSucc K n)
 
 variable {K} in
 /-- The block embedding sends `B` to `diag(1, B)`. -/
-theorem coe_unitaryBlock_apply {n : ℕ} (B : unitary (Matrix (Fin n) (Fin n) K)) :
+lemma coe_unitaryBlock_apply {n : ℕ} (B : unitary (Matrix (Fin n) (Fin n) K)) :
     (unitaryBlock K n B).val = Matrix.cornerBlockSucc 1 B.val :=
   Matrix.coe_unitaryOneBlockSucc B
 
@@ -105,12 +112,12 @@ def specialUnitaryBlock (n : ℕ) :
   ⟨Matrix.specialUnitaryOneBlockSucc K n, Matrix.continuous_specialUnitaryOneBlockSucc⟩
 
 /-- The block embedding sends `1` to `1`. -/
-theorem specialUnitaryBlock_one (n : ℕ) : specialUnitaryBlock K n 1 = 1 :=
+lemma specialUnitaryBlock_one (n : ℕ) : specialUnitaryBlock K n 1 = 1 :=
   map_one (Matrix.specialUnitaryOneBlockSucc K n)
 
 variable {K} in
 /-- The block embedding sends `B` to `diag(1, B)`. -/
-theorem coe_specialUnitaryBlock_apply {n : ℕ} (B : Matrix.specialUnitaryGroup (Fin n) K) :
+lemma coe_specialUnitaryBlock_apply {n : ℕ} (B : Matrix.specialUnitaryGroup (Fin n) K) :
     (specialUnitaryBlock K n B).val = Matrix.cornerBlockSucc 1 B.val :=
   rfl
 
@@ -129,19 +136,19 @@ end SpecialUnitary
 noncomputable abbrev suBlock (n : ℕ) : C(SU n, SU (n + 1)) := specialUnitaryBlock ℂ n
 
 /-- `suBlock n` sends `1` to `1`. -/
-theorem suBlock_one (n : ℕ) : suBlock n 1 = 1 := specialUnitaryBlock_one ℂ n
+lemma suBlock_one (n : ℕ) : suBlock n 1 = 1 := specialUnitaryBlock_one ℂ n
 
 /-- The block embedding `SO(n) → SO(n + 1)`, `A ↦ diag(1, A)`. -/
 noncomputable abbrev soBlock (n : ℕ) : C(SO n, SO (n + 1)) := specialUnitaryBlock ℝ n
 
 /-- `soBlock n` sends `1` to `1`. -/
-theorem soBlock_one (n : ℕ) : soBlock n 1 = 1 := specialUnitaryBlock_one ℝ n
+lemma soBlock_one (n : ℕ) : soBlock n 1 = 1 := specialUnitaryBlock_one ℝ n
 
 /-- The block embedding `Sp(n) → Sp(n + 1)`, `A ↦ diag(1, A)`. -/
 noncomputable abbrev spBlock (n : ℕ) : C(CompactSp n, CompactSp (n + 1)) := unitaryBlock ℍ[ℝ] n
 
 /-- `spBlock n` sends `1` to `1`. -/
-theorem spBlock_one (n : ℕ) : spBlock n 1 = 1 := unitaryBlock_one ℍ[ℝ] n
+lemma spBlock_one (n : ℕ) : spBlock n 1 = 1 := unitaryBlock_one ℍ[ℝ] n
 
 /-- `SU(n) → SU(n + 1)` is `2n`-connected: the sphere `SU(n + 1) / SU(n)` is `S^{2n+1}`. -/
 theorem isNConnected_suBlock (n m : ℕ) (hm : m ≤ 2 * n) : (suBlock n).IsNConnected m :=

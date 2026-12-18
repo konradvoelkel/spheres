@@ -11,7 +11,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 
 A matrix `A` of `SO(n)`, `SU(n)` or `Sp(n)` sends the first basis vector `e₀` to its first column
 `A e₀`, a unit vector of `Kⁿ` for `K = ℝ, ℂ, ℍ`. In real coordinates this is a map to the unit
-sphere `S^{dn-1}`, `d = 1, 2, 4`, whose fibre over `e₀` is the group for `n - 1`, embedded by
+sphere `S^{kn-1}`, with `k = 1, 2, 4` the real dimension of `K` (in the Lean statements `d` is the
+dimension `kn - 1` of the sphere), whose fibre over `e₀` is the group for `n - 1`, embedded by
 `B ↦ diag(1, B)` (SPEC §13.34, the maps `eval_so`, `eval_su`, `eval_sp`). The coordinates are
 ordered so that the coordinate `1` of the first entry comes last: the identity matrix goes to the
 base point of the sphere.
@@ -38,6 +39,12 @@ form is the norm (`StarNormSqClass K`), for the unitary group, and for the speci
 `K` is commutative; see `ClassicalGroups.lean`. They are
 `TauCeti.unitaryFirstColumn` and `TauCeti.specialUnitaryFirstColumn` followed by the real
 coordinates, for a matrix size `n ≥ 1` that need not be written as a successor.
+
+## References
+
+* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
+  (p. 216): the bundles `G(n) → G(n + 1) → S^{k(n+1)-1}` for `k = 1, 2, 4`.
+  Read for the atlas (`docs/VERIFICATION.md`), not again for this file.
 -/
 
 namespace AtlasOfSpheres
@@ -63,7 +70,7 @@ noncomputable def realCoords (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (
 
 /-- The coordinate `j` of the entry `i` of `x` is the coordinate `(n - 1 - i, j)` of
 `realCoords c h x`. -/
-theorem realCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
+lemma realCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
     (x : PiLp 2 fun _ : Fin n ↦ K) (i : Fin n) (j : Fin k) :
     realCoords c h x (finCongr h (finProdFinEquiv (Fin.rev i, j))) = c (x i) j := by
   simp [realCoords, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply,
@@ -71,7 +78,7 @@ theorem realCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : 
 
 /-- The first basis vector of `Kⁿ`, with the entry `e`, goes to the last basis vector of `ℝ^{nk}`,
 if `e` goes to the last basis vector of `ℝᵏ`. -/
-theorem realCoords_single {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1))) {e : K}
+lemma realCoords_single {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1))) {e : K}
     (hc : c e = EuclideanSpace.single (Fin.last k') 1) (hn : 0 < n) (h : n * (k' + 1) = d + 1) :
     realCoords c h (WithLp.toLp 2 (Pi.single ⟨0, hn⟩ e)) =
       EuclideanSpace.single (Fin.last d) 1 := by
@@ -101,7 +108,7 @@ noncomputable def sphereCoords (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
 
 /-- On the sphere the homeomorphism is `realCoords c h`. -/
 @[simp]
-theorem coe_sphereCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
+lemma coe_sphereCoords_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (h : n * k = d + 1)
     (x : sphere (0 : PiLp 2 fun _ : Fin n ↦ K) 1) :
     (sphereCoords c h x : EuclideanSpace ℝ (Fin (d + 1))) = realCoords c h x :=
   rfl
@@ -122,7 +129,7 @@ noncomputable def coordsQuaternion : ℍ[ℝ] ≃ₗᵢ[ℝ] EuclideanSpace ℝ 
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap 0 3))
 
 /-- `1` is the last, and only, coordinate of `ℝ`. -/
-theorem coordsReal_one : coordsReal 1 = EuclideanSpace.single (Fin.last 0) 1 := by
+lemma coordsReal_one : coordsReal 1 = EuclideanSpace.single (Fin.last 0) 1 := by
   ext i; fin_cases i
   have h : (1 : ℝ) = OrthonormalBasis.singleton (Fin 1) ℝ 0 := by simp
   change ((OrthonormalBasis.singleton (Fin 1) ℝ).repr 1).ofLp 0 = _
@@ -130,12 +137,12 @@ theorem coordsReal_one : coordsReal 1 = EuclideanSpace.single (Fin.last 0) 1 := 
   simp
 
 /-- `1` is the last coordinate of `ℂ`. -/
-theorem coordsComplex_one : coordsComplex 1 = EuclideanSpace.single (Fin.last 1) 1 := by
+lemma coordsComplex_one : coordsComplex 1 = EuclideanSpace.single (Fin.last 1) 1 := by
   ext i
   fin_cases i <;> simp [coordsComplex, Complex.orthonormalBasisOneI, Equiv.swap_apply_def]
 
 /-- `1` is the last coordinate of `ℍ`. -/
-theorem coordsQuaternion_one : coordsQuaternion 1 = EuclideanSpace.single (Fin.last 3) 1 := by
+lemma coordsQuaternion_one : coordsQuaternion 1 = EuclideanSpace.single (Fin.last 3) 1 := by
   ext i
   fin_cases i <;>
     simp [coordsQuaternion, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply,
@@ -159,13 +166,13 @@ noncomputable def unitaryEvalMap (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k
 
 /-- For a matrix of size `n + 1`, the evaluation map is `TauCeti.unitaryFirstColumn` in the real
 coordinates. -/
-theorem unitaryEvalMap_succ_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
+lemma unitaryEvalMap_succ_apply (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k))
     (h : (n + 1) * k = d + 1) (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
     unitaryEvalMap c (Nat.succ_pos n) h A = sphereCoords c h (TauCeti.unitaryFirstColumn K n A) :=
   rfl
 
 /-- The identity matrix goes to the base point, if `1` is the last coordinate of `K`. -/
-theorem unitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1)))
+lemma unitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1)))
     (hc : c 1 = EuclideanSpace.single (Fin.last k') 1) (hn : 0 < n) (h : n * (k' + 1) = d + 1) :
     unitaryEvalMap c hn h 1 = Sphere.pt d := by
   apply Subtype.ext
@@ -192,7 +199,7 @@ noncomputable def specialUnitaryEvalMap (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ
     TauCeti.continuous_inclusion_specialUnitaryGroup⟩
 
 /-- The identity matrix goes to the base point, if `1` is the last coordinate of `K`. -/
-theorem specialUnitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1)))
+lemma specialUnitaryEvalMap_one {k' : ℕ} (c : K ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k' + 1)))
     (hc : c 1 = EuclideanSpace.single (Fin.last k') 1) (hn : 0 < n) (h : n * (k' + 1) = d + 1) :
     specialUnitaryEvalMap c hn h 1 = Sphere.pt d :=
   unitaryEvalMap_one c hc hn h
@@ -221,15 +228,15 @@ noncomputable def evalSpMap (hn : 0 < n) (h : n * 4 = d + 1) : C(CompactSp n, Sp
   unitaryEvalMap coordsQuaternion hn h
 
 /-- The identity matrix of `SO(n)` goes to the base point. -/
-theorem evalSOMap_one (hn : 0 < n) (h : n * 1 = d + 1) : evalSOMap hn h 1 = Sphere.pt d :=
+lemma evalSOMap_one (hn : 0 < n) (h : n * 1 = d + 1) : evalSOMap hn h 1 = Sphere.pt d :=
   specialUnitaryEvalMap_one _ coordsReal_one hn h
 
 /-- The identity matrix of `SU(n)` goes to the base point. -/
-theorem evalSUMap_one (hn : 0 < n) (h : n * 2 = d + 1) : evalSUMap hn h 1 = Sphere.pt d :=
+lemma evalSUMap_one (hn : 0 < n) (h : n * 2 = d + 1) : evalSUMap hn h 1 = Sphere.pt d :=
   specialUnitaryEvalMap_one _ coordsComplex_one hn h
 
 /-- The identity matrix of `Sp(n)` goes to the base point. -/
-theorem evalSpMap_one (hn : 0 < n) (h : n * 4 = d + 1) : evalSpMap hn h 1 = Sphere.pt d :=
+lemma evalSpMap_one (hn : 0 < n) (h : n * 4 = d + 1) : evalSpMap hn h 1 = Sphere.pt d :=
   unitaryEvalMap_one _ coordsQuaternion_one hn h
 
 /-- `πᵢ(SO(n)) → πᵢ(S^{n-1})`, the map of the atlas map `eval_so`. -/
