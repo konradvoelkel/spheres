@@ -89,27 +89,30 @@ def test_a_new_proof_wants_its_line(tmp_path: Path) -> None:
     lean = _lean_copy(tmp_path)
     f = lean / "AtlasOfSpheres" / "ClassicalStable" / "Tables.lean"
     text = f.read_text(encoding="utf-8")
-    sorry = f"{L.PROOF}\n  sorry\n{L.END}toda_stable_stems.k9\n"
+    # two statements of the file that are not proved, whichever they are
+    key, other = [
+        k for k, v in L.proofs_in(text).items() if v.strip() == "sorry"
+    ][:2]
+    sorry = f"{L.PROOF}\n  sorry\n{L.END}{key}\n"
     assert sorry in text
     f.write_text(
         text.replace(sorry, sorry.replace("  sorry", "  exact foo")),
         encoding="utf-8",
     )
     assert B.proved_problems(lean) == [
-        "proved.txt: toda_stable_stems.k9 has a proof in the Lean files and no line"
+        f"proved.txt: {key} has a proof in the Lean files and no line"
     ]
     assert B.write_proved(lean)
-    assert "toda_stable_stems.k9" in R.read_proved(lean)
+    assert key in R.read_proved(lean)
     assert B.proved_problems(lean) == []
     assert not B.write_proved(lean)
     # a line without a proof, and lines out of order
     listed = R.read_proved(lean)
     (lean / R.PROVED).write_text(
-        "".join(f"{k}\n" for k in [*listed, "toda_stable_stems.k10"]),
-        encoding="utf-8",
+        "".join(f"{k}\n" for k in [*listed, other]), encoding="utf-8"
     )
     assert B.proved_problems(lean) == [
-        "proved.txt: toda_stable_stems.k10 is listed, but its proof is `sorry` or the statement is gone"
+        f"proved.txt: {other} is listed, but its proof is `sorry` or the statement is gone"
     ]
     (lean / R.PROVED).write_text(
         "".join(f"{k}\n" for k in reversed(listed)), encoding="utf-8"

@@ -1163,6 +1163,11 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs).toEqual(["#proved", "#by-atlas", "#skipped"]);
   for (const h of new Set(hrefs)) await expect(page.locator(h)).toHaveCount(1);
+  // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
+  await expect(page.locator("#open-values")).toHaveText("Open values");
+  await expect(page.locator("#open-values + p")).toContainText(/^\d+ values? of the atlas (is|are) open/);
+  await expect(page.locator("#open-values ~ ul").first().locator("li a").first()).toBeVisible();
+  await expect(page.locator("#skipped ~ .tablewrap").first()).not.toContainText("The value is open");
   await cards.nth(0).locator("h3 > a").click();
   await expect(page).toHaveURL(/#proved$/);
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
