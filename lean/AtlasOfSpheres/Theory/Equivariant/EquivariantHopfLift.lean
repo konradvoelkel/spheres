@@ -36,8 +36,10 @@ squares, `Λ` descends to a section of `π_N(M_4) → π_N(M_3)`.
 Any space `X` with the trivial action of `C₂` and any base point; any index type `N` for the
 homotopy groups (`N` nonempty for the statements about groups). The evaluation
 `sphereEval : S^{bσ} × Ω^b X → X` and its behaviour under the antipodal action are for every `b`.
-The lift exists only from `S^{3σ}` to `S^{4σ}`, since `signHopf` does (see `SignHopf.lean`), and
-only for a trivial action on `X`: `Λ(γ)` is constant on the orbits of `C₂`.
+The lift is stated from `S^{3σ}` to `S^{4σ}`, as `signHopf` is; by the computation by hand in
+`SignHopf.lean` the same lift exists from `S^{(2k+1)σ}` to `S^{(2k+2)σ}` for every `k`, and its
+image has order at most two for odd `k`. It needs a trivial action on `X`: `Λ(γ)` is constant on
+the orbits of `C₂`.
 
 ## References
 

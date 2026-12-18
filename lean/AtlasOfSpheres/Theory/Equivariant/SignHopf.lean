@@ -13,8 +13,8 @@ $z = x_0 + i x_1$, $w = x_2 + i x_3$ and the trivial coordinate $t$. The map
 $$\mathrm{signHopf}(z, w, t) = (2wz,\ 2|w|t,\ 1 - 2|w|^2) \in \mathbb{C} \oplus \mathbb{R} \oplus
 \mathbb{R}$$
 
-goes to the unit sphere `S³`, read as the space `S^{3σ}` without its action. It is the Hopf
-construction of the multiplication of the circle, and it does not change under $(z, w) \mapsto
+goes to the unit sphere `S³`, read as the space `S^{3σ}` without its action. On `t = 0` it is the
+Hopf map `S³ → S²`, and it does not change under $(z, w) \mapsto
 (-z, -w)$, so it is a map of `C₂`-spaces to `S³` with the trivial action. Three properties are
 proved, and `EquivariantHopfLift.lean` uses exactly these:
 
@@ -30,15 +30,19 @@ proved, and `EquivariantHopfLift.lean` uses exactly these:
 ## Generality
 
 The rotations (`RepSphere.rot`) are defined for every `S^{m + nσ}` and every pair of coordinates.
-The map `signHopf` exists only on `S^{4σ}`: it uses the multiplication of the circle `S(2σ)`, and
-the sphere `S(bσ)` has such a multiplication only for `b = 1, 2, 4, 8`. In fact `signHopf` is
-constant on the orbits of the whole circle acting by $(\lambda z, \bar\lambda w)$; only the
-subgroup `C₂ = {±1}` is used, because the spheres `S^{bσ}` are spheres of `C₂`.
+The map `signHopf` is stated here for `S^{4σ}`, the case `k = 1` of a family: the formula uses
+only the action of the complex number `w` on `z` by multiplication, so
+$(z_1, \dots, z_k, w, t) \mapsto (2wz_1, \dots, 2wz_k,\ 2|w|t,\ 1 - 2|w|^2)$ is a map
+`S^{(2k+2)σ} → S^{2k+1}` with the first and the third property for every `k`. The second
+property needs `k` odd: conjugation of all `z_i` and of `w` negates `k + 1` coordinates, and it is
+a product of rotations by `π` only then. This is a computation by hand, not in Lean. In fact
+`signHopf` is constant on the orbits of the whole circle acting by
+$(\lambda z, \bar\lambda w)$; only the subgroup `C₂ = {±1}` is used, because the spheres
+`S^{bσ}` are spheres of `C₂`.
 
 ## References
 
-No source was read for this file. The Hopf construction of a multiplication is classical
-(H. Hopf, 1935); the formula and the proofs here are ours.
+No source was read for this file; the formula and the proofs here are ours.
 -/
 
 open Metric MulAction Topology ContinuousMap

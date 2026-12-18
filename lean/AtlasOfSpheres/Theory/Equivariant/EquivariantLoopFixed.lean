@@ -170,12 +170,12 @@ lemma loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
   rw [signLoopMulEquiv_apply, HomotopyGroup.loopSpaceMulEquiv_mk]
   rfl
 
-/-- **The boundary map over the fixed points of `Ω^σ W` is the underlying map.** The boundary of a
-class `[α]` of `π_{N+1}((Ω^σ W)^{C₂})` is, after the two loop-space shifts, the inverse of the
-underlying class of `α` read as a cube of based `C₂`-maps `S^σ → W`: the boundary map is the
-inclusion of the fixed points with one coordinate reversed (`signBoundary_zero_mk`), and the
-inclusion of `Map_*(S^σ, W)^{C₂}` into `Ω^σ W`, read on the cube map of `S^σ`, is the underlying
-map. -/
+/-- **The boundary map over the fixed points of `Ω^σ W` is the inverse of the underlying map.** The
+boundary of a class `[α]` of `π_{N+1}((Ω^σ W)^{C₂})` is, after the two loop-space shifts, the
+inverse of the underlying class of `α` read as a cube of based `C₂`-maps `S^σ → W`: the boundary
+map is the inclusion of the fixed points with one coordinate reversed (`signBoundary_zero_mk`),
+which gives the inverse, and the inclusion of `Map_*(S^σ, W)^{C₂}` into `Ω^σ W`, read on the cube
+map of `S^σ`, is the underlying map. -/
 theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
     (α : Ω^ (Option N) (SignMaps (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀) 0)
       (BasedEquivariantMaps.const (ConjMaps.const_mem_fixedPoints hpt hw₀))) :
