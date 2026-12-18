@@ -3,6 +3,25 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: wave 2 after its reviews, and the covering SU(4) → SO(6) on homotopy
+
+134 proved statements (133 before), 3,448 statements (3,447), 33 items without a statement (34), 5 open values counted apart.
+
+- **One new proof.** The map rule `spin_cover_su_iso` has its generated statement and is proved: $SU(4) \to SO(6)$ is bijective on $\pi_i$
+  for $i \geq 2$, on the covering of lane L.
+- **The corrections of the five reviews.** The docstrings now say what Lean proves and no more: the characteristic map has content over
+  $\mathbb{R}$ only (checked by hand: over $\mathbb{C}$ and $\mathbb{H}$ both sides are trivial); the kernels of the spin coverings are
+  proved equal to $\pm 1$, not only contained in it; the lift of E1 is a map for every odd $k$ (weights $4, 8, 12, \dots$, by hand, not in
+  Lean); "complete" is the orthogonal, a completion only in a stable setting; TauCeti's torsors under a sheaf of groups are named beside the
+  Čech $H^1$ of M1.
+- **Shared lemmas used where they were copied.** The four stabilizations of the classical, the equivariant and the group side apply lane K's
+  colimit lemmas, now for any filtered index category. A fibre inclusion is injective on $\pi_n$ when the projection is onto on
+  $\pi_{n+1}$ (for any fibre sequence). The reflection of a sphere into a property has a bridge to mathlib's corepresentability, and the
+  completions have names that cannot be confused (`SphereCompletionAtPrimeEta`, `SH.IsCompleteAtEta`, …).
+- **Where the lanes stopped.** At Konrad's word the sessions run on Opus 5.5 and paused after these corrections. L3, K2, M2, the next steps
+  of the second stem and the lift of E1 in the weights $4j$ wait for the next wave; each lane's note says how it would go on. K2 turned out
+  to need a category of $C_2$-spectra first. `research/lean-track-plan.md` has the two new decisions (32, 33).
+
 ## 2026-12-18 — Lean: the first packages of wave 2, merged from five sessions
 
 133 proved statements (130 before), 3,447 statements (3,446), 34 items without a statement (35), 5 open values counted apart.
