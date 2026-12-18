@@ -22,6 +22,7 @@ import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
+import AtlasOfSpheres.Theory.Classical.SecondStem
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
 import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
@@ -40,6 +41,7 @@ import AtlasOfSpheres.Theory.Steenrod.SteenrodExt
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.Algebra.Exact.Basic
 import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
+import AtlasOfSpheres.ForMathlib.GroupTheory.Subgroup.Simple
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum

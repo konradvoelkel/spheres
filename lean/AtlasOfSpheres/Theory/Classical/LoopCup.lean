@@ -15,6 +15,17 @@ Pontryagin ring: `⟨x ⌣ x, γ · z⟩ = 2 ⟨b ⌣ c, z⟩` (`kronecker_squar
 class of the bottom sphere and `b`, `c` are the two components of the pullback of `x` along
 `S^(m+2) × ΩS^(m+3) → ΩS^(m+3)`. Over a field of characteristic two every such square is zero
 (`singularCup_self_eq_zero`).
+
+## Generality
+
+`kronecker_square` holds for every map `Sᵈ⁺¹ × Y → X` with `d + 1` even and every commutative ring
+of coefficients. `homologyπ_mulCycles`, `pontryaginMul_map_right`,
+`singularKronecker_singularCup_self_pontryaginMul` (a cup square vanishes on a Pontryagin product
+with a spherical class when `2 = 0`) and `singularCup_self_eq_zero_of_span_sphericalProducts` hold
+for every topological monoid. The section on spheres is about the Moore loops on `Sⁿ⁺¹`. The
+general statements belong in `ForTauCeti/`; they are here because their proofs unfold three
+definitions of TauCeti that are not exposed to a module (`TopCat.singularCup`,
+`TopCat.singularHomologyCrossBilinear`, `TopCat.singularKronecker`).
 -/
 
 noncomputable section
@@ -97,7 +108,8 @@ theorem homologyπ_mulCycles {p q : ℕ}
   have h₁ := TopCat.pontryaginMul_map_map (k := k) (𝟙 (TopCat.of G)) (𝟙 (TopCat.of G)) p q (p + q)
     rfl ((singularCubicalHomologyIso k (TopCat.of G) p).inv (K.homologyπ p a))
       ((singularCubicalHomologyIso k (TopCat.of G) q).inv (K.homologyπ q b))
-  simp only [CategoryTheory.Functor.map_id, MonoidalCategory.id_tensorHom_id, Category.id_comp] at h₁
+  simp only [CategoryTheory.Functor.map_id, MonoidalCategory.id_tensorHom_id,
+    Category.id_comp] at h₁
   refine Eq.trans ?_ h₁.symm
   have h₂ := singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross
     (X := TopCat.of G) (Y := TopCat.of G) k p q (p + q) rfl (K.homologyπ p a) (K.homologyπ q b)
@@ -117,7 +129,8 @@ theorem homologyπ_mulCycles {p q : ℕ}
   refine Eq.trans ?_ h₃
   refine congrArg _ ?_
   -- In cubical homology, the product of cycles is the image of their cross product.
-  have c₁ := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_tensorHom_homologyCross K K p q (p + q) rfl)
+  have c₁ := ConcreteCategory.congr_hom
+    (HomologicalComplex.homologyπ_tensorHom_homologyCross K K p q (p + q) rfl)
     (a ⊗ₜ b)
   rw [ConcreteCategory.comp_apply, ModuleCat.MonoidalCategory.tensorHom_tmul] at c₁
   rw [c₁]
@@ -178,6 +191,67 @@ theorem pontryaginMul_map_right {S : TopCat.{0}} (g : S ⟶ TopCat.of G) {p q n 
   have h₅ : F.map (mulBy g) (ε • u) = F.map ((𝟙 _ ⊗ₘ g) ≫ MonObj.mul) v := by
     rw [mulBy, CategoryTheory.Functor.map_comp, ConcreteCategory.comp_apply, map_zsmul, h₃, hε]
   exact (h₅.symm.trans (congrArg (F.map (mulBy g)) h₄.symm))
+
+/-- **A cup square vanishes on a Pontryagin product with a spherical class, modulo two.** For a
+topological monoid `G`, a map `g : Sᵈ⁺¹ → G` with `d + 1` even, a class `x` of degree `d + 1` with
+coefficients in a ring in which `2 = 0`, and a homology class `z` of degree `d + 1`:
+`⟨x ⌣ x, z · g_*[Sᵈ⁺¹]⟩ = 0`.
+
+Proof: the product is the image of a cross product `[Sᵈ⁺¹] × z` under `(s, z) ↦ z * g s`
+(`pontryaginMul_map_right`), and there the square takes a value divisible by two
+(`kronecker_square`). -/
+theorem singularKronecker_singularCup_self_pontryaginMul (h2 : (2 : k) = 0) {d : ℕ}
+    (hd : Even (d + 1)) (g : TopCat.sphere.{0} (d + 1) ⟶ TopCat.of G)
+    (x : (TopCat.of G).singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k))
+      (0 + (d + 1)))
+    (z : Hom' k (0 + 0 + (d + 1)) (TopCat.of G)) :
+    (TopCat.of G).singularKronecker k (0 + 0 + (d + 1) + (d + 1))
+        ((TopCat.of G).singularCup k (λ_ _).inv (λ_ _).hom (0 + (d + 1)) (0 + (d + 1))
+          (0 + 0 + (d + 1) + (d + 1)) (by omega) x x)
+        (TopCat.pontryaginMul k (TopCat.of G) (0 + 0 + (d + 1)) (d + 1)
+          (0 + 0 + (d + 1) + (d + 1)) rfl z
+          (((singularHomologyFunctor (ModuleCat.{0} k) (d + 1)).obj (𝟙_ _)).map g
+            (singularHomologyTopCatSphereGenerator k d))) = 0 := by
+  refine (congrArg _ (pontryaginMul_map_right k g rfl _ z)).trans ?_
+  refine (kronecker_square k (mulBy g) hd x _).trans ?_
+  rw [h2, zero_smul]
+
+/-- The Pontryagin products `z · g_*[Sᵈ⁺¹]` of a class `z` of degree `d + 1` with the image of
+the fundamental class of `Sᵈ⁺¹` under a map `g : Sᵈ⁺¹ → G`: the products with a spherical
+class. -/
+def sphericalProducts (d : ℕ) : Set (Hom' k (0 + 0 + (d + 1) + (d + 1)) (TopCat.of G)) :=
+  Set.range fun p : (TopCat.sphere.{0} (d + 1) ⟶ TopCat.of G) ×
+      Hom' k (0 + 0 + (d + 1)) (TopCat.of G) ↦
+    TopCat.pontryaginMul k (TopCat.of G) (0 + 0 + (d + 1)) (d + 1) (0 + 0 + (d + 1) + (d + 1)) rfl
+      p.2 (((singularHomologyFunctor (ModuleCat.{0} k) (d + 1)).obj (𝟙_ _)).map p.1
+        (singularHomologyTopCatSphereGenerator k d))
+
+/-- **Cup squares vanish modulo two when the homology is spanned by products with spherical
+classes.** Let `G` be a topological monoid, `F` a field of characteristic two and `d + 1` even.
+If `H_{2(d+1)}(G; F)` is spanned by the products `z · g_*[Sᵈ⁺¹]`, then `x ⌣ x = 0` for every
+class `x` of degree `d + 1`.
+
+Proof: over a field a cohomology class is zero when it takes the value zero on every homology
+class (TauCeti: the Kronecker pairing), and on each product the square takes the value zero
+(`singularKronecker_singularCup_self_pontryaginMul`). -/
+theorem singularCup_self_eq_zero_of_span_sphericalProducts (F : Type) [Field F] (h2 : (2 : F) = 0)
+    {d : ℕ} (hd : Even (d + 1)) (hspan : Submodule.span F (sphericalProducts F (G := G) d) = ⊤)
+    (x : (TopCat.of G).singularCohomology (𝟙_ (ModuleCat.{0} F)) F (𝟙_ (ModuleCat.{0} F))
+      (0 + (d + 1))) :
+    (TopCat.of G).singularCup F (λ_ _).inv (λ_ _).hom (0 + (d + 1)) (0 + (d + 1))
+      (0 + 0 + (d + 1) + (d + 1)) (by omega) x x = 0 := by
+  have : Injective (𝟙_ (ModuleCat.{0} F)) := ModuleCat.injective_of_isSemisimpleRing F _
+  refine ((TopCat.of G).singularKronecker_bijective F _).1 ?_
+  rw [map_zero]
+  ext w
+  have hw : w ∈ Submodule.span F (sphericalProducts F (G := G) d) := hspan ▸ Submodule.mem_top
+  induction hw using Submodule.span_induction with
+  | mem w hw =>
+    obtain ⟨⟨g, z⟩, rfl⟩ := hw
+    exact (singularKronecker_singularCup_self_pontryaginMul F h2 hd g x z).trans rfl
+  | zero => exact (map_zero _).trans (map_zero _).symm
+  | add a b _ _ ha hb => rw [map_add, map_add, ha, hb]
+  | smul r a _ ha => rw [map_smul, map_smul, ha]
 
 end Pontryagin
 
