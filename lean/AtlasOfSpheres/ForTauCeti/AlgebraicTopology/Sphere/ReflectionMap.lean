@@ -277,9 +277,9 @@ lemma inner_tangentCircleGenLoop_cubeLeftHalf_nonneg (y : I^(Fin (k + 1))) :
     0 ≤ ⟪(tangentCircleGenLoop hu c (cubeLeftHalf 0 y) : V), u⟫ := by
   rw [inner_tangentCircleGenLoop, coe_cubeLeftHalf_apply_self]
   refine mul_nonneg (by positivity) (Real.sin_nonneg_of_nonneg_of_le_pi ?_ ?_)
-  · have := (y 0).2.1
+  · have := (y 0).property.1
     positivity
-  · have := (y 0).2.2
+  · have := (y 0).property.2
     nlinarith [Real.pi_pos]
 
 /-- The generalized loop of circles is at $p_0$ only on the boundary of the cube, if the
@@ -364,8 +364,8 @@ lemma mem_boundary_of_inner_tangentCircleGenLoop_cubeLeftHalf_eq_zero
   · by_contra hb
     have h0 : (y 0 : ℝ) ≠ 0 := fun h0 ↦ hb ⟨0, Or.inl (Subtype.ext h0)⟩
     have h1 : (y 0 : ℝ) ≠ 1 := fun h1 ↦ hb ⟨0, Or.inr (Subtype.ext h1)⟩
-    have hpos : 0 < (y 0 : ℝ) := lt_of_le_of_ne (y 0).2.1 (Ne.symm h0)
-    have hlt : (y 0 : ℝ) < 1 := lt_of_le_of_ne (y 0).2.2 h1
+    have hpos : 0 < (y 0 : ℝ) := lt_of_le_of_ne (y 0).property.1 (Ne.symm h0)
+    have hlt : (y 0 : ℝ) < 1 := lt_of_le_of_ne (y 0).property.2 h1
     exact (Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])).ne' h
 
 /-- **The collapsed upper half covers the sphere off $u$**, when $c$ covers the equator off
@@ -383,11 +383,11 @@ theorem exists_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, c 
     rw [inner_tangentCircleGenLoop] at hx
     have hsin : sin (2 * π * t 0) ≤ 0 := by
       have h := Real.sin_nonneg_of_nonneg_of_le_pi (x := 2 * π * t 0 - π)
-        (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos, (t 0).2.2])
+        (by nlinarith [Real.pi_pos]) (by nlinarith [Real.pi_pos, (t 0).property.2])
       rw [Real.sin_sub_pi] at h
       linarith
     exact absurd hx (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos (by positivity) hsin))
-  refine ⟨Function.update t 0 ⟨2 * t 0, ⟨by linarith [(t 0).2.1], by linarith⟩⟩, ?_⟩
+  refine ⟨Function.update t 0 ⟨2 * t 0, ⟨by linarith [(t 0).property.1], by linarith⟩⟩, ?_⟩
   rw [reflectionHalfGenLoop_apply, cubeLeftHalf_update 0 t rfl]
 
 /-- **The collapsed upper half identifies only points of the boundary**, when $c$ covers the
@@ -451,16 +451,17 @@ theorem map_sphereReflectionMap_tangentCircleGenLoop
   refine GenLoop.ext _ _ fun t ↦ ?_
   rcases le_or_gt (t 0 : ℝ) (1 / 2) with h | h
   · rw [GenLoop.transAt_apply_of_le 0 _ _ h
-        (a := ⟨2 * t 0, ⟨by linarith [(t 0).2.1], by linarith⟩⟩) rfl,
+        (a := ⟨2 * t 0, ⟨by linarith [(t 0).property.1], by linarith⟩⟩) rfl,
       GenLoop.map_apply, reflectionHalfGenLoop_apply, cubeLeftHalf_update 0 t rfl]
   · rw [GenLoop.transAt_apply_of_lt 0 _ _ h
-        (a := ⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).2.2]⟩⟩) rfl,
+        (a := ⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).property.2]⟩⟩) rfl,
       GenLoop.map_apply, GenLoop.map_apply, GenLoop.symmAt_apply, reflectionHalfGenLoop_apply]
     refine Subtype.ext ?_
     have hz := coe_tangentCircleGenLoop_of_symm hu c (t := t)
       (z := cubeLeftHalf 0 (Function.update (Function.update t 0
-        (⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).2.2]⟩⟩ : I)) 0
-        (σ (Function.update t 0 (⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).2.2]⟩⟩ : I) 0))))
+        (⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).property.2]⟩⟩ : I)) 0
+        (σ (Function.update t 0
+          (⟨2 * t 0 - 1, ⟨by linarith, by linarith [(t 0).property.2]⟩⟩ : I) 0))))
       (by
         rw [coe_cubeLeftHalf_apply_self, Function.update_self, Function.update_self,
           unitInterval.coe_symm_eq]

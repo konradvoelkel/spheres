@@ -1,7 +1,6 @@
 import AtlasOfSpheres.Theory.Groups.BottMap
 import AtlasOfSpheres.Theory.Groups.SpinFive
 import TauCeti.Analysis.Matrix.UnitaryGroup.Connected
-import TauCeti.Topology.Grassmannian.SphereBundle.Exact
 
 /-!
 # The realification `SU(3) → SO(6)` and `π₄(SO(6)) = 0`
@@ -314,74 +313,15 @@ theorem mul_self_soPi_five_four (b : SOPi 5 4) : b * b = 1 := by
     rw [map_add]; exact CharTwo.add_self_eq_zero _
   exact (e.trans e').injective (h.trans (map_zero _).symm)
 
-/-- TauCeti's block embedding, in the coordinates `Fin (1 + 5)`, is `soBlock 5`. -/
-theorem fromBlocksOne_eq_soBlock :
-    (⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5,
-        finiteOrthonormalFrame.continuous_fromBlocksOne 5⟩ :
-        C(specialOrthogonalGroup (Fin 5) ℝ, specialOrthogonalGroup (Fin (1 + 5)) ℝ)) = soBlock 5 :=
-  ContinuousMap.ext fun B ↦ Subtype.ext <| by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-
-/-- `π₅(SO(5)) → π₅(SO(6))` is zero, on the cubes indexed by `Option (Fin 4)`. -/
-theorem map_fromBlocksOne_eq_one
-    (c : HomotopyGroup (Option (Fin 4)) (specialOrthogonalGroup (Fin 5) ℝ) 1) :
-    HomotopyGroup.map (⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5,
-        finiteOrthonormalFrame.continuous_fromBlocksOne 5⟩ :
-        C(specialOrthogonalGroup (Fin 5) ℝ, specialOrthogonalGroup (Fin (1 + 5)) ℝ))
-      (map_one (SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5)) c = 1 := by
-  rw [HomotopyGroup.map_eq_congrEquiv_symm_comp (M := Option (Fin 4)) (N := Fin 5) _ _
-    (finSuccEquiv 4).symm]
-  simp only [Function.comp_apply]
-  have h := map_soBlock_five (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c)
-  have h' : HomotopyGroup.map (N := Fin 5) (⟨SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5,
-        finiteOrthonormalFrame.continuous_fromBlocksOne 5⟩ :
-        C(specialOrthogonalGroup (Fin 5) ℝ, specialOrthogonalGroup (Fin (1 + 5)) ℝ))
-      (map_one (SpecialOrthogonalGroup.fromBlocksOne ℝ 1 5))
-      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := by
-    simpa only [fromBlocksOne_eq_soBlock] using h
-  rw [h']
-  exact (HomotopyGroup.congrMulEquiv (finSuccEquiv 4).symm).symm.map_one
-
 /-- **`π₅(SO(6)) ≅ ℤ`.** In the exact sequence of `SO(5) → SO(6) → S⁵` the map from `π₅(SO(5))` is
-zero, so `π₅(SO(6))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the boundary map to
-`π₄(SO(5))`, in which every element has order two. -/
-theorem nonempty_soPi_six_five : Nonempty (Additive (SOPi 6 5) ≃+ ℤ) := by
-  let P : HomotopyGroup (Option (Fin 4)) (specialOrthogonalGroup (Fin (1 + 5)) ℝ) 1 →*
-      HomotopyGroup (Option (Fin 4)) (sphere (0 : EuclideanSpace ℝ (Fin (1 + 5))) 1)
-        (specialOrthogonalSphereMap 5 1) :=
-    HomotopyGroup.mapHom ⟨specialOrthogonalSphereMap 5, continuous_specialOrthogonalSphereMap 5⟩ rfl
-  have hP : Function.Injective P := by
-    refine (injective_iff_map_eq_one P).2 fun d hd ↦ ?_
-    obtain ⟨c, rfl⟩ := (mem_range_homotopyGroupMap_fromBlocksOne_iff (n := 5)).2
-      (hd.trans HomotopyGroup.mk_const_eq_one.symm)
-    exact map_fromBlocksOne_eq_one c
-  have hsq : ∀ y, ∃ d, P d = y * y := by
-    intro y
-    refine (mem_range_homotopyGroupMap_specialOrthogonalSphereMap_iff (n := 5) (N := Fin 4)).2 ?_
-    rw [specialOrthogonalSphereBoundary_mul, HomotopyGroup.mk_const_eq_one]
-    exact mul_self_soPi_five_four _
-  let e5 : Additive (HomotopyGroup (Fin 5) (sphere (0 : EuclideanSpace ℝ (Fin (1 + 5))) 1)
-      (specialOrthogonalSphereMap 5 1)) ≃+ ℤ :=
-    homotopyGroupSphereAddEquivOfFinrankEq (n := 3) (by rw [finrank_euclideanSpace_fin]) _
-  let c5 := (HomotopyGroup.congrMulEquiv (X := sphere (0 : EuclideanSpace ℝ (Fin (1 + 5))) 1)
-    (x := specialOrthogonalSphereMap 5 1) (finSuccEquiv 4).symm).toAdditive
-  let f : Additive (HomotopyGroup (Option (Fin 4)) (specialOrthogonalGroup (Fin (1 + 5)) ℝ) 1) →+
-      ℤ := (e5.toAddMonoidHom.comp c5.toAddMonoidHom).comp P.toAdditive
-  have hf : Function.Injective f := e5.injective.comp (c5.injective.comp hP)
-  have h2 : ∀ n : ℤ, ∃ a, f a = 2 * n := by
-    intro n
-    obtain ⟨y, hy⟩ := (e5.surjective.comp c5.surjective) n
-    obtain ⟨d, hd⟩ := hsq (Additive.toMul y)
-    refine ⟨Additive.ofMul d, ?_⟩
-    change e5 (c5 (Additive.ofMul (P d))) = 2 * n
-    rw [hd]
-    change e5 (c5 (y + y)) = 2 * n
-    rw [map_add, map_add, show e5 (c5 y) = n from hy]
-    ring
-  obtain ⟨g⟩ := nonempty_addEquiv_int_of_two_mul f hf h2
-  exact ⟨((HomotopyGroup.congrMulEquiv (X := specialOrthogonalGroup (Fin (1 + 5)) ℝ) (x := 1)
-    (finSuccEquiv 4)).toAdditive).trans g⟩
+zero (`map_soBlock_five`), so `π₅(SO(6))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the
+boundary map to `π₄(SO(5))`, in which every element has order two (`mul_self_soPi_five_four`), so
+it contains every square (`BottMap.nonempty_addEquiv_int_of_isFiberSequence`). -/
+theorem nonempty_soPi_six_five : Nonempty (Additive (SOPi 6 5) ≃+ ℤ) :=
+  nonempty_addEquiv_int_of_isFiberSequence (n := 4)
+    (isFiberSequence_specialUnitaryFirstColumn ℝ (n := 5) (by norm_num)) (soBlock_one 5)
+    map_soBlock_five mul_self_soPi_five_four
+    (homotopyGroupSphereAddEquivOfFinrankEq (n := 3) (by rw [finrank_euclideanSpace_fin]) _)
 
 end AtlasOfSpheres.RealSix
 

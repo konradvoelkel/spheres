@@ -14,8 +14,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 * `SO(2) → S¹`, `SU(2) → S³` and `Sp(1) → S³` are bijective and induce isomorphisms of homotopy
   groups (`bijective_evalSO_two`, `bijective_evalSU_two`, `bijective_evalSp_one`): the fibre of the
   first column is a point.
-* `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`: multiplication by a unit complex number, quaternion
-  or octonion is a section of `SO(n) → S^{n-1}` (`splittingHomeomorph`).
+* `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 4, 8`: multiplication by a unit quaternion or octonion is
+  a section of `SO(n) → S^{n-1}` (`splittingHomeomorph`). The case `n = 2` is the first item.
 * `πᵢ(G(n)) ≅ πᵢ(G(n + 1))` in the stable range (`nonempty_suPi_succ`, `nonempty_soPi_succ`,
   `nonempty_spPi_succ`), from the connectivity of the block embeddings; so `π₃(SU(n)) ≅ ℤ` for
   `n ≥ 2`, and `π₂(SO(n)) = 0`.
@@ -188,41 +188,13 @@ noncomputable def splittingMulEquiv [NeZero n] (i : ℕ) [NeZero i] :
 
 end ColumnSection
 
-/-! ### The three frames -/
+/-! ### The two frames -/
 
 /-- The squares of the coordinates of a point of the sphere sum to `1`. -/
 lemma sum_sq_colSphere (x : ColSphere n) : ∑ i, x.1.ofLp i ^ 2 = 1 := by
   have h : ‖x.1‖ = 1 := by simp
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one] at h
   simpa using h
-
-/-- Multiplication by the complex number `x`, as a matrix. -/
-def complexMat (x : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  !![x 0, -x 1;
-    x 1, x 0]
-
-/-- Multiplication by a complex number of norm `1` is orthogonal. -/
-theorem complexMat_mul_transpose (x : Fin 2 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
-    complexMat x * (complexMat x)ᵀ = 1 := by
-  rw [Fin.sum_univ_two] at h
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [complexMat, Matrix.mul_apply, Fin.sum_univ_succ] <;> first | ring1 | linear_combination h
-
-/-- The frame of `S¹` by multiplication. -/
-def complexSection : ColumnSection 1 where
-  mat x := complexMat x.1.ofLp
-  continuous_mat := by
-    have h : Continuous fun x : ColSphere 1 ↦ x.1.ofLp :=
-      (PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal
-    refine continuous_matrix fun i j ↦ ?_
-    fin_cases i <;> fin_cases j <;> simp [complexMat] <;> fun_prop
-  mul_transpose x := complexMat_mul_transpose _ (sum_sq_colSphere x)
-  col_zero x := by ext i; fin_cases i <;> rfl
-  mat_one := by
-    rw [coe_specialOrthogonalSphereMap]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [complexMat]
 
 /-- Multiplication by the quaternion `x`, as a matrix. -/
 def quaternionMat (x : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=

@@ -106,11 +106,12 @@ theorem unitaryReflectionMatrix_mem_unitary {v : ι → K} (hv : star v ⬝ᵥ v
     unitaryReflectionMatrix v ∈ unitary (Matrix ι ι K) :=
   Matrix.one_sub_smul_vecMulVec_mem_unitary (s := 1) (by rw [hv, map_one]) (by norm_num)
 
+omit [Fintype ι] in
 /-- The reflection is Hermitian. -/
 lemma star_unitaryReflectionMatrix (v : ι → K) :
     star (unitaryReflectionMatrix v) = unitaryReflectionMatrix v := by
-  rw [unitaryReflectionMatrix, star_sub, star_one, star_smul, star_trivial, star_eq_conjTranspose,
-    conjTranspose_vecMulVec, star_star]
+  rw [unitaryReflectionMatrix, star_eq_conjTranspose, conjTranspose_sub, conjTranspose_one,
+    conjTranspose_smul, star_trivial, conjTranspose_vecMulVec, star_star]
 
 /-- The reflection in a unit vector is an involution. -/
 lemma unitaryReflectionMatrix_mul_self {v : ι → K} (hv : star v ⬝ᵥ v = 1) :
@@ -256,8 +257,8 @@ omit [StarRing K] [StarNormSqClass K] in
 /-- The cone lies in the unit disc, which is convex. -/
 lemma norm_conePoint_le (y : I × I^N) : ‖conePoint w c y‖ ≤ 1 := by
   refine (norm_add_le _ _).trans ?_
-  rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.2 y.1.2.2),
-    Real.norm_of_nonneg y.1.2.1, mem_sphere_zero_iff_norm.1 w.property,
+  rw [norm_smul, norm_smul, Real.norm_of_nonneg (sub_nonneg.2 y.1.property.2),
+    Real.norm_of_nonneg y.1.property.1, mem_sphere_zero_iff_norm.1 w.property,
     mem_sphere_zero_iff_norm.1 (c y.2).property]
   linarith
 

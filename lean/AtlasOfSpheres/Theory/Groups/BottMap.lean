@@ -4,8 +4,6 @@ import AtlasOfSpheres.Theory.Classical.FreudenthalEven
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
 import TauCeti.AlgebraicTopology.Sphere.Suspension
-import TauCeti.Topology.Grassmannian.SphereBundle.SpecialUnitary
-import TauCeti.Topology.Homotopy.SerreFibration.Exact
 
 /-!
 # The Bott map and `π₄(SU(3)) = 0`
@@ -736,102 +734,54 @@ theorem nonempty_addEquiv_int_of_two_mul {A : Type} [AddGroup A] (f : A →+ ℤ
 
 section Exact
 
-open CategoryTheory
+/-- **The total space of a fibre sequence over a base with `π_{n+1} ≅ ℤ`.** In a fibre sequence
+`F → E → B`, if `π_{n+1}(F) → π_{n+1}(E)` is zero, every element of `π_n(F)` has order two and
+`π_{n+1}(B) ≅ ℤ`, then `π_{n+1}(E) ≅ ℤ`.
 
-/-- The evaluation `SU(3) → S⁵`, `A ↦ A e₀`, as a morphism of `TopCat`. -/
-abbrev sphereHom : _root_.TopCat.of (specialUnitaryGroup (Fin (1 + 2)) ℂ) ⟶
-    _root_.TopCat.of (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1) :=
-  _root_.TopCat.ofHom ⟨specialUnitarySphereMap 2, continuous_specialUnitarySphereMap ℂ 2⟩
-
-/-- The identity, in the fibre over `e₀`. -/
-abbrev fiberOne : sphereHom.fiber (specialUnitarySphereMap 2 1) := ⟨1, rfl⟩
-
-/-- The fibre over `e₀` is `SU(2)`. -/
-def fiberHomeomorph : sphereHom.fiber (specialUnitarySphereMap 2 1) ≃ₜ
-    specialUnitaryGroup (Fin 2) ℂ :=
-  (specialUnitarySphereFiberHomeomorph ℂ 2).symm
-
-theorem fiberHomeomorph_fiberOne : fiberHomeomorph fiberOne = 1 :=
-  (specialUnitarySphereFiberHomeomorph ℂ 2).symm_apply_eq.2
-    specialUnitarySphereFiberHomeomorph_one.symm
-
-/-- The block embedding `SU(2) → SU(1 + 2)`. -/
-abbrev blockMap : C(specialUnitaryGroup (Fin 2) ℂ, specialUnitaryGroup (Fin (1 + 2)) ℂ) :=
-  ⟨specialUnitaryGroup.fromBlocksOne ℂ 1 2, specialUnitaryGroup.continuous_fromBlocksOne 2⟩
-
-/-- TauCeti's block embedding, in the coordinates `Fin (1 + 2)`, is `suBlock 2`. -/
-theorem blockMap_eq_suBlock : blockMap = suBlock 2 :=
-  ContinuousMap.ext fun B ↦ Subtype.ext <| by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-
-/-- `π₅(SU(2)) → π₅(SU(3))` is zero, on the cubes indexed by `Option (Fin 4)`. -/
-theorem map_blockMap_eq_one (c : HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin 2) ℂ) 1) :
-    HomotopyGroup.map blockMap (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2)) c = 1 := by
-  rw [HomotopyGroup.map_eq_congrEquiv_symm_comp (M := Option (Fin 4)) (N := Fin 5) blockMap _
-    (finSuccEquiv 4).symm]
-  simp only [Function.comp_apply]
-  have h := map_suBlock_five (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c)
-  have h' : HomotopyGroup.map (N := Fin 5) blockMap
-      (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2))
-      (HomotopyGroup.congrEquiv (finSuccEquiv 4).symm c) = 1 := by
-    simpa only [blockMap_eq_suBlock] using h
-  rw [h']
-  exact (HomotopyGroup.congrMulEquiv (finSuccEquiv 4).symm).symm.map_one
+Proof: by exactness at `π_{n+1}(E)` the map to `π_{n+1}(B)` is injective
+(`IsFiberSequence.mem_range_map_incl_iff`). Its image is the kernel of the boundary map
+`π_{n+1}(B) → π_n(F)` (`IsFiberSequence.mem_range_map_proj_iff`; the boundary map is that of the
+coordinate `0` of the cube, and the statement does not depend on that choice), which is
+multiplicative (`IsFiberSequence.boundaryOf_mul`), so the image contains every square. A subgroup
+of `ℤ` that contains the even numbers is `ℤ` (`nonempty_addEquiv_int_of_two_mul`). -/
+theorem nonempty_addEquiv_int_of_isFiberSequence {F E B : Type} [TopologicalSpace F]
+    [TopologicalSpace E] [TopologicalSpace B] {i : C(F, E)} {p : C(E, B)} {b : B}
+    (S : IsFiberSequence i p b) {f : F} {e : E} (he : i f = e) {n : ℕ} [NeZero n]
+    (h0 : ∀ c : HomotopyGroup.Pi (n + 1) F f, HomotopyGroup.map i he c = 1)
+    (h2 : ∀ x : HomotopyGroup.Pi n F f, x * x = 1)
+    (eB : Additive (HomotopyGroup.Pi (n + 1) B b) ≃+ ℤ) :
+    Nonempty (Additive (HomotopyGroup.Pi (n + 1) E e) ≃+ ℤ) := by
+  let P : HomotopyGroup.Pi (n + 1) E e →* HomotopyGroup.Pi (n + 1) B b :=
+    HomotopyGroup.mapHom p (S.proj_eq he)
+  have hP : Function.Injective P := (injective_iff_map_eq_one P).2 fun d hd ↦ by
+    rw [HomotopyGroup.mapHom_apply, ← HomotopyGroup.mk_const_eq_one] at hd
+    obtain ⟨c, rfl⟩ := (S.mem_range_map_incl_iff he).2 hd
+    exact h0 c
+  have hsq : ∀ y, ∃ d, P d = y * y := fun y ↦
+    (S.mem_range_map_proj_iff (c := finSuccEquiv n) he).2 <| by
+      rw [S.boundaryOf_mul]
+      exact (h2 _).trans HomotopyGroup.mk_const_eq_one.symm
+  refine nonempty_addEquiv_int_of_two_mul (eB.toAddMonoidHom.comp P.toAdditive)
+    (eB.injective.comp hP) fun m ↦ ?_
+  obtain ⟨d, hd⟩ := hsq (Additive.toMul (eB.symm m))
+  refine ⟨Additive.ofMul d, ?_⟩
+  change eB (Additive.ofMul (P d)) = 2 * m
+  rw [hd]
+  change eB (eB.symm m + eB.symm m) = 2 * m
+  rw [map_add, eB.apply_symm_apply]
+  ring
 
 /-- **`π₅(SU(3)) ≅ ℤ`.** In the exact sequence of `SU(2) → SU(3) → S⁵` the map from `π₅(SU(2))` is
-zero, so `π₅(SU(3))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the boundary map to
-`π₄(SU(2))`, in which every element has order two, so it contains every square. -/
-theorem nonempty_suPi_three_five : Nonempty (Additive (SUPi 3 5) ≃+ ℤ) := by
-  have hp : TauCeti.TopCat.serreFibrations sphereHom :=
-    specialUnitarySphereMap_mem_serreFibrations
-  -- the map to the sphere, as a homomorphism
-  let P : HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin (1 + 2)) ℂ) 1 →*
-      HomotopyGroup (Option (Fin 4)) (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
-        (specialUnitarySphereMap 2 1) :=
-    HomotopyGroup.mapHom sphereHom.hom rfl
-  have hP : Function.Injective P := by
-    refine (injective_iff_map_eq_one P).2 fun d hd ↦ ?_
-    have h1 : HomotopyGroup.map sphereHom.hom
-        (Set.mem_singleton_iff.1 (fiberOne : sphereHom.fiber _).property) d =
-          (⟦GenLoop.const⟧ : HomotopyGroup (Option (Fin 4)) _ _) :=
-      hd.trans HomotopyGroup.mk_const_eq_one.symm
-    obtain ⟨c, rfl⟩ := (TauCeti.TopCat.mem_range_homotopyGroupMap_of_homeomorph_iff hp
-      fiberHomeomorph_fiberOne (i := blockMap)
-      (fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm)
-      (map_one (specialUnitaryGroup.fromBlocksOne ℂ 1 2))).2 h1
-    exact map_blockMap_eq_one c
-  -- squares come from `SU(3)`
-  have hsq : ∀ y, ∃ d, P d = y * y := by
-    intro y
-    refine (TauCeti.TopCat.mem_range_homotopyGroupMap_iff_fibrationBoundaryOfHomeomorph_eq hp
-      fiberHomeomorph_fiberOne (N := Fin 4)).2 ?_
-    rw [TauCeti.TopCat.fibrationBoundaryOfHomeomorph_mul, HomotopyGroup.mk_const_eq_one]
-    exact mul_self_suPi_two_four _
-  -- `π₅(S⁵) ≅ ℤ`
-  let e5 : Additive (HomotopyGroup (Fin 5) (sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
-      (specialUnitarySphereMap 2 1)) ≃+ ℤ :=
-    homotopyGroupSphereAddEquivOfFinrankEq (n := 3)
+zero (`map_suBlock_five`), so `π₅(SU(3))` embeds in `π₅(S⁵) ≅ ℤ`; the image is the kernel of the
+boundary map to `π₄(SU(2))`, in which every element has order two (`mul_self_suPi_two_four`), so
+it contains every square (`nonempty_addEquiv_int_of_isFiberSequence`). -/
+theorem nonempty_suPi_three_five : Nonempty (Additive (SUPi 3 5) ≃+ ℤ) :=
+  nonempty_addEquiv_int_of_isFiberSequence (n := 4)
+    (isFiberSequence_specialUnitaryFirstColumn ℂ (n := 2) (by norm_num)) (suBlock_one 2)
+    map_suBlock_five mul_self_suPi_two_four
+    (homotopyGroupSphereAddEquivOfFinrankEq (n := 3)
       (by rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex,
-        finrank_euclideanSpace_fin]) _
-  let c5 := (HomotopyGroup.congrMulEquiv (X := sphere (0 : EuclideanSpace ℂ (Fin (1 + 2))) 1)
-    (x := specialUnitarySphereMap 2 1) (finSuccEquiv 4).symm).toAdditive
-  let f : Additive (HomotopyGroup (Option (Fin 4)) (specialUnitaryGroup (Fin (1 + 2)) ℂ) 1) →+ ℤ :=
-    (e5.toAddMonoidHom.comp c5.toAddMonoidHom).comp P.toAdditive
-  have hf : Function.Injective f := e5.injective.comp (c5.injective.comp hP)
-  have h2 : ∀ n : ℤ, ∃ a, f a = 2 * n := by
-    intro n
-    obtain ⟨y, hy⟩ := (e5.surjective.comp c5.surjective) n
-    obtain ⟨d, hd⟩ := hsq (Additive.toMul y)
-    refine ⟨Additive.ofMul d, ?_⟩
-    change e5 (c5 (Additive.ofMul (P d))) = 2 * n
-    rw [hd]
-    change e5 (c5 (y + y)) = 2 * n
-    rw [map_add, map_add, show e5 (c5 y) = n from hy]
-    ring
-  obtain ⟨g⟩ := nonempty_addEquiv_int_of_two_mul f hf h2
-  exact ⟨((HomotopyGroup.congrMulEquiv (X := specialUnitaryGroup (Fin (1 + 2)) ℂ) (x := 1)
-    (finSuccEquiv 4)).toAdditive).trans g⟩
+        finrank_euclideanSpace_fin]) _)
 
 end Exact
 
