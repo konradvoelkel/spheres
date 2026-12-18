@@ -199,6 +199,9 @@ def loopToMoore (n : ℕ) : C(LoopSphere n, MooreLoopSphere n) :=
   (MooreLoopSpace.homotopyEquivPath (pole n)).symm.toFun.comp
     ((sphereMove (Sphere.pt (n + 1)) (pole n)).toContinuousMap.loopMap (sphereMove_apply _ _))
 
+/-- The comparison $\Omega S^{n+1} \to \Omega' S^{n+1}$ is a weak homotopy equivalence: it is a
+homeomorphism of loop spaces (the change of the base point by `sphereMove`) followed by the
+homotopy equivalence of the loops with the Moore loops (TauCeti). -/
 lemma isWeakHomotopyEquivalence_loopToMoore (n : ℕ) :
     (loopToMoore n).IsWeakHomotopyEquivalence := by
   let e := sphereMove (Sphere.pt (n + 1)) (pole n)
@@ -218,6 +221,9 @@ lemma isWeakHomotopyEquivalence_loopToMoore (n : ℕ) :
 def mooreSuspension (n : ℕ) [NeZero n] : C(Sphere n, MooreLoopSphere n) :=
   (loopToMoore n).comp (suspensionLoop n)
 
+/-- $\sigma \colon S^n \to \Omega' S^{n+1}$ is $(n + j)$-connected for $j \leq n - 1$, where
+$n = m + 2$: this is `Freudenthal.isNConnected_suspensionLoop`, carried along the weak homotopy
+equivalence `loopToMoore`. -/
 lemma isNConnected_mooreSuspension (m : ℕ) {j : ℕ} (hj : j ≤ m + 1) :
     (mooreSuspension (m + 2)).IsNConnected (m + j + 2) :=
   (isWeakHomotopyEquivalence_loopToMoore _).isNConnected_comp_iff.2
@@ -277,7 +283,13 @@ theorem exists_eq_mulBy (m q : ℕ)
 
 /-- **The square of a class of degree `n` on `ΩSⁿ⁺¹`**, for `n` even: its value on the product of
 the class of `Sⁿ` with a class `z` of degree `n` is twice a value of a class of degree `n`. With
-coefficients in a field of characteristic two the square is therefore zero. -/
+coefficients in a field of characteristic two the square is therefore zero.
+
+Proof: over a field a cohomology class is zero when it takes the value zero on every homology
+class (TauCeti: the Kronecker pairing). Every class of $H_{2n}(\Omega' S^{n+1})$ is a product
+$\gamma \cdot z$ of the class $\gamma$ of $S^n$ with a class $z$ of degree $n$ (`exists_eq_mulBy`),
+and on it $x \smile x$ takes the value $2 \langle b \smile c, z \rangle = 0$
+(`kronecker_square`). -/
 theorem singularCup_self_eq_zero (F : Type) [Field F] (h2 : (2 : F) = 0) (m : ℕ)
     (hm : Even (m + 2))
     (x : (TopCat.of (MooreLoopSphere (m + 2))).singularCohomology (𝟙_ (ModuleCat.{0} F)) F
