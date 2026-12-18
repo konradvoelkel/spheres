@@ -2,8 +2,8 @@
 import { esc, inline } from "../../lib/md.mjs";
 import { isGroupAtlas } from "../../lib/signs.mjs";
 import { env, ORIGIN, SITE } from "../config.mjs";
-import { ATLAS_ORDER, atlases, B, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
-import { plainLabel, plural } from "../text.mjs";
+import { ATLAS_ORDER, atlases, B, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
+import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { defaultPage, valuesIn } from "../console.mjs";
 import { atlasDataset, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
@@ -11,7 +11,11 @@ import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
 import { CONCEPT_MAP } from "../concept-map.mjs";
+import { LS } from "../lean-report.mjs";
 import { progressLegend, progressOf } from "../progress.mjs";
+
+// the intro's count of proved Lean statements, as /about/ counts them (texts.mjs: lean_proofs)
+const LEAN_PROOFS = LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length;
 
 const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
@@ -105,12 +109,20 @@ page("/", {
   },
   body:
     `<h1>${esc(HOME_TITLE)}</h1>\n` +
-    '<p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps ' +
-    "between them: realizations, stabilization, fixed points, completion. Every value names its source down to the " +
-    "theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, " +
-    "which are only constrained, and where the conjectures stand.</p>\n" +
+    '<p class="lede">This site collects what is known about the homotopy groups of spheres. Besides the classical ' +
+    "groups, it covers their motivic, C₂-equivariant and étale versions, and shows how these are related, for example " +
+    "by complex realization or by taking fixed points. For every group you can see the paper and the theorem its " +
+    "value comes from.</p>\n" +
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
+    // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
+    '<p class="lede">I built it with Claude, which read more than 4,000 research papers and wrote down each value ' +
+    "together with its source. Because the theories are related, a group known in one of them often determines a " +
+    "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +
+    "still unknown. Nearly every group is also stated in Lean" +
+    // a build without the Lean audit knows no proofs: leave the count out rather than print 0
+    (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
+    ".</p>\n" +
     "<h2>The atlases</h2>\n" +
     '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂ and F₄.</p>\n' +
     `${CONCEPT_MAP}\n` +
