@@ -46,6 +46,8 @@ What the generated statements are written with. `Core.lean` collects the motivic
 | `EquivariantDescent.lean` | The double mapping cylinder with an involution |
 | `EquivariantFibration.lean` | The fibration of equivariant maps on `S^{(b+1)σ}` over those on `S^{bσ}` |
 | `SphereLoopMap.lean` | The loop map `x ↦ (s ↦ x ∧ κ(s))` of a representation sphere `S^{d+qσ}` into the loops of its suspension by `S¹` or `S^σ` is `(2k − 1)`-connected, `k = d + q`: on `π_{m+1}` it is TauCeti's suspension, and Freudenthal's theorem applies |
+| `EquivariantLoops.lean` | The loops of a `C₂`-space at a fixed point as a `C₂`-space, and the exchange: based `C₂`-maps `S^{bσ} → ΩX'` are the loops of the based `C₂`-maps `S^{bσ} → X'` |
+| `EquivariantFreudenthal.lean` | The equivariant suspension theorem: the trivial suspension `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})` is bijective for `a ≤ 2p − 2`, `a − b ≤ 2(p − q) − 2`, and onto one further |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |

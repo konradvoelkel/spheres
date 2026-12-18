@@ -23,8 +23,9 @@ doubled equivariantly.
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II.2 (the equivariant Whitehead theorem;
-  here only for the cells of `S^{bσ}`, by hand).
+* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II (2.6) (the equivariant Whitehead
+  theorem, as the atlas statement `c2_freudenthal_iso` cites it; here only for the cells of
+  `S^{bσ}`, by hand).
 -/
 
 open MulAction Topology ContinuousMap Set
