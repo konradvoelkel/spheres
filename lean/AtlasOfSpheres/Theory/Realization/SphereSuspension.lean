@@ -31,11 +31,8 @@ comparison, precomposition with its quotient map `Iⁿ⁺¹ → Δⁿ⁺¹`, fol
 `t ↦ (1 - tₙ, …, 1 - t₀)` of the cube (`RealizationPi.lean`). With the reversal the simplicial
 suspension is the product with the circle in the last coordinate of the cube, the convention of
 TauCeti's suspension homomorphism, so both theorems hold without a sign and without a reversed
-loop. Until 2026-12-18 only the stable maps used the reversal, and this file carried it as a map
-`revOp` after an evaluation with values in the opposite group; the unstable maps used TauCeti's
-comparison alone and the commutativity of the target. Now the reversal is part of the one
-comparison (`Realization.piGrpToFix`), and `RealizationMaps.lean` has the list of what each map
-used before and uses now.
+loop. The reversal is part of the one comparison (`Realization.piGrpToFix`) that the unstable and
+the stable maps share; `RealizationMaps.lean` has the list of all identifications.
 
 ## Generality
 

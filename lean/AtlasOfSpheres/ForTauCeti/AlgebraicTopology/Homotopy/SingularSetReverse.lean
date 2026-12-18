@@ -23,17 +23,27 @@ based maps (`TopCat.toSSetPiMulEquivHomotopyGroupReverse_map`).
 
 ## Why the reversal
 
-The products of `π_{n+1}(Sing X)` run in the last direction of the cube, those of Mathlib in the
-first, in the opposite sense. The reversal of the cube exchanges the two. With it the simplicial
-loop isomorphism `π_{n+1}(Ω K) ≅ π_{n+2}(K)` becomes the adjunction in the last coordinate of the
-cube, the convention of TauCeti's suspension homomorphism of the spheres; without it, it is the
-adjunction in the first coordinate with the loop reversed. In degrees at least two the two
-isomorphisms differ by the sign `(-1)^{(n+1)(n+2)/2}`, the degree of the reversal on the sphere
-`Iⁿ⁺¹/∂Iⁿ⁺¹`; this sign is not proved here and nothing uses it.
+Any anti-automorphism of `π_{n+1}(X, x)` after TauCeti's bijection gives a group isomorphism;
+inversion is one (`MulEquiv.inv'`). The reversal of the cube is chosen for the suspension. By
+TauCeti's bijection alone the simplicial loop isomorphism `π_{n+1}(Ω K) ≅ π_{n+2}(K)` is, on
+cubes, the adjunction in the first coordinate with the loop reversed; after the reversal it is the
+adjunction in the last coordinate, the convention of TauCeti's suspension homomorphism of the
+spheres. Both statements are proved in `AtlasOfSpheres/Theory/Realization`
+(`PtSSet.loopPi_loopAdj` in `SingularLoops.lean`, `reverse_firstProd` in
+`RealizationPairing.lean`), not in this file.
+
+In degrees at least two this isomorphism and TauCeti's `toSSetPiMulEquivHomotopyGroup` differ by
+the map the reversal induces, which should be the sign `(-1)^{(n+1)(n+2)/2}`, the degree of the
+reversal on the sphere `Iⁿ⁺¹/∂Iⁿ⁺¹`; this is not proved and nothing uses it.
 
 ## Generality
 
 Any topological space and any base point, every positive degree.
+
+## References
+
+No source was read for this file. The bijection and its two group structures are TauCeti's
+(`TauCeti/AlgebraicTopology/Homotopy/SingularSet.lean`).
 -/
 
 @[expose] public noncomputable section
@@ -66,7 +76,7 @@ lemma toSSetPiMulEquivHomotopyGroupReverse_apply
     (toSSetPiMulEquivHomotopyGroupMulOpposite_apply a)
 
 /-- The isomorphism is natural in based maps. -/
-theorem toSSetPiMulEquivHomotopyGroupReverse_map {Y : TopCat.{u}} (f : X ⟶ Y)
+lemma toSSetPiMulEquivHomotopyGroupReverse_map {Y : TopCat.{u}} (f : X ⟶ Y)
     (a : KanComplex.π (n + 1) (toSSet.obj X) (toSSetObj₀Equiv.symm x)) :
     toSSetPiMulEquivHomotopyGroupReverse Y (f x) n
         (KanComplex.π.map (toSSet.map f) (toSSet_map_app_toSSetObj₀Equiv_symm f x) a) =

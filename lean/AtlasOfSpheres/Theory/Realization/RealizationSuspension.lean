@@ -248,7 +248,7 @@ lemma piGrpToFix_spaceMap {A : TopCat.{u}} (Φ : Family A K K') (a : A) (n : ℕ
 the last coordinate of the cube**: for a pairing `P : C × K → K'` and a loop `κ` in `C`, a class
 `[γ]` of `π_{n+1}` goes to the class of `(t, s) ↦ P (κ s, γ t)` in `π_{n+2}`. No sign and no
 reversed loop appear, because `piGrpToFix` reads the simplicial classes on the reversed cube. -/
-lemma piGrpToFix_pairPi {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') (κ : C(I, C))
+theorem piGrpToFix_pairPi {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') (κ : C(I, C))
     (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀) (κ' : C(Fin 1 → I, C))
     (hκ' : ∀ s ∈ Cube.boundary (Fin 1), κ' s = c₀) (h : ∀ s, κ' s = κ (s 0)) (n : ℕ)
     (b : (piGrp (R.space K) n).obj (op U)) :

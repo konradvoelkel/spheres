@@ -25,17 +25,30 @@ it is an involution of the generalized loops (`GenLoop.reverse`) and of the homo
 
 ## Why it is here
 
-A comparison of homotopy groups that reverses products (as TauCeti's comparison of the simplicial
-with the cubical homotopy groups of a space does) becomes a homomorphism after the reversal, in
-every positive degree and without commutativity. Where the group is commutative the reversal is
-the multiplication by the degree `(-1)^{n(n+1)/2}` of `ρ` on the sphere `Iⁿ/∂Iⁿ`; that is not
-proved here and nothing uses it.
+TauCeti's comparison of the simplicial with the cubical homotopy groups of a space reverses
+products. Any anti-automorphism of the group turns it into a homomorphism: inversion does
+(`MulEquiv.inv'`), and so does the identity where the group is commutative. The reversal of the
+cube is chosen for the suspension. On cubes the simplicial loop isomorphism is the product with
+the reversed loop in the first coordinate; after the reversal it is the product with the loop in
+the last coordinate, the convention of TauCeti's suspension homomorphism of the spheres. This is
+proved in `AtlasOfSpheres/Theory/Realization` (`PtSSet.loopPi_loopAdj`, `reverse_firstProd`), not
+in this file.
+
+Where the group is commutative the reversal should be the multiplication by the degree
+`(-1)^{n(n+1)/2}` of `ρ` on the sphere `Iⁿ/∂Iⁿ`; that is not proved and nothing uses it.
 
 ## Generality
 
-Any topological space and base point; the cube is indexed by `Fin n` because the statement uses
-the order of the coordinates. The product of the group is used in one coordinate only, so the
-statement holds in degree one too.
+Any topological space and any base point; `reverseMulEquiv` in every positive degree. The cube is
+indexed by `Fin n` because `ρ` reverses the order of the coordinates. `reverse_mul` does not need
+the order: the flip `t ↦ 1 - t` of all coordinates alone turns a product into the product in the
+other order, for a cube over any index type, and the reversal of the order is TauCeti's reindexing
+(`GenLoop.congr`, `HomotopyGroup.congrMulEquiv`) along `Fin.revPerm`, a homomorphism. The file
+does not state the two steps apart.
+
+## References
+
+No source was read for this file; the statements are elementary and the proofs are ours.
 -/
 
 @[expose] public section
@@ -104,7 +117,7 @@ private lemma update_reverse (t : Fin n → I) (i : Fin n) (a b : I)
 /-- **The reversal of a concatenation is the concatenation of the reversals in the other order**:
 the first half of the coordinate `n - 1 - i` of the cube is the second half of the coordinate `i`
 of the reversed cube. -/
-lemma reverse_transAt (i : Fin n) (p q : GenLoop (Fin n) X x) :
+theorem reverse_transAt (i : Fin n) (p q : GenLoop (Fin n) X x) :
     reverse (GenLoop.transAt i.rev p q) = GenLoop.transAt i (reverse q) (reverse p) := by
   have hb (r : GenLoop (Fin n) X x) (t : Fin n → I) (a : I) (ha : a = 0 ∨ a = 1) :
       r (Function.update t i.rev a) = x := r.2 _ ⟨i.rev, by simpa using ha⟩
@@ -155,9 +168,9 @@ lemma reverse_reverse (a : HomotopyGroup (Fin n) X x) : reverse (reverse a) = a 
   induction a using Quotient.inductionOn with | h γ
   exact congrArg (Quotient.mk _) (GenLoop.reverse_reverse γ)
 
-/-- The reversal turns a product into the product in the other order: the product concatenates in
-one coordinate, and the reversal flips it. -/
-lemma reverse_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
+/-- **The reversal turns a product into the product in the other order**: the product concatenates
+in one coordinate, and the reversal flips it. -/
+theorem reverse_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
     reverse (a * b) = reverse b * reverse a := by
   induction a using Quotient.inductionOn with | h p
   induction b using Quotient.inductionOn with | h q

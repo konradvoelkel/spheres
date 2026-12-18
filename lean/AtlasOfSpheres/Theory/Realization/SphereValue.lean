@@ -31,11 +31,15 @@ and stable.
   `RepSphere.underlyingHomeomorph`, the one that the forgetful map of the `C₂`-equivariant atlas
   uses (`c2Underlying`).
 
-No sign appears in the three suspension theorems. What is not proved: how `sphereVal` changes
-with the orders. A permutation of the cube acts on the class by its sign; a permutation of the
-coordinates of the target sphere is a map of degree its sign, which acts by that sign only after
-stabilization. So in the block orders the two suspensions commute with `sphereVal` only up to
-such a reordering.
+No sign appears in the three suspension theorems. Not proved, here or elsewhere in the library:
+how `sphereVal` changes with the orders. (A permutation of the cube should act on the class by its
+sign; a permutation of the coordinates of the target sphere is a map of degree its sign, which
+acts by that sign only after stabilization.) So for the block orders, which the unstable maps use,
+the compatibility of `sphereVal` with the two suspensions is not proved.
+
+## References
+
+No source was read for this file: it fixes conventions of this library.
 
 ## Generality
 

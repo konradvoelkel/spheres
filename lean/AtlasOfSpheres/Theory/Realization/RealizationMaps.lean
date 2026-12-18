@@ -27,55 +27,53 @@ class of `π_{n+1}` of the fixed points of the `w`-fold loops of `S^{d+qσ}`
 (`Realization.spherePi`, `SphereSuspension.lean`). The sections over a field of the homotopy sheaf
 are those of the presheaf (`BaseSections.lean`).
 
-## One orientation (Konrad's decision of 2026-12-18)
+## The identifications
 
 A realization map identifies the realization of a motivic sphere with a sphere, on the source and
 on the target. The unstable maps of this file and the stable maps (`StableRealization.lean`,
-`StableC2Realization.lean`) use the same identifications since 2026-12-18. The steps, with what each
-map used before and uses now:
+`StableC2Realization.lean`) use the same identifications, all through `Realization.spherePi`:
 
-1. *A simplicial class of `π_{n+1}`, on the cube `I^{n+1}`.*
-   Before, unstable: by TauCeti's quotient map `q : I^{n+1} → Δ^{n+1}`; this reverses products, and
-   the maps were homomorphisms by the commutativity of the target.
-   Before, stable: by `q ∘ ρ`, with `ρ t = (1 - tₙ, …, 1 - t₀)` the reversal of the cube; a
-   homomorphism in every degree.
-   Now, both: by `q ∘ ρ` (`TopCat.toSSetPiMulEquivHomotopyGroupReverse`, in
-   `Realization.piGrpToFix`).
-2. *The `w`-fold loops, on the cube `I^w`.* Before and now, both: by TauCeti's cube map
-   `I^w → S^w = S^{wσ}` (`repCube`, in `cubeVal`).
-3. *The order of the coordinates of the cube `I^{n+1} × I^w`.* Before and now, unstable: the
-   simplicial coordinates, then the loop coordinates (`blockIndex`). Stable: this order at the first
-   term of the sequence, and each `ℙ¹`-suspension adds its two coordinates at the end (`cubeOrder`).
-4. *The homeomorphism `S^{d+qσ} ≅ S^{d+q}`.* Before and now, unstable: the sign coordinates, then
-   the trivial ones; it was written `c2UnderlyingHomeomorph` and is now
-   `repToSphere (blockIndex _)`, the same homeomorphism (`repToSphere_blockIndex`). Stable: this
-   order at the first term, new coordinates at the end (`sphereOrder`).
-5. *`C₂`: the fixed points of the loops as based equivariant maps.* Before and now, both: the
-   exponential law `toBased`.
+1. *A simplicial class of `π_{n+1}`, on the cube `I^{n+1}`*: by `q ∘ ρ`, with
+   `q : I^{n+1} → Δ^{n+1}` TauCeti's quotient map and `ρ t = (1 - tₙ, …, 1 - t₀)` the reversal of
+   the cube (`TopCat.toSSetPiMulEquivHomotopyGroupReverse`, in `Realization.piGrpToFix`).
+2. *The `w`-fold loops, on the cube `I^w`*: by TauCeti's cube map `I^w → S^w = S^{wσ}` (`repCube`,
+   in `cubeVal`).
+3. *The order of the coordinates of the cube `I^{n+1} × I^w`.* Unstable: the simplicial
+   coordinates, then the loop coordinates (`blockIndex`). Stable: this order at the first term of
+   the sequence, and each `ℙ¹`-suspension adds its two coordinates at the end (`cubeOrder`).
+4. *The homeomorphism `S^{d+qσ} ≅ S^{d+q}`.* Unstable: the sign coordinates, then the trivial ones
+   (`repToSphere (blockIndex _)`, which is `RepSphere.underlyingHomeomorph` by
+   `repToSphere_blockIndex`). Stable: this order at the first term, new coordinates at the end
+   (`sphereOrder`).
+5. *`C₂`: the fixed points of the loops as based equivariant maps*: by the exponential law
+   `toBased`; in the stable terms it is followed by the identification of the spheres along an
+   equality of their indices (`toBasedIdx`).
 
-So the two differed in the first step only, by the homeomorphism `ρ` of the cube. On a commutative
-group `π_{n+1}` the map induced by `ρ` is the sign `(-1)^{(n+1)(n+2)/2}`; this sign stood between
-the unstable and the stable maps, and it is gone from the definitions. It is not proved in Lean and
-no proof uses it.
+The reason for `ρ` in the first step is the suspension. By `q` alone the simplicial suspension is,
+on cubes, the product with the reversed loop in the first coordinate (`PtSSet.loopPi_loopAdj`).
+After `ρ` it is the product with the loop in the last coordinate (`reverse_firstProd`,
+`Realization.piGrpToFix_pairPi`), the convention of TauCeti's suspension homomorphism of the
+spheres (`Realization.spherePi_circleSuspension`). So the realization maps commute with the two
+motivic suspensions without a sign when the new coordinates of the cube and of the sphere are
+placed last (`sphereVal_circleSuspension`, `sphereVal_gmSuspension`), and on the first term of the
+stable sequence the stable map is `complexPiHom` followed by the stabilization (`stableTerm_zero`,
+`complexStable_ι_zero`).
 
-The reason for `q ∘ ρ`: the simplicial suspension is then the product with the circle in the last
-coordinate of the cube, the convention of TauCeti's suspension homomorphism of the spheres
-(`Realization.spherePi_circleSuspension`). The realization maps commute with the two motivic
-suspensions without a sign when the new coordinates are placed last (`sphereVal_circleSuspension`,
-`sphereVal_gmSuspension`), and the stable map on the first term of its sequence is the unstable map
-followed by the stabilization (`stableTerm_zero`, `complexStable_ι_zero`).
-
-What changed for a reader of the atlas: `complex_unstable` and `real_unstable` changed by the sign
-`(-1)^{i(i+1)/2}`, `i = a - b`. Injectivity, surjectivity and bijectivity, the only values the atlas
-records for these maps, do not see it.
+The comparison by `q` alone reverses products, and `ρ` makes it a homomorphism in every degree.
+Where the target is commutative, `q` alone gives a homomorphism too; the two differ by the map
+that `ρ` induces on `π_{n+1}`. By a computation by hand that map is the sign
+`(-1)^{(n+1)(n+2)/2}`, the degree of `ρ`. This is not proved in Lean and no proof uses it.
 
 ## Not formalized
 
 The realization as a functor on the homotopy category of motivic spaces, and that these maps are
-the ones it induces; that they are natural in the sphere. The compatibility with the suspensions is
-proved for the orders with the new coordinates last, not for the block orders of the unstable maps
-(the two differ by a permutation of the coordinates, see `SphereValue.lean`). Real realization is
-defined by the fixed points of the complex one, not by the real points directly.
+the ones it induces; that they are natural in the sphere. The identifications above are choices,
+so an agreement with a map of the literature may hold only up to a sign that depends on the
+degrees. The compatibility with the suspensions is proved for the orders with the new coordinates
+last, not for the block orders of the unstable maps (the two differ by a permutation of the
+coordinates, see `SphereValue.lean`). No statement compares `complexUnstable` with `complexStable`:
+`complexStable_ι_zero` is about `complexPiHom`. Real realization is defined by the fixed points of
+the complex one, not by the real points directly.
 
 ## Generality
 
@@ -161,21 +159,10 @@ def c2PiHom (d q n w : ℕ) :
 
 /-! ### The atlas maps -/
 
-/-- The homotopy groups of spheres are commutative: in degree at least `2` always, in degree `1` by
-`π₁(S¹) ≅ ℤ` and `π₁(Sⁿ) = 0` for `n ≥ 2`. (The sphere `S⁰` is left out in degree `1`.) -/
-lemma spherePi_comm {m i : ℕ} [NeZero i] (h : 2 ≤ i ∨ 1 ≤ m) (x y : SpherePi m i) :
-    x * y = y * x := by
-  by_cases hi : 2 ≤ i
-  · have : Nontrivial (Fin i) := Fin.nontrivial_iff_two_le.2 hi
-    exact mul_comm x y
-  · obtain rfl : i = 1 := by have := NeZero.ne i; omega
-    obtain rfl | hm : m = 1 ∨ 1 < m := by omega
-    · obtain ⟨e⟩ := spherePi_one_one
-      refine Additive.ofMul.injective (e.injective ?_)
-      exact (e.map_add (.ofMul x) (.ofMul y)).trans
-        ((add_comm _ _).trans (e.map_add (.ofMul y) (.ofMul x)).symm)
-    · obtain ⟨e⟩ := spherePi_unit_of_lt hm
-      exact Additive.ofMul.injective (e.injective rfl)
+/-- The homotopy groups of spheres are commutative in degree at least `2`. -/
+lemma spherePi_comm {m i : ℕ} [NeZero i] (h : 2 ≤ i) (x y : SpherePi m i) : x * y = y * x := by
+  have : Nontrivial (Fin i) := Fin.nontrivial_iff_two_le.2 h
+  exact mul_comm x y
 
 /-- The homotopy groups of spheres along equalities of the dimension and of the degree. -/
 def spherePiCast {m m' i j : ℕ} [NeZero i] [NeZero j] (hm : m = m') (h : i = j) :
@@ -191,7 +178,7 @@ def complexUnstable (p q a b : ℕ) (hq : q ≤ p) (hb : b + 2 ≤ a) [NeZero a]
     (baseSections (.of ℂ) AddCommGrpCat.{0}).obj
       (motivicPiAb (motSphereFt (Spec (.of ℂ)) (p - q) q) (a - b - 1) b) →+
         Additive (SpherePi p a) :=
-  abSectionsHom (.of ℂ) _ (spherePi_comm (Or.inl (by omega)))
+  abSectionsHom (.of ℂ) _ (spherePi_comm (by omega))
     ((spherePiCast (i := a - 1 + 1) rfl (by omega)).comp
       (complexPiHom (p - q) q (a - b - 1) b (by omega) (by omega)))
 
@@ -215,15 +202,15 @@ def realUnstable (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i) (hb : b +
     (baseSections (.of ℝ) AddCommGrpCat.{0}).obj
       (motivicPiAb (motSphereFt (Spec (.of ℝ)) (p - q) q) (a - b - 1) b) →+
         Additive (SpherePi m i) :=
-  abSectionsHom (.of ℝ) _ (spherePi_comm (Or.inl (by omega)))
+  abSectionsHom (.of ℝ) _ (spherePi_comm (by omega))
     ((spherePiCast (i := a - b - 1 + 1) hm (by omega)).comp (realPiHom (p - q) q (a - b - 1) b))
 
 /-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) ⟶ π_{a-b}(S^{p-q})` on the sheaves of groups, for
-`a ≥ b + 1` and `q + 1 ≤ p`. A homomorphism in degree `a - b = 1` too, with no appeal to the
-commutativity of the target; so the definition does not use `q + 1 ≤ p`, which is the range in which
-the atlas states the map. -/
+`a ≥ b + 1`. A homomorphism in degree `a - b = 1` too, with no appeal to the commutativity of the
+target. The atlas states the map for `q + 1 ≤ p` (`motivicRealGrp`); the definition does not need
+it. -/
 def realUnstableGrp (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i) (hb : b + 1 ≤ a)
-    (_hq : q + 1 ≤ p) [NeZero i] :
+    [NeZero i] :
     (baseSections (.of ℝ) AddGrpCat.{0}).obj
       (motivicPiGrp (motSphereFt (Spec (.of ℝ)) (p - q) q) (a - b - 1) b) →+
         Additive (SpherePi m i) :=

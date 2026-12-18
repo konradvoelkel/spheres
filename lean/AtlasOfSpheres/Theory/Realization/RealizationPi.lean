@@ -23,9 +23,8 @@ only such place on the way of a realization map. It uses
 `TopCat.toSSetPiMulEquivHomotopyGroupReverse`: TauCeti's comparison followed by the reversal
 `t ↦ (1 - tₙ, …, 1 - t₀)` of the cube. This is a homomorphism in every degree, and with it the
 simplicial suspension is the suspension in the last coordinate of the cube
-(`Realization.piGrpToFix_pairPi`, `RealizationSuspension.lean`). Until 2026-12-18 `piGrpToFix` had
-values in the opposite group, and the unstable and the stable maps left it in two different ways;
-`RealizationMaps.lean` has the list.
+(`Realization.piGrpToFix_pairPi`, `RealizationSuspension.lean`). `RealizationMaps.lean` has the
+list of all identifications of a realization map.
 
 ## Generality
 

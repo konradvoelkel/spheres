@@ -70,7 +70,7 @@ the product with the loop in the last coordinate.** For a pairing `ν : C × M �
 each variable and a loop `κ` in `C`: the class of `(t₀, t) ↦ ν (κ (1 - t₀), γ t)`, read on the
 reversed cube, is the class of `(t, s) ↦ ν (κ s, γ' t)`, with `γ'` the loop `γ` on the reversed
 cube. -/
-lemma reverse_firstProd {C : TopCat.{u}} {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M']
+theorem reverse_firstProd {C : TopCat.{u}} {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M']
     {c₀ : C} {m₀ : M} {m₀' : M'} (ν : C(C × M, M')) (hl : ∀ m, ν (c₀, m) = m₀')
     (hr : ∀ c, ν (c, m₀) = m₀') (κ : C(I, C)) (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀)
     (κ' : C(Fin 1 → I, C)) (hκ' : ∀ s ∈ Cube.boundary (Fin 1), κ' s = c₀)
