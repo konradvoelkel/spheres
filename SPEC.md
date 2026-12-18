@@ -2608,9 +2608,13 @@ $\operatorname{SO}(9)$.
   $H_3(\mathbb{O})$, each with the topology of the linear automorphisms of a finite-dimensional real vector space
   (`ExceptionalGroups.lean`, on TauCeti's octonions and Albert algebra); a cell is `Additive (G2Pi i)` or `Additive (F4Pi i)`, and
   a cell completed at a prime is tensored with `ℤ_[p]` as for the classical groups (§5.7: the groups of a compact Lie group are
-  finitely generated). That these are the compact, simply connected groups of type $G_2$ and $F_4$ is classical and not proved in Lean.
-  $E_6$, $E_7$, $E_8$ have no definition; their cells are skipped with the reason `exceptional`. The maps to and from the
-  exceptional groups have no Lean rendering yet.
+  finitely generated). $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra
+  $H_3(\mathbb{O})\otimes\mathbb{C}$ that preserve the determinant (a cubic form) and the Hermitian form $\langle X,Y\rangle=T(\tau X\circ Y)$,
+  $\tau$ the complex conjugation of the coefficients (Yokota, *Exceptional Lie groups*, §3), with the topology of the units of the
+  endomorphisms in their module topology; a cell is `Additive (E6Pi i)`. That these are the compact, simply connected groups of type
+  $G_2$, $F_4$ and $E_6$ is classical and not proved in Lean; checked for $E_6$: the Hermitian form is a sum of squares of absolute values, the
+  cube roots of unity are in the group, $-1$ is not. $E_7$, $E_8$ have no definition; their cells are skipped with the reason `exceptional`.
+  The maps to and from the exceptional groups have no Lean rendering yet.
 - **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
   of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.
 

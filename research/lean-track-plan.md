@@ -16,10 +16,10 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,164 statements):
+**Stated, not proved** (3,026 → 3,226 statements):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
-- 116 statements of the exceptional atlas: `G₂` and `F₄` are defined (`ExceptionalGroups.lean`).
+- 178 statements of the exceptional atlas: `G₂`, `F₄` and `E₆` are defined (`ExceptionalGroups.lean`); `E₇`, `E₈` and the maps are not.
 
 **Open:**
 
@@ -150,6 +150,14 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   `H₃(𝕆)`, the usual definition of `F₄` (my choice). That these are the compact, simply connected groups of that type is classical and not in Lean; no statement
   is proved from the definitions. 116 statements stand on them. Options: keep; or take another model of `F₄` (the isometries of the octonionic projective plane);
   or remove the commit. Recommended: keep.
+- **`E₆` is defined in Yokota's form** (`ExceptionalGroups.lean`, my choice; nobody asked for it): the `ℂ`-linear automorphisms of the complex Albert algebra
+  `H₃(𝕆) ⊗ ℂ` (`TauCeti.CompactAlbertAlgebra ℂ`) that preserve the determinant and the Hermitian form `⟨X, Y⟩ = T(τX ∘ Y)`. I wrote the definition from memory of
+  Yokota, *Exceptional Lie groups* (arXiv:0902.0431), §3, and did not read it at the locator; that this group is compact, connected and simply connected of type
+  `E₆` is his theorem and not in Lean. Checked in Lean: the Hermitian form is a sum of squares of absolute values; the cube roots of unity are in the group and
+  `−1` is not (so it is not the adjoint form). 62 statements stand on it. Options: keep; keep after reading Yokota §3 at the locator; or remove the commit.
+  Recommended: read the locator, then keep. `E₇` (Freudenthal's 56-dimensional space with its quartic form) and `E₈` (a compact real form of the Lie algebra)
+  have no definition: for both I would have to write formulas from memory that nothing here checks, and for `E₈` the Serre construction of mathlib is not
+  known to be finite-dimensional in Lean.
 
 Open from before:
 

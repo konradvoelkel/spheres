@@ -333,14 +333,19 @@ def test_localized_items_of_the_classical_and_stable_c2_atlases_are_stated() -> 
 def test_localized_items_elsewhere_stay_unstated() -> None:
     # the motivic groups are not known to be finitely generated, so G ⊗ ℤ_p is not their
     # completion (rationalizing and inverting the characteristic are tensor products, and stated). The
-    # stable C₂ groups are finitely generated (Segal 1971), so their localized items are stated
+    # stable C₂ groups are finitely generated (Segal 1971), so their localized items are stated.
+    # One cell of a group stays out: π₁(E₆) at 2, because π₁ of a topological group is not a
+    # commutative group in Lean, and the tensor product needs one
     _, skipped = L.inventory(DOM, PLAIN)
     kinds = {a.id: a.kind for a in DOM.atlases.values()}
     loc = [s for s in skipped if s.category == "localized"]
     assert loc
+    pi_1 = [s for s in loc if "commutative group" in s.reason]
+    assert [s.key for s in pi_1] == ["kachi_1968_e678_two_primary.n6_i1"]
     assert all(
         kinds[s.atlas] not in LT.LOCALIZED_KINDS
         or s.item_kind in ("rule", "map_rule")
+        or s in pi_1
         for s in loc
     )
 
@@ -396,7 +401,7 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
 
 
 def test_exceptional_groups_with_a_definition_are_stated() -> None:
-    """G₂ and F₄ (ranks 2 and 4) are groups of automorphisms in Lean; E₆, E₇, E₈ have no definition."""
+    """G₂, F₄ and E₆ (ranks 2, 4, 6) are groups of automorphisms in Lean; E₇, E₈ have no definition."""
     blocks, skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert (
@@ -407,10 +412,10 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
         by["kachi_mimura_1999_three_primary.n4_i22"].statement
         == "Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) ℤ_[3] ≃+ ZMod 27)"
     )
+    e6 = [b for b in blocks if b.atlas == "exceptional" and ".n6_" in b.key]
+    assert e6 and all("E6Pi" in b.statement for b in e6)
     exc = [s for s in skipped if s.category == "exceptional"]
-    assert exc and all(
-        ".n6_" in s.key or ".n7_" in s.key or ".n8_" in s.key for s in exc
-    )
+    assert exc and all(".n7_" in s.key or ".n8_" in s.key for s in exc)
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:

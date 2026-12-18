@@ -249,7 +249,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "expression": "a condition has no Lean rendering",
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
-    "exceptional": "E₆, E₇ and E₈ have no Lean definition yet",
+    "exceptional": "E₇ and E₈ have no Lean definition yet",
     "other": "other",
 }
 
@@ -634,16 +634,17 @@ def _classical_group(name: str) -> Cell:
 
 
 # the exceptional groups with a Lean definition, by their rank (ExceptionalGroups.lean): the automorphisms of the
-# octonions and of the compact Albert algebra
-EXCEPTIONAL_PI = {2: "G2Pi", 4: "F4Pi"}
+# octonions and of the compact Albert algebra, and the automorphisms of the complex Albert algebra that preserve
+# the determinant and the Hermitian form
+EXCEPTIONAL_PI = {2: "G2Pi", 4: "F4Pi", 6: "E6Pi"}
 
 
 def _exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_i of G₂ or F₄ at the identity (ExceptionalGroups.lean); E₆, E₇, E₈ have no Lean definition."""
+    """π_i of G₂, F₄ or E₆ at the identity (ExceptionalGroups.lean); E₇, E₈ have no Lean definition."""
     name = EXCEPTIONAL_PI.get(t["n"]) if isinstance(t["n"], int) else None
     if name is None:
         raise Unexpressible(
-            "E₆, E₇ and E₈ have no Lean definition yet", "exceptional"
+            "E₇ and E₈ have no Lean definition yet", "exceptional"
         )
     i, comm = _degree(s["i"], ctx)
     return f"Additive ({name} {i})", comm

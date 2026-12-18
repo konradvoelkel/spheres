@@ -8,6 +8,12 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - 22 cells of the tables of Araki–Iriye are proved, 111 proofs in all: for $s<0$ the fixed-point map $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ is bijective (proved on
   2026-12-16), so the cell is the classical stable stem, or zero for $s<w$.
 
+## 2026-12-18 — Lean: $E_6$ is defined
+
+- `ExceptionalGroups.lean`: $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra $H_3(\mathbb{O})\otimes\mathbb{C}$
+  that preserve the determinant and the Hermitian form (Yokota's form of the compact, simply connected group), a Hausdorff topological group.
+  62 new statements, 3,226 in all: the values of $E_6$ at 2 and at 3 and its first groups. $E_7$, $E_8$ and the maps stay without a statement.
+
 ## 2026-12-18 — Lean: $G_2$ and $F_4$ are defined
 
 - `ExceptionalGroups.lean`: $G_2$ is the group of automorphisms of the real octonions and $F_4$ that of the compact Albert algebra $H_3(\mathbb{O})$
