@@ -5,6 +5,7 @@ import Mathlib.Topology.Algebra.Module.ModuleTopology
 import TauCeti.Algebra.AlbertAlgebra.Compact.Determinant
 import TauCeti.Algebra.Algebra.AutomorphismGroup
 import TauCeti.Analysis.AlbertAlgebra.Compact
+import AtlasOfSpheres.TopologicalGroupPi
 
 /-!
 # The exceptional groups `G₂`, `F₄`, `E₆` and `E₇`

@@ -2617,7 +2617,8 @@ $\operatorname{SO}(9)$.
   $\mathfrak{P}=\mathfrak{J}\oplus\mathfrak{J}\oplus\mathbb{C}\oplus\mathbb{C}$ with $\alpha(P\times Q)\alpha^{-1}=\alpha P\times\alpha Q$ that preserve
   its Hermitian form (Yokota §§4.1, 4.2 and Theorem 4.9.2; the formulas of $P\times Q$ are transcribed, and checked in Lean on the scalar
   matrices against his Lemma 4.1.1); a cell is `Additive (E7Pi i)`. $E_8$ has no definition; its cells are skipped with the reason
-  `exceptional`, and so are $\pi_1(E_6)$, $\pi_1(E_7)$ at 2 (`localized`: $\pi_1$ of a topological group is no commutative group in Lean).
+  `exceptional`. $\pi_1$ of a topological group at $1$ is a commutative group in Lean (`TopologicalGroupPi.lean`, by the Eckmann–Hilton argument
+  with the pointwise product of loops), so $\pi_1(E_6)$ and $\pi_1(E_7)$ at 2 are tensor products like the other cells.
   The maps to and from the exceptional groups have no Lean rendering yet.
 - **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
   of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.

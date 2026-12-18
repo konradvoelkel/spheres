@@ -641,12 +641,13 @@ EXCEPTIONAL_PI = {2: "G2Pi", 4: "F4Pi", 6: "E6Pi", 7: "E7Pi"}
 
 
 def _exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_i of G₂, F₄, E₆ or E₇ at the identity (ExceptionalGroups.lean); E₈ has no Lean definition."""
+    """π_i of G₂, F₄, E₆ or E₇ at the identity (ExceptionalGroups.lean); E₈ has no Lean definition.
+    π_1 of a topological group at 1 is commutative too (TopologicalGroupPi.lean), so a given i ≥ 1 is."""
     name = EXCEPTIONAL_PI.get(t["n"]) if isinstance(t["n"], int) else None
     if name is None:
         raise Unexpressible("E₈ has no Lean definition yet", "exceptional")
     i, comm = _degree(s["i"], ctx)
-    return f"Additive ({name} {i})", comm
+    return f"Additive ({name} {i})", comm or isinstance(s["i"], int)
 
 
 def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:

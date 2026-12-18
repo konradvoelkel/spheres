@@ -13,8 +13,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - `ExceptionalGroups.lean`: $E_6$ is the group of $\mathbb{C}$-linear automorphisms of the complex Albert algebra $H_3(\mathbb{O})\otimes\mathbb{C}$
   that preserve the determinant and the Hermitian form, and $E_7$ that of the automorphisms of Freudenthal's 56-dimensional space that preserve
   its cross product and its Hermitian form (Yokota's forms of the compact, simply connected groups, read in *Exceptional Lie groups*, §§3.1, 4.1,
-  4.2), as Hausdorff topological groups. 126 new statements, 3,290 in all: the values of $E_6$ and $E_7$ at 2 and at 3 and their first groups.
+  4.2), as Hausdorff topological groups. 128 new statements, 3,292 in all: the values of $E_6$ and $E_7$ at 2 and at 3 and their first groups.
   $E_8$ and the maps stay without a statement.
+- `TopologicalGroupPi.lean`, proved: the homotopy groups of a topological group at $1$ are commutative, $\pi_1$ included. With it the values of
+  $\pi_1(E_6)$ and $\pi_1(E_7)$ at 2 are stated as tensor products.
 
 ## 2026-12-18 — Lean: $G_2$ and $F_4$ are defined
 

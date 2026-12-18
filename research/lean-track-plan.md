@@ -16,10 +16,11 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - T3: `freudenthal_even_sphere_2n_surjective` (`FibreLifting.lean`, `FreudenthalEven.lean`).
 - 22 cells of the stable `C₂` tables in the stems `−1` and `−2`: they are `π^s_{s−w}` by the fixed-point map, which was proved bijective for `s < 0` before.
 
-**Stated, not proved** (3,026 → 3,290 statements):
+**Stated, not proved** (3,026 → 3,292 statements):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
-- 242 statements of the exceptional atlas: `G₂`, `F₄`, `E₆` and `E₇` are defined (`ExceptionalGroups.lean`); `E₈` and the maps are not.
+- 244 statements of the exceptional atlas: `G₂`, `F₄`, `E₆` and `E₇` are defined (`ExceptionalGroups.lean`); `E₈` and the maps are not.
+  Two of them (`π₁` of `E₆`, `E₇` at 2) need `π₁` of a topological group to be commutative, which is proved (`TopologicalGroupPi.lean`).
 
 **Open:**
 

@@ -47,4 +47,5 @@ the use of AI is named in the pull request.
 |---|---|---|
 | TauCeti | `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` (`PointedLoops.lean`) | rests on our circle in every universe (`PointedCircle.lean`); TauCeti's lives in universe 0 because mathlib's `SSet.S1` does. First make both polymorphic |
 | TauCeti | smash products of one-point compactifications | not built (`lean-refactoring.md` §3.4) |
+| mathlib | `π_n(G, 1)` of a topological group is commutative for `n ≥ 1` (`TopologicalGroupPi.lean`, mathlib only) | should be stated for `HSpace` (mathlib's `Topology/Homotopy/HSpaces.lean`), where the product is unital only up to homotopy and the proof needs one more step |
 | later | `MilnorWittK` with grading and residues | after the redesign of `lean-refactoring.md` §4.2 |

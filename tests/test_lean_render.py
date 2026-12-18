@@ -334,17 +334,14 @@ def test_localized_items_elsewhere_stay_unstated() -> None:
     # the motivic groups are not known to be finitely generated, so G ⊗ ℤ_p is not their
     # completion (rationalizing and inverting the characteristic are tensor products, and stated). The
     # stable C₂ groups are finitely generated (Segal 1971), so their localized items are stated.
-    # Two cells of groups stay out: π₁(E₆) and π₁(E₇) at 2, because π₁ of a topological group is
-    # not a commutative group in Lean, and the tensor product needs one
+    # No cell of a group stays out: π₁ of a topological group at 1 is a commutative group in Lean
+    # (TopologicalGroupPi.lean), so π₁(E₆) and π₁(E₇) at 2 are tensor products too
     _, skipped = L.inventory(DOM, PLAIN)
     kinds = {a.id: a.kind for a in DOM.atlases.values()}
     loc = [s for s in skipped if s.category == "localized"]
     assert loc
     pi_1 = [s for s in loc if "commutative group" in s.reason]
-    assert [s.key for s in pi_1] == [
-        "kachi_1968_e678_two_primary.n6_i1",
-        "kachi_1968_e678_two_primary.n7_i1",
-    ]
+    assert pi_1 == []
     assert all(
         kinds[s.atlas] not in LT.LOCALIZED_KINDS
         or s.item_kind in ("rule", "map_rule")
@@ -422,6 +419,12 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
         assert cells and all(name in b.statement for b in cells)
     exc = [s for s in skipped if s.category == "exceptional"]
     assert exc and all(".n8_" in s.key for s in exc)
+    # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
+    by = {b.key: b for b in blocks}
+    assert (
+        "TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2]"
+        in by["kachi_1968_e678_two_primary.n6_i1"].statement
+    )
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
