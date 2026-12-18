@@ -549,7 +549,8 @@ def katex_css(page: str, dist: Path = KATEX) -> str:
     )
     families = set(_ALWAYS)
     for m in _CLASS_RULE.finditer(_FONT_FACE.sub("", css)):
-        if set(re.findall(r"\.([\w-]+)", m.group(1))) & used:
+        asked = set(re.findall(r"\.([\w-]+)", m.group(1))) - {"katex"}
+        if asked & used:
             families.add(m.group(2))
 
     def face(m: re.Match[str]) -> str:
