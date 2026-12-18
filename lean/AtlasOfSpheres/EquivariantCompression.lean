@@ -290,16 +290,25 @@ theorem cubeCompression_signMapsMap_zero {e : C(X, Y)} (he : IsBasedEquivariant 
 
 /-! ## All cells -/
 
-/-- **The induced map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes** if `e`
-compresses `n`-cubes on the fixed points and `(n + j)`-cubes for `1 ≤ j ≤ b`. -/
-theorem cubeCompression_signMapsMap [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
-    {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) (hx₀ : x₀ ∈ fixedPoints C₂ X) {n : ℕ}
-    (hfix : CubeCompression n (fixedMap he)) :
+/-- **The induced map on the based `C₂`-maps out of `S^{bσ}` compresses `n`-cubes** if the one on
+the maps out of `S⁰` does and `e` compresses `(n + j)`-cubes for `1 ≤ j ≤ b`. -/
+theorem cubeCompression_signMapsMap_of_zero [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
+    {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {n : ℕ}
+    (h0 : CubeCompression n (signMapsMap he 0)) :
     (b : ℕ) → (∀ j, 1 ≤ j → j ≤ b → CubeCompression (n + j) e) →
       CubeCompression n (signMapsMap he b)
-  | 0, _ => cubeCompression_signMapsMap_zero he hx₀ hfix
+  | 0, _ => h0
   | b + 1, h => cubeCompression_signMapsMap_succ he (h (b + 1) (by omega) le_rfl)
-      (cubeCompression_signMapsMap he hx₀ hfix b fun j h1 h2 ↦ h j h1 (by omega))
+      (cubeCompression_signMapsMap_of_zero he h0 b fun j h1 h2 ↦ h j h1 (by omega))
+
+/-- The same from the fixed points: `e` compresses `n`-cubes on the fixed points and
+`(n + j)`-cubes for `1 ≤ j ≤ b`. -/
+theorem cubeCompression_signMapsMap [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
+    {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) (hx₀ : x₀ ∈ fixedPoints C₂ X) {n : ℕ}
+    (hfix : CubeCompression n (fixedMap he)) (b : ℕ)
+    (h : ∀ j, 1 ≤ j → j ≤ b → CubeCompression (n + j) e) :
+    CubeCompression n (signMapsMap he b) :=
+  cubeCompression_signMapsMap_of_zero he (cubeCompression_signMapsMap_zero he hx₀ hfix) b h
 
 /-- **The equivariant Whitehead theorem for `S^{bσ}`, in a range.** If `e` is `m₁`-connected on the
 fixed points and `m₂`-connected on the underlying spaces, the induced map on the based `C₂`-maps out

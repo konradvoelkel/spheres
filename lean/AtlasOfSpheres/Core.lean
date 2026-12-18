@@ -23,6 +23,7 @@ import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.EquivariantCompression
+import AtlasOfSpheres.SphereLoopMap
 import AtlasOfSpheres.EquivariantStableRange
 import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantSignRow
