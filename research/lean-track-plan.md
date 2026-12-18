@@ -46,11 +46,22 @@ may fail).
 So three kinds of work are left: finishing the statements, a short list of proofs within reach of the tools built here, and single tools that each
 open a group of statements. In that order below; the order between phases 2 and 3 is yours.
 
-### Phase 0: before anything else (S)
+### Phase 0: done (2026-12-18)
 
-1. **Read what TauCeti added since the pin.** If it has a tool of phase 3 (a Gysin sequence over a general base, the homology of `K(ℤ/2, n)` in low
-   degrees, an EHP sequence), raise the pin in a commit of its own (about 10 GB of cache; mathlib moves with it) and take that tool's phase first.
-2. **Your decisions** (at the end of this file): the cohomological dimension in `cd k ≤ 2` unblocks nine items at once (1a).
+1. **What TauCeti added since the pin.** The pin is the tag `main-2026-12-06`; the newest is `main-2026-12-17` (12,567 files added, 243 of them in
+   algebraic topology; read from the file lists of the two tags and the headers of the files named here).
+   - **The whole second page of the Serre spectral sequence over any base:** `E²_{n,q} ≅ H_n(B; H_q(F))` for every row and column, the fibre homology as
+     a local system (`AlgebraicTopology/Singular/Fibration/ArbitraryBase/SecondPage.lean`, through Brown's model in
+     `DGLocalSystem/Path/BrownModel/SpectralSequence/ArbitraryBase.lean`). The pinned version has the bottom row and the column 0 only. This is what T4
+     waited for: with two rows the spectral sequence is a Gysin sequence. It is also the entrance to the homology of `K(ℤ/2, n)` (phase 3a).
+   - Smaller: path-connected H-spaces are abelian spaces (`Topology/Homotopy/HomotopyGroup/HSpace.lean`), pointed homotopies of James' reduced
+     product, the cohomology ring of `ℂPⁿ` in its own folder, cross products, reduced generalized homology theories, stable quasicategories.
+   - Not there: Steenrod squares, an EHP sequence, Bott periodicity of the groups, anything motivic beyond a base change of the Nisnevich site; the new
+     octonion files are about the split octonions.
+   - What raising the pin costs: Lean `v4.37.0-rc1 → v4.37.0`, mathlib eleven days on; of our 166 direct imports from TauCeti one file moved
+     (`Cellular/ComplexProjective/Cohomology.lean` became a folder) and 47 changed; the part of TauCeti we import is rebuilt once, locally and in CI.
+     Whether to raise it is Konrad's decision (at the end).
+2. **The source's definition behind `cd k ≤ 2`** is read (at the end, first decision).
 
 ### Phase 1: every item stated (49 → between 12 and 25)
 
@@ -80,7 +91,7 @@ Left after it: the five open values, `Hmot`, `KadamsQ`, `Spin(9) → F₄`, `G�
 | # | Tool | Opens | Risk |
 |---|---|---|---|
 | 3a | **The second stem**: `η₃η₄ ≠ 0` (`π₅(S³)` is already a quotient of `ℤ/2`, by T3) | `serre_stem_2`, 9 cells of Toda's table, `π^s_2`, `π₅` of `SO(3)`, `SO(4)`, `SO(5)`, `Sp(2)`: 15 statements, and it is the door to every later stem | Three routes, none short: `H₅(K(ℤ/2, 3))` by the path fibrations, which needs the spectral sequence beyond its exact sequence; the EHP sequence, from TauCeti's James–Hopf map; `Sq²` with the Adem relation `Sq²Sq² = Sq³Sq¹` on a complex with three cells. The spike decides |
-| 3b | **A Gysin sequence for a fibration with a rational sphere as fibre** | T4, Serre's rational theorem: three families (`serre_rational_unstable_zero`, `_q`, `serre_rational_stable_zero`) | The second page of TauCeti's spectral sequence beyond the bottom row; to be surveyed again |
+| 3b | **A Gysin sequence for a fibration with a rational sphere as fibre** | T4, Serre's rational theorem: three families (`serre_rational_unstable_zero`, `_q`, `serre_rational_stable_zero`) | TauCeti has the whole second page since `main-2026-12-17` (phase 0); with the pin raised, what is left is the Gysin sequence of a spectral sequence with two rows, and the route of T4 |
 | 3c | **Bott periodicity of `U`** | `su_stable_z`, `su_stable_zero`, ten cells of `SU(n)`; the real case (six statements, ten cells) is a second theory | Larger than 3a and 3b together; only if TauCeti moves there |
 | 3d | **V4, V5**: `𝔾ₘ^{∧q}` and the simplicial circle | four motivic families, the first motivic values beyond `𝔾ₘ` | The `𝔸¹`-invariance of a sheafified quotient, and `H¹_Nis(U, ℤ) = 0`; a design page first |
 
@@ -334,12 +345,20 @@ over the `ρ`-suspensions. So the statement needs both suspensions bijective in 
 
 ## Decisions for Konrad
 
+- **Raise the pin of TauCeti from `main-2026-12-06` to `main-2026-12-17`?** What it brings and what it costs is under "Phase 0" above. Recommended: yes, in a
+  commit of its own, before any other work starts on the next plan, so that every work package builds on the same versions.
+
 None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
 
 - **Which cohomological dimension is `cd k ≤ 2`?** Seven items over "low-dimensional fields" (Ormsby–Østvær) require `cd_le_2`, which has no Lean rendering; they
   stay without a statement. Options: `TauCeti.cohomologicalDimension (Field.absoluteGaloisGroup k) ≤ 2` (the supremum over all primes, as in `FiniteCdLevelFour`), or
-  the 2-cohomological dimension only, or what the paper defines (to be read at its §2). Recommended: read the definition in the paper, then the first if it agrees.
-  Blocked: `oo_low_dim_first_stem_vanishing`, `oo_low_dim_second_stem_vanishing` and five entries `motivic_stable_pi_*_low_dim*`.
+  the 2-cohomological dimension only. Read on 2026-12-18 in the cached text of arXiv:1310.2970v2, Definition 1.1: "A field `k` is called
+  `ℓ`-low-dimensional if `cd_ℓ k ≤ 2` and `ℓ ≠ p`. A field `k` is low-dimensional if `cd k ≤ 2`", with Serre's *Galois cohomology* (I §3, II §2) as the
+  reference for `cd`, and the remark that `cd_p k ≤ 1` in characteristic `p`, so that low-dimensional means `ℓ`-low-dimensional for all `ℓ ≠ p`.
+  TauCeti's `cohomologicalDimension G` is the supremum over the primes `p` of `cd_p G`, defined by the vanishing of `Hⁱ(G, M)` for `i > n` and
+  `p`-primary torsion `M`: Serre's definition. Recommended: the first option.
+  Blocked: `oo_low_dim_first_stem_vanishing`, `oo_low_dim_second_stem_vanishing`, five entries `motivic_stable_pi_*_low_dim*`, and the two completed
+  entries `motivic_stable_pi_1_0_low_dim_2_complete` and `_3_complete`.
 - **A section-level item with the characteristic inverted is stated on the groups**, `π(k) ⊗ ℤ[1/e] ≅ V ⊗ ℤ[1/e]`, not on the sections of the localized sheaf
   `(π ⊗ ℤ[1/e])(k)`. Over a field the two agree (a Nisnevich covering of the spectrum of a field splits), which is not proved in Lean. I took the groups, as the
   sources state them and as M1 did for the classical atlases. The other option changes one function of the generator (`tensored`).
