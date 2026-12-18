@@ -2,6 +2,7 @@ import AtlasOfSpheres.EquivariantFreudenthal
 import AtlasOfSpheres.EquivariantTrivialTarget
 import AtlasOfSpheres.EquivariantDegreeRow
 import AtlasOfSpheres.Freudenthal
+import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 /-!
 # The `C₂`-equivariant stable stem `0` in the weights `0`, `1`, `2`
@@ -13,7 +14,8 @@ of the range it maps onto it. Three unstable values that were proved before then
 of the stable table in the stem `0`:
 
 * `π^{C₂}_{0,0} ≅ ℤ ⊕ π^s_0` (`c2StablePi_zero_zero`), from the equivariant degree
-  `π^{C₂}_{4,2}(S^{4,2}) ≅ ℤ ⊕ ℤ` (`c2_degree_main`);
+  `π^{C₂}_{4,2}(S^{4,2}) ≅ ℤ ⊕ ℤ` (`c2_degree_main`); rationally it is `ℚ ⊕ ℚ`
+  (`c2StablePi_zero_zero_rat`);
 * `π^{C₂}_{0,1} = 0` (`c2StablePi_zero_one`), from `π^{C₂}_{2,1}(S^{2,0}) = 0`
   (`subsingleton_c2Pi_zero_one`), which is at the edge of the range;
 * `π^{C₂}_{0,2} ≅ ℤ` (`c2StablePi_zero_two`), from `π^{C₂}_{4,2}(S^{4,0}) ≅ π_4(S^4)`
@@ -106,6 +108,17 @@ theorem c2StablePi_zero_zero : Nonempty (C2StablePi 0 0 ≃+ ℤ × StableStem 0
   exact ⟨(e'.symm.trans e).trans ((AddEquiv.refl ℤ).prodCongr
     (e₀.symm.trans (AddEquiv.ofBijective (stableStemι 0 0)
       (Freudenthal.bijective_stableStemι le_rfl))))⟩
+
+/-- Rationally `π^{C₂}_{0,0}` is `ℚ ⊕ ℚ`. -/
+theorem c2StablePi_zero_zero_rat : Nonempty (TensorProduct ℤ (C2StablePi 0 0) ℚ ≃+ ℚ × ℚ) := by
+  obtain ⟨e⟩ := c2StablePi_zero_zero
+  obtain ⟨e₀⟩ := spherePi_self 0
+  let e' : C2StablePi 0 0 ≃+ ℤ × ℤ := e.trans ((AddEquiv.refl ℤ).prodCongr
+    ((AddEquiv.ofBijective (stableStemι 0 0) (Freudenthal.bijective_stableStemι le_rfl)).symm.trans
+      e₀))
+  exact ⟨(((TensorProduct.congr e'.toIntLinearEquiv (LinearEquiv.refl ℤ ℚ)).trans
+    (TensorProduct.prodLeft ℤ ℤ ℤ ℤ ℚ)).trans
+    ((TensorProduct.lid ℤ ℚ).prodCongr (TensorProduct.lid ℤ ℚ))).toAddEquiv⟩
 
 /-- `π^{C₂}_{0,1} = 0`. -/
 theorem c2StablePi_zero_one : Nonempty (C2StablePi 0 1 ≃+ Unit) := by

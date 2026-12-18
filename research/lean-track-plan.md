@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 116 statements):
+**Proved** (61 → 117 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -21,6 +21,7 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - Three cells of the stable `C₂` table in the stem `0` (`EquivariantStableZero.lean`): `π^{C₂}_{0,0} ≅ ℤ ⊕ π^s_0`, `π^{C₂}_{0,1} = 0`, `π^{C₂}_{0,2} ≅ ℤ`. The
   stabilization is additive, so a group in the stable range is the stable stem; the unstable values were proved before (the equivariant degree, the two rows
   with a trivial target), the middle one sits at the edge of the range, where the stabilization is onto.
+  With the first, the family `heller_ormsby_rational_c2_zero` (`π^{C₂}_{0,0} ⊗ ℚ ≅ ℚ ⊕ ℚ`).
 
 **Stated, not proved** (3,026 → 3,371 statements; 72 items of the atlas have none, 217 before):
 

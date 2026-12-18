@@ -58,7 +58,8 @@ Value: Q + Q; rationalized: the cell is G ⊗ ℚ. See https://spheres.konradvoe
 theorem heller_ormsby_rational_c2_zero (s w : ℤ) (h : s = 0 ∧ w = 0) :
     Nonempty (TensorProduct ℤ (C2StablePi s w) ℚ ≃+ ℚ × ℚ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨rfl, rfl⟩ := h
+  exact c2StablePi_zero_zero_rat
 -- ATLAS-STUB-END: heller_ormsby_rational_c2_zero
 
 -- ATLAS-STUB-BEGIN: segal_rational_c2_finite  sha256:7dabc133e833da06

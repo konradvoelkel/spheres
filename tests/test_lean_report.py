@@ -138,6 +138,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         "c2_unstable_sign_target_vanishing",
         "c2_unstable_vanishing",
         "fixed_points_negative",
+        "heller_ormsby_rational_c2_zero",
     }
     # the cells of the stable C_2 tables in the stems -1 and -2 (2026-12-18): the fixed-point map is bijective there;
     # and three cells of the stem 0, from unstable values in the stable range and at its edge
