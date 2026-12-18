@@ -1,4 +1,4 @@
-import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology
+import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Basic
 import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Inclusion
 import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Coefficients
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic

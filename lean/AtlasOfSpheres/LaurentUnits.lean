@@ -112,6 +112,7 @@ lemma exists_eq_T [IsDomain A] {f : A[T;T⁻¹]} (hf : IsUnit f) (h : evalOne A 
 
 lemma coeff_T (n m : ℤ) : (T n : A[T;T⁻¹]).coeff m = if n = m then 1 else 0 := by
   simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- The coefficients of a unit with value `1` at `1` have no common zero. -/
 theorem exists_coeff_notMem {f : A[T;T⁻¹]} (hf : IsUnit f) (h : evalOne A f = 1)

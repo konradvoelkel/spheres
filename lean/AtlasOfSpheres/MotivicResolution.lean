@@ -49,8 +49,8 @@ theorem coeff_mul_mil {m : ℕ →₀ ℕ} {l : Places} (hl : GoodL l)
     have : expo p.2 = expo S ↔ p.2 = S := ⟨fun h ↦ by
       rw [← (hl p List.mem_cons_self).2, h, hS], fun h ↦ h ▸ rfl⟩
     by_cases h : p.2 = S
-    · rw [if_pos (this.2 h), if_pos h, h]; ring
-    · rw [if_neg (mt this.1 h), if_neg h]; ring
+    · rw [ite_eq_left (this.2 h), ite_eq_left h, h]; ring
+    · rw [ite_eq_right (mt this.1 h), ite_eq_right h]; ring
 
 end MotivicSteenrod
 
@@ -98,11 +98,11 @@ theorem wcode_eq_mwt {n : ℕ} (hn : Good n) : wcode n = mwt (expo n) := by
     intro i hi
     by_contra h
     apply hi
-    simp only [expo, Finsupp.add_apply, Finsupp.single_apply]
-    have : ¬ 0 = i := by omega
-    have : ¬ 1 = i := by omega
-    have : ¬ 2 = i := by omega
-    have : ¬ 3 = i := by omega
+    simp only [expo, add_apply, Finsupp.single_apply]
+    have : ¬ i = 0 := by omega
+    have : ¬ i = 1 := by omega
+    have : ¬ i = 2 := by omega
+    have : ¬ i = 3 := by omega
     simp [*]
   rw [mwt_eq_four h4, wcode, vp_eq Nat.prime_two h0, vp_eq Nat.prime_three h0,
     vp_eq Nat.prime_five h0, vp_eq (p := 7) (by decide) h0]
@@ -185,7 +185,7 @@ theorem evC_append (s : ℕ) {n : ℕ} {dg : Fin n → ℤ} (z : free MotivicSte
 theorem term_eq {n : ℕ} {dg : Fin n → ℤ} (z : free MotivicSteenrod.deg dg) (s : ℕ) (k : Fin n)
     {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) :
     τ ^ c.pw s ((k : ℕ), code m) * atC z ((k : ℕ), code m) = τ ^ c.gwt s k * coeff m (z k) := by
-  simp only [atC, dif_pos k.2, expo_code hm, pw, wcode_code hm, pow_add, Fin.eta]
+  simp only [atC, dite_eq_left k.2, expo_code hm, pw, wcode_code hm, pow_add, Fin.eta]
   rw [coeff_eq m]
   ring
 
@@ -218,7 +218,7 @@ theorem sumOn_terms {n : ℕ} {dg : Fin n → ℤ} {m : ℕ →₀ ℕ} {l : Pla
         have h2 := wcode_eq_mwt hg
         have e : c.gwt (s + 1) i = c.gwt s j + c.eterm s i q + wcode q.2 := by
           unfold eterm; subst h; omega
-        simp only [atC, dif_pos i.2, pw, Fin.eta, e, h1, h2, pow_add]
+        simp only [atC, dite_eq_left i.2, pw, Fin.eta, e, h1, h2, pow_add]
         rw [coeff_eq (expo p.1)]
         ring
       · simp [hp2]
@@ -372,7 +372,7 @@ open Classical in
 noncomputable def dq (a b : F2τ) : F2τ := if h : b ∣ a then h.choose else 0
 
 theorem mul_dq {a b : F2τ} (h : b ∣ a) : b * dq a b = a := by
-  rw [dq, dif_pos h]
+  rw [dq, dite_eq_left h]
   exact h.choose_spec.symm
 
 /-- Substituting the rows of a matrix adds up their values. -/
@@ -474,7 +474,7 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
     obtain ⟨k, n, hn, e, hwt, -⟩ := hc.mem_matrix hl'
     obtain rfl : p = ((k : ℕ), code n) := e
     show _ = τ ^ c.pw (s + 1) ((k : ℕ), code n) * atC _ ((k : ℕ), code n)
-    rw [term_eq c _ (s + 1) k hn, ofCoords_apply, coeff_eq n (w k), hwc k n, if_pos hwt]
+    rw [term_eq c _ (s + 1) k hn, ofCoords_apply, coeff_eq n (w k), hwc k n, ite_eq_left hwt]
     have : τ ^ c.gwt (s + 1) k * (τ ^ mwt n * dq (evC c s x ((look ((k : ℕ), code n)
         (c.base.homotopy s t)).getD [])) (τ ^ c.pw (s + 1) ((k : ℕ), code n))) =
         τ ^ c.pw (s + 1) ((k : ℕ), code n) * dq (evC c s x ((look ((k : ℕ), code n)
@@ -549,7 +549,7 @@ theorem Valid.augm_apply (x : free MotivicSteenrod.deg (c.base.fam 0)) :
     decide
   change aug (x ⟨0, h0⟩) • (1 : F2τ) = _
   rw [smul_eq_mul, mul_one, evC, sumOn_cons, sumOn_nil, add_zero, hp, pow_zero, one_mul]
-  simp only [atC, dif_pos h0, expo_one]
+  simp only [atC, dite_eq_left h0, expo_one]
   change coeff 0 _ = _
   rw [coeff_eq 0, mwt_zero, pow_zero, one_mul]
 

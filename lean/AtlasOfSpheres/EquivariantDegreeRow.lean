@@ -230,11 +230,11 @@ lemma c2UH_smul_coord (x : RepSphere (p - q) q) (k : Fin (p + 1)) :
   · have : (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin q ⊕ Fin (p - q + 1)) =
         Sum.inl ⟨k.val, hk⟩ := by
       rw [Equiv.symm_apply_eq]; exact Fin.ext (by simp)
-    rw [if_pos hk, this, signInvolution_inl]
+    rw [ite_eq_left hk, this, signInvolution_inl]
   · have : (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin q ⊕ Fin (p - q + 1)) =
         Sum.inr ⟨k.val - q, by omega⟩ := by
       rw [Equiv.symm_apply_eq]; exact Fin.ext (by simp; omega)
-    rw [if_neg hk, this, signInvolution_inr]
+    rw [ite_eq_right hk, this, signInvolution_inr]
 
 variable (hq1 : 1 ≤ q)
 include hq1
@@ -255,7 +255,7 @@ lemma rhoMap_smul (x : RepSphere (p - q) q) :
   · subst h0
     have : 0 < q := hq1
     simp [this]
-  · simp only [h0, if_false]
+  · simp only [h0, ite_false]
     rw [c2UH_smul_coord]
 
 lemma rhoMap_of_fixed (x : RepSphere (p - q) q) (hx : (-1 : C₂) • x = x) : rhoMap p q hq x = x := by
@@ -269,10 +269,10 @@ lemma rhoMap_of_fixed (x : RepSphere (p - q) q) (hx : (-1 : C₂) • x = x) : r
     have h := c2UH_smul_coord p q hq x 0
     rw [hx] at h
     have : (0 : Fin (p + 1)).val < q := hq1
-    rw [if_pos this] at h
-    simp only [if_true]
+    rw [ite_eq_left this] at h
+    simp only [ite_true]
     linarith
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
 
 /-- Postcomposition with `ρ` on the based equivariant maps `S^{bσ} → S^{p,q}`. -/
 noncomputable def rhoMaps (b : ℕ) : C(SignMaps (RepSphere (p - q) q) (RepSphere.pt (p - q) q) b,

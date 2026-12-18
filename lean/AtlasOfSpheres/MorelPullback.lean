@@ -106,8 +106,7 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
     rw [hβ, S.toUnramifiedTheory.map_map]
     refine congrArg (fun φ ↦ S.map φ α₀) (RingHom.ext fun a ↦ congrArg χ ?_)
-    rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq]
-    rfl
+    exact (RingEquiv.symm_apply_eq _).2 rfl
   | succ n ih =>
     intro C _ _ _ _ _ z hz F _ _ _ χ hχ ψ β hβ
     obtain ⟨_, hz'⟩ := hz.quotient

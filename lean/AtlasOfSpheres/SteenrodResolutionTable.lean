@@ -88,11 +88,11 @@ noncomputable def expo (n : ℕ) : ℕ →₀ ℕ :=
 theorem code_ne_zero (m : ℕ →₀ ℕ) : code m ≠ 0 := by unfold code; positivity
 
 theorem code_add (m n : ℕ →₀ ℕ) : code (m + n) = code m * code n := by
-  simp only [code, Finsupp.add_apply, pow_add]
+  simp only [code, add_apply, pow_add]
   ring
 
 theorem expo_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) : expo (a * b) = expo a + expo b := by
-  simp only [expo, Nat.factorization_mul ha hb, Finsupp.add_apply, single_add]
+  simp only [expo, Nat.factorization_mul ha hb, add_apply, single_add]
   abel
 
 /-- The exponent of a prime in a product of powers of `2, 3, 5, 7`. -/
@@ -114,15 +114,15 @@ theorem expo_code {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) : expo 
   have f7 : (code m).factorization 7 = m 3 := by
     factor
   ext i
-  simp only [expo, f2, f3, f5, f7, Finsupp.add_apply, single_apply]
+  simp only [expo, f2, f3, f5, f7, add_apply, single_apply]
   by_cases hi : i < 4
   · interval_cases i <;> simp
   · have : m i = 0 := by by_contra h; exact hi (hm i h)
     rw [this]
-    have h0 : ¬ 0 = i := by omega
-    have h1 : ¬ 1 = i := by omega
-    have h2 : ¬ 2 = i := by omega
-    have h3 : ¬ 3 = i := by omega
+    have h0 : ¬ i = 0 := by omega
+    have h1 : ¬ i = 1 := by omega
+    have h2 : ¬ i = 2 := by omega
+    have h3 : ¬ i = 3 := by omega
     simp [h0, h1, h2, h3]
 
 /-- The numbers of monomials. -/

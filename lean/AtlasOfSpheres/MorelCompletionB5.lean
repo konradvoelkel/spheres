@@ -491,7 +491,7 @@ theorem exists_contraction [IsDomain A] [IsNoetherianRing A] [UniqueFactorizatio
     (hirr : Irreducible G) {c : A} (hc : c ≠ 0) (hGc : (G : 𝒪⟦X⟧) ∣ D.φ c) :
     ∃ p : HeightOnePoint A, p.asIdeal = (modelPoint D hG hirr).asIdeal.comap D.φ := by
   set I := (modelPoint D hG hirr).asIdeal.comap D.φ with hI
-  have hIp : I.IsPrime := Ideal.comap_isPrime D.φ _
+  have hIp : I.IsPrime := hI ▸ Ideal.comap_isPrime _ _
   have hbot : I ≠ ⊥ := fun h ↦ hc <| (Submodule.mem_bot A).1 <| h ▸ Ideal.mem_span_singleton.2 hGc
   -- the point is not the closed point
   have hmax : I ≠ maximalIdeal A := fun h ↦ by

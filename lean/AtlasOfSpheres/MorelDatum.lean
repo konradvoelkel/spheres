@@ -141,7 +141,7 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
     rw [eval₂_eq_sum, Polynomial.sum]
     refine v.map_sum_le fun i _ ↦ ?_
     rw [map_mul, map_pow]
-    exact mul_le_one' (hC _) (pow_le_one' htlt.le _)
+    exact mul_le_one (hC _) (pow_le_one htlt.le _)
   induction hd : p.natDegree using Nat.strong_induction_on generalizing p with
   | _ d ih =>
     have hpX := X_mul_divX_add p

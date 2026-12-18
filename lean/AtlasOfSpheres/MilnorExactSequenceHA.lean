@@ -17,8 +17,8 @@ quotient by `η`.
 * `milnorWittToMilnorDegree`, `toMilnor_morelResidue`: the morphism `K^{MW}_n → K^M_n` for every
   integer `n`, and that it commutes with the residues.
 
-The direct proof for Milnor K-theory, with TauCeti's residues, is in
-`ForTauCeti/RingTheory/MilnorK/PolynomialExactSequence.lean`.
+Milnor's exact sequence for `F(T)` with TauCeti's residues, the heart of a direct proof for Milnor
+K-theory, is in TauCeti (`TauCeti/RingTheory/MilnorK/BassTate.lean`).
 -/
 
 universe u

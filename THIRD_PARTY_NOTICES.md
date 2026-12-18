@@ -76,13 +76,13 @@ The statements in `lean/` import mathlib; nothing of it is copied.
 
 | Package | Version | Licence | Repository |
 |---|---|---|---|
-| `TauCeti` | main-2026-12-06 (79495949403d) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
-| `mathlib` | master (9a422c5b432b) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
-| `plausible` | main (0d8633efc105) | Apache-2.0 | https://github.com/leanprover-community/plausible |
-| `LeanSearchClient` | main (146200e1ecbf) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |
-| `importGraph` | main (cf947504529b) | Apache-2.0 | https://github.com/leanprover-community/import-graph |
-| `proofwidgets` | main (197b8bdfd8bb) | Apache-2.0 | https://github.com/leanprover-community/ProofWidgets4 |
-| `aesop` | master (637fdbb8689a) | Apache-2.0 | https://github.com/leanprover-community/aesop |
-| `Qq` | master (ad0c9f87cfe7) | Apache-2.0 | https://github.com/leanprover-community/quote4 |
-| `batteries` | main (3b21c6952933) | Apache-2.0 | https://github.com/leanprover-community/batteries |
-| `Cli` | v4.37.0-rc1 (c830de39b67d) | MIT | https://github.com/leanprover/lean4-cli |
+| `TauCeti` | main-2026-12-17 (b31dc62b2a48) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
+| `mathlib` | master (b19a33db3379) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
+| `plausible` | main (a8bf4891aaf6) | Apache-2.0 | https://github.com/leanprover-community/plausible |
+| `LeanSearchClient` | main (bb1df0f7eae8) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |
+| `importGraph` | main (f0ec96a5dd1e) | Apache-2.0 | https://github.com/leanprover-community/import-graph |
+| `proofwidgets` | main (b73b2425e20b) | Apache-2.0 | https://github.com/leanprover-community/ProofWidgets4 |
+| `aesop` | master (ca855b22e68c) | Apache-2.0 | https://github.com/leanprover-community/aesop |
+| `Qq` | master (18f91fdfbd84) | Apache-2.0 | https://github.com/leanprover-community/quote4 |
+| `batteries` | main (18769424d1fb) | Apache-2.0 | https://github.com/leanprover-community/batteries |
+| `Cli` | v4.37.0 (34f029c3662d) | MIT | https://github.com/leanprover/lean4-cli |

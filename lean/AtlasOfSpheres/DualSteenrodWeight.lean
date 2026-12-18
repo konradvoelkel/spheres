@@ -96,7 +96,7 @@ theorem mwt_single_add {n : ℕ} {f : ℕ →₀ ℕ} (hn : n ∉ f.support) (k 
       ((Finsupp.support_single_subset).trans (by simp)) (subset_insert _ _))
   have hn' : n ∉ f.support := hn
   rw [mwt_eq_sum _ hsub, sum_insert hn', mwt_eq_sum f (subset_refl _)]
-  simp only [Finsupp.add_apply, Finsupp.single_eq_same, hf, add_zero]
+  simp only [add_apply, Finsupp.single_eq_same, hf, add_zero]
   congr 1
   refine sum_congr rfl fun i hi ↦ ?_
   have : i ≠ n := fun h ↦ hn' (h ▸ hi)

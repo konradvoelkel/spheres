@@ -80,8 +80,8 @@ theorem c2Underlying_smul (p : ℕ) (hp : 1 ≤ p) (x : RepSphere (p - 1) 1) :
     have : (finSumFinEquiv.symm (Fin.cast (by omega) (0 : Fin (p + 1))) : Fin 1 ⊕ Fin (p - 1 + 1)) =
         Sum.inl 0 := by
       rw [Equiv.symm_apply_eq]; rfl
-    rw [if_pos rfl, this, signInvolution_inl]
-  · rw [if_neg hk]
+    rw [ite_eq_left rfl, this, signInvolution_inl]
+  · rw [ite_eq_right hk]
     have : ∃ i, (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin 1 ⊕ Fin (p - 1 + 1)) = Sum.inr i := by
       rcases h : (finSumFinEquiv.symm (Fin.cast (by omega) k) : Fin 1 ⊕ Fin (p - 1 + 1)) with j | i
       · exfalso

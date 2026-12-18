@@ -3,6 +3,16 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: TauCeti raised to `main-2026-12-17`
+
+- The pin moves from `main-2026-12-06` to `main-2026-12-17` (Lean `v4.37.0`, mathlib `b19a33d`). TauCeti now has the whole second page of the Serre
+  spectral sequence over any base, which the plan of the Lean track needs (`research/lean-track-plan.md`).
+- TauCeti has Milnor's exact sequence for $F(T)$ itself now (`RingTheory/MilnorK/BassTate.lean`). Our file that proved it
+  (`ForTauCeti/RingTheory/MilnorK/PolynomialExactSequence.lean`) keeps only what TauCeti does not state and is renamed `RatFuncResidueAtX.lean`; our copy of
+  `anodyneExtensions_δ` is gone too.
+- Ten files follow two changes of mathlib (`Ideal.comap` takes a ring homomorphism; `Finsupp.single_apply` compares in the other order) and the new names
+  of deprecated lemmas. No statement changes; 3,437 statements, 130 proved, as before.
+
 ## 2026-12-18 — Lean: statements about the completed motivic sphere
 
 - `MotivicCompletion.lean`: the completion of an object of $\operatorname{SH}(S)$ at a prime $\ell$ by its universal property (complete objects, the

@@ -156,7 +156,7 @@ Two steps for one session, because they touch every file; then four packages tha
 
 | # | Package | What | Size |
 |---|---|---|---|
-| A1 | Raise the pin | TauCeti `main-2026-12-06 → main-2026-12-17` (decision 2), a commit of its own; one import moved, 47 imported files changed; full check | S to M |
+| A1 | Raise the pin (**done 2026-12-18**) | TauCeti `main-2026-12-06 → main-2026-12-17` (decision 2), a commit of its own. Ten files needed a change; TauCeti now has Milnor's exact sequence for `F(T)`, so our file that proved it keeps only what TauCeti lacks. Full check green | S to M |
 | A2 | Folders and interfaces | The 220 files outside `ForMathlib/` and `ForTauCeti/` move into `AtlasOfSpheres/Theory/<Area>/` (`Foundations`, `Classical`, `Groups`, `Equivariant`, `Stable`, `Realization`, `Motivic`, `MilnorWitt`, `Steenrod`); `Core.lean` is split into one interface file per atlas, and a generated file imports only its own. Mechanical (`git mv`, the import lines, one line of the generator, `lean/README.md` by area, the paths in the notes); no statement changes. After it a folder has one owner, and a classical package no longer rebuilds the motivic tables | M |
 
 **Step 2, four sessions side by side** (the first run of the parallel procedure of §6):
@@ -178,8 +178,10 @@ Two steps for one session, because they touch every file; then four packages tha
   write the changelog entry. The lanes rebase on the trunk after each merge. `main` gets the trunk in batches, each push and deploy on Konrad's word.
 - **The generator has one editor**, lane G. A lane that needs a new term or symbol delivers the Lean definition and a note with the term; lane G
   writes the generator, the statement and the tests. So "state the item" is always two packages in two lanes, with a narrow hand-over.
-- **Disk.** A worktree with its own `lean/.lake` costs 17 GB. Six of them fit on the larger disk (332 GB free) with room to spare; whether the packages
-  folder can be shared between worktrees by hard links (then a worktree costs 1.4 GB) is tested in A1, not assumed.
+- **Disk.** A worktree needs its own `lean/.lake`, 17 GB. Sharing the packages folder by hard links does not work (tested with A1, 2026-12-18: Lake
+  takes the linked packages as built, but it rewrites the setup file of a module in place, with the absolute paths of the worktree that builds). The
+  system disk has 83 GB free after the new pin, so the worktrees of the lanes put `lean/.lake` on the larger disk (332 GB free; six lanes need about
+  100 GB), through a link.
 - **Decisions.** A lane that meets a decision of Konrad's writes it into "Decisions for Konrad" (through its hand-over note; the integrator edits the
   file), takes the reversible option, and goes on.
 

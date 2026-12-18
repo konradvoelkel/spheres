@@ -93,7 +93,7 @@ lemma rlp_paths :
     (MorphismProperty.monomorphisms SSet.{u}).rlp
       (SSet.stdSimplex.isTerminalObj₀.from (paths K).right) :=
   MorphismProperty.of_isPullback (PointedSSet.basedMaps_isPullback interval K)
-    (SSet.rlp_monomorphisms_pre_app (SSet.KanComplex.anodyneExtensions_δ 0) K.right)
+    (SSet.rlp_monomorphisms_pre_app (SSet.anodyneExtensions_δ 0) K.right)
 
 instance : SSet.KanComplex (paths K).right := PointedSSet.kanComplex_ihom _ K
 

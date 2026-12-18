@@ -218,8 +218,7 @@ theorem restrictAlong_of_injective (hi : Function.Injective f) (θ : F →+* K)
   rw [S.restrictAlong_eq f hf F K (C := F) ⊥ hker.symm θ hθs hθ _ hx α]
   simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
   refine congrArg (fun φ ↦ S.map φ α.1) (RingHom.ext fun z ↦ congrArg θ ?_)
-  rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq]
-  rfl
+  exact (RingEquiv.symm_apply_eq _).2 rfl
 
 /-- The restriction commutes with an isomorphism of the source. -/
 theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRing A]

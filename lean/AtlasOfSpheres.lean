@@ -50,7 +50,7 @@ import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
-import AtlasOfSpheres.ForTauCeti.RingTheory.MilnorK.PolynomialExactSequence
+import AtlasOfSpheres.ForTauCeti.RingTheory.MilnorK.RatFuncResidueAtX
 import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.EtaleCoordinates
 import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.Parameters
 import AtlasOfSpheres.ForTauCeti.RingTheory.Valuation.OrdExtension

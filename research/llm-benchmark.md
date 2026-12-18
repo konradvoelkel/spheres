@@ -33,7 +33,7 @@ numbers, generated.
   isomorphism πᵢ(S²) ≅ πᵢ(S³) for i ≥ 3. They rest on mathlib and TauCeti, and the audit (`#print axioms`, SPEC
   §5.3) finds only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) under them. Four
   companions (SPEC §5.6) beside them prove motivic values on TauCeti's definitions. They are not atlas statements.
-- **Pins**: Lean `v4.37.0-rc1`, TauCeti `main-2026-12-06`, mathlib `9a422c5` through TauCeti.
+- **Pins**: Lean `v4.37.0`, TauCeti `main-2026-12-17`, mathlib `b19a33d` through TauCeti.
 - **Machine-readable**:
   - `/data/cells.json` and one file per atlas: every cell, its values, its sources with locators;
   - `/lean/targets.json`: 18 formalization targets with their Lean statements and sources;

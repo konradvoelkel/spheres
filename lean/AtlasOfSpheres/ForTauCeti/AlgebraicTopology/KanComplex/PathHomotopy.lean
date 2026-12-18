@@ -39,23 +39,6 @@ noncomputable section
 
 namespace SSet.KanComplex
 
-/-- The inclusion of either vertex of the interval is anodyne. -/
-lemma anodyneExtensions_δ (j : Fin 2) :
-    SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
-  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
-    ⟨CartesianMonoidalCategory.lift (SSet.stdSimplex.isTerminalObj₀.from _) (𝟙 _),
-      CartesianMonoidalCategory.hom_ext _ _ (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)
-        (by simp), by simp⟩
-  have key : ∀ i : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1], SSet.anodyneExtensions i →
-      i ≫ CartesianMonoidalCategory.snd _ _ = SSet.stdSimplex.δ j →
-      SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) :=
-    fun i hi h ↦ h ▸ MorphismProperty.comp_mem _ _ _ hi (.of_isIso _)
-  fin_cases j
-  · exact key _ (SSet.anodyneExtensions_ι₁ _) (by
-      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
-  · exact key _ (SSet.anodyneExtensions_ι₀ _) (by
-      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
-
 /-- A map with the right lifting property against the monomorphisms is injective on the homotopy
 groups in positive degrees: its fibres have trivial homotopy groups. -/
 theorem π_map_injective_of_rlp {X B : SSet.{u}} [KanComplex X] [KanComplex B] (p : X ⟶ B)

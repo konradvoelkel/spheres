@@ -368,8 +368,9 @@ theorem exists_transversalModel_of_powerSeries {A κ : Type u} [CommRing A] [IsL
     have h : PowerSeries.constantCoeff (f a) - e.symm c ∈ maximalIdeal κ⟦X⟧ := by
       rw [mem_maximalIdeal_powerSeries_iff, map_sub, ha, sub_self]
       exact zero_mem _
-    have h' := Ideal.mem_map_of_mem e h
-    rw [map_ringEquiv_maximalIdeal, map_sub, e.apply_symm_apply] at h'
+    have h' := Ideal.mem_map_of_mem e.toRingHom h
+    rw [RingEquiv.toRingHom_eq_coe, map_ringEquiv_maximalIdeal, RingHom.coe_coe, map_sub,
+      e.apply_symm_apply] at h'
     exact ⟨a, h'⟩
   · have h := _root_.map_dvd
       (PowerSeries.map ((PowerSeries.constantCoeff (R := κ)).comp e.symm.toRingHom)) hdvd

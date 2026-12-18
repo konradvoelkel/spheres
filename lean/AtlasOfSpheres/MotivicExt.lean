@@ -403,7 +403,7 @@ theorem subsingleton_extC_three_eight : Subsingleton (ExtC 3 8) := by
   · rw [ucoef_three] at hcoc
     have hmul : (τ : F2τ) * (show F2τ from (f.hom (freeGenerator (⟨2, by decide⟩ :
         Fin (motivicCertificate.base.num 3))) : pointC.shiftObj ((8 : ℕ) : ℤ))) = 0 := by
-      rw [if_pos rfl] at hcoc
+      rw [ite_eq_left rfl] at hcoc
       exact hcoc
     have hv0 := (mul_eq_zero.1 hmul).resolve_left Polynomial.X_ne_zero
     have h2 : ((f.hom (freeGenerator (⟨2, by decide⟩ : Fin (motivicCertificate.base.num 3))) :
@@ -442,7 +442,7 @@ theorem diff_three_apply
       pointC.shiftObj ((8 : ℕ) : ℤ)) : Fτ) := by
   refine (motivicValid.diff_comp_apply (s := 3) ((8 : ℕ) : ℤ) ⟨1, by decide⟩ f).trans ?_
   rw [Finset.sum_eq_single (⟨2, by decide⟩ : Fin (motivicCertificate.base.num 3))]
-  · rw [ucoef_three, if_pos rfl]
+  · rw [ucoef_three, ite_eq_left rfl]
   · intro j _ hj
     exact (congrArg (_ • ·) (hom_gen_zero_three f j (fun h ↦ hj (Fin.ext h)))).trans (smul_zero _)
   · intro h; exact absurd (Finset.mem_univ _) h
@@ -568,7 +568,7 @@ theorem finrank_extC_table (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (
         have : motivicCertificate.base.gens.length = 9 := by decide
         omega))
     have h2 : ∀ p ∈ extCPlaces, p.1 < 9 := by decide
-    rw [h1, List.count_nil, if_neg]
+    rw [h1, List.count_nil, ite_eq_right]
     intro h
     exact hs (h2 _ h)
 

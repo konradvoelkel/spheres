@@ -95,7 +95,8 @@ theorem isUnit_aeval_of_notMem_originIdeal (hx : ∀ i, x i ∈ maximalIdeal S)
     simp [RingHom.mem_ker]
   have h : MvPolynomial.aeval x (p - MvPolynomial.C (MvPolynomial.constantCoeff p))
       ∈ maximalIdeal S := by
-    have hle : originIdeal κ d ≤ (maximalIdeal S).comap (MvPolynomial.aeval x) := by
+    have hle : originIdeal κ d ≤ (maximalIdeal S).comap
+        (MvPolynomial.aeval x : MvPolynomial (Fin d) κ →ₐ[κ] S).toRingHom := by
       rw [originIdeal_eq_span, Ideal.span_le]
       rintro _ ⟨i, rfl⟩
       simpa using hx i
