@@ -63,7 +63,8 @@ applies to `S.boundary f n` as it stands, since the latter is an abbreviation.
 * Connectivity: `S.isNConnected_incl`, the inclusion of the fibre is `n`-connected if `π_k(B)` is
   trivial for `k ≤ n`.
 * A surjection next to an injection: `S.injective_map_proj_of_surjective_boundaryOf`,
-  `S.surjective_map_proj_of_injective_map_incl`, `S.map_incl_eq_const_of_surjective_boundaryOf`.
+  `S.surjective_map_proj_of_injective_map_incl`, its converse
+  `S.injective_map_incl_of_surjective_map_proj`, `S.map_incl_eq_const_of_surjective_boundaryOf`.
 * `TauCeti.TopCat.isFiberSequence_fiberι`: the fibre of a Serre fibration with its inclusion, in
   particular of a covering map (`TauCeti.TopCat.isFiberSequence_fiberι_of_isCoveringMap`), with
   the boundary map `TauCeti.TopCat.fibrationBoundary` (`TauCeti.TopCat.boundaryOf_fiberι`) and
@@ -572,6 +573,21 @@ theorem surjective_map_proj_of_injective_map_incl_of_equiv (c : M ≃ Option N) 
   (S.mem_range_map_proj_iff (c := c) he).2 (h ((S.map_incl_boundaryOf c he a).trans
     ((HomotopyGroup.map_mk _ _ _).trans (congrArg _ (GenLoop.map_const _ _))).symm))
 
+/-- **A surjective projection makes the inclusion of the fibre injective one degree down,** `N`
+nonempty. If `π_M(E) → π_M(B)` is surjective, then `π_N(F) → π_N(E)` is injective.
+
+Proof: by exactness at `π_N(F)` an element of the kernel is a boundary `∂d`; `d` is the image of a
+class of `π_M(E)`, and the boundary of such a class is trivial by exactness at `π_M(B)`. -/
+theorem injective_map_incl_of_surjective_map_proj_of_equiv (c : M ≃ Option N) [Nonempty N]
+    (he : i f = e) (h : Surjective (HomotopyGroup.map (N := M) p (S.proj_eq he))) :
+    Injective (HomotopyGroup.map (N := N) i he) := by
+  classical
+  have : Nonempty M := ⟨c.symm none⟩
+  refine (injective_iff_map_eq_one (HomotopyGroup.mapHom (N := N) i he)).2 fun a ha ↦ ?_
+  obtain ⟨d, rfl⟩ := (S.mulExact_boundaryOf_incl (c := c) he a).1 ha
+  obtain ⟨d', rfl⟩ := h d
+  exact (S.mulExact_proj_boundaryOf (c := c) he _).2 ⟨d', rfl⟩
+
 end Boundary
 
 /-! ### Degrees indexed by natural numbers
@@ -690,6 +706,13 @@ theorem surjective_map_proj_of_injective_map_incl (he : i f = e)
     (h : Injective (HomotopyGroup.map (N := Fin n) i he)) :
     Surjective (HomotopyGroup.map (N := Fin (n + 1)) p (S.proj_eq he)) :=
   S.surjective_map_proj_of_injective_map_incl_of_equiv (finSuccEquiv n) he h
+
+/-- **A surjective projection makes the inclusion of the fibre injective one degree down.** If
+`π_{n+1}(E) → π_{n+1}(B)` is surjective, then `π_n(F) → π_n(E)` is injective, `n ≥ 1`. -/
+theorem injective_map_incl_of_surjective_map_proj [NeZero n] (he : i f = e)
+    (h : Surjective (HomotopyGroup.map (N := Fin (n + 1)) p (S.proj_eq he))) :
+    Injective (HomotopyGroup.map (N := Fin n) i he) :=
+  S.injective_map_incl_of_surjective_map_proj_of_equiv (finSuccEquiv n) he h
 
 end Nat
 

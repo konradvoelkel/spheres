@@ -121,11 +121,11 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
 | `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
 | `ProjectivePlane.lean` | The square of a nonzero class of `H²(CP²; k)` is not zero (Poincaré duality); maps from the projective line extend over the plane if `π₃` of the target vanishes |
-| `LoopCup.lean` | Cup squares on `ΩS^(m+3)` evaluated on products of the Pontryagin ring: `⟨x ⌣ x, γ·z⟩ = 2⟨b ⌣ c, z⟩`; they vanish modulo two |
+| `LoopCup.lean` | Cup squares on a topological monoid evaluated on Pontryagin products with spherical classes: `⟨x ⌣ x, ρ_*([Sᵈ⁺¹] × z)⟩ = (1 + (-1)ᵈ⁺¹)⟨b ⌣ c, z⟩`; modulo two they vanish where such products span the homology, as on `ΩSⁿ⁺¹` |
 | `FirstStem.lean` | `π₄(S³) ≅ ℤ/2`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, `πˢ₁ ≅ ℤ/2`; a reflection changes the sign of the suspension homomorphism |
 | `SecondStem.lean` | The second stem reduced to one group: `πₙ₊₂(Sⁿ) ≅ π₅(S³)` for `n ≥ 3`, `πˢ₂ ≅ π₅(S³)`, and `π₅(S³) ≅ ℤ/2` if and only if `π₅(S³) ≠ 0`; that it is not zero is not proved |
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
-| `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion (from the Hurewicz map and the sign of the determinant on `Hₙ`); needed by E4b |
+| `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy
 
