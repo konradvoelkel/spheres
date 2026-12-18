@@ -60,6 +60,7 @@ import AtlasOfSpheres.ForTauCeti.Topology.Grassmannian.SphereBundle.FiberSequenc
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.MappingPath.FiberSequence
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
+import AtlasOfSpheres.ForTauCeti.Topology.QuaternionicProjectiveSpace.Hopf.FiberSequence
 import AtlasOfSpheres.Theory.Motivic.SmoothNisnevich
 import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.SmFtSite

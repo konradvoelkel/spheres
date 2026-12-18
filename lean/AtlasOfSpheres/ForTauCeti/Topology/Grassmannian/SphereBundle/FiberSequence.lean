@@ -7,30 +7,36 @@ module
 
 public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 public import TauCeti.Topology.Grassmannian.SphereBundle.Exact
+public import TauCeti.Topology.Grassmannian.SphereBundle.SpecialUnitary
 
 /-!
-# The fibre sequence `SO(n) → SO(1 + n) → Sⁿ`
+# The fibre sequences `SO(n) → SO(1 + n) → Sⁿ` and `SU(n) → SU(1 + n) → S²ⁿ⁺¹`
 
 For `n ≥ 1`, the block embedding `B ↦ diag(1, B)` and the evaluation `A ↦ A e₀` form a fibre
 sequence `SO(n) → SO(1 + n) → Sⁿ` over `e₀` (`TauCeti.isFiberSequence_specialOrthogonalSphereMap`),
-so the long exact sequence of homotopy groups and its consequences
-(`TauCeti.IsFiberSequence`) apply to it in every degree, with groups indexed by natural numbers.
-The boundary map of the fibre sequence is TauCeti's `specialOrthogonalSphereBoundary`, after
-reindexing the cube (`TauCeti.boundaryOf_specialOrthogonalSphereMap`).
+and likewise `SU(n) → SU(1 + n) → S` with `S` the unit sphere of `𝕜^(1 + n)`
+(`TauCeti.isFiberSequence_specialUnitarySphereMap`), so the long exact sequence of homotopy groups
+and its consequences (`TauCeti.IsFiberSequence`) apply to them in every degree, with groups
+indexed by natural numbers. The boundary map of the first is TauCeti's
+`specialOrthogonalSphereBoundary`, after reindexing the cube
+(`TauCeti.boundaryOf_specialOrthogonalSphereMap`).
 
 ## Main results
 
-* `TauCeti.isFiberSequence_specialOrthogonalSphereMap`: the fibre sequence.
+* `TauCeti.isFiberSequence_specialOrthogonalSphereMap`: the fibre sequence of `SO`.
 * `TauCeti.boundaryOf_specialOrthogonalSphereMap`: its boundary map is TauCeti's.
 * `TauCeti.surjective_map_specialOrthogonalSphereMap`: if `π_k(SO(n))` is trivial, every class of
   `π_{k+1}(Sⁿ)` comes from `SO(1 + n)`; an example of use, and TauCeti's
   `surjective_homotopyGroupMap_specialOrthogonalSphereMap` in degrees indexed by `ℕ`.
+* `TauCeti.isFiberSequence_specialUnitarySphereMap`: the fibre sequence of `SU`.
+* `TauCeti.boundaryOf_specialUnitarySphereMap`: its boundary map is TauCeti's boundary map read in
+  `SU(n)` (`TauCeti.TopCat.fibrationBoundaryOfHomeomorph`), after reindexing the cube.
 
 ## Generality
 
-The real case only: TauCeti states the sphere bundle of the special orthogonal groups. The same
-three lines give the fibre sequence of any locally trivial map with an identified fibre
-(`TauCeti.IsFiberSequence.of_homeomorph`).
+The special orthogonal groups over `ℝ` and the special unitary groups over any `RCLike` field, as
+TauCeti states the two sphere bundles. The same three lines give the fibre sequence of any locally
+trivial map with an identified fibre (`TauCeti.IsFiberSequence.of_homeomorph`).
 -/
 
 @[expose] public section
@@ -90,5 +96,52 @@ theorem surjective_map_specialOrthogonalSphereMap {k : ℕ}
       (specialOrthogonalSphereContinuousMap n) rfl) :=
   (isFiberSequence_specialOrthogonalSphereMap n).surjective_map_proj
     (map_one (SpecialOrthogonalGroup.fromBlocksOne ℝ 1 n)) h
+
+/-! ### The special unitary groups -/
+
+section SpecialUnitary
+
+variable (𝕜 : Type*) [RCLike 𝕜] (n : ℕ) [NeZero n]
+
+/-- The block embedding `SU(n) → SU(1 + n)`, `B ↦ diag(1, B)`, as a continuous map. -/
+abbrev specialUnitaryBlockMap :
+    C(specialUnitaryGroup (Fin n) 𝕜, specialUnitaryGroup (Fin (1 + n)) 𝕜) :=
+  ⟨specialUnitaryGroup.fromBlocksOne 𝕜 1 n, specialUnitaryGroup.continuous_fromBlocksOne n⟩
+
+/-- The evaluation `SU(1 + n) → S`, `A ↦ A e₀`, to the unit sphere of `𝕜^(1 + n)`, as a continuous
+map. -/
+abbrev specialUnitarySphereContinuousMap :
+    C(specialUnitaryGroup (Fin (1 + n)) 𝕜, sphere (0 : EuclideanSpace 𝕜 (Fin (1 + n))) 1) :=
+  ⟨specialUnitarySphereMap n, continuous_specialUnitarySphereMap 𝕜 n⟩
+
+/-- **The sphere bundle of the special unitary groups is a fibre sequence.** For `n ≥ 1`, the
+block embedding and the evaluation at the first coordinate vector form a fibre sequence
+`SU(n) → SU(1 + n) → S` over `e₀`; over `ℂ` the sphere is `S²ⁿ⁺¹`. -/
+theorem isFiberSequence_specialUnitarySphereMap :
+    IsFiberSequence (specialUnitaryBlockMap 𝕜 n) (specialUnitarySphereContinuousMap 𝕜 n)
+      (specialUnitarySphereMap n 1) :=
+  .of_homeomorph specialUnitarySphereMap_mem_serreFibrations
+    (specialUnitarySphereFiberHomeomorph 𝕜 n).symm
+    fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm
+
+variable {𝕜 n}
+
+/-- The boundary map of the fibre sequence `SU(n) → SU(1 + n) → S` is TauCeti's boundary map of
+the Serre fibration `A ↦ A e₀`, read in `SU(n)` through the block embedding, after reindexing the
+cube `I^M` by `Option N`. -/
+theorem boundaryOf_specialUnitarySphereMap {M N : Type*} [Finite N] (c : M ≃ Option N)
+    (a : HomotopyGroup M (sphere (0 : EuclideanSpace 𝕜 (Fin (1 + n))) 1)
+      (specialUnitarySphereMap n 1)) :
+    (isFiberSequence_specialUnitarySphereMap 𝕜 n).boundaryOf c 1 a =
+      TopCat.fibrationBoundaryOfHomeomorph N specialUnitarySphereMap_mem_serreFibrations
+        (specialUnitarySphereFiberHomeomorph 𝕜 n).symm
+        ((specialUnitarySphereFiberHomeomorph 𝕜 n).symm_apply_eq.2
+          specialUnitarySphereFiberHomeomorph_one.symm)
+        (HomotopyGroup.congrEquiv c a) :=
+  (isFiberSequence_specialUnitarySphereMap 𝕜 n).boundaryOf_eq_fibrationBoundaryOfHomeomorph c
+    (specialUnitarySphereFiberHomeomorph 𝕜 n).symm
+    (fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm) _ a
+
+end SpecialUnitary
 
 end TauCeti
