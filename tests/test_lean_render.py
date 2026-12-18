@@ -530,6 +530,16 @@ def test_the_free_strongly_a1_invariant_sheaf_of_groups() -> None:
         with pytest.raises(LT.Unexpressible) as ex:
             LT.iso(lhs, value(plain), level, False, ctx())
         assert ex.value.category == "symbol", (lhs, plain, level)
+    # inside a sum the symbol is read as a sheaf with a name, which it is not
+    with pytest.raises(LT.Unexpressible) as ex:
+        LT.iso(grp, value("F^A1(1)+Z"), "sheaf", False, ctx())
+    assert ex.value.category == "symbol"
+    # a localized item: sheaves of groups have no localization in Lean
+    c = ctx()
+    c.loc = ("completion", 2)
+    with pytest.raises(LT.Unexpressible) as ex:
+        LT.iso(grp, value("F^A1(1)"), "sheaf", False, c)
+    assert ex.value.category == "localized"
 
 
 def test_pi_0_is_not_a_group() -> None:
@@ -576,13 +586,19 @@ def test_a_map_of_single_groups_is_the_line_through_them(
         assert eval(tt["n"], {}, {"n": n}) == m  # our own output
 
 
-def test_the_spin_covering_is_stated_on_its_two_groups() -> None:
+def test_the_spin_coverings_are_stated_on_their_groups() -> None:
     by = {b.key: b for b in L.blocks(DOM, PLAIN)[0]}
     rule = by["spin_cover_sp_iso"]
     assert "(n = 1 ∨ n = 2)" in rule.binders
     assert (
         "spinCoverSp n.toNat (Int.toNat (2 * n + 1)) i.toNat (by omega)"
         in rule.statement
+    )
+    # SU(4) → SO(6): one group, the index of the target is the line through its one point
+    rule = by["spin_cover_su_iso"]
+    assert "n = 4 ∧ i ≥ 2" in rule.binders
+    assert rule.statement == (
+        "Function.Bijective (spinCoverSU n.toNat (Int.toNat (n + 2)) i.toNat (by omega))"
     )
 
 

@@ -23,7 +23,8 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
 ## Main definitions
 
 * `MotSpaceFtOn.motivicPiSetPresheafMap`, `motivicPiSetMap`: `π_{n+w,w}` on maps of pointed spaces,
-  on the presheaves and on the sheaves of sets.
+  on the presheaves and on the sheaves of sets, with identities and composition
+  (`motivicPiSetMap_id`, `motivicPiSetMap_comp`).
 * `MotSpaceFtOn.gmSuspensionSet σ n w : π_{n+w,w}(E) ⟶ π_{n+w+1,w+1}(E')`, for every `n ≥ 0`, and
   `sphereGmSuspensionSet` for the spheres, on the sheaves of sets.
 
@@ -107,9 +108,9 @@ lemma gmLoopSpaceMap_comp : ∀ (w : ℕ) {Z W U : MotSpaceFtOn S} (φ : Z ⟶ W
   | w + 1, _, _, _, φ, ψ => (congrArg (gmLoopSpaceMap w) (gmHomotopyFiberMap_comp φ ψ)).trans
       (gmLoopSpaceMap_comp w _ _)
 
-/-- **The isomorphism `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)` is natural** in the fibrant
+/-- The isomorphism `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)` is natural in the fibrant
 pointed space `Z`. -/
-theorem gmLoopSpacePiIso_natural : ∀ (w : ℕ) {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant]
+lemma gmLoopSpacePiIso_natural : ∀ (w : ℕ) {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant]
     (φ : Z ⟶ W) (m : ℕ),
     piGrpMap (gmLoopSpaceMap w φ) m ≫ (gmLoopSpacePiIso w W m).hom =
       (gmLoopSpacePiIso w Z m).hom ≫ gmLoopsIterMap w (piGrpMap φ m)
@@ -175,7 +176,12 @@ lemma gmLoopSpacePiIso_hom_gmSuspension {E E' : MotSpaceFtOn S} (σ : E ⊗ gm S
 
 /-- **In positive degree the `𝔾ₘ`-suspension on the sets is the one on the groups**: along the
 identification of the underlying presheaf of sets of `π_{n+1+w,w}` (`motivicPiPresheafForgetIso`),
-`gmSuspension σ n w` is `gmSuspensionSet σ (n + 1) w`. -/
+`gmSuspension σ n w` is `gmSuspensionSet σ (n + 1) w`.
+
+Proof: the identification is the inverse of `gmLoopSpacePiIso`, and read through it the suspension
+of the groups is the map of `π_{n+1}` of the extension `R E ⟶ hofib (R E'(𝔾ₘ × -) ⟶ R E')`
+(`gmLoopSpacePiIso_hom_gmSuspension`, from the naturality of `gmLoopSpacePiIso`); the statement is
+that equality on the sections, with the two inverses cancelled. -/
 theorem gmSuspensionSet_succ {E E' : MotSpaceFtOn S} (σ : E ⊗ gm S ⟶ E') (n w : ℕ) :
     Functor.whiskerRight (gmSuspension σ n w) (CategoryTheory.forget GrpCat.{u}) ≫
         (motivicPiPresheafForgetIso E' n (w + 1)).hom =
@@ -197,11 +203,21 @@ end MotSpaceFtOn
 
 open MotSpaceFtOn
 
-variable (S) in
 /-- The motivic homotopy sheaf of sets `π_{n+w,w}` on maps of pointed spaces. -/
 def motivicPiSetMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) (n w : ℕ) :
     motivicPiSet X n w ⟶ motivicPiSet Y n w :=
   (nisSheafify S (Type u)).map (motivicPiSetPresheafMap f n w)
+
+/-- `π_{n+w,w}` of the identity is the identity, on the sheaves of sets. -/
+lemma motivicPiSetMap_id (X : MotSpaceFtOn S) (n w : ℕ) : motivicPiSetMap (𝟙 X) n w = 𝟙 _ :=
+  (congrArg (nisSheafify S (Type u)).map (motivicPiSetPresheafMap_id X n w)).trans
+    ((nisSheafify S (Type u)).map_id _)
+
+/-- `π_{n+w,w}` of a composite is the composite, on the sheaves of sets. -/
+lemma motivicPiSetMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) (n w : ℕ) :
+    motivicPiSetMap (f ≫ g) n w = motivicPiSetMap f n w ≫ motivicPiSetMap g n w :=
+  (congrArg (nisSheafify S (Type u)).map (motivicPiSetPresheafMap_comp f g n w)).trans
+    ((nisSheafify S (Type u)).map_comp _ _)
 
 variable (S) in
 /-- **The `𝔾ₘ`-suspension of the spheres on the homotopy sheaves of sets**:

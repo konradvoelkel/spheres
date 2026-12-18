@@ -1293,6 +1293,11 @@ def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
         raise Unexpressible(
             f"symbol {t.id} has a Lean rendering for the index 1 only", "symbol"
         )
+    if ctx.loc is not None:
+        raise Unexpressible(
+            f"symbol {t.id} inside a localization: sheaves of groups have no localization in Lean",
+            "localized",
+        )
     k = need_field(ctx, "a sheaf")
     return f"∃ F : FA1Gm {k}, GrpSheaf.Iso ({lhs}) F.obj"
 

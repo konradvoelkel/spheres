@@ -26,7 +26,12 @@ as a TODO. This file takes that colimit at an object `X` of a site `(C, J)`:
 
 For a sheaf of groups `G` this is the set $H^1(X; G)$ of isomorphism classes of `G`-torsors over
 `X` (for $H^1$ Čech cohomology computes cohomology on every site). That comparison is not
-formalized here: mathlib has no torsors under a sheaf of groups.
+formalized. Mathlib has no torsors under a sheaf of groups. TauCeti has them
+(`CategoryTheory.Sheaf.Torsor G`, with the pointed set `CategoryTheory.Sheaf.NonabelianH1 G` of
+their isomorphism classes, the restriction `Torsor.overMapPullback` along a map of the site and the
+map `NonabelianH1.map` of a homomorphism of sheaves of groups), so for a sheaf of groups
+$H^1(X; G)$ can also be defined without cocycles, as `NonabelianH1` of the restriction of `G` to
+`Over X`. This file does not use TauCeti and does not compare the two.
 
 ## Main definitions
 
@@ -136,6 +141,7 @@ end OneCocycle
 structure LocalCocycle (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ GrpCat.{w}) (X : C) where
   /-- The covering sieve. -/
   sieve : Sieve X
+  /-- The sieve is covering. -/
   mem : sieve ∈ J X
   /-- The cocycle on the arrows of the sieve. -/
   cocycle : OneCocycle (over G X) (sieveFamily sieve)
@@ -150,9 +156,9 @@ def Rel (c c' : LocalCocycle J G X) : Prop :=
   ∃ (S : Sieve X) (_ : S ∈ J X) (h : S ≤ c.sieve) (h' : S ≤ c'.sieve),
     (c.cocycle.restrictSieve h).IsCohomologous (c'.cocycle.restrictSieve h')
 
-/-- **Being cohomologous on a smaller covering sieve is an equivalence relation**: for the
+/-- Being cohomologous on a smaller covering sieve is an equivalence relation: for the
 transitivity, intersect the two sieves. -/
-theorem equivalence_rel (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ GrpCat.{w}) (X : C) :
+lemma equivalence_rel (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ GrpCat.{w}) (X : C) :
     _root_.Equivalence (Rel (J := J) (G := G) (X := X)) where
   refl c := ⟨c.sieve, c.mem, le_rfl, le_rfl, (OneCocycle.equivalence_isCohomologous _ _).refl _⟩
   symm := by
@@ -190,6 +196,8 @@ namespace H1At
 /-- The class of a local cocycle. -/
 def mk (c : LocalCocycle J G X) : H1At J G X := Quot.mk _ c
 
+/-- Two local cocycles have the same class if and only if they are cohomologous on a covering
+sieve contained in both. -/
 lemma mk_eq_mk_iff (c c' : LocalCocycle J G X) : mk c = mk c' ↔ c.Rel c' :=
   (LocalCocycle.equivalence_rel J G X).quot_mk_eq_iff _ _
 
@@ -201,6 +209,7 @@ instance : One (H1At J G X) where
 def pullback (f : X' ⟶ X) : H1At J G X → H1At J G X' :=
   Quot.map (fun c ↦ c.pullback f) fun _ _ h ↦ h.pullback f
 
+/-- The pullback of the class of a local cocycle is the class of its pullback. -/
 @[simp]
 lemma pullback_mk (f : X' ⟶ X) (c : LocalCocycle J G X) :
     pullback f (mk c) = mk (c.pullback f) := rfl

@@ -364,6 +364,15 @@ def _spin_cover_sp(a: str, b: str) -> str | None:
     return None
 
 
+def _spin_cover_su(a: str, b: str) -> str | None:
+    """`spinCoverSU` (SpinSix.lean), πᵢ(SU(n)) → πᵢ(SO(m)) for (n, m) = (4, 6)."""
+    src = re.fullmatch(rf"Additive \(SUPi {_ARG} {_ARG}\)", a)
+    dst = re.fullmatch(rf"Additive \(SOPi (\(.+\)|\S+) {_ARG}\)", b)
+    if src and dst and src[2] == dst[2]:
+        return f"spinCoverSU {src[1]} {dst[1]} {src[2]}{OMEGA}"
+    return None
+
+
 def _stab_group(
     group: str, stable: str, name: str
 ) -> Callable[[str, str], str | None]:
@@ -397,6 +406,7 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_so": _stab_group("SOPi", "SOStablePi", "stabSO"),
     "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),
     "spin_cover_sp": _spin_cover_sp,
+    "spin_cover_su": _spin_cover_su,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = (
