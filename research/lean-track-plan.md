@@ -1,11 +1,11 @@
 # The Lean track: the plan from here, and the ten milestones behind it
 
-> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is ordered by Konrad wave by wave: waves 0 and 1 are done, wave 2 waits for his word. *The ten milestones*
+> **Two plans in one file.** *The plan from here* (2026-12-18, in work packages for several sessions) is ordered by Konrad wave by wave: waves 0 and 1 are done, wave 2 runs since 2026-12-18 (his instruction for the track: do not wait for a decision, go on with another part). *The ten milestones*
 > (2026-12-17) were worked on without waiting for approval; their report and their routes follow. A route marked **ours** is an argument checked by
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
-## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk)
+## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, wave 2 runs)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
 architecture that has to come first; for proofs at the level of generality at which the different homotopy theories can share them, close to
@@ -292,7 +292,9 @@ Everything else is independent.
   **Done 2026-12-18**: the five branches are merged into the trunk (35 items without a statement, the bound is the one more); A5, A6 and L0 were each
   read by a fresh reader against `lean/STYLE.md`, and the lanes corrected what was found (no statement was wrong; the reports are `wave-1-review-lane-*.md`
   in the notes folder of the sessions, and what was left is in the section "After the review" of each lane's note). E1 and M1 open wave 2.
-- **Wave 2**: C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
+- **Wave 2** (started 2026-12-18 with the five sessions of wave 1: C1 then C2 in the session of lane C; L1 then L2 in that of lane L; K1 then K3 in that
+  of lane K; E1 then E2 in the session of lane U, which works as lane E; M1 and M4 with their statements in the session of lane G, which works as lane M
+  too; the rules are `wave-2-rules.md` in the notes folder of the sessions): C1 then C2; L1, L2, L3 (L4 in a session of its own, when one is free); E2; K1, K3, then K2; M1, M2; G1 to G3 as the definitions arrive; U1 on
   each merge, U2.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
