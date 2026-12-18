@@ -32,7 +32,7 @@ natural in the spectrum, so it descends to `SH(S)` (`MotSpectrumOn.SH.stablePiEt
 
 * `MotSpectrumOn.stablePiEta s w`: the natural transformation `η : π_{s,w} ⟶ π_{s+1,w+1}` of
   functors on spectra.
-* `MotSpectrumOn.ι_stablePiEta`: **on the `n`-th term of the sequence, `η` is the suspension
+* `MotSpectrumOn.ι_stablePiEtaApp`: **on the `n`-th term of the sequence, `η` is the suspension
   followed by the unstable `η`**, as a map to the term `k + n` of the sequence of `π_{s+1,w+1}`.
 * `MotSpectrumOn.SH.stablePiEta s w`: the same natural transformation on `SH(S)`, and
   `MotSpectrumOn.SH.stablePiEta_app_toSH`: on a spectrum it is the map above.

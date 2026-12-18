@@ -48,7 +48,7 @@ Mathlib's `Functor.IsEventuallyConstantFrom` and `IsEventuallyConstantFrom.isIso
 (`Mathlib/CategoryTheory/Limits/Constructions/EventuallyConstant.lean`), and TauCeti's
 `Functor.isEventuallyConstantFrom_of_isIso_map_succ`, of which `map_mem_of_map_succ_mem` is the
 version for any multiplicative class of morphisms. For a concrete category Mathlib's description
-of the elements of a filtered colimit (`Concrete.isColimit_exists_rep`,
+of the elements of a filtered colimit (`Concrete.exists_hom_ι_eq_of_isColimit`,
 `Concrete.isColimit_exists_of_rep_eq`).
 
 ## Generality
