@@ -269,9 +269,12 @@ def test_page() -> None:
     at = [text.index(f'id="s{i}"') for i in range(1, 6)]
     assert at == sorted(at)
     assert 'id="s6"' not in text
-    # a step without a docstring says so, and is not given a sentence
+    # a step without a docstring says so, and is not given a sentence; a `lemma` of the source is folded
     second = text[text.index('id="s3"') : text.index('id="s4"')]
-    assert "No sentence: this declaration has no docstring." in second
+    assert text[: text.index('id="s3"')].endswith(
+        '<details class="step minor tech" '
+    )
+    assert '<span class="none">no sentence</span></span></summary>' in second
     assert '<span class="kind">Lemma</span>' in second
     assert 'Proof from <a href="#s2">2</a>' in second
     # the cited theorems with a sentence are named, the others counted; instances are neither
@@ -292,10 +295,13 @@ def test_page() -> None:
     assert "The lemmas" in text and "Never reached" not in text
     # a name in a docstring leads to its step
     assert '<a href="#s3"><code>A.second</code></a>' in text
-    # the outline starts at the root and reaches the first lemma once
+    # the outline starts at the root; a technical lemma is named by its number, and what it rests on is a step
+    # of the theorem that uses it
     outline = text[text.index('id="outline"') : text.index('id="steps"')]
     assert outline.index('href="#s5"') < outline.index('href="#s4"')
-    assert outline.count("(above)") == 1
+    assert 'technical: <a href="#s3">3</a>' in outline
+    assert outline.count('href="#s2"') == 1
+    assert "3 theorems, which" in text and "and 1 technical" in text
     # no formula of KaTeX's: no stylesheet of KaTeX's
     assert "KaTeX" not in text and "\x00" not in text
 

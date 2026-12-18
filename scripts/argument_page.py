@@ -593,6 +593,8 @@ pre { background:var(--box); border:1px solid var(--line); border-radius:6px; pa
 .step .name { font-size:.88rem; } .step .where { margin-left:auto; }
 .step .sentence p { margin:.3rem 0; } .step .sentence ul { margin:.3rem 0; }
 .step.minor .sentence, .none { font-style:italic; }
+.step.tech { margin:.35rem 0; } .step.tech > summary { font-size:1rem; color:var(--ink); }
+.step.tech > summary .kind { font-weight:400; color:var(--soft); } .step.tech .where { margin-left:0; }
 .step:target { outline:2px solid var(--mark); outline-offset:6px; border-radius:4px; }
 .from { font-size:.92rem; margin:.3rem 0 0; } .from ul { margin:.2rem 0 .2rem 1.1rem; padding:0; }
 .from li { margin:.1rem 0; }
@@ -608,6 +610,9 @@ footer { margin-top:3rem; padding-top:.8rem; border-top:1px solid var(--line); c
 """
 
 _NAMED_LIBRARIES = ("TauCeti", "mathlib")
+# what the source calls a step that the page folds (`lean/STYLE.md`: a `theorem` is a step of the argument, a `lemma`
+# a fact about the encoding)
+TECHNICAL = ("Lemma", "Instance")
 
 
 def _level(doc: str) -> int:
@@ -711,6 +716,35 @@ class Page:
     def is_theorem(self, d: Decl) -> bool:
         return d.kind == "theorem"
 
+    def is_technical(self, d: Decl) -> bool:
+        """A step that the page folds: a `lemma` or an `instance` of the source."""
+        return (
+            self.labels[d.name] in TECHNICAL and d.name != self.root.declaration
+        )
+
+    def rests_on(self, name: str) -> tuple[list[str], list[str]]:
+        """The steps of the argument that the proof of a step uses, also by way of technical lemmas, and those
+        lemmas."""
+        main: set[str] = set()
+        tech: set[str] = set()
+        stack = [name]
+        while stack:
+            for u in self.ex.declarations[stack.pop()].uses_body:
+                d = self.ex.declarations[u]
+                if not self.is_theorem(d):
+                    continue
+                if not self.is_technical(d):
+                    main.add(u)
+                elif u not in tech:
+                    tech.add(u)
+                    stack.append(u)
+        main.discard(name)
+
+        def key(u: str) -> int:
+            return self.no[u]
+
+        return sorted(main, key=key), sorted(tech, key=key)
+
     # -- the parts of the page
 
     def head(self) -> str:
@@ -750,12 +784,19 @@ class Page:
                 "Checked by Lean's kernel; it depends on no axiom beyond the three of Lean's logic "
                 "(<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)."
             )
-        n_thm = sum(1 for x in self.ds if self.is_theorem(x))
+        n_tech = sum(1 for x in self.ds if self.is_technical(x))
+        n_thm = sum(
+            1
+            for x in self.ds
+            if self.is_theorem(x) and not self.is_technical(x)
+        )
+        n_def = len(self.ds) - n_thm - n_tech
         return f"""<p class="kicker">{kicker}{link}</p>
 <h1>{self.mk.inline(title)}</h1>
 {self.formula(d)}
 <p class="meta">{checked} The proof passes through {len(self.ds)} declarations of the atlas
-({n_thm} of them lemmas and theorems) in {files} files, and cites by name {by_lib["TauCeti"]} theorems of TauCeti
+in {files} files: {n_thm} theorems, which are the steps of the argument, {n_def} definitions, and {n_tech} technical
+lemmas and instances, which are folded. It cites by name {by_lib["TauCeti"]} theorems of TauCeti
 and {by_lib["mathlib"]} of mathlib.</p>
 <details class="howto"><summary>How to read this page</summary>
 <p>Every sentence below is the docstring of a Lean declaration, and every formula is the statement that Lean checked,
@@ -764,7 +805,8 @@ declaration; what happens inside its proof is not told, only what it rests on: e
 theorems of <a href="https://github.com/leanprover-community/mathlib4">mathlib</a> and
 <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> that it cites. Of those, the ones with a sentence
 of their own are named; small lemmas of algebra and logic are counted. A step without a sentence has no docstring
-yet.</p></details>"""
+yet. A folded step is one that the Lean file calls a <code>lemma</code> or an <code>instance</code>: a fact about the
+encoding (coordinates, base points, compatibilities) that a reader of the mathematics takes for granted.</p></details>"""
 
     def outline(self) -> str:
         """The proof from the top: each theorem with the lemmas its proof uses, a lemma unfolded where it first
@@ -786,14 +828,12 @@ yet.</p></details>"""
             if name in shown:
                 return f'<li>{head} <span class="count">(above)</span></li>'
             shown.add(name)
-            kids = sorted(
-                (
-                    u
-                    for u in d.uses_body
-                    if self.is_theorem(self.ex.declarations[u])
-                ),
-                key=lambda u: self.no[u],
-            )
+            kids, tech = self.rests_on(name)
+            if tech:
+                links = ", ".join(
+                    f'<a href="#s{self.no[u]}">{self.no[u]}</a>' for u in tech
+                )
+                head += f' <span class="count">· technical: {links}</span>'
             if not kids:
                 return f"<li>{head}</li>"
             inner = "".join(node(k, depth + 1) for k in kids)
@@ -801,13 +841,13 @@ yet.</p></details>"""
                 return f"<li>{head}<ul>{inner}</ul></li>"
             return (
                 f"<li>{head}<details{' open' if depth < 5 else ''}><summary>rests on {len(kids)} "
-                f"lemma{'s' if len(kids) > 1 else ''}</summary><ul>{inner}</ul></details></li>"
+                f"step{'s' if len(kids) > 1 else ''}</summary><ul>{inner}</ul></details></li>"
             )
 
         return (
             '<h2 id="outline">The proof from the top</h2>\n'
-            '<p class="meta">Each line is a step; indented below it are the lemmas its proof uses. '
-            "The numbers lead to the steps.</p>\n"
+            '<p class="meta">Each line is a step; indented below it are the steps its proof uses. '
+            "The numbers lead to the steps; the technical lemmas of a step are named by number only.</p>\n"
             f'<div class="outline"><ul>{node(self.root.declaration, 0)}</ul></div>'
         )
 
@@ -874,6 +914,21 @@ yet.</p></details>"""
                 f'<p class="count">Further lemmas without a sentence: {counts}.</p>'
             )
         cls = "step" + ("" if d.doc else " minor")
+        if self.is_technical(d):
+            first = first_sentence(d.doc)
+            short = (
+                self.mk.inline(first)
+                if first
+                else '<span class="none">no sentence</span>'
+            )
+            more = sentence if d.doc and d.doc.strip() != first else ""
+            return f"""<details class="{cls} tech" id="s{no}">
+<summary><span class="no">{no}</span> <span class="kind">{html.escape(lab)}</span>
+<code class="name">{html.escape(d.short)}</code> <span class="short">{short}</span></summary>
+<div class="sentence">{more}</div>
+{self.formula(d)}
+<div class="from">{"".join(lines)}<p class="count">{self.where(d)}</p></div>
+</details>"""
         return f"""<section class="{cls}" id="s{no}">
 <header><span class="no">{no}</span> <span class="kind">{html.escape(lab)}</span>
 <code class="name">{html.escape(d.short)}</code> {self.where(d)}</header>
