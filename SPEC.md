@@ -1216,8 +1216,16 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   sides, on the level of sheaves `AbSheaf.tensor F A`, the sheaf associated to $U\mapsto F(U)\otimes A$
   (`LocalizedSheaves.lean`); the value 0 stays `Unit` or the zero sheaf, and an extension stays one ($A$ is flat). A
   vanishing rule is stated the same way. A bound of the form $A\otimes\mathbb{Q}$ on an integral item bounds the
-  rationalized cell: `SurjectsOnto (tensor G ℚ) (tensor A ℚ)`. Completed motivic items stay unstated (§13.29: the
-  completion is not a tensor product), and so does the rationalization of a sheaf of sets or of groups. The base
+  rationalized cell: `SurjectsOnto (tensor G ℚ) (tensor A ℚ)`. A completed motivic item is
+  not a tensor product (§13.29). Since 2026-12-18 (built; Konrad's confirmation is open, `research/lean-track-plan.md`) an item of the
+  stable motivic atlas completed at a prime $\ell$ is stated on a completion of the sphere: `SphereCompletion k ℓ`
+  (`MotivicCompletion.lean`) is an object of $\operatorname{SH}(k)$ with a map from the sphere that has the universal property
+  of the localization at $\mathbb{1}/\ell$, the cell is `(CompletedStablePi k S_k s w).sections`, and the statement holds for
+  every such completion (that one exists is not proved in Lean). The value is read as a completed one ($\mathbb{Z}$ is
+  `ℤ_[ℓ]`, $\mathbb{Z}/n$ needs $n$ a power of $\ell$), a `nonzero` bound is `Nontrivial`, a vanishing rule is stated the
+  same way, and a base rule from $\mathbb{C}$ compares the cells of two completions, one over each field. Without a
+  statement stay: a completion at $\ell$ and $\eta$, a completed value with a symbol, the completed unstable items and the
+  completed map rules; and the rationalization of a sheaf of sets or of groups. The base
   $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd), and a requirement of a base without a Lean rendering
   (`cd_le_2`) leaves the item without a statement (category `requirement`) instead of being dropped.
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is

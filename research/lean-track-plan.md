@@ -33,9 +33,12 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
   `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
-**Stated, not proved** (3,026 → 3,372 statements; 71 items of the atlas have none, 217 before):
+**Stated, not proved** (3,026 → 3,437 statements; 49 items of the atlas have none, 217 before):
 
 - T10, M4: 22 statements of motivic items with the characteristic inverted or rationalized (`LocalizedSheaves.lean`).
+- T10, M5 and M6: 65 statements of 22 stable motivic items completed at 2 (`MotivicCompletion.lean`): five entries, the 46 cells of Dugger–Isaksen's three
+  tables, eleven families of non-zero classes, the vanishing in negative stems over `ℂ` and the two base rules from `ℂ`. The completed sphere is not
+  constructed: a statement holds for every object of `SH(k)` under the sphere with the universal property of the completion (below, Decisions).
 - 321 statements of the exceptional atlas, every cell of it: `G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined (`ExceptionalGroups.lean`); the maps are not.
   Three of them (`π₁` of `E₆`, `E₇`, `E₈` at 2) need `π₁` of a topological group to be commutative, which is proved (`TopologicalGroupPi.lean`).
   The definitions of `E₇` and `E₈` contain transcribed formulas; `lean/numerics/yokota_check.py` checks them numerically (below, Decisions).
@@ -60,7 +63,8 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   `spin_cover_su_iso` needs the covering `SU(4) → SO(6)` (not built).
 - No cell of the tables is a `p`-local vanishing below the first `p`-torsion (stem `< 2p − 3`): the `p`-primary tables start at stem 20. So that half of
   T7 would prove no cell.
-- T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
+- T10: 43 motivic items have no statement; most wait for a definition (the completion at `η`, the realizations on completions, `H_mot`, the Adams
+  eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
   The uniform torsion bound `aery_uniform_torsion_bound` is stated as `∃ N > 0, ∀ k perfect, N • 𝟙 = 0` on the sheaf with the characteristic inverted,
   for each stem and weight: the field is quantified after the number.
@@ -234,6 +238,16 @@ None is needed for T1–T8. From T10 (M4), each with what I did meanwhile:
   (they were `\KMW_{2q-j}…`, which the reader of bounds cannot parse), and the symbols `W_half_pi_s` and `W_tors` got a `lean:` rendering. Say if either should be undone.
 - **The base `F_q` now carries `ringChar k ≠ 2` in Lean** (its label says `q` odd; no statement over it existed before M4).
 
+- **The completed motivic sphere is stated by its universal property, without a construction** (`MotivicCompletion.lean`, my choice; the older plan wanted
+  `holim 𝟙/ℓⁿ`, which needs cofibres and homotopy limits of our spectra). `E` is `ℓ`-complete if every object `Z` of `SH(k)` with `ℓ` invertible on all
+  `π_{s,w}(Z)` has at most one map to `E`; `c : 𝟙 → E` is a completion if `E` is complete and `c` is initial among the maps to complete objects. Two
+  completions are isomorphic (proved), so `π_{s,w}(𝟙^∧_ℓ)` is well defined. A statement reads "for every completion `S_k` of the sphere,
+  `π_{s,w}(S_k)(k) ≅ V`". What you should know: (1) **existence is not proved**; if no completion existed in our `SH(k)`, the 65 statements would be empty.
+  In the literature it exists (Bousfield localization at `𝟙/ℓ`). (2) That this is the completion of the literature rests on two arguments of mine, not in
+  Lean: `ℓ` invertible on the homotopy sheaves means `Z/ℓ = 0`, and the class of such `Z` is closed under all suspensions, so "at most one map" is
+  `[Z, E]_{*,*} = 0`. (3) A value `ℤ` of a completed item is read as `ℤ_ℓ` (as the data write it, `Z_2`), and `ℤ/n` only for `n` a power of `ℓ`.
+  Options: keep; keep and add existence as a hypothesis-free theorem later (L: cofibres, a homotopy limit, the Milnor sequence); or remove the 65
+  statements until the sphere is constructed. Recommended: keep.
 - **`G₂` and `F₄` are defined as groups of automorphisms** (`ExceptionalGroups.lean`): of the real octonions (as `TODO.md` asked), and of the compact Albert algebra
   `H₃(𝕆)`, the usual definition of `F₄` (my choice). That these are the compact, simply connected groups of that type is classical and not in Lean; no statement
   is proved from the definitions. 116 statements stand on them. Options: keep; or take another model of `F₄` (the isometries of the octonionic projective plane);

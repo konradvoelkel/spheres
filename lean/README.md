@@ -132,6 +132,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `MotivicPoint.lean` | A first value: the homotopy sheaves of the point are trivial |
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
 | `MotivicSpectrum.lean` | Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)` |
+| `MotivicCompletion.lean` | **The completed motivic sphere, by its universal property**: `SH.IsComplete ℓ E` (at most one map from every object on whose homotopy sheaves `ℓ` is invertible), `SH.IsCompletion ℓ c` (initial among the maps to complete objects), uniqueness (`SH.IsCompletion.iso`), `SphereCompletion k ℓ` and its homotopy sheaf `CompletedStablePi k C s w`. No construction: that a completion exists is not proved |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |

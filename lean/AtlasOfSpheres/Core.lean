@@ -35,6 +35,7 @@ import AtlasOfSpheres.FirstStem
 import AtlasOfSpheres.FreudenthalEven
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.LocalizedSheaves
+import AtlasOfSpheres.MotivicCompletion
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicHomotopySet

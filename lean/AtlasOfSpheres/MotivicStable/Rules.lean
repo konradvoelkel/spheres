@@ -91,4 +91,34 @@ theorem aery_uniform_torsion_bound (s w : ℤ) (h : s - w ≥ 1 ∧ w ≥ 1) :
   sorry
 -- ATLAS-STUB-END: aery_uniform_torsion_bound
 
+-- ATLAS-STUB-BEGIN: bbx_alg_closed_char0_from_c  sha256:d01af65119530f99
+/-- Atlas base change rule `bbx_alg_closed_char0_from_c`: Over an algebraically closed field of characteristic $0$, the 2-complete stems are those of $\mathbb{C}$.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_0).
+Value: isomorphic cells. See https://spheres.konradvoelkel.com/motivic-stable/r/bbx_alg_closed_char0_from_c/ -/
+theorem bbx_alg_closed_char0_from_c (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (s w : ℤ) (S_k : SphereCompletion k 2) (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi k S_k s w).sections ≃+ (CompletedStablePi ℂ S_ℂ s w).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bbx_alg_closed_char0_from_c
+
+-- ATLAS-STUB-BEGIN: gheorghe_isaksen_negative_stems  sha256:afa1e6cb95d9d6af
+/-- Atlas vanishing rule `gheorghe_isaksen_negative_stems`: No homotopy in negative stems over $\mathbb{C}$, after 2-completion.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/gheorghe_isaksen_negative_stems/ -/
+theorem gheorghe_isaksen_negative_stems (s w : ℤ) (h : s < 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ s w).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gheorghe_isaksen_negative_stems
+
+-- ATLAS-STUB-BEGIN: wo_alg_closed_char_p_from_c  sha256:aae1b183163f4ccd
+/-- Atlas base change rule `wo_alg_closed_char_p_from_c`: Over an algebraically closed field of odd characteristic, the 2-complete stems with $s\geq w\geq0$ are those of $\mathbb{C}$.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_pos, char_ne_2).
+Value: isomorphic cells. See https://spheres.konradvoelkel.com/motivic-stable/r/wo_alg_closed_char_p_from_c/ -/
+theorem wo_alg_closed_char_p_from_c (k : Type*) [Field k] [IsAlgClosed k] (hcharp : ringChar k ≠ 0) (hchar : ringChar k ≠ 2) (s w : ℤ) (h : s ≥ w ∧ w ≥ 0) (S_k : SphereCompletion k 2) (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi k S_k s w).sections ≃+ (CompletedStablePi ℂ S_ℂ s w).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: wo_alg_closed_char_p_from_c
+
 end AtlasOfSpheres.MotivicStable

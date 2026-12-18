@@ -4,7 +4,7 @@
 > (§4), the Freudenthal spike F1 and, on 2026-12-17, Freudenthal's theorem (§5), the first motivic values V1–V3 (§6), E4a (§4) and the stable groups SU, SO, Sp with the six rules of their stable range (`ClassicalStableGroups.lean`, SPEC §13.36).** What comes next is Konrad's decision. Decided: **nothing goes to mathlib or TauCeti yet, it is only prepared**. Still open: the decisions in §8.
 > The order and the routes are proposals. A route marked **ours** is an argument checked by reading, not in Lean.
 
-State (2026-12-18): 3,372 statements, all on definitions; 130 proved (51 classical, 34 about the groups, 41 over `C₂`, 4 motivic); 65 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
+State (2026-12-18): 3,437 statements, all on definitions; 130 proved (51 classical, 34 about the groups, 41 over `C₂`, 4 motivic); 43 motivic atlas items have no statement, and the maps of the exceptional atlas (`G₂`, `F₄`, `E₆`, `E₇` and `E₈` are defined since 2026-12-18, `ExceptionalGroups.lean`; every cell of that atlas has a statement).
 
 > **What remains (2026-12-17, end of the first Lean portion).** Proved since the plan: stable SU/SO/Sp, E4a, E4b (`q = 1` and `q ≥ 2`), Freudenthal,
 > the underlying map of the sign and trivial suspensions. Open, in the order I would take them:
@@ -15,7 +15,7 @@ State (2026-12-18): 3,372 statements, all on definitions; 130 proved (51 classic
 >    cell by cell of `S^{bσ}` (`CubeCompression.lean`, `EquivariantCompression.lean`); the route is in `lean-track-plan.md`, T5.
 > 3. **The two Adams rules** `j_so_injective/surjective` (`jHomStable`; compatibility of `jHom` with the block embeddings, sign choice is Konrad's, §7.2 of `lean-refactoring.md`).
 > 4. **V4, V5** (`𝔾ₘ` smash powers, the simplicial circle): a design page first; the `𝔸¹`-invariance of the sheafified quotient is the risky step.
-> 5. 65 motivic atlas items still have no statement (M4 is built, and `KMW_naive` of M9, 2026-12-18); the unproved statements are counted in `STATUS.md`.
+> 5. 43 motivic atlas items still have no statement (M4 is built, `KMW_naive` of M9, and M5 with most of M6 by a universal property, 2026-12-18); the unproved statements are counted in `STATUS.md`.
 >
 > The order of work since then is in `research/lean-track-plan.md` (ten milestones T1–T10).
 
@@ -109,6 +109,14 @@ Together 108.
 | M7 | The completed map rules | 13 | M | M5, and the realizations on completions |
 | M8 | `stab_motivic` and `complex_unstable` on the set level | 2 | M | K6 |
 | M9 | `Hmot` (M to L), `FA1` (by its universal property, M). `KMW_naive` is stated (2026-12-18): `MilnorWittK.degree R n`, the presentation over the ring, which is Röndigs's Definition 2.1 | 2 | M | – |
+
+**M5 and M6 (2026-12-18), by the universal property instead of a construction.** `MotivicCompletion.lean` defines what an `ℓ`-completion of an object of
+`SH(S)` is (complete: at most one map from every object on whose homotopy sheaves `ℓ` is invertible; a completion: initial among the maps to complete
+objects), proves that two completions are isomorphic, and the generator states the completed stable items for every completion of the sphere
+(`SphereCompletion k ℓ`, `CompletedStablePi`): 22 items, 65 statements. This avoids the cofibres and the homotopy limit; the price is that existence is not
+proved, so the statements are conditional on it. Left of M6: the completion at 2 and `η` (one rule and the two qualifiers; it needs the action of `η` on
+the homotopy sheaves of a spectrum), three values with a symbol (`K^M_2/8`, `H^{2,m+2}`), `ormsby_padic_hz_quotient` (its bound is not a term) and the
+unstable `pi_6_4_of_s_3_2_three_part`. M7 (13 map rules) needs the realizations on completions.
 
 **Order.** M1, M2 and M9 can start now. M4 is the one to do early: it unlocks the most items for its size. M3 follows M2. M5 is the
 large one and unlocks 43 items, so its design deserves a short note first. M6 and M7 can run in parallel after it.

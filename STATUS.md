@@ -23,7 +23,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 71 (resolved 66, open 5) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 3372 generated, 71 items skipped (localized 44, requirement 7, symbol 7, map 6, open 5, qualifier 2) |
+| Lean statements | 3437 generated, 49 items skipped (localized 21, requirement 7, symbol 7, map 6, open 6, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -96,6 +96,9 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - four motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
+- 65 of the statements (22 items of the stable motivic atlas, 2026-12-18) are about the sphere completed at a prime. They are stated for every
+  completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
+  (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le18$ (`SteenrodExt.lean`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
 - What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md` M13):

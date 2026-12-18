@@ -39,6 +39,7 @@ from .lean_terms import (
     BASE_FIELD,
     FOLDER,
     REQUIRE,
+    SPHERE_KINDS,
     TENSOR_KINDS,
     TWO_NOT_INVERTIBLE,
     Ctx,
@@ -208,6 +209,8 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         kind, p = ctx.loc
         if kind == "inversion":
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
+        elif ctx.sphere:
+            out += f"; completed at {p}: the cell is the homotopy of a {p}-completion of the sphere, and the statement holds for every one"
         elif kind == "completion":
             out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
         elif ctx.tensor:
@@ -236,9 +239,13 @@ def _cell_is_value(
 def _localized(dom: Domain, it: Item, ctx: Ctx) -> None:
     """The item's localization, for the cell and the value (`Ctx.loc`, `Ctx.tensor`)."""
     ctx.loc = localization(dom, it)
-    ctx.tensor = (
-        ctx.loc is not None and dom.atlases[it.atlas].kind in TENSOR_KINDS
+    kind = dom.atlases[it.atlas].kind
+    ctx.sphere = (
+        ctx.loc is not None
+        and ctx.loc[0] == "completion"
+        and kind in SPHERE_KINDS
     )
+    ctx.tensor = ctx.loc is not None and kind in TENSOR_KINDS and not ctx.sphere
 
 
 # ---- items -----------------------------------------------------------------------------------
@@ -433,6 +440,21 @@ def isomorphism_statement(kind: str, level: str, r: Rule, ctx: Ctx) -> str:
     return f"Nonempty ({c1} {'≃' if sub == 'Set' else '≃+'} {c2})"
 
 
+def base_change_statement(
+    kind: str, level: str, r: Rule, t: Indices, s: Indices, ctx: Ctx
+) -> str:
+    """A rule of kind base_change: the cell over the rule's base is the cell over the base it carries values
+    from, at the same indices. That base is one field (ℂ), with no binders of its own."""
+    fld, binder = BASE_FIELD.get(r.from_base or "", (None, ""))
+    if fld is None or binder or level == "sheaf":
+        raise Unexpressible(
+            "a base change from this base has no rendering yet", "base"
+        )
+    c1 = cell(kind, level, t, s, ctx)[0]
+    c2 = cell(kind, level, t, s, replace(ctx, fld=fld))[0]
+    return f"Nonempty ({c1} ≃+ {c2})"
+
+
 # what the doc comment of a rule about one cell says as its value; the other rules compare two cells
 RULE_VALUE = {
     "vanishing": "0",
@@ -461,7 +483,10 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
             f"an {r.kind} rule at sheaf level has no rendering yet", r.kind
         )
     _localized(dom, r, ctx)
-    if ctx.loc and not (ctx.tensor and (r.kind == "vanishing" or uniform)):
+    plain = (r.kind == "vanishing" and (ctx.tensor or ctx.sphere)) or (
+        r.kind == "base_change" and ctx.sphere
+    )
+    if ctx.loc and not (plain or (ctx.tensor and uniform)):
         raise Unexpressible(
             "a localized rule has no rendering yet", "localized"
         )
@@ -485,6 +510,9 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
             )
         else:
             statement = iso(lhs, Value("0", "0", T.Zero()), level, True, ctx)
+    elif r.kind == "base_change":
+        names, t, s = quantify(kind, r.where, ctx)
+        statement = base_change_statement(kind, level, r, t, s, ctx)
     else:
         names = list(KINDS[kind].source)
         ctx.env = {n: n for n in names}

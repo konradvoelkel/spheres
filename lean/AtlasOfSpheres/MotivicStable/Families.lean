@@ -301,4 +301,114 @@ theorem rondigs_z_p_zero_line (r : ℕ) [Fact r.Prime] (hr : 5 < r) (w : ℤ) (h
   sorry
 -- ATLAS-STUB-END: rondigs_z_p_zero_line
 
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_eta2_eta4_c  sha256:717c782107e112a5
+/-- Atlas family `andrews_w1_periodic_eta2_eta4_c`: $P^n(\eta^2\eta_4)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_eta2_eta4_c/ -/
+theorem andrews_w1_periodic_eta2_eta4_c (n : ℤ) (h : n ≥ 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (18 + (20 * n)) (11 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_eta2_eta4_c
+
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_nu2_c  sha256:f47bd5066b1b04d5
+/-- Atlas family `andrews_w1_periodic_nu2_c`: $P^n(\nu^2)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_nu2_c/ -/
+theorem andrews_w1_periodic_nu2_c (n : ℤ) (h : n ≥ 1) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (6 + (20 * n)) (4 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_nu2_c
+
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_nu3_c  sha256:91d01d132d269f7a
+/-- Atlas family `andrews_w1_periodic_nu3_c`: $P^n(\nu^3)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_nu3_c/ -/
+theorem andrews_w1_periodic_nu3_c (n : ℤ) (h : n ≥ 1) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (9 + (20 * n)) (6 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_nu3_c
+
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_nu_c  sha256:d5ef35d26c9e70dd
+/-- Atlas family `andrews_w1_periodic_nu_c`: $P^n(\nu)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_nu_c/ -/
+theorem andrews_w1_periodic_nu_c (n : ℤ) (h : n ≥ 1) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (3 + (20 * n)) (2 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_nu_c
+
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_sigmabar_c  sha256:b1b90ae8508da235
+/-- Atlas family `andrews_w1_periodic_sigmabar_c`: $P^n(\bar\sigma)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_sigmabar_c/ -/
+theorem andrews_w1_periodic_sigmabar_c (n : ℤ) (h : n ≥ 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (19 + (20 * n)) (11 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_sigmabar_c
+
+-- ATLAS-STUB-BEGIN: andrews_w1_periodic_sigmabar_nu_c  sha256:9404bf4e863ae96f
+/-- Atlas family `andrews_w1_periodic_sigmabar_nu_c`: $P^n(\bar\sigma\nu)$ is nonzero over $\mathbb{C}$, $2$-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/andrews_w1_periodic_sigmabar_nu_c/ -/
+theorem andrews_w1_periodic_sigmabar_nu_c (n : ℤ) (h : n ≥ 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (22 + (20 * n)) (13 + (12 * n))).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_w1_periodic_sigmabar_nu_c
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_eta_fq  sha256:0f9b39aab4f9bfee
+/-- Atlas family `quigley_v1_periodic_eta_fq`: $v_1^{4i}\eta$ is nonzero over $\mathbb{F}_q$, $2$-completed.
+Status open_unknown; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_eta_fq/ -/
+theorem quigley_v1_periodic_eta_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (i : ℤ) (h : i ≥ 1) (S_k : SphereCompletion k 2) :
+    Nontrivial ((CompletedStablePi k S_k ((8 * i) + 1) ((4 * i) + 1)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_eta_fq
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta2_fq  sha256:b96a8cb7c1017785
+/-- Atlas family `quigley_v1_periodic_tau_eta2_fq`: $v_1^{4i}\tau\eta^2$ is nonzero over $\mathbb{F}_q$, $2$-completed.
+Status open_unknown; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta2_fq/ -/
+theorem quigley_v1_periodic_tau_eta2_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (i : ℤ) (h : i ≥ 1) (S_k : SphereCompletion k 2) :
+    Nontrivial ((CompletedStablePi k S_k ((8 * i) + 2) ((4 * i) + 1)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta2_fq
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta2_number_field  sha256:667ab1b916507ecc
+/-- Atlas family `quigley_v1_periodic_tau_eta2_number_field`: $v_1^{4i}\tau\eta^2$ is nonzero over number fields, $2$-completed.
+Status open_unknown; verification citation_checked; base number field F (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta2_number_field/ -/
+theorem quigley_v1_periodic_tau_eta2_number_field (k : Type*) [Field k] [NumberField k] (i : ℤ) (h : i ≥ 1) (S_k : SphereCompletion k 2) :
+    Nontrivial ((CompletedStablePi k S_k ((8 * i) + 2) ((4 * i) + 1)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta2_number_field
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta3_fq  sha256:db31dcb2341e3b95
+/-- Atlas family `quigley_v1_periodic_tau_eta3_fq`: $v_1^{4i}\tau\eta^3$ is nonzero over $\mathbb{F}_q$, $2$-completed.
+Status open_unknown; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta3_fq/ -/
+theorem quigley_v1_periodic_tau_eta3_fq (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (i : ℤ) (h : i ≥ 1) (S_k : SphereCompletion k 2) :
+    Nontrivial ((CompletedStablePi k S_k ((8 * i) + 3) ((4 * i) + 2)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_fq
+
+-- ATLAS-STUB-BEGIN: quigley_v1_periodic_tau_eta3_number_field  sha256:08ea4bd6db558054
+/-- Atlas family `quigley_v1_periodic_tau_eta3_number_field`: $v_1^{4i}\tau\eta^3$ is nonzero over number fields, $2$-completed.
+Status open_unknown; verification citation_checked; base number field F (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See https://spheres.konradvoelkel.com/motivic-stable/f/quigley_v1_periodic_tau_eta3_number_field/ -/
+theorem quigley_v1_periodic_tau_eta3_number_field (k : Type*) [Field k] [NumberField k] (i : ℤ) (h : i ≥ 1) (S_k : SphereCompletion k 2) :
+    Nontrivial ((CompletedStablePi k S_k ((8 * i) + 3) ((4 * i) + 2)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: quigley_v1_periodic_tau_eta3_number_field
+
 end AtlasOfSpheres.MotivicStable

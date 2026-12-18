@@ -393,9 +393,36 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
         "(StableStem (4 * n))" in st
     )
     assert "AbSheaf.torsion (WittSheafSm k) (twoPart (8 * n))" in st
-    # a motivic item completed at a prime stays unstated: the completion is no tensor product
+    # a stable motivic item completed at a prime is no tensor product: it is stated on a completion of the sphere
+    assert by["quigley_v1_periodic_eta_fq"].statement == (
+        "Nontrivial ((CompletedStablePi k S_k ((8 * i) + 1) ((4 * i) + 1)).sections)"
+    )
+    assert (
+        "(S_k : SphereCompletion k 2)"
+        in by["quigley_v1_periodic_eta_fq"].binders
+    )
+    assert by["belmont_isaksen_c_motivic_pi_15_5"].statement == (
+        "Nonempty ((CompletedStablePi ℂ S_ℂ 15 5).sections ≃+ ZMod 32 × ZMod 2)"
+    )
+    assert by["dugger_isaksen_c_motivic_mw_stems_3_4.s0_wm3"].statement == (
+        "Nonempty ((CompletedStablePi ℂ S_ℂ 0 (-3)).sections ≃+ ℤ_[2])"
+    )
+    # a vanishing rule, and a base rule: one completion over each field
+    assert by["gheorghe_isaksen_negative_stems"].statement == (
+        "Nonempty ((CompletedStablePi ℂ S_ℂ s w).sections ≃+ Unit)"
+    )
+    rule = by["bbx_alg_closed_char0_from_c"]
+    assert rule.statement == (
+        "Nonempty ((CompletedStablePi k S_k s w).sections ≃+ (CompletedStablePi ℂ S_ℂ s w).sections)"
+    )
+    assert rule.binders.endswith(
+        "(s w : ℤ) (S_k : SphereCompletion k 2) (S_ℂ : SphereCompletion ℂ 2)"
+    )
+    # not at 2 and η, not with a symbol in the value, not an unstable item
     sk = {s.key: s for s in skipped}
-    assert sk["quigley_v1_periodic_eta_fq"].category == "localized"
+    assert sk["bbx_alg_closed_eta_from_c"].category == "localized"
+    assert sk["ormsby_padic_stem_minus_two"].category == "localized"
+    assert sk["pi_6_4_of_s_3_2_three_part"].category == "localized"
     # a sheaf of sets or of groups has no rationalization
     assert sk["afh_rational_vanishing_above_weight"].category == "localized"
 

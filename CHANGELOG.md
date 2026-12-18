@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: statements about the completed motivic sphere
+
+- `MotivicCompletion.lean`: the completion of an object of $\operatorname{SH}(S)$ at a prime $\ell$ by its universal property (complete objects, the
+  initial map to them), and the proof that two completions are isomorphic. No construction: that a completion exists is not proved.
+- The generator states the stable motivic items completed at a prime for every completion of the sphere: 65 statements of 22 items (five entries,
+  Dugger–Isaksen's three tables over $\mathbb{C}$ and $\mathbb{R}$, eleven families of non-zero classes, the vanishing in negative stems over $\mathbb{C}$, the two
+  base rules from $\mathbb{C}$). 3,437 statements; 49 items have none, 71 before. None of the new ones is proved.
+- Whether statements of this form are wanted is a decision for Konrad (`research/lean-track-plan.md`).
+
 ## 2026-12-18 — Lean: the map rule of the coverings $\operatorname{Sp}(1)\to\operatorname{SO}(3)$ and $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
 
 - `spin_cover_sp_iso` is stated and proved (`SpinCover.lean`): the two coverings are one Lean map, defined for the two pairs of groups, and a covering

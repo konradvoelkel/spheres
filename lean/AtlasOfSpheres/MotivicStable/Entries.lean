@@ -209,4 +209,59 @@ theorem motivic_stable_pi_6_4_char_p (k : Type*) [Field k] [PerfectField k] (hch
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_6_4_char_p
 
+-- ATLAS-STUB-BEGIN: andrews_eta_4_c  sha256:74193feba001cc30
+/-- Atlas `andrews_eta_4_c`: $\pi_{16,9}$ over $\mathbb{C}$ is nonzero ($\eta_4$), 2-completed.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/andrews_eta_4_c/ -/
+theorem andrews_eta_4_c (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ 16 9).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: andrews_eta_4_c
+
+-- ATLAS-STUB-BEGIN: belmont_isaksen_c_motivic_pi_15_5  sha256:7be8349790a230fb
+/-- Atlas `belmont_isaksen_c_motivic_pi_15_5`: $\pi_{15,5}$ over $\mathbb{C}$, 2-completed.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: Z/32 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/belmont_isaksen_c_motivic_pi_15_5/ -/
+theorem belmont_isaksen_c_motivic_pi_15_5 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 15 5).sections ≃+ ZMod 32 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: belmont_isaksen_c_motivic_pi_15_5
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_15_8_r  sha256:13bd3e127d462d03
+/-- Atlas `motivic_stable_pi_15_8_r`: $\pi_{15,8}$ over $\mathbb{R}$, 2-completed.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/64 + (Z/8)^2 + (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_15_8_r/ -/
+theorem motivic_stable_pi_15_8_r (S_ℝ : SphereCompletion ℝ 2) :
+    Nonempty ((CompletedStablePi ℝ S_ℝ 15 8).sections ≃+ ZMod 64 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_15_8_r
+
+-- ATLAS-STUB-BEGIN: wo_pi_19_0_fq_1mod4  sha256:822b911cbe152889
+/-- Atlas `wo_pi_19_0_fq_1mod4`: The stem $\pi_{19,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed.
+Status proved; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: q_1_mod_4).
+Value: Z/8 + Z/2 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/wo_pi_19_0_fq_1mod4/ -/
+theorem wo_pi_19_0_fq_1mod4 (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1) (S_k : SphereCompletion k 2) :
+    Nonempty ((CompletedStablePi k S_k 19 0).sections ≃+ ZMod 8 × ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: wo_pi_19_0_fq_1mod4
+
+-- ATLAS-STUB-BEGIN: wo_pi_20_0_fq_1mod4  sha256:d00c939fd5a53bd5
+/-- Atlas `wo_pi_20_0_fq_1mod4`: The stem $\pi_{20,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed.
+Status proved; verification citation_checked; base finite field \mathbb{F}_q, q odd (requires: q_1_mod_4).
+Value: Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one.
+See https://spheres.konradvoelkel.com/motivic-stable/e/wo_pi_20_0_fq_1mod4/ -/
+theorem wo_pi_20_0_fq_1mod4 (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) (hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1) (S_k : SphereCompletion k 2) :
+    Nonempty ((CompletedStablePi k S_k 20 0).sections ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: wo_pi_20_0_fq_1mod4
+
 end AtlasOfSpheres.MotivicStable

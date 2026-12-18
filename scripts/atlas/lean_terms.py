@@ -147,6 +147,10 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
 # generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
 TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
+# the atlases whose items completed at a prime are stated on a completion of the sphere spectrum, an object of
+# SH with the universal property (`SphereCompletion`, MotivicCompletion.lean): the statement holds for every
+# completion, and that one exists is not proved (SPEC §13.29)
+SPHERE_KINDS = frozenset({"motivic_stable"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
@@ -288,6 +292,9 @@ class Ctx:
     loc: tuple[str, int] | None = None
     # the localization tensors the cell and the value, read integrally, with a ring (`TENSOR_KINDS`)
     tensor: bool = False
+    # the localization is a completion of the sphere spectrum (`SPHERE_KINDS`): the cell is the homotopy of a
+    # completed sphere, which the statement binds, and the value is read as a completed one
+    sphere: bool = False
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
     # again when the value is 0 and the statement is `Subsingleton` (`iso`)
     c2_inst: str | None = None
@@ -587,6 +594,15 @@ def _motivic_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     k = need_field(ctx, "the motivic atlas")
+    if ctx.sphere:
+        assert ctx.loc is not None
+        # one completion of the sphere for each base the statement names
+        c = f"S_{k}" if re.fullmatch(r"\w+", k) else "S_c"
+        ctx.inst(f"({c} : SphereCompletion {k} {ctx.loc[1]})")
+        return (
+            f"CompletedStablePi {k} {c} {zexpr(s['s'])} {zexpr(s['w'])}",
+            True,
+        )
     return f"StablePi {k} {zexpr(s['s'])} {zexpr(s['w'])}", True
 
 
@@ -724,7 +740,8 @@ def quantify(
     names = [*k.target, *k.source]
     v = {n: n for n in names}
     ctx.env = {**v, **COORDS[kind](v)} if kind in COORDS else v
-    ctx.hyp(lean_expr(where, ctx.env))
+    if where:  # a base change may hold for every cell
+        ctx.hyp(lean_expr(where, ctx.env))
     for h in VALID[kind](v) if kind in VALID else []:
         ctx.hyp(h)
     return names, {n: Z(n) for n in k.target}, {n: Z(n) for n in k.source}
@@ -813,7 +830,8 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     """The item's localization as `Ctx.loc`, or None for an integral item. The atlases of
     `LOCALIZED_KINDS` state completed and rationalized values (their groups are finitely generated, so the
     p-completion is G ⊗ ℤ_p), those of `TENSOR_KINDS` rationalized values and values with the characteristic
-    inverted (`Ctx.tensor`); the others and a prime without a `Fact` instance stay unstated."""
+    inverted (`Ctx.tensor`), those of `SPHERE_KINDS` values completed at a prime, on a completion of the
+    sphere (`Ctx.sphere`); the others and a prime without a `Fact` instance stay unstated."""
     loc = it.localization or dom.bases[it.base.id].localization
     if not loc:
         return None
@@ -823,15 +841,18 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
         how = "rationalized"
     else:
         how = "characteristic inverted"
-    if dom.atlases[it.atlas].kind in TENSOR_KINDS and not loc.get("eta"):
+    kind = dom.atlases[it.atlas].kind
+    if kind in TENSOR_KINDS and not loc.get("eta"):
         if loc["kind"] == "inversion":
             return ("inversion", 0)
         if loc["kind"] == "rationalization":
             return ("rationalization", 0)
     if (
-        loc.get("eta")  # not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
+        # not G ⊗ ℤ_ℓ of an integral group, and no completion of the sphere at η (SPEC §13.29)
+        loc.get("eta")
         or loc["kind"] == "inversion"
-        or dom.atlases[it.atlas].kind not in LOCALIZED_KINDS
+        or kind not in LOCALIZED_KINDS | SPHERE_KINDS
+        or (kind in SPHERE_KINDS and loc["kind"] != "completion")
     ):
         raise Unexpressible(
             f"localized ({how}), not an integral value", "localized"
@@ -865,7 +886,7 @@ def localize(
     """The cell of a localized item: `G ⊗ ℤ_[p]` (completed at p), `G ⊗ ℚ` (rationalized) or `G ⊗ ℤ[1/e]`
     (the characteristic inverted), for a sheaf `AbSheaf.tensor`.
     π_i with a variable i is commutative under the hypothesis `[Nontrivial (Fin i)]` (i ≥ 2)."""
-    if ctx.loc is None:
+    if ctx.loc is None or ctx.sphere:
         return lhs
     if ctx.tensor:
         if not comm:
