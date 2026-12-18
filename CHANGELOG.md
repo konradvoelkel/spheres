@@ -9,13 +9,15 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - **Three new proofs.** $\pi_5(SO(7)) = 0$ and $\pi_5(SO(9)) = 0$ (`mimura_1967_so.n7_i5`, `n9_i5`; in Lean $\pi_5(SO(n)) = 0$ for every
   $n \geq 7$), and the $C_2$-equivariant stable stem $\pi^{C_2}_{1,4} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ (`araki_iriye_low_stems.s1_w4`).
-- **The characteristic map (L1).** Over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$, for every $n$ and every degree: in the fibre sequence of the
-  first column the boundary of the cone of a loop of the sphere is the class of its image under $x \mapsto r_x r_w$. Over $\mathbb{R}$ the first
+- **The characteristic map of $SO(n+1) \to S^n$ (L1).** For every $n$ and every degree: in the fibre sequence of the first column the boundary
+  of the cone of a loop of the sphere is the class of its image under $x \mapsto r_x r_w$. (The Lean statement is written over $\mathbb{R}$,
+  $\mathbb{C}$, $\mathbb{H}$; a review found that over $\mathbb{C}$ and $\mathbb{H}$ both sides are trivial, so it has content over
+  $\mathbb{R}$ only.) The first
   column of that map, $x \mapsto r_x(e_0)$, has degree $1 + (-1)^m$ on the sphere of $\mathbb{R}^m$, stated up to the choice of generators (the
   sign between two base points is not proved). Not proved: that the cone of a generator is a generator.
 - **Coverings of groups, and $SU(4) \to SO(6)$ (L2).** A continuous surjective homomorphism from a compact group with finite kernel is a
   covering map (on mathlib's theorem for quotient maps). $SU(4) \to SO(6)$ on the real form of $\Lambda^2\mathbb{C}^4$ is a homomorphism onto
-  with kernel $\pm 1$ and bijective on $\pi_i$ for $i \geq 2$; the generated statement of the map rule `spin_cover_su_iso` is not written yet.
+  with kernel inside $\pm 1$ and bijective on $\pi_i$ for $i \geq 2$; the generated statement of the map rule `spin_cover_su_iso` is not written yet.
 - **The extension in weight 4 splits, and stem 0 in every weight (E1, E2).** A map $S^{4\sigma} \to S^3$ invariant under $-1$ lifts the fibre
   inclusion, and the lift has order two; this splits $\pi^{C_2}_{1,4}$. $\pi^{C_2}_{2,4}$ is reduced to the second stem. The generator of $C_2$
   acts on the homotopy groups of $\operatorname{Map}_*(S^{c\sigma}, X)$ by the $(-1)^c$-th power, and from it
@@ -43,8 +45,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   missing, so the two map rules whose range reaches $\pi_{b,b}$ stay without a statement.
 - **Reviews.** Each lane was read by a fresh reader against `lean/STYLE.md`. No Lean statement was found wrong; docstrings that say more than
   Lean proves are listed for the lanes (among them: the general "completion" is only the orthogonal outside a stable setting; the lift of E1 is
-  not special to $S^{4\sigma}$; TauCeti has torsors under a sheaf of groups, which the note of M1 missed). `research/lean-track-plan.md` has the
-  open decisions (7 and 22 to 30).
+  not special to $S^{4\sigma}$; TauCeti has torsors under a sheaf of groups, which the note of M1 missed; the characteristic map says
+  nothing over $\mathbb{C}$ and $\mathbb{H}$). The route to the second stem was read by a referee and holds. `research/lean-track-plan.md` has the
+  open decisions (7 and 22 to 31).
 
 ## 2026-12-18 — Lean: wave 1 of the plan, five packages from five sessions
 
