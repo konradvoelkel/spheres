@@ -8,7 +8,7 @@
 
 Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below builds with `lake build` and depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
-**Proved** (61 → 119 statements):
+**Proved** (61 → 122 statements):
 
 - T1: `hopf_edge_suspension_iso` and `hopf_splitting_s4_s8` (`HopfBundle.lean`, `HopfSplitting.lean`).
 - T2: `serre_stem_1`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, with the cells of the first stem in the sphere tables, `π₄(S²)`, `π^s_1`, and `π₄` of `SO(3)`, `SO(4)`, `Sp(2)`
@@ -22,6 +22,9 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   stabilization is additive, so a group in the stable range is the stable stem; the unstable values were proved before (the equivariant degree, the two rows
   with a trivial target), the middle one sits at the edge of the range, where the stabilization is onto.
   With the first, the family `heller_ormsby_rational_c2_zero` (`π^{C₂}_{0,0} ⊗ ℚ ≅ ℚ ⊕ ℚ`).
+- The covering `Sp(2) → SO(5)` (`SpinFive.lean`): conjugation on the Hermitian quaternion matrices of trace zero; kernel `±1`, onto because pairs of
+  reflections generate `SO(5)` (TauCeti) and a unit vector acts as minus a reflection. So `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2`, and three cells:
+  `π₄(SO(5)) ≅ ℤ/2`, `π₃(SO(7)) ≅ π₃(SO(9)) ≅ ℤ` (`π₃(SO(n)) ≅ ℤ` for `n ≥ 5`).
 - Two cells in weight 3 (`EquivariantFixedBoundary.lean`, `EquivariantLoopFixed.lean`, `EquivariantStableThree.lean`): `π^{C₂}_{0,3} ≅ ℤ/2` and
   `π^{C₂}_{1,3} ≅ ℤ/2`. The route is under "The cells of weight 3, as built" below.
 
@@ -40,8 +43,11 @@ Branch `claude/lean-track-247afb`, not merged, not pushed. Every proof below bui
   (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
   `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
   Not started.
-- `π₃` and `π₄` of `SO(5)`, `π₃` of `SO(6)` and `SO(7)` would follow from the values of `Sp(2)` by the covering `Sp(2) → SO(5)`, which is not defined
-  (`spin_cover_sp_iso` has no statement for that reason).
+- The rule `spin_cover_sp_iso` has no statement yet: the covering `Sp(2) → SO(5)` is defined now (`SpinFive.rotSO`), and TauCeti has `Sp(1) → SO(3)`
+  (`Quaternion.unitaryToSpecialOrthogonalGroup`), so the generator can state it once it knows a Lean term for the map `spin_cover_sp` (`lean_terms.py`);
+  both cases are proved as theorems (`soPi_five`, `soPi_three`). `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.
+- The other cells of `SO(5)` to `SO(9)` in degrees 4 and 5 need `π₄(SO(6)) = 0`, that is the boundary map `π₅(S⁵) → π₄(SO(5))` to be onto (T6), and
+  `π₅(S³)` (the second stem, not proved).
 - T10: 65 motivic items have no statement; most wait for a definition (the completed sphere, `H_mot`, the Adams eigenspaces) or for a decision.
   The zeroth line over `ℤ_(p)` is stated on `MilnorWittK.degree`, the presentation over the ring (Röndigs, Definition 2.1, read in the cached text of arXiv v2).
   The uniform torsion bound `aery_uniform_torsion_bound` is stated as `∃ N > 0, ∀ k perfect, N • 𝟙 = 0` on the sheaf with the characteristic inverted,

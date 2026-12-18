@@ -54,6 +54,7 @@ import AtlasOfSpheres.ExceptionalGroups
 import AtlasOfSpheres.ClassicalGroupsEval
 import AtlasOfSpheres.ClassicalGroupsValues
 import AtlasOfSpheres.ClassicalStableGroups
+import AtlasOfSpheres.SpinFive
 import AtlasOfSpheres.JHomomorphism
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization

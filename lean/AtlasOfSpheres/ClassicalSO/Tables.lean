@@ -836,7 +836,9 @@ Value: Z/2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n5_i4 :
     Nonempty (Additive (SOPi 5 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨e⟩ := soPi_five_low (i := 4) (by omega) (by omega)
+  obtain ⟨e'⟩ := FirstStem.spherePi_three_four
+  exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i4
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i5  sha256:4470caed034ac6ce
@@ -1266,7 +1268,7 @@ Value: Z. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n7_i3 :
     Nonempty (Additive (SOPi 7 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_three (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i3
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i4  sha256:3a33748a46d07afc
@@ -1406,7 +1408,7 @@ Value: Z. See https://spheres.konradvoelkel.com/so/t/mimura_1967_so/ -/
 theorem mimura_1967_so.n9_i3 :
     Nonempty (Additive (SOPi 9 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_degree_three (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i3
 
 -- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i4  sha256:408521718e289540

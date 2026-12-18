@@ -214,10 +214,14 @@ def test_report_counts_agree_with_the_generator() -> None:
     }
     assert stem_one <= {s["key"] for s in edited}
     # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/ClassicalGroupsValues.lean)
+    # and three cells of SO(5), SO(7), SO(9) from the covering Sp(2) -> SO(5) (2026-12-18, SpinFive.lean)
     groups = {
         "kervaire_1960_so.n3_i2",
         "kervaire_1960_so.n3_i4",
         "kervaire_1960_so.n4_i4",
+        "kervaire_1960_so.n5_i4",
+        "mimura_1967_so.n7_i3",
+        "mimura_1967_so.n9_i3",
         "mimura_toda_1964_sp.n2_i4",
         "kervaire_1960_so.n3_i3",
         "kervaire_1960_so.n4_i3",

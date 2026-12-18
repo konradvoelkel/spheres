@@ -157,6 +157,7 @@ Not used by it, meant for the theorem of Blakers and Massey (`research/lean-next
 | `TopologicalGroupPi.lean` | The homotopy groups of an H-space at its unit are commutative, the fundamental group included (Eckmann–Hilton with the pointwise product of loops); as an instance for a topological group at `1` |
 | `ClassicalGroupsValues.lean` | `SU(2)` and `Sp(1)` are `S³`; `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 2, 4, 8`; the connectivity of the inclusions, `π₃(SU(n))`, `π₂(SO(n))` |
 | `ClassicalStableGroups.lean` | The stable groups `SU`, `SO`, `Sp` (row `n = ∞`) as colimits of `πᵢ(G(n))` along the block embeddings; the stable range of the maps `πᵢ(G(n)) → πᵢ(G)` |
+| `SpinFive.lean` | **The covering `Sp(2) → SO(5)`**: `Sp(2)` acts by conjugation on the Hermitian `2 × 2` quaternion matrices of trace zero, a Euclidean `ℝ⁵` (`rotSO`); the kernel is `±1`, every rotation is reached (unit vectors act as minus reflections, and pairs of reflections generate `SO(5)`), so it is a covering map (`isCoveringMap_rotSO`) and `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2` (`soPi_five`); `π₃(SO(n)) ≅ ℤ` for `n ≥ 5`, `π₄(SO(5)) ≅ ℤ/2` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |
 | `ComplexRealization.lean` | The loop of complex units and the circle |
 | `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |

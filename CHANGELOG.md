@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-18 — Lean: the covering $\operatorname{Sp}(2)\to\operatorname{SO}(5)$
+
+- `SpinFive.lean`: $\operatorname{Sp}(2)$ acts by conjugation on the Hermitian $2\times2$ matrices of trace zero over the quaternions, a Euclidean
+  $\mathbb{R}^5$. The homomorphism $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ has kernel $\pm1$ and is onto (a unit vector acts as minus a reflection,
+  and pairs of reflections generate the rotations), so it is a covering map and $\pi_i(\operatorname{SO}(5))\cong\pi_i(\operatorname{Sp}(2))$ for $i\geq2$.
+- Three cells follow, 122 proofs in all: $\pi_4(\operatorname{SO}(5))\cong\mathbb{Z}/2$, and $\pi_3(\operatorname{SO}(7))\cong\pi_3(\operatorname{SO}(9))\cong\mathbb{Z}$
+  ($\pi_3(\operatorname{SO}(n))\cong\mathbb{Z}$ for every $n\geq5$, by the stabilization).
+
 ## 2026-12-18 — Lean: $\pi^{C_2}_{0,3}$ and $\pi^{C_2}_{1,3}$
 
 - Two more cells of the Araki–Iriye table are proved, 119 proofs in all: $\pi^{C_2}_{0,3}\cong\mathbb{Z}/2$ and $\pi^{C_2}_{1,3}\cong\mathbb{Z}/2$
