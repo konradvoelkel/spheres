@@ -273,6 +273,39 @@ def proof_state(proof: str | None) -> str:
     return "sorry" if proof.strip() == "sorry" else "edited"
 
 
+# The keys of the proved statements, one per line, sorted (under `lean/`). A branch that proves a statement adds
+# its line, and git merges the file by union (`.gitattributes`); `scripts/lean_bookkeeping.py` writes it.
+PROVED = "proved.txt"
+
+
+def read_proved(lean_dir: Path) -> list[str]:
+    """The lines of `proved.txt`, as they stand (empty if there is no file)."""
+    path = lean_dir / PROVED
+    if not path.exists():
+        return []
+    return [
+        ln.strip()
+        for ln in path.read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
+
+
+def render_proved(keys: Iterable[str]) -> str:
+    """The text of `proved.txt` for these keys: sorted, each once."""
+    return "".join(f"{k}\n" for k in sorted(set(keys)))
+
+
+def proved_keys(lean_dir: Path) -> set[str]:
+    """The statements with a proof: the keys of the generated blocks whose proof below ATLAS-PROOF is not `sorry`,
+    read from the text of the Lean files (not from a build; the audit says whether the proof is complete)."""
+    return {
+        key
+        for path in sorted(lean_dir.glob("AtlasOfSpheres/**/*.lean"))
+        for key, proof in L.proofs_in(path.read_text(encoding="utf-8")).items()
+        if proof_state(proof) == "edited"
+    }
+
+
 def _read(path: Path) -> str:
     """A file's text, empty if there is none."""
     return path.read_text(encoding="utf-8") if path.exists() else ""

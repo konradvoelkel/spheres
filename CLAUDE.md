@@ -94,18 +94,24 @@ uv run python scripts/logo.py && node web/icons.mjs && node web/og.mjs
 uv run python scripts/sync_lean_stubs.py --check
 ```
 
-Regenerate the numbers in `STATUS.md` after a change of the data or of the Lean generator (`--check` fails
-if they are stale; `tests/test_status_numbers.py` runs it):
+Regenerate the numbers in `STATUS.md` and in the prose of the files that repeat them after a change of the data or of the Lean generator
+(`--check` fails if they are stale; `tests/test_status_numbers.py` runs it):
 
 ```bash
 uv run python scripts/status_numbers.py
 ```
 
-After a change of the number of Lean proofs, the graph on `/news/` and `/progress/` needs its line (`tests/test_lean_history.py` fails
-without it; `what`, the label, is written by hand):
+After a new Lean proof (`lean/README.md`, "Working in parallel"): a branch that works beside others adds its key to `lean/proved.txt` and checks
+with `LANE=1 ./check.sh`; the graph on `/news/` and `/progress/`, the counts in prose and the changelog are the integrator's. On the trunk, after a
+merge, one command brings the list, the graph and the counts up to date (the full `./check.sh` fails without it; `--what` is the label of the new
+point of the graph):
 
 ```bash
-uv run python scripts/lean_history.py
+uv run python scripts/lean_bookkeeping.py --lane
+```
+
+```bash
+uv run python scripts/lean_bookkeeping.py --what "LABEL"
 ```
 
 ```bash

@@ -3,6 +3,10 @@
 # The Lean build (it needs the ~7 GB mathlib cache in lean/.lake): LEAN=1 always, LEAN=0 never, and by default
 # only when lean/ differs from origin/main or has uncommitted changes (CI's lean job builds every push anyway).
 # Tests run in parallel (pytest-xdist; Konrad, 2026-12-06: "we have to speed this up").
+# LANE=1: a branch that works beside others (lean/README.md, "Working in parallel"). The graph of the proofs
+# (web/content/lean-history.json) and the counts of statements and proofs in prose are written by the integrator
+# only, so with LANE=1 they are not compared with the Lean files. Without it they are: on the trunk the check
+# fails until `uv run python scripts/lean_bookkeeping.py` has run.
 set -euo pipefail
 cd "$(dirname "$0")"
 # Run from the pre-push hook, git exports GIT_DIR and friends for this repository. A test that creates its own git
@@ -39,4 +43,8 @@ node web/og.mjs --check
 # the committed raster icons were drawn from the current logo SVGs (web/icons.mjs)
 node web/icons.mjs --check
 npx playwright test
-echo "check.sh: all green"
+if [ "${LANE:-}" = 1 ]; then
+  echo "check.sh: all green (LANE=1: the graph of the proofs and the numbers in prose were not checked)"
+else
+  echo "check.sh: all green"
+fi

@@ -5,6 +5,8 @@
     uv run python scripts/sync_lean_stubs.py --generate           # create files/blocks, refresh headers
     uv run python scripts/sync_lean_stubs.py --status-from-lean   # #print axioms audit -> build/lean-audit.json
 
+The audit also compares what Lean calls proved with the list `lean/proved.txt` (`scripts/lean_bookkeeping.py`).
+
 Ownership: the generator owns each block's docstring and statement (up to the ATLAS-PROOF line);
 the proof below that line belongs to humans. A drifted statement whose proof is no longer `sorry`
 is only rewritten with --force-statement.
@@ -267,6 +269,22 @@ def _inconsistent(
             yield f"{e['id']}: lean.status is {status!r} but Lean says {got['classification']!r}"
 
 
+def _proved_list(
+    listed: Iterable[str], result: Mapping[str, Mapping[str, Any]]
+) -> Iterator[str]:
+    """Where `lean/proved.txt` and Lean disagree: a listed statement that `#print axioms` does not call proved
+    (a `sorry` deeper down, an axiom of ours), a proved one without its line, a line without a statement."""
+    keys = set(listed)
+    for key, got in sorted(result.items()):
+        verdict = got["classification"]
+        if key in keys and verdict != "proved":
+            yield f"{key}: listed in lean/{lean_report.PROVED}, but Lean says {verdict!r}"
+        if key not in keys and verdict == "proved":
+            yield f"{key}: proved in Lean, but not listed in lean/{lean_report.PROVED}"
+    for key in sorted(keys - set(result)):
+        yield f"{key}: listed in lean/{lean_report.PROVED}, but no statement has this key"
+
+
 def audit(plain: dict[str, Any]) -> int:
     lean_dir = ROOT / "lean"
     blocks, _ = load_blocks(plain)
@@ -324,6 +342,7 @@ def audit(plain: dict[str, Any]) -> int:
         f"{key}: no #print axioms output" for key in decls if key not in result
     ]
     bad += _inconsistent(L.lean_entries(Atlas(plain)), result)
+    bad += _proved_list(lean_report.read_proved(lean_dir), result)
     for problem in bad:
         print(f"audit: {problem}", file=sys.stderr)
     (ROOT / "build").mkdir(exist_ok=True)

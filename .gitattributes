@@ -1,0 +1,3 @@
+# One key per line, sorted; every branch that proves a statement adds a line. Merged by union, so that two
+# branches never conflict here; scripts/lean_bookkeeping.py sorts the lines again (lean/README.md, "Working in parallel").
+lean/proved.txt merge=union

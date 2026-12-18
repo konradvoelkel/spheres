@@ -17,6 +17,59 @@ mathlib comes from its cache, TauCeti is built from source (a few minutes). The 
 `EtaPeriodic/`, `ClassicalUnstable/`, `ClassicalStable/`, `C2Unstable/`, `C2Stable/`, `Etale/`, and `Maps.lean` for the maps. Do not edit a statement
 there. Below the line `ATLAS-PROOF` the file belongs to people: a proof written there survives the next run.
 
+## Working in parallel
+
+Several branches prove statements at the same time (the lanes), and one branch takes them in (the trunk, kept by the integrator). Four things
+follow from the proofs. Who writes which decides whether the branches merge without conflicts:
+
+| What | Written by | How |
+|---|---|---|
+| `lean/proved.txt`: the keys of the proved statements, one per line, sorted | the lane that proves the statement | `scripts/lean_bookkeeping.py --lane`, or the line by hand. Git merges the file by union (`.gitattributes`) |
+| `web/content/lean-history.json`: the graph on `/news/` and `/progress/` | the integrator | `scripts/lean_bookkeeping.py` |
+| The counts of statements and proofs in prose (`README.md`, `STATUS.md`, `research/lean-next-steps.md`, `research/lean-track-plan.md`) | the integrator | the same command. A number stands between `<!--n:NAME-->` and `<!--/n-->`, a table between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`; do not edit them by hand |
+| `CHANGELOG.md` | the integrator | by hand |
+
+**A lane**, after a proof below `ATLAS-PROOF`:
+
+```bash
+uv run python scripts/lean_bookkeeping.py --lane
+```
+
+```bash
+LANE=1 LEAN=1 ./check.sh
+```
+
+The first command adds the key to `lean/proved.txt`. With `LANE=1` the check does not compare the graph and the numbers in prose with the Lean
+files; everything else is checked: the list against the Lean files (`tests/test_lean_bookkeeping.py`), and after the build against the audit
+(a listed statement must be proved on the three standard axioms, and a proved one must be listed). The lane commits its Lean files and
+`lean/proved.txt`, and nothing of the other three rows; what the changelog should say goes into its hand-over note. A lane that proves nothing new
+needs neither command, and its check passes with or without `LANE=1`.
+
+**The integrator**, after merging a lane into the trunk:
+
+```bash
+uv run python scripts/lean_bookkeeping.py --what "the label of the new point of the graph"
+```
+
+```bash
+LEAN=1 ./check.sh
+```
+
+The first command sorts `lean/proved.txt` (a merge by union can leave two new lines out of order), brings the last line of the graph up to the
+number of proofs (a new line for today, or today's line changed; without `--what` the point has no label) and writes the numbers in prose anew.
+The changelog entry is written by hand. The check without `LANE=1` fails as long as the command has not run: `tests/test_lean_bookkeeping.py`,
+`tests/test_lean_history.py` and `tests/test_status_numbers.py` compare all of it with the Lean files. The pre-push hook runs this full check, and
+so does CI on a push to `main`; a pull request is checked as a lane.
+
+To use a number in prose: `uv run python scripts/status_numbers.py --names` lists the names with their values; write
+`<!--n:lean.proved-->0<!--/n-->` and run `uv run python scripts/status_numbers.py`. The block of `STATUS.md` between
+`<!-- status-numbers:begin -->` and `<!-- status-numbers:end -->` (the data in numbers) is not the integrator's alone: whoever changes the data
+or the generator regenerates it, and every check compares it (`uv run python scripts/status_numbers.py --lane` writes the block and leaves the
+prose alone).
+
+The generator (`scripts/sync_lean_stubs.py`, `scripts/atlas/`) has one editor as well. A lane that needs a new term in a statement writes the Lean
+definition and says in its hand-over note how the term should read; the editor of the generator writes the term, the statement and the tests.
+
 ## Files written by hand
 
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.

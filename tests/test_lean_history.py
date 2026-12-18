@@ -5,11 +5,14 @@ from __future__ import annotations
 import json
 
 import lean_history as H
+import pytest
 
 
 def test_history_is_current_and_in_order() -> None:
+    """On the trunk the last line is the number of proofs. A lane (LANE=1) leaves the file to the integrator, so
+    there only its form is checked (lean/README.md, "Working in parallel")."""
     assert H.main(["--check"]) == 0, (
-        "stale: uv run python scripts/lean_history.py"
+        "stale: uv run python scripts/lean_bookkeeping.py (a lane: check with LANE=1)"
     )
     text = H.HISTORY.read_text(encoding="utf-8")
     rows = json.loads(text)
@@ -26,3 +29,23 @@ def test_one_line_per_day() -> None:
         *rows,
         {"date": "2026-01-02", "proved": 2},
     ]
+    # the label goes to the line that is added or changed, never to one that stays
+    assert H.updated(rows, 2, "2026-01-02", "second") == [
+        *rows,
+        {"date": "2026-01-02", "proved": 2, "what": "second"},
+    ]
+    assert H.updated(rows, 2, "2026-01-01", "second") == [
+        {"date": "2026-01-01", "proved": 2, "what": "second"}
+    ]
+    assert H.updated(rows, 1, "2026-01-02", "second") == rows
+
+
+def test_a_lane_does_not_answer_for_the_history(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(H, "proved", lambda lean_dir: -1)
+    assert H.main(["--check", "--lane"]) == 0
+    monkeypatch.setenv("LANE", "1")
+    assert H.main(["--check"]) == 0
+    monkeypatch.setenv("LANE", "")
+    assert H.main(["--check"]) == 1

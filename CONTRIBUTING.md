@@ -91,6 +91,11 @@ uv run pytest -q -n auto
 
 CI runs all of it on every pull request; a first-time contributor's run starts once a maintainer approves it.
 
+A pull request does not touch the counts of Lean statements and proofs in prose, the graph of the proofs
+(`web/content/lean-history.json`) or `CHANGELOG.md`: the maintainer writes them after the merge. Locally, check
+such a branch with `LANE=1 ./check.sh`, as CI does for a pull request. A pull request that proves a statement in
+Lean adds its key to `lean/proved.txt` (`lean/README.md`, "Working in parallel").
+
 ## Licence of what you contribute
 
 By opening a pull request you agree that:

@@ -1,36 +1,83 @@
 #!/usr/bin/env python3
-"""The numbers in STATUS.md, computed from data/atlas.yaml.
+"""The numbers in STATUS.md and in the prose of other files, computed from data/atlas.yaml and the Lean files.
 
-    uv run python scripts/status_numbers.py           # rewrite the block in STATUS.md
-    uv run python scripts/status_numbers.py --check   # exit 1 if the block is stale
-    uv run python scripts/status_numbers.py --print   # print the block only
+    uv run python scripts/status_numbers.py           # rewrite the numbers
+    uv run python scripts/status_numbers.py --check   # exit 1 if a number is stale
+    uv run python scripts/status_numbers.py --print   # print the block of STATUS.md only
+    uv run python scripts/status_numbers.py --names   # every number that prose can use, with its value
 
-The block sits between the markers `<!-- status-numbers:begin -->` and
-`<!-- status-numbers:end -->`; everything outside them is prose and stays as
-it is. The Lean counts come from `scripts/atlas/lean.py` (the statements the
-generator would write), not from a Lean build.
+Two kinds of generated text; everything around them is prose and stays as it is.
+
+1. The block of STATUS.md between `<!-- status-numbers:begin -->` and `<!-- status-numbers:end -->`: the data in
+   numbers and the count of Lean statements. Whoever changes the data or the generator regenerates it (the
+   leads bot does so in its pull request), and `--check` always checks it.
+2. The numbers in prose (`PROSE`): a number inside a sentence is written `<!--n:NAME-->130<!--/n-->`, a table
+   between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`. They count the Lean statements and
+   the proofs. They are written by the integrator only (`scripts/lean_bookkeeping.py`, `lean/README.md`,
+   "Working in parallel"): a branch that proves a statement leaves them alone, and its check runs with
+   `LANE=1`, which skips them (`--lane`).
+
+The statements are those the generator would write (`scripts/atlas/lean.py`); a statement counts as proved when
+its proof in the Lean file is not `sorry` (`lean_report.proved_keys`). Neither needs a Lean build.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
+import re
 import sys
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain
+from atlas import domain, lean_report
 from atlas import lean as L
 from atlas.loader import load_rt, to_plain
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas.yaml"
 STATUS = ROOT / "STATUS.md"
+LEAN = ROOT / "lean"
 BEGIN = "<!-- status-numbers:begin -->"
 END = "<!-- status-numbers:end -->"
+# The files whose prose holds generated numbers (kind 2 above), relative to the repository.
+PROSE = (
+    "README.md",
+    "STATUS.md",
+    "research/lean-next-steps.md",
+    "research/lean-track-plan.md",
+)
+INLINE = re.compile(r"<!--n:(?P<name>[A-Za-z0-9_.]+)-->[^<]*<!--/n-->")
+TABLE = re.compile(
+    r"<!-- numbers:(?P<name>[A-Za-z0-9_.-]+):begin -->\n.*?<!-- numbers:(?P=name):end -->",
+    re.S,
+)
+# How prose groups the atlases. Every atlas of the data is in exactly one group (a test checks it).
+GROUPS = {
+    "classical": ("classical_unstable", "classical_stable", "etale"),
+    "groups": ("classical_su", "classical_so", "classical_sp", "exceptional"),
+    "c2": ("c2_unstable", "c2_stable"),
+    "motivic": ("motivic_unstable", "motivic_stable", "eta_periodic"),
+}
+# The rows of the table `lean-by-atlas`, in this order; an atlas that is not named here follows under its id.
+ATLAS_ROWS = (
+    ("classical_unstable", "classical unstable"),
+    ("classical_stable", "classical stable"),
+    ("classical_so", "`SO(n)`"),
+    ("classical_su", "`SU(n)`"),
+    ("classical_sp", "`Sp(n)`"),
+    ("exceptional", "exceptional groups"),
+    ("c2_stable", "`C₂` stable"),
+    ("c2_unstable", "`C₂` unstable"),
+    ("motivic_stable", "motivic stable"),
+    ("motivic_unstable", "motivic unstable"),
+    ("eta_periodic", "`η`-periodic"),
+    ("etale", "étale"),
+)
 LEVELS = ("citation_checked", "unverified")
 # Sections with a `verification` on every item, in the order of the table.
 VERIFIED = (
@@ -187,31 +234,180 @@ def splice(text: str, block: str) -> str:
     return f"{head}{BEGIN}\n{block}{END}{tail}"
 
 
+# ---- the numbers in prose --------------------------------------------------------------------
+
+
+def _n(n: int) -> str:
+    """A count as prose writes it: 3,446."""
+    return f"{n:,}"
+
+
+def lean_numbers(plain: dict[str, Any], lean_dir: Path) -> dict[str, str]:
+    """Every number that prose can use, by name.
+
+    `lean.statements`, `lean.proved`, `lean.unproved`, `lean.missing` (items without a statement), `lean.open`
+    (open values, with nothing to state), and each of the first four also `.ATLAS` for an atlas id and `.GROUP`
+    for a group of `GROUPS`. A map rule counts for the atlas it starts from, as on the site.
+    `lean.completed.statements` and `lean.completed.items`: the statements about a completion of the
+    motivic sphere, and their items."""
+    blocks, skipped = L.inventory(domain.build(plain), plain)
+    proved = lean_report.proved_keys(lean_dir)
+    counts = {
+        "statements": Counter(b.atlas for b in blocks),
+        "proved": Counter(b.atlas for b in blocks if b.key in proved),
+        "unproved": Counter(b.atlas for b in blocks if b.key not in proved),
+        "missing": Counter(s.atlas for s in L.missing(skipped)),
+        "open": Counter(s.atlas for s in L.open_values(skipped)),
+    }
+    atlases = [a["id"] for a in plain.get("atlases") or []]
+    out: dict[str, str] = {}
+    for what, by in counts.items():
+        out[f"lean.{what}"] = _n(sum(by.values()))
+        for a in atlases:
+            out[f"lean.{what}.{a}"] = _n(by[a])
+        for g, members in GROUPS.items():
+            out[f"lean.{what}.{g}"] = _n(sum(by[a] for a in members))
+    completed = [b for b in blocks if "SphereCompletion" in b.binders]
+    out["lean.completed.statements"] = _n(len(completed))
+    out["lean.completed.items"] = _n(len({b.item for b in completed}))
+    return out
+
+
+def lean_tables(plain: dict[str, Any], lean_dir: Path) -> dict[str, str]:
+    """Every table that prose can use, by name.
+
+    `lean-by-atlas`: statements and proofs per atlas. Here the map rules are a row of their own."""
+    blocks, _ = L.inventory(domain.build(plain), plain)
+    proved = lean_report.proved_keys(lean_dir)
+    known = [a["id"] for a in plain.get("atlases") or []]
+    named = dict(ATLAS_ROWS)
+    order = [a for a, _ in ATLAS_ROWS if a in known]
+    order += [a for a in known if a not in named]
+    rows = []
+    for a in order:
+        mine = [b for b in blocks if b.atlas == a and b.item_kind != "map_rule"]
+        rows.append((named.get(a, a), mine))
+    rows.append(
+        (
+            "maps between the atlases",
+            [b for b in blocks if b.item_kind == "map_rule"],
+        )
+    )
+    lines = ["| Atlas | Statements | Proved |", "|---|---|---|"]
+    lines += [
+        f"| {label} | {_n(len(bs))} | {_n(sum(b.key in proved for b in bs))} |"
+        for label, bs in rows
+    ]
+    lines.append(
+        f"| **all** | **{_n(len(blocks))}** | **{_n(sum(b.key in proved for b in blocks))}** |"
+    )
+    return {"lean-by-atlas": "\n".join(lines) + "\n"}
+
+
+class UnknownName(KeyError):
+    """A marker names a number or a table that this script does not compute."""
+
+
+def fill(
+    text: str, numbers: Mapping[str, str], tables: Mapping[str, str]
+) -> str:
+    """`text` with every marked number and table written anew."""
+
+    def number(m: re.Match[str]) -> str:
+        name = m.group("name")
+        if name not in numbers:
+            raise UnknownName(name)
+        return f"<!--n:{name}-->{numbers[name]}<!--/n-->"
+
+    def table(m: re.Match[str]) -> str:
+        name = m.group("name")
+        if name not in tables:
+            raise UnknownName(name)
+        return f"<!-- numbers:{name}:begin -->\n{tables[name]}<!-- numbers:{name}:end -->"
+
+    return TABLE.sub(table, INLINE.sub(number, text))
+
+
+def names_in(text: str) -> list[str]:
+    """The names of the numbers and tables that a text marks."""
+    return [
+        m.group("name") for rx in (INLINE, TABLE) for m in rx.finditer(text)
+    ]
+
+
+def prose(
+    root: Path, plain: dict[str, Any], files: Sequence[str] = PROSE
+) -> dict[Path, str]:
+    """The files of `files` under `root`, each with its numbers written anew."""
+    numbers, tables = (
+        lean_numbers(plain, root / "lean"),
+        lean_tables(plain, root / "lean"),
+    )
+    out = {}
+    for rel in files:
+        path = root / rel
+        try:
+            out[path] = fill(path.read_text(encoding="utf-8"), numbers, tables)
+        except UnknownName as ex:
+            raise SystemExit(
+                f"{rel}: no number or table is called {ex.args[0]} (see --names)"
+            ) from None
+    return out
+
+
+def lane() -> bool:
+    """Whether this run is a lane's (`LANE=1`): a branch that leaves the numbers in prose and the history to the
+    integrator (`lean/README.md`, "Working in parallel")."""
+    return os.environ.get("LANE", "") == "1"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--print", action="store_true")
+    mode.add_argument("--names", action="store_true")
+    ap.add_argument(
+        "--lane",
+        action="store_true",
+        default=lane(),
+        help="leave the numbers in prose alone: only the block of STATUS.md (also LANE=1)",
+    )
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--status", type=Path, default=STATUS)
     a = ap.parse_args(argv)
-    block = render(to_plain(load_rt(a.data)))
+    plain = to_plain(load_rt(a.data))
+    block = render(plain)
     if a.print:
         print(block, end="")
         return 0
-    old = a.status.read_text(encoding="utf-8")
-    new = splice(old, block)
+    if a.names:
+        for name, value in sorted(lean_numbers(plain, LEAN).items()):
+            print(f"{name}\t{value}")
+        for name in sorted(lean_tables(plain, LEAN)):
+            print(f"{name}\t(a table)")
+        return 0
+    new = {} if a.lane else prose(ROOT, plain)
+    # STATUS.md has the block and, as one of the files of PROSE, numbers in its prose
+    status = a.status.resolve()
+    new[status] = splice(
+        new.get(status) or a.status.read_text(encoding="utf-8"), block
+    )
+    stale = [
+        p for p, text in new.items() if p.read_text(encoding="utf-8") != text
+    ]
     if a.check:
-        if new != old:
+        for p in stale:
             print(
-                f"{a.status.name}: the numbers are stale; run "
-                "uv run python scripts/status_numbers.py",
+                f"{p.name}: the numbers are stale; run uv run python scripts/status_numbers.py"
+                + (
+                    "" if a.lane else " (on a lane's branch: check with LANE=1)"
+                ),
                 file=sys.stderr,
             )
-            return 1
-        return 0
-    if new != old:
-        a.status.write_text(new, encoding="utf-8")
+        return 1 if stale else 0
+    for p in stale:
+        p.write_text(new[p], encoding="utf-8")
     return 0
 
 

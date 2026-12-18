@@ -119,162 +119,17 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sum(sm["skipped_by_category"].values()) == sm["skipped"]
     assert set(REP["categories"]) == set(sm["skipped_by_category"])
     assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
-    # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
-    # the classical statements TauCeti proves (2026-12-07), the first C_2 proofs (2026-12-16,
-    # lean/AtlasOfSpheres/Theory/Equivariant/EquivariantRange.lean, and E4a, EquivariantTrivialTarget.lean, 2026-12-17), what Freudenthal's theorem gives (2026-12-17,
-    # lean/AtlasOfSpheres/Theory/Classical/Freudenthal.lean) and the homotopy sheaves of G_m (2026-12-17,
-    # lean/AtlasOfSpheres/Theory/Motivic/MotivicGmValues.lean); the audit checks them
+    # the committed files are in sync (CI checks it), so every proof is read: `sorry`, or a proof. Which statements
+    # have a proof is listed in lean/proved.txt, one key per line (tests/test_lean_bookkeeping.py compares the
+    # list with the Lean files and with the audit); the sets of keys that stood here until 2026-12-18 made two
+    # branches with a new proof each collide in this file
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
     assert sm["proof"] == {
         "sorry": sm["statements"] - len(edited),
         "edited": len(edited),
     }
-    c2 = {
-        "c2_fixed_points_below_underlying",
-        "c2_fixed_points_trivial_source",
-        "c2_fixed_points_underlying_edge",
-        "c2_equivariant_degree",
-        "c2_freudenthal_edge",
-        "c2_freudenthal_iso",
-        "c2_sign_suspended_self_maps",
-        "c2_stable_negative_vanishing",
-        "c2_trivial_target_sign_row",
-        "c2_trivial_target_two_sign_row",
-        "c2_unstable_sign_target_vanishing",
-        "c2_unstable_vanishing",
-        "fixed_points_negative",
-        "heller_ormsby_rational_c2_zero",
-    }
-    # the cells of the stable C_2 tables in the stems -1 and -2 (2026-12-18): the fixed-point map is bijective there;
-    # and three cells of the stem 0, from unstable values in the stable range and at its edge;
-    # and the stems 0 and 1 in weight 3, from the maps out of S^{3 sigma} into a sphere with trivial action
-    c2_negative = {
-        "araki_iriye_low_stems.s0_w0",
-        "araki_iriye_low_stems.s0_w1",
-        "araki_iriye_low_stems.s0_w2",
-        "araki_iriye_low_stems.s0_w3",
-        "araki_iriye_low_stems.s1_w3",
-        "araki_iriye_low_stems.sm1_w0",
-        "araki_iriye_low_stems.sm1_w1",
-        "araki_iriye_low_stems.sm1_w2",
-        "araki_iriye_low_stems.sm1_wm1",
-        "araki_iriye_low_stems.sm1_wm2",
-        "araki_iriye_low_stems.sm1_wm3",
-        "araki_iriye_low_stems.sm1_wm4",
-        "araki_iriye_low_stems.sm2_w0",
-        "araki_iriye_low_stems.sm2_w1",
-        "araki_iriye_low_stems.sm2_wm1",
-        "araki_iriye_low_stems.sm2_wm2",
-        "araki_iriye_low_stems.sm2_wm3",
-        "araki_iriye_low_stems.sm2_wm4",
-        "araki_iriye_low_stems.sm2_wm5",
-        "araki_iriye_more_stems.sm1_wm5",
-        "araki_iriye_more_stems.sm2_wm6",
-        "araki_iriye_wide_stems.sm1_wm6",
-        "araki_iriye_wide_stems.sm1_wm7",
-        "araki_iriye_wide_stems.sm1_wm8",
-        "araki_iriye_wide_stems.sm2_wm7",
-        "araki_iriye_wide_stems.sm2_wm8",
-        "araki_iriye_wide_stems.sm2_wm9",
-    }
-    assert c2_negative == {
-        s["key"]
-        for s in edited
-        if s["atlas"] == "c2_stable" and s["kind"] == "table"
-    }
-    gm = {
-        "gm_discrete_vanishing",
-        "gm_higher_contractions",
-        "gm_pi_0_0",
-        "gm_pi_1_1",
-    }
-    assert {
-        s["key"] for s in edited if not s["atlas"].startswith("classical_")
-    } == c2 | c2_negative | gm
-    freudenthal = {
-        "freudenthal_edge",
-        "freudenthal_even_sphere_2n_surjective",
-        "freudenthal_iso",
-        "serre_rational_stable_q",
-        "toda_stable_stems.k0",
-    }
-    assert freudenthal <= {s["key"] for s in edited}
-    # the splitting by the Hopf fibrations (2026-12-17, lean/AtlasOfSpheres/Theory/Classical/HopfSplitting.lean)
-    hopf = {"hopf_edge_suspension_iso", "hopf_splitting_s4_s8"}
-    assert hopf <= {s["key"] for s in edited}
-    # the first stem (2026-12-17, lean/AtlasOfSpheres/Theory/Classical/FirstStem.lean)
-    stem_one = {
-        "serre_stem_1",
-        "toda_unstable_table.n2_i4",
-        "toda_unstable_table.n3_i4",
-        "toda_unstable_table.n4_i5",
-        "toda_unstable_table.n5_i6",
-        "toda_unstable_table.n6_i7",
-        "toda_unstable_table.n7_i8",
-        "toda_unstable_table.n8_i9",
-        "toda_1962_unstable_tables.n9_i10",
-        "toda_1962_unstable_tables.n10_i11",
-        "toda_1962_unstable_tables.n11_i12",
-        "toda_stable_stems.k1",
-    }
-    assert stem_one <= {s["key"] for s in edited}
-    # the groups acting on spheres (2026-12-17, lean/AtlasOfSpheres/Theory/Groups/ClassicalGroupsValues.lean)
-    # and three cells of SO(5), SO(7), SO(9) from the covering Sp(2) -> SO(5) (2026-12-18, SpinFive.lean),
-    # and pi_4(SU(n)) = 0, pi_5(SU(n)) = Z for n = 3, 4 from the Bott map (2026-12-18, BottMap.lean)
-    groups = {
-        "mimura_toda_1964_su.n3_i4",
-        "mimura_toda_1964_su.n4_i4",
-        "mimura_toda_1964_su.n3_i5",
-        "mimura_toda_1964_su.n4_i5",
-        # pi_4(SO(n)) = 0 for n >= 6 by the realification SU(3) -> SO(6) (RealificationSix.lean)
-        "mimura_1967_so.n7_i4",
-        "mimura_1967_so.n9_i4",
-        # and pi_5(SO(6)) = Z: pi_5(SO(5)) -> pi_5(SO(6)) is zero by the same square
-        "kervaire_1960_so.n6_i5",
-        "kervaire_1960_so.n3_i2",
-        "kervaire_1960_so.n3_i4",
-        "kervaire_1960_so.n4_i4",
-        "kervaire_1960_so.n5_i4",
-        "mimura_1967_so.n7_i3",
-        "mimura_1967_so.n9_i3",
-        "mimura_toda_1964_sp.n2_i4",
-        "kervaire_1960_so.n3_i3",
-        "kervaire_1960_so.n4_i3",
-        "mimura_1967_so.n7_i2",
-        "mimura_1967_so.n9_i2",
-        "mimura_toda_1964_sp.n2_i3",
-        "mimura_toda_1964_su.n3_i3",
-        "mimura_toda_1964_su.n4_i3",
-        "so2_circle",
-        "so2_circle_zero",
-        "so4_splitting",
-        "so8_splitting",
-        "sp1_is_s3",
-        # the coverings Sp(1) -> SO(3) and Sp(2) -> SO(5) as one map (SpinCover.lean)
-        "spin_cover_sp_iso",
-        "stab_so_edge",
-        "stab_so_iso",
-        "stab_sp_edge",
-        "stab_sp_iso",
-        "stab_su_edge",
-        "stab_su_iso",
-        "su2_is_s3",
-    }
-    assert {
-        s["key"]
-        for s in edited
-        if s["atlas"] in ("classical_su", "classical_so", "classical_sp")
-    } == groups
-    assert len(edited) == 32 + sum(
-        map(len, (freudenthal, hopf, stem_one, groups, c2, c2_negative, gm))
-    )
-    # classical stable: pi^s_k = 0 for k < 0 (from connectivity, not by definition), pi^s_0, pi^s_1
-    assert {s["key"] for s in edited if s["atlas"] == "classical_stable"} == {
-        "classical_stable_vanishing",
-        "serre_rational_stable_q",
-        "toda_stable_stems.k0",
-        "toda_stable_stems.k1",
-    }
+    assert sorted(s["key"] for s in edited) == R.read_proved(ROOT / "lean")
+    assert len(BY_KEY) == sm["statements"], "two statements with one key"
     assert not REP["audited"]
 
 
