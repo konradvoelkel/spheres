@@ -12,8 +12,8 @@ The atlas map `spin_cover_sp` exists between two pairs of groups. `SpinCover.map
 
 * `rotThree : Sp(1) → SO(3)`, the conjugation of the imaginary quaternions by a unit quaternion
   (TauCeti, `Quaternion.unitaryToSpecialOrthogonalGroup`) on the entry of a `1 × 1` matrix
-  (`entry : Sp(1) ≃ₜ unitary ℍ`); a covering map by TauCeti's
-  `Quaternion.isCoveringMap_unitaryToSpecialOrthogonalGroup`.
+  (`entry : Sp(1) ≃ₜ unitary ℍ`); it is onto with kernel `{±1}` (TauCeti), so a covering map by
+  `MonoidHom.isCoveringMap_of_finite_ker`, like the next one.
 * `SpinFive.rotSO : Sp(2) → SO(5)` (`SpinFive.lean`).
 
 `spinCoverSp n m i h` is the induced homomorphism `πᵢ(Sp(n)) → πᵢ(SO(m))`, and it is bijective for
@@ -83,8 +83,22 @@ def rotThree : CompactSp 1 →* SO 3 where
 theorem continuous_rotThree : Continuous rotThree :=
   continuous_unitaryToSpecialOrthogonalGroup.comp entry.continuous
 
+/-- `Sp(1) → SO(3)` is onto (TauCeti: every rotation of `ℝ³` is the conjugation by a unit
+quaternion). -/
+theorem surjective_rotThree : Function.Surjective rotThree :=
+  unitaryToSpecialOrthogonalGroup_surjective.comp entry.surjective
+
+/-- The kernel of `Sp(1) → SO(3)` is `{±1}` (TauCeti: a unit quaternion that acts trivially is
+`±1`). -/
+theorem ker_rotThree_subset :
+    (rotThree.ker : Set (CompactSp 1)) ⊆ entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) := fun A hA ↦
+  unitaryToSpecialOrthogonalGroup_eq_one_iff.1 (MonoidHom.mem_ker.1 hA)
+
+/-- **`Sp(1) → SO(3)` is a covering map**: a continuous surjective homomorphism of a compact group
+with a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`). -/
 theorem isCoveringMap_rotThree : IsCoveringMap rotThree :=
-  isCoveringMap_unitaryToSpecialOrthogonalGroup.comp_homeomorph entry
+  rotThree.isCoveringMap_of_finite_ker continuous_rotThree surjective_rotThree
+    ((Set.Finite.preimage entry.injective.injOn (Set.toFinite _)).subset ker_rotThree_subset)
 
 /-- The spin coverings in low rank: `Sp(1) → SO(3)` and `Sp(2) → SO(5)`. -/
 def map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : C(CompactSp n, SO m) :=
