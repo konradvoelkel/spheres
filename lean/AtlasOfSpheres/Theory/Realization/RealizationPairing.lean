@@ -7,6 +7,21 @@ import TauCeti.Topology.Homotopy.MappingPath.Exact
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+A pairing `C × K → K'` of spaces, based in each variable, and a loop in `C` give a map
+`π_{n+1} → π_{n+2}` on the mapping presheaves of a realization functor (`Realization.pairPi`): the
+simplicial suspension along the loop. On the cube it is the product with the reversed loop in the
+first coordinate (`firstProd`, `Realization.topPi_pairPi`), and it commutes with the passage from
+`𝔾ₘ`-loops to loops (`Realization.gmLoopsIterMap_pairPi_loopIter`). `reverse_firstProd`: on the
+reversed cube (`HomotopyGroup.reverse`) the same map is the product with the loop itself in the last
+coordinate. This is why the realization maps read the simplicial classes on the reversed cube.
+
+## Generality
+
+`firstProd`, `firstProd_natural` and `reverse_firstProd` are statements about a continuous pairing
+`ν : C × M → M'` of topological spaces that is based in each variable and a loop in `C`; no
+realization functor and no sphere enters. The rest is for any realization functor over any base
+scheme and any pairing or family of maps of pointed spaces with a based self-map.
 -/
 
 universe u

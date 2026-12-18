@@ -6,6 +6,17 @@ import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+The simplicial suspension and the `𝔾ₘ`-suspension of the motivic homotopy presheaves, carried to
+the mapping presheaves of a realization functor (`circleSuspension_piMap`, `gmSuspension_piMap`),
+and their values at a fixed point of the realization of the base: a map of the targets acts on
+classes of the cube (`piGrpToFix_spaceMap`), the suspension along a loop of a pairing is the product
+with that loop in the last coordinate of the cube (`piGrpToFix_pairPi`), with no sign.
+
+## Generality
+
+Any realization functor over any base scheme, any pairing and any family of based maps of pointed
+spaces with a based self-map, any fixed point. The spheres enter in `SphereSuspension.lean` only.
 -/
 
 universe u
