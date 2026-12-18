@@ -30,6 +30,11 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
   first column, its local section (a Householder matrix), the connectivity of $B \mapsto \operatorname{diag}(1, B)$ and the stable range are
   proved once for a normed division algebra $K$ with $\bar a a = \lVert a\rVert^2$; `SO`, `SU`, `Sp` are the three instances, with the
   determinant where $K$ is commutative. No statement changed.
+- **Reviewed by a fresh reader each (A5, A6, L0), against `lean/STYLE.md`.** No statement was wrong. Corrected after it: docstrings that said
+  more than Lean proves (the sign of the realization maps, a comparison that no statement makes, a wrong scalar in the section of the first
+  column); `lemma` for facts about the encoding and a paragraph "Proof: …" where a theorem combines steps; the first-column fibrations of
+  $U(n+1)$ and $SU(n+1)$ are fibre sequences of the interface, by the orbit map of a continuous action with a local section
+  (`TauCeti.isFiberSequence_orbitMap`), and their connectivity comes from it.
 
 ## 2026-12-18 — v0.7.0: the groups acting on spheres, exact sequences, 130 proofs in Lean
 
