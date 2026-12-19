@@ -61,8 +61,8 @@ LEAN=1 ./check.sh
 ```
 
 The first command sorts `lean/proved.txt` (a merge by union can leave two new lines out of order), brings the last line of the graph up to the
-number of proofs (a new line for today, or today's line changed, the label added after the one it has; without `--what` a new point has no
-label) and writes the numbers in prose anew. Then `node web/og.mjs` redraws the preview images (it reads the site the check built; run
+number of proofs (a new line for today, or today's line changed, the label added after the one it has if both fit in 24 characters; a
+label is a few words, at most 24 characters; without `--what` a new point has no label) and writes the numbers in prose anew. Then `node web/og.mjs` redraws the preview images (it reads the site the check built; run
 `PRECOMPRESS=0 site/build.sh` first if there is none), and they are committed with the rest.
 The changelog entry is written by hand. The check without `LANE=1` fails as long as the command has not run: `tests/test_lean_bookkeeping.py`,
 `tests/test_lean_history.py` and `tests/test_status_numbers.py` compare all of it with the Lean files. The pre-push hook runs this full check, and

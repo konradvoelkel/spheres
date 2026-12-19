@@ -8,7 +8,8 @@ history is not there.
     uv run python scripts/lean_history.py --check          # exit 1 if it is stale
 
 A statement counts as proved when its proof in the file is not `sorry`. `what`, the label in the picture, is written by
-hand where a step deserves one.
+hand where a step deserves one: a few words, at most `MAX_WHAT` characters (Konrad, 2026-12-19: the graph on /news/ had
+whole sentences in it).
 
 The file is written by the integrator only (`scripts/lean_bookkeeping.py` calls this script; `lean/README.md`,
 "Working in parallel"): a branch that proves a statement leaves it alone. With `LANE=1` in the environment, or `--lane`,
@@ -39,16 +40,26 @@ def proved(lean_dir: Path) -> int:
     return len(lean_report.proved_keys(lean_dir))
 
 
+MAX_WHAT = (
+    24  # characters of a label: the graph has room for a few words, not a list
+)
+
+
 def updated(
     rows: list[dict[str, Any]], now: int, today: str, what: str | None = None
 ) -> list[dict[str, Any]]:
     """The history with the number `now`: a new line, or today's line changed; as it is if the number is the last one.
     `what` is the label of the line that is added; a line of today that is changed keeps its label and gets `what`
-    after it (two merges on one day are one point of the graph). A line that stays keeps its own."""
+    after it (two merges on one day are one point of the graph) if both fit in `MAX_WHAT` characters, else keeps its
+    own. A line that stays keeps its own."""
+    if what and len(what) > MAX_WHAT:
+        raise ValueError(f"label {what!r} is longer than {MAX_WHAT} characters")
     if rows and rows[-1]["proved"] == now:
         return rows
     if rows and rows[-1]["date"] == today:
         both = ", ".join(x for x in (rows[-1].get("what"), what) if x)
+        if len(both) > MAX_WHAT:
+            both = rows[-1].get("what") or what or ""
         label = {"what": both} if both else {}
         return [*rows[:-1], {**rows[-1], "proved": now, **label}]
     return [
