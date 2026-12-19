@@ -696,11 +696,11 @@ abbrev E8Space : Type := e7Algebra × FreudenthalSpace × FreudenthalSpace × �
 /-- **The Lie bracket of `𝔢₈^ℂ`**. -/
 noncomputable def e8Bracket : E8Space → E8Space → E8Space
   | (Φ₁, P₁, Q₁, r₁, s₁, t₁), (Φ₂, P₂, Q₂, r₂, s₂, t₂) =>
-    ((⟨Φ₁.1 * Φ₂.1 - Φ₂.1 * Φ₁.1, commutator_mem_e7Algebra Φ₁.2 Φ₂.2⟩ : e7Algebra)
+    ((⟨Φ₁.val * Φ₂.val - Φ₂.val * Φ₁.val, commutator_mem_e7Algebra Φ₁.property Φ₂.property⟩ : e7Algebra)
         + (⟨freudenthalCrossEnd P₁ Q₂, freudenthalCrossEnd_mem P₁ Q₂⟩ : e7Algebra)
         - (⟨freudenthalCrossEnd P₂ Q₁, freudenthalCrossEnd_mem P₂ Q₁⟩ : e7Algebra),
-      Φ₁.1 P₂ - Φ₂.1 P₁ + r₁ • P₂ - r₂ • P₁ + s₁ • Q₂ - s₂ • Q₁,
-      Φ₁.1 Q₂ - Φ₂.1 Q₁ - r₁ • Q₂ + r₂ • Q₁ + t₁ • P₂ - t₂ • P₁,
+      Φ₁.val P₂ - Φ₂.val P₁ + r₁ • P₂ - r₂ • P₁ + s₁ • Q₂ - s₂ • Q₁,
+      Φ₁.val Q₂ - Φ₂.val Q₁ - r₁ • Q₂ + r₂ • Q₁ + t₁ • P₂ - t₂ • P₁,
       -(8⁻¹ * freudenthalSkew P₁ Q₂) + 8⁻¹ * freudenthalSkew P₂ Q₁ + s₁ * t₂ - s₂ * t₁,
       4⁻¹ * freudenthalSkew P₁ P₂ + 2 * r₁ * s₂ - 2 * r₂ * s₁,
       -(4⁻¹ * freudenthalSkew Q₁ Q₂) - 2 * r₁ * t₂ + 2 * r₂ * t₁)
@@ -758,7 +758,7 @@ noncomputable def kappaConj (Φ : Module.End ℂ FreudenthalSpace) : Module.End 
 `⟨R₁, R₂⟩ = ⅓ tr(τλ Φ₁ τλ Φ₂) + ⟨P₁, P₂⟩ + ⟨Q₁, Q₂⟩ + 8 r̄₁ r₂ + 4 s̄₁ s₂ + 4 t̄₁ t₂`. -/
 noncomputable def e8Hermitian : E8Space → E8Space → ℂ
   | (Φ₁, P₁, Q₁, r₁, s₁, t₁), (Φ₂, P₂, Q₂, r₂, s₂, t₂) =>
-    3⁻¹ * LinearMap.trace ℂ FreudenthalSpace (kappaConj Φ₁.1 ∘ₗ Φ₂.1) + freudenthalHermitian P₁ P₂
+    3⁻¹ * LinearMap.trace ℂ FreudenthalSpace (kappaConj Φ₁.val ∘ₗ Φ₂.val) + freudenthalHermitian P₁ P₂
       + freudenthalHermitian Q₁ Q₂ + 8 * (conj r₁ * r₂) + 4 * (conj s₁ * s₂) + 4 * (conj t₁ * t₂)
 
 theorem freudenthalSkew_self (P : FreudenthalSpace) : freudenthalSkew P P = 0 := by
@@ -770,7 +770,7 @@ theorem e8Bracket_self (R : E8Space) : e8Bracket R R = 0 := by
   obtain ⟨Φ, P, Q, r, s, t⟩ := R
   simp only [e8Bracket, freudenthalSkew_self, sub_self, add_sub_cancel_right, mul_zero, neg_zero,
     zero_add, zero_sub]
-  refine Prod.ext (Subtype.ext (show Φ.1 * Φ.1 - Φ.1 * Φ.1 = 0 from
+  refine Prod.ext (Subtype.ext (show Φ.val * Φ.val - Φ.val * Φ.val = 0 from
     @sub_self (Module.End ℂ FreudenthalSpace) inferInstance _)) (Prod.ext rfl (Prod.ext ?_ (Prod.ext ?_
     (Prod.ext rfl ?_)))) <;> exact neg_add_cancel _
 

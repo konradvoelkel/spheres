@@ -128,25 +128,25 @@ theorem continuous_real : Continuous real := by
       (Continuous.matrix_mulVec continuous_id continuous_const))
   exact h.congr fun A ↦ (real_apply A a b).symm
 
-theorem star_mul_self_su (A : SU 3) : star A.1 * A.1 = 1 :=
-  Matrix.mem_unitaryGroup_iff'.1 (Matrix.mem_specialUnitaryGroup_iff.1 A.2).1
+theorem star_mul_self_su (A : SU 3) : star A.val * A.val = 1 :=
+  Matrix.mem_unitaryGroup_iff'.1 (Matrix.mem_specialUnitaryGroup_iff.1 A.property).1
 
 /-- The realification of a matrix of `SU(3)` has determinant one: `SU(3)` is connected. -/
-theorem det_real (A : SU 3) : (real A.1).det = 1 := by
-  have hc : Continuous fun B : SU 3 ↦ (real B.1).det :=
+theorem det_real (A : SU 3) : (real A.val).det = 1 := by
+  have hc : Continuous fun B : SU 3 ↦ (real B.val).det :=
     (continuous_real.comp continuous_subtypeVal).matrix_det
-  have hsq (B : SU 3) : (real B.1).det * (real B.1).det = 1 := by
+  have hsq (B : SU 3) : (real B.val).det * (real B.val).det = 1 := by
     have h := (Matrix.mem_orthogonalGroup_iff (Fin 6) ℝ).1
       (real_mem_orthogonalGroup (star_mul_self_su B))
     have := congrArg Matrix.det h
     rwa [Matrix.det_mul, Matrix.det_one, Matrix.det_transpose] at this
   by_contra hne
-  have hneg : (real A.1).det = -1 := by
-    have : ((real A.1).det - 1) * ((real A.1).det + 1) = 0 := by linear_combination hsq A
+  have hneg : (real A.val).det = -1 := by
+    have : ((real A.val).det - 1) * ((real A.val).det + 1) = 0 := by linear_combination hsq A
     rcases mul_eq_zero.1 this with h | h
     · exact absurd (sub_eq_zero.1 h) hne
     · linarith
-  have h1 : (real (1 : SU 3).1).det = 1 := by
+  have h1 : (real (1 : SU 3).val).det = 1 := by
     rw [OneMemClass.coe_one, real_one, Matrix.det_one]
   obtain ⟨B, hB⟩ := intermediate_value_univ A (1 : SU 3) hc
     (show (0 : ℝ) ∈ Set.Icc _ _ by rw [hneg, h1]; constructor <;> norm_num)
@@ -157,7 +157,7 @@ theorem det_real (A : SU 3) : (real A.1).det = 1 := by
 
 /-- **The realification `SU(3) → SO(6)`.** -/
 def realSO : C(SU 3, SO 6) where
-  toFun A := ⟨real A.1, Matrix.mem_specialOrthogonalGroup_iff.2
+  toFun A := ⟨real A.val, Matrix.mem_specialOrthogonalGroup_iff.2
     ⟨real_mem_orthogonalGroup (star_mul_self_su A), det_real A⟩⟩
   continuous_toFun := (continuous_real.comp continuous_subtypeVal).subtype_mk _
 
@@ -170,15 +170,15 @@ def psiMat (a : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![⟨a.re, -a.imI⟩, ⟨a.imJ, -a.imK⟩; ⟨-a.imJ, -a.imK⟩, ⟨a.re, a.imI⟩]
 
 theorem normSq_entry (A : CompactSp 1) :
-    (A.1 0 0).re * (A.1 0 0).re + (A.1 0 0).imI * (A.1 0 0).imI + (A.1 0 0).imJ * (A.1 0 0).imJ +
-      (A.1 0 0).imK * (A.1 0 0).imK = 1 := by
-  have h : (star A.1 * A.1) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
-    rw [Unitary.star_mul_self_of_mem A.2]
+    (A.val 0 0).re * (A.val 0 0).re + (A.val 0 0).imI * (A.val 0 0).imI + (A.val 0 0).imJ * (A.val 0 0).imJ +
+      (A.val 0 0).imK * (A.val 0 0).imK = 1 := by
+  have h : (star A.val * A.val) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
+    rw [Unitary.star_mul_self_of_mem A.property]
   have h' := congrArg (fun q : ℍ[ℝ] ↦ q.re) h
   simp [Matrix.mul_apply] at h'
   linarith
 
-theorem psiMat_mem (A : CompactSp 1) : psiMat (A.1 0 0) ∈ specialUnitaryGroup (Fin 2) ℂ := by
+theorem psiMat_mem (A : CompactSp 1) : psiMat (A.val 0 0) ∈ specialUnitaryGroup (Fin 2) ℂ := by
   have h := normSq_entry A
   refine Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 ?_, ?_⟩
   · ext i j
@@ -190,10 +190,10 @@ theorem psiMat_mem (A : CompactSp 1) : psiMat (A.1 0 0) ∈ specialUnitaryGroup 
 
 /-- `Sp(1) → SU(2)`. -/
 def psi : C(CompactSp 1, SU 2) where
-  toFun A := ⟨psiMat (A.1 0 0), psiMat_mem A⟩
+  toFun A := ⟨psiMat (A.val 0 0), psiMat_mem A⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_matrix fun i j ↦ ?_) _
-    have ha : Continuous fun A : CompactSp 1 ↦ A.1 0 0 :=
+    have ha : Continuous fun A : CompactSp 1 ↦ A.val 0 0 :=
       (continuous_apply 0).comp ((continuous_apply 0).comp continuous_subtypeVal)
     have hre := Quaternion.continuous_re.comp ha
     have hi := Quaternion.continuous_imI.comp ha
@@ -208,7 +208,7 @@ def psi : C(CompactSp 1, SU 2) where
     · exact hmk.comp (hre.prodMk hi)
 
 theorem coe_soBlock_five (S : SO 5) :
-    ((soBlock 5 S : SO 6) : Matrix (Fin 6) (Fin 6) ℝ) = cornerBlockSucc 1 S.1 := by
+    ((soBlock 5 S : SO 6) : Matrix (Fin 6) (Fin 6) ℝ) = cornerBlockSucc 1 S.val := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
@@ -220,7 +220,7 @@ theorem cornerBlockSucc_mulVec (R : Matrix (Fin 5) (Fin 5) ℝ) (x : Fin 6 → �
   · simp [mulVec, dotProduct, Fin.sum_univ_succ, Fin.tail]
 
 theorem coe_spBlock_one (A : CompactSp 1) :
-    ((spBlock 1 A).1 : M2) = !![1, 0; 0, A.1 0 0] := by
+    ((spBlock 1 A).val : M2) = !![1, 0; 0, A.val 0 0] := by
   refine Matrix.ext fun i j ↦ ?_
   fin_cases i <;> fin_cases j <;> rfl
 
@@ -246,7 +246,7 @@ theorem soBlock_rotSO_spBlock (A : CompactSp 1) :
     soBlock 5 (rotSO (spBlock 1 A)) = realSO (suBlock 2 (psi A)) := by
   refine Subtype.ext (Matrix.mulVec_injective (funext fun x ↦ ?_))
   rw [coe_soBlock_five, cornerBlockSucc_mulVec]
-  change Fin.cons (x 0) (rot (spBlock 1 A).1 *ᵥ Fin.tail x) = real (suBlock 2 (psi A)).1 *ᵥ x
+  change Fin.cons (x 0) (rot (spBlock 1 A).val *ᵥ Fin.tail x) = real (suBlock 2 (psi A)).val *ᵥ x
   rw [rot_mulVec, conjLin_apply, coe_spBlock_one, coord_conj, real_mulVec, coe_suBlock_two]
   ext i
   fin_cases i <;>

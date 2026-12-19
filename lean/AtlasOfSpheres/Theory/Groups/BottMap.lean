@@ -175,8 +175,8 @@ open FirstStem
 
 /-- The projector on the line of `ℂ²` over a point of `S²`. -/
 def projS (x : Sphere 2) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(1 + ((x.1 2 : ℝ) : ℂ)) / 2, (((x.1 1 : ℝ) : ℂ) + ((x.1 0 : ℝ) : ℂ) * Complex.I) / 2;
-     (((x.1 1 : ℝ) : ℂ) - ((x.1 0 : ℝ) : ℂ) * Complex.I) / 2, (1 - ((x.1 2 : ℝ) : ℂ)) / 2]
+  !![(1 + ((x.val 2 : ℝ) : ℂ)) / 2, (((x.val 1 : ℝ) : ℂ) + ((x.val 0 : ℝ) : ℂ) * Complex.I) / 2;
+     (((x.val 1 : ℝ) : ℂ) - ((x.val 0 : ℝ) : ℂ) * Complex.I) / 2, (1 - ((x.val 2 : ℝ) : ℂ)) / 2]
 
 lemma normSq_add_normSq (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     Complex.normSq (vec w 0) + Complex.normSq (vec w 1) = 1 := by
@@ -198,11 +198,9 @@ lemma projS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
   · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
       vec, Complex.mul_conj, Complex.normSq_eq_norm_sq]
     linear_combination (-1 / 2 : ℂ) * h'
-  · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
-      vec]
+  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re, conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq, ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul, ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.zero_eta, Fin.mk_one, of_apply, cons_val', cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
     refine Complex.ext ?_ ?_ <;> simp
-  · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
-      vec]
+  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re, conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq, ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul, ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.mk_one, Fin.zero_eta, of_apply, cons_val', cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
     refine Complex.ext ?_ ?_ <;> simp <;> ring
   · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
       vec, Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -215,13 +213,13 @@ lemma hopfPt_surjective : Function.Surjective hopfPt := by
   exact ⟨w, by simp [hopfPt, hw]⟩
 
 lemma continuous_projS : Continuous projS := by
-  have hc (i : Fin 3) : Continuous fun x : Sphere 2 ↦ ((x.1 i : ℝ) : ℂ) :=
+  have hc (i : Fin 3) : Continuous fun x : Sphere 2 ↦ ((x.val i : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((PiLp.continuous_apply 2 _ i).comp continuous_subtypeVal)
   have h0 := hc 0
   have h1 := hc 1
   have h2 := hc 2
   refine continuous_matrix fun i j ↦ ?_
-  fin_cases i <;> fin_cases j <;> simp only [projS] <;> simp <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp only [projS] <;> simp only [Nat.reduceAdd, Fin.isValue, Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one, cons_val_one] <;> fun_prop
 
 lemma rotP_projS_mul_mem (x : Sphere 2) {u : ℂ} (hu : u * conj u = 1) :
     rotP (projS x) u * rotP (proj (vec v₀)) (conj u) ∈ specialUnitaryGroup (Fin 2) ℂ := by
@@ -254,9 +252,9 @@ lemma rotP_proj_v₀ (u : ℂ) : rotP (proj (vec v₀)) u = !![u, 0; 0, 1] := by
   fin_cases i <;> fin_cases j <;> simp [rotP, proj_apply, vec_v₀]
 
 lemma bottS_apply_one (p : Sphere 2 × I) :
-    (bottS p).1 0 1 = (e p.2 - 1) * (((p.1.1 1 : ℝ) : ℂ) + ((p.1.1 0 : ℝ) : ℂ) * Complex.I) / 2 ∧
-    (bottS p).1 1 1 = 1 + (e p.2 - 1) * (1 - ((p.1.1 2 : ℝ) : ℂ)) / 2 := by
-  have h : (bottS p).1 = rotP (projS p.1) (e p.2) * !![conj (e p.2), 0; 0, 1] := by
+    (bottS p).val 0 1 = (e p.2 - 1) * (((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) * Complex.I) / 2 ∧
+    (bottS p).val 1 1 = 1 + (e p.2 - 1) * (1 - ((p.1.val 2 : ℝ) : ℂ)) / 2 := by
+  have h : (bottS p).val = rotP (projS p.1) (e p.2) * !![conj (e p.2), 0; 0, 1] := by
     rw [← rotP_proj_v₀]; rfl
   rw [h]
   constructor <;> simp [rotP, projS, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
@@ -268,7 +266,7 @@ lemma e_eq_e_iff {t t' : ℝ} : e t = e t' ↔ ∃ k : ℤ, t = t' + k := by
   · rintro ⟨k, hk⟩
     refine ⟨k, ?_⟩
     have h := congrArg Complex.im hk
-    simp at h
+    simp only [ofReal_mul, ofReal_ofNat, mul_im, mul_re, re_ofNat, ofReal_re, im_ofNat, ofReal_im, mul_zero, sub_zero, zero_mul, add_zero, I_im, mul_one, I_re, add_im, intCast_re, intCast_im, sub_self] at h
     have h2 : 2 * Real.pi * (t - (t' + k)) = 0 := by linarith
     have h3 : t - (t' + k) = 0 := by
       rcases mul_eq_zero.1 h2 with h4 | h4
@@ -282,8 +280,8 @@ lemma e_eq_one_iff (t : I) : e t = 1 ↔ t = 0 ∨ t = 1 := by
   rw [← e_zero, e_eq_e_iff]
   constructor
   · rintro ⟨k, hk⟩
-    have h0 := t.2.1
-    have h1 := t.2.2
+    have h0 := t.property.1
+    have h1 := t.property.2
     rw [hk, zero_add] at h0 h1
     have hk0 : (0 : ℤ) ≤ k := by exact_mod_cast h0
     have hk1 : k ≤ (1 : ℤ) := by exact_mod_cast h1
@@ -308,19 +306,19 @@ lemma exists_e_eq {u : ℂ} (hu : ‖u‖ = 1) : ∃ t : I, e t = u := by
 
 /-! Entries of a matrix of `SU(2)`. -/
 
-lemma su_two_entries (A : SU 2) : A.1 0 0 = conj (A.1 1 1) ∧ A.1 1 0 = -conj (A.1 0 1) ∧
-    Complex.normSq (A.1 0 1) + Complex.normSq (A.1 1 1) = 1 := by
-  obtain ⟨hU, hdet⟩ := mem_specialUnitaryGroup_iff.1 A.2
-  have h1 : star A.1 * A.1 = 1 := Unitary.star_mul_self_of_mem hU
-  have h2 : A.1 * star A.1 = 1 := Unitary.mul_star_self_of_mem hU
-  have h3 : star A.1 = adjugate A.1 := by
-    calc star A.1 = (adjugate A.1 * A.1) * star A.1 := by rw [adjugate_mul, hdet, one_smul, one_mul]
-      _ = adjugate A.1 := by rw [Matrix.mul_assoc, h2, Matrix.mul_one]
+lemma su_two_entries (A : SU 2) : A.val 0 0 = conj (A.val 1 1) ∧ A.val 1 0 = -conj (A.val 0 1) ∧
+    Complex.normSq (A.val 0 1) + Complex.normSq (A.val 1 1) = 1 := by
+  obtain ⟨hU, hdet⟩ := mem_specialUnitaryGroup_iff.1 A.property
+  have h1 : star A.val * A.val = 1 := Unitary.star_mul_self_of_mem hU
+  have h2 : A.val * star A.val = 1 := Unitary.mul_star_self_of_mem hU
+  have h3 : star A.val = adjugate A.val := by
+    calc star A.val = (adjugate A.val * A.val) * star A.val := by rw [adjugate_mul, hdet, one_smul, one_mul]
+      _ = adjugate A.val := by rw [Matrix.mul_assoc, h2, Matrix.mul_one]
   rw [adjugate_fin_two] at h3
   have h00 := congrFun (congrFun h3 0) 0
   have h01 := congrFun (congrFun h3 0) 1
   have h11 := congrFun (congrFun h1 1) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h11
+  simp only [Fin.isValue, star_apply, RCLike.star_def, of_apply, cons_val', cons_val_zero, cons_val_fin_one, cons_val_one, Matrix.mul_apply, Fin.sum_univ_two, one_apply_eq] at h00 h01 h11
   refine ⟨?_, ?_, ?_⟩
   · rw [← h00, Complex.conj_conj]
   · have h := congrArg conj h01
@@ -328,7 +326,7 @@ lemma su_two_entries (A : SU 2) : A.1 0 0 = conj (A.1 1 1) ∧ A.1 1 0 = -conj (
   · rw [← Complex.normSq_eq_conj_mul_self, ← Complex.normSq_eq_conj_mul_self] at h11
     exact_mod_cast h11
 
-lemma su_two_ext {A B : SU 2} (h0 : A.1 0 1 = B.1 0 1) (h1 : A.1 1 1 = B.1 1 1) : A = B := by
+lemma su_two_ext {A B : SU 2} (h0 : A.val 0 1 = B.val 0 1) (h1 : A.val 1 1 = B.val 1 1) : A = B := by
   obtain ⟨a0, a1, -⟩ := su_two_entries A
   obtain ⟨b0, b1, -⟩ := su_two_entries B
   refine Subtype.ext ?_
@@ -341,34 +339,34 @@ lemma su_two_ext {A B : SU 2} (h0 : A.1 0 1 = B.1 0 1) (h1 : A.1 1 1 = B.1 1 1) 
 
 /-! The fibres of the Bott map of `SU(2)`. -/
 
-lemma sphere_two_sq (x : Sphere 2) : x.1 0 ^ 2 + x.1 1 ^ 2 + x.1 2 ^ 2 = 1 := by
+lemma sphere_two_sq (x : Sphere 2) : x.val 0 ^ 2 + x.val 1 ^ 2 + x.val 2 ^ 2 = 1 := by
   have h := norm_eq_of_mem_sphere x
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_three] at h
   simpa [Real.norm_eq_abs, sq_abs] using h
 
-lemma eq_pt_iff (x : Sphere 2) : x = Sphere.pt 2 ↔ x.1 2 = 1 := by
+lemma eq_pt_iff (x : Sphere 2) : x = Sphere.pt 2 ↔ x.val 2 = 1 := by
   constructor
   · rintro rfl
     simp [Sphere.pt, coe_sphereNorthPole]
   · intro h
     have hs := sphere_two_sq x
-    have h0 : x.1 0 = 0 := by nlinarith [sq_nonneg (x.1 0), sq_nonneg (x.1 1)]
-    have h1 : x.1 1 = 0 := by nlinarith [sq_nonneg (x.1 0), sq_nonneg (x.1 1)]
+    have h0 : x.val 0 = 0 := by nlinarith [sq_nonneg (x.val 0), sq_nonneg (x.val 1)]
+    have h1 : x.val 1 = 0 := by nlinarith [sq_nonneg (x.val 0), sq_nonneg (x.val 1)]
     refine Subtype.ext (PiLp.ext fun i ↦ ?_)
     fin_cases i <;> simp [h0, h1, h, Sphere.pt, coe_sphereNorthPole, Fin.ext_iff]
 
 lemma mem_locus_iff (p : Sphere 2 × I) :
-    p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ↔ (bottS p).1 1 1 = 1 := by
+    p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ↔ (bottS p).val 1 1 = 1 := by
   change p.1 = Sphere.pt 2 ∨ p.2 = 0 ∨ p.2 = 1 ↔ _
   rw [(bottS_apply_one p).2, ← e_eq_one_iff, eq_pt_iff]
-  have hx : p.1.1 2 = 1 ↔ ((p.1.1 2 : ℝ) : ℂ) = 1 := by norm_cast
+  have hx : p.1.val 2 = 1 ↔ ((p.1.val 2 : ℝ) : ℂ) = 1 := by norm_cast
   rw [hx]
   constructor
   · rintro (h | h)
     · rw [h]; ring
     · rw [h]; ring
   · intro h
-    have h2 : (e p.2 - 1) * (1 - ((p.1.1 2 : ℝ) : ℂ)) = 0 := by linear_combination 2 * h
+    have h2 : (e p.2 - 1) * (1 - ((p.1.val 2 : ℝ) : ℂ)) = 0 := by linear_combination 2 * h
     rcases mul_eq_zero.1 h2 with h3 | h3
     · exact Or.inr (sub_eq_zero.1 h3)
     · exact Or.inl (sub_eq_zero.1 h3).symm
@@ -379,16 +377,16 @@ lemma bottS_eq_one {p : Sphere 2 × I} (hp : p ∈ reducedSuspensionLocus (Spher
   obtain ⟨-, -, hn⟩ := su_two_entries (bottS p)
   refine su_two_ext ?_ h1
   rw [h1] at hn
-  have h0 : Complex.normSq ((bottS p).1 0 1) = 0 := by simpa using hn
+  have h0 : Complex.normSq ((bottS p).val 0 1) = 0 := by simpa using hn
   simpa using Complex.normSq_eq_zero.1 h0
 
 /-- `e(t) (1 - conj d) = d - 1` for the lower right entry `d` of the Bott matrix. -/
 lemma e_mul_one_sub_conj (p : Sphere 2 × I) :
-    e p.2 * (1 - conj ((bottS p).1 1 1)) = (bottS p).1 1 1 - 1 := by
+    e p.2 * (1 - conj ((bottS p).val 1 1)) = (bottS p).val 1 1 - 1 := by
   rw [(bottS_apply_one p).2]
   have hu := e_mul_conj p.2
   simp only [map_add, map_one, map_sub, map_mul, map_div₀, Complex.conj_ofReal, map_ofNat]
-  linear_combination (-(1 - ((p.1.1 2 : ℝ) : ℂ)) / 2) * hu
+  linear_combination (-(1 - ((p.1.val 2 : ℝ) : ℂ)) / 2) * hu
 
 lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
     p = q ∨ p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ∧
@@ -404,11 +402,11 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   refine Or.inl ?_
   have hq : q ∉ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := fun hq ↦
     hp ((mem_locus_iff p).2 (by rw [h]; exact (mem_locus_iff q).1 hq))
-  have hd : (bottS p).1 1 1 ≠ 1 := fun h' ↦ hp ((mem_locus_iff p).2 h')
+  have hd : (bottS p).val 1 1 ≠ 1 := fun h' ↦ hp ((mem_locus_iff p).2 h')
   have h1 := e_mul_one_sub_conj p
   have h2 := e_mul_one_sub_conj q
   rw [← h] at h2
-  have hc : 1 - conj ((bottS p).1 1 1) ≠ 0 := by
+  have hc : 1 - conj ((bottS p).val 1 1) ≠ 0 := by
     intro h0
     apply hd
     have h3 := congrArg conj (sub_eq_zero.1 h0)
@@ -418,10 +416,10 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   -- the suspension coordinates agree
   have ht : p.2 = q.2 := by
     obtain ⟨k, hk⟩ := e_eq_e_iff.1 hu
-    have hp0 : (0 : ℝ) < p.2 := lt_of_le_of_ne p.2.2.1 fun h' ↦ hp (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hp1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.2.2 fun h' ↦ hp (Or.inr (Or.inr (Subtype.ext h')))
-    have hq0 : (0 : ℝ) < q.2 := lt_of_le_of_ne q.2.2.1 fun h' ↦ hq (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hq1 : (q.2 : ℝ) < 1 := lt_of_le_of_ne q.2.2.2 fun h' ↦ hq (Or.inr (Or.inr (Subtype.ext h')))
+    have hp0 : (0 : ℝ) < p.2 := lt_of_le_of_ne p.2.property.1 fun h' ↦ hp (Or.inr (Or.inl (Subtype.ext h'.symm)))
+    have hp1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.property.2 fun h' ↦ hp (Or.inr (Or.inr (Subtype.ext h')))
+    have hq0 : (0 : ℝ) < q.2 := lt_of_le_of_ne q.2.property.1 fun h' ↦ hq (Or.inr (Or.inl (Subtype.ext h'.symm)))
+    have hq1 : (q.2 : ℝ) < 1 := lt_of_le_of_ne q.2.property.2 fun h' ↦ hq (Or.inr (Or.inr (Subtype.ext h')))
     have hk1 : (k : ℝ) < 1 := by linarith
     have hk2 : (-1 : ℝ) < k := by linarith
     have hk1' : k < 1 := by exact_mod_cast hk1
@@ -434,11 +432,11 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   have e01 := (bottS_apply_one p).1
   rw [h, (bottS_apply_one q).2, ← hu] at e11
   rw [h, (bottS_apply_one q).1, ← hu] at e01
-  have hx2 : ((q.1.1 2 : ℝ) : ℂ) = ((p.1.1 2 : ℝ) : ℂ) := by
+  have hx2 : ((q.1.val 2 : ℝ) : ℂ) = ((p.1.val 2 : ℝ) : ℂ) := by
     refine mul_left_cancel₀ hne ?_
     linear_combination (-2 : ℂ) * e11
-  have hz : ((q.1.1 1 : ℝ) : ℂ) + ((q.1.1 0 : ℝ) : ℂ) * Complex.I =
-      ((p.1.1 1 : ℝ) : ℂ) + ((p.1.1 0 : ℝ) : ℂ) * Complex.I := by
+  have hz : ((q.1.val 1 : ℝ) : ℂ) + ((q.1.val 0 : ℝ) : ℂ) * Complex.I =
+      ((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) * Complex.I := by
     refine mul_left_cancel₀ hne ?_
     linear_combination (2 : ℂ) * e01
   have hx1 := congrArg Complex.re hz
@@ -453,17 +451,17 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
 lemma bottS_surjective : Function.Surjective bottS := by
   intro A
   obtain ⟨-, -, hn⟩ := su_two_entries A
-  by_cases hd1 : A.1 1 1 = 1
+  by_cases hd1 : A.val 1 1 = 1
   · have hone : bottS (Sphere.pt 2, 0) = 1 := bottS_eq_one (Or.inl rfl)
     refine ⟨(Sphere.pt 2, 0), su_two_ext ?_ ?_⟩
     · rw [hone]
       rw [hd1] at hn
-      have h0 : Complex.normSq (A.1 0 1) = 0 := by simpa using hn
+      have h0 : Complex.normSq (A.val 0 1) = 0 := by simpa using hn
       simpa using (Complex.normSq_eq_zero.1 h0).symm
     · rw [hone]
       simpa using hd1.symm
-  set c := A.1 0 1 with hc
-  set d := A.1 1 1 with hd
+  set c := A.val 0 1 with hc
+  set d := A.val 1 1 with hd
   rw [Complex.normSq_apply d] at hn
   have hre : d.re < 1 := by
     by_contra hge
@@ -576,7 +574,7 @@ lemma blk_mul (M M' : Matrix (Fin 2) (Fin 2) ℂ) : blk (M * M') = blk M * blk M
   ext i j
   fin_cases i <;> fin_cases j <;> simp [blk, Matrix.mul_apply, Fin.sum_univ_succ]
 
-lemma coe_suBlock_two (B : SU 2) : ((suBlock 2 B : SU 3) : Matrix (Fin 3) (Fin 3) ℂ) = blk B.1 := by
+lemma coe_suBlock_two (B : SU 2) : ((suBlock 2 B : SU 3) : Matrix (Fin 3) (Fin 3) ℂ) = blk B.val := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 

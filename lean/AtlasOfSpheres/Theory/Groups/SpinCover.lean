@@ -35,23 +35,23 @@ namespace AtlasOfSpheres.SpinCover
 open SpinFive
 
 /-- The entry of a `1 × 1` matrix of `Sp(1)` is a unit quaternion. -/
-theorem entry_mem (A : CompactSp 1) : A.1 0 0 ∈ unitary ℍ[ℝ] := by
-  have h1 : (star A.1 * A.1) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
-    rw [Unitary.star_mul_self_of_mem A.2]
-  have h2 : (A.1 * star A.1) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
-    rw [Unitary.mul_star_self_of_mem A.2]
-  simp [Matrix.mul_apply] at h1 h2
+theorem entry_mem (A : CompactSp 1) : A.val 0 0 ∈ unitary ℍ[ℝ] := by
+  have h1 : (star A.val * A.val) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
+    rw [Unitary.star_mul_self_of_mem A.property]
+  have h2 : (A.val * star A.val) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
+    rw [Unitary.mul_star_self_of_mem A.property]
+  simp only [Fin.isValue, Matrix.mul_apply, Finset.univ_unique, Fin.default_eq_zero, star_apply, Finset.sum_singleton, one_apply_eq] at h1 h2
   exact Unitary.mem_iff.2 ⟨h1, h2⟩
 
 /-- A unit quaternion, as a `1 × 1` matrix of `Sp(1)`. -/
 theorem of_mem (q : unitary ℍ[ℝ]) :
     (Matrix.of fun _ _ : Fin 1 ↦ (q : ℍ[ℝ])) ∈ unitary (Matrix (Fin 1) (Fin 1) ℍ[ℝ]) := by
   refine Unitary.mem_iff.2 ⟨?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Unitary.star_mul_self_of_mem q.2, Unitary.mul_star_self_of_mem q.2]
+    simp [Matrix.mul_apply, Unitary.star_mul_self_of_mem q.property, Unitary.mul_star_self_of_mem q.property]
 
 /-- `Sp(1)` is the group of unit quaternions. -/
 def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
-  toFun A := ⟨A.1 0 0, entry_mem A⟩
+  toFun A := ⟨A.val 0 0, entry_mem A⟩
   invFun q := ⟨Matrix.of fun _ _ ↦ (q : ℍ[ℝ]), of_mem q⟩
   left_inv A := by
     refine Subtype.ext (Matrix.ext fun i j ↦ ?_)
@@ -66,7 +66,7 @@ def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
 
 theorem entry_mul (A B : CompactSp 1) : entry (A * B) = entry A * entry B := by
   refine Subtype.ext ?_
-  change (A.1 * B.1) 0 0 = A.1 0 0 * B.1 0 0
+  change (A.val * B.val) 0 0 = A.val 0 0 * B.val 0 0
   simp [Matrix.mul_apply]
 
 /-- **The covering `Sp(1) → SO(3)`**: the conjugation of the imaginary quaternions by a unit
