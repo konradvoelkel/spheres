@@ -225,7 +225,12 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         if kind == "inversion":
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
         elif ctx.sphere:
-            out += f"; completed at {p}: the cell is the homotopy of a {p}-completion of the sphere, and the statement holds for every one"
+            what = (
+                f"completion of the sphere at {p} and η"
+                if ctx.eta
+                else f"{p}-completion of the sphere"
+            )
+            out += f"; completed at {p}{' and η' if ctx.eta else ''}: the cell is the homotopy of a {what}, and the statement holds for every one"
         elif kind == "completion" and ctx.tensor:
             out += (
                 f"; completed at {p}, in the narrow reading: cell and value are tensored with ℤ_[{p}], stated only for a"
@@ -267,6 +272,8 @@ def _localized(dom: Domain, it: Item, ctx: Ctx) -> None:
         and kind in SPHERE_KINDS
     )
     ctx.tensor = ctx.loc is not None and kind in TENSOR_KINDS and not ctx.sphere
+    loc = it.localization or dom.bases[it.base.id].localization or {}
+    ctx.eta = ctx.sphere and bool(loc.get("eta"))
 
 
 # ---- items -----------------------------------------------------------------------------------

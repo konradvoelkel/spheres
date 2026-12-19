@@ -48,7 +48,11 @@ Everything the unstable sheaves and the suspension maps rest on (`MotivicHomotop
   in `SH(S)`, which needs compactness of the spheres, as for `motivicStablePi`.
 * That the colimit of the sequence is the colimit over `j` of `motivicStablePi S (m + j) j`. It is
   the diagonal of the double sequence in the directions suspension and `η`, whose squares
-  commute by `motivicSuspension_motivicEta`. The map `η` on `motivicStablePi` itself is not built.
+  commute by `motivicSuspension_motivicEta`. The map `η` on the stable sheaves is built in later
+  files, for every spectrum and on `SH(S)` (`MotSpectrumOn.stablePiEta`,
+  `MotSpectrumOn.SH.stablePiEta`, `StableEta.lean`), and so is the map from this colimit to the
+  colimit along it (`etaPeriodicPiToEtaColimPi`, `EtaPeriodicComparison.lean`); that this map is an
+  isomorphism is not proved.
 * That the colimit does not depend on the start.
 -/
 

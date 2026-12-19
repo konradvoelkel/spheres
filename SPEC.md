@@ -1228,10 +1228,14 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   of the localization at $\mathbb{1}/\ell$, the cell is `(CompletedStablePi k S_k s w).sections`, and the statement holds for
   every such completion (that one exists is not proved in Lean). The value is read as a completed one ($\mathbb{Z}$ is
   `ℤ_[ℓ]`, $\mathbb{Z}/n$ needs $n$ a power of $\ell$), a `nonzero` bound is `Nontrivial`, a vanishing rule is stated the
-  same way, and a base rule from $\mathbb{C}$ compares the cells of two completions, one over each field. A quotient
+  same way, and a base rule from $\mathbb{C}$ compares the cells of two completions, one over each field. Since 2026-12-19 the same for a completion at $\ell$ and $\eta$:
+  `SphereCompletionAtPrimeEta k ℓ` (`MotivicCompletion.lean`) in place of `SphereCompletion k ℓ`, for the value 0 and the comparison
+  of two cells (`bbx_alg_closed_eta_from_c`). A quotient
   $A/n$ of a symbol in a completed value is read as it stands (`ModN A n`: $n$ is a power of $\ell$, so the group is the same
   before and after the completion; 2026-12-18). Without a
-  statement stay: a completion at $\ell$ and $\eta$, a completed value in which a symbol stands alone, the completed map rules; and the
+  statement stay: a completed value in which a symbol stands alone, the completed map rules (those after a completion at $\ell$
+  and $\eta$ too: their target, the completed $C_2$-equivariant stem, has no Lean definition), a value other than 0 completed at
+  $\ell$ and $\eta$ ($\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$); and the
   rationalization of a sheaf of sets or of groups. A localized vanishing rule of the unstable motivic atlas whose range also has
   such cells is stated where the cells are sheaves of abelian groups ($a\geq b+2$), under the key `ID.a_ge_b_plus_2`, and the cells
   $a=b$, $a=b+1$ stay without a statement (`ID.a_le_b_plus_1`), as the cells of a table (2026-12-19). An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides

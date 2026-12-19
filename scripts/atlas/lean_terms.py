@@ -312,6 +312,9 @@ class Ctx:
     # the localization is a completion of the sphere spectrum (`SPHERE_KINDS`): the cell is the homotopy of a
     # completed sphere, which the statement binds, and the value is read as a completed one
     sphere: bool = False
+    # the completion of the sphere is at a prime and at η (`SphereCompletionAtPrimeEta`); only the value 0 and the
+    # comparison of two cells are read in it (`iso`)
+    eta: bool = False
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
     # again when the value is 0 and the statement is `Subsingleton` (`iso`)
     c2_inst: str | None = None
@@ -615,7 +618,8 @@ def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         assert ctx.loc is not None
         # one completion of the sphere for each base the statement names
         c = f"S_{k}" if re.fullmatch(r"\w+", k) else "S_c"
-        ctx.inst(f"({c} : SphereCompletion {k} {ctx.loc[1]})")
+        sphere = "SphereCompletionAtPrimeEta" if ctx.eta else "SphereCompletion"
+        ctx.inst(f"({c} : {sphere} {k} {ctx.loc[1]})")
         return (
             f"CompletedStablePi {k} {c} {zexpr(s['s'])} {zexpr(s['w'])}",
             True,
@@ -848,7 +852,8 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     `LOCALIZED_KINDS` state completed and rationalized values (their groups are finitely generated, so the
     p-completion is G ⊗ ℤ_p), those of `TENSOR_KINDS` rationalized values and values with the characteristic
     inverted (`Ctx.tensor`), those of `SPHERE_KINDS` values completed at a prime, on a completion of the
-    sphere (`Ctx.sphere`); the others and a prime without a `Fact` instance stay unstated."""
+    sphere (`Ctx.sphere`), at the prime and η too (`Ctx.eta`); the others and a prime without a `Fact` instance
+    stay unstated."""
     loc = it.localization or dom.bases[it.base.id].localization
     if not loc:
         return None
@@ -873,8 +878,8 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
                 )
             return ("completion", p)
     if (
-        # not G ⊗ ℤ_ℓ of an integral group, and no completion of the sphere at η (SPEC §13.29)
-        loc.get("eta")
+        # not G ⊗ ℤ_ℓ of an integral group; a completion at η only of the sphere spectrum (SPEC §13.29)
+        (loc.get("eta") and kind not in SPHERE_KINDS)
         or loc["kind"] == "inversion"
         or kind not in LOCALIZED_KINDS | SPHERE_KINDS
         or (kind in SPHERE_KINDS and loc["kind"] != "completion")
@@ -1226,6 +1231,11 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
         raise Unexpressible("the value is free text (W067)", "free_text")
     if ctx.tensor and ctx.loc:
         return _iso_tensor(lhs, t, level, ctx)
+    if ctx.eta and not isinstance(t, T.Zero):
+        # π_{0,0} of the completion at ℓ and η is not ℤ_ℓ: the values are not read in it yet
+        raise Unexpressible(
+            "a value completed at a prime and η has no reading yet", "localized"
+        )
     c2 = C2_GROUP.fullmatch(lhs)
     if c2 and isinstance(t, T.Zero) and not ctx.exts:
         # an unstable C₂ cell is 0: one point, for a = b too, so without the group structure
