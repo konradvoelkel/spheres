@@ -338,6 +338,12 @@ Everything else is independent.
   space (route (a) has 1,750 to 2,850 lines left: (a2'), (a4), (a1), (a3), the assembly); Yokota's Lemma 4.1.1; decision 36 in Lean, with
   `F ⊗ ℚ = 0` exactly for the locally torsion sheaves (proved); the start of K4 (the common layer of spectra, `SH(S)` its first instance,
   `C₂`-spaces and `C₂`-spectra; `SH(C₂)` waits for the `C₂` homotopy groups and their suspension map). 134 proved, 3,452 statements.
+  **Went on after the deploy, at Konrad's word in the lanes' sessions** (not merged yet): lane L the stabilizer of a point of `S⁶` in `G₂` is
+  `SU(3)`, so `SU(3) → G₂ → S⁶`; lane U the Jacobi identity of `𝔢₈` (L4 complete); lane C (a2') in degree four; lane K the fibrant replacement
+  of `C₂`-spaces and `π` of its fixed points, then the route question (decision 37).
+  **Resumed again the same day, at Konrad's word**: lane L `π₁` to `π₄` of `G₂` from `SU(3) → G₂ → S⁶`; lane C (a4), then (a1); lane U the
+  map `J` on the stable groups for its two rules (G1); lane K route (b) of decision 37, the frame of lane M's presheaves for any small category,
+  with the motivic and the `C₂` spaces as instances; lane G, off those files this round, the design page of M3 and `𝔾ₘ^{∧q}`.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
@@ -654,6 +660,7 @@ definition that would hide a theorem, and wait for you.
 | 34 | **The category of `C₂`-spaces under K4** (lane K's design note, `wave-2-lane-k.md`): one layer of spectra over `SequentialSpectrum T`, with `SH(S)` and `SH(C₂)` as its two instances; for `C₂`-spaces (a) topological spaces with an action (reuses lane E's files), (b) presheaves of pointed simplicial sets on the orbit category (mirrors the motivic side), (c) groups only | K4 | decided 2026-12-19, see below |
 | 35 | **The generator splits a rule's range by itself** (M2): `afh_rational_vanishing_above_weight` is stated for `a ≥ b + 2` and left without a statement for `a ≤ b + 1`, under two keys, as cells of a table are | M2 | keep it, or cut the rule in the data as decision 25 proposes (then that code goes) |
 | 36 | **"Rationally 0" on a sheaf of groups and on a sheaf of pointed sets** (the cells `a = b + 1` and `a = b` of `afh_rational_vanishing_above_weight`): for groups lane M proposes "every section is locally of finite order", which needs no localization and agrees with `F ⊗ ℚ = 0` for abelian sheaves and with `G_ℚ = 1` for nilpotent ones; for pointed sets there is no reading, and "the cell is a point" would say more than the data. Both cells stay without a statement meanwhile (`wave-2-lane-m.md`, "Wave 3, second package", item 3) | M2 | decided 2026-12-19, see below |
+| 37 | **One frame of presheaves for the motivic and the `C₂` spaces?** (lane K, `wave-2-lane-k.md`, "What is left, and the route question"): `SH(C₂)` needs loops along `S^σ`, a cotensor theorem, lifts and naturality, about lane M's `MotivicLoops` … `MotivicNaturality` without `𝔾ₘ` and Nisnevich, 800 to 1,500 lines. (a) copies for `C₂` in `Theory/Stable`; (b) lane M's presheaf machinery for any small category with a chosen set of generators, the motivic and the `C₂` spaces as instances (the loop objects stay separate) | K4 | taken by the integrator on 2026-12-19 as (b), in the spirit of decision 34 ("one definition, two instances"); lane K carries it out, lane G stays off the frame's files meanwhile. Konrad can overturn it |
 
 Left for wave 2 by the reviews, each in the lane's note: the users of exact sequences in `Theory/Groups` (`BottMap.lean`, `RealificationSix.lean`, on TauCeti's
 `Fin (1 + n)`; L1) and in `Theory/Equivariant` (E2) move to `IsFiberSequence`; `SpherePi.castHom` and the three other transports of degrees become
