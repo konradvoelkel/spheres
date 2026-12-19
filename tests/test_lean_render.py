@@ -440,9 +440,27 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     assert rule.binders.endswith(
         "(s w : ℤ) (S_k : SphereCompletion k 2) (S_ℂ : SphereCompletion ℂ 2)"
     )
-    # not at 2 and η, not with a symbol in the value (an unstable item: the narrow reading, test above)
+    # at 2 and η: one completion of that kind over each field, compared; a value other than 0 is not read in it
+    rule = by["bbx_alg_closed_eta_from_c"]
+    assert rule.statement == (
+        "Nonempty ((CompletedStablePi k S_k s w).sections ≃+ (CompletedStablePi ℂ S_ℂ s w).sections)"
+    )
+    assert rule.binders.endswith(
+        "(s w : ℤ) (S_k : SphereCompletionAtPrimeEta k 2) (S_ℂ : SphereCompletionAtPrimeEta ℂ 2)"
+    )
+    c = ctx()
+    c.loc, c.sphere, c.eta = ("completion", 2), True, True
+    assert LT.iso("G", domain.Value("0", "0", T.Zero()), "sections", True, c)
+    with pytest.raises(LT.Unexpressible, match="prime and η"):
+        LT.iso(
+            "G",
+            domain.Value("Z", "Z", T.parse("Z", DOM.voc)),
+            "sections",
+            True,
+            c,
+        )
+    # not with a symbol in the value (an unstable item: the narrow reading, test above)
     sk = {s.key: s for s in skipped}
-    assert sk["bbx_alg_closed_eta_from_c"].category == "localized"
     assert sk["ormsby_padic_stem_minus_two"].category == "localized"
     # a sheaf of sets or of groups has no rationalization: a vanishing rule is stated where its cells are sheaves of
     # abelian groups, under its own key, and the rest stays without a statement, as the cells of a table

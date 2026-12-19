@@ -121,4 +121,14 @@ theorem wo_alg_closed_char_p_from_c (k : Type*) [Field k] [IsAlgClosed k] (hchar
   sorry
 -- ATLAS-STUB-END: wo_alg_closed_char_p_from_c
 
+-- ATLAS-STUB-BEGIN: bbx_alg_closed_eta_from_c  sha256:1024d9477997e50e
+/-- Atlas base change rule `bbx_alg_closed_eta_from_c`: Over an algebraically closed field of characteristic $\neq2$, the stems completed at $2$ and $\eta$ are those of $\mathbb{C}$.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_ne_2).
+Value: isomorphic cells. See https://spheres.konradvoelkel.com/motivic-stable/r/bbx_alg_closed_eta_from_c/ -/
+theorem bbx_alg_closed_eta_from_c (k : Type*) [Field k] [IsAlgClosed k] (hchar : ringChar k ≠ 2) (s w : ℤ) (S_k : SphereCompletionAtPrimeEta k 2) (S_ℂ : SphereCompletionAtPrimeEta ℂ 2) :
+    Nonempty ((CompletedStablePi k S_k s w).sections ≃+ (CompletedStablePi ℂ S_ℂ s w).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bbx_alg_closed_eta_from_c
+
 end AtlasOfSpheres.MotivicStable
