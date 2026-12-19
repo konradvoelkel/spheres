@@ -104,6 +104,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
 | `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
+| `ConnectedCW.lean` | A CW approximation without cells of dimension `1, …, c + 1`, for a map that is bijective on `πⱼ` for `j ≤ c` and onto on `π_{c+1}`; over a point, a CW model of a `(c+1)`-connected space whose `(c+1)`-skeleton is a point |
 | `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base; the comparison of the skeletal filtrations of total space and base relative to any skeleton |
 | `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
 | `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |

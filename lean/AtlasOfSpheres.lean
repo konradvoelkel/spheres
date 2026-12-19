@@ -19,6 +19,7 @@ import AtlasOfSpheres.Theory.Foundations.CartesianUpTo
 import AtlasOfSpheres.Theory.Foundations.CartesianFibres
 import AtlasOfSpheres.Theory.Foundations.SerreFiveLemma
 import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
+import AtlasOfSpheres.Theory.Foundations.ConnectedCW
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
