@@ -353,6 +353,10 @@ Everything else is independent.
   **Merged, pushed and deployed the same day, at Konrad's word**, with the fix of the site build (the marks "proved in Lean" from
   `lean/proved.txt`): `π₅(G₂) = 0` (two cells); `π₅(S³) ≠ 0` reduced to `H₆` of the 3-connected cover of `S³`; step 1 of `StableJ`; the pointed
   layer of the frame; the local model `Q_q`. Lane U goes on with steps 2 to 4 of `StableJ` (Konrad: "lane U go on with 2 to 4").
+  **Resumed the same day, at Konrad's word, lanes L, C, K, G** (lane U is on steps 2 to 4 of `StableJ`, step 2 done): lane L the next cells of
+  the groups' atlases within reach, `π₆(G₂) ≅ ℤ/3` first if `π₆(SU(3))` is; lane C piece 1 of (a3), the cover `Y` as the pullback of the path
+  fibration of a `K(ℤ, 3)` and its link to TauCeti's cover; lane K item (2), `Ω^σ Z` as a fibrant homotopy fibre; lane G the second half of V4
+  step 1 (`Q_q` a Nisnevich sheaf, locally `𝔾ₘ^{∧q}`).
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
