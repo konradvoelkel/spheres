@@ -3,6 +3,7 @@ import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Wang
 import TauCeti.AlgebraicTopology.Singular.Triple
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
+import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Cell
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 
 /-!
@@ -35,32 +36,32 @@ cubes and the end point `H(P_b X, P_b X|_A) ⟶ H(X, A)` is injective, by the ex
 triple. For a CW complex `X` relative to `D` whose `(m + 1)`-skeleton is `b`, with `A` the
 `(m + 2)`-skeleton:
 
-* with exactly one `(m + 2)`-cell, the first fact holds in every degree
-  (`homologyMap_innerToTotal_mem_span`): TauCeti computes the skeletal filtration of a Serre
-  fibration over the cells (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), and
-  the pullback over the disk of the cell is the pullback over its characteristic cube, as in
-  TauCeti's file for the sphere (`TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`);
+* the first fact holds in every degree (`homologyMap_innerToTotal_mem_span`): TauCeti computes the
+  skeletal filtration of a Serre fibration over the cells
+  (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), the pullback over the disks of
+  the cells is the disjoint union of the pullbacks over their characteristic cubes
+  (`TauCeti.isColimitCofanCellCubePathPullbackPairι`), and every class of a coproduct lies in the
+  span of the classes of the summands (`TauCeti.TopPair.isColimitCofanCubicalHomologyOfIsColimit`,
+  `mem_span_range_of_isColimit`);
 * if the fibres of the end point are path-connected without homology in the degrees `1, …, m`,
   the second fact holds in the degrees `q + m + 2` with `q ≤ m + 1` (`injective_outerEndpoint`),
   by the comparison of the skeletal filtrations of `P_b X` and `X` above the `(m + 2)`-skeleton
   (`AtlasOfSpheres.FibreHomology.isIso_complex_of_lt`).
 
-Together (`mem_boundaryLoopProducts_of_relCWComplex`): for such a complex with one `(m + 2)`-cell
-and boundary loops `y`, the kernel of `s : H_{2m+2}(Ω_b X) ⟶ H_{2m+3}(X, b)` is
-`{[z · y] : z ∈ H_{m+1}(Ω_b X)}`, the exactness at the middle of
-`H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)`, the first unstable homology of a loop space.
+Together (`mem_boundaryLoopProducts_of_relCWComplex`): for such a complex, with boundary loops
+`y_j` of its `(m + 2)`-cells, the kernel of `s : H_{2m+2}(Ω_b X) ⟶ H_{2m+3}(X, b)` is spanned by
+the products `z · y_j`, `z ∈ H_{m+1}(Ω_b X)`: the exactness at the middle of
+`⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)`, the first unstable homology of a loop space.
 
-Not here: several cells of dimension `m + 2` (the pullback over all of them is a coproduct of the
-pullbacks over each; TauCeti's additivity of relative homology,
-`TauCeti.TopPair.isColimitCofanCubicalHomologyOfIsColimit`, is the tool), the fibre conditions for
-an `(m + 1)`-connected `X`, and the passage from a CW model to an arbitrary space.
+Not here: the fibre conditions for an `(m + 1)`-connected `X`, and the passage from a CW model to an
+arbitrary space.
 
 ## Main definitions
 
 * `AtlasOfSpheres.SuspensionKernel.boundaryLoopProducts`: the span of the products `z · y_j`.
 * `AtlasOfSpheres.SuspensionKernel.loopTriple`: the triple `(P_b X, P_b X|_A, Ω_b X)`.
-* `AtlasOfSpheres.SuspensionKernel.cellCube`: the characteristic map of the only `(m + 2)`-cell, on
-  the cube.
+* `AtlasOfSpheres.SuspensionKernel.cellsToInner`: the pullback over the disks of the
+  `(m + 2)`-cells, relative to the spheres, mapped to `(P_b X|_{X^{(m+2)}}, Ω_b X)`.
 
 ## Main results
 
@@ -69,11 +70,11 @@ an `(m + 1)`-connected `X`, and the passage from a CW model to an arbitrary spac
   `(P_b X, Ω_b X)`.
 * `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_triple`: the same from the two facts
   about the triple.
-* `AtlasOfSpheres.SuspensionKernel.homologyMap_innerToTotal_mem_span`: the first fact over one
-  cell.
+* `AtlasOfSpheres.SuspensionKernel.homologyMap_innerToTotal_mem_span`: the first fact over the
+  cells.
 * `AtlasOfSpheres.SuspensionKernel.injective_outerEndpoint`: the second fact above the cells.
 * `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_relCWComplex`: the kernel of the
-  homology suspension of a CW complex with one cell in the first dimension.
+  homology suspension of a CW complex with its first cells in dimension `m + 2`.
 
 ## References
 
@@ -284,105 +285,74 @@ theorem mem_boundaryLoopProducts_of_triple (q : ℕ)
 
 end Cubes
 
-/-! ### One cell -/
+/-! ### The cells of the first dimension -/
 
-section OneCell
+/-- **Every element of a coproduct of modules lies in the span of the images of the summands.** If
+the maps `g i : Mᵢ ⟶ N` exhibit `N` as a coproduct, the quotient of `N` by the span of their images
+is killed by every `g i`, hence zero. -/
+theorem mem_span_range_of_isColimit {k : Type*} [Ring k] {ι : Type*} {M : ι → ModuleCat k}
+    {N : ModuleCat k} {g : ∀ i, M i ⟶ N} (hc : Limits.IsColimit (Limits.Cofan.mk N g)) (x : N) :
+    x ∈ Submodule.span k (⋃ i, Set.range (g i).hom) := by
+  set S := Submodule.span k (⋃ i, Set.range (g i).hom)
+  have h : ModuleCat.ofHom S.mkQ = 0 := Limits.Cofan.IsColimit.hom_ext hc _ _ fun i ↦ by
+    ext y
+    have hy : (g i).hom y ∈ S := Submodule.subset_span (Set.mem_iUnion.2 ⟨i, y, rfl⟩)
+    simpa [Submodule.Quotient.mk_eq_zero] using hy
+  simpa [Submodule.Quotient.mk_eq_zero] using congrArg (fun φ ↦ φ.hom x) h
 
-variable {X : Type} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D] {b : X}
-  {m : ℕ} [Unique (cell C (m + 1 + 1))]
+section Cells
 
-variable (C m) in
-/-- The characteristic map of the only `(m + 2)`-cell, on the closed unit ball. -/
-def cellBall : C(closedBall (0 : Fin (m + 1 + 1) → ℝ) 1, X) :=
-  (sigmaCellMap C (m + 1 + 1)).comp ⟨fun v ↦ ⟨default, v⟩, continuous_sigmaMk.comp continuous_id⟩
+variable {X : Type} [TopologicalSpace X] [T2Space X] {b : X} {C D : Set X} [RelCWComplex C D]
+  {m : ℕ}
 
-variable (C m) in
-/-- The characteristic map of the only `(m + 2)`-cell, read on the cube `I^{m+2}`. -/
-def cellCube : C(Fin (m + 1 + 1) → I, X) :=
-  (cellBall C m).comp (cubeHomeomorphClosedBall (Fin (m + 1 + 1))).toContinuousMap
+variable (b C) in
+/-- The pullback of the based path fibration to the disks of the `n`-cells, as the pullback
+`TauCeti.TopCat.cellPullback` of the end point in `TopCat`: both are subtypes of the product of the
+disks with `P_b X`, cut out by symmetric equations. -/
+def sigmaPullbackHomeomorph (n : ℕ) :
+    MoorePathPullback (sigmaCellMap C n) b ≃ₜ
+      TopCat.cellPullback (TopCat.ofHom (MoorePathFrom.endpoint X b)) C n :=
+  Homeomorph.subtype (Homeomorph.refl _) fun _ ↦ by
+    simp [MoorePathFrom.endpoint_apply, eq_comm]
+
+variable (b C) in
+/-- The pair `(P, ∂P)` of the pullback over the disks of the `n`-cells relative to its part over
+the boundary spheres, as the pair `TauCeti.TopCat.cellPullbackPair` of the end point. -/
+def sigmaPairHom (n : ℕ) :
+    cellPathPullbackPair b C n ⟶
+      TopCat.cellPullbackPair (TopCat.ofHom (MoorePathFrom.endpoint X b)) C n :=
+  TopPair.ofHom (TopCat.ofHom (sigmaPullbackHomeomorph b C n).toContinuousMap)
+    (TopCat.ofHom ⟨fun x ↦ ⟨sigmaPullbackHomeomorph b C n x.val, x.property⟩,
+      ((sigmaPullbackHomeomorph b C n).continuous.comp continuous_subtypeVal).subtype_mk _⟩) rfl
+
+omit [T2Space X] in
+theorem isIso_sigmaPairHom (n : ℕ) : IsIso (sigmaPairHom b C n) := by
+  have : IsIso (TopPair.Hom.fst (sigmaPairHom b C n)) :=
+    (TopCat.isoOfHomeo (X := TopCat.of (MoorePathPullback (sigmaCellMap C n) b))
+      (Y := TopCat.cellPullback (TopCat.ofHom (MoorePathFrom.endpoint X b)) C n)
+      (sigmaPullbackHomeomorph b C n)).isIso_hom
+  exact TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦
+    ⟨⟨(sigmaPullbackHomeomorph b C n).symm y.val, y.property⟩,
+      Subtype.ext ((sigmaPullbackHomeomorph b C n).apply_symm_apply y.val)⟩
 
 variable (hskel : (skeletonLT C ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
 include hskel
 
-/-- The cell is attached to `b`: its characteristic map sends the boundary of the cube to `b`. -/
-theorem cellCube_of_mem_boundary {d : Fin (m + 1 + 1) → I} (hd : d ∈ Cube.boundary _) :
-    cellCube C m d = b := by
-  have hmem : cellCube C m d ∈ cellFrontier (C := C) (m + 1 + 1) default :=
-    ⟨_, mem_sphere_zero_iff_norm.2 ((norm_cubeHomeomorphClosedBall_eq_one_iff _).2 hd),
-      (sigmaCellMap_apply (C := C) (m + 1 + 1)
-        ⟨default, cubeHomeomorphClosedBall (Fin (m + 1 + 1)) d⟩).symm⟩
-  have := cellFrontier_subset_skeletonLT (C := C) (m + 1 + 1) default hmem
+/-- The cells of dimension `m + 2` are attached to `b`: their characteristic cubes send the
+boundary of the cube to `b`. -/
+theorem cellCube_of_mem_boundary (j : cell C (m + 1 + 1)) {d : Fin (m + 1 + 1) → I}
+    (hd : d ∈ Cube.boundary _) : TauCeti.cellCube C (m + 1 + 1) j d = b := by
+  have hmem : TauCeti.cellCube C (m + 1 + 1) j d ∈ cellFrontier (C := C) (m + 1 + 1) j := by
+    rw [TauCeti.cellCube_apply]
+    exact ⟨_, mem_sphere_zero_iff_norm.2 ((norm_cubeHomeomorphClosedBall_eq_one_iff _).2 hd), rfl⟩
+  have := cellFrontier_subset_skeletonLT (C := C) (m + 1 + 1) j hmem
   rwa [hskel] at this
-
-omit hskel in
-/-- The pullback of the based path fibration over the cube is the pullback over the disk of the
-cell, through the homeomorphism of the cube with the disk. -/
-def cellPullbackHomeomorph :
-    MoorePathPullback (cellCube C m) b ≃ₜ
-      TopCat.cellPullback (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) :=
-  -- the only cell of dimension `m + 2` is `default`
-  have hcell (v : Σ _ : cell C (m + 1 + 1), closedBall (0 : Fin (m + 1 + 1) → ℝ) 1) :
-      v = ⟨default, v.2⟩ :=
-    Sigma.ext (Subsingleton.elim _ _) HEq.rfl
-  { toFun x := ⟨(⟨default, cubeHomeomorphClosedBall _ x.val.1⟩, x.val.2),
-      x.property.symm.trans (MoorePathFrom.endpoint_apply x.val.2).symm⟩
-    invFun y := ⟨((cubeHomeomorphClosedBall _).symm y.val.1.2, y.val.2), by
-      have := y.property
-      rw [hcell y.val.1] at this
-      refine ((MoorePathFrom.endpoint_apply y.val.2).symm.trans this.symm).trans ?_
-      exact congrArg (cellBall C m)
-        ((cubeHomeomorphClosedBall _).apply_symm_apply y.val.1.2).symm⟩
-    left_inv x := Subtype.ext (Prod.ext ((cubeHomeomorphClosedBall _).symm_apply_apply _) rfl)
-    right_inv y := Subtype.ext (Prod.ext ((congrArg (Sigma.mk default)
-      ((cubeHomeomorphClosedBall (Fin (m + 1 + 1))).apply_symm_apply y.val.1.2)).trans
-        (hcell y.val.1).symm) rfl)
-    continuous_toFun := by
-      refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _
-      · exact continuous_sigmaMk.comp ((cubeHomeomorphClosedBall _).continuous.comp
-          (continuous_fst.comp continuous_subtypeVal))
-      · exact continuous_snd.comp continuous_subtypeVal
-    continuous_invFun := by
-      refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _
-      · exact (cubeHomeomorphClosedBall _).symm.continuous.comp
-          ((continuous_sigma fun _ ↦ continuous_id).comp
-            (continuous_fst.comp continuous_subtypeVal))
-      · exact continuous_snd.comp continuous_subtypeVal }
-
-omit hskel in
-/-- The pair of the pullback over the cube relative to the boundary of the cube is the pair of the
-pullback over the disk of the cell relative to the boundary sphere. -/
-def cellPairHom :
-    TopPair.ofSubset (X := TopCat.of (MoorePathPullback (cellCube C m) b))
-        (MoorePathPullback.proj (cellCube C m) b ⁻¹' Cube.boundary (Fin (m + 1 + 1))) ⟶
-      TopCat.cellPullbackPair (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) :=
-  TopPair.ofHom (TopCat.ofHom (cellPullbackHomeomorph (C := C) (m := m) (b := b)).toContinuousMap)
-    (TopCat.ofHom ⟨fun x ↦ ⟨cellPullbackHomeomorph x.val,
-      (norm_cubeHomeomorphClosedBall_eq_one_iff _).2
-        ((MoorePathPullback.point_def x.val) ▸ MoorePathPullback.point_mem_boundary x)⟩,
-    ((cellPullbackHomeomorph (C := C) (m := m) (b := b)).continuous.comp
-      continuous_subtypeVal).subtype_mk _⟩) rfl
-
-omit [T2Space X] hskel in
-theorem isIso_cellPairHom : IsIso (cellPairHom (C := C) (m := m) (b := b)) := by
-  have : IsIso (TopPair.Hom.fst (cellPairHom (C := C) (m := m) (b := b))) :=
-    (TopCat.isoOfHomeo (X := TopCat.of (MoorePathPullback (cellCube C m) b))
-      (Y := TopCat.cellPullback (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1))
-      cellPullbackHomeomorph).isIso_hom
-  refine TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦
-    ⟨⟨cellPullbackHomeomorph.symm y.val, ?_⟩,
-      Subtype.ext (cellPullbackHomeomorph.apply_symm_apply y.val)⟩
-  rw [Set.mem_preimage, MoorePathPullback.proj_apply, MoorePathPullback.point_def,
-    ← norm_cubeHomeomorphClosedBall_eq_one_iff]
-  exact (congrArg (fun v : closedBall (0 : Fin (m + 1 + 1) → ℝ) 1 ↦ ‖(v : Fin (m + 1 + 1) → ℝ)‖)
-    ((cubeHomeomorphClosedBall (Fin (m + 1 + 1))).apply_symm_apply y.val.val.1.2)).trans
-      y.property
 
 omit hskel in
 variable (C m) in
 /-- The `(m + 2)`-skeleton `X^{(m+2)} = skeletonLT C (m + 3)`. -/
 abbrev skel : Set X := skeletonLT C ((m + 1 + 1 + 1 : ℕ) : ℕ∞)
 
-omit [Unique (cell C (m + 1 + 1))] in
 /-- The point `b` lies in the `(m + 2)`-skeleton. -/
 theorem mem_skel : b ∈ skel C m :=
   skeletonLT_mono (by exact_mod_cast Nat.le_succ _) (hskel.symm ▸ Set.mem_singleton b :
@@ -402,7 +372,6 @@ def skeletonPairHom :
       ext x : 1
       exact Subtype.ext (MoorePathFrom.ext (MooreLoopSpace.toMoorePath_toMoorePathFrom _)))
 
-omit [Unique (cell C (m + 1 + 1))] in
 theorem isIso_skeletonPairHom : IsIso (skeletonPairHom hskel) := by
   have : IsIso (TopPair.Hom.fst (skeletonPairHom hskel)) :=
     ⟨⟨TopCat.ofHom ⟨fun x ↦ ⟨x.val, x.property⟩, by fun_prop⟩, by ext; rfl, by ext; rfl⟩⟩
@@ -412,85 +381,99 @@ theorem isIso_skeletonPairHom : IsIso (skeletonPairHom hskel) := by
   rw [Set.mem_preimage, hskel]
   exact MooreLoopSpace.endpoint_toMoorePathFrom ω
 
-/-- The projection of the pullback over the cell factors through the pullback over the disk of the
-cell, the skeletal pair of the based path fibration and the inner pair of `loopTriple`. -/
-theorem toPathFromLoopPair_eq :
-    MoorePathPullback.toPathFromLoopPair (fun _ hd ↦ cellCube_of_mem_boundary hskel hd) =
-      cellPairHom ≫ TopCat.cellPullbackPairMap (TopCat.ofHom (MoorePathFrom.endpoint X b)) C
-        (m + 1 + 1) ≫ skeletonPairHom hskel ≫
-          TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)) :=
+/-- The map from the pullback over the disks of the `(m + 2)`-cells, relative to the spheres, to
+the inner pair `(P_b X|_{X^{(m+2)}}, Ω_b X)` of `loopTriple`. -/
+abbrev cellsToInner :
+    cellPathPullbackPair b C (m + 1 + 1) ⟶
+      TopTriple.innerPair.obj (loopTriple X b (skel C m) (mem_skel hskel)) :=
+  sigmaPairHom b C (m + 1 + 1) ≫ TopCat.cellPullbackPairMap
+    (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) ≫ skeletonPairHom hskel
+
+/-- The projection of the pullback over the cube of a cell factors through the pullback over the
+disks of all cells and the inner pair of `loopTriple`. -/
+theorem toPathFromLoopPair_eq (j : cell C (m + 1 + 1)) :
+    MoorePathPullback.toPathFromLoopPair (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) =
+      cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel ≫
+        TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)) :=
   TopPair.hom_ext_of_fst _ rfl
 
 variable (k : Type) [CommRing k]
 
-/-- **Over one cell, the classes of `(P_b X|_{X^{(m+2)}}, Ω_b X)` come from the cube**: in every
-degree, the image of `H(P_b X|_{X^{(m+2)}}, Ω_b X)` in `H(P_b X, Ω_b X)` is the image of the
-homology of the pullback over the characteristic cube of the cell, relative to its boundary.
-From TauCeti's computation of the skeletal filtration of a Serre fibration over the cells
-(`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`). -/
+/-- **The classes of `(P_b X|_{X^{(m+2)}}, Ω_b X)` come from the cubes of the cells**: in every
+degree, the image of `H(P_b X|_{X^{(m+2)}}, Ω_b X)` in `H(P_b X, Ω_b X)` lies in the span of the
+images of the homology of the pullbacks over the characteristic cubes of the `(m + 2)`-cells,
+relative to their boundaries. From TauCeti's computation of the skeletal filtration of a Serre
+fibration over the cells (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), the
+decomposition of the pullback over the disks into the pullbacks over the single cubes
+(`TauCeti.isColimitCofanCellCubePathPullbackPairι`) and the additivity of relative homology
+(`TauCeti.TopPair.isColimitCofanCubicalHomologyOfIsColimit`). -/
 theorem homologyMap_innerToTotal_mem_span (n : ℕ)
     (y : ((TopTriple.innerPair.obj (loopTriple X b (skel C m) (mem_skel hskel))).cubicalChainComplex
       k).homology n) :
     (homologyMap (TopPair.cubicalChainComplexMap k
       (TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n).hom y ∈
-        Submodule.span k (⋃ _ : Unit, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
+        Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
           (MoorePathPullback.toPathFromLoopPair
-            (fun _ hd ↦ cellCube_of_mem_boundary hskel hd))) n).hom) := by
+            (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd))) n).hom) := by
   have hp := (MoorePathFrom.isHurewiczFibration_endpoint.{0} b).mem_serreFibrations
     (p := TopCat.ofHom (MoorePathFrom.endpoint X b))
   have := TopCat.isIso_singularHomologyMap_cellPullbackPairMap C hp k (m + 1 + 1) n
-  have := isIso_cellPairHom (C := C) (m := m) (b := b)
+  have := isIso_sigmaPairHom (b := b) (C := C) (m + 1 + 1)
   have := isIso_skeletonPairHom hskel
-  have : IsIso (TopPair.singularHomologyMap (cellPairHom (C := C) (m := m) (b := b))
+  have : IsIso (TopPair.singularHomologyMap (sigmaPairHom b C (m + 1 + 1))
       (ModuleCat.of k k) n) :=
-    (TopPair.singularHomologyMapIso (ModuleCat.of k k) (asIso cellPairHom) n).isIso_hom
+    (TopPair.singularHomologyMapIso (ModuleCat.of k k) (asIso (sigmaPairHom b C _)) n).isIso_hom
   have : IsIso (TopPair.singularHomologyMap (skeletonPairHom hskel) (ModuleCat.of k k) n) :=
     (TopPair.singularHomologyMapIso (ModuleCat.of k k) (asIso (skeletonPairHom hskel)) n).isIso_hom
-  have : IsIso (TopPair.singularHomologyMap (cellPairHom ≫ TopCat.cellPullbackPairMap
-      (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) ≫ skeletonPairHom hskel)
-      (ModuleCat.of k k) n) := by
+  have : IsIso (TopPair.singularHomologyMap (cellsToInner hskel) (ModuleCat.of k k) n) := by
     rw [TopPair.singularHomologyMap_comp, TopPair.singularHomologyMap_comp]
     infer_instance
-  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k)
-    (cellPairHom ≫ TopCat.cellPullbackPairMap (TopCat.ofHom (MoorePathFrom.endpoint X b)) C
-      (m + 1 + 1) ≫ skeletonPairHom hskel) n
+  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
   obtain ⟨w, rfl⟩ := (ConcreteCategory.bijective_of_isIso (homologyMap
-    (TopPair.cubicalChainComplexMap k (cellPairHom ≫ TopCat.cellPullbackPairMap
-      (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) ≫ skeletonPairHom hskel)) n)).2 y
-  have key : (homologyMap (TopPair.cubicalChainComplexMap k (cellPairHom ≫
-      TopCat.cellPullbackPairMap (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) ≫
-        skeletonPairHom hskel ≫
-          TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n).hom w =
-      (homologyMap (TopPair.cubicalChainComplexMap k
-        (TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n).hom
-        ((homologyMap (TopPair.cubicalChainComplexMap k (cellPairHom ≫ TopCat.cellPullbackPairMap
-          (TopCat.ofHom (MoorePathFrom.endpoint X b)) C (m + 1 + 1) ≫ skeletonPairHom hskel))
-            n).hom w) := by
-    simp only [TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.comp_apply]
-  refine Submodule.subset_span (Set.mem_iUnion.2 ⟨(), w, ?_⟩)
-  rw [toPathFromLoopPair_eq hskel]
-  exact key
+    (TopPair.cubicalChainComplexMap k (cellsToInner hskel)) n)).2 y
+  set S := Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
+    (MoorePathPullback.toPathFromLoopPair (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd))) n).hom)
+  set ψ := homologyMap (TopPair.cubicalChainComplexMap k (cellsToInner hskel ≫
+    TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n
+  have key : ψ.hom w = (homologyMap (TopPair.cubicalChainComplexMap k
+      (TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n).hom
+        ((homologyMap (TopPair.cubicalChainComplexMap k (cellsToInner hskel)) n).hom w) := by
+    simp only [ψ, TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.comp_apply]
+  rw [← key]
+  refine (Submodule.span_le (p := S.comap ψ.hom)).2 (fun z hz ↦ ?_)
+    (mem_span_range_of_isColimit (TopPair.isColimitCofanCubicalHomologyOfIsColimit k
+      (isColimitCofanCellCubePathPullbackPairι b C (m + 1 + 1)) n) w)
+  obtain ⟨j, v, rfl⟩ := Set.mem_iUnion.1 hz
+  refine Submodule.subset_span (Set.mem_iUnion.2 ⟨j, v, ?_⟩)
+  have key₂ : (homologyMap (TopPair.cubicalChainComplexMap k
+      (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel ≫
+        TopTriple.innerToTotal.app (loopTriple X b (skel C m) (mem_skel hskel)))) n).hom v =
+      ψ.hom ((homologyMap (TopPair.cubicalChainComplexMap k
+        (cellCubePathPullbackPairι b C (m + 1 + 1) j)) n).hom v) := by
+    simp only [ψ, TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.comp_apply]
+  rw [toPathFromLoopPair_eq hskel j]
+  exact key₂
 
-/-- **The kernel of the homology suspension over one cell.** Let `X` be a CW complex relative to
-`D` whose `(m + 1)`-skeleton is the point `b` and which has exactly one `(m + 2)`-cell, with
-characteristic cube `f` and a cube of Moore paths `τ` from `b` to the points of `f` (boundary
-loops `y`). If the end point `H_{q+m+2}(P_b X, P_b X|_{X^{(m+2)}}) ⟶ H_{q+m+2}(X, X^{(m+2)})` is
-injective, every class of `H_{q+m+1}(Ω_b X)` whose homology suspension vanishes lies in the span of
-the products `z · y`, `z` of degree `q`. -/
-theorem mem_boundaryLoopProducts_of_unique_cell (q : ℕ) (τ : C(Fin (m + 1 + 1) → I, MoorePath X))
-    (h₀ : ∀ d, (τ d).source = b) (h₁ : ∀ d, (τ d).target = cellCube C m d)
+/-- **The kernel of the homology suspension over the cells of the first dimension.** Let `X` be a
+CW complex relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes
+`f_j` of its `(m + 2)`-cells and cubes of Moore paths `τ_j` from `b` to the points of `f_j`
+(boundary loops `y_j`). If the end point
+`H_{q+m+2}(P_b X, P_b X|_{X^{(m+2)}}) ⟶ H_{q+m+2}(X, X^{(m+2)})` is injective, every class of
+`H_{q+m+1}(Ω_b X)` whose homology suspension vanishes lies in the span of the products `z · y_j`,
+`z` of degree `q`. -/
+theorem mem_boundaryLoopProducts_of_cells (q : ℕ)
+    (τ : cell C (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
+    (h₀ : ∀ j d, (τ j d).source = b) (h₁ : ∀ j d, (τ j d).target = TauCeti.cellCube C _ j d)
     (hA₂ : Function.Injective (homologyMap (TopPair.cubicalChainComplexMap k
       (outerEndpoint X b (skel C m) (mem_skel hskel))) (q + (m + 1 + 1))).hom)
     (ξ : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)))
     (hξ : (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0) :
-    ξ ∈ boundaryLoopProducts (J := Unit) (fun _ _ hd ↦ cellCube_of_mem_boundary hskel hd)
-      (fun _ ↦ τ) (fun _ ↦ h₀) (fun _ ↦ h₁) k q :=
-  mem_boundaryLoopProducts_of_triple (fun _ _ hd ↦ cellCube_of_mem_boundary hskel hd)
-    (fun _ ↦ τ) (fun _ ↦ h₀) (fun _ ↦ h₁) k (skel C m) (mem_skel hskel) q
-    (homologyMap_innerToTotal_mem_span hskel k _) hA₂ ξ hξ
+    ξ ∈ boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q :=
+  mem_boundaryLoopProducts_of_triple (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k
+    (skel C m) (mem_skel hskel) q (homologyMap_innerToTotal_mem_span hskel k _) hA₂ ξ hξ
 
-end OneCell
+end Cells
 
 /-! ### Above the cells: the end point over the higher skeleta -/
 
@@ -577,34 +560,34 @@ theorem injective_outerEndpoint
 
 end Skeleta
 
-/-! ### A CW complex with one cell in the first dimension -/
+/-! ### A CW complex with its first cells in dimension `m + 2` -/
 
-/-- **The kernel of the homology suspension of a CW complex with one cell in the first dimension
-(Serre).** Let `X` be a CW complex relative to `D` whose `(m + 1)`-skeleton is the point `b` and
-which has exactly one `(m + 2)`-cell, with characteristic cube `f`, a cube of Moore paths `τ` from
-`b` to the points of `f`, and boundary loops `y`. Suppose the fibres of the end point
-`P_b X → X` are path-connected without homology in the degrees `1, …, m` (as for `X`
-`(m + 1)`-connected, where they are homotopy equivalent to `Ω_b X`). Then for `q ≤ m + 1`, every
-class `ξ` of `H_{q+m+1}(Ω_b X)` whose homology suspension in `H_{q+m+2}(X, b)` vanishes lies in the
-span of the products `z · y`, `z` of degree `q`. For `q = m + 1` this is exactness of
-`H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)` at the middle, the first map `z ↦ z · y`. -/
+/-- **The kernel of the homology suspension of a CW complex (Serre).** Let `X` be a CW complex
+relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
+`(m + 2)`-cells, cubes of Moore paths `τ_j` from `b` to the points of `f_j`, and boundary loops
+`y_j`. Suppose the fibres of the end point `P_b X → X` are path-connected without homology in the
+degrees `1, …, m` (as for `X` `(m + 1)`-connected, where they are homotopy equivalent to
+`Ω_b X`). Then for `q ≤ m + 1`, every class `ξ` of `H_{q+m+1}(Ω_b X)` whose homology suspension in
+`H_{q+m+2}(X, b)` vanishes lies in the span of the products `z · y_j`, `z` of degree `q`. For
+`q = m + 1` this is exactness of `⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)` at the middle,
+the first map `(zⱼ) ↦ ∑ⱼ zⱼ · y_j`. -/
 theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
     {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
-    [Unique (cell (univ : Set X) (m + 1 + 1))]
     (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
     (hc : ∀ x, PathConnectedSpace (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))
     (k : Type) [CommRing k]
     (hz : ∀ x, ∀ q, q ≠ 0 → q < m + 1 → Limits.IsZero (((AlgebraicTopology.singularHomologyFunctor
       (ModuleCat.{0} k) q).obj (ModuleCat.of k k)).obj
         (TopCat.of (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))))
-    (q : ℕ) (hq : q < m + 1 + 1) (τ : C(Fin (m + 1 + 1) → I, MoorePath X))
-    (h₀ : ∀ d, (τ d).source = b) (h₁ : ∀ d, (τ d).target = cellCube (univ : Set X) m d)
+    (q : ℕ) (hq : q < m + 1 + 1)
+    (τ : cell (univ : Set X) (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
+    (h₀ : ∀ j d, (τ j d).source = b)
+    (h₁ : ∀ j d, (τ j d).target = TauCeti.cellCube (univ : Set X) _ j d)
     (ξ : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)))
     (hξ : (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0) :
-    ξ ∈ boundaryLoopProducts (J := Unit) (fun _ _ hd ↦ cellCube_of_mem_boundary hskel hd)
-      (fun _ ↦ τ) (fun _ ↦ h₀) (fun _ ↦ h₁) k q :=
-  mem_boundaryLoopProducts_of_unique_cell hskel k q τ h₀ h₁
+    ξ ∈ boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q :=
+  mem_boundaryLoopProducts_of_cells hskel k q τ h₀ h₁
     (injective_outerEndpoint (mem_skel hskel) k hc hz q hq) ξ hξ
 
 end AtlasOfSpheres.SuspensionKernel
