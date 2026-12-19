@@ -46,9 +46,9 @@ groups over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$ acting on the unit sphere o
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.FirstColumn`); the next ones
 would be the exceptional groups acting on spheres, such as $G_2$ on $S^6$. The splitting asks
 for a global section, as for $SO(4) \to S^3$ and $SO(8) \to S^7$ (the quaternion and octonion
-frames); those two are written in `AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues` with
-TauCeti's first column of $SO(1 + n)$, which is not an orbit map of an action, and are not yet
-instances of this statement.
+frames); those two are instances of this statement in
+`AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues`, for the action of $SO(1 + n)$ on $S^n$ by
+matrix multiplication, whose orbit map is TauCeti's first column.
 
 ## References
 

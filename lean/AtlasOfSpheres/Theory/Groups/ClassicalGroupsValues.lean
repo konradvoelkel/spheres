@@ -5,6 +5,7 @@ import TauCeti.Topology.Homotopy.SerreFibration.Connected
 import TauCeti.Topology.Homotopy.HomotopyGroup.Product
 import TauCeti.Topology.Grassmannian.SphereBundle.Exact
 import TauCeti.Topology.Algebra.Quaternion.Symplectic.SimplyConnected
+import AtlasOfSpheres.ForTauCeti.Topology.Algebra.GroupAction.OrbitFiberSequence
 
 /-!
 # First values of the homotopy groups of the classical groups
@@ -16,6 +17,10 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
   first column is a point.
 * `SO(n) ≅ S^{n-1} × SO(n-1)` for `n = 4, 8`: multiplication by a unit quaternion or octonion is
   a section of `SO(n) → S^{n-1}` (`splittingHomeomorph`). The case `n = 2` is the first item.
+  `SO(n)` acts on `S^{n-1}` by matrix multiplication, its orbit map is TauCeti's first column
+  (`smul_sphereMap_one`) and the stabilizer is the block subgroup `diag(1, SO(n-1))`
+  (`mem_range_blockOne_iff`), so the splitting is the one of a group by a global section of an
+  orbit map (`TauCeti.orbitSplittingHomeomorph`).
 * `πᵢ(G(n)) ≅ πᵢ(G(n + 1))` in the stable range (`nonempty_suPi_succ`, `nonempty_soPi_succ`,
   `nonempty_spPi_succ`), from the connectivity of the block embeddings; so `π₃(SU(n)) ≅ ℤ` for
   `n ≥ 2`, and `π₂(SO(n)) = 0`.
@@ -85,6 +90,77 @@ variable {n : ℕ}
 /-- The unit sphere of `ℝ^{1+n}`, in TauCeti's numbering. -/
 abbrev ColSphere (n : ℕ) : Type := sphere (0 : EuclideanSpace ℝ (Fin (1 + n))) 1
 
+/-- A special orthogonal matrix maps the unit sphere to itself: `A x = (A B) e₀` for a matrix
+`B` with `B e₀ = x`. -/
+lemma toLp_mulVec_mem_sphere [NeZero n] (A : SO (1 + n)) (x : ColSphere n) :
+    WithLp.toLp 2 ((A : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ x.val.ofLp) ∈
+      sphere (0 : EuclideanSpace ℝ (Fin (1 + n))) 1 := by
+  obtain ⟨B, rfl⟩ := surjective_specialOrthogonalSphereMap (n := n) x
+  have h := congrArg (WithLp.toLp 2) (ofLp_specialOrthogonalSphereMap_mul A B)
+  rw [WithLp.toLp_ofLp] at h
+  rw [← h]
+  exact (specialOrthogonalSphereMap n (A * B)).property
+
+/-- `SO(1 + n)` acts on the unit sphere of `ℝ^{1+n}` by matrix multiplication. -/
+instance [NeZero n] : MulAction (SO (1 + n)) (ColSphere n) where
+  smul A x := ⟨WithLp.toLp 2 ((A : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ x.val.ofLp),
+    toLp_mulVec_mem_sphere A x⟩
+  one_smul x := Subtype.ext <| by
+    change WithLp.toLp 2 (((1 : SO (1 + n)) : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ
+      x.val.ofLp) = x.val
+    simp
+  mul_smul A B x := Subtype.ext <| by
+    change WithLp.toLp 2 (((A * B : SO (1 + n)) : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ
+      x.val.ofLp) = WithLp.toLp 2 ((A : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ
+        (B : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ x.val.ofLp)
+    simp [mulVec_mulVec]
+
+/-- The action is matrix multiplication. -/
+lemma coe_smul_colSphere [NeZero n] (A : SO (1 + n)) (x : ColSphere n) :
+    ((A • x : ColSphere n) : EuclideanSpace ℝ (Fin (1 + n))) =
+      WithLp.toLp 2 ((A : Matrix (Fin (1 + n)) (Fin (1 + n)) ℝ) *ᵥ x.val.ofLp) :=
+  rfl
+
+/-- The action is continuous. -/
+instance [NeZero n] : ContinuousSMul (SO (1 + n)) (ColSphere n) where
+  continuous_smul := by
+    refine Continuous.subtype_mk ?_ _
+    exact (PiLp.continuous_toLp 2 _).comp ((continuous_subtypeVal.comp continuous_fst).matrix_mulVec
+      ((PiLp.continuous_ofLp 2 _).comp (continuous_subtypeVal.comp continuous_snd)))
+
+/-- The orbit map of the first basis vector is TauCeti's first column. -/
+lemma smul_sphereMap_one [NeZero n] (A : SO (1 + n)) :
+    A • specialOrthogonalSphereMap n 1 = specialOrthogonalSphereMap n A := by
+  apply Subtype.ext
+  apply WithLp.ofLp_injective
+  have h := ofLp_specialOrthogonalSphereMap_mul A 1
+  rw [mul_one] at h
+  exact h.symm
+
+variable (n) in
+/-- The block embedding `SO(n) → SO(1 + n)`, `B ↦ diag(1, B)`, as a continuous map. -/
+noncomputable def blockOne : C(SO n, SO (1 + n)) :=
+  ⟨fun B ↦ (specialOrthogonalSphereFiberHomeomorph n B).val,
+    continuous_subtypeVal.comp (specialOrthogonalSphereFiberHomeomorph n).continuous⟩
+
+lemma isEmbedding_blockOne : Topology.IsEmbedding (blockOne n) :=
+  Topology.IsEmbedding.subtypeVal.comp (specialOrthogonalSphereFiberHomeomorph n).isEmbedding
+
+lemma blockOne_one : blockOne n 1 = 1 := by
+  simp [blockOne]
+
+/-- The image of the block embedding is the stabilizer of the first basis vector. -/
+lemma mem_range_blockOne_iff [NeZero n] (A : SO (1 + n)) :
+    A ∈ Set.range (blockOne n) ↔
+      A • specialOrthogonalSphereMap n 1 = specialOrthogonalSphereMap n 1 := by
+  rw [smul_sphereMap_one]
+  constructor
+  · rintro ⟨B, rfl⟩
+    exact (specialOrthogonalSphereFiberHomeomorph n B).property
+  · intro h
+    exact ⟨(specialOrthogonalSphereFiberHomeomorph n).symm ⟨A, h⟩,
+      congrArg Subtype.val ((specialOrthogonalSphereFiberHomeomorph n).apply_symm_apply ⟨A, h⟩)⟩
+
 /-- A matrix field on the sphere whose matrix at `x` is orthogonal with first column `x`, and is `1`
 at the first basis vector: an orthonormal frame, written as a section of `SO(1 + n) → Sⁿ`. -/
 structure ColumnSection (n : ℕ) where
@@ -131,60 +207,29 @@ lemma sphereMap_toSO [NeZero n] (x : ColSphere n) :
 /-- The section is the unit matrix at the base point. -/
 lemma toSO_one [NeZero n] : s.toSO (specialOrthogonalSphereMap n 1) = 1 := Subtype.ext s.mat_one
 
-/-- The evaluation map is determined on products by its value on the second factor. -/
-lemma sphereMap_mul_congr (A : SO (1 + n)) {B C : SO (1 + n)}
-    (h : specialOrthogonalSphereMap n B = specialOrthogonalSphereMap n C) :
-    specialOrthogonalSphereMap n (A * B) = specialOrthogonalSphereMap n (A * C) := by
-  apply Subtype.ext
-  apply WithLp.ofLp_injective
-  rw [ofLp_specialOrthogonalSphereMap_mul, ofLp_specialOrthogonalSphereMap_mul, h]
+/-- The section, as a section of the orbit map: `s(x) e₀ = x`. -/
+lemma smul_toSO [NeZero n] (x : ColSphere n) :
+    s.toSO x • specialOrthogonalSphereMap n 1 = x := by
+  rw [smul_sphereMap_one, s.sphereMap_toSO]
 
-/-- Multiplying `A` by the inverse of the section at its first column gives a matrix of the
-fibre over the base point. -/
-lemma sphereMap_inv_mul [NeZero n] (A : SO (1 + n)) :
-    specialOrthogonalSphereMap n ((s.toSO (specialOrthogonalSphereMap n A))⁻¹ * A) =
-      specialOrthogonalSphereMap n 1 := by
-  rw [sphereMap_mul_congr _ (s.sphereMap_toSO (specialOrthogonalSphereMap n A)).symm,
-    inv_mul_cancel]
-
-/-- `SO(1 + n) ≅ Sⁿ × SO(n)`, `A ↦ (A e₀, B)` with `A = s(A e₀) · diag(1, B)`. -/
-noncomputable def splittingHomeomorph [NeZero n] : SO (1 + n) ≃ₜ ColSphere n × SO n where
-  toFun A := (specialOrthogonalSphereMap n A, (specialOrthogonalSphereFiberHomeomorph n).symm
-    ⟨(s.toSO (specialOrthogonalSphereMap n A))⁻¹ * A, s.sphereMap_inv_mul A⟩)
-  invFun y := s.toSO y.1 * (specialOrthogonalSphereFiberHomeomorph n y.2).1
-  left_inv A := by simp
-  right_inv y := by
-    have h : specialOrthogonalSphereMap n
-        (s.toSO y.1 * (specialOrthogonalSphereFiberHomeomorph n y.2).1) = y.1 := by
-      rw [sphereMap_mul_congr _ (specialOrthogonalSphereFiberHomeomorph n y.2).2, mul_one,
-        s.sphereMap_toSO]
-    refine Prod.ext h ?_
-    rw [Homeomorph.symm_apply_eq]
-    apply Subtype.ext
-    simp only [h, inv_mul_cancel_left]
-  continuous_toFun := by
-    have h := continuous_specialOrthogonalSphereMap n
-    exact h.prodMk ((specialOrthogonalSphereFiberHomeomorph n).symm.continuous.comp
-      (((s.continuous_toSO.comp h).inv.mul continuous_id).subtype_mk _))
-  continuous_invFun := (s.continuous_toSO.comp continuous_fst).mul
-    (continuous_subtypeVal.comp
-      ((specialOrthogonalSphereFiberHomeomorph n).continuous.comp continuous_snd))
+/-- `SO(1 + n) ≅ Sⁿ × SO(n)`, `A ↦ (A e₀, B)` with `A = s(A e₀) · diag(1, B)`: the splitting of
+a group by a global section of an orbit map (`TauCeti.orbitSplittingHomeomorph`), for the action
+of `SO(1 + n)` on `Sⁿ`. -/
+noncomputable def splittingHomeomorph [NeZero n] : SO (1 + n) ≃ₜ ColSphere n × SO n :=
+  orbitSplittingHomeomorph (s := ⟨s.toSO, s.continuous_toSO⟩) isEmbedding_blockOne
+    mem_range_blockOne_iff s.smul_toSO
 
 /-- The splitting sends the unit matrix to the base point of the product. -/
 lemma splittingHomeomorph_one [NeZero n] :
-    s.splittingHomeomorph 1 = (specialOrthogonalSphereMap n 1, 1) := by
-  refine Prod.ext rfl ?_
-  change (specialOrthogonalSphereFiberHomeomorph n).symm _ = 1
-  rw [Homeomorph.symm_apply_eq, specialOrthogonalSphereFiberHomeomorph_one]
-  apply Subtype.ext
-  simp [s.toSO_one]
+    s.splittingHomeomorph 1 = (specialOrthogonalSphereMap n 1, 1) :=
+  orbitSplittingHomeomorph_one _ _ _ s.toSO_one blockOne_one
 
-/-- `πᵢ(SO(1 + n)) ≅ πᵢ(Sⁿ) × πᵢ(SO(n))`. -/
+/-- `πᵢ(SO(1 + n)) ≅ πᵢ(Sⁿ) × πᵢ(SO(n))` (`TauCeti.orbitSplittingMulEquiv`). -/
 noncomputable def splittingMulEquiv [NeZero n] (i : ℕ) [NeZero i] :
     SOPi (1 + n) i ≃*
       HomotopyGroup.Pi i (ColSphere n) (specialOrthogonalSphereMap n 1) × SOPi n i :=
-  (HomotopyGroup.homeomorphMulEquivOfEq s.splittingHomeomorph s.splittingHomeomorph_one).trans
-    (HomotopyGroup.prodMulEquiv _ _)
+  orbitSplittingMulEquiv (Fin i) (s := ⟨s.toSO, s.continuous_toSO⟩) isEmbedding_blockOne
+    mem_range_blockOne_iff s.smul_toSO s.toSO_one blockOne_one
 
 end ColumnSection
 
