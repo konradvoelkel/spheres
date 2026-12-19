@@ -444,8 +444,21 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     sk = {s.key: s for s in skipped}
     assert sk["bbx_alg_closed_eta_from_c"].category == "localized"
     assert sk["ormsby_padic_stem_minus_two"].category == "localized"
-    # a sheaf of sets or of groups has no rationalization
-    assert sk["afh_rational_vanishing_above_weight"].category == "localized"
+    # a sheaf of sets or of groups has no rationalization: a vanishing rule is stated where its cells are sheaves of
+    # abelian groups, under its own key, and the rest stays without a statement, as the cells of a table
+    assert "afh_rational_vanishing_above_weight" not in sk
+    rest = sk["afh_rational_vanishing_above_weight.a_le_b_plus_1"]
+    assert (rest.item, rest.category) == (
+        "afh_rational_vanishing_above_weight",
+        "localized",
+    )
+    part = by["afh_rational_vanishing_above_weight.a_ge_b_plus_2"]
+    assert part.item == "afh_rational_vanishing_above_weight"
+    assert "∧ a ≥ b + 2)" in part.binders
+    assert part.statement == (
+        "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) ℚ) (ZeroSheaf k)"
+    )
+    assert "Stated for a ≥ b + 2 only" in part.doc
 
 
 def test_exceptional_groups_with_a_definition_are_stated() -> None:

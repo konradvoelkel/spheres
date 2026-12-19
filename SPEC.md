@@ -1232,7 +1232,9 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   $A/n$ of a symbol in a completed value is read as it stands (`ModN A n`: $n$ is a power of $\ell$, so the group is the same
   before and after the completion; 2026-12-18). Without a
   statement stay: a completion at $\ell$ and $\eta$, a completed value in which a symbol stands alone, the completed map rules; and the
-  rationalization of a sheaf of sets or of groups. An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
+  rationalization of a sheaf of sets or of groups. A localized vanishing rule of the unstable motivic atlas whose range also has
+  such cells is stated where the cells are sheaves of abelian groups ($a\geq b+2$), under the key `ID.a_ge_b_plus_2`, and the cells
+  $a=b$, $a=b+1$ stay without a statement (`ID.a_le_b_plus_1`), as the cells of a table (2026-12-19). An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
   (decision 32 of `research/lean-track-plan.md`, 2026-12-19, reversible): `AbSheaf.tensor F ℤ_[p] ≅ AbSheaf.tensor V ℤ_[p]`, and only for a
   value $V$ that is a finite $p$-group. Since $\mathbb{Z}_{(p)}\to\mathbb{Z}_p$ is faithfully flat this says that $F\otimes\mathbb{Z}_{(p)}$,
   the $p$-primary part of a torsion sheaf, is $V$; it says nothing about a completion of $F$ ($F\otimes\mathbb{Z}_p$ is one only for
