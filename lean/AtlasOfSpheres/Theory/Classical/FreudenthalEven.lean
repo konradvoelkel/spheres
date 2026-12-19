@@ -31,7 +31,8 @@ variable (k : Type) [CommRing k] (m : ℕ)
 abbrev ML : TopCat.{0} := TopCat.of (MooreLoopSphere (m + 2))
 
 /-- The cohomology of a space with coefficients in `k`. -/
-abbrev Co (X : TopCat.{0}) (d : ℕ) := X.singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k)) d
+abbrev Co (X : TopCat.{0}) (d : ℕ) :=
+  X.singularCohomology (𝟙_ (ModuleCat.{0} k)) k (𝟙_ (ModuleCat.{0} k)) d
 
 /-- The standard generator of the homology of the sphere, in a degree equal to its dimension. -/
 def gen (d : ℕ) {e : ℕ} (he : d + 1 + 0 = e) : Hom' k e (TopCat.sphere.{0} (d + 1)) :=
@@ -109,7 +110,8 @@ theorem zeroEval_singularSlant {S Y : TopCat.{0}} {p n : ℕ} (h : p + 0 = n) (a
     simp
     rfl
   · let F := singularHomologyFunctor (ModuleCat.{0} k) (p + 0)
-    let i : S ⟶ S ⊗ Y := CartesianMonoidalCategory.lift (𝟙 S) (TopCat.ofHom (ContinuousMap.const S y))
+    let i : S ⟶ S ⊗ Y :=
+      CartesianMonoidalCategory.lift (𝟙 S) (TopCat.ofHom (ContinuousMap.const S y))
     have hu : ((ρ_ (𝟙_ (ModuleCat.{0} k))).inv ≫ 𝟙_ (ModuleCat.{0} k) ◁ 𝟙 _) ≫
         (λ_ (𝟙_ (ModuleCat.{0} k))).hom = 𝟙 _ := by
       rw [whiskerLeft_id, Category.comp_id, unitors_equal, Iso.inv_hom_id]
@@ -229,7 +231,8 @@ theorem homologyMap_loopSphere_eq_zero (hm : Even (m + 2)) {N : ℕ} (hN : 2 * (
     (g : C(Sphere N, LoopSphere (m + 2))) : (H ℤ N).map (TopCat.ofHom g) = 0 := by
   obtain rfl : 0 + 0 + (m + 1 + 1) + (m + 1 + 1) = N := by omega
   let N := 0 + 0 + (m + 1 + 1) + (m + 1 + 1)
-  let d : TopCat.sphere.{0} N ⟶ TopCat.of (Sphere N) := TopCat.ofHom ⟨ULift.down, continuous_uliftDown⟩
+  let d : TopCat.sphere.{0} N ⟶ TopCat.of (Sphere N) :=
+    TopCat.ofHom ⟨ULift.down, continuous_uliftDown⟩
   let l : TopCat.of (LoopSphere (m + 2)) ⟶ ML m := TopCat.ofHom (loopToMoore (m + 2))
   have hd : IsIso ((H ℤ N).map d) :=
     (Homeomorph.ulift.{0}.isWeakHomotopyEquivalence).isIso_singularHomologyMap _ N

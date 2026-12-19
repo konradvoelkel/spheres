@@ -26,6 +26,8 @@ lean_changed() {
 if [ "${LEAN:-auto}" = 1 ] || { [ "${LEAN:-auto}" = auto ] && lean_changed; }; then
   (cd lean && lake exe cache get && lake build)
   uv run python scripts/sync_lean_stubs.py --status-from-lean
+  # the areas whose debt report is a test owe nothing (scripts/lean_debt.py, `CLEAN`)
+  uv run python scripts/lean_debt.py export && uv run python scripts/lean_debt.py check
 else
   echo "check.sh: Lean build skipped (lean/ unchanged against origin/main; LEAN=1 forces it)"
 fi

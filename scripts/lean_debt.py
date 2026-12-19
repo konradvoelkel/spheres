@@ -4,6 +4,7 @@
     uv run python scripts/lean_debt.py export --json build/lean-debt/paths.json    # the proof paths (20 s)
     uv run python scripts/lean_debt.py lint --json build/lean-debt/paths.json      # mathlib's linters (slow)
     uv run python scripts/lean_debt.py report --json build/lean-debt/paths.json --out DIR
+    uv run python scripts/lean_debt.py check --json build/lean-debt/paths.json     # the clean areas owe nothing
     (cd lean && lake build) > BUILD.log 2>&1; uv run python scripts/lean_debt.py report --build-log BUILD.log --out DIR
 
 The proof paths are the declarations of ours that the proved statements of the atlas use (`lean/ArgumentExport.lean`).
@@ -18,6 +19,9 @@ into the build) and keeps the output by the hash of the file, so a second run re
 With `--build-log` the summary also counts the warnings of the plain build (`lake build` prints them again from its
 cache), for every hand-written file, on a proof path or not; "declaration uses `sorry`" is left out, as that is the
 count of the statements that are not proved.
+
+`check` is the test of the areas that owe nothing (`CLEAN`): it lints their files (from the cache where unchanged)
+and fails, with the list, if one of them owes something again. `check.sh` and CI's Lean job run it after the build.
 
 The length of a proof is counted in lines after the line that ends the statement (`:= by`, `:=`, `where`), up to the
 last line of the declaration.
@@ -54,6 +58,9 @@ LINT_OPTIONS = (
     "-Dweak.linter.style.header=false",
 )
 FLEXIBLE = "linter.flexible"
+
+# The areas whose debt report is a test (`check`): each owed nothing when it was added here.
+CLEAN = ("Classical",)
 
 # ---- areas ------------------------------------------------------------------------------------------------------
 
@@ -591,12 +598,54 @@ def summary(
     return "\n".join(out) + "\n"
 
 
+# ---- the test of the clean areas --------------------------------------------------------------------------------
+
+
+def failures(
+    areas: dict[str, list[FileDebt]], clean: Iterable[str] = CLEAN
+) -> list[str]:
+    """What the clean areas owe, one line each; empty when they owe nothing."""
+    out = []
+    for name in clean:
+        for f in sorted(areas.get(name, []), key=lambda f: f.module.file):
+            file = f.module.file
+            if not f.linted:
+                out.append(f"{file}: not linted")
+            if f.no_module_doc:
+                out.append(f"{file}: no module docstring")
+            out += [f"{file}:{no}: raised heartbeats" for no in f.heartbeats]
+            for x in f.debts:
+                where = f"{file}:{x.decl.line}: `{x.decl.name}`"
+                if x.no_doc:
+                    out.append(f"{where}: no docstring")
+                if x.long:
+                    out.append(
+                        f"{where}: a proof of {x.proof} lines (at most {LONG_PROOF})"
+                    )
+                out += [
+                    f"{file}:{no}: `erw` in `{x.decl.name}`" for no in x.erw
+                ]
+                out += [
+                    f"{file}:{no}: `simp` not last in `{x.decl.name}`"
+                    for no in x.flexible
+                ]
+                out += [
+                    f"{file}:{no}: raised heartbeats in `{x.decl.name}`"
+                    for no in x.heartbeats
+                ]
+                out += [
+                    f"{file}:{w.line}: `{w.linter or 'lean'}` in `{x.decl.name}`"
+                    for w in x.linters
+                ]
+    return out
+
+
 # ---- command line -----------------------------------------------------------------------------------------------
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
-    ap.add_argument("what", choices=["export", "lint", "report"])
+    ap.add_argument("what", choices=["export", "lint", "report", "check"])
     ap.add_argument("--json", type=Path, default=CACHE / "paths.json")
     ap.add_argument("--cache", type=Path, default=CACHE)
     ap.add_argument("--out", type=Path, default=CACHE)
@@ -617,15 +666,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{args.json}: the paths of {len(names)} proved statements")
         return 0
     ex = A.load(args.json)
-    if args.what == "lint":
-        files = [m.file for m in hand_written(ex)]
+    if args.what in ("lint", "check"):
+        files = [
+            m.file
+            for m in hand_written(ex)
+            if args.what == "lint" or area(m.name) in CLEAN
+        ]
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for file, output in zip(
                 files,
                 pool.map(lambda f: lint_file(f, args.cache), files),
                 strict=True,
             ):
-                print(f"{file}: {len(warnings(output))} warnings", flush=True)
+                if args.what == "lint":
+                    print(
+                        f"{file}: {len(warnings(output))} warnings", flush=True
+                    )
+        if args.what == "lint":
+            return 0
+        found = failures(collect(ex, A.read_sources(), args.cache))
+        for line in found:
+            print(line)
+        clean = ", ".join(f"`{n}`" for n in CLEAN)
+        if found:
+            print(
+                f"lean_debt check: the areas {clean} owe something again ({len(found)})"
+            )
+            return 1
+        print(f"lean_debt check: the areas {clean} owe nothing")
         return 0
     rev = args.rev or A._rev()
     areas = collect(ex, A.read_sources(), args.cache)

@@ -180,6 +180,50 @@ section Pontryagin
 
 variable (k : Type) [CommRing k] {G : Type} [TopologicalSpace G] [Monoid G] [ContinuousMul G]
 
+/-- In cubical homology, the class of the product of two cycles is the image of their cross
+product under the multiplication. -/
+theorem homologyπ_mulCycles_cross {p q : ℕ}
+    (a : ((normalizedCubicalChainComplex k).obj (TopCat.of G)).cycles p)
+    (b : ((normalizedCubicalChainComplex k).obj (TopCat.of G)).cycles q) :
+    ((normalizedCubicalChainComplex k).obj (TopCat.of G)).homologyπ (p + q)
+        (NormalizedCubicalChain.mulCycles k a b) =
+      HomologicalComplex.homologyMap ((normalizedCubicalChainComplex k).map
+          (MonObj.mul : TopCat.of G ⊗ TopCat.of G ⟶ TopCat.of G)) (p + q)
+        (HomologicalComplex.homologyMap (cubicalCrossProduct k (TopCat.of G) (TopCat.of G)) (p + q)
+          (HomologicalComplex.homologyCross ((normalizedCubicalChainComplex k).obj (TopCat.of G))
+            ((normalizedCubicalChainComplex k).obj (TopCat.of G)) p q (p + q) rfl
+            (((normalizedCubicalChainComplex k).obj (TopCat.of G)).homologyπ p a ⊗ₜ
+              ((normalizedCubicalChainComplex k).obj (TopCat.of G)).homologyπ q b))) := by
+  let K := (normalizedCubicalChainComplex k).obj (TopCat.of G)
+  let m : TopCat.of G ⊗ TopCat.of G ⟶ TopCat.of G := MonObj.mul
+  have c₁ := ConcreteCategory.congr_hom
+    (HomologicalComplex.homologyπ_tensorHom_homologyCross K K p q (p + q) rfl)
+    (a ⊗ₜ b)
+  rw [ConcreteCategory.comp_apply, ModuleCat.MonoidalCategory.tensorHom_tmul] at c₁
+  rw [c₁]
+  let c := (HomologicalComplex.cyclesCross K K p q (p + q) rfl).hom (a ⊗ₜ b)
+  have c₂ := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
+    (cubicalCrossProduct k (TopCat.of G) (TopCat.of G)) (p + q)) c
+  have c₃ := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
+    ((normalizedCubicalChainComplex k).map m) (p + q))
+    (HomologicalComplex.cyclesMap (cubicalCrossProduct k (TopCat.of G) (TopCat.of G)) (p + q) c)
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at c₂ c₃
+  refine Eq.symm ((congrArg _ c₂).trans (c₃.trans
+    (congrArg _ (HomologicalComplex.moduleCat_iCycles_injective _ _ ?_))))
+  have c₄ := ConcreteCategory.congr_hom (HomologicalComplex.cyclesCross_iCycles K K p q (p + q) rfl)
+    (a ⊗ₜ b)
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply,
+    ModuleCat.MonoidalCategory.tensorHom_tmul] at c₄
+  have c₅ := ConcreteCategory.congr_hom (ι_cubicalCrossProduct_f (R := k) (X := TopCat.of G)
+    (Y := TopCat.of G) (rfl : p + q = p + q)) (K.iCycles p a ⊗ₜ K.iCycles q b)
+  simp only [ModuleCat.hom_comp] at c₅
+  refine (HomologicalComplex.moduleCat_iCycles_cyclesMap_apply _ _ _ _).trans ?_
+  refine (congrArg _ ((HomologicalComplex.moduleCat_iCycles_cyclesMap_apply _ _ _ _).trans
+    (((congrArg _ c₄).trans c₅).trans (cubicalCrossProductSummand_apply k _ _ p q (p + q) rfl
+      _ _)))).trans ?_
+  rw [NormalizedCubicalChain.cast_rfl]
+  exact (NormalizedCubicalChain.iCycles_mulCycles (R := k) a b).symm
+
 /-- The cubical Pontryagin product of cycles is the singular Pontryagin product of their classes. -/
 theorem homologyπ_mulCycles {p q : ℕ}
     (a : ((normalizedCubicalChainComplex k).obj (TopCat.of G)).cycles p)
@@ -217,35 +261,7 @@ theorem homologyπ_mulCycles {p q : ℕ}
     rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq] at hn
     exact (ConcreteCategory.congr_hom hn _).symm
   refine Eq.trans ?_ h₃
-  refine congrArg _ ?_
-  -- In cubical homology, the product of cycles is the image of their cross product.
-  have c₁ := ConcreteCategory.congr_hom
-    (HomologicalComplex.homologyπ_tensorHom_homologyCross K K p q (p + q) rfl)
-    (a ⊗ₜ b)
-  rw [ConcreteCategory.comp_apply, ModuleCat.MonoidalCategory.tensorHom_tmul] at c₁
-  rw [c₁]
-  let c := (HomologicalComplex.cyclesCross K K p q (p + q) rfl).hom (a ⊗ₜ b)
-  have c₂ := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
-    (cubicalCrossProduct k (TopCat.of G) (TopCat.of G)) (p + q)) c
-  have c₃ := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality
-    ((normalizedCubicalChainComplex k).map m) (p + q))
-    (HomologicalComplex.cyclesMap (cubicalCrossProduct k (TopCat.of G) (TopCat.of G)) (p + q) c)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at c₂ c₃
-  refine Eq.symm ((congrArg _ c₂).trans (c₃.trans
-    (congrArg _ (HomologicalComplex.moduleCat_iCycles_injective _ _ ?_))))
-  have c₄ := ConcreteCategory.congr_hom (HomologicalComplex.cyclesCross_iCycles K K p q (p + q) rfl)
-    (a ⊗ₜ b)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply,
-    ModuleCat.MonoidalCategory.tensorHom_tmul] at c₄
-  have c₅ := ConcreteCategory.congr_hom (ι_cubicalCrossProduct_f (R := k) (X := TopCat.of G)
-    (Y := TopCat.of G) (rfl : p + q = p + q)) (K.iCycles p a ⊗ₜ K.iCycles q b)
-  simp only [ModuleCat.hom_comp] at c₅
-  refine (HomologicalComplex.moduleCat_iCycles_cyclesMap_apply _ _ _ _).trans ?_
-  refine (congrArg _ ((HomologicalComplex.moduleCat_iCycles_cyclesMap_apply _ _ _ _).trans
-    (((congrArg _ c₄).trans c₅).trans (cubicalCrossProductSummand_apply k _ _ p q (p + q) rfl
-      _ _)))).trans ?_
-  rw [NormalizedCubicalChain.cast_rfl]
-  exact (NormalizedCubicalChain.iCycles_mulCycles (R := k) a b).symm
+  exact congrArg _ (homologyπ_mulCycles_cross k a b)
 
 /-- The map `S × G → G`, `(s, z) ↦ z * g s`, for a map `g : S → G` to a topological monoid. -/
 def mulBy {S : TopCat.{0}} (g : S ⟶ TopCat.of G) : S ⊗ TopCat.of G ⟶ TopCat.of G :=

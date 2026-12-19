@@ -242,3 +242,43 @@ def test_warnings_of_the_plain_build(tmp_path: Path) -> None:
     assert "None." in D.build_section("Build completed successfully.", lean)
     fd = file_debt()
     assert text.rstrip() in D.summary({"Classical": [fd]}, 1, "x", text)
+
+
+def test_a_clean_area_that_owes_something_fails() -> None:
+    fd = file_debt()
+    found = D.failures({"Classical": [fd]}, ["Classical"])
+    assert (
+        "lean/AtlasOfSpheres/Theory/Classical/A.lean:14: raised heartbeats"
+        in found
+    )
+    assert any(
+        line.endswith("`AtlasOfSpheres.A.second`: no docstring")
+        for line in found
+    )
+    assert any("`erw` in `AtlasOfSpheres.A.first`" in line for line in found)
+    assert any(
+        "`simp` not last in `AtlasOfSpheres.A.first`" in line for line in found
+    )
+    assert D.failures({"Classical": [fd]}, ["Groups"]) == []
+
+
+def test_a_clean_area_that_owes_nothing_passes() -> None:
+    fd = file_debt()
+    owed = dataclasses.replace(
+        fd,
+        debts=[
+            dataclasses.replace(
+                x, no_doc=False, erw=[], flexible=[], heartbeats=[], linters=[]
+            )
+            for x in fd.debts
+        ],
+        heartbeats=[],
+    )
+    assert D.failures({"Classical": [owed]}, ["Classical"]) == []
+    assert D.failures(
+        {"Classical": [dataclasses.replace(owed, linted=False)]}, ["Classical"]
+    ) == [f"{owed.module.file}: not linted"]
+
+
+def test_classical_is_clean() -> None:
+    assert "Classical" in D.CLEAN

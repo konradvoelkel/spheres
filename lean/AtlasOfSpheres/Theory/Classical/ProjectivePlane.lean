@@ -71,25 +71,25 @@ theorem nullhomotopic_of_subsingleton_pi_three {X : Type} [TopologicalSpace X]
     simp at hx
   have ha (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
       ‖L x‖⁻¹ • L x ∈ sphere (0 : Fin 4 → ℝ) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne x.2)]
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne x.property)]
   have hb (x : sphere (0 : Fin 4 → ℝ) 1) :
       ‖L.symm x‖⁻¹ • L.symm x ∈ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne' x.2)]
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne' x.property)]
   let a : C(sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, sphere (0 : Fin 4 → ℝ) 1) :=
     ⟨fun x ↦ ⟨‖L x‖⁻¹ • L x, ha x⟩,
       Continuous.subtype_mk (f := fun x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 ↦
-        ‖L x‖⁻¹ • L x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne x.2)
+        ‖L x‖⁻¹ • L x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne x.property)
         (by fun_prop)) ha⟩
   let b : C(sphere (0 : Fin 4 → ℝ) 1, sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
     ⟨fun x ↦ ⟨‖L.symm x‖⁻¹ • L.symm x, hb x⟩,
       Continuous.subtype_mk (f := fun x : sphere (0 : Fin 4 → ℝ) 1 ↦
-        ‖L.symm x‖⁻¹ • L.symm x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne' x.2)
-        (by fun_prop)) hb⟩
+        ‖L.symm x‖⁻¹ • L.symm x)
+        (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne' x.property) (by fun_prop)) hb⟩
   have hab : (g.comp a).comp b = g := by
     ext x
     refine congrArg g (Subtype.ext ?_)
     change ‖L (‖L.symm x‖⁻¹ • L.symm x)‖⁻¹ • L (‖L.symm x‖⁻¹ • L.symm x) = x
-    have hx := hne' x.2
+    have hx := hne' x.property
     rw [map_smul, L.apply_symm_apply, norm_smul, norm_inv, norm_norm, norm_eq_of_mem_sphere,
       mul_one, inv_inv, smul_smul, mul_inv_cancel₀ hx, one_smul]
   rw [← hab]
