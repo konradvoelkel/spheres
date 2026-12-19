@@ -10,7 +10,7 @@ item of a motivic atlas with the characteristic inverted, or rationalized, tenso
 `Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`: `TensorProduct ℤ G A` on the level of sections,
 `AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
 value 0 (`TENSOR_KINDS`). An item of the motivic unstable atlas completed at a prime p is read narrowly
-(`TORSION_PART_KINDS`, decision 32 of `research/lean-track-plan.md`): cell and value tensored with `ℤ_[p]`, and only for
+(`TORSION_PART_KINDS`, decision 32 (a) of `research/lean-track-plan.md`, Konrad, 2026-12-19): cell and value tensored with `ℤ_[p]`, and only for
 a value that is a finite p-group. Any other localized item (a motivic stable one completed at a prime on the level of
 groups, unstable C₂, étale; a rule that is not a vanishing rule) has no statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
 surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
@@ -152,8 +152,9 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 # generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
 TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
 # Of these, the atlases whose items completed at a prime p are stated as `F ⊗ ℤ_[p]` too, and only for a value
-# that is a finite p-group (`_iso_tensor`): the narrow reading of "completed at p" on an unstable sheaf, until
-# Konrad decides (decision 32 of research/lean-track-plan.md). The statement then says that `F ⊗ ℤ_(p)` is the
+# that is a finite p-group (`_iso_tensor`): the narrow reading of "completed at p" on an unstable sheaf, decided by
+# Konrad (decision 32 (a) of research/lean-track-plan.md, 2026-12-19); a completion of sheaves may later replace it,
+# with this reading as a lemma. The statement then says that `F ⊗ ℤ_(p)` is the
 # value (ℤ_(p) → ℤ_p is faithfully flat), which is the p-primary part of F if F is torsion. It is not a statement
 # about a p-completion of F: `F ⊗ ℤ_p` is that only for finitely generated F, and the sheaves are not.
 TORSION_PART_KINDS = frozenset({"motivic_unstable"})

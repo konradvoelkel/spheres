@@ -362,7 +362,7 @@ def test_unstable_motivic_items_completed_at_a_prime_are_read_narrowly() -> (
         "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k 3 2) 6 4) ℤ_[3]) "
         "(AbSheaf.tensor (AbSheaf.const k (ZMod 3)) ℤ_[3])"
     )
-    assert "narrow reading" in b.doc and "decision 32" in b.doc
+    assert "narrow reading" in b.doc and "decision 32 (a)" in b.doc
     c = ctx()
     c.loc, c.tensor = ("completion", 3), True
     for plain in ("Z/3", "0", "Z/9 + Z/3"):
