@@ -49,10 +49,10 @@ collapses the boundary of its cube and is injective inside has the same two prop
 Every $m \ge 3$, written $m = N + 3$ (for the boundary of a generator: $S^m$ with
 $m = M + 3$, so $\pi_{m-1}(S^{m-1})$ with $m - 1 \ge 2$, where the Hurewicz criterion applies). The
 two facts on chords hold in every real inner product space. The sign that compares the two
-generators is not proved (see the file on the map $x \mapsto r_x(u)$). The complex case, $S^{2m-1} \to SU(m) \to S^{2m-1}$,
-is not here: there the first column of $r_x r_w$ is $e_0 - 2 \bar{x}_0 x$
-(`TauCeti.coe_specialUnitaryFirstColumn_characteristicMap`), and no degree is proved for it (it
-is $0$, since $x \mapsto r_x r_w$ is null-homotopic over $\mathbb{C}$; not in Lean).
+generators is not proved (see the file on the map $x \mapsto r_x(u)$). The complex case, $S^{2m-1}
+\to SU(m) \to S^{2m-1}$, is not here: there the first column of $r_x r_w$ is $e_0 - 2 \bar{x}_0 x$
+(`TauCeti.coe_specialUnitaryFirstColumn_characteristicMap`), and no degree is proved for it (it is
+$0$, since $x \mapsto r_x r_w$ is null-homotopic over $\mathbb{C}$; not in Lean).
 
 ## References
 
