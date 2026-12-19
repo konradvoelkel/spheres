@@ -66,10 +66,10 @@ theorem spec_z_pi_2_2_of_s_3_2 :
   sorry
 -- ATLAS-STUB-END: spec_z_pi_2_2_of_s_3_2
 
--- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_three_part  sha256:e9387365218a3485
+-- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_three_part  sha256:cdf29c3ee7a85722
 /-- Atlas `pi_6_4_of_s_3_2_three_part`: The 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over nonreal fields.
 Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, nonreal).
-Value: Z/3; completed at 3, in the narrow reading: cell and value are tensored with ℤ_[3], stated only for a value that is a finite 3-group, so the statement is the 3-primary part, not a completion of the sheaf (decision 32).
+Value: Z/3; completed at 3, in the narrow reading: cell and value are tensored with ℤ_[3], stated only for a value that is a finite 3-group, so the statement is the 3-primary part, not a completion of the sheaf (decision 32 (a)).
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_three_part/ -/
 theorem pi_6_4_of_s_3_2_three_part (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hnonreal : ¬ IsFormallyReal k) :
     AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k 3 2) 6 4) ℤ_[3]) (AbSheaf.tensor (AbSheaf.const k (ZMod 3)) ℤ_[3]) := by

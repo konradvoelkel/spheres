@@ -235,7 +235,7 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             out += (
                 f"; completed at {p}, in the narrow reading: cell and value are tensored with ℤ_[{p}], stated only for a"
                 f" value that is a finite {p}-group, so the statement is the {p}-primary part, not a completion of the"
-                " sheaf (decision 32)"
+                " sheaf (decision 32 (a))"
             )
         elif kind == "completion":
             out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
