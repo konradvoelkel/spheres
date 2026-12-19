@@ -276,6 +276,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `C2Loops.lean` | The `σ`-loops `Ω^σ Z` of a `C₂`-space: the homotopy fibre of the restriction `Z ⟶ Z^{y(C₂/e)}` along `y(C₂/e) ⟶ *`, fibrant when `Z` is, with its projection, lifts and maps |
 | `C2Suspension.lean` | The map `R X ⟶ Ω Ω^σ R Y` of a map `S^ρ ∧ X ⟶ Y`: the adjunction `(C₂/e)₊ ∧ - ⊣ (-)^{y(C₂/e)}` on maps, the adjoint `A ⟶ Ω^σ Z` of a map `A ∧ S^σ ⟶ Z`, and its extension to the fibrant replacement |
 | `C2LoopsHomotopy.lean` | Pointed homotopies through `Ω^σ`: the counit `(C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`, maps out of `E ∧ A^{y(C₂/e)}`, and a pointed homotopy of maps `A ⟶ W` gives one of `Ω^σ A ⟶ Ω^σ W` |
+| `C2HomotopyData.lean` | The homotopy data of `C₂`-spectra and `SH(C₂)`, the second instance of the common layer: `π_{m+1+w,w}` at `C₂/C₂` through sorted loops `(Ω Ω^σ)^k`, the suspension maps along `S^ρ ∧ X ⟶ Y` and their naturality (by pointed homotopies), `SH(C₂)` and its groups `π_{s,w}` |
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 

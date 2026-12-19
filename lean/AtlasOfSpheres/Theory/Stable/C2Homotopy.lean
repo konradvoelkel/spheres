@@ -12,8 +12,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   points.
 * `C2Space.piFixed n`: `X ↦ π_{n+1}((R X)^{C₂})`, the simplicial homotopy group of the fixed
   points of the fibrant replacement (`C2Fibrant.lean`), at the image of the base point; a functor
-  to groups. It is `π^{C₂}_{n+1,0}(X)`, the bidegree of trivial representation spheres; the
-  other bidegrees need the `σ`-loops, which are not here yet.
+  to groups. It is `π^{C₂}_{n+1,0}(X)`, the bidegree of trivial representation spheres; all
+  bidegrees are in `C2HomotopyData.lean`.
 
 ## Generality
 
@@ -32,6 +32,7 @@ namespace C2Space
 /-- The orbit `C₂/C₂`, at which a `C₂`-space has its fixed points. -/
 abbrev fixedOrbit : C2Orbit := Action.OrbitCategory.mk ⊤
 
+/-- The map of `π` along equal maps, with the base-point proof carried along. -/
 private lemma π_map_congr {n : ℕ} {X Y : SSet.{0}} {x : X _⦋0⦌} {y : Y _⦋0⦌} {f g : X ⟶ Y}
     (h : f = g) (hf : f.app _ x = y) (a : SSet.KanComplex.π n X x) :
     SSet.KanComplex.π.map f hf a = SSet.KanComplex.π.map g (h ▸ hf) a := by
