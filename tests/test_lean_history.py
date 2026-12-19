@@ -42,6 +42,21 @@ def test_one_line_per_day() -> None:
         [{"date": "2026-01-01", "proved": 1}], 2, "2026-01-01", "x"
     ) == [{"date": "2026-01-01", "proved": 2, "what": "x"}]
     assert H.updated(rows, 1, "2026-01-02", "second") == rows
+    # a label that would grow past MAX_WHAT keeps the day's own
+    long = "x" * H.MAX_WHAT
+    assert H.updated(rows, 2, "2026-01-01", long) == [
+        {"date": "2026-01-01", "proved": 2, "what": "first"}
+    ]
+
+
+def test_labels_are_short() -> None:
+    """The graph on /news/ and /progress/ has room for a few words per step (Konrad, 2026-12-19)."""
+    rows = json.loads(H.HISTORY.read_text(encoding="utf-8"))
+    assert all(len(r.get("what", "")) <= H.MAX_WHAT for r in rows)
+    with pytest.raises(ValueError):
+        H.updated(
+            rows, rows[-1]["proved"] + 1, "2999-01-01", "x" * (H.MAX_WHAT + 1)
+        )
 
 
 def test_a_lane_does_not_answer_for_the_history(

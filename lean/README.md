@@ -60,8 +60,8 @@ LEAN=1 ./check.sh
 ```
 
 The first command sorts `lean/proved.txt` (a merge by union can leave two new lines out of order), brings the last line of the graph up to the
-number of proofs (a new line for today, or today's line changed, the label added after the one it has; without `--what` a new point has no
-label) and writes the numbers in prose anew.
+number of proofs (a new line for today, or today's line changed, the label added after the one it has if both fit in 24 characters; a
+label is a few words, at most 24 characters; without `--what` a new point has no label) and writes the numbers in prose anew.
 The changelog entry is written by hand. The check without `LANE=1` fails as long as the command has not run: `tests/test_lean_bookkeeping.py`,
 `tests/test_lean_history.py` and `tests/test_status_numbers.py` compare all of it with the Lean files. The pre-push hook runs this full check, and
 so does CI on a push to `main`; a pull request is checked as a lane.
