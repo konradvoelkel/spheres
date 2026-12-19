@@ -69,11 +69,12 @@ to the end at $s = 1$. The boundary map for another identification of the cube c
 by a reindexing of the source (`TauCeti.IsFiberSequence.boundaryOf_congrEquiv`), which is a sign
 that is not proved here.
 
-What is not here, for $K = \mathbb{R}$: that the cone loop of a loop representing a generator of
-$\pi_{n-1}(S^{n-1})$ represents a generator of $\pi_n(S^n)$. The first column
+For $K = \mathbb{R}$ the cone loop of a generator is a generator: the first column
 $z \mapsto (2\|z\|^2 - 1, 2\sqrt{1 - \|z\|^2}\, z)$ collapses the boundary of the disc to $e_0$
-and is injective inside, so the cone loop is a model of the suspension; this is not proved.
-Without it the theorem says: the image of $(T_w)_*$ lies in the image of the boundary map.
+and is injective inside, so the cone loop is a model of the suspension. This is proved, for the
+special orthogonal groups and in dimension $n \ge 3$, as
+`TauCeti.exists_generators_boundary_eq_map_characteristicMap`: the boundary of a generator of
+$\pi_n(S^n)$ is $(T_w)_*$ of a generator of $\pi_{n-1}(S^{n-1})$.
 
 The special unitary groups over a commutative $K$ (so $SO(n)$ for $K = \mathbb{R}$) are in
 `AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.CharacteristicMap`.
