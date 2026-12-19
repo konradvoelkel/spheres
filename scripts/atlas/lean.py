@@ -226,6 +226,12 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
         elif ctx.sphere:
             out += f"; completed at {p}: the cell is the homotopy of a {p}-completion of the sphere, and the statement holds for every one"
+        elif kind == "completion" and ctx.tensor:
+            out += (
+                f"; completed at {p}, in the narrow reading: cell and value are tensored with ℤ_[{p}], stated only for a"
+                f" value that is a finite {p}-group, so the statement is the {p}-primary part, not a completion of the"
+                " sheaf (decision 32)"
+            )
         elif kind == "completion":
             out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
         elif ctx.tensor:
@@ -607,8 +613,56 @@ def _item_blocks(
         case Family():
             return [family_block(dom, it, symbols)]
         case Rule():
-            return [rule_block(dom, it, symbols)]
+            return _rule_blocks(dom, it, symbols)
     raise TypeError(f"no item of the atlas: {it!r}")
+
+
+# A localized vanishing rule of these atlases whose range has cells of sets or of groups (no localization in Lean):
+# (the condition for the cells that are sheaves of abelian groups, the key of that part, the key and the words of
+# the rest). The part is stated, under its own key, and the rest stays without a statement, as the cells of a table.
+ABELIAN_PART: dict[str, tuple[str, str, str, str]] = {
+    "motivic_unstable": (
+        "a >= b + 2",
+        "a_ge_b_plus_2",
+        "a_le_b_plus_1",
+        "a = b and a = b + 1",
+    ),
+}
+
+
+def _rule_blocks(dom: Domain, r: Rule, symbols: Symbols) -> list[Block | Skip]:
+    """The statement of a rule; for a localized vanishing rule that also reaches cells of sets or of groups
+    (`ABELIAN_PART`), the statement of its abelian part, and a skip for the rest."""
+    try:
+        return [rule_block(dom, r, symbols)]
+    except Unexpressible as ex:
+        part = ABELIAN_PART.get(dom.atlases[r.atlas].kind)
+        if (
+            part is None
+            or r.kind != "vanishing"
+            or ex.category != "localized"
+            or "sheaf of abelian groups" not in str(ex)
+        ):
+            raise
+        reason, category = str(ex), ex.category
+    cond, stated, rest, words = part
+    b = rule_block(dom, replace(r, where=f"({r.where}) and {cond}"), symbols)
+    head, see = b.doc.rsplit(" See ", 1)
+    note = (
+        f" Stated for {cond.replace('>=', '≥')} only, where the cells are sheaves of abelian groups;"
+        f" {words} (`{r.id}.{rest}`) have no statement."
+    )
+    return [
+        replace(b, key=f"{r.id}.{stated}", doc=f"{head}{note} See {see}"),
+        Skip(
+            f"{r.id}.{rest}",
+            r.id,
+            "rule",
+            r.atlas,
+            f"{words}: {reason}",
+            category,
+        ),
+    ]
 
 
 ITEM_KIND: dict[type, str] = {
