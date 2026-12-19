@@ -182,6 +182,7 @@ theorem joined_one_G2 (g : G2) : Joined g 1 := by
   obtain ⟨U, hU⟩ := isNConnected_SU3_toG2.exists_joined g
   exact hU.symm.trans (SU3.toG2Map_one ▸ (joined_one_SU 3 U).map SU3.toG2Map.continuous)
 
+/-- $G_2$ is path-connected: each element is joined to $1$ (`joined_one_G2`). -/
 instance : PathConnectedSpace G2 :=
   ⟨⟨1⟩, fun g h ↦ (joined_one_G2 g).trans (joined_one_G2 h).symm⟩
 

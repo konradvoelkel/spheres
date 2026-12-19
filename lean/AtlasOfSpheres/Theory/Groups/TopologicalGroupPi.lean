@@ -5,19 +5,19 @@ import Mathlib.Topology.Algebra.Group.Basic
 /-!
 # The homotopy groups of an H-space are commutative
 
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib only, no
-`sorry`, no axioms beyond the standard three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib only,
+no `sorry`, no axioms beyond the standard three.
 
-For an H-space `X` (mathlib's `HSpace`: a product with a unit `e` up to homotopy relative to `e`) the
-pointwise product of two generalized loops at `e` is a generalized loop at `e` (`genLoopMul`). It respects
-homotopy relative to the boundary, the constant loop is a unit for it up to such a homotopy, and it
-distributes over the concatenation of loops in a coordinate, as an equality of maps
+For an H-space `X` (mathlib's `HSpace`: a product with a unit `e` up to homotopy relative to `e`)
+the pointwise product of two generalized loops at `e` is a generalized loop at `e` (`genLoopMul`).
+It respects homotopy relative to the boundary, the constant loop is a unit for it up to such a
+homotopy, and it distributes over the concatenation of loops in a coordinate, as an equality of maps
 (`genLoopMul_transAt`). By the Eckmann–Hilton argument `π_n(X, e)` is commutative for every `n ≥ 1`,
 the fundamental group included (`homotopyGroupCommGroupOfHSpace`).
 
 A topological group is an H-space with unit `1`, so `π_n(G, 1)` is commutative
-(`homotopyGroupCommGroup`, an instance of low priority; for `n ≥ 2` mathlib's instance for every space is
-found first, and the two agree, both being the given group with a proof of commutativity).
+(`homotopyGroupCommGroup`, an instance of low priority; for `n ≥ 2` mathlib's instance for every
+space is found first, and the two agree, both being the given group with a proof of commutativity).
 
 The atlas needs this for the values of `π₁` of a group at a prime, which are tensor products.
 -/
