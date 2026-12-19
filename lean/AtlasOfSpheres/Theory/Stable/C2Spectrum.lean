@@ -33,16 +33,14 @@ the stable homotopy category of sequential spectra
 * `C2Spectrum`: the sequential spectra of `rhoSusp`, and `C2Spectrum.sphere`, the suspension
   spectrum of `S⁰`.
 
-## Not yet here: the homotopy groups, and `SH(C₂)`
+## The homotopy groups, and `SH(C₂)`
 
-`SH(C₂)` is meant to be `HomotopyData.StableCategory` for homotopy data on `C2Spectrum`, as `SH(S)`
-is for `MotSpectrumOn.homotopyData`. Those data are not defined yet. They need `π_{m+1+w,w}(X)`,
-the simplicial `π_{m+1}` of the `w`-fold `σ`-loops of a fibrant replacement of `X` (levelwise Kan,
-the fibrant objects of the projective model structure on presheaves) at the object `C₂/C₂`; and
-the suspension map along `S^ρ ∧ X ⟶ Y` with its naturality, as `MotivicSuspensionMap.lean` and
-`MotivicNaturality.lean` have it on the motivic side. Built so far: the fibrant replacement
-(`C2Fibrant.lean`), `Ω^σ` (`C2Loops.lean`) and the map `R X ⟶ Ω Ω^σ R Y` of a map
-`S^ρ ∧ X ⟶ Y` (`C2Suspension.lean`).
+`SH(C₂)` is `HomotopyData.StableCategory` for the homotopy data `C2Spectrum.homotopyData` of
+`C2HomotopyData.lean`, as `SH(S)` is for `MotSpectrumOn.homotopyData`: `π_{m+1+w,w}(X)` is the
+simplicial `π` at `C₂/C₂` of loops and `σ`-loops (`C2Loops.lean`) of a fibrant replacement
+(`C2Fibrant.lean`), the suspension map comes from the map `R X ⟶ Ω Ω^σ R Y` of a map
+`S^ρ ∧ X ⟶ Y` (`C2Suspension.lean`), and its naturality from pointed homotopies
+(`C2LoopsHomotopy.lean`).
 
 ## Relation to lane E's topological `C₂`-spaces
 
