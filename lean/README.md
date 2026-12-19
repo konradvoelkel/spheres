@@ -104,7 +104,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
 | `SimplyConnectedCW.lean` | A CW approximation without cells of dimension 1, for a map that is onto on `π₁` |
-| `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base |
+| `FibreHomology.lean` | The first homology group of the fibres of a Serre fibration over a simply connected base; the comparison of the skeletal filtrations of total space and base relative to any skeleton |
 | `FibreLifting.lean` | A map `Sᵐ⁺³ → Y` which is zero on homology lifts along an `(m+2)`-connected map `X → Y`, for `Y` simply connected |
 | `CartesianUpTo.lean` | Squares that are cartesian up to a degree, and gluing them over an open cover |
 | `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
@@ -124,7 +124,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `LoopCup.lean` | Cup squares on a topological monoid evaluated on Pontryagin products with spherical classes: `⟨x ⌣ x, ρ_*([Sᵈ⁺¹] × z)⟩ = (1 + (-1)ᵈ⁺¹)⟨b ⌣ c, z⟩`; modulo two they vanish where such products span the homology, as on `ΩSⁿ⁺¹` |
 | `FirstStem.lean` | `π₄(S³) ≅ ℤ/2`, `πₙ₊₁(Sⁿ) ≅ ℤ/2` for `n ≥ 3`, `πˢ₁ ≅ ℤ/2`; a reflection changes the sign of the suspension homomorphism |
 | `SecondStem.lean` | The second stem reduced to one group: `πₙ₊₂(Sⁿ) ≅ π₅(S³)` for `n ≥ 3`, `πˢ₂ ≅ π₅(S³)`, and `π₅(S³) ≅ ℤ/2` if and only if `π₅(S³) ≠ 0`; that it is not zero is not proved |
-| `SuspensionKernel.lean` | The kernel of the homology suspension `H_{q+m+1}(Ω_b X) ⟶ H_{q+m+2}(X, b)` lies in the span of the Pontryagin products `z · y_j` with the boundary loops `y_j` of cubes `f_j : I^{m+2} → X`, given two facts about the path fibration over a subset `A` (the classes of `(P_b X\|_A, Ω_b X)` come from the cubes; `H(P_b X, P_b X\|_A) ⟶ H(X, A)` is injective); step (a2) of the second stem, without the CW model |
+| `SuspensionKernel.lean` | The kernel of the homology suspension `H_{q+m+1}(Ω_b X) ⟶ H_{q+m+2}(X, b)`: in the span of the Pontryagin products `z · y_j` with the boundary loops of cubes `f_j : I^{m+2} → X`, given two facts about the triple `(P_b X, P_b X\|_A, Ω_b X)`; both facts proved for a CW complex with `(m+1)`-skeleton `b` and one `(m+2)`-cell, if the fibres of `P_b X → X` have no homology in degrees `1, …, m` (Serre's exact sequence `H_{m+1}(Ω) → H_{2m+2}(Ω) → H_{2m+3}(X)` at the middle); step (a2) of the second stem |
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 

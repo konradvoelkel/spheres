@@ -3,6 +3,7 @@ import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Wang
 import TauCeti.AlgebraicTopology.Singular.Triple
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
+import AtlasOfSpheres.Theory.Foundations.FibreHomology
 
 /-!
 # The kernel of the homology suspension and the boundary loops of cells
@@ -28,23 +29,51 @@ computation of the Wang map of a cube (`TauCeti.MoorePathPullback.wangMap_homolo
 the pullback over `f_j` that corresponds to `[z]` goes, under the connecting morphism, to
 `± [z · y_j]` (`wangMap_mem_boundaryLoopProducts`).
 
-For `X` that is `(m + 1)`-connected, with a CW structure whose cells of positive dimension below
-`m + 2` are absent and whose `(m + 2)`-cells are the `f_j`, the hypothesis holds in degree
-`q = m + 1`: that is the content of the exact sequence
-`H_{m+1}(Ω) ⊗ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X) ⟶ 0`, the first unstable homology of a loop
-space.
+The hypothesis splits along the triple `(P_b X, P_b X|_A, Ω_b X)`, `A ∋ b` a subset of `X`
+(`mem_boundaryLoopProducts_of_triple`): it holds if the classes of `(P_b X|_A, Ω_b X)` come from the
+cubes and the end point `H(P_b X, P_b X|_A) ⟶ H(X, A)` is injective, by the exact sequence of the
+triple. For a CW complex `X` relative to `D` whose `(m + 1)`-skeleton is `b`, with `A` the
+`(m + 2)`-skeleton:
+
+* with exactly one `(m + 2)`-cell, the first fact holds in every degree
+  (`homologyMap_innerToTotal_mem_span`): TauCeti computes the skeletal filtration of a Serre
+  fibration over the cells (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`), and
+  the pullback over the disk of the cell is the pullback over its characteristic cube, as in
+  TauCeti's file for the sphere (`TauCeti.isIso_singularHomologyMap_toPathFromLoopPair_sphere`);
+* if the fibres of the end point are path-connected without homology in the degrees `1, …, m`,
+  the second fact holds in the degrees `q + m + 2` with `q ≤ m + 1` (`injective_outerEndpoint`),
+  by the comparison of the skeletal filtrations of `P_b X` and `X` above the `(m + 2)`-skeleton
+  (`AtlasOfSpheres.FibreHomology.isIso_complex_of_lt`).
+
+Together (`mem_boundaryLoopProducts_of_relCWComplex`): for such a complex with one `(m + 2)`-cell
+and boundary loops `y`, the kernel of `s : H_{2m+2}(Ω_b X) ⟶ H_{2m+3}(X, b)` is
+`{[z · y] : z ∈ H_{m+1}(Ω_b X)}`, the exactness at the middle of
+`H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)`, the first unstable homology of a loop space.
+
+Not here: several cells of dimension `m + 2` (the pullback over all of them is a coproduct of the
+pullbacks over each; TauCeti's additivity of relative homology,
+`TauCeti.TopPair.isColimitCofanCubicalHomologyOfIsColimit`, is the tool), the fibre conditions for
+an `(m + 1)`-connected `X`, and the passage from a CW model to an arbitrary space.
 
 ## Main definitions
 
 * `AtlasOfSpheres.SuspensionKernel.boundaryLoopProducts`: the span of the products `z · y_j`.
+* `AtlasOfSpheres.SuspensionKernel.loopTriple`: the triple `(P_b X, P_b X|_A, Ω_b X)`.
+* `AtlasOfSpheres.SuspensionKernel.cellCube`: the characteristic map of the only `(m + 2)`-cell, on
+  the cube.
 
 ## Main results
 
-* `AtlasOfSpheres.SuspensionKernel.wangMap_mem_boundaryLoopProducts`: the Wang map of each cube
-  lands in that span.
 * `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero`:
   the kernel of the homology suspension lies in that span, given the hypothesis on
   `(P_b X, Ω_b X)`.
+* `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_triple`: the same from the two facts
+  about the triple.
+* `AtlasOfSpheres.SuspensionKernel.homologyMap_innerToTotal_mem_span`: the first fact over one
+  cell.
+* `AtlasOfSpheres.SuspensionKernel.injective_outerEndpoint`: the second fact above the cells.
+* `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_relCWComplex`: the kernel of the
+  homology suspension of a CW complex with one cell in the first dimension.
 
 ## References
 
@@ -64,6 +93,8 @@ open scoped unitInterval
 namespace AtlasOfSpheres.SuspensionKernel
 
 open TauCeti
+
+section Cubes
 
 variable {X : Type} [TopologicalSpace X] {b : X} {m : ℕ} {J : Type*}
   {f : J → C(Fin (m + 1 + 1) → I, X)} (hf : ∀ j, ∀ d ∈ Cube.boundary (Fin (m + 1 + 1)), f j d = b)
@@ -250,6 +281,8 @@ theorem mem_boundaryLoopProducts_of_triple (q : ℕ)
     ξ ∈ boundaryLoopProducts hf τ h₀ h₁ k q :=
   mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero hf τ h₀ h₁ k q
     (fun x hx ↦ mem_of_endpointPairHom_eq_zero X b k A hbA _ _ hA₁ hA₂ x hx) ξ hξ
+
+end Cubes
 
 /-! ### One cell -/
 
@@ -458,5 +491,120 @@ theorem mem_boundaryLoopProducts_of_unique_cell (q : ℕ) (τ : C(Fin (m + 1 + 1
     (homologyMap_innerToTotal_mem_span hskel k _) hA₂ ξ hξ
 
 end OneCell
+
+/-! ### Above the cells: the end point over the higher skeleta -/
+
+section Skeleta
+
+variable {X : Type} [TopologicalSpace X] [T2Space X] {D : Set X} [RelCWComplex (univ : Set X) D]
+  {b : X} {m : ℕ} (hbA : b ∈ skel (univ : Set X) m)
+
+/-- The pair `(P_b X, P_b X|_{X^{(m+2)}})` is the pair of preimages of the whole complex and of
+its `(m + 2)`-skeleton under the end point. -/
+def outerToPreimage :
+    TopTriple.outerPair.obj (loopTriple X b (skel (univ : Set X) m) hbA) ⟶
+      TopPair.ofInclusion (X := TopCat.of (MoorePathFrom X b))
+        (preimage_mono (f := TopCat.ofHom (MoorePathFrom.endpoint X b))
+          (skeletonLT_mono (C := (univ : Set X)) (le_top : ((m + 1 + 1 + 1 : ℕ) : ℕ∞) ≤ ⊤))) :=
+  TopPair.ofHom (TopCat.ofHom ⟨fun x ↦ ⟨x, by
+      rw [Set.mem_preimage, RelCWComplex.skeletonLT_top]; exact Set.mem_univ _⟩, by fun_prop⟩)
+    (TopCat.ofHom ⟨fun x ↦ ⟨x.val, x.property⟩, by fun_prop⟩) (by ext; rfl)
+
+/-- The pair `(X, X^{(m+2)})` is the pair of preimages under the identity. -/
+def baseToPreimage :
+    TopPair.ofSubset (X := TopCat.of X) (skel (univ : Set X) m) ⟶
+      TopPair.ofInclusion (X := TopCat.of X) (preimage_mono (f := 𝟙 (TopCat.of X))
+        (skeletonLT_mono (C := (univ : Set X)) (le_top : ((m + 1 + 1 + 1 : ℕ) : ℕ∞) ≤ ⊤))) :=
+  TopPair.ofHom (TopCat.ofHom ⟨fun x ↦ ⟨x, by
+      rw [Set.mem_preimage, RelCWComplex.skeletonLT_top]; exact Set.mem_univ _⟩, by fun_prop⟩)
+    (TopCat.ofHom ⟨fun x ↦ ⟨x.val, x.property⟩, by fun_prop⟩) (by ext; rfl)
+
+theorem isIso_outerToPreimage : IsIso (outerToPreimage hbA) := by
+  have : IsIso (TopPair.Hom.fst (outerToPreimage hbA)) :=
+    ⟨⟨TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩, by ext; rfl, by ext; rfl⟩⟩
+  exact TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨⟨y.val, y.property⟩, rfl⟩
+
+theorem isIso_baseToPreimage : IsIso (baseToPreimage (X := X) (D := D) (m := m)) := by
+  have : IsIso (TopPair.Hom.fst (baseToPreimage (X := X) (D := D) (m := m))) :=
+    ⟨⟨TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩, by ext; rfl, by ext; rfl⟩⟩
+  exact TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨⟨y.val, y.property⟩, rfl⟩
+
+theorem outerEndpoint_comp_baseToPreimage :
+    outerEndpoint X b _ hbA ≫ baseToPreimage (D := D) =
+      outerToPreimage hbA ≫ TopCat.Hom.preimagePairMap
+        (TopCat.ofHom (MoorePathFrom.endpoint X b)) (Category.comp_id _)
+          (skeletonLT_mono (C := (univ : Set X)) (le_top : ((m + 1 + 1 + 1 : ℕ) : ℕ∞) ≤ ⊤)) :=
+  TopPair.hom_ext_of_fst _ rfl
+
+variable (k : Type) [CommRing k]
+
+/-- **Above the cells of dimension `m + 2`, the end point is injective** on
+`H_{q+m+2}(P_b X, P_b X|_{X^{(m+2)}}) ⟶ H_{q+m+2}(X, X^{(m+2)})` for `q ≤ m + 1`, if the fibres of
+the end point are path-connected with no homology in the degrees `1, …, m`. From the comparison of
+the skeletal filtrations (`AtlasOfSpheres.FibreHomology.isIso_complex_of_lt`). -/
+theorem injective_outerEndpoint
+    (hc : ∀ x, PathConnectedSpace (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))
+    (hz : ∀ x, ∀ q, q ≠ 0 → q < m + 1 → Limits.IsZero (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} k) q).obj (ModuleCat.of k k)).obj
+        (TopCat.of (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))))
+    (q : ℕ) (hq : q < m + 1 + 1) :
+    Function.Injective (homologyMap (TopPair.cubicalChainComplexMap k
+      (outerEndpoint X b _ hbA)) (q + (m + 1 + 1))).hom := by
+  have hp := (MoorePathFrom.isHurewiczFibration_endpoint.{0} b).mem_serreFibrations
+    (p := TopCat.ofHom (MoorePathFrom.endpoint X b))
+  have := FibreHomology.isIso_complex_of_lt (C := (univ : Set X)) (R := k) hp hc hz
+    (m := m + 1) (by omega) (m + 1 + 1 + 1) (k := q + (m + 1 + 1)) (by omega)
+  have := isIso_outerToPreimage hbA
+  have := isIso_baseToPreimage (X := X) (D := D) (m := m)
+  have : IsIso (TopPair.singularHomologyMap (outerToPreimage hbA) (ModuleCat.of k k)
+      (q + (m + 1 + 1))) :=
+    (TopPair.singularHomologyMapIso (ModuleCat.of k k) (asIso (outerToPreimage hbA)) _).isIso_hom
+  have : IsIso (TopPair.singularHomologyMap (baseToPreimage (X := X) (D := D) (m := m))
+      (ModuleCat.of k k) (q + (m + 1 + 1))) :=
+    (TopPair.singularHomologyMapIso (ModuleCat.of k k) (asIso baseToPreimage) _).isIso_hom
+  have : IsIso (TopPair.singularHomologyMap (outerEndpoint X b _ hbA) (ModuleCat.of k k)
+      (q + (m + 1 + 1)) ≫ TopPair.singularHomologyMap (baseToPreimage (X := X) (D := D) (m := m))
+        (ModuleCat.of k k) (q + (m + 1 + 1))) := by
+    rw [← TopPair.singularHomologyMap_comp, outerEndpoint_comp_baseToPreimage,
+      TopPair.singularHomologyMap_comp]
+    infer_instance
+  have := IsIso.of_isIso_comp_right (TopPair.singularHomologyMap (outerEndpoint X b _ hbA)
+    (ModuleCat.of k k) (q + (m + 1 + 1))) (TopPair.singularHomologyMap
+      (baseToPreimage (X := X) (D := D) (m := m)) (ModuleCat.of k k) (q + (m + 1 + 1)))
+  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k)
+    (outerEndpoint X b _ hbA) (q + (m + 1 + 1))
+  exact (ConcreteCategory.bijective_of_isIso _).1
+
+end Skeleta
+
+/-! ### A CW complex with one cell in the first dimension -/
+
+/-- **The kernel of the homology suspension of a CW complex with one cell in the first dimension
+(Serre).** Let `X` be a CW complex relative to `D` whose `(m + 1)`-skeleton is the point `b` and
+which has exactly one `(m + 2)`-cell, with characteristic cube `f`, a cube of Moore paths `τ` from
+`b` to the points of `f`, and boundary loops `y`. Suppose the fibres of the end point
+`P_b X → X` are path-connected without homology in the degrees `1, …, m` (as for `X`
+`(m + 1)`-connected, where they are homotopy equivalent to `Ω_b X`). Then for `q ≤ m + 1`, every
+class `ξ` of `H_{q+m+1}(Ω_b X)` whose homology suspension in `H_{q+m+2}(X, b)` vanishes lies in the
+span of the products `z · y`, `z` of degree `q`. For `q = m + 1` this is exactness of
+`H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)` at the middle, the first map `z ↦ z · y`. -/
+theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
+    {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
+    [Unique (cell (univ : Set X) (m + 1 + 1))]
+    (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
+    (hc : ∀ x, PathConnectedSpace (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))
+    (k : Type) [CommRing k]
+    (hz : ∀ x, ∀ q, q ≠ 0 → q < m + 1 → Limits.IsZero (((AlgebraicTopology.singularHomologyFunctor
+      (ModuleCat.{0} k) q).obj (ModuleCat.of k k)).obj
+        (TopCat.of (TopCat.ofHom (MoorePathFrom.endpoint X b) ⁻¹' {x}))))
+    (q : ℕ) (hq : q < m + 1 + 1) (τ : C(Fin (m + 1 + 1) → I, MoorePath X))
+    (h₀ : ∀ d, (τ d).source = b) (h₁ : ∀ d, (τ d).target = cellCube (univ : Set X) m d)
+    (ξ : ((normalizedCubicalChainComplex k).obj
+      (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)))
+    (hξ : (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0) :
+    ξ ∈ boundaryLoopProducts (J := Unit) (fun _ _ hd ↦ cellCube_of_mem_boundary hskel hd)
+      (fun _ ↦ τ) (fun _ ↦ h₀) (fun _ ↦ h₁) k q :=
+  mem_boundaryLoopProducts_of_unique_cell hskel k q τ h₀ h₁
+    (injective_outerEndpoint (mem_skel hskel) k hc hz q hq) ξ hξ
 
 end AtlasOfSpheres.SuspensionKernel
