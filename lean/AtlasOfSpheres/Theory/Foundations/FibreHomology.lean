@@ -19,6 +19,10 @@ The proof replaces `B` by a CW complex with one `0`-cell `w` and no `1`-cells
 `k ≤ m + 1` (`isIso_complex`): over two consecutive skeleta this is TauCeti's comparison of
 fibrations, applied to `p` and the identity of `B`, and the five lemma for triples does the rest.
 The usual argument reads the same off the Serre spectral sequence, which is not needed here.
+
+The same five-lemma induction relative to the `s`-skeleton gives the isomorphism for `k < m + s`
+over the whole complex (`isIso_complex_of_lt`); `AtlasOfSpheres.SuspensionKernel` uses it for the
+path fibration above the cells of the first dimension.
 -/
 
 noncomputable section
@@ -137,6 +141,37 @@ theorem isIso_complex (hm : m ≠ 0) {k : ℕ} (hk : k ≤ m + 1) :
   have h1 := isIso_skeleton (C := C) hp hc hz hm (m + 1)
   exact isIso_relMap_of_triple p R
     (skeletonLT_mono (by exact_mod_cast Nat.le_add_left 2 (m + 1))) (skeletonLT_mono hN) k
+    (h0 (k + 1) (by omega)).epi_of_iso (h1 k hk) (h0 k (by omega))
+    fun j hj ↦ (h1 j (by omega)).mono_of_iso
+
+/-- Relative to the `s`-skeleton, `p` is an isomorphism on `Hₖ` for `k < m + s` over every larger
+skeleton. -/
+theorem isIso_skeleton_of_lt (hm : m ≠ 0) (s j : ℕ) : ∀ k < m + s,
+    IsIso (relMap p R (skeletonLT_mono (C := C)
+      (by exact_mod_cast Nat.le_add_right s j : ((s : ℕ) : ℕ∞) ≤ ((s + j : ℕ) : ℕ∞))) k) := by
+  induction j with
+  | zero =>
+    intro k _
+    exact (TopPair.isZero_singularHomology_ofInclusion_self _ _ k).isIso
+      (TopPair.isZero_singularHomology_ofInclusion_self _ _ k) _
+  | succ j ih =>
+    intro k hk
+    exact isIso_relMap_of_triple p R (skeletonLT_mono (by exact_mod_cast Nat.le_add_right s j))
+      (skeletonLT_subset_skeletonLT_succ C (s + j)) k (epi_cells hp hc hz hm (by omega)) (ih k hk)
+      (isIso_cells hp hc hz (by omega)) fun i hi ↦ (ih i (by omega)).mono_of_iso
+
+/-- Relative to the `s`-skeleton, `p` is an isomorphism on `Hₖ` for `k < m + s` over the whole
+complex. -/
+theorem isIso_complex_of_lt (hm : m ≠ 0) (s : ℕ) {k : ℕ} (hk : k < m + s) :
+    IsIso (relMap p R (skeletonLT_mono (C := C) (le_top : ((s : ℕ) : ℕ∞) ≤ ⊤)) k) := by
+  have hN : ((s + m : ℕ) + 1 : ℕ∞) ≤ ⊤ := le_top
+  have hid : serreFibrations (𝟙 B) := MorphismProperty.id_mem _ _
+  have h0 (j : ℕ) (hj : j ≤ s + m) : IsIso (relMap p R (skeletonLT_mono (C := C) hN) j) :=
+    (isZero_singularHomology_preimage_skeletonLT hp R hN hj).isIso
+      (isZero_singularHomology_preimage_skeletonLT hid R hN hj) _
+  have h1 := isIso_skeleton_of_lt (C := C) hp hc hz hm s (m + 1)
+  exact isIso_relMap_of_triple p R
+    (skeletonLT_mono (by exact_mod_cast Nat.le_add_right s (m + 1))) (skeletonLT_mono hN) k
     (h0 (k + 1) (by omega)).epi_of_iso (h1 k hk) (h0 k (by omega))
     fun j hj ↦ (h1 j (by omega)).mono_of_iso
 

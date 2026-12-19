@@ -7,6 +7,8 @@ module
 
 public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 public import TauCeti.Topology.Algebra.GroupAction.OrbitTrivialization
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
 
 /-!
 # The orbit map of a transitive action with one local section is a fibre sequence
@@ -30,6 +32,10 @@ embedded onto the stabilizer.
 * `TauCeti.orbitMap_mem_serreFibrations_of_localSection`: then it is a Serre fibration.
 * `TauCeti.isFiberSequence_orbitMap`: then $H \to G \to X$ is a fibre sequence, for an embedding
   of $H$ in $G$ whose image is the stabilizer of $x_0$.
+* `TauCeti.orbitSplittingHomeomorph`: a *global* continuous section $s$ of the orbit map splits
+  the group as a space, $G \cong X \times H$, $g \mapsto (g x_0, i^{-1}(s(g x_0)^{-1} g))$;
+  `TauCeti.orbitSplittingMulEquiv`: then $\pi_N(G, 1) \cong \pi_N(X, x_0) \times \pi_N(H, h_0)$ if
+  $s(x_0) = 1$ and $i(h_0) = 1$.
 
 ## Generality
 
@@ -38,7 +44,11 @@ Hausdorff, and the action need not be transitive as an instance: the hypothesis 
 orbit map is surjective. The instances in the atlas are the unitary groups and the special unitary
 groups over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$ acting on the unit sphere of $K^{n+1}$
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.FirstColumn`); the next ones
-would be the exceptional groups acting on spheres, such as $G_2$ on $S^6$.
+would be the exceptional groups acting on spheres, such as $G_2$ on $S^6$. The splitting asks
+for a global section, as for $SO(4) \to S^3$ and $SO(8) \to S^7$ (the quaternion and octonion
+frames); those two are written in `AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues` with
+TauCeti's first column of $SO(1 + n)$, which is not an orbit map of an action, and are not yet
+instances of this statement.
 
 ## References
 
@@ -147,5 +157,88 @@ theorem isFiberSequence_orbitMap {H : Type v} [TopologicalSpace H] (i : C(H, G))
   range_eq := Set.ext hrange
 
 end FiberSequence
+
+section Splitting
+
+variable {G X H : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
+  [ContinuousMul G] [ContinuousInv G] [ContinuousSMul G X] [TopologicalSpace H] {x₀ : X}
+  {i : C(H, G)} {s : C(X, G)}
+
+omit [ContinuousMul G] [ContinuousInv G] [ContinuousSMul G X] in
+/-- With a section $s$ of the orbit map, $s(g x_0)^{-1} g$ fixes $x_0$, so it lies in the image of
+an embedding onto the stabilizer. -/
+lemma inv_mul_mem_range_of_orbitSection (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀)
+    (hs : ∀ x, s x • x₀ = x) (g : G) : (s (g • x₀))⁻¹ * g ∈ range i := by
+  rw [hrange, mul_smul, inv_smul_eq_iff, hs]
+
+/-- **A global section of the orbit map splits the group as a space**: if $i \colon H \to G$ is
+an embedding onto the stabilizer of $x_0$ and $s \colon X \to G$ a continuous map with
+$s(x) x_0 = x$, then
+$$G \cong X \times H, \qquad g \mapsto (g x_0,\ i^{-1}(s(g x_0)^{-1} g)),$$
+with inverse $(x, h) \mapsto s(x)\, i(h)$. The orbit map need not be assumed surjective: the
+section makes it so. -/
+noncomputable def orbitSplittingHomeomorph (hi : IsEmbedding i)
+    (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x) : G ≃ₜ X × H where
+  toFun g := (g • x₀, hi.toHomeomorph.symm
+    ⟨(s (g • x₀))⁻¹ * g, inv_mul_mem_range_of_orbitSection hrange hs g⟩)
+  invFun y := s y.1 * i y.2
+  left_inv g := by
+    change s (g • x₀) * ((hi.toHomeomorph (hi.toHomeomorph.symm _)) : G) = g
+    rw [Homeomorph.apply_symm_apply, mul_inv_cancel_left]
+  right_inv y := by
+    have h1 : (s y.1 * i y.2) • x₀ = y.1 := by
+      rw [mul_smul, (hrange _).1 (mem_range_self y.2), hs]
+    refine Prod.ext h1 ?_
+    change hi.toHomeomorph.symm _ = y.2
+    rw [Homeomorph.symm_apply_eq]
+    apply Subtype.ext
+    simp only [h1, inv_mul_cancel_left, IsEmbedding.toHomeomorph_apply_coe]
+  continuous_toFun := by
+    have h : Continuous fun g : G ↦ g • x₀ := by fun_prop
+    exact h.prodMk (hi.toHomeomorph.symm.continuous.comp
+      (((s.continuous.comp h).inv.mul continuous_id).subtype_mk _))
+  continuous_invFun := (s.continuous.comp continuous_fst).mul (i.continuous.comp continuous_snd)
+
+/-- The first component of the splitting is the orbit map. -/
+@[simp]
+lemma orbitSplittingHomeomorph_apply_fst (hi : IsEmbedding i)
+    (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x) (g : G) :
+    (orbitSplittingHomeomorph hi hrange hs g).1 = g • x₀ :=
+  rfl
+
+/-- The second component of the splitting is $s(g x_0)^{-1} g$, read in $H$. -/
+lemma apply_orbitSplittingHomeomorph_apply_snd (hi : IsEmbedding i)
+    (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x) (g : G) :
+    i (orbitSplittingHomeomorph hi hrange hs g).2 = (s (g • x₀))⁻¹ * g :=
+  congrArg Subtype.val (hi.toHomeomorph.apply_symm_apply _)
+
+/-- The inverse of the splitting is $(x, h) \mapsto s(x)\, i(h)$. -/
+@[simp]
+lemma orbitSplittingHomeomorph_symm_apply (hi : IsEmbedding i)
+    (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x) (y : X × H) :
+    (orbitSplittingHomeomorph hi hrange hs).symm y = s y.1 * i y.2 :=
+  rfl
+
+/-- If $s(x_0) = 1$, the splitting sends $1$ to $(x_0, h_0)$, for $i(h_0) = 1$. -/
+lemma orbitSplittingHomeomorph_one (hi : IsEmbedding i)
+    (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x) (hs₀ : s x₀ = 1)
+    {h₀ : H} (hh₀ : i h₀ = 1) : orbitSplittingHomeomorph hi hrange hs 1 = (x₀, h₀) := by
+  have h : (orbitSplittingHomeomorph hi hrange hs).symm (x₀, h₀) = 1 := by
+    rw [orbitSplittingHomeomorph_symm_apply, hs₀, hh₀, one_mul]
+  rw [← h, Homeomorph.apply_symm_apply]
+
+/-- **The homotopy groups of a split group**: with a global section $s$ of the orbit map,
+$s(x_0) = 1$ and $i(h_0) = 1$,
+$$\pi_N(G, 1) \cong \pi_N(X, x_0) \times \pi_N(H, h_0)$$
+as groups, for a nonempty index type $N$ of the cube: the splitting
+(`orbitSplittingHomeomorph`) followed by the homotopy groups of a product. -/
+noncomputable def orbitSplittingMulEquiv (N : Type*) [DecidableEq N] [Nonempty N]
+    (hi : IsEmbedding i) (hrange : ∀ g, g ∈ range i ↔ g • x₀ = x₀) (hs : ∀ x, s x • x₀ = x)
+    (hs₀ : s x₀ = 1) {h₀ : H} (hh₀ : i h₀ = 1) :
+    HomotopyGroup N G 1 ≃* HomotopyGroup N X x₀ × HomotopyGroup N H h₀ :=
+  (HomotopyGroup.homeomorphMulEquivOfEq (orbitSplittingHomeomorph hi hrange hs)
+    (orbitSplittingHomeomorph_one hi hrange hs hs₀ hh₀)).trans (HomotopyGroup.prodMulEquiv _ _)
+
+end Splitting
 
 end TauCeti

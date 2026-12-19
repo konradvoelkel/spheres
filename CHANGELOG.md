@@ -3,6 +3,27 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the first packages of wave 3, merged from five sessions
+
+No new proof: 134 as before. 3,450 statements (3,448), 32 items without a statement (33), 5 open values counted apart.
+
+- **The boundary of a generator (L).** For $SO(m) \to SO(m+1) \to S^m$ with $m \geq 3$ the boundary of a generator of $\pi_m(S^m)$ is the
+  image of a generator of $\pi_{m-1}(S^{m-1})$ under the characteristic map: the cone loop of a generator is a generator (TauCeti's Hurewicz
+  criterion). And a global section of an orbit map splits the group, $G \cong X \times H$, with its homotopy groups; $SO(4)$ and $SO(8)$ as
+  instances are not done.
+- **The second stem, step (a2), for one cell (C).** For a CW complex with one cell above the base point the kernel of the homology suspension
+  $H_{2m+2}(\Omega X) \to H_{2m+3}(X, b)$ is spanned by the products with the loop of the cell; the core holds for any number of cells.
+  Several cells, the fibre conditions, the CW model and the spherical classes are still missing; route (a) stays at 3,000 to 4,500 lines.
+- **The lift and the splitting in the weights $4, 8, 12, \dots$ (E).** The map $S^{(2k+2)\sigma} \to S^{2k+1}$ and its lift exist for every
+  $k$, with order two for odd $k$; the splitting in weight 4 is now the case $k = 1$. No new value: for the sphere in weight $4j$ one hypothesis
+  needs a torsion statement that is not in Lean.
+- **Two new statements (M).** `pi_6_4_of_s_3_2_three_part` in the narrow reading of "completed at $p$" (both sides tensored with
+  $\mathbb{Z}_p$, only for a finite $p$-group as value; decision 32, one commit to undo), and `afh_rational_vanishing_above_weight` for
+  $a \geq b + 2$. Neither is proved.
+- **$\eta$-periodic homotopy against the colimit along $\eta$ (K).** A map from the $\eta$-periodic homotopy sheaf to the colimit of
+  $\pi_{s+j,w+j}(\mathbb{1})$ along $\eta$ on $SH(S)$; that it is an isomorphism is not proved (cofinality, a medium package). A design note for
+  $C_2$-spectra (K4) and the lemma that a right adjoint keeps complete objects complete.
+
 ## 2026-12-18 — Lean: wave 2 after its reviews, and the covering SU(4) → SO(6) on homotopy
 
 134 proved statements (133 before), 3,448 statements (3,447), 33 items without a statement (34), 5 open values counted apart.

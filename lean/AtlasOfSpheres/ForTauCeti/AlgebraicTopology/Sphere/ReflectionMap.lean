@@ -20,7 +20,9 @@ sends $x$ to the image of $u$ under the reflection in the hyperplane orthogonal 
 first column of the characteristic map $x \mapsto r_x r_w$ of the bundle $SO(m+1) \to S^m$ (for
 $w$ orthogonal to $u = e_0$). Classically its degree is therefore the boundary map
 $\pi_m(S^m) \to \pi_{m-1}(SO(m))$ followed by $\pi_{m-1}(SO(m)) \to \pi_{m-1}(S^{m-1})$, on
-generators; that step needs the boundary of a generator and is not proved in this file. This file
+generators; that step, the boundary of a generator, is
+`TauCeti.exists_generators_boundary_eq_map_characteristicMap`, in the file on the characteristic
+map of $SO(m)$. This file
 shows that the degree of $g$ is $1 + (-1)^m$ up to the choice of generators: $\pm 2$ for even $m$
 and $0$ for odd $m$.
 

@@ -350,6 +350,28 @@ def test_localized_items_elsewhere_stay_unstated() -> None:
     )
 
 
+def test_unstable_motivic_items_completed_at_a_prime_are_read_narrowly() -> (
+    None
+):
+    """Decision 32 (open): an item of the motivic unstable atlas completed at p tensors cell and value with ℤ_[p],
+    and only for a value that is a finite p-group: then it says what the p-primary part is, and nothing about a
+    completion of the sheaf. The doc comment says so."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    b = {x.key: x for x in blocks}["pi_6_4_of_s_3_2_three_part"]
+    assert b.statement == (
+        "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k 3 2) 6 4) ℤ_[3]) "
+        "(AbSheaf.tensor (AbSheaf.const k (ZMod 3)) ℤ_[3])"
+    )
+    assert "narrow reading" in b.doc and "decision 32" in b.doc
+    c = ctx()
+    c.loc, c.tensor = ("completion", 3), True
+    for plain in ("Z/3", "0", "Z/9 + Z/3"):
+        assert LT._iso_tensor("F", T.parse(plain, DOM.voc), "sheaf", c)
+    for plain in ("Z", "Z/6", "Z/3 . Z/3", "Z_3"):
+        with pytest.raises(LT.Unexpressible, match="finite 3-group"):
+            LT._iso_tensor("F", T.parse(plain, DOM.voc), "sheaf", c)
+
+
 def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     None
 ):
@@ -418,13 +440,25 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     assert rule.binders.endswith(
         "(s w : ℤ) (S_k : SphereCompletion k 2) (S_ℂ : SphereCompletion ℂ 2)"
     )
-    # not at 2 and η, not with a symbol in the value, not an unstable item
+    # not at 2 and η, not with a symbol in the value (an unstable item: the narrow reading, test above)
     sk = {s.key: s for s in skipped}
     assert sk["bbx_alg_closed_eta_from_c"].category == "localized"
     assert sk["ormsby_padic_stem_minus_two"].category == "localized"
-    assert sk["pi_6_4_of_s_3_2_three_part"].category == "localized"
-    # a sheaf of sets or of groups has no rationalization
-    assert sk["afh_rational_vanishing_above_weight"].category == "localized"
+    # a sheaf of sets or of groups has no rationalization: a vanishing rule is stated where its cells are sheaves of
+    # abelian groups, under its own key, and the rest stays without a statement, as the cells of a table
+    assert "afh_rational_vanishing_above_weight" not in sk
+    rest = sk["afh_rational_vanishing_above_weight.a_le_b_plus_1"]
+    assert (rest.item, rest.category) == (
+        "afh_rational_vanishing_above_weight",
+        "localized",
+    )
+    part = by["afh_rational_vanishing_above_weight.a_ge_b_plus_2"]
+    assert part.item == "afh_rational_vanishing_above_weight"
+    assert "∧ a ≥ b + 2)" in part.binders
+    assert part.statement == (
+        "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) ℚ) (ZeroSheaf k)"
+    )
+    assert "Stated for a ≥ b + 2 only" in part.doc
 
 
 def test_exceptional_groups_with_a_definition_are_stated() -> None:
