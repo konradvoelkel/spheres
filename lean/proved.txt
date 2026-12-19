@@ -53,6 +53,8 @@ gm_pi_1_1
 heller_ormsby_rational_c2_zero
 hopf_edge_suspension_iso
 hopf_splitting_s4_s8
+kachi_mimura_1999_three_primary.n2_i3
+kachi_mimura_1999_three_primary.n2_i4
 kervaire_1960_so.n3_i2
 kervaire_1960_so.n3_i3
 kervaire_1960_so.n3_i4
@@ -60,6 +62,10 @@ kervaire_1960_so.n4_i3
 kervaire_1960_so.n4_i4
 kervaire_1960_so.n5_i4
 kervaire_1960_so.n6_i5
+mimura_1967_exceptional.n2_i1
+mimura_1967_exceptional.n2_i2
+mimura_1967_exceptional.n2_i3
+mimura_1967_exceptional.n2_i4
 mimura_1967_so.n7_i2
 mimura_1967_so.n7_i3
 mimura_1967_so.n7_i4
