@@ -97,6 +97,7 @@ import AtlasOfSpheres.Theory.Motivic.LaurentUnits
 import AtlasOfSpheres.Theory.Motivic.GmLaurent
 import AtlasOfSpheres.Theory.Motivic.MotivicGm
 import AtlasOfSpheres.Theory.Motivic.MotivicGmValues
+import AtlasOfSpheres.Theory.Motivic.GmSmash
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorSymbols
 import AtlasOfSpheres.Theory.MilnorWitt.CodimOnePoints
 import AtlasOfSpheres.Theory.MilnorWitt.SmFlatSite
