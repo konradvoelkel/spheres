@@ -43,8 +43,9 @@ Any topological group acting continuously on any topological space; nothing is a
 Hausdorff, and the action need not be transitive as an instance: the hypothesis is that the one
 orbit map is surjective. The instances in the atlas are the unitary groups and the special unitary
 groups over $\mathbb{R}$, $\mathbb{C}$, $\mathbb{H}$ acting on the unit sphere of $K^{n+1}$
-(`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.FirstColumn`); the next ones
-would be the exceptional groups acting on spheres, such as $G_2$ on $S^6$. The splitting asks
+(`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.UnitaryGroup.FirstColumn`); $G_2$ acting on
+$S^6$ uses it with transitivity and the local section as hypotheses
+(`AtlasOfSpheres.Theory.Groups.G2Sphere`), which are not proved. The splitting asks
 for a global section, as for $SO(4) \to S^3$ and $SO(8) \to S^7$ (the quaternion and octonion
 frames); those two are instances of this statement in
 `AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues`, for the action of $SO(1 + n)$ on $S^n$ by
