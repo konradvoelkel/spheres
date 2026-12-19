@@ -254,7 +254,12 @@ theorem quaternionMat_mul_transpose (x : Fin 4 → ℝ) (h : ∑ i, x i ^ 2 = 1)
   rw [Fin.sum_univ_four] at h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [quaternionMat, Fin.isValue, transpose_of, Fin.zero_eta, Matrix.mul_apply, of_apply, cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg, neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const, Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, Finset.sum_neg_distrib, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val, Fin.reduceEq, one_ne_zero] <;>
+    simp only [quaternionMat, Fin.isValue, transpose_of, Fin.zero_eta, Matrix.mul_apply, of_apply,
+        cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
+        neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
+        Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one,
+        Finset.sum_neg_distrib, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne,
+        Fin.reduceFinMk, cons_val, Fin.reduceEq, one_ne_zero] <;>
       first | ring1 | linear_combination h
 
 /-- The frame of `S³` by multiplication. -/
@@ -264,7 +269,9 @@ def quaternionSection : ColumnSection 3 where
     have h : Continuous fun x : ColSphere 3 ↦ x.val.ofLp :=
       (PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal
     refine continuous_matrix fun i j ↦ ?_
-    fin_cases i <;> fin_cases j <;> simp only [quaternionMat, Nat.reduceAdd, Fin.isValue, Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one, cons_val_one, continuous_fun_neg_iff, Fin.reduceFinMk, cons_val] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp only [quaternionMat, Nat.reduceAdd, Fin.isValue,
+        Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one,
+        cons_val_one, continuous_fun_neg_iff, Fin.reduceFinMk, cons_val] <;> fun_prop
   mul_transpose x := quaternionMat_mul_transpose _ (sum_sq_colSphere x)
   col_zero x := by ext i; fin_cases i <;> rfl
   mat_one := by
@@ -289,7 +296,12 @@ theorem octonionMat_mul_transpose (x : Fin 8 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
   rw [Fin.sum_univ_eight] at h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [octonionMat, Fin.isValue, transpose_of, Fin.zero_eta, Matrix.mul_apply, of_apply, cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg, neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const, Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val, Finset.sum_neg_distrib, Fin.reduceEq, one_ne_zero] <;> first | ring1 | linear_combination h
+    simp only [octonionMat, Fin.isValue, transpose_of, Fin.zero_eta, Matrix.mul_apply, of_apply,
+        cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
+        neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
+        Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, ne_eq, zero_ne_one,
+        not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val, Finset.sum_neg_distrib,
+        Fin.reduceEq, one_ne_zero] <;> first | ring1 | linear_combination h
 
 /-- The frame of `S⁷` by multiplication. -/
 def octonionSection : ColumnSection 7 where
@@ -298,7 +310,9 @@ def octonionSection : ColumnSection 7 where
     have h : Continuous fun x : ColSphere 7 ↦ x.val.ofLp :=
       (PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal
     refine continuous_matrix fun i j ↦ ?_
-    fin_cases i <;> fin_cases j <;> simp only [octonionMat, Nat.reduceAdd, Fin.isValue, Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one, cons_val_one, continuous_fun_neg_iff, Fin.reduceFinMk, cons_val] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp only [octonionMat, Nat.reduceAdd, Fin.isValue,
+        Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one,
+        cons_val_one, continuous_fun_neg_iff, Fin.reduceFinMk, cons_val] <;> fun_prop
   mul_transpose x := octonionMat_mul_transpose _ (sum_sq_colSphere x)
   col_zero x := by ext i; fin_cases i <;> rfl
   mat_one := by

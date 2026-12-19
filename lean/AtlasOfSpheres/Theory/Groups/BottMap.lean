@@ -198,9 +198,17 @@ lemma projS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
   · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
       vec, Complex.mul_conj, Complex.normSq_eq_norm_sq]
     linear_combination (-1 / 2 : ℂ) * h'
-  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re, conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq, ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul, ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.zero_eta, Fin.mk_one, of_apply, cons_val', cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
+  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re,
+      conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq,
+      ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul,
+      ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.zero_eta, Fin.mk_one, of_apply, cons_val',
+      cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
     refine Complex.ext ?_ ?_ <;> simp
-  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re, conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq, ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul, ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.mk_one, Fin.zero_eta, of_apply, cons_val', cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
+  · simp only [projS, Nat.reduceAdd, Fin.isValue, hopfPt_apply, coe_hopfSphere2_apply, mul_re,
+      conj_re, conj_im, mul_neg, sub_neg_eq_add, mul_im, Equiv.swap_apply_def, Fin.reduceEq,
+      ↓dreduceIte, cons_val_zero, ofReal_sub, ofReal_pow, one_ne_zero, cons_val_one, ofReal_mul,
+      ofReal_ofNat, ofReal_add, cons_val, ofReal_neg, Fin.mk_one, Fin.zero_eta, of_apply, cons_val',
+      cons_val_fin_one, proj, vec, vecMulVec_apply, Pi.star_apply, RCLike.star_def]
     refine Complex.ext ?_ ?_ <;> simp <;> ring
   · simp [projS, proj, vecMulVec_apply, hopfPt_apply, coe_hopfSphere2_apply, Equiv.swap_apply_def,
       vec, Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -219,7 +227,9 @@ lemma continuous_projS : Continuous projS := by
   have h1 := hc 1
   have h2 := hc 2
   refine continuous_matrix fun i j ↦ ?_
-  fin_cases i <;> fin_cases j <;> simp only [projS] <;> simp only [Nat.reduceAdd, Fin.isValue, Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one, cons_val_one] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp only [projS] <;> simp only [Nat.reduceAdd, Fin.isValue,
+      Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one,
+      cons_val_one] <;> fun_prop
 
 lemma rotP_projS_mul_mem (x : Sphere 2) {u : ℂ} (hu : u * conj u = 1) :
     rotP (projS x) u * rotP (proj (vec v₀)) (conj u) ∈ specialUnitaryGroup (Fin 2) ℂ := by
@@ -252,7 +262,8 @@ lemma rotP_proj_v₀ (u : ℂ) : rotP (proj (vec v₀)) u = !![u, 0; 0, 1] := by
   fin_cases i <;> fin_cases j <;> simp [rotP, proj_apply, vec_v₀]
 
 lemma bottS_apply_one (p : Sphere 2 × I) :
-    (bottS p).val 0 1 = (e p.2 - 1) * (((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) * Complex.I) / 2 ∧
+    (bottS p).val 0 1 = (e p.2 - 1) * (((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) *
+        Complex.I) / 2 ∧
     (bottS p).val 1 1 = 1 + (e p.2 - 1) * (1 - ((p.1.val 2 : ℝ) : ℂ)) / 2 := by
   have h : (bottS p).val = rotP (projS p.1) (e p.2) * !![conj (e p.2), 0; 0, 1] := by
     rw [← rotP_proj_v₀]; rfl
@@ -266,7 +277,9 @@ lemma e_eq_e_iff {t t' : ℝ} : e t = e t' ↔ ∃ k : ℤ, t = t' + k := by
   · rintro ⟨k, hk⟩
     refine ⟨k, ?_⟩
     have h := congrArg Complex.im hk
-    simp only [ofReal_mul, ofReal_ofNat, mul_im, mul_re, re_ofNat, ofReal_re, im_ofNat, ofReal_im, mul_zero, sub_zero, zero_mul, add_zero, I_im, mul_one, I_re, add_im, intCast_re, intCast_im, sub_self] at h
+    simp only [ofReal_mul, ofReal_ofNat, mul_im, mul_re, re_ofNat, ofReal_re, im_ofNat, ofReal_im,
+        mul_zero, sub_zero, zero_mul, add_zero, I_im, mul_one, I_re, add_im, intCast_re, intCast_im,
+        sub_self] at h
     have h2 : 2 * Real.pi * (t - (t' + k)) = 0 := by linarith
     have h3 : t - (t' + k) = 0 := by
       rcases mul_eq_zero.1 h2 with h4 | h4
@@ -312,13 +325,16 @@ lemma su_two_entries (A : SU 2) : A.val 0 0 = conj (A.val 1 1) ∧ A.val 1 0 = -
   have h1 : star A.val * A.val = 1 := Unitary.star_mul_self_of_mem hU
   have h2 : A.val * star A.val = 1 := Unitary.mul_star_self_of_mem hU
   have h3 : star A.val = adjugate A.val := by
-    calc star A.val = (adjugate A.val * A.val) * star A.val := by rw [adjugate_mul, hdet, one_smul, one_mul]
+    calc star A.val = (adjugate A.val * A.val) * star A.val := by rw [adjugate_mul, hdet, one_smul,
+        one_mul]
       _ = adjugate A.val := by rw [Matrix.mul_assoc, h2, Matrix.mul_one]
   rw [adjugate_fin_two] at h3
   have h00 := congrFun (congrFun h3 0) 0
   have h01 := congrFun (congrFun h3 0) 1
   have h11 := congrFun (congrFun h1 1) 1
-  simp only [Fin.isValue, star_apply, RCLike.star_def, of_apply, cons_val', cons_val_zero, cons_val_fin_one, cons_val_one, Matrix.mul_apply, Fin.sum_univ_two, one_apply_eq] at h00 h01 h11
+  simp only [Fin.isValue, star_apply, RCLike.star_def, of_apply, cons_val', cons_val_zero,
+      cons_val_fin_one, cons_val_one, Matrix.mul_apply, Fin.sum_univ_two,
+      one_apply_eq] at h00 h01 h11
   refine ⟨?_, ?_, ?_⟩
   · rw [← h00, Complex.conj_conj]
   · have h := congrArg conj h01
@@ -326,7 +342,8 @@ lemma su_two_entries (A : SU 2) : A.val 0 0 = conj (A.val 1 1) ∧ A.val 1 0 = -
   · rw [← Complex.normSq_eq_conj_mul_self, ← Complex.normSq_eq_conj_mul_self] at h11
     exact_mod_cast h11
 
-lemma su_two_ext {A B : SU 2} (h0 : A.val 0 1 = B.val 0 1) (h1 : A.val 1 1 = B.val 1 1) : A = B := by
+lemma su_two_ext {A B : SU 2} (h0 : A.val 0 1 = B.val 0 1) (h1 : A.val 1 1 = B.val 1 1) :
+    A = B := by
   obtain ⟨a0, a1, -⟩ := su_two_entries A
   obtain ⟨b0, b1, -⟩ := su_two_entries B
   refine Subtype.ext ?_
@@ -416,10 +433,14 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   -- the suspension coordinates agree
   have ht : p.2 = q.2 := by
     obtain ⟨k, hk⟩ := e_eq_e_iff.1 hu
-    have hp0 : (0 : ℝ) < p.2 := lt_of_le_of_ne p.2.property.1 fun h' ↦ hp (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hp1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.property.2 fun h' ↦ hp (Or.inr (Or.inr (Subtype.ext h')))
-    have hq0 : (0 : ℝ) < q.2 := lt_of_le_of_ne q.2.property.1 fun h' ↦ hq (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hq1 : (q.2 : ℝ) < 1 := lt_of_le_of_ne q.2.property.2 fun h' ↦ hq (Or.inr (Or.inr (Subtype.ext h')))
+    have hp0 : (0 : ℝ) < p.2 := lt_of_le_of_ne p.2.property.1 fun h' ↦
+        hp (Or.inr (Or.inl (Subtype.ext h'.symm)))
+    have hp1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.property.2 fun h' ↦
+        hp (Or.inr (Or.inr (Subtype.ext h')))
+    have hq0 : (0 : ℝ) < q.2 := lt_of_le_of_ne q.2.property.1 fun h' ↦
+        hq (Or.inr (Or.inl (Subtype.ext h'.symm)))
+    have hq1 : (q.2 : ℝ) < 1 := lt_of_le_of_ne q.2.property.2 fun h' ↦
+        hq (Or.inr (Or.inr (Subtype.ext h')))
     have hk1 : (k : ℝ) < 1 := by linarith
     have hk2 : (-1 : ℝ) < k := by linarith
     have hk1' : k < 1 := by exact_mod_cast hk1
@@ -516,7 +537,8 @@ lemma bottS_surjective : Function.Surjective bottS := by
       field_simp
       ring
     simpa using h3
-  refine ⟨(⟨!₂[z.im, z.re, 1 - N / (1 - d.re)], mem_sphere_zero_iff_norm.2 hx⟩, t), su_two_ext ?_ ?_⟩
+  refine ⟨(⟨!₂[z.im, z.re, 1 - N / (1 - d.re)], mem_sphere_zero_iff_norm.2 hx⟩, t),
+      su_two_ext ?_ ?_⟩
   · rw [(bottS_apply_one _).1]
     simp only [ht]
     have h7 : (u - 1) * z = 2 * c := by
@@ -574,7 +596,8 @@ lemma blk_mul (M M' : Matrix (Fin 2) (Fin 2) ℂ) : blk (M * M') = blk M * blk M
   ext i j
   fin_cases i <;> fin_cases j <;> simp [blk, Matrix.mul_apply, Fin.sum_univ_succ]
 
-lemma coe_suBlock_two (B : SU 2) : ((suBlock 2 B : SU 3) : Matrix (Fin 3) (Fin 3) ℂ) = blk B.val := by
+lemma coe_suBlock_two (B : SU 2) :
+    ((suBlock 2 B : SU 3) : Matrix (Fin 3) (Fin 3) ℂ) = blk B.val := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 

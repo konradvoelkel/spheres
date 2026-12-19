@@ -17,8 +17,9 @@ The atlas map `spin_cover_sp` exists between two pairs of groups. `SpinCover.map
 * `SpinFive.rotSO : Sp(2) → SO(5)` (`SpinFive.lean`).
 
 `spinCoverSp n m i h` is the induced homomorphism `πᵢ(Sp(n)) → πᵢ(SO(m))`, and it is bijective for
-`i ≥ 2` (`spinCoverSp_bijective`), because a covering map induces isomorphisms on the higher homotopy
-groups (TauCeti, `HomotopyGroup.map_bijective`). This proves the map rule `spin_cover_sp_iso`.
+`i ≥ 2` (`spinCoverSp_bijective`), because a covering map induces isomorphisms on the higher
+homotopy groups (TauCeti, `HomotopyGroup.map_bijective`). This proves the map rule
+`spin_cover_sp_iso`.
 
 ## References
 
@@ -40,14 +41,16 @@ theorem entry_mem (A : CompactSp 1) : A.val 0 0 ∈ unitary ℍ[ℝ] := by
     rw [Unitary.star_mul_self_of_mem A.property]
   have h2 : (A.val * star A.val) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
     rw [Unitary.mul_star_self_of_mem A.property]
-  simp only [Fin.isValue, Matrix.mul_apply, Finset.univ_unique, Fin.default_eq_zero, star_apply, Finset.sum_singleton, one_apply_eq] at h1 h2
+  simp only [Fin.isValue, Matrix.mul_apply, Finset.univ_unique, Fin.default_eq_zero, star_apply,
+      Finset.sum_singleton, one_apply_eq] at h1 h2
   exact Unitary.mem_iff.2 ⟨h1, h2⟩
 
 /-- A unit quaternion, as a `1 × 1` matrix of `Sp(1)`. -/
 theorem of_mem (q : unitary ℍ[ℝ]) :
     (Matrix.of fun _ _ : Fin 1 ↦ (q : ℍ[ℝ])) ∈ unitary (Matrix (Fin 1) (Fin 1) ℍ[ℝ]) := by
   refine Unitary.mem_iff.2 ⟨?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Unitary.star_mul_self_of_mem q.property, Unitary.mul_star_self_of_mem q.property]
+    simp [Matrix.mul_apply, Unitary.star_mul_self_of_mem q.property,
+        Unitary.mul_star_self_of_mem q.property]
 
 /-- `Sp(1)` is the group of unit quaternions. -/
 def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
@@ -129,8 +132,8 @@ end AtlasOfSpheres.SpinCover
 
 namespace AtlasOfSpheres
 
-/-- The map of `πᵢ` induced by the spin covering `Sp(n) → SO(m)`, for `(n, m) = (1, 3)` and `(2, 5)`,
-a homomorphism of the additive groups. -/
+/-- The map of `πᵢ` induced by the spin covering `Sp(n) → SO(m)`, for `(n, m) = (1, 3)` and
+`(2, 5)`, a homomorphism of the additive groups. -/
 def spinCoverSp (n m i : ℕ) [NeZero i] (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) :
     Additive (CompactSpPi n i) →+ Additive (SOPi m i) :=
   (HomotopyGroup.mapHom (N := Fin i) (SpinCover.map n m h) (SpinCover.map_one' n m h)).toAdditive

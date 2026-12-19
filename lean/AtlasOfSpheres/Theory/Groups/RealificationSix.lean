@@ -8,8 +8,8 @@ import TauCeti.Analysis.Matrix.UnitaryGroup.Connected
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-A matrix of `SU(3)` acts on `ℂ³ = ℝ⁶` by a rotation (`RealSix.realSO`; orthogonal because it preserves
-the norm, of determinant one because `SU(3)` is connected). On the other side the covering
+A matrix of `SU(3)` acts on `ℂ³ = ℝ⁶` by a rotation (`RealSix.realSO`; orthogonal because it
+preserves the norm, of determinant one because `SU(3)` is connected). On the other side the covering
 `Sp(2) → SO(5)` of `SpinFive.lean` sends `diag(1, a)`, `a` a unit quaternion, to the rotation
 `diag(1, q ↦ q ā)` of `ℝ ⊕ ℍ`. Right multiplication by `ā` is complex linear for the left
 multiplication by `i`, so on `ℍ = ℂ ⊕ ℂ j` it is a matrix `ψ(a)` of `SU(2)` (`RealSix.psi`), and the
@@ -22,10 +22,10 @@ in their range of connectivity and a covering); the second passes through `π₄
 (`BottMap.lean`). So **`π₄(SO(6)) = 0`** (`RealSix.subsingleton_soPi_six_four`), and `π₄(SO(n)) = 0`
 for `n ≥ 6` by the stabilization (`soPi_degree_four`).
 
-One degree up, the first composite is still onto `π₅(SO(5))` and the second passes through the zero map
-`π₅(SU(2)) → π₅(SU(3))`, so `π₅(SO(5)) → π₅(SO(6))` is zero (`RealSix.map_soBlock_five`). By the exact
-sequence of `SO(5) → SO(6) → S⁵` (TauCeti), `π₅(SO(6))` is the kernel of `π₅(S⁵) → π₄(SO(5)) ≅ ℤ/2`:
-**`π₅(SO(6)) ≅ ℤ`** (`RealSix.nonempty_soPi_six_five`).
+One degree up, the first composite is still onto `π₅(SO(5))` and the second passes through the zero
+map `π₅(SU(2)) → π₅(SU(3))`, so `π₅(SO(5)) → π₅(SO(6))` is zero (`RealSix.map_soBlock_five`). By the
+exact sequence of `SO(5) → SO(6) → S⁵` (TauCeti), `π₅(SO(6))` is the kernel of
+`π₅(S⁵) → π₄(SO(5)) ≅ ℤ/2`: **`π₅(SO(6)) ≅ ℤ`** (`RealSix.nonempty_soPi_six_five`).
 
 ## References
 
@@ -123,7 +123,8 @@ theorem continuous_toReal : Continuous toReal := by
 
 theorem continuous_real : Continuous real := by
   refine continuous_matrix fun a b ↦ ?_
-  have h : Continuous fun A : Matrix (Fin 3) (Fin 3) ℂ ↦ toReal (A *ᵥ toComplex (Pi.single b 1)) a :=
+  have h : Continuous fun A : Matrix (Fin 3) (Fin 3) ℂ ↦
+      toReal (A *ᵥ toComplex (Pi.single b 1)) a :=
     (continuous_apply a).comp (continuous_toReal.comp
       (Continuous.matrix_mulVec continuous_id continuous_const))
   exact h.congr fun A ↦ (real_apply A a b).symm
@@ -170,7 +171,8 @@ def psiMat (a : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![⟨a.re, -a.imI⟩, ⟨a.imJ, -a.imK⟩; ⟨-a.imJ, -a.imK⟩, ⟨a.re, a.imI⟩]
 
 theorem normSq_entry (A : CompactSp 1) :
-    (A.val 0 0).re * (A.val 0 0).re + (A.val 0 0).imI * (A.val 0 0).imI + (A.val 0 0).imJ * (A.val 0 0).imJ +
+    (A.val 0 0).re * (A.val 0 0).re + (A.val 0 0).imI * (A.val 0 0).imI + (A.val 0 0).imJ *
+        (A.val 0 0).imJ +
       (A.val 0 0).imK * (A.val 0 0).imK = 1 := by
   have h : (star A.val * A.val) 0 0 = (1 : Matrix (Fin 1) (Fin 1) ℍ[ℝ]) 0 0 := by
     rw [Unitary.star_mul_self_of_mem A.property]
