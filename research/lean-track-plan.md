@@ -29,16 +29,16 @@ may fail).
 | `C₂` stable | 237 | 30 |
 | `C₂` unstable | 6 | 6 |
 | motivic stable | 136 | 0 |
-| motivic unstable | 56 | 4 |
+| motivic unstable | 57 | 4 |
 | `η`-periodic | 9 | 0 |
 | étale | 1 | 0 |
 | maps between the atlases | 41 | 20 |
-| **all** | **3,451** | **134** |
+| **all** | **3,452** | **134** |
 <!-- numbers:lean-by-atlas:end -->
 
 <!--n:lean.missing-->31<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,317<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,318<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 
@@ -232,8 +232,8 @@ about `G₂ → Spin(7)` (it waits for L5).
 | L0 | The classical groups over `ℝ`, `ℂ`, `ℍ` at once: one block embedding, one map "last column", one fibration over the sphere, one connectivity theorem, one stable group; `SO`, `SU`, `Sp` are its three instances. **Done 2026-12-18**: the fibration by the *first* column (its fibre is the block `diag(1, B)`), for a normed division `ℝ`-algebra `K` with `ā a = ‖a‖²` (`StarNormSqClass`); the fibrations of `U(n+1)` and `SU(n+1)` are fibre sequences of A5, by the orbit map of a continuous action with a local section (`TauCeti.isFiberSequence_orbitMap`, which is the start of L3); no statement changed | `ClassicalGroupsEval.lean` is already written over a division algebra `K` with coordinates; the rest follows it. First question: does the raised TauCeti have the three connectivity theorems as one? | A1, A2 | replaces three copies | M |
 | L1 | The characteristic map: in the sequence of `SO(n) → SO(n+1) → Sⁿ` the boundary of the generator is the class of `x ↦ r_x r_b`, and its image on `S^{n−1}` has degree `1 + (−1)ⁿ`. **Done 2026-12-18** (2 P): for every `n` and every degree the boundary of the cone loop is the class of the characteristic map (`boundaryOf_refl_coneGenLoop`; written over `ℝ`, `ℂ`, `ℍ`, but the review found that over `ℂ` and `ℍ` the cone loop and the map are null-homotopic, so the statement has content over `ℝ` only, and the characteristic maps `S^{2n} → U(n)`, `S^{4n+2} → Sp(n)` are not these: decision 31); over `ℝ` its first column `x ↦ r_x(e₀)` has degree `1 + (−1)ᵐ`, stated with two generators (the sign between two base points is not proved); from the two, `π₅(SO(n)) = 0` for `n ≥ 7`. Not proved: that the cone loop of a generator is a generator (about 60 lines, stated in the lane's note), so the kernel of `π_{n−1}(SO(n)) → π_{n−1}(SO(n+1))` is not yet tied to the stable group in every degree; the case of the circle. `BottMap.lean` and `RealificationSix.lean` are on the fibre sequences of A5 | every `n`; the route found for `π₅(SO(7))` is the case `n = 6` | L0, A5 | `π₅(SO(7))`, `π₅(SO(9))`: 2 P; for every `n` it ties `π_{n−1}(SO(n))` to the stable group | M |
 | L2 | Coverings of groups: a surjective open homomorphism of topological groups with discrete kernel is a covering (to look up in mathlib first); `Sp(1) → SO(3)`, `Sp(2) → SO(5)` restated through it, `SU(4) → SO(6)` new, on the real form of `Λ²ℂ⁴`. **Done 2026-12-18** on the Lean side: mathlib has the theorem for a quotient map; new is the form for a compact group and a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`); `SU(4) → SO(6)` is a homomorphism onto with kernel inside `±1`, a covering, bijective on `πᵢ` for `i ≥ 2` (`Theory/Groups/SpinSix.lean`, `spinCoverSU_bijective`). The generated statement of `spin_cover_su_iso` is not written yet (G1, the session of lane G); its proof is then one line | topological groups | L0 | `spin_cover_su_iso`: 1 S (with G1), 1 P, both after the generator | M |
-| L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) |
-| L4 | Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean (decision 9) | pure algebra; **independent of everything, any free session can take it** | | the definitions of `E₇`, `E₈` no longer rest on a numerical test | M to L |
+| L3 | Orbit maps: a compact group acting transitively on a sphere with a local section gives a fibration with the stabilizer as fibre. Then `G₂` on `S⁶ ⊂ Im 𝕆` with stabilizer `SU(3)` | any compact group and stabilizer; the classical groups are instances | L0, A5 | `π₁` to `π₄` of `G₂`: 6 P, the first of the exceptional atlas; checks the definition of `G₂` (decision 8) | M to L (the stabilizer is the work) | **2026-12-19**: the splitting by a global section (`SO(4)`, `SO(8)` its instances), and the fibre sequence `Stab → G₂ → S⁶` without hypotheses (`G2Sphere.lean`: transitivity and a local section from explicit automorphisms of the octonions). Open: the stabilizer is `SU(3)` (300 to 400 lines), then `π₁` to `π₄` of `G₂`.
+| L4 | Yokota's Lemma 4.1.1 and the Jacobi identity of `𝔢₈` in Lean (decision 9) | pure algebra; **independent of everything, any free session can take it** | | the definitions of `E₇`, `E₈` no longer rest on a numerical test. **Lemma 4.1.1 done 2026-12-19** (in general, by weights and the associativity of the trace form; `E₇` no longer rests on the test); the Jacobi identity of `𝔢₈` is open, about two packages (the derivation property of `R × S` needs `(X × X) × (X × X) = det X · X` and its polarization) | M to L |
 | L5 | `Spin(9)` in `F₄` (the stabilizer of a point of the octonionic plane), `G₂` in `Spin(7)` | | L3 | 2 S | L, parked |
 | L6 | Bott periodicity of `U` | | a theory nobody has in Lean | 2 rules, 10 cells | parked until TauCeti moves there |
 
@@ -334,6 +334,10 @@ Everything else is independent.
   the CW model of (a2) and its transfer; the session of lane U takes L4 (Yokota's Lemma 4.1.1, the Jacobi identity of `𝔢₈`); lane G decision 36 in
   Lean (the definition, the cell `a = b + 1`, the comparison with `F ⊗ ℚ = 0`); lane K the start of K4 on decision 34 (the common layer of spectra,
   `SH(S)` its first instance, `C₂`-spaces on the orbit category and `SH(C₂)` the second).
+  **Merged, pushed and deployed the same day, at Konrad's word**: the `G₂` fibre sequence without hypotheses; (a2) for every `(m+1)`-connected
+  space (route (a) has 1,750 to 2,850 lines left: (a2'), (a4), (a1), (a3), the assembly); Yokota's Lemma 4.1.1; decision 36 in Lean, with
+  `F ⊗ ℚ = 0` exactly for the locally torsion sheaves (proved); the start of K4 (the common layer of spectra, `SH(S)` its first instance,
+  `C₂`-spaces and `C₂`-spectra; `SH(C₂)` waits for the `C₂` homotopy groups and their suspension map). 134 proved, 3,452 statements.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
@@ -727,7 +731,8 @@ files prepared for TauCeti; one definition for the three evaluation maps `evalSO
   `P × Q = Q × P`, `1 ∨ 1 = 0`, and his Lemma 4.1.1 (2) on the elements with scalar matrices; outside Lean, a numerical test of Lemma 4.1.1 (2) and (3) and of the
   transpose on random elements of the whole space (`lean/numerics/yokota_check.py`, complex octonions in numpy, relative errors of `1e-15`; numpy is no dependency
   of the project, the script is run with `uv run --with numpy`, and `check.sh` does not run it).
-  A wrong coefficient that survives all of that is unlikely, but nothing proves the lemma in general. 65 statements stand on it. Options: keep; keep and let
+  A wrong coefficient that survives all of that is unlikely, but nothing proves the lemma in general. (**Since 2026-12-19 it is proved in general**, with the
+  transpose and the invariance of the skew form, `Theory/Groups/ExceptionalFreudenthal.lean`; the numerical test is now only needed for `E₈`.) 65 statements stand on it. Options: keep; keep and let
   `check.sh` run the numerical test (numpy as a development dependency); or remove the commit. Recommended: keep.
 - **`E₈` is defined in Yokota's form** (same file, my choice): the `ℂ`-linear automorphisms of the Lie algebra `𝔢₈^ℂ = 𝔢₇^ℂ ⊕ 𝔓 ⊕ 𝔓 ⊕ ℂ³` (bracket of his
   Theorem 5.1.1) that preserve the Hermitian form of §5.5 (Theorem 5.5.5: simply connected). 77 statements stand on it. Three things to know:

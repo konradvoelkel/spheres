@@ -3,6 +3,23 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the third packages of wave 3: G₂ on S⁶, Yokota's lemma, the CW model, the start of C₂-spectra
+
+No new proof: 134 as before. 3,452 statements (3,451), 31 items without a statement, 5 open values counted apart.
+
+- **$G_2$ acts transitively on $S^6$ (L).** The fibre sequence of the stabilizer, $G_2$ and $S^6$ now holds without hypotheses: the orbit map has a
+  continuous local section, built from two kinds of explicit automorphisms of the octonions. The stabilizer is not yet identified with $SU(3)$.
+- **Yokota's Lemma 4.1.1 in general (L4).** The identities behind the definition of $E_7$ that were checked only numerically are proved, by
+  sorting by weights and the associativity of the trace form of the Albert algebra. $E_8$ still rests on the numerical test (the Jacobi identity).
+- **The second stem, (a2) for every $(m+1)$-connected space (C).** A CW model without cells below dimension $c + 2$, and the transfer along a weak
+  equivalence. Route (a) has 1,750 to 2,850 lines left.
+- **"Rationally 0" on sheaves of groups (M, decision 36).** Locally torsion sheaves of groups, on any site; the cell $a = b + 1$ of
+  `afh_rational_vanishing_above_weight` is stated with it; a sheaf of abelian groups has $F \otimes \mathbb{Q} = 0$ exactly when it is locally
+  torsion (proved).
+- **$C_2$-spectra begin (K4, decision 34).** One layer of stable homotopy for sequential spectra, with $SH(S)$ as its first instance (no statement
+  changed); $C_2$-spaces as presheaves of pointed simplicial sets on the orbit category, the sign sphere, the $\rho$-suspension and $C_2$-spectra.
+  $SH(C_2)$ waits for the $C_2$ homotopy groups.
+
 ## 2026-12-19 — Lean: the second packages of wave 3, and two decisions
 
 No new proof: 134 as before. 3,451 statements (3,450), 31 items without a statement (32), 5 open values counted apart.
