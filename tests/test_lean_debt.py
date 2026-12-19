@@ -282,3 +282,7 @@ def test_a_clean_area_that_owes_nothing_passes() -> None:
 
 def test_classical_is_clean() -> None:
     assert "Classical" in D.CLEAN
+
+
+def test_groups_is_clean() -> None:
+    assert "Groups" in D.CLEAN
