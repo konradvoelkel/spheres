@@ -18,7 +18,7 @@ consistency within and across atlases). `scripts/build_browser_data.py` expands 
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
 every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/`;
-<!--n:lean.proved-->134<!--/n--> are proved (<!--n:lean.proved.classical-->51<!--/n--> classical ones, with TauCeti's theorems and our proofs of Freudenthal's suspension theorem, of the first stem $\mathbb{Z}/2$ and of the splitting of $\pi_i(S^4)$ and $\pi_i(S^8)$, <!--n:lean.proved.groups-->37<!--/n--> about the classical groups, <!--n:lean.proved.c2-->42<!--/n--> over $C_2$, among them the equivariant suspension theorem, <!--n:lean.proved.motivic-->4<!--/n--> motivic ones about $\mathbb{G}_m$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
+<!--n:lean.proved-->140<!--/n--> are proved (<!--n:lean.proved.classical-->51<!--/n--> classical ones, with TauCeti's theorems and our proofs of Freudenthal's suspension theorem, of the first stem $\mathbb{Z}/2$ and of the splitting of $\pi_i(S^4)$ and $\pi_i(S^8)$, <!--n:lean.proved.groups-->43<!--/n--> about the classical groups, <!--n:lean.proved.c2-->42<!--/n--> over $C_2$, among them the equivariant suspension theorem, <!--n:lean.proved.motivic-->4<!--/n--> motivic ones about $\mathbb{G}_m$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
 commits and rebuilds) is live.
 
 ## Quick start

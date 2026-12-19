@@ -4,5 +4,6 @@
   { "date": "2026-12-10", "proved": 32 },
   { "date": "2026-12-16", "proved": 39, "what": "C₂-equivariant" },
   { "date": "2026-12-17", "proved": 88, "what": "Freudenthal, the first stem, stable SU, SO, Sp, C₂ rows" },
-  { "date": "2026-12-18", "proved": 134, "what": "negative C₂ stems, the C₂ suspension theorem, weight 3, the coverings of SO(3) and SO(5), π₄ and π₅ of SU(3) and of SO(6), π₅(SO(n)) = 0 for n ≥ 7, the C₂ stem π_{1,4}, SU(4) → SO(6) on homotopy" }
+  { "date": "2026-12-18", "proved": 134, "what": "negative C₂ stems, the C₂ suspension theorem, weight 3, the coverings of SO(3) and SO(5), π₄ and π₅ of SU(3) and of SO(6), π₅(SO(n)) = 0 for n ≥ 7, the C₂ stem π_{1,4}, SU(4) → SO(6) on homotopy" },
+  { "date": "2026-12-19", "proved": 140, "what": "π₁ to π₄ of G₂" }
 ]

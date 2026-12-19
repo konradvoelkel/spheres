@@ -66,9 +66,10 @@ but that their span is closed is not proved here. Second, the form on `𝔢₇^�
 which is defined on all endomorphisms. Checked in Lean: the bracket is alternating (`e8Bracket_self`),
 `(τλ)² = −1` (`freudenthalKappa_freudenthalKappa`), `⟨P, Q⟩ = {τλP, Q}` (`freudenthalHermitian_eq_skew`), and no scalar other than `1` is in the group
 (`eq_one_of_smul_mem_e8Subgroup`; classically the centre of `E₈` is trivial); in
-`ExceptionalFreudenthal.lean`, that the `P × Q` preserve the skew form `{·, ·}`. Not checked in
-Lean, only numerically on random elements (double precision, relative error `1e-15`): the Jacobi
-identity; that the `P × Q` span a space of dimension `133`; that `τλ̃` is an automorphism of the
+`ExceptionalFreudenthal.lean`, that the `P × Q` preserve the skew form `{·, ·}`; in
+`ExceptionalJacobi.lean`, the Jacobi identity (`e8Bracket_jacobi`). Not checked in Lean, only
+numerically on random elements (double precision, relative error `1e-15`): that the `P × Q` span a
+space of dimension `133`; that `τλ̃` is an automorphism of the
 bracket; and that the Hermitian form is positive and invariant under the fixed points of `τλ̃`, the
 compact real form.
 
