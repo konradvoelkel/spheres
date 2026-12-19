@@ -148,15 +148,10 @@ lemma gmAdjoint_gmRestrict {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) :
 /-! ### The map to `Ω^{2,1}` and its extension to the fibrant replacement -/
 
 /-- The adjoint of a map `K ∧ E ⟶ F` from the smash product with a constant pointed simplicial
-set: `E ⟶ Map_*(K, F)`, objectwise by TauCeti's adjunction. -/
+set: `E ⟶ Map_*(K, F)`, objectwise by TauCeti's adjunction (the frame's `SPshFrame.curryConst`). -/
 def curryConst (K : PointedSSet.{u}) {E F : MotSpaceFtOn S}
-    (φ : (Functor.const _).obj K ⊗ E ⟶ F) : E ⟶ (mapsFrom K).obj F where
-  app V := MonoidalClosed.curry (φ.app V)
-  naturality _ W f :=
-    (MonoidalClosed.curry_natural_left _ _).symm.trans
-      ((congrArg MonoidalClosed.curry
-        ((congrArg (· ≫ φ.app W) (id_tensorHom K (E.map f)).symm).trans (φ.naturality f))).trans
-        (MonoidalClosed.curry_natural_right _ _))
+    (φ : (Functor.const _).obj K ⊗ E ⟶ F) : E ⟶ (mapsFrom K).obj F :=
+  SPshFrame.curryConst K φ
 
 variable (S) in
 /-- The simplicial circle, as a constant pointed space. -/

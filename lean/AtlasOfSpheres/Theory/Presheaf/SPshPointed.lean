@@ -116,6 +116,31 @@ def BasePoint.toPointedMap' {Y Y' : Cᵒᵖ ⥤ SSet.{u}} {y : BasePoint Y} {y' 
     (ψ : Y ⟶ Y') (h : ∀ V, (ψ.app V).app _ (y.pt V) = y'.pt V) : y.toPointed ⟶ y'.toPointed :=
   toPointedHom y' ψ fun V ↦ (congrArg ((ψ.app V).app _) (PtSSet.const_app_zero _ _)).trans (h V)
 
+/-- The base point of a pointed space, as a map from the point. -/
+def pointHom (X : Cᵒᵖ ⥤ PointedSSet.{u}) :
+    (Functor.const Cᵒᵖ).obj (Δ[0] : SSet.{u}) ⟶ (forget C).obj X where
+  app V := (X.obj V).hom
+  naturality _ _ f := (Category.id_comp _).trans (Under.w (X.map f)).symm
+
+/-- A map of pointed spaces into the pointed space of the image `ψ(*)` of a base point, from a
+map of the underlying presheaves that agrees with `ψ` on the base points. -/
+def toPointedHom' {X Z : Cᵒᵖ ⥤ PointedSSet.{u}} {Y : Cᵒᵖ ⥤ SSet.{u}}
+    (ψ : (forget C).obj Z ⟶ Y) (φ : (forget C).obj X ⟶ Y)
+    (h : pointHom X ≫ φ = pointHom Z ≫ ψ) : X ⟶ ((basePoint Z).map ψ).toPointed :=
+  toPointedHom _ φ fun V ↦
+    congrFun (congrArg (fun g ↦ ((g.app V).app (op ⦋0⦌) : _ → _)) h)
+      (SSet.stdSimplex.const 0 0 _)
+
+/-- The underlying map of `toPointedHom'` is the given one. -/
+lemma forget_map_toPointedHom' {X Z : Cᵒᵖ ⥤ PointedSSet.{u}} {Y : Cᵒᵖ ⥤ SSet.{u}}
+    (ψ : (forget C).obj Z ⟶ Y) (φ : (forget C).obj X ⟶ Y)
+    (h : pointHom X ≫ φ = pointHom Z ≫ ψ) : (forget C).map (toPointedHom' ψ φ h) = φ := rfl
+
+/-- Maps of pointed spaces are determined by their underlying maps. -/
+lemma hom_ext_forget {X Y : Cᵒᵖ ⥤ PointedSSet.{u}} {f g : X ⟶ Y}
+    (h : (forget C).map f = (forget C).map g) : f = g :=
+  NatTrans.ext (funext fun V ↦ Under.UnderMorphism.ext (congrArg (fun t ↦ t.app V) h))
+
 /-! ### The fibrant replacement of a pointed space -/
 
 variable (F : SPshFrame C)
