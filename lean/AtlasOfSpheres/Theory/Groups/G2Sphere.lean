@@ -32,7 +32,7 @@ It needs two facts, both proved here with explicit automorphisms rather than wit
   (a point near the orbit is moved into the domain); and `S⁶` is connected
   (`surjective_G2_smul_imOctonionSphereBase`).
 
-The stabilizer is not identified with `SU(3)` here.
+The stabilizer is `SU(3)`: `AtlasOfSpheres.Theory.Groups.G2Stabilizer`.
 
 ## Main definitions
 
@@ -117,6 +117,12 @@ noncomputable instance : MulAction G2 ImOctonionSphere where
     mem_imOctonionSphere_G2_apply g x⟩
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
+
+/-- The scalar action of `G₂` on `S⁶`, found first: without it, the search for `g • x` can try
+the actions of other groups on spheres first and time out in files that import more of the atlas
+(`ClassicalGroups.lean`). -/
+noncomputable instance (priority := high) instSMulG2ImOctonionSphere : SMul G2 ImOctonionSphere :=
+  inferInstance
 
 /-- The action is the linear automorphism of `𝕆`. -/
 lemma coe_smul_imOctonionSphere (g : G2) (x : ImOctonionSphere) :

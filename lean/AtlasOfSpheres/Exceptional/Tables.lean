@@ -248,7 +248,7 @@ Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konra
 theorem kachi_mimura_1999_three_primary.n2_i3 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_int 3 g2Pi_three
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i3
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i30  sha256:0fdc438b2ae58b6f
@@ -328,7 +328,7 @@ Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradv
 theorem kachi_mimura_1999_three_primary.n2_i4 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_unit 3 g2Pi_four
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i4
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i5  sha256:2abbc98017f7db15
@@ -708,7 +708,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n2_i1 :
     Nonempty (Additive (G2Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact g2Pi_one
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i1
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i10  sha256:37dd72e8d10d0838
@@ -818,7 +818,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n2_i2 :
     Nonempty (Additive (G2Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact g2Pi_two
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i2
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i20  sha256:c25ab4474b956dc1
@@ -858,7 +858,7 @@ Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n2_i3 :
     Nonempty (Additive (G2Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact g2Pi_three
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i3
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i4  sha256:5677461b78f93458
@@ -868,7 +868,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n2_i4 :
     Nonempty (Additive (G2Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact g2Pi_four
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i4
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i5  sha256:bdccf0ec6f4380c2
