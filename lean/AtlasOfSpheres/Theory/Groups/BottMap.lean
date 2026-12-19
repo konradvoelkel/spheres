@@ -446,22 +446,10 @@ lemma e_mul_one_sub_conj (p : Sphere 2 × I) :
   simp only [map_add, map_one, map_sub, map_mul, map_div₀, Complex.conj_ofReal, map_ofNat]
   linear_combination (-(1 - ((p.1.val 2 : ℝ) : ℂ)) / 2) * hu
 
-/-- The Bott map of $\mathrm{SU}(2)$ takes the same value at two points if and only if they are
-equal or both lie in $S^2 \times \partial I \cup \{\mathrm{pt}\} \times I$. -/
-lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
-    p = q ∨ p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ∧
-      q ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := by
-  constructor
-  swap
-  · rintro (rfl | ⟨hp, hq⟩)
-    · rfl
-    · rw [bottS_eq_one hp, bottS_eq_one hq]
-  intro h
-  by_cases hp : p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2)
-  · exact Or.inr ⟨hp, (mem_locus_iff q).2 (by rw [← h]; exact (mem_locus_iff p).1 hp)⟩
-  refine Or.inl ?_
-  have hq : q ∉ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := fun hq ↦
-    hp ((mem_locus_iff p).2 (by rw [h]; exact (mem_locus_iff q).1 hq))
+/-- Two points outside $S^2 \times \partial I \cup \{\mathrm{pt}\} \times I$ at which the Bott map
+of $\mathrm{SU}(2)$ agrees have the same value of $e$. -/
+lemma e_eq_of_bottS_eq {p q : Sphere 2 × I} (h : bottS p = bottS q)
+    (hp : p ∉ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2)) : e p.2 = e q.2 := by
   have hd : (bottS p).val 1 1 ≠ 1 := fun h' ↦ hp ((mem_locus_iff p).2 h')
   have h1 := e_mul_one_sub_conj p
   have h2 := e_mul_one_sub_conj q
@@ -471,27 +459,28 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
     apply hd
     have h3 := congrArg conj (sub_eq_zero.1 h0)
     simpa using h3.symm
-  have hu : e p.2 = e q.2 := mul_right_cancel₀ hc (h1.trans h2.symm)
-  have hne : e p.2 - 1 ≠ 0 := fun h' ↦ hp (Or.inr ((e_eq_one_iff p.2).1 (sub_eq_zero.1 h')))
-  -- the suspension coordinates agree
-  have ht : p.2 = q.2 := by
-    obtain ⟨k, hk⟩ := e_eq_e_iff.1 hu
-    have hp0 : (0 : ℝ) < p.2 := lt_of_le_of_ne p.2.property.1 fun h' ↦
-        hp (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hp1 : (p.2 : ℝ) < 1 := lt_of_le_of_ne p.2.property.2 fun h' ↦
-        hp (Or.inr (Or.inr (Subtype.ext h')))
-    have hq0 : (0 : ℝ) < q.2 := lt_of_le_of_ne q.2.property.1 fun h' ↦
-        hq (Or.inr (Or.inl (Subtype.ext h'.symm)))
-    have hq1 : (q.2 : ℝ) < 1 := lt_of_le_of_ne q.2.property.2 fun h' ↦
-        hq (Or.inr (Or.inr (Subtype.ext h')))
-    have hk1 : (k : ℝ) < 1 := by linarith
-    have hk2 : (-1 : ℝ) < k := by linarith
-    have hk1' : k < 1 := by exact_mod_cast hk1
-    have hk2' : -1 < k := by exact_mod_cast hk2
-    have hk0 : k = 0 := by omega
-    rw [hk0] at hk
-    exact Subtype.ext (by simpa using hk)
-  -- the points of the sphere agree
+  exact mul_right_cancel₀ hc (h1.trans h2.symm)
+
+/-- Two interior points of $I$ with the same value of $e$ are equal. -/
+lemma eq_of_e_eq {t t' : I} (h0 : t ≠ 0) (h1 : t ≠ 1) (h0' : t' ≠ 0) (h1' : t' ≠ 1)
+    (h : e t = e t') : t = t' := by
+  obtain ⟨k, hk⟩ := e_eq_e_iff.1 h
+  have ht0 : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 fun h' ↦ h0 (Subtype.ext h'.symm)
+  have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h' ↦ h1 (Subtype.ext h')
+  have ht0' : (0 : ℝ) < t' := lt_of_le_of_ne t'.property.1 fun h' ↦ h0' (Subtype.ext h'.symm)
+  have ht1' : (t' : ℝ) < 1 := lt_of_le_of_ne t'.property.2 fun h' ↦ h1' (Subtype.ext h')
+  have hk1 : (k : ℝ) < 1 := by linarith
+  have hk2 : (-1 : ℝ) < k := by linarith
+  have hk1' : k < 1 := by exact_mod_cast hk1
+  have hk2' : -1 < k := by exact_mod_cast hk2
+  have hk0 : k = 0 := by omega
+  rw [hk0] at hk
+  exact Subtype.ext (by simpa using hk)
+
+/-- If the Bott map of $\mathrm{SU}(2)$ and $e$ agree at two points and $e \neq 1$ there, the points
+of the sphere are equal. -/
+lemma fst_eq_of_bottS_eq {p q : Sphere 2 × I} (h : bottS p = bottS q) (hu : e p.2 = e q.2)
+    (hne : e p.2 - 1 ≠ 0) : p.1 = q.1 := by
   have e11 := (bottS_apply_one p).2
   have e01 := (bottS_apply_one p).1
   rw [h, (bottS_apply_one q).2, ← hu] at e11
@@ -506,63 +495,96 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   have hx1 := congrArg Complex.re hz
   have hx0 := congrArg Complex.im hz
   simp at hx1 hx0
-  refine Prod.ext (Subtype.ext (PiLp.ext fun i ↦ ?_)) ht
+  refine Subtype.ext (PiLp.ext fun i ↦ ?_)
   fin_cases i
   · exact hx0.symm
   · exact hx1.symm
   · exact (Complex.ofReal_injective hx2).symm
 
-/-- The Bott map $S^2 \times I \to \mathrm{SU}(2)$ is onto. -/
-lemma bottS_surjective : Function.Surjective bottS := by
-  intro A
+/-- **The Bott map of $\mathrm{SU}(2)$ takes the same value at two points if and only if they are
+equal or both lie in $S^2 \times \partial I \cup \{\mathrm{pt}\} \times I$.**
+
+Proof: on that set it is $1$ (`bottS_eq_one`), and whether a point lies there is read off its value
+(`mem_locus_iff`). Outside it, equal values give equal $e(t)$ (`e_eq_of_bottS_eq`), hence equal
+$t$ (`eq_of_e_eq`), and then equal points of the sphere (`fst_eq_of_bottS_eq`). -/
+lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
+    p = q ∨ p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ∧
+      q ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := by
+  constructor
+  swap
+  · rintro (rfl | ⟨hp, hq⟩)
+    · rfl
+    · rw [bottS_eq_one hp, bottS_eq_one hq]
+  intro h
+  by_cases hp : p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2)
+  · exact Or.inr ⟨hp, (mem_locus_iff q).2 (by rw [← h]; exact (mem_locus_iff p).1 hp)⟩
+  refine Or.inl ?_
+  have hq : q ∉ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := fun hq ↦
+    hp ((mem_locus_iff p).2 (by rw [h]; exact (mem_locus_iff q).1 hq))
+  have hu := e_eq_of_bottS_eq h hp
+  have hne : e p.2 - 1 ≠ 0 := fun h' ↦ hp (Or.inr ((e_eq_one_iff p.2).1 (sub_eq_zero.1 h')))
+  refine Prod.ext (fst_eq_of_bottS_eq h hu hne) (eq_of_e_eq ?_ ?_ ?_ ?_ hu)
+  · exact fun h' ↦ hp (Or.inr (Or.inl h'))
+  · exact fun h' ↦ hp (Or.inr (Or.inr h'))
+  · exact fun h' ↦ hq (Or.inr (Or.inl h'))
+  · exact fun h' ↦ hq (Or.inr (Or.inr h'))
+
+/-- A matrix of $\mathrm{SU}(2)$ with lower right entry $1$ is the value of the Bott map at
+$(\mathrm{pt}, 0)$, which is $1$. -/
+lemma bottS_pt_zero_eq {A : SU 2} (hd1 : A.val 1 1 = 1) : bottS (Sphere.pt 2, 0) = A := by
   obtain ⟨-, -, hn⟩ := su_two_entries A
-  by_cases hd1 : A.val 1 1 = 1
-  · have hone : bottS (Sphere.pt 2, 0) = 1 := bottS_eq_one (Or.inl rfl)
-    refine ⟨(Sphere.pt 2, 0), su_two_ext ?_ ?_⟩
-    · rw [hone]
-      rw [hd1] at hn
-      have h0 : Complex.normSq (A.val 0 1) = 0 := by simpa using hn
-      simpa using (Complex.normSq_eq_zero.1 h0).symm
-    · rw [hone]
-      simpa using hd1.symm
-  set c := A.val 0 1 with hc
-  set d := A.val 1 1 with hd
-  rw [Complex.normSq_apply d] at hn
-  have hre : d.re < 1 := by
-    by_contra hge
-    push Not at hge
-    have hcn := Complex.normSq_nonneg c
-    have h1 : d.re = 1 := by nlinarith [sq_nonneg d.im]
-    have h2 : d.im = 0 := by nlinarith [sq_nonneg d.im]
-    exact hd1 (Complex.ext (by simpa using h1) (by simpa using h2))
-  have hρ : (1 - d.re) ≠ 0 := by linarith
-  have hρ' : ((1 - d.re : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hρ
+  have hone : bottS (Sphere.pt 2, 0) = 1 := bottS_eq_one (Or.inl rfl)
+  refine su_two_ext ?_ ?_
+  · rw [hone]
+    rw [hd1] at hn
+    have h0 : Complex.normSq (A.val 0 1) = 0 := by simpa using hn
+    simpa using (Complex.normSq_eq_zero.1 h0).symm
+  · rw [hone]
+    simpa using hd1.symm
+
+/-- For a second column $(c, d)$ of a matrix of $\mathrm{SU}(2)$ with $d \neq 1$, the real part of
+$d$ is less than $1$. -/
+lemma re_lt_one_of_ne_one {c d : ℂ} (hn : Complex.normSq c + (d.re * d.re + d.im * d.im) = 1)
+    (hd1 : d ≠ 1) : d.re < 1 := by
+  by_contra hge
+  push Not at hge
+  have hcn := Complex.normSq_nonneg c
+  have h1 : d.re = 1 := by nlinarith [sq_nonneg d.im]
+  have h2 : d.im = 0 := by nlinarith [sq_nonneg d.im]
+  exact hd1 (Complex.ext (by simpa using h1) (by simpa using h2))
+
+/-- For $d \neq 1$, the number $u = (d - 1)/(1 - \bar d)$ has absolute value $1$, and
+$(u - 1)(1 - \bar d) = -2 (1 - \operatorname{Re} d)$. -/
+lemma bottS_param_u {u d : ℂ} (hd1 : d ≠ 1) (hu : u = (d - 1) / (1 - conj d)) :
+    ‖u‖ = 1 ∧ (u - 1) * (1 - conj d) = -2 * ((1 - d.re : ℝ) : ℂ) := by
   have hcd : 1 - conj d ≠ 0 := by
     intro h0
     apply hd1
     have h3 := congrArg conj (sub_eq_zero.1 h0)
     simpa using h3.symm
-  obtain ⟨u, hu⟩ : ∃ u : ℂ, u = (d - 1) / (1 - conj d) := ⟨_, rfl⟩
-  have hu1 : (u - 1) * (1 - conj d) = -2 * ((1 - d.re : ℝ) : ℂ) := by
-    have h1 : u * (1 - conj d) = d - 1 := by rw [hu]; exact div_mul_cancel₀ _ hcd
-    have h2 := Complex.add_conj d
-    push_cast at h2 ⊢
-    linear_combination h1 + h2
-  have hnorm : ‖u‖ = 1 := by
-    have h1 : ‖1 - conj d‖ = ‖d - 1‖ := by
+  refine ⟨?_, ?_⟩
+  · have h1 : ‖1 - conj d‖ = ‖d - 1‖ := by
       rw [← Complex.norm_conj, map_sub, map_one, Complex.conj_conj, norm_sub_rev]
     rw [hu, norm_div, h1, div_self]
     rw [← h1]
     exact norm_ne_zero_iff.2 hcd
-  obtain ⟨t, ht⟩ := exists_e_eq hnorm
-  obtain ⟨N, hN⟩ : ∃ N : ℝ, N = Complex.normSq (1 - d) := ⟨_, rfl⟩
+  · have h1 : u * (1 - conj d) = d - 1 := by rw [hu]; exact div_mul_cancel₀ _ hcd
+    have h2 := Complex.add_conj d
+    push_cast at h2 ⊢
+    linear_combination h1 + h2
+
+/-- For a second column $(c, d)$ of a matrix of $\mathrm{SU}(2)$ with $\operatorname{Re} d < 1$, put
+$N = |1 - d|^2$ and $z = -c (1 - \bar d)/(1 - \operatorname{Re} d)$; then
+$(\operatorname{Im} z, \operatorname{Re} z, 1 - N/(1 - \operatorname{Re} d))$ is a unit vector. -/
+lemma norm_bottS_param_point {c d z : ℂ} {N : ℝ}
+    (hn : Complex.normSq c + (d.re * d.re + d.im * d.im) = 1) (hre : d.re < 1)
+    (hN : N = Complex.normSq (1 - d)) (hz : z = -c * (1 - conj d) / ((1 - d.re : ℝ) : ℂ)) :
+    ‖(!₂[z.im, z.re, 1 - N / (1 - d.re)] : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
+  have hρ : (1 - d.re) ≠ 0 := by linarith
   have hN' : N = (1 - d.re) ^ 2 + d.im ^ 2 := by
     rw [hN, Complex.normSq_apply]
     simp
     ring
-  have hNc : (N : ℂ) = (1 - d) * (1 - conj d) := by
-    rw [hN, ← Complex.mul_conj, map_sub, map_one]
-  obtain ⟨z, hz⟩ : ∃ z : ℂ, z = -c * (1 - conj d) / ((1 - d.re : ℝ) : ℂ) := ⟨_, rfl⟩
   have hzn : z.re ^ 2 + z.im ^ 2 = Complex.normSq c * N / (1 - d.re) ^ 2 := by
     have h1 : Complex.normSq z = Complex.normSq c * N / (1 - d.re) ^ 2 := by
       rw [hz, map_div₀, map_mul, Complex.normSq_neg, Complex.normSq_ofReal,
@@ -570,17 +592,43 @@ lemma bottS_surjective : Function.Surjective bottS := by
       ring
     rw [← h1, Complex.normSq_apply]
     ring
-  have hx : ‖(!₂[z.im, z.re, 1 - N / (1 - d.re)] : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
-    rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_three]
-    simp only [Real.norm_eq_abs, sq_abs]
-    have h3 : z.im ^ 2 + z.re ^ 2 + (1 - N / (1 - d.re)) ^ 2 = 1 := by
-      have h4 : z.im ^ 2 + z.re ^ 2 = Complex.normSq c * N / (1 - d.re) ^ 2 := by
-        rw [← hzn]; ring
-      have h5 : Complex.normSq c = 1 - (d.re * d.re + d.im * d.im) := by linarith
-      rw [h4, h5, hN']
-      field_simp
-      ring
-    simpa using h3
+  rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_three]
+  simp only [Real.norm_eq_abs, sq_abs]
+  have h3 : z.im ^ 2 + z.re ^ 2 + (1 - N / (1 - d.re)) ^ 2 = 1 := by
+    have h4 : z.im ^ 2 + z.re ^ 2 = Complex.normSq c * N / (1 - d.re) ^ 2 := by
+      rw [← hzn]; ring
+    have h5 : Complex.normSq c = 1 - (d.re * d.re + d.im * d.im) := by linarith
+    rw [h4, h5, hN']
+    field_simp
+    ring
+  simpa using h3
+
+/-- **The Bott map $S^2 \times I \to \mathrm{SU}(2)$ is onto.**
+
+Proof: a matrix with lower right entry $d = 1$ is the value at $(\mathrm{pt}, 0)$
+(`bottS_pt_zero_eq`). Otherwise $\operatorname{Re} d < 1$ (`re_lt_one_of_ne_one`); write
+$u = (d - 1)/(1 - \bar d) = e(t)$ (`bottS_param_u`, `exists_e_eq`), and the matrix is the value at
+$t$ and the unit vector of `norm_bottS_param_point`, as its second column shows
+(`bottS_apply_one`, `su_two_ext`). -/
+lemma bottS_surjective : Function.Surjective bottS := by
+  intro A
+  by_cases hd1 : A.val 1 1 = 1
+  · exact ⟨_, bottS_pt_zero_eq hd1⟩
+  obtain ⟨-, -, hn⟩ := su_two_entries A
+  set c := A.val 0 1 with hc
+  set d := A.val 1 1 with hd
+  rw [Complex.normSq_apply d] at hn
+  have hre := re_lt_one_of_ne_one hn hd1
+  have hρ : (1 - d.re) ≠ 0 := by linarith
+  have hρ' : ((1 - d.re : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hρ
+  obtain ⟨u, hu⟩ : ∃ u : ℂ, u = (d - 1) / (1 - conj d) := ⟨_, rfl⟩
+  obtain ⟨hnorm, hu1⟩ := bottS_param_u hd1 hu
+  obtain ⟨t, ht⟩ := exists_e_eq hnorm
+  obtain ⟨N, hN⟩ : ∃ N : ℝ, N = Complex.normSq (1 - d) := ⟨_, rfl⟩
+  have hNc : (N : ℂ) = (1 - d) * (1 - conj d) := by
+    rw [hN, ← Complex.mul_conj, map_sub, map_one]
+  obtain ⟨z, hz⟩ : ∃ z : ℂ, z = -c * (1 - conj d) / ((1 - d.re : ℝ) : ℂ) := ⟨_, rfl⟩
+  have hx := norm_bottS_param_point hn hre hN hz
   refine ⟨(⟨!₂[z.im, z.re, 1 - N / (1 - d.re)], mem_sphere_zero_iff_norm.2 hx⟩, t),
       su_two_ext ?_ ?_⟩
   · rw [(bottS_apply_one _).1]
