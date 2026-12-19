@@ -1,6 +1,7 @@
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
 import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
 import AtlasOfSpheres.Theory.Equivariant.SignHopf
+import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
 
 /-!
 # A lift of the fibre inclusion `Ω^{2k+1}X → Map_*(S^{(2k+1)σ}, X)^{C₂}` to maps on `S^{(2k+2)σ}`
@@ -34,7 +35,8 @@ squares, `Λ` descends to a section of `π_N(M_{2k+2}) → π_N(M_{2k+1})`.
 
 Any space `X` with the trivial action of `C₂` and any base point; any index type `N` for the
 homotopy groups (`N` nonempty for the statements about groups). The evaluation
-`sphereEval : S^{bσ} × Ω^b X → X` and its behaviour under the antipodal action are for every `b`.
+`sphereEval : S^{bσ} × Ω^b X → X` and its behaviour under the antipodal action
+(`EquivariantConjMaps.lean`) are for every `b`.
 The lift and its restriction to the equator are for every `k`, the order two for odd `k`, where
 the path `signHopfPath` exists. It needs a trivial action on `X`: `Λ(γ)` is constant on the
 orbits of `C₂`.
@@ -54,61 +56,6 @@ namespace AtlasOfSpheres
 open RepSphere
 
 variable {X : Type*} [TopologicalSpace X] {x₀ : X}
-
-/-! ## Evaluating a generalized loop on the sphere `S^{bσ}` -/
-
-section SphereEval
-
-variable {b : ℕ}
-
-/-- The evaluation `(s, γ) ↦ γ(s)` of generalized loops on the cube. -/
-def genLoopEval (b : ℕ) : C((Fin b → I) × Ω^ (Fin b) X x₀, X) :=
-  ⟨fun w ↦ w.2 w.1, (continuous_subtypeVal.comp continuous_snd).eval continuous_fst⟩
-
-/-- A generalized loop sends the boundary of the cube to the base point. -/
-lemma genLoopEval_boundary (s : Fin b → I) (hs : s ∈ Cube.boundary (Fin b))
-    (γ : Ω^ (Fin b) X x₀) : genLoopEval b (s, γ) = x₀ := γ.2 s hs
-
-/-- **The evaluation of generalized loops on the sphere `S^{bσ}`**: a generalized loop
-`γ : I^b/∂ → X` is a based map on the sphere along the cube map `I^b → S^{bσ}`. -/
-def sphereEval (b : ℕ) : C(RepSphere 0 b × Ω^ (Fin b) X x₀, X) :=
-  ⟨fun q ↦ descendFun x₀ (genLoopEval b) q.1 q.2,
-    continuous_descendFun x₀ (genLoopEval b) genLoopEval_boundary⟩
-
-/-- On the image of the cube the evaluation on the sphere is the evaluation on the cube. -/
-@[simp]
-lemma sphereEval_repCube (s : Fin b → I) (γ : Ω^ (Fin b) X x₀) :
-    sphereEval b (repCube b s, γ) = γ s :=
-  descendFun_repCube x₀ (genLoopEval b) genLoopEval_boundary s γ
-
-/-- The evaluation at the base point of the sphere is the base point. -/
-@[simp]
-lemma sphereEval_pt (γ : Ω^ (Fin b) X x₀) : sphereEval b (pt 0 b, γ) = x₀ :=
-  descendFun_pt x₀ (genLoopEval b) γ
-
-/-- The evaluation of the constant loop is the base point. -/
-@[simp]
-lemma sphereEval_const (y : RepSphere 0 b) :
-    sphereEval b (y, (GenLoop.const : Ω^ (Fin b) X x₀)) = x₀ := by
-  by_cases hy : y = pt 0 b
-  · rw [hy, sphereEval_pt]
-  · obtain ⟨s, rfl⟩ := exists_repCube_eq b y hy
-    rw [sphereEval_repCube]
-    rfl
-
-/-- **The antipodal action on `S^{bσ}` is the flip of all coordinates of the loop**:
-$\gamma(-y) = (\gamma \circ \mathrm{flip})(y)$, since the cube map turns the flip
-$s_i \mapsto 1 - s_i$ of all coordinates into the action of `-1`. -/
-theorem sphereEval_neg_one_smul (y : RepSphere 0 b) (γ : Ω^ (Fin b) X x₀) :
-    sphereEval b ((-1 : C₂) • y, γ) = sphereEval b (y, GenLoop.flipOn Finset.univ γ) := by
-  by_cases hy : y = pt 0 b
-  · rw [hy, pt_mem_fixedPoints, sphereEval_pt, sphereEval_pt]
-  · obtain ⟨s, rfl⟩ := exists_repCube_eq b y hy
-    rw [← repCube_symm, sphereEval_repCube, sphereEval_repCube, GenLoop.flipOn_apply]
-    exact congrArg γ (funext fun i ↦ by
-      rw [GenLoop.flipCube_apply, ite_eq_left (Finset.mem_univ i)])
-
-end SphereEval
 
 /-! ## The lift -/
 

@@ -11,6 +11,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantStableZero
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
+import AtlasOfSpheres.Theory.Equivariant.EquivariantStemOne
 
 /-!
 # The notions of the `C₂`-equivariant atlases
@@ -18,6 +19,6 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
 The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map `c2FixedPoints`
 (`Theory/Equivariant/Equivariant.lean`), the stable stems `C2StablePi s w`, the colimit under the
 `ρ`-suspension (`EquivariantStable.lean`), and their fixed-point map to the classical stable stems
-(`EquivariantFixedPoints.lean`) are real definitions; this file collects them, with the theorems that
-the proofs in the generated files of these atlases cite.
+(`EquivariantFixedPoints.lean`) are real definitions; this file collects them, with the theorems
+that the proofs in the generated files of these atlases cite.
 -/

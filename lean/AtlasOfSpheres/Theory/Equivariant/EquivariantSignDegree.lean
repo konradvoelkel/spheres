@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
+import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
 
 /-!
 # The action of `-1` on `π_*(Ω^{cσ} X)` and the row of stem `0` in every weight
@@ -11,22 +11,21 @@ conjugation (`ConjMaps`), and `M_b = Map_*(S^{bσ}, X)^{C₂}`.
 
 ## Main results
 
-* `conjSphereHomeomorph`: `Ω^{cσ} X` is the space `Ω^c X` of `c`-fold loops, along the cube map
-  `I^c → S^{cσ}`.
-* `map_tauMap_conjSphere`: **the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}`.**
-  On loops it is the flip of all `c` coordinates of the cube, since `-1` on `S^{cσ}` is that flip
-  on the cube (`repCube_symm`), and the flip of `c` loop coordinates is the `(-1)^c`-th power
-  (`HomotopyGroup.map_flipOn`). In words that Lean does not have: `-1` has the degree `(-1)^c`
-  on `S^{cσ}`.
+The two tools come from earlier files: `Ω^{cσ} X` is the space `Ω^c X` of `c`-fold loops
+(`conjSphereHomeomorph`, `EquivariantConjMaps.lean`), and the generator of `C₂` acts on
+`π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}` (`map_tauMap_conjSphere`, `EquivariantLoopFixed.lean`). In
+words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.
+
 * `signFiberMapHom_conjSphere`: **the kernel of the map from the fibre.** In the fibre sequence
   `Ω Ω^σ Ω^{cσ} X → Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂} → (Ω^σ Ω^{cσ} X)^{C₂}`, whose three terms are
   `Ω^{2+c} X → M_{2+c} → M_{1+c}`: if `π_M(M_{1+c})` and `π_{M+1}(M_c)` are trivial, the first map
   is onto on `π_M` and its kernel are the `((-1)^c - 1)`-th powers. So it is injective for even
   `c`, and its kernel are the squares for odd `c`.
 * `c2Pi_zero_self_of_even`, `c2Pi_zero_self_of_odd`: **`π^{C₂}_{p,b}(S^{p,0})` is `ℤ` for even
-  `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`**, for `p > b`.
+  `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`**, for `p > b`; `c2Pi_zero_three_self` is the case `b = 3`.
 * `c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`: **the stable stems `π^{C₂}_{0,w}` are `ℤ`
-  for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`.**
+  for even `w ≥ 2` and `ℤ/2` for odd `w ≥ 3`**; the atlas cells `π^{C₂}_{0,2}` and
+  `π^{C₂}_{0,3}` are the cases `c2StablePi_zero_two` and `c2StablePi_zero_three`.
 * `c2StablePi_zero_rat_of_even`, `c2StablePi_zero_rat_of_odd`: rationally they are `ℚ` for even
   `w ≥ 2` and `0` for odd `w ≥ 1`. These are the parts of positive weight of the atlas families
   `greenlees_quigley_rational_c2_stem_zero_even` and `greenlees_quigley_rational_c2_stem_zero_odd`;
@@ -49,15 +48,12 @@ real projective space of dimension `b - 1`, and its top cell is attached with de
 
 ## Generality
 
-The homeomorphism `conjSphereHomeomorph` is for any `C₂`-space `X` with a fixed base point and
-any `c`. The action of `-1` on the homotopy groups and the statement on the fibre sequence need
-a trivial action on `X`; they hold for any such `X`, any `c` and any finite index type. The
-fibre sequence is the one of the model `Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂}`; it is not compared with the
-fibre sequence of the restriction `M_{2+c} → M_{1+c}` to the equator, only the three spaces are
-(`signMapsAddTwoHomeomorph`, `signMapsAddOneHomeomorph`, `conjSphereHomeomorph`).
-`signLoopHomeomorph` of `EquivariantConjMaps.lean` is the case `c = 1` of `conjSphereHomeomorph`,
-and `map_tauMap_signLoop`, `signFiberMap_loopLoop_of_subsingleton` of `EquivariantLoopFixed.lean`
-are the case `c = 1` of the statements here.
+The statement on the fibre sequence needs a trivial action on `X`; it holds for any such `X`, any
+`c` and any finite index type. The fibre sequence is the one of the model
+`Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂}`; it is not compared with the fibre sequence of the restriction
+`M_{2+c} → M_{1+c}` to the equator, only the three spaces are (`signMapsAddTwoHomeomorph`,
+`signMapsAddOneHomeomorph`, `conjSphereHomeomorph`). The case `c = 1` is the group
+`π^{C₂}_{p,3}(S^{p,0})` of `EquivariantStableThree.lean`, which is drawn from here.
 
 ## References
 
@@ -77,74 +73,6 @@ open RepSphere
 universe u
 
 local notation "hpt" => pt_mem_fixedPoints (m := 0) (n := 1)
-
-/-! ## Based maps out of `S^{cσ}` are `c`-fold loops -/
-
-section ConjSphere
-
-variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
-  (hx₀ : x₀ ∈ fixedPoints C₂ X) (c : ℕ)
-
-local notation "hS" => pt_mem_fixedPoints (m := 0) (n := c)
-
-/-- **Based maps out of `S^{cσ}` are `c`-fold loops**, along the cube map `I^c → S^{cσ}`: a based
-map `f` goes to `f ∘ repCube`, and a loop `γ` to the map `y ↦ sphereEval (y, γ)` that it induces on
-the quotient of the cube by its boundary. -/
-def conjSphereHomeomorph : ConjMaps hS hx₀ ≃ₜ Ω^ (Fin c) X x₀ where
-  toFun f := ⟨f.map.comp (repCube c), fun s hs ↦ by
-    change f.map (repCube c s) = x₀
-    rw [repCube_boundary c s hs]; exact f.map_base⟩
-  invFun := conjFamily _ hx₀ ⟨fun w : Ω^ (Fin c) X x₀ × RepSphere 0 c ↦ sphereEval c (w.2, w.1),
-    (sphereEval c).continuous.comp continuous_swap⟩ fun γ ↦ sphereEval_pt γ
-  left_inv f := ConjMaps.ext fun y ↦ by
-    change sphereEval c (y, _) = f.map y
-    by_cases hy : y = pt 0 c
-    · rw [hy, sphereEval_pt, f.map_base]
-    · obtain ⟨s, rfl⟩ := exists_repCube_eq c y hy
-      exact sphereEval_repCube s _
-  right_inv γ := Subtype.ext <| ContinuousMap.ext fun s ↦ sphereEval_repCube s γ
-  continuous_toFun := Continuous.subtype_mk
-    ((continuous_precomp (repCube c)).comp continuous_subtypeVal) _
-  continuous_invFun := ContinuousMap.continuous _
-
-/-- The loop of a based map on `S^{cσ}` is the map after the cube map. -/
-lemma conjSphereHomeomorph_apply (f : ConjMaps hS hx₀) (s : Fin c → I) :
-    conjSphereHomeomorph hx₀ c f s = f.map (repCube c s) := rfl
-
-/-- The constant map on `S^{cσ}` is the constant loop. -/
-lemma conjSphereHomeomorph_const :
-    conjSphereHomeomorph hx₀ c (ConjMaps.const hS hx₀) = GenLoop.const := rfl
-
-variable [ContinuousConstSMul C₂ X] (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
-
-include htriv in
-/-- **For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by
-`z ↦ z^{(-1)^c}`.** (In words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.)
-Proof: the generator sends a based map `f` on `S^{cσ}` to
-`y ↦ f(-y)`; the cube map turns the flip `s_i ↦ 1 - s_i` of all coordinates into `-1`
-(`repCube_symm`), so on the loops `Ω^c X` the generator is the flip of all `c` coordinates, which
-acts by the `(-1)^c`-th power (`HomotopyGroup.map_flipOn`). -/
-theorem map_tauMap_conjSphere [DecidableEq M] [Nonempty M]
-    (z : HomotopyGroup M (ConjMaps hS hx₀) (ConjMaps.const hS hx₀)) :
-    HomotopyGroup.map (tauMap (ConjMaps hS hx₀)) (ConjMaps.const_mem_fixedPoints hS hx₀ (-1)) z =
-      z ^ ((-1 : ℤ) ^ c) := by
-  let e := HomotopyGroup.homeomorphMulEquivOfEq (N := M) (conjSphereHomeomorph hx₀ c)
-    (conjSphereHomeomorph_const hx₀ c)
-  have key : e (HomotopyGroup.map (tauMap (ConjMaps hS hx₀))
-        (ConjMaps.const_mem_fixedPoints hS hx₀ (-1)) z) =
-      HomotopyGroup.map (GenLoop.flipOn Finset.univ) (GenLoop.flipOn_const _) (e z) := by
-    induction z using Quotient.inductionOn with | h ζ => ?_
-    change (⟦_⟧ : HomotopyGroup M (Ω^ (Fin c) X x₀) GenLoop.const) = ⟦_⟧
-    refine congrArg _ (GenLoop.ext _ _ fun w ↦ GenLoop.ext _ _ fun s ↦ ?_)
-    change ((-1 : C₂) • ζ w).map (repCube c s) =
-      (ζ w).map (repCube c (GenLoop.flipCube Finset.univ s))
-    rw [ConjMaps.smul_apply, htriv, Int.units_inv_eq_self, ← repCube_symm]
-    exact congrArg _ (congrArg _ (funext fun i ↦ by
-      rw [GenLoop.flipCube_apply, ite_eq_left (Finset.mem_univ i)]))
-  apply e.injective
-  rw [map_zpow, key, HomotopyGroup.map_flipOn, Finset.card_univ, Fintype.card_fin]
-
-end ConjSphere
 
 /-! ## The fibre sequence of `M_{2+c}` -/
 
@@ -238,7 +166,7 @@ variable (M) in
 /-- **`π_M(Map_*(S^{bσ}, Sᵖ)^{C₂})` is trivial for an index type `M` with fewer than `p - b`
 elements**: the form of `c2_unstable_vanishing` for a trivial action and any index type. Proof:
 the fixed-point map to `π_{|M|}(Sᵖ) = 0` is bijective in this range. -/
-lemma subsingleton_signMaps_of_lt (b : ℕ) (h : Fintype.card M + b < p) :
+theorem subsingleton_signMaps_of_lt (b : ℕ) (h : Fintype.card M + b < p) :
     Subsingleton (HomotopyGroup M (SignMaps (RepSphere (p - 0) 0) (pt (p - 0) 0) b)
       (BasedEquivariantMaps.const hX)) := by
   have := subsingleton_spherePi_of_lt (n := p - 0) (i := Fintype.card M + b - b) (by omega)
@@ -258,7 +186,8 @@ def trivLoopLoopConjMulEquiv (k : ℕ) [NeZero k] (hk : Fintype.card M + (2 + c)
   (loopLoopMulEquiv (N := M) hW).trans
     ((HomotopyGroup.homeomorphMulEquivOfEq (conjSphereHomeomorph hX c)
       (conjSphereHomeomorph_const hX c)).trans
-      (trivLoopMulEquiv p ((M ⊕ Fin (0 + 1)) ⊕ Fin 1) c k (by simp; omega)))
+      (trivLoopMulEquiv p ((M ⊕ Fin (0 + 1)) ⊕ Fin 1) c k
+        (by simp only [Fintype.card_sum, Fintype.card_fin]; omega)))
 
 /-- **`π_M(Map_*(S^{(2+c)σ}, Sᵖ)^{C₂}) ≅ ℤ` for even `c`** and an index type `M` with
 `p - (2 + c) ≥ 1` elements. Proof: by `signFiberMapHom_conjSphere` the map from
@@ -316,7 +245,7 @@ theorem c2Pi_zero_self_of_even (b : ℕ) (hb : 2 ≤ b) (he : Even b) (hp : b < 
     Nonempty (Additive (C2Pi p 0 p b) ≃+ ℤ) := by
   obtain ⟨c, rfl⟩ : ∃ c, b = 2 + c := ⟨b - 2, by omega⟩
   exact nonempty_addEquiv_signMaps_add_two_of_even p c (M := Fin (p - (2 + c)))
-    ((Nat.even_add.1 he).1 even_two) (by simp; omega)
+    ((Nat.even_add.1 he).1 even_two) (by simp only [Fintype.card_fin]; omega)
 
 /-- **`π^{C₂}_{p,b}(S^{p,0}) ≅ ℤ/2` for odd `b ≥ 3` and `p > b`.** -/
 theorem c2Pi_zero_self_of_odd (b : ℕ) (hb : 3 ≤ b) (ho : Odd b) (hp : b < p) [NeZero (p - b)] :
@@ -325,7 +254,12 @@ theorem c2Pi_zero_self_of_odd (b : ℕ) (hb : 3 ≤ b) (ho : Odd b) (hp : b < p)
   exact nonempty_addEquiv_signMaps_add_two_of_odd p c (M := Fin (p - (2 + c)))
     (by rcases Nat.even_or_odd c with h | h
         · exact absurd (even_two.add h) (Nat.not_even_iff_odd.2 ho)
-        · exact h) (by simp; omega)
+        · exact h) (by simp only [Fintype.card_fin]; omega)
+
+/-- **`π^{C₂}_{p,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`**: the case `b = 3` of `c2Pi_zero_self_of_odd`. -/
+theorem c2Pi_zero_three_self (hp : 4 ≤ p) [NeZero (p - 3)] :
+    Nonempty (Additive (C2Pi p 0 p 3) ≃+ ZMod 2) :=
+  c2Pi_zero_self_of_odd p 3 le_rfl ⟨1, rfl⟩ (by omega)
 
 end Sphere
 
@@ -350,6 +284,14 @@ theorem c2StablePi_zero_of_odd (w : ℕ) (hw : 3 ≤ w) (ho : Odd w) :
   obtain ⟨e'⟩ := c2Pi_addEquiv_c2StablePi (p := w + 1) (q := 0) (a := w + 1) (b := w) (s := 0)
     (w := w) (Nat.zero_le _) (by omega) (by simp) (by simp) ⟨by omega, by omega, by omega⟩
   exact ⟨e'.symm.trans e⟩
+
+/-- **`π^{C₂}_{0,2} ≅ ℤ`**: the case `w = 2` of `c2StablePi_zero_of_even`. -/
+theorem c2StablePi_zero_two : Nonempty (C2StablePi 0 2 ≃+ ℤ) :=
+  c2StablePi_zero_of_even 2 le_rfl even_two
+
+/-- **`π^{C₂}_{0,3} ≅ ℤ/2`**: the case `w = 3` of `c2StablePi_zero_of_odd`. -/
+theorem c2StablePi_zero_three : Nonempty (C2StablePi 0 3 ≃+ ZMod 2) :=
+  c2StablePi_zero_of_odd 3 le_rfl ⟨1, rfl⟩
 
 /-! ## Rationally -/
 

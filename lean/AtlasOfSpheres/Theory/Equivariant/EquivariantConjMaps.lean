@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantLoops
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
+import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
 
 /-!
 # Based maps of `C₂`-spaces as a `C₂`-space
@@ -13,7 +14,11 @@ The based maps `Z → X'` of two `C₂`-spaces, with the action by conjugation (
 `X → Map_*(Z, X')`, a map of `C₂`-spaces (`conjAdjoint`), and the based `C₂`-maps
 `S^{bσ} → Map_*(Z, X')` are the based `C₂`-maps `S^{bσ} ∧ Z → X'` (`signConjHomeomorph`); under
 this the map induced by the adjoint is `f ↦ f ∧ id_Z` (`signConjHomeomorph_signMapsMap`). Without
-the action, `Map_*(S^σ, X')` is the loop space of `X'` (`signLoopHomeomorph`).
+the action, `Map_*(S^σ, X')` is the loop space of `X'` (`signLoopHomeomorph`), and in general
+`Map_*(S^{cσ}, X)` is the space `Ω^c X` of `c`-fold loops (`conjSphereHomeomorph`), along the cube
+map `I^c → S^{cσ}`; its inverse is the evaluation `sphereEval : S^{cσ} × Ω^c X → X` of a loop on
+the sphere, under which `-1` on `S^{cσ}` is the flip of all coordinates of the loop
+(`sphereEval_neg_one_smul`).
 -/
 
 open MulAction Topology ContinuousMap Set TauCeti
@@ -260,5 +265,99 @@ theorem signLoopHomeomorph_apply (f : ConjMaps (pt_mem_fixedPoints (m := 0) (n :
     (s : Fin 1 → I) : signLoopHomeomorph hx₀' f s = f.map (repCube 1 s) := rfl
 
 end SignLoop
+
+/-! ## Evaluating a generalized loop on the sphere `S^{bσ}` -/
+
+section SphereEval
+
+variable {X : Type*} [TopologicalSpace X] {x₀ : X} {b : ℕ}
+
+/-- The evaluation `(s, γ) ↦ γ(s)` of generalized loops on the cube. -/
+def genLoopEval (b : ℕ) : C((Fin b → I) × Ω^ (Fin b) X x₀, X) :=
+  ⟨fun w ↦ w.2 w.1, (continuous_subtypeVal.comp continuous_snd).eval continuous_fst⟩
+
+/-- A generalized loop sends the boundary of the cube to the base point. -/
+lemma genLoopEval_boundary (s : Fin b → I) (hs : s ∈ Cube.boundary (Fin b))
+    (γ : Ω^ (Fin b) X x₀) : genLoopEval b (s, γ) = x₀ := γ.2 s hs
+
+/-- **The evaluation of generalized loops on the sphere `S^{bσ}`**: a generalized loop
+`γ : I^b/∂ → X` is a based map on the sphere along the cube map `I^b → S^{bσ}`. -/
+def sphereEval (b : ℕ) : C(RepSphere 0 b × Ω^ (Fin b) X x₀, X) :=
+  ⟨fun q ↦ descendFun x₀ (genLoopEval b) q.1 q.2,
+    continuous_descendFun x₀ (genLoopEval b) genLoopEval_boundary⟩
+
+/-- On the image of the cube the evaluation on the sphere is the evaluation on the cube. -/
+@[simp]
+lemma sphereEval_repCube (s : Fin b → I) (γ : Ω^ (Fin b) X x₀) :
+    sphereEval b (repCube b s, γ) = γ s :=
+  descendFun_repCube x₀ (genLoopEval b) genLoopEval_boundary s γ
+
+/-- The evaluation at the base point of the sphere is the base point. -/
+@[simp]
+lemma sphereEval_pt (γ : Ω^ (Fin b) X x₀) : sphereEval b (pt 0 b, γ) = x₀ :=
+  descendFun_pt x₀ (genLoopEval b) γ
+
+/-- The evaluation of the constant loop is the base point. -/
+@[simp]
+lemma sphereEval_const (y : RepSphere 0 b) :
+    sphereEval b (y, (GenLoop.const : Ω^ (Fin b) X x₀)) = x₀ := by
+  by_cases hy : y = pt 0 b
+  · rw [hy, sphereEval_pt]
+  · obtain ⟨s, rfl⟩ := exists_repCube_eq b y hy
+    rw [sphereEval_repCube]
+    rfl
+
+/-- **The antipodal action on `S^{bσ}` is the flip of all coordinates of the loop**:
+$\gamma(-y) = (\gamma \circ \mathrm{flip})(y)$, since the cube map turns the flip
+$s_i \mapsto 1 - s_i$ of all coordinates into the action of `-1`. -/
+theorem sphereEval_neg_one_smul (y : RepSphere 0 b) (γ : Ω^ (Fin b) X x₀) :
+    sphereEval b ((-1 : C₂) • y, γ) = sphereEval b (y, GenLoop.flipOn Finset.univ γ) := by
+  by_cases hy : y = pt 0 b
+  · rw [hy, pt_mem_fixedPoints, sphereEval_pt, sphereEval_pt]
+  · obtain ⟨s, rfl⟩ := exists_repCube_eq b y hy
+    rw [← repCube_symm, sphereEval_repCube, sphereEval_repCube, GenLoop.flipOn_apply]
+    exact congrArg γ (funext fun i ↦ by
+      rw [GenLoop.flipCube_apply, ite_eq_left (Finset.mem_univ i)])
+
+end SphereEval
+
+/-! ## Based maps out of `S^{cσ}` are `c`-fold loops -/
+
+section ConjSphere
+
+variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
+  (hx₀ : x₀ ∈ fixedPoints C₂ X) (c : ℕ)
+
+local notation "hS" => pt_mem_fixedPoints (m := 0) (n := c)
+
+/-- **Based maps out of `S^{cσ}` are `c`-fold loops**, along the cube map `I^c → S^{cσ}`: a based
+map `f` goes to `f ∘ repCube`, and a loop `γ` to the map `y ↦ sphereEval (y, γ)` that it induces on
+the quotient of the cube by its boundary. -/
+def conjSphereHomeomorph : ConjMaps hS hx₀ ≃ₜ Ω^ (Fin c) X x₀ where
+  toFun f := ⟨f.map.comp (repCube c), fun s hs ↦ by
+    change f.map (repCube c s) = x₀
+    rw [repCube_boundary c s hs]; exact f.map_base⟩
+  invFun := conjFamily _ hx₀ ⟨fun w : Ω^ (Fin c) X x₀ × RepSphere 0 c ↦ sphereEval c (w.2, w.1),
+    (sphereEval c).continuous.comp continuous_swap⟩ fun γ ↦ sphereEval_pt γ
+  left_inv f := ConjMaps.ext fun y ↦ by
+    change sphereEval c (y, _) = f.map y
+    by_cases hy : y = pt 0 c
+    · rw [hy, sphereEval_pt, f.map_base]
+    · obtain ⟨s, rfl⟩ := exists_repCube_eq c y hy
+      exact sphereEval_repCube s _
+  right_inv γ := Subtype.ext <| ContinuousMap.ext fun s ↦ sphereEval_repCube s γ
+  continuous_toFun := Continuous.subtype_mk
+    ((continuous_precomp (repCube c)).comp continuous_subtypeVal) _
+  continuous_invFun := ContinuousMap.continuous _
+
+/-- The loop of a based map on `S^{cσ}` is the map after the cube map. -/
+lemma conjSphereHomeomorph_apply (f : ConjMaps hS hx₀) (s : Fin c → I) :
+    conjSphereHomeomorph hx₀ c f s = f.map (repCube c s) := rfl
+
+/-- The constant map on `S^{cσ}` is the constant loop. -/
+lemma conjSphereHomeomorph_const :
+    conjSphereHomeomorph hx₀ c (ConjMaps.const hS hx₀) = GenLoop.const := rfl
+
+end ConjSphere
 
 end AtlasOfSpheres
