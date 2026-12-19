@@ -1,10 +1,11 @@
 // /refs/: the literature, and the works not yet seen.
 import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
-import { B, ERRATA, ERRATA_BY_ID, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
+import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
 import { itemLink, itemUrl, problemUrl } from "../links.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
 import { breadcrumbs } from "../jsonld.mjs";
+import { fmtN } from "../text.mjs";
 import { foldAll, foldRow, page } from "../frame.mjs";
 import { workLd } from "../item-search.mjs";
 
@@ -106,6 +107,10 @@ page("/refs/", {
   },
   body:
     "<h1>References</h1>" +
+    // how much literature stands behind the list (scripts/literature_numbers.py)
+    `<p>The atlases cite ${fmtN(B.references.length)} works. In collecting them, Claude went through ` +
+    `${fmtN(LIT_NUMBERS.considered)} research papers, sorted them by title and abstract and read ` +
+    `${fmtN(LIT_NUMBERS.read)} of them in full (counts as of ${esc(LIT_NUMBERS.as_of)}).</p>` +
     (UNSEEN.length
       ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
         "the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>"

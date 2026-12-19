@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { blocks, esc, inline } from "../../lib/md.mjs";
 import { DATA_DIR, env, ORIGIN, REPO, ROOT, WRITE } from "../config.mjs";
-import { ATLAS_ORDER, atlases, B, bases, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
+import { ATLAS_ORDER, atlases, B, bases, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
+import { fmtN } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { byModel, leanProved } from "../badges.mjs";
 import { defaultBase } from "../console.mjs";
@@ -42,6 +43,11 @@ const textVars = {
   cells: B.counts.cells,
   open_cells: B.open_cells.length,
   refs: B.references.length,
+  // the literature campaign (scripts/literature_numbers.py)
+  lit_considered: fmtN(LIT_NUMBERS.considered),
+  lit_read: fmtN(LIT_NUMBERS.read),
+  lit_set_aside: fmtN(LIT_NUMBERS.set_aside),
+  lit_date: LIT_NUMBERS.as_of,
   errata: B.counts.errata,
   efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0,
