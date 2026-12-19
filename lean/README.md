@@ -239,6 +239,7 @@ with small representatives, made fibrant by the small object argument for a smal
 |---|---|
 | `SPshFrame.lean` | A frame for fibrant simplicial presheaves: generating maps with the horns at the representatives, `J` closed under the left adjoint of a shift, the fibrant replacement, fibrant presheaves objectwise Kan and their shifts fibrant |
 | `SPshCotensor.lean` | Cotensors of fibrant simplicial presheaves by simplicial sets: the corner map of a cotensor by a monomorphism keeps the right lifting property against `J` |
+| `SPshPointed.lean` | The pointed layer of the frame: base points, the fibrant replacement of a pointed space with `X ⟶ R X` and on maps, fibrant pointed spaces, extensions over the replacement |
 
 ### `Theory/Stable/`: Spectra and completions
 

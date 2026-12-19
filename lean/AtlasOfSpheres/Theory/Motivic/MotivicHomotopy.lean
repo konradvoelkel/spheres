@@ -1,5 +1,6 @@
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrant
+import AtlasOfSpheres.Theory.Presheaf.SPshPointed
 import AtlasOfSpheres.Theory.Motivic.PointedPaths
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Grp.Colimits
@@ -70,19 +71,13 @@ variable {S : Scheme.{u}}
 
 /-! ### The homotopy groups of an objectwise Kan presheaf -/
 
-/-- A base point of a simplicial presheaf: a vertex of every value, compatible with restriction. -/
-structure SPsh.BasePoint (Y : SPsh S) where
-  /-- The base point of `Y(V)`. -/
-  pt : ∀ V : (SmFtSite S)ᵒᵖ, (Y.obj V) _⦋0⦌
-  map_pt : ∀ {V W : (SmFtSite S)ᵒᵖ} (f : V ⟶ W), (Y.map f).app _ (pt V) = pt W
+/-- A base point of a simplicial presheaf: a vertex of every value, compatible with restriction
+(the frame's, `SPshFrame.BasePoint`). -/
+abbrev SPsh.BasePoint (Y : SPsh S) := SPshFrame.BasePoint Y
 
 /-- The image of a base point. -/
-def SPsh.BasePoint.map {Y Z : SPsh S} (y : Y.BasePoint) (φ : Y ⟶ Z) : Z.BasePoint where
-  pt V := (φ.app V).app _ (y.pt V)
-  map_pt {V W} f := by
-    rw [← y.map_pt f]
-    exact (congrFun (congrArg (fun g : Y.obj V ⟶ Z.obj W ↦ (g.app (op ⦋0⦌) : _ → _))
-      (φ.naturality f)) (y.pt V)).symm
+abbrev SPsh.BasePoint.map {Y Z : SPsh S} (y : Y.BasePoint) (φ : Y ⟶ Z) : Z.BasePoint :=
+  SPshFrame.BasePoint.map y φ
 
 lemma pi_map_congr {n : ℕ} {X Y : SSet.{u}} {x : X _⦋0⦌} {y : Y _⦋0⦌} {f g : X ⟶ Y} (h : f = g)
     (hf : f.app _ x = y) (a : SSet.KanComplex.π n X x) :
@@ -135,32 +130,23 @@ def gmLoops (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : (SmFtSite S)ᵒᵖ ⥤ Grp
 /-! ### Pointed spaces -/
 
 /-- The underlying simplicial presheaf of a pointed space. -/
-def MotSpaceFtOn.forget (S : Scheme.{u}) : MotSpaceFtOn S ⥤ SPsh S :=
-  (Functor.whiskeringRight _ _ _).obj (Under.forget _)
+abbrev MotSpaceFtOn.forget (S : Scheme.{u}) : MotSpaceFtOn S ⥤ SPsh S := SPshFrame.forget _
 
 /-- The base point of a pointed space. -/
-def MotSpaceFtOn.basePoint (X : MotSpaceFtOn S) : ((MotSpaceFtOn.forget S).obj X).BasePoint where
-  pt V := (X.obj V).point (op ⦋0⦌)
-  map_pt {_ W} f :=
-    congrFun (congrArg (fun g : Δ[0] ⟶ (X.obj W).right ↦ (g.app (op ⦋0⦌) : _ → _))
-      (Under.w (X.map f))) _
+abbrev MotSpaceFtOn.basePoint (X : MotSpaceFtOn S) : ((MotSpaceFtOn.forget S).obj X).BasePoint :=
+  SPshFrame.basePoint X
 
-/-! ### The fibrant replacement of a pointed space -/
+/-! ### The fibrant replacement of a pointed space
 
-@[ext]
+The frame's pointed layer (`Theory/Presheaf/SPshPointed.lean`) with the motivic frame. -/
+
 lemma SPsh.BasePoint.ext {Y : SPsh S} {y y' : Y.BasePoint} (h : ∀ V, y.pt V = y'.pt V) :
-    y = y' := by
-  cases y; cases y'
-  congr
-  exact funext h
+    y = y' :=
+  SPshFrame.BasePoint.ext h
 
 /-- A simplicial presheaf with a base point, as a pointed space. -/
-def SPsh.BasePoint.toPointed {Y : SPsh S} (y : Y.BasePoint) : MotSpaceFtOn S where
-  obj V := Under.mk (SSet.const (y.pt V) : Δ[0] ⟶ Y.obj V)
-  map {V W} f :=
-    Under.homMk (Y.map f) ((SSet.const_comp _ _).trans (congrArg SSet.const (y.map_pt f)))
-  map_id V := by ext : 1; exact Y.map_id V
-  map_comp f g := by ext : 1; exact Y.map_comp f g
+abbrev SPsh.BasePoint.toPointed {Y : SPsh S} (y : Y.BasePoint) : MotSpaceFtOn S :=
+  SPshFrame.BasePoint.toPointed y
 
 lemma SPsh.BasePoint.forget_toPointed {Y : SPsh S} (y : Y.BasePoint) :
     (MotSpaceFtOn.forget S).obj y.toPointed = Y := rfl
@@ -168,7 +154,7 @@ lemma SPsh.BasePoint.forget_toPointed {Y : SPsh S} (y : Y.BasePoint) :
 /-- The base point of the pointed space of a base point. -/
 lemma SPsh.BasePoint.basePoint_toPointed {Y : SPsh S} (y : Y.BasePoint) :
     y.toPointed.basePoint = y :=
-  SPsh.BasePoint.ext fun _ ↦ PtSSet.const_app_zero _ _
+  SPshFrame.BasePoint.basePoint_toPointed y
 
 namespace MotSpaceFtOn
 
@@ -177,16 +163,20 @@ open SPsh
 /-- The motivic fibrant replacement of a pointed space: the fibrant replacement of the underlying
 presheaf, pointed by the image of the base point. -/
 def fibrantReplacement (X : MotSpaceFtOn S) : MotSpaceFtOn S :=
-  (X.basePoint.map ((SPsh.toFibrantReplacement S).app ((forget S).obj X))).toPointed
+  (motivicFrame S).pointedFibrantReplacement X
 
 /-- The fibrant replacement of a pointed space is motivically fibrant. -/
 theorem isMotivicFibrant_fibrantReplacement (X : MotSpaceFtOn S) :
     IsMotivicFibrant ((forget S).obj X.fibrantReplacement) :=
-  SPsh.isMotivicFibrant_fibrantReplacement ((forget S).obj X)
+  (motivicFrame S).isFibrant_pointedFibrantReplacement X
 
 /-- A pointed space is fibrant when its underlying presheaf is motivically fibrant. -/
-class IsFibrant (Z : MotSpaceFtOn S) : Prop where
-  out : IsMotivicFibrant ((forget S).obj Z)
+abbrev IsFibrant (Z : MotSpaceFtOn S) : Prop := (motivicFrame S).PointedFibrant Z
+
+/-- The underlying presheaf of a fibrant pointed space is motivically fibrant. -/
+theorem IsFibrant.out {Z : MotSpaceFtOn S} [h : Z.IsFibrant] :
+    IsMotivicFibrant ((forget S).obj Z) :=
+  SPshFrame.PointedFibrant.out (self := h)
 
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
     SSet.KanComplex (((forget S).obj Z).obj V) :=

@@ -237,46 +237,19 @@ theorem comp_loopsP1Adjoint {E' E Z : MotSpaceFtOn S} (f : E' ⟶ E)
 
 /-- The fibrant replacement of pointed spaces on maps. -/
 def fibrantReplacementMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) :
-    X.fibrantReplacement ⟶ Y.fibrantReplacement where
-  app V := Under.homMk (((SPsh.fibrantReplacement S).map ((forget S).map f)).app V)
-    ((SSet.const_comp _ _).trans (congrArg SSet.const
-      ((congrFun (congrArg (fun g : (X.obj V).right ⟶
-          ((SPsh.fibrantReplacement S).obj ((forget S).obj Y)).obj V ↦ (g.app (op ⦋0⦌) : _ → _))
-        (congrArg (fun t ↦ t.app V)
-          ((SPsh.toFibrantReplacement S).naturality ((forget S).map f))).symm) _).trans
-        (congrArg (fun z ↦ (((SPsh.toFibrantReplacement S).app ((forget S).obj Y)).app V).app
-          (op ⦋0⦌) z) (PointedSSet.app_point (f.app V) _)))))
-  naturality V W g := by
-    ext : 1
-    exact ((SPsh.fibrantReplacement S).map ((forget S).map f)).naturality g
+    X.fibrantReplacement ⟶ Y.fibrantReplacement :=
+  (motivicFrame S).pointedFibrantReplacementMap f
 
 lemma toFibrantReplacement_naturality {X Y : MotSpaceFtOn S} (f : X ⟶ Y) :
-    X.toFibrantReplacement ≫ fibrantReplacementMap f = f ≫ Y.toFibrantReplacement := by
-  ext V : 3
-  have h : ((SPsh.toFibrantReplacement S).app ((forget S).obj X)).app V ≫
-      ((SPsh.fibrantReplacement S).map ((forget S).map f)).app V =
-      (f.app V).right ≫ ((SPsh.toFibrantReplacement S).app ((forget S).obj Y)).app V :=
-    congrArg (fun t ↦ t.app V) ((SPsh.toFibrantReplacement S).naturality ((forget S).map f)).symm
-  exact h
+    X.toFibrantReplacement ≫ fibrantReplacementMap f = f ≫ Y.toFibrantReplacement :=
+  (motivicFrame S).toPointedFibrantReplacement_naturality f
 
-lemma fibrantReplacementMap_id (X : MotSpaceFtOn S) : fibrantReplacementMap (𝟙 X) = 𝟙 _ := by
-  ext V : 3
-  have h : ((SPsh.fibrantReplacement S).map ((forget S).map (𝟙 X))).app V = 𝟙 _ :=
-    congrArg (fun t ↦ NatTrans.app t V)
-      ((congrArg (SPsh.fibrantReplacement S).map ((forget S).map_id X)).trans
-        ((SPsh.fibrantReplacement S).map_id _))
-  exact h
+lemma fibrantReplacementMap_id (X : MotSpaceFtOn S) : fibrantReplacementMap (𝟙 X) = 𝟙 _ :=
+  (motivicFrame S).pointedFibrantReplacementMap_id X
 
 lemma fibrantReplacementMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    fibrantReplacementMap (f ≫ g) = fibrantReplacementMap f ≫ fibrantReplacementMap g := by
-  ext V : 3
-  have h : ((SPsh.fibrantReplacement S).map ((forget S).map (f ≫ g))).app V =
-      ((SPsh.fibrantReplacement S).map ((forget S).map f)).app V ≫
-        ((SPsh.fibrantReplacement S).map ((forget S).map g)).app V :=
-    congrArg (fun t ↦ NatTrans.app t V)
-      ((congrArg (SPsh.fibrantReplacement S).map ((forget S).map_comp f g)).trans
-        ((SPsh.fibrantReplacement S).map_comp _ _))
-  exact h
+    fibrantReplacementMap (f ≫ g) = fibrantReplacementMap f ≫ fibrantReplacementMap g :=
+  (motivicFrame S).pointedFibrantReplacementMap_comp f g
 
 /-! ### Functoriality of the presheaves of homotopy groups -/
 
