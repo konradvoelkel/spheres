@@ -255,6 +255,7 @@ with small representatives, made fibrant by the small object argument for a smal
 | `SPshCotensor.lean` | Cotensors of fibrant simplicial presheaves by simplicial sets: the corner map of a cotensor by a monomorphism keeps the right lifting property against `J` |
 | `SPshPointed.lean` | The pointed layer of the frame: base points, the fibrant replacement of a pointed space with `X ⟶ R X` and on maps, fibrant pointed spaces, extensions over the replacement |
 | `SPshMaps.lean` | Pointed mapping spaces and homotopy fibres in the frame: `Map_*(K, -)`, the homotopy fibre of a map of pointed spaces, both fibrant for fibrant spaces by the cotensor theorem; simplicial loops |
+| `SPshHomotopy.lean` | Pointed homotopies `Δ[1]₊ ∧ A ⟶ W` in the frame: based maps from `L` and homotopy fibres keep them; pointed-homotopic maps agree on homotopy groups; two extensions to the fibrant replacement that agree on `X` are pointed homotopic |
 
 ### `Theory/Stable/`: Spectra and completions
 
@@ -273,6 +274,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `C2Fibrant.lean` | The fibrant replacement of `C₂`-spaces, by the small object argument for the horn inclusions at the representables of the orbit category (`C2SPsh.J`), with Kan complexes as values; pointed (`C2Space.fibrantReplacement`, `X ⟶ R X` natural) |
 | `C2Loops.lean` | The `σ`-loops `Ω^σ Z` of a `C₂`-space: the homotopy fibre of the restriction `Z ⟶ Z^{y(C₂/e)}` along `y(C₂/e) ⟶ *`, fibrant when `Z` is, with its projection, lifts and maps |
 | `C2Suspension.lean` | The map `R X ⟶ Ω Ω^σ R Y` of a map `S^ρ ∧ X ⟶ Y`: the adjunction `(C₂/e)₊ ∧ - ⊣ (-)^{y(C₂/e)}` on maps, the adjoint `A ⟶ Ω^σ Z` of a map `A ∧ S^σ ⟶ Z`, and its extension to the fibrant replacement |
+| `C2LoopsHomotopy.lean` | Pointed homotopies through `Ω^σ`: the counit `(C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`, maps out of `E ∧ A^{y(C₂/e)}`, and a pointed homotopy of maps `A ⟶ W` gives one of `Ω^σ A ⟶ Ω^σ W` |
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 

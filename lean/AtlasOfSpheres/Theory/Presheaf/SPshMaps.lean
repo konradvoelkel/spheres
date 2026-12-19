@@ -186,6 +186,31 @@ lemma homotopyFiberMap_comp {Z W Z' W' Z'' W'' : Cᵒᵖ ⥤ PointedSSet.{u}} {f
       Category.assoc]) = homotopyFiberMap a b h ≫ homotopyFiberMap a' b' h' := by
   apply pullback.hom_ext <;> simp [homotopyFiberMap, homotopyFiber, pullback.map]
 
+/-- The path of a point of the homotopy fibre. -/
+def homotopyFiberPath {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) :
+    homotopyFiber f ⟶ (mapsFrom C PtSSet.interval).obj W :=
+  pullback.fst _ _
+
+/-- The path ends at the image of the point and at the base point. -/
+lemma homotopyFiberPath_condition {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) :
+    homotopyFiberPath f ≫ (mapsFromPre PtSSet.boundaryIntervalι).app W =
+      homotopyFiberπ f ≫ f ≫ toMapsFromBoundary W :=
+  pullback.condition
+
+/-- Maps to the homotopy fibre agree when their paths and points agree. -/
+lemma homotopyFiber_hom_ext {A Z W : Cᵒᵖ ⥤ PointedSSet.{u}} {f : Z ⟶ W}
+    {g g' : A ⟶ homotopyFiber f} (h₁ : g ≫ homotopyFiberPath f = g' ≫ homotopyFiberPath f)
+    (h₂ : g ≫ homotopyFiberπ f = g' ≫ homotopyFiberπ f) : g = g' :=
+  pullback.hom_ext h₁ h₂
+
+/-- The path of the map of homotopy fibres is the image of the path. -/
+@[reassoc]
+lemma homotopyFiberMap_path {Z W Z' W' : Cᵒᵖ ⥤ PointedSSet.{u}} {f : Z ⟶ W} {f' : Z' ⟶ W'}
+    (a : Z ⟶ Z') (b : W ⟶ W') (h : f ≫ b = a ≫ f') :
+    homotopyFiberMap a b h ≫ homotopyFiberPath f' =
+      homotopyFiberPath f ≫ (mapsFrom C PtSSet.interval).map b :=
+  pullback.lift_fst _ _ _
+
 /-! ### Adjoints of maps from a smash product with a constant -/
 
 /-- The adjoint `E ⟶ Map_*(K, F)` of a map `K ∧ E ⟶ F` from the smash product with a constant
