@@ -51,6 +51,7 @@ namespace AtlasOfSpheres
 abbrev SmSite (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth ⊤ S
 
 set_option backward.isDefEq.respectTransparency.types false in
+/-- `Sm/S` is a category, with morphisms in the universe of the schemes. -/
 instance (S : Scheme.{u}) : Category.{u} (SmSite S) := inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -152,14 +153,17 @@ def toSm (S : Scheme.{u}) : AffSmSite S ⥤ SmSite S :=
   MorphismProperty.CostructuredArrow.toOver _ _ _
 
 set_option backward.isDefEq.respectTransparency.types false in
+/-- `Spec` from affine smooth `S`-schemes to `Sm/S` is faithful. -/
 instance : (toSm S).Faithful :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Faithful
 
 set_option backward.isDefEq.respectTransparency.types false in
+/-- `Spec` from affine smooth `S`-schemes to `Sm/S` is full. -/
 instance : (toSm S).Full :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Full
 
 set_option backward.isDefEq.respectTransparency.types false in
+/-- The affine smooth `S`-schemes form an essentially small category. -/
 instance : EssentiallySmall.{u} (AffSmSite S) :=
   essentiallySmall_costructuredArrow_Spec _ fun _ _ f (_ : Smooth f) ↦ inferInstance
 
@@ -179,6 +183,7 @@ theorem exists_cover (X : SmSite S) :
     (isNisnevichCovering_of_zariski 𝒰.openCover.mem₀),
     fun i j ↦ hasPullback_of_smooth (f i) (f j)⟩
 
+/-- Every smooth `S`-scheme is covered by affine ones, for the Nisnevich topology. -/
 instance : (toSm S).IsCoverDense (smNisnevichTopology S) where
   is_cover X := by
     obtain ⟨ι, U, f, hf, -⟩ := exists_cover X
@@ -191,10 +196,12 @@ variable (S) in
 def nisnevichTopology : GrothendieckTopology (AffSmSite S) :=
   (toSm S).inducedTopology (smNisnevichTopology S)
 
+/-- The affine smooth `S`-schemes are a dense subsite of `Sm/S`. -/
 instance : (toSm S).IsDenseSubsite (nisnevichTopology S) (smNisnevichTopology S) := by
   dsimp [nisnevichTopology]
   infer_instance
 
+/-- The affine smooth `S`-schemes are `1`-hypercover dense in `Sm/S`. -/
 instance : (toSm S).IsOneHypercoverDense.{u} (nisnevichTopology S) (smNisnevichTopology S) :=
   isOneHypercoverDense_of_hasPullback exists_cover
 
@@ -209,9 +216,11 @@ variable {A : Type*} [Category.{u} A]
   [(CategoryTheory.forget A).ReflectsIsomorphisms]
   [PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget A)]
 
+/-- Sheafification on the affine smooth `S`-schemes exists. -/
 instance AffSmSite.hasSheafify : HasSheafify (AffSmSite.nisnevichTopology S) A :=
   hasSheafifyEssentiallySmallSite.{u} _ _
 
+/-- Nisnevich sheaves on `Sm/S` are Nisnevich sheaves on the affine smooth `S`-schemes. -/
 instance : ((AffSmSite.toSm S).sheafPushforwardContinuous A
     (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).IsEquivalence :=
   Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _

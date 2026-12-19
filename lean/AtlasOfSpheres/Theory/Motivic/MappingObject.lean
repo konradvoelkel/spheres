@@ -46,16 +46,19 @@ def homEquiv (K : SSet.{u}) (A : C) : (K ⟶ (mapObj G W).obj (op A)) ≃ (A ⊗
 lemma homEquiv_apply (K : SSet.{u}) (A : C) (g : K ⟶ (mapObj G W).obj (op A)) :
     homEquiv adj K A g = uncurry ((adj.homEquiv K ((ihom A).obj W)).symm g) := rfl
 
+/-- `homEquiv` is natural in the simplicial set. -/
 lemma homEquiv_comp {K K' : SSet.{u}} (k : K ⟶ K') {A : C} (g : K' ⟶ (mapObj G W).obj (op A)) :
     homEquiv adj K A (k ≫ g) = A ◁ F.map k ≫ homEquiv adj K' A g := by
   exact (congrArg uncurry (adj.homEquiv_naturality_left_symm k g)).trans
     (uncurry_natural_left _ _)
 
+/-- `homEquiv` is natural in the object `A`. -/
 lemma homEquiv_map {K : SSet.{u}} {A B : C} (s : A ⟶ B) (g : K ⟶ (mapObj G W).obj (op B)) :
     homEquiv adj K A (g ≫ (mapObj G W).map s.op) = s ▷ F.obj K ≫ homEquiv adj K B g := by
   exact (congrArg uncurry (adj.homEquiv_naturality_right_symm g ((pre s).app W))).trans
     (uncurry_pre_app _ _ s)
 
+/-- The inverse of `homEquiv` is natural in the simplicial set. -/
 lemma homEquiv_symm_comp {K K' : SSet.{u}} (k : K ⟶ K') {A : C} (g : A ⊗ F.obj K' ⟶ W) :
     (homEquiv adj K A).symm (A ◁ F.map k ≫ g) = k ≫ (homEquiv adj K' A).symm g := by
   rw [Equiv.symm_apply_eq, homEquiv_comp, Equiv.apply_symm_apply]
@@ -99,6 +102,7 @@ section Tensor
 
 variable [F.Monoidal]
 
+/-- `tensorHomEquiv`, unfolded through `homEquiv` and the monoidal structure of `F`. -/
 lemma tensorHomEquiv_apply (K L : SSet.{u}) (A : C) (g : L ⟶ (mapObj G W).obj (op (A ⊗ F.obj K))) :
     tensorHomEquiv adj K L A g = curry ((homEquiv adj (K ⊗ L) A).symm
       (A ◁ Functor.OplaxMonoidal.δ F K L ≫ (α_ _ _ _).inv ≫ homEquiv adj L _ g)) := by
@@ -106,6 +110,7 @@ lemma tensorHomEquiv_apply (K L : SSet.{u}) (A : C) (g : L ⟶ (mapObj G W).obj 
     whiskerLeftIso_inv, Functor.Monoidal.μIso_inv, Iso.refl_hom, Category.comp_id, Category.assoc]
   rfl
 
+/-- `tensorHomEquiv` is natural in `L`. -/
 lemma tensorHomEquiv_comp {K L L' : SSet.{u}} (l : L ⟶ L') {A : C}
     (g : L' ⟶ (mapObj G W).obj (op (A ⊗ F.obj K))) :
     tensorHomEquiv adj K L A (l ≫ g) = l ≫ tensorHomEquiv adj K L' A g := by
@@ -115,6 +120,7 @@ lemma tensorHomEquiv_comp {K L L' : SSet.{u}} (l : L ⟶ L') {A : C}
   rw [← whiskerLeft_comp_assoc, ← Functor.OplaxMonoidal.δ_natural_right, whiskerLeft_comp_assoc,
     associator_inv_naturality_right_assoc]
 
+/-- `tensorHomEquiv` is natural in `K`. -/
 lemma tensorHomEquiv_map {K K' L : SSet.{u}} (k : K ⟶ K') {A : C}
     (g : L ⟶ (mapObj G W).obj (op (A ⊗ F.obj K'))) :
     tensorHomEquiv adj K L A (g ≫ (mapObj G W).map (A ◁ F.map k).op) =
@@ -136,11 +142,13 @@ def tensorIso (K : SSet.{u}) (A : C) :
   inv_hom_id := by
     rw [← tensorHomEquiv_comp, Category.comp_id, Equiv.apply_symm_apply]
 
+/-- `tensorIso` is `tensorHomEquiv` on points. -/
 lemma comp_tensorIso_hom {K L : SSet.{u}} {A : C}
     (g : L ⟶ (mapObj G W).obj (op (A ⊗ F.obj K))) :
     g ≫ (tensorIso adj W K A).hom = tensorHomEquiv adj K L A g := by
   rw [tensorIso, ← tensorHomEquiv_comp, Category.comp_id]
 
+/-- `tensorIso` is natural in `K`. -/
 lemma tensorIso_hom_pre {K K' : SSet.{u}} (k : K ⟶ K') (A : C) :
     (tensorIso adj W K' A).hom ≫ (pre k).app _ =
       (mapObj G W).map (A ◁ F.map k).op ≫ (tensorIso adj W K A).hom := by
@@ -153,6 +161,7 @@ def unitEnd (F : SSet.{u} ⥤ C) [F.Monoidal] (A : C) : A ⟶ A ⊗ F.obj (Δ[0]
 
 open Simplicial in
 omit [MonoidalClosed C] in
+/-- The comultiplication of `F` at `Δ[0] ⊗ L`, through the unit of `F`. -/
 lemma δ_point (L : SSet.{u}) : Functor.OplaxMonoidal.δ F (Δ[0] : SSet.{u}) L =
     F.map (CartesianMonoidalCategory.snd _ _) ≫ (λ_ _).inv ≫
       (Functor.LaxMonoidal.ε F ≫ F.map (SSet.stdSimplex.isTerminalObj₀.from (𝟙_ _))) ▷ F.obj L := by
@@ -166,6 +175,7 @@ lemma δ_point (L : SSet.{u}) : Functor.OplaxMonoidal.δ F (Δ[0] : SSet.{u}) L 
   rw [Functor.LaxMonoidal.left_unitality_inv_assoc, ← F.map_comp, ← F.map_comp, h, F.map_id]
 
 open Simplicial SSet.KanComplex in
+/-- `Map(A ⊗ F Δ[0], W) ≅ Map(A, W)` is `tensorIso` at `Δ[0]`. -/
 lemma map_unitEnd_toPoints (A : C) :
     (mapObj G W).map (unitEnd F A).op ≫ toPoints ((mapObj G W).obj (op A)) =
       (tensorIso adj W (Δ[0] : SSet.{u}) A).hom := by

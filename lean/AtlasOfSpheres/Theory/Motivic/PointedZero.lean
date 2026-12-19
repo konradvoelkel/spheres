@@ -74,6 +74,7 @@ def ofVertex {X : PointedSSet.{u}} (x : X.right _⦋0⦌) : 𝟙_ PointedSSet.{u
       rw [PointedSSet.hom_eq_const, PointedSSet.hom_eq_const, SSet.const_comp]
       rfl)
 
+/-- `ofVertex x` sends the vertex that is not the base point to `x`. -/
 lemma ofVertex_app_zero {X : PointedSSet.{u}} (x : X.right _⦋0⦌) :
     (ofVertex x).right.app (op ⦋0⦌) (tensorUnitSimplex _) = x :=
   (congrArg (fun g : ⦋0⦌ ⟶ ⦋0⦌ ↦ X.right.map g.op x)
@@ -94,6 +95,7 @@ lemma unit_hom_ext {X : PointedSSet.{u}} {f g : 𝟙_ PointedSSet.{u} ⟶ X}
       (tensorUnitSimplex _)
     exact hf.trans ((congrArg _ h).trans hg.symm)
 
+/-- `ofVertex` is natural. -/
 lemma ofVertex_comp {X Y : PointedSSet.{u}} (x : X.right _⦋0⦌) (f : X ⟶ Y) :
     ofVertex x ≫ f = ofVertex (f.right.app _ x) :=
   unit_hom_ext ((congrArg (f.right.app (op ⦋0⦌)) (ofVertex_app_zero x)).trans

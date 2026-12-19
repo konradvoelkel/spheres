@@ -43,16 +43,20 @@ def toRing (f : X ⟶ Spec A) : A ⟶ Γ(X, ⊤) := (Scheme.ΓSpecIso A).inv ≫
 /-- The morphism to an affine scheme of a ring homomorphism. -/
 def ofRing (φ : A ⟶ Γ(X, ⊤)) : X ⟶ Spec A := X.toSpecΓ ≫ Spec.map φ
 
+/-- `toRing` of a composite is `toRing` followed by the map of global sections. -/
 lemma toRing_comp (g : Y ⟶ X) (f : X ⟶ Spec A) : toRing (g ≫ f) = toRing f ≫ g.appTop := by
   simp [toRing]
 
+/-- `toRing` of `Spec.map φ` is `φ`, up to `Γ(Spec B) ≅ B`. -/
 lemma toRing_specMap (φ : A ⟶ B) : toRing (Spec.map φ) = φ ≫ (Scheme.ΓSpecIso B).inv :=
   (Scheme.ΓSpecIso_inv_naturality φ).symm
 
+/-- `toRing` undoes `ofRing`. -/
 lemma toRing_ofRing (φ : A ⟶ Γ(X, ⊤)) : toRing (ofRing φ) = φ := by
   rw [ofRing, toRing_comp, toRing_specMap, Category.assoc, Scheme.toSpecΓ_appTop,
     Iso.inv_hom_id, Category.comp_id]
 
+/-- A morphism to an affine scheme is determined by its ring homomorphism. -/
 lemma toRing_injective {f g : X ⟶ Spec A} (h : toRing f = toRing g) : f = g := ext_to_Spec h
 
 end SpecHom
@@ -98,9 +102,11 @@ def laurentUnit : Γ(Spec (laurentRing A), ⊤)ˣ :=
 def laurentCoord : Spec (laurentRing A) ⟶ (gmScheme S).left :=
   ((GroupScheme.Gm.pointsMulEquiv (Over.mk (laurentProj A ≫ f))).symm (laurentUnit A)).left
 
+/-- The `𝔾ₘ`-coordinate of the chart lies over the projection to `Spec A`. -/
 lemma laurentCoord_hom : laurentCoord A f ≫ (gmScheme S).hom = laurentProj A ≫ f :=
   Over.w ((GroupScheme.Gm.pointsMulEquiv (Over.mk (laurentProj A ≫ f))).symm (laurentUnit A))
 
+/-- The `𝔾ₘ`-coordinate of the chart pulls the coordinate of `𝔾ₘ` back to `T`. -/
 lemma laurentCoord_unit :
     Units.map (laurentCoord A f).appTop.hom.toMonoidHom (gmFunOn S) = laurentUnit A :=
   (pointsMulEquiv_eq _).symm.trans (MulEquiv.apply_symm_apply _ _)
@@ -110,6 +116,7 @@ def laurentDesc {X : Scheme.{u}} (a : X ⟶ (gmScheme S).left) (b : X ⟶ Spec A
     laurentRing A ⟶ Γ(X, ⊤) :=
   CommRingCat.ofHom (eval₂ (toRing b).hom (Units.map a.appTop.hom.toMonoidHom (gmFunOn S)))
 
+/-- The morphism of `laurentDesc` pulls `T` back to the coordinate given by the point of `𝔾ₘ`. -/
 lemma laurentDesc_unit {X : Scheme.{u}} (a : X ⟶ (gmScheme S).left) (b : X ⟶ Spec A) :
     Units.map (ofRing (laurentDesc A a b)).appTop.hom.toMonoidHom (laurentUnit A) =
       Units.map a.appTop.hom.toMonoidHom (gmFunOn S) := by
@@ -156,10 +163,12 @@ lemma isPullback_laurent :
 def laurentIso : Spec (laurentRing A) ≅ pullback (gmScheme S).hom f :=
   (isPullback_laurent A f).isoPullback
 
+/-- The chart, followed by the projection to `𝔾ₘ`, is its `𝔾ₘ`-coordinate. -/
 @[reassoc]
 lemma laurentIso_fst : (laurentIso A f).hom ≫ pullback.fst _ _ = laurentCoord A f :=
   (isPullback_laurent A f).isoPullback_hom_fst
 
+/-- The chart, followed by the projection to `Spec A`, is the projection of the chart. -/
 @[reassoc]
 lemma laurentIso_snd : (laurentIso A f).hom ≫ pullback.snd _ _ = laurentProj A :=
   (isPullback_laurent A f).isoPullback_hom_snd
@@ -237,13 +246,16 @@ lemma laurent_gmMap {A B : CommRingCat.{u}} (φ : A ⟶ B) (f : Spec A ⟶ S) (g
 abbrev unitsMap {X Y : Scheme.{u}} (g : X ⟶ Y) : Γ(Y, ⊤)ˣ →* Γ(X, ⊤)ˣ :=
   Units.map g.appTop.hom.toMonoidHom
 
+/-- Pulling back invertible functions is contravariantly functorial. -/
 lemma unitsMap_comp {X Y Z : Scheme.{u}} (g : X ⟶ Y) (h : Y ⟶ Z) (u : Γ(Z, ⊤)ˣ) :
     unitsMap (g ≫ h) u = unitsMap g (unitsMap h u) :=
   Units.ext (congrArg (fun φ : Γ(Z, ⊤) ⟶ Γ(X, ⊤) ↦ φ.hom u.val) (Scheme.Hom.comp_appTop g h))
 
+/-- Pulling back invertible functions along the identity does nothing. -/
 lemma unitsMap_id {X : Scheme.{u}} (u : Γ(X, ⊤)ˣ) : unitsMap (𝟙 X) u = u :=
   Units.ext (congrArg (fun φ : Γ(X, ⊤) ⟶ Γ(X, ⊤) ↦ φ.hom u.val) Scheme.Hom.id_appTop)
 
+/-- An invertible function whose pullback along an isomorphism is `1` is `1`. -/
 lemma unitsMap_eq_one_of_isIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g] {u : Γ(Y, ⊤)ˣ}
     (h : unitsMap g u = 1) : u = 1 := by
   rw [← unitsMap_id u, ← IsIso.inv_hom_id g, unitsMap_comp, h, map_one]
@@ -252,6 +264,7 @@ lemma unitsMap_eq_one_of_isIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g] {u : �
 def unitsSpec (A : CommRingCat.{u}) : Aˣ ≃* Γ(Spec A, ⊤)ˣ :=
   Units.mapEquiv (Scheme.ΓSpecIso A).symm.commRingCatIsoToRingEquiv.toMulEquiv
 
+/-- Pulling back along `Spec.map φ` is `φ` on the units. -/
 lemma unitsMap_unitsSpec {A B : CommRingCat.{u}} (φ : A ⟶ B) (u : Aˣ) :
     unitsMap (Spec.map φ) (unitsSpec A u) = unitsSpec B (Units.map φ.hom.toMonoidHom u) :=
   Units.ext (congrArg (fun ψ : A ⟶ Γ(Spec B, ⊤) ↦ ψ.hom u.val) (toRing_specMap φ))
@@ -260,15 +273,18 @@ lemma unitsMap_unitsSpec {A B : CommRingCat.{u}} (φ : A ⟶ B) (u : Aˣ) :
 def gmTautUnit {X : Scheme.{u}} (f : X ⟶ S) : Γ(pullback (gmScheme S).hom f, ⊤)ˣ :=
   unitsMap (pullback.fst _ _) (gmFunOn S)
 
+/-- `gmMap` pulls the coordinate of `𝔾ₘ` back to the coordinate of `𝔾ₘ`. -/
 lemma unitsMap_gmMap_gmTautUnit {X Y : Scheme.{u}} (f : X ⟶ S) (f' : Y ⟶ S) (g : X ⟶ Y)
     (w : g ≫ f' = f) : unitsMap (gmMap f f' g w) (gmTautUnit f') = gmTautUnit f := by
   rw [gmTautUnit, ← unitsMap_comp, gmMap_fst, gmTautUnit]
 
+/-- The unit section pulls the coordinate of `𝔾ₘ` back to `1`. -/
 lemma unitsMap_gmSec_gmTautUnit {X : Scheme.{u}} (f : X ⟶ S) :
     unitsMap (gmSec f) (gmTautUnit f) = 1 := by
   rw [gmTautUnit, ← unitsMap_comp, gmSec_fst, unitsMap_comp]
   exact (congrArg (unitsMap f) (gmE_unit S)).trans (map_one _)
 
+/-- The chart pulls the coordinate of `𝔾ₘ` back to `T`. -/
 lemma unitsMap_laurentIso_gmTautUnit :
     unitsMap (laurentIso A f).hom (gmTautUnit f) = unitsSpec (laurentRing A) (unitT A) := by
   rw [gmTautUnit, ← unitsMap_comp, laurentIso_fst]

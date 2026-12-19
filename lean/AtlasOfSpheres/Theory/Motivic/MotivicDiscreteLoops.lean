@@ -93,6 +93,7 @@ lemma paths_hom_ext {T : SSet.{u}} (f g : T ⟶ (paths K).right) : f = g := by
 instance : IsIso (stdSimplex.isTerminalObj₀.from (paths K).right) :=
   ⟨(paths K).hom, paths_hom_ext K _ _, stdSimplex.isTerminalObj₀.hom_ext _ _⟩
 
+/-- The based paths of a discrete pointed simplicial set form a discrete simplicial set. -/
 instance isDiscrete_paths : IsDiscreteSSet (paths K).right :=
   have : IsDiscreteSSet (Δ[0] : SSet.{u}) := ⟨fun {a b} f ↦ by
     have h (c) : Unique ((Δ[0] : SSet.{u}).obj c) := by
@@ -103,9 +104,12 @@ instance isDiscrete_paths : IsDiscreteSSet (paths K).right :=
     exact ⟨Function.injective_of_subsingleton _, fun y ↦ ⟨default, Subsingleton.elim _ _⟩⟩⟩
   .of_iso (asIso (stdSimplex.isTerminalObj₀.from (paths K).right)).symm
 
+/-- A discrete pointed simplicial set has one based path: the constant one. -/
 instance subsingleton_paths : Subsingleton ((paths K).right _⦋0⦌) where
   allEq _ _ := yonedaEquiv.symm.injective (paths_hom_ext K _ _)
 
+/-- The based maps from `∂Δ[1]` to a discrete pointed simplicial set form a discrete simplicial
+set. -/
 instance isDiscrete_ends : IsDiscreteSSet (ends K).right :=
   .of_iso (X := K.right) ((Under.forget _).mapIso
     { hom := toEnds.app K
@@ -129,12 +133,15 @@ class IsLocalDiscrete (X : MotSpaceFtOn S) : Prop where
 class IsDiscrete (X : MotSpaceFtOn S) : Prop where
   out : ∀ V, IsDiscreteSSet (X.obj V).right
 
+/-- A space with discrete values has a discrete simplicial set over every scheme. -/
 instance (X : MotSpaceFtOn S) [X.IsDiscrete] (V : (SmFtSite S)ᵒᵖ) :
     IsDiscreteSSet (X.obj V).right :=
   IsDiscrete.out V
 
+/-- A local discrete space has discrete values. -/
 instance (X : MotSpaceFtOn S) [h : X.IsLocalDiscrete] : X.IsDiscrete := ⟨h.out.discrete⟩
 
+/-- A local discrete space is motivic fibrant. -/
 instance (X : MotSpaceFtOn S) [h : X.IsLocalDiscrete] : X.IsFibrant := ⟨h.out.isMotivicFibrant⟩
 
 /-- A map of pointed spaces that is objectwise a trivial fibration. -/
@@ -147,6 +154,7 @@ variable (X : MotSpaceFtOn S) [X.IsLocalDiscrete]
 def discreteRetraction : X.fibrantReplacement ⟶ X :=
   fibrantReplacementLift X X IsFibrant.out (𝟙 X)
 
+/-- `discreteRetraction` is a retraction of the fibrant replacement. -/
 lemma toFibrantReplacement_discreteRetraction :
     X.toFibrantReplacement ≫ discreteRetraction X = 𝟙 X :=
   toFibrantReplacement_lift _ _ _ _
@@ -203,6 +211,8 @@ def gmLoopSpaceMap {Z W : MotSpaceFtOn S} :
   | 0, φ => φ
   | w + 1, φ => gmLoopSpaceMap w (gmHomotopyFiberMap φ)
 
+/-- The derived `𝔾ₘ`-loops of an objectwise trivial fibration are an objectwise trivial
+fibration. -/
 theorem rlp_gmLoopSpaceMap : ∀ (w : ℕ) {Z W : MotSpaceFtOn S} {φ : Z ⟶ W},
     IsObjectwiseTrivialFibration φ → IsObjectwiseTrivialFibration (gmLoopSpaceMap w φ)
   | 0, _, _, _, h => h
@@ -217,6 +227,7 @@ instance isDiscrete_gmHomotopyFiber (W : MotSpaceFtOn S) [W.IsDiscrete] :
   have : IsDiscreteSSet (ends (W.obj V)).right := inferInstance
   .of_isPullback (isPullback_gmHomotopyFiber_app W V)⟩
 
+/-- The iterated derived `𝔾ₘ`-loops of a space with discrete values have discrete values. -/
 instance isDiscrete_gmLoopSpace : ∀ (w : ℕ) (W : MotSpaceFtOn S) [W.IsDiscrete],
     (gmLoopSpace w W).IsDiscrete
   | 0, _, h => h
@@ -322,10 +333,12 @@ lemma bijective_π₀_mk (K : SSet.{u}) [IsDiscreteSSet K] : Function.Bijective 
 def piZeroEquiv (K : SSet.{u}) [IsDiscreteSSet K] (x : K _⦋0⦌) : π 0 K x ≃ K _⦋0⦌ :=
   (π.zeroEquiv K x).trans (Equiv.ofBijective _ (bijective_π₀_mk K)).symm
 
+/-- `piZeroEquiv` agrees with mathlib's identification of `π₀` with the path components. -/
 lemma mk_piZeroEquiv {K : SSet.{u}} [IsDiscreteSSet K] {x : K _⦋0⦌} (a : π 0 K x) :
     π₀.mk (piZeroEquiv K x a) = π.zeroEquiv K x a :=
   Equiv.ofBijective_apply_symm_apply _ (bijective_π₀_mk K) _
 
+/-- `piZeroEquiv` is natural. -/
 lemma piZeroEquiv_map {K L : SSet.{u}} [IsDiscreteSSet K] [IsDiscreteSSet L] {x : K _⦋0⦌}
     {y : L _⦋0⦌} (f : K ⟶ L) (hf : f.app _ x = y) (a : π 0 K x) :
     piZeroEquiv L y (π.map f hf a) = f.app _ (piZeroEquiv K x a) := by

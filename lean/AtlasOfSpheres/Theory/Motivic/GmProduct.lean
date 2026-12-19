@@ -26,8 +26,11 @@ variable {S : Scheme.{u}}
 
 /-! ### Objects and morphisms of the site -/
 
+/-- An object of the site is smooth over the base. -/
 instance (X : SmFtSite S) : Smooth X.obj.hom := X.obj.prop
+/-- An object of the site is quasi-compact. -/
 instance (X : SmFtSite S) : CompactSpace X.obj.left := X.property.1
+/-- An object of the site is separated. -/
 instance (X : SmFtSite S) : X.obj.left.IsSeparated := X.property.2
 
 /-- A smooth `S`-scheme with quasi-compact and separated total space, as an object of the site. -/
@@ -53,6 +56,7 @@ abbrev SmFtSite.scheme (V : SmFtSite S) : Scheme.{u} := V.obj.left
 /-- The structure morphism of an object of the site. -/
 abbrev SmFtSite.str (V : SmFtSite S) : V.scheme ⟶ S := V.obj.hom
 
+/-- Morphisms of the site agree if their morphisms of schemes agree. -/
 lemma SmFtSite.hom_ext {U V : SmFtSite S} {f g : U ⟶ V} (h : f.hom.left = g.hom.left) : f = g :=
   ObjectProperty.hom_ext _ (MorphismProperty.Over.Hom.ext h)
 
@@ -64,6 +68,7 @@ variable (S) in
 /-- The unit section `S ⟶ 𝔾_{m,S}`. -/
 def gmE : S ⟶ (gmScheme S).left := (gmOne S).left
 
+/-- The unit section is a section of `𝔾_{m,S} ⟶ S`. -/
 @[reassoc (attr := simp)]
 lemma gmE_hom : gmE S ≫ (gmScheme S).hom = 𝟙 S :=
   MorphismProperty.Over.w (gmOne S)
@@ -77,17 +82,21 @@ def gmMap (g : X ⟶ Y) (w : g ≫ fY = fX) :
     pullback (gmScheme S).hom fX ⟶ pullback (gmScheme S).hom fY :=
   pullback.map _ _ _ _ (𝟙 _) g (𝟙 _) (by simp) (by simp [w])
 
+/-- `gmMap` is the identity on the `𝔾ₘ`-coordinate. -/
 @[reassoc (attr := simp)]
 lemma gmMap_fst (g : X ⟶ Y) (w : g ≫ fY = fX) :
     gmMap fX fY g w ≫ pullback.fst _ _ = pullback.fst _ _ := by simp [gmMap]
 
+/-- `gmMap g` is `g` on the second coordinate. -/
 @[reassoc (attr := simp)]
 lemma gmMap_snd (g : X ⟶ Y) (w : g ≫ fY = fX) :
     gmMap fX fY g w ≫ pullback.snd _ _ = pullback.snd _ _ ≫ g := by simp [gmMap]
 
+/-- `gmMap` of the identity is the identity. -/
 lemma gmMap_id : gmMap fX fX (𝟙 X) (Category.id_comp _) = 𝟙 _ := by
   apply pullback.hom_ext <;> simp
 
+/-- `gmMap` of a composite is the composite of the `gmMap`s. -/
 lemma gmMap_comp (g : X ⟶ Y) (w : g ≫ fY = fX) (h : Y ⟶ Z) (w' : h ≫ fZ = fY) :
     gmMap fX fZ (g ≫ h) (by rw [Category.assoc, w', w]) = gmMap fX fY g w ≫ gmMap fY fZ h w' := by
   apply pullback.hom_ext <;> simp
@@ -96,12 +105,15 @@ lemma gmMap_comp (g : X ⟶ Y) (w : g ≫ fY = fX) (h : Y ⟶ Z) (w' : h ≫ fZ 
 def gmSec : X ⟶ pullback (gmScheme S).hom fX :=
   pullback.lift (fX ≫ gmE S) (𝟙 X) (by simp)
 
+/-- The unit section, followed by the projection to `X`, is the identity. -/
 @[reassoc (attr := simp)]
 lemma gmSec_snd : gmSec fX ≫ pullback.snd _ _ = 𝟙 X := by simp [gmSec]
 
+/-- The unit section, followed by the projection to `𝔾ₘ`, is the unit of `𝔾ₘ`. -/
 @[reassoc (attr := simp)]
 lemma gmSec_fst : gmSec fX ≫ pullback.fst _ _ = fX ≫ gmE S := by simp [gmSec]
 
+/-- The unit section is natural in `X`. -/
 lemma gmSec_naturality (g : X ⟶ Y) (w : g ≫ fY = fX) :
     g ≫ gmSec fY = gmSec fX ≫ gmMap fX fY g w := by
   apply pullback.hom_ext <;> simp [reassoc_of% w]

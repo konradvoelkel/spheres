@@ -54,9 +54,11 @@ lemma fromPoints_toPoints (X : SSet.{u}) : fromPoints X ≫ toPoints X = 𝟙 _ 
   · exact stdSimplex.isTerminalObj₀.hom_ext _ _
   · simp
 
+/-- `X ^ Δ[0] ⟶ X` is an isomorphism. -/
 instance (X : SSet.{u}) : IsIso (toPoints X) :=
   ⟨fromPoints X, toPoints_fromPoints X, fromPoints_toPoints X⟩
 
+/-- `X ⟶ X ^ Δ[0]` is an isomorphism. -/
 instance (X : SSet.{u}) : IsIso (fromPoints X) :=
   ⟨toPoints X, fromPoints_toPoints X, toPoints_fromPoints X⟩
 

@@ -100,12 +100,15 @@ def gmUIso : D.U.gmProdObj.scheme ≅ D.gmQ.U := D.isPullback_gm_j.flip.isoPullb
 /-- The identification of `𝔾ₘ × V` with the étale part of the pulled back square. -/
 def gmVIso : D.V.gmProdObj.scheme ≅ D.gmQ.V := D.isPullback_gm_p.flip.isoPullback
 
+/-- `gmUIso` identifies the open immersion of the pulled back square with `𝔾ₘ × j`. -/
 lemma gmUIso_j : D.gmUIso.hom ≫ D.gmQ.j = ((gmProd S).map D.j).hom.left :=
   D.isPullback_gm_j.flip.isoPullback_hom_snd
 
+/-- `gmVIso` identifies the étale map of the pulled back square with `𝔾ₘ × p`. -/
 lemma gmVIso_p : D.gmVIso.hom ≫ D.gmQ.p = ((gmProd S).map D.p).hom.left :=
   D.isPullback_gm_p.flip.isoPullback_hom_snd
 
+/-- `𝔾ₘ × W` is the pullback of `𝔾ₘ × U` and `𝔾ₘ × V` over `𝔾ₘ × X`. -/
 lemma isPullback_gm_w' : IsPullback (((gmProd S).map D.wu).hom.left ≫ D.gmUIso.hom)
     (((gmProd S).map D.wv).hom.left ≫ D.gmVIso.hom) D.gmQ.j D.gmQ.p :=
   D.isPullback_gm_w.of_iso (Iso.refl _) D.gmUIso D.gmVIso (Iso.refl _) (by simp) (by simp)
@@ -133,10 +136,12 @@ def gmU : (gmProd S).obj D.U ≅ D.gm.U := isoMk D.gmUIso
 def gmV : (gmProd S).obj D.V ≅ D.gm.V := isoMk D.gmVIso
   ((reassoc_of% D.gmVIso_p) _ |>.trans (MorphismProperty.Over.w ((gmProd S).map D.p).hom))
 
+/-- `gmWIso`, followed by the second projection, is `𝔾ₘ × (W ⟶ V)`. -/
 lemma gmWIso_snd : D.gmWIso.hom ≫ pullback.snd D.gmQ.j D.gmQ.p =
     ((gmProd S).map D.wv).hom.left ≫ D.gmVIso.hom :=
   D.isPullback_gm_w'.isoPullback_hom_snd
 
+/-- `gmWIso` lies over the base. -/
 lemma gmWIso_str : D.gmWIso.hom ≫ pullback.snd D.gmQ.j D.gmQ.p ≫ D.gmQ.p ≫ D.X.gmProdObj.str =
     D.W.gmProdObj.str := by
   have h₁ : D.gmVIso.hom ≫ D.gmQ.p ≫ D.X.gmProdObj.str = D.V.gmProdObj.str :=
@@ -149,13 +154,17 @@ lemma gmWIso_str : D.gmWIso.hom ≫ pullback.snd D.gmQ.j D.gmQ.p ≫ D.gmQ.p ≫
 /-- `𝔾ₘ × (U ×_X V)` is the intersection of `𝔾ₘ × D`. -/
 def gmW : (gmProd S).obj D.W ≅ D.gm.W := isoMk D.gmWIso D.gmWIso_str
 
+/-- The open immersion of `𝔾ₘ × D` is `𝔾ₘ × j`, in the site. -/
 lemma gmU_j : D.gmU.hom ≫ D.gm.j = (gmProd S).map D.j := SmFtSite.hom_ext D.gmUIso_j
 
+/-- The étale map of `𝔾ₘ × D` is `𝔾ₘ × p`, in the site. -/
 lemma gmV_p : D.gmV.hom ≫ D.gm.p = (gmProd S).map D.p := SmFtSite.hom_ext D.gmVIso_p
 
+/-- The map `W ⟶ U` of `𝔾ₘ × D` is `𝔾ₘ × (W ⟶ U)`, in the site. -/
 lemma gmW_wu : D.gmW.hom ≫ D.gm.wu = (gmProd S).map D.wu ≫ D.gmU.hom :=
   SmFtSite.hom_ext D.isPullback_gm_w'.isoPullback_hom_fst
 
+/-- The map `W ⟶ V` of `𝔾ₘ × D` is `𝔾ₘ × (W ⟶ V)`, in the site. -/
 lemma gmW_wv : D.gmW.hom ≫ D.gm.wv = (gmProd S).map D.wv ≫ D.gmV.hom :=
   SmFtSite.hom_ext D.gmWIso_snd
 
@@ -167,6 +176,7 @@ def gmAffineLineIso (U : SmFtSite S) :
   (isPullback_gmMap U.affineLine.str U.str U.affineLineπ.hom.left rfl).isoIsPullback _ _
     (AffineSpace.isPullback_map (n := PUnit.{u + 1}) (pullback.snd (gmScheme S).hom U.str)).flip
 
+/-- `gmAffineLineIso` identifies the projection of the affine line with `𝔾ₘ × π`. -/
 lemma gmAffineLineIso_π (U : SmFtSite S) :
     (gmAffineLineIso U).hom ≫ U.gmProdObj.affineLineπ.hom.left =
       ((gmProd S).map U.affineLineπ).hom.left :=
@@ -178,6 +188,7 @@ def gmAffineLine (U : SmFtSite S) :
   isoMk (gmAffineLineIso U) (((reassoc_of% (gmAffineLineIso_π U)) _).trans
     (MorphismProperty.Over.w ((gmProd S).map U.affineLineπ).hom))
 
+/-- `gmAffineLine` identifies the projection of the affine line with `𝔾ₘ × π`, in the site. -/
 lemma gmAffineLine_π (U : SmFtSite S) :
     (gmAffineLine U).hom ≫ U.gmProdObj.affineLineπ = (gmProd S).map U.affineLineπ :=
   SmFtSite.hom_ext (gmAffineLineIso_π U)

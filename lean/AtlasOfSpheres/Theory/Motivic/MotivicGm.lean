@@ -69,6 +69,7 @@ def SmFtSite.affineLineZero (U : SmFtSite S) : U ⟶ U.affineLine :=
   SmFtSite.homMk (AffineSpace.homOfVector (𝟙 _) 0)
     ((AffineSpace.homOfVector_over_assoc _ _ _).trans (Category.id_comp _))
 
+/-- The zero section of the affine line is a section of its projection. -/
 lemma SmFtSite.affineLineZero_π (U : SmFtSite S) : U.affineLineZero ≫ U.affineLineπ = 𝟙 U :=
   SmFtSite.hom_ext (AffineSpace.homOfVector_over _ _)
 
@@ -201,6 +202,7 @@ def motSphereFtIsoGm : motSphereFt S 0 1 ≅ MotSpaceFtOn.gm S :=
   (MotSpaceOn.restrictFt S).mapIso
     ((λ_ (𝟙_ (MotSpaceOn S) ⊗ gmSpace S)) ≪≫ λ_ (gmSpace S))
 
+/-- Over a reduced base, the sphere `S^{0,1} = 𝔾ₘ` is local discrete. -/
 instance [AlgebraicGeometry.IsReduced S] : (motSphereFt S 0 1).IsLocalDiscrete :=
   .of_iso (motSphereFtIsoGm S).symm
 

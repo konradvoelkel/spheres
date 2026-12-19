@@ -42,6 +42,7 @@ def boundaryInterval : PointedSSet.{u} := Under.mk (SSet.boundary.ι (n := 0) 0)
 def boundaryIntervalι : boundaryInterval.{u} ⟶ interval.{u} :=
   Under.homMk (SSet.boundary 1).ι (SSet.boundary.ι_ι 0)
 
+/-- The inclusion of the boundary of the interval is a monomorphism. -/
 instance : Mono (boundaryIntervalι.{u}).right :=
   inferInstanceAs (Mono (SSet.boundary 1).ι)
 

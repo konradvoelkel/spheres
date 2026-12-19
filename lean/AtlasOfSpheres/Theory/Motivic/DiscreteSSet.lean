@@ -30,9 +30,11 @@ class IsDiscreteSSet (X : SSet.{u}) : Prop where
 
 namespace IsDiscreteSSet
 
+/-- A constant simplicial set is discrete. -/
 instance (A : Type u) : IsDiscreteSSet ((Functor.const SimplexCategoryᵒᵖ).obj A) :=
   ⟨fun _ ↦ Function.bijective_id⟩
 
+/-- A simplicial set isomorphic to a discrete one is discrete. -/
 lemma of_iso {X Y : SSet.{u}} (e : X ≅ Y) [IsDiscreteSSet X] : IsDiscreteSSet Y where
   bijective {a b} f := by
     have h : Y.map f = e.inv.app a ≫ X.map f ≫ e.hom.app b := by simp
@@ -108,13 +110,16 @@ lemma pre_δ_constPath (j : Fin 2) :
   rw [← cancel_mono ((pre (stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X), Category.assoc,
     constPath_pre_δ, Category.comp_id, Category.id_comp]
 
+/-- In a discrete simplicial set every path is constant. -/
 instance isIso_constPath : IsIso (constPath X) :=
   ⟨_, constPath_pre_δ X 0, pre_δ_constPath 0⟩
 
+/-- In a discrete simplicial set every simplex is degenerate from a vertex. -/
 lemma surjective_map_const (n : ℕ) :
     Function.Surjective (X.map (SimplexCategory.const ⦋n⦌ ⦋0⦌ 0).op) :=
   (IsDiscreteSSet.bijective _).2
 
+/-- A discrete simplicial set is a Kan complex. -/
 instance kanComplex : KanComplex X := by
   have := isIso_constHomEquiv_symm (X := X) (v := id) Function.bijective_id surjective_map_const
   exact isFibrant_of_fibration (inv ((constHomEquiv (X _⦋0⦌)).symm (id : X _⦋0⦌ → X _⦋0⦌)))
