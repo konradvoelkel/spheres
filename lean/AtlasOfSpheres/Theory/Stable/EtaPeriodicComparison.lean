@@ -1,4 +1,6 @@
 import AtlasOfSpheres.Theory.Stable.StableEta
+import Mathlib.CategoryTheory.Limits.Fubini
+import Mathlib.CategoryTheory.Filtered.Final
 
 /-!
 # The `η`-periodic homotopy sheaves: the colimit along `η` on `SH(S)` and the diagonal
@@ -6,8 +8,8 @@ import AtlasOfSpheres.Theory.Stable.StableEta
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Two descriptions of the homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere, and the
-map between them.
+Two descriptions of the homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere, and **a
+proof that they agree**.
 
 * `MotSpectrumOn.SH.etaColimPi E s w`: for an object `E` of `SH(S)`, the colimit
   `colim_j π_{s+j,w+j}(E)` along `η` (`MotSpectrumOn.SH.stablePiEta`, `StableEta.lean`).
@@ -20,33 +22,48 @@ the inclusions of the terms into `π_{s_j,w_j}(𝟙)` form a cocone, and `etaPer
 the induced map
 $$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1).$$
 
+## The route: cofinality
+
+Let `D(p, q)` be the sheaf of `π(E_{M+p})` reached from a first term by `p` suspensions and `q`
+unstable `η`s, the latter without a suspension (`MotSpaceFtOn.motivicEta`). The squares commute
+(`motivicSuspension_motivicEta`), so `D` is a functor `ℕ ⥤ ℕ ⥤ _`
+(`MotSpectrumOn.etaDouble`). For the sphere and the indices of `etaPeriodicPi`, every row starts at
+the same sphere `S^{2N,N}`, so
+
+* the colimit of row `q` is `π_{s_0+q,w_0+q}(𝟙)`, and the map induced by one unstable `η` is `η`
+  on `π_{*,*}`: on a term, `η` (a suspension followed by the unstable `η`) is the unstable `η`
+  followed by a suspension, which the colimit identifies (`ιAt_stablePiEtaApp_motivicEta`). So the
+  colimit of the colimits of the rows is `etaColimPi` (`etaDoubleColimToEtaSequence`);
+* the diagonal `j ↦ D(j, j)` is the sequence of `etaPeriodicPi` (`etaPeriodicToDiag`);
+* the diagonal of `ℕ` is final, so the colimit of the diagonal is the colimit of the colimits of
+  the rows (`colimitDiagUncurryIso`: `Functor.final_diag_of_isFiltered` and Fubini).
+
 ## Main definitions and results
 
 * `MotSpectrumOn.stablePi.ιAt`: the inclusion of a term of the sequence of `π_{s,w}(E)` into
   `π_{s,w}(E)`, given by its three indices; `ιAt_stablePiEtaApp`: **`η` on the term is the
-  suspension followed by the unstable `η`**, at any indices.
+  suspension followed by the unstable `η`**, at any indices; `ιAt_stablePiEtaApp_motivicEta`:
+  **it is also the unstable `η` alone**, into the term of the same sphere.
 * `MotSpectrumOn.SH.etaSequence`, `MotSpectrumOn.SH.etaColimPi`: the sequence along `η` on
   `SH(S)` and its colimit.
-* `etaPeriodicPiToEtaColimPi S m`, and `ι_etaPeriodicPiToEtaColimPi`: on the `j`-th term it is the
-  inclusion into `π_{s_j,w_j}(𝟙)` followed by the one into the colimit.
+* `MotSpectrumOn.etaDouble`: the double sequence of suspensions and unstable `η`s of a spectrum;
+  `MotSpectrumOn.etaDoubleColimToEtaSequence`: its rows and the sequence along `η`.
+* `colimitDiagUncurryIso`: for a filtered `J` and `F : J ⥤ J ⥤ C`, the colimit of the diagonal is
+  the colimit of the colimits of the rows.
+* `etaPeriodicPiToEtaColimPi S m`, `ι_etaPeriodicPiToEtaColimPi`: the comparison; on the `j`-th
+  term it is the inclusion into `π_{s_j,w_j}(𝟙)` followed by the one into the colimit.
+* `isIso_etaPeriodicPiToEtaColimPi`: **the comparison is an isomorphism.**
 
-## What is not proved: that the map is an isomorphism
-
-It is one by cofinality, by an argument that is not formalized here. Let `D(p, q)` be the sheaf
-`π(S^{2(N+p),N+p})` of the term reached from the first term of `etaPeriodicPi` by `p` suspensions
-and `q` unstable `η`s (`MotSpaceFtOn.motivicEta`, without a suspension). The squares commute
-(`motivicSuspension_motivicEta`), so `D` is a functor on `ℕ × ℕ`. Its colimit over `p` for fixed
-`q` is `π_{s_q,w_q}(𝟙)`, and the map induced by one unstable `η` is `η` on `π_{*,*}(𝟙)`, because
-`stablePiEtaApp` (a suspension followed by `η`) differs from it by a suspension, which the colimit
-identifies. So the colimit of `D` is `etaColimPi`. The diagonal `ℕ ⟶ ℕ × ℕ` is final and its
-restriction is `etaPeriodicPi`. What is missing in Lean is the functor `D` (the unstable `η` on
-the terms of the sequences of `π_{s,w}`, with its indices) and the two colimit identifications.
-The statement reads `IsIso (etaPeriodicPiToEtaColimPi S m)`.
+What `η` rests on is inherited (`EtaMotivic.lean`, `StableEta.lean`): that the unstable `η` is
+the multiplication by the Hopf map is not formalized. The isomorphism holds for the maps as they
+are defined, whatever they are.
 
 ## Generality
 
-`ιAt` and `ιAt_stablePiEtaApp` hold for every spectrum, `etaColimPi` for every object of `SH(S)`;
-only the comparison is about the sphere, because `etaPeriodicPi` is.
+`ιAt`, `ιAt_stablePiEtaApp`, `ιAt_stablePiEtaApp_motivicEta`, the double sequence and
+`etaDoubleColimToEtaSequence` hold for every spectrum, `etaColimPi` for every object of `SH(S)`,
+and `colimitDiagUncurryIso` for every filtered category (a candidate for mathlib). Only the
+comparison is about the sphere, because `etaPeriodicPi` is.
 
 ## References
 
@@ -250,8 +267,9 @@ def etaRow (E : MotSpectrumOn S) (M d v q : ℕ) (hd : 1 ≤ d) :
 
 /-- **The double sequence of suspensions and unstable `η`s** of a spectrum, sheafified: row `q`
 is the sequence of `π_{a,b}(E_{M+p})`, `b = v + 1 + q + p`, along the suspensions, and the map from
-row `q` to row `q + 1` is the unstable `η`. Its colimit over `p` is a homotopy sheaf of `E`
-(`etaDoubleRowIso`), and its diagonal is the sequence of the suspension followed by `η`. -/
+row `q` to row `q + 1` is the unstable `η`. When the rows have the indices of `π_{s+q,w+q}`, the
+colimit of row `q` is `π_{s+q,w+q}(E)` (`etaDoubleColimToEtaSequence`); the step of its diagonal
+is the suspension followed by the unstable `η`. -/
 def etaDouble (E : MotSpectrumOn S) (M d v : ℕ) (hd : 1 ≤ d) : ℕ ⥤ ℕ ⥤ AbSheafOn S :=
   Functor.ofSequence (X := fun q ↦ E.piSequence M d (v + 1 + q) ⋙ abSheafifyFunctor S) fun q ↦
     Functor.whiskerRight (E.etaRow M d v q hd) (abSheafifyFunctor S)
@@ -271,7 +289,8 @@ lemma stablePi_toSH_eq (E : MotSpectrumOn S) (s w : ℤ) :
 are the ones of `π_{s,w}`. -/
 lemma colimit_piSequence_eq (E : MotSpectrumOn S) {s w : ℤ} {M d v : ℕ}
     (hM : stablePiStart s w = M) (hd : stablePiDegree s w = d) (hv : stablePiWeight s w = v) :
-    colimit (E.piSequence M d v ⋙ abSheafifyFunctor S) = (SH.stablePi s w).obj ((toSH S).obj E) := by
+    colimit (E.piSequence M d v ⋙ abSheafifyFunctor S) =
+      (SH.stablePi s w).obj ((toSH S).obj E) := by
   subst hM hd hv
   exact stablePi_toSH_eq E s w
 
@@ -505,8 +524,8 @@ def etaPeriodicCocone :
 /-- **The comparison of the two `η`-periodic homotopy sheaves of the sphere**: the map
 $$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)$$
 from `etaPeriodicPi S m` (the diagonal of unstable sheaves) to the colimit along `η` on `SH(S)`,
-with `w_0 = 1 - N` and `s_0 = m + w_0`. That it is an isomorphism is not proved; the module
-docstring says what it rests on. -/
+with `w_0 = 1 - N` and `s_0 = m + w_0`. It is an isomorphism
+(`isIso_etaPeriodicPiToEtaColimPi`). -/
 def etaPeriodicPiToEtaColimPi :
     etaPeriodicPi S m ⟶
       SH.etaColimPi (SH.sphere S) (m + etaPeriodicWeight m) (etaPeriodicWeight m) :=
@@ -519,5 +538,172 @@ lemma ι_etaPeriodicPiToEtaColimPi (j : ℕ) :
   colimit.ι_desc _ j
 
 end Diagonal
+
+/-! ### The diagonal of a double sequence -/
+
+section DiagonalColimit
+
+variable {J C : Type*} [Category J] [IsFilteredOrEmpty J] [Category C] [HasColimitsOfShape J C]
+  (F : J ⥤ J ⥤ C) [HasColimit (Functor.uncurry.obj F)]
+
+/-- For a filtered category `J` and `F : J ⥤ J ⥤ C`, the colimit of the diagonal `j ↦ (F j)(j)`
+is the colimit of the colimits of the rows: the diagonal is final
+(`Functor.final_diag_of_isFiltered`), and Fubini (`colimitUncurryIsoColimitCompColim`). -/
+def colimitDiagUncurryIso :
+    colimit (Functor.diag J ⋙ Functor.uncurry.obj F) ≅ colimit (F ⋙ colim) :=
+  Functor.Final.colimitIso (Functor.diag J) (Functor.uncurry.obj F) ≪≫
+    colimitUncurryIsoColimitCompColim F
+
+/-- On the `j`-th term of the diagonal, `colimitDiagUncurryIso` is the inclusion into the colimit
+of row `j` followed by the inclusion of that colimit. -/
+@[reassoc]
+lemma ι_colimitDiagUncurryIso_hom (j : J) :
+    colimit.ι (Functor.diag J ⋙ Functor.uncurry.obj F) j ≫ (colimitDiagUncurryIso F).hom =
+      colimit.ι (F.obj j) j ≫ colimit.ι (F ⋙ colim) j := by
+  simp [colimitDiagUncurryIso]
+
+end DiagonalColimit
+
+/-! ### The comparison is an isomorphism -/
+
+section Cofinality
+
+variable (m : ℤ)
+
+/-- The rows of the double sequence of the sphere have the indices of `π_{s_0+q,w_0+q}(𝟙)`: the
+start. -/
+lemma etaPeriodic_stablePiStart (q : ℕ) :
+    stablePiStart (m + etaPeriodicWeight m + q) (etaPeriodicWeight m + q) = etaPeriodicStart m := by
+  unfold stablePiStart etaPeriodicWeight etaPeriodicStart; omega
+
+/-- The rows of the double sequence of the sphere: the simplicial degree. -/
+lemma etaPeriodic_stablePiDegree (q : ℕ) :
+    stablePiDegree (m + etaPeriodicWeight m + q) (etaPeriodicWeight m + q) =
+      etaPeriodicDegree m := by
+  unfold stablePiDegree stablePiStart etaPeriodicWeight etaPeriodicDegree etaPeriodicStart; omega
+
+/-- The rows of the double sequence of the sphere: the weight. -/
+lemma etaPeriodic_stablePiWeight (q : ℕ) :
+    stablePiWeight (m + etaPeriodicWeight m + q) (etaPeriodicWeight m + q) = 0 + 1 + q := by
+  unfold stablePiWeight stablePiStart etaPeriodicWeight etaPeriodicStart; omega
+
+variable (S)
+
+/-- The double sequence of suspensions and unstable `η`s of the sphere whose diagonal is the
+sequence of `etaPeriodicPi S m`. -/
+abbrev etaPeriodicDouble : ℕ ⥤ ℕ ⥤ AbSheafOn S :=
+  (MotSpectrumOn.sphere S).etaDouble (etaPeriodicStart m) (etaPeriodicDegree m) 0
+    (one_le_etaPeriodicDegree m)
+
+/-- The bookkeeping of the diagonal: the suspension followed by `η` is the unstable `η` followed
+by the suspension, up to identifications of the weight. -/
+private lemma diag_step_aux (E : MotSpectrumOn S) (M d a b w y : ℕ) (hd : 1 ≤ d) (hab : a = b)
+    (hb : b = w + 1) (hy : w + 2 = y) (hfin : a + 2 = y + 1) :
+    (MotSpaceFtOn.motivicSuspension (E.σ M) d a ≫
+        MotSpaceFtOn.motivicEta (E.obj (M + 1)) (Nat.le_succ_of_le hd) a) ≫
+          E.piCast rfl rfl hfin =
+      E.piCast rfl rfl hab ≫ (E.piCast rfl rfl hb ≫ MotSpaceFtOn.motivicEta (E.obj M) hd w ≫
+        E.piCast rfl rfl hy) ≫ MotSpaceFtOn.motivicSuspension (E.σ M) d y := by
+  subst hab hb hy
+  simpa [MotSpectrumOn.piCast] using MotSpaceFtOn.motivicSuspension_motivicEta (E.σ M) hd w
+
+/-- The sequence of `etaPeriodicPi S m` is the diagonal of `etaPeriodicDouble S m`, up to the
+identification of the weights `2j + 1 = 0 + 1 + j + j`. -/
+def etaPeriodicToDiag :
+    etaPeriodicSequence S (etaPeriodicStart m) (etaPeriodicDegree m)
+        (one_le_etaPeriodicDegree m) ⋙ abSheafifyFunctor S ⟶
+      Functor.diag ℕ ⋙ Functor.uncurry.obj (etaPeriodicDouble S m) :=
+  NatTrans.ofSequence (fun j ↦ (abSheafifyFunctor S).map ((MotSpectrumOn.sphere S).piCast
+      (M := etaPeriodicStart m + j) (d := etaPeriodicDegree m + j) rfl rfl
+        (show 2 * j + 1 = 0 + 1 + j + j by omega))) fun j ↦ by
+    have hstep : (etaPeriodicSequence S (etaPeriodicStart m) (etaPeriodicDegree m)
+        (one_le_etaPeriodicDegree m)).map (homOfLE (j.le_add_right 1)) =
+        MotSpaceFtOn.motivicSuspension ((MotSpectrumOn.sphere S).σ (etaPeriodicStart m + j))
+            (etaPeriodicDegree m + j) (2 * j + 1) ≫
+          MotSpaceFtOn.motivicEta ((MotSpectrumOn.sphere S).obj (etaPeriodicStart m + j + 1))
+            (Nat.le_succ_of_le (Nat.le_add_right_of_le (one_le_etaPeriodicDegree m)))
+            (2 * j + 1) :=
+      Functor.ofSequence_map_homOfLE_succ _ j
+    have hrow : ((etaPeriodicDouble S m).obj (j + 1)).map (homOfLE (j.le_add_right 1)) =
+        (abSheafifyFunctor S).map (MotSpaceFtOn.motivicSuspension
+          ((MotSpectrumOn.sphere S).σ (etaPeriodicStart m + j)) (etaPeriodicDegree m + j)
+            (0 + 1 + (j + 1) + j)) :=
+      congrArg (abSheafifyFunctor S).map (Functor.ofSequence_map_homOfLE_succ _ j)
+    have hdiag : (Functor.diag ℕ ⋙ Functor.uncurry.obj (etaPeriodicDouble S m)).map
+        (homOfLE (j.le_add_right 1)) =
+        ((etaPeriodicDouble S m).map (homOfLE (j.le_add_right 1))).app j ≫
+          ((etaPeriodicDouble S m).obj (j + 1)).map (homOfLE (j.le_add_right 1)) :=
+      rfl
+    rw [hdiag, Functor.comp_map, hstep, MotSpectrumOn.etaDouble_map_app, hrow]
+    exact ((abSheafifyFunctor S).map_comp _ _).symm.trans <| (congrArg (abSheafifyFunctor S).map
+      (diag_step_aux S (MotSpectrumOn.sphere S) (etaPeriodicStart m + j) (etaPeriodicDegree m + j)
+        (2 * j + 1) (0 + 1 + j + j) (0 + j + j) (0 + 1 + (j + 1) + j)
+        (Nat.le_add_right_of_le (one_le_etaPeriodicDegree m)) (by omega) (by omega) (by omega)
+        (by omega))).trans <|
+      ((abSheafifyFunctor S).map_comp _ _).trans
+        (congrArg (_ ≫ ·) ((abSheafifyFunctor S).map_comp _ _))
+
+/-- The components of `etaPeriodicToDiag` are isomorphisms. -/
+instance : IsIso (etaPeriodicToDiag S m) := by
+  have (j : ℕ) : IsIso ((etaPeriodicToDiag S m).app j) :=
+    inferInstanceAs (IsIso ((abSheafifyFunctor S).map ((MotSpectrumOn.sphere S).piCast
+      (M := etaPeriodicStart m + j) (d := etaPeriodicDegree m + j) rfl rfl
+        (show 2 * j + 1 = 0 + 1 + j + j by omega))))
+  exact NatIso.isIso_of_isIso_app _
+
+/-- The rows of `etaPeriodicDouble S m` and the sequence along `η` of `π_{s_0+q,w_0+q}(𝟙)`. -/
+abbrev etaPeriodicDoubleColimToEtaSequence :=
+  (MotSpectrumOn.sphere S).etaDoubleColimToEtaSequence (m + etaPeriodicWeight m)
+    (etaPeriodicWeight m) (one_le_etaPeriodicDegree m) (etaPeriodic_stablePiStart m)
+    (etaPeriodic_stablePiDegree m) (etaPeriodic_stablePiWeight m)
+
+/-- **The comparison factors through the double sequence**: the sequence of `etaPeriodicPi` is
+its diagonal (`etaPeriodicToDiag`), the colimit of the diagonal is the colimit of the colimits of
+the rows (`colimitDiagUncurryIso`), and these are the colimit along `η`
+(`etaDoubleColimToEtaSequence`). -/
+theorem etaPeriodicPiToEtaColimPi_eq :
+    etaPeriodicPiToEtaColimPi S m = colimMap (etaPeriodicToDiag S m) ≫
+      (colimitDiagUncurryIso (etaPeriodicDouble S m)).hom ≫
+        colimMap (etaPeriodicDoubleColimToEtaSequence S m) :=
+  colimit.hom_ext fun j ↦ by
+    refine (ι_etaPeriodicPiToEtaColimPi S m j).trans
+      (Eq.trans ?_ (ι_colimMap_assoc (etaPeriodicToDiag S m) j _).symm)
+    refine Eq.trans ?_ (congrArg (_ ≫ ·)
+      (ι_colimitDiagUncurryIso_hom_assoc (etaPeriodicDouble S m) j _).symm)
+    refine Eq.trans ?_ (congrArg (fun g ↦ _ ≫ _ ≫ g)
+      (ι_colimMap (etaPeriodicDoubleColimToEtaSequence S m) j).symm)
+    have h1 := MotSpectrumOn.ι_colimit_piSequence_eq (MotSpectrumOn.sphere S)
+      (etaPeriodic_stablePiStart m j) (etaPeriodic_stablePiDegree m j)
+      (etaPeriodic_stablePiWeight m j) j
+    have h2 := stablePi.piCast_ιAt (MotSpectrumOn.sphere S) (m + etaPeriodicWeight m + j)
+      (etaPeriodicWeight m + j) (i := j) (M := etaPeriodicStart m + j)
+      (d := etaPeriodicDegree m + j) rfl rfl (show 2 * j + 1 = 0 + 1 + j + j by omega)
+      (by rw [etaPeriodic_stablePiStart]) (by rw [etaPeriodic_stablePiDegree])
+      (by rw [etaPeriodic_stablePiWeight])
+    have h3 := stablePi.ιAt_congr (MotSpectrumOn.sphere S) (m + etaPeriodicWeight m + j)
+      (etaPeriodicWeight m + j) (etaPeriodicIndex_start m j) (etaPeriodicIndex_degree m j)
+      (etaPeriodicIndex_weight m j) (i' := j) (by rw [etaPeriodic_stablePiStart])
+      (by rw [etaPeriodic_stablePiDegree]) (by rw [etaPeriodic_stablePiWeight]; omega)
+    exact (congrArg (· ≫ _) h3).trans <| (congrArg (· ≫ _) h2.symm).trans <|
+      (Category.assoc _ _ _).trans <| congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans
+        ((congrArg (· ≫ _) h1).trans (Category.assoc _ _ _))).symm
+
+/-- **The two `η`-periodic homotopy sheaves of the sphere agree**: the comparison
+$$\pi_m(\mathbb 1[\eta^{-1}]) \longrightarrow \operatorname{colim}_j \pi_{s_0+j,w_0+j}(\mathbb 1)$$
+from `etaPeriodicPi S m` to the colimit along `η` on `SH(S)` is an isomorphism, for every base
+scheme and every integer `m`.
+
+Proof: it factors through the double sequence of suspensions and unstable `η`s
+(`etaPeriodicPiToEtaColimPi_eq`) into three isomorphisms; the middle one is the cofinality of the
+diagonal. -/
+theorem isIso_etaPeriodicPiToEtaColimPi : IsIso (etaPeriodicPiToEtaColimPi S m) := by
+  rw [etaPeriodicPiToEtaColimPi_eq]
+  have h₁ : IsIso (colimMap (etaPeriodicToDiag S m)) :=
+    inferInstanceAs (IsIso (colim.map (etaPeriodicToDiag S m)))
+  have h₂ : IsIso (colimMap (etaPeriodicDoubleColimToEtaSequence S m)) :=
+    inferInstanceAs (IsIso (colim.map (etaPeriodicDoubleColimToEtaSequence S m)))
+  exact @IsIso.comp_isIso _ _ _ _ _ _ _ h₁ (@IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance h₂)
+
+end Cofinality
 
 end AtlasOfSpheres
