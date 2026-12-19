@@ -525,7 +525,8 @@ test(
       titles.filter((t) => t.includes("…")),
       "a title cut with an ellipsis",
     ).toEqual([]);
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(165);
+    // 165 → 167: decision 35 (b) cut one rule into three, two more rule pages whose titles carry the atlas's name
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(167);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut

@@ -31,8 +31,8 @@ theorem morel_vanishing (k : Type*) [Field k] [PerfectField k] (p q a b : ℤ) (
   sorry
 -- ATLAS-STUB-END: morel_vanishing
 
--- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight  sha256:1ebf5ace8cfc4232
-/-- Atlas vanishing rule `afh_rational_vanishing_above_weight`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$ (simplicial degree at least 2).
+-- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight  sha256:a2a1b32db80ad23a
+/-- Atlas vanishing rule `afh_rational_vanishing_above_weight`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a\geq b+2$.
 Status proved; verification citation_checked; base perfect field k (requires: nonreal).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/r/afh_rational_vanishing_above_weight/ -/
 theorem afh_rational_vanishing_above_weight (k : Type*) [Field k] [PerfectField k] (hnonreal : ¬ IsFormallyReal k) (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 1 ∧ b > q ∧ a ≥ b + 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
@@ -41,8 +41,8 @@ theorem afh_rational_vanishing_above_weight (k : Type*) [Field k] [PerfectField 
   sorry
 -- ATLAS-STUB-END: afh_rational_vanishing_above_weight
 
--- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight_a_eq_b_plus_1  sha256:d5c179caf31ff38d
-/-- Atlas vanishing rule `afh_rational_vanishing_above_weight_a_eq_b_plus_1`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$ (simplicial degree 1).
+-- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight_a_eq_b_plus_1  sha256:853e89cb045afc70
+/-- Atlas vanishing rule `afh_rational_vanishing_above_weight_a_eq_b_plus_1`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b+1$.
 Status proved; verification citation_checked; base perfect field k (requires: nonreal).
 Value: 0; rationalized, on sheaves of groups: rationally 0 is read as locally torsion, every section locally of finite order (decision 36). See https://spheres.konradvoelkel.com/motivic-unstable/r/afh_rational_vanishing_above_weight_a_eq_b_plus_1/ -/
 theorem afh_rational_vanishing_above_weight_a_eq_b_plus_1 (k : Type*) [Field k] [PerfectField k] (hnonreal : ¬ IsFormallyReal k) (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 1 ∧ b > q ∧ a = b + 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :

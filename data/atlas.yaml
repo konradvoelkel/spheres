@@ -4621,7 +4621,7 @@ rules:
     added: 2026-12-04
   - id: afh_rational_vanishing_above_weight
     atlas: motivic_unstable
-    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$ (simplicial degree at least 2)
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a\geq b+2$
     kind: vanishing
     where: p == 2*q - 1 and q >= 1 and b > q and a >= b + 2
     base: {id: perfect_field, requires: [nonreal]}
@@ -4655,7 +4655,7 @@ rules:
     localization: {kind: rationalization}
   - id: afh_rational_vanishing_above_weight_a_eq_b_plus_1
     atlas: motivic_unstable
-    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$ (simplicial degree 1)
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b+1$
     kind: vanishing
     where: p == 2*q - 1 and q >= 1 and b > q and a == b + 1
     base: {id: perfect_field, requires: [nonreal]}
@@ -4688,7 +4688,7 @@ rules:
     localization: {kind: rationalization}
   - id: afh_rational_vanishing_above_weight_a_eq_b
     atlas: motivic_unstable
-    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$ (simplicial degree 0)
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b$
     kind: vanishing
     where: p == 2*q - 1 and q >= 1 and b > q and a == b
     base: {id: perfect_field, requires: [nonreal]}
