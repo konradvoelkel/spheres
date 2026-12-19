@@ -462,14 +462,24 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     # not with a symbol in the value (an unstable item: the narrow reading, test above)
     sk = {s.key: s for s in skipped}
     assert sk["ormsby_padic_stem_minus_two"].category == "localized"
-    # a sheaf of sets or of groups has no rationalization: a vanishing rule is stated where its cells are sheaves of
-    # abelian groups, under its own key, and the rest stays without a statement, as the cells of a table
+
+
+def test_a_rationalized_vanishing_rule_is_split_by_the_level_of_its_cells() -> (
+    None
+):
+    """A sheaf of sets has no rationalization, and a sheaf of groups is rationally 0 when it is locally torsion
+    (decision 36): a vanishing rule is stated where its cells are sheaves of abelian groups and where they are
+    sheaves of groups, each under its own key, and the cells of sets stay without a statement, as those of a table."""
+    blocks, skipped = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    sk = {s.key: s for s in skipped}
     assert "afh_rational_vanishing_above_weight" not in sk
-    rest = sk["afh_rational_vanishing_above_weight.a_le_b_plus_1"]
+    rest = sk["afh_rational_vanishing_above_weight.a_eq_b"]
     assert (rest.item, rest.category) == (
         "afh_rational_vanishing_above_weight",
         "localized",
     )
+    assert "afh_rational_vanishing_above_weight.a_le_b_plus_1" not in sk
     part = by["afh_rational_vanishing_above_weight.a_ge_b_plus_2"]
     assert part.item == "afh_rational_vanishing_above_weight"
     assert "∧ a ≥ b + 2)" in part.binders
@@ -477,6 +487,29 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
         "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) ℚ) (ZeroSheaf k)"
     )
     assert "Stated for a ≥ b + 2 only" in part.doc
+    grp = by["afh_rational_vanishing_above_weight.a_eq_b_plus_1"]
+    assert grp.item == "afh_rational_vanishing_above_weight"
+    assert "∧ a = b + 1)" in grp.binders
+    assert grp.statement == (
+        "GrpSheaf.IsLocallyTorsion (UnstablePiGrp k (MotSphere k p.toNat q.toNat) a.toNat b.toNat)"
+    )
+    assert "locally torsion (decision 36)" in grp.doc
+    # only the value 0, and only rationalized
+    c = ctx()
+    c.tensor, c.loc = True, ("rationalization", 0)
+    cell = "UnstablePiGrp k (MotSphere k 3 2) 4 3"
+    assert LT.localize(cell, False, "motivic_unstable", {}, c, "sheaf") == cell
+    with pytest.raises(LT.Unexpressible, match="read only as 0"):
+        LT.iso(
+            cell,
+            domain.Value("Z", "Z", T.parse("Z", DOM.voc)),
+            "sheaf",
+            False,
+            c,
+        )
+    c.loc = ("inversion", 0)
+    with pytest.raises(LT.Unexpressible, match="sheaf of abelian groups"):
+        LT.localize(cell, False, "motivic_unstable", {}, c, "sheaf")
 
 
 def test_exceptional_groups_with_a_definition_are_stated() -> None:

@@ -19,6 +19,7 @@ import AtlasOfSpheres.Theory.Foundations.CartesianUpTo
 import AtlasOfSpheres.Theory.Foundations.CartesianFibres
 import AtlasOfSpheres.Theory.Foundations.SerreFiveLemma
 import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
+import AtlasOfSpheres.Theory.Foundations.ConnectedCW
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
@@ -214,6 +215,7 @@ import AtlasOfSpheres.Theory.KTheory.AlgebraicSimplices
 import AtlasOfSpheres.Theory.KTheory.HermitianKSpectrum
 import AtlasOfSpheres.Theory.Stable.VeryEffectiveCover
 import AtlasOfSpheres.Theory.Stable.EtaPeriodicComparison
+import AtlasOfSpheres.Theory.Groups.ExceptionalFreudenthal
 import AtlasOfSpheres.Theory.Stable.C2Spectrum
 import AtlasOfSpheres.Theory.Stable.C2Fibrant
 import AtlasOfSpheres.Theory.Stable.C2Homotopy
