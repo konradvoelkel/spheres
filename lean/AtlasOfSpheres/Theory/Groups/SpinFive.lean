@@ -266,7 +266,8 @@ theorem eq_one_or_neg_one_of_rot_eq_one {A : M2} (hA : A ∈ unitary M2) (h : ro
       zero_add, neg_mul, QuaternionAlgebra.coe_zero, QuaternionAlgebra.mk_one, star_one, neg_zero,
       QuaternionAlgebra.star_mk] at e0 e0' e1 e2 e3
   rw [Quaternion.ext_iff] at e2 e3
-  simp at e2 e3
+  simp only [Fin.isValue, re_mul, zero_mul, one_mul, zero_sub, sub_zero, mul_zero, mul_one, neg_inj,
+      imI_mul, zero_add, add_zero, imJ_mul, sub_self, imK_mul] at e2 e3
   rw [e1] at e2 e3
   have hz (x : ℍ[ℝ]) (hx : x = -x) : x = 0 := by
     have h2 : (2 : ℝ) • x = 0 := by rw [two_smul]; nth_rewrite 2 [hx]; exact add_neg_cancel x

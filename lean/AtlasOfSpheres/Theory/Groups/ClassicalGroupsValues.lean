@@ -260,7 +260,7 @@ theorem quaternionMat_mul_transpose (x : Fin 4 → ℝ) (h : ∑ i, x i ^ 2 = 1)
         cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
         neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
         Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one,
-        Finset.sum_neg_distrib, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne,
+        ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne,
         Fin.reduceFinMk, cons_val, Fin.reduceEq, one_ne_zero] <;>
       first | ring1 | linear_combination h
 
@@ -302,7 +302,7 @@ theorem octonionMat_mul_transpose (x : Fin 8 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
         cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
         neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
         Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, ne_eq, zero_ne_one,
-        not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val, Finset.sum_neg_distrib,
+        not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val,
         Fin.reduceEq, one_ne_zero] <;> first | ring1 | linear_combination h
 
 /-- The frame of `S⁷` by multiplication. -/
