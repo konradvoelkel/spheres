@@ -145,8 +145,8 @@ extends over $\mathbb{CP}^2$ (`ProjectivePlane.map_eq_zero_of_singularCup_self_e
 For the Moore loops on $S^3$ this is the argument of `FirstStem.not_subsingleton_pi_four`. For the
 loops on a $2$-connected space $X$ with $H_5(X; \mathbb{F}_2) = 0$ the hypothesis on $H_4$ holds
 (`SphericalProducts.span_sphericalProducts_mooreLoopSpace_eq_top`: the kernel of the homology
-suspension consists of such products); the step from there to $\pi_4(X) \neq 0$ when
-$H_3(X; \mathbb{F}_2) \neq 0$ is not proved in this repository. -/
+suspension consists of such products), and with it $\pi_4(X) \neq 0$ when
+$H_3(X; \mathbb{F}_2) \neq 0$ (`FirstUnstable.not_subsingleton_homotopyGroup_four`). -/
 theorem singularCohomologyMap_eq_zero_of_span_sphericalProducts {G : Type} [TopologicalSpace G]
     [Monoid G] [ContinuousMul G] (hπ : ∀ x : G, Subsingleton (HomotopyGroup (Fin 3) G x))
     (hspan : Submodule.span (ZMod 2) (sphericalProducts (ZMod 2) (G := G) 1) = ⊤)
