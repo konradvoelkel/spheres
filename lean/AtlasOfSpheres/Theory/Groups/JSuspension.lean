@@ -3,11 +3,13 @@ import AtlasOfSpheres.Theory.Groups.JHomomorphism
 /-!
 # The loop-space shift and the suspension of spheres
 
-First step towards `StableJ` (`Theory/Groups/JStable.lean`), that `J` commutes with suspension up to
-sign. `jHom` (`Theory/Groups/JHomomorphism.lean`) reads a family of cube loops in `Ωⁿ Sⁿ` as a
-class in `πₘ₊₁₊ₙ(Sⁿ)` through `piGenLoopMulEquiv`, the shift of TauCeti's iterated loop spaces.
-This file computes that shift on representatives and shows that it carries "one more cube
-direction, suspended by `σ : Sⁿ × I → Sⁿ⁺¹`" to TauCeti's suspension `E` of spheres.
+Steps (1) and (2) towards `StableJ` (`Theory/Groups/JStable.lean`), that `J` commutes with
+suspension up to sign. `jHom` (`Theory/Groups/JHomomorphism.lean`) reads a family of cube loops in
+`Ωⁿ Sⁿ` as a class in `πₘ₊₁₊ₙ(Sⁿ)` through `piGenLoopMulEquiv`, the shift of TauCeti's iterated
+loop spaces.
+This file computes that shift on representatives, shows that it carries "one more cube
+direction, suspended by `σ : Sⁿ × I → Sⁿ⁺¹`" to TauCeti's suspension `E` of spheres, and
+concludes that `E ∘ Jₙ` is `J` of the suspended family.
 
 ## Main results
 
@@ -16,14 +18,18 @@ direction, suspended by `σ : Sⁿ × I → Sⁿ⁺¹`" to TauCeti's suspension 
   homotopy directions first.
 * `JSuspension.sphereSuspensionHom_piGenLoopMulEquiv`: if `F' s u = σ(F s (init u), u last)`, then
   `E` sends the class of `F` to the class of `F'`.
+* `JSuspension.familyJ`: `J` of any family `R : SO(l) → Ωᵏ Sᵏ`; `jHomSucc` is `J` of `rotateLoop`.
+* `JSuspension.suspLoop`: the suspension `Ωⁿ Sⁿ → Ωⁿ⁺¹ Sⁿ⁺¹`, `f ↦ (u ↦ σ(f (init u), u last))`; it
+  commutes with the translation `translateLoop` and the path `translatePath` of `jHomSucc`.
+* `JSuspension.sphereSuspensionHom_jHomSucc`: `E ∘ Jₙ` is `J` of the suspended family
+  `A ↦ σ(A · qₙ, ·)`.
 
 ## What is missing for `StableJ`
 
-The rest of the plan (estimate: three packages): the suspended family commutes with the translation
-by `q⁻¹` and with the path `translatePath` of `jHomSucc` (mathlib's `reflTransSymm` is an explicit
-formula, so pointwise); the homotopy between `σ(A · qₙ, ·)` and `(A ⊕ 1) · qₙ₊₁`, through TauCeti's
-radial `σ`, which is not rotation-equivariant on the nose; and `StableJ` itself by induction along
-the stabilizations.
+The homotopy between the suspended family `A ↦ σ(A · qₙ, ·)` and `A ↦ (A ⊕ 1) · qₙ₊₁`, through
+TauCeti's radial `σ`, which is not rotation-equivariant on the nose, with the lemma that `familyJ`
+does not change along a homotopy of families; then `StableJ` itself by induction along the
+stabilizations.
 -/
 
 namespace AtlasOfSpheres
@@ -114,6 +120,159 @@ theorem sphereSuspensionHom_piGenLoopMulEquiv {n m : ℕ} [NeZero n]
   -- the cube directions match by `congr`; the suspension direction is `m + n + 1` on both sides
   congr 3
   ext; simp; omega
+
+/-! ### Suspending a cube loop in one more direction -/
+
+/-- The path `translatePath j q` of `jHomSucc` at time `t`, pointwise: `q` along the parameter of
+mathlib's `reflTransSymm`. -/
+theorem translatePath_apply {N X : Type*} [TopologicalSpace X] [DecidableEq N] {x : X} (j : N)
+    (q : GenLoop N X x) (t : I) (u : N → I) :
+    translatePath j q t u = GenLoop.toLoop j q
+      ⟨Path.Homotopy.reflTransSymmAux (σ t, u j), Path.Homotopy.reflTransSymmAux_mem_I _⟩
+      (Cube.splitAt j u).2 :=
+  rfl
+
+section Susp
+
+variable (n : ℕ) [NeZero n]
+
+/-- `(f, u) ↦ σ(f (init u), u last)`: a cube loop in `Sⁿ` suspended along one more cube direction,
+the last. -/
+noncomputable def suspCube :
+    C(GenLoop (Fin n) (Sphere n) (Sphere.pt n) × (Fin (n + 1) → I), Sphere (n + 1)) where
+  toFun x := sphereSuspensionMap n (x.1 (Fin.init x.2), x.2 (Fin.last n))
+  continuous_toFun := by
+    refine (sphereSuspensionMap n).continuous.comp (Continuous.prodMk ?_ ?_)
+    · exact continuous_eval.comp ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (show Continuous fun x : GenLoop (Fin n) (Sphere n) (Sphere.pt n) × (Fin (n + 1) → I) ↦
+          fun i : Fin n ↦ x.2 i.castSucc by fun_prop))
+    · exact (continuous_apply _).comp continuous_snd
+
+theorem suspCube_boundary (f : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) (u : Fin (n + 1) → I)
+    (hu : u ∈ Cube.boundary (Fin (n + 1))) : suspCube n (f, u) = Sphere.pt (n + 1) := by
+  obtain ⟨i, hi⟩ := hu
+  refine sphereSuspensionMap_eq_sphereNorthPole_iff.2 ?_
+  induction i using Fin.lastCases with
+  | last => exact Or.inr hi
+  | cast k => exact Or.inl (f.2 _ ⟨k, hi⟩)
+
+/-- The suspension `Ωⁿ Sⁿ → Ωⁿ⁺¹ Sⁿ⁺¹`, `f ↦ (u ↦ σ(f (init u), u last))`. -/
+noncomputable def suspLoop :
+    C(GenLoop (Fin n) (Sphere n) (Sphere.pt n), GenLoop (Fin (n + 1)) (Sphere (n + 1))
+      (Sphere.pt (n + 1))) where
+  toFun f := ⟨(suspCube n).curry f, fun u hu ↦ suspCube_boundary n f u hu⟩
+  continuous_toFun := Continuous.subtype_mk (suspCube n).curry.continuous _
+
+variable {n}
+
+theorem suspLoop_apply (f : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) (u : Fin (n + 1) → I) :
+    suspLoop n f u = sphereSuspensionMap n (f (Fin.init u), u (Fin.last n)) :=
+  rfl
+
+theorem suspLoop_const :
+    suspLoop n (GenLoop.const : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) = GenLoop.const :=
+  GenLoop.ext _ _ fun _ ↦ sphereSuspensionMap_eq_sphereNorthPole_iff.2 (Or.inl rfl)
+
+/-- `toLoop` in a direction `j` of `Sⁿ` commutes with the suspension. -/
+theorem toLoop_suspLoop (j : Fin n) (g : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) (s : I)
+    (v : { k // k ≠ j.castSucc } → I) :
+    GenLoop.toLoop j.castSucc (suspLoop n g) s v =
+      sphereSuspensionMap n (GenLoop.toLoop j g s
+        (fun k ↦ v ⟨k.1.castSucc, fun h ↦ k.2 (Fin.castSucc_injective _ h)⟩),
+        v ⟨Fin.last n, (Fin.castSucc_lt_last j).ne'⟩) := by
+  rw [GenLoop.toLoop_apply, GenLoop.toLoop_apply, suspLoop_apply]
+  congr 2
+  · congr 1
+    funext i
+    simp only [Fin.init, Cube.insertAt, Homeomorph.funSplitAt_symm_apply]
+    by_cases h : i = j
+    · subst h; simp
+    · rw [dite_eq_right (fun h' ↦ h (Fin.castSucc_injective _ h')), dite_eq_right h]
+  · simp only [Cube.insertAt, Homeomorph.funSplitAt_symm_apply]
+    rw [dite_eq_right (Fin.castSucc_lt_last j).ne']
+
+/-- The translation `f ↦ f · q⁻¹` of `jHomSucc` commutes with the suspension. -/
+theorem suspLoop_translateLoop (j : Fin n) (q f : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) :
+    suspLoop n (translateLoop j q f) = translateLoop j.castSucc (suspLoop n q) (suspLoop n f) := by
+  refine GenLoop.ext _ _ fun u ↦ ?_
+  simp only [translateLoop, ContinuousMap.coe_mk, suspLoop_apply, GenLoop.fromLoop_apply,
+    Path.trans_apply, Path.symm_apply, Fin.init, Function.comp_apply]
+  split_ifs <;> rw [toLoop_suspLoop] <;> rfl
+
+/-- The path of `jHomSucc` from `q · q⁻¹` to the constant loop commutes with the suspension. -/
+theorem suspLoop_translatePath (j : Fin n) (q : GenLoop (Fin n) (Sphere n) (Sphere.pt n))
+    (t : I) : suspLoop n (translatePath j q t) = translatePath j.castSucc (suspLoop n q) t := by
+  -- both sides are `toLoop` of `q`, or of its suspension, at the same parameter of `reflTransSymm`
+  refine GenLoop.ext _ _ fun u ↦ ?_
+  rw [suspLoop_apply, translatePath_apply, translatePath_apply, toLoop_suspLoop]
+  rfl
+
+end Susp
+
+/-! ### `J` of a family of cube loops, and its suspension -/
+
+/-- `J` of a family `R : G → Ωᵏ Sᵏ`: the class of `s ↦ R(a s) · R(1)⁻¹`, moved to the constant loop
+along `translatePath` and read in `πₘ₊₁₊ₖ(Sᵏ)`. `jHomSucc` is `J` of the family `rotateLoop`
+(`jHomSucc_eq_familyJ`). -/
+noncomputable def familyJ (l k m : ℕ) (hk : 0 < k)
+    (R : C(SO l, GenLoop (Fin k) (Sphere k) (Sphere.pt k))) :
+    SOPi l (m + 1) →* SpherePi k (m + 1 + k) :=
+  (((piGenLoopMulEquiv ⟨Sphere k, Sphere.pt k⟩ k m).toMonoidHom.comp
+    (homotopyGroupMulEquivOfPath (N := Fin (m + 1))
+      (translatePath ⟨0, hk⟩ (R 1))).toMonoidHom).comp
+    (HomotopyGroup.mapHom (N := Fin (m + 1)) (translateLoop ⟨0, hk⟩ (R 1)) rfl)).comp
+    (HomotopyGroup.mapHom (N := Fin (m + 1)) R rfl)
+
+theorem jHomSucc_eq_familyJ (n m : ℕ) (hn : 0 < n) (a : SOPi n (m + 1)) :
+    jHomSucc n m hn a = familyJ n n m hn (rotateLoop n) a := by
+  induction a using Quotient.inductionOn with
+  | h α => rfl
+
+/-- Transport of homotopy classes along two paths that agree pointwise, from base points that are
+equal, of representatives that agree pointwise. -/
+theorem homotopyGroupTransport_congr_of_eq {N X : Type*} [Fintype N] [DecidableEq N]
+    [TopologicalSpace X] {x x' z : X} (h : x = x') (γ : Path x z) (γ' : Path x' z)
+    (hγ : ∀ t, γ t = γ' t) (f : Ω^ N X x) (f' : Ω^ N X x') (hf : ∀ s, f s = f' s) :
+    homotopyGroupTransport γ (⟦f⟧ : HomotopyGroup N X x) = homotopyGroupTransport γ' ⟦f'⟧ := by
+  subst h
+  obtain rfl : γ = γ' := Path.ext (funext hγ)
+  obtain rfl : f = f' := GenLoop.ext _ _ hf
+  rfl
+
+/-- **Step (2): the suspension of `J` is `J` of the suspended family.** `E ∘ Jₙ` is `J` of the
+family `A ↦ σ(A · qₙ, ·)` in `Ωⁿ⁺¹ Sⁿ⁺¹`. -/
+theorem sphereSuspensionHom_jHomSucc (n m : ℕ) [NeZero n] (hn : 0 < n) (a : SOPi n (m + 1)) :
+    sphereSuspensionHom n (m + n)
+        (congrMulEquiv (finCongr (by omega : m + 1 + n = m + n + 1)) (jHomSucc n m hn a)) =
+      congrMulEquiv (finCongr (by omega : m + 1 + (n + 1) = m + n + 2))
+        (familyJ n (n + 1) m (Nat.succ_pos n) ((suspLoop n).comp (rotateLoop n)) a) := by
+  let j : Fin n := ⟨0, hn⟩
+  let q := cubeCollapse n
+  let T := translateLoop j q
+  obtain ⟨F, hF⟩ := Quotient.exists_rep (homotopyGroupMulEquivOfPath (N := Fin (m + 1))
+    (translatePath j q) (HomotopyGroup.map T rfl (HomotopyGroup.map (rotateLoop n) rfl a)))
+  have hJ : jHomSucc n m hn a = piGenLoopMulEquiv ⟨Sphere n, Sphere.pt n⟩ n m ⟦F⟧ :=
+    (jHomSucc_eq_familyJ n m hn a).trans (congrArg (piGenLoopMulEquiv _ n m) hF.symm)
+  rw [hJ, sphereSuspensionHom_piGenLoopMulEquiv F (GenLoop.map (suspLoop n) suspLoop_const F)
+    fun _ _ ↦ rfl]
+  refine congrArg _ (congrArg (piGenLoopMulEquiv ⟨Sphere (n + 1), Sphere.pt (n + 1)⟩ (n + 1) m) ?_)
+  have e1 : (⟦GenLoop.map (suspLoop n) suspLoop_const F⟧ : HomotopyGroup (Fin (m + 1))
+      (GenLoop (Fin (n + 1)) (Sphere (n + 1)) (Sphere.pt (n + 1))) GenLoop.const) =
+      HomotopyGroup.map (suspLoop n) suspLoop_const
+        (homotopyGroupTransport (translatePath j q)
+          (HomotopyGroup.map T rfl (HomotopyGroup.map (rotateLoop n) rfl a))) :=
+    congrArg (HomotopyGroup.map (suspLoop n) suspLoop_const) hF
+  refine e1.trans ((map_homotopyGroupTransport_of_homotopic (suspLoop n) _ suspLoop_const
+    (P := ((translatePath j q).map (suspLoop n).continuous).cast rfl suspLoop_const.symm)
+    (Path.Homotopic.refl _) _).trans ?_)
+  induction a using Quotient.inductionOn with
+  | h α =>
+    refine (homotopyGroupTransport_congr_of_eq (suspLoop_translateLoop j q q) _ _
+      (suspLoop_translatePath j q) _
+      (GenLoop.map (translateLoop j.castSucc (suspLoop n q)) rfl
+        (GenLoop.map (suspLoop n) rfl (GenLoop.map (rotateLoop n) rfl α)))
+      fun s ↦ suspLoop_translateLoop j q _).trans ?_
+    rfl
 
 end JSuspension
 
