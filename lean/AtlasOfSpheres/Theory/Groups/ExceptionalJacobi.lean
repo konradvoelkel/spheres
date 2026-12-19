@@ -14,8 +14,9 @@ can follow; no component is checked by brute force.
    `ExceptionalAdjoint.lean`), the parts `phiA A`, `phiB B` and the scalar part `phiNu ν`.
 2. Each part acts as a derivation of Freudenthal's cross product,
    `[T, R × S] = (T R) × S + R × (T S)` (`IsCrossDerivation`): the `𝔢₆^ℂ`-part because it commutes
-   with `∨` up to its action on the arguments (`IsE6Pair.apply_albertVee`), the parts `A` and `B` by the polarized adjoint identity
-   (`pent_polar`, paired with a test element through the nondegenerate trace form), the scalar part
+   with `∨` up to its action on the arguments (`IsE6Pair.apply_albertVee`), the parts `A` and `B`
+   by the polarized adjoint identity (`pent_polar`, paired with a test element through the
+   nondegenerate trace form), the scalar part
    by direct computation. So `P × Q` is a derivation (`isCrossDerivation_freudenthalCross`).
 3. The endomorphisms that are derivations of the cross product and leave the skew form `{·, ·}`
    invariant form a subspace closed under the commutator (`e7Derivations`); it contains every
