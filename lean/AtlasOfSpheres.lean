@@ -230,6 +230,8 @@ import AtlasOfSpheres.Theory.Groups.ExceptionalAdjoint
 import AtlasOfSpheres.Theory.Groups.ExceptionalJacobi
 import AtlasOfSpheres.Theory.Groups.JStable
 import AtlasOfSpheres.Theory.Groups.JSuspension
+import AtlasOfSpheres.Theory.Groups.JSuspensionHomotopy
+import AtlasOfSpheres.Theory.Groups.JStableHom
 import AtlasOfSpheres.Theory.Stable.C2Spectrum
 import AtlasOfSpheres.Theory.Stable.C2Fibrant
 import AtlasOfSpheres.Theory.Stable.C2Homotopy

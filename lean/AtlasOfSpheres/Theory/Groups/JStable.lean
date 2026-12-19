@@ -13,9 +13,10 @@ J(X) IV*, Topology 5 (1966), Theorems 1.1, 1.3, 1.5, 1.6), carried to `SO(n)` by
 This file proves the carrying, and states the two theorems it rests on as named hypotheses:
 
 * `StableJ`: **`J` is stable** (G. W. Whitehead): there is a homomorphism `πᵢ(SO) → πˢᵢ` through
-  which `J` on `SO(n)` factors, up to sign, for `n ≥ i + 2`. Classically `J` commutes with the
-  suspension up to sign; that needs a homotopy between two explicit maps of cubes that is not
-  written here.
+  which `J` on `SO(n)` factors, up to sign, for `n ≥ i + 2`. It is constructed in
+  `Theory/Groups/JStableHom.lean` (`JSuspension.stableJ`, with the sign `+1`), from the homotopy
+  of `Theory/Groups/JSuspensionHomotopy.lean`; it stays a structure here so that this file does
+  not depend on that construction.
 * `AdamsImageOfJ`: **Adams' theorem** on the image of the stable `J`, in the two forms of the rules.
 
 What is proved: in the stable range both stabilizations are bijective, `πᵢ(SO(n)) → πᵢ(SO)`
