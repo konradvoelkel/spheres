@@ -338,7 +338,7 @@ Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradv
 theorem kachi_mimura_1999_three_primary.n2_i5 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_unit 3 g2Pi_five
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i5
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i6  sha256:a045c789c35aa0df
@@ -878,7 +878,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n2_i5 :
     Nonempty (Additive (G2Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact g2Pi_five
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i5
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i6  sha256:b00f8f23275b267e
