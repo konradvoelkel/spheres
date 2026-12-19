@@ -552,6 +552,11 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         )
     what, page = f"{r.kind.replace('_', ' ')} rule", f"{atlas.path}/r/{r.id}/"
     value = RULE_VALUE.get(r.kind, "isomorphic cells")
+    if statement.startswith("GrpSheaf.IsLocallyTorsion "):
+        value += (
+            "; rationalized, on sheaves of groups: rationally 0 is read as locally torsion, every section locally of"
+            " finite order (decision 36)"
+        )
     return Block(
         key=r.id,
         file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Rules.lean",
@@ -620,83 +625,8 @@ def _item_blocks(
         case Family():
             return [family_block(dom, it, symbols)]
         case Rule():
-            return _rule_blocks(dom, it, symbols)
+            return [rule_block(dom, it, symbols)]
     raise TypeError(f"no item of the atlas: {it!r}")
-
-
-# A localized vanishing rule of these atlases whose range has cells of sets or of groups (no localization of sets
-# or groups in Lean): the parts that are stated, each under its own key (its condition, key and the words for its
-# cells), and the key and the words of the rest, which stays without a statement, as the cells of a table. The cells
-# of groups are rationally 0 when they are locally torsion (decision 36, `LocallyTorsion.lean`).
-RULE_PARTS: dict[str, tuple[tuple[tuple[str, str, str], ...], str, str]] = {
-    "motivic_unstable": (
-        (
-            (
-                "a >= b + 2",
-                "a_ge_b_plus_2",
-                "the cells are sheaves of abelian groups",
-            ),
-            (
-                "a == b + 1",
-                "a_eq_b_plus_1",
-                "the cells are sheaves of groups, and rationally 0 is read as locally torsion (decision 36)",
-            ),
-        ),
-        "a_eq_b",
-        "a = b",
-    ),
-}
-
-
-def _cond_text(cond: str) -> str:
-    return cond.replace(">=", "≥").replace("==", "=")
-
-
-def _rule_blocks(dom: Domain, r: Rule, symbols: Symbols) -> list[Block | Skip]:
-    """The statement of a rule; for a localized vanishing rule that also reaches cells of sets or of groups
-    (`RULE_PARTS`), one statement for each part it can state, and a skip for the rest."""
-    try:
-        return [rule_block(dom, r, symbols)]
-    except Unexpressible as ex:
-        split = RULE_PARTS.get(dom.atlases[r.atlas].kind)
-        if (
-            split is None
-            or r.kind != "vanishing"
-            or ex.category != "localized"
-            or "sheaf of abelian groups" not in str(ex)
-        ):
-            raise
-        reason, category = str(ex), ex.category
-    parts, rest, words = split
-    out: list[Block | Skip] = []
-    for cond, stated, why in parts:
-        b = rule_block(
-            dom, replace(r, where=f"({r.where}) and {cond}"), symbols
-        )
-        head, see = b.doc.rsplit(" See ", 1)
-        others = "; ".join(
-            f"{_cond_text(c)} is stated as `{r.id}.{key}`"
-            for c, key, _ in parts
-            if key != stated
-        )
-        note = (
-            f" Stated for {_cond_text(cond)} only, where {why}; {others};"
-            f" {words} (`{r.id}.{rest}`) has no statement."
-        )
-        out.append(
-            replace(b, key=f"{r.id}.{stated}", doc=f"{head}{note} See {see}")
-        )
-    out.append(
-        Skip(
-            f"{r.id}.{rest}",
-            r.id,
-            "rule",
-            r.atlas,
-            f"{words}: {reason}",
-            category,
-        )
-    )
-    return out
 
 
 ITEM_KIND: dict[type, str] = {

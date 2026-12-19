@@ -4621,16 +4621,84 @@ rules:
     added: 2026-12-04
   - id: afh_rational_vanishing_above_weight
     atlas: motivic_unstable
-    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a\geq b+2$
     kind: vanishing
-    where: p == 2*q - 1 and q >= 1 and b > q
+    where: p == 2*q - 1 and q >= 1 and b > q and a >= b + 2
     base: {id: perfect_field, requires: [nonreal]}
     level: sheaf
     status: proved
     statement: >-
-      Over a field that is not formally real, $\pi_{a,b}(\mathbb{A}^q\smallsetminus0)\otimes\mathbb{Q}=0$ for every $b>q$:
-      rationally, $S^{2q-1,q}$ has no homotopy sheaves of weight above its own. So every class in such a sheaf is torsion,
-      for instance $\alpha_1$ in $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$.
+      Over a field that is not formally real, $\pi_{a,b}(\mathbb{A}^q\smallsetminus0)\otimes\mathbb{Q}=0$ for every $b>q$
+      and $a\geq b+2$: rationally, $S^{2q-1,q}$ has no homotopy sheaves of weight above its own. So every class in such a
+      sheaf is torsion, for instance $\alpha_1$ in $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$. One range of
+      Asok–Fasel–Hopkins's statement, which holds for every $a$; the ranges $a=b+1$ and $a=b$ are the rules
+      `afh_rational_vanishing_above_weight_a_eq_b_plus_1` and `afh_rational_vanishing_above_weight_a_eq_b`.
+    sketch: >-
+      $\mathbb{A}^q\smallsetminus0\to K(\mathbb{Z}(q),2q-1)$ is a $\mathbb{Q}$-$\mathbb{A}^1$-equivalence (Asok–Fasel–Hopkins
+      2022, Theorem 5.3.3), so the rational sheaves are those of motivic cohomology, $\mathbf{H}^{2q-1-i,q}_{\mathbb{Q}}$; by the
+      Tate suspension isomorphism the $j$-fold contraction is $\mathbf{H}^{2q-1-i-j,q-j}_{\mathbb{Q}}$, which vanishes for $j>q$
+      because motivic cohomology of negative weight is $0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.4 and its proof (v3, p. 15)', note: 'π^{A¹}_{i,j}(A^m ∖ 0)_Q vanishes for j > m, k not formally real'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5)', note: 'π^{A¹}_{i,j} the sheaf of S^i ∧ G_m^{∧j}, the atlas''s π_{i+j,j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 2008.03363v3, pp. 5 and 15. The paper's $\pi^{\mathbb{A}^1}_{i,j}$ is the atlas's
+        $\pi_{i+j,j}$, so $j>m$ is $b>q$ on $S^{2q-1,q}$, every $a$. The paper allows any field that is not formally real;
+        the atlas's base is perfect, which only narrows it.
+    added: '2026-12-06'
+    localization: {kind: rationalization}
+  - id: afh_rational_vanishing_above_weight_a_eq_b_plus_1
+    atlas: motivic_unstable
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b+1$
+    kind: vanishing
+    where: p == 2*q - 1 and q >= 1 and b > q and a == b + 1
+    base: {id: perfect_field, requires: [nonreal]}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field that is not formally real, $\pi_{a,b}(\mathbb{A}^q\smallsetminus0)\otimes\mathbb{Q}=0$ for every $b>q$
+      and $a=b+1$, where the cells are sheaves of groups: rationally, $S^{2q-1,q}$ has no homotopy sheaves of weight above
+      its own. One range of Asok–Fasel–Hopkins's statement, which holds for every $a$; the other ranges are the rules
+      `afh_rational_vanishing_above_weight` ($a\geq b+2$) and `afh_rational_vanishing_above_weight_a_eq_b` ($a=b$).
+    sketch: >-
+      $\mathbb{A}^q\smallsetminus0\to K(\mathbb{Z}(q),2q-1)$ is a $\mathbb{Q}$-$\mathbb{A}^1$-equivalence (Asok–Fasel–Hopkins
+      2022, Theorem 5.3.3), so the rational sheaves are those of motivic cohomology, $\mathbf{H}^{2q-1-i,q}_{\mathbb{Q}}$; by the
+      Tate suspension isomorphism the $j$-fold contraction is $\mathbf{H}^{2q-1-i-j,q-j}_{\mathbb{Q}}$, which vanishes for $j>q$
+      because motivic cohomology of negative weight is $0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.4 and its proof (v3, p. 15)', note: 'π^{A¹}_{i,j}(A^m ∖ 0)_Q vanishes for j > m, k not formally real'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5)', note: 'π^{A¹}_{i,j} the sheaf of S^i ∧ G_m^{∧j}, the atlas''s π_{i+j,j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 2008.03363v3, pp. 5 and 15. The paper's $\pi^{\mathbb{A}^1}_{i,j}$ is the atlas's
+        $\pi_{i+j,j}$, so $j>m$ is $b>q$ on $S^{2q-1,q}$, every $a$. The paper allows any field that is not formally real;
+        the atlas's base is perfect, which only narrows it.
+    added: '2026-12-06'
+    localization: {kind: rationalization}
+  - id: afh_rational_vanishing_above_weight_a_eq_b
+    atlas: motivic_unstable
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$, $a=b$
+    kind: vanishing
+    where: p == 2*q - 1 and q >= 1 and b > q and a == b
+    base: {id: perfect_field, requires: [nonreal]}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field that is not formally real, $\pi_{a,b}(\mathbb{A}^q\smallsetminus0)\otimes\mathbb{Q}=0$ for every $b>q$
+      and $a=b$, where the cells are sheaves of pointed sets: rationally, $S^{2q-1,q}$ has no homotopy sheaves of weight
+      above its own. One range of Asok–Fasel–Hopkins's statement, which holds for every $a$; the other ranges are the rules
+      `afh_rational_vanishing_above_weight` ($a\geq b+2$) and `afh_rational_vanishing_above_weight_a_eq_b_plus_1` ($a=b+1$).
     sketch: >-
       $\mathbb{A}^q\smallsetminus0\to K(\mathbb{Z}(q),2q-1)$ is a $\mathbb{Q}$-$\mathbb{A}^1$-equivalence (Asok–Fasel–Hopkins
       2022, Theorem 5.3.3), so the rational sheaves are those of motivic cohomology, $\mathbf{H}^{2q-1-i,q}_{\mathbb{Q}}$; by the
