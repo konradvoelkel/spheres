@@ -330,6 +330,10 @@ Everything else is independent.
   of cells (about 750 lines done, 480 to 910 left); lane L `SO(4)`, `SO(8)` as instances and `G₂` on `S⁶` (the fibre sequence under two named
   hypotheses; the basic triples, 400 to 600 lines, would remove them); lane E stem 1 in the weights `4j` up to one named hypothesis, and U2 for the
   equivariant area; lane G one statement at `(2, η)`. 134 proved, 3,451 statements, 31 without one. Konrad decided 34 and 36 (below).
+  **Resumed again the same day, at Konrad's word**: lane L the basic triples of the octonions (the `G₂` fibre sequence without hypotheses); lane C
+  the CW model of (a2) and its transfer; the session of lane U takes L4 (Yokota's Lemma 4.1.1, the Jacobi identity of `𝔢₈`); lane G decision 36 in
+  Lean (the definition, the cell `a = b + 1`, the comparison with `F ⊗ ℚ = 0`); lane K the start of K4 on decision 34 (the common layer of spectra,
+  `SH(S)` its first instance, `C₂`-spaces on the orbit category and `SH(C₂)` the second).
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
