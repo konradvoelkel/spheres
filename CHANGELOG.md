@@ -3,6 +3,22 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the fourth packages of wave 3: π₁ to π₄ of G₂, the Jacobi identity of 𝔢₈, one frame of presheaves
+
+140 proved (134), 3,452 statements, 31 items without a statement, 5 open values counted apart.
+
+- **$\pi_1$ to $\pi_4$ of $G_2$ (L).** The stabilizer of a point of $S^6$ in $G_2$ is $SU(3)$, so $SU(3) \to G_2 \to S^6$ is a fibre sequence and
+  the inclusion is 5-connected: $\pi_1(G_2) = \pi_2(G_2) = 0$, $\pi_3(G_2) \cong \mathbb{Z}$, $\pi_4(G_2) = 0$, six cells of the exceptional atlas
+  proved (Mimura 1967, Kachi–Mimura 1999). $\pi_5(G_2) = 0$ is open.
+- **The Jacobi identity of $\mathfrak{e}_8$ (L4).** With the adjoint identity of the complex Albert algebra and its polarization. $E_8$, like
+  $E_7$, no longer rests on a numerical test.
+- **The second stem, (a4) and (a1) (C).** A 2-connected space $X$ with $H_3(X; \mathbb{F}_2) \neq 0$ and $H_5(X; \mathbb{F}_2) = 0$ has
+  $\pi_4(X) \neq 0$. Route (a) has the homology of the 3-connected cover of $S^3$ and the assembly left, 1,000 to 1,800 lines.
+- **The rules of $J$ (G1).** Both rules of the stable $J$ follow from two named hypotheses, Whitehead's stable $J$ and Adams' theorem; the rest is
+  proved. The rules stay unproved.
+- **One frame of presheaves (K4, decision 37).** Fibrant simplicial presheaves on any category, with the small object argument and the cotensor
+  theorem; the motivic and the $C_2$-spaces are its two instances. No statement changed.
+
 ## 2026-12-19 — Lean: the third packages of wave 3: G₂ on S⁶, Yokota's lemma, the CW model, the start of C₂-spectra
 
 No new proof: 134 as before. 3,452 statements (3,451), 31 items without a statement, 5 open values counted apart.
