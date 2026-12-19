@@ -59,10 +59,12 @@ def vecMat (v : Fin 5 → ℝ) : M2 :=
 def coord (X : M2) : Fin 5 → ℝ :=
   ![(X 0 0).re, (X 0 1).re, (X 0 1).imI, (X 0 1).imJ, (X 0 1).imK]
 
+/-- The coordinates of the matrix with coordinates $v$ are $v$. -/
 theorem coord_vecMat (v : Fin 5 → ℝ) : coord (vecMat v) = v := by
   ext a
   fin_cases a <;> simp [coord, vecMat, quat]
 
+/-- The matrix with coordinates $v$ is Hermitian. -/
 theorem star_vecMat (v : Fin 5 → ℝ) : star (vecMat v) = vecMat v := by
   ext i j : 1
   fin_cases i <;> fin_cases j <;> simp [vecMat, Matrix.star_apply]
@@ -123,6 +125,7 @@ def coordLin : M2 →ₗ[ℝ] (Fin 5 → ℝ) where
 def conjLin (A : M2) : (Fin 5 → ℝ) →ₗ[ℝ] (Fin 5 → ℝ) :=
   coordLin ∘ₗ (LinearMap.mulLeft ℝ A ∘ₗ LinearMap.mulRight ℝ (star A)) ∘ₗ vecMatLin
 
+/-- In coordinates, the conjugation by $A$ is $X \mapsto A X A^*$. -/
 theorem conjLin_apply (A : M2) (v : Fin 5 → ℝ) :
     conjLin A v = coord (A * (vecMat v * star A)) := rfl
 
@@ -135,10 +138,13 @@ theorem vecMat_conjLin {A : M2} (hA : A ∈ unitary M2) (v : Fin 5 → ℝ) :
   · rw [re_trace_mul_comm, mul_assoc, Unitary.star_mul_self_of_mem hA, mul_one]
     simp [vecMat]
 
+/-- The conjugation by $1$ is the identity. -/
 theorem conjLin_one : conjLin 1 = LinearMap.id := by
   refine LinearMap.ext fun v ↦ ?_
   simp [conjLin_apply, coord_vecMat]
 
+/-- For unitary $B$, the conjugation by $AB$ is the conjugation by $B$ followed by the conjugation
+by $A$. -/
 theorem conjLin_mul {A B : M2} (hB : B ∈ unitary M2) :
     conjLin (A * B) = conjLin A ∘ₗ conjLin B := by
   refine LinearMap.ext fun v ↦ ?_
@@ -162,20 +168,25 @@ theorem dotProduct_conjLin {A : M2} (hA : A ∈ unitary M2) (v : Fin 5 → ℝ) 
 /-- The matrix of the conjugation by `A`: a rotation of `ℝ⁵` for unitary `A`. -/
 def rot (A : M2) : Matrix (Fin 5) (Fin 5) ℝ := LinearMap.toMatrix' (conjLin A)
 
+/-- $\mathrm{rot}(A)$ acts on $\mathbb{R}^5$ as the conjugation by $A$. -/
 theorem rot_mulVec (A : M2) (v : Fin 5 → ℝ) : rot A *ᵥ v = conjLin A v :=
   LinearMap.toMatrix'_mulVec _ _
 
+/-- $\mathrm{rot}(1) = 1$. -/
 theorem rot_one : rot 1 = 1 := by rw [rot, conjLin_one, LinearMap.toMatrix'_id]
 
+/-- For unitary $B$, $\mathrm{rot}(AB) = \mathrm{rot}(A)\, \mathrm{rot}(B)$. -/
 theorem rot_mul {A B : M2} (hB : B ∈ unitary M2) : rot (A * B) = rot A * rot B := by
   rw [rot, conjLin_mul hB, LinearMap.toMatrix'_comp, rot, rot]
 
+/-- A matrix that acts on $\mathbb{R}^5$ as the conjugation by $A$ is $\mathrm{rot}(A)$. -/
 theorem rot_eq_of_conjLin {A : M2} {R : Matrix (Fin 5) (Fin 5) ℝ}
     (h : ∀ x, conjLin A x = R *ᵥ x) : rot A = R := by
   have : conjLin A = R.mulVecLin :=
     LinearMap.ext fun x ↦ (h x).trans (Matrix.mulVecLin_apply R x).symm
   rw [rot, this, Matrix.toMatrix'_mulVecLin]
 
+/-- For unitary $A$, $\mathrm{rot}(A)$ is orthogonal. -/
 theorem rot_mem_orthogonalGroup {A : M2} (hA : A ∈ unitary M2) :
     rot A ∈ Matrix.orthogonalGroup (Fin 5) ℝ := by
   refine Matrix.mem_orthogonalGroup_iff_dotProduct_mulVec.2 fun x y ↦ ?_
@@ -187,14 +198,18 @@ theorem rot_mem_orthogonalGroup {A : M2} (hA : A ∈ unitary M2) :
   rw [rot_mulVec, rot_mulVec]
   linarith [dotProduct_comm (conjLin A y) (conjLin A x), dotProduct_comm y x]
 
+/-- Column $b$ of $\mathrm{rot}(A)$ is the coordinates of $A X_b A^*$, where $X_b$ is the matrix
+with the coordinates $e_b$. -/
 theorem rot_apply (A : M2) (a b : Fin 5) :
     rot A a b = coord (A * (vecMat (Pi.single b 1) * star A)) a := by
   have : rot A a b = (rot A *ᵥ Pi.single b 1) a := by simp
   rw [this, rot_mulVec, conjLin_apply]
 
+/-- The coordinates are continuous in the matrix. -/
 theorem continuous_coord : Continuous coord :=
   coordLin.continuous_of_finiteDimensional
 
+/-- $\mathrm{rot}(A)$ is continuous in $A$. -/
 theorem continuous_rot : Continuous rot := by
   refine continuous_matrix fun a b ↦ ?_
   have h1 : Continuous fun A : M2 ↦ A * (vecMat (Pi.single b 1) * star A) :=
@@ -285,6 +300,8 @@ theorem vecMat_mul_add_mul (v x : Fin 5 → ℝ) :
   fin_cases i <;> fin_cases j <;> ext <;>
     simp [vecMat, quat, dotProduct, Fin.sum_univ_five] <;> ring
 
+/-- For the matrices $X_v$, $X_x$ with coordinates $v$, $x$: $X_v X_x X_v = X_{2 (v \cdot x) v - (v
+\cdot v) x}$. -/
 theorem vecMat_mul_mul (v x : Fin 5 → ℝ) :
     vecMat v * (vecMat x * vecMat v) = vecMat ((2 * (v ⬝ᵥ x)) • v - (v ⬝ᵥ v) • x) := by
   have h' : vecMat v * vecMat x = (2 * (v ⬝ᵥ x)) • (1 : M2) - vecMat x * vecMat v :=
@@ -299,9 +316,11 @@ theorem vecMat_mul_mul (v x : Fin 5 → ℝ) :
 /-- The unit vector in the direction of `v`, as a matrix. -/
 def unitMat (v : Fin 5 → ℝ) : M2 := (Real.sqrt (v ⬝ᵥ v))⁻¹ • vecMat v
 
+/-- $v \cdot v \geq 0$. -/
 theorem dotProduct_self_nonneg' (v : Fin 5 → ℝ) : 0 ≤ v ⬝ᵥ v :=
   Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (v i)
 
+/-- For $v \neq 0$, the matrix with coordinates $v / |v|$ is unitary. -/
 theorem unitMat_mem {v : Fin 5 → ℝ} (hv : v ⬝ᵥ v ≠ 0) : unitMat v ∈ unitary M2 := by
   have hs : Real.sqrt (v ⬝ᵥ v) * Real.sqrt (v ⬝ᵥ v) = v ⬝ᵥ v :=
     Real.mul_self_sqrt (dotProduct_self_nonneg' v)
@@ -374,9 +393,11 @@ def rotSO : CompactSp 2 →* SO 5 where
   map_one' := Subtype.ext rot_one
   map_mul' _ B := Subtype.ext (rot_mul B.property)
 
+/-- $\mathrm{Sp}(2) \to \mathrm{SO}(5)$ is continuous. -/
 theorem continuous_rotSO : Continuous rotSO :=
   (continuous_rot.comp continuous_subtypeVal).subtype_mk _
 
+/-- $\mathrm{Sp}(2) \to \mathrm{SO}(5)$ is onto (`exists_rot_eq`). -/
 theorem surjective_rotSO : Function.Surjective rotSO := fun S ↦ by
   obtain ⟨A, hA⟩ := exists_rot_eq S.property
   exact ⟨A, Subtype.ext hA⟩

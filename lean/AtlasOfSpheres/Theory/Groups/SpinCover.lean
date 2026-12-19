@@ -67,6 +67,7 @@ def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
     refine Continuous.subtype_mk ?_ _
     exact continuous_pi fun _ ↦ continuous_pi fun _ ↦ continuous_subtypeVal
 
+/-- The entry of a product of $1 \times 1$ matrices is the product of the entries. -/
 theorem entry_mul (A B : CompactSp 1) : entry (A * B) = entry A * entry B := by
   refine Subtype.ext ?_
   change (A.val * B.val) 0 0 = A.val 0 0 * B.val 0 0
@@ -83,6 +84,7 @@ def rotThree : CompactSp 1 →* SO 3 where
     rw [this, map_one]
   map_mul' A B := by rw [entry_mul, map_mul]
 
+/-- $\mathrm{Sp}(1) \to \mathrm{SO}(3)$ is continuous. -/
 theorem continuous_rotThree : Continuous rotThree :=
   continuous_unitaryToSpecialOrthogonalGroup.comp entry.continuous
 
@@ -117,11 +119,14 @@ def map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : C(CompactSp n, S
     obtain ⟨rfl, rfl⟩ := h.resolve_left h1
     exact ⟨rotSO, continuous_rotSO⟩
 
+/-- The spin coverings send $1$ to $1$. -/
 theorem map_one' (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : map n m h 1 = 1 := by
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h
   · exact map_one rotThree
   · exact map_one rotSO
 
+/-- The spin coverings $\mathrm{Sp}(1) \to \mathrm{SO}(3)$ and $\mathrm{Sp}(2) \to \mathrm{SO}(5)$
+are covering maps (`isCoveringMap_rotThree`, `isCoveringMap_rotSO`). -/
 theorem isCoveringMap_map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) :
     IsCoveringMap (map n m h) := by
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h

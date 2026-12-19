@@ -165,6 +165,7 @@ noncomputable def G2.ofSndMul (p : sphere (0 : ℍ[ℝ]) 1) : G2 :=
   (⟨mulSndLinearEquiv p.val (star_mul_self_of_mem_sphere p), mulSndLinearEquiv_mem _ _⟩ :
     automorphismGroup ℝ DivisionOctonionReal)
 
+/-- $\lambda_p$ maps $(a, b)$ to $(a, p b)$. -/
 lemma G2.ofSndMul_apply (p : sphere (0 : ℍ[ℝ]) 1) (x : DivisionOctonionReal) :
     (G2.ofSndMul p).toLinearEquiv x = ⟨x.fst, p.val * x.snd⟩ :=
   rfl
@@ -229,11 +230,13 @@ open Classical in
 noncomputable def toUnitQuaternion (q : ℍ[ℝ]) : sphere (0 : ℍ[ℝ]) 1 :=
   if h : q = 0 then ⟨1, by simp⟩ else ⟨‖q‖⁻¹ • q, by simp [norm_smul, h]⟩
 
+/-- Scaling to norm $1$ does not change a unit quaternion. -/
 lemma toUnitQuaternion_of_norm_eq_one {q : ℍ[ℝ]} (hq : ‖q‖ = 1) :
     (toUnitQuaternion q).val = q := by
   have h : q ≠ 0 := by rintro rfl; simp at hq
   simp [toUnitQuaternion, h, hq]
 
+/-- Scaling to norm $1$ is continuous away from $0$. -/
 lemma continuousOn_toUnitQuaternion : ContinuousOn toUnitQuaternion {q | q ≠ 0} := by
   refine Topology.IsInducing.subtypeVal.continuousOn_iff.2 ?_
   refine ContinuousOn.congr (f := fun q : ℍ[ℝ] ↦ ‖q‖⁻¹ • q)
@@ -252,10 +255,12 @@ noncomputable def sectionQuat (x : DivisionOctonionReal) : ℍ[ℝ] :=
 def g2SectionDomain : Set ImOctonionSphere :=
   {u | ‖(u.val.val : DivisionOctonionReal).fst‖ < 4 / 5}
 
+/-- The domain of the section is open in $S^6$. -/
 lemma isOpen_g2SectionDomain : IsOpen g2SectionDomain :=
   isOpen_lt (continuous_norm.comp (CayleyDickson.continuous_fst.comp
     (continuous_subtypeVal.comp continuous_subtypeVal))) continuous_const
 
+/-- The base point of $S^6$ lies in the domain of the section. -/
 lemma imOctonionSphereBase_mem_g2SectionDomain : imOctonionSphereBase ∈ g2SectionDomain := by
   change ‖(0 : ℍ[ℝ])‖ < 4 / 5
   norm_num

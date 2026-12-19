@@ -55,24 +55,30 @@ def proj (v : Fin n → ℂ) : Matrix (Fin n) (Fin n) ℂ := vecMulVec v (star v
 `u` on the image of `P` and `1` on its complement. -/
 def rotP (P : Matrix (Fin n) (Fin n) ℂ) (u : ℂ) : Matrix (Fin n) (Fin n) ℂ := 1 + (u - 1) • P
 
+/-- For a unit vector $v$, the matrix $vv^*$ is idempotent. -/
 lemma proj_mul_self {v : Fin n → ℂ} (hv : star v ⬝ᵥ v = 1) : proj v * proj v = proj v := by
   rw [proj, vecMulVec_mul_vecMulVec, hv, one_smul]
 
+/-- The matrix $vv^*$ is self-adjoint. -/
 lemma conjTranspose_proj (v : Fin n → ℂ) : (proj v)ᴴ = proj v := by
   rw [proj, conjTranspose_vecMulVec, star_star]
 
+/-- $1 + (u - 1)P$ is the identity for $u = 1$. -/
 @[simp] lemma rotP_one (P : Matrix (Fin n) (Fin n) ℂ) : rotP P 1 = 1 := by simp [rotP]
 
+/-- For a projector $P$, $u \mapsto 1 + (u - 1)P$ is multiplicative. -/
 lemma rotP_mul {P : Matrix (Fin n) (Fin n) ℂ} (hP : P * P = P) (u u' : ℂ) :
     rotP P u * rotP P u' = rotP P (u * u') := by
   simp only [rotP, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one,
     Matrix.smul_mul, Matrix.mul_smul, hP]
   module
 
+/-- For a self-adjoint $P$, the adjoint of $1 + (u - 1)P$ is $1 + (\bar u - 1)P$. -/
 lemma conjTranspose_rotP {P : Matrix (Fin n) (Fin n) ℂ} (hP : Pᴴ = P) (u : ℂ) :
     (rotP P u)ᴴ = rotP P (conj u) := by
   simp [rotP, conjTranspose_add, conjTranspose_smul, hP]
 
+/-- For a unit vector $v$, the rotation by $u$ of the line of $v$ has determinant $u$. -/
 lemma det_rotP_proj {v : Fin n → ℂ} (hv : star v ⬝ᵥ v = 1) (u : ℂ) : (rotP (proj v) u).det = u := by
   have h : rotP (proj v) u = 1 - vecMulVec ((1 - u) • v) (star v) := by
     rw [rotP, proj, smul_vecMulVec]
@@ -80,6 +86,8 @@ lemma det_rotP_proj {v : Fin n → ℂ} (hv : star v ⬝ᵥ v = 1) (u : ℂ) : (
   rw [h, det_one_sub_vecMulVec, dotProduct_smul, hv]
   simp
 
+/-- For unit vectors $v$, $b$ and $|u| = 1$, the product $R_v(u)\, R_b(\bar u)$ lies in
+$\mathrm{SU}(n)$. -/
 lemma rotP_mul_rotP_mem {v b : Fin n → ℂ} (hv : star v ⬝ᵥ v = 1) (hb : star b ⬝ᵥ b = 1) {u : ℂ}
     (hu : u * conj u = 1) :
     rotP (proj v) u * rotP (proj b) (conj u) ∈ specialUnitaryGroup (Fin n) ℂ := by
@@ -94,15 +102,19 @@ lemma rotP_mul_rotP_mem {v b : Fin n → ℂ} (hv : star v ⬝ᵥ v = 1) (hb : s
 /-- `e(t) = exp(2π i t)`. -/
 def e (t : ℝ) : ℂ := exp ((2 * Real.pi * t : ℝ) * Complex.I)
 
+/-- $e(t)$ has absolute value $1$: $e(t)\, \overline{e(t)} = 1$. -/
 lemma e_mul_conj (t : ℝ) : e t * conj (e t) = 1 := by
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, e, Complex.norm_exp_ofReal_mul_I]
   simp
 
+/-- $e(0) = 1$. -/
 @[simp] lemma e_zero : e 0 = 1 := by simp [e]
 
+/-- $e(1) = 1$. -/
 @[simp] lemma e_one : e 1 = 1 := by
   simp [e, Complex.exp_two_pi_mul_I]
 
+/-- $e$ is continuous. -/
 lemma continuous_e : Continuous e := by
   unfold e
   fun_prop
@@ -122,13 +134,16 @@ lemma star_dotProduct_self (v : sphere (0 : EuclideanSpace ℂ (Fin n)) 1) :
 
 /-! ### The Bott map -/
 
+/-- The coordinates of a point of the unit sphere of $\mathbb{C}^n$ are continuous in the point. -/
 lemma continuous_vec : Continuous (vec : sphere (0 : EuclideanSpace ℂ (Fin n)) 1 → Fin n → ℂ) :=
   (PiLp.continuous_ofLp 2 _).comp continuous_subtypeVal
 
+/-- $1 + (u - 1)P$ is continuous in $P$ and $u$. -/
 lemma continuous_rotP {X : Type*} [TopologicalSpace X] {P : X → Matrix (Fin n) (Fin n) ℂ}
     {u : X → ℂ} (hP : Continuous P) (hu : Continuous u) : Continuous fun x ↦ rotP (P x) (u x) :=
   continuous_const.add ((hu.sub continuous_const).smul hP)
 
+/-- $vv^*$ is continuous in $v$. -/
 lemma continuous_proj {X : Type*} [TopologicalSpace X] {v : X → Fin n → ℂ} (hv : Continuous v) :
     Continuous fun x ↦ proj (v x) :=
   hv.matrix_vecMulVec hv.star
@@ -145,11 +160,13 @@ def bott (b : sphere (0 : EuclideanSpace ℂ (Fin n)) 1) :
     exact ((continuous_rotP (continuous_proj (continuous_vec.comp continuous_fst)) he).matrix_mul
       (continuous_rotP continuous_const (Complex.continuous_conj.comp he))).subtype_mk _
 
+/-- The matrix of the Bott map at $(v, t)$ is $R_v(e(t))\, R_b(\overline{e(t)})$. -/
 lemma coe_bott (b : sphere (0 : EuclideanSpace ℂ (Fin n)) 1)
     (p : sphere (0 : EuclideanSpace ℂ (Fin n)) 1 × I) :
     ((bott b p : SU n) : Matrix (Fin n) (Fin n) ℂ) =
       rotP (proj (vec p.1)) (e p.2) * rotP (proj (vec b)) (conj (e p.2)) := rfl
 
+/-- The Bott map is $1$ on $S^{2n-1} \times \partial I \cup \{b\} \times I$. -/
 lemma bott_eq_one (b : sphere (0 : EuclideanSpace ℂ (Fin n)) 1)
     (p : sphere (0 : EuclideanSpace ℂ (Fin n)) 1 × I)
     (hp : p ∈ reducedSuspensionLocus _ b) : bott b p = 1 := by
@@ -165,6 +182,7 @@ def bottLift (b : sphere (0 : EuclideanSpace ℂ (Fin n)) 1) :
     C(ReducedSuspension (sphere (0 : EuclideanSpace ℂ (Fin n)) 1) b, SU n) :=
   ReducedSuspension.lift (bott b) 1 (bott_eq_one b)
 
+/-- The Bott map on the reduced suspension sends the base point to $1$. -/
 lemma bottLift_basepoint (b : sphere (0 : EuclideanSpace ℂ (Fin n)) 1) :
     bottLift b ReducedSuspension.basepoint = 1 :=
   ReducedSuspension.lift_basepoint _ _ _
@@ -178,6 +196,7 @@ def projS (x : Sphere 2) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(1 + ((x.val 2 : ℝ) : ℂ)) / 2, (((x.val 1 : ℝ) : ℂ) + ((x.val 0 : ℝ) : ℂ) * Complex.I) / 2;
      (((x.val 1 : ℝ) : ℂ) - ((x.val 0 : ℝ) : ℂ) * Complex.I) / 2, (1 - ((x.val 2 : ℝ) : ℂ)) / 2]
 
+/-- A unit vector $w$ of $\mathbb{C}^2$ has $|w_0|^2 + |w_1|^2 = 1$. -/
 lemma normSq_add_normSq (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     Complex.normSq (vec w 0) + Complex.normSq (vec w 1) = 1 := by
   have h := star_dotProduct_self w
@@ -186,6 +205,7 @@ lemma normSq_add_normSq (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
   rw [Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
   exact_mod_cast h
 
+/-- The projector over the image of $w \in S^3$ under the Hopf map is $ww^*$. -/
 lemma projS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     projS (hopfPt w) = proj (vec w) := by
   have h := normSq_add_normSq w
@@ -214,12 +234,14 @@ lemma projS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
       vec, Complex.mul_conj, Complex.normSq_eq_norm_sq]
     linear_combination (-1 / 2 : ℂ) * h'
 
+/-- The Hopf map $S^3 \to S^2$ is onto. -/
 lemma hopfPt_surjective : Function.Surjective hopfPt := by
   intro x
   obtain ⟨w, hw⟩ := hopfSphere2_surjective ((sphereHomeomorphOfLinearIsometryEquiv
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))).symm x)
   exact ⟨w, by simp [hopfPt, hw]⟩
 
+/-- The projector over a point of $S^2$ is continuous in the point. -/
 lemma continuous_projS : Continuous projS := by
   have hc (i : Fin 3) : Continuous fun x : Sphere 2 ↦ ((x.val i : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((PiLp.continuous_apply 2 _ i).comp continuous_subtypeVal)
@@ -231,6 +253,8 @@ lemma continuous_projS : Continuous projS := by
       Fin.zero_eta, of_apply, cons_val', cons_val_zero, cons_val_fin_one, Fin.mk_one,
       cons_val_one] <;> fun_prop
 
+/-- For $x \in S^2$ and $|u| = 1$, the product $R_x(u)\, R_{v_0}(\bar u)$ lies in $\mathrm{SU}(2)$.
+-/
 lemma rotP_projS_mul_mem (x : Sphere 2) {u : ℂ} (hu : u * conj u = 1) :
     rotP (projS x) u * rotP (proj (vec v₀)) (conj u) ∈ specialUnitaryGroup (Fin 2) ℂ := by
   obtain ⟨w, rfl⟩ := hopfPt_surjective x
@@ -247,20 +271,25 @@ def bottS : C(Sphere 2 × I, SU 2) where
     exact ((continuous_rotP (continuous_projS.comp continuous_fst) he).matrix_mul
       (continuous_rotP continuous_const (Complex.continuous_conj.comp he))).subtype_mk _
 
+/-- The Bott map of $\mathrm{SU}(2)$ after the Hopf map is the Bott map of $S^3$ based at $v_0$. -/
 lemma bottS_hopfPt (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (t : I) :
     bottS (hopfPt w, t) = bott v₀ (w, t) :=
   Subtype.ext (by simp [bottS, coe_bott, projS_hopfPt])
 
+/-- The base point $v_0$ of $S^3$ has the coordinates $(1, 0)$. -/
 lemma vec_v₀ : vec v₀ = ![1, 0] := by
   funext i
   fin_cases i <;> simp [vec, v₀]
 
 lemma proj_apply (v : Fin n → ℂ) (i j : Fin n) : proj v i j = v i * conj (v j) := rfl
 
+/-- The rotation by $u$ of the line of $v_0$ is $\mathrm{diag}(u, 1)$. -/
 lemma rotP_proj_v₀ (u : ℂ) : rotP (proj (vec v₀)) u = !![u, 0; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rotP, proj_apply, vec_v₀]
 
+/-- The second column of the Bott map of $\mathrm{SU}(2)$ at $(x, t)$, in the coordinates of $x \in
+S^2 \subset \mathbb{R}^3$. -/
 lemma bottS_apply_one (p : Sphere 2 × I) :
     (bottS p).val 0 1 = (e p.2 - 1) * (((p.1.val 1 : ℝ) : ℂ) + ((p.1.val 0 : ℝ) : ℂ) *
         Complex.I) / 2 ∧
@@ -270,6 +299,7 @@ lemma bottS_apply_one (p : Sphere 2 × I) :
   rw [h]
   constructor <;> simp [rotP, projS, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
+/-- $e(t) = e(t')$ if and only if $t - t'$ is an integer. -/
 lemma e_eq_e_iff {t t' : ℝ} : e t = e t' ↔ ∃ k : ℤ, t = t' + k := by
   rw [e, e, Complex.exp_eq_exp_iff_exists_int]
   have hpi := Real.pi_pos
@@ -289,6 +319,7 @@ lemma e_eq_e_iff {t t' : ℝ} : e t = e t' ↔ ∃ k : ℤ, t = t' + k := by
   · rintro ⟨k, rfl⟩
     exact ⟨k, by push_cast; ring⟩
 
+/-- For $t \in I$, $e(t) = 1$ if and only if $t$ is $0$ or $1$. -/
 lemma e_eq_one_iff (t : I) : e t = 1 ↔ t = 0 ∨ t = 1 := by
   rw [← e_zero, e_eq_e_iff]
   constructor
@@ -305,6 +336,7 @@ lemma e_eq_one_iff (t : I) : e t = 1 ↔ t = 0 ∨ t = 1 := by
     · exact ⟨0, by simp⟩
     · exact ⟨1, by simp⟩
 
+/-- Every complex number of absolute value $1$ is $e(t)$ for some $t \in I$. -/
 lemma exists_e_eq {u : ℂ} (hu : ‖u‖ = 1) : ∃ t : I, e t = u := by
   have h := Complex.norm_mul_exp_arg_mul_I u
   rw [hu, Complex.ofReal_one, one_mul] at h
@@ -319,6 +351,8 @@ lemma exists_e_eq {u : ℂ} (hu : ‖u‖ = 1) : ∃ t : I, e t = u := by
 
 /-! Entries of a matrix of `SU(2)`. -/
 
+/-- A matrix of $\mathrm{SU}(2)$ is $\begin{pmatrix} \bar d & b \\ -\bar b & d \end{pmatrix}$ with
+$|b|^2 + |d|^2 = 1$. -/
 lemma su_two_entries (A : SU 2) : A.val 0 0 = conj (A.val 1 1) ∧ A.val 1 0 = -conj (A.val 0 1) ∧
     Complex.normSq (A.val 0 1) + Complex.normSq (A.val 1 1) = 1 := by
   obtain ⟨hU, hdet⟩ := mem_specialUnitaryGroup_iff.1 A.property
@@ -342,6 +376,7 @@ lemma su_two_entries (A : SU 2) : A.val 0 0 = conj (A.val 1 1) ∧ A.val 1 0 = -
   · rw [← Complex.normSq_eq_conj_mul_self, ← Complex.normSq_eq_conj_mul_self] at h11
     exact_mod_cast h11
 
+/-- A matrix of $\mathrm{SU}(2)$ is determined by its second column. -/
 lemma su_two_ext {A B : SU 2} (h0 : A.val 0 1 = B.val 0 1) (h1 : A.val 1 1 = B.val 1 1) :
     A = B := by
   obtain ⟨a0, a1, -⟩ := su_two_entries A
@@ -356,11 +391,13 @@ lemma su_two_ext {A B : SU 2} (h0 : A.val 0 1 = B.val 0 1) (h1 : A.val 1 1 = B.v
 
 /-! The fibres of the Bott map of `SU(2)`. -/
 
+/-- A point $x$ of $S^2 \subset \mathbb{R}^3$ has $x_0^2 + x_1^2 + x_2^2 = 1$. -/
 lemma sphere_two_sq (x : Sphere 2) : x.val 0 ^ 2 + x.val 1 ^ 2 + x.val 2 ^ 2 = 1 := by
   have h := norm_eq_of_mem_sphere x
   rw [EuclideanSpace.norm_eq, Real.sqrt_eq_one, Fin.sum_univ_three] at h
   simpa [Real.norm_eq_abs, sq_abs] using h
 
+/-- A point of $S^2$ is the base point if and only if its last coordinate is $1$. -/
 lemma eq_pt_iff (x : Sphere 2) : x = Sphere.pt 2 ↔ x.val 2 = 1 := by
   constructor
   · rintro rfl
@@ -372,6 +409,8 @@ lemma eq_pt_iff (x : Sphere 2) : x = Sphere.pt 2 ↔ x.val 2 = 1 := by
     refine Subtype.ext (PiLp.ext fun i ↦ ?_)
     fin_cases i <;> simp [h0, h1, h, Sphere.pt, coe_sphereNorthPole, Fin.ext_iff]
 
+/-- $(x, t)$ lies in $S^2 \times \partial I \cup \{\mathrm{pt}\} \times I$ if and only if the lower
+right entry of the Bott map at $(x, t)$ is $1$. -/
 lemma mem_locus_iff (p : Sphere 2 × I) :
     p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ↔ (bottS p).val 1 1 = 1 := by
   change p.1 = Sphere.pt 2 ∨ p.2 = 0 ∨ p.2 = 1 ↔ _
@@ -388,6 +427,8 @@ lemma mem_locus_iff (p : Sphere 2 × I) :
     · exact Or.inr (sub_eq_zero.1 h3)
     · exact Or.inl (sub_eq_zero.1 h3).symm
 
+/-- The Bott map of $\mathrm{SU}(2)$ is $1$ on $S^2 \times \partial I \cup \{\mathrm{pt}\} \times
+I$. -/
 lemma bottS_eq_one {p : Sphere 2 × I} (hp : p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2)) :
     bottS p = 1 := by
   have h1 := (mem_locus_iff p).1 hp
@@ -405,6 +446,8 @@ lemma e_mul_one_sub_conj (p : Sphere 2 × I) :
   simp only [map_add, map_one, map_sub, map_mul, map_div₀, Complex.conj_ofReal, map_ofNat]
   linear_combination (-(1 - ((p.1.val 2 : ℝ) : ℂ)) / 2) * hu
 
+/-- The Bott map of $\mathrm{SU}(2)$ takes the same value at two points if and only if they are
+equal or both lie in $S^2 \times \partial I \cup \{\mathrm{pt}\} \times I$. -/
 lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
     p = q ∨ p ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) ∧
       q ∈ reducedSuspensionLocus (Sphere 2) (Sphere.pt 2) := by
@@ -469,6 +512,7 @@ lemma bottS_eq_iff {p q : Sphere 2 × I} : bottS p = bottS q ↔
   · exact hx1.symm
   · exact (Complex.ofReal_injective hx2).symm
 
+/-- The Bott map $S^2 \times I \to \mathrm{SU}(2)$ is onto. -/
 lemma bottS_surjective : Function.Surjective bottS := by
   intro A
   obtain ⟨-, -, hn⟩ := su_two_entries A
@@ -561,6 +605,7 @@ lemma bottS_surjective : Function.Surjective bottS := by
 def bottSLift : C(ReducedSuspension (Sphere 2) (Sphere.pt 2), SU 2) :=
   ReducedSuspension.lift bottS 1 fun _ hp ↦ bottS_eq_one hp
 
+/-- The Bott map $\Sigma S^2 \to \mathrm{SU}(2)$ is a bijection. -/
 lemma bottSLift_bijective : Function.Bijective bottSLift := by
   constructor
   · intro a b h
@@ -579,9 +624,11 @@ def bottSHomeomorph : ReducedSuspension (Sphere 2) (Sphere.pt 2) ≃ₜ SU 2 :=
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ bottSLift_bijective)
     bottSLift.continuous
 
+/-- The Bott map $\Sigma S^2 \to \mathrm{SU}(2)$ sends the base point to $1$. -/
 lemma bottSLift_basepoint : bottSLift ReducedSuspension.basepoint = 1 :=
   ReducedSuspension.lift_basepoint _ _ _
 
+/-- The Bott map $\Sigma S^2 \to \mathrm{SU}(2)$ induces bijections of all homotopy groups. -/
 lemma bijective_map_bottSLift (N : Type) :
     Function.Bijective (HomotopyGroup.map (N := N) bottSLift bottSLift_basepoint) :=
   (HomotopyGroup.homeomorphEquivOfEq (N := N) bottSHomeomorph bottSLift_basepoint).bijective
@@ -592,15 +639,19 @@ lemma bijective_map_bottSLift (N : Type) :
 def blk (M : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=
   !![1, 0, 0; 0, M 0 0, M 0 1; 0, M 1 0, M 1 1]
 
+/-- $M \mapsto \mathrm{diag}(1, M)$ is multiplicative. -/
 lemma blk_mul (M M' : Matrix (Fin 2) (Fin 2) ℂ) : blk (M * M') = blk M * blk M' := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [blk, Matrix.mul_apply, Fin.sum_univ_succ]
 
+/-- The inclusion $\mathrm{SU}(2) \to \mathrm{SU}(3)$ is $B \mapsto \mathrm{diag}(1, B)$. -/
 lemma coe_suBlock_two (B : SU 2) :
     ((suBlock 2 B : SU 3) : Matrix (Fin 3) (Fin 3) ℂ) = blk B.val := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
+/-- $\mathrm{diag}(1, R_v(u))$ is the rotation by $u$ of the line of $(0, v_0, v_1)$ in
+$\mathbb{C}^3$. -/
 lemma blk_rotP_proj (v : Fin 2 → ℂ) (u : ℂ) :
     blk (rotP (proj v) u) = rotP (proj ![0, v 0, v 1]) u := by
   ext i j
@@ -624,9 +675,12 @@ def incl : C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, sphere (0 : EuclideanSpa
     · exact h0
     · exact h1
 
+/-- In coordinates, the inclusion $S^3 \to S^5$ is $w \mapsto (0, w)$. -/
 lemma vec_incl (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :
     vec (incl w) = ![0, vec w 0, vec w 1] := rfl
 
+/-- The Bott map of $\mathrm{SU}(2)$, followed by the inclusion into $\mathrm{SU}(3)$, is the Bott
+map of $\mathrm{SU}(3)$ on the equator $S^3 \subset S^5$. -/
 lemma suBlock_bott (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (t : I) :
     suBlock 2 (bott v₀ (w, t)) = bott (incl v₀) (incl w, t) := by
   refine Subtype.ext ?_
@@ -635,6 +689,7 @@ lemma suBlock_bott (w : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (t : I) :
 
 /-! ### `π₄(SU(3)) = 0` -/
 
+/-- The Hopf map $S^3 \to S^2$ induces bijections of $\pi_k$ for $k \geq 3$. -/
 lemma bijective_map_hopfPt (N : Type) [Finite N] (hN : 3 ≤ Nat.card N) :
     Function.Bijective (HomotopyGroup.map (N := N) hopfPt hopfPt_v₀) := by
   let P := sphereHomeomorphOfLinearIsometryEquiv

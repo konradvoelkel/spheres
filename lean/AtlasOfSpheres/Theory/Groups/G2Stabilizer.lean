@@ -72,38 +72,48 @@ def octZ (x : DivisionOctonionReal) : Fin 3 → ℂ :=
 def octOfC (w : ℂ) (z : Fin 3 → ℂ) : DivisionOctonionReal :=
   ⟨⟨w.re, (z 0).re, (z 1).re, (z 2).re⟩, ⟨w.im, -(z 0).im, -(z 1).im, -(z 2).im⟩⟩
 
+/-- An octonion is the octonion with its coordinates $w \in \mathbb{C}$, $z \in \mathbb{C}^3$. -/
 @[simp] lemma octOfC_octW_octZ (x : DivisionOctonionReal) : octOfC (octW x) (octZ x) = x := by
   ext <;> simp [octOfC, octW, octZ]
 
+/-- The $\mathbb{C}$-coordinate of the octonion with coordinates $(w, z)$ is $w$. -/
 @[simp] lemma octW_octOfC (w : ℂ) (z : Fin 3 → ℂ) : octW (octOfC w z) = w := by
   apply Complex.ext <;> simp [octOfC, octW]
 
+/-- The $\mathbb{C}^3$-coordinate of the octonion with coordinates $(w, z)$ is $z$. -/
 @[simp] lemma octZ_octOfC (w : ℂ) (z : Fin 3 → ℂ) : octZ (octOfC w z) = z := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octOfC, octZ]
 
+/-- The octonion with coordinates $(w, z)$ determines $w$ and $z$. -/
 lemma octOfC_injective {w w' : ℂ} {z z' : Fin 3 → ℂ} (h : octOfC w z = octOfC w' z') :
     w = w' ∧ z = z' :=
   ⟨by simpa using congrArg octW h, by simpa using congrArg octZ h⟩
 
+/-- The coordinates $\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}$ are additive. -/
 lemma octOfC_add (w w' : ℂ) (z z' : Fin 3 → ℂ) :
     octOfC (w + w') (z + z') = octOfC w z + octOfC w' z' := by
   ext <;> simp [octOfC] <;> ring
 
+/-- The coordinates $\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}$ commute with real scalars. -/
 lemma octOfC_smul (r : ℝ) (w : ℂ) (z : Fin 3 → ℂ) :
     octOfC ((r : ℂ) * w) ((r : ℂ) • z) = r • octOfC w z := by
   ext <;> simp [octOfC]
 
+/-- The $\mathbb{C}$-coordinate is additive. -/
 lemma octW_add (x y : DivisionOctonionReal) : octW (x + y) = octW x + octW y := by
   apply Complex.ext <;> simp [octW]
 
+/-- The $\mathbb{C}$-coordinate commutes with real scalars. -/
 lemma octW_smul (r : ℝ) (x : DivisionOctonionReal) : octW (r • x) = (r : ℂ) * octW x := by
   apply Complex.ext <;> simp [octW]
 
+/-- The $\mathbb{C}^3$-coordinate is additive. -/
 lemma octZ_add (x y : DivisionOctonionReal) : octZ (x + y) = octZ x + octZ y := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octZ] <;> ring
 
+/-- The $\mathbb{C}^3$-coordinate commutes with real scalars. -/
 lemma octZ_smul (r : ℝ) (x : DivisionOctonionReal) : octZ (r • x) = (r : ℂ) • octZ x := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octZ]
@@ -174,10 +184,12 @@ noncomputable def unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) :
   right_inv x := by
     simp [mulVec_mulVec, mem_unitaryGroup_iff.1 U.property]
 
+/-- $(w, z) \mapsto (w, U z)$ preserves the $\mathbb{C}$-coordinate. -/
 @[simp] lemma octW_unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) (x : DivisionOctonionReal) :
     octW (unitaryOctLinearEquiv U x) = octW x :=
   octW_octOfC _ _
 
+/-- $(w, z) \mapsto (w, U z)$ acts on the $\mathbb{C}^3$-coordinate by $U$. -/
 @[simp] lemma octZ_unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) (x : DivisionOctonionReal) :
     octZ (unitaryOctLinearEquiv U x) = (U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x :=
   octZ_octOfC _ _
@@ -214,10 +226,13 @@ noncomputable def SU3.toG2 (U : SU 3) : G2 :=
   (⟨unitaryOctLinearEquiv ⟨U, SU3.mem_unitaryGroup U⟩, unitaryOctLinearEquiv_mem U⟩ :
     automorphismGroup ℝ DivisionOctonionReal)
 
+/-- A matrix $U$ of $\mathrm{SU}(3)$ acts on $\mathbb{O} = \mathbb{C} \times \mathbb{C}^3$ by $(w,
+z) \mapsto (w, U z)$. -/
 lemma SU3.toG2_apply (U : SU 3) (x : DivisionOctonionReal) :
     (SU3.toG2 U).toLinearEquiv x = octOfC (octW x) ((U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x) :=
   rfl
 
+/-- The image of $\mathrm{SU}(3)$ in $G_2$ fixes the base point of $S^6$. -/
 lemma SU3.toG2_mem_stabilizer (U : SU 3) :
     SU3.toG2 U ∈ MulAction.stabilizer G2 imOctonionSphereBase := by
   refine Subtype.ext (Subtype.ext ?_)
@@ -318,6 +333,8 @@ lemma octZ_map_of_stab (x : DivisionOctonionReal) : octZ (g x) = stabMatrix g *�
     rw [← octOfC_I_zero, octZ_octOfC]
   simp [mulVec, dotProduct, Fin.sum_univ_three, stabMatrix, h1, hℓ0, mul_comm]
 
+/-- An automorphism fixing $\ell$ maps $(0, z)$ to $(0, M z)$, where $M$ is its matrix on
+$\mathbb{C}^3$. -/
 lemma map_octOfC_zero_left (z : Fin 3 → ℂ) : g (octOfC 0 z) = octOfC 0 (stabMatrix g *ᵥ z) := by
   rw [← octOfC_octW_octZ (g _), octW_map_of_stab hg hℓ, octZ_map_of_stab hg hℓ, octW_octOfC,
     octZ_octOfC]
