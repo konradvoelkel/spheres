@@ -93,6 +93,29 @@ lemma BasePoint.basePoint_toPointed {Y : Cᵒᵖ ⥤ SSet.{u}} (y : BasePoint Y)
     basePoint y.toPointed = y :=
   BasePoint.ext fun _ ↦ PtSSet.const_app_zero _ _
 
+/-- A map of pointed spaces into the pointed space of a base point, from a map of the
+underlying presheaves that sends the base point to it. -/
+def toPointedHom {X : Cᵒᵖ ⥤ PointedSSet.{u}} {Y : Cᵒᵖ ⥤ SSet.{u}} (y : BasePoint Y)
+    (φ : (forget C).obj X ⟶ Y) (h : ∀ V, (φ.app V).app _ ((basePoint X).pt V) = y.pt V) :
+    X ⟶ y.toPointed where
+  app V := Under.homMk (φ.app V)
+    ((congrArg (· ≫ _) (PointedSSet.hom_eq_const _)).trans
+      ((SSet.const_comp _ _).trans (congrArg SSet.const (h V))))
+  naturality V W f := by
+    ext : 1
+    exact φ.naturality f
+
+/-- The pointed map `X ⟶ ((basePoint X).map φ).toPointed` of a map `φ` of the underlying
+presheaves. -/
+def toPointedMap (X : Cᵒᵖ ⥤ PointedSSet.{u}) {Y : Cᵒᵖ ⥤ SSet.{u}} (φ : (forget C).obj X ⟶ Y) :
+    X ⟶ ((basePoint X).map φ).toPointed :=
+  toPointedHom _ φ fun _ ↦ rfl
+
+/-- A map of presheaves with base points that preserves them, as a map of pointed spaces. -/
+def BasePoint.toPointedMap' {Y Y' : Cᵒᵖ ⥤ SSet.{u}} {y : BasePoint Y} {y' : BasePoint Y'}
+    (ψ : Y ⟶ Y') (h : ∀ V, (ψ.app V).app _ (y.pt V) = y'.pt V) : y.toPointed ⟶ y'.toPointed :=
+  toPointedHom y' ψ fun V ↦ (congrArg ((ψ.app V).app _) (PtSSet.const_app_zero _ _)).trans (h V)
+
 /-! ### The fibrant replacement of a pointed space -/
 
 variable (F : SPshFrame C)

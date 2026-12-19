@@ -253,6 +253,7 @@ with small representatives, made fibrant by the small object argument for a smal
 | `SPshFrame.lean` | A frame for fibrant simplicial presheaves: generating maps with the horns at the representatives, `J` closed under the left adjoint of a shift, the fibrant replacement, fibrant presheaves objectwise Kan and their shifts fibrant |
 | `SPshCotensor.lean` | Cotensors of fibrant simplicial presheaves by simplicial sets: the corner map of a cotensor by a monomorphism keeps the right lifting property against `J` |
 | `SPshPointed.lean` | The pointed layer of the frame: base points, the fibrant replacement of a pointed space with `X ⟶ R X` and on maps, fibrant pointed spaces, extensions over the replacement |
+| `SPshMaps.lean` | Pointed mapping spaces and homotopy fibres in the frame: `Map_*(K, -)`, the homotopy fibre of a map of pointed spaces, both fibrant for fibrant spaces by the cotensor theorem; simplicial loops |
 
 ### `Theory/Stable/`: Spectra and completions
 
@@ -269,6 +270,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
 | `C2Spectrum.lean` | `C₂`-spaces as presheaves of pointed simplicial sets on the orbit category of `C₂` (decision 34; `ForMathlib/CategoryTheory/Action/OrbitCategory.lean`), the sign sphere `S^σ` as the unreduced suspension of the free orbit, the `ρ`-suspension, `C₂`-spectra and the sphere spectrum: the definitions for `SH(C₂)` as the second instance of the stable homotopy category of `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`. The homotopy groups, hence `SH(C₂)` itself, are not yet defined; the relation to the topological `C₂`-spaces of `Theory/Equivariant/` is a remark, not a theorem |
 | `C2Fibrant.lean` | The fibrant replacement of `C₂`-spaces, by the small object argument for the horn inclusions at the representables of the orbit category (`C2SPsh.J`), with Kan complexes as values; pointed (`C2Space.fibrantReplacement`, `X ⟶ R X` natural) |
+| `C2Loops.lean` | The `σ`-loops `Ω^σ Z` of a `C₂`-space: the homotopy fibre of the restriction `Z ⟶ Z^{y(C₂/e)}` along `y(C₂/e) ⟶ *`, fibrant when `Z` is, with its projection, lifts and maps |
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
