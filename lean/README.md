@@ -235,6 +235,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
 | `C2Spectrum.lean` | `C₂`-spaces as presheaves of pointed simplicial sets on the orbit category of `C₂` (decision 34; `ForMathlib/CategoryTheory/Action/OrbitCategory.lean`), the sign sphere `S^σ` as the unreduced suspension of the free orbit, the `ρ`-suspension, `C₂`-spectra and the sphere spectrum: the definitions for `SH(C₂)` as the second instance of the stable homotopy category of `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`. The homotopy groups, hence `SH(C₂)` itself, are not yet defined; the relation to the topological `C₂`-spaces of `Theory/Equivariant/` is a remark, not a theorem |
 | `C2Fibrant.lean` | The fibrant replacement of `C₂`-spaces, by the small object argument for the horn inclusions at the representables of the orbit category (`C2SPsh.J`), with Kan complexes as values; pointed (`C2Space.fibrantReplacement`, `X ⟶ R X` natural) |
+| `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
 ### `Theory/Motivic/`: Motivic spaces and homotopy sheaves
