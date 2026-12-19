@@ -44,18 +44,16 @@ The first four statements are for every space `X` with the trivial action of `C�
 point and every finite index type `N` (nonempty; with two elements where the group has to be
 commutative), and for `M_{2k+2}` and `M_{2k+1}` with odd `k`; the lift `Λ` has order two only
 for odd `k` (`hopfLiftHom_mul_self`), so the proof says nothing in the weights `6, 10, …`. For the
-sphere the statements are drawn in weight `4` only. The sphere `Sᵖ` enters through three values:
+sphere the statements are drawn here in weight `4` only (the weights `4j` up to one hypothesis are
+in `EquivariantStemOne.lean`). The sphere `Sᵖ` enters through three values:
 `π_{p-1}(Sᵖ) = 0`, `π_p(Sᵖ) = ℤ` and `π_{p+1}(Sᵖ) = ℤ/2`.
 
-## What is missing in the weights `4j`, `j ≥ 2`
+## The weights `4j`, `j ≥ 2`
 
-For `X = Sᵖ` and the weight `4j`, the hypotheses `hsurj` and `hker` of
-`nonempty_mulEquiv_signMaps_of_odd` (`k = 2j - 1`) at the index type with `p - 4j + 1` elements
-follow from what is in Lean (`EquivariantSignDegree.lean`: `π^{C₂}_{p-1,4j-2}(S^{p,0}) = 0`, and
-`π_p(Sᵖ) ≅ ℤ → π^{C₂}_{p,4j-1}(S^{p,0}) ≅ ℤ/2` is onto), but they are not drawn here. The third,
-`hsurj'`, says that `π_{p+1}(Sᵖ) → π^{C₂}_{p+1,4j-1}(S^{p,0})` is onto; by exactness that holds if
-the restriction `π^{C₂}_{p+1,4j-1}(S^{p,0}) → π^{C₂}_{p,4j-2}(S^{p,0}) ≅ ℤ` is trivial, for instance
-if `π^{C₂}_{p+1,4j-1}(S^{p,0})` is a torsion group. That is not in Lean for `j ≥ 2`.
+For `X = Sᵖ` and the weight `4j`, `EquivariantStemOne.lean` draws the hypotheses `hsurj` and
+`hker` from the values of stem `0` and reduces the third, `hsurj'`, to one statement that is not
+in Lean for `j ≥ 2`: that the stable stem `π^{C₂}_{1,4j-1}` is a torsion group
+(`C2StemOneIsTorsion`).
 
 ## What is missing for `π^{C₂}_{2,4}`
 
