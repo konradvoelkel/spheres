@@ -3,6 +3,27 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the second packages of wave 3, and two decisions
+
+No new proof: 134 as before. 3,451 statements (3,450), 31 items without a statement (32), 5 open values counted apart.
+
+- **The two $\eta$-periodic homotopy sheaves of the sphere agree (K).** The colimit along $\eta$ of $\pi_{s+j,w+j}(\mathbb{1})$ on $SH(S)$ and the
+  $\eta$-periodic homotopy sheaf are isomorphic, over every base and in every degree, by cofinality of the diagonal in a double sequence of
+  suspensions and unstable $\eta$'s. That $\eta$ is the Hopf map stays open.
+- **The second stem, step (a2), for any number of cells (C).** The kernel of the homology suspension is spanned by the products with the loops
+  of the cells, for every CW complex whose $(m+1)$-skeleton is the base point and which is $(m+1)$-connected. The CW model and the spherical
+  classes remain (480 to 910 lines); route (a) stays at 3,000 to 4,500 lines.
+- **$SO(4)$, $SO(8)$ and $G_2$ (L).** The splittings of $SO(4)$ and $SO(8)$ are now instances of the splitting by a global section. $G_2$ acts on
+  $S^6$, and the fibre sequence of the stabilizer, $G_2$ and $S^6$ is proved under two hypotheses (transitivity, a local section) that are
+  named in it and not proved yet; an automorphism of the octonions preserves the norm, over any field.
+- **Stem 1 in the weights $4j$ (E), and the clean-up of the equivariant files.** For the sphere the splitting rests on one named hypothesis,
+  that $\pi^{C_2}_{1,w}$ is torsion (proved for $w = 3$). The duplicates are gone, 26 docstrings are written and two wrong ones corrected; three
+  proofs of the $C_2$ tables now take shorter routes, so their argument pages change.
+- **One new statement at $(2, \eta)$ (M).** `bbx_alg_closed_eta_from_c`, on the completed sphere at 2 and $\eta$; not proved.
+- **Decided by Konrad.** $C_2$-spectra (K4) are built on presheaves of pointed simplicial sets on the orbit category, as the motivic spaces
+  are. "Rationally 0" on a sheaf of groups means for now that every section is locally of finite order; a real rationalization of sheaves is an
+  open item for later.
+
 ## 2026-12-19 — Lean: the first packages of wave 3, merged from five sessions
 
 No new proof: 134 as before. 3,450 statements (3,448), 32 items without a statement (33), 5 open values counted apart.

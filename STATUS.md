@@ -88,7 +88,7 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
     $\pi_5(\operatorname{SU}(2))\to\pi_5(\operatorname{SU}(3))$ zero, and the exact sequence of $\operatorname{SU}(2)\to\operatorname{SU}(3)\to S^5$ does the rest); $\pi_4(\operatorname{SO}(n))=0$ for $n\geq6$, because
     $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to\operatorname{SO}(5)\to\operatorname{SO}(6)$, onto on $\pi_4$, is the realification of $\operatorname{SU}(2)\to\operatorname{SU}(3)$, and $\pi_5(\operatorname{SO}(6))\cong\mathbb{Z}$ by the same square in degree 5;
   - <!--n:lean.proved.c2-->42<!--/n--> $C_2$-equivariant (`EquivariantRange.lean`, `EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`, `EquivariantDegreeRow.lean`, `EquivariantFreudenthal.lean`,
-    `EquivariantStableZero.lean`, `EquivariantStableThree.lean`):
+    `EquivariantStableZero.lean`, `EquivariantStableThree.lean`, `EquivariantSignDegree.lean`, `EquivariantStemOne.lean`):
     the degree $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$, the rows with a trivial target, the fixed-point map below the underlying dimension, for a source
     without sign coordinates, at the edge, and in negative stable stems; three vanishing rules follow, and the 22 cells of the stable tables in the stems $-1$ and $-2$
     ($\pi^{C_2}_{s,w}\cong\pi^s_{s-w}$ for $s<0$); and the equivariant suspension theorem: the stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,b-q}$ is bijective for
@@ -98,7 +98,7 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->67<!--/n--> of the statements (<!--n:lean.completed.items-->24<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->68<!--/n--> of the statements (<!--n:lean.completed.items-->25<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for

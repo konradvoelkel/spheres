@@ -103,8 +103,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   the literature. The first to try: the space of the contractible complexes is contractible.
 - [ ] Lean, behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
-- [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
-  the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
+- [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): that `η` is the Hopf map (the map `η` on
+  `StablePi` and the agreement of the two colimits are proved, `EtaPeriodicComparison.lean`).
+- [ ] Lean, "rationally 0" done properly (Konrad, 2026-12-19): for now a sheaf of groups is "rationally 0" when every section is locally of
+  finite order (decision 36 of `research/lean-track-plan.md`), and the cells of sheaves of pointed sets have no statement. Later a real
+  rationalization of sheaves of nilpotent groups and of pointed sets (mathlib has no localization of nilpotent groups), with the present
+  reading as a lemma about it.
 - [ ] Lean, after milestone 3 (`research/archive/lean-milestone-3-work-packages.md`; 3.2–3.5 are built). Comparisons that are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
