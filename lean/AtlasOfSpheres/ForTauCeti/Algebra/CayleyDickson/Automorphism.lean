@@ -25,6 +25,10 @@ both traces are $2c$: a contradiction. So $g$ preserves the trace, then the norm
 the imaginary octonions, the kernel of the trace, onto themselves. Over `ℝ` it preserves the
 Euclidean norm, whose square is the norm form.
 
+In the other direction, the automorphisms of `𝕆` fixing the quaternions `ℍ × 0` include the maps
+$(a, b) \mapsto (a, p b)$ for $\bar p p = 1$: in $(a, b)(c, d) = (a c - \bar d b, d a + b \bar c)$
+the factor $p$ cancels in $\overline{p d}\, p b$ and comes out of the second coordinate.
+
 ## Main results
 
 * `TauCeti.CayleyDickson.trace_map_of_mem_automorphismGroup`: $T(g x) = T(x)$.
@@ -33,6 +37,8 @@ Euclidean norm, whose square is the norm form.
   octonions to themselves.
 * `TauCeti.CayleyDickson.norm_map_of_mem_automorphismGroup`: over `ℝ`, $\lVert g x \rVert =
   \lVert x \rVert$.
+* `TauCeti.CayleyDickson.mulSndLinearEquiv_mem`: for a quaternion `p` with $\bar p p = 1$, the map
+  $(a, b) \mapsto (a, p b)$ is an automorphism of `𝕆`.
 
 ## Generality
 
@@ -111,6 +117,35 @@ theorem map_mem_imaginary_of_mem_automorphismGroup
     (hx : x ∈ imaginary R) : g x ∈ imaginary R := by
   rw [mem_imaginary] at hx ⊢
   rw [trace_map_of_mem_automorphismGroup hg, hx]
+
+/-- For a quaternion `p` of norm form `1`, left multiplication of the second coordinate by `p`,
+$(a, b) \mapsto (a, p b)$, as a linear automorphism of `𝕆`; its inverse multiplies by `star p`. -/
+def mulSndLinearEquiv (p : ℍ[R]) (hp : star p * p = 1) :
+    CayleyDickson ℍ[R] ≃ₗ[R] CayleyDickson ℍ[R] where
+  toFun x := ⟨x.fst, p * x.snd⟩
+  invFun x := ⟨x.fst, star p * x.snd⟩
+  map_add' x y := CayleyDickson.ext rfl (mul_add p x.snd y.snd)
+  map_smul' r x := CayleyDickson.ext rfl (mul_smul_comm r p x.snd)
+  left_inv x := CayleyDickson.ext rfl (show star p * (p * x.snd) = x.snd by
+    rw [← mul_assoc, hp, one_mul])
+  right_inv x := CayleyDickson.ext rfl (show p * (star p * x.snd) = x.snd by
+    rw [← mul_assoc, Quaternion.self_mul_star, ← Quaternion.star_mul_self, hp, one_mul])
+
+@[simp]
+theorem mulSndLinearEquiv_apply (p : ℍ[R]) (hp : star p * p = 1) (x : CayleyDickson ℍ[R]) :
+    mulSndLinearEquiv p hp x = ⟨x.fst, p * x.snd⟩ :=
+  rfl
+
+/-- **Left multiplication of the second coordinate by a unit quaternion is an automorphism.**
+
+Proof: in $(a, b)(c, d) = (a c - \bar d b, d a + b \bar c)$, replacing $b, d$ by $p b, p d$ changes
+the first coordinate by $\overline{p d}\, p b = \bar d\, \bar p p\, b = \bar d b$ and multiplies the
+second by $p$ on the left. -/
+theorem mulSndLinearEquiv_mem (p : ℍ[R]) (hp : star p * p = 1) :
+    mulSndLinearEquiv p hp ∈ automorphismGroup R (CayleyDickson ℍ[R]) := by
+  refine mem_automorphismGroup_iff_map_mul.2 fun x y ↦ CayleyDickson.ext ?_ ?_
+  · simp [mul_assoc, ← mul_assoc (star p), hp]
+  · simp [mul_add, mul_assoc]
 
 end Field
 

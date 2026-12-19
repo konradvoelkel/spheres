@@ -905,6 +905,17 @@ def tensored(x: str, level: str, ctx: Ctx) -> str:
     return f"TensorProduct ℤ ({x}) {_local_ring(ctx)}"
 
 
+def _locally_torsion_reading(lhs: str, level: str, ctx: Ctx) -> bool:
+    """Whether the cell is a rationalized sheaf of groups (`UnstablePiGrp`, a = b + 1): "rationally 0" on it is read
+    as `GrpSheaf.IsLocallyTorsion`, every section locally of finite order (decision 36, the present reading until a
+    rationalization of sheaves of groups exists; on abelian sheaves it is `F ⊗ ℚ = 0`, `LocallyTorsion.lean`)."""
+    return (
+        level == "sheaf"
+        and ctx.loc == ("rationalization", 0)
+        and lhs.startswith("UnstablePiGrp ")
+    )
+
+
 def localize(
     lhs: str,
     comm: bool,
@@ -920,6 +931,8 @@ def localize(
         return lhs
     if ctx.tensor:
         if not comm:
+            if _locally_torsion_reading(lhs, level, ctx):
+                return lhs  # read in `iso`: rationally 0 is locally torsion
             raise Unexpressible(
                 "a localization needs a sheaf of abelian groups", "localized"
             )
@@ -1293,7 +1306,15 @@ def _finite_p_group(t: T.Term, p: int) -> bool:
 def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
     """`iso` for a cell tensored with the ring `A` of its item's localization (`Ctx.tensor`; `lhs` is `G ⊗ A`
     already): every group or sheaf of the value is read integrally and tensored with `A`, and 0 stays 0.
-    `ℤ[1/e]` and `ℚ` are flat, so an extension stays one."""
+    `ℤ[1/e]` and `ℚ` are flat, so an extension stays one. A rationalized sheaf of groups (`lhs` untensored) has
+    only the value 0, read as locally torsion (decision 36)."""
+    if _locally_torsion_reading(lhs, level, ctx):
+        if not isinstance(t, T.Zero):
+            raise Unexpressible(
+                "rationally, a sheaf of groups is read only as 0 (locally torsion, decision 36)",
+                "localized",
+            )
+        return f"GrpSheaf.IsLocallyTorsion ({lhs})"
     if isinstance(t, T.Unknown) or known_end(t):
         raise Unexpressible(
             "the bounds of a localized value have no rendering yet", "localized"

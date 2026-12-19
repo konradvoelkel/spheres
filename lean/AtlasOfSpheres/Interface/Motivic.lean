@@ -3,6 +3,7 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDime
 import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
+import AtlasOfSpheres.Theory.Motivic.LocallyTorsion
 import AtlasOfSpheres.Theory.Stable.MotivicCompletion
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
