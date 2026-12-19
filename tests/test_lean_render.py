@@ -689,6 +689,18 @@ def test_the_spin_coverings_are_stated_on_their_groups() -> None:
     )
 
 
+def test_g2_in_spin7_has_a_term_but_its_rule_stays_localized() -> None:
+    """`g2InSpin7` (G2Spin7.lean) is the map of `g2_in_spin7` between the cells of G₂ and SO(7) in the same degree;
+    its one rule holds only at 2 and keeps no statement."""
+    assert LM.map_term(
+        "g2_in_spin7", "Additive (G2Pi i.toNat)", "Additive (SOPi 7 i.toNat)"
+    ) == ("g2InSpin7 i.toNat")
+    with pytest.raises(LT.Unexpressible):
+        LM.map_term("g2_in_spin7", "Additive (G2Pi 5)", "Additive (SOPi 7 6)")
+    sk = {s.key: s for s in L.inventory(DOM, PLAIN)[1]}
+    assert sk["g2_spin7_injective_at_2"].category == "localized"
+
+
 def test_every_item_kind_renders() -> None:
     blocks, skipped = L.blocks(DOM, PLAIN)
     keys = {b.key for b in blocks}

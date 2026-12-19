@@ -373,6 +373,16 @@ def _spin_cover_su(a: str, b: str) -> str | None:
     return None
 
 
+def _g2_in_spin7(a: str, b: str) -> str | None:
+    """`g2InSpin7` (G2Spin7.lean), πᵢ(G₂) → πᵢ(SO(7)), induced by G₂ → SO(7) (through Spin(7)); the cell of G₂
+    brings the `[NeZero i]` it needs."""
+    src = re.fullmatch(rf"Additive \(G2Pi {_ARG}\)", a)
+    dst = re.fullmatch(rf"Additive \(SOPi 7 {_ARG}\)", b)
+    if src and dst and src[1] == dst[1]:
+        return f"g2InSpin7 {src[1]}"
+    return None
+
+
 def _stab_group(
     group: str, stable: str, name: str
 ) -> Callable[[str, str], str | None]:
@@ -407,6 +417,7 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),
     "spin_cover_sp": _spin_cover_sp,
     "spin_cover_su": _spin_cover_su,
+    "g2_in_spin7": _g2_in_spin7,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = (
