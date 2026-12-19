@@ -196,7 +196,8 @@ omit [EssentiallySmall.{u} C] in
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- A map with the right lifting property against the generating maps is a Kan fibration on the
 representatives. -/
-lemma fibration_app_sk (F : SPshFrame C) {X Y : Cᵒᵖ ⥤ SSet.{u}} {p : X ⟶ Y} (hp : F.JBase.rlp p) (U : F.Sk) :
+lemma fibration_app_sk (F : SPshFrame C) {X Y : Cᵒᵖ ⥤ SSet.{u}} {p : X ⟶ Y} (hp : F.JBase.rlp p)
+    (U : F.Sk) :
     Fibration (p.app (op (F.sk.obj U))) := by
   refine (fibration_iff _).2 ?_
   intro A B j hj
