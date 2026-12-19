@@ -140,26 +140,38 @@ noncomputable abbrev cover : TopCat.{0} := nConnectedCover 3 (TopCat.of (Sphere 
 noncomputable abbrev coverPt : cover :=
   nConnectedCoverBasepoint 3 (TopCat.of (Sphere 3)) (Sphere.pt 3)
 
-/-- **`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`.** The loops `Ω Y` on `Y = S³⟨3⟩` are `2`-connected,
-with `H₃(Ω Y; 𝔽₂) ≠ 0` (`not_isZero_homology_three_loops`, as `π₄(Y) ≅ π₄(S³) ≅ ℤ/2`) and
-`H₅(Ω Y; 𝔽₂) = 0` (`isZero_homology_five_loops_of_isZero_six`). The first unstable step
+/-- **`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`**, for the cover at any base point `x` of `S³`. The
+loops `Ω Y` on `Y = S³⟨3⟩` are `2`-connected, with `H₃(Ω Y; 𝔽₂) ≠ 0`
+(`not_isZero_homology_three_loops`, as `π₄(Y) ≅ π₄(S³) ≅ ℤ/2`) and `H₅(Ω Y; 𝔽₂) = 0`
+(`isZero_homology_five_loops_of_isZero_six`). The first unstable step
 (`FirstUnstable.not_subsingleton_homotopyGroup_four`) gives `π₄(Ω Y) ≠ 0`, and
-`π₄(Ω Y) ≅ π₅(Y) ≅ π₅(S³)`. -/
-theorem not_subsingleton_spherePi_three_five_of_isZero (h₆ : IsZero (Hom' (ZMod 2) 6 cover)) :
+`π₄(Ω Y) ≅ π₅(Y) ≅ π₅(S³)`; a path from `x` to the base point of `S³` moves the homotopy groups of
+`S³` there. -/
+theorem not_subsingleton_spherePi_three_five_of_isZero_at (x : Sphere 3)
+    (h₆ : IsZero (Hom' (ZMod 2) 6 (nConnectedCover 3 (TopCat.of (Sphere 3)) x))) :
     ¬ Subsingleton (SpherePi 3 5) := by
   intro h
-  have hY : ∀ j ≤ 3, Subsingleton (HomotopyGroup (Fin j) cover coverPt) := fun j hj ↦
-    subsingleton_homotopyGroup_nConnectedCover_of_pathConnectedSpace 3 _ _ coverPt hj
+  let Y := nConnectedCover 3 (TopCat.of (Sphere 3)) x
+  let y : Y := nConnectedCoverBasepoint 3 (TopCat.of (Sphere 3)) x
+  let γ : Path x (Sphere.pt 3) := PathConnectedSpace.somePath x (Sphere.pt 3)
+  have hY : ∀ j ≤ 3, Subsingleton (HomotopyGroup (Fin j) Y y) := fun j hj ↦
+    subsingleton_homotopyGroup_nConnectedCover_of_pathConnectedSpace 3 _ _ y hj
   obtain ⟨e₄⟩ := FirstStem.spherePi_three_four
-  let e : Additive (HomotopyGroup (Fin 4) cover coverPt) ≃+ ZMod 2 :=
-    (MulEquiv.toAdditive (nConnectedCoverHomotopyGroupMulEquiv 3 (TopCat.of (Sphere 3))
-      (Sphere.pt 3) 4 (by norm_num))).trans e₄
-  have hΩ := subsingleton_homotopyGroup_mooreLoopSpace coverPt (c := 2) fun j hj ↦ hY j (by omega)
-  refine FirstUnstable.not_subsingleton_homotopyGroup_four (1 : MooreLoopSpace cover coverPt) hΩ
-    (not_isZero_homology_three_loops coverPt hY e)
-    (isZero_homology_five_loops_of_isZero_six coverPt (ZMod 2) hY h₆) ?_
-  exact ((MooreLoopSpace.homotopyGroupMulEquiv coverPt 3).trans
-    (nConnectedCoverHomotopyGroupMulEquiv 3 (TopCat.of (Sphere 3)) (Sphere.pt 3) 5
-      (by norm_num))).toEquiv.subsingleton_congr.2 h
+  let e : Additive (HomotopyGroup (Fin 4) Y y) ≃+ ZMod 2 :=
+    (MulEquiv.toAdditive ((nConnectedCoverHomotopyGroupMulEquiv 3 (TopCat.of (Sphere 3)) x 4
+      (by norm_num)).trans (homotopyGroupMulEquivOfPath γ))).trans e₄
+  have hΩ := subsingleton_homotopyGroup_mooreLoopSpace y (c := 2) fun j hj ↦ hY j (by omega)
+  refine FirstUnstable.not_subsingleton_homotopyGroup_four (1 : MooreLoopSpace Y y) hΩ
+    (not_isZero_homology_three_loops y hY e)
+    (isZero_homology_five_loops_of_isZero_six y (ZMod 2) hY h₆) ?_
+  exact ((MooreLoopSpace.homotopyGroupMulEquiv y 3).trans
+    ((nConnectedCoverHomotopyGroupMulEquiv 3 (TopCat.of (Sphere 3)) x 5 (by norm_num)).trans
+      (homotopyGroupMulEquivOfPath γ))).toEquiv.subsingleton_congr.2 h
+
+/-- **`π₅(S³) ≠ 0` if `H₆(S³⟨3⟩; 𝔽₂) = 0`**, for the cover at the base point of `S³`
+(`not_subsingleton_spherePi_three_five_of_isZero_at`). -/
+theorem not_subsingleton_spherePi_three_five_of_isZero (h₆ : IsZero (Hom' (ZMod 2) 6 cover)) :
+    ¬ Subsingleton (SpherePi 3 5) :=
+  not_subsingleton_spherePi_three_five_of_isZero_at (Sphere.pt 3) h₆
 
 end AtlasOfSpheres.CoverOfSphere
