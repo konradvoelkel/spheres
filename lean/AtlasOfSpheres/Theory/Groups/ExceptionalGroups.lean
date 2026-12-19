@@ -50,7 +50,9 @@ they are its centre `ℤ/3`, the centre of the simply connected form); and `-1` 
 (`neg_notMem_e6Subgroup`). What is checked about `E7`, whose cross product is transcribed from Yokota's
 formulas: `P × Q = Q × P` (his Lemma 4.1.1 (1), `freudenthalCross_comm`); his Lemma 4.1.1 (2),
 `(P × Q) P − (P × P) Q + ⅜ {P, Q} P = 0`, on the elements with scalar matrices
-(`freudenthalCross_scalar`), and `1 ∨ 1 = 0` (`albertVee_one_one`), which test the coefficients; `P × Q`
+(`freudenthalCross_scalar`), and `1 ∨ 1 = 0` (`albertVee_one_one`), which test the coefficients (in
+general, his Lemma 4.1.1 (2) and (3) and the transpose of `X ∨ W` are proved in
+`ExceptionalFreudenthal.lean`, `freudenthalCross_apply_self`); `P × Q`
 applied to `R` is homogeneous of degree three, so `-1` is in the group (`smul_mem_e7Subgroup`;
 classically `±1` is its centre); and `λ (X, Y, ξ, η) = (Y, −X, η, −ξ)` is in the group, with `λ² = −1`
 (his Lemma 4.3.3, `freudenthalLambda_mem_e7Subgroup`): an element of order four that is not a scalar.
@@ -63,10 +65,12 @@ that contains the `P × Q` and is closed under the commutator; by his Lemma 4.4.
 but that their span is closed is not proved here. Second, the form on `𝔢₇^ℂ` is written with the trace,
 which is defined on all endomorphisms. Checked in Lean: the bracket is alternating (`e8Bracket_self`),
 `(τλ)² = −1` (`freudenthalKappa_freudenthalKappa`), `⟨P, Q⟩ = {τλP, Q}` (`freudenthalHermitian_eq_skew`), and no scalar other than `1` is in the group
-(`eq_one_of_smul_mem_e8Subgroup`; classically the centre of `E₈` is trivial). Not checked in Lean, only
-numerically on random elements (double precision, relative error `1e-15`): the Jacobi identity; that the
-`P × Q` span a space of dimension `133`; that `τλ̃` is an automorphism of the bracket; and that the
-Hermitian form is positive and invariant under the fixed points of `τλ̃`, the compact real form.
+(`eq_one_of_smul_mem_e8Subgroup`; classically the centre of `E₈` is trivial); in
+`ExceptionalFreudenthal.lean`, that the `P × Q` preserve the skew form `{·, ·}`. Not checked in
+Lean, only numerically on random elements (double precision, relative error `1e-15`): the Jacobi
+identity; that the `P × Q` span a space of dimension `133`; that `τλ̃` is an automorphism of the
+bracket; and that the Hermitian form is positive and invariant under the fixed points of `τλ̃`, the
+compact real form.
 
 ## Main definitions
 
