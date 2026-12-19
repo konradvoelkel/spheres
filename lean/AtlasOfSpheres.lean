@@ -23,6 +23,7 @@ import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
 import AtlasOfSpheres.Theory.Classical.SecondStem
+import AtlasOfSpheres.Theory.Classical.SuspensionKernel
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
 import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
