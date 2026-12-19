@@ -14,10 +14,10 @@ map of `S^σ`, is the underlying map of `EquivariantHomotopy.lean`. So the bound
 `EquivariantFixedBoundary.lean` for `Y = Ω^σ W` is the underlying map of `Map_*(S^σ, W)^{C₂}`, up to
 the two loop-space shifts and an inverse (`loopLoopEquiv_signBoundary`).
 
-For `W = Ω^σ X` with a trivial action on `X`:
+For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by `z ↦ z^{(-1)^c}`
+(`map_tauMap_conjSphere`): on the loops `Ω^c X` of `conjSphereHomeomorph` it is the flip of all
+`c` coordinates. For `c = 1` it reverses the loops of `Ω^σ X`. For `W = Ω^σ X`:
 
-* the generator of `C₂` reverses the loops of `Ω^σ X`, so it acts on the homotopy groups by the
-  inverse (`map_tauMap_signLoop`);
 * `(Ω^σ X)^{C₂} = Map_*(S^σ, X)^{C₂}` is contractible (`EquivariantTrivialTarget.lean`), so
   `π_M(Ω Ω^σ X) → π_M(Map_*(S^σ, Ω^σ X)^{C₂})` is bijective (`bijective_signFiberMap_signLoop`);
 * the underlying map composed with it is `x ↦ x · (τ x)⁻¹ = x²` (`underlying_signFiberMap`).
@@ -32,10 +32,10 @@ Hence the boundary map `π_{M+1}((Ω^σ Ω^σ X)^{C₂}) → π_M(Ω Ω^σ Ω^σ
 bijection `φ` (`exists_signBoundary_eq_mul_self`): the attaching map of the free `3`-cell of
 `S^{3σ}` has degree `2` on the quotient. With the exact sequence of `EquivariantFibration.lean`
 this gives `π_M(Map_*(S^σ, Ω^σ Ω^σ X)^{C₂})` from the groups `π_{M+3}(X)` and `π_{M+2}(X)`:
-the cokernel of the squares if `π_{M+2}(X) = 0` (`signFiberMap_loopLoop_of_subsingleton`), and
-`π_{M+3}(X)` itself if that group is killed by `2` and `π_{M+2}(X)` has no `2`-torsion
-(`bijective_signFiberMap_loopLoop`). In general there is an extension of the `2`-torsion of
-`π_{M+2}(X)` by `π_{M+3}(X)` modulo squares, not formalized.
+the cokernel of the squares if `π_{M+2}(X) = 0` (the case `c = 1` of `signFiberMapHom_conjSphere`
+in `EquivariantSignDegree.lean`), and `π_{M+3}(X)` itself if that group is killed by `2` and
+`π_{M+2}(X)` has no `2`-torsion (`bijective_signFiberMap_loopLoop`). In general there is an
+extension of the `2`-torsion of `π_{M+2}(X)` by `π_{M+3}(X)` modulo squares, not formalized.
 
 ## References
 
@@ -285,6 +285,46 @@ theorem signFiberMapHom_eq_one_iff_of_tau [Finite N] [DecidableEq N] [Nonempty N
 
 end LoopBoundary
 
+/-! ## The action of `-1` on `π_*(Ω^{cσ} X)` -/
+
+section ConjSphere
+
+variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
+  (hx₀ : x₀ ∈ fixedPoints C₂ X) (c : ℕ)
+
+local notation "hS" => pt_mem_fixedPoints (m := 0) (n := c)
+
+variable [ContinuousConstSMul C₂ X] (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
+
+include htriv in
+/-- **For a trivial action on `X`, the generator of `C₂` acts on `π_M(Ω^{cσ} X)` by
+`z ↦ z^{(-1)^c}`.** (In words that Lean does not have: `-1` has the degree `(-1)^c` on `S^{cσ}`.)
+Proof: the generator sends a based map `f` on `S^{cσ}` to
+`y ↦ f(-y)`; the cube map turns the flip `s_i ↦ 1 - s_i` of all coordinates into `-1`
+(`repCube_symm`), so on the loops `Ω^c X` the generator is the flip of all `c` coordinates, which
+acts by the `(-1)^c`-th power (`HomotopyGroup.map_flipOn`). -/
+theorem map_tauMap_conjSphere [DecidableEq M] [Nonempty M]
+    (z : HomotopyGroup M (ConjMaps hS hx₀) (ConjMaps.const hS hx₀)) :
+    HomotopyGroup.map (tauMap (ConjMaps hS hx₀)) (ConjMaps.const_mem_fixedPoints hS hx₀ (-1)) z =
+      z ^ ((-1 : ℤ) ^ c) := by
+  let e := HomotopyGroup.homeomorphMulEquivOfEq (N := M) (conjSphereHomeomorph hx₀ c)
+    (conjSphereHomeomorph_const hx₀ c)
+  have key : e (HomotopyGroup.map (tauMap (ConjMaps hS hx₀))
+        (ConjMaps.const_mem_fixedPoints hS hx₀ (-1)) z) =
+      HomotopyGroup.map (GenLoop.flipOn Finset.univ) (GenLoop.flipOn_const _) (e z) := by
+    induction z using Quotient.inductionOn with | h ζ => ?_
+    change (⟦_⟧ : HomotopyGroup M (Ω^ (Fin c) X x₀) GenLoop.const) = ⟦_⟧
+    refine congrArg _ (GenLoop.ext _ _ fun w ↦ GenLoop.ext _ _ fun s ↦ ?_)
+    change ((-1 : C₂) • ζ w).map (repCube c s) =
+      (ζ w).map (repCube c (GenLoop.flipCube Finset.univ s))
+    rw [ConjMaps.smul_apply, htriv, Int.units_inv_eq_self, ← repCube_symm]
+    exact congrArg _ (congrArg _ (funext fun i ↦ by
+      rw [GenLoop.flipCube_apply, ite_eq_left (Finset.mem_univ i)]))
+  apply e.injective
+  rw [map_zpow, key, HomotopyGroup.map_flipOn, Finset.card_univ, Fintype.card_fin]
+
+end ConjSphere
+
 /-! ## A trivial action on the target -/
 
 section Trivial
@@ -293,34 +333,6 @@ variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSM
   (hx₀ : x₀ ∈ fixedPoints C₂ X) (htriv : ∀ (g : C₂) (z : X), g • z = z) {M : Type*}
 
 local notation "hpt" => pt_mem_fixedPoints (m := 0) (n := 1)
-
-include htriv in
-/-- **On `Ω^σ X`, for a trivial action on `X`, the generator of `C₂` reverses the loops**: it acts
-on the homotopy groups by the inverse. -/
-theorem map_tauMap_signLoop [DecidableEq M] [Nonempty M]
-    (z : HomotopyGroup M (ConjMaps hpt hx₀) (ConjMaps.const hpt hx₀)) :
-    HomotopyGroup.map (tauMap (ConjMaps hpt hx₀)) (ConjMaps.const_mem_fixedPoints hpt hx₀ (-1)) z =
-      z⁻¹ := by
-  apply (signLoopMulEquiv hx₀).injective
-  rw [map_inv]
-  induction z using Quotient.inductionOn with | h ζ => ?_
-  refine (signLoopMulEquiv_apply hx₀ _).trans ?_
-  refine Eq.trans ?_ (congrArg (·⁻¹) (signLoopMulEquiv_apply hx₀ ⟦ζ⟧).symm)
-  change (⟦_⟧ : HomotopyGroup (M ⊕ Fin 1) X x₀) =
-    @Inv.inv (HomotopyGroup (M ⊕ Fin 1) X x₀) _ ⟦_⟧
-  rw [HomotopyGroup.inv_spec (i := Sum.inr 0)]
-  refine congrArg _ (GenLoop.ext _ _ fun w ↦ ?_)
-  change ((-1 : C₂) • ζ fun m ↦ w (Sum.inl m)).map (repCube 1 fun j ↦ w (Sum.inr j)) = _
-  rw [ConjMaps.smul_apply, htriv]
-  simp only [GenLoop.symmAt, GenLoop.coe_copy]
-  change _ = (ζ fun m ↦ w (Sum.inl m)).map (repCube 1 fun j ↦
-    if (Sum.inr j : M ⊕ Fin 1) = Sum.inr 0 then σ (w (Sum.inr 0)) else w (Sum.inr j))
-  have hv : (fun j : Fin 1 ↦ if (Sum.inr j : M ⊕ Fin 1) = Sum.inr 0 then σ (w (Sum.inr 0))
-      else w (Sum.inr j)) = fun j ↦ σ (w (Sum.inr j)) := by
-    funext j
-    obtain rfl : j = 0 := Subsingleton.elim _ _
-    simp
-  rw [hv, repCube_symm 1 fun j ↦ w (Sum.inr j), Int.units_inv_eq_self]
 
 include htriv in
 /-- **For a trivial action on `X`, `π_M(Ω(Ω^σ X)) → π_M(Map_*(S^σ, Ω^σ X)^{C₂})` is bijective**:
@@ -353,7 +365,8 @@ theorem exists_signBoundary_eq_mul_self [Finite M] [DecidableEq M] [Nonempty M] 
   let lf : HomotopyGroup (Option M) (SignMaps L cL 0) (BasedEquivariantMaps.const hL) ≃
       HomotopyGroup (Option M) (SignMaps W (ConjMaps.const hpt hx₀) 1)
         (BasedEquivariantMaps.const hW) :=
-    HomotopyGroup.homeomorphEquivOfEq (conjSouthHomeomorph hpt hW) (conjSouthHomeomorph_const hpt hW)
+    HomotopyGroup.homeomorphEquivOfEq (conjSouthHomeomorph hpt hW)
+      (conjSouthHomeomorph_const hpt hW)
   let iW := Equiv.ofBijective _ (bijective_signFiberMap_signLoop hx₀ htriv (M := Option M))
   let Γ : HomotopyGroup (Option M) (Ω^ (Fin (0 + 1)) W (ConjMaps.const hpt hx₀)) GenLoop.const ≃*
       HomotopyGroup (Option M ⊕ Fin (0 + 1)) W (ConjMaps.const hpt hx₀) :=
@@ -369,7 +382,7 @@ theorem exists_signBoundary_eq_mul_self [Finite M] [DecidableEq M] [Nonempty M] 
   rw [map_mul, MulEquiv.apply_symm_apply, ← mul_inv_rev, ← map_mul]
   refine (loopLoopMulEquiv_signBoundary_of_signFiberMap hW a (iW.symm (lf a))
     (iW.apply_symm_apply _).symm).trans ?_
-  rw [map_tauMap_signLoop hx₀ htriv, inv_inv]
+  rw [map_tauMap_conjSphere hx₀ 1 htriv, pow_one, zpow_neg_one, inv_inv]
 
 /-- The three loop-space shifts `π_M(Ω Ω^σ Ω^σ X) ≃* π_{((M ⊕ 1) ⊕ 1) ⊕ 1}(X)`. -/
 def loopLoopLoopMulEquiv [DecidableEq M] [Nonempty M] :
@@ -386,26 +399,6 @@ theorem nonempty_equiv_signMaps_loopLoop [Finite M] [DecidableEq M] [Nonempty M]
       (conjSouthHomeomorph_const hpt hW)).trans
     ((Equiv.ofBijective _ (bijective_signFiberMap_signLoop hx₀ htriv (M := M))).symm.trans
       (HomotopyGroup.loopSpaceEquiv.trans (signLoopEquiv hx₀)))⟩
-
-include htriv in
-/-- **`π_M(Map_*(S^σ, Ω^σ Ω^σ X)^{C₂})` if `π_{M+2}(X) = 0`**: the map from `π_M(Ω Ω^σ Ω^σ X)`,
-that is from `π_{M+3}(X)`, is onto and its kernel are the squares. -/
-theorem signFiberMap_loopLoop_of_subsingleton [Finite M] [DecidableEq M] [Nonempty M]
-    [Subsingleton (HomotopyGroup ((M ⊕ Fin (0 + 1)) ⊕ Fin 1) X x₀)] :
-    Function.Surjective (signFiberMapHom (N := M) hL 0) ∧
-      ∀ g, signFiberMapHom (N := M) hL 0 g = 1 ↔ ∃ h, g = h * h := by
-  obtain ⟨e⟩ := nonempty_equiv_signMaps_loopLoop hx₀ htriv (M := M)
-  have hs : Subsingleton (HomotopyGroup M (SignMaps L cL 0) (BasedEquivariantMaps.const hL)) :=
-    e.subsingleton
-  obtain ⟨φ, hφ⟩ := exists_signBoundary_eq_mul_self hx₀ htriv (M := M)
-  refine ⟨fun y ↦ (mem_range_signFiberMap_iff hL 0 (a := y)).2 (Subsingleton.elim
-    (α := HomotopyGroup M (SignMaps L cL 0) (BasedEquivariantMaps.const hL)) _ _), fun g ↦ ?_⟩
-  rw [coe_signFiberMapHom, HomotopyGroup.one_def, ← mem_range_signBoundary_iff hL 0]
-  constructor
-  · rintro ⟨a, rfl⟩
-    exact ⟨φ a, hφ a⟩
-  · rintro ⟨h, rfl⟩
-    exact ⟨φ.symm h, by rw [hφ, φ.apply_symm_apply]⟩
 
 include htriv in
 /-- **`π_{M+1}(Map_*(S^σ, Ω^σ Ω^σ X)^{C₂})` if `π_{M+4}(X)` is killed by `2` and `π_{M+3}(X)` has

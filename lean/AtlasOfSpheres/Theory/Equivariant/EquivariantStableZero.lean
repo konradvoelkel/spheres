@@ -5,12 +5,12 @@ import AtlasOfSpheres.Theory.Classical.Freudenthal
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 /-!
-# The `C₂`-equivariant stable stem `0` in the weights `0`, `1`, `2`
+# The `C₂`-equivariant stable stem `0` in the weights `0` and `1`
 
 With the equivariant suspension theorem (`EquivariantFreudenthal.lean`) a group
 `π^{C₂}_{a,b}(S^{p,q})` in the stable range is the stable stem `π^{C₂}_{a-p,b-q}`, as a group
 (`c2Pi_addEquiv_c2StablePi`: the stabilization `c2Stab` is additive, `c2Stab_mul`), and at the edge
-of the range it maps onto it. Three unstable values that were proved before then give three cells
+of the range it maps onto it. Two unstable values that were proved before then give two cells
 of the stable table in the stem `0`:
 
 * `π^{C₂}_{0,0} ≅ ℤ ⊕ π^s_0` (`c2StablePi_zero_zero`), from the equivariant degree
@@ -18,8 +18,9 @@ of the stable table in the stem `0`:
   (`c2StablePi_zero_zero_rat`);
 * `π^{C₂}_{0,1} = 0` (`c2StablePi_zero_one`), from `π^{C₂}_{2,1}(S^{2,0}) = 0`
   (`subsingleton_c2Pi_zero_one`), which is at the edge of the range;
-* `π^{C₂}_{0,2} ≅ ℤ` (`c2StablePi_zero_two`), from `π^{C₂}_{4,2}(S^{4,0}) ≅ π_4(S^4)`
-  (`c2PiTwoEquiv`).
+
+The third cell of weight `≥ 1`, `π^{C₂}_{0,2} ≅ ℤ` (`c2StablePi_zero_two`), is drawn in
+`EquivariantSignDegree.lean` as the case `w = 2` of `c2StablePi_zero_of_even`.
 -/
 
 namespace AtlasOfSpheres
@@ -41,7 +42,8 @@ theorem c2SuspensionIter_mul (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZe
     have h0 := NeZero.ne (a - b)
     have : NeZero (a + k - b) := ⟨by omega⟩
     have : NeZero (a + k + 1 - b) := ⟨by omega⟩
-    show c2Suspension (p + k) q (a + k) b (by omega) (by omega) (c2SuspensionIter p q a b hq hb k (x * y)) = _
+    show c2Suspension (p + k) q (a + k) b (by omega) (by omega)
+      (c2SuspensionIter p q a b hq hb k (x * y)) = _
     rw [ih, ← coe_c2SuspensionHom, map_mul]
     rfl
 
@@ -55,7 +57,8 @@ theorem c2SignSuspensionIter_mul (p q a b : ℕ) [NeZero (a - b)] (l : ℕ) (x y
     have h0 := NeZero.ne (a - b)
     have : NeZero (a + l - (b + l)) := ⟨by omega⟩
     have : NeZero (a + l + 1 - (b + l + 1)) := ⟨by omega⟩
-    show c2SignSuspension (p + l) (q + l) (a + l) (b + l) (c2SignSuspensionIter p q a b l (x * y)) = _
+    show c2SignSuspension (p + l) (q + l) (a + l) (b + l)
+      (c2SignSuspensionIter p q a b l (x * y)) = _
     rw [ih, ← coe_c2SignSuspensionHom, map_mul]
     rfl
 
@@ -126,12 +129,5 @@ theorem c2StablePi_zero_one : Nonempty (C2StablePi 0 1 ≃+ Unit) := by
   have := subsingleton_c2StablePi (p := 2) (q := 0) (a := 2) (b := 1) (s := 0) (w := 1)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨by norm_num, by norm_num, by norm_num⟩
   exact ⟨addEquivUnitOfSubsingleton _⟩
-
-/-- `π^{C₂}_{0,2} ≅ ℤ`. -/
-theorem c2StablePi_zero_two : Nonempty (C2StablePi 0 2 ≃+ ℤ) := by
-  obtain ⟨e⟩ := spherePi_self' 4 (by norm_num)
-  obtain ⟨e'⟩ := c2Pi_addEquiv_c2StablePi (p := 4) (q := 0) (a := 4) (b := 2) (s := 0) (w := 2)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨by norm_num, by norm_num, by norm_num⟩
-  exact ⟨e'.symm.trans ((c2PiTwoEquiv 4 4 (by norm_num)).toAdditive.trans e)⟩
 
 end AtlasOfSpheres

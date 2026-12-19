@@ -3,7 +3,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantStableZero
 import AtlasOfSpheres.Theory.Classical.FirstStem
 
 /-!
-# The `C₂`-equivariant stable stems `0` and `1` in weight `3`
+# The `C₂`-equivariant stable stem `1` in weight `3`
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
@@ -11,15 +11,16 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The based `C₂`-maps `S^{3σ} → X` are the based `C₂`-maps `S^σ → Ω^σ Ω^σ X`
 (`signMapsThreeHomeomorph`, twice the adjunction of `EquivariantConjMaps.lean`). For `X = Sᵖ` with
 trivial action `EquivariantLoopFixed.lean` then gives, for `p ≥ 4`,
+`π^{C₂}_{p+1,3}(S^{p,0}) ≅ π_{p+1}(Sᵖ) = ℤ/2` (`c2Pi_zero_three_succ`), since `2` kills
+`π_{p+1}(Sᵖ)` and is injective on `π_p(Sᵖ)`. It lies in the stable range of the equivariant
+suspension theorem (`EquivariantFreudenthal.lean`), so it is the stable stem `π^{C₂}_{1,3}`
+(`c2StablePi_one_three`): a cohomotopy group of the suspended real projective plane `S^{3σ}/C₂`,
+in a degree where no extension problem occurs.
 
-* `π^{C₂}_{p,3}(S^{p,0}) ≅ π_p(Sᵖ) / 2 = ℤ/2` (`c2Pi_zero_three_self`), since `π_{p-1}(Sᵖ) = 0`;
-* `π^{C₂}_{p+1,3}(S^{p,0}) ≅ π_{p+1}(Sᵖ) = ℤ/2` (`c2Pi_zero_three_succ`), since `2` kills
-  `π_{p+1}(Sᵖ)` and is injective on `π_p(Sᵖ)`.
-
-Both lie in the stable range of the equivariant suspension theorem (`EquivariantFreudenthal.lean`),
-so they are the stable stems `π^{C₂}_{0,3}` and `π^{C₂}_{1,3}` (`c2StablePi_zero_three`,
-`c2StablePi_one_three`): the cohomotopy groups of the suspended real projective plane
-`S^{3σ}/C₂`, in the two degrees where no extension problem occurs.
+One degree lower, `π^{C₂}_{p,3}(S^{p,0}) ≅ π_p(Sᵖ) / 2 = ℤ/2` and the stable stem `π^{C₂}_{0,3}`
+are the case `b = 3` of the row of stem `0` in `EquivariantSignDegree.lean`
+(`c2Pi_zero_three_self`, `c2StablePi_zero_three`). This file also has `trivSphereMulEquiv` and
+`trivLoopMulEquiv`, the homotopy groups of `S^{p,0}` and of its loop spaces as those of `Sᵖ`.
 -/
 
 open MulAction Topology ContinuousMap Set TauCeti
@@ -113,13 +114,6 @@ section Sphere
 
 variable (p : ℕ)
 
-/-- The homotopy groups of `S^{p,0}`, indexed by a finite type, are those of `Sᵖ`. -/
-def trivSphereEquiv (M : Type*) [Fintype M] (k : ℕ) (hk : Fintype.card M = k) :
-    HomotopyGroup M (RepSphere (p - 0) 0) (pt (p - 0) 0) ≃ SpherePi p k :=
-  (HomotopyGroup.congrEquiv (Fintype.equivFinOfCardEq hk)).trans
-    (HomotopyGroup.homeomorphEquivOfEq (c2UnderlyingHomeomorph p 0 (Nat.zero_le p))
-      (c2UnderlyingHomeomorph_pt p 0 (Nat.zero_le p)))
-
 /-- The homotopy groups of `S^{p,0}`, indexed by a finite type, are those of `Sᵖ`, as groups. -/
 def trivSphereMulEquiv (M : Type*) [Fintype M] [DecidableEq M] [Nonempty M] (k : ℕ) [NeZero k]
     (hk : Fintype.card M = k) :
@@ -128,25 +122,16 @@ def trivSphereMulEquiv (M : Type*) [Fintype M] [DecidableEq M] [Nonempty M] (k :
     (HomotopyGroup.homeomorphMulEquivOfEq (c2UnderlyingHomeomorph p 0 (Nat.zero_le p))
       (c2UnderlyingHomeomorph_pt p 0 (Nat.zero_le p)))
 
+/-- `π_M(Ω^b Sᵖ) ≅ π_k(Sᵖ)` for an index type `M` with `k - b` elements: the exponential law. -/
+def trivLoopMulEquiv (M : Type*) [Fintype M] [DecidableEq M] [Nonempty M] (b k : ℕ) [NeZero k]
+    (hk : Fintype.card M + b = k) :
+    HomotopyGroup M (Ω^ (Fin b) (RepSphere (p - 0) 0) (pt (p - 0) 0)) GenLoop.const ≃*
+      SpherePi p k :=
+  HomotopyGroup.loopSpaceMulEquiv.trans
+    (trivSphereMulEquiv p (M ⊕ Fin b) k (by simpa using hk))
+
 local notation "hX" =>
   (pt_mem_fixedPoints : pt (p - 0) 0 ∈ fixedPoints C₂ (RepSphere (p - 0) 0))
-
-/-- **`π^{C₂}_{p,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`**: the quotient of `π_p(Sᵖ)` by the doubles. -/
-theorem c2Pi_zero_three_self (hp : 4 ≤ p) [NeZero (p - 3)] :
-    Nonempty (Additive (C2Pi p 0 p 3) ≃+ ZMod 2) := by
-  have htriv : ∀ (g : C₂) (z : RepSphere (p - 0) 0), g • z = z := repSphere_zero_smul
-  have : NeZero p := ⟨by omega⟩
-  have : Subsingleton (HomotopyGroup ((Fin (p - 3) ⊕ Fin (0 + 1)) ⊕ Fin 1)
-      (RepSphere (p - 0) 0) (pt (p - 0) 0)) :=
-    have := subsingleton_spherePi_of_lt (n := p) (i := p - 1) (by omega)
-    (trivSphereEquiv p _ (p - 1) (by simp; omega)).subsingleton
-  obtain ⟨hsurj, hker⟩ := signFiberMap_loopLoop_of_subsingleton hX htriv (M := Fin (p - 3))
-  obtain ⟨e⟩ := spherePi_self' p (by omega)
-  have eG := ((loopLoopLoopMulEquiv hX (M := Fin (p - 3))).trans
-    (trivSphereMulEquiv p _ p (by simp; omega))).toAdditive.trans e
-  obtain ⟨e2⟩ := nonempty_addEquiv_zmod_two_of_ker _ hsurj hker eG
-  exact ⟨(HomotopyGroup.homeomorphMulEquivOfEq (signMapsThreeHomeomorph hX)
-    (signMapsThreeHomeomorph_const hX)).symm.toAdditive.trans e2⟩
 
 /-- **`π^{C₂}_{p+1,3}(S^{p,0}) ≅ ℤ/2` for `p ≥ 4`**: it is `π_{p+1}(Sᵖ)`, since `2` kills that group
 and is injective on `π_p(Sᵖ)`. -/
@@ -158,9 +143,11 @@ theorem c2Pi_zero_three_succ (hp : 4 ≤ p) [NeZero (p + 1 - 3)] :
   obtain ⟨e1⟩ := FirstStem.spherePi_succ' (n := p) (i := p + 1) (by omega) rfl
   obtain ⟨e0⟩ := spherePi_self' p (by omega)
   let E1 := ((loopLoopLoopMulEquiv hX (M := Option (Fin (p - 3)))).trans
-    (trivSphereMulEquiv p _ (p + 1) (by simp; omega))).toAdditive.trans e1
+    (trivSphereMulEquiv p _ (p + 1)
+      (by simp only [Fintype.card_sum, Fintype.card_option, Fintype.card_fin]; omega))).toAdditive.trans e1
   let E0 := ((loopLoopLoopMulEquiv hX (M := Fin (p - 3))).trans
-    (trivSphereMulEquiv p _ p (by simp; omega))).toAdditive.trans e0
+    (trivSphereMulEquiv p _ p
+      (by simp only [Fintype.card_sum, Fintype.card_fin]; omega))).toAdditive.trans e0
   have h2 (g : HomotopyGroup (Option (Fin (p - 3))) (Ω^ (Fin (0 + 1))
       (ConjMaps hpt (ConjMaps.const_mem_fixedPoints hpt hX))
       (ConjMaps.const hpt (ConjMaps.const_mem_fixedPoints hpt hX))) GenLoop.const) : g * g = 1 := by
@@ -183,7 +170,8 @@ theorem c2Pi_zero_three_succ (hp : 4 ≤ p) [NeZero (p + 1 - 3)] :
       (ConjMaps.const hpt (ConjMaps.const_mem_fixedPoints hpt hX)) 1)
     (x := BasedEquivariantMaps.const (ConjMaps.const_mem_fixedPoints hpt
       (ConjMaps.const_mem_fixedPoints hpt hX)))
-    (Fintype.equivFinOfCardEq (α := Option (Fin (p - 3))) (n := p + 1 - 3) (by simp; omega))
+    (Fintype.equivFinOfCardEq (α := Option (Fin (p - 3))) (n := p + 1 - 3)
+      (by simp only [Fintype.card_option, Fintype.card_fin]; omega))
   exact ⟨((((HomotopyGroup.homeomorphMulEquivOfEq (signMapsThreeHomeomorph hX)
     (signMapsThreeHomeomorph_const hX)).symm.trans c.symm).trans
       (MulEquiv.ofBijective _ hb).symm).toAdditive).trans E1⟩
@@ -191,13 +179,6 @@ theorem c2Pi_zero_three_succ (hp : 4 ≤ p) [NeZero (p + 1 - 3)] :
 end Sphere
 
 /-! ## The stable stems -/
-
-/-- `π^{C₂}_{0,3} ≅ ℤ/2`. -/
-theorem c2StablePi_zero_three : Nonempty (C2StablePi 0 3 ≃+ ZMod 2) := by
-  obtain ⟨e⟩ := c2Pi_zero_three_self 4 (by norm_num)
-  obtain ⟨e'⟩ := c2Pi_addEquiv_c2StablePi (p := 4) (q := 0) (a := 4) (b := 3) (s := 0) (w := 3)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨by norm_num, by norm_num, by norm_num⟩
-  exact ⟨e'.symm.trans e⟩
 
 /-- `π^{C₂}_{1,3} ≅ ℤ/2`. -/
 theorem c2StablePi_one_three : Nonempty (C2StablePi 1 3 ≃+ ZMod 2) := by

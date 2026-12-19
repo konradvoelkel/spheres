@@ -27,7 +27,6 @@ import AtlasOfSpheres.Theory.Classical.SuspensionKernel
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
 import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStemOne
 import AtlasOfSpheres.Theory.Steenrod.DualSteenrod
 import AtlasOfSpheres.Theory.Steenrod.DualSteenrodGrading
 import AtlasOfSpheres.Theory.Steenrod.DualSteenrodPrimitives
