@@ -47,6 +47,7 @@ namespace RepSphere
 noncomputable def circleX (s : I^(Fin 1)) : ℝ :=
   (((TauCeti.diskHomeomorphCube.{0} 1).symm s).down : EuclideanSpace ℝ (Fin 1)) 0
 
+/-- In dimension one TauCeti's homeomorphism from the disk to the cube is `x ↦ (x + 1) / 2`. -/
 theorem diskHomeomorphCube_one_apply (z : TopCat.disk.{0} 1) :
     (TauCeti.diskHomeomorphCube.{0} 1 z : I^(Fin 1)) 0 =
       ((((z.down : EuclideanSpace ℝ (Fin 1)) 0) + 1) / 2 : ℝ) := by
@@ -59,12 +60,15 @@ theorem diskHomeomorphCube_one_apply (z : TopCat.disk.{0} 1) :
     exact (pi_norm_const (ι := Fin 1) (x.ofLp 0)).trans (Real.norm_eq_abs _)
 
 
+/-- The disk coordinate of a point `s` of the cube `I¹` is `2s - 1`. -/
 theorem circleX_eq (s : I^(Fin 1)) : circleX s = 2 * (s 0 : ℝ) - 1 := by
   have h := diskHomeomorphCube_one_apply ((TauCeti.diskHomeomorphCube.{0} 1).symm s)
   rw [Homeomorph.apply_symm_apply] at h
   rw [circleX]
   linarith
 
+/-- The sign coordinate of the cube map `I¹ → S^σ` at `s` is `2 √(1 - x²) x`, where
+`x = circleX s`. -/
 theorem toSphere_repCube_sign (s : I^(Fin 1)) :
     (toSphere (repCube 1 s) : RepSpace 0 1) (Sum.inl 0) = 2 * √(1 - circleX s ^ 2) * circleX s := by
   have h := TauCeti.closedBallToSphere_apply_castSucc (n := 1)
@@ -77,6 +81,7 @@ theorem toSphere_repCube_sign (s : I^(Fin 1)) :
   rw [hn] at h
   exact h.trans rfl
 
+/-- The trivial coordinate of the cube map `I¹ → S^σ` at `s` is `2x² - 1`, where `x = circleX s`. -/
 theorem toSphere_repCube_triv (s : I^(Fin 1)) :
     (toSphere (repCube 1 s) : RepSpace 0 1) (Sum.inr 0) = 2 * circleX s ^ 2 - 1 := by
   have h := TauCeti.closedBallToSphere_apply_last (n := 1)
@@ -90,16 +95,20 @@ theorem toSphere_repCube_triv (s : I^(Fin 1)) :
   exact h.trans rfl
 
 
+/-- The height of the cube map `I¹ → S^σ` at `s`, its sign coordinate `2 √(1 - x²) x`. -/
 theorem height_repCube_one (s : I^(Fin 1)) :
     height (repCube 1 s) = 2 * √(1 - circleX s ^ 2) * circleX s :=
   toSphere_repCube_sign s
 
+/-- The disk coordinate of the cube map `I¹ → S^σ` at `s` is `2x² - 1`, where `x = circleX s`. -/
 theorem diskCoord_repCube_one (s : I^(Fin 1)) :
     diskCoord (repCube 1 s) 0 = 2 * circleX s ^ 2 - 1 := by
   have : (0 : Fin 1) = Fin.last 0 := rfl
   rw [this, diskCoord, Fin.snoc_last]
   exact toSphere_repCube_triv s
 
+/-- **Read back in the cube, the cube map `I¹ → S^σ` at `s` is `x²`, where `x = 2s - 1`**: on
+the circle the loop runs with the parameter `(2s - 1)²` (`circleX_eq`). -/
 theorem toCube_repCube_one (s : I^(Fin 1)) :
     ((toCube (repCube 1 s) : I^(Fin 1)) 0 : ℝ) = circleX s ^ 2 := by
   have h := diskHomeomorphCube_one_apply (⟨⟨_, diskCoord_mem (repCube 1 s)⟩⟩ : TopCat.disk.{0} 1)
@@ -116,18 +125,25 @@ section Generic
 variable {X : Type*} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSMul C₂ X] {x₀ : X}
   (hx₀ : x₀ ∈ fixedPoints C₂ X)
 
-/-- The map on `S^σ` that is the loop `c` on the upper half and constant on the equator. -/
+/-- The map on `S^σ` of a loop `c`: `c` on the upper half and `τ ∘ c` on the lower half, the
+inverse of `signFiberHomeomorph` (`signFiberFun_upper`, `signFiberFun_lower`). -/
 noncomputable def signFiberFun (c : Ω^ (Fin (0 + 1)) X x₀) : C(RepSphere 0 (0 + 1), X) :=
   ((signFiberHomeomorph hx₀ 0).symm c).1.1
 
+/-- On the upper hemisphere, parametrized by the cube, `signFiberFun c` is the loop `c`. -/
 theorem signFiberFun_hemisphere (c : Ω^ (Fin (0 + 1)) X x₀) (z : I^(Fin (0 + 1))) :
     signFiberFun hx₀ c (RepSphere.hemisphere z) = c z :=
   congrArg (fun γ : Ω^ (Fin (0 + 1)) X x₀ ↦ γ z) ((signFiberHomeomorph hx₀ 0).apply_symm_apply c)
 
+/-- On the upper half of the circle (height `≥ 0`) `signFiberFun c` is `c` in the cube
+coordinate. -/
 theorem signFiberFun_upper (c : Ω^ (Fin (0 + 1)) X x₀) {y : RepSphere 0 (0 + 1)}
     (hy : 0 ≤ RepSphere.height y) : signFiberFun hx₀ c y = c (RepSphere.toCube y) := by
   rw [← signFiberFun_hemisphere hx₀ c, RepSphere.hemisphere_toCube hy]
 
+/-- **On the lower half of the circle (height `≤ 0`) `signFiberFun c` is `τ ∘ c`** in the cube
+coordinate. Proof: the map is equivariant, and `-1` maps the lower half to the upper one without
+changing the cube coordinate. -/
 theorem signFiberFun_lower (c : Ω^ (Fin (0 + 1)) X x₀) {y : RepSphere 0 (0 + 1)}
     (hy : RepSphere.height y ≤ 0) :
     signFiberFun hx₀ c y = (-1 : C₂) • c (RepSphere.toCube y) := by
@@ -158,6 +174,7 @@ variable {X : Type*} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSMu
 /-- `|2 s - 1|`. -/
 noncomputable def linPt (s : I) : ℝ := |2 * (s : ℝ) - 1|
 
+/-- `|2s - 1|` lies in `[0, 1]`. -/
 theorem linPt_mem (s : I) : 0 ≤ linPt s ∧ linPt s ≤ 1 := by
   obtain ⟨h0, h1⟩ := s.2
   refine ⟨abs_nonneg _, abs_le.2 ⟨by linarith, by linarith⟩⟩
@@ -171,27 +188,34 @@ noncomputable def rhoPt (u s : I) : I :=
       by nlinarith [mul_nonneg u0 (sub_nonneg.2 a1),
         mul_nonneg (sub_nonneg.2 u1) (mul_nonneg a0 (sub_nonneg.2 a1))]⟩⟩
 
+/-- The parameter `rhoPt u s` of the homotopy is continuous in both variables. -/
 theorem continuous_rhoPt : Continuous fun p : I × I ↦ rhoPt p.1 p.2 := by
   refine Continuous.subtype_mk ?_ _
   have : Continuous fun s : I ↦ linPt s := by
     unfold linPt; fun_prop
   fun_prop
 
+/-- At `u = 0` the parameter is `(2s - 1)²`, the one of the cube map (`toCube_repCube_one`). -/
 theorem rhoPt_zero (s : I) : ((rhoPt 0 s : I) : ℝ) = (2 * (s : ℝ) - 1) ^ 2 := by
   simp [rhoPt, linPt, sq_abs]
 
+/-- At `u = 1` the parameter is `|2s - 1|`, the one of the concatenation. -/
 theorem rhoPt_one (s : I) : ((rhoPt 1 s : I) : ℝ) = linPt s := by
   simp [rhoPt]
 
 variable (γ : GenLoop N (Ω^ (Fin (0 + 1)) X x₀) GenLoop.const)
 
-/-- The homotopy from the underlying loop of `signFiberMap γ` to the concatenation of `γ` and
-the `τ`-twisted reversed `γ`. -/
+/-- The homotopy from the underlying loop of `signFiberMap γ` (`u = 0`) to the concatenation of
+the reversed `τ ∘ Γ` and `Γ` (`u = 1`): `τ ∘ γ` for `t ≤ 1/2` and `γ` for `t > 1/2` in the last
+coordinate `t`, each run with the parameter `rhoPt u t`. -/
 noncomputable def Hfun (u : I) (t : I^(N ⊕ Fin (0 + 1))) : X :=
   if (t (Sum.inr 0) : ℝ) ≤ 1 / 2 then
     (-1 : C₂) • (γ (fun i ↦ t (Sum.inl i))) (fun _ ↦ rhoPt u (t (Sum.inr 0)))
   else (γ (fun i ↦ t (Sum.inl i))) (fun _ ↦ rhoPt u (t (Sum.inr 0)))
 
+/-- **`signFiberFun c` on the cube map `I¹ → S^σ`**: `τ ∘ c` at the parameter `(2s - 1)²` for
+`s ≤ 1/2`, and `c` at that parameter for `s > 1/2` (`signFiberFun_lower`, `signFiberFun_upper`,
+`toCube_repCube_one`). -/
 theorem signFiberFun_repCube (c : Ω^ (Fin (0 + 1)) X x₀) (s : I^(Fin 1)) :
     signFiberFun hx₀ c (repCube 1 s) =
       if (s 0 : ℝ) ≤ 1 / 2 then (-1 : C₂) • c (fun _ ↦ rhoPt 0 (s 0))
@@ -213,19 +237,26 @@ theorem signFiberFun_repCube (c : Ω^ (Fin (0 + 1)) X x₀) (s : I^(Fin 1)) :
     have : 0 ≤ 2 * (s 0 : ℝ) - 1 := by linarith
     exact mul_nonneg (by positivity) this
 
+omit [MulAction C₂ X] [ContinuousConstSMul C₂ X] in
+/-- The evaluation `(c, z) ↦ c z` of loops is continuous. -/
 theorem continuous_evalLoop :
     Continuous fun q : (Ω^ (Fin (0 + 1)) X x₀) × I^(Fin (0 + 1)) ↦ q.1.1 q.2 :=
   continuous_eval.comp ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
+/-- The constant points `0` and `1` of the cube `I¹` lie on its boundary. -/
 theorem mem_boundary_const (a : I) (ha : a = 0 ∨ a = 1) :
     (fun _ : Fin (0 + 1) ↦ a) ∈ Cube.boundary (Fin (0 + 1)) :=
   ⟨0, ha⟩
 
+omit [MulAction C₂ X] [ContinuousConstSMul C₂ X] in
+/-- A loop is at the base point at the ends `0` and `1`. -/
 theorem loop_apply_boundary (c : Ω^ (Fin (0 + 1)) X x₀) (a : I) (ha : a = 0 ∨ a = 1) :
     c (fun _ ↦ a) = x₀ :=
   c.2 _ (mem_boundary_const a ha)
 
 include hx₀ in
+/-- **The homotopy `Hfun` is continuous.** The two branches agree at `t = 1/2`: there the
+parameter is `0`, so both give the base point, which `τ` fixes. -/
 theorem continuous_Hfun : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦ Hfun γ p.1 p.2 := by
   have hγ : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦
       (γ.1 fun i ↦ p.2 (Sum.inl i)) :=
@@ -257,13 +288,18 @@ theorem continuous_Hfun : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦ Hfun
     have e := loop_apply_boundary (γ.1 fun i ↦ p.2 (Sum.inl i)) 0 (Or.inl rfl)
     exact (congrArg ((-1 : C₂) • ·) e).trans ((hx₀ (-1)).trans e.symm)
 
+/-- At the ends `s = 0` and `s = 1` the parameter is `1`, for every `u`. -/
 theorem rhoPt_of_boundary (u s : I) (hs : s = 0 ∨ s = 1) : rhoPt u s = 1 := by
   refine Subtype.ext ?_
   have : linPt s = 1 := by
     rcases hs with rfl | rfl <;> norm_num [linPt]
   simp [rhoPt, this]
 
+omit [ContinuousConstSMul C₂ X] in
 include hx₀ in
+/-- **`Hfun u` sends the boundary of the cube to the base point**: on the faces of the coordinates
+in `N` because `γ` is a generalized loop, on the faces of the last coordinate because the
+parameter is `1` there (`rhoPt_of_boundary`). -/
 theorem Hfun_boundary (u : I) (t : I^(N ⊕ Fin (0 + 1))) (ht : t ∈ Cube.boundary (N ⊕ Fin (0 + 1))) :
     Hfun γ u t = x₀ := by
   obtain ⟨k, hk⟩ := ht
@@ -305,12 +341,17 @@ noncomputable def curryLoop : GenLoop (N ⊕ Fin (0 + 1)) X x₀ :=
 /-- The class of `curryLoop γ`. -/
 noncomputable def curryClass : HomotopyGroup (N ⊕ Fin (0 + 1)) X x₀ := ⟦curryLoop γ⟧
 
+omit [MulAction C₂ X] [ContinuousConstSMul C₂ X] in
+/-- `curryLoop γ` at `t` is `γ` at the coordinates of `t` in `N`, evaluated at the last
+coordinate. -/
 theorem curryLoop_apply (t : I^(N ⊕ Fin (0 + 1))) :
     curryLoop γ t = (γ (fun i ↦ t (Sum.inl i))) (fun j ↦ t (Sum.inr j)) :=
   GenLoop.genLoopGenLoopEquiv_apply _ _
 
 variable [DecidableEq N]
 
+/-- For `s > 1/2` the second half of the concatenation runs with the parameter
+`2s - 1 = |2s - 1|`. -/
 theorem projIcc_two_sub_one (s : I) (h : ¬ (s : ℝ) ≤ 1 / 2) :
     projIcc 0 1 zero_le_one (2 * (s : ℝ) - 1) = rhoPt 1 s := by
   refine Subtype.ext ?_
@@ -318,6 +359,8 @@ theorem projIcc_two_sub_one (s : I) (h : ¬ (s : ℝ) ≤ 1 / 2) :
   rw [rhoPt_one, linPt, abs_of_nonneg (by linarith)]
   rw [Set.projIcc_of_mem _ ⟨by linarith, by linarith [s.2.2]⟩]
 
+/-- For `s ≤ 1/2` the reversed first half of the concatenation runs with the parameter
+`1 - 2s = |2s - 1|`. -/
 theorem symm_projIcc_two (s : I) (h : (s : ℝ) ≤ 1 / 2) :
     σ (projIcc 0 1 zero_le_one (2 * (s : ℝ))) = rhoPt 1 s := by
   refine Subtype.ext ?_
@@ -326,6 +369,8 @@ theorem symm_projIcc_two (s : I) (h : (s : ℝ) ≤ 1 / 2) :
   ring
 
 include hx₀ in
+/-- **At `u = 1` the homotopy is the concatenation** of the reversed `τ ∘ Γ` and `Γ` in the last
+coordinate (`projIcc_two_sub_one`, `symm_projIcc_two`). -/
 theorem transAt_eq_Hfun (t : I^(N ⊕ Fin (0 + 1))) :
     (GenLoop.transAt (Sum.inr (0 : Fin (0 + 1)))
       (GenLoop.symmAt (Sum.inr (0 : Fin (0 + 1)))
@@ -339,13 +384,17 @@ theorem transAt_eq_Hfun (t : I^(N ⊕ Fin (0 + 1))) :
     rw [curryLoop_apply]
     congr 1
     have e1 : (fun i : N ↦ (if (Sum.inl i : N ⊕ Fin (0 + 1)) = Sum.inr 0 then
-          σ (Function.update t (Sum.inr 0) (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr 0))
-        else Function.update t (Sum.inr 0) (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inl i))) =
+          σ (Function.update t (Sum.inr 0)
+            (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr 0))
+        else Function.update t (Sum.inr 0)
+          (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inl i))) =
         fun i ↦ t (Sum.inl i) := by
       funext i; simp
     have e2 : (fun j : Fin (0 + 1) ↦ (if (Sum.inr j : N ⊕ Fin (0 + 1)) = Sum.inr 0 then
-          σ (Function.update t (Sum.inr 0) (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr 0))
-        else Function.update t (Sum.inr 0) (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr j))) =
+          σ (Function.update t (Sum.inr 0)
+            (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr 0))
+        else Function.update t (Sum.inr 0)
+          (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)))) (Sum.inr j))) =
         fun _ ↦ rhoPt 1 (t (Sum.inr 0)) := by
       funext j
       have : j = 0 := Fin.ext (by omega)
@@ -362,7 +411,8 @@ theorem transAt_eq_Hfun (t : I^(N ⊕ Fin (0 + 1))) :
       simp only [Function.update_self]
       exact projIcc_two_sub_one _ h
     have e1 : (fun i ↦ Function.update t (Sum.inr 0)
-        (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)) - 1)) (Sum.inl i)) = fun i ↦ t (Sum.inl i) := by
+        (projIcc 0 1 zero_le_one (2 * ↑(t (Sum.inr 0)) - 1)) (Sum.inl i)) =
+        fun i ↦ t (Sum.inl i) := by
       funext i; simp
     exact congrArg₂ (fun a b ↦ (γ a) b) e1 e2
 
@@ -371,6 +421,7 @@ noncomputable def sfMap : C(Ω^ (Fin (0 + 1)) X x₀, SignMaps X x₀ (0 + 1)) :
   (⟨Subtype.val, continuous_subtypeVal⟩ : C(SignFiber hx₀ 0, _)).comp
     (signFiberHomeomorph hx₀ 0).symm.toContinuousMap
 
+/-- `sfMap` sends the constant loop to the constant map. -/
 theorem sfMap_const : sfMap hx₀ GenLoop.const = BasedEquivariantMaps.const hx₀ :=
   congrArg Subtype.val ((signFiberHomeomorph hx₀ 0).symm_apply_apply (SignFiber.pt hx₀ 0))
 
@@ -397,7 +448,8 @@ theorem underlying_signFiberMap [Nonempty N] :
   rw [h1, Quotient.sound (homotopic_of_Hfun hx₀ γ A B hA (transAt_eq_Hfun hx₀ γ))]
   have h2 : (HomotopyGroup.map (tauMap X) (hx₀ (-1)) (curryClass γ))⁻¹ =
       (⟦GenLoop.symmAt (Sum.inr (0 : Fin (0 + 1)))
-        (GenLoop.map (tauMap X) (hx₀ (-1)) (curryLoop γ))⟧ : HomotopyGroup (N ⊕ Fin (0 + 1)) X x₀) :=
+        (GenLoop.map (tauMap X) (hx₀ (-1)) (curryLoop γ))⟧ :
+          HomotopyGroup (N ⊕ Fin (0 + 1)) X x₀) :=
     HomotopyGroup.inv_spec (i := Sum.inr 0)
   rw [h2]
   exact (HomotopyGroup.mul_spec (i := Sum.inr 0)).symm
