@@ -29,16 +29,16 @@ may fail).
 | `C₂` stable | 237 | 30 |
 | `C₂` unstable | 6 | 6 |
 | motivic stable | 135 | 0 |
-| motivic unstable | 54 | 4 |
+| motivic unstable | 56 | 4 |
 | `η`-periodic | 9 | 0 |
 | étale | 1 | 0 |
 | maps between the atlases | 41 | 20 |
-| **all** | **3,448** | **134** |
+| **all** | **3,450** | **134** |
 <!-- numbers:lean-by-atlas:end -->
 
-<!--n:lean.missing-->33<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
+<!--n:lean.missing-->32<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,314<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,316<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 
@@ -317,6 +317,11 @@ Everything else is independent.
   **Went on 2026-12-19, at Konrad's word, each lane to the next pause point** (Opus 5.5): lane L `exists_zpow_coneGenLoop` and the splitting
   `G ≃ₜ X × H` of L3; lane C step (a2) of C2 (the one-cell form if the general one stalls); lane E the lift of E1 for every odd `k`; lane G M2 in the
   narrow reading of decision 32; lane K the comparison of `SH.stablePiEta` with `etaPeriodicPi` and a design note for K4 (K2 waits for decision 33).
+  **Merged 2026-12-19, at Konrad's word** (no push): lane L the boundary of a generator for every `m ≥ 3` (L1 is complete) and the splitting
+  `G ≃ₜ X × H` (SO(4), SO(8) as instances not done, 40 to 60 lines); lane C (a2) for one cell (about 600 of 900 to 1,400 lines; several cells,
+  the fibre conditions, the CW model, (a2') remain, 700 to 1,300 lines); lane E the lift and the splitting for every odd `k`; lane G two new
+  statements (M2 in the narrow reading); lane K the map from `etaPeriodicPi` to the colimit along `η` (not yet an isomorphism) and the design
+  of K4. 134 proved, 3,450 statements, 32 without one. The next step of each lane is at the end of its note (`wave-2-lane-*.md`).
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
@@ -630,6 +635,8 @@ definition that would hide a theorem, and wait for you.
 | 31 | **The characteristic map over `ℂ` and `ℍ` is empty** (review, by hand): L1 states the boundary of the cone loop over a division algebra `K`, but for `dim K ≥ 2` the cone loop lies in a proper subsphere of `S(K^{n+1})` and `x ↦ r_x r_w` is null-homotopic in `U(n)`, so both sides are trivial. The two atlas proofs are over `ℝ` and stand | L1 | yours: keep the statements over `K` with a sentence that they say nothing off `ℝ` (the docstrings get it either way), or restrict them to `ℝ` and plan the complex and quaternionic characteristic maps as a package of their own |
 | 32 | **"Completed at `p`" on an unstable sheaf of abelian groups** (M2, found before the stop, not built): the draft states such an item as `F ⊗ ℤ_p ≅ V ⊗ ℤ_p`, and only when the value `V` is a finite `p`-group. `F ⊗ ℤ_p` is the completion only for finitely generated `F`, and the sheaves are not; for these items the statement still says the right thing (the `p`-primary part, because `ℤ_(p) → ℤ_p` is faithfully flat). Lane K's `complete` is not used: it is a completion only in a stable setting | M2 | yours, when M2 is taken up: read "completed at `p`" on unstable sheaves as `⊗ ℤ_(p)` (the narrow rule of the draft), or wait for a completion of sheaves |
 | 33 | **K2 needs a category of `C₂`-spectra first**: the 14 map rules after completion compare completed spectra (Heller–Ormsby, Stahn, Gheorghe–Isaksen), and there is no category of `C₂`-spectra in the library, only colimits of groups. The rule `g2_in_spin7` is about groups localized at 2 and needs none | K2 | yours: build `C₂`-spectra on the `ρ`-suspension first (K4, recommended), or state the rules on groups with `⊗ ℤ_p` (needs Bousfield–Kan for finitely generated groups as a theorem) |
+| 34 | **The category of `C₂`-spaces under K4** (lane K's design note, `wave-2-lane-k.md`): one layer of spectra over `SequentialSpectrum T`, with `SH(S)` and `SH(C₂)` as its two instances; for `C₂`-spaces (a) topological spaces with an action (reuses lane E's files), (b) presheaves of pointed simplicial sets on the orbit category (mirrors the motivic side), (c) groups only | K4 | yours: (b) is lane K's recommendation |
+| 35 | **The generator splits a rule's range by itself** (M2): `afh_rational_vanishing_above_weight` is stated for `a ≥ b + 2` and left without a statement for `a ≤ b + 1`, under two keys, as cells of a table are | M2 | keep it, or cut the rule in the data as decision 25 proposes (then that code goes) |
 
 Left for wave 2 by the reviews, each in the lane's note: the users of exact sequences in `Theory/Groups` (`BottMap.lean`, `RealificationSix.lean`, on TauCeti's
 `Fin (1 + n)`; L1) and in `Theory/Equivariant` (E2) move to `IsFiberSequence`; `SpherePi.castHom` and the three other transports of degrees become
