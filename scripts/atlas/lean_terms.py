@@ -9,8 +9,10 @@ item of a classical atlas or of the stable C₂ atlas completed at p (rationaliz
 item of a motivic atlas with the characteristic inverted, or rationalized, tensors the cell and the value with
 `Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`: `TensorProduct ℤ G A` on the level of sections,
 `AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
-value 0 (`TENSOR_KINDS`). Any other localized item (a motivic one completed at a prime, unstable C₂, étale; a
-rule that is not a vanishing rule) has no statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
+value 0 (`TENSOR_KINDS`). An item of the motivic unstable atlas completed at a prime p is read narrowly
+(`TORSION_PART_KINDS`, decision 32 of `research/lean-track-plan.md`): cell and value tensored with `ℤ_[p]`, and only for
+a value that is a finite p-group. Any other localized item (a motivic stable one completed at a prime on the level of
+groups, unstable C₂, étale; a rule that is not a vanishing rule) has no statement. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
 surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
 as `contains A`, `? . B` as `surjects_onto B`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
 real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
@@ -149,6 +151,12 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
 # generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
 TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
+# Of these, the atlases whose items completed at a prime p are stated as `F ⊗ ℤ_[p]` too, and only for a value
+# that is a finite p-group (`_iso_tensor`): the narrow reading of "completed at p" on an unstable sheaf, until
+# Konrad decides (decision 32 of research/lean-track-plan.md). The statement then says that `F ⊗ ℤ_(p)` is the
+# value (ℤ_(p) → ℤ_p is faithfully flat), which is the p-primary part of F if F is torsion. It is not a statement
+# about a p-completion of F: `F ⊗ ℤ_p` is that only for finitely generated F, and the sheaves are not.
+TORSION_PART_KINDS = frozenset({"motivic_unstable"})
 # the atlases whose items completed at a prime are stated on a completion of the sphere spectrum, an object of
 # SH with the universal property (`SphereCompletion`, MotivicCompletion.lean): the statement holds for every
 # completion, and that one exists is not proved (SPEC §13.29)
@@ -856,6 +864,14 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
             return ("inversion", 0)
         if loc["kind"] == "rationalization":
             return ("rationalization", 0)
+        if loc["kind"] == "completion" and kind in TORSION_PART_KINDS:
+            p = int(loc["at"])
+            if p not in FACT_PRIMES:
+                raise Unexpressible(
+                    f"localized ({how}); no instance `Fact (Nat.Prime {p})`",
+                    "localized",
+                )
+            return ("completion", p)
     if (
         # not G ⊗ ℤ_ℓ of an integral group, and no completion of the sphere at η (SPEC §13.29)
         loc.get("eta")
@@ -1246,6 +1262,24 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     return f"∃ {xs}, {conds} ∧ {main}"
 
 
+def _finite_p_group(t: T.Term, p: int) -> bool:
+    """Whether the term is a finite sum of cyclic groups ℤ/p^k with concrete k, or 0."""
+    match t:
+        case T.Zero():
+            return True
+        case T.Quot(base, n):
+            q = n if isinstance(n, int) else 0
+            while q > 1 and q % p == 0:
+                q //= p
+            return isinstance(base, T.Int) and q == 1
+        case T.Sum(parts):
+            return all(_finite_p_group(x, p) for x in parts)
+        case T.Pow(base, _):
+            return _finite_p_group(base, p)
+        case _:
+            return False
+
+
 def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
     """`iso` for a cell tensored with the ring `A` of its item's localization (`Ctx.tensor`; `lhs` is `G ⊗ A`
     already): every group or sheaf of the value is read integrally and tensored with `A`, and 0 stays 0.
@@ -1256,6 +1290,15 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
         )
     read = sheaf if level == "sheaf" else group
     loc = ctx.loc
+    if (
+        loc is not None
+        and loc[0] == "completion"
+        and not _finite_p_group(t, loc[1])
+    ):
+        raise Unexpressible(
+            f"completed at {loc[1]}: G ⊗ ℤ_{loc[1]} is stated only for a value that is a finite {loc[1]}-group",
+            "localized",
+        )
 
     def side(x: T.Term) -> str:
         n = len(ctx.exts)

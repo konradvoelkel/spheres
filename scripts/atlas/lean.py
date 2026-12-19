@@ -226,6 +226,12 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
         elif ctx.sphere:
             out += f"; completed at {p}: the cell is the homotopy of a {p}-completion of the sphere, and the statement holds for every one"
+        elif kind == "completion" and ctx.tensor:
+            out += (
+                f"; completed at {p}, in the narrow reading: cell and value are tensored with ℤ_[{p}], stated only for a"
+                f" value that is a finite {p}-group, so the statement is the {p}-primary part, not a completion of the"
+                " sheaf (decision 32)"
+            )
         elif kind == "completion":
             out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
         elif ctx.tensor:
