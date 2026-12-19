@@ -59,6 +59,10 @@ objects of a class of maps, `IsReflection` for `Q := W.isLocal`.
   of a union of classes if and only if it is in the orthogonal of each.**
 * `ObjectProperty.complete_eq_rightOrthogonal`: in a category with zero morphisms `complete P` is
   the right orthogonal of `P`.
+* `ObjectProperty.complete_obj_of_adjunction`: **a right adjoint whose left adjoint maps `P` into
+  `P'` maps the orthogonal of `P'` into the orthogonal of `P`.** With `IsReflection.desc` it gives
+  the map from the completion of an object into the right adjoint of a complete object, as a
+  realization of a completed sphere needs.
 
 ## What is used from Mathlib, and what does not fit
 
@@ -281,6 +285,14 @@ instance : P.complete.IsClosedUnderIsomorphisms where
   of_iso e h _ hZ :=
     have := h hZ
     ⟨fun f g ↦ (cancel_mono e.inv).1 (Subsingleton.elim (f ≫ e.inv) (g ≫ e.inv))⟩
+
+/-- **A right adjoint whose left adjoint maps `P` into `P'` maps the orthogonal of `P'` into the
+orthogonal of `P`**: maps `Z ⟶ R E` are maps `L Z ⟶ E`. -/
+lemma complete_obj_of_adjunction {D : Type*} [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
+    {P' : ObjectProperty D} (hP : ∀ ⦃Z : C⦄, P Z → P' (L.obj Z)) {E : D} (hE : P'.complete E) :
+    P.complete (R.obj E) := fun Z hZ ↦
+  have := hE (hP hZ)
+  (adj.homEquiv Z E).symm.subsingleton
 
 /-- In a category with zero morphisms the `P`-complete objects are the right orthogonal of `P`:
 the objects to which every morphism from an object satisfying `P` is zero. -/
