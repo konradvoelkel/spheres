@@ -3,6 +3,22 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the fifth packages of wave 3: π₅(G₂), π₅(S³) reduced to one statement; the site's marks from `lean/proved.txt`
+
+142 proved (140), 3,452 statements, 31 items without a statement, 5 open values counted apart.
+
+- **$\pi_5(G_2) = 0$ (L).** $G_2$ acts on $\operatorname{Im}\mathbb{O} \cong \mathbb{R}^7$ through $SO(7)$, so its fibre sequence maps to
+  $SO(6) \to SO(7) \to S^6$; since $\pi_5(SO(7)) = 0$ the boundary onto $\pi_5(SU(3))$ is onto. Two cells more.
+- **The second stem, the assembly (C).** $\pi_5(S^3) \neq 0$ follows from one statement, $H_6(Y; \mathbb{F}_2) = 0$ for the 3-connected cover
+  $Y$ of $S^3$; that statement, 800 to 1,500 lines, is what is left of route (a).
+- **The frame's pointed layer (K4).** Base points and the pointed fibrant replacement, the motivic and the $C_2$-spaces as instances.
+- **$\mathbb{G}_m^{\wedge q}$ (M3).** A design page for V4 and V5; $S^{q,q} \cong \mathbb{G}_m^{\wedge q}$ with its vertices described; its local
+  model as a pointed presheaf.
+- **Step 1 of Whitehead's stable $J$ (G1).** Three steps are left; the rules of $J$ also need Adams' theorem.
+- **The site's marks "proved in Lean" come from `lean/proved.txt`.** They came from the untracked `build/lean-audit.json`, so a build without
+  it, or with a stale one, drew another site and failed the check of the preview images. The tracked list is checked against `#print axioms` by
+  every Lean build; an audit is now only compared with it.
+
 ## 2026-12-19 — Lean: the fourth packages of wave 3: π₁ to π₄ of G₂, the Jacobi identity of 𝔢₈, one frame of presheaves
 
 140 proved (134), 3,452 statements, 31 items without a statement, 5 open values counted apart.
