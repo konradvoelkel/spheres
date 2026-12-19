@@ -322,6 +322,10 @@ Everything else is independent.
   the fibre conditions, the CW model, (a2') remain, 700 to 1,300 lines); lane E the lift and the splitting for every odd `k`; lane G two new
   statements (M2 in the narrow reading); lane K the map from `etaPeriodicPi` to the colimit along `η` (not yet an isomorphism) and the design
   of K4. 134 proved, 3,450 statements, 32 without one. The next step of each lane is at the end of its note (`wave-2-lane-*.md`).
+  **Resumed the same day, at Konrad's word** (questions go to the integrating session, no sessions of their own): lane L `SO(4)`, `SO(8)` as
+  instances of the splitting, then `G₂` on `S⁶` as an orbit map; lane C (a2) for several cells and the fibre conditions; lane E the weight-`4j`
+  splitting on the torsion hypothesis alone, then U2 for the equivariant area; lane G the terms at `(2, η)`; lane K the isomorphism of the
+  `η`-periodic comparison by cofinality.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
