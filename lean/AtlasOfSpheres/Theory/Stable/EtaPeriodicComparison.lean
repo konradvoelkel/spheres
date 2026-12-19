@@ -181,8 +181,8 @@ lemma stablePi.ιAt_motivicSuspension (E : MotSpectrumOn S) (s w : ℤ) {i M d v
   have h := colimit.w (E.piSequence (stablePiStart s w) (stablePiDegree s w)
     (stablePiWeight s w) ⋙ abSheafifyFunctor S) (homOfLE (i.le_add_right 1))
   rw [Functor.comp_map, hσ] at h
-  unfold stablePi.ιAt stablePi.ι
-  rw [← h]
+  unfold stablePi.ιAt stablePi.ι SequentialSpectrum.HomotopyData.stablePi.ι
+  refine Eq.trans ?_ (congrArg (_ ≫ ·) h)
   exact ((Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _)
     (((abSheafifyFunctor S).map_comp _ _).symm.trans <| (congrArg (abSheafifyFunctor S).map
       (E.piCast_motivicSuspension hM.symm hd.symm hv.symm)).trans

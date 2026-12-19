@@ -5,11 +5,16 @@ import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
 import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Cell
 import TauCeti.AlgebraicTopology.Singular.Cubical.Based.Retraction
+import TauCeti.AlgebraicTopology.Homotopy.Relative.Skeleton
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.Topology.PathSpace.Moore.Between.Append
 import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
+import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
+import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConnectedMap
+import TauCeti.Topology.PathSpace.Moore.From.Map
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
+import AtlasOfSpheres.Theory.Foundations.ConnectedCW
 
 /-!
 # The kernel of the homology suspension and the boundary loops of cells
@@ -59,10 +64,16 @@ the products `z · y_j`, `z ∈ H_{m+1}(Ω_b X)`: the exactness at the middle of
 `⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)`, the first unstable homology of a loop space.
 
 The fibre conditions hold for `X` `(m + 1)`-connected (`fibre_conditions`): each fibre is homotopy
-equivalent to `Ω_b X`, and Hurewicz's theorem applies.
+equivalent to `Ω_b X`, and Hurewicz's theorem applies. A CW complex whose `(m + 1)`-skeleton is `b`
+is `(m + 1)`-connected (`subsingleton_homotopyGroup_of_skeletonLT_eq`, from TauCeti's
+`surjective_homotopyGroupMap_skeletonLT`).
 
-Not here: that a CW complex with `(m + 1)`-skeleton `b` is `(m + 1)`-connected (cellular
-approximation), and the passage from a CW model to an arbitrary space.
+For an arbitrary `(m + 1)`-connected space `X` (`exists_mem_boundaryLoopProducts`), take a CW
+approximation `W → X` with `(m + 1)`-skeleton a point (`AtlasOfSpheres.ConnectedCW`): the hypothesis
+on `(P_w W, Ω_w W)` holds for the characteristic cubes of the cells of `W`, and it passes to `X` for
+their images (`mem_span_of_isWeakHomotopyEquivalence`), since a weak homotopy equivalence induces
+isomorphisms `H(P_w W, Ω_w W) ≅ H(P_b X, Ω_b X)` and `H(W, w) ≅ H(X, b)`
+(`TauCeti.TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence`).
 
 ## Main definitions
 
@@ -70,6 +81,8 @@ approximation), and the passage from a CW model to an arbitrary space.
 * `AtlasOfSpheres.SuspensionKernel.loopTriple`: the triple `(P_b X, P_b X|_A, Ω_b X)`.
 * `AtlasOfSpheres.SuspensionKernel.cellsToInner`: the pullback over the disks of the
   `(m + 2)`-cells, relative to the spheres, mapped to `(P_b X|_{X^{(m+2)}}, Ω_b X)`.
+* `AtlasOfSpheres.SuspensionKernel.loopPairMap`, `AtlasOfSpheres.SuspensionKernel.pullbackPairMap`:
+  the maps of pairs induced by a based map `W → X`.
 
 ## Main results
 
@@ -83,8 +96,14 @@ approximation), and the passage from a CW model to an arbitrary space.
 * `AtlasOfSpheres.SuspensionKernel.injective_outerEndpoint`: the second fact above the cells.
 * `AtlasOfSpheres.SuspensionKernel.fibre_conditions`: the fibres of the end point of an
   `(m + 1)`-connected space.
+* `AtlasOfSpheres.SuspensionKernel.subsingleton_homotopyGroup_of_skeletonLT_eq`: a CW complex
+  with `(m + 1)`-skeleton a point is `(m + 1)`-connected.
 * `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_relCWComplex`: the kernel of the
   homology suspension of a CW complex with its first cells in dimension `m + 2`.
+* `AtlasOfSpheres.SuspensionKernel.mem_span_of_isWeakHomotopyEquivalence`: the hypothesis on
+  `(P_b X, Ω_b X)` passes along a weak homotopy equivalence.
+* `AtlasOfSpheres.SuspensionKernel.exists_mem_boundaryLoopProducts`: the kernel of the homology
+  suspension of an `(m + 1)`-connected space.
 
 ## References
 
@@ -619,13 +638,49 @@ theorem fibre_conditions {m : ℕ} (hX : ∀ k < m + 1 + 1, Subsingleton (Homoto
 
 end Fibres
 
+/-! ### The connectivity of a CW complex with a trivial skeleton -/
+
+/-- **A CW complex whose `(m + 1)`-skeleton is a point `b` is `(m + 1)`-connected** (Hatcher,
+Corollary 4.12): `πₖ({b}) ⟶ πₖ(X)` is onto for `k ≤ m + 1`
+(`TauCeti.surjective_homotopyGroupMap_skeletonLT`). -/
+theorem subsingleton_homotopyGroup_of_skeletonLT_eq {X : Type} [TopologicalSpace X] [T2Space X]
+    {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
+    (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
+    (k : ℕ) (hk : k < m + 1 + 1) : Subsingleton (HomotopyGroup (Fin k) X b) := by
+  have hA : (skeletonLT (univ : Set X) (((m + 1 : ℕ) : ℕ∞) + 1) : Set X) = {b} := by
+    rw [← hskel]; push_cast; rfl
+  have h : Subsingleton (HomotopyGroup (Fin k) (univ : Set X) ⟨b, mem_univ b⟩) :=
+    (surjective_homotopyGroupMap_skeletonLT (N := Fin k) (by simp; omega) hA
+      (subset_univ _) ⟨b, rfl⟩).subsingleton
+  exact (HomotopyGroup.equivOfHomotopyEquiv (Homeomorph.Set.univ X).toHomotopyEquiv
+    ⟨b, mem_univ b⟩).symm.subsingleton
+
 /-! ### A CW complex with its first cells in dimension `m + 2` -/
+
+/-- **The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` for a CW
+complex** whose `(m + 1)`-skeleton is `b`: in degree `q + m + 2`, `q ≤ m + 1`, every class of
+`H(P_b X, Ω_b X)` that the end point kills lies in the span of the classes from the pullbacks over
+the characteristic cubes of the `(m + 2)`-cells. -/
+theorem mem_span_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
+    {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
+    (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
+    (k : Type) [CommRing k] (q : ℕ) (hq : q < m + 1 + 1)
+    (x : ((MoorePathFrom.loopPair X b).cubicalChainComplex k).homology (q + (m + 1 + 1)))
+    (hx : (homologyMap (TopPair.cubicalChainComplexMap k (MoorePathFrom.endpointPairHom X b))
+      (q + (m + 1 + 1))).hom x = 0) :
+    x ∈ Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
+      (MoorePathPullback.toPathFromLoopPair (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd)))
+        (q + (m + 1 + 1))).hom) := by
+  have hX := subsingleton_homotopyGroup_of_skeletonLT_eq hskel
+  exact mem_of_endpointPairHom_eq_zero X b k (skel univ m) (mem_skel hskel) _ _
+    (homologyMap_innerToTotal_mem_span hskel k _)
+    (injective_outerEndpoint (mem_skel hskel) k (fun x ↦ (fibre_conditions hX x k).1)
+      (fun x ↦ (fibre_conditions hX x k).2) q hq) x hx
 
 /-- **The kernel of the homology suspension of a CW complex (Serre).** Let `X` be a CW complex
 relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
 `(m + 2)`-cells, cubes of Moore paths `τ_j` from `b` to the points of `f_j`, and boundary loops
-`y_j`. Suppose `X` is `(m + 1)`-connected (`πₖ(X, b)` trivial for `k ≤ m + 1`; this follows from
-the cell structure by cellular approximation, not proved here). Then for `q ≤ m + 1`, every class
+`y_j`. Then for `q ≤ m + 1`, every class
 `ξ` of `H_{q+m+1}(Ω_b X)` whose homology suspension in `H_{q+m+2}(X, b)` vanishes lies in the span
 of the products `z · y_j`, `z` of degree `q`. For `q = m + 1` this is exactness of
 `⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)` at the middle, the first map
@@ -633,7 +688,6 @@ of the products `z · y_j`, `z` of degree `q`. For `q = m + 1` this is exactness
 theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
     {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
     (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
-    (hX : ∀ k < m + 1 + 1, Subsingleton (HomotopyGroup (Fin k) X b))
     (k : Type) [CommRing k] (q : ℕ) (hq : q < m + 1 + 1)
     (τ : cell (univ : Set X) (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
     (h₀ : ∀ j d, (τ j d).source = b)
@@ -642,8 +696,176 @@ theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X]
       (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)))
     (hξ : (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0) :
     ξ ∈ boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q :=
-  mem_boundaryLoopProducts_of_cells hskel k q τ h₀ h₁
-    (injective_outerEndpoint (mem_skel hskel) k (fun x ↦ (fibre_conditions hX x k).1)
-      (fun x ↦ (fibre_conditions hX x k).2) q hq) ξ hξ
+  mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero _ τ h₀ h₁ k q
+    (mem_span_of_relCWComplex hskel k q hq) ξ hξ
+
+/-! ### Along a weak homotopy equivalence -/
+
+section Transfer
+
+variable {W X : Type} [TopologicalSpace W] [TopologicalSpace X] {w : W} {b : X} (φ : C(W, X))
+  (hφ : φ w = b)
+
+/-- A based map `φ` induces a map of pairs `(P_w W, Ω_w W) ⟶ (P_b X, Ω_b X)`. -/
+def loopPairMap : MoorePathFrom.loopPair W w ⟶ MoorePathFrom.loopPair X b :=
+  TopPair.ofHom (TopCat.ofHom (MoorePathFrom.map φ hφ))
+    (TopCat.ofHom (MooreLoopSpace.map φ hφ).toContinuousMap) (by ext; rfl)
+
+/-- A based map `φ` as a map of pairs `(W, w) ⟶ (X, b)`. -/
+def pointPairMap :
+    TopPair.ofSubset ({w} : Set (TopCat.of W)) ⟶ TopPair.ofSubset ({b} : Set (TopCat.of X)) :=
+  TopPair.ofSubsetMap (TopCat.ofHom φ) (by rintro _ rfl; exact hφ)
+
+theorem loopPairMap_comp_endpointPairHom :
+    loopPairMap φ hφ ≫ MoorePathFrom.endpointPairHom X b =
+      MoorePathFrom.endpointPairHom W w ≫ pointPairMap φ hφ :=
+  TopPair.hom_ext_of_fst _ rfl
+
+/-- If `φ` is a weak homotopy equivalence, `(P_w W, Ω_w W) ⟶ (P_b X, Ω_b X)` is an isomorphism on
+homology: both path spaces are contractible, and `Ω φ` is a weak homotopy equivalence. -/
+theorem isIso_loopPairMap (he : φ.IsWeakHomotopyEquivalence) (k : Type) [CommRing k] (n : ℕ) :
+    IsIso (homologyMap (TopPair.cubicalChainComplexMap k (loopPairMap φ hφ)) n) := by
+  have : IsIso (TopPair.singularHomologyMap (loopPairMap φ hφ) (ModuleCat.of k k) n) :=
+    TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence _
+      (ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace _)
+      (he.mooreLoopSpaceMap hφ) _ n
+  exact TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso _ n
+
+/-- If `φ` is a weak homotopy equivalence, `(W, w) ⟶ (X, b)` is injective on homology. -/
+theorem injective_pointPairMap (he : φ.IsWeakHomotopyEquivalence) (k : Type) [CommRing k]
+    (n : ℕ) :
+    Function.Injective
+      (homologyMap (TopPair.cubicalChainComplexMap k (pointPairMap φ hφ)) n).hom := by
+  have : IsIso (TopPair.singularHomologyMap (pointPairMap φ hφ) (ModuleCat.of k k) n) :=
+    TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence _ he
+      (ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace
+        (X := ({w} : Set (TopCat.of W))) (Y := ({b} : Set (TopCat.of X))) _) _ n
+  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (pointPairMap φ hφ) n
+  exact (ConcreteCategory.bijective_of_isIso _).1
+
+variable {m : ℕ} {J : Type*} {f : J → C(Fin (m + 1) → I, W)}
+  (hf : ∀ j, ∀ d ∈ Cube.boundary (Fin (m + 1)), f j d = w)
+
+/-- The map of the pullbacks of the path fibrations over a cube `g` of `W` and over `φ ∘ g`. -/
+def pullbackMap (g : C(Fin (m + 1) → I, W)) :
+    C(MoorePathPullback g w, MoorePathPullback (φ.comp g) b) :=
+  ⟨fun x ↦ ⟨(x.val.1, MoorePathFrom.map φ hφ x.val.2),
+      (congrArg MoorePath.target (MoorePathFrom.toMoorePath_map φ hφ x.val.2)).trans
+        ((MoorePath.target_map φ _).trans (congrArg φ x.property))⟩,
+    ((continuous_fst.comp continuous_subtypeVal).prodMk ((MoorePathFrom.map φ hφ).continuous.comp
+      (continuous_snd.comp continuous_subtypeVal))).subtype_mk _⟩
+
+/-- The map of the pullbacks as a map of pairs, relative to the parts over the boundary. -/
+def pullbackPairMap (g : C(Fin (m + 1) → I, W)) :
+    TopPair.ofSubset (X := TopCat.of (MoorePathPullback g w))
+        (MoorePathPullback.proj g w ⁻¹' Cube.boundary (Fin (m + 1))) ⟶
+      TopPair.ofSubset (X := TopCat.of (MoorePathPullback (φ.comp g) b))
+        (MoorePathPullback.proj (φ.comp g) b ⁻¹' Cube.boundary (Fin (m + 1))) :=
+  TopPair.ofSubsetMap (TopCat.ofHom (pullbackMap φ hφ g)) fun _ hx ↦ hx
+
+theorem toPathFromLoopPair_comp_loopPairMap (j : J) :
+    MoorePathPullback.toPathFromLoopPair (hf j) ≫ loopPairMap φ hφ =
+      pullbackPairMap φ hφ (f j) ≫
+        MoorePathPullback.toPathFromLoopPair (fun d hd ↦ (congrArg φ (hf j d hd)).trans hφ) :=
+  TopPair.hom_ext_of_fst _ rfl
+
+/-- **The hypothesis of `mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero` passes
+along a weak homotopy equivalence** `φ : W → X`: if the classes of `Hₙ(P_w W, Ω_w W)` killed by
+the end point lie in the span of the classes from the pullbacks over cubes `f_j` of `W`, the same
+holds in `X` for the cubes `φ ∘ f_j`. -/
+theorem mem_span_of_isWeakHomotopyEquivalence (he : φ.IsWeakHomotopyEquivalence) (k : Type)
+    [CommRing k] (n : ℕ)
+    (hW : ∀ x : ((MoorePathFrom.loopPair W w).cubicalChainComplex k).homology n,
+      (homologyMap (TopPair.cubicalChainComplexMap k (MoorePathFrom.endpointPairHom W w)) n).hom
+        x = 0 →
+      x ∈ Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
+        (MoorePathPullback.toPathFromLoopPair (hf j))) n).hom))
+    (x : ((MoorePathFrom.loopPair X b).cubicalChainComplex k).homology n)
+    (hx : (homologyMap (TopPair.cubicalChainComplexMap k (MoorePathFrom.endpointPairHom X b))
+      n).hom x = 0) :
+    x ∈ Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
+      (MoorePathPullback.toPathFromLoopPair (f := φ.comp (f j))
+        (fun d hd ↦ (congrArg φ (hf j d hd)).trans hφ))) n).hom) := by
+  have := isIso_loopPairMap φ hφ he k n
+  obtain ⟨x, rfl⟩ := (ConcreteCategory.bijective_of_isIso
+    (homologyMap (TopPair.cubicalChainComplexMap k (loopPairMap φ hφ)) n)).2 x
+  have hsq := congrArg (fun ψ ↦ (homologyMap (TopPair.cubicalChainComplexMap k ψ) n).hom x)
+    (loopPairMap_comp_endpointPairHom φ hφ)
+  simp only [TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.comp_apply] at hsq
+  have hx' := hW x (injective_pointPairMap φ hφ he k n (by rw [map_zero, ← hsq]; exact hx))
+  refine (Submodule.span_le (p := (Submodule.span k _).comap
+    (homologyMap (TopPair.cubicalChainComplexMap k (loopPairMap φ hφ)) n).hom)).2
+      (fun y hy ↦ ?_) hx'
+  obtain ⟨j, y, rfl⟩ := Set.mem_iUnion.1 hy
+  have h := congrArg (fun ψ ↦ (homologyMap (TopPair.cubicalChainComplexMap k ψ) n).hom y)
+    (toPathFromLoopPair_comp_loopPairMap φ hφ hf j)
+  simp only [TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.comp_apply] at h
+  exact Submodule.subset_span (Set.mem_iUnion.2 ⟨j, _, h.symm⟩)
+
+end Transfer
+
+/-! ### An `(m + 1)`-connected space -/
+
+/-- **The kernel of the homology suspension of an `(m + 1)`-connected space (Serre).** Let `X` be
+`(m + 1)`-connected at `b` (`πₖ(X, b)` trivial for `k ≤ m + 1`). There are cubes
+`f_j : I^{m+2} → X` sending the boundary to `b`, with cubes of Moore paths `τ_j` from `b` to the
+points of `f_j` (boundary loops `y_j`), such that for `q ≤ m + 1` every class `ξ` of
+`H_{q+m+1}(Ω_b X)` whose homology suspension in `H_{q+m+2}(X, b)` vanishes lies in the span of the
+products `z · y_j`, `z` of degree `q`. The cubes are the images of the characteristic cubes of the
+`(m + 2)`-cells of a CW approximation `W → X` with `(m + 1)`-skeleton a point
+(`AtlasOfSpheres.ConnectedCW`), and the statement for `W`
+(`mem_span_of_relCWComplex`) passes to `X` along the weak homotopy equivalence
+(`mem_span_of_isWeakHomotopyEquivalence`). -/
+theorem exists_mem_boundaryLoopProducts {X : Type} [TopologicalSpace X] {b : X} {m : ℕ}
+    (hX : ∀ k < m + 1 + 1, Subsingleton (HomotopyGroup (Fin k) X b)) (k : Type) [CommRing k] :
+    ∃ (J : Type) (f : J → C(Fin (m + 1 + 1) → I, X))
+      (hf : ∀ j, ∀ d ∈ Cube.boundary (Fin (m + 1 + 1)), f j d = b)
+      (τ : J → C(Fin (m + 1 + 1) → I, MoorePath X)) (h₀ : ∀ j d, (τ j d).source = b)
+      (h₁ : ∀ j d, (τ j d).target = f j d),
+      ∀ q < m + 1 + 1, ∀ ξ : ((normalizedCubicalChainComplex k).obj
+        (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)),
+        (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0 →
+          ξ ∈ boundaryLoopProducts hf τ h₀ h₁ k q := by
+  have : PathConnectedSpace X :=
+    (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero b).2 (hX 0 (by omega))
+  let Z : TopCat := TopCat.of PUnit
+  let f₀ : Z ⟶ TopCat.of X := TopCat.ofHom (ContinuousMap.const _ b)
+  let z : Z := PUnit.unit
+  have hb : ∀ j < m, Function.Bijective
+      (HomotopyGroup.map (N := Fin (j + 1)) (x := z) f₀.hom rfl) := fun j hj ↦ by
+    have : Subsingleton (HomotopyGroup (Fin (j + 1)) X (f₀ z)) := hX (j + 1) (by omega)
+    exact ⟨fun _ _ _ ↦ Subsingleton.elim _ _, Function.surjective_to_subsingleton _⟩
+  have hs : Function.Surjective (HomotopyGroup.map (N := Fin (m + 1)) (x := z) f₀.hom rfl) := by
+    have : Subsingleton (HomotopyGroup (Fin (m + 1)) X (f₀ z)) := hX (m + 1) (by omega)
+    exact Function.surjective_to_subsingleton _
+  let W := ConnectedCW.space f₀ z m
+  let g := ConnectedCW.map f₀ z m
+  have he : g.hom.IsWeakHomotopyEquivalence :=
+    ConnectedCW.map_isWeakHomotopyEquivalence f₀ z m hb hs
+  let w := ConnectedCW.incl f₀ z m z
+  have hgw : g w = b := ConcreteCategory.congr_hom (ConnectedCW.incl_comp_map f₀ z m) z
+  let c := ConnectedCW.relativeCWComplex f₀ z m
+  let _ := c.toRelCWComplex
+  have hskel : (skeletonLT (univ : Set W) ((m + 1 + 1 : ℕ) : ℕ∞) : Set W) = {w} := by
+    rw [c.skeletonLT_toRelCWComplex_eq_range fun k hk ↦
+      ConnectedCW.isEmpty_attachCells f₀ z m k (by omega)]
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩; rfl
+    · rintro rfl; exact ⟨z, rfl⟩
+  let γ : ∀ j : cell (univ : Set W) (m + 1 + 1), MoorePathBetween W w (map (m + 1 + 1) j 0) :=
+    fun j ↦
+      let p := PathConnectedSpace.somePath w (map (C := (univ : Set W)) (m + 1 + 1) j 0)
+      ⟨p.toMoorePath, p.source_toMoorePath, p.target_toMoorePath⟩
+  refine ⟨cell (univ : Set W) (m + 1 + 1), fun j ↦ g.hom.comp (TauCeti.cellCube (univ : Set W) _ j),
+    fun j d hd ↦ (congrArg g (cellCube_of_mem_boundary hskel j hd)).trans hgw,
+    fun j ↦ ⟨fun d ↦ (cellCubeRadialPaths γ j d).map g.hom,
+      (MoorePath.continuous_map g.hom).comp (cellCubeRadialPaths γ j).continuous⟩,
+    fun j d ↦ by simp [MoorePath.source_map, hgw], fun j d ↦ by simp [MoorePath.target_map], ?_⟩
+  intro q hq ξ hξ
+  exact mem_boundaryLoopProducts_of_cubicalHomologySuspension_eq_zero _ _ _ _ k q
+    (mem_span_of_isWeakHomotopyEquivalence g.hom hgw
+      (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) he k _
+      (mem_span_of_relCWComplex hskel k q hq)) ξ hξ
 
 end AtlasOfSpheres.SuspensionKernel

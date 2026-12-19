@@ -49,6 +49,9 @@ LONG_LINE = 100
 LINT_OPTIONS = (
     "-Dweak.linter.mathlibStandardSet=true",
     "-Dweak.linter.flexible=true",
+    # off (Konrad, 2026-12-19): mathlib's copyright-header check ("Copyright too short!") is not debt here; the
+    # files carry no mathlib copyright block until something goes upstream (research/lean-upstream.md)
+    "-Dweak.linter.style.header=false",
 )
 FLEXIBLE = "linter.flexible"
 

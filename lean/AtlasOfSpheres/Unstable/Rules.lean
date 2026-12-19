@@ -31,14 +31,24 @@ theorem morel_vanishing (k : Type*) [Field k] [PerfectField k] (p q a b : ℤ) (
   sorry
 -- ATLAS-STUB-END: morel_vanishing
 
--- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight.a_ge_b_plus_2  sha256:1f06b7111db97e5c
+-- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight.a_ge_b_plus_2  sha256:27a9b6fa6a3bfd1c
 /-- Atlas vanishing rule `afh_rational_vanishing_above_weight`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$.
 Status proved; verification citation_checked; base perfect field k (requires: nonreal).
-Value: 0. Stated for a ≥ b + 2 only, where the cells are sheaves of abelian groups; a = b and a = b + 1 (`afh_rational_vanishing_above_weight.a_le_b_plus_1`) have no statement. See https://spheres.konradvoelkel.com/motivic-unstable/r/afh_rational_vanishing_above_weight/ -/
+Value: 0. Stated for a ≥ b + 2 only, where the cells are sheaves of abelian groups; a = b + 1 is stated as `afh_rational_vanishing_above_weight.a_eq_b_plus_1`; a = b (`afh_rational_vanishing_above_weight.a_eq_b`) has no statement. See https://spheres.konradvoelkel.com/motivic-unstable/r/afh_rational_vanishing_above_weight/ -/
 theorem afh_rational_vanishing_above_weight.a_ge_b_plus_2 (k : Type*) [Field k] [PerfectField k] (hnonreal : ¬ IsFormallyReal k) (p q a b : ℤ) (h : (p = (2 * q) - 1 ∧ q ≥ 1 ∧ b > q) ∧ a ≥ b + 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) ℚ) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afh_rational_vanishing_above_weight.a_ge_b_plus_2
+
+-- ATLAS-STUB-BEGIN: afh_rational_vanishing_above_weight.a_eq_b_plus_1  sha256:4e8daee79f7d7a84
+/-- Atlas vanishing rule `afh_rational_vanishing_above_weight`: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$.
+Status proved; verification citation_checked; base perfect field k (requires: nonreal).
+Value: 0. Stated for a = b + 1 only, where the cells are sheaves of groups, and rationally 0 is read as locally torsion (decision 36); a ≥ b + 2 is stated as `afh_rational_vanishing_above_weight.a_ge_b_plus_2`; a = b (`afh_rational_vanishing_above_weight.a_eq_b`) has no statement. See https://spheres.konradvoelkel.com/motivic-unstable/r/afh_rational_vanishing_above_weight/ -/
+theorem afh_rational_vanishing_above_weight.a_eq_b_plus_1 (k : Type*) [Field k] [PerfectField k] (hnonreal : ¬ IsFormallyReal k) (p q a b : ℤ) (h : (p = (2 * q) - 1 ∧ q ≥ 1 ∧ b > q) ∧ a = b + 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    GrpSheaf.IsLocallyTorsion (UnstablePiGrp k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afh_rational_vanishing_above_weight.a_eq_b_plus_1
 
 end AtlasOfSpheres.Unstable
