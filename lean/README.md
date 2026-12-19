@@ -312,6 +312,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `MotivicSpace.lean` | Motivic spaces and motivic spheres |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
+| `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
@@ -320,6 +321,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
 | `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
 | `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
+| `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs, and of the loops with a homotopy fibre: `hofib (Map_*(K, f)) ⟶ Map_*(K, hofib f)` |
 | `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |
 | `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |

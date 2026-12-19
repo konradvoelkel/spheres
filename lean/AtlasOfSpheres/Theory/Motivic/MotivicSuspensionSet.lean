@@ -41,15 +41,11 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
 
 ## Not formalized
 
-The simplicial suspension `π_{n+w,w}(E) ⟶ π_{n+1+w,w}(S¹ ∧ E)` in degree `n = 0`, and with it the
-stabilization and the realizations out of a sheaf of sets. Of the two things it needs, the first
-is now proved: `π_0(Map_*(S¹, K)) ≃ π_1(K)` for a pointed Kan complex `K`, naturally in `K`
-(`PtSSet.loopPiZeroEquiv`, `PtSSet.loopPiZero_natural`, `PointedLoopsZero.lean`). The second is
-not in the library:
-
-* a map `hofib ((Ω W)(𝔾ₘ × -) ⟶ Ω W) ⟶ Ω hofib (W(𝔾ₘ × -) ⟶ W)` of pointed spaces, which exchanges
-  the simplicial loops with the paths of the homotopy fibre. In positive degree the kernel formula
-  `gmLoopSpacePiIso` stands in for it; `π_0` has no kernel formula.
+The simplicial suspension in degree `n = 0` is in `MotivicSuspensionSetZero.lean`
+(`circleSuspensionSetZeroSheaf`), through the exchange of the loops with the homotopy fibre
+(`PointedLoopsExchange.lean`) and `π_0(Map_*(S¹, K)) ≃ π_1(K)` (`PointedLoopsZero.lean`). Its
+agreement with the suspension of the groups in positive degree, and the stabilization and the
+realizations out of a sheaf of sets, are not formalized.
 
 ## Generality
 

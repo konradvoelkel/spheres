@@ -88,6 +88,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicFibrant
 import AtlasOfSpheres.Theory.Motivic.PointedPaths
 import AtlasOfSpheres.Theory.Motivic.PointedLoops
 import AtlasOfSpheres.Theory.Motivic.PointedLoopsZero
+import AtlasOfSpheres.Theory.Motivic.PointedLoopsExchange
 import AtlasOfSpheres.Theory.Motivic.MotivicCotensor
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
 import AtlasOfSpheres.Theory.Motivic.MotivicLoops
@@ -184,6 +185,7 @@ import AtlasOfSpheres.Theory.MilnorWitt.MilnorPointwise
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
+import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSetZero
 import AtlasOfSpheres.Theory.Stable.MotivicSpectrum
 import AtlasOfSpheres.Theory.Motivic.MappingPath
 import AtlasOfSpheres.Theory.Motivic.MappingObject
