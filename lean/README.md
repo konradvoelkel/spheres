@@ -292,6 +292,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `GmSmash.lean` | The smash powers `𝔾ₘ^{∧q}`: discrete, the sphere `S^{q,q}`, vertices the classes of `q`-tuples of units (the base point when an entry is `1`); the first step of V4 |
 | `OneLocus.lean` | The locus where a function is locally `1`: open, pulled back, multiplicative; clopen on a scheme smooth over a field (open irreducible components, TauCeti) |
 | `GmSmashModel.lean` | The local model `Q_q` of `𝔾ₘ^{∧q}` (V4, step 1): tuples of units taken component by component, a presheaf of sets with base point, and the section of a tuple of units |
+| `GmSmashSheaf.lean` | `Q_q` is a Nisnevich sheaf (V4, step 1): a point on the empty scheme, pullback squares from distinguished squares; clopens and units glue, open maps pull the locus back exactly |
 | `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
