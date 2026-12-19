@@ -1236,9 +1236,13 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   statement stay: a completed value in which a symbol stands alone, the completed map rules (those after a completion at $\ell$
   and $\eta$ too: their target, the completed $C_2$-equivariant stem, has no Lean definition), a value other than 0 completed at
   $\ell$ and $\eta$ ($\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$); and the
-  rationalization of a sheaf of sets or of groups. A localized vanishing rule of the unstable motivic atlas whose range also has
-  such cells is stated where the cells are sheaves of abelian groups ($a\geq b+2$), under the key `ID.a_ge_b_plus_2`, and the cells
-  $a=b$, $a=b+1$ stay without a statement (`ID.a_le_b_plus_1`), as the cells of a table (2026-12-19). An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
+  rationalization of a sheaf of sets, and of a sheaf of groups with a value other than 0. "Rationally 0" on a sheaf of groups
+  is read as `GrpSheaf.IsLocallyTorsion`, every section locally of finite order (decision 36 of `research/lean-track-plan.md`,
+  Konrad, 2026-12-19: the present reading until a rationalization of sheaves of groups exists; on abelian sheaves it is
+  $F\otimes\mathbb{Q}=0$, proved in `LocallyTorsion.lean`). A localized vanishing rule of the unstable motivic atlas whose range
+  also has such cells is stated where the cells are sheaves of abelian groups ($a\geq b+2$, key `ID.a_ge_b_plus_2`) and where they
+  are sheaves of groups ($a=b+1$, key `ID.a_eq_b_plus_1`), and the cells $a=b$ stay without a statement (`ID.a_eq_b`), as the
+  cells of a table (2026-12-19). An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
   (decision 32 of `research/lean-track-plan.md`, 2026-12-19, reversible): `AbSheaf.tensor F ℤ_[p] ≅ AbSheaf.tensor V ℤ_[p]`, and only for a
   value $V$ that is a finite $p$-group. Since $\mathbb{Z}_{(p)}\to\mathbb{Z}_p$ is faithfully flat this says that $F\otimes\mathbb{Z}_{(p)}$,
   the $p$-primary part of a torsion sheaf, is $V$; it says nothing about a completion of $F$ ($F\otimes\mathbb{Z}_p$ is one only for
