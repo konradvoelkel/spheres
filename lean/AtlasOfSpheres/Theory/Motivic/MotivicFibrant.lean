@@ -1,4 +1,5 @@
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
+import AtlasOfSpheres.Theory.Presheaf.SPshFrame
 import AtlasOfSpheres.Theory.Motivic.GmProduct
 import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
@@ -66,6 +67,11 @@ S)`), because simplicial presheaves on an essentially small category are locally
 It gives the functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`),
 where `R X` is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting property against `J`)
 and `X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
+
+Everything from `J` on is the general frame of fibrant simplicial presheaves
+(`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track), with the motivic data
+(`motivicFrame`): the representatives, the generating maps over them and the shift along
+`𝔾ₘ × -`; the names here are kept and are the frame's.
 
 A motivically fibrant presheaf is objectwise a Kan complex (`SPsh.IsMotivicFibrant.kanComplex`): by
 the adjunction, a lift against `F_U Λ ⟶ F_U Δ` is a horn filler in `X(U)`. So the values of `R X`
@@ -321,13 +327,6 @@ def SmallGenIndex.toGenIndex : SmallGenIndex S → GenIndex S
 
 end SPsh
 
-/-- The generating maps over the representatives: horns, which detect the projectively fibrant
-presheaves, and Hirschhorn's horns on the localizing maps (4.2.4 with 3.4.1), which detect the
-local ones; over a small set of representatives (`SPsh.SmallGenIndex`). `motivicJ` adds their
-products with powers of `𝔾ₘ`. -/
-def motivicJBase (S : Scheme.{u}) : MorphismProperty (SPsh S) :=
-  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).hom
-
 /-! ### Closing up under `𝔾ₘ × -`
 
 `Y ↦ Y(𝔾ₘ × -)` (`SPsh.gmShift`) has a left adjoint, the left Kan extension along `𝔾ₘ × -`
@@ -356,10 +355,39 @@ def gmAdjunction (S : Scheme.{u}) : gmLan S ⊣ gmShift S := Functor.lanAdjuncti
 
 instance (S : Scheme.{u}) : (gmShift S).IsRightAdjoint := ⟨_, ⟨gmAdjunction S⟩⟩
 
+end SPsh
+
+/-! ### The motivic frame
+
+The general frame of fibrant simplicial presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37
+of the plan of the Lean track) with the motivic data: the representatives `SmFtSite.Sk S`, the
+generating maps `SPsh.gen` over them, and the shift `Y ↦ Y(𝔾ₘ × -)`. `J`, the small object
+argument, the fibrant replacement and the fibrant presheaves below are the frame's. -/
+
+/-- **The motivic frame**: the generating maps over the representatives and the shift along
+`𝔾ₘ × -`. -/
+abbrev motivicFrame (S : Scheme.{u}) : SPshFrame (SmFtSite S) where
+  Sk := SmFtSite.Sk S
+  sk := SmFtSite.sk S
+  essSurj := inferInstanceAs ((equivSmallModel (SmFtSite S)).inverse.EssSurj)
+  Gen := SPsh.SmallGenIndex S
+  gen i := SPsh.gen i.toGenIndex
+  horn n i U := .horn n i U
+  gen_horn _ _ _ := rfl
+  shiftLeft := SPsh.gmLan S
+  shift := SPsh.gmShift S
+  shiftAdj := SPsh.gmAdjunction S
+
+/-- The generating maps over the representatives: horns, which detect the projectively fibrant
+presheaves, and Hirschhorn's horns on the localizing maps (4.2.4 with 3.4.1), which detect the
+local ones; over a small set of representatives (`SPsh.SmallGenIndex`). `motivicJ` adds their
+products with powers of `𝔾ₘ`. -/
+def motivicJBase (S : Scheme.{u}) : MorphismProperty (SPsh S) := (motivicFrame S).JBase
+
+namespace SPsh
+
 /-- The generating map of an index, extended `k` times along `𝔾ₘ × -`. -/
-def genGm (i : SmallGenIndex S) : ℕ → Arrow (SPsh S)
-  | 0 => gen i.toGenIndex
-  | k + 1 => (gmLan S).mapArrow.obj (genGm i k)
+abbrev genGm (i : SmallGenIndex S) (k : ℕ) : Arrow (SPsh S) := (motivicFrame S).genShift i k
 
 end SPsh
 
@@ -370,26 +398,21 @@ respect to the localizing maps), and their left Kan extensions along the powers 
 which are generating maps over `𝔾ₘ^k × U`. Every map in `J` is a trivial cofibration of the
 motivic model structure, so the small object argument for `J` is a fibrant replacement. `J` is not
 claimed to generate the trivial cofibrations of that model structure. -/
-def motivicJ (S : Scheme.{u}) : MorphismProperty (SPsh S) :=
-  .ofHoms fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.genGm i.1 i.2).hom
+def motivicJ (S : Scheme.{u}) : MorphismProperty (SPsh S) := (motivicFrame S).J
 
 /-- The generating maps over the representatives are in `J`. -/
-lemma motivicJBase_le (S : Scheme.{u}) : motivicJBase S ≤ motivicJ S := by
-  rintro _ _ _ ⟨i⟩
-  exact MorphismProperty.ofHoms.mk (i, 0)
+lemma motivicJBase_le (S : Scheme.{u}) : motivicJBase S ≤ motivicJ S := (motivicFrame S).JBase_le
 
 /-- A map with the right lifting property against `J` has it against the generating maps over
 the representatives. -/
 lemma rlp_motivicJBase {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p) :
     (motivicJBase S).rlp p :=
-  MorphismProperty.antitone_rlp (motivicJBase_le S) _ hp
+  (motivicFrame S).rlp_JBase hp
 
 /-- `p ↦ p(𝔾ₘ × -)` preserves the right lifting property against `J`. -/
 theorem SPsh.rlp_gmShift {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p) :
-    (motivicJ S).rlp ((SPsh.gmShift S).map p) := by
-  rintro _ _ _ ⟨i, k⟩
-  exact ((SPsh.gmAdjunction S).hasLiftingProperty_iff _ p).1
-    (hp _ (MorphismProperty.ofHoms.mk (i, k + 1)))
+    (motivicJ S).rlp ((SPsh.gmShift S).map p) :=
+  (motivicFrame S).rlp_shift hp
 
 /-- Adjoining a disjoint basepoint, objectwise. -/
 def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
@@ -402,15 +425,11 @@ def motivicJPointed (S : Scheme.{u}) : MorphismProperty (MotSpaceFtOn S) :=
 
 /-! ### The small object argument -/
 
-instance : IsLocallyPresentable.{u} SSet.{u} :=
-  inferInstanceAs (IsLocallyPresentable.{u} (SimplexCategoryᵒᵖ ⥤ Type u))
-
 /-- The small object argument applies to `J`: simplicial presheaves on an essentially small
 category are locally presentable, so the domains of the maps of the small set `J` are
 `κ`-presentable for one regular cardinal `κ`. -/
 instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} :=
-  MorphismProperty.hasSmallObjectArgument_ofHoms
-    fun i : SPsh.SmallGenIndex S × ℕ ↦ SPsh.genGm i.1 i.2
+  inferInstanceAs ((motivicFrame S).J.HasSmallObjectArgument.{u})
 
 /-! ### Fibrant replacement -/
 
@@ -418,54 +437,47 @@ namespace SPsh
 
 /-- A simplicial presheaf is motivically fibrant when `X ⟶ *` has the right lifting property
 against `J`. -/
-def IsMotivicFibrant (X : SPsh S) : Prop := (motivicJ S).rlp (terminal.from X)
+def IsMotivicFibrant (X : SPsh S) : Prop := (motivicFrame S).IsFibrant X
 
 /-- `X ↦ (X ⟶ *)`, as a functor to arrows. -/
-def toTerminalArrow (S : Scheme.{u}) : SPsh S ⥤ Arrow (SPsh S) where
-  obj X := Arrow.mk (terminal.from X)
-  map f := Arrow.homMk f (𝟙 _)
+abbrev toTerminalArrow (S : Scheme.{u}) : SPsh S ⥤ Arrow (SPsh S) :=
+  SPshFrame.toTerminalArrow (SmFtSite S)
 
 /-- The functorial factorization of the small object argument for `J`. -/
 def factorization (S : Scheme.{u}) :
     MorphismProperty.FunctorialFactorizationData (motivicJ S).rlp.llp (motivicJ S).rlp :=
-  MorphismProperty.functorialFactorizationData _ _
+  (motivicFrame S).factorization
 
 /-- The motivic fibrant replacement functor: the small object argument for `J`, applied to
 `X ⟶ *`. -/
-def fibrantReplacement (S : Scheme.{u}) : SPsh S ⥤ SPsh S :=
-  toTerminalArrow S ⋙ (factorization S).Z
+def fibrantReplacement (S : Scheme.{u}) : SPsh S ⥤ SPsh S := (motivicFrame S).fibrantReplacement
 
 /-- The map `X ⟶ R X` to the fibrant replacement, natural in `X`. -/
 def toFibrantReplacement (S : Scheme.{u}) : 𝟭 (SPsh S) ⟶ fibrantReplacement S :=
-  Functor.whiskerLeft (toTerminalArrow S) (factorization S).i
+  (motivicFrame S).toFibrantReplacement
 
 /-- The fibrant replacement is motivically fibrant. -/
 theorem isMotivicFibrant_fibrantReplacement (X : SPsh S) :
-    IsMotivicFibrant ((fibrantReplacement S).obj X) := by
-  have h := (factorization S).hp ((toTerminalArrow S).obj X)
-  have e : (factorization S).p.app ((toTerminalArrow S).obj X) =
-      terminal.from ((fibrantReplacement S).obj X) := terminalIsTerminal.hom_ext _ _
-  rwa [e] at h
+    IsMotivicFibrant ((fibrantReplacement S).obj X) :=
+  (motivicFrame S).isFibrant_fibrantReplacement X
 
 /-- `X ⟶ R X` has the left lifting property against every map that has the right lifting
 property against `J`: it is a retract of a transfinite composition of pushouts of coproducts of
 maps in `J`, a trivial cofibration of the motivic model structure. -/
 theorem toFibrantReplacement_mem (X : SPsh S) :
     (motivicJ S).rlp.llp ((toFibrantReplacement S).app X) :=
-  (factorization S).hi ((toTerminalArrow S).obj X)
+  (motivicFrame S).toFibrantReplacement_mem X
 
 /-- A simplicial presheaf is motivically fibrant when its map to some terminal object has the
 right lifting property against `J`. -/
 lemma isMotivicFibrant_iff_of_isTerminal {X T : SPsh S} (f : X ⟶ T) (hT : IsTerminal T) :
     IsMotivicFibrant X ↔ (motivicJ S).rlp f :=
-  (motivicJ S).rlp.arrow_mk_iso_iff
-    (Arrow.isoMk (Iso.refl _) (terminalIsTerminal.uniqueUpToIso hT) (hT.hom_ext _ _))
+  (motivicFrame S).isFibrant_iff_of_isTerminal f hT
 
 /-- `Y(𝔾ₘ × -)` is motivically fibrant when `Y` is. -/
 theorem IsMotivicFibrant.gmShift {Y : SPsh S} (hY : IsMotivicFibrant Y) :
     IsMotivicFibrant ((gmShift S).obj Y) :=
-  (isMotivicFibrant_iff_of_isTerminal _
-    (terminalIsTerminal.isTerminalObj (SPsh.gmShift S) _)).2 (rlp_gmShift hY)
+  SPshFrame.IsFibrant.shift hY
 
 /-! ### Fibrant presheaves are objectwise Kan complexes -/
 
@@ -474,35 +486,18 @@ open HomotopicalAlgebra SSet.modelCategoryQuillen in
 representatives. -/
 lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p)
     (U : SmFtSite.Sk S) :
-    Fibration (p.app (Opposite.op ((SmFtSite.sk S).obj U))) := by
-  refine (fibration_iff _).2 ?_
-  intro A B j hj
-  simp only [J, MorphismProperty.iSup_iff] at hj
-  obtain ⟨n, ⟨i⟩⟩ := hj
-  exact
-    ((evaluationAdjunctionRight SSet.{u}
-      (Opposite.op ((SmFtSite.sk S).obj U))).hasLiftingProperty_iff
-    _ p).1 (hp _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U)))
+    Fibration (p.app (Opposite.op ((SmFtSite.sk S).obj U))) :=
+  (motivicFrame S).fibration_app_sk hp U
 
-open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The values of a motivically fibrant presheaf on the representatives are Kan complexes. -/
 theorem IsMotivicFibrant.kanComplex_sk {X : SPsh S} (hX : IsMotivicFibrant X)
     (U : SmFtSite.Sk S) : SSet.KanComplex (X.obj (Opposite.op ((SmFtSite.sk S).obj U))) :=
-  (HomotopicalAlgebra.isFibrant_iff_of_isTerminal _ (terminalIsTerminal.isTerminalObj
-    ((evaluation _ _).obj (Opposite.op ((SmFtSite.sk S).obj U))) _)).2
-    (fibration_app_sk (rlp_motivicJBase hX) U)
+  SPshFrame.IsFibrant.kanComplex_sk hX U
 
-open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The values of a motivically fibrant presheaf are Kan complexes. -/
 theorem IsMotivicFibrant.kanComplex {X : SPsh S} (hX : IsMotivicFibrant X) (U : SmFtSite S) :
-    SSet.KanComplex (X.obj (Opposite.op U)) := by
-  have h := hX.kanComplex_sk ((equivSmallModel (SmFtSite S)).functor.obj U)
-  let e : X.obj (Opposite.op ((SmFtSite.sk S).obj ((equivSmallModel (SmFtSite S)).functor.obj U))) ≅
-      X.obj (Opposite.op U) := X.mapIso ((equivSmallModel (SmFtSite S)).unitIso.app U).op
-  exact (HomotopicalAlgebra.fibration_iff _).2
-    (((HomotopicalAlgebra.fibrations SSet.{u}).arrow_mk_iso_iff
-      (Arrow.isoMk e (Iso.refl _) (terminalIsTerminal.hom_ext _ _))).1
-      ((HomotopicalAlgebra.fibration_iff _).1 h))
+    SSet.KanComplex (X.obj (Opposite.op U)) :=
+  SPshFrame.IsFibrant.kanComplex hX U
 
 instance (X : SPsh S) (U : SmFtSite S) :
     SSet.KanComplex (((fibrantReplacement S).obj X).obj (Opposite.op U)) :=

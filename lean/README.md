@@ -229,6 +229,17 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
 
+### `Theory/Presheaf/`: The frame of fibrant simplicial presheaves
+
+What the motivic spaces and the $C_2$-spaces have in common (decision 37 of `research/lean-track-plan.md`): simplicial presheaves on a category
+with small representatives, made fibrant by the small object argument for a small set of maps closed under a shift. `motivicFrame` and
+`C2SPsh.frame` are its two instances.
+
+| File | What it is |
+|---|---|
+| `SPshFrame.lean` | A frame for fibrant simplicial presheaves: generating maps with the horns at the representatives, `J` closed under the left adjoint of a shift, the fibrant replacement, fibrant presheaves objectwise Kan and their shifts fibrant |
+| `SPshCotensor.lean` | Cotensors of fibrant simplicial presheaves by simplicial sets: the corner map of a cotensor by a monomorphism keeps the right lifting property against `J` |
+
 ### `Theory/Stable/`: Spectra and completions
 
 The completed classical spheres of Bousfield and Kan, motivic spectra, the completion of a motivic spectrum by its universal property, the effective covers.
@@ -243,6 +254,8 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `EtaPeriodicComparison.lean` | **The two `η`-periodic homotopy sheaves of the sphere agree**: `SH.etaColimPi E s w`, the colimit `colim_j π_{s+j,w+j}(E)` along `η` for an object of `SH(S)`, and `etaPeriodicPiToEtaColimPi`, the map from lane M's `etaPeriodicPi` (the diagonal of unstable sheaves) to it, is an isomorphism (`isIso_etaPeriodicPiToEtaColimPi`), by cofinality of the diagonal in the double sequence of suspensions and unstable `η`s (`MotSpectrumOn.etaDouble`, for every spectrum; `colimitDiagUncurryIso`, for every filtered category) |
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
 | `C2Spectrum.lean` | `C₂`-spaces as presheaves of pointed simplicial sets on the orbit category of `C₂` (decision 34; `ForMathlib/CategoryTheory/Action/OrbitCategory.lean`), the sign sphere `S^σ` as the unreduced suspension of the free orbit, the `ρ`-suspension, `C₂`-spectra and the sphere spectrum: the definitions for `SH(C₂)` as the second instance of the stable homotopy category of `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`. The homotopy groups, hence `SH(C₂)` itself, are not yet defined; the relation to the topological `C₂`-spaces of `Theory/Equivariant/` is a remark, not a theorem |
+| `C2Fibrant.lean` | The fibrant replacement of `C₂`-spaces, by the small object argument for the horn inclusions at the representables of the orbit category (`C2SPsh.J`), with Kan complexes as values; pointed (`C2Space.fibrantReplacement`, `X ⟶ R X` natural) |
+| `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
 ### `Theory/Motivic/`: Motivic spaces and homotopy sheaves
