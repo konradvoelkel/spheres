@@ -208,6 +208,7 @@ The classical groups, their maps to the spheres and their stable groups, the cov
 | `SpinFive.lean` | **The covering `Sp(2) → SO(5)`**: `Sp(2)` acts by conjugation on the Hermitian `2 × 2` quaternion matrices of trace zero, a Euclidean `ℝ⁵` (`rotSO`); the kernel is `±1`, every rotation is reached (unit vectors act as minus reflections, and pairs of reflections generate `SO(5)`), so it is a covering map (`isCoveringMap_rotSO`) and `πᵢ(SO(5)) ≅ πᵢ(Sp(2))` for `i ≥ 2` (`soPi_five`); `π₃(SO(n)) ≅ ℤ` for `n ≥ 5`, `π₄(SO(5)) ≅ ℤ/2` |
 | `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
 | `JStable.lean` | The two rules of `J` in the stable range (`j_stable_injective`, `j_stable_surjective`), reduced to two named hypotheses: the stable `J` (`StableJ`, G. W. Whitehead: `J` commutes with suspension up to sign) and Adams' theorem on its image (`AdamsImageOfJ`). Proved: in the stable range `J` on `SO(n)` is one-to-one, or onto, exactly when the stable `J` is |
+| `JSuspension.lean` | First step towards the stable `J`: the loop-space shift `πₘ₊₁(Ωⁿ X) ≅ πₘ₊₁₊ₙ(X)` of `jHom` on representatives, and that it carries one more cube direction, suspended by `σ : Sⁿ × I → Sⁿ⁺¹`, to the suspension of spheres |
 
 ### `Theory/Realization/`: Realizations
 
