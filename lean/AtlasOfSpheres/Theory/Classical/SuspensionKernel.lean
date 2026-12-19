@@ -5,6 +5,7 @@ import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
 import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Cell
 import TauCeti.AlgebraicTopology.Singular.Cubical.Based.Retraction
+import TauCeti.AlgebraicTopology.Homotopy.Relative.Skeleton
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.Topology.PathSpace.Moore.Between.Append
@@ -59,10 +60,11 @@ the products `z · y_j`, `z ∈ H_{m+1}(Ω_b X)`: the exactness at the middle of
 `⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)`, the first unstable homology of a loop space.
 
 The fibre conditions hold for `X` `(m + 1)`-connected (`fibre_conditions`): each fibre is homotopy
-equivalent to `Ω_b X`, and Hurewicz's theorem applies.
+equivalent to `Ω_b X`, and Hurewicz's theorem applies. A CW complex whose `(m + 1)`-skeleton is `b`
+is `(m + 1)`-connected (`subsingleton_homotopyGroup_of_skeletonLT_eq`, from TauCeti's
+`surjective_homotopyGroupMap_skeletonLT`).
 
-Not here: that a CW complex with `(m + 1)`-skeleton `b` is `(m + 1)`-connected (cellular
-approximation), and the passage from a CW model to an arbitrary space.
+Not here: the passage from a CW model to an arbitrary space.
 
 ## Main definitions
 
@@ -83,6 +85,8 @@ approximation), and the passage from a CW model to an arbitrary space.
 * `AtlasOfSpheres.SuspensionKernel.injective_outerEndpoint`: the second fact above the cells.
 * `AtlasOfSpheres.SuspensionKernel.fibre_conditions`: the fibres of the end point of an
   `(m + 1)`-connected space.
+* `AtlasOfSpheres.SuspensionKernel.subsingleton_homotopyGroup_of_skeletonLT_eq`: a CW complex
+  with `(m + 1)`-skeleton a point is `(m + 1)`-connected.
 * `AtlasOfSpheres.SuspensionKernel.mem_boundaryLoopProducts_of_relCWComplex`: the kernel of the
   homology suspension of a CW complex with its first cells in dimension `m + 2`.
 
@@ -619,13 +623,29 @@ theorem fibre_conditions {m : ℕ} (hX : ∀ k < m + 1 + 1, Subsingleton (Homoto
 
 end Fibres
 
+/-! ### The connectivity of a CW complex with a trivial skeleton -/
+
+/-- **A CW complex whose `(m + 1)`-skeleton is a point `b` is `(m + 1)`-connected** (Hatcher,
+Corollary 4.12): `πₖ({b}) ⟶ πₖ(X)` is onto for `k ≤ m + 1`
+(`TauCeti.surjective_homotopyGroupMap_skeletonLT`). -/
+theorem subsingleton_homotopyGroup_of_skeletonLT_eq {X : Type} [TopologicalSpace X] [T2Space X]
+    {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
+    (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
+    (k : ℕ) (hk : k < m + 1 + 1) : Subsingleton (HomotopyGroup (Fin k) X b) := by
+  have hA : (skeletonLT (univ : Set X) (((m + 1 : ℕ) : ℕ∞) + 1) : Set X) = {b} := by
+    rw [← hskel]; push_cast; rfl
+  have h : Subsingleton (HomotopyGroup (Fin k) (univ : Set X) ⟨b, mem_univ b⟩) :=
+    (surjective_homotopyGroupMap_skeletonLT (N := Fin k) (by simp; omega) hA
+      (subset_univ _) ⟨b, rfl⟩).subsingleton
+  exact (HomotopyGroup.equivOfHomotopyEquiv (Homeomorph.Set.univ X).toHomotopyEquiv
+    ⟨b, mem_univ b⟩).symm.subsingleton
+
 /-! ### A CW complex with its first cells in dimension `m + 2` -/
 
 /-- **The kernel of the homology suspension of a CW complex (Serre).** Let `X` be a CW complex
 relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
 `(m + 2)`-cells, cubes of Moore paths `τ_j` from `b` to the points of `f_j`, and boundary loops
-`y_j`. Suppose `X` is `(m + 1)`-connected (`πₖ(X, b)` trivial for `k ≤ m + 1`; this follows from
-the cell structure by cellular approximation, not proved here). Then for `q ≤ m + 1`, every class
+`y_j`. Then for `q ≤ m + 1`, every class
 `ξ` of `H_{q+m+1}(Ω_b X)` whose homology suspension in `H_{q+m+2}(X, b)` vanishes lies in the span
 of the products `z · y_j`, `z` of degree `q`. For `q = m + 1` this is exactness of
 `⨁ⱼ H_{m+1}(Ω) ⟶ H_{2m+2}(Ω) ⟶ H_{2m+3}(X, b)` at the middle, the first map
@@ -633,7 +653,6 @@ of the products `z · y_j`, `z` of degree `q`. For `q = m + 1` this is exactness
 theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X] [T2Space X]
     {D : Set X} [RelCWComplex (univ : Set X) D] {b : X} {m : ℕ}
     (hskel : (skeletonLT (univ : Set X) ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
-    (hX : ∀ k < m + 1 + 1, Subsingleton (HomotopyGroup (Fin k) X b))
     (k : Type) [CommRing k] (q : ℕ) (hq : q < m + 1 + 1)
     (τ : cell (univ : Set X) (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
     (h₀ : ∀ j d, (τ j d).source = b)
@@ -642,6 +661,7 @@ theorem mem_boundaryLoopProducts_of_relCWComplex {X : Type} [TopologicalSpace X]
       (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1)))
     (hξ : (MoorePathFrom.cubicalHomologySuspension X b k (q + m)).hom ξ = 0) :
     ξ ∈ boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q :=
+  have hX := subsingleton_homotopyGroup_of_skeletonLT_eq hskel
   mem_boundaryLoopProducts_of_cells hskel k q τ h₀ h₁
     (injective_outerEndpoint (mem_skel hskel) k (fun x ↦ (fibre_conditions hX x k).1)
       (fun x ↦ (fibre_conditions hX x k).2) q hq) ξ hξ
