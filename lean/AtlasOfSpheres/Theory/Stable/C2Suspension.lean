@@ -67,7 +67,12 @@ def freePair (B : C2Space) :
     PointedSSet.smashProj (C2Space.freeOrbitPlus.obj V) (B.obj V)
   naturality V W f := by
     ext n ⟨r, b⟩
-    simp [PointedSSet.smashProj_app_apply, C2Space.forget, SPshFrame.forget]
+    simp only [C2Space.forget, SPshFrame.forget, Functor.whiskeringRight_obj_obj,
+      Functor.comp_obj, Monoidal.tensorObj_obj, yoneda_obj_obj, Under.forget_obj,
+      Functor.const_obj_obj, Monoidal.tensorObj_map, Functor.comp_map, yoneda_obj_map,
+      Under.forget_map, Functor.id_obj, NatTrans.comp_app, Monoidal.tensorHom_app,
+      Functor.const_map_app, Monoidal.whiskerRight_app, TypeCat.Fun.toFun_apply, comp_apply,
+      types_whiskerRight_apply', PointedSSet.smashProj_app_apply, Category.assoc]
     refine congrArg₂ PointedSSet.smashMk ?_ rfl
     exact congrFun (congrArg (fun g ↦ (g.app n : _ → _))
       (PointedSSet.addBasepointForgetAdjunction.unit.naturality
@@ -78,7 +83,12 @@ lemma whiskerLeft_freePair {B B' : C2Space} (f : B ⟶ B') :
     freeOrbit ◁ C2Space.forget.map f ≫ freePair B' =
       freePair B ≫ C2Space.forget.map (C2Space.freeOrbitPlus ◁ f) := by
   ext V n ⟨r, b⟩
-  simp [freePair, PointedSSet.smashProj_app_apply, C2Space.forget, SPshFrame.forget]
+  simp only [C2Space.forget, SPshFrame.forget, Functor.whiskeringRight_obj_obj,
+    Functor.comp_obj, Monoidal.tensorObj_obj, yoneda_obj_obj, Under.forget_obj,
+    Functor.const_obj_obj, Functor.whiskeringRight_obj_map, freePair, Functor.id_obj,
+    NatTrans.comp_app, Monoidal.whiskerLeft_app, Functor.whiskerRight_app, Under.forget_map,
+    Monoidal.whiskerRight_app, TypeCat.Fun.toFun_apply, comp_apply, types_whiskerLeft_apply',
+    types_whiskerRight_apply', PointedSSet.smashProj_app_apply, Category.assoc]
   rfl
 
 /-- `(r, b) ↦ r₊ ∧ b` followed by the collapse `(C₂/e)₊ ∧ B ⟶ S⁰ ∧ B ≅ B` is the second
