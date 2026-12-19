@@ -3,6 +3,20 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-19 — Lean: the sixth packages of wave 3: Whitehead's stable J, a model of the cover of S³
+
+No new proof: 142 as before. 3,452 statements, 31 items without a statement, 5 open values counted apart.
+
+- **Whitehead's stable $J$ (G1).** $J$ commutes with suspension, with sign $+1$, so a stable $J : \pi_i(SO) \to \pi^s_i$ exists in Lean; the
+  two rules of $J$ rest on Adams' theorem alone.
+- **The second stem, piece 1 of (a3) (C).** A CW model of the 3-connected cover of $S^3$, homotopy equivalent to TauCeti's; $\pi_5(S^3) \neq 0$
+  now follows from $H_6$ of the model with $\mathbb{F}_2$ coefficients, 500 to 900 lines away.
+- **The groups wait on $\pi_5(S^3)$ (L).** $\pi_5$ of $SO(3)$, $SO(4)$, $SO(5)$ and $Sp(2)$ follow from $\pi_5(S^3) \neq 0$; every other open
+  cell of the groups needs $\pi_6(S^3)$ or more, or Bott periodicity.
+- **Loops along the sign representation (K4).** Mapping spaces, homotopy fibres and loops for any frame of presheaves; $\Omega^\sigma$ on
+  $C_2$-spaces, fibrant for fibrant spaces.
+- **$\mathbb{G}_m^{\wedge q}$ (M3).** Its local model is a Nisnevich sheaf.
+
 ## 2026-12-19 — Lean: the fifth packages of wave 3: π₅(G₂), π₅(S³) reduced to one statement; the site's marks from `lean/proved.txt`
 
 142 proved (140), 3,452 statements, 31 items without a statement, 5 open values counted apart.
