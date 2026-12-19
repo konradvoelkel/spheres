@@ -67,6 +67,8 @@ theorem jHom_factor {n i d : ℕ} [NeZero i] [NeZero d] (hn : 0 < n) (h : d = i 
   obtain ⟨ε, hε⟩ := J.factor n i d hn h hi
   exact ⟨ε, funext hε⟩
 
+/-- In the stable range `n ≥ i + 2`, the stabilization `πᵢ₊ₙ(Sⁿ) → πˢᵢ` is bijective
+(Freudenthal). -/
 theorem bijective_stabClassical_of_stable {n i d : ℕ} [NeZero d] (h : d = i + n)
     (hi : i + 2 ≤ n) : Function.Bijective (stabClassical n d i) :=
   Freudenthal.bijective_stabClassical (by omega) (by omega)

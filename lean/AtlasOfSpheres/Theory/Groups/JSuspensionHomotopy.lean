@@ -46,11 +46,11 @@ theorem homotopyGroupTransport_eq_of_family {z₀ x₀ x₁ : X} (F : C(I × (I^
   refine Quotient.sound ⟨⟨⟨collar ⟨fun _ ↦ 1 / 2, continuous_const⟩ F G (fun _ ↦ le_rfl) hFG,
     fun v ↦ ?_, fun v ↦ ?_⟩, fun s v hv ↦ ?_⟩⟩
   · rw [ContinuousMap.toFun_eq_coe, collar_apply]
-    show _ = GenLoop.transport γ₀ f₀ v
+    change _ = GenLoop.transport γ₀ f₀ v
     rw [GenLoop.transport_apply_eq]
     norm_num [hf₀, hγ₀]
   · rw [ContinuousMap.toFun_eq_coe, collar_apply]
-    show _ = GenLoop.transport γ₁ f₁ v
+    change _ = GenLoop.transport γ₁ f₁ v
     rw [GenLoop.transport_apply_eq]
     norm_num [hf₁, hγ₁]
   · have hu : cubeRadius v = 1 := (cubeRadius_eq_one_iff v).2 hv
@@ -86,7 +86,7 @@ noncomputable def translatePath₂ (j : N) : C(GenLoop N X x × I, GenLoop N X x
             ((unitInterval.continuous_symm.comp (continuous_snd.comp continuous_fst)).prodMk
               ((continuous_apply j).comp continuous_snd))) _)
             (continuous_snd.comp ((Cube.splitAt j).continuous.comp continuous_snd)))))
-    · show _ = translatePath j p.1.1 p.1.2 p.2
+    · change _ = translatePath j p.1.1 p.1.2 p.2
       rw [translatePath_apply]
       rfl
 
@@ -105,7 +105,7 @@ theorem familyJ_eq_of_homotopy {l k m : ℕ} (hk : 0 < k)
     H.toContinuousMap.comp ((ContinuousMap.id I).prodMk (ContinuousMap.const I 1))
   let F : C(I × (Fin (m + 1) → I), GenLoop (Fin k) (Sphere k) (Sphere.pt k)) :=
     (translateLoop₂ j).comp ((Q.comp ContinuousMap.fst).prodMk
-      (H.toContinuousMap.comp ((ContinuousMap.id I).prodMap α.1)))
+      (H.toContinuousMap.comp ((ContinuousMap.id I).prodMap α.val)))
   let G : C(I × I, GenLoop (Fin k) (Sphere k) (Sphere.pt k)) :=
     (translatePath₂ j).comp (Q.prodMap (ContinuousMap.id I))
   refine congrArg (piGenLoopMulEquiv ⟨Sphere k, Sphere.pt k⟩ k m)
@@ -115,16 +115,16 @@ theorem familyJ_eq_of_homotopy {l k m : ℕ} (hk : 0 < k)
       (GenLoop.map (translateLoop j (R₀ 1)) rfl (GenLoop.map R₀ rfl α))
       (GenLoop.map (translateLoop j (R₁ 1)) rfl (GenLoop.map R₁ rfl α))
       (fun v ↦ ?_) (fun v ↦ ?_) (fun t ↦ ?_) (fun t ↦ ?_))
-  · show translateLoop j (Q s) (H (s, α v)) = translatePath j (Q s) 0
-    rw [show α v = 1 from α.2 v hv, Path.source]
+  · change translateLoop j (Q s) (H (s, α v)) = translatePath j (Q s) 0
+    rw [show α v = 1 from α.property v hv, Path.source]
     rfl
-  · show translateLoop j (H (0, 1)) (H (0, α v)) = translateLoop j (R₀ 1) (R₀ (α v))
+  · change translateLoop j (H (0, 1)) (H (0, α v)) = translateLoop j (R₀ 1) (R₀ (α v))
     rw [H.apply_zero, H.apply_zero]
-  · show translateLoop j (H (1, 1)) (H (1, α v)) = translateLoop j (R₁ 1) (R₁ (α v))
+  · change translateLoop j (H (1, 1)) (H (1, α v)) = translateLoop j (R₁ 1) (R₁ (α v))
     rw [H.apply_one, H.apply_one]
-  · show translatePath j (H (0, 1)) t = translatePath j (R₀ 1) t
+  · change translatePath j (H (0, 1)) t = translatePath j (R₀ 1) t
     rw [H.apply_zero]
-  · show translatePath j (H (1, 1)) t = translatePath j (R₁ 1) t
+  · change translatePath j (H (1, 1)) t = translatePath j (R₁ 1) t
     rw [H.apply_one]
 
 /-- **`J` is natural in the group**: `J` of a family `R` on the image of `a` under a map of groups
@@ -145,7 +145,7 @@ theorem familyJ_map {l l' k m : ℕ} (hk : 0 < k)
     rw [hφ]
   · show translatePath j (R 1) t = translatePath j (R (φ 1)) t
     rw [hφ]
-  · show translateLoop j (R 1) (R (φ (α s))) = translateLoop j (R (φ 1)) (R (φ (α s)))
+  · change translateLoop j (R 1) (R (φ (α s))) = translateLoop j (R (φ 1)) (R (φ (α s)))
     rw [hφ]
 
 /-- Conjugation by `P` on `SO(n)`. -/
@@ -198,7 +198,7 @@ theorem closedBallToSphere_eq_finitePoint (x : closedBall (0 : EuclideanSpace �
         √(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2) ^ 2) :
     closedBallToSphere n x = finitePoint (WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)))
       (√(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2)) h := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.property
   have hn : WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) ⬝ᵥ WithLp.ofLp (x : EuclideanSpace ℝ (Fin n))
       = ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2 := by
     rw [EuclideanSpace.real_norm_sq_eq]; simp [dotProduct, sq]
@@ -269,6 +269,7 @@ def shiftSign (n : ℕ) : ℝ := (-1) ^ n
 noncomputable def shiftMatrix (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ :=
   diagonal (Fin.cons (shiftSign n) 1) * Equiv.Perm.permMatrix ℝ (finRotate (n + 1)).symm
 
+/-- The shift sends `(v, r)` to `((-1)ⁿ r, v)`. -/
 theorem shiftMatrix_mulVec (v : Fin n → ℝ) (r : ℝ) :
     shiftMatrix n *ᵥ Fin.snoc v r = Fin.cons (shiftSign n * r) v := by
   have h0 : (finRotate (n + 1)).symm 0 = Fin.last n :=
@@ -278,6 +279,7 @@ theorem shiftMatrix_mulVec (v : Fin n → ℝ) (r : ℝ) :
   · simp [shiftMatrix, ← mulVec_mulVec, mulVec_diagonal, PEquiv.toMatrix_toPEquiv_mulVec, h0]
   · simp [shiftMatrix, ← mulVec_mulVec, mulVec_diagonal, PEquiv.toMatrix_toPEquiv_mulVec]
 
+/-- The shift is a rotation: orthogonal, of determinant `(-1)ⁿ · (-1)ⁿ = 1`. -/
 theorem shiftMatrix_mem : shiftMatrix n ∈ specialOrthogonalGroup (Fin (n + 1)) ℝ := by
   rw [mem_specialOrthogonalGroup_iff, mem_orthogonalGroup_iff]
   refine ⟨?_, ?_⟩
@@ -311,17 +313,19 @@ noncomputable def shiftSO (n : ℕ) : SO (n + 1) := ⟨shiftMatrix n, shiftMatri
 noncomputable def blockLast (n : ℕ) : C(SO n, SO (n + 1)) :=
   (conjMap (shiftSO n)⁻¹).comp (soBlock n)
 
+/-- `diag(1, 1)` is `1`. -/
 theorem blockLast_one : blockLast n 1 = 1 := by
   simp [blockLast, conjMap, specialUnitaryBlock_one]
 
+/-- `diag(A, 1)` sends `(v, r)` to `(A v, r)`. -/
 theorem blockLast_mulVec (A : SO n) (v : Fin n → ℝ) (r : ℝ) :
-    (blockLast n A).1 *ᵥ Fin.snoc v r = Fin.snoc (A.1 *ᵥ v) r := by
-  have hinv : ((shiftSO n)⁻¹ : SO (n + 1)).1 * shiftMatrix n = 1 := by
-    rw [show ((shiftSO n)⁻¹ : SO (n + 1)).1 * shiftMatrix n = ((shiftSO n)⁻¹ * shiftSO n).1
+    (blockLast n A).val *ᵥ Fin.snoc v r = Fin.snoc (A.val *ᵥ v) r := by
+  have hinv : ((shiftSO n)⁻¹ : SO (n + 1)).val * shiftMatrix n = 1 := by
+    rw [show ((shiftSO n)⁻¹ : SO (n + 1)).val * shiftMatrix n = ((shiftSO n)⁻¹ * shiftSO n).val
       from rfl, inv_mul_cancel]
     rfl
-  have e : (blockLast n A).1 =
-      ((shiftSO n)⁻¹ : SO (n + 1)).1 * (cornerBlockSucc 1 A.1 * shiftMatrix n) := by
+  have e : (blockLast n A).val =
+      ((shiftSO n)⁻¹ : SO (n + 1)).val * (cornerBlockSucc 1 A.val * shiftMatrix n) := by
     rw [← mul_assoc]; rfl
   rw [e, ← mulVec_mulVec, ← mulVec_mulVec, shiftMatrix_mulVec, cornerBlockSucc_one_mulVec,
     ← shiftMatrix_mulVec, mulVec_mulVec, hinv, one_mulVec]
@@ -336,6 +340,7 @@ open Metric Matrix
 
 variable {n : ℕ}
 
+/-- `finitePoint` is continuous in its homogeneous coordinates. -/
 theorem continuous_finitePoint {X : Type*} [TopologicalSpace X] {v : X → Fin n → ℝ} {b : X → ℝ}
     (hv : Continuous v) (hb : Continuous b) (h : ∀ x, 0 < v x ⬝ᵥ v x + b x ^ 2) :
     Continuous fun x ↦ finitePoint (v x) (b x) (h x) := by
@@ -348,30 +353,37 @@ theorem continuous_finitePoint {X : Type*} [TopologicalSpace X] {v : X → Fin n
   · simp only [Fin.snoc_castSucc]
     exact ((continuous_const.mul hb).mul ((continuous_apply j).comp hv)).div hd hd0
 
+/-- `finitePoint` depends only on the coordinates, not on the proof that they are not both `0`. -/
 theorem finitePoint_congr {v v' : Fin n → ℝ} {b b' : ℝ} (h : 0 < v ⬝ᵥ v + b ^ 2)
     (h' : 0 < v' ⬝ᵥ v' + b' ^ 2) (hv : v = v') (hb : b = b') :
     finitePoint v b h = finitePoint v' b' h' := by
   subst hv hb; rfl
 
+/-- The bump `∏ⱼ 4 sⱼ (1 - sⱼ)` is nonnegative on the cube. -/
 theorem bump_nonneg (s : Fin n → I) : 0 ≤ bump s :=
   Finset.prod_nonneg fun j _ ↦
-    mul_nonneg (mul_nonneg (by norm_num) (s j).2.1) (sub_nonneg.2 (s j).2.2)
+    mul_nonneg (mul_nonneg (by norm_num) (s j).property.1) (sub_nonneg.2 (s j).property.2)
 
+/-- The bump is continuous. -/
 theorem continuous_bump : Continuous (bump : (Fin n → I) → ℝ) := by
   unfold bump; fun_prop
 
+/-- The centred coordinates `2 s - 1` are continuous. -/
 theorem continuous_centred : Continuous (centred : (Fin n → I) → Fin n → ℝ) :=
   continuous_pi fun j ↦ by unfold centred; fun_prop
 
+/-- The centred coordinates of `(y, t)` are those of `y` followed by `2 t - 1`. -/
 theorem centred_snoc (y : Fin n → I) (t : I) :
     centred (Fin.snoc y t : Fin (n + 1) → I) = Fin.snoc (centred y) (2 * (t : ℝ) - 1) := by
   funext i
   refine Fin.lastCases ?_ (fun j ↦ ?_) i <;> simp [centred]
 
+/-- The dot product of `(v, r)` and `(w, s)` is `v ⬝ w + r s`. -/
 theorem snoc_dotProduct_snoc (v w : Fin n → ℝ) (r s : ℝ) :
     (Fin.snoc v r : Fin (n + 1) → ℝ) ⬝ᵥ Fin.snoc w s = v ⬝ᵥ w + r * s := by
   simp [dotProduct, Fin.sum_univ_castSucc]
 
+/-- The dot product of a point of a Euclidean space with itself is its squared norm. -/
 theorem ofLp_dotProduct_self (x : EuclideanSpace ℝ (Fin n)) :
     WithLp.ofLp x ⬝ᵥ WithLp.ofLp x = ‖x‖ ^ 2 := by
   rw [EuclideanSpace.real_norm_sq_eq]; simp [dotProduct, sq]
@@ -379,12 +391,13 @@ theorem ofLp_dotProduct_self (x : EuclideanSpace ℝ (Fin n)) :
 /-- The length `√(|c|² + b²)` of the homogeneous coordinates of `rotateCollapse`. -/
 noncomputable def hlen (s : Fin n → I) : ℝ := √(centred s ⬝ᵥ centred s + bump s ^ 2)
 
+/-- The length of the homogeneous coordinates of `rotateCollapse` is positive. -/
 theorem hlen_pos (s : Fin n → I) : 0 < hlen s :=
   Real.sqrt_pos.2 (dotProduct_self_add_bump_pos s)
 
 /-- The point of the disk whose image under `closedBallToSphere` is `A · q(s)`. -/
 noncomputable def diskPt (n : ℕ) : C(SO n × (Fin n → I), TopCat.disk.{0} n) where
-  toFun p := ⟨⟨WithLp.toLp 2 ((hlen p.2)⁻¹ • (p.1.1 *ᵥ centred p.2)), by
+  toFun p := ⟨⟨WithLp.toLp 2 ((hlen p.2)⁻¹ • (p.1.val *ᵥ centred p.2)), by
     rw [mem_closedBall_zero_iff, ← sq_le_one_iff₀ (norm_nonneg _), ← ofLp_dotProduct_self]
     simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul,
       dotProduct_rotate]
@@ -400,21 +413,25 @@ noncomputable def diskPt (n : ℕ) : C(SO n × (Fin n → I), TopCat.disk.{0} n)
       ((continuous_bump.comp continuous_snd).pow 2))) fun p ↦ (hlen_pos p.2).ne').smul
       ((continuous_subtypeVal.comp continuous_fst).matrix_mulVec hc)
 
+/-- TauCeti's `cubeToSphere`, read on the disk, is `closedBallToSphere`. -/
 theorem cubeToSphere_diskHomeomorphCube (w : TopCat.disk.{0} n) :
     cubeToSphere n (diskHomeomorphCube n w) = closedBallToSphere n w.down := by
-  show closedBallToSphere n (Homeomorph.ulift ((diskHomeomorphCube n).symm
+  change closedBallToSphere n (Homeomorph.ulift ((diskHomeomorphCube n).symm
     (diskHomeomorphCube n w))) = _
   rw [Homeomorph.symm_apply_apply]
   rfl
 
+/-- The homogeneous coordinates `(x : √(1 - ‖x‖²))` of a point of the closed ball are not both
+`0`. -/
 theorem closedBall_pos (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :
     0 < WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) ⬝ᵥ WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) +
       √(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2) ^ 2 := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.property
   rw [ofLp_dotProduct_self,
     Real.sq_sqrt (by nlinarith [norm_nonneg (x : EuclideanSpace ℝ (Fin n))])]
   norm_num
 
+/-- `A · q(s)` is `cubeToSphere` of the cube point of `diskPt (A, s)`. -/
 theorem rotateCollapse_eq (A : SO n) (s : Fin n → I) :
     rotateCollapse n (A, s) = cubeToSphere n (diskHomeomorphCube n (diskPt n (A, s))) := by
   rw [cubeToSphere_diskHomeomorphCube, closedBallToSphere_eq_finitePoint _ (closedBall_pos _)]
@@ -424,10 +441,10 @@ theorem rotateCollapse_eq (A : SO n) (s : Fin n → I) :
   have hr := rotate_pos A s
   have hN : (hlen s)⁻¹ ^ 2 * (centred s ⬝ᵥ centred s + bump s ^ 2) = 1 := by
     rw [← hl, inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 (hlen_pos s).ne')]
-  show finitePoint (A.1 *ᵥ centred s) (bump s) hr = _
+  change finitePoint (A.val *ᵥ centred s) (bump s) hr = _
   rw [← finitePoint_smul hr hc ?_]
   · refine finitePoint_congr _ _ rfl ?_
-    show _ = √(1 - ‖WithLp.toLp 2 ((hlen s)⁻¹ • (A.1 *ᵥ centred s))‖ ^ 2)
+    change _ = √(1 - ‖WithLp.toLp 2 ((hlen s)⁻¹ • (A.val *ᵥ centred s))‖ ^ 2)
     rw [← ofLp_dotProduct_self, WithLp.ofLp_toLp, smul_dotProduct, dotProduct_smul, smul_eq_mul,
       smul_eq_mul, dotProduct_rotate, ← mul_assoc, ← sq,
       show 1 - (hlen s)⁻¹ ^ 2 * (centred s ⬝ᵥ centred s) = ((hlen s)⁻¹ * bump s) ^ 2 by
@@ -436,14 +453,17 @@ theorem rotateCollapse_eq (A : SO n) (s : Fin n → I) :
   · rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, mul_pow]
     nlinarith [sq_nonneg (hlen s)⁻¹, pow_pos (inv_pos.2 (hlen_pos s)) 2]
 
+/-- The homogeneous coordinates `(x : √(1 - ‖x‖²))` of a point of the closed ball are a unit
+vector. -/
 theorem closedBall_eq_one (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :
     WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) ⬝ᵥ WithLp.ofLp (x : EuclideanSpace ℝ (Fin n)) +
       √(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2) ^ 2 = 1 := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin n))‖ ≤ 1 := mem_closedBall_zero_iff.1 x.property
   rw [ofLp_dotProduct_self,
     Real.sq_sqrt (by nlinarith [norm_nonneg (x : EuclideanSpace ℝ (Fin n))])]
   ring
 
+/-- A dot product of a real vector with itself is nonnegative. -/
 theorem dotProduct_self_nonneg' (v : Fin n → ℝ) : 0 ≤ v ⬝ᵥ v :=
   Finset.sum_nonneg fun i _ ↦ mul_self_nonneg (v i)
 
@@ -479,27 +499,30 @@ noncomputable def suspDiskPt : C(SO n × (Fin (n + 1) → I), TopCat.disk.{0} (n
       ((diskHomeomorphCube n).continuous.comp ((diskPt n).continuous.comp
         (continuous_fst.prodMk hi))) ((continuous_apply _).comp continuous_snd))
 
+/-- `σ(A · qₙ(init u), u last)` is `closedBallToSphere` of `suspDiskPt (A, u)`. -/
 theorem suspLoop_rotateLoop_apply [NeZero n] (A : SO n) (u : Fin (n + 1) → I) :
     suspLoop n (rotateLoop n A) u = closedBallToSphere (n + 1) (suspDiskPt n (A, u)).down := by
   rw [suspLoop_apply]
-  show sphereSuspensionMap n (rotateCollapse n (A, Fin.init u), u (Fin.last n)) =
+  change sphereSuspensionMap n (rotateCollapse n (A, Fin.init u), u (Fin.last n)) =
     closedBallToSphere (n + 1) ((diskHomeomorphCube (n + 1)).symm _).down
   rw [rotateCollapse_eq, sphereSuspensionMap_cubeToSphere, ← cubeToSphere_diskHomeomorphCube,
     Homeomorph.apply_symm_apply]
 
+/-- The centred coordinates of `u` are those of `init u` followed by `2 (u last) - 1`. -/
 theorem centred_eq_snoc (u : Fin (n + 1) → I) :
     centred u = Fin.snoc (centred (Fin.init u)) (2 * (u (Fin.last n) : ℝ) - 1) := by
   conv_lhs => rw [← Fin.snoc_init_self u]
   exact centred_snoc _ _
 
+/-- The two homogeneous vectors of the homotopy make an acute angle: their dot product is `≥ 0`. -/
 theorem suspDiskPt_dotProduct_nonneg (A : SO n) (u : Fin (n + 1) → I) :
     0 ≤ WithLp.ofLp ((suspDiskPt n (A, u)).down : EuclideanSpace ℝ (Fin (n + 1))) ⬝ᵥ
-      ((blockLast n A).1 *ᵥ centred u) := by
+      ((blockLast n A).val *ᵥ centred u) := by
   obtain ⟨μ, hμ, hW⟩ := diskHomeomorphCube_symm_eq
     (Fin.snoc (diskHomeomorphCube n (diskPt n (A, Fin.init u))) (u (Fin.last n)))
   obtain ⟨ν, hν, hy⟩ := centred_diskHomeomorphCube (diskPt n (A, Fin.init u))
   have hx : WithLp.ofLp ((diskPt n (A, Fin.init u)).down : EuclideanSpace ℝ (Fin n)) =
-      (hlen (Fin.init u))⁻¹ • (A.1 *ᵥ centred (Fin.init u)) := rfl
+      (hlen (Fin.init u))⁻¹ • (A.val *ᵥ centred (Fin.init u)) := rfl
   change 0 ≤ WithLp.ofLp ((((diskHomeomorphCube (n + 1)).symm (Fin.snoc
     (diskHomeomorphCube n (diskPt n (A, Fin.init u))) (u (Fin.last n)))).down :
       EuclideanSpace ℝ (Fin (n + 1)))) ⬝ᵥ _
@@ -516,17 +539,19 @@ noncomputable def suspVec (p : SO n × (Fin (n + 1) → I)) : Fin (n + 1) → �
 noncomputable def suspHt (p : SO n × (Fin (n + 1) → I)) : ℝ :=
   √(1 - ‖((suspDiskPt n p).down : EuclideanSpace ℝ (Fin (n + 1)))‖ ^ 2)
 
+/-- The point of the disk of `σ(A · qₙ(u'), t)` is continuous in `(A, u)`. -/
 theorem continuous_suspDown : Continuous fun p : SO n × (Fin (n + 1) → I) ↦
     ((suspDiskPt n p).down : EuclideanSpace ℝ (Fin (n + 1))) :=
   continuous_subtypeVal.comp (continuous_uliftDown.comp (suspDiskPt n).continuous)
 
+/-- The straight line of `suspLine` avoids `0` (`line_pos`). -/
 theorem suspLine_pos (q : (I × SO n) × (Fin (n + 1) → I)) :
     0 < ((1 - (q.1.1 : ℝ)) • suspVec (q.1.2, q.2) +
-        (q.1.1 : ℝ) • ((blockLast n q.1.2).1 *ᵥ centred q.2)) ⬝ᵥ
+        (q.1.1 : ℝ) • ((blockLast n q.1.2).val *ᵥ centred q.2)) ⬝ᵥ
       ((1 - (q.1.1 : ℝ)) • suspVec (q.1.2, q.2) +
-        (q.1.1 : ℝ) • ((blockLast n q.1.2).1 *ᵥ centred q.2)) +
+        (q.1.1 : ℝ) • ((blockLast n q.1.2).val *ᵥ centred q.2)) +
       ((1 - (q.1.1 : ℝ)) * suspHt (q.1.2, q.2) + (q.1.1 : ℝ) * bump q.2) ^ 2 :=
-  line_pos (sub_nonneg.2 q.1.1.2.2) q.1.1.2.1 (by ring) (closedBall_eq_one _)
+  line_pos (sub_nonneg.2 q.1.1.property.2) q.1.1.property.1 (by ring) (closedBall_eq_one _)
     (rotate_pos _ _) (suspDiskPt_dotProduct_nonneg _ _) (Real.sqrt_nonneg _) (bump_nonneg _)
 
 variable (n) in
@@ -539,7 +564,7 @@ noncomputable def suspLine : C((I × SO n) × (Fin (n + 1) → I), Sphere (n + 1
     have hp : Continuous fun q : (I × SO n) × (Fin (n + 1) → I) ↦ (q.1.2, q.2) :=
       (continuous_snd.comp continuous_fst).prodMk continuous_snd
     have hv : Continuous fun q : (I × SO n) × (Fin (n + 1) → I) ↦
-        (blockLast n q.1.2).1 *ᵥ centred q.2 :=
+        (blockLast n q.1.2).val *ᵥ centred q.2 :=
       (continuous_subtypeVal.comp ((blockLast n).continuous.comp
         (continuous_snd.comp continuous_fst))).matrix_mulVec
         (continuous_centred.comp continuous_snd)
@@ -557,23 +582,23 @@ noncomputable def suspHomotopy [NeZero n] :
   toFun q := ⟨(suspLine n).curry q, fun u hu ↦ by
     have h0 : ‖((suspDiskPt n (q.2, u)).down : EuclideanSpace ℝ (Fin (n + 1)))‖ = 1 := by
       have h : suspLoop n (rotateLoop n q.2) u = Sphere.pt (n + 1) :=
-        (suspLoop n (rotateLoop n q.2)).2 u hu
+        (suspLoop n (rotateLoop n q.2)).property u hu
       rw [suspLoop_rotateLoop_apply] at h
       exact closedBallToSphere_eq_sphereNorthPole_iff.1 h
-    show finitePoint _ _ (suspLine_pos (q, u)) = _
+    change finitePoint _ _ (suspLine_pos (q, u)) = _
     refine finitePoint_zero _ ?_
     rw [suspHt, h0, bump_eq_zero hu]
     norm_num⟩
   continuous_toFun := Continuous.subtype_mk (suspLine n).curry.continuous _
   map_zero_left A := by
     refine Subtype.ext (ContinuousMap.ext fun u ↦ ?_)
-    show finitePoint _ _ (suspLine_pos ((0, A), u)) = suspLoop n (rotateLoop n A) u
+    change finitePoint _ _ (suspLine_pos ((0, A), u)) = suspLoop n (rotateLoop n A) u
     rw [suspLoop_rotateLoop_apply, closedBallToSphere_eq_finitePoint _ (closedBall_pos _)]
     exact finitePoint_congr _ _ (by simp [suspVec]) (by simp [suspHt])
   map_one_left A := by
     refine Subtype.ext (ContinuousMap.ext fun u ↦ ?_)
-    show finitePoint _ _ (suspLine_pos ((1, A), u)) =
-      finitePoint ((blockLast n A).1 *ᵥ centred u) (bump u) (rotate_pos _ _)
+    change finitePoint _ _ (suspLine_pos ((1, A), u)) =
+      finitePoint ((blockLast n A).val *ᵥ centred u) (bump u) (rotate_pos _ _)
     exact finitePoint_congr _ _ (by simp) (by simp)
 
 /-- `J` of the suspended family is `J` one dimension up, after the block embedding. -/
