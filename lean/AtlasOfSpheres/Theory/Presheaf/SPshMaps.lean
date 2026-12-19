@@ -28,6 +28,11 @@ Everything is objectwise TauCeti's pointed mapping simplicial set `Map_*(K, -)`
   map to `Z` is a base change of the path fibration of `W`. A map to `Z` that composes to the base
   point gives a map to the homotopy fibre, with the constant path
   (`SPshFrame.homotopyFiberLift`).
+* `SPshFrame.homotopyFiberMap` on commutative squares, with identities and composition.
+* `SPshFrame.curryConst K`: a map `K ∧ E ⟶ F` from the smash product with a constant pointed
+  simplicial set as a map `E ⟶ Map_*(K, F)`, objectwise TauCeti's adjunction, with its
+  naturality (`curryConst_comp`, `comp_curryConst`, `curryConst_mapsFromPre`) and the map
+  `w ↦ (0 ↦ w, 1 ↦ *)` as such an adjoint (`comp_toMapsFromBoundary`).
 * `SPshFrame.loops C`: simplicial loops `Map_*(S¹, -)`, `S¹ = Δ[1]/∂Δ[1]`.
 
 ## Generality
@@ -124,6 +129,7 @@ def toMapsFromBoundary (Z : Cᵒᵖ ⥤ PointedSSet.{u}) :
     Z ⟶ (mapsFrom C PtSSet.boundaryInterval).obj Z :=
   Functor.whiskerLeft Z PtSSet.toEnds
 
+/-- `w ↦ (0 ↦ w, 1 ↦ *)` is natural. -/
 lemma toMapsFromBoundary_naturality {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (φ : Z ⟶ W) :
     φ ≫ toMapsFromBoundary W = toMapsFromBoundary Z ≫ (mapsFrom C PtSSet.boundaryInterval).map φ :=
   NatTrans.ext (funext fun V ↦ PtSSet.toEnds.naturality (φ.app V))
@@ -145,6 +151,7 @@ def homotopyFiberLift {A Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) (g : A
     (((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ toMapsFromBoundary W) hg).trans
       zero_comp)).symm))
 
+/-- The lift to the homotopy fibre followed by its projection is the given map. -/
 @[reassoc]
 lemma homotopyFiberLift_π {A Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) (g : A ⟶ Z)
     (hg : g ≫ f = 0) : homotopyFiberLift f g hg ≫ homotopyFiberπ f = g :=
@@ -159,11 +166,70 @@ def homotopyFiberMap {Z W Z' W' : Cᵒᵖ ⥤ PointedSSet.{u}} {f : Z ⟶ W} {f'
     (by rw [Category.assoc, ← toMapsFromBoundary_naturality, ← Category.assoc, h,
       Category.assoc])
 
+/-- The map of homotopy fibres lies over the given map. -/
 @[reassoc]
 lemma homotopyFiberMap_π {Z W Z' W' : Cᵒᵖ ⥤ PointedSSet.{u}} {f : Z ⟶ W} {f' : Z' ⟶ W'}
     (a : Z ⟶ Z') (b : W ⟶ W') (h : f ≫ b = a ≫ f') :
     homotopyFiberMap a b h ≫ homotopyFiberπ f' = homotopyFiberπ f ≫ a :=
   pullback.lift_snd _ _ _
+
+/-- The map of homotopy fibres of the identity square is the identity. -/
+lemma homotopyFiberMap_id {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) :
+    homotopyFiberMap (𝟙 Z) (𝟙 W) (by simp) = 𝟙 (homotopyFiber f) := by
+  apply pullback.hom_ext <;> simp [homotopyFiberMap, homotopyFiber, pullback.map]
+
+/-- The map of homotopy fibres of a pasted square is the composite. -/
+lemma homotopyFiberMap_comp {Z W Z' W' Z'' W'' : Cᵒᵖ ⥤ PointedSSet.{u}} {f : Z ⟶ W}
+    {f' : Z' ⟶ W'} {f'' : Z'' ⟶ W''} (a : Z ⟶ Z') (b : W ⟶ W') (h : f ≫ b = a ≫ f')
+    (a' : Z' ⟶ Z'') (b' : W' ⟶ W'') (h' : f' ≫ b' = a' ≫ f'') :
+    homotopyFiberMap (a ≫ a') (b ≫ b') (by rw [← Category.assoc, h, Category.assoc, h',
+      Category.assoc]) = homotopyFiberMap a b h ≫ homotopyFiberMap a' b' h' := by
+  apply pullback.hom_ext <;> simp [homotopyFiberMap, homotopyFiber, pullback.map]
+
+/-! ### Adjoints of maps from a smash product with a constant -/
+
+/-- The adjoint `E ⟶ Map_*(K, F)` of a map `K ∧ E ⟶ F` from the smash product with a constant
+pointed simplicial set, objectwise TauCeti's adjunction. -/
+def curryConst (K : PointedSSet.{u}) {E F : Cᵒᵖ ⥤ PointedSSet.{u}}
+    (φ : (Functor.const _).obj K ⊗ E ⟶ F) : E ⟶ (mapsFrom C K).obj F where
+  app V := MonoidalClosed.curry (φ.app V)
+  naturality _ W f :=
+    (MonoidalClosed.curry_natural_left _ _).symm.trans
+      ((congrArg MonoidalClosed.curry
+        ((congrArg (· ≫ φ.app W) (id_tensorHom K (E.map f)).symm).trans (φ.naturality f))).trans
+        (MonoidalClosed.curry_natural_right _ _))
+
+/-- The adjoint is natural in the target. -/
+lemma curryConst_comp (K : PointedSSet.{u}) {E F G : Cᵒᵖ ⥤ PointedSSet.{u}}
+    (φ : (Functor.const _).obj K ⊗ E ⟶ F) (ψ : F ⟶ G) :
+    curryConst K (φ ≫ ψ) = curryConst K φ ≫ (mapsFrom C K).map ψ :=
+  NatTrans.ext (funext fun _ ↦ MonoidalClosed.curry_natural_right _ _)
+
+/-- The adjoint is natural in the source. -/
+lemma comp_curryConst (K : PointedSSet.{u}) {E' E F : Cᵒᵖ ⥤ PointedSSet.{u}} (f : E' ⟶ E)
+    (φ : (Functor.const _).obj K ⊗ E ⟶ F) :
+    f ≫ curryConst K φ = curryConst K ((Functor.const _).obj K ◁ f ≫ φ) :=
+  NatTrans.ext (funext fun _ ↦ (MonoidalClosed.curry_natural_left _ _).symm)
+
+/-- The adjoint followed by restriction along `i : K ⟶ L` is the adjoint of the map on
+`K ∧ E`. -/
+lemma curryConst_mapsFromPre {K L : PointedSSet.{u}} (i : K ⟶ L) {E F : Cᵒᵖ ⥤ PointedSSet.{u}}
+    (φ : (Functor.const _).obj L ⊗ E ⟶ F) :
+    curryConst L φ ≫ (mapsFromPre i).app F = curryConst K ((Functor.const _).map i ▷ E ≫ φ) :=
+  NatTrans.ext (funext fun _ ↦ MonoidalClosed.curry_pre_app _ _)
+
+/-- A map followed by `w ↦ (0 ↦ w, 1 ↦ *)` is the adjoint of the map on `∂Δ[1] ∧ E ≅ E`. -/
+lemma comp_toMapsFromBoundary {E F : Cᵒᵖ ⥤ PointedSSet.{u}} (g : E ⟶ F) :
+    g ≫ toMapsFromBoundary F = curryConst PtSSet.boundaryInterval
+      ((Functor.const _).map PtSSet.boundaryIntervalToUnit ▷ E ≫ (λ_ E).hom ≫ g) := by
+  refine NatTrans.ext (funext fun V ↦ ?_)
+  change g.app V ≫ (MonoidalClosed.curry (λ_ (F.obj V)).hom ≫
+    (MonoidalClosed.pre PtSSet.boundaryIntervalToUnit).app (F.obj V)) = _
+  rw [MonoidalClosed.curry_pre_app, ← MonoidalClosed.curry_natural_left]
+  congr 1
+  change _ ◁ g.app V ≫ _ ≫ _ = _ ▷ _ ≫ _ ≫ _
+  rw [whisker_exchange_assoc, leftUnitor_naturality]
+  rfl
 
 variable (C) in
 /-- Simplicial loops `Map_*(S¹, -)`, objectwise; `S¹ = Δ[1]/∂Δ[1]` (`PtSSet.circle`). -/

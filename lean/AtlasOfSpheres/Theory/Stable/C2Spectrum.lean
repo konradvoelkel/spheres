@@ -1,6 +1,7 @@
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Action.OrbitCategory
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumHomotopy
 import AtlasOfSpheres.Theory.Motivic.PointedCircle
+import AtlasOfSpheres.Theory.Motivic.PointedPaths
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Basic
 import Mathlib.CategoryTheory.Monoidal.FunctorCategory
@@ -24,9 +25,9 @@ the stable homotopy category of sequential spectra
   `Action.OrbitCategory C2Group` of `C₂` (`ForMathlib/CategoryTheory/Action/OrbitCategory.lean`),
   with the pointwise smash product.
 * `C2Space.signSphere`: the sign representation sphere `S^σ`, the unreduced suspension of the free
-  orbit `C₂/e`, pointed at a pole: the pushout of `R₊ ∧ I ⟵ R₊ ∧ ∂I ⟶ ∂I` for `R` the free orbit,
-  `I` the interval and `∂I` its boundary. Its value at `C₂/e` is a circle on which `C₂` exchanges
-  the two arcs, and at `C₂/C₂` the fixed points `S⁰`.
+  orbit `C₂/e`, pointed at a pole: the pushout of `R₊ ∧ I ⟵ R₊ ∧ ∂I ⟶ S⁰` for `R` the free orbit,
+  `I` the interval and `∂I ≅ S⁰` its boundary. Its value at `C₂/e` is a circle on which `C₂`
+  exchanges the two arcs, and at `C₂/C₂` the fixed points `S⁰`.
 * `C2Space.rhoSusp`: the suspension `X ↦ (S¹ ∧ X) ∧ S^σ` by the regular representation sphere
   `S^ρ = S^{2,1}`, in the same form as `MotSpaceFtOn.suspP1`.
 * `C2Spectrum`: the sequential spectra of `rhoSusp`, and `C2Spectrum.sphere`, the suspension
@@ -39,7 +40,9 @@ is for `MotSpectrumOn.homotopyData`. Those data are not defined yet. They need `
 the simplicial `π_{m+1}` of the `w`-fold `σ`-loops of a fibrant replacement of `X` (levelwise Kan,
 the fibrant objects of the projective model structure on presheaves) at the object `C₂/C₂`; and
 the suspension map along `S^ρ ∧ X ⟶ Y` with its naturality, as `MotivicSuspensionMap.lean` and
-`MotivicNaturality.lean` have it on the motivic side.
+`MotivicNaturality.lean` have it on the motivic side. Built so far: the fibrant replacement
+(`C2Fibrant.lean`), `Ω^σ` (`C2Loops.lean`) and the map `R X ⟶ Ω Ω^σ R Y` of a map
+`S^ρ ∧ X ⟶ Y` (`C2Suspension.lean`).
 
 ## Relation to lane E's topological `C₂`-spaces
 
@@ -92,21 +95,39 @@ abbrev freeOrbit : C2Orbitᵒᵖ ⥤ Type := yoneda.obj (Action.OrbitCategory.mk
 /-- The free orbit with a disjoint basepoint, `(C₂/e)₊`. -/
 abbrev freeOrbitPlus : C2Space := freeOrbit ⋙ discrete ⋙ PointedSSet.addBasepoint
 
-/-- The point with a disjoint basepoint, `S⁰`, as a constant presheaf. -/
-abbrev pointPlus : C2Space :=
-  (Functor.const C2Orbitᵒᵖ).obj PUnit ⋙ discrete ⋙ PointedSSet.addBasepoint
+/-- The collapse `(C₂/e)₊ ⟶ S⁰` of the free orbit to the non-base point of the unit `S⁰`. -/
+def collapse : freeOrbitPlus ⟶ 𝟙_ C2Space where
+  app _ := (PointedSSet.addBasepointForgetAdjunction.homEquiv _ _).symm
+    (SSet.const (PointedSSet.tensorUnitSimplex _))
+  naturality _ _ _ :=
+    ((PointedSSet.addBasepointForgetAdjunction.homEquiv_naturality_left_symm _ _).symm.trans
+      (congrArg _ (SSet.comp_const _ _))).trans (Category.comp_id _).symm
 
-/-- The collapse `(C₂/e)₊ ⟶ S⁰` of the free orbit to a point. -/
-def collapse : freeOrbitPlus ⟶ pointPlus :=
-  Functor.whiskerRight { app := fun _ ↦ TypeCat.ofHom fun _ ↦ PUnit.unit }
-    (discrete ⋙ PointedSSet.addBasepoint)
+/-- The boundary `∂I` of the interval (pointed at `1`) is `S⁰`: the identification, as a map of
+constant presheaves. -/
+def boundaryToUnit : const PtSSet.boundaryInterval ⟶ 𝟙_ C2Space :=
+  (Functor.const C2Orbitᵒᵖ).map PtSSet.boundaryIntervalToUnit
 
 /-- **The sign representation sphere `S^σ`**: the unreduced suspension of the free orbit, the
-pushout of `(C₂/e)₊ ∧ I ⟵ (C₂/e)₊ ∧ ∂I ⟶ S⁰ ∧ ∂I`, pointed at the pole of the basepoint `1` of
-the interval `I`. -/
+pushout of `(C₂/e)₊ ∧ I ⟵ (C₂/e)₊ ∧ ∂I ⟶ S⁰`, the second map the collapse followed by
+`S⁰ ∧ ∂I ≅ ∂I ≅ S⁰`; pointed at the pole of the basepoint `1` of the interval `I`, the other
+pole the image of `S⁰` (`C2Space.signSpherePole`). -/
 def signSphere : C2Space :=
   pushout (freeOrbitPlus ◁ (Functor.const C2Orbitᵒᵖ).map PtSSet.boundaryIntervalι)
-    (collapse ▷ const PtSSet.boundaryInterval)
+    (collapse ▷ const PtSSet.boundaryInterval ≫ (λ_ _).hom ≫ boundaryToUnit)
+
+/-- The arcs `(C₂/e)₊ ∧ I ⟶ S^σ`. -/
+abbrev signSphereArc : freeOrbitPlus ⊗ const PtSSet.interval ⟶ signSphere := pushout.inl _ _
+
+/-- The pole `S⁰ ⟶ S^σ` that is not the base point. -/
+abbrev signSpherePole : 𝟙_ C2Space ⟶ signSphere := pushout.inr _ _
+
+/-- The pushout square of `S^σ`: on `(C₂/e)₊ ∧ ∂I` the arcs are the collapse to the pole. -/
+lemma signSphereArc_condition :
+    freeOrbitPlus ◁ (Functor.const C2Orbitᵒᵖ).map PtSSet.boundaryIntervalι ≫ signSphereArc =
+      (collapse ▷ const PtSSet.boundaryInterval ≫ (λ_ _).hom ≫ boundaryToUnit) ≫
+        signSpherePole :=
+  pushout.condition
 
 /-- The simplicial circle `S¹`, as a constant presheaf. -/
 abbrev circle : C2Space := const PtSSet.circle
