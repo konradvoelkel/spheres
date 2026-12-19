@@ -15,7 +15,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Entries | 98 (proved 74, open_unknown 24) |
 | Families | 155 |
 | Tables | 75, with 3138 values |
-| Rules | 33 |
+| Rules | 35 |
 | Maps | 30 |
 | Map rules | 62 |
 | References | 259 (5 not yet seen) |
@@ -34,7 +34,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Entries | 97 | 1 |
 | Families | 153 | 2 |
 | Tables | 74 | 1 |
-| Rules | 33 | 0 |
+| Rules | 35 | 0 |
 | Map rules | 61 | 1 |
 | Exact sequences | 7 | 0 |
 | Maps | 30 | 0 |

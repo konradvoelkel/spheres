@@ -1240,9 +1240,9 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   is read as `GrpSheaf.IsLocallyTorsion`, every section locally of finite order (decision 36 of `research/lean-track-plan.md`,
   Konrad, 2026-12-19: the present reading until a rationalization of sheaves of groups exists; on abelian sheaves it is
   $F\otimes\mathbb{Q}=0$, proved in `LocallyTorsion.lean`). A localized vanishing rule of the unstable motivic atlas whose range
-  also has such cells is stated where the cells are sheaves of abelian groups ($a\geq b+2$, key `ID.a_ge_b_plus_2`) and where they
-  are sheaves of groups ($a=b+1$, key `ID.a_eq_b_plus_1`), and the cells $a=b$ stay without a statement (`ID.a_eq_b`), as the
-  cells of a table (2026-12-19). An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
+  also has such cells is cut in the data, one rule per range (decision 35 (b), Konrad, 2026-12-19): where the cells are sheaves of
+  abelian groups ($a\geq b+2$), where they are sheaves of groups ($a=b+1$, the docstring marks the reading), and where they are
+  sheaves of pointed sets ($a=b$, without a statement); the generator does not split a range by itself. An unstable motivic item completed at a prime $p$ is read narrowly until Konrad decides
   (decision 32 of `research/lean-track-plan.md`, 2026-12-19, reversible): `AbSheaf.tensor F ℤ_[p] ≅ AbSheaf.tensor V ℤ_[p]`, and only for a
   value $V$ that is a finite $p$-group. Since $\mathbb{Z}_{(p)}\to\mathbb{Z}_p$ is faithfully flat this says that $F\otimes\mathbb{Z}_{(p)}$,
   the $p$-primary part of a torsion sheaf, is $V$; it says nothing about a completion of $F$ ($F\otimes\mathbb{Z}_p$ is one only for

@@ -464,36 +464,38 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
     assert sk["ormsby_padic_stem_minus_two"].category == "localized"
 
 
-def test_a_rationalized_vanishing_rule_is_split_by_the_level_of_its_cells() -> (
+def test_a_rationalized_vanishing_rule_is_cut_by_the_level_of_its_cells() -> (
     None
 ):
     """A sheaf of sets has no rationalization, and a sheaf of groups is rationally 0 when it is locally torsion
-    (decision 36): a vanishing rule is stated where its cells are sheaves of abelian groups and where they are
-    sheaves of groups, each under its own key, and the cells of sets stay without a statement, as those of a table."""
+    (decision 36): the vanishing rule is cut in the data, one rule per range (decision 35 (b)), stated where its
+    cells are sheaves of abelian groups and where they are sheaves of groups, and without a statement where they are
+    sheaves of pointed sets."""
     blocks, skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     sk = {s.key: s for s in skipped}
-    assert "afh_rational_vanishing_above_weight" not in sk
-    rest = sk["afh_rational_vanishing_above_weight.a_eq_b"]
+    rest = sk["afh_rational_vanishing_above_weight_a_eq_b"]
     assert (rest.item, rest.category) == (
-        "afh_rational_vanishing_above_weight",
+        "afh_rational_vanishing_above_weight_a_eq_b",
         "localized",
     )
-    assert "afh_rational_vanishing_above_weight.a_le_b_plus_1" not in sk
-    part = by["afh_rational_vanishing_above_weight.a_ge_b_plus_2"]
-    assert part.item == "afh_rational_vanishing_above_weight"
+    assert not [
+        k
+        for k in [*by, *sk]
+        if k.startswith("afh_rational_vanishing_above_weight.")
+    ]
+    part = by["afh_rational_vanishing_above_weight"]
     assert "∧ a ≥ b + 2)" in part.binders
     assert part.statement == (
         "AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) ℚ) (ZeroSheaf k)"
     )
-    assert "Stated for a ≥ b + 2 only" in part.doc
-    grp = by["afh_rational_vanishing_above_weight.a_eq_b_plus_1"]
-    assert grp.item == "afh_rational_vanishing_above_weight"
+    assert "decision 36" not in part.doc
+    grp = by["afh_rational_vanishing_above_weight_a_eq_b_plus_1"]
     assert "∧ a = b + 1)" in grp.binders
     assert grp.statement == (
         "GrpSheaf.IsLocallyTorsion (UnstablePiGrp k (MotSphere k p.toNat q.toNat) a.toNat b.toNat)"
     )
-    assert "locally torsion (decision 36)" in grp.doc
+    assert "read as locally torsion" in grp.doc and "(decision 36)" in grp.doc
     # only the value 0, and only rationalized
     c = ctx()
     c.tensor, c.loc = True, ("rationalization", 0)
