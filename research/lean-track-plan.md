@@ -347,6 +347,9 @@ Everything else is independent.
   **Merged, pushed and deployed the same day, at Konrad's word** (lanes L, C, U, K; lane G had not started): `π₁` to `π₄` of `G₂` (six cells);
   the Jacobi identity of `𝔢₈` (L4 complete); (a4) and (a1) of C2 (left: (a3) and the assembly, 1,000 to 1,800 lines); the two rules of `J` from
   two named hypotheses; decision 37 carried out. 140 proved, 3,452 statements.
+  **Resumed the same day, at Konrad's word**: lane L `π₅(G₂) = 0` (the boundary `π₆(S⁶) → π₅(SU(3))`); lane C the first part of (a3), the
+  3-connected cover of `S³`; lane U Whitehead's stable `J` (`StableJ`); lane K the pointed layer of the frame; lane G steps 1 and 2 of V4 (the local
+  model of `𝔾ₘ^{∧q}` and its `𝔸¹`-invariance), then step 3 after lane K's pointed layer; the simplicial circle of V5 later, to a classical lane.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
