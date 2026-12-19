@@ -713,7 +713,7 @@ files prepared for TauCeti; one definition for the three evaluation maps `evalSO
 |---|---|---|---|
 | 34 | The category of `C₂`-spaces under K4 | (b), as lane K recommends: presheaves of pointed simplicial sets on the orbit category, built as the motivic spaces are | K4 |
 | 36 | "Rationally 0" on a sheaf of groups | for now "every section is locally of finite order"; the cell of pointed sets stays without a statement. Konrad: later done properly, by a rationalization of sheaves (an open item in `TODO.md`) | M2 |
-| 32 | "Completed at `p`" on an unstable sheaf of abelian groups | (a), the narrow rule: `F ⊗ ℤ_(p) ≅ V ⊗ ℤ_(p)`, only for a finite `p`-group `V` (the `p`-primary parts agree); a completion of sheaves may later replace it, with this reading as a lemma | M2, G3 |
+| 32 | "Completed at `p`" on an unstable sheaf of abelian groups | (a), the narrow rule of the draft: `F ⊗ ℤ_p ≅ V ⊗ ℤ_p` (`ℤ_[p]` in Lean), only for a finite `p`-group `V`, so the `p`-primary parts agree (with `ℤ_(p)` it would say the same, by faithful flatness); a completion of sheaves may later replace it, with this reading as a lemma | M2, G3 |
 | 35 | The generator splits a rule's range by itself | (b): the rule is cut in the data, one rule per range (as decision 25 proposed), and the generator's code for it goes | M2 |
 
 ### The background of the decided points, as they were put
