@@ -42,14 +42,11 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
 ## Not formalized
 
 The simplicial suspension `π_{n+w,w}(E) ⟶ π_{n+1+w,w}(S¹ ∧ E)` in degree `n = 0`, and with it the
-stabilization and the realizations out of a sheaf of sets. It needs two things that are not in the
-library:
+stabilization and the realizations out of a sheaf of sets. Of the two things it needs, the first
+is now proved: `π_0(Map_*(S¹, K)) ≃ π_1(K)` for a pointed Kan complex `K`, naturally in `K`
+(`PtSSet.loopPiZeroEquiv`, `PtSSet.loopPiZero_natural`, `PointedLoopsZero.lean`). The second is
+not in the library:
 
-* `π_0(Map_*(S¹, K)) ≃ π_1(K)` for a pointed Kan complex `K`, naturally in `K`. `PtSSet.loopPi`
-  (`PointedPaths.lean`) is this map in the degrees `n + 1`, where the connecting map of the path
-  fibration is an isomorphism of groups; TauCeti's connecting map `SSet.KanComplex.δ` exists in
-  degree `0` as a map of sets, and its bijectivity for a fibration with contractible total space
-  is not proved there.
 * a map `hofib ((Ω W)(𝔾ₘ × -) ⟶ Ω W) ⟶ Ω hofib (W(𝔾ₘ × -) ⟶ W)` of pointed spaces, which exchanges
   the simplicial loops with the paths of the homotopy fibre. In positive degree the kernel formula
   `gmLoopSpacePiIso` stands in for it; `π_0` has no kernel formula.

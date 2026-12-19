@@ -87,6 +87,7 @@ import AtlasOfSpheres.Theory.Presheaf.SPshMaps
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrant
 import AtlasOfSpheres.Theory.Motivic.PointedPaths
 import AtlasOfSpheres.Theory.Motivic.PointedLoops
+import AtlasOfSpheres.Theory.Motivic.PointedLoopsZero
 import AtlasOfSpheres.Theory.Motivic.MotivicCotensor
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
 import AtlasOfSpheres.Theory.Motivic.MotivicLoops
