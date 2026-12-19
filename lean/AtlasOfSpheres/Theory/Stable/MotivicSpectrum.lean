@@ -1,6 +1,6 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
-import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumHomotopy
 import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 import Mathlib.CategoryTheory.Localization.Construction
 
@@ -15,6 +15,11 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   pointed motivic spaces over `S`, sequences `E_n` with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`,
   and their maps (a category). With `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` (not formalized, not used) these are the
   `ℙ¹`-spectra of the literature.
+* `MotSpectrumOn.homotopyData S`: the homotopy presheaves, the suspension maps and the indices as
+  homotopy data for the sequential spectra of `suspP1` (`SequentialSpectrum.HomotopyData`,
+  `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`). Everything below, the homotopy
+  sheaves, the `π_{*,*}`-isomorphisms and `SH(S)`, is the general construction there for these
+  data, under the names it has always had here; `SH(C₂)` is meant to be the second instance.
 * `MotSpectrumOn.stablePi E s w`: the homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)`,
   the colimit along the suspension maps of the structure maps (`MotivicSuspensionMap.lean`), in
   the Nisnevich sheaves of abelian groups on `Sm/S`; a functor of the spectrum
@@ -89,25 +94,48 @@ abbrev MotSpectrumOn : Type (u + 1) := SequentialSpectrum (suspP1 S)
 
 namespace MotSpectrumOn
 
+variable (S) in
+/-- The homotopy presheaves `π_{m+1+w,w}` of pointed motivic spaces, as a functor. -/
+@[simps]
+def piFunctor (m w : ℕ) : MotSpaceFtOn S ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} where
+  obj X := motivicPiPresheaf X m w
+  map f := motivicPiPresheafMap f m w
+  map_id X := motivicPiPresheafMap_id X m w
+  map_comp f g := motivicPiPresheafMap_comp f g m w
+
+variable (S) in
+/-- **The homotopy data of motivic spectra** (`SequentialSpectrum.HomotopyData`,
+`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`): the homotopy presheaves
+`π_{m+1+w,w}`, the suspension maps of `MotivicSuspensionMap.lean` and their naturality
+(`MotivicNaturality.lean`), sheafification and abelianization before the colimit, and the
+indices `stablePiStart`, `stablePiDegree`, `stablePiWeight` of `MotivicStable.lean`. Everything
+below, up to `SH(S)`, is the general construction for these data. -/
+def homotopyData :
+    SequentialSpectrum.HomotopyData (suspP1 S) ((SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) (AbSheafOn S) where
+  π := piFunctor S
+  susp f m w := motivicSuspension f m w
+  susp_natural h m w := motivicSuspension_natural h m w
+  L := abSheafifyFunctor S
+  start := stablePiStart
+  degree := stablePiDegree
+  weight := stablePiWeight
+
 /-- The sequence of presheaves of groups `π_{a,b}(E_N) ⟶ π_{a+2,b+1}(E_{N+1}) ⟶ ⋯` for
 `a = m + 1 + w`, `b = w`, along the suspension maps of the structure maps. -/
-def piSequence (E : MotSpectrumOn S) (N m w : ℕ) : ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
-  Functor.ofSequence (X := fun n ↦ motivicPiPresheaf (E.obj (N + n)) (m + n) (w + n))
-    fun n ↦ motivicSuspension (E.σ (N + n)) (m + n) (w + n)
+abbrev piSequence (E : MotSpectrumOn S) (N m w : ℕ) : ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
+  (homotopyData S).piSequence E N m w
 
 /-- **The homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` of a spectrum**, for all
 integers `s`, `w`: the colimit, in the Nisnevich sheaves of abelian groups on `Sm/S`, of the
 sheaves `π_{s+2n,w+n}(E_n)` (`n ≥ N`, `stablePiStart`) along the suspension maps. -/
-def stablePi (E : MotSpectrumOn S) (s w : ℤ) : AbSheafOn S :=
-  colimit (E.piSequence (stablePiStart s w) (stablePiDegree s w) (stablePiWeight s w) ⋙
-    abSheafifyFunctor S)
+abbrev stablePi (E : MotSpectrumOn S) (s w : ℤ) : AbSheafOn S :=
+  (homotopyData S).stablePi E s w
 
 /-- The inclusion of the `n`-th term, `π_{s+2(N+n),w+N+n}(E_{N+n}) ⟶ π_{s,w}(E)`. -/
-def stablePi.ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ) :
+abbrev stablePi.ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ) :
     motivicPiAb (E.obj (stablePiStart s w + n)) (stablePiDegree s w + n) (stablePiWeight s w + n) ⟶
       E.stablePi s w :=
-  colimit.ι (E.piSequence (stablePiStart s w) (stablePiDegree s w) (stablePiWeight s w) ⋙
-    abSheafifyFunctor S) n
+  SequentialSpectrum.HomotopyData.stablePi.ι (homotopyData S) E s w n
 
 /-- **Stabilization for a motivic spectrum**: if the suspension maps of the sheaves
 `π_{s+2M,w+M}(E_M)` are isomorphisms from the `n`-th term of the sequence on, the `n`-th term is
@@ -119,7 +147,8 @@ theorem stablePi.isIso_ι (E : MotSpectrumOn S) (s w : ℤ) (n : ℕ)
     IsIso (stablePi.ι E s w n) :=
   Functor.isIso_ι_of_isIso_map_succ (colimit.isColimit _) fun j hj ↦ by
     have := h j hj
-    exact (congrArg (abSheafifyFunctor S).map (Functor.ofSequence_map_homOfLE_succ _ j)).symm ▸ this
+    exact (congrArg (abSheafifyFunctor S).map
+      ((homotopyData S).piSequence_map_succ E _ _ _ j)).symm ▸ this
 
 variable (S) in
 /-- **The motivic sphere spectrum** `𝟙 = (S^{0,0}, S^{2,1}, S^{4,2}, …)` over `S`, with the
@@ -137,30 +166,17 @@ theorem motivicStablePi_eq_stablePi_sphere (s w : ℤ) :
 namespace MotSpectrumOn
 
 /-- The map of the sequences of presheaves of groups that a map of spectra induces. -/
-def piSequenceMap {E F : MotSpectrumOn S} (f : E ⟶ F) (N m w : ℕ) :
+abbrev piSequenceMap {E F : MotSpectrumOn S} (f : E ⟶ F) (N m w : ℕ) :
     E.piSequence N m w ⟶ F.piSequence N m w :=
-  NatTrans.ofSequence (fun n ↦ motivicPiPresheafMap (f.app (N + n)) (m + n) (w + n)) fun n ↦
-    (congrArg (· ≫ motivicPiPresheafMap (f.app (N + (n + 1))) (m + (n + 1)) (w + (n + 1)))
-      (Functor.ofSequence_map_homOfLE_succ
-        (fun k ↦ motivicSuspension (E.σ (N + k)) (m + k) (w + k)) n)).trans
-      ((motivicSuspension_natural (f.comm (N + n)) (m + n) (w + n)).trans
-        (congrArg (motivicPiPresheafMap (f.app (N + n)) (m + n) (w + n) ≫ ·)
-          (Functor.ofSequence_map_homOfLE_succ
-            (fun k ↦ motivicSuspension (F.σ (N + k)) (m + k) (w + k)) n).symm))
+  (homotopyData S).piSequenceMap f N m w
 
 /-- The sequence of presheaves of groups of a spectrum, as a functor of the spectrum. -/
-def piSequenceFunctor (N m w : ℕ) : MotSpectrumOn S ⥤ ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} where
-  obj E := E.piSequence N m w
-  map f := piSequenceMap f N m w
-  map_id E := NatTrans.ext (funext fun n ↦
-    motivicPiPresheafMap_id (E.obj (N + n)) (m + n) (w + n))
-  map_comp f g := NatTrans.ext (funext fun n ↦
-    motivicPiPresheafMap_comp (f.app (N + n)) (g.app (N + n)) (m + n) (w + n))
+abbrev piSequenceFunctor (N m w : ℕ) : MotSpectrumOn S ⥤ ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
+  (homotopyData S).piSequenceFunctor N m w
 
 /-- **`π_{s,w}` as a functor on spectra.** -/
-def stablePiFunctor (s w : ℤ) : MotSpectrumOn S ⥤ AbSheafOn S :=
-  piSequenceFunctor (stablePiStart s w) (stablePiDegree s w) (stablePiWeight s w) ⋙
-    (Functor.whiskeringRight ℕ _ _).obj (abSheafifyFunctor S) ⋙ colim
+abbrev stablePiFunctor (s w : ℤ) : MotSpectrumOn S ⥤ AbSheafOn S :=
+  (homotopyData S).stablePiFunctor s w
 
 lemma stablePiFunctor_obj (E : MotSpectrumOn S) (s w : ℤ) :
     (stablePiFunctor s w).obj E = E.stablePi s w := rfl
@@ -168,43 +184,43 @@ lemma stablePiFunctor_obj (E : MotSpectrumOn S) (s w : ℤ) :
 variable (S) in
 /-- The `π_{*,*}`-isomorphisms: the maps of spectra that induce isomorphisms of all homotopy
 sheaves `π_{s,w}`. -/
-def piIsomorphisms : MorphismProperty (MotSpectrumOn S) :=
-  fun _ _ f ↦ ∀ s w : ℤ, IsIso ((stablePiFunctor s w).map f)
+abbrev piIsomorphisms : MorphismProperty (MotSpectrumOn S) :=
+  (homotopyData S).piIsomorphisms
 
 lemma piIsomorphisms_of_isIso {E F : MotSpectrumOn S} (f : E ⟶ F) [IsIso f] :
     piIsomorphisms S f :=
-  fun _ _ ↦ inferInstance
+  (homotopyData S).piIsomorphisms_of_isIso f
 
 /-! ### The stable motivic homotopy category -/
 
 /-- The homotopy sheaves invert the `π_{*,*}`-isomorphisms, by definition. -/
 lemma piIsomorphisms_isInvertedBy (s w : ℤ) :
     (piIsomorphisms S).IsInvertedBy (stablePiFunctor s w) :=
-  fun _ _ _ hf ↦ hf s w
+  (homotopyData S).piIsomorphisms_isInvertedBy s w
 
 variable (S) in
 /-- **The stable motivic homotopy category `SH(S)`**, as the localization of the
-`S¹ ∧ 𝔾ₘ`-spectra at the `π_{*,*}`-isomorphisms. -/
-def SH : Type (u + 1) := (piIsomorphisms S).Localization
+`S¹ ∧ 𝔾ₘ`-spectra at the `π_{*,*}`-isomorphisms: the stable homotopy category of the homotopy
+data `homotopyData S`. -/
+def SH : Type (u + 1) := (homotopyData S).StableCategory
 
-instance : Category (SH S) := inferInstanceAs (Category (piIsomorphisms S).Localization)
+instance : Category (SH S) := inferInstanceAs (Category (homotopyData S).StableCategory)
 
 variable (S) in
 /-- The localization functor from spectra to `SH(S)`. -/
-def toSH : MotSpectrumOn S ⥤ SH S := (piIsomorphisms S).Q
+def toSH : MotSpectrumOn S ⥤ SH S := (homotopyData S).toStable
 
 instance : (toSH S).IsLocalization (piIsomorphisms S) :=
-  inferInstanceAs ((piIsomorphisms S).Q.IsLocalization (piIsomorphisms S))
+  inferInstanceAs ((homotopyData S).toStable.IsLocalization (homotopyData S).piIsomorphisms)
 
 namespace SH
 
 /-- **The homotopy sheaf `π_{s,w}` on `SH(S)`.** -/
-def stablePi (s w : ℤ) : SH S ⥤ AbSheafOn S :=
-  Localization.Construction.lift (stablePiFunctor s w) (piIsomorphisms_isInvertedBy s w)
+def stablePi (s w : ℤ) : SH S ⥤ AbSheafOn S := (homotopyData S).stablePiLocalized s w
 
 /-- `π_{s,w}` on `SH(S)` restricts to `π_{s,w}` of spectra. -/
 lemma toSH_comp_stablePi (s w : ℤ) : toSH S ⋙ stablePi s w = stablePiFunctor s w :=
-  Localization.Construction.fac _ _
+  (homotopyData S).toStable_comp_stablePiLocalized s w
 
 variable (S) in
 /-- The sphere spectrum, as an object of `SH(S)`. -/
@@ -218,11 +234,8 @@ end SH
 
 /-- A map of spectra is an isomorphism in `SH(S)` exactly when it is a `π_{*,*}`-isomorphism. -/
 theorem isIso_toSH_map_iff {E F : MotSpectrumOn S} (f : E ⟶ F) :
-    IsIso ((toSH S).map f) ↔ piIsomorphisms S f := by
-  refine ⟨fun h s w ↦ ?_, fun h ↦ Localization.inverts (toSH S) (piIsomorphisms S) f h⟩
-  have : IsIso ((toSH S ⋙ SH.stablePi s w).map f) :=
-    inferInstanceAs (IsIso ((SH.stablePi s w).map ((toSH S).map f)))
-  exact (NatIso.isIso_map_iff (eqToIso (SH.toSH_comp_stablePi s w)) f).1 this
+    IsIso ((toSH S).map f) ↔ piIsomorphisms S f :=
+  (homotopyData S).isIso_toStable_map_iff f
 
 end MotSpectrumOn
 
