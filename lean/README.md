@@ -222,6 +222,17 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
 
+### `Theory/Presheaf/`: The frame of fibrant simplicial presheaves
+
+What the motivic spaces and the $C_2$-spaces have in common (decision 37 of `research/lean-track-plan.md`): simplicial presheaves on a category
+with small representatives, made fibrant by the small object argument for a small set of maps closed under a shift. `motivicFrame` and
+`C2SPsh.frame` are its two instances.
+
+| File | What it is |
+|---|---|
+| `SPshFrame.lean` | A frame for fibrant simplicial presheaves: generating maps with the horns at the representatives, `J` closed under the left adjoint of a shift, the fibrant replacement, fibrant presheaves objectwise Kan and their shifts fibrant |
+| `SPshCotensor.lean` | Cotensors of fibrant simplicial presheaves by simplicial sets: the corner map of a cotensor by a monomorphism keeps the right lifting property against `J` |
+
 ### `Theory/Stable/`: Spectra and completions
 
 The completed classical spheres of Bousfield and Kan, motivic spectra, the completion of a motivic spectrum by its universal property, the effective covers.

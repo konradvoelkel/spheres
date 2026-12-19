@@ -1,15 +1,7 @@
 import AtlasOfSpheres.Theory.Stable.C2Spectrum
-import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
-import Mathlib.AlgebraicTopology.SimplicialSet.Horn
-import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
-import Mathlib.CategoryTheory.Adjunction.Evaluation
-import Mathlib.CategoryTheory.LiftingProperties.Adjunction
+import AtlasOfSpheres.Theory.Presheaf.SPshCotensor
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Complete
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
-import Mathlib.CategoryTheory.Presentable.Presheaf
-import Mathlib.CategoryTheory.Presentable.Type
-import Mathlib.CategoryTheory.SmallObject.Basic
-import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 
 /-!
 # The fibrant replacement of `C₂`-spaces
@@ -18,28 +10,31 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The first step towards the homotopy groups of `C₂`-spaces (`C2Spectrum.lean`): a fibrant
-replacement functor, by the small object argument, as `MotivicFibrant.lean` has it on the motivic
-side, here without localizing maps.
+replacement functor, by the small object argument. It is the general frame of fibrant simplicial
+presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track) with the
+`C₂` data (`C2SPsh.frame`), as `motivicFrame` is the motivic one; here without localizing maps.
 
 * `C2SPsh`: unpointed simplicial presheaves on the orbit category of `C₂`.
-* `C2SPsh.J`: the horn inclusions at the representables, `F_c Λ[n+1, i] ⟶ F_c Δ[n+1]`, with
-  `F_c K = K ⊗ y c` mathlib's left adjoint of evaluation at the orbit `c`
-  (`evaluationLeftAdjoint`), and their products with the powers of the free orbit `y(C₂/e)`. Its
+* `C2SPsh.frame`: the representatives are all orbits; the generating maps are the horn inclusions
+  at the representables, `F_c Λ[n+1, i] ⟶ F_c Δ[n+1]`, with `F_c K = K ⊗ y c` mathlib's left
+  adjoint of evaluation at the orbit `c` (`evaluationLeftAdjoint`); the shift is
+  `Z ↦ Z^{y(C₂/e)}`, right adjoint to the product with the free orbit `y(C₂/e)`.
+* `C2SPsh.J`: the frame's `J`, the horns and their products with the powers of `y(C₂/e)`. Its
   injective objects have Kan complexes as values (`C2SPsh.IsFibrant.kanComplex`): they are
   fibrant in the projective model structure, which by Elmendorf's theorem models `C₂`-spaces (not
   formalized). The products make `Z ↦ Z^{y(C₂/e)}` keep fibrant objects fibrant
   (`C2SPsh.IsFibrant.freeShift`), by the adjunction alone; the `σ`-loops need this.
-* `C2SPsh.fibrantReplacement`, `C2SPsh.toFibrantReplacement`: the small object argument for `J`
-  (`HasSmallObjectArgument C2SPsh.J`), applied to `X ⟶ *`; `X ⟶ R X` has the left lifting
-  property against the `J`-fibrations (`toFibrantReplacement_mem`).
+* `C2SPsh.fibrantReplacement`, `C2SPsh.toFibrantReplacement`: the small object argument for `J`,
+  applied to `X ⟶ *`; `X ⟶ R X` has the left lifting property against the `J`-fibrations
+  (`toFibrantReplacement_mem`).
 * `C2Space.forget`, `C2Space.fibrantReplacement`: the same for pointed `C₂`-spaces, pointed by the
   image of the base point, a functor with `X ⟶ R X` natural (`C2Space.toFibrantReplacement`).
 
 ## Generality
 
-The argument is the one for simplicial presheaves on any small category; the orbit category of
-`C₂` is the case needed here, and it is in `Type`, so the small object argument runs in universe
-`0`.
+The argument is the frame's, for simplicial presheaves on any category with small
+representatives; the orbit category of `C₂` is the case needed here, and it is in `Type`, so the
+small object argument runs in universe `0`.
 
 ## References
 
@@ -67,105 +62,96 @@ abbrev freeOrbit : C2SPsh := C2Space.freeOrbit ⋙ C2Space.discrete
 of `Z` at `C₂/H × C₂/e`. -/
 abbrev freeShift : C2SPsh ⥤ C2SPsh := ihom freeOrbit
 
-/-- The product of a map with `y(C₂/e)`. -/
-def shiftArrow (f : Arrow C2SPsh) : Arrow C2SPsh := Arrow.mk (freeOrbit ◁ f.hom)
-
-/-- The index of a generating map: a horn `Λ[n+1, i]`, an orbit `c` and a power `k`. -/
-abbrev HornIndex : Type := (n : ℕ) × Fin (n + 2) × C2Orbit × ℕ
-
-/-- The generating map `y(C₂/e)^k × F_c Λ[n+1, i] ⟶ y(C₂/e)^k × F_c Δ[n+1]` of an index. -/
-def hornGen (j : HornIndex) : Arrow C2SPsh :=
-  shiftArrow^[j.2.2.2]
-    (Arrow.mk ((evaluationLeftAdjoint SSet.{0} (op j.2.2.1)).map (SSet.horn (j.1 + 1) j.2.1).ι))
+/-- **The `C₂` frame**: all orbits as representatives, the horns at the representables as
+generating maps, and the shift `Z ↦ Z^{y(C₂/e)}`. -/
+abbrev frame : SPshFrame C2Orbit where
+  Sk := C2Orbit
+  sk := 𝟭 _
+  Gen := (n : ℕ) × Fin (n + 2) × C2Orbit
+  gen j := Arrow.mk ((evaluationLeftAdjoint SSet.{0} (op j.2.2)).map (SSet.horn (j.1 + 1) j.2.1).ι)
+  horn n i c := ⟨n, i, c⟩
+  gen_horn _ _ _ := rfl
+  shiftLeft := tensorLeft freeOrbit
+  shift := freeShift
+  shiftAdj := ihom.adjunction freeOrbit
 
 /-- **The generating maps**: the horn inclusions at the representables, and their products with
 the powers of the free orbit `y(C₂/e)`. The products are trivial cofibrations of the projective
 model structure, so the injective objects are the same as for the horns alone (not formalized,
 not used); they are there so that `Z ↦ Z^{y(C₂/e)}` keeps fibrant objects fibrant by the
 adjunction alone (`IsFibrant.freeShift`), as `SPsh.genGm` does for `𝔾ₘ` on the motivic side. -/
-def J : MorphismProperty C2SPsh := .ofHoms fun j : HornIndex ↦ (hornGen j).hom
+abbrev J : MorphismProperty C2SPsh := frame.J
 
-instance : IsLocallyPresentable.{0} SSet.{0} :=
-  inferInstanceAs (IsLocallyPresentable.{0} (SimplexCategoryᵒᵖ ⥤ Type))
-
-/-- The small object argument applies to `J`: simplicial presheaves on a small category are
-locally presentable. -/
-instance : J.HasSmallObjectArgument.{0} :=
-  MorphismProperty.hasSmallObjectArgument_ofHoms hornGen
+instance : EssentiallySmall.{0} C2Orbit := essentiallySmallSelf _
 
 /-- A simplicial presheaf is fibrant when `X ⟶ *` has the right lifting property against `J`. -/
-def IsFibrant (X : C2SPsh) : Prop := J.rlp (terminal.from X)
-
-/-- `X ↦ (X ⟶ *)`, as a functor to arrows. -/
-def toTerminalArrow : C2SPsh ⥤ Arrow C2SPsh where
-  obj X := Arrow.mk (terminal.from X)
-  map f := Arrow.homMk f (𝟙 _)
-
-/-- The functorial factorization of the small object argument for `J`. -/
-def factorization : MorphismProperty.FunctorialFactorizationData J.rlp.llp J.rlp :=
-  MorphismProperty.functorialFactorizationData _ _
+abbrev IsFibrant (X : C2SPsh) : Prop := frame.IsFibrant X
 
 /-- The fibrant replacement functor: the small object argument for `J`, applied to `X ⟶ *`. -/
-def fibrantReplacement : C2SPsh ⥤ C2SPsh := toTerminalArrow ⋙ factorization.Z
+abbrev fibrantReplacement : C2SPsh ⥤ C2SPsh := frame.fibrantReplacement
 
 /-- The map `X ⟶ R X` to the fibrant replacement, natural in `X`. -/
-def toFibrantReplacement : 𝟭 C2SPsh ⟶ fibrantReplacement :=
-  Functor.whiskerLeft toTerminalArrow factorization.i
+abbrev toFibrantReplacement : 𝟭 C2SPsh ⟶ fibrantReplacement := frame.toFibrantReplacement
 
 /-- The fibrant replacement is fibrant. -/
-theorem isFibrant_fibrantReplacement (X : C2SPsh) : IsFibrant (fibrantReplacement.obj X) := by
-  have h := factorization.hp (toTerminalArrow.obj X)
-  have e : factorization.p.app (toTerminalArrow.obj X) =
-      terminal.from (fibrantReplacement.obj X) := terminalIsTerminal.hom_ext _ _
-  rwa [e] at h
+theorem isFibrant_fibrantReplacement (X : C2SPsh) : IsFibrant (fibrantReplacement.obj X) :=
+  frame.isFibrant_fibrantReplacement X
 
 /-- `X ⟶ R X` has the left lifting property against every map with the right lifting property
 against `J`. -/
 theorem toFibrantReplacement_mem (X : C2SPsh) : J.rlp.llp (toFibrantReplacement.app X) :=
-  factorization.hi (toTerminalArrow.obj X)
+  frame.toFibrantReplacement_mem X
 
-open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- A map with the right lifting property against `J` is objectwise a Kan fibration. -/
-lemma fibration_app {X Y : C2SPsh} {p : X ⟶ Y} (hp : J.rlp p) (c : C2Orbit) :
-    Fibration (p.app (op c)) := by
-  refine (fibration_iff _).2 ?_
-  intro A B j hj
-  simp only [SSet.modelCategoryQuillen.J, MorphismProperty.iSup_iff] at hj
-  obtain ⟨n, ⟨i⟩⟩ := hj
-  exact ((evaluationAdjunctionRight SSet.{0} (op c)).hasLiftingProperty_iff _ p).1
-    (hp _ (MorphismProperty.ofHoms.mk (f := fun j : HornIndex ↦ (hornGen j).hom) ⟨n, i, c, 0⟩))
-
-open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The values of a fibrant simplicial presheaf are Kan complexes. -/
 theorem IsFibrant.kanComplex {X : C2SPsh} (hX : IsFibrant X) (c : C2Orbit) :
     SSet.KanComplex (X.obj (op c)) :=
-  (HomotopicalAlgebra.isFibrant_iff_of_isTerminal _ (terminalIsTerminal.isTerminalObj
-    ((evaluation _ _).obj (op c)) _)).2 (fibration_app hX c)
-
-instance (X : C2SPsh) (c : C2Orbit) : SSet.KanComplex ((fibrantReplacement.obj X).obj (op c)) :=
-  (isFibrant_fibrantReplacement X).kanComplex c
+  SPshFrame.IsFibrant.kanComplex hX c
 
 /-- A map with the right lifting property against `J` keeps it after `Z ↦ Z^{y(C₂/e)}`: the
 generating maps are closed under the left adjoint `y(C₂/e) × -`. -/
-theorem rlp_freeShift {X Y : C2SPsh} {p : X ⟶ Y} (hp : J.rlp p) : J.rlp (freeShift.map p) := by
-  intro A B f hf
-  obtain ⟨⟨n, i, c, k⟩⟩ := hf
-  have h := hp _ (MorphismProperty.ofHoms.mk (f := fun j : HornIndex ↦ (hornGen j).hom)
-    ⟨n, i, c, k + 1⟩)
-  rw [hornGen, Function.iterate_succ_apply'] at h
-  exact ((ihom.adjunction freeOrbit).hasLiftingProperty_iff _ p).1 h
-
-/-- A simplicial presheaf is fibrant when its map to some terminal object has the right lifting
-property against `J`. -/
-lemma isFibrant_iff_of_isTerminal {X T : C2SPsh} (f : X ⟶ T) (hT : IsTerminal T) :
-    IsFibrant X ↔ J.rlp f :=
-  J.rlp.arrow_mk_iso_iff
-    (Arrow.isoMk (Iso.refl _) (terminalIsTerminal.uniqueUpToIso hT) (hT.hom_ext _ _))
+theorem rlp_freeShift {X Y : C2SPsh} {p : X ⟶ Y} (hp : J.rlp p) : J.rlp (freeShift.map p) :=
+  frame.rlp_shift hp
 
 /-- **`Z^{y(C₂/e)}` is fibrant when `Z` is.** -/
 theorem IsFibrant.freeShift {Z : C2SPsh} (hZ : IsFibrant Z) : IsFibrant (freeShift.obj Z) :=
-  (isFibrant_iff_of_isTerminal _
-    (terminalIsTerminal.isTerminalObj C2SPsh.freeShift _)).2 (rlp_freeShift hZ)
+  SPshFrame.IsFibrant.shift hZ
+
+open MonoidalCategory.Arrow in
+/-- `y(C₂/e) × -` commutes with the pushout products with constant presheaves. -/
+def freeOrbitPushoutProductIso {K L : SSet.{0}} (i : K ⟶ L) (g : Arrow C2SPsh) :
+    ((SPshFrame.const C2Orbit).map i □ Arrow.mk (freeOrbit ◁ g.hom)) ≅
+      Arrow.mk (freeOrbit ◁ ((SPshFrame.const C2Orbit).map i □ g).hom) :=
+  PushoutProduct.braiding _ _ ≪≫ (PushoutProduct.whiskerLeftIso g _).symm ≪≫
+    (tensorLeft freeOrbit).mapArrow.mapIso (PushoutProduct.braiding g _)
+
+/-- **The `C₂` frame for the cotensor theorem**: no maps other than horns, and `y(C₂/e) × -`
+commutes with the pushout products with constant presheaves, so the shift `Z ↦ Z^{y(C₂/e)}` is
+compatible with the corner maps of cotensors. -/
+def cotensorData : SPshFrame.CotensorData frame where
+  Loc := PEmpty
+  loc := PEmpty.elim
+  locGen := PEmpty.elim
+  gen_locGen s := s.elim
+  cases g := Or.inl ⟨g.1, g.2.1, g.2.2, rfl⟩
+  shift_lift := by
+    intro g X Y p K L i _ sq h
+    refine ((SPshFrame.cotensorAdjunction₂ C2Orbit).hasLiftingProperty_iff
+      (SPshFrame.tensorPushoutObjObj i _) sq).1 ?_
+    refine (HasLiftingProperty.iff_of_arrow_iso_left
+      (SPshFrame.tensorPushoutObjObjιIso i _) p).1 ?_
+    refine (HasLiftingProperty.iff_of_arrow_iso_left (freeOrbitPushoutProductIso i g) p).2 ?_
+    refine ((ihom.adjunction freeOrbit).hasLiftingProperty_iff _ p).2 ?_
+    refine (HasLiftingProperty.iff_of_arrow_iso_left
+      (SPshFrame.tensorPushoutObjObjιIso i g.hom) _).2 ?_
+    exact ((SPshFrame.cotensorAdjunction₂ C2Orbit).hasLiftingProperty_iff _ _).2
+      (h (Functor.PullbackObjObj.ofHasPullback _ _ _))
+
+/-- **The path objects of a fibrant `C₂`-presheaf**: for a fibrant `Y` and a monomorphism
+`i : K ⟶ L` of simplicial sets, the restriction `Y ^ L ⟶ Y ^ K` has the right lifting property
+against `J`; for `∂Δ[1] ⟶ Δ[1]` this is the path object `Y ^ Δ[1] ⟶ Y ^ ∂Δ[1]`. -/
+theorem IsFibrant.rlp_cotensor_map {Y : C2SPsh} (hY : IsFibrant Y) {K L : SSet.{0}}
+    (i : K ⟶ L) [Mono i] : J.rlp (((SPshFrame.cotensor C2Orbit).map i.op).app Y) :=
+  SPshFrame.IsFibrant.rlp_cotensor_map cotensorData hY i
 
 end C2SPsh
 
