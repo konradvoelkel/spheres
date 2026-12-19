@@ -319,6 +319,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
 | `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
 | `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
+| `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
 | `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |
 | `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
