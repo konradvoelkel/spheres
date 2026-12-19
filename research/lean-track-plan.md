@@ -314,6 +314,9 @@ Everything else is independent.
   (`wave-2-lane-*.md`): `exists_zpow_coneGenLoop` worked out on paper (80 to 120 lines), C2's step (a2) planned in four steps, the lift of E1 for
   every odd `k` checked by hand, a draft for M2 (`wave-2-lane-m-m2-draft.patch`, untested), and K2 found larger than its row says: it needs a
   category of `C₂`-spectra first (K4, or lane E), because the sources compare completed spectra, not completed groups.
+  **Went on 2026-12-19, at Konrad's word, each lane to the next pause point** (Opus 5.5): lane L `exists_zpow_coneGenLoop` and the splitting
+  `G ≃ₜ X × H` of L3; lane C step (a2) of C2 (the one-cell form if the general one stalls); lane E the lift of E1 for every odd `k`; lane G M2 in the
+  narrow reading of decision 32; lane K the comparison of `SH.stablePiEta` with `etaPeriodicPi` and a design note for K4 (K2 waits for decision 33).
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
