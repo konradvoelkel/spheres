@@ -90,8 +90,9 @@ if (PROVED_JSON)
     join(OUT, "lean-proved.json"),
     JSON.stringify({ generated: VDATE, commit: VERSION, statements: PROVED_JSON }, null, 1) + "\n",
   );
-if (existsSync(join(dirname(BUNDLE), "lean-audit.json")))
-  cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
+// written by build_browser_data.py beside the bundle: the axiom audit, or what lean/proved.txt records of it
+if (existsSync(join(dirname(BUNDLE), "lean-audit.site.json")))
+  cpSync(join(dirname(BUNDLE), "lean-audit.site.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
 if (READING_LIST) cpSync(READING_LIST_FILE, join(OUT, "contribute/reading-list.json"));
 mkdirSync(join(OUT, "data"), { recursive: true });

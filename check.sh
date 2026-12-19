@@ -38,13 +38,14 @@ fi
 npm test
 # The site with the write path, as the end-to-end tests need it; no compressed siblings (no test reads them).
 PRECOMPRESS=0 site/build.sh
-# the committed preview images still show what this build would draw (web/og.mjs)
-node web/og.mjs --check
+# the committed preview images still show what this build would draw (web/og.mjs); like the graph and the counts,
+# they are the integrator's: a lane's new proof changes them, so LANE=1 does not compare them
+if [ "${LANE:-}" != 1 ]; then node web/og.mjs --check; fi
 # the committed raster icons were drawn from the current logo SVGs (web/icons.mjs)
 node web/icons.mjs --check
 npx playwright test
 if [ "${LANE:-}" = 1 ]; then
-  echo "check.sh: all green (LANE=1: the graph of the proofs and the numbers in prose were not checked)"
+  echo "check.sh: all green (LANE=1: the graph of the proofs, the numbers in prose and the preview images were not checked)"
 else
   echo "check.sh: all green"
 fi

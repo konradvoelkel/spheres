@@ -290,6 +290,61 @@ def read_proved(lean_dir: Path) -> list[str]:
     ]
 
 
+# What `#print axioms` gives a proved declaration (sync_lean_stubs.STANDARD_AXIOMS, sorted as Lean prints them).
+STANDARD_AXIOMS = ["Classical.choice", "Quot.sound", "propext"]
+
+
+def _verdict(proved: bool) -> dict[str, Any]:
+    if proved:
+        return {
+            "axioms": list(STANDARD_AXIOMS),
+            "classification": "proved",
+            "foreign": [],
+        }
+    return {
+        "axioms": [*STANDARD_AXIOMS, "sorryAx"],
+        "classification": "sorry",
+        "foreign": [],
+    }
+
+
+def audit_from_proved(
+    dom: Domain, plain: dict[str, Any], lean_dir: Path
+) -> dict[str, Any]:
+    """The audit as `lean/proved.txt` records it, in the shape of `build/lean-audit.json`.
+
+    The site's marks "proved in Lean", its counts and the preview images drawn from them come from this, never from
+    `build/lean-audit.json` directly: that file is untracked and written only after a Lean build, so a build without it,
+    or with one older than the Lean files, drew another site (2026-12-19, Konrad: "for real"). `proved.txt` is tracked,
+    and every Lean build checks it against `#print axioms` (`sync_lean_stubs.py --status-from-lean` fails on any
+    difference), so it says the same as the audit. A proved declaration is listed with Lean's three standard axioms, an
+    upper bound of what it uses; `/lean-audit.json` has the exact lists where the audit ran."""
+    proved = set(read_proved(lean_dir))
+    blocks, _ = L.inventory(dom, plain)
+    return {
+        "entries": {b.key: _verdict(b.key in proved) for b in blocks},
+        "companions": {
+            c["name"]: _verdict(True)
+            for c in companions(_read(lean_dir / COMPANIONS))
+        },
+    }
+
+
+def audit_disagreements(
+    audit: dict[str, Any], recorded: dict[str, Any]
+) -> list[str]:
+    """Where a `#print axioms` audit and `audit_from_proved` classify a declaration differently (a stale audit)."""
+    out = []
+    for part in ("entries", "companions"):
+        got, want = audit.get(part) or {}, recorded[part]
+        for key in sorted(set(got) | set(want)):
+            a = (got.get(key) or {}).get("classification")
+            b = (want.get(key) or {}).get("classification")
+            if a != b:
+                out.append(f"{key}: audit {a!r}, lean/{PROVED} {b!r}")
+    return out
+
+
 def render_proved(keys: Iterable[str]) -> str:
     """The text of `proved.txt` for these keys: sorted, each once."""
     return "".join(f"{k}\n" for k in sorted(set(keys)))

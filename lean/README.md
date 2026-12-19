@@ -23,7 +23,7 @@ there. Below the line `ATLAS-PROOF` the file belongs to people: a proof written 
 
 ## Working in parallel
 
-Several branches prove statements at the same time (the lanes), and one branch takes them in (the trunk, kept by the integrator). Four things
+Several branches prove statements at the same time (the lanes), and one branch takes them in (the trunk, kept by the integrator). Five things
 follow from the proofs. Who writes which decides whether the branches merge without conflicts:
 
 | What | Written by | How |
@@ -32,6 +32,7 @@ follow from the proofs. Who writes which decides whether the branches merge with
 | `web/content/lean-history.json`: the graph on `/news/` and `/progress/` | the integrator | `scripts/lean_bookkeeping.py` |
 | The counts of statements and proofs in prose (`README.md`, `STATUS.md`, `research/lean-next-steps.md`, `research/lean-track-plan.md`) | the integrator | the same command. A number stands between `<!--n:NAME-->` and `<!--/n-->`, a table between `<!-- numbers:NAME:begin -->` and `<!-- numbers:NAME:end -->`; do not edit them by hand |
 | `CHANGELOG.md` | the integrator | by hand |
+| `web/assets/og/`: the preview images, which show the marks "proved in Lean" | the integrator | `node web/og.mjs` after a site build (the check builds the site) |
 
 **A lane**, after a proof below `ATLAS-PROOF`:
 
@@ -43,10 +44,10 @@ uv run python scripts/lean_bookkeeping.py --lane
 LANE=1 LEAN=1 ./check.sh
 ```
 
-The first command adds the key to `lean/proved.txt`. With `LANE=1` the check does not compare the graph and the numbers in prose with the Lean
-files; everything else is checked: the list against the Lean files (`tests/test_lean_bookkeeping.py`), and after the build against the audit
+The first command adds the key to `lean/proved.txt`. With `LANE=1` the check does not compare the graph, the numbers in prose and the preview images
+with the Lean files; everything else is checked: the list against the Lean files (`tests/test_lean_bookkeeping.py`), and after the build against the audit
 (a listed statement must be proved on the three standard axioms, and a proved one must be listed). The lane commits its Lean files and
-`lean/proved.txt`, and nothing of the other three rows; what the changelog should say goes into its hand-over note. A lane that proves nothing new
+`lean/proved.txt`, and nothing of the other four rows; what the changelog should say goes into its hand-over note. A lane that proves nothing new
 needs neither command, and its check passes with or without `LANE=1`.
 
 **The integrator**, after merging a lane into the trunk:
@@ -61,10 +62,15 @@ LEAN=1 ./check.sh
 
 The first command sorts `lean/proved.txt` (a merge by union can leave two new lines out of order), brings the last line of the graph up to the
 number of proofs (a new line for today, or today's line changed, the label added after the one it has; without `--what` a new point has no
-label) and writes the numbers in prose anew.
+label) and writes the numbers in prose anew. Then `node web/og.mjs` redraws the preview images (it reads the site the check built; run
+`PRECOMPRESS=0 site/build.sh` first if there is none), and they are committed with the rest.
 The changelog entry is written by hand. The check without `LANE=1` fails as long as the command has not run: `tests/test_lean_bookkeeping.py`,
 `tests/test_lean_history.py` and `tests/test_status_numbers.py` compare all of it with the Lean files. The pre-push hook runs this full check, and
 so does CI on a push to `main`; a pull request is checked as a lane.
+
+The marks "proved in Lean" on the site, its counts of proofs and the preview images come from `lean/proved.txt`, never from the untracked
+`build/lean-audit.json` (2026-12-19: a build without that file, or with a stale one, drew another site, and the image check failed). The audit
+only checks the list: the Lean build fails when they disagree, and the site build says so when a stale audit is handed to it.
 
 To use a number in prose: `uv run python scripts/status_numbers.py --names` lists the names with their values; write
 `<!--n:lean.proved-->0<!--/n-->` and run `uv run python scripts/status_numbers.py`. The block of `STATUS.md` between

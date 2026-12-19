@@ -2,6 +2,7 @@
 """Compile data/atlas.yaml into build/atlas-bundle.json for the static site (SPEC §4, §13).
 
     uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json [--lean-audit build/lean-audit.json]
+    (the marks "proved in Lean" come from lean/proved.txt; an audit given here is only compared with it)
 
 Refuses to build from an atlas that does not validate. Also writes the validated data as
 build/atlas.json (the downloadable dataset), the cells as build/data/cells.json and one
@@ -1035,16 +1036,37 @@ def bad_findings(atlas: Path, schema: Path, strict: bool) -> int:
     return sum(strict or f.severity == "error" for f in found)
 
 
+def site_audit(
+    plain: dict[str, Any], lean_dir: Path, audit: dict[str, Any] | None
+) -> dict[str, Any]:
+    """The audit the site is built from: `lean/proved.txt`'s (`lean_report.audit_from_proved`), whether or not a
+    `#print axioms` audit is at hand. That one is only compared, and a stale one is said loudly."""
+    recorded = lean_report.audit_from_proved(
+        domain.build(plain), plain, lean_dir
+    )
+    if audit is not None and (
+        diff := lean_report.audit_disagreements(audit, recorded)
+    ):
+        print(
+            f"build_browser_data: the Lean audit disagrees with lean/proved.txt on {len(diff)} declaration(s), "
+            f"e.g. {diff[0]}; it is older than the Lean files (run the Lean build and "
+            "`sync_lean_stubs.py --status-from-lean` to renew it). The site takes lean/proved.txt either way.",
+            file=sys.stderr,
+        )
+    return recorded
+
+
 def compiled(
     args: argparse.Namespace, audit: dict[str, Any] | None
 ) -> tuple[Any, ...] | None:
-    """(bundle, data with the windows as shown, windows that grew, Lean report, progress); None for an atlas that does
-    not validate. The validator and the count for /progress/ take as long as half of the rest and need nothing from it: they
-    run beside it."""
+    """(bundle, data with the windows as shown, windows that grew, Lean report, progress, the audit used); None for an
+    atlas that does not validate. The validator and the count for /progress/ take as long as half of the rest and need
+    nothing from it: they run beside it."""
     with ProcessPoolExecutor(2) as pool:
         bad = pool.submit(bad_findings, args.atlas, args.schema, args.strict)
         try:
             plain = to_plain(load_rt(args.atlas))
+            audit = site_audit(plain, args.lean_dir, audit)
             rep = lean_report.report(
                 domain.build(plain), plain, args.lean_dir, audit
             )
@@ -1054,7 +1076,7 @@ def compiled(
             rep = lean_report.report(
                 domain.build(plain), plain, args.lean_dir, audit
             )
-            made = (bundle, plain, grown, rep, goals.result())
+            made = (bundle, plain, grown, rep, goals.result(), audit)
         except Exception:
             if not bad.result():
                 raise  # not the data's fault
@@ -1077,6 +1099,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--schema", type=Path, default=ROOT / "schema" / "atlas.schema.json"
     )
+    # only compared with lean/proved.txt, which the site is built from (site_audit)
     ap.add_argument("--lean-audit", type=Path, default=None)
     ap.add_argument("--plain-out", type=Path, default=None)
     ap.add_argument("--lean-out", type=Path, default=None)
@@ -1092,7 +1115,7 @@ def main(argv: list[str] | None = None) -> int:
     made = compiled(args, audit)
     if made is None:
         return 1
-    bundle, plain, grown, rep, goals = made
+    bundle, plain, grown, rep, goals, used = made
     for aid, (old, new) in grown.items():
         print(
             f"build_browser_data: {aid}: window widened to {new} (column {old} was full)"
@@ -1111,6 +1134,15 @@ def main(argv: list[str] | None = None) -> int:
             indent=1,
         )
         + "\n",
+        encoding="utf-8",
+    )
+    # What the site serves as /lean-audit.json (web/site/write.mjs): the `#print axioms` audit where it agrees with
+    # lean/proved.txt (it has the exact axioms), else the one recorded in lean/proved.txt.
+    agrees = audit is not None and not lean_report.audit_disagreements(
+        audit, used
+    )
+    args.out.with_name("lean-audit.site.json").write_text(
+        json.dumps(audit if agrees else used, indent=1, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).

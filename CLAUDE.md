@@ -102,7 +102,7 @@ uv run python scripts/status_numbers.py
 ```
 
 After a new Lean proof (`lean/README.md`, "Working in parallel"): a branch that works beside others adds its key to `lean/proved.txt` and checks
-with `LANE=1 ./check.sh`; the graph on `/news/` and `/progress/`, the counts in prose and the changelog are the integrator's. On the trunk, after a
+with `LANE=1 ./check.sh`; the graph on `/news/` and `/progress/`, the counts in prose, the preview images and the changelog are the integrator's. On the trunk, after a
 merge, one command brings the list, the graph and the counts up to date (the full `./check.sh` fails without it; `--what` is the label of the new
 point of the graph):
 

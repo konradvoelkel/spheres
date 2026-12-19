@@ -446,3 +446,42 @@ def test_classical_statements_need_no_placeholder() -> None:
     assert classical and all(not s["needs"] for s in classical)
     assert BY_KEY["bousfield_kan_completion"]["atlas"] == "etale"
     assert BY_KEY["freudenthal_iso"]["atlas"] == "classical_unstable"
+
+
+def test_the_site_audit_comes_from_proved_txt_with_or_without_the_lean_audit() -> (
+    None
+):
+    """The marks "proved in Lean" (and the preview images drawn from them) once depended on whether the untracked
+    build/lean-audit.json was there and fresh (2026-12-19). Now they come from lean/proved.txt; an audit is only
+    compared with it, and a stale one is named, not used."""
+    import build_browser_data as B
+
+    recorded = R.audit_from_proved(DOM, PLAIN, ROOT / "lean")
+    proved = set(R.read_proved(ROOT / "lean"))
+    entries = recorded["entries"]
+    assert {
+        k for k, v in entries.items() if v["classification"] == "proved"
+    } == proved
+    assert set(entries) == {s["key"] for s in REP["statements"]}
+    assert all(
+        v["classification"] == "proved" for v in recorded["companions"].values()
+    )
+    # the same audit with no Lean audit, with one that agrees, and with a stale one
+    assert B.site_audit(PLAIN, ROOT / "lean", None) == recorded
+    assert B.site_audit(PLAIN, ROOT / "lean", recorded) == recorded
+    key = min(proved)
+    stale = {
+        "entries": {
+            **entries,
+            key: {**entries[key], "classification": "sorry"},
+        },
+        "companions": recorded["companions"],
+    }
+    assert B.site_audit(PLAIN, ROOT / "lean", stale) == recorded
+    assert R.audit_disagreements(stale, recorded) == [
+        f"{key}: audit 'sorry', lean/proved.txt 'proved'"
+    ]
+    # the report the pages are built from counts the proofs of proved.txt
+    rep = R.report(DOM, PLAIN, ROOT / "lean", recorded)
+    assert rep["audited"]
+    assert rep["summary"]["audit"].get("proved", 0) == len(proved)

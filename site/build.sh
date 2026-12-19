@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."
 
 uv run python scripts/fmt_atlas.py --check data/atlas.yaml &
 formatted=$!
+# The marks "proved in Lean" come from lean/proved.txt; build/lean-audit.json, where a Lean build wrote it, is only compared
+# (a stale one is reported, and the site is the same with or without it).
 audit=()
 [ -f build/lean-audit.json ] && audit=(--lean-audit build/lean-audit.json)
 uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json --strict "${audit[@]}"
