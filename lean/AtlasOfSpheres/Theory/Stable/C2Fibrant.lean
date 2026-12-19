@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Theory.Stable.C2Spectrum
 import AtlasOfSpheres.Theory.Presheaf.SPshCotensor
+import AtlasOfSpheres.Theory.Presheaf.SPshPointed
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Complete
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 
@@ -28,7 +29,8 @@ presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lea
   applied to `X ⟶ *`; `X ⟶ R X` has the left lifting property against the `J`-fibrations
   (`toFibrantReplacement_mem`).
 * `C2Space.forget`, `C2Space.fibrantReplacement`: the same for pointed `C₂`-spaces, pointed by the
-  image of the base point, a functor with `X ⟶ R X` natural (`C2Space.toFibrantReplacement`).
+  image of the base point, a functor with `X ⟶ R X` natural (`C2Space.toFibrantReplacement`); the
+  frame's pointed layer (`Theory/Presheaf/SPshPointed.lean`), with `C2Space.IsFibrant`.
 
 ## Generality
 
@@ -158,60 +160,24 @@ end C2SPsh
 namespace C2Space
 
 /-- The underlying unpointed simplicial presheaf of a pointed `C₂`-space. -/
-abbrev forget : C2Space ⥤ C2SPsh := (Functor.whiskeringRight _ _ _).obj (Under.forget _)
+abbrev forget : C2Space ⥤ C2SPsh := SPshFrame.forget C2Orbit
 
-/-- **The fibrant replacement of a pointed `C₂`-space**: the fibrant replacement of the underlying
-presheaf, pointed by the image of the base point. -/
-@[simps]
-def fibrantReplacementObj (X : C2Space) : C2Space where
-  obj c := Under.mk ((X.obj c).hom ≫ (C2SPsh.toFibrantReplacement.app (forget.obj X)).app c)
-  map {c c'} f := Under.homMk ((C2SPsh.fibrantReplacement.obj (forget.obj X)).map f) (by
-    have h := (C2SPsh.toFibrantReplacement.app (forget.obj X)).naturality f
-    dsimp at h ⊢
-    rw [Category.assoc, ← h, ← Category.assoc, Under.w])
-  map_id c := Under.UnderMorphism.ext <| by
-    change (C2SPsh.fibrantReplacement.obj (forget.obj X)).map (𝟙 c) = 𝟙 _
-    simp
-  map_comp f g := Under.UnderMorphism.ext <| by
-    change (C2SPsh.fibrantReplacement.obj (forget.obj X)).map (f ≫ g) = _ ≫ _
-    simp
+/-- A pointed `C₂`-space is fibrant when its underlying presheaf is. -/
+abbrev IsFibrant (Z : C2Space) : Prop := C2SPsh.frame.PointedFibrant Z
 
-/-- **The fibrant replacement functor of pointed `C₂`-spaces.** -/
-@[simps]
-def fibrantReplacement : C2Space ⥤ C2Space where
-  obj := fibrantReplacementObj
-  map {X Y} φ :=
-    { app c := Under.homMk ((C2SPsh.fibrantReplacement.map (forget.map φ)).app c) (by
-        have h := congrArg (fun t ↦ NatTrans.app t c)
-          (C2SPsh.toFibrantReplacement.naturality (forget.map φ))
-        exact (Category.assoc _ _ _).trans ((congrArg ((X.obj c).hom ≫ ·) h.symm).trans
-          ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (Under.w (φ.app c))))))
-      naturality c c' f := Under.UnderMorphism.ext
-        ((C2SPsh.fibrantReplacement.map (forget.map φ)).naturality f) }
-  map_id X := NatTrans.ext <| funext fun c ↦ Under.UnderMorphism.ext <| by
-    change (C2SPsh.fibrantReplacement.map (forget.map (𝟙 X))).app c = 𝟙 _
-    simp
-  map_comp φ ψ := NatTrans.ext <| funext fun c ↦ Under.UnderMorphism.ext <| by
-    change (C2SPsh.fibrantReplacement.map (forget.map (φ ≫ ψ))).app c =
-      (C2SPsh.fibrantReplacement.map (forget.map φ)).app c ≫
-        (C2SPsh.fibrantReplacement.map (forget.map ψ)).app c
-    simp
+instance (Z : C2Space) [Z.IsFibrant] (c : C2Orbit) : SSet.KanComplex (Z.obj (op c)).right :=
+  SPshFrame.PointedFibrant.kanComplex C2SPsh.frame Z (op c)
+
+/-- **The fibrant replacement functor of pointed `C₂`-spaces**: the frame's, the fibrant
+replacement of the underlying presheaf, pointed by the image of the base point. -/
+abbrev fibrantReplacement : C2Space ⥤ C2Space := C2SPsh.frame.pointedFibrantReplacementFunctor
 
 /-- The map `X ⟶ R X` of pointed `C₂`-spaces, natural in `X`. -/
-@[simps]
-def toFibrantReplacement : 𝟭 C2Space ⟶ fibrantReplacement where
-  app X :=
-    { app c := Under.homMk ((C2SPsh.toFibrantReplacement.app (forget.obj X)).app c) rfl
-      naturality _ _ f := Under.UnderMorphism.ext
-        ((C2SPsh.toFibrantReplacement.app (forget.obj X)).naturality f) }
-  naturality _ _ φ := NatTrans.ext <| funext fun c ↦ Under.UnderMorphism.ext <|
-    congrArg (fun t ↦ NatTrans.app t c) (C2SPsh.toFibrantReplacement.naturality
-      (forget.map φ))
+abbrev toFibrantReplacement : 𝟭 C2Space ⟶ fibrantReplacement :=
+  C2SPsh.frame.toPointedFibrantReplacementFunctor
 
-instance (X : C2Space) (c : C2Orbit) :
-    SSet.KanComplex ((fibrantReplacement.obj X).obj (op c)).right :=
-  inferInstanceAs (SSet.KanComplex
-    ((C2SPsh.fibrantReplacement.obj (forget.obj X)).obj (op c)))
+instance (X : C2Space) : (fibrantReplacement.obj X).IsFibrant :=
+  ⟨C2SPsh.frame.isFibrant_pointedFibrantReplacement X⟩
 
 end C2Space
 

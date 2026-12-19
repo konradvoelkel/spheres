@@ -55,45 +55,28 @@ open SPsh PtSSet
 /-! ### Extensions to the fibrant replacement -/
 
 /-- The map `X ⟶ R X` to the fibrant replacement, a map of pointed spaces. -/
-def toFibrantReplacement (X : MotSpaceFtOn S) : X ⟶ X.fibrantReplacement where
-  app V := Under.homMk (((SPsh.toFibrantReplacement S).app ((forget S).obj X)).app V)
-    ((congrArg (· ≫ _) (PointedSSet.hom_eq_const _)).trans (SSet.const_comp _ _))
-  naturality V W f := by
-    ext : 1
-    exact ((SPsh.toFibrantReplacement S).app ((forget S).obj X)).naturality f
+def toFibrantReplacement (X : MotSpaceFtOn S) : X ⟶ X.fibrantReplacement :=
+  (motivicFrame S).toPointedFibrantReplacement X
 
 /-- A map of pointed spaces from `X` to a motivically fibrant space extends to the fibrant
 replacement of `X`. -/
 theorem exists_fibrantReplacement_lift (X W : MotSpaceFtOn S)
     (hW : IsMotivicFibrant ((forget S).obj W)) (τ : X ⟶ W) :
-    ∃ l : X.fibrantReplacement ⟶ W, X.toFibrantReplacement ≫ l = τ := by
-  have sq : CommSq ((forget S).map τ) ((SPsh.toFibrantReplacement S).app ((forget S).obj X))
-      (terminal.from ((forget S).obj W)) (terminal.from _) := ⟨terminalIsTerminal.hom_ext _ _⟩
-  have := SPsh.toFibrantReplacement_mem ((forget S).obj X) _ hW
-  have hfac : ∀ V, ((SPsh.toFibrantReplacement S).app ((forget S).obj X)).app V ≫ sq.lift.app V =
-      (τ.app V).right := fun V ↦ congrArg (fun t ↦ t.app V) sq.fac_left
-  refine ⟨{ app V := Under.homMk (sq.lift.app V) ?_, naturality V W f := ?_ }, ?_⟩
-  · refine (SSet.const_comp _ _).trans ?_
-    refine (congrArg SSet.const ?_).trans (PointedSSet.hom_eq_const (W.obj V)).symm
-    exact (congrFun (congrArg (fun g : (X.obj V).right ⟶ (W.obj V).right ↦
-      (g.app (op ⦋0⦌) : _ → _)) (hfac V)) _).trans (PointedSSet.app_point (τ.app V) _)
-  · ext : 1
-    exact sq.lift.naturality f
-  · ext V : 3
-    exact hfac V
+    ∃ l : X.fibrantReplacement ⟶ W, X.toFibrantReplacement ≫ l = τ :=
+  (motivicFrame S).exists_pointedFibrantReplacement_lift X W hW τ
 
 /-- An extension of a map to a motivically fibrant space over the fibrant replacement (a choice;
 two of them agree on homotopy groups, `piGrpMap_eq_of_toFibrantReplacement_comp_eq` in
 `MotivicLiftUnique.lean`). -/
 def fibrantReplacementLift (X W : MotSpaceFtOn S) (hW : IsMotivicFibrant ((forget S).obj W))
     (τ : X ⟶ W) : X.fibrantReplacement ⟶ W :=
-  (exists_fibrantReplacement_lift X W hW τ).choose
+  (motivicFrame S).pointedFibrantReplacementLift X W hW τ
 
 @[reassoc]
 lemma toFibrantReplacement_lift (X W : MotSpaceFtOn S)
     (hW : IsMotivicFibrant ((forget S).obj W)) (τ : X ⟶ W) :
     X.toFibrantReplacement ≫ fibrantReplacementLift X W hW τ = τ :=
-  (exists_fibrantReplacement_lift X W hW τ).choose_spec
+  (motivicFrame S).toPointedFibrantReplacement_lift X W hW τ
 
 /-! ### The tautological section of `𝔾ₘ` -/
 
