@@ -96,3 +96,5 @@ jobs:
         run: |
           uv sync --frozen
           uv run python scripts/sync_lean_stubs.py --status-from-lean
+      - name: Debt of the clean areas
+        run: uv run python scripts/lean_debt.py export && uv run python scripts/lean_debt.py check

@@ -126,7 +126,7 @@ theorem fibrationBoundary_of_lift {X : Type} [TopologicalSpace X] {x₀ : X} {E 
       apply_zero := fun t ↦ h2 _
       apply_of_mem_boundary := fun s t ht ↦ by
         change G (s, γ t) = _
-        rw [show γ t = x₀ from γ.2 t ht]
+        rw [show γ t = x₀ from γ.property t ht]
         exact h3 s }
   rw [HomotopyGroup.congrEquiv_mk, HomotopyGroup.map_mk, fibrationBoundary_mk hp hG]
   exact congrArg _ (GenLoop.ext _ _ fun t ↦ Subtype.ext (hφ _).symm)
@@ -145,7 +145,7 @@ theorem exists_lift (hp : serreFibrations p) (e : p.fiber (Sphere.pt (n + 1))) :
   let τ := sphereMove (spherePolePoint h) (Sphere.pt n)
   have hn : ((1 : ℕ) : ℕ∞) ≤ n := by exact_mod_cast NeZero.one_le (n := n)
   have hτ : τ (spherePolePoint h) = Sphere.pt n := sphereMove_apply _ _
-  have hs (x : Sphere n) : x.1 ∈ (Topology.RelCWComplex.skeletonLT
+  have hs (x : Sphere n) : x.val ∈ (Topology.RelCWComplex.skeletonLT
       (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) ((1 : ℕ) : ℕ∞) :
         Set (EuclideanSpace ℝ (Fin (n + 1)))) ↔ x = spherePolePoint h := by
     rw [skeletonLT_sphereCWComplex h (k := ((1 : ℕ) : ℕ∞)) (by norm_num) hn]
@@ -156,8 +156,8 @@ theorem exists_lift (hp : serreFibrations p) (e : p.fiber (Sphere.pt (n + 1))) :
     ((sphereSuspensionMap n).comp ⟨fun z : I × Sphere n ↦ (τ z.2, z.1), by fun_prop⟩)
     (fun x ↦ (sphereSuspensionMap_zero _).trans he.symm) (ContinuousMap.const _ e.val)
     (fun t a ↦ by
-      change p e.val = sphereSuspensionMap n (τ a.1, t)
-      rw [(hs a.1).1 a.2, hτ, he]
+      change p e.val = sphereSuspensionMap n (τ a.val, t)
+      rw [(hs a.val).1 a.property, hτ, he]
       exact (sphereSuspensionMap_sphereNorthPole t).symm)
     (fun a ↦ rfl)
   refine ⟨G.comp ⟨fun z ↦ (z.1, τ.symm z.2), by fun_prop⟩, fun t x ↦ ?_, fun x ↦ h2 _, fun t ↦ ?_⟩
@@ -188,12 +188,12 @@ theorem fibrationBoundary_suspension (hp : serreFibrations p)
         have : Continuous fun t : Fin (k + 2) → I ↦ (Fin.init t : Fin (k + 1) → I) :=
           continuous_pi fun i ↦ continuous_apply _
         exact (sphereSuspensionMap n).continuous.comp
-          ((γ.1.continuous.comp this).prodMk (continuous_apply _))⟩, by
+          ((γ.val.continuous.comp this).prodMk (continuous_apply _))⟩, by
         rintro t ⟨i, hi⟩
         refine sphereSuspensionMap_eq_sphereNorthPole_iff.2 ?_
         induction i using Fin.lastCases with
         | last => exact Or.inr hi
-        | cast i => exact Or.inl (γ.2 _ ⟨i, hi⟩)⟩
+        | cast i => exact Or.inl (γ.property _ ⟨i, hi⟩)⟩
     rw [sphereSuspensionHom_mk γ q fun t ↦ rfl]
     exact fibrationBoundary_of_lift hp e (sphereSuspensionMap n) G h1 h2 h3 _ (fun x ↦ rfl) _ γ q
       fun t ↦ rfl
@@ -288,6 +288,7 @@ theorem exists_sphereHomeomorph {W : Type} [NormedAddCommGroup W] [InnerProductS
   let f : sphere (0 : W) 1 ≃ₜ Sphere n := TauCeti.sphereHomeomorphOfFinrankEq h'
   exact ⟨f.trans (sphereMove (f x) (Sphere.pt n)), sphereMove_apply (f x) (Sphere.pt n)⟩
 
+/-- `πₘ` of the unit sphere of a Euclidean space of dimension `d + 1` vanishes for `m < d`. -/
 theorem subsingleton_homotopyGroup_unitSphere {W : Type} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] {d m : ℕ} (hW : Module.finrank ℝ W = d + 1) (h : m < d)
     (x : sphere (0 : W) 1) : Subsingleton (π_ m (sphere (0 : W) 1) x) :=
@@ -317,11 +318,14 @@ theorem exists_fibration (μ : NormedMul V) {m : ℕ} (hV : Module.finrank ℝ V
   obtain ⟨g, hg⟩ := exists_sphereHomeomorph hV (f e)
   exact ⟨p, mem_serreFibrations_of_exists_trivialization hp, e, f.trans g, hg⟩
 
+/-- The total space `V × V` of the Hopf fibration has dimension `2m + 6` for `dim V = m + 3`. -/
 theorem finrank_total {m d : ℕ} (hV : Module.finrank ℝ V = m + 3) (hd : d = 2 * m + 5) :
     Module.finrank ℝ (WithLp 2 (V × V)) = d + 1 := by
   rw [(WithLp.linearEquiv 2 ℝ (V × V)).finrank_eq, Module.finrank_prod, hV]
   omega
 
+/-- `πₘ₊₂` of the total space of the Hopf fibration vanishes for `dim V = m + 3`: it is a sphere of
+dimension `2m + 5`. -/
 theorem subsingleton_total {m : ℕ} (hV : Module.finrank ℝ V = m + 3) (x : NormedMul.Total V) :
     Subsingleton (π_ (m + 2) (NormedMul.Total V) x) := by
   obtain ⟨d, hd⟩ : ∃ d, d = 2 * m + 5 := ⟨_, rfl⟩

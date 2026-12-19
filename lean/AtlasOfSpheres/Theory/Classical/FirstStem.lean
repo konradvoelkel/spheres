@@ -209,7 +209,8 @@ lemma rotVec_v₀ (t : ℝ) : rotVec t v₀ = v₀ := by
   fin_cases i <;> refine Complex.ext ?_ ?_ <;> simp [rotVec, v₀]
 
 /-- The complex conjugation $c(z_1, z_2) = (\bar z_1, \bar z_2)$ of $S^3 \subset \mathbb{C}^2$. -/
-def conjSphere : C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :=
+def conjSphere :
+    C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :=
   ⟨fun v ↦ ⟨rotVec 1 v, rotVec_mem 1 v⟩,
     (continuous_rotVec.comp (continuous_const.prodMk continuous_subtypeVal)).subtype_mk _⟩
 
@@ -231,7 +232,8 @@ coordinate of $\mathbb{R}^3$, so that it sends the base point $(1, 0)$ to the ba
 $S^2$. -/
 def hopfPt : C(sphere (0 : EuclideanSpace ℂ (Fin 2)) 1, Sphere 2) :=
   (sphereHomeomorphOfLinearIsometryEquiv
-    (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))).toContinuousMap.comp hopfSphere2
+    (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 2))).toContinuousMap.comp
+      hopfSphere2
 
 /-- The coordinates of $h$ are those of TauCeti's Hopf map, the first and the last exchanged. -/
 lemma hopfPt_apply (v : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) (i : Fin 3) :
