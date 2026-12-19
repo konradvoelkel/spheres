@@ -364,6 +364,9 @@ Everything else is independent.
   them into the trunk at each pause (push and deploy at Konrad's word). This round: lane C pieces 2 and 3 of (a3), then `π₅(S³) ≠ 0` and the cells
   it closes; lane K the rest of `SH(C₂)`, then K2; lane L L5 (`Spin(9)` in `F₄`, `G₂` in `Spin(7)`), for the rule of G1; lane G decision 35 (b)
   in the data and the generator, and the item completed at 3 on decision 32 (a), then M4b; lane U U2 for the other areas.
+  Lane L found L5 far larger than its row (`Spin(9) → F₄`: several thousand lines; `G₂ → Spin(7)` injective at 2: Spin(7) and its bundle, 800 to
+  1,500 lines, then `π₆(G₂)`, out of reach); the integrator parked it again, keeping `G2Spin7.lean` (`G₂ → SO(7)`, the map `g2_in_spin7`). The
+  two rules of G1 on these maps stay open. Lane L fixes the debt of its own files instead (U2).
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
