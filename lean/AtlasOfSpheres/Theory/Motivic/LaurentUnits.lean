@@ -47,24 +47,30 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 /-- The value of a Laurent polynomial at `1`. -/
 noncomputable def evalOne (A : Type*) [CommRing A] : A[T;T⁻¹] →+* A := eval₂ (RingHom.id A) 1
 
+/-- A constant takes its value at `1`. -/
 @[simp] lemma evalOne_C (a : A) : evalOne A (C a) = a := eval₂_C _ _ _
 
+/-- `Tⁿ` is `1` at `1`. -/
 @[simp] lemma evalOne_T (n : ℤ) : evalOne A (T n) = 1 := by simp [evalOne]
 
 /-- The map of Laurent polynomial rings of a ring homomorphism. -/
 noncomputable abbrev mapHom (φ : A →+* B) : A[T;T⁻¹] →+* B[T;T⁻¹] :=
   AddMonoidAlgebra.mapRingHom ℤ φ
 
+/-- `mapHom φ` sends a constant to a constant. -/
 lemma mapHom_C (φ : A →+* B) (a : A) : mapHom φ (C a) = C (φ a) :=
   AddMonoidAlgebra.mapRingHom_single _ _ _
 
+/-- `mapHom φ` fixes `Tⁿ`. -/
 lemma mapHom_T (φ : A →+* B) (n : ℤ) : mapHom φ (T n) = T n :=
   (AddMonoidAlgebra.mapRingHom_single _ _ _).trans (by rw [map_one]; rfl)
 
+/-- `mapHom φ` applies `φ` to the coefficients. -/
 lemma coeff_mapHom (φ : A →+* B) (f : A[T;T⁻¹]) (n : ℤ) :
     (mapHom φ f).coeff n = φ (f.coeff n) :=
   AddMonoidAlgebra.coeff_mapRingHom _ _ _
 
+/-- The value at `1` commutes with `mapHom φ`. -/
 lemma evalOne_mapHom (φ : A →+* B) (f : A[T;T⁻¹]) :
     evalOne B (mapHom φ f) = φ (evalOne A f) := by
   induction f using LaurentPolynomial.induction_on' with
@@ -94,6 +100,7 @@ lemma ringHom_ext_C_T {R : Type*} [CommRing R] {φ ψ : A[T;T⁻¹] →+* R}
 noncomputable def unitT (A : Type*) [CommRing A] : A[T;T⁻¹]ˣ :=
   ⟨T 1, T (-1), by rw [← T_add]; simp, by rw [← T_add]; simp⟩
 
+/-- The powers of the unit `T` are the monomials `Tⁿ`. -/
 lemma val_unitT_zpow (n : ℤ) : (unitT A ^ n).val = T n := by
   have h := eval₂_T (C : A →+* A[T;T⁻¹]) (unitT A) n
   have e : eval₂ (C : A →+* A[T;T⁻¹]) (unitT A) = RingHom.id _ :=
@@ -110,6 +117,7 @@ lemma exists_eq_T [IsDomain A] {f : A[T;T⁻¹]} (hf : IsUnit f) (h : evalOne A 
   rw [map_mul, evalOne_C, evalOne_T, mul_one] at h
   rw [h, map_one, one_mul]
 
+/-- The coefficients of a monomial. -/
 lemma coeff_T (n m : ℤ) : (T n : A[T;T⁻¹]).coeff m = if n = m then 1 else 0 := by
   simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   exact if_congr eq_comm rfl rfl

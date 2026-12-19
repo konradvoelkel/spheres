@@ -44,6 +44,7 @@ abbrev SmFtSite (S : Scheme.{u}) : Type (u + 1) :=
 /-- The inclusion into all smooth `S`-schemes. -/
 abbrev SmFtSite.toSm (S : Scheme.{u}) : SmFtSite S ⥤ SmSite S := ObjectProperty.ι _
 
+/-- The site of the smooth, quasi-compact, separated `S`-schemes is essentially small. -/
 instance (S : Scheme.{u}) : EssentiallySmall.{u} (SmFtSite S) := by
   refine EssentiallySmall.of_functor.{u} (SmFtSite.toSm S ⋙ MorphismProperty.Over.forget _ _ _ ⋙
     Over.forget S) ?_ fun Z ↦ ?_
@@ -54,7 +55,7 @@ instance (S : Scheme.{u}) : EssentiallySmall.{u} (SmFtSite S) := by
     have : Smooth U.obj.hom := U.obj.prop
     exact ⟨U.obj.left, ⟨U.property.1, U.obj.hom, inferInstance⟩, ⟨e.symm⟩⟩
   · let obj : {g : Z ⟶ S // Smooth g ∧ CompactSpace Z ∧ Z.IsSeparated} → SmFtSite S :=
-      fun g ↦ ⟨MorphismProperty.Over.mk ⊤ g.1 g.2.1, g.2.2⟩
+      fun g ↦ ⟨MorphismProperty.Over.mk ⊤ g.val g.property.1, g.property.2⟩
     have : ObjectProperty.Small.{u} (ObjectProperty.ofObj obj) := inferInstance
     refine ObjectProperty.EssentiallySmall.of_le.{u}
       (Q := (ObjectProperty.ofObj obj).isoClosure) ?_

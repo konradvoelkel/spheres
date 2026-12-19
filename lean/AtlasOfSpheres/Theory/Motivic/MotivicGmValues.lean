@@ -63,6 +63,7 @@ theorem nonempty_setSheafify_iso_of_iso {P : (SmFtSite S)ᵒᵖ ⥤ Type u}
 
 variable (k : Type u) [Field k]
 
+/-- The spectrum of a field is reduced. -/
 instance : AlgebraicGeometry.IsReduced (Spec (CommRingCat.of k)) := inferInstance
 
 /-- **`π_{0,0}(𝔾ₘ) = 𝔾ₘ`.** -/
@@ -88,8 +89,10 @@ lemma IsTrivialOnAffine.gmLoops {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : IsT
       (IsPullback.of_hasPullback (gmScheme S).hom V.str) (isAffineHom_Gm S)
   have : IsAffine V.gmProdObj.scheme :=
     @isAffine_of_isAffineHom _ _ (pullback.snd (gmScheme S).hom V.str) h₁ hV
-  exact ⟨fun x y ↦ Subtype.ext ((h _ this).elim x.1 y.1)⟩
+  exact ⟨fun x y ↦ Subtype.ext ((h _ this).elim x.val y.val)⟩
 
+/-- The iterated `𝔾ₘ`-loops of a presheaf that is trivial on affine schemes are trivial on affine
+schemes. -/
 lemma IsTrivialOnAffine.gmLoops_iterate (w : ℕ) : ∀ {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}},
     IsTrivialOnAffine P → IsTrivialOnAffine (AtlasOfSpheres.gmLoops^[w] P) := by
   induction w with
@@ -105,14 +108,15 @@ theorem isTrivialOnAffine_unitsFt [AlgebraicGeometry.IsReduced S] :
   have : _root_.IsReduced Γ(V.scheme, ⊤) := inferInstance
   have h : Subsingleton ((gmLoops (gmLoops (unitsFt S))).obj (op V')) := by
     have h₁ (x : (gmLoops (gmLoops (unitsFt S))).obj (op V')) : x = 1 :=
-      Subtype.ext (Subtype.ext (eq_one_of_unitsMap_gmSec Γ(V.scheme, ⊤) f x.1.1
-        (MonoidHom.mem_ker.1 x.1.2)
-        (congrArg Subtype.val (MonoidHom.mem_ker.1 x.2))))
+      Subtype.ext (Subtype.ext (eq_one_of_unitsMap_gmSec Γ(V.scheme, ⊤) f x.val.val
+        (MonoidHom.mem_ker.1 x.val.property)
+        (congrArg Subtype.val (MonoidHom.mem_ker.1 x.property))))
     exact ⟨fun x y ↦ (h₁ x).trans (h₁ y).symm⟩
   have : Subsingleton ((gmLoops (gmLoops (unitsFt S)) ⋙ forget GrpCat.{u}).obj (op V')) := h
   exact (((gmLoops (gmLoops (unitsFt S))) ⋙ forget GrpCat.{u}).mapIso
     e.op).toEquiv.symm.subsingleton
 
+/-- The zero sheaf has one section over every smooth scheme. -/
 instance subsingleton_zeroSheaf (V : (SmSite (Spec (CommRingCat.of k)))ᵒᵖ) :
     Subsingleton ((ZeroSheaf k).obj.obj V) := by
   have h : IsZero ((ZeroSheaf k).obj.obj V) :=
@@ -200,6 +204,7 @@ def zpowGm (S : Scheme.{u}) : (AffSmSite.toSm S).op ⋙ constZ S ⋙ forget AddC
       (MorphismProperty.Over.w ((AffSmSite.toSmFt S).map f.unop).hom))).symm.trans
         (map_zpow _ _ _).symm)
 
+/-- `gmMap` depends only on the morphism, not on the proof that it lies over the base. -/
 lemma unitsMap_gmMap_congr {X Y : Scheme.{u}} (f : X ⟶ S) (f' : Y ⟶ S) {g g' : X ⟶ Y}
     (h : g = g') (w : g ≫ f' = f) (w' : g' ≫ f' = f) (u : Γ(pullback (gmScheme S).hom f', ⊤)ˣ) :
     unitsMap (gmMap f f' g w) u = unitsMap (gmMap f f' g' w') u := by
@@ -230,8 +235,8 @@ lemma isLocallySurjective_zpowGm [AlgebraicGeometry.IsReduced S] :
         inferInstanceAs (AlgebraicGeometry.IsReduced ((AffSmSite.toSmFt S).obj V).scheme)
       exact (affine_isReduced_iff _).1 this
     let x' : (gmLoops (unitsFt S)).obj (op ((AffSmSite.toSmFt S).obj V)) := x
-    obtain ⟨a, ha, hx⟩ := exists_unitsMap_gmMap_eq_zpow V.left.unop V.hom x'.1
-      (MonoidHom.mem_ker.1 x'.2)
+    obtain ⟨a, ha, hx⟩ := exists_unitsMap_gmMap_eq_zpow V.left.unop V.hom x'.val
+      (MonoidHom.mem_ker.1 x'.property)
     refine AffSmSite.ofArrows_away_mem V a ha fun n ↦ ?_
     have e : ((AffSmSite.toSmFt S).map ((AffSmSite.toSm S).preimage (V.awayι (a n)))).hom.left =
         Spec.map (CommRingCat.ofHom (algebraMap V.left.unop (Localization.Away (a n)))) :=
@@ -242,7 +247,7 @@ lemma isLocallySurjective_zpowGm [AlgebraicGeometry.IsReduced S] :
       (CommRingCat.ofHom (algebraMap V.left.unop (Localization.Away (a n))))
       (V.away (a n)).hom rfl hu).symm.trans ?_)⟩
     exact unitsMap_gmMap_congr _ _ e.symm _ (MorphismProperty.Over.w
-      ((AffSmSite.toSmFt S).map ((AffSmSite.toSm S).preimage (V.awayι (a n)))).hom) x'.1
+      ((AffSmSite.toSmFt S).map ((AffSmSite.toSm S).preimage (V.awayι (a n)))).hom) x'.val
 
 /-- The sheafification on `Sm/S`, restricted to the affine smooth schemes, is a sheafification
 there: a covering of an affine smooth scheme is refined by one by affine smooth schemes. -/

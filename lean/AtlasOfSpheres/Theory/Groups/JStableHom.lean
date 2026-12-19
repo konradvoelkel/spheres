@@ -37,12 +37,14 @@ theorem stabSO_map (n i : ℕ) [NeZero i] (a : SOPi n i) :
   rw [hmap] at this
   exact congrArg Additive.ofMul this
 
+/-- Reindexing along `finCongr` of `k = k` is the identity. -/
 theorem congrMulEquiv_finCongr_self {k : ℕ} {X : Type*} [TopologicalSpace X] {x : X}
     (h : k = k) (a : HomotopyGroup (Fin k) X x) [Nonempty (Fin k)] :
     congrMulEquiv (finCongr h) a = a := by
   induction a using Quotient.inductionOn with
   | h p => rw [congrMulEquiv_mk]; rfl
 
+/-- The stabilization does not see a reindexing of the degree along `finCongr`. -/
 theorem stabClassical_congrMulEquiv {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i = i') (k : ℤ)
     (x : SpherePi n i) :
     stabClassical n i' k (Additive.ofMul (congrMulEquiv (finCongr h) x)) =
@@ -50,12 +52,13 @@ theorem stabClassical_congrMulEquiv {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i
   subst h
   rw [congrMulEquiv_finCongr_self]
 
+/-- `a + b ≠ 0` when `a ≠ 0`. -/
 theorem neZero_add {a b : ℕ} [NeZero a] : NeZero (a + b : ℕ) := ⟨by have := NeZero.ne a; omega⟩
 
 /-- `jHom` in degree `m + 1` is `jHomSucc`. -/
 theorem jHom_succ (n m : ℕ) [NeZero (m + 1 + n)] (hn : 0 < n) (a : Additive (SOPi n (m + 1))) :
     jHom n (m + 1) (m + 1 + n) hn rfl a = Additive.ofMul (jHomSucc n m hn a.toMul) := by
-  show SpherePi.castHom (n := n) (i := m + 1 + n) (i' := m + 1 + n) rfl
+  change SpherePi.castHom (n := n) (i := m + 1 + n) (i' := m + 1 + n) rfl
     (Additive.ofMul (jHomSucc n m hn (congrMulEquiv (finCongr (rfl : m + 1 = m + 1)) a.toMul))) = _
   rw [congrMulEquiv_finCongr_self]
   rfl
@@ -105,7 +108,7 @@ theorem stabJ_eq (i : ℕ) [NeZero i] (n : ℕ) (hi : i + 2 ≤ n) (a : Additive
     stabJ n i (by omega) a = stableJHom i (stabSO n i a) := by
   induction n, hi using Nat.le_induction with
   | base =>
-    show _ = stabJ (i + 2) i _ ((stabSOEquiv i).symm (stabSOEquiv i a))
+    change _ = stabJ (i + 2) i _ ((stabSOEquiv i).symm (stabSOEquiv i a))
     rw [AddEquiv.symm_apply_apply]
   | succ n hn ih =>
     obtain ⟨b, hb⟩ := (stabSO_bijective n i (by omega)).surjective (stabSO (n + 1) i a)

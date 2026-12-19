@@ -50,10 +50,10 @@ theorem piIteratedLoopSpaceMulEquiv_mk :
         ⟦GenLoop.congr X.basepoint finSumFinEquiv (GenLoop.genLoopGenLoopEquiv X.basepoint p)⟧
   | 0, X, m, q, p, h => by
     rw [piIteratedLoopSpaceMulEquiv_zero]
-    show (⟦q⟧ : HomotopyGroup (Fin (m + 1 + 0)) X.carrier X.basepoint) = _
+    change (⟦q⟧ : HomotopyGroup (Fin (m + 1 + 0)) X.carrier X.basepoint) = _
     refine congrArg (fun r ↦ (⟦r⟧ : HomotopyGroup (Fin (m + 1 + 0)) X.carrier X.basepoint))
       (GenLoop.ext _ _ fun t ↦ ?_)
-    show q t = p (fun i ↦ t ((finSumFinEquiv : Fin (m + 1) ⊕ Fin 0 ≃ _) (Sum.inl i)))
+    change q t = p (fun i ↦ t ((finSumFinEquiv : Fin (m + 1) ⊕ Fin 0 ≃ _) (Sum.inl i)))
       (fun i ↦ t ((finSumFinEquiv : Fin (m + 1) ⊕ Fin 0 ≃ _) (Sum.inr i)))
     rw [← h]
     exact (iteratedLoopSpaceHomeomorph_zero_apply X _ _).symm
@@ -147,13 +147,14 @@ noncomputable def suspCube :
           fun i : Fin n ↦ x.2 i.castSucc by fun_prop))
     · exact (continuous_apply _).comp continuous_snd
 
+/-- `suspCube` sends the boundary of the cube to the base point when the loop does. -/
 theorem suspCube_boundary (f : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) (u : Fin (n + 1) → I)
     (hu : u ∈ Cube.boundary (Fin (n + 1))) : suspCube n (f, u) = Sphere.pt (n + 1) := by
   obtain ⟨i, hi⟩ := hu
   refine sphereSuspensionMap_eq_sphereNorthPole_iff.2 ?_
   induction i using Fin.lastCases with
   | last => exact Or.inr hi
-  | cast k => exact Or.inl (f.2 _ ⟨k, hi⟩)
+  | cast k => exact Or.inl (f.property _ ⟨k, hi⟩)
 
 /-- The suspension `Ωⁿ Sⁿ → Ωⁿ⁺¹ Sⁿ⁺¹`, `f ↦ (u ↦ σ(f (init u), u last))`. -/
 noncomputable def suspLoop :
@@ -164,10 +165,12 @@ noncomputable def suspLoop :
 
 variable {n}
 
+/-- `suspLoop n f` at `u` is the suspension of `f (init u)` at the height `u last`. -/
 theorem suspLoop_apply (f : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) (u : Fin (n + 1) → I) :
     suspLoop n f u = sphereSuspensionMap n (f (Fin.init u), u (Fin.last n)) :=
   rfl
 
+/-- The suspension of the constant loop is the constant loop. -/
 theorem suspLoop_const :
     suspLoop n (GenLoop.const : GenLoop (Fin n) (Sphere n) (Sphere.pt n)) = GenLoop.const :=
   GenLoop.ext _ _ fun _ ↦ sphereSuspensionMap_eq_sphereNorthPole_iff.2 (Or.inl rfl)
@@ -177,7 +180,7 @@ theorem toLoop_suspLoop (j : Fin n) (g : GenLoop (Fin n) (Sphere n) (Sphere.pt n
     (v : { k // k ≠ j.castSucc } → I) :
     GenLoop.toLoop j.castSucc (suspLoop n g) s v =
       sphereSuspensionMap n (GenLoop.toLoop j g s
-        (fun k ↦ v ⟨k.1.castSucc, fun h ↦ k.2 (Fin.castSucc_injective _ h)⟩),
+        (fun k ↦ v ⟨k.val.castSucc, fun h ↦ k.property (Fin.castSucc_injective _ h)⟩),
         v ⟨Fin.last n, (Fin.castSucc_lt_last j).ne'⟩) := by
   rw [GenLoop.toLoop_apply, GenLoop.toLoop_apply, suspLoop_apply]
   congr 2
@@ -222,6 +225,7 @@ noncomputable def familyJ (l k m : ℕ) (hk : 0 < k)
     (HomotopyGroup.mapHom (N := Fin (m + 1)) (translateLoop ⟨0, hk⟩ (R 1)) rfl)).comp
     (HomotopyGroup.mapHom (N := Fin (m + 1)) R rfl)
 
+/-- `jHomSucc` is `familyJ` of the family `A ↦ A · qₙ`. -/
 theorem jHomSucc_eq_familyJ (n m : ℕ) (hn : 0 < n) (a : SOPi n (m + 1)) :
     jHomSucc n m hn a = familyJ n n m hn (rotateLoop n) a := by
   induction a using Quotient.inductionOn with
@@ -229,7 +233,7 @@ theorem jHomSucc_eq_familyJ (n m : ℕ) (hn : 0 < n) (a : SOPi n (m + 1)) :
 
 /-- Transport of homotopy classes along two paths that agree pointwise, from base points that are
 equal, of representatives that agree pointwise. -/
-theorem homotopyGroupTransport_congr_of_eq {N X : Type*} [Fintype N] [DecidableEq N]
+theorem homotopyGroupTransport_congr_of_eq {N X : Type*} [Fintype N]
     [TopologicalSpace X] {x x' z : X} (h : x = x') (γ : Path x z) (γ' : Path x' z)
     (hγ : ∀ t, γ t = γ' t) (f : Ω^ N X x) (f' : Ω^ N X x') (hf : ∀ s, f s = f' s) :
     homotopyGroupTransport γ (⟦f⟧ : HomotopyGroup N X x) = homotopyGroupTransport γ' ⟦f'⟧ := by
