@@ -227,8 +227,17 @@ export function leanGraph() {
   for (let d = from; d < to - everyDay / 2; d += everyDay)
     s += `<text x="${x(d)}" y="${H - 6}">${dayText(d, to - from > 300)}</text>`;
   s += `<path class="area" d="${line}V${y(0)}H${x(from)}z"/><path class="line" d="${line}"/>`;
-  for (const r of HISTORY)
-    if (r.what) s += `<text x="${+x(day(r.date)) - 5}" y="${+y(r.proved) + 4}" class="end">${esc(r.what)}</text>`;
+  // Labels from the newest back: one that would touch the label after it moves down by a line (two proofs a day
+  // apart sit close together; the step to the left of a label is lower, so there is room below).
+  let below = -Infinity;
+  let labels = "";
+  for (const r of HISTORY.toReversed()) {
+    if (!r.what) continue;
+    const ty = Math.max(+y(r.proved) + 4, below);
+    labels = `<text x="${+x(day(r.date)) - 5}" y="${n(ty)}" class="end">${esc(r.what)}</text>` + labels;
+    below = ty + 12;
+  }
+  s += labels;
   s +=
     `<circle cx="${x(to)}" cy="${y(last.proved)}" r="3.5"/><text x="${+x(to) + 6}" y="${+y(last.proved) + 4}" class="now">` +
     `${last.proved}</text>`;
