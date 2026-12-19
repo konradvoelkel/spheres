@@ -154,16 +154,7 @@ lemma toMapsFromBoundary_mapsFromSwap (L : PointedSSet.{u}) (W : Cᵒᵖ ⥤ Poi
       (mapsFrom C L).map (toMapsFromBoundary W) :=
   NatTrans.ext (funext fun V ↦ PtSSet.toEnds_app_ihomSwap L (W.obj V))
 
-/-- The path of a point of the homotopy fibre of `f : Z ⟶ W`: the map to the based paths of `W`. -/
-def homotopyFiberPath {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) :
-    homotopyFiber f ⟶ (mapsFrom C PtSSet.interval).obj W :=
-  pullback.fst _ _
-
-@[reassoc]
-lemma homotopyFiberPath_condition {Z W : Cᵒᵖ ⥤ PointedSSet.{u}} (f : Z ⟶ W) :
-    homotopyFiberPath f ≫ (mapsFromPre PtSSet.boundaryIntervalι).app W =
-      homotopyFiberπ f ≫ f ≫ toMapsFromBoundary W :=
-  pullback.condition
+attribute [reassoc] homotopyFiberPath_condition
 
 /-- **The exchange of the loops with a homotopy fibre**:
 `hofib (Map_*(K, Z) ⟶ Map_*(K, W)) ⟶ Map_*(K, hofib (Z ⟶ W))`, for a map `f : Z ⟶ W` of pointed
