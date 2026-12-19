@@ -201,7 +201,7 @@ The classical groups, their maps to the spheres and their stable groups, the cov
 | `JHomomorphism.lean` | The J-homomorphism `πᵢ(SO(n)) → πᵢ₊ₙ(Sⁿ)` |
 | `JStable.lean` | The two rules of `J` in the stable range (`j_stable_injective`, `j_stable_surjective`), reduced to two named hypotheses: the stable `J` (`StableJ`, G. W. Whitehead: `J` commutes with suspension up to sign) and Adams' theorem on its image (`AdamsImageOfJ`). Proved: in the stable range `J` on `SO(n)` is one-to-one, or onto, exactly when the stable `J` is |
 | `JSuspension.lean` | Towards the stable `J`: the loop-space shift `πₘ₊₁(Ωⁿ X) ≅ πₘ₊₁₊ₙ(X)` of `jHom` on representatives and the suspension of spheres; `J` of a family of cube loops (`familyJ`); the suspension `E ∘ Jₙ` is `J` of the suspended family `A ↦ σ(A · qₙ, ·)` |
-| `JSuspensionHomotopy.lean` | Towards the stable `J`: `J` of a family does not change along a homotopy of families (`familyJ_eq_of_homotopy`), is natural in the group (`familyJ_map`), and conjugation acts trivially on `πᵢ(SO(n))` (`map_conjMap`) |
+| `JSuspensionHomotopy.lean` | Towards the stable `J`: the suspension commutes with `J`, `E ∘ Jₙ = Jₙ₊₁ ∘ (A ↦ diag(1, A))`, with no sign (`sphereSuspensionHom_jHomSucc_eq`); on the way, `J` of homotopic families agree, `J` is natural in the group, conjugation is trivial on `πᵢ(SO(n))`, and the homotopy from the suspended family to the family one dimension up |
 
 ### `Theory/Realization/`: Realizations
 

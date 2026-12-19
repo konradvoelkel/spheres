@@ -24,12 +24,11 @@ concludes that `E ∘ Jₙ` is `J` of the suspended family.
 * `JSuspension.sphereSuspensionHom_jHomSucc`: `E ∘ Jₙ` is `J` of the suspended family
   `A ↦ σ(A · qₙ, ·)`.
 
-## What is missing for `StableJ`
+## What comes next
 
-The homotopy between the suspended family `A ↦ σ(A · qₙ, ·)` and `A ↦ (A ⊕ 1) · qₙ₊₁`, through
-TauCeti's radial `σ`, which is not rotation-equivariant on the nose, with the lemma that `familyJ`
-does not change along a homotopy of families; then `StableJ` itself by induction along the
-stabilizations.
+`Theory/Groups/JSuspensionHomotopy.lean` deforms the suspended family `A ↦ σ(A · qₙ, ·)` to
+`A ↦ diag(A, 1) · qₙ₊₁` and concludes `E ∘ Jₙ = Jₙ₊₁ ∘ (A ↦ diag(1, A))`
+(`sphereSuspensionHom_jHomSucc_eq`).
 -/
 
 namespace AtlasOfSpheres
