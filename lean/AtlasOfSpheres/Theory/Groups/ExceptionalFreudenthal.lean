@@ -37,11 +37,12 @@ products, bring each of these into a normal form by the symmetries above, and co
 
 ## What is missing
 
-The Jacobi identity of `𝔢₈^ℂ`. Lemma 4.1.1 (3) gives its components with two elements of one copy of
-`𝔓`, and `freudenthalSkew_freudenthalCross` its scalar components. The rest needs that `P × Q` acts
+Nothing for the Jacobi identity of `𝔢₈^ℂ`: Lemma 4.1.1 (3) gives its components with two elements
+of one copy of `𝔓`, and `freudenthalSkew_freudenthalCross` its scalar components; that `P × Q` acts
 on the `R × S` as a derivation, `[P × Q, R × S] = ((P × Q) R) × S + R × ((P × Q) S)`, an identity of
-degree five, which rests on `(X × X) × (X × X) = det X · X` in the Albert algebra and its
-polarization.
+degree five, rests on `(X × X) × (X × X) = det X · X` in the Albert algebra and its polarization
+(`ExceptionalAdjoint.lean`), and the identity itself is `e8Bracket_jacobi` in
+`ExceptionalJacobi.lean`.
 
 ## References
 
