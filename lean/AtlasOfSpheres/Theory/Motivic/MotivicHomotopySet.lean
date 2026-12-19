@@ -39,8 +39,9 @@ of the literature) and on the homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z` being th
 space `Map_*(𝔾ₘ, Z)`: the cofibre sequence `V₊ ⟶ (𝔾ₘ × V)₊ ⟶ 𝔾ₘ ∧ V₊`. Neither is formalized. The
 abelian level (`motivicPiAb`, the sheaf of the abelianizations) is not compared; that the groups are
 commutative already is proved in `EtaMotivic.lean`. Functoriality in `X` at the set level and the
-suspension by `𝔾ₘ` are in `MotivicSuspensionSet.lean`; no map of the atlas (stabilization,
-realization) is defined on the set level, that file says what is missing.
+suspension by `𝔾ₘ` are in `MotivicSuspensionSet.lean`, the simplicial suspension in degree `0` in
+`MotivicSuspensionSetZero.lean`, and the stabilization on the set level in
+`MotivicStabilizationSet.lean`; the realization is not defined on the set level.
 -/
 
 universe u

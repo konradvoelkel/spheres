@@ -188,6 +188,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSetZero
+import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
 import AtlasOfSpheres.Theory.Stable.MotivicSpectrum
 import AtlasOfSpheres.Theory.Motivic.MappingPath
 import AtlasOfSpheres.Theory.Motivic.MappingObject

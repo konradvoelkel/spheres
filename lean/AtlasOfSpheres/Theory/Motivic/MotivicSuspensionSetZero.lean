@@ -31,8 +31,9 @@ formula; this file builds the map on the sets `π_0` from three pieces:
 
 ## Not formalized
 
-That in positive degree the same recipe gives `circleSuspension` on the underlying sets, and the
-stabilization out of a sheaf of sets built from these maps.
+That in positive degree the same recipe gives `circleSuspension` on the underlying sets. The
+stabilization out of the sheaves of sets that uses these maps is `motivicStabilizationSet`
+(`MotivicStabilizationSet.lean`).
 
 ## Generality
 

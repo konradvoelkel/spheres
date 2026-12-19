@@ -44,8 +44,9 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
 The simplicial suspension in degree `n = 0` is in `MotivicSuspensionSetZero.lean`
 (`circleSuspensionSetZeroSheaf`), through the exchange of the loops with the homotopy fibre
 (`PointedLoopsExchange.lean`) and `π_0(Map_*(S¹, K)) ≃ π_1(K)` (`PointedLoopsZero.lean`). Its
-agreement with the suspension of the groups in positive degree, and the stabilization and the
-realizations out of a sheaf of sets, are not formalized.
+agreement with the suspension of the groups in positive degree, and the realizations out of a sheaf
+of sets, are not formalized; the stabilization out of the sheaves of sets is
+`motivicStabilizationSet` (`MotivicStabilizationSet.lean`).
 
 ## Generality
 

@@ -317,6 +317,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
+| `MotivicStabilizationSet.lean` | The stabilization `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` out of the sheaves of sets, for every `n ≥ 0` (degree 0 through the simplicial suspension on sets), into the underlying sheaf of sets |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
