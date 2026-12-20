@@ -108,6 +108,7 @@ instance (n : ℕ) (x : (paths K).right _⦋0⦌) : Subsingleton (π (n + 1) (pa
 abbrev loopFiber : SSet.{u} := (SSet.fiber (pathMap K).right ((ends K).point (op ⦋0⦌)) : SSet.{u})
 
 omit [SSet.KanComplex K.right] in
+/-- The ends of the constant path are the base point of the ends. -/
 lemma pathMap_app_point :
     (pathMap K).right.app _ ((paths K).point (op ⦋0⦌)) = (ends K).point (op ⦋0⦌) :=
   PointedSSet.app_point _ _
@@ -138,6 +139,7 @@ def boundaryVertexZero : (boundaryInterval.{u}).right _⦋0⦌ :=
 def unitToBoundaryInterval : 𝟙_ PointedSSet.{u} ⟶ boundaryInterval :=
   ofVertex boundaryVertexZero
 
+/-- The `0`-sphere maps onto the point: the vertex `0` followed by the collapse is the identity. -/
 lemma unitToBoundaryInterval_comp :
     unitToBoundaryInterval.{u} ≫ boundaryIntervalToUnit = 𝟙 _ := by
   refine (ofVertex_comp _ _).trans (unit_hom_ext ((ofVertex_app_zero _).trans ?_))
@@ -177,6 +179,7 @@ def evZero : PointedSSet.ihom boundaryInterval.{u} ⟶ 𝟭 PointedSSet.{u} :=
 def toEnds : 𝟭 PointedSSet.{u} ⟶ PointedSSet.ihom boundaryInterval.{u} :=
   MonoidalClosed.unitNatIso.hom ≫ MonoidalClosed.pre boundaryIntervalToUnit
 
+/-- The evaluation at the vertex `0` is a retraction of `toEnds`. -/
 lemma toEnds_evZero : toEnds.{u} ≫ evZero = 𝟙 _ := by
   change (MonoidalClosed.unitNatIso.hom ≫ MonoidalClosed.pre _) ≫
     (MonoidalClosed.pre _ ≫ MonoidalClosed.unitNatIso.inv) = 𝟙 _

@@ -60,7 +60,7 @@ LINT_OPTIONS = (
 FLEXIBLE = "linter.flexible"
 
 # The areas whose debt report is a test (`check`): each owed nothing when it was added here.
-CLEAN = ("Classical", "Groups", "Presheaf")
+CLEAN = ("Classical", "Groups", "Motivic", "Presheaf")
 
 # ---- areas ------------------------------------------------------------------------------------------------------
 

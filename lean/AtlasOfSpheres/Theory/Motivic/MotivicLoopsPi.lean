@@ -95,6 +95,8 @@ def gmHomotopyFiberPath (Z : MotSpaceFtOn S) :
     gmHomotopyFiber Z ⟶ (mapsFrom interval).obj Z :=
   pullback.fst _ _
 
+/-- The square of the homotopy fibre over one scheme: the end `0` of the path is the restriction
+of the point on `𝔾ₘ × V` along the unit section, the end `1` the base point. -/
 lemma gmHomotopyFiber_condition (Z : MotSpaceFtOn S) (V : (SmFtSite S)ᵒᵖ) :
     (((gmHomotopyFiberπ Z).app V).right ≫ (Z.map ((SmFtSite.gmUnit S).app V.unop).op).right) ≫
         (toEnds.app (Z.obj V)).right =
