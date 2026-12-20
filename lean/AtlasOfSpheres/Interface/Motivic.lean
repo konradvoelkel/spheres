@@ -4,24 +4,24 @@ import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
 import AtlasOfSpheres.Theory.Motivic.LocallyTorsion
-import AtlasOfSpheres.Theory.Stable.MotivicCompletion
+import AtlasOfSpheres.Theory.Stable.Motivic.MotivicCompletion
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopySet
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
-import AtlasOfSpheres.Theory.Motivic.MotivicGmValues
+import AtlasOfSpheres.Theory.MilnorWitt.MotivicGmValues
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorKM
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde
 import AtlasOfSpheres.Theory.MilnorWitt.WittSheaves
-import AtlasOfSpheres.Theory.MilnorWitt.SmKTheory
+import AtlasOfSpheres.Theory.Morel.SmKTheory
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
 import AtlasOfSpheres.Theory.KTheory.AsokFaselSheaves
 import AtlasOfSpheres.Theory.Motivic.EtaMotivic
 import AtlasOfSpheres.Theory.KTheory.HermitianKSpectrum
-import AtlasOfSpheres.Theory.Stable.VeryEffectiveCover
+import AtlasOfSpheres.Theory.Stable.Motivic.VeryEffectiveCover
 
 /-!
 # The notions of the motivic atlases
@@ -123,7 +123,7 @@ abbrev FA1Gm (k : Type u) [CommRing k] : Type (u + 1) :=
 /-! Unramified Milnor–Witt and Milnor K-theory are real definitions. Over a field, `KMW k n` and
 `KM k n` (`AtlasOfSpheres/Theory/MilnorWitt/MilnorWittSheaf.lean`, `MilnorKM.lean`) are Morel's unramified sheaves on
 the smooth `k`-schemes with the flat morphisms, with sections `K^{MW}_n(k)` and `K^M_n(k)` over
-`Spec k`. Over a perfect field, `KMWSm k n` and `KMSm k n` (`AtlasOfSpheres/Theory/MilnorWitt/SmKTheory.lean`) are
+`Spec k`. Over a perfect field, `KMWSm k n` and `KMSm k n` (`AtlasOfSpheres/Theory/Morel/SmKTheory.lean`) are
 their extensions to all morphisms of smooth schemes. -/
 
 /-! The Grothendieck–Witt sheaf `𝐆𝐖` and the Witt sheaf `𝐖` over a field are real definitions since
@@ -132,7 +132,7 @@ K-theory in degrees `0` and `-1` on the smooth `k`-schemes with the flat morphis
 invertible their sections over `Spec k` are TauCeti's `WittGrothendieckRing k` and `WittRing k`
 (`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). The atlas's values over a field use them. Their
 extensions to all morphisms over a perfect field are `GWSm k` and `WittSheafSm k`
-(`AtlasOfSpheres/Theory/MilnorWitt/SmKTheory.lean`). Morel's construction needs a field; over another base the atlas
+(`AtlasOfSpheres/Theory/Morel/SmKTheory.lean`). Morel's construction needs a field; over another base the atlas
 uses `GWSmOverRing` and `WittSheafSmOverRing`. -/
 
 /-- The Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a ring `k` in which `2` is
@@ -155,7 +155,7 @@ noncomputable def WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
 `s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension
 (`motivicStablePi`, `AtlasOfSpheres/Theory/Motivic/MotivicStable.lean`, which says what this rests on and what is
 not formalized). It is the homotopy sheaf `π_{s,w}` of the sphere spectrum `MotSpectrumOn.sphere`,
-by definition (`motivicStablePi_eq_stablePi_sphere`, `AtlasOfSpheres/Theory/Stable/MotivicSpectrum.lean`), and of
+by definition (`motivicStablePi_eq_stablePi_sphere`, `AtlasOfSpheres/Theory/Stable/Motivic/MotivicSpectrum.lean`), and of
 the sphere in `SH(S)`, defined there as the localization of the spectra at the
 `π_{*,*}`-isomorphisms (`MotSpectrumOn.SH.stablePi_sphere`). The maps of the sequence are the map of
 `π_{a,b}` that `R E ⟶ Ω^{2,1} R E'` induces, followed by the isomorphism
@@ -201,8 +201,8 @@ noncomputable def EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k 
   etaPeriodicPi (AlgebraicGeometry.Spec (CommRingCat.of k)) m
 
 /-- **Multiplication by `η` on a completed sphere**, `π_{s,w}(𝟙^∧) → π_{s+1,w+1}(𝟙^∧)` on the sections
-over `Spec k`: the natural transformation `SH.stablePiEta` (`AtlasOfSpheres/Theory/Stable/StableEta.lean`)
-at the completion `C` (`SphereCompletionAt`, `AtlasOfSpheres/Theory/Stable/MotivicCompletion.lean`). A
+over `Spec k`: the natural transformation `SH.stablePiEta` (`AtlasOfSpheres/Theory/Stable/Motivic/StableEta.lean`)
+at the completion `C` (`SphereCompletionAt`, `AtlasOfSpheres/Theory/Stable/Motivic/MotivicCompletion.lean`). A
 real definition since 2026-12-20. -/
 noncomputable def completedEta (k : Type u) [CommRing k]
     {P : CategoryTheory.ObjectProperty
@@ -249,7 +249,7 @@ theorem FSheaf_five (k : Type u) [CommRing k] :
     FSheaf k 5 = asokFaselF (AlgebraicGeometry.Spec (CommRingCat.of k)) 2 := rfl
 
 /-- The homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory: `stablePi s w`
-of `MotSpectrumOn.effectiveCover` (`AtlasOfSpheres/Theory/Stable/EffectiveCover.lean`) of the spectrum `KQ`
+of `MotSpectrumOn.effectiveCover` (`AtlasOfSpheres/Theory/Stable/Motivic/EffectiveCover.lean`) of the spectrum `KQ`
 (`AtlasOfSpheres/Theory/KTheory/HermitianKSpectrum.lean`) over `Spec k`. The headers of the two files say what is
 not formalized about the comparison with the literature. A real definition since 2026-12-16. -/
 noncomputable def PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
@@ -257,7 +257,7 @@ noncomputable def PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
     (KQ (AlgebraicGeometry.Spec (CommRingCat.of k)))).stablePi s w
 
 /-- The homotopy sheaves `π_{s,w} 𝐤𝐪` of very effective hermitian K-theory: `stablePi s w` of the
-very effective cover (`MotSpectrumOn.veryEffectiveCover`, `AtlasOfSpheres/Theory/Stable/VeryEffectiveCover.lean`)
+very effective cover (`MotSpectrumOn.veryEffectiveCover`, `AtlasOfSpheres/Theory/Stable/Motivic/VeryEffectiveCover.lean`)
 of the spectrum `KQ` (`AtlasOfSpheres/Theory/KTheory/HermitianKSpectrum.lean`) over `Spec k`. As `KQ`, it is meant
 for `2` invertible in `k`. The headers of the two files say what is not formalized about the
 comparison with the literature. A real definition since 2026-12-17. -/

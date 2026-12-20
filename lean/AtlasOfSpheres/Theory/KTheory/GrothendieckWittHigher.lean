@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Motivic.HomotopyFibrePi
+import AtlasOfSpheres.Theory.KTheory.HomotopyFibrePi
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittOne
 
 /-!

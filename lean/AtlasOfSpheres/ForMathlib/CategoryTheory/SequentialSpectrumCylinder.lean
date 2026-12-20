@@ -19,7 +19,7 @@ two maps `f = i₀ ≫ H` and `f' = i₁ ≫ H` that are joined by a homotopy `H
 
 In the motivic case `Cyl` is the smash product of `E` with the cylinder `Δ[1]₊`, levelwise, and the
 condition on `p ≫ i₀` holds because `p ≫ i₀` is homotopic to the identity, levelwise
-(`Theory/Stable/MotivicSpectrumHomotopy.lean`).
+(`Theory/Stable/Motivic/MotivicSpectrumHomotopy.lean`).
 
 ## Main definitions and results
 

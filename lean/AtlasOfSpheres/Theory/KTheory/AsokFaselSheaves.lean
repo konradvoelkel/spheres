@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Stable.MotivicSpectrum
+import AtlasOfSpheres.Theory.Stable.Motivic.MotivicSpectrum
 import AtlasOfSpheres.Theory.KTheory.VectorBundleSheaf
 import Mathlib.LinearAlgebra.SymplecticGroup
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup

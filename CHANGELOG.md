@@ -3,6 +3,18 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the folders by subject (S1 of the superstructure plan)
+
+- Konrad's decisions on `research/lean-superstructure.md`: the folders first, alone; the `module` spike S0 beside them; namespaces by
+  option (3), library namespaces for general declarations as they become general; the common stable frame (S3) before C2C and before
+  stability. Recorded in `research/lean-track-plan.md`, R4.
+- 41 Lean files moved to another folder, no declaration changed its name or statement. New folder `Theory/Simplicial/` (pointed
+  simplicial sets, loops, mapping objects, Bousfield–Kan), imported by the others and importing none of them; `Theory/Stable/` split into
+  `Stable/Motivic/` and `Stable/C2/`. `Morel/` imports `MilnorWitt/` and not the reverse; `Motivic/`, `Presheaf/`, `Foundations/` and
+  `Classical/` no longer import the folders above them. Three files split: the general part of Freudenthal's proof
+  (`Foundations/ConnectedMapHomology.lean`), `flipFirst` (`Foundations/FlipFirst.lean`), the exchange of loops (its general half in
+  `Simplicial/`, its half on the frame in `Presheaf/`). Two cycles of folders remain, named in R4.
+
 ## 2026-12-20 — v0.8.0: 157 proofs in Lean, the Lean code in five lanes, a quality round
 
 - The release of what stands below down to `v0.7.0`; the entry for readers is on `/news/`. It is the state after waves 1–3 of

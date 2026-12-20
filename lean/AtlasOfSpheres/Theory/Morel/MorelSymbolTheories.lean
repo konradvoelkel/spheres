@@ -1,8 +1,8 @@
 import AtlasOfSpheres.Theory.Morel.MorelSymbols
 import AtlasOfSpheres.Theory.Morel.MorelB4Reduction
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorExactSequenceHA
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittExactSequence
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittB4
+import AtlasOfSpheres.Theory.Morel.MilnorExactSequenceHA
+import AtlasOfSpheres.Theory.Morel.MilnorWittExactSequence
+import AtlasOfSpheres.Theory.Morel.MilnorWittB4
 
 /-!
 # The axiom (B5) for Milnor–Witt and Milnor K-theory

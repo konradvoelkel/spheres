@@ -1,4 +1,5 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
+import AtlasOfSpheres.Theory.Foundations.FlipFirst
+import AtlasOfSpheres.Theory.Classical.SphereReflection
 import AtlasOfSpheres.Theory.Classical.LoopCup
 import AtlasOfSpheres.Theory.Classical.ProjectivePlane
 import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup

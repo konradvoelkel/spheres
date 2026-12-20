@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspension
-import AtlasOfSpheres.Theory.Motivic.PointedLoops
+import AtlasOfSpheres.Theory.Simplicial.PointedLoops
 
 /-!
 # The homotopy groups of `Ω^{2,1} Z`

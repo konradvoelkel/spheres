@@ -1,7 +1,7 @@
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittPresheaf
 import AtlasOfSpheres.Theory.KTheory.VectorBundleSheaf
 import Mathlib.Algebra.Homology.GrothendieckAbelian
-import AtlasOfSpheres.Theory.MilnorWitt.SmKTheory
+import AtlasOfSpheres.Theory.Morel.SmKTheory
 
 /-!
 # Smallness of the Grothendieck–Witt groups, and their Nisnevich sheaves

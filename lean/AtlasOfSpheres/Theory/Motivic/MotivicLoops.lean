@@ -1,6 +1,6 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicCotensor
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
-import AtlasOfSpheres.Theory.Motivic.PointedPaths
+import AtlasOfSpheres.Theory.Simplicial.PointedPaths
 import AtlasOfSpheres.Theory.Presheaf.SPshMaps
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 

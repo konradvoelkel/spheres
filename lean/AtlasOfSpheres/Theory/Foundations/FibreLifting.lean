@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Classical.Freudenthal
+import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
 
 /-!

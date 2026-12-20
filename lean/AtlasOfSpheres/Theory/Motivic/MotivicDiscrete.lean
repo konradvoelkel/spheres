@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Motivic.DiscreteSSet
+import AtlasOfSpheres.Theory.Simplicial.DiscreteSSet
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrantCriterion
 
 /-!

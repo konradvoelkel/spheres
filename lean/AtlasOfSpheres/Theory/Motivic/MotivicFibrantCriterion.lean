@@ -1,5 +1,5 @@
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
-import AtlasOfSpheres.Theory.Motivic.MappingObject
+import AtlasOfSpheres.Theory.Simplicial.MappingObject
 import AtlasOfSpheres.Theory.Motivic.MotivicCotensor
 
 /-!

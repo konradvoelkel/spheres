@@ -5,7 +5,7 @@ import AtlasOfSpheres.Theory.Classical.HopfSplitting
 import AtlasOfSpheres.Theory.Classical.FirstStem
 import AtlasOfSpheres.Theory.Classical.FreudenthalEven
 import AtlasOfSpheres.Theory.Classical.SecondStemValue
-import AtlasOfSpheres.Theory.Stable.BousfieldKan
+import AtlasOfSpheres.Theory.Simplicial.BousfieldKan
 
 /-!
 # The notions of the classical atlases and of the étale atlas
@@ -32,13 +32,13 @@ classical stable stems, in `AtlasOfSpheres/Theory/Equivariant/EquivariantFixedPo
 
 /-- The homotopy group `πᵢ((Sⁿ)^∧_ℓ)` of the étale atlas, written additively: of the completion of
 Bousfield and Kan (LNM 304, Ch. I, 4.2, p. 21) of the classical sphere `Sⁿ` for the ring `ℤ/ℓ`,
-`CompletedSpherePi` (`AtlasOfSpheres/Theory/Stable/BousfieldKan.lean`). A group for `i ≥ 1`, commutative for
+`CompletedSpherePi` (`AtlasOfSpheres/Theory/Simplicial/BousfieldKan.lean`). A group for `i ≥ 1`, commutative for
 `i ≥ 2`. A real definition since 2026-12-15. That it is the homotopy group of the étale homotopy
 type of a sphere over a separably closed field is not formalized. -/
 abbrev EtalePi (ℓ n i : ℕ) : Type := Additive (CompletedSpherePi ℓ n i)
 
 /-- The map of the atlas map `completion`, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)`, induced by the natural map of
-`Sⁿ` to its completion (`completionHom`, `AtlasOfSpheres/Theory/Stable/BousfieldKan.lean`). A real definition
+`Sⁿ` to its completion (`completionHom`, `AtlasOfSpheres/Theory/Simplicial/BousfieldKan.lean`). A real definition
 since 2026-12-15. -/
 noncomputable def etaleCompletion (ℓ n i : ℕ) [NeZero i] :
     Additive (SpherePi n i) →+ EtalePi ℓ n i :=

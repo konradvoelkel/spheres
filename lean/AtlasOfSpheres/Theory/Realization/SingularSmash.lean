@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Realization.SingularPointed
-import AtlasOfSpheres.Theory.Motivic.PointedCircle
+import AtlasOfSpheres.Theory.Simplicial.PointedCircle
 
 /-!
 # Maps from smash products and from the circle to singular simplicial sets

@@ -1,7 +1,7 @@
 import AtlasOfSpheres.Theory.KTheory.FreeGWSpaces
 import AtlasOfSpheres.Theory.KTheory.AlgebraicSimplices
-import AtlasOfSpheres.Theory.Realization.CircleSmash
-import AtlasOfSpheres.Theory.Stable.EffectiveCover
+import AtlasOfSpheres.Theory.Simplicial.CircleSmash
+import AtlasOfSpheres.Theory.Stable.Motivic.EffectiveCover
 import AtlasOfSpheres.Theory.KTheory.VectorBundleSheaf
 
 /-!

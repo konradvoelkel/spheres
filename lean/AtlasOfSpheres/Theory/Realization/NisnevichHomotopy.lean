@@ -43,7 +43,7 @@ by `DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
 
 `X` paracompact and normal, `V` Hausdorff, `p` a local homeomorphism with exactly one preimage over
 each point outside `U`; no group acts here (the equivariant version, for an involution, is in
-`Theory/Equivariant/EquivariantDescent.lean`).
+`Theory/Realization/EquivariantDescent.lean`).
 
 ## References
 

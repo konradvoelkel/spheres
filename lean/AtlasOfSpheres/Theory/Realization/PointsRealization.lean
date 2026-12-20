@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Realization.ComplexPoints
-import AtlasOfSpheres.Theory.Equivariant.EquivariantDescent
+import AtlasOfSpheres.Theory.Realization.EquivariantDescent
 import Mathlib.AlgebraicGeometry.AffineSpace
 
 /-!

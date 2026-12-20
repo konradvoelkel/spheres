@@ -9,7 +9,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The loop objects of fibrant pointed spaces in the frame of `SPshFrame.lean`, common to the motivic
-spaces (`Theory/Motivic/MotivicLoops.lean`) and the `C₂`-spaces (`Theory/Stable/C2Loops.lean`).
+spaces (`Theory/Motivic/MotivicLoops.lean`) and the `C₂`-spaces (`Theory/Stable/C2/C2Loops.lean`).
 Everything is objectwise TauCeti's pointed mapping simplicial set `Map_*(K, -)`
 (`PointedSSet.ihom`), so that its fibration sequences apply to the values.
 

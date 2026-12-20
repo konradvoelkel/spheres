@@ -1,6 +1,8 @@
 # The superstructure of the Lean library: a plan
 
-> **Status (2026-12-20): proposed, nothing built.** This is package S of `lean-track-plan.md` (§"Revised on 2026-12-20", R3): plans only, no
+> **Status (2026-12-20): decided in part; S1 built.** Konrad's decisions on §9 and what S1 did and left are in `lean-track-plan.md`
+> (§"Revised on 2026-12-20", R4). The rest of this note is the plan as it was proposed.
+> It is package S of `lean-track-plan.md` (§"Revised on 2026-12-20", R3): when written, plans only, no
 > Lean file moved or changed. It builds on `lean-refactoring.md` (its §3.4, §4.2–4.4, §4.7 and §4.8 are still not built) and on
 > `lean-upstream.md`. The decisions it needs are in §9; the order of packages is §8.
 

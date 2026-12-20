@@ -1,6 +1,6 @@
 import AtlasOfSpheres.Theory.Presheaf.SPshFrame
-import AtlasOfSpheres.Theory.Motivic.PointedPaths
-import AtlasOfSpheres.Theory.Motivic.PointedZero
+import AtlasOfSpheres.Theory.Simplicial.PointedPaths
+import AtlasOfSpheres.Theory.Simplicial.PointedZero
 
 /-!
 # The pointed layer of the frame of fibrant simplicial presheaves

@@ -1,6 +1,6 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
-import AtlasOfSpheres.Theory.Motivic.PointedLoopsZero
-import AtlasOfSpheres.Theory.Motivic.PointedLoopsExchange
+import AtlasOfSpheres.Theory.Simplicial.PointedLoopsZero
+import AtlasOfSpheres.Theory.Presheaf.SPshLoopsExchange
 
 /-!
 # The simplicial suspension on the motivic homotopy sheaves of sets in degree zero

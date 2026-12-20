@@ -1,7 +1,7 @@
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrant
 import AtlasOfSpheres.Theory.Presheaf.SPshPointed
-import AtlasOfSpheres.Theory.Motivic.PointedPaths
+import AtlasOfSpheres.Theory.Simplicial.PointedPaths
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Grp.Colimits
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup

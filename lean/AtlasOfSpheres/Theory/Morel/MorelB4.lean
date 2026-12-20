@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittExactSequence
+import AtlasOfSpheres.Theory.Morel.MilnorWittExactSequence
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.Localization.Integral
 import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing

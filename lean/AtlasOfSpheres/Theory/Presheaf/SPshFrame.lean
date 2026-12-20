@@ -15,7 +15,7 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The motivic spaces (`Theory/Motivic`) and the `C₂`-spaces (`Theory/Stable/C2Fibrant.lean`) are
+The motivic spaces (`Theory/Motivic`) and the `C₂`-spaces (`Theory/Stable/C2/C2Fibrant.lean`) are
 simplicial presheaves on an essentially small category, made fibrant by the small object argument
 for a small set `J` of maps. What the two have in common is this file (decision 37 of the plan of
 the Lean track: one frame, two instances).

@@ -7,8 +7,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The frame part of "homotopic maps of spectra are equal in the stable category", shared by the
-motivic spectra (`Theory/Stable/MotivicSpectrumHomotopy.lean`) and the `C₂`-spectra
-(`Theory/Stable/C2SpectrumHomotopy.lean`).
+motivic spectra (`Theory/Stable/Motivic/MotivicSpectrumHomotopy.lean`) and the `C₂`-spectra
+(`Theory/Stable/C2/C2SpectrumHomotopy.lean`).
 
 ## Main definitions and results
 

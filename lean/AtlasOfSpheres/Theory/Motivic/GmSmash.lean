@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
-import AtlasOfSpheres.Theory.Motivic.DiscreteSSet
+import AtlasOfSpheres.Theory.Simplicial.DiscreteSSet
 
 /-!
 # The smash powers `𝔾ₘ^{∧q}`: discrete, with tuples of units as vertices

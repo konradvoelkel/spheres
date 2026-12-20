@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Realization.SingularPath
+import AtlasOfSpheres.Theory.Simplicial.SingularPath
 
 /-!
 # Spaces of equivariant maps

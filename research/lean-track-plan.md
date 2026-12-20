@@ -82,6 +82,43 @@ changed; each lane's report and its next steps are `wave-3-lane-*-quality.md`, `
 
 Merged, pushed and released as `v0.8.0` on 2026-12-20. What to fund after that (stability, R2; the lanes' next steps, R1) is Konrad's choice.
 
+### R4. Konrad's decisions on the superstructure (2026-12-20), and S1
+
+Konrad decided on [`lean-superstructure.md`](lean-superstructure.md) §9 on 2026-12-20:
+1. **S1 first, alone**, while all five lanes are paused; no lane resumes until S1 is merged.
+2. **S0**, the `module` spike on `Theory/Equivariant/`, beside S1, in lane U: phase 1 (reading: the rebuild rule of the pinned Lake, the
+   definitions that would need `@[expose]`) at once, the conversion and the measurements on the tree after S1.
+3. **Namespaces: option (3)** of §2.2. `AtlasOfSpheres` stays the root of the atlas; general declarations go into library namespaces as they
+   become general, the old names as deprecated aliases.
+4. **S3**, the stable frame once for `SH(S)` and `SH(C₂)`, comes next after S1, before lane L resumes C2C and before any stability work (R2),
+   so that stability is written once.
+
+Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apart) wait on S0; R2 (funding stability) is not decided.
+
+**S1, done by the integrator on the trunk (2026-12-20).** No declaration changed its name or statement.
+- **New folder `Theory/Simplicial/`** (owner: lane C, as S6 of the superstructure plan has it): `PointedZero`, `PointedCircle`,
+  `PointedPaths`, `PointedLoops`, `PointedLoopsZero`, `DiscreteSSet`, `MappingObject`, `MappingPath` (from `Motivic/`), `SingularPath`,
+  `CircleSmash` (from `Realization/`), `BousfieldKan` (from `Stable/`), and the general half of `PointedLoopsExchange` (`ClosedSwap`); the half
+  on the frame is `Presheaf/SPshLoopsExchange.lean`. It imports no other folder of `Theory/`.
+- **`Stable/Motivic/`** (eight files) and **`Stable/C2/`** (nine); `BettiPoints`, `BettiRealization` to `Realization/`.
+- **`Morel/` imports `MilnorWitt/`, never the other way**: the five Milnor–Witt files that use Morel's axioms moved to `Morel/`
+  (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltration`, `MilnorExactSequenceHA`, `MilnorWittB4`).
+- **`Motivic/` imports none of `Realization/`, `KTheory/`, `MilnorWitt/`**: `GmPoints` to `Realization/`, `HomotopyFibrePi` to `KTheory/`,
+  `MotivicGmValues` to `MilnorWitt/` (each had one user there; not in §2.1, but each removed a cycle of folders).
+- **`Presheaf/` no longer imports `Motivic/`** (its imports went to the pointed files, now in `Simplicial/`).
+- **`Foundations/` no longer imports `Classical/`**: the general section of `Freudenthal.lean` is `Foundations/ConnectedMapHomology.lean`
+  (same namespace `AtlasOfSpheres.Freudenthal`).
+- **`Classical/` no longer imports `Equivariant/`**: `flipFirst` and its two lemmas are `Foundations/FlipFirst.lean`. Not `ForMathlib/` as
+  §2.1 proposed: there it would need a library namespace, which is a rename; it goes there with decision 3 of R4.
+- **Not moved, and why.** `SingularPointed`, `SingularSmash`, `SingularLoops`, `SmashSuspension` stay in `Realization/`: they import
+  equivariant files (`EquivariantMapping`, `EquivariantHomotopy`, `EquivariantFixedPoints`, `RepCubeSign`). `StableEval` stays in
+  `Equivariant/`: two equivariant files use it, so moving it would not remove the cycle. The cylinder of `SPsh S` (`MotivicFibrant.lean`) and
+  `MotivicCotensor` stay in `Motivic/`: they are stated for the motivic site, and moving them is the general form of S3/S4, not a move. The
+  optional subfolders of `Groups/` were not made.
+- **Two cycles of folders remain**: `Equivariant/` ⇄ `Realization/` (on the equivariant side only `StableEval`, through `SphereSuspension`
+  and `SmashSuspension`), and `Classical/` ⇄ `Groups/` (`HopfSplitting` imports `ClassicalGroupsValues`). Both are for the package that
+  touches those files (S8, E3c, for the first).
+
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
@@ -329,7 +366,7 @@ Rule from now on, before E3: a new equivariant file is written for `G` and `V` w
 | # | Package | Generality | Needs | Opens | Size |
 |---|---|---|---|---|---|
 | A6 | One orientation | | A2 | | M |
-| K1 | Completion as a localization: in any category, for a property of objects ("`ℓ` acts invertibly"), the objects that receive at most one map from each of them, and the initial map to such an object; uniqueness. On mathlib's local objects and TauCeti's Bousfield localization. `MotivicCompletion.lean` becomes the instance for `ℓ`; `η` and `(2, η)` are new instances. **Done 2026-12-18**: `ObjectProperty.IsReflection`, `complete`, `IsCompletion` in `ForMathlib/CategoryTheory/Localization/Completion.lean`, on mathlib's `ObjectProperty.isLocal`; `η` on the homotopy sheaves of every motivic spectrum (`Theory/Stable/StableEta.lean`, it did not exist); the completed spheres at `ℓ`, `η` and `(ℓ, η)` are one structure `SphereCompletionAt k P`, and no generated statement changed. Existence is K5 as before. The generator's terms for the one item at `(2, η)` are described in the lane's note and not written yet (G2) | one notion for the motivic completions at `ℓ` and at `η`, and for the completion at `p` on the classical and the `C₂` side | A2 | 1 S (with G2), and two more with K2 | S to M |
+| K1 | Completion as a localization: in any category, for a property of objects ("`ℓ` acts invertibly"), the objects that receive at most one map from each of them, and the initial map to such an object; uniqueness. On mathlib's local objects and TauCeti's Bousfield localization. `MotivicCompletion.lean` becomes the instance for `ℓ`; `η` and `(2, η)` are new instances. **Done 2026-12-18**: `ObjectProperty.IsReflection`, `complete`, `IsCompletion` in `ForMathlib/CategoryTheory/Localization/Completion.lean`, on mathlib's `ObjectProperty.isLocal`; `η` on the homotopy sheaves of every motivic spectrum (`Theory/Stable/Motivic/StableEta.lean`, it did not exist); the completed spheres at `ℓ`, `η` and `(ℓ, η)` are one structure `SphereCompletionAt k P`, and no generated statement changed. Existence is K5 as before. The generator's terms for the one item at `(2, η)` are described in the lane's note and not written yet (G2) | one notion for the motivic completions at `ℓ` and at `η`, and for the completion at `p` on the classical and the `C₂` side | A2 | 1 S (with G2), and two more with K2 | S to M |
 | K2 | The completion at `p` on the classical and `C₂` side, and the realization of a completed sphere | the same notion; for finitely generated groups the value is `⊗ ℤ_p`, which is a theorem (Bousfield–Kan) and will be a question for Konrad if a statement wants to use it as a definition | K1, A6 | 14 S and the two of K1 (with G2) | M to L |
 | K3 | One stabilization: a sequence that is constant from some index on has that term as its colimit; the four stabilizations use it. **Done 2026-12-18**, smaller than planned: mathlib and TauCeti hold the statement in two halves; new are the colimit statement in the form the users need and the injective and surjective versions (`ForTauCeti/CategoryTheory/Limits/Constructions/EventuallyConstant.lean`), and the motivic `ℙ¹` case (`MotSpectrumOn.stablePi.isIso_ι`). Three copies exist (groups, `C₂`, classical stems); each has a replacement of one line that compiles (`wave-2-lane-k-examples.lean`), to be applied by lanes L, E, C. The motivic `S¹` case had nothing to replace | `ℕ ⥤ C`; classical groups, `C₂`, motivic `S¹` and `ℙ¹` | A2 | replaces three copies | S to M |
 | K4 | Spectra of an endofunctor (`lean-refactoring.md` §4.5): classical, `C₂` (suspension by the regular representation) and motivic (`ℙ¹`) spectra as instances of `ForMathlib.CategoryTheory.SequentialSpectrum`, their homotopy groups as the colimit of K3 | this is where the homotopy theories share the most | K3 | the stable statements of three atlases on one definition. **2026-12-19**: the common layer with `SH(S)` its first instance; `C₂`-spaces with their fibrant replacement; one frame of fibrant simplicial presheaves for the motivic and the `C₂` spaces (decision 37, `Theory/Presheaf/`). The pointed layer too (`SPshPointed.lean`); mapping spaces, homotopy fibres and loops in the frame (`SPshMaps.lean`), `Ω^σ` on `C₂`-spaces, fibrant (`C2Loops.lean`). Open: the adjoint `X ⟶ Ω Ω^σ Y`, the suspension map, then `SH(C₂)` | M to L |

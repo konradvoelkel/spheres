@@ -1,7 +1,7 @@
 import AtlasOfSpheres.Theory.Realization.RealizationPi
 import AtlasOfSpheres.Theory.Realization.SingularSmash
-import AtlasOfSpheres.Theory.Equivariant.EqLoopsEval
-import AtlasOfSpheres.Theory.Motivic.PointedZero
+import AtlasOfSpheres.Theory.Realization.EqLoopsEval
+import AtlasOfSpheres.Theory.Simplicial.PointedZero
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 
 /-!

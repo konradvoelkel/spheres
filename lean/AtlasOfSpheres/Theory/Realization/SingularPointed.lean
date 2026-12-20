@@ -1,5 +1,5 @@
-import AtlasOfSpheres.Theory.Realization.SingularPath
-import AtlasOfSpheres.Theory.Motivic.PointedLoops
+import AtlasOfSpheres.Theory.Simplicial.SingularPath
+import AtlasOfSpheres.Theory.Simplicial.PointedLoops
 import AtlasOfSpheres.Theory.Equivariant.EquivariantMapping
 import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex
 

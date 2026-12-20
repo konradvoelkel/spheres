@@ -119,6 +119,8 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 | `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (identified with homology in `SerreGysinHomology.lean`) |
 | `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
+| `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
+| `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
 
 ### `Theory/Classical/`: Classical spheres
 
@@ -148,10 +150,8 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 
 | File | What it is |
 |---|---|
-| `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
 | `Equivariant.lean` | Unstable `C₂`-equivariant homotopy groups of representation spheres |
 | `EquivariantArc.lean` | The two collapses of the cube to the sign sphere are equivariantly homotopic |
-| `EquivariantDescent.lean` | The double mapping cylinder with an involution |
 | `EquivariantFibration.lean` | The fibration of equivariant maps on `S^{(b+1)σ}` over those on `S^{bσ}` |
 | `SphereLoopMap.lean` | The loop map `x ↦ (s ↦ x ∧ κ(s))` of a representation sphere `S^{d+qσ}` into the loops of its suspension by `S¹` or `S^σ` is `(2k − 1)`-connected, `k = d + q`: on `π_{m+1}` it is TauCeti's suspension, and Freudenthal's theorem applies |
 | `EquivariantLoops.lean` | The loops of a `C₂`-space at a fixed point as a `C₂`-space, and the exchange: based `C₂`-maps `S^{bσ} → ΩX'` are the loops of the based `C₂`-maps `S^{bσ} → X'` |
@@ -228,7 +228,6 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 
 | File | What it is |
 |---|---|
-| `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
 | `ComplexPoints.lean` | Distinguished squares on complex and real points |
 | `ComplexRealization.lean` | The loop of complex units and the circle |
 | `MappingPresheaf.lean` | The mapping presheaf of a realization functor is motivically fibrant |
@@ -241,7 +240,6 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
 | `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
 | `SingularLoops.lean` | The simplicial loop isomorphism of a singular simplicial set, on cubes |
-| `SingularPath.lean` | The singular simplicial set of a path space |
 | `SingularPointed.lean` | Based paths in the singular simplicial set of a pointed space |
 | `SingularSmash.lean` | Maps from smash products and from the circle to singular simplicial sets |
 | `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
@@ -250,6 +248,32 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `SphereValue.lean` | The class of a motivic sphere on the points, as a class of a sphere: the one map behind the unstable and the stable realization maps, for an order of the coordinates of the cube and of the sphere; the two suspensions without a sign |
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
+| `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
+| `EquivariantDescent.lean` | The double mapping cylinder with an involution |
+| `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`; products and the point of the site (the fibre product over the base), which the Betti points and the generator preserve. The left Kan extension is in `BettiRealization.lean` |
+| `BettiRealization.lean` | The second step of the Betti realization (R2): the realization `SPsh(Sm/ℝ) ⥤ (C₂-orbits)ᵒᵖ ⥤ SSet`, the left Kan extension of `(U, [n]) ↦ Δ[n] ⊗ Fix(Sing U(ℂ))` along the Yoneda embedding of the small model of `Sm/ℝ × Δ`; its right adjoint `Y ↦ (U ↦ Map(A U, Y))`; it preserves colimits; `Re(K ⊗ y U) ≅ K ⊗ A U`, naturally in `K`. Also the simplicial set of maps `Map(X, Y)` (`simplicialMaps`) of simplicial presheaves on a small category, right adjoint to `K ↦ K ⊗ X`. R3, first part: the realization preserves binary products and the point (`Re(X × Y) ≅ Re X × Re Y`, `Re(*) ≅ *`), by testing on representables (`ForMathlib/CategoryTheory/Limits/PresheafProdComparison.lean`) and `Re(y W ⊠ K) ≅ K ⊗ A W`. Pointed spaces and the smash product, `𝔾ₘ ↦ S^σ`, spectra and the descent to `SH` are not here |
+| `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
+
+### `Theory/Simplicial/`: Pointed simplicial sets, loops and mapping objects
+
+Simplicial sets and pointed simplicial sets with nothing motivic, equivariant or stable in them (S1 of `research/lean-superstructure.md`, 2026-12-20):
+the pointed circle, paths and loops, mapping objects in a category over simplicial sets, the singular simplicial set of a path space, and the
+Bousfield–Kan completion. Every other folder may import this one; it imports none of them.
+
+| File | What it is |
+|---|---|
+| `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
+| `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
+| `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |
+| `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
+| `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
+| `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs in a braided monoidal closed category, and with the boundary of the interval for pointed simplicial sets |
+| `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
+| `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
+| `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
+| `SingularPath.lean` | The singular simplicial set of a path space |
+| `CircleSmash.lean` | Maps out of `(S¹ ∧ X) ∧ W` |
+| `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
 ### `Theory/Presheaf/`: The frame of fibrant simplicial presheaves
 
@@ -265,10 +289,12 @@ with small representatives, made fibrant by the small object argument for a smal
 | `SPshMaps.lean` | Pointed mapping spaces and homotopy fibres in the frame: `Map_*(K, -)`, the homotopy fibre of a map of pointed spaces, both fibrant for fibrant spaces by the cotensor theorem; simplicial loops |
 | `SPshHomotopy.lean` | Pointed homotopies `Δ[1]₊ ∧ A ⟶ W` in the frame: based maps from `L` and homotopy fibres keep them; pointed-homotopic maps agree on homotopy groups; two extensions to the fibrant replacement that agree on `X` are pointed homotopic |
 | `SPshCylinder.lean` | The cylinder `Δ[1]₊` contracts to an end (`max`), smashing keeps pointed homotopies, and a pointed homotopy on `X` extends to the fibrant replacement `R X`: the frame part of "homotopic maps of spectra are equal in the stable category", for the motivic and the `C₂` spectra |
+| `SPshLoopsExchange.lean` | The exchange of the loops with a homotopy fibre for pointed spaces in the frame: `hofib (Map_*(K, f)) ⟶ Map_*(K, hofib f)` (`SPshFrame.loopsExchange`) |
 
-### `Theory/Stable/`: Spectra and completions
+### `Theory/Stable/Motivic/`: Motivic spectra and completions
 
-The completed classical spheres of Bousfield and Kan, motivic spectra, the completion of a motivic spectrum by its universal property, the effective covers.
+Motivic spectra, `SH(S)` as the first instance of the common layer of `ForMathlib/CategoryTheory/SequentialSpectrum*.lean`, the completion of a
+motivic spectrum by its universal property, `η`, the effective covers.
 
 | File | What it is |
 |---|---|
@@ -280,6 +306,13 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `StableEta.lean` | **`η` on the homotopy sheaves of a motivic spectrum**, `π_{s,w}(E) ⟶ π_{s+1,w+1}(E)`: on the terms of the colimit the suspension followed by the unstable `η` of `EtaMotivic.lean` (`MotSpectrumOn.stablePiEta`, `ι_stablePiEtaApp`), natural in the spectrum, and on `SH(S)` (`SH.stablePiEta`); `SH.IsEtaPeriodic`: `η` acts invertibly. That `η` is the multiplication by the Hopf map is not formalized |
 | `EtaPeriodicComparison.lean` | **The two `η`-periodic homotopy sheaves of the sphere agree**: `SH.etaColimPi E s w`, the colimit `colim_j π_{s+j,w+j}(E)` along `η` for an object of `SH(S)`, and `etaPeriodicPiToEtaColimPi`, the map from lane M's `etaPeriodicPi` (the diagonal of unstable sheaves) to it, is an isomorphism (`isIso_etaPeriodicPiToEtaColimPi`), by cofinality of the diagonal in the double sequence of suspensions and unstable `η`s (`MotSpectrumOn.etaDouble`, for every spectrum; `colimitDiagUncurryIso`, for every filtered category) |
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
+
+### `Theory/Stable/C2/`: $C_2$-spaces and $C_2$-spectra
+
+$C_2$-spaces as presheaves on the orbit category, $C_2$-spectra and `SH(C₂)`, the second instance of the common layer; the completion at `p`.
+
+| File | What it is |
+|---|---|
 | `C2Spectrum.lean` | `C₂`-spaces as presheaves of pointed simplicial sets on the orbit category of `C₂` (decision 34; `ForMathlib/CategoryTheory/Action/OrbitCategory.lean`), the sign sphere `S^σ` as the unreduced suspension of the free orbit, the `ρ`-suspension, `C₂`-spectra and the sphere spectrum: the definitions for `SH(C₂)` as the second instance of the stable homotopy category of `ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`. The homotopy groups and `SH(C₂)` itself are in `C2HomotopyData.lean`; the relation to the topological `C₂`-spaces of `Theory/Equivariant/` is a remark, not a theorem |
 | `C2Fibrant.lean` | The fibrant replacement of `C₂`-spaces, by the small object argument for the horn inclusions at the representables of the orbit category (`C2SPsh.J`), with Kan complexes as values; pointed (`C2Space.fibrantReplacement`, `X ⟶ R X` natural) |
 | `C2Loops.lean` | The `σ`-loops `Ω^σ Z` of a `C₂`-space: the homotopy fibre of the restriction `Z ⟶ Z^{y(C₂/e)}` along `y(C₂/e) ⟶ *`, fibrant when `Z` is, with its projection, lifts and maps |
@@ -288,26 +321,18 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `C2HomotopyData.lean` | The homotopy data of `C₂`-spectra and `SH(C₂)`, the second instance of the common layer: `π_{m+1+w,w}` at `C₂/C₂` through sorted loops `(Ω Ω^σ)^k`, the suspension maps along `S^ρ ∧ X ⟶ Y` and their naturality (by pointed homotopies), `SH(C₂)` and its groups `π_{s,w}` |
 | `C2Completion.lean` | The completion at `p` in `SH(C₂)` by its universal property, as on the motivic side: "`p` acts invertibly on all homotopy groups", the `p`-complete objects and completions, the completed sphere `𝟙^∧_p` and its groups, independent of the completion; existence and the realization of a completed sphere are not here |
 | `C2SpectrumHomotopy.lean` | **Homotopic maps of `C₂`-spectra are equal in `SH(C₂)`** (`C2Spectrum.Homotopy.toSH_map_eq`), the `C₂` instance of `MotivicSpectrumHomotopy.lean`: pointed-homotopic maps of `C₂`-spaces agree on `π_{m+1+w,w}` (`C2Space.piBigraded_map_eq_of_ptHomotopy`), so the projection of the cylinder `Δ[1]₊ ∧ E` is a `π_{*,*}`-isomorphism; the first step towards the existence of completions in `SH(C₂)`. The converse is not proved |
-| `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`; products and the point of the site (the fibre product over the base), which the Betti points and the generator preserve. The left Kan extension is in `BettiRealization.lean` |
-| `BettiRealization.lean` | The second step of the Betti realization (R2): the realization `SPsh(Sm/ℝ) ⥤ (C₂-orbits)ᵒᵖ ⥤ SSet`, the left Kan extension of `(U, [n]) ↦ Δ[n] ⊗ Fix(Sing U(ℂ))` along the Yoneda embedding of the small model of `Sm/ℝ × Δ`; its right adjoint `Y ↦ (U ↦ Map(A U, Y))`; it preserves colimits; `Re(K ⊗ y U) ≅ K ⊗ A U`, naturally in `K`. Also the simplicial set of maps `Map(X, Y)` (`simplicialMaps`) of simplicial presheaves on a small category, right adjoint to `K ↦ K ⊗ X`. R3, first part: the realization preserves binary products and the point (`Re(X × Y) ≅ Re X × Re Y`, `Re(*) ≅ *`), by testing on representables (`ForMathlib/CategoryTheory/Limits/PresheafProdComparison.lean`) and `Re(y W ⊠ K) ≅ K ⊗ A W`. Pointed spaces and the smash product, `𝔾ₘ ↦ S^σ`, spectra and the descent to `SH` are not here |
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
-| `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
 ### `Theory/Motivic/`: Motivic spaces and homotopy sheaves
 
 | File | What it is |
 |---|---|
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
-| `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
 | `GmLaurent.lean` | Invertible functions on `𝔾ₘ × V`, `𝔾ₘ × 𝔾ₘ × V` and `𝔸¹ × V`, by Laurent polynomials |
-| `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
 | `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |
 | `GmSheaf.lean` | The sheaf `𝔾ₘ` on smooth schemes |
-| `HomotopyFibrePi.lean` | Homotopy groups of the homotopy fibre of a map of simplicial categories |
 | `LaurentUnits.lean` | Units of Laurent polynomial rings over a reduced ring |
-| `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
-| `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
 | `MotivicCotensor.lean` | Cotensors of motivically fibrant spaces by simplicial sets |
 | `MotivicDiscrete.lean` | Discrete spaces that satisfy descent and `𝔸¹`-invariance are motivically fibrant |
 | `MotivicDiscreteLoops.lean` | The homotopy groups of such a space: zero in positive degrees, the `𝔾ₘ`-loops of its points in degree `0` |
@@ -322,7 +347,6 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `GmSmashLocalIso.lean` | `𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf (V4, step 1): the comparison map is locally injective and locally surjective on the affine smooth schemes, covers by finitely many clopen parts refined by affine opens |
 | `GmSmashAffineLine.lean` | `Q_q` is `𝔸¹`-invariant (V4, step 2): idempotent polynomials over a reduced ring are constant, so clopen parts of `𝔸¹ × X` are pulled back from `X`, as units are |
 | `GmSmashSpace.lean` | `Q_q` as a pointed space that is local and discrete (V4, step 3): motivically fibrant, its homotopy groups in positive simplicial degree vanish |
-| `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
@@ -340,12 +364,6 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
-| `PointedCircle.lean` | The simplicial circle and the simplicial spheres, in every universe |
-| `PointedLoops.lean` | Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` |
-| `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
-| `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs, and of the loops with a homotopy fibre: `hofib (Map_*(K, f)) ⟶ Map_*(K, hofib f)` |
-| `PointedPaths.lean` | The path fibration of a pointed Kan complex, and `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` |
-| `PointedZero.lean` | Pointed simplicial sets: zero maps and vertices |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
@@ -357,28 +375,27 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `GWtilde.lean` | `GWtilde`: the value of `[ℙ¹, ℙ¹]_{𝔸¹,*}` |
 | `CodimOnePoints.lean` | Points of codimension at most one and their valuations |
 | `MilnorComparison.lean` | The comparison from the sheaf of symbols to `KM` |
-| `MilnorExactSequenceHA.lean` | Morel's axiom (HA) for Milnor K-theory |
 | `MilnorImproved.lean` | Improved Milnor K-theory (Gabber, Kerz) and its sheaf |
 | `MilnorKM.lean` | `KM`: unramified Milnor K-theory, on the smooth schemes with flat morphisms |
 | `MilnorPointwise.lean` | Milnor symbols up to pointwise vanishing |
 | `MilnorSymbols.lean` | The sheaf of Milnor symbols on smooth schemes, and why it is not `𝐊^M_n` over `𝔽₂` |
 | `MilnorUnramified.lean` | Milnor K-theory as a theory of unramified classes |
 | `MilnorWitt.lean` | Milnor–Witt K-theory: the ring, its first identities, Serre's extension |
-| `MilnorWittB4.lean` | Axiom (B4) for Milnor–Witt and Milnor K-theory (Morel, Theorem 2.27) |
 | `MilnorWittComparison.lean` | The map of unramified sheaves from Milnor–Witt to Milnor K-theory |
-| `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
-| `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `MilnorWittForms.lean` | Milnor–Witt K-theory in degrees `≤ 0`: the Grothendieck–Witt ring and the Witt ring |
 | `MilnorWittGrading.lean` | The grading of Milnor–Witt K-theory |
 | `MilnorWittResidue.lean` | The residue of Milnor–Witt K-theory at a discrete valuation |
 | `MilnorWittSheaf.lean` | `KMW`: unramified Milnor–Witt K-theory, on the smooth schemes with flat morphisms |
 | `MilnorWittToMilnor.lean` | From Milnor–Witt K-theory to Milnor K-theory |
 | `SmFlatSite.lean` | The smooth schemes with flat morphisms as a Nisnevich site |
-| `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
 | `UnramifiedSheaf.lean` | The unramified sheaf of a theory of unramified classes |
 | `WittSheaves.lean` | `GW` and `WittSheaf`: the unramified Grothendieck–Witt and Witt sheaves |
+| `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 
 ### `Theory/Morel/`: Morel's unramified sheaves on all morphisms
+
+`Morel/` imports `MilnorWitt/`, never the other way (S1 of `research/lean-superstructure.md`): the five files on the Milnor–Witt side that
+use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltration`, `MilnorExactSequenceHA`, `MilnorWittB4`) are here.
 
 | File | What it is |
 |---|---|
@@ -405,6 +422,11 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `MorelSymbols.lean` | Symbols: substitution and purity for Milnor–Witt and Milnor K-theory |
 | `MorelTheorem146.lean` | Morel's Theorem 1.46: the axiom (A4) from residues, modulo (B5) |
 | `MorelTransversalModel.lean` | The power series model of a divisor, and (B5) over every field |
+| `MilnorExactSequenceHA.lean` | Morel's axiom (HA) for Milnor K-theory |
+| `MilnorWittB4.lean` | Axiom (B4) for Milnor–Witt and Milnor K-theory (Morel, Theorem 2.27) |
+| `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
+| `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
+| `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 
@@ -439,6 +461,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `VectorBundleQuasiIso.lean` | Quasi-isomorphisms of bounded complexes of vector bundles |
 | `VectorBundleSheaf.lean` | Vector bundles are essentially small, and the Nisnevich sheaves of their K-groups |
 | `WaldhausenS.lean` | Flags in an exact category, and Waldhausen's `wS•` |
+| `HomotopyFibrePi.lean` | Homotopy groups of the homotopy fibre of a map of simplicial categories |
 
 ### `Theory/Steenrod/`: Ext over the Steenrod algebra
 

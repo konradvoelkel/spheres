@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Presheaf.SPshMaps
-import AtlasOfSpheres.Theory.Motivic.PointedZero
+import AtlasOfSpheres.Theory.Simplicial.PointedZero
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 

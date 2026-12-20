@@ -1,7 +1,7 @@
 import AtlasOfSpheres.Theory.Morel.MorelSpecializationDatum
 import AtlasOfSpheres.Theory.Morel.MorelExactSequence
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittExactSequence
-import AtlasOfSpheres.Theory.MilnorWitt.MilnorExactSequenceHA
+import AtlasOfSpheres.Theory.Morel.MilnorWittExactSequence
+import AtlasOfSpheres.Theory.Morel.MilnorExactSequenceHA
 
 /-!
 # Morel's Lemma 1.38: the axiom (A3) for data with residues

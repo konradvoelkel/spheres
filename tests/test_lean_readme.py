@@ -18,7 +18,7 @@ def _listed() -> dict[str, str]:
         (ROOT / "lean" / "README.md").read_text(encoding="utf-8").splitlines()
     ):
         if line.startswith("### "):
-            m = re.match(r"### `Theory/([A-Za-z]+)/`", line)
+            m = re.match(r"### `Theory/([A-Za-z0-9/]+)/`", line)
             folder = (
                 m.group(1)
                 if m
@@ -42,9 +42,9 @@ def test_every_hand_written_file_is_listed() -> None:
     assert len({p.name for p in theory}) == len(theory), (
         "two files of Theory/ share a name"
     )
-    files |= {p.name: p.parent.name for p in theory}
-    assert all(p.parent.parent.name == "Theory" for p in theory), (
-        "Theory/ has one level of folders"
+    files |= {p.name: p.parent.relative_to(LEAN / "Theory").as_posix() for p in theory}
+    assert all(len(p.relative_to(LEAN / "Theory").parts) in (2, 3) for p in theory), (
+        "Theory/ has at most two levels of folders"
     )
     assert files == _listed()
 

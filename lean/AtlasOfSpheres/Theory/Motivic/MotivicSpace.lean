@@ -1,6 +1,6 @@
 import AtlasOfSpheres.Theory.Motivic.SmFtSite
 import Mathlib.CategoryTheory.Monoidal.FunctorCategory
-import AtlasOfSpheres.Theory.Motivic.PointedCircle
+import AtlasOfSpheres.Theory.Simplicial.PointedCircle
 import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
 import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
 

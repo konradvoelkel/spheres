@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Motivic.GmPoints
+import AtlasOfSpheres.Theory.Realization.GmPoints
 import AtlasOfSpheres.Theory.Realization.SphereRealization
 
 /-!
