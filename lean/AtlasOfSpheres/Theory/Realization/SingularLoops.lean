@@ -326,6 +326,55 @@ lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
     change ν (κ (σ (t 0 * σ 0)), _) = _
     rw [unitInterval.symm_zero, mul_one]
 
+/-- **The loop of the image of a simplex under `loopAdj` is the cone over its paths**: for a based
+simplex `p` of `Sing Y` with continuous map `φ` and a cone `Θ` over the paths `t ↦ ν (κ t, φ z)`
+whose other faces are constant (as `exists_loopCone` gives one), the simplicial loop isomorphism
+sends the class of `loopAdj p` to the class of the starting points of `Θ`. The proof is the
+`δ`-structure of the homotopy sequence with the simplex `Θ` of the path space. -/
+theorem loopPi_loopAdj_mk (n : ℕ) (p : (sing Y y₀).right.PtSimplex (n + 1)
+      ((sing Y y₀).point (op ⦋0⦌)))
+    (Θ : C(StdSimplex ℝ (Fin (n + 3)), endPaths X x₀))
+    (hΘ₀ : ∀ z : StdSimplex ℝ (Fin (n + 2)), Θ (z.map (0 : Fin (n + 3)).succAbove) =
+      pairPaths ν hl κ h₁ ((TopCat.ptSimplexEquiv Y y₀ n p).val z))
+    (hΘs : ∀ (j : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 2))),
+      Θ (z.map j.succ.succAbove) = endPathsPt X x₀)
+    (hψ : ∀ (i : Fin (n + 3)) (z : StdSimplex ℝ (Fin (n + 2))),
+      (endPathsZero X x₀).hom.comp Θ (z.map i.succAbove) = x₀) :
+    loopPi (sing X x₀) circleQuotient boundaryIntervalι_circleQuotient n
+        (π.map (loopAdj ν hl hr κ h₀ h₁).right
+          (PointedSSet.app_point (loopAdj ν hl hr κ h₀ h₁) _) (π.mk p)) =
+      π.mk ((TopCat.ptSimplexEquiv X x₀ (n + 1)).symm ⟨(endPathsZero X x₀).hom.comp Θ, hψ⟩) := by
+  let φ := TopCat.ptSimplexEquiv Y y₀ n p
+  let q : (sing X x₀).right.PtSimplex (n + 2) ((sing X x₀).point (op ⦋0⦌)) :=
+    (TopCat.ptSimplexEquiv X x₀ (n + 1)).symm ⟨(endPathsZero X x₀).hom.comp Θ, hψ⟩
+  change _ = π.mk q
+  apply loopPi_eq_of_delta
+  rw [π.map_mk, π.map_mk, π.map_mk]
+  have hp : p.map = simplexMap φ.val := by
+    change _ = yonedaEquiv.symm ((Y.toSSetObjEquiv _).symm (Y.toSSetObjEquiv _ _))
+    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
+  refine δ_mk_eq_of_deltaStruct
+    { map := simplexMap Θ ≫ (endPathsTo X x₀).right
+      map_comp := ?_
+      δ_zero_map := ?_
+      δ_succ_map := fun j ↦ ?_ }
+  · refine (Category.assoc _ _ _).trans ?_
+    refine (congrArg (simplexMap Θ ≫ ·) (congrArg (fun g ↦ g.right)
+      (endPathsTo_pathMap X x₀))).trans ?_
+    exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (toEnds.app (sing X x₀)).right)
+      (simplexMap_map Θ (endPathsZero X x₀)))
+  · refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (endPathsTo X x₀).right)
+      (δ_simplexMap Θ 0 ((pairPaths ν hl κ h₁).hom.comp φ.val) hΘ₀)).trans ?_)
+    refine (congrArg (· ≫ (endPathsTo X x₀).right) ((simplexMap_map φ.val _).symm.trans
+      (congrArg (· ≫ TopCat.toSSet.map (pairPaths ν hl κ h₁)) hp.symm))).trans ?_
+    refine (Category.assoc _ _ _).trans ((congrArg (p.map ≫ ·) (congrArg (fun g ↦ g.right)
+      (loopAdj_pre ν hl hr κ h₀ h₁))).symm.trans ?_)
+    rfl
+  · refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (endPathsTo X x₀).right)
+      (δ_simplexMap Θ j.succ (ContinuousMap.const _ (endPathsPt X x₀)) (hΘs j))).trans ?_)
+    rw [simplexMap_const, SSet.const_comp]
+    exact congrArg SSet.const (PointedSSet.app_point (endPathsTo X x₀) _)
+
 /-- **The simplicial loop isomorphism on cubes**: the new coordinate is the first one, reversed. -/
 theorem loopPi_loopAdj (n : ℕ)
     (a : π (n + 1) (sing Y y₀).right ((sing Y y₀).point (op ⦋0⦌))) :
@@ -338,45 +387,14 @@ theorem loopPi_loopAdj (n : ℕ)
   induction a using π.rec with | mk p
   let φ := TopCat.ptSimplexEquiv Y y₀ n p
   obtain ⟨Θ, hΘ₀, hΘs, hΘ⟩ := exists_loopCone ν hl hr κ h₁ φ.val φ.property
-  let ψ : C(StdSimplex ℝ (Fin (n + 3)), X) := (endPathsZero X x₀).hom.comp Θ
-  have hψ (i : Fin (n + 3)) (z : StdSimplex ℝ (Fin (n + 2))) : ψ (z.map i.succAbove) = x₀ := by
+  have hψ (i : Fin (n + 3)) (z : StdSimplex ℝ (Fin (n + 2))) :
+      (endPathsZero X x₀).hom.comp Θ (z.map i.succAbove) = x₀ := by
     induction i using Fin.cases with
     | zero =>
       refine (congrArg (endPathsZero X x₀) (hΘ₀ z)).trans ?_
       exact (congrArg (fun c ↦ ν (c, _)) h₀).trans (hl _)
     | succ j => exact congrArg (endPathsZero X x₀) (hΘs j z)
-  let q : (sing X x₀).right.PtSimplex (n + 2) ((sing X x₀).point (op ⦋0⦌)) :=
-    (TopCat.ptSimplexEquiv X x₀ (n + 1)).symm ⟨ψ, hψ⟩
-  have key : loopPi (sing X x₀) circleQuotient boundaryIntervalι_circleQuotient n
-      (π.map (loopAdj ν hl hr κ h₀ h₁).right
-        (PointedSSet.app_point (loopAdj ν hl hr κ h₀ h₁) _) (π.mk p)) = π.mk q := by
-    apply loopPi_eq_of_delta
-    rw [π.map_mk, π.map_mk, π.map_mk]
-    have hp : p.map = simplexMap φ.val := by
-      change _ = yonedaEquiv.symm ((Y.toSSetObjEquiv _).symm (Y.toSSetObjEquiv _ _))
-      rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
-    refine δ_mk_eq_of_deltaStruct
-      { map := simplexMap Θ ≫ (endPathsTo X x₀).right
-        map_comp := ?_
-        δ_zero_map := ?_
-        δ_succ_map := fun j ↦ ?_ }
-    · refine (Category.assoc _ _ _).trans ?_
-      refine (congrArg (simplexMap Θ ≫ ·) (congrArg (fun g ↦ g.right)
-        (endPathsTo_pathMap X x₀))).trans ?_
-      exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (toEnds.app (sing X x₀)).right)
-        (simplexMap_map Θ (endPathsZero X x₀)))
-    · refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (endPathsTo X x₀).right)
-        (δ_simplexMap Θ 0 ((pairPaths ν hl κ h₁).hom.comp φ.val) hΘ₀)).trans ?_)
-      refine (congrArg (· ≫ (endPathsTo X x₀).right) ((simplexMap_map φ.val _).symm.trans
-        (congrArg (· ≫ TopCat.toSSet.map (pairPaths ν hl κ h₁)) hp.symm))).trans ?_
-      refine (Category.assoc _ _ _).trans ((congrArg (p.map ≫ ·) (congrArg (fun g ↦ g.right)
-        (loopAdj_pre ν hl hr κ h₀ h₁))).symm.trans ?_)
-      rfl
-    · refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (endPathsTo X x₀).right)
-        (δ_simplexMap Θ j.succ (ContinuousMap.const _ (endPathsPt X x₀)) (hΘs j))).trans ?_)
-      rw [simplexMap_const, SSet.const_comp]
-      exact congrArg SSet.const (PointedSSet.app_point (endPathsTo X x₀) _)
-  rw [key]
+  rw [loopPi_loopAdj_mk ν hl hr κ h₀ h₁ n p Θ hΘ₀ hΘs hψ]
   refine (TopCat.toSSetPiEquivHomotopyGroup_mk _).trans ?_
   refine Eq.trans ?_ (congrArg (HomotopyGroup.congrEquiv (firstIndex n)) (congrArg
     (extProd ν hl hr (revCube κ) (revCube_boundary κ h₀ h₁))

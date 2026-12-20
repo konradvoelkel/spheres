@@ -49,6 +49,31 @@ lemma sum_filter_and_eq_min {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (P Q : 
     · exact Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.monotone_filter_right _ fun i _ ↦ h i) fun i _ _ ↦ w.nonneg i
 
+/-- For measures on `Fin (p + 1) × Fin 2` pushed forward along monotone maps (supported on chains),
+the mass of `P × {0}`, for a lower set `P`, is determined by the two marginals: it is the minimum
+of the masses of `P` and of `{0}` (`sum_filter_and_eq_min`). -/
+lemma sum_lower_zero_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fin 2)
+    (f' : Fin (n' + 1) →o Fin (p + 1) × Fin 2) (w : StdSimplex ℝ (Fin (n + 1)))
+    (w' : StdSimplex ℝ (Fin (n' + 1)))
+    (h₁ : StdSimplex.map (fun i ↦ (f i).1) w = StdSimplex.map (fun i ↦ (f' i).1) w')
+    (h₂ : StdSimplex.map (fun i ↦ (f i).2) w = StdSimplex.map (fun i ↦ (f' i).2) w')
+    (P : Fin (p + 1) → Prop) [DecidablePred P] (hP : ∀ i j, i ≤ j → P j → P i) :
+    ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
+        (StdSimplex.map f w).weights y =
+      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
+        (StdSimplex.map f' w').weights y := by
+  classical
+  have hz : ∀ a b : Fin 2, a ≤ b → b = 0 → a = 0 := by decide
+  rw [StdSimplex.sum_filter_weights_map, StdSimplex.sum_filter_weights_map,
+    sum_filter_and_eq_min w (fun a ↦ P (f a).1) (fun a ↦ (f a).2 = 0)
+      (fun i j hij ↦ hP _ _ (f.monotone hij).1) (fun i j hij ↦ hz _ _ (f.monotone hij).2),
+    sum_filter_and_eq_min w' (fun a ↦ P (f' a).1) (fun a ↦ (f' a).2 = 0)
+      (fun i j hij ↦ hP _ _ (f'.monotone hij).1) (fun i j hij ↦ hz _ _ (f'.monotone hij).2),
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).1) w P,
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).1) w' P,
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).2) w (fun b ↦ b = 0),
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).2) w' (fun b ↦ b = 0), h₁, h₂]
+
 /-- A measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by its
 marginals. -/
 lemma map_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fin 2)
@@ -58,21 +83,7 @@ lemma map_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fi
     (h₂ : StdSimplex.map (fun i ↦ (f i).2) w = StdSimplex.map (fun i ↦ (f' i).2) w') :
     StdSimplex.map f w = StdSimplex.map f' w' := by
   classical
-  have key (P : Fin (p + 1) → Prop) [DecidablePred P] (hP : ∀ i j, i ≤ j → P j → P i) :
-      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
-        (StdSimplex.map f w).weights y =
-      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
-        (StdSimplex.map f' w').weights y := by
-    have hz : ∀ a b : Fin 2, a ≤ b → b = 0 → a = 0 := by decide
-    rw [StdSimplex.sum_filter_weights_map, StdSimplex.sum_filter_weights_map,
-      sum_filter_and_eq_min w (fun a ↦ P (f a).1) (fun a ↦ (f a).2 = 0)
-        (fun i j hij ↦ hP _ _ (f.monotone hij).1) (fun i j hij ↦ hz _ _ (f.monotone hij).2),
-      sum_filter_and_eq_min w' (fun a ↦ P (f' a).1) (fun a ↦ (f' a).2 = 0)
-        (fun i j hij ↦ hP _ _ (f'.monotone hij).1) (fun i j hij ↦ hz _ _ (f'.monotone hij).2),
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).1) w P,
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).1) w' P,
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).2) w (fun b ↦ b = 0),
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).2) w' (fun b ↦ b = 0), h₁, h₂]
+  have key := sum_lower_zero_eq_of_marginals f f' w w' h₁ h₂
   have h₀ (i : Fin (p + 1)) : (StdSimplex.map f w).weights (i, 0) =
       (StdSimplex.map f' w').weights (i, 0) := by
     have hle := key (· ≤ i) fun _ _ h h' ↦ h.trans h'
