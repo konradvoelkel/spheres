@@ -3,6 +3,18 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the first round of wave 3: a spectral sequence with two rows apart, the start of the Betti realization
+
+No new proof: 157 as before, 3,455 statements.
+
+- **Two rows $d$ apart (C3.1).** A converging spectral sequence whose $E_2$ page has only two rows, $d$ apart, gives the long exact
+  sequence; it generalises TauCeti's case of adjacent rows and is the shape the Serre and Gysin sequences will use.
+- **The Betti realization $SH(\mathbb{R}) \to SH(C_2)$ (decision 38 (a), R1).** Its first step, on points and fixed points.
+- **$\mathbb{G}_m^{\wedge q} \to Q_q$ (M3).** The comparison map of the smash powers of $\mathbb{G}_m$ into the quadrics' model, bijective
+  on sections.
+- **A completion of the sphere in $SH(k)$ (K5.1).** A lemma on maps into a localization; the existence stays open.
+- **Debt.** Foundations owes nothing on the proof paths either; `research/lean-upstream.md` covers waves 2 and 3.
+
 ## 2026-12-20 — Lean: wave 2 finished: π₅(S³) ≠ 0, the second stem; the stabilization and the realization out of sheaves of sets
 
 157 proved (142), 3,455 statements, 28 items without a statement, 5 open values counted apart.
