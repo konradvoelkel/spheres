@@ -52,6 +52,7 @@ import AtlasOfSpheres.ForMathlib.Algebra.Exact.Basic
 import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
 import AtlasOfSpheres.ForMathlib.GroupTheory.Subgroup.Simple
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.HomToLocal
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Sites.NonabelianCohomology.H1Site
