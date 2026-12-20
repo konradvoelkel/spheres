@@ -116,6 +116,7 @@ variable {G K : Type u} [TopologicalSpace G] [TopologicalSpace K] (γ : H → C(
 /-- The action on the values. -/
 abbrev actOn (U : SmFtSite S) (h : H) : C(R.T.obj U, R.T.obj U) := ((R.act h).app U).hom
 
+/-- The restriction maps of the realization commute with the action. -/
 lemma map_act {U V : SmFtSite S} (f : U ⟶ V) (h : H) (x : R.T.obj U) :
     R.T.map f (R.actOn U h x) = R.actOn V h (R.T.map f x) :=
   (ConcreteCategory.congr_hom ((R.act h).naturality f) x).symm
@@ -125,6 +126,7 @@ def res {U V : SmFtSite S} (f : U ⟶ V) :
     C(EqMaps (prodAct γ (R.actOn V)) κ, EqMaps (prodAct γ (R.actOn U)) κ) :=
   EqMaps.precomp (idProd G (R.T.map f).hom) fun h x ↦ Prod.ext rfl (R.map_act f h x.2)
 
+/-- The restriction evaluates as precomposition with `id × T(f)`. -/
 @[simp] lemma res_apply {U V : SmFtSite S} (f : U ⟶ V) (F : EqMaps (prodAct γ (R.actOn V)) κ)
     (x : G × R.T.obj U) : R.res γ κ f F x = F (x.1, R.T.map f x.2) := rfl
 
@@ -163,59 +165,109 @@ lemma isWeaklyContractible_empty :
 
 variable [LocallyCompactSpace G]
 
-set_option backward.isDefEq.respectTransparency.types false in
-/-- Descent for a distinguished square. -/
+/-- The value of the mapping presheaf at the overlap `W` of a distinguished square `D`, as a
+space. -/
+abbrev overlapSpace (D : SmFtSite.DistSquare S) : TopCat :=
+  TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)
+
+/-- The homotopy pullback of a distinguished square `D`: the equivariant maps out of
+`G × Q`, where `Q` is the double mapping cylinder of the model of `D`, as a space. -/
+abbrev descentSpace (D : SmFtSite.DistSquare S) : TopCat :=
+  TopCat.of (EqMaps (prodAct γ (R.actQ D)) κ)
+
+/-- The restriction to the cylinder `T(W) × I` of the double mapping cylinder, as a map into the
+path space of the value at `W`. -/
+abbrev descentPath (D : SmFtSite.DistSquare S) :
+    R.descentSpace γ κ D ⟶ pathSpace (R.overlapSpace γ κ D) :=
+  TopCat.ofHom ((R.model D).resPath γ κ)
+
+/-- **The homotopy pullback of the mapping presheaf on a distinguished square has the universal
+property of a homotopy pullback**: a map into `W(U)`, a map into `W(V)` and a path between their
+restrictions to the overlap lift to the singular complex of the double-cylinder space. This is the
+lifting property of the topological model (`DistSquareModel.exists_lift`), carried to singular
+complexes by `exists_toSSet_lift`, with the path object `(Sing Y)^{Δ[1]} ≅ Sing(Y^I)`. -/
+theorem exists_squareDescent_lift (D : SmFtSite.DistSquare S) {T : SSet.{u}}
+    (a : T ⟶ (R.mapPresheaf γ κ).obj (op D.U)) (b : T ⟶ (R.mapPresheaf γ κ).obj (op D.V))
+    (h : T ⟶ (ihom Δ[1]).obj ((R.mapPresheaf γ κ).obj (op D.W)))
+    (h₁ : h ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
+      (a ≫ (R.mapPresheaf γ κ).map D.wu.op) ≫ toPoints _)
+    (h₀ : h ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
+      (b ≫ (R.mapPresheaf γ κ).map D.wv.op) ≫ toPoints _) :
+    ∃ l : T ⟶ TopCat.toSSet.obj (R.descentSpace γ κ D),
+      l ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resLeft γ κ)) = a ∧
+      l ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resRight γ κ)) = b ∧
+      l ≫ TopCat.toSSet.map (R.descentPath γ κ D) ≫ singPath _ = h := by
+  let Y := R.overlapSpace γ κ D
+  have : IsIso (singPath Y) := isIso_singPath Y
+  let h' : T ⟶ (ihom (stdSimplex.obj ⦋1⦌)).obj (TopCat.toSSet.obj Y) := h
+  let path : T ⟶ TopCat.toSSet.obj (pathSpace Y) := h' ≫ inv (singPath Y)
+  have path_singPath : path ≫ singPath Y = h' := by simp [path]
+  have path_zero : path ≫ TopCat.toSSet.map (pathEval Y 0) =
+      a ≫ (R.mapPresheaf γ κ).map D.wu.op := by
+    refine (cancel_mono (toPoints _)).1 ?_
+    rw [Category.assoc, ← singPath_pre_δ_one, ← Category.assoc, path_singPath]
+    exact h₁
+  have path_one : path ≫ TopCat.toSSet.map (pathEval Y 1) =
+      b ≫ (R.mapPresheaf γ κ).map D.wv.op := by
+    refine (cancel_mono (toPoints _)).1 ?_
+    rw [Category.assoc, ← singPath_pre_δ_zero, ← Category.assoc, path_singPath]
+    exact h₀
+  obtain ⟨l, hl_left, hl_right, hl_path⟩ := exists_toSSet_lift
+    (TopCat.ofHom ((R.model D).resLeft γ κ)) (TopCat.ofHom ((R.model D).resRight γ κ))
+    (E₃ := pathSpace Y) (R.descentPath γ κ D)
+    (TopCat.ofHom (R.res γ κ D.wu)) (pathEval Y 0) (TopCat.ofHom (R.res γ κ D.wv)) (pathEval Y 1)
+    (fun _ _ h₁ h₂ h₃ ↦ (R.model D).hom_ext h₁ h₂ h₃)
+    (fun n a b c h₀ h₁ ↦ (R.model D).exists_lift a b c
+      (fun p x w ↦ DFunLike.congr_fun (h₀ p) (x, w))
+      fun p x w ↦ DFunLike.congr_fun (h₁ p) (x, w)) a b path path_zero path_one
+  exact ⟨l, hl_left, hl_right,
+    (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ singPath Y) hl_path).trans path_singPath)⟩
+
+omit [LocallyCompactSpace G] in
+/-- Maps into the singular complex of the double-cylinder space are determined by their
+restrictions to `U`, to `V` and to the cylinder on `W`. -/
+theorem squareDescent_hom_ext (D : SmFtSite.DistSquare S) {T : SSet.{u}}
+    {l l' : T ⟶ TopCat.toSSet.obj (R.descentSpace γ κ D)}
+    (hU : l ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resLeft γ κ)) =
+      l' ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resLeft γ κ)))
+    (hV : l ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resRight γ κ)) =
+      l' ≫ TopCat.toSSet.map (TopCat.ofHom ((R.model D).resRight γ κ)))
+    (hP : l ≫ TopCat.toSSet.map (R.descentPath γ κ D) ≫ singPath _ =
+      l' ≫ TopCat.toSSet.map (R.descentPath γ κ D) ≫ singPath _) : l = l' := by
+  have hP' : l ≫ TopCat.toSSet.map (R.descentPath γ κ D) =
+      l' ≫ TopCat.toSSet.map (R.descentPath γ κ D) := by
+    rw [← cancel_mono (singPath (R.overlapSpace γ κ D)), Category.assoc, Category.assoc]
+    exact hP
+  exact toSSet_hom_ext _ _ _ (fun _ _ h₁ h₂ h₃ ↦ (R.model D).hom_ext h₁ h₂ h₃) hU hV hP'
+
+/-- **Descent of the mapping presheaf for a distinguished square** `D`: the homotopy pullback is
+the singular complex of the space of equivariant maps out of `G × Q`, where `Q` is the double
+mapping cylinder of the topological model of `D`, and the comparison map from the value at `X` is
+the restriction along `Q ⟶ T(X)`, a weak homotopy equivalence since `Q ⟶ T(X)` is an equivariant
+homotopy equivalence. -/
 def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPresheaf γ κ) D where
-  M := TopCat.toSSet.obj (TopCat.of (EqMaps (prodAct γ (R.actQ D)) κ))
+  M := TopCat.toSSet.obj (R.descentSpace γ κ D)
   toU := TopCat.toSSet.map (TopCat.ofHom ((R.model D).resLeft γ κ))
   toV := TopCat.toSSet.map (TopCat.ofHom ((R.model D).resRight γ κ))
-  path := TopCat.toSSet.map (Y := pathSpace _) (TopCat.ofHom ((R.model D).resPath γ κ)) ≫ singPath _
+  path := TopCat.toSSet.map (R.descentPath γ κ D) ≫ singPath _
   path_one := by
-    have h := congrArg (TopCat.toSSet.map (TopCat.ofHom ((R.model D).resPath γ κ)) ≫ ·)
-      (singPath_pre_δ_one (TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)))
+    have h := congrArg (TopCat.toSSet.map (R.descentPath γ κ D) ≫ ·)
+      (singPath_pre_δ_one (R.overlapSpace γ κ D))
     refine (Category.assoc _ _ _).trans (h.trans ?_)
     refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ toPoints _) ?_)
     refine toSSet_comp_congr ?_
     ext F x
     exact congrArg (fun y ↦ F (x.1, y)) ((R.model D).cyl_zero x.2)
   path_zero := by
-    have h := congrArg (TopCat.toSSet.map (TopCat.ofHom ((R.model D).resPath γ κ)) ≫ ·)
-      (singPath_pre_δ_zero (TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)))
+    have h := congrArg (TopCat.toSSet.map (R.descentPath γ κ D) ≫ ·)
+      (singPath_pre_δ_zero (R.overlapSpace γ κ D))
     refine (Category.assoc _ _ _).trans (h.trans ?_)
     refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ toPoints _) ?_)
     refine toSSet_comp_congr ?_
     ext F x
     exact congrArg (fun y ↦ F (x.1, y)) ((R.model D).cyl_one x.2)
-  lift {T} a b h h₁ h₀ := by
-    let Y := TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)
-    have : IsIso (singPath Y) := isIso_singPath Y
-    let h' : T ⟶ (ihom (stdSimplex.obj ⦋1⦌)).obj (TopCat.toSSet.obj Y) := h
-    let c : T ⟶ TopCat.toSSet.obj (pathSpace Y) := h' ≫ inv (singPath Y)
-    have hc : c ≫ singPath Y = h' := by simp [c]
-    have hc₀ : c ≫ TopCat.toSSet.map (pathEval Y 0) = a ≫ (R.mapPresheaf γ κ).map D.wu.op := by
-      rw [← cancel_mono (toPoints _), Category.assoc, ← singPath_pre_δ_one, ← Category.assoc, hc]
-      exact h₁
-    have hc₁ : c ≫ TopCat.toSSet.map (pathEval Y 1) = b ≫ (R.mapPresheaf γ κ).map D.wv.op := by
-      rw [← cancel_mono (toPoints _), Category.assoc, ← singPath_pre_δ_zero, ← Category.assoc, hc]
-      exact h₀
-    obtain ⟨l, hl₁, hl₂, hl₃⟩ := exists_toSSet_lift
-      (TopCat.ofHom ((R.model D).resLeft γ κ)) (TopCat.ofHom ((R.model D).resRight γ κ))
-      (E₃ := pathSpace Y) (TopCat.ofHom ((R.model D).resPath γ κ))
-      (TopCat.ofHom (R.res γ κ D.wu)) (pathEval Y 0) (TopCat.ofHom (R.res γ κ D.wv)) (pathEval Y 1)
-      (fun _ _ h₁ h₂ h₃ ↦ (R.model D).hom_ext h₁ h₂ h₃)
-      (fun n a b c h₀ h₁ ↦ (R.model D).exists_lift a b c
-        (fun p x w ↦ DFunLike.congr_fun (h₀ p) (x, w))
-        fun p x w ↦ DFunLike.congr_fun (h₁ p) (x, w)) a b c hc₀ hc₁
-    exact ⟨l, hl₁, hl₂,
-      (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ singPath Y) hl₃).trans hc)⟩
-  hom_ext {T l l'} hU hV hP := by
-    let Y := TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)
-    let r : TopCat.of (EqMaps (prodAct γ (R.actQ D)) κ) ⟶ pathSpace Y :=
-      TopCat.ofHom ((R.model D).resPath γ κ)
-    have hP' : l ≫ TopCat.toSSet.map r = l' ≫ TopCat.toSSet.map r := by
-      rw [← cancel_mono (singPath Y), Category.assoc, Category.assoc]
-      exact hP
-    exact toSSet_hom_ext _ _ _ (fun _ _ h₁ h₂ h₃ ↦ (R.model D).hom_ext h₁ h₂ h₃) hU hV hP'
+  lift a b h h₁ h₀ := R.exists_squareDescent_lift γ κ D a b h h₁ h₀
+  hom_ext hU hV hP := R.squareDescent_hom_ext γ κ D hU hV hP
   φ := TopCat.toSSet.map (TopCat.ofHom (EqMaps.precomp (idProd G (R.proj D))
     fun h x ↦ Prod.ext rfl ((R.square D).comm h x.2)))
   φ_toU := by
@@ -227,11 +279,10 @@ def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPreshea
     ext F x
     exact congrArg (fun y ↦ F (x.1, y)) (R.proj_right D x.2)
   φ_path := by
-    let Y := TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)
     refine Eq.trans ?_ (congrArg ((R.mapPresheaf γ κ).map (D.wv ≫ D.p).op ≫ ·)
-      (pathConst_singPath Y))
+      (pathConst_singPath (R.overlapSpace γ κ D)))
     refine (Category.assoc _ _ _).symm.trans (Eq.trans ?_ (Category.assoc _ _ _))
-    refine congrArg (· ≫ singPath Y) ?_
+    refine congrArg (· ≫ singPath (R.overlapSpace γ κ D)) ?_
     refine toSSet_comp_congr ?_
     ext F t x
     exact congrArg (fun y ↦ F (x.1, y)) (R.proj_cyl D x.2 t)
@@ -254,6 +305,7 @@ def gmHomeo (U : SmFtSite S) :
   ((Homeomorph.refl G).prodCongr (R.gmEquiv U)).trans (Homeomorph.prodAssoc _ _ _).symm
 
 omit [LocallyCompactSpace G] in
+/-- `gmHomeo` is equivariant. -/
 lemma gmHomeo_act (U : SmFtSite S) (h : H) (x : G × R.T.obj ((SmFtSite.gmProd S).obj U)) :
     R.gmHomeo U (prodAct γ (R.actOn _) h x) =
       prodAct (prodAct γ R.actGm) (R.actOn U) h (R.gmHomeo U x) := by
@@ -263,6 +315,7 @@ lemma gmHomeo_act (U : SmFtSite S) (h : H) (x : G × R.T.obj ((SmFtSite.gmProd S
   exact Prod.ext (Prod.ext rfl h₁) h₂
 
 omit [LocallyCompactSpace G] in
+/-- The inverse of `gmHomeo` is equivariant. -/
 lemma gmHomeo_symm_act (U : SmFtSite S) (h : H) (x : (G × R.Gm) × R.T.obj U) :
     (R.gmHomeo U).symm (prodAct (prodAct γ R.actGm) (R.actOn U) h x) =
       prodAct γ (R.actOn _) h ((R.gmHomeo U).symm x) := by
@@ -329,14 +382,17 @@ def gmShiftIso : (SPsh.gmShift S).obj (R.mapPresheaf γ κ) ≅
         F' ((R.gmHomeo (G := G) U.unop).symm (x.1, R.T.map f.unop x.2)) := rfl
     exact e₁.trans (h₂.trans e₂.symm))
 
-/-- The lifting property against the maps to the terminal object depends only on the isomorphism
-class. -/
+/-- The lifting property against a map to the terminal object is invariant under isomorphism of
+its source. -/
 lemma hasLiftingProperty_of_iso {C : Type*} [Category* C] {A B X X' Y Y' : C} (i : A ⟶ B)
     (e : X ≅ X') {p : X ⟶ Y} {p' : X' ⟶ Y'} (hY : IsTerminal Y) (hY' : IsTerminal Y')
     (h : HasLiftingProperty i p') : HasLiftingProperty i p :=
   (HasLiftingProperty.iff_of_arrow_iso_right i
     (Arrow.isoMk e (hY.uniqueUpToIso hY') (hY'.hom_ext _ _) : Arrow.mk p ≅ Arrow.mk p')).2 h
 
+/-- **The mapping presheaf lifts against the generators `𝔾ₘ^{∧k} ∧ i`**, for every space `G` at
+once: by induction on `k`, since `Y ↦ Y(𝔾ₘ × -)` is right adjoint to `𝔾ₘ × -` and turns the
+mapping presheaf for `G` into the one for `G × T(𝔾ₘ)` (`gmShiftIso`). -/
 theorem hasLiftingProperty_genGm (i : SPsh.SmallGenIndex S) (k : ℕ) :
     ∀ {G : Type u} [TopologicalSpace G] [LocallyCompactSpace G] (γ : H → C(G, G)),
       HasLiftingProperty (SPsh.genGm i k).hom (terminal.from (R.mapPresheaf γ κ)) := by

@@ -52,8 +52,10 @@ namespace AtlasOfSpheres
 /-- The loop of TauCeti's cube map `I ⟶ S¹`. -/
 def circleLoop : C(I, TopCat.of (RepSphere 1 0)) := circleCube.comp ⟨fun t _ ↦ t, by fun_prop⟩
 
+/-- The loop of the circle starts at the base point. -/
 lemma circleLoop_zero : circleLoop 0 = RepSphere.pt 1 0 := circleCube_boundary _ ⟨0, Or.inl rfl⟩
 
+/-- The loop of the circle ends at the base point. -/
 lemma circleLoop_one : circleLoop 1 = RepSphere.pt 1 0 := circleCube_boundary _ ⟨0, Or.inr rfl⟩
 
 namespace EqSpace
@@ -123,38 +125,47 @@ def param : C(I × I, I) where
     constructor <;> nlinarith [mul_nonneg h₁ h₅, mul_nonneg (sub_nonneg.2 h₂) h₃,
       mul_nonneg h₁ (sub_nonneg.2 h₆), mul_nonneg (sub_nonneg.2 h₂) (sub_nonneg.2 h₄)]⟩
 
+/-- `midParam` sends `0` to `0`. -/
 lemma midParam_zero : midParam 0 = 0 := by
   apply Subtype.ext
   change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * ((0 : I) : ℝ) - 1) : I) : ℝ) = 0
   rw [Set.coe_projIcc]
   norm_num
 
+/-- `midParam` sends `1` to `1`. -/
 lemma midParam_one : midParam 1 = 1 := by
   apply Subtype.ext
   change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * ((1 : I) : ℝ) - 1) : I) : ℝ) = 1
   rw [Set.coe_projIcc]
   norm_num
 
+/-- Away from the middle third, `midParam` is constant at an end point of the interval. -/
 lemma midParam_of_lt {t : I} (ht : 1 / 6 < midDist t) : midParam t = 0 ∨ midParam t = 1 := by
   rcases lt_abs.1 ht with h | h
   · exact Or.inr (Set.projIcc_of_right_le zero_le_one (by linarith))
   · exact Or.inl (Set.projIcc_of_le_left zero_le_one (by linarith))
 
+/-- `param (r, t)` is the convex combination `(1 - r) · midParam t + r · t`. -/
 lemma param_apply (r t : I) :
     (param (r, t) : ℝ) = (1 - (r : ℝ)) * midParam t + r * t := rfl
 
+/-- Every stage of the homotopy `param` fixes `0`. -/
 lemma param_zero (r : I) : param (r, 0) = 0 :=
   Subtype.ext (by rw [param_apply, midParam_zero]; simp)
 
+/-- Every stage of the homotopy `param` fixes `1`. -/
 lemma param_one (r : I) : param (r, 1) = 1 :=
   Subtype.ext (by rw [param_apply, midParam_one]; simp)
 
+/-- At `r = 0` the homotopy `param` is `midParam`. -/
 lemma param_left (t : I) : param (0, t) = midParam t :=
   Subtype.ext (by rw [param_apply]; simp)
 
+/-- At `r = 1` the homotopy `param` is the identity. -/
 lemma param_right (t : I) : param (1, t) = t :=
   Subtype.ext (by rw [param_apply]; simp)
 
+/-- Every stage of the homotopy `param` commutes with the reflection `flip ε`. -/
 lemma param_flip (r t : I) : param (r, flip ε t) = flip ε (param (r, t)) := by
   apply Subtype.ext
   rw [param_apply, midParam_flip]
@@ -170,6 +181,9 @@ lemma repCube_flip (t : I) : repCube 1 (fun _ ↦ flip ε t) =
     (rep c 0 1).act (repCube 1 fun _ ↦ t) := by
   rw [← G.g_loop, ← l.act_e, G.g_act, G.g_loop]
 
+-- The option stays: `RepSphere` is a `def` (`Theory/Equivariant/Equivariant.lean` says why), so its
+-- topology is found only by unfolding it, and without the option `fun_prop` cannot see that
+-- `RepSphere.smash` is continuous on `rep c d q`.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The family of maps `S^{d+qσ} ⟶ Ω S^{d+(q+1)σ}`, `x ↦ (t ↦ x ∧ t)`, with the parameter of the
 loop from `midParam` to the identity. -/
@@ -208,6 +222,8 @@ lemma fibrePath_lift {A : MotSpaceFtOn S} {K : EqSpace.{0}} (g : A ⟶ (gmShift 
     h').trans
     (pathTop_point (R.maps K V.unop) (R.mapsPt K V.unop) _ w t)
 
+/-- The map of the simplicial homotopy fibre into the values on `𝔾ₘ × V`, composed with the lift of
+a map `g` that vanishes on the restriction to `V`, is `g`. -/
 lemma fibreMap_lift {A : MotSpaceFtOn S} {K : EqSpace.{0}} (g : A ⟶ (gmShift S).obj (R.space K))
     (hg : g ≫ gmRestrict (R.space K) = 0) (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ)
     (y : (A.obj V).right.obj n) :
@@ -240,6 +256,8 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
 
+-- The option stays for the same reason as at `gmFamily`: without it `rw` cannot match
+-- `RepSphere.smash` through the `def` `RepSphere`.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps**: the loop of the
 adjoint is the family of suspensions at the parameter `midParam`. -/
