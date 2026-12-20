@@ -130,6 +130,11 @@ Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apa
   `toSH`, `stablePi`, the sphere, the cylinder and `toSH_map_eq`, the completion), both atlases its instances, library namespaces
   (decision 3 of R4), old names as deprecated aliases where used. Stop there; part two (maps of homotopy data, `η` on them) is the next
   sub-milestone, after Konrad has seen part one.
+- **S3 part one done and merged (2026-12-20, lane K, `1134b21`)**: `StableFrame` in `ForMathlib/CategoryTheory/SequentialSpectrumFrame.lean`,
+  the completion in `SequentialSpectrumCompletion.lean`, the half for simplicial presheaves on a site in `Presheaf/SPshStableFrame.lean`;
+  `MotSpectrumOn.stableFrame` and `C2Spectrum.stableFrame` are its instances, the old names deprecated aliases that nothing uses. Lines
+  +369 today (row 1 was already general; the aliases stay), about −250 in the instance files once the aliases go. `piCast` is motivic only
+  and goes with part two. Lane K's hand-over: what part two needs (maps of homotopy data, `η` on them, `piCast`).
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 

@@ -263,7 +263,7 @@ def stablePiEta (s w : ℤ) : stablePiFunctor (S := S) s w ⟶ stablePiFunctor (
 /-- The homotopy sheaf `π_{s,w}` on `SH(S)` is the functor induced by `π_{s,w}` on spectra. -/
 instance (s w : ℤ) : Localization.Lifting (toSH S) (piIsomorphisms S) (stablePiFunctor s w)
     (SH.stablePi s w) :=
-  ⟨eqToIso (SH.toSH_comp_stablePi s w)⟩
+  ⟨eqToIso ((homotopyData S).toStable_comp_stablePiLocalized s w)⟩
 
 namespace SH
 
@@ -277,8 +277,9 @@ def stablePiEta (s w : ℤ) : stablePi (S := S) s w ⟶ stablePi (s + 1) (w + 1)
 /-- On a spectrum, `η` on `SH(S)` is `η` on the homotopy sheaves of the spectrum. -/
 lemma stablePiEta_app_toSH (s w : ℤ) (E : MotSpectrumOn S) :
     (stablePiEta s w).app ((toSH S).obj E) =
-      (eqToHom (toSH_comp_stablePi s w)).app E ≫ E.stablePiEtaApp s w ≫
-        (eqToHom (toSH_comp_stablePi (s + 1) (w + 1)).symm).app E :=
+      (eqToHom ((homotopyData S).toStable_comp_stablePiLocalized s w)).app E ≫
+        E.stablePiEtaApp s w ≫
+        (eqToHom ((homotopyData S).toStable_comp_stablePiLocalized (s + 1) (w + 1)).symm).app E :=
   Localization.liftNatTrans_app (toSH S) (piIsomorphisms S) (stablePiFunctor s w)
     (stablePiFunctor (s + 1) (w + 1)) _ _ (MotSpectrumOn.stablePiEta s w) E
 

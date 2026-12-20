@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the stable frame written once (S3 part one)
+
+- `SH(S)` and `SH(C₂)` are now two instances of one stable frame (`ForMathlib/CategoryTheory/SequentialSpectrumFrame.lean`,
+  `SequentialSpectrumCompletion.lean`, `Theory/Presheaf/SPshStableFrame.lean`): the sphere in the stable category, the cylinder, homotopic
+  maps equal in `SH`, the completion and the completed sphere are defined and proved once, in library namespaces. The old motivic and `C₂`
+  names stay as deprecated aliases; no statement of the atlas changed. Lines: −30 in the instances, +399 in the general files (half
+  docstrings); about 250 fewer once the aliases go. Part two (maps of homotopy data, `η` on them) waits.
+
 ## 2026-12-20 — Lean: the folders by subject (S1 of the superstructure plan)
 
 - Konrad's decisions on `research/lean-superstructure.md`: the folders first, alone; the `module` spike S0 beside them; namespaces by

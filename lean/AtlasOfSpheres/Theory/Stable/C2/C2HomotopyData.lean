@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Theory.Stable.C2.C2LoopsHomotopy
 import AtlasOfSpheres.Theory.Stable.C2.C2Homotopy
+import AtlasOfSpheres.Theory.Presheaf.SPshStableFrame
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Grp.Colimits
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
@@ -30,9 +31,14 @@ The second instance of the common layer `SequentialSpectrum.HomotopyData`
   map `sortedLoops m w` of `R X ⟶ Ω Ω^σ R Y` (`C2Suspension.lean`) on `π`. Natural in `f`
   (`C2Space.piSusp_natural`): two extensions to `R X` that agree on `X` are pointed homotopic
   (`SPshFrame.nonempty_ptHomotopy_of_comp_eq`), and pointed-homotopic maps agree on `π`.
-* `C2Spectrum.homotopyData`, `C2Spectrum.SH`: abelianization before the colimit, the indices of
-  `MotivicStable.lean`, and `SH(C₂)` with its homotopy groups `C2Spectrum.SH.stablePi s w`, the
-  group `π_{s,w} = π_{(s-w)+wσ}`.
+* `C2Space.piBigraded_map_eq_of_ptHomotopy`: pointed-homotopic maps agree on `π_{m+1+w,w}`.
+* `C2Spectrum.homotopyData`: abelianization before the colimit and the indices of
+  `MotivicStable.lean`.
+* `C2Spectrum.stableFrame`: the stable frame (`SequentialSpectrum.StableFrame`, through
+  `SPshFrame.stableFrame`), with the left strength `C2Spectrum.rhoSuspStrength` of the
+  `ρ`-suspension, the cylinder `Δ[1]₊` and the sphere spectrum; `C2Spectrum.SH`, `toSH`,
+  `SH.stablePi s w` (the group `π_{s,w} = π_{(s-w)+wσ}`) and `SH.sphere` are its stable homotopy
+  category, localization functor, homotopy groups and sphere.
 
 ## Generality
 
@@ -288,6 +294,15 @@ theorem piSusp_natural {X X' Y Y' : C2Space} {f : rhoSusp.obj X ⟶ Y}
   rw [piMap_comp, piMap_comp, ← Functor.map_comp, ← Functor.map_comp]
   exact piMap_eq_of_ptHomotopy _ (ptHomotopySortedLoops m w P)
 
+/-- **Pointed-homotopic maps agree on `π_{m+1+w,w}` at `C₂/C₂`**: their fibrant replacements are
+pointed homotopic (`SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`), and so are the
+sorted loops of these. -/
+theorem piBigraded_map_eq_of_ptHomotopy {X Y : C2Space} {f f' : X ⟶ Y}
+    (P : SPshFrame.PtHomotopy C2Orbit f f') (m w : ℕ) :
+    (piBigraded m w).map f = (piBigraded m w).map f' := by
+  obtain ⟨Q⟩ := SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap C2SPsh.cotensorData P
+  exact piMap_eq_of_ptHomotopy _ (ptHomotopySortedLoops m w Q)
+
 end C2Space
 
 namespace C2Spectrum
@@ -320,38 +335,48 @@ def homotopyData : SequentialSpectrum.HomotopyData rhoSusp GrpCat.{0} AddCommGrp
 /-- The `π_{*,*}`-isomorphisms of `C₂`-spectra. -/
 abbrev piIsomorphisms : MorphismProperty C2Spectrum := homotopyData.piIsomorphisms
 
-/-- **The stable homotopy category `SH(C₂)`** of genuine `C₂`-spectra, as the localization of the
-`S^ρ`-spectra at the `π_{*,*}`-isomorphisms: the stable homotopy category of the homotopy data
-`homotopyData`. -/
-def SH : Type 1 := homotopyData.StableCategory
+/-- **The left strength of the `ρ`-suspension**: `K ∧ -` moves past `S¹` by the braiding
+(`SequentialSpectrum.braidedStrength`). -/
+def rhoSuspStrength : SequentialSpectrum.LeftStrength rhoSusp :=
+  SequentialSpectrum.braidedStrength circle signSphere
 
-/-- `SH(C₂)` is a category. -/
-instance : Category SH := inferInstanceAs (Category homotopyData.StableCategory)
+/-- **The stable frame of `C₂`-spectra** (`SequentialSpectrum.StableFrame`): the homotopy data
+`homotopyData`, the left strength of the `ρ`-suspension, the cylinder `Δ[1]₊`, and the sphere
+spectrum. Everything below, `SH(C₂)`, its sphere, the homotopies and the completion
+(`C2Completion.lean`), is the general construction for it. -/
+abbrev stableFrame : SequentialSpectrum.StableFrame rhoSusp GrpCat.{0} AddCommGrpCat.{0} :=
+  SPshFrame.stableFrame homotopyData rhoSuspStrength
+    (fun m w _ _ _ _ P ↦ piBigraded_map_eq_of_ptHomotopy P m w) C2Spectrum.sphere
+
+/-- **The stable homotopy category `SH(C₂)`** of genuine `C₂`-spectra, as the localization of the
+`S^ρ`-spectra at the `π_{*,*}`-isomorphisms: the stable homotopy category of the frame
+`stableFrame`. -/
+abbrev SH : Type 1 := stableFrame.StableCategory
 
 /-- The localization functor from `C₂`-spectra to `SH(C₂)`. -/
-def toSH : C2Spectrum ⥤ SH := homotopyData.toStable
-
-/-- `toSH` is a localization at the `π_{*,*}`-isomorphisms. -/
-instance : toSH.IsLocalization piIsomorphisms :=
-  inferInstanceAs (homotopyData.toStable.IsLocalization homotopyData.piIsomorphisms)
+abbrev toSH : C2Spectrum ⥤ SH := stableFrame.toStable
 
 namespace SH
 
 /-- **The homotopy group `π_{s,w} = π_{(s-w)+wσ}` on `SH(C₂)`.** -/
-def stablePi (s w : ℤ) : SH ⥤ AddCommGrpCat.{0} := homotopyData.stablePiLocalized s w
+abbrev stablePi (s w : ℤ) : SH ⥤ AddCommGrpCat.{0} := stableFrame.stablePiLocalized s w
 
 /-- `π_{s,w}` on `SH(C₂)` restricts to `π_{s,w}` of spectra. -/
+@[deprecated SequentialSpectrum.HomotopyData.toStable_comp_stablePiLocalized +typeChanged
+  (since := "2026-12-20")]
 lemma toSH_comp_stablePi (s w : ℤ) :
     toSH ⋙ stablePi s w = homotopyData.stablePiFunctor s w :=
   homotopyData.toStable_comp_stablePiLocalized s w
 
 /-- The sphere spectrum, as an object of `SH(C₂)`. -/
-def sphere : SH := toSH.obj C2Spectrum.sphere
+abbrev sphere : SH := stableFrame.stableSphere
 
 end SH
 
 /-- A map of `C₂`-spectra is an isomorphism in `SH(C₂)` exactly when it is a
 `π_{*,*}`-isomorphism. -/
+@[deprecated SequentialSpectrum.HomotopyData.isIso_toStable_map_iff +typeChanged
+  (since := "2026-12-20")]
 theorem isIso_toSH_map_iff {E F : C2Spectrum} (f : E ⟶ F) :
     IsIso (toSH.map f) ↔ piIsomorphisms f :=
   homotopyData.isIso_toStable_map_iff f

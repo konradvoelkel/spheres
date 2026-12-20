@@ -283,7 +283,7 @@ lemma etaDouble_map_app (E : MotSpectrumOn S) (M d v : ℕ) (hd : 1 ≤ d) (q p 
 /-- `π_{s,w}(E)` of a spectrum is `π_{s,w}` of its object in `SH(S)`. -/
 lemma stablePi_toSH_eq (E : MotSpectrumOn S) (s w : ℤ) :
     E.stablePi s w = (SH.stablePi s w).obj ((toSH S).obj E) :=
-  (Functor.congr_obj (SH.toSH_comp_stablePi s w) E).symm
+  ((homotopyData S).stablePiLocalized_obj_toStable E s w).symm
 
 /-- The colimit of the sequence of `π_{a,b}(E_M)` is `π_{s,w}` of `E` in `SH(S)` when the indices
 are the ones of `π_{s,w}`. -/
@@ -468,7 +468,7 @@ variable (S)
 /-- `π_{s,w}(𝟙)` of the spectrum is `π_{s,w}` of the unit object of `SH(S)`. -/
 lemma stablePi_sphere_eq (s w : ℤ) :
     (MotSpectrumOn.sphere S).stablePi s w = (SH.stablePi s w).obj (SH.sphere S) :=
-  (Functor.congr_obj (SH.toSH_comp_stablePi s w) (MotSpectrumOn.sphere S)).symm
+  ((homotopyData S).stablePiLocalized_obj_toStable (MotSpectrumOn.sphere S) s w).symm
 
 /-- The `j`-th term of `etaPeriodicPi`, into `π_{s_j,w_j}(𝟙)` and then into the colimit along
 `η`. -/
@@ -510,7 +510,7 @@ theorem etaPeriodicCoconeApp_succ (j : ℕ) :
     (s := m + etaPeriodicWeight m + j + 1) (s' := m + etaPeriodicWeight m + (j + 1 : ℕ))
     (w := etaPeriodicWeight m + j + 1) (w' := etaPeriodicWeight m + (j + 1 : ℕ))
     (by rw [Nat.cast_succ, ← add_assoc]) (by rw [Nat.cast_succ, ← add_assoc])
-    (((Functor.congr_obj (SH.toSH_comp_stablePi _ _) _).symm).trans
+    ((((homotopyData S).stablePiLocalized_obj_toStable _ _ _).symm).trans
       (SH.stablePi_obj_succ (SH.sphere S) _ _ j))
     (stablePi_sphere_eq S _ _) hM hd hv (etaPeriodicIndex_start m (j + 1))
     (etaPeriodicIndex_degree m (j + 1)) (etaPeriodicIndex_weight m (j + 1))
