@@ -67,6 +67,7 @@ def toPoints : X ⟶ (ihom (Δ[0] : SSet.{u})).obj X :=
 def fromPoints : (ihom (Δ[0] : SSet.{u})).obj X ⟶ X :=
   (λ_ _).inv ≫ stdSimplex.isTerminalObj₀.from (𝟙_ SSet.{u}) ▷ _ ≫ (ihom.ev _).app X
 
+/-- The value at the vertex of a constant map is the point: `fromPoints ∘ toPoints = 𝟙`. -/
 @[reassoc (attr := simp)]
 lemma toPoints_fromPoints : toPoints X ≫ fromPoints X = 𝟙 X := by
   unfold toPoints fromPoints
@@ -74,6 +75,7 @@ lemma toPoints_fromPoints : toPoints X ≫ fromPoints X = 𝟙 X := by
   simp
 
 variable {X} in
+/-- `toPoints` is natural in `X`. -/
 @[reassoc]
 lemma toPoints_naturality {Y : SSet.{u}} (f : X ⟶ Y) :
     toPoints X ≫ (ihom (Δ[0] : SSet.{u})).map f = f ≫ toPoints Y := by
@@ -85,6 +87,7 @@ lemma toPoints_naturality {Y : SSet.{u}} (f : X ⟶ Y) :
 def constPath : (ihom (Δ[0] : SSet.{u})).obj X ⟶ (ihom (Δ[1] : SSet.{u})).obj X :=
   (pre (stdSimplex.σ 0 : (Δ[1] : SSet.{u}) ⟶ Δ[0])).app X
 
+/-- Both ends of a constant path are the point. -/
 @[reassoc (attr := simp)]
 lemma constPath_pre_δ (j : Fin 2) :
     constPath X ≫ (pre (stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X = 𝟙 _ := by
@@ -131,6 +134,7 @@ theorem π_map_eq_of_path {T : SSet.{u}} [KanComplex X] (g g' : T ⟶ X)
 
 /-! ### Maps to `Fun(∂Δ[1], X)` -/
 
+/-- Uncurrying commutes with precomposition: `uncurry (β ≫ f^*) = (f ▷ T) ≫ uncurry β`. -/
 lemma uncurry_comp_pre_app {A B T : SSet.{u}} (f : A ⟶ B) (β : T ⟶ (ihom B).obj X) :
     uncurry (β ≫ (pre f).app X) = f ▷ T ≫ uncurry β := by
   rw [uncurry_natural_left, uncurry_pre, whisker_exchange_assoc, ← uncurry_eq]
@@ -152,6 +156,7 @@ def boundaryOnePair {T : SSet.{u}} (a b : T ⟶ (ihom (Δ[0] : SSet.{u})).obj X)
     (f := ![curry ((β_ T Δ[0]).hom ≫ uncurry a), curry ((β_ T Δ[0]).hom ≫ uncurry b)])
     ((boundary.isCompatible_zero_iff_true _).2 trivial)))
 
+/-- The two ends of `boundaryOnePair a b`: `b` at the face `1` and `a` at the face `0`. -/
 lemma boundaryOnePair_pre {T : SSet.{u}} (a b : T ⟶ (ihom (Δ[0] : SSet.{u})).obj X) (j : Fin 2) :
     boundaryOnePair a b ≫ (pre (boundary.ι j)).app X = ![a, b] j := by
   apply uncurry_injective
@@ -162,16 +167,19 @@ lemma boundaryOnePair_pre {T : SSet.{u}} (a b : T ⟶ (ihom (Δ[0] : SSet.{u})).
 
 /-! ### Naturality, for the objectwise use on presheaves -/
 
+/-- For a commutative square `u ≫ g' = g ≫ φ`, the constant maps `g ≫ toPoints` are natural. -/
 lemma comp_toPoints_natural {T T' X' : SSet.{u}} (u : T ⟶ T') (φ : X ⟶ X') (g : T ⟶ X)
     (g' : T' ⟶ X') (w : u ≫ g' = g ≫ φ) :
     u ≫ g' ≫ toPoints X' = (g ≫ toPoints X) ≫ (ihom (Δ[0] : SSet.{u})).map φ := by
   rw [Category.assoc, toPoints_naturality, ← Category.assoc, ← Category.assoc, w]
 
+/-- The constant paths are natural in `X`. -/
 lemma constPath_naturality {X' : SSet.{u}} (φ : X ⟶ X') :
     constPath X ≫ (ihom (Δ[1] : SSet.{u})).map φ =
       (ihom (Δ[0] : SSet.{u})).map φ ≫ constPath X' :=
   ((pre (stdSimplex.σ 0 : (Δ[1] : SSet.{u}) ⟶ Δ[0])).naturality φ).symm
 
+/-- For a commutative square `u ≫ g' = g ≫ φ`, the constant paths at `g` are natural. -/
 lemma comp_toPoints_constPath_natural {T T' X' : SSet.{u}} (u : T ⟶ T') (φ : X ⟶ X')
     (g : T ⟶ X) (g' : T' ⟶ X') (w : u ≫ g' = g ≫ φ) :
     u ≫ g' ≫ toPoints X' ≫ constPath X' =
@@ -179,6 +187,7 @@ lemma comp_toPoints_constPath_natural {T T' X' : SSet.{u}} (u : T ⟶ T') (φ : 
   rw [Category.assoc, Category.assoc, constPath_naturality, toPoints_naturality_assoc,
     ← Category.assoc, ← Category.assoc, w, Category.assoc, Category.assoc]
 
+/-- `boundaryOnePair` is natural in `X`. -/
 lemma boundaryOnePair_natural {T T' X' : SSet.{u}} (u : T ⟶ T') (φ : X ⟶ X')
     (a b : T ⟶ (ihom (Δ[0] : SSet.{u})).obj X) (a' b' : T' ⟶ (ihom (Δ[0] : SSet.{u})).obj X')
     (ha : u ≫ a' = a ≫ (ihom (Δ[0] : SSet.{u})).map φ)

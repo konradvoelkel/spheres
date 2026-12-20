@@ -135,6 +135,7 @@ theorem fill₅ [KanComplex X] {a₀₁ a₀₂ a₀₃ a₀₄ a₁₂ a₁₃ 
 
 variable {p q r : X.PtSimplex (k + 2) x}
 
+/-- The entries of `tup a b c d`: constant before the place `k`, then `a`, `b`, `c`, `d`. -/
 lemma tup_eq (a b c d : X.PtSimplex (k + 2) x) {j : Fin (k + 4)} :
     (j.val < k → tup a b c d j = .const) ∧ (j.val = k → tup a b c d j = a) ∧
       (j.val = k + 1 → tup a b c d j = b) ∧ (j.val = k + 2 → tup a b c d j = c) ∧
@@ -188,18 +189,22 @@ lemma cyc_of_mulStruct (h : PtSimplex.MulStruct p q r (Fin.last k).castSucc) :
     exact congrArg (fun i ↦ stdSimplex.δ i ≫ h.map) (Fin.ext (by simp [hj]))
   · rw [(tup_eq _ _ _ _).2.2.2.2 hj, h.δ_map_of_gt _ (by simp [Fin.lt_def]; omega)]; rfl
 
+/-- In a Kan complex, `(1, q, r, p)` is a cycle exactly when `[p] [q] = [r]` in `π`. -/
 lemma cyc_iff_mul [KanComplex X] : Cyc (tup .const q r p) ↔ π.mk p * π.mk q = π.mk r :=
   cyc_iff_mulStruct.trans π.mul_mk_eq_iff.symm
 
 variable (p) in
+/-- `(1, p, p, 1)` is a cycle: `p = 1 · p`. -/
 lemma cyc_mid : Cyc (tup .const p p .const) :=
   cyc_iff_mulStruct.2 ⟨.oneMul p _⟩
 
 variable (p) in
+/-- `(1, 1, p, p)` is a cycle: `p = p · 1`. -/
 lemma cyc_right : Cyc (tup .const .const p p) :=
   cyc_iff_mulStruct.2 ⟨.mulOne p _⟩
 
 variable (p) in
+/-- `(p, p, 1, 1)` is a cycle: `p = 1 · p` in the direction before the last one. -/
 lemma cyc_left : Cyc (tup p p .const .const) :=
   cyc_of_mulStruct (.oneMul p _)
 

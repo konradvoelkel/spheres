@@ -131,6 +131,7 @@ def mulSndLinearEquiv (p : ℍ[R]) (hp : star p * p = 1) :
   right_inv x := CayleyDickson.ext rfl (show p * (star p * x.snd) = x.snd by
     rw [← mul_assoc, Quaternion.self_mul_star, ← Quaternion.star_mul_self, hp, one_mul])
 
+/-- `mulSndLinearEquiv p` sends `(a, b)` to `(a, p b)`. -/
 @[simp]
 theorem mulSndLinearEquiv_apply (p : ℍ[R]) (hp : star p * p = 1) (x : CayleyDickson ℍ[R]) :
     mulSndLinearEquiv p hp x = ⟨x.fst, p * x.snd⟩ :=

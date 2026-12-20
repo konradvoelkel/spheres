@@ -85,8 +85,8 @@ theorem cohomologyMap_slice_mulBy {G : Type} [TopologicalSpace G] [Monoid G] [Co
   rw [TopCat.singularCohomologyMap_comp, TopCat.singularCohomologyMap_id] at h
   exact h.symm
 
-/-- The value at a point of `Y` of the slant product of a class `φ` of degree `p` on `S × Y` by a
-class `a` of degree `p` on `S` is the value of `φ` on `a`, placed in `S × {y}`. -/
+/-- The value at a point of `Y` of the slant product of a class `φ` of degree `p` on `S × Y` by
+a class `a` of degree `p` on `S` is the value of `φ` on `a`, placed in `S × {y}`. -/
 theorem zeroEval_singularSlant {S Y : TopCat.{0}} {p n : ℕ} (h : p + 0 = n) (a : Hom' k p S)
     (φ : Co k (S ⊗ Y) n) (y : Y) :
     singularCohomologyZeroEval y (TopCat.singularSlant k (𝟙_ (ModuleCat.{0} k)) S Y

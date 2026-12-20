@@ -76,8 +76,8 @@ section Square
 variable (k : Type) [CommRing k] {X Y : TopCat.{0}} {d : ℕ}
   (ρ : TopCat.sphere.{0} (d + 1) ⊗ Y ⟶ X)
 
-/-- **The square on a product with a sphere.** For $\rho \colon S^{d+1} \times Y \to X$ and a
-class $x$ of degree $d + 1$ on $X$, write $\rho^* x = \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta
+/-- **The square on a product with a sphere.** For $\rho \colon S^{d+1} \times Y \to X$ and a class
+$x$ of degree $d + 1$ on $X$, write $\rho^* x = \mathrm{pr}_2^* b + \mathrm{pr}_1^* \theta
 \smile \mathrm{pr}_2^* c$ with $b \in H^{d+1}(Y)$ and $c \in H^0(Y)$. Then
 $$\langle x \smile x, \rho_*([S^{d+1}] \times z) \rangle = (1 + (-1)^{d+1}) \langle b \smile c,
 z \rangle$$
@@ -336,8 +336,8 @@ classes.** Let $G$ be a topological monoid and $F$ a field of characteristic two
 $H_{2(d+1)}(G; F)$ is spanned by the products $z \cdot g_*[S^{d+1}]$, then $x \smile x = 0$ for
 every class $x$ of degree $d + 1$.
 
-Proof: over a field a cohomology class is zero when it takes the value zero on every homology
-class (TauCeti: the Kronecker pairing), and on each product the square takes the value zero
+Proof: over a field a cohomology class is zero when it takes the value zero on every homology class
+(TauCeti: the Kronecker pairing), and on each product the square takes the value zero
 (`singularKronecker_singularCup_self_pontryaginMul`). -/
 theorem singularCup_self_eq_zero_of_span_sphericalProducts (F : Type) [Field F] (h2 : (2 : F) = 0)
     {d : ℕ} (hspan : Submodule.span F (sphericalProducts F (G := G) d) = ⊤)

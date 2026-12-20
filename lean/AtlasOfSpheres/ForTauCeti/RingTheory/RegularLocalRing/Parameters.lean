@@ -44,6 +44,7 @@ namespace IsRegularParameters
 
 variable {A : Type*} [CommRing A] {n : ℕ}
 
+/-- Each member of a regular system of parameters lies in the maximal ideal. -/
 theorem mem_maximalIdeal [IsLocalRing A] {x : Fin n → A} (hx : IsRegularParameters x)
     (i : Fin n) : x i ∈ maximalIdeal A :=
   hx.span_eq ▸ Ideal.subset_span ⟨i, rfl⟩
@@ -143,6 +144,7 @@ variable [IsLocalRing A] [IsNoetherianRing A] [IsDomain A] {x : Fin (n + 1) → 
 include hx
 
 omit [IsDomain A] in
+/-- No member of a regular system of parameters is zero. -/
 theorem apply_ne_zero (i : Fin (n + 1)) : x i ≠ 0 := fun h ↦ by
   classical
   have h1 := hx.coeff_mem_maximalIdeal (c := Pi.single i 1) (by

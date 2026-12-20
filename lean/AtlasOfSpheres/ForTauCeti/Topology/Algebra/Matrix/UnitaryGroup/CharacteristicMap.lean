@@ -355,8 +355,8 @@ The boundary map is `boundaryOf (Equiv.refl (Option N))`: the coordinate that is
 cone parameter, from the constant face at $s = 0$ to the end at $s = 1$.
 
 Proof: the lift of the cone is a boundary lift of the cone loop, and its end is the block of
-$T_w \circ c$ (`coneLift_of_conePoint_eq`); the boundary of a class with a boundary lift is the
-class of the end (`IsFiberSequence.boundaryOf_refl_projGenLoop`). -/
+$T_w \circ c$ (`coneLift_of_conePoint_eq`); the boundary of a class with a boundary lift is
+the class of the end (`IsFiberSequence.boundaryOf_refl_projGenLoop`). -/
 theorem boundaryOf_refl_coneGenLoop :
     (isFiberSequence_unitaryFirstColumn K n).boundaryOf (Equiv.refl (Option N)) 1
         (⟦coneGenLoop w c⟧ : HomotopyGroup (Option N) _ _) =
