@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -46,8 +46,8 @@ theorem quaternionMat_mul_transpose (x : Fin 4 → ℝ) (h : ∑ i, x i ^ 2 = 1)
         cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
         neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
         Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one,
-        ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne,
-        Fin.reduceFinMk, cons_val, Fin.reduceEq, one_ne_zero] <;>
+        ne_eq, not_false_eq_true, one_apply_ne,
+        Fin.reduceFinMk, cons_val, Fin.reduceEq] <;>
       first | ring1 | linear_combination h
 
 /-- Multiplication by the octonion `x`, as a matrix. -/
@@ -70,8 +70,8 @@ theorem octonionMat_mul_transpose (x : Fin 8 → ℝ) (h : ∑ i, x i ^ 2 = 1) :
     simp only [octonionMat, Fin.isValue, transpose_of, Fin.zero_eta, Matrix.mul_apply, of_apply,
         cons_val', cons_val_fin_one, cons_val_zero, Fin.sum_univ_succ, cons_val_succ, mul_neg,
         neg_mul, neg_neg, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_const,
-        Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, ne_eq, zero_ne_one,
+        Finset.card_singleton, one_smul, one_apply_eq, Fin.mk_one, cons_val_one, ne_eq,
         not_false_eq_true, one_apply_ne, Fin.reduceFinMk, cons_val,
-        Fin.reduceEq, one_ne_zero] <;> first | ring1 | linear_combination h
+        Fin.reduceEq] <;> first | ring1 | linear_combination h
 
 end AtlasOfSpheres
