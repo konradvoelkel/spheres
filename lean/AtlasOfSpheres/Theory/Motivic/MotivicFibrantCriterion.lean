@@ -46,6 +46,7 @@ lemma exists_lift_of_isPullback_of_isPullback {𝒞 : Type*} [Category* 𝒞] {T
     ∃ l : T ⟶ N, l ≫ c ≫ a = x ∧ l ≫ c ≫ b = y ∧ l ≫ d = z :=
   ⟨sq₂.lift (sq₁.lift x y h₁) z (by simp [hq, h₀]), by simp, by simp, by simp⟩
 
+/-- A terminal simplicial set is a Kan complex. -/
 lemma kanComplex_of_isTerminal {X : SSet.{u}} (hX : IsTerminal X) : KanComplex X :=
   (isFibrant_iff_of_isTerminal (𝟙 X) hX).2 inferInstance
 
@@ -96,10 +97,12 @@ def repEquiv (U : SmFtSite S) (K : SSet.{u}) :
 
 variable {W}
 
+/-- `repEquiv` is natural in the simplicial set. -/
 lemma repEquiv_comp {U : SmFtSite S} {K K' : SSet.{u}} (k : K ⟶ K')
     (φ : (rep S).obj U ⊗ (const S).obj K' ⟶ W) :
     repEquiv W U K ((rep S).obj U ◁ (const S).map k ≫ φ) = k ≫ repEquiv W U K' φ := rfl
 
+/-- `repEquiv` is natural in the object of the site. -/
 lemma repEquiv_map {U V : SmFtSite S} (f : U ⟶ V) {K : SSet.{u}}
     (φ : (rep S).obj V ⊗ (const S).obj K ⟶ W) :
     repEquiv W U K ((rep S).map f ▷ (const S).obj K ≫ φ) = repEquiv W V K φ ≫ W.map f.op := by
@@ -123,11 +126,14 @@ def repIso (U : SmFtSite S) : (maps W).obj (op ((rep S).obj U)) ≅ W.obj (op U)
     rw [← repEquiv_comp, ← MapObj.homEquiv_comp, Category.comp_id, Equiv.apply_symm_apply,
       Equiv.apply_symm_apply]
 
+/-- A map to `Map(y U, W)`, followed by `Map(y U, W) ≅ W(U)`, is the adjoint of the corresponding
+map `y U ⊗ K ⟶ W`. -/
 lemma comp_repIso_hom {U : SmFtSite S} {K : SSet.{u}}
     (g : K ⟶ (maps W).obj (op ((rep S).obj U))) :
     g ≫ (repIso W U).hom = repEquiv W U K (MapObj.homEquiv (constAdj S) _ _ g) := by
   rw [repIso, ← repEquiv_comp, ← MapObj.homEquiv_comp, Category.comp_id]
 
+/-- The isomorphism `Map(y U, W) ≅ W(U)` is natural in `U`. -/
 @[reassoc]
 lemma map_repIso_hom {U V : SmFtSite S} (f : U ⟶ V) :
     (maps W).map ((rep S).map f).op ≫ (repIso W U).hom = (repIso W V).hom ≫ W.map f.op := by
@@ -142,14 +148,18 @@ def mapCylInl {A B : SPsh S} (s : A ⟶ B) : cyl A ⟶ mapCyl s := pushout.inl _
 /-- The target in the mapping cylinder. -/
 def mapCylInr {A B : SPsh S} (s : A ⟶ B) : B ⟶ mapCyl s := pushout.inr _ _
 
+/-- The mapping cylinder is a pushout of the cylinder and the map. -/
 lemma isPushout_mapCyl {A B : SPsh S} (s : A ⟶ B) :
     IsPushout (cylι A 1) s (mapCylInl s) (mapCylInr s) := IsPushout.of_hasPushout _ _
 
 lemma mapCylι_eq {A B : SPsh S} (s : A ⟶ B) : cylι A 0 ≫ mapCylInl s = mapCylι s := rfl
 
+/-- The cylinder in the mapping cylinder, followed by the projection, is the projection of the
+cylinder followed by the map. -/
 lemma mapCylInl_π {A B : SPsh S} (s : A ⟶ B) : mapCylInl s ≫ mapCylπ s = cylπ A ≫ s :=
   pushout.inl_desc _ _ _
 
+/-- The target in the mapping cylinder, followed by the projection, is the identity. -/
 lemma mapCylInr_π {A B : SPsh S} (s : A ⟶ B) : mapCylInr s ≫ mapCylπ s = 𝟙 B :=
   pushout.inr_desc _ _ _
 
@@ -159,16 +169,23 @@ def hoInl (D : SmFtSite.DistSquare S) : mapCyl ((rep S).map D.wu) ⟶ hoPushout 
 /-- The object `V` in the homotopy pushout. -/
 def hoInr (D : SmFtSite.DistSquare S) : (rep S).obj D.V ⟶ hoPushout D := pushout.inr _ _
 
+/-- The homotopy pushout of a distinguished square is a pushout of the mapping cylinder and `y V`.
+-/
 lemma isPushout_hoPushout (D : SmFtSite.DistSquare S) :
     IsPushout (mapCylι ((rep S).map D.wu)) ((rep S).map D.wv) (hoInl D) (hoInr D) :=
   IsPushout.of_hasPushout _ _
 
+/-- The mapping cylinder in the homotopy pushout, followed by the comparison map, is the projection
+followed by `y U ⟶ y X`. -/
 lemma hoInl_π (D : SmFtSite.DistSquare S) :
     hoInl D ≫ hoPushoutπ D = mapCylπ _ ≫ (rep S).map D.j := pushout.inl_desc _ _ _
 
+/-- `y V` in the homotopy pushout, followed by the comparison map, is `y V ⟶ y X`. -/
 lemma hoInr_π (D : SmFtSite.DistSquare S) :
     hoInr D ≫ hoPushoutπ D = (rep S).map D.p := pushout.inr_desc _ _ _
 
+/-- The end `i` of the cylinder is the unit of the constant presheaf followed by the vertex `δ i`.
+-/
 lemma cylι_eq (A : SPsh S) (i : Fin 2) :
     cylι A i = MapObj.unitEnd (const S) A ≫ A ◁ (const S).map (stdSimplex.δ i) := by
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
@@ -181,6 +198,8 @@ lemma cylι_eq (A : SPsh S) (i : Fin 2) :
 abbrev cylIso (W A : SPsh S) : (maps W).obj (op (cyl A)) ≅ (ihom Δ[1]).obj ((maps W).obj (op A)) :=
   MapObj.tensorIso (constAdj S) W Δ[1] A
 
+/-- Restricting maps along the end `i` of the cylinder is the end `i` of the path object, through
+`Map(A ⊗ Δ[1], W) ≅ Map(A, W)^{Δ[1]}`. -/
 lemma map_cylι_toPoints (A : SPsh S) (i : Fin 2) :
     (maps W).map (cylι A i).op ≫ toPoints _ =
       (cylIso W A).hom ≫ (pre (stdSimplex.δ i : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ := by
@@ -212,6 +231,7 @@ lemma map_cylπ (A : SPsh S) : (maps W).map (cylπ A).op ≫ (cylIso W A).hom =
   rw [← h₀, Category.assoc]
   rfl
 
+/-- Maps out of the mapping cylinder are a pullback of maps out of its two pieces. -/
 lemma isPullback_mapCyl {A B : SPsh S} (s : A ⟶ B) :
     IsPullback ((maps W).map (mapCylInl s).op) ((maps W).map (mapCylInr s).op)
       ((maps W).map (cylι A 1).op) ((maps W).map s.op) :=
@@ -221,14 +241,18 @@ variable {A B : SPsh S} (s : A ⟶ B) [KanComplex ((maps W).obj (op A))]
   [KanComplex ((maps W).obj (op B))]
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
+/-- Restriction along the free end of the mapping cylinder, as a composite. -/
 lemma map_mapCylι : (maps W).map (mapCylι s).op =
     (maps W).map (mapCylInl s).op ≫ (maps W).map (cylι A 0).op :=
   (congrArg (maps W).map op_comp).trans ((maps W).map_comp _ _)
 
+/-- Restriction along the free end of the mapping cylinder is a Kan fibration. -/
 theorem fibration_map_mapCylι : Fibration ((maps W).map (mapCylι s).op) := by
   rw [map_mapCylι]
   exact fibration_mappingPath (map_cylι_toPoints A 0) (map_cylι_toPoints A 1) (isPullback_mapCyl s)
 
+/-- Restriction along the free end of the mapping cylinder of a map that induces a weak equivalence
+on maps to `W` is a trivial fibration. -/
 theorem rlp_map_mapCylι [IsWeakHomotopyEquivalence ((maps W).map s.op)] :
     (MorphismProperty.monomorphisms SSet.{u}).rlp ((maps W).map (mapCylι s).op) := by
   rw [map_mapCylι]
@@ -291,6 +315,8 @@ section Square
 variable {D : SmFtSite.DistSquare S}
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
+/-- Maps out of the homotopy pushout are a pullback of maps out of the mapping cylinder and out of
+`y V`. -/
 lemma isPullback_hoPushout (D : SmFtSite.DistSquare S) :
     IsPullback ((maps W).map (hoInl D).op) ((maps W).map (hoInr D).op)
       ((maps W).map (mapCylι ((rep S).map D.wu)).op)
@@ -324,6 +350,8 @@ lemma cylIso_pre (i : Fin 2) (U : SmFtSite S) :
   rw [Category.assoc, (pre _).naturality, ← Category.assoc, ← map_cylι_toPoints, Category.assoc,
     toPoints_naturality, Category.assoc]
 
+/-- The path of a map out of the homotopy pushout ends, at the vertex `δ 1`, at its restriction to
+`U`. -/
 lemma hoPath_one : hoPath W D ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
     (hoU W D ≫ W.map D.wu.op) ≫ toPoints _ := by
   simp only [hoPath, hoU, Category.assoc]
@@ -335,6 +363,8 @@ lemma hoPath_one : hoPath W D ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶
   simp only [Category.assoc] at h'
   exact congrArg _ h'
 
+/-- The path of a map out of the homotopy pushout ends, at the vertex `δ 0`, at its restriction to
+`V`. -/
 lemma hoPath_zero : hoPath W D ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
     (hoV W D ≫ W.map D.wv.op) ≫ toPoints _ := by
   simp only [hoPath, hoV, Category.assoc]
@@ -347,12 +377,16 @@ lemma hoPath_zero : hoPath W D ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) �
   simp only [Category.assoc] at h''
   exact h''
 
+/-- Two maps into `Map(hoPushout D, W)` agree when their restrictions to `U`, to `V` and to the path
+agree. -/
 lemma ho_hom_ext {T : SSet.{u}} {l l' : T ⟶ (maps W).obj (op (hoPushout D))}
     (hU : l ≫ hoU W D = l' ≫ hoU W D) (hV : l ≫ hoV W D = l' ≫ hoV W D)
     (hP : l ≫ hoPath W D = l' ≫ hoPath W D) : l = l' := by
   simp only [hoU, hoV, hoPath, ← Category.assoc, cancel_mono] at hU hV hP
   refine (isPullback_hoPushout D).hom_ext ((isPullback_mapCyl _).hom_ext hP hU) hV
 
+/-- A map into `Map(hoPushout D, W)` from maps to `W(U)`, `W(V)` and a path in `W(U ×_X V)` joining
+their restrictions. -/
 lemma ho_lift {T : SSet.{u}} (a : T ⟶ W.obj (op D.U)) (b : T ⟶ W.obj (op D.V))
     (h : T ⟶ (ihom Δ[1]).obj (W.obj (op D.W)))
     (h₁ : h ≫ (pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
@@ -397,6 +431,7 @@ lemma map_comp_of_eq {A₁ A₂ A₃ : SPsh S} (i : A₁ ⟶ A₂) (r : A₂ ⟶
     (g : A₁ ⟶ A₃) (h : i ≫ r = g) : (maps W).map r.op ≫ (maps W).map i.op = (maps W).map g.op := by
   rw [← Functor.map_comp, ← op_comp, h]
 
+/-- The comparison map of the homotopy pushout, on maps, followed by the restriction to `U`. -/
 lemma map_hoPushoutπ_hoU : (maps W).map (hoPushoutπ D).op ≫ hoU W D =
     (repIso W D.X).hom ≫ W.map D.j.op := by
   rw [← map_repIso_hom, ← map_comp_of_eq (mapCylInr ((rep S).map D.wu))
@@ -405,11 +440,13 @@ lemma map_hoPushoutπ_hoU : (maps W).map (hoPushoutπ D).op ≫ hoU W D =
     ← map_comp_of_eq (hoInl D) (hoPushoutπ D) _ (hoInl_π D)]
   simp only [hoU, Category.assoc]
 
+/-- The comparison map of the homotopy pushout, on maps, followed by the restriction to `V`. -/
 lemma map_hoPushoutπ_hoV : (maps W).map (hoPushoutπ D).op ≫ hoV W D =
     (repIso W D.X).hom ≫ W.map D.p.op := by
   rw [← map_repIso_hom, ← map_comp_of_eq (hoInr D) (hoPushoutπ D) _ (hoInr_π D)]
   simp only [hoV, Category.assoc]
 
+/-- The comparison map of the homotopy pushout, on maps, followed by the path: the constant path. -/
 lemma map_hoPushoutπ_hoPath : (maps W).map (hoPushoutπ D).op ≫ hoPath W D =
     (repIso W D.X).hom ≫ W.map (D.wv ≫ D.p).op ≫ toPoints _ ≫ constPath _ := by
   have h : cylπ _ ≫ (rep S).map (D.wv ≫ D.p) =
@@ -429,6 +466,8 @@ lemma map_hoPushoutπ_hoPath : (maps W).map (hoPushoutπ D).op ≫ hoPath W D =
   rw [h₅, constPath_naturality, toPoints_naturality_assoc, map_repIso_hom_assoc]
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
+/-- Descent for a distinguished square makes the comparison map of its homotopy pushout a weak
+equivalence on maps to `W`. -/
 theorem SquareDescent.isWeakHomotopyEquivalence (h : SquareDescent W D) :
     IsWeakHomotopyEquivalence ((maps W).map (hoPushoutπ D).op) := by
   obtain ⟨ψ, hU, hV, hP⟩ := h.lift (hoU W D) (hoV W D) (hoPath W D) hoPath_one hoPath_zero
@@ -451,10 +490,29 @@ end Square
 /-! ### The criterion -/
 
 omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
+/-- For a presheaf of Kan complexes, `Map(y U, W) ≅ W(U)` is a Kan complex. -/
 lemma kanComplex_maps_rep (hW : ∀ U : SmFtSite S, KanComplex (W.obj (op U))) (U : SmFtSite S) :
     KanComplex ((maps W).obj (op ((rep S).obj U))) := by
   have := hW U
   exact isFibrant_of_fibration (repIso W U).hom
+
+variable (W) in
+/-- For a presheaf whose value at the empty scheme is weakly contractible, restriction of maps to
+`W` along `∅ ⟶ y ∅` is a weak equivalence. -/
+lemma isWeakHomotopyEquivalence_map_initial
+    [KanComplex ((maps W).obj (op ((rep S).obj (SmFtSite.empty S))))]
+    (h₀ : IsWeaklyContractible (W.obj (op (SmFtSite.empty S)))) :
+    IsWeakHomotopyEquivalence ((maps W).map (initial.to ((rep S).obj (SmFtSite.empty S))).op) := by
+  let e : (maps W).obj (op (⊥_ SPsh S)) ≅ (Δ[0] : SSet.{u}) :=
+    isTerminalMapInitial.uniqueUpToIso stdSimplex.isTerminalObj₀
+  have : KanComplex ((maps W).obj (op (⊥_ SPsh S))) := kanComplex_of_isTerminal isTerminalMapInitial
+  have h₁ := (isWeaklyContractible_iff_isWeakHomotopyEquivalence
+    ((repIso W (SmFtSite.empty S)).inv ≫ (maps W).map
+      (initial.to ((rep S).obj (SmFtSite.empty S))).op ≫ e.hom)).1 h₀
+  have h₂ : IsWeakHomotopyEquivalence ((maps W).map
+      (initial.to ((rep S).obj (SmFtSite.empty S))).op ≫ e.hom) :=
+    .of_precomp (repIso W (SmFtSite.empty S)).inv _
+  exact .of_postcomp _ e.hom
 
 variable (W) in
 /-- A presheaf of Kan complexes that satisfies descent for the empty scheme, for the distinguished
@@ -478,19 +536,9 @@ theorem rlp_motivicJBase_of_descent (hW : ∀ U : SmFtSite S, KanComplex (W.obj 
         exact ⟨n, ⟨i⟩⟩))
   | empty n =>
     have := hR (SmFtSite.empty S)
-    let e : (maps W).obj (op (⊥_ SPsh S)) ≅ (Δ[0] : SSet.{u}) :=
-      isTerminalMapInitial.uniqueUpToIso stdSimplex.isTerminalObj₀
     have : KanComplex ((maps W).obj (op (⊥_ SPsh S))) :=
       kanComplex_of_isTerminal isTerminalMapInitial
-    have : IsWeakHomotopyEquivalence ((maps W).map
-        (initial.to ((rep S).obj (SmFtSite.empty S))).op) := by
-      have h₁ := (isWeaklyContractible_iff_isWeakHomotopyEquivalence
-        ((repIso W (SmFtSite.empty S)).inv ≫ (maps W).map
-          (initial.to ((rep S).obj (SmFtSite.empty S))).op ≫ e.hom)).1 h₀
-      have h₂ : IsWeakHomotopyEquivalence ((maps W).map
-          (initial.to ((rep S).obj (SmFtSite.empty S))).op ≫ e.hom) :=
-        .of_precomp (repIso W (SmFtSite.empty S)).inv _
-      exact .of_postcomp _ e.hom
+    have := isWeakHomotopyEquivalence_map_initial W h₀
     exact hasLiftingProperty_mapCylι (initial.to ((rep S).obj (SmFtSite.empty S))) n
   | square D n =>
     have : KanComplex ((maps W).obj (op (hoPushout D.toDistSquare))) := by
