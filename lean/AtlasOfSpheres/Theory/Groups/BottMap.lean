@@ -33,6 +33,33 @@ and `π₄(S⁵) = 0`, shows that `π₅(SU(2)) → π₅(SU(3))` is zero (`Bott
 the exact sequence of `SU(2) → SU(3) → S⁵` the group `π₅(SU(3))` embeds in `π₅(S⁵) ≅ ℤ`, with image
 the kernel of the boundary map to `π₄(SU(2))`, a group of exponent two: **`π₅(SU(3)) ≅ ℤ`**
 (`BottMap.nonempty_suPi_three_five`), and `π₅(SU(n)) ≅ ℤ` for `n ≥ 3` (`suPi_five`).
+
+## Main definitions
+
+* `BottMap.proj`, `BottMap.rotP`: the projector `v v*` and the rotation `1 + (u − 1) P` of a line;
+* `BottMap.bott`, `BottMap.bottLift`: the Bott map `S²ⁿ⁻¹ × I → SU(n)` and the map `ΣS²ⁿ⁻¹ → SU(n)`;
+* `BottMap.bottS`, `BottMap.bottSLift`, `BottMap.bottSHomeomorph`: the case `n = 2`, on lines.
+
+## Main results
+
+* `BottMap.bottS_eq_iff`, `BottMap.bottS_surjective`, `BottMap.bottSHomeomorph`: the Bott map of
+  `SU(2)` is a homeomorphism;
+* `BottMap.suBlock_bott`: the block embedding `SU(2) → SU(3)` carries Bott map to Bott map;
+* `BottMap.subsingleton_suPi_three_four`, `suPi_four`: `π₄(SU(n)) = 0` for `n ≥ 3`;
+* `BottMap.map_suBlock_five`, `BottMap.nonempty_suPi_three_five`, `suPi_five`: `π₅(SU(n)) ≅ ℤ` for
+  `n ≥ 3`.
+
+## Generality
+
+The Bott map is defined on `S²ⁿ⁻¹` for every `n`; the homotopy groups use the case `n = 2`, where
+it is a homeomorphism, compared with `n = 3` through the block embedding.
+
+## References
+
+* R. Bott, *The stable homotopy of the classical groups*, Ann. of Math. 70 (1959): the Bott map.
+  Not read for this file, so without a locator.
+* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967): the
+  homotopy groups of `SU(3)` in low degrees. Not read for this file, so without a locator.
 -/
 
 set_option autoImplicit false
@@ -281,6 +308,7 @@ lemma vec_v₀ : vec v₀ = ![1, 0] := by
   funext i
   fin_cases i <;> simp [vec, v₀]
 
+/-- The entries of the projector `v v*` are `(v v*)ᵢⱼ = vᵢ conj(vⱼ)`. -/
 lemma proj_apply (v : Fin n → ℂ) (i j : Fin n) : proj v i j = v i * conj (v j) := rfl
 
 /-- The rotation by $u$ of the line of $v_0$ is $\mathrm{diag}(u, 1)$. -/

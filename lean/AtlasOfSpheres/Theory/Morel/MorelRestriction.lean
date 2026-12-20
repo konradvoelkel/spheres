@@ -20,6 +20,16 @@ point, instead of gluing flags over an open covering as Morel does, is ours.
 * `restrictAlong_comp_step`: the first divisor of a flag may be split off.
 * **`restrictAlong_mem`**: the restriction lies in `M(B)` (from (A4) (i), one divisor at a time).
 * **`restrictAlong_comp`**: restrictions compose.
+
+## Generality
+
+For a perfect field `k`, a surjection `f : A →+* B` of regular local rings that are essentially of
+finite type over `k`, and any `UnramifiedDatum` over `k`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the restriction `s(i)`, p. 26 and p. 28,
+the proof of Lemma 1.12; Lemma 1.13.
 -/
 
 universe u
@@ -51,6 +61,12 @@ theorem exists_parameter_mem_ker {A B : Type*} [CommRing A] [IsRegularLocalRing 
   have hπm : π ∈ maximalIdeal A := le_maximalIdeal (RingHom.ker_ne_top f) hπ
   have := IsRegularLocalRing.quotient_span_singleton hπm hπ2
   exact ⟨π, hπ, fun h0 ↦ hπ2 (h0 ▸ zero_mem _), inferInstance, this⟩
+
+/-- Two ring homomorphisms out of a localization of `R` agree if they agree on `R`. -/
+theorem localization_ringHom_apply_eq {R S T : Type*} [CommRing R] [CommRing S] [Semiring T]
+    [Algebra R S] (M : Submonoid R) [IsLocalization M S] {φ ψ : S →+* T}
+    (h : ∀ a, φ (algebraMap R S a) = ψ (algebraMap R S a)) (c : S) : φ c = ψ c :=
+  DFunLike.congr_fun (IsLocalization.ringHom_ext M (RingHom.ext h)) c
 
 /-! ### Transport along an isomorphism -/
 
@@ -85,7 +101,8 @@ theorem exists_residueMap (P : Ideal A) [P.IsPrime] (hP : P = RingHom.ker f)
       ∀ a, χ (algebraMap A C a) = algebraMap B K (f a) := by
   subst hP
   have hu : ∀ s : (RingHom.ker f).primeCompl, IsUnit ((algebraMap B K).comp f s) := fun s ↦
-    isUnit_iff_ne_zero.2 <| (map_ne_zero_iff _ (IsFractionRing.injective B K)).2 fun h ↦ s.2 h
+    isUnit_iff_ne_zero.2 <|
+      (map_ne_zero_iff _ (IsFractionRing.injective B K)).2 fun h ↦ s.property h
   refine ⟨IsLocalization.lift (M := (RingHom.ker f).primeCompl) hu, fun z ↦ ?_,
     fun a ↦ IsLocalization.lift_eq hu a⟩
   obtain ⟨b, t, ht, rfl⟩ := IsFractionRing.div_surjective B z
@@ -132,7 +149,7 @@ theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalR
     (hχf : ∀ a, χ (algebraMap A C a) = algebraMap B K (f a)) {n : ℕ} (x : Fin n → C)
     (hx : IsRegularParameters x) (α : S.unramifiedOn A F) :
     S.restrictAlong f hf F K α = S.flag x hx F χ hχ
-      ⟨α.1, mem_unramifiedOn_localization S.toUnramifiedTheory P C α.2⟩ := by
+      ⟨α.val, mem_unramifiedOn_localization S.toUnramifiedTheory P C α.property⟩ := by
   subst hP
   have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
   let := localizationAlgebra (F := F) (RingHom.ker f)
@@ -145,18 +162,8 @@ theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalR
     rfl
   let e := IsLocalization.algEquiv (RingHom.ker f).primeCompl
     (Localization.AtPrime (RingHom.ker f)) C
-  have hx' : IsRegularParameters fun i ↦ e (hc.choose_spec.choose i) := by
-    refine ⟨?_, ?_⟩
-    · have : (maximalIdeal (Localization.AtPrime (RingHom.ker f))).map e.toRingEquiv =
-          maximalIdeal C :=
-        have : IsLocalHom (e.toRingEquiv : Localization.AtPrime (RingHom.ker f) →+* C) :=
-          ⟨fun a h ↦ by simpa using h.map e.toRingEquiv.symm⟩
-        IsLocalRing.map_maximalIdeal_of_surjective _ e.surjective
-      rw [← this, ← hc.choose_spec.choose_spec.span_eq, Ideal.map_span, ← Set.range_comp]
-      rfl
-    · rw [← ringKrullDim_eq_of_ringEquiv e.toRingEquiv]
-      exact hc.choose_spec.choose_spec.ringKrullDim_eq
-  obtain ⟨m, hm⟩ : ∃ m, m = hc.choose := ⟨_, rfl⟩
+  have hx' : IsRegularParameters fun i ↦ e (hc.choose_spec.choose i) :=
+    hc.choose_spec.choose_spec.map_ringEquiv e.toRingEquiv
   have hn : n = hc.choose := by
     have h := hx.ringKrullDim_eq.symm.trans hx'.ringKrullDim_eq
     exact_mod_cast h
@@ -164,21 +171,16 @@ theorem restrictAlong_eq {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalR
   rw [S.flag_eq_flag F χ hχ x _ hx hx']
   refine S.flag_congr e.toRingEquiv _ hc.choose_spec.choose_spec _ hx' (fun _ ↦ rfl) F F
     (RingEquiv.refl F) (fun a ↦ ?_) _ hχ'.choose_spec.1 χ hχ (fun a ↦ ?_) _ _ ?_
-  · have h : (algebraMap C F).comp e.toRingEquiv.toRingHom =
-        algebraMap (Localization.AtPrime (RingHom.ker f)) F := by
-      refine IsLocalization.ringHom_ext (RingHom.ker f).primeCompl (RingHom.ext fun b ↦ ?_)
-      change algebraMap C F (e (algebraMap A (Localization.AtPrime (RingHom.ker f)) b)) =
-        algebraMap (Localization.AtPrime (RingHom.ker f)) F
-          (algebraMap A (Localization.AtPrime (RingHom.ker f)) b)
-      rw [e.commutes, ← IsScalarTower.algebraMap_apply A C F,
-        ← IsScalarTower.algebraMap_apply A (Localization.AtPrime (RingHom.ker f)) F]
-    exact (DFunLike.congr_fun h a).symm
-  · have h : χ.comp e.toRingEquiv.toRingHom = hχ'.choose := by
-      refine IsLocalization.ringHom_ext (RingHom.ker f).primeCompl (RingHom.ext fun b ↦ ?_)
-      change χ (e (algebraMap A (Localization.AtPrime (RingHom.ker f)) b)) =
-        hχ'.choose (algebraMap A (Localization.AtPrime (RingHom.ker f)) b)
-      rw [e.commutes, hχf, hχ'.choose_spec.2]
-    exact DFunLike.congr_fun h a
+  · refine (localization_ringHom_apply_eq (RingHom.ker f).primeCompl
+      (φ := (algebraMap C F).comp e.toRingEquiv.toRingHom)
+      (ψ := algebraMap (Localization.AtPrime (RingHom.ker f)) F) (fun b ↦ ?_) a).symm
+    change algebraMap C F (e (algebraMap A _ b)) = _
+    rw [e.commutes, ← IsScalarTower.algebraMap_apply A C F,
+      ← IsScalarTower.algebraMap_apply A (Localization.AtPrime (RingHom.ker f)) F]
+  · refine localization_ringHom_apply_eq (RingHom.ker f).primeCompl
+      (φ := χ.comp e.toRingEquiv.toRingHom) (fun b ↦ ?_) a
+    change χ (e (algebraMap A _ b)) = _
+    rw [e.commutes, hχf, hχ'.choose_spec.2]
   · exact S.toUnramifiedTheory.map_id_apply _
 
 /-- **The restriction to a residue field** `χ : A → K` is the flag of `A`. -/
@@ -194,7 +196,7 @@ theorem restrictAlong_field (χ : A →+* K) (hχ : Function.Surjective χ) {n :
 /-- The restriction along an isomorphism is the map of the fraction fields. -/
 theorem restrictAlong_of_injective (hi : Function.Injective f) (θ : F →+* K)
     (hθ : ∀ a, θ (algebraMap A F a) = algebraMap B K (f a)) (α : S.unramifiedOn A F) :
-    S.restrictAlong f hf F K α = S.map θ α.1 := by
+    S.restrictAlong f hf F K α = S.map θ α.val := by
   have hker : RingHom.ker f = ⊥ := (RingHom.injective_iff_ker_eq_bot f).1 hi
   have : IsLocalization.AtPrime F (⊥ : Ideal A) := by
     refine IsLocalization.of_le (S := F) (M := nonZeroDivisors A) (N := (⊥ : Ideal A).primeCompl)
@@ -217,7 +219,7 @@ theorem restrictAlong_of_injective (hi : Function.Injective f) (θ : F →+* K)
     exact ⟨algebraMap A F a / algebraMap A F s, by rw [map_div₀, hθ, hθ]⟩
   rw [S.restrictAlong_eq f hf F K (C := F) ⊥ hker.symm θ hθs hθ _ hx α]
   simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
-  refine congrArg (fun φ ↦ S.map φ α.1) (RingHom.ext fun z ↦ congrArg θ ?_)
+  refine congrArg (fun φ ↦ S.map φ α.val) (RingHom.ext fun z ↦ congrArg θ ?_)
   exact (RingEquiv.symm_apply_eq _).2 rfl
 
 /-- The restriction commutes with an isomorphism of the source. -/
@@ -229,7 +231,7 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
     [Algebra C K] [IsFractionRing C K] (θ : F ≃+* F')
     (hθ : ∀ a, θ (algebraMap A F a) = algebraMap B F' (e a))
     (hf : Function.Surjective (g.comp e.toRingHom)) (α : S.unramifiedOn A F)
-    (β : S.unramifiedOn B F') (hβ : β.1 = S.map θ.toRingHom α.1) :
+    (β : S.unramifiedOn B F') (hβ : β.val = S.map θ.toRingHom α.val) :
     S.restrictAlong (g.comp e.toRingHom) hf F K α = S.restrictAlong g hg F' K β := by
   set P := RingHom.ker (g.comp e.toRingHom) with hP
   set Q := RingHom.ker g with hQ
@@ -249,12 +251,9 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
   have : Algebra.EssFiniteType k C₂ := Algebra.EssFiniteType.comp k B _
   have hmap : P.primeCompl.map e.toMonoidHom = Q.primeCompl := by
     ext b
-    refine ⟨?_, fun hb ↦ ⟨e.symm b, ?_, e.apply_symm_apply b⟩⟩
-    · rintro ⟨a, ha, rfl⟩
-      exact ha
-    · change ¬ g (e (e.symm b)) = 0
-      rw [e.apply_symm_apply]
-      exact hb
+    refine ⟨fun ⟨a, ha, h⟩ ↦ h ▸ ha, fun hb ↦ ⟨e.symm b, ?_, e.apply_symm_apply b⟩⟩
+    change ¬ g (e (e.symm b)) = 0
+    rwa [e.apply_symm_apply]
   let E : C₁ ≃+* C₂ := IsLocalization.ringEquivOfRingEquiv C₁ C₂ e hmap
   have hE : ∀ a, E (algebraMap A C₁ a) = algebraMap B C₂ (e a) := fun a ↦
     IsLocalization.ringEquivOfRingEquiv_eq hmap a
@@ -265,18 +264,14 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
     S.restrictAlong_eq g hg F' K Q hQ χ₂ hχ₂ hχ₂f _ (hx.map_ringEquiv E) β]
   refine S.flag_congr E x hx _ (hx.map_ringEquiv E) (fun _ ↦ rfl) F F' θ (fun c ↦ ?_) χ₁ hχ₁ χ₂ hχ₂
     (fun c ↦ ?_) _ _ hβ.symm
-  · have h : θ.toRingHom.comp (algebraMap C₁ F) = (algebraMap C₂ F').comp E.toRingHom := by
-      refine IsLocalization.ringHom_ext P.primeCompl (RingHom.ext fun a ↦ ?_)
-      change θ (algebraMap C₁ F (algebraMap A C₁ a)) = algebraMap C₂ F' (E (algebraMap A C₁ a))
-      rw [hE, ← IsScalarTower.algebraMap_apply A C₁ F, ← IsScalarTower.algebraMap_apply B C₂ F',
-        hθ]
-    exact DFunLike.congr_fun h c
-  · have h : χ₂.comp E.toRingHom = χ₁ := by
-      refine IsLocalization.ringHom_ext P.primeCompl (RingHom.ext fun a ↦ ?_)
-      change χ₂ (E (algebraMap A C₁ a)) = χ₁ (algebraMap A C₁ a)
-      rw [hE, hχ₂f, hχ₁f]
-      rfl
-    exact DFunLike.congr_fun h c
+  · refine localization_ringHom_apply_eq P.primeCompl (φ := θ.toRingHom.comp (algebraMap C₁ F))
+      (ψ := (algebraMap C₂ F').comp E.toRingHom) (fun a ↦ ?_) c
+    change θ (algebraMap C₁ F (algebraMap A C₁ a)) = algebraMap C₂ F' (E (algebraMap A C₁ a))
+    rw [hE, ← IsScalarTower.algebraMap_apply A C₁ F, ← IsScalarTower.algebraMap_apply B C₂ F', hθ]
+  · refine localization_ringHom_apply_eq P.primeCompl (φ := χ₂.comp E.toRingHom) (fun a ↦ ?_) c
+    change χ₂ (E (algebraMap A C₁ a)) = χ₁ (algebraMap A C₁ a)
+    rw [hE, hχ₂f, hχ₁f]
+    rfl
 
 /-! ### Splitting off the first divisor -/
 
@@ -290,7 +285,7 @@ theorem restrict_localization {A A' C C' F K : Type u} [CommRing A] [IsDomain A]
     (y : HeightOnePoint A) (f : A →+* A') (hker : RingHom.ker f = y.asIdeal)
     (z : HeightOnePoint C) (g : C →+* C') (hkg : RingHom.ker g = z.asIdeal)
     (hfg : ∀ a, algebraMap C' K (g (algebraMap A C a)) = algebraMap A' K (f a))
-    (α : S.unramifiedOn A F) (αC : S.unramifiedOn C F) (hα : αC.1 = α.1) :
+    (α : S.unramifiedOn A F) (αC : S.unramifiedOn C F) (hα : αC.val = α.val) :
     S.restrict z F g hkg K αC = S.restrict y F f hker K α :=
   (S.restrict_map y z f hker g hkg (algebraMap A C) (RingHom.id F)
     (IsScalarTower.algebraMap_apply A C F) (RingHom.id K) hfg α αC
@@ -385,7 +380,7 @@ theorem restrictAlong_mem {A B F K : Type u} [CommRing A] [IsRegularLocalRing A]
     have hθ : ∀ a, θ (algebraMap A F a) = algebraMap B K (e a) := fun a ↦
       IsFractionRing.ringEquivOfRingEquiv_algebraMap e a
     rw [S.restrictAlong_of_injective f hf F K hi θ.toRingHom hθ]
-    exact S.toUnramifiedTheory.map_mem_unramifiedOn e θ.toRingHom hθ α.2
+    exact S.toUnramifiedTheory.map_mem_unramifiedOn e θ.toRingHom hθ α.property
   · obtain ⟨π, hπf, hπ, _, _⟩ := exists_parameter_mem_ker f hf h0
     have hle : Ideal.span {π} ≤ RingHom.ker f := (Ideal.span_singleton_le_iff_mem _).2 hπf
     let h : A ⧸ Ideal.span {π} →+* B := Ideal.Quotient.lift _ f fun a ha ↦ hle ha
@@ -419,8 +414,8 @@ theorem restrictAlong_comp {A B C F F' K : Type u} [CommRing A] [IsRegularLocalR
     have hθ : ∀ a, θ (algebraMap A F a) = algebraMap B F' (e a) := fun a ↦
       IsFractionRing.ringEquivOfRingEquiv_algebraMap e a
     have h1 : (⟨S.restrictAlong f hf F F' α, S.restrictAlong_mem f hf α⟩ :
-        S.unramifiedOn B F') = ⟨S.map θ.toRingHom α.1,
-          S.toUnramifiedTheory.map_mem_unramifiedOn e θ.toRingHom hθ α.2⟩ :=
+        S.unramifiedOn B F') = ⟨S.map θ.toRingHom α.val,
+          S.toUnramifiedTheory.map_mem_unramifiedOn e θ.toRingHom hθ α.property⟩ :=
       Subtype.ext (S.restrictAlong_of_injective f hf F F' hi θ.toRingHom hθ α)
     rw [h1]
     exact S.restrictAlong_comp_equiv e g hg F F' K θ hθ _ α _ rfl

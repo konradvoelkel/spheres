@@ -50,8 +50,8 @@ theorem unramifiedSpecialization_map_of_ord_eq {F E : Type u} [Field F] [Field E
     (v : Valuation F ℤᵐ⁰) (w : Valuation E ℤᵐ⁰) [v.HasExtension w]
     (hv : ∃ t : Fˣ, v.ord (t : F) = 1) (hw : ∃ t : Eˣ, w.ord (t : E) = 1)
     (hord : ∀ r : F, w.ord (algebraMap F E r) = v.ord r) {n : ℤ} (α : T.unramified v n)
-    (hα : T.map (algebraMap F E) n α.1 ∈ T.unramified w n) :
-    T.unramifiedSpecialization w hw n ⟨T.map (algebraMap F E) n α.1, hα⟩ =
+    (hα : T.map (algebraMap F E) n α.val ∈ T.unramified w n) :
+    T.unramifiedSpecialization w hw n ⟨T.map (algebraMap F E) n α.val, hα⟩ =
       T.map (algebraMap (IsLocalRing.ResidueField v.valuationSubring)
         (IsLocalRing.ResidueField w.valuationSubring)) n
         (T.unramifiedSpecialization v hv n α) := by
@@ -63,7 +63,7 @@ theorem unramifiedSpecialization_map_of_ord_eq {F E : Type u} [Field F] [Field E
   rw [T.unramifiedSpecialization_eq w _ n s hs, T.unramifiedSpecialization_eq v _ n t ht,
     T.specialization_apply, T.specialization_apply]
   have h := T.residue_map_algebraMap v w t ht s hs (rfl : n + 1 = n + 1)
-    (T.bracket (rfl : n + 1 = n + 1) t α.1)
+    (T.bracket (rfl : n + 1 = n + 1) t α.val)
   rw [T.map_bracket, ← hsdef, Valuation.unitPartResidue_self,
     show w.ord (algebraMap F E (t : F)) = 1 from hs, Int.toNat_one, Finset.sum_range_one, pow_zero,
     T.act_one, T.act_one] at h
@@ -76,7 +76,7 @@ theorem specializationOfConstants_of_HA (hHA : T.HA) (n : ℤ) : T.Specializatio
   obtain ⟨t, ht⟩ := hv
   set φ : E →+* F := v.valuationSubring.subtype.comp ψ with hφdef
   have hφ : ∀ a : Eˣ, v.ord (φ a) = 0 := fun a ↦
-    Valuation.ord_eq_zero_of_forall_le_one v φ (fun r ↦ (ψ r).2) a
+    Valuation.ord_eq_zero_of_forall_le_one v φ (fun r ↦ (ψ r).property) a
   set f : RatFunc E →+* F := ratFuncEval v φ hφ ht one_pos with hf
   have hfC : f.comp RatFunc.C = φ := ratFuncEval_comp_C _ _ _ _ _
   obtain ⟨κf, hκ, hB⟩ := T.residue_map f (tAdic E) v (tUnit E) (ord_tAdic_X E) t ht 1 one_pos
@@ -107,17 +107,17 @@ theorem milnorWittResidueTheory_specializationCommutes (n : ℤ) :
   obtain ⟨s, hs⟩ := hw
   rw [milnorWittResidueTheory.unramifiedSpecialization_eq w _ n s hs,
     milnorWittResidueTheory.unramifiedSpecialization_eq v _ n t ht]
-  have hα0 : (show degree F n from α.1) ∈ milnorWittUnramified v n := fun t' ht' ↦
-    (morelResidue_eq_zero_iff v t' ht' _).1 (congrArg Subtype.val (α.2 t' ht'))
-  have hα1 : degreeMap (algebraMap F E) n (show degree F n from α.1) ∈
+  have hα0 : (show degree F n from α.val) ∈ milnorWittUnramified v n := fun t' ht' ↦
+    (morelResidue_eq_zero_iff v t' ht' _).1 (congrArg Subtype.val (α.property t' ht'))
+  have hα1 : degreeMap (algebraMap F E) n (show degree F n from α.val) ∈
       milnorWittUnramified w n := fun s' hs' ↦
     (morelResidue_eq_zero_iff w s' hs' _).1 (congrArg Subtype.val (hα s' hs'))
   refine Subtype.ext ?_
   refine (coe_milnorWittResidueTheory_specialization w s hs _ hα1).trans ?_
   refine Eq.trans ?_ (congrArg (MilnorWittK.map _)
     (coe_milnorWittResidueTheory_specialization v t ht _ hα0)).symm
-  have h : milnorWittTheta v t ht (Subtype.val (show degree F n from α.1)) =
-      SerreExt.C (milnorWittSpecialization v t ht (Subtype.val (show degree F n from α.1))) := by
+  have h : milnorWittTheta v t ht (Subtype.val (show degree F n from α.val)) =
+      SerreExt.C (milnorWittSpecialization v t ht (Subtype.val (show degree F n from α.val))) := by
     refine SerreExt.ext rfl ?_
     rw [SerreExt.snd_C, ← milnorWittResidue_apply]
     exact hα0 t ht
@@ -145,21 +145,21 @@ theorem milnorResidueTheory_specializationCommutes (n : ℤ) :
     milnorResidueTheory.unramifiedSpecialization_eq v _ n t ht]
   cases n with
   | negSucc m =>
-    have h0 : α.1 = 0 := Subtype.ext (AddSubgroup.mem_bot.1
-      (show milnorDegree F (Int.negSucc m) from α.1).2)
+    have h0 : α.val = 0 := Subtype.ext (AddSubgroup.mem_bot.1
+      (show milnorDegree F (Int.negSucc m) from α.val).property)
     obtain rfl : α = 0 := Subtype.ext h0
     have h1 : (⟨milnorResidueTheory.map (algebraMap F E) (Int.negSucc m)
-        (0 : milnorResidueTheory.unramified v (Int.negSucc m)).1, hα⟩ :
+        (0 : milnorResidueTheory.unramified v (Int.negSucc m)).val, hα⟩ :
         milnorResidueTheory.unramified w (Int.negSucc m)) = 0 := Subtype.ext (map_zero _)
     rw [h1]
     simp only [ZeroMemClass.coe_zero, map_zero]
   | ofNat m =>
     obtain ⟨a, ha⟩ := α
-    set b : MilnorK.degree F m := ⟨(show milnorDegree F (m : ℤ) from a).1,
-      (show milnorDegree F (m : ℤ) from a).2⟩ with hb
+    set b : MilnorK.degree F m := ⟨(show milnorDegree F (m : ℤ) from a).val,
+      (show milnorDegree F (m : ℤ) from a).property⟩ with hb
     have hbv : b ∈ milnorUnramified v m := (milnorResidueTheory_mem_unramified_iff v b).1 ha
     have hbw : MilnorK.map (algebraMap F E) (b : MilnorK F) ∈ MilnorK.degree E m :=
-      MilnorK.map_mem_degree _ b.2
+      MilnorK.map_mem_degree _ b.property
     set c : MilnorK.degree E m := ⟨_, hbw⟩ with hc
     have hcw : c ∈ milnorUnramified w m := (milnorResidueTheory_mem_unramified_iff w c).1 hα
     refine Subtype.ext ?_

@@ -33,6 +33,17 @@ one.
 Both apply (A4) to the local ring of `A` at a prime of height two (`exists_point_localization`).
 The base field is taken perfect so that these local rings, and the quotients `A'`, are again
 essentially smooth with a separable residue field.
+
+## Generality
+
+`restrict` is for any domain `A` with a point `y` of height one and any `UnramifiedDatum` over any
+field `k`. The consequences of (A4) (`restrict_mem_unramifiedOn`, `restrict_restrict_eq`) are for a
+perfect field `k` and a regular local ring `A` that is essentially of finite type over `k`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the proof of Lemma 1.12, p. 26; the axiom
+(A4), p. 25; Lemma 1.13.
 -/
 
 universe u
@@ -132,7 +143,7 @@ theorem restrict_map {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommR
     (hker₂ : RingHom.ker f₂ = y₂.asIdeal) (e : A₁ →+* A₂) (ε : F₁ →+* F₂)
     (hε : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) (ε' : K₁ →+* K₂)
     (hε' : ∀ a, algebraMap A₂' K₂ (f₂ (e a)) = ε' (algebraMap A₁' K₁ (f₁ a)))
-    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : α₂.1 = S.map ε α₁.1) :
+    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : α₂.val = S.map ε α₁.val) :
     S.restrict y₂ F₂ f₂ hker₂ K₂ α₂ = S.map ε' (S.restrict y₁ F₁ f₁ hker₁ K₁ α₁) :=
   S.evalAt_map y₁ F₁ _ _ y₂ _ _ e ε hε ε' hε' α₁ α₂ hα
 
@@ -168,7 +179,7 @@ theorem exists_point_localization {A A' F K : Type u} [CommRing A] [IsRegularLoc
     IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing e₀
   have hCK : ∀ s : q.asIdeal.primeCompl, IsUnit (algebraMap A' K s) := fun s ↦
     isUnit_iff_ne_zero.2 <| (map_ne_zero_iff _ (IsFractionRing.injective A' K)).2
-      fun h ↦ s.2 (h ▸ zero_mem _)
+      fun h ↦ s.property (h ▸ zero_mem _)
   let : Algebra C K := (IsLocalization.lift (M := q.asIdeal.primeCompl) hCK).toAlgebra
   have : IsScalarTower A' C K :=
     IsScalarTower.of_algebraMap_eq fun a ↦ (IsLocalization.lift_eq hCK a).symm
@@ -234,12 +245,14 @@ abbrev localizationAlgebra (P : Ideal A) [P.IsPrime] : Algebra (Localization.AtP
   IsLocalization.localizationAlgebraOfSubmonoidLe _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
 omit [IsRegularLocalRing A] in
+/-- `A → A_P → F` is a tower of algebras, for the local ring `A_P` of `A` at `P` in `F`. -/
 theorem localization_isScalarTower (P : Ideal A) [P.IsPrime] :
     letI := localizationAlgebra (F := F) P
     IsScalarTower A (Localization.AtPrime P) F :=
   IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
 omit [IsRegularLocalRing A] in
+/-- `F` is the fraction field of the local ring of `A` at `P`. -/
 theorem localization_isFractionRing (P : Ideal A) [P.IsPrime] :
     letI := localizationAlgebra (F := F) P
     IsFractionRing (Localization.AtPrime P) F :=
@@ -261,7 +274,7 @@ theorem specializeAt_localization {A F A' : Type u} [CommRing A] [IsDomain A] [F
     (e : A' →+* B ⧸ y₀.asIdeal) (he : ∀ a, e (f a) = Ideal.Quotient.mk _ (algebraMap A B a))
     (θ : K →+* y₀.ResidueField F)
     (hθ : ∀ a, θ (algebraMap A' K a) = algebraMap _ (y₀.ResidueField F) (e a))
-    (α : S.unramifiedOn A F) (αB : S.unramifiedOn B F) (hαB : αB.1 = α.1) :
+    (α : S.unramifiedOn A F) (αB : S.unramifiedOn B F) (hαB : αB.val = α.val) :
     S.specializeAt B F y₀ αB = S.map θ (S.restrict y F f hker K α) := by
   rw [S.specializeAt_eq_evalAt]
   refine S.evalAt_map y F _ _ y₀ _ _ (algebraMap A B) (RingHom.id F)
@@ -280,7 +293,7 @@ theorem restrict_mem_unramifiedOn (y : HeightOnePoint A) (f : A →+* A')
   obtain ⟨y₀, _, e, θ, hdim, he, hq, hθ⟩ := exists_point_localization (F := F) (K := K) y f hf
     hker q (Localization.AtPrime (q.asIdeal.comap f))
   let αB : S.unramifiedOn (Localization.AtPrime (q.asIdeal.comap f)) F :=
-    ⟨α.1, mem_unramifiedOn_localization S.toUnramifiedTheory (q.asIdeal.comap f) _ α.2⟩
+    ⟨α.val, mem_unramifiedOn_localization S.toUnramifiedTheory (q.asIdeal.comap f) _ α.property⟩
   have hm := (S.a4At_localization (F := F) (q.asIdeal.comap f) hdim).mem y₀ αB
   rw [S.specializeAt_localization y f hker K y₀ e he θ.toRingHom hθ α αB rfl] at hm
   -- `K ≅ κ(y₀)`, and the two valuations are equivalent
@@ -316,7 +329,7 @@ theorem restrict_restrict_eq_closed {A F A' C K L B : Type u} [CommRing A] [IsDo
     (hθ : ∀ a, θ (algebraMap A' K a) = algebraMap _ (y₀.ResidueField F) (e a))
     (χ : B →+* L) [IsLocalHom χ]
     (hχ : ∀ a, χ (algebraMap A B a) = algebraMap C L (g (f a)))
-    (α : S.unramifiedOn A F) (αB : S.unramifiedOn B F) (hαB : αB.1 = α.1)
+    (α : S.unramifiedOn A F) (αB : S.unramifiedOn B F) (hαB : αB.val = α.val)
     (hm : S.specializeAt B F y₀ αB ∈ S.unramified (y₀.closedValuation F))
     (hβ : S.restrict y F f hker K α ∈ S.unramifiedOn A' K) :
     S.restrict q K g hkg L ⟨_, hβ⟩ =
@@ -337,7 +350,8 @@ theorem exists_isLocalHom_localization {A L : Type*} [CommRing A] [Field L] {g :
     {P : Ideal A} [P.IsPrime] (hP : RingHom.ker g = P) :
     ∃ χ : Localization.AtPrime P →+* L, IsLocalHom χ ∧ ∀ a, χ (algebraMap A _ a) = g a := by
   subst hP
-  have hu : ∀ s : (RingHom.ker g).primeCompl, IsUnit (g s) := fun s ↦ isUnit_iff_ne_zero.2 s.2
+  have hu : ∀ s : (RingHom.ker g).primeCompl, IsUnit (g s) := fun s ↦
+    isUnit_iff_ne_zero.2 s.property
   refine ⟨IsLocalization.lift hu, ⟨fun b hb ↦ ?_⟩, IsLocalization.lift_eq hu⟩
   obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (RingHom.ker g).primeCompl b
   rw [IsLocalization.AtPrime.isUnit_mk'_iff _ (RingHom.ker g)]
@@ -383,7 +397,7 @@ theorem restrict_restrict_eq {A₀ A₁ C K₀ K₁ L : Type u} [CommRing A₀] 
     f₁ hf₁ hker₁ q₁ (Localization.AtPrime P)
   have h4 := S.a4At_localization (F := F) P hdim
   let αB : S.unramifiedOn (Localization.AtPrime P) F :=
-    ⟨α.1, mem_unramifiedOn_localization S.toUnramifiedTheory P _ α.2⟩
+    ⟨α.val, mem_unramifiedOn_localization S.toUnramifiedTheory P _ α.property⟩
   have hkerχ : RingHom.ker ((algebraMap C L).comp (g₀.comp f₀)) = P := by
     ext a
     rw [hP, Ideal.mem_comap, ← hkg₀, RingHom.mem_ker, RingHom.mem_ker]

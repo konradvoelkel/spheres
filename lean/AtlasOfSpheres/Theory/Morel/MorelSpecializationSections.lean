@@ -25,6 +25,17 @@ On sections:
 On the symbols of Milnor K-theory the value is the evaluation at the point
 (`valueAt_milnorSymbolSection` in `MorelSheafSmKTheory.lean`). The values at all points, and the
 restriction along every morphism of smooth schemes, are in `MorelSheafSm.lean`.
+
+## Generality
+
+Everything is for any `SpecializationTheory` and any scheme `X` with a point `y` whose local ring is
+a discrete valuation ring; no base field is used. The atlas applies it to Milnor and Milnor–Witt
+K-theory (`MorelSheafSm.lean`).
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, p. 26. The phrasing with
+points of a scheme is ours.
 -/
 
 universe u
@@ -52,10 +63,12 @@ variable {X : Scheme.{u}} {η y : X} (hy : IsDVRPoint X y) (h : η ⤳ y) (hne :
 def pointReduction : (generizationValuation hy h hne).valuationSubring →+* X.residueField y :=
   (valuationResidueFieldEquiv hy h hne).toRingHom.comp (IsLocalRing.residue _)
 
+/-- The reduction `pointReduction` is a local homomorphism. -/
 instance : IsLocalHom (pointReduction hy h hne) :=
   inferInstanceAs (IsLocalHom ((valuationResidueFieldEquiv hy h hne).toRingHom.comp
     (IsLocalRing.residue (generizationValuation hy h hne).valuationSubring)))
 
+/-- The reduction `𝒪_v → κ(y)` sends the image of a stalk element at `y` to its residue. -/
 theorem pointReduction_stalk (b : X.presheaf.stalk y) :
     pointReduction hy h hne (stalkToValuationSubring hy h hne b) = X.residue y b :=
   valuationResidueFieldEquiv_residue hy h hne b
@@ -129,7 +142,7 @@ variable {X Y Z : Scheme.{u}}
 def sectionAt (η : MinimalPoint X) {y : X} (hy : IsDVRPoint X y) (h : (η : X) ⤳ y)
     (hne : (η : X) ≠ y) :
     S.sections X →+ S.unramified (generizationValuation hy h hne) where
-  toFun α := ⟨α.1 η, α.2 η y hy h hne⟩
+  toFun α := ⟨α.val η, α.property η y hy h hne⟩
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -149,6 +162,7 @@ def specializeAtPoint (y : X) (hy : IsDVRPoint X y) :
     hy.exists_generization.choose_spec.2.2).comp
     (S.sectionAt ⟨_, hy.exists_generization.choose_spec.1⟩ hy _ _)
 
+/-- The specialization of a section at `y` is computed along any generization `η` of `y`. -/
 theorem specializeAtPoint_apply {y : X} (hy : IsDVRPoint X y) (η : MinimalPoint X)
     (h : (η : X) ⤳ y) (hne : (η : X) ≠ y) (α : S.sections X) :
     S.specializeAtPoint y hy α = S.specializationAt hy h hne (S.sectionAt η hy h hne α) := by
@@ -166,10 +180,12 @@ def valueAt (y : X) (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) :
       (S.sections X).subtype
   else S.specializeAtPoint y (hy.resolve_left h0)
 
+/-- At a point of codimension zero the value of a section is its member at that point. -/
 theorem valueAt_of_coheight_eq_zero {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)
-    (h0 : Order.coheight y = 0) (α : S.sections X) : S.valueAt y hy α = α.1 ⟨y, h0⟩ := by
+    (h0 : Order.coheight y = 0) (α : S.sections X) : S.valueAt y hy α = α.val ⟨y, h0⟩ := by
   simp [valueAt, h0]
 
+/-- At a point with a discrete valuation ring the value of a section is its specialization there. -/
 theorem valueAt_of_isDVRPoint {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)
     (hy' : IsDVRPoint X y) (α : S.sections X) :
     S.valueAt y hy α = S.specializeAtPoint y hy' α := by
@@ -179,9 +195,9 @@ theorem valueAt_of_isDVRPoint {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint 
 fields. -/
 theorem map_residueFieldCongr_apply (α : S.sections Y) {a b : Y} (e : a = b)
     (ha : Order.coheight a = 0) (hb : Order.coheight b = 0) :
-    S.map (Y.residueFieldCongr e).hom.hom (α.1 ⟨a, ha⟩) = α.1 ⟨b, hb⟩ := by
+    S.map (Y.residueFieldCongr e).hom.hom (α.val ⟨a, ha⟩) = α.val ⟨b, hb⟩ := by
   subst e
-  exact S.toUnramifiedTheory.map_id_apply (α.1 ⟨a, ha⟩)
+  exact S.toUnramifiedTheory.map_id_apply (α.val ⟨a, ha⟩)
 
 /-- **The value at a point commutes with the restriction** along a morphism that keeps the points
 of codimension at most one. -/
@@ -207,7 +223,7 @@ theorem valueAt_sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f) (y : X)
       rw [S.valueAt_of_isDVRPoint hy' hd',
         S.specializeAtPoint_apply hd' ⟨f η, hf.minimal η hη⟩ hfs hne']
       exact S.specializationAt_map_residueFieldMap hd h hne f hd' hne'
-        (α.2 ⟨f η, hf.minimal η hη⟩ (f y) hd' hfs hne') _
+        (α.property ⟨f η, hf.minimal η hη⟩ (f y) hd' hfs hne') _
 
 end Value
 

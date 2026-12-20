@@ -17,6 +17,16 @@ degree less than `d` and `Q ∤ Ḡ`.
   degree less than `d`, "from this it follows easily". The argument here is mine: if the leading
   coefficient of `P` is a unit, an induction on the order at `Q`; if not, the substitution
   `s = 1/(t - a)` with `P̄(ā) ≠ 0`, which makes it one.
+
+## Generality
+
+The statements are for any discrete valuation `v` of any field `F` with uniformizer `ϖ` and an
+infinite residue field `κ(v)`, and any ring map `ev` from `O[T]` to a field; no theory with residues
+is involved.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 2.28, p. 78.
 -/
 
 universe u
@@ -43,6 +53,7 @@ def lowUnits (ev : v.valuationSubring[X] →+* K) (ϖ : v.valuationSubring) (d :
 
 include hϖ
 
+/-- The constant `ϖ` is irreducible in `O[T]`. -/
 theorem irreducible_C_uniformizer : Irreducible (C ϖ : v.valuationSubring[X]) :=
   (prime_C_iff.2 (irreducible_of_ord_eq_one v hϖ).prime).irreducible
 
@@ -168,11 +179,14 @@ private theorem exists_eval_residue_ne_zero {g : (IsLocalRing.ResidueField v.val
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective b
   exact ⟨a, fun h ↦ hb (Multiset.mem_toFinset.2 (mem_roots'.2 ⟨hg, h⟩))⟩
 
+/-- **Lemma 2.28, the case `P̄ = Q R` with `Q ∤ R`**: the units `ev G` with `deg G < d` and `Q ∤ Ḡ`,
+together with `ev ϖ`, generate the units, for the point `Pm` below a primitive `P` of degree
+`d`. -/
 theorem case_two {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
-    (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0)
+    (hP : fracPoly v P = C c * Pm.val) (hprim : resPoly v P ≠ 0)
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
-    {R} (hPQ : resPoly v P = Q.1 * R) (hQR : ¬ Q.1 ∣ R) :
-    Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1) = ⊤ := by
+    {R} (hPQ : resPoly v P = Q.val * R) (hQR : ¬ Q.val ∣ R) :
+    Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.val) = ⊤ := by
   obtain ⟨w, ιw, hw⟩ := exists_isLift_point hϖ hP hprim hPQ hQR
   -- a point at which `P` is a unit
   obtain ⟨a, ha⟩ := exists_eval_residue_ne_zero hprim
@@ -187,20 +201,20 @@ theorem case_two {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
   · have h := (Q.residueHom_eq_zero_iff _).1 h
     rw [coe_mapRingHom, Polynomial.map_sub, map_X, Polynomial.map_C] at h
     rw [← IsRoot, ← dvd_iff_isRoot, hPQ]
-    exact (Q.2.2.dvd_symm (irreducible_X_sub_C _) h).mul_right R
+    exact (Q.property.2.dvd_symm (irreducible_X_sub_C _) h).mul_right R
 
 omit hϖ [Infinite (IsLocalRing.ResidueField v.valuationSubring)] in
 /-- A point of degree at least two is not a root of an element of `O`. -/
 private theorem eval_ne_zero_of_fracPoly {P : v.valuationSubring[X]} {Pm : MonicIrreducible F}
-    {c : F} (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0) (h2 : 2 ≤ Pm.1.natDegree)
+    {c : F} (hP : fracPoly v P = C c * Pm.val) (hprim : resPoly v P ≠ 0) (h2 : 2 ≤ Pm.val.natDegree)
     (a : v.valuationSubring) : P.eval a ≠ 0 := fun h ↦ by
   have h1 : (fracPoly v P).IsRoot (a : F) := by
     rw [IsRoot, coe_mapRingHom]
     change (P.map _).eval (algebraMap v.valuationSubring F a) = 0
     rw [eval_map_apply, h, map_zero]
   rw [hP, IsRoot, eval_mul, eval_C, mul_eq_zero] at h1
-  have h3 : Pm.1.natDegree = 1 := natDegree_eq_of_degree_eq_some (by
-    simpa using degree_eq_one_of_irreducible_of_root Pm.2.2
+  have h3 : Pm.val.natDegree = 1 := natDegree_eq_of_degree_eq_some (by
+    simpa using degree_eq_one_of_irreducible_of_root Pm.property.2
       (h1.resolve_left (leading_ne_zero hP hprim)))
   omega
 
@@ -230,41 +244,41 @@ omit hϖ [Infinite (IsLocalRing.ResidueField v.valuationSubring)] in
 private theorem exists_mul_pointEv_C_eq {Pm : MonicIrreducible F}
     (z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ) :
     ∃ (a : v.valuationSubring[X]) (x : v.valuationSubring), a ≠ 0 ∧ x ≠ 0 ∧
-      a.natDegree < Pm.1.natDegree ∧
+      a.natDegree < Pm.val.natDegree ∧
       (z : IsLocalRing.ResidueField Pm.valuation.valuationSubring) * pointEv v Pm (C x) =
         pointEv v Pm a := by
   obtain ⟨f, hf⟩ := Pm.residueHom_surjective (z : IsLocalRing.ResidueField _)
-  have hfr : Pm.residueHom (f % Pm.1) = z := by
-    have h := congrArg Pm.residueHom (EuclideanDomain.mod_add_div f Pm.1)
-    rwa [map_add, map_mul _ Pm.1, (Pm.residueHom_eq_zero_iff (Pm : F[X])).2 dvd_rfl, zero_mul,
+  have hfr : Pm.residueHom (f % Pm.val) = z := by
+    have h := congrArg Pm.residueHom (EuclideanDomain.mod_add_div f Pm.val)
+    rwa [map_add, map_mul _ Pm.val, (Pm.residueHom_eq_zero_iff (Pm : F[X])).2 dvd_rfl, zero_mul,
       add_zero, hf] at h
-  have hf0 : f % Pm.1 ≠ 0 := fun h ↦ z.ne_zero (by rw [← hfr, h, map_zero])
-  obtain ⟨a, x, hx, ha⟩ := exists_fracPoly_eq (v := v) (f % Pm.1)
+  have hf0 : f % Pm.val ≠ 0 := fun h ↦ z.ne_zero (by rw [← hfr, h, map_zero])
+  obtain ⟨a, x, hx, ha⟩ := exists_fracPoly_eq (v := v) (f % Pm.val)
   refine ⟨a, x, fun h ↦ mul_ne_zero (C_ne_zero.2 hx) hf0 (by rw [← ha, h, map_zero]),
     fun h ↦ hx (by rw [h]; rfl), ?_, ?_⟩
   · have h1 := congrArg natDegree ha
     rw [natDegree_C_mul hx, coe_mapRingHom,
       natDegree_map_eq_of_injective (IsFractionRing.injective _ F)] at h1
-    exact h1 ▸ natDegree_lt_natDegree hf0 (degree_mod_lt f Pm.2.2.ne_zero)
+    exact h1 ▸ natDegree_lt_natDegree hf0 (degree_mod_lt f Pm.property.2.ne_zero)
   · change _ * Pm.residueHom (fracPoly v (C x)) = Pm.residueHom (fracPoly v a)
     rw [ha, fracPoly_C, map_mul, mul_comm, hfr]
 
 /-- **Lemma 2.28.** `(F[T]/P)ˣ` is generated by `ϖ` and the `G(t)` with `G ∈ O[T]`,
 `deg G < deg P` and `Q ∤ Ḡ`. -/
 theorem closure_lowUnits_eq_top {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
-    (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0)
+    (hP : fracPoly v P = C c * Pm.val) (hprim : resPoly v P ≠ 0)
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
-    (hcase : ¬ Q.1 ∣ resPoly v P ∨ ∃ R, resPoly v P = Q.1 * R ∧ ¬ Q.1 ∣ R) :
-    Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1) = ⊤ := by
+    (hcase : ¬ Q.val ∣ resPoly v P ∨ ∃ R, resPoly v P = Q.val * R ∧ ¬ Q.val ∣ R) :
+    Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.val) = ⊤ := by
   rcases hcase with hQP | ⟨R, hPQ, hQR⟩
   swap
   · exact case_two hϖ hP hprim Q hPQ hQR
-  set Γ := Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.1)
-  have hPm : P.natDegree = Pm.1.natDegree := natDegree_eq_of_fracPoly hP hprim
+  set Γ := Subgroup.closure (lowUnits (pointEv v Pm) ϖ P.natDegree Q.val)
+  have hPm : P.natDegree = Pm.val.natDegree := natDegree_eq_of_fracPoly hP hprim
   have hd : 0 < P.natDegree := hPm ▸ Pm.natDegree_pos
   have hne : ∀ G : v.valuationSubring[X], G ≠ 0 → G.natDegree < P.natDegree →
       pointEv v Pm G ≠ 0 := fun G hG hGd ↦ pointEv_ne_zero_of_natDegree_lt hG (hPm ▸ hGd)
-  have hΓ : ∀ G : v.valuationSubring[X], G.natDegree < P.natDegree → ¬ Q.1 ∣ resPoly v G →
+  have hΓ : ∀ G : v.valuationSubring[X], G.natDegree < P.natDegree → ¬ Q.val ∣ resPoly v G →
       ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
         (z : _) = pointEv v Pm G → z ∈ Γ :=
     fun G h1 h2 z hz ↦ Subgroup.subset_closure (Or.inl ⟨G, h1, h2, hz⟩)
@@ -283,7 +297,7 @@ theorem closure_lowUnits_eq_top {P : v.valuationSubring[X]} {Pm : MonicIrreducib
       ∀ z : (IsLocalRing.ResidueField Pm.valuation.valuationSubring)ˣ,
         (z : _) = pointEv v Pm G → z ∈ Γ := by
     intro G h0 hGd z hz
-    by_cases hdvd : Q.1 ∣ resPoly v G
+    by_cases hdvd : Q.val ∣ resPoly v G
     swap
     · exact hΓ G hGd hdvd z hz
     have hd2 : 2 ≤ P.natDegree := by
@@ -295,10 +309,10 @@ theorem closure_lowUnits_eq_top {P : v.valuationSubring[X]} {Pm : MonicIrreducib
     have hX : (X - C a : v.valuationSubring[X]).natDegree < P.natDegree := by
       rwa [natDegree_X_sub_C]
     -- `Q` divides `Ḡ` but not `P̄`, so it divides neither factor
-    have hnd : ¬ Q.1 ∣ resPoly v (X - C a) * resPoly v H := by
+    have hnd : ¬ Q.val ∣ resPoly v (X - C a) * resPoly v H := by
       rwa [← map_mul, hmul, map_add, map_mul, dvd_add_left (dvd_mul_of_dvd_right hdvd _)]
-    have h1 : ¬ Q.1 ∣ resPoly v (X - C a) := fun h ↦ hnd (dvd_mul_of_dvd_left h _)
-    have h2 : ¬ Q.1 ∣ resPoly v H := fun h ↦ hnd (dvd_mul_of_dvd_right h _)
+    have h1 : ¬ Q.val ∣ resPoly v (X - C a) := fun h ↦ hnd (dvd_mul_of_dvd_left h _)
+    have h2 : ¬ Q.val ∣ resPoly v H := fun h ↦ hnd (dvd_mul_of_dvd_right h _)
     have hXev := hne _ (X_sub_C_ne_zero a) hX
     have hHev := hne H (fun h ↦ h2 (by rw [h, map_zero]; exact dvd_zero _)) hHd
     have hxev := hne _ (C_ne_zero.2 hx0) (by rwa [natDegree_C])

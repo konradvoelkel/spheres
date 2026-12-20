@@ -44,6 +44,18 @@ ramification index one. (B5) itself is proved by Morel with (B4) and the present
   build the coefficient field over an imperfect `k₀`.
 
 Lemma 1.45 (2), the invariance of `H²_z` under étale maps, is not formalized.
+
+## Generality
+
+`a4_of_B5` is for every field `k₀` and a `ResidueTheory` with (HA). `a4At_of_B5At` is for a regular
+local ring `A` of dimension two over `k₀` with a separably generated residue field, and an
+essentially étale extension of `A` that contains its residue field.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46, pp. 56–59; Lemmas 1.43,
+1.45 and 1.47 and Remark 1.17 are named here, but their pages were not recorded, so without a
+locator.
 -/
 
 universe u
@@ -277,13 +289,13 @@ theorem unramifiedSpecialization_mem_of_B5At [UniqueFactorizationMonoid A]
     (hB : T.B5At A F) (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)] (n : ℤ)
     (α : (T.unramifiedTheory n).unramifiedOn A F) :
     T.unramifiedSpecialization (y.valuation F) (y.exists_ord_eq_one F) n
-        ⟨α.1, ((T.unramifiedTheory n).mem_unramifiedOn_iff α.1).1 α.2 y⟩ ∈
+        ⟨α.val, ((T.unramifiedTheory n).mem_unramifiedOn_iff α.val).1 α.property y⟩ ∈
       T.unramified (y.closedValuation F) n := by
   obtain ⟨π, -, hπ⟩ := y.exists_prime_asIdeal_eq_span
   refine (hB y π hπ (rfl : n + 1 = n + 1)).le
-    ⟨T.bracket rfl (y.unit F π hπ) α.1, T.bracket_mem_unramifiedAway y hπ rfl α.2, ?_⟩
+    ⟨T.bracket rfl (y.unit F π hπ) α.val, T.bracket_mem_unramifiedAway y hπ rfl α.property, ?_⟩
   exact (T.unramifiedSpecialization_eq (y.valuation F) _ n _ (y.ord_unit F π hπ)
-    ⟨α.1, ((T.unramifiedTheory n).mem_unramifiedOn_iff α.1).1 α.2 y⟩).symm
+    ⟨α.val, ((T.unramifiedTheory n).mem_unramifiedOn_iff α.val).1 α.property y⟩).symm
 
 /-- The generator of the closed point of the divisor `A ⧸ (π₀)`, for `𝔪_A = (π₀, π₁)`. -/
 theorem asIdeal_closed_quotient [IsLocalRing A] (y : HeightOnePoint A)
@@ -443,7 +455,6 @@ def closedValue (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal
     (((T.specializationTheory n h₁ h₂).specializeClosed A F y).comp
       (((T.specializationTheory n h₁ h₂).specializeAt A F y).codRestrict _ hm))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The value of a constant class** (by (A3) (ii), twice): for `ψ : K →+* A` and `b ∈ M(K)`,
 the value of `b` along every divisor is the image of `b` under `K → κ(A)`. -/
 theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
@@ -477,9 +488,60 @@ theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸
 
 end Value
 
-set_option backward.isDefEq.respectTransparency.types false in
+/-- **(A4) (ii) for two transversal divisors of a ring that contains its residue field.**
+
+Proof: subtract the constant class with the same value along `y`; then the value along `y`
+vanishes, so the value along `y'` vanishes by `closedSpecialization_eq_zero`. -/
+theorem closedValue_eq_of_transversal [IsLocalRing A] [IsRegularLocalRing A]
+    (hB : T.B5At A F) (hdim : ringKrullDim A = 2) (n : ℤ) (h₁ : T.SpecializationCommutes n)
+    (h₂ : T.SpecializationOfConstants n) {K : Type u} [Field K] (ψ : K →+* A)
+    (hψ : Function.Bijective ((IsLocalRing.residue A).comp ψ))
+    (hm : ∀ (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
+      (α : (T.specializationTheory n h₁ h₂).unramifiedOn A F),
+      (T.specializationTheory n h₁ h₂).specializeAt A F y α ∈
+        (T.specializationTheory n h₁ h₂).unramified (y.closedValuation F))
+    (y y' : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
+    [IsDiscreteValuationRing (A ⧸ y'.asIdeal)] {π π' : A} (hπ : y.asIdeal = Ideal.span {π})
+    (hπ' : y'.asIdeal = Ideal.span {π'}) (htr : Ideal.span {π, π'} = maximalIdeal A)
+    (α : (T.specializationTheory n h₁ h₂).unramifiedOn A F) :
+    T.closedValue A F n h₁ h₂ y (hm y) α = T.closedValue A F n h₁ h₂ y' (hm y') α := by
+  let S := T.specializationTheory n h₁ h₂
+  -- subtract the constant class with the same value along `y`
+  let e : K ≃+* ResidueField A := RingEquiv.ofBijective _ hψ
+  set a := T.closedValue A F n h₁ h₂ y (hm y) α with ha
+  set b : T.obj K n := T.map e.symm.toRingHom n a with hbdef
+  have hb : T.map ((algebraMap A F).comp ψ) n b ∈ (T.unramifiedTheory n).unramifiedOn A F := by
+    refine ((T.unramifiedTheory n).mem_unramifiedOn_iff _).2 fun z ↦ ?_
+    refine (T.unramifiedTheory n).map_mem_of_ord_eq_zero _ _ (fun u ↦ ?_) b
+    exact z.ord_algebraMap_eq_zero F fun h ↦
+      z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h (u.isUnit.map ψ))
+  have hconst : ∀ (z : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ z.asIdeal)],
+      T.closedValue A F n h₁ h₂ z (hm z) ⟨_, hb⟩ = a := fun z _ ↦ by
+    rw [T.closedValue_const n h₁ h₂ z (hm z) ψ b hb, hbdef, T.map_map,
+      show ((IsLocalRing.residue A).comp ψ).comp e.symm.toRingHom = RingHom.id _ from
+        e.toRingHom_comp_symm_toRingHom, T.map_id_apply]
+  set β : S.unramifiedOn A F := α - ⟨_, hb⟩ with hβdef
+  have hmem : ∀ (z : HeightOnePoint A), β.val ∈ T.unramified (z.valuation F) n := fun z ↦
+    ((T.unramifiedTheory n).mem_unramifiedOn_iff _).1 β.property z
+  -- the value along `z` vanishes exactly when `s_z (s_z β)` does
+  have hiff : ∀ (z : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ z.asIdeal)],
+      T.closedValue A F n h₁ h₂ z (hm z) β = 0 ↔
+        S.specializeClosed A F z ⟨S.specializeAt A F z β, hm z β⟩ = 0 := fun z _ ↦
+    map_eq_zero_iff (T.map (z.closedResidueEquiv F).symm.toRingHom n)
+      (T.map_injective_of_bijective _ (z.closedResidueEquiv F).symm.bijective n)
+  have h0 : T.closedValue A F n h₁ h₂ y (hm y) β = 0 := by
+    rw [hβdef, map_sub, hconst y, ha, sub_self]
+  have h1 : T.closedValue A F n h₁ h₂ y' (hm y') β = 0 :=
+    (hiff y').2 (T.closedSpecialization_eq_zero hB hdim y y' hπ hπ' htr β.val β.property (hmem y)
+      (hmem y') (hm y β) (hm y' β) ((hiff y).1 h0))
+  rw [hβdef, map_sub, hconst y', sub_eq_zero] at h1
+  exact h1.symm
+
 /-- **(A4) (ii) for a ring that contains its residue field** (with Lemma 1.47): the value at the
-closed point does not depend on the divisor. -/
+closed point does not depend on the divisor.
+
+Proof: two divisors are both transversal to a third one (`exists_common_transversal`), and
+`closedValue_eq_of_transversal` applies twice. -/
 theorem closedSpecialization_eq_of_coefficientField [IsLocalRing A] [IsRegularLocalRing A]
     (hB : T.B5At A F) (hdim : ringKrullDim A = 2) (n : ℤ) (h₁ : T.SpecializationCommutes n)
     (h₂ : T.SpecializationOfConstants n) {K : Type u} [Field K] (ψ : K →+* A)
@@ -492,49 +554,12 @@ theorem closedSpecialization_eq_of_coefficientField [IsLocalRing A] [IsRegularLo
     [IsDiscreteValuationRing (A ⧸ y₁.asIdeal)]
     (α : (T.specializationTheory n h₁ h₂).unramifiedOn A F) :
     T.closedValue A F n h₁ h₂ y₀ (hm y₀) α = T.closedValue A F n h₁ h₂ y₁ (hm y₁) α := by
-  let S := T.specializationTheory n h₁ h₂
-  -- transversal divisors
-  have key : ∀ (y y' : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
-      [IsDiscreteValuationRing (A ⧸ y'.asIdeal)] {π π' : A} (_ : y.asIdeal = Ideal.span {π})
-      (_ : y'.asIdeal = Ideal.span {π'}) (_ : Ideal.span {π, π'} = maximalIdeal A),
-      T.closedValue A F n h₁ h₂ y (hm y) α = T.closedValue A F n h₁ h₂ y' (hm y') α := by
-    intro y y' _ _ π π' hπ hπ' htr
-    -- subtract the constant class with the same value along `y`
-    let e : K ≃+* ResidueField A := RingEquiv.ofBijective _ hψ
-    set a := T.closedValue A F n h₁ h₂ y (hm y) α with ha
-    set b : T.obj K n := T.map e.symm.toRingHom n a with hbdef
-    have hb : T.map ((algebraMap A F).comp ψ) n b ∈ (T.unramifiedTheory n).unramifiedOn A F := by
-      refine ((T.unramifiedTheory n).mem_unramifiedOn_iff _).2 fun z ↦ ?_
-      refine (T.unramifiedTheory n).map_mem_of_ord_eq_zero _ _ (fun u ↦ ?_) b
-      exact z.ord_algebraMap_eq_zero F fun h ↦
-        z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h (u.isUnit.map ψ))
-    have hconst : ∀ (z : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ z.asIdeal)],
-        T.closedValue A F n h₁ h₂ z (hm z) ⟨_, hb⟩ = a := fun z _ ↦ by
-      rw [T.closedValue_const n h₁ h₂ z (hm z) ψ b hb, hbdef, T.map_map,
-        show ((IsLocalRing.residue A).comp ψ).comp e.symm.toRingHom = RingHom.id _ from
-          e.toRingHom_comp_symm_toRingHom, T.map_id_apply]
-    set β : S.unramifiedOn A F := α - ⟨_, hb⟩ with hβdef
-    have hmem : ∀ (z : HeightOnePoint A), β.1 ∈ T.unramified (z.valuation F) n := fun z ↦
-      ((T.unramifiedTheory n).mem_unramifiedOn_iff _).1 β.2 z
-    -- the value along `z` vanishes exactly when `s_z (s_z β)` does
-    have hiff : ∀ (z : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ z.asIdeal)],
-        T.closedValue A F n h₁ h₂ z (hm z) β = 0 ↔
-          S.specializeClosed A F z ⟨S.specializeAt A F z β, hm z β⟩ = 0 := fun z _ ↦
-      map_eq_zero_iff (T.map (z.closedResidueEquiv F).symm.toRingHom n)
-        (T.map_injective_of_bijective _ (z.closedResidueEquiv F).symm.bijective n)
-    have h0 : T.closedValue A F n h₁ h₂ y (hm y) β = 0 := by
-      rw [hβdef, map_sub, hconst y, ha, sub_self]
-    have h1 : T.closedValue A F n h₁ h₂ y' (hm y') β = 0 :=
-      (hiff y').2 (T.closedSpecialization_eq_zero hB hdim y y' hπ hπ' htr β.1 β.2 (hmem y)
-        (hmem y') (hm y β) (hm y' β) ((hiff y).1 h0))
-    rw [hβdef, map_sub, hconst y', sub_eq_zero] at h1
-    exact h1.symm
-  -- two arbitrary divisors, through a third one
   obtain ⟨π₀, -, hπ₀⟩ := y₀.exists_prime_asIdeal_eq_span
   obtain ⟨π₁, -, hπ₁⟩ := y₁.exists_prime_asIdeal_eq_span
   obtain ⟨c, hc₀, hc₁⟩ := exists_common_transversal y₀ y₁ hπ₀ hπ₁
   obtain ⟨y₂, hy₂, _⟩ := exists_heightOnePoint_of_transversal hdim hc₀
-  exact (key y₀ y₂ hπ₀ hy₂ hc₀).trans (key y₁ y₂ hπ₁ hy₂ hc₁).symm
+  exact (T.closedValue_eq_of_transversal hB hdim n h₁ h₂ ψ hψ hm y₀ y₂ hπ₀ hy₂ hc₀ α).trans
+    (T.closedValue_eq_of_transversal hB hdim n h₁ h₂ ψ hψ hm y₁ y₂ hπ₁ hy₂ hc₁ α).symm
 
 /-! ### Descent along an essentially étale extension, and (A4) -/
 
@@ -568,8 +593,8 @@ theorem a4At_of_B5At (n : ℤ) (h₁ : T.SpecializationCommutes n)
     ((IsFractionRing.injective C.ring F').comp hinj)
   have hφ : ∀ a, φ (algebraMap A F a) = algebraMap C.ring F' (algebraMap A C.ring a) :=
     fun a ↦ IsFractionRing.lift_algebraMap _ a
-  have hα' : S.map φ α.1 ∈ S.unramifiedOn C.ring F' :=
-    S.toUnramifiedTheory.map_mem_unramifiedOn_of_flat φ hφ α.2
+  have hα' : S.map φ α.val ∈ S.unramifiedOn C.ring F' :=
+    S.toUnramifiedTheory.map_mem_unramifiedOn_of_flat φ hφ α.property
   set α' : S.unramifiedOn C.ring F' := ⟨_, hα'⟩ with hαdef
   -- the residue field
   let e : ResidueField A →+* ResidueField C.ring := ResidueField.map (algebraMap A C.ring)

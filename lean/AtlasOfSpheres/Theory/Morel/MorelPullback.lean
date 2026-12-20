@@ -27,6 +27,16 @@ a local homomorphism `φ : A → B` of regular local rings essentially of finite
 
 The two lemmas the last two are used for in `MorelSheafSm.lean` are ours; Morel states the
 functoriality with a diagram of closed immersions and smooth projections (p. 29).
+
+## Generality
+
+For a perfect field `k` and a local `k`-algebra homomorphism `φ : A → B` of regular local rings that
+are essentially of finite type over `k`, with `A` and `B` domains. The graph ring `GraphRing φ` is
+defined for any `k`-algebra `A` and any regular local `k`-algebra `B`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, pp. 28–29.
 -/
 
 universe u
@@ -98,7 +108,7 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     ∀ {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalRing C] [Algebra k C]
     [Algebra.EssFiniteType k C] (z : Fin n → C) (hz : IsRegularParameters z) (F : Type u)
     [Field F] [Algebra C F] [IsFractionRing C F] (χ : C →+* L) (hχ : Function.Surjective χ)
-    (ψ : F₀ →+* C) (β : S.unramifiedOn C F) (_ : β.1 = S.map ((algebraMap C F).comp ψ) α₀),
+    (ψ : F₀ →+* C) (β : S.unramifiedOn C F) (_ : β.val = S.map ((algebraMap C F).comp ψ) α₀),
     S.flag z hz F χ hχ β = S.map (χ.comp ψ) α₀ := by
   induction n with
   | zero =>
@@ -128,12 +138,35 @@ theorem exists_flag_zero_eq {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoc
     (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K]
     (χ : A →+* K) (hχ : Function.Surjective χ) :
     ∃ e : A ≃+* F, (∀ a, e a = algebraMap A F a) ∧ ∀ α : S.unramifiedOn A F,
-      S.flag x hx F χ hχ α = S.map (χ.comp e.symm.toRingHom) α.1 := by
+      S.flag x hx F χ hχ α = S.map (χ.comp e.symm.toRingHom) α.val := by
   have hF : Function.Surjective (algebraMap A F) :=
     IsFractionRing.surjective_iff_isField.2 hx.isField
   refine ⟨RingEquiv.ofBijective (algebraMap A F) ⟨IsFractionRing.injective A F, hF⟩,
     fun _ ↦ rfl, fun α ↦ ?_⟩
   simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
+
+/-- `flag_map` for the empty system of `A`: then `A` is a field, its flag is the map along
+`A ≅ Frac A → K`, and the class pulled back to `C` is constant. -/
+theorem flag_map_zero {A C : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] [CommRing C] [IsDomain C] [IsRegularLocalRing C]
+    [Algebra k C] [Algebra.EssFiniteType k C] (φ : A →+* C) {n : ℕ} (x : Fin 0 → A)
+    (hx : IsRegularParameters x) (z : Fin n → C) (hz : IsRegularParameters z) (F E : Type u)
+    [Field F] [Algebra A F] [IsFractionRing A F] [Field E] [Algebra C E] [IsFractionRing C E]
+    (φF : F →+* E) (hφF : ∀ a, φF (algebraMap A F a) = algebraMap C E (φ a)) {K L : Type u}
+    [Field K] [Field L] (χ : A →+* K) (hχ : Function.Surjective χ) (χC : C →+* L)
+    (hχC : Function.Surjective χC) (j : K →+* L) (hj : ∀ a, χC (φ a) = j (χ a))
+    (α : S.unramifiedOn A F) (β : S.unramifiedOn C E) (hβ : β.val = S.map φF α.val) :
+    S.flag z hz E χC hχC β = S.map j (S.flag x hx F χ hχ α) := by
+  obtain ⟨e, he, hR⟩ := S.exists_flag_zero_eq x hx F χ hχ
+  rw [hR, S.toUnramifiedTheory.map_map,
+    S.flag_constant α.val z hz E χC hχC (φ.comp e.symm.toRingHom) β ?_]
+  · refine congrArg (fun f ↦ S.map f α.val) (RingHom.ext fun w ↦ ?_)
+    exact hj (e.symm w)
+  · rw [hβ]
+    refine congrArg (fun f ↦ S.map f α.val) (RingHom.ext fun w ↦ ?_)
+    obtain ⟨a, rfl⟩ := e.surjective w
+    rw [he, hφF, ← he]
+    exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
 
 /-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
@@ -147,22 +180,13 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
     (_ : ∀ a, φF (algebraMap A F a) = algebraMap C E (φ a)) {K L : Type u} [Field K] [Field L]
     (χ : A →+* K) (hχ : Function.Surjective χ) (χC : C →+* L) (hχC : Function.Surjective χC)
     (j : K →+* L) (_ : ∀ a, χC (φ a) = j (χ a)) (α : S.unramifiedOn A F)
-    (β : S.unramifiedOn C E) (_ : β.1 = S.map φF α.1),
+    (β : S.unramifiedOn C E) (_ : β.val = S.map φF α.val),
     S.flag z hz E χC hχC β = S.map j (S.flag x hx F χ hχ α) := by
   induction d with
   | zero =>
-    intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
+    intro A C _ _ _ _ _ _ _ _ _ _ φ n _ x hx z hz _ F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
       j hj α β hβ
-    obtain ⟨e, he, hR⟩ := S.exists_flag_zero_eq x hx F χ hχ
-    rw [hR, S.toUnramifiedTheory.map_map,
-      S.flag_constant α.1 z hz E χC hχC (φ.comp e.symm.toRingHom) β ?_]
-    · refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
-      exact hj (e.symm w)
-    · rw [hβ]
-      refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
-      obtain ⟨a, rfl⟩ := e.surjective w
-      rw [he, hφF, ← he]
-      exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
+    exact S.flag_map_zero φ x hx z hz F E φF hφF χ hχ χC hχC j hj α β hβ
   | succ d ih =>
     intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
       j hj α β hβ
@@ -240,6 +264,7 @@ theorem isRegularLocalRing_closedFibre (A C : Type u) [CommRing A] [IsLocalRing 
   have : Algebra.EssFiniteType K (C ⧸ I) := Algebra.EssFiniteType.of_comp A K _
   exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := K)
 
+/-- The range of `Fin.append x y` is the union of the ranges of `x` and `y`. -/
 private theorem range_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fin n → α) :
     Set.range (Fin.append x y) = Set.range x ∪ Set.range y := by
   rw [← Set.Sum.elim_range, ← Fin.append_comp_sumElim]
@@ -304,7 +329,7 @@ theorem restrictAlong_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [I
     {K L : Type u} [Field K] [Field L] (χ : A →+* K) (hχ : Function.Surjective χ)
     (χC : C →+* L) (hχC : Function.Surjective χC) (j : K →+* L)
     (hj : ∀ a, χC (algebraMap A C a) = j (χ a)) (α : S.unramifiedOn A F)
-    (β : S.unramifiedOn C E) (hβ : β.1 = S.map φF α.1) :
+    (β : S.unramifiedOn C E) (hβ : β.val = S.map φF α.val) :
     S.restrictAlong χC hχC E L β = S.map j (S.restrictAlong χ hχ F K α) := by
   obtain ⟨d, x, hx⟩ := exists_isRegularParameters A
   obtain ⟨n, h, z, hz, hzx⟩ := exists_parameters_of_flat (C := C) hx
@@ -334,6 +359,7 @@ def graphMul : A ⊗[k] B →ₐ[k] B :=
 def graphPrime : Ideal (A ⊗[k] B) :=
   (maximalIdeal B).comap (graphMul φ).toRingHom
 
+/-- The prime of `A ⊗[k] B` at the graph is prime. -/
 instance : (graphPrime φ).IsPrime :=
   Ideal.IsPrime.comap _
 
@@ -343,17 +369,20 @@ abbrev GraphRing : Type u := Localization.AtPrime (graphPrime φ)
 /-- The map from the local ring of the graph onto `B`. -/
 def graphMap : GraphRing φ →+* B :=
   IsLocalization.lift (M := (graphPrime φ).primeCompl) (g := (graphMul φ).toRingHom) fun s ↦
-    notMem_maximalIdeal.1 s.2
+    notMem_maximalIdeal.1 s.property
 
+/-- `graphMap` sends the image of `t ∈ A ⊗[k] B` in the local ring of the graph to `graphMul t`. -/
 theorem graphMap_algebraMap (t : A ⊗[k] B) :
     graphMap φ (algebraMap (A ⊗[k] B) (GraphRing φ) t) = graphMul φ t :=
   IsLocalization.lift_eq _ t
 
+/-- The map from the local ring of the graph to `B` is surjective. -/
 theorem graphMap_surjective : Function.Surjective (graphMap φ) := fun b ↦
   ⟨algebraMap (A ⊗[k] B) (GraphRing φ) (1 ⊗ₜ b), by
     rw [graphMap_algebraMap]
     simp [graphMul]⟩
 
+/-- On `A`, the map from the local ring of the graph to `B` is `φ`. -/
 theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing φ) a) = φ a := by
   rw [IsScalarTower.algebraMap_apply A (A ⊗[k] B) (GraphRing φ), graphMap_algebraMap]
   change graphMul φ (a ⊗ₜ 1) = φ a
@@ -362,22 +391,29 @@ theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing 
 variable [PerfectField k] [IsRegularLocalRing A] [IsDomain A] [Algebra.EssFiniteType k A]
   [IsDomain B] [Algebra.EssFiniteType k B]
 
+/-- `A ⊗[k] B` is essentially of finite type over `k`. -/
 instance : Algebra.EssFiniteType k (A ⊗[k] B) := Algebra.EssFiniteType.comp k A _
 
+/-- `A ⊗[k] B` is noetherian. -/
 instance : IsNoetherianRing (A ⊗[k] B) := Algebra.EssFiniteType.isNoetherianRing k _
 
+/-- The local ring of the graph is essentially of finite type over `k`. -/
 instance : Algebra.EssFiniteType k (GraphRing φ) := Algebra.EssFiniteType.comp k (A ⊗[k] B) _
 
+/-- The local ring of the graph is flat over `A`. -/
 instance : Module.Flat A (GraphRing φ) := Module.Flat.trans A (A ⊗[k] B) _
 
+/-- The local ring of the graph is formally smooth over `A`. -/
 instance : Algebra.FormallySmooth A (GraphRing φ) := by
   have := formallySmooth_of_perfectField k B
   have : Algebra.FormallySmooth (A ⊗[k] B) (GraphRing φ) :=
     Algebra.FormallySmooth.of_isLocalization (graphPrime φ).primeCompl
   exact Algebra.FormallySmooth.comp A (A ⊗[k] B) _
 
+/-- The local ring of the graph is essentially of finite type over `A`. -/
 instance : Algebra.EssFiniteType A (GraphRing φ) := Algebra.EssFiniteType.comp A (A ⊗[k] B) _
 
+/-- The local ring of the graph is a regular local ring. -/
 instance : IsRegularLocalRing (GraphRing φ) := by
   have := formallySmooth_of_perfectField k A
   have : Algebra.FormallySmooth k (GraphRing φ) := Algebra.FormallySmooth.comp k A _
@@ -385,6 +421,7 @@ instance : IsRegularLocalRing (GraphRing φ) := by
 
 variable [IsLocalHom φ]
 
+/-- The map from `A` to the local ring of the graph is a local homomorphism. -/
 instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
   ⟨fun a h ↦ by
     have h' := h.map (graphMap φ)
@@ -393,6 +430,7 @@ instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
 
 omit [PerfectField k] [IsDomain A] [Algebra.EssFiniteType k A] [IsDomain B]
   [Algebra.EssFiniteType k B] in
+/-- The map from `A` to the local ring of the graph is injective. -/
 theorem algebraMap_graphRing_injective :
     Function.Injective (algebraMap A (GraphRing φ)) :=
   have : Module.FaithfullyFlat A (GraphRing φ) :=
@@ -401,6 +439,7 @@ theorem algebraMap_graphRing_injective :
 
 variable (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
 
+/-- The closed fibre of `A → GraphRing φ` is a regular local ring. -/
 instance : IsRegularLocalRing
     (GraphRing φ ⧸ (maximalIdeal A).map (algebraMap A (GraphRing φ))) :=
   isRegularLocalRing_closedFibre A (GraphRing φ)
@@ -414,6 +453,7 @@ def graphFieldMap : F →+* FractionRing (GraphRing φ) :=
       (algebraMap_graphRing_injective φ))
 
 omit [IsDomain A] [IsDomain B] in
+/-- `F → Frac (GraphRing φ)` extends `A → GraphRing φ` along the fraction fields. -/
 theorem graphFieldMap_algebraMap (a : A) :
     graphFieldMap φ F (algebraMap A F a) =
       algebraMap (GraphRing φ) (FractionRing (GraphRing φ)) (algebraMap A (GraphRing φ) a) :=
@@ -423,7 +463,7 @@ theorem graphFieldMap_algebraMap (a : A) :
 def graphClass : S.unramifiedOn A F →+
     S.unramifiedOn (GraphRing φ) (FractionRing (GraphRing φ)) :=
   ((S.map (graphFieldMap φ F)).comp (S.unramifiedOn A F).subtype).codRestrict _ fun α ↦
-    S.toUnramifiedTheory.map_mem_unramifiedOn_of_flat _ (graphFieldMap_algebraMap φ F) α.2
+    S.toUnramifiedTheory.map_mem_unramifiedOn_of_flat _ (graphFieldMap_algebraMap φ F) α.property
 
 variable (K : Type u) [Field K] [Algebra B K] [IsFractionRing B K]
 
@@ -434,6 +474,7 @@ def pullback : S.unramifiedOn A F →+ S.obj K :=
   (S.restrictAlong (graphMap φ) (graphMap_surjective φ) (FractionRing (GraphRing φ)) K).comp
     (S.graphClass φ F)
 
+/-- The pullback of an unramified class of `M(A)` is an unramified class of `M(B)`. -/
 theorem pullback_mem (α : S.unramifiedOn A F) : S.pullback φ F K α ∈ S.unramifiedOn B K :=
   S.restrictAlong_mem (graphMap φ) (graphMap_surjective φ) (F := FractionRing (GraphRing φ))
     (K := K) (S.graphClass φ F α)
@@ -464,7 +505,7 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
     [Algebra A A'] [IsLocalization.AtPrime A' p] [Algebra A' F] [IsScalarTower A A' F]
     [IsFractionRing A' F] {K₀ : Type u} [Field K₀] (χ : A' →+* K₀) (hχ : Function.Surjective χ)
     (j : K₀ →+* K) (hj : ∀ a, j (χ (algebraMap A A' a)) = algebraMap B K (φ a))
-    (α : S.unramifiedOn A F) (α' : S.unramifiedOn A' F) (hα : α'.1 = α.1) :
+    (α : S.unramifiedOn A F) (α' : S.unramifiedOn A' F) (hα : α'.val = α.val) :
     S.pullback φ F K α = S.map j (S.restrictAlong χ hχ F K₀ α') := by
   set Q := RingHom.ker (graphMap φ) with hQ
   have : Q.IsPrime := RingHom.ker_isPrime _
@@ -482,7 +523,7 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
     have h : algebraMap A C (s : A) ∈ Q.primeCompl := fun h ↦ by
       have h' : graphMap φ (algebraMap A C (s : A)) = 0 := h
       rw [graphMap_algebraMap_left] at h'
-      exact s.2 ((hp _).2 h')
+      exact s.property ((hp _).2 h')
     rw [IsScalarTower.algebraMap_apply A C C']
     exact IsLocalization.map_units C' (M := Q.primeCompl) ⟨_, h⟩
   let : Algebra A' C' :=
@@ -497,13 +538,12 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
   have : Algebra.FormallySmooth A' C' := Algebra.FormallySmooth.localization_base p.primeCompl
   have : Algebra.EssFiniteType A C' := Algebra.EssFiniteType.comp A C C'
   have : Algebra.EssFiniteType A' C' := Algebra.EssFiniteType.of_comp A A' C'
-  have hcomp : ∀ a, χ' (algebraMap A' C' a) = j (χ a) := by
-    have h : χ'.comp (algebraMap A' C') = j.comp χ := by
-      refine IsLocalization.ringHom_ext p.primeCompl (RingHom.ext fun a ↦ ?_)
-      change χ' (algebraMap A' C' (algebraMap A A' a)) = j (χ (algebraMap A A' a))
-      rw [hj, ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
-        hχ'f, graphMap_algebraMap_left]
-    exact DFunLike.congr_fun h
+  have hcomp : ∀ a, χ' (algebraMap A' C' a) = j (χ a) :=
+    localization_ringHom_apply_eq p.primeCompl (φ := χ'.comp (algebraMap A' C'))
+      (ψ := j.comp χ) fun a ↦ by
+        change χ' (algebraMap A' C' (algebraMap A A' a)) = j (χ (algebraMap A A' a))
+        rw [hj, ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
+          hχ'f, graphMap_algebraMap_left]
   have : IsLocalHom (algebraMap A' C') := by
     refine ⟨fun a h ↦ ?_⟩
     have h1 : j (χ a) ≠ 0 := hcomp a ▸ (h.map χ').ne_zero
@@ -512,18 +552,16 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
     exact h1 (by rw [RingHom.mem_ker.1 ha, map_zero])
   have := isRegularLocalRing_closedFibre A' C'
   have hφF : ∀ a, graphFieldMap φ F (algebraMap A' F a) =
-      algebraMap C' (FractionRing C) (algebraMap A' C' a) := by
-    have h : (graphFieldMap φ F).comp (algebraMap A' F) =
-        (algebraMap C' (FractionRing C)).comp (algebraMap A' C') := by
-      refine IsLocalization.ringHom_ext p.primeCompl (RingHom.ext fun a ↦ ?_)
-      change graphFieldMap φ F (algebraMap A' F (algebraMap A A' a)) =
-        algebraMap C' (FractionRing C) (algebraMap A' C' (algebraMap A A' a))
-      rw [← IsScalarTower.algebraMap_apply A A' F, graphFieldMap_algebraMap,
-        ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
-        ← IsScalarTower.algebraMap_apply C C' (FractionRing C)]
-    exact DFunLike.congr_fun h
-  have hβ : (S.graphClass φ F α).1 ∈ S.unramifiedOn C' (FractionRing C) :=
-    mem_unramifiedOn_localization S.toUnramifiedTheory Q C' (S.graphClass φ F α).2
+      algebraMap C' (FractionRing C) (algebraMap A' C' a) :=
+    localization_ringHom_apply_eq p.primeCompl (φ := (graphFieldMap φ F).comp (algebraMap A' F))
+      (ψ := (algebraMap C' (FractionRing C)).comp (algebraMap A' C')) fun a ↦ by
+        change graphFieldMap φ F (algebraMap A' F (algebraMap A A' a)) =
+          algebraMap C' (FractionRing C) (algebraMap A' C' (algebraMap A A' a))
+        rw [← IsScalarTower.algebraMap_apply A A' F, graphFieldMap_algebraMap,
+          ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
+          ← IsScalarTower.algebraMap_apply C C' (FractionRing C)]
+  have hβ : (S.graphClass φ F α).val ∈ S.unramifiedOn C' (FractionRing C) :=
+    mem_unramifiedOn_localization S.toUnramifiedTheory Q C' (S.graphClass φ F α).property
   have h1 : S.pullback φ F K α = S.restrictAlong χ' hχ' (FractionRing C) K ⟨_, hβ⟩ := by
     obtain ⟨n, x, hx⟩ := exists_isRegularParameters C'
     rw [S.restrictAlong_field (FractionRing C) K χ' hχ' x hx]
