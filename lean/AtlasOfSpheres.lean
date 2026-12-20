@@ -22,6 +22,7 @@ import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
 import AtlasOfSpheres.Theory.Foundations.ConnectedCW
 import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Foundations.SerreGysin
+import AtlasOfSpheres.Theory.Foundations.SerreGysinHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
 import AtlasOfSpheres.Theory.Classical.SecondStem
