@@ -20,6 +20,31 @@ A topological group is an H-space with unit `1`, so `π_n(G, 1)` is commutative
 space is found first, and the two agree, both being the given group with a proof of commutativity).
 
 The atlas needs this for the values of `π₁` of a group at a prime, which are tensor products.
+
+## Main definitions
+
+* `genLoopMul`: the pointwise product of two generalized loops at the unit of an H-space;
+* `homotopyGroupPointwiseMul`: the induced product on `π_n(X, e)`;
+* `homotopyGroupCommGroupOfHSpace`, `homotopyGroupCommGroup`: the commutative group structures.
+
+## Main results
+
+* `genLoopMul_homotopic`, `const_genLoopMul_homotopic`, `genLoopMul_const_homotopic`: the product
+  respects homotopy and has the constant loop as unit up to homotopy;
+* `genLoopMul_transAt`: the interchange law with the concatenation of loops;
+* `isUnital_homotopyGroupPointwiseMul`: the unit law on `π_n(X, e)`.
+
+## Generality
+
+Everything is stated for an arbitrary H-space `X` and any index type `N` of the cube (nonempty and
+with decidable equality for the final step), so it covers `π₁` and all higher `πₙ` at once; the
+atlas uses the case of a topological group (`G₂`, `F₄`, `E₆`, `E₇`, `E₈`, `SU(n)`, `SO(n)`,
+`Sp(n)`). Any H-space of mathlib (for example a loop space) is another instance.
+
+## References
+
+* B. Eckmann, P. Hilton, *Group-like structures in general categories I*, Math. Ann. 145 (1962):
+  not read; the argument is mathlib's `EckmannHilton.commGroup`.
 -/
 
 open scoped Topology Topology.Homotopy unitInterval
@@ -34,10 +59,12 @@ def genLoopMul (f g : Ω^ N X HSpace.e) : Ω^ N X HSpace.e :=
     change HSpace.hmul (f y, g y) = HSpace.e
     rw [GenLoop.boundary f y hy, GenLoop.boundary g y hy, HSpace.hmul_e_e]⟩
 
+/-- The pointwise product of two generalized loops at `e` is the product of their values. -/
 @[simp]
 theorem genLoopMul_apply (f g : Ω^ N X HSpace.e) (t : I^N) :
     genLoopMul f g t = HSpace.hmul (f t, g t) := rfl
 
+/-- The pointwise product of generalized loops respects homotopy relative to the boundary. -/
 theorem genLoopMul_homotopic {f f' g g' : Ω^ N X HSpace.e} (hf : GenLoop.Homotopic f f')
     (hg : GenLoop.Homotopic g g') : GenLoop.Homotopic (genLoopMul f g) (genLoopMul f' g') := by
   obtain ⟨H⟩ := hf
@@ -55,6 +82,8 @@ theorem genLoopMul_homotopic {f f' g g' : Ω^ N X HSpace.e} (hf : GenLoop.Homoto
       change HSpace.hmul (H (t, x), K (t, x)) = HSpace.hmul (f x, g x)
       rw [H.eq_fst t hx, K.eq_fst t hx]; rfl }⟩
 
+/-- The pointwise product distributes over the concatenation of loops in a coordinate: `(a · b) ⋆ (c
+· d) = (a ⋆ c) · (b ⋆ d)`, with the order of the factors as in `transAt`. -/
 theorem genLoopMul_transAt [DecidableEq N] (i : N) (a b c d : Ω^ N X HSpace.e) :
     genLoopMul (GenLoop.transAt i a b) (GenLoop.transAt i c d) =
       GenLoop.transAt i (genLoopMul a c) (genLoopMul b d) := by
@@ -100,6 +129,8 @@ theorem genLoopMul_const_homotopic (f : Ω^ N X HSpace.e) :
 def homotopyGroupPointwiseMul (x y : HomotopyGroup N X HSpace.e) : HomotopyGroup N X HSpace.e :=
   Quotient.map₂ genLoopMul (fun _ _ hf _ _ hg => genLoopMul_homotopic hf hg) x y
 
+/-- The pointwise product on the homotopy group of an H-space has the class of the constant loop as
+a two-sided unit. -/
 theorem isUnital_homotopyGroupPointwiseMul :
     EckmannHilton.IsUnital (homotopyGroupPointwiseMul (X := X) (N := N)) ⟦GenLoop.const⟧ where
   left_id := by

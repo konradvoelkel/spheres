@@ -91,6 +91,25 @@ is positive and invariant under the fixed points of `τλ̃`, the compact real f
 * `G2`, `F4`, `E6`, `E7`, `E8`, with their group structure and topology, and `G2Pi i`, `F4Pi i`,
   `E6Pi i`, `E7Pi i`, `E8Pi i`, their homotopy groups at the identity.
 
+## Main results
+
+* `isTopologicalGroup_linearAut`, `isTopologicalGroup_linearAutModule`, `t2Space_linearAut`,
+  `t2Space_linearAutModule`: the topologies of a group of linear automorphisms.
+* `albertHermitian_self`: the Hermitian form of `H₃(𝕆) ⊗ ℂ` is the sum of squares of the
+  coefficients; `smul_mem_e6Subgroup`, `neg_notMem_e6Subgroup`: the scalars in `E₆`.
+* `freudenthalCross_comm`, `freudenthalCross_scalar`, `freudenthalCross_smul`,
+  `smul_mem_e7Subgroup`, `freudenthalLambda_mem_e7Subgroup`: checks on `P × Q` and the group `E₇`.
+* `e8Bracket_self`, `freudenthalHermitian_eq_skew`, `eq_one_of_smul_mem_e8Subgroup`: checks on
+  `𝔢₈^ℂ`.
+
+## Generality
+
+The topologies are defined for any subgroup of the linear automorphisms of a finite-dimensional
+normed real space (`linearAutTopology`) or of a finite-dimensional vector space over a Hausdorff
+topological field (`linearAutModuleTopology`); the atlas uses them for `G₂` and `F₄` (real) and for
+`E₆`, `E₇`, `E₈` (over `ℂ`). The algebraic identities (`albertForm`, `albertCross`, `albertVee`,
+`freudenthalCross`) are stated for the complex Albert algebra only, where Yokota's formulas live.
+
 ## References
 
 * I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1: §2.1 (the determinant
@@ -120,11 +139,13 @@ noncomputable def linearEquivToUnits : (E ≃ₗ[ℝ] E) →* (E →L[ℝ] E)ˣ 
   map_one' := by ext x; rfl
   map_mul' g h := by ext x; rfl
 
+/-- The unit `linearEquivToUnits g` acts on `E` as `g` does. -/
 @[simp]
 theorem linearEquivToUnits_apply (g : E ≃ₗ[ℝ] E) (x : E) :
     (linearEquivToUnits g : E →L[ℝ] E) x = g x :=
   rfl
 
+/-- `linearEquivToUnits` is injective: a linear automorphism is determined by its unit. -/
 theorem linearEquivToUnits_injective :
     Function.Injective (linearEquivToUnits : (E ≃ₗ[ℝ] E) →* (E →L[ℝ] E)ˣ) := fun g h hgh =>
   LinearEquiv.ext fun x => by
@@ -144,6 +165,7 @@ theorem isTopologicalGroup_linearAut : @IsTopologicalGroup H (linearAutTopology 
   letI := linearAutTopology H
   isTopologicalGroup_induced (linearEquivToUnits.comp H.subtype)
 
+/-- A group of linear automorphisms with the topology of `linearAutTopology` is Hausdorff. -/
 theorem t2Space_linearAut : @T2Space H (linearAutTopology H) :=
   letI := linearAutTopology H
   Topology.IsEmbedding.t2Space (f := linearEquivToUnits.comp H.subtype)
@@ -156,12 +178,16 @@ section ModuleTopology
 variable (𝕜 : Type*) [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
   {E : Type*} [AddCommGroup E] [Module 𝕜 E] [FiniteDimensional 𝕜 E]
 
+/-- Multiplication of the endomorphisms of a finite-dimensional vector space is continuous for the
+module topology. -/
 theorem continuousMul_end :
     @ContinuousMul (Module.End 𝕜 E) (moduleTopology 𝕜 (Module.End 𝕜 E)) _ :=
   letI := moduleTopology 𝕜 (Module.End 𝕜 E)
   haveI : IsModuleTopology 𝕜 (Module.End 𝕜 E) := ⟨rfl⟩
   ⟨IsModuleTopology.continuous_mul_of_finite 𝕜 (Module.End 𝕜 E)⟩
 
+/-- The module topology on the endomorphisms of a finite-dimensional vector space over a Hausdorff
+topological field is Hausdorff. -/
 theorem t2Space_end [T2Space 𝕜] :
     @T2Space (Module.End 𝕜 E) (moduleTopology 𝕜 (Module.End 𝕜 E)) := by
   let := moduleTopology 𝕜 (Module.End 𝕜 E)
@@ -183,6 +209,8 @@ noncomputable def linearAutModuleTopology : TopologicalSpace H :=
   letI := moduleTopology 𝕜 (Module.End 𝕜 E)
   .induced ((linearAutToUnits 𝕜).comp H.subtype) inferInstance
 
+/-- With `linearAutModuleTopology`, a group of linear automorphisms of a finite-dimensional vector
+space is a topological group. -/
 theorem isTopologicalGroup_linearAutModule :
     @IsTopologicalGroup H (linearAutModuleTopology 𝕜 H) _ :=
   letI := moduleTopology 𝕜 (Module.End 𝕜 E)
@@ -190,6 +218,8 @@ theorem isTopologicalGroup_linearAutModule :
   letI := linearAutModuleTopology 𝕜 H
   isTopologicalGroup_induced ((linearAutToUnits 𝕜).comp H.subtype)
 
+/-- With `linearAutModuleTopology`, a group of linear automorphisms over a Hausdorff topological
+field is Hausdorff. -/
 theorem t2Space_linearAutModule [T2Space 𝕜] : @T2Space H (linearAutModuleTopology 𝕜 H) :=
   letI := moduleTopology 𝕜 (Module.End 𝕜 E)
   haveI := t2Space_end 𝕜 (E := E)
@@ -270,6 +300,8 @@ noncomputable def octonionNormSq (x : CayleyDickson ℍ[ℂ]) : ℝ :=
     Complex.normSq x.fst.imK + Complex.normSq x.snd.re + Complex.normSq x.snd.imI +
     Complex.normSq x.snd.imJ + Complex.normSq x.snd.imK
 
+/-- **The Hermitian form of `H₃(𝕆) ⊗ ℂ` is positive definite**: `⟨X, X⟩` is the sum of the squares
+of the absolute values of the coefficients, the off-diagonal ones twice. -/
 theorem albertHermitian_self (X : CompactAlbertAlgebra ℂ) :
     albertHermitian X X =
       ((∑ i, Complex.normSq (X.diag i) + 2 * ∑ i, octonionNormSq (X.offDiag i) : ℝ) : ℂ) := by
@@ -281,14 +313,17 @@ theorem albertHermitian_self (X : CompactAlbertAlgebra ℂ) :
   simp
   ring
 
+/-- The conjugation `τ` is antilinear: `τ(cX) = c̄ τX`. -/
 theorem albertConj_smul (c : ℂ) (X : CompactAlbertAlgebra ℂ) :
     albertConj (c • X) = conj c • albertConj X := by
   ext <;> simp [albertConj, quaternionConj]
 
+/-- The Hermitian form `⟨X, Y⟩` of `H₃(𝕆) ⊗ ℂ` is antilinear in the first argument. -/
 theorem albertHermitian_smul_left (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertHermitian (c • X) Y = conj c * albertHermitian X Y := by
   rw [albertHermitian, albertConj_smul, smul_mul_assoc, map_smul, smul_eq_mul, albertHermitian]
 
+/-- The Hermitian form `⟨X, Y⟩` of `H₃(𝕆) ⊗ ℂ` is linear in the second argument. -/
 theorem albertHermitian_smul_right (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertHermitian X (c • Y) = c * albertHermitian X Y := by
   rw [albertHermitian, mul_smul_comm, map_smul, smul_eq_mul, albertHermitian]
@@ -406,43 +441,53 @@ noncomputable def freudenthalCross (P Q R : FreudenthalSpace) : FreudenthalSpace
     albertForm (freudenthalA P Q) R.2.1 + freudenthalNu P Q * R.2.2.1,
     albertForm (freudenthalB P Q) R.1 - freudenthalNu P Q * R.2.2.2)
 
+/-- The trace form `(X, Y)` of the complex Albert algebra is symmetric. -/
 theorem albertForm_comm (X Y : CompactAlbertAlgebra ℂ) : albertForm X Y = albertForm Y X := by
   rw [albertForm, albertForm, mul_comm]
 
+/-- The trace form `(X, Y)` is linear in the first argument. -/
 theorem albertForm_smul_left (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertForm (c • X) Y = c * albertForm X Y := by
   rw [albertForm, smul_mul_assoc, map_smul, smul_eq_mul, albertForm]
 
+/-- The trace form `(X, Y)` is linear in the second argument. -/
 theorem albertForm_smul_right (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertForm X (c • Y) = c * albertForm X Y := by
   rw [albertForm_comm, albertForm_smul_left, albertForm_comm]
 
+/-- Freudenthal's multiplication `X × Y` of the complex Albert algebra is commutative. -/
 theorem albertCross_comm (X Y : CompactAlbertAlgebra ℂ) : albertCross X Y = albertCross Y X := by
   rw [albertCross, albertCross, mul_comm X Y, albertForm_comm X Y,
     mul_comm (CompactAlbertAlgebra.trace X)]
   abel_nf
 
+/-- Freudenthal's multiplication `X × Y` is linear in the first argument. -/
 theorem albertCross_smul_left (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertCross (c • X) Y = c • albertCross X Y := by
   simp only [albertCross, albertForm_smul_left, smul_mul_assoc, map_smul, smul_eq_mul]
   module
 
+/-- Freudenthal's multiplication `X × Y` is linear in the second argument. -/
 theorem albertCross_smul_right (c : ℂ) (X Y : CompactAlbertAlgebra ℂ) :
     albertCross X (c • Y) = c • albertCross X Y := by
   rw [albertCross_comm, albertCross_smul_left, albertCross_comm]
 
+/-- `(aA) ∨ (bB)` applied to `cX` is `abc` times `(A ∨ B) X`. -/
 theorem albertVee_smul (a b c : ℂ) (A B X : CompactAlbertAlgebra ℂ) :
     albertVee (a • A) (b • B) (c • X) = (a * b * c) • albertVee A B X := by
   simp only [albertVee, albertForm_smul_left, albertForm_smul_right, albertCross_smul_left,
     albertCross_smul_right]
   module
 
+/-- The component `A` of `P × Q` is symmetric in `P` and `Q`. -/
 theorem freudenthalA_comm (P Q : FreudenthalSpace) : freudenthalA P Q = freudenthalA Q P := by
   rw [freudenthalA, freudenthalA, albertCross_comm, sub_right_comm]
 
+/-- The component `B` of `P × Q` is symmetric in `P` and `Q`. -/
 theorem freudenthalB_comm (P Q : FreudenthalSpace) : freudenthalB P Q = freudenthalB Q P := by
   rw [freudenthalB, freudenthalB, albertCross_comm, sub_right_comm]
 
+/-- The component `ν` of `P × Q` is symmetric in `P` and `Q`. -/
 theorem freudenthalNu_comm (P Q : FreudenthalSpace) : freudenthalNu P Q = freudenthalNu Q P := by
   rw [freudenthalNu, freudenthalNu, add_comm (albertForm P.1 Q.2.1),
     add_comm (P.2.2.1 * Q.2.2.2)]
@@ -454,18 +499,21 @@ theorem freudenthalCross_comm (P Q R : FreudenthalSpace) :
     freudenthalNu_comm P Q, add_comm (albertVee P.1 Q.2.1 R.1),
     add_comm (albertVee Q.2.1 P.1 R.2.1)]
 
+/-- The component `A` of `P × Q` is homogeneous of degree two: `A(cP, cQ) = c² A(P, Q)`. -/
 theorem freudenthalA_smul (c : ℂ) (P Q : FreudenthalSpace) :
     freudenthalA (c • P) (c • Q) = c ^ 2 • freudenthalA P Q := by
   simp only [freudenthalA, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, albertCross_smul_left,
     albertCross_smul_right]
   module
 
+/-- The component `B` of `P × Q` is homogeneous of degree two: `B(cP, cQ) = c² B(P, Q)`. -/
 theorem freudenthalB_smul (c : ℂ) (P Q : FreudenthalSpace) :
     freudenthalB (c • P) (c • Q) = c ^ 2 • freudenthalB P Q := by
   simp only [freudenthalB, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, albertCross_smul_left,
     albertCross_smul_right]
   module
 
+/-- The component `ν` of `P × Q` is homogeneous of degree two: `ν(cP, cQ) = c² ν(P, Q)`. -/
 theorem freudenthalNu_smul (c : ℂ) (P Q : FreudenthalSpace) :
     freudenthalNu (c • P) (c • Q) = c ^ 2 * freudenthalNu P Q := by
   simp only [freudenthalNu, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, albertForm_smul_left,
@@ -481,34 +529,41 @@ theorem freudenthalCross_smul (c : ℂ) (P Q R : FreudenthalSpace) :
     Prod.mk.injEq]
   refine ⟨by module, by module, by ring, by ring⟩
 
+/-- `⟨cP, cQ⟩ = c̄ c ⟨P, Q⟩` for the Hermitian form of Freudenthal's space. -/
 theorem freudenthalHermitian_smul (c : ℂ) (P Q : FreudenthalSpace) :
     freudenthalHermitian (c • P) (c • Q) = conj c * c * freudenthalHermitian P Q := by
   simp only [freudenthalHermitian, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
     albertHermitian_smul_left, albertHermitian_smul_right, map_mul]
   ring
 
+/-- The trace form `(X, Y)` is additive in the first argument, for differences. -/
 theorem albertForm_sub_left (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm (X - Y) Z = albertForm X Z - albertForm Y Z := by
   rw [albertForm, sub_mul, map_sub, albertForm, albertForm]
 
+/-- Freudenthal's multiplication `X × Y` is additive in the first argument, for differences. -/
 theorem albertCross_sub_left (X Y Z : CompactAlbertAlgebra ℂ) :
     albertCross (X - Y) Z = albertCross X Z - albertCross Y Z := by
   simp only [albertCross, albertForm_sub_left, sub_mul, map_sub]
   module
 
+/-- `(1, 1) = 3` for the trace form of the complex Albert algebra. -/
 theorem albertForm_one_one : albertForm 1 1 = 3 := by
   rw [albertForm, mul_one]
   simp [CompactAlbertAlgebra.trace_apply]
 
+/-- `1 × 1 = 1` in the complex Albert algebra. -/
 theorem albertCross_one_one : albertCross 1 1 = 1 := by
   have h : CompactAlbertAlgebra.trace (1 : CompactAlbertAlgebra ℂ) = 3 := by
     simp [CompactAlbertAlgebra.trace_apply]
   rw [albertCross, albertForm_one_one, mul_one, h]
   module
 
+/-- The trace of the unit of the complex Albert algebra is `3`. -/
 theorem trace_albert_one : CompactAlbertAlgebra.trace (1 : CompactAlbertAlgebra ℂ) = 3 := by
   simp [CompactAlbertAlgebra.trace_apply]
 
+/-- `1 × X = ½ (T(X) 1 − X)` in the complex Albert algebra. -/
 theorem albertCross_one_left (X : CompactAlbertAlgebra ℂ) :
     albertCross 1 X =
       (2⁻¹ : ℂ) • (CompactAlbertAlgebra.trace X • (1 : CompactAlbertAlgebra ℂ) - X) := by
@@ -589,20 +644,24 @@ noncomputable def freudenthalLambda : FreudenthalSpace ≃ₗ[ℂ] FreudenthalSp
       module
     · exact neg_neg _
 
+/-- `λ (X, Y, ξ, η) = (Y, −X, η, −ξ)`. -/
 theorem freudenthalLambda_apply (P : FreudenthalSpace) :
     freudenthalLambda P = (P.2.1, (-1 : ℂ) • P.1, P.2.2.2, -P.2.2.1) := rfl
 
+/-- The component `A` of `λP × λQ` is `−B` of `P × Q`. -/
 theorem freudenthalA_lambda (P Q : FreudenthalSpace) :
     freudenthalA (freudenthalLambda P) (freudenthalLambda Q) = (-1 : ℂ) • freudenthalB P Q := by
   simp only [freudenthalA, freudenthalB, freudenthalLambda_apply, albertCross_smul_left,
     albertCross_smul_right]
   module
 
+/-- The component `B` of `λP × λQ` is `−A` of `P × Q`. -/
 theorem freudenthalB_lambda (P Q : FreudenthalSpace) :
     freudenthalB (freudenthalLambda P) (freudenthalLambda Q) = (-1 : ℂ) • freudenthalA P Q := by
   simp only [freudenthalA, freudenthalB, freudenthalLambda_apply]
   module
 
+/-- The component `ν` of `λP × λQ` is `−ν` of `P × Q`. -/
 theorem freudenthalNu_lambda (P Q : FreudenthalSpace) :
     freudenthalNu (freudenthalLambda P) (freudenthalLambda Q) = -freudenthalNu P Q := by
   simp only [freudenthalNu, freudenthalLambda_apply, albertForm_smul_right]
@@ -625,6 +684,7 @@ theorem freudenthalLambda_cross (P Q R : FreudenthalSpace) :
   simp only [v1, v2]
   refine ⟨by module, by module, by ring, by ring⟩
 
+/-- `λ` preserves the Hermitian form of Freudenthal's space. -/
 theorem freudenthalHermitian_lambda (P Q : FreudenthalSpace) :
     freudenthalHermitian (freudenthalLambda P) (freudenthalLambda Q) =
         freudenthalHermitian P Q := by
@@ -661,20 +721,24 @@ abbrev E7Pi (i : ℕ) : Type := HomotopyGroup.Pi i E7 1
 
 /-! ## The group `E₈` -/
 
+/-- The trace form `(X, Y)` is additive in the second argument. -/
 theorem albertForm_add_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm X (Y + Z) = albertForm X Y + albertForm X Z := by
   rw [albertForm, mul_add, map_add, albertForm, albertForm]
 
+/-- Freudenthal's multiplication `X × Y` is additive in the second argument. -/
 theorem albertCross_add_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertCross X (Y + Z) = albertCross X Y + albertCross X Z := by
   simp only [albertCross, albertForm_add_right, mul_add, map_add]
   module
 
+/-- `A ∨ B` is additive: `(A ∨ B)(X + Y) = (A ∨ B) X + (A ∨ B) Y`. -/
 theorem albertVee_add (A B X Y : CompactAlbertAlgebra ℂ) :
     albertVee A B (X + Y) = albertVee A B X + albertVee A B Y := by
   simp only [albertVee, albertForm_add_right, albertCross_add_right]
   module
 
+/-- `A ∨ B` is homogeneous: `(A ∨ B)(cX) = c (A ∨ B) X`. -/
 theorem albertVee_smul_right (c : ℂ) (A B X : CompactAlbertAlgebra ℂ) :
     albertVee A B (c • X) = c • albertVee A B X := by
   simpa using albertVee_smul 1 1 c A B X
@@ -691,6 +755,7 @@ noncomputable def freudenthalCrossEnd (P Q : FreudenthalSpace) : Module.End ℂ 
       albertCross_smul_right, albertForm_smul_right, Prod.smul_mk, RingHom.id_apply, smul_eq_mul]
     refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)) <;> dsimp only <;> first | module | ring
 
+/-- `freudenthalCrossEnd P Q` applied to `R` is `P × Q` applied to `R`. -/
 @[simp]
 theorem freudenthalCrossEnd_apply (P Q R : FreudenthalSpace) :
     freudenthalCrossEnd P Q R = freudenthalCross P Q R := rfl
@@ -702,9 +767,11 @@ is part of the definition.) -/
 noncomputable def e7Algebra : Submodule ℂ (Module.End ℂ FreudenthalSpace) :=
   sInf {S | (∀ P Q, freudenthalCrossEnd P Q ∈ S) ∧ ∀ Φ ∈ S, ∀ Ψ ∈ S, Φ * Ψ - Ψ * Φ ∈ S}
 
+/-- Every `P × Q` lies in the Lie algebra `𝔢₇^ℂ`. -/
 theorem freudenthalCrossEnd_mem (P Q : FreudenthalSpace) : freudenthalCrossEnd P Q ∈ e7Algebra :=
   Submodule.mem_sInf.2 fun _ hS => hS.1 P Q
 
+/-- `𝔢₇^ℂ` is closed under the commutator of endomorphisms of `𝔓`. -/
 theorem commutator_mem_e7Algebra {Φ Ψ : Module.End ℂ FreudenthalSpace} (hΦ : Φ ∈ e7Algebra)
     (hΨ : Ψ ∈ e7Algebra) : Φ * Ψ - Ψ * Φ ∈ e7Algebra :=
   Submodule.mem_sInf.2 fun S hS =>
@@ -738,6 +805,7 @@ noncomputable def e8Bracket : E8Space → E8Space → E8Space
       4⁻¹ * freudenthalSkew P₁ P₂ + 2 * r₁ * s₂ - 2 * r₂ * s₁,
       -(4⁻¹ * freudenthalSkew Q₁ Q₂) - 2 * r₁ * t₂ + 2 * r₂ * t₁)
 
+/-- The conjugation `τ` of the complex Albert algebra is additive. -/
 theorem albertConj_add (X Y : CompactAlbertAlgebra ℂ) :
     albertConj (X + Y) = albertConj X + albertConj Y := by
   ext <;> simp [albertConj, quaternionConj]
@@ -747,6 +815,7 @@ complex conjugation `τ`. Its square is `−1`. -/
 noncomputable def freudenthalKappa (P : FreudenthalSpace) : FreudenthalSpace :=
   (albertConj P.2.1, (-1 : ℂ) • albertConj P.1, conj P.2.2.2, -conj P.2.2.1)
 
+/-- The antilinear map `τλ` of Freudenthal's space is additive. -/
 theorem freudenthalKappa_add (P Q : FreudenthalSpace) :
     freudenthalKappa (P + Q) = freudenthalKappa P + freudenthalKappa Q := by
   simp only [freudenthalKappa, Prod.fst_add, Prod.snd_add, albertConj_add, map_add, Prod.mk_add_mk,
@@ -755,11 +824,13 @@ theorem freudenthalKappa_add (P Q : FreudenthalSpace) :
   dsimp only
   module
 
+/-- The map `τλ` is antilinear: `τλ(cP) = c̄ τλ(P)`. -/
 theorem freudenthalKappa_smul (c : ℂ) (P : FreudenthalSpace) :
     freudenthalKappa (c • P) = conj c • freudenthalKappa P := by
   simp only [freudenthalKappa, Prod.smul_fst, Prod.smul_snd, albertConj_smul, Prod.smul_mk,
     smul_eq_mul, map_mul, mul_neg, smul_comm (conj c) (-1 : ℂ)]
 
+/-- The conjugation `τ` of the complex Albert algebra is an involution. -/
 theorem albertConj_albertConj (X : CompactAlbertAlgebra ℂ) : albertConj (albertConj X) = X := by
   ext <;> simp [albertConj, quaternionConj]
 
@@ -796,6 +867,7 @@ noncomputable def e8Hermitian : E8Space → E8Space → ℂ
         freudenthalHermitian P₁ P₂
       + freudenthalHermitian Q₁ Q₂ + 8 * (conj r₁ * r₂) + 4 * (conj s₁ * s₂) + 4 * (conj t₁ * t₂)
 
+/-- The skew-symmetric form of Freudenthal's space vanishes on the diagonal: `{P, P} = 0`. -/
 theorem freudenthalSkew_self (P : FreudenthalSpace) : freudenthalSkew P P = 0 := by
   simp only [freudenthalSkew]
   ring

@@ -21,6 +21,21 @@ Another choice of it or the other order of multiplication changes `J` at most by
 * `cubeCollapse n`: the collapse `q`, as an `n`-fold loop of `Sⁿ`;
 * `rotateLoop n`: the map `SO(n) → Ωⁿ Sⁿ`, `A ↦ A ∘ q`;
 * `jHom n i d`: the map of the atlas map `j_homomorphism`.
+
+## Main results
+
+* `cubeCollapse_eq_pt_iff`: `q` sends exactly the boundary of the cube to the base point;
+* `cubeCollapse_injOn`: `q` is one-to-one on the interior of the cube.
+
+## Generality
+
+The collapse and the map `A ↦ A ∘ q` are defined for every `n`, and `jHom` for `n > 0` and
+`d = i + n`.
+
+## References
+
+* G. W. Whitehead, *On the homotopy groups of spheres and rotation groups*, Ann. of Math. 43
+  (1942): not read; the construction above is the standard one.
 -/
 
 namespace AtlasOfSpheres
@@ -49,11 +64,14 @@ def centred (s : Fin n → I) (j : Fin n) : ℝ := 2 * (s j : ℝ) - 1
 /-- `∏ⱼ 4 sⱼ (1 - sⱼ)`: `1` at the centre of the cube and `0` exactly on its boundary. -/
 def bump (s : Fin n → I) : ℝ := ∏ j, 4 * (s j : ℝ) * (1 - s j)
 
+/-- `∏ⱼ 4 sⱼ (1 − sⱼ)` vanishes on the boundary of the cube. -/
 theorem bump_eq_zero {s : Fin n → I} (h : s ∈ Cube.boundary (Fin n)) : bump s = 0 := by
   obtain ⟨j, hj⟩ := h
   refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
   rcases hj with hj | hj <;> simp [hj]
 
+/-- `|v|² + b²` is positive for the centred coordinates `v` and the bump `b` of a point of the cube.
+-/
 theorem dotProduct_self_add_bump_pos (s : Fin n → I) :
     0 < centred s ⬝ᵥ centred s + bump s ^ 2 := by
   have h0 : 0 ≤ centred s ⬝ᵥ centred s := by
@@ -69,16 +87,19 @@ theorem dotProduct_self_add_bump_pos (s : Fin n → I) :
       rw [hs]; norm_num
     rw [← h, hb]; norm_num
 
+/-- A rotation preserves the squared norm: `|A v|² = |v|²`. -/
 theorem dotProduct_rotate (A : SO n) (v : Fin n → ℝ) :
     (A.1 *ᵥ v) ⬝ᵥ (A.1 *ᵥ v) = v ⬝ᵥ v := by
   have h : A.1ᵀ * A.1 = 1 :=
     (mem_orthogonalGroup_iff' _ _).1 (mem_specialOrthogonalGroup_iff.1 A.2).1
   rw [dotProduct_mulVec, vecMul_mulVec, h, vecMul_one]
 
+/-- `|A v|² + b²` is positive for the rotated centred coordinates of a point of the cube. -/
 theorem rotate_pos (A : SO n) (s : Fin n → I) :
     0 < (A.1 *ᵥ centred s) ⬝ᵥ (A.1 *ᵥ centred s) + bump s ^ 2 := by
   rw [dotProduct_rotate]; exact dotProduct_self_add_bump_pos s
 
+/-- The point with homogeneous coordinates `(v : 0)` is the base point `∞`. -/
 theorem finitePoint_zero {v : Fin n → ℝ} {b : ℝ} (h : 0 < v ⬝ᵥ v + b ^ 2) (hb : b = 0) :
     finitePoint v b h = Sphere.pt n := by
   subst hb
@@ -118,6 +139,7 @@ noncomputable def cubeCollapse (n : ℕ) : GenLoop (Fin n) (Sphere n) (Sphere.pt
 
 /-! ### The collapse is one-to-one inside the cube -/
 
+/-- `∏ⱼ 4 sⱼ (1 − sⱼ)` is positive off the boundary of the cube. -/
 theorem bump_pos {s : Fin n → I} (h : s ∉ Cube.boundary (Fin n)) : 0 < bump s := by
   refine Finset.prod_pos fun j _ ↦ ?_
   have h' : s j ≠ 0 ∧ s j ≠ 1 := not_or.1 fun hj ↦ h ⟨j, hj⟩
@@ -126,6 +148,7 @@ theorem bump_pos {s : Fin n → I} (h : s ∉ Cube.boundary (Fin n)) : 0 < bump 
   have : 0 < 1 - (s j : ℝ) := by linarith
   positivity
 
+/-- The collapse `q` sends `s` to the point with homogeneous coordinates `(2s − 1 : b(s))`. -/
 theorem cubeCollapse_apply (s : Fin n → I) : cubeCollapse n s =
     finitePoint (centred s) (bump s) (dotProduct_self_add_bump_pos s) := by
   have e : (1 : SO n).1 *ᵥ centred s = centred s := one_mulVec _
@@ -133,11 +156,13 @@ theorem cubeCollapse_apply (s : Fin n → I) : cubeCollapse n s =
   change (finitePoint ((1 : SO n).1 *ᵥ centred s) (bump s) (rotate_pos 1 s)).1 = _
   simp only [finitePoint, e]
 
+/-- The first `n` coordinates of `q s` are `2 b v / (|v|² + b²)`, with `v = 2s − 1`. -/
 theorem cubeCollapse_coord (s : Fin n → I) (j : Fin n) : (cubeCollapse n s).1 j.castSucc =
     2 * bump s * centred s j / (centred s ⬝ᵥ centred s + bump s ^ 2) := by
   rw [cubeCollapse_apply]
   simp [finitePoint]
 
+/-- The last coordinate of `q s` is `(|v|² − b²) / (|v|² + b²)`, with `v = 2s − 1`. -/
 theorem cubeCollapse_last (s : Fin n → I) : (cubeCollapse n s).1 (Fin.last n) =
     (centred s ⬝ᵥ centred s - bump s ^ 2) / (centred s ⬝ᵥ centred s + bump s ^ 2) := by
   rw [cubeCollapse_apply]

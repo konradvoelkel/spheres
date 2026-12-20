@@ -44,6 +44,22 @@ degree five, rests on `(X × X) × (X × X) = det X · X` in the Albert algebra 
 (`ExceptionalAdjoint.lean`), and the identity itself is `e8Bracket_jacobi` in
 `ExceptionalJacobi.lean`.
 
+## Main definitions
+
+None beyond the private normal forms `tri` and `quad` of the trace forms `(X, Y × Z)` and
+`(A × B, C × D)`; the objects are those of `ExceptionalGroups.lean`.
+
+## Main results
+
+`albertForm_albertCross`, `freudenthalCross_apply_swap`, `freudenthalCross_apply_self`,
+`albertForm_albertVee`, `freudenthalSkew_freudenthalCross`.
+
+## Generality
+
+The identities are stated for the complex Albert algebra and its Freudenthal space, the case the
+atlas needs. The proofs use the commutativity of `×`, the symmetry of `(·, ·)` and the
+associativity of the trace form; a version for other base fields is not formalized.
+
 ## References
 
 * I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1, §4.1 (`𝔓`, `P × Q`, Lemma 4.1.1).
@@ -53,22 +69,27 @@ namespace AtlasOfSpheres
 
 open TauCeti
 
+/-- The trace form `(X, Y)` is additive in the first argument. -/
 theorem albertForm_add_left (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm (X + Y) Z = albertForm X Z + albertForm Y Z := by
   rw [albertForm_comm, albertForm_add_right, albertForm_comm Z, albertForm_comm Z]
 
+/-- The trace form `(X, Y)` is additive in the second argument, for differences. -/
 theorem albertForm_sub_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm X (Y - Z) = albertForm X Y - albertForm X Z := by
   rw [albertForm_comm, albertForm_sub_left, albertForm_comm Y, albertForm_comm Z]
 
+/-- `(1, X) = T(X)`. -/
 theorem albertForm_one_left (X : CompactAlbertAlgebra ℂ) :
     albertForm 1 X = CompactAlbertAlgebra.trace X := by
   rw [albertForm, one_mul]
 
+/-- Freudenthal's multiplication `X × Y` is additive in the first argument. -/
 theorem albertCross_add_left (X Y Z : CompactAlbertAlgebra ℂ) :
     albertCross (X + Y) Z = albertCross X Z + albertCross Y Z := by
   rw [albertCross_comm, albertCross_add_right, albertCross_comm Z, albertCross_comm Z]
 
+/-- Freudenthal's multiplication `X × Y` is additive in the second argument, for differences. -/
 theorem albertCross_sub_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertCross X (Y - Z) = albertCross X Y - albertCross X Z := by
   rw [albertCross_comm, albertCross_sub_left, albertCross_comm Y, albertCross_comm Z]
@@ -104,39 +125,49 @@ private noncomputable def tri (X Y Z : CompactAlbertAlgebra ℂ) : ℂ :=
 private noncomputable def quad (A B C D : CompactAlbertAlgebra ℂ) : ℂ :=
   albertForm (albertCross A B) (albertCross C D)
 
+/-- `(Y, A × (B × C))` is `quad Y A B C`. -/
 private theorem quad_of_right (Y A B C : CompactAlbertAlgebra ℂ) :
     albertForm Y (albertCross A (albertCross B C)) = quad Y A B C := by
   rw [quad, albertForm_albertCross]
 
+/-- `(Y, (B × C) × A)` is `quad Y A B C`. -/
 private theorem quad_of_right' (Y A B C : CompactAlbertAlgebra ℂ) :
     albertForm Y (albertCross (albertCross B C) A) = quad Y A B C := by
   rw [quad, albertCross_comm, albertForm_albertCross]
 
+/-- `(A × (B × C), Y)` is `quad Y A B C`. -/
 private theorem quad_of_left (Y A B C : CompactAlbertAlgebra ℂ) :
     albertForm (albertCross A (albertCross B C)) Y = quad Y A B C := by
   rw [quad, albertForm_comm, albertForm_albertCross]
 
+/-- `((B × C) × A, Y)` is `quad Y A B C`. -/
 private theorem quad_of_left' (Y A B C : CompactAlbertAlgebra ℂ) :
     albertForm (albertCross (albertCross B C) A) Y = quad Y A B C := by
   rw [quad, albertForm_comm, albertCross_comm, albertForm_albertCross]
 
+/-- `(X, Y × Z)` is `tri X Y Z`. -/
 private theorem tri_of_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm X (albertCross Y Z) = tri X Y Z :=
   rfl
 
+/-- `(Y × Z, X)` is `tri X Y Z`, by the symmetry of the trace form. -/
 private theorem tri_of_left (X Y Z : CompactAlbertAlgebra ℂ) :
     albertForm (albertCross Y Z) X = tri X Y Z :=
   albertForm_comm _ _
 
+/-- `(X, Y × Z) = (Y, X × Z)`. -/
 private theorem tri_swap (X Y Z : CompactAlbertAlgebra ℂ) : tri X Y Z = tri Y X Z :=
   albertForm_albertCross_swap X Y Z
 
+/-- `(X, Y × Z) = (X, Z × Y)`. -/
 private theorem tri_comm (X Y Z : CompactAlbertAlgebra ℂ) : tri X Y Z = tri X Z Y := by
   rw [tri, tri, albertCross_comm]
 
+/-- `(A × B, C × D) = (B × A, C × D)`. -/
 private theorem quad_comm (A B C D : CompactAlbertAlgebra ℂ) : quad A B C D = quad B A C D := by
   rw [quad, quad, albertCross_comm A]
 
+/-- `(A × B, C × D) = (C × D, A × B)`. -/
 private theorem quad_swap (A B C D : CompactAlbertAlgebra ℂ) : quad A B C D = quad C D A B :=
   albertForm_comm _ _
 

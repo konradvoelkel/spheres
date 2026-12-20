@@ -23,6 +23,23 @@ The identities of the complex Albert algebra `𝔍 = H₃(𝕆) ⊗ ℂ` that th
   and the transpose alone;
 * `albertVee_albertCross_cycle`: `A ∨ (X × Z) + Z ∨ (A × X) + X ∨ (A × Z) = 0`.
 
+## Main definitions
+
+None beyond the private normal forms `tri` and `pent` of the trace forms `(X, Y × Z)` and
+`(C, (A × B) × (D × E))`, used to compare terms; the objects are those of `ExceptionalGroups.lean`.
+
+## Main results
+
+`albertCross_albertCross_self` (the adjoint identity), `albertCross_albertCross_polar`,
+`eq_zero_of_albertForm`, `albertVee_derivation`, `albertVee_albertVee`,
+`albertVee_albertCross_cycle`.
+
+## Generality
+
+Every identity is stated for the complex Albert algebra `J`, the case the atlas needs. The proofs
+use the cubic equation, the associativity of the trace form, and its nondegeneracy, which is
+proved through the positive definite Hermitian form and so is special to `ℂ`.
+
 ## References
 
 * I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1, §2.1 (`X × Y`, the determinant), §3.4
@@ -38,9 +55,11 @@ open scoped Quaternion
 
 local notation "J" => CompactAlbertAlgebra ℂ
 
+/-- `T(X ∘ X) = T(X)² − 2 S(X)`, where `S` is the quadratic coefficient `spur`. -/
 theorem trace_mul_self_eq (X : J) : trace (X * X) = trace X ^ 2 - 2 * spur X := by
   linear_combination two_mul_spur X
 
+/-- `T(X ∘ X²) = T(X)³ − 3 T(X) S(X) + 3 det X`. -/
 theorem trace_mul_mul_self (X : J) :
     trace (X * (X * X)) = trace X ^ 3 - 3 * trace X * spur X + 3 * det X := by
   rw [mul_mul_self, map_add, map_sub, map_smul, map_smul, map_smul, trace_mul_self_eq, trace_one,
@@ -66,10 +85,12 @@ theorem mul_self_mul_mul_self (X : J) : X * X * (X * X) = X * (X * (X * X)) := b
   rw [mul_mul_mul_self]
   linear_combination (norm := module) h
 
+/-- `X × X = X² − T(X) X + S(X) 1` in the complex Albert algebra. -/
 theorem albertCross_self (X : J) : albertCross X X = X * X - trace X • X + spur X • 1 := by
   rw [albertCross, albertForm, trace_mul_self_eq]
   module
 
+/-- `T(X × X) = S(X)`. -/
 theorem trace_albertCross_self (X : J) : trace (albertCross X X) = spur X := by
   rw [albertCross_self, map_add, map_sub, map_smul, map_smul, trace_mul_self_eq, trace_one,
     smul_eq_mul, smul_eq_mul]
@@ -80,9 +101,11 @@ theorem mul_albertCross_self (X : J) : X * albertCross X X = det X • 1 := by
   rw [albertCross_self, mul_add, mul_sub, mul_smul_comm, mul_smul_comm, mul_one, mul_mul_self]
   module
 
+/-- `(X, X × X) = 3 det X`. -/
 theorem albertForm_albertCross_self (X : J) : albertForm X (albertCross X X) = 3 * det X := by
   rw [albertForm, mul_albertCross_self, map_smul, trace_one, smul_eq_mul, mul_comm]
 
+/-- `(X × X)² = S(X) X² + (det X − T(X) S(X)) X + (S(X)² − T(X) det X) 1`. -/
 theorem albertCross_self_mul_albertCross_self (X : J) :
     albertCross X X * albertCross X X =
       spur X • (X * X) + (det X - trace X * spur X) • X + (spur X ^ 2 - trace X * det X) • 1 := by
@@ -94,6 +117,7 @@ theorem albertCross_self_mul_albertCross_self (X : J) :
   simp only [mul_mul_self, mul_add, mul_sub, mul_smul_comm, mul_one]
   module
 
+/-- `S(X × X) = T(X) det X`. -/
 theorem spur_albertCross_self (X : J) : spur (albertCross X X) = trace X * det X := by
   have h := two_mul_spur (albertCross X X)
   rw [trace_albertCross_self, albertCross_self_mul_albertCross_self, map_add, map_add, map_smul,
@@ -136,6 +160,7 @@ theorem albertCross_albertCross_polar (A B C D : J) :
 
 /-! ### The trace form is nondegenerate -/
 
+/-- An octonion over `ℂ` whose coefficients have sum of squared absolute values `0` is zero. -/
 theorem octonion_eq_zero_of_octonionNormSq_eq_zero {x : CayleyDickson ℍ[ℂ]}
     (h : octonionNormSq x = 0) : x = 0 := by
   unfold octonionNormSq at h
@@ -151,6 +176,7 @@ theorem octonion_eq_zero_of_octonionNormSq_eq_zero {x : CayleyDickson ℍ[ℂ]}
   refine CayleyDickson.ext (Quaternion.ext _ _ ?_ ?_ ?_ ?_) (Quaternion.ext _ _ ?_ ?_ ?_ ?_) <;>
     · apply e; linarith
 
+/-- An element `X` of the complex Albert algebra with `⟨X, X⟩ = 0` is zero. -/
 theorem eq_zero_of_albertHermitian_self_eq_zero {X : J} (h : albertHermitian X X = 0) : X = 0 := by
   rw [albertHermitian_self] at h
   have h' : (∑ i, Complex.normSq (X.diag i) + 2 * ∑ i, octonionNormSq (X.offDiag i) : ℝ) = 0 := by
@@ -172,6 +198,7 @@ theorem eq_zero_of_albertHermitian_self_eq_zero {X : J} (h : albertHermitian X X
   · exact Complex.normSq_eq_zero.1 (e1 i (Finset.mem_univ i))
   · exact octonion_eq_zero_of_octonionNormSq_eq_zero (e2 i (Finset.mem_univ i))
 
+/-- The trace form `(0, Y)` is zero. -/
 theorem albertForm_zero_left (Y : J) : albertForm 0 Y = 0 := by
   rw [albertForm, zero_mul, map_zero]
 
@@ -193,24 +220,32 @@ private noncomputable def tri (X Y Z : J) : ℂ := albertForm X (albertCross Y Z
 private noncomputable def pent (C A B D E : J) : ℂ :=
   albertForm C (albertCross (albertCross A B) (albertCross D E))
 
+/-- `(X, Y × Z)` is `tri X Y Z`. -/
 private theorem tri_of_right (X Y Z : J) : albertForm X (albertCross Y Z) = tri X Y Z := rfl
 
+/-- `(Y × Z, X)` is `tri X Y Z`, by the symmetry of the trace form. -/
 private theorem tri_of_left (X Y Z : J) : albertForm (albertCross Y Z) X = tri X Y Z :=
   albertForm_comm _ _
 
+/-- `(X, Y × Z) = (Y, X × Z)`: the trace form is associative for `×`. -/
 private theorem tri_swap (X Y Z : J) : tri X Y Z = tri Y X Z := albertForm_albertCross_swap X Y Z
 
+/-- `(X, Y × Z) = (X, Z × Y)`, because `×` is commutative. -/
 private theorem tri_comm (X Y Z : J) : tri X Y Z = tri X Z Y := by rw [tri, tri, albertCross_comm]
 
+/-- `(C, (A × B) × (D × E))` is `pent C A B D E`. -/
 private theorem pent_of_right (C A B D E : J) :
     albertForm C (albertCross (albertCross A B) (albertCross D E)) = pent C A B D E := rfl
 
+/-- `(C, (A × B) × (D × E)) = (C, (B × A) × (D × E))`. -/
 private theorem pent_comm (C A B D E : J) : pent C A B D E = pent C B A D E := by
   rw [pent, pent, albertCross_comm A]
 
+/-- `(C, (A × B) × (D × E)) = (C, (A × B) × (E × D))`. -/
 private theorem pent_comm' (C A B D E : J) : pent C A B D E = pent C A B E D := by
   rw [pent, pent, albertCross_comm D]
 
+/-- `(C, (A × B) × (D × E)) = (C, (D × E) × (A × B))`. -/
 private theorem pent_swap (C A B D E : J) : pent C A B D E = pent C D E A B := by
   rw [pent, pent, albertCross_comm (albertCross A B)]
 
@@ -241,19 +276,23 @@ theorem albertVee_derivation (A B X Y Z : J) :
   simp only [tri_swap, tri_comm, pent_comm', albertForm_comm]
   ring
 
+/-- `X × (−Y) = −(X × Y)`. -/
 theorem albertCross_neg_right (X Y : J) : albertCross X (-Y) = -albertCross X Y := by
   rw [← neg_one_smul ℂ Y, albertCross_smul_right]
   module
 
+/-- `A ∨ B` respects differences: `(A ∨ B)(X − Y) = (A ∨ B) X − (A ∨ B) Y`. -/
 theorem albertVee_sub (A B X Y : J) :
     albertVee A B (X - Y) = albertVee A B X - albertVee A B Y := by
   simp only [albertVee, albertForm_sub_right, albertCross_sub_right]
   module
 
+/-- `(A ∨ B)(−X) = −(A ∨ B) X`. -/
 theorem albertVee_neg (A B X : J) : albertVee A B (-X) = -albertVee A B X := by
   rw [← neg_one_smul ℂ X, albertVee_smul_right]
   module
 
+/-- The defining formula `(A ∨ B) X = ½ (B, X) A + ⅙ (A, B) X − 2 B × (A × X)`. -/
 theorem albertVee_def (A B X : J) : albertVee A B X =
     ((2⁻¹ : ℂ) * albertForm B X) • A + ((6⁻¹ : ℂ) * albertForm A B) • X
       - (2 : ℂ) • albertCross B (albertCross A X) := rfl
