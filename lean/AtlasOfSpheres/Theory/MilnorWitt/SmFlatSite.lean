@@ -1,4 +1,5 @@
 import AtlasOfSpheres.Theory.MilnorWitt.CodimOnePoints
+import AtlasOfSpheres.Theory.Motivic.SmoothNisnevich
 import TauCeti.AlgebraicGeometry.Sites.Nisnevich.Basic
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.CategoryTheory.Sites.Coverage
@@ -43,16 +44,20 @@ namespace AtlasOfSpheres
 
 /-! ### The category -/
 
+/-- Flat morphisms of schemes, as a `MorphismProperty` (see `smoothMorphisms` for why not
+`@Flat`). -/
+abbrev flatMorphisms : MorphismProperty Scheme.{u} := @Flat
+
 /-- The smooth schemes over `S` with the flat morphisms over `S` between them. It contains the
 smooth schemes with the smooth morphisms, the category of Morel's Proposition 1.8. -/
-abbrev SmFlat (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth @Flat S
+abbrev SmFlat (S : Scheme.{u}) : Type (u + 1) :=
+  MorphismProperty.Over smoothMorphisms flatMorphisms S
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (S : Scheme.{u}) : Category.{u} (SmFlat S) := inferInstance
 
 /-- The forgetful functor from the smooth `S`-schemes with flat morphisms to schemes. -/
 abbrev SmFlat.toScheme (S : Scheme.{u}) : SmFlat S ⥤ Scheme.{u} :=
-  MorphismProperty.Over.forget @Smooth @Flat S ⋙ Over.forget S
+  MorphismProperty.Over.forget smoothMorphisms flatMorphisms S ⋙ Over.forget S
 
 theorem SmFlat.keepsCodimLEOnePoints (k : Type u) [Field k]
     {X Y : SmFlat (Spec (CommRingCat.of k))} (f : X ⟶ Y) :
@@ -101,7 +106,7 @@ variable {S : Scheme.{u}}
 
 /-- The fibre product in `SmFlat S` along a morphism that is étale on the underlying schemes. -/
 def SmFlat.pullbackObj {A B X : SmFlat S} (f : A ⟶ X) (g : B ⟶ X) [Etale f.left] : SmFlat S :=
-  MorphismProperty.Over.mk @Flat (pullback.snd f.left g.left ≫ B.hom)
+  MorphismProperty.Over.mk flatMorphisms (pullback.snd f.left g.left ≫ B.hom)
     (have : Smooth B.hom := B.prop
      inferInstanceAs (Smooth (pullback.snd f.left g.left ≫ B.hom)))
 
@@ -166,7 +171,7 @@ abbrev FlatAbSheaf (k : Type u) [Field k] : Type (u + 1) :=
 
 /-- The base scheme as a smooth scheme over itself. -/
 def smFlatBase (S : Scheme.{u}) : SmFlat S :=
-  MorphismProperty.Over.mk @Flat (𝟙 S) (inferInstanceAs (Smooth (𝟙 S)))
+  MorphismProperty.Over.mk flatMorphisms (𝟙 S) (inferInstanceAs (Smooth (𝟙 S)))
 
 namespace FlatAbSheaf
 

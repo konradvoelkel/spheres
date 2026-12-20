@@ -47,32 +47,41 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- The category `Sm/S` of smooth schemes over `S`. -/
-abbrev SmSite (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth ⊤ S
+/-- Smooth morphisms of schemes, as a `MorphismProperty`.
 
-set_option backward.isDefEq.respectTransparency.types false in
+The sites below are built from this constant rather than from `@Smooth`, whose type is the
+unfolded `{X Y : Scheme} → (X ⟶ Y) → Prop`: with `@Smooth`, instance search for
+`MorphismProperty.Over` and `MorphismProperty.CostructuredArrow` has to unfold `MorphismProperty`
+to match the types, which needs `set_option backward.isDefEq.respectTransparency.types false` (as
+mathlib's `Scheme.Etale` does). -/
+abbrev smoothMorphisms : MorphismProperty Scheme.{u} := @Smooth
+
+/-- The category `Sm/S` of smooth schemes over `S`. -/
+abbrev SmSite (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over smoothMorphisms ⊤ S
+
 /-- `Sm/S` is a category, with morphisms in the universe of the schemes. -/
 instance (S : Scheme.{u}) : Category.{u} (SmSite S) := inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance (S : Scheme.{u}) : (MorphismProperty.Over.forget @Smooth ⊤ S).Full := inferInstance
+instance (S : Scheme.{u}) : (MorphismProperty.Over.forget smoothMorphisms ⊤ S).Full :=
+  inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance (S : Scheme.{u}) : (MorphismProperty.Over.forget @Smooth ⊤ S).Faithful := inferInstance
+instance (S : Scheme.{u}) : (MorphismProperty.Over.forget smoothMorphisms ⊤ S).Faithful :=
+  inferInstance
 
 /-- Every member of a Nisnevich covering is étale, hence smooth. -/
 theorem nisnevichPrecoverage_le_smooth :
-    nisnevichPrecoverage.{u} ≤ MorphismProperty.precoverage @Smooth :=
+    nisnevichPrecoverage.{u} ≤ MorphismProperty.precoverage smoothMorphisms :=
   nisnevichPrecoverage_le_etalePrecoverage.trans <| inf_le_right.trans
     (MorphismProperty.precoverage_monotone fun _ _ f (_ : Etale f) ↦ (inferInstance : Smooth f))
 
 instance (S : Scheme.{u}) :
-    (MorphismProperty.Over.forget @Smooth ⊤ S).LocallyCoverDense (nisnevichTopology.over S) :=
+    (MorphismProperty.Over.forget smoothMorphisms ⊤ S).LocallyCoverDense
+      (nisnevichTopology.over S) :=
   MorphismProperty.locallyCoverDense_forget_of_le _ nisnevichPrecoverage_le_smooth
 
 /-- The Nisnevich topology on `Sm/S`. -/
 def smNisnevichTopology (S : Scheme.{u}) : GrothendieckTopology (SmSite S) :=
-  (MorphismProperty.Over.forget @Smooth ⊤ S).restrictedTopology (nisnevichTopology.over S)
+  (MorphismProperty.Over.forget smoothMorphisms ⊤ S).restrictedTopology (nisnevichTopology.over S)
 
 
 variable {S : Scheme.{u}}
@@ -140,10 +149,9 @@ theorem isOneHypercoverDense_of_hasPullback [F.IsDenseSubsite J₀ J] [F.Full] [
 end OneHypercoverDense
 
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The affine smooth `S`-schemes: commutative rings `R` with a smooth morphism `Spec R ⟶ S`. -/
 def AffSmSite (S : Scheme.{u}) : Type (u + 1) :=
-  MorphismProperty.CostructuredArrow @Smooth ⊤ Scheme.Spec.{u} S
+  MorphismProperty.CostructuredArrow smoothMorphisms ⊤ Scheme.Spec.{u} S
 deriving Category
 
 namespace AffSmSite
@@ -152,17 +160,14 @@ namespace AffSmSite
 def toSm (S : Scheme.{u}) : AffSmSite S ⥤ SmSite S :=
   MorphismProperty.CostructuredArrow.toOver _ _ _
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `Spec` from affine smooth `S`-schemes to `Sm/S` is faithful. -/
 instance : (toSm S).Faithful :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Faithful
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `Spec` from affine smooth `S`-schemes to `Sm/S` is full. -/
 instance : (toSm S).Full :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Full
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The affine smooth `S`-schemes form an essentially small category. -/
 instance : EssentiallySmall.{u} (AffSmSite S) :=
   essentiallySmall_costructuredArrow_Spec _ fun _ _ f (_ : Smooth f) ↦ inferInstance

@@ -194,8 +194,8 @@ variable {S : Scheme.{u}}
 def gmUnitOf {U : (SmFtSite S)ᵒᵖ} {n : SimplexCategoryᵒᵖ} (g : ((gm S).obj U).right.obj n) :
     ((smFtFunctions S).obj U : Type u)ˣ :=
   GroupScheme.Gm.pointsMulEquiv
-    ((MorphismProperty.Over.forget @Smooth ⊤ S).obj ((SmFtSite.toSm S).obj U.unop))
-    ((MorphismProperty.Over.forget @Smooth ⊤ S).map
+    ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).obj ((SmFtSite.toSm S).obj U.unop))
+    ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).map
       (show (SmFtSite.toSm S).obj U.unop ⟶ gmSm S from g))
 
 open scoped MonObj in
@@ -203,7 +203,7 @@ theorem gmUnitOf_point (U : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ) :
     gmUnitOf (((gm S).obj U).point n) = 1 := by
   refine Eq.trans (congrArg (GroupScheme.Gm.pointsMulEquiv _) ?_)
     (map_one (GroupScheme.Gm.pointsMulEquiv
-      ((MorphismProperty.Over.forget @Smooth ⊤ S).obj ((SmFtSite.toSm S).obj U.unop))))
+      ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).obj ((SmFtSite.toSm S).obj U.unop))))
   rw [Hom.one_def]
   refine Over.OverMorphism.ext ?_
   change (toSmBase ((SmFtSite.toSm S).obj U.unop)).left ≫ _ = _ ≫ _
@@ -214,8 +214,8 @@ theorem gmUnitOf_map {U V : (SmFtSite S)ᵒᵖ} (f : U ⟶ V) {n : SimplexCatego
     (gmUnitOf (((gm S).map f).right.app n g) : (smFtFunctions S).obj V) =
       (smFtFunctions S).map f (gmUnitOf g) := by
   have h := GroupScheme.Gm.pointsMulEquiv_naturality
-    ((MorphismProperty.Over.forget @Smooth ⊤ S).map ((SmFtSite.toSm S).map f.unop))
-    ((MorphismProperty.Over.forget @Smooth ⊤ S).map
+    ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).map ((SmFtSite.toSm S).map f.unop))
+    ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).map
       (show (SmFtSite.toSm S).obj U.unop ⟶ gmSm S from g))
   exact congrArg Units.val h
 
@@ -264,6 +264,8 @@ theorem kqStructureApp_apply (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n : SimplexCate
   unfold kqStructureApp
   exact PtSSet.circleSmashLift_apply _ (kqStructure_map S j U) _ _ _ n s x a
 
+-- Without this option `rw [bottPt_natural]` below fails: the simplices of the interval, an
+-- object of `Under`, are those of `Δ[1]` only by unfolding a type.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **The structure map `(S¹ ∧ 𝒢𝒲^{[j]}) ∧ 𝔾ₘ ⟶ 𝒢𝒲^{[j+1]}`**, the product with the Bott element. -/
 def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j + 1) where
