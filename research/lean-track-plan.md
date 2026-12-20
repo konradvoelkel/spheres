@@ -5,6 +5,78 @@
 > reading, not in Lean. Decisions that are Konrad's are at the end; nothing here waits for them silently.
 > The older plan with the history of each package is [`lean-next-steps.md`](lean-next-steps.md).
 
+## Revised on 2026-12-20: consolidate, then decide what to fund
+
+Konrad, 2026-12-20: come to an intermediate stopping point; merge, push and deploy; revise the plans; then work in several lanes on making the
+Lean code fit for mathlib (closer to the conceptual proof a human prefers, readable names, documentation); then one lane on the global structure
+(plans only); then merge, push, deploy and tag a new version. The stopping point is reached: the three rounds of wave 3 are merged and live
+(`f4ec2e8`), every lane is paused. This section is the revised plan; the sections below stay as the record.
+
+### R1. Where it stands
+
+157 proved, 3,455 statements, 28 items without a statement. Waves 0–2 are done as far as they go without Konrad; wave 3 had three rounds,
+each lane to a sub-milestone. What each lane left, with its size:
+
+| Lane | Last done | Next | Then |
+|---|---|---|---|
+| C | C3.2b: the two-row exact sequence in homology over a CW base, `m ≥ d + 1` | low degrees `m ≤ d` (S) | C3.3, the classical Gysin sequence (M), its cells; an arbitrary base (S–M, not needed for sphere bundles) |
+| G | Q_q a fibrant local discrete space | the values `π_{b,b}(Q_q)` for `b ≥ q + 1` (M–L, four pieces) | V4.3 on the frame (L, in lane K's files) |
+| K | R3, part one: `Re` preserves binary products and the point | rest of R3: pointed realization, smash products (M) | R4 M, R5 M, R6 XL (a question: left Quillen, `π`-isomorphisms), R7 L (a question: the `C₂` 2-completion against the `(2, η)`-completion), R8 S |
+| L | C2C.1: homotopic maps of `C₂`-spectra are equal in `SH(C₂)` | C2C.2, Whitehead for fibrant `C₂`-spaces (S–M) | to C2C.4 (5–7 sessions: maps into `Ω`-spectra), to C2C.7 (12–18 sessions: completions exist); K5 (motivic) stopped |
+| U | E3b: smash products of representation spheres for any group | a clean-up of the `C₂` files that E3b subsumes (about 300 lines, S) | E3c (L, optional) |
+
+### R2. The one bottleneck: stability
+
+Both completions, in `SH(C₂)` (lane L, C2C) and in `SH(k)` (K5), need that fibre sequences of spectra are cofibre sequences, and with them K2's
+realization rules after completion and all of G2 (wave 2's last 17 items). Lane L found that this needs Freudenthal's theorem or Blakers–Massey
+for simplicial sets (or a homotopy from the cyclic permutation of `S^ρ ∧ S^ρ ∧ S^ρ` to the identity); none is in mathlib, TauCeti or here. The
+library has Freudenthal for spheres by compressing cubes (`Theory/Classical/Freudenthal.lean`); F7 (Freudenthal for `n`-connected spaces) and F8
+(Blakers–Massey) of `lean-next-steps.md` §5 were planned and never needed until now. So the next large package, if Konrad funds it, is one theorem
+shared by both sides: **Freudenthal for `n`-connected Kan complexes**, either directly or transported from spaces along TauCeti's realization. Its size
+is not known yet; a design note comes first. Without it wave 2 cannot be finished, and K2's ten rules and G2 stay stated, not proved.
+
+What else is left of wave 2 rests on hard theorems or foundations not started: the two rules of `J` (Adams' theorem), `Spin(9) → F₄` (L5,
+parked), the item completed at 3 (Asok–Fasel's exact sequence), and items on `Hmot` and `KadamsQ`.
+
+### R3. Next: a quality round (Q), then a plan for the superstructure (S)
+
+Measured on 2026-12-20 (hand-written files, `scripts`-free count): 350 files, 100,136 lines, 8,048 declarations, 73% with a docstring, 60
+declarations longer than about 55 lines, 6 `erw` in 3 files, 28 `set_option` (27 of them `backward.isDefEq.respectTransparency.types false in`,
+which TauCeti would not take). By area:
+
+| Area | Files | Lines | Docstrings | Long |
+|---|---|---|---|---|
+| `Theory/Morel` | 23 | 11,296 | 72% | 26 |
+| `Theory/Equivariant` | 40 | 13,548 | 62% | 9 |
+| `Theory/Motivic` | 52 | 12,120 | 84% | 2 |
+| `Theory/Groups` | 26 | 9,149 | 82% | 1 |
+| `Theory/MilnorWitt` | 23 | 8,544 | 57% | 3 |
+| `Theory/KTheory` | 29 | 6,939 | 59% | 0 |
+| `Theory/Realization` | 22 | 5,914 | 59% | 4 |
+| `Theory/Classical` | 17 | 5,649 | 97% | 3 |
+| `Theory/Stable` | 20 | 4,972 | 90% | 0 |
+| `Theory/Steenrod` | 16 | 4,600 | 43% | 2 |
+| `Theory/Foundations` | 13 | 3,491 | 86% | 6 |
+| `Theory/Presheaf` | 6 | 1,962 | 94% | 0 |
+| `ForTauCeti/` | 33 | 8,228 | 92% | 3 |
+| `ForMathlib/` | 20 | 2,563 | 80% | 1 |
+
+**Q, one round in five lanes**, each on the areas it owns for this round: C `Foundations`, `Classical`, `Steenrod`, `ForTauCeti/`; G `Motivic`,
+`MilnorWitt`, `KTheory`; L `Groups`, `Morel`; K `Stable`, `Realization`, `Presheaf`; U `Equivariant`, `ForMathlib/`, `Interface/`, `lean/STYLE.md`.
+The aims are those of §3 and `lean/STYLE.md`: proofs that follow the conceptual argument (a general lemma where the proof is general, the
+written proof's steps as named lemmas), names by mathlib's conventions, a docstring on every declaration that says the mathematics, module
+docstrings with main results, generality and references; no `erw`, no non-terminal `simp`; each `set_option ... respectTransparency` removed
+where the underlying cause can be fixed. **No atlas statement changes**, and the generated files are not touched. A declaration used outside the
+lane's own areas keeps its name; a rename it wants goes to a list for the integrator. Each lane takes the worst files first, stops at a good point
+within the round, and reports the numbers before and after, and what it would do next.
+
+**S, after Q is merged: one lane (U) writes the plan for the superstructure**, as a note in `research/`, building on `lean-refactoring.md`
+(§3.4, §4.2–4.4, §4.7, §4.8 not built): the folders and namespaces by subject, `module` and `public import`, the `Core.lean` bottleneck, the
+constructions that exist several times (stabilizations, block embeddings, long exact sequences, completions, the stable frame and its two instances),
+what mathlib and TauCeti now have, and an order of packages with sizes. Plans only; nothing is moved in this step.
+
+Then merge, push, deploy and tag `v0.8.0`. What to fund after that (stability, R2; the lanes' next steps, R1) is Konrad's choice.
+
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
