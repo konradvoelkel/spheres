@@ -377,6 +377,11 @@ Everything else is independent.
   good sub-milestone, with a design note first: lane K the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)); lane C the debt of its four
   foundation files (Foundations into `CLEAN`), then C3; lane G M3 (V4); lane L K5 (a completion of the sphere exists in `SH(k)`); lane U U3
   (`lean-upstream.md` for waves 2 and 3, lane U's file this round), then E3 as a design note only.
+  Done in that round: C3.1 (a spectral sequence with two rows d apart), Foundations clean, M3 step 1 (𝔾ₘ^{∧q} → Q_q), R1 of the
+  Betti realization, K5.1, U3, the E3 design note (E3a S, E3b M, E3c L). **Second round of wave 3, 2026-12-20** (Konrad: "Go on"),
+  each lane to its first good sub-milestone and then paused: lane C C3.2 (the Serre spectral sequence in the cohomological shape); lane G
+  M3's local isomorphism and 𝔸¹-invariance; lane K R2, then pause; lane L K5.2 (homotopic maps are equal in `SH`), then K5 stops with
+  existence open; lane U E3a.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
