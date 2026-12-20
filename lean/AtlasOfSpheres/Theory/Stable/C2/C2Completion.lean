@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Stable.C2.C2HomotopyData
-import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Completion
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumCompletion
 
 /-!
 # The completed `C₂`-equivariant sphere, by its universal property
@@ -13,22 +13,25 @@ the reflection to the orthogonal of a property of objects
 (`ForMathlib/CategoryTheory/Localization/Completion.lean`), here of "`p` acts invertibly on all
 homotopy groups". It is stated by its universal property, with no construction.
 
+The general part, `p`-local objects, `p`-complete objects, completions and the homotopy objects of
+a completed sphere, is stated once for every stable frame
+(`ForMathlib/CategoryTheory/SequentialSpectrumCompletion.lean`); here it is applied to
+`C2Spectrum.stableFrame`. The names `C2Spectrum.SH.IsLocalAway`, `SH.IsComplete`,
+`SH.IsCompletion`, `SH.isIso_of_isComplete` and `C2CompletedStablePi.iso` are deprecated aliases
+of the general ones.
+
 ## Main definitions
 
-* `C2Spectrum.SH.IsLocalAway p`, a property of the objects of `SH(C₂)`: `p` acts invertibly on every
-  group `π_{s,w}(Z)`.
-* `C2Spectrum.SH.IsComplete p E`, `C2Spectrum.SH.IsCompletion p c`: the `p`-complete objects and the
-  `p`-completions.
 * `C2SphereCompletionAt P`, `C2SphereCompletion p`: a completion of the sphere of `SH(C₂)` at a
-  property `P`, and at `p` (`ObjectProperty.Reflection`).
+  property `P`, and at `p` (`SequentialSpectrum.StableFrame.SphereCompletionAt`, with
+  `stableFrame.IsLocalAway p`: `p` acts invertibly on every group `π_{s,w}(Z)`).
 * `C2CompletedStablePi C s w`: the group `π_{s,w}` of a completed sphere `C`.
 
 ## Main results
 
-* `C2CompletedStablePi.iso`: **the homotopy groups of a completed sphere do not depend on the
-  completion**, because two completions are isomorphic under the sphere.
-* `C2Spectrum.SH.isIso_of_isComplete`: a `p`-completion of a `p`-complete object is an isomorphism
-  (`ObjectProperty.IsReflection.isIso`).
+* `SequentialSpectrum.StableFrame.completedStablePiIso`: **the homotopy groups of a completed
+  sphere do not depend on the completion**, because two completions are isomorphic under the
+  sphere.
 
 ## What is and is not proved
 
@@ -37,9 +40,9 @@ every completion is a statement only as far as one exists. In the literature it 
 localization at the Moore spectrum `𝟙/p`) and is `holim_n 𝟙/pⁿ`; neither the cofibre nor a homotopy
 limit of our spectra is formalized. That "`p` acts invertibly on all homotopy groups" is acyclicity
 for `𝟙/p`, and that "at most one map from each such object" is locality for `𝟙/p`, rest on the same
-remarks as on the motivic side (`MotivicCompletion.lean`): isomorphisms of `SH(C₂)` are detected on
-the homotopy groups (`C2Spectrum.isIso_toSH_map_iff` for the maps of spectra), and the class is
-closed under suspensions. Not formalized.
+remarks as on the motivic side (`MotivicCompletion.lean`): isomorphisms of `SH(C₂)` are detected
+on the homotopy groups (`HomotopyData.isIso_toStable_map_iff` for the maps of spectra), and the
+class is closed under suspensions. Not formalized.
 
 **Not here: the realization of a completed sphere.** The atlas compares the stems of the completed
 motivic sphere over `ℝ` with those of the completed `C₂`-equivariant sphere along Betti realization.
@@ -73,35 +76,24 @@ namespace C2Spectrum
 
 namespace SH
 
-/-- **`p` acts invertibly on all homotopy groups of `Z`**, a property of the objects of `SH(C₂)`.
-It is meant to say `Z/p = 0`, that `Z` is acyclic for the Moore spectrum `𝟙/p` (not formalized). -/
-def IsLocalAway (p : ℕ) : ObjectProperty SH :=
-  fun Z ↦ ∀ s w : ℤ, IsIso (p • 𝟙 ((stablePi s w).obj Z))
+/-- `p` acts invertibly on all homotopy groups of `Z`. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsLocalAway +typeChanged (since := "2026-12-20")]
+abbrev IsLocalAway (p : ℕ) : ObjectProperty SH := stableFrame.IsLocalAway p
 
-/-- Being local away from `p` is invariant under isomorphism. -/
-instance (p : ℕ) : (IsLocalAway p).IsClosedUnderIsomorphisms where
-  of_iso {Z Z'} e h s w := by
-    have := h s w
-    let e' := (stablePi s w).mapIso e
-    have h' : p • 𝟙 ((stablePi s w).obj Z') =
-        e'.inv ≫ (p • 𝟙 ((stablePi s w).obj Z)) ≫ e'.hom := by
-      rw [Preadditive.nsmul_comp, Category.id_comp, Preadditive.comp_nsmul, Iso.inv_hom_id]
-    rw [h']
-    infer_instance
+/-- `E` is `p`-complete. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsComplete +typeChanged (since := "2026-12-20")]
+abbrev IsComplete (p : ℕ) (E : SH) : Prop := stableFrame.IsComplete p E
 
-/-- **`E` is `p`-complete**: an object of `SH(C₂)` that receives at most one map from every object
-on whose homotopy groups `p` acts invertibly (`ObjectProperty.complete`). -/
-abbrev IsComplete (p : ℕ) (E : SH) : Prop := (IsLocalAway p).complete E
-
-/-- **`c : X ⟶ E` is a `p`-completion of `X`**: `E` is `p`-complete, and every map from `X` to a
-`p`-complete object factors through `c` in exactly one way (`ObjectProperty.IsCompletion`). -/
-abbrev IsCompletion (p : ℕ) {X E : SH} (c : X ⟶ E) : Prop :=
-  (IsLocalAway p).IsCompletion c
+/-- `c : X ⟶ E` is a `p`-completion of `X`. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsCompletion +typeChanged (since := "2026-12-20")]
+abbrev IsCompletion (p : ℕ) {X E : SH} (c : X ⟶ E) : Prop := stableFrame.IsCompletion p c
 
 /-- A `p`-completion of an object that is itself `p`-complete is an isomorphism. -/
-theorem isIso_of_isComplete (p : ℕ) {X E : SH} {c : X ⟶ E} (h : IsCompletion p c)
-    (hX : IsComplete p X) : IsIso c :=
-  h.isIso hX
+@[deprecated SequentialSpectrum.HomotopyData.isIso_of_isComplete +typeChanged
+  (since := "2026-12-20")]
+theorem isIso_of_isComplete (p : ℕ) {X E : SH} {c : X ⟶ E} (h : stableFrame.IsCompletion p c)
+    (hX : stableFrame.IsComplete p X) : IsIso c :=
+  stableFrame.isIso_of_isComplete p h hX
 
 end SH
 
@@ -110,26 +102,26 @@ end C2Spectrum
 open C2Spectrum
 
 /-- **A completion of the sphere of `SH(C₂)` at a property `P` of its objects**: an object with a
-map from the sphere that is a `P`-completion (`ObjectProperty.Reflection` of the sphere to
-`P.complete`). **The type may be empty**: that a completion exists is not proved. Any two are
-isomorphic under the sphere (`ObjectProperty.Reflection.iso`). -/
-abbrev C2SphereCompletionAt (P : ObjectProperty SH) : Type 1 :=
-  P.complete.Reflection SH.sphere
+map from the sphere that is a `P`-completion (`SequentialSpectrum.StableFrame.SphereCompletionAt`).
+**The type may be empty**: that a completion exists is not proved. Any two are isomorphic under the
+sphere (`ObjectProperty.Reflection.iso`). -/
+abbrev C2SphereCompletionAt (P : ObjectProperty SH) : Type 1 := stableFrame.SphereCompletionAt P
 
 /-- **A `p`-completion of the sphere of `SH(C₂)`**, `𝟙^∧_p`: an object with a map from the sphere
-that is a `p`-completion (`C2Spectrum.SH.IsCompletion`). -/
-abbrev C2SphereCompletion (p : ℕ) : Type 1 := C2SphereCompletionAt (SH.IsLocalAway p)
+that is a `p`-completion (`SequentialSpectrum.HomotopyData.IsCompletion`). -/
+abbrev C2SphereCompletion (p : ℕ) : Type 1 := C2SphereCompletionAt (stableFrame.IsLocalAway p)
 
 /-- **The homotopy group `π_{s,w}` of a completion of the sphere of `SH(C₂)`**; for a
 `p`-completion it is `π_{s,w}(𝟙^∧_p) = π_{(s-w)+wσ}(𝟙^∧_p)`. -/
-def C2CompletedStablePi {P : ObjectProperty SH} (C : C2SphereCompletionAt P) (s w : ℤ) :
+abbrev C2CompletedStablePi {P : ObjectProperty SH} (C : C2SphereCompletionAt P) (s w : ℤ) :
     AddCommGrpCat.{0} :=
-  (SH.stablePi s w).obj C.obj
+  SequentialSpectrum.StableFrame.completedStablePi C s w
 
-/-- **The homotopy groups of a completed sphere do not depend on the completion**: two completions
-are isomorphic under the sphere, and `π_{s,w}` is a functor on `SH(C₂)`. -/
-def C2CompletedStablePi.iso {P : ObjectProperty SH} (C C' : C2SphereCompletionAt P) (s w : ℤ) :
+/-- The homotopy groups of a completed sphere do not depend on the completion. -/
+@[deprecated SequentialSpectrum.StableFrame.completedStablePiIso +typeChanged
+  (since := "2026-12-20")]
+abbrev C2CompletedStablePi.iso {P : ObjectProperty SH} (C C' : C2SphereCompletionAt P) (s w : ℤ) :
     C2CompletedStablePi C s w ≅ C2CompletedStablePi C' s w :=
-  (SH.stablePi s w).mapIso (C.iso C')
+  SequentialSpectrum.StableFrame.completedStablePiIso C C' s w
 
 end AtlasOfSpheres

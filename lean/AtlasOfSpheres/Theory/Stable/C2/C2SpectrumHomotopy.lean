@@ -1,49 +1,41 @@
 import AtlasOfSpheres.Theory.Stable.C2.C2HomotopyData
-import AtlasOfSpheres.Theory.Presheaf.SPshCylinder
-import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumSmash
 
 /-!
-# Homotopic maps of `C₂`-spectra are equal in `SH(C₂)`
+# Homotopic maps of `C₂`-spectra are equal in `SH(C₂)`: the old names
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The `C₂` instance of `MotivicSpectrumHomotopy.lean`, and the first step (C2C.1) towards the
-existence of completions in `SH(C₂)` (`C2Completion.lean`). A homotopy of maps `f f' : E ⟶ F` of
-`C₂`-spectra is a map `Δ[1]₊ ∧ E ⟶ F` of spectra that is `f` and `f'` at the two ends. Homotopic
-maps become equal in `SH(C₂)`: the projection `Δ[1]₊ ∧ E ⟶ E` is a `π_{*,*}`-isomorphism, because
-the cylinder contracts to an end and pointed homotopies survive the fibrant replacement and the
-loops. With `Localization.homEquivOfLocal`
-(`ForMathlib/CategoryTheory/Localization/HomToLocal.lean`) this is the condition `map_eq` for
-homotopy classes of maps into a `C₂`-spectrum.
+A homotopy of maps `f f' : E ⟶ F` of `C₂`-spectra is a map `Δ[1]₊ ∧ E ⟶ F` of spectra that is `f`
+and `f'` at the two ends, and homotopic maps are equal in `SH(C₂)`. All of this is now the general
+construction for the stable frame `C2Spectrum.stableFrame` (`C2HomotopyData.lean`):
+* the homotopies: `C2Spectrum.stableFrame.Homotopy f f'`
+  (`SequentialSpectrum.StableFrame.Homotopy`), with `SequentialSpectrum.Homotopy.ptHomotopy` (a
+  pointed homotopy on every level, `Theory/Presheaf/SPshStableFrame.lean`) and
+  `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` (**homotopic maps are equal in
+  `SH(C₂)`**);
+* the cylinder: `C2Spectrum.stableFrame.cylinder E`, on the interval
+  `SPshFrame.cylinderInterval C2Orbit`;
+* pointed-homotopic maps have pointed-homotopic fibrant replacements
+  (`SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`) and agree on `π_{m+1+w,w}`
+  (`C2Space.piBigraded_map_eq_of_ptHomotopy`, `C2HomotopyData.lean`).
+
+This file keeps the names under which these were first stated for `C₂`, as deprecated aliases.
 
 ## Main definitions and results
 
-* `C2Space.nonempty_ptHomotopy_fibrantReplacement_map`: pointed-homotopic maps of pointed
-  `C₂`-spaces have pointed-homotopic fibrant replacements;
-  `C2Space.piBigraded_map_eq_of_ptHomotopy`: **pointed-homotopic maps agree on `π_{m+1+w,w}` at
-  `C₂/C₂`**.
-* `C2Spectrum.rhoSuspStrength`: the left strength of the `ρ`-suspension, so that a pointed
-  `C₂`-space can be smashed with a `C₂`-spectrum (`SequentialSpectrum.smashLeft`).
-* `C2Spectrum.cylinderInterval`, `C2Spectrum.cylinderOf E`: `Δ[1]₊` as an interval, and
-  `Δ[1]₊ ∧ E` as a cylinder in the sense of
-  `ForMathlib/CategoryTheory/SequentialSpectrumCylinder.lean`.
-* `C2Spectrum.Homotopy f f'`, with `Homotopy.ptHomotopy` (a pointed homotopy on every level) and
-  `Homotopy.toSH_map_eq`: **homotopic maps of `C₂`-spectra are equal in `SH(C₂)`**.
+The deprecated names `C2Space.nonempty_ptHomotopy_fibrantReplacement_map`,
+`C2Spectrum.cylinderInterval`, `C2Spectrum.cylinderInterval_π_map`, `C2Spectrum.cylinderOf`,
+`C2Spectrum.Homotopy`, `C2Spectrum.Homotopy.ptHomotopy` and `C2Spectrum.Homotopy.toSH_map_eq`.
 
 ## Generality
 
-`C₂` and universe `0`, as in `C2Spectrum.lean`; the frame and spectrum parts are shared with the
-motivic side (`Theory/Presheaf/SPshCylinder.lean`,
-`ForMathlib/CategoryTheory/SequentialSpectrumSmash.lean`). Only one direction is proved: that every
-equality in `SH(C₂)` comes from a homotopy needs the stable model structure of `C₂`-spectra
-(C2C.2 to C2C.4 of the plan of lane L), not formalized.
+`C₂` and universe `0`, as in `C2Spectrum.lean`. Only one direction is proved: that every equality
+in `SH(C₂)` comes from a homotopy needs the stable model structure of `C₂`-spectra, not formalized.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
-  Birkhäuser, 1999, §II.3 (simplicial model categories, homotopies through a cylinder). Not read
-  for this file; the arguments are the standard ones.
+None read for this file.
 -/
 
 open CategoryTheory Limits MonoidalCategory TauCeti
@@ -56,24 +48,13 @@ namespace C2Space
 
 open SPshFrame
 
-/-- **Pointed-homotopic maps have pointed-homotopic fibrant replacements.** -/
+/-- Pointed-homotopic maps have pointed-homotopic fibrant replacements. -/
+@[deprecated SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap +typeChanged
+  (since := "2026-12-20")]
 theorem nonempty_ptHomotopy_fibrantReplacement_map {X Y : C2Space} {f f' : X ⟶ Y}
     (P : PtHomotopy C2Orbit f f') :
     Nonempty (PtHomotopy C2Orbit (fibrantReplacement.map f) (fibrantReplacement.map f')) :=
-  nonempty_ptHomotopy_of_ptHomotopy C2SPsh.cotensorData
-    (C2SPsh.frame.isFibrant_pointedFibrantReplacement Y) _ _
-    { H := P.H ≫ C2SPsh.frame.toPointedFibrantReplacement Y
-      ι₀ := (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) P.ι₀).trans
-        ((Category.assoc _ _ _).trans (congrArg _ (toFibrantReplacement.naturality f))))
-      ι₁ := (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) P.ι₁).trans
-        ((Category.assoc _ _ _).trans (congrArg _ (toFibrantReplacement.naturality f')))) }
-
-/-- **Pointed-homotopic maps agree on `π_{m+1+w,w}` at `C₂/C₂`.** -/
-theorem piBigraded_map_eq_of_ptHomotopy {X Y : C2Space} {f f' : X ⟶ Y}
-    (P : PtHomotopy C2Orbit f f') (m w : ℕ) :
-    (piBigraded m w).map f = (piBigraded m w).map f' := by
-  obtain ⟨Q⟩ := nonempty_ptHomotopy_fibrantReplacement_map P
-  exact piMap_eq_of_ptHomotopy _ (ptHomotopySortedLoops m w Q)
+  nonempty_ptHomotopy_pointedFibrantReplacementMap C2SPsh.cotensorData P
 
 end C2Space
 
@@ -81,55 +62,39 @@ namespace C2Spectrum
 
 open C2Space SPshFrame
 
-/-- **The left strength of the `ρ`-suspension**: `K ∧ -` moves past `S¹` by the braiding
-(`SequentialSpectrum.braidedStrength`). -/
-def rhoSuspStrength : SequentialSpectrum.LeftStrength rhoSusp :=
-  SequentialSpectrum.braidedStrength circle signSphere
-
-/-- The cylinder `Δ[1]₊` with its two ends and its collapse to `S⁰`, an interval of pointed
-`C₂`-spaces. -/
-def cylinderInterval : SequentialSpectrum.Interval C2Space where
-  obj := cylinder
-  ι := cylinderι
-  q := cylinderCollapseNat
-  ι_q := cylinderι_cylinderCollapseNat
+/-- The cylinder `Δ[1]₊` as an interval of pointed `C₂`-spaces. -/
+@[deprecated SPshFrame.cylinderInterval +typeChanged (since := "2026-12-20")]
+abbrev cylinderInterval : SequentialSpectrum.Interval C2Space := SPshFrame.cylinderInterval C2Orbit
 
 /-- The projection of the cylinder `Δ[1]₊ ∧ E_n` followed by an end is the identity on the
-homotopy groups: it is pointed homotopic to the identity (`cylinderContraction`). -/
+homotopy groups. -/
+@[deprecated SequentialSpectrum.StableFrame.π_map_interval +typeChanged (since := "2026-12-20")]
 lemma cylinderInterval_π_map (E : C2Spectrum) (n m w : ℕ) :
-    (homotopyData.π m w).map ((cylinderInterval.q ≫ cylinderInterval.ι 0) ▷ E.obj n) = 𝟙 _ :=
-  (piBigraded_map_eq_of_ptHomotopy ((cylinderContraction C2Orbit).whiskerRight (E.obj n))
-    m w).trans ((congrArg (piBigraded m w).map (id_whiskerRight _ _)).trans
-      ((piBigraded m w).map_id _))
+    (homotopyData.π m w).map
+      (((SPshFrame.cylinderInterval C2Orbit).q ≫ (SPshFrame.cylinderInterval C2Orbit).ι 0) ▷
+        E.obj n) = 𝟙 _ :=
+  stableFrame.π_map_interval (E.obj n) m w
 
-/-- **The cylinder `Δ[1]₊ ∧ E` of a `C₂`-spectrum** (`HomotopyData.Cylinder`). -/
-def cylinderOf (E : C2Spectrum) : homotopyData.Cylinder E :=
-  homotopyData.cylinderOfInterval rhoSuspStrength cylinderInterval E (cylinderInterval_π_map E)
+/-- The cylinder `Δ[1]₊ ∧ E` of a `C₂`-spectrum. -/
+@[deprecated SequentialSpectrum.StableFrame.cylinder +typeChanged (since := "2026-12-20")]
+abbrev cylinderOf (E : C2Spectrum) : homotopyData.Cylinder E := stableFrame.cylinder E
 
-/-- A **homotopy** between maps `f f' : E ⟶ F` of `C₂`-spectra: a map `Δ[1]₊ ∧ E ⟶ F` of spectra
-that is `f` at the end `δ 0` and `f'` at the end `δ 1`. -/
-abbrev Homotopy {E F : C2Spectrum} (f f' : E ⟶ F) : Type :=
-  SequentialSpectrum.Homotopy rhoSuspStrength cylinderInterval f f'
-
-namespace Homotopy
-
-variable {E F : C2Spectrum} {f f' : E ⟶ F}
+/-- A homotopy between maps of `C₂`-spectra. -/
+@[deprecated SequentialSpectrum.StableFrame.Homotopy +typeChanged (since := "2026-12-20")]
+abbrev Homotopy {E F : C2Spectrum} (f f' : E ⟶ F) : Type := stableFrame.Homotopy f f'
 
 /-- A homotopy of maps of spectra is a pointed homotopy on every level. -/
-def ptHomotopy (P : Homotopy f f') (n : ℕ) : PtHomotopy C2Orbit (f.app n) (f'.app n) where
-  H := P.H.app n
-  ι₀ := (Iso.inv_comp_eq _).1 (P.ι₀_app n)
-  ι₁ := (Iso.inv_comp_eq _).1 (P.ι₁_app n)
+@[deprecated SequentialSpectrum.Homotopy.ptHomotopy +typeChanged (since := "2026-12-20")]
+abbrev Homotopy.ptHomotopy {E F : C2Spectrum} {f f' : E ⟶ F} (P : stableFrame.Homotopy f f')
+    (n : ℕ) : PtHomotopy C2Orbit (f.app n) (f'.app n) :=
+  SequentialSpectrum.Homotopy.ptHomotopy P n
 
-/-- **Homotopic maps of `C₂`-spectra are equal in `SH(C₂)`.**
-
-Proof: the projection of the cylinder `Δ[1]₊ ∧ E` is a `π_{*,*}`-isomorphism
-(`HomotopyData.Cylinder.piIsomorphisms_p`, with `cylinderOf`), so its two ends agree in `SH(C₂)`;
-`f` and `f'` are the two ends followed by the homotopy. -/
-theorem toSH_map_eq (P : Homotopy f f') : toSH.map f = toSH.map f' :=
-  (cylinderOf E).toStable_map_eq P.H P.ι₀ P.ι₁
-
-end Homotopy
+/-- Homotopic maps of `C₂`-spectra are equal in `SH(C₂)`. -/
+@[deprecated SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq +typeChanged
+  (since := "2026-12-20")]
+theorem Homotopy.toSH_map_eq {E F : C2Spectrum} {f f' : E ⟶ F} (P : stableFrame.Homotopy f f') :
+    toSH.map f = toSH.map f' :=
+  SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq P
 
 end C2Spectrum
 
