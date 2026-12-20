@@ -115,6 +115,7 @@ import AtlasOfSpheres.Theory.Motivic.GmSmash
 import AtlasOfSpheres.Theory.Motivic.OneLocus
 import AtlasOfSpheres.Theory.Motivic.GmSmashModel
 import AtlasOfSpheres.Theory.Motivic.GmSmashSheaf
+import AtlasOfSpheres.Theory.Motivic.GmSmashCompare
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorSymbols
 import AtlasOfSpheres.Theory.MilnorWitt.CodimOnePoints
 import AtlasOfSpheres.Theory.MilnorWitt.SmFlatSite
