@@ -9,6 +9,30 @@ import TauCeti.Topology.Homotopy.MappingPath.Fiber
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+For a realization `T` and a pointed space `K` with a self-map, the pointed motivic space
+`U ↦ Sing Map(T(U), K)` (`Realization.space`) is fibrant. A loop in the points of `𝔾ₘ` at the unit
+(`Realization.GmLoop`) turns its `𝔾ₘ`-loops into its loops: a point of the homotopy fibre of
+`Map(𝔾ₘ × U, K) ⟶ Map(U, K)` is a map `m` on `𝔾ₘ × U` and a path `p` from its restriction to the
+constant map, and its loop runs backwards along `p` on the first third of the interval, along the
+loop in `𝔾ₘ` (through `m`) on the middle third and forwards along `p` on the last third.
+
+## Main definitions
+
+* `EqSpace`: a pointed space with a based self-map; `EqSpace.loops ε`, its loops, the self-map
+  reversing the loops for `ε = true`.
+* `Realization.space K`: the pointed motivic space `U ↦ Sing Map(T(U), K)`.
+* `Realization.GmLoop ε`: a loop in the points of `𝔾ₘ` at the unit, compatible with the action.
+* `Realization.fibreToLoops`: the map from the simplicial homotopy fibre of the `𝔾ₘ`-restriction
+  to `Realization.space (K.loops ε)`.
+
+## Generality
+
+Any realization `R : Realization S Unit` over any base scheme, any pointed space with a self-map.
+
+## References
+
+None read for this file: the construction of the loop is ours.
 -/
 
 universe u
@@ -37,6 +61,7 @@ structure EqSpace : Type (u + 1) where
 def flip (ε : Bool) : C(I, I) :=
   if ε then ⟨unitInterval.symm, unitInterval.continuous_symm⟩ else .id I
 
+/-- `flip ε` is an involution. -/
 lemma flip_flip (ε : Bool) (t : I) : flip ε (flip ε t) = t := by
   cases ε
   · rfl
@@ -49,16 +74,18 @@ namespace EqSpace
 def loops (ε : Bool) (K : EqSpace.{u}) : EqSpace.{u} where
   X := TopCat.of {p : C(I, K.X) // p 0 = K.pt ∧ p 1 = K.pt}
   act :=
-    { toFun p := ⟨K.act.comp (p.1.comp (flip ε)), by
-        obtain ⟨h₀, h₁⟩ := p.2
+    { toFun p := ⟨K.act.comp (p.val.comp (flip ε)), by
+        obtain ⟨h₀, h₁⟩ := p.property
         cases ε <;> simp [flip, h₀, h₁, K.act_pt]⟩
       continuous_toFun := by fun_prop }
   pt := ⟨ContinuousMap.const _ K.pt, rfl, rfl⟩
   act_pt := Subtype.ext (by ext; exact K.act_pt)
 
 /-- The path of a loop. -/
-def loops.path {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) : C(I, K.X) := p.1
+def loops.path {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) : C(I, K.X) := p.val
 
+/-- The self-map of the loop space applies the self-map of `K` to the values and, for `ε = true`,
+reverses the loop. -/
 lemma loops.act_apply {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) (t : I) :
     loops.path ((loops ε K).act p) t = K.act (loops.path p (flip ε t)) := rfl
 
@@ -88,6 +115,8 @@ def space (K : EqSpace.{u}) : MotSpaceFtOn S where
     ext : 1
     exact (R.mapPresheaf (fun _ ↦ ContinuousMap.id PUnit.{u + 1}) fun _ ↦ K.act).map_comp f g
 
+/-- The pointed space `U ↦ Sing Map(T(U), K)` is fibrant, since the mapping presheaf is motivically
+fibrant (`Realization.isMotivicFibrant_mapPresheaf`). -/
 instance (K : EqSpace.{u}) : (R.space K).IsFibrant :=
   ⟨R.isMotivicFibrant_mapPresheaf (fun _ ↦ ContinuousMap.id PUnit.{u + 1}) fun _ ↦ K.act⟩
 
@@ -119,9 +148,11 @@ def outParam : C(I, I) :=
 /-- The distance to the middle of the interval. -/
 def midDist (t : I) : ℝ := abs ((t : ℝ) - 1 / 2)
 
+/-- The distance to the middle of the interval is continuous. -/
 @[fun_prop]
 lemma continuous_midDist : Continuous midDist := by unfold midDist; fun_prop
 
+/-- The distance to the middle is invariant under `flip ε`. -/
 lemma midDist_flip (ε : Bool) (t : I) : midDist (flip ε t) = midDist t := by
   cases ε
   · rfl
@@ -130,11 +161,13 @@ lemma midDist_flip (ε : Bool) (t : I) : midDist (flip ε t) = midDist t := by
     congr 1
     ring
 
+/-- The parameter outside the middle third is invariant under `flip ε`. -/
 lemma outParam_flip (ε : Bool) (t : I) : outParam (flip ε t) = outParam t := by
   change Set.projIcc (0 : ℝ) 1 zero_le_one (3 * midDist (flip ε t) - 1 / 2) = _
   rw [midDist_flip]
   rfl
 
+/-- The parameter on the middle third commutes with `flip ε`. -/
 lemma midParam_flip (ε : Bool) (t : I) : midParam (flip ε t) = flip ε (midParam t) := by
   cases ε
   · rfl
@@ -145,6 +178,8 @@ lemma midParam_flip (ε : Bool) (t : I) : midParam (flip ε t) = flip ε (midPar
     simp only [max_def, min_def]
     split_ifs <;> linarith
 
+/-- On the boundary of the middle third the parameter outside it is `0` and the parameter on it is
+at an end point, so the two pieces of a loop agree there. -/
 lemma params_of_midDist {t : I} (h : midDist t = 1 / 6) :
     outParam t = 0 ∧ (midParam t = 0 ∨ midParam t = 1) := by
   constructor
@@ -174,6 +209,7 @@ def fibreSpace : TopCat.{u} :=
     (R.res _ _ ((SmFtSite.gmUnit S).app U)) (R.mapsPt K U))
 
 include l in
+/-- The inverse of `gmEquiv` sends the unit of `𝔾ₘ` to the unit section `U ⟶ 𝔾ₘ × U`. -/
 lemma gmEquiv_symm_one (x : R.T.obj U) :
     (R.gmEquiv U).symm (l.one, x) = R.T.map ((SmFtSite.gmUnit S).app U) x := by
   rw [Homeomorph.symm_apply_eq, l.gmEquiv_unit]
@@ -207,17 +243,19 @@ lemma loopVal_const (p : C(I, R.maps K U)) (m : R.maps K ((SmFtSite.gmProd S).ob
 
 /-- The value of the loop. -/
 def fibreLoopFun (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) (t : I) : K.X :=
-  loopVal l K U q.1.2 q.1.1 x t
+  loopVal l K U q.val.2 q.val.1 x t
 
+/-- The value of the loop is jointly continuous in the point of the homotopy fibre, the point of
+`T(U)` and the time. -/
 lemma continuous_fibreLoopFun :
     Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
       fibreLoopFun l K U z.1.1 z.1.2 z.2 := by
   refine Continuous.if_le ?_ ?_ (continuous_midDist.comp continuous_snd) continuous_const ?_
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        z.1.1.1.1.1 := by fun_prop
+        z.1.1.val.1.val := by fun_prop
     exact h.eval (by fun_prop)
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        (z.1.1.1.2 (outParam z.2)).1 :=
+        (z.1.1.val.2 (outParam z.2)).val :=
       continuous_subtypeVal.comp (Continuous.eval (by fun_prop) (by fun_prop))
     exact h.eval (by fun_prop)
   · rintro ⟨⟨q, x⟩, t⟩ h
@@ -225,8 +263,8 @@ lemma continuous_fibreLoopFun :
     have he : l.e (midParam t) = l.one := by
       rcases h₁ with h₁ | h₁ <;> rw [h₁]
       exacts [l.e_zero, l.e_one]
-    change q.1.1 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.1.2 (outParam t) x
-    rw [he, gmEquiv_symm_one, h₀, q.2.1]
+    change q.val.1 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.val.2 (outParam t) x
+    rw [he, gmEquiv_symm_one, h₀, q.property.1]
     rfl
 
 /-- The loop of a path and a map on `𝔾ₘ × U`, as a map `U ⟶ Ω K`. -/
@@ -238,7 +276,7 @@ def fibreLoop : C(fibreSpace (R := R) K U, R.maps (K.loops ε) U) := by
       change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * midDist t - 1 / 2) : I) : ℝ) = 1
       rw [ht, Set.coe_projIcc]
       norm_num
-    rw [fibreLoopFun, loopVal, ite_eq_right (by rw [ht]; norm_num), hp, q.2.2]
+    rw [fibreLoopFun, loopVal, ite_eq_right (by rw [ht]; norm_num), hp, q.property.2]
     rfl
   let f (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) : (K.loops ε).X :=
     ⟨⟨fun t ↦ fibreLoopFun l K U q x t, hc.comp (by fun_prop : Continuous fun t : I ↦ ((q, x), t))⟩,
@@ -253,14 +291,15 @@ def fibreLoop : C(fibreSpace (R := R) K U, R.maps (K.loops ε) U) := by
     unfold fibreLoopFun loopVal
     rw [midDist_flip, outParam_flip]
     split_ifs
-    · refine Eq.trans (congrArg (fun y ↦ q.1.1 (x.1, y)) ?_) (q.1.1.2 () _)
+    · refine Eq.trans (congrArg (fun y ↦ q.val.1 (x.1, y)) ?_) (q.val.1.property () _)
       change (R.gmEquiv U).symm _ = R.actOn _ () ((R.gmEquiv U).symm _)
       rw [Homeomorph.symm_apply_eq]
       refine Eq.trans ?_ (R.gmEquiv_act U () _).symm
       rw [Homeomorph.apply_symm_apply, l.act_e, midParam_flip, flip_flip]
-    · exact (q.1.2 _).2 () x
+    · exact (q.val.2 _).property () x
   · exact (ContinuousMap.continuous_of_continuous_uncurry _ hf).subtype_mk _
 
+/-- The loop of a point of the homotopy fibre evaluates as `fibreLoopFun`. -/
 lemma fibreLoop_apply (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) (t : I) :
     EqSpace.loops.path (fibreLoop l K U q x) t = fibreLoopFun l K U q x t := rfl
 
@@ -281,6 +320,8 @@ def fibreMap : ((gmHomotopyFiber (R.space K)).obj V).right ⟶
     TopCat.toSSet.obj (R.maps K ((SmFtSite.gmProd S).obj V.unop)) :=
   ((gmHomotopyFiberπ (R.space K)).app V).right
 
+/-- The path of a point of the simplicial homotopy fibre starts at the restriction of its map along
+the unit section. -/
 lemma fibrePath_zero (n : SimplexCategoryᵒᵖ)
     (z : ((gmHomotopyFiber (R.space K)).obj V).right.obj n) (w) :
     ((pathSpace _).toSSetObjEquiv n ((fibrePath K V).app n z) w : C(I, R.maps K V.unop)) 0 =
@@ -291,6 +332,7 @@ lemma fibrePath_zero (n : SimplexCategoryᵒᵖ)
       (congrArg (fun g : ((gmHomotopyFiber (R.space K)).obj V).right ⟶ _ ↦ g.app n z)
         (gmHomotopyFiber_condition (R.space K) V)).symm w
 
+/-- The path of a point of the simplicial homotopy fibre ends at the base point. -/
 lemma fibrePath_one (n : SimplexCategoryᵒᵖ)
     (z : ((gmHomotopyFiber (R.space K)).obj V).right.obj n) (w) :
     ((pathSpace _).toSSetObjEquiv n ((fibrePath K V).app n z) w : C(I, R.maps K V.unop)) 1 =
@@ -303,6 +345,7 @@ def fibreTop : ((gmHomotopyFiber (R.space K)).obj V).right ⟶
   pairMap (A := R.maps K ((SmFtSite.gmProd S).obj V.unop)) (B := pathSpace (R.maps K V.unop)) _
     (fibreMap K V) (fibrePath K V) fun n z w ↦ ⟨fibrePath_zero K V n z w, fibrePath_one K V n z w⟩
 
+/-- The paths of the points of the simplicial homotopy fibre are natural in the scheme. -/
 lemma fibrePath_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
     ((gmHomotopyFiber (R.space K)).map f).right ≫ fibrePath K V' =
       fibrePath K V ≫ TopCat.toSSet.map (pathSpaceMap (TopCat.ofHom (R.res _ _ f.unop))) := by
@@ -313,6 +356,8 @@ lemma fibrePath_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
   exact congrArg (fun g ↦ g.right ≫ pathTop (R.maps K V'.unop) (R.mapsPt K V'.unop))
     ((gmHomotopyFiberPath (R.space K)).naturality f)
 
+/-- The maps on `𝔾ₘ × V` of the points of the simplicial homotopy fibre are natural in the scheme.
+-/
 lemma fibreMap_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
     ((gmHomotopyFiber (R.space K)).map f).right ≫ fibreMap K V' =
       fibreMap K V ≫ TopCat.toSSet.map
@@ -333,6 +378,8 @@ lemma fibreToLoopsApp_apply (n : SimplexCategoryᵒᵖ)
     loopVal l K V.unop ((pathSpace _).toSSetObjEquiv n ((fibrePath K V).app n z) w)
       (TopCat.toSSetObjEquiv (R.maps K _) n ((fibreMap K V).app n z) w) x t := rfl
 
+/-- The path of the base point of the simplicial homotopy fibre is the constant path at the base
+point. -/
 lemma hom_fibrePath : ((gmHomotopyFiber (R.space K)).obj V).hom ≫ fibrePath K V =
     (paths (sing (R.maps K V.unop) (R.mapsPt K V.unop))).hom ≫
       pathTop (R.maps K V.unop) (R.mapsPt K V.unop) :=
@@ -340,12 +387,14 @@ lemma hom_fibrePath : ((gmHomotopyFiber (R.space K)).obj V).hom ≫ fibrePath K 
     (congrArg (· ≫ pathTop (R.maps K V.unop) (R.mapsPt K V.unop))
       (Under.w ((gmHomotopyFiberPath (R.space K)).app V)))
 
+/-- The path of the base point is constant at the base point, pointwise. -/
 lemma fibrePath_point {n : SimplexCategoryᵒᵖ} (a : (Δ[0] : SSet.{u}).obj n) (w) (t : I) :
     pathVal (((gmHomotopyFiber (R.space K)).obj V).hom ≫ fibrePath K V) n a w t =
       R.mapsPt K V.unop :=
   (congrArg (fun g ↦ pathVal g n a w t) (hom_fibrePath K V)).trans
     (pathTop_point (R.maps K V.unop) (R.mapsPt K V.unop) a w t)
 
+/-- The map on `𝔾ₘ × V` of the base point of the simplicial homotopy fibre is the base point. -/
 lemma hom_fibreMap : ((gmHomotopyFiber (R.space K)).obj V).hom ≫ fibreMap K V =
     (sing (R.maps K ((SmFtSite.gmProd S).obj V.unop)) (R.mapsPt K _)).hom :=
   Under.w ((gmHomotopyFiberπ (R.space K)).app V)
@@ -355,9 +404,12 @@ def mapVal {A : SSet.{u}} {X : TopCat.{u}} (g : A ⟶ TopCat.toSSet.obj X) (n : 
     (a : A.obj n) (w : StdSimplex ℝ (Fin (n.unop.len + 1))) : X :=
   X.toSSetObjEquiv n (g.app n a) w
 
+/-- The value of the base point of `Sing X` is the base point of `X`. -/
 lemma mapVal_sing_hom (X : TopCat.{u}) (x₀ : X) {n : SimplexCategoryᵒᵖ}
     (a : (Δ[0] : SSet.{u}).obj n) (w) : mapVal (sing X x₀).hom n a w = x₀ := rfl
 
+/-- The map on `𝔾ₘ × V` of the base point of the simplicial homotopy fibre is the base point,
+pointwise. -/
 lemma fibreMap_point {n : SimplexCategoryᵒᵖ} (a : (Δ[0] : SSet.{u}).obj n) (w) :
     mapVal (((gmHomotopyFiber (R.space K)).obj V).hom ≫ fibreMap K V) n a w = R.mapsPt K _ :=
   (congrArg (fun g ↦ mapVal g n a w) (hom_fibreMap K V)).trans (mapVal_sing_hom _ _ a w)

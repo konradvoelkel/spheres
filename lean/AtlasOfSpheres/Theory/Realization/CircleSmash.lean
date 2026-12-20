@@ -9,8 +9,29 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A map out of `(S¹ ∧ X) ∧ W`, for `S¹ = Δ[1]/∂Δ[1]`, is a natural family `F(s, x, w)` for the
 simplices `s` of the interval, `x` of `X` and `w` of `W`, with the base point as value if `s` lies
-in the boundary or if `x` or `w` is the base point (`PtSSet.circleSmashLift`). Two such maps agree
-if they agree on these triples (`PtSSet.circleSmash_ext`).
+in the boundary or if `x` or `w` is the base point. The proof reads the simplices of the circle,
+degree by degree, as the simplices of the interval modulo those of its boundary (a pushout), and
+those of a smash product as classes of pairs.
+
+## Main definitions
+
+* `PtSSet.IntervalMod`: the simplices of `Δ[1]` modulo those of `∂Δ[1]`, and `PtSSet.circleToMod`,
+  the identification of the simplices of the circle with them.
+* `PtSSet.circleSmashLift`: the map out of `(S¹ ∧ X) ∧ W` of a natural family `F(s, x, w)`.
+
+## Main results
+
+* `PtSSet.circleSmashLift_apply`: the lift takes the value `F(s, x, w)` on the class of `(s, x, w)`.
+* `PtSSet.circleSmash_ext`: two maps out of `(S¹ ∧ X) ∧ W` agree if they agree on these classes.
+
+## Generality
+
+Any pointed simplicial sets `X`, `W`, `Z` in any universe; `S¹` is TauCeti's simplicial circle.
+
+## References
+
+None read for this file: the statements are elementary consequences of the description of the
+smash product in TauCeti (`PointedSSet.smashMk`).
 -/
 
 universe u
@@ -50,8 +71,9 @@ def circleToMod (n : SimplexCategoryᵒᵖ) : circle.{u}.right.obj n ⟶ Interva
   (isPushout_circle n).desc (↾fun s ↦ Quot.mk _ s)
     (↾fun _ ↦ Quot.mk _ (SSet.stdSimplex.const 1 0 n)) (by
       ext s
-      refine Quot.sound ⟨s.2, const_mem_boundary 0 n⟩)
+      refine Quot.sound ⟨s.property, const_mem_boundary 0 n⟩)
 
+/-- A simplex of the interval goes to its class modulo the boundary. -/
 theorem circleToMod_quotient (n : SimplexCategoryᵒᵖ) (s : (Δ[1] : SSet.{u}).obj n) :
     circleToMod n (circleQuotient.{u}.right.app n s) = Quot.mk _ s :=
   ConcreteCategory.congr_hom ((isPushout_circle n).inl_desc _ _ _) s
@@ -84,6 +106,7 @@ def circleFun (n : SimplexCategoryᵒᵖ) (c : circle.{u}.right.obj n) (x : X.ri
   Quot.lift (fun s ↦ F n s x w) (fun s t h ↦ (hs n s x w h.1).trans (hs n t x w h.2).symm)
     (circleToMod n c)
 
+/-- On the image of a simplex `s` of the interval, `circleFun` is `F s`. -/
 theorem circleFun_quotient (n : SimplexCategoryᵒᵖ) (s : (Δ[1] : SSet.{u}).obj n)
     (x : X.right.obj n) (w : W.right.obj n) :
     circleFun F hs n (circleQuotient.{u}.right.app n s) x w = F n s x w := by
@@ -101,6 +124,8 @@ def circleSmashFun (n : SimplexCategoryᵒᵖ) (c : circle.{u}.right.obj n) (p :
       obtain ⟨s, rfl⟩ := circleQuotient_surjective n c
       exact (circleFun_quotient F hs n s x _).trans (hw n s x))).toFun p
 
+/-- On the image of a simplex `s` of the interval and a smash of simplices, `circleSmashFun` is `F
+s`. -/
 theorem circleSmashFun_mk (n : SimplexCategoryᵒᵖ) (s : (Δ[1] : SSet.{u}).obj n)
     (x : X.right.obj n) (w : W.right.obj n) :
     circleSmashFun F hs hx hw n (circleQuotient.{u}.right.app n s) (PointedSSet.smashMk x w) =
@@ -139,6 +164,7 @@ def circleSmashLift : (circle.{u} ⊗ X) ⊗ W ⟶ Z :=
       obtain ⟨s, rfl⟩ := circleQuotient_surjective n c
       exact (circleSmashFun_mk F hs hx hw n s _ _).trans (hx n s _))
 
+/-- `circleSmashLift` on the image of simplices of the interval, of `X` and of `W` is `F`. -/
 theorem circleSmashLift_apply (n : SimplexCategoryᵒᵖ) (s : (Δ[1] : SSet.{u}).obj n)
     (x : X.right.obj n) (w : W.right.obj n) :
     (circleSmashLift F hnat hs hx hw).right.app n

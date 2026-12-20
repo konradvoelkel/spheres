@@ -14,6 +14,27 @@ The singular simplicial set of a pointed space `(X, x₀)` as a pointed simplici
 `PtSSet.pathTop : Map_*(Δ[1], Sing X) ⟶ Sing C(I, X)` (`Δ[1]` is pointed at the vertex `1`), the
 paths of which end at `x₀` (`pathTop_one`) and start at their value at the vertex `0`
 (`pathTop_zero`).
+
+## Main definitions
+
+* `PtSSet.sing X x₀`: the singular simplicial set of a pointed space, pointed by `x₀`;
+  `PtSSet.singMap`, the map of a based map.
+* `PtSSet.pathTop`: the continuous paths of the based simplicial paths.
+* `PtSSet.pathSpaceMap`, `PtSSet.pathVal`, `PtSSet.pairMap`: composition of paths with a map, the
+  values of a family of paths, and pairs of maps into a subspace of a product.
+
+## Main results
+
+* `PtSSet.pathTop_one`, `PtSSet.pathTop_zero`: the ends of the continuous paths.
+* `PtSSet.pathTop_natural`: `pathTop` is natural in based maps.
+
+## Generality
+
+Any pointed topological space in any universe.
+
+## References
+
+None read for this file: the constructions are direct.
 -/
 
 universe u
@@ -32,6 +53,7 @@ section Ends
 
 variable (K : PointedSSet.{u})
 
+/-- The ends map `∂Δ[1] ⊗ K ⟶ K` is the curried projection away from the boundary. -/
 lemma toEnds_app_eq : toEnds.app K =
     MonoidalClosed.curry (boundaryIntervalToUnit ▷ K ≫ (λ_ K).hom) := by
   change (MonoidalClosed.unitNatIso.hom).app K ≫ (MonoidalClosed.pre _).app K = _
@@ -69,9 +91,11 @@ def sing (X : TopCat.{u}) (x₀ : X) : PointedSSet.{u} :=
 
 variable (X : TopCat.{u}) (x₀ : X)
 
+/-- The base point of the singular simplicial set is the constant simplex at the base point. -/
 lemma toSSetObjEquiv_point (n : SimplexCategoryᵒᵖ) (w) :
     X.toSSetObjEquiv n ((sing X x₀).point n) w = x₀ := rfl
 
+/-- The base vertex of the singular simplicial set is the base point. -/
 lemma sing_point_zero : (sing X x₀).point (op ⦋0⦌) = TopCat.toSSetObj₀Equiv.symm x₀ := by
   apply TopCat.toSSetObj₀Equiv.injective
   rw [Equiv.apply_symm_apply]
@@ -86,6 +110,7 @@ def singMap {X Y : TopCat.{u}} {x₀ : X} {y₀ : Y} (f : X ⟶ Y) (hf : f x₀ 
     ext w
     exact hf)
 
+/-- The singular simplicial set of a pointed space is a Kan complex. -/
 instance : SSet.KanComplex (sing X x₀).right := TopCat.kanComplex_toSSet_obj X
 
 /-- The inverse of `singPath`. -/
@@ -97,16 +122,20 @@ def singPathInv : (ihom (Δ[1] : SSet.{u})).obj (TopCat.toSSet.obj X) ⟶
 def pathTop : (paths (sing X x₀)).right ⟶ TopCat.toSSet.obj (pathSpace X) :=
   pathsι (sing X x₀) ≫ singPathInv X
 
+/-- Followed by `singPath`, the continuous path of a based simplicial path is the simplicial path
+itself. -/
 lemma pathTop_singPath : pathTop X x₀ ≫ singPath X = pathsι (sing X x₀) :=
   (Category.assoc _ _ _).trans ((congrArg (pathsι (sing X x₀) ≫ ·)
     (asIso (singPath X)).inv_hom_id).trans (Category.comp_id _))
 
 variable {X x₀}
 
+/-- The uncurried map at a simplex of `Δ[1]` and a simplex of `A`. -/
 lemma uncurry_app_apply {A Y : SSet.{u}} (h : A ⟶ (ihom (Δ[1] : SSet.{u})).obj Y)
     {n : SimplexCategoryᵒᵖ} (c : (Δ[1] : SSet.{u}).obj n) (a : A.obj n) :
     (MonoidalClosed.uncurry h).app n (c, a) = (h.app n a).app n (𝟙 n) c := rfl
 
+/-- `singPath` evaluates a continuous path family at a simplex of `Δ[1]` by `singEval`. -/
 lemma singPath_app_val {n : SimplexCategoryᵒᵖ} (q : (TopCat.toSSet.obj (pathSpace X)).obj n)
     (c : (Δ[1] : SSet.{u}).obj n) :
     ((singPath X).app n q).app n (𝟙 n) c = (singEval X).app n (c, q) :=
@@ -114,6 +143,7 @@ lemma singPath_app_val {n : SimplexCategoryᵒᵖ} (q : (TopCat.toSSet.obj (path
     (congrArg (fun g : (Δ[1] : SSet.{u}) ⊗ TopCat.toSSet.obj (pathSpace X) ⟶ TopCat.toSSet.obj X ↦
       g.app n (c, q)) (MonoidalClosed.uncurry_curry (singEval X)))
 
+/-- The inclusion of the based paths is the underlying unbased path. -/
 lemma pathsι_app_apply {K : PointedSSet.{u}} {n : SimplexCategoryᵒᵖ} (p : (paths K).right.obj n) :
     (pathsι K).app n p = p.val := rfl
 
@@ -164,6 +194,7 @@ lemma pathTop_zero {n : SimplexCategoryᵒᵖ} (p : (paths (sing X x₀)).right.
 def pathSpaceMap {X Y : TopCat.{u}} (f : X ⟶ Y) : pathSpace X ⟶ pathSpace Y :=
   TopCat.ofHom ⟨fun p : C(I, X) ↦ f.hom.comp p, by fun_prop⟩
 
+/-- `singPath` is natural in the space. -/
 lemma singPath_natural {X Y : TopCat.{u}} (f : X ⟶ Y) :
     TopCat.toSSet.map (pathSpaceMap f) ≫ singPath Y =
       singPath X ≫ (ihom (Δ[1] : SSet.{u})).map (TopCat.toSSet.map f) := by
@@ -171,6 +202,7 @@ lemma singPath_natural {X Y : TopCat.{u}} (f : X ⟶ Y) :
     ← MonoidalClosed.curry_natural_right]
   rfl
 
+/-- The continuous paths of the based simplicial paths are natural in the based map. -/
 lemma pathTop_natural {X Y : TopCat.{u}} {x₀ : X} {y₀ : Y} (f : X ⟶ Y) (hf : f x₀ = y₀) :
     ((PointedSSet.ihom interval).map (singMap f hf)).right ≫ pathTop Y y₀ =
       pathTop X x₀ ≫ TopCat.toSSet.map (pathSpaceMap f) := by
@@ -186,11 +218,14 @@ def pathVal {X : TopCat.{u}} {A : SSet.{u}} (g : A ⟶ TopCat.toSSet.obj (pathSp
     (w : StdSimplex ℝ (Fin (n.unop.len + 1))) (t : I) : X :=
   ((pathSpace X).toSSetObjEquiv n (g.app n a) w : C(I, X)) t
 
+/-- The values of a family of paths, composed with a map, are the images of the values. -/
 lemma pathVal_comp_pathSpaceMap {X Y : TopCat.{u}} {A : SSet.{u}}
     (g : A ⟶ TopCat.toSSet.obj (pathSpace X)) (f : X ⟶ Y) (n : SimplexCategoryᵒᵖ) (a : A.obj n)
     (w) (t : I) :
     pathVal (g ≫ TopCat.toSSet.map (pathSpaceMap f)) n a w t = f (pathVal g n a w t) := rfl
 
+/-- The continuous paths of the base point of the based paths factor through the point: they are the
+constant paths at the base point. -/
 lemma paths_hom_pathTop (X : TopCat.{u}) (x₀ : X) :
     (paths (sing X x₀)).hom ≫ pathTop X x₀ =
       ((paths (sing (TopCat.of PUnit.{u + 1}) PUnit.unit)).hom ≫ pathTop _ _) ≫
@@ -230,6 +265,7 @@ def pairMap : T ⟶ TopCat.toSSet.obj (TopCat.of {q : A × B // P q}) where
     rw [ha, hb]
     rfl
 
+/-- The value of `pairMap` at a simplex is the pair of the values. -/
 lemma pairMap_apply (n : SimplexCategoryᵒᵖ) (z : T.obj n) (w) :
     (TopCat.of {q : A × B // P q}).toSSetObjEquiv n ((pairMap P a b h).app n z) w =
       ⟨(A.toSSetObjEquiv n (a.app n z) w, B.toSSetObjEquiv n (b.app n z) w), h n z w⟩ := rfl

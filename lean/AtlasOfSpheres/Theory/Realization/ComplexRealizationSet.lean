@@ -16,9 +16,10 @@ file defines complex realization `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` on the s
   and the map is `complexPiHom` on it;
 * for `a = b` they are the connected components of the `b`-fold derived `𝔾ₘ`-loops of the fibrant
   replacement over `Spec ℂ`. The map of the sphere to `Map(T(-), S^{p})` carries the derived
-  `𝔾ₘ`-loops to the loops (`Realization.fibreToLoops`, `b` times: `gmLoopSpaceToSpace`); evaluated at
-  the point of `Spec ℂ`, a component is a path component of the `b`-fold loops of the sphere, read
-  on the cube `I^b` as a class of `π_b(S^p)` (`cubeValZero`, the degree-`0` case of `cubeVal`).
+  `𝔾ₘ`-loops to the loops (`Realization.fibreToLoops`, `b` times: `gmLoopSpaceToSpace`); evaluated
+  at the point of `Spec ℂ`, a component is a path component of the `b`-fold loops of the sphere,
+  read on the cube `I^b` as a class of `π_b(S^p)` (`cubeValZero`, the degree-`0` case of
+  `cubeVal`).
 
 ## Main definitions
 
@@ -41,6 +42,10 @@ suspension.
 
 The `π_0` comparison is for any space. `gmLoopSpaceToSpace` and `spherePiZero` are for any
 realization functor `R`; the atlas map fixes `ℂ/ℂ`.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 universe u
@@ -69,7 +74,8 @@ def toSSetπ₀ToZerothHomotopy (X : _root_.TopCat.{u}) :
 
 /-- **`π_0` of the singular simplicial set of a space is `π_0` of the space**: a vertex goes to its
 path component, as a class of maps of the cube `I^0`. -/
-def toSSetPiZero (X : _root_.TopCat.{u}) (x : X) (y : (_root_.TopCat.toSSet.obj X).obj (op (SimplexCategory.mk 0))) :
+def toSSetPiZero (X : _root_.TopCat.{u}) (x : X)
+    (y : (_root_.TopCat.toSSet.obj X).obj (op (SimplexCategory.mk 0))) :
     SSet.KanComplex.π 0 (_root_.TopCat.toSSet.obj X) y → HomotopyGroup (Fin 0) X x :=
   (homotopyGroupEquivZerothHomotopyOfIsEmpty (Fin 0) x).symm ∘ toSSetπ₀ToZerothHomotopy X ∘
     SSet.KanComplex.π.zeroEquiv _ y
@@ -111,8 +117,8 @@ open MotSpaceFtOn EqSpace
 variable {S : Scheme.{0}} {R : Realization S Unit} {ε c : Bool} {l : R.GmLoop ε} (G : GmSphere l c)
   {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- `spherePi` in degree `0`: the presheaf behind `π_{w,w}(S^{d+q,q})`, at a fixed point, to `π_0` of
-the fixed points of the `w`-fold loops of `S^{d+qσ}`. -/
+/-- `spherePi` in degree `0`: the presheaf behind `π_{w,w}(S^{d+q,q})`, at a fixed point, to `π_0`
+of the fixed points of the `w`-fold loops of `S^{d+qσ}`. -/
 def spherePiZero (d q w : ℕ) : (motivicPiSetPresheaf (motSphereFt S d q) 0 w).obj (op U) →
     HomotopyGroup (Fin 0) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt :=
   piZeroAt l (sphereMap G d q) w x hx
@@ -129,7 +135,7 @@ def cubeValZero (ε c : Bool) {d q w a k : ℕ} (cb : Fin 0 ⊕ Fin w ≃ Fin a)
       SpherePi k a :=
   HomotopyGroup.homeomorphEquivOfEq (repToSphere β) (repToSphere_pt β) ∘
     HomotopyGroup.congrEquiv cb ∘
-      extProd (fixEval ε c d q w) (fun p ↦ sphereEval_pt_left ε w (rep c d q) p.1)
+      extProd (fixEval ε c d q w) (fun p ↦ sphereEval_pt_left ε w (rep c d q) p.val)
         (m₀ := ((loops ε)^[w] (rep c d q)).fixPt)
         (fun y ↦ sphereEval_pt_right ε w (rep c d q) y) (repCube w) (repCube_boundary w)
 

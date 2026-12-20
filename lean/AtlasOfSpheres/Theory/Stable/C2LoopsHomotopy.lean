@@ -12,6 +12,8 @@ pointed homotopy of maps `A ⟶ W` induces one of the maps `Ω^σ A ⟶ Ω^σ W`
 (`C2Space.PtHomotopy.sigmaLoops`), by the frame's transport through homotopy fibres
 (`SPshHomotopy.lean`) once `(-)^{y(C₂/e)}` keeps pointed homotopies.
 
+## Main definitions and results
+
 * `C2Space.freeShiftCounit Z : (C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`, `(r₊, φ) ↦ φ(r)`, the counit of the
   adjunction `(C₂/e)₊ ∧ - ⊣ (-)^{y(C₂/e)}` whose maps `C2Suspension.lean` builds
   (`C2Space.freeShiftAdj_counit`, `C2Space.freeShiftAdj_comp`, `C2Space.freeShiftMap_eq`); after the

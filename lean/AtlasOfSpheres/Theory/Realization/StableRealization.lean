@@ -47,6 +47,10 @@ realization as a functor on `SH(ℂ)`, and that this map is the one it induces.
 `abSectionsLift` and `colimSectionsHom` are statements about a sequence of presheaves of groups over
 a Henselian local ring. The terms (`stableTerm`, `stableLeg`) are defined for any realization
 functor with a map of the points of `𝔾ₘ` to the circle; only `complexStable` fixes `ℂ`.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry
@@ -72,6 +76,8 @@ def abSectionsLift (P : (SmFtSite (Spec R))ᵒᵖ ⥤ GrpCat.{0})
   (abSheafifySectionsIso R).hom.app P ≫
     AddCommGrpCat.ofHom (MonoidHom.toAdditiveLeft (Group.Abelianization.lift f))
 
+/-- `abSectionsLift` is natural in the presheaf of groups, for compatible homomorphisms on the base.
+-/
 lemma abSectionsLift_natural (θ : P ⟶ Q) (f : P.obj (op (ftBase R)) →* Multiplicative A)
     (g : Q.obj (op (ftBase R)) →* Multiplicative A)
     (h : ∀ a, g ((θ.app (op (ftBase R))).hom a) = f a) :
@@ -141,6 +147,7 @@ def sphereOrder (N : ℕ) : (n : ℕ) → Fin (N + n) ⊕ Fin (N + n) ≃ Fin (2
   | 0 => blockIndex (by omega)
   | n + 1 => stepIndex 0 1 (stepIndex 1 0 (sphereOrder N n))
 
+/-- The map of a homotopy group of a sphere to the stable stem is invariant under suspension. -/
 lemma stabClassical_suspension {k i : ℕ} [NeZero k] (hk : 2 ≤ k) (hi : 1 ≤ i) (s : ℤ)
     (hs : s = (i : ℤ) + 1 - k) (y : SpherePi k (i + 1)) :
     stabClassical (k + 1) (i + 2) s (Additive.ofMul (sphereSuspensionHom k i y)) =
@@ -165,6 +172,8 @@ theorem stableTerm_zero (N m w : ℕ) (s : ℤ) :
           (blockIndex (two_mul N).symm)) :=
   rfl
 
+/-- The maps of the terms of the sequence to the stable stem commute with the maps of the sequence.
+-/
 lemma stableTerm_step (N m w : ℕ) (s : ℤ) (n : ℕ) (hN : 1 ≤ N + n) (hm : 1 ≤ m)
     (hs : s = ((m + w + 1 : ℕ) : ℤ) - (2 * N : ℕ))
     (a : ((stablePiSequence S N m w).obj n).obj (op U)) :
@@ -188,6 +197,7 @@ def stableLeg (N m w : ℕ) (s : ℤ) (n : ℕ) :
   (stableTerm G x hx N m w s (n + 1)).comp
     (((stablePiSequence S N m w).map (homOfLE (n.le_add_right 1))).app (op U)).hom
 
+/-- The legs to the stable stem commute with the maps of the sequence. -/
 lemma stableLeg_step (N m w : ℕ) (s : ℤ) (n : ℕ) (hm : 1 ≤ m)
     (hs : s = ((m + w + 1 : ℕ) : ℤ) - (2 * N : ℕ))
     (a : ((stablePiSequence S N m w).obj n).obj (op U)) :
@@ -198,6 +208,7 @@ lemma stableLeg_step (N m w : ℕ) (s : ℤ) (n : ℕ) (hm : 1 ≤ m)
   exact stableTerm_step G x hx N m w s (n + 1) (by omega) hm hs
     ((((stablePiSequence S N m w).map (homOfLE (n.le_add_right 1))).app (op U)).hom a)
 
+/-- Where the sphere has dimension at least `2`, the leg is the map of the term itself. -/
 lemma stableLeg_eq (N m w : ℕ) (s : ℤ) (n : ℕ) (hN : 1 ≤ N + n) (hm : 1 ≤ m)
     (hs : s = ((m + w + 1 : ℕ) : ℤ) - (2 * N : ℕ)) :
     stableLeg (U := U) G x hx N m w s n = stableTerm G x hx N m w s n :=
@@ -205,6 +216,7 @@ lemma stableLeg_eq (N m w : ℕ) (s : ℤ) (n : ℕ) (hN : 1 ≤ N + n) (hm : 1 
 
 end Terms
 
+/-- The stem of the start of the stable sequence of `π_{s,w}` is `s`. -/
 lemma stablePi_stem (s w : ℤ) : s = ((stablePiDegree s w + stablePiWeight s w + 1 : ℕ) : ℤ) -
     (2 * stablePiStart s w : ℕ) := by
   have := stablePiDegree_eq s w

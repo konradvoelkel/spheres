@@ -119,6 +119,7 @@ there is no cofibre in our `SH(S)`). -/
 def IsLocalAway (ℓ : ℕ) : ObjectProperty (SH S) :=
   fun Z ↦ ∀ s w : ℤ, IsIso (ℓ • 𝟙 ((stablePi s w).obj Z))
 
+/-- Being `ℓ`-local is invariant under isomorphism. -/
 instance (ℓ : ℕ) : (IsLocalAway (S := S) ℓ).IsClosedUnderIsomorphisms where
   of_iso {Z Z'} e h s w := by
     have := h s w

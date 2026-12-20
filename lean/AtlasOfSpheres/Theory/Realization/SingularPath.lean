@@ -12,6 +12,26 @@ rests on `|X ⊗ Δ[1]| ≅ |X| × I`: TauCeti has the continuous map `SSet.toTo
 left; here it is shown to be inverse to the two coordinates (`SSet.toTopCylinder_coords`). The
 reason: a probability measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by
 its marginals (`SSet.map_eq_of_marginals`).
+
+## Main definitions
+
+* `SSet.singPath : Sing C(I, Y) ⟶ (Sing Y)^{Δ[1]}` and `SSet.pathFun`, the continuous map
+  `|X| × I ⟶ Y` of a map `X ⟶ (Sing Y)^{Δ[1]}`.
+
+## Main results
+
+* `SSet.toTopCylinder_coords`: the triangulation `|X| × I ⟶ |X ⊗ Δ[1]|` is inverse to the
+  coordinates.
+* `SSet.isIso_singPath`: `Sing C(I, Y) ≅ (Sing Y)^{Δ[1]}`.
+* `SSet.singPath_pre_δ_one`, `SSet.singPath_pre_δ_zero`: the ends of the paths.
+
+## Generality
+
+Any simplicial set `X` and any topological space `Y`, in any universe.
+
+## References
+
+None read for this file: the argument with marginals is ours.
 -/
 
 universe u
@@ -49,6 +69,31 @@ lemma sum_filter_and_eq_min {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (P Q : 
     · exact Finset.sum_le_sum_of_subset_of_nonneg
         (Finset.monotone_filter_right _ fun i _ ↦ h i) fun i _ _ ↦ w.nonneg i
 
+/-- For measures on `Fin (p + 1) × Fin 2` pushed forward along monotone maps (supported on chains),
+the mass of `P × {0}`, for a lower set `P`, is determined by the two marginals: it is the minimum
+of the masses of `P` and of `{0}` (`sum_filter_and_eq_min`). -/
+lemma sum_lower_zero_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fin 2)
+    (f' : Fin (n' + 1) →o Fin (p + 1) × Fin 2) (w : StdSimplex ℝ (Fin (n + 1)))
+    (w' : StdSimplex ℝ (Fin (n' + 1)))
+    (h₁ : StdSimplex.map (fun i ↦ (f i).1) w = StdSimplex.map (fun i ↦ (f' i).1) w')
+    (h₂ : StdSimplex.map (fun i ↦ (f i).2) w = StdSimplex.map (fun i ↦ (f' i).2) w')
+    (P : Fin (p + 1) → Prop) [DecidablePred P] (hP : ∀ i j, i ≤ j → P j → P i) :
+    ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
+        (StdSimplex.map f w).weights y =
+      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
+        (StdSimplex.map f' w').weights y := by
+  classical
+  have hz : ∀ a b : Fin 2, a ≤ b → b = 0 → a = 0 := by decide
+  rw [StdSimplex.sum_filter_weights_map, StdSimplex.sum_filter_weights_map,
+    sum_filter_and_eq_min w (fun a ↦ P (f a).1) (fun a ↦ (f a).2 = 0)
+      (fun i j hij ↦ hP _ _ (f.monotone hij).1) (fun i j hij ↦ hz _ _ (f.monotone hij).2),
+    sum_filter_and_eq_min w' (fun a ↦ P (f' a).1) (fun a ↦ (f' a).2 = 0)
+      (fun i j hij ↦ hP _ _ (f'.monotone hij).1) (fun i j hij ↦ hz _ _ (f'.monotone hij).2),
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).1) w P,
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).1) w' P,
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).2) w (fun b ↦ b = 0),
+    ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).2) w' (fun b ↦ b = 0), h₁, h₂]
+
 /-- A measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by its
 marginals. -/
 lemma map_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fin 2)
@@ -58,21 +103,7 @@ lemma map_eq_of_marginals {p n n' : ℕ} (f : Fin (n + 1) →o Fin (p + 1) × Fi
     (h₂ : StdSimplex.map (fun i ↦ (f i).2) w = StdSimplex.map (fun i ↦ (f' i).2) w') :
     StdSimplex.map f w = StdSimplex.map f' w' := by
   classical
-  have key (P : Fin (p + 1) → Prop) [DecidablePred P] (hP : ∀ i j, i ≤ j → P j → P i) :
-      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
-        (StdSimplex.map f w).weights y =
-      ∑ y ∈ Finset.univ.filter (fun y : Fin (p + 1) × Fin 2 ↦ P y.1 ∧ y.2 = 0),
-        (StdSimplex.map f' w').weights y := by
-    have hz : ∀ a b : Fin 2, a ≤ b → b = 0 → a = 0 := by decide
-    rw [StdSimplex.sum_filter_weights_map, StdSimplex.sum_filter_weights_map,
-      sum_filter_and_eq_min w (fun a ↦ P (f a).1) (fun a ↦ (f a).2 = 0)
-        (fun i j hij ↦ hP _ _ (f.monotone hij).1) (fun i j hij ↦ hz _ _ (f.monotone hij).2),
-      sum_filter_and_eq_min w' (fun a ↦ P (f' a).1) (fun a ↦ (f' a).2 = 0)
-        (fun i j hij ↦ hP _ _ (f'.monotone hij).1) (fun i j hij ↦ hz _ _ (f'.monotone hij).2),
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).1) w P,
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).1) w' P,
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f i).2) w (fun b ↦ b = 0),
-      ← StdSimplex.sum_filter_weights_map (fun i ↦ (f' i).2) w' (fun b ↦ b = 0), h₁, h₂]
+  have key := sum_lower_zero_eq_of_marginals f f' w w' h₁ h₂
   have h₀ (i : Fin (p + 1)) : (StdSimplex.map f w).weights (i, 0) =
       (StdSimplex.map f' w').weights (i, 0) := by
     have hle := key (· ≤ i) fun _ _ h h' ↦ h.trans h'
@@ -193,6 +224,8 @@ variable {Y}
 def pathFun (h : X ⟶ (ihom (Δ[1] : SSet.{u})).obj (TopCat.toSSet.obj Y)) : C(|X| × I, Y) :=
   (((sSetTopAdj.homEquiv _ _).symm ((β_ X Δ[1]).hom ≫ uncurry h)).hom).comp (toTopCylinder X)
 
+/-- On the point of `|X| × I` given by simplices `a` of `X` and `b` of `Δ[1]` at a point `w` of the
+simplex, `pathFun h` is the value of the uncurried map at `(b, a)`. -/
 lemma pathFun_apply (h : X ⟶ (ihom (Δ[1] : SSet.{u})).obj (TopCat.toSSet.obj Y)) {n : ℕ}
     (a : X _⦋n⦌) (b : (Δ[1] : SSet.{u}) _⦋n⦌) (w : StdSimplex ℝ (Fin (n + 1))) :
     pathFun h (toTopObjMk a w, StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv b))) =
@@ -217,6 +250,7 @@ lemma exists_coords (z : |X|) (t : I) : ∃ (n : ℕ) (a : X _⦋n⦌) (b : (Δ[
   refine Eq.trans ?_ h₂.symm
   exact (StdSimplex.map_id _).symm
 
+/-- A map `X ⟶ (Sing Y)^{Δ[1]}` is determined by its continuous map `|X| × I ⟶ Y`. -/
 lemma pathFun_injective : Function.Injective (pathFun (X := X) (Y := Y)) := by
   intro h h' hh
   apply uncurry_injective
@@ -228,6 +262,7 @@ lemma pathFun_injective : Function.Injective (pathFun (X := X) (Y := Y)) := by
   exact (pathFun_apply h a b w).symm.trans
     ((DFunLike.congr_fun hh _).trans (pathFun_apply h' a b w))
 
+/-- The continuous map of `g ≫ singPath Y` is the adjoint of `g`, uncurried. -/
 lemma pathFun_comp_singPath (g : X ⟶ TopCat.toSSet.obj (pathSpace Y)) (z : |X|) (t : I) :
     pathFun (g ≫ singPath Y) (z, t) = (((sSetTopAdj.homEquiv _ _).symm g) z : C(I, Y)) t := by
   obtain ⟨n, a, b, w, rfl, rfl⟩ := exists_coords z t
@@ -236,6 +271,8 @@ lemma pathFun_comp_singPath (g : X ⟶ TopCat.toSSet.obj (pathSpace Y)) (z : |X|
   rw [Equiv.apply_symm_apply] at h
   exact (congrArg (fun p : C(I, Y) ↦ p _) h).symm
 
+/-- **`singPath` is bijective on maps out of any simplicial set**: maps into `Sing C(I, Y)` and into
+`(Sing Y)^{Δ[1]}` are both continuous maps `|X| × I ⟶ Y`. -/
 lemma bijective_comp_singPath (X : SSet.{u}) (Y : TopCat.{u}) :
     Function.Bijective fun g : X ⟶ TopCat.toSSet.obj (pathSpace Y) ↦ g ≫ singPath Y := by
   constructor
@@ -268,6 +305,7 @@ def pathConst (Y : TopCat.{u}) : Y ⟶ pathSpace Y :=
 
 open SSet.KanComplex
 
+/-- The face `δ 1` of `Δ[1]` is the point `0` of the interval. -/
 lemma homeomorphI_map_δ_one {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌) :
     StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ 1).app _ c))) = 0 := by
   refine Eq.trans (congrArg _ ?_) (StdSimplex.homeomorphI_map_succAbove_one
@@ -275,6 +313,7 @@ lemma homeomorphI_map_δ_one {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (
   rw [StdSimplex.map_map]
   rfl
 
+/-- The face `δ 0` of `Δ[1]` is the point `1` of the interval. -/
 lemma homeomorphI_map_δ_zero {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌) :
     StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ 0).app _ c))) = 1 := by
   refine Eq.trans (congrArg _ ?_) (StdSimplex.homeomorphI_map_succAbove_zero
@@ -282,6 +321,8 @@ lemma homeomorphI_map_δ_zero {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : 
   rw [StdSimplex.map_map]
   rfl
 
+/-- Restricting a path family to a vertex of `Δ[1]` is evaluating the continuous paths at the
+corresponding time. -/
 lemma singPath_pre (Y : TopCat.{u}) (i : Fin 2) (t : I)
     (h : ∀ (n : ℕ) (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌),
       StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ i).app _ c))) = t) :
@@ -302,6 +343,7 @@ lemma singPath_pre_δ_one (Y : TopCat.{u}) :
       TopCat.toSSet.map (pathEval Y 0) ≫ toPoints _ :=
   singPath_pre Y 1 0 fun _ ↦ homeomorphI_map_δ_one
 
+/-- Restricting to the vertex `δ 0` of `Δ[1]` is evaluating the continuous paths at `1`. -/
 lemma singPath_pre_δ_zero (Y : TopCat.{u}) :
     singPath Y ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
       TopCat.toSSet.map (pathEval Y 1) ≫ toPoints _ :=

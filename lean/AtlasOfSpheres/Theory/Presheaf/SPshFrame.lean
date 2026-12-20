@@ -22,6 +22,8 @@ the Lean track: one frame, two instances).
 
 A frame (`SPshFrame C`) on a category `C` consists of
 
+## Main definitions and results
+
 * a small category of representatives `Sk` with an essentially surjective `sk : Sk ⥤ C`;
 * a small set of generating maps `gen : Gen → Arrow (Cᵒᵖ ⥤ SSet)` that contains the horn
   inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]` at the representatives (`F_U K = K ⊗ y U`, mathlib's
@@ -180,6 +182,7 @@ lemma isFibrant_iff_of_isTerminal {X T : Cᵒᵖ ⥤ SSet.{u}} (f : X ⟶ T) (hT
   F.J.rlp.arrow_mk_iso_iff
     (Arrow.isoMk (Iso.refl _) (terminalIsTerminal.uniqueUpToIso hT) (hT.hom_ext _ _))
 
+/-- The shift of a frame is a right adjoint. -/
 instance : F.shift.IsRightAdjoint := ⟨_, ⟨F.shiftAdj⟩⟩
 
 variable {F}
@@ -229,6 +232,7 @@ theorem IsFibrant.kanComplex {X : Cᵒᵖ ⥤ SSet.{u}} (hX : F.IsFibrant X) (U 
       (Arrow.isoMk e (Iso.refl _) (terminalIsTerminal.hom_ext _ _))).1
       ((HomotopicalAlgebra.fibration_iff _).1 h))
 
+/-- The values of the fibrant replacement are Kan complexes. -/
 instance (F : SPshFrame C) (X : Cᵒᵖ ⥤ SSet.{u}) (U : C) :
     SSet.KanComplex ((F.fibrantReplacement.obj X).obj (op U)) :=
   (F.isFibrant_fibrantReplacement X).kanComplex U

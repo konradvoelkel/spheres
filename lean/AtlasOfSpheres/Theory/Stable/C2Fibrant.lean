@@ -15,6 +15,8 @@ replacement functor, by the small object argument. It is the general frame of fi
 presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track) with the
 `C₂` data (`C2SPsh.frame`), as `motivicFrame` is the motivic one; here without localizing maps.
 
+## Main definitions and results
+
 * `C2SPsh`: unpointed simplicial presheaves on the orbit category of `C₂`.
 * `C2SPsh.frame`: the representatives are all orbits; the generating maps are the horn inclusions
   at the representables, `F_c Λ[n+1, i] ⟶ F_c Δ[n+1]`, with `F_c K = K ⊗ y c` mathlib's left
@@ -55,6 +57,7 @@ abbrev C2SPsh : Type 1 := C2Orbitᵒᵖ ⥤ SSet.{0}
 
 namespace C2SPsh
 
+/-- Simplicial presheaves on the orbit category are cartesian closed, as a functor category. -/
 instance : MonoidalClosed C2SPsh := Functor.functorCategoryMonoidalClosed _ _
 
 /-- The free orbit `y(C₂/e)`, as a simplicial presheaf, discrete in the simplicial direction. -/
@@ -84,6 +87,7 @@ not used); they are there so that `Z ↦ Z^{y(C₂/e)}` keeps fibrant objects fi
 adjunction alone (`IsFibrant.freeShift`), as `SPsh.genGm` does for `𝔾ₘ` on the motivic side. -/
 abbrev J : MorphismProperty C2SPsh := frame.J
 
+/-- The orbit category of `C₂` is essentially small (it is small). -/
 instance : EssentiallySmall.{0} C2Orbit := essentiallySmallSelf _
 
 /-- A simplicial presheaf is fibrant when `X ⟶ *` has the right lifting property against `J`. -/
@@ -165,6 +169,7 @@ abbrev forget : C2Space ⥤ C2SPsh := SPshFrame.forget C2Orbit
 /-- A pointed `C₂`-space is fibrant when its underlying presheaf is. -/
 abbrev IsFibrant (Z : C2Space) : Prop := C2SPsh.frame.PointedFibrant Z
 
+/-- The values of a fibrant pointed `C₂`-space are Kan complexes. -/
 instance (Z : C2Space) [Z.IsFibrant] (c : C2Orbit) : SSet.KanComplex (Z.obj (op c)).right :=
   SPshFrame.PointedFibrant.kanComplex C2SPsh.frame Z (op c)
 
@@ -176,6 +181,7 @@ abbrev fibrantReplacement : C2Space ⥤ C2Space := C2SPsh.frame.pointedFibrantRe
 abbrev toFibrantReplacement : 𝟭 C2Space ⟶ fibrantReplacement :=
   C2SPsh.frame.toPointedFibrantReplacementFunctor
 
+/-- The fibrant replacement is fibrant. -/
 instance (X : C2Space) : (fibrantReplacement.obj X).IsFibrant :=
   ⟨C2SPsh.frame.isFibrant_pointedFibrantReplacement X⟩
 

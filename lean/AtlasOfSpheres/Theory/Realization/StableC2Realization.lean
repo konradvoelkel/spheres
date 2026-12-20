@@ -26,6 +26,26 @@ the cube reindexed along an equality (`c2Val`); no statement compares a term wit
 
 Not formalized: that it is the map of a realization functor on the stable homotopy category, and
 that it commutes with the stabilizations from the unstable groups.
+
+## Main definitions
+
+* `c2Val`: the homotopy groups of the fixed points of the iterated loops of `S^{d+qσ}` as
+  equivariant homotopy groups.
+* `c2StableRealization`: the map `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}`.
+
+## Main results
+
+* `c2Val_circle`, `c2Val_sign`, `c2Val_suspension`: the maps on the terms commute with the
+  suspensions by `S¹`, by `𝔾ₘ` and by `ℙ¹`.
+
+## Generality
+
+The base is `Spec ℝ` and the realization the complex points with complex conjugation; the
+statements on terms hold for any fixed point of the realization of a smooth real scheme.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry MulAction
@@ -60,18 +80,21 @@ variable {p q a b d n : ℕ}
 def toBasedIdx (b : ℕ) (hp : d = p - q) : C(((loops true)^[b] (rep true d q)).Fix,
     BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b) (RepSphere (p - q) q)
       (RepSphere.pt (p - q) q)) where
-  toFun x := ⟨(RepSphere.congr hp (rfl : q = q)).toContinuousMap.comp (toBased b d q x).1,
-    (congrArg (RepSphere.congr hp (rfl : q = q)) (toBased b d q x).2.1).trans
+  toFun x := ⟨(RepSphere.congr hp (rfl : q = q)).toContinuousMap.comp (toBased b d q x).val,
+    (congrArg (RepSphere.congr hp (rfl : q = q)) (toBased b d q x).property.1).trans
       (RepSphere.congr_pt _ _),
-    fun g y ↦ (congrArg (RepSphere.congr hp (rfl : q = q)) ((toBased b d q x).2.2 g y)).trans
+    fun g y ↦ (congrArg (RepSphere.congr hp (rfl : q = q)) ((toBased b d q x).property.2 g y)).trans
       (RepSphere.congr_smul _ _ _ _)⟩
   continuous_toFun := Continuous.subtype_mk ((ContinuousMap.continuous_postcomp _).comp
     (continuous_subtypeVal.comp (toBased b d q).continuous)) _
 
+/-- The based equivariant map of a fixed point of the iterated loops evaluates the loops at a point
+of the sphere `S^{bσ}`. -/
 lemma toBasedIdx_apply (hp : d = p - q) (x : ((loops true)^[b] (rep true d q)).Fix)
-    (y : RepSphere 0 b) : (toBasedIdx b hp x).1 y =
-      RepSphere.congr hp (rfl : q = q) (sphereEval true b (rep true d q) (y, x.1)) := rfl
+    (y : RepSphere 0 b) : (toBasedIdx b hp x).val y =
+      RepSphere.congr hp (rfl : q = q) (sphereEval true b (rep true d q) (y, x.val)) := rfl
 
+/-- The base point of the iterated loops goes to the constant map at the base point. -/
 lemma toBasedIdx_pt (hp : d = p - q) : toBasedIdx b hp ((loops true)^[b] (rep true d q)).fixPt =
     BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints :=
   Subtype.ext (ContinuousMap.ext fun y ↦ (congrArg (RepSphere.congr hp (rfl : q = q))
@@ -85,6 +108,8 @@ def c2ValLoop (hp : d = p - q) (hn : n + 1 = a - b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints :=
   GenLoop.congr _ (finCongr hn) (GenLoop.map (toBasedIdx b hp) (toBasedIdx_pt hp) γ)
 
+/-- The generalized loop of based equivariant maps evaluates the loop of fixed points at the
+reindexed cube coordinates. -/
 lemma c2ValLoop_apply (hp : d = p - q) (hn : n + 1 = a - b)
     (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
       ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (a - b) → I) :
@@ -99,6 +124,8 @@ def c2Val (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)] :
   (HomotopyGroup.congrMulEquiv (finCongr hn)).toMonoidHom.comp
     (HomotopyGroup.mapHom (toBasedIdx b hp) (toBasedIdx_pt hp))
 
+/-- `c2Val` sends the class of a generalized loop to the class of its loop of based equivariant
+maps. -/
 lemma c2Val_mk (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)]
     (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
       ((loops true)^[b] (rep true d q)).fixPt) : c2Val hp hn ⟦γ⟧ = ⟦c2ValLoop hp hn γ⟧ :=
@@ -114,7 +141,7 @@ theorem c2Val_circle (hp : d = p - q) (hn : n + 1 = a - b) (hq : q ≤ p) (hb : 
         (m₀ := ((loops true)^[b] (rep true d q)).fixPt)
         (m₀' := ((loops true)^[b] (rep true (d + 1) q)).fixPt)
         ((circlePairing true d q).loopsIter true b).fix
-        (fun k ↦ Subtype.ext (((circlePairing true d q).loopsIter true b).left k.1))
+        (fun k ↦ Subtype.ext (((circlePairing true d q).loopsIter true b).left k.val))
         ((circlePairing true d q).loopsIter true b).fix_pt circleCube circleCube_boundary x)) =
       c2SuspensionHom p q a b hq hb (c2Val hp hn x) := by
   induction x using Quotient.inductionOn with | h γ
@@ -128,7 +155,7 @@ theorem c2Val_circle (hp : d = p - q) (hn : n + 1 = a - b) (hq : q ≤ p) (hb : 
     trivSmash_apply]
   have h := Family.sphereEval_loopsIter true b (circlePairing true d q).toFamily y
     (circleCube fun j ↦ t (finCongr hn' (Fin.natAdd (n + 1) j)))
-      (γ fun j ↦ t (finCongr hn' (Fin.castAdd 1 j))).1
+      (γ fun j ↦ t (finCongr hn' (Fin.castAdd 1 j))).val
   rw [← Pairing.loopsIter_toFamily] at h
   refine (congrArg (RepSphere.congr hp' (rfl : q = q)) h).trans ?_
   have e (j : Fin 1) : finCongr hn' (Fin.natAdd (n + 1) j) =
@@ -146,17 +173,17 @@ lemma equivLoop_homotopic_of_comp {N X : Type*} [TopologicalSpace X] [MulAction 
     (hpt : ∀ u, H (u, RepSphere.pt 0 w) = RepSphere.pt 0 w)
     (hg : ∀ u (g : C₂) y, H (u, g • y) = g • H (u, y))
     (L L' : EquivLoop C₂ (RepSphere 0 w) X (RepSphere.pt 0 w) x₀ N hx₀)
-    (key : ∀ t y, (L t).1 y = (L' t).1 (θ y)) : GenLoop.Homotopic L L' := by
-  refine ⟨{ toFun := fun v ↦ ⟨⟨fun y ↦ (L' v.2).1 (H (v.1, y)), by fun_prop⟩,
-              (congrArg _ (hpt _)).trans (L' v.2).2.1,
-              fun g y ↦ (congrArg _ (hg _ g y)).trans ((L' v.2).2.2 g _)⟩
+    (key : ∀ t y, (L t).val y = (L' t).val (θ y)) : GenLoop.Homotopic L L' := by
+  refine ⟨{ toFun := fun v ↦ ⟨⟨fun y ↦ (L' v.2).val (H (v.1, y)), by fun_prop⟩,
+              (congrArg _ (hpt _)).trans (L' v.2).property.1,
+              fun g y ↦ (congrArg _ (hg _ g y)).trans ((L' v.2).property.2 g _)⟩
             continuous_toFun := ?_
             map_zero_left := fun t ↦ ?_
             map_one_left := fun t ↦ ?_
             prop' := fun r t ht ↦ ?_ }⟩
   · refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    have h : Continuous fun v : (I × (N → I)) × RepSphere 0 w ↦ (L' v.1.2).1 :=
+    have h : Continuous fun v : (I × (N → I)) × RepSphere 0 w ↦ (L' v.1.2).val :=
       continuous_subtypeVal.comp ((map_continuous _).comp (continuous_snd.comp continuous_fst))
     exact h.eval (H.continuous.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd))
   · refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
@@ -166,8 +193,8 @@ lemma equivLoop_homotopic_of_comp {N X : Type*} [TopologicalSpace X] [MulAction 
     have e₂ := GenLoop.boundary L t ht
     refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
     exact (congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 w) (RepSphere.pt 0 w) X x₀ ↦
-      f.1 (H (r, y))) e₁).trans (congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 w)
-        (RepSphere.pt 0 w) X x₀ ↦ f.1 y) e₂).symm
+      f.val (H (r, y))) e₁).trans (congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 w)
+        (RepSphere.pt 0 w) X x₀ ↦ f.val y) e₂).symm
 
 section Sign
 
@@ -183,25 +210,31 @@ def gmFamilyLoop (b : ℕ) (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep tr
     (((gmFamily G d q).loopsIter true b).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
     (((gmFamily G d q).loopsIter true b).fix_pt _) γ
 
+/-- Evaluating the `S^σ`-suspension of a generalized loop on the cube smashes the value of the loop
+with the cube map `I ⟶ S^σ` in the last coordinate. -/
 lemma cubeEval_gmFamilyLoop (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
       ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (n + 1) → I) (s : Fin (b + 1) → I) :
-    cubeEval true (b + 1) (rep true d (q + 1)) (s, (gmFamilyLoop G b γ t).1) =
-      RepSphere.smash d q 0 1 (cubeEval true b (rep true d q) (fun j ↦ s j.castSucc, (γ t).1),
+    cubeEval true (b + 1) (rep true d (q + 1)) (s, (gmFamilyLoop G b γ t).val) =
+      RepSphere.smash d q 0 1 (cubeEval true b (rep true d q) (fun j ↦ s j.castSucc, (γ t).val),
         repCube 1 fun _ ↦ s (Fin.last b)) := by
-  have h := Family.cubeEval_loopsIter true b (gmFamily G d q) (fun j ↦ s j.castSucc) (1 : I) (γ t).1
+  have h :=
+    Family.cubeEval_loopsIter true b (gmFamily G d q) (fun j ↦ s j.castSucc) (1 : I) (γ t).val
   exact (congrArg (fun p ↦ loops.path p (s (Fin.last b))) h).trans
     (congrArg (fun r ↦ RepSphere.smash d q 0 1 (_, repCube 1 fun _ ↦ r)) (param_right _))
 
+/-- The based equivariant map of the `S^σ`-suspension of a generalized loop is the smash product of
+the map of the loop with the identity of `S^σ`. -/
 lemma c2ValLoop_gmFamilyLoop (hp : d = p - q) (hn : n + 1 = a - b) (hp' : d = p + 1 - (q + 1))
     (hn' : n + 1 = a + 1 - (b + 1))
     (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
       ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (a + 1 - (b + 1)) → I)
     (y : RepSphere 0 (b + 1)) :
-    (c2ValLoop (p := p + 1) (a := a + 1) hp' hn' (gmFamilyLoop G b γ) t).1 y =
-      (c2SignSuspensionLoop p q a b (c2ValLoop hp hn γ) t).1 (cubeCompare b y) := by
+    (c2ValLoop (p := p + 1) (a := a + 1) hp' hn' (gmFamilyLoop G b γ) t).val y =
+      (c2SignSuspensionLoop p q a b (c2ValLoop hp hn γ) t).val (cubeCompare b y) := by
   by_cases hy : y = RepSphere.pt 0 (b + 1)
   · rw [hy, cubeCompare_pt]
-    exact (c2ValLoop hp' hn' _ t).2.1.trans (c2SignSuspensionLoop p q a b _ t).2.1.symm
+    exact (c2ValLoop hp' hn' _ t).property.1.trans
+      (c2SignSuspensionLoop p q a b _ t).property.1.symm
   · obtain ⟨s, rfl⟩ := exists_repCube_eq _ y hy
     rw [cubeCompare_repCube, c2SignSuspensionLoop_apply, smashRight_apply, signSmash_apply,
       c2ValLoop_apply, c2ValLoop_apply, toBasedIdx_apply, toBasedIdx_apply, sphereEval_repCube,
@@ -261,6 +294,8 @@ theorem c2Val_suspension {p q a b d n : ℕ} (hp : d = p - q) (hn : n + 1 = a - 
   refine (congrArg _ (spherePi_circleSuspension G x hx d q n b y)).trans ?_
   exact c2Val_circle hp hn hq hb _ _ _
 
+/-- A step of the `ρ`-suspension sequence of the equivariant homotopy groups is the `ρ`-suspension
+homomorphism. -/
 lemma c2StableStep_apply (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : ℕ)
     [NeZero (A + 2 * n - (B + n))] [NeZero (A + 2 * n + 2 - (B + n + 1))]
     (z : C2Pi (P + 2 * n) (Q + n) (A + 2 * n) (B + n)) :
@@ -272,6 +307,7 @@ lemma c2StableStep_apply (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : 
 variable (N m w A : ℕ) (hA : m + 1 + w = A) (h2 : w + 2 ≤ A)
 
 include hA in
+/-- The index arithmetic of the `n`-th term of the sequences. -/
 lemma c2Term_index (n : ℕ) : m + n + 1 = A + 2 * n - (w + n) := by omega
 
 /-- The map on the terms of the sequences. -/
@@ -282,6 +318,7 @@ def c2Term (n : ℕ) : haveI : NeZero (A + 2 * n - (w + n)) := ⟨by omega⟩
   (c2Val (p := 2 * N + 2 * n) (a := A + 2 * n) (by omega) (c2Term_index m w A hA n)).comp
     (spherePi G x hx (N + n) (N + n) (m + n) (w + n))
 
+/-- The maps on the terms commute with the maps of the two sequences. -/
 lemma c2Term_step (n : ℕ) (y : ((stablePiSequence S N m w).obj n).obj (op U)) :
     Additive.ofMul (c2Term G x hx N m w A hA h2 (n + 1)
       ((((stablePiSequence S N m w).map (homOfLE (n.le_add_right 1))).app (op U)).hom y)) =
@@ -306,6 +343,7 @@ def c2TermTo (n : ℕ) {T : AddCommGrpCat.{0}}
       congrArg Multiplicative.ofAdd ((congrArg (fun z ↦ f.hom (Additive.ofMul z))
         (map_mul (c2Term G x hx N m w A hA h2 n) y z)).trans (map_add f.hom _ _))
 
+/-- The maps on the terms followed by a cocone commute with the maps of the sequences. -/
 lemma c2TermTo_step (T : Cocone (c2StableSequence (2 * N) N A w (by omega) h2)) (n : ℕ)
     (y : ((stablePiSequence S N m w).obj n).obj (op U)) :
     c2TermTo G x hx N m w A hA h2 (n + 1) (T.ι.app (n + 1))
@@ -318,6 +356,7 @@ lemma c2TermTo_step (T : Cocone (c2StableSequence (2 * N) N A w (by omega) h2)) 
 
 end Terms
 
+/-- The degree arithmetic of the start of the stable sequence. -/
 lemma c2StableStart_eq (s w : ℤ) :
     stablePiDegree s w + 1 + stablePiWeight s w = (s + 2 * stablePiStart s w).toNat := by
   have := stablePiDegree_eq s w
@@ -331,6 +370,8 @@ def c2StableLeg (s w : ℤ) (n : ℕ) :
     (stablePiWeight s w) _ (c2StableStart_eq s w) (c2StableStart_two_le s w) n
       ((colimit.cocone _).ι.app n)
 
+/-- The legs to the colimit commute with the maps of the stable sequence of motivic homotopy groups.
+-/
 lemma c2StableLeg_step (s w : ℤ) (n : ℕ) (y) : c2StableLeg s w (n + 1)
     ((((stablePiSequence (Spec (.of ℝ)) (stablePiStart s w) (stablePiDegree s w)
       (stablePiWeight s w)).map (homOfLE (n.le_add_right 1))).app (op (ftBase (.of ℝ)))).hom y) =

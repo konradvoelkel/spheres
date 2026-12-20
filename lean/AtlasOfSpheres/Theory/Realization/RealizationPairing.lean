@@ -16,12 +16,31 @@ first coordinate (`firstProd`, `Realization.topPi_pairPi`), and it commutes with
 reversed cube (`HomotopyGroup.reverse`) the same map is the product with the loop itself in the last
 coordinate. This is why the realization maps read the simplicial classes on the reversed cube.
 
+## Main definitions
+
+* `EqSpace.Family`, `EqSpace.Pairing`: families and pairings of based maps compatible with the
+  self-maps, and their loops.
+* `Realization.pairPi`: the suspension map `π_{n+1} Map(T(-), K) ⟶ π_{n+2} Map(T(-), K')` of a
+  pairing and a loop.
+
+## Main results
+
+* `reverse_firstProd`: on the reversed cube the product with a reversed loop in the first
+  coordinate is the product with the loop in the last coordinate.
+* `Realization.topPi_pairPi`: on the mapping spaces, `pairPi` is `firstProd`.
+* `Realization.gmLoopsIterMap_pairPi_loopIter`: `pairPi` commutes with the passage from iterated
+  `𝔾ₘ`-loops to iterated loops.
+
 ## Generality
 
 `firstProd`, `firstProd_natural` and `reverse_firstProd` are statements about a continuous pairing
 `ν : C × M → M'` of topological spaces that is based in each variable and a loop in `C`; no
 realization functor and no sphere enters. The rest is for any realization functor over any base
 scheme and any pairing or family of maps of pointed spaces with a based self-map.
+
+## References
+
+None read for this file: the computations on cubes are ours.
 -/
 
 universe u
@@ -111,12 +130,12 @@ variable {C : TopCat.{u}} {K K' : EqSpace.{u}} (P : Family C K K')
 
 /-- The family on the loops. -/
 def loops (ε : Bool) : Family C (K.loops ε) (K'.loops ε) where
-  ν := ⟨fun q ↦ ⟨⟨fun t ↦ P.ν (q.1, q.2.1 t), by fun_prop⟩,
-      (congrArg (fun k ↦ P.ν (q.1, k)) q.2.2.1).trans (P.right _),
-      (congrArg (fun k ↦ P.ν (q.1, k)) q.2.2.2).trans (P.right _)⟩, by
+  ν := ⟨fun q ↦ ⟨⟨fun t ↦ P.ν (q.1, q.2.val t), by fun_prop⟩,
+      (congrArg (fun k ↦ P.ν (q.1, k)) q.2.property.1).trans (P.right _),
+      (congrArg (fun k ↦ P.ν (q.1, k)) q.2.property.2).trans (P.right _)⟩, by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    have h : Continuous fun q : (C × (K.loops ε).X) × I ↦ q.1.2.1 q.2 :=
+    have h : Continuous fun q : (C × (K.loops ε).X) × I ↦ q.1.2.val q.2 :=
       ((continuous_subtypeVal.comp continuous_snd).comp continuous_fst).eval continuous_snd
     exact P.ν.continuous.comp ((continuous_fst.comp continuous_fst).prodMk h)⟩
   right c := Subtype.ext (ContinuousMap.ext fun _ ↦ P.right _)
@@ -130,7 +149,8 @@ def loopsIter (ε : Bool) : (w : ℕ) → {K K' : EqSpace.{u}} → Family C K K'
 
 /-- The family of maps of the fixed points. -/
 def fix : C(C × {k : K.X // K.act k = k}, {k : K'.X // K'.act k = k}) :=
-  ⟨fun q ↦ ⟨P.ν (q.1, q.2.1), (P.act _ _).symm.trans (congrArg (fun k ↦ P.ν (q.1, k)) q.2.2)⟩,
+  ⟨fun q ↦ ⟨P.ν (q.1, q.2.val),
+    (P.act _ _).symm.trans (congrArg (fun k ↦ P.ν (q.1, k)) q.2.property)⟩,
     by fun_prop⟩
 
 end Family
@@ -155,6 +175,7 @@ def loopsIter (ε : Bool) : (w : ℕ) → {K K' : EqSpace.{u}} → Pairing C c�
   | 0, _, _, P => P
   | w + 1, _, _, P => loopsIter ε w (P.loops ε)
 
+/-- The underlying family of the `w`-fold loops of a pairing is the `w`-fold loops of its family. -/
 lemma loopsIter_toFamily (ε : Bool) : ∀ (w : ℕ) {K K' : EqSpace.{u}} (P : Pairing C c₀ K K'),
     (P.loopsIter ε w).toFamily = P.toFamily.loopsIter ε w
   | 0, _, _, _ => rfl
@@ -176,21 +197,23 @@ variable {K K' : EqSpace.{u}}
 
 /-- The family of maps of the spaces of equivariant maps. -/
 def mapsPair₁ (P : Family C K K') (U : SmFtSite S) : C(C × R.maps K U, R.maps K' U) where
-  toFun q := ⟨⟨fun x ↦ P.ν (q.1, q.2.1 x), by fun_prop⟩, fun h x ↦
-    (congrArg (fun k ↦ P.ν (q.1, k)) (q.2.2 h x)).trans (P.act _ _)⟩
+  toFun q := ⟨⟨fun x ↦ P.ν (q.1, q.2.val x), by fun_prop⟩, fun h x ↦
+    (congrArg (fun k ↦ P.ν (q.1, k)) (q.2.property h x)).trans (P.act _ _)⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    have h : Continuous fun p : (C × R.maps K U) × (PUnit.{u + 1} × R.T.obj U) ↦ p.1.2.1 p.2 :=
+    have h : Continuous fun p : (C × R.maps K U) × (PUnit.{u + 1} × R.T.obj U) ↦ p.1.2.val p.2 :=
       ((continuous_subtypeVal.comp continuous_snd).comp continuous_fst).eval continuous_snd
     exact P.ν.continuous.comp ((continuous_fst.comp continuous_fst).prodMk h)
 
+/-- The map of the spaces of equivariant maps sends the base point to the base point. -/
 lemma mapsPair₁_right (P : Family C K K') (U : SmFtSite S) (c : C) :
     R.mapsPair₁ P U (c, R.mapsPt K U) = R.mapsPt K' U :=
   Subtype.ext (ContinuousMap.ext fun _ ↦ P.right _)
 
 variable (P : Pairing C c₀ K K')
 
+/-- At the base point of `C` the pairing on the spaces of equivariant maps is the base point. -/
 lemma mapsPair₁_left (U : SmFtSite S) (f : R.maps K U) :
     R.mapsPair₁ P.toFamily U (c₀, f) = R.mapsPt K' U :=
   Subtype.ext (ContinuousMap.ext fun _ ↦ P.left _)
@@ -256,7 +279,7 @@ lemma fibreProj_injective (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ) :
   let s : C(R.maps K U, R.maps K ((SmFtSite.gmProd S).obj U)) :=
     R.res _ _ ((SmFtSite.gmProj S).app U)
   have hr (b : R.maps K U) : r (s b) = b := by
-    refine Subtype.ext (ContinuousMap.ext fun x ↦ congrArg b.1 (Prod.ext rfl ?_))
+    refine Subtype.ext (ContinuousMap.ext fun x ↦ congrArg b.val (Prod.ext rfl ?_))
     refine (ConcreteCategory.congr_hom (R.T.map_comp _ _) x.2).symm.trans ?_
     exact (congrArg (fun g ↦ R.T.map g x.2) (SmFtSite.gmUnit_gmProj U)).trans
       (ConcreteCategory.congr_hom (R.T.map_id _) x.2)
@@ -272,24 +295,26 @@ variable (P : Pairing C c₀ K K')
 
 /-- The pairing on the homotopy fibres. -/
 def fibrePair (U : SmFtSite S) : C(C × fibreSpace (R := R) K U, fibreSpace (R := R) K' U) where
-  toFun q := ⟨(R.mapsPair₁ P.toFamily _ (q.1, q.2.1.1),
-      ⟨fun t ↦ R.mapsPair₁ P.toFamily U (q.1, q.2.1.2 t), by fun_prop⟩),
-    (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.2.1).trans rfl,
-    (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.2.2).trans
+  toFun q := ⟨(R.mapsPair₁ P.toFamily _ (q.1, q.2.val.1),
+      ⟨fun t ↦ R.mapsPair₁ P.toFamily U (q.1, q.2.val.2 t), by fun_prop⟩),
+    (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.property.1).trans rfl,
+    (congrArg (fun f ↦ R.mapsPair₁ P.toFamily U (q.1, f)) q.2.property.2).trans
       (R.mapsPair₁_right P.toFamily U _)⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.prodMk (by fun_prop) ?_) _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    have h : Continuous fun q : (C × fibreSpace (R := R) K U) × I ↦ q.1.2.1.2 q.2 :=
+    have h : Continuous fun q : (C × fibreSpace (R := R) K U) × I ↦ q.1.2.val.2 q.2 :=
       (((continuous_snd.comp continuous_subtypeVal).comp continuous_snd).comp
         continuous_fst).eval continuous_snd
     exact (R.mapsPair₁ P.toFamily U).continuous.comp ((continuous_fst.comp continuous_fst).prodMk h)
 
+/-- At the base point of `C` the pairing on the homotopy fibres is the base point. -/
 lemma fibrePair_left (U : SmFtSite S) (q : fibreSpace (R := R) K U) :
     fibrePair P U (c₀, q) = fibrePt K' U :=
   Subtype.ext (Prod.ext (R.mapsPair₁_left P _ _)
     (ContinuousMap.ext fun _ ↦ R.mapsPair₁_left P U _))
 
+/-- The pairing on the homotopy fibres sends the base point to the base point. -/
 lemma fibrePair_right (U : SmFtSite S) (c : C) :
     fibrePair P U (c, fibrePt (R := R) K U) = fibrePt K' U :=
   Subtype.ext (Prod.ext (R.mapsPair₁_right P.toFamily _ _)
@@ -308,6 +333,8 @@ lemma fibreLoop_fibrePair (U : SmFtSite S) (c : C) (q : fibreSpace (R := R) K U)
 
 /-! ### The comparison on homotopy groups -/
 
+/-- The simplex of the base point of the simplicial homotopy fibre is the base point of the homotopy
+fibre. -/
 lemma fibreTop_point (K : EqSpace.{u}) (U : SmFtSite S) :
     (fibreTop (R := R) K (op U)).app _ (((gmHomotopyFiber (R.space K)).obj (op U)).point _) =
       TopCat.toSSetObj₀Equiv.symm (fibrePt K U) := by
@@ -324,14 +351,18 @@ def fibrePi (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ)
   TopCat.toSSetPiEquivHomotopyGroup _ _ n
     (SSet.KanComplex.π.map (fibreTop K (op U)) (fibreTop_point K U) a)
 
+/-- The homotopy groups of the simplicial homotopy fibre, projected to the maps on `𝔾ₘ × U`, are
+those of the projection of the homotopy fibre. -/
 lemma map_fibreProj_fibrePi (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ)
     (a : (piGrp (gmHomotopyFiber (R.space K)) n).obj (op U)) :
     HomotopyGroup.map (fibreProj K U) rfl (fibrePi K U n a) =
-      R.topPi K _ n (((gmFiberPiMap (R.space K) n).app (op U)).hom a).1 := by
+      R.topPi K _ n (((gmFiberPiMap (R.space K) n).app (op U)).hom a).val := by
   refine (TopCat.toSSetPiEquivHomotopyGroup_map (TopCat.ofHom (fibreProj K U)) _).symm.trans ?_
   refine congrArg (TopCat.toSSetPiEquivHomotopyGroup (R.maps K _) (R.mapsPt K _) n) ?_
   exact SSet.KanComplex.π.map_map _ _ _ _ a
 
+/-- The homotopy groups of the simplicial homotopy fibre, mapped to the loops, are those of the loop
+map of the homotopy fibre. -/
 lemma map_fibreLoop_fibrePi (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ)
     (h : fibreLoop l K U (fibrePt K U) = R.mapsPt (K.loops ε) U)
     (a : (piGrp (gmHomotopyFiber (R.space K)) n).obj (op U)) :
@@ -341,6 +372,7 @@ lemma map_fibreLoop_fibrePi (K : EqSpace.{u}) (U : SmFtSite S) (n : ℕ)
   refine congrArg (TopCat.toSSetPiEquivHomotopyGroup (R.maps (K.loops ε) U) _ n) ?_
   exact SSet.KanComplex.π.map_map _ _ _ _ a
 
+/-- The loop map of the homotopy fibre is based. -/
 lemma fibreLoop_fibrePt (K : EqSpace.{u}) (U : SmFtSite S) :
     fibreLoop l K U (fibrePt K U) = R.mapsPt (K.loops ε) U :=
   Subtype.ext (ContinuousMap.ext fun x ↦ Subtype.ext (ContinuousMap.ext fun t ↦
@@ -374,7 +406,7 @@ theorem gmLoopsMap_pairPi_loopStep (n : ℕ) :
       (fibrePair_right P U) (revCube κ) (revCube_boundary κ h₀ h₁) n (fibrePi K U n a) := by
     apply fibreProj_injective K' U (n + 1)
     refine (map_fibreProj_fibrePi K' U (n + 1) b).trans ?_
-    refine (congrArg (fun t ↦ R.topPi K' _ (n + 1) t.1) hb).trans ?_
+    refine (congrArg (fun t ↦ R.topPi K' _ (n + 1) t.val) hb).trans ?_
     refine (R.topPi_pairPi P κ h₀ h₁ _ n _).trans ?_
     refine Eq.trans ?_ (firstProd_natural (fibrePair P U) _ _ (R.mapsPair₁ P.toFamily _)
       (R.mapsPair₁_left P _) (R.mapsPair₁_right P.toFamily _) _ _ n

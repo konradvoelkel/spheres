@@ -39,6 +39,10 @@ the stable maps share; `RealizationMaps.lean` has the list of all identification
 Any realization functor with a loop in the points of `𝔾ₘ` and a map of these points to the circle
 `S^σ` (`GmSphere`); the atlas uses the complex points over `ℂ` and over `ℝ`. `param`, `midParam`
 and `family_map_eq` are statements about the interval and about families of based maps.
+
+## References
+
+None read for this file: the computations are ours.
 -/
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval
@@ -52,8 +56,10 @@ namespace AtlasOfSpheres
 /-- The loop of TauCeti's cube map `I ⟶ S¹`. -/
 def circleLoop : C(I, TopCat.of (RepSphere 1 0)) := circleCube.comp ⟨fun t _ ↦ t, by fun_prop⟩
 
+/-- The loop of the circle starts at the base point. -/
 lemma circleLoop_zero : circleLoop 0 = RepSphere.pt 1 0 := circleCube_boundary _ ⟨0, Or.inl rfl⟩
 
+/-- The loop of the circle ends at the base point. -/
 lemma circleLoop_one : circleLoop 1 = RepSphere.pt 1 0 := circleCube_boundary _ ⟨0, Or.inr rfl⟩
 
 namespace EqSpace
@@ -114,47 +120,56 @@ lemma gmPoint_taut (V : SmFtSite S) (y : R.T.obj V.gmProdObj) :
 /-- The parameter between `midParam` and the identity. -/
 def param : C(I × I, I) where
   toFun p := ⟨(1 - (p.1 : ℝ)) * midParam p.2 + p.1 * p.2, by
-    have h₁ := p.1.2.1
-    have h₂ := p.1.2.2
-    have h₃ := (midParam p.2).2.1
-    have h₄ := (midParam p.2).2.2
-    have h₅ := p.2.2.1
-    have h₆ := p.2.2.2
+    have h₁ := p.1.property.1
+    have h₂ := p.1.property.2
+    have h₃ := (midParam p.2).property.1
+    have h₄ := (midParam p.2).property.2
+    have h₅ := p.2.property.1
+    have h₆ := p.2.property.2
     constructor <;> nlinarith [mul_nonneg h₁ h₅, mul_nonneg (sub_nonneg.2 h₂) h₃,
       mul_nonneg h₁ (sub_nonneg.2 h₆), mul_nonneg (sub_nonneg.2 h₂) (sub_nonneg.2 h₄)]⟩
 
+/-- `midParam` sends `0` to `0`. -/
 lemma midParam_zero : midParam 0 = 0 := by
   apply Subtype.ext
   change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * ((0 : I) : ℝ) - 1) : I) : ℝ) = 0
   rw [Set.coe_projIcc]
   norm_num
 
+/-- `midParam` sends `1` to `1`. -/
 lemma midParam_one : midParam 1 = 1 := by
   apply Subtype.ext
   change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * ((1 : I) : ℝ) - 1) : I) : ℝ) = 1
   rw [Set.coe_projIcc]
   norm_num
 
+/-- Away from the middle third, `midParam` is constant at an end point of the interval. -/
 lemma midParam_of_lt {t : I} (ht : 1 / 6 < midDist t) : midParam t = 0 ∨ midParam t = 1 := by
   rcases lt_abs.1 ht with h | h
   · exact Or.inr (Set.projIcc_of_right_le zero_le_one (by linarith))
   · exact Or.inl (Set.projIcc_of_le_left zero_le_one (by linarith))
 
+/-- `param (r, t)` is the convex combination `(1 - r) · midParam t + r · t`. -/
 lemma param_apply (r t : I) :
     (param (r, t) : ℝ) = (1 - (r : ℝ)) * midParam t + r * t := rfl
 
+/-- Every stage of the homotopy `param` fixes `0`. -/
 lemma param_zero (r : I) : param (r, 0) = 0 :=
   Subtype.ext (by rw [param_apply, midParam_zero]; simp)
 
+/-- Every stage of the homotopy `param` fixes `1`. -/
 lemma param_one (r : I) : param (r, 1) = 1 :=
   Subtype.ext (by rw [param_apply, midParam_one]; simp)
 
+/-- At `r = 0` the homotopy `param` is `midParam`. -/
 lemma param_left (t : I) : param (0, t) = midParam t :=
   Subtype.ext (by rw [param_apply]; simp)
 
+/-- At `r = 1` the homotopy `param` is the identity. -/
 lemma param_right (t : I) : param (1, t) = t :=
   Subtype.ext (by rw [param_apply]; simp)
 
+/-- Every stage of the homotopy `param` commutes with the reflection `flip ε`. -/
 lemma param_flip (r t : I) : param (r, flip ε t) = flip ε (param (r, t)) := by
   apply Subtype.ext
   rw [param_apply, midParam_flip]
@@ -170,15 +185,16 @@ lemma repCube_flip (t : I) : repCube 1 (fun _ ↦ flip ε t) =
     (rep c 0 1).act (repCube 1 fun _ ↦ t) := by
   rw [← G.g_loop, ← l.act_e, G.g_act, G.g_loop]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The family of maps `S^{d+qσ} ⟶ Ω S^{d+(q+1)σ}`, `x ↦ (t ↦ x ∧ t)`, with the parameter of the
 loop from `midParam` to the identity. -/
 def gmFamily (d q : ℕ) : Family (TopCat.of I) (rep c d q) ((rep c d (q + 1)).loops ε) where
   ν := ⟨fun p ↦ ⟨⟨fun t ↦ RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, t)),
-      by fun_prop⟩, by
-      rw [ContinuousMap.coe_mk, param_zero, repCube_boundary 1 _ ⟨0, Or.inl rfl⟩]
+      (RepSphere.smash d q 0 1).continuous.comp (by fun_prop)⟩, by
+      change RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, 0)) = _
+      rw [param_zero, repCube_boundary 1 _ ⟨0, Or.inl rfl⟩]
       exact (RepSphere.isSmash d q 0 1).apply_right p.2, by
-      rw [ContinuousMap.coe_mk, param_one, repCube_boundary 1 _ ⟨0, Or.inr rfl⟩]
+      change RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, 1)) = _
+      rw [param_one, repCube_boundary 1 _ ⟨0, Or.inr rfl⟩]
       exact (RepSphere.isSmash d q 0 1).apply_right p.2⟩, by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
@@ -208,6 +224,8 @@ lemma fibrePath_lift {A : MotSpaceFtOn S} {K : EqSpace.{0}} (g : A ⟶ (gmShift 
     h').trans
     (pathTop_point (R.maps K V.unop) (R.mapsPt K V.unop) _ w t)
 
+/-- The map of the simplicial homotopy fibre into the values on `𝔾ₘ × V`, composed with the lift of
+a map `g` that vanishes on the restriction to `V`, is `g`. -/
 lemma fibreMap_lift {A : MotSpaceFtOn S} {K : EqSpace.{0}} (g : A ⟶ (gmShift S).obj (R.space K))
     (hg : g ≫ gmRestrict (R.space K) = 0) (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ)
     (y : (A.obj V).right.obj n) :
@@ -223,24 +241,23 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
     (u : PUnit.{1}) (z : R.T.obj V.unop.gmProdObj) :
     ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n
       (((gmAdjoint (sphereGmMap S d q ≫ sphereMap G d (q + 1))).app V).right.app n
-        (PointedSSet.smashMk s g)) w).1 (u, z) =
+        (PointedSSet.smashMk s g)) w).val (u, z) =
       RepSphere.smash d q 0 1 (((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val
           (u, (R.gmEquiv V.unop z).2), G.g (R.gmEquiv V.unop z).1) := by
   have h := congrArg (fun m : (motSphereFt S d q).obj V ⟶ (R.space (rep c d q)).obj
       (op V.unop.gmProdObj) ↦ ((R.maps (rep c d q) V.unop.gmProdObj).toSSetObjEquiv n
-        (m.right.app n (PointedSSet.smashMk s g)) w).1 (u, z))
+        (m.right.app n (PointedSSet.smashMk s g)) w).val (u, z))
     ((sphereMap G d q).naturality ((SmFtSite.gmProj S).app V.unop).op)
   have h' : _ = ((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val
           (u, (R.gmEquiv V.unop z).2) :=
     h.trans (congrArg (fun y ↦ ((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1 (u, y))
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val (u, y))
           (R.gmEquiv_proj V.unop z))
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps**: the loop of the
 adjoint is the family of suspensions at the parameter `midParam`. -/
 lemma sphereGmMap_sphereMap (d q : ℕ) :
@@ -253,11 +270,12 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
   refine (fibreToLoopsApp_apply l _ V n _ w x t).trans ?_
   obtain ⟨⟨s, g⟩, rfl⟩ := PointedSSet.smashMk_surjective y
   refine Eq.trans (b := RepSphere.smash d q 0 1 (((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-    (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1 x,
+    (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val x,
       repCube 1 fun _ ↦ midParam t)) ?_ ?_
   · unfold loopVal
     split_ifs with ht
-    · refine (congrArg (fun m ↦ ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n m w).1
+    · refine (congrArg
+        (fun m ↦ ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n m w).val
         (x.1, (R.gmEquiv V.unop).symm (l.e (midParam t), x.2)))
           (fibreMap_lift _ _ V n _)).trans ?_
       refine (gmAdjoint_sphereMap_apply G d q V n s g w _ _).trans ?_
@@ -266,8 +284,9 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
     · have hm := midParam_of_lt (not_le.1 ht)
       have hp : repCube 1 (fun _ ↦ midParam t) = RepSphere.pt 0 1 :=
         repCube_boundary 1 _ ⟨0, hm⟩
-      rw [hp, (RepSphere.isSmash d q 0 1).apply_right]
-      exact congrArg (fun m : R.maps (rep c d (q + 1)) V.unop ↦ m.1 x)
+      rw [hp]
+      refine Eq.trans ?_ ((RepSphere.isSmash d q 0 1).apply_right _).symm
+      exact congrArg (fun m : R.maps (rep c d (q + 1)) V.unop ↦ m.val x)
         (fibrePath_lift _ _ V n _ w _)
   · exact congrArg (fun r ↦ RepSphere.smash d q 0 1 (_, repCube 1 fun _ ↦ r)) (param_left t).symm
 
@@ -296,7 +315,7 @@ theorem spherePi_circleSuspension (d q n w : ℕ)
       HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
         (m₀ := ((loops ε)^[w] (rep c d q)).fixPt) (m₀' := ((loops ε)^[w] (rep c (d + 1) q)).fixPt)
         ((circlePairing c d q).loopsIter ε w).fix
-        (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.1))
+        (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.val))
         ((circlePairing c d q).loopsIter ε w).fix_pt circleCube circleCube_boundary
         (spherePi G x hx d q n w a)) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (circleSuspension_piMap l (sphereMap G d q)

@@ -15,6 +15,29 @@ identity. Then `U ↦ U(K)`, with the involution that `c` induces, is a `Realiza
 (`pointsRealization`). With `Realization.isMotivicFibrant_mapPresheaf` this is the motivic fibrancy
 of `U ↦ Sing Map(U(ℂ), L)`, of `U ↦ Sing Map(U(ℝ), L)` for real `U`, and of the equivariant
 `U ↦ Sing Map_{C₂}(U(ℂ), L)` for real `U`.
+
+## Main definitions
+
+* `Conj k K`: a continuous involution of `K`, linear over `k` and over the reals.
+* `pointsRealization c`: the realization `U ↦ U(K)` with the involution induced by `c`;
+  `complexRealization`, `realRealization`, `c2Realization` its three instances.
+
+## Main results
+
+* `isEqHomotopyEquiv_square`: the double mapping cylinder of the points of a distinguished square is
+  equivariantly homotopy equivalent to the points of `X`.
+* The projection `𝔸¹(K) × U(K) ⟶ U(K)` is an equivariant homotopy equivalence (the contraction
+  `a1Contraction`).
+
+## Generality
+
+Any commutative ring `k` and any locally compact, complete, second countable normed field `K` over
+`k` that is a normed real algebra, with any involution `c` of that kind.
+
+## References
+
+None read for this file: the realization axioms are checked directly from the point-set topology
+of `ComplexPoints.lean` and `NisnevichHomotopy.lean`.
 -/
 
 universe u
@@ -56,6 +79,7 @@ def conjPt (x : Points (R := K) fX) : Points (R := K) fX :=
     ext a
     exact c.c.commutes a⟩
 
+/-- The involution of the points is an involution. -/
 lemma conjPt_conjPt (x : Points (R := K) fX) : conjPt c (conjPt c x) = x := by
   refine Subtype.ext ((Category.assoc _ _ _).symm.trans ?_)
   rw [← Spec.map_comp]
@@ -64,10 +88,12 @@ lemma conjPt_conjPt (x : Points (R := K) fX) : conjPt c (conjPt c x) = x := by
     exact c.c_c a
   rw [this, Spec.map_id, Category.id_comp]
 
+/-- The maps of points commute with the involution. -/
 lemma map_conjPt (g : X ⟶ Y) (hg : g ≫ fY = fX) (x : Points (R := K) fX) :
     map g hg (conjPt c x) = conjPt c (map g hg x) :=
   Subtype.ext (Category.assoc _ _ _)
 
+/-- The involution of the point of a chart given by `x : A → K` is the point given by `c ∘ x`. -/
 lemma conjPt_chartPoint (A : CommAlgCat.{u} k) (i : Spec (.of A) ⟶ X)
     (hi : i ≫ fX = Spec.algebraMap k A) (x : A →ₐ[k] K) :
     conjPt c (chartPoint fX A i hi x) = chartPoint fX A i hi (c.c.comp x) := by
@@ -75,6 +101,7 @@ lemma conjPt_chartPoint (A : CommAlgCat.{u} k) (i : Spec (.of A) ⟶ X)
   rw [← Spec.map_comp]
   rfl
 
+/-- The involution of the points is continuous. -/
 lemma continuous_conjPt : Continuous (conjPt c : Points (R := K) fX → _) := by
   refine (TauCeti.SchemePointTopology.continuous_iff fX _).2 fun A i hi _ ↦ ?_
   have : conjPt c ∘ chartPoint fX A i hi = chartPoint fX A i hi ∘ fun x ↦ c.c.comp x :=
@@ -102,10 +129,12 @@ abbrev a1Inv (k : Type u) [CommRing k] :
     Spec (.of (a1Alg k)) ⟶ 𝔸(PUnit.{u + 1}; Spec (.of k)) :=
   (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv
 
+/-- The chart of the affine line lies over the base. -/
 lemma a1Inv_hom : a1Inv k ≫ a1Hom k = Spec.algebraMap k (a1Alg k) :=
   AffineSpace.SpecIso_inv_over _
 
 omit [NormedAlgebra ℝ K] in
+/-- Every point of the affine line comes from the chart of the polynomial ring. -/
 lemma a1_surjective : Function.Surjective (chartPoint (R := K) (a1Hom k) (a1Alg k) (a1Inv k)
     a1Inv_hom) := fun x ↦ by
   have h : x ∈ Set.range (chartPoint (R := K) (a1Hom k) (a1Alg k) (a1Inv k) a1Inv_hom) :=
@@ -120,10 +149,12 @@ def a1Homeo : (PUnit.{u + 1} → K) ≃ₜ Points (R := K) (a1Hom k) :=
       a1Inv_hom).toIsEmbedding.toHomeomorphOfSurjective a1_surjective)
 
 omit [NormedAlgebra ℝ K] in
+/-- The point of the affine line with coordinate `v` is the point of the chart given by `v`. -/
 lemma a1Homeo_apply (v : PUnit.{u + 1} → K) : a1Homeo (k := k) v =
     chartPoint (a1Hom k) (a1Alg k) (a1Inv k) a1Inv_hom
       ((TauCeti.PointTopology.mvPolynomialHomeomorph k K PUnit.{u + 1}).symm v) := rfl
 
+/-- The involution acts on the points of the affine line coordinatewise. -/
 lemma conjPt_a1Homeo (v : PUnit.{u + 1} → K) :
     conjPt c (a1Homeo (k := k) v) = a1Homeo (k := k) (fun i ↦ c.c (v i)) := by
   rw [a1Homeo_apply, conjPt_chartPoint, a1Homeo_apply]
@@ -210,6 +241,7 @@ def sqInvolution : DoubleCyl.Involution (sqU (K := K) fX Q) (sqP fX Q) where
     exact ⟨conjPt c u, map_conjPt c Q.j rfl u⟩
 
 omit [NormedAlgebra ℝ K] in
+/-- The points of `W = U ×_X V` in those of `V` are the points over `U`. -/
 lemma range_sqW : Set.range (map (R := K) (pullback.snd Q.j Q.p)
       (fX := pullback.snd Q.j Q.p ≫ Q.p ≫ fX) rfl) = {v | sqP (K := K) fX Q v ∈ sqU fX Q} := by
   ext v
@@ -249,6 +281,9 @@ def sqModel : EqCylinderModel (fun _ : Unit ↦ conjC (K := K) c (Q.j ≫ fX))
     congrArg (DoubleCyl.cyl · t) (Subtype.ext (map_conjPt c (pullback.snd Q.j Q.p) rfl w))
   right_act _ _ := rfl
 
+/-- **The double mapping cylinder of the points of a distinguished square is equivariantly homotopy
+equivalent to the points of `X`**, by `DoubleCyl.exists_homotopyEquiv` applied to the square of
+points, whose involution is the conjugation. -/
 theorem isEqHomotopyEquiv_square [CompleteSpace K] [LocallyCompactSpace K]
     [SecondCountableTopology K] [CompactSpace X] [X.IsSeparated] [LocallyOfFiniteType fX]
     [Q.V.IsSeparated] :
