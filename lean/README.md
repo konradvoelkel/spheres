@@ -117,7 +117,8 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CartesianFibres.lean` | A square that is cartesian up to degree `m + 1` over contractible homotopy fibres of `f` makes `f'` `m`-connected (the gluing step of Rezk's proofs, in the form F5/F8 need); fillers of cube boundaries in contractible spaces |
 | `SerreFiveLemma.lean` | A finite five lemma: a map of Serre fibrations over a weak equivalence of bases whose maps of fibres are `m`-connected is `m`-connected; since the pin `main-2026-12-17` a case of TauCeti's `isNConnected_of_commSq`, kept under its name; first half of the converse of F2 |
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
-| `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (abutment and `E²` not yet identified with homology) |
+| `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (identified with homology in `SerreGysinHomology.lean`) |
+| `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
 
 ### `Theory/Classical/`: Classical spheres
 

@@ -37,9 +37,8 @@ there in every degree.
 * **The exact sequence** (`AtlasOfSpheres.Gysin.serreGysin_exact`). If the classical `E²_{n,q}`
   vanishes for `q ∉ {0, d}`, the sequence of `twoRowsApart_exact` is exact. In classical degrees,
   with `m = -(N + 1)`, it is `E_{m+1,0} ⟶ E_{m-d,d} ⟶ H_m(E) ⟶ E_{m,0} ⟶ E_{m-d-1,d}`, the
-  outer maps being `d^{d+1}`. The identification of the abutment with `H_m(E)`
-  (`TauCeti.chainFiltrationAbutmentIso`) and of `E²` with homology with local coefficients are the
-  next step.
+  outer maps being `d^{d+1}`. `AtlasOfSpheres/Theory/Foundations/SerreGysinHomology.lean`
+  identifies the abutment with `H_m(E)` and `E²` with homology with local coefficients.
 
 ## References
 
