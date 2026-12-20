@@ -40,6 +40,7 @@ namespace CatAux
 
 variable {C : Type*} [Category C]
 
+/-- Pasting two commutative squares side by side gives a commutative rectangle. -/
 lemma paste_squares {X Y Z X' Y' Z' : C} {a : X ⟶ Y} {b : Y ⟶ Z} {a' : X' ⟶ Y'} {b' : Y' ⟶ Z'}
     {f : X ⟶ X'} {g : Y ⟶ Y'} {h : Z ⟶ Z'} (h₁ : f ≫ a' = a ≫ g) (h₂ : g ≫ b' = b ≫ h) :
     (a ≫ b) ≫ h = f ≫ a' ≫ b' := by
@@ -132,10 +133,12 @@ open SPsh PtSSet CatAux
 
 /-! ### Functoriality of the homotopy fibre and of `Ω^{2,1}` -/
 
+/-- The restriction along the unit of `𝔾ₘ` is natural. -/
 lemma gmRestrict_naturality {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
     (gmShift S).map φ ≫ gmRestrict W = gmRestrict Z ≫ φ :=
   NatTrans.ext (funext fun _ ↦ (φ.naturality _).symm)
 
+/-- The map to the based maps from the boundary of the interval is natural. -/
 lemma toMapsFromBoundary_naturality {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
     φ ≫ toMapsFromBoundary W = toMapsFromBoundary Z ≫ (mapsFrom boundaryInterval).map φ :=
   NatTrans.ext (funext fun V ↦ toEnds.naturality (φ.app V))
@@ -147,6 +150,7 @@ def gmHomotopyFiberMap {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
     ((mapsFrom boundaryInterval).map φ) ((mapsFromPre boundaryIntervalι).naturality φ).symm
     (paste_squares (gmRestrict_naturality φ) (toMapsFromBoundary_naturality φ))
 
+/-- The map of `𝔾ₘ`-homotopy fibres commutes with the projections. -/
 @[reassoc]
 lemma gmHomotopyFiberMap_π {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
     gmHomotopyFiberMap φ ≫ gmHomotopyFiberπ W = gmHomotopyFiberπ Z ≫ (gmShift S).map φ :=

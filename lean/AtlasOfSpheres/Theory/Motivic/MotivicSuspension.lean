@@ -72,6 +72,7 @@ def fibrantReplacementLift (X W : MotSpaceFtOn S) (hW : IsMotivicFibrant ((forge
     (τ : X ⟶ W) : X.fibrantReplacement ⟶ W :=
   (motivicFrame S).pointedFibrantReplacementLift X W hW τ
 
+/-- The chosen extension to the fibrant replacement extends the given map. -/
 @[reassoc]
 lemma toFibrantReplacement_lift (X W : MotSpaceFtOn S)
     (hW : IsMotivicFibrant ((forget S).obj W)) (τ : X ⟶ W) :

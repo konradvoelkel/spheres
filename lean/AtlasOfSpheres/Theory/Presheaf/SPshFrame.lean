@@ -124,6 +124,7 @@ theorem rlp_shift {X Y : Cᵒᵖ ⥤ SSet.{u}} {p : X ⟶ Y} (hp : F.J.rlp p) :
 
 /-! ### The small object argument -/
 
+/-- Simplicial sets are locally presentable, as presheaves on the simplex category. -/
 instance : IsLocallyPresentable.{u} SSet.{u} :=
   inferInstanceAs (IsLocallyPresentable.{u} (SimplexCategoryᵒᵖ ⥤ Type u))
 

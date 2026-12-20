@@ -204,6 +204,7 @@ def pointedFibrantReplacementLift (X W : Cᵒᵖ ⥤ PointedSSet.{u})
     (hW : F.IsFibrant ((forget C).obj W)) (τ : X ⟶ W) : F.pointedFibrantReplacement X ⟶ W :=
   (F.exists_pointedFibrantReplacement_lift X W hW τ).choose
 
+/-- The chosen extension to the pointed fibrant replacement extends the given map. -/
 @[reassoc]
 lemma toPointedFibrantReplacement_lift (X W : Cᵒᵖ ⥤ PointedSSet.{u})
     (hW : F.IsFibrant ((forget C).obj W)) (τ : X ⟶ W) :

@@ -286,3 +286,7 @@ def test_classical_is_clean() -> None:
 
 def test_groups_is_clean() -> None:
     assert "Groups" in D.CLEAN
+
+
+def test_presheaf_is_clean() -> None:
+    assert "Presheaf" in D.CLEAN

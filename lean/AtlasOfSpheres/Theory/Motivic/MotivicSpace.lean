@@ -67,6 +67,7 @@ variable {S : Scheme.{u}}
 def toSmBase (U : SmSite S) : U ⟶ smBase S :=
   MorphismProperty.Over.homMk U.hom (Category.comp_id _)
 
+/-- The map to the base is unique: `S` is terminal in `Sm/S`. -/
 theorem toSmBase_uniq {U : SmSite S} (f : U ⟶ smBase S) : f = toSmBase U := by
   ext
   exact (Category.comp_id _).symm.trans (MorphismProperty.Over.w f)
@@ -85,6 +86,7 @@ def MotSpaceOn.const (S : Scheme.{u}) (K : TauCeti.PointedSSet.{u}) : MotSpaceOn
 
 /-! ### The multiplicative group -/
 
+/-- `ULift ℤ` has no additive torsion, as `ℤ`. -/
 instance : IsAddTorsionFree (ULift.{u} ℤ) :=
   (AddEquiv.ulift (α := ℤ)).injective.isAddTorsionFree (AddEquiv.ulift (α := ℤ)).toAddMonoidHom
 
