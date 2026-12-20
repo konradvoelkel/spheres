@@ -93,15 +93,11 @@ variable {X : Type} [TopologicalSpace X] [T2Space X] {b : X} {C D : Set X} [RelC
   {m : ℕ} (hskel : (skeletonLT C ((m + 1 + 1 : ℕ) : ℕ∞) : Set X) = {b})
 include hskel
 
-/-- **The relative homology of the paths into the `(m + 2)`-skeleton vanishes where that of the
-cubes of the cells does**: `H_n(P_b X|_{X^{(m+2)}}, Ω_b X)` is a sum of the homologies of the
-pullbacks of the path fibration over the characteristic cubes of the `(m + 2)`-cells, relative to
-their boundaries. -/
-theorem isZero_homology_innerPair (n : ℕ)
-    (h : ∀ j : cell C (m + 1 + 1),
-      IsZero (((cellCubePathPullbackPair b C (m + 1 + 1) j).cubicalChainComplex k).homology n)) :
-    IsZero (((TopTriple.innerPair.obj
-      (loopTriple X b (skel C m) (mem_skel hskel))).cubicalChainComplex k).homology n) := by
+/-- The pullback over the disks of the `(m + 2)`-cells, relative to the spheres, computes the
+relative homology of the paths into the `(m + 2)`-skeleton (TauCeti's skeletal filtration of a Serre
+fibration). -/
+theorem isIso_homologyMap_cellsToInner (n : ℕ) :
+    IsIso (homologyMap (TopPair.cubicalChainComplexMap k (cellsToInner hskel)) n) := by
   have hp := (MoorePathFrom.isHurewiczFibration_endpoint.{0} b).mem_serreFibrations
     (p := TopCat.ofHom (MoorePathFrom.endpoint X b))
   have := TopCat.isIso_singularHomologyMap_cellPullbackPairMap C hp k (m + 1 + 1) n
@@ -115,7 +111,18 @@ theorem isZero_homology_innerPair (n : ℕ)
   have : IsIso (TopPair.singularHomologyMap (cellsToInner hskel) (ModuleCat.of k k) n) := by
     rw [TopPair.singularHomologyMap_comp, TopPair.singularHomologyMap_comp]
     infer_instance
-  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
+  exact TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
+
+/-- **The relative homology of the paths into the `(m + 2)`-skeleton vanishes where that of the
+cubes of the cells does**: `H_n(P_b X|_{X^{(m+2)}}, Ω_b X)` is a sum of the homologies of the
+pullbacks of the path fibration over the characteristic cubes of the `(m + 2)`-cells, relative to
+their boundaries. -/
+theorem isZero_homology_innerPair (n : ℕ)
+    (h : ∀ j : cell C (m + 1 + 1),
+      IsZero (((cellCubePathPullbackPair b C (m + 1 + 1) j).cubicalChainComplex k).homology n)) :
+    IsZero (((TopTriple.innerPair.obj
+      (loopTriple X b (skel C m) (mem_skel hskel))).cubicalChainComplex k).homology n) := by
+  have := isIso_homologyMap_cellsToInner k hskel n
   refine ModuleCat.isZero_iff_subsingleton.2 ⟨fun y y' ↦ ?_⟩
   suffices hy : ∀ y : ((TopTriple.innerPair.obj (loopTriple X b (skel C m)
       (mem_skel hskel))).cubicalChainComplex k).homology n, y = 0 by rw [hy y, hy y']
@@ -133,42 +140,88 @@ theorem isZero_homology_innerPair (n : ℕ)
 variable (τ : cell C (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
   (h₀ : ∀ j d, (τ j d).source = b) (h₁ : ∀ j d, (τ j d).target = TauCeti.cellCube C _ j d)
 
+/-- **The Wang map of a cell is the connecting morphism of the paths into the
+`(m + 2)`-skeleton**: the class from the cube of the cell factors through
+`(P_b X|_{X^{(m+2)}}, Ω_b X)`, and the connecting morphisms of this pair and of `(P_b X, Ω_b X)`
+agree on it (`cubicalHomologyδ_naturality`). -/
+theorem wangMap_eq_cubicalHomologyδ (j : cell C (m + 1 + 1)) (q : ℕ)
+    (w : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology q) :
+    MoorePathPullback.wangMap (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) (τ j)
+      (h₀ j) (h₁ j) k q w = ((TopTriple.innerPair.obj (loopTriple X b (skel C m)
+        (mem_skel hskel))).cubicalHomologyδ k (q + (m + 1 + 1)) (q + (m + 1))).hom
+          ((homologyMap (TopPair.cubicalChainComplexMap k
+            (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel))
+              (q + (m + 1 + 1))).hom
+            (MoorePathPullback.cubicalHomologyCubeBoundaryEquiv (τ j) (h₀ j) (h₁ j) k q w)) := by
+  set T := loopTriple X b (skel C m) (mem_skel hskel)
+  set v := (homologyMap (TopPair.cubicalChainComplexMap k
+    (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel)) (q + (m + 1 + 1))).hom
+      (MoorePathPullback.cubicalHomologyCubeBoundaryEquiv (τ j) (h₀ j) (h₁ j) k q w)
+  have hnat := ConcreteCategory.congr_hom (cubicalHomologyδ_naturality k
+    (TopTriple.innerToTotal.app T) (q + (m + 1 + 1)) (q + (m + 1)) (by omega)) v
+  rw [ModuleCat.comp_apply, ModuleCat.comp_apply] at hnat
+  have hid : homologyMap ((normalizedCubicalChainComplex k).map
+      (TopPair.Hom.snd (TopTriple.innerToTotal.app T))) (q + (m + 1)) = 𝟙 _ := by
+    change homologyMap ((normalizedCubicalChainComplex k).map (𝟙 _)) (q + (m + 1)) = 𝟙 _
+    rw [CategoryTheory.Functor.map_id, homologyMap_id]
+  rw [hid, ModuleCat.id_apply] at hnat
+  have hfac : MoorePathPullback.toPathFromLoopPair
+      (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) =
+        (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel) ≫
+          TopTriple.innerToTotal.app T :=
+    TopPair.hom_ext_of_fst _ rfl
+  rw [hnat, MoorePathPullback.wangMap, LinearMap.comp_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_toLinearMap, hfac]
+  erw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp]
+  rfl
+
 /-- **The Wang map of a cell dies in the paths into the `(m + 2)`-skeleton**: it is the connecting
-morphism of `(P_b X, Ω_b X)` applied to a class coming from `(P_b X|_{X^{(m+2)}}, Ω_b X)`, so it is
-the connecting morphism of that pair, whose image dies in `P_b X|_{X^{(m+2)}}`. -/
+morphism of `(P_b X|_{X^{(m+2)}}, Ω_b X)` (`wangMap_eq_cubicalHomologyδ`), whose image dies in
+`P_b X|_{X^{(m+2)}}`. -/
 theorem wangMap_mem_ker (j : cell C (m + 1 + 1)) (q : ℕ)
     (w : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology q) :
     (homologyMap ((normalizedCubicalChainComplex k).map
       (TopTriple.innerPair.obj (loopTriple X b (skel C m) (mem_skel hskel))).map) (q + (m + 1))).hom
         (MoorePathPullback.wangMap (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) (τ j) (h₀ j)
           (h₁ j) k q w) = 0 := by
-  set T := loopTriple X b (skel C m) (mem_skel hskel)
-  set v := (homologyMap (TopPair.cubicalChainComplexMap k
-    (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel)) (q + (m + 1 + 1))).hom
-      (MoorePathPullback.cubicalHomologyCubeBoundaryEquiv (τ j) (h₀ j) (h₁ j) k q w)
-  have hw : MoorePathPullback.wangMap (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) (τ j)
-      (h₀ j) (h₁ j) k q w = ((TopTriple.innerPair.obj T).cubicalHomologyδ k (q + (m + 1 + 1))
-        (q + (m + 1))).hom v := by
-    have hnat := ConcreteCategory.congr_hom (cubicalHomologyδ_naturality k
-      (TopTriple.innerToTotal.app T) (q + (m + 1 + 1)) (q + (m + 1)) (by omega)) v
-    rw [ModuleCat.comp_apply, ModuleCat.comp_apply] at hnat
-    have hid : homologyMap ((normalizedCubicalChainComplex k).map
-        (TopPair.Hom.snd (TopTriple.innerToTotal.app T))) (q + (m + 1)) = 𝟙 _ := by
-      change homologyMap ((normalizedCubicalChainComplex k).map (𝟙 _)) (q + (m + 1)) = 𝟙 _
-      rw [CategoryTheory.Functor.map_id, homologyMap_id]
-    rw [hid, ModuleCat.id_apply] at hnat
-    have hfac : MoorePathPullback.toPathFromLoopPair
-        (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) =
-          (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel) ≫
-            TopTriple.innerToTotal.app T :=
-      TopPair.hom_ext_of_fst _ rfl
-    rw [hnat, MoorePathPullback.wangMap, LinearMap.comp_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_toLinearMap, hfac]
-    erw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp]
-    rfl
-  rw [hw]
-  exact ConcreteCategory.congr_hom ((TopTriple.innerPair.obj T).cubicalHomologyδ_comp k
-    (q + (m + 1 + 1)) (q + (m + 1))) v
+  rw [wangMap_eq_cubicalHomologyδ k hskel τ h₀ h₁ j q w]
+  exact ConcreteCategory.congr_hom ((TopTriple.innerPair.obj (loopTriple X b (skel C m)
+    (mem_skel hskel))).cubicalHomologyδ_comp k (q + (m + 1 + 1)) (q + (m + 1))) _
+
+/-- **Where the paths into the `(m + 2)`-skeleton have no homology, the products span the homology
+of the loops**: if `H_{q+m+1}(P_b X|_{X^{(m+2)}}) = 0`, every class of `H_{q+m+1}(Ω_b X)` is a sum
+of products `z · y_j`, `z` of degree `q`. It is the image of a class of
+`H_{q+m+2}(P_b X|_{X^{(m+2)}}, Ω_b X)` under the connecting morphism; that class is a sum of classes
+from the cubes of the cells, and the connecting morphism sends these to values of the Wang maps
+(`wangMap_eq_cubicalHomologyδ`). -/
+theorem mem_boundaryLoopProducts_of_isZero (q : ℕ)
+    (h : IsZero (((normalizedCubicalChainComplex k).obj
+      (TopCat.of (pathsInto X b (skel C m)))).homology (q + (m + 1))))
+    (ξ : ((normalizedCubicalChainComplex k).obj
+      (TopCat.of (MooreLoopSpace X b))).homology (q + (m + 1))) :
+    ξ ∈ boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q := by
+  set P := TopTriple.innerPair.obj (loopTriple X b (skel C m) (mem_skel hskel))
+  obtain ⟨w, rfl⟩ := (ShortComplex.moduleCat_exact_iff _).1
+    (P.cubicalHomology_exact_subspace k (q + (m + 1 + 1)) (q + (m + 1))) ξ
+    ((ModuleCat.isZero_iff_subsingleton.1 h).elim _ _)
+  have := isIso_homologyMap_cellsToInner k hskel (q + (m + 1 + 1))
+  obtain ⟨w, rfl⟩ := (ConcreteCategory.bijective_of_isIso (homologyMap
+    (TopPair.cubicalChainComplexMap k (cellsToInner hskel)) (q + (m + 1 + 1)))).2 w
+  refine (Submodule.span_le (p := (boundaryLoopProducts
+    (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ h₀ h₁ k q).comap
+      ((P.cubicalHomologyδ k (q + (m + 1 + 1)) (q + (m + 1))).hom ∘ₗ
+        (homologyMap (TopPair.cubicalChainComplexMap k (cellsToInner hskel))
+          (q + (m + 1 + 1))).hom))).2 (fun z hz ↦ ?_)
+    (mem_span_range_of_isColimit (TopPair.isColimitCofanCubicalHomologyOfIsColimit k
+      (isColimitCofanCellCubePathPullbackPairι b C (m + 1 + 1)) (q + (m + 1 + 1))) w)
+  obtain ⟨j, v, rfl⟩ := Set.mem_iUnion.1 hz
+  obtain ⟨u, rfl⟩ := (MoorePathPullback.cubicalHomologyCubeBoundaryEquiv (τ j) (h₀ j) (h₁ j) k
+    q).surjective v
+  have hW := wangMap_mem_boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ
+    h₀ h₁ k j q u
+  rw [wangMap_eq_cubicalHomologyδ k hskel τ h₀ h₁ j q u] at hW
+  erw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp] at hW
+  exact hW
 
 /-- **The homology of the paths into the `(m + 2)`-skeleton (Serre).** Let `X` be a CW complex
 relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
