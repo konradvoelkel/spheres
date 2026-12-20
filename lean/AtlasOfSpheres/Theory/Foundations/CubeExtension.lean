@@ -1,10 +1,12 @@
-import TauCeti.AlgebraicTopology.Disk
-import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
-import TauCeti.Topology.Homotopy.Cube.Basic
-import TauCeti.Topology.Homotopy.Extension.Ball
-import TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy
-import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
-import TauCeti.Topology.MappingSpace.Sphere.PathComponent
+module
+
+public import TauCeti.AlgebraicTopology.Disk
+public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
+public import TauCeti.Topology.Homotopy.Cube.Basic
+public import TauCeti.Topology.Homotopy.Extension.Ball
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy
+public import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
+public import TauCeti.Topology.MappingSpace.Sphere.PathComponent
 
 /-!
 # Extending maps from the boundary of a cube
@@ -18,6 +20,8 @@ its class in `π_j` is trivial (`nullhomotopic_of_subsingleton_pi`), and a null-
 boundary of the disk extends to the disk. `exists_extension_cube_prod` is the same for a product of
 two cubes.
 -/
+
+@[expose] public section
 
 open Metric Topology ContinuousMap
 open scoped unitInterval Topology.Homotopy

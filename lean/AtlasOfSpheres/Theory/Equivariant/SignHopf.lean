@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
-import AtlasOfSpheres.Theory.Equivariant.SignHemisphere
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
+public import AtlasOfSpheres.Theory.Equivariant.SignHemisphere
 
 /-!
 # The maps `signHopf k : S^{(2k+2)σ} → S^{2k+1}`
@@ -45,6 +47,8 @@ spheres `S^{bσ}` are spheres of `C₂`.
 
 No source was read for this file; the formula and the proofs here are ours.
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology ContinuousMap
 open scoped unitInterval Topology.Homotopy

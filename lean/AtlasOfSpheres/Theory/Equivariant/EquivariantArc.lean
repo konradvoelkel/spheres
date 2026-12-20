@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
-import AtlasOfSpheres.Theory.Equivariant.RepSphereAssoc
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
+public import AtlasOfSpheres.Theory.Equivariant.RepSphereAssoc
 
 /-!
 # The two collapses of the cube to the sign sphere are equivariantly homotopic
@@ -13,6 +15,8 @@ self-map of `S^{(w+1)σ}` (`cubeCompare`). Its coordinates have the signs of tho
 so it is nowhere antipodal to it, and the great arcs are a based equivariant homotopy to the
 identity (`exists_equivariant_arc`, `exists_cubeCompare_homotopy`).
 -/
+
+@[expose] public section
 
 open TauCeti Metric Topology MulAction
 open scoped unitInterval

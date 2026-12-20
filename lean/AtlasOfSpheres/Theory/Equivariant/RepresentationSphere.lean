@@ -1,4 +1,6 @@
-import AtlasOfSpheres.TauCeti
+module
+
+public import AtlasOfSpheres.TauCeti
 
 /-!
 # The sphere of an orthogonal representation
@@ -28,6 +30,8 @@ definitionally `RepSph (signRep m n)`, with the same action and base point (`Rep
 * T. tom Dieck, *Transformation groups*, de Gruyter, 1987, Chapter II.
 * J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapter IX.
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 
@@ -248,7 +252,7 @@ noncomputable def underlyingHomeomorph {k : ℕ} (hk : finrank ℝ W = k + 1) (e
 /-- The underlying homeomorphism sends the base point at `e` to the north pole of `Sᵏ`. -/
 theorem underlyingHomeomorph_pt {k : ℕ} (hk : finrank ℝ W = k + 1) (e : sphere (0 : W) 1) :
     underlyingHomeomorph ρ hk e (pt ρ e) = Sphere.pt k :=
-  Subtype.ext (isometryEuclidean_apply_self hk e)
+  Subtype.ext ((isometryEuclidean_apply_self hk e).trans (TauCeti.coe_sphereNorthPole k).symm)
 
 end RepSph
 

@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
-import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
+public import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
 
 /-!
 # Smashing with a circle is TauCeti's suspension
@@ -35,6 +37,8 @@ action).
 None read for this file: the argument (nowhere antipodal maps are homotopic) is the standard one,
 used as in `EquivariantFixedPoints.lean`.
 -/
+
+@[expose] public section
 
 open TauCeti Metric Topology
 open scoped unitInterval

@@ -1,7 +1,10 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
-import AtlasOfSpheres.Theory.Equivariant.EquivariantRestriction
-import TauCeti.Topology.Homotopy.HomotopyGroup.TotallyDisconnected
+module
 
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantRestriction
+public import TauCeti.Topology.Homotopy.HomotopyGroup.TotallyDisconnected
+
+import all TauCeti.AlgebraicTopology.StableHomotopy.StableStem
 /-!
 # The range in which fixed points determine equivariant maps
 
@@ -28,6 +31,8 @@ These prove the atlas statements `c2_fixed_points_trivial_source`,
 * S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
   Osaka J. Math. 19 (1982), Proposition 7.0 (the stable statement, proved there by connectivity).
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology CategoryTheory
 open scoped unitInterval Topology.Homotopy
@@ -198,6 +203,8 @@ theorem cast_c2FixedPoints_c2RhoSuspension (p q a b m : ℕ) (hq : q ≤ p) (hb 
         (c2FixedPoints (p + 2) (q + 1) (a + 2) (b + 1) (c2RhoSuspensionHom p q a b hq hb x)) =
       TauCeti.sphereSuspensionHom (p - q) m (SpherePi.cast rfl hm (c2FixedPoints p q a b x)) := by
   have : NeZero (a + 1 - b) := ⟨by omega⟩
+  simp only [c2RhoSuspensionHom, MonoidHom.comp_apply, coe_c2SignSuspensionHom,
+    coe_c2SuspensionHom]
   refine Eq.trans (congrArg (SpherePi.cast _ _) (c2FixedPoints_c2SignSuspension (p + 1) q (a + 1) b
     (c2Suspension p q a b hq hb x))) ?_
   rw [SpherePi.cast_cast]

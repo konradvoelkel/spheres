@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
-import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
-import AtlasOfSpheres.Theory.Foundations.FlipFirst
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
+public import AtlasOfSpheres.Theory.Foundations.FlipFirst
 
 /-!
 # The row `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ`
@@ -37,6 +39,8 @@ The row is for `C₂` and the spheres `S^{p,1}`. The exactness statements use th
 No source was read for this file.
 -/
 
+@[expose] public section
+
 open MulAction Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
 
@@ -62,6 +66,7 @@ theorem c2Underlying_smul (p : ℕ) (hp : 1 ≤ p) (x : RepSphere (p - 1) 1) :
     c2UnderlyingHomeomorph p 1 hp ((-1 : C₂) • x) =
       (flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p 1 hp x) := by
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+  rw [LinearIsometry.coe_unitSphereMap_apply]
   change (sphereCongr (Nat.add_sub_of_le hp) (RepSphere.underlyingHomeomorph (p - 1) 1 ((-1 : C₂) • x))
     : EuclideanSpace ℝ (Fin (p + 1))) k = (flipFirst p) (sphereCongr (Nat.add_sub_of_le hp)
     (RepSphere.underlyingHomeomorph (p - 1) 1 x) : EuclideanSpace ℝ (Fin (p + 1))) k
@@ -173,7 +178,7 @@ theorem c2UnderlyingHom_signFiberMap (n : ℕ) [NeZero (n + 2 - 1)]
   have hu := underlying_signFiberMap (RepSphere.pt_mem_fixedPoints (m := n + 2 - 1) (n := 1)) γ
   have hcl : HomotopyGroup.loopSpaceMulEquiv (⟦γ⟧ : HomotopyGroup (Fin (n + 2 - 1))
       (Ω^ (Fin (0 + 1)) (RepSphere (n + 2 - 1) 1) (RepSphere.pt (n + 2 - 1) 1)) GenLoop.const) =
-        curryClass γ := rfl
+        curryClass γ := (HomotopyGroup.loopSpaceMulEquiv_mk γ).trans rfl
   rw [hcl]
   let A := (HomotopyGroup.congrMulEquiv (c2UnderlyingIndex (n + 2) 1 (by omega))).trans
     (HomotopyGroup.homeomorphMulEquivOfEq (c2UnderlyingHomeomorph (n + 2) 1 (by omega))
@@ -194,10 +199,11 @@ theorem c2UnderlyingHom_signFiberMap (n : ℕ) [NeZero (n + 2 - 1)]
     have hpt : (flipFirst (n + 2)).toLinearIsometry.unitSphereMap (Sphere.pt (n + 2)) =
         Sphere.pt (n + 2) := by
       refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+      rw [LinearIsometry.coe_unitSphereMap_apply]
       change flipFirst (n + 2) (Sphere.pt (n + 2) : EuclideanSpace ℝ (Fin (n + 2 + 1))) k = _
       rw [flipFirst_apply]
       split_ifs with hk
-      · subst hk; simp [Sphere.pt, TauCeti.sphereNorthPole]
+      · subst hk; simp [Sphere.pt, TauCeti.coe_sphereNorthPole]
       · rfl
     have hcomp : (⟨_, (c2UnderlyingHomeomorph (n + 2) 1 (by omega)).continuous⟩ :
           C(RepSphere (n + 2 - 1) 1, Sphere (n + 2))).comp (tauMap (RepSphere (n + 2 - 1) 1)) =
@@ -249,7 +255,9 @@ theorem c2FixedPoints_eq_one_iff (p : ℕ) (hp : 1 ≤ p) [NeZero (p - 1)] (a : 
       (evalSouth (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) 0)
       (x := BasedEquivariantMaps.const hx₀) (y := (⟨_, hx₀⟩ : fixedPoints C₂ (RepSphere (p - 1) 1)))
       rfl (⟦GenLoop.const⟧ : EquivariantHomotopyGroup C₂ (RepSphere 0 0) (RepSphere.pt 0 0)
-        (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) (Fin (p - 1)) hx₀) = 1 := rfl
+        (RepSphere (p - 1) 1) (RepSphere.pt (p - 1) 1) (Fin (p - 1)) hx₀) = 1 := by
+    erw [HomotopyGroup.map_mk, GenLoop.map_const]
+    rfl
   have h3 : c2FixedPointsHom p 1 p 1 a = 1 ↔
       HomotopyGroup.map (N := Fin (p - 1))
       (BasedEquivariantMaps.evalFixed (RepSphere.southPole 0 1) RepSphere.southPole_mem_fixedPoints)
@@ -340,7 +348,8 @@ theorem evalSouth_succ_eq_one_iff {n b : ℕ} (hx₀ : x₀ ∈ fixedPoints C₂
   have h2 : HomotopyGroup.map (N := Fin n) (evalSouth X x₀ b)
       (x := BasedEquivariantMaps.const hx₀) (y := (⟨x₀, hx₀⟩ : fixedPoints C₂ X)) rfl
       (⟦GenLoop.const⟧ : EquivariantHomotopyGroup C₂ (RepSphere 0 b) (RepSphere.pt 0 b) X x₀
-        (Fin n) hx₀) = ⟦GenLoop.const⟧ := rfl
+        (Fin n) hx₀) = ⟦GenLoop.const⟧ := by
+    erw [HomotopyGroup.map_mk, GenLoop.map_const]
   rw [h1, ← h2]
   exact hbij.eq_iff
 

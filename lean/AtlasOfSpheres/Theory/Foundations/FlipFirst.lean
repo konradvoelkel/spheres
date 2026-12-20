@@ -1,6 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.LinearAlgebra.Determinant
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.LinearAlgebra.Determinant
 
 /-!
 # The reflection of `ℝⁿ⁺¹` in its first coordinate
@@ -21,6 +23,8 @@ there in a library namespace.
 
 Any dimension `n + 1`.
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 

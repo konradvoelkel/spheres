@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Foundations.CubeLifting
-import TauCeti.AlgebraicTopology.Homotopy.Whitehead
+module
+
+public import AtlasOfSpheres.Theory.Foundations.CubeLifting
+public import TauCeti.AlgebraicTopology.Homotopy.Whitehead
 
 /-!
 # Maps that compress cubes relative to their boundary
@@ -21,6 +23,8 @@ used cell by cell (the homotopy extension and lifting property, for one cell).
   TauCeti's compression lemma for a disk pushes it into the bottom face, because the relative
   homotopy groups of the cylinder vanish up to dimension `m`.
 -/
+
+@[expose] public section
 
 open Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
@@ -44,7 +48,11 @@ theorem surjective_map (hφ : CubeCompression n φ) {e : E} {e' : E'} (he : φ e
     Function.Surjective (HomotopyGroup.map (N := Fin n) φ he) := by
   refine Quotient.ind fun p ↦ ?_
   obtain ⟨F, hF, hH⟩ := hφ p.val (.const _ e) fun y ↦ he.trans (p.property y y.property).symm
-  exact ⟨⟦⟨F, fun y hy ↦ hF ⟨y, hy⟩⟩⟧, Quotient.sound hH.symm⟩
+  refine ⟨⟦⟨F, fun y hy ↦ hF ⟨y, hy⟩⟩⟧, Quotient.sound ?_⟩
+  change ContinuousMap.HomotopicRel _ _ _
+  rw [show ((GenLoop.map φ he ⟨F, fun y hy ↦ hF ⟨y, hy⟩⟩ : Ω^ (Fin n) E' e') : C(I^(Fin n), E')) =
+    φ.comp F from ContinuousMap.ext fun t ↦ GenLoop.map_apply _ _ _ t]
+  exact hH.symm
 
 /-- A map that compresses `(n + 1)`-cubes is injective on `πₙ`: a homotopy between the images of
 two loops, read as an `(n + 1)`-cube, compresses to a homotopy between the loops. -/
@@ -70,10 +78,11 @@ theorem injective_map (hφ : CubeCompression (n + 1) φ) {e : E} {e' : E'} (he :
     change φ (if ((ψ y).1 : ℝ) ≤ 1 / 2 then p (ψ y).2 else q (ψ y).2) = K (ψ y)
     rcases hψ y with h0 | h1 | h2
     · rw [h0, ite_eq_left (by norm_num)]
-      exact ((K.apply_zero (ψ y).2).symm.trans (by rw [← h0]))
+      exact (GenLoop.map_apply φ he p _).symm.trans ((K.apply_zero (ψ y).2).symm.trans (by rw [← h0]))
     · rw [h1, ite_eq_right (by norm_num)]
-      exact ((K.apply_one (ψ y).2).symm.trans (by rw [← h1]))
+      exact (GenLoop.map_apply φ he q _).symm.trans ((K.apply_one (ψ y).2).symm.trans (by rw [← h1]))
     · refine Eq.trans ?_ (K.eq_fst (ψ y).1 h2).symm
+      refine Eq.trans ?_ (GenLoop.map_apply φ he p _).symm
       split_ifs
       · rfl
       · exact congrArg φ ((q.property _ h2).trans (p.property _ h2).symm)
@@ -144,7 +153,7 @@ theorem exists_cylinder_end {k : ℕ} (β : C(I^(Fin (k + 1)), E'))
     rw [unitInterval.symm_one, incl_apply]
   · exact ⟨⟨⟨(proj φ).comp G, fun t ↦ by
         change proj φ (G (0, t)) = β t
-        rw [hG₀]; rfl, fun t ↦ rfl⟩, fun s t ht ↦ by
+        rw [hG₀]; exact proj_mkBase _, fun t ↦ rfl⟩, fun s t ht ↦ by
       change proj φ (G (s, t)) = β t
       rw [hG s ⟨t, ht⟩]
       change proj φ (mkCyl φ (σ s, α ⟨t, ht⟩)) = β t
@@ -191,7 +200,7 @@ theorem cubeCompression (hφ : φ.IsNConnected m) {n : ℕ} (hn : n ≤ m) : Cub
           change proj φ (G (c.symm (c t))) = _
           rw [c.symm_apply_apply], fun t ↦ by
           change proj φ (K (1, c t)) = φ (F t)
-          rw [K.apply_one, ← hF]; rfl⟩, fun s t ht ↦ by
+          rw [K.apply_one, ← hF]; exact ContinuousMap.congr_fun proj_comp_incl (F t)⟩, fun s t ht ↦ by
         change proj φ (K (s, c t)) = proj φ (G t)
         rw [K.eq_fst s (hcb ⟨t, ht⟩)]
         change proj φ (G (c.symm (c t))) = _

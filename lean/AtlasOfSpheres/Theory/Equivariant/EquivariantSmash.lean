@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
 
 /-!
 # `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*`
@@ -44,6 +46,8 @@ the pinch along a trivial coordinate of `S^{a,b}`; and the underlying map to `π
 * J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapter I.
 * A. Hatcher, *Algebraic Topology*, Section 4.1 (`Iⁿ/∂Iⁿ = Sⁿ`, as in TauCeti's `CubeQuotient`).
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology Filter
 open scoped unitInterval
@@ -171,6 +175,7 @@ noncomputable def ofMap (f : BasedEquivariantMaps G W w₀ X x₀) : EquivLoop G
     ⟨by simp [(hΨ.eq_basepoint_iff t y₀).2 (Or.inr rfl), f.2.1], fun g y => by
       simp [hΨ.map_smul, f.2.2]⟩,
     fun t ht => Subtype.ext <| ContinuousMap.ext fun y => by
+      refine (DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ t) y).trans ?_
       change f.1 (Ψ (t, y)) = x₀
       rw [(hΨ.eq_basepoint_iff t y).2 (Or.inl ht), f.2.1]⟩
 
@@ -179,7 +184,7 @@ omit [CompactSpace Y] [T2Space Y] [CompactSpace W] [T2Space W] in
 @[simp]
 theorem ofMap_apply (f : BasedEquivariantMaps G W w₀ X x₀) (t : I^N) (y : Y) :
     (hΨ.ofMap (hx₀ := hx₀) f t).1 y = f.1 (Ψ (t, y)) :=
-  rfl
+  DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ t) y
 
 /-- **The exponential law**, on points: generalized loops `Iᴺ → Map_*(Y, X)^G` are based `G`-maps
 `W = Sᴺ ∧ Y → X`. -/
@@ -187,7 +192,7 @@ noncomputable def loopEquiv : EquivLoop G Y X y₀ x₀ N hx₀ ≃ BasedEquivar
   toFun := hΨ.toMap
   invFun := hΨ.ofMap
   left_inv γ := Subtype.ext <| ContinuousMap.ext fun t => Subtype.ext <| ContinuousMap.ext fun y =>
-    hΨ.toMap_apply γ t y
+    (hΨ.ofMap_apply _ t y).trans (hΨ.toMap_apply γ t y)
   right_inv f := Subtype.ext <| ContinuousMap.ext fun w => by
     obtain ⟨⟨t, y⟩, rfl⟩ := hΨ.surjective w
     exact (hΨ.toMap_apply _ t y).trans (hΨ.ofMap_apply f t y)
@@ -256,7 +261,8 @@ theorem homotopic_of_joined {γ γ' : EquivLoop G Y X y₀ x₀ N hx₀}
       rw [hK₁, hK₁, hΨ.map_smul]
       exact (P q.1).2.2 g _⟩
   let F : C(I × I^N, BasedEquivariantMaps G Y y₀ X x₀) := K₁.curry.codRestrict _ mem
-  have hF : ∀ s t y, (F (s, t)).1 y = (P s).1 (Ψ (t, y)) := fun _ _ _ => rfl
+  have hF : ∀ s t y, (F (s, t)).1 y = (P s).1 (Ψ (t, y)) := fun s t y =>
+    DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ (s, t)) y
   refine ⟨{ toContinuousMap := F, map_zero_left := ?_, map_one_left := ?_, prop' := ?_ }⟩
   · intro t
     apply Subtype.ext; ext y

@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.Equivariant
-import AtlasOfSpheres.Theory.Foundations.CubeLifting
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.Equivariant
+public import AtlasOfSpheres.Theory.Foundations.CubeLifting
 
 /-!
 # The equator and the upper hemisphere of `S^{bσ}`
@@ -13,6 +15,8 @@ so `S^{(b+1)σ}` is the equator `S^{bσ}` with one free cell `C₂ × D^{b+1}` a
 hemisphere, parametrized by the cube `I^{b+1}` (`RepSphere.hemisphere`, with the projection
 `RepSphere.toCube`), and its translate.
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology ContinuousMap
 open scoped unitInterval Topology.Homotopy

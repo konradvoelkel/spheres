@@ -1,5 +1,7 @@
-import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
-import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
+module
+
+public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
+public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 
 /-!
 # The mapping path fibration of a weak homotopy equivalence
@@ -18,6 +20,8 @@ that end at a point of `f`) maps to `X` by the start of the path.
 `P` is given by a pullback square, with any object `E ≅ X^{Δ[1]}` in the place of the path object,
 since the criterion for motivic fibrancy (`MotivicFibrantCriterion.lean`) meets it in that form.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
-import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSignRow
+public import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
 
 /-!
 # An element of `π^{C₂}_{p,q}(S^{p,q})` whose underlying class has infinite order
@@ -12,6 +14,8 @@ class of a map `I^p → S^p` that collapses exactly the boundary and is injectiv
 of a homeomorphism of the cube modulo its boundary with the sphere, so it is a generator
 of `π_p(S^p)` up to a self-homeomorphism: it has infinite order (`TauCeti.orderOf_sphereGenLoopClass`).
 -/
+
+@[expose] public section
 
 open TauCeti Topology MulAction
 open scoped unitInterval Topology.Homotopy
@@ -173,7 +177,14 @@ theorem c2UnderlyingHom_idLoop :
     c2UnderlyingHom p q p q hq hq (⟦idLoop p q⟧ : C2Pi p q p q) =
       (⟦⟨⟨idSphereCube p q hq, continuous_idSphereCube p q hq⟩,
         fun t ht ↦ (idSphereCube_eq_pt_iff p q hq t).2 ht⟩⟧ : SpherePi p p) := by
-  unfold c2UnderlyingHom
+  rw [coe_c2UnderlyingHom]
+  change HomotopyGroup.homeomorphEquivOfEq _ _ (HomotopyGroup.congrEquiv _
+    ⟦underlyingLoop (repCube q) (repCube_boundary q) (idLoop p q)⟧) = _
+  erw [HomotopyGroup.congrEquiv_mk, HomotopyGroup.homeomorphEquivOfEq_apply, HomotopyGroup.map_mk]
+  refine congrArg _ (GenLoop.ext _ _ fun t ↦ ?_)
+  erw [GenLoop.map_apply, GenLoop.congr_apply]
+  rw [underlyingLoop_apply]
+  erw [(isSmashMap_cubeSmashMap (p - q) q).ofMap_apply]
   rfl
 
 /-- **The underlying class of the identity of `S^{p,q}` has infinite order in `π_p(S^p)`.** -/
@@ -188,11 +199,13 @@ theorem c2UnderlyingHom_idLoop_orderOf :
   have hloop : (⟨⟨idSphereCube p q hq, continuous_idSphereCube p q hq⟩,
         fun t ht ↦ (idSphereCube_eq_pt_iff p q hq t).2 ht⟩ : GenLoop (Fin p) (Sphere p) (Sphere.pt p)) =
       GenLoop.map ⟨ψ, ψ.continuous⟩ hψ (TauCeti.sphereGenLoop p) :=
-    Subtype.ext (ContinuousMap.ext fun t ↦ hΛ t)
+    Subtype.ext (ContinuousMap.ext fun t ↦ by
+      erw [GenLoop.map_apply, TauCeti.sphereGenLoop_apply]; exact hΛ t)
   rw [hloop]
   have h1 : (⟦GenLoop.map ⟨ψ, ψ.continuous⟩ hψ (TauCeti.sphereGenLoop p)⟧ : SpherePi p p) =
-      HomotopyGroup.homeomorphMulEquivOfEq ψ hψ (TauCeti.sphereGenLoopClass p) :=
-    (HomotopyGroup.map_mk _ hψ _).symm
+      HomotopyGroup.homeomorphMulEquivOfEq ψ hψ (TauCeti.sphereGenLoopClass p) := by
+    rw [HomotopyGroup.homeomorphMulEquivOfEq_apply, TauCeti.sphereGenLoopClass_def,
+      HomotopyGroup.map_mk]
   rw [h1, MulEquiv.orderOf_eq]
   obtain ⟨n, hn⟩ : ∃ n, p = n + 1 := ⟨p - 1, by have := NeZero.ne p; omega⟩
   subst hn
@@ -256,12 +269,13 @@ lemma rhoMap_smul (x : RepSphere (p - q) q) :
   apply (c2UnderlyingHomeomorph p q hq).injective
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
   rw [c2UH_rhoMap]
+  rw [LinearIsometry.coe_unitSphereMap_apply]
   change (flipFirst p) (c2UnderlyingHomeomorph p q hq ((-1 : C₂) • x) :
       EuclideanSpace ℝ (Fin (p + 1))) k = _
   rw [c2UH_smul_coord, flipFirst_apply, c2UH_smul_coord, c2UH_rhoMap]
   have hflip : ∀ y : Sphere p, ((flipFirst p).toLinearIsometry.unitSphereMap y :
       EuclideanSpace ℝ (Fin (p + 1))) k = flipFirst p (y : EuclideanSpace ℝ (Fin (p + 1))) k :=
-    fun y ↦ rfl
+    fun y ↦ by rw [LinearIsometry.coe_unitSphereMap_apply]; rfl
   simp only [hflip, flipFirst_apply]
   by_cases h0 : k = 0
   · subst h0
@@ -275,6 +289,7 @@ lemma rhoMap_of_fixed (x : RepSphere (p - q) q) (hx : (-1 : C₂) • x = x) : r
   apply (c2UnderlyingHomeomorph p q hq).injective
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
   rw [c2UH_rhoMap]
+  rw [LinearIsometry.coe_unitSphereMap_apply]
   change (flipFirst p) (c2UnderlyingHomeomorph p q hq x : EuclideanSpace ℝ (Fin (p + 1))) k = _
   rw [flipFirst_apply]
   by_cases h0 : k = 0
@@ -333,13 +348,14 @@ omit hq1 in
 lemma flipFirst_pt (p : ℕ) (hp : 1 ≤ p) :
     (flipFirst p).toLinearIsometry.unitSphereMap (Sphere.pt p) = Sphere.pt p := by
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
+  rw [LinearIsometry.coe_unitSphereMap_apply]
   change flipFirst p (Sphere.pt p : EuclideanSpace ℝ (Fin (p + 1))) k = _
   rw [flipFirst_apply]
   split_ifs with hk
   · subst hk
     have : (0 : Fin (p + 1)) ≠ Fin.last p := fun h ↦ by
       have := congrArg Fin.val h; simp at this; omega
-    simp [Sphere.pt, TauCeti.sphereNorthPole, this]
+    simp [Sphere.pt, TauCeti.coe_sphereNorthPole, this]
   · rfl
 
 /-- The reflection acts on the underlying class by the reflection of `Sᵖ`. -/
@@ -359,6 +375,9 @@ theorem c2UnderlyingHom_rhoHom [NeZero p] (a : C2Pi p q p q) :
     HomotopyGroup.map_mk, HomotopyGroup.map_mk]
   congr 1
   refine Subtype.ext (ContinuousMap.ext fun t ↦ ?_)
+  erw [GenLoop.map_apply, GenLoop.map_apply, GenLoop.map_apply, GenLoop.congr_apply,
+    GenLoop.congr_apply, underlyingLoop_apply, underlyingLoop_apply]
+  erw [GenLoop.map_apply]
   exact c2UH_rhoMap p q hq _
 
 end Reflection

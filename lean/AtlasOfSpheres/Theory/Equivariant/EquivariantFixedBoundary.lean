@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSignCircle
 
 /-!
 # The boundary map of the maps out of `S^σ` over the fixed points
@@ -16,6 +18,8 @@ is the path fibration. Its boundary map is the inclusion of the fixed points, up
 reversal of a loop (`signBoundary_zero_mk`): a cube `α` in `Y^{C₂}` is lifted by the paths
 `s ↦ α (s u, t)`, whose end at `u = 1` is `α` read as a cube of loops.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy
@@ -107,7 +111,9 @@ theorem signBoundary_zero_mk [Finite N]
   refine ⟨GenLoop.map (signFiberHomeomorph hy₀ 0).toContinuousMap (signFiberHomeomorph_pt hy₀ 0)
     hlift.endLoop, fun t c ↦ ?_, ?_⟩
   · have hc : 0 ≤ height (hemisphere c) := by rw [height_hemisphere]; exact Real.sqrt_nonneg _
-    change (F (1, t)).1 (hemisphere c) = _
+    erw [GenLoop.map_apply]
+    change (hlift.endLoop t).val.1 (hemisphere c) = _
+    rw [TauCeti.TopCat.IsBoundaryLift.endLoop_apply_coe]
     rw [hF _ _ hc]
     change (α (optPt (1 * σ (toCube (hemisphere c) 0)) t)).1 (southPole 0 0) = _
     rw [toCube_hemisphere, one_mul]

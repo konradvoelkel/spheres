@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
-import AtlasOfSpheres.Theory.Equivariant.SignHemisphere
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
+public import AtlasOfSpheres.Theory.Equivariant.SignHemisphere
 
 /-!
 # Restricting equivariant maps to the equator
@@ -24,6 +26,8 @@ form in which the connectivity of `X` uses it. The fibration and its exact seque
 * T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II.3 (equivariant obstruction theory for
   relative `G`-complexes with free cells; here only the case of one cell, by hand).
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy

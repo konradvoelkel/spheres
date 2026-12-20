@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStable
-import TauCeti.AlgebraicTopology.Sphere.Suspension
-import TauCeti.Analysis.Normed.Module.Normalize
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStable
+public import TauCeti.AlgebraicTopology.Sphere.Suspension
+public import TauCeti.Analysis.Normed.Module.Normalize
 
 /-!
 # The fixed-point map of the `C₂`-equivariant stable stems
@@ -50,6 +52,8 @@ spectra.
 * S. Araki, K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
   Osaka J. Math. 19 (1982).
 -/
+
+@[expose] public section
 
 open Metric Topology ContinuousMap MulAction CategoryTheory
 open scoped unitInterval Topology.Homotopy
@@ -734,6 +738,7 @@ theorem c2SuspensionLoop_apply (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
             t (finCongr (by omega : a - b + 1 = a + 1 - b) (Fin.natAdd (a - b) j))) :=
   congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b)
     (RepSphere (p + 1 - q) q) (RepSphere.pt (p + 1 - q) q) ↦ f.1 y) (GenLoop.congr_apply _ _ t)
+    |>.trans (extLoop_meridian_apply ..)
 
 /-- The trivial suspension of the class of a loop is the class of its trivial suspension. -/
 theorem c2Suspension_mk (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
@@ -825,6 +830,8 @@ theorem stabClassical_c2FixedPoints_c2RhoSuspension (p q a b : ℕ) (hq : q + 2 
   have : NeZero (a + 1 - b) := ⟨by omega⟩
   have : NeZero (p - q) := ⟨by omega⟩
   obtain ⟨m, hm⟩ : ∃ m, a - b = m + 1 + 1 := ⟨a - b - 2, by omega⟩
+  simp only [c2RhoSuspensionHom, MonoidHom.comp_apply, coe_c2SignSuspensionHom,
+    coe_c2SuspensionHom]
   change stabClassical (p + 1 + 1 - (q + 1)) (a + 1 + 1 - (b + 1)) k
     (Additive.ofMul (c2FixedPoints (p + 1 + 1) (q + 1) (a + 1 + 1) (b + 1)
       (c2SignSuspension (p + 1) q (a + 1) b (c2Suspension p q a b (by omega) (by omega) x)))) = _
