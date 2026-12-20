@@ -50,15 +50,19 @@ variable (S : Scheme.{u})
 /-- Simplicial presheaves on the small model of the site. -/
 abbrev SPsh.Small : Type (u + 1) := (SmFtSite.Sk S)ᵒᵖ ⥤ SSet.{u}
 
+/-- The small model of the site has internal homs of simplicial presheaves (a functor category). -/
 instance : MonoidalClosed (SPsh.Small S) := Functor.functorCategoryMonoidalClosed _ _
 
 /-- Restriction to the small model of the site, an equivalence. -/
 abbrev SPsh.toSmall : SPsh S ⥤ SPsh.Small S :=
   (Functor.whiskeringLeft _ _ SSet.{u}).obj (equivSmallModel.{u} (SmFtSite S)).op.inverse
 
+/-- Simplicial presheaves on `Sm/S` are monoidal closed, transported along the equivalence with the
+small model. -/
 instance : MonoidalClosed (SPsh S) :=
   MonoidalClosed.ofEquiv (SPsh.toSmall S) (SPsh.toSmall S).asEquivalence.toAdjunction
 
+/-- Limits of simplicial sets indexed by the essentially small site exist. -/
 instance : HasLimitsOfShape (SmFtSite S)ᵒᵖ SSet.{u} :=
   hasLimitsOfShape_of_essentiallySmall.{u} _ _
 

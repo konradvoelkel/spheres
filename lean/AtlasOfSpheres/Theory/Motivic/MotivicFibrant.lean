@@ -114,6 +114,7 @@ def cylι (F : SPsh S) (i : Fin 2) : F ⟶ cyl F := (ρ_ F).inv ≫ F ◁ vertex
 def cylToUnit : (const S).obj Δ[1] ⟶ 𝟙_ (SPsh S) :=
   (const S).map (CartesianMonoidalCategory.toUnit Δ[1])
 
+/-- Each end vertex of the interval, followed by the map to the point, is the identity. -/
 @[reassoc (attr := simp)]
 lemma vertex_cylToUnit (i : Fin 2) : vertex (S := S) i ≫ cylToUnit = 𝟙 _ := by
   simp only [vertex, cylToUnit, ← Functor.map_comp]
@@ -123,6 +124,7 @@ lemma vertex_cylToUnit (i : Fin 2) : vertex (S := S) i ≫ cylToUnit = 𝟙 _ :=
 /-- The projection of the cylinder. -/
 def cylπ (F : SPsh S) : cyl F ⟶ F := F ◁ cylToUnit ≫ (ρ_ F).hom
 
+/-- Each end of the cylinder `F ⊗ Δ[1]`, followed by its projection to `F`, is the identity. -/
 @[reassoc (attr := simp)]
 lemma cylι_π (F : SPsh S) (i : Fin 2) : cylι F i ≫ cylπ F = 𝟙 F := by
   have h := congrArg (fun g ↦ (ρ_ F).inv ≫ F ◁ g ≫ (ρ_ F).hom) (vertex_cylToUnit (S := S) i)
@@ -142,9 +144,11 @@ def mapCylι {A B : SPsh S} (s : A ⟶ B) : A ⟶ mapCyl s := cylι A 0 ≫ push
 def mapCylπ {A B : SPsh S} (s : A ⟶ B) : mapCyl s ⟶ B :=
   pushout.desc (cylπ A ≫ s) (𝟙 B) (by simp)
 
+/-- The end of the mapping cylinder of `s`, followed by its projection to `B`, is `s`. -/
 @[reassoc (attr := simp)]
-lemma mapCylι_π {A B : SPsh S} (s : A ⟶ B) : mapCylι s ≫ mapCylπ s = s := by
-  erw [mapCylι, mapCylπ, Category.assoc, pushout.inl_desc, cylι_π_assoc]
+lemma mapCylι_π {A B : SPsh S} (s : A ⟶ B) : mapCylι s ≫ mapCylπ s = s :=
+  (Category.assoc _ _ _).trans ((congrArg (cylι A 0 ≫ ·) (pushout.inl_desc _ _ _)).trans
+    (cylι_π_assoc _ _ _))
 
 end SPsh
 
@@ -170,8 +174,10 @@ attribute [instance] compactSpace_U compactSpace_V compactSpace_W isSeparated_V
 
 variable (D : SmFtSite.DistSquare S)
 
+/-- The open `U` of a distinguished square is separated, being open in a separated scheme. -/
 instance : D.Q.U.IsSeparated := .of_hom D.Q.j
 
+/-- The pullback `U ×_X V` of a distinguished square is separated. -/
 instance : (pullback D.Q.j D.Q.p).IsSeparated := .of_hom (pullback.snd D.Q.j D.Q.p)
 
 /-- The open `U`, as an object of the site. -/
@@ -196,6 +202,7 @@ def wu : D.W ⟶ D.U := SmFtSite.homMk (pullback.fst D.Q.j D.Q.p)
 /-- `W ⟶ V`. -/
 def wv : D.W ⟶ D.V := SmFtSite.homMk (pullback.snd D.Q.j D.Q.p) rfl
 
+/-- A distinguished square commutes, as a square of the site. -/
 lemma comm : D.wu ≫ D.j = D.wv ≫ D.p :=
   ObjectProperty.hom_ext _ (MorphismProperty.Over.Hom.ext (by exact pullback.condition))
 
@@ -337,6 +344,8 @@ it by construction, so that `Y(𝔾ₘ × -)` is motivically fibrant when `Y` is
 injective objects as those over the representatives is not formalized, and with the closure it is
 not needed. -/
 
+/-- The colimits along `𝔾ₘ × -` that define the left adjoint of the `𝔾ₘ`-shift exist (an essentially
+small indexing category). -/
 instance (S : Scheme.{u}) (Y : (SmFtSite S)ᵒᵖ) :
     HasColimitsOfShape (CostructuredArrow (SmFtSite.gmProd S).op Y) SSet.{u} :=
   hasColimitsOfShape_of_essentiallySmall.{u} _ _
@@ -353,6 +362,7 @@ def gmLan (S : Scheme.{u}) : SPsh S ⥤ SPsh S := (SmFtSite.gmProd S).op.lan
 /-- The left Kan extension along `𝔾ₘ × -` is left adjoint to `Y ↦ Y(𝔾ₘ × -)`. -/
 def gmAdjunction (S : Scheme.{u}) : gmLan S ⊣ gmShift S := Functor.lanAdjunction _ _
 
+/-- The `𝔾ₘ`-shift is a right adjoint. -/
 instance (S : Scheme.{u}) : (gmShift S).IsRightAdjoint := ⟨_, ⟨gmAdjunction S⟩⟩
 
 end SPsh

@@ -87,6 +87,7 @@ def cotensorAdjunction₂ : tensorBifunctor C ⊣₂ cotensor C where
     exact congrArg (fun t ↦ t.app (A.obj U))
       (MonoidalClosed.internalHomAdjunction₂.unit_whiskerRight_map f)
 
+/-- The cotensor with a simplicial set is a right adjoint (of the tensor with it). -/
 instance (K : SSet.{u}ᵒᵖ) : ((cotensor C).obj K).IsRightAdjoint :=
   ⟨_, ⟨(cotensorAdjunction₂ C).adj K.unop⟩⟩
 

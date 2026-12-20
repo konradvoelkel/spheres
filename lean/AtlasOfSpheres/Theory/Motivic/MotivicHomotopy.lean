@@ -79,6 +79,8 @@ abbrev SPsh.BasePoint (Y : SPsh S) := SPshFrame.BasePoint Y
 abbrev SPsh.BasePoint.map {Y Z : SPsh S} (y : Y.BasePoint) (φ : Y ⟶ Z) : Z.BasePoint :=
   SPshFrame.BasePoint.map y φ
 
+/-- The map of homotopy groups along equal maps, with the proof that the base point goes to the base
+point carried along. -/
 lemma pi_map_congr {n : ℕ} {X Y : SSet.{u}} {x : X _⦋0⦌} {y : Y _⦋0⦌} {f g : X ⟶ Y} (h : f = g)
     (hf : f.app _ x = y) (a : SSet.KanComplex.π n X x) :
     SSet.KanComplex.π.map f hf a = SSet.KanComplex.π.map g (h ▸ hf) a := by
@@ -112,20 +114,20 @@ def gmLoops (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : (SmFtSite S)ᵒᵖ ⥤ Grp
             P.map ((SmFtSite.gmUnit S).app V.unop).op ≫ P.map f := by
           rw [← P.map_comp, ← P.map_comp]
           exact congrArg P.map (congrArg Quiver.Hom.op ((SmFtSite.gmUnit S).naturality f.unop).symm)
-        have hx := congrArg (fun g ↦ g.hom x.1) h
-        simpa [MonoidHom.mem_ker.1 x.2] using hx)
+        have hx := congrArg (fun g ↦ g.hom x.val) h
+        simpa [MonoidHom.mem_ker.1 x.property] using hx)
   map_id V := by
     ext x
     have h : P.map ((SmFtSite.gmProd S).map (𝟙 V.unop)).op = 𝟙 _ :=
       (congrArg (fun g ↦ P.map g.op) ((SmFtSite.gmProd S).map_id V.unop)).trans (P.map_id _)
-    exact congrArg (fun g ↦ g.hom x.1) h
+    exact congrArg (fun g ↦ g.hom x.val) h
   map_comp f g := by
     ext x
     have h : P.map ((SmFtSite.gmProd S).map (g.unop ≫ f.unop)).op =
         P.map ((SmFtSite.gmProd S).map f.unop).op ≫ P.map ((SmFtSite.gmProd S).map g.unop).op :=
       (congrArg (fun g ↦ P.map g.op) ((SmFtSite.gmProd S).map_comp g.unop f.unop)).trans
         (P.map_comp _ _)
-    exact congrArg (fun g ↦ g.hom x.1) h
+    exact congrArg (fun g ↦ g.hom x.val) h
 
 /-! ### Pointed spaces -/
 
@@ -178,14 +180,17 @@ theorem IsFibrant.out {Z : MotSpaceFtOn S} [h : Z.IsFibrant] :
     IsMotivicFibrant ((forget S).obj Z) :=
   SPshFrame.PointedFibrant.out (self := h)
 
+/-- The values of the underlying presheaf of a fibrant pointed space are Kan complexes. -/
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
     SSet.KanComplex (((forget S).obj Z).obj V) :=
   (IsFibrant.out (Z := Z)).kanComplex V.unop
 
+/-- The values of a fibrant pointed space are Kan complexes. -/
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] (V : (SmFtSite S)ᵒᵖ) :
     SSet.KanComplex (Z.obj V).right :=
   (IsFibrant.out (Z := Z)).kanComplex V.unop
 
+/-- The fibrant replacement of a pointed space is fibrant. -/
 instance (X : MotSpaceFtOn S) : X.fibrantReplacement.IsFibrant :=
   ⟨isMotivicFibrant_fibrantReplacement X⟩
 
