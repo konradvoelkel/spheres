@@ -373,6 +373,10 @@ Everything else is independent.
   Asok–Fasel's exact sequence, the others `Hmot`, `KadamsQ` or a reading on pointed sets); U2: Classical, Groups, Motivic, Presheaf clean
   and tested (Foundations: lane C's four cube files are left). Left of wave 2: K2's ten realization rules (decision 38) and G2 after it;
   G1's `Spin(9) → F₄` (L5, parked); the two rules of `J` rest on Adams' theorem.
+  **Wave 3, resumed 2026-12-20** (Konrad: decision 38 (a), "let the other lanes resume until the next pause point"), each lane to its first
+  good sub-milestone, with a design note first: lane K the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)); lane C the debt of its four
+  foundation files (Foundations into `CLEAN`), then C3; lane G M3 (V4); lane L K5 (a completion of the sphere exists in `SH(k)`); lane U U3
+  (`lean-upstream.md` for waves 2 and 3, lane U's file this round), then E3 as a design note only.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a

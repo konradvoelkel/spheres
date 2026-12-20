@@ -281,6 +281,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `C2LoopsHomotopy.lean` | Pointed homotopies through `Ω^σ`: the counit `(C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`, maps out of `E ∧ A^{y(C₂/e)}`, and a pointed homotopy of maps `A ⟶ W` gives one of `Ω^σ A ⟶ Ω^σ W` |
 | `C2HomotopyData.lean` | The homotopy data of `C₂`-spectra and `SH(C₂)`, the second instance of the common layer: `π_{m+1+w,w}` at `C₂/C₂` through sorted loops `(Ω Ω^σ)^k`, the suspension maps along `S^ρ ∧ X ⟶ Y` and their naturality (by pointed homotopies), `SH(C₂)` and its groups `π_{s,w}` |
 | `C2Completion.lean` | The completion at `p` in `SH(C₂)` by its universal property, as on the motivic side: "`p` acts invertibly on all homotopy groups", the `p`-complete objects and completions, the completed sphere `𝟙^∧_p` and its groups, independent of the completion; existence and the realization of a completed sphere are not here |
+| `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`. The left Kan extension to simplicial presheaves and the rest of the route are not here |
 | `C2Homotopy.lean` | `π^{C₂}_{n+1,0}(X)`: the homotopy groups of the fixed points of the fibrant replacement of a `C₂`-space, a functor to groups (`C2Space.piFixed`); the other bidegrees need the `σ`-loops, not yet here |
 | `BousfieldKan.lean` | The Bousfield–Kan completion of a space, and the `ℓ`-completed spheres |
 
@@ -309,6 +310,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `OneLocus.lean` | The locus where a function is locally `1`: open, pulled back, multiplicative; clopen on a scheme smooth over a field (open irreducible components, TauCeti) |
 | `GmSmashModel.lean` | The local model `Q_q` of `𝔾ₘ^{∧q}` (V4, step 1): tuples of units taken component by component, a presheaf of sets with base point, and the section of a tuple of units |
 | `GmSmashSheaf.lean` | `Q_q` is a Nisnevich sheaf (V4, step 1): a point on the empty scheme, pullback squares from distinguished squares; clopens and units glue, open maps pull the locus back exactly |
+| `GmSmashCompare.lean` | The comparison map `𝔾ₘ^{∧q} → Q_q` on vertices (V4, step 1): natural and pointed, a map of presheaves of sets; over a connected smooth scheme a bijection |
 | `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
