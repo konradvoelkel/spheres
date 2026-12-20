@@ -8,6 +8,8 @@ module
 public import AtlasOfSpheres.ForMathlib.CategoryTheory.Action.OrbitCategory
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 public import Mathlib.CategoryTheory.Action.Basic
+public import Mathlib.CategoryTheory.Action.Limits
+public import Mathlib.CategoryTheory.Limits.Yoneda
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 /-!
@@ -33,6 +35,7 @@ by presheaves of spaces on the orbit category.
   the underlying set, and the underlying simplicial set.
 * `Action.OrbitCategory.topEquiv`: the value at the trivial orbit `G ⧸ ⊤` is the set of points
   fixed by all of `G`.
+* `fixedPointsSSet G` preserves limits (objectwise and levelwise it is a `Hom` out of an orbit).
 
 ## Generality
 
@@ -46,7 +49,7 @@ Any group `G` in universe `u`.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open CategoryTheory Limits Opposite
 
 universe u
 
@@ -78,6 +81,20 @@ lemma fixedPointsSSet_obj_obj (X : Action SSet.{u} G) (o : OrbitCategory G)
     (((fixedPointsSSet G).obj X).obj (op o)).obj n =
       ((toAction G).obj o ⟶ ((levels G).obj X).obj n) :=
   rfl
+
+/-- **The system of fixed points preserves limits**: at an orbit `o` and in degree `n` it is
+`X ↦ (o ⟶ Xₙ)`, a corepresentable functor of the `G`-set of `n`-simplices, and limits of
+`G`-sets are computed on the underlying sets. -/
+instance preservesLimits_fixedPointsSSet : PreservesLimits (fixedPointsSSet G) := by
+  refine preservesLimits_of_evaluation _ fun o ↦ preservesLimits_of_evaluation _ fun n ↦ ?_
+  have : PreservesLimits ((levels G ⋙ (evaluation _ _).obj n) ⋙ Action.forget _ G) :=
+    preservesLimits_of_natIso (F := Action.forget SSet G ⋙ (evaluation _ _).obj n)
+      (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
+  have : PreservesLimits (levels G ⋙ (evaluation _ _).obj n) :=
+    preservesLimits_of_reflects_of_preserves _ (Action.forget _ G)
+  exact preservesLimits_of_natIso
+    (F := (levels G ⋙ (evaluation _ _).obj n) ⋙ coyoneda.obj (op ((toAction G).obj o.unop)))
+    (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl))
 
 /-! ### The free orbit and the trivial orbit -/
 

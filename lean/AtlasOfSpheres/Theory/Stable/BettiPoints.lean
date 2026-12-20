@@ -1,6 +1,7 @@
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Action.FixedPoints
 import AtlasOfSpheres.Theory.Realization.PointsRealization
 import AtlasOfSpheres.Theory.Stable.C2Spectrum
+import AtlasOfSpheres.Theory.Motivic.BaseSections
 import Mathlib.AlgebraicTopology.SingularSet
 
 /-!
@@ -27,17 +28,26 @@ by conjugation (`bettiGenTrivEquiv`).
 * `bettiPoints : SmFtSite (Spec ℝ) ⥤ Action TopCat C2Group`: `U ↦ U(ℂ)` with conjugation, the
   topological space and the involution of `c2Realization` (`PointsRealization.lean`).
 * `bettiGen : SmFtSite (Spec ℝ) ⥤ C2Orbitᵒᵖ ⥤ SSet`: `U ↦ Fix(Sing U(ℂ))`.
+* `SmFtSite.prodObj U V`: the product in the site over an affine base, the fibre product
+  `U ×_S V` (`SmFtSite.prodIsLimit`); `SmFtSite.isTerminalFtBase`: the base is terminal.
+
+## Main statements
+
+* `bettiPoints`, and with it `bettiGen`, preserves binary products and the terminal object: the
+  complex points of `U ×_ℝ V` are `U(ℂ) × V(ℂ)` (TauCeti's `pointsProdHomeomorphOfIsPullback`), and
+  `Spec ℝ` has one complex point.
 
 ## Not yet here
 
-The left Kan extension to simplicial presheaves and its right adjoint are in
-`BettiRealization.lean`; the rest of the route (products, `𝔾ₘ ↦ S^σ`, spectra, the descent to
-`SH`) follows the design note of lane K.
+The left Kan extension to simplicial presheaves, its right adjoint and its compatibility with
+products are in `BettiRealization.lean`; the rest of the route (`𝔾ₘ ↦ S^σ`, spectra, the descent
+to `SH`) follows the design note of lane K.
 That the points fixed by conjugation are the real points `U(ℝ)` is not stated.
 
 ## Generality
 
-`C₂` and universe `0`, as in `C2Spectrum.lean`. `C2Group.involution` is for any category.
+`C₂` and universe `0`, as in `C2Spectrum.lean`. `C2Group.involution` is for any category; the
+products of the site for any affine base `Spec R`.
 
 ## References
 
@@ -45,7 +55,7 @@ That the points fixed by conjugation are the real points `U(ℝ)` is not stated.
   against a locator here, and not formalized).
 -/
 
-open CategoryTheory Opposite AlgebraicGeometry Convexity Action.OrbitCategory
+open CategoryTheory Limits Opposite AlgebraicGeometry Convexity Action.OrbitCategory
 open TauCeti.SchemePointTopology
 
 noncomputable section
@@ -162,5 +172,124 @@ def bettiGenTrivEquiv (U : SmFtSite (Spec (.of ℝ))) (n : SimplexCategoryᵒᵖ
       split_ifs
       · exact ContinuousMap.id_comp _
       · exact ContinuousMap.ext hσ)
+
+/-! ### Products and the terminal object -/
+
+namespace SmFtSite
+
+variable {R : CommRingCat.{0}}
+
+/-- The base `Spec R` is the terminal object of the site. -/
+def isTerminalFtBase (R : CommRingCat.{0}) : IsTerminal (ftBase R) :=
+  IsTerminal.isTerminalOfObj (SmFtSite.toSm _) _ (isTerminalSmBase _)
+
+/-- **The product in the site**: the fibre product `U ×_S V` over the affine base `S = Spec R`,
+smooth, quasi-compact and separated as a base change of `V ⟶ S`. -/
+def prodObj (U V : SmFtSite (Spec R)) : SmFtSite (Spec R) :=
+  haveI : CompactSpace ↑(pullback U.str V.str) :=
+    QuasiCompact.compactSpace_of_compactSpace (pullback.fst U.str V.str)
+  haveI : (pullback U.str V.str).IsSeparated := .of_hom (pullback.fst U.str V.str)
+  SmFtSite.mk' (pullback.fst U.str V.str ≫ U.str)
+
+/-- The first projection of the product. -/
+def prodFst (U V : SmFtSite (Spec R)) : prodObj U V ⟶ U :=
+  SmFtSite.homMk (pullback.fst _ _) rfl
+
+/-- The second projection of the product. -/
+def prodSnd (U V : SmFtSite (Spec R)) : prodObj U V ⟶ V :=
+  SmFtSite.homMk (pullback.snd _ _) pullback.condition.symm
+
+/-- The map into the product given by two maps. -/
+def prodLift {W U V : SmFtSite (Spec R)} (f : W ⟶ U) (g : W ⟶ V) : W ⟶ prodObj U V :=
+  SmFtSite.homMk (pullback.lift f.hom.left g.hom.left
+    ((MorphismProperty.Over.w f.hom).trans (MorphismProperty.Over.w g.hom).symm))
+    (by
+      change pullback.lift _ _ _ ≫ pullback.fst U.str V.str ≫ U.str = _
+      rw [pullback.lift_fst_assoc]
+      exact MorphismProperty.Over.w f.hom)
+
+/-- The product cone. -/
+abbrev prodFan (U V : SmFtSite (Spec R)) : BinaryFan U V :=
+  BinaryFan.mk (prodFst U V) (prodSnd U V)
+
+/-- **The fibre product over the base is the product in the site.** -/
+def prodIsLimit (U V : SmFtSite (Spec R)) : IsLimit (prodFan U V) :=
+  BinaryFan.isLimitMk (fun s ↦ prodLift s.fst s.snd)
+    (fun _ ↦ SmFtSite.hom_ext (pullback.lift_fst _ _ _))
+    (fun _ ↦ SmFtSite.hom_ext (pullback.lift_snd _ _ _))
+    (fun _ _ h₁ h₂ ↦ SmFtSite.hom_ext (pullback.hom_ext
+      ((congrArg (fun φ ↦ φ.hom.left) h₁).trans (pullback.lift_fst _ _ _).symm)
+      ((congrArg (fun φ ↦ φ.hom.left) h₂).trans (pullback.lift_snd _ _ _).symm)))
+
+end SmFtSite
+
+/-- A binary fan of topological spaces is a product if its point is homeomorphic to the product
+space through the two legs. -/
+def TopCat.isLimitBinaryFanOfHomeomorph {X Y P : TopCat.{0}} (f : P ⟶ X) (g : P ⟶ Y)
+    (h : P ≃ₜ X × Y) (hf : ∀ p, (h p).1 = f p) (hg : ∀ p, (h p).2 = g p) :
+    IsLimit (BinaryFan.mk f g) :=
+  BinaryFan.isLimitMk (fun s ↦ TopCat.ofHom ⟨fun x ↦ h.symm (s.fst x, s.snd x), by fun_prop⟩)
+    (fun s ↦ TopCat.ext fun x ↦ by
+      change f (h.symm _) = _
+      rw [← hf, Homeomorph.apply_symm_apply])
+    (fun s ↦ TopCat.ext fun x ↦ by
+      change g (h.symm _) = _
+      rw [← hg, Homeomorph.apply_symm_apply])
+    (fun s m h₁ h₂ ↦ TopCat.ext fun x ↦ h.injective (by
+      change h (m x) = h (h.symm _)
+      rw [Homeomorph.apply_symm_apply]
+      exact Prod.ext ((hf _).trans (ConcreteCategory.congr_hom h₁ x))
+        ((hg _).trans (ConcreteCategory.congr_hom h₂ x))))
+
+/-- **The complex points of a product are the product of the complex points.** -/
+def pointsProdIsLimit (U V : SmFtSite (Spec (.of ℝ))) :
+    IsLimit (BinaryFan.mk (c2Realization.T.map (SmFtSite.prodFst U V))
+      (c2Realization.T.map (SmFtSite.prodSnd U V))) :=
+  TopCat.isLimitBinaryFanOfHomeomorph _ _
+    (pointsProdHomeomorphOfIsPullback (R := ℂ) (IsPullback.of_hasPullback U.str V.str) rfl)
+    (fun _ ↦ rfl) (fun _ ↦ rfl)
+
+/-- The Betti points preserve the product of two objects. -/
+instance (U V : SmFtSite (Spec (.of ℝ))) : PreservesLimit (pair U V) bettiPoints :=
+  preservesLimit_of_preserves_limit_cone (SmFtSite.prodIsLimit U V)
+    ((isLimitMapConeBinaryFanEquiv bettiPoints _ _).symm
+      (isLimitOfReflects (Action.forget _ _)
+        ((isLimitMapConeBinaryFanEquiv (Action.forget _ _) _ _).symm (pointsProdIsLimit U V))))
+
+/-- **The Betti points preserve binary products.** -/
+instance : PreservesLimitsOfShape (Discrete WalkingPair) bettiPoints :=
+  ⟨fun {K} ↦ preservesLimit_of_iso_diagram _ (diagramIsoPair K).symm⟩
+
+/-- `Spec ℝ` has exactly one complex point over itself. -/
+instance : Unique (Points (R := ℂ) (ftBase (.of ℝ)).obj.hom) where
+  default := ⟨Spec.algebraMap ℝ ℂ, Category.comp_id _⟩
+  uniq x := Subtype.ext ((Category.comp_id _).symm.trans x.property)
+
+/-- The complex points of the base form a terminal space. -/
+def isTerminalPointsBase : IsTerminal (c2Realization.T.obj (ftBase (.of ℝ))) :=
+  IsTerminal.ofUniqueHom (fun _ ↦ TopCat.ofHom ⟨fun _ ↦ default, continuous_const⟩)
+    (fun _ _ ↦ TopCat.ext fun _ ↦
+      Subsingleton.elim (α := Points (R := ℂ) (ftBase (.of ℝ)).obj.hom) _ _)
+
+/-- The Betti points preserve the terminal object. -/
+instance : PreservesLimit (Functor.empty.{0} _) bettiPoints :=
+  preservesLimit_of_preserves_limit_cone (SmFtSite.isTerminalFtBase (.of ℝ))
+    ((isLimitMapConeEmptyConeEquiv bettiPoints _).symm
+      (IsTerminal.isTerminalOfObj (Action.forget _ _) _ isTerminalPointsBase))
+
+/-- The Betti points preserve the terminal object, as limits of the empty shape. -/
+instance : PreservesLimitsOfShape (Discrete PEmpty.{1}) bettiPoints :=
+  preservesLimitsOfShape_pempty_of_preservesTerminal _
+
+/-- **The generator preserves binary products**: `A(U × V) ≅ A U × A V`, since the singular
+complex and the system of fixed points preserve limits. -/
+instance : PreservesLimitsOfShape (Discrete WalkingPair) bettiGen :=
+  inferInstanceAs (PreservesLimitsOfShape _
+    (bettiPoints ⋙ TopCat.toSSet.mapAction C2Group ⋙ fixedPointsSSet C2Group))
+
+/-- **The generator preserves the terminal object**: `A(Spec ℝ)` is a point. -/
+instance : PreservesLimitsOfShape (Discrete PEmpty.{1}) bettiGen :=
+  inferInstanceAs (PreservesLimitsOfShape _
+    (bettiPoints ⋙ TopCat.toSSet.mapAction C2Group ⋙ fixedPointsSSet C2Group))
 
 end AtlasOfSpheres
