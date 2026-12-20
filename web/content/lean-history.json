@@ -5,5 +5,6 @@
   { "date": "2026-12-16", "proved": 39, "what": "C₂-equivariant" },
   { "date": "2026-12-17", "proved": 88, "what": "Freudenthal, first stem" },
   { "date": "2026-12-18", "proved": 134, "what": "the groups, C₂ stems" },
-  { "date": "2026-12-19", "proved": 142, "what": "π₁ to π₅ of G₂" }
+  { "date": "2026-12-19", "proved": 142, "what": "π₁ to π₅ of G₂" },
+  { "date": "2026-12-20", "proved": 157, "what": "π₅(S³) and the 2nd stem" }
 ]

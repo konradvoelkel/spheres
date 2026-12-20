@@ -3,6 +3,26 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: wave 2 finished: π₅(S³) ≠ 0, the second stem; the stabilization and the realization out of sheaves of sets
+
+157 proved (142), 3,455 statements, 28 items without a statement, 5 open values counted apart.
+
+- **$\pi_5(S^3) \neq 0$, and the second stem (C2).** For the loops on $K(\mathbb{Z},3)$ with $\mathbb{F}_2$ coefficients, $H_3$ vanishes and
+  $H_6$ is spanned by products, so $H_6$ of the 3-connected cover of $S^3$ vanishes and $\pi_5(S^3) \neq 0$. That closes the second
+  stem ($\pi_{n+2}(S^n)$ for $3 \le n \le 11$, $\pi^s_2$) and $\pi_5$ of $SO(3)$, $SO(4)$, $SO(5)$ and $Sp(2)$: 15 cells.
+- **Sheaves of sets (M4).** The simplicial suspension in degree 0 ($\pi_0(\Omega K) \cong \pi_1(K)$, the exchange of the loops with the
+  $\mathbb{G}_m$-fibre), the stabilization and the complex realization out of the motivic homotopy sheaves of sets; with them the
+  Freudenthal rule of Asok–Bachmann–Hopkins and the realization rule of the quadrics are stated on their whole ranges, and no data
+  is cut (decision 25 is moot).
+- **$SH(C_2)$ (K4, K2).** The map $X \to \Omega\Omega^\sigma Y$ of a map $S^\rho \wedge X \to Y$, pointed homotopies, the homotopy data of
+  $C_2$-spectra, $SH(C_2)$ as the second instance of the stable frame, and the completion at $p$ there by its universal property.
+  K2's ten realization rules after completion wait on decision 38.
+- **Decisions 32 (a) and 35 (b).** "Completed at $p$" on an unstable sheaf is read as $\otimes\,\mathbb{Z}_p$ for finite $p$-group values;
+  the rational vanishing of Asok–Fasel–Hopkins is three rules in the data, one per range. The rule on $\eta$ after completion over
+  $\mathbb{C}$ is stated.
+- **Debt (U2).** Classical, Groups, Motivic and Presheaf owe nothing on the proof paths, and `scripts/lean_debt.py check` keeps it so
+  (`check.sh`, CI). $G_2 \to SO(7)$ is in Lean as the map `g2_in_spin7`; L5 ($Spin(9) \subset F_4$) is parked again.
+
 ## 2026-12-19 — Lean: the sixth packages of wave 3: Whitehead's stable J, a model of the cover of S³
 
 No new proof: 142 as before. 3,452 statements, 31 items without a statement, 5 open values counted apart.

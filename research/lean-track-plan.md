@@ -20,11 +20,11 @@ may fail).
 <!-- numbers:lean-by-atlas:begin -->
 | Atlas | Statements | Proved |
 |---|---|---|
-| classical unstable | 1,859 | 43 |
-| classical stable | 247 | 4 |
-| `SO(n)` | 361 | 19 |
+| classical unstable | 1,859 | 53 |
+| classical stable | 247 | 5 |
+| `SO(n)` | 361 | 22 |
 | `SU(n)` | 135 | 6 |
-| `Sp(n)` | 42 | 2 |
+| `Sp(n)` | 42 | 3 |
 | exceptional groups | 321 | 8 |
 | `C₂` stable | 237 | 30 |
 | `C₂` unstable | 6 | 6 |
@@ -33,12 +33,12 @@ may fail).
 | `η`-periodic | 9 | 0 |
 | étale | 1 | 0 |
 | maps between the atlases | 44 | 20 |
-| **all** | **3,455** | **142** |
+| **all** | **3,455** | **157** |
 <!-- numbers:lean-by-atlas:end -->
 
 <!--n:lean.missing-->28<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,313<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,298<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 
@@ -221,7 +221,7 @@ about `G₂ → Spin(7)` (it waits for L5).
 |---|---|---|---|---|---|
 | A5 | Fibre sequences, once | any Serre fibration; naturality | A2 | | M |
 | C1 | **The spike for the second stem**: the three routes written out against the raised pin, each with its missing lemmas as Lean statements, an estimate, and what else the tool opens. `H₅(K(ℤ/2, 3))` by path fibrations and the second page of the spectral sequence (now in TauCeti); the EHP sequence from TauCeti's James–Hopf map; `Sq²` with `Sq²Sq² = Sq³Sq¹`. **Done 2026-12-18** (the comparison is `wave-2-lane-c.md` in the notes folder of the sessions, the missing statements `wave-2-lane-c-c1.lean` beside it; decision 7 below): route (a) is recommended and taken, in another form than written here. `H₅(K(ℤ/2, 3))` is not needed and could not be had (TauCeti's spectral sequence has no products); instead the exact sequence `H_c ⊗ H_c → H_{2c}(ΩX) → H_{2c+1}(X) → 0` of a `c`-connected space from the Wang maps of cells, cup squares on Pontryagin products, and the homology of the 3-connected cover of `S³`. Estimates of the lane: (a) 2,500 to 4,000 lines, (b) 3,500 to 5,500, (c) 5,000 to 7,000. A referee read the route (`wave-2-review-lane-c.md`): every step of (a) holds and every missing statement is true as written; (a) is 3,000 to 4,500 lines with the transports from a CW model that the note did not size; (b) is dearer than the note says, because the metastable range of the EHP sequence does not reach the step it needs (`π₄(S²) → π₅(S³)`) and the fibre of the James–Hopf map is needed modulo odd torsion | the criterion is reuse: the EHP sequence is the tool of the unstable tables, the squares the tool of the stable ones | A1 | a recommendation | S |
-| C2 | The second stem, by the route of C1: `η₃η₄ ≠ 0` (`π₅(S³)` is a quotient of `ℤ/2` already). **In work** (2026-12-18): the stem, `π₆(S⁴)` and `π^s_2` are reduced to `π₅(S³) ≠ 0` (`Theory/Classical/SecondStem.lean`), and cup squares vanish modulo two on Pontryagin products with spherical classes, for every topological monoid (`LoopCup.lean`). Missing, each stated: the kernel of the suspension (a2), Hurewicz for the loops (a4), the homology of the cover (a3), the assembly; three to five sessions. **2026-12-19**: (a2) for every `(m+1)`-connected space, (a2') in degree four (`SphericalProducts.lean`), Hurewicz for the loops and (a1): a 2-connected `X` with `H₃(X; 𝔽₂) ≠ 0` and `H₅(X; 𝔽₂) = 0` has `π₄(X) ≠ 0` (`FirstUnstable.lean`). The assembly too (`CoverOfSphere.lean`): `π₅(S³) ≠ 0` follows from `H₆(Y; 𝔽₂) = 0` for the 3-connected cover `Y` of `S³` (`isZero_homology_six_nConnectedCover_sphere`). Left: that statement, (a3), 800 to 1,500 lines in three pieces. Piece 1 done 2026-12-19 (`CoverModel.lean`): a CW model of the cover, homotopy equivalent to TauCeti's, so the open statement is `H₆(model; 𝔽₂) = 0` (`isZero_homology_six_model`); pieces 2 and 3 are 500 to 900 lines. Four degree-5 cells of the groups wait on it too (`DegreeFive.lean`) | the tool in general, the stem as its corollary | C1, A5 | 15 P | L |
+| C2 | The second stem, by the route of C1: `η₃η₄ ≠ 0` (`π₅(S³)` is a quotient of `ℤ/2` already). **In work** (2026-12-18): the stem, `π₆(S⁴)` and `π^s_2` are reduced to `π₅(S³) ≠ 0` (`Theory/Classical/SecondStem.lean`), and cup squares vanish modulo two on Pontryagin products with spherical classes, for every topological monoid (`LoopCup.lean`). Missing, each stated: the kernel of the suspension (a2), Hurewicz for the loops (a4), the homology of the cover (a3), the assembly; three to five sessions. **2026-12-19**: (a2) for every `(m+1)`-connected space, (a2') in degree four (`SphericalProducts.lean`), Hurewicz for the loops and (a1): a 2-connected `X` with `H₃(X; 𝔽₂) ≠ 0` and `H₅(X; 𝔽₂) = 0` has `π₄(X) ≠ 0` (`FirstUnstable.lean`). The assembly too (`CoverOfSphere.lean`): `π₅(S³) ≠ 0` follows from `H₆(Y; 𝔽₂) = 0` for the 3-connected cover `Y` of `S³` (`isZero_homology_six_nConnectedCover_sphere`). Left: that statement, (a3), 800 to 1,500 lines in three pieces. Piece 1 done 2026-12-19 (`CoverModel.lean`): a CW model of the cover, homotopy equivalent to TauCeti's, so the open statement is `H₆(model; 𝔽₂) = 0` (`isZero_homology_six_model`); pieces 2 and 3 are 500 to 900 lines. Four degree-5 cells of the groups wait on it too (`DegreeFive.lean`). **Done 2026-12-20** (`CoverHomology.lean`, `CoverProducts.lean`, `SecondStemValue.lean`): `π₅(S³) ≠ 0` with no hypothesis, the second stem and the four degree-5 cells, 15 cells | the tool in general, the stem as its corollary | C1, A5 | 15 P | L |
 | C3 | The Gysin sequence of a fibration whose fibre has the homology of a sphere, from a spectral sequence with two rows; with it Serre's rational theorem (T4) | any coefficient ring; lane L can use it for the groups | A1, A5 | 3 families P | L |
 | C4 | Freudenthal's theorem for an `(n−1)`-connected space instead of a sphere | the statement of the textbooks; no atlas statement needs it | A5 | for upstream only | M to L |
 
@@ -367,6 +367,12 @@ Everything else is independent.
   Lane L found L5 far larger than its row (`Spin(9) → F₄`: several thousand lines; `G₂ → Spin(7)` injective at 2: Spin(7) and its bundle, 800 to
   1,500 lines, then `π₆(G₂)`, out of reach); the integrator parked it again, keeping `G2Spin7.lean` (`G₂ → SO(7)`, the map `g2_in_spin7`). The
   two rules of G1 on these maps stay open. Lane L fixes the debt of its own files instead (U2).
+  **Wave 2 finished on 2026-12-20**, as far as it can go without Konrad: C2 done (`π₅(S³) ≠ 0`, 15 cells, 157 proved); M4 done (M4b, M4c),
+  so the Freudenthal rule and the quadrics' realization rule are stated on their whole ranges (decision 25 moot); K4 done and the first
+  step of K2 (`SH(C₂)`, `C2Completion.lean`); M2/G3 as far as they close (decisions 32 (a), 35 (b); the item completed at 3 needs
+  Asok–Fasel's exact sequence, the others `Hmot`, `KadamsQ` or a reading on pointed sets); U2: Classical, Groups, Motivic, Presheaf clean
+  and tested (Foundations: lane C's four cube files are left). Left of wave 2: K2's ten realization rules (decision 38) and G2 after it;
+  G1's `Spin(9) → F₄` (L5, parked); the two rules of `J` rest on Adams' theorem.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
