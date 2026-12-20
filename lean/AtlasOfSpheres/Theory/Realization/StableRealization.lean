@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Realization.RealizationMaps
-import AtlasOfSpheres.Theory.Equivariant.StableEval
+import AtlasOfSpheres.Theory.Realization.StableEval
 
 /-!
 # Stable complex realization

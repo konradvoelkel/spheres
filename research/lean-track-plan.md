@@ -110,14 +110,16 @@ Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apa
   (same namespace `AtlasOfSpheres.Freudenthal`).
 - **`Classical/` no longer imports `Equivariant/`**: `flipFirst` and its two lemmas are `Foundations/FlipFirst.lean`. Not `ForMathlib/` as
   §2.1 proposed: there it would need a library namespace, which is a rename; it goes there with decision 3 of R4.
-- **Not moved, and why.** `SingularPointed`, `SingularSmash`, `SingularLoops`, `SmashSuspension` stay in `Realization/`: they import
-  equivariant files (`EquivariantMapping`, `EquivariantHomotopy`, `EquivariantFixedPoints`, `RepCubeSign`). `StableEval` stays in
-  `Equivariant/`: two equivariant files use it, so moving it would not remove the cycle. The cylinder of `SPsh S` (`MotivicFibrant.lean`) and
+- **`Equivariant/` no longer imports `Realization/`** (lane U's reading during S0): `SmashSuspension` (it imports only equivariant files)
+  moved to `Equivariant/`; the orders of coordinates of `StableEval` (its lines 21–78, all that `EquivariantArc` and `EquivariantUnderlying`
+  use) are `Equivariant/RepSphereOrder.lean`, and the rest of `StableEval` moved to `Realization/`.
+- **Not moved, and why.** `SingularPointed`, `SingularSmash`, `SingularLoops` stay in `Realization/`: they import equivariant files
+  (`EquivariantMapping`, `EquivariantHomotopy`). The cylinder of `SPsh S` (`MotivicFibrant.lean`) and
   `MotivicCotensor` stay in `Motivic/`: they are stated for the motivic site, and moving them is the general form of S3/S4, not a move. The
   optional subfolders of `Groups/` were not made.
-- **Two cycles of folders remain**: `Equivariant/` ⇄ `Realization/` (on the equivariant side only `StableEval`, through `SphereSuspension`
-  and `SmashSuspension`), and `Classical/` ⇄ `Groups/` (`HopfSplitting` imports `ClassicalGroupsValues`). Both are for the package that
-  touches those files (S8, E3c, for the first).
+- **`Classical/` no longer imports `Groups/`**: `quaternionMat`, `octonionMat` and their orthogonality, all that `HopfSplitting` took from
+  `ClassicalGroupsValues`, are `Foundations/DivisionAlgebraMatrices.lean`. **The folders of `Theory/` now import each other without a
+  cycle** (checked by a script on the import graph).
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 

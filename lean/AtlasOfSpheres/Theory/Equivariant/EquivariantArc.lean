@@ -1,4 +1,5 @@
-import AtlasOfSpheres.Theory.Equivariant.StableEval
+import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
+import AtlasOfSpheres.Theory.Equivariant.RepSphereAssoc
 
 /-!
 # The two collapses of the cube to the sign sphere are equivariantly homotopic

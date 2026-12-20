@@ -8,12 +8,14 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Konrad's decisions on `research/lean-superstructure.md`: the folders first, alone; the `module` spike S0 beside them; namespaces by
   option (3), library namespaces for general declarations as they become general; the common stable frame (S3) before C2C and before
   stability. Recorded in `research/lean-track-plan.md`, R4.
-- 41 Lean files moved to another folder, no declaration changed its name or statement. New folder `Theory/Simplicial/` (pointed
-  simplicial sets, loops, mapping objects, Bousfield–Kan), imported by the others and importing none of them; `Theory/Stable/` split into
-  `Stable/Motivic/` and `Stable/C2/`. `Morel/` imports `MilnorWitt/` and not the reverse; `Motivic/`, `Presheaf/`, `Foundations/` and
-  `Classical/` no longer import the folders above them. Three files split: the general part of Freudenthal's proof
-  (`Foundations/ConnectedMapHomology.lean`), `flipFirst` (`Foundations/FlipFirst.lean`), the exchange of loops (its general half in
-  `Simplicial/`, its half on the frame in `Presheaf/`). Two cycles of folders remain, named in R4.
+- 43 Lean files moved to another folder, no declaration changed its name or statement. New folder `Theory/Simplicial/` (pointed simplicial
+  sets, loops, mapping objects, Bousfield–Kan), imported by the others and importing none of them; `Theory/Stable/` split into
+  `Stable/Motivic/` and `Stable/C2/`. The folders of `Theory/` now import each other without a cycle (before: `Morel/` and `MilnorWitt/`,
+  `Presheaf/` and `Motivic/`, `Equivariant/` and `Realization/`, `Classical/` with three others). Five files split, no declaration
+  renamed: the general part of Freudenthal's proof (`Foundations/ConnectedMapHomology.lean`), `flipFirst` (`Foundations/FlipFirst.lean`),
+  the quaternion and octonion matrices (`Foundations/DivisionAlgebraMatrices.lean`), the exchange of loops (its general half in
+  `Simplicial/`, its half on the frame in `Presheaf/SPshLoopsExchange.lean`), the orders of coordinates of `StableEval`
+  (`Equivariant/RepSphereOrder.lean`).
 
 ## 2026-12-20 — v0.8.0: 157 proofs in Lean, the Lean code in five lanes, a quality round
 

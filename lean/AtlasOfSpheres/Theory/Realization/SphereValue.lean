@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Theory.Equivariant.StableEval
+import AtlasOfSpheres.Theory.Realization.StableEval
 
 /-!
 # The class of a motivic sphere on the points, as a class of a sphere

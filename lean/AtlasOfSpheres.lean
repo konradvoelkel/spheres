@@ -234,8 +234,8 @@ import AtlasOfSpheres.Theory.Realization.SphereSuspension
 import AtlasOfSpheres.Theory.Realization.ComplexRealization
 import AtlasOfSpheres.Theory.Realization.RealizationMaps
 import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
-import AtlasOfSpheres.Theory.Realization.SmashSuspension
-import AtlasOfSpheres.Theory.Equivariant.StableEval
+import AtlasOfSpheres.Theory.Equivariant.SmashSuspension
+import AtlasOfSpheres.Theory.Realization.StableEval
 import AtlasOfSpheres.Theory.Realization.StableRealization
 import AtlasOfSpheres.Theory.Stable.Motivic.SpectrumColimits
 import AtlasOfSpheres.Theory.Stable.Motivic.EffectiveCover

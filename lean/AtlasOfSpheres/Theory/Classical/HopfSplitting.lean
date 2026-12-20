@@ -1,6 +1,6 @@
 import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
 import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
-import AtlasOfSpheres.Theory.Groups.ClassicalGroupsValues
+import AtlasOfSpheres.Theory.Foundations.DivisionAlgebraMatrices
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.HopfBundle
 import TauCeti.Topology.CWComplex.Classical.Sphere.Basic

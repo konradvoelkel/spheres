@@ -121,6 +121,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
 | `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
 | `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
+| `DivisionAlgebraMatrices.lean` | Left multiplication by a quaternion and by an octonion as `4 × 4` and `8 × 8` matrices, orthogonal for a unit vector (`quaternionMat`, `octonionMat`) |
 
 ### `Theory/Classical/`: Classical spheres
 
@@ -184,10 +185,11 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `RepresentationSphere.lean` | The sphere `RepSph ρ` of an orthogonal representation `ρ` of any group `G`: the action, the base point at a fixed unit vector and its antipode, the fixed points as the unit sphere of `W^G` (`RepSph.fixedPointsHomeomorph`), the underlying sphere `Sᵏ` for `dim W = k + 1` (`RepSph.underlyingHomeomorph`), equivariant isometries (`RepSph.congr`); `RepSphere m n` is definitionally `RepSph (signRep m n)` (`RepSphere.eq_repSph`, `RepSphere.toRepSph`) |
 | `RepresentationSphereSmash.lean` | `S^V ∧ S^{V'} ≅ S^{V ⊕ V'}` for orthogonal representations of any group: the representation sphere `OnePointSphere ρ` (the sphere of `ρ ⊕ 1` on `V ⊕ ℝ`), the smash map without coordinates on the unit spheres of `V ⊕ ℝ` (`LSph.smash`: onto, collapsing exactly the wedge, injective off it, natural in linear isometries), smash maps of `G`-spaces (`IsSmash`), the `G`-map `OnePointSphere.smash` with `OnePointSphere.isSmash`, and for finite-dimensional `V`, `V'` the homeomorphism from the smash product (`OnePointSphere.smashHomeomorph`) |
 | `SignHemisphere.lean` | The equator and the upper hemisphere of `S^{bσ}` |
-| `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
 | `EquivariantSignRow.lean` | E4b for `q = 1`: the reflection `flipFirst` of determinant `-1`, the action of `-1 ∈ C₂` on `S^{(p-1)+σ}` read as `S^p`, the underlying class of the image of `signFiberMap` is the square of the loop's class, exactness of the fixed-point map there (`evalSouth_succ_eq_one_iff`, in every degree `b`, for E4b with `q ≥ 2`), and `π^{C₂}_{p,1}(S^{p,1}) ≅ ℤ × ℤ` (`c2_row_one`, used by `c2_sign_suspended_self_maps`) |
 | `EquivariantDegreeRow.lean` | E4b for `q ≥ 2`: a relative homeomorphism `(Iⁿ, ∂) → (Sⁿ, *)` is TauCeti's collapse up to a self-homeomorphism (`exists_homeomorph_of_relHomeo`); the underlying class of the identity of `S^{p,q}` has infinite order (`c2UnderlyingHom_idLoop_orderOf`); the reflection `rhoHom` of the first sign coordinate keeps the fixed-point class and inverts the underlying class; `π^{C₂}_{p,q}(S^{p,q}) ≅ ℤ × ℤ` (`c2_degree_main`, used by `c2_equivariant_degree`) |
+| `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
+| `RepSphereOrder.lean` | Representation spheres with ordered coordinates: `S^{d+qσ} ≃ₜ Sᵏ` (`repToSphere`), and the smash of representation spheres as the smash of the underlying spheres |
 
 ### `Theory/Groups/`: The groups acting on spheres
 
@@ -242,7 +244,6 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `SingularLoops.lean` | The simplicial loop isomorphism of a singular simplicial set, on cubes |
 | `SingularPointed.lean` | Based paths in the singular simplicial set of a pointed space |
 | `SingularSmash.lean` | Maps from smash products and from the circle to singular simplicial sets |
-| `SmashSuspension.lean` | Smashing with a circle is TauCeti's suspension |
 | `SphereRealization.lean` | The map from the motivic spheres to the points of the spheres |
 | `SphereSuspension.lean` | The suspensions of the motivic spheres under a realization functor |
 | `SphereValue.lean` | The class of a motivic sphere on the points, as a class of a sphere: the one map behind the unstable and the stable realization maps, for an order of the coordinates of the cube and of the sphere; the two suspensions without a sign |
@@ -253,6 +254,7 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`; products and the point of the site (the fibre product over the base), which the Betti points and the generator preserve. The left Kan extension is in `BettiRealization.lean` |
 | `BettiRealization.lean` | The second step of the Betti realization (R2): the realization `SPsh(Sm/ℝ) ⥤ (C₂-orbits)ᵒᵖ ⥤ SSet`, the left Kan extension of `(U, [n]) ↦ Δ[n] ⊗ Fix(Sing U(ℂ))` along the Yoneda embedding of the small model of `Sm/ℝ × Δ`; its right adjoint `Y ↦ (U ↦ Map(A U, Y))`; it preserves colimits; `Re(K ⊗ y U) ≅ K ⊗ A U`, naturally in `K`. Also the simplicial set of maps `Map(X, Y)` (`simplicialMaps`) of simplicial presheaves on a small category, right adjoint to `K ↦ K ⊗ X`. R3, first part: the realization preserves binary products and the point (`Re(X × Y) ≅ Re X × Re Y`, `Re(*) ≅ *`), by testing on representables (`ForMathlib/CategoryTheory/Limits/PresheafProdComparison.lean`) and `Re(y W ⊠ K) ≅ K ⊗ A W`. Pointed spaces and the smash product, `𝔾ₘ ↦ S^σ`, spectra and the descent to `SH` are not here |
 | `GmPoints.lean` | The points of `𝔾ₘ` over a field are its units |
+| `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
 
 ### `Theory/Simplicial/`: Pointed simplicial sets, loops and mapping objects
 

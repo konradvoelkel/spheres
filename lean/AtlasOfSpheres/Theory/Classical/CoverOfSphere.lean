@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Theory.Classical.FirstUnstable
 import AtlasOfSpheres.Theory.Classical.FirstStem
 import TauCeti.AlgebraicTopology.Homotopy.NConnectedCover
+import TauCeti.Geometry.Sphere.Connected
 
 /-!
 # `π₅(S³)` from the homology of the `3`-connected cover

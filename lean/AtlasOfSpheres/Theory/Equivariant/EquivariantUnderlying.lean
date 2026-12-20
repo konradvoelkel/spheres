@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
-import AtlasOfSpheres.Theory.Equivariant.StableEval
+import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
 
 /-!
 # The underlying map and the suspensions of `π^{C₂}_{a,b}(S^{p,q})`
