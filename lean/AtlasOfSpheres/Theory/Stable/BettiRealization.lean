@@ -19,8 +19,8 @@ small; the equivalence with presheaves on the site itself is `bettiPresheafEquiv
 ## Main definitions
 
 * `SPshFrame.tensorWith X`: `K ↦ K ⊗ X` for a simplicial presheaf `X` on a small category; it
-  preserves colimits, and its right adjoint is `SPshFrame.mapsFrom X`, the simplicial set of maps
-  `Map(X, Y)` with `n`-simplices `Δ[n] ⊗ X ⟶ Y` (`SPshFrame.mapsAdjunction`).
+  preserves colimits, and its right adjoint is `SPshFrame.simplicialMaps X`, the simplicial set of
+  maps `Map(X, Y)` with `n`-simplices `Δ[n] ⊗ X ⟶ Y` (`SPshFrame.simplicialMapsAdjunction`).
 * `bettiRe : SPsh (Spec ℝ) ⥤ C2Orbitᵒᵖ ⥤ SSet`: the Betti realization of simplicial presheaves.
 * `bettiSing`: its right adjoint, `Y ↦ (U ↦ Map(A U, Y))` up to the small model
   (`bettiSingEvalIso`); `bettiAdjunction : bettiRe ⊣ bettiSing`.
@@ -38,8 +38,8 @@ hard theorem: Jardine's local Whitehead theorem), in the order of the design not
 
 ## Generality
 
-`tensorWith` and `mapsFrom` are for simplicial presheaves on any small category. The realization
-is for `Spec ℝ` and the `C₂`-spaces of `C2Spectrum.lean` (universe `0`).
+`tensorWith` and `simplicialMaps` are for simplicial presheaves on any small category. The
+realization is for `Spec ℝ` and the `C₂`-spaces of `C2Spectrum.lean` (universe `0`).
 
 ## References
 
@@ -80,12 +80,12 @@ instance (X : Cᵒᵖ ⥤ SSet.{u}) : PreservesColimitsOfSize.{v, v'} (tensorWit
   exact preservesColimits_of_natIso (tensorWithEvalIso X U).symm
 
 /-- The simplicial set of maps `Map(X, Y)`: its `n`-simplices are the maps `Δ[n] ⊗ X ⟶ Y`. -/
-def mapsFrom (X : Cᵒᵖ ⥤ SSet.{u}) : (Cᵒᵖ ⥤ SSet.{u}) ⥤ SSet.{u} :=
+def simplicialMaps (X : Cᵒᵖ ⥤ SSet.{u}) : (Cᵒᵖ ⥤ SSet.{u}) ⥤ SSet.{u} :=
   Presheaf.restrictedULiftYoneda.{u} (SSet.stdSimplex ⋙ tensorWith X)
 
 /-- **Maps `K ⊗ X ⟶ Y` are maps `K ⟶ Map(X, Y)`.** The tensor with `X` is the left Kan extension
 of `[n] ↦ Δ[n] ⊗ X` along the Yoneda embedding, because it preserves colimits. -/
-def mapsAdjunction (X : Cᵒᵖ ⥤ SSet.{u}) : tensorWith X ⊣ mapsFrom X :=
+def simplicialMapsAdjunction (X : Cᵒᵖ ⥤ SSet.{u}) : tensorWith X ⊣ simplicialMaps X :=
   have := Presheaf.isLeftKanExtension_along_uliftYoneda_of_preservesColimits
     (Iso.refl (uliftYoneda.{u} ⋙ tensorWith X))
   @Presheaf.restrictedULiftYonedaAdjunction _ _ _ _ (tensorWith X) _ _
@@ -148,7 +148,7 @@ def bettiGenAtIso (U : SmFtSite (Spec (.of ℝ))) :
 
 /-- **The right adjoint of the realization at `U` is `Map(A U, -)`.** -/
 def bettiSingEvalIso (U : SmFtSite (Spec (.of ℝ))) :
-    bettiSing ⋙ (evaluation _ _).obj (op U) ≅ mapsFrom (bettiGen.obj U) :=
+    bettiSing ⋙ (evaluation _ _).obj (op U) ≅ simplicialMaps (bettiGen.obj U) :=
   (NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl) :
       bettiSing ⋙ (evaluation _ _).obj (op U) ≅
         Presheaf.restrictedULiftYoneda.{0} (bettiGenAt U)) ≪≫
@@ -161,6 +161,6 @@ of `Y ↦ (bettiSing Y)(U)` and of `Map(A U, -)`, which agree (`bettiSingEvalIso
 def bettiReRepIso (U : SmFtSite (Spec (.of ℝ))) :
     evaluationLeftAdjoint SSet.{0} (op U) ⋙ bettiRe ≅ tensorWith (bettiGen.obj U) :=
   ((evaluationAdjunctionRight SSet.{0} (op U)).comp bettiAdjunction).leftAdjointUniq
-    ((mapsAdjunction (bettiGen.obj U)).ofNatIsoRight (bettiSingEvalIso U).symm)
+    ((simplicialMapsAdjunction (bettiGen.obj U)).ofNatIsoRight (bettiSingEvalIso U).symm)
 
 end AtlasOfSpheres
