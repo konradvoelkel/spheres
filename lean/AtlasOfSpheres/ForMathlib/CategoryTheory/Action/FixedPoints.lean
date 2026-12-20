@@ -127,6 +127,8 @@ def freeEquiv (Y : Action (Type u) G) : ((toAction G).obj (free G) ⟶ Y) ≃ Y.
       exact congrArg QuotientGroup.mk (mul_one a)
   right_inv y := ConcreteCategory.congr_hom (congrArg End.asHom Y.ρ.map_one) y
 
+/-- The bijection between `G`-maps out of the free orbit and the underlying set is natural in the
+`G`-set. -/
 lemma freeEquiv_natural {Y Y' : Action (Type u) G} (φ : Y ⟶ Y')
     (f : (toAction G).obj (free G) ⟶ Y) : freeEquiv Y' (f ≫ φ) = φ.hom (freeEquiv Y f) := by
   rfl

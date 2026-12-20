@@ -38,11 +38,13 @@ def loopMap (sm : C(X × Z, X')) (hsm : ∀ x, sm (x, z₀) = x₀') (κ : C(I^K
   continuous_toFun := Continuous.subtype_mk
     (sm.comp ((ContinuousMap.id X).prodMap κ)).curry.continuous _
 
+/-- The loop `loopMap sm hsm κ hκ x` takes the value `sm (x, κ s)` at `s`. -/
 @[simp]
 theorem loopMap_apply (sm : C(X × Z, X')) (hsm : ∀ x, sm (x, z₀) = x₀') (κ : C(I^K, Z))
     (hκ : ∀ s ∈ Cube.boundary K, κ s = z₀) (x : X) (s : I^K) :
     loopMap sm hsm κ hκ x s = sm (x, κ s) := rfl
 
+/-- If `sm (x₀, ·)` is constant at the base point, `loopMap` at `x₀` is the constant loop. -/
 theorem loopMap_basepoint (sm : C(X × Z, X')) (hsm : ∀ x, sm (x, z₀) = x₀') (κ : C(I^K, Z))
     (hκ : ∀ s ∈ Cube.boundary K, κ s = z₀) {x₀ : X} (h : ∀ z, sm (x₀, z) = x₀') :
     loopMap sm hsm κ hκ x₀ = GenLoop.const :=
@@ -83,6 +85,7 @@ abbrev sphereLoopMap (d q : ℕ) :
   loopMap (RepSphere.smash d q a' b') (RepSphere.isSmash d q a' b').apply_right κ hκ₀
 
 omit [Unique (Fin b' ⊕ Fin a')] in
+/-- At the base point of the representation sphere, `sphereLoopMap` is the constant loop. -/
 theorem sphereLoopMap_pt (d q : ℕ) :
     sphereLoopMap κ hκ₀ d q (RepSphere.pt d q) = GenLoop.const :=
   loopMap_basepoint _ _ _ _ (RepSphere.isSmash d q a' b').apply_left

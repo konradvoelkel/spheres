@@ -187,9 +187,11 @@ variable {m n : ℕ}
 /-- `1 - height` of a point of `S^{m+nσ}`. -/
 def dep (x : RepSphere m n) : ℝ := 1 - (toSphere x : RepSpace m n) (Sum.inr (Fin.last m))
 
+/-- The depth of the image of `x` in `PSph` is `dep x`. -/
 theorem dep_toPSph (x : RepSphere m n) : PSph.dep (toPSph m n x) = dep x := by
   rw [PSph.dep, toPSph_apply]; rfl
 
+/-- The coordinates of `x` in `S^{m+nσ}` are the coordinates of its image in `PSph`, reindexed. -/
 theorem toSphere_eq_toPSph (x : RepSphere m n) (s : Fin n ⊕ Fin (m + 1)) :
     (toSphere x : RepSpace m n) s = (toPSph m n x : EuclideanSpace ℝ _) (repIndex m n s) := by
   rw [toPSph_apply, Equiv.symm_apply_apply]
@@ -231,12 +233,15 @@ theorem toSphere_smash_one_susp (x : RepSphere m n) (c : RepSphere 1 0) :
   simp [toPSph_apply, repIndex]
 
 
+/-- The depth of a point is non-negative. -/
 theorem dep_nonneg (x : RepSphere m n) : 0 ≤ dep x := by
   rw [← dep_toPSph]; exact PSph.dep_nonneg _
 
+/-- The depth of a point is at most `2`. -/
 theorem dep_le_two (x : RepSphere m n) : dep x ≤ 2 := by
   rw [← dep_toPSph]; exact PSph.dep_le_two _
 
+/-- The denominator `2 dep x + 2 dep c - dep x dep c` of a smash product is non-negative. -/
 theorem den_nonneg (x : RepSphere m n) (c : RepSphere 1 0) :
     0 ≤ 2 * dep x + 2 * dep c - dep x * dep c := by
   nlinarith [dep_nonneg x, dep_nonneg c, dep_le_two x, dep_le_two c]
@@ -285,6 +290,7 @@ theorem fixedPointsHomeomorph_apply {m n : ℕ} (x : fixedPoints C₂ (RepSphere
     (RepSphere.fixedPointsHomeomorph m n x : EuclideanSpace ℝ (Fin (m + 1))) k =
       (RepSphere.toSphere x.1 : RepSpace m n) (Sum.inr k) := rfl
 
+/-- A fixed point is the base point exactly when its image under the fixed-point homeomorphism is. -/
 theorem fixedPointsHomeomorph_eq_pt_iff {m n : ℕ} (x : fixedPoints C₂ (RepSphere m n)) :
     RepSphere.fixedPointsHomeomorph m n x = Sphere.pt m ↔ x.1 = RepSphere.pt m n := by
   rw [← RepSphere.fixedPointsHomeomorph_pt (m := m) (n := n),
@@ -363,17 +369,20 @@ def SpherePi.cast {n n' i i' : ℕ} (hn : n = n') (hi : i = i') : SpherePi n i �
 def sphereCast {n n' : ℕ} (h : n = n') : C(Sphere n, Sphere n') :=
   (sphereCongrIndex (finCongr (congrArg (· + 1) h))).toContinuousMap
 
+/-- The coordinates of `sphereCast h x` are those of `x`, reindexed along `h`. -/
 theorem sphereCast_apply {n n' : ℕ} (h : n = n') (x : Sphere n) (k : Fin (n' + 1)) :
     (sphereCast h x : EuclideanSpace ℝ (Fin (n' + 1))) k =
       (x : EuclideanSpace ℝ (Fin (n + 1))) (Fin.cast (by omega) k) := by
   exact sphereCongrIndex_apply _ _ _
 
+/-- `sphereCast` preserves the base point. -/
 theorem sphereCast_pt {n n' : ℕ} (h : n = n') : sphereCast h (Sphere.pt n) = Sphere.pt n' := by
   subst h
   refine TauCeti.eq_sphereNorthPole_iff.2 ?_
   rw [sphereCast_apply]
   exact TauCeti.eq_sphereNorthPole_iff.1 rfl
 
+/-- `sphereCast` along `rfl` is the identity. -/
 theorem sphereCast_rfl {n : ℕ} (x : Sphere n) : sphereCast rfl x = x :=
   Subtype.ext (by ext k; exact sphereCast_apply rfl x k)
 
@@ -382,6 +391,8 @@ def castLoop {n n' i i' : ℕ} (hn : n = n') (hi : i = i')
     (δ : GenLoop (Fin i) (Sphere n) (Sphere.pt n)) : GenLoop (Fin i') (Sphere n') (Sphere.pt n') :=
   GenLoop.congr _ (finCongr hi) (GenLoop.map (sphereCast hn) (sphereCast_pt hn) δ)
 
+/-- The reindexed loop takes `t` to the cast of the value of the original loop on the reindexed cube
+point. -/
 theorem castLoop_apply {n n' i i' : ℕ} (hn : n = n') (hi : i = i')
     (δ : GenLoop (Fin i) (Sphere n) (Sphere.pt n)) (t : I^(Fin i')) :
     castLoop hn hi δ t = sphereCast hn (δ fun m ↦ t (finCongr hi m)) :=
@@ -398,6 +409,7 @@ theorem SpherePi.cast_mk {n n' i i' : ℕ} (hn : n = n') (hi : i = i')
   rw [castLoop_apply]
   exact (sphereCast_apply rfl _ k).symm
 
+/-- The classical stabilization is invariant under the index casts of `πᵢ(Sⁿ)`. -/
 theorem stabClassical_cast {n n' i i' : ℕ} [NeZero i] [NeZero i'] (hn : n = n') (hi : i = i')
     (k : ℤ) (x : SpherePi n i) :
     stabClassical n' i' k (Additive.ofMul (SpherePi.cast hn hi x)) =
@@ -407,6 +419,7 @@ theorem stabClassical_cast {n n' i i' : ℕ} [NeZero i] [NeZero i'] (hn : n = n'
 
 /-! ## The stabilization commutes with the suspension -/
 
+/-- The two ways of writing the colimit inclusion into a non-negative stable stem agree. -/
 private theorem stab_aux_pos {c' c j i : ℕ} {k : ℤ} [NeZero i] (hc : c' = c) (h' : i = c' + j + 2)
     (h : i = c + j + 2) (hk' : (c' : ℤ) = k) (hk : (c : ℤ) = k) :
     (StableStem.castHom hk').comp ((stableStemι c' j).comp (SpherePi.castHom h')) =
@@ -414,6 +427,7 @@ private theorem stab_aux_pos {c' c j i : ℕ} {k : ℤ} [NeZero i] (hc : c' = c)
   subst hc
   rfl
 
+/-- The two ways of writing the colimit inclusion into a negative stable stem agree. -/
 private theorem stab_aux_neg {d' d l' l n i : ℕ} {e k : ℤ} [NeZero i] (hd : d' = d) (hl : l' = l)
     (hn' : n = d' + 3 + l') (hi' : i = l' + 2) (hn : n = d + 3 + l) (hi : i = l + 2)
     (h1 : Int.negSucc d' = e) (h2 : e = k) (hk : Int.negSucc d = k) :
@@ -443,6 +457,7 @@ theorem stabClassical_of_lt (d l n i : ℕ) [NeZero i] (k : ℤ) (hn : n = d + 3
   rw [stabClassical, dite_eq_right hnle, dite_eq_left hlt, negStableStemι]
   exact stab_aux_neg (by omega) (by omega) _ _ _ _ _ _ _
 
+/-- Suspension commutes with the casts along equalities of dimension and degree. -/
 theorem castHom₂_sphereSuspensionHom {n n' i i' : ℕ} [NeZero n] [NeZero n'] (hn : n = n')
     (hi : i = i') (y : SpherePi n (i + 1)) :
     SpherePi.castHom₂ (congrArg (· + 1) hn) (congrArg (· + 2) hi)
@@ -452,6 +467,8 @@ theorem castHom₂_sphereSuspensionHom {n n' i i' : ℕ} [NeZero n] [NeZero n'] 
   subst hn hi
   rfl
 
+/-- The colimit inclusions into a negative stable stem do not distinguish a class from its
+suspension. -/
 theorem negStableStem_ι_sphereSuspensionHom (d l : ℕ)
     (a : SpherePi (d + 3 + l) (l + 2)) :
     haveI : NeZero (d + 3 + l) := ⟨by omega⟩
@@ -516,6 +533,7 @@ theorem toSphere_smash_sign_castSucc (x : RepSphere m n) (c : RepSphere 0 1) (i 
   rw [h1, Option.map_some, h2]
   simp [toPSph_apply, repIndex]
 
+/-- The south pole has depth `2`. -/
 theorem dep_southPole (m n : ℕ) : dep (southPole m n) = 2 := by
   simp [dep, southPole]
   norm_num
@@ -535,6 +553,7 @@ theorem toSphere_smash_southPole (x : RepSphere m n) (k : Fin (m + 1)) :
     rw [hD, dep_southPole]
     ring
 
+/-- The smash of a fixed point with the south pole of `S^σ` is fixed. -/
 theorem smash_sign_mem_fixedPoints {x : RepSphere m n} (hx : x ∈ fixedPoints C₂ (RepSphere m n)) :
     smash m n 0 1 (x, southPole 0 1) ∈ fixedPoints C₂ (RepSphere (m + 0) (n + 1)) := fun u ↦ by
   rw [← smash_smul, hx u, southPole_mem_fixedPoints u]
@@ -552,6 +571,8 @@ theorem smash_southPole_southPole (b : ℕ) :
     obtain rfl : k = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) _ _
     simp [southPole]
 
+/-- The trivial coordinates of a point reindexed along equal dimensions are those of the point,
+reindexed. -/
 theorem toSphere_congr {m' n' : ℕ} (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n)
     (k : Fin (m' + 1)) :
     (toSphere (congr h₁ h₂ x) : RepSpace m' n') (Sum.inr k) =
@@ -574,6 +595,7 @@ def c2FixedLoop (p q a b : ℕ)
       RepSphere.southPole_mem_fixedPoints)
       (BasedEquivariantMaps.evalFixed_const RepSphere.pt_mem_fixedPoints _ _) γ)
 
+/-- The fixed-point loop takes `t` to the fixed-point image of the value of `γ t` at the south pole. -/
 theorem c2FixedLoop_apply (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) (t : I^(Fin (a - b))) :
@@ -583,6 +605,8 @@ theorem c2FixedLoop_apply (p q a b : ℕ)
   (GenLoop.map_apply _ _ _ t).trans (congrArg (RepSphere.fixedPointsHomeomorph (p - q) q)
     (GenLoop.map_apply _ _ γ t))
 
+/-- The coordinates of the fixed-point loop at `t` are the trivial coordinates of the value of `γ t`
+at the south pole. -/
 theorem c2FixedLoop_apply_coord (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) (t : I^(Fin (a - b)))
@@ -600,6 +624,8 @@ theorem c2FixedPoints_mk (p q a b : ℕ)
     c2FixedPoints p q a b ⟦γ⟧ = ⟦c2FixedLoop p q a b γ⟧ :=
   rfl
 
+/-- The sign smash map is the smash map `S^{p-q+qσ} ∧ S^σ` followed by a reindexing of the
+dimensions. -/
 theorem signSmash_apply (p q : ℕ) (z : RepSphere (p - q) q × RepSphere 0 1) :
     signSmash p q z = RepSphere.congr (by omega : p - q + 0 = p + 1 - (q + 1)) (rfl : q + 1 = q + 1)
       (RepSphere.smash (p - q) q 0 1 z) :=
@@ -618,6 +644,8 @@ def c2SignSuspensionLoop (p q a b : ℕ)
       (smashRight_const RepSphere.pt_mem_fixedPoints RepSphere.pt_mem_fixedPoints
         (isSmash_signSmash p q) (RepSphere.isSmash 0 b 0 1)) γ)
 
+/-- The sign suspension of a loop takes `t` to the smash of `γ` at the reindexed cube point with
+`id_{S^σ}`. -/
 theorem c2SignSuspensionLoop_apply (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints)
@@ -627,6 +655,7 @@ theorem c2SignSuspensionLoop_apply (p q a b : ℕ)
         (γ fun m ↦ t (finCongr (by omega : a - b = a + 1 - (b + 1)) m)) :=
   (GenLoop.congr_apply _ _ t).trans (GenLoop.map_apply _ _ _ _)
 
+/-- The sign suspension of the class of a loop is the class of its sign suspension. -/
 theorem c2SignSuspension_mk (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
@@ -672,6 +701,8 @@ theorem exists_sphereSuspension_rep {n m : ℕ} [NeZero n]
   · rw [GenLoop.boundary δ (Fin.init t) ⟨j, hi⟩]
     exact TauCeti.sphereSuspensionMap_sphereNorthPole _
 
+/-- The trivial smash map is the smash map `S^{p-q+qσ} ∧ S¹` followed by a reindexing of the
+dimensions. -/
 theorem trivSmash_apply (p q : ℕ) (hq : q ≤ p) (z : RepSphere (p - q) q × RepSphere 1 0) :
     trivSmash p q hq z = RepSphere.congr (by omega : p - q + 1 = p + 1 - q) (rfl : q + 0 = q)
       (RepSphere.smash (p - q) q 1 0 z) :=
@@ -690,6 +721,8 @@ def c2SuspensionLoop (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
         (isSmash_trivSmash p q hq) _)
       circleCube circleCube_boundary γ)
 
+/-- The trivial suspension of a loop takes `(t, y)` to the smash of `γ` at the loop coordinates of
+`t` with the circle point of the suspension coordinate. -/
 theorem c2SuspensionLoop_apply (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints)
@@ -702,6 +735,7 @@ theorem c2SuspensionLoop_apply (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
   congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b)
     (RepSphere (p + 1 - q) q) (RepSphere.pt (p + 1 - q) q) ↦ f.1 y) (GenLoop.congr_apply _ _ t)
 
+/-- The trivial suspension of the class of a loop is the class of its trivial suspension. -/
 theorem c2Suspension_mk (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
@@ -760,6 +794,7 @@ theorem c2FixedPoints_c2Suspension (p q a b m : ℕ) (hq : q ≤ p) (hb : b ≤ 
 
 /-! ## The fixed-point map of the stable stems -/
 
+/-- The stabilization commutes with the suspension for spheres of dimension `n ≥ 2`. -/
 theorem stabClassical_sphereSuspensionHom' (n m : ℕ) [NeZero n] (hn : 2 ≤ n) (k : ℤ)
     (hk : k = (m : ℤ) + 2 - n) (y : SpherePi n (m + 1 + 1)) :
     stabClassical (n + 1) (m + 1 + 2) k (Additive.ofMul (TauCeti.sphereSuspensionHom n (m + 1) y)) =
@@ -767,6 +802,7 @@ theorem stabClassical_sphereSuspensionHom' (n m : ℕ) [NeZero n] (hn : 2 ≤ n)
   obtain ⟨j, rfl⟩ : ∃ j, n = j + 2 := ⟨n - 2, by omega⟩
   exact stabClassical_sphereSuspensionHom j m k (by omega) y
 
+/-- The stabilized fixed points are invariant under the index casts of `C2Pi`. -/
 theorem stabClassical_c2FixedPoints_castHom {p q a b p' q' a' b' : ℕ} [NeZero (a - b)]
     [NeZero (a' - b')] (hp : p = p') (hq : q = q') (ha : a = a') (hb : b = b') (k : ℤ)
     (x : C2Pi p q a b) :
@@ -829,6 +865,8 @@ def c2StableFixedShiftedLeg (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (k
   (c2StableSequence P Q A B hQ h2).map (homOfLE (n.le_add_right 2)) ≫
     c2StableFixedLeg P Q A B hQ h2 k (n + 2)
 
+/-- The shifted legs of the fixed-point map are compatible with the maps of the stabilizing
+sequence. -/
 theorem c2StableFixedShiftedLeg_step (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (k : ℤ)
     (hk : k = ((A : ℤ) - B) - ((P : ℤ) - Q)) (n : ℕ) :
     (c2StableSequence P Q A B hQ h2).map (homOfLE (n.le_add_right 1)) ≫
@@ -851,6 +889,8 @@ theorem c2StableFixedShiftedLeg_eq (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 �
     c2StableFixedLeg_step P Q A B hQ h2 k hk (n + 1) (by omega),
     c2StableFixedLeg_step P Q A B hQ h2 k hk n hn]
 
+/-- The starting term `[S^{a,b}, S^{p,q}]` of the stabilizing sequence of `π^{C₂}_{s,w}` lies in the
+underlying stem `s - w = (a - b) - (p - q)`. -/
 theorem c2StableStart_stem_sub (s w : ℤ) :
     s - w = (((c2StableStart s w).2.2.1 : ℤ) - (c2StableStart s w).2.2.2) -
       (((c2StableStart s w).1 : ℤ) - (c2StableStart s w).2.1) := by

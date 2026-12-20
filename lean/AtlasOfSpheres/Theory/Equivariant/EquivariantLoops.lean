@@ -34,6 +34,7 @@ variable (hx₀' : x₀' ∈ fixedPoints C₂ X') {K : Type}
 
 namespace FixedLoops
 
+/-- The space of loops at a fixed point carries the subspace topology of the loops. -/
 instance : TopologicalSpace (FixedLoops hx₀' K) :=
   inferInstanceAs (TopologicalSpace (Ω^ K X' x₀'))
 
@@ -46,6 +47,7 @@ def const (K : Type) : FixedLoops hx₀' K := (GenLoop.const : Ω^ K X' x₀')
 
 variable [ContinuousConstSMul C₂ X']
 
+/-- `C₂` acts on the loops at a fixed point by acting on the target pointwise. -/
 instance : MulAction C₂ (FixedLoops hx₀' K) where
   smul u ω := (⟨(ContinuousMap.mk (fun x ↦ u • x) (continuous_const_smul u)).comp ω.loop.1,
     fun s hs ↦ by
@@ -55,19 +57,23 @@ instance : MulAction C₂ (FixedLoops hx₀' K) where
   mul_smul u v ω := Subtype.ext <| ContinuousMap.ext fun s ↦ mul_smul u v (ω.loop.1 s)
 
 variable {hx₀'} in
+/-- The action of `u` on a loop acts by `u` on each of its values. -/
 theorem smul_apply (u : C₂) (ω : FixedLoops hx₀' K) (s : I^K) :
     (u • ω).loop s = u • ω.loop s := rfl
 
+/-- The action of `C₂` on the loops at a fixed point is continuous. -/
 instance : ContinuousConstSMul C₂ (FixedLoops hx₀' K) where
   continuous_const_smul u := Continuous.subtype_mk
     ((continuous_postcomp (ContinuousMap.mk (fun x ↦ u • x) (continuous_const_smul u))).comp
       continuous_subtypeVal) _
 
+/-- The constant loop is a fixed point of the action of `C₂`. -/
 theorem const_mem_fixedPoints : const hx₀' K ∈ fixedPoints C₂ (FixedLoops hx₀' K) := fun u ↦
   Subtype.ext <| ContinuousMap.ext fun _ ↦ hx₀' u
 
 omit [ContinuousConstSMul C₂ X'] in
 variable {hx₀'} in
+/-- Evaluating a continuous family of loops at a continuous family of parameters is continuous. -/
 theorem continuous_loop_apply {T : Type*} [TopologicalSpace T] [Finite K]
     {ω : T → FixedLoops hx₀' K} (hω : Continuous ω) {s : T → I^K} (hs : Continuous s) :
     Continuous fun t ↦ (ω t).loop (s t) :=
@@ -126,6 +132,8 @@ noncomputable def signLoopsHomeomorph (b : ℕ) :
   continuous_toFun := (signLoopsEval hx₀' b).curry.continuous.subtype_mk _
   continuous_invFun := (signLoopsCoeval hx₀' b).curry.continuous.subtype_mk _
 
+/-- Under `signLoopsHomeomorph`, a sign map `g` goes to the family of loops whose value at `s` and
+`y` is `(g y).loop s`. -/
 theorem signLoopsHomeomorph_apply (b : ℕ)
     (g : SignMaps (FixedLoops hx₀' K) (FixedLoops.const hx₀' K) b) (s : I^K) (y : RepSphere 0 b) :
     (signLoopsHomeomorph hx₀' b g s).1 y = (g.1 y).loop s := rfl

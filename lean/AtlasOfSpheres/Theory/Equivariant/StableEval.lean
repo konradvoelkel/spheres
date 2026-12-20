@@ -22,6 +22,8 @@ namespace AtlasOfSpheres
 
 open EqSpace RepSphere Realization AlgebraicGeometry
 
+/-- Reindexing the coordinates of a sphere by `r` and then identifying it with the standard sphere
+by `β` is identifying it by `r.trans β`. -/
 lemma PSph.toSphere_reindex {J J' : Type} [Fintype J] [Fintype J'] {k : ℕ} (r : J ≃ J')
     (β : J' ≃ Fin k) (x : PSph J) :
     PSph.toSphere β (PSph.reindex r x) = PSph.toSphere (r.trans β) x := by
@@ -40,10 +42,13 @@ def stepIndex {m n k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)] (e : Fin n �
     Fin (n + b) ⊕ Fin (m + a) ≃ Fin (k + 1) :=
   (smashIndex m n a b).symm.trans (PSph.sucIndex (Fin b ⊕ Fin a) e)
 
+/-- `stepIndex` sends the coordinates of the first factor of the smash to the same coordinates in
+`Fin (k + 1)`. -/
 lemma stepIndex_inl {m n k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)] (e : Fin n ⊕ Fin m ≃ Fin k)
     (x : Fin n ⊕ Fin m) : stepIndex a b e (smashIndex m n a b (.inl x)) = (e x).castSucc :=
   (congrArg _ (Equiv.symm_apply_apply _ _)).trans (PSph.sucIndex_inl e x)
 
+/-- `stepIndex` sends the coordinates of the new factor of the smash to the last index. -/
 lemma stepIndex_inr {m n k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)] (e : Fin n ⊕ Fin m ≃ Fin k)
     (u : Fin b ⊕ Fin a) : stepIndex a b e (smashIndex m n a b (.inr u)) = Fin.last k :=
   (congrArg _ (Equiv.symm_apply_apply _ _)).trans (PSph.sucIndex_inr e u)
@@ -52,10 +57,13 @@ lemma stepIndex_inr {m n k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)] (e : Fi
 def repToSphere {d q k : ℕ} (β : Fin q ⊕ Fin d ≃ Fin k) : RepSphere d q ≃ₜ Sphere k :=
   (RepSphere.toPSph d q).trans (PSph.toSphere β)
 
+/-- The ordered-coordinate identification sends the base point to the base point. -/
 lemma repToSphere_pt {d q k : ℕ} (β : Fin q ⊕ Fin d ≃ Fin k) :
     repToSphere β (RepSphere.pt d q) = Sphere.pt k :=
   (PSph.toSphere_eq_iff β _).2 RepSphere.toPSph_pt
 
+/-- Under the ordered-coordinate identifications, the smash of representation spheres corresponds to
+the smash of the underlying spheres. -/
 lemma repToSphere_smash {d q k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)]
     (β : Fin q ⊕ Fin d ≃ Fin k) (x : RepSphere d q) (c : RepSphere a b) :
     repToSphere (stepIndex a b β) (RepSphere.smash d q a b (x, c)) =
@@ -71,6 +79,7 @@ lemma repToSphere_smash {d q k : ℕ} (a b : ℕ) [Unique (Fin b ⊕ Fin a)]
 
 namespace EqSpace
 
+/-- Evaluation of iterated loops commutes with a family of maps of equivariant spaces. -/
 lemma Family.cubeEval_loopsIter (ε : Bool) {C : TopCat.{0}} (w : ℕ) {K K' : EqSpace.{0}}
     (Φ : Family C K K') (s : Fin w → I) (c : C) (p : ((EqSpace.loops ε)^[w] K).X) :
     cubeEval ε w K' (s, (Φ.loopsIter ε w).ν (c, p)) = Φ.ν (c, cubeEval ε w K (s, p)) := by
@@ -102,6 +111,8 @@ def cubeVal (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d �
         (m₀ := ((loops ε)^[w] (rep c d q)).fixPt)
         (fun y ↦ sphereEval_pt_right ε w (rep c d q) y) (repCube w) (repCube_boundary w)))
 
+/-- The value of `cubeVal` on a class `⟦γ⟧` is the class of an explicit loop `δ` in `Sphere k`,
+obtained by evaluating the cube coordinates. -/
 lemma cubeVal_mk (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
     (γ : GenLoop (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt) :
     ∃ δ : GenLoop (Fin (i + 1)) (Sphere k) (Sphere.pt k),

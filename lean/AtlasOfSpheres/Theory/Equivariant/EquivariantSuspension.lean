@@ -66,6 +66,7 @@ def smashRightPre : C(BasedEquivariantMaps G Y y₀ X x₀ × (Y × Z), X') :=
 
 include hX hY
 
+/-- The map `(f, y, z) ↦ sX (f y, z)` is constant on the fibres of `id × sY`. -/
 theorem smashRightPre_factors :
     Function.FactorsThrough (smashRightPre sX)
       ((ContinuousMap.id (BasedEquivariantMaps G Y y₀ X x₀)).prodMap sY) := by
@@ -89,11 +90,13 @@ variable [CompactSpace Z] [T2Space W]
 noncomputable def smashRightUncurried : C(BasedEquivariantMaps G Y y₀ X x₀ × W, X') :=
   (hY.isQuotientMap_prodMap _).lift (smashRightPre sX) (smashRightPre_factors hX hY)
 
+/-- `smashRightUncurried` sends `(f, sY (y, z))` to `sX (f y, z)`. -/
 theorem smashRightUncurried_apply (f : BasedEquivariantMaps G Y y₀ X x₀) (y : Y) (z : Z) :
     smashRightUncurried hX hY (f, sY (y, z)) = sX (f.1 y, z) :=
   DFunLike.congr_fun ((hY.isQuotientMap_prodMap _).lift_comp (smashRightPre sX)
     (smashRightPre_factors hX hY)) (f, (y, z))
 
+/-- For a based `G`-map `f`, the map `f ∧ id_Z` is again a based `G`-map. -/
 theorem smashRight_mem (f : BasedEquivariantMaps G Y y₀ X x₀) :
     (smashRightUncurried hX hY).curry f ∈ BasedEquivariantMaps G W w₀ X' x₀' := by
   refine ⟨?_, fun g w => ?_⟩
@@ -113,10 +116,12 @@ noncomputable def smashRight :
     C(BasedEquivariantMaps G Y y₀ X x₀, BasedEquivariantMaps G W w₀ X' x₀') :=
   (smashRightUncurried hX hY).curry.codRestrict _ (smashRight_mem hX hY)
 
+/-- The map `f ∧ id_Z` sends `sY (y, z)` to `sX (f y, z)`. -/
 theorem smashRight_apply (f : BasedEquivariantMaps G Y y₀ X x₀) (y : Y) (z : Z) :
     (smashRight hX hY f).1 (sY (y, z)) = sX (f.1 y, z) :=
   smashRightUncurried_apply hX hY f y z
 
+/-- Smashing the constant map with `id_Z` gives the constant map. -/
 theorem smashRight_const :
     smashRight hX hY (BasedEquivariantMaps.const hx₀) = BasedEquivariantMaps.const hx₀' := by
   apply Subtype.ext
@@ -136,6 +141,7 @@ variable (hZ : ∀ (g : G) (z : Z), g • z = z)
 include hX hZ
 
 omit [CompactSpace Y] [T2Space Y] in
+/-- For `z : Z` and a based `G`-map `f`, the map `y ↦ sX (f y, z)` is a based `G`-map. -/
 theorem meridian_mem (p : Z × BasedEquivariantMaps G Y y₀ X x₀) :
     (sX.comp ⟨fun y => (p.2.1 y, p.1), by fun_prop⟩) ∈ BasedEquivariantMaps G Y y₀ X' x₀' := by
   refine ⟨?_, fun g y => ?_⟩
@@ -155,14 +161,17 @@ noncomputable def meridian :
         continuous_snd)).prodMk (continuous_fst.comp continuous_fst)⟩).curry).codRestrict _
     fun p => meridian_mem hX hZ p
 
+/-- The meridian `(z, f)` is the map `y ↦ sX (f y, z)`. -/
 theorem meridian_apply (z : Z) (f : BasedEquivariantMaps G Y y₀ X x₀) (y : Y) :
     (meridian hX hZ (z, f)).1 y = sX (f.1 y, z) :=
   rfl
 
+/-- At the base point `z₀` of `Z` the meridian is the constant map. -/
 theorem meridian_basepoint (f : BasedEquivariantMaps G Y y₀ X x₀) :
     meridian hX hZ (z₀, f) = BasedEquivariantMaps.const hx₀' :=
   Subtype.ext <| ContinuousMap.ext fun _ => hX.apply_right _
 
+/-- The meridian of the constant map is the constant map. -/
 theorem meridian_const (z : Z) :
     meridian hX hZ (z, (BasedEquivariantMaps.const hx₀ : BasedEquivariantMaps G Y y₀ X x₀)) =
       BasedEquivariantMaps.const hx₀' :=
@@ -185,6 +194,7 @@ end Suspension
 /-- TauCeti's cube map `I¹ → S¹`, read in `S^{1 + 0σ}`. -/
 noncomputable abbrev circleCube : C(I^(Fin 1), RepSphere 1 0) := cubeRep 1
 
+/-- The cube map `I¹ → S¹` sends the boundary to the base point. -/
 theorem circleCube_boundary (s : I^(Fin 1)) (hs : s ∈ Cube.boundary (Fin 1)) :
     circleCube s = RepSphere.pt 1 0 :=
   (cubeRep_eq_pt_iff 1 s).2 hs
@@ -195,6 +205,7 @@ noncomputable def trivSmash (p q : ℕ) (hq : q ≤ p) :
   (RepSphere.congr (by omega : p - q + 1 = p + 1 - q) (rfl : q + 0 = q)).toContinuousMap.comp
     (RepSphere.smash (p - q) q 1 0)
 
+/-- `trivSmash` is a smash map of `C₂`-spaces. -/
 theorem isSmash_trivSmash (p q : ℕ) (hq : q ≤ p) :
     IsSmash C₂ (RepSphere.pt (p - q) q) (RepSphere.pt 1 0) (RepSphere.pt (p + 1 - q) q)
       (trivSmash p q hq) :=
@@ -207,6 +218,7 @@ noncomputable def signSmash (p q : ℕ) :
     (rfl : q + 1 = q + 1)).toContinuousMap.comp
     (RepSphere.smash (p - q) q 0 1)
 
+/-- `signSmash` is a smash map of `C₂`-spaces. -/
 theorem isSmash_signSmash (p q : ℕ) :
     IsSmash C₂ (RepSphere.pt (p - q) q) (RepSphere.pt 0 1) (RepSphere.pt (p + 1 - (q + 1)) (q + 1))
       (signSmash p q) :=
@@ -236,6 +248,8 @@ noncomputable def c2SuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) 
         (isSmash_trivSmash p q hq) _)
       circleCube circleCube_boundary)
 
+/-- The homomorphism `c2SuspensionHom` has the trivial suspension `c2Suspension` as underlying
+map. -/
 theorem coe_c2SuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero (a + 1 - b)] : ⇑(c2SuspensionHom p q a b hq hb) = c2Suspension p q a b hq hb :=
   rfl
@@ -258,6 +272,8 @@ noncomputable def c2SignSuspensionHom (p q a b : ℕ) [NeZero (a - b)] [NeZero (
       (smashRight_const RepSphere.pt_mem_fixedPoints RepSphere.pt_mem_fixedPoints
         (isSmash_signSmash p q) (RepSphere.isSmash 0 b 0 1)))
 
+/-- The homomorphism `c2SignSuspensionHom` has the sign suspension `c2SignSuspension` as
+underlying map. -/
 theorem coe_c2SignSuspensionHom (p q a b : ℕ) [NeZero (a - b)] [NeZero (a + 1 - (b + 1))] :
     ⇑(c2SignSuspensionHom p q a b) = c2SignSuspension p q a b :=
   rfl

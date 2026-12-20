@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
-import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
+import TauCeti.Topology.Category.TopPair.Quotient
 
 /-!
 # `S^V ∧ S^{V'} ≅ S^{V ⊕ V'}` for orthogonal representations of any group
@@ -29,8 +29,15 @@ representations `ρ`, `ρ'` of the same group it is a `G`-map
 `S^V × S^{V'} → S^{V ⊕ V'}`  (`OnePointSphere.smash`, `OnePointSphere.isSmash`)
 
 and, for finite-dimensional `V`, `V'`, induces a homeomorphism from the smash product, TauCeti's
-pointed quotient by the wedge (`OnePointSphere.smashHomeomorph`). This holds for every group `G`;
-`RepSphere.smash` is the case of `C₂` and sign representations, in coordinates.
+pointed quotient by the wedge (`OnePointSphere.smashHomeomorph`). This holds for every group `G`.
+`RepSphereSmash.lean` reads `RepSphere.smash`, the case of `C₂` and sign representations, in
+coordinates, and derives its properties from the ones here.
+
+## Smash maps of `G`-spaces
+
+`IsSmash G y₀ z₀ w₀ sm` says that `sm : Y × Z → W` presents `W` as `Y ∧ Z`: onto, sending exactly
+the wedge to `w₀`, injective off it, equivariant for the diagonal action. For compact `Y`, `Z` and
+Hausdorff `W`, `id × sm` is a quotient map (`IsSmash.isQuotientMap_prodMap`).
 -/
 
 open Metric MulAction Topology Filter ContinuousMap
@@ -49,6 +56,26 @@ theorem continuous_div_smul_of_norm_le {α E : Type*} [TopologicalSpace α] [Nor
       squeeze_zero_norm hb (hz x hx ▸ hg.tendsto x)
     simpa [ContinuousAt, hx] using this
   · exact (hP.continuousAt.div hD.continuousAt hx).smul hv.continuousAt
+
+/-- A real function `P / D` is continuous where it is bounded by a continuous function vanishing
+at the zeros of `D`. -/
+theorem continuous_div_of_abs_le {α : Type*} [TopologicalSpace α] {P D g : α → ℝ}
+    (hP : Continuous P) (hD : Continuous D) (hg : Continuous g) (hb : ∀ x, |P x / D x| ≤ g x)
+    (hz : ∀ x, D x = 0 → g x = 0) : Continuous fun x => P x / D x := by
+  refine continuous_iff_continuousAt.2 fun x => ?_
+  by_cases hx : D x = 0
+  · have : Tendsto (fun y => P y / D y) (𝓝 x) (𝓝 0) :=
+      squeeze_zero_norm (fun y => (Real.norm_eq_abs _).le.trans (hb y))
+        (hz x hx ▸ hg.tendsto x)
+    simpa [ContinuousAt, hx] using this
+  · exact hP.continuousAt.div hD.continuousAt hx
+
+/-- `|c X / D| ≤ |X|` when `0 ≤ c ≤ D`. -/
+theorem abs_mul_div_le {c x d : ℝ} (hc : 0 ≤ c) (hcd : c ≤ d) : |c * x / d| ≤ |x| := by
+  rcases eq_or_lt_of_le (hc.trans hcd) with hd | hd
+  · simp [← hd]
+  · rw [abs_div, abs_mul, abs_of_nonneg hc, abs_of_pos hd, div_le_iff₀ hd]
+    nlinarith [abs_nonneg x]
 
 /-! ## Products of linear isometries -/
 
@@ -78,11 +105,13 @@ noncomputable def prodIso (φ : V ≃ₗᵢ[ℝ] U) (φ' : V' ≃ₗᵢ[ℝ] U')
   norm_map' p := by
     simp [WithLp.prod_norm_eq_of_L2]
 
+/-- The first component of `(φ ⊕ φ') p` is `φ p.1`. -/
 @[simp]
 theorem prodIso_fst (φ : V ≃ₗᵢ[ℝ] U) (φ' : V' ≃ₗᵢ[ℝ] U') (p : WithLp 2 (V × V')) :
     (prodIso φ φ' p).fst = φ p.fst :=
   rfl
 
+/-- The second component of `(φ ⊕ φ') p` is `φ' p.2`. -/
 @[simp]
 theorem prodIso_snd (φ : V ≃ₗᵢ[ℝ] U) (φ' : V' ≃ₗᵢ[ℝ] U') (p : WithLp 2 (V × V')) :
     (prodIso φ φ' p).snd = φ' p.snd :=
@@ -111,14 +140,17 @@ variable (V) in
 noncomputable def pole : LSph V :=
   ⟨WithLp.toLp 2 (0, 1), by simp⟩
 
+/-- The vector part of the pole `(0, 1)` is `0`. -/
 @[simp]
 theorem pole_fst : (pole V : WithLp 2 (V × ℝ)).fst = 0 :=
   rfl
 
+/-- The height of the pole `(0, 1)` is `1`. -/
 @[simp]
 theorem pole_snd : (pole V : WithLp 2 (V × ℝ)).snd = 1 :=
   rfl
 
+/-- A point `(v, t)` of the unit sphere of `V ⊕ ℝ` satisfies `‖v‖² + t² = 1`. -/
 theorem norm_sq_add (x : LSph V) :
     ‖(x : WithLp 2 (V × ℝ)).fst‖ ^ 2 + (x : WithLp 2 (V × ℝ)).snd ^ 2 = 1 := by
   have := WithLp.prod_norm_sq_eq_of_L2 (x : WithLp 2 (V × ℝ))
@@ -126,6 +158,7 @@ theorem norm_sq_add (x : LSph V) :
   linarith
 
 omit [InnerProductSpace ℝ V] in
+/-- A vector `(v, t)` of `V ⊕ ℝ` with `‖v‖² + t² = 1` lies on the unit sphere. -/
 theorem mem_of_norm_sq_add (w : WithLp 2 (V × ℝ)) (h : ‖w.fst‖ ^ 2 + w.snd ^ 2 = 1) :
     w ∈ sphere (0 : WithLp 2 (V × ℝ)) 1 := by
   rw [mem_sphere_zero_iff_norm, ← pow_left_inj₀ (norm_nonneg _) zero_le_one two_ne_zero,
@@ -134,23 +167,28 @@ theorem mem_of_norm_sq_add (w : WithLp 2 (V × ℝ)) (h : ‖w.fst‖ ^ 2 + w.sn
 /-- `1 - height`: zero exactly at the pole. -/
 noncomputable def dep (x : LSph V) : ℝ := 1 - (x : WithLp 2 (V × ℝ)).snd
 
+/-- A point `(v, t)` of the unit sphere has `‖v‖² = A (2 - A)` for `A = 1 - t`. -/
 theorem norm_sq (x : LSph V) : ‖(x : WithLp 2 (V × ℝ)).fst‖ ^ 2 = dep x * (2 - dep x) := by
   have := norm_sq_add x
   unfold dep
   linarith
 
+/-- The height `t` of a point `(v, t)` of the unit sphere satisfies `|t| ≤ 1`. -/
 theorem abs_snd_le (x : LSph V) : |(x : WithLp 2 (V × ℝ)).snd| ≤ 1 := by
   rw [← sq_le_one_iff_abs_le_one]
   nlinarith [norm_sq_add x, sq_nonneg ‖(x : WithLp 2 (V × ℝ)).fst‖]
 
+/-- `1 - t` is nonnegative on the unit sphere of `V ⊕ ℝ`. -/
 theorem dep_nonneg (x : LSph V) : 0 ≤ dep x := by
   unfold dep
   linarith [(abs_le.1 (abs_snd_le x)).2]
 
+/-- `1 - t` is at most `2` on the unit sphere of `V ⊕ ℝ`. -/
 theorem dep_le_two (x : LSph V) : dep x ≤ 2 := by
   unfold dep
   linarith [(abs_le.1 (abs_snd_le x)).1]
 
+/-- `1 - t = 0` holds exactly at the pole. -/
 theorem dep_eq_zero_iff (x : LSph V) : dep x = 0 ↔ x = pole V := by
   constructor
   · intro h
@@ -168,12 +206,15 @@ theorem dep_eq_zero_iff (x : LSph V) : dep x = 0 ↔ x = pole V := by
   · rintro rfl
     simp [dep]
 
+/-- The vector part `(v, t) ↦ v` is continuous on the unit sphere of `V ⊕ ℝ`. -/
 theorem continuous_fst : Continuous fun x : LSph V => (x : WithLp 2 (V × ℝ)).fst :=
   (WithLp.continuous_fst 2 V ℝ).comp continuous_subtypeVal
 
+/-- `1 - height` is continuous on the unit sphere of `V ⊕ ℝ`. -/
 theorem continuous_dep : Continuous fun x : LSph V => dep x :=
   continuous_const.sub ((WithLp.continuous_snd 2 V ℝ).comp continuous_subtypeVal)
 
+/-- A point with `1 - t = 0` has vector part `0`. -/
 theorem norm_fst_eq_zero {x : LSph V} (h : dep x = 0) : ‖(x : WithLp 2 (V × ℝ)).fst‖ = 0 := by
   rw [(dep_eq_zero_iff x).1 h]
   simp
@@ -182,41 +223,48 @@ theorem norm_fst_eq_zero {x : LSph V} (h : dep x = 0) : ‖(x : WithLp 2 (V × �
 noncomputable def den (x : LSph V) (y : LSph V') : ℝ :=
   2 * dep x + 2 * dep y - dep x * dep y
 
+/-- The denominator `D = 2A + 2B - AB` of the smash map is at least `2A`. -/
 theorem two_dep_left_le_den (x : LSph V) (y : LSph V') : 2 * dep x ≤ den x y := by
   unfold den
   nlinarith [dep_nonneg y, dep_le_two x]
 
+/-- The denominator `D = 2A + 2B - AB` of the smash map is at least `2B`. -/
 theorem two_dep_right_le_den (x : LSph V) (y : LSph V') : 2 * dep y ≤ den x y := by
   unfold den
   nlinarith [dep_nonneg x, dep_le_two y]
 
+/-- If `D = 2A + 2B - AB` vanishes, then `A = 0` and `B = 0`: both points are the pole. -/
 theorem den_eq_zero {x : LSph V} {y : LSph V'} (h : den x y = 0) : dep x = 0 ∧ dep y = 0 :=
   ⟨le_antisymm (by linarith [two_dep_left_le_den x y]) (dep_nonneg x),
     le_antisymm (by linarith [two_dep_right_le_den x y]) (dep_nonneg y)⟩
 
 /-- `|c / D| ≤ 1` when `0 ≤ c ≤ D`. -/
 theorem abs_div_le_one {c d : ℝ} (hc : 0 ≤ c) (hcd : c ≤ d) : |c / d| ≤ 1 := by
-  simpa using PSph.abs_mul_div_le (x := 1) hc hcd
+  simpa using abs_mul_div_le (x := 1) hc hcd
 
 /-- The smash map as a vector: `((2B/D) v, (2A/D) v', 1 - 2AB/D)`. -/
 noncomputable def vec (x : LSph V) (y : LSph V') : WithLp 2 (WithLp 2 (V × V') × ℝ) :=
   WithLp.toLp 2 (WithLp.toLp 2 ((2 * dep y / den x y) • (x : WithLp 2 (V × ℝ)).fst,
     (2 * dep x / den x y) • (y : WithLp 2 (V' × ℝ)).fst), 1 - 2 * dep x * dep y / den x y)
 
+/-- The `V`-component of the smash vector is `(2B/D) v`. -/
 @[simp]
 theorem vec_fst_fst (x : LSph V) (y : LSph V') :
     (vec x y).fst.fst = (2 * dep y / den x y) • (x : WithLp 2 (V × ℝ)).fst :=
   rfl
 
+/-- The `V'`-component of the smash vector is `(2A/D) v'`. -/
 @[simp]
 theorem vec_fst_snd (x : LSph V) (y : LSph V') :
     (vec x y).fst.snd = (2 * dep x / den x y) • (y : WithLp 2 (V' × ℝ)).fst :=
   rfl
 
+/-- The height of the smash vector is `1 - 2AB/D`. -/
 @[simp]
 theorem vec_snd (x : LSph V) (y : LSph V') : (vec x y).snd = 1 - 2 * dep x * dep y / den x y :=
   rfl
 
+/-- The smash vector lies on the unit sphere of `(V ⊕ V') ⊕ ℝ`. -/
 theorem vec_mem (x : LSph V) (y : LSph V') : vec x y ∈ sphere (0 : WithLp 2 (WithLp 2 (V × V') × ℝ)) 1 := by
   apply mem_of_norm_sq_add
   rw [WithLp.prod_norm_sq_eq_of_L2]
@@ -229,6 +277,7 @@ theorem vec_mem (x : LSph V) (y : LSph V') : vec x y ∈ sphere (0 : WithLp 2 (W
     unfold den
     ring
 
+/-- The smash vector depends continuously on the pair `(x, y)`. -/
 theorem continuous_vec : Continuous fun p : LSph V × LSph V' => vec p.1 p.2 := by
   have hA := continuous_dep.comp (_root_.continuous_fst (X := LSph V) (Y := LSph V'))
   have hB := continuous_dep.comp (_root_.continuous_snd (X := LSph V) (Y := LSph V'))
@@ -253,7 +302,7 @@ theorem continuous_vec : Continuous fun p : LSph V × LSph V' => vec p.1 p.2 := 
   · refine continuous_const.sub (continuous_div_of_abs_le ((continuous_const.mul hA).mul hB) hD hB
       (fun p => ?_) (fun p hp => (den_eq_zero hp).2))
     change |2 * dep p.1 * dep p.2 / den p.1 p.2| ≤ dep p.2
-    exact (PSph.abs_mul_div_le (by linarith [dep_nonneg p.1]) (two_dep_left_le_den p.1 p.2)).trans
+    exact (abs_mul_div_le (by linarith [dep_nonneg p.1]) (two_dep_left_le_den p.1 p.2)).trans
       (abs_of_nonneg (dep_nonneg p.2)).le
 
 variable (V V') in
@@ -262,10 +311,12 @@ noncomputable def smash : C(LSph V × LSph V', LSph (WithLp 2 (V × V'))) where
   toFun p := ⟨vec p.1 p.2, vec_mem p.1 p.2⟩
   continuous_toFun := continuous_vec.subtype_mk _
 
+/-- The smash map sends `(x, y)` to the smash vector. -/
 theorem smash_apply (x : LSph V) (y : LSph V') :
     (smash V V' (x, y) : WithLp 2 (WithLp 2 (V × V') × ℝ)) = vec x y :=
   rfl
 
+/-- `1 - height` of the smash `(x, y)` is `2AB/D`. -/
 theorem dep_smash (x : LSph V) (y : LSph V') :
     dep (smash V V' (x, y)) = 2 * dep x * dep y / den x y := by
   simp [dep, smash_apply]
@@ -364,20 +415,24 @@ noncomputable def ofStereo (X : V) : LSph V :=
     field_simp
     ring⟩
 
+/-- The point with stereographic coordinate `X` has `1 - height = 2 / (‖X‖² + 1)`. -/
 theorem dep_ofStereo (X : V) : dep (ofStereo X) = 2 / (‖X‖ ^ 2 + 1) := by
   have hS : 0 < ‖X‖ ^ 2 + 1 := by positivity
   simp only [dep, ofStereo, WithLp.toLp_snd]
   field_simp
   ring
 
+/-- The vector part of `ofStereo X` is `(1 - height) • X`. -/
 theorem ofStereo_fst (X : V) : (ofStereo X : WithLp 2 (V × ℝ)).fst = dep (ofStereo X) • X := by
   rw [dep_ofStereo]
   rfl
 
+/-- `ofStereo X` is not the pole: `1 - height` is positive. -/
 theorem dep_ofStereo_pos (X : V) : 0 < dep (ofStereo X) := by
   rw [dep_ofStereo]
   positivity
 
+/-- `ofStereo X` satisfies `(1 - height) (‖X‖² + 1) = 2`. -/
 theorem dep_ofStereo_mul (X : V) : dep (ofStereo X) * (‖X‖ ^ 2 + 1) = 2 := by
   rw [dep_ofStereo]
   field_simp
@@ -436,13 +491,16 @@ theorem smash_surjective : Function.Surjective (smash V V') := by
 noncomputable def map (φ : V ≃ₗᵢ[ℝ] U) : LSph V ≃ₜ LSph U :=
   (addLine φ).toHomeomorph.subtype fun x => by simp
 
+/-- The homeomorphism `map φ` acts on vectors as `φ ⊕ 1`. -/
 @[simp]
 theorem coe_map (φ : V ≃ₗᵢ[ℝ] U) (x : LSph V) : (map φ x : WithLp 2 (U × ℝ)) = addLine φ x :=
   rfl
 
+/-- The homeomorphism `map φ` preserves `1 - height`. -/
 theorem dep_map (φ : V ≃ₗᵢ[ℝ] U) (x : LSph V) : dep (map φ x) = dep x :=
   rfl
 
+/-- The homeomorphism `map φ` sends the pole to the pole. -/
 theorem map_pole (φ : V ≃ₗᵢ[ℝ] U) : map φ (pole V) = pole U := by
   apply Subtype.ext
   apply WithLp.ofLp_injective
@@ -457,6 +515,63 @@ theorem smash_map (φ : V ≃ₗᵢ[ℝ] U) (φ' : V' ≃ₗᵢ[ℝ] U') (x : LS
     simp [smash_apply, addLine, den, dep_map]
 
 end LSph
+
+/-! ## Smash maps of `G`-spaces -/
+
+section IsSmash
+
+variable {G : Type*} [Group G]
+  {Y Z W : Type*} [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W]
+  [MulAction G Y] [MulAction G Z] [MulAction G W] {y₀ : Y} {z₀ : Z} {w₀ : W}
+
+variable (G) in
+/-- A smash map `Y × Z → W` presenting `W` as `Y ∧ Z`, equivariantly for the diagonal action: onto,
+collapsing exactly the wedge to `w₀`, injective off it. -/
+structure IsSmash (y₀ : Y) (z₀ : Z) (w₀ : W) (sm : C(Y × Z, W)) : Prop where
+  surjective : Function.Surjective sm
+  eq_basepoint_iff : ∀ y z, sm (y, z) = w₀ ↔ y = y₀ ∨ z = z₀
+  injOn : ∀ a b, sm a = sm b → sm a ≠ w₀ → a = b
+  map_smul : ∀ (g : G) y z, sm (g • y, g • z) = g • sm (y, z)
+
+namespace IsSmash
+
+variable {sm : C(Y × Z, W)} (h : IsSmash G y₀ z₀ w₀ sm)
+include h
+
+/-- A smash map sends `(y₀, z)` to the base point `w₀`. -/
+theorem apply_left (z : Z) : sm (y₀, z) = w₀ :=
+  (h.eq_basepoint_iff _ _).2 (Or.inl rfl)
+
+/-- A smash map sends `(y, z₀)` to the base point `w₀`. -/
+theorem apply_right (y : Y) : sm (y, z₀) = w₀ :=
+  (h.eq_basepoint_iff _ _).2 (Or.inr rfl)
+
+/-- A smash map followed by an equivariant homeomorphism that keeps the base point. -/
+theorem trans {W' : Type*} [TopologicalSpace W'] [MulAction G W'] {w₀' : W'} (e : W ≃ₜ W')
+    (he : e w₀ = w₀') (hes : ∀ (g : G) w, e (g • w) = g • e w) :
+    IsSmash G y₀ z₀ w₀' (e.toContinuousMap.comp sm) where
+  surjective := e.surjective.comp h.surjective
+  eq_basepoint_iff y z := by
+    rw [← he, ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, e.injective.eq_iff,
+      h.eq_basepoint_iff]
+  injOn a b hab hne := by
+    simp only [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap] at hab hne
+    exact h.injOn a b (e.injective hab) fun h' => hne (by rw [h', he])
+  map_smul g y z := by
+    simp only [ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap, h.map_smul, hes]
+
+omit h in
+/-- For compact `Y`, `Z` and Hausdorff `W`, `id × sm` is a quotient map for a smash map
+`sm : Y × Z → W`. -/
+theorem isQuotientMap_prodMap [CompactSpace Y] [CompactSpace Z] [T2Space W] (A : Type*)
+    [TopologicalSpace A] (h : IsSmash G y₀ z₀ w₀ sm) :
+    IsQuotientMap ((ContinuousMap.id A).prodMap sm) :=
+  ((isProperMap_id.prodMap (sm.continuous.isProperMap)).isClosedMap).isQuotientMap
+    (continuous_id.prodMap sm.continuous) (Function.surjective_id.prodMap h.surjective)
+
+end IsSmash
+
+end IsSmash
 
 /-! ## Representation spheres `S^V` of any group -/
 
@@ -501,6 +616,7 @@ namespace OnePointSphere
 
 variable {ρ : G →* (V ≃ₗᵢ[ℝ] V)} {ρ' : G →* (V' ≃ₗᵢ[ℝ] V')}
 
+/-- The pole `(0, 1)` lies in the fixed subspace of `ρ ⊕ 1`. -/
 theorem pole_mem_fixedSubspace :
     ((LSph.pole V : LSph V) : WithLp 2 (V × ℝ)) ∈ RepSph.fixedSubspace (plusOne ρ) := fun g => by
   apply WithLp.ofLp_injective
@@ -511,6 +627,7 @@ variable (ρ) in
 noncomputable def pt : OnePointSphere ρ :=
   RepSph.pt (plusOne ρ) (LSph.pole V)
 
+/-- The base point of `S^V` is a `G`-fixed point. -/
 theorem pt_mem_fixedPoints : pt ρ ∈ fixedPoints G (OnePointSphere ρ) :=
   RepSph.pt_mem_fixedPoints pole_mem_fixedSubspace
 
@@ -519,9 +636,11 @@ variable (ρ) in
 noncomputable def toLSph : OnePointSphere ρ ≃ₜ LSph V :=
   RepSph.homeomorphSphere (plusOne ρ)
 
+/-- The homeomorphism `S^V ≅ S(V ⊕ ℝ)` sends the base point to the pole. -/
 theorem toLSph_pt : toLSph ρ (pt ρ) = LSph.pole V :=
   rfl
 
+/-- Under `S^V ≅ S(V ⊕ ℝ)`, `g` acts as `ρ g ⊕ 1`. -/
 theorem toLSph_smul (g : G) (x : OnePointSphere ρ) :
     toLSph ρ (g • x) = LSph.map (ρ g) (toLSph ρ x) :=
   rfl
@@ -534,16 +653,19 @@ noncomputable def smash :
   (toLSph (prodRep ρ ρ')).symm.toContinuousMap.comp <|
     (LSph.smash V V').comp ((toLSph ρ).toContinuousMap.prodMap (toLSph ρ').toContinuousMap)
 
+/-- In the coordinates of `S(V ⊕ ℝ)`, `OnePointSphere.smash` is the smash map `LSph.smash`. -/
 theorem toLSph_smash (x : OnePointSphere ρ) (y : OnePointSphere ρ') :
     toLSph (prodRep ρ ρ') (smash ρ ρ' (x, y)) = LSph.smash V V' (toLSph ρ x, toLSph ρ' y) :=
   rfl
 
+/-- The smash map sends `(x, y)` to the base point exactly when `x` or `y` is a base point. -/
 theorem smash_eq_pt_iff (x : OnePointSphere ρ) (y : OnePointSphere ρ') :
     smash ρ ρ' (x, y) = pt (prodRep ρ ρ') ↔ x = pt ρ ∨ y = pt ρ' := by
   rw [← (toLSph (prodRep ρ ρ')).injective.eq_iff, toLSph_smash, toLSph_pt, LSph.smash_eq_pole_iff,
     ← toLSph_pt (ρ := ρ), ← toLSph_pt (ρ := ρ'), (toLSph ρ).injective.eq_iff,
     (toLSph ρ').injective.eq_iff]
 
+/-- The smash map `S^V × S^{V'} → S^{V ⊕ V'}` is `G`-equivariant for the diagonal action. -/
 theorem smash_smul (g : G) (x : OnePointSphere ρ) (y : OnePointSphere ρ') :
     smash ρ ρ' (g • x, g • y) = g • smash ρ ρ' (x, y) := by
   apply (toLSph (prodRep ρ ρ')).injective
@@ -574,9 +696,11 @@ section SmashProduct
 variable {V V' : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddCommGroup V']
   [InnerProductSpace ℝ V'] [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
 
+/-- `S^V` is compact for finite-dimensional `V`. -/
 instance (ρ : G →* (V ≃ₗᵢ[ℝ] V)) : CompactSpace (OnePointSphere ρ) :=
   inferInstanceAs (CompactSpace (sphere (0 : WithLp 2 (V × ℝ)) 1))
 
+/-- `S^V` is Hausdorff for finite-dimensional `V`. -/
 instance (ρ : G →* (V ≃ₗᵢ[ℝ] V)) : T2Space (OnePointSphere ρ) :=
   inferInstanceAs (T2Space (sphere (0 : WithLp 2 (V × ℝ)) 1))
 
@@ -608,192 +732,5 @@ end SmashProduct
 end OnePointSphere
 
 end OnePointSphere
-
-/-! ## The representation spheres of `C₂` as an instance
-
-`S^{m + nσ}` (`RepSphere m n`) is the representation sphere `S^V` of the sign representation on
-`V = ℝ^n ⊕ ℝ^m` (`signRepV m n`), by a based `C₂`-homeomorphism (`RepSphere.toOnePoint`), and the
-smash map `RepSphere.smash` is the general one, read in coordinates (`RepSphere.toLSph_smash`). -/
-
-section Coordinates
-
-variable {J J' : Type} [Fintype J] [Fintype J']
-
-/-- `ℝ^J ⊕ ℝ` in the coordinates `Option J` as the orthogonal sum `ℝ^J ⊕ ℝ`, `none` being the last
-line. -/
-noncomputable def optionIso (J : Type) [Fintype J] :
-    EuclideanSpace ℝ (Option J) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℝ J × ℝ) where
-  toFun x := WithLp.toLp 2 (WithLp.toLp 2 fun j => x (some j), x none)
-  invFun p := WithLp.toLp 2 fun o => Option.elim o p.snd fun j => p.fst j
-  map_add' x y := rfl
-  map_smul' c x := rfl
-  left_inv x := by
-    ext o
-    cases o <;> rfl
-  right_inv p := rfl
-  norm_map' x := by
-    rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), WithLp.prod_norm_sq_eq_of_L2,
-      EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq, Fintype.sum_option]
-    change ∑ j, x.ofLp (some j) ^ 2 + ‖x.ofLp none‖ ^ 2 = _
-    rw [Real.norm_eq_abs, sq_abs]
-    ring
-
-@[simp]
-theorem optionIso_fst (x : EuclideanSpace ℝ (Option J)) (j : J) :
-    (optionIso J x).fst j = x (some j) :=
-  rfl
-
-@[simp]
-theorem optionIso_snd (x : EuclideanSpace ℝ (Option J)) : (optionIso J x).snd = x none :=
-  rfl
-
-/-- Multiplying the coordinates `j` by signs `ε j ∈ {±1}`. -/
-noncomputable def coordSign (ε : J → ℤˣ) : EuclideanSpace ℝ J ≃ₗᵢ[ℝ] EuclideanSpace ℝ J :=
-  LinearIsometryEquiv.piLpCongrRight 2 fun j =>
-    if ε j = 1 then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ
-
-@[simp]
-theorem coordSign_apply (ε : J → ℤˣ) (x : EuclideanSpace ℝ J) (j : J) :
-    coordSign ε x j = ((ε j : ℤ) : ℝ) * x j := by
-  rcases Int.units_eq_one_or (ε j) with h | h <;> simp [coordSign, h]
-
-/-- The orthogonal sum `ℝ^J ⊕ ℝ^{J'}` as `ℝ^{J ⊕ J'}`. -/
-noncomputable def sumIso (J J' : Type) [Fintype J] [Fintype J'] :
-    WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J') ≃ₗᵢ[ℝ] EuclideanSpace ℝ (J ⊕ J') :=
-  (PiLp.sumPiLpEquivProdLpPiLp (𝕜 := ℝ) 2 fun _ => ℝ).symm
-
-@[simp]
-theorem sumIso_inl (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J) :
-    sumIso J J' p (Sum.inl j) = p.fst j :=
-  rfl
-
-@[simp]
-theorem sumIso_inr (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J') :
-    sumIso J J' p (Sum.inr j) = p.snd j :=
-  rfl
-
-namespace PSph
-
-variable (J) in
-/-- `PSph J`, the unit sphere of `ℝ^J ⊕ ℝ` in the coordinates `Option J`, as `LSph ℝ^J`. -/
-noncomputable def toLSph : PSph J ≃ₜ LSph (EuclideanSpace ℝ J) :=
-  (optionIso J).toHomeomorph.subtype fun x => by simp
-
-@[simp]
-theorem coe_toLSph (x : PSph J) :
-    (toLSph J x : WithLp 2 (EuclideanSpace ℝ J × ℝ)) = optionIso J x :=
-  rfl
-
-theorem dep_toLSph (x : PSph J) : LSph.dep (toLSph J x) = dep x :=
-  rfl
-
-theorem toLSph_pole : toLSph J (pole J) = LSph.pole _ := by
-  apply Subtype.ext
-  apply WithLp.ofLp_injective
-  refine Prod.ext ?_ rfl
-  ext j
-  rfl
-
-theorem toLSph_sgn (ε : J → ℤˣ) (x : PSph J) :
-    toLSph J (sgn ε x) = LSph.map (coordSign ε) (toLSph J x) := by
-  apply Subtype.ext
-  apply WithLp.ofLp_injective
-  refine Prod.ext ?_ rfl
-  ext j
-  simp [addLine]
-
-theorem toLSph_reindex (r : J ≃ J') (x : PSph J) :
-    toLSph J' (reindex r x) =
-      LSph.map (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ r) (toLSph J x) := by
-  apply Subtype.ext
-  apply WithLp.ofLp_injective
-  refine Prod.ext ?_ ?_
-  · ext j
-    simp [addLine, reindex_apply, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply]
-  · simp [addLine, reindex_apply]
-
-/-- `PSph.smash` is the coordinate-free smash map `LSph.smash`, read in coordinates. -/
-theorem toLSph_smash (x : PSph J) (y : PSph J') :
-    toLSph (J ⊕ J') (smash J J' (x, y)) =
-      LSph.map (sumIso J J') (LSph.smash _ _ (toLSph J x, toLSph J' y)) := by
-  apply Subtype.ext
-  apply WithLp.ofLp_injective
-  refine Prod.ext ?_ ?_
-  · ext (j | j) <;>
-      simp [addLine, smash_apply, vec, LSph.smash_apply, LSph.den, den, dep_toLSph] <;> ring
-  · simp [addLine, smash_apply, vec, LSph.smash_apply, LSph.den, den, dep_toLSph]
-
-end PSph
-
-end Coordinates
-
-/-- The sign representation `m + nσ` of `C₂` on `ℝ^n ⊕ ℝ^m`: `-1` on the `n` sign coordinates. -/
-noncomputable def signRepV (m n : ℕ) :
-    C₂ →* (EuclideanSpace ℝ (Fin n ⊕ Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n ⊕ Fin m)) where
-  toFun u := coordSign (repSign m n u)
-  map_one' := by
-    ext x j
-    rcases j with j | j <;> simp [repSign]
-  map_mul' u v := by
-    ext x j
-    rcases j with j | j <;> simp [repSign, LinearIsometryEquiv.coe_mul, mul_assoc]
-
-namespace RepSphere
-
-variable {m n m' n' : ℕ}
-
-variable (m n) in
-/-- **`S^{m + nσ}` is the representation sphere `S^V`** of the sign representation `m + nσ` on
-`V = ℝ^n ⊕ ℝ^m`, by a based `C₂`-homeomorphism (`toOnePoint_pt`, `toOnePoint_smul`). -/
-noncomputable def toOnePoint : RepSphere m n ≃ₜ OnePointSphere (signRepV m n) :=
-  (toPSph m n).trans ((PSph.toLSph _).trans (OnePointSphere.toLSph _).symm)
-
-theorem toLSph_toOnePoint (x : RepSphere m n) :
-    OnePointSphere.toLSph _ (toOnePoint m n x) = PSph.toLSph _ (toPSph m n x) :=
-  rfl
-
-theorem toOnePoint_pt : toOnePoint m n (pt m n) = OnePointSphere.pt (signRepV m n) := by
-  apply (OnePointSphere.toLSph (signRepV m n)).injective
-  rw [toLSph_toOnePoint, toPSph_pt, PSph.toLSph_pole]
-  rfl
-
-theorem toOnePoint_smul (u : C₂) (x : RepSphere m n) :
-    toOnePoint m n (u • x) = u • toOnePoint m n x := by
-  apply (OnePointSphere.toLSph (signRepV m n)).injective
-  rw [toLSph_toOnePoint, toPSph_smul, PSph.toLSph_sgn, OnePointSphere.toLSph_smul,
-    toLSph_toOnePoint]
-  rfl
-
-variable (m n m' n') in
-/-- The linear isometry `ℝ^n ⊕ ℝ^m ⊕ ℝ^{n'} ⊕ ℝ^{m'} ≅ ℝ^{n+n'} ⊕ ℝ^{m+m'}` that regroups the
-coordinates of `S^{m+nσ} ∧ S^{m'+n'σ}` as those of `S^{(m+m')+(n+n')σ}`. -/
-noncomputable def smashIso :
-    WithLp 2 (EuclideanSpace ℝ (Fin n ⊕ Fin m) × EuclideanSpace ℝ (Fin n' ⊕ Fin m')) ≃ₗᵢ[ℝ]
-      EuclideanSpace ℝ (Fin (n + n') ⊕ Fin (m + m')) :=
-  (sumIso _ _).trans (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (smashIndex m n m' n'))
-
-/-- `smashIso` intertwines `(m + nσ) ⊕ (m' + n'σ)` with `(m + m') + (n + n')σ`. -/
-theorem smashIso_equivariant (u : C₂)
-    (p : WithLp 2 (EuclideanSpace ℝ (Fin n ⊕ Fin m) × EuclideanSpace ℝ (Fin n' ⊕ Fin m'))) :
-    smashIso m n m' n' (prodRep (signRepV m n) (signRepV m' n') u p) =
-      signRepV (m + m') (n + n') u (smashIso m n m' n' p) := by
-  ext k
-  obtain ⟨k, rfl⟩ := (smashIndex m n m' n').surjective k
-  simp only [smashIso, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.piLpCongrLeft_apply,
-    Equiv.piCongrLeft'_apply, signRepV, MonoidHom.coe_mk, OneHom.coe_mk, coordSign_apply,
-    repSign_smashIndex, Equiv.symm_apply_apply]
-  rcases k with k | k <;> simp [prodRep]
-
-/-- **`RepSphere.smash` is the smash map of representation spheres**: in the coordinates of
-`toOnePoint` it is `OnePointSphere.smash` followed by the regrouping `smashIso`. -/
-theorem toLSph_smash (x : RepSphere m n) (y : RepSphere m' n') :
-    OnePointSphere.toLSph _ (toOnePoint (m + m') (n + n') (smash m n m' n' (x, y))) =
-      LSph.map (smashIso m n m' n') (OnePointSphere.toLSph _
-        (OnePointSphere.smash (signRepV m n) (signRepV m' n') (toOnePoint m n x, toOnePoint m' n' y))) := by
-  rw [toLSph_toOnePoint, toPSph_smash, PSph.toLSph_reindex, PSph.toLSph_smash,
-    OnePointSphere.toLSph_smash, toLSph_toOnePoint, toLSph_toOnePoint]
-  rfl
-
-end RepSphere
 
 end AtlasOfSpheres

@@ -73,10 +73,12 @@ namespace IsSmashMap
 include hΨ
 
 omit [T2Space Y] [CompactSpace W] in
+/-- A smash map `Iᴺ × Y → W` is a quotient map. -/
 theorem isQuotientMap : IsQuotientMap Ψ :=
   (Ψ.continuous.isClosedMap).isQuotientMap Ψ.continuous hΨ.surjective
 
 omit [T2Space Y] [CompactSpace W] in
+/-- The product of the identity of `I` with a smash map is a quotient map. -/
 theorem isQuotientMap_prodMap : IsQuotientMap ((ContinuousMap.id I).prodMap Ψ) :=
   ((continuous_id.prodMap Ψ.continuous).isClosedMap).isQuotientMap
     (continuous_id.prodMap Ψ.continuous) (Function.surjective_id.prodMap hΨ.surjective)
@@ -112,11 +114,13 @@ def uncurryLoop (γ : EquivLoop G Y X y₀ x₀ N hx₀) : C((I^N) × Y, X) :=
   ContinuousMap.uncurry ((⟨Subtype.val, continuous_subtypeVal⟩ :
     C(BasedEquivariantMaps G Y y₀ X x₀, C(Y, X))).comp γ.1)
 
+/-- The uncurried loop sends `(t, y)` to `γ t y`. -/
 @[simp]
 theorem uncurryLoop_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^N) (y : Y) :
     uncurryLoop γ (t, y) = (γ.1 t).1 y :=
   rfl
 
+/-- The uncurried loop is `x₀` on the boundary of the cube and on the slice `y = y₀`. -/
 theorem uncurryLoop_eq (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^N) (y : Y)
     (h : t ∈ Cube.boundary N ∨ y = y₀) : uncurryLoop γ (t, y) = x₀ := by
   rcases h with h | rfl
@@ -132,6 +136,7 @@ variable {hx₀ : x₀ ∈ fixedPoints G X}
 include hΨ
 
 omit [CompactSpace W] in
+/-- The descent of the uncurried loop along `Ψ` sends `Ψ a` to the value of the loop at `a`. -/
 theorem lift_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (a : (I^N) × Y) :
     hΨ.isQuotientMap.lift (uncurryLoop γ) (hΨ.factorsThrough (uncurryLoop_eq γ)) (Ψ a) =
       uncurryLoop γ a :=
@@ -139,6 +144,7 @@ theorem lift_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (a : (I^N) × Y) :
     (hΨ.factorsThrough (uncurryLoop_eq γ))) a
 
 omit [CompactSpace Y] [T2Space Y] [CompactSpace W] [T2Space W] in
+/-- The base point of `W` is the image under `Ψ` of the point `(0, y₀)`. -/
 theorem basepoint_eq : w₀ = Ψ ((fun _ => 0 : I^N), y₀) :=
   ((hΨ.eq_basepoint_iff _ _).2 (Or.inr rfl)).symm
 
@@ -154,6 +160,7 @@ noncomputable def toMap (γ : EquivLoop G Y X y₀ x₀ N hx₀) : BasedEquivari
     exact (γ.1 t).2.2 g y⟩
 
 omit [CompactSpace W] in
+/-- The based `G`-map of a loop `γ` sends `Ψ (t, y)` to `γ t y`. -/
 theorem toMap_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^N) (y : Y) :
     (hΨ.toMap γ).1 (Ψ (t, y)) = (γ.1 t).1 y :=
   hΨ.lift_apply γ (t, y)
@@ -168,6 +175,7 @@ noncomputable def ofMap (f : BasedEquivariantMaps G W w₀ X x₀) : EquivLoop G
       rw [(hΨ.eq_basepoint_iff t y).2 (Or.inl ht), f.2.1]⟩
 
 omit [CompactSpace Y] [T2Space Y] [CompactSpace W] [T2Space W] in
+/-- The loop of a based `G`-map `f` at `t` is the map `y ↦ f (Ψ (t, y))`. -/
 @[simp]
 theorem ofMap_apply (f : BasedEquivariantMaps G W w₀ X x₀) (t : I^N) (y : Y) :
     (hΨ.ofMap (hx₀ := hx₀) f t).1 y = f.1 (Ψ (t, y)) :=
@@ -317,6 +325,7 @@ theorem IsSmash.isSmashMap_comp {G : Type*} [Group G]
 noncomputable def sphereRep (N : ℕ) : Sphere N ≃ₜ RepSphere N 0 :=
   (sphereCongr (Nat.zero_add N).symm).trans (RepSphere.underlyingHomeomorph N 0).symm
 
+/-- The homeomorphism `Sᴺ ≅ S^{N + 0σ}` is based. -/
 theorem sphereRep_pt (N : ℕ) : sphereRep N (Sphere.pt N) = RepSphere.pt N 0 := by
   rw [sphereRep, Homeomorph.trans_apply, sphereCongr_pt, Homeomorph.symm_apply_eq,
     RepSphere.underlyingHomeomorph_pt]
@@ -326,6 +335,8 @@ variable (N b : ℕ) in
 noncomputable def cubeRep : C(I^(Fin N), RepSphere N 0) :=
   (sphereRep N).toContinuousMap.comp (TauCeti.cubeToSphere N)
 
+/-- The cube map `Iᴺ → S^{N + 0σ}` sends a point to the base point exactly when the point lies on
+the boundary of the cube. -/
 theorem cubeRep_eq_pt_iff (N : ℕ) (t : I^(Fin N)) :
     cubeRep N t = RepSphere.pt N 0 ↔ t ∈ Cube.boundary (Fin N) := by
   rw [← TauCeti.cubeToSphere_eq_sphereNorthPole_iff, ← sphereRep_pt]
@@ -338,6 +349,7 @@ noncomputable def sphereSmash : C(RepSphere N 0 × RepSphere 0 b, RepSphere N b)
   (RepSphere.congr (Nat.add_zero N) (Nat.zero_add b)).toContinuousMap.comp
     (RepSphere.smash N 0 0 b)
 
+/-- `sphereSmash` is a smash map of `C₂`-spaces. -/
 theorem isSmash_sphereSmash (N b : ℕ) :
     IsSmash C₂ (RepSphere.pt N 0) (RepSphere.pt 0 b) (RepSphere.pt N b) (sphereSmash N b) :=
   (RepSphere.isSmash N 0 0 b).trans _ (RepSphere.congr_pt _ _) (RepSphere.congr_smul _ _)
@@ -357,6 +369,7 @@ theorem cubeSmashMap_apply (N b : ℕ) (t : I^(Fin N)) (y : RepSphere 0 b) :
         (RepSphere.smash N 0 0 b (cubeRep N t, y)) :=
   rfl
 
+/-- **The cube smash map `Iᴺ × S^{bσ} → S^{N+bσ}` is a smash map** in the sense of `IsSmashMap`. -/
 theorem isSmashMap_cubeSmashMap (N b : ℕ) :
     IsSmashMap C₂ (RepSphere.pt 0 b) (RepSphere.pt N b) (cubeSmashMap N b) :=
   (isSmash_sphereSmash N b).isSmashMap_comp RepSphere.smul_eq_self (cubeRep N) (cubeRep_eq_pt_iff N)

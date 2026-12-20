@@ -281,6 +281,7 @@ theorem complete_sup : (P ⊔ P').complete = P.complete ⊓ P'.complete := by
   exact ⟨fun h ↦ ⟨fun _ hZ ↦ h (Or.inl hZ), fun _ hZ ↦ h (Or.inr hZ)⟩,
     fun h _ hZ ↦ hZ.elim (fun hZ ↦ h.1 hZ) fun hZ ↦ h.2 hZ⟩
 
+/-- The property of being `P`-complete is closed under isomorphisms. -/
 instance : P.complete.IsClosedUnderIsomorphisms where
   of_iso e h _ hZ :=
     have := h hZ

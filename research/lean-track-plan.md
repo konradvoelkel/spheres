@@ -75,6 +75,10 @@ within the round, and reports the numbers before and after, and what it would do
 constructions that exist several times (stabilizations, block embeddings, long exact sequences, completions, the stable frame and its two instances),
 what mathlib and TauCeti now have, and an order of packages with sizes. Plans only; nothing is moved in this step.
 
+**Q and S done 2026-12-20**: lanes U and G finished their quality rounds (docstrings Equivariant 62% → 99%, Milnor–Witt 57% → 82%, K-theory
+59% → 69%; the common cause of most `respectTransparency` options found, 26 → 15); the plan for the superstructure is
+[`lean-superstructure.md`](lean-superstructure.md) (its first step S0/S1, the folders, runs after `v0.8.0`).
+
 Then merge, push, deploy and tag `v0.8.0`. What to fund after that (stability, R2; the lanes' next steps, R1) is Konrad's choice.
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)

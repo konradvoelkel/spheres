@@ -49,6 +49,8 @@ theorem exists_section_of_isNisnevichCovering {ι : Type*} {U : ι → Scheme.{u
   obtain ⟨g, hg⟩ := (f i).exists_lift_of_isIso_residueFieldMap x φ
   exact ⟨i, g, hg.trans hφ⟩
 
+-- Without this option `rw [Sieve.overEquiv_iff]` below finds no instance of the pattern: the
+-- sieve `Sieve.overEquiv` of the forgetful functor's object is matched only by unfolding a type.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The only Nisnevich covering sieve of `Spec R` in `Sm/R` is the maximal one. -/
 theorem eq_top_of_mem_smNisnevichTopology {T : Sieve (smBase (Spec R))}

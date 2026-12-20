@@ -44,6 +44,7 @@ variable (hz₀ : z₀ ∈ fixedPoints C₂ Z) (hx₀' : x₀' ∈ fixedPoints C
 
 namespace ConjMaps
 
+/-- The space of based maps carries the compact-open topology. -/
 instance : TopologicalSpace (ConjMaps hz₀ hx₀') :=
   inferInstanceAs (TopologicalSpace {f : C(Z, X') // f z₀ = x₀'})
 
@@ -52,9 +53,11 @@ variable {hz₀ hx₀'} in
 def map (f : ConjMaps hz₀ hx₀') : C(Z, X') := f.1
 
 variable {hz₀ hx₀'} in
+/-- A based map sends the base point of `Z` to the base point of `X'`. -/
 theorem map_base (f : ConjMaps hz₀ hx₀') : f.map z₀ = x₀' := f.2
 
 variable {hz₀ hx₀'} in
+/-- Two based maps that agree at every point are equal. -/
 theorem ext {f g : ConjMaps hz₀ hx₀'} (h : ∀ z, f.map z = g.map z) : f = g :=
   Subtype.ext (ContinuousMap.ext h)
 
@@ -62,6 +65,8 @@ theorem ext {f g : ConjMaps hz₀ hx₀'} (h : ∀ z, f.map z = g.map z) : f = g
 def const : ConjMaps hz₀ hx₀' := ⟨ContinuousMap.const Z x₀', rfl⟩
 
 variable {hz₀ hx₀'} in
+/-- Evaluation of a continuous family of based maps at a continuously varying point is
+continuous. -/
 theorem continuous_map_apply [LocallyCompactSpace Z] {T : Type*} [TopologicalSpace T]
     {f : T → ConjMaps hz₀ hx₀'} (hf : Continuous f) {z : T → Z} (hz : Continuous z) :
     Continuous fun t ↦ (f t).map (z t) :=
@@ -69,6 +74,7 @@ theorem continuous_map_apply [LocallyCompactSpace Z] {T : Type*} [TopologicalSpa
 
 variable [ContinuousConstSMul C₂ Z] [ContinuousConstSMul C₂ X']
 
+/-- `C₂` acts on based maps by conjugation, `(u • f)(z) = u • f(u⁻¹ • z)`. -/
 instance : MulAction C₂ (ConjMaps hz₀ hx₀') where
   smul u f := ⟨(ContinuousMap.mk (fun x ↦ u • x) (continuous_const_smul u)).comp
       (f.map.comp (ContinuousMap.mk (fun z ↦ u⁻¹ • z) (continuous_const_smul u⁻¹))), by
@@ -82,9 +88,11 @@ instance : MulAction C₂ (ConjMaps hz₀ hx₀') where
     rw [mul_inv_rev, mul_smul, mul_smul]
 
 variable {hz₀ hx₀'} in
+/-- The conjugation action is `(u • f)(z) = u • f(u⁻¹ • z)`. -/
 theorem smul_apply (u : C₂) (f : ConjMaps hz₀ hx₀') (z : Z) :
     (u • f).map z = u • f.map (u⁻¹ • z) := rfl
 
+/-- The conjugation action of each element of `C₂` on based maps is continuous. -/
 instance : ContinuousConstSMul C₂ (ConjMaps hz₀ hx₀') where
   continuous_const_smul u := Continuous.subtype_mk
     ((continuous_postcomp (ContinuousMap.mk (fun x ↦ u • x) (continuous_const_smul u))).comp
@@ -110,6 +118,7 @@ variable [ContinuousConstSMul C₂ Z] [ContinuousConstSMul C₂ X']
 def conjAdjoint : C(X, ConjMaps hz₀ hx₀') := conjFamily hz₀ hx₀' sX hX.apply_right
 
 omit [ContinuousConstSMul C₂ Z] [ContinuousConstSMul C₂ X'] in
+/-- The adjoint of a smash map sends `x` to the map `z ↦ sX (x, z)`. -/
 theorem conjAdjoint_apply (x : X) (z : Z) : (conjAdjoint hz₀ hx₀' hX x).map z = sX (x, z) := rfl
 
 /-- The adjoint is a based map of `C₂`-spaces. -/
@@ -135,6 +144,8 @@ def signConjPre [LocallyCompactSpace Z] :
       (y := fun w ↦ w.2.1) (by fun_prop)) (by fun_prop)⟩
 
 include hY in
+/-- The map `(g, y, z) ↦ g y z` factors through `id × sY`, that is, it is constant on the fibres
+of the smash map. -/
 theorem signConjPre_factors [LocallyCompactSpace Z] :
     Function.FactorsThrough (signConjPre hz₀ hx₀' b)
       ((ContinuousMap.id (SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') b)).prodMap
@@ -159,6 +170,7 @@ def signConjUncurried :
     C(SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') b × W, X') :=
   (hY.isQuotientMap_prodMap _).lift (signConjPre hz₀ hx₀' b) (signConjPre_factors hz₀ hx₀' hY)
 
+/-- `signConjUncurried` sends `(g, sY (y, z))` to `g y z`. -/
 theorem signConjUncurried_apply (g : SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') b)
     (y : RepSphere 0 b) (z : Z) :
     signConjUncurried hz₀ hx₀' hY (g, sY (y, z)) = (g.1 y).map z :=
@@ -186,6 +198,7 @@ def signConjBack :
       rw [← F.2.2, ← hY.map_smul, smul_inv_smul]
 
 omit [CompactSpace Z] [LocallyCompactSpace Z] [T2Space W] in
+/-- `signConjBack F` sends `y` to the map `z ↦ F (sY (y, z))`. -/
 theorem signConjBack_apply (F : BasedEquivariantMaps C₂ W w₀ X' x₀') (y : RepSphere 0 b) (z : Z) :
     ((signConjBack hz₀ hx₀' hY F).1 y).map z = F.1 (sY (y, z)) := rfl
 
@@ -212,6 +225,7 @@ def signConjHomeomorph :
   continuous_toFun := (signConjUncurried hz₀ hx₀' hY).curry.continuous.subtype_mk _
   continuous_invFun := (signConjBack hz₀ hx₀' hY).continuous
 
+/-- Under `signConjHomeomorph`, a map `g` goes to `sY (y, z) ↦ g y z`. -/
 theorem signConjHomeomorph_apply (g : SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') b)
     (y : RepSphere 0 b) (z : Z) :
     (signConjHomeomorph hz₀ hx₀' hY g).1 (sY (y, z)) = (g.1 y).map z :=
@@ -231,11 +245,12 @@ end Adjoint
 
 section SignLoop
 
-/-- `(s, ω) ↦ ω s`. -/
+/-- The evaluation `(s, ω) ↦ ω s` of a loop on the interval. -/
 def loopEval : C((Fin 1 → I) × Ω^ (Fin 1) X' x₀', X') :=
   ⟨fun w ↦ w.2 w.1, (continuous_subtypeVal.comp continuous_snd).eval continuous_fst⟩
 
 omit [MulAction C₂ X'] in
+/-- A loop sends the boundary of the interval to the base point. -/
 theorem loopEval_boundary (s : Fin 1 → I) (hs : s ∈ Cube.boundary (Fin 1))
     (ω : Ω^ (Fin 1) X' x₀') : loopEval (s, ω) = x₀' := ω.2 s hs
 
@@ -261,6 +276,7 @@ def signLoopHomeomorph :
     ((continuous_precomp (repCube 1)).comp continuous_subtypeVal) _
   continuous_invFun := ContinuousMap.continuous _
 
+/-- The loop of a based map on `S^σ` is the map after the cube map. -/
 theorem signLoopHomeomorph_apply (f : ConjMaps (pt_mem_fixedPoints (m := 0) (n := 1)) hx₀')
     (s : Fin 1 → I) : signLoopHomeomorph hx₀' f s = f.map (repCube 1 s) := rfl
 

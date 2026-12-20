@@ -93,6 +93,10 @@ theorem eq_zero_of_pullback_eq_zero {X : Scheme.{u}} {M N : X.Modules} (g : M �
     rw [h0] at h₁
     exact h₁.symm.trans h₂
 
+-- Without this option `rw [← (adj x).homEquiv_naturality_left]` below finds no instance of the
+-- pattern, and `0` has no `OfNat` instance on morphisms of `X.Modules`: the zero morphisms are
+-- reached only by unfolding a type. The common cause of the other options of this kind (`@Smooth`
+-- as a `MorphismProperty`, see `smoothMorphisms`) does not apply here.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **A bundle is a subobject of the product of its trivializations.** -/
 theorem exists_mono_trivializationProduct {X : Scheme.{u}} (M : X.Modules)
