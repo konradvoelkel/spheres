@@ -42,10 +42,12 @@ def test_every_hand_written_file_is_listed() -> None:
     assert len({p.name for p in theory}) == len(theory), (
         "two files of Theory/ share a name"
     )
-    files |= {p.name: p.parent.relative_to(LEAN / "Theory").as_posix() for p in theory}
-    assert all(len(p.relative_to(LEAN / "Theory").parts) in (2, 3) for p in theory), (
-        "Theory/ has at most two levels of folders"
-    )
+    files |= {
+        p.name: p.parent.relative_to(LEAN / "Theory").as_posix() for p in theory
+    }
+    assert all(
+        len(p.relative_to(LEAN / "Theory").parts) in (2, 3) for p in theory
+    ), "Theory/ has at most two levels of folders"
     assert files == _listed()
 
 
