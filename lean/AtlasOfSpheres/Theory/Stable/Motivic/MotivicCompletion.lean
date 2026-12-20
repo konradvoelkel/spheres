@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Stable.Motivic.StableEta
-import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Completion
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumCompletion
 
 /-!
 # The completed motivic sphere, by its universal property
@@ -17,9 +17,9 @@ is the reflection to the orthogonal of a property of objects, in any category
 
 | the completion | the property `P` whose orthogonal is taken |
 |---|---|
-| at `ℓ` | `SH.IsLocalAway ℓ`: `ℓ` acts invertibly on all homotopy sheaves |
+| at `ℓ` | `(stableFrame S).IsLocalAway ℓ`: `ℓ` acts invertibly on all homotopy sheaves |
 | at `η` | `SH.IsEtaPeriodic` (`StableEta.lean`): `η` acts invertibly on all homotopy sheaves |
-| at `ℓ` and `η` | `SH.IsLocalAway ℓ ⊔ SH.IsEtaPeriodic`: one of the two holds |
+| at `ℓ` and `η` | `(stableFrame S).IsLocalAway ℓ ⊔ SH.IsEtaPeriodic`: one of the two holds |
 
 In the first two rows `P` is meant to be the class of acyclic objects of `𝟙/ℓ` and of `𝟙/η` (not
 formalized, see below). In the third row it is not the class of acyclic objects of `𝟙/(ℓ, η)`,
@@ -31,11 +31,16 @@ that is initial among such maps (`ObjectProperty.IsCompletion`). The general fil
 word "complete" fits this definition: in a stable setting, for a class closed under all shifts, as
 here.
 
+The completion at `ℓ`, the completed sphere and its homotopy sheaves are the general construction
+for the stable frame `MotSpectrumOn.stableFrame S`
+(`ForMathlib/CategoryTheory/SequentialSpectrumCompletion.lean`), shared with `SH(C₂)`; the names
+`SH.IsLocalAway`, `SH.IsComplete` and `SH.IsCompletion` are deprecated aliases of the general ones.
+
 ## Main definitions
 
-* `SH.IsLocalAway ℓ`, a property of the objects of `SH(S)`: `ℓ` acts invertibly on every homotopy
-  sheaf `π_{s,w}(Z)`.
-* `SH.IsComplete ℓ E`, `SH.IsCompletion ℓ c`: the `ℓ`-complete objects and the `ℓ`-completions.
+* `SequentialSpectrum.HomotopyData.IsLocalAway`, `IsComplete`, `IsCompletion`, for
+  `MotSpectrumOn.stableFrame S`: the objects of `SH(S)` on whose homotopy sheaves `ℓ` acts
+  invertibly, the `ℓ`-complete objects and the `ℓ`-completions.
 * `SH.IsCompleteAtEta E`, `SH.IsCompletionAtEta c`: the same for `η`.
 * `SH.IsCompleteAtPrimeEta ℓ E`, `SH.IsCompletionAtPrimeEta ℓ c`: the same for `ℓ` and `η`.
 * `SphereCompletionAt k P`: a `P`-completion of the sphere over `Spec k`, for any property `P`
@@ -50,7 +55,7 @@ here.
   `ℓ`-complete and `η`-complete** (`ObjectProperty.complete_sup`).
 * `CompletedStablePi.iso`: **the homotopy sheaves of a completed sphere do not depend on the
   completion**, because two completions are isomorphic under the sphere
-  (`ObjectProperty.IsReflection.iso`).
+  (`SequentialSpectrum.StableFrame.completedStablePiIso`).
 
 ## What is used from Mathlib and TauCeti
 
@@ -71,7 +76,7 @@ homotopy limit of our spectra is formalized, and no triangulated structure of `S
 definitions above avoid them. That they describe the completions of the literature rests on these
 remarks, which are ours and not formalized:
 
-* The isomorphisms of `SH(S)` are detected on the homotopy sheaves, so `SH.IsLocalAway ℓ Z` says
+* The isomorphisms of `SH(S)` are detected on the homotopy sheaves, so `IsLocalAway ℓ Z` says
   that `ℓ : Z ⟶ Z` is invertible, that is `Z/ℓ = 0`: `Z` is acyclic for `𝟙/ℓ`. In the same way
   `SH.IsEtaPeriodic Z` says `Z/η = 0`, given that the map `η` of `StableEta.lean` is the
   multiplication by the Hopf map up to a sign (not formalized, see there).
@@ -113,30 +118,17 @@ namespace MotSpectrumOn
 
 namespace SH
 
-/-- **`ℓ` acts invertibly on all homotopy sheaves of `Z`**, a property of the objects of `SH(S)`.
-It is meant to say `Z/ℓ = 0`, that `Z` is acyclic for the Moore spectrum `𝟙/ℓ` (not formalized:
-there is no cofibre in our `SH(S)`). -/
-def IsLocalAway (ℓ : ℕ) : ObjectProperty (SH S) :=
-  fun Z ↦ ∀ s w : ℤ, IsIso (ℓ • 𝟙 ((stablePi s w).obj Z))
+/-- `ℓ` acts invertibly on all homotopy sheaves of `Z`. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsLocalAway +typeChanged (since := "2026-12-20")]
+abbrev IsLocalAway (ℓ : ℕ) : ObjectProperty (SH S) := (stableFrame S).IsLocalAway ℓ
 
-/-- Being `ℓ`-local is invariant under isomorphism. -/
-instance (ℓ : ℕ) : (IsLocalAway (S := S) ℓ).IsClosedUnderIsomorphisms where
-  of_iso {Z Z'} e h s w := by
-    have := h s w
-    let e' := (stablePi s w).mapIso e
-    have h' : ℓ • 𝟙 ((stablePi s w).obj Z') =
-        e'.inv ≫ (ℓ • 𝟙 ((stablePi s w).obj Z)) ≫ e'.hom := by
-      simp
-    rw [h']
-    infer_instance
+/-- `E` is `ℓ`-complete. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsComplete +typeChanged (since := "2026-12-20")]
+abbrev IsComplete (ℓ : ℕ) (E : SH S) : Prop := (stableFrame S).IsComplete ℓ E
 
-/-- **`E` is `ℓ`-complete**: an object of `SH(S)` that receives at most one map from every object on
-whose homotopy sheaves `ℓ` acts invertibly (`ObjectProperty.complete`). -/
-abbrev IsComplete (ℓ : ℕ) (E : SH S) : Prop := (IsLocalAway ℓ).complete E
-
-/-- **`c : X ⟶ E` is an `ℓ`-completion of `X`**: `E` is `ℓ`-complete, and every map from `X` to an
-`ℓ`-complete object factors through `c` in exactly one way (`ObjectProperty.IsCompletion`). -/
-abbrev IsCompletion (ℓ : ℕ) {X E : SH S} (c : X ⟶ E) : Prop := (IsLocalAway ℓ).IsCompletion c
+/-- `c : X ⟶ E` is an `ℓ`-completion of `X`. -/
+@[deprecated SequentialSpectrum.HomotopyData.IsCompletion +typeChanged (since := "2026-12-20")]
+abbrev IsCompletion (ℓ : ℕ) {X E : SH S} (c : X ⟶ E) : Prop := (stableFrame S).IsCompletion ℓ c
 
 /-- **`E` is `η`-complete**: an object of `SH(S)` that receives at most one map from every object on
 whose homotopy sheaves `η` acts invertibly. -/
@@ -148,17 +140,18 @@ abbrev IsCompletionAtEta {X E : SH S} (c : X ⟶ E) : Prop := IsEtaPeriodic.IsCo
 
 /-- **`E` is complete at `ℓ` and `η`**: an object of `SH(S)` that receives at most one map from
 every object on whose homotopy sheaves `ℓ` acts invertibly or `η` acts invertibly. -/
-abbrev IsCompleteAtPrimeEta (ℓ : ℕ) (E : SH S) : Prop := (IsLocalAway ℓ ⊔ IsEtaPeriodic).complete E
+abbrev IsCompleteAtPrimeEta (ℓ : ℕ) (E : SH S) : Prop :=
+  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).complete E
 
 /-- **`c : X ⟶ E` is a completion of `X` at `ℓ` and `η`**: `E` is complete at `ℓ` and `η`, and `c`
 is initial among the maps from `X` to such objects. -/
 abbrev IsCompletionAtPrimeEta (ℓ : ℕ) {X E : SH S} (c : X ⟶ E) : Prop :=
-  (IsLocalAway ℓ ⊔ IsEtaPeriodic).IsCompletion c
+  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).IsCompletion c
 
 /-- **An object is complete at `ℓ` and `η` if and only if it is `ℓ`-complete and `η`-complete.** -/
 theorem isCompleteAtPrimeEta_iff (ℓ : ℕ) (E : SH S) :
-    IsCompleteAtPrimeEta ℓ E ↔ IsComplete ℓ E ∧ IsCompleteAtEta E :=
-  iff_of_eq (congrFun (ObjectProperty.complete_sup (IsLocalAway ℓ) IsEtaPeriodic) E)
+    IsCompleteAtPrimeEta ℓ E ↔ (stableFrame S).IsComplete ℓ E ∧ IsCompleteAtEta E :=
+  iff_of_eq (congrFun (ObjectProperty.complete_sup ((stableFrame S).IsLocalAway ℓ) IsEtaPeriodic) E)
 
 end SH
 
@@ -174,12 +167,12 @@ statement only as far as one exists. Any two are isomorphic under the sphere
 (`ObjectProperty.Reflection.iso`). -/
 abbrev SphereCompletionAt (k : Type u) [CommRing k]
     (P : ObjectProperty (SH (Spec (CommRingCat.of k)))) : Type (u + 1) :=
-  P.complete.Reflection (SH.sphere (Spec (CommRingCat.of k)))
+  (stableFrame (Spec (CommRingCat.of k))).SphereCompletionAt P
 
 /-- **An `ℓ`-completion of the motivic sphere spectrum over `Spec k`**: an object of `SH(k)` with a
 map from the sphere that is an `ℓ`-completion (`SH.IsCompletion`). -/
 abbrev SphereCompletion (k : Type u) [CommRing k] (ℓ : ℕ) : Type (u + 1) :=
-  SphereCompletionAt k (SH.IsLocalAway ℓ)
+  SphereCompletionAt k ((stableFrame (Spec (CommRingCat.of k))).IsLocalAway ℓ)
 
 /-- **An `η`-completion of the motivic sphere spectrum over `Spec k`**, `𝟙^∧_η`: an object of
 `SH(k)` with a map from the sphere that is an `η`-completion (`SH.IsCompletionAtEta`). -/
@@ -190,14 +183,14 @@ abbrev SphereCompletionAtEta (k : Type u) [CommRing k] : Type (u + 1) :=
 object of `SH(k)` with a map from the sphere that is a completion at `ℓ` and `η`
 (`SH.IsCompletionAtPrimeEta`). -/
 abbrev SphereCompletionAtPrimeEta (k : Type u) [CommRing k] (ℓ : ℕ) : Type (u + 1) :=
-  SphereCompletionAt k (SH.IsLocalAway ℓ ⊔ SH.IsEtaPeriodic)
+  SphereCompletionAt k ((stableFrame (Spec (CommRingCat.of k))).IsLocalAway ℓ ⊔ SH.IsEtaPeriodic)
 
 /-- **The homotopy sheaf `π_{s,w}` of a completion of the motivic sphere** over `Spec k`; for an
 `ℓ`-completion it is `π_{s,w}(𝟙^∧_ℓ)`, for a completion at `ℓ` and `η` it is
 `π_{s,w}(𝟙^∧_{ℓ,η})`. -/
 def CompletedStablePi (k : Type u) [CommRing k] {P : ObjectProperty (SH (Spec (CommRingCat.of k)))}
     (C : SphereCompletionAt k P) (s w : ℤ) : AbSheaf k :=
-  (SH.stablePi s w).obj C.obj
+  SequentialSpectrum.StableFrame.completedStablePi C s w
 
 /-- **The homotopy sheaves of a completed sphere do not depend on the completion**: two completions
 are isomorphic under the sphere (`ObjectProperty.Reflection.iso`), and `π_{s,w}` is a functor on
@@ -205,6 +198,6 @@ are isomorphic under the sphere (`ObjectProperty.Reflection.iso`), and `π_{s,w}
 theorem CompletedStablePi.iso (k : Type u) [CommRing k]
     {P : ObjectProperty (SH (Spec (CommRingCat.of k)))} (C C' : SphereCompletionAt k P) (s w : ℤ) :
     AbSheaf.Iso (CompletedStablePi k C s w) (CompletedStablePi k C' s w) :=
-  ⟨(SH.stablePi s w).mapIso (C.iso C')⟩
+  ⟨SequentialSpectrum.StableFrame.completedStablePiIso C C' s w⟩
 
 end AtlasOfSpheres
