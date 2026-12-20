@@ -122,6 +122,10 @@ lemma gmAdjoint_app {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) (V : (SmFtSit
       (A.obj (op V.unop.gmProdObj) ◁ ofVertex (gmTautVertex V.unop)) ≫
         σ.app (op V.unop.gmProdObj) := rfl
 
+-- Without this option `rw [tensorHom_comp_tensorHom]` below finds no instance of the pattern in
+-- the monoidal category of pointed simplicial sets: the monoidal instance is reached only by
+-- unfolding a type. The common cause of the other options of this kind (`@Smooth` as a
+-- `MorphismProperty`, see `smoothMorphisms`) does not apply here.
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The adjoint of `σ : A ∧ 𝔾ₘ ⟶ Z` restricts to the base point along the unit section. -/
 lemma gmAdjoint_gmRestrict {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) :

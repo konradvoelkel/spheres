@@ -35,7 +35,7 @@ variable {S : Scheme.{u}}
 
 /-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts
 to one on the smooth `S`-schemes. -/
-instance : (MorphismProperty.Over.forget @Smooth ⊤ S).IsContinuous (smNisnevichTopology S)
+instance : (MorphismProperty.Over.forget smoothMorphisms ⊤ S).IsContinuous (smNisnevichTopology S)
     (nisnevichTopology.over S) := by
   have h := isContinuous_comap_forget_of_le (S := S) nisnevichPrecoverage.{u}
     nisnevichPrecoverage_le_smooth
@@ -44,7 +44,7 @@ instance : (MorphismProperty.Over.forget @Smooth ⊤ S).IsContinuous (smNisnevic
 /-- The sheaf of units `𝔾ₘ : U ↦ Γ(U, 𝒪_U)ˣ` on the smooth `S`-schemes: TauCeti's fpqc sheaf `𝔾ₘ` on
 all `S`-schemes, restricted. -/
 def GmOn (S : Scheme.{u}) : AbSheafOn S :=
-  ((MorphismProperty.Over.forget @Smooth ⊤ S).sheafPushforwardContinuous AddCommGrpCat.{u}
+  ((MorphismProperty.Over.forget smoothMorphisms ⊤ S).sheafPushforwardContinuous AddCommGrpCat.{u}
     (smNisnevichTopology S) (nisnevichTopology.over S)).obj
     ⟨(Scheme.Gm S).obj, (Scheme.Gm S).property.of_le fun _ _ h ↦ by
       rw [GrothendieckTopology.mem_over_iff] at h ⊢
@@ -70,7 +70,8 @@ def GmSheaf.sectionsEquiv : (GmSheaf k).sections ≃+ Additive kˣ :=
 /-- The presheaf of units on `Sm/k`, sheafified: the definition of `GmSheaf k` until 2026-12-16. -/
 def GmSheafified : AbSheaf k :=
   (presheafToSheaf _ _).obj
-    ((MorphismProperty.Over.forget @Smooth ⊤ _).op ⋙ (Scheme.Gm (Spec (CommRingCat.of k))).obj)
+    ((MorphismProperty.Over.forget smoothMorphisms ⊤ _).op ⋙
+      (Scheme.Gm (Spec (CommRingCat.of k))).obj)
 
 /-- **`𝔾ₘ` is its sheafification**: the presheaf of units is a sheaf already. -/
 def gmSheafIsoSheafified : GmSheaf k ≅ GmSheafified k :=

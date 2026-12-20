@@ -29,10 +29,10 @@ variable {k K : Type u} [CommRing k] [CommRing K] [Algebra k K]
 def evalPt (a : Γ(X, ⊤)) (x : Points (R := K) fX) : K :=
   (Scheme.ΓSpecIso (.of K)).hom (x.val.appTop a)
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma evalPt_map (g : X ⟶ Y) (hg : g ≫ fY = fX) (a : Γ(Y, ⊤)) (x : Points (R := K) fX) :
     evalPt a (map g hg x) = evalPt (g.appTop a) x := by
-  simp [evalPt]
+  simp only [evalPt, map, Scheme.Hom.comp_appTop]
+  rfl
 
 lemma evalPt_chartPoint (A : CommAlgCat.{u} k) (i : Spec (.of A) ⟶ X)
     (hi : i ≫ fX = Spec.algebraMap k A) (a : Γ(X, ⊤)) (x : A →ₐ[k] K) :

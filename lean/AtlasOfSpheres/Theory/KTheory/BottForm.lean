@@ -37,46 +37,62 @@ section tw
 
 variable (E : CochainComplex (BasedFree R) ℤ)
 
+/-- `tw E a a` is the identity. -/
 @[simp]
 theorem tw_self (a : ℤ) : tw E a a = 𝟙 _ := by
   simp [tw]
 
+/-- `tw E a b` is zero for `a ≠ b`. -/
 theorem tw_ne {a b : ℤ} (h : a ≠ b) : tw E a b = 0 := by
   simp [tw, h]
 
+/-- Two identifications compose to one: `tw E a b ≫ tw E b c = tw E a c` for `a = b`. -/
 theorem tw_comp {a b c : ℤ} (h : a = b) : tw E a b ≫ tw E b c = tw E a c := by
   subst h; simp
 
+/-- Precomposing a differential with an identification of equal degrees: `tw E a b ≫ d_{b,c} =
+d_{a,c}` for `a = b`. -/
 theorem tw_d {a b c : ℤ} (h : a = b) : tw E a b ≫ E.d b c = E.d a c := by
   subst h; simp
 
+/-- Postcomposing a differential with an identification of equal degrees: `d_{a,b} ≫ tw E b c =
+d_{a,c}` for `b = c`. -/
 theorem d_tw {a b c : ℤ} (h : b = c) : E.d a b ≫ tw E b c = E.d a c := by
   subst h; simp
 
+/-- A map of complexes commutes with the identifications `tw`. -/
 theorem f_tw {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) (a b : ℤ) :
     f.f a ≫ tw F a b = tw E a b ≫ f.f b := by
   by_cases h : a = b
   · subst h; simp
   · simp [tw_ne _ h]
 
+/-- The transpose of `tw E a b` is `tw E b a`. -/
 theorem tr_tw (a b : ℤ) : tr (tw E a b) = tw E b a := by
   by_cases h : a = b
   · subst h; simp [tr_id]
   · rw [tw_ne _ h, tw_ne _ (Ne.symm h)]; rfl
 
+/-- The transpose is additive. -/
 theorem tr_add {a b : BasedFree R} (f g : a ⟶ b) : tr (f + g) = tr f + tr g := rfl
+/-- The transpose of `0` is `0`. -/
 theorem tr_zero {a b : BasedFree R} : tr (0 : a ⟶ b) = 0 := rfl
+/-- The transpose commutes with negation. -/
 theorem tr_neg {a b : BasedFree R} (f : a ⟶ b) : tr (-f) = -tr f := rfl
+/-- The transpose is `R`-linear. -/
 theorem tr_smul {a b : BasedFree R} (s : R) (f : a ⟶ b) : tr (s • f) = s • tr f := rfl
 
+/-- The transpose commutes with multiplication by a sign `±1`. -/
 theorem tr_units_smul {a b : BasedFree R} (s : ℤˣ) (f : a ⟶ b) : tr (s • f) = s • tr f := by
   rcases Int.units_eq_one_or s with rfl | rfl
   · simp
   · simp [tr_neg]
 
+/-- `tw E a b ≫ (d_{c,b})ᵀ = (d_{c,a})ᵀ` for `a = b`. -/
 theorem tw_tr_d {a b c : ℤ} (h : a = b) : tw E a b ≫ tr (E.d c b) = tr (E.d c a) := by
   subst h; simp
 
+/-- `(d_{a,c})ᵀ ≫ tw E a b = (d_{b,c})ᵀ` for `a = b`. -/
 theorem tr_d_tw {a b c : ℤ} (h : a = b) : tr (E.d a c) ≫ tw E a b = tr (E.d b c) := by
   subst h; simp
 
@@ -101,6 +117,8 @@ def cone (E : CochainComplex (BasedFree R) ℤ) : CochainComplex (BasedFree R) �
     rw [blk_comp, ← blk_zero]
     congr 1 <;> simp
 
+/-- The differential of `[𝒪 —s→ 𝒪] ⊗ E` in block form: `-d` on the first summand, `d` on the
+second, and `s` from the first to the second. -/
 theorem cone_d (E : CochainComplex (BasedFree R) ℤ) (n m : ℤ) : (cone s E).d n m =
     blk (-E.d (n + 1) (m + 1)) (s • tw E (n + 1) m) 0 (E.d n m) :=
   rfl
@@ -113,6 +131,7 @@ def coneMap {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) : cone s E �
     rw [cone_d, cone_d, blk_comp, blk_comp]
     congr 1 <;> simp [f_tw]
 
+/-- The map of cones is the block diagonal map of the components. -/
 theorem coneMap_f {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) (n : ℤ) :
     (coneMap s f).f n = blk (f.f (n + 1)) 0 0 (f.f n) :=
   rfl
@@ -130,6 +149,7 @@ def coneFunctor : CochainComplex (BasedFree R) ℤ ⥤ CochainComplex (BasedFree
     change blk _ _ _ _ = _
     congr 1 <;> simp
 
+/-- `[𝒪 —s→ 𝒪] ⊗ -` is an additive functor. -/
 instance : (coneFunctor s).Additive where
   map_add {E F f g} := by
     ext n : 1
@@ -183,12 +203,14 @@ theorem isContractible_cone_of_isUnit (hs : IsUnit s) (E : CochainComplex (Based
       rw [tw_comp E (by omega), tw_self]
     congr 1 <;> simp [smul_smul, ht, mul_comm t s, h₁, h₂]
 
+/-- **The cone of a contractible complex is contractible.** -/
 theorem isContractible_cone {E : CochainComplex (BasedFree R) ℤ} (hE : IsContractible E) :
     IsContractible (cone s E) := by
   obtain ⟨h⟩ := hE
   exact ⟨(Homotopy.ofEq ((coneFunctor s).map_id E).symm).trans
     ((coneHomotopy s h).trans (Homotopy.ofEq ((coneFunctor s).map_zero E E)))⟩
 
+/-- The cone of a bounded complex is bounded. -/
 theorem isBoundedComplex_cone {E : CochainComplex (BasedFree R) ℤ} (hE : IsBoundedComplex E) :
     IsBoundedComplex (cone s E) := by
   obtain ⟨a, b, h⟩ := hE
@@ -204,6 +226,7 @@ def coneHomotopyEquiv {E F : CochainComplex (BasedFree R) ℤ} (e : HomotopyEqui
   homotopyInvHomId := (Homotopy.ofEq ((coneFunctor s).map_comp _ _).symm).trans
     ((coneHomotopy s e.homotopyInvHomId).trans (Homotopy.ofEq ((coneFunctor s).map_id F)))
 
+/-- The cone of a homotopy equivalence is a homotopy equivalence. -/
 theorem homotopyEquivalences_cone {E F : CochainComplex (BasedFree R) ℤ} {f : E ⟶ F}
     (hf : HomologicalComplex.homotopyEquivalences _ _ f) :
     HomologicalComplex.homotopyEquivalences _ _ (coneMap s f) := by
@@ -227,6 +250,7 @@ def swapInv (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
   blk (c := E.X (-j - (n + 1))) (d := E.X (-j - n)) (a := E.X (-(j + 1) - n + 1))
     (b := E.X (-(j + 1) - n)) 0 (n.negOnePow • tw E _ _) (tw E _ _) 0
 
+/-- `swapHom` commutes with the differentials: it is a map of complexes. -/
 theorem swapHom_comm (E : CochainComplex (BasedFree R) ℤ) (n m : ℤ) (h : n + 1 = m) :
     swapHom s j E n ≫ ((duality R).dual (j + 1) (cone s E)).d n m =
       (cone s ((duality R).dual j E)).d n m ≫ swapHom s j E m := by
@@ -262,6 +286,7 @@ theorem swapHom_comm (E : CochainComplex (BasedFree R) ℤ) (n m : ℤ) (h : n +
       tr (E.d (-(j + 1) - (n + 1) + 1) (-j - n)) := tr_d_tw E (by omega)
   congr 1 <;> simp [e₁, e₂, e₃, e₄, e₅, smul_smul, Int.negOnePow_succ]
 
+/-- `swapInv` is a right inverse of `swapHom`. -/
 theorem swapHom_swapInv (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
     swapHom s j E n ≫ swapInv s j E n = 𝟙 _ := by
   refine (blk_comp _ _ _ _ _ _ _ _).trans (Eq.trans ?_ blk_one)
@@ -271,6 +296,7 @@ theorem swapHom_swapInv (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
     rw [tw_comp E (by omega), tw_self]
   congr 1 <;> simp [e₁, e₂, smul_smul]
 
+/-- `swapInv` is a left inverse of `swapHom`. -/
 theorem swapInv_swapHom (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
     swapInv s j E n ≫ swapHom s j E n = 𝟙 _ := by
   refine (blk_comp _ _ _ _ _ _ _ _).trans (Eq.trans ?_ blk_one)
@@ -287,10 +313,12 @@ noncomputable def swapIso (E : CochainComplex (BasedFree R) ℤ) :
     (fun n ↦ ⟨swapHom s j E n, swapInv s j E n, swapHom_swapInv s j E n, swapInv_swapHom s j E n⟩)
     (swapHom_comm s j E)
 
+/-- The identification `E.XIsoOfEq h` of mathlib is `tw`. -/
 theorem xIsoOfEq_eq_tw (E : CochainComplex (BasedFree R) ℤ) {a b : ℤ} (h : a = b) :
     (E.XIsoOfEq h).hom = tw E a b := by
   subst h; simp [HomologicalComplex.XIsoOfEq]
 
+/-- The identification `XIsoOfEq` of the cone is block diagonal in the identifications of `E`. -/
 theorem xIsoOfEq_cone (E : CochainComplex (BasedFree R) ℤ) {a b : ℤ} (h : a = b) :
     ((cone s E).XIsoOfEq h).hom = blk (tw E (a + 1) (b + 1)) 0 0 (tw E a b) := by
   subst h
@@ -299,12 +327,16 @@ theorem xIsoOfEq_cone (E : CochainComplex (BasedFree R) ℤ) {a b : ℤ} (h : a 
   simp [HomologicalComplex.XIsoOfEq]
   rfl
 
+/-- The identifications of the dual complex are the transposes of those of `E`, in the reflected
+degrees. -/
 theorem tw_dual (E : CochainComplex (BasedFree R) ℤ) (a b : ℤ) :
     tw ((duality R).dual j E) a b = tw E (-j - a) (-j - b) := by
   by_cases h : a = b
   · subst h; rw [tw_self, tw_self]; rfl
   · rw [tw_ne _ h, tw_ne _ (by omega)]; rfl
 
+/-- The canonical map `E ⟶ E^{**}` in degree `p` is the sign of the duality times the
+identification. -/
 theorem can_eq (E : CochainComplex (BasedFree R) ℤ) (p : ℤ) :
     ((duality R).can j E).hom.f p =
       DualityData.canSign j p • tw E p (-j - (-j - p)) := by
@@ -314,6 +346,7 @@ theorem can_eq (E : CochainComplex (BasedFree R) ℤ) (p : ℤ) :
   rw [xIsoOfEq_eq_tw]
   exact Category.comp_id _
 
+/-- The canonical map of the cone into its double dual, in degree `p`, in block form. -/
 theorem can_cone (E : CochainComplex (BasedFree R) ℤ) (p : ℤ) :
     ((duality R).can (j + 1) (cone s E)).hom.f p = DualityData.canSign (j + 1) p •
       blk (tw E (p + 1) (-(j + 1) - (-(j + 1) - p) + 1)) 0 0
@@ -324,23 +357,27 @@ theorem can_cone (E : CochainComplex (BasedFree R) ℤ) (p : ℤ) :
   rw [xIsoOfEq_cone]
   exact Category.comp_id _
 
+/-- A sign identity for the canonical maps: `ε_{j+1}(p) (-1)^{-(j+1)-p} = ε_j(p+1)`. -/
 theorem sign₁ (p : ℤ) : DualityData.canSign (j + 1) p * (-(j + 1) - p).negOnePow =
     DualityData.canSign j (p + 1) := by
   unfold DualityData.canSign
   rw [← Int.negOnePow_add, Int.negOnePow_eq_iff]
   exact ⟨-j - 1 - p, by ring⟩
 
+/-- A sign identity for the canonical maps: `ε_{j+1}(p) = ε_j(p) (-1)^p`. -/
 theorem sign₂ (p : ℤ) : DualityData.canSign (j + 1) p = DualityData.canSign j p * p.negOnePow := by
   unfold DualityData.canSign
   rw [← Int.negOnePow_add]
   congr 1
   ring
 
+/-- A block diagonal matrix times a block antidiagonal matrix is block antidiagonal. -/
 theorem diag_anti {a b c d c' d' : BasedFree R} (f : a ⟶ c) (k : b ⟶ d) (g : c ⟶ d')
     (h : d ⟶ c') : blk f 0 0 k ≫ blk 0 g h 0 = blk 0 (f ≫ g) (k ≫ h) 0 := by
   rw [blk_comp]
   congr 1 <;> simp
 
+/-- The transpose of `swapHom` in block form. -/
 theorem tr_swapHom (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
     tr (a := sum (E.X (-j - (n + 1))) (E.X (-j - n)))
       (b := sum (E.X (-(j + 1) - n + 1)) (E.X (-(j + 1) - n))) (swapHom s j E n) =
@@ -350,6 +387,7 @@ theorem tr_swapHom (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
   rw [tr_units_smul, tr_tw, tr_tw]
   rfl
 
+/-- `swapHom` for the dual complex in block form. -/
 theorem swapHom_dual (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
     swapHom s j ((duality R).dual j E) n =
       blk (a := E.X (-j - (-j - (n + 1)))) (b := E.X (-j - (-j - n)))
@@ -358,6 +396,8 @@ theorem swapHom_dual (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
   rw [swapHom, tw_dual, tw_dual]
   rfl
 
+/-- **The interchange is compatible with the canonical maps into the double duals**: the square
+that makes `[𝒪 —s→ 𝒪] ⊗ -` a form functor commutes. -/
 theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
     ((duality R).can (j + 1) (cone s E)).hom ≫ (duality R).dualMap (j + 1) (swapIso s j E).hom =
       coneMap s ((duality R).can j E).hom ≫ (swapIso s j ((duality R).dual j E)).hom := by
