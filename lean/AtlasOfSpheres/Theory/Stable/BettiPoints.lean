@@ -30,8 +30,9 @@ by conjugation (`bettiGenTrivEquiv`).
 
 ## Not yet here
 
-The left Kan extension to simplicial presheaves, its right adjoint, and the rest of the route
-(products, `𝔾ₘ ↦ S^σ`, spectra, the descent to `SH`), in the order of the design note of lane K.
+The left Kan extension to simplicial presheaves and its right adjoint are in
+`BettiRealization.lean`; the rest of the route (products, `𝔾ₘ ↦ S^σ`, spectra, the descent to
+`SH`) follows the design note of lane K.
 That the points fixed by conjugation are the real points `U(ℝ)` is not stated.
 
 ## Generality
