@@ -534,80 +534,143 @@ private theorem e7Algebra_coe_sub (Φ Ψ : e7Algebra) :
 
 private theorem e7Algebra_coe_zero : ((0 : e7Algebra) : Module.End ℂ FreudenthalSpace) = 0 := rfl
 
-/-- **The Jacobi identity of `𝔢₈^ℂ`**: the bracket `e8Bracket` makes `E8Space` a Lie algebra. -/
-theorem e8Bracket_jacobi (R₁ R₂ R₃ : E8Space) :
-    e8Bracket R₁ (e8Bracket R₂ R₃) + e8Bracket R₂ (e8Bracket R₃ R₁)
-      + e8Bracket R₃ (e8Bracket R₁ R₂) = 0 := by
+/-- The Jacobiator `[R₁, [R₂, R₃]] + [R₂, [R₃, R₁]] + [R₃, [R₁, R₂]]` of `e8Bracket`. -/
+private noncomputable def e8Jacobiator (R₁ R₂ R₃ : E8Space) : E8Space :=
+  e8Bracket R₁ (e8Bracket R₂ R₃) + e8Bracket R₂ (e8Bracket R₃ R₁)
+    + e8Bracket R₃ (e8Bracket R₁ R₂)
+
+/-- The `𝔢₇`-component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because `𝔢₇` acts by derivations of the cross product. -/
+private theorem e8Jacobiator_e7 (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).1 = 0 := by
   obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
   obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
   obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
   obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
   obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
   obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
-  simp only [e8Bracket, Prod.mk_add_mk]
-  refine Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ (Prod.ext ?_ ?_)))) <;>
-    simp only [Prod.fst_zero, Prod.snd_zero]
-  · refine Subtype.ext (LinearMap.ext fun R => ?_)
-    simp only [e7Algebra_coe_add, e7Algebra_coe_sub, e7Algebra_coe_zero,
-      LinearMap.add_apply, LinearMap.sub_apply, LinearMap.zero_apply, mul_apply_eq_comp, map_add,
-      map_sub, freudenthalCrossEnd_apply, freudenthalCross_add_left, freudenthalCross_sub_left,
-      freudenthalCross_smul_left, freudenthalCross_add_right, freudenthalCross_sub_right,
-      freudenthalCross_smul_right]
-    have e₁ := d₁ P₂ Q₃ R
-    have e₂ := d₁ P₃ Q₂ R
-    have e₃ := d₂ P₃ Q₁ R
-    have e₄ := d₂ P₁ Q₃ R
-    have e₅ := d₃ P₁ Q₂ R
-    have e₆ := d₃ P₂ Q₁ R
-    simp only [freudenthalCross_comm] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
-    linear_combination (norm := module) e₁ - e₂ + e₃ - e₄ + e₅ - e₆
-  · simp only [e7Algebra_coe_add, e7Algebra_coe_sub, LinearMap.add_apply,
-      LinearMap.sub_apply, mul_apply_eq_comp, map_add, map_sub, map_smul,
-      freudenthalCrossEnd_apply]
-    have e₁ := freudenthalCross_apply_swap P₂ P₃ Q₁
-    have e₂ := freudenthalCross_apply_swap P₃ P₁ Q₂
-    have e₃ := freudenthalCross_apply_swap P₁ P₂ Q₃
-    linear_combination (norm := module) e₁ + e₂ + e₃
-  · simp only [e7Algebra_coe_add, e7Algebra_coe_sub, LinearMap.add_apply,
-      LinearMap.sub_apply, mul_apply_eq_comp, map_add, map_sub, map_smul,
-      freudenthalCrossEnd_apply]
-    have e₁ := freudenthalCross_apply_swap Q₂ Q₃ P₁
-    have e₂ := freudenthalCross_apply_swap Q₃ Q₁ P₂
-    have e₃ := freudenthalCross_apply_swap Q₁ Q₂ P₃
-    rw [freudenthalSkew_comm Q₃ P₁, freudenthalSkew_comm Q₂ P₁] at e₁
-    rw [freudenthalSkew_comm Q₁ P₂, freudenthalSkew_comm Q₃ P₂] at e₂
-    rw [freudenthalSkew_comm Q₂ P₃, freudenthalSkew_comm Q₁ P₃] at e₃
-    simp only [freudenthalCross_comm] at e₁ e₂ e₃ ⊢
-    linear_combination (norm := module) -(e₁ + e₂ + e₃)
-  · have e₁ := k₁ P₃ Q₂
-    have e₂ := k₁ P₂ Q₃
-    have e₃ := k₂ P₁ Q₃
-    have e₄ := k₂ P₃ Q₁
-    have e₅ := k₃ P₂ Q₁
-    have e₆ := k₃ P₁ Q₂
-    simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
-      Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
-      albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
-      smul_eq_mul] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
-    simp only [albertForm_comm] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
-    linear_combination (8⁻¹ : ℂ) * (-e₁ + e₂ - e₃ + e₄ - e₅ + e₆)
-  · have e₁ := k₂ P₁ P₃
-    have e₂ := k₃ P₂ P₁
-    have e₃ := k₁ P₃ P₂
-    simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
-      Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
-      albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
-      smul_eq_mul] at e₁ e₂ e₃ ⊢
-    simp only [albertForm_comm] at e₁ e₂ e₃ ⊢
-    linear_combination (4⁻¹ : ℂ) * (e₁ + e₂ + e₃)
-  · have e₁ := k₂ Q₁ Q₃
-    have e₂ := k₃ Q₂ Q₁
-    have e₃ := k₁ Q₃ Q₂
-    simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
-      Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
-      albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
-      smul_eq_mul] at e₁ e₂ e₃ ⊢
-    simp only [albertForm_comm] at e₁ e₂ e₃ ⊢
-    linear_combination (-4⁻¹ : ℂ) * (e₁ + e₂ + e₃)
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  refine Subtype.ext (LinearMap.ext fun R => ?_)
+  simp only [e7Algebra_coe_add, e7Algebra_coe_sub, e7Algebra_coe_zero,
+    LinearMap.add_apply, LinearMap.sub_apply, LinearMap.zero_apply, mul_apply_eq_comp, map_add,
+    map_sub, freudenthalCrossEnd_apply, freudenthalCross_add_left, freudenthalCross_sub_left,
+    freudenthalCross_smul_left, freudenthalCross_add_right, freudenthalCross_sub_right,
+    freudenthalCross_smul_right]
+  have e₁ := d₁ P₂ Q₃ R
+  have e₂ := d₁ P₃ Q₂ R
+  have e₃ := d₂ P₃ Q₁ R
+  have e₄ := d₂ P₁ Q₃ R
+  have e₅ := d₃ P₁ Q₂ R
+  have e₆ := d₃ P₂ Q₁ R
+  simp only [freudenthalCross_comm] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
+  linear_combination (norm := module) e₁ - e₂ + e₃ - e₄ + e₅ - e₆
+
+/-- The first Freudenthal component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because of the symmetry of `(P × P′) Q`. -/
+private theorem e8Jacobiator_fst (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).2.1 = 0 := by
+  obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
+  obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
+  obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  simp only [e7Algebra_coe_add, e7Algebra_coe_sub, LinearMap.add_apply,
+    LinearMap.sub_apply, mul_apply_eq_comp, map_add, map_sub, map_smul,
+    freudenthalCrossEnd_apply]
+  have e₁ := freudenthalCross_apply_swap P₂ P₃ Q₁
+  have e₂ := freudenthalCross_apply_swap P₃ P₁ Q₂
+  have e₃ := freudenthalCross_apply_swap P₁ P₂ Q₃
+  linear_combination (norm := module) e₁ + e₂ + e₃
+
+/-- The second Freudenthal component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because of the symmetry of `(Q × Q′) P`. -/
+private theorem e8Jacobiator_snd (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).2.2.1 = 0 := by
+  obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
+  obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
+  obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  simp only [e7Algebra_coe_add, e7Algebra_coe_sub, LinearMap.add_apply,
+    LinearMap.sub_apply, mul_apply_eq_comp, map_add, map_sub, map_smul,
+    freudenthalCrossEnd_apply]
+  have e₁ := freudenthalCross_apply_swap Q₂ Q₃ P₁
+  have e₂ := freudenthalCross_apply_swap Q₃ Q₁ P₂
+  have e₃ := freudenthalCross_apply_swap Q₁ Q₂ P₃
+  rw [freudenthalSkew_comm Q₃ P₁, freudenthalSkew_comm Q₂ P₁] at e₁
+  rw [freudenthalSkew_comm Q₁ P₂, freudenthalSkew_comm Q₃ P₂] at e₂
+  rw [freudenthalSkew_comm Q₂ P₃, freudenthalSkew_comm Q₁ P₃] at e₃
+  simp only [freudenthalCross_comm] at e₁ e₂ e₃ ⊢
+  linear_combination (norm := module) -(e₁ + e₂ + e₃)
+
+/-- The `r`-component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because `𝔢₇` keeps the skew form `{P, Q}`. -/
+private theorem e8Jacobiator_r (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).2.2.2.1 = 0 := by
+  obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
+  obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
+  obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  have e₁ := k₁ P₃ Q₂
+  have e₂ := k₁ P₂ Q₃
+  have e₃ := k₂ P₁ Q₃
+  have e₄ := k₂ P₃ Q₁
+  have e₅ := k₃ P₂ Q₁
+  have e₆ := k₃ P₁ Q₂
+  simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
+    Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
+    albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
+    smul_eq_mul] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
+  simp only [albertForm_comm] at e₁ e₂ e₃ e₄ e₅ e₆ ⊢
+  linear_combination (8⁻¹ : ℂ) * (-e₁ + e₂ - e₃ + e₄ - e₅ + e₆)
+
+/-- The `s`-component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because `𝔢₇` keeps the skew form `{P, Q}`. -/
+private theorem e8Jacobiator_s (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).2.2.2.2.1 = 0 := by
+  obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
+  obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
+  obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  have e₁ := k₂ P₁ P₃
+  have e₂ := k₃ P₂ P₁
+  have e₃ := k₁ P₃ P₂
+  simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
+    Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
+    albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
+    smul_eq_mul] at e₁ e₂ e₃ ⊢
+  simp only [albertForm_comm] at e₁ e₂ e₃ ⊢
+  linear_combination (4⁻¹ : ℂ) * (e₁ + e₂ + e₃)
+
+/-- The `t`-component of the Jacobiator of `𝔢₈^ℂ` vanishes,
+because `𝔢₇` keeps the skew form `{P, Q}`. -/
+private theorem e8Jacobiator_t (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R₂ R₃).2.2.2.2.2 = 0 := by
+  obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
+  obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
+  obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
+  have e₁ := k₂ Q₁ Q₃
+  have e₂ := k₃ Q₂ Q₁
+  have e₃ := k₁ Q₃ Q₂
+  simp only [freudenthalSkew, Prod.fst_add, Prod.fst_sub, Prod.snd_add, Prod.snd_sub,
+    Prod.smul_fst, Prod.smul_snd, albertForm_add_left, albertForm_add_right,
+    albertForm_sub_left, albertForm_sub_right, albertForm_smul_left, albertForm_smul_right,
+    smul_eq_mul] at e₁ e₂ e₃ ⊢
+  simp only [albertForm_comm] at e₁ e₂ e₃ ⊢
+  linear_combination (-4⁻¹ : ℂ) * (e₁ + e₂ + e₃)
+
+/-- **The Jacobi identity of `𝔢₈^ℂ`**: the bracket `e8Bracket` makes `E8Space` a Lie algebra.
+
+Proof: componentwise in `𝔢₇ ⊕ V ⊕ V ⊕ ℂ³`; the `𝔢₇`-component holds because `𝔢₇` acts by
+derivations of the cross product, the two Freudenthal components by the symmetry of the cross
+product, and the three scalar components because `𝔢₇` keeps the skew form. -/
+theorem e8Bracket_jacobi (R₁ R₂ R₃ : E8Space) :
+    e8Bracket R₁ (e8Bracket R₂ R₃) + e8Bracket R₂ (e8Bracket R₃ R₁)
+      + e8Bracket R₃ (e8Bracket R₁ R₂) = 0 :=
+  Prod.ext (e8Jacobiator_e7 R₁ R₂ R₃) (Prod.ext (e8Jacobiator_fst R₁ R₂ R₃)
+    (Prod.ext (e8Jacobiator_snd R₁ R₂ R₃) (Prod.ext (e8Jacobiator_r R₁ R₂ R₃)
+      (Prod.ext (e8Jacobiator_s R₁ R₂ R₃) (e8Jacobiator_t R₁ R₂ R₃)))))
 
 end AtlasOfSpheres
