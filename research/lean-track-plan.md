@@ -40,7 +40,7 @@ parked), the item completed at 3 (Asok–Fasel's exact sequence), and items on `
 
 ### R3. Next: a quality round (Q), then a plan for the superstructure (S)
 
-Measured on 2026-12-20 (hand-written files, `scripts`-free count): 350 files, 100,136 lines, 8,048 declarations, 73% with a docstring, 60
+Measured on 2026-12-20 (hand-written files only): 350 files, 100,136 lines, 8,048 declarations, 73% with a docstring, 60
 declarations longer than about 55 lines, 6 `erw` in 3 files, 28 `set_option` (27 of them `backward.isDefEq.respectTransparency.types false in`,
 which TauCeti would not take). By area:
 
