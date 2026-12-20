@@ -15,8 +15,8 @@ weak homotopy equivalence (in the application: the identity), if for every `b` t
 
 This is the case of a weak homotopy equivalence `g` of TauCeti's
 `TauCeti.TopCat.isNConnected_of_commSq`, which asks only that `g` be `m`-connected, and is proved
-from it in one line. No file of the library uses this form; a new use should cite TauCeti's
-theorem.
+from it in one line. No file of the library uses this form; a new use should cite
+TauCeti's theorem.
 -/
 
 open CategoryTheory

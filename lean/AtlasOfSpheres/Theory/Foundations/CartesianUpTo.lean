@@ -75,14 +75,18 @@ def pathsIn (W : Set Y) : Set (MappingPathSpace p) := {w | ∀ t, w.1.2 t ∈ W}
 
 variable {p} {W W' : Set Y}
 
+/-- A point lies in `pathsIn p W` if its path stays in `W`. -/
 theorem mem_pathsIn {w : MappingPathSpace p} : w ∈ pathsIn p W ↔ ∀ t, w.1.2 t ∈ W := Iff.rfl
 
+/-- `pathsIn p W` is monotone in `W`. -/
 theorem pathsIn_mono (h : W ⊆ W') : pathsIn p W ⊆ pathsIn p W' := fun _ hw t ↦ h (hw t)
 
+/-- `pathsIn p` takes intersections to intersections. -/
 theorem mem_pathsIn_inter {w : MappingPathSpace p} :
     w ∈ pathsIn p (W ∩ W') ↔ w ∈ pathsIn p W ∧ w ∈ pathsIn p W' :=
   forall_and
 
+/-- Every path stays in the whole space. -/
 theorem mem_pathsIn_univ (w : MappingPathSpace p) : w ∈ pathsIn p univ := fun _ ↦ mem_univ _
 
 /-- Restrict the target of a point of the mapping-path space whose path stays in `W`. -/
@@ -103,9 +107,11 @@ def pathsInInclusion (p : C(X, Y)) (W : Set Y) :
     C(MappingPathSpace (p.restrictPreimage W), MappingPathSpace p) :=
   MappingPathSpace.map (ContinuousMap.subtypeVal _) (ContinuousMap.subtypeVal _) rfl
 
+/-- The inclusion takes values in the paths that stay in `W`. -/
 theorem pathsInInclusion_mem (w : MappingPathSpace (p.restrictPreimage W)) :
     pathsInInclusion p W w ∈ pathsIn p W := fun t ↦ (w.1.2 t).2
 
+/-- Restricting and then including is the identity. -/
 theorem pathsInInclusion_restrict (w : pathsIn p W) :
     pathsInInclusion p W (pathsInRestrict W w) = w.1 := rfl
 
@@ -172,6 +178,7 @@ def IsCartesianUpTo {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)}
       (∀ x : openBox (Fin i), Ψ x = ψ x) ∧ (∀ z : Cube.boundary (Fin i), Ψ' z = ψ' z) ∧
       ∀ z, Ψ (1, z) = MappingPathSpace.map a b h (Ψ' z)
 
+/-- A square cartesian up to degree `n` is cartesian up to every degree `m ≤ n`. -/
 theorem IsCartesianUpTo.mono {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)}
     {h : b.comp f' = f.comp a} {m n : ℕ} (H : IsCartesianUpTo h n) (hmn : m ≤ n) :
     IsCartesianUpTo h m :=
@@ -230,6 +237,7 @@ def RelLift (S T : Set Y) (N : Type) : Prop :=
 
 variable {p} {S T : Set Y}
 
+/-- Reindexing the directions of a cube preserves its bottom and sides. -/
 theorem reindex_mem_openBox {N M : Type} (e : N ≃ M) {x : I × (M → I)} :
     (x.1, x.2 ∘ e) ∈ openBox N ↔ x ∈ openBox M := by
   simp only [openBox, mem_cylinderExtensionDomain_iff, Cube.boundary, mem_ofPred_eq,
@@ -560,11 +568,13 @@ private theorem continuousOn_shrinkHomotopy {T : Type*} [TopologicalSpace T] {D 
   (MappingPathSpace.shrinkHomotopy p).continuous.comp_continuousOn
     (continuousOn_fst.prodMk (hψ.comp continuousOn_snd fun _ ↦ id))
 
+/-- Contracting a path to time `0` gives the constant path at its starting point. -/
 private theorem shrinkHomotopy_zero (w : MappingPathSpace p) :
     MappingPathSpace.shrinkHomotopy p (0, w) =
       MappingPathSpace.incl p (MappingPathSpace.proj p w) :=
   (MappingPathSpace.shrinkHomotopy p).map_zero_left _
 
+/-- The end point of a path contracted to time `t` is the point of the path at time `t`. -/
 private theorem endpoint_shrinkHomotopy (t : I) (w : MappingPathSpace p) :
     MappingPathSpace.endpoint p (MappingPathSpace.shrinkHomotopy p (t, w)) = w.1.2 t := by
   rw [MappingPathSpace.endpoint_apply, MappingPathSpace.shrinkHomotopy_path, mul_one]
