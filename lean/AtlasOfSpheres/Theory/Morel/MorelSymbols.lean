@@ -232,7 +232,7 @@ theorem s_mem_splitRing (a : Kˣ) : R.s a ∈ R.splitRing v t := by
       exact hmul _ _ ih.1 ih.2 htinv.1 htinv.2
   have ha := v.eq_zpow_mul_unitPart t ht a
   have hu : v.ord ((v.unitPart t ht a : Kˣ) : K) = 0 :=
-    (v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht a).2
+    (v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht a).property
   rw [ha]
   exact (hmul _ _ (hpow _).1 (hpow _).2 (hunit _ hu) (hconst _ hu)).1
 
@@ -301,7 +301,7 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
 of the ring of classes of units which contains the symbols of the principal units. -/
 def idealOfT : TwoSidedIdeal (R.unitRing v) :=
   TwoSidedIdeal.mk'
-    {x | ∀ a b : R.unitRing v, R.s t * (a.1 * x.1 * b.1) ∈ R.unitRing v}
+    {x | ∀ a b : R.unitRing v, R.s t * (a.val * x.val * b.val) ∈ R.unitRing v}
     (fun a b ↦ by
       simp only [ZeroMemClass.coe_zero, mul_zero, zero_mul]
       exact zero_mem _)
@@ -321,7 +321,7 @@ def idealOfT : TwoSidedIdeal (R.unitRing v) :=
 /-- A class of units lies in `idealOfT v t` iff `[t] a x b` is a class of units for all classes of
 units `a`, `b`. -/
 theorem mem_idealOfT (x : R.unitRing v) : x ∈ R.idealOfT v t ↔
-    ∀ a b : R.unitRing v, R.s t * (a.1 * x.1 * b.1) ∈ R.unitRing v :=
+    ∀ a b : R.unitRing v, R.s t * (a.val * x.val * b.val) ∈ R.unitRing v :=
   TwoSidedIdeal.mem_mk' ..
 
 include ht in
@@ -330,11 +330,11 @@ theorem s_mem_idealOfT (w : Kˣ) (hw : v ((w : K) - 1) < 1) (hwo : v.ord (w : K)
     (⟨R.s w, R.s_mem v hwo⟩ : R.unitRing v) ∈ R.idealOfT v t := by
   rw [mem_idealOfT]
   intro a b
-  obtain ⟨a', ha', e⟩ := R.exists_s_mul v a.2 t
-  have h : R.s t * (a.1 * R.s w * b.1) = a' * (R.s t * R.s w) * b.1 := by
+  obtain ⟨a', ha', e⟩ := R.exists_s_mul v a.property t
+  have h : R.s t * (a.val * R.s w * b.val) = a' * (R.s t * R.s w) * b.val := by
     rw [← mul_assoc, ← mul_assoc, e, mul_assoc a']
   rw [h]
-  exact mul_mem (mul_mem ha' (R.s_mul_s_mem v t ht w hw)) b.2
+  exact mul_mem (mul_mem ha' (R.s_mul_s_mem v t ht w hw)) b.property
 
 end SymbolRing
 

@@ -49,10 +49,10 @@ variable {F : Type*} [Field F] (P : MonicIrreducible F)
 /-- The maximal ideal of `F[T]` of a monic irreducible polynomial. -/
 def heightOneSpectrum : IsDedekindDomain.HeightOneSpectrum F[X] where
   asIdeal := Ideal.span {(P : F[X])}
-  isPrime := (Ideal.span_singleton_prime P.2.2.ne_zero).2 P.2.2.prime
+  isPrime := (Ideal.span_singleton_prime P.property.2.ne_zero).2 P.property.2.prime
   ne_bot := by
     rw [Ne, Ideal.span_singleton_eq_bot]
-    exact P.2.2.ne_zero
+    exact P.property.2.ne_zero
 
 /-- The `P`-adic valuation of `F(T)`. -/
 def valuation : Valuation (RatFunc F) ℤᵐ⁰ := P.heightOneSpectrum.valuation (RatFunc F)
@@ -60,14 +60,14 @@ def valuation : Valuation (RatFunc F) ℤᵐ⁰ := P.heightOneSpectrum.valuation
 /-- `P` as a unit of `F(T)`. -/
 def unit : (RatFunc F)ˣ :=
   Units.mk0 (algebraMap F[X] (RatFunc F) P)
-    (RatFunc.algebraMap_ne_zero P.2.2.ne_zero)
+    (RatFunc.algebraMap_ne_zero P.property.2.ne_zero)
 
 /-- `P` has order one for its valuation. -/
 theorem ord_unit : P.valuation.ord (P.unit : RatFunc F) = 1 := by
   change P.valuation.ord (algebraMap F[X] (RatFunc F) P) = 1
   rw [Valuation.ord_def, valuation, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
-    IsDedekindDomain.HeightOneSpectrum.intValuation_singleton P.heightOneSpectrum P.2.2.ne_zero
-      rfl, WithZero.log_exp, neg_neg]
+    IsDedekindDomain.HeightOneSpectrum.intValuation_singleton P.heightOneSpectrum
+      P.property.2.ne_zero rfl, WithZero.log_exp, neg_neg]
 
 end MonicIrreducible
 

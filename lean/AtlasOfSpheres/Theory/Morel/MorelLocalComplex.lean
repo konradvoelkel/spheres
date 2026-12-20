@@ -246,7 +246,7 @@ theorem valuation_le_one_iff_mem_localRing (x : F) : y.valuation F x ≤ 1 ↔ x
   constructor
   · intro h
     obtain ⟨a, rfl⟩ := IsDiscreteValuationRing.exists_lift_of_le_one h
-    exact a.2
+    exact a.property
   · intro h
     exact IsDedekindDomain.HeightOneSpectrum.valuation_le_one _ (⟨x, h⟩ : y.localRing F)
 
@@ -276,7 +276,7 @@ theorem valuation_le_one_iff (x : F) : y.valuation F x ≤ 1 ↔
   · intro h
     obtain ⟨⟨a, s⟩, e⟩ := IsLocalization.surj y.asIdeal.primeCompl
       (⟨x, (y.valuation_le_one_iff_mem_localRing F x).1 h⟩ : y.localRing F)
-    exact ⟨a, s, s.2, congrArg Subtype.val e⟩
+    exact ⟨a, s, s.property, congrArg Subtype.val e⟩
   · rintro ⟨a, s, hs, e⟩
     have h := congrArg (y.valuation F) e
     rw [map_mul, y.valuation_algebraMap_eq_one F hs, mul_one] at h
@@ -509,8 +509,8 @@ instance : Algebra A (y.valuation F).valuationSubring :=
 instance : IsLocalization.AtPrime (y.valuation F).valuationSubring y.asIdeal := by
   let e : y.localRing F ≃ₐ[A] (y.valuation F).valuationSubring :=
     AlgEquiv.ofCommutes
-      { toFun := fun x ↦ ⟨x.1, (y.valuation_le_one_iff_mem_localRing F x.1).2 x.2⟩
-        invFun := fun x ↦ ⟨x.1, (y.valuation_le_one_iff_mem_localRing F x.1).1 x.2⟩
+      { toFun := fun x ↦ ⟨x.val, (y.valuation_le_one_iff_mem_localRing F x.val).2 x.property⟩
+        invFun := fun x ↦ ⟨x.val, (y.valuation_le_one_iff_mem_localRing F x.val).1 x.property⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl
         map_mul' := fun _ _ ↦ rfl
@@ -523,7 +523,7 @@ variable {K : Type*} [Field K] (χ : A →+* K) (hχ : RingHom.ker χ = y.asIdea
 with kernel the prime of `y`. -/
 def reduction : (y.valuation F).valuationSubring →+* K :=
   IsLocalization.lift (M := y.asIdeal.primeCompl) (g := χ) fun s ↦
-    isUnit_iff_ne_zero.2 fun h ↦ s.2 (hχ.le (RingHom.mem_ker.2 h))
+    isUnit_iff_ne_zero.2 fun h ↦ s.property (hχ.le (RingHom.mem_ker.2 h))
 
 /-- The reduction along `χ` extends `χ`: it sends `a ∈ A` to `χ a`. -/
 theorem reduction_algebraMap (a : A) : y.reduction F χ hχ (algebraMap A _ a) = χ a :=
@@ -645,7 +645,7 @@ def unramifiedOn : AddSubgroup (S.obj F) :=
 
 /-- The classes unramified at every point of codimension one other than `y₀`. -/
 def unramifiedAway (y₀ : HeightOnePoint A) : AddSubgroup (S.obj F) :=
-  ⨅ y : {y : HeightOnePoint A // y ≠ y₀}, S.unramified (y.1.valuation F)
+  ⨅ y : {y : HeightOnePoint A // y ≠ y₀}, S.unramified (y.val.valuation F)
 
 variable {F}
 
@@ -829,7 +829,7 @@ theorem boundary_add_boundary_eq_zero {y₀ y₁ : HeightOnePoint A} (hne : y₀
 open Classical in
 /-- **(1.7)**: the sum of the residues at the points other than `y₀`, as a map on `M_n(F)`. -/
 def residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
-    T.obj F n →+ Π₀ y : {y : HeightOnePoint A // y ≠ y₀}, T.H1 F y.1 n :=
+    T.obj F n →+ Π₀ y : {y : HeightOnePoint A // y ≠ y₀}, T.H1 F y.val n :=
   (DFinsupp.subtypeDomainAddMonoidHom (β := fun y : HeightOnePoint A ↦ T.H1 F y n)
     (fun y ↦ y ≠ y₀)).comp (T.residueSum F n)
 
@@ -838,7 +838,7 @@ def residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
 theorem residueSumAway_apply (y₀ : HeightOnePoint A) {n : ℤ} (x : T.obj F n)
     (y : {y : HeightOnePoint A // y ≠ y₀}) :
     T.residueSumAway F y₀ n x y = QuotientAddGroup.mk x :=
-  T.residueSum_apply F x y.1
+  T.residueSum_apply F x y.val
 
 /-- The kernel of (1.7) consists of the classes unramified away from `y₀`. -/
 theorem ker_residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
@@ -855,7 +855,7 @@ theorem ker_residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
   · intro h
     refine DFinsupp.ext fun y ↦ ?_
     rw [residueSumAway_apply, DFinsupp.zero_apply]
-    exact (QuotientAddGroup.eq_zero_iff x).2 (h y.1 y.2)
+    exact (QuotientAddGroup.eq_zero_iff x).2 (h y.val y.property)
 
 /-! ### The surjectivity of Lemma 1.43, and the axiom (B5) -/
 

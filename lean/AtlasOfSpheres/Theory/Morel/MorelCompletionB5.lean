@@ -360,13 +360,13 @@ abbrev _root_.AtlasOfSpheres.MonicIrreducible.origin (κ : Type*) [Field κ] : M
 
 /-- Every point of the line over `K` on a monic polynomial over `O` has an equation over `O`. -/
 theorem exists_eq_linePoint_of_dvd {P : 𝒪[X]} (hP : P.Monic) {P' : MonicIrreducible D.K}
-    (h : P'.1 ∣ fracPoly D.v P) :
+    (h : P'.val ∣ fracPoly D.v P) :
     ∃ (G : 𝒪[X]) (hm : G.Monic) (hirr : Irreducible G), G ∣ P ∧ P' = linePoint D hm hirr := by
   obtain ⟨G, hG⟩ := IsIntegrallyClosed.eq_map_mul_C_of_dvd (K := D.K) hP h
-  rw [P'.2.1.leadingCoeff, C_1, mul_one] at hG
+  rw [P'.property.1.leadingCoeff, C_1, mul_one] at hG
   have hinj := IsFractionRing.injective 𝒪 D.K
-  have hm : G.Monic := hinj.monic_map_iff.2 (hG ▸ P'.2.1)
-  exact ⟨G, hm, (hm.irreducible_iff_irreducible_map_fraction_map (K := D.K)).2 (hG ▸ P'.2.2),
+  have hm : G.Monic := hinj.monic_map_iff.2 (hG ▸ P'.property.1)
+  exact ⟨G, hm, (hm.irreducible_iff_irreducible_map_fraction_map (K := D.K)).2 (hG ▸ P'.property.2),
     (map_dvd_map _ hinj hm).1 (hG ▸ h), Subtype.ext hG.symm⟩
 
 section Point
@@ -425,15 +425,15 @@ theorem ord_lineHom (r : RatFunc D.K) :
     (modelVal D hG hirr).ord (lineHom D r) = (linePoint D hG.monic hirr).valuation.ord r := by
   set P := linePoint D hG.monic hirr with hP
   set y : HeightOnePoint D.K[X] :=
-    HeightOnePoint.ofPrime P.1 (irreducible_iff_prime.1 P.2.2) with hy
+    HeightOnePoint.ofPrime P.val (irreducible_iff_prime.1 P.property.2) with hy
   have hyv : y.valuation (RatFunc D.K) = P.valuation :=
     (y.eq_valuation (RatFunc D.K) P.valuation P.heightOneSpectrum.valuation_le_one
       (fun a ↦ (P.valuation_algebraMap_lt_one_iff a).trans Ideal.mem_span_singleton.symm)
       P.unit P.ord_unit).symm
-  have h := ord_map_heightOnePoint y (F := RatFunc D.K) P.1 (HeightOnePoint.asIdeal_ofPrime _ _)
+  have h := ord_map_heightOnePoint y (F := RatFunc D.K) P.val (HeightOnePoint.asIdeal_ofPrime _ _)
     (lineHom D) (modelVal D hG hirr) (fun s hs ↦ valuation_lineHom_eq_one D hG hirr s
       fun hd ↦ hs (Ideal.mem_span_singleton.2 hd)) r
-  have h1 : (modelVal D hG hirr).ord (lineHom D (algebraMap _ (RatFunc D.K) P.1)) = 1 :=
+  have h1 : (modelVal D hG hirr).ord (lineHom D (algebraMap _ (RatFunc D.K) P.val)) = 1 :=
     (congrArg _ (lineHom_gaussEv D G)).trans (ord_modelUnit D hG hirr)
   rw [h, h1, one_mul, hyv]
 
@@ -492,7 +492,7 @@ theorem exists_residue_lineHom :
         exact zero_le
       · rw [Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 h),
           ord_lineHom D hG hirr]
-        exact (Valuation.le_one_iff_zero_le_ord _ h).1 x.2
+        exact (Valuation.le_one_iff_zero_le_ord _ h).1 x.property
     rw [hκg x ⟨_, hx⟩ rfl, hκ x ⟨_, hx⟩ rfl]
   rw [hB β, e]
 
@@ -653,11 +653,11 @@ theorem ord_gaussEv_entry_of_isLift {u : Valuation (RatFunc D.K) ℤᵐ⁰}
 
 /-- The entries are units at the points through `X = 0` that are not on the modulus. -/
 theorem ord_gaussEv_entry_of_meets {P : MonicIrreducible D.K}
-    (hP : Meets (v := D.v) (.origin _) P) (hPw : ¬ P.1 ∣ fracPoly D.v w.poly) :
+    (hP : Meets (v := D.v) (.origin _) P) (hPw : ¬ P.val ∣ fracPoly D.v w.poly) :
     P.valuation.ord (gaussEv D.v (w.entry c)) = 0 := by
   refine P.ord_algebraMap_eq_zero fun hd ↦ ?_
   rw [entry, map_mul] at hd
-  rcases (irreducible_iff_prime.1 P.2.2).dvd_or_dvd hd with hd | hd
+  rcases (irreducible_iff_prime.1 P.property.2).dvd_or_dvd hd with hd | hd
   · exact hPw (hd.trans (_root_.map_dvd _ (w.W_dvd_poly hc)))
   · obtain ⟨H, _, hH, hprim, hXH⟩ := hP
     have hHr := dvd_of_pointEv_eq_zero D.ord_ϖ hH hprim ((P.residueHom_eq_zero_iff _).2 hd)
@@ -713,7 +713,7 @@ structure LineApproximation [IsDomain A] {n : ℤ} (α : T.obj F n) where
     (ι : IsLocalRing.ResidueField u.valuationSubring →+* RatFunc (IsLocalRing.ResidueField 𝒪)),
     IsLift (gaussEv D.v) (gaussRed D.v) (C D.ϖ) u ι → β ∈ T.unramified u n
   mem_unramified_of_meets : ∀ P' : MonicIrreducible D.K, Meets (v := D.v) (.origin _) P' →
-    ¬ P'.1 ∣ fracPoly D.v P → β ∈ T.unramified P'.valuation n
+    ¬ P'.val ∣ fracPoly D.v P → β ∈ T.unramified P'.valuation n
   residue_eq : ∀ (G : 𝒪[X]) (hG : G.IsDistinguishedAt (maximalIdeal 𝒪)) (hirr : Irreducible G),
     G ∣ P → ∀ (m : ℤ) (h : m + 1 = n),
       T.residue (modelVal D hG hirr) (modelUnit D hG hirr) (ord_modelUnit D hG hirr) h
@@ -731,7 +731,7 @@ theorem LineApproximation.residue_eq_zero [IsDomain A] [IsNoetherianRing A]
     {P' : MonicIrreducible D.K} (hP' : Meets (v := D.v) (.origin _) P')
     (hne : P' ≠ linePoint D monic_X irreducible_X) :
     T.residue P'.valuation P'.unit P'.ord_unit h B.β = 0 := by
-  by_cases hdvd : P'.1 ∣ fracPoly D.v B.P
+  by_cases hdvd : P'.val ∣ fracPoly D.v B.P
   swap
   · exact (T.mem_unramified_iff_residue_eq_zero _ _ P'.ord_unit h _).1
       (B.mem_unramified_of_meets P' hP' hdvd)
@@ -871,7 +871,7 @@ theorem ord_residueField_map (hπ : y₀.asIdeal = Ideal.span {π}) (x : y₀.Re
 
 /-- **Unramified at the closed point of `X = 0` implies unramified at the closed point of the
 divisor of `π`**: the residue fields of the two closed points are the same. -/
-theorem mem_unramified_closedValuation (hQ : Q.1 = X) (hπ : y₀.asIdeal = Ideal.span {π}) {m : ℤ}
+theorem mem_unramified_closedValuation (hQ : Q.val = X) (hπ : y₀.asIdeal = Ideal.span {π}) {m : ℤ}
     {x : T.obj (y₀.ResidueField F) m} (hx : T.map τ m x ∈ T.unramified w m) :
     x ∈ T.unramified (y₀.closedValuation F) m := by
   obtain ⟨t, ht⟩ := (HeightOnePoint.closed (A ⧸ y₀.asIdeal)).exists_ord_eq_one (y₀.ResidueField F)
@@ -982,8 +982,8 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
   -- by (B4) (ii) the residue of `β` at `X = 0` is unramified at the closed point
   have hresX : resPoly D.v (X : D.v.valuationSubring[X]) = X := Polynomial.map_X _
   have hprim : resPoly D.v (X : D.v.valuationSubring[X]) ≠ 0 := hresX.trans_ne X_ne_zero
-  have hPQ : resPoly D.v (X : D.v.valuationSubring[X]) = Q.1 * 1 := by rw [hresX, mul_one]
-  have hQ1 : ¬ Q.1 ∣ 1 := fun h ↦ not_isUnit_X (isUnit_of_dvd_one h)
+  have hPQ : resPoly D.v (X : D.v.valuationSubring[X]) = Q.val * 1 := by rw [hresX, mul_one]
+  have hQ1 : ¬ Q.val ∣ 1 := fun h ↦ not_isUnit_X (isUnit_of_dvd_one h)
   obtain ⟨w, ιw, hw⟩ := exists_isLift_point (Pm := P₀) (c := 1) D.ord_ϖ
     (by rw [C_1, one_mul]; rfl) hprim hPQ hQ1
   have hβ : T.residue P₀.valuation P₀.unit P₀.ord_unit h B.β ∈ T.unramified w m :=

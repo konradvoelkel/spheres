@@ -537,9 +537,9 @@ theorem milnorWittResidueTheory_lifts : (milnorWittResidueTheory.{u}).Lifts := b
   have htc' : (y₀.closedValuation F).ord (tc : y₀.ResidueField F) = 1 := htc
   -- `β` is a sum of monomials in units
   let b : MilnorWittK (y₀.ResidueField F) :=
-    (show MilnorWittK.degree (y₀.ResidueField F) m from β).1
+    (show MilnorWittK.degree (y₀.ResidueField F) m from β).val
   have hb : b ∈ MilnorWittK.degree (y₀.ResidueField F) m :=
-    (show MilnorWittK.degree (y₀.ResidueField F) m from β).2
+    (show MilnorWittK.degree (y₀.ResidueField F) m from β).property
   have h0 : milnorWittResidue (y₀.closedValuation F) tc htc' b = 0 :=
     (morelResidue_eq_zero_iff _ _ _ _).1 (congrArg Subtype.val (hβ tc htc'))
   have hcl := mem_closure_unitMonomials (y₀.closedValuation F) tc htc' hb h0
@@ -632,16 +632,16 @@ end ResidueTheory
 theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution :=
   milnorWittResidueTheory_substitution.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
-    (fun φ n x ↦ Subtype.ext (MilnorWittK.toMilnor_map φ (show MilnorWittK.degree _ n from x).1))
+    (fun φ n x ↦ Subtype.ext (MilnorWittK.toMilnor_map φ (show MilnorWittK.degree _ n from x).val))
     (fun v t ht _ _ h x ↦
-      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).2))
+      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).property))
 
 /-- Milnor K-theory satisfies `Lifts`. -/
 theorem milnorResidueTheory_lifts : (milnorResidueTheory.{u}).Lifts := by
   refine milnorWittResidueTheory_lifts.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
     (fun v t ht _ _ h x ↦
-      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).2)) ?_
+      Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).property)) ?_
   rintro F _ v t ht m n rfl ⟨y, hy⟩ h0
   obtain ⟨z, hz⟩ := MilnorWittK.toMilnor_eq_zero_iff.1 (congrArg Subtype.val h0)
   obtain ⟨z, hzm, rfl⟩ := MilnorWittK.exists_eq_eta_mul_of_mem_degree hy hz

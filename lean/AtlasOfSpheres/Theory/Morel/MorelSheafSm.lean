@@ -179,7 +179,7 @@ theorem minimalPoint_eq_of_specializes (η η' : MinimalPoint X.left) (h : (η :
   have key : ∀ (a b : MinimalPoint X.left) (ha : (a : X.left) ⤳ x) (hb : (b : X.left) ⤳ x),
       (a : X.left) ⤳ (b : X.left) := fun a b ha hb ↦
     specializes_of_comap_stalkSpecializes_maximalIdeal_le ha hb
-      (le_of_eq_of_le (generizationPrime_eq_bot a.2 ha) bot_le)
+      (le_of_eq_of_le (generizationPrime_eq_bot a.property ha) bot_le)
   exact Subtype.ext ((key η η' h h').antisymm (key η' η h' h)).eq
 
 /-- Every generic point that specializes to `x` is the generic point below `x`. -/
@@ -276,10 +276,10 @@ theorem sections_mem_unramifiedOn (α : S.sections X.left) {x : X.left}
     [Algebra (X.left.presheaf.stalk x) (X.left.residueField η)]
     [IsFractionRing (X.left.presheaf.stalk x) (X.left.residueField η)]
     (halg : algebraMap (X.left.presheaf.stalk x) (X.left.residueField η) = generizationHom h) :
-    α.1 η ∈ S.unramifiedOn (X.left.presheaf.stalk x) (X.left.residueField η) := by
+    α.val η ∈ S.unramifiedOn (X.left.presheaf.stalk x) (X.left.residueField η) := by
   refine (S.mem_unramifiedOn_iff _).2 fun z ↦ ?_
-  obtain ⟨y, hy, h', hne, hv⟩ := exists_isDVRPoint_valuation η.2 h halg z
-  exact hv ▸ α.2 η y hy h' hne
+  obtain ⟨y, hy, h', hne, hv⟩ := exists_isDVRPoint_valuation η.property h halg z
+  exact hv ▸ α.property η y hy h' hne
 
 variable [PerfectField k]
 
@@ -288,7 +288,7 @@ restriction along a flag of smooth divisors of the local ring. -/
 def valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.left) ⤳ x) :
     S.sections X.left →+ S.obj (X.left.residueField x) :=
   letI := (generizationHom h).toAlgebra
-  haveI := isFractionRing_residueField_of_coheight_eq_zero η.2 h
+  haveI := isFractionRing_residueField_of_coheight_eq_zero η.property h
   (S.restrictAlong (X.left.residue x).hom (X.left.residue_surjective x)
     (X.left.residueField η) (X.left.residueField x)).comp
     (((Pi.evalAddMonoidHom (fun ζ : MinimalPoint X.left ↦ S.obj (X.left.residueField ζ))
@@ -307,10 +307,10 @@ theorem value_eq_valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.
 
 /-- At a generic point the value is the member of the family. -/
 theorem value_minimalPoint (η : MinimalPoint X.left) (α : S.sections X.left) :
-    S.value (η : X.left) α = α.1 η := by
+    S.value (η : X.left) α = α.val η := by
   rw [S.value_eq_valueFrom (η : X.left) η (specializes_refl _)]
   let := (generizationHom (specializes_refl (η : X.left))).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero η.2
+  have := isFractionRing_residueField_of_coheight_eq_zero η.property
     (specializes_refl (η : X.left))
   have e : generizationHom (specializes_refl (η : X.left)) = (X.left.residue η).hom := by
     refine congrArg CommRingCat.Hom.hom (?_ : _ ≫ _ = _)
@@ -326,7 +326,7 @@ theorem value_minimalPoint (η : MinimalPoint X.left) (α : S.sections X.left) :
 
 /-- At a point of codimension zero the value is the member there. -/
 theorem value_of_coheight_eq_zero {x : X.left} (hx : Order.coheight x = 0)
-    (α : S.sections X.left) : S.value x α = α.1 ⟨x, hx⟩ :=
+    (α : S.sections X.left) : S.value x α = α.val ⟨x, hx⟩ :=
   S.value_minimalPoint ⟨x, hx⟩ α
 
 /-- **At a point with a discrete valuation ring the value is the specialization** `s_v`, the
@@ -335,10 +335,10 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
     (α : S.sections X.left) : S.value x α = S.specializeAtPoint x hx α := by
   set η := genericBelow X x
   have h : (η : X.left) ⤳ x := genericBelow_specializes X x
-  have hne : (η : X.left) ≠ x := fun e ↦ hx.coheight_ne_zero (e ▸ η.2)
+  have hne : (η : X.left) ≠ x := fun e ↦ hx.coheight_ne_zero (e ▸ η.property)
   rw [S.value_eq_valueFrom x η h, S.specializeAtPoint_apply hx η h hne]
   let := (generizationHom h).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero η.2 h
+  have := isFractionRing_residueField_of_coheight_eq_zero η.property h
   have := hx.isDiscreteValuationRing
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible (X.left.presheaf.stalk x)
   have hker : RingHom.ker (X.left.residue x).hom = Ideal.span {π} := by
@@ -354,7 +354,7 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
       (IsScalarTower.toAlgHom k (X.left.presheaf.stalk x) (X.left.residueField x))
       (X.left.residue_surjective x)
   let αO : S.unramifiedOn (X.left.presheaf.stalk x) (X.left.residueField η) :=
-    ⟨α.1 η, S.sections_mem_unramifiedOn α η h rfl⟩
+    ⟨α.val η, S.sections_mem_unramifiedOn α η h rfl⟩
   have key := S.restrictAlong_comp_step (X.left.residueField η) (X.left.residueField x)
     (X.left.residueField x) (X.left.residue x).hom (X.left.residue_surjective x) hker
     hπ.ne_zero (RingHom.id _) Function.surjective_id αO
@@ -404,7 +404,7 @@ theorem smFamily_eq_pullback (y : Y.left) (ζ : MinimalPoint Y.left) (h : (ζ : 
     (hA : algebraMap (X.left.presheaf.stalk (f.left y)) (X.left.residueField η) =
       generizationHom hη) (α : S.sections X.left) :
     S.smFamily f α ζ = S.pullback (stalkAlgHom X f y) (X.left.residueField η)
-      (Y.left.residueField ζ) ⟨α.1 η, S.sections_mem_unramifiedOn α η hη hA⟩ := by
+      (Y.left.residueField ζ) ⟨α.val η, S.sections_mem_unramifiedOn α η hη hA⟩ := by
   have hξx : (f.left ζ) ⤳ (f.left y) := f.left.base.hom.map_specializes h
   have hηξ : (η : X.left) ⤳ (f.left ζ) := by
     have hgen := genericBelow_specializes X (f.left ζ)
@@ -414,7 +414,7 @@ theorem smFamily_eq_pullback (y : Y.left) (ζ : MinimalPoint Y.left) (h : (ζ : 
   let := (X.left.presheaf.stalkSpecializes hξx).hom.toAlgebra
   have := isLocalization_stalkSpecializes hξx
   let := (generizationHom hηξ).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero η.2 hηξ
+  have := isFractionRing_residueField_of_coheight_eq_zero η.property hηξ
   have : IsScalarTower (X.left.presheaf.stalk (f.left y)) (X.left.presheaf.stalk (f.left ζ))
       (X.left.residueField η) := by
     refine IsScalarTower.of_algebraMap_eq fun a ↦ ?_
@@ -441,8 +441,8 @@ theorem smFamily_eq_pullback (y : Y.left) (ζ : MinimalPoint Y.left) (h : (ζ : 
     (X.left.residue (f.left ζ)).hom (X.left.residue_surjective (f.left ζ))
     (f.left.residueFieldMap ζ).hom
     (fun a ↦ (hB' a).symm)
-    ⟨α.1 η, S.sections_mem_unramifiedOn α η hη hA⟩
-    ⟨α.1 η, S.sections_mem_unramifiedOn α η hηξ rfl⟩ rfl
+    ⟨α.val η, S.sections_mem_unramifiedOn α η hη hA⟩
+    ⟨α.val η, S.sections_mem_unramifiedOn α η hηξ rfl⟩ rfl
   rw [e]
   change S.map (f.left.residueFieldMap ζ).hom (S.value (f.left ζ) α) = _
   rw [S.value_eq_valueFrom (f.left ζ) η hηξ]
@@ -452,10 +452,10 @@ theorem smFamily_eq_pullback (y : Y.left) (ζ : MinimalPoint Y.left) (h : (ζ : 
 theorem smFamily_mem (α : S.sections X.left) : S.smFamily f α ∈ S.sections Y.left := by
   intro ζ y hy h hne
   let := (generizationHom h).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero ζ.2 h
+  have := isFractionRing_residueField_of_coheight_eq_zero ζ.property h
   have hη := genericBelow_specializes X (f.left y)
   let := (generizationHom hη).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero (genericBelow X (f.left y)).2 hη
+  have := isFractionRing_residueField_of_coheight_eq_zero (genericBelow X (f.left y)).property hη
   rw [S.smFamily_eq_pullback f y ζ h rfl _ hη rfl]
   have := hy.isDiscreteValuationRing
   let z : HeightOnePoint (Y.left.presheaf.stalk y) := HeightOnePoint.closed _
@@ -473,7 +473,7 @@ def smMap : S.sections X.left →+ S.sections Y.left :=
 
 /-- At a generic point `ζ` of `Y`, `f^* α` is the value of `α` at `f ζ`, mapped into `κ(ζ)`. -/
 theorem smMap_apply (α : S.sections X.left) (ζ : MinimalPoint Y.left) :
-    (S.smMap f α).1 ζ = S.map (f.left.residueFieldMap ζ).hom (S.value (f.left ζ) α) :=
+    (S.smMap f α).val ζ = S.map (f.left.residueFieldMap ζ).hom (S.value (f.left ζ) α) :=
   rfl
 
 /-- **The value of `f^* α` at `y` is the value of `α` at `f y`**, mapped into `κ(y)`. -/
@@ -484,12 +484,12 @@ theorem value_smMap (y : Y.left) (α : S.sections X.left) :
   have hη := genericBelow_specializes X (f.left y)
   set η := genericBelow X (f.left y)
   let := (generizationHom h).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero ζ.2 h
+  have := isFractionRing_residueField_of_coheight_eq_zero ζ.property h
   let := (generizationHom hη).toAlgebra
-  have := isFractionRing_residueField_of_coheight_eq_zero η.2 hη
+  have := isFractionRing_residueField_of_coheight_eq_zero η.property hη
   let αA : S.unramifiedOn (X.left.presheaf.stalk (f.left y)) (X.left.residueField η) :=
-    ⟨α.1 η, S.sections_mem_unramifiedOn α η hη rfl⟩
-  have e : (S.smMap f α).1 ζ = S.pullback (stalkAlgHom X f y) (X.left.residueField η)
+    ⟨α.val η, S.sections_mem_unramifiedOn α η hη rfl⟩
+  have e : (S.smMap f α).val ζ = S.pullback (stalkAlgHom X f y) (X.left.residueField η)
       (Y.left.residueField ζ) αA :=
     S.smFamily_eq_pullback f y ζ h rfl η hη rfl α
   have key := S.restrictAlong_pullback (stalkAlgHom X f y) (X.left.residueField η)
@@ -507,7 +507,7 @@ theorem smMap_id (α : S.sections X.left) : S.smMap (𝟙 X) α = α := by
   refine Subtype.ext (funext fun ζ ↦ ?_)
   rw [S.smMap_apply]
   change S.map ((𝟙 X.left : X.left ⟶ X.left).residueFieldMap ζ).hom
-    (S.value (ζ : X.left) α) = α.1 ζ
+    (S.value (ζ : X.left) α) = α.val ζ
   rw [Scheme.residueFieldMap_id, S.value_minimalPoint]
   exact S.toUnramifiedTheory.map_id_apply _
 
@@ -525,7 +525,7 @@ theorem smMap_comp {Z : SmSite (Spec (CommRingCat.of k))} (g : Z ⟶ Y) (α : S.
 theorem smMap_eq_sectionsMap (hf : KeepsCodimLEOnePoints f.left) (α : S.sections X.left) :
     S.smMap f α = S.sectionsMap f.left hf α := by
   refine Subtype.ext (funext fun ζ ↦ ?_)
-  rw [S.smMap_apply, S.value_of_coheight_eq_zero (hf.minimal ζ ζ.2)]
+  rw [S.smMap_apply, S.value_of_coheight_eq_zero (hf.minimal ζ ζ.property)]
   rfl
 
 /-! ### The sheaf -/

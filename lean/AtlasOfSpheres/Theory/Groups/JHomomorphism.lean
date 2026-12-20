@@ -89,14 +89,14 @@ theorem dotProduct_self_add_bump_pos (s : Fin n → I) :
 
 /-- A rotation preserves the squared norm: `|A v|² = |v|²`. -/
 theorem dotProduct_rotate (A : SO n) (v : Fin n → ℝ) :
-    (A.1 *ᵥ v) ⬝ᵥ (A.1 *ᵥ v) = v ⬝ᵥ v := by
-  have h : A.1ᵀ * A.1 = 1 :=
-    (mem_orthogonalGroup_iff' _ _).1 (mem_specialOrthogonalGroup_iff.1 A.2).1
+    (A.val *ᵥ v) ⬝ᵥ (A.val *ᵥ v) = v ⬝ᵥ v := by
+  have h : A.valᵀ * A.val = 1 :=
+    (mem_orthogonalGroup_iff' _ _).1 (mem_specialOrthogonalGroup_iff.1 A.property).1
   rw [dotProduct_mulVec, vecMul_mulVec, h, vecMul_one]
 
 /-- `|A v|² + b²` is positive for the rotated centred coordinates of a point of the cube. -/
 theorem rotate_pos (A : SO n) (s : Fin n → I) :
-    0 < (A.1 *ᵥ centred s) ⬝ᵥ (A.1 *ᵥ centred s) + bump s ^ 2 := by
+    0 < (A.val *ᵥ centred s) ⬝ᵥ (A.val *ᵥ centred s) + bump s ^ 2 := by
   rw [dotProduct_rotate]; exact dotProduct_self_add_bump_pos s
 
 /-- The point with homogeneous coordinates `(v : 0)` is the base point `∞`. -/
@@ -112,11 +112,11 @@ theorem finitePoint_zero {v : Fin n → ℝ} {b : ℝ} (h : 0 < v ⬝ᵥ v + b ^
 
 /-- `(A, s) ↦ A · q(s)`. -/
 noncomputable def rotateCollapse (n : ℕ) : C(SO n × (Fin n → I), Sphere n) where
-  toFun x := finitePoint (x.1.1 *ᵥ centred x.2) (bump x.2) (rotate_pos x.1 x.2)
+  toFun x := finitePoint (x.1.val *ᵥ centred x.2) (bump x.2) (rotate_pos x.1 x.2)
   continuous_toFun := by
     have hc : Continuous fun x : SO n × (Fin n → I) ↦ centred x.2 :=
       continuous_pi fun j ↦ by unfold centred; fun_prop
-    have hv : Continuous fun x : SO n × (Fin n → I) ↦ x.1.1 *ᵥ centred x.2 :=
+    have hv : Continuous fun x : SO n × (Fin n → I) ↦ x.1.val *ᵥ centred x.2 :=
       (continuous_subtypeVal.comp continuous_fst).matrix_mulVec hc
     have hb : Continuous fun x : SO n × (Fin n → I) ↦ bump x.2 := by unfold bump; fun_prop
     have hd := (hv.dotProduct hv).add (hb.pow 2)
@@ -151,19 +151,19 @@ theorem bump_pos {s : Fin n → I} (h : s ∉ Cube.boundary (Fin n)) : 0 < bump 
 /-- The collapse `q` sends `s` to the point with homogeneous coordinates `(2s − 1 : b(s))`. -/
 theorem cubeCollapse_apply (s : Fin n → I) : cubeCollapse n s =
     finitePoint (centred s) (bump s) (dotProduct_self_add_bump_pos s) := by
-  have e : (1 : SO n).1 *ᵥ centred s = centred s := one_mulVec _
+  have e : (1 : SO n).val *ᵥ centred s = centred s := one_mulVec _
   apply Subtype.ext
-  change (finitePoint ((1 : SO n).1 *ᵥ centred s) (bump s) (rotate_pos 1 s)).1 = _
+  change (finitePoint ((1 : SO n).val *ᵥ centred s) (bump s) (rotate_pos 1 s)).val = _
   simp only [finitePoint, e]
 
 /-- The first `n` coordinates of `q s` are `2 b v / (|v|² + b²)`, with `v = 2s − 1`. -/
-theorem cubeCollapse_coord (s : Fin n → I) (j : Fin n) : (cubeCollapse n s).1 j.castSucc =
+theorem cubeCollapse_coord (s : Fin n → I) (j : Fin n) : (cubeCollapse n s).val j.castSucc =
     2 * bump s * centred s j / (centred s ⬝ᵥ centred s + bump s ^ 2) := by
   rw [cubeCollapse_apply]
   simp [finitePoint]
 
 /-- The last coordinate of `q s` is `(|v|² − b²) / (|v|² + b²)`, with `v = 2s − 1`. -/
-theorem cubeCollapse_last (s : Fin n → I) : (cubeCollapse n s).1 (Fin.last n) =
+theorem cubeCollapse_last (s : Fin n → I) : (cubeCollapse n s).val (Fin.last n) =
     (centred s ⬝ᵥ centred s - bump s ^ 2) / (centred s ⬝ᵥ centred s + bump s ^ 2) := by
   rw [cubeCollapse_apply]
   simp [finitePoint]
@@ -172,7 +172,7 @@ theorem cubeCollapse_last (s : Fin n → I) : (cubeCollapse n s).1 (Fin.last n) 
 theorem cubeCollapse_eq_pt_iff {s : Fin n → I} :
     cubeCollapse n s = Sphere.pt n ↔ s ∈ Cube.boundary (Fin n) := by
   refine ⟨fun h ↦ by_contra fun hs ↦ ?_, fun h ↦ GenLoop.boundary (cubeCollapse n) s h⟩
-  have hl : (cubeCollapse n s).1 (Fin.last n) = 1 := by
+  have hl : (cubeCollapse n s).val (Fin.last n) = 1 := by
     rw [h]; simp [Sphere.pt, TauCeti.sphereNorthPole]
   rw [cubeCollapse_last, div_eq_one_iff_eq (dotProduct_self_add_bump_pos s).ne'] at hl
   nlinarith [bump_pos hs]
@@ -181,8 +181,8 @@ theorem cubeCollapse_eq_pt_iff {s : Fin n → I} :
 theorem bump_le_of_centred {s s' : Fin n → I} {c : ℝ} (hc : 1 ≤ c)
     (h : ∀ j, centred s' j = c * centred s j) : bump s' ≤ bump s := by
   refine Finset.prod_le_prod₀ (fun j _ ↦ ?_) fun j _ ↦ ?_
-  · have := (s' j).2.1
-    have : 0 ≤ 1 - (s' j : ℝ) := sub_nonneg.2 (s' j).2.2
+  · have := (s' j).property.1
+    have : 0 ≤ 1 - (s' j : ℝ) := sub_nonneg.2 (s' j).property.2
     positivity
   · have e (t : Fin n → I) : 4 * (t j : ℝ) * (1 - t j) = 1 - centred t j ^ 2 := by
       unfold centred; ring
@@ -195,8 +195,8 @@ theorem cubeCollapse_injOn : Set.InjOn (cubeCollapse n) (Cube.boundary (Fin n))�
   have prop {s s' : Fin n → I} (hs : s ∉ Cube.boundary (Fin n))
       (hs' : s' ∉ Cube.boundary (Fin n)) (h : cubeCollapse n s = cubeCollapse n s') (j : Fin n) :
       centred s' j = bump s' / bump s * centred s j := by
-    have hl := congrArg (fun x : Sphere n ↦ x.1 (Fin.last n)) h
-    have hj := congrArg (fun x : Sphere n ↦ x.1 j.castSucc) h
+    have hl := congrArg (fun x : Sphere n ↦ x.val (Fin.last n)) h
+    have hj := congrArg (fun x : Sphere n ↦ x.val j.castSucc) h
     simp only [cubeCollapse_last, cubeCollapse_coord] at hl hj
     have hb := bump_pos hs
     have hb' := bump_pos hs'

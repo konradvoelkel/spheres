@@ -91,9 +91,10 @@ theorem map_step {A₁ A₂ A₁' A₂' F₁ F₂ F₁' F₂' : Type u} [CommRin
     (hπ₂ : π₂ ≠ 0) (e : A₁ ≃+* A₂) (e' : A₁' ≃+* A₂') (he : ∀ a, f₂ (e a) = e' (f₁ a))
     (ε : F₁ ≃+* F₂) (hε : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) (ε' : F₁' ≃+* F₂')
     (hε' : ∀ a, ε' (algebraMap A₁' F₁' a) = algebraMap A₂' F₂' (e' a))
-    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : S.map ε.toRingHom α₁.1 = α₂.1) :
-    S.map ε'.toRingHom (S.step (F' := F₁') f₁ hf₁ hker₁ hπ₁ α₁).1 =
-      (S.step (F' := F₂') f₂ hf₂ hker₂ hπ₂ α₂).1 :=
+    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂)
+    (hα : S.map ε.toRingHom α₁.val = α₂.val) :
+    S.map ε'.toRingHom (S.step (F' := F₁') f₁ hf₁ hker₁ hπ₁ α₁).val =
+      (S.step (F' := F₂') f₂ hf₂ hker₂ hπ₂ α₂).val :=
   (S.restrict_map (divisorPoint f₁ hker₁ hπ₁) (divisorPoint f₂ hker₂ hπ₂) f₁ rfl f₂ rfl
     e.toRingHom ε.toRingHom hε ε'.toRingHom
     (fun a ↦ (congrArg _ (he a)).trans (hε' _).symm) α₁ α₂ hα.symm).symm
@@ -156,7 +157,7 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
     (ε : F₁ ≃+* F₂) (_ : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) {K : Type u}
     [Field K] (χ₁ : A₁ →+* K) (hχ₁ : Function.Surjective χ₁) (χ₂ : A₂ →+* K)
     (hχ₂ : Function.Surjective χ₂) (_ : ∀ a, χ₂ (e a) = χ₁ a) (α₁ : S.unramifiedOn A₁ F₁)
-    (α₂ : S.unramifiedOn A₂ F₂) (_ : S.map ε.toRingHom α₁.1 = α₂.1),
+    (α₂ : S.unramifiedOn A₂ F₂) (_ : S.map ε.toRingHom α₁.val = α₂.val),
     S.flag x₁ hx₁ F₁ χ₁ hχ₁ α₁ = S.flag x₂ hx₂ F₂ χ₂ hχ₂ α₂ := by
   induction n with
   | zero =>
@@ -164,7 +165,7 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
       hχ α₁ α₂ hα
     simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
     rw [← hα, S.toUnramifiedTheory.map_map]
-    refine congrArg (fun φ ↦ S.map φ α₁.1) (RingHom.ext fun z ↦ ?_)
+    refine congrArg (fun φ ↦ S.map φ α₁.val) (RingHom.ext fun z ↦ ?_)
     obtain ⟨a, rfl⟩ := (IsFractionRing.surjective_iff_isField (K := F₁)).2 hx₁.isField z
     have h₂ : ∀ h : Function.Bijective (algebraMap A₂ F₂),
         (RingEquiv.ofBijective _ h).symm (ε (algebraMap A₁ F₁ a)) = e a := fun h ↦ by

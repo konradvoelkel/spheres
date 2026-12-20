@@ -48,7 +48,7 @@ namespace AtlasOfSpheres
 /-- A family with finite support is an element of the direct sum. -/
 theorem _root_.DFinsupp.exists_coe_eq {ι : Type*} {β : ι → Type*} [∀ i, Zero (β i)]
     (f : ∀ i, β i) (hf : {i | f i ≠ 0}.Finite) : ∃ r : Π₀ i, β i, ⇑r = f :=
-  ⟨⟨f, Trunc.mk ⟨hf.toFinset.1, fun _ ↦ or_iff_not_imp_right.2 hf.mem_toFinset.2⟩⟩, rfl⟩
+  ⟨⟨f, Trunc.mk ⟨hf.toFinset.val, fun _ ↦ or_iff_not_imp_right.2 hf.mem_toFinset.2⟩⟩, rfl⟩
 
 /-! ### Monic irreducible polynomials -/
 
@@ -84,11 +84,11 @@ theorem exists_eq_valuation {ν : Valuation (RatFunc F) ℤᵐ⁰}
   have hgp : Prime g := (Ideal.span_singleton_prime hg0).1 (hg ▸ this)
   let P : MonicIrreducible F :=
     ⟨normalize g, monic_normalize hg0, (associated_normalize g).irreducible hgp.irreducible⟩
-  have hJP : J = Ideal.span {P.1} :=
+  have hJP : J = Ideal.span {P.val} :=
     hg.trans (Ideal.span_singleton_eq_span_singleton.2 (associated_normalize g))
   -- both valuations are the one of this point of the line
   obtain ⟨t, ht⟩ := ht
-  let y := HeightOnePoint.ofPrime P.1 P.2.2.prime
+  let y := HeightOnePoint.ofPrime P.val P.property.2.prime
   refine ⟨P, (y.eq_valuation (RatFunc F) ν hle (fun f ↦ ?_) t ht).trans
     (y.eq_valuation (RatFunc F) P.valuation P.valuation_algebraMap_le_one (fun f ↦ ?_)
       P.unit P.ord_unit).symm⟩
@@ -117,12 +117,12 @@ include hϖ
 
 /-- Every point of the generic fibre has a primitive equation over `O`. -/
 theorem exists_primitive (Pm : MonicIrreducible F) :
-    ∃ (P : v.valuationSubring[X]) (c : F), fracPoly v P = C c * Pm.1 ∧ resPoly v P ≠ 0 := by
-  obtain ⟨a, d, hd, ha⟩ := exists_fracPoly_eq (v := v) Pm.1
+    ∃ (P : v.valuationSubring[X]) (c : F), fracPoly v P = C c * Pm.val ∧ resPoly v P ≠ 0 := by
+  obtain ⟨a, d, hd, ha⟩ := exists_fracPoly_eq (v := v) Pm.val
   have ha0 : a ≠ 0 := by
     rintro rfl
     rw [map_zero] at ha
-    exact mul_ne_zero (C_ne_zero.2 hd) Pm.2.2.ne_zero ha.symm
+    exact mul_ne_zero (C_ne_zero.2 hd) Pm.property.2.ne_zero ha.symm
   obtain ⟨k, P, hP, -, e⟩ := exists_eq_C_pow_mul hϖ ha0
   have hϖ0 := coe_uniformizer_ne_zero hϖ
   refine ⟨P, ((ϖ : F) ^ k)⁻¹ * d, ?_, hP⟩
@@ -137,14 +137,14 @@ equation of `Pm`. -/
 def Meets (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
     (Pm : MonicIrreducible F) : Prop :=
   ∃ (P : v.valuationSubring[X]) (c : F),
-    fracPoly v P = C c * Pm.1 ∧ resPoly v P ≠ 0 ∧ Q.1 ∣ resPoly v P
+    fracPoly v P = C c * Pm.val ∧ resPoly v P ≠ 0 ∧ Q.val ∣ resPoly v P
 
 variable {Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)}
   {Pm : MonicIrreducible F}
 
 /-- `Meets` may be tested on any primitive equation. -/
-theorem meets_iff {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.1)
-    (hprim : resPoly v P ≠ 0) : Meets Q Pm ↔ Q.1 ∣ resPoly v P := by
+theorem meets_iff {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.val)
+    (hprim : resPoly v P ≠ 0) : Meets Q Pm ↔ Q.val ∣ resPoly v P := by
   refine ⟨fun ⟨P', c', hP', hprim', h⟩ ↦ h.trans ?_, fun h ↦ ⟨P, c, hP, hprim, h⟩⟩
   exact _root_.map_dvd (resPoly v)
     (dvd_of_pointEv_eq_zero hϖ hP' hprim' (pointEv_primitive hP))
@@ -152,25 +152,25 @@ theorem meets_iff {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c *
 omit hϖ in
 /-- A monic lift of `Q`. -/
 theorem exists_monic_lift (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) :
-    ∃ G : v.valuationSubring[X], G.Monic ∧ resPoly v G = Q.1 := by
-  have h : Q.1 ∈ lifts (IsLocalRing.residue v.valuationSubring) := by
+    ∃ G : v.valuationSubring[X], G.Monic ∧ resPoly v G = Q.val := by
+  have h : Q.val ∈ lifts (IsLocalRing.residue v.valuationSubring) := by
     rw [lifts_iff_coeff_lifts]
     exact fun n ↦ IsLocalRing.residue_surjective _
-  obtain ⟨G, hG, -, hm⟩ := lifts_and_natDegree_eq_and_monic h Q.2.1
+  obtain ⟨G, hG, -, hm⟩ := lifts_and_natDegree_eq_and_monic h Q.property.1
   exact ⟨G, hm, hG⟩
 
 /-- **A point of the generic fibre through `Q` that is unramified there**: the equation is a
 monic lift of `Q`. -/
 theorem exists_point_over (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) :
     ∃ (Pm : MonicIrreducible F) (P : v.valuationSubring[X]),
-      fracPoly v P = C (1 : F) * Pm.1 ∧ resPoly v P = Q.1 := by
+      fracPoly v P = C (1 : F) * Pm.val ∧ resPoly v P = Q.val := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
   obtain ⟨G, hm, hG⟩ := exists_monic_lift Q
   have hirr : Irreducible G :=
     Polynomial.Monic.irreducible_of_irreducible_map (IsLocalRing.residue v.valuationSubring) G hm
       (show Irreducible (G.map (IsLocalRing.residue v.valuationSubring)) by
         rw [← coe_mapRingHom, hG]
-        exact Q.2.2)
+        exact Q.property.2)
   have hirr' : Irreducible (fracPoly v G) :=
     (hm.irreducible_iff_irreducible_map_fraction_map (K := F)).1 hirr
   refine ⟨⟨fracPoly v G, hm.map _, hirr'⟩, G, ?_, hG⟩
@@ -228,7 +228,7 @@ theorem map_residue_gauss_C {m n : ℤ} (h : m + 1 = n) (a : T.obj F n) (t : Fˣ
     have e := v.eq_zpow_mul_unitPart t ht r'
     set w : Fˣ := (v.unitPart t ht r' : Fˣ) with hw
     have hw0 : v.ord (w : F) = 0 :=
-      (v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht r').2
+      (v.mem_unitGroup_iff_ord_eq_zero _).1 (v.unitPart t ht r').property
     have hwO : v (w : F) ≤ 1 := (Valuation.le_one_iff_zero_le_ord v w.ne_zero).2 hw0.ge
     have huw : u.ord (RatFunc.C (w : F)) = 0 := by
       have hres : gaussRed v (C ⟨(w : F), hwO⟩) ≠ 0 := by
@@ -243,7 +243,7 @@ theorem map_residue_gauss_C {m n : ℤ} (h : m + 1 = n) (a : T.obj F n) (t : Fˣ
         have hϖ0 := coe_uniformizer_ne_zero hϖ
         have hb0 : (b : F) ≠ 0 := fun h ↦ w.ne_zero (by rw [hb', h, mul_zero])
         rw [hb', Valuation.ord_mul v (v.ne_zero_iff.2 hϖ0) (v.ne_zero_iff.2 hb0), hϖ] at hw0
-        have := (Valuation.le_one_iff_zero_le_ord v hb0).1 b.2
+        have := (Valuation.le_one_iff_zero_le_ord v hb0).1 b.property
         omega
       have h1 := hu.ord_ev_eq_zero hres
       rwa [gaussEv_C] at h1
@@ -408,9 +408,9 @@ theorem pointBoundary_residue_of_meets (hB : T.B4) (Pm : MonicIrreducible F)
 `Pm`. A class of `F[T]/P` in the kernel of `∂_Q^{ϖ,P}` has no residue at the point `Q` of the
 divisor of `P`. -/
 theorem residue_eq_zero_of_pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreducible F}
-    {P : v.valuationSubring[X]} (hP : fracPoly v P = Pm.1) (hprim : resPoly v P ≠ 0)
-    {R : (IsLocalRing.ResidueField v.valuationSubring)[X]} (hPQ : resPoly v P = Q.1 * R)
-    (hQR : ¬ Q.1 ∣ R) {w : Valuation (IsLocalRing.ResidueField Pm.valuation.valuationSubring) ℤᵐ⁰}
+    {P : v.valuationSubring[X]} (hP : fracPoly v P = Pm.val) (hprim : resPoly v P ≠ 0)
+    {R : (IsLocalRing.ResidueField v.valuationSubring)[X]} (hPQ : resPoly v P = Q.val * R)
+    (hQR : ¬ Q.val ∣ R) {w : Valuation (IsLocalRing.ResidueField Pm.valuation.valuationSubring) ℤᵐ⁰}
     {ιw : IsLocalRing.ResidueField w.valuationSubring →+*
       IsLocalRing.ResidueField Q.valuation.valuationSubring}
     (hw : IsLift (pointEv v Pm) (pointRed v Q) (C ϖ) w ιw)
@@ -430,9 +430,9 @@ theorem residue_eq_zero_of_pointBoundary_eq_zero (hB : T.B4) {Pm : MonicIrreduci
 /-- **(B4) (ii)**: `∂_Q^{ϖ,P}` is onto if `Q` is a simple zero of the equation of `P` modulo
 `ϖ`. -/
 theorem pointBoundary_surjective (hB : T.B4) {Pm : MonicIrreducible F}
-    {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.1)
+    {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.val)
     (hprim : resPoly v P ≠ 0) {R : (IsLocalRing.ResidueField v.valuationSubring)[X]}
-    (hPQ : resPoly v P = Q.1 * R) (hQR : ¬ Q.1 ∣ R) :
+    (hPQ : resPoly v P = Q.val * R) (hQR : ¬ Q.val ∣ R) :
     Function.Surjective (T.pointBoundary hϖ hu Q h₁ h₂ hHA Pm) := by
   intro z
   obtain ⟨w, ιw, hw⟩ := exists_isLift_point hϖ hP hprim hPQ hQR
@@ -543,7 +543,7 @@ theorem exists_forall_residue_eq_of_meets (hB : T.B4)
     (IsLocalRing.ResidueField v.valuationSubring) ↦ exists_point_over hϖ Q'
   have hprim : ∀ Q', resPoly v (G Q') ≠ 0 := fun Q' ↦ by
     rw [hG]
-    exact Q'.2.2.ne_zero
+    exact Q'.property.2.ne_zero
   -- the points `L Q'` meet the special fibre at `Q'` only
   have hmeets : ∀ Q' Q'', Meets Q' (L Q'') → Q' = Q'' := fun Q' Q'' hm ↦ by
     rw [meets_iff hϖ (hL Q'') (hprim Q''), hG] at hm
@@ -555,7 +555,7 @@ theorem exists_forall_residue_eq_of_meets (hB : T.B4)
   have hfin : {Q' | δ Q' ≠ 0}.Finite :=
     T.finite_setOf_residue_ne_pointBoundarySum hϖ hu h₁ h₂ hHA hB z r
   choose y hy using fun Q' ↦ T.pointBoundary_surjective hϖ hu Q' h₁ h₂ hHA hB (hL Q') (hprim Q')
-    (R := 1) (by rw [hG, mul_one]) (fun hd ↦ Q'.2.2.not_isUnit (isUnit_of_dvd_one hd)) (δ Q')
+    (R := 1) (by rw [hG, mul_one]) (fun hd ↦ Q'.property.2.not_isUnit (isUnit_of_dvd_one hd)) (δ Q')
   set r' := r + ∑ Q' ∈ hfin.toFinset, DFinsupp.single (L Q') (y Q') with hr'
   have h' : ∀ Q'', T.residue Q''.valuation Q''.unit Q''.ord_unit h₂ z =
       T.pointBoundarySum hϖ hu Q'' h₁ h₂ hHA r' := by

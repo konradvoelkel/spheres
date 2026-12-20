@@ -67,7 +67,7 @@ instance : (affinePointIdeal Q).IsPrime := RingHom.ker_isPrime _
 
 /-- A polynomial `a ∈ O[T]` lies in the prime of `Q` if and only if `Q` divides its reduction. -/
 theorem mem_affinePointIdeal_iff (a : v.valuationSubring[X]) :
-    a ∈ affinePointIdeal Q ↔ Q.1 ∣ resPoly v a :=
+    a ∈ affinePointIdeal Q ↔ Q.val ∣ resPoly v a :=
   Q.residueHom_eq_zero_iff _
 
 include hϖ
@@ -109,10 +109,10 @@ omit hϖ [IsDomain A] [IsFractionRing A (RatFunc F)] in
 include hev in
 /-- An element of `A` is a fraction `a / s` with `s ∉ q`. -/
 theorem exists_fraction_affine (x : A) : ∃ (a s : v.valuationSubring[X]), resPoly v s ≠ 0 ∧
-    ¬ Q.1 ∣ resPoly v s ∧ x * algebraMap _ A s = algebraMap _ A a ∧
+    ¬ Q.val ∣ resPoly v s ∧ x * algebraMap _ A s = algebraMap _ A a ∧
     algebraMap A (RatFunc F) x * gaussEv v s = gaussEv v a := by
   obtain ⟨⟨a, s⟩, h⟩ := IsLocalization.surj (affinePointIdeal Q).primeCompl x
-  have hs : ¬ Q.1 ∣ resPoly v s.1 := fun hd ↦ s.2 ((mem_affinePointIdeal_iff Q _).2 hd)
+  have hs : ¬ Q.val ∣ resPoly v s.val := fun hd ↦ s.property ((mem_affinePointIdeal_iff Q _).2 hd)
   refine ⟨a, s, fun h0 ↦ hs (by rw [h0]; exact dvd_zero _), hs, h, ?_⟩
   have h' := congrArg (algebraMap A (RatFunc F)) h
   rwa [map_mul, hev, hev] at h'
@@ -171,7 +171,7 @@ theorem isPrime_span_uniformizer :
 
 omit hϖ [IsDomain A] [Algebra A (RatFunc F)] [IsFractionRing A (RatFunc F)] in
 /-- A polynomial outside `q` is a unit of `A`. -/
-theorem isUnit_algebraMap_of_not_dvd {s : v.valuationSubring[X]} (hs : ¬ Q.1 ∣ resPoly v s) :
+theorem isUnit_algebraMap_of_not_dvd {s : v.valuationSubring[X]} (hs : ¬ Q.val ∣ resPoly v s) :
     IsUnit (algebraMap v.valuationSubring[X] A s) :=
   IsLocalization.map_units (M := (affinePointIdeal Q).primeCompl) A
     ⟨s, fun h ↦ hs ((mem_affinePointIdeal_iff Q _).1 h)⟩
@@ -182,7 +182,7 @@ include hu hev in
 theorem gauss_valuation_algebraMap (x : A) : u (algebraMap A (RatFunc F) x) ≤ 1 ∧
     (u (algebraMap A (RatFunc F) x) < 1 ↔
       x ∈ Ideal.span {algebraMap v.valuationSubring[X] A (C ϖ)}) := by
-  have key : ∀ x : A, ∃ a s : v.valuationSubring[X], ¬ Q.1 ∣ resPoly v s ∧
+  have key : ∀ x : A, ∃ a s : v.valuationSubring[X], ¬ Q.val ∣ resPoly v s ∧
       x * algebraMap _ A s = algebraMap _ A a ∧
       u (algebraMap A (RatFunc F) x) = u (gaussEv v a) := fun x ↦ by
     obtain ⟨a, s, hs, hs', h1, h2⟩ := exists_fraction_affine Q A hev x
@@ -351,8 +351,9 @@ theorem exists_heightOnePoint_of_meets {Pm : MonicIrreducible F} (h : Meets Q Pm
     rw [h] at hlt
     change Pm'.valuation (algebraMap F[X] (RatFunc F) (fracPoly v P)) < 1 at hlt
     rw [Pm'.valuation_algebraMap_lt_one_iff, hP] at hlt
-    exact (Pm'.2.2.prime.dvd_or_dvd hlt).resolve_left fun h' ↦
-      Pm'.2.2.not_isUnit (isUnit_of_dvd_unit h' (isUnit_C.2 (leading_ne_zero hP hprim).isUnit))
+    exact (Pm'.property.2.prime.dvd_or_dvd hlt).resolve_left fun h' ↦
+      Pm'.property.2.not_isUnit
+        (isUnit_of_dvd_unit h' (isUnit_C.2 (leading_ne_zero hP hprim).isUnit))
 
 /-! #### The condition on the divisor -/
 
@@ -365,9 +366,9 @@ theorem exists_resPoly_eq_mul_of_unramified (y : HeightOnePoint A)
     (hmax : maximalIdeal (A ⧸ y.asIdeal) =
       Ideal.span {Ideal.Quotient.mk y.asIdeal (algebraMap v.valuationSubring[X] A (C ϖ))})
     {Pm : MonicIrreducible F} (hy : y.valuation (RatFunc F) = Pm.valuation)
-    {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.1)
-    (hprim : resPoly v P ≠ 0) (hd : Q.1 ∣ resPoly v P) :
-    ∃ R, resPoly v P = Q.1 * R ∧ ¬ Q.1 ∣ R := by
+    {P : v.valuationSubring[X]} {c : F} (hP : fracPoly v P = C c * Pm.val)
+    (hprim : resPoly v P ≠ 0) (hd : Q.val ∣ resPoly v P) :
+    ∃ R, resPoly v P = Q.val * R ∧ ¬ Q.val ∣ R := by
   obtain ⟨R, hR⟩ := hd
   refine ⟨R, hR, fun hQR ↦ ?_⟩
   obtain ⟨G, -, hG⟩ := exists_monic_lift Q
@@ -404,7 +405,7 @@ theorem exists_resPoly_eq_mul_of_unramified (y : HeightOnePoint A)
   simp only [map_sub, map_mul, resPoly_C_uniformizer hϖ, zero_mul, sub_zero, hG, hR] at hred
   have hs'0 : resPoly v s' ≠ 0 := fun h ↦ hs' (by rw [h]; exact dvd_zero _)
   have h3 : resPoly v s = R * resPoly v d := by
-    refine mul_left_cancel₀ Q.2.2.ne_zero (mul_right_cancel₀ hs'0 ?_)
+    refine mul_left_cancel₀ Q.property.2.ne_zero (mul_right_cancel₀ hs'0 ?_)
     rw [hred]
     ring
   exact hs (h3 ▸ hQR.mul_right _)
@@ -419,55 +420,55 @@ omit hϖ Q [Algebra v.valuationSubring[X] A] [IsLocalization.AtPrime A (affinePo
 /-- The residues at the points of the generic fibre that a class of `⊕_{y ≠ y₀} H¹_y` asks
 for. -/
 theorem exists_residues_away (y₀ : HeightOnePoint A) {m n : ℤ} (h₁ : m + 1 = n)
-    (α : Π₀ y : {y : HeightOnePoint A // y ≠ y₀}, T.H1 (RatFunc F) y.1 n) :
+    (α : Π₀ y : {y : HeightOnePoint A // y ≠ y₀}, T.H1 (RatFunc F) y.val n) :
     ∃ r : Π₀ P : MonicIrreducible F,
         T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m,
       ∀ (x : T.obj (RatFunc F) n) (y : {y : HeightOnePoint A // y ≠ y₀})
-        (P : MonicIrreducible F), y.1.valuation (RatFunc F) = P.valuation →
+        (P : MonicIrreducible F), y.val.valuation (RatFunc F) = P.valuation →
         T.residue P.valuation P.unit P.ord_unit h₁ x = r P →
         T.residueSumAway (RatFunc F) y₀ n x y = α y := by
   classical
   -- a representative in `M_n(F(T))` of the class at each point
   set β : {y : HeightOnePoint A // y ≠ y₀} → T.obj (RatFunc F) n := fun y ↦
-    (show T.obj (RatFunc F) n ⧸ T.unramified (y.1.valuation (RatFunc F)) n from α y).out with hβ
+    (show T.obj (RatFunc F) n ⧸ T.unramified (y.val.valuation (RatFunc F)) n from α y).out with hβ
   have hβ' : ∀ y : {y : HeightOnePoint A // y ≠ y₀},
-      (QuotientAddGroup.mk (β y) : T.H1 (RatFunc F) y.1 n) = α y := fun y ↦
+      (QuotientAddGroup.mk (β y) : T.H1 (RatFunc F) y.val n) = α y := fun y ↦
     Quotient.out_eq _
   have hval : ∀ y y' : {y : HeightOnePoint A // y ≠ y₀},
-      y.1.valuation (RatFunc F) = y'.1.valuation (RatFunc F) → y = y' := fun y y' h ↦
+      y.val.valuation (RatFunc F) = y'.val.valuation (RatFunc F) → y = y' := fun y y' h ↦
     Subtype.ext (HeightOnePoint.eq_of_valuation_eq A h)
   set f : (P : MonicIrreducible F) →
       T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m := fun P ↦
-    if h : ∃ y : {y : HeightOnePoint A // y ≠ y₀}, y.1.valuation (RatFunc F) = P.valuation then
+    if h : ∃ y : {y : HeightOnePoint A // y ≠ y₀}, y.val.valuation (RatFunc F) = P.valuation then
       T.residue P.valuation P.unit P.ord_unit h₁ (β h.choose)
     else 0 with hf
   have hfy : ∀ (y : {y : HeightOnePoint A // y ≠ y₀}) (P : MonicIrreducible F),
-      y.1.valuation (RatFunc F) = P.valuation →
+      y.val.valuation (RatFunc F) = P.valuation →
       f P = T.residue P.valuation P.unit P.ord_unit h₁ (β y) := fun y P h ↦ by
     have hex : ∃ y : {y : HeightOnePoint A // y ≠ y₀},
-        y.1.valuation (RatFunc F) = P.valuation := ⟨y, h⟩
+        y.val.valuation (RatFunc F) = P.valuation := ⟨y, h⟩
     refine (dite_eq_left hex).trans ?_
     rw [hval hex.choose y (hex.choose_spec.trans h.symm)]
   have hfin : {P : MonicIrreducible F | f P ≠ 0}.Finite := by
     have h1 : ∀ y : {y : HeightOnePoint A // y ≠ y₀},
-        {P : MonicIrreducible F | y.1.valuation (RatFunc F) = P.valuation}.Finite := fun y ↦
+        {P : MonicIrreducible F | y.val.valuation (RatFunc F) = P.valuation}.Finite := fun y ↦
       Set.Subsingleton.finite fun P hP P' hP' ↦
         MonicIrreducible.valuation_injective (hP.symm.trans hP')
     refine (α.support.finite_toSet.biUnion fun y _ ↦ h1 y).subset fun P hP ↦ ?_
     by_cases hex : ∃ y : {y : HeightOnePoint A // y ≠ y₀},
-        y.1.valuation (RatFunc F) = P.valuation
+        y.val.valuation (RatFunc F) = P.valuation
     swap
     · exact absurd (dite_eq_right hex) hP
     obtain ⟨y, hy⟩ := hex
     refine Set.mem_biUnion (x := y) (DFinsupp.mem_support_iff.2 fun h0 ↦ hP ?_) hy
-    have hb : β y ∈ T.unramified (y.1.valuation (RatFunc F)) n :=
+    have hb : β y ∈ T.unramified (y.val.valuation (RatFunc F)) n :=
       (QuotientAddGroup.eq_zero_iff (β y)).1 ((hβ' y).trans h0)
     rw [hy, T.unramified_eq_ker _ P.unit P.ord_unit h₁, AddMonoidHom.mem_ker] at hb
     rw [hfy y P hy, hb]
   obtain ⟨r, hr⟩ := DFinsupp.exists_coe_eq f hfin
   refine ⟨r, fun x y P hy hx ↦ ?_⟩
   rw [hr] at hx
-  have hmem : x - β y ∈ T.unramified (y.1.valuation (RatFunc F)) n := by
+  have hmem : x - β y ∈ T.unramified (y.val.valuation (RatFunc F)) n := by
     rw [hy, T.unramified_eq_ker _ P.unit P.ord_unit h₁, AddMonoidHom.mem_ker, map_sub, hx,
       hfy y P hy, sub_self]
   rw [residueSumAway_apply, ← hβ' y, QuotientAddGroup.eq, neg_add_eq_sub]
@@ -488,11 +489,11 @@ theorem affineLine_surjective_residueSumAway_gauss (hHA : T.HA) (y₀ : HeightOn
     r.support.finite_toSet.subset fun P hP ↦ DFinsupp.mem_support_iff.2 hP
   obtain ⟨x, hx⟩ := hHA.surjective F h₁ (fun P ↦ r P) hfin
   refine ⟨x, DFinsupp.ext fun y ↦ ?_⟩
-  rcases valuation_of_heightOnePoint hϖ hu Q A hev y.1 with ⟨-, hy⟩ | ⟨-, P, -, hy⟩
+  rcases valuation_of_heightOnePoint hϖ hu Q A hev y.val with ⟨-, hy⟩ | ⟨-, P, -, hy⟩
   swap
   · exact hr x y P hy (hx P)
   rcases valuation_of_heightOnePoint hϖ hu Q A hev y₀ with ⟨-, h0⟩ | ⟨h0, -⟩
-  · exact absurd (HeightOnePoint.eq_of_valuation_eq A (hy.trans h0.symm)) y.2
+  · exact absurd (HeightOnePoint.eq_of_valuation_eq A (hy.trans h0.symm)) y.property
   · exact absurd hy₀ h0
 
 include hev in
@@ -534,11 +535,11 @@ theorem affineLine_surjective_residueSumAway (hHA : T.HA) (hB : T.B4) (y₀ : He
     (r + DFinsupp.single P₀ y₁) (by
       rw [map_add, T.pointBoundarySum_single, hy₁, add_sub_cancel])
   refine ⟨x, DFinsupp.ext fun y ↦ ?_⟩
-  rcases valuation_of_heightOnePoint hϖ hu Q A hev y.1 with ⟨-, hy⟩ | ⟨-, P', hP', hy⟩
+  rcases valuation_of_heightOnePoint hϖ hu Q A hev y.val with ⟨-, hy⟩ | ⟨-, P', hP', hy⟩
   · obtain rfl : y = yg :=
       Subtype.ext (HeightOnePoint.eq_of_valuation_eq A (hy.trans hyG.symm))
-    have hxb : x - b ∈ T.unramified (yg.1.valuation (RatFunc F)) n := by
-      rw [show yg.1.valuation (RatFunc F) = u from hy,
+    have hxb : x - b ∈ T.unramified (yg.val.valuation (RatFunc F)) n := by
+      rw [show yg.val.valuation (RatFunc F) = u from hy,
         T.unramified_eq_ker _ hu.uniformizer hu.ord_uniformizer h₁, AddMonoidHom.mem_ker,
         map_sub, sub_eq_zero]
       exact T.map_injective_of_bijective ι ⟨ι.injective, hu.gauss_surjective⟩ m (hxu.trans hz)
@@ -547,7 +548,7 @@ theorem affineLine_surjective_residueSumAway (hHA : T.HA) (hB : T.B4) (y₀ : He
     have := neg_mem hxb
     rwa [neg_sub] at this
   · refine hr x y P' hy ?_
-    have hne : P' ≠ P₀ := fun h ↦ y.2 (HeightOnePoint.eq_of_valuation_eq A
+    have hne : P' ≠ P₀ := fun h ↦ y.property (HeightOnePoint.eq_of_valuation_eq A
       (hy.trans (h ▸ hv₀.symm)))
     rw [hx P' hP', DFinsupp.add_apply, DFinsupp.single_eq_of_ne hne, add_zero]
 

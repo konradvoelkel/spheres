@@ -55,7 +55,7 @@ variable {X : Type*} [TopologicalSpace X] [HSpace X] {N : Type*}
 
 /-- The pointwise product of two generalized loops at the unit of an H-space. -/
 def genLoopMul (f g : Ω^ N X HSpace.e) : Ω^ N X HSpace.e :=
-  ⟨HSpace.hmul.comp (f.1.prodMk g.1), fun y hy => by
+  ⟨HSpace.hmul.comp (f.val.prodMk g.val), fun y hy => by
     change HSpace.hmul (f y, g y) = HSpace.e
     rw [GenLoop.boundary f y hy, GenLoop.boundary g y hy, HSpace.hmul_e_e]⟩
 
@@ -97,7 +97,7 @@ theorem const_genLoopMul_homotopic (f : Ω^ N X HSpace.e) :
   ⟨{
     toFun := fun p => HSpace.eHmul (p.1, f p.2)
     continuous_toFun := HSpace.eHmul.continuous.comp
-      (continuous_fst.prodMk (f.1.continuous.comp continuous_snd))
+      (continuous_fst.prodMk (f.val.continuous.comp continuous_snd))
     map_zero_left := fun x => by
       change HSpace.eHmul (0, f x) = _
       rw [HSpace.eHmul.apply_zero]; rfl
@@ -114,7 +114,7 @@ theorem genLoopMul_const_homotopic (f : Ω^ N X HSpace.e) :
   ⟨{
     toFun := fun p => HSpace.hmulE (p.1, f p.2)
     continuous_toFun := HSpace.hmulE.continuous.comp
-      (continuous_fst.prodMk (f.1.continuous.comp continuous_snd))
+      (continuous_fst.prodMk (f.val.continuous.comp continuous_snd))
     map_zero_left := fun x => by
       change HSpace.hmulE (0, f x) = _
       rw [HSpace.hmulE.apply_zero]; rfl

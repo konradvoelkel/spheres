@@ -142,7 +142,7 @@ variable {X Y Z : Scheme.{u}}
 def sectionAt (η : MinimalPoint X) {y : X} (hy : IsDVRPoint X y) (h : (η : X) ⤳ y)
     (hne : (η : X) ≠ y) :
     S.sections X →+ S.unramified (generizationValuation hy h hne) where
-  toFun α := ⟨α.1 η, α.2 η y hy h hne⟩
+  toFun α := ⟨α.val η, α.property η y hy h hne⟩
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -182,7 +182,7 @@ def valueAt (y : X) (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) :
 
 /-- At a point of codimension zero the value of a section is its member at that point. -/
 theorem valueAt_of_coheight_eq_zero {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)
-    (h0 : Order.coheight y = 0) (α : S.sections X) : S.valueAt y hy α = α.1 ⟨y, h0⟩ := by
+    (h0 : Order.coheight y = 0) (α : S.sections X) : S.valueAt y hy α = α.val ⟨y, h0⟩ := by
   simp [valueAt, h0]
 
 /-- At a point with a discrete valuation ring the value of a section is its specialization there. -/
@@ -195,9 +195,9 @@ theorem valueAt_of_isDVRPoint {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint 
 fields. -/
 theorem map_residueFieldCongr_apply (α : S.sections Y) {a b : Y} (e : a = b)
     (ha : Order.coheight a = 0) (hb : Order.coheight b = 0) :
-    S.map (Y.residueFieldCongr e).hom.hom (α.1 ⟨a, ha⟩) = α.1 ⟨b, hb⟩ := by
+    S.map (Y.residueFieldCongr e).hom.hom (α.val ⟨a, ha⟩) = α.val ⟨b, hb⟩ := by
   subst e
-  exact S.toUnramifiedTheory.map_id_apply (α.1 ⟨a, ha⟩)
+  exact S.toUnramifiedTheory.map_id_apply (α.val ⟨a, ha⟩)
 
 /-- **The value at a point commutes with the restriction** along a morphism that keeps the points
 of codimension at most one. -/
@@ -223,7 +223,7 @@ theorem valueAt_sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f) (y : X)
       rw [S.valueAt_of_isDVRPoint hy' hd',
         S.specializeAtPoint_apply hd' ⟨f η, hf.minimal η hη⟩ hfs hne']
       exact S.specializationAt_map_residueFieldMap hd h hne f hd' hne'
-        (α.2 ⟨f η, hf.minimal η hη⟩ (f y) hd' hfs hne') _
+        (α.property ⟨f η, hf.minimal η hη⟩ (f y) hd' hfs hne') _
 
 end Value
 

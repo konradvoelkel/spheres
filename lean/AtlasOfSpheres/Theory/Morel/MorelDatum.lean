@@ -309,7 +309,7 @@ theorem exists_residue_eq_residue_C (x : (tAdic K).valuationSubring) :
     ∃ (c : K) (y : (tAdic K).valuationSubring), (y : RatFunc K) = RatFunc.C c ∧
       IsLocalRing.residue _ x = IsLocalRing.residue _ y := by
   set f : RatFunc K := (x : RatFunc K) with hf
-  have hd0 : f.denom.coeff 0 ≠ 0 := coeff_zero_denom_ne_zero x.2
+  have hd0 : f.denom.coeff 0 ≠ 0 := coeff_zero_denom_ne_zero x.property
   set c : K := f.num.coeff 0 / f.denom.coeff 0 with hc
   refine ⟨c, ⟨RatFunc.C c, (tAdic K).map_le_one_of_forall_ord_eq_zero _ (ord_tAdic_C K) c⟩, rfl, ?_⟩
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,

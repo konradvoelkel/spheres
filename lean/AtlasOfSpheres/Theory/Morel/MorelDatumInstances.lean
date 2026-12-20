@@ -140,7 +140,7 @@ theorem morelResidue_eq_zero_iff (x : MilnorWittK F) :
 /-- A unit of the valuation ring has order zero. -/
 theorem ord_coe_units_valuationSubring (u : v.valuationSubringˣ) :
     v.ord ((u : v.valuationSubring) : F) = 0 :=
-  v.ord_eq_zero_of_forall_le_one v.valuationSubring.subtype (fun x ↦ x.2) u
+  v.ord_eq_zero_of_forall_le_one v.valuationSubring.subtype (fun x ↦ x.property) u
 
 include ht in
 /-- On classes from the valuation ring, Serre's map is the reduction. -/
@@ -206,7 +206,7 @@ theorem exists_morelResidue_eq {m : ℤ}
       inferInstance) m y
   refine ⟨sym t * MilnorWittK.map v.valuationSubring.subtype z, ?_, ?_⟩
   · rw [add_comm]
-    exact mul_mem_degree (sym_mem_degree t) (map_mem_degree _ z.2)
+    exact mul_mem_degree (sym_mem_degree t) (map_mem_degree _ z.property)
   have hz' : MilnorWittK.map (IsLocalRing.residue v.valuationSubring) (z : MilnorWittK _) =
       (y : MilnorWittK _) := by rw [← coe_degreeMap, hz]
   have hres : milnorWittResidue v t ht (sym t * MilnorWittK.map v.valuationSubring.subtype z) =
@@ -259,7 +259,7 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
   map_comp g f n := degreeMap_comp g f n
   act {F _ n} a :=
     { toFun := fun x : degree F n ↦ (⟨form a * x, by
-        simpa using mul_mem_degree (form_mem_degree a) x.2⟩ : degree F n)
+        simpa using mul_mem_degree (form_mem_degree a) x.property⟩ : degree F n)
       map_zero' := Subtype.ext (mul_zero _)
       map_add' := fun _ _ ↦ Subtype.ext (mul_add _ _ _) }
   act_one x := Subtype.ext (by
@@ -277,7 +277,7 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
   bracket {F _ m n} h a :=
     { toFun := fun x : degree F m ↦ (⟨sym a * x, by
         rw [← h, add_comm]
-        exact mul_mem_degree (sym_mem_degree a) x.2⟩ : degree F n)
+        exact mul_mem_degree (sym_mem_degree a) x.property⟩ : degree F n)
       map_zero' := Subtype.ext (mul_zero _)
       map_add' := fun _ _ ↦ Subtype.ext (mul_add _ _ _) }
   map_bracket φ m n h a x := Subtype.ext (by
@@ -288,7 +288,7 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
         (⟨morelResidue v t ht x, by
           have e : m = n - 1 := by omega
           rw [e, morelResidue_apply]
-          exact twist_mem_degree (milnorWittResidue_mem_degree v t ht x.2)⟩ :
+          exact twist_mem_degree (milnorWittResidue_mem_degree v t ht x.property)⟩ :
           degree (IsLocalRing.ResidueField v.valuationSubring) m)
       map_zero' := Subtype.ext (map_zero (morelResidue v t ht))
       map_add' := fun _ _ ↦ Subtype.ext (map_add (morelResidue v t ht) _ _) }
@@ -303,7 +303,7 @@ def milnorWittResidueTheory : ResidueTheory.{u} where
     change sym a * (sym b * _) = -(form (-1) * (sym b * (sym a * _)))
     rw [← mul_assoc, sym_mul_sym_comm, eps, neg_mul, neg_mul, mul_assoc, mul_assoc])
   finite_residue_ne_zero v t ht hfin m n h x := by
-    obtain ⟨S, hS⟩ := exists_finset_milnorWittResidue_eq_zero (x : degree _ n).1
+    obtain ⟨S, hS⟩ := exists_finset_milnorWittResidue_eq_zero (x : degree _ n).val
     refine (S.finite_toSet.biUnion fun a _ ↦ hfin a).subset fun i hi ↦ ?_
     by_contra hc
     simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at hc
@@ -440,7 +440,7 @@ open MilnorK in
 def milnorResidueTheory : ResidueTheory.{u} where
   obj F _ n := AddCommGrpCat.of (milnorDegree F n)
   map φ n := AddCommGrpCat.Hom.hom (AddCommGrpCat.ofHom
-    { toFun := fun x ↦ ⟨MilnorK.map φ x, map_mem_milnorDegree φ x.2⟩
+    { toFun := fun x ↦ ⟨MilnorK.map φ x, map_mem_milnorDegree φ x.property⟩
       map_zero' := Subtype.ext (map_zero (MilnorK.map φ))
       map_add' := fun _ _ ↦ Subtype.ext (map_add (MilnorK.map φ) _ _) })
   map_id F _ n := AddMonoidHom.ext fun x ↦ Subtype.ext (by
@@ -458,7 +458,7 @@ def milnorResidueTheory : ResidueTheory.{u} where
   map_act _ _ _ _ := rfl
   bracket {F _ m n} h a :=
     { toFun := fun x : milnorDegree F m ↦
-        (⟨ofUnit a * x, ofUnit_mul_mem_milnorDegree a h x.2⟩ : milnorDegree F n)
+        (⟨ofUnit a * x, ofUnit_mul_mem_milnorDegree a h x.property⟩ : milnorDegree F n)
       map_zero' := Subtype.ext (mul_zero _)
       map_add' := fun _ _ ↦ Subtype.ext (mul_add _ _ _) }
   map_bracket φ m n h a x := Subtype.ext (by
@@ -467,19 +467,19 @@ def milnorResidueTheory : ResidueTheory.{u} where
   residue {F _} v t ht {m n} h :=
     { toFun := fun x : milnorDegree F n ↦
         (⟨(m.negOnePow : ℤ) • v.milnorResidue t ht x,
-          negOnePow_smul_milnorResidue_mem v t ht h x.2⟩ :
+          negOnePow_smul_milnorResidue_mem v t ht h x.property⟩ :
           milnorDegree (IsLocalRing.ResidueField v.valuationSubring) m)
       map_zero' := Subtype.ext (by
         change (m.negOnePow : ℤ) • v.milnorResidue t ht 0 = 0
         rw [map_zero, smul_zero])
       map_add' := fun a b ↦ Subtype.ext (by
-        change (m.negOnePow : ℤ) • v.milnorResidue t ht (a.1 + b.1) =
-          (m.negOnePow : ℤ) • v.milnorResidue t ht a.1 +
-            (m.negOnePow : ℤ) • v.milnorResidue t ht b.1
+        change (m.negOnePow : ℤ) • v.milnorResidue t ht (a.val + b.val) =
+          (m.negOnePow : ℤ) • v.milnorResidue t ht a.val +
+            (m.negOnePow : ℤ) • v.milnorResidue t ht b.val
         rw [map_add, smul_add]) }
   residue_surjective v t ht m n h y := by
     subst h
-    obtain ⟨x, hx, e⟩ := exists_negOnePow_smul_milnorResidue_eq v t ht y.2
+    obtain ⟨x, hx, e⟩ := exists_negOnePow_smul_milnorResidue_eq v t ht y.property
     exact ⟨⟨x, hx⟩, Subtype.ext e⟩
   bracket_mul h a b x := Subtype.ext (by
     change ofUnit (a * b) * _ = ofUnit a * _ + ofUnit b * _
@@ -489,7 +489,7 @@ def milnorResidueTheory : ResidueTheory.{u} where
     rw [← mul_assoc, ofUnit_mul_ofUnit_comm, neg_mul, mul_assoc])
   finite_residue_ne_zero v t ht hfin m n h x := by
     refine (MilnorK.finite_setOf_milnorResidue_ne_zero v t ht hfin
-      (x : milnorDegree _ n).1).subset fun i hi ↦ ?_
+      (x : milnorDegree _ n).val).subset fun i hi ↦ ?_
     intro h0
     refine hi (Subtype.ext ?_)
     change (m.negOnePow : ℤ) • (v i).milnorResidue (t i) (ht i) _ = 0
@@ -521,7 +521,7 @@ def milnorResidueTheory : ResidueTheory.{u} where
 theorem milnorResidueTheory_mem_unramified_iff {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     {n : ℕ} (α : MilnorK.degree F n) :
     (show milnorResidueTheory.obj F n from
-        (show milnorDegree F (n : ℤ) from ⟨α.1, α.2⟩)) ∈
+        (show milnorDegree F (n : ℤ) from ⟨α.val, α.property⟩)) ∈
       milnorResidueTheory.unramified v n ↔ α ∈ milnorUnramified v n := by
   refine forall_congr' fun t ↦ forall_congr' fun ht ↦ ?_
   refine Subtype.ext_iff.trans ?_
@@ -535,10 +535,10 @@ theorem coe_milnorResidueTheory_specialization {F : Type u} [Field F] (v : Valua
     (hα : α ∈ milnorUnramified v n) :
     Subtype.val (show milnorDegree (IsLocalRing.ResidueField v.valuationSubring) (n : ℤ) from
       milnorResidueTheory.specialization v t ht n
-        (show milnorDegree F (n : ℤ) from ⟨α.1, α.2⟩)) =
+        (show milnorDegree F (n : ℤ) from ⟨α.val, α.property⟩)) =
       v.milnorSpecialization t ht α := by
   change ((n : ℤ).negOnePow : ℤ) • v.milnorResidue t ht (MilnorK.ofUnit t * (α : MilnorK F)) = _
-  have hsp := v.milnorSpecialization_mem_degree t ht α.2
+  have hsp := v.milnorSpecialization_mem_degree t ht α.property
   have h : v.serreMap t ht (α : MilnorK F) =
       SerreAlgebra.C (v.milnorSpecialization t ht α) := by
     rw [← v.C_milnorSpecialization_add_C_milnorResidue_mul_X t ht, hα t ht, map_zero, zero_mul,

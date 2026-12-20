@@ -70,16 +70,16 @@ def restrictFlatKMWSm'Iso (h5 : milnorWittResidueTheory.{u}.B5 k) :
 `symbolToSections` with the groups in integer degrees. -/
 def milnorSymbolSection (X : Scheme.{u}) (m : ℕ) (a : MilnorK.degree Γ(X, ⊤) m) :
     (milnorSpecializationTheory.{u} m).sections X :=
-  ⟨fun η ↦ (show milnorDegree (X.residueField η) (m : ℤ) from (symbolToSections X m a).1 η),
+  ⟨fun η ↦ (show milnorDegree (X.residueField η) (m : ℤ) from (symbolToSections X m a).val η),
     fun η y hy h hne ↦ (milnorResidueTheory_mem_unramified_iff _ _).2
-      ((symbolToSections X m a).2 η y hy h hne)⟩
+      ((symbolToSections X m a).property η y hy h hne)⟩
 
 /-- **The value of a symbol is the symbol of the values**: on the classes of global units the
 value at a point of codimension at most one is the evaluation at the point. -/
 theorem valueAt_milnorSymbolSection {X : Scheme.{u}} {m : ℕ} (y : X)
     (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) (a : MilnorK.degree Γ(X, ⊤) m) :
     (show milnorDegree (X.residueField y) (m : ℤ) from
-      (milnorSpecializationTheory.{u} m).valueAt y hy (milnorSymbolSection X m a)).1 =
+      (milnorSpecializationTheory.{u} m).valueAt y hy (milnorSymbolSection X m a)).val =
       MilnorK.map (X.Γevaluation y).hom a := by
   by_cases h0 : Order.coheight y = 0
   · rw [SpecializationTheory.valueAt_of_coheight_eq_zero _ hy h0]
@@ -101,7 +101,7 @@ theorem valueAt_milnorSymbolSection {X : Scheme.{u}} {m : ℕ} (y : X)
       ((milnorSpecializationTheory.{u} m).sectionAt ⟨η, hη⟩ hy' h hne
         (milnorSymbolSection X m a)))).trans
     ((coe_milnorResidueTheory_specialization _ t ht _
-      ((symbolToSections X m a).2 ⟨η, hη⟩ y hy' h hne)).trans
+      ((symbolToSections X m a).property ⟨η, hη⟩ y hy' h hne)).trans
       (milnorSpecialization_map_of_forall_le_one _ _ hle t ht (a : MilnorK Γ(X, ⊤))))
   refine (congrArg (MilnorK.map (ResidueField.lift
     (SpecializationTheory.pointReduction hy' h hne))) hs).trans ?_
@@ -123,8 +123,8 @@ def milnorSheafIsoKM :
     have h0 : ∀ (F : Type u) [Field F],
         Subsingleton ((milnorSpecializationTheory.{u} (Int.negSucc m)).obj F) := fun F _ ↦
       ⟨fun a b ↦ Subtype.ext <|
-        (AddSubgroup.mem_bot.1 (show milnorDegree F (Int.negSucc m) from a).2).trans
-          (AddSubgroup.mem_bot.1 (show milnorDegree F (Int.negSucc m) from b).2).symm⟩
+        (AddSubgroup.mem_bot.1 (show milnorDegree F (Int.negSucc m) from a).property).trans
+          (AddSubgroup.mem_bot.1 (show milnorDegree F (Int.negSucc m) from b).property).symm⟩
     have hs : ∀ X : Scheme.{u}, Subsingleton
         ((milnorSpecializationTheory.{u} (Int.negSucc m)).toUnramifiedTheory.sections X) :=
       fun X ↦ ⟨fun a b ↦ Subtype.ext (funext fun _ ↦ (h0 _).elim _ _)⟩

@@ -82,25 +82,25 @@ theorem irreducible_map_ratFunc_C {p : F[X]} (hm : p.Monic) (hp : Irreducible p)
 
 /-- `T ↦ T` keeps the order at a point that stays irreducible. -/
 theorem ord_ratFuncMap (P : MonicIrreducible F) (R : MonicIrreducible E)
-    (h : R.1 = P.1.map φ) (f : RatFunc F) :
+    (h : R.val = P.val.map φ) (f : RatFunc F) :
     R.valuation.ord (ratFuncMap φ f) = P.valuation.ord f := by
   have key : ∀ a : F[X], a ≠ 0 → R.valuation.ord (algebraMap E[X] (RatFunc E) (a.map φ)) =
       P.valuation.ord (algebraMap F[X] (RatFunc F) a) := by
     intro a ha
-    obtain ⟨k, b, hb, rfl⟩ := WfDvdMonoid.max_power_factor ha P.2.2
-    have hcop : IsCoprime (P : F[X]) b := (P.2.2.coprime_iff_not_dvd).2 hb
+    obtain ⟨k, b, hb, rfl⟩ := WfDvdMonoid.max_power_factor ha P.property.2
+    have hcop : IsCoprime (P : F[X]) b := (P.property.2.coprime_iff_not_dvd).2 hb
     have hb' : ¬ (R : E[X]) ∣ b.map φ := fun hd ↦ by
       have := (hcop.map (mapRingHom φ)).isUnit_of_dvd' (x := (R : E[X]))
         (by rw [h, coe_mapRingHom]) (by rwa [coe_mapRingHom])
-      exact R.2.2.not_isUnit this
+      exact R.property.2.not_isUnit this
     have hb0 : b ≠ 0 := fun h0 ↦ hb (by rw [h0]; exact dvd_zero _)
     have hbm : b.map φ ≠ 0 := (Polynomial.map_ne_zero_iff φ.injective).2 hb0
-    have hP : algebraMap F[X] (RatFunc F) P.1 ≠ 0 := P.unit.ne_zero
-    have hR : algebraMap E[X] (RatFunc E) R.1 ≠ 0 := R.unit.ne_zero
+    have hP : algebraMap F[X] (RatFunc F) P.val ≠ 0 := P.unit.ne_zero
+    have hR : algebraMap E[X] (RatFunc E) R.val ≠ 0 := R.unit.ne_zero
     have hbF := RatFunc.algebraMap_ne_zero hb0
     have hbE := RatFunc.algebraMap_ne_zero hbm
-    have h1 : R.valuation.ord (algebraMap E[X] (RatFunc E) R.1) = 1 := R.ord_unit
-    have h2 : P.valuation.ord (algebraMap F[X] (RatFunc F) P.1) = 1 := P.ord_unit
+    have h1 : R.valuation.ord (algebraMap E[X] (RatFunc E) R.val) = 1 := R.ord_unit
+    have h2 : P.valuation.ord (algebraMap F[X] (RatFunc F) P.val) = 1 := P.ord_unit
     rw [Polynomial.map_mul, Polynomial.map_pow, ← h, map_mul, map_mul, map_pow, map_pow,
       Valuation.ord_mul _ (R.valuation.ne_zero_iff.2 (pow_ne_zero _ hR))
         (R.valuation.ne_zero_iff.2 hbE),
@@ -126,7 +126,7 @@ theorem ord_ratFuncMap (P : MonicIrreducible F) (R : MonicIrreducible E)
 /-- A monic irreducible polynomial over `F(S)` either comes from `F` or divides no polynomial
 over `F`. -/
 theorem exists_eq_map_or_not_dvd (R : MonicIrreducible (RatFunc F)) :
-    (∃ P : MonicIrreducible F, R.1 = P.1.map RatFunc.C) ∨
+    (∃ P : MonicIrreducible F, R.val = P.val.map RatFunc.C) ∨
       ∀ a : F[X], a ≠ 0 → ¬ (R : (RatFunc F)[X]) ∣ a.map RatFunc.C := by
   refine or_iff_not_imp_right.2 fun h ↦ ?_
   push Not at h
@@ -134,10 +134,10 @@ theorem exists_eq_map_or_not_dvd (R : MonicIrreducible (RatFunc F)) :
   induction a using WfDvdMonoid.induction_on_irreducible with
   | zero => exact absurd rfl ha
   | unit x hx =>
-    exact absurd (isUnit_of_dvd_unit hd (hx.map (mapRingHom RatFunc.C))) R.2.2.not_isUnit
+    exact absurd (isUnit_of_dvd_unit hd (hx.map (mapRingHom RatFunc.C))) R.property.2.not_isUnit
   | mul x p hx hp ih =>
     rw [Polynomial.map_mul] at hd
-    rcases R.2.2.prime.dvd_or_dvd hd with hd | hd
+    rcases R.property.2.prime.dvd_or_dvd hd with hd | hd
     · have hc : p.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hp.ne_zero
       have hm : (p * C p.leadingCoeff⁻¹).Monic := monic_mul_leadingCoeff_inv hp.ne_zero
       have hassoc : Associated p (p * C p.leadingCoeff⁻¹) :=
@@ -146,8 +146,8 @@ theorem exists_eq_map_or_not_dvd (R : MonicIrreducible (RatFunc F)) :
       refine ⟨⟨_, hm, hirr⟩, ?_⟩
       have hd' : (R : (RatFunc F)[X]) ∣ (p * C p.leadingCoeff⁻¹).map RatFunc.C :=
         hd.trans (_root_.map_dvd (mapRingHom RatFunc.C) hassoc.dvd)
-      exact eq_of_monic_of_associated R.2.1 (hm.map _)
-        (R.2.2.associated_of_dvd (irreducible_map_ratFunc_C hm hirr) hd')
+      exact eq_of_monic_of_associated R.property.1 (hm.map _)
+        (R.property.2.associated_of_dvd (irreducible_map_ratFunc_C hm hirr) hd')
     · exact ih hx hd
 
 /-- `T ↦ T` sends nonzero functions to units at a point that divides no polynomial over `F`. -/
@@ -167,7 +167,7 @@ theorem ord_ratFuncMap_eq_zero (R : MonicIrreducible E)
 /-- If `E ≃ F(S)` over `F` and the point `Q` stays irreducible over `E`, its residue field there
 embeds into `F(Q)(S)` over `F(Q)`. -/
 theorem exists_residueField_comp_eq_C (e : E ≃+* RatFunc F) (he : ∀ a, e (φ a) = RatFunc.C a)
-    (Q : MonicIrreducible F) (Q' : MonicIrreducible E) (hQ : Q'.1 = Q.1.map φ)
+    (Q : MonicIrreducible F) (Q' : MonicIrreducible E) (hQ : Q'.val = Q.val.map φ)
     (κQ : IsLocalRing.ResidueField Q.valuation.valuationSubring →+*
       IsLocalRing.ResidueField Q'.valuation.valuationSubring)
     (hκQ : ∀ f : F[X], κQ (Q.residueHom f) = Q'.residueHom (f.map φ)) :
@@ -205,7 +205,7 @@ variable (T : ResidueTheory.{u})
 
 /-- (B3) for `T ↦ T` between `F(T)` and `E(T)`, at a point that stays irreducible. -/
 theorem residue_ratFuncMap {F E : Type u} [Field F] [Field E] (φ : F →+* E)
-    (P : MonicIrreducible F) (R : MonicIrreducible E) (hPR : R.1 = P.1.map φ) (p : (RatFunc F)ˣ)
+    (P : MonicIrreducible F) (R : MonicIrreducible E) (hPR : R.val = P.val.map φ) (p : (RatFunc F)ˣ)
     (hp : P.valuation.ord (p : RatFunc F) = 1) (p' : (RatFunc E)ˣ)
     (hp' : R.valuation.ord (p' : RatFunc E) = 1) (hpp : (p' : RatFunc E) = ratFuncMap φ p)
     {m n : ℤ} (h : m + 1 = n) :
@@ -221,7 +221,7 @@ theorem residue_ratFuncMap {F E : Type u} [Field F] [Field E] (φ : F →+* E)
 
 /-- If the residues of `x` vanish away from `P`, they vanish over `F(S)` away from `P`. -/
 theorem residue_ratFuncMap_C_eq_zero {F : Type u} [Field F] {Pm : MonicIrreducible F}
-    {Pm' : MonicIrreducible (RatFunc F)} (hPm : Pm'.1 = Pm.1.map RatFunc.C) {m n : ℤ}
+    {Pm' : MonicIrreducible (RatFunc F)} (hPm : Pm'.val = Pm.val.map RatFunc.C) {m n : ℤ}
     (h : m + 1 = n) {x : T.obj (RatFunc F) n}
     (hx : ∀ P : MonicIrreducible F, P ≠ Pm → T.residue P.valuation P.unit P.ord_unit h x = 0)
     {R : MonicIrreducible (RatFunc F)} (hR : R ≠ Pm') :
@@ -229,7 +229,7 @@ theorem residue_ratFuncMap_C_eq_zero {F : Type u} [Field F] {Pm : MonicIrreducib
   rcases exists_eq_map_or_not_dvd R with ⟨P, hP⟩ | hR'
   · obtain ⟨κf, -, hB⟩ := T.residue_ratFuncMap RatFunc.C P R hP P.unit P.ord_unit R.unit
       R.ord_unit (by
-        change algebraMap _ _ R.1 = ratFuncMap _ (algebraMap _ _ P.1)
+        change algebraMap _ _ R.val = ratFuncMap _ (algebraMap _ _ P.val)
         rw [ratFuncMap_algebraMap, hP]) h
     rw [hB, hx P fun e ↦ hR (Subtype.ext (by rw [hP, hPm, e])), map_zero]
   · exact T.residue_map_eq_zero_of_trivial (ratFuncMap RatFunc.C) R.valuation
@@ -351,8 +351,8 @@ private theorem infinite_residueField :
 /-- A monic irreducible polynomial over `κ(v)` stays irreducible over `κ(v[S])`. -/
 private theorem irreducible_constantsResidue
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) :
-    Irreducible (Q.1.map (constantsResidue hu)) := by
-  have h := irreducible_map_ratFunc_C Q.2.1 Q.2.2
+    Irreducible (Q.val.map (constantsResidue hu)) := by
+  have h := irreducible_map_ratFunc_C Q.property.1 Q.property.2
   have e := (MulEquiv.irreducible_iff (mapEquiv (gaussEquiv hu).symm)).2 h
   rwa [mapEquiv_apply, Polynomial.map_map] at e
 
@@ -361,7 +361,7 @@ into those over `F(S)`. -/
 private theorem exists_gaussBoundary_map (hHA : T.HA) (hϖ : v.ord (ϖ : F) = 1)
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
     (Q' : MonicIrreducible (IsLocalRing.ResidueField u.valuationSubring))
-    (hQ : Q'.1 = Q.1.map (constantsResidue hu))
+    (hQ : Q'.val = Q.val.map (constantsResidue hu))
     {u₂ : Valuation (RatFunc (RatFunc F)) ℤᵐ⁰}
     {ι₂ : IsLocalRing.ResidueField u₂.valuationSubring →+*
       RatFunc (IsLocalRing.ResidueField u.valuationSubring)}
@@ -377,7 +377,7 @@ private theorem exists_gaussBoundary_map (hHA : T.HA) (hϖ : v.ord (ϖ : F) = 1)
           T.map κQ k (T.gaussBoundary v hu Q h₁ h₂ x) := by
   obtain ⟨κQ, hκQ, hBQ⟩ := T.residue_ratFuncMap (constantsResidue hu) Q Q' hQ Q.unit Q.ord_unit
     Q'.unit Q'.ord_unit (by
-      change algebraMap _ _ Q'.1 = ratFuncMap _ (algebraMap _ _ Q.1)
+      change algebraMap _ _ Q'.val = ratFuncMap _ (algebraMap _ _ Q.val)
       rw [ratFuncMap_algebraMap, hQ]) h₂
   obtain ⟨κu, hκu, hBu⟩ := T.residue_isLift_map hu hu₂ (hmax_gauss (v := v) hϖ) hfrac_gauss
     (ratFuncMap RatFunc.C) (mapRingHom (constantsLift hu))
@@ -415,11 +415,13 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
     set ϖ' := ρ ϖ with hϖ'
     set P' := P.map ρ with hP'def
     set Pm' : MonicIrreducible (RatFunc F) :=
-      ⟨Pm.1.map RatFunc.C, Pm.2.1.map _, irreducible_map_ratFunc_C Pm.2.1 Pm.2.2⟩ with hPm'
+      ⟨Pm.val.map RatFunc.C, Pm.property.1.map _,
+        irreducible_map_ratFunc_C Pm.property.1 Pm.property.2⟩ with hPm'
     set Q' : MonicIrreducible (IsLocalRing.ResidueField u.valuationSubring) :=
-      ⟨Q.1.map (constantsResidue hu), Q.2.1.map _, irreducible_constantsResidue hu Q⟩ with hQ'
+      ⟨Q.val.map (constantsResidue hu), Q.property.1.map _,
+        irreducible_constantsResidue hu Q⟩ with hQ'
     have hv' : u.ord (ϖ' : RatFunc F) = 1 := hu.ord_eq_one
-    have hfr : fracPoly u P' = C (RatFunc.C c) * Pm'.1 := by
+    have hfr : fracPoly u P' = C (RatFunc.C c) * Pm'.val := by
       rw [hP'def, fracPoly_constantsLift, hP, Polynomial.map_mul, Polynomial.map_C]
     have hprim' : resPoly u P' ≠ 0 := by
       rw [hP'def, resPoly_constantsLift]
@@ -433,9 +435,9 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
     refine hB4.boundary_eq_zero ϖ' P' Pm' _ hv' hfr hprim' u₂ ι₂ hu₂ Q' ?_ k m n h₁ h₂ _ hx'
     rw [hP'def, resPoly_constantsLift]
     exact fun hd ↦ hQP ((map_dvd_map' _).1 hd)
-  · have hPQ' : resPoly u P' = Q'.1 * R.map (constantsResidue hu) := by
+  · have hPQ' : resPoly u P' = Q'.val * R.map (constantsResidue hu) := by
       rw [hP'def, resPoly_constantsLift, hPQ, Polynomial.map_mul]
-    have hQR' : ¬ Q'.1 ∣ R.map (constantsResidue hu) := fun hd ↦ hQR ((map_dvd_map' _).1 hd)
+    have hQR' : ¬ Q'.val ∣ R.map (constantsResidue hu) := fun hd ↦ hQR ((map_dvd_map' _).1 hd)
     obtain ⟨w', ιw', hw'⟩ := exists_isLift_point (v := u) hv' hfr hprim' hPQ' hQR'
     have hψP : (gaussEv u P' : RatFunc (RatFunc F)) = ratFuncMap RatFunc.C p := by
       rw [hP'def, gaussEv_constantsLift, hpP]

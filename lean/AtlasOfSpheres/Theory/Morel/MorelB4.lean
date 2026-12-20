@@ -186,7 +186,7 @@ theorem ringHom_ext {M : Type*} [Field M]
     hx ((IsLocalRing.residue_eq_zero_iff _).2 (by rwa [Valuation.mem_maximalIdeal_iff]))
   have hx0 : (x : L) ≠ 0 := fun h0 ↦ hlt (by rw [h0, map_zero]; exact zero_lt_one)
   have hord : u.ord (x : L) = 0 :=
-    Valuation.ord_eq_zero_of_eq_one (le_antisymm x.2 (not_lt.1 hlt))
+    Valuation.ord_eq_zero_of_eq_one (le_antisymm x.property (not_lt.1 hlt))
   obtain ⟨a, b, ha, hb, e⟩ := h.exists_eq hmax hfrac hx0
   rw [hord, zpow_zero, one_mul] at e
   have e' : x * ⟨ev b, h.le_one b⟩ = ⟨ev a, h.le_one a⟩ := Subtype.ext
@@ -263,7 +263,7 @@ theorem exists_isLift_of_isFractionRing [IsDomain R] [IsNoetherianRing R] [Algeb
   have : IsDiscreteValuationRing A :=
     ((IsDiscreteValuationRing.TFAE A hfield).out 5 1).1 hprinc
   -- `red` extends to the localization
-  have hunit : ∀ s : M, IsUnit (red s) := fun s ↦ isUnit_iff_ne_zero.2 s.2
+  have hunit : ∀ s : M, IsUnit (red s) := fun s ↦ isUnit_iff_ne_zero.2 s.property
   let φ : A →+* K := IsLocalization.lift hunit
   have : IsLocalHom φ := ⟨fun y hy ↦ by
     obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective M y
@@ -429,7 +429,7 @@ theorem exists_fracPoly_eq (f : F[X]) : ∃ (a : v.valuationSubring[X]) (d : v.v
 omit hϖ in
 /-- A polynomial of degree less than that of `Pm` does not vanish in `F[T]/Pm`. -/
 theorem pointEv_ne_zero_of_natDegree_lt {Pm : MonicIrreducible F} {G : v.valuationSubring[X]}
-    (hG : G ≠ 0) (h : G.natDegree < Pm.1.natDegree) : pointEv v Pm G ≠ 0 := fun h0 ↦
+    (hG : G ≠ 0) (h : G.natDegree < Pm.val.natDegree) : pointEv v Pm G ≠ 0 := fun h0 ↦
   Pm.not_dvd_of_natDegree_lt ((map_ne_zero_iff _ (fracPoly_injective v)).2 hG)
     (natDegree_map_le.trans_lt h) ((Pm.residueHom_eq_zero_iff _).1 h0)
 
@@ -516,7 +516,7 @@ theorem IsLift.gauss_surjective {u : Valuation (RatFunc F) ℤᵐ⁰}
 section Point
 
 variable {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
-  (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0)
+  (hP : fracPoly v P = C c * Pm.val) (hprim : resPoly v P ≠ 0)
 
 include hP hprim
 
@@ -529,7 +529,7 @@ theorem leading_ne_zero : c ≠ 0 := fun h ↦ by
 
 omit hϖ in
 /-- `P` and `Pm` have the same degree. -/
-theorem natDegree_eq_of_fracPoly : P.natDegree = Pm.1.natDegree := by
+theorem natDegree_eq_of_fracPoly : P.natDegree = Pm.val.natDegree := by
   have := congrArg natDegree hP
   rwa [coe_mapRingHom, natDegree_map_eq_of_injective (IsFractionRing.injective _ F),
     natDegree_C_mul (leading_ne_zero hP hprim)] at this
@@ -550,9 +550,9 @@ theorem ord_gaussEv_primitive : Pm.valuation.ord (gaussEv v P) = 1 := by
   have h0 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) (C c)) = 0 := by
     rw [RatFunc.algebraMap_C]
     exact Valuation.ord_eq_zero_of_eq_one (Pm.valuation_C hc)
-  have h1 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) Pm.1) = 1 := Pm.ord_unit
+  have h1 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) Pm.val) = 1 := Pm.ord_unit
   rw [hP, map_mul, Valuation.ord_mul _ (Pm.valuation.ne_zero_iff.2 hC)
-    (Pm.valuation.ne_zero_iff.2 (show algebraMap F[X] (RatFunc F) Pm.1 ≠ 0 from Pm.unit.ne_zero)),
+    (Pm.valuation.ne_zero_iff.2 (show algebraMap F[X] (RatFunc F) Pm.val ≠ 0 from Pm.unit.ne_zero)),
     h0, h1, zero_add]
 
 /-- **The kernel of `O[T] → F[T]/P` is `(P)`.** -/
@@ -587,7 +587,7 @@ theorem hfrac_point (r : IsLocalRing.ResidueField Pm.valuation.valuationSubring)
 
 variable {Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)}
   {R : (IsLocalRing.ResidueField v.valuationSubring)[X]}
-  (hPQ : resPoly v P = Q.1 * R) (hQR : ¬ Q.1 ∣ R)
+  (hPQ : resPoly v P = Q.val * R) (hQR : ¬ Q.val ∣ R)
 
 include hPQ hQR
 
@@ -675,24 +675,24 @@ def gaussBoundary {ϖ : v.valuationSubring} {u : Valuation (RatFunc F) ℤᵐ⁰
 structure B4At : Prop where
   /-- (i): `∂_Q^{ϖ,P} = 0` if `Q` does not divide `P` mod `ϖ`. -/
   boundary_eq_zero : ∀ (ϖ : v.valuationSubring) (P : v.valuationSubring[X])
-    (Pm : MonicIrreducible F) (c : F), v.ord (ϖ : F) = 1 → fracPoly v P = C c * Pm.1 →
+    (Pm : MonicIrreducible F) (c : F), v.ord (ϖ : F) = 1 → fracPoly v P = C c * Pm.val →
     resPoly v P ≠ 0 → ∀ (u : Valuation (RatFunc F) ℤᵐ⁰)
     (ι : IsLocalRing.ResidueField u.valuationSubring →+*
       RatFunc (IsLocalRing.ResidueField v.valuationSubring))
     (hu : IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι)
-    (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)), ¬ Q.1 ∣ resPoly v P →
+    (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)), ¬ Q.val ∣ resPoly v P →
     ∀ (k m n : ℤ) (h₁ : m + 1 = n) (h₂ : k + 1 = m) (x : T.obj (RatFunc F) n),
     (∀ P' : MonicIrreducible F, P' ≠ Pm → T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) →
     T.gaussBoundary v hu Q h₁ h₂ x = 0
   /-- (ii): `∂_Q^{ϖ,P} = -⟨-R̄⟩ ∂_Q^ϖ` if `P = Q R` mod `ϖ` with `Q ∤ R`. -/
   boundary_eq_neg : ∀ (ϖ : v.valuationSubring) (P : v.valuationSubring[X])
-    (Pm : MonicIrreducible F) (c : F), v.ord (ϖ : F) = 1 → fracPoly v P = C c * Pm.1 →
+    (Pm : MonicIrreducible F) (c : F), v.ord (ϖ : F) = 1 → fracPoly v P = C c * Pm.val →
     resPoly v P ≠ 0 → ∀ (u : Valuation (RatFunc F) ℤᵐ⁰)
     (ι : IsLocalRing.ResidueField u.valuationSubring →+*
       RatFunc (IsLocalRing.ResidueField v.valuationSubring))
     (hu : IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι)
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
-    (R : (IsLocalRing.ResidueField v.valuationSubring)[X]), resPoly v P = Q.1 * R → ¬ Q.1 ∣ R →
+    (R : (IsLocalRing.ResidueField v.valuationSubring)[X]), resPoly v P = Q.val * R → ¬ Q.val ∣ R →
     ∀ (w : Valuation (IsLocalRing.ResidueField Pm.valuation.valuationSubring) ℤᵐ⁰)
     (ιw : IsLocalRing.ResidueField w.valuationSubring →+*
       IsLocalRing.ResidueField Q.valuation.valuationSubring)

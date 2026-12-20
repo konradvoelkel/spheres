@@ -545,9 +545,9 @@ private theorem e8Jacobiator_e7 (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ 
   obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
   obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
   obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
-  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
-  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
-  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.property)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.property)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.property)
   simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
   refine Subtype.ext (LinearMap.ext fun R => ?_)
   simp only [e7Algebra_coe_add, e7Algebra_coe_sub, e7Algebra_coe_zero,
@@ -604,9 +604,9 @@ private theorem e8Jacobiator_r (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R
   obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
   obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
   obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
-  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
-  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
-  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.property)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.property)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.property)
   simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
   have e₁ := k₁ P₃ Q₂
   have e₂ := k₁ P₂ Q₃
@@ -627,9 +627,9 @@ private theorem e8Jacobiator_s (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R
   obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
   obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
   obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
-  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
-  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
-  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.property)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.property)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.property)
   simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
   have e₁ := k₂ P₁ P₃
   have e₂ := k₃ P₂ P₁
@@ -647,9 +647,9 @@ private theorem e8Jacobiator_t (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R
   obtain ⟨Φ₁, P₁, Q₁, r₁, s₁, t₁⟩ := R₁
   obtain ⟨Φ₂, P₂, Q₂, r₂, s₂, t₂⟩ := R₂
   obtain ⟨Φ₃, P₃, Q₃, r₃, s₃, t₃⟩ := R₃
-  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.2)
-  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.2)
-  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.2)
+  obtain ⟨d₁, k₁⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₁.property)
+  obtain ⟨d₂, k₂⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₂.property)
+  obtain ⟨d₃, k₃⟩ := mem_e7Derivations.1 (e7Algebra_le_e7Derivations Φ₃.property)
   simp only [e8Jacobiator, e8Bracket, Prod.mk_add_mk]
   have e₁ := k₂ Q₁ Q₃
   have e₂ := k₃ Q₂ Q₁
