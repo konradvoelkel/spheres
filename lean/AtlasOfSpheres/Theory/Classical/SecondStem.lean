@@ -11,9 +11,8 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 
 The groups $\pi_{n+2}(S^n)$ for $n \geq 3$ and the stable stem $\pi^s_2$ are all isomorphic to
 $\pi_5(S^3)$, and $\pi_5(S^3)$ is $\mathbb{Z}/2$ or $0$. This file does not decide which: that
-$\pi_5(S^3) \neq 0$ (equivalently $\eta_3 \circ \eta_4 \neq 0$) is not proved in this repository.
-`CoverOfSphere.not_subsingleton_spherePi_three_five_of_isZero` reduces it to
-$H_6(S^3\langle 3 \rangle; \mathbb{F}_2) = 0$ for the $3$-connected cover of $S^3$.
+$\pi_5(S^3) \neq 0$ (equivalently $\eta_3 \circ \eta_4 \neq 0$) is
+`CoverProducts.not_subsingleton_spherePi_three_five`, and `SecondStemValue` puts the two together.
 
 * $\pi_5(S^3)$ is a quotient of $\pi_4(S^2) \cong \mathbb{Z}/2$: the suspension
   $E \colon \pi_4(S^2) \to \pi_5(S^3)$ is onto, because $2$ is even
@@ -31,8 +30,7 @@ $H_6(S^3\langle 3 \rangle; \mathbb{F}_2) = 0$ for the $3$-connected cover of $S^
 * `nonempty_stableStem_two_addEquiv`: $\pi^s_2 \cong \pi_5(S^3)$.
 * `singularCohomologyMap_eq_zero_of_span_sphericalProducts`: on a topological monoid with
   $\pi_3 = 0$ whose $H_4(-; \mathbb{F}_2)$ is spanned by products with spherical classes, every
-  map from $\mathbb{CP}^1$ is zero on $H^2(-; \mathbb{F}_2)$. This is the step of the proof of
-  $\pi_5(S^3) \neq 0$ that is done; what is missing is named there.
+  map from $\mathbb{CP}^1$ is zero on $H^2(-; \mathbb{F}_2)$.
 
 ## Generality
 

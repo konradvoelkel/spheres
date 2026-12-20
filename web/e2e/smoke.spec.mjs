@@ -1487,9 +1487,9 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   await expect(c).toHaveAttribute("aria-label", /; proved in Lean/);
   await expect(dd("Verification")).toContainText("proved in Lean");
   await expect(dd("Lean").locator("a")).toHaveAttribute("href", /#lean-toda_unstable_table-n2_i3$/);
-  // π₅(S³) = ℤ/2: not proved in Lean, no mark (π₄(S³) is proved since 2026-12-17)
-  await page.goto("/classical-unstable/#cell=3_5");
-  await expect(page.locator('#grid button.cell[aria-label^="i = 5, n = 3:"] .lean-mark')).toHaveCount(0);
+  // π₆(S³) = ℤ/12: not proved in Lean, no mark (π₄(S³) since 2026-12-17, π₅(S³) since 2026-12-20)
+  await page.goto("/classical-unstable/#cell=3_6");
+  await expect(page.locator('#grid button.cell[aria-label^="i = 6, n = 3:"] .lean-mark')).toHaveCount(0);
   await expect(dd("Verification")).not.toContainText("proved in Lean");
   // both kinds of proof can be filtered (Konrad, 2026-12-16)
   const inLean = page.locator("#grid .cell.lean");

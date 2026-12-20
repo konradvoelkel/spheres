@@ -165,14 +165,16 @@ theorem wangMap_eq_cubicalHomologyδ (j : cell C (m + 1 + 1)) (q : ℕ)
     change homologyMap ((normalizedCubicalChainComplex k).map (𝟙 _)) (q + (m + 1)) = 𝟙 _
     rw [CategoryTheory.Functor.map_id, homologyMap_id]
   rw [hid, ModuleCat.id_apply] at hnat
-  have hfac : MoorePathPullback.toPathFromLoopPair
-      (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd) =
-        (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel) ≫
-          TopTriple.innerToTotal.app T :=
-    TopPair.hom_ext_of_fst _ rfl
+  have hfac : homologyMap (TopPair.cubicalChainComplexMap k (MoorePathPullback.toPathFromLoopPair
+      (fun _ hd ↦ cellCube_of_mem_boundary hskel j hd))) (q + (m + 1 + 1)) =
+        homologyMap (TopPair.cubicalChainComplexMap k
+          (cellCubePathPullbackPairι b C (m + 1 + 1) j ≫ cellsToInner hskel)) (q + (m + 1 + 1)) ≫
+          homologyMap (TopPair.cubicalChainComplexMap k (TopTriple.innerToTotal.app T))
+            (q + (m + 1 + 1)) := by
+    rw [← homologyMap_comp, ← TopPair.cubicalChainComplexMap_comp]
+    exact congrArg (homologyMap · _) (congrArg _ (TopPair.hom_ext_of_fst _ rfl))
   rw [hnat, MoorePathPullback.wangMap, LinearMap.comp_apply, LinearMap.comp_apply,
     LinearEquiv.coe_toLinearMap, hfac]
-  erw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp]
   rfl
 
 /-- **The Wang map of a cell dies in the paths into the `(m + 2)`-skeleton**: it is the connecting
@@ -220,7 +222,7 @@ theorem mem_boundaryLoopProducts_of_isZero (q : ℕ)
   have hW := wangMap_mem_boundaryLoopProducts (fun j _ hd ↦ cellCube_of_mem_boundary hskel j hd) τ
     h₀ h₁ k j q u
   rw [wangMap_eq_cubicalHomologyδ k hskel τ h₀ h₁ j q u] at hW
-  erw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp] at hW
+  rw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.hom_comp] at hW
   exact hW
 
 /-- **The homology of the paths into the `(m + 2)`-skeleton (Serre).** Let `X` be a CW complex
@@ -301,10 +303,12 @@ of `K`: the path to the centre, followed by the radial paths of the cell. -/
 abbrev tau (c : cell (univ : Set K) (1 + 1 + 1)) : C(Fin (1 + 1 + 1) → I, MoorePath K) :=
   cellCubeRadialPaths centrePath c
 
+/-- The radial paths `tau` start at the pole. -/
 theorem source_tau (c : cell (univ : Set K) (1 + 1 + 1)) (d : Fin (1 + 1 + 1) → I) :
     (tau c d).source = j pole :=
   source_cellCubeRadialPaths centrePath c d
 
+/-- The radial paths `tau` end at the cube of the cell. -/
 theorem target_tau (c : cell (univ : Set K) (1 + 1 + 1)) (d : Fin (1 + 1 + 1) → I) :
     (tau c d).target = TauCeti.cellCube (univ : Set K) _ c d :=
   target_cellCubeRadialPaths centrePath c d

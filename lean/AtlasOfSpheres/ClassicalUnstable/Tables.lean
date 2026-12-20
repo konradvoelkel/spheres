@@ -318,7 +318,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n3_i5 :
     Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n3_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n3_i6  sha256:e426218a31375104
@@ -428,7 +428,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n4_i6 :
     Nonempty (Additive (SpherePi 4 6) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n4_i6
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n4_i7  sha256:4f35f65674984c94
@@ -528,7 +528,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n5_i7 :
     Nonempty (Additive (SpherePi 5 7) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n5_i7
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n5_i8  sha256:143b3450284b03b7
@@ -618,7 +618,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n6_i8 :
     Nonempty (Additive (SpherePi 6 8) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n6_i8
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n6_i9  sha256:1729d03958d9bb2c
@@ -698,7 +698,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n7_i9 :
     Nonempty (Additive (SpherePi 7 9) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n7_i9
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n8_i10  sha256:503aeaf667d2ac3e
@@ -708,7 +708,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n8_i10 :
     Nonempty (Additive (SpherePi 8 10) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_unstable_table.n8_i10
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n8_i11  sha256:403c5453dff3b659
@@ -778,7 +778,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n10_i12 :
     Nonempty (Additive (SpherePi 10 12) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i12
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i13  sha256:e2558ed2fbf40d22
@@ -968,7 +968,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n11_i13 :
     Nonempty (Additive (SpherePi 11 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i13
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i14  sha256:801086f80386a8e5
@@ -2808,7 +2808,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962
 theorem toda_1962_unstable_tables.n9_i11 :
     Nonempty (Additive (SpherePi 9 11) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by norm_num) rfl
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i11
 
 -- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i12  sha256:a59ca717b6d3af42

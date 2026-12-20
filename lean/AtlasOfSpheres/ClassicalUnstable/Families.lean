@@ -38,7 +38,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_ste
 theorem serre_stem_2 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 2) [NeZero (Int.toNat (n + 2))] :
     Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + 2))) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.spherePi_add_two (by omega) (by omega)
 -- ATLAS-STUB-END: serre_stem_2
 
 -- ATLAS-STUB-BEGIN: serre_stem_3_stable  sha256:ce7bae434e64114b

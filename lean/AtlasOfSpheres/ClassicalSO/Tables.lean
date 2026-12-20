@@ -742,7 +742,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n3_i5 :
     Nonempty (Additive (SOPi 3 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_three_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i5
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i6  sha256:6f6da84db5d73f97
@@ -796,7 +796,7 @@ Value: (Z/2)^2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n4_i5 :
     Nonempty (Additive (SOPi 4 5) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_four_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i5
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i6  sha256:e458aeb9f794809e
@@ -848,7 +848,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/ -/
 theorem kervaire_1960_so.n5_i5 :
     Nonempty (Additive (SOPi 5 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact soPi_five_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i5
 
 -- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i6  sha256:3817a6d5f99ec0d6

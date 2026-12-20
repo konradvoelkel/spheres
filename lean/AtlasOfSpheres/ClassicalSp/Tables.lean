@@ -182,7 +182,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/ -/
 theorem mimura_toda_1964_sp.n2_i5 :
     Nonempty (Additive (CompactSpPi 2 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spPi_two_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i5
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i6  sha256:01814adfa66dbb85

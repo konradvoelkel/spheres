@@ -4,6 +4,7 @@ import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.HopfSplitting
 import AtlasOfSpheres.Theory.Classical.FirstStem
 import AtlasOfSpheres.Theory.Classical.FreudenthalEven
+import AtlasOfSpheres.Theory.Classical.SecondStemValue
 import AtlasOfSpheres.Theory.Stable.BousfieldKan
 
 /-!
