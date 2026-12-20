@@ -80,7 +80,7 @@ Equivariant 62% → 99%, Realization 59% → 100%; long declarations 60 → 48; 
 changed; each lane's report and its next steps are `wave-3-lane-*-quality.md`, `quality-round-lane-g.md` and `wave-2-lane-k.md` in the notes folder); the plan for the superstructure is
 [`lean-superstructure.md`](lean-superstructure.md) (its first step S0/S1, the folders, runs after `v0.8.0`).
 
-Then merge, push, deploy and tag `v0.8.0`. What to fund after that (stability, R2; the lanes' next steps, R1) is Konrad's choice.
+Merged, pushed and released as `v0.8.0` on 2026-12-20. What to fund after that (stability, R2; the lanes' next steps, R1) is Konrad's choice.
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 

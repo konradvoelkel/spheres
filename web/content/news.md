@@ -18,6 +18,13 @@ What the first release will contain, counted on this build:
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
+## v0.8.0 — 20 December 2026, a preview
+
+In [Lean](/lean/), 157 statements are proved (130 in v0.7.0), among them $\pi_5(S^3)\neq 0$, which closes the second stem $\pi_{n+2}(S^n)$, and
+$\pi_1$ to $\pi_5$ of $G_2$. The Freudenthal rule and the realization rule of the quadrics are stated on their whole ranges. The Lean code was
+worked on by five sessions at once and then went through a quality round: nearly every declaration now says its mathematics in a sentence,
+and the next steps towards mathlib are planned (`research/lean-superstructure.md` in the repository).
+
 ## v0.7.0 — 18 December 2026, a preview
 
 Four new atlases, for the groups acting on spheres: [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/), [$\operatorname{Sp}(n)$](/sp/) and the [exceptional groups](/exceptional/). The atlas now checks its tables against long exact sequences. In [Lean](/lean/), 130 statements are proved, among them Freudenthal's suspension theorem and the first stem.

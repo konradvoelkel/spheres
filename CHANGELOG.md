@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — v0.8.0: 157 proofs in Lean, the Lean code in five lanes, a quality round
+
+- The release of what stands below down to `v0.7.0`; the entry for readers is on `/news/`. It is the state after waves 1–3 of
+  `research/lean-track-plan.md` and its quality round, before the superstructure of `research/lean-superstructure.md` is built.
+
 ## 2026-12-20 — Lean: a quality round in five lanes, and a plan for the superstructure
 
 No new proof: 157 as before, 3,455 statements. No statement changed.
