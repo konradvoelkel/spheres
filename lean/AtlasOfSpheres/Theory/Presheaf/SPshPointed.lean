@@ -55,6 +55,7 @@ def BasePoint.map {Y Z : Cᵒᵖ ⥤ SSet.{u}} (y : BasePoint Y) (φ : Y ⟶ Z) 
     exact (congrFun (congrArg (fun g : Y.obj V ⟶ Z.obj W ↦ (g.app (op ⦋0⦌) : _ → _))
       (φ.naturality f)) (y.pt V)).symm
 
+/-- Two base points are equal if they agree at every object. -/
 @[ext]
 lemma BasePoint.ext {Y : Cᵒᵖ ⥤ SSet.{u}} {y y' : BasePoint Y} (h : ∀ V, y.pt V = y'.pt V) :
     y = y' := by
@@ -67,6 +68,7 @@ variable (C) in
 def forget : (Cᵒᵖ ⥤ PointedSSet.{u}) ⥤ Cᵒᵖ ⥤ SSet.{u} :=
   (Functor.whiskeringRight _ _ _).obj (Under.forget _)
 
+/-- The forgetful functor from pointed simplicial presheaves preserves pullbacks. -/
 instance : PreservesLimitsOfShape WalkingCospan (forget C) := by
   unfold forget; infer_instance
 
@@ -85,6 +87,7 @@ def BasePoint.toPointed {Y : Cᵒᵖ ⥤ SSet.{u}} (y : BasePoint Y) : Cᵒᵖ �
   map_id V := by ext : 1; exact Y.map_id V
   map_comp f g := by ext : 1; exact Y.map_comp f g
 
+/-- The pointed presheaf of a base point of `Y` has underlying presheaf `Y`. -/
 lemma BasePoint.forget_toPointed {Y : Cᵒᵖ ⥤ SSet.{u}} (y : BasePoint Y) :
     (forget C).obj y.toPointed = Y := rfl
 
@@ -167,6 +170,7 @@ theorem isFibrant_pointedFibrantReplacement (X : Cᵒᵖ ⥤ PointedSSet.{u}) :
     F.IsFibrant ((forget C).obj (F.pointedFibrantReplacement X)) :=
   F.isFibrant_fibrantReplacement ((forget C).obj X)
 
+/-- The pointed fibrant replacement is fibrant. -/
 instance (X : Cᵒᵖ ⥤ PointedSSet.{u}) : F.PointedFibrant (F.pointedFibrantReplacement X) :=
   ⟨F.isFibrant_pointedFibrantReplacement X⟩
 
@@ -226,6 +230,7 @@ def pointedFibrantReplacementMap {X Y : Cᵒᵖ ⥤ PointedSSet.{u}} (f : X ⟶ 
     ext : 1
     exact (F.fibrantReplacement.map ((forget C).map f)).naturality g
 
+/-- The map to the pointed fibrant replacement is natural. -/
 lemma toPointedFibrantReplacement_naturality {X Y : Cᵒᵖ ⥤ PointedSSet.{u}} (f : X ⟶ Y) :
     F.toPointedFibrantReplacement X ≫ F.pointedFibrantReplacementMap f =
       f ≫ F.toPointedFibrantReplacement Y := by
@@ -236,6 +241,7 @@ lemma toPointedFibrantReplacement_naturality {X Y : Cᵒᵖ ⥤ PointedSSet.{u}}
     congrArg (fun t ↦ t.app V) (F.toFibrantReplacement.naturality ((forget C).map f)).symm
   exact h
 
+/-- The pointed fibrant replacement preserves identities. -/
 lemma pointedFibrantReplacementMap_id (X : Cᵒᵖ ⥤ PointedSSet.{u}) :
     F.pointedFibrantReplacementMap (𝟙 X) = 𝟙 _ := by
   ext V : 3
@@ -245,6 +251,7 @@ lemma pointedFibrantReplacementMap_id (X : Cᵒᵖ ⥤ PointedSSet.{u}) :
         (F.fibrantReplacement.map_id _))
   exact h
 
+/-- The pointed fibrant replacement preserves composition. -/
 lemma pointedFibrantReplacementMap_comp {X Y Z : Cᵒᵖ ⥤ PointedSSet.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
     F.pointedFibrantReplacementMap (f ≫ g) =

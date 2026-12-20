@@ -37,7 +37,7 @@ groups of iterated loop objects homotopy invariant.
 ## Generality
 
 Any small category `C`, pointed simplicial presheaves on it; constant `L`, any `E`. The last
-theorem needs a frame with `CotensorData` (the cotensor theorem), and `C` essentially small.
+result needs a frame with `CotensorData` (the cotensor theorem), and `C` essentially small.
 
 ## References
 

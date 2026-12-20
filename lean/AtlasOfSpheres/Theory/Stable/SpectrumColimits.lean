@@ -38,8 +38,10 @@ namespace MotSpectrumOn
 
 open SequentialSpectrum
 
+/-- Motivic spectra have small colimits, computed levelwise. -/
 instance : HasColimitsOfSize.{u, u} (MotSpectrumOn S) := ⟨fun _ _ ↦ inferInstance⟩
 
+/-- Evaluation at a level preserves colimits. -/
 instance (n : ℕ) : PreservesColimitsOfSize.{u, u} (ev (suspP1 S) n) := ⟨inferInstance⟩
 
 variable (S) in

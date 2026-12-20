@@ -192,14 +192,17 @@ end Seq
 after one suspension: the difference of their starts, plus one. -/
 def etaShift (s w : ℤ) : ℕ := stablePiStart s w - stablePiStart (s + 1) (w + 1) + 1
 
+/-- The start of the stable sequence moves by `etaShift` under `(s, w) ↦ (s + 1, w + 1)`. -/
 lemma stablePiStart_add_one (s w : ℤ) :
     stablePiStart s w + 1 = stablePiStart (s + 1) (w + 1) + etaShift s w := by
   unfold etaShift stablePiStart; omega
 
+/-- The simplicial degree at the start moves by `etaShift` under `(s, w) ↦ (s + 1, w + 1)`. -/
 lemma stablePiDegree_add_one (s w : ℤ) :
     stablePiDegree s w + 1 = stablePiDegree (s + 1) (w + 1) + etaShift s w := by
   unfold etaShift stablePiDegree stablePiStart; omega
 
+/-- The weight at the start moves by `etaShift` under `(s, w) ↦ (s + 1, w + 1)`. -/
 lemma stablePiWeight_add_two (s w : ℤ) :
     stablePiWeight s w + 2 = stablePiWeight (s + 1) (w + 1) + etaShift s w := by
   unfold etaShift stablePiWeight stablePiStart; omega
@@ -287,6 +290,7 @@ multiplication by the Hopf map only as far as `EtaMotivic.lean` says). -/
 def IsEtaPeriodic : ObjectProperty (SH S) :=
   fun Z ↦ ∀ s w : ℤ, IsIso ((stablePiEta s w).app Z)
 
+/-- Being `η`-periodic is invariant under isomorphism. -/
 instance : (IsEtaPeriodic (S := S)).IsClosedUnderIsomorphisms where
   of_iso e h s w :=
     have := h s w

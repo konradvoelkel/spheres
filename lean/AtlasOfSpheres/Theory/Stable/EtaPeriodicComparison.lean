@@ -440,11 +440,15 @@ def etaPeriodicWeight : ℤ := 1 - etaPeriodicStart m
 def etaPeriodicIndex (j : ℕ) : ℕ :=
   etaPeriodicStart m + j - stablePiStart (m + etaPeriodicWeight m + j) (etaPeriodicWeight m + j)
 
+/-- The start of the `j`-th stable sequence plus the place in it is the start of the `η`-periodic
+sequence plus `j`. -/
 lemma etaPeriodicIndex_start (j : ℕ) :
     stablePiStart (m + etaPeriodicWeight m + j) (etaPeriodicWeight m + j) +
       etaPeriodicIndex m j = etaPeriodicStart m + j := by
   unfold etaPeriodicIndex etaPeriodicWeight stablePiStart etaPeriodicStart; omega
 
+/-- The simplicial degree of the `j`-th stable sequence at the place of the `η`-periodic sequence is
+its degree plus `j`. -/
 lemma etaPeriodicIndex_degree (j : ℕ) :
     stablePiDegree (m + etaPeriodicWeight m + j) (etaPeriodicWeight m + j) +
       etaPeriodicIndex m j = etaPeriodicDegree m + j := by
@@ -452,6 +456,8 @@ lemma etaPeriodicIndex_degree (j : ℕ) :
     etaPeriodicStart
   omega
 
+/-- The weight of the `j`-th stable sequence at the place of the `η`-periodic sequence is `2j + 1`.
+-/
 lemma etaPeriodicIndex_weight (j : ℕ) :
     stablePiWeight (m + etaPeriodicWeight m + j) (etaPeriodicWeight m + j) +
       etaPeriodicIndex m j = 2 * j + 1 := by

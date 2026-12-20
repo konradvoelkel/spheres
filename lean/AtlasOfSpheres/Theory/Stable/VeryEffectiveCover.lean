@@ -48,8 +48,9 @@ def VeryCellIndex (S : Scheme.{u}) : Type u :=
 variable (S) in
 /-- The maps attached to build very effective spectra. -/
 def veryEffectiveCells : MorphismProperty (MotSpectrumOn S) :=
-  .ofHoms fun i : VeryCellIndex S ↦ (freeFunctor S i.1.level).map i.1.arrow.hom
+  .ofHoms fun i : VeryCellIndex S ↦ (freeFunctor S i.val.level).map i.val.arrow.hom
 
+/-- The small object argument applies to the very effective cells. -/
 instance : (veryEffectiveCells S).HasSmallObjectArgument.{u} := hasSmallObjectArgument_free _ _
 
 /-- The right lifting property against the very effective cells, level by level. -/

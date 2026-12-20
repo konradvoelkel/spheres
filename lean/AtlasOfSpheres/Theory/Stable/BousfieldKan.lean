@@ -91,16 +91,20 @@ noncomputable def join (f : AffineCombination R (AffineCombination R X)) :
     rw [h]
     exact f.sum_eq⟩
 
+/-- The map of affine combinations along the identity is the identity. -/
 theorem map_id (f : AffineCombination R X) : map id f = f :=
   AffineCombination.ext Finsupp.mapDomain_id
 
+/-- The map of affine combinations is functorial. -/
 theorem map_comp (g : X → Y) (h : Y → Z) (f : AffineCombination R X) :
     map (h ∘ g) f = map h (map g f) :=
   AffineCombination.ext Finsupp.mapDomain_comp
 
+/-- The map of affine combinations sends `1 x` to `1 (g x)`. -/
 theorem map_single (g : X → Y) (x : X) : map g (single x : AffineCombination R X) = single (g x) :=
   AffineCombination.ext Finsupp.mapDomain_single
 
+/-- Evaluation of combinations of combinations is natural. -/
 theorem join_map (g : X → Y) (f : AffineCombination R (AffineCombination R X)) :
     join (map (map g) f) = map g (join f) := by
   refine AffineCombination.ext ?_
@@ -108,6 +112,7 @@ theorem join_map (g : X → Y) (f : AffineCombination R (AffineCombination R X))
   rw [Finsupp.linearCombination_mapDomain]
   exact (Finsupp.apply_linearCombination R (Finsupp.lmapDomain R R g) val f.val).symm
 
+/-- Evaluation is associative: the two ways of evaluating a triple combination agree. -/
 theorem join_join (f : AffineCombination R (AffineCombination R (AffineCombination R X))) :
     join (map join f) = join (join f) := by
   refine AffineCombination.ext ?_
@@ -115,11 +120,13 @@ theorem join_join (f : AffineCombination R (AffineCombination R (AffineCombinati
   rw [Finsupp.linearCombination_mapDomain]
   exact (Finsupp.apply_linearCombination R (Finsupp.linearCombination R val) val f.val).symm
 
+/-- Evaluating `1 f` gives `f`. -/
 theorem join_single (f : AffineCombination R X) : join (single f) = f := by
   refine AffineCombination.ext ?_
   simp only [join, single]
   rw [Finsupp.linearCombination_single, one_smul]
 
+/-- Evaluating the combination of the `1 x` with the coefficients of `f` gives `f`. -/
 theorem join_map_single (f : AffineCombination R X) : join (map single f) = f := by
   refine AffineCombination.ext ?_
   simp only [join, map]
@@ -193,14 +200,17 @@ def augmentation : (k : ℕ) → (X ⟶ resolutionTerm T X k)
   | 0 => 𝟙 X
   | k + 1 => augmentation k ≫ T.η.app (resolutionTerm T X k)
 
+/-- The unit followed by the multiplication of a monad is the identity, after any map. -/
 theorem comp_η_μ {A Y : C} (a : A ⟶ T.obj Y) : (a ≫ T.η.app (T.obj Y)) ≫ T.μ.app Y = a :=
   (Category.assoc _ _ _).trans ((congrArg (a ≫ ·) (T.left_unit Y)).trans (Category.comp_id a))
 
+/-- The unit of a monad is natural, after any map. -/
 theorem comp_η_map {A Y Z : C} (a : A ⟶ Y) (g : Y ⟶ Z) :
     (a ≫ T.η.app Y) ≫ T.map g = (a ≫ g) ≫ T.η.app Z :=
   (Category.assoc _ _ _).trans ((congrArg (a ≫ ·) (T.η.naturality g).symm).trans
     (Category.assoc _ _ _).symm)
 
+/-- The augmentation is compatible with every coface. -/
 theorem augmentation_coface : ∀ (k : ℕ) (i : Fin (k + 1)),
     augmentation T X k ≫ coface T X k i = augmentation T X (k + 1)
   | 0, _ => rfl
@@ -211,6 +221,7 @@ theorem augmentation_coface : ∀ (k : ℕ) (i : Fin (k + 1)),
       exact (comp_η_map T (augmentation T X k) (coface T X k i)).trans
         (congrArg (· ≫ T.η.app _) (augmentation_coface k i))
 
+/-- The augmentation is compatible with every codegeneracy. -/
 theorem augmentation_codegeneracy : ∀ (k : ℕ) (i : Fin (k + 1)),
     augmentation T X (k + 2) ≫ codegeneracy T X k i = augmentation T X (k + 1)
   | 0, _ => comp_η_μ T (augmentation T X 1)

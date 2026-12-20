@@ -77,6 +77,8 @@ variable (S) in
 /-- The suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ`. -/
 def suspP1 : MotSpaceFtOn S ⥤ MotSpaceFtOn S := tensorLeft (circle S) ⋙ tensorRight (gm S)
 
+/-- The `ℙ¹`-suspension preserves colimits: objectwise it is the smash product with the values of
+`S¹` and `𝔾ₘ`. -/
 instance : PreservesColimitsOfSize.{u, u} (suspP1 S) where
   preservesColimitsOfShape {J _} := by
     refine preservesColimitsOfShape_of_evaluation (suspP1 S) J fun U ↦ ?_
@@ -178,6 +180,7 @@ abbrev piSequenceFunctor (N m w : ℕ) : MotSpectrumOn S ⥤ ℕ ⥤ (SmFtSite S
 abbrev stablePiFunctor (s w : ℤ) : MotSpectrumOn S ⥤ AbSheafOn S :=
   (homotopyData S).stablePiFunctor s w
 
+/-- The homotopy sheaf functor `π_{s,w}` at a spectrum is its homotopy sheaf. -/
 lemma stablePiFunctor_obj (E : MotSpectrumOn S) (s w : ℤ) :
     (stablePiFunctor s w).obj E = E.stablePi s w := rfl
 
@@ -187,6 +190,7 @@ sheaves `π_{s,w}`. -/
 abbrev piIsomorphisms : MorphismProperty (MotSpectrumOn S) :=
   (homotopyData S).piIsomorphisms
 
+/-- An isomorphism of spectra is a `π_{*,*}`-isomorphism. -/
 lemma piIsomorphisms_of_isIso {E F : MotSpectrumOn S} (f : E ⟶ F) [IsIso f] :
     piIsomorphisms S f :=
   (homotopyData S).piIsomorphisms_of_isIso f
@@ -204,12 +208,14 @@ variable (S) in
 data `homotopyData S`. -/
 def SH : Type (u + 1) := (homotopyData S).StableCategory
 
+/-- The category structure of `SH(S)`, that of the stable category of the homotopy data. -/
 instance : Category (SH S) := inferInstanceAs (Category (homotopyData S).StableCategory)
 
 variable (S) in
 /-- The localization functor from spectra to `SH(S)`. -/
 def toSH : MotSpectrumOn S ⥤ SH S := (homotopyData S).toStable
 
+/-- The functor to `SH(S)` is a localization at the `π_{*,*}`-isomorphisms. -/
 instance : (toSH S).IsLocalization (piIsomorphisms S) :=
   inferInstanceAs ((homotopyData S).toStable.IsLocalization (homotopyData S).piIsomorphisms)
 

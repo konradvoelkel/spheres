@@ -82,6 +82,7 @@ def freeShiftMap {Z Z' : C2Space} (φ : Z ⟶ Z') : freeShift Z ⟶ freeShift Z'
       (congrArg (((C2SPsh.toFreeShift.app (forget.obj Z')).app V).app (op ⦋0⦌))
         (PointedSSet.app_point (φ.app V) _)))
 
+/-- The restriction along `y(C₂/e) ⟶ *` is natural. -/
 lemma toFreeShift_naturality {Z Z' : C2Space} (φ : Z ⟶ Z') :
     toFreeShift Z ≫ freeShiftMap φ = φ ≫ toFreeShift Z' := by
   ext V : 3
@@ -110,6 +111,7 @@ theorem isFibrant_sigmaLoops {Z : C2Space} (hZ : C2SPsh.IsFibrant (forget.obj Z)
   SPshFrame.isFibrant_homotopyFiber C2SPsh.cotensorData (toFreeShift Z) hZ
     (isFibrant_freeShift hZ)
 
+/-- `Ω^σ Z` is fibrant when `Z` is. -/
 instance (Z : C2Space) [Z.IsFibrant] : (sigmaLoops Z).IsFibrant :=
   ⟨isFibrant_sigmaLoops (SPshFrame.PointedFibrant.out (F := C2SPsh.frame))⟩
 
@@ -118,6 +120,7 @@ the constant path at the base point. -/
 def sigmaLoopsLift {A Z : C2Space} (g : A ⟶ Z) (hg : g ≫ toFreeShift Z = 0) : A ⟶ sigmaLoops Z :=
   SPshFrame.homotopyFiberLift (toFreeShift Z) g hg
 
+/-- The lift to `Ω^σ Z`, followed by the projection, is the given map. -/
 @[reassoc]
 lemma sigmaLoopsLift_π {A Z : C2Space} (g : A ⟶ Z) (hg : g ≫ toFreeShift Z = 0) :
     sigmaLoopsLift g hg ≫ sigmaLoopsπ Z = g :=
@@ -127,6 +130,7 @@ lemma sigmaLoopsLift_π {A Z : C2Space} (g : A ⟶ Z) (hg : g ≫ toFreeShift Z 
 def sigmaLoopsMap {Z Z' : C2Space} (φ : Z ⟶ Z') : sigmaLoops Z ⟶ sigmaLoops Z' :=
   SPshFrame.homotopyFiberMap φ (freeShiftMap φ) (toFreeShift_naturality φ)
 
+/-- `Ω^σ` on maps commutes with the projections to the spaces. -/
 @[reassoc]
 lemma sigmaLoopsMap_π {Z Z' : C2Space} (φ : Z ⟶ Z') :
     sigmaLoopsMap φ ≫ sigmaLoopsπ Z' = sigmaLoopsπ Z ≫ φ :=
@@ -140,6 +144,7 @@ theorem isFibrant_loops {Z : C2Space} (hZ : C2SPsh.IsFibrant (forget.obj Z)) :
     C2SPsh.IsFibrant (forget.obj (loops.obj Z)) :=
   SPshFrame.isFibrant_loops C2SPsh.cotensorData Z hZ
 
+/-- `Ω Z` is fibrant when `Z` is. -/
 instance (Z : C2Space) [Z.IsFibrant] : (loops.obj Z).IsFibrant :=
   ⟨isFibrant_loops (SPshFrame.PointedFibrant.out (F := C2SPsh.frame))⟩
 

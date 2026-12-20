@@ -74,6 +74,7 @@ lemma comp_point_apply {A X : MotSpaceFtOn S} (g : A ⟶ point S) (h : point S �
     SSet.stdSimplex.objEquiv.injective (Subsingleton.elim _ _)
   exact (congrArg ((h.app U).right.app n) e).trans (PointedSSet.app_point (h.app U) n)
 
+/-- The base point of a motivic space at a simplex is the base point of its value. -/
 lemma undPt_apply (X : MotSpaceFtOn S) (U : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ)
     (x : Δ[0].obj n) : (X.undPt.app U).app n x = (X.obj U).point n :=
   PointedSSet.hom_app (X.obj U) n x
@@ -197,14 +198,19 @@ open SequentialSpectrum (Hom hom_ext)
 
 /-! ### The small object argument for spectra -/
 
+/-- Motivic spaces are locally small: the hom-sets embed into those of the underlying presheaves of
+simplicial sets. -/
 instance : LocallySmall.{u} (MotSpaceFtOn S) :=
   locallySmall_of_faithful ((Functor.whiskeringRight (SmFtSite S)ᵒᵖ _ _).obj
     PointedSSet.forgetBasepoint.{u})
 
+/-- Motivic spectra are locally small: a map of spectra is a sequence of maps of spaces. -/
 instance : LocallySmall.{u} (MotSpectrumOn S) where
   hom_small E F := small_of_injective (β := ∀ n, E.obj n ⟶ F.obj n) (f := Hom.app)
     fun _ _ h ↦ Hom.ext h
 
+/-- The free spectrum on a motivic space is presentable, since its right adjoint, evaluation at a
+level, is accessible. -/
 instance (n : ℕ) (X : MotSpaceFtOn S) : IsPresentable.{u} ((freeFunctor S n).obj X) := by
   obtain ⟨κ, _, _⟩ := Functor.IsAccessible.exists_cardinal (F := coyoneda.obj (op X))
   have : IsCardinalPresentable X κ := inferInstanceAs (Functor.IsCardinalAccessible _ κ)
@@ -229,6 +235,7 @@ def zeroSpectrum : MotSpectrumOn S where
   σ _ := (suspPt S).to _
 
 variable (S) in
+/-- The zero spectrum is a zero object. -/
 lemma isZero_zeroSpectrum : IsZero (zeroSpectrum S) where
   unique_to _ := ⟨⟨⟨{ app := fun _ ↦ (isZero_point S).to_ _
                       comm := fun _ ↦ (suspPt S).hom_ext _ _ }⟩,
@@ -246,6 +253,7 @@ def levelJ : MorphismProperty (MotSpectrumOn S) :=
     (freeFunctor S i.1.down).map
       (Arrow.mk ((SPsh.addBasepoint S).map (SPsh.genGm i.2.1 i.2.2).hom)).hom
 
+/-- The small object argument applies to the maps `F_n(j₊)`. -/
 instance : (levelJ S).HasSmallObjectArgument.{u} := hasSmallObjectArgument_free _ _
 
 /-- The right lifting property against `levelJ` is that of every level against `J₊`. -/
@@ -336,6 +344,7 @@ variable (S) in
 def effectiveCells : MorphismProperty (MotSpectrumOn S) :=
   .ofHoms fun i : CellIndex S ↦ (freeFunctor S i.level).map i.arrow.hom
 
+/-- The small object argument applies to the effective cells. -/
 instance : (effectiveCells S).HasSmallObjectArgument.{u} := hasSmallObjectArgument_free _ _
 
 /-- The right lifting property against the effective cells, level by level. -/
