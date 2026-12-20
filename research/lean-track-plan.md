@@ -390,6 +390,12 @@ Everything else is independent.
   **Third round of wave 3, 2026-12-20** (Konrad: "Go on, then merge, push and deploy"), each lane to its first good sub-milestone:
   lane C C3.2b; lane G Q_q as a local discrete space (then its values, if the round allows); lane K R3; lane L the completions in
   `SH(C₂)` (a design note, then its first step; K5 stays stopped); lane U E3b.
+  Done in the third round: C3.2b (the two-row exact sequence in homology, H_m(E) and twisted homology of a CW base, m ≥ d + 1; left:
+  low degrees S, an arbitrary base S–M, C3.3); Q_q a fibrant local discrete space (its values next, M–L in four pieces); R3 part one
+  (`Re` preserves binary products and the point; left of R3 the pointed realization and smash products, M); C2C.1 (homotopic maps of
+  `C₂`-spectra are equal in `SH(C₂)`; the estimate for completions in `SH(C₂)` corrected to 12–18 sessions, as stability needs
+  Freudenthal or Blakers–Massey for simplicial sets; a middle stop after C2C.4, 5–7 sessions; note `wave-3-lane-l-c2-completion.md`);
+  E3b (the smash product of representation spheres for any group; the C₂ files compared, not rewritten). All five lanes paused.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a

@@ -3,6 +3,21 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the third round of wave 3: the two-row sequence in homology, homotopies in SH(C₂)
+
+No new proof: 157 as before, 3,455 statements.
+
+- **The exact sequence of a fibration with two rows (C3.2b).** For a fibration over a CW complex whose fibre has homology in two
+  rows $d$ apart, $H_{m+1}(K; H_0F) \to H_{m-d}(K; H_dF) \to H_m(E) \to H_m(K; H_0F) \to H_{m-d-1}(K; H_dF)$ is exact for $m \ge d+1$,
+  with homology in local coefficients.
+- **$Q_q$ as a space (M3).** $Q_q$ is a fibrant local discrete motivic space, and the homotopy presheaves behind its groups are trivial.
+- **The Betti realization preserves products (R3).** $\mathrm{Re}(X \times Y) \cong \mathrm{Re}\,X \times \mathrm{Re}\,Y$ and
+  $\mathrm{Re}(*) \cong *$.
+- **Homotopies in $SH(C_2)$ (C2C.1).** Homotopic maps of $C_2$-spectra are equal in $SH(C_2)$; the cylinder is now shared with the
+  motivic side. A completion in $SH(C_2)$ needs stability (fibre sequences are cofibre sequences), which needs Freudenthal or
+  Blakers–Massey for simplicial sets.
+- **Representation spheres (E3b).** Their smash product for any group, with the $C_2$ case as an instance.
+
 ## 2026-12-20 — Lean: the second round of wave 3: the Serre spectral sequence, 𝔾ₘ^{∧q} as a quadric, homotopies in SH
 
 No new proof: 157 as before, 3,455 statements.
