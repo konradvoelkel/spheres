@@ -123,6 +123,7 @@ import AtlasOfSpheres.Theory.Motivic.GmSmashSheaf
 import AtlasOfSpheres.Theory.Motivic.GmSmashCompare
 import AtlasOfSpheres.Theory.Motivic.GmSmashLocalIso
 import AtlasOfSpheres.Theory.Motivic.GmSmashAffineLine
+import AtlasOfSpheres.Theory.Motivic.GmSmashSpace
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorSymbols
 import AtlasOfSpheres.Theory.MilnorWitt.CodimOnePoints
 import AtlasOfSpheres.Theory.MilnorWitt.SmFlatSite

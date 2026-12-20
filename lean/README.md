@@ -317,6 +317,7 @@ The completed classical spheres of Bousfield and Kan, motivic spectra, the compl
 | `GmSmashCompare.lean` | The comparison map `𝔾ₘ^{∧q} → Q_q` on vertices (V4, step 1): natural and pointed, a map of presheaves of sets; over a connected smooth scheme a bijection |
 | `GmSmashLocalIso.lean` | `𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf (V4, step 1): the comparison map is locally injective and locally surjective on the affine smooth schemes, covers by finitely many clopen parts refined by affine opens |
 | `GmSmashAffineLine.lean` | `Q_q` is `𝔸¹`-invariant (V4, step 2): idempotent polynomials over a reduced ring are constant, so clopen parts of `𝔸¹ × X` are pulled back from `X`, as units are |
+| `GmSmashSpace.lean` | `Q_q` as a pointed space that is local and discrete (V4, step 3): motivically fibrant, its homotopy groups in positive simplicial degree vanish |
 | `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
