@@ -65,12 +65,14 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The `ε`-integers -/
 
+/-- The forms `⟨a⟩` are central. -/
 theorem form_mem_center (a : Rˣ) : form a ∈ Subring.center (MilnorWittK R) :=
   Subring.mem_center_iff.2 fun x ↦ (form_mul_comm a x).symm
 
 /-- The form `⟨a⟩` as an element of the centre. -/
 def formZ (a : Rˣ) : Subring.center (MilnorWittK R) := ⟨form a, form_mem_center a⟩
 
+/-- `⟨-1⟩⟨-1⟩ = 1` in the centre. -/
 theorem formZ_neg_one_mul_self : formZ (-1 : Rˣ) * formZ (-1) = 1 :=
   Subtype.ext form_neg_one_mul_self
 
@@ -85,18 +87,21 @@ variable (R) in
 it is Morel's `∑_{i=1}^n ⟨(-1)^{i-1}⟩`, and for `n ≤ 0` his `-⟨-1⟩(-n)_ε`. -/
 def qInt (n : ℤ) : MilnorWittK R := (qIntZ R n : MilnorWittK R)
 
+/-- `(2k)_ε = k h`, in the centre. -/
 theorem qIntZ_two_mul (a : ℤ) :
     qIntZ R (2 * a) = (a : Subring.center (MilnorWittK R)) * (1 + formZ (-1)) := by
   have h₁ : (2 * a) / 2 = a := by omega
   have h₂ : (2 * a) % 2 = 0 := by omega
   rw [qIntZ, h₁, h₂, Int.cast_zero, add_zero]
 
+/-- `(2k+1)_ε = k h + 1`, in the centre. -/
 theorem qIntZ_two_mul_add_one (a : ℤ) :
     qIntZ R (2 * a + 1) = (a : Subring.center (MilnorWittK R)) * (1 + formZ (-1)) + 1 := by
   have h₁ : (2 * a + 1) / 2 = a := by omega
   have h₂ : (2 * a + 1) % 2 = 1 := by omega
   rw [qIntZ, h₁, h₂, Int.cast_one]
 
+/-- **Addition of `ε`-integers**: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`, in the centre. -/
 theorem qIntZ_add (m n : ℤ) : qIntZ R (m + n) =
     qIntZ R m + qIntZ R n + (formZ (-1) - 1) * qIntZ R m * qIntZ R n := by
   have hq := formZ_neg_one_mul_self (R := R)
@@ -118,6 +123,7 @@ theorem qIntZ_add (m n : ℤ) : qIntZ R (m + n) =
     linear_combination
       (-((a : Subring.center (MilnorWittK R)) * b * (1 + formZ (-1)) + a + b)) * hq
 
+/-- `n_ε - n_ε²` is a multiple of `h = 1 + ⟨-1⟩`. -/
 theorem exists_qIntZ_sub_mul_self (n : ℤ) : ∃ c : Subring.center (MilnorWittK R),
     qIntZ R n - qIntZ R n * qIntZ R n = c * (1 + formZ (-1)) := by
   obtain ⟨a, rfl | rfl⟩ := Int.even_or_odd' n
@@ -131,32 +137,40 @@ theorem exists_qIntZ_sub_mul_self (n : ℤ) : ∃ c : Subring.center (MilnorWitt
     rw [qIntZ_two_mul_add_one]
     ring
 
+/-- The `ε`-integers are central. -/
 theorem qInt_mem_center (n : ℤ) : qInt R n ∈ Subring.center (MilnorWittK R) :=
   (qIntZ R n).2
 
+/-- An `ε`-integer commutes with every element. -/
 theorem qInt_mul_comm (n : ℤ) (x : MilnorWittK R) : qInt R n * x = x * qInt R n :=
   (Subring.mem_center_iff.1 (qInt_mem_center n) x).symm
 
+/-- `n_ε = ⌊n/2⌋ h + (n mod 2)`. -/
 theorem qInt_eq (n : ℤ) :
     qInt R n = ((n / 2 : ℤ) : MilnorWittK R) * (1 + form (-1)) + ((n % 2 : ℤ) : MilnorWittK R) := by
   simp [qInt, qIntZ, formZ]
 
+/-- `0_ε = 0`. -/
 @[simp]
 theorem qInt_zero : qInt R 0 = 0 := by
   simp [qInt_eq]
 
+/-- `1_ε = 1`. -/
 @[simp]
 theorem qInt_one : qInt R 1 = 1 := by
   simp [qInt_eq]
 
+/-- The sign involution fixes the `ε`-integers. -/
 @[simp]
 theorem twist_qInt (n : ℤ) : twist (qInt R n) = qInt R n := by
   simp [qInt_eq]
 
+/-- **Addition of `ε`-integers**: `(m+n)_ε = m_ε + n_ε + (⟨-1⟩ - 1) m_ε n_ε`. -/
 theorem qInt_add (m n : ℤ) :
     qInt R (m + n) = qInt R m + qInt R n + (form (-1) - 1) * qInt R m * qInt R n :=
   congrArg Subtype.val (qIntZ_add m n)
 
+/-- `(n_ε - n_ε²)[-1] = 0`, because `h [-1] = 0`. -/
 theorem qInt_sub_mul_self_mul_sym_neg_one (n : ℤ) :
     (qInt R n - qInt R n * qInt R n) * sym (-1) = 0 := by
   obtain ⟨c, hc⟩ := exists_qIntZ_sub_mul_self (R := R) n
@@ -170,6 +184,7 @@ section Field
 
 variable {F : Type*} [Field F]
 
+/-- `⟨-a⟩[a] + ⟨a⟩ ε [-a] = [-1]` over a field. -/
 theorem form_neg_mul_sym_add (a : Fˣ) :
     form (-a) * sym a + form a * (eps F * sym (-a)) = sym (-1) := by
   have e₁ : form a * eps F = -form (-a) := by rw [eps, mul_neg, ← form_mul, mul_neg_one]
@@ -196,6 +211,7 @@ def milnorWittThetaUnit (a : Fˣ) :
     SerreExt (serreDatum (IsLocalRing.ResidueField v.valuationSubring)) :=
   ⟨sym (v.unitPartResidue t ht a), qInt _ (v.ord (a : F)) * form (v.unitPartResidue t ht a)⟩
 
+/-- Serre's map on a unit of order zero is the symbol of its residue. -/
 theorem milnorWittThetaUnit_of_ord_eq_zero {a : Fˣ} (h : v.ord (a : F) = 0) :
     milnorWittThetaUnit v t ht a = SerreExt.C (sym (v.unitPartResidue t ht a)) := by
   ext
@@ -203,6 +219,7 @@ theorem milnorWittThetaUnit_of_ord_eq_zero {a : Fˣ} (h : v.ord (a : F) = 0) :
   · change qInt _ (v.ord (a : F)) * form (v.unitPartResidue t ht a) = 0
     rw [h, qInt_zero, zero_mul]
 
+/-- Serre's map vanishes on a unit of order zero with residue `1`. -/
 theorem milnorWittThetaUnit_eq_zero {a : Fˣ} (h : v.ord (a : F) = 0)
     (h' : v.unitPartResidue t ht a = 1) : milnorWittThetaUnit v t ht a = 0 := by
   rw [milnorWittThetaUnit_of_ord_eq_zero v t ht h, h', sym_one, map_zero]
@@ -327,6 +344,7 @@ theorem milnorWittThetaUnit_mul_eta (a : Fˣ) :
     rw [twist_eta]
     exact (Subring.mem_center_iff.1 (mul_mem (qInt_mem_center _) (form_mem_center _)) _).symm
 
+/-- Serre's map sends `[-1]` to `[-1]`. -/
 theorem milnorWittThetaUnit_neg_one :
     milnorWittThetaUnit v t ht (-1) = SerreExt.C (sym (-1)) := by
   have h : v.ord ((-1 : Fˣ) : F) = 0 := by rw [Units.val_neg, v.ord_neg, Units.val_one, v.ord_one]
@@ -345,15 +363,18 @@ def milnorWittTheta :
       rw [milnorWittThetaUnit_neg_one, ← map_mul, ← map_ofNat SerreExt.C 2, ← map_add, ← map_mul,
         eta_mul_hyperbolic, map_zero])
 
+/-- Serre's map on a symbol is its value on the unit. -/
 @[simp]
 theorem milnorWittTheta_sym (a : Fˣ) :
     milnorWittTheta v t ht (sym a) = milnorWittThetaUnit v t ht a :=
   lift_sym ..
 
+/-- Serre's map sends `η` to `η`. -/
 @[simp]
 theorem milnorWittTheta_eta : milnorWittTheta v t ht (eta F) = SerreExt.C (eta _) :=
   lift_eta ..
 
+/-- Serre's map on the symbol of a unit of order zero is the symbol of the residue. -/
 theorem milnorWittTheta_sym_of_ord_eq_zero {a : Fˣ} (h : v.ord (a : F) = 0) :
     milnorWittTheta v t ht (sym a) = SerreExt.C (sym (v.unitPartResidue t ht a)) := by
   rw [milnorWittTheta_sym, milnorWittThetaUnit_of_ord_eq_zero v t ht h]
@@ -367,11 +388,13 @@ theorem milnorWittTheta_sym_self : milnorWittTheta v t ht (sym t) = SerreExt.X :
   · change qInt _ (v.ord (t : F)) * form (v.unitPartResidue t ht t) = 1
     rw [ht, qInt_one, v.unitPartResidue_self, form_one, mul_one]
 
+/-- Serre's map sends `⟨-1⟩` to `⟨-1⟩`. -/
 theorem milnorWittTheta_form_neg_one :
     milnorWittTheta v t ht (form (-1)) = SerreExt.C (form (-1)) := by
   rw [form, form, map_add, map_one, map_mul, milnorWittTheta_eta, milnorWittTheta_sym,
     milnorWittThetaUnit_neg_one, map_add, map_one, map_mul]
 
+/-- Serre's map sends `ε` to `ε`. -/
 theorem milnorWittTheta_eps : milnorWittTheta v t ht (eps F) = SerreExt.C (eps _) := by
   rw [eps, eps, map_neg, milnorWittTheta_form_neg_one, map_neg]
 
@@ -387,10 +410,12 @@ def milnorWittSpecialization :
     MilnorWittK F →+* MilnorWittK (IsLocalRing.ResidueField v.valuationSubring) :=
   SerreExt.fstHom.comp (milnorWittTheta v t ht)
 
+/-- The residue is the coefficient of `ξ` in Serre's map. -/
 theorem milnorWittResidue_apply (x : MilnorWittK F) :
     milnorWittResidue v t ht x = (milnorWittTheta v t ht x).snd :=
   rfl
 
+/-- The specialization is the constant coefficient of Serre's map. -/
 theorem milnorWittSpecialization_apply (x : MilnorWittK F) :
     milnorWittSpecialization v t ht x = (milnorWittTheta v t ht x).fst :=
   rfl
@@ -401,10 +426,12 @@ theorem milnorWittResidue_sym (a : Fˣ) : milnorWittResidue v t ht (sym a) =
   rw [milnorWittResidue_apply, milnorWittTheta_sym]
   rfl
 
+/-- `∂_v^π[π] = 1`. -/
 theorem milnorWittResidue_sym_self : milnorWittResidue v t ht (sym t) = 1 := by
   rw [milnorWittResidue_apply, milnorWittTheta_sym_self]
   rfl
 
+/-- `∂_v^π(η) = 0`. -/
 theorem milnorWittResidue_eta : milnorWittResidue v t ht (eta F) = 0 := by
   rw [milnorWittResidue_apply, milnorWittTheta_eta]
   rfl
@@ -539,6 +566,8 @@ def milnorWittThetaExtension :
     (milnorWittTheta_sym_map_mul_C v w t ht s hs)
     (milnorWittTheta_sym_map_mul_self v w t s hs)
 
+/-- The comparison of Serre's extensions on `a + b ξ`: the residue-field map on `a` and `b`, with
+`ξ ↦ Θ_s[π]`. -/
 theorem milnorWittThetaExtension_apply
     (y : SerreExt (serreDatum (IsLocalRing.ResidueField v.valuationSubring))) :
     milnorWittThetaExtension v w t ht s hs y =
@@ -549,6 +578,7 @@ theorem milnorWittThetaExtension_apply
         milnorWittTheta w s hs (sym (Units.map (algebraMap F E : F →* E) t)) :=
   rfl
 
+/-- The comparison of Serre's extensions on the constants is the map of the residue fields. -/
 @[simp]
 theorem milnorWittThetaExtension_C
     (a : MilnorWittK (IsLocalRing.ResidueField v.valuationSubring)) :
@@ -557,6 +587,7 @@ theorem milnorWittThetaExtension_C
         (IsLocalRing.ResidueField w.valuationSubring)) a) :=
   SerreExt.lift_C _ _ _ _ a
 
+/-- The comparison of Serre's extensions sends `ξ` to `Θ_s[π]`. -/
 @[simp]
 theorem milnorWittThetaExtension_X :
     milnorWittThetaExtension v w t ht s hs SerreExt.X =
