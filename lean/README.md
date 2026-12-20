@@ -85,6 +85,13 @@ definition and says in its hand-over note how the term should read; the editor o
 
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
+**Modules (since 2026-12-20, the spike S0 of `research/lean-superstructure.md`).** 35 files are Lean `module`s with TauCeti's header (`module`,
+`public import`, `@[expose] public section`): 27 in `Theory/Equivariant/` and `TauCeti.lean`, `Classical/SphereReflection`,
+`Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting}`, `Simplicial/{MappingPath, SingularPath}`. A changed proof in a module
+does not rebuild the modules that import it. Two rules follow: **a module cannot import a file that is not a module**, so a new import in one
+of these files must be a module too; and a proof in a module sees a definition of TauCeti or mathlib only if it is exposed, so such proofs use
+the definition's lemmas, not `rfl` through it. The other files, the generated ones among them, are not modules (decision 2, open with Konrad).
+
 ### At the top and in `Interface/`: the notions of the statements
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one

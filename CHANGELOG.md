@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the first modules (S0, the module spike)
+
+- 35 files are Lean modules: 27 in `Theory/Equivariant/` and 8 that they import (`TauCeti.lean` among them). A changed proof in
+  `Equivariant.lean` now rebuilds 13 files instead of 36. The generated tables still rebuild; they gain only once everything they import is
+  a module. Proofs that saw through a definition of TauCeti now use its lemmas (17 files); no statement changed. Lane U's recommendation on
+  converting the rest (yes, from the bottom up) and on separate statement files (no) waits for Konrad (`research/lean-track-plan.md`, R4).
+
 ## 2026-12-20 — Lean: the stable frame written once (S3 part one)
 
 - `SH(S)` and `SH(C₂)` are now two instances of one stable frame (`ForMathlib/CategoryTheory/SequentialSpectrumFrame.lean`,

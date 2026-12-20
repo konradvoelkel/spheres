@@ -135,6 +135,17 @@ Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apa
   `MotSpectrumOn.stableFrame` and `C2Spectrum.stableFrame` are its instances, the old names deprecated aliases that nothing uses. Lines
   +369 today (row 1 was already general; the aliases stay), about −250 in the instance files once the aliases go. `piCast` is motivic only
   and goes with part two. Lane K's hand-over: what part two needs (maps of homotopy data, `η` on them, `piCast`).
+- **S0 done and merged (2026-12-20, lane U, `6c650e2`, `e914649`)**: 35 of the 54 files of the spike are modules (27 in `Equivariant/`, 8
+  upstream, `TauCeti.lean` among them) with `@[expose] public section`, so no definition needed its own `@[expose]` (with a plain
+  `public section`, 13 files needed about 60 tags and two still failed). Measured: a changed proof in `Equivariant.lean` rebuilds 13 files
+  instead of 36 (25 s instead of 54 s); none of the 23 modules below it rebuilt; a cold build is not faster. The generated tables still
+  rebuild (non-modules), as lane U's reading of Lake predicted. 17 files needed proof edits (+104/−50), all proofs that saw through a
+  TauCeti definition by `rfl`, now by its lemmas; one `import all` of TauCeti's `StableStem` stays as a stopgap (`EquivariantRange`).
+  **The blocker** for the other 19 files: `Foundations/FibreHomology`, whose proofs unfold TauCeti's relative homology, which TauCeti does
+  not expose (about one lane session to rewrite). **Lane U recommends**: decision 2 yes, folder by folder from the bottom up, starting
+  with `FibreHomology`; decision 3 no (a module already keeps proofs out of what it exports, so a split would only help non-modules, which
+  rebuild anyway); the generated files become modules once everything they import is (71 files, 23,787 lines in their closure, and a
+  change of the generator's header). Its note: `wave-3-lane-u-s0.md` (§P), in the integrator's notes folder.
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
