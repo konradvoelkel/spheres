@@ -17,6 +17,15 @@ two maps is zero is not part of the statement: it holds in every `ResidueTheory`
 (`residue_map_eq_zero_of_trivial`). That the residues of a class vanish for all but finitely many
 `P` is (B1). That `M_n(F) → M_n(F(T))` is injective is not part of it either: it follows from the
 last formula (`ResidueTheory.HA.injective`).
+
+## Generality
+
+`HA` is a property of any `ResidueTheory`. The lemmas on the `T`-adic valuation of `F(T)`, and on
+the valuation of a monic irreducible polynomial, hold over any field `F`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: axiom (HA), p. 49.
 -/
 
 universe u
@@ -72,6 +81,7 @@ def constantResidue {F : Type*} [Field F] (v : Valuation (RatFunc F) ℤᵐ⁰)
 theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 :=
   (tAdic F).map_le_one_of_forall_ord_eq_zero RatFunc.C (ord_tAdic_C F) c
 
+/-- The constants `F` map onto the residue field of the `T`-adic valuation of `F(T)`. -/
 theorem constantResidue_tAdic_surjective {F : Type*} [Field F] :
     Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y

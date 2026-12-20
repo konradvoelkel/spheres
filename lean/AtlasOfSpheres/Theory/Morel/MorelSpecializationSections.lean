@@ -25,6 +25,17 @@ On sections:
 On the symbols of Milnor K-theory the value is the evaluation at the point
 (`valueAt_milnorSymbolSection` in `MorelSheafSmKTheory.lean`). The values at all points, and the
 restriction along every morphism of smooth schemes, are in `MorelSheafSm.lean`.
+
+## Generality
+
+Everything is for any `SpecializationTheory` and any scheme `X` with a point `y` whose local ring is
+a discrete valuation ring; no base field is used. The atlas applies it to Milnor and Milnor–Witt
+K-theory (`MorelSheafSm.lean`).
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, p. 26. The phrasing with
+points of a scheme is ours.
 -/
 
 universe u
@@ -52,10 +63,12 @@ variable {X : Scheme.{u}} {η y : X} (hy : IsDVRPoint X y) (h : η ⤳ y) (hne :
 def pointReduction : (generizationValuation hy h hne).valuationSubring →+* X.residueField y :=
   (valuationResidueFieldEquiv hy h hne).toRingHom.comp (IsLocalRing.residue _)
 
+/-- The reduction `pointReduction` is a local homomorphism. -/
 instance : IsLocalHom (pointReduction hy h hne) :=
   inferInstanceAs (IsLocalHom ((valuationResidueFieldEquiv hy h hne).toRingHom.comp
     (IsLocalRing.residue (generizationValuation hy h hne).valuationSubring)))
 
+/-- The reduction `𝒪_v → κ(y)` sends the image of a stalk element at `y` to its residue. -/
 theorem pointReduction_stalk (b : X.presheaf.stalk y) :
     pointReduction hy h hne (stalkToValuationSubring hy h hne b) = X.residue y b :=
   valuationResidueFieldEquiv_residue hy h hne b
@@ -149,6 +162,7 @@ def specializeAtPoint (y : X) (hy : IsDVRPoint X y) :
     hy.exists_generization.choose_spec.2.2).comp
     (S.sectionAt ⟨_, hy.exists_generization.choose_spec.1⟩ hy _ _)
 
+/-- The specialization of a section at `y` is computed along any generization `η` of `y`. -/
 theorem specializeAtPoint_apply {y : X} (hy : IsDVRPoint X y) (η : MinimalPoint X)
     (h : (η : X) ⤳ y) (hne : (η : X) ≠ y) (α : S.sections X) :
     S.specializeAtPoint y hy α = S.specializationAt hy h hne (S.sectionAt η hy h hne α) := by
@@ -166,10 +180,12 @@ def valueAt (y : X) (hy : Order.coheight y = 0 ∨ IsDVRPoint X y) :
       (S.sections X).subtype
   else S.specializeAtPoint y (hy.resolve_left h0)
 
+/-- At a point of codimension zero the value of a section is its member at that point. -/
 theorem valueAt_of_coheight_eq_zero {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)
     (h0 : Order.coheight y = 0) (α : S.sections X) : S.valueAt y hy α = α.1 ⟨y, h0⟩ := by
   simp [valueAt, h0]
 
+/-- At a point with a discrete valuation ring the value of a section is its specialization there. -/
 theorem valueAt_of_isDVRPoint {y : X} (hy : Order.coheight y = 0 ∨ IsDVRPoint X y)
     (hy' : IsDVRPoint X y) (α : S.sections X) :
     S.valueAt y hy α = S.specializeAtPoint y hy' α := by

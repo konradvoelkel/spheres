@@ -26,6 +26,18 @@ separably generated residue field `κ`, and `π, y` is a regular system of param
 The result is a `TransversalModel`, so (B5) holds for both K-theories over every field
 (`milnorWittResidueTheory_B5`, `milnorResidueTheory_B5`). The arrangement is mine; Morel proves
 (B5) with Gabber's presentation lemma.
+
+## Generality
+
+The coordinate maps `shearHom` and the power series model are about any field `κ`. The input is a
+regular local ring `A` of dimension two, essentially of finite type over a field `k`, with a
+separably generated residue field; the two K-theories enter only through `TransversalModel` and
+its consequence (B5).
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: (B5), p. 55, proved there by Gabber's
+presentation lemma; not read for this file, so without a locator. The power series route is ours.
 -/
 
 universe u
@@ -49,6 +61,7 @@ variable (κ : Type u) [Field κ]
 def shearHom (N : ℕ) : MvPolynomial (Fin 2) κ →ₐ[κ] MvPolynomial (Fin 2) κ :=
   MvPolynomial.aeval ![MvPolynomial.X 0, MvPolynomial.X 1 + MvPolynomial.X 0 ^ N]
 
+/-- The substitution `T₂ ↦ T₂ + T₁ ^ N` is injective, with inverse `T₂ ↦ T₂ - T₁ ^ N`. -/
 theorem shearHom_injective (N : ℕ) : Function.Injective (shearHom κ N) := by
   refine Function.LeftInverse.injective (g := MvPolynomial.aeval
     ![MvPolynomial.X 0, MvPolynomial.X 1 - MvPolynomial.X 0 ^ N]) fun p ↦ ?_

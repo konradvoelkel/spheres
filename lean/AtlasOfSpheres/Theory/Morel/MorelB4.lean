@@ -32,6 +32,18 @@ that they exist.
 
 This file **states** (B4) (`ResidueTheory.B4`). It is proved for Milnor–Witt and Milnor
 K-theory in `MilnorWittB4.lean`.
+
+## Generality
+
+`IsLift` and its lemmas are about any ring `R` with maps into fields `L` and `K` and any valuation
+of `L`; the polynomial lemmas are about any discrete valuation of any field `F`. The statement
+`ResidueTheory.B4` is for any `ResidueTheory`; the atlas uses it for Milnor–Witt and Milnor
+K-theory.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: axiom (B4), p. 50; Theorem 2.27, p. 77;
+diagram (1.3). The notion `IsLift` and the proofs are ours.
 -/
 
 universe u
@@ -67,6 +79,7 @@ variable {ev : R →+* L} {red : R →+* K} {ϖ : R} {u : Valuation L ℤᵐ⁰}
 
 include h
 
+/-- The uniformizer `ϖ` of a lift has non-zero image `ev ϖ`. -/
 theorem ev_uniformizer_ne_zero : ev ϖ ≠ 0 := fun h0 ↦ by
   have := h.ord_eq_one
   rw [h0, Valuation.ord_zero] at this
@@ -75,8 +88,10 @@ theorem ev_uniformizer_ne_zero : ev ϖ ≠ 0 := fun h0 ↦ by
 /-- `ev ϖ` as a unit of `L`. -/
 def uniformizer : Lˣ := Units.mk0 (ev ϖ) h.ev_uniformizer_ne_zero
 
+/-- The uniformizer `ev ϖ` of a lift has order one for `u`. -/
 theorem ord_uniformizer : u.ord (h.uniformizer : L) = 1 := h.ord_eq_one
 
+/-- The uniformizer of a lift, as an element of `L`, is `ev ϖ`. -/
 theorem coe_uniformizer : (h.uniformizer : L) = ev ϖ := rfl
 
 /-- An element whose reduction is not zero is a unit for `u`. -/
@@ -85,19 +100,23 @@ theorem valuation_ev_eq_one {a : R} (ha : red a ≠ 0) : u (ev a) = 1 := by
   rw [← h.map_residue a, (IsLocalRing.residue_eq_zero_iff _).2, map_zero]
   rwa [Valuation.mem_maximalIdeal_iff]
 
+/-- An element with non-zero reduction has non-zero image under `ev`. -/
 theorem ev_ne_zero {a : R} (ha : red a ≠ 0) : ev a ≠ 0 := fun h0 ↦ by
   have := h.valuation_ev_eq_one ha
   rw [h0, map_zero] at this
   exact zero_ne_one this
 
+/-- An element with non-zero reduction has order zero for `u`. -/
 theorem ord_ev_eq_zero {a : R} (ha : red a ≠ 0) : u.ord (ev a) = 0 :=
   Valuation.ord_eq_zero_of_eq_one (h.valuation_ev_eq_one ha)
 
+/-- An element with zero reduction has value less than one for `u`. -/
 theorem valuation_ev_lt_one {a : R} (ha : red a = 0) : u (ev a) < 1 := by
   rw [← h.map_residue a, map_eq_zero, IsLocalRing.residue_eq_zero_iff,
     Valuation.mem_maximalIdeal_iff] at ha
   exact ha
 
+/-- A non-zero value `ev a` has non-negative order. -/
 theorem ord_ev_nonneg {a : R} (ha : ev a ≠ 0) : 0 ≤ u.ord (ev a) :=
   (Valuation.le_one_iff_zero_le_ord u ha).1 (h.le_one a)
 
@@ -297,6 +316,7 @@ theorem map_eq_exp_neg_one_of_ord_eq_one {x : F} (hx : v.ord x = 1) :
   exact v.valuation_eq_exp_neg_ord (v.valuation_ne_zero_of_ord_ne_zero (hx ▸ one_ne_zero))
 
 variable {v} in
+/-- An element of order one in the valuation ring is non-zero. -/
 theorem uniformizer_ne_zero {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) : ϖ ≠ 0 :=
   fun h ↦ by simp [h] at hϖ
 
@@ -332,9 +352,11 @@ abbrev resPoly : v.valuationSubring[X] →+* (IsLocalRing.ResidueField v.valuati
 abbrev fracPoly : v.valuationSubring[X] →+* F[X] :=
   mapRingHom (algebraMap v.valuationSubring F)
 
+/-- The inclusion `O[T] → F[T]` is injective. -/
 theorem fracPoly_injective : Function.Injective (fracPoly v) :=
   map_injective _ (IsFractionRing.injective v.valuationSubring F)
 
+/-- The reduction `O[T] → κ[T]` is surjective. -/
 theorem resPoly_surjective : Function.Surjective (resPoly v) :=
   map_surjective _ IsLocalRing.residue_surjective
 
@@ -342,6 +364,7 @@ theorem resPoly_surjective : Function.Surjective (resPoly v) :=
 def gaussEv : v.valuationSubring[X] →+* RatFunc F :=
   (algebraMap F[X] (RatFunc F)).comp (fracPoly v)
 
+/-- The map `O[T] → F(T)` is injective. -/
 theorem gaussEv_injective : Function.Injective (gaussEv v) :=
   (RatFunc.algebraMap_injective F).comp (fracPoly_injective v)
 
@@ -361,18 +384,22 @@ def pointRed (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)
 
 variable {v}
 
+/-- The inclusion `O[T] → F[T]` sends the constant `a` to the constant `a`. -/
 theorem fracPoly_C (a : v.valuationSubring) : fracPoly v (C a) = C (a : F) := by
   rw [coe_mapRingHom, map_C]
   rfl
 
+/-- The reduction `O[T] → κ[T]` sends the constant `a` to its residue. -/
 theorem resPoly_C (a : v.valuationSubring) :
     resPoly v (C a) = C (IsLocalRing.residue v.valuationSubring a) := by
   rw [coe_mapRingHom, map_C]
 
+/-- The map `O[T] → F(T)` sends the constant `a` to the constant `a`. -/
 theorem gaussEv_C (a : v.valuationSubring) : gaussEv v (C a) = RatFunc.C (a : F) := by
   change algebraMap F[X] (RatFunc F) (fracPoly v (C a)) = _
   rw [fracPoly_C, RatFunc.algebraMap_C]
 
+/-- The map `O[T] → κ(T)` sends the constant `a` to the constant given by its residue. -/
 theorem gaussRed_C (a : v.valuationSubring) :
     gaussRed v (C a) = RatFunc.C (IsLocalRing.residue v.valuationSubring a) := by
   change algebraMap _ _ (resPoly v (C a)) = _
@@ -432,6 +459,7 @@ theorem hmax_gauss (hϖ : v.ord (ϖ : F) = 1) (a : v.valuationSubring[X]) (ha : 
   exact ⟨1, b, by rw [map_one]; exact one_ne_zero, by rw [map_one, one_mul, map_mul]⟩
 
 omit hϖ in
+/-- Every element of `F(T)` is a quotient `gaussEv a / gaussEv b` with `b ≠ 0`. -/
 theorem hfrac_gauss (r : RatFunc F) : ∃ a b : v.valuationSubring[X],
     gaussEv v b ≠ 0 ∧ r = gaussEv v a / gaussEv v b := by
   obtain ⟨a, d, hd, ha⟩ := exists_fracPoly_eq (v := v) r.num
@@ -493,18 +521,21 @@ variable {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
 include hP hprim
 
 omit hϖ in
+/-- The constant `c` with `P = c · Pm` over `F` is non-zero. -/
 theorem leading_ne_zero : c ≠ 0 := fun h ↦ by
   rw [h, map_zero, zero_mul] at hP
   rw [(map_eq_zero_iff _ (fracPoly_injective v)).1 hP, map_zero] at hprim
   exact hprim rfl
 
 omit hϖ in
+/-- `P` and `Pm` have the same degree. -/
 theorem natDegree_eq_of_fracPoly : P.natDegree = Pm.1.natDegree := by
   have := congrArg natDegree hP
   rwa [coe_mapRingHom, natDegree_map_eq_of_injective (IsFractionRing.injective _ F),
     natDegree_C_mul (leading_ne_zero hP hprim)] at this
 
 omit hϖ hprim in
+/-- `P` maps to zero in `F[T]/Pm`. -/
 theorem pointEv_primitive : pointEv v Pm P = 0 := by
   change Pm.residueHom (fracPoly v P) = 0
   rw [hP, map_mul, (Pm.residueHom_eq_zero_iff (Pm : F[X])).2 dvd_rfl, mul_zero]
@@ -537,12 +568,14 @@ theorem dvd_of_pointEv_eq_zero {a : v.valuationSubring[X]} (ha : pointEv v Pm a 
   linear_combination -(C (d : F) * (Pm : F[X]) * h) * this
 
 omit hϖ hP hprim in
+/-- A non-zero constant of `O` stays non-zero in `F[T]/Pm`. -/
 theorem pointEv_C (x : v.valuationSubring) (hx : (x : F) ≠ 0) : pointEv v Pm (C x) ≠ 0 := by
   change Pm.residueHom (fracPoly v (C x)) ≠ 0
   rw [fracPoly_C, Ne, Pm.residueHom_eq_zero_iff]
   exact Pm.not_dvd_of_natDegree_lt (C_ne_zero.2 hx) (by rw [natDegree_C]; exact Pm.natDegree_pos)
 
 omit hϖ hP hprim in
+/-- Every element of `F[T]/Pm` is a quotient of images of elements of `O[T]`. -/
 theorem hfrac_point (r : IsLocalRing.ResidueField Pm.valuation.valuationSubring) :
     ∃ a b : v.valuationSubring[X], pointEv v Pm b ≠ 0 ∧ r = pointEv v Pm a / pointEv v Pm b := by
   obtain ⟨f, rfl⟩ := Pm.residueHom_surjective r
@@ -559,6 +592,7 @@ variable {Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)}
 include hPQ hQR
 
 omit hϖ hP hprim hQR in
+/-- A multiple of `P` has zero image in `κ[T]/Q`. -/
 theorem hker_point {a : v.valuationSubring[X]} (ha : P ∣ a) : pointRed v Q a = 0 := by
   obtain ⟨b, rfl⟩ := ha
   change Q.residueHom (resPoly v (P * b)) = 0
@@ -566,6 +600,8 @@ theorem hker_point {a : v.valuationSubring[X]} (ha : P ∣ a) : pointRed v Q a =
     zero_mul]
 
 omit hprim in
+/-- An element of `O[T]` with zero image in `κ[T]/Q` is `ϖ`-divisible after multiplication by an
+element of non-zero image: the hypothesis `hmax` of `IsLift` for the lift at the point. -/
 theorem hmax_point (a : v.valuationSubring[X]) (ha : pointRed v Q a = 0) :
     ∃ s b, pointRed v Q s ≠ 0 ∧ pointEv v Pm s * pointEv v Pm a =
       pointEv v Pm (C ϖ) * pointEv v Pm b := by

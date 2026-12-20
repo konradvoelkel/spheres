@@ -33,6 +33,18 @@ Morel's Definition 1.9 (*`𝔸¹`-algebraic topology over a field*, manuscript, 
 * (A4) is asked for a ring `A`, not for Morel's local schemes of `Sm'_k`, and only when the
   residue field of `A` is separable over `k` (always, for perfect `k`); Morel's condition
   `ȳ₀ ∈ Sm'_k` is that `A ⧸ p₀` is a discrete valuation ring.
+
+## Generality
+
+`SpecializationTheory` and `specializeTo` are for any `UnramifiedTheory` with (D3), over fields of
+one universe, with no base field. `A4` and `UnramifiedDatum` fix a field `k`, and `A4At` a regular
+local ring of dimension two over it. `ResidueTheory.specializationTheory` gives the datum for
+any theory with residues; the atlas uses it for Milnor and Milnor–Witt K-theory.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Definition 1.9, pp. 24–25; Remark 1.14;
+Lemmas 1.37 and 1.38 (the latter not proved here). The formulation with rings is ours.
 -/
 
 universe u
@@ -89,6 +101,8 @@ variable {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (hv : ∃ t : Fˣ, v
 def specializeTo : S.unramified v →+ S.obj K :=
   (S.map (ResidueField.lift ρ)).comp (S.specialization v hv)
 
+/-- The specialization with values in `K` is the specialization followed by `M` of the induced map
+`κ → K`. -/
 theorem specializeTo_apply (α : S.unramified v) :
     S.specializeTo v hv ρ α = S.map (ResidueField.lift ρ) (S.specialization v hv α) :=
   rfl
@@ -351,6 +365,7 @@ def unramifiedSpecialization :
     T.unramified v n →+ T.obj (ResidueField v.valuationSubring) n :=
   (T.specialization v hv.choose hv.choose_spec n).comp (T.unramified v n).subtype
 
+/-- The specialization of an unramified class may be computed with any uniformizer `t` of `v`. -/
 theorem unramifiedSpecialization_eq (t : Fˣ) (ht : v.ord (t : F) = 1) (α : T.unramified v n) :
     T.unramifiedSpecialization v hv n α = T.specialization v t ht n α :=
   T.specialization_eq_of_mem v t _ ht hv.choose_spec α.2

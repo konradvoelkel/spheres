@@ -14,6 +14,18 @@ What the two K-theories add to (HA) and (B4) for the axiom (B5):
 * **Purity** for a discrete valuation `v` of a field: a class with residue zero is a sum of symbols
   of units (`exists_mem_closure_of_residue_eq_zero`). The proof presents the K-theory of the
   residue field by the symbols of units modulo those of principal units; the arrangement is mine.
+
+## Generality
+
+`SymbolRing` is about any ring `M` with a symbol `s`, a form `f`, a sign `e` and constants `c`
+satisfying the identities of symbols; Milnor and Milnor–Witt K-theory are the two instances the
+atlas uses. Everything after it is about any discrete valuation `v` of any field `K`.
+
+## References
+
+The identities of `SymbolRing` are those of Milnor K-theory and of Milnor–Witt K-theory as in
+Morel's manuscript (*`𝔸¹`-algebraic topology over a field*); not read for this file, so without a
+locator. The purity argument is ours.
 -/
 
 universe u
@@ -60,40 +72,49 @@ variable {K M : Type*} [Field K] [Ring M] (R : SymbolRing K M) (v : Valuation K 
 def unitRing : Subring M :=
   Subring.closure (R.c ∪ R.s '' {u : Kˣ | v.ord (u : K) = 0})
 
+/-- The constants lie in the ring of classes of units. -/
 theorem c_mem {x : M} (hx : x ∈ R.c) : x ∈ R.unitRing v :=
   Subring.subset_closure (Or.inl hx)
 
+/-- The symbol of a unit of the valuation ring lies in the ring of classes of units. -/
 theorem s_mem {u : Kˣ} (hu : v.ord (u : K) = 0) : R.s u ∈ R.unitRing v :=
   Subring.subset_closure (Or.inr ⟨u, hu, rfl⟩)
 
+/-- The form of a unit of the valuation ring lies in the ring of classes of units. -/
 theorem f_mem_unitRing {u : Kˣ} (hu : v.ord (u : K) = 0) : R.f u ∈ R.unitRing v := by
   refine Subring.closure_le.2 (fun x hx ↦ ?_) (R.f_mem u)
   rcases hx with rfl | hx
   · exact R.s_mem v hu
   · exact R.c_mem v hx
 
+/-- The unit `-1` has order zero. -/
 theorem ord_neg_one : v.ord ((-1 : Kˣ) : K) = 0 := by
   rw [Units.val_neg, v.ord_neg, Units.val_one, v.ord_one]
 
+/-- The sign `e` of the graded commutation lies in the ring of classes of units. -/
 theorem e_mem_unitRing : R.e ∈ R.unitRing v := by
   refine Subring.closure_le.2 (fun x hx ↦ ?_) R.e_mem
   rcases hx with rfl | hx
   · exact R.s_mem v (ord_neg_one v)
   · exact R.c_mem v hx
 
+/-- The form of `1` is `1`. -/
 theorem f_one : R.f 1 = 1 := by
   have h := R.f_sq 1
   rwa [mul_one] at h
 
+/-- The form of an inverse equals the form: `f a⁻¹ = f a`. -/
 theorem f_inv (a : Kˣ) : R.f a⁻¹ = R.f a := by
   have h : a⁻¹ * (a * a) = a := by rw [← mul_assoc, inv_mul_cancel, one_mul]
   conv_rhs => rw [← h, R.f_mul, R.f_sq, mul_one]
 
+/-- The symbol of `1` is zero. -/
 theorem s_one : R.s 1 = 0 := by
   have h := R.s_mul 1 1
   rw [mul_one, R.f_one, one_mul] at h
   exact left_eq_add.1 h
 
+/-- The symbol of an inverse: `s a⁻¹ = -(f a * s a)`. -/
 theorem s_inv (a : Kˣ) : R.s a⁻¹ = -(R.f a * R.s a) := by
   have h := R.s_mul a⁻¹ a
   rw [inv_mul_cancel, R.s_one, R.f_inv] at h
@@ -297,11 +318,14 @@ def idealOfT : TwoSidedIdeal (R.unitRing v) :=
       have h := hx a (y * b)
       simpa only [MulMemClass.coe_mul, mul_assoc] using h)
 
+/-- A class of units lies in `idealOfT v t` iff `[t] a x b` is a class of units for all classes of
+units `a`, `b`. -/
 theorem mem_idealOfT (x : R.unitRing v) : x ∈ R.idealOfT v t ↔
     ∀ a b : R.unitRing v, R.s t * (a.1 * x.1 * b.1) ∈ R.unitRing v :=
   TwoSidedIdeal.mem_mk' ..
 
 include ht in
+/-- The symbol of a principal unit `w` (with `v (w - 1) < 1`) lies in the ideal `idealOfT v t`. -/
 theorem s_mem_idealOfT (w : Kˣ) (hw : v ((w : K) - 1) < 1) (hwo : v.ord (w : K) = 0) :
     (⟨R.s w, R.s_mem v hwo⟩ : R.unitRing v) ∈ R.idealOfT v t := by
   rw [mem_idealOfT]
