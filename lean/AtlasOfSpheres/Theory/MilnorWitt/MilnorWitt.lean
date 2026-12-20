@@ -79,33 +79,50 @@ namespace SerreExt
 
 variable {A : Type*} [Ring A] {D : SerreDatum A}
 
+/-- The zero `0 + 0 ξ`. -/
 instance : Zero (SerreExt D) := ⟨⟨0, 0⟩⟩
+/-- The unit `1 + 0 ξ`. -/
 instance : One (SerreExt D) := ⟨⟨1, 0⟩⟩
+/-- Componentwise addition. -/
 instance : Add (SerreExt D) := ⟨fun x y ↦ ⟨x.fst + y.fst, x.snd + y.snd⟩⟩
+/-- Componentwise negation. -/
 instance : Neg (SerreExt D) := ⟨fun x ↦ ⟨-x.fst, -x.snd⟩⟩
 
 /-- `(a + b ξ) (c + d ξ) = a c + (a d + b σ(c) + b σ(d) e) ξ`. -/
 instance : Mul (SerreExt D) :=
   ⟨fun x y ↦ ⟨x.fst * y.fst, x.fst * y.snd + x.snd * D.σ y.fst + x.snd * D.σ y.snd * D.e⟩⟩
 
+/-- The `A`-component of `0` is `0`. -/
 @[simp] theorem fst_zero : (0 : SerreExt D).fst = 0 := rfl
+/-- The `ξ`-coefficient of `0` is `0`. -/
 @[simp] theorem snd_zero : (0 : SerreExt D).snd = 0 := rfl
+/-- The `A`-component of `1` is `1`. -/
 @[simp] theorem fst_one : (1 : SerreExt D).fst = 1 := rfl
+/-- The `ξ`-coefficient of `1` is `0`. -/
 @[simp] theorem snd_one : (1 : SerreExt D).snd = 0 := rfl
+/-- The `A`-component of a sum is the sum of the components. -/
 @[simp] theorem fst_add (x y : SerreExt D) : (x + y).fst = x.fst + y.fst := rfl
+/-- The `ξ`-coefficient of a sum is the sum of the coefficients. -/
 @[simp] theorem snd_add (x y : SerreExt D) : (x + y).snd = x.snd + y.snd := rfl
+/-- The `A`-component of `-x` is minus that of `x`. -/
 @[simp] theorem fst_neg (x : SerreExt D) : (-x).fst = -x.fst := rfl
+/-- The `ξ`-coefficient of `-x` is minus that of `x`. -/
 @[simp] theorem snd_neg (x : SerreExt D) : (-x).snd = -x.snd := rfl
+/-- The `A`-component of a product is the product of the components. -/
 @[simp] theorem fst_mul (x y : SerreExt D) : (x * y).fst = x.fst * y.fst := rfl
+/-- The `ξ`-coefficient of `(a + b ξ)(c + d ξ)` is `a d + b σ(c) + b σ(d) e`. -/
 theorem snd_mul (x y : SerreExt D) : (x * y).snd =
     x.fst * y.snd + x.snd * D.σ y.fst + x.snd * D.σ y.snd * D.e := rfl
 
+/-- Moving `e` past `σ(z)`: `a e σ(z) = a σ(σ(z)) e`, from `e x = σ(x) e`. -/
 theorem mul_e_mul_σ (a z : A) : a * D.e * D.σ z = a * D.σ (D.σ z) * D.e := by
   rw [mul_assoc, D.e_mul, mul_assoc]
 
+/-- `a σ(e) e = a e e`, from `e x = σ(x) e` with `x = e`. -/
 theorem mul_σ_e_mul_e (a : A) : a * D.σ D.e * D.e = a * D.e * D.e := by
   rw [mul_assoc, ← D.e_mul, mul_assoc]
 
+/-- Serre's extension is a ring; associativity of the product uses `e x = σ(x) e`. -/
 instance : Ring (SerreExt D) :=
   Ring.ofMinimalAxioms
     (fun x y z ↦ by ext <;> simp [add_assoc])
@@ -130,9 +147,11 @@ instance : Ring (SerreExt D) :=
       · simp only [snd_mul, fst_add, snd_add, add_mul]
         abel)
 
+/-- The `A`-component of a difference is the difference of the components. -/
 @[simp] theorem fst_sub (x y : SerreExt D) : (x - y).fst = x.fst - y.fst := by
   rw [sub_eq_add_neg, fst_add, fst_neg, sub_eq_add_neg]
 
+/-- The `ξ`-coefficient of a difference is the difference of the coefficients. -/
 @[simp] theorem snd_sub (x y : SerreExt D) : (x - y).snd = x.snd - y.snd := by
   rw [sub_eq_add_neg, snd_add, snd_neg, sub_eq_add_neg]
 
@@ -144,27 +163,36 @@ def C : A →+* SerreExt D where
   map_zero' := rfl
   map_add' a b := by ext <;> simp
 
+/-- The `A`-component of `C a` is `a`. -/
 @[simp] theorem fst_C (a : A) : (C a : SerreExt D).fst = a := rfl
+/-- The `ξ`-coefficient of `C a` is `0`. -/
 @[simp] theorem snd_C (a : A) : (C a : SerreExt D).snd = 0 := rfl
 
 /-- The variable `ξ`. -/
 def X : SerreExt D := ⟨0, 1⟩
 
+/-- The `A`-component of `ξ` is `0`. -/
 @[simp] theorem fst_X : (X : SerreExt D).fst = 0 := rfl
+/-- The `ξ`-coefficient of `ξ` is `1`. -/
 @[simp] theorem snd_X : (X : SerreExt D).snd = 1 := rfl
 
+/-- Every element is `a + b ξ`. -/
 theorem C_add_C_mul_X (a b : A) : (C a + C b * X : SerreExt D) = ⟨a, b⟩ := by
   ext <;> simp [snd_mul]
 
+/-- `ξ ξ = e ξ`. -/
 theorem X_mul_X : (X * X : SerreExt D) = C D.e * X := by
   ext <;> simp [snd_mul]
 
+/-- `ξ a = σ(a) ξ`. -/
 theorem X_mul_C (a : A) : (X * C a : SerreExt D) = C (D.σ a) * X := by
   ext <;> simp [snd_mul]
 
+/-- Left multiplication by an element of `A`: `c (a + b ξ) = c a + c b ξ`. -/
 theorem C_mul (c : A) (x : SerreExt D) : C c * x = ⟨c * x.fst, c * x.snd⟩ := by
   ext <;> simp [snd_mul]
 
+/-- Right multiplication by an element of `A`: `(a + b ξ) c = a c + b σ(c) ξ`. -/
 theorem mul_C (x : SerreExt D) (c : A) : x * C c = ⟨x.fst * c, x.snd * D.σ c⟩ := by
   ext <;> simp [snd_mul]
 
@@ -182,7 +210,9 @@ def sndHom : SerreExt D →+ A where
   map_zero' := rfl
   map_add' _ _ := rfl
 
+/-- `fstHom` takes the `A`-component. -/
 @[simp] theorem fstHom_apply (x : SerreExt D) : fstHom x = x.fst := rfl
+/-- `sndHom` takes the `ξ`-coefficient. -/
 @[simp] theorem sndHom_apply (x : SerreExt D) : sndHom x = x.snd := rfl
 
 section Lift
@@ -208,11 +238,14 @@ def lift : SerreExt D →+* B where
       mul_assoc (f y.snd) x (f z.snd * x), h₂]
     noncomm_ring
 
+/-- The lift sends `a + b ξ` to `f(a) + f(b) x`. -/
 theorem lift_apply (y : SerreExt D) : lift f x hx hxx y = f y.fst + f y.snd * x := rfl
 
+/-- The lift extends `f`. -/
 @[simp]
 theorem lift_C (a : A) : lift f x hx hxx (C a) = f a := by simp [lift_apply]
 
+/-- The lift sends `ξ` to `x`. -/
 @[simp]
 theorem lift_X : lift f x hx hxx X = x := by simp [lift_apply]
 
@@ -254,8 +287,10 @@ def MilnorWittK : Type _ := RingQuot (MilnorWittRel R)
 
 namespace MilnorWittK
 
+/-- `K^{MW}_*(R)` is a ring, as a quotient of the free algebra. -/
 instance : Ring (MilnorWittK R) := inferInstanceAs (Ring (RingQuot (MilnorWittRel R)))
 
+/-- `K^{MW}_*(R)` is a `ℤ`-algebra. -/
 instance : Algebra ℤ (MilnorWittK R) :=
   inferInstanceAs (Algebra ℤ (RingQuot (MilnorWittRel R)))
 
@@ -265,6 +300,7 @@ variable {R}
 def mk : FreeAlgebra ℤ (MilnorWittGen R) →ₐ[ℤ] MilnorWittK R :=
   RingQuot.mkAlgHom ℤ (MilnorWittRel R)
 
+/-- Every element of `K^{MW}_*(R)` comes from the free algebra. -/
 theorem mk_surjective : Function.Surjective (mk (R := R)) :=
   RingQuot.mkAlgHom_surjective ℤ _
 
@@ -277,22 +313,26 @@ def eta : MilnorWittK R := mk (ι ℤ .eta)
 
 local notation "η" => eta _
 
+/-- **The Steinberg relation**: `[a][b] = 0` when `a + b = 1`. -/
 theorem sym_mul_sym_of_add_eq_one {a b : Rˣ} (h : (a : R) + b = 1) : sym a * sym b = 0 := by
   have h' : mk (ι ℤ (.sym a) * ι ℤ (.sym b)) = mk 0 :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.steinberg a b h)
   rwa [map_mul, map_zero] at h'
 
+/-- **The second relation**: `[ab] = [a] + [b] + η[a][b]`. -/
 theorem sym_mul (a b : Rˣ) : sym (a * b) = sym a + sym b + eta R * sym a * sym b := by
   have h' : mk (ι ℤ (.sym (a * b))) = mk (ι ℤ (.sym a) + ι ℤ (.sym b) +
       ι ℤ .eta * ι ℤ (.sym a) * ι ℤ (.sym b)) :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.mul a b)
   rwa [map_add, map_add, map_mul, map_mul] at h'
 
+/-- **The third relation**: `[a] η = η [a]`. -/
 theorem sym_mul_eta (a : Rˣ) : sym a * eta R = eta R * sym a := by
   have h' : mk (ι ℤ (.sym a) * ι ℤ .eta) = mk (ι ℤ .eta * ι ℤ (.sym a)) :=
     RingQuot.mkAlgHom_rel ℤ (MilnorWittRel.comm a)
   rwa [map_mul, map_mul] at h'
 
+/-- **The fourth relation**: `η (η[-1] + 2) = 0`. -/
 theorem eta_mul_hyperbolic : eta R * (eta R * sym (-1) + 2) = 0 := by
   have h' : mk (ι ℤ .eta * (ι ℤ .eta * ι ℤ (.sym (-1)) + 2)) = mk (R := R) 0 :=
     RingQuot.mkAlgHom_rel ℤ MilnorWittRel.hyperbolic
@@ -332,14 +372,17 @@ def lift : MilnorWittK R →+* A :=
         simp only [map_mul, map_add, FreeAlgebra.lift_ι_apply, map_ofNat, map_zero]
         exact h₄⟩ : MilnorWittK R →ₐ[ℤ] A).toRingHom
 
+/-- The lift on the free algebra is the lift of the values on the generators. -/
 theorem lift_mk (x : FreeAlgebra ℤ (MilnorWittGen R)) :
     lift f e h₁ h₂ h₃ h₄ (mk x) = FreeAlgebra.lift ℤ (liftGen f e) x :=
   RingQuot.liftAlgHom_mkAlgHom_apply ℤ _ _ x
 
+/-- The lift sends `[a]` to `f a`. -/
 @[simp]
 theorem lift_sym (a : Rˣ) : lift f e h₁ h₂ h₃ h₄ (sym a) = f a := by
   rw [sym, lift_mk, FreeAlgebra.lift_ι_apply, liftGen]
 
+/-- The lift sends `η` to `e`. -/
 @[simp]
 theorem lift_eta : lift f e h₁ h₂ h₃ h₄ (eta R) = e := by
   rw [eta, lift_mk, FreeAlgebra.lift_ι_apply, liftGen]
@@ -387,20 +430,24 @@ variable (R) in
 /-- `ε = -⟨-1⟩`. -/
 def eps : MilnorWittK R := -form (-1)
 
+/-- `[ab] = [a] + ⟨a⟩[b]` (Morel, Lemma 2.5). -/
 theorem sym_mul_eq_add_form_mul (a b : Rˣ) : sym (a * b) = sym a + form a * sym b := by
   rw [sym_mul, form]
   noncomm_ring
 
+/-- `[ab] = [a]⟨b⟩ + [b]` (Morel, Lemma 2.5). -/
 theorem sym_mul_eq_mul_form_add (a b : Rˣ) : sym (a * b) = sym a * form b + sym b := by
   rw [sym_mul, form, mul_add, mul_one, ← mul_assoc, sym_mul_eta]
   noncomm_ring
 
+/-- The form `⟨a⟩` commutes with every symbol `[b]`. -/
 theorem form_mul_sym (a b : Rˣ) : form a * sym b = sym b * form a := by
   have h₁ := sym_mul_eq_add_form_mul a b
   have h₂ := sym_mul_eq_mul_form_add b a
   rw [mul_comm b a, h₁] at h₂
   exact add_left_cancel (h₂.trans (add_comm _ _))
 
+/-- The form `⟨a⟩` commutes with `η`. -/
 theorem form_mul_eta (a : Rˣ) : form a * eta R = eta R * form a := by
   rw [form, add_mul, mul_add, one_mul, mul_one, mul_assoc, sym_mul_eta]
 
@@ -413,12 +460,14 @@ theorem form_mul_comm (a : Rˣ) (x : MilnorWittK R) : form a * x = x * form a :=
   | add x y hx hy => rw [mul_add, add_mul, hx, hy]
   | mul x y hx hy => rw [← mul_assoc, hx, mul_assoc, hy, mul_assoc]
 
+/-- `⟨ab⟩ = ⟨a⟩⟨b⟩` (Morel, Lemma 2.5). -/
 theorem form_mul (a b : Rˣ) : form (a * b) = form a * form b := by
   have h : (1 + eta R * sym a) * (1 + eta R * sym b) =
       1 + eta R * sym a + eta R * sym b + eta R * (sym a * eta R) * sym b := by noncomm_ring
   rw [form, sym_mul, form, form, h, sym_mul_eta]
   noncomm_ring
 
+/-- `η h = 0`: the fourth relation in terms of `h = 1 + ⟨-1⟩`. -/
 theorem eta_mul_hyp : eta R * hyp R = 0 := by
   have := eta_mul_hyperbolic (R := R)
   rw [hyp, form]
@@ -426,6 +475,7 @@ theorem eta_mul_hyp : eta R * hyp R = 0 := by
     rw [← one_add_one_eq_two]; abel] at this
   exact this
 
+/-- `⟨1⟩ = 1` (Morel, Lemma 2.5). -/
 @[simp]
 theorem form_one : form (1 : Rˣ) = 1 := by
   have h₁ : (form (1 : Rˣ) - 1) * hyp R = 0 := by
@@ -437,59 +487,73 @@ theorem form_one : form (1 : Rˣ) = 1 := by
     abel
   exact sub_eq_zero.1 h₃
 
+/-- `[1] = 0` (Morel, Lemma 2.5). -/
 @[simp]
 theorem sym_one : sym (1 : Rˣ) = 0 := by
   have h := sym_mul_eq_add_form_mul (1 : Rˣ) 1
   rw [mul_one, form_one, one_mul] at h
   exact left_eq_add.1 h
 
+/-- `⟨a⟩⟨a⁻¹⟩ = 1`. -/
 @[simp]
 theorem form_mul_form_inv (a : Rˣ) : form a * form a⁻¹ = 1 := by
   rw [← form_mul, mul_inv_cancel, form_one]
 
+/-- `⟨a⁻¹⟩⟨a⟩ = 1`. -/
 @[simp]
 theorem form_inv_mul_form (a : Rˣ) : form a⁻¹ * form a = 1 := by
   rw [← form_mul, inv_mul_cancel, form_one]
 
+/-- `[a/b] = [a] - ⟨a/b⟩[b]` (Morel, Lemma 2.5). -/
 theorem sym_div (a b : Rˣ) : sym (a / b) = sym a - form (a / b) * sym b := by
   have h := sym_mul_eq_add_form_mul (a / b) b
   rw [div_mul_cancel] at h
   rw [h]
   abel
 
+/-- `[a⁻¹] = -⟨a⁻¹⟩[a]`. -/
 theorem sym_inv (a : Rˣ) : sym a⁻¹ = -(form a⁻¹ * sym a) := by
   have h := sym_div 1 a
   rwa [one_div, sym_one, zero_sub] at h
 
+/-- `⟨-1⟩⟨-1⟩ = 1`. -/
 @[simp]
 theorem form_neg_one_mul_self : form (-1 : Rˣ) * form (-1) = 1 := by
   rw [← form_mul, neg_mul_neg, one_mul, form_one]
 
+/-- `⟨-1⟩[-1] = -[-1]`. -/
 theorem form_neg_one_mul_sym_neg_one : form (-1 : Rˣ) * sym (-1) = -sym (-1) := by
   have h := sym_mul_eq_add_form_mul (-1 : Rˣ) (-1)
   rw [neg_mul_neg, one_mul, sym_one] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
+/-- `ε² = 1`. -/
 theorem eps_mul_eps : eps R * eps R = 1 := by
   rw [eps, neg_mul_neg, form_neg_one_mul_self]
 
+/-- `ε` is central. -/
 theorem eps_mul_comm (x : MilnorWittK R) : eps R * x = x * eps R := by
   rw [eps, neg_mul, mul_neg, form_mul_comm]
 
+/-- `ε η = η`. -/
 theorem eps_mul_eta : eps R * eta R = eta R := by
   have h := eta_mul_hyp (R := R)
   rw [hyp, mul_add, mul_one, ← form_mul_comm] at h
   rw [eps, neg_mul, ← neg_eq_of_add_eq_zero_right h, neg_neg]
 
+/-- `ε [-1] = [-1]`. -/
 theorem eps_mul_sym_neg_one : eps R * sym (-1) = sym (-1) := by
   rw [eps, neg_mul, form_neg_one_mul_sym_neg_one, neg_neg]
 
+/-- `η[a] = ⟨a⟩ - 1`, the definition of the form read backwards. -/
 theorem eta_mul_sym (a : Rˣ) : eta R * sym a = form a - 1 := by
   rw [form, add_sub_cancel_left]
 
+/-- `η ε = η`. -/
 theorem eta_mul_eps : eta R * eps R = eta R := by
   rw [← eps_mul_comm, eps_mul_eta]
 
+/-- `h [-1] = 0`, with `h = 1 + ⟨-1⟩`. -/
 theorem hyp_mul_sym_neg_one : (1 + form (-1 : Rˣ)) * sym (-1) = 0 := by
   rw [add_mul, one_mul, form_neg_one_mul_sym_neg_one, add_neg_cancel]
 
@@ -515,31 +579,38 @@ def map (f : R →+* S) : MilnorWittK R →+* MilnorWittK S :=
       rw [this]
       exact eta_mul_hyperbolic)
 
+/-- The induced map sends `[a]` to `[f(a)]`. -/
 @[simp]
 theorem map_sym (f : R →+* S) (a : Rˣ) : map f (sym a) = sym (Units.map (f : R →* S) a) :=
   lift_sym ..
 
+/-- The induced map sends `η` to `η`. -/
 @[simp]
 theorem map_eta (f : R →+* S) : map f (eta R) = eta S :=
   lift_eta ..
 
+/-- The identity of `R` induces the identity. -/
 theorem map_id : map (RingHom.id R) = RingHom.id (MilnorWittK R) :=
   ringHom_ext (fun a ↦ by simp) (by simp)
 
+/-- The induced maps compose: `K^{MW}_*` is a functor. -/
 theorem map_comp (g : S →+* T) (f : R →+* S) : map (g.comp f) = (map g).comp (map f) :=
   ringHom_ext (fun a ↦ by
     rw [RingHom.comp_apply, map_sym, map_sym, map_sym]
     congr 1) (by simp)
 
+/-- Applying two induced maps is applying the map of the composite. -/
 theorem map_map (g : S →+* T) (f : R →+* S) (x : MilnorWittK R) :
     map g (map f x) = map (g.comp f) x := by
   rw [map_comp]
   rfl
 
+/-- The induced map sends `⟨a⟩` to `⟨f(a)⟩`. -/
 @[simp]
 theorem map_form (f : R →+* S) (a : Rˣ) : map f (form a) = form (Units.map (f : R →* S) a) := by
   simp [form]
 
+/-- The induced map sends `ε` to `ε`. -/
 theorem map_eps {S : Type*} [CommRing S] (f : R →+* S) : map f (eps R) = eps S := by
   rw [eps, map_neg, map_form, eps]
   congr 2
@@ -560,19 +631,24 @@ sum of these subgroups. -/
 def degree (R : Type*) [CommRing R] (n : ℤ) : AddSubgroup (MilnorWittK R) :=
   AddSubgroup.closure (monomials R n)
 
+/-- The monomial `η^m [u₁] ⋯ [u_r]` lies in degree `r - m`. -/
 theorem eta_pow_mul_prod_mem_degree {n : ℤ} (m : ℕ) (l : List Rˣ) (h : (l.length : ℤ) - m = n) :
     eta R ^ m * (l.map sym).prod ∈ degree R n :=
   AddSubgroup.subset_closure ⟨m, l, h, rfl⟩
 
+/-- A symbol `[a]` has degree `1`. -/
 theorem sym_mem_degree (a : Rˣ) : sym a ∈ degree R 1 := by
   simpa using eta_pow_mul_prod_mem_degree (R := R) 0 [a] (by simp)
 
+/-- `η` has degree `-1`. -/
 theorem eta_mem_degree : eta R ∈ degree R (-1) := by
   simpa using eta_pow_mul_prod_mem_degree (R := R) 1 [] (by simp)
 
+/-- `1` has degree `0`. -/
 theorem one_mem_degree : (1 : MilnorWittK R) ∈ degree R 0 := by
   simpa using eta_pow_mul_prod_mem_degree (R := R) 0 [] (by simp)
 
+/-- A form `⟨a⟩` has degree `0`. -/
 theorem form_mem_degree (a : Rˣ) : form a ∈ degree R 0 := by
   refine add_mem one_mem_degree ?_
   simpa using eta_pow_mul_prod_mem_degree (R := R) 1 [a] (by simp)
@@ -581,6 +657,7 @@ section Map
 
 variable {S T : Type*} [CommRing S] [CommRing T]
 
+/-- Induced maps preserve the degree. -/
 theorem map_mem_degree (f : R →+* S) {n : ℤ} {x : MilnorWittK R} (hx : x ∈ degree R n) :
     map f x ∈ degree S n := by
   induction hx using AddSubgroup.closure_induction with
@@ -602,15 +679,18 @@ def degreeMap (f : R →+* S) (n : ℤ) : degree R n →+ degree S n where
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ (x : MilnorWittK R) y)
 
+/-- `degreeMap f n` is the restriction of `map f`. -/
 @[simp]
 theorem coe_degreeMap (f : R →+* S) (n : ℤ) (x : degree R n) :
     (degreeMap f n x : MilnorWittK S) = map f x :=
   rfl
 
+/-- The identity of `R` induces the identity in each degree. -/
 theorem degreeMap_id (n : ℤ) : degreeMap (RingHom.id R) n = AddMonoidHom.id _ := by
   ext x
   simp [map_id]
 
+/-- The maps in each degree compose: `K^{MW}_n` is a functor. -/
 theorem degreeMap_comp (g : S →+* T) (f : R →+* S) (n : ℤ) :
     degreeMap (g.comp f) n = (degreeMap g n).comp (degreeMap f n) := by
   ext x
@@ -635,23 +715,28 @@ def twist : MilnorWittK R →+* MilnorWittK R :=
     (fun a ↦ by rw [mul_assoc, sym_mul_eta, ← mul_assoc, eps_mul_comm, mul_assoc])
     (by rw [eps_mul_sym_neg_one]; exact eta_mul_hyperbolic)
 
+/-- The sign involution sends `[a]` to `ε[a]`. -/
 @[simp]
 theorem twist_sym (a : Rˣ) : twist (sym a) = eps R * sym a :=
   lift_sym ..
 
+/-- The sign involution fixes `η`. -/
 @[simp]
 theorem twist_eta : twist (eta R) = eta R :=
   lift_eta ..
 
+/-- The sign involution fixes the forms `⟨a⟩`. -/
 @[simp]
 theorem twist_form (a : Rˣ) : twist (form a) = form a := by
   rw [form, map_add, map_one, map_mul, twist_eta, twist_sym, ← mul_assoc, ← eps_mul_comm,
     eps_mul_eta]
 
+/-- The sign involution fixes `ε`. -/
 @[simp]
 theorem twist_eps : twist (eps R) = eps R := by
   rw [eps, map_neg, twist_form]
 
+/-- The sign involution is an involution. -/
 theorem twist_twist (x : MilnorWittK R) : twist (twist x) = x := by
   have : (twist (R := R)).comp twist = RingHom.id _ :=
     ringHom_ext (fun a ↦ by
@@ -694,9 +779,11 @@ theorem sym_mul_sym_neg (a : Fˣ) : sym a * sym (-a) = 0 := by
   rw [h₂, neg_mul, mul_assoc, sym_mul_sym_of_add_eq_one hac, mul_zero, neg_zero, mul_zero,
     neg_zero]
 
+/-- `[-a] = [-1] + ⟨-1⟩[a]`. -/
 theorem sym_neg (a : Fˣ) : sym (-a) = sym (-1) + form (-1) * sym a := by
   rw [← sym_mul_eq_add_form_mul, neg_one_mul]
 
+/-- `[-a] = [a] + ⟨a⟩[-1]`. -/
 theorem sym_neg' (a : Fˣ) : sym (-a) = sym a + form a * sym (-1) := by
   rw [← sym_mul_eq_add_form_mul, mul_neg_one]
 
@@ -743,15 +830,18 @@ theorem form_add_form_neg (a : Fˣ) : form a + form (-a) = hyp F := by
   rw [hyp, eq_comm, ← sub_eq_zero, ← h]
   abel
 
+/-- `⟨a⟩⟨a⟩ = 1` over a field. -/
 theorem form_mul_form_self (a : Fˣ) : form a * form a = 1 := by
   rw [← form_mul, form_mul_self]
 
+/-- `⟨a⁻¹⟩ = ⟨a⟩` over a field. -/
 @[simp]
 theorem form_inv (a : Fˣ) : form a⁻¹ = form a := by
   have h := congrArg (fun x ↦ form a⁻¹ * x) (form_mul_form_self a)
   simp only [← mul_assoc, form_inv_mul_form, one_mul, mul_one] at h
   exact h.symm
 
+/-- `⟨a⟩⟨-a⟩ = ⟨-1⟩` over a field. -/
 theorem form_mul_form_neg (a : Fˣ) : form a * form (-a) = form (-1) := by
   rw [← form_mul, mul_neg, ← neg_one_mul, form_mul, form_mul_self, mul_one]
 
@@ -805,7 +895,9 @@ def serreDatum : SerreDatum (MilnorWittK F) where
   e := sym (-1)
   e_mul := sym_neg_one_mul
 
+/-- The endomorphism of Morel's datum is the sign involution. -/
 @[simp] theorem serreDatum_σ {F : Type*} [Field F] : (serreDatum F).σ = twist := rfl
+/-- The element of Morel's datum is `[-1]`. -/
 @[simp] theorem serreDatum_e {F : Type*} [Field F] : (serreDatum F).e = sym (-1) := rfl
 
 end Field
