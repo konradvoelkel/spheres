@@ -3,6 +3,21 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: the second round of wave 3: the Serre spectral sequence, 𝔾ₘ^{∧q} as a quadric, homotopies in SH
+
+No new proof: 157 as before, 3,455 statements.
+
+- **The Serre spectral sequence (C3.2a).** Over a CW complex it converges strongly in every degree, and in the coordinates of the Gysin
+  sequence it gives its exact sequence (`serreGysin_exact`); left is to name the abutment $H_m(E)$ and $E^2$ as twisted homology.
+- **$\mathbb{G}_m^{\wedge q}$ and $Q_q$ (M3).** The comparison map is a Nisnevich-local isomorphism, and $Q_q$ is $\mathbb{A}^1$-invariant
+  in every characteristic.
+- **The Betti realization (R2).** The realization of motivic spaces over $\mathbb{R}$ and its right adjoint, with the realization of
+  representables.
+- **Homotopies in $SH(S)$ (K5.2).** Homotopic maps of motivic spectra are equal in $SH(S)$, through a cylinder that works for any
+  homotopy data. K5 stops here: the existence of a completion of the sphere stays open.
+- **Representation spheres (E3a).** $S^\rho$ for an orthogonal representation of any group, with its fixed points and underlying sphere;
+  the $C_2$ spheres are the sign representation's.
+
 ## 2026-12-20 — Lean: the first round of wave 3: a spectral sequence with two rows apart, the start of the Betti realization
 
 No new proof: 157 as before, 3,455 statements.

@@ -382,6 +382,11 @@ Everything else is independent.
   each lane to its first good sub-milestone and then paused: lane C C3.2 (the Serre spectral sequence in the cohomological shape); lane G
   M3's local isomorphism and 𝔸¹-invariance; lane K R2, then pause; lane L K5.2 (homotopic maps are equal in `SH`), then K5 stops with
   existence open; lane U E3a.
+  Done in the second round: C3.2a (the Serre spectral sequence over a CW complex converges strongly; `serreGysin_exact`; C3.2b next,
+  150–300 lines); M3 steps 2 and 3 (𝔾ₘ^{∧q} → Q_q a Nisnevich-local isomorphism, Q_q 𝔸¹-invariant in every characteristic; next Q_q as a
+  local discrete space S, its values M, V4.3 L); R2 (`bettiRe ⊣ bettiSing`; R3 next); K5.2 (homotopic maps of motivic spectra are equal in
+  `SH(S)`; K5 stopped, the rest 13–20 sessions, mostly K5.4; completions in `SH(C₂)` first would cost 5–8); E3a (`RepSph` for any group;
+  E3b next). All five lanes paused.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
