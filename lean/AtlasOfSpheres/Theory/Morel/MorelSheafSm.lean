@@ -29,6 +29,16 @@ given at the generic points of the source, so nothing has to be glued and the sc
 separated; the graph is used for local rings only (`MorelPullback.lean`). This reorganization is
 ours. `SmSite` has all smooth `k`-schemes, not only Morel's separated ones of finite type. The
 uniqueness in Lemma 1.12 is not formalized.
+
+## Generality
+
+The local rings of a smooth `k`-scheme (first section) are for any field `k`. The value, `smMap` and
+`sheafSm` are for a perfect field `k`, any `UnramifiedDatum` over `k`, and the smooth `k`-schemes of
+`SmSite`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, pp. 26–29.
 -/
 
 universe u
@@ -52,22 +62,27 @@ variable {k : Type u} [Field k] (X : SmSite (Spec (CommRingCat.of k))) (x : X.le
 /-- The structure map of a smooth `k`-scheme, with target `Spec k`. -/
 def SmSite.toBase : X.left ⟶ Spec (CommRingCat.of k) := X.hom
 
+/-- The structure map of a smooth `k`-scheme is smooth. -/
 instance : Smooth (SmSite.toBase X) := X.prop
 
 /-- The structure map `k → 𝒪_{X,x}`. -/
 def stalkStructureMap : CommRingCat.of k ⟶ X.left.presheaf.stalk x :=
   (Scheme.ΓSpecIso (.of k)).inv ≫ (SmSite.toBase X).appTop ≫ X.left.presheaf.germ ⊤ x trivial
 
+/-- The local ring `𝒪_{X,x}` is a `k`-algebra through the structure map. -/
 instance stalkAlgebra : Algebra k (X.left.presheaf.stalk x) :=
   (stalkStructureMap X x).hom.toAlgebra
 
+/-- The structure map of `k` into `𝒪_{X,x}` is `stalkStructureMap`. -/
 theorem algebraMap_stalk_eq :
     algebraMap k (X.left.presheaf.stalk x) = (stalkStructureMap X x).hom :=
   rfl
 
+/-- The local rings of a smooth `k`-scheme are regular. -/
 instance : IsRegularLocalRing (X.left.presheaf.stalk x) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (SmSite.toBase X) x
 
+/-- The local rings of a smooth `k`-scheme are essentially of finite type over `k`. -/
 instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.left.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -117,6 +132,7 @@ def stalkAlgHom {Y : SmSite (Spec (CommRingCat.of k))} (f : Y ⟶ X) (y : Y.left
       (stalkStructureMap Y y).hom c
     rw [stalkStructureMap_stalkMap]
 
+/-- The map of local rings induced by a morphism of smooth `k`-schemes is a local homomorphism. -/
 instance {Y : SmSite (Spec (CommRingCat.of k))} (f : Y ⟶ X) (y : Y.left) :
     IsLocalHom (stalkAlgHom X f y) :=
   ⟨fun a h ↦ isUnit_of_map_unit (f.left.stalkMap y).hom a h⟩
@@ -134,6 +150,7 @@ theorem exists_minimalPoint_specializes : ∃ η : MinimalPoint X.left, (η : X.
 def genericBelow : MinimalPoint X.left :=
   (exists_minimalPoint_specializes X x).choose
 
+/-- The generic point below `x` specializes to `x`. -/
 theorem genericBelow_specializes : (genericBelow X x : X.left) ⤳ x :=
   (exists_minimalPoint_specializes X x).choose_spec
 
@@ -165,6 +182,7 @@ theorem minimalPoint_eq_of_specializes (η η' : MinimalPoint X.left) (h : (η :
       (le_of_eq_of_le (generizationPrime_eq_bot a.2 ha) bot_le)
   exact Subtype.ext ((key η η' h h').antisymm (key η' η h' h)).eq
 
+/-- Every generic point that specializes to `x` is the generic point below `x`. -/
 theorem genericBelow_eq {η : MinimalPoint X.left} (h : (η : X.left) ⤳ x) : genericBelow X x = η :=
   minimalPoint_eq_of_specializes _ _ (genericBelow_specializes X x) h
 
@@ -281,6 +299,7 @@ def valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.left) ⤳ x) 
 def value (x : X.left) : S.sections X.left →+ S.obj (X.left.residueField x) :=
   S.valueFrom x (genericBelow X x) (genericBelow_specializes X x)
 
+/-- The value at `x` is computed along any generic point `η` that specializes to `x`. -/
 theorem value_eq_valueFrom (x : X.left) (η : MinimalPoint X.left) (h : (η : X.left) ⤳ x) :
     S.value x = S.valueFrom x η h := by
   obtain rfl := genericBelow_eq h
@@ -452,6 +471,7 @@ theorem smFamily_mem (α : S.sections X.left) : S.smFamily f α ∈ S.sections Y
 def smMap : S.sections X.left →+ S.sections Y.left :=
   (S.smFamily f).codRestrict _ (S.smFamily_mem f)
 
+/-- At a generic point `ζ` of `Y`, `f^* α` is the value of `α` at `f ζ`, mapped into `κ(ζ)`. -/
 theorem smMap_apply (α : S.sections X.left) (ζ : MinimalPoint Y.left) :
     (S.smMap f α).1 ζ = S.map (f.left.residueFieldMap ζ).hom (S.value (f.left ζ) α) :=
   rfl
@@ -482,6 +502,7 @@ theorem value_smMap (y : Y.left) (α : S.sections X.left) :
       (Y.left.residueField ζ) (Y.left.residueField y)) (Subtype.ext e)
   · exact congr($(Scheme.residue_residueFieldMap f.left y).hom a).symm
 
+/-- The restriction along the identity is the identity. -/
 theorem smMap_id (α : S.sections X.left) : S.smMap (𝟙 X) α = α := by
   refine Subtype.ext (funext fun ζ ↦ ?_)
   rw [S.smMap_apply]
@@ -490,6 +511,7 @@ theorem smMap_id (α : S.sections X.left) : S.smMap (𝟙 X) α = α := by
   rw [Scheme.residueFieldMap_id, S.value_minimalPoint]
   exact S.toUnramifiedTheory.map_id_apply _
 
+/-- Restriction is functorial: `(g ≫ f)^* α = g^* (f^* α)`. -/
 theorem smMap_comp {Z : SmSite (Spec (CommRingCat.of k))} (g : Z ⟶ Y) (α : S.sections X.left) :
     S.smMap (g ≫ f) α = S.smMap g (S.smMap f α) := by
   refine Subtype.ext (funext fun ζ ↦ ?_)

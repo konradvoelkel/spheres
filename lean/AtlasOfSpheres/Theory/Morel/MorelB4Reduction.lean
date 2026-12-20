@@ -15,6 +15,18 @@ argument is mine.
 
 `ResidueTheory.B4.of_surjective`: (B4) passes to a quotient theory; Morel obtains Milnor
 K-theory as such a quotient (Lemma 2.32 and Example 2.33, p. 84).
+
+## Generality
+
+`ratFuncMap φ` is for any homomorphism of fields `φ : F → E`. The reduction `B4_of_infinite` is for
+any `ResidueTheory` with (HA) and any field `F` with a discrete valuation; `B4.of_surjective` for a
+surjection from a `ResidueTheory` with (B4) and (HA) onto one with (HA) that commutes with the maps
+of fields and the residues.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Remark 1.17 and the proof of (B4), p. 78;
+Lemma 2.32 and Example 2.33, p. 84. The reduction itself is not Morel's.
 -/
 
 universe u
@@ -39,6 +51,7 @@ def ratFuncMap : RatFunc F →+* RatFunc E :=
     rw [Submonoid.mem_comap, mem_nonZeroDivisors_iff_ne_zero]
     exact (Polynomial.map_ne_zero_iff φ.injective).2 (nonZeroDivisors.ne_zero hp)
 
+/-- `F(T) → E(T)` sends the polynomial `p` to the polynomial `p.map φ`. -/
 theorem ratFuncMap_algebraMap (p : F[X]) :
     ratFuncMap φ (algebraMap F[X] (RatFunc F) p) = algebraMap E[X] (RatFunc E) (p.map φ) := by
   rw [ratFuncMap, RatFunc.coe_mapRingHom_eq_coe_map]
@@ -47,9 +60,11 @@ theorem ratFuncMap_algebraMap (p : F[X]) :
     exact (Polynomial.map_ne_zero_iff φ.injective).2 (nonZeroDivisors.ne_zero hq)) p 1
   simpa using h
 
+/-- `F(T) → E(T)` sends the constant `a` to the constant `φ a`. -/
 theorem ratFuncMap_C (a : F) : ratFuncMap φ (RatFunc.C a) = RatFunc.C (φ a) := by
   rw [← RatFunc.algebraMap_C, ratFuncMap_algebraMap, Polynomial.map_C, RatFunc.algebraMap_C]
 
+/-- On the constants `F`, the map `F(T) → E(T)` is `φ`. -/
 theorem ratFuncMap_comp_C : (ratFuncMap φ).comp RatFunc.C = RatFunc.C.comp φ :=
   RingHom.ext (ratFuncMap_C φ)
 
@@ -274,31 +289,39 @@ include hu
 private def constantsLift : v.valuationSubring →+* u.valuationSubring :=
   ((gaussEv v).comp C).codRestrict u.valuationSubring.toSubring fun a ↦ hu.le_one (C a)
 
+/-- The image of a constant of `O` in `F(S)` is the constant of `F`. -/
 private theorem coe_constantsLift (a : v.valuationSubring) :
     (constantsLift hu a : RatFunc F) = RatFunc.C (a : F) :=
   gaussEv_C a
 
+/-- A polynomial of `O[T]` has the same image in `F(S)[T]` through the valuation ring of `v[S]` as
+through `F`. -/
 private theorem fracPoly_constantsLift (a : v.valuationSubring[X]) :
     fracPoly u (a.map (constantsLift hu)) = (fracPoly v a).map RatFunc.C := by
   rw [coe_mapRingHom, coe_mapRingHom, Polynomial.map_map, Polynomial.map_map]
   exact congrArg (fun f ↦ a.map f) (RingHom.ext (coe_constantsLift hu))
 
+/-- `gaussEv` for `v[S]` of a polynomial with coefficients in `O` is `gaussEv` for `v` followed by
+`F(T) → F(S)(T)`. -/
 private theorem gaussEv_constantsLift (a : v.valuationSubring[X]) :
     gaussEv u (a.map (constantsLift hu)) = ratFuncMap RatFunc.C (gaussEv v a) := by
   change algebraMap _ _ (fracPoly u (a.map (constantsLift hu))) =
     ratFuncMap RatFunc.C (algebraMap _ _ (fracPoly v a))
   rw [ratFuncMap_algebraMap, fracPoly_constantsLift]
 
-/-- The residue field of `v[S]` is `κ(S)`. -/
+/-- The residue field of `v[S]` is `κ(v)(S)`, through `ι`. -/
 private def gaussEquiv : IsLocalRing.ResidueField u.valuationSubring ≃+*
     RatFunc (IsLocalRing.ResidueField v.valuationSubring) :=
   RingEquiv.ofBijective ι ⟨ι.injective, hu.gauss_surjective⟩
 
+/-- The map `κ(v) → κ(v[S])` of residue fields induced by the constants,
+`κ(v) ⊂ κ(v)(S) ≅ κ(v[S])`. -/
 private def constantsResidue :
     IsLocalRing.ResidueField v.valuationSubring →+*
       IsLocalRing.ResidueField u.valuationSubring :=
   (gaussEquiv hu).symm.toRingHom.comp RatFunc.C
 
+/-- The residue of a constant of `O` in `κ(v[S])` is the image of its residue in `κ(v)`. -/
 private theorem residue_constantsLift (a : v.valuationSubring) :
     IsLocalRing.residue u.valuationSubring (constantsLift hu a) =
       constantsResidue hu (IsLocalRing.residue v.valuationSubring a) := by
@@ -307,11 +330,14 @@ private theorem residue_constantsLift (a : v.valuationSubring) :
   rw [(gaussEquiv hu).apply_symm_apply]
   exact (hu.map_residue (C a)).trans (gaussRed_C a)
 
+/-- The reduction of a polynomial of `O[T]` for `v[S]` is its reduction for `v`, with the
+coefficients mapped to `κ(v[S])`. -/
 private theorem resPoly_constantsLift (a : v.valuationSubring[X]) :
     resPoly u (a.map (constantsLift hu)) = (resPoly v a).map (constantsResidue hu) := by
   rw [coe_mapRingHom, coe_mapRingHom, Polynomial.map_map, Polynomial.map_map]
   exact congrArg (fun f ↦ a.map f) (RingHom.ext (residue_constantsLift hu))
 
+/-- The residue field `κ(v[S])` of `v[S]` is infinite. -/
 private theorem infinite_residueField :
     Infinite (IsLocalRing.ResidueField u.valuationSubring) := by
   refine Infinite.of_injective (fun n : ℕ ↦ (gaussEquiv hu).symm
@@ -322,6 +348,7 @@ private theorem infinite_residueField :
   have := congrArg natDegree (RatFunc.algebraMap_injective _ h')
   rwa [natDegree_X_pow, natDegree_X_pow] at this
 
+/-- A monic irreducible polynomial over `κ(v)` stays irreducible over `κ(v[S])`. -/
 private theorem irreducible_constantsResidue
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) :
     Irreducible (Q.1.map (constantsResidue hu)) := by

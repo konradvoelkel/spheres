@@ -26,6 +26,17 @@ over `κ(v)`). `A` is any localization of `O[T]` at `q` inside `F(T)`. For a `Re
 may be ramified over `O` (`T² - ϖ`), and then (B4) (ii) says nothing. The condition
 `maximalIdeal (A ⧸ p₀) = (ϖ)` is therefore part of the statement here; the choice of the
 projection in the presentation lemma can meet it.
+
+## Generality
+
+For any `ResidueTheory` with (HA) and (B4), any discrete valuation `v` of any field `F` with
+uniformizer `ϖ`, and any ring `A` that is a localization of `O[T]` at the prime `q` of `Q` with a
+map to `F(T)` over `gaussEv`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Corollary 1.40 and Lemma 1.43, pp. 52 and
+54. The page of each further result is not recorded here, so without a locator.
 -/
 
 universe u
@@ -51,17 +62,21 @@ variable {F : Type u} [Field F] {v : Valuation F ℤᵐ⁰} {ϖ : v.valuationSub
 /-- The prime ideal of `O[T]` of the closed point `Q` of the special fibre. -/
 def affinePointIdeal : Ideal v.valuationSubring[X] := RingHom.ker (pointRed v Q)
 
+/-- The prime ideal of the closed point `Q` of the special fibre is prime. -/
 instance : (affinePointIdeal Q).IsPrime := RingHom.ker_isPrime _
 
+/-- A polynomial `a ∈ O[T]` lies in the prime of `Q` if and only if `Q` divides its reduction. -/
 theorem mem_affinePointIdeal_iff (a : v.valuationSubring[X]) :
     a ∈ affinePointIdeal Q ↔ Q.1 ∣ resPoly v a :=
   Q.residueHom_eq_zero_iff _
 
 include hϖ
 
+/-- The reduction of the constant `ϖ` to `κ(v)[T]` is zero. -/
 theorem resPoly_C_uniformizer : resPoly v (C ϖ) = 0 :=
   (C_uniformizer_dvd_iff hϖ _).1 dvd_rfl
 
+/-- The constant `ϖ` lies in the prime ideal of the closed point `Q`. -/
 theorem C_uniformizer_mem : C ϖ ∈ affinePointIdeal Q := by
   rw [mem_affinePointIdeal_iff, resPoly_C_uniformizer hϖ]
   exact dvd_zero _
@@ -105,6 +120,7 @@ theorem exists_fraction_affine (x : A) : ∃ (a s : v.valuationSubring[X]), resP
 omit hϖ [IsDomain A] [IsLocalization.AtPrime A (affinePointIdeal Q)]
   [IsFractionRing A (RatFunc F)] Q in
 include hev in
+/-- If `A` carries a map to `F(T)` over `gaussEv`, then `O[T] → A` is injective. -/
 theorem algebraMap_injective_of_gaussEv :
     Function.Injective (algebraMap v.valuationSubring[X] A) := fun a b h ↦ by
   have h' := congrArg (algebraMap A (RatFunc F)) h
@@ -114,6 +130,7 @@ theorem algebraMap_injective_of_gaussEv :
 omit [IsFractionRing A (RatFunc F)] [IsDomain A]
   [IsLocalization.AtPrime A (affinePointIdeal Q)] Q in
 include hev in
+/-- The image of `ϖ` in `A` is nonzero. -/
 theorem algebraMap_uniformizer_ne_zero : algebraMap v.valuationSubring[X] A (C ϖ) ≠ 0 :=
   fun h ↦ C_ne_zero.2 (uniformizer_ne_zero hϖ)
     (algebraMap_injective_of_gaussEv A hev (by rw [h, map_zero]))

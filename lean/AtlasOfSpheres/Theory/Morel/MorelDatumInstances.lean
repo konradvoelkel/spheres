@@ -23,6 +23,17 @@ The two instances of `ResidueTheory` (Morel, *`𝔸¹`-algebraic topology over a
   (`milnorWittResidueTheory_mem_unramified_iff`, `milnorResidueTheory_mem_unramified_iff`), and
   the specialization `∂([π]α)` of an unramified class is the usual one
   (`coe_milnorWittResidueTheory_specialization`, `coe_milnorResidueTheory_specialization`).
+
+## Generality
+
+Both instances are `ResidueTheory`s on all fields of a universe `u`; the lemmas on
+`milnorWittResidue` and on Milnor K-theory hold for every field `F` with a discrete valuation `v`
+and an element `t` of order one.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: §1.3 and §2; Theorem 2.15 and Proposition
+2.17. The page of each further result is not recorded here, so without a locator.
 -/
 
 universe u
@@ -48,6 +59,8 @@ theorem ord_algebraMap_nonneg_of_ord_eq_one {F E : Type*} [Field F] [Field E] [A
 
 namespace MilnorWittK
 
+/-- The sign involution `twist` commutes with the maps of Milnor–Witt K-theory induced by ring
+homomorphisms. -/
 theorem twist_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : MilnorWittK R) :
     twist (map f x) = map f (twist x) := by
   refine RingHom.congr_fun (f := twist.comp (map f)) (g := (map f).comp twist)
@@ -56,6 +69,7 @@ theorem twist_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : M
       map_sym]
   · rw [RingHom.comp_apply, RingHom.comp_apply, map_eta, twist_eta, twist_eta, map_eta]
 
+/-- `⟨(-1)ⁱ⟩ = ⟨-1⟩ⁱ`. -/
 theorem form_neg_one_pow {R : Type*} [CommRing R] (i : ℕ) :
     form ((-1 : Rˣ) ^ i) = form (-1 : Rˣ) ^ i := by
   induction i with
@@ -111,10 +125,12 @@ variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord
 def morelResidue : MilnorWittK F →+ MilnorWittK (IsLocalRing.ResidueField v.valuationSubring) :=
   (twist : MilnorWittK _ →+* _).toAddMonoidHom.comp (milnorWittResidue v t ht)
 
+/-- Morel's residue is the sign involution of `milnorWittResidue`. -/
 theorem morelResidue_apply (x : MilnorWittK F) :
     morelResidue v t ht x = twist (milnorWittResidue v t ht x) :=
   rfl
 
+/-- Morel's residue and `milnorWittResidue` have the same kernel. -/
 theorem morelResidue_eq_zero_iff (x : MilnorWittK F) :
     morelResidue v t ht x = 0 ↔ milnorWittResidue v t ht x = 0 := by
   rw [morelResidue_apply]
@@ -343,6 +359,7 @@ def milnorDegree (F : Type*) [Field F] : ℤ → AddSubgroup (MilnorK F)
 
 variable {F : Type*} [Field F]
 
+/-- The map `K^M_*(F) → K^M_*(E)` induced by a homomorphism of fields preserves the degree `n`. -/
 theorem map_mem_milnorDegree {E : Type*} [Field E] (φ : F →+* E) {n : ℤ} {x : MilnorK F}
     (hx : x ∈ milnorDegree F n) : MilnorK.map φ x ∈ milnorDegree E n := by
   cases n with
@@ -351,6 +368,8 @@ theorem map_mem_milnorDegree {E : Type*} [Field E] (φ : F →+* E) {n : ℤ} {x
     rw [(AddSubgroup.mem_bot.1 hx : x = 0), map_zero]
     exact zero_mem _
 
+/-- Multiplying a class of degree `m` by the symbol `[a]` of a unit gives a class of degree
+`m + 1`. -/
 theorem ofUnit_mul_mem_milnorDegree (a : Fˣ) {m n : ℤ} (h : m + 1 = n) {x : MilnorK F}
     (hx : x ∈ milnorDegree F m) : ofUnit a * x ∈ milnorDegree F n := by
   cases m with
@@ -365,6 +384,7 @@ theorem ofUnit_mul_mem_milnorDegree (a : Fˣ) {m n : ℤ} (h : m + 1 = n) {x : M
 
 variable (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
 
+/-- For `m + 1 = n`, `(-1)^m` times the residue of a class of degree `n` has degree `m`. -/
 theorem negOnePow_smul_milnorResidue_mem {m n : ℤ} (h : m + 1 = n) {x : MilnorK F}
     (hx : x ∈ milnorDegree F n) :
     (m.negOnePow : ℤ) • v.milnorResidue t ht x ∈

@@ -44,6 +44,18 @@ ramification index one. (B5) itself is proved by Morel with (B4) and the present
   build the coefficient field over an imperfect `k₀`.
 
 Lemma 1.45 (2), the invariance of `H²_z` under étale maps, is not formalized.
+
+## Generality
+
+`a4_of_B5` is for every field `k₀` and a `ResidueTheory` with (HA). `a4At_of_B5At` is for a regular
+local ring `A` of dimension two over `k₀` with a separably generated residue field, and an
+essentially étale extension of `A` that contains its residue field.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46, pp. 56–59; Lemmas 1.43,
+1.45 and 1.47 and Remark 1.17 are named here, but their pages were not recorded, so without a
+locator.
 -/
 
 universe u

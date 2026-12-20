@@ -17,6 +17,16 @@ degree less than `d` and `Q ∤ Ḡ`.
   degree less than `d`, "from this it follows easily". The argument here is mine: if the leading
   coefficient of `P` is a unit, an induction on the order at `Q`; if not, the substitution
   `s = 1/(t - a)` with `P̄(ā) ≠ 0`, which makes it one.
+
+## Generality
+
+The statements are for any discrete valuation `v` of any field `F` with uniformizer `ϖ` and an
+infinite residue field `κ(v)`, and any ring map `ev` from `O[T]` to a field; no theory with residues
+is involved.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 2.28, p. 78.
 -/
 
 universe u
@@ -43,6 +53,7 @@ def lowUnits (ev : v.valuationSubring[X] →+* K) (ϖ : v.valuationSubring) (d :
 
 include hϖ
 
+/-- The constant `ϖ` is irreducible in `O[T]`. -/
 theorem irreducible_C_uniformizer : Irreducible (C ϖ : v.valuationSubring[X]) :=
   (prime_C_iff.2 (irreducible_of_ord_eq_one v hϖ).prime).irreducible
 
@@ -168,6 +179,9 @@ private theorem exists_eval_residue_ne_zero {g : (IsLocalRing.ResidueField v.val
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective b
   exact ⟨a, fun h ↦ hb (Multiset.mem_toFinset.2 (mem_roots'.2 ⟨hg, h⟩))⟩
 
+/-- **Lemma 2.28, the case `P̄ = Q R` with `Q ∤ R`**: the units `ev G` with `deg G < d` and `Q ∤ Ḡ`,
+together with `ev ϖ`, generate the units, for the point `Pm` below a primitive `P` of degree
+`d`. -/
 theorem case_two {P : v.valuationSubring[X]} {Pm : MonicIrreducible F} {c : F}
     (hP : fracPoly v P = C c * Pm.1) (hprim : resPoly v P ≠ 0)
     (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))

@@ -21,6 +21,17 @@ polynomial over `κ(v)`: a closed point of the special fibre of `𝔸¹_O`.
 * `exists_forall_residue_eq_of_meets`: **Lemma 1.39**.
 
 The local ring of `𝔸¹_O` at `Q`, Corollary 1.40 and Lemma 1.43 are in `MorelAffineLocal.lean`.
+
+## Generality
+
+The statements on `MonicIrreducible F` hold over any field `F`. The diagram (1.3) and what follows
+are for any `ResidueTheory`, with (HA) and (B4) where a hypothesis names them, and any discrete
+valuation `v` of any field `F` with a uniformizer `ϖ`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the diagram (1.3), the sequence (1.4) and
+Lemma 1.39, pp. 50–52. The page of each further result is not recorded here, so without a locator.
 -/
 
 universe u
@@ -312,6 +323,8 @@ def pointBoundary (Pm : MonicIrreducible F) :
       rw [map_sub, map_sub, sub_sub, sub_eq_zero] at h0
       exact h0
 
+/-- If a class `x` of `M(F(T))` has residue zero at every point of the line other than `P`, then
+`∂_Q^{ϖ,P}` of its residue at `P` is `∂_{v[T]} x`. -/
 theorem pointBoundary_residue (Pm : MonicIrreducible F) {x : T.obj (RatFunc F) n}
     (hx : ∀ P' : MonicIrreducible F, P' ≠ Pm →
       T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) :
@@ -335,6 +348,8 @@ def pointBoundarySum : (Π₀ P : MonicIrreducible F,
   DFinsupp.sumAddHom fun P ↦ T.pointBoundary hϖ hu Q h₁ h₂ hHA P
 
 open Classical in
+/-- The sum `Σ_P ∂_Q^{ϖ,P}` of the point boundaries, on a family supported at the single point `P`,
+is `∂_Q^{ϖ,P}`. -/
 theorem pointBoundarySum_single (Pm : MonicIrreducible F)
     (y : T.obj (IsLocalRing.ResidueField Pm.valuation.valuationSubring) m) :
     T.pointBoundarySum hϖ hu Q h₁ h₂ hHA (DFinsupp.single Pm y) =

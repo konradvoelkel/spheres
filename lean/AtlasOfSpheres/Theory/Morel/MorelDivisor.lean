@@ -33,6 +33,17 @@ one.
 Both apply (A4) to the local ring of `A` at a prime of height two (`exists_point_localization`).
 The base field is taken perfect so that these local rings, and the quotients `A'`, are again
 essentially smooth with a separable residue field.
+
+## Generality
+
+`restrict` is for any domain `A` with a point `y` of height one and any `UnramifiedDatum` over any
+field `k`. The consequences of (A4) (`restrict_mem_unramifiedOn`, `restrict_restrict_eq`) are for a
+perfect field `k` and a regular local ring `A` that is essentially of finite type over `k`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the proof of Lemma 1.12, p. 26; the axiom
+(A4), p. 25; Lemma 1.13.
 -/
 
 universe u
@@ -234,12 +245,14 @@ abbrev localizationAlgebra (P : Ideal A) [P.IsPrime] : Algebra (Localization.AtP
   IsLocalization.localizationAlgebraOfSubmonoidLe _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
 omit [IsRegularLocalRing A] in
+/-- `A → A_P → F` is a tower of algebras, for the local ring `A_P` of `A` at `P` in `F`. -/
 theorem localization_isScalarTower (P : Ideal A) [P.IsPrime] :
     letI := localizationAlgebra (F := F) P
     IsScalarTower A (Localization.AtPrime P) F :=
   IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ P.primeCompl_le_nonZeroDivisors
 
 omit [IsRegularLocalRing A] in
+/-- `F` is the fraction field of the local ring of `A` at `P`. -/
 theorem localization_isFractionRing (P : Ideal A) [P.IsPrime] :
     letI := localizationAlgebra (F := F) P
     IsFractionRing (Localization.AtPrime P) F :=

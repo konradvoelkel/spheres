@@ -27,6 +27,16 @@ a local homomorphism `φ : A → B` of regular local rings essentially of finite
 
 The two lemmas the last two are used for in `MorelSheafSm.lean` are ours; Morel states the
 functoriality with a diagram of closed immersions and smooth projections (p. 29).
+
+## Generality
+
+For a perfect field `k` and a local `k`-algebra homomorphism `φ : A → B` of regular local rings that
+are essentially of finite type over `k`, with `A` and `B` domains. The graph ring `GraphRing φ` is
+defined for any `k`-algebra `A` and any regular local `k`-algebra `B`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.12, pp. 28–29.
 -/
 
 universe u
@@ -240,6 +250,7 @@ theorem isRegularLocalRing_closedFibre (A C : Type u) [CommRing A] [IsLocalRing 
   have : Algebra.EssFiniteType K (C ⧸ I) := Algebra.EssFiniteType.of_comp A K _
   exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := K)
 
+/-- The range of `Fin.append x y` is the union of the ranges of `x` and `y`. -/
 private theorem range_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fin n → α) :
     Set.range (Fin.append x y) = Set.range x ∪ Set.range y := by
   rw [← Set.Sum.elim_range, ← Fin.append_comp_sumElim]
@@ -334,6 +345,7 @@ def graphMul : A ⊗[k] B →ₐ[k] B :=
 def graphPrime : Ideal (A ⊗[k] B) :=
   (maximalIdeal B).comap (graphMul φ).toRingHom
 
+/-- The prime of `A ⊗[k] B` at the graph is prime. -/
 instance : (graphPrime φ).IsPrime :=
   Ideal.IsPrime.comap _
 
@@ -345,15 +357,18 @@ def graphMap : GraphRing φ →+* B :=
   IsLocalization.lift (M := (graphPrime φ).primeCompl) (g := (graphMul φ).toRingHom) fun s ↦
     notMem_maximalIdeal.1 s.2
 
+/-- `graphMap` sends the image of `t ∈ A ⊗[k] B` in the local ring of the graph to `graphMul t`. -/
 theorem graphMap_algebraMap (t : A ⊗[k] B) :
     graphMap φ (algebraMap (A ⊗[k] B) (GraphRing φ) t) = graphMul φ t :=
   IsLocalization.lift_eq _ t
 
+/-- The map from the local ring of the graph to `B` is surjective. -/
 theorem graphMap_surjective : Function.Surjective (graphMap φ) := fun b ↦
   ⟨algebraMap (A ⊗[k] B) (GraphRing φ) (1 ⊗ₜ b), by
     rw [graphMap_algebraMap]
     simp [graphMul]⟩
 
+/-- On `A`, the map from the local ring of the graph to `B` is `φ`. -/
 theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing φ) a) = φ a := by
   rw [IsScalarTower.algebraMap_apply A (A ⊗[k] B) (GraphRing φ), graphMap_algebraMap]
   change graphMul φ (a ⊗ₜ 1) = φ a
@@ -362,22 +377,29 @@ theorem graphMap_algebraMap_left (a : A) : graphMap φ (algebraMap A (GraphRing 
 variable [PerfectField k] [IsRegularLocalRing A] [IsDomain A] [Algebra.EssFiniteType k A]
   [IsDomain B] [Algebra.EssFiniteType k B]
 
+/-- `A ⊗[k] B` is essentially of finite type over `k`. -/
 instance : Algebra.EssFiniteType k (A ⊗[k] B) := Algebra.EssFiniteType.comp k A _
 
+/-- `A ⊗[k] B` is noetherian. -/
 instance : IsNoetherianRing (A ⊗[k] B) := Algebra.EssFiniteType.isNoetherianRing k _
 
+/-- The local ring of the graph is essentially of finite type over `k`. -/
 instance : Algebra.EssFiniteType k (GraphRing φ) := Algebra.EssFiniteType.comp k (A ⊗[k] B) _
 
+/-- The local ring of the graph is flat over `A`. -/
 instance : Module.Flat A (GraphRing φ) := Module.Flat.trans A (A ⊗[k] B) _
 
+/-- The local ring of the graph is formally smooth over `A`. -/
 instance : Algebra.FormallySmooth A (GraphRing φ) := by
   have := formallySmooth_of_perfectField k B
   have : Algebra.FormallySmooth (A ⊗[k] B) (GraphRing φ) :=
     Algebra.FormallySmooth.of_isLocalization (graphPrime φ).primeCompl
   exact Algebra.FormallySmooth.comp A (A ⊗[k] B) _
 
+/-- The local ring of the graph is essentially of finite type over `A`. -/
 instance : Algebra.EssFiniteType A (GraphRing φ) := Algebra.EssFiniteType.comp A (A ⊗[k] B) _
 
+/-- The local ring of the graph is a regular local ring. -/
 instance : IsRegularLocalRing (GraphRing φ) := by
   have := formallySmooth_of_perfectField k A
   have : Algebra.FormallySmooth k (GraphRing φ) := Algebra.FormallySmooth.comp k A _
@@ -385,6 +407,7 @@ instance : IsRegularLocalRing (GraphRing φ) := by
 
 variable [IsLocalHom φ]
 
+/-- The map from `A` to the local ring of the graph is a local homomorphism. -/
 instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
   ⟨fun a h ↦ by
     have h' := h.map (graphMap φ)
@@ -393,6 +416,7 @@ instance : IsLocalHom (algebraMap A (GraphRing φ)) :=
 
 omit [PerfectField k] [IsDomain A] [Algebra.EssFiniteType k A] [IsDomain B]
   [Algebra.EssFiniteType k B] in
+/-- The map from `A` to the local ring of the graph is injective. -/
 theorem algebraMap_graphRing_injective :
     Function.Injective (algebraMap A (GraphRing φ)) :=
   have : Module.FaithfullyFlat A (GraphRing φ) :=
@@ -401,6 +425,7 @@ theorem algebraMap_graphRing_injective :
 
 variable (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
 
+/-- The closed fibre of `A → GraphRing φ` is a regular local ring. -/
 instance : IsRegularLocalRing
     (GraphRing φ ⧸ (maximalIdeal A).map (algebraMap A (GraphRing φ))) :=
   isRegularLocalRing_closedFibre A (GraphRing φ)
@@ -414,6 +439,7 @@ def graphFieldMap : F →+* FractionRing (GraphRing φ) :=
       (algebraMap_graphRing_injective φ))
 
 omit [IsDomain A] [IsDomain B] in
+/-- `F → Frac (GraphRing φ)` extends `A → GraphRing φ` along the fraction fields. -/
 theorem graphFieldMap_algebraMap (a : A) :
     graphFieldMap φ F (algebraMap A F a) =
       algebraMap (GraphRing φ) (FractionRing (GraphRing φ)) (algebraMap A (GraphRing φ) a) :=
@@ -434,6 +460,7 @@ def pullback : S.unramifiedOn A F →+ S.obj K :=
   (S.restrictAlong (graphMap φ) (graphMap_surjective φ) (FractionRing (GraphRing φ)) K).comp
     (S.graphClass φ F)
 
+/-- The pullback of an unramified class of `M(A)` is an unramified class of `M(B)`. -/
 theorem pullback_mem (α : S.unramifiedOn A F) : S.pullback φ F K α ∈ S.unramifiedOn B K :=
   S.restrictAlong_mem (graphMap φ) (graphMap_surjective φ) (F := FractionRing (GraphRing φ))
     (K := K) (S.graphClass φ F α)

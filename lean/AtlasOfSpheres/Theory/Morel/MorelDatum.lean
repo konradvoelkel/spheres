@@ -39,6 +39,17 @@ axiom (HA)). Here it is deduced from (B3) alone (`residue_map_eq_zero_of_trivial
 of mine: for the `T`-adic valuation on `K(T)` and the endomorphism `T ↦ T²`, of ramification
 index two, (B3) reads `y = (1 + ⟨-1⟩) y` for the residue `y` of a constant class, so `y = 0`;
 a field with a valuation trivial on `K` receives `K(T)`, `T ↦ π`, with index one.
+
+## Generality
+
+`ResidueTheory` is a functor on the fields of one universe `u`. The section on `K(T)` and the maps
+`T ↦ t` holds for any fields `K` and `F`, with no theory; the rest is for any `ResidueTheory`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: §1.3, pp. 46–48; Lemma 1.36 and Lemma
+1.37; Theorem 2.15 and Proposition 2.17 (2), p. 70. The page of Lemmas 1.36 and 1.37 is not recorded
+here, so without a locator.
 -/
 
 universe u
@@ -193,6 +204,7 @@ def tAdic : Valuation (RatFunc K) ℤᵐ⁰ := (idealX K).valuation (RatFunc K)
 /-- `T` as a unit of `K(T)`. -/
 def tUnit : (RatFunc K)ˣ := Units.mk0 RatFunc.X RatFunc.X_ne_zero
 
+/-- `T` has order one for the `T`-adic valuation of `K(T)`. -/
 theorem ord_tAdic_X : (tAdic K).ord (tUnit K : RatFunc K) = 1 := by
   change (tAdic K).ord RatFunc.X = 1
   rw [Valuation.ord_def, tAdic, ← RatFunc.algebraMap_X,
@@ -201,6 +213,7 @@ theorem ord_tAdic_X : (tAdic K).ord (tUnit K : RatFunc K) = 1 := by
       IsDedekindDomain.HeightOneSpectrum.intValuation_singleton _ X_ne_zero (idealX_span K),
     WithZero.log_exp, neg_neg]
 
+/-- A nonzero constant of `K` has order zero for the `T`-adic valuation of `K(T)`. -/
 theorem ord_tAdic_C (a : Kˣ) : (tAdic K).ord (RatFunc.C (a : K)) = 0 := by
   refine Valuation.ord_eq_zero_of_eq_one ?_
   rw [tAdic, ← RatFunc.algebraMap_C, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
@@ -224,6 +237,8 @@ variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (φ : K →+* F)
   (hφ : ∀ a : Kˣ, v.ord (φ a) = 0) {t : F} {e : ℤ} (ht : v.ord t = e) (he : 0 < e)
 
 include hφ ht he in
+/-- If `v` is trivial on `φ(K)ˣ` and `t` has positive order, then `K[T] → F`, `T ↦ t`, is
+injective. -/
 theorem eval₂RingHom_injective_of_trivial : Function.Injective (eval₂RingHom φ t) :=
   (injective_iff_map_eq_zero _).2 fun p hp ↦ by
     by_contra h
@@ -234,16 +249,20 @@ def ratFuncEval : RatFunc K →+* F :=
   IsFractionRing.lift (A := K[X]) (K := RatFunc K)
     (eval₂RingHom_injective_of_trivial v φ hφ ht he)
 
+/-- `K(T) → F`, `T ↦ t`, sends a polynomial `p` to `p.eval₂ φ t`. -/
 theorem ratFuncEval_algebraMap (p : K[X]) :
     ratFuncEval v φ hφ ht he (algebraMap K[X] (RatFunc K) p) = p.eval₂ φ t :=
   IsFractionRing.lift_algebraMap _ _
 
+/-- `K(T) → F`, `T ↦ t`, sends a constant `a` to `φ a`. -/
 theorem ratFuncEval_C (a : K) : ratFuncEval v φ hφ ht he (RatFunc.C a) = φ a := by
   rw [← RatFunc.algebraMap_C, ratFuncEval_algebraMap, eval₂_C]
 
+/-- On the constants `K`, the homomorphism `K(T) → F`, `T ↦ t`, is `φ`. -/
 theorem ratFuncEval_comp_C : (ratFuncEval v φ hφ ht he).comp RatFunc.C = φ :=
   RingHom.ext (ratFuncEval_C v φ hφ ht he)
 
+/-- The homomorphism `K(T) → F`, `T ↦ t`, sends `T` to `t`. -/
 theorem ratFuncEval_X : ratFuncEval v φ hφ ht he RatFunc.X = t := by
   rw [← RatFunc.algebraMap_X, ratFuncEval_algebraMap, eval₂_X]
 
@@ -323,16 +342,19 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
+/-- The maps `T.map` compose: `M(g) ∘ M(f) = M(g ∘ f)`. -/
 theorem map_map {F E L : Type u} [Field F] [Field E] [Field L] (g : E →+* L) (f : F →+* E)
     (n : ℤ) (x : T.obj F n) : T.map g n (T.map f n x) = T.map (g.comp f) n x := by
   rw [T.map_comp]
   rfl
 
+/-- `M(id)` is the identity. -/
 theorem map_id_apply {F : Type u} [Field F] (n : ℤ) (x : T.obj F n) :
     T.map (RingHom.id F) n x = x := by
   rw [T.map_id]
   rfl
 
+/-- `M(φ)` is injective if `φ` is a bijective homomorphism of fields. -/
 theorem map_injective_of_bijective {F E : Type u} [Field F] [Field E] (φ : F →+* E)
     (hφ : Function.Bijective φ) (n : ℤ) : Function.Injective (T.map φ n) := by
   let e := RingEquiv.ofBijective φ hφ
@@ -340,6 +362,7 @@ theorem map_injective_of_bijective {F E : Type u} [Field F] [Field E] (φ : F �
   rw [T.map_map, show e.symm.toRingHom.comp φ = RingHom.id F from
     e.symm_toRingHom_comp_toRingHom, T.map_id_apply]
 
+/-- The action of `⟨-1⟩` is an involution. -/
 theorem act_neg_one_act_neg_one {F : Type u} [Field F] {n : ℤ} (x : T.obj F n) :
     T.act (-1 : Fˣ) (T.act (-1) x) = x := by
   rw [← T.act_mul, T.act_mul_self]
@@ -508,6 +531,7 @@ def specialization {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) 
     (n : ℤ) : T.obj F n →+ T.obj (IsLocalRing.ResidueField v.valuationSubring) n :=
   (T.residue v t ht rfl).comp (T.bracket rfl t)
 
+/-- The specialization is `∂_v^π([π]α)`. -/
 theorem specialization_apply {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
     (ht : v.ord (t : F) = 1) {n : ℤ} (α : T.obj F n) :
     T.specialization v t ht n α = T.residue v t ht rfl (T.bracket rfl t α) :=

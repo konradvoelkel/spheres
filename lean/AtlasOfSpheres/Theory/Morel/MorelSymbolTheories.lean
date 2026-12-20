@@ -13,6 +13,18 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 Substitution and purity for the two K-theories (`MorelSymbols.lean`), and with them the axiom (B5)
 for every ring of dimension two with enough models in power series rings
 (`ResidueTheory.b5At_of_transversalModel`).
+
+## Generality
+
+The results on points and units are for any local domain `A` with a fraction field `F`. The
+statements on Milnor–Witt and Milnor K-theory are for any field `K` with a discrete valuation `v`;
+`Substitution.of_surjective` and `Lifts.of_surjective` are for any two `ResidueTheory`s and a
+surjection between them.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the axiom (B5), pp. 55 and 81–83. The
+page of each further result is not recorded here, so without a locator.
 -/
 
 universe u
@@ -67,11 +79,13 @@ variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] {F : Type u} [Fi
   [Algebra A F] [IsFractionRing A F]
 
 omit [IsLocalRing A] in
+/-- A unit of `A` has order zero at every point. -/
 theorem ord_algebraMap_of_isUnit (y : HeightOnePoint A) {a : A} (ha : IsUnit a) :
     (y.valuation F).ord (algebraMap A F a) = 0 :=
   y.ord_algebraMap_eq_zero F fun h ↦ y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h ha)
 
 omit [IsLocalRing A] in
+/-- A generator of the prime of `y₀` has order zero at every point `y ≠ y₀`. -/
 theorem ord_generator_of_ne {y y₀ : HeightOnePoint A} (hy : y ≠ y₀) {π : A}
     (hπ : y₀.asIdeal = Ideal.span {π}) : (y.valuation F).ord (algebraMap A F π) = 0 := by
   refine y.ord_algebraMap_eq_zero F fun h ↦ hy (HeightOnePoint.ext ?_)
@@ -158,6 +172,8 @@ theorem milnorWittTheta_of_mem_unitRing {x : MilnorWittK K} (hx : x ∈ R₀) :
   milnorWittTheta_eq_C_of_mem_symSubring v t ht (fun _ h ↦ h) hx
 
 include ht in
+/-- Every class of Milnor–Witt K-theory is of the form `x + [t] y` with `x`, `y` classes of
+units. -/
 theorem mem_splitRing_milnorWitt (x : MilnorWittK K) :
     x ∈ (milnorWittSymbolRing K).splitRing v t :=
   exists_eq_add_sym_mul_of_ord_eq_one v ht x
@@ -170,18 +186,22 @@ def unitSym (u : v.valuationSubringˣ) : R₀ :=
 /-- `η` in the ring of the classes of units. -/
 def unitEta : R₀ := ⟨eta K, (milnorWittSymbolRing K).c_mem v rfl⟩
 
+/-- In the ring of the classes of units, `[ab] = [a] + [b] + η [a] [b]`. -/
 theorem unitSym_mul (a b : v.valuationSubringˣ) :
     unitSym v (a * b) = unitSym v a + unitSym v b + unitEta v * unitSym v a * unitSym v b :=
   Subtype.ext ((congrArg sym (map_mul _ a b)).trans (sym_mul _ _))
 
+/-- If `a + b = 1` for units `a`, `b` of the valuation ring, then `[a] [b] = 0`. -/
 theorem unitSym_mul_unitSym_of_add_eq_one {a b : v.valuationSubringˣ}
     (h : (a : v.valuationSubring) + b = 1) : unitSym v a * unitSym v b = 0 :=
   Subtype.ext (sym_mul_sym_of_add_eq_one (congrArg Subtype.val h))
 
+/-- `[a]` commutes with `η` in the ring of the classes of units. -/
 theorem unitSym_mul_unitEta (a : v.valuationSubringˣ) :
     unitSym v a * unitEta v = unitEta v * unitSym v a :=
   Subtype.ext (sym_mul_eta _)
 
+/-- In the ring of the classes of units, `η (η [-1] + 2) = 0`. -/
 theorem unitEta_mul_hyperbolic : unitEta v * (unitEta v * unitSym v (-1) + 2) = 0 := by
   have h : Units.map (v.valuationSubring.subtype : v.valuationSubring →* K) (-1) = -1 :=
     Units.ext (by simp)
@@ -288,10 +308,12 @@ def unitMonomials (m : ℤ) : Set (MilnorWittK K) :=
   {x | ∃ (k : ℕ) (l : List Kˣ), (∀ a ∈ l, v.ord (a : K) = 0) ∧ (l.length : ℤ) - k = m ∧
     x = eta K ^ k * (l.map sym).prod}
 
+/-- The monomials `η^k [u₁] ⋯ [u_r]` of degree `m` with unit entries have degree `m`. -/
 theorem unitMonomials_subset_degree (m : ℤ) : unitMonomials v m ⊆ degree K m := by
   rintro _ ⟨k, l, -, h, rfl⟩
   exact eta_pow_mul_prod_mem_degree k l h
 
+/-- A class of units is a sum of monomials `η^k [u₁] ⋯ [u_r]` with unit entries, up to sign. -/
 theorem mem_closure_iUnion_unitMonomials {x : MilnorWittK K} (hx : x ∈ R₀) :
     x ∈ AddSubgroup.closure (⋃ m, unitMonomials v m) := by
   have hmon : ∀ (k : ℕ) (l : List Kˣ), (∀ a ∈ l, v.ord (a : K) = 0) →
@@ -459,6 +481,8 @@ theorem unitPartResidue_of_isUnit {A F : Type u} [CommRing A] [IsDomain A]
     neg_zero, zpow_zero, mul_one]
   rfl
 
+/-- A list of units of `κ(y₀)` of order zero for the closed valuation is the image of a list of
+units of `A`. -/
 theorem exists_list_units_toResidueField {A F : Type u} [CommRing A] [IsDomain A] [IsLocalRing A]
     [Field F] [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y₀.asIdeal)] (l : List (y₀.ResidueField F)ˣ)
@@ -556,6 +580,8 @@ end Lifts
 
 namespace ResidueTheory
 
+/-- A theory that is the image of a theory with `Substitution`, by a surjection that commutes with
+maps and residues, has `Substitution`. -/
 theorem Substitution.of_surjective {T T' : ResidueTheory.{u}} (hS : T.Substitution)
     (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
     (hsurj : ∀ (F : Type u) [Field F] (n : ℤ), Function.Surjective (f F n))
@@ -574,6 +600,8 @@ theorem Substitution.of_surjective {T T' : ResidueTheory.{u}} (hS : T.Substituti
   · rw [← hres, h1 y hy t ht, map_zero]
   · rw [← hmap, ← hmap, ← hres, ← hres, h2 q t ht hw m h]
 
+/-- A theory that is the image of a theory with `Lifts`, by a surjection that commutes with
+residues, and whose kernel lifts residues, has `Lifts`. -/
 theorem Lifts.of_surjective {T T' : ResidueTheory.{u}} (hL : T.Lifts)
     (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
     (hsurj : ∀ (F : Type u) [Field F] (n : ℤ), Function.Surjective (f F n))
@@ -600,6 +628,7 @@ theorem Lifts.of_surjective {T T' : ResidueTheory.{u}} (hL : T.Lifts)
 
 end ResidueTheory
 
+/-- Milnor K-theory satisfies `Substitution`. -/
 theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution :=
   milnorWittResidueTheory_substitution.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
@@ -607,6 +636,7 @@ theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitutio
     (fun v t ht _ _ h x ↦
       Subtype.ext (toMilnor_morelResidue v t ht h (show MilnorWittK.degree _ _ from x).2))
 
+/-- Milnor K-theory satisfies `Lifts`. -/
 theorem milnorResidueTheory_lifts : (milnorResidueTheory.{u}).Lifts := by
   refine milnorWittResidueTheory_lifts.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)

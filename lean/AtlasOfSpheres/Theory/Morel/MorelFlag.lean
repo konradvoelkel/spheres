@@ -25,6 +25,15 @@ The proof is Morel's: (A4) (ii) swaps the first two parameters, hence any two ne
 permutes them; a matrix between two systems of parameters is invertible, a unit does not change
 the flag, `SL_n = E_n` over a local ring (TauCeti), and an elementary operation does not change
 the flag.
+
+## Generality
+
+For a regular local ring `A` of any dimension `n` that is essentially of finite type over a perfect
+field `k`, any `UnramifiedDatum` over `k`, and any parameters `x` of `A`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Lemma 1.13, pp. 26–28.
 -/
 
 universe u
@@ -59,6 +68,7 @@ def step {A A' F F' : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [
   (S.restrict (divisorPoint f hker hπ) F f rfl F').codRestrict _ fun α ↦
     S.restrict_mem_unramifiedOn (K := F') (divisorPoint f hker hπ) f hf rfl α
 
+/-- The class `step f α` is the restriction of `α` to the divisor of `π`, read in `F'`. -/
 theorem coe_step {A A' F F' : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing A'] [IsDomain A'] [Field F] [Algebra A F]
     [IsFractionRing A F] [Field F'] [Algebra A' F'] [IsFractionRing A' F'] (f : A →+* A')

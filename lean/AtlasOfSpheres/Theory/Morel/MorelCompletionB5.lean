@@ -23,6 +23,18 @@ valuation ring `O`, and Weierstrass preparation replaces the presentation lemma.
 * `ResidueTheory.residue_mem_unramified_of_transversalModel`: if for every `N ≠ 0` there is such a
   model with `N` not divisible by the uniformizer of `O`, then the residue at `(π)` of a class
   unramified elsewhere is unramified at the closed point. This is the inclusion `⊆` of (B5).
+
+## Generality
+
+`TransversalModel` is for any local ring `A` with an element `π`. The theorem
+`residue_mem_unramified_of_transversalModel` is for a `ResidueTheory` with (HA), (B4) and
+`Substitution`, and a noetherian local factorial domain `A` of Krull dimension two with a fraction
+field `F`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the axiom (B5), pp. 55 and 81–83. The
+argument through power series is not Morel's; the results on Weierstrass preparation are mathlib's.
 -/
 
 universe u
@@ -183,12 +195,14 @@ section Products
 variable {R : Type*} [CommRing R] {I : Ideal R}
 
 variable (I) in
+/-- The polynomial `X` is distinguished at every ideal `I`. -/
 theorem isDistinguishedAt_X : (X : R[X]).IsDistinguishedAt I where
   mem {k} hk := by
     have hk : k = 0 := by simpa using hk.trans_le natDegree_X_le
     simp [hk]
   monic := monic_X
 
+/-- A finite product of polynomials that are distinguished at `I` is distinguished at `I`. -/
 theorem isDistinguishedAt_prod {ι : Type*} {s : Finset ι} {f : ι → R[X]}
     (hf : ∀ i ∈ s, (f i).IsDistinguishedAt I) : (∏ i ∈ s, f i).IsDistinguishedAt I :=
   Finset.prod_induction _ (fun p : R[X] ↦ p.IsDistinguishedAt I) (fun _ _ ↦ .mul)
@@ -289,6 +303,7 @@ def coeffHom : D.K →+* 𝓛 :=
   IsFractionRing.lift (A := 𝒪) (K := D.K) (g := (algebraMap 𝒪⟦X⟧ 𝓛).comp PowerSeries.C)
     ((IsFractionRing.injective 𝒪⟦X⟧ 𝓛).comp PowerSeries.C_injective)
 
+/-- `K → Frac O⟦X⟧` sends an element `c` of `O` to the constant series `C c`. -/
 theorem coeffHom_coe (c : 𝒪) : coeffHom D (c : D.K) = algebraMap _ 𝓛 (PowerSeries.C c) :=
   IsFractionRing.lift_algebraMap _ c
 
@@ -296,6 +311,8 @@ theorem coeffHom_coe (c : 𝒪) : coeffHom D (c : D.K) = algebraMap _ 𝓛 (Powe
 def polyHom : D.K[X] →+* 𝓛 :=
   eval₂RingHom (coeffHom D) (algebraMap 𝒪⟦X⟧ 𝓛 PowerSeries.X)
 
+/-- `K[X] → Frac O⟦X⟧` sends the image in `K[X]` of a polynomial `p ∈ O[X]` to `p`, seen as a power
+series. -/
 theorem polyHom_fracPoly (p : 𝒪[X]) :
     polyHom D (fracPoly D.v p) = algebraMap _ 𝓛 (p : 𝒪⟦X⟧) := by
   have h : (polyHom D).comp (fracPoly D.v) =
@@ -308,6 +325,7 @@ theorem polyHom_fracPoly (p : 𝒪[X]) :
       rw [Polynomial.map_X, eval₂_X, coe_X]
   exact RingHom.congr_fun h p
 
+/-- The map `K[X] → Frac O⟦X⟧` is injective. -/
 theorem polyHom_injective : Function.Injective (polyHom D) := by
   refine (injective_iff_map_eq_zero _).2 fun p hp ↦ ?_
   obtain ⟨a, d, hd, e⟩ := exists_fracPoly_eq (v := D.v) p
@@ -321,10 +339,12 @@ theorem polyHom_injective : Function.Injective (polyHom D) := by
 def lineHom : RatFunc D.K →+* 𝓛 :=
   IsFractionRing.lift (A := D.K[X]) (K := RatFunc D.K) (polyHom_injective D)
 
+/-- `K(X) → Frac O⟦X⟧` extends `K[X] → Frac O⟦X⟧` along `K[X] → K(X)`. -/
 theorem lineHom_algebraMap (p : D.K[X]) :
     lineHom D (algebraMap _ (RatFunc D.K) p) = polyHom D p :=
   IsFractionRing.lift_algebraMap _ p
 
+/-- `K(X) → Frac O⟦X⟧` sends `gaussEv p` for `p ∈ O[X]` to `p`, seen as a power series. -/
 theorem lineHom_gaussEv (p : 𝒪[X]) :
     lineHom D (gaussEv D.v p) = algebraMap _ 𝓛 (p : 𝒪⟦X⟧) := by
   change lineHom D (algebraMap _ (RatFunc D.K) (fracPoly D.v p)) = _
@@ -358,6 +378,7 @@ variable {G : D.v.valuationSubring[X]}
 def modelPoint : HeightOnePoint 𝒪⟦X⟧ :=
   HeightOnePoint.ofPrime (G : 𝒪⟦X⟧) (prime_coe hG hirr)
 
+/-- The prime ideal of the point of a distinguished irreducible polynomial `G` is `(G)`. -/
 @[simp]
 theorem asIdeal_modelPoint : (modelPoint D hG hirr).asIdeal = Ideal.span {(G : 𝒪⟦X⟧)} :=
   rfl
@@ -370,10 +391,12 @@ def modelVal : Valuation 𝓛 ℤᵐ⁰ :=
 def modelUnit : 𝓛ˣ :=
   (modelPoint D hG hirr).unit 𝓛 (G : 𝒪⟦X⟧) (asIdeal_modelPoint D hG hirr)
 
+/-- The polynomial `G` has order one for the valuation of its point. -/
 theorem ord_modelUnit :
     (modelVal D hG hirr).ord (modelUnit D hG hirr : FractionRing _) = 1 :=
   (modelPoint D hG hirr).ord_unit 𝓛 _ (asIdeal_modelPoint D hG hirr)
 
+/-- The uniformizer `modelUnit` of the point of `G` is `G` in `Frac O⟦X⟧`. -/
 theorem coe_modelUnit : (modelUnit D hG hirr : 𝓛) = algebraMap _ _ (G : 𝒪⟦X⟧) :=
   rfl
 
@@ -519,6 +542,7 @@ def ringHomOfModel (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] : F
   IsFractionRing.lift (A := A) (K := F) (g := (algebraMap 𝒪⟦X⟧ 𝓛).comp D.φ)
     ((IsFractionRing.injective 𝒪⟦X⟧ 𝓛).comp D.injective)
 
+/-- `Frac A → Frac O⟦X⟧` extends the map `A → O⟦X⟧` of the model along `A → Frac A`. -/
 theorem ringHomOfModel_algebraMap (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
     (a : A) : ringHomOfModel D F (algebraMap A F a) = algebraMap _ 𝓛 (D.φ a) :=
   IsFractionRing.lift_algebraMap _ a
@@ -555,6 +579,7 @@ structure WeierstrassData (S : Finset A) where
   map_eq : ∀ c ∈ S, D.φ c = (W c : 𝒪⟦X⟧) * U c
   sub_mem : ∀ c ∈ S, U c - (r c : 𝒪⟦X⟧) ∈ Ideal.span {((X * ∏ c ∈ S, W c : 𝒪[X]) : 𝒪⟦X⟧)}
 
+/-- A finite set of elements of `A` that `ϖ` does not divide in `O⟦X⟧` has Weierstrass data. -/
 theorem exists_weierstrassData (S : Finset A) (hS : ∀ c ∈ S, ¬ PowerSeries.C D.ϖ ∣ D.φ c) :
     Nonempty (WeierstrassData D S) := by
   choose! W U hW hU hWU using fun c hc ↦ exists_isDistinguishedAt_mul_isUnit D (hS c hc)
@@ -572,18 +597,22 @@ def poly : D.v.valuationSubring[X] := X * ∏ c ∈ S, w.W c
 /-- The polynomial that approximates `φ c`. -/
 def entry (c : A) : D.v.valuationSubring[X] := w.W c * w.r c
 
+/-- The modulus `X ∏ W c` of the approximation is distinguished. -/
 theorem isDistinguishedAt_poly :
     w.poly.IsDistinguishedAt (maximalIdeal D.v.valuationSubring) :=
   (isDistinguishedAt_X _).mul (isDistinguishedAt_prod w.isDistinguishedAt)
 
+/-- `X` divides the modulus of the approximation. -/
 theorem X_dvd_poly : X ∣ w.poly := dvd_mul_right _ _
 
 variable {c : A} (hc : c ∈ S)
 
 include hc
 
+/-- For `c ∈ S`, the distinguished polynomial `W c` divides the modulus of the approximation. -/
 theorem W_dvd_poly : w.W c ∣ w.poly := (Finset.dvd_prod_of_mem _ hc).mul_left _
 
+/-- The constant coefficient of the polynomial `r c` is a unit. -/
 theorem isUnit_coeff_zero : IsUnit ((w.r c).coeff 0) := by
   obtain ⟨q, hq⟩ := Ideal.mem_span_singleton.1 (w.sub_mem c hc)
   have h := congrArg PowerSeries.constantCoeff hq
@@ -591,20 +620,24 @@ theorem isUnit_coeff_zero : IsUnit ((w.r c).coeff 0) := by
     sub_eq_zero] at h
   exact h ▸ PowerSeries.isUnit_iff_constantCoeff.1 (w.isUnit c hc)
 
+/-- The polynomial `r c`, seen as a power series, is a unit. -/
 theorem isUnit_coe : IsUnit (w.r c : PowerSeries D.v.valuationSubring) := by
   rw [PowerSeries.isUnit_iff_constantCoeff, constantCoeff_coe]
   exact w.isUnit_coeff_zero hc
 
+/-- `X` does not divide the reduction of `r c` to the residue field. -/
 theorem not_X_dvd_resPoly : ¬ X ∣ resPoly D.v (w.r c) := fun h ↦ by
   have h0 := X_dvd_iff.1 h
   rw [coe_mapRingHom, coeff_map] at h0
   exact (residue_ne_zero_iff_isUnit _).2 (w.isUnit_coeff_zero hc) h0
 
+/-- The reduction of the entry `W c * r c` to the residue field is nonzero. -/
 theorem resPoly_entry_ne_zero : resPoly D.v (w.entry c) ≠ 0 := by
   rw [entry, map_mul]
   exact mul_ne_zero ((w.isDistinguishedAt c hc).monic.map _).ne_zero
     fun h ↦ w.not_X_dvd_resPoly hc (h ▸ dvd_zero _)
 
+/-- The image `gaussEv` of the entry `W c * r c` is nonzero. -/
 theorem gaussEv_entry_ne_zero : gaussEv D.v (w.entry c) ≠ 0 := fun h ↦
   w.resPoly_entry_ne_zero hc <| by
     rw [(map_eq_zero_iff _ (gaussEv_injective D.v)).1 h, map_zero]

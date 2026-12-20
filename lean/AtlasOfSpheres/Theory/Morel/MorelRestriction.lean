@@ -20,6 +20,16 @@ point, instead of gluing flags over an open covering as Morel does, is ours.
 * `restrictAlong_comp_step`: the first divisor of a flag may be split off.
 * **`restrictAlong_mem`**: the restriction lies in `M(B)` (from (A4) (i), one divisor at a time).
 * **`restrictAlong_comp`**: restrictions compose.
+
+## Generality
+
+For a perfect field `k`, a surjection `f : A →+* B` of regular local rings that are essentially of
+finite type over `k`, and any `UnramifiedDatum` over `k`.
+
+## References
+
+Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the restriction `s(i)`, p. 26 and p. 28,
+the proof of Lemma 1.12; Lemma 1.13.
 -/
 
 universe u
