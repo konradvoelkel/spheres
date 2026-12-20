@@ -27,14 +27,18 @@ def DualSteenrod : Type := MvPolynomial ℕ (ZMod 2)
 
 namespace DualSteenrod
 
+/-- `A_*` is a commutative ring, as a polynomial ring. -/
 noncomputable instance : CommRing DualSteenrod :=
   inferInstanceAs (CommRing (MvPolynomial ℕ (ZMod 2)))
 
+/-- `A_*` is an algebra over `𝔽₂`. -/
 noncomputable instance : Algebra (ZMod 2) DualSteenrod :=
   inferInstanceAs (Algebra (ZMod 2) (MvPolynomial ℕ (ZMod 2)))
 
+/-- `A_*` is nontrivial. -/
 instance : Nontrivial DualSteenrod := inferInstanceAs (Nontrivial (MvPolynomial ℕ (ZMod 2)))
 
+/-- `A_*` is a free `𝔽₂`-module, on the monomials. -/
 instance : Module.Free (ZMod 2) DualSteenrod :=
   inferInstanceAs (Module.Free (ZMod 2) (MvPolynomial ℕ (ZMod 2)))
 
@@ -43,6 +47,7 @@ noncomputable def ξ : ℕ → DualSteenrod
   | 0 => 1
   | n + 1 => (MvPolynomial.X n : MvPolynomial ℕ (ZMod 2))
 
+/-- `ξ₀ = 1`, by convention. -/
 @[simp] theorem ξ_zero : ξ 0 = 1 := rfl
 
 /-- Algebra maps out of `A_*` are families of elements. -/
@@ -50,10 +55,12 @@ noncomputable def lift {B : Type*} [CommRing B] [Algebra (ZMod 2) B] (f : ℕ �
     DualSteenrod →ₐ[ZMod 2] B :=
   (MvPolynomial.aeval f : MvPolynomial ℕ (ZMod 2) →ₐ[ZMod 2] B)
 
+/-- `lift f` sends `ξₙ₊₁` to `f n`. -/
 @[simp] theorem lift_ξ_succ {B : Type*} [CommRing B] [Algebra (ZMod 2) B] (f : ℕ → B) (n : ℕ) :
     lift f (ξ (n + 1)) = f n :=
   MvPolynomial.aeval_X f n
 
+/-- Algebra maps out of `A_*` agree if they agree on the generators `ξₙ₊₁`. -/
 theorem algHom_ext {B : Type*} [Semiring B] [Algebra (ZMod 2) B]
     {f g : DualSteenrod →ₐ[ZMod 2] B} (h : ∀ n, f (ξ (n + 1)) = g (ξ (n + 1))) : f = g :=
   MvPolynomial.algHom_ext (A := B) (f := f) (g := g) h
@@ -69,16 +76,19 @@ noncomputable def comulAlg : DualSteenrod →ₐ[ZMod 2] DualSteenrod ⊗[ZMod 2
 /-- The counit: `ξₙ ↦ 0` for `n ≥ 1`. -/
 noncomputable def counitAlg : DualSteenrod →ₐ[ZMod 2] ZMod 2 := lift fun _ ↦ 0
 
+/-- The coproduct of `ξₙ` is given by Milnor's formula. -/
 @[simp] theorem comulAlg_ξ (n : ℕ) : comulAlg (ξ n) = comulξ n := by
   cases n with
   | zero => simp [comulξ, Algebra.TensorProduct.one_def]
   | succ n => exact lift_ξ_succ _ n
 
+/-- The counit sends `ξ₀ = 1` to `1` and every `ξₙ`, `n ≥ 1`, to `0`. -/
 theorem counitAlg_ξ (n : ℕ) : counitAlg (ξ n) = if n = 0 then 1 else 0 := by
   cases n with
   | zero => simp
   | succ n => exact (lift_ξ_succ _ n).trans (by simp)
 
+/-- A nontrivial `𝔽₂`-algebra has characteristic `2`. -/
 theorem charTwo (B : Type*) [CommRing B] [Algebra (ZMod 2) B] [Nontrivial B] : CharP B 2 :=
   (Algebra.charP_iff (ZMod 2) B 2).1 inferInstance
 
@@ -90,10 +100,12 @@ theorem sum_tmul_pow {ι B C : Type*} [CommRing B] [Algebra (ZMod 2) B] [CommRin
   rw [sum_pow_char_pow]
   simp
 
+/-- `A_* ⊗ A_*` is nontrivial. -/
 instance : Nontrivial (DualSteenrod ⊗[ZMod 2] DualSteenrod) :=
   ((Algebra.TensorProduct.lmul' (S := ZMod 2) (ZMod 2)).comp
     (Algebra.TensorProduct.map counitAlg counitAlg)).toRingHom.domain_nontrivial
 
+/-- **Coassociativity**: `(Δ ⊗ 1) Δ = (1 ⊗ Δ) Δ`, checked on the generators by the Frobenius. -/
 theorem comul_coassoc : (Algebra.TensorProduct.assoc (ZMod 2) (ZMod 2) (ZMod 2)
     DualSteenrod DualSteenrod DualSteenrod).toAlgHom.comp
       ((Algebra.TensorProduct.map comulAlg (.id (ZMod 2) DualSteenrod)).comp comulAlg) =
@@ -132,6 +144,7 @@ theorem comul_coassoc : (Algebra.TensorProduct.assoc (ZMod 2) (ZMod 2) (ZMod 2)
   · rintro ⟨⟨a, b⟩, c, d⟩ _
     rfl
 
+/-- The left counit law `(ε ⊗ 1) Δ = id`. -/
 theorem counit_left : (Algebra.TensorProduct.map counitAlg (.id (ZMod 2) DualSteenrod)).comp
     comulAlg = (Algebra.TensorProduct.lid (ZMod 2) DualSteenrod).symm := by
   refine algHom_ext fun n ↦ ?_
@@ -146,6 +159,7 @@ theorem counit_left : (Algebra.TensorProduct.map counitAlg (.id (ZMod 2) DualSte
     simp [this]
   · simp
 
+/-- The right counit law `(1 ⊗ ε) Δ = id`. -/
 theorem counit_right : (Algebra.TensorProduct.map (.id (ZMod 2) DualSteenrod) counitAlg).comp
     comulAlg = (Algebra.TensorProduct.rid (ZMod 2) (ZMod 2) DualSteenrod).symm := by
   refine algHom_ext fun n ↦ ?_

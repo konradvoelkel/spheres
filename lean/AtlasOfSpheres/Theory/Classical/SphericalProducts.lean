@@ -29,9 +29,9 @@ which is spanned by the products `z · y_j` with the boundary loops `y_j` of cub
 (`span_sphereImages_mooreLoopSpace_eq_top`): `Ω_b X` is simply connected, so its integral `H₂` is
 spherical (TauCeti's Hurewicz theorem, `TauCeti.sphericalClasses_eq_top`), its integral `H₁ ≅ π₂(X)`
 vanishes, so the reduction `H₂(Ω_b X; ℤ) ⟶ H₂(Ω_b X; 𝔽₂)` is onto
-(`TopCat.surjective_singularHomologyReductionModTwo_succ_iff`), and the reduction of a Hurewicz
-class `p_*c` is `p_*(r [S²])` for some `r ∈ 𝔽₂` (`reductionModTwo_mem_span_sphereImages`). The
-Pontryagin product is linear in each variable.
+(`TopCat.surjective_singularHomologyReductionModTwo_succ_iff`), and the reduction of a
+Hurewicz class `p_*c` is `p_*(r [S²])` for some `r ∈ 𝔽₂`
+(`reductionModTwo_mem_span_sphereImages`). The Pontryagin product is linear in each variable.
 
 ## Main definitions
 
@@ -73,8 +73,8 @@ def sphereImages (k : Type) [CommRing k] (G : Type) [TopologicalSpace G] (d : �
     ((singularHomologyFunctor (ModuleCat.{0} k) (d + 1)).obj (𝟙_ _)).map g
       (singularHomologyTopCatSphereGenerator k d)
 
-/-- **The reduction modulo two of a spherical class is a sum of classes `g_*[S^{d+1}]`.** A Hurewicz
-class is `p_* c` for a map `p : S^{d+1} → G` and a class `c` of the sphere
+/-- **The reduction modulo two of a spherical class is a sum of classes `g_*[S^{d+1}]`.** A
+Hurewicz class is `p_* c` for a map `p : S^{d+1} → G` and a class `c` of the sphere
 (`GenLoop.hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp`); the reduction is natural, and every class
 of `H_{d+1}(S^{d+1}; 𝔽₂)` is a multiple of the fundamental class. -/
 theorem reductionModTwo_mem_span_sphereImages {d : ℕ}

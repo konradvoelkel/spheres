@@ -576,8 +576,8 @@ theorem surjective_map_proj_of_injective_map_incl_of_equiv (c : M ≃ Option N) 
 /-- **A surjective projection makes the inclusion of the fibre injective one degree down,** `N`
 nonempty. If `π_M(E) → π_M(B)` is surjective, then `π_N(F) → π_N(E)` is injective.
 
-Proof: by exactness at `π_N(F)` an element of the kernel is a boundary `∂d`; `d` is the image of a
-class of `π_M(E)`, and the boundary of such a class is trivial by exactness at `π_M(B)`. -/
+Proof: by exactness at `π_N(F)` an element of the kernel is a boundary `∂d`; `d` is the image of
+a class of `π_M(E)`, and the boundary of such a class is trivial by exactness at `π_M(B)`. -/
 theorem injective_map_incl_of_surjective_map_proj_of_equiv (c : M ≃ Option N) [Nonempty N]
     (he : i f = e) (h : Surjective (HomotopyGroup.map (N := M) p (S.proj_eq he))) :
     Injective (HomotopyGroup.map (N := N) i he) := by

@@ -397,8 +397,8 @@ theorem nonempty_addEquiv_zmod_two {A : Type} [AddCommGroup A] [Nontrivial A] (f
 
 /-- **$\pi_4(S^3) \cong \mathbb{Z}/2$.**
 
-Proof: the suspension $E \colon \pi_3(S^2) \to \pi_4(S^3)$ is onto (the edge of Freudenthal's
-theorem, `Freudenthal.surjective_sphereSuspensionHom`) and $\pi_3(S^2) \cong \mathbb{Z}$
+Proof: the suspension $E \colon \pi_3(S^2) \to \pi_4(S^3)$ is onto (the edge of the
+Freudenthal theorem, `Freudenthal.surjective_sphereSuspensionHom`) and $\pi_3(S^2) \cong \mathbb{Z}$
 (`spherePi_two_three`), so $\pi_4(S^3)$ is a quotient of $\mathbb{Z}$. It is not zero
 (`not_subsingleton_pi_four`), and each of its elements has order two (`mul_self_eq_one_pi_four`).
 Such a group is $\mathbb{Z}/2$ (`nonempty_addEquiv_zmod_two`). -/

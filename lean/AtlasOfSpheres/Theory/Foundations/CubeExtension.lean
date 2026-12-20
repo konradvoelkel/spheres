@@ -13,8 +13,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A map `∂Iᵏ → X` extends to `Iᵏ` if `π_j(X, x) = 0` for all `j < k` and all `x`
-(`exists_extension_cubeBoundary`): for `k = j + 1` it is a map `Sʲ → X`, null-homotopic because its
-class in `π_j` is trivial (`nullhomotopic_of_subsingleton_pi`), and a null-homotopic map on the
+(`exists_extension_cubeBoundary`): for `k = j + 1` it is a map `Sʲ → X`, null-homotopic because
+its class in `π_j` is trivial (`nullhomotopic_of_subsingleton_pi`), and a null-homotopic map on the
 boundary of the disk extends to the disk. `exists_extension_cube_prod` is the same for a product of
 two cubes.
 -/

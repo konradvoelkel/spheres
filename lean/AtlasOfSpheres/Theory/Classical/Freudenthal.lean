@@ -46,6 +46,13 @@ section General
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- A map is `n`-connected exactly when the endpoint fibration of its mapping-path space is: the
+inclusion into the mapping-path space is a weak homotopy equivalence. -/
+theorem isNConnected_iff_endpoint (f : C(X, Y)) (n : ℕ) :
+    f.IsNConnected n ↔ (MappingPathSpace.endpoint f).IsNConnected n := by
+  conv_lhs => rw [← MappingPathSpace.endpoint_comp_incl f]
+  exact (MappingPathSpace.isWeakHomotopyEquivalence_incl f).isNConnected_comp_iff'
+
 /-- A path-connected space with trivial `πₖ` for `k < n` has no homology in the degrees
 `1, …, n - 1`. -/
 theorem isZero_homology_of_subsingleton [Nonempty X] {n : ℕ}
@@ -83,9 +90,7 @@ theorem isNConnected_succ [SimplyConnectedSpace Y] {f : C(X, Y)} {m : ℕ}
   have hi := MappingPathSpace.isWeakHomotopyEquivalence_incl f
   have hcomp : (MappingPathSpace.endpoint f).comp (MappingPathSpace.incl f) = f :=
     MappingPathSpace.endpoint_comp_incl f
-  have hiff (n : ℕ) : f.IsNConnected n ↔ p.hom.IsNConnected n := by
-    conv_lhs => rw [← hcomp]
-    exact hi.isNConnected_comp_iff'
+  have hiff (n : ℕ) : f.IsNConnected n ↔ p.hom.IsNConnected n := isNConnected_iff_endpoint f n
   have hF := (isNConnected_iff_of_mem_serreFibrations hp (m + 2)).1 ((hiff _).1 hf)
   refine (hiff _).2 ((isNConnected_iff_of_mem_serreFibrations hp (m + 3)).2 fun b ↦ ⟨(hF b).1, ?_⟩)
   have i (k : ℕ) : IsIso ((H ℤ k).map (TopCat.ofHom (MappingPathSpace.incl f))) :=

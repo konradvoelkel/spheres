@@ -75,14 +75,18 @@ def pathsIn (W : Set Y) : Set (MappingPathSpace p) := {w | ∀ t, w.1.2 t ∈ W}
 
 variable {p} {W W' : Set Y}
 
+/-- A point lies in `pathsIn p W` if its path stays in `W`. -/
 theorem mem_pathsIn {w : MappingPathSpace p} : w ∈ pathsIn p W ↔ ∀ t, w.1.2 t ∈ W := Iff.rfl
 
+/-- `pathsIn p W` is monotone in `W`. -/
 theorem pathsIn_mono (h : W ⊆ W') : pathsIn p W ⊆ pathsIn p W' := fun _ hw t ↦ h (hw t)
 
+/-- `pathsIn p` takes intersections to intersections. -/
 theorem mem_pathsIn_inter {w : MappingPathSpace p} :
     w ∈ pathsIn p (W ∩ W') ↔ w ∈ pathsIn p W ∧ w ∈ pathsIn p W' :=
   forall_and
 
+/-- Every path stays in the whole space. -/
 theorem mem_pathsIn_univ (w : MappingPathSpace p) : w ∈ pathsIn p univ := fun _ ↦ mem_univ _
 
 /-- Restrict the target of a point of the mapping-path space whose path stays in `W`. -/
@@ -103,9 +107,11 @@ def pathsInInclusion (p : C(X, Y)) (W : Set Y) :
     C(MappingPathSpace (p.restrictPreimage W), MappingPathSpace p) :=
   MappingPathSpace.map (ContinuousMap.subtypeVal _) (ContinuousMap.subtypeVal _) rfl
 
+/-- The inclusion takes values in the paths that stay in `W`. -/
 theorem pathsInInclusion_mem (w : MappingPathSpace (p.restrictPreimage W)) :
     pathsInInclusion p W w ∈ pathsIn p W := fun t ↦ (w.1.2 t).2
 
+/-- Restricting and then including is the identity. -/
 theorem pathsInInclusion_restrict (w : pathsIn p W) :
     pathsInInclusion p W (pathsInRestrict W w) = w.1 := rfl
 
@@ -172,6 +178,7 @@ def IsCartesianUpTo {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)}
       (∀ x : openBox (Fin i), Ψ x = ψ x) ∧ (∀ z : Cube.boundary (Fin i), Ψ' z = ψ' z) ∧
       ∀ z, Ψ (1, z) = MappingPathSpace.map a b h (Ψ' z)
 
+/-- A square cartesian up to degree `n` is cartesian up to every degree `m ≤ n`. -/
 theorem IsCartesianUpTo.mono {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)}
     {h : b.comp f' = f.comp a} {m n : ℕ} (H : IsCartesianUpTo h n) (hmn : m ≤ n) :
     IsCartesianUpTo h m :=
@@ -230,6 +237,7 @@ def RelLift (S T : Set Y) (N : Type) : Prop :=
 
 variable {p} {S T : Set Y}
 
+/-- Reindexing the directions of a cube preserves its bottom and sides. -/
 theorem reindex_mem_openBox {N M : Type} (e : N ≃ M) {x : I × (M → I)} :
     (x.1, x.2 ∘ e) ∈ openBox N ↔ x ∈ openBox M := by
   simp only [openBox, mem_cylinderExtensionDomain_iff, Cube.boundary, mem_ofPred_eq,
@@ -425,10 +433,55 @@ theorem IsPartialLift.exists_union [Finite N] {φ : C(I × (N → I), Y)} {M : �
     · rw [htop' hxa hx']
       exact h₄ W hW (fun z ↦ hb (h (htop z))) _
 
+/-- **Filling the prisms one after the other.** A partial lift on the bottom and the sides extends
+over the union with any finite set of prisms that contains, with each prism, all earlier ones in the
+order of `gridKey`: by induction on the set, adding its last prism with
+`IsPartialLift.exists_union`. -/
+theorem IsPartialLift.exists_biUnion [Fintype N]
+    (hU : ∀ N' : Type, Finite N' → Nat.card N' ≤ Nat.card N → RelLift p (U ∩ V) U N')
+    (hV : ∀ N' : Type, Finite N' → Nat.card N' ≤ Nat.card N → RelLift p (U ∩ V) V N')
+    {φ : C(I × (N → I), Y)} {M : ℕ} {ψ : I × (N → I) → MappingPathSpace p}
+    (H : IsPartialLift p U V φ M (openBox N) ψ)
+    (hcell : ∀ a, gridCell M a ⊆ φ ⁻¹' U ∨ gridCell M a ⊆ φ ⁻¹' V)
+    (s : Finset (ℕ × (N → ℕ))) (hs : ∀ a ∈ s, IsPrism M a)
+    (hs' : ∀ a ∈ s, ∀ b, IsPrism M b → gridKey b < gridKey a → b ∈ s) :
+    ∃ ψ', IsPartialLift p U V φ M (openBox N ∪ ⋃ a ∈ s, gridCell M a) ψ' ∧
+      ∀ x ∈ openBox N, ψ' x = ψ x := by
+  classical
+  have hdir (a : ℕ × (N → ℕ)) : Nat.card (gridDir a) ≤ Nat.card N :=
+    Nat.card_le_card_of_injective _ Subtype.val_injective
+  revert hs hs'
+  refine Finset.induction_on_max_value gridKey s ?_ ?_
+  · refine fun _ _ ↦ ⟨ψ, ?_, fun _ _ ↦ rfl⟩
+    simpa only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, union_empty] using H
+  · intro a s has hmax ih hs hs'
+    have ha := hs a (Finset.mem_insert_self a s)
+    obtain ⟨ψ₁, h₁, h₁'⟩ := ih (fun b hb ↦ hs b (Finset.mem_insert_of_mem hb)) fun b hb c hc hcb ↦
+      (Finset.mem_insert.1 (hs' b (Finset.mem_insert_of_mem hb) c hc hcb)).resolve_left fun h ↦
+        absurd (h ▸ hcb) (hmax b hb).not_gt
+    have hbox : gridBox M a ⊆ openBox N ∪ ⋃ b ∈ s, gridCell M b := fun x hx ↦ by
+      rcases exists_of_mem_gridBox ha hx with h | ⟨b, hb, hba, hxb⟩
+      · exact .inl h
+      · refine .inr (mem_biUnion (x := b) ?_ hxb)
+        exact (Finset.mem_insert.1 (hs' a (Finset.mem_insert_self a s) b hb hba)).resolve_left
+          fun h ↦ absurd hba (h ▸ lt_irrefl _)
+    have hbox' : ∀ x ∈ gridCell M a, x ∈ openBox N ∪ ⋃ b ∈ s, gridCell M b → x ∈ gridBox M a := by
+      intro x hx hxD
+      rcases hxD with h | h
+      · exact mem_gridBox_of_mem_openBox ha hx h
+      · obtain ⟨b, hb, hxb⟩ := mem_iUnion₂.1 h
+        exact mem_gridBox_of_mem_gridCell ha (hs b (Finset.mem_insert_of_mem hb))
+          (fun h ↦ has (h ▸ hb)) (hmax b hb) hx hxb
+    obtain ⟨ψ₂, h₂, h₂'⟩ := h₁.exists_union ha (hU _ inferInstance (hdir a))
+      (hV _ inferInstance (hdir a)) (hcell a) hbox hbox'
+    refine ⟨ψ₂, ?_, fun x hx ↦ (h₂' x (.inl hx)).trans (h₁' x hx)⟩
+    rwa [Finset.set_biUnion_insert, union_left_comm]
+
 /-- **Subdivision.** A map of a cube to `Y = U ∪ V` lifts to the mapping-path space of `p`, with a
 prescribed lift on the bottom and the sides whose paths stay in `U` and in `V` as soon as they end
 there (for instance constant paths). If the top face goes to `U`, the paths stay in `U` there, and
-similarly for `V`. -/
+similarly for `V`. Subdivide the cube so finely that each cell goes to `U` or to `V`
+(`exists_gridCell_subset`), and fill all prisms (`IsPartialLift.exists_biUnion`). -/
 theorem exists_lift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV : U ∪ V = univ)
     (hU : ∀ N' : Type, Finite N' → Nat.card N' ≤ Nat.card N → RelLift p (U ∩ V) U N')
     (hV : ∀ N' : Type, Finite N' → Nat.card N' ≤ Nat.card N → RelLift p (U ∩ V) V N')
@@ -449,41 +502,9 @@ theorem exists_lift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV :
     simp only [C, Finset.mem_filter, Finset.mem_product, Finset.mem_range, Fintype.mem_piFinset,
       and_iff_right_iff_imp]
     exact fun h ↦ ⟨h.2.1, fun o ↦ (h.2.2 o).2⟩
-  have hdir (a : ℕ × (N → ℕ)) : Nat.card (gridDir a) ≤ Nat.card N :=
-    Nat.card_le_card_of_injective _ Subtype.val_injective
-  -- Fill them in the order of `gridKey`.
-  have key : ∀ s : Finset (ℕ × (N → ℕ)), (∀ a ∈ s, IsPrism M a) →
-      (∀ a ∈ s, ∀ b, IsPrism M b → gridKey b < gridKey a → b ∈ s) →
-      ∃ ψ', IsPartialLift p U V φ M (openBox N ∪ ⋃ a ∈ s, gridCell M a) ψ' ∧
-        ∀ x ∈ openBox N, ψ' x = ψ x := by
-    intro s
-    refine Finset.induction_on_max_value gridKey s ?_ ?_
-    · refine fun _ _ ↦ ⟨ψ, ?_, fun _ _ ↦ rfl⟩
-      simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, union_empty]
-      exact ⟨isClosed_openBox N, hψ, hψφ, fun W hW a ha x hx hxa ↦ hψW W hW x hx (ha hxa)⟩
-    · intro a s has hmax ih hs hs'
-      have ha := hs a (Finset.mem_insert_self a s)
-      obtain ⟨ψ₁, h₁, h₁'⟩ := ih (fun b hb ↦ hs b (Finset.mem_insert_of_mem hb)) fun b hb c hc hcb ↦
-        (Finset.mem_insert.1 (hs' b (Finset.mem_insert_of_mem hb) c hc hcb)).resolve_left fun h ↦
-          absurd (h ▸ hcb) (hmax b hb).not_gt
-      have hbox : gridBox M a ⊆ openBox N ∪ ⋃ b ∈ s, gridCell M b := fun x hx ↦ by
-        rcases exists_of_mem_gridBox ha hx with h | ⟨b, hb, hba, hxb⟩
-        · exact .inl h
-        · refine .inr (mem_biUnion (x := b) ?_ hxb)
-          exact (Finset.mem_insert.1 (hs' a (Finset.mem_insert_self a s) b hb hba)).resolve_left
-            fun h ↦ absurd hba (h ▸ lt_irrefl _)
-      have hbox' : ∀ x ∈ gridCell M a, x ∈ openBox N ∪ ⋃ b ∈ s, gridCell M b → x ∈ gridBox M a := by
-        intro x hx hxD
-        rcases hxD with h | h
-        · exact mem_gridBox_of_mem_openBox ha hx h
-        · obtain ⟨b, hb, hxb⟩ := mem_iUnion₂.1 h
-          exact mem_gridBox_of_mem_gridCell ha (hs b (Finset.mem_insert_of_mem hb))
-            (fun h ↦ has (h ▸ hb)) (hmax b hb) hx hxb
-      obtain ⟨ψ₂, h₂, h₂'⟩ := h₁.exists_union ha (hU _ inferInstance (hdir a))
-        (hV _ inferInstance (hdir a)) (hcell a) hbox hbox'
-      refine ⟨ψ₂, ?_, fun x hx ↦ (h₂' x (.inl hx)).trans (h₁' x hx)⟩
-      rwa [Finset.set_biUnion_insert, union_left_comm]
-  obtain ⟨Ψ, h, h'⟩ := key C (fun a ↦ hC.1) fun a _ b hb _ ↦ hC.2 hb
+  have H : IsPartialLift p U V φ M (openBox N) ψ :=
+    ⟨isClosed_openBox N, hψ, hψφ, fun W hW a ha x hx hxa ↦ hψW W hW x hx (ha hxa)⟩
+  obtain ⟨Ψ, h, h'⟩ := H.exists_biUnion hU hV hcell C (fun a ↦ hC.1) fun a _ b hb _ ↦ hC.2 hb
   have huniv (x) : x ∈ openBox N ∪ ⋃ a ∈ C, gridCell M a :=
     (exists_mem_gridCell hM x).imp id fun ⟨a, ha, hxa⟩ ↦ mem_biUnion (hC.2 ha) hxa
   refine ⟨⟨Ψ, continuousOn_univ.1 (h.continuousOn.mono fun x _ ↦ huniv x)⟩,
@@ -560,11 +581,13 @@ private theorem continuousOn_shrinkHomotopy {T : Type*} [TopologicalSpace T] {D 
   (MappingPathSpace.shrinkHomotopy p).continuous.comp_continuousOn
     (continuousOn_fst.prodMk (hψ.comp continuousOn_snd fun _ ↦ id))
 
+/-- Contracting a path to time `0` gives the constant path at its starting point. -/
 private theorem shrinkHomotopy_zero (w : MappingPathSpace p) :
     MappingPathSpace.shrinkHomotopy p (0, w) =
       MappingPathSpace.incl p (MappingPathSpace.proj p w) :=
   (MappingPathSpace.shrinkHomotopy p).map_zero_left _
 
+/-- The end point of a path contracted to time `t` is the point of the path at time `t`. -/
 private theorem endpoint_shrinkHomotopy (t : I) (w : MappingPathSpace p) :
     MappingPathSpace.endpoint p (MappingPathSpace.shrinkHomotopy p (t, w)) = w.1.2 t := by
   rw [MappingPathSpace.endpoint_apply, MappingPathSpace.shrinkHomotopy_path, mul_one]

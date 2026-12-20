@@ -62,6 +62,7 @@ end Glue
 /-- The bottom and the sides of the cube `I × I^N`: all faces but `{1} × I^N`. -/
 abbrev openBox (N : Type*) : Set (I × (N → I)) := cylinderExtensionDomain (Cube.boundary N)
 
+/-- The bottom and the sides of the cube form a closed set. -/
 theorem isClosed_openBox (N : Type*) [Finite N] : IsClosed (openBox N) :=
   isClosed_cylinderExtensionDomain Cube.isClosed_boundary
 
@@ -82,18 +83,22 @@ noncomputable def gridCoord (M c : ℕ) (x : I) : I :=
 
 variable {M c c' : ℕ}
 
+/-- A cell of the subdivision of `I` is closed. -/
 theorem isClosed_gridSeg : IsClosed (gridSeg M c) := by
   rw [gridSeg, ofPred_and]
   exact (isClosed_le (by fun_prop) (by fun_prop)).inter (isClosed_le (by fun_prop) (by fun_prop))
 
+/-- The parametrization of a cell is continuous. -/
 @[fun_prop]
 theorem continuous_gridPt : Continuous (gridPt M c) :=
   continuous_projIcc.comp (by fun_prop)
 
+/-- The affine coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_gridCoord : Continuous (gridCoord M c) :=
   continuous_projIcc.comp (by fun_prop)
 
+/-- The parametrization in coordinates: `M · gridPt M c s = ⌊c/2⌋ + (c mod 2) · s`. -/
 theorem mul_gridPt (hM : 0 < M) (hc : c ≤ 2 * M) (s : I) :
     M * (gridPt M c s : ℝ) = (c / 2 : ℕ) + (c % 2 : ℕ) * s := by
   have hM' : (0 : ℝ) < M := by exact_mod_cast hM
@@ -107,6 +112,7 @@ theorem mul_gridPt (hM : 0 < M) (hc : c ≤ 2 * M) (s : I) :
     ⟨by positivity, (div_le_one hM').2 (by linarith)⟩]
   field_simp
 
+/-- The parametrization takes values in the cell. -/
 theorem gridPt_mem (hM : 0 < M) (hc : c ≤ 2 * M) (s : I) : gridPt M c s ∈ gridSeg M c := by
   have h1 : ((c % 2 : ℕ) : ℝ) * (s : ℝ) ≤ (c % 2 : ℕ) :=
     mul_le_of_le_one_right (Nat.cast_nonneg _) s.2.2
@@ -116,6 +122,7 @@ theorem gridPt_mem (hM : 0 < M) (hc : c ≤ 2 * M) (s : I) : gridPt M c s ∈ gr
   rw [gridSeg, mem_ofPred_eq, mul_gridPt hM hc]
   exact ⟨le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) s.2.1), by linarith⟩
 
+/-- On its cell the affine coordinate is `M x - ⌊c/2⌋`. -/
 theorem gridCoord_of_mem {x : I} (hx : x ∈ gridSeg M c) :
     (gridCoord M c x : ℝ) = M * x - (c / 2 : ℕ) := by
   have h : (((c + 1) / 2 : ℕ) : ℝ) ≤ (c / 2 : ℕ) + 1 := by
@@ -123,6 +130,7 @@ theorem gridCoord_of_mem {x : I} (hx : x ∈ gridSeg M c) :
     exact_mod_cast this
   rw [gridCoord, projIcc_of_mem zero_le_one ⟨by linarith [hx.1], by linarith [hx.2]⟩]
 
+/-- The affine coordinate is a left inverse of the parametrization on the cell. -/
 theorem gridPt_gridCoord (hM : 0 < M) (hc : c ≤ 2 * M) {x : I} (hx : x ∈ gridSeg M c) :
     gridPt M c (gridCoord M c x) = x := by
   have hM' : (0 : ℝ) < M := by exact_mod_cast hM
@@ -154,10 +162,12 @@ theorem gridSeg_index_le {x : I} (hx : x ∈ gridSeg M c) (hx' : x ∈ gridSeg M
     rw [Nat.cast_lt] at h3 h4
     omega
 
+/-- A cell lies in another one if its end points lie between those of the other. -/
 theorem gridSeg_subset (h : c' / 2 ≤ c / 2 ∧ (c + 1) / 2 ≤ (c' + 1) / 2) :
     gridSeg M c ⊆ gridSeg M c' := fun _ hx ↦
   ⟨(Nat.cast_le.2 h.1).trans hx.1, hx.2.trans (Nat.cast_le.2 h.2)⟩
 
+/-- Every point `x ≠ 0` lies in an interval of the subdivision. -/
 theorem exists_mem_gridSeg (hM : 0 < M) {x : I} (hx : x ≠ 0) :
     ∃ c, c % 2 = 1 ∧ c < 2 * M ∧ x ∈ gridSeg M c := by
   have hM' : (0 : ℝ) < M := by exact_mod_cast hM
@@ -179,6 +189,7 @@ variable {N : Type}
 def gridCell (M : ℕ) (a : ℕ × (N → ℕ)) : Set (I × (N → I)) :=
   {x | x.1 ∈ gridSeg M a.1 ∧ ∀ o, x.2 o ∈ gridSeg M (a.2 o)}
 
+/-- A cell of the subdivision of the cube is closed. -/
 theorem isClosed_gridCell {a : ℕ × (N → ℕ)} : IsClosed (gridCell M a) := by
   have h : gridCell M a = Prod.fst ⁻¹' gridSeg M a.1 ∩
       ⋂ o, (fun x : I × (N → I) ↦ x.2 o) ⁻¹' gridSeg M (a.2 o) := by
@@ -212,10 +223,12 @@ noncomputable def gridInv (M : ℕ) (a : ℕ × (N → ℕ)) : C(I × (N → I),
 
 variable {a : ℕ × (N → ℕ)}
 
+/-- The parametrization of a cell takes values in the cell. -/
 theorem gridMap_mem (hM : 0 < M) (h₁ : a.1 ≤ 2 * M) (h₂ : ∀ o, a.2 o ≤ 2 * M)
     (x : I × (gridDir a → I)) : gridMap M a x ∈ gridCell M a :=
   ⟨gridPt_mem hM h₁ _, fun o ↦ gridPt_mem hM (h₂ o) _⟩
 
+/-- The affine coordinates are a right inverse of the parametrization on the cell. -/
 theorem gridMap_gridInv (hM : 0 < M) (h₁ : a.1 ≤ 2 * M) (h₂ : ∀ o, a.2 o ≤ 2 * M)
     {x : I × (N → I)} (hx : x ∈ gridCell M a) : gridMap M a (gridInv M a x) = x := by
   refine Prod.ext (gridPt_gridCoord hM h₁ hx.1) (funext fun o ↦ ?_)
@@ -225,6 +238,8 @@ theorem gridMap_gridInv (hM : 0 < M) (h₁ : a.1 ≤ 2 * M) (h₂ : ∀ o, a.2 o
     have h' : a.2 o % 2 = 0 := by omega
     simp [gridMap, gridPt, h']
 
+/-- The parametrization sends the bottom and the sides of the cube to the bottom and the sides of
+the cell. -/
 theorem gridMap_mem_gridBox (hM : 0 < M) (h₁ : a.1 ≤ 2 * M) (h₂ : ∀ o, a.2 o ≤ 2 * M)
     {x : I × (gridDir a → I)} (hx : x ∈ openBox (gridDir a)) : gridMap M a x ∈ gridBox M a := by
   refine ⟨gridMap_mem hM h₁ h₂ x, ?_⟩
@@ -238,6 +253,7 @@ theorem gridMap_mem_gridBox (hM : 0 < M) (h₁ : a.1 ≤ 2 * M) (h₂ : ∀ o, a
     rw [h3, h4]
     exact h.imp (fun h ↦ by simp [h]) fun h ↦ by simp [h]
 
+/-- The affine coordinates send the bottom and the sides of the cell to those of the cube. -/
 theorem gridInv_mem_openBox {x : I × (N → I)} (hx : x ∈ gridBox M a) :
     gridInv M a x ∈ openBox (gridDir a) := by
   rcases hx.2 with h | ⟨o, ho, h⟩
@@ -250,6 +266,8 @@ theorem gridInv_mem_openBox {x : I × (N → I)} (hx : x ∈ gridBox M a) :
     exact h.imp (fun h ↦ Subtype.ext (h3.trans (by simp [h]))) fun h ↦
       Subtype.ext (h3.trans (by simp [h]))
 
+/-- **Lebesgue's number lemma for the subdivision**: for `M` large, a map to `U ∪ V` with `U`, `V`
+open sends each cell into `U` or into `V`. -/
 theorem exists_gridCell_subset {X : Type*} [TopologicalSpace X] [Finite N] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) (φ : C(I × (N → I), X)) :
     ∃ M, 0 < M ∧ ∀ a, gridCell M a ⊆ φ ⁻¹' U ∨ gridCell M a ⊆ φ ⁻¹' V := by
@@ -307,6 +325,7 @@ variable [Fintype N]
 def gridKey (a : ℕ × (N → ℕ)) : ℕ :=
   a.1 * (Fintype.card N + 1) + (Finset.univ.filter fun o ↦ a.2 o % 2 = 1).card
 
+/-- A prism with a smaller first index comes earlier in the order. -/
 theorem gridKey_lt_of_fst_lt {b : ℕ × (N → ℕ)} (h : b.1 < a.1) : gridKey b < gridKey a := by
   have h1 : (Finset.univ.filter fun o ↦ b.2 o % 2 = 1).card ≤ Fintype.card N :=
     Finset.card_le_univ _

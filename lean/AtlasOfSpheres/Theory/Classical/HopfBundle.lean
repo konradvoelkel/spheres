@@ -79,6 +79,7 @@ def hopf (s : ℝ) (hs : s ^ 2 = 1) (p : Total V) : Base V :=
       mul_pow s, hs]
     linear_combination (‖p.val.fst‖ ^ 2 + ‖p.val.snd‖ ^ 2 + 1) * h⟩
 
+/-- The first component of the Hopf map is `2 a b`. -/
 @[simp] lemma hopf_fst (s : ℝ) (hs : s ^ 2 = 1) (p : Total V) :
     (m.hopf s hs p).val.fst = (2 : ℝ) • m.mul p.val.fst p.val.snd := rfl
 

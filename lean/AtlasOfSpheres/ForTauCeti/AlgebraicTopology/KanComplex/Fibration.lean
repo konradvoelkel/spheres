@@ -109,11 +109,13 @@ def fiberMap (b : B _⦋0⦌) {b' : B' _⦋0⦌} (hg : g.app _ b = b') :
     have : (fiber p b).ι ≫ p = const b := by simp
     rw [this, const_comp, hg])
 
+/-- `fiberMap` followed by the inclusion of the fibre is the inclusion followed by `f`. -/
 @[reassoc (attr := simp)]
 lemma fiberMap_ι : fiberMap f g w b hg ≫ (fiber p' b').ι = (fiber p b).ι ≫ f :=
   fiber.lift_ι _ _ _ _
 
 include hf in
+/-- `fiberMap` preserves the base points. -/
 lemma fiberMap_app_basePoint :
     (fiberMap f g w b hg).app _ (fiber.basePoint p he) = fiber.basePoint p' he' :=
   Subtype.ext <| by

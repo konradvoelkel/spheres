@@ -85,8 +85,8 @@ determinant, which exists for $\mathbb{R}$ and $\mathbb{C}$, comes in afterwards
 
 What is special to the unitary group in this file is the section and the surjectivity; that these
 give a fibre sequence is a statement about any continuous action
-(`AtlasOfSpheres.ForTauCeti.Topology.Algebra.GroupAction.OrbitFiberSequence`), and the next
-instance would be a group such as $G_2$ acting on $S^6$.
+(`AtlasOfSpheres.ForTauCeti.Topology.Algebra.GroupAction.OrbitFiberSequence`), and the next instance
+would be a group such as $G_2$ acting on $S^6$.
 
 The action of the unitary group on the sphere is a definition here and a local instance in the
 proofs, not a global instance: TauCeti declares this action for $K = \mathbb{H}$

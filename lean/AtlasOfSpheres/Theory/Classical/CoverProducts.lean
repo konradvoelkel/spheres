@@ -503,8 +503,8 @@ open CoverModel LoopCup
 abbrev ρL : TopCat.sphere.{0} (1 + 1) ⊗ TopCat.of L ⟶ TopCat.of L := mulBy gT
 
 /-- **The slice component of `ρ^* x` is `x`**: it is the pull-back of `x` along
-`z ↦ z · g(s₀)`, which is homotopic to the identity since `L` is path connected; over a field a
-class is determined by its values (Kronecker), and homotopic maps agree on homology. -/
+`z ↦ z · g(s₀)`, which is homotopic to the identity since `L` is path connected; over a field
+a class is determined by its values (Kronecker), and homotopic maps agree on homology. -/
 theorem slantPair_fst (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + (1 + 1))) :
     (slantPair ρL x).1 = x := by
   let r : TopCat.of L ⟶ TopCat.of L := CartesianMonoidalCategory.lift
