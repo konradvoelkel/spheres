@@ -3,6 +3,23 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-20 — Lean: a quality round in five lanes, and a plan for the superstructure
+
+No new proof: 157 as before, 3,455 statements. No statement changed.
+
+- **Documentation.** 94% of the 8,058 hand-written declarations have a docstring (73% before); every area but K-theory and Motivic is at
+  or near all of them. Module docstrings name main results, generality and references.
+- **Proofs that read as their reason.** Among others: the Jacobi identity of $\mathfrak{e}_8$ by its six components, each with its
+  reason; the smash product of the $C_2$ representation spheres read off from the coordinate-free one; the lifting lemma of covers as
+  "subdivide, then fill the prisms"; "a map is $n$-connected exactly when its endpoint fibration is" as one lemma instead of two copies.
+  48 declarations are longer than about 55 lines (60 before).
+- **Hygiene.** Most `set_option backward.isDefEq.respectTransparency.types false` had one cause, sites built from `@Smooth` and `@Flat`
+  with unfolded types; with the folded `smoothMorphisms` and `flatMorphisms` 5 are left of 27.
+- **The superstructure** ([`research/lean-superstructure.md`](research/lean-superstructure.md), plans only): folders by subject, the
+  bottleneck of the interface files, one general form for each construction that exists several times (stabilizations, the stable frame of
+  $SH(S)$ and $SH(C_2)$, cylinders, block embeddings, fibre sequences), and stability (Freudenthal for $n$-connected Kan complexes) as the
+  one foundation that the completions, K2's realization rules and G2 wait on.
+
 ## 2026-12-20 — Lean: the third round of wave 3: the two-row sequence in homology, homotopies in SH(C₂)
 
 No new proof: 157 as before, 3,455 statements.
