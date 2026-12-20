@@ -294,3 +294,7 @@ def test_presheaf_is_clean() -> None:
 
 def test_motivic_is_clean() -> None:
     assert "Motivic" in D.CLEAN
+
+
+def test_foundations_is_clean() -> None:
+    assert "Foundations" in D.CLEAN
