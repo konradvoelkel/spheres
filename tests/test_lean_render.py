@@ -863,7 +863,7 @@ def test_degree_floor() -> None:
 def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves() -> (
     None
 ):
-    blocks, skips = L.inventory(DOM, PLAIN)
+    blocks, _ = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert by["a2_minus_0_line"].statement.startswith(
         "GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp "
