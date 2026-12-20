@@ -1,4 +1,4 @@
-import AtlasOfSpheres.TauCeti
+import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
 import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 
@@ -52,6 +52,11 @@ a group for `a - b ≥ 1` and abelian for `a - b ≥ 2`. The fixed-point map
 `c2FixedPoints p q a b : C2Pi p q a b → π_{a-b}(S^{p-q})` restricts a map to fixed points:
 `(S^{bσ})^{C₂}` is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a homomorphism (`c2FixedPointsHom`).
+
+`RepSphere m n` is definitionally `RepSph (signRep m n)` (`RepresentationSphere.lean`), the sphere of an
+orthogonal representation of any group, with the same topology, action and base point
+(`RepSphere.eq_repSph`, `RepSphere.toRepSph`, `RepSphere.pt_eq_repSph_pt`); the coordinates of
+`ℝ^{nσ} ⊕ ℝ^{m+1}` are what this file adds.
 
 `RepSphereSmash.lean` proves `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres;
 `EquivariantSmash.lean` the exponential law, and with the case `S^N ∧ S^{bσ} ≅ S^{N + bσ}`
@@ -161,7 +166,10 @@ theorem signRep_single_inr (m n : ℕ) (u : C₂) (i : Fin (m + 1)) (c : ℝ) :
 /-! ## Representation spheres -/
 
 /-- The representation sphere `S^{m + nσ}`: the unit sphere of `ℝ^{nσ} ⊕ ℝ^{m+1}`, with `C₂` acting
-through `signRep m n`. In the atlas's indexing `S^{p,q}` is `RepSphere (p - q) q`. -/
+through `signRep m n`. It is definitionally the sphere `RepSph (signRep m n)` of the representation
+(`RepSphere.eq_repSph`); the body names the unit sphere directly, because the detour through `RepSph`
+makes some unifications in the files that use `RepSphere` time out. In the atlas's indexing
+`S^{p,q}` is `RepSphere (p - q) q`. -/
 def RepSphere (m n : ℕ) : Type :=
   sphere (0 : RepSpace m n) 1
 
@@ -192,11 +200,22 @@ theorem homeomorphSphere_apply (x : RepSphere m n) : homeomorphSphere x = toSphe
 theorem ext {x y : RepSphere m n} (h : (toSphere x : RepSpace m n) = toSphere y) : x = y :=
   toSphere.injective (Subtype.ext h)
 
+/-- The action of `C₂`, that of `RepSph (signRep m n)` (`smul_eq_repSph_smul`). -/
 noncomputable instance : SMul C₂ (RepSphere m n) where
   smul u x := toSphere.symm ⟨signRep m n u (toSphere x : RepSpace m n), by simp⟩
 
 theorem toSphere_smul (u : C₂) (x : RepSphere m n) :
     (toSphere (u • x) : RepSpace m n) = signRep m n u (toSphere x) :=
+  rfl
+
+/-- The action is that of the representation sphere `RepSph (signRep m n)`. -/
+theorem smul_eq_repSph_smul (u : C₂) (x : RepSphere m n) :
+    u • x = (u • (x : RepSph (signRep m n)) : RepSph (signRep m n)) :=
+  rfl
+
+variable (m n) in
+/-- `S^{m + nσ}` is the sphere `RepSph (signRep m n)` of the representation `m + nσ`. -/
+theorem eq_repSph : RepSphere m n = RepSph (signRep m n) :=
   rfl
 
 noncomputable instance : MulAction C₂ (RepSphere m n) where
@@ -220,6 +239,33 @@ variable (m n) in
 points `S⁰` of `S^{nσ}`. -/
 noncomputable def southPole : RepSphere m n :=
   toSphere.symm ⟨-EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩
+
+variable (m n) in
+/-- The base point is that of `RepSph (signRep m n)` at the last basis vector. -/
+theorem pt_eq_repSph_pt :
+    pt m n = RepSph.pt (signRep m n) ⟨EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩ :=
+  rfl
+
+variable (m n) in
+/-- The south pole is the antipode of the base point of `RepSph (signRep m n)`. -/
+theorem southPole_eq_repSph_antipode :
+    southPole m n =
+      RepSph.antipode (signRep m n) ⟨EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩ :=
+  rfl
+
+variable (m n) in
+/-- `S^{m + nσ}` as the sphere of the representation: the identity, a based `C₂`-homeomorphism
+(`toRepSph_smul`, `toRepSph_pt`). -/
+def toRepSph : RepSphere m n ≃ₜ RepSph (signRep m n) :=
+  Homeomorph.refl (RepSphere m n)
+
+theorem toRepSph_smul (u : C₂) (x : RepSphere m n) : toRepSph m n (u • x) = u • toRepSph m n x :=
+  rfl
+
+theorem toRepSph_pt :
+    toRepSph m n (pt m n) =
+      RepSph.pt (signRep m n) ⟨EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩ :=
+  rfl
 
 theorem pt_mem_fixedPoints : pt m n ∈ fixedPoints C₂ (RepSphere m n) := fun u => by
   ext1; simp [toSphere_smul, pt, signRep_single_inr]
