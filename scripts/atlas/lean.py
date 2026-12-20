@@ -33,7 +33,12 @@ from .domain import (
     Value,
 )
 from .kinds import KINDS
-from .lean_maps import map_rule_atlas, map_statement
+from .lean_maps import (
+    eta_completion_statement,
+    eta_on_completion,
+    map_rule_atlas,
+    map_statement,
+)
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
@@ -579,7 +584,18 @@ def map_rule_block(
             f"qualifier {qualifier!r} has no Lean rendering", "qualifier"
         )
     ctx, binder = _ctx(dom, mr.base.id, symbols)
-    statement, binder, names = map_statement(dom, mr, ctx, binder)
+    value: str = mr.property
+    if eta_on_completion(dom, mr):
+        statement, binder, names = eta_completion_statement(
+            dom, mr, ctx, binder
+        )
+        p = (mr.localization or {})["at"]
+        value += (
+            f"; completed at {p}, on a completion of the sphere: η is an isomorphism on the region, which is"
+            " closed under (s, w) ↦ (s+1, w+1), so the η-periodization is one there"
+        )
+    else:
+        statement, binder, names = map_statement(dom, mr, ctx, binder)
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
     return Block(
@@ -587,7 +603,7 @@ def map_rule_block(
         file="lean/AtlasOfSpheres/Maps.lean",
         namespace="AtlasOfSpheres.Maps",
         title="map rules",
-        doc=_doc(dom, mr, "map rule", mr.property, "maps/"),
+        doc=_doc(dom, mr, "map rule", value, "maps/"),
         binders=_binders(binder, mr.base.requires, names, ctx),
         statement=statement,
         item=mr.id,
@@ -614,7 +630,8 @@ def _item_blocks(
 ) -> Sequence[Block | Skip]:
     """The statement of an item, or one per cell of a table. Its localization is the first reason to have none."""
     if isinstance(it, MapRule):
-        _integral(it)
+        if not eta_on_completion(dom, it):
+            _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
     localization(dom, it)
     match it:

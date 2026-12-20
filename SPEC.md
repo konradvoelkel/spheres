@@ -1237,7 +1237,7 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   of two cells (`bbx_alg_closed_eta_from_c`). A quotient
   $A/n$ of a symbol in a completed value is read as it stands (`ModN A n`: $n$ is a power of $\ell$, so the group is the same
   before and after the completion; 2026-12-18). Without a
-  statement stay: a completed value in which a symbol stands alone, the completed map rules (those after a completion at $\ell$
+  statement stay: a completed value in which a symbol stands alone, the completed map rules but one (§13.19; those after a completion at $\ell$
   and $\eta$ too: their target, the completed $C_2$-equivariant stem, has no Lean definition), a value other than 0 completed at
   $\ell$ and $\eta$ ($\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$); and the
   rationalization of a sheaf of sets, and of a sheaf of groups with a value other than 0. "Rationally 0" on a sheaf of groups
@@ -2143,7 +2143,12 @@ isomorphism is one of 2-completed stems. Written as a `qualifier` in words, such
   $C_2$-realization carry `{kind: completion, at: 2}` instead of the qualifier "after 2-completion".
   `bgi_iso` and `bgi_inj` keep their qualifier "after completion at 2 and η".
 - **Display.** `/maps/`, the drawer and entry pages say "(after 2-completion)". **Lean**: no statement (skip category
-  `localized`).
+  `localized`), with one exception since 2026-12-20: an `iso` of the η-periodization out of the stable motivic atlas,
+  completed at a prime, on a region closed under $(s,w)\mapsto(s+1,w+1)$ (checked on a box of integer points) is stated
+  as $\eta:\pi_{s,w}\to\pi_{s+1,w+1}$ being bijective on the sections of every completion of the sphere
+  (`completedEta k S_k s w`, `SH.stablePiEta` at `SphereCompletion k ℓ`): the periodization is the colimit along $\eta$,
+  so on such a region it is an isomorphism exactly when $\eta$ is, and that is what the source states
+  (`gheorghe_isaksen_eta_local`); the periodization of a completed sphere has no Lean definition.
 
 ### 13.20 Rationalized values (Konrad, 2026-12-05)
 

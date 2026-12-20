@@ -200,6 +200,17 @@ sheaf of the spectrum `𝟙[η⁻¹]` of `SH(k)`; that file has the list. A real
 noncomputable def EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
   etaPeriodicPi (AlgebraicGeometry.Spec (CommRingCat.of k)) m
 
+/-- **Multiplication by `η` on a completed sphere**, `π_{s,w}(𝟙^∧) → π_{s+1,w+1}(𝟙^∧)` on the sections
+over `Spec k`: the natural transformation `SH.stablePiEta` (`AtlasOfSpheres/Theory/Stable/StableEta.lean`)
+at the completion `C` (`SphereCompletionAt`, `AtlasOfSpheres/Theory/Stable/MotivicCompletion.lean`). A
+real definition since 2026-12-20. -/
+noncomputable def completedEta (k : Type u) [CommRing k]
+    {P : CategoryTheory.ObjectProperty
+      (MotSpectrumOn.SH (AlgebraicGeometry.Spec (CommRingCat.of k)))}
+    (C : SphereCompletionAt k P) (s w : ℤ) :
+    (CompletedStablePi k C s w).sections →+ (CompletedStablePi k C (s + 1) (w + 1)).sections :=
+  (((MotSpectrumOn.SH.stablePiEta s w).app C.obj).hom.app (Opposite.op (smBase _))).hom
+
 /-- The sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`, for all integers `j`, `n`: `gwSheaf`
 (`AtlasOfSpheres/Theory/KTheory/GrothendieckWittHigher.lean`), after Schlichting (arXiv:1209.0848v3). For `n ≥ 2`
 the homotopy groups of the Grothendieck–Witt space, for `n = 1` the group `π_2` of the next space of

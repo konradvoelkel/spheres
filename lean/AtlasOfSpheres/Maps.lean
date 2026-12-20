@@ -436,4 +436,14 @@ theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_iso
 
+-- ATLAS-STUB-BEGIN: gheorghe_isaksen_eta_local  sha256:7f260653c56b4fa7
+/-- Atlas map rule `gheorghe_isaksen_eta_local`: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 2-completion.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso; completed at 2, on a completion of the sphere: η is an isomorphism on the region, which is closed under (s, w) ↦ (s+1, w+1), so the η-periodization is one there. See https://spheres.konradvoelkel.com/maps/ -/
+theorem gheorghe_isaksen_eta_local (s w : ℤ) (h : 5 * w > (3 * s) + 5) (S_ℂ : SphereCompletion ℂ 2) :
+    Function.Bijective (completedEta ℂ S_ℂ s w) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gheorghe_isaksen_eta_local
+
 end AtlasOfSpheres.Maps
