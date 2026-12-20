@@ -5,9 +5,9 @@ import AtlasOfSpheres.Theory.Classical.SecondStem
 /-!
 # `π₅` of `SO(3)`, `SO(4)`, `SO(5)` and `Sp(2)` from `π₅(S³) ≠ 0`
 
-The four open cells of the groups' atlases in degree `5` need one fact about spheres,
-`π₅(S³) ≠ 0`, which is the open piece of the second stem
-(`CoverOfSphere.not_subsingleton_spherePi_three_five_of_isZero` reduces it further). Given it,
+The four cells of the groups' atlases in degree `5` need one fact about spheres,
+`π₅(S³) ≠ 0`, the second stem's piece, proved in
+`CoverProducts.not_subsingleton_spherePi_three_five`. Given it,
 `π₅(S³) ≅ ℤ/2` (`SecondStem.nonempty_spherePi_three_five_addEquiv_zmod_two_iff`), and:
 
 * `π₅(SO(3)) ≅ π₅(S³)`, by the double cover `S³ → SO(3)` (`soPi_three`);
@@ -15,8 +15,8 @@ The four open cells of the groups' atlases in degree `5` need one fact about sph
 * `π₅(Sp(2)) ≅ π₅(S³)`, since `Sp(1) → Sp(2)` is `6`-connected (`spPi_low`);
 * `π₅(SO(5)) ≅ π₅(Sp(2))`, by the double cover `Sp(2) → SO(5)` (`spinCoverSp_bijective`).
 
-Each statement takes `π₅(S³) ≠ 0` as its hypothesis; once that is proved, each atlas cell is one
-line.
+Each statement takes `π₅(S³) ≠ 0` as its hypothesis, so the file does not depend on its proof; the
+atlas cells apply them to it (`SecondStemValue.lean`), one line each.
 
 ## Main results
 
