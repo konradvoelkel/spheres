@@ -99,7 +99,7 @@ server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); it
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->68<!--/n--> of the statements (<!--n:lean.completed.items-->25<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->69<!--/n--> of the statements (<!--n:lean.completed.items-->26<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
