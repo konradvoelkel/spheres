@@ -10,6 +10,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopySet
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
+import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
 import AtlasOfSpheres.Theory.Motivic.MotivicGmValues
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorKM
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
@@ -173,6 +174,18 @@ noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : �
     (_hb : b + 2 ≤ a) (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) :
     (UnstablePi k (MotSphere k p q) a b).sections →+ (StablePi k s w).sections :=
   motivicStabilizationSections (AlgebraicGeometry.Spec (CommRingCat.of k)) (p - q) q (a - b - 1) b
+    s w (by omega) hw
+
+/-- **The stabilization out of the sheaf of sets** `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the
+sections over `Spec k`, the atlas map `stab_motivic` for every `a ≥ b` (`q ≤ p`), a function:
+`motivicStabilizationSet` (`AtlasOfSpheres/Theory/Motivic/MotivicStabilizationSet.lean`). For
+`a = b` it suspends once by `S¹` on the sets (through the exchange of the loops with the derived
+`𝔾ₘ`-loops and `π_0(Ω K) ≃ π_1(K)`); then, and for `a ≥ b + 1`, it is `motivicStabilization` on the
+underlying sets of the abelianizations. A real definition since 2026-12-20. -/
+noncomputable def motivicStabSet (k : Type u) [CommRing k] (p q a b : ℕ) (s w : ℤ) (_hq : q ≤ p)
+    (_hb : b ≤ a) (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) :
+    (UnstablePiSet k (MotSphere k p q) a b).sections → (StablePi k s w).sections :=
+  motivicStabilizationSetSections (AlgebraicGeometry.Spec (CommRingCat.of k)) (p - q) q (a - b) b
     s w (by omega) hw
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere, for every integer

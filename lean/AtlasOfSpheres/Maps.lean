@@ -426,4 +426,14 @@ theorem spin_cover_su_iso (n i : ℤ) (h : n = 4 ∧ i ≥ 2) (h1 : 1 ≤ n) (h2
   exact spinCoverSU_bijective _ _ _ _ (by omega)
 -- ATLAS-STUB-END: spin_cover_su_iso
 
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_iso  sha256:ad9ed82cbf15c592
+/-- Atlas map rule `abh_p1_freudenthal_iso`: $\mathbb{P}^1$-Freudenthal suspension, stable range.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ (a - p) - (b - q) ≤ (p - q) - 2 ∧ (a - p) - (b - q) ≤ q - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Bijective (motivicStabSet k p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_p1_freudenthal_iso
+
 end AtlasOfSpheres.Maps

@@ -789,10 +789,13 @@ of the sheaf is not recorded. On maps (`MotivicSuspensionSet.lean`, 2026-12-18):
 `X` (`motivicPiSetMap`, with identities and composition), and the suspension by `𝔾_m` is defined on it in every degree `n ≥ 0`
 (`MotSpaceFtOn.gmSuspensionSet`, `sphereGmSuspensionSet`); in positive degree it is the suspension of the groups on
 the underlying sets (`MotSpaceFtOn.gmSuspensionSet_succ`, proved). Not formalized: the comparison with the abelian
-level, and the simplicial suspension in degree `n = 0`, so no stabilization and no realization out of a sheaf of sets:
-it needs `π_0(Map_*(S¹, K)) ≃ π_1(K)` and a map from the homotopy fibre of the loops to the loops of the homotopy
-fibre, neither in the library. So the two map rules whose range reaches `a = b` (`abh_p1_freudenthal_iso`,
-`abh_quadrics_complex_realization_onto`) still have no statement.
+level. Since 2026-12-20 the simplicial suspension in degree `n = 0` is defined (`MotivicSuspensionSetZero.lean`, on
+`π_0(Map_*(S¹, K)) ≃ π_1(K)`, `PointedLoopsZero.lean`, and the exchange of the loops with the homotopy fibre,
+`PointedLoopsExchange.lean`), and with it the stabilization out of the sheaf of sets in every degree
+(`motivicStabilizationSet`, `MotivicStabilizationSet.lean`; `motivicStabSet k p q a b s w` in `Core.lean`, a function
+on the sections over `Spec k`), so `abh_p1_freudenthal_iso` is stated on its whole range. Not formalized: that the
+degree-`0` piece agrees with the suspension of the groups one degree up, and the realization out of a sheaf of sets, so
+`abh_quadrics_complex_realization_onto` still has no statement.
 A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
 the constant map agree on `pt`, so on homotopy groups by the eighth part: `π_{n+1}(R pt(V))` is trivial
 (`MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one`), hence the presheaves behind `π_{a,b}(pt)`, `a ≥ b + 1`, are
@@ -1089,9 +1092,10 @@ is forgotten). All three are definitions (the set level since 2026-12-11). Each 
 statement at the wrong level does not elaborate. The generator picks the level from the least degree the item allows
 (exact for a cell; for a family, rule or map rule the least over the integer points of a sample box that satisfy its
 hypotheses) and compares the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`,
-`AbSheaf.toSet`, real definitions in `SmoothNisnevich.lean`). An extension below the abelian level, and a map out of a
-cell that may be a sheaf of sets, have no statement (the map rule `abh_p1_freudenthal_iso`, whose range reaches
-`a = b`).
+`AbSheaf.toSet`, real definitions in `SmoothNisnevich.lean`). An extension below the abelian level has no statement. A
+map out of a cell that may be a sheaf of sets is a function, stated only as bijective, injective or surjective; only
+the stabilization has one (`motivicStabSet`, since 2026-12-20), so the realization out of such a cell has no statement
+(`abh_quadrics_complex_realization_onto`).
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
@@ -2961,7 +2965,8 @@ As built (`scripts/atlas/lean.py` with `lean_terms.py` and `lean_maps.py`, from 
   state `Function.Bijective`, `Injective`, `Surjective` or a section of the real map (a placeholder `AtlasMap` until
   2026-12-15; a rule of a map without a definition has no statement) (`stabClassical`; `motivicStab` for
   `stab_motivic` out of the abelian level of a motivic sphere and `c2StableFixedPoints` for
-  `fixed_points_c2_stable`, since 2026-12-11); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
+  `fixed_points_c2_stable`, since 2026-12-11; the function `motivicStabSet` for `stab_motivic` out of a cell that may be
+  a sheaf of sets, since 2026-12-20); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
   `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
   surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.

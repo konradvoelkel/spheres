@@ -872,9 +872,13 @@ def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves()
         "SetSheaf.Iso (UnstablePiSet k (MotSphere k p.toNat q.toNat) a.toNat b.toNat)"
         " (AbSheaf.toSet (ZeroSheaf k))"
     )
-    # a map out of a cell that can be a sheaf of sets has no homomorphism
+    # the stabilization out of a cell that can be a sheaf of sets is the function `motivicStabSet`
+    # (MotivicStabilizationSet.lean); the complex realization out of one has no function yet
+    assert by["abh_p1_freudenthal_iso"].statement.startswith(
+        "Function.Bijective (motivicStabSet k "
+    )
     sk = {s.key: s for s in skips}
-    assert sk["abh_p1_freudenthal_iso"].category == "map"
+    assert sk["abh_quadrics_complex_realization_onto"].category == "map"
 
 
 def test_the_stable_fixed_point_map_is_the_real_one() -> None:
