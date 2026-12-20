@@ -308,6 +308,89 @@ theorem signPerm_val (p q : ℕ) (hq : q ≤ p) (z : Fin (p + 1)) :
       omega
     · exact j.elim0
 
+/-- The coordinates `Fin q ⊕ Fin (p - q)` of `ℝ^{qσ} ⊕ ℝ^{p-q}`, the sign ones first, as `Fin p`. -/
+def signTrivIndex (p q : ℕ) (hq : q ≤ p) : Fin q ⊕ Fin (p - q) ≃ Fin p :=
+  (finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans (finCongr (Nat.add_sub_of_le hq))
+
+/-- The loop of `Sᵖ` that represents the underlying class of a based `C₂`-loop `γ` of
+`Map_*(S^{bσ}, S^{p,q})`: `γ` read on the cube `I^a` through the coordinates of `S^{(a-b) + bσ}`. -/
+noncomputable def c2UnderlyingLoop (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
+    (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
+      (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
+    GenLoop (Fin a) (Sphere p) (Sphere.pt p) :=
+  GenLoop.map ⟨c2UnderlyingHomeomorph p q hq, (c2UnderlyingHomeomorph p q hq).continuous⟩
+    (c2UnderlyingHomeomorph_pt p q hq)
+    (GenLoop.congr (RepSphere.pt (p - q) q) (c2UnderlyingIndex a b hb)
+      (underlyingLoop (repCube b) (repCube_boundary b) γ))
+
+/-- The underlying class of `[γ]` is the class of `c2UnderlyingLoop γ`. -/
+theorem c2Underlying_mk (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
+    (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
+      (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
+    c2Underlying p q a b hq hb ⟦γ⟧ = (⟦c2UnderlyingLoop p q a b hq hb γ⟧ : SpherePi p a) :=
+  rfl
+
+/-- The value of `c2UnderlyingLoop γ` at a point `T` of the cube: the value of `γ` at the trivial
+coordinates of `T`, evaluated at the point of `S^{bσ}` given by the sign coordinates. -/
+theorem c2UnderlyingLoop_apply (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
+    (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
+      (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) (T : I^(Fin a)) :
+    c2UnderlyingLoop p q a b hq hb γ T = repToSphere (signTrivIndex p q hq)
+      ((γ fun i => T (c2UnderlyingIndex a b hb (Sum.inl i))).1
+        (repCube b fun j => T (c2UnderlyingIndex a b hb (Sum.inr j)))) := by
+  rw [c2UnderlyingLoop, GenLoop.map_apply, GenLoop.congr_apply, underlyingLoop_apply]
+  exact c2UnderlyingHomeomorph_eq p q hq _
+
+/-- The smash map `S^{bσ} ∧ S^σ` on the cube sends the boundary of the cube to the base point. -/
+theorem signCubeSmash_boundary (b : ℕ) [NeZero b] :
+    ∀ s ∈ Cube.boundary (Fin (b + 1)), signCubeSmash b s = RepSphere.pt 0 (b + 1) :=
+  fun s hs => ((repCube_succ_homotopicRel b).fst_eq_snd hs).symm.trans (repCube_boundary _ s hs)
+
+/-- The underlying loop of the sign suspension of `γ`, at a point `T` of the cube: the smash of the
+value of `γ` with the last coordinate, read in `Sᵖ⁺¹` after the permutation `signPerm`. -/
+theorem underlyingLoop_c2SignSuspensionLoop_apply (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1)
+    [NeZero b]
+    (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
+      (RepSphere.pt (p - q) q) (Fin (m + 1 - b)) RepSphere.pt_mem_fixedPoints)
+    (T : I^(Fin (m + 1 + 1))) :
+    c2UnderlyingHomeomorph (p + 1) (q + 1) (by omega)
+      ((GenLoop.congr (RepSphere.pt (p + 1 - (q + 1)) (q + 1))
+        (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega))
+          (underlyingLoop (signCubeSmash b) (signCubeSmash_boundary b)
+            (c2SignSuspensionLoop p q (m + 1) b γ))) T) =
+    permSphere (signPerm p q hq) (repToSphere (stepIndex 0 1
+      ((finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans
+        (finCongr (Nat.add_sub_of_le hq))))
+      (RepSphere.smash (p - q) q 0 1
+        ((γ fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i))).1
+          (repCube b fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j))),
+         repCube 1 fun _ => T (Fin.last (m + 1))))) := by
+  rw [GenLoop.congr_apply, underlyingLoop_apply]
+  erw [c2SignSuspensionLoop_apply]
+  rw [signCubeSmash_apply]
+  erw [smashRight_apply]
+  rw [ c2UnderlyingHomeomorph_eq, signSmash_apply,
+    repToSphere_congr, ← repToSphere_trans]
+  have hE : (stepIndex 0 1 ((finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans
+      (finCongr (Nat.add_sub_of_le hq)))).trans (signPerm p q hq) =
+      ((Equiv.sumCongr (finCongr (rfl : q + 1 = q + 1))
+        (finCongr (by omega : p - q + 0 = p + 1 - (q + 1)))).trans
+      ((finSumFinEquiv : Fin (q + 1) ⊕ Fin (p + 1 - (q + 1)) ≃ Fin (q + 1 + (p + 1 - (q + 1)))).trans
+      (finCongr (Nat.add_sub_of_le (by omega : q + 1 ≤ p + 1))))) :=
+    Equiv.ext fun x => by simp [signPerm]
+  rw [hE]
+  have hN : (fun i => T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega)
+      (Sum.inl (finCongr (by omega : m + 1 - b = m + 1 + 1 - (b + 1)) i)))) =
+      fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i)) :=
+    funext fun i => congrArg T (Fin.ext (by simp [c2UnderlyingIndex]))
+  have hM : (Fin.init fun j => T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega) (Sum.inr j))) =
+      fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)) :=
+    funext fun j => congrArg T (Fin.ext (by simp [c2UnderlyingIndex]))
+  have hl : T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega) (Sum.inr (Fin.last b))) =
+      T (Fin.last (m + 1)) :=
+    congrArg T (Fin.ext (by simp [c2UnderlyingIndex]; omega))
+  rw [hN, hM, hl]
+
 /-- The underlying class of the sign suspension is the sphere suspension of the underlying class, up
 to the coordinate permutation `signPerm`. -/
 theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1) [NeZero b]
@@ -317,8 +400,7 @@ theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤
       HomotopyGroup.homeomorphEquivOfEq (permSphere (signPerm p q hq)) (permSphere_pt _)
         (sphereSuspensionHom p m (c2Underlying p q (m + 1) b hq hb x)) := by
   refine Quotient.inductionOn x fun γ => ?_
-  have hκ : ∀ s ∈ Cube.boundary (Fin (b + 1)), signCubeSmash b s = RepSphere.pt 0 (b + 1) :=
-    fun s hs => ((repCube_succ_homotopicRel b).fst_eq_snd hs).symm.trans (repCube_boundary _ s hs)
+  have hκ := signCubeSmash_boundary b
   have h1 : c2Underlying (p + 1) (q + 1) (m + 1 + 1) (b + 1) (by omega) (by omega)
       (c2SignSuspension p q (m + 1) b ⟦γ⟧) =
       HomotopyGroup.homeomorphEquivOfEq (c2UnderlyingHomeomorph (p + 1) (q + 1) (by omega))
@@ -329,7 +411,7 @@ theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤
               EquivariantHomotopyGroup C₂ _ _ _ _ _ _))) := by
     rw [c2SignSuspension_mk]
     rfl
-  set Γ := c2SignSuspensionLoop p q (m + 1) b γ with hΓ
+  set Γ := c2SignSuspensionLoop p q (m + 1) b γ
   have h2 : underlying (repCube (b + 1)) (repCube_boundary (b + 1))
       (⟦Γ⟧ : EquivariantHomotopyGroup C₂ _ _ _ _ _ _) =
       underlying (signCubeSmash b) hκ (⟦Γ⟧ : EquivariantHomotopyGroup C₂ _ _ _ _ _ _) := by
@@ -338,57 +420,15 @@ theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤
       (repCube_succ_homotopicRel b) Γ)
   rw [h1, h2, underlying_mk, HomotopyGroup.congrEquiv_mk]
   -- the pointwise value of the underlying loop of `Γ`
-  have hL : ∀ T : I^(Fin (m + 1 + 1)),
-      c2UnderlyingHomeomorph (p + 1) (q + 1) (by omega)
-        ((GenLoop.congr (RepSphere.pt (p + 1 - (q + 1)) (q + 1))
-          (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega)) (underlyingLoop (signCubeSmash b) hκ Γ)) T) =
-      permSphere (signPerm p q hq) (repToSphere (stepIndex 0 1 ((finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans
-        (finCongr (Nat.add_sub_of_le hq))))
-        (RepSphere.smash (p - q) q 0 1
-          ((γ fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i))).1
-            (repCube b fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j))),
-           repCube 1 fun _ => T (Fin.last (m + 1))))) := by
-    intro T
-    rw [GenLoop.congr_apply, underlyingLoop_apply, hΓ]
-    erw [c2SignSuspensionLoop_apply]
-    rw [signCubeSmash_apply]
-    erw [smashRight_apply]
-    rw [ c2UnderlyingHomeomorph_eq, signSmash_apply,
-      repToSphere_congr, ← repToSphere_trans]
-    have hE : (stepIndex 0 1 ((finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans
-        (finCongr (Nat.add_sub_of_le hq)))).trans (signPerm p q hq) =
-        ((Equiv.sumCongr (finCongr (rfl : q + 1 = q + 1))
-          (finCongr (by omega : p - q + 0 = p + 1 - (q + 1)))).trans
-        ((finSumFinEquiv : Fin (q + 1) ⊕ Fin (p + 1 - (q + 1)) ≃ Fin (q + 1 + (p + 1 - (q + 1)))).trans
-        (finCongr (Nat.add_sub_of_le (by omega : q + 1 ≤ p + 1))))) :=
-      Equiv.ext fun x => by simp [signPerm]
-    rw [hE]
-    have hN : (fun i => T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega)
-        (Sum.inl (finCongr (by omega : m + 1 - b = m + 1 + 1 - (b + 1)) i)))) =
-        fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i)) :=
-      funext fun i => congrArg T (Fin.ext (by simp [c2UnderlyingIndex]))
-    have hM : (Fin.init fun j => T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega) (Sum.inr j))) =
-        fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)) :=
-      funext fun j => congrArg T (Fin.ext (by simp [c2UnderlyingIndex]))
-    have hl : T (c2UnderlyingIndex (m + 1 + 1) (b + 1) (by omega) (Sum.inr (Fin.last b))) =
-        T (Fin.last (m + 1)) :=
-      congrArg T (Fin.ext (by simp [c2UnderlyingIndex]; omega))
-    rw [hN, hM, hl]
+  have hL := underlyingLoop_c2SignSuspensionLoop_apply p q m b hq hb γ
   -- the loop of the underlying class of `γ`
-  let β0 : Fin q ⊕ Fin (p - q) ≃ Fin p :=
-    (finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans (finCongr (Nat.add_sub_of_le hq))
+  let β0 := signTrivIndex p q hq
   let γ' : (I^(Fin (m + 1))) → RepSphere (p - q) q := fun T =>
     (γ fun i => T (c2UnderlyingIndex (m + 1) b hb (Sum.inl i))).1
       (repCube b fun j => T (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)))
-  let δ : GenLoop (Fin (m + 1)) (Sphere p) (Sphere.pt p) :=
-    GenLoop.map ⟨c2UnderlyingHomeomorph p q hq, (c2UnderlyingHomeomorph p q hq).continuous⟩
-      (c2UnderlyingHomeomorph_pt p q hq)
-      (GenLoop.congr (RepSphere.pt (p - q) q) (c2UnderlyingIndex (m + 1) b hb)
-        (underlyingLoop (repCube b) (repCube_boundary b) γ))
-  have hδ : c2Underlying p q (m + 1) b hq hb ⟦γ⟧ = (⟦δ⟧ : SpherePi p (m + 1)) := rfl
-  have hδ' : ∀ T, δ T = repToSphere β0 (γ' T) := fun T => by
-    rw [GenLoop.map_apply, GenLoop.congr_apply, underlyingLoop_apply]
-    exact c2UnderlyingHomeomorph_eq p q hq _
+  let δ := c2UnderlyingLoop p q (m + 1) b hq hb γ
+  have hδ := c2Underlying_mk p q (m + 1) b hq hb γ
+  have hδ' : ∀ T, δ T = repToSphere β0 (γ' T) := c2UnderlyingLoop_apply p q (m + 1) b hq hb γ
   let L' : GenLoop (Fin (m + 1 + 1)) (Sphere (p + 1)) (Sphere.pt (p + 1)) :=
     GenLoop.map ⟨c2UnderlyingHomeomorph (p + 1) (q + 1) (by omega),
         (c2UnderlyingHomeomorph (p + 1) (q + 1) (by omega)).continuous⟩
@@ -450,6 +490,43 @@ theorem stepIndex_triv (p q : ℕ) (hq : q ≤ p) :
     · obtain rfl : j = 0 := Subsingleton.elim _ _
       exact Fin.ext (by simp [RepSphere.smashIndex]; omega)
 
+/-- The underlying loop of the trivial suspension of `γ`, after the rotation `trivRot`, at a point
+`T` of the cube: the smash of the value of `γ` with the circle in the last coordinate. -/
+theorem c2UnderlyingLoop_c2SuspensionLoop_apply (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1)
+    (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
+      (RepSphere.pt (p - q) q) (Fin (m + 1 - b)) RepSphere.pt_mem_fixedPoints)
+    (T : I^(Fin (m + 1 + 1))) :
+    (GenLoop.congr (Sphere.pt (p + 1)) (trivRot (m + 1) b)
+      (c2UnderlyingLoop (p + 1) q (m + 1 + 1) b (by omega) (by omega)
+        (c2SuspensionLoop p q (m + 1) b hq hb γ))) T =
+      repToSphere (stepIndex 1 0 (signTrivIndex p q hq))
+        (RepSphere.smash (p - q) q 1 0
+          ((γ fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i))).1
+            (repCube b fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j))),
+           circleCube fun _ => T (Fin.last (m + 1)))) := by
+  rw [GenLoop.congr_apply, c2UnderlyingLoop, GenLoop.map_apply, GenLoop.congr_apply,
+    underlyingLoop_apply]
+  erw [c2SuspensionLoop_apply]
+  erw [c2UnderlyingHomeomorph_eq (p + 1) q (by omega)]
+  rw [trivSmash_apply, repToSphere_congr, signTrivIndex,
+    stepIndex_triv p q hq]
+  have hN : (fun i => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
+      (Sum.inl (finCongr (by omega : m + 1 - b + 1 = m + 1 + 1 - b) (Fin.castAdd 1 i)))))) =
+      fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i)) :=
+    funext fun i => congrArg T (Fin.ext (by simp [c2UnderlyingIndex, trivRot]))
+  have hM : (fun j => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
+      (Sum.inr j)))) =
+      fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)) :=
+    funext fun j => congrArg T (Fin.ext (by
+      simp [c2UnderlyingIndex, trivRot]; split_ifs <;> omega))
+  have hl : (fun j : Fin 1 => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
+      (Sum.inl (finCongr (by omega : m + 1 - b + 1 = m + 1 + 1 - b) (Fin.natAdd (m + 1 - b) j)))))) =
+      fun _ => T (Fin.last (m + 1)) :=
+    funext fun j => by
+      obtain rfl : j = 0 := Subsingleton.elim _ _
+      exact congrArg T (Fin.ext (by simp [c2UnderlyingIndex, trivRot]))
+  rw [hN, hM, hl]
+
 /-- The underlying class of the trivial suspension is the sphere suspension of the underlying class,
 up to the rotation `trivRot`. -/
 theorem c2Underlying_c2Suspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1) [NeZero p]
@@ -459,27 +536,15 @@ theorem c2Underlying_c2Suspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m +
           (c2Suspension p q (m + 1) b hq hb x)) =
       sphereSuspensionHom p m (c2Underlying p q (m + 1) b hq hb x) := by
   refine Quotient.inductionOn x fun γ => ?_
-  set Γ := c2SuspensionLoop p q (m + 1) b hq hb γ with hΓ
-  let β0 : Fin q ⊕ Fin (p - q) ≃ Fin p :=
-    (finSumFinEquiv : Fin q ⊕ Fin (p - q) ≃ Fin (q + (p - q))).trans (finCongr (Nat.add_sub_of_le hq))
+  set Γ := c2SuspensionLoop p q (m + 1) b hq hb γ
+  let β0 := signTrivIndex p q hq
   let γ' : (I^(Fin (m + 1))) → RepSphere (p - q) q := fun T =>
     (γ fun i => T (c2UnderlyingIndex (m + 1) b hb (Sum.inl i))).1
       (repCube b fun j => T (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)))
-  let δ : GenLoop (Fin (m + 1)) (Sphere p) (Sphere.pt p) :=
-    GenLoop.map ⟨c2UnderlyingHomeomorph p q hq, (c2UnderlyingHomeomorph p q hq).continuous⟩
-      (c2UnderlyingHomeomorph_pt p q hq)
-      (GenLoop.congr (RepSphere.pt (p - q) q) (c2UnderlyingIndex (m + 1) b hb)
-        (underlyingLoop (repCube b) (repCube_boundary b) γ))
-  have hδ : c2Underlying p q (m + 1) b hq hb ⟦γ⟧ = (⟦δ⟧ : SpherePi p (m + 1)) := rfl
-  have hδ' : ∀ T, δ T = repToSphere β0 (γ' T) := fun T => by
-    rw [GenLoop.map_apply, GenLoop.congr_apply, underlyingLoop_apply]
-    exact c2UnderlyingHomeomorph_eq p q hq _
-  let L : GenLoop (Fin (m + 1 + 1)) (Sphere (p + 1)) (Sphere.pt (p + 1)) :=
-    GenLoop.map ⟨c2UnderlyingHomeomorph (p + 1) q (by omega),
-        (c2UnderlyingHomeomorph (p + 1) q (by omega)).continuous⟩
-      (c2UnderlyingHomeomorph_pt (p + 1) q (by omega))
-      (GenLoop.congr (RepSphere.pt (p + 1 - q) q)
-        (c2UnderlyingIndex (m + 1 + 1) b (by omega)) (underlyingLoop (repCube b) (repCube_boundary b) Γ))
+  let δ := c2UnderlyingLoop p q (m + 1) b hq hb γ
+  have hδ := c2Underlying_mk p q (m + 1) b hq hb γ
+  have hδ' : ∀ T, δ T = repToSphere β0 (γ' T) := c2UnderlyingLoop_apply p q (m + 1) b hq hb γ
+  let L := c2UnderlyingLoop (p + 1) q (m + 1 + 1) b (by omega) (by omega) Γ
   have h1 : HomotopyGroup.congrEquiv (trivRot (m + 1) b)
       (c2Underlying (p + 1) q (m + 1 + 1) b (by omega) (by omega)
           (c2Suspension p q (m + 1) b hq hb ⟦γ⟧)) =
@@ -487,30 +552,7 @@ theorem c2Underlying_c2Suspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m +
     rw [c2Suspension_mk]
     change HomotopyGroup.congrEquiv _ (⟦L⟧ : SpherePi _ _) = _
     rw [HomotopyGroup.congrEquiv_mk]
-  have hQ : ∀ T, (GenLoop.congr (Sphere.pt (p + 1)) (trivRot (m + 1) b) L) T =
-      repToSphere (stepIndex 1 0 β0)
-        (RepSphere.smash (p - q) q 1 0
-          (γ' (Fin.init T), circleCube fun _ => T (Fin.last (m + 1)))) := fun T => by
-    rw [GenLoop.congr_apply, GenLoop.map_apply, GenLoop.congr_apply, underlyingLoop_apply, hΓ]
-    erw [c2SuspensionLoop_apply]
-    erw [c2UnderlyingHomeomorph_eq (p + 1) q (by omega)]
-    rw [trivSmash_apply, repToSphere_congr, stepIndex_triv p q hq]
-    have hN : (fun i => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
-        (Sum.inl (finCongr (by omega : m + 1 - b + 1 = m + 1 + 1 - b) (Fin.castAdd 1 i)))))) =
-        fun i => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inl i)) :=
-      funext fun i => congrArg T (Fin.ext (by simp [c2UnderlyingIndex, trivRot]))
-    have hM : (fun j => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
-        (Sum.inr j)))) =
-        fun j => (Fin.init T) (c2UnderlyingIndex (m + 1) b hb (Sum.inr j)) :=
-      funext fun j => congrArg T (Fin.ext (by
-        simp [c2UnderlyingIndex, trivRot]; split_ifs <;> omega))
-    have hl : (fun j : Fin 1 => T (trivRot (m + 1) b (c2UnderlyingIndex (m + 1 + 1) b (by omega)
-        (Sum.inl (finCongr (by omega : m + 1 - b + 1 = m + 1 + 1 - b) (Fin.natAdd (m + 1 - b) j)))))) =
-        fun _ => T (Fin.last (m + 1)) :=
-      funext fun j => by
-        obtain rfl : j = 0 := Subsingleton.elim _ _
-        exact congrArg T (Fin.ext (by simp [c2UnderlyingIndex, trivRot]))
-    rw [hN, hM, hl]
+  have hQ := c2UnderlyingLoop_c2SuspensionLoop_apply p q m b hq hb γ
   have hcore := underlying_suspension_core (a' := 1) (b' := 0) β0
     (fun s => circleCube fun _ => s) (fun s => over_circleCube s) δ
     (GenLoop.congr (Sphere.pt (p + 1)) (trivRot (m + 1) b) L) γ' hδ' hQ
