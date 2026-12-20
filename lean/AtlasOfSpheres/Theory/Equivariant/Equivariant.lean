@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
-import TauCeti.Topology.Homotopy.HomotopyGroup.Map
-import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 
 /-!
 # Unstable `C₂`-equivariant homotopy groups of representation spheres
@@ -73,6 +75,8 @@ are the `C₂`-homotopy classes, that the group law is the pinch, and the underl
 * S. Araki and K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
   Osaka J. Math. 19 (1982), §1.
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 
@@ -351,7 +355,7 @@ noncomputable def fixedPointsHomeomorph (m n : ℕ) : fixedPoints C₂ (RepSpher
 theorem fixedPointsHomeomorph_pt :
     fixedPointsHomeomorph m n ⟨pt m n, pt_mem_fixedPoints⟩ = Sphere.pt m := by
   apply Subtype.ext; ext i
-  simp [fixedPointsHomeomorph, pt, Sphere.pt, TauCeti.sphereNorthPole]
+  simp [fixedPointsHomeomorph, pt, Sphere.pt, TauCeti.coe_sphereNorthPole]
 
 /-- Forgetting the action, `S^{m + nσ}` is TauCeti's `Sⁿ⁺ᵐ`: the coordinates `Fin n ⊕ Fin (m + 1)`
 in order. -/
@@ -364,7 +368,7 @@ noncomputable def underlyingHomeomorph (m n : ℕ) : RepSphere m n ≃ₜ Sphere
 /-- The underlying homeomorphism sends the base point of `S^{m + nσ}` to that of `Sⁿ⁺ᵐ`. -/
 theorem underlyingHomeomorph_pt : underlyingHomeomorph m n (pt m n) = Sphere.pt (n + m) := by
   apply Subtype.ext
-  simp [underlyingHomeomorph, pt, Sphere.pt, TauCeti.sphereNorthPole, Homeomorph.subtype]
+  simp [underlyingHomeomorph, pt, Sphere.pt, TauCeti.coe_sphereNorthPole, Homeomorph.subtype]
 
 end RepSphere
 

@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
 
 /-!
 # The cube map of the sign sphere is equivariant
@@ -9,6 +11,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 TauCeti's cube map `I^b ⟶ S^b`, read in `S^{bσ}` (`repCube`), sends the reversal of all coordinates
 of the cube to the action of `C₂` (`repCube_symm`).
 -/
+
+@[expose] public section
 
 open TauCeti Metric unitInterval Topology
 

@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
 
 /-!
 # Equivariant suspension of `π^{C₂}_{a,b}(S^{p,q})`
@@ -33,6 +35,8 @@ Not formalized here: that the trivial suspension under the underlying map is Tau
 (up to the sign of the identification of cube and sphere), the equivariant Freudenthal theorem, and
 the stabilization into the stable stems of `EquivariantStable.lean`.
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology Filter ContinuousMap
 open scoped unitInterval
@@ -119,7 +123,8 @@ noncomputable def smashRight :
 /-- The map `f ∧ id_Z` sends `sY (y, z)` to `sX (f y, z)`. -/
 theorem smashRight_apply (f : BasedEquivariantMaps G Y y₀ X x₀) (y : Y) (z : Z) :
     (smashRight hX hY f).1 (sY (y, z)) = sX (f.1 y, z) :=
-  smashRightUncurried_apply hX hY f y z
+  (DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ f) (sY (y, z))).trans
+    (smashRightUncurried_apply hX hY f y z)
 
 /-- Smashing the constant map with `id_Z` gives the constant map. -/
 theorem smashRight_const :
@@ -164,18 +169,18 @@ noncomputable def meridian :
 /-- The meridian `(z, f)` is the map `y ↦ sX (f y, z)`. -/
 theorem meridian_apply (z : Z) (f : BasedEquivariantMaps G Y y₀ X x₀) (y : Y) :
     (meridian hX hZ (z, f)).1 y = sX (f.1 y, z) :=
-  rfl
+  DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ (z, f)) y
 
 /-- At the base point `z₀` of `Z` the meridian is the constant map. -/
 theorem meridian_basepoint (f : BasedEquivariantMaps G Y y₀ X x₀) :
     meridian hX hZ (z₀, f) = BasedEquivariantMaps.const hx₀' :=
-  Subtype.ext <| ContinuousMap.ext fun _ => hX.apply_right _
+  Subtype.ext <| ContinuousMap.ext fun _ => (meridian_apply hX hZ _ _ _).trans (hX.apply_right _)
 
 /-- The meridian of the constant map is the constant map. -/
 theorem meridian_const (z : Z) :
     meridian hX hZ (z, (BasedEquivariantMaps.const hx₀ : BasedEquivariantMaps G Y y₀ X x₀)) =
       BasedEquivariantMaps.const hx₀' :=
-  Subtype.ext <| ContinuousMap.ext fun _ => hX.apply_left _
+  Subtype.ext <| ContinuousMap.ext fun _ => (meridian_apply hX hZ _ _ _).trans (hX.apply_left _)
 
 /-- The suspension of a generalized loop `γ` of based `G`-maps by `κ : Iᴷ → Z`: at `t`, the map
 `y ↦ sX (γ t y, κ s)`. -/
@@ -183,7 +188,7 @@ theorem extLoop_meridian_apply {N K : Type*} (κ : C(I^K, Z)) (hκ : ∀ s ∈ C
     (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^(N ⊕ K)) (y : Y) :
     (extLoop (meridian hX hZ) (meridian_basepoint hx₀' hX hZ) (meridian_const hx₀ hx₀' hX hZ) κ hκ γ
       t).1 y = sX ((γ fun i => t (Sum.inl i)).1 y, κ fun j => t (Sum.inr j)) :=
-  rfl
+  meridian_apply hX hZ _ _ y
 
 end Meridian
 
@@ -252,7 +257,9 @@ noncomputable def c2SuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) 
 map. -/
 theorem coe_c2SuspensionHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero (a + 1 - b)] : ⇑(c2SuspensionHom p q a b hq hb) = c2Suspension p q a b hq hb :=
-  rfl
+  funext fun x ↦ by
+    simp only [c2SuspensionHom, c2Suspension, MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom,
+      Function.comp_apply, coe_extHom, HomotopyGroup.congrMulEquiv_apply]
 
 /-- **The sign suspension** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`: smashing with
 `id_{S^σ}`, `f ↦ f ∧ id : S^{bσ} ∧ S^σ → S^{p,q} ∧ S^σ`, on the mapping spaces (`smashRight_apply`),
@@ -276,6 +283,9 @@ noncomputable def c2SignSuspensionHom (p q a b : ℕ) [NeZero (a - b)] [NeZero (
 underlying map. -/
 theorem coe_c2SignSuspensionHom (p q a b : ℕ) [NeZero (a - b)] [NeZero (a + 1 - (b + 1))] :
     ⇑(c2SignSuspensionHom p q a b) = c2SignSuspension p q a b :=
-  rfl
+  funext fun x ↦ by
+    simp only [c2SignSuspensionHom, c2SignSuspension, MonoidHom.coe_comp,
+      MulEquiv.coe_toMonoidHom, Function.comp_apply, HomotopyGroup.coe_mapHom,
+      HomotopyGroup.congrMulEquiv_apply]
 
 end AtlasOfSpheres

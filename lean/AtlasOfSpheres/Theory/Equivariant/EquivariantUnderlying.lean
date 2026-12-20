@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
-import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
+public import AtlasOfSpheres.Theory.Equivariant.RepSphereOrder
 
 /-!
 # The underlying map and the suspensions of `π^{C₂}_{a,b}(S^{p,q})`
@@ -37,6 +39,8 @@ compare with; `x ∧ south pole` has to be shown the identity instead), and that
 permutations act by `±1` on the stable stems (so that the underlying maps form a cocone, up to
 signs, on the `ρ`-suspensions of `EquivariantStable.lean`).
 -/
+
+@[expose] public section
 
 open TauCeti Metric Topology
 open scoped unitInterval
@@ -327,7 +331,10 @@ noncomputable def c2UnderlyingLoop (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
 theorem c2Underlying_mk (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
-    c2Underlying p q a b hq hb ⟦γ⟧ = (⟦c2UnderlyingLoop p q a b hq hb γ⟧ : SpherePi p a) :=
+    c2Underlying p q a b hq hb ⟦γ⟧ = (⟦c2UnderlyingLoop p q a b hq hb γ⟧ : SpherePi p a) := by
+  change HomotopyGroup.homeomorphEquivOfEq _ _
+    (HomotopyGroup.congrEquiv _ ⟦underlyingLoop (repCube b) (repCube_boundary b) γ⟧) = _
+  rw [HomotopyGroup.congrEquiv_mk]
   rfl
 
 /-- The value of `c2UnderlyingLoop γ` at a point `T` of the cube: the value of `γ` at the trivial
@@ -444,16 +451,16 @@ theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤
       rw [GenLoop.map_apply]
       change π.symm (L' T) = _
       rw [Homeomorph.symm_apply_eq]
-      exact hL T
+      exact (GenLoop.map_apply _ _ _ T).trans (hL T)
   have hcore := underlying_suspension_core (a' := 0) (b' := 1) β0 (fun s => repCube 1 fun _ => s)
     (fun s => over_repCube s) δ Q γ' hδ' hQ
   rw [hδ, ← hcore]
   change (⟦L'⟧ : SpherePi (p + 1) (m + 1 + 1)) =
     (⟦GenLoop.map ⟨π, π.continuous⟩ (permSphere_pt _) Q⟧ : SpherePi (p + 1) (m + 1 + 1))
   refine congrArg _ (GenLoop.ext _ _ fun T => ?_)
-  rw [GenLoop.map_apply]
-  change L' T = π (π.symm (L' T))
-  rw [Homeomorph.apply_symm_apply]
+  refine Eq.trans ?_ (GenLoop.map_apply _ _ Q T).symm
+  rw [show Q T = π.symm (L' T) from GenLoop.map_apply _ _ L' T]
+  exact (Homeomorph.apply_symm_apply π _).symm
 
 /-! ## The trivial suspension -/
 
@@ -549,9 +556,7 @@ theorem c2Underlying_c2Suspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m +
       (c2Underlying (p + 1) q (m + 1 + 1) b (by omega) (by omega)
           (c2Suspension p q (m + 1) b hq hb ⟦γ⟧)) =
       (⟦GenLoop.congr (Sphere.pt (p + 1)) (trivRot (m + 1) b) L⟧ : SpherePi (p + 1) (m + 1 + 1)) := by
-    rw [c2Suspension_mk]
-    change HomotopyGroup.congrEquiv _ (⟦L⟧ : SpherePi _ _) = _
-    rw [HomotopyGroup.congrEquiv_mk]
+    rw [c2Suspension_mk, c2Underlying_mk, HomotopyGroup.congrEquiv_mk]
   have hQ := c2UnderlyingLoop_c2SuspensionLoop_apply p q m b hq hb γ
   have hcore := underlying_suspension_core (a' := 1) (b' := 0) β0
     (fun s => circleCube fun _ => s) (fun s => over_circleCube s) δ
@@ -565,8 +570,9 @@ theorem c2UnderlyingHom_c2SignSuspensionHom (p q m b : ℕ) (hq : q ≤ p) (hb :
     c2UnderlyingHom (p + 1) (q + 1) (m + 1 + 1) (b + 1) (by omega) (by omega)
         (c2SignSuspensionHom p q (m + 1) b x) =
       HomotopyGroup.homeomorphEquivOfEq (permSphere (signPerm p q hq)) (permSphere_pt _)
-        (sphereSuspensionHom p m (c2UnderlyingHom p q (m + 1) b hq hb x)) :=
-  c2Underlying_c2SignSuspension p q m b hq hb x
+        (sphereSuspensionHom p m (c2UnderlyingHom p q (m + 1) b hq hb x)) := by
+  simp only [coe_c2UnderlyingHom, coe_c2SignSuspensionHom]
+  exact c2Underlying_c2SignSuspension p q m b hq hb x
 
 /-- The homomorphism form of `c2Underlying_c2Suspension`. -/
 theorem c2UnderlyingHom_c2SuspensionHom (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1) [NeZero p]
@@ -575,8 +581,9 @@ theorem c2UnderlyingHom_c2SuspensionHom (p q m b : ℕ) (hq : q ≤ p) (hb : b �
     HomotopyGroup.congrEquiv (trivRot (m + 1) b)
         (c2UnderlyingHom (p + 1) q (m + 1 + 1) b (by omega) (by omega)
           (c2SuspensionHom p q (m + 1) b hq hb x)) =
-      sphereSuspensionHom p m (c2UnderlyingHom p q (m + 1) b hq hb x) :=
-  c2Underlying_c2Suspension p q m b hq hb x
+      sphereSuspensionHom p m (c2UnderlyingHom p q (m + 1) b hq hb x) := by
+  simp only [coe_c2UnderlyingHom, coe_c2SuspensionHom]
+  exact c2Underlying_c2Suspension p q m b hq hb x
 
 end AtlasOfSpheres
 

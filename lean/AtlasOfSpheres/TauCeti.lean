@@ -1,10 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
-import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
-import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
-import TauCeti.AlgebraicTopology.StableHomotopy.StableStem
-import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
+public import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
+public import TauCeti.AlgebraicTopology.StableHomotopy.StableStem
+public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
 
 /-!
 # The classical spheres of the atlas, on TauCeti
@@ -35,6 +37,8 @@ build here, never silently):
 `TauCeti.hopfSphere2HomotopyGroupMulEquiv`,
 `TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`, `HomotopyGroup.homeomorphMulEquivOfEq`.
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 

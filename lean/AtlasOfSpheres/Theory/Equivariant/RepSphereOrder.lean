@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.SmashSuspension
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.SmashSuspension
 
 /-!
 # Representation spheres with ordered coordinates
@@ -19,6 +21,8 @@ equivariant files that use only these orders do not import the realizations.
 
 Any orders of the coordinates; the smash with a sphere of one coordinate (`a + b = 1`).
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti Topology
 open scoped unitInterval

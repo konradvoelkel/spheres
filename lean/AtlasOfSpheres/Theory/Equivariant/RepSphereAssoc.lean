@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 
 /-!
 # Associativity of the smash products of representation spheres
@@ -12,6 +14,8 @@ spheres need: `(S^d ∧ S¹) ∧ S^{qσ}` and `(S^d ∧ S^{qσ}) ∧ S¹` have t
 (`RepSphere.sphereSmash_smash_circle`), and so have `S^d ∧ (S^{qσ} ∧ S^σ)` and
 `(S^d ∧ S^{qσ}) ∧ S^σ` to `S^{d+(q+1)σ}` (`RepSphere.sphereSmash_smash_sign`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

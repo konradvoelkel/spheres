@@ -1,6 +1,9 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
-import AtlasOfSpheres.Theory.Classical.SphereReflection
+module
 
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
+public import AtlasOfSpheres.Theory.Classical.SphereReflection
+
+public import TauCeti.Analysis.InnerProductSpace.PiL2
 /-!
 # The underlying class of the image of the fibre, for the circle `S^σ`
 
@@ -35,6 +38,8 @@ question is answered through the adjunction, by applying this file to `Ω^{(b-1)
 
 No source was read for this file.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set Metric
 open scoped unitInterval Topology.Homotopy
@@ -439,6 +444,8 @@ theorem underlying_signFiberMap [Nonempty N] :
       (GenLoop.symmAt (Sum.inr (0 : Fin (0 + 1)))
         (GenLoop.map (tauMap X) (hx₀ (-1)) (curryLoop γ))) (curryLoop γ)
   have hA : ∀ t, A t = Hfun γ 0 t := fun t ↦ by
+    simp only [A, underlyingLoop_apply]
+    erw [GenLoop.map_apply]
     change signFiberFun hx₀ (γ fun i ↦ t (Sum.inl i)) (repCube 1 fun j ↦ t (Sum.inr j)) = _
     rw [signFiberFun_repCube hx₀]
     rfl

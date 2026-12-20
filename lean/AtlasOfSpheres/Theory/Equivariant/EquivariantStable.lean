@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 
 /-!
 # The `C₂`-equivariant stable stems `π^{C₂}_{s,w}`
@@ -37,6 +39,8 @@ later term), that `c2Stab` is a homomorphism for `a > b`, and the fixed-point an
 * D. Dugger, D. C. Isaksen, *Low-dimensional Milnor–Witt stems over ℝ*, Ann. K-Theory 2 (2017),
   §1.2.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 

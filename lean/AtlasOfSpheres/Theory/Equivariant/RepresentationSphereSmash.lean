@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
-import TauCeti.Topology.Category.TopPair.Quotient
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
+public import TauCeti.Topology.Category.TopPair.Quotient
 
 /-!
 # `S^V ∧ S^{V'} ≅ S^{V ⊕ V'}` for orthogonal representations of any group
@@ -39,6 +41,8 @@ coordinates, and derives its properties from the ones here.
 the wedge to `w₀`, injective off it, equivariant for the diagonal action. For compact `Y`, `Z` and
 Hausdorff `W`, `id × sm` is a quotient map (`IsSmash.isQuotientMap_prodMap`).
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology Filter ContinuousMap
 

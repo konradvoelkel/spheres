@@ -1,7 +1,9 @@
-import AtlasOfSpheres.Theory.Equivariant.Equivariant
-import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
-import TauCeti.Topology.Category.TopPair.Quotient
-import AtlasOfSpheres.Theory.Equivariant.RepresentationSphereSmash
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.Equivariant
+public import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
+public import TauCeti.Topology.Category.TopPair.Quotient
+public import AtlasOfSpheres.Theory.Equivariant.RepresentationSphereSmash
 
 /-!
 # `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂`
@@ -42,6 +44,8 @@ quotient by the wedge (`RepSphere.smashHomeomorph`), and is a smash map of `C₂
 This file is used by `EquivariantSmash.lean` (the special case `Sᴺ ∧ S^{bσ} ≅ S^{N+bσ}` of the
 exponential law) and `EquivariantSuspension.lean` (the suspensions).
 -/
+
+@[expose] public section
 
 open Metric MulAction Topology Filter ContinuousMap
 open scoped unitInterval

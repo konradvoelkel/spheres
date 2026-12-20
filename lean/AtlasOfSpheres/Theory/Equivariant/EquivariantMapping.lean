@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Simplicial.SingularPath
+module
+
+public import AtlasOfSpheres.Theory.Simplicial.SingularPath
 
 /-!
 # Spaces of equivariant maps
@@ -17,6 +19,8 @@ commute with them, with the compact-open topology.
   `G × Q ⟶ K`, `G` locally compact, parametrized by a locally compact space, is a pair of families
   on `G × U` and `G × V` and a homotopy between their restrictions to `G × W`.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Foundations.CubeCompression
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFibration
+module
+
+public import AtlasOfSpheres.Theory.Foundations.CubeCompression
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFibration
 
 /-!
 # Equivariant maps out of `S^{bσ}` into a connected `C₂`-map
@@ -27,6 +29,8 @@ doubled equivariantly.
   theorem, as the atlas statement `c2_freudenthal_iso` cites it; here only for the cells of
   `S^{bσ}`, by hand).
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy
@@ -168,11 +172,12 @@ theorem exists_equator_compression [ContinuousConstSMul C₂ X] [ContinuousConst
   obtain ⟨G, hG, hGβ⟩ := TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations
     (restrictEquator_mem_serreFibrations (X := Y) (x₀ := y₀) b) (Fin n)
     (β.comp ⟨fun x ↦ x.1.2, by fun_prop⟩) H₀.toContinuousMap fun x ↦ by
-      rcases x.2 with h | h
+      rcases TauCeti.mem_cylinderExtensionDomain_iff.1 x.2 with h | h
       · change restrictEquator b (β x.1.2) = H₀ (x.1.1, x.1.2)
         rw [h, H₀.apply_zero]; rfl
       · exact (H₀.eq_fst x.1.1 h).symm
-  exact ⟨F₀, hF₀, G, fun t ↦ hGβ ⟨(0, t), .inl rfl⟩, fun s t ht ↦ hGβ ⟨(s, t), .inr ht⟩,
+  exact ⟨F₀, hF₀, G, fun t ↦ hGβ ⟨(0, t), TauCeti.mem_cylinderExtensionDomain_iff.2 (.inl rfl)⟩,
+    fun s t ht ↦ hGβ ⟨(s, t), TauCeti.mem_cylinderExtensionDomain_iff.2 (.inr ht)⟩,
     fun t ↦ (congrFun hG (1, t)).trans (H₀.apply_one t)⟩
 
 /-- **One free cell.** If `e` compresses `(n + b + 1)`-cubes and the induced map on the maps out

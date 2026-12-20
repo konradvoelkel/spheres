@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Foundations.CubeExtension
-import TauCeti.Topology.Homotopy.HomotopyGroup.Map
-import TauCeti.Topology.Homotopy.Cube.Basic
+module
+
+public import AtlasOfSpheres.Theory.Foundations.CubeExtension
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+public import TauCeti.Topology.Homotopy.Cube.Basic
 
 /-!
 # Maps that lift cubes relative to their boundary
@@ -13,6 +15,8 @@ is surjective on `π_n` at every base point (`CubeLifting.surjective_map`), and 
 it lifts `(n+1)`-cubes (`CubeLifting.injective_map`); `n = 0` is included, where `π₀` is the set of
 path components. Strict lifting composes (`CubeLifting.comp`), with no exact sequence and no base
 points. -/
+
+@[expose] public section
 
 open Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy
@@ -42,7 +46,8 @@ theorem surjective_map (hf : CubeLifting n f) {e : E} {b : B} (he : f e = b) :
     Function.Surjective (HomotopyGroup.map (N := Fin n) f he) := by
   refine Quotient.ind fun p ↦ ?_
   obtain ⟨γ, hγ, hγ'⟩ := hf (.const _ e) p.val fun y ↦ he.trans (p.property y y.property).symm
-  exact ⟨⟦⟨γ, fun y hy ↦ hγ ⟨y, hy⟩⟩⟧, congrArg _ (GenLoop.ext _ _ hγ')⟩
+  exact ⟨⟦⟨γ, fun y hy ↦ hγ ⟨y, hy⟩⟩⟧,
+    congrArg _ (GenLoop.ext _ _ fun t ↦ (GenLoop.map_apply _ _ _ t).trans (hγ' t))⟩
 
 /-- A map that lifts `(n + 1)`-cubes is injective on `πₙ`: a homotopy between the images of two
 loops, read as an `(n + 1)`-cube, lifts to a homotopy between the loops. -/
@@ -68,10 +73,13 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
     change f (if ((φ y).1 : ℝ) ≤ 1 / 2 then p (φ y).2 else q (φ y).2) = K (φ y)
     rcases hφ y with h0 | h1 | h2
     · rw [h0, ite_eq_left (by norm_num)]
-      exact ((K.apply_zero (φ y).2).symm.trans (by rw [← h0]))
+      exact (GenLoop.map_apply f he p _).symm.trans
+        ((K.apply_zero (φ y).2).symm.trans (by rw [← h0]))
     · rw [h1, ite_eq_right (by norm_num)]
-      exact ((K.apply_one (φ y).2).symm.trans (by rw [← h1]))
+      exact (GenLoop.map_apply f he q _).symm.trans
+        ((K.apply_one (φ y).2).symm.trans (by rw [← h1]))
     · refine Eq.trans ?_ (K.eq_fst (φ y).1 h2).symm
+      refine Eq.trans ?_ (GenLoop.map_apply f he p _).symm
       split_ifs
       · rfl
       · exact congrArg f ((q.property _ h2).trans (p.property _ h2).symm)

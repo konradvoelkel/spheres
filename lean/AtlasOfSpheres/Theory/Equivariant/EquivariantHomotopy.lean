@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSmash
-import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
-import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSmash
+public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 
 /-!
 # Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})`
@@ -57,6 +59,8 @@ degree of a self-map of `Sᵃ`, a sign.
 * G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter III (the group
   structure of `[ΣA, X]_*` by pinching).
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap
 open scoped unitInterval
@@ -162,7 +166,7 @@ theorem pinchAt_apply (i : N) (f g : BasedEquivariantMaps G W w₀ X x₀) (t : 
   change ((GenLoop.transAt i ((hΨ.loopEquiv (hx₀ := hx₀)).symm f)
     ((hΨ.loopEquiv (hx₀ := hx₀)).symm g)) t).1 y = _
   rw [GenLoop.transAt, GenLoop.coe_copy]
-  split_ifs <;> rfl
+  split_ifs <;> exact hΨ.ofMap_apply _ _ _
 
 /-- **The group law of `π_N(Map_*(Y, X)^G)` is the pinch**: transported along the exponential law,
 the product of the classes of `f` and `g` is the class of the pinch sum of `g` and `f` along any
@@ -430,6 +434,9 @@ noncomputable def c2UnderlyingHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) 
 function. -/
 theorem coe_c2UnderlyingHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero a] : ⇑(c2UnderlyingHom p q a b hq hb) = c2Underlying p q a b hq hb :=
-  rfl
+  funext fun x ↦ by
+    simp only [c2UnderlyingHom, c2Underlying, MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom,
+      Function.comp_apply, coe_underlyingHom, HomotopyGroup.congrMulEquiv_apply,
+      HomotopyGroup.homeomorphMulEquivOfEq_apply, HomotopyGroup.homeomorphEquivOfEq_apply]
 
 end AtlasOfSpheres

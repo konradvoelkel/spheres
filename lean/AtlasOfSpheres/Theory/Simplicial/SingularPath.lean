@@ -1,5 +1,8 @@
-import AtlasOfSpheres.Theory.Simplicial.MappingPath
-import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
+module
+
+public import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.Realization
+public import AtlasOfSpheres.Theory.Simplicial.MappingPath
+public import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
 
 /-!
 # The singular simplicial set of a path space
@@ -33,6 +36,8 @@ Any simplicial set `X` and any topological space `Y`, in any universe.
 
 None read for this file: the argument with marginals is ours.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -155,6 +160,8 @@ lemma toTop_snd_toTopCylinder (z : |X|) (t : I) :
     exact congrArg Fin.val (Subsingleton.elim (α := Fin 1) _ _)
   rw [hz, toTopCylinder_toTopObjMk_verticalEdge, toTop_map_toTopObjMk]
   congr 1
+  change (verticalEdge v).2 = _
+  rw [verticalEdge_snd]
   apply stdSimplex.objEquiv.injective
   ext i
   fin_cases i <;> rfl

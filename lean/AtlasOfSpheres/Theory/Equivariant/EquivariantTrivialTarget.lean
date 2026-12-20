@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFibration
-import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFibration
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
 
 /-!
 # `C₂`-maps on `S^σ` into a space with trivial action
@@ -15,6 +17,8 @@ alone, based at `h = 1`. Such a map can be contracted by pulling `h` towards `1`
 of `EquivariantFibration.lean`, `π_N(Ω² X) → π_N(M₂)` is bijective
 (`bijective_signFiberMap_one`).
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy

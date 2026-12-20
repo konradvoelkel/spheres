@@ -1,9 +1,11 @@
-import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
-import AtlasOfSpheres.Theory.Equivariant.EquivariantRestriction
-import TauCeti.Topology.Homotopy.Extension.Cube
-import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
-import TauCeti.Topology.Homotopy.SerreFibration.Exact
-import TauCeti.Topology.MappingSpace.Fibration
+module
+
+public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.SerreFibration.FiberSequence
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantRestriction
+public import TauCeti.Topology.Homotopy.Extension.Cube
+public import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
+public import TauCeti.Topology.Homotopy.SerreFibration.Exact
+public import TauCeti.Topology.MappingSpace.Fibration
 
 /-!
 # The fibration of equivariant maps on `S^{(b+1)σ}` over those on `S^{bσ}`
@@ -42,6 +44,8 @@ The sequence is used by the rows of the `C₂` table with a trivial action on th
 `3` and `4` (`EquivariantStableThree.lean`, `EquivariantStableFour.lean`).
 -/
 
+@[expose] public section
+
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy
 
@@ -69,8 +73,9 @@ theorem isHurewiczFibration_restrictEquator [ContinuousConstSMul C₂ X] (b : �
     ((ContinuousMap.continuous_precomp hemisphere).comp
       (continuous_subtypeVal.comp f.continuous) |> fun hc ↦ ⟨_, hc⟩)
   obtain ⟨G, hG₁, hG₀⟩ :=
+    (TauCeti.isHurewiczFibration_iff.1
     (TauCeti.hasHomotopyExtensionProperty_cubeBoundary.isHurewiczFibration_restrict
-    (X := X) Cube.isClosed_boundary).2 A f' H' fun a ↦ ContinuousMap.ext fun c ↦ by
+    (X := X) Cube.isClosed_boundary)).2 A f' H' fun a ↦ ContinuousMap.ext fun c ↦ by
       change (H (0, a)).1 (dropHeight (h c)) = (f a).1 (hemisphere c)
       rw [hH a]
       exact congrArg (f a).1 (equator_dropHeight (h c))
@@ -193,7 +198,8 @@ lemma signBoundary_eq_boundaryOf :
   funext fun a ↦ by
     rw [(isFiberSequence_restrictEquator hx₀ b).boundaryOf_eq_fibrationBoundaryOfHomeomorph
       (Equiv.refl (Option N)) (signFiberHomeomorph hx₀ b) (fun _ ↦ rfl)
-      (signFiberHomeomorph_pt hx₀ b) a, HomotopyGroup.congrEquiv_refl]
+      (signFiberHomeomorph_pt hx₀ b) a, HomotopyGroup.congrEquiv_refl,
+      TauCeti.TopCat.fibrationBoundaryOfHomeomorph_apply]
     rfl
 
 /-- **Exactness at `π_N(Ω^{b+1} X)`**. -/

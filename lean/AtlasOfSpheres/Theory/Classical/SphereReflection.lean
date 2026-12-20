@@ -1,5 +1,7 @@
-import AtlasOfSpheres.TauCeti
-import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.Sphere.ReflectionMap
+module
+
+public import AtlasOfSpheres.TauCeti
+public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.Sphere.ReflectionMap
 
 /-!
 # A reflection acts by `-1` on `π_n(Sⁿ)`
@@ -18,6 +20,8 @@ The general statement is `TauCeti.homotopyGroupMap_unitSphereMap`
 its determinant. This file keeps the case of determinant `-1` under the name its users have, and
 its form for the spheres of the atlas.
 -/
+
+@[expose] public section
 
 open CategoryTheory Metric Module TauCeti
 open scoped Topology.Homotopy
