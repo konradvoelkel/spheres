@@ -3,7 +3,8 @@
 `stab_classical` is the real stabilization `stabClassical`, `fixed_points_c2_unstable` the real fixed-point map
 `c2FixedPoints`, `stab_c2` the real stabilization `c2Stab` (`EquivariantStable.lean`), `fixed_points_c2_stable` the
 real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `stab_motivic` the real stabilization
-`motivicStab` (`MotivicStabilization.lean`, out of the abelian level), `completion` the map `etaleCompletion` into the
+`motivicStab` (`MotivicStabilization.lean`, out of the abelian level) and, out of the sheaf of sets, the function
+`motivicStabSet` (`MotivicStabilizationSet.lean`), stated like a map out of an unstable C₂ cell, `completion` the map `etaleCompletion` into the
 homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
 `real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`);
 a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective; `complex_stable`
@@ -212,6 +213,13 @@ def _source_cell(
             )
         return c2_set(t, s, ctx), False
     a, comm = cell(kind, "sections", t, s, ctx)
+    if mot_sub(a) == "Set" and map_id == "stab_motivic":
+        # the stabilization out of the sheaf of sets is a function (`motivicStabSet`)
+        if mr.property not in C2_PROPERTIES:
+            raise Unexpressible(
+                f"property {mr.property} of a map out of a sheaf of sets", "map"
+            )
+        return a, False
     if mot_sub(a) == "Set":
         raise Unexpressible(
             f"the map {map_id} out of a sheaf of sets has no Lean function yet",
@@ -251,14 +259,19 @@ def _stab_c2(a: str, b: str) -> str:
 
 def _stab_motivic(a: str, b: str) -> str | None:
     """`motivicStab` (MotivicStabilization.lean) of the sheaves of abelian groups, into `StablePi k s w` with
-    s = a - p, w = b - q. The group level (a = b + 1) has no map into the abelian sheaf yet."""
-    src = re.fullmatch(
-        r"\(UnstablePi (\S+) \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
-        a,
-    )
+    s = a - p, w = b - q; out of the sheaf of sets the function `motivicStabSet` (MotivicStabilizationSet.lean),
+    for a range that reaches a = b. The group level alone (a = b + 1) has no map into the abelian sheaf."""
     dst = re.fullmatch(r"\(StablePi \S+ (.+)\)\.sections", b)
-    if src and dst:
-        return f"motivicStab {' '.join(src.groups())} {dst[1]}{OMEGA * 4}"
+    for name, f in (
+        ("UnstablePi", "motivicStab"),
+        ("UnstablePiSet", "motivicStabSet"),
+    ):
+        src = re.fullmatch(
+            rf"\({name} (\S+) \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+            a,
+        )
+        if src and dst:
+            return f"{f} {' '.join(src.groups())} {dst[1]}{OMEGA * 4}"
     return None
 
 
