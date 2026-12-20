@@ -218,6 +218,7 @@ import AtlasOfSpheres.Theory.Equivariant.EqLoopsEval
 import AtlasOfSpheres.Theory.Realization.SingularSmash
 import AtlasOfSpheres.Theory.Realization.SphereRealization
 import AtlasOfSpheres.Theory.Equivariant.RepSphereAssoc
+import AtlasOfSpheres.Theory.Equivariant.RepresentationSphere
 import AtlasOfSpheres.Theory.Realization.SphereSuspension
 import AtlasOfSpheres.Theory.Realization.ComplexRealization
 import AtlasOfSpheres.Theory.Realization.RealizationMaps

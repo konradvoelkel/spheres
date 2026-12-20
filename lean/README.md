@@ -180,6 +180,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `RepCubeSign.lean` | The cube map of the sign sphere is equivariant |
 | `RepSphereAssoc.lean` | Associativity of the smash products of representation spheres |
 | `RepSphereSmash.lean` | `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂` |
+| `RepresentationSphere.lean` | The sphere `RepSph ρ` of an orthogonal representation `ρ` of any group `G`: the action, the base point at a fixed unit vector and its antipode, the fixed points as the unit sphere of `W^G` (`RepSph.fixedPointsHomeomorph`), the underlying sphere `Sᵏ` for `dim W = k + 1` (`RepSph.underlyingHomeomorph`), equivariant isometries (`RepSph.congr`); `RepSphere m n` is definitionally `RepSph (signRep m n)` (`RepSphere.eq_repSph`, `RepSphere.toRepSph`) |
 | `SignHemisphere.lean` | The equator and the upper hemisphere of `S^{bσ}` |
 | `StableEval.lean` | Iterated loops of representation spheres as maps on cubes, and suspensions |
 | `EquivariantSignCircle.lean` | For `b = 1` the underlying class of the image of `signFiberMap`: `underlying_signFiberMap` says it is `[Γ] · (τ_*[Γ])⁻¹` in `π_{N ⊕ 1}(X)` (explicit formulas of the circle `S^σ` in TauCeti's cube map, the homotopy of the two halves); needed by E4b |
