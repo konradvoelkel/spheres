@@ -185,18 +185,16 @@ lemma repCube_flip (t : I) : repCube 1 (fun _ ↦ flip ε t) =
     (rep c 0 1).act (repCube 1 fun _ ↦ t) := by
   rw [← G.g_loop, ← l.act_e, G.g_act, G.g_loop]
 
--- The option stays: `RepSphere` is a `def` (`Theory/Equivariant/Equivariant.lean` says why), so its
--- topology is found only by unfolding it, and without the option `fun_prop` cannot see that
--- `RepSphere.smash` is continuous on `rep c d q`.
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The family of maps `S^{d+qσ} ⟶ Ω S^{d+(q+1)σ}`, `x ↦ (t ↦ x ∧ t)`, with the parameter of the
 loop from `midParam` to the identity. -/
 def gmFamily (d q : ℕ) : Family (TopCat.of I) (rep c d q) ((rep c d (q + 1)).loops ε) where
   ν := ⟨fun p ↦ ⟨⟨fun t ↦ RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, t)),
-      by fun_prop⟩, by
-      rw [ContinuousMap.coe_mk, param_zero, repCube_boundary 1 _ ⟨0, Or.inl rfl⟩]
+      (RepSphere.smash d q 0 1).continuous.comp (by fun_prop)⟩, by
+      change RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, 0)) = _
+      rw [param_zero, repCube_boundary 1 _ ⟨0, Or.inl rfl⟩]
       exact (RepSphere.isSmash d q 0 1).apply_right p.2, by
-      rw [ContinuousMap.coe_mk, param_one, repCube_boundary 1 _ ⟨0, Or.inr rfl⟩]
+      change RepSphere.smash d q 0 1 (p.2, repCube 1 fun _ ↦ param (p.1, 1)) = _
+      rw [param_one, repCube_boundary 1 _ ⟨0, Or.inr rfl⟩]
       exact (RepSphere.isSmash d q 0 1).apply_right p.2⟩, by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
@@ -260,9 +258,6 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
 
--- The option stays for the same reason as at `gmFamily`: without it `rw` cannot match
--- `RepSphere.smash` through the `def` `RepSphere`.
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps**: the loop of the
 adjoint is the family of suspensions at the parameter `midParam`. -/
 lemma sphereGmMap_sphereMap (d q : ℕ) :
@@ -289,7 +284,8 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
     · have hm := midParam_of_lt (not_le.1 ht)
       have hp : repCube 1 (fun _ ↦ midParam t) = RepSphere.pt 0 1 :=
         repCube_boundary 1 _ ⟨0, hm⟩
-      rw [hp, (RepSphere.isSmash d q 0 1).apply_right]
+      rw [hp]
+      refine Eq.trans ?_ ((RepSphere.isSmash d q 0 1).apply_right _).symm
       exact congrArg (fun m : R.maps (rep c d (q + 1)) V.unop ↦ m.val x)
         (fibrePath_lift _ _ V n _ w _)
   · exact congrArg (fun r ↦ RepSphere.smash d q 0 1 (_, repCube 1 fun _ ↦ r)) (param_left t).symm
