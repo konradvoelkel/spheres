@@ -24,7 +24,9 @@ from .kinds import GROUPS, KINDS, MAPS, RANKS, transform
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
+    FACT_PRIMES,
     REAL_KINDS,
+    SPHERE_KINDS,
     Ctx,
     Ix,
     Unexpressible,
@@ -36,6 +38,7 @@ from .lean_terms import (
     nexpr,
     quantify,
 )
+from .lean_terms import _py as lean_to_py
 
 
 def affine(
@@ -142,6 +145,66 @@ def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
     m = dom.maps[mr.map]
     fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
     return m.to if fk in REAL_CELLS and tk not in REAL_CELLS else m.from_
+
+
+# the maps whose rule, completed at a prime on a region closed under (s, w) ↦ (s + 1, w + 1) and stated as an
+# isomorphism, says that η : π_{s,w} → π_{s+1,w+1} is an isomorphism there on a completion of the sphere
+# (`completedEta`, Interface/Motivic.lean): the η-periodization π_{s,w} → π_{s-w}(𝟙[η⁻¹]) is the colimit along η,
+# so on such a region it is an isomorphism exactly when η is. This is what the source states (Gheorghe–Isaksen,
+# Theorem 4.8); the periodization of a completed sphere has no Lean definition.
+ETA_ON_COMPLETION = frozenset({"eta_periodization"})
+
+
+def _shift_closed(where: str, ctx: Ctx) -> bool:
+    """Whether `where` over (s, w) holds at (s + 1, w + 1) wherever it holds, on the integer points of a box."""
+    cond = lean_to_py(f"({lean_expr(where, {'s': 's', 'w': 'w'})})")
+    f = eval(  # an arithmetic condition over s and w only (from the data's `where`)
+        f"lambda s, w: ({cond})", {"__builtins__": {}}
+    )
+    box = range(-40, 80)
+    return all(f(s + 1, w + 1) for s in box for w in box if f(s, w))
+
+
+def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
+    """Whether the map rule is stated as η on a completion of the sphere (`ETA_ON_COMPLETION`)."""
+    loc = mr.localization or {}
+    return (
+        mr.map in ETA_ON_COMPLETION
+        and loc.get("kind") == "completion"
+        and not loc.get("eta")
+        and int(loc["at"]) in FACT_PRIMES
+        and mr.property == "iso"
+        and dom.atlases[dom.maps[mr.map].from_].kind in SPHERE_KINDS
+    )
+
+
+def eta_completion_statement(
+    dom: Domain, mr: MapRule, ctx: Ctx, binder: str
+) -> tuple[str, str, list[str]]:
+    """η : π_{s,w}(𝟙^∧_p) → π_{s+1,w+1}(𝟙^∧_p) is bijective on the region of the rule, for every
+    completion of the sphere (`SphereCompletion`, bound by the statement)."""
+    fk = dom.atlases[dom.maps[mr.map].from_].kind
+    if not _shift_closed(mr.where, ctx):
+        raise Unexpressible(
+            "the region is not closed under (s, w) ↦ (s + 1, w + 1)",
+            "localized",
+        )
+    names, t, s = quantify(fk, mr.where, ctx)
+    ctx.loc = ("completion", int((mr.localization or {})["at"]))
+    ctx.sphere = True
+    a, _ = cell(fk, "sections", t, s, ctx)
+    m = re.fullmatch(
+        r"\(CompletedStablePi (\S+) (\S+) (\S+) (\S+)\)\.sections", a
+    )
+    if not m:
+        raise Unexpressible(
+            "the completed cell is not CompletedStablePi", "map"
+        )
+    return (
+        f"Function.Bijective (completedEta {' '.join(m.groups())})",
+        binder,
+        names,
+    )
 
 
 def map_statement(

@@ -881,6 +881,15 @@ def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves()
     assert sk["abh_quadrics_complex_realization_onto"].category == "map"
 
 
+def test_eta_periodization_after_completion_is_eta() -> None:
+    # §13.19: on a region closed under (s, w) ↦ (s + 1, w + 1) the periodization is an isomorphism exactly
+    # when η is; stated on every 2-completion of the sphere (`completedEta`, Interface/Motivic.lean)
+    blocks, _ = L.inventory(DOM, PLAIN)
+    eta = {b.key: b for b in blocks}["gheorghe_isaksen_eta_local"]
+    assert eta.statement == "Function.Bijective (completedEta ℂ S_ℂ s w)"
+    assert "(S_ℂ : SphereCompletion ℂ 2)" in eta.binders
+
+
 def test_the_stable_fixed_point_map_is_the_real_one() -> None:
     # EquivariantFixedPoints.lean: `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`;
     # a target written otherwise is reached by the cast of stems
