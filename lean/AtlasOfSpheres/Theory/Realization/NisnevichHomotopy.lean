@@ -39,7 +39,7 @@ variable {X V : Type*} [TopologicalSpace X] [TopologicalSpace V]
 /-- The gluing of the double mapping cylinder: `(w, 0) ∼ p w`, `(w, 1) ∼ w`. -/
 inductive DoubleCyl.Rel (U : Set X) (p : V → X) :
     U ⊕ ({v // p v ∈ U} × I) ⊕ V → U ⊕ ({v // p v ∈ U} × I) ⊕ V → Prop
-  | zero (w : {v // p v ∈ U}) : Rel U p (.inr (.inl (w, 0))) (.inl ⟨p w, w.2⟩)
+  | zero (w : {v // p v ∈ U}) : Rel U p (.inr (.inl (w, 0))) (.inl ⟨p w, w.property⟩)
   | one (w : {v // p v ∈ U}) : Rel U p (.inr (.inl (w, 1))) (.inr (.inr w))
 
 /-- The double mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`. -/
@@ -61,7 +61,8 @@ def right (v : V) : DoubleCyl U p := Quot.mk _ (.inr (.inr v))
 
 omit [TopologicalSpace X] [TopologicalSpace V] in
 /-- The bottom `(w, 0)` of the cylinder is glued to `p w ∈ U`. -/
-@[simp] lemma cyl_zero (w : {v // p v ∈ U}) : cyl w 0 = left ⟨p w, w.2⟩ := Quot.sound (.zero w)
+@[simp] lemma cyl_zero (w : {v // p v ∈ U}) : cyl w 0 = left ⟨p w, w.property⟩ :=
+  Quot.sound (.zero w)
 omit [TopologicalSpace X] [TopologicalSpace V] in
 /-- The top `(w, 1)` of the cylinder is glued to `w ∈ V`. -/
 @[simp] lemma cyl_one (w : {v // p v ∈ U}) : cyl w 1 = right (w : V) := Quot.sound (.one w)
@@ -159,12 +160,14 @@ lemma isClosed_sheet_inter [T2Space V] : IsClosed (D.sheet ∩ p ⁻¹' D.C) := 
 open Classical in
 /-- `(u, k) ↦ (s u, k · l u)` in the cylinder, over `U`. -/
 def down (q : U × I) : DoubleCyl U p :=
-  if h : (q.1 : X) ∈ D.O then cyl ⟨D.s q.1, by rw [D.section_ _ h]; exact q.1.2⟩ (q.2 * D.l q.1)
+  if h : (q.1 : X) ∈ D.O then
+    cyl ⟨D.s q.1, by rw [D.section_ _ h]; exact q.1.property⟩ (q.2 * D.l q.1)
   else left q.1
 
 /-- Over `O`, `down (u, k)` is the point `(s u, k · l u)` of the cylinder. -/
 lemma down_of_mem {u : U} (h : (u : X) ∈ D.O) (k : I) :
-    D.down (u, k) = cyl ⟨D.s u, by rw [D.section_ _ h]; exact u.2⟩ (k * D.l u) := dite_eq_left h
+    D.down (u, k) = cyl ⟨D.s u, by rw [D.section_ _ h]; exact u.property⟩ (k * D.l u) :=
+  dite_eq_left h
 
 /-- Where `k · l u = 0`, `down (u, k)` is the point `u` of the end `U`. -/
 lemma down_eq_left {u : U} {k : I} (h : k * D.l u = 0) : D.down (u, k) = left u := by
@@ -181,13 +184,14 @@ lemma continuous_down : Continuous D.down := by
   · have hopen : IsOpen {q : U × I | (q.1 : X) ∈ D.O} := D.isOpen_O.preimage (by fun_prop)
     refine ContinuousOn.continuousAt ?_ (hopen.mem_nhds hO)
     rw [continuousOn_iff_continuous_domRestrict]
-    have hs : Continuous fun q : {q : U × I | (q.1 : X) ∈ D.O} ↦ D.s q.1.1 :=
-      D.continuousOn.comp_continuous (by fun_prop) fun q ↦ q.2
+    have hs : Continuous fun q : {q : U × I | (q.1 : X) ∈ D.O} ↦ D.s q.val.1 :=
+      D.continuousOn.comp_continuous (by fun_prop) fun q ↦ q.property
     have : Continuous fun q : {q : U × I | (q.1 : X) ∈ D.O} ↦
-        (cyl ⟨D.s q.1.1, by rw [D.section_ _ q.2]; exact q.1.1.2⟩ (q.1.2 * D.l q.1.1) :
+        (cyl ⟨D.s q.val.1, by rw [D.section_ _ q.property]; exact q.val.1.property⟩
+          (q.val.2 * D.l q.val.1) :
           DoubleCyl U p) :=
       continuous_cyl.comp ((hs.subtype_mk _).prodMk (by fun_prop))
-    exact this.congr fun q ↦ (D.down_of_mem q.2 _).symm
+    exact this.congr fun q ↦ (D.down_of_mem q.property _).symm
   · have hC : (u : X) ∉ D.C := fun h ↦ hO (D.C_subset h)
     have : ∀ᶠ q : U × I in 𝓝 (u, k), (q.1 : X) ∉ D.C :=
       (D.isClosed_C.isOpen_compl.preimage (by fun_prop :
@@ -223,7 +227,7 @@ lemma continuous_inv : Continuous D.inv := by
     exact (D.continuous_down.comp (by fun_prop : Continuous fun x : U ↦ (x, (1 : I)))).congr
       fun x ↦ by
         change _ = D.inv x
-        rw [inv, dite_eq_left x.2]; rfl
+        rw [inv, dite_eq_left x.property]; rfl
   · have hN := D.compl_subset hU
     refine ContinuousAt.congr (f := fun x ↦ right (D.s x)) ?_ ?_
     · exact continuous_right.continuousAt.comp
@@ -292,14 +296,14 @@ variable (D : Datum U p)
 open Classical in
 /-- Off the sheet: down to `U`, and up again. -/
 def off (q : ({v // p v ∈ U} × I) × I) : DoubleCyl U p :=
-  if (q.2 : ℝ) ≤ 1 / 2 then D.down (⟨p q.1.1, q.1.1.2⟩, first q.2)
+  if (q.2 : ℝ) ≤ 1 / 2 then D.down (⟨p q.1.1, q.1.1.property⟩, first q.2)
   else cyl q.1.1 (second q.2 * q.1.2)
 
 /-- The homotopy off the sheet is continuous. -/
 lemma continuous_off : Continuous D.off := by
   have hp := D.continuous_p
   refine Continuous.if_le ?_ ?_ (by fun_prop) (by fun_prop) ?_
-  · have h : Continuous fun q : ({v // p v ∈ U} × I) × I ↦ (⟨p q.1.1, q.1.1.2⟩ : U) :=
+  · have h : Continuous fun q : ({v // p v ∈ U} × I) × I ↦ (⟨p q.1.1, q.1.1.property⟩ : U) :=
       Continuous.subtype_mk (by fun_prop) _
     exact D.continuous_down.comp (h.prodMk (continuous_first.comp continuous_snd))
   · exact continuous_cyl.comp ((by fun_prop : Continuous fun q : ({v // p v ∈ U} × I) × I ↦
@@ -362,10 +366,10 @@ lemma continuous_top [T2Space V] : Continuous D.top := by
     refine ContinuousOn.continuousAt ?_ (hopen.mem_nhds hU)
     rw [continuousOn_iff_continuous_domRestrict]
     have : Continuous fun q : {q : V × I | p q.1 ∈ U} ↦
-        D.mid ((⟨q.1.1, q.2⟩, 1), q.1.2) := D.continuous_mid.comp (by fun_prop)
+        D.mid ((⟨q.val.1, q.property⟩, 1), q.val.2) := D.continuous_mid.comp (by fun_prop)
     exact this.congr fun q ↦ by
-      change _ = D.top q.1
-      rw [top, dite_eq_left (show p q.1.1 ∈ U from q.2)]
+      change _ = D.top q.val
+      rw [top, dite_eq_left (show p q.val.1 ∈ U from q.property)]
   · refine ContinuousAt.congr (f := fun q : V × I ↦ right q.1) (by fun_prop) ?_
     have h₁ : ∀ᶠ q : V × I in 𝓝 (v, τ), q.1 ∈ D.sheet :=
       (D.isOpen_sheet.preimage continuous_fst).mem_nhds (D.mem_sheet_of_notMem hU)
@@ -379,7 +383,7 @@ lemma continuous_top [T2Space V] : Continuous D.top := by
 
 /-- At the bottom of the cylinder the homotopy goes down to `U` with the height `first τ`. -/
 lemma mid_bot (w : {v // p v ∈ U}) (τ : I) :
-    D.mid ((w, 0), τ) = D.down (⟨p w, w.2⟩, first τ) := by
+    D.mid ((w, 0), τ) = D.down (⟨p w, w.property⟩, first τ) := by
   by_cases h : (w : V) ∈ D.sheet
   · rw [mid, ite_eq_left h, param_bot, D.down_of_mem h.1]
     congr 1
@@ -395,7 +399,7 @@ def homotopyFun (q : DoubleCyl U p × I) : DoubleCyl U p :=
     (Sum.elim (fun w ↦ D.mid (w, q.2)) fun v ↦ D.top (v, q.2)) a)) (by
       rintro _ _ (w | w)
       · exact D.mid_bot w q.2
-      · exact (D.top_of_mem w.2 q.2).symm) q.1
+      · exact (D.top_of_mem w.property q.2).symm) q.1
 
 /-- The homotopy on the double mapping cylinder is continuous, for `V` Hausdorff. -/
 lemma continuous_homotopyFun [T2Space V] : Continuous D.homotopyFun := by
@@ -407,7 +411,7 @@ lemma continuous_homotopyFun [T2Space V] : Continuous D.homotopyFun := by
 
 /-- The homotopy on the cylinder starts at `down (p w, 1)`, the inverse applied to the projection.
 -/
-lemma mid_start (w : {v // p v ∈ U} × I) : D.mid (w, 0) = D.down (⟨p w.1, w.1.2⟩, 1) := by
+lemma mid_start (w : {v // p v ∈ U} × I) : D.mid (w, 0) = D.down (⟨p w.1, w.1.property⟩, 1) := by
   by_cases h : (w.1 : V) ∈ D.sheet
   · rw [mid, ite_eq_left h, param_start, D.down_of_mem h.1, one_mul]
     congr 1
@@ -423,8 +427,8 @@ lemma mid_end (w : {v // p v ∈ U} × I) : D.mid (w, 1) = cyl w.1 w.2 := by
 /-- The homotopy starts at `inv ∘ π`. -/
 lemma homotopyFun_zero (q : DoubleCyl U p) : D.homotopyFun (q, 0) = D.inv (proj q) := by
   obtain ⟨u | w | v⟩ := q
-  · exact (congrArg (fun k ↦ D.down (u, k)) first_zero).trans (D.inv_of_mem u.2).symm
-  · exact (D.mid_start w).trans (D.inv_of_mem w.1.2).symm
+  · exact (congrArg (fun k ↦ D.down (u, k)) first_zero).trans (D.inv_of_mem u.property).symm
+  · exact (D.mid_start w).trans (D.inv_of_mem w.1.property).symm
   · by_cases h : p v ∈ U
     · exact (D.top_of_mem h 0).trans ((D.mid_start _).trans (D.inv_of_mem h).symm)
     · exact (D.top_of_notMem h 0).trans

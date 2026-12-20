@@ -116,12 +116,12 @@ lemma gmPoint_taut (V : SmFtSite S) (y : R.T.obj V.gmProdObj) :
 /-- The parameter between `midParam` and the identity. -/
 def param : C(I × I, I) where
   toFun p := ⟨(1 - (p.1 : ℝ)) * midParam p.2 + p.1 * p.2, by
-    have h₁ := p.1.2.1
-    have h₂ := p.1.2.2
-    have h₃ := (midParam p.2).2.1
-    have h₄ := (midParam p.2).2.2
-    have h₅ := p.2.2.1
-    have h₆ := p.2.2.2
+    have h₁ := p.1.property.1
+    have h₂ := p.1.property.2
+    have h₃ := (midParam p.2).property.1
+    have h₄ := (midParam p.2).property.2
+    have h₅ := p.2.property.1
+    have h₆ := p.2.property.2
     constructor <;> nlinarith [mul_nonneg h₁ h₅, mul_nonneg (sub_nonneg.2 h₂) h₃,
       mul_nonneg h₁ (sub_nonneg.2 h₆), mul_nonneg (sub_nonneg.2 h₂) (sub_nonneg.2 h₄)]⟩
 
@@ -239,19 +239,19 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
     (u : PUnit.{1}) (z : R.T.obj V.unop.gmProdObj) :
     ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n
       (((gmAdjoint (sphereGmMap S d q ≫ sphereMap G d (q + 1))).app V).right.app n
-        (PointedSSet.smashMk s g)) w).1 (u, z) =
+        (PointedSSet.smashMk s g)) w).val (u, z) =
       RepSphere.smash d q 0 1 (((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val
           (u, (R.gmEquiv V.unop z).2), G.g (R.gmEquiv V.unop z).1) := by
   have h := congrArg (fun m : (motSphereFt S d q).obj V ⟶ (R.space (rep c d q)).obj
       (op V.unop.gmProdObj) ↦ ((R.maps (rep c d q) V.unop.gmProdObj).toSSetObjEquiv n
-        (m.right.app n (PointedSSet.smashMk s g)) w).1 (u, z))
+        (m.right.app n (PointedSSet.smashMk s g)) w).val (u, z))
     ((sphereMap G d q).naturality ((SmFtSite.gmProj S).app V.unop).op)
   have h' : _ = ((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val
           (u, (R.gmEquiv V.unop z).2) :=
     h.trans (congrArg (fun y ↦ ((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1 (u, y))
+        (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val (u, y))
           (R.gmEquiv_proj V.unop z))
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
@@ -271,11 +271,12 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
   refine (fibreToLoopsApp_apply l _ V n _ w x t).trans ?_
   obtain ⟨⟨s, g⟩, rfl⟩ := PointedSSet.smashMk_surjective y
   refine Eq.trans (b := RepSphere.smash d q 0 1 (((R.maps (rep c d q) V.unop).toSSetObjEquiv n
-    (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).1 x,
+    (((sphereMap G d q).app V).right.app n (PointedSSet.smashMk s g)) w).val x,
       repCube 1 fun _ ↦ midParam t)) ?_ ?_
   · unfold loopVal
     split_ifs with ht
-    · refine (congrArg (fun m ↦ ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n m w).1
+    · refine (congrArg
+        (fun m ↦ ((R.maps (rep c d (q + 1)) V.unop.gmProdObj).toSSetObjEquiv n m w).val
         (x.1, (R.gmEquiv V.unop).symm (l.e (midParam t), x.2)))
           (fibreMap_lift _ _ V n _)).trans ?_
       refine (gmAdjoint_sphereMap_apply G d q V n s g w _ _).trans ?_
@@ -285,7 +286,7 @@ lemma sphereGmMap_sphereMap (d q : ℕ) :
       have hp : repCube 1 (fun _ ↦ midParam t) = RepSphere.pt 0 1 :=
         repCube_boundary 1 _ ⟨0, hm⟩
       rw [hp, (RepSphere.isSmash d q 0 1).apply_right]
-      exact congrArg (fun m : R.maps (rep c d (q + 1)) V.unop ↦ m.1 x)
+      exact congrArg (fun m : R.maps (rep c d (q + 1)) V.unop ↦ m.val x)
         (fibrePath_lift _ _ V n _ w _)
   · exact congrArg (fun r ↦ RepSphere.smash d q 0 1 (_, repCube 1 fun _ ↦ r)) (param_left t).symm
 
@@ -314,7 +315,7 @@ theorem spherePi_circleSuspension (d q n w : ℕ)
       HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
         (m₀ := ((loops ε)^[w] (rep c d q)).fixPt) (m₀' := ((loops ε)^[w] (rep c (d + 1) q)).fixPt)
         ((circlePairing c d q).loopsIter ε w).fix
-        (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.1))
+        (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.val))
         ((circlePairing c d q).loopsIter ε w).fix_pt circleCube circleCube_boundary
         (spherePi G x hx d q n w a)) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (circleSuspension_piMap l (sphereMap G d q)

@@ -23,8 +23,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The sphere `S^{d+q,q}` maps to the presheaf `Map(T(-), S^{d+qσ})` of (equivariant) maps on complex
 points (`Realization.sphereMap`, `SphereRealization.lean`). This presheaf is motivically fibrant, so
 the map extends to the fibrant replacement and acts on the homotopy presheaves (`Realization.piMap`,
-`RealizationPi.lean`), where `𝔾ₘ`-loops go to loops. Evaluation at the point of the base gives a
-class of `π_{n+1}` of the fixed points of the `w`-fold loops of `S^{d+qσ}`
+`RealizationPi.lean`), where `𝔾ₘ`-loops go to loops. Evaluation at the point of the base gives
+a class of `π_{n+1}` of the fixed points of the `w`-fold loops of `S^{d+qσ}`
 (`Realization.spherePi`, `SphereSuspension.lean`). The sections over a field of the homotopy sheaf
 are those of the presheaf (`BaseSections.lean`).
 
@@ -127,6 +127,7 @@ variable {k K : Type} [Field k] [NontriviallyNormedField K] [Algebra k K]
 def basePt : (pointsRealization c).T.obj (ftBase (.of k)) :=
   ⟨Spec.map (CommRingCat.ofHom (algebraMap k K)), Category.comp_id _⟩
 
+/-- The point of `Spec k` is fixed by the involution. -/
 lemma basePt_fixed : (pointsRealization c).actOn (ftBase (.of k)) () (basePt c) = basePt c :=
   Subtype.ext ((Category.comp_id _).symm.trans
     ((conjPt c (basePt c)).property.trans (Category.comp_id _).symm |>.trans (by rfl)))

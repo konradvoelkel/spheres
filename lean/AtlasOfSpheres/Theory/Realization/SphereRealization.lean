@@ -36,17 +36,17 @@ variable {K₁ K₂ K₃ : EqSpace.{u}} (μ : C(K₁.X × K₂.X, K₃.X))
 
 /-- The pairing of equivariant maps. -/
 def mapsPair (U : SmFtSite S) : C(R.maps K₁ U × R.maps K₂ U, R.maps K₃ U) where
-  toFun q := ⟨⟨fun x ↦ μ (q.1.1 x, q.2.1 x), by fun_prop⟩, fun h x ↦ by
+  toFun q := ⟨⟨fun x ↦ μ (q.1.val x, q.2.val x), by fun_prop⟩, fun h x ↦ by
     refine Eq.trans ?_ (ha _ _)
-    exact congrArg μ (Prod.ext (q.1.2 h x) (q.2.2 h x))⟩
+    exact congrArg μ (Prod.ext (q.1.property h x) (q.2.property h x))⟩
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
     have h₁ : Continuous fun p : (R.maps K₁ U × R.maps K₂ U) × (PUnit.{u + 1} × R.T.obj U) ↦
-        p.1.1.1 p.2 := ((continuous_subtypeVal.comp continuous_fst).comp continuous_fst).eval
+        p.1.1.val p.2 := ((continuous_subtypeVal.comp continuous_fst).comp continuous_fst).eval
           continuous_snd
     have h₂ : Continuous fun p : (R.maps K₁ U × R.maps K₂ U) × (PUnit.{u + 1} × R.T.obj U) ↦
-        p.1.2.1 p.2 := ((continuous_subtypeVal.comp continuous_snd).comp continuous_fst).eval
+        p.1.2.val p.2 := ((continuous_subtypeVal.comp continuous_snd).comp continuous_fst).eval
           continuous_snd
     exact μ.continuous.comp (h₁.prodMk h₂)
 
@@ -54,8 +54,8 @@ def mapsPair (U : SmFtSite S) : C(R.maps K₁ U × R.maps K₂ U, R.maps K₃ U)
 variable. -/
 def spaceSmash : R.space K₁ ⊗ R.space K₂ ⟶ R.space K₃ where
   app V := singSmash (R.mapsPair μ ha V.unop)
-    (fun g ↦ Subtype.ext (ContinuousMap.ext fun x ↦ hl (g.1 x)))
-    (fun f ↦ Subtype.ext (ContinuousMap.ext fun x ↦ hr (f.1 x)))
+    (fun g ↦ Subtype.ext (ContinuousMap.ext fun x ↦ hl (g.val x)))
+    (fun f ↦ Subtype.ext (ContinuousMap.ext fun x ↦ hr (f.val x)))
   naturality V V' f := by
     apply PointedSSet.tensor_ext
     intro n x y
@@ -78,7 +78,7 @@ def restrictTensor {A B : MotSpaceOn S} {C D E : MotSpaceFtOn S}
 
 /-- The constant maps at the fixed points. -/
 def constMaps (K : EqSpace.{u}) (U : SmFtSite S) : C(K.Fix, R.maps K U) where
-  toFun k := ⟨ContinuousMap.const _ k.1, fun _ _ ↦ k.2.symm⟩
+  toFun k := ⟨ContinuousMap.const _ k.val, fun _ _ ↦ k.property.symm⟩
   continuous_toFun := (ContinuousMap.continuous_const'.comp continuous_subtypeVal).subtype_mk _
 
 /-- A based map to the fixed points gives a map to the constant maps. -/
@@ -103,6 +103,7 @@ def gmGraph {V : SmFtSite S} (u : (SmFtSite.toSm S).obj V ⟶ gmSm S) :
 def gmPoint {V : SmFtSite S} (u : (SmFtSite.toSm S).obj V ⟶ gmSm S) : C(R.T.obj V, R.Gm) :=
   ⟨fun x ↦ (R.gmEquiv V (R.T.map (gmGraph u) x)).1, by fun_prop⟩
 
+/-- The graph of a morphism to `𝔾ₘ` is natural in the scheme. -/
 lemma gmGraph_natural {V V' : SmFtSite S} (f : V' ⟶ V) (u : (SmFtSite.toSm S).obj V ⟶ gmSm S) :
     gmGraph ((SmFtSite.toSm S).map f ≫ u) ≫ (SmFtSite.gmProd S).map f = f ≫ gmGraph u := by
   refine SmFtSite.hom_ext (pullback.hom_ext ?_ ?_)
@@ -116,6 +117,7 @@ lemma gmGraph_natural {V V' : SmFtSite S} (f : V' ⟶ V) (u : (SmFtSite.toSm S).
     exact ((Category.assoc _ _ _).trans ((congrArg (f.hom.left ≫ ·)
       (pullback.lift_snd _ _ _)).trans (Category.comp_id _))).symm
 
+/-- The point of `𝔾ₘ` of a morphism is natural in the scheme. -/
 lemma gmPoint_natural {V V' : SmFtSite S} (f : V' ⟶ V) (u : (SmFtSite.toSm S).obj V ⟶ gmSm S)
     (x : R.T.obj V') :
     R.gmPoint ((SmFtSite.toSm S).map f ≫ u) x = R.gmPoint u (R.T.map f x) := by
@@ -128,16 +130,19 @@ lemma gmPoint_natural {V V' : SmFtSite S} (f : V' ⟶ V) (u : (SmFtSite.toSm S).
   rw [h₂] at h₁
   exact (congrArg Prod.fst h₁).symm
 
+/-- The point of `𝔾ₘ` of a morphism is equivariant. -/
 lemma gmPoint_act {V : SmFtSite S} (u : (SmFtSite.toSm S).obj V ⟶ gmSm S) (x : R.T.obj V) :
     R.gmPoint u (R.actOn V () x) = R.actGm () (R.gmPoint u x) :=
   (congrArg (fun y ↦ (R.gmEquiv V y).1) (R.map_act (gmGraph u) () x)).trans
     (congrArg Prod.fst (R.gmEquiv_act V () (R.T.map (gmGraph u) x)))
 
+/-- The graph of the constant morphism at `1` is the unit section `V ⟶ 𝔾ₘ × V`. -/
 lemma gmGraph_one (V : SmFtSite S) :
     gmGraph (toSmBase _ ≫ gmOne S : (SmFtSite.toSm S).obj V ⟶ gmSm S) =
       (SmFtSite.gmUnit S).app V := rfl
 
 variable {R} in
+/-- The point of `𝔾ₘ` of the constant morphism at `1` is the unit of the loop. -/
 lemma gmPoint_one {ε : Bool} (l : R.GmLoop ε) {V : SmFtSite S} (x : R.T.obj V) :
     R.gmPoint (toSmBase _ ≫ gmOne S : (SmFtSite.toSm S).obj V ⟶ gmSm S) x = l.one :=
   (congrArg (fun g ↦ (R.gmEquiv V (R.T.map g x)).1) (gmGraph_one V)).trans
@@ -238,6 +243,7 @@ def unitMap (V : (SmFtSite S)ᵒᵖ) : 𝟙_ PointedSSet.{0} ⟶ (R.space (rep c
   singVertex (R.maps (rep c 0 0) V.unop) (R.mapsPt (rep c 0 0) V.unop)
     (R.constMaps (rep c 0 0) V.unop ⟨RepSphere.southPole 0 0, rep_act_zero c 0 _⟩)
 
+/-- The map from the unit is natural in the scheme. -/
 lemma unitMap_natural {V V' : (SmFtSite S)ᵒᵖ} (f : V ⟶ V') :
     𝟙 _ ≫ unitMap R c V' = unitMap R c V ≫ (R.space (rep c 0 0)).map f := by
   rw [Category.id_comp]

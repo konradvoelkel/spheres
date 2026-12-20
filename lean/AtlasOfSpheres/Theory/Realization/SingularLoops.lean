@@ -105,13 +105,14 @@ def endPathsPt : endPaths X x₀ := ⟨ContinuousMap.const _ x₀, rfl⟩
 
 /-- The evaluation `I × PX ⟶ X`. -/
 def endPathsEv : C(TopCat.of (ULift.{u} I) × endPaths X x₀, X) :=
-  ⟨fun q ↦ q.2.1 q.1.down, (continuous_subtypeVal.comp continuous_snd).eval
+  ⟨fun q ↦ q.2.val q.1.down, (continuous_subtypeVal.comp continuous_snd).eval
     (continuous_uliftDown.comp continuous_fst)⟩
 
 /-- The starting point. -/
 def endPathsZero : endPaths X x₀ ⟶ X :=
-  TopCat.ofHom ⟨fun p ↦ p.1 0, (continuous_eval_const _).comp continuous_subtypeVal⟩
+  TopCat.ofHom ⟨fun p ↦ p.val 0, (continuous_eval_const _).comp continuous_subtypeVal⟩
 
+/-- The constant path starts at the base point. -/
 lemma endPathsZero_pt : endPathsZero X x₀ (endPathsPt X x₀) = x₀ := rfl
 
 /-- The interval, as a map to its singular simplicial set. -/
@@ -127,7 +128,7 @@ def intervalSing : interval.{u} ⟶ sing (TopCat.of (ULift.{u} I)) ⟨1⟩ :=
 /-- The continuous paths that end at the base point as simplicial paths. -/
 def endPathsTo : sing (endPaths X x₀) (endPathsPt X x₀) ⟶ paths (sing X x₀) :=
   MonoidalClosed.curry ((intervalSing ▷ _) ≫
-    singSmash (endPathsEv X x₀) (fun p ↦ p.2) (fun _ ↦ rfl))
+    singSmash (endPathsEv X x₀) (fun p ↦ p.property) (fun _ ↦ rfl))
 
 /-- The end points of the simplicial path of a continuous path. -/
 lemma endPathsTo_pathMap : endPathsTo X x₀ ≫ pathMap (sing X x₀) =
@@ -152,14 +153,14 @@ lemma endPathsTo_pathMap : endPathsTo X x₀ ≫ pathMap (sing X x₀) =
     ((boundaryIntervalToUnit.{u}).right.app _ ((SSet.boundary.ι (n := 0) i).app _ c)) _)) w
   rw [hb]
   fin_cases i
-  · refine (congrArg (((endPaths X x₀).toSSetObjEquiv _ p w).1)
+  · refine (congrArg (((endPaths X x₀).toSSetObjEquiv _ p w).val)
       (SSet.homeomorphI_map_δ_zero w c)).trans ?_
-    refine ((endPaths X x₀).toSSetObjEquiv _ p w).2.trans ?_
+    refine ((endPaths X x₀).toSSetObjEquiv _ p w).property.trans ?_
     refine Eq.trans ?_ (congrArg (fun t ↦ X.toSSetObjEquiv _ ((λ_ (sing X x₀)).hom.right.app _ t) w)
       (PointedSSet.smashMk_point_left _)).symm
     exact (congrArg (fun t ↦ X.toSSetObjEquiv _ t w)
       (PointedSSet.app_point (λ_ (sing X x₀)).hom (op ⦋n⦌))).symm
-  · exact congrArg (((endPaths X x₀).toSSetObjEquiv _ p w).1) (SSet.homeomorphI_map_δ_one w c)
+  · exact congrArg (((endPaths X x₀).toSSetObjEquiv _ p w).val) (SSet.homeomorphI_map_δ_one w c)
 
 end Paths
 
@@ -184,6 +185,7 @@ def pairPaths : Y ⟶ endPaths X x₀ :=
       exact ν.continuous.comp ((κ.continuous.comp continuous_snd).prodMk continuous_fst)⟩
 
 include hr in
+/-- The base point of `Y` goes to the constant path. -/
 lemma pairPaths_pt : pairPaths ν hl κ h₁ y₀ = endPathsPt X x₀ :=
   Subtype.ext (ContinuousMap.ext fun t ↦ hr (κ t))
 
@@ -209,6 +211,7 @@ open SSet.KanComplex SSet.KanComplex.HomotopySequence
 def revCube : C(Fin 1 → I, C) := κ.comp ⟨fun s ↦ σ (s 0), by fun_prop⟩
 
 include h₀ h₁ in
+/-- The reversed loop sends the boundary of the cube to the base point. -/
 lemma revCube_boundary (s : Fin 1 → I) (hs : s ∈ Cube.boundary (Fin 1)) : revCube κ s = c₀ := by
   obtain ⟨i, hi⟩ := hs
   obtain rfl : i = 0 := Subsingleton.elim _ _
@@ -253,11 +256,14 @@ def simplexMap {Z : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 1)), 
     (Δ[m] : SSet.{u}) ⟶ TopCat.toSSet.obj Z :=
   yonedaEquiv.symm ((Z.toSSetObjEquiv (op ⦋m⦌)).symm φ)
 
+/-- The simplex of a continuous map composed with a map of spaces is the simplex of the composite.
+-/
 lemma simplexMap_map {Z W : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 1)), Z)) (g : Z ⟶ W) :
     simplexMap φ ≫ TopCat.toSSet.map g = simplexMap (g.hom.comp φ) := by
   refine TopCat.hom_ext_stdSimplex fun z ↦ ?_
   rfl
 
+/-- A face of the simplex of a continuous map is the simplex of its restriction to the face. -/
 lemma δ_simplexMap {Z : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 2)), Z))
     (i : Fin (m + 2)) (ψ : C(StdSimplex ℝ (Fin (m + 1)), Z))
     (h : ∀ z, φ (z.map i.succAbove) = ψ z) :
@@ -266,6 +272,7 @@ lemma δ_simplexMap {Z : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 
   simp only [TopCat.toSSetObjEquiv_yonedaEquiv_δ_comp_apply, simplexMap, Equiv.apply_symm_apply]
   exact h z
 
+/-- The simplex of a constant map is the constant map at the base vertex. -/
 lemma simplexMap_const {Z : TopCat.{u}} {m : ℕ} (z : Z) :
     simplexMap (ContinuousMap.const (StdSimplex ℝ (Fin (m + 1))) z) =
       SSet.const ((sing Z z).point (op ⦋0⦌)) := by
@@ -281,7 +288,7 @@ lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
         pairPaths ν hl κ h₁ (φ z)) ∧
       (∀ (j : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 2))),
         Θ (z.map j.succ.succAbove) = endPathsPt X x₀) ∧
-      ∀ t : Fin (n + 2) → I, (Θ (StdSimplex.ofCube (n + 2) t)).1 0 =
+      ∀ t : Fin (n + 2) → I, (Θ (StdSimplex.ofCube (n + 2) t)).val 0 =
         ν (κ (σ (t 0)), φ (StdSimplex.ofCube (n + 1) (Fin.tail t))) := by
   let f : C(I × StdSimplex ℝ (Fin (n + 2)), endPaths X x₀) :=
     ⟨fun q ↦ ⟨⟨fun u ↦ ν (κ (σ (q.1 * σ u)), φ q.2), by fun_prop⟩, by
@@ -312,7 +319,7 @@ lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
     rw [StdSimplex.ofCube_weights_succ] at hw
     rcases mul_eq_zero.1 hw with hw | hw
     · rw [show t 0 = 0 from Subtype.ext hw, zero_mul, unitInterval.symm_zero, h₁, hl]
-    · have h := (GenLoop.simplexEquiv Y y₀ (n + 1) ⟨φ, hφ⟩).2 _
+    · have h := (GenLoop.simplexEquiv Y y₀ (n + 1) ⟨φ, hφ⟩).property _
         (StdSimplex.mem_boundary_of_weights_ofCube_eq_zero hw)
       exact (congrArg (fun y ↦ ν (κ _, y)) h).trans (hr _)
   · rw [hΘ]
@@ -330,7 +337,7 @@ theorem loopPi_loopAdj (n : ℕ)
         (revCube_boundary κ h₀ h₁) (TopCat.toSSetPiEquivHomotopyGroup Y y₀ n a)) := by
   induction a using π.rec with | mk p
   let φ := TopCat.ptSimplexEquiv Y y₀ n p
-  obtain ⟨Θ, hΘ₀, hΘs, hΘ⟩ := exists_loopCone ν hl hr κ h₁ φ.1 φ.2
+  obtain ⟨Θ, hΘ₀, hΘs, hΘ⟩ := exists_loopCone ν hl hr κ h₁ φ.val φ.property
   let ψ : C(StdSimplex ℝ (Fin (n + 3)), X) := (endPathsZero X x₀).hom.comp Θ
   have hψ (i : Fin (n + 3)) (z : StdSimplex ℝ (Fin (n + 2))) : ψ (z.map i.succAbove) = x₀ := by
     induction i using Fin.cases with
@@ -345,7 +352,7 @@ theorem loopPi_loopAdj (n : ℕ)
         (PointedSSet.app_point (loopAdj ν hl hr κ h₀ h₁) _) (π.mk p)) = π.mk q := by
     apply loopPi_eq_of_delta
     rw [π.map_mk, π.map_mk, π.map_mk]
-    have hp : p.map = simplexMap φ.1 := by
+    have hp : p.map = simplexMap φ.val := by
       change _ = yonedaEquiv.symm ((Y.toSSetObjEquiv _).symm (Y.toSSetObjEquiv _ _))
       rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
     refine δ_mk_eq_of_deltaStruct
@@ -359,8 +366,8 @@ theorem loopPi_loopAdj (n : ℕ)
       exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (toEnds.app (sing X x₀)).right)
         (simplexMap_map Θ (endPathsZero X x₀)))
     · refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (endPathsTo X x₀).right)
-        (δ_simplexMap Θ 0 ((pairPaths ν hl κ h₁).hom.comp φ.1) hΘ₀)).trans ?_)
-      refine (congrArg (· ≫ (endPathsTo X x₀).right) ((simplexMap_map φ.1 _).symm.trans
+        (δ_simplexMap Θ 0 ((pairPaths ν hl κ h₁).hom.comp φ.val) hΘ₀)).trans ?_)
+      refine (congrArg (· ≫ (endPathsTo X x₀).right) ((simplexMap_map φ.val _).symm.trans
         (congrArg (· ≫ TopCat.toSSet.map (pairPaths ν hl κ h₁)) hp.symm))).trans ?_
       refine (Category.assoc _ _ _).trans ((congrArg (p.map ≫ ·) (congrArg (fun g ↦ g.right)
         (loopAdj_pre ν hl hr κ h₀ h₁))).symm.trans ?_)

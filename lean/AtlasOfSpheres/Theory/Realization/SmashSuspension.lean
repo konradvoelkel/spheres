@@ -29,6 +29,7 @@ variable {J U : Type} [Fintype J] [Fintype U] {k : ℕ}
 def toSphere (β : J ≃ Fin k) : PSph J ≃ₜ Sphere k :=
   sphereCongrIndex ((Equiv.optionCongr β).trans finSuccEquivLast.symm)
 
+/-- The coordinate `β j` of `toSphere β x` is the coordinate `j` of `x`. -/
 lemma toSphere_castSucc (β : J ≃ Fin k) (x : PSph J) (j : J) :
     (toSphere β x : EuclideanSpace ℝ (Fin (k + 1))) (β j).castSucc =
       (x : EuclideanSpace ℝ (Option J)) (some j) := by
@@ -37,6 +38,7 @@ lemma toSphere_castSucc (β : J ≃ Fin k) (x : PSph J) (j : J) :
   rw [Equiv.symm_apply_eq]
   simp
 
+/-- The last coordinate of `toSphere β x` is the distinguished coordinate of `x`. -/
 lemma toSphere_last (β : J ≃ Fin k) (x : PSph J) :
     (toSphere β x : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) =
       (x : EuclideanSpace ℝ (Option J)) none := by
@@ -45,6 +47,7 @@ lemma toSphere_last (β : J ≃ Fin k) (x : PSph J) :
   rw [Equiv.symm_apply_eq]
   simp
 
+/-- `toSphere β` sends exactly the pole to the north pole. -/
 lemma toSphere_eq_iff (β : J ≃ Fin k) (x : PSph J) :
     toSphere β x = sphereNorthPole k ↔ x = pole J := by
   rw [eq_sphereNorthPole_iff, toSphere_last, ← dep_eq_zero_iff, dep, sub_eq_zero, eq_comm]
@@ -57,9 +60,11 @@ def sucIndex (β : J ≃ Fin k) : J ⊕ U ≃ Fin (k + 1) :=
   (Equiv.sumCongr β (Equiv.ofUnique U (Fin 1))).trans finSumFinEquiv
 
 omit [Fintype J] [Fintype U] in
+/-- `sucIndex` sends an old coordinate `j` to `β j`. -/
 lemma sucIndex_inl (β : J ≃ Fin k) (j : J) : sucIndex U β (.inl j) = (β j).castSucc := rfl
 
 omit [Fintype J] [Fintype U] in
+/-- `sucIndex` sends the new coordinate to the last place. -/
 lemma sucIndex_inr (β : J ≃ Fin k) (u : U) : sucIndex U β (.inr u) = Fin.last k :=
   Fin.ext (by simp [sucIndex])
 
@@ -121,14 +126,18 @@ end PSph
 
 /-! ### The two circles -/
 
+/-- `Fin 0 ⊕ Fin 1` has a single element. -/
 instance : Unique (Fin 0 ⊕ Fin 1) := (Equiv.emptySum (Fin 0) (Fin 1)).unique
 
+/-- `Fin 1 ⊕ Fin 0` has a single element. -/
 instance : Unique (Fin 1 ⊕ Fin 0) := (Equiv.sumEmpty (Fin 1) (Fin 0)).unique
 
+/-- A point of the one-cube is on its boundary if and only if it is `0` or `1`. -/
 lemma mem_boundary_one_iff (s : I) :
     (fun _ ↦ s : Fin 1 → I) ∈ Cube.boundary (Fin 1) ↔ s = 0 ∨ s = 1 := by
   simp [Cube.boundary]
 
+/-- The point at `s` of the cube map of the circle `S¹` lies over `s`. -/
 lemma over_circleCube (s : I) :
     PSph.Over (RepSphere.toPSph 1 0 (circleCube fun _ ↦ s)) s where
   sign u := by
@@ -145,6 +154,7 @@ lemma over_circleCube (s : I) :
     rw [← RepSphere.toPSph_pt, (RepSphere.toPSph 1 0).injective.eq_iff, ← mem_boundary_one_iff]
     exact cubeRep_eq_pt_iff 1 _
 
+/-- The point at `s` of the cube map of the circle `S^σ` lies over `s`. -/
 lemma over_repCube (s : I) :
     PSph.Over (RepSphere.toPSph 0 1 (repCube 1 fun _ ↦ s)) s where
   sign u := by

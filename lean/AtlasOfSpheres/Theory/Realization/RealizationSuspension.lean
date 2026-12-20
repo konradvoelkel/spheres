@@ -52,6 +52,7 @@ def spaceMap : R.space K ⟶ R.space K' where
 
 variable {ε : Bool} (l : R.GmLoop ε)
 
+/-- The map of homotopy fibres of `φ` commutes with the paths of the homotopy fibres. -/
 lemma gmHomotopyFiberMap_path {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
     gmHomotopyFiberMap φ ≫ gmHomotopyFiberPath W =
       gmHomotopyFiberPath Z ≫ (mapsFrom interval).map φ :=
@@ -61,6 +62,8 @@ lemma gmHomotopyFiberMap_path {Z W : MotSpaceFtOn S} (φ : Z ⟶ W) :
 def mapsHom (U : SmFtSite S) : R.maps K U ⟶ R.maps K' U :=
   TopCat.ofHom ((R.mapsPair₁ Φ U).comp ⟨fun f ↦ (a, f), by fun_prop⟩)
 
+/-- The paths of the points of the simplicial homotopy fibre are natural in the family `Φ` at `a`.
+-/
 lemma fibrePath_spaceMap (V : (SmFtSite S)ᵒᵖ) :
     ((gmHomotopyFiberMap (R.spaceMap Φ a)).app V).right ≫ fibrePath K' V =
       fibrePath K V ≫ TopCat.toSSet.map (PtSSet.pathSpaceMap (mapsHom Φ a V.unop)) := by
@@ -71,11 +74,14 @@ lemma fibrePath_spaceMap (V : (SmFtSite S)ᵒᵖ) :
   refine congrArg (· ≫ pathTop (R.maps K' V.unop) (R.mapsPt K' V.unop)) ?_
   exact congrArg (fun t ↦ (t.app V).right) (gmHomotopyFiberMap_path (R.spaceMap Φ a))
 
+/-- The maps on `𝔾ₘ × V` of the points of the simplicial homotopy fibre are natural in the family
+`Φ` at `a`. -/
 lemma fibreMap_spaceMap (V : (SmFtSite S)ᵒᵖ) :
     ((gmHomotopyFiberMap (R.spaceMap Φ a)).app V).right ≫ fibreMap K' V =
       fibreMap K V ≫ TopCat.toSSet.map (mapsHom Φ a _) :=
   congrArg (fun t ↦ (t.app V).right) (gmHomotopyFiberMap_π (R.spaceMap Φ a))
 
+/-- The loop of a path and a map on `𝔾ₘ × U` is natural in the family `Φ` at `a`. -/
 lemma loopVal_spaceMap (U : SmFtSite S) (p : C(I, R.maps K U))
     (m : R.maps K ((SmFtSite.gmProd S).obj U)) (x : PUnit.{u + 1} × R.T.obj U) (t : I) :
     loopVal l K' U (PtSSet.pathSpaceMap (mapsHom Φ a U) p) (mapsHom Φ a _ m) x t =
@@ -83,6 +89,7 @@ lemma loopVal_spaceMap (U : SmFtSite S) (p : C(I, R.maps K U))
   unfold loopVal
   split_ifs <;> rfl
 
+/-- The loop map of the homotopy fibre is natural in the family `Φ` at `a`. -/
 lemma fibreToLoops_spaceMap :
     gmHomotopyFiberMap (R.spaceMap Φ a) ≫ fibreToLoops l K' =
       fibreToLoops l K ≫ R.spaceMap (Φ.loops ε) a := by
@@ -143,6 +150,7 @@ variable {ε : Bool} (l : R.GmLoop ε) {X X' : MotSpaceFtOn S} {K K' : EqSpace.{
 abbrev extend (f : X ⟶ R.space K) : X.fibrantReplacement ⟶ R.space K :=
   fibrantReplacementLift X (R.space K) IsFibrant.out f
 
+/-- The extension to the fibrant replacement restricts to `f`. -/
 lemma toFibrantReplacement_extend : X.toFibrantReplacement ≫ extend f = f :=
   toFibrantReplacement_lift _ _ _ _
 
@@ -226,6 +234,7 @@ lemma piGrpToFix_eq (K : EqSpace.{u}) (n : ℕ) (b : (piGrp (R.space K) n).obj (
   (TopCat.toSSetPiMulEquivHomotopyGroupReverse_apply _).trans
     (congrArg HomotopyGroup.reverse (toSSetPiEquiv_map (R.evalFix K x hx) rfl b))
 
+/-- The maps of the fixed points of a family preserve the base point. -/
 lemma _root_.AtlasOfSpheres.EqSpace.Family.fix_pt {A : TopCat.{u}} (Φ : Family A K K') (a : A) :
     Φ.fix (a, K.fixPt) = K'.fixPt := Subtype.ext (Φ.right a)
 
@@ -254,7 +263,7 @@ theorem piGrpToFix_pairPi {C : TopCat.{u}} {c₀ : C} (P : Pairing C c₀ K K') 
     (b : (piGrp (R.space K) n).obj (op U)) :
     R.piGrpToFix K' x hx (n + 1) (((R.pairPi P κ h₀ h₁ n).app (op U)).hom b) =
       HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom (m₀ := K.fixPt) (m₀' := K'.fixPt)
-        P.fix (fun k ↦ Subtype.ext (P.left k.1)) P.fix_pt κ' hκ' (R.piGrpToFix K x hx n b)) := by
+        P.fix (fun k ↦ Subtype.ext (P.left k.val)) P.fix_pt κ' hκ' (R.piGrpToFix K x hx n b)) := by
   rw [piGrpToFix_eq, piGrpToFix_eq]
   refine Eq.trans (congrArg HomotopyGroup.reverse ?_)
     (reverse_firstProd _ _ _ κ h₀ h₁ κ' hκ' h n _)

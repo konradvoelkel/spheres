@@ -41,6 +41,7 @@ def singSmash : sing X x₀ ⊗ sing Y y₀ ⟶ sing Z z₀ :=
     (fun n _ ↦ (Z.toSSetObjEquiv n).injective (ContinuousMap.ext fun _ ↦ hl _))
     (fun n _ ↦ (Z.toSSetObjEquiv n).injective (ContinuousMap.ext fun _ ↦ hr _))
 
+/-- The smash of two singular simplices is the pairing of their values, pointwise. -/
 lemma singSmash_apply (n : SimplexCategoryᵒᵖ) (x : (sing X x₀).right.obj n)
     (y : (sing Y y₀).right.obj n) (w) :
     Z.toSSetObjEquiv n ((singSmash μ hl hr).right.app n (PointedSSet.smashMk x y)) w =
@@ -63,11 +64,14 @@ def intervalTop : (Δ[1] : SSet.{u}) ⟶ TopCat.toSSet.obj X where
     refine congrArg (fun t ↦ κ (StdSimplex.homeomorphI t)) ?_
     exact (StdSimplex.map_map (R := ℝ) w f.unop (stdSimplex.objEquiv b)).symm
 
+/-- The path `intervalTop κ` at a simplex of `Δ[1]` is `κ` at the corresponding point of the
+interval. -/
 lemma intervalTop_apply {n : SimplexCategoryᵒᵖ} (b : (Δ[1] : SSet.{u}).obj n) (w) :
     X.toSSetObjEquiv n ((intervalTop κ).app n b) w =
       κ (StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv b))) := rfl
 
 include h₀ h₁ in
+/-- The ends of the path of a loop are the base point. -/
 lemma δ_intervalTop (i : Fin 2) :
     SSet.stdSimplex.δ i ≫ intervalTop κ = (sing X x₀).hom := by
   ext n c
@@ -80,6 +84,7 @@ lemma δ_intervalTop (i : Fin 2) :
   · exact (congrArg κ (SSet.homeomorphI_map_δ_one w c)).trans h₀
 
 include h₀ h₁ in
+/-- The path of a loop sends the boundary `∂Δ[1]` to the base point. -/
 lemma boundary_intervalTop : (SSet.boundary 1).ι ≫ intervalTop κ =
     SSet.stdSimplex.isTerminalObj₀.from (SSet.boundary.{u} 1 : SSet.{u}) ≫ (sing X x₀).hom := by
   refine SSet.boundary.hom_ext fun i ↦ ?_
@@ -93,6 +98,7 @@ def circleTop : circle ⟶ sing X x₀ :=
   Under.homMk (pushout.desc (intervalTop κ) (sing X x₀).hom (boundary_intervalTop κ h₀ h₁))
     (pushout.inr_desc _ _ _)
 
+/-- The loop as a map from the simplicial circle, restricted along `Δ[1] ⟶ S¹`, is the path. -/
 lemma circleQuotient_circleTop :
     circleQuotient.right ≫ (circleTop κ h₀ h₁).right = intervalTop κ :=
   pushout.inl_desc _ _ _

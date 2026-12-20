@@ -193,6 +193,8 @@ variable {Y}
 def pathFun (h : X ⟶ (ihom (Δ[1] : SSet.{u})).obj (TopCat.toSSet.obj Y)) : C(|X| × I, Y) :=
   (((sSetTopAdj.homEquiv _ _).symm ((β_ X Δ[1]).hom ≫ uncurry h)).hom).comp (toTopCylinder X)
 
+/-- On the point of `|X| × I` given by simplices `a` of `X` and `b` of `Δ[1]` at a point `w` of the
+simplex, `pathFun h` is the value of the uncurried map at `(b, a)`. -/
 lemma pathFun_apply (h : X ⟶ (ihom (Δ[1] : SSet.{u})).obj (TopCat.toSSet.obj Y)) {n : ℕ}
     (a : X _⦋n⦌) (b : (Δ[1] : SSet.{u}) _⦋n⦌) (w : StdSimplex ℝ (Fin (n + 1))) :
     pathFun h (toTopObjMk a w, StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv b))) =
@@ -217,6 +219,7 @@ lemma exists_coords (z : |X|) (t : I) : ∃ (n : ℕ) (a : X _⦋n⦌) (b : (Δ[
   refine Eq.trans ?_ h₂.symm
   exact (StdSimplex.map_id _).symm
 
+/-- A map `X ⟶ (Sing Y)^{Δ[1]}` is determined by its continuous map `|X| × I ⟶ Y`. -/
 lemma pathFun_injective : Function.Injective (pathFun (X := X) (Y := Y)) := by
   intro h h' hh
   apply uncurry_injective
@@ -228,6 +231,7 @@ lemma pathFun_injective : Function.Injective (pathFun (X := X) (Y := Y)) := by
   exact (pathFun_apply h a b w).symm.trans
     ((DFunLike.congr_fun hh _).trans (pathFun_apply h' a b w))
 
+/-- The continuous map of `g ≫ singPath Y` is the adjoint of `g`, uncurried. -/
 lemma pathFun_comp_singPath (g : X ⟶ TopCat.toSSet.obj (pathSpace Y)) (z : |X|) (t : I) :
     pathFun (g ≫ singPath Y) (z, t) = (((sSetTopAdj.homEquiv _ _).symm g) z : C(I, Y)) t := by
   obtain ⟨n, a, b, w, rfl, rfl⟩ := exists_coords z t
@@ -236,6 +240,8 @@ lemma pathFun_comp_singPath (g : X ⟶ TopCat.toSSet.obj (pathSpace Y)) (z : |X|
   rw [Equiv.apply_symm_apply] at h
   exact (congrArg (fun p : C(I, Y) ↦ p _) h).symm
 
+/-- **`singPath` is bijective on maps out of any simplicial set**: maps into `Sing C(I, Y)` and into
+`(Sing Y)^{Δ[1]}` are both continuous maps `|X| × I ⟶ Y`. -/
 lemma bijective_comp_singPath (X : SSet.{u}) (Y : TopCat.{u}) :
     Function.Bijective fun g : X ⟶ TopCat.toSSet.obj (pathSpace Y) ↦ g ≫ singPath Y := by
   constructor
@@ -268,6 +274,7 @@ def pathConst (Y : TopCat.{u}) : Y ⟶ pathSpace Y :=
 
 open SSet.KanComplex
 
+/-- The face `δ 1` of `Δ[1]` is the point `0` of the interval. -/
 lemma homeomorphI_map_δ_one {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌) :
     StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ 1).app _ c))) = 0 := by
   refine Eq.trans (congrArg _ ?_) (StdSimplex.homeomorphI_map_succAbove_one
@@ -275,6 +282,7 @@ lemma homeomorphI_map_δ_one {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (
   rw [StdSimplex.map_map]
   rfl
 
+/-- The face `δ 0` of `Δ[1]` is the point `1` of the interval. -/
 lemma homeomorphI_map_δ_zero {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌) :
     StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ 0).app _ c))) = 1 := by
   refine Eq.trans (congrArg _ ?_) (StdSimplex.homeomorphI_map_succAbove_zero
@@ -282,6 +290,8 @@ lemma homeomorphI_map_δ_zero {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : 
   rw [StdSimplex.map_map]
   rfl
 
+/-- Restricting a path family to a vertex of `Δ[1]` is evaluating the continuous paths at the
+corresponding time. -/
 lemma singPath_pre (Y : TopCat.{u}) (i : Fin 2) (t : I)
     (h : ∀ (n : ℕ) (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌),
       StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ i).app _ c))) = t) :
@@ -302,6 +312,7 @@ lemma singPath_pre_δ_one (Y : TopCat.{u}) :
       TopCat.toSSet.map (pathEval Y 0) ≫ toPoints _ :=
   singPath_pre Y 1 0 fun _ ↦ homeomorphI_map_δ_one
 
+/-- Restricting to the vertex `δ 0` of `Δ[1]` is evaluating the continuous paths at `1`. -/
 lemma singPath_pre_δ_zero (Y : TopCat.{u}) :
     singPath Y ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app _ =
       TopCat.toSSet.map (pathEval Y 1) ≫ toPoints _ :=

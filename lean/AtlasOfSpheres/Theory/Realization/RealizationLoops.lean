@@ -50,15 +50,15 @@ namespace EqSpace
 def loops (ε : Bool) (K : EqSpace.{u}) : EqSpace.{u} where
   X := TopCat.of {p : C(I, K.X) // p 0 = K.pt ∧ p 1 = K.pt}
   act :=
-    { toFun p := ⟨K.act.comp (p.1.comp (flip ε)), by
-        obtain ⟨h₀, h₁⟩ := p.2
+    { toFun p := ⟨K.act.comp (p.val.comp (flip ε)), by
+        obtain ⟨h₀, h₁⟩ := p.property
         cases ε <;> simp [flip, h₀, h₁, K.act_pt]⟩
       continuous_toFun := by fun_prop }
   pt := ⟨ContinuousMap.const _ K.pt, rfl, rfl⟩
   act_pt := Subtype.ext (by ext; exact K.act_pt)
 
 /-- The path of a loop. -/
-def loops.path {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) : C(I, K.X) := p.1
+def loops.path {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) : C(I, K.X) := p.val
 
 /-- The self-map of the loop space applies the self-map of `K` to the values and, for `ε = true`,
 reverses the loop. -/
@@ -219,7 +219,7 @@ lemma loopVal_const (p : C(I, R.maps K U)) (m : R.maps K ((SmFtSite.gmProd S).ob
 
 /-- The value of the loop. -/
 def fibreLoopFun (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) (t : I) : K.X :=
-  loopVal l K U q.1.2 q.1.1 x t
+  loopVal l K U q.val.2 q.val.1 x t
 
 /-- The value of the loop is jointly continuous in the point of the homotopy fibre, the point of
 `T(U)` and the time. -/
@@ -228,10 +228,10 @@ lemma continuous_fibreLoopFun :
       fibreLoopFun l K U z.1.1 z.1.2 z.2 := by
   refine Continuous.if_le ?_ ?_ (continuous_midDist.comp continuous_snd) continuous_const ?_
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        z.1.1.1.1.1 := by fun_prop
+        z.1.1.val.1.val := by fun_prop
     exact h.eval (by fun_prop)
   · have h : Continuous fun z : (fibreSpace (R := R) K U × (PUnit.{u + 1} × R.T.obj U)) × I ↦
-        (z.1.1.1.2 (outParam z.2)).1 :=
+        (z.1.1.val.2 (outParam z.2)).val :=
       continuous_subtypeVal.comp (Continuous.eval (by fun_prop) (by fun_prop))
     exact h.eval (by fun_prop)
   · rintro ⟨⟨q, x⟩, t⟩ h
@@ -239,8 +239,8 @@ lemma continuous_fibreLoopFun :
     have he : l.e (midParam t) = l.one := by
       rcases h₁ with h₁ | h₁ <;> rw [h₁]
       exacts [l.e_zero, l.e_one]
-    change q.1.1 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.1.2 (outParam t) x
-    rw [he, gmEquiv_symm_one, h₀, q.2.1]
+    change q.val.1 (x.1, (R.gmEquiv U).symm (l.e (midParam t), x.2)) = q.val.2 (outParam t) x
+    rw [he, gmEquiv_symm_one, h₀, q.property.1]
     rfl
 
 /-- The loop of a path and a map on `𝔾ₘ × U`, as a map `U ⟶ Ω K`. -/
@@ -252,7 +252,7 @@ def fibreLoop : C(fibreSpace (R := R) K U, R.maps (K.loops ε) U) := by
       change ((Set.projIcc (0 : ℝ) 1 zero_le_one (3 * midDist t - 1 / 2) : I) : ℝ) = 1
       rw [ht, Set.coe_projIcc]
       norm_num
-    rw [fibreLoopFun, loopVal, ite_eq_right (by rw [ht]; norm_num), hp, q.2.2]
+    rw [fibreLoopFun, loopVal, ite_eq_right (by rw [ht]; norm_num), hp, q.property.2]
     rfl
   let f (q : fibreSpace (R := R) K U) (x : PUnit.{u + 1} × R.T.obj U) : (K.loops ε).X :=
     ⟨⟨fun t ↦ fibreLoopFun l K U q x t, hc.comp (by fun_prop : Continuous fun t : I ↦ ((q, x), t))⟩,
@@ -267,12 +267,12 @@ def fibreLoop : C(fibreSpace (R := R) K U, R.maps (K.loops ε) U) := by
     unfold fibreLoopFun loopVal
     rw [midDist_flip, outParam_flip]
     split_ifs
-    · refine Eq.trans (congrArg (fun y ↦ q.1.1 (x.1, y)) ?_) (q.1.1.2 () _)
+    · refine Eq.trans (congrArg (fun y ↦ q.val.1 (x.1, y)) ?_) (q.val.1.property () _)
       change (R.gmEquiv U).symm _ = R.actOn _ () ((R.gmEquiv U).symm _)
       rw [Homeomorph.symm_apply_eq]
       refine Eq.trans ?_ (R.gmEquiv_act U () _).symm
       rw [Homeomorph.apply_symm_apply, l.act_e, midParam_flip, flip_flip]
-    · exact (q.1.2 _).2 () x
+    · exact (q.val.2 _).property () x
   · exact (ContinuousMap.continuous_of_continuous_uncurry _ hf).subtype_mk _
 
 /-- The loop of a point of the homotopy fibre evaluates as `fibreLoopFun`. -/
