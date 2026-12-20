@@ -25,12 +25,14 @@ The third cell of weight `≥ 1`, `π^{C₂}_{0,2} ≅ ℤ` (`c2StablePi_zero_tw
 
 namespace AtlasOfSpheres
 
+/-- Transport of `C2Pi` along equalities of the indices is multiplicative. -/
 theorem C2Pi.cast_mul {p q a b p' q' a' b' : ℕ} [NeZero (a - b)] [NeZero (a' - b')] (hp : p = p')
     (hq : q = q') (ha : a = a') (hb : b = b') (x y : C2Pi p q a b) :
     C2Pi.cast hp hq ha hb (x * y) = C2Pi.cast hp hq ha hb x * C2Pi.cast hp hq ha hb y := by
   subst hp hq ha hb
   rfl
 
+/-- Iterated suspension `c2SuspensionIter` is multiplicative. -/
 theorem c2SuspensionIter_mul (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)] (k : ℕ)
     (x y : C2Pi p q a b) :
     haveI : NeZero (a + k - b) := ⟨by have := NeZero.ne (a - b); omega⟩
@@ -47,6 +49,7 @@ theorem c2SuspensionIter_mul (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZe
     rw [ih, ← coe_c2SuspensionHom, map_mul]
     rfl
 
+/-- Iterated sign suspension `c2SignSuspensionIter` is multiplicative. -/
 theorem c2SignSuspensionIter_mul (p q a b : ℕ) [NeZero (a - b)] (l : ℕ) (x y : C2Pi p q a b) :
     haveI : NeZero (a + l - (b + l)) := ⟨by have := NeZero.ne (a - b); omega⟩
     c2SignSuspensionIter p q a b l (x * y) =

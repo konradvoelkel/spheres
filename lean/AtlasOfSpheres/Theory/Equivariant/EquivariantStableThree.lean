@@ -77,6 +77,7 @@ section Three
 variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] [ContinuousConstSMul C₂ X] {x₀ : X}
   (hx₀ : x₀ ∈ fixedPoints C₂ X)
 
+/-- `signConjHomeomorph` sends the constant based map to the constant based map. -/
 theorem signConjHomeomorph_const {Z : Type} [TopologicalSpace Z] [MulAction C₂ Z] {z₀ : Z}
     [ContinuousConstSMul C₂ Z] (hz₀ : z₀ ∈ fixedPoints C₂ Z)
     {W : Type} [TopologicalSpace W] [MulAction C₂ W] {w₀ : W} {b : ℕ}
@@ -100,6 +101,7 @@ def signMapsThreeHomeomorph : SignMaps L cL 1 ≃ₜ SignMaps X x₀ 3 :=
   (signConjHomeomorph hpt hW (isSmash 0 1 0 1)).trans
     (signConjHomeomorph hpt hx₀ (isSmash 0 2 0 1))
 
+/-- `signMapsThreeHomeomorph` sends the constant based map to the constant based map. -/
 theorem signMapsThreeHomeomorph_const :
     signMapsThreeHomeomorph hx₀ (BasedEquivariantMaps.const hL) = BasedEquivariantMaps.const hx₀ :=
   (congrArg (signConjHomeomorph hpt hx₀ (isSmash 0 2 0 1))

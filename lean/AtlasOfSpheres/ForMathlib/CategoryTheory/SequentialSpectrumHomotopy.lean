@@ -100,6 +100,7 @@ def piSequence (E : SequentialSpectrum T) (N m w : ℕ) : ℕ ⥤ A :=
   Functor.ofSequence (X := fun n ↦ (D.π (m + n) (w + n)).obj (E.obj (N + n)))
     fun n ↦ D.susp (E.σ (N + n)) (m + n) (w + n)
 
+/-- Each step of the sequence `piSequence` is the suspension of a structure map of the spectrum. -/
 lemma piSequence_map_succ (E : SequentialSpectrum T) (N m w n : ℕ) :
     (D.piSequence E N m w).map (homOfLE (n.le_add_right 1)) =
       D.susp (E.σ (N + n)) (m + n) (w + n) :=
@@ -140,6 +141,7 @@ def stablePiFunctor (s w : ℤ) : SequentialSpectrum T ⥤ B :=
   D.piSequenceFunctor (D.start s w) (D.degree s w) (D.weight s w) ⋙
     (Functor.whiskeringRight ℕ _ _).obj D.L ⋙ colim
 
+/-- The stable homotopy functor sends a spectrum `E` to the stable homotopy object `π_{s,w} E`. -/
 lemma stablePiFunctor_obj (E : SequentialSpectrum T) (s w : ℤ) :
     (D.stablePiFunctor s w).obj E = D.stablePi E s w := rfl
 
@@ -148,6 +150,7 @@ homotopy objects `π_{s,w}`. -/
 def piIsomorphisms : MorphismProperty (SequentialSpectrum T) :=
   fun _ _ f ↦ ∀ s w : ℤ, IsIso ((D.stablePiFunctor s w).map f)
 
+/-- An isomorphism of spectra is a `π_{*,*}`-isomorphism. -/
 lemma piIsomorphisms_of_isIso {E F : SequentialSpectrum T} (f : E ⟶ F) [IsIso f] :
     D.piIsomorphisms f :=
   fun _ _ ↦ inferInstance
@@ -161,12 +164,14 @@ lemma piIsomorphisms_isInvertedBy (s w : ℤ) :
 `π_{*,*}`-isomorphisms. -/
 def StableCategory := D.piIsomorphisms.Localization
 
+/-- The stable homotopy category, as a localization, is a category. -/
 instance : Category D.StableCategory :=
   inferInstanceAs (Category D.piIsomorphisms.Localization)
 
 /-- The localization functor from spectra to the stable homotopy category. -/
 def toStable : SequentialSpectrum T ⥤ D.StableCategory := D.piIsomorphisms.Q
 
+/-- `toStable` is a localization at the `π_{*,*}`-isomorphisms. -/
 instance : D.toStable.IsLocalization D.piIsomorphisms :=
   inferInstanceAs (D.piIsomorphisms.Q.IsLocalization D.piIsomorphisms)
 

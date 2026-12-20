@@ -25,52 +25,67 @@ variable {m n m' n' : ℕ}
 def coord (x : RepSphere m n) (o : Option (Fin n ⊕ Fin m)) : ℝ :=
   (toPSph m n x : EuclideanSpace ℝ (Option (Fin n ⊕ Fin m))) o
 
+/-- Two points of `S^{m+nσ}` with the same coordinates are equal. -/
 lemma ext_coord {x y : RepSphere m n} (h : ∀ o, coord x o = coord y o) : x = y :=
   (toPSph m n).injective (Subtype.ext (by ext o; exact h o))
 
 /-- The depth of a point: `1 -` the last coordinate. -/
 def dp (x : RepSphere m n) : ℝ := 1 - coord x none
 
+/-- The depth of `x` is the depth `PSph.dep` of its image in `PSph`. -/
 lemma dp_eq (x : RepSphere m n) : dp x = PSph.dep (toPSph m n x) := rfl
 
+/-- The depth of a point other than the base point is positive. -/
 lemma dp_pos {x : RepSphere m n} (hx : x ≠ pt m n) : 0 < dp x :=
   lt_of_le_of_ne (PSph.dep_nonneg _) fun h ↦ hx ((toPSph m n).injective
     (((PSph.dep_eq_zero_iff _).1 h.symm).trans toPSph_pt.symm))
 
+/-- The depth of a point is at most `2`. -/
 lemma dp_le_two (x : RepSphere m n) : dp x ≤ 2 := PSph.dep_le_two _
 
+/-- The last coordinate of a smash product, in terms of the depths of the factors. -/
 lemma coord_smash_none (x : RepSphere m n) (y : RepSphere m' n') :
     coord (smash m n m' n' (x, y)) none =
       1 - 2 * dp x * dp y / (2 * dp x + 2 * dp y - dp x * dp y) := by
   rw [coord, toPSph_smash, PSph.reindex_apply]
   rfl
 
+/-- The coordinates of a smash product that come from the first factor are those of `x`, scaled
+by `2 dp y / (2 dp x + 2 dp y - dp x dp y)`. -/
 lemma coord_smash_inl (x : RepSphere m n) (y : RepSphere m' n') (k : Fin n ⊕ Fin m) :
     coord (smash m n m' n' (x, y)) (some (smashIndex m n m' n' (.inl k))) =
       2 * dp y * coord x (some k) / (2 * dp x + 2 * dp y - dp x * dp y) := by
   rw [coord, toPSph_smash, PSph.reindex_apply, Option.map_some, Equiv.symm_apply_apply]
   rfl
 
+/-- The coordinates of a smash product that come from the second factor are those of `y`, scaled
+by `2 dp x / (2 dp x + 2 dp y - dp x dp y)`. -/
 lemma coord_smash_inr (x : RepSphere m n) (y : RepSphere m' n') (k : Fin n' ⊕ Fin m') :
     coord (smash m n m' n' (x, y)) (some (smashIndex m n m' n' (.inr k))) =
       2 * dp x * coord y (some k) / (2 * dp x + 2 * dp y - dp x * dp y) := by
   rw [coord, toPSph_smash, PSph.reindex_apply, Option.map_some, Equiv.symm_apply_apply]
   rfl
 
+/-- The depth of a smash product is `2 dp x dp y / (2 dp x + 2 dp y - dp x dp y)`. -/
 lemma dp_smash (x : RepSphere m n) (y : RepSphere m' n') :
     dp (smash m n m' n' (x, y)) = 2 * dp x * dp y / (2 * dp x + 2 * dp y - dp x * dp y) := by
   rw [dp, coord_smash_none, sub_sub_cancel]
 
+/-- Reindexing along equal dimensions does not change the last coordinate. -/
 lemma coord_congr_none (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n) :
     coord (congr h₁ h₂ x) none = coord x none := by
   subst h₁ h₂
   rfl
 
+/-- Reindexing along equal dimensions carries the sign coordinate `j` to the sign coordinate
+`Fin.cast h₂ j`. -/
 lemma coord_congr_inl (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n) (j : Fin n) :
     coord (congr h₁ h₂ x) (some (.inl (Fin.cast h₂ j))) = coord x (some (.inl j)) := by
   subst h₁ h₂
   rfl
 
+/-- Reindexing along equal dimensions carries the trivial coordinate `j` to the trivial coordinate
+`Fin.cast h₁ j`. -/
 lemma coord_congr_inr (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n) (j : Fin m) :
     coord (congr h₁ h₂ x) (some (.inr (Fin.cast h₁ j))) = coord x (some (.inr j)) := by
   subst h₁ h₂
@@ -80,20 +95,26 @@ section Sphere
 
 variable {d q : ℕ} (s : RepSphere d 0) (g : RepSphere 0 q)
 
+/-- The last coordinate of `s ∧ g` for `s ∈ S^d` and `g ∈ S^{qσ}`, in terms of the depths. -/
 lemma coord_sphereSmash_none : coord (sphereSmash d q (s, g)) none =
     1 - 2 * dp s * dp g / (2 * dp s + 2 * dp g - dp s * dp g) :=
   (coord_congr_none _ _ _).trans (coord_smash_none s g)
 
+/-- The sign coordinates of `s ∧ g` are those of `g`, scaled by
+`2 dp s / (2 dp s + 2 dp g - dp s dp g)`. -/
 lemma coord_sphereSmash_inl (j : Fin q) : coord (sphereSmash d q (s, g)) (some (.inl j)) =
     2 * dp s * coord g (some (.inl j)) / (2 * dp s + 2 * dp g - dp s * dp g) := by
   have h : j = Fin.cast (Nat.zero_add q) (Fin.natAdd 0 j) := Fin.ext (by simp)
   conv_lhs => rw [h]
   exact (coord_congr_inl (Nat.add_zero d) (Nat.zero_add q) _ _).trans (coord_smash_inr s g (.inl j))
 
+/-- The trivial coordinates of `s ∧ g` are those of `s`, scaled by
+`2 dp g / (2 dp s + 2 dp g - dp s dp g)`. -/
 lemma coord_sphereSmash_inr (i : Fin d) : coord (sphereSmash d q (s, g)) (some (.inr i)) =
     2 * dp g * coord s (some (.inr i)) / (2 * dp s + 2 * dp g - dp s * dp g) :=
   (coord_congr_inr (Nat.add_zero d) (Nat.zero_add q) _ i).trans (coord_smash_inl s g (.inr i))
 
+/-- The depth of `s ∧ g` is `2 dp s dp g / (2 dp s + 2 dp g - dp s dp g)`. -/
 lemma dp_sphereSmash : dp (sphereSmash d q (s, g)) =
     2 * dp s * dp g / (2 * dp s + 2 * dp g - dp s * dp g) := by
   rw [dp, coord_sphereSmash_none, sub_sub_cancel]
@@ -108,9 +129,11 @@ variable {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hA' : A ≤ 2)
   (hC' : C ≤ 2)
 
 include hA hB hA' in
+/-- The denominator `2A + 2B - AB` of a smash product is positive for `0 < A, B` and `A ≤ 2`. -/
 lemma den_pos : 0 < 2 * A + 2 * B - A * B := by nlinarith
 
 include hA hB hC hA' hC' in
+/-- The common denominator `4AB + 4AC + 4BC - 4ABC` of an iterated smash product is positive. -/
 lemma den_triple : 0 < 4 * A * B + 4 * A * C + 4 * B * C - 4 * A * B * C := by
   have h₁ : 0 < A * B := by positivity
   have h₂ : 0 < B * C := by positivity
@@ -130,6 +153,8 @@ lemma den_iter : 2 * (2 * A * B / (2 * A + 2 * B - A * B)) + 2 * C -
   linear_combination (2 - C) * h' + 2 * C * hD
 
 include hA hB hC hA' hC' in
+/-- A coordinate coming from the middle factor of an iterated smash product, as a quotient with the
+common denominator. -/
 lemma coord_iter (X : ℝ) : 2 * C * (2 * B * X / (2 * A + 2 * B - A * B)) /
     (2 * (2 * A * B / (2 * A + 2 * B - A * B)) + 2 * C -
       2 * A * B / (2 * A + 2 * B - A * B) * C) =
@@ -143,6 +168,8 @@ lemma coord_iter (X : ℝ) : 2 * C * (2 * B * X / (2 * A + 2 * B - A * B)) /
   ring
 
 include hA hB hC hA' hC' in
+/-- A coordinate coming from the first factor of an iterated smash product, as a quotient with the
+common denominator. -/
 lemma coord_iter_mid (X : ℝ) : 2 * C * (2 * A * X / (2 * A + 2 * B - A * B)) /
     (2 * (2 * A * B / (2 * A + 2 * B - A * B)) + 2 * C -
       2 * A * B / (2 * A + 2 * B - A * B) * C) =
@@ -156,6 +183,8 @@ lemma coord_iter_mid (X : ℝ) : 2 * C * (2 * A * X / (2 * A + 2 * B - A * B)) /
   ring
 
 include hA hB hC hA' hC' in
+/-- A coordinate coming from the smash of the first two factors in an iterated smash product, as a
+quotient with the common denominator. -/
 lemma coord_iter_last (X : ℝ) : 2 * (2 * A * B / (2 * A + 2 * B - A * B)) * X /
     (2 * (2 * A * B / (2 * A + 2 * B - A * B)) + 2 * C -
       2 * A * B / (2 * A + 2 * B - A * B) * C) =

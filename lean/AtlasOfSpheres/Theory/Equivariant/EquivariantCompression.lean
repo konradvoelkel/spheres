@@ -87,9 +87,12 @@ def signMapsMap {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) (b : ℕ) :
       rw [f.2.2, he.smul]⟩
   continuous_toFun := ((continuous_postcomp e).comp continuous_subtypeVal).subtype_mk _
 
+/-- A based equivariant map acts on a sign map by postcomposition. -/
 theorem signMapsMap_apply {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {b : ℕ}
     (f : SignMaps X x₀ b) (y : RepSphere 0 b) : (signMapsMap he b f).1 y = e (f.1 y) := rfl
 
+/-- Pushing forward sign maps along a based equivariant map commutes with restriction to the
+equator. -/
 theorem restrictEquator_signMapsMap {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {b : ℕ}
     (f : SignMaps X x₀ (b + 1)) :
     restrictEquator b (signMapsMap he (b + 1) f) = signMapsMap he b (restrictEquator b f) := rfl
@@ -145,17 +148,23 @@ theorem exists_hemisphere_datum {n b : ℕ} (β : C(Cube.boundary (Fin n), SignM
 
 /-! ## One cell -/
 
-/-- **One free cell.** If `e` compresses `(n + b + 1)`-cubes and the induced map on the maps out
-of `S^{bσ}` compresses `n`-cubes, the induced map on the maps out of `S^{(b+1)σ}` compresses
-`n`-cubes. -/
-theorem cubeCompression_signMapsMap_succ [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
+/-- **The equator.** If the induced map on the maps out of `S^{bσ}` compresses `n`-cubes, then a
+cube `β` of maps out of `S^{(b+1)σ}` whose boundary comes from `α` is homotopic relative to `∂Iⁿ`
+to a cube `G 1` whose restriction to the equator `S^{bσ}` comes from a cube `F₀` that extends the
+restriction of `α`: compress on the equator, and lift the homotopy along the Serre fibration that
+restricts to the equator. -/
+theorem exists_equator_compression [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
     {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {n b : ℕ}
-    (h₁ : CubeCompression (n + (b + 1)) e) (h₂ : CubeCompression n (signMapsMap he b)) :
-    CubeCompression n (signMapsMap he (b + 1)) := fun β α hαβ ↦ by
-  -- the equator
+    (h₂ : CubeCompression n (signMapsMap he b)) (β : C(I^(Fin n), SignMaps Y y₀ (b + 1)))
+    (α : C(Cube.boundary (Fin n), SignMaps X x₀ (b + 1)))
+    (hαβ : ∀ y, signMapsMap he (b + 1) (α y) = β y) :
+    ∃ F₀ : C(I^(Fin n), SignMaps X x₀ b),
+      (∀ y : Cube.boundary (Fin n), F₀ y = restrictEquator b (α y)) ∧
+      ∃ G : C(I × I^(Fin n), SignMaps Y y₀ (b + 1)), (∀ t, G (0, t) = β t) ∧
+        (∀ s t, t ∈ Cube.boundary (Fin n) → G (s, t) = β t) ∧
+        ∀ t, restrictEquator b (G (1, t)) = signMapsMap he b (F₀ t) := by
   obtain ⟨F₀, hF₀, ⟨H₀⟩⟩ := h₂ ((restrictEquator b).comp β) ((restrictEquator b).comp α)
     fun y ↦ congrArg (restrictEquator b) (hαβ y)
-  -- lift the homotopy on the equator, relative to `∂Iⁿ`
   obtain ⟨G, hG, hGβ⟩ := TauCeti.TopCat.exists_lift_openBox_of_mem_serreFibrations
     (restrictEquator_mem_serreFibrations (X := Y) (x₀ := y₀) b) (Fin n)
     (β.comp ⟨fun x ↦ x.1.2, by fun_prop⟩) H₀.toContinuousMap fun x ↦ by
@@ -163,11 +172,17 @@ theorem cubeCompression_signMapsMap_succ [ContinuousConstSMul C₂ X] [Continuou
       · change restrictEquator b (β x.1.2) = H₀ (x.1.1, x.1.2)
         rw [h, H₀.apply_zero]; rfl
       · exact (H₀.eq_fst x.1.1 h).symm
-  have hG₀ (t : I^(Fin n)) : G (0, t) = β t := hGβ ⟨(0, t), .inl rfl⟩
-  have hGb (s : I) (t : I^(Fin n)) (ht : t ∈ Cube.boundary (Fin n)) : G (s, t) = β t :=
-    hGβ ⟨(s, t), .inr ht⟩
-  have hGres (t : I^(Fin n)) : restrictEquator b (G (1, t)) = signMapsMap he b (F₀ t) :=
-    (congrFun hG (1, t)).trans (H₀.apply_one t)
+  exact ⟨F₀, hF₀, G, fun t ↦ hGβ ⟨(0, t), .inl rfl⟩, fun s t ht ↦ hGβ ⟨(s, t), .inr ht⟩,
+    fun t ↦ (congrFun hG (1, t)).trans (H₀.apply_one t)⟩
+
+/-- **One free cell.** If `e` compresses `(n + b + 1)`-cubes and the induced map on the maps out
+of `S^{bσ}` compresses `n`-cubes, the induced map on the maps out of `S^{(b+1)σ}` compresses
+`n`-cubes. -/
+theorem cubeCompression_signMapsMap_succ [ContinuousConstSMul C₂ X] [ContinuousConstSMul C₂ Y]
+    {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {n b : ℕ}
+    (h₁ : CubeCompression (n + (b + 1)) e) (h₂ : CubeCompression n (signMapsMap he b)) :
+    CubeCompression n (signMapsMap he (b + 1)) := fun β α hαβ ↦ by
+  obtain ⟨F₀, hF₀, G, hG₀, hGb, hGres⟩ := exists_equator_compression he h₂ β α hαβ
   -- the cube on the upper hemisphere and its boundary in `X`
   obtain ⟨A, hA₁, hA₂⟩ := exists_hemisphere_datum α F₀ fun t ↦ (hF₀ t).symm
   let φ := Fin.appendHomeomorph (X := I) n (b + 1)
@@ -262,6 +277,8 @@ noncomputable def southMaps (hx₀ : x₀ ∈ fixedPoints C₂ X) :
         exact ((ite_eq_right (by simp [southPole])).trans (z.2 u).symm).trans
           (congrArg (u • ·) (ite_eq_right (by simp [southPole])).symm)
 
+/-- The based `C₂`-map out of `S⁰` attached to a fixed point `z` takes the value `z` at the south
+pole. -/
 theorem southMaps_southPole (hx₀ : x₀ ∈ fixedPoints C₂ X) (z : fixedPoints C₂ X) :
     (southMaps hx₀ z).1 (southPole 0 0) = z.1 :=
   ite_eq_right (by simp [southPole])
@@ -279,6 +296,7 @@ noncomputable def southHomeomorph (hx₀ : x₀ ∈ fixedPoints C₂ X) :
   continuous_toFun := (evalSouth X x₀ 0).continuous
   continuous_invFun := (southMaps hx₀).continuous
 
+/-- A based equivariant map sends a fixed base point to a fixed point. -/
 theorem IsBasedEquivariant.mem_fixedPoints {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀)
     (hx₀ : x₀ ∈ fixedPoints C₂ X) : y₀ ∈ fixedPoints C₂ Y := fun u ↦ by
   rw [← he.base, ← he.smul, hx₀ u]

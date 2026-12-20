@@ -112,6 +112,7 @@ def BasedEquivariantMaps.evalFixed (y₁ : Y) (hy₁ : y₁ ∈ fixedPoints G Y)
   continuous_toFun :=
     ((continuous_eval_const y₁).comp continuous_subtypeVal).subtype_mk _
 
+/-- Evaluation at a fixed point sends the constant map to the base point `x₀` of `X^G`. -/
 @[simp]
 theorem BasedEquivariantMaps.evalFixed_const (hx₀ : x₀ ∈ fixedPoints G X) (y₁ : Y)
     (hy₁ : y₁ ∈ fixedPoints G Y) :
@@ -133,16 +134,19 @@ noncomputable def signInvolution (m n : ℕ) : RepSpace m n ≃ₗᵢ[ℝ] RepSp
   LinearIsometryEquiv.piLpCongrRight 2 fun i =>
     Sum.elim (fun _ => LinearIsometryEquiv.neg ℝ) (fun _ => LinearIsometryEquiv.refl ℝ ℝ) i
 
+/-- The involution `σ` negates the sign coordinates. -/
 @[simp]
 theorem signInvolution_inl (m n : ℕ) (x : RepSpace m n) (j : Fin n) :
     signInvolution m n x (Sum.inl j) = -x (Sum.inl j) :=
   rfl
 
+/-- The involution `σ` fixes the trivial coordinates. -/
 @[simp]
 theorem signInvolution_inr (m n : ℕ) (x : RepSpace m n) (i : Fin (m + 1)) :
     signInvolution m n x (Sum.inr i) = x (Sum.inr i) :=
   rfl
 
+/-- The sign involution squares to the identity: `σ² = 1`. -/
 theorem signInvolution_mul_self (m n : ℕ) : signInvolution m n * signInvolution m n = 1 := by
   ext x i
   rcases i with j | i <;> simp
@@ -156,6 +160,7 @@ noncomputable def signRep (m n : ℕ) : C₂ →* (RepSpace m n ≃ₗᵢ[ℝ] R
     rcases Int.units_eq_one_or u with rfl | rfl <;> rcases Int.units_eq_one_or v with rfl | rfl <;>
       simp [signInvolution_mul_self]
 
+/-- Every `u ∈ C₂` fixes a vector supported on one trivial coordinate. -/
 theorem signRep_single_inr (m n : ℕ) (u : C₂) (i : Fin (m + 1)) (c : ℝ) :
     signRep m n u (EuclideanSpace.single (Sum.inr i) c) = EuclideanSpace.single (Sum.inr i) c := by
   rcases Int.units_eq_one_or u with rfl | rfl
@@ -181,6 +186,7 @@ variable {m n : ℕ}
 def toSphere : RepSphere m n ≃ sphere (0 : RepSpace m n) 1 :=
   Equiv.refl _
 
+/-- `S^{m + nσ}` carries the topology of the unit sphere. -/
 instance : TopologicalSpace (RepSphere m n) :=
   inferInstanceAs (TopologicalSpace (sphere (0 : RepSpace m n) 1))
 
@@ -188,14 +194,17 @@ instance : TopologicalSpace (RepSphere m n) :=
 def homeomorphSphere : RepSphere m n ≃ₜ sphere (0 : RepSpace m n) 1 :=
   Homeomorph.refl (sphere (0 : RepSpace m n) 1)
 
+/-- `toSphere` after its inverse is the identity of the unit sphere. -/
 @[simp]
 theorem toSphere_symm_apply (y : sphere (0 : RepSpace m n) 1) : toSphere (toSphere.symm y) = y :=
   rfl
 
+/-- `homeomorphSphere` and `toSphere` agree as maps. -/
 @[simp]
 theorem homeomorphSphere_apply (x : RepSphere m n) : homeomorphSphere x = toSphere x :=
   rfl
 
+/-- Two points of `S^{m + nσ}` are equal when they are equal as vectors. -/
 @[ext]
 theorem ext {x y : RepSphere m n} (h : (toSphere x : RepSpace m n) = toSphere y) : x = y :=
   toSphere.injective (Subtype.ext h)
@@ -204,6 +213,7 @@ theorem ext {x y : RepSphere m n} (h : (toSphere x : RepSpace m n) = toSphere y)
 noncomputable instance : SMul C₂ (RepSphere m n) where
   smul u x := toSphere.symm ⟨signRep m n u (toSphere x : RepSpace m n), by simp⟩
 
+/-- The vector of `u • x` is `signRep m n u` applied to the vector of `x`. -/
 theorem toSphere_smul (u : C₂) (x : RepSphere m n) :
     (toSphere (u • x) : RepSpace m n) = signRep m n u (toSphere x) :=
   rfl
@@ -218,10 +228,12 @@ variable (m n) in
 theorem eq_repSph : RepSphere m n = RepSph (signRep m n) :=
   rfl
 
+/-- The action of `C₂` on `S^{m + nσ}` is a group action. -/
 noncomputable instance : MulAction C₂ (RepSphere m n) where
   one_smul x := by ext1; simp [toSphere_smul]
   mul_smul u v x := by ext1; simp [toSphere_smul, LinearIsometryEquiv.coe_mul]
 
+/-- Each `u ∈ C₂` acts on `S^{m + nσ}` by a continuous map. -/
 instance : ContinuousConstSMul C₂ (RepSphere m n) where
   continuous_const_smul u := by
     have : Continuous fun x : RepSphere m n => (toSphere (u • x) : RepSpace m n) :=
@@ -259,17 +271,21 @@ variable (m n) in
 def toRepSph : RepSphere m n ≃ₜ RepSph (signRep m n) :=
   Homeomorph.refl (RepSphere m n)
 
+/-- `toRepSph` is `C₂`-equivariant. -/
 theorem toRepSph_smul (u : C₂) (x : RepSphere m n) : toRepSph m n (u • x) = u • toRepSph m n x :=
   rfl
 
+/-- `toRepSph` sends the base point to the base point of `RepSph (signRep m n)`. -/
 theorem toRepSph_pt :
     toRepSph m n (pt m n) =
       RepSph.pt (signRep m n) ⟨EuclideanSpace.single (Sum.inr (Fin.last m)) 1, by simp⟩ :=
   rfl
 
+/-- The base point of `S^{m + nσ}` is a `C₂`-fixed point. -/
 theorem pt_mem_fixedPoints : pt m n ∈ fixedPoints C₂ (RepSphere m n) := fun u => by
   ext1; simp [toSphere_smul, pt, signRep_single_inr]
 
+/-- The south pole of `S^{m + nσ}` is a `C₂`-fixed point. -/
 theorem southPole_mem_fixedPoints : southPole m n ∈ fixedPoints C₂ (RepSphere m n) := fun u => by
   ext1; simp [toSphere_smul, southPole, signRep_single_inr]
 
@@ -288,6 +304,7 @@ theorem mem_fixedPoints_iff (x : RepSphere m n) :
     · ext s
       rcases s with j | i <;> simp [toSphere_smul, signRep, h]
 
+/-- The squares of the coordinates of a point of `S^{m + nσ}` sum to `1`. -/
 theorem sum_sq_eq_one (x : RepSphere m n) : ∑ s, (toSphere x : RepSpace m n) s ^ 2 = 1 := by
   rw [← EuclideanSpace.real_norm_sq_eq]
   simp
@@ -330,6 +347,7 @@ noncomputable def fixedPointsHomeomorph (m n : ℕ) : fixedPoints C₂ (RepSpher
     · exact continuous_const
     · exact (PiLp.continuous_apply 2 _ i).comp continuous_subtypeVal
 
+/-- The fixed-points homeomorphism sends the base point of `S^{m + nσ}` to that of `Sᵐ`. -/
 theorem fixedPointsHomeomorph_pt :
     fixedPointsHomeomorph m n ⟨pt m n, pt_mem_fixedPoints⟩ = Sphere.pt m := by
   apply Subtype.ext; ext i
@@ -343,6 +361,7 @@ noncomputable def underlyingHomeomorph (m n : ℕ) : RepSphere m n ≃ₜ Sphere
       (finSumFinEquiv (m := n) (n := m + 1))).toHomeomorph.subtype
       fun x => by simp)
 
+/-- The underlying homeomorphism sends the base point of `S^{m + nσ}` to that of `Sⁿ⁺ᵐ`. -/
 theorem underlyingHomeomorph_pt : underlyingHomeomorph m n (pt m n) = Sphere.pt (n + m) := by
   apply Subtype.ext
   simp [underlyingHomeomorph, pt, Sphere.pt, TauCeti.sphereNorthPole, Homeomorph.subtype]
@@ -375,6 +394,7 @@ noncomputable def c2FixedPointsHom (p q a b : ℕ) [NeZero (a - b)] :
     (HomotopyGroup.mapHom (BasedEquivariantMaps.evalFixed (RepSphere.southPole 0 b)
       RepSphere.southPole_mem_fixedPoints) rfl)
 
+/-- The homomorphism `c2FixedPointsHom` has the underlying map `c2FixedPoints`. -/
 @[simp]
 theorem coe_c2FixedPointsHom (p q a b : ℕ) [NeZero (a - b)] :
     ⇑(c2FixedPointsHom p q a b) = c2FixedPoints p q a b :=

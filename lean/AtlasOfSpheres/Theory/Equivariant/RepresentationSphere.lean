@@ -49,6 +49,7 @@ variable (ρ : G →* (W ≃ₗᵢ[ℝ] W))
 def toSphere : RepSph ρ ≃ sphere (0 : W) 1 :=
   Equiv.refl _
 
+/-- `RepSph ρ` carries the topology of the unit sphere. -/
 instance : TopologicalSpace (RepSph ρ) :=
   inferInstanceAs (TopologicalSpace (sphere (0 : W) 1))
 
@@ -58,29 +59,36 @@ def homeomorphSphere : RepSph ρ ≃ₜ sphere (0 : W) 1 :=
 
 variable {ρ}
 
+/-- `toSphere` after its inverse is the identity of the unit sphere. -/
 @[simp]
 theorem toSphere_symm_apply (y : sphere (0 : W) 1) : toSphere ρ ((toSphere ρ).symm y) = y :=
   rfl
 
+/-- `homeomorphSphere` and `toSphere` agree as maps. -/
 @[simp]
 theorem homeomorphSphere_apply (x : RepSph ρ) : homeomorphSphere ρ x = toSphere ρ x :=
   rfl
 
+/-- Two points of `RepSph ρ` are equal when they are equal as vectors of `W`. -/
 @[ext]
 theorem ext {x y : RepSph ρ} (h : (toSphere ρ x : W) = toSphere ρ y) : x = y :=
   (toSphere ρ).injective (Subtype.ext h)
 
+/-- `G` acts on `RepSph ρ` by `x ↦ ρ g x`. -/
 noncomputable instance : SMul G (RepSph ρ) where
   smul g x := (toSphere ρ).symm ⟨ρ g (toSphere ρ x : W), by simp⟩
 
+/-- The vector of `g • x` is `ρ g` applied to the vector of `x`. -/
 theorem toSphere_smul (g : G) (x : RepSph ρ) :
     (toSphere ρ (g • x) : W) = ρ g (toSphere ρ x) :=
   rfl
 
+/-- The action of `G` on `RepSph ρ` through `ρ` is a group action. -/
 noncomputable instance : MulAction G (RepSph ρ) where
   one_smul x := by ext1; simp [toSphere_smul]
   mul_smul g h x := by ext1; simp [toSphere_smul, LinearIsometryEquiv.coe_mul]
 
+/-- Each `g ∈ G` acts on `RepSph ρ` by a continuous map. -/
 instance : ContinuousConstSMul G (RepSph ρ) where
   continuous_const_smul g := by
     have : Continuous fun x : RepSph ρ => (toSphere ρ (g • x) : W) :=
@@ -99,14 +107,17 @@ variable (ρ) in
 def antipode (e : sphere (0 : W) 1) : RepSph ρ :=
   (toSphere ρ).symm ⟨-(e : W), by simp⟩
 
+/-- The base point at `e` is the unit vector `e`. -/
 @[simp]
 theorem coe_toSphere_pt (e : sphere (0 : W) 1) : (toSphere ρ (pt ρ e) : W) = e :=
   rfl
 
+/-- The antipode of the base point at `e` is the unit vector `-e`. -/
 @[simp]
 theorem coe_toSphere_antipode (e : sphere (0 : W) 1) : (toSphere ρ (antipode ρ e) : W) = -e :=
   rfl
 
+/-- The base point and its antipode are different points. -/
 theorem pt_ne_antipode (e : sphere (0 : W) 1) : pt ρ e ≠ antipode ρ e := by
   intro h
   have h' := congrArg (fun x : RepSph ρ => (toSphere ρ x : W)) h
@@ -126,6 +137,7 @@ def fixedSubspace : Submodule ℝ W where
   zero_mem' g := by simp
   smul_mem' c v hv g := by simp [hv g]
 
+/-- A vector lies in the fixed subspace `W^G` exactly when every `ρ g` fixes it. -/
 @[simp]
 theorem mem_fixedSubspace {v : W} : v ∈ fixedSubspace ρ ↔ ∀ g, ρ g v = v :=
   Iff.rfl
@@ -137,10 +149,12 @@ theorem mem_fixedPoints_iff (x : RepSph ρ) :
   · simpa [toSphere_smul] using congrArg (fun y : RepSph ρ => (toSphere ρ y : W)) (h g)
   · ext1; simp [toSphere_smul, h g]
 
+/-- The base point at a `G`-fixed unit vector `e` is a fixed point of `RepSph ρ`. -/
 theorem pt_mem_fixedPoints {e : sphere (0 : W) 1} (he : (e : W) ∈ fixedSubspace ρ) :
     pt ρ e ∈ fixedPoints G (RepSph ρ) :=
   (mem_fixedPoints_iff _).2 he
 
+/-- The antipode of the base point at a `G`-fixed unit vector `e` is a fixed point of `RepSph ρ`. -/
 theorem antipode_mem_fixedPoints {e : sphere (0 : W) 1} (he : (e : W) ∈ fixedSubspace ρ) :
     antipode ρ e ∈ fixedPoints G (RepSph ρ) :=
   (mem_fixedPoints_iff _).2 (neg_mem he)
@@ -165,11 +179,13 @@ noncomputable def fixedPointsHomeomorph :
       continuous_subtypeVal.comp continuous_subtypeVal
     exact ((homeomorphSphere ρ).symm.continuous.comp (h.subtype_mk _)).subtype_mk _
 
+/-- The fixed-points homeomorphism is the identity on the underlying vectors. -/
 @[simp]
 theorem coe_fixedPointsHomeomorph (x : fixedPoints G (RepSph ρ)) :
     ((fixedPointsHomeomorph ρ x : fixedSubspace ρ) : W) = toSphere ρ x.1 :=
   rfl
 
+/-- The fixed-points homeomorphism sends the base point at a fixed `e` to `e`. -/
 theorem fixedPointsHomeomorph_pt {e : sphere (0 : W) 1} (he : (e : W) ∈ fixedSubspace ρ) :
     fixedPointsHomeomorph ρ ⟨pt ρ e, pt_mem_fixedPoints he⟩ =
       ⟨⟨e, he⟩, mem_sphere_zero_iff_norm.2 (norm_eq_of_mem_sphere e)⟩ :=
@@ -188,15 +204,18 @@ noncomputable def congr (φ : W ≃ₗᵢ[ℝ] W') : RepSph ρ ≃ₜ RepSph ρ'
   (homeomorphSphere ρ).trans ((φ.toHomeomorph.subtype fun x => by simp).trans
     (homeomorphSphere ρ').symm)
 
+/-- The homeomorphism `congr φ` acts on vectors as `φ`. -/
 @[simp]
 theorem coe_toSphere_congr (φ : W ≃ₗᵢ[ℝ] W') (x : RepSph ρ) :
     (toSphere ρ' (congr ρ ρ' φ x) : W') = φ (toSphere ρ x) :=
   rfl
 
+/-- `congr φ` is `G`-equivariant when `φ` intertwines `ρ` and `ρ'`. -/
 theorem congr_smul (φ : W ≃ₗᵢ[ℝ] W') (hφ : ∀ g v, φ (ρ g v) = ρ' g (φ v)) (g : G)
     (x : RepSph ρ) : congr ρ ρ' φ (g • x) = g • congr ρ ρ' φ x := by
   ext1; simp [toSphere_smul, hφ]
 
+/-- `congr φ` sends the base point at `e` to the base point at `e'` when `φ e = e'`. -/
 theorem congr_pt (φ : W ≃ₗᵢ[ℝ] W') {e : sphere (0 : W) 1} {e' : sphere (0 : W') 1}
     (he : φ e = e') : congr ρ ρ' φ (pt ρ e) = pt ρ' e' := by
   ext1; simp [he]
@@ -212,6 +231,7 @@ noncomputable def isometryEuclidean {k : ℕ} (hk : finrank ℝ W = k + 1) (e : 
   let b := ((stdOrthonormalBasis ℝ W).reindex (finCongr hk)).repr
   b.trans (ℝ ∙ (b e - EuclideanSpace.single (Fin.last k) 1))ᗮ.reflection
 
+/-- `isometryEuclidean hk e` sends `e` to the last standard basis vector. -/
 theorem isometryEuclidean_apply_self {k : ℕ} (hk : finrank ℝ W = k + 1) (e : sphere (0 : W) 1) :
     isometryEuclidean hk e e = EuclideanSpace.single (Fin.last k) 1 := by
   simp only [isometryEuclidean, LinearIsometryEquiv.trans_apply]
@@ -225,6 +245,7 @@ noncomputable def underlyingHomeomorph {k : ℕ} (hk : finrank ℝ W = k + 1) (e
     RepSph ρ ≃ₜ Sphere k :=
   (homeomorphSphere ρ).trans ((isometryEuclidean hk e).toHomeomorph.subtype fun x => by simp)
 
+/-- The underlying homeomorphism sends the base point at `e` to the north pole of `Sᵏ`. -/
 theorem underlyingHomeomorph_pt {k : ℕ} (hk : finrank ℝ W = k + 1) (e : sphere (0 : W) 1) :
     underlyingHomeomorph ρ hk e (pt ρ e) = Sphere.pt k :=
   Subtype.ext (isometryEuclidean_apply_self hk e)

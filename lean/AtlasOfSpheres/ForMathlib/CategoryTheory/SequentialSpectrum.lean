@@ -64,18 +64,22 @@ structure Hom (E F : SequentialSpectrum T) where
 
 attribute [reassoc] Hom.comm
 
+/-- Sequential spectra and their maps form a category. -/
 instance : Category (SequentialSpectrum T) where
   Hom := Hom
   id E := { app := fun _ ↦ 𝟙 _ }
   comp f g := { app := fun n ↦ f.app n ≫ g.app n
                 comm := fun n ↦ by rw [f.comm_assoc, g.comm, T.map_comp, Category.assoc] }
 
+/-- Two maps of sequential spectra are equal if they agree in every degree. -/
 @[ext]
 lemma hom_ext {E F : SequentialSpectrum T} {f g : E ⟶ F} (h : ∀ n, f.app n = g.app n) : f = g :=
   Hom.ext (funext h)
 
+/-- The identity map of a spectrum is the identity in every degree. -/
 @[simp] lemma id_app (E : SequentialSpectrum T) (n : ℕ) : Hom.app (𝟙 E) n = 𝟙 _ := rfl
 
+/-- Composition of maps of spectra is computed degreewise. -/
 @[simp, reassoc] lemma comp_app {E F G : SequentialSpectrum T} (f : E ⟶ F) (g : F ⟶ G) (n : ℕ) :
     (f ≫ g).app n = f.app n ≫ g.app n := rfl
 
@@ -111,6 +115,7 @@ noncomputable def colimitSpectrum : SequentialSpectrum T where
   σ n := (isColimitMapCocone F n).desc
     ⟨_, Functor.whiskerLeft F (evσ T n) ≫ (colimit.cocone (F ⋙ ev T (n + 1))).ι⟩
 
+/-- The structure maps of the degreewise colimit are compatible with the colimit inclusions. -/
 lemma ι_colimitSpectrum_σ (n : ℕ) (j : J) :
     T.map (colimit.ι (F ⋙ ev T n) j) ≫ (colimitSpectrum F).σ n =
       (F.obj j).σ n ≫ colimit.ι (F ⋙ ev T (n + 1)) j :=
@@ -148,9 +153,11 @@ noncomputable def isColimitColimitCocone : IsColimit (colimitCocone F) where
     exact (congrArg (fun f ↦ Hom.app f n) (h j)).trans
       (colimit.ι_desc (F := F ⋙ ev T n) ((ev T n).mapCocone s) j).symm
 
+/-- Sequential spectra have colimits of shape `J`, computed degreewise. -/
 instance : HasColimitsOfShape J (SequentialSpectrum T) :=
   ⟨fun F ↦ ⟨⟨⟨_, isColimitColimitCocone F⟩⟩⟩⟩
 
+/-- Evaluation in degree `n` preserves colimits of shape `J`. -/
 instance (n : ℕ) : PreservesColimitsOfShape J (ev T n) := ⟨fun {F} ↦
   preservesColimit_of_preserves_colimit_cocone (isColimitColimitCocone F)
     (colimit.isColimit (F ⋙ ev T n))⟩
@@ -235,6 +242,8 @@ def freeHomEquiv : (n : ℕ) → (X : C) → (E : SequentialSpectrum T) →
   | 0, X, E => suspensionHomEquiv X E
   | n + 1, X, E => (delayHomEquiv hZ hTZ _ _).trans (freeHomEquiv n X (shift.obj E))
 
+/-- The bijection between maps out of the free spectrum on `X` in degree `n` and maps `X ⟶ E.obj n`
+is natural in the spectrum `E`. -/
 lemma freeHomEquiv_comp : ∀ (n : ℕ) (X : C) {E E' : SequentialSpectrum T}
     (f : free hTZ n X ⟶ E) (g : E ⟶ E'),
     freeHomEquiv hZ hTZ n X E' (f ≫ g) = freeHomEquiv hZ hTZ n X E f ≫ g.app n

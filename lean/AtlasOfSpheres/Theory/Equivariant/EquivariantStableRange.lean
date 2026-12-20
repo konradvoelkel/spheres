@@ -45,11 +45,14 @@ structure C2SuspensionClosed (R : ℕ → ℕ → ℕ → ℕ → Prop) : Prop w
   /-- Closed under the sign suspension. -/
   sign : ∀ {p q a b : ℕ}, R p q a b → R (p + 1) (q + 1) (a + 1) (b + 1)
 
+/-- A set of indices `R` is invariant under equalities of the four indices. -/
 theorem c2Range_congr {R : ℕ → ℕ → ℕ → ℕ → Prop} {p q a b p' q' a' b' : ℕ} (hp : p = p')
     (hq : q = q') (ha : a = a') (hb : b = b') (h : R p q a b) : R p' q' a' b' := by
   subst hp hq ha hb
   exact h
 
+/-- If `R` is closed under both suspensions and holds at the `n`-th term of the stabilizing
+sequence, it holds at every later term. -/
 theorem C2SuspensionClosed.term {R : ℕ → ℕ → ℕ → ℕ → Prop} (hR : C2SuspensionClosed R)
     {P Q A B n j : ℕ} (hnj : n ≤ j) (h : R (P + 2 * n) (Q + n) (A + 2 * n) (B + n)) :
     R (P + 2 * j) (Q + j) (A + 2 * j) (B + j) := by
@@ -62,6 +65,7 @@ theorem C2SuspensionClosed.term {R : ℕ → ℕ → ℕ → ℕ → Prop} (hR :
 def C2StableRange (p q a b : ℕ) : Prop :=
   a + 2 ≤ 2 * p ∧ a + 2 * q + 2 ≤ 2 * p + b ∧ a + 2 ≤ p + b
 
+/-- The stable range is closed under both suspensions. -/
 theorem c2StableRange_closed : C2SuspensionClosed C2StableRange where
   succ h := by unfold C2StableRange at *; omega
   sign h := by unfold C2StableRange at *; omega
@@ -71,6 +75,7 @@ theorem c2StableRange_closed : C2SuspensionClosed C2StableRange where
 def C2EdgeRange (p q a b : ℕ) : Prop :=
   a + 1 ≤ 2 * p ∧ a + 2 * q + 1 ≤ 2 * p + b ∧ a + 1 ≤ p + b
 
+/-- The edge of the stable range is closed under both suspensions. -/
 theorem c2EdgeRange_closed : C2SuspensionClosed C2EdgeRange where
   succ h := by unfold C2EdgeRange at *; omega
   sign h := by unfold C2EdgeRange at *; omega
@@ -85,23 +90,28 @@ theorem C2EdgeRange.rho {P Q A B n : ℕ} (h : C2EdgeRange (P + 2 * n) (Q + n) (
 def C2FixedRange (p q a b : ℕ) : Prop :=
   a < p ∧ a + 2 * q + 2 ≤ 2 * p + b
 
+/-- The range where the fixed points decide is closed under both suspensions. -/
 theorem c2FixedRange_closed : C2SuspensionClosed C2FixedRange where
   succ h := by unfold C2FixedRange at *; omega
   sign h := by unfold C2FixedRange at *; omega
 
 /-! ## Casts -/
 
+/-- The cast `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a',b'}(S^{p',q'})` along equalities of the indices is
+bijective. -/
 theorem C2Pi.cast_bijective {p q a b p' q' a' b' : ℕ} (hp : p = p') (hq : q = q') (ha : a = a')
     (hb : b = b') : Function.Bijective (C2Pi.cast hp hq ha hb) := by
   subst hp hq ha hb
   exact Function.bijective_id
 
+/-- The cast homomorphism along equalities of the indices is bijective. -/
 theorem C2Pi.castHom_bijective {p q a b p' q' a' b' : ℕ} [NeZero (a - b)] [NeZero (a' - b')]
     (hp : p = p') (hq : q = q') (ha : a = a') (hb : b = b') :
     Function.Bijective (C2Pi.castHom hp hq ha hb) := by
   subst hp hq ha hb
   exact Function.bijective_id
 
+/-- The cast `π_i(Sⁿ) → π_{i'}(S^{n'})` along equalities of the indices is bijective. -/
 theorem SpherePi.cast_bijective {n n' i i' : ℕ} (hn : n = n') (hi : i = i') :
     Function.Bijective (SpherePi.cast hn hi) := by
   subst hn hi
@@ -123,6 +133,7 @@ namespace C2SuspensionsBijectiveOn
 variable {R : ℕ → ℕ → ℕ → ℕ → Prop} (H : C2SuspensionsBijectiveOn R) (hR : C2SuspensionClosed R)
 include H hR
 
+/-- Iterated trivial suspensions are bijective on `R`, and stay in `R`. -/
 theorem suspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : R p q a b)
     (k : ℕ) : Function.Bijective (c2SuspensionIter p q a b hq hb k) ∧ R (p + k) q (a + k) b := by
   induction k with
@@ -130,6 +141,7 @@ theorem suspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : R p q 
   | succ k ih =>
     exact ⟨(H.trivial (p + k) q (a + k) b (by omega) (by omega) ih.2).comp ih.1, hR.succ ih.2⟩
 
+/-- Iterated sign suspensions are bijective on `R`, and stay in `R`. -/
 theorem signSuspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : R p q a b)
     (l : ℕ) : Function.Bijective (c2SignSuspensionIter p q a b l) ∧
       R (p + l) (q + l) (a + l) (b + l) := by
@@ -256,6 +268,7 @@ namespace C2SuspensionsSurjective
 variable (H' : C2SuspensionsSurjective)
 include H'
 
+/-- Iterated trivial suspensions are surjective at the edge, and stay at the edge. -/
 theorem suspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : C2EdgeRange p q a b)
     (k : ℕ) : Function.Surjective (c2SuspensionIter p q a b hq hb k) ∧
       C2EdgeRange (p + k) q (a + k) b := by
@@ -265,6 +278,7 @@ theorem suspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : C2Edge
     exact ⟨(H'.trivial (p + k) q (a + k) b (by omega) (by omega) ih.2).comp ih.1,
       c2EdgeRange_closed.succ ih.2⟩
 
+/-- Iterated sign suspensions are surjective at the edge, and stay at the edge. -/
 theorem signSuspensionIter {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h : C2EdgeRange p q a b)
     (l : ℕ) : Function.Surjective (c2SignSuspensionIter p q a b l) ∧
       C2EdgeRange (p + l) (q + l) (a + l) (b + l) := by

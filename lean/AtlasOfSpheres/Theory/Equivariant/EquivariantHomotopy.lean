@@ -205,6 +205,7 @@ def extLoop (γ : GenLoop N M m₀) : GenLoop (N ⊕ K) M' m₀' :=
       · rw [hκ _ ⟨j, hk⟩]
         exact hμ₁ _⟩
 
+/-- The exterior product of `γ` with `κ` at `(t, s)` is `μ (κ s, γ t)`. -/
 theorem extLoop_apply (γ : GenLoop N M m₀) (t : I^(N ⊕ K)) :
     extLoop μ hμ₁ hμ₂ κ hκ γ t = μ (κ fun j => t (Sum.inr j), γ fun i => t (Sum.inl i)) :=
   rfl
@@ -238,6 +239,8 @@ theorem extLoop_homotopic {γ γ' : GenLoop N M m₀} (h : GenLoop.Homotopic γ 
       rfl
     · rw [hκ _ ⟨j, hk⟩, hμ₁, hμ₁]
 
+/-- Updating the coordinate `inl i` of a point of `I^(N ⊕ K)` and restricting to the `N` part is
+updating the coordinate `i` of the restriction. -/
 private theorem update_inl_comp_inl [DecidableEq N] [DecidableEq K] (t : I^(N ⊕ K)) (i : N)
     (v : I) :
     (fun k => Function.update t (Sum.inl i) v (Sum.inl k)) =
@@ -248,6 +251,7 @@ private theorem update_inl_comp_inl [DecidableEq N] [DecidableEq K] (t : I^(N �
     simp
   · simp [hk]
 
+/-- Updating a coordinate `inl i` of a point of `I^(N ⊕ K)` does not change its `K` part. -/
 private theorem update_inl_comp_inr [DecidableEq N] [DecidableEq K] (t : I^(N ⊕ K)) (i : N)
     (v : I) :
     (fun j => Function.update t (Sum.inl i) v (Sum.inr j)) = fun j => t (Sum.inr j) := by
@@ -272,6 +276,7 @@ theorem extLoop_transAt [DecidableEq N] [DecidableEq K] (i : N) (γ δ : GenLoop
 noncomputable def extProd : HomotopyGroup N M m₀ → HomotopyGroup (N ⊕ K) M' m₀' :=
   Quotient.map (extLoop μ hμ₁ hμ₂ κ hκ) fun _ _ h => extLoop_homotopic μ hμ₁ hμ₂ κ hκ h
 
+/-- The exterior product of a class is the class of the exterior product of a representative. -/
 theorem extProd_mk (γ : GenLoop N M m₀) :
     extProd μ hμ₁ hμ₂ κ hκ (⟦γ⟧ : HomotopyGroup N M m₀) = ⟦extLoop μ hμ₁ hμ₂ κ hκ γ⟧ :=
   rfl
@@ -287,6 +292,7 @@ noncomputable def extProdHom [DecidableEq N] [DecidableEq K] [Nonempty N] :
     exact congrArg (fun γ => (⟦γ⟧ : HomotopyGroup (N ⊕ K) M' m₀'))
       (extLoop_transAt μ hμ₁ hμ₂ κ hκ _ δ γ)
 
+/-- The homomorphism `extProdHom` has the exterior product `extProd` as underlying map. -/
 theorem coe_extHom [DecidableEq N] [DecidableEq K] [Nonempty N] :
     ⇑(extProdHom (N := N) μ hμ₁ hμ₂ κ hκ) = extProd μ hμ₁ hμ₂ κ hκ :=
   rfl
@@ -314,6 +320,7 @@ the action. It is the exterior product of `γ` with `κ` along evaluation. -/
 def underlyingLoop (γ : EquivLoop G Y X y₀ x₀ N hx₀) : GenLoop (N ⊕ M) X x₀ :=
   extLoop (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ γ
 
+/-- The underlying loop at `(t, s)` is `γ t (κ s)`. -/
 @[simp]
 theorem underlyingLoop_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^(N ⊕ M)) :
     underlyingLoop κ hκ γ t = (γ.1 fun i => t (Sum.inl i)).1 (κ fun j => t (Sum.inr j)) :=
@@ -324,6 +331,7 @@ noncomputable def underlying :
     EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ → HomotopyGroup (N ⊕ M) X x₀ :=
   extProd (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ
 
+/-- The underlying map of a class is the class of the underlying loop of a representative. -/
 theorem underlying_mk (γ : EquivLoop G Y X y₀ x₀ N hx₀) :
     underlying κ hκ (⟦γ⟧ : EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀) =
       ⟦underlyingLoop κ hκ γ⟧ :=
@@ -334,6 +342,7 @@ noncomputable def underlyingHom [DecidableEq N] [DecidableEq M] [Nonempty N] :
     EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ →* HomotopyGroup (N ⊕ M) X x₀ :=
   extProdHom (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ
 
+/-- The homomorphism `underlyingHom` has the underlying map `underlying` as underlying function. -/
 theorem coe_underlyingHom [DecidableEq N] [DecidableEq M] [Nonempty N] :
     ⇑(underlyingHom (hx₀ := hx₀) (N := N) κ hκ) = underlying κ hκ :=
   rfl
@@ -375,6 +384,7 @@ theorem c2PiEquivClasses_symm_mul (p q a b : ℕ) [NeZero (a - b)] (i : Fin (a -
 noncomputable def repCube (b : ℕ) : C(I^(Fin b), RepSphere 0 b) :=
   (RepSphere.underlyingHomeomorph 0 b).symm.toContinuousMap.comp (TauCeti.cubeToSphere b)
 
+/-- The cube map `Iᵇ → S^{bσ}` sends the boundary to the base point. -/
 theorem repCube_boundary (b : ℕ) (s : I^(Fin b)) (hs : s ∈ Cube.boundary (Fin b)) :
     repCube b s = RepSphere.pt 0 b := by
   change (RepSphere.underlyingHomeomorph 0 b).symm (TauCeti.cubeToSphere b s) = _
@@ -387,6 +397,7 @@ noncomputable def c2UnderlyingHomeomorph (p q : ℕ) (hq : q ≤ p) :
     RepSphere (p - q) q ≃ₜ Sphere p :=
   (RepSphere.underlyingHomeomorph (p - q) q).trans (sphereCongr (Nat.add_sub_of_le hq))
 
+/-- The homeomorphism `S^{p,q} ≅ Sᵖ` is based. -/
 theorem c2UnderlyingHomeomorph_pt (p q : ℕ) (hq : q ≤ p) :
     c2UnderlyingHomeomorph p q hq (RepSphere.pt (p - q) q) = Sphere.pt p := by
   rw [c2UnderlyingHomeomorph, Homeomorph.trans_apply, RepSphere.underlyingHomeomorph_pt,
@@ -415,6 +426,8 @@ noncomputable def c2UnderlyingHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) 
     ((HomotopyGroup.congrMulEquiv (c2UnderlyingIndex a b hb)).toMonoidHom.comp
       (underlyingHom (repCube b) (repCube_boundary b)))
 
+/-- The homomorphism `c2UnderlyingHom` has the underlying map `c2Underlying` as underlying
+function. -/
 theorem coe_c2UnderlyingHom (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero (a - b)]
     [NeZero a] : ⇑(c2UnderlyingHom p q a b hq hb) = c2Underlying p q a b hq hb :=
   rfl

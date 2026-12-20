@@ -31,10 +31,13 @@ def cubeEval : (w : ℕ) → (K : EqSpace.{u}) → C((Fin w → I) × ((loops ε
           continuous_subtypeVal.comp ((ContinuousMap.continuous _).comp (by fun_prop))
         exact h.eval (by fun_prop)⟩
 
+/-- Evaluating a `(w + 1)`-fold iterated loop at a cube point evaluates the last coordinate on the
+loop built from the first `w` coordinates. -/
 lemma cubeEval_succ (w : ℕ) (K : EqSpace.{u}) (s : Fin (w + 1) → I)
     (p : ((loops ε)^[w + 1] K).X) : cubeEval ε (w + 1) K (s, p) =
       loops.path (cubeEval ε w (K.loops ε) (fun i ↦ s i.castSucc, p)) (s (Fin.last w)) := rfl
 
+/-- Evaluation at a point of the boundary of the cube gives the base point. -/
 lemma cubeEval_boundary (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I)
     (hs : s ∈ Cube.boundary (Fin w)) (p : ((loops ε)^[w] K).X) :
     cubeEval ε w K (s, p) = K.pt := by
@@ -52,6 +55,7 @@ lemma cubeEval_boundary (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I)
       exact congrArg (fun p ↦ loops.path p (s (Fin.last w)))
         (ih (K.loops ε) (fun i ↦ s i.castSucc) ⟨i, hi⟩ p)
 
+/-- Evaluating the base point of the iterated loop space gives the base point. -/
 lemma cubeEval_pt (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) :
     cubeEval ε w K (s, ((loops ε)^[w] K).pt) = K.pt := by
   induction w generalizing K with
@@ -60,6 +64,8 @@ lemma cubeEval_pt (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) :
     rw [cubeEval_succ]
     exact congrArg (fun p ↦ loops.path p (s (Fin.last w))) (ih (K.loops ε) _)
 
+/-- Evaluation intertwines the involution on the iterated loop space with the involution on `K`,
+reflecting the cube coordinates. -/
 lemma cubeEval_act (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) (p : ((loops ε)^[w] K).X) :
     cubeEval ε w K (s, ((loops ε)^[w] K).act p) =
       K.act (cubeEval ε w K (fun i ↦ flip ε (s i), p)) := by
@@ -75,14 +81,19 @@ def sphereEval (w : ℕ) (K : EqSpace.{u}) : C(RepSphere 0 w × ((loops ε)^[w] 
   ⟨fun q ↦ descendFun K.pt (cubeEval ε w K) q.1 q.2,
     continuous_descendFun K.pt (cubeEval ε w K) (cubeEval_boundary ε w K)⟩
 
+/-- On the image of a cube point in the representation sphere, `sphereEval` agrees with
+`cubeEval`. -/
 lemma sphereEval_repCube (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) (p : ((loops ε)^[w] K).X) :
     sphereEval ε w K (repCube w s, p) = cubeEval ε w K (s, p) :=
   descendFun_repCube K.pt (cubeEval ε w K) (cubeEval_boundary ε w K) s p
 
+/-- Evaluating at the base point of the sphere gives the base point. -/
 lemma sphereEval_pt_left (w : ℕ) (K : EqSpace.{u}) (p : ((loops ε)^[w] K).X) :
     sphereEval ε w K (RepSphere.pt 0 w, p) = K.pt :=
   descendFun_pt K.pt (cubeEval ε w K) p
 
+/-- Evaluating the base point of the iterated loop space at any point of the sphere gives the base
+point. -/
 lemma sphereEval_pt_right (w : ℕ) (K : EqSpace.{u}) (y : RepSphere 0 w) :
     sphereEval ε w K (y, ((loops ε)^[w] K).pt) = K.pt := by
   by_cases hy : y = RepSphere.pt 0 w
@@ -132,6 +143,8 @@ def toBased (w m n : ℕ) : C({p : ((loops true)^[w] (rep true m n)).X // ((loop
     exact (sphereEval true w (rep true m n)).continuous.comp
       (continuous_snd.prodMk (continuous_subtypeVal.comp continuous_fst))
 
+/-- The base point of the iterated loop space of the representation sphere corresponds to the
+constant based map. -/
 lemma toBased_pt (w m n : ℕ) : toBased w m n ⟨((loops true)^[w] (rep true m n)).pt,
     ((loops true)^[w] (rep true m n)).act_pt⟩ =
       BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints :=

@@ -39,9 +39,11 @@ theorem toCube_zero_apply (x : RepSphere 0 (0 + 1)) :
   rw [this, diskCoord, Fin.snoc_last]
   rfl
 
+/-- The base point of `S^σ` has cube coordinate `1`. -/
 theorem toCube_pt : (toCube (pt 0 (0 + 1)) : I^(Fin (0 + 1))) 0 = 1 :=
   Subtype.ext ((toCube_zero_apply _).trans (by rw [trivCoord_pt]; norm_num))
 
+/-- The south pole of `S^σ` has cube coordinate `0`. -/
 theorem toCube_southPole : (toCube (southPole 0 (0 + 1)) : I^(Fin (0 + 1))) 0 = 0 :=
   Subtype.ext ((toCube_zero_apply _).trans (by simp [trivCoord, southPole]))
 
