@@ -121,6 +121,16 @@ Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apa
   `ClassicalGroupsValues`, are `Foundations/DivisionAlgebraMatrices.lean`. **The folders of `Theory/` now import each other without a
   cycle** (checked by a script on the import graph).
 
+**Next (2026-12-20):**
+- **S0 phase 2**, lane U, on the trunk after S1: convert `Theory/Equivariant/` and the files it imports from outside (about 12, among them
+  `AtlasOfSpheres/TauCeti.lean`) to modules; measure `@[expose]`, the rebuilds inside the spike (a changed proof in `Equivariant.lean`),
+  the build time; the generated files stay non-modules (they rebuild, as lane U's reading of Lake shows); a recommendation for decisions
+  2 and 3.
+- **S3 part one**, lane K: the common layer of `SH(S)` and `SH(C₂)` once, in `ForMathlib/` (superstructure plan §4.2, rows 1–3 and 9: `SH`,
+  `toSH`, `stablePi`, the sphere, the cylinder and `toSH_map_eq`, the completion), both atlases its instances, library namespaces
+  (decision 3 of R4), old names as deprecated aliases where used. Stop there; part two (maps of homotopy data, `η` on them) is the next
+  sub-milestone, after Konrad has seen part one.
+
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
 Konrad asked on 2026-12-18 for a plan in work packages that are mostly independent, so that several sessions can work at once; for the
