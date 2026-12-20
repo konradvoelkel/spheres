@@ -50,6 +50,7 @@ files with nothing to offer are listed at the end, with the duplicates of librar
 
 | File | What | Counterpart |
 |---|---|---|
+| `Algebra/Homology/SpectralSequence/TwoRowsApart.lean` | the exact sequence of a converging spectral sequence with two nonzero rows `d` apart, and its splice (C3.1, the algebra of the Gysin sequence) | generalises TauCeti's `TwoRows.lean` (adjacent rows); a candidate beside it |
 | `AlgebraicTopology/KanComplex/GroupOne.lean` | the class of the constant simplex is the unit of the group `π (n + 1) X x` | missing in TauCeti: its group structure is not exposed and no lemma compares the two elements `1` |
 | `AlgebraicTopology/KanComplex/Commutative.lean` | `π_n` of a Kan complex is commutative for `n ≥ 2` | none |
 | `AlgebraicTopology/KanComplex/Fibration.lean` | the connecting map is natural, and bijective for a total space with trivial homotopy groups; base change | none. The degree-0 complement belongs here: `δ` from `π_1` of the base to `π_0` of the fibre is bijective when the total space has trivial `π_0` and `π_1` (`KanDegreeZero.δ_zero_injective`, `δ_zero_surjective`, `δEquivZero`, `subsingleton_π_zero_of_rlp` in `Theory/Motivic/PointedLoopsZero.lean`, to move first); TauCeti's `HomotopySequence.lean` defines `δ` there without it |
