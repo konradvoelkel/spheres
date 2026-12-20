@@ -46,6 +46,7 @@ abbrev OrbitCategory.orbit (H : Subgroup G) : Action (Type u) G := Action.ofMulA
 `G ⧸ H`, and the morphisms are the maps of `G`-sets. -/
 def OrbitCategory : Type u := InducedCategory (Action (Type u) G) (OrbitCategory.orbit G)
 
+/-- The orbit category is a category. -/
 instance : Category.{u} (OrbitCategory G) :=
   inferInstanceAs (Category (InducedCategory (Action (Type u) G) (OrbitCategory.orbit G)))
 
@@ -62,8 +63,10 @@ def toAction : OrbitCategory G ⥤ Action (Type u) G :=
 def fullyFaithfulToAction : (toAction G).FullyFaithful :=
   fullyFaithfulInducedFunctor _
 
+/-- The functor from the orbit category to `G`-sets is full. -/
 instance : (toAction G).Full := (fullyFaithfulToAction G).full
 
+/-- The functor from the orbit category to `G`-sets is faithful. -/
 instance : (toAction G).Faithful := (fullyFaithfulToAction G).faithful
 
 end OrbitCategory

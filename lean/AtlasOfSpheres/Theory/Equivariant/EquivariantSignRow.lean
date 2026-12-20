@@ -41,12 +41,15 @@ open scoped unitInterval Topology.Homotopy
 
 namespace AtlasOfSpheres
 
+/-- `sphereCongr` does not change the coordinates of a point. -/
 theorem sphereCongr_apply_coord {n n' : ℕ} (h : n = n') (x : Sphere n) (k : Fin (n' + 1)) :
     (sphereCongr h x : EuclideanSpace ℝ (Fin (n' + 1))) k =
       (x : EuclideanSpace ℝ (Fin (n + 1))) (Fin.cast (by omega) k) := by
   subst h
   rfl
 
+/-- The coordinates of a point of the underlying sphere are those of the point of the representation
+sphere, reindexed by `finSumFinEquiv`. -/
 theorem underlyingHomeomorph_apply_coord (m n : ℕ) (x : RepSphere m n) (k : Fin (n + (m + 1))) :
     (RepSphere.underlyingHomeomorph m n x : EuclideanSpace ℝ (Fin (n + m + 1))) k =
       (RepSphere.toSphere x : RepSpace m n) (finSumFinEquiv.symm k) := by
@@ -98,6 +101,8 @@ theorem det_flipFirst : LinearMap.det (flipFirst n).toLinearEquiv.toLinearMap = 
 
 end Flip
 
+/-- The action of `-1` on `S^{(p-1) + σ}` corresponds on the underlying sphere to the coordinate
+reflection `flipFirst p`. -/
 theorem c2Underlying_smul (p : ℕ) (hp : 1 ≤ p) (x : RepSphere (p - 1) 1) :
     c2UnderlyingHomeomorph p 1 hp ((-1 : C₂) • x) =
       (flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p 1 hp x) := by

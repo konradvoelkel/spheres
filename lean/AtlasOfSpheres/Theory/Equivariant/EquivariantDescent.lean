@@ -42,6 +42,7 @@ namespace Involution
 
 variable (i : Involution U p)
 
+/-- The involution preserves `U` in both directions. -/
 lemma mem_iff (x : X) : i.onX x ∈ U ↔ x ∈ U :=
   ⟨fun h ↦ i.onX_onX x ▸ i.mem _ h, i.mem x⟩
 
@@ -66,10 +67,14 @@ def actFun : DoubleCyl U p → DoubleCyl U p :=
 def act : C(DoubleCyl U p, DoubleCyl U p) :=
   ⟨i.actFun, continuous_quot_lift _ (continuous_quot_mk.comp (by fun_prop))⟩
 
+/-- The involution acts on the `U` part of the cylinder by `onU`. -/
 @[simp] lemma act_left (u : U) : i.act (left u) = left (i.onU u) := rfl
+/-- The involution acts on the cylinder part by `onW`, keeping the cylinder coordinate. -/
 @[simp] lemma act_cyl (w : {v // p v ∈ U}) (t : I) : i.act (cyl w t) = cyl (i.onW w) t := rfl
+/-- The involution acts on the `V` part of the cylinder by `onV`. -/
 @[simp] lemma act_right (v : V) : i.act (right v) = right (i.onV v) := rfl
 
+/-- The projection of the cylinder to the base commutes with the involution. -/
 lemma proj_act (q : DoubleCyl U p) : proj (i.act q) = i.onX (proj q) := by
   obtain ⟨u | w | v⟩ := q
   exacts [rfl, i.p_onV _, i.p_onV _]
@@ -92,6 +97,7 @@ variable {D i} (h : D.IsEquivariant i)
 
 include h
 
+/-- The map `down` commutes with the involution. -/
 lemma down_act (u : U) (k : I) : D.down (i.onU u, k) = i.act (D.down (u, k)) := by
   by_cases hO : (u : X) ∈ D.O
   · have hO' : (i.onU u : X) ∈ D.O := (h.mem_O u).2 hO
@@ -103,6 +109,7 @@ lemma down_act (u : U) (k : I) : D.down (i.onU u, k) = i.act (D.down (u, k)) := 
   · have hO' : (i.onU u : X) ∉ D.O := fun h' ↦ hO ((h.mem_O u).1 h')
     rw [down, down, dite_eq_right hO, dite_eq_right hO', Involution.act_left]
 
+/-- The homotopy inverse `inv` of the projection commutes with the involution. -/
 lemma inv_act (x : X) : D.inv (i.onX x) = i.act (D.inv x) := by
   by_cases hU : x ∈ U
   · rw [D.inv_of_mem hU, D.inv_of_mem (i.mem x hU), ← h.down_act]
@@ -110,6 +117,7 @@ lemma inv_act (x : X) : D.inv (i.onX x) = i.act (D.inv x) := by
   · rw [D.inv_of_notMem hU, D.inv_of_notMem (fun h' ↦ hU ((i.mem_iff x).1 h')),
       h.s_onX x (D.N_subset (D.compl_subset hU)), Involution.act_right]
 
+/-- The involution of `V` preserves the sheet of the section. -/
 lemma mem_sheet (v : V) : i.onV v ∈ D.sheet ↔ v ∈ D.sheet := by
   change p (i.onV v) ∈ D.O ∧ D.s (p (i.onV v)) = i.onV v ↔ p v ∈ D.O ∧ D.s (p v) = v
   rw [i.p_onV, h.mem_O]
@@ -117,6 +125,7 @@ lemma mem_sheet (v : V) : i.onV v ∈ D.sheet ↔ v ∈ D.sheet := by
   rw [h.s_onX _ hO]
   exact ⟨fun h' ↦ by rw [← i.onV_onV (D.s (p v)), h', i.onV_onV], congrArg i.onV⟩
 
+/-- The map `off` commutes with the involution. -/
 lemma off_act (w : {v // p v ∈ U}) (t τ : I) :
     D.off ((i.onW w, t), τ) = i.act (D.off ((w, t), τ)) := by
   by_cases hτ : (τ : ℝ) ≤ 1 / 2
@@ -125,6 +134,7 @@ lemma off_act (w : {v // p v ∈ U}) (t τ : I) :
     exact Subtype.ext (i.p_onV w)
   · rw [off, off, ite_eq_right hτ, ite_eq_right hτ, Involution.act_cyl]
 
+/-- The map `mid` commutes with the involution. -/
 lemma mid_act (w : {v // p v ∈ U}) (t τ : I) :
     D.mid ((i.onW w, t), τ) = i.act (D.mid ((w, t), τ)) := by
   by_cases hs : (w : V) ∈ D.sheet
@@ -135,6 +145,7 @@ lemma mid_act (w : {v // p v ∈ U}) (t τ : I) :
   · have hs' : (i.onW w : V) ∉ D.sheet := fun h' ↦ hs ((h.mem_sheet w).1 h')
     rw [mid, mid, ite_eq_right hs, ite_eq_right hs', h.off_act]
 
+/-- The map `top` commutes with the involution. -/
 lemma top_act (v : V) (τ : I) : D.top (i.onV v, τ) = i.act (D.top (v, τ)) := by
   by_cases hU : p v ∈ U
   · have hU' : p (i.onV v) ∈ U := by rw [i.p_onV]; exact i.mem _ hU
@@ -143,6 +154,7 @@ lemma top_act (v : V) (τ : I) : D.top (i.onV v, τ) = i.act (D.top (v, τ)) := 
   · have hU' : p (i.onV v) ∉ U := fun h' ↦ hU (by rwa [i.p_onV, i.mem_iff] at h')
     rw [D.top_of_notMem hU, D.top_of_notMem hU', Involution.act_right]
 
+/-- The homotopy `homotopyFun` is equivariant: it commutes with the involution at every time. -/
 lemma homotopyFun_act (q : DoubleCyl U p) (τ : I) :
     D.homotopyFun (i.act q, τ) = i.act (D.homotopyFun (q, τ)) := by
   obtain ⟨u | w | v⟩ := q

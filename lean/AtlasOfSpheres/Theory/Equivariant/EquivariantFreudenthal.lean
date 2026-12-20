@@ -67,6 +67,7 @@ abbrev TrivLoops : Type :=
 def trivLoopMap : C(RepSphere (p - q) q, TrivLoops p q) :=
   loopMap (trivSmash p q hq) (isSmash_trivSmash p q hq).apply_right circleCube circleCube_boundary
 
+/-- `trivLoopMap` is a based equivariant map. -/
 theorem isBasedEquivariant_trivLoopMap :
     IsBasedEquivariant (trivLoopMap p q hq) (pt (p - q) q) (FixedLoops.const _ (Fin 1)) where
   base := loopMap_basepoint _ _ _ _ (isSmash_trivSmash p q hq).apply_left
@@ -87,6 +88,7 @@ def trivLoopMaps (b : ℕ) :
       (fun u z ↦ smul_eq_self u z) f) circleCube
     circleCube_boundary
 
+/-- `trivLoopMaps` sends the constant map to the constant loop. -/
 theorem trivLoopMaps_const (b : ℕ) :
     trivLoopMaps p q hq b (BasedEquivariantMaps.const pt_mem_fixedPoints) = GenLoop.const :=
   loopMap_basepoint _ _ _ _ fun z ↦

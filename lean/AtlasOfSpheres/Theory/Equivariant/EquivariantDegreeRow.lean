@@ -70,6 +70,7 @@ variable (p q : ℕ) (hq : q ≤ p)
 def idCube (t : Fin (p - q) ⊕ Fin q → I) : RepSphere (p - q) q :=
   cubeSmashMap (p - q) q (fun i ↦ t (Sum.inl i), repCube q fun j ↦ t (Sum.inr j))
 
+/-- The cube map `idCube` is continuous. -/
 lemma continuous_idCube : Continuous (idCube p q) :=
   (cubeSmashMap (p - q) q).continuous.comp
     ((continuous_pi fun i ↦ (continuous_apply (Sum.inl i))).prodMk
@@ -79,10 +80,13 @@ lemma continuous_idCube : Continuous (idCube p q) :=
 def idSphereCube (t : Fin p → I) : Sphere p :=
   c2UnderlyingHomeomorph p q hq (idCube p q fun k ↦ t (c2UnderlyingIndex p q hq k))
 
+/-- The map `idSphereCube : I^p → Sᵖ` is continuous. -/
 lemma continuous_idSphereCube : Continuous (idSphereCube p q hq) :=
   (c2UnderlyingHomeomorph p q hq).continuous.comp ((continuous_idCube p q).comp
     (continuous_pi fun k ↦ continuous_apply _))
 
+/-- A point of the cube `I^p` lies on the boundary exactly when its first `p - q` or its last `q`
+coordinates (under the reindexing `c2UnderlyingIndex`) lie on the boundary of the smaller cube. -/
 lemma mem_boundary_iff_idx (t : Fin p → I) :
     t ∈ Cube.boundary (Fin p) ↔
       (fun i : Fin (p - q) ↦ t (c2UnderlyingIndex p q hq (Sum.inl i))) ∈ Cube.boundary (Fin (p - q)) ∨
@@ -97,12 +101,15 @@ lemma mem_boundary_iff_idx (t : Fin p → I) :
     · exact ⟨_, hi⟩
     · exact ⟨_, hj⟩
 
+/-- `idSphereCube` sends a point of the cube to the base point of `Sᵖ` exactly when the point lies
+on the boundary of the cube. -/
 lemma idSphereCube_eq_pt_iff (t : Fin p → I) :
     idSphereCube p q hq t = Sphere.pt p ↔ t ∈ Cube.boundary (Fin p) := by
   rw [mem_boundary_iff_idx p q hq, ← c2UnderlyingHomeomorph_pt p q hq,
     idSphereCube, (c2UnderlyingHomeomorph p q hq).injective.eq_iff, idCube,
     (isSmashMap_cubeSmashMap (p - q) q).eq_basepoint_iff, repCube_eq_pt_iff]
 
+/-- `idSphereCube` is injective away from the preimage of the base point. -/
 lemma idSphereCube_injOn (t t' : Fin p → I) (h : idSphereCube p q hq t = idSphereCube p q hq t')
     (hne : idSphereCube p q hq t ≠ Sphere.pt p) : t = t' := by
   have hΨ := isSmashMap_cubeSmashMap (p - q) q
@@ -126,6 +133,7 @@ lemma idSphereCube_injOn (t t' : Fin p → I) (h : idSphereCube p q hq t = idSph
   · exact congrFun hN i
   · exact congrFun hM j
 
+/-- `idSphereCube : I^p → Sᵖ` is surjective when `p - q ≠ 0`. -/
 lemma idSphereCube_surjective [NeZero (p - q)] : Function.Surjective (idSphereCube p q hq) := by
   intro z
   have hΨ := isSmashMap_cubeSmashMap (p - q) q
@@ -151,6 +159,7 @@ def idLoop : EquivLoop C₂ (RepSphere 0 q) (RepSphere (p - q) q) (RepSphere.pt 
   (isSmashMap_cubeSmashMap (p - q) q).loopEquiv.symm
     ⟨ContinuousMap.id _, rfl, fun _ _ ↦ rfl⟩
 
+/-- The map underlying the loop `idLoop` is the identity of `S^{p,q}`. -/
 lemma loopEquiv_idLoop (x : RepSphere (p - q) q) :
     ((isSmashMap_cubeSmashMap (p - q) q).loopEquiv (idLoop p q)).1 x = x := by
   unfold idLoop
@@ -200,11 +209,13 @@ noncomputable def rhoMap (x : RepSphere (p - q) q) : RepSphere (p - q) q :=
   (c2UnderlyingHomeomorph p q hq).symm
     ((flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p q hq x))
 
+/-- The reflection `rhoMap` of `S^{p,q}` is continuous. -/
 lemma continuous_rhoMap : Continuous (rhoMap p q hq) :=
   (c2UnderlyingHomeomorph p q hq).symm.continuous.comp
     ((flipFirst p).toLinearIsometry.continuous_unitSphereMap.comp
       (c2UnderlyingHomeomorph p q hq).continuous)
 
+/-- Under the identification with `Sᵖ`, `rhoMap` is the reflection in the first coordinate. -/
 lemma c2UH_rhoMap (x : RepSphere (p - q) q) :
     c2UnderlyingHomeomorph p q hq (rhoMap p q hq x) =
       (flipFirst p).toLinearIsometry.unitSphereMap (c2UnderlyingHomeomorph p q hq x) :=
@@ -239,6 +250,7 @@ lemma c2UH_smul_coord (x : RepSphere (p - q) q) (k : Fin (p + 1)) :
 variable (hq1 : 1 ≤ q)
 include hq1
 
+/-- The reflection `rhoMap` commutes with the action of `C₂` (for `q ≥ 1`). -/
 lemma rhoMap_smul (x : RepSphere (p - q) q) :
     rhoMap p q hq ((-1 : C₂) • x) = (-1 : C₂) • rhoMap p q hq x := by
   apply (c2UnderlyingHomeomorph p q hq).injective
@@ -258,6 +270,7 @@ lemma rhoMap_smul (x : RepSphere (p - q) q) :
   · simp only [h0, ite_false]
     rw [c2UH_smul_coord]
 
+/-- The reflection `rhoMap` fixes every `C₂`-fixed point of `S^{p,q}`. -/
 lemma rhoMap_of_fixed (x : RepSphere (p - q) q) (hx : (-1 : C₂) • x = x) : rhoMap p q hq x = x := by
   apply (c2UnderlyingHomeomorph p q hq).injective
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
@@ -290,6 +303,7 @@ noncomputable def rhoMaps (b : ℕ) : C(SignMaps (RepSphere (p - q) q) (RepSpher
     ((ContinuousMap.continuous_postcomp ⟨rhoMap p q hq, continuous_rhoMap p q hq⟩).comp
       continuous_subtypeVal).subtype_mk _
 
+/-- Postcomposition with `ρ` sends the constant map to the constant map. -/
 lemma rhoMaps_const (b : ℕ) :
     rhoMaps p q hq hq1 b (BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints) =
       BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints :=
@@ -315,6 +329,7 @@ theorem c2FixedPointsHom_rhoHom (a : C2Pi p q p q) :
   exact rhoMap_of_fixed p q hq hq1 _ h.symm
 
 omit hq1 in
+/-- The reflection of `Sᵖ` in the first coordinate fixes the base point (for `p ≥ 1`). -/
 lemma flipFirst_pt (p : ℕ) (hp : 1 ≤ p) :
     (flipFirst p).toLinearIsometry.unitSphereMap (Sphere.pt p) = Sphere.pt p := by
   refine Subtype.ext (PiLp.ext fun k ↦ ?_)
@@ -350,10 +365,12 @@ end Reflection
 
 section Assembly
 
+/-- `π_k(S^k) ≅ ℤ` for `k ≥ 2`. -/
 theorem spherePi_self' (k : ℕ) [NeZero k] (hk : 2 ≤ k) : Nonempty (Additive (SpherePi k k) ≃+ ℤ) := by
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
   exact spherePi_self m
 
+/-- The reflection of `Sᵖ` in the first coordinate acts on `π_p(S^p)` (`p ≥ 2`) by inversion. -/
 theorem spherePi_flip_inv (p : ℕ) [NeZero p] (hp : 2 ≤ p) (a : SpherePi p p) :
     HomotopyGroup.map (⟨(flipFirst p).toLinearIsometry.unitSphereMap,
       (flipFirst p).toLinearIsometry.continuous_unitSphereMap⟩ : C(Sphere p, Sphere p))

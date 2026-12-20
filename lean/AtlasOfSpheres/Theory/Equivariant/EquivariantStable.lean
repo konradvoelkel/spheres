@@ -94,10 +94,13 @@ def c2StableStart (s w : ℤ) : ℕ × ℕ × ℕ × ℕ :=
   let N := (max (-w) (w - s + 2)).toNat
   (2 * N, N, (s + 2 * N).toNat, (w + N).toNat)
 
+/-- The starting term `[S^{a,b}, S^{p,q}]` of the stabilizing sequence has `q ≤ p`. -/
 theorem c2StableStart_le (s w : ℤ) : (c2StableStart s w).2.1 ≤ (c2StableStart s w).1 := by
   simp only [c2StableStart]
   omega
 
+/-- The starting term `[S^{a,b}, S^{p,q}]` of the stabilizing sequence has `b + 2 ≤ a`, so its
+homotopy groups are abelian. -/
 theorem c2StableStart_two_le (s w : ℤ) :
     (c2StableStart s w).2.2.2 + 2 ≤ (c2StableStart s w).2.2.1 := by
   simp only [c2StableStart]
@@ -152,6 +155,8 @@ noncomputable def c2SignSuspensionIter (p q a b : ℕ) :
 /-- The term of the sequence that `c2Stab` lands in: `n = p + q`. -/
 def c2StabIndex (p q : ℕ) : ℕ := p + q
 
+/-- The indices of the `n`-th term of the stable sequence, with `n = p + q`, satisfy the numerical
+relations needed to define `c2Stab`. -/
 theorem c2Stab_indices (p q a b : ℕ) (s w : ℤ) (hq : q ≤ p) (hs : (a : ℤ) - p = s)
     (hw : (b : ℤ) - q = w) :
     let n := c2StabIndex p q

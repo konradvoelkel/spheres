@@ -184,6 +184,8 @@ def signCubeSmash (b : ℕ) : C(I^(Fin (b + 1)), RepSphere 0 (b + 1)) :=
     ((map_continuous (repCube b)).comp (continuous_pi fun i => continuous_apply i.castSucc)).prodMk
       ((map_continuous (repCube 1)).comp (continuous_pi fun _ => continuous_apply _))⟩
 
+/-- The cube map of `S^{(b+1)σ}` is the smash of the cube map on the first `b` coordinates with the
+cube map on the last one. -/
 theorem signCubeSmash_apply (b : ℕ) (s : I^(Fin (b + 1))) :
     signCubeSmash b s =
       RepSphere.smash 0 b 0 1 (repCube b (Fin.init s), repCube 1 fun _ => s (Fin.last b)) :=
@@ -258,6 +260,7 @@ theorem underlyingLoop_homotopic (κ κ' : C(I^M, Y)) (hκ : ∀ s ∈ Cube.boun
 
 end Underlying
 
+/-- A permutation of coordinates fixes the base point of the sphere. -/
 theorem permSphere_pt {k : ℕ} (r : Fin k ≃ Fin k) : permSphere r (Sphere.pt k) = Sphere.pt k := by
   have h1 : (PSph.toSphere (Equiv.refl (Fin k))).symm (Sphere.pt k) = PSph.pole _ := by
     rw [Homeomorph.symm_apply_eq]
@@ -305,6 +308,8 @@ theorem signPerm_val (p q : ℕ) (hq : q ≤ p) (z : Fin (p + 1)) :
       omega
     · exact j.elim0
 
+/-- The underlying class of the sign suspension is the sphere suspension of the underlying class, up
+to the coordinate permutation `signPerm`. -/
 theorem c2Underlying_c2SignSuspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1) [NeZero b]
     [NeZero p] (x : C2Pi p q (m + 1) b) :
     c2Underlying (p + 1) (q + 1) (m + 1 + 1) (b + 1) (by omega) (by omega)
@@ -445,6 +450,8 @@ theorem stepIndex_triv (p q : ℕ) (hq : q ≤ p) :
     · obtain rfl : j = 0 := Subsingleton.elim _ _
       exact Fin.ext (by simp [RepSphere.smashIndex]; omega)
 
+/-- The underlying class of the trivial suspension is the sphere suspension of the underlying class,
+up to the rotation `trivRot`. -/
 theorem c2Underlying_c2Suspension (p q m b : ℕ) (hq : q ≤ p) (hb : b ≤ m + 1) [NeZero p]
     (x : C2Pi p q (m + 1) b) :
     HomotopyGroup.congrEquiv (trivRot (m + 1) b)

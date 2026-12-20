@@ -57,18 +57,24 @@ namespace EqMaps
 
 variable {α : H → C(A, A)} {β : H → C(B, B)} {γ : H → C(C, C)} {κ : H → C(K, K)}
 
+/-- The space of equivariant maps carries the compact-open topology. -/
 instance : TopologicalSpace (EqMaps α κ) := inferInstanceAs (TopologicalSpace (Subtype _))
 
+/-- An equivariant map is a function `A → K`. -/
 instance : FunLike (EqMaps α κ) A K where
   coe f := f.1
   coe_injective _ _ h := Subtype.ext (DFunLike.coe_injective h)
 
+/-- Equivariant maps with the same values are equal. -/
 @[ext] lemma ext {f g : EqMaps α κ} (h : ∀ a, f a = g a) : f = g := DFunLike.ext _ _ h
 
+/-- The inclusion of the equivariant maps into all continuous maps is continuous. -/
 lemma continuous_val : Continuous (Subtype.val : EqMaps α κ → C(A, K)) := continuous_subtypeVal
 
+/-- An equivariant map commutes with the self-maps. -/
 lemma apply_act (f : EqMaps α κ) (h : H) (a : A) : f (α h a) = κ h (f a) := f.2 h a
 
+/-- An equivariant map is continuous. -/
 @[fun_prop]
 protected lemma continuous (f : EqMaps α κ) : Continuous f := f.1.continuous
 
@@ -78,6 +84,7 @@ def precomp (φ : C(B, A)) (hφ : ∀ h b, φ (β h b) = α h (φ b)) : C(EqMaps
   continuous_toFun := Continuous.subtype_mk
     ((ContinuousMap.continuous_precomp φ).comp continuous_subtypeVal) _
 
+/-- The restriction of `f` along `φ` takes `b` to `f (φ b)`. -/
 @[simp] lemma precomp_apply (φ : C(B, A)) (hφ : ∀ h b, φ (β h b) = α h (φ b)) (f : EqMaps α κ)
     (b : B) : precomp φ hφ f b = f (φ b) := rfl
 
@@ -92,6 +99,8 @@ def precompHomotopy (Φ : C(I × B, A)) (hΦ : ∀ t h b, Φ (t, β h b) = α h 
       (continuous_comp_curry Φ).comp (continuous_subtypeVal.prodMap continuous_id)
     exact ContinuousMap.continuous_of_continuous_uncurry _ (h₂.subtype_mk _)
 
+/-- Along an equivariant homotopy `Φ`, the restriction of `f` at time `t` takes `b` to
+`f (Φ (t, b))`. -/
 @[simp] lemma precompHomotopy_apply (Φ : C(I × B, A))
     (hΦ : ∀ t h b, Φ (t, β h b) = α h (Φ (t, b))) (f : EqMaps α κ) (t : I) (b : B) :
     precompHomotopy Φ hΦ f t b = f (Φ (t, b)) := rfl
@@ -160,12 +169,16 @@ variable {U V W Q : Type u} {P : Type*} [TopologicalSpace U] [TopologicalSpace V
 
 include M
 
+/-- The inclusion `U → Q` of a cylinder model is continuous. -/
 lemma continuous_left : Continuous M.left := M.isQuotientMap.continuous.comp continuous_inl
+/-- The cylinder map `W × I → Q` of a cylinder model is continuous. -/
 lemma continuous_cyl : Continuous M.cyl :=
   M.isQuotientMap.continuous.comp (continuous_inr.comp continuous_inl)
+/-- The inclusion `V → Q` of a cylinder model is continuous. -/
 lemma continuous_right : Continuous M.right :=
   M.isQuotientMap.continuous.comp (continuous_inr.comp continuous_inr)
 
+/-- A property of points of `Q` that holds on the images of `U`, `W × I` and `V` holds everywhere. -/
 lemma cases {p : Q → Prop} (h₁ : ∀ u, p (M.left u)) (h₂ : ∀ x, p (M.cyl x))
     (h₃ : ∀ v, p (M.right v)) (q : Q) : p q := by
   obtain ⟨u | x | v, rfl⟩ := M.isQuotientMap.surjective q
@@ -201,6 +214,7 @@ end CylinderModel
 /-- The action on a product. -/
 def prodAct (γ : H → C(G, G)) (α : H → C(A, A)) (h : H) : C(G × A, G × A) := (γ h).prodMap (α h)
 
+/-- The action on a product acts coordinatewise. -/
 @[simp] lemma prodAct_apply (γ : H → C(G, G)) (α : H → C(A, A)) (h : H) (x : G × A) :
     prodAct γ α h x = (γ h x.1, α h x.2) := rfl
 
@@ -208,6 +222,7 @@ def prodAct (γ : H → C(G, G)) (α : H → C(A, A)) (h : H) : C(G × A, G × A
 def idProd (G : Type u) [TopologicalSpace G] (φ : C(B, A)) : C(G × B, G × A) :=
   (ContinuousMap.id G).prodMap φ
 
+/-- The map `idProd G φ` is the identity on `G` and `φ` on the second factor. -/
 @[simp] lemma idProd_apply (φ : C(B, A)) (x : G × B) : idProd G φ x = (x.1, φ x.2) := rfl
 
 namespace EqMaps
@@ -255,10 +270,13 @@ def resPath : C(EqMaps (prodAct γ αQ) κ, C(I, EqMaps (prodAct γ αW) κ)) :=
 
 variable {γ κ}
 
+/-- The restriction to `G × U` precomposes with the inclusion `U → Q`. -/
 @[simp] lemma resLeft_apply (F : EqMaps (prodAct γ αQ) κ) (x : G) (u : U) :
     M.resLeft γ κ F (x, u) = F (x, M.left u) := rfl
+/-- The restriction to `G × V` precomposes with the inclusion `V → Q`. -/
 @[simp] lemma resRight_apply (F : EqMaps (prodAct γ αQ) κ) (x : G) (v : V) :
     M.resRight γ κ F (x, v) = F (x, M.right v) := rfl
+/-- The path of restrictions at time `t` precomposes with the cylinder at height `t`. -/
 @[simp] lemma resPath_apply (F : EqMaps (prodAct γ αQ) κ) (t : I) (x : G) (w : W) :
     M.resPath γ κ F t (x, w) = F (x, M.cyl (w, t)) := rfl
 

@@ -52,14 +52,17 @@ namespace RepSphere
 
 variable {m n : ℕ}
 
+/-- `S^{m + nσ}` is compact. -/
 instance : CompactSpace (RepSphere m n) :=
   inferInstanceAs (CompactSpace (sphere (0 : RepSpace m n) 1))
 
+/-- `S^{m + nσ}` is Hausdorff. -/
 instance : T2Space (RepSphere m n) :=
   inferInstanceAs (T2Space (sphere (0 : RepSpace m n) 1))
 
 end RepSphere
 
+/-- A vector of `ℝ^ι` whose squared coordinates sum to `1` lies on the unit sphere. -/
 theorem mem_sphere_of_sum_sq {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι)
     (h : ∑ i, x i ^ 2 = 1) : x ∈ sphere (0 : EuclideanSpace ℝ ι) 1 := by
   rw [mem_sphere_zero_iff_norm, ← pow_left_inj₀ (norm_nonneg _) zero_le_one two_ne_zero,
@@ -67,12 +70,14 @@ theorem mem_sphere_of_sum_sq {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ �
 
 /-! ## Unit spheres in coordinates -/
 
+/-- The squared coordinates of a point of the unit sphere of `ℝ^ι` sum to `1`. -/
 theorem sum_sq_of_mem_sphere {ι : Type*} [Fintype ι] (x : sphere (0 : EuclideanSpace ℝ ι) 1) :
     ∑ i, (x : EuclideanSpace ℝ ι) i ^ 2 = 1 := by
   have := EuclideanSpace.real_norm_sq_eq (x : EuclideanSpace ℝ ι)
   rw [norm_eq_of_mem_sphere x] at this
   linarith
 
+/-- A unit `u` of `ℤ` satisfies `u² = 1` in `ℝ`. -/
 theorem sq_units_int (u : ℤˣ) : ((u : ℤ) : ℝ) ^ 2 = 1 := by
   rcases Int.units_eq_one_or u with rfl | rfl <;> simp
 
@@ -83,6 +88,7 @@ noncomputable def sphereCongrIndex {α β : Type*} [Fintype α] [Fintype β] (r 
     simp only [mem_sphere_zero_iff_norm, LinearIsometryEquiv.coe_toHomeomorph,
       LinearIsometryEquiv.norm_map]
 
+/-- `sphereCongrIndex r` reindexes the coordinates: `(r x)_b = x_{r⁻¹ b}`. -/
 theorem sphereCongrIndex_apply {α β : Type*} [Fintype α] [Fintype β] (r : α ≃ β)
     (x : sphere (0 : EuclideanSpace ℝ α) 1) (b : β) :
     (sphereCongrIndex r x : EuclideanSpace ℝ β) b = (x : EuclideanSpace ℝ α) (r.symm b) := by
@@ -106,10 +112,12 @@ noncomputable def pole : PSph J :=
   ⟨WithLp.toLp 2 fun o => Option.elim o 1 fun _ => 0,
     mem_sphere_of_sum_sq _ (by simp [Fintype.sum_option])⟩
 
+/-- The last coordinate of the pole is `1`. -/
 @[simp]
 theorem pole_none : (pole J : 𝔼 J) none = 1 :=
   rfl
 
+/-- The other coordinates of the pole are `0`. -/
 @[simp]
 theorem pole_some (j : J) : (pole J : 𝔼 J) (some j) = 0 :=
   rfl
@@ -117,24 +125,30 @@ theorem pole_some (j : J) : (pole J : 𝔼 J) (some j) = 0 :=
 /-- `1 - height`: zero exactly at the pole. -/
 noncomputable def dep (x : PSph J) : ℝ := 1 - (x : 𝔼 J) none
 
+/-- On `PSph J` the squares of the coordinates other than `none` sum to `A (2 - A)` for
+`A = 1 - x_none`. -/
 theorem sum_sq (x : PSph J) : ∑ j, (x : 𝔼 J) (some j) ^ 2 = dep x * (2 - dep x) := by
   have := sum_sq_of_mem_sphere x
   rw [Fintype.sum_option] at this
   unfold dep
   linarith
 
+/-- Every coordinate of a point of the unit sphere of `ℝ^J ⊕ ℝ` has absolute value at most `1`. -/
 theorem abs_coord_le (x : PSph J) (o : Option J) : |(x : 𝔼 J) o| ≤ 1 := by
   have := PiLp.norm_apply_le (p := 2) (x : 𝔼 J) o
   rwa [norm_eq_of_mem_sphere, Real.norm_eq_abs] at this
 
+/-- `1 - x_none` is nonnegative on `PSph J`. -/
 theorem dep_nonneg (x : PSph J) : 0 ≤ dep x := by
   unfold dep
   linarith [(abs_le.1 (abs_coord_le x none)).2]
 
+/-- `1 - x_none` is at most `2` on `PSph J`. -/
 theorem dep_le_two (x : PSph J) : dep x ≤ 2 := by
   unfold dep
   linarith [(abs_le.1 (abs_coord_le x none)).1]
 
+/-- `1 - x_none = 0` holds exactly at the pole. -/
 theorem dep_eq_zero_iff (x : PSph J) : dep x = 0 ↔ x = pole J := by
   constructor
   · intro h
@@ -154,15 +168,19 @@ theorem dep_eq_zero_iff (x : PSph J) : dep x = 0 ↔ x = pole J := by
   · rintro rfl
     simp [dep, pole]
 
+/-- Each coordinate function is continuous on `PSph J`. -/
 theorem continuous_coord (o : Option J) : Continuous fun x : PSph J => (x : 𝔼 J) o :=
   (PiLp.continuous_apply 2 _ o).comp continuous_subtypeVal
 
+/-- `1 - x_none` is continuous on `PSph J`. -/
 theorem continuous_dep : Continuous fun x : PSph J => dep x :=
   continuous_const.sub (continuous_coord none)
 
+/-- `√(A (2 - A))` is continuous on `PSph J`, `A = 1 - x_none`. -/
 theorem continuous_bound : Continuous fun x : PSph J => √(dep x * (2 - dep x)) :=
   Real.continuous_sqrt.comp (continuous_dep.mul (continuous_const.sub continuous_dep))
 
+/-- Each coordinate `xⱼ` other than `none` satisfies `|xⱼ| ≤ √(A (2 - A))`. -/
 theorem abs_coord_le_sqrt (x : PSph J) (j : J) :
     |(x : 𝔼 J) (some j)| ≤ √(dep x * (2 - dep x)) := by
   rw [← sum_sq, ← Real.sqrt_sq_eq_abs]
@@ -173,14 +191,17 @@ theorem abs_coord_le_sqrt (x : PSph J) (j : J) :
 noncomputable def den (x : PSph J) (y : PSph J') : ℝ :=
   2 * dep x + 2 * dep y - dep x * dep y
 
+/-- The denominator `D = 2A + 2B - AB` of the smash map is at least `2A`. -/
 theorem two_dep_left_le_den (x : PSph J) (y : PSph J') : 2 * dep x ≤ den x y := by
   unfold den
   nlinarith [dep_nonneg y, dep_le_two x]
 
+/-- The denominator `D = 2A + 2B - AB` of the smash map is at least `2B`. -/
 theorem two_dep_right_le_den (x : PSph J) (y : PSph J') : 2 * dep y ≤ den x y := by
   unfold den
   nlinarith [dep_nonneg x, dep_le_two y]
 
+/-- If `D = 2A + 2B - AB` vanishes, then `A = 0` and `B = 0`: both points are the pole. -/
 theorem den_eq_zero {x : PSph J} {y : PSph J'} (h : den x y = 0) : dep x = 0 ∧ dep y = 0 :=
   ⟨le_antisymm (by linarith [two_dep_left_le_den x y]) (dep_nonneg x),
     le_antisymm (by linarith [two_dep_right_le_den x y]) (dep_nonneg y)⟩
@@ -191,6 +212,7 @@ noncomputable def vec (x : PSph J) (y : PSph J') : 𝔼 (J ⊕ J') :=
     (Sum.elim (fun j => 2 * dep y * (x : 𝔼 J) (some j) / den x y)
       (fun j => 2 * dep x * (y : 𝔼 J') (some j) / den x y))
 
+/-- The smash vector lies on the unit sphere of `ℝ^{J ⊕ J'} ⊕ ℝ`. -/
 theorem vec_mem (x : PSph J) (y : PSph J') : vec x y ∈ sphere (0 : 𝔼 (J ⊕ J')) 1 := by
   apply mem_sphere_of_sum_sq
   rw [Fintype.sum_option, Fintype.sum_sum_type]
@@ -204,6 +226,7 @@ theorem vec_mem (x : PSph J) (y : PSph J') : vec x y ∈ sphere (0 : 𝔼 (J ⊕
     unfold den
     ring
 
+/-- The smash vector depends continuously on the pair `(x, y)`. -/
 theorem continuous_vec : Continuous fun p : PSph J × PSph J' => vec p.1 p.2 := by
   have hA := continuous_dep.comp (continuous_fst (X := PSph J) (Y := PSph J'))
   have hB := continuous_dep.comp (continuous_snd (X := PSph J) (Y := PSph J'))
@@ -238,9 +261,11 @@ noncomputable def smash : C(PSph J × PSph J', PSph (J ⊕ J')) where
   toFun p := ⟨vec p.1 p.2, vec_mem p.1 p.2⟩
   continuous_toFun := continuous_vec.subtype_mk _
 
+/-- The smash map sends `(x, y)` to the smash vector. -/
 theorem smash_apply (x : PSph J) (y : PSph J') : (smash J J' (x, y) : 𝔼 (J ⊕ J')) = vec x y :=
   rfl
 
+/-- `1 - x_none` of the smash `(x, y)` is `2AB/D`. -/
 theorem dep_smash (x : PSph J) (y : PSph J') :
     dep (smash J J' (x, y)) = 2 * dep x * dep y / den x y := by
   simp [dep, smash_apply, vec]
@@ -269,15 +294,18 @@ noncomputable def sgn (ε : J → ℤˣ) (x : PSph J) : PSph J :=
       rw [Fintype.sum_option] at this ⊢
       simpa [mul_pow, sq_units_int] using this)⟩
 
+/-- Changing signs leaves the last coordinate unchanged. -/
 @[simp]
 theorem sgn_none (ε : J → ℤˣ) (x : PSph J) : (sgn ε x : 𝔼 J) none = (x : 𝔼 J) none :=
   rfl
 
+/-- Changing signs multiplies the coordinate `j` by `ε j`. -/
 @[simp]
 theorem sgn_some (ε : J → ℤˣ) (x : PSph J) (j : J) :
     (sgn ε x : 𝔼 J) (some j) = ((ε j : ℤ) : ℝ) * (x : 𝔼 J) (some j) :=
   rfl
 
+/-- Changing signs preserves `1 - x_none`. -/
 theorem dep_sgn (ε : J → ℤˣ) (x : PSph J) : dep (sgn ε x) = dep x :=
   rfl
 
@@ -294,17 +322,20 @@ theorem smash_sgn (ε : J → ℤˣ) (ε' : J' → ℤˣ) (x : PSph J) (y : PSph
 noncomputable def reindex (r : J ≃ J') : PSph J ≃ₜ PSph J' :=
   sphereCongrIndex (Equiv.optionCongr r)
 
+/-- The coordinate `o` of `reindex r x` is the coordinate `o.map r.symm` of `x`. -/
 theorem reindex_apply (r : J ≃ J') (x : PSph J) (o : Option J') :
     (reindex r x : 𝔼 J') o = (x : 𝔼 J) (o.map r.symm) := by
   rw [reindex, sphereCongrIndex_apply]
   rfl
 
+/-- Reindexing sends the pole to the pole. -/
 theorem reindex_pole (r : J ≃ J') : reindex r (pole J) = pole J' := by
   apply Subtype.ext
   ext o
   rw [reindex_apply]
   rcases o with _ | j <;> simp [pole]
 
+/-- Reindexing along `r` commutes with sign changes whose patterns correspond under `r`. -/
 theorem reindex_sgn (r : J ≃ J') {ε : J → ℤˣ} {ε' : J' → ℤˣ} (h : ∀ j, ε' (r j) = ε j)
     (x : PSph J) : reindex r (sgn ε x) = sgn ε' (reindex r x) := by
   apply Subtype.ext
@@ -346,11 +377,13 @@ noncomputable def optionIso (J : Type) [Fintype J] :
     rw [Real.norm_eq_abs, sq_abs]
     ring
 
+/-- The `j` component of `optionIso x` is the coordinate `some j` of `x`. -/
 @[simp]
 theorem optionIso_fst (x : EuclideanSpace ℝ (Option J)) (j : J) :
     (optionIso J x).fst j = x (some j) :=
   rfl
 
+/-- The last-line component of `optionIso x` is the coordinate `none` of `x`. -/
 @[simp]
 theorem optionIso_snd (x : EuclideanSpace ℝ (Option J)) : (optionIso J x).snd = x none :=
   rfl
@@ -360,6 +393,7 @@ noncomputable def coordSign (ε : J → ℤˣ) : EuclideanSpace ℝ J ≃ₗᵢ[
   LinearIsometryEquiv.piLpCongrRight 2 fun j =>
     if ε j = 1 then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ
 
+/-- `coordSign ε` multiplies the coordinate `j` by `ε j`. -/
 @[simp]
 theorem coordSign_apply (ε : J → ℤˣ) (x : EuclideanSpace ℝ J) (j : J) :
     coordSign ε x j = ((ε j : ℤ) : ℝ) * x j := by
@@ -370,11 +404,13 @@ noncomputable def sumIso (J J' : Type) [Fintype J] [Fintype J'] :
     WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J') ≃ₗᵢ[ℝ] EuclideanSpace ℝ (J ⊕ J') :=
   (PiLp.sumPiLpEquivProdLpPiLp (𝕜 := ℝ) 2 fun _ => ℝ).symm
 
+/-- The `inl j` coordinate of `sumIso p` is the `j` coordinate of `p.fst`. -/
 @[simp]
 theorem sumIso_inl (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J) :
     sumIso J J' p (Sum.inl j) = p.fst j :=
   rfl
 
+/-- The `inr j` coordinate of `sumIso p` is the `j` coordinate of `p.snd`. -/
 @[simp]
 theorem sumIso_inr (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J') :
     sumIso J J' p (Sum.inr j) = p.snd j :=
@@ -387,14 +423,17 @@ variable (J) in
 noncomputable def toLSph : PSph J ≃ₜ LSph (EuclideanSpace ℝ J) :=
   (optionIso J).toHomeomorph.subtype fun x => by simp
 
+/-- `PSph.toLSph` acts on vectors as `optionIso`. -/
 @[simp]
 theorem coe_toLSph (x : PSph J) :
     (toLSph J x : WithLp 2 (EuclideanSpace ℝ J × ℝ)) = optionIso J x :=
   rfl
 
+/-- `PSph.toLSph` preserves `1 - height`. -/
 theorem dep_toLSph (x : PSph J) : LSph.dep (toLSph J x) = dep x :=
   rfl
 
+/-- `PSph.toLSph` sends the pole to the pole. -/
 theorem toLSph_pole : toLSph J (pole J) = LSph.pole _ := by
   apply Subtype.ext
   apply WithLp.ofLp_injective
@@ -402,6 +441,7 @@ theorem toLSph_pole : toLSph J (pole J) = LSph.pole _ := by
   ext j
   rfl
 
+/-- `PSph.toLSph` carries sign changes to `LSph.map (coordSign ε)`. -/
 theorem toLSph_sgn (ε : J → ℤˣ) (x : PSph J) :
     toLSph J (sgn ε x) = LSph.map (coordSign ε) (toLSph J x) := by
   apply Subtype.ext
@@ -410,6 +450,7 @@ theorem toLSph_sgn (ε : J → ℤˣ) (x : PSph J) :
   ext j
   simp [addLine]
 
+/-- `PSph.toLSph` carries reindexing along `r` to the map induced by the coordinate permutation. -/
 theorem toLSph_reindex (r : J ≃ J') (x : PSph J) :
     toLSph J' (reindex r x) =
       LSph.map (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ r) (toLSph J x) := by
@@ -485,17 +526,20 @@ variable (m n) in
 noncomputable def toPSph : RepSphere m n ≃ₜ PSph (Fin n ⊕ Fin m) :=
   homeomorphSphere.trans (sphereCongrIndex (repIndex m n))
 
+/-- The coordinate `o` of `toPSph x` is the coordinate `(repIndex m n).symm o` of `x`. -/
 theorem toPSph_apply (x : RepSphere m n) (o : Option (Fin n ⊕ Fin m)) :
     (toPSph m n x : 𝔼 (Fin n ⊕ Fin m)) o = (toSphere x : RepSpace m n) ((repIndex m n).symm o) := by
   rw [toPSph, Homeomorph.trans_apply, sphereCongrIndex_apply]
   rfl
 
+/-- `toPSph` sends the base point to the pole. -/
 theorem toPSph_pt : toPSph m n (pt m n) = PSph.pole (Fin n ⊕ Fin m) := by
   apply Subtype.ext
   ext o
   rw [toPSph_apply]
   rcases o with _ | j | i <;> simp [pt, repIndex, PSph.pole, Fin.castSucc_ne_last]
 
+/-- `u ∈ C₂` acts on `S^{m + nσ}` as the sign change `repSign m n u` on `PSph`. -/
 theorem toPSph_smul (u : C₂) (x : RepSphere m n) :
     toPSph m n (u • x) = PSph.sgn (repSign m n u) (toPSph m n x) := by
   apply Subtype.ext
@@ -511,6 +555,7 @@ def smashIndex (m n m' n' : ℕ) :
     (Fin n ⊕ Fin m) ⊕ (Fin n' ⊕ Fin m') ≃ Fin (n + n') ⊕ Fin (m + m') :=
   (Equiv.sumSumSumComm _ _ _ _).trans (Equiv.sumCongr finSumFinEquiv finSumFinEquiv)
 
+/-- `smashIndex` carries the sign pattern of the smash product to that of `S^{(m+m')+(n+n')σ}`. -/
 theorem repSign_smashIndex (m n m' n' : ℕ) (u : C₂) (k : (Fin n ⊕ Fin m) ⊕ (Fin n' ⊕ Fin m')) :
     repSign (m + m') (n + n') u (smashIndex m n m' n' k) =
       Sum.elim (repSign m n u) (repSign m' n' u) k := by
@@ -527,11 +572,13 @@ noncomputable def smash : C(RepSphere m n × RepSphere m' n', RepSphere (m + m')
 
 variable {m' n' : ℕ}
 
+/-- `toPSph` carries `RepSphere.smash` to the reindexed smash map of pointed spheres. -/
 theorem toPSph_smash (x : RepSphere m n) (y : RepSphere m' n') :
     toPSph (m + m') (n + n') (smash m n m' n' (x, y)) =
       PSph.reindex (smashIndex m n m' n') (PSph.smash _ _ (toPSph m n x, toPSph m' n' y)) :=
   (toPSph (m + m') (n + n')).apply_symm_apply _
 
+/-- The smash map sends `(x, y)` to the base point exactly when `x` or `y` is a base point. -/
 theorem smash_eq_pt_iff (x : RepSphere m n) (y : RepSphere m' n') :
     smash m n m' n' (x, y) = pt (m + m') (n + n') ↔ x = pt m n ∨ y = pt m' n' := by
   rw [← (toPSph (m + m') (n + n')).injective.eq_iff, toPSph_smash, toPSph_pt,
@@ -539,6 +586,7 @@ theorem smash_eq_pt_iff (x : RepSphere m n) (y : RepSphere m' n') :
     PSph.smash_eq_pole_iff, ← toPSph_pt, ← toPSph_pt, (toPSph m n).injective.eq_iff,
     (toPSph m' n').injective.eq_iff]
 
+/-- The smash map is injective off the wedge. -/
 theorem smash_injOn {x x' : RepSphere m n} {y y' : RepSphere m' n'}
     (h : smash m n m' n' (x, y) = smash m n m' n' (x', y'))
     (hne : smash m n m' n' (x, y) ≠ pt (m + m') (n + n')) : x = x' ∧ y = y' := by
@@ -552,6 +600,7 @@ theorem smash_injOn {x x' : RepSphere m n} {y y' : RepSphere m' n'}
   obtain ⟨h1, h2⟩ := PSph.smash_injOn h' hne'
   exact ⟨(toPSph m n).injective h1, (toPSph m' n').injective h2⟩
 
+/-- The smash map is onto. -/
 theorem smash_surjective : Function.Surjective (smash m n m' n') := by
   intro z
   obtain ⟨⟨a, b⟩, hab⟩ := PSph.smash_surjective
@@ -560,6 +609,7 @@ theorem smash_surjective : Function.Surjective (smash m n m' n') := by
   rw [toPSph_smash, Homeomorph.apply_symm_apply, Homeomorph.apply_symm_apply, hab,
     Homeomorph.apply_symm_apply]
 
+/-- The smash map `S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}` is `C₂`-equivariant. -/
 theorem smash_smul (u : C₂) (x : RepSphere m n) (y : RepSphere m' n') :
     smash m n m' n' (u • x, u • y) = u • smash m n m' n' (x, y) := by
   apply (toPSph (m + m') (n + n')).injective
@@ -616,15 +666,18 @@ variable (m n) in
 noncomputable def toOnePoint : RepSphere m n ≃ₜ OnePointSphere (signRepV m n) :=
   (toPSph m n).trans ((PSph.toLSph _).trans (OnePointSphere.toLSph _).symm)
 
+/-- `toOnePoint` followed by `OnePointSphere.toLSph` is `toPSph` followed by `PSph.toLSph`. -/
 theorem toLSph_toOnePoint (x : RepSphere m n) :
     OnePointSphere.toLSph _ (toOnePoint m n x) = PSph.toLSph _ (toPSph m n x) :=
   rfl
 
+/-- `toOnePoint` sends the base point to the base point of `S^V`. -/
 theorem toOnePoint_pt : toOnePoint m n (pt m n) = OnePointSphere.pt (signRepV m n) := by
   apply (OnePointSphere.toLSph (signRepV m n)).injective
   rw [toLSph_toOnePoint, toPSph_pt, PSph.toLSph_pole]
   rfl
 
+/-- `toOnePoint` is `C₂`-equivariant. -/
 theorem toOnePoint_smul (u : C₂) (x : RepSphere m n) :
     toOnePoint m n (u • x) = u • toOnePoint m n x := by
   apply (OnePointSphere.toLSph (signRepV m n)).injective
@@ -668,6 +721,7 @@ namespace RepSphere
 
 variable {m n m' n' : ℕ}
 
+/-- **`S^{m+nσ} × S^{m'+n'σ} → S^{(m+m')+(n+n')σ}` is a smash map of `C₂`-spaces.** -/
 theorem isSmash (m n m' n' : ℕ) :
     IsSmash C₂ (pt m n) (pt m' n') (pt (m + m') (n + n')) (smash m n m' n') where
   surjective := smash_surjective
@@ -682,10 +736,12 @@ noncomputable def congr (h₁ : m = m') (h₂ : n = n') : RepSphere m n ≃ₜ R
   subst h₁ h₂
   exact Homeomorph.refl _
 
+/-- `congr` sends the base point to the base point. -/
 theorem congr_pt (h₁ : m = m') (h₂ : n = n') : congr h₁ h₂ (pt m n) = pt m' n' := by
   subst h₁ h₂
   rfl
 
+/-- `congr` is `C₂`-equivariant. -/
 theorem congr_smul (h₁ : m = m') (h₂ : n = n') (u : C₂) (x : RepSphere m n) :
     congr h₁ h₂ (u • x) = u • congr h₁ h₂ x := by
   subst h₁ h₂
@@ -701,6 +757,7 @@ end RepSphere
 noncomputable def sphereCongr {n n' : ℕ} (h : n = n') : Sphere n ≃ₜ Sphere n' :=
   h ▸ Homeomorph.refl _
 
+/-- `sphereCongr` sends the base point of `Sⁿ` to that of `Sⁿ'`. -/
 theorem sphereCongr_pt {n n' : ℕ} (h : n = n') : sphereCongr h (Sphere.pt n) = Sphere.pt n' := by
   subst h
   rfl

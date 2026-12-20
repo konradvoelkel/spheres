@@ -518,6 +518,8 @@ def signHopfTgtPlanes : List (SignPlane (2 * k + 1)) :=
     ⟨(⟨4 * (l : ℕ), by have := l.isLt; have := Nat.odd_iff.1 hk; omega⟩,
       ⟨4 * (l : ℕ) + 2, by have := l.isLt; have := Nat.odd_iff.1 hk; omega⟩), by simp [Fin.ext_iff]⟩
 
+/-- The source planes of the sign Hopf construction are pairwise disjoint: no two of them share a
+coordinate. -/
 lemma pairwise_signHopfSrcPlanes : (signHopfSrcPlanes k hk).Pairwise
     fun p q ↦ p.1.1 ≠ q.1.1 ∧ p.1.1 ≠ q.1.2 ∧ p.1.2 ≠ q.1.1 ∧ p.1.2 ≠ q.1.2 := by
   rw [signHopfSrcPlanes, List.pairwise_map]
@@ -526,6 +528,8 @@ lemma pairwise_signHopfSrcPlanes : (signHopfSrcPlanes k hk).Pairwise
   simp only [ne_eq, Fin.ext_iff]
   omega
 
+/-- The target planes of the sign Hopf construction are pairwise disjoint: no two of them share a
+coordinate. -/
 lemma pairwise_signHopfTgtPlanes : (signHopfTgtPlanes k hk).Pairwise
     fun p q ↦ p.1.1 ≠ q.1.1 ∧ p.1.1 ≠ q.1.2 ∧ p.1.2 ≠ q.1.1 ∧ p.1.2 ≠ q.1.2 := by
   rw [signHopfTgtPlanes, List.pairwise_map]

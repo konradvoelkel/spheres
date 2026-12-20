@@ -40,6 +40,8 @@ theorem subsingleton_pi_repSphere {m n j : ℕ} (hj : j < n + m) (x : RepSphere 
   TauCeti.subsingleton_homotopyGroup_sphere_of_lt (E := RepSpace m n) (n := n + m)
     (by simp [RepSpace, add_assoc]) (by simpa using hj) _
 
+/-- Evaluation at the south pole of `S^{bσ}` has the cube lifting property for `S^{p,q}`, when
+`b = 0` or `n + b ≤ p`. -/
 theorem cubeLifting_evalSouth_repSphere {p q n b : ℕ} (hq : q ≤ p) (h : b = 0 ∨ n + b ≤ p) :
     CubeLifting n (evalSouth (RepSphere (p - q) q) (RepSphere.pt (p - q) q) b) :=
   cubeLifting_evalSouth RepSphere.pt_mem_fixedPoints b
@@ -58,9 +60,11 @@ theorem c2FixedPoints_bijective {p q a b : ℕ} (hq : q ≤ p) (hb : b ≤ a) (h
     (h.imp id fun h ↦ by omega)).injective_map rfl),
     c2FixedPoints_surjective hq hb (h.imp id le_of_lt)⟩
 
+/-- `π_i(Sⁿ)` is trivial for `i < n`. -/
 theorem subsingleton_spherePi_of_lt {n i : ℕ} (h : i < n) : Subsingleton (SpherePi n i) :=
   TauCeti.subsingleton_homotopyGroup_sphere_of_lt (n := n) (by simp) (by simpa using h) _
 
+/-- The sphere `S⁰` is finite (two points). -/
 instance : Finite (Sphere 0) := by
   refine Finite.of_injective (fun x : Sphere 0 ↦ decide (0 ≤ (x : EuclideanSpace ℝ (Fin 1)) 0)) ?_
   intro x y h
@@ -78,12 +82,14 @@ instance : Finite (Sphere 0) := by
   obtain rfl : i = 0 := Fin.ext (by omega)
   rcases hx x with h1 | h1 <;> rcases hx y with h2 | h2 <;> simp [h1, h2] at h ⊢ <;> norm_num at h
 
+/-- `π_i(S⁰)` is trivial for `i ≥ 1`. -/
 theorem subsingleton_spherePi_zero {i : ℕ} (h : 1 ≤ i) : Subsingleton (SpherePi 0 i) :=
   have : Nonempty (Fin i) := ⟨⟨0, h⟩⟩
   inferInstance
 
 /-! ## The stable range: from the terms to the colimit -/
 
+/-- Two successive casts of `π_i(Sⁿ)` along equalities of the indices compose to one cast. -/
 theorem SpherePi.cast_cast {n n' n'' i i' i'' : ℕ} (hn : n = n') (hi : i = i') (hn' : n' = n'')
     (hi' : i' = i'') (y : SpherePi n i) :
     SpherePi.cast hn' hi' (SpherePi.cast hn hi y) =
@@ -96,12 +102,15 @@ def SuspendsToOne : (r n m : ℕ) → [NeZero n] → SpherePi n (m + 1) → Prop
   | 0, _, _, _, y => y = 1
   | r + 1, n, m, _, y => SuspendsToOne r (n + 1) (m + 1) (TauCeti.sphereSuspensionHom n m y)
 
+/-- `SuspendsToOne` is invariant under casts along equalities of the indices. -/
 theorem SuspendsToOne.cast {r n n' m m' : ℕ} [NeZero n] [NeZero n'] (hn : n = n') (hm : m = m')
     {y : SpherePi n (m + 1)} (h : SuspendsToOne r n m y) :
     SuspendsToOne r n' m' (SpherePi.cast hn (congrArg (· + 1) hm) y) := by
   subst hn hm
   exact h
 
+/-- A class whose image under a map of the stabilizing sequence is zero has trivial iterated
+suspension, the number of suspensions being the length of the map. -/
 theorem suspendsToOne_of_map_eq_zero (k r : ℕ) : ∀ (j j' : ℕ) (_ : j' = j + r) (f : j ⟶ j')
     (a : SpherePi (j + 2) (k + j + 1 + 1)),
     ((TauCeti.stableStemSequence k).map f).hom (Additive.ofMul a) = 0 →
@@ -148,6 +157,8 @@ theorem exists_suspendsToOne {n m : ℕ} [NeZero n] (hn : 2 ≤ n) (hm : 1 ≤ m
     exact ⟨j' - j, suspendsToOne_of_map_eq_zero c _ j j' (by have := leOfHom f; omega) f y
       (hfg.trans hg)⟩
 
+/-- A class in `π_i(Sⁿ)` with trivial image in the stable stem has a trivial iterated suspension,
+after a cast of the index `i = m + 1`. -/
 theorem exists_suspendsToOne_cast {n m i : ℕ} [NeZero n] [NeZero i] (hn : 2 ≤ n) (hi : i = m + 1)
     (hm : 1 ≤ m) {k : ℤ} (hk : k = (i : ℤ) - n) (y : SpherePi n i)
     (h : stabClassical n i k (Additive.ofMul y) = 0) :
@@ -155,6 +166,7 @@ theorem exists_suspendsToOne_cast {n m i : ℕ} [NeZero n] [NeZero i] (hn : 2 �
   subst hi
   exact exists_suspendsToOne hn hm hk y h
 
+/-- A class of `π_i(Sⁿ)` whose cast is trivial is trivial. -/
 theorem SpherePi.eq_one_of_cast_eq_one {n n' i i' : ℕ} [NeZero i] [NeZero i'] (hn : n = n')
     (hi : i = i') {y : SpherePi n i} (h : SpherePi.cast hn hi y = 1) : y = 1 := by
   subst hn hi
@@ -191,6 +203,7 @@ theorem cast_c2FixedPoints_c2RhoSuspension (p q a b m : ℕ) (hq : q ≤ p) (hb 
   rw [SpherePi.cast_cast]
   exact c2FixedPoints_c2Suspension p q a b m hq hb hm x
 
+/-- The fixed-point map commutes with the cast along equalities of the indices. -/
 theorem cast_c2FixedPoints_castHom {p q a b p' q' a' b' n i : ℕ} [NeZero (a - b)]
     [NeZero (a' - b')] (hp : p = p') (hq : q = q') (ha : a = a') (hb : b = b') (hn : p' - q' = n)
     (hi : a' - b' = i) (x : C2Pi p q a b) :

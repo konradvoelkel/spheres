@@ -49,6 +49,7 @@ noncomputable def restrictEquator (b : ℕ) : C(SignMaps X x₀ (b + 1), SignMap
       rw [equator_smul]; exact f.2.2 g _⟩
   continuous_toFun := ((continuous_precomp equator).comp continuous_subtypeVal).subtype_mk _
 
+/-- Restriction to the equator precomposes a sign map with the inclusion of the equator. -/
 theorem restrictEquator_apply {b : ℕ} (f : SignMaps X x₀ (b + 1)) (y : RepSphere 0 b) :
     (restrictEquator b f).1 y = f.1 (equator y) := rfl
 
@@ -58,17 +59,20 @@ def signFamily {T : Type*} [TopologicalSpace T] {b : ℕ} (F : C(T × RepSphere 
     C(T, SignMaps X x₀ b) :=
   ⟨fun t ↦ ⟨F.curry t, h₀ t, h t⟩, F.curry.continuous.subtype_mk _⟩
 
+/-- Evaluating a continuous family of sign maps at a continuous family of points is continuous. -/
 theorem continuous_signMaps_eval {T : Type*} [TopologicalSpace T] {b : ℕ}
     {f : T → SignMaps X x₀ b} (hf : Continuous f) {y : T → RepSphere 0 b} (hy : Continuous y) :
     Continuous fun t ↦ (f t).1 (y t) :=
   (continuous_subtypeVal.comp hf).eval hy
 
+/-- A map between `C₂`-spaces is equivariant as soon as it commutes with the action of `-1`. -/
 theorem c2_equivariant_of_neg_one {Y Z : Type*} [MulAction C₂ Y] [MulAction C₂ Z] {f : Y → Z}
     (h : ∀ y, f ((-1 : C₂) • y) = (-1 : C₂) • f y) (u : C₂) (y : Y) : f (u • y) = u • f y := by
   rcases Int.units_eq_one_or u with rfl | rfl
   · simp
   · exact h y
 
+/-- Acting twice by `-1` is the identity. -/
 theorem neg_one_smul_neg_one_smul {Y : Type*} [MulAction C₂ Y] (y : Y) :
     (-1 : C₂) • (-1 : C₂) • y = y := by rw [smul_smul]; simp
 
@@ -144,6 +148,7 @@ theorem exists_equivariant_double [ContinuousConstSMul C₂ X] {T : Type*} [Topo
   · rw [h₂ t _ (by simpa using h), h₁ t x h, neg_one_smul_neg_one_smul]
   · rw [h₁ t _ (by simpa using h), h₂ t x h, neg_one_smul_neg_one_smul]
 
+/-- `dropHeight` commutes with the action of `-1` on the points of height `0`. -/
 theorem dropHeight_neg_one_smul {b : ℕ} (x : RepSphere 0 (b + 1)) (hx : height x = 0)
     (hx' : height ((-1 : C₂) • x) = 0) :
     dropHeight ⟨(-1 : C₂) • x, hx'⟩ = (-1 : C₂) • dropHeight ⟨x, hx⟩ := by
@@ -194,6 +199,8 @@ variable (X x₀) in
 noncomputable abbrev evalSouth (b : ℕ) : C(SignMaps X x₀ b, fixedPoints C₂ X) :=
   BasedEquivariantMaps.evalFixed (southPole 0 b) southPole_mem_fixedPoints
 
+/-- Evaluation at the south pole on `S^{(b+1)σ}` is evaluation at the south pole on `S^{bσ}` after
+restriction to the equator. -/
 theorem evalSouth_succ (b : ℕ) :
     evalSouth X x₀ (b + 1) = (evalSouth X x₀ b).comp (restrictEquator b) := by
   ext f

@@ -89,6 +89,7 @@ def cubeSmash (w : ℕ) : C((Fin (w + 1) → I) × PUnit.{1}, RepSphere 0 (w + 1
   ⟨fun q ↦ smash 0 w 0 1 (repCube w fun j ↦ q.1 j.castSucc, repCube 1 fun _ ↦ q.1 (Fin.last w)),
     by fun_prop⟩
 
+/-- The cube smash map hits the base point exactly on the boundary of the cube. -/
 lemma cubeSmash_eq_pt_iff (w : ℕ) (s : Fin (w + 1) → I) :
     cubeSmash w (s, ⟨⟩) = pt 0 (w + 1) ↔ s ∈ Cube.boundary (Fin (w + 1)) := by
   refine (smash_eq_pt_iff _ _).trans ?_
@@ -108,12 +109,16 @@ def cubeCompare (w : ℕ) : C(RepSphere 0 (w + 1), RepSphere 0 (w + 1)) :=
     (continuous_descendFun (pt 0 (w + 1)) (cubeSmash w)
       fun s hs _ ↦ (cubeSmash_eq_pt_iff w s).2 hs).comp (Continuous.prodMk_left _)⟩
 
+/-- On the image of the cube, `cubeCompare` is the smash of the cube map of `S^{wσ}` with that of
+`S^σ`. -/
 lemma cubeCompare_repCube (w : ℕ) (s : Fin (w + 1) → I) : cubeCompare w (repCube (w + 1) s) =
     smash 0 w 0 1 (repCube w fun j ↦ s j.castSucc, repCube 1 fun _ ↦ s (Fin.last w)) :=
   descendFun_repCube _ _ (fun s hs _ ↦ (cubeSmash_eq_pt_iff w s).2 hs) s _
 
+/-- `cubeCompare` preserves the base point. -/
 lemma cubeCompare_pt (w : ℕ) : cubeCompare w (pt 0 (w + 1)) = pt 0 (w + 1) := descendFun_pt _ _ _
 
+/-- `cubeCompare` is `C₂`-equivariant. -/
 lemma cubeCompare_smul (w : ℕ) (g : C₂) (y : RepSphere 0 (w + 1)) :
     cubeCompare w (g • y) = g • cubeCompare w y := by
   rcases Int.units_eq_one_or g with rfl | rfl
@@ -124,6 +129,7 @@ lemma cubeCompare_smul (w : ℕ) (g : C₂) (y : RepSphere 0 (w + 1)) :
     rw [← repCube_symm, cubeCompare_repCube, cubeCompare_repCube, ← smash_smul, ← repCube_symm,
       ← repCube_symm]
 
+/-- `cubeCompare` never sends a point of the sphere to its antipode in the underlying sphere. -/
 lemma cubeCompare_ne_neg (w : ℕ) (y : RepSphere 0 (w + 1)) :
     (toSphere (cubeCompare w y) : RepSpace 0 (w + 1)) ≠ -(toSphere y : RepSpace 0 (w + 1)) := by
   by_cases hy : y = pt 0 (w + 1)

@@ -87,9 +87,12 @@ def signMapsMap {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) (b : ℕ) :
       rw [f.2.2, he.smul]⟩
   continuous_toFun := ((continuous_postcomp e).comp continuous_subtypeVal).subtype_mk _
 
+/-- A based equivariant map acts on a sign map by postcomposition. -/
 theorem signMapsMap_apply {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {b : ℕ}
     (f : SignMaps X x₀ b) (y : RepSphere 0 b) : (signMapsMap he b f).1 y = e (f.1 y) := rfl
 
+/-- Pushing forward sign maps along a based equivariant map commutes with restriction to the
+equator. -/
 theorem restrictEquator_signMapsMap {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀) {b : ℕ}
     (f : SignMaps X x₀ (b + 1)) :
     restrictEquator b (signMapsMap he (b + 1) f) = signMapsMap he b (restrictEquator b f) := rfl
@@ -262,6 +265,8 @@ noncomputable def southMaps (hx₀ : x₀ ∈ fixedPoints C₂ X) :
         exact ((ite_eq_right (by simp [southPole])).trans (z.2 u).symm).trans
           (congrArg (u • ·) (ite_eq_right (by simp [southPole])).symm)
 
+/-- The based `C₂`-map out of `S⁰` attached to a fixed point `z` takes the value `z` at the south
+pole. -/
 theorem southMaps_southPole (hx₀ : x₀ ∈ fixedPoints C₂ X) (z : fixedPoints C₂ X) :
     (southMaps hx₀ z).1 (southPole 0 0) = z.1 :=
   ite_eq_right (by simp [southPole])
@@ -279,6 +284,7 @@ noncomputable def southHomeomorph (hx₀ : x₀ ∈ fixedPoints C₂ X) :
   continuous_toFun := (evalSouth X x₀ 0).continuous
   continuous_invFun := (southMaps hx₀).continuous
 
+/-- A based equivariant map sends a fixed base point to a fixed point. -/
 theorem IsBasedEquivariant.mem_fixedPoints {e : C(X, Y)} (he : IsBasedEquivariant e x₀ y₀)
     (hx₀ : x₀ ∈ fixedPoints C₂ X) : y₀ ∈ fixedPoints C₂ Y := fun u ↦ by
   rw [← he.base, ← he.smul, hx₀ u]
