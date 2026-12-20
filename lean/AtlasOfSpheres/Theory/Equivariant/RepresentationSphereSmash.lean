@@ -609,4 +609,191 @@ end OnePointSphere
 
 end OnePointSphere
 
+/-! ## The representation spheres of `C₂` as an instance
+
+`S^{m + nσ}` (`RepSphere m n`) is the representation sphere `S^V` of the sign representation on
+`V = ℝ^n ⊕ ℝ^m` (`signRepV m n`), by a based `C₂`-homeomorphism (`RepSphere.toOnePoint`), and the
+smash map `RepSphere.smash` is the general one, read in coordinates (`RepSphere.toLSph_smash`). -/
+
+section Coordinates
+
+variable {J J' : Type} [Fintype J] [Fintype J']
+
+/-- `ℝ^J ⊕ ℝ` in the coordinates `Option J` as the orthogonal sum `ℝ^J ⊕ ℝ`, `none` being the last
+line. -/
+noncomputable def optionIso (J : Type) [Fintype J] :
+    EuclideanSpace ℝ (Option J) ≃ₗᵢ[ℝ] WithLp 2 (EuclideanSpace ℝ J × ℝ) where
+  toFun x := WithLp.toLp 2 (WithLp.toLp 2 fun j => x (some j), x none)
+  invFun p := WithLp.toLp 2 fun o => Option.elim o p.snd fun j => p.fst j
+  map_add' x y := rfl
+  map_smul' c x := rfl
+  left_inv x := by
+    ext o
+    cases o <;> rfl
+  right_inv p := rfl
+  norm_map' x := by
+    rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), WithLp.prod_norm_sq_eq_of_L2,
+      EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq, Fintype.sum_option]
+    change ∑ j, x.ofLp (some j) ^ 2 + ‖x.ofLp none‖ ^ 2 = _
+    rw [Real.norm_eq_abs, sq_abs]
+    ring
+
+@[simp]
+theorem optionIso_fst (x : EuclideanSpace ℝ (Option J)) (j : J) :
+    (optionIso J x).fst j = x (some j) :=
+  rfl
+
+@[simp]
+theorem optionIso_snd (x : EuclideanSpace ℝ (Option J)) : (optionIso J x).snd = x none :=
+  rfl
+
+/-- Multiplying the coordinates `j` by signs `ε j ∈ {±1}`. -/
+noncomputable def coordSign (ε : J → ℤˣ) : EuclideanSpace ℝ J ≃ₗᵢ[ℝ] EuclideanSpace ℝ J :=
+  LinearIsometryEquiv.piLpCongrRight 2 fun j =>
+    if ε j = 1 then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ
+
+@[simp]
+theorem coordSign_apply (ε : J → ℤˣ) (x : EuclideanSpace ℝ J) (j : J) :
+    coordSign ε x j = ((ε j : ℤ) : ℝ) * x j := by
+  rcases Int.units_eq_one_or (ε j) with h | h <;> simp [coordSign, h]
+
+/-- The orthogonal sum `ℝ^J ⊕ ℝ^{J'}` as `ℝ^{J ⊕ J'}`. -/
+noncomputable def sumIso (J J' : Type) [Fintype J] [Fintype J'] :
+    WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J') ≃ₗᵢ[ℝ] EuclideanSpace ℝ (J ⊕ J') :=
+  (PiLp.sumPiLpEquivProdLpPiLp (𝕜 := ℝ) 2 fun _ => ℝ).symm
+
+@[simp]
+theorem sumIso_inl (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J) :
+    sumIso J J' p (Sum.inl j) = p.fst j :=
+  rfl
+
+@[simp]
+theorem sumIso_inr (p : WithLp 2 (EuclideanSpace ℝ J × EuclideanSpace ℝ J')) (j : J') :
+    sumIso J J' p (Sum.inr j) = p.snd j :=
+  rfl
+
+namespace PSph
+
+variable (J) in
+/-- `PSph J`, the unit sphere of `ℝ^J ⊕ ℝ` in the coordinates `Option J`, as `LSph ℝ^J`. -/
+noncomputable def toLSph : PSph J ≃ₜ LSph (EuclideanSpace ℝ J) :=
+  (optionIso J).toHomeomorph.subtype fun x => by simp
+
+@[simp]
+theorem coe_toLSph (x : PSph J) :
+    (toLSph J x : WithLp 2 (EuclideanSpace ℝ J × ℝ)) = optionIso J x :=
+  rfl
+
+theorem dep_toLSph (x : PSph J) : LSph.dep (toLSph J x) = dep x :=
+  rfl
+
+theorem toLSph_pole : toLSph J (pole J) = LSph.pole _ := by
+  apply Subtype.ext
+  apply WithLp.ofLp_injective
+  refine Prod.ext ?_ rfl
+  ext j
+  rfl
+
+theorem toLSph_sgn (ε : J → ℤˣ) (x : PSph J) :
+    toLSph J (sgn ε x) = LSph.map (coordSign ε) (toLSph J x) := by
+  apply Subtype.ext
+  apply WithLp.ofLp_injective
+  refine Prod.ext ?_ rfl
+  ext j
+  simp [addLine]
+
+theorem toLSph_reindex (r : J ≃ J') (x : PSph J) :
+    toLSph J' (reindex r x) =
+      LSph.map (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ r) (toLSph J x) := by
+  apply Subtype.ext
+  apply WithLp.ofLp_injective
+  refine Prod.ext ?_ ?_
+  · ext j
+    simp [addLine, reindex_apply, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply]
+  · simp [addLine, reindex_apply]
+
+/-- `PSph.smash` is the coordinate-free smash map `LSph.smash`, read in coordinates. -/
+theorem toLSph_smash (x : PSph J) (y : PSph J') :
+    toLSph (J ⊕ J') (smash J J' (x, y)) =
+      LSph.map (sumIso J J') (LSph.smash _ _ (toLSph J x, toLSph J' y)) := by
+  apply Subtype.ext
+  apply WithLp.ofLp_injective
+  refine Prod.ext ?_ ?_
+  · ext (j | j) <;>
+      simp [addLine, smash_apply, vec, LSph.smash_apply, LSph.den, den, dep_toLSph] <;> ring
+  · simp [addLine, smash_apply, vec, LSph.smash_apply, LSph.den, den, dep_toLSph]
+
+end PSph
+
+end Coordinates
+
+/-- The sign representation `m + nσ` of `C₂` on `ℝ^n ⊕ ℝ^m`: `-1` on the `n` sign coordinates. -/
+noncomputable def signRepV (m n : ℕ) :
+    C₂ →* (EuclideanSpace ℝ (Fin n ⊕ Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n ⊕ Fin m)) where
+  toFun u := coordSign (repSign m n u)
+  map_one' := by
+    ext x j
+    rcases j with j | j <;> simp [repSign]
+  map_mul' u v := by
+    ext x j
+    rcases j with j | j <;> simp [repSign, LinearIsometryEquiv.coe_mul, mul_assoc]
+
+namespace RepSphere
+
+variable {m n m' n' : ℕ}
+
+variable (m n) in
+/-- **`S^{m + nσ}` is the representation sphere `S^V`** of the sign representation `m + nσ` on
+`V = ℝ^n ⊕ ℝ^m`, by a based `C₂`-homeomorphism (`toOnePoint_pt`, `toOnePoint_smul`). -/
+noncomputable def toOnePoint : RepSphere m n ≃ₜ OnePointSphere (signRepV m n) :=
+  (toPSph m n).trans ((PSph.toLSph _).trans (OnePointSphere.toLSph _).symm)
+
+theorem toLSph_toOnePoint (x : RepSphere m n) :
+    OnePointSphere.toLSph _ (toOnePoint m n x) = PSph.toLSph _ (toPSph m n x) :=
+  rfl
+
+theorem toOnePoint_pt : toOnePoint m n (pt m n) = OnePointSphere.pt (signRepV m n) := by
+  apply (OnePointSphere.toLSph (signRepV m n)).injective
+  rw [toLSph_toOnePoint, toPSph_pt, PSph.toLSph_pole]
+  rfl
+
+theorem toOnePoint_smul (u : C₂) (x : RepSphere m n) :
+    toOnePoint m n (u • x) = u • toOnePoint m n x := by
+  apply (OnePointSphere.toLSph (signRepV m n)).injective
+  rw [toLSph_toOnePoint, toPSph_smul, PSph.toLSph_sgn, OnePointSphere.toLSph_smul,
+    toLSph_toOnePoint]
+  rfl
+
+variable (m n m' n') in
+/-- The linear isometry `ℝ^n ⊕ ℝ^m ⊕ ℝ^{n'} ⊕ ℝ^{m'} ≅ ℝ^{n+n'} ⊕ ℝ^{m+m'}` that regroups the
+coordinates of `S^{m+nσ} ∧ S^{m'+n'σ}` as those of `S^{(m+m')+(n+n')σ}`. -/
+noncomputable def smashIso :
+    WithLp 2 (EuclideanSpace ℝ (Fin n ⊕ Fin m) × EuclideanSpace ℝ (Fin n' ⊕ Fin m')) ≃ₗᵢ[ℝ]
+      EuclideanSpace ℝ (Fin (n + n') ⊕ Fin (m + m')) :=
+  (sumIso _ _).trans (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (smashIndex m n m' n'))
+
+/-- `smashIso` intertwines `(m + nσ) ⊕ (m' + n'σ)` with `(m + m') + (n + n')σ`. -/
+theorem smashIso_equivariant (u : C₂)
+    (p : WithLp 2 (EuclideanSpace ℝ (Fin n ⊕ Fin m) × EuclideanSpace ℝ (Fin n' ⊕ Fin m'))) :
+    smashIso m n m' n' (prodRep (signRepV m n) (signRepV m' n') u p) =
+      signRepV (m + m') (n + n') u (smashIso m n m' n' p) := by
+  ext k
+  obtain ⟨k, rfl⟩ := (smashIndex m n m' n').surjective k
+  simp only [smashIso, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.piLpCongrLeft_apply,
+    Equiv.piCongrLeft'_apply, signRepV, MonoidHom.coe_mk, OneHom.coe_mk, coordSign_apply,
+    repSign_smashIndex, Equiv.symm_apply_apply]
+  rcases k with k | k <;> simp [prodRep]
+
+/-- **`RepSphere.smash` is the smash map of representation spheres**: in the coordinates of
+`toOnePoint` it is `OnePointSphere.smash` followed by the regrouping `smashIso`. -/
+theorem toLSph_smash (x : RepSphere m n) (y : RepSphere m' n') :
+    OnePointSphere.toLSph _ (toOnePoint (m + m') (n + n') (smash m n m' n' (x, y))) =
+      LSph.map (smashIso m n m' n') (OnePointSphere.toLSph _
+        (OnePointSphere.smash (signRepV m n) (signRepV m' n') (toOnePoint m n x, toOnePoint m' n' y))) := by
+  rw [toLSph_toOnePoint, toPSph_smash, PSph.toLSph_reindex, PSph.toLSph_smash,
+    OnePointSphere.toLSph_smash, toLSph_toOnePoint, toLSph_toOnePoint]
+  rfl
+
+end RepSphere
+
 end AtlasOfSpheres
