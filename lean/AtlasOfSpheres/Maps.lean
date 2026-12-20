@@ -446,4 +446,14 @@ theorem gheorghe_isaksen_eta_local (s w : ℤ) (h : 5 * w > (3 * s) + 5) (S_ℂ 
   sorry
 -- ATLAS-STUB-END: gheorghe_isaksen_eta_local
 
+-- ATLAS-STUB-BEGIN: abh_quadrics_complex_realization_onto  sha256:d3839b3de5db449d
+/-- Atlas map rule `abh_quadrics_complex_realization_onto`: Complex realization of morphisms of quadrics is onto $\pi_n(S^m)$ for $n\geq m$ (announced).
+Status announced; verification citation_checked; base \mathbb{C} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem abh_quadrics_complex_realization_onto (p q a b : ℤ) (h : (p = (2 * q) - 1 ∨ p = 2 * q) ∧ (a = (2 * b) - 1 ∨ a = 2 * b) ∧ a ≥ p ∧ p ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Surjective (motivicComplexSet p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_quadrics_complex_realization_onto
+
 end AtlasOfSpheres.Maps

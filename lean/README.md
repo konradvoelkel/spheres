@@ -230,6 +230,7 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `PointsRealization.lean` | The points functor is a realization functor |
 | `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
 | `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
+| `ComplexRealizationSet.lean` | Complex realization `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` out of the sheaf of sets, for every `a ≥ b`: in degree 0 through the derived `𝔾ₘ`-loops of `Map(T(-), S^p)` and `π_0` of a singular simplicial set as path components |
 | `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
 | `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
 | `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |

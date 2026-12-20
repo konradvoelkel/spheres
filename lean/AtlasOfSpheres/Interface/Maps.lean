@@ -2,6 +2,7 @@ import AtlasOfSpheres.Interface.Groups
 import AtlasOfSpheres.Interface.Equivariant
 import AtlasOfSpheres.Interface.Motivic
 import AtlasOfSpheres.Theory.Realization.RealizationMaps
+import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
 import AtlasOfSpheres.Theory.Realization.StableRealization
 import AtlasOfSpheres.Theory.Realization.StableC2Realization
 
@@ -37,6 +38,16 @@ formalized. -/
 noncomputable def motivicComplex (p q a b : ℕ) (hq : q ≤ p) (hb : b + 2 ≤ a) [NeZero a] :
     (UnstablePi ℂ (MotSphere ℂ p q) a b).sections →+ Additive (SpherePi p a) :=
   complexUnstable p q a b hq hb
+
+/-- **Complex realization out of the sheaf of sets** `π_{a,b}(S^{p,q})(ℂ) → πₐ(Sᵖ)`, the atlas map
+`complex_unstable` for every `a ≥ b` (`q ≤ p`), a function: `complexUnstableSet`
+(`AtlasOfSpheres/Theory/Realization/ComplexRealizationSet.lean`). For `a ≥ b + 1` it is
+`complexPiHom` on the underlying set of the group; for `a = b` a component of the `b`-fold derived
+`𝔾ₘ`-loops goes to the path component of its map on complex points, read on the cube `I^b`. The
+identifications are those of `motivicComplex`. A real definition since 2026-12-20. -/
+noncomputable def motivicComplexSet (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero a] :
+    (UnstablePiSet ℂ (MotSphere ℂ p q) a b).sections → Additive (SpherePi p a) :=
+  Additive.ofMul ∘ complexUnstableSet p q a b hq hb
 
 /-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) → πᵢ(Sᵐ)` for `m = p - q` and `i = a - b`, the atlas
 map `real_unstable`, for `a ≥ b + 2` (the abelian level): `realUnstable`

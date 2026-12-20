@@ -6,7 +6,8 @@ real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `sta
 `motivicStab` (`MotivicStabilization.lean`, out of the abelian level) and, out of the sheaf of sets, the function
 `motivicStabSet` (`MotivicStabilizationSet.lean`), stated like a map out of an unstable C₂ cell, `completion` the map `etaleCompletion` into the
 homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
-`real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`);
+`real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`) and,
+out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
 a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective; `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
@@ -259,6 +260,11 @@ def map_statement(
     return statement, binder, names
 
 
+# the maps with a function out of a motivic unstable sheaf of sets (`motivicStabSet`, Interface/Motivic.lean;
+# `motivicComplexSet`, Interface/Maps.lean)
+SET_MAPS = frozenset({"stab_motivic", "complex_unstable"})
+
+
 def _source_cell(
     mr: MapRule,
     map_id: str,
@@ -276,8 +282,9 @@ def _source_cell(
             )
         return c2_set(t, s, ctx), False
     a, comm = cell(kind, "sections", t, s, ctx)
-    if mot_sub(a) == "Set" and map_id == "stab_motivic":
-        # the stabilization out of the sheaf of sets is a function (`motivicStabSet`)
+    if mot_sub(a) == "Set" and map_id in SET_MAPS:
+        # the stabilization and complex realization out of the sheaf of sets are functions
+        # (`motivicStabSet`, `motivicComplexSet`)
         if mr.property not in C2_PROPERTIES:
             raise Unexpressible(
                 f"property {mr.property} of a map out of a sheaf of sets", "map"
@@ -363,10 +370,10 @@ def _completion(a: str, b: str) -> str | None:
 def _unstable_realization(
     a: str, b: str, field: str
 ) -> tuple[str, str, re.Match[str]] | None:
-    """(`Grp` or nothing, p q a b, the sphere and degree of the target) for a motivic unstable cell over `field`
-    and a classical one (RealizationMaps.lean)."""
+    """(`Grp`, `Set` or nothing, p q a b, the sphere and degree of the target) for a motivic unstable cell over
+    `field` and a classical one (RealizationMaps.lean)."""
     src = re.fullmatch(
-        rf"\(UnstablePi(Grp)? {field} \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+        rf"\(UnstablePi(Grp|Set)? {field} \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
         a,
     )
     arg = r"(\(.+\)|\S+)"
@@ -381,6 +388,8 @@ def _real_unstable(a: str, b: str) -> str | None:
     if hit is None:
         return None
     grp, indices, dst = hit
+    if grp == "Set":
+        return None
     conditions = OMEGA * (4 if grp else 3)
     return f"motivicReal{grp} {indices} {dst[1]} {dst[2]}{conditions}"
 
@@ -391,9 +400,10 @@ def _complex_unstable(a: str, b: str) -> str | None:
         return None
     grp, indices, dst = hit
     p, _, i, _ = indices.split(" ")
-    if grp or (dst[1], dst[2]) != (p, i):
+    if grp == "Grp" or (dst[1], dst[2]) != (p, i):
         return None
-    return f"motivicComplex {indices}{OMEGA * 2}"
+    # out of the sheaf of sets: the function `motivicComplexSet` (ComplexRealizationSet.lean)
+    return f"motivicComplex{grp} {indices}{OMEGA * 2}"
 
 
 def _complex_stable(a: str, b: str) -> str | None:
