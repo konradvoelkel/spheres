@@ -18,8 +18,9 @@ assembly of route (a) of the second stem: the first unstable step (`FirstUnstabl
   `z · y_j` with `z` of degree two (`SuspensionKernel.exists_mem_boundaryLoopProducts`), which
   vanish since `H₂(Ω_y Y) = 0`.
 
-That `H₆(Y; 𝔽₂) = 0` (in fact `H₆(Y; ℤ) ≅ ℤ/3`, Serre) is not proved in this repository: it is
-step (a3) of the plan, the computation with the Wang map of the `3`-cell of `S³` in a `K(ℤ, 3)`.
+That `H₆(Y; 𝔽₂) = 0` (in fact `H₆(Y; ℤ) ≅ ℤ/3`, Serre) is proved in `CoverHomology` and
+`CoverProducts`, by the Wang map of the `3`-cell of `S³` in a `K(ℤ, 3)`; there is
+`CoverProducts.not_subsingleton_spherePi_three_five`.
 
 ## Main results
 

@@ -355,6 +355,7 @@ def sigmaPairHom (n : ℕ) :
       ((sigmaPullbackHomeomorph b C n).continuous.comp continuous_subtypeVal).subtype_mk _⟩) rfl
 
 omit [T2Space X] in
+/-- `sigmaPairHom` is an isomorphism of pairs. -/
 theorem isIso_sigmaPairHom (n : ℕ) : IsIso (sigmaPairHom b C n) := by
   have : IsIso (TopPair.Hom.fst (sigmaPairHom b C n)) :=
     (TopCat.isoOfHomeo (X := TopCat.of (MoorePathPullback (sigmaCellMap C n) b))
@@ -401,6 +402,7 @@ def skeletonPairHom :
       ext x : 1
       exact Subtype.ext (MoorePathFrom.ext (MooreLoopSpace.toMoorePath_toMoorePathFrom _)))
 
+/-- `skeletonPairHom` is an isomorphism of pairs. -/
 theorem isIso_skeletonPairHom : IsIso (skeletonPairHom hskel) := by
   have : IsIso (TopPair.Hom.fst (skeletonPairHom hskel)) :=
     ⟨⟨TopCat.ofHom ⟨fun x ↦ ⟨x.val, x.property⟩, by fun_prop⟩, by ext; rfl, by ext; rfl⟩⟩
@@ -531,16 +533,19 @@ def baseToPreimage :
       rw [Set.mem_preimage, RelCWComplex.skeletonLT_top]; exact Set.mem_univ _⟩, by fun_prop⟩)
     (TopCat.ofHom ⟨fun x ↦ ⟨x.val, x.property⟩, by fun_prop⟩) (by ext; rfl)
 
+/-- `outerToPreimage` is an isomorphism of pairs. -/
 theorem isIso_outerToPreimage : IsIso (outerToPreimage hbA) := by
   have : IsIso (TopPair.Hom.fst (outerToPreimage hbA)) :=
     ⟨⟨TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩, by ext; rfl, by ext; rfl⟩⟩
   exact TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨⟨y.val, y.property⟩, rfl⟩
 
+/-- `baseToPreimage` is an isomorphism of pairs. -/
 theorem isIso_baseToPreimage : IsIso (baseToPreimage (X := X) (D := D) (m := m)) := by
   have : IsIso (TopPair.Hom.fst (baseToPreimage (X := X) (D := D) (m := m))) :=
     ⟨⟨TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩, by ext; rfl, by ext; rfl⟩⟩
   exact TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨⟨y.val, y.property⟩, rfl⟩
 
+/-- The end point commutes with the identifications as pairs of preimages. -/
 theorem outerEndpoint_comp_baseToPreimage :
     outerEndpoint X b _ hbA ≫ baseToPreimage (D := D) =
       outerToPreimage hbA ≫ TopCat.Hom.preimagePairMap
@@ -716,6 +721,7 @@ def pointPairMap :
     TopPair.ofSubset ({w} : Set (TopCat.of W)) ⟶ TopPair.ofSubset ({b} : Set (TopCat.of X)) :=
   TopPair.ofSubsetMap (TopCat.ofHom φ) (by rintro _ rfl; exact hφ)
 
+/-- The end point is natural in the based map `φ`. -/
 theorem loopPairMap_comp_endpointPairHom :
     loopPairMap φ hφ ≫ MoorePathFrom.endpointPairHom X b =
       MoorePathFrom.endpointPairHom W w ≫ pointPairMap φ hφ :=
@@ -763,6 +769,7 @@ def pullbackPairMap (g : C(Fin (m + 1) → I, W)) :
         (MoorePathPullback.proj (φ.comp g) b ⁻¹' Cube.boundary (Fin (m + 1))) :=
   TopPair.ofSubsetMap (TopCat.ofHom (pullbackMap φ hφ g)) fun _ hx ↦ hx
 
+/-- The map from the pullback of a cube to the paths is natural in the based map `φ`. -/
 theorem toPathFromLoopPair_comp_loopPairMap (j : J) :
     MoorePathPullback.toPathFromLoopPair (hf j) ≫ loopPairMap φ hφ =
       pullbackPairMap φ hφ (f j) ≫

@@ -76,6 +76,38 @@ noncomputable def complexProjectiveLineIso :
     TopCat.of (ComplexProjectiveSpace 1) ≅ TopCat.sphere.{0} 2 :=
   TopCat.isoOfHomeo (ComplexProjectiveSpace.homeomorphSphere2.trans Homeomorph.ulift.symm)
 
+/-- **A map `ℂP¹ → G` that is not zero on `H²(-; 𝔽₂)`**, on a simply connected space `G`, from an
+integral class of `H₂(G; ℤ)` whose reduction modulo two is not zero: the reduction is a sum of
+classes `g_*[S²]` (Hurewicz), one of them is not zero, and it is detected by a class of
+`H²(G; 𝔽₂)`. -/
+theorem exists_singularCohomologyMap_ne_zero_of_reductionModTwo_ne_zero {G : Type}
+    [TopologicalSpace G] {g₀ : G} (hG : ∀ j < 0 + 2, Subsingleton (HomotopyGroup (Fin j) G g₀))
+    (c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (1 + 1)).obj (ModuleCat.of ℤ ℤ)).obj
+      (TopCat.of G))
+    (hc : (TopCat.of G).singularHomologyReductionModTwo (1 + 1) c ≠ 0) :
+    ∃ (f : C(ComplexProjectiveSpace 1, G)) (x : Coh (ZMod 2) (TopCat.of G) 2),
+      TopCat.singularCohomologyMap (TopCat.ofHom f) 2 x ≠ 0 := by
+  -- it is a sum of classes `g_*[S²]`, so one of them is not zero
+  have hmem := reductionModTwo_mem_span_sphereImages (G := G) (d := 1) (c := c)
+    (by rw [sphericalClasses_eq_top hG]; trivial)
+  obtain ⟨s, ⟨g, rfl⟩, hs⟩ : ∃ s ∈ sphereImages (ZMod 2) G 1, s ≠ 0 := by
+    by_contra h
+    push Not at h
+    refine hc ?_
+    have : Submodule.span (ZMod 2) (sphereImages (ZMod 2) G 1) = ⊥ :=
+      (Submodule.span_eq_bot).2 h
+    rw [this] at hmem
+    exact (Submodule.mem_bot _).1 hmem
+  -- precompose with `ℂP¹ ≅ S²`
+  let F := (singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj
+    (𝟙_ (ModuleCat.{0} (ZMod 2)))
+  let e := complexProjectiveLineIso
+  obtain ⟨x, hx⟩ := exists_singularCohomologyMap_ne_zero (ZMod 2) (e.hom ≫ g)
+    (F.map e.inv (singularHomologyTopCatSphereGenerator (ZMod 2) 1)) (by
+      rw [← ConcreteCategory.comp_apply, ← F.map_comp, e.inv_hom_id_assoc]
+      exact hs)
+  exact ⟨(e.hom ≫ g).hom, x, hx⟩
+
 variable {X : Type} [TopologicalSpace X] (b : X)
 
 /-- **(a4) A map `ℂP¹ → Ω_b X` that is not zero on `H²(-; 𝔽₂)`** for a `2`-connected space `X`
@@ -126,26 +158,7 @@ theorem exists_singularCohomologyMap_complexProjectiveLine_ne_zero
       rw [TopCat.ker_singularHomologyReductionModTwo]
       exact ⟨φ.symm u, by rw [LinearMap.lsmul_apply, two_smul]; exact hz.symm⟩
     exact hzk
-  -- it is a sum of classes `g_*[S²]`, so one of them is not zero
-  have hmem := reductionModTwo_mem_span_sphereImages (G := Ω) (d := 1) (c := φ z)
-    (by rw [sphericalClasses_eq_top hΩ]; trivial)
-  obtain ⟨s, ⟨g, rfl⟩, hs⟩ : ∃ s ∈ sphereImages (ZMod 2) Ω 1, s ≠ 0 := by
-    by_contra h
-    push Not at h
-    refine hρ ?_
-    have : Submodule.span (ZMod 2) (sphereImages (ZMod 2) Ω 1) = ⊥ :=
-      (Submodule.span_eq_bot).2 h
-    rw [this] at hmem
-    exact (Submodule.mem_bot _).1 hmem
-  -- precompose with `ℂP¹ ≅ S²`
-  let F := (singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj
-    (𝟙_ (ModuleCat.{0} (ZMod 2)))
-  let e := complexProjectiveLineIso
-  obtain ⟨x, hx⟩ := exists_singularCohomologyMap_ne_zero (ZMod 2) (e.hom ≫ g)
-    (F.map e.inv (singularHomologyTopCatSphereGenerator (ZMod 2) 1)) (by
-      rw [← ConcreteCategory.comp_apply, ← F.map_comp, e.inv_hom_id_assoc]
-      exact hs)
-  exact ⟨(e.hom ≫ g).hom, x, hx⟩
+  exact exists_singularCohomologyMap_ne_zero_of_reductionModTwo_ne_zero hΩ (φ z) hρ
 
 /-- **(a1) The first unstable step, modulo two**: a `2`-connected space `X` with `H₃(X; 𝔽₂) ≠ 0` and
 `H₅(X; 𝔽₂) = 0` has `π₄(X) ≠ 0`. If `π₄(X) = 0`, then `π₃(Ω_b X) = 0` at every base point, and the

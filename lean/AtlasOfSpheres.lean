@@ -24,6 +24,7 @@ import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
 import AtlasOfSpheres.Theory.Classical.SecondStem
+import AtlasOfSpheres.Theory.Classical.SecondStemValue
 import AtlasOfSpheres.Theory.Classical.SuspensionKernel
 import AtlasOfSpheres.Theory.Classical.SphericalProducts
 import AtlasOfSpheres.Theory.Classical.FirstUnstable

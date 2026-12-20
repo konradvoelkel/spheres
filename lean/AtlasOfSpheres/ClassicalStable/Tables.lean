@@ -140,7 +140,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/toda_stable
 theorem toda_stable_stems.k2 :
     Nonempty (StableStem 2 ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact SecondStem.stableStem_two
 -- ATLAS-STUB-END: toda_stable_stems.k2
 
 -- ATLAS-STUB-BEGIN: toda_stable_stems.k3  sha256:74608fc93f7f574e

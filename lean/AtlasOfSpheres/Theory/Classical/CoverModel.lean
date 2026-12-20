@@ -88,6 +88,7 @@ section Sphere
 /-- `S³` as an object of `TopCat`. -/
 abbrev S3 : TopCat.{0} := TopCat.of (Sphere 3)
 
+/-- `S³` is the unit sphere in a space of dimension `3 + 1`. -/
 lemma card_fin : Fintype.card (Fin (3 + 1)) = 3 + 1 := rfl
 
 /-- The CW structure on `S³`: the pole and one `3`-cell. -/
@@ -99,6 +100,7 @@ attribute [local instance] s3CWComplex
 /-- The pole of `S³`, the `0`-cell. -/
 abbrev pole : S3 := spherePolePoint card_fin
 
+/-- `S³` has no cells of dimension above `4`. -/
 lemma isEmpty_cell (m : ℕ) (hm : 4 < m) : IsEmpty (cell (univ : Set S3) m) :=
   isEmpty_cell_sphereSpaceCWComplex card_fin (by omega)
 
@@ -136,8 +138,9 @@ abbrev model : Set (MoorePathFrom K (j pole)) := pathsInto (K : Type) (j pole) (
 /-- The model, as the Moore paths between the pole and `S³`. -/
 def modelHomeomorphPathsBetween :
     model ≃ₜ MoorePath.pathsBetween ({j pole} : Set K) (range j) where
-  toFun ω := ⟨ω.1.1, MoorePath.mem_pathsBetween.2 ⟨ω.1.2, ω.2⟩⟩
-  invFun γ := ⟨⟨γ.1, (MoorePath.mem_pathsBetween.1 γ.2).1⟩, (MoorePath.mem_pathsBetween.1 γ.2).2⟩
+  toFun ω := ⟨ω.val.val, MoorePath.mem_pathsBetween.2 ⟨ω.val.property, ω.property⟩⟩
+  invFun γ := ⟨⟨γ.val, (MoorePath.mem_pathsBetween.1 γ.property).1⟩,
+    (MoorePath.mem_pathsBetween.1 γ.property).2⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
@@ -154,39 +157,39 @@ def jHomeomorph : S3 ≃ₜ range j :=
 a point `z` of `S³` with a path from `j z` to the pole. -/
 def unitPathsHomeomorphCover :
     unitPathsBetween ({j pole} : Set K) (range j) ≃ₜ nConnectedCover 3 S3 pole where
-  toFun p := ⟨(jHomeomorph.symm ⟨p.1 1, p.2.2⟩, p.1.comp σc), by
+  toFun p := ⟨(jHomeomorph.symm ⟨p.val 1, p.property.2⟩, p.val.comp σc), by
     refine ⟨?_, ?_⟩
-    · change p.1 (σ 0) = j (jHomeomorph.symm ⟨p.1 1, p.2.2⟩)
+    · change p.val (σ 0) = j (jHomeomorph.symm ⟨p.val 1, p.property.2⟩)
       rw [symm_zero]
-      exact (congrArg Subtype.val (jHomeomorph.apply_symm_apply ⟨p.1 1, p.2.2⟩)).symm
-    · change p.1 (σ 1) = j pole
+      exact (congrArg Subtype.val (jHomeomorph.apply_symm_apply ⟨p.val 1, p.property.2⟩)).symm
+    · change p.val (σ 1) = j pole
       rw [symm_one]
-      exact p.2.1⟩
-  invFun q := ⟨q.1.2.comp σc, by
+      exact p.property.1⟩
+  invFun q := ⟨q.val.2.comp σc, by
     refine ⟨?_, ?_⟩
-    · change q.1.2 (σ 0) ∈ ({j pole} : Set K)
+    · change q.val.2 (σ 0) ∈ ({j pole} : Set K)
       rw [symm_zero]
-      exact q.2.2
-    · change q.1.2 (σ 1) ∈ range j
-      rw [symm_one, q.2.1]
+      exact q.property.2
+    · change q.val.2 (σ 1) ∈ range j
+      rw [symm_one, q.property.1]
       exact mem_range_self _⟩
   left_inv p := by
     apply Subtype.ext
     ext t
-    change p.1 (σ (σ t)) = p.1 t
+    change p.val (σ (σ t)) = p.val t
     rw [symm_symm]
   right_inv q := by
     apply Subtype.ext
     refine Prod.ext ?_ ?_
-    · change jHomeomorph.symm ⟨q.1.2 (σ 1), _⟩ = q.1.1
-      have h : (⟨q.1.2 (σ 1), by rw [symm_one, q.2.1]; exact mem_range_self _⟩ : range j) =
-          jHomeomorph q.1.1 := by
+    · change jHomeomorph.symm ⟨q.val.2 (σ 1), _⟩ = q.val.1
+      have h : (⟨q.val.2 (σ 1), by rw [symm_one, q.property.1]; exact mem_range_self _⟩ : range j) =
+          jHomeomorph q.val.1 := by
         apply Subtype.ext
-        change q.1.2 (σ 1) = j q.1.1
-        rw [symm_one, q.2.1]
+        change q.val.2 (σ 1) = j q.val.1
+        rw [symm_one, q.property.1]
       rw [h, Homeomorph.symm_apply_apply]
     · ext t
-      change q.1.2 (σ (σ t)) = q.1.2 t
+      change q.val.2 (σ (σ t)) = q.val.2 t
       rw [symm_symm]
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _

@@ -351,7 +351,7 @@ def test_statements_of_the_atlas() -> None:
     by_key = {s.key: s for s in known}
     stem = by_key["serre_stem_1"]
     assert stem.name == "AtlasOfSpheres.ClassicalUnstable.serre_stem_1"
-    assert stem.proved and not by_key["serre_stem_2"].proved
+    assert stem.proved and not by_key["serre_stem_3_stable"].proved
     assert A.resolve("serre_stem_1", known) == stem.name
     assert A.resolve("Some.Lean.name", known) == "Some.Lean.name"
     twice = [*known, A.Statement("serre_stem_1", "Other.serre_stem_1", True)]

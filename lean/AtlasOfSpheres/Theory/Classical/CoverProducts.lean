@@ -68,25 +68,25 @@ theorem nullhomotopic_of_subsingleton_pi {X : Type} [TopologicalSpace X] {m : �
     simp at hx
   have ha (x : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) :
       ‖L x‖⁻¹ • L x ∈ sphere (0 : Fin (m + 1) → ℝ) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne x.2)]
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne x.property)]
   have hb (x : sphere (0 : Fin (m + 1) → ℝ) 1) :
       ‖L.symm x‖⁻¹ • L.symm x ∈ sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne' x.2)]
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hne' x.property)]
   let a : C(sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, sphere (0 : Fin (m + 1) → ℝ) 1) :=
     ⟨fun x ↦ ⟨‖L x‖⁻¹ • L x, ha x⟩,
       Continuous.subtype_mk (f := fun x : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ↦
-        ‖L x‖⁻¹ • L x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne x.2)
+        ‖L x‖⁻¹ • L x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne x.property)
         (by fun_prop)) ha⟩
   let b : C(sphere (0 : Fin (m + 1) → ℝ) 1, sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) :=
     ⟨fun x ↦ ⟨‖L.symm x‖⁻¹ • L.symm x, hb x⟩,
       Continuous.subtype_mk (f := fun x : sphere (0 : Fin (m + 1) → ℝ) 1 ↦
-        ‖L.symm x‖⁻¹ • L.symm x) (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne' x.2)
-        (by fun_prop)) hb⟩
+        ‖L.symm x‖⁻¹ • L.symm x)
+        (Continuous.smul (Continuous.inv₀ (by fun_prop) fun x ↦ hne' x.property) (by fun_prop)) hb⟩
   have hab : (g.comp a).comp b = g := by
     ext x
     refine congrArg g (Subtype.ext ?_)
     change ‖L (‖L.symm x‖⁻¹ • L.symm x)‖⁻¹ • L (‖L.symm x‖⁻¹ • L.symm x) = x
-    have hx := hne' x.2
+    have hx := hne' x.property
     rw [map_smul, L.apply_symm_apply, norm_smul, norm_inv, norm_norm, norm_eq_of_mem_sphere,
       mul_one, inv_inv, smul_smul, mul_inv_cancel₀ hx, one_smul]
   rw [← hab]
@@ -171,6 +171,7 @@ attribute [local instance] CoverModel.kCWComplex
 /-- The Moore loops on `K = K(ℤ, 3)` at the pole. -/
 abbrev L : Type := MooreLoopSpace (K : Type) (j pole)
 
+/-- `L` is path-connected: `K` is simply connected, its `2`-skeleton being a point. -/
 instance pathConnectedSpace_L : PathConnectedSpace L :=
   (MooreLoopSpace.pathConnectedSpace_iff_subsingleton_pi1 (j pole)).2
     (SuspensionKernel.subsingleton_homotopyGroup_of_skeletonLT_eq skeletonLT_three 1 (by omega))
@@ -214,6 +215,7 @@ theorem isNConnected_g : g.IsNConnected 3 :=
 def gT : TopCat.sphere.{0} 2 ⟶ TopCat.of L :=
   TopCat.ofHom (g.comp ⟨ULift.down, continuous_uliftDown⟩)
 
+/-- `gT`, the map `g` on TauCeti's sphere, is `3`-connected like `g`. -/
 theorem isNConnected_gT : (gT.hom).IsNConnected 3 :=
   (Homeomorph.ulift.isWeakHomotopyEquivalence.isNConnected_comp_iff').2 isNConnected_g
 
@@ -230,6 +232,7 @@ def phi : C(ComplexProjectiveSpace 3, L) :=
 abbrev incl₁₃ : C(ComplexProjectiveSpace 1, ComplexProjectiveSpace 3) :=
   (ComplexProjectiveSpace.inclusion 2).comp (ComplexProjectiveSpace.inclusion 1)
 
+/-- `φ` restricted to `CP¹` is `g`, through `CP¹ ≃ S²`. -/
 theorem phi_comp_incl₁₃ :
     phi.comp incl₁₃ = g.comp ComplexProjectiveSpace.homeomorphSphere2.toContinuousMap := by
   have h₃ : phi.comp (ComplexProjectiveSpace.inclusion 2) = phi₂ :=
@@ -298,6 +301,7 @@ abbrev sigma₂ : Hom' (ZMod 2) (1 + 1) (TopCat.of L) :=
   ((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj (𝟙_ _)).map gT
     (singularHomologyTopCatSphereGenerator (ZMod 2) 1)
 
+/-- `gT` is an isomorphism on `H₂(-; 𝔽₂)`, being `3`-connected. -/
 theorem isIso_gT_two :
     IsIso (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj (𝟙_ _)).map gT) :=
   isNConnected_gT.isIso_singularHomologyMap (R := ZMod 2) (m := 1 + 1) (by omega)
@@ -518,15 +522,18 @@ theorem slantPair_fst (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + (1 + 
        continuous_toFun := by fun_prop
        map_zero_left := fun z ↦ by simp [hr]
        map_one_left := fun z ↦ by simp }⟩
-  have hH := ContinuousMap.singularHomologyFunctor_map_eq_of_homotopic (𝟙_ (ModuleCat.{0} (ZMod 2)))
-    (0 + (1 + 1)) H
+  have hH : ((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (0 + (1 + 1))).obj
+      (𝟙_ (ModuleCat.{0} (ZMod 2)))).map r = 𝟙 _ := by
+    have := ContinuousMap.singularHomologyFunctor_map_eq_of_homotopic
+      (𝟙_ (ModuleCat.{0} (ZMod 2))) (0 + (1 + 1)) H
+    rw [TopCat.ofHom_hom] at this
+    rw [this, show TopCat.ofHom (ContinuousMap.id L) = 𝟙 (TopCat.of L) from rfl,
+      CategoryTheory.Functor.map_id]
   have : Injective (𝟙_ (ModuleCat.{0} (ZMod 2))) :=
     ModuleCat.injective_of_isSemisimpleRing (ZMod 2) _
   refine ((TopCat.of L).singularKronecker_bijective (ZMod 2) (0 + (1 + 1))).1 ?_
   rw [TopCat.singularKronecker_naturality]
-  erw [hH]
-  rw [show TopCat.ofHom (ContinuousMap.id L) = 𝟙 (TopCat.of L) from rfl,
-    CategoryTheory.Functor.map_id, Category.id_comp]
+  rw [hH, Category.id_comp]
 
 /-- **The slant component of `ρ^* x` is the constant `x(g_*[S²])`**: its value at the unit loop
 is the value of `ρ^* x` on `[S²] × [1] = (s ↦ (s, 1))_*[S²]`, and `ρ(s, 1) = g(s)`. -/
@@ -541,7 +548,7 @@ theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + 
   let gen := singularHomologyTopCatSphereGenerator (ZMod 2) 1
   let i₁ : S2 ⟶ S2 ⊗ TopCat.of L :=
     CartesianMonoidalCategory.lift (𝟙 S2) (TopCat.ofHom (ContinuousMap.const S2 (1 : L)))
-  show ((S2 ⊗ TopCat.of L).singularKronecker (ZMod 2) (1 + 1)
+  change ((S2 ⊗ TopCat.of L).singularKronecker (ZMod 2) (1 + 1)
       (TopCat.singularCohomologyMap ρL (1 + 1) x)).hom
     ((((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).map (λ_ U₁).hom).app _)
       ((S2.singularHomologyCross (TopCat.of L) U₁ U₁ (1 + 1) 0 (1 + 1) (add_zero _))
@@ -550,16 +557,16 @@ theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + 
   have hc := ConcreteCategory.congr_hom (TopCat.singularHomology₀Section_singularHomologyCross
     S2 (TopCat.of L) U₁ U₁ (1 + 1) (1 : L) (𝟙 _)) gen
   simp only [ConcreteCategory.comp_apply, Category.id_comp] at hc
-  erw [ModuleCat.MonoidalCategory.rightUnitor_inv_apply,
+  rw [ModuleCat.MonoidalCategory.rightUnitor_inv_apply,
     ModuleCat.MonoidalCategory.whiskerLeft_apply] at hc
-  erw [hc]
+  rw [hc]
   -- the coefficient maps cancel
   have hnat := ConcreteCategory.congr_hom
     (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).map (λ_ U₁).hom).naturality i₁)
     ((((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).map
       ((ρ_ U₁).inv ≫ U₁ ◁ 𝟙 _)).app S2) gen)
-  erw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at hnat
-  erw [hnat]
+  rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at hnat
+  refine (congrArg (ModuleCat.Hom.hom _) hnat).trans ?_
   have hcoef : (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).map (λ_ U₁).hom).app S2)
       ((((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).map
         ((ρ_ U₁).inv ≫ U₁ ◁ 𝟙 _)).app S2) gen) = gen := by
@@ -570,7 +577,7 @@ theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + 
       MonoidalCategory.whiskerLeft_id, Category.comp_id, hu,
       CategoryTheory.Functor.map_id, NatTrans.id_app]
     rfl
-  erw [hcoef]
+  rw [hcoef]
   -- Kronecker naturality and `ρ(s, 1) = g(s)`
   have hk := ConcreteCategory.congr_hom (TopCat.singularKronecker_naturality ρL (ZMod 2) (1 + 1) x)
     ((((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj U₁).map i₁) gen)
@@ -579,7 +586,7 @@ theorem eval_slantPair_snd (x : ProjectivePlane.Coh (ZMod 2) (TopCat.of L) (0 + 
       ((((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj U₁).map i₁) gen) =
         (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2)) (1 + 1)).obj U₁).map gT) gen := by
     rw [← ConcreteCategory.comp_apply, ← CategoryTheory.Functor.map_comp, hg]
-  erw [hk, ConcreteCategory.comp_apply, hm]
+  rw [hk, ConcreteCategory.comp_apply, hm]
 
 /-- **A product with `g_*[S²]` that is not zero**: there is `ζ ∈ H₄(L; 𝔽₂)` with
 `ζ · g_*[S²] ≠ 0`. Take `x ∈ H²(L; 𝔽₂)` with `x(g_*[S²]) ≠ 0` and `ζ` with `(x ⌣ x)(ζ) ≠ 0`
@@ -620,7 +627,7 @@ theorem exists_pontryaginMul_ne_zero :
   have hp := pontryaginMul_map_right (ZMod 2) gT (p := 1 + 1)
     (q := 0 + 0 + (1 + 1) + 0 + (1 + 1)) rfl (singularHomologyTopCatSphereGenerator (ZMod 2) 1) ζ
   rw [show ((-1 : ℤ) ^ ((1 + 1) * (0 + 0 + (1 + 1) + 0 + (1 + 1)))) = 1 by norm_num, one_smul] at hp
-  erw [← hp, h0, map_zero] at hc
+  rw [← hp, h0, map_zero] at hc
   exact mul_ne_zero hx hζ hc.symm
 
 end Specialize
@@ -690,7 +697,7 @@ theorem exists_clsY_ne_zero : ∃ c, clsY c ≠ 0 := by
     obtain ⟨c, z, rfl⟩ := Set.mem_iUnion.1 hg
     rw [SetLike.mem_coe, LinearMap.mem_ker]
     have := homologyπ_mulCycles (ZMod 2) (G := L) z (y c)
-    erw [this]
+    rw [this]
     rw [show (singularCubicalHomologyIso (ZMod 2) (TopCat.of L) (1 + 1)).inv
       (((normalizedCubicalChainComplex (ZMod 2)).obj (TopCat.of L)).homologyπ (1 + 1) (y c)) = 0
         from h c]
@@ -699,9 +706,9 @@ theorem exists_clsY_ne_zero : ∃ c, clsY c ≠ 0 := by
   have h₁ := hker (hspan ((singularCubicalHomologyIso (ZMod 2) (TopCat.of L) (0 + (1 + 1))).hom
     sigma₂))
   rw [LinearMap.mem_ker] at h₁
-  erw [← ConcreteCategory.comp_apply, Iso.hom_inv_id] at h₁
-  exact h₁
+  exact (Iso.hom_inv_id_apply _ sigma₂).symm.trans h₁
 
+/-- If `u = b • v` and `w = a • v` with `a ≠ 0`, then `u = (b / a) • w`. -/
 private theorem smul_aux {M : Type} [AddCommGroup M] [Module (ZMod 2) M] {u w v : M}
     {a b : ZMod 2} (ha0 : a ≠ 0) (hu : u = b • v) (hw : w = a • v) : u = (b * a⁻¹) • w := by
   rw [hu, hw, smul_smul, mul_assoc, inv_mul_cancel₀ ha0, mul_one]
@@ -729,9 +736,9 @@ theorem productsSix_eq_top : productsSix = ⊤ := by
   have hGv : iso.inv G = TopCat.pontryaginMul (ZMod 2) (TopCat.of L) (3 + 1) (1 + 1)
       (3 + 1 + (1 + 1)) rfl ζ sigma₂ := by
     have := homologyπ_mulCycles (ZMod 2) (G := L) z (y c)
-    erw [this, hz, ← hcs]
-    erw [← ConcreteCategory.comp_apply, Iso.hom_inv_id]
-    rfl
+    rw [this, hz, ← hcs]
+    exact congrArg (fun t ↦ TopCat.pontryaginMul (ZMod 2) (TopCat.of L) (3 + 1) (1 + 1)
+      (3 + 1 + (1 + 1)) rfl t (clsY c)) (Iso.hom_inv_id_apply _ ζ)
   have hne : iso.inv G ≠ 0 := by
     rw [hGv]
     exact hζ

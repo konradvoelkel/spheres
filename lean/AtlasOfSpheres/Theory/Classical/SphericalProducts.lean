@@ -93,7 +93,10 @@ theorem reductionModTwo_mem_span_sphereImages {d : ℕ}
   obtain ⟨r, hr⟩ := exists_eq_smul_singularHomologyTopCatSphereGenerator (ZMod 2) d
     (TopCat.singularHomologyReductionModTwo _ (d + 1)
       ((GenLoop.hurewicz (ModuleCat.of ℤ ℤ) (diskBoundaryGenLoop.{0} (d + 1))).hom 1))
-  erw [hr, map_smul]
+  have h' := (congrArg (ConcreteCategory.hom (((singularHomologyFunctor (ModuleCat.{0} (ZMod 2))
+    (d + 1)).obj (𝟙_ _)).map (GenLoop.diskBoundaryMap (X := TopCat.of G) p))) hr).trans
+      (map_smul _ _ _)
+  refine (congrArg (· ∈ S.toAddSubgroup) h').mpr ?_
   exact S.smul_mem r (Submodule.subset_span ⟨GenLoop.diskBoundaryMap p, rfl⟩)
 
 /-- **`H₂(Ω_b X; 𝔽₂)` is spanned by spherical classes** when `π₁(X, b)` and `π₂(X, b)` vanish:
