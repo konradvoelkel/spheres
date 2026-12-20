@@ -63,13 +63,16 @@ def stage : ℕ → Σ Y : TopCat.{u}, Y × (Y ⟶ X)
 abbrev stageIncl (k : ℕ) : (stage f z c k).1 ⟶ (stage f z c (k + 1)).1 :=
   cwApproximationStepIncl _ _ _
 
+/-- The inclusion of a stage keeps the base point. -/
 lemma stageIncl_basepoint (k : ℕ) :
     stageIncl f z c k (stage f z c k).2.1 = (stage f z c (k + 1)).2.1 := rfl
 
+/-- The inclusion of a stage commutes with the maps to `X`. -/
 lemma stageIncl_comp (k : ℕ) :
     stageIncl f z c k ≫ (stage f z c (k + 1)).2.2 = (stage f z c k).2.2 :=
   cwApproximationStepIncl_comp_cwApproximationStepMap _ _ _
 
+/-- Every stage is Hausdorff when `Z` is. -/
 instance instT2SpaceStage [T2Space Z] (k : ℕ) : T2Space (stage f z c k).1 := by
   induction k with
   | zero => assumption
@@ -79,6 +82,7 @@ instance instT2SpaceStage [T2Space Z] (k : ℕ) : T2Space (stage f z c k).1 := b
 def stages : ℕ ⥤ TopCat.{u} :=
   Functor.ofSequence (X := fun k ↦ (stage f z c k).1) (stageIncl f z c)
 
+/-- The map of the sequence from stage `k` to stage `k + 1` is the inclusion. -/
 lemma stages_map_succ (k : ℕ) :
     (stages f z c).map (homOfLE (Order.le_succ k)) = stageIncl f z c k :=
   Functor.ofSequence_map_homOfLE_succ _ k
@@ -121,6 +125,7 @@ def incl : Z ⟶ space f z c := (isoBot f z c).inv ≫ colimit.ι (tower f z c) 
 /-- The map of the CW approximation to `X`, induced by the maps of the stages. -/
 def map : space f z c ⟶ X := colimit.desc _ ((stagesCocone f z c).whisker (shift c))
 
+/-- On step `i` of the tower, the map to `X` is the map of stage `i - (c + 2)`. -/
 lemma colimit_ι_map (i : ℕ) :
     colimit.ι (tower f z c) i ≫ map f z c = (stage f z c (i - (c + 2))).2.2 :=
   colimit.ι_desc _ _
@@ -196,9 +201,11 @@ theorem isEmpty_attachCells (m : ℕ) (hm : m < c + 2) :
   rw [towerAttachCells, dite_eq_left_of_eq_true (eq_true hm)]
   exact inferInstanceAs (IsEmpty PEmpty)
 
+/-- The CW approximation is Hausdorff when `Z` is. -/
 instance instT2SpaceSpace [T2Space Z] : T2Space (space f z c) :=
   (relativeCWComplex f z c).t2Space
 
+/-- The CW approximation is path-connected when `Z` is: it has no `0`-cells over `Z`. -/
 instance instPathConnectedSpaceSpace [T2Space Z] [PathConnectedSpace Z] :
     PathConnectedSpace (space f z c) :=
   (relativeCWComplex f z c).pathConnectedSpace (isEmpty_attachCells f z c 0 (by omega))

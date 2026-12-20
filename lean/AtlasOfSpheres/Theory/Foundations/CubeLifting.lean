@@ -30,18 +30,22 @@ namespace CubeLifting
 
 variable {n : ℕ} {f : C(E, B)}
 
+/-- Cube lifting is stable under composition. -/
 theorem comp {g : C(B, C)} (hg : CubeLifting n g) (hf : CubeLifting n f) :
     CubeLifting n (g.comp f) := fun β α h ↦ by
   obtain ⟨γ, hγ, hγ'⟩ := hg (f.comp β) α h
   obtain ⟨δ, hδ, hδ'⟩ := hf β γ fun y ↦ (hγ y).symm
   exact ⟨δ, hδ, fun t ↦ (congrArg g (hδ' t)).trans (hγ' t)⟩
 
+/-- A map that lifts `n`-cubes is onto on `πₙ`. -/
 theorem surjective_map (hf : CubeLifting n f) {e : E} {b : B} (he : f e = b) :
     Function.Surjective (HomotopyGroup.map (N := Fin n) f he) := by
   refine Quotient.ind fun p ↦ ?_
-  obtain ⟨γ, hγ, hγ'⟩ := hf (.const _ e) p.1 fun y ↦ he.trans (p.2 y y.2).symm
+  obtain ⟨γ, hγ, hγ'⟩ := hf (.const _ e) p.val fun y ↦ he.trans (p.property y y.property).symm
   exact ⟨⟦⟨γ, fun y hy ↦ hγ ⟨y, hy⟩⟩⟧, congrArg _ (GenLoop.ext _ _ hγ')⟩
 
+/-- A map that lifts `(n + 1)`-cubes is injective on `πₙ`: a homotopy between the images of two
+loops, read as an `(n + 1)`-cube, lifts to a homotopy between the loops. -/
 theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b) :
     Function.Injective (HomotopyGroup.map (N := Fin n) f he) := by
   refine Quotient.ind₂ fun p q h ↦ Quotient.sound ?_
@@ -49,7 +53,8 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
   let φ := TauCeti.cubeSplitHomeomorph n
   have hφ (y : Cube.boundary (Fin (n + 1))) :
       (φ y).1 = 0 ∨ (φ y).1 = 1 ∨ (φ y).2 ∈ Cube.boundary (Fin n) := by
-    have := (TauCeti.cubeSplitHomeomorph_mem_prodBoundary_iff (y := (y : I^(Fin (n + 1))))).2 y.2
+    have := (TauCeti.cubeSplitHomeomorph_mem_prodBoundary_iff (y := (y : I^(Fin (n + 1))))).2
+      y.property
     rwa [TauCeti.Cube.mem_prodBoundary_iff, or_assoc] at this
   let β : C(Cube.boundary (Fin (n + 1)), E) :=
     ⟨fun y ↦ if ((φ y).1 : ℝ) ≤ 1 / 2 then p (φ y).2 else q (φ y).2, by
@@ -58,7 +63,7 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
       rcases hφ y with h0 | h1 | h2
       · rw [h0] at hy; norm_num at hy
       · rw [h1] at hy; norm_num at hy
-      · exact (p.2 _ h2).trans (q.2 _ h2).symm⟩
+      · exact (p.property _ h2).trans (q.property _ h2).symm⟩
   obtain ⟨γ, hγ, hγ'⟩ := hf β (K.toContinuousMap.comp φ.toContinuousMap) fun y ↦ by
     change f (if ((φ y).1 : ℝ) ≤ 1 / 2 then p (φ y).2 else q (φ y).2) = K (φ y)
     rcases hφ y with h0 | h1 | h2
@@ -69,7 +74,7 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
     · refine Eq.trans ?_ (K.eq_fst (φ y).1 h2).symm
       split_ifs
       · rfl
-      · exact congrArg f ((q.2 _ h2).trans (p.2 _ h2).symm)
+      · exact congrArg f ((q.property _ h2).trans (p.property _ h2).symm)
   have key (s : I) (t : I^(Fin n)) (hs : s = 0 ∨ s = 1 ∨ t ∈ Cube.boundary (Fin n)) :
       γ (φ.symm (s, t)) = if (s : ℝ) ≤ 1 / 2 then p t else q t := by
     have hm : φ.symm (s, t) ∈ Cube.boundary (Fin (n + 1)) := by
@@ -86,8 +91,9 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
   · refine (key s t (.inr (.inr ht))).trans ?_
     split_ifs
     · rfl
-    · exact (q.2 t ht).trans (p.2 t ht).symm
+    · exact (q.property t ht).trans (p.property t ht).symm
 
+/-- A map that lifts `n`- and `(n + 1)`-cubes is bijective on `πₙ`. -/
 theorem bijective_map (hf : CubeLifting n f) (hf' : CubeLifting (n + 1) f) {e : E} {b : B}
     (he : f e = b) : Function.Bijective (HomotopyGroup.map (N := Fin n) f he) :=
   ⟨hf'.injective_map he, hf.surjective_map he⟩

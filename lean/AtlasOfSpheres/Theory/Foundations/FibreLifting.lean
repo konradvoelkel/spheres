@@ -38,6 +38,8 @@ def pairOver (h : G ≫ p = p' ≫ g) (w : B') :
   TopPair.ofHom (G.preimageMapOver h (mapsTo_univ _ _))
     (G.preimageMapOver h (by rintro _ rfl; rfl)) (by ext x; rfl)
 
+/-- `pairOver` is natural for `relMap`: the square from `(E', p'⁻¹(w))` to `(B, {g w})` through
+`(E, p⁻¹(g w))` and through `(B', {w})` commutes in homology. -/
 lemma pairOver_comp (h : G ≫ p = p' ≫ g) (w : B') (k : ℕ) :
     TopPair.singularHomologyMap (pairOver h w) (ModuleCat.of R R) k ≫
         relMap p R (subset_univ {g w}) k =
@@ -48,17 +50,19 @@ lemma pairOver_comp (h : G ≫ p = p' ≫ g) (w : B') (k : ℕ) :
   refine congrArg (fun f ↦ TopPair.singularHomologyMap f (ModuleCat.of R R) k)
     (TopPair.hom_ext_of_fst _ ?_)
   ext x
-  exact Subtype.ext (ConcreteCategory.congr_hom h x.1)
+  exact Subtype.ext (ConcreteCategory.congr_hom h x.val)
 
 /-- The part over the point. -/
 lemma pairOver_fst (h : G ≫ p = p' ≫ g) (w : B') : TopPair.Hom.fst (pairOver h w) =
     (preimageUnivIso p').hom ≫ G ≫ (preimageUnivIso p).inv := by
   ext x; rfl
 
+/-- On the total spaces, `pairOver` is `G`, up to the preimages of the whole base. -/
 lemma map_pairOver_fst (h : G ≫ p = p' ≫ g) (w : B') (k : ℕ) :
     (H R k).map (X := TopCat.of (p' ⁻¹' univ)) (Y := TopCat.of (p ⁻¹' univ))
         (TopPair.Hom.fst (pairOver h w)) =
-      (H R k).map (preimageUnivIso p').hom ≫ (H R k).map G ≫ (H R k).map (preimageUnivIso p).inv := by
+      (H R k).map (preimageUnivIso p').hom ≫ (H R k).map G ≫
+        (H R k).map (preimageUnivIso p).inv := by
   rw [← Functor.map_comp, ← Functor.map_comp]
   exact congrArg _ (pairOver_fst h w)
 
@@ -75,6 +79,7 @@ theorem isIso_pairOver (h : G ≫ p = p' ≫ g) (w : B') (hG : ∀ k, IsIso ((H 
   exact TopPair.isIso_singularHomologyMap_of_isIso _ _ k (h₁ k) (h₂ k) (fun m _ ↦ h₁ m)
     fun m _ ↦ h₂ m
 
+/-- Over identities, the map of the fibres of a point is an isomorphism (both are points). -/
 lemma isIso_preimageMapOver_id (g : B' ⟶ B) (w : B') :
     IsIso (g.preimageMapOver (p := 𝟙 B) (p' := 𝟙 B') (s := g) rfl (T := {w}) (U := {g w})
       (by rintro _ rfl; rfl)) := by
@@ -85,6 +90,7 @@ lemma isIso_preimageMapOver_id (g : B' ⟶ B) (w : B') :
   ext x
   exact congrArg Subtype.val (Subsingleton.elim (α := (𝟙 B : B ⟶ B) ⁻¹' {g w}) _ _)
 
+/-- The map of fibres from a pullback is an isomorphism. -/
 lemma isIso_preimageMapOver_pullback (p : E ⟶ B) (g : B' ⟶ B) (w : B') :
     IsIso ((TopCat.pullbackSnd g p).preimageMapOver (p := p) (p' := TopCat.pullbackFst g p) (s := g)
       (TopCat.pullbackCone g p).condition.symm (T := {w}) (U := {g w}) (by rintro _ rfl; rfl)) :=
@@ -170,7 +176,8 @@ theorem mono_fibre_pullback {R : Type u} [Ring R] {E B S : TopCat.{u}} (p : E �
       ← TopPair.singularHomologyπ_naturality, comp_zero]
     have h0 : (H R (m + 1)).map (X := TopCat.of ((𝟙 S : S ⟶ S) ⁻¹' univ))
         (Y := TopCat.of ((𝟙 B : B ⟶ B) ⁻¹' univ)) (TopPair.Hom.fst q) = 0 := by
-      refine (map_pairOver_fst (R := R) (p := 𝟙 B) (p' := 𝟙 S) (G := g) (g := g) rfl s (m + 1)).trans ?_
+      refine (map_pairOver_fst (R := R) (p := 𝟙 B) (p' := 𝟙 S) (G := g) (g := g) rfl s
+        (m + 1)).trans ?_
       rw [hg, zero_comp, comp_zero]
     exact (congrArg (· ≫ _) h0).trans zero_comp
   have hG : TopPair.singularHomologyMap (pairOver hsq s) (ModuleCat.of R R) (m + 1) = 0 := by
@@ -198,6 +205,32 @@ end AtlasOfSpheres.FibreHomology
 namespace AtlasOfSpheres.Freudenthal
 
 open FibreHomology
+
+/-- The fibres of a base change are those of the map: if every fibre of `p` is nonempty with
+vanishing homotopy below degree `n`, so is every fibre of the pullback of `p` along `g`. -/
+lemma subsingleton_fiber_pullbackFst {E B S : TopCat.{0}} (p : E ⟶ B) (g : S ⟶ B) {n : ℕ}
+    (hF : ∀ b, Nonempty (p.fiber b) ∧
+      ∀ (e : p.fiber b) k, k < n → Subsingleton (π_ k (p.fiber b) e))
+    (t : S) : Nonempty ((TopCat.pullbackFst g p).fiber t) ∧
+      ∀ (e : (TopCat.pullbackFst g p).fiber t) k, k < n →
+        Subsingleton (π_ k ((TopCat.pullbackFst g p).fiber t) e) := by
+  let φ := TopCat.homeoOfIso (p.fiberPullbackFstIso g t)
+  obtain ⟨⟨e₀⟩, h⟩ := hF (g t)
+  refine ⟨⟨φ.symm e₀⟩, fun e k hk ↦ ?_⟩
+  have := h (φ e) k hk
+  exact (HomotopyGroup.homeomorphEquivOfEq (N := Fin k) φ (rfl : φ e = _)).subsingleton
+
+/-- A map from an `(m + 1)`-connected space that is injective on `Hₘ₊₂(-; ℤ)` is injective on
+`πₘ₊₂`, by the Hurewicz theorem. -/
+lemma injective_map_of_mono_hurewicz {F E : TopCat.{0}} (i : F ⟶ E) {m : ℕ} {e : F} {e' : E}
+    (he : i e = e') (hF : ∀ k < m + 2, Subsingleton (π_ k F e))
+    (hmono : Mono ((H ℤ (m + 2)).map i)) :
+    Function.Injective (HomotopyGroup.map (N := Fin (m + 2)) i.hom he) := fun a b hab ↦ by
+  refine (HomotopyGroup.bijective_hurewicz hF).1 ?_
+  refine (ModuleCat.mono_iff_injective _).1 hmono ?_
+  have h := congrArg (fun a ↦ (HomotopyGroup.hurewicz (ModuleCat.of ℤ ℤ) (m + 1) a).hom 1) hab
+  simp only [HomotopyGroup.hurewicz_map] at h
+  exact h
 
 /-- **One step past the edge.** Let `f : X → Y` be `(m + 2)`-connected, `Y` simply connected. A map
 `g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` represents a class in the image of `πₘ₊₃(X)`. -/
@@ -232,29 +265,12 @@ theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [Top
   have hmono := mono_fibre_pullback (R := ℤ) p g' s (by omega : m + 2 ≠ 0) inferInstance hg
   let p' := TopCat.pullbackFst g' p
   have hp' : serreFibrations p' := mem_serreFibrations_pullbackFst hp g'
-  let E' : TopCat.{0} := TopCat.of { x : S × TopCat.of (MappingPathSpace f) // g' x.1 = p x.2 }
   have hfs : g' s = p (MappingPathSpace.incl f x) :=
     hgy.trans (hxy.symm.trans (DFunLike.congr_fun hcomp x).symm)
   let e : p'.fiber s := ⟨⟨(s, MappingPathSpace.incl f x), hfs⟩, rfl⟩
-  -- the fibre and the total space of the base change are `(m + 1)`-connected
-  have hF' : ∀ t : S, Nonempty (p'.fiber t) ∧
-      ∀ (e : p'.fiber t) k, k < m + 2 → Subsingleton (π_ k (p'.fiber t) e) := fun t ↦ by
-    let φ := TopCat.homeoOfIso (p.fiberPullbackFstIso g' t)
-    obtain ⟨⟨e₀⟩, h⟩ := hF (g' t)
-    refine ⟨⟨φ.symm e₀⟩, fun e k hk ↦ ?_⟩
-    have := h (φ e) k hk
-    exact (HomotopyGroup.homeomorphEquivOfEq (N := Fin k) φ (rfl : φ e = _)).subsingleton
-  have hcon := (isNConnected_iff_of_mem_serreFibrations hp' (m + 2)).2 hF'
-  have hE' : ∀ k < m + 2, Subsingleton (π_ k E' e.val) := fun k hk ↦ by
-    have := subsingleton_spherePi (n := m + 3) (k := k) (by omega) (p' e.val)
-    exact (hcon.map_injective (Fin k) (by simpa using hk) e.val).subsingleton
-  have hinj : Function.Injective (HomotopyGroup.map (N := Fin (m + 2)) (p'.fiberι s).hom
-      (TopCat.Hom.fiberι_apply p' s e)) := fun a b hab ↦ by
-    refine (HomotopyGroup.bijective_hurewicz (fun k hk ↦ (hF' s).2 e k hk)).1 ?_
-    refine (ModuleCat.mono_iff_injective _).1 hmono ?_
-    have h := congrArg (fun a ↦ (HomotopyGroup.hurewicz (ModuleCat.of ℤ ℤ) (m + 1) a).hom 1) hab
-    simp only [HomotopyGroup.hurewicz_map] at h
-    exact h
+  -- the fibre of the base change is `(m + 1)`-connected, so it injects on `πₘ₊₂`
+  have hinj := injective_map_of_mono_hurewicz (p'.fiberι s) (TopCat.Hom.fiberι_apply p' s e)
+    (fun k hk ↦ (subsingleton_fiber_pullbackFst p g' hF s).2 e k hk) hmono
   -- the class of the sphere comes from the total space of the base change: the fibre injects into
   -- it one degree down
   obtain ⟨a', ha'⟩ :=

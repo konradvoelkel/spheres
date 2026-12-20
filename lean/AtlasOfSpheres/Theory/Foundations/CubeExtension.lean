@@ -39,7 +39,7 @@ theorem nullhomotopic_of_subsingleton_pi {j : ℕ} [NeZero j]
   refine ⟨g s₀, ?_⟩
   obtain ⟨γ⟩ := hj
   let γ' : C(I, C(sphere (0 : EuclideanSpace ℝ (Fin (j + 1))) 1, X)) :=
-    ⟨fun t ↦ (γ t).1, continuous_subtypeVal.comp γ.continuous⟩
+    ⟨fun t ↦ (γ t).val, continuous_subtypeVal.comp γ.continuous⟩
   refine ⟨⟨γ'.uncurry, fun s ↦ ?_, fun s ↦ ?_⟩⟩
   · simp [γ', f]
   · simp [γ', c]
@@ -68,7 +68,7 @@ theorem exists_extension_cubeBoundary {k : ℕ} [Nonempty X]
   | j + 2, h, g =>
     let e := TauCeti.diskHomeomorphCube.{0} (j + 2)
     have he (s : sphere (0 : EuclideanSpace ℝ (Fin (j + 2))) 1) :
-        e ⟨⟨s.1, sphere_subset_closedBall s.2⟩⟩ ∈ Cube.boundary (Fin (j + 2)) :=
+        e ⟨⟨s.val, sphere_subset_closedBall s.property⟩⟩ ∈ Cube.boundary (Fin (j + 2)) :=
       (TauCeti.diskHomeomorphCube_mem_boundary_iff _).2 ⟨⟨s⟩, rfl⟩
     let g' : C(sphere (0 : EuclideanSpace ℝ (Fin (j + 2))) 1, X) :=
       ⟨fun s ↦ g ⟨_, he s⟩, g.continuous.comp (Continuous.subtype_mk
@@ -79,11 +79,11 @@ theorem exists_extension_cubeBoundary {k : ℕ} [Nonempty X]
       G.continuous.comp (continuous_uliftDown.comp e.symm.continuous)⟩, fun ⟨y, hy⟩ ↦ ?_⟩
     obtain ⟨⟨s⟩, hs⟩ := (TauCeti.diskHomeomorphCube_mem_boundary_iff (e.symm y)).1
       (by rw [Homeomorph.apply_symm_apply]; exact hy)
-    have hs' : (e.symm y).down = ⟨s.1, sphere_subset_closedBall s.2⟩ := by rw [← hs]; rfl
+    have hs' : (e.symm y).down = ⟨s.val, sphere_subset_closedBall s.property⟩ := by rw [← hs]; rfl
     change G (e.symm y).down = _
     rw [hs']
     refine (hG s).trans (congrArg g (Subtype.ext ?_))
-    change e ⟨⟨s.1, sphere_subset_closedBall s.2⟩⟩ = y
+    change e ⟨⟨s.val, sphere_subset_closedBall s.property⟩⟩ = y
     rw [← hs']
     exact e.apply_symm_apply y
 
@@ -101,7 +101,7 @@ theorem exists_extension_cube_prod {n m : ℕ} [Nonempty X]
   obtain ⟨G, hG⟩ := exists_extension_cubeBoundary h
     ⟨fun y : Cube.boundary (Fin (n + m)) ↦ Φ (φ.symm y),
       hΦ.comp_continuous (φ.symm.continuous.comp continuous_subtypeVal) fun y ↦
-        (hφ _).1 (by rw [φ.apply_symm_apply]; exact y.2)⟩
+        (hφ _).1 (by rw [φ.apply_symm_apply]; exact y.property)⟩
   exact ⟨G.comp φ.toContinuousMap, fun z hz ↦
     (hG ⟨φ z, (hφ z).2 hz⟩).trans (congrArg Φ (φ.symm_apply_apply z))⟩
 
