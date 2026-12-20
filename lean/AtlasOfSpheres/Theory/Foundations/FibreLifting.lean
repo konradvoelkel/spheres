@@ -9,7 +9,9 @@ on `Hₘ₊₃` lifts to `X` up to homotopy
 (`AtlasOfSpheres.Freudenthal.exists_map_eq_of_homology_eq_zero`): `π_{m+3}` is the first degree in
 which `f` need not be onto, and there the homology of `Y` decides.
 
-The proof replaces `f` by a fibration `p` and pulls it back along `g`. The fibre has no homology in
+The proof replaces `f` by a fibration `p` (the case of a Serre fibration is
+`AtlasOfSpheres.Freudenthal.exists_map_eq_of_homology_eq_zero_of_serreFibration`) and pulls it
+back along `g`. The fibre has no homology in
 degrees `1, …, m + 1`, so `H_k(E, p⁻¹(b)) → H_k(B, b)` is an isomorphism for `k ≤ m + 3`
 (`AtlasOfSpheres.FibreHomology.isIso_relMap`), and `H_{m+2}` of the fibre injects into `H_{m+2}` of
 the pullback (`AtlasOfSpheres.FibreHomology.mono_fibre_pullback`). By Hurewicz the same holds for
@@ -232,24 +234,20 @@ lemma injective_map_of_mono_hurewicz {F E : TopCat.{0}} (i : F ⟶ E) {m : ℕ} 
   simp only [HomotopyGroup.hurewicz_map] at h
   exact h
 
-/-- **One step past the edge.** Let `f : X → Y` be `(m + 2)`-connected, `Y` simply connected. A map
-`g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` represents a class in the image of `πₘ₊₃(X)`. -/
-theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [SimplyConnectedSpace Y] {f : C(X, Y)} {m : ℕ} (hf : f.IsNConnected (m + 2)) {x : X} {y : Y}
-    (hxy : f x = y) (g : C(Sphere (m + 3), Y)) (hgy : g (Sphere.pt (m + 3)) = y)
+/-- **The case of a Serre fibration.** Let `q : E → Y` be an `(m + 2)`-connected Serre fibration,
+`Y` simply connected. A map `g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` lifts to `E` up to homotopy.
+Pull `q` back along `g`: the fibre of the base change is `(m + 1)`-connected and, as `g` is zero on
+`Hₘ₊₃`, it is injective on `Hₘ₊₂` into the total space (`mono_fibre_pullback`), so by Hurewicz on
+`πₘ₊₂`; then the class of the sphere comes from the total space of the base change. -/
+theorem exists_map_eq_of_homology_eq_zero_of_serreFibration {E Y : Type} [TopologicalSpace E]
+    [TopologicalSpace Y] [SimplyConnectedSpace Y] {q : C(E, Y)}
+    (hq : serreFibrations (TopCat.ofHom q)) {m : ℕ} (hconn : q.IsNConnected (m + 2)) {x : E}
+    {y : Y} (hxy : q x = y) (g : C(Sphere (m + 3), Y)) (hgy : g (Sphere.pt (m + 3)) = y)
     (hg : (H ℤ (m + 3)).map (TopCat.ofHom g) = 0) :
-    ∃ a : HomotopyGroup (Fin (m + 3)) X x,
-      HomotopyGroup.map f hxy a = HomotopyGroup.map g hgy (sphereGenLoopClass (m + 3)) := by
-  let p : TopCat.of (MappingPathSpace f) ⟶ TopCat.of Y := TopCat.ofHom (MappingPathSpace.endpoint f)
-  have hp : serreFibrations p :=
-    (MappingPathSpace.isHurewiczFibration_endpoint.{0} f).mem_serreFibrations
-  have hi := MappingPathSpace.isWeakHomotopyEquivalence_incl f
-  have hcomp : (MappingPathSpace.endpoint f).comp (MappingPathSpace.incl f) = f :=
-    MappingPathSpace.endpoint_comp_incl f
-  have hF := (isNConnected_iff_of_mem_serreFibrations hp (m + 2)).1 (by
-    have := hf
-    rw [← hcomp] at this
-    exact hi.isNConnected_comp_iff'.1 this)
+    ∃ a : HomotopyGroup (Fin (m + 3)) E x,
+      HomotopyGroup.map q hxy a = HomotopyGroup.map g hgy (sphereGenLoopClass (m + 3)) := by
+  let p : TopCat.of E ⟶ TopCat.of Y := TopCat.ofHom q
+  have hF := (isNConnected_iff_of_mem_serreFibrations hq (m + 2)).1 hconn
   have hc (b : Y) : PathConnectedSpace (p ⁻¹' {b}) := by
     obtain ⟨⟨e⟩, h⟩ := hF b
     exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero e).2 (h e 0 (by omega))
@@ -257,17 +255,15 @@ theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [Top
   let S := TopCat.of (Sphere (m + 3))
   let g' : S ⟶ TopCat.of Y := TopCat.ofHom g
   let s : S := Sphere.pt (m + 3)
-  have hrel := isIso_relMap (R := ℤ) (m := m + 2) hp hc (by omega)
+  have hrel := isIso_relMap (R := ℤ) (m := m + 2) hq hc (by omega)
     (fun b q h0 hq ↦ by
       have := (hF b).1
       exact isZero_homology_of_subsingleton (X := p.fiber b) (fun e k hk ↦ (hF b).2 e k hk) h0 hq)
     (g' s) le_rfl
   have hmono := mono_fibre_pullback (R := ℤ) p g' s (by omega : m + 2 ≠ 0) inferInstance hg
   let p' := TopCat.pullbackFst g' p
-  have hp' : serreFibrations p' := mem_serreFibrations_pullbackFst hp g'
-  have hfs : g' s = p (MappingPathSpace.incl f x) :=
-    hgy.trans (hxy.symm.trans (DFunLike.congr_fun hcomp x).symm)
-  let e : p'.fiber s := ⟨⟨(s, MappingPathSpace.incl f x), hfs⟩, rfl⟩
+  have hp' : serreFibrations p' := mem_serreFibrations_pullbackFst hq g'
+  let e : p'.fiber s := ⟨⟨(s, x), hgy.trans hxy.symm⟩, rfl⟩
   -- the fibre of the base change is `(m + 1)`-connected, so it injects on `πₘ₊₂`
   have hinj := injective_map_of_mono_hurewicz (p'.fiberι s) (TopCat.Hom.fiberι_apply p' s e)
     (fun k hk ↦ (subsingleton_fiber_pullbackFst p g' hF s).2 e k hk) hmono
@@ -275,19 +271,38 @@ theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [Top
   -- it one degree down
   obtain ⟨a', ha'⟩ :=
     TopCat.surjective_map_proj_of_injective_map_fiberι hp' e hinj (sphereGenLoopClass (m + 3))
-  obtain ⟨a'', ha''⟩ := (hi.map_bijective (Fin (m + 3)) x).surjective
-    (HomotopyGroup.map (TopCat.pullbackSnd g' p).hom rfl a')
-  have hpe : p (MappingPathSpace.incl f x) = y := (DFunLike.congr_fun hcomp x).trans hxy
-  have h₁ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3)) hcomp
-    hpe rfl hxy) a''
   have h₂ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3))
     (g := p.hom) (f := (TopCat.pullbackSnd g' p).hom) (x := e.val) (z := y)
     (h := g'.hom.comp p'.hom) (congrArg TopCat.Hom.hom (TopCat.pullbackCone g' p).condition.symm)
-    hpe rfl hgy) a'
+    hxy rfl hgy) a'
   have h₃ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3))
     (g := g'.hom) (f := p'.hom) (x := e.val) (y := s) (z := y) rfl hgy rfl hgy) a'
+  exact ⟨HomotopyGroup.map (TopCat.pullbackSnd g' p).hom rfl a',
+    h₂.trans (h₃.symm.trans (congrArg _ ha'))⟩
+
+/-- **One step past the edge.** Let `f : X → Y` be `(m + 2)`-connected, `Y` simply connected. A map
+`g : Sᵐ⁺³ → Y` that is zero on `Hₘ₊₃` represents a class in the image of `πₘ₊₃(X)`: replace `f` by
+the endpoint fibration of its mapping-path space and apply
+`exists_map_eq_of_homology_eq_zero_of_serreFibration`. -/
+theorem exists_map_eq_of_homology_eq_zero {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [SimplyConnectedSpace Y] {f : C(X, Y)} {m : ℕ} (hf : f.IsNConnected (m + 2)) {x : X} {y : Y}
+    (hxy : f x = y) (g : C(Sphere (m + 3), Y)) (hgy : g (Sphere.pt (m + 3)) = y)
+    (hg : (H ℤ (m + 3)).map (TopCat.ofHom g) = 0) :
+    ∃ a : HomotopyGroup (Fin (m + 3)) X x,
+      HomotopyGroup.map f hxy a = HomotopyGroup.map g hgy (sphereGenLoopClass (m + 3)) := by
+  have hcomp : (MappingPathSpace.endpoint f).comp (MappingPathSpace.incl f) = f :=
+    MappingPathSpace.endpoint_comp_incl f
+  have hpe : MappingPathSpace.endpoint f (MappingPathSpace.incl f x) = y :=
+    (DFunLike.congr_fun hcomp x).trans hxy
+  obtain ⟨a', ha'⟩ := exists_map_eq_of_homology_eq_zero_of_serreFibration
+    (MappingPathSpace.isHurewiczFibration_endpoint.{0} f).mem_serreFibrations
+    ((isNConnected_iff_endpoint f _).1 hf) hpe g hgy hg
+  obtain ⟨a'', ha''⟩ := ((MappingPathSpace.isWeakHomotopyEquivalence_incl f).map_bijective
+    (Fin (m + 3)) x).surjective a'
+  have h₁ := congrFun (HomotopyGroup.map_comp_map_of_comp_eq (N := Fin (m + 3)) hcomp
+    hpe rfl hxy) a''
   refine ⟨a'', ?_⟩
   rw [← h₁, Function.comp_apply, ha'']
-  exact h₂.trans (h₃.symm.trans (congrArg _ ha'))
+  exact ha'
 
 end AtlasOfSpheres.Freudenthal
