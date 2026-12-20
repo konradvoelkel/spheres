@@ -78,9 +78,11 @@ theorem injective_map (hφ : CubeCompression (n + 1) φ) {e : E} {e' : E'} (he :
     change φ (if ((ψ y).1 : ℝ) ≤ 1 / 2 then p (ψ y).2 else q (ψ y).2) = K (ψ y)
     rcases hψ y with h0 | h1 | h2
     · rw [h0, ite_eq_left (by norm_num)]
-      exact (GenLoop.map_apply φ he p _).symm.trans ((K.apply_zero (ψ y).2).symm.trans (by rw [← h0]))
+      exact (GenLoop.map_apply φ he p _).symm.trans
+        ((K.apply_zero (ψ y).2).symm.trans (by rw [← h0]))
     · rw [h1, ite_eq_right (by norm_num)]
-      exact (GenLoop.map_apply φ he q _).symm.trans ((K.apply_one (ψ y).2).symm.trans (by rw [← h1]))
+      exact (GenLoop.map_apply φ he q _).symm.trans
+        ((K.apply_one (ψ y).2).symm.trans (by rw [← h1]))
     · refine Eq.trans ?_ (K.eq_fst (ψ y).1 h2).symm
       refine Eq.trans ?_ (GenLoop.map_apply φ he p _).symm
       split_ifs
@@ -200,7 +202,8 @@ theorem cubeCompression (hφ : φ.IsNConnected m) {n : ℕ} (hn : n ≤ m) : Cub
           change proj φ (G (c.symm (c t))) = _
           rw [c.symm_apply_apply], fun t ↦ by
           change proj φ (K (1, c t)) = φ (F t)
-          rw [K.apply_one, ← hF]; exact ContinuousMap.congr_fun proj_comp_incl (F t)⟩, fun s t ht ↦ by
+          rw [K.apply_one, ← hF]
+          exact ContinuousMap.congr_fun proj_comp_incl (F t)⟩, fun s t ht ↦ by
         change proj φ (K (s, c t)) = proj φ (G t)
         rw [K.eq_fst s (hcb ⟨t, ht⟩)]
         change proj φ (G (c.symm (c t))) = _

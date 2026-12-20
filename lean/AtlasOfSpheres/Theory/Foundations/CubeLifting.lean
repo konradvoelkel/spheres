@@ -46,7 +46,8 @@ theorem surjective_map (hf : CubeLifting n f) {e : E} {b : B} (he : f e = b) :
     Function.Surjective (HomotopyGroup.map (N := Fin n) f he) := by
   refine Quotient.ind fun p ↦ ?_
   obtain ⟨γ, hγ, hγ'⟩ := hf (.const _ e) p.val fun y ↦ he.trans (p.property y y.property).symm
-  exact ⟨⟦⟨γ, fun y hy ↦ hγ ⟨y, hy⟩⟩⟧, congrArg _ (GenLoop.ext _ _ fun t ↦ (GenLoop.map_apply _ _ _ t).trans (hγ' t))⟩
+  exact ⟨⟦⟨γ, fun y hy ↦ hγ ⟨y, hy⟩⟩⟧,
+    congrArg _ (GenLoop.ext _ _ fun t ↦ (GenLoop.map_apply _ _ _ t).trans (hγ' t))⟩
 
 /-- A map that lifts `(n + 1)`-cubes is injective on `πₙ`: a homotopy between the images of two
 loops, read as an `(n + 1)`-cube, lifts to a homotopy between the loops. -/
@@ -72,9 +73,11 @@ theorem injective_map (hf : CubeLifting (n + 1) f) {e : E} {b : B} (he : f e = b
     change f (if ((φ y).1 : ℝ) ≤ 1 / 2 then p (φ y).2 else q (φ y).2) = K (φ y)
     rcases hφ y with h0 | h1 | h2
     · rw [h0, ite_eq_left (by norm_num)]
-      exact (GenLoop.map_apply f he p _).symm.trans ((K.apply_zero (φ y).2).symm.trans (by rw [← h0]))
+      exact (GenLoop.map_apply f he p _).symm.trans
+        ((K.apply_zero (φ y).2).symm.trans (by rw [← h0]))
     · rw [h1, ite_eq_right (by norm_num)]
-      exact (GenLoop.map_apply f he q _).symm.trans ((K.apply_one (φ y).2).symm.trans (by rw [← h1]))
+      exact (GenLoop.map_apply f he q _).symm.trans
+        ((K.apply_one (φ y).2).symm.trans (by rw [← h1]))
     · refine Eq.trans ?_ (K.eq_fst (φ y).1 h2).symm
       refine Eq.trans ?_ (GenLoop.map_apply f he p _).symm
       split_ifs
