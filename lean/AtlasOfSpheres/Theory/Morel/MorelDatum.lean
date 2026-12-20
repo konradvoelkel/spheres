@@ -481,9 +481,8 @@ theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : 
   rw [T.map_map, ratFuncEval_comp_C, hy, map_zero, map_zero] at h1
   simpa using h1
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **Lemma 1.36**: each degree of the data is a theory of unramified classes. -/
-def unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
+abbrev unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
   obj F := T.obj F n
   map φ := T.map φ n
   map_id F _ := T.map_id F n
@@ -497,8 +496,10 @@ def unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
   descent := by
     intro F E _ _ _ v w _ t ht hw hbij α hα
     rw [T.mem_unramified_iff v t ht]
-    have h := hα (Units.map (algebraMap F E : F →* E) t) hw
-    rw [T.residue_map_algebraMap v w t ht _ hw, hw, Int.toNat_one, Finset.sum_range_one, pow_zero,
+    have hs : w.ord ((Units.map (algebraMap F E : F →* E) t : Eˣ) : E) = 1 := by
+      simpa using hw
+    have h := hα (Units.map (algebraMap F E : F →* E) t) hs
+    rw [T.residue_map_algebraMap v w t ht _ hs, hw, Int.toNat_one, Finset.sum_range_one, pow_zero,
       T.act_one, Valuation.unitPartResidue_self, T.act_one] at h
     exact T.map_injective_of_bijective _ hbij _ (h.trans (map_zero _).symm)
 

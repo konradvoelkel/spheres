@@ -443,7 +443,6 @@ def closedValue (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal
     (((T.specializationTheory n h₁ h₂).specializeClosed A F y).comp
       (((T.specializationTheory n h₁ h₂).specializeAt A F y).codRestrict _ hm))
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The value of a constant class** (by (A3) (ii), twice): for `ψ : K →+* A` and `b ∈ M(K)`,
 the value of `b` along every divisor is the image of `b` under `K → κ(A)`. -/
 theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
@@ -477,7 +476,6 @@ theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸
 
 end Value
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **(A4) (ii) for a ring that contains its residue field** (with Lemma 1.47): the value at the
 closed point does not depend on the divisor. -/
 theorem closedSpecialization_eq_of_coefficientField [IsLocalRing A] [IsRegularLocalRing A]

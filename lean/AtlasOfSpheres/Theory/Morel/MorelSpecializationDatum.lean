@@ -379,7 +379,7 @@ def SpecializationOfConstants (n : ℤ) : Prop :=
 
 /-- **The degree `n` of a theory with residues as a theory with specializations**, when (A3)
 holds. -/
-def specializationTheory (n : ℤ) (h₁ : T.SpecializationCommutes n)
+abbrev specializationTheory (n : ℤ) (h₁ : T.SpecializationCommutes n)
     (h₂ : T.SpecializationOfConstants n) : SpecializationTheory.{u} where
   toUnramifiedTheory := T.unramifiedTheory n
   specialization v hv := T.unramifiedSpecialization v hv n

@@ -698,7 +698,6 @@ theorem residueSum_apply {n : ℤ} (x : T.obj F n) (y : HeightOnePoint A) :
   · rw [Set.Finite.mem_toFinset] at hy
     exact ((QuotientAddGroup.eq_zero_iff x).2 (not_not.1 hy)).symm
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **(1.5), at `M(F)`**: the kernel of the sum of the residues is `M(A)`. -/
 theorem ker_residueSum (n : ℤ) :
     (T.residueSum (A := A) F n).ker = (T.unramifiedTheory n).unramifiedOn A F := by
@@ -794,7 +793,6 @@ theorem residueSumAway_apply (y₀ : HeightOnePoint A) {n : ℤ} (x : T.obj F n)
     T.residueSumAway F y₀ n x y = QuotientAddGroup.mk x :=
   T.residueSum_apply F x y.1
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem ker_residueSumAway (y₀ : HeightOnePoint A) (n : ℤ) :
     (T.residueSumAway F y₀ n).ker = (T.unramifiedTheory n).unramifiedAway F y₀ := by
   ext x

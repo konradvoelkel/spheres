@@ -68,7 +68,6 @@ theorem algebraMap_stalk_eq :
 instance : IsRegularLocalRing (X.left.presheaf.stalk x) :=
   TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (SmSite.toBase X) x
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.left.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -85,9 +84,9 @@ instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
         (((SmSite.toBase X).appLE ⊤ U le_top).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom) := by
     have : stalkStructureMap X x = (Scheme.ΓSpecIso (.of k)).inv ≫
         (SmSite.toBase X).appLE ⊤ U le_top ≫ X.left.presheaf.germ U x hxU := by
-      rw [stalkStructureMap, Scheme.Hom.appLE, Category.assoc]
-      congr 2
-      exact (X.left.presheaf.germ_res (homOfLE le_top) x hxU).symm
+      rw [stalkStructureMap, ← X.left.presheaf.germ_res (homOfLE le_top) x hxU,
+        Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
+      exact congrArg ((Scheme.ΓSpecIso _).inv ≫ ·) (Scheme.Hom.appLE_map_assoc _ _ _ _)
     rw [this]
     rfl
   refine RingHom.essFiniteType_algebraMap.1 ?_

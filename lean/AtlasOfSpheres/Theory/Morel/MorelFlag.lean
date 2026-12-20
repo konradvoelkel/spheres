@@ -136,7 +136,6 @@ theorem flag_heq {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoca
   subst h
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The flag commutes with isomorphisms** of the ring and of the fraction field. -/
 theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomain A₁]
     [IsRegularLocalRing A₁] [Algebra k A₁] [Algebra.EssFiniteType k A₁] [CommRing A₂]
@@ -184,10 +183,10 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
     refine ih e' _ _ _ _ (fun i ↦ ?_) _ _ ε' hε' _ _ _ _ (fun a ↦ ?_) _ _ ?_
     · exact congrArg _ (hx i.succ)
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-      rw [he', Ideal.Quotient.lift_mk, Ideal.Quotient.lift_mk, hχ]
+      rw [he']
+      exact (Ideal.Quotient.lift_mk _ _ _).trans ((hχ a).trans (Ideal.Quotient.lift_mk _ _ _).symm)
     · exact S.map_step _ _ _ _ _ _ _ _ e e' (fun a ↦ (he' a).symm) ε hε ε' hε' α₁ α₂ hα
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **The first step of the flag, with any model** `f : A → A'` of `A ⧸ (x 0)`. -/
 theorem flag_succ {n : ℕ} {A A' : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing A'] [IsDomain A'] [IsRegularLocalRing A']
@@ -211,7 +210,8 @@ theorem flag_succ {n : ℕ} {A A' : Type u} [CommRing A] [IsDomain A] [IsRegular
   simp only [flag, AddMonoidHom.comp_apply]
   refine S.flag_congr e _ _ _ _ (fun i ↦ (he _).symm) _ _ ε hε _ _ _ _ (fun a ↦ ?_) _ _ ?_
   · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-    rw [he, hχf, Ideal.Quotient.lift_mk]
+    rw [he, hχf]
+    exact (Ideal.Quotient.lift_mk _ _ _).symm
   · refine S.map_step _ _ _ _ _ _ _ _ (RingEquiv.refl A) e (fun a ↦ (he a).symm)
       (RingEquiv.refl F) (fun _ ↦ rfl) ε hε α α ?_
     exact S.toUnramifiedTheory.map_id_apply _
