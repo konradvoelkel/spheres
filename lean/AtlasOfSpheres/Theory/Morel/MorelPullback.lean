@@ -524,13 +524,12 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
   have : Algebra.FormallySmooth A' C' := Algebra.FormallySmooth.localization_base p.primeCompl
   have : Algebra.EssFiniteType A C' := Algebra.EssFiniteType.comp A C C'
   have : Algebra.EssFiniteType A' C' := Algebra.EssFiniteType.of_comp A A' C'
-  have hcomp : ∀ a, χ' (algebraMap A' C' a) = j (χ a) := by
-    have h : χ'.comp (algebraMap A' C') = j.comp χ := by
-      refine IsLocalization.ringHom_ext p.primeCompl (RingHom.ext fun a ↦ ?_)
-      change χ' (algebraMap A' C' (algebraMap A A' a)) = j (χ (algebraMap A A' a))
-      rw [hj, ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
-        hχ'f, graphMap_algebraMap_left]
-    exact DFunLike.congr_fun h
+  have hcomp : ∀ a, χ' (algebraMap A' C' a) = j (χ a) :=
+    localization_ringHom_apply_eq p.primeCompl (φ := χ'.comp (algebraMap A' C'))
+      (ψ := j.comp χ) fun a ↦ by
+        change χ' (algebraMap A' C' (algebraMap A A' a)) = j (χ (algebraMap A A' a))
+        rw [hj, ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
+          hχ'f, graphMap_algebraMap_left]
   have : IsLocalHom (algebraMap A' C') := by
     refine ⟨fun a h ↦ ?_⟩
     have h1 : j (χ a) ≠ 0 := hcomp a ▸ (h.map χ').ne_zero
@@ -539,16 +538,14 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
     exact h1 (by rw [RingHom.mem_ker.1 ha, map_zero])
   have := isRegularLocalRing_closedFibre A' C'
   have hφF : ∀ a, graphFieldMap φ F (algebraMap A' F a) =
-      algebraMap C' (FractionRing C) (algebraMap A' C' a) := by
-    have h : (graphFieldMap φ F).comp (algebraMap A' F) =
-        (algebraMap C' (FractionRing C)).comp (algebraMap A' C') := by
-      refine IsLocalization.ringHom_ext p.primeCompl (RingHom.ext fun a ↦ ?_)
-      change graphFieldMap φ F (algebraMap A' F (algebraMap A A' a)) =
-        algebraMap C' (FractionRing C) (algebraMap A' C' (algebraMap A A' a))
-      rw [← IsScalarTower.algebraMap_apply A A' F, graphFieldMap_algebraMap,
-        ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
-        ← IsScalarTower.algebraMap_apply C C' (FractionRing C)]
-    exact DFunLike.congr_fun h
+      algebraMap C' (FractionRing C) (algebraMap A' C' a) :=
+    localization_ringHom_apply_eq p.primeCompl (φ := (graphFieldMap φ F).comp (algebraMap A' F))
+      (ψ := (algebraMap C' (FractionRing C)).comp (algebraMap A' C')) fun a ↦ by
+        change graphFieldMap φ F (algebraMap A' F (algebraMap A A' a)) =
+          algebraMap C' (FractionRing C) (algebraMap A' C' (algebraMap A A' a))
+        rw [← IsScalarTower.algebraMap_apply A A' F, graphFieldMap_algebraMap,
+          ← IsScalarTower.algebraMap_apply A A' C', IsScalarTower.algebraMap_apply A C C',
+          ← IsScalarTower.algebraMap_apply C C' (FractionRing C)]
   have hβ : (S.graphClass φ F α).1 ∈ S.unramifiedOn C' (FractionRing C) :=
     mem_unramifiedOn_localization S.toUnramifiedTheory Q C' (S.graphClass φ F α).2
   have h1 : S.pullback φ F K α = S.restrictAlong χ' hχ' (FractionRing C) K ⟨_, hβ⟩ := by
