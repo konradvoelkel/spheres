@@ -16,6 +16,7 @@ open scoped TensorProduct DirectSum
 
 /-! ### Lists -/
 
+/-- An entry that `look` finds is in the list. -/
 theorem mem_of_look {q : ℕ × ℕ} {M : List ((ℕ × ℕ) × Places)} {l : Places}
     (h : look q M = some l) : (q, l) ∈ M := by
   induction M with
@@ -29,6 +30,8 @@ theorem mem_of_look {q : ℕ × ℕ} {M : List ((ℕ × ℕ) × Places)} {l : Pl
     · simp only [look, hp, Bool.cond_false] at h
       exact List.mem_cons_of_mem _ (ih h)
 
+/-- The sum over the places of `contract i S l` is the sum over the terms of `l` whose second
+component is `S`, moved to the generator `i`. -/
 theorem sumOn_contract {B : Type*} [AddCommGroup B] (f : ℕ × ℕ → B) (i S : ℕ) (l : Places) :
     sumOn f (contract i S l) = sumOn (fun p ↦ if p.2 = S then f (i, p.1) else 0) l := by
   induction l with
@@ -57,6 +60,7 @@ noncomputable def ev (z : free deg dg) (l : Places) : ZMod 2 := sumOn (at' z) l
 noncomputable def ofCoords (w : Fin n → SteenrodAlgebra) : free deg dg :=
   (DFinsupp.equivFunOnFintype (ι := Fin n) (β := fun _ ↦ SteenrodAlgebra)).symm w
 
+/-- The coordinates of `ofCoords w` are `w`. -/
 theorem ofCoords_apply (w : Fin n → SteenrodAlgebra) (i : Fin n) :
     (ofCoords w : free deg dg) i = w i := rfl
 
@@ -93,6 +97,7 @@ theorem coeff_mul_milnor {m : ℕ →₀ ℕ} {l : Places} (hl : GoodL l)
       rw [← (hl p List.mem_cons_self).2, h, hS], fun h ↦ h ▸ rfl⟩
     by_cases h : p.2 = S <;> simp [this, h]
 
+/-- The sum of `f` over `List.range n` is the sum over `Finset.range n`. -/
 theorem sum_map_range (f : ℕ → ZMod 2) (n : ℕ) :
     ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i := by
   induction n with
@@ -142,13 +147,16 @@ structure Valid : Prop where
   row : ∀ s, s < c.gens.length → ∀ t ≤ c.top, ∀ r ∈ c.matrix s t,
     checkRow (c.matrixOut s t) (c.matrix (s + 1) t) (c.homotopyIn s t) (c.homotopy s t) r = true
 
+/-- The modules `Cₛ` beyond the listed generators have no generators. -/
 theorem num_eq_zero {s : ℕ} (hs : c.gens.length ≤ s) : c.num s = 0 := by
   simp [num, degs, List.getD_eq_getElem?_getD, List.getElem?_eq_none hs]
 
+/-- A module `Cₛ` with a generator is among the listed ones. -/
 theorem lt_length {s : ℕ} (j : Fin (c.num s)) : s < c.gens.length := by
   by_contra h
   exact (Fin.cast (c.num_eq_zero (not_lt.1 h)) j).elim0
 
+/-- `check` implies its content `Valid`. -/
 theorem valid_of_check (h : c.check = true) : c.Valid := by
   simp only [check, Bool.and_eq_true, beq_iff_eq, List.all_eq_true, List.mem_range, checkAt,
     checkDegrees, List.any_eq_true] at h
@@ -166,6 +174,8 @@ theorem valid_of_check (h : c.check = true) : c.Valid := by
 variable {c} (hc : c.Valid)
 
 include hc in
+/-- A term `(j, T)` of `d eᵢ` is the number of a monomial whose degree is the difference of the
+degrees of `eᵢ` and `e_j`. -/
 theorem Valid.exists_term {s i : ℕ} (hi : i < c.num (s + 1)) {q : ℕ × ℕ} (hq : q ∈ c.terms s i) :
     Good q.2 ∧ ((Finsupp.weight wt (expo q.2) : ℕ) : ℤ) = (c.dgr (s + 1) i : ℤ) - c.dgr s q.1 := by
   obtain ⟨-, h2, p, hp, hpq⟩ := hc.terms s i hi q hq
@@ -181,6 +191,7 @@ noncomputable def dgen (c : ExtCertificate) (s i : ℕ) : free deg (c.fam s) :=
     if q.1 = (j : ℕ) then milnor (expo q.2) else 0).sum
 
 include hc in
+/-- `d eᵢ` is homogeneous of the degree of `eᵢ`. -/
 theorem Valid.dgen_mem {s : ℕ} (i : Fin (c.num (s + 1))) :
     c.dgen s i ∈ (free deg (c.fam s)).grading.piece (c.fam (s + 1) i) := by
   refine (mem_free_piece_iff deg (c.fam s) _ _).2 fun j ↦ ?_
@@ -199,6 +210,7 @@ theorem Valid.dgen_mem {s : ℕ} (i : Fin (c.num (s + 1))) :
 noncomputable def Valid.diff (s : ℕ) : free deg (c.fam (s + 1)) ⟶ free deg (c.fam s) :=
   freeLift fun i ↦ ⟨c.dgen s i, hc.dgen_mem i⟩
 
+/-- The coordinate `j` of `d z` is `∑ᵢ zᵢ · (d eᵢ)ⱼ`. -/
 theorem Valid.diff_apply (s : ℕ) (z : free deg (c.fam (s + 1))) (j : Fin (c.num s)) :
     (hc.diff s).hom z j = ∑ i, z i * ((c.terms s i).map fun q ↦
       if q.1 = (j : ℕ) then milnor (expo q.2) else 0).sum := by
@@ -241,6 +253,8 @@ theorem Valid.mem_matrix {s t : ℕ} {r : (ℕ × ℕ) × Places} (hr : r ∈ c.
       sumOn_terms hg hs z i j _ fun q hq ↦ (hc.exists_term i.2 hq).1
 
 include hc in
+/-- Every pair of a generator `e_j` and a monomial `ξ^m` of total degree `t ≤ top` has a row in the
+matrix. -/
 theorem Valid.exists_mem_matrix {s t : ℕ} (ht : t ≤ c.top) (j : Fin (c.num s)) {m : ℕ →₀ ℕ}
     (hm : Finsupp.weight wt m + c.dgr s j = t) :
     ∃ l, (((j : ℕ), code m), l) ∈ c.matrix s t := by
@@ -262,6 +276,7 @@ theorem ev_subst {n : ℕ} {dg : Fin n → ℤ} (z : free deg dg) (M : List ((�
     (l : Places) : ev z (subst M l) = (l.map fun p ↦ ev z ((look p M).getD [])).sum :=
   sumOn_flatMap _ _ _
 
+/-- `ev` turns concatenations of lists into sums. -/
 theorem ev_append {n : ℕ} {dg : Fin n → ℤ} (z : free deg dg) (l l' : Places) :
     ev z (l ++ l') = ev z l + ev z l' := sumOn_append _ _ _
 
@@ -275,6 +290,8 @@ theorem ev_subst_eq_zero {n : ℕ} {dg : Fin n → ℤ} (z : free deg dg) {M : L
   | none => rfl
   | some l => exact hM _ (mem_of_look h)
 
+/-- What `checkRow` checks: the places of the row have rows of their own, the row of `d d` cancels,
+and the row of `d H + H d - 1` cancels. -/
 theorem checkRow_spec {M₀ M₂ H₀ H₁ : List ((ℕ × ℕ) × Places)} {r : (ℕ × ℕ) × Places}
     (h : checkRow M₀ M₂ H₀ H₁ r = true) : (∀ p ∈ r.2, ∃ l, (p, l) ∈ M₂ ∧ look p M₂ = some l) ∧
       (reduce (subst M₂ r.2)).isEmpty = true ∧
@@ -284,6 +301,8 @@ theorem checkRow_spec {M₀ M₂ H₀ H₁ : List ((ℕ × ℕ) × Places)} {r :
   obtain ⟨l, hl⟩ := Option.isSome_iff_exists.1 (h.1.1 p hp)
   exact ⟨l, mem_of_look hl, hl⟩
 
+/-- Two elements of a free module with the same values of all coordinates on all monomials are
+equal. -/
 theorem free_ext {n : ℕ} {dg : Fin n → ℤ} {x y : free deg dg}
     (h : ∀ j m, coeff m (x j) = coeff m (y j)) : x = y := DFinsupp.ext fun j ↦ ext_coeff (h j)
 
@@ -347,6 +366,7 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.top) {x : free deg (c.fam s)}
   exact (CharTwo.add_eq_zero.1 key).symm
 
 include hc in
+/-- **`d ∘ d = 0`.** The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
 theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   refine free_hom_ext fun i ↦ ?_
   have hi := i.2
@@ -382,6 +402,9 @@ theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
 /-! ### The differentials vanish into modules in one degree -/
 
 include hc in
+/-- Every map from `Cₛ` into a module concentrated in one degree is killed by the differential:
+every term of `d eᵢ` comes from a generator of strictly lower degree (the resolution is minimal),
+and a map into a module in one degree vanishes on the generators of all other degrees. -/
 theorem Valid.diff_comp {Y : GradedModuleCat.{0} deg} {t : ℤ}
     (hY : ∀ q, q ≠ t → Y.grading.piece q = ⊥) (s : ℕ) (f : free deg (c.fam s) ⟶ Y) :
     hc.diff s ≫ f = 0 := by
@@ -404,6 +427,7 @@ theorem Valid.diff_comp {Y : GradedModuleCat.{0} deg} {t : ℤ}
 /-! ### The resolution -/
 
 include hc in
+/-- The generators of `C₀` have degree `0`. -/
 theorem Valid.fam_zero (i : Fin (c.num 0)) : c.fam 0 i = 0 := by
   have h := i.2
   simp only [fam, dgr, num, hc.degs_zero] at h ⊢
@@ -415,6 +439,7 @@ noncomputable def Valid.augm : free deg (c.fam 0) ⟶ point :=
   freeLift fun i ↦ ⟨(1 : ZMod 2), by rw [hc.fam_zero, point_piece_zero]; trivial⟩
 
 include hc in
+/-- The augmentation takes `x` to the value of its coordinate on `ξ^0 = 1`. -/
 theorem Valid.augm_apply (x : free deg (c.fam 0)) : hc.augm.hom x = ev x [(0, 1)] := by
   have h0 : 0 < c.num 0 := by simp [num, hc.degs_zero]
   have hu : ∀ i : Fin (c.num 0), i = ⟨0, h0⟩ := fun i ↦ Fin.ext (by
@@ -428,6 +453,7 @@ theorem Valid.augm_apply (x : free deg (c.fam 0)) : hc.augm.hom x = ev x [(0, 1)
   rfl
 
 include hc in
+/-- The augmentation `C₀ → 𝔽₂` is surjective. -/
 theorem Valid.augm_surjective : Function.Surjective hc.augm.hom := by
   intro x
   have h0 : 0 < c.num 0 := by simp [num, hc.degs_zero]
@@ -437,6 +463,7 @@ theorem Valid.augm_surjective : Function.Surjective hc.augm.hom := by
   change aug (algebraMap (ZMod 2) SteenrodAlgebra x) * (1 : ZMod 2) = x
   exact (congrArg (· * (1 : ZMod 2)) (aug.commutes x)).trans (mul_one (M := ZMod 2) x)
 
+/-- The free modules of the resolution vanish in negative degrees. -/
 theorem eq_zero_of_neg {s : ℕ} {t : ℤ} (ht : t < 0) {x : free deg (c.fam s)}
     (hx : x ∈ (free deg (c.fam s)).grading.piece t) : x = 0 := by
   refine DFinsupp.ext fun j ↦ ?_

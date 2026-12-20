@@ -11,14 +11,14 @@ import TauCeti.Algebra.Category.GradedModuleCat.Concentrated
 convolution product, that vanish in all large degrees and have `τ ^ mwt m ∣ f(ξ^m)` for every
 monomial. Dually, it is the algebra with `𝔽₂[τ]`-basis `mil m` (the functional with value
 `τ ^ mwt m` at `ξ^m` and `0` at the other monomials), and the product of two basis elements is the
-classical one with the power `τ ^ (mwt a + mwt c - mwt m)` at the term of `m`. That this power is not
-negative, that is that the functionals with the divisibility are closed under the product, is
+classical one with the power `τ ^ (mwt a + mwt c - mwt m)` at the term of `m`. That this power is
+not negative, that is that the functionals with the divisibility are closed under the product, is
 `DualSteenrod.comul_mono_mem_w`.
 
 It is graded by the degree (`MotivicSteenrod.gradedAlgebra`), zero in negative degrees, and has the
-augmentation `aug` to `𝔽₂[τ]`, so that `𝔽₂[τ]` is a graded module in degree `0` (`pointC`). The weight is
-not a grading of the algebra here; it only governs the powers of `τ` in the differentials of a
-resolution (`MotivicResolution.lean`).
+augmentation `aug` to `𝔽₂[τ]`, so that `𝔽₂[τ]` is a graded module in degree `0` (`pointC`). The
+weight is not a grading of the algebra here; it only governs the powers of `τ` in the differentials
+of a resolution (`MotivicResolution.lean`).
 -/
 
 namespace AtlasOfSpheres

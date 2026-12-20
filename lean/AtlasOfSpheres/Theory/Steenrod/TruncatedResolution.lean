@@ -70,14 +70,17 @@ noncomputable def projr : free 𝒜 (Sum.elim deg δ) ⟶ free 𝒜 δ :=
     | .inl _ => 0
     | .inr i => ⟨freeGenerator i, freeGenerator_mem_free_piece i⟩
 
+/-- The inclusion of the given generators sends a generator to itself. -/
 @[simp] theorem incl_gen (i : I) :
     (incl (𝒜 := 𝒜) deg δ).hom (freeGenerator i) = freeGenerator (.inl i) := freeLift_generator _ i
 
+/-- Projecting after including the given generators is the identity. -/
 theorem incl_proj : incl (𝒜 := 𝒜) deg δ ≫ proj deg δ = 𝟙 _ := by
   refine free_hom_ext fun i ↦ ?_
   rw [GradedModuleCat.hom_comp, LinearMap.comp_apply, incl_gen]
   exact freeLift_generator _ _
 
+/-- The free module on both kinds of generators is the direct sum of the two free modules. -/
 theorem proj_add : proj (𝒜 := 𝒜) deg δ ≫ incl deg δ + projr deg δ ≫ incr deg δ = 𝟙 _ := by
   refine free_hom_ext fun i ↦ ?_
   rcases i with i | i
@@ -95,6 +98,7 @@ theorem proj_add : proj (𝒜 := 𝒜) deg δ ≫ incl deg δ + projr deg δ ≫
     simp only [GradedModuleCat.hom_add, GradedModuleCat.hom_comp, LinearMap.add_apply,
       LinearMap.comp_apply, a, b, c, map_zero, zero_add, GradedModuleCat.hom_id, LinearMap.id_apply]
 
+/-- The inclusion of the given generators is injective. -/
 theorem incl_injective : Function.Injective (incl (𝒜 := 𝒜) deg δ).hom :=
   Function.LeftInverse.injective (g := (proj deg δ).hom) fun x ↦
     congrArg (fun f ↦ f.hom x) (incl_proj deg δ)
@@ -166,22 +170,28 @@ noncomputable def aug : R.P 0 ⟶ M := (R.stage 0).f
 /-- The given complex in the extended one. -/
 noncomputable abbrev inc (s : ℕ) : free 𝒜 (R.deg s) ⟶ R.P s := incl (R.deg s) (R.stage s).δ
 
+/-- The given complex is a subcomplex of the extended one: the inclusion commutes with the
+differentials. -/
 theorem inc_D (s : ℕ) : R.inc (s + 1) ≫ R.D s = R.d s ≫ R.inc s := by
   refine free_hom_ext fun i ↦ ?_
   rw [GradedModuleCat.hom_comp, LinearMap.comp_apply, incl_gen]
   exact freeLift_generator _ _
 
+/-- On the given generators the augmentation of the extended complex is the given one. -/
 theorem inc_aug : R.inc 0 ≫ R.aug = R.ε := by
   change incl _ _ ≫ proj _ _ ≫ R.ε = _
   rw [← Category.assoc, incl_proj, Category.id_comp]
 
+/-- The differential sends the new generator of a cycle `z` to `z`. -/
 theorem D_inr (s : ℕ) (z : (R.stage (s + 1)).D) :
     (R.D s).hom (freeGenerator (.inr z)) = z.2.1.1 := freeLift_generator _ _
 
+/-- On the given generators the differential of the extended complex is the given one. -/
 theorem D_inl (s : ℕ) (i : R.I (s + 1)) :
     (R.D s).hom (freeGenerator (.inl i)) = (R.inc s).hom ((R.d s).hom (freeGenerator i)) :=
   freeLift_generator _ _
 
+/-- The extended complex is a complex: `D ∘ D = 0`. -/
 theorem D_D (s : ℕ) : R.D (s + 1) ≫ R.D s = 0 := by
   refine free_hom_ext fun i ↦ ?_
   rw [GradedModuleCat.hom_comp, LinearMap.comp_apply]
@@ -194,6 +204,7 @@ theorem D_D (s : ℕ) : R.D (s + 1) ≫ R.D s = 0 := by
     exact map_zero _
   · rw [D_inr]; exact z.2.2
 
+/-- The augmentation vanishes on the boundaries: `aug ∘ D₀ = 0`. -/
 theorem D_aug : R.D 0 ≫ R.aug = 0 := by
   refine free_hom_ext fun i ↦ ?_
   rw [GradedModuleCat.hom_comp, LinearMap.comp_apply]
@@ -229,6 +240,7 @@ theorem exact_aux (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) (s : ℕ)
     exact congrArg (fun f ↦ f.hom y') (R.inc_D s)
   · exact ⟨_, R.D_inr s ⟨⟨t, not_le.1 ht⟩, ⟨z, hz0⟩⟩⟩
 
+/-- The extended complex is exact at every term. -/
 theorem exact_D (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) (s : ℕ) :
     Function.Exact (R.D (s + 1)).hom (R.D s).hom := by
   refine fun x ↦ ⟨R.exact_aux h𝒜 (s + 1) (fun t ht y hy hy0 ↦ R.exact_d s t ht y hy ?_) x, ?_⟩
@@ -238,6 +250,7 @@ theorem exact_D (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) (s : ℕ) :
   · rintro ⟨y, rfl⟩
     exact congrArg (fun f ↦ f.hom y) (R.D_D s)
 
+/-- The extended complex is exact at `P₀`. -/
 theorem exact_aug (h𝒜 : ∀ p < 0, 𝒜 p = ⊥) : Function.Exact (R.D 0).hom R.aug.hom := by
   refine fun x ↦ ⟨R.exact_aux h𝒜 0 (fun t ht y hy hy0 ↦ R.exact_ε t ht y hy ?_) x, ?_⟩
   · exact (congrArg (fun f ↦ f.hom y) R.inc_aug).symm.trans hy0
@@ -268,6 +281,7 @@ variable {Y : GradedModuleCat.{0} 𝒜} {t : ℤ} (ht : t ≤ N)
   (hY : ∀ q, q ≠ t → Y.grading.piece q = ⊥)
 
 include ht hY in
+/-- A map into `Y` vanishes on the new generators, which have degrees `> N ≥ t`. -/
 theorem map_inr (s : ℕ) (f : R.P s ⟶ Y) (z : (R.stage s).D) :
     f.hom (freeGenerator (.inr z)) = 0 := by
   have h := map_mem f
@@ -289,6 +303,7 @@ noncomputable def homEquiv (s : ℕ) : (R.P s ⟶ Y) ≃ₗ[k] (free 𝒜 (R.deg
       rw [← Category.assoc, incl_proj, Category.id_comp]
 
 include ht hY in
+/-- If the given differentials vanish into `Y`, so do the extended ones. -/
 theorem D_comp (hmin : ∀ s (f : free 𝒜 (R.deg s) ⟶ Y), R.d s ≫ f = 0) (s : ℕ) (f : R.P s ⟶ Y) :
     R.D s ≫ f = 0 := by
   refine free_hom_ext fun i ↦ ?_
@@ -299,6 +314,8 @@ theorem D_comp (hmin : ∀ s (f : free 𝒜 (R.deg s) ⟶ Y), R.d s ≫ f = 0) (
   · exact R.map_inr ht hY (s + 1) (R.D s ≫ f) z
 
 include ht hY in
+/-- If the given differentials vanish into `Y`, so do those of the projective resolution made from
+`R`. -/
 theorem complex_d_comp (h𝒜 : ∀ p < 0, 𝒜 p = ⊥)
     (hmin : ∀ s (f : free 𝒜 (R.deg s) ⟶ Y), R.d s ≫ f = 0) (s : ℕ)
     (f : (R.extend h𝒜).toProjectiveResolution.complex.X s ⟶ Y) :

@@ -14,9 +14,10 @@ the description of `Ext` as the cohomology of this complex (`extOf`, `extOf_eq_z
 `extOf_surjective`), which holds degree by degree.
 
 Results, for `t ≤ 8` (all by `decide +kernel` on the checked certificate, no `sorry`):
-`finrank_extC_table` with `free_extC` (free of the stated rank except at two places), `subsingleton_extC_three_eight`
-(`Ext³,⁸ = 0`) and `nonempty_extC_four_eight` (`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`, the class `h₁⁴` killed by `τ`).
-The Adams–Novikov and Adams spectral sequences are not formalized, so this is only the `E₂` page.
+`finrank_extC_table` with `free_extC` (free of the stated rank except at two places),
+`subsingleton_extC_three_eight` (`Ext³,⁸ = 0`) and `nonempty_extC_four_eight` (`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`,
+the class `h₁⁴` killed by `τ`). The Adams–Novikov and Adams spectral sequences are not formalized,
+so this is only the `E₂` page.
 -/
 
 namespace AtlasOfSpheres
@@ -44,7 +45,8 @@ include ht hY in
 generators is. -/
 theorem D_comp_iff (s : ℕ) (f : R.P s ⟶ Y) :
     R.D s ≫ f = 0 ↔ R.d s ≫ R.inc s ≫ f = 0 := by
-  rw [← (R.homEquiv ht hY (s + 1)).map_eq_zero_iff, R.homEquiv_apply ht hY, ← Category.assoc, R.inc_D,
+  rw [← (R.homEquiv ht hY (s + 1)).map_eq_zero_iff, R.homEquiv_apply ht hY, ← Category.assoc,
+    R.inc_D,
     Category.assoc]
 
 variable [HasExt.{0} (GradedModuleCat.{0} 𝒜)]
@@ -250,8 +252,8 @@ noncomputable def homEquivFree (c : ExtCertificateC) (s t : ℕ) :
       exact ((Submodule.mem_bot _).1 hmem).symm
   right_inv g := by
     funext i
-    show ((freeHomEquiv (pointC.shiftObj (t : ℤ)) ((freeHomEquiv (pointC.shiftObj (t : ℤ))).symm _)
-      i.1 : pointC.shiftObj (t : ℤ)) : Fτ) = _
+    change ((freeHomEquiv (pointC.shiftObj (t : ℤ))
+      ((freeHomEquiv (pointC.shiftObj (t : ℤ))).symm _) i.1 : pointC.shiftObj (t : ℤ)) : Fτ) = _
     rw [LinearEquiv.apply_symm_apply]
     simp [i.2]
     rfl
@@ -313,7 +315,8 @@ theorem hom_apply_sum {n : ℕ} {dg : Fin n → ℤ} {M : GradedModuleCat.{0} Mo
 theorem Valid.diff_comp_apply (hc : c.Valid) {s : ℕ} (t : ℤ) (i : Fin (c.base.num (s + 1)))
     (f : free MotivicSteenrod.deg (c.base.fam s) ⟶ pointC.shiftObj t) :
     (((hc.diff s ≫ f).hom (freeGenerator i) : pointC.shiftObj t) : Fτ) =
-      ∑ j : Fin (c.base.num s), c.ucoef s i j • ((f.hom (freeGenerator j) : pointC.shiftObj t) : Fτ) := by
+      ∑ j : Fin (c.base.num s),
+        c.ucoef s i j • ((f.hom (freeGenerator j) : pointC.shiftObj t) : Fτ) := by
   change (f.hom ((hc.diff s).hom (freeGenerator i)) : pointC.shiftObj t) = _
   rw [show (hc.diff s).hom (freeGenerator i) = c.dgen s i from freeLift_generator _ i,
     hom_apply_sum]
@@ -386,10 +389,12 @@ end ExtCertificateC
 theorem motivicCertificate_check : motivicCertificate.check = true := by decide +kernel
 
 /-- The certificate is valid. -/
-theorem motivicValid : motivicCertificate.Valid := motivicCertificate.valid_of_check motivicCertificate_check
+theorem motivicValid : motivicCertificate.Valid :=
+  motivicCertificate.valid_of_check motivicCertificate_check
 
 open MotivicSteenrod ExtCertificateC in
-/-- The one unit entry of the certificate: `d e₁ = τ · e₂ + …` from `C₄` to `C₃`, both of degree `8`. -/
+/-- The one unit entry of the certificate: `d e₁ = τ · e₂ + …` from `C₄` to `C₃`, both of degree
+`8`. -/
 theorem ucoef_three : ∀ j : Fin (motivicCertificate.base.num 3),
     motivicCertificate.ucoef 3 1 j = if j.1 = 2 then τ else 0 := by
   have hterms : motivicCertificate.base.terms 3 1 = [(0, 12), (2, 1), (1, 4)] := by decide
@@ -479,12 +484,14 @@ theorem diff_three_apply
 
 open MotivicSteenrod ExtCertificateC in
 /-- **`Ext⁴,⁸ ≅ 𝔽₂[τ]/τ`**: the class `h₁⁴`, killed by `τ`. -/
-theorem nonempty_extC_four_eight : Nonempty (ExtC 4 8 ≃ₗ[F2τ] (F2τ ⧸ (Ideal.span {τ} : Ideal F2τ))) := by
+theorem nonempty_extC_four_eight :
+    Nonempty (ExtC 4 8 ≃ₗ[F2τ] (F2τ ⧸ (Ideal.span {τ} : Ideal F2τ))) := by
   have hv := motivicValid
   have h4 : motivicCertificate.noUnitAt 4 8 = true := by decide
   have hdeg4 : ∀ i : Fin (motivicCertificate.base.num 4), motivicCertificate.base.dgr 4 i = 8 →
       i.1 = 1 := by decide
-  let _inst : Unique {i : Fin (motivicCertificate.base.num 4) // motivicCertificate.base.dgr 4 i = 8} :=
+  let _inst :
+      Unique {i : Fin (motivicCertificate.base.num 4) // motivicCertificate.base.dgr 4 i = 8} :=
     ⟨⟨⟨⟨1, by decide⟩, by decide⟩⟩, fun i ↦ Subtype.ext (Fin.ext (hdeg4 i.1 i.2))⟩
   let E := hv.resolution.extSuccQuot (Y := pointC.shiftObj ((8 : ℕ) : ℤ)) (t := 8)
     (by decide) (fun _ ↦ pointC_shift_piece 8) (fun _ ↦ deg_eq_bot) 3
@@ -540,8 +547,8 @@ theorem noUnitAt_motivic {s t : ℕ} (ht : t ≤ 8) (h : (s, t) ≠ (3, 8)) :
     simp [ExtCertificateC.noUnitAt, h1]
 
 open MotivicSteenrod in
-/-- For `t ≤ 8`, except at `(3, 8)` and `(4, 8)`, `Extˢ,ᵗ` over ℂ is `𝔽₂[τ]ⁿ`, `n` the number of generators of
-degree `t` in the resolution. -/
+/-- For `t ≤ 8`, except at `(3, 8)` and `(4, 8)`, `Extˢ,ᵗ` over ℂ is `𝔽₂[τ]ⁿ`, `n` the number of
+generators of degree `t` in the resolution. -/
 theorem nonempty_extC_equiv (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
     Nonempty (ExtC s t ≃ₗ[F2τ] (Fin ((motivicCertificate.base.degs s).count t) → F2τ)) := by
   have hv := motivicValid
@@ -562,7 +569,8 @@ theorem nonempty_extC_equiv (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) 
     exact ⟨e.trans (LinearEquiv.funCongrLeft F2τ F2τ
       (Fintype.equivFinOfCardEq (card_subtype_dgr _ _ _)).symm)⟩
 
-/-- **`Extˢ,ᵗ` over ℂ for `t ≤ 8` is free, except at `(4, 8)`** (at `(3, 8)` it is zero): no `τ`-torsion. -/
+/-- **`Extˢ,ᵗ` over ℂ for `t ≤ 8` is free, except at `(4, 8)`** (at `(3, 8)` it is zero): no
+`τ`-torsion. -/
 theorem free_extC (s t : ℕ) (ht : t ≤ 8) (h4 : (s, t) ≠ (4, 8)) : Module.Free F2τ (ExtC s t) := by
   by_cases h3 : (s, t) = (3, 8)
   · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h3
@@ -571,23 +579,25 @@ theorem free_extC (s t : ℕ) (ht : t ≤ 8) (h4 : (s, t) ≠ (4, 8)) : Module.F
   · obtain ⟨e⟩ := nonempty_extC_equiv s t ht h3 h4
     exact Module.Free.of_equiv e.symm
 
-/-- **The rank of `Extˢ,ᵗ` over ℂ for `t ≤ 8`, except at `(3, 8)` and `(4, 8)`**: the number of generators of
-degree `t` in the resolution, which is the classical dimension (at `τ = 1`) there. -/
+/-- **The rank of `Extˢ,ᵗ` over ℂ for `t ≤ 8`, except at `(3, 8)` and `(4, 8)`**: the number of
+generators of degree `t` in the resolution, which is the classical dimension (at `τ = 1`) there. -/
 theorem finrank_extC (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
     Module.finrank F2τ (ExtC s t) = (motivicCertificate.base.degs s).count t := by
   obtain ⟨e⟩ := nonempty_extC_equiv s t ht h3 h4
   rw [e.finrank_eq, Module.finrank_fin_fun]
 
 /-- The places `(s, t)`, `t ≤ 8`, where `Extˢ,ᵗ` over ℂ is free of rank `1`, other than `(3, 8)` and
-`(4, 8)`: the powers of `h₀`, the classes `h₁`, `h₂`, `h₃`, `h₁²`, `h₀h₂`, `h₂²` and, at `(3, 6)`, `h₁³`
-(`τ h₁³ = h₀²h₂`). The names are the usual ones for these places; the theorem is about the groups only. -/
+`(4, 8)`: the powers of `h₀`, the classes `h₁`, `h₂`, `h₃`, `h₁²`, `h₀h₂`, `h₂²` and, at `(3, 6)`,
+`h₁³` (`τ h₁³ = h₀²h₂`). The names are the usual ones for these places; the theorem is about the
+groups only. -/
 def extCPlaces : List (ℕ × ℕ) :=
   [(0, 0), (1, 1), (1, 2), (1, 4), (1, 8), (2, 2), (2, 4), (2, 5), (2, 8), (3, 3), (3, 6), (4, 4),
     (5, 5), (6, 6), (7, 7), (8, 8)]
 
-/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra, `t ≤ 8`, all `s`**: rank `1` at the places
-of `extCPlaces` and `0` elsewhere (and free, `free_extC`), except at `(3, 8)` (zero, `subsingleton_extC_three_eight`) and at
-`(4, 8)` (`𝔽₂[τ]/τ`, the class `h₁⁴`, `nonempty_extC_four_eight`). -/
+/-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra, `t ≤ 8`, all `s`**: rank `1` at the places of
+`extCPlaces` and `0` elsewhere (and free, `free_extC`), except at `(3, 8)` (zero,
+`subsingleton_extC_three_eight`) and at `(4, 8)` (`𝔽₂[τ]/τ`, the class `h₁⁴`,
+`nonempty_extC_four_eight`). -/
 theorem finrank_extC_table (s t : ℕ) (ht : t ≤ 8) (h3 : (s, t) ≠ (3, 8)) (h4 : (s, t) ≠ (4, 8)) :
     Module.finrank F2τ (ExtC s t) = if (s, t) ∈ extCPlaces then 1 else 0 := by
   rw [finrank_extC s t ht h3 h4]

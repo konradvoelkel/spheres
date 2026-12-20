@@ -5,12 +5,13 @@ import AtlasOfSpheres.Theory.Steenrod.DualSteenrodWeight
 # Checking a resolution over the motivic Steenrod algebra
 
 The data are those of the classical certificate (`ExtCertificate`: generators with their degrees,
-differentials, a contraction) and the weight of every generator. The place `(i, a)` of the free module
-on generators `eᵢ`, that is the monomial `a` times `eᵢ`, has the weight `wt i + mwt a`. The check is the
-classical one (the same lists of places, which cancel in pairs), and in addition that no differential and no
-contraction raises the power of `τ` above what is available: the weight of a term of `d eᵢ` is at most
-`wt i`, and the places of `H p` have weight at most that of `p`. The classical lists then give the
-matrices over `𝔽₂[τ]`: the entry from a place `p` to a place `q` is `τ ^ (wt p - wt q)`.
+differentials, a contraction) and the weight of every generator. The place `(i, a)` of the free
+module on generators `eᵢ`, that is the monomial `a` times `eᵢ`, has the weight `wt i + mwt a`. The
+check is the classical one (the same lists of places, which cancel in pairs), and in addition that
+no differential and no contraction raises the power of `τ` above what is available: the weight of a
+term of `d eᵢ` is at most `wt i`, and the places of `H p` have weight at most that of `p`. The
+classical lists then give the matrices over `𝔽₂[τ]`: the entry from a place `p` to a place `q` is
+`τ ^ (wt p - wt q)`.
 -/
 
 namespace AtlasOfSpheres

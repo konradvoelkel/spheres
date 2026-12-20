@@ -27,12 +27,14 @@ open Finset Bialgebra MvPolynomial
 noncomputable def partialD (k : ℕ) : Derivation (ZMod 2) DualSteenrod DualSteenrod :=
   (pderiv k : Derivation (ZMod 2) (MvPolynomial ℕ (ZMod 2)) (MvPolynomial ℕ (ZMod 2)))
 
+/-- `∂ₖ ξₙ₊₁` is `1` for `n = k` and `0` otherwise. -/
 theorem partialD_ξ_succ (k n : ℕ) : partialD k (ξ (n + 1)) = if n = k then 1 else 0 := by
   change pderiv k (X n : MvPolynomial ℕ (ZMod 2)) = _
   rw [pderiv_X]
   simp only [Pi.single_apply, eq_comm]
   rfl
 
+/-- `A_*` is generated as an algebra by the `ξₙ₊₁`. -/
 theorem adjoin_ξ : Algebra.adjoin (ZMod 2) (Set.range fun n ↦ ξ (n + 1)) = ⊤ :=
   MvPolynomial.adjoin_range_X (R := ZMod 2) (σ := ℕ)
 
@@ -46,29 +48,34 @@ theorem derivation_ext {D₁ D₂ : Derivation (ZMod 2) DualSteenrod DualSteenro
 noncomputable def coeffξ (k : ℕ) : DualSteenrod →ₗ[ZMod 2] ZMod 2 :=
   counitAlg.toLinearMap ∘ₗ (partialD k).toLinearMap
 
+/-- `L_{k+1}` is a derivation at the counit: `L_{k+1}(a b) = L_{k+1}(a) ε(b) + ε(a) L_{k+1}(b)`. -/
 theorem coeffξ_mul (k : ℕ) (a b : DualSteenrod) :
     coeffξ k (a * b) = coeffξ k a * counitAlg b + counitAlg a * coeffξ k b := by
   simp [coeffξ, Derivation.leibniz, mul_comm, add_comm]
 
+/-- `L_{k+1}(1) = 0`. -/
 theorem coeffξ_one (k : ℕ) : coeffξ k 1 = 0 := by simp [coeffξ]
 
+/-- `L_{k+1}(ξₙ)`, the coefficient of `ξₖ₊₁` in `ξₙ`, is `1` for `n = k + 1` and `0` otherwise. -/
 theorem coeffξ_ξ (k n : ℕ) : coeffξ k (ξ n) = if n = k + 1 then 1 else 0 := by
   cases n with
   | zero => simp [coeffξ_one]
   | succ n => simp [coeffξ, partialD_ξ_succ, apply_ite counitAlg]
 
+/-- `L_{k+1}` vanishes on the powers `a^(2^(i+1))`, which are squares. -/
 theorem coeffξ_pow_two_pow_succ (k i : ℕ) (a : DualSteenrod) : coeffξ k (a ^ 2 ^ (i + 1)) = 0 := by
   rw [pow_succ, pow_mul, sq, coeffξ_mul, mul_comm, ← two_mul]
   simp [show (2 : ZMod 2) = 0 from rfl]
 
-/-- `(Lₖ ⊗ 1) Δ`. -/
+/-- `(L_{k+1} ⊗ 1) Δ`. -/
 noncomputable def leftD (k : ℕ) : DualSteenrod →ₗ[ZMod 2] DualSteenrod :=
   TensorProduct.lid (ZMod 2) DualSteenrod ∘ₗ (coeffξ k).rTensor DualSteenrod ∘ₗ comulAlg.toLinearMap
 
-/-- `(1 ⊗ Lₖ) Δ`. -/
+/-- `(1 ⊗ L_{k+1}) Δ`. -/
 noncomputable def rightD (k : ℕ) : DualSteenrod →ₗ[ZMod 2] DualSteenrod :=
   TensorProduct.rid (ZMod 2) DualSteenrod ∘ₗ (coeffξ k).lTensor DualSteenrod ∘ₗ comulAlg.toLinearMap
 
+/-- The left counit law `(ε ⊗ 1) Δ = id`, after the identification `𝔽₂ ⊗ A_* = A_*`. -/
 theorem counit_left_apply (a : DualSteenrod) :
     TensorProduct.lid (ZMod 2) DualSteenrod
       (counitAlg.toLinearMap.rTensor DualSteenrod (comulAlg a)) = a := by
@@ -76,6 +83,7 @@ theorem counit_left_apply (a : DualSteenrod) :
     (DFunLike.congr_fun counit_left a)
   exact h.trans (AlgEquiv.apply_symm_apply _ a)
 
+/-- The right counit law `(1 ⊗ ε) Δ = id`, after the identification `A_* ⊗ 𝔽₂ = A_*`. -/
 theorem counit_right_apply (a : DualSteenrod) :
     TensorProduct.rid (ZMod 2) DualSteenrod
       (counitAlg.toLinearMap.lTensor DualSteenrod (comulAlg a)) = a := by
@@ -83,6 +91,7 @@ theorem counit_right_apply (a : DualSteenrod) :
     (DFunLike.congr_fun counit_right a)
   exact h.trans (AlgEquiv.apply_symm_apply _ a)
 
+/-- `(L_{k+1} ⊗ 1) Δ` is a derivation. -/
 theorem leftD_mul (k : ℕ) (a b : DualSteenrod) :
     leftD k (a * b) = a * leftD k b + b * leftD k a := by
   have key (u v : DualSteenrod ⊗[ZMod 2] DualSteenrod) :
@@ -105,6 +114,7 @@ theorem leftD_mul (k : ℕ) (a b : DualSteenrod) :
   rw [← map_mul, counit_left_apply, counit_left_apply] at h
   exact h
 
+/-- `(1 ⊗ L_{k+1}) Δ` is a derivation. -/
 theorem rightD_mul (k : ℕ) (a b : DualSteenrod) :
     rightD k (a * b) = a * rightD k b + b * rightD k a := by
   have key (u v : DualSteenrod ⊗[ZMod 2] DualSteenrod) :
@@ -127,7 +137,7 @@ theorem rightD_mul (k : ℕ) (a b : DualSteenrod) :
   rw [← map_mul, counit_right_apply, counit_right_apply] at h
   exact h
 
-/-- `(Lₖ ⊗ 1) Δ` is the partial derivative. -/
+/-- `(L_{k+1} ⊗ 1) Δ` is the partial derivative. -/
 theorem leftD_eq (k : ℕ) (a : DualSteenrod) : leftD k a = partialD k a := by
   have h1 : leftD k 1 = 0 := by
     simp [leftD, Algebra.TensorProduct.one_def, coeffξ_one]
@@ -149,6 +159,7 @@ theorem leftD_eq (k : ℕ) (a : DualSteenrod) : leftD k a = partialD k a := by
     · simp
   exact DFunLike.congr_fun this a
 
+/-- `(1 ⊗ L₁) Δ ξₙ₊₁ = ξₙ²`. -/
 theorem rightD_ξ_succ (n : ℕ) : rightD 0 (ξ (n + 1)) = ξ n ^ 2 := by
   simp only [rightD, LinearMap.comp_apply, AlgHom.toLinearMap_apply, comulAlg_ξ, comulξ, map_sum,
     LinearMap.lTensor_tmul, LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul]
@@ -159,16 +170,20 @@ theorem rightD_ξ_succ (n : ℕ) : rightD 0 (ξ (n + 1)) = ξ n ^ 2 := by
     simp [coeffξ_ξ, this]
   · simp
 
+/-- `(1 ⊗ L_{k+1}) Δ` vanishes on squares, as a derivation in characteristic `2`. -/
 theorem rightD_sq (k : ℕ) (a : DualSteenrod) : rightD k (a ^ 2) = 0 := by
   have := charTwo DualSteenrod
   rw [sq, rightD_mul, CharTwo.add_self_eq_zero]
 
+/-- `A_*` is a domain, as a polynomial ring over `𝔽₂`. -/
 instance : IsDomain DualSteenrod := inferInstanceAs (IsDomain (MvPolynomial ℕ (ZMod 2)))
 
 /-! ### Primitive elements -/
 
+/-- The coproduct of the coalgebra structure is `comulAlg`. -/
 theorem comul_eq (a : DualSteenrod) : Coalgebra.comul (R := ZMod 2) a = comulAlg a := rfl
 
+/-- The partial derivatives of a primitive element are the constants `L_{k+1}(x)`. -/
 theorem leftD_of_primitive {x : DualSteenrod} (hx : IsPrimitiveElem (ZMod 2) x) (k : ℕ) :
     partialD k x = algebraMap (ZMod 2) DualSteenrod (coeffξ k x) := by
   have h := hx.comul_eq_tmul_add_tmul
@@ -176,6 +191,7 @@ theorem leftD_of_primitive {x : DualSteenrod} (hx : IsPrimitiveElem (ZMod 2) x) 
   rw [← leftD_eq]
   simp [leftD, h, coeffξ_one, Algebra.smul_def]
 
+/-- `(1 ⊗ L_{k+1}) Δ` of a primitive element is the constant `L_{k+1}(x)`. -/
 theorem rightD_of_primitive {x : DualSteenrod} (hx : IsPrimitiveElem (ZMod 2) x) (k : ℕ) :
     rightD k x = algebraMap (ZMod 2) DualSteenrod (coeffξ k x) := by
   have h := hx.comul_eq_tmul_add_tmul
@@ -220,9 +236,12 @@ theorem exists_sq {z : DualSteenrod} (h : ∀ k, partialD k z = 0) :
   · exact hy.symm.trans (expand_zmod y)
   · exact (congrArg totalDegree hy.symm).trans (totalDegree_expand y)
 
+/-- `A_* ⊗ A_*` is a domain, as a polynomial ring over `𝔽₂`. -/
 instance : IsDomain (DualSteenrod ⊗[ZMod 2] DualSteenrod) :=
   (MvPolynomial.tensorEquivSum (ZMod 2) ℕ ℕ (ZMod 2) : _ ≃ₐ[ZMod 2] _).toMulEquiv.isDomain _
 
+/-- An element whose square is primitive is primitive, since squaring is injective on `A_* ⊗ A_*`.
+-/
 theorem isPrimitive_of_sq {y : DualSteenrod} (h : IsPrimitiveElem (ZMod 2) (y ^ 2)) :
     IsPrimitiveElem (ZMod 2) y := by
   rw [isPrimitiveElem_iff_comul_eq_tmul_add_tmul, comul_eq] at h ⊢
@@ -289,6 +308,7 @@ theorem exists_sq_of_primitive {x : DualSteenrod} (hx : IsPrimitiveElem (ZMod 2)
   | zero => simp [Algebra.smul_def]
   | succ k => simp [h0 k]
 
+/-- A primitive element of degree `≤ n` is a sum of the `ξ₁^(2ⁱ)`, by induction on `n`. -/
 theorem mem_span_of_deg_le (n : ℕ) : ∀ x : DualSteenrod, IsPrimitiveElem (ZMod 2) x → deg x ≤ n →
     x ∈ Submodule.span (ZMod 2) (Set.range fun i : ℕ ↦ ξ 1 ^ 2 ^ i) := by
   have := charTwo DualSteenrod

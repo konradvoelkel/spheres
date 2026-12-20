@@ -5,19 +5,21 @@ import AtlasOfSpheres.Theory.Steenrod.MotivicSteenrod
 /-!
 # A checked certificate gives a resolution over the motivic Steenrod algebra
 
-If `c.check = true`, then the lists of `c` describe a complex of free modules over the motivic Steenrod
-algebra that resolves `𝔽₂[τ]` in the degrees `≤ c.base.top` (`ExtCertificateC.Valid.resolution`).
+If `c.check = true`, then the lists of `c` describe a complex of free modules over the motivic
+Steenrod algebra that resolves `𝔽₂[τ]` in the degrees `≤ c.base.top`
+(`ExtCertificateC.Valid.resolution`).
 
-The proof is the classical one (`SteenrodResolution.lean`) with the powers of `τ` carried along. The value
-of a free module element at a place `p = (i, a)` is the scaled coordinate `sc a (z i)`, and the sum of the
-values over a list of places carries the factor `τ ^ pw p`, the weight of the place:
-`evC z l = ∑ τ ^ pw p * sc p z`. With these factors a row of the matrix of `d` is the same list of places as
-in the classical case (`Valid.mem_matrix`), the lists that cancel in pairs still cancel, and a contraction
-that does not lower the weight of a place divides the sums by the power of `τ` it needs (`Valid.exact`).
+The proof is the classical one (`SteenrodResolution.lean`) with the powers of `τ` carried along. The
+value of a free module element at a place `p = (i, a)` is the scaled coordinate `sc a (z i)`, and
+the sum of the values over a list of places carries the factor `τ ^ pw p`, the weight of the place:
+`evC z l = ∑ τ ^ pw p * sc p z`. With these factors a row of the matrix of `d` is the same list of
+places as in the classical case (`Valid.mem_matrix`), the lists that cancel in pairs still cancel,
+and a contraction that does not lower the weight of a place divides the sums by the power of `τ` it
+needs (`Valid.exact`).
 
-Differentials into a module in one degree need not vanish (a term `τ ^ e · e_j` of `d e_i` with equal degrees
-is a unit times a power of `τ`), so only `d₀ ≫ ε = 0` is proved here, not the hypothesis of
-`TruncatedResolution.extEquiv`.
+Differentials into a module in one degree need not vanish (a term `τ ^ e · e_j` of `d e_i` with
+equal degrees is a unit times a power of `τ`), so only `d₀ ≫ ε = 0` is proved here, not the
+hypothesis of `TruncatedResolution.extEquiv`.
 -/
 
 namespace AtlasOfSpheres
@@ -110,7 +112,7 @@ theorem wcode_eq_mwt {n : ℕ} (hn : Good n) : wcode n = mwt (expo n) := by
     simp [*]
   rw [mwt_eq_four h4, wcode, vp_eq Nat.prime_two h0, vp_eq Nat.prime_three h0,
     vp_eq Nat.prime_five h0, vp_eq (p := 7) (by decide) h0]
-  simp [expo, Finsupp.single_apply]
+  simp [expo]
 
 /-- The weight computed from the number of a monomial in `ξ₁, …, ξ₄` is its motivic weight. -/
 theorem wcode_code {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) : wcode (code m) = mwt m := by
@@ -186,7 +188,8 @@ end Free
 
 variable (c : ExtCertificateC)
 
-/-- The sum of the scaled coordinates over a list of places of `Cₛ`, with the factors `τ ^ weight`. -/
+/-- The sum of the scaled coordinates over a list of places of `Cₛ`, with the factors
+`τ ^ weight`. -/
 noncomputable def evC (s : ℕ) {n : ℕ} {dg : Fin n → ℤ} (z : free MotivicSteenrod.deg dg)
     (l : Places) : F2τ :=
   sumOn (fun p ↦ τ ^ c.pw s p * atC z p) l
@@ -272,7 +275,8 @@ theorem valid_of_check (h : c.check = true) : c.Valid := by
     by_contra hs
     rw [c.base.num_eq_zero (by omega)] at hi
     omega
-  refine ⟨by simpa using h1, h2, (by unfold gwt; rw [h3]; rfl), fun s i hi ↦ ?_, fun s i hi q hq ↦ ?_,
+  refine ⟨by simpa using h1, h2, (by unfold gwt; rw [h3]; rfl), fun s i hi ↦ ?_,
+    fun s i hi q hq ↦ ?_,
     fun s hs t ht r hr ↦ h6 s hs t (by omega) r hr,
     fun s hs t ht r hr p hp ↦ Nat.le_of_ble_eq_true (h5 s hs t (by omega) r hr p hp)⟩
   · exact Nat.le_of_ble_eq_true (h4 s (lt hi) i hi).1
@@ -570,7 +574,7 @@ theorem Valid.augm_apply (x : free MotivicSteenrod.deg (c.base.fam 0)) :
   rw [Valid.augm, freeLift_apply, Finset.sum_eq_single ⟨0, h0⟩ (fun i _ h ↦ absurd (hu i) h)
     (fun h ↦ absurd (Finset.mem_univ _) h)]
   have hp : c.pw 0 (0, 1) = 0 := by
-    show c.gwt 0 0 + wcode 1 = 0
+    change c.gwt 0 0 + wcode 1 = 0
     rw [hc.wts_zero]
     decide
   change aug (x ⟨0, h0⟩) • (1 : F2τ) = _

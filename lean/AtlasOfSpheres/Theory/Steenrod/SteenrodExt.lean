@@ -18,17 +18,21 @@ namespace AtlasOfSpheres
 
 open CategoryTheory TauCeti TauCeti.GradedModuleCat SteenrodAlgebra
 
+/-- The category of graded modules over the Steenrod algebra has `Ext` groups, since it has enough
+projectives. -/
 noncomputable instance : HasExt.{0} (GradedModuleCat.{0} SteenrodAlgebra.deg) :=
   hasExt_of_enoughProjectives _
 
 /-- `Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra at `2`. -/
 abbrev SteenrodAlgebra.ExtA (s : ℕ) (t : ℤ) : Type := Abelian.Ext.{0} point (point.shiftObj t) s
 
+/-- The shift `𝔽₂{t}` vanishes in the degrees `≠ t`. -/
 theorem SteenrodAlgebra.point_shift_piece (t : ℤ) {q : ℤ} (hq : q ≠ t) :
     (point.shiftObj t).grading.piece q = ⊥ := by
   refine shiftObj_piece_eq_bot_of_concentrated (fun _ ↦ point_piece) t q ?_
   rwa [zero_add]
 
+/-- The shift `𝔽₂{t}` has dimension `1` in degree `t` and `0` elsewhere. -/
 theorem SteenrodAlgebra.finrank_point_shift_piece (t q : ℤ) :
     Module.finrank (ZMod 2) ((point.shiftObj t).grading.piece q) = if q = t then 1 else 0 := by
   split_ifs with h
@@ -42,12 +46,14 @@ theorem SteenrodAlgebra.finrank_point_shift_piece (t q : ℤ) :
   · rw [point_shift_piece t h]
     exact finrank_bot _ _
 
+/-- The pieces of the shift `𝔽₂{t}` are finite-dimensional. -/
 instance (t q : ℤ) : Module.Finite (ZMod 2) ((point.shiftObj t).grading.piece q) := by
   by_cases h : q = t
   · exact Module.finite_of_finrank_pos (by rw [finrank_point_shift_piece, ite_eq_left h]; omega)
   · rw [point_shift_piece t h]
     infer_instance
 
+/-- The number of entries of a list equal to `t`, as a sum over the positions. -/
 theorem sum_getD_eq_count (l : List ℕ) (t : ℕ) :
     ∑ i : Fin l.length, (if l.getD i 0 = t then 1 else 0) = l.count t := by
   induction l with
