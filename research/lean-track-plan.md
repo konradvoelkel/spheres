@@ -387,6 +387,9 @@ Everything else is independent.
   local discrete space S, its values M, V4.3 L); R2 (`bettiRe ⊣ bettiSing`; R3 next); K5.2 (homotopic maps of motivic spectra are equal in
   `SH(S)`; K5 stopped, the rest 13–20 sessions, mostly K5.4; completions in `SH(C₂)` first would cost 5–8); E3a (`RepSph` for any group;
   E3b next). All five lanes paused.
+  **Third round of wave 3, 2026-12-20** (Konrad: "Go on, then merge, push and deploy"), each lane to its first good sub-milestone:
+  lane C C3.2b; lane G Q_q as a local discrete space (then its values, if the round allows); lane K R3; lane L the completions in
+  `SH(C₂)` (a design note, then its first step; K5 stays stopped); lane U E3b.
 - **Wave 3**: C3; K4; M3; E3; G4; U3. Then K5, C4, M5, M6, L5 as far as they are wanted.
 
 What the waves 1 and 2 would give if every package closes: 130 → 156 proved and a row of the `C₂` table (three families more with C3); 49 → 7 without a
