@@ -37,6 +37,7 @@ abbrev DualSteenrodDualτ : Type := WithConv (DualSteenrod →ₗ[ZMod 2] F2τ)
 
 namespace DualSteenrodDualτ
 
+/-- A functional with values in `𝔽₂[τ]` is determined by its values on the monomials `ξ^m`. -/
 theorem ext_mono {f g : DualSteenrodDualτ} (h : ∀ m, f.ofConv (mono m) = g.ofConv (mono m)) :
     f = g :=
   WithConv.ext (monoBasis.ext fun m ↦ by rw [monoBasis_apply]; exact h m)
@@ -68,13 +69,17 @@ theorem mul_eq_zero_of {f g : DualSteenrodDualτ} {d : ℕ} {x : DualSteenrod} (
       · simp [h y' hy']
   exact key _ (comulAlg_mem hx)
 
+/-- The convolution product: `(f g)(x)` is `∑ f(x') g(x'')` over the coproduct `Δ x = ∑ x' ⊗ x''`.
+-/
 theorem mul_apply (f g : DualSteenrodDualτ) (x : DualSteenrod) :
     (f * g).ofConv x = LinearMap.mul' (ZMod 2) F2τ
       (TensorProduct.map f.ofConv g.ofConv (comulAlg x)) := rfl
 
+/-- The unit of the convolution algebra is the counit of `A_*`, with values in `𝔽₂ ⊆ 𝔽₂[τ]`. -/
 theorem one_apply (x : DualSteenrod) : (1 : DualSteenrodDualτ).ofConv x =
     algebraMap (ZMod 2) F2τ (counitAlg x) := rfl
 
+/-- Scalars of `𝔽₂[τ]` act on functionals by multiplying their values. -/
 theorem smul_apply (p : F2τ) (f : DualSteenrodDualτ) (x : DualSteenrod) :
     (p • f).ofConv x = p * f.ofConv x := rfl
 
@@ -134,14 +139,17 @@ def MotivicSteenrod : Type := motivicSubalgebra
 
 namespace MotivicSteenrod
 
+/-- The motivic Steenrod algebra is a ring, as a subalgebra of the convolution algebra. -/
 noncomputable instance : Ring MotivicSteenrod := inferInstanceAs (Ring motivicSubalgebra)
 
+/-- The motivic Steenrod algebra is an algebra over `𝔽₂[τ]`. -/
 noncomputable instance : Algebra F2τ MotivicSteenrod :=
   inferInstanceAs (Algebra F2τ motivicSubalgebra)
 
 /-- The functional of an element. -/
 noncomputable def val : MotivicSteenrod →ₐ[F2τ] DualSteenrodDualτ := motivicSubalgebra.val
 
+/-- An element of the motivic Steenrod algebra is determined by its functional. -/
 theorem val_injective : Function.Injective val := Subtype.val_injective
 
 /-- The value of an element on the monomial `ξ^m`. -/
@@ -150,35 +158,46 @@ noncomputable def coeff (m : ℕ →₀ ℕ) : MotivicSteenrod →ₗ[F2τ] F2τ
   map_add' a b := by rw [map_add]; rfl
   map_smul' c a := by rw [map_smul]; rfl
 
+/-- The value of `a` on `ξ^m`, by definition. -/
 theorem coeff_def (m : ℕ →₀ ℕ) (a : MotivicSteenrod) : coeff m a = (val a).ofConv (mono m) := rfl
 
+/-- Two elements with the same values on all monomials `ξ^m` are equal. -/
 theorem ext_coeff {a b : MotivicSteenrod} (h : ∀ m, coeff m a = coeff m b) : a = b :=
   val_injective (ext_mono h)
 
+/-- The value of an element on `ξ^m` is divisible by `τ ^ mwt m`. -/
 theorem dvd_coeff (m : ℕ →₀ ℕ) (a : MotivicSteenrod) : τ ^ mwt m ∣ coeff m a := a.2.2 m
 
+/-- The powers of `τ` are nonzero in `𝔽₂[τ]`. -/
 theorem τ_pow_ne_zero (n : ℕ) : τ ^ n ≠ 0 := pow_ne_zero _ X_ne_zero
 
 /-- The value on `ξ^m` divided by `τ ^ mwt m`: the coordinate in the basis `mil`. -/
 noncomputable def sc (m : ℕ →₀ ℕ) (a : MotivicSteenrod) : F2τ := (dvd_coeff m a).choose
 
+/-- The value on `ξ^m` is `τ ^ mwt m` times the coordinate `sc m a`. -/
 theorem coeff_eq (m : ℕ →₀ ℕ) (a : MotivicSteenrod) : coeff m a = τ ^ mwt m * sc m a :=
   (dvd_coeff m a).choose_spec
 
+/-- The coordinate `sc m a` is the unique `x` with `a(ξ^m) = τ ^ mwt m * x`, since `𝔽₂[τ]` is a
+domain. -/
 theorem sc_eq_iff {m : ℕ →₀ ℕ} {a : MotivicSteenrod} {x : F2τ} :
     sc m a = x ↔ coeff m a = τ ^ mwt m * x := by
   rw [coeff_eq]
   exact ⟨fun h ↦ by rw [h], fun h ↦ mul_left_cancel₀ (τ_pow_ne_zero _) h⟩
 
+/-- Two elements with the same coordinates in the basis `mil` are equal. -/
 theorem ext_sc {a b : MotivicSteenrod} (h : ∀ m, sc m a = sc m b) : a = b :=
   ext_coeff fun m ↦ by rw [coeff_eq, coeff_eq, h]
 
+/-- The coordinates are additive. -/
 theorem sc_add (m : ℕ →₀ ℕ) (a b : MotivicSteenrod) : sc m (a + b) = sc m a + sc m b := by
   rw [sc_eq_iff, map_add, coeff_eq, coeff_eq, mul_add]
 
+/-- The coordinates are `𝔽₂[τ]`-linear. -/
 theorem sc_smul (m : ℕ →₀ ℕ) (p : F2τ) (a : MotivicSteenrod) : sc m (p • a) = p * sc m a := by
   rw [sc_eq_iff, map_smul, coeff_eq, smul_eq_mul]; ring
 
+/-- The coordinates of `0` vanish. -/
 @[simp] theorem sc_zero (m : ℕ →₀ ℕ) : sc m (0 : MotivicSteenrod) = 0 := by
   rw [sc_eq_iff, map_zero, mul_zero]
 
@@ -186,19 +205,25 @@ theorem sc_smul (m : ℕ →₀ ℕ) (p : F2τ) (a : MotivicSteenrod) : sc m (p 
 noncomputable def deg (n : ℤ) : Submodule F2τ MotivicSteenrod :=
   (supp n).comap val.toLinearMap
 
+/-- An element lies in degree `n` if and only if it vanishes on every monomial `ξ^m` of weight
+`≠ n`. -/
 theorem mem_deg {n : ℤ} {a : MotivicSteenrod} :
     a ∈ deg n ↔ ∀ m, (Finsupp.weight wt m : ℤ) ≠ n → coeff m a = 0 := by
   refine ⟨fun h m hm ↦ h _ hm _ (mono_mem m), fun h m hm x hx ↦ ?_⟩
   exact eqOn_gr (V := F2τ) (f := (val a).ofConv) (g := 0)
     (fun r hr ↦ h r (by rw [hr]; exact hm)) hx
 
+/-- The unit takes the value `1` on `ξ^0 = 1` and `0` on every other monomial. -/
 theorem coeff_one (m : ℕ →₀ ℕ) : coeff m 1 = if m = 0 then 1 else 0 := by
   rw [coeff_def, map_one, one_apply, counitAlg_mono]
   split_ifs <;> simp
 
+/-- A monomial of degree `0` has motivic weight `0`. -/
 theorem mwt_eq_zero {m : ℕ →₀ ℕ} (h : Finsupp.weight wt m = 0) : mwt m = 0 := by
   rw [weight_eq_zero.1 h]; simp
 
+/-- The motivic Steenrod algebra is a graded monoid for the degree: the coproduct of `A_*` preserves
+the degree. -/
 instance : SetLike.GradedMonoid deg where
   one_mem := mem_deg.2 fun m hm ↦ by
     have : m ≠ 0 := by rintro rfl; simp at hm
@@ -224,21 +249,25 @@ noncomputable def ofSc (v : (ℕ →₀ ℕ) → F2τ) (n : ℕ)
       rw [← monoBasis_apply]
       exact monoBasis.constr_basis (ZMod 2) (fun m ↦ τ ^ mwt m * v m) m⟩⟩
 
+/-- `ofSc v n hv` takes the value `τ ^ mwt m * v m` on `ξ^m`. -/
 theorem coeff_ofSc (v : (ℕ →₀ ℕ) → F2τ) (n : ℕ)
     (hv : ∀ m, n < Finsupp.weight wt m → v m = 0) (m : ℕ →₀ ℕ) :
     coeff m (ofSc v n hv) = τ ^ mwt m * v m := by
   rw [coeff_def, ← monoBasis_apply]
   exact monoBasis.constr_basis (ZMod 2) (fun m ↦ τ ^ mwt m * v m) m
 
+/-- The coordinates of `ofSc v n hv` are `v`. -/
 theorem sc_ofSc (v : (ℕ →₀ ℕ) → F2τ) (n : ℕ)
     (hv : ∀ m, n < Finsupp.weight wt m → v m = 0) (m : ℕ →₀ ℕ) :
     sc m (ofSc v n hv) = v m := sc_eq_iff.2 (coeff_ofSc v n hv m)
 
+/-- Every element vanishes on all monomials of large enough degree. -/
 theorem exists_bound (a : MotivicSteenrod) :
     ∃ n, ∀ m, n < Finsupp.weight wt m → coeff m a = 0 := by
   obtain ⟨n, hn⟩ := a.2.1
   exact ⟨n, fun m hm ↦ hn _ hm _ (mono_mem m)⟩
 
+/-- The motivic Steenrod algebra is the internal direct sum of its homogeneous parts. -/
 theorem isInternal_deg : DirectSum.IsInternal deg := by
   classical
   refine DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top ?_ ?_
@@ -272,9 +301,11 @@ theorem isInternal_deg : DirectSum.IsInternal deg := by
     rw [this]
     exact sum_mem fun i _ ↦ Submodule.mem_iSup_of_mem (i : ℤ) (hc i)
 
+/-- The motivic Steenrod algebra as a graded algebra over `𝔽₂[τ]`, graded by the degree. -/
 noncomputable instance gradedAlgebra : GradedAlgebra deg :=
   { isInternal_deg.chooseDecomposition with }
 
+/-- The motivic Steenrod algebra vanishes in negative degrees. -/
 theorem deg_eq_bot {p : ℤ} (hp : p < 0) : deg p = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun _ ha ↦ ext_coeff fun m ↦
     (mem_deg.1 ha m (by omega)).trans (map_zero _).symm
@@ -287,6 +318,7 @@ noncomputable def aug : MotivicSteenrod →ₐ[F2τ] F2τ :=
     rw [map_one, Algebra.TensorProduct.one_def]
     simp
 
+/-- The augmentation vanishes in nonzero degrees. -/
 theorem aug_eq_zero {p : ℤ} (hp : p ≠ 0) {a : MotivicSteenrod} (ha : a ∈ deg p) : aug a = 0 :=
   mem_deg.1 ha 0 (by simpa using hp.symm)
 
@@ -296,20 +328,26 @@ theorem aug_eq_zero {p : ℤ} (hp : p ≠ 0) {a : MotivicSteenrod} (ha : a ∈ d
 /-- The module `𝔽₂[τ]`, on which elements of nonzero degree act as `0`. -/
 def Fτ : Type := F2τ
 
+/-- The additive group of `𝔽₂[τ]`. -/
 noncomputable instance : AddCommGroup Fτ := inferInstanceAs (AddCommGroup F2τ)
 
+/-- `𝔽₂[τ]` as a module over itself. -/
 noncomputable instance : Module F2τ Fτ := inferInstanceAs (Module F2τ F2τ)
 
+/-- The motivic Steenrod algebra acts on `𝔽₂[τ]` through the augmentation. -/
 noncomputable instance : Module MotivicSteenrod Fτ := Module.compHom Fτ aug.toRingHom
 
+/-- The action on `𝔽₂[τ]` is multiplication by the augmentation. -/
 theorem smul_Fτ (a : MotivicSteenrod) (x : Fτ) : a • x = aug a • x := rfl
 
+/-- The actions of `𝔽₂[τ]` and of the motivic Steenrod algebra on `𝔽₂[τ]` are compatible. -/
 instance : IsScalarTower F2τ MotivicSteenrod Fτ :=
   ⟨fun c a x ↦ by rw [smul_Fτ, smul_Fτ, map_smul, smul_assoc]⟩
 
 /-- The pieces of `𝔽₂[τ]`, which lives in degree `0`. -/
 noncomputable def piecesFτ (p : ℤ) : Submodule F2τ Fτ := if p = 0 then ⊤ else ⊥
 
+/-- `𝔽₂[τ]` is the internal direct sum of its pieces, all of it in degree `0` and `0` elsewhere. -/
 theorem isInternal_piecesFτ : DirectSum.IsInternal piecesFτ := by
   refine DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top ?_ ?_
   · rw [iSupIndep_def]
@@ -337,10 +375,12 @@ noncomputable def pointC : TauCeti.GradedModuleCat.{0} deg where
     · rw [smul_Fτ, aug_eq_zero hi ha, zero_smul]
       exact zero_mem _⟩
 
+/-- The piece of degree `0` of `pointC` is all of `𝔽₂[τ]`. -/
 theorem pointC_piece_zero : pointC.grading.piece 0 = ⊤ := by
   change piecesFτ 0 = ⊤
   simp [piecesFτ]
 
+/-- The pieces of nonzero degree of `pointC` vanish. -/
 theorem pointC_piece {q : ℤ} (hq : q ≠ 0) : pointC.grading.piece q = ⊥ := by
   change piecesFτ q = ⊥
   simp [piecesFτ, hq]
@@ -354,10 +394,13 @@ noncomputable def mil (r : ℕ →₀ ℕ) : MotivicSteenrod :=
     simp [show m ≠ r by rintro rfl; omega]
 
 open Classical in
+/-- The basis element `mil r` takes the value `τ ^ mwt r` on `ξ^r` and `0` on every other monomial.
+-/
 theorem coeff_mil (r m : ℕ →₀ ℕ) : coeff m (mil r) = τ ^ mwt m * if m = r then 1 else 0 :=
   coeff_ofSc _ _ _ m
 
 open Classical in
+/-- `mil r` has the degree of `ξ^r`. -/
 theorem mil_mem (r : ℕ →₀ ℕ) : mil r ∈ deg (Finsupp.weight wt r) :=
   mem_deg.2 fun m hm ↦ by
     rw [coeff_mil, ite_eq_right_iff.2 (fun h ↦ absurd (by rw [h]) hm), mul_zero]

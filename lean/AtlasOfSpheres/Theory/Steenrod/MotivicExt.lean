@@ -23,6 +23,8 @@ namespace AtlasOfSpheres
 
 open CategoryTheory TauCeti TauCeti.GradedModuleCat Abelian DualSteenrod ExtCheck
 
+/-- The category of graded modules over the motivic Steenrod algebra has `Ext` groups, since it has
+enough projectives. -/
 noncomputable instance : HasExt.{0} (GradedModuleCat.{0} MotivicSteenrod.deg) :=
   hasExt_of_enoughProjectives _
 
@@ -34,6 +36,7 @@ variable {k : Type} [CommRing k] {A : Type} [Ring A] [Algebra k A]
   {Y : GradedModuleCat.{0} 𝒜} {t : ℤ} (ht : t ≤ N) (hY : ∀ q, q ≠ t → Y.grading.piece q = ⊥)
   (h𝒜 : ∀ p < 0, 𝒜 p = ⊥)
 
+/-- The bijection `homEquiv` restricts a map out of the extended term to the given generators. -/
 theorem homEquiv_apply (s : ℕ) (f : R.P s ⟶ Y) : R.homEquiv ht hY s f = R.inc s ≫ f := rfl
 
 include ht hY in
@@ -47,6 +50,7 @@ theorem D_comp_iff (s : ℕ) (f : R.P s ⟶ Y) :
 variable [HasExt.{0} (GradedModuleCat.{0} 𝒜)]
 
 omit [HasExt (GradedModuleCat.{0} 𝒜)] in
+/-- The differential of the projective resolution made from `R` is `R.D`. -/
 theorem complex_d_eq (s : ℕ) (g : (R.extend h𝒜).toProjectiveResolution.complex.X s ⟶ Y) :
     (R.extend h𝒜).toProjectiveResolution.complex.d (s + 1) s ≫ g = R.D s ≫ g := by
   rw [(R.extend h𝒜).toProjectiveResolution_complex_d, Category.assoc, Category.assoc]
@@ -55,6 +59,8 @@ theorem complex_d_eq (s : ℕ) (g : (R.extend h𝒜).toProjectiveResolution.comp
 
 omit [HasExt (GradedModuleCat.{0} 𝒜)] in
 include ht hY in
+/-- A map is killed by the differential of the projective resolution if and only if its restriction
+to the given generators is killed by `R.d`. -/
 theorem complex_d_comp_iff (s : ℕ)
     (f : (R.extend h𝒜).toProjectiveResolution.complex.X s ⟶ Y) :
     (R.extend h𝒜).toProjectiveResolution.complex.d (s + 1) s ≫ f = 0 ↔
@@ -67,6 +73,8 @@ theorem complex_d_comp_iff (s : ℕ)
 
 include ht hY in
 omit [HasExt (GradedModuleCat.{0} 𝒜)] in
+/-- If every map out of `Cₛ` is killed by `R.d`, every map out of the term `s` of the projective
+resolution is killed by its differential. -/
 theorem complex_d_comp_of (s : ℕ) (hmin : ∀ f : free 𝒜 (R.deg s) ⟶ Y, R.d s ≫ f = 0)
     (f : (R.extend h𝒜).toProjectiveResolution.complex.X s ⟶ Y) :
     (R.extend h𝒜).toProjectiveResolution.complex.d (s + 1) s ≫ f = 0 :=
@@ -97,6 +105,7 @@ noncomputable def extOf (s : ℕ) (f : free 𝒜 (R.deg (s + 1)) ⟶ Y)
       rw [← R.homEquiv_apply ht hY, LinearEquiv.apply_symm_apply]
       exact hf))
 
+/-- The class of a cocycle `f` vanishes if and only if `f` is a coboundary `d ≫ g`. -/
 theorem extOf_eq_zero_iff (s : ℕ) (f : free 𝒜 (R.deg (s + 1)) ⟶ Y)
     (hf : R.d (s + 1) ≫ f = 0) :
     R.extOf ht hY h𝒜 s f hf = 0 ↔ ∃ g : free 𝒜 (R.deg s) ⟶ Y, R.d s ≫ g = f := by
@@ -115,6 +124,7 @@ theorem extOf_eq_zero_iff (s : ℕ) (f : free 𝒜 (R.deg (s + 1)) ⟶ Y)
     rw [← R.homEquiv_apply ht hY, LinearEquiv.apply_symm_apply]
     exact hg
 
+/-- Every class in `Extˢ⁺¹(M, Y)` is the class of a cocycle `f : Cₛ₊₁ ⟶ Y`. -/
 theorem extOf_surjective (s : ℕ) (α : Ext.{0} M Y (s + 1)) :
     ∃ (f : free 𝒜 (R.deg (s + 1)) ⟶ Y) (hf : R.d (s + 1) ≫ f = 0), R.extOf ht hY h𝒜 s f hf = α := by
   obtain ⟨g, hg, rfl⟩ := (R.extend h𝒜).toProjectiveResolution.extMk_surjective α (s + 2) rfl
@@ -128,6 +138,7 @@ theorem extOf_surjective (s : ℕ) (α : Ext.{0} M Y (s + 1)) :
   exact congr _ _ e _ _
 
 include ht hY h𝒜 in
+/-- `Extˢ⁺¹(M, Y)` vanishes if every cocycle `Cₛ₊₁ ⟶ Y` is zero. -/
 theorem extOf_subsingleton (s : ℕ)
     (h : ∀ f : free 𝒜 (R.deg (s + 1)) ⟶ Y, R.d (s + 1) ≫ f = 0 → f = 0) :
     Subsingleton (Ext.{0} M Y (s + 1)) := by
@@ -136,6 +147,7 @@ theorem extOf_subsingleton (s : ℕ)
   obtain rfl := h f hf
   exact (R.extOf_eq_zero_iff ht hY h𝒜 s 0 hf).2 ⟨0, by simp⟩
 
+/-- The class of a sum of cocycles is the sum of the classes. -/
 theorem extOf_add (s : ℕ) (f g : free 𝒜 (R.deg (s + 1)) ⟶ Y) (hf : R.d (s + 1) ≫ f = 0)
     (hg : R.d (s + 1) ≫ g = 0) (hfg : R.d (s + 1) ≫ (f + g) = 0) :
     R.extOf ht hY h𝒜 s (f + g) hfg = R.extOf ht hY h𝒜 s f hf + R.extOf ht hY h𝒜 s g hg := by
@@ -147,6 +159,7 @@ theorem extOf_add (s : ℕ) (f g : free 𝒜 (R.deg (s + 1)) ⟶ Y) (hf : R.d (s
   exact (congr _ _ (map_add _ f g) _ _).trans
     ((R.extend h𝒜).toProjectiveResolution.add_extMk _ _ (s + 2) rfl _ _).symm
 
+/-- The class of a scalar multiple of a cocycle is the multiple of the class. -/
 theorem extOf_smul (s : ℕ) (a : k) (f : free 𝒜 (R.deg (s + 1)) ⟶ Y) (hf : R.d (s + 1) ≫ f = 0)
     (haf : R.d (s + 1) ≫ (a • f) = 0) :
     R.extOf ht hY h𝒜 s (a • f) haf = a • R.extOf ht hY h𝒜 s f hf := by
@@ -183,11 +196,13 @@ abbrev ExtC (s : ℕ) (t : ℤ) : Type := Abelian.Ext.{0} MotivicSteenrod.pointC
 
 namespace MotivicSteenrod
 
+/-- The shift `𝔽₂[τ]{t}` vanishes in the degrees `≠ t`. -/
 theorem pointC_shift_piece (t : ℤ) {q : ℤ} (hq : q ≠ t) :
     (pointC.shiftObj t).grading.piece q = ⊥ := by
   refine shiftObj_piece_eq_bot_of_concentrated (fun _ ↦ pointC_piece) t q ?_
   rwa [zero_add]
 
+/-- The shift `𝔽₂[τ]{t}` is all of `𝔽₂[τ]` in degree `t`. -/
 theorem pointC_shift_piece_self (t : ℤ) : (pointC.shiftObj t).grading.piece t = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun x ↦ (mem_shiftObj_piece_iff pointC t t x).2 ?_
   rw [sub_self, pointC_piece_zero]
@@ -244,9 +259,11 @@ noncomputable def homEquivFree (c : ExtCertificateC) (s t : ℕ) :
 
 /-! ### The differentials of `Hom(C, 𝔽₂[τ]{t})` -/
 
+/-- The augmentation is the value on `ξ^0 = 1`. -/
 theorem aug_eq_coeff (a : MotivicSteenrod) : aug a = coeff 0 a := rfl
 
 open Classical in
+/-- The augmentation of `mil r` is `1` for `r = 0` and `0` otherwise. -/
 theorem aug_mil (r : ℕ →₀ ℕ) : aug (mil r) = if 0 = r then 1 else 0 := by
   rw [aug_eq_coeff, coeff_mil, mwt_zero, pow_zero, one_mul]
 
@@ -255,6 +272,7 @@ theorem aug_mil (r : ℕ →₀ ℕ) : aug (mil r) = if 0 = r then 1 else 0 := b
 noncomputable def ucoef (c : ExtCertificateC) (s i j : ℕ) : F2τ :=
   ((c.base.terms s i).map fun q ↦ if q.1 = j ∧ q.2 = 1 then τ ^ c.eterm s i q else 0).sum
 
+/-- The augmentation of the coordinate `j` of `d eᵢ` is the surviving coefficient `ucoef s i j`. -/
 theorem aug_dgen (hc : c.Valid) {s i : ℕ} (hi : i < c.base.num (s + 1)) (j : Fin (c.base.num s)) :
     aug ((c.dgen s i) j) = c.ucoef s i j := by
   classical
@@ -282,12 +300,16 @@ theorem aug_dgen (hc : c.Valid) {s i : ℕ} (hi : i < c.base.num (s + 1)) (j : F
       · simp [h]
   exact key _ fun q hq ↦ (hc.exists_term hi hq).1
 
+/-- A map out of a free module is determined by the images of the generators: `f z = ∑ⱼ zⱼ • f(eⱼ)`.
+-/
 theorem hom_apply_sum {n : ℕ} {dg : Fin n → ℤ} {M : GradedModuleCat.{0} MotivicSteenrod.deg}
     (f : free MotivicSteenrod.deg dg ⟶ M) (z : free MotivicSteenrod.deg dg) :
     f.hom z = ∑ j, z j • f.hom (freeGenerator j) := by
   conv_lhs => rw [← (freeHomEquiv M).symm_apply_apply f, freeHomEquiv_symm_apply, freeLift_apply]
   rfl
 
+/-- The cochain differential on a map `f : Cₛ ⟶ 𝔽₂[τ]{t}`: `(d ≫ f)(eᵢ) = ∑ⱼ ucoef s i j • f(eⱼ)`.
+-/
 theorem Valid.diff_comp_apply (hc : c.Valid) {s : ℕ} (t : ℤ) (i : Fin (c.base.num (s + 1)))
     (f : free MotivicSteenrod.deg (c.base.fam s) ⟶ pointC.shiftObj t) :
     (((hc.diff s ≫ f).hom (freeGenerator i) : pointC.shiftObj t) : Fτ) =
@@ -304,6 +326,8 @@ def noUnitAt (c : ExtCertificateC) (s t : ℕ) : Bool :=
   (List.range (c.base.degs (s + 1)).length).all fun i ↦ (c.base.terms s i).all fun q ↦
     !(Nat.beq q.2 1 && Nat.beq ((c.base.degs s).getD q.1 0) t)
 
+/-- Without a unit entry into degree `t`, the surviving coefficients into the generators of degree
+`t` vanish. -/
 theorem ucoef_eq_zero {s t : ℕ} (hnu : c.noUnitAt s t = true) {i j : ℕ}
     (hi : i < c.base.num (s + 1)) (hj : c.base.dgr s j = t) : c.ucoef s i j = 0 := by
   simp only [noUnitAt, List.all_eq_true, List.mem_range] at hnu
@@ -317,6 +341,8 @@ theorem ucoef_eq_zero {s t : ℕ} (hnu : c.noUnitAt s t = true) {i j : ℕ}
     simp_all
   · rfl
 
+/-- Without a unit entry into degree `t`, every map `Cₛ ⟶ 𝔽₂[τ]{t}` is killed by the differential.
+-/
 theorem Valid.diff_comp_noUnit (hc : c.Valid) (s t : ℕ) (hnu : c.noUnitAt s t = true)
     (f : free MotivicSteenrod.deg (c.base.fam s) ⟶ pointC.shiftObj (t : ℤ)) :
     hc.diff s ≫ f = 0 := by
@@ -359,6 +385,7 @@ end ExtCertificateC
 /-- The certificate passes the check, by computation in the kernel. -/
 theorem motivicCertificate_check : motivicCertificate.check = true := by decide +kernel
 
+/-- The certificate is valid. -/
 theorem motivicValid : motivicCertificate.Valid := motivicCertificate.valid_of_check motivicCertificate_check
 
 open MotivicSteenrod ExtCertificateC in
@@ -419,6 +446,8 @@ theorem subsingleton_extC_three_eight : Subsingleton (ExtC 3 8) := by
   · intro h; exact absurd (Finset.mem_univ _) h
 
 open MotivicSteenrod ExtCertificateC in
+/-- A map `C₃ ⟶ 𝔽₂[τ]{8}` vanishes on every generator other than `e₂`, the only one of degree `8`.
+-/
 theorem hom_gen_zero_three
     (f : free MotivicSteenrod.deg (motivicCertificate.base.fam 3) ⟶ pointC.shiftObj ((8 : ℕ) : ℤ))
     (i : Fin (motivicCertificate.base.num 3)) (hi : i.1 ≠ 2) :
@@ -434,6 +463,7 @@ theorem hom_gen_zero_three
   exact (Submodule.mem_bot _).1 hmem ▸ rfl
 
 open MotivicSteenrod ExtCertificateC in
+/-- The cochain differential from `C₃` to `C₄` in degree `8`: `(d ≫ f)(e₁) = τ • f(e₂)`. -/
 theorem diff_three_apply
     (f : free MotivicSteenrod.deg (motivicCertificate.base.fam 3) ⟶ pointC.shiftObj ((8 : ℕ) : ℤ)) :
     (((motivicValid.diff 3 ≫ f).hom (freeGenerator (⟨1, by decide⟩ :
@@ -489,11 +519,14 @@ theorem nonempty_extC_four_eight : Nonempty (ExtC 4 8 ≃ₗ[F2τ] (F2τ ⧸ (Id
     rw [hg]
     exact mul_comm (τ : F2τ) v
 
+/-- The number of generators of `Cₛ` of degree `t` is the number of occurrences of `t` in the list
+of degrees. -/
 theorem card_subtype_dgr (c : ExtCertificate) (s t : ℕ) :
     Fintype.card {i : Fin (c.num s) // c.dgr s i = t} = (c.degs s).count t := by
   rw [Fintype.card_subtype, Finset.card_filter, ← sum_getD_eq_count]
   exact Finset.sum_congr rfl fun i _ ↦ rfl
 
+/-- The certificate has no unit entry into degree `t ≤ 8` except at `(3, 8)`. -/
 theorem noUnitAt_motivic {s t : ℕ} (ht : t ≤ 8) (h : (s, t) ≠ (3, 8)) :
     motivicCertificate.noUnitAt s t = true := by
   by_cases hs : s < 9

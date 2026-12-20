@@ -60,6 +60,7 @@ open MotivicSteenrod
 
 /-! ### Weights of codes -/
 
+/-- `vpAux p f n` is the exponent of the prime `p` in `n`, capped at `f`. -/
 theorem vpAux_eq {p : ℕ} (hp : p.Prime) (f : ℕ) : ∀ n, n ≠ 0 →
     vpAux p f n = min f (n.factorization p) := by
   induction f with
@@ -81,10 +82,12 @@ theorem vpAux_eq {p : ℕ} (hp : p.Prime) (f : ℕ) : ∀ n, n ≠ 0 →
       rw [Nat.factorization_eq_zero_of_not_dvd h]
       simp
 
+/-- `vp p n` is the exponent of the prime `p` in `n ≠ 0`. -/
 theorem vp_eq {p : ℕ} (hp : p.Prime) {n : ℕ} (hn : n ≠ 0) : vp p n = n.factorization p := by
   rw [vp, vpAux_eq hp _ n hn]
   exact min_eq_right (Nat.factorization_lt p hn).le
 
+/-- The motivic weight of a monomial in `ξ₁, …, ξ₄` is the sum of the weights of its four powers. -/
 theorem mwt_eq_four {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) :
     mwt m = mwtAt 0 (m 0) + mwtAt 1 (m 1) + mwtAt 2 (m 2) + mwtAt 3 (m 3) := by
   have hs : m.support ⊆ Finset.range 4 := fun i hi ↦
@@ -92,6 +95,7 @@ theorem mwt_eq_four {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) :
   rw [mwt_eq_sum m hs]
   simp [Finset.sum_range_succ, add_assoc]
 
+/-- `wcode n` computes the motivic weight of the monomial with number `n`. -/
 theorem wcode_eq_mwt {n : ℕ} (hn : Good n) : wcode n = mwt (expo n) := by
   have h0 : n ≠ 0 := hn.ne_zero
   have h4 : ∀ i, expo n i ≠ 0 → i < 4 := by
@@ -108,11 +112,13 @@ theorem wcode_eq_mwt {n : ℕ} (hn : Good n) : wcode n = mwt (expo n) := by
     vp_eq Nat.prime_five h0, vp_eq (p := 7) (by decide) h0]
   simp [expo, Finsupp.single_apply]
 
+/-- The weight computed from the number of a monomial in `ξ₁, …, ξ₄` is its motivic weight. -/
 theorem wcode_code {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) : wcode (code m) = mwt m := by
   rw [wcode_eq_mwt (good_code hm), expo_code hm]
 
 /-! ### Sums -/
 
+/-- Sums over a list agree if the summands agree on the list. -/
 theorem sumOn_congr {B : Type*} [AddCommGroup B] {f g : ℕ × ℕ → B} {l : Places}
     (h : ∀ p ∈ l, f p = g p) : sumOn f l = sumOn g l := by
   induction l with
@@ -121,12 +127,14 @@ theorem sumOn_congr {B : Type*} [AddCommGroup B] {f g : ℕ × ℕ → B} {l : P
     rw [sumOn_cons, sumOn_cons, h p List.mem_cons_self,
       ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq)]
 
+/-- Multiplying a sum over a list multiplies each summand. -/
 theorem mul_sumOn {B : Type*} [CommRing B] (a : B) (f : ℕ × ℕ → B) (l : Places) :
     a * sumOn f l = sumOn (fun p ↦ a * f p) l := by
   induction l with
   | nil => simp
   | cons p l ih => rw [sumOn_cons, sumOn_cons, mul_add, ih]
 
+/-- A common divisor of the summands divides the sum over a list. -/
 theorem sumOn_dvd {B : Type*} [CommRing B] {f : ℕ × ℕ → B} {l : Places} {d : B}
     (h : ∀ p ∈ l, d ∣ f p) : d ∣ sumOn f l := by
   induction l with
@@ -135,6 +143,7 @@ theorem sumOn_dvd {B : Type*} [CommRing B] {f : ℕ × ℕ → B} {l : Places} {
     rw [sumOn_cons]
     exact dvd_add (h p List.mem_cons_self) (ih fun q hq ↦ h q (List.mem_cons_of_mem _ hq))
 
+/-- The sum of `f` over `List.range n` is the sum over `Finset.range n`. -/
 theorem sum_map_range' {B : Type*} [AddCommMonoid B] (f : ℕ → B) (n : ℕ) :
     ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i := by
   induction n with
@@ -155,6 +164,7 @@ noncomputable def atC (z : free MotivicSteenrod.deg dg) (p : ℕ × ℕ) : F2τ 
 noncomputable def ofCoords (w : Fin n → MotivicSteenrod) : free MotivicSteenrod.deg dg :=
   (DFinsupp.equivFunOnFintype (ι := Fin n) (β := fun _ ↦ MotivicSteenrod)).symm w
 
+/-- The coordinates of `ofCoords w` are `w`. -/
 theorem ofCoords_apply (w : Fin n → MotivicSteenrod) (i : Fin n) :
     (ofCoords w : free MotivicSteenrod.deg dg) i = w i := rfl
 
@@ -167,6 +177,8 @@ theorem freeLift_apply {M : GradedModuleCat.{0} MotivicSteenrod.deg}
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   exact freeLift_lof x i (z i)
 
+/-- Two elements of a free module with the same values of all coordinates on all monomials are
+equal. -/
 theorem free_ext {x y : free MotivicSteenrod.deg dg}
     (h : ∀ j m, coeff m (x j) = coeff m (y j)) : x = y := DFinsupp.ext fun j ↦ ext_coeff (h j)
 
@@ -179,9 +191,12 @@ noncomputable def evC (s : ℕ) {n : ℕ} {dg : Fin n → ℤ} (z : free Motivic
     (l : Places) : F2τ :=
   sumOn (fun p ↦ τ ^ c.pw s p * atC z p) l
 
+/-- `evC` turns concatenations of lists into sums. -/
 theorem evC_append (s : ℕ) {n : ℕ} {dg : Fin n → ℤ} (z : free MotivicSteenrod.deg dg)
     (l l' : Places) : evC c s z (l ++ l') = evC c s z l + evC c s z l' := sumOn_append _ _ _
 
+/-- The term of `evC` at the place of `ξ^m` on the generator `k` is `τ ^ gwt s k` times the value of
+the coordinate on `ξ^m`. -/
 theorem term_eq {n : ℕ} {dg : Fin n → ℤ} (z : free MotivicSteenrod.deg dg) (s : ℕ) (k : Fin n)
     {m : ℕ →₀ ℕ} (hm : ∀ i, m i ≠ 0 → i < 4) :
     τ ^ c.pw s ((k : ℕ), code m) * atC z ((k : ℕ), code m) = τ ^ c.gwt s k * coeff m (z k) := by
@@ -244,6 +259,7 @@ structure Valid : Prop where
   hom : ∀ s, s < c.base.gens.length → ∀ t ≤ c.base.top, ∀ r ∈ c.base.homotopy s t, ∀ p ∈ r.2,
     c.pw (s + 1) r.1 ≤ c.pw s p
 
+/-- `check` implies its content `Valid`. -/
 theorem valid_of_check (h : c.check = true) : c.Valid := by
   unfold check at h
   simp only [Bool.and_eq_true, beq_iff_eq] at h
@@ -270,6 +286,8 @@ theorem valid_of_check (h : c.check = true) : c.Valid := by
 variable {c} (hc : c.Valid)
 
 include hc in
+/-- A term `(j, T)` of `d eᵢ` is the number of a monomial whose degree is the difference of the
+degrees of `eᵢ` and `e_j`. -/
 theorem Valid.exists_term {s i : ℕ} (hi : i < c.base.num (s + 1)) {q : ℕ × ℕ}
     (hq : q ∈ c.base.terms s i) : Good q.2 ∧
       ((Finsupp.weight wt (expo q.2) : ℕ) : ℤ) = (c.base.dgr (s + 1) i : ℤ) - c.base.dgr s q.1 := by
@@ -286,6 +304,7 @@ noncomputable def dgen (c : ExtCertificateC) (s i : ℕ) : free MotivicSteenrod.
     if q.1 = (j : ℕ) then τ ^ c.eterm s i q • mil (expo q.2) else 0).sum
 
 include hc in
+/-- `d eᵢ` is homogeneous of the degree of `eᵢ`. -/
 theorem Valid.dgen_mem {s : ℕ} (i : Fin (c.base.num (s + 1))) :
     c.dgen s i ∈ (free MotivicSteenrod.deg (c.base.fam s)).grading.piece
       (c.base.fam (s + 1) i) := by
@@ -306,6 +325,7 @@ noncomputable def Valid.diff (s : ℕ) :
     free MotivicSteenrod.deg (c.base.fam (s + 1)) ⟶ free MotivicSteenrod.deg (c.base.fam s) :=
   freeLift fun i ↦ ⟨c.dgen s i, hc.dgen_mem i⟩
 
+/-- The coordinate `j` of `d z` is `∑ᵢ zᵢ · (d eᵢ)ⱼ`. -/
 theorem Valid.diff_apply (s : ℕ) (z : free MotivicSteenrod.deg (c.base.fam (s + 1)))
     (j : Fin (c.base.num s)) :
     (hc.diff s).hom z j = ∑ i, z i * ((c.base.terms s i).map fun q ↦
@@ -351,6 +371,8 @@ theorem Valid.mem_matrix {s t : ℕ} {r : (ℕ × ℕ) × Places} (hr : r ∈ c.
       ⟨(hc.exists_term i.2 hq).1, (hc.terms s i i.2 q hq).2.2.2.2⟩
 
 include hc in
+/-- Every pair of a generator `e_j` and a monomial `ξ^m` of total degree `t ≤ top` has a row in the
+matrix. -/
 theorem Valid.exists_mem_matrix {s t : ℕ} (ht : t ≤ c.base.top) (j : Fin (c.base.num s))
     {m : ℕ →₀ ℕ} (hm : Finsupp.weight wt m + c.base.dgr s j = t) :
     ∃ l, (((j : ℕ), code m), l) ∈ c.base.matrix s t := by
@@ -371,6 +393,7 @@ open Classical in
 /-- `a / b`, when `b` divides `a`. -/
 noncomputable def dq (a b : F2τ) : F2τ := if h : b ∣ a then h.choose else 0
 
+/-- `dq a b` is the quotient `a / b` when `b` divides `a`. -/
 theorem mul_dq {a b : F2τ} (h : b ∣ a) : b * dq a b = a := by
   rw [dq, dite_eq_left h]
   exact h.choose_spec.symm
@@ -486,6 +509,7 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
   exact (CharTwo.add_eq_zero.1 key).symm
 
 include hc in
+/-- **`d ∘ d = 0`.** The coordinates of `d (d eᵢ)` are sums of the matrix that cancel in pairs. -/
 theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   refine free_hom_ext fun i ↦ ?_
   have hi := i.2
@@ -523,6 +547,7 @@ theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
 /-! ### The resolution -/
 
 include hc in
+/-- The generators of `C₀` have degree `0`. -/
 theorem Valid.fam_zero (i : Fin (c.base.num 0)) : c.base.fam 0 i = 0 := by
   have h := i.2
   simp only [ExtCertificate.fam, ExtCertificate.dgr, ExtCertificate.num, hc.degs_zero] at h ⊢
@@ -534,6 +559,7 @@ noncomputable def Valid.augm : free MotivicSteenrod.deg (c.base.fam 0) ⟶ point
   freeLift fun i ↦ ⟨(1 : F2τ), by rw [hc.fam_zero, pointC_piece_zero]; trivial⟩
 
 include hc in
+/-- The augmentation takes `x` to the value of its coordinate on `ξ^0 = 1`. -/
 theorem Valid.augm_apply (x : free MotivicSteenrod.deg (c.base.fam 0)) :
     hc.augm.hom x = evC c 0 x [(0, 1)] := by
   have h0 : 0 < c.base.num 0 := by simp [ExtCertificate.num, hc.degs_zero]
@@ -554,6 +580,7 @@ theorem Valid.augm_apply (x : free MotivicSteenrod.deg (c.base.fam 0)) :
   rw [coeff_eq 0, mwt_zero, pow_zero, one_mul]
 
 include hc in
+/-- The augmentation `C₀ → 𝔽₂[τ]` is surjective. -/
 theorem Valid.augm_surjective : Function.Surjective hc.augm.hom := by
   intro x
   have h0 : 0 < c.base.num 0 := by simp [ExtCertificate.num, hc.degs_zero]
@@ -566,6 +593,7 @@ theorem Valid.augm_surjective : Function.Surjective hc.augm.hom := by
   rfl
 
 include hc in
+/-- The augmentation vanishes on the boundaries: `ε ∘ d₀ = 0`. -/
 theorem Valid.d_eps : hc.diff 0 ≫ hc.augm = 0 := by
   refine free_hom_ext fun i ↦ ?_
   change hc.augm.hom ((hc.diff 0).hom (freeGenerator i)) = 0
@@ -585,6 +613,7 @@ theorem Valid.d_eps : hc.diff 0 ≫ hc.augm = 0 := by
   change (c.dgen 0 i j : MotivicSteenrod) • (show Fτ from (1 : F2τ)) = 0
   rw [smul_Fτ, show aug (c.dgen 0 i j : MotivicSteenrod) = 0 from hker, zero_smul]
 
+/-- The free modules of the resolution vanish in negative degrees. -/
 theorem eq_zero_of_neg {s : ℕ} {t : ℤ} (ht : t < 0) {x : free MotivicSteenrod.deg (c.base.fam s)}
     (hx : x ∈ (free MotivicSteenrod.deg (c.base.fam s)).grading.piece t) : x = 0 := by
   refine DFinsupp.ext fun j ↦ ?_
