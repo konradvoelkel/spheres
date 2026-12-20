@@ -199,7 +199,6 @@ def flatToSm : SmFlat S ⥤ SmSite S where
   obj X := MorphismProperty.Over.mk ⊤ X.hom X.prop
   map f := MorphismProperty.Over.homMk f.left (MorphismProperty.Over.w f)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- A covering sieve contains a Nisnevich covering family of flat morphisms. -/
 theorem exists_covering_family {X : SmSite S} {T : Sieve X}
     (hT : T ∈ smNisnevichTopology S X) :
@@ -215,7 +214,7 @@ theorem exists_covering_family {X : SmSite S} {T : Sieve X}
   have hE : ∀ i, Etale (g i) := hR.etale
   have hX : Smooth X.hom := X.prop
   let V (i : ι) : SmFlat S :=
-    MorphismProperty.Over.mk @Flat (g i ≫ X.hom) (inferInstanceAs (Smooth (g i ≫ X.hom)))
+    MorphismProperty.Over.mk flatMorphisms (g i ≫ X.hom) (inferInstanceAs (Smooth (g i ≫ X.hom)))
   let π (i : ι) : (flatToSm _).obj (V i) ⟶ X := MorphismProperty.Over.homMk (g i) rfl
   refine ⟨ι, V, π, fun i ↦ ?_, hR⟩
   have h := hRT _ _ (Presieve.ofArrows.mk i)

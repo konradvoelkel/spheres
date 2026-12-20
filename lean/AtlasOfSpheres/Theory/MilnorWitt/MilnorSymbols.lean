@@ -79,7 +79,7 @@ def milnorKDegree (n : ℕ) : CommRingCat.{u} ⥤ AddCommGrpCat.{u} where
 
 /-- The forgetful functor from smooth `S`-schemes to schemes. -/
 abbrev SmSite.toScheme (S : Scheme.{u}) : SmSite S ⥤ Scheme.{u} :=
-  MorphismProperty.Over.forget @Smooth ⊤ S ⋙ Over.forget S
+  MorphismProperty.Over.forget smoothMorphisms ⊤ S ⋙ Over.forget S
 
 /-- **The presheaf of symbols** `U ↦ K^M_n(Γ(U, 𝒪_U))` on smooth `S`-schemes. -/
 def milnorSymbolsPresheaf (S : Scheme.{u}) (n : ℕ) : (SmSite S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
@@ -129,7 +129,7 @@ def kmSymbolsZeroIso (k : Type u) [CommRing k] : ZSheaf k ≅ KMSymbols k 0 :=
 
 /-- In degree `1` the presheaf of symbols is the presheaf of units. -/
 def milnorSymbolsPresheafOneIso (S : Scheme.{u}) :
-    (MorphismProperty.Over.forget @Smooth ⊤ S).op ⋙ (Scheme.Gm S).obj ≅
+    (MorphismProperty.Over.forget smoothMorphisms ⊤ S).op ⋙ (Scheme.Gm S).obj ≅
       milnorSymbolsPresheaf S 1 :=
   NatIso.ofComponents
     (fun U ↦ (MilnorK.degreeOneEquiv

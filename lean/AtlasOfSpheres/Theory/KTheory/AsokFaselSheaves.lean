@@ -113,12 +113,13 @@ def spMap (f : R →+* R') : symplecticGroup l R →* symplecticGroup l R' where
   map_one' := Subtype.ext (map_one f.mapMatrix)
   map_mul' A B := Subtype.ext (map_mul f.mapMatrix A.1 B.1)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `A ↦ 1 ⊕ A`, the inclusion `SL_m ⊂ SL_{m+1}`. -/
 def slStab : SpecialLinearGroup l R →* SpecialLinearGroup (Unit ⊕ l) R where
   toFun A := ⟨fromBlocks 1 0 0 A.1, by rw [det_fromBlocks_zero₂₁, det_one, one_mul, A.2]⟩
   map_one' := Subtype.ext fromBlocks_one
-  map_mul' A B := Subtype.ext (by simp [fromBlocks_multiply])
+  map_mul' A B := Subtype.ext <| by
+    change fromBlocks 1 0 0 (A.1 * B.1) = fromBlocks 1 0 0 A.1 * fromBlocks 1 0 0 B.1
+    simp [fromBlocks_multiply]
 
 theorem slStab_map (f : R →+* R') (A : SpecialLinearGroup l R) :
     slStab (SpecialLinearGroup.map f A) = SpecialLinearGroup.map f (slStab A) :=
