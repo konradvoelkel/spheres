@@ -863,7 +863,7 @@ def test_degree_floor() -> None:
 def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves() -> (
     None
 ):
-    blocks, skips = L.inventory(DOM, PLAIN)
+    blocks, _ = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert by["a2_minus_0_line"].statement.startswith(
         "GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp "
@@ -872,13 +872,15 @@ def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves()
         "SetSheaf.Iso (UnstablePiSet k (MotSphere k p.toNat q.toNat) a.toNat b.toNat)"
         " (AbSheaf.toSet (ZeroSheaf k))"
     )
-    # the stabilization out of a cell that can be a sheaf of sets is the function `motivicStabSet`
-    # (MotivicStabilizationSet.lean); the complex realization out of one has no function yet
+    # the stabilization and the complex realization out of a cell that can be a sheaf of sets are the
+    # functions `motivicStabSet` (MotivicStabilizationSet.lean) and `motivicComplexSet`
+    # (ComplexRealizationSet.lean)
     assert by["abh_p1_freudenthal_iso"].statement.startswith(
         "Function.Bijective (motivicStabSet k "
     )
-    sk = {s.key: s for s in skips}
-    assert sk["abh_quadrics_complex_realization_onto"].category == "map"
+    assert by["abh_quadrics_complex_realization_onto"].statement.startswith(
+        "Function.Surjective (motivicComplexSet "
+    )
 
 
 def test_eta_periodization_after_completion_is_eta() -> None:

@@ -794,8 +794,12 @@ level. Since 2026-12-20 the simplicial suspension in degree `n = 0` is defined (
 `PointedLoopsExchange.lean`), and with it the stabilization out of the sheaf of sets in every degree
 (`motivicStabilizationSet`, `MotivicStabilizationSet.lean`; `motivicStabSet k p q a b s w` in `Core.lean`, a function
 on the sections over `Spec k`), so `abh_p1_freudenthal_iso` is stated on its whole range. Not formalized: that the
-degree-`0` piece agrees with the suspension of the groups one degree up, and the realization out of a sheaf of sets, so
-`abh_quadrics_complex_realization_onto` still has no statement.
+degree-`0` piece agrees with the suspension of the groups one degree up. Complex realization out of the sheaf of sets
+in every degree is `complexUnstableSet` (`ComplexRealizationSet.lean`; `motivicComplexSet` in `Core.lean`, a function
+on the sections over `Spec ℂ`), so `abh_quadrics_complex_realization_onto` is stated too: in degree `0` the derived
+`𝔾_m`-loops of the sphere's `Map(T(-), S^p)` go to its loops (`Realization.fibreToLoops`), and `π_0` of a singular
+simplicial set is the set of path components (`TopCat.toSSetPiZero`). Not formalized: that for `a ≥ b + 2` it is
+`complexUnstable` on the underlying sets.
 A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
 the constant map agree on `pt`, so on homotopy groups by the eighth part: `π_{n+1}(R pt(V))` is trivial
 (`MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one`), hence the presheaves behind `π_{a,b}(pt)`, `a ≥ b + 1`, are
@@ -1093,9 +1097,9 @@ statement at the wrong level does not elaborate. The generator picks the level f
 (exact for a cell; for a family, rule or map rule the least over the integer points of a sample box that satisfy its
 hypotheses) and compares the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`,
 `AbSheaf.toSet`, real definitions in `SmoothNisnevich.lean`). An extension below the abelian level has no statement. A
-map out of a cell that may be a sheaf of sets is a function, stated only as bijective, injective or surjective; only
-the stabilization has one (`motivicStabSet`, since 2026-12-20), so the realization out of such a cell has no statement
-(`abh_quadrics_complex_realization_onto`).
+map out of a cell that may be a sheaf of sets is a function, stated only as bijective, injective or surjective; the
+stabilization and complex realization have one (`motivicStabSet`, `motivicComplexSet`, since 2026-12-20), real
+realization not.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
@@ -2971,7 +2975,7 @@ As built (`scripts/atlas/lean.py` with `lean_terms.py` and `lean_maps.py`, from 
   2026-12-15; a rule of a map without a definition has no statement) (`stabClassical`; `motivicStab` for
   `stab_motivic` out of the abelian level of a motivic sphere and `c2StableFixedPoints` for
   `fixed_points_c2_stable`, since 2026-12-11; the function `motivicStabSet` for `stab_motivic` out of a cell that may be
-  a sheaf of sets, since 2026-12-20); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
+  a sheaf of sets, and `motivicComplexSet` for `complex_unstable` out of one, since 2026-12-20); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
   `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
   surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.
