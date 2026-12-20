@@ -145,6 +145,29 @@ theorem exists_flag_zero_eq {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoc
     fun _ ↦ rfl, fun α ↦ ?_⟩
   simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
 
+/-- `flag_map` for the empty system of `A`: then `A` is a field, its flag is the map along
+`A ≅ Frac A → K`, and the class pulled back to `C` is constant. -/
+theorem flag_map_zero {A C : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] [CommRing C] [IsDomain C] [IsRegularLocalRing C]
+    [Algebra k C] [Algebra.EssFiniteType k C] (φ : A →+* C) {n : ℕ} (x : Fin 0 → A)
+    (hx : IsRegularParameters x) (z : Fin n → C) (hz : IsRegularParameters z) (F E : Type u)
+    [Field F] [Algebra A F] [IsFractionRing A F] [Field E] [Algebra C E] [IsFractionRing C E]
+    (φF : F →+* E) (hφF : ∀ a, φF (algebraMap A F a) = algebraMap C E (φ a)) {K L : Type u}
+    [Field K] [Field L] (χ : A →+* K) (hχ : Function.Surjective χ) (χC : C →+* L)
+    (hχC : Function.Surjective χC) (j : K →+* L) (hj : ∀ a, χC (φ a) = j (χ a))
+    (α : S.unramifiedOn A F) (β : S.unramifiedOn C E) (hβ : β.1 = S.map φF α.1) :
+    S.flag z hz E χC hχC β = S.map j (S.flag x hx F χ hχ α) := by
+  obtain ⟨e, he, hR⟩ := S.exists_flag_zero_eq x hx F χ hχ
+  rw [hR, S.toUnramifiedTheory.map_map,
+    S.flag_constant α.1 z hz E χC hχC (φ.comp e.symm.toRingHom) β ?_]
+  · refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
+    exact hj (e.symm w)
+  · rw [hβ]
+    refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
+    obtain ⟨a, rfl⟩ := e.surjective w
+    rw [he, hφF, ← he]
+    exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
+
 /-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
 is the flag of `x`, mapped along the map of the residue fields. -/
@@ -161,18 +184,9 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
     S.flag z hz E χC hχC β = S.map j (S.flag x hx F χ hχ α) := by
   induction d with
   | zero =>
-    intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
+    intro A C _ _ _ _ _ _ _ _ _ _ φ n _ x hx z hz _ F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
       j hj α β hβ
-    obtain ⟨e, he, hR⟩ := S.exists_flag_zero_eq x hx F χ hχ
-    rw [hR, S.toUnramifiedTheory.map_map,
-      S.flag_constant α.1 z hz E χC hχC (φ.comp e.symm.toRingHom) β ?_]
-    · refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
-      exact hj (e.symm w)
-    · rw [hβ]
-      refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
-      obtain ⟨a, rfl⟩ := e.surjective w
-      rw [he, hφF, ← he]
-      exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
+    exact S.flag_map_zero φ x hx z hz F E φF hφF χ hχ χC hχC j hj α β hβ
   | succ d ih =>
     intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
       j hj α β hβ
