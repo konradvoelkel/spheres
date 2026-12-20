@@ -14,6 +14,27 @@ The singular simplicial set of a pointed space `(X, x₀)` as a pointed simplici
 `PtSSet.pathTop : Map_*(Δ[1], Sing X) ⟶ Sing C(I, X)` (`Δ[1]` is pointed at the vertex `1`), the
 paths of which end at `x₀` (`pathTop_one`) and start at their value at the vertex `0`
 (`pathTop_zero`).
+
+## Main definitions
+
+* `PtSSet.sing X x₀`: the singular simplicial set of a pointed space, pointed by `x₀`;
+  `PtSSet.singMap`, the map of a based map.
+* `PtSSet.pathTop`: the continuous paths of the based simplicial paths.
+* `PtSSet.pathSpaceMap`, `PtSSet.pathVal`, `PtSSet.pairMap`: composition of paths with a map, the
+  values of a family of paths, and pairs of maps into a subspace of a product.
+
+## Main results
+
+* `PtSSet.pathTop_one`, `PtSSet.pathTop_zero`: the ends of the continuous paths.
+* `PtSSet.pathTop_natural`: `pathTop` is natural in based maps.
+
+## Generality
+
+Any pointed topological space in any universe.
+
+## References
+
+None read for this file: the constructions are direct.
 -/
 
 universe u

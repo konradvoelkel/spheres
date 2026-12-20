@@ -82,6 +82,10 @@ the complex one, not by the real points directly.
 local ring. `basePt` is defined for every field `k` with a complete, locally compact extension `K`.
 The maps on homotopy presheaves are instances of `sphereVal` and `Realization.spherePi`, which are
 defined for every realization functor; this file fixes `ℂ/ℂ` and `ℂ/ℝ`.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open CategoryTheory Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry unitInterval

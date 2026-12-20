@@ -39,6 +39,10 @@ the stable maps share; `RealizationMaps.lean` has the list of all identification
 Any realization functor with a loop in the points of `𝔾ₘ` and a map of these points to the circle
 `S^σ` (`GmSphere`); the atlas uses the complex points over `ℂ` and over `ℝ`. `param`, `midParam`
 and `family_map_eq` are statements about the interval and about families of based maps.
+
+## References
+
+None read for this file: the computations are ours.
 -/
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval

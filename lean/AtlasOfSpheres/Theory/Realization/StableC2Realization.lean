@@ -26,6 +26,26 @@ the cube reindexed along an equality (`c2Val`); no statement compares a term wit
 
 Not formalized: that it is the map of a realization functor on the stable homotopy category, and
 that it commutes with the stabilizations from the unstable groups.
+
+## Main definitions
+
+* `c2Val`: the homotopy groups of the fixed points of the iterated loops of `S^{d+qσ}` as
+  equivariant homotopy groups.
+* `c2StableRealization`: the map `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}`.
+
+## Main results
+
+* `c2Val_circle`, `c2Val_sign`, `c2Val_suspension`: the maps on the terms commute with the
+  suspensions by `S¹`, by `𝔾ₘ` and by `ℙ¹`.
+
+## Generality
+
+The base is `Spec ℝ` and the realization the complex points with complex conjugation; the
+statements on terms hold for any fixed point of the realization of a smooth real scheme.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry MulAction

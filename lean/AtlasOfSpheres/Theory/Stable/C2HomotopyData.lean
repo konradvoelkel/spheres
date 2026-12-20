@@ -14,6 +14,8 @@ The second instance of the common layer `SequentialSpectrum.HomotopyData`
 (`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`), the first being `SH(S)`
 (`MotivicSpectrum.lean`).
 
+## Main definitions and results
+
 * `C2Space.sortedLoops m w`: the loop functor `Ω^{m+1+w,w}` read at simplicial degree
   `sortedLoopsDegree m w + 1`: `(Ω Ω^σ)^{min(m,w)}` after `(Ω^σ)^{w-m}` (for `m ≤ w`), or
   `(Ω Ω^σ)^w` (for `w < m`). It is built so that `sortedLoops (m+1) (w+1)` is

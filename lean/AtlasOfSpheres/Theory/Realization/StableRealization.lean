@@ -47,6 +47,10 @@ realization as a functor on `SH(ℂ)`, and that this map is the one it induces.
 `abSectionsLift` and `colimSectionsHom` are statements about a sequence of presheaves of groups over
 a Henselian local ring. The terms (`stableTerm`, `stableLeg`) are defined for any realization
 functor with a map of the points of `𝔾ₘ` to the circle; only `complexStable` fixes `ℂ`.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry

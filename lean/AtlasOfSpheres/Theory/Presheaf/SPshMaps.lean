@@ -13,6 +13,8 @@ spaces (`Theory/Motivic/MotivicLoops.lean`) and the `C₂`-spaces (`Theory/Stabl
 Everything is objectwise TauCeti's pointed mapping simplicial set `Map_*(K, -)`
 (`PointedSSet.ihom`), so that its fibration sequences apply to the values.
 
+## Main definitions and results
+
 * `SPshFrame.mapsFrom C K`: `Z ↦ Map_*(K, Z(-))`, for a pointed simplicial set `K`. Its underlying
   presheaf is the fibre of the restriction `Z ^ K ⟶ Z ^ Δ[0]` to the base point of `K` over the base
   point of `Z` (TauCeti's `basedMaps_isPullback`, objectwise), so it is fibrant when `Z` is
@@ -38,6 +40,10 @@ Everything is objectwise TauCeti's pointed mapping simplicial set `Map_*(K, -)`
 ## Generality
 
 As `SPshCotensor.lean`.
+
+## References
+
+None read for this file: everything is objectwise TauCeti's pointed mapping simplicial set.
 -/
 
 universe w u

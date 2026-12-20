@@ -21,6 +21,8 @@ the stable homotopy category of sequential spectra
 (`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`), the first being `SH(S)`
 (`MotivicSpectrum.lean`).
 
+## Main definitions and results
+
 * `C2Space`: pointed `C₂`-spaces, the presheaves of pointed simplicial sets on the orbit category
   `Action.OrbitCategory C2Group` of `C₂` (`ForMathlib/CategoryTheory/Action/OrbitCategory.lean`),
   with the pointwise smash product.

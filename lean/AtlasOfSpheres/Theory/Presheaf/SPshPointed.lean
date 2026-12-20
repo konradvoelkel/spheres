@@ -12,6 +12,8 @@ Pointed spaces in the frame of `SPshFrame.lean` are presheaves of pointed simpli
 `Cᵒᵖ ⥤ PointedSSet`: the motivic spaces `MotSpaceFtOn S` and the `C₂`-spaces `C2Space`. This file
 is what the two have in common (decision 37 of the plan of the Lean track).
 
+## Main definitions and results
+
 * `SPshFrame.BasePoint Y`: a vertex of every value of a simplicial presheaf, compatible with
   restriction; `BasePoint.map` its image, `BasePoint.toPointed` the pointed space, and
   `SPshFrame.forget`, `SPshFrame.basePoint` the way back.
@@ -27,6 +29,10 @@ is what the two have in common (decision 37 of the plan of the Lean track).
 ## Generality
 
 As `SPshFrame.lean`.
+
+## References
+
+None read for this file: the pointed layer is a direct construction on top of `SPshFrame.lean`.
 -/
 
 universe w u

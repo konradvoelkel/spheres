@@ -16,12 +16,31 @@ first coordinate (`firstProd`, `Realization.topPi_pairPi`), and it commutes with
 reversed cube (`HomotopyGroup.reverse`) the same map is the product with the loop itself in the last
 coordinate. This is why the realization maps read the simplicial classes on the reversed cube.
 
+## Main definitions
+
+* `EqSpace.Family`, `EqSpace.Pairing`: families and pairings of based maps compatible with the
+  self-maps, and their loops.
+* `Realization.pairPi`: the suspension map `π_{n+1} Map(T(-), K) ⟶ π_{n+2} Map(T(-), K')` of a
+  pairing and a loop.
+
+## Main results
+
+* `reverse_firstProd`: on the reversed cube the product with a reversed loop in the first
+  coordinate is the product with the loop in the last coordinate.
+* `Realization.topPi_pairPi`: on the mapping spaces, `pairPi` is `firstProd`.
+* `Realization.gmLoopsIterMap_pairPi_loopIter`: `pairPi` commutes with the passage from iterated
+  `𝔾ₘ`-loops to iterated loops.
+
 ## Generality
 
 `firstProd`, `firstProd_natural` and `reverse_firstProd` are statements about a continuous pairing
 `ν : C × M → M'` of topological spaces that is based in each variable and a loop in `C`; no
 realization functor and no sphere enters. The rest is for any realization functor over any base
 scheme and any pairing or family of maps of pointed spaces with a based self-map.
+
+## References
+
+None read for this file: the computations on cubes are ours.
 -/
 
 universe u

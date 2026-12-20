@@ -15,6 +15,8 @@ the sign sphere `S^σ`. The cofibre sequence `C₂₊ ⟶ S⁰ ⟶ S^σ` gives t
 of `Z ⟶ Z^{y(C₂/e)}` (the frame's `SPshFrame.homotopyFiber`, `SPshMaps.lean`), over the constant
 map at the base point.
 
+## Main definitions and results
+
 * `C2SPsh.toFreeShift : 𝟭 ⟶ (-)^{y(C₂/e)}`: restriction along `y(C₂/e) ⟶ *`, natural.
 * `C2Space.freeShift Z`: `Z^{y(C₂/e)}`, pointed by the constant map at the base point;
   `C2Space.toFreeShift Z : Z ⟶ freeShift Z` and `C2Space.freeShiftMap` on maps, with the

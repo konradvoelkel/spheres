@@ -26,6 +26,28 @@ closed subset of `O`) the inverse `r` sends `x` to the point `(s x, l x)` of the
 `π ∘ r = id`. The homotopy from `r ∘ π` to the identity runs over `X`. Over a point `v` off the
 sheet `s(O)` it goes down to `p v ∈ U` and up again along `v`; on the sheet it moves in the interval
 by `DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
+
+## Main definitions
+
+* `DoubleCyl U p`: the double mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`, with its projection to `X`.
+* `DoubleCyl.Datum`: the section, the neighbourhoods and the cut-off function the homotopy
+  equivalence is built from; `Datum.inv` the inverse and `Datum.homotopyFun` the homotopy.
+
+## Main results
+
+* `exists_cutoff`: a cut-off function for a closed set inside an open set of a normal space.
+* `DoubleCyl.exists_homotopyEquiv`: the projection of the double mapping cylinder to `X` is a
+  homotopy equivalence.
+
+## Generality
+
+`X` paracompact and normal, `V` Hausdorff, `p` a local homeomorphism with exactly one preimage over
+each point outside `U`; no group acts here (the equivariant version, for an involution, is in
+`Theory/Equivariant/EquivariantDescent.lean`).
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 open Topology Set unitInterval

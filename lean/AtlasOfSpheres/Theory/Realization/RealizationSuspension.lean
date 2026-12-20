@@ -13,10 +13,21 @@ and their values at a fixed point of the realization of the base: a map of the t
 classes of the cube (`piGrpToFix_spaceMap`), the suspension along a loop of a pairing is the product
 with that loop in the last coordinate of the cube (`piGrpToFix_pairPi`), with no sign.
 
+## Main results
+
+* `circleSuspension_piMap`: the simplicial suspension of the motivic homotopy presheaves goes to
+  the suspension map of the pairing `S¹ × K ⟶ K'`.
+* `gmSuspension_piMap`: the `𝔾ₘ`-suspension goes to a map to the loops of the target.
+* `piGrpToFix_spaceMap`, `piGrpToFix_pairPi`: the values at a fixed point, on classes of cubes.
+
 ## Generality
 
 Any realization functor over any base scheme, any pairing and any family of based maps of pointed
 spaces with a based self-map, any fixed point. The spheres enter in `SphereSuspension.lean` only.
+
+## References
+
+None read for this file: the computations on cubes are ours.
 -/
 
 universe u

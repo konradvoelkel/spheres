@@ -30,6 +30,10 @@ list of all identifications of a realization map.
 
 Any realization functor `R` on smooth schemes of finite type over a base, any pointed space `K` with
 a self-map (`EqSpace`), every degree.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 universe u
@@ -79,8 +83,8 @@ variable (R) in
 /-- The value of an equivariant map at a fixed point. -/
 def evalFix (K : EqSpace.{u}) {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x) :
     R.maps K U ⟶ K.Fix :=
-  TopCat.ofHom ⟨fun f ↦ ⟨f.1 (PUnit.unit, x), by
-      refine (f.2 () (PUnit.unit, x)).symm.trans (congrArg f.1 (Prod.ext rfl hx))⟩, by
+  TopCat.ofHom ⟨fun f ↦ ⟨f.val (PUnit.unit, x), by
+      refine (f.property () (PUnit.unit, x)).symm.trans (congrArg f.val (Prod.ext rfl hx))⟩, by
     refine Continuous.subtype_mk ?_ _
     exact (continuous_eval_const _).comp continuous_subtypeVal⟩
 

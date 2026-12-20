@@ -9,8 +9,29 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A map out of `(S¹ ∧ X) ∧ W`, for `S¹ = Δ[1]/∂Δ[1]`, is a natural family `F(s, x, w)` for the
 simplices `s` of the interval, `x` of `X` and `w` of `W`, with the base point as value if `s` lies
-in the boundary or if `x` or `w` is the base point (`PtSSet.circleSmashLift`). Two such maps agree
-if they agree on these triples (`PtSSet.circleSmash_ext`).
+in the boundary or if `x` or `w` is the base point. The proof reads the simplices of the circle,
+degree by degree, as the simplices of the interval modulo those of its boundary (a pushout), and
+those of a smash product as classes of pairs.
+
+## Main definitions
+
+* `PtSSet.IntervalMod`: the simplices of `Δ[1]` modulo those of `∂Δ[1]`, and `PtSSet.circleToMod`,
+  the identification of the simplices of the circle with them.
+* `PtSSet.circleSmashLift`: the map out of `(S¹ ∧ X) ∧ W` of a natural family `F(s, x, w)`.
+
+## Main results
+
+* `PtSSet.circleSmashLift_apply`: the lift takes the value `F(s, x, w)` on the class of `(s, x, w)`.
+* `PtSSet.circleSmash_ext`: two maps out of `(S¹ ∧ X) ∧ W` agree if they agree on these classes.
+
+## Generality
+
+Any pointed simplicial sets `X`, `W`, `Z` in any universe; `S¹` is TauCeti's simplicial circle.
+
+## References
+
+None read for this file: the statements are elementary consequences of the description of the
+smash product in TauCeti (`PointedSSet.smashMk`).
 -/
 
 universe u

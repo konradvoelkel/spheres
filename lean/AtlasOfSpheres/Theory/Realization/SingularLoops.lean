@@ -16,6 +16,26 @@ A pairing `ν : C × Y ⟶ X` that is based in each variable and a loop `κ` in 
 
 with no indeterminacy of sign: TauCeti's cube map `Iⁿ⁺² → Δⁿ⁺²` is the cone from the vertex `0` in
 the first coordinate, and the connecting map of the path fibration is the face `0`.
+
+## Main definitions
+
+* `PtSSet.loopAdj`: the map `Sing Y ⟶ Map_*(S¹, Sing X)` of a pairing and a loop.
+* `PtSSet.endPaths`: the space of paths ending at the base point, the path fibration of `X`.
+
+## Main results
+
+* `PtSSet.exists_loopCone`: the cone over the family of paths `t ↦ ν (κ t, φ z)` of a based simplex.
+* `PtSSet.loopPi_loopAdj_mk`: the loop of `loopAdj p` is the class of the starting points of such a
+  cone.
+* `PtSSet.loopPi_loopAdj`: the formula above, on cubes.
+
+## Generality
+
+Any pointed spaces `C`, `Y`, `X`, any pairing based in each variable and any loop in `C`.
+
+## References
+
+None read for this file: the computation is ours, with TauCeti's cube maps and its connecting map.
 -/
 
 universe u

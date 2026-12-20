@@ -15,6 +15,8 @@ replacement functor, by the small object argument. It is the general frame of fi
 presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37 of the plan of the Lean track) with the
 `C₂` data (`C2SPsh.frame`), as `motivicFrame` is the motivic one; here without localizing maps.
 
+## Main definitions and results
+
 * `C2SPsh`: unpointed simplicial presheaves on the orbit category of `C₂`.
 * `C2SPsh.frame`: the representatives are all orbits; the generating maps are the horn inclusions
   at the representables, `F_c Λ[n+1, i] ⟶ F_c Δ[n+1]`, with `F_c K = K ⊗ y c` mathlib's left

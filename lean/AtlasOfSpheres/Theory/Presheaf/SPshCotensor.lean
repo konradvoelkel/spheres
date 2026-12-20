@@ -28,6 +28,8 @@ motivic frame: the mapping cylinder inclusions of the localizing maps), with all
 has to be compatible with the cotensors (`CotensorData.shift_lift`). The proof, by the adjunction
 `K ⊗ - ⊣ (-) ^ K`:
 
+## Main definitions and results
+
 * A horn `F_U Λ ⟶ F_U Δ` lifts against the corner map exactly when the horn lifts against its
   value at `U`, the corner map of simplicial sets for the Kan fibration `p(U)` and `i`: mathlib's
   `SSet.fibration_pullbackObjObjπ` (Gabriel–Zisman).

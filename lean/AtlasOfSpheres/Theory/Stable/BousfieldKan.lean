@@ -14,6 +14,8 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 Source: A. K. Bousfield, D. M. Kan, *Homotopy Limits, Completions and Localizations*, Lecture Notes
 in Mathematics 304 (1972), Chapter I; "space" there means simplicial set.
 
+## Main definitions
+
 * `affineMonad R` (2.1, p. 14, in each simplicial degree): `R X` is the set of the formal
   `R`-linear combinations `∑ rᵢ xᵢ` of elements of `X` with `∑ rᵢ = 1`, with the unit
   `φ x = 1 x` and the multiplication `ψ` that evaluates a combination of combinations.
@@ -36,6 +38,17 @@ p. 11; not formalized).
 Not here, and not stated: that `R_∞ X` is a Kan complex (4.2), that `EtalePi ℓ n i` is
 `πᵢ(Sⁿ) ⊗ ℤ_ℓ` (Ch. VI, 5.2; the atlas's map rule `bousfield_kan_completion` states it), and that it
 is the homotopy group of the étale homotopy type of a motivic sphere.
+
+## Generality
+
+Any commutative ring `R` and any simplicial set `X`, in any universe; the atlas uses `R = 𝔽_ℓ` and
+the singular simplicial sets of spheres.
+
+## References
+
+* A. K. Bousfield, D. M. Kan, *Homotopy Limits, Completions and Localizations*, Lecture Notes in
+  Mathematics 304 (1972), Ch. I: 2.1 (p. 14), 3.3 (p. 19), 4.1 and 4.2 (pp. 20–21), as cited
+  above.
 -/
 
 open CategoryTheory MonoidalCategory Opposite

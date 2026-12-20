@@ -8,6 +8,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
+## Main definitions and results
+
 * `C2Space.fixedOrbit`: the orbit `C₂/C₂`; the value of a `C₂`-space there is its space of fixed
   points.
 * `C2Space.piFixed n`: `X ↦ π_{n+1}((R X)^{C₂})`, the simplicial homotopy group of the fixed
@@ -19,6 +21,11 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Any pointed `C₂`-space; the orbit could be any orbit, `C₂/C₂` is the one the homotopy groups of
 the atlas are read at.
+
+## References
+
+None read for this file: the homotopy groups are the simplicial ones of TauCeti, read at the
+fixed points.
 -/
 
 open CategoryTheory Limits TauCeti Opposite Simplicial

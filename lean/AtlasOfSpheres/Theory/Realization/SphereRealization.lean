@@ -9,6 +9,28 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+For a realization functor with a loop in the points of `𝔾ₘ` and a map of the points of `𝔾ₘ` to
+the circle (`GmSphere`), the motivic sphere `S^{d+q,q} = S^d ∧ 𝔾ₘ^{∧q}` maps to the pointed motivic
+space `U ↦ Sing Map(T(U), S^{d+qσ})`: the simplicial sphere `S^d` by TauCeti's cube map to the
+points of `S^d`, the factor `𝔾ₘ` by the map of points to the circle, and the factors together by
+the smash maps of the representation spheres.
+
+## Main definitions
+
+* `Realization.spaceSmash`: the pairing of the spaces `Map(T(-), K)` under an equivariant pairing.
+* `PtSSet.sphereTop`: the simplicial sphere `S^d` to the singular simplicial set of `S^d`.
+* `Realization.gmPowMap`: `𝔾ₘ^{∧q}` to `Map(T(-), S^{qσ})`.
+* `Realization.sphereMap`: the map `S^{d+q,q} ⟶ Map(T(-), S^{d+qσ})`.
+
+## Generality
+
+Any realization functor over any base scheme with the data of a `GmLoop` and a `GmSphere`; over
+`ℂ` the circle is `S¹`, over `ℝ` with conjugation `S^σ` (`ComplexRealization.lean`).
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 universe u

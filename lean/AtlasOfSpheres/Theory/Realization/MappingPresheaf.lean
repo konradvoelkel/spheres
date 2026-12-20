@@ -14,10 +14,37 @@ with `T(∅) = ∅`, `T(𝔸¹_U) ≃ T(U)` and `T(𝔾ₘ × U) ≅ T(𝔾ₘ) 
 cylinder of a distinguished square is equivariantly homotopy equivalent to `T(X)`.
 
 For a space `K` with self-maps indexed by `H`, `Realization.mapPresheaf` is the simplicial presheaf
-`U ↦ Sing Map_H(G × T(U), K)`, `G` a locally compact `H`-space. The theorem
-(`Realization.isMotivicFibrant_mapPresheaf`): it is motivically fibrant, that is, it has the right
-lifting property against `motivicJ S`. So a map `X ⟶ Sing Map_H(T(-), K)` extends over the motivic
-fibrant replacement of `X`; this is what the realization maps are built from.
+`U ↦ Sing Map_H(G × T(U), K)`, `G` a locally compact `H`-space. It is motivically fibrant, that
+is, it has the right lifting property against `motivicJ S`. So a map `X ⟶ Sing Map_H(T(-), K)`
+extends over the motivic fibrant replacement of `X`; this is what the realization maps are built
+from. The proof checks the fibrancy criterion of `MotivicFibrantCriterion.lean`: the values are
+Kan complexes (singular complexes), the value at `∅` is a point, `𝔸¹`-invariance comes from
+`T(𝔸¹_U) ≃ T(U)`, descent for a distinguished square from the double mapping cylinder
+(`Realization.squareDescent`), and the `𝔾ₘ`-generators by induction, since `Y ↦ Y(𝔾ₘ × -)` turns
+the mapping presheaf for `G` into the one for `G × T(𝔾ₘ)` (`Realization.gmShiftIso`).
+
+## Main definitions
+
+* `Realization S H`: the data of a realization functor.
+* `Realization.mapPresheaf`: the mapping presheaf `U ↦ Sing Map_H(G × T(U), K)`.
+* `Realization.squareDescent`: its descent data for a distinguished square.
+
+## Main results
+
+* `Realization.isMotivicFibrant_mapPresheaf`: the mapping presheaf is motivically fibrant.
+* `Realization.exists_squareDescent_lift`, `Realization.squareDescent_hom_ext`: the universal
+  property of the homotopy pullback on a distinguished square.
+
+## Generality
+
+Any base scheme `S`, any index type `H` of self-maps (not necessarily a group action), `G` locally
+compact and `K` any space; the realizations over `ℂ` and over `ℝ` (with complex conjugation) are
+the instances used in the atlas.
+
+## References
+
+None read for this file: the strategy (fibrancy of mapping presheaves via a descent criterion) is
+ours, after the fibrancy criterion of `MotivicFibrantCriterion.lean`.
 -/
 
 universe u

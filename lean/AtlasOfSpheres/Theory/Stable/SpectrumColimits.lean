@@ -10,7 +10,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The spectra `MotSpectrumOn S` are the sequential spectra of the suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ`
 (`MotSpaceFtOn.suspP1`), so the general theory applies
-(`ForMathlib/CategoryTheory/SequentialSpectrum.lean`):
+(`ForMathlib/CategoryTheory/SequentialSpectrum.lean`).
+
+## Main definitions and results
 
 * They have all small colimits, formed level by level, because `suspP1` preserves them.
 * `MotSpectrumOn.freeFunctor S n`: the free spectrum `F_n X` on a pointed space `X` in level `n`,
@@ -19,6 +21,14 @@ The spectra `MotSpectrumOn S` are the sequential spectra of the suspension `X �
   category `F_n X` is `Σ^{-2n,-n} Σ^∞ X` (not formalized).
 
 Used for the small object argument on spectra (`EffectiveCover.lean`).
+
+## Generality
+
+Any base scheme `S`.
+
+## References
+
+None read for this file: the statements are instances of the general theory of sequential spectra.
 -/
 
 universe u

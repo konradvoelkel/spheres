@@ -10,6 +10,19 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `PtSSet.singSmash`: a pairing `X × Y ⟶ Z` that is based in each variable gives
   `Sing X ∧ Sing Y ⟶ Sing Z`.
 * `PtSSet.circleTop`: a loop in `X` gives a map `Δ[1]/∂Δ[1] ⟶ Sing X`.
+
+## Main results
+
+* `PtSSet.singSmash_apply`: the smash of two singular simplices is the pairing of their values.
+* `PtSSet.circleQuotient_circleTop`: restricted along `Δ[1] ⟶ S¹`, `circleTop` is the path.
+
+## Generality
+
+Any pointed topological spaces and any pairing that is based in each variable.
+
+## References
+
+None read for this file: the constructions are direct, with TauCeti's smash product and circle.
 -/
 
 universe u

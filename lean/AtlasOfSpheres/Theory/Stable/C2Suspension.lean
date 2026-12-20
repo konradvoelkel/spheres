@@ -10,6 +10,8 @@ The third step towards the homotopy data of `SH(C₂)` (`C2Spectrum.lean`), the 
 `MotivicSuspension.lean`: for pointed `C₂`-spaces `X`, `Y` and a map `σ : (S¹ ∧ X) ∧ S^σ ⟶ Y`, a
 map `R X ⟶ Ω Ω^σ R Y` between the fibrant replacements (`C2Space.suspensionLift`).
 
+## Main definitions and results
+
 * `C2SPsh.freePair B`: `(r, b) ↦ r₊ ∧ b`, the map `y(C₂/e) × B ⟶ (C₂/e)₊ ∧ B` of the underlying
   presheaves, natural in `B`.
 * `C2Space.freeShiftAdj τ : B ⟶ Z^{y(C₂/e)}` for `τ : (C₂/e)₊ ∧ B ⟶ Z`: the adjoint of

@@ -15,6 +15,29 @@ identity. Then `U ↦ U(K)`, with the involution that `c` induces, is a `Realiza
 (`pointsRealization`). With `Realization.isMotivicFibrant_mapPresheaf` this is the motivic fibrancy
 of `U ↦ Sing Map(U(ℂ), L)`, of `U ↦ Sing Map(U(ℝ), L)` for real `U`, and of the equivariant
 `U ↦ Sing Map_{C₂}(U(ℂ), L)` for real `U`.
+
+## Main definitions
+
+* `Conj k K`: a continuous involution of `K`, linear over `k` and over the reals.
+* `pointsRealization c`: the realization `U ↦ U(K)` with the involution induced by `c`;
+  `complexRealization`, `realRealization`, `c2Realization` its three instances.
+
+## Main results
+
+* `isEqHomotopyEquiv_square`: the double mapping cylinder of the points of a distinguished square is
+  equivariantly homotopy equivalent to the points of `X`.
+* The projection `𝔸¹(K) × U(K) ⟶ U(K)` is an equivariant homotopy equivalence (the contraction
+  `a1Contraction`).
+
+## Generality
+
+Any commutative ring `k` and any locally compact, complete, second countable normed field `K` over
+`k` that is a normed real algebra, with any involution `c` of that kind.
+
+## References
+
+None read for this file: the realization axioms are checked directly from the point-set topology
+of `ComplexPoints.lean` and `NisnevichHomotopy.lean`.
 -/
 
 universe u

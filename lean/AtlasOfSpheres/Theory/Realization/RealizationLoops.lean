@@ -9,6 +9,30 @@ import TauCeti.Topology.Homotopy.MappingPath.Fiber
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
+
+For a realization `T` and a pointed space `K` with a self-map, the pointed motivic space
+`U ↦ Sing Map(T(U), K)` (`Realization.space`) is fibrant. A loop in the points of `𝔾ₘ` at the unit
+(`Realization.GmLoop`) turns its `𝔾ₘ`-loops into its loops: a point of the homotopy fibre of
+`Map(𝔾ₘ × U, K) ⟶ Map(U, K)` is a map `m` on `𝔾ₘ × U` and a path `p` from its restriction to the
+constant map, and its loop runs backwards along `p` on the first third of the interval, along the
+loop in `𝔾ₘ` (through `m`) on the middle third and forwards along `p` on the last third.
+
+## Main definitions
+
+* `EqSpace`: a pointed space with a based self-map; `EqSpace.loops ε`, its loops, the self-map
+  reversing the loops for `ε = true`.
+* `Realization.space K`: the pointed motivic space `U ↦ Sing Map(T(U), K)`.
+* `Realization.GmLoop ε`: a loop in the points of `𝔾ₘ` at the unit, compatible with the action.
+* `Realization.fibreToLoops`: the map from the simplicial homotopy fibre of the `𝔾ₘ`-restriction
+  to `Realization.space (K.loops ε)`.
+
+## Generality
+
+Any realization `R : Realization S Unit` over any base scheme, any pointed space with a self-map.
+
+## References
+
+None read for this file: the construction of the loop is ours.
 -/
 
 universe u

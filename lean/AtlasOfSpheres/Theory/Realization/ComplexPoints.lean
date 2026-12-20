@@ -16,7 +16,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 For a scheme `X` over a ring `k` and a complete normed field `K` over `k`, TauCeti has the space
 `X(K)` (`SchemePointTopology.Points`, functor `pointsFunctor`, over `ℂ` `complexPointsFunctor`):
 Hausdorff for separated `X`, locally compact for `X` locally of finite type over a locally compact
-`K`, and a smooth morphism is open on points. Here:
+`K`, and a smooth morphism is open on points.
+
+## Main results
 
 * `isLocalHomeomorph_map_of_etale`: an étale morphism is a local homeomorphism on points.
 * `secondCountableTopology_points`: `X(K)` is second countable for `X` of finite type.
@@ -26,6 +28,19 @@ Hausdorff for separated `X`, locally compact for `X` locally of finite type over
   distinguished square of the site the projection of the double mapping cylinder of
   `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a homotopy equivalence (`K = ℝ, ℂ`;
   `research/archive/lean-milestone-4-work-packages.md`, package 4.3).
+
+## Generality
+
+A scheme over a commutative ring `k` and a nontrivially normed field `K` over `k`, complete for
+the local homeomorphisms; the homotopy equivalence for distinguished squares needs `K` locally
+compact and second countable and `X` compact, separated and locally of finite type. The atlas uses
+`K = ℂ` over `k = ℂ` and over `k = ℝ`.
+
+## References
+
+None read for this file. An étale morphism is a local homeomorphism on points because it is open
+on points (it is smooth; TauCeti) and locally injective (its diagonal is an open immersion); the
+descent statement is reduced to `DoubleCyl.exists_homotopyEquiv` (`NisnevichHomotopy.lean`).
 -/
 
 universe u
@@ -57,9 +72,9 @@ theorem isLocallyInjective_map_of_etale (g : X ⟶ Y) (hg : g ≫ fY = fX) [Etal
     ext q
     constructor
     · intro hq
-      refine ⟨q.1.1, Subtype.ext (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))⟩
+      refine ⟨q.val.1, Subtype.ext (Prod.ext (Subtype.ext ?_) (Subtype.ext ?_))⟩
       · simp [e]
-      · exact (by simp [e] : _ = q.1.1.val).trans (congrArg Subtype.val hq)
+      · exact (by simp [e] : _ = q.val.1.val).trans (congrArg Subtype.val hq)
     · rintro ⟨x, rfl⟩
       exact Subtype.ext (by simp [e, Function.Pullback.fst, Function.Pullback.snd])
   rw [this]

@@ -42,6 +42,10 @@ suspension.
 
 The `π_0` comparison is for any space. `gmLoopSpaceToSpace` and `spherePiZero` are for any
 realization functor `R`; the atlas map fixes `ℂ/ℂ`.
+
+## References
+
+None read for this file: the construction is ours.
 -/
 
 universe u

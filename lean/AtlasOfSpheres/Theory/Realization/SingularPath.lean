@@ -12,6 +12,26 @@ rests on `|X ⊗ Δ[1]| ≅ |X| × I`: TauCeti has the continuous map `SSet.toTo
 left; here it is shown to be inverse to the two coordinates (`SSet.toTopCylinder_coords`). The
 reason: a probability measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by
 its marginals (`SSet.map_eq_of_marginals`).
+
+## Main definitions
+
+* `SSet.singPath : Sing C(I, Y) ⟶ (Sing Y)^{Δ[1]}` and `SSet.pathFun`, the continuous map
+  `|X| × I ⟶ Y` of a map `X ⟶ (Sing Y)^{Δ[1]}`.
+
+## Main results
+
+* `SSet.toTopCylinder_coords`: the triangulation `|X| × I ⟶ |X ⊗ Δ[1]|` is inverse to the
+  coordinates.
+* `SSet.isIso_singPath`: `Sing C(I, Y) ≅ (Sing Y)^{Δ[1]}`.
+* `SSet.singPath_pre_δ_one`, `SSet.singPath_pre_δ_zero`: the ends of the paths.
+
+## Generality
+
+Any simplicial set `X` and any topological space `Y`, in any universe.
+
+## References
+
+None read for this file: the argument with marginals is ours.
 -/
 
 universe u

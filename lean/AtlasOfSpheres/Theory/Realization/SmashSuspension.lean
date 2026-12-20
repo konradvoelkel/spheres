@@ -12,6 +12,28 @@ A pointed sphere `PSph J` with an order `β : J ≃ Fin k` of its coordinates is
 to TauCeti's suspension of homotopy classes (`PSph.mk_eq_sphereSuspensionHom`): the two maps on the
 cube have coordinates of the same signs and collapse the same points, so they are nowhere
 antipodal (`PSph.smash_ne_neg`), as in `EquivariantFixedPoints.lean`.
+
+## Main definitions
+
+* `PSph.toSphere β : PSph J ≃ₜ Sphere k`, for an order `β` of the coordinates.
+* `PSph.Over c s`: a point `c` of a circle lies over `s ∈ I` up to homotopy.
+
+## Main results
+
+* `PSph.smash_ne_neg`: the smash product with a circle is nowhere antipodal to TauCeti's
+  suspension map.
+* `PSph.mk_eq_sphereSuspensionHom`: smashing a class with a circle, the new coordinate last, is
+  TauCeti's suspension.
+
+## Generality
+
+Any finite type `J` of coordinates with an order, and the circles `S¹` and `S^σ` (forgetting the
+action).
+
+## References
+
+None read for this file: the argument (nowhere antipodal maps are homotopic) is the standard one,
+used as in `EquivariantFixedPoints.lean`.
 -/
 
 open TauCeti Metric Topology

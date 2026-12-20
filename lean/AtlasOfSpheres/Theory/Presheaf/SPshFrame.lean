@@ -22,6 +22,8 @@ the Lean track: one frame, two instances).
 
 A frame (`SPshFrame C`) on a category `C` consists of
 
+## Main definitions and results
+
 * a small category of representatives `Sk` with an essentially surjective `sk : Sk ⥤ C`;
 * a small set of generating maps `gen : Gen → Arrow (Cᵒᵖ ⥤ SSet)` that contains the horn
   inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]` at the representatives (`F_U K = K ⊗ y U`, mathlib's

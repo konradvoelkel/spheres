@@ -10,6 +10,8 @@ import Mathlib.CategoryTheory.Localization.Construction
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
+## Main definitions and results
+
 * `MotSpectrumOn S`: the sequential spectra (`ForMathlib/CategoryTheory/SequentialSpectrum.lean`) of
   the suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ` (`MotSpaceFtOn.suspP1`), that is the `S¹ ∧ 𝔾ₘ`-spectra of
   pointed motivic spaces over `S`, sequences `E_n` with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`,
@@ -56,6 +58,16 @@ here, and not formalized: there is no model structure on the spectra), and on wh
 sheaves rest on (`MotivicHomotopy.lean`). Not formalized: that the morphisms of `SH(S)` form small
 sets (they live one universe up), any structure on `SH(S)` (triangulated, monoidal, the suspensions
 `Σ^{s,w}`), and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]_{SH(S)}`.
+
+## Generality
+
+Any base scheme `S`; the comparison of the homotopy sheaves with descent needs a noetherian base of
+finite dimension, as said above.
+
+## References
+
+None checked at a locator for this file (Jardine's *Motivic symmetric spectra* is named above
+without one).
 -/
 
 universe u
