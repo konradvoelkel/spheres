@@ -1,7 +1,8 @@
 # Bringing the Lean work to TauCeti: plan
 
-**Status (2026-12-21): proposed, nothing decided.** Nothing has been opened, claimed or posted outside this repository; each
-step outside it needs Konrad's word. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
+**Status (2026-12-21): agreed.** Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
+the state of each decision is in §6. Nothing has been opened, claimed or posted outside this repository; each step outside it
+(the Zulip message, a pull request, an Intention issue, a roadmap filed upstream) still needs Konrad's word, each time. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
 ("How TauCeti takes work"). This note is the plan of work. It rests on two local reports of 2026-12-21, kept in the session
 notes and not in the repository: a match of our files against TauCeti's roadmap targets, and a design of new roadmaps for
 motivic and `C₂`-equivariant homotopy theory (745 lines; its theorem locators are from memory and unchecked).
@@ -150,11 +151,18 @@ Each wave ends at a pause point, as the Lean track does now.
 
 ## 6. Decisions for Konrad
 
-1. Send the Zulip message (as drafted, or changed).
-2. P1 now: move the pin to TauCeti `main` (it changes the base of every lane).
-3. A pilot pull request (T1) written by a lane and opened from your account, with your word before it is opened.
-4. The first roadmap: C (Milnor–Witt K-theory), as proposed, or B.
+Konrad, 2026-12-21: "I agree with the "Preparation in our own repository" as well as Track 1 and Track 2." (Track 1 is T, Track 2 is
+R.) What that settles and what stays open:
+
+1. Send the Zulip message (as drafted, or changed). **Open.**
+2. P1 now: move the pin to TauCeti `main` (it changes the base of every lane). **Decided: yes** (lane G, wave U0). With it the rest of
+   §2 is agreed: drop the duplicates, convert the rest to modules from the bottom up starting with `Foundations/FibreHomology` (this
+   also settles decision 2 of the superstructure, `lean-track-plan.md`), adopt the convention of `AlgebraicTopology` 8.2, state the
+   hidden hard theorems.
+3. A pilot pull request (T1) written by a lane and opened from your account, with your word before it is opened. **Agreed in part**:
+   lanes prepare T1–T8 on branches of this repository; opening any of them waits for Konrad's word, each time.
+4. The first roadmap: C (Milnor–Witt K-theory), as proposed, or B. **Decided: C**, drafted here; filing it upstream is Konrad's.
 5. Whether the atlas's own foundations move toward model structures and symmetric spectra, or stay as frames with the
-   comparison as a theorem.
-6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps.
-7. How many sessions to spend per wave.
+   comparison as a theorem. **Open.**
+6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps. **Open.**
+7. How many sessions to spend per wave. **Open**; until then each wave stops at its first pause point.

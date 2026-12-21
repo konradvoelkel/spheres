@@ -93,7 +93,7 @@ Konrad decided on [`lean-superstructure.md`](lean-superstructure.md) §9 on 2026
 4. **S3**, the stable frame once for `SH(S)` and `SH(C₂)`, comes next after S1, before lane L resumes C2C and before any stability work (R2),
    so that stability is written once.
 
-Open: decisions 2 (convert the rest to modules) and 3 (statements and proofs apart) wait on S0; R2 (funding stability) is not decided.
+Decision 2 (convert the rest to modules) is **decided: yes** (Konrad, 2026-12-21, with the preparation of `tauceti-plan.md` §2): from the bottom up, starting with `Foundations/FibreHomology`. Open: decision 3 (statements and proofs apart; lane U recommends no) and R2 (funding stability).
 
 **S1, done by the integrator on the trunk (2026-12-20).** No declaration changed its name or statement.
 - **New folder `Theory/Simplicial/`** (owner: lane C, as S6 of the superstructure plan has it): `PointedZero`, `PointedCircle`,
