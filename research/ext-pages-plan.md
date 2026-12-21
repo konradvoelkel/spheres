@@ -112,8 +112,10 @@ the published generators and with both copies of the classical table**, and name
 (the dimension in every bidegree, 360 classes) and with Isaksen–Wang–Xu (every classical class and the rank of $h_0$, $h_1$, $h_2$ out of every
 bidegree, 888 maps; every class over ℂ with its weight and τ-torsion). Everything agrees. Their classical E₂ file lists four classes twice
 (names ending in "again", in $(28,8)$, $(28,9)$, $(32,7)$, $(32,8)$), which the other two sources and their own ℂ file do not; a drawing aid, not an
-erratum. The files are cut by `scripts/ext_reference.py` from downloads kept outside the repository. Not yet compared: the products over ℂ,
-A(1) and A(2), and the differentials (`d2.csv` of Zenodo 8021736 is downloaded).
+erratum. The products over ℂ agree too: the rank of $h_0$, $h_1$, $h_2$ in every tri-degree (stem, filtration, weight $\geq-3$), 32 759 maps of which
+6 251 are nonzero, each product landing in the weight its power of τ says. The files are cut by `scripts/ext_reference.py` from downloads kept outside the
+repository. Not yet compared: A(1) and A(2), and the differentials (`d2.csv` of Zenodo 8021736 is downloaded; so are Isaksen–Wang–Xu's algebraic
+Novikov files, Zenodo 6987227, CC BY 4.0).
 
 **Verification.** A computed table is neither "read in a source" nor "proved in Lean". Proposal: it says so ("computed by the atlas, agrees with …"); the part that Lean checks is "proved in Lean"; a class
 whose degree and name were read in a table gets that locator. The levels of `verification` stay as they are.

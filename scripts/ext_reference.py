@@ -97,6 +97,12 @@ def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
                         int(r["tautorsion"]),
                         r["name"],
                         r["h1target"] == "loc",
+                        r["h0info"],
+                        r["h0target"],
+                        r["h1info"],
+                        r["h1target"],
+                        r["h2info"],
+                        r["h2target"],
                     ]
                 )
     out.append(
@@ -106,7 +112,8 @@ def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
                 **IWX,
                 "file": "Adams-motivic-E2.csv",
                 "changes": _changes(
-                    "columns stem, Adams filtration, weight, tautorsion, name, and whether h1target is loc"
+                    "columns stem, Adams filtration, weight, tautorsion, name, whether h1target is loc, h0info, h0target, "
+                    "h1info, h1target, h2info, h2target"
                 ),
                 "columns": [
                     "stem",
@@ -115,6 +122,12 @@ def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
                     "tautorsion",
                     "name",
                     "h1_periodic",
+                    "h0_tau",
+                    "h0",
+                    "h1_tau",
+                    "h1",
+                    "h2_tau",
+                    "h2",
                 ],
                 "rows": motivic,
             },

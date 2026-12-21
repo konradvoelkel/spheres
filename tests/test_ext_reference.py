@@ -3,7 +3,7 @@
 - Lin (Zenodo 7865526) and Beauvais-Feisthauer-Chatham-Chua (Zenodo 8021736): the dimension of classical Ext in every
   bidegree.
 - Isaksen-Wang-Xu (Zenodo 6987157): every classical class with its h0, h1 and h2 multiplications, and every C-motivic
-  class with its weight and tau-torsion.
+  class with its weight and tau-torsion, and the rank of h0, h1 and h2 in every C-motivic tri-degree.
 
 All three are computed independently of scripts/ext_motivic.py, so agreement is a check of the program, not of a copy.
 """
@@ -171,3 +171,93 @@ def test_c_motivic_classes_agree_with_isaksen_wang_xu() -> None:
         theirs
     )
     assert sum(theirs.values()) == 352
+
+
+# (stem, filtration, weight) change of multiplication by h0, h1, h2 over C
+SHIFT_C = {0: (0, 1, 0), 1: (1, 1, 1), 2: (3, 1, 2)}
+TAU = {"": 0, "t": 1, "t2": 2, "t3": 3}
+
+
+def c_ranks(
+    gens: dict[Any, tuple[int, int, int, int | None, dict[int, Any]]], lo: int
+) -> dict[tuple[int, int, int, int], int]:
+    """The rank over F2 of h0, h1, h2 out of every tri-degree (stem, f, w), w >= lo. A generator is (stem, f, w,
+    tau-torsion or None, {h: [(target, tau power)] or "tower"}); its tau^j lies in weight w - j. Each product must
+    land in the right weight, which fixes its power of tau."""
+    by_mf = collections.defaultdict(list)
+    for k, g in gens.items():
+        by_mf[(g[0], g[1])].append(k)
+
+    def alive(key: Any, j: int) -> bool:
+        kill = gens[key][3]
+        return kill is None or j < kill
+
+    out = {}
+    for (m, f), keys in by_mf.items():
+        for w in range(lo, max(gens[k][2] for k in keys) + 1):
+            for h, (dm, df, dw) in SHIFT_C.items():
+                if m + dm + f + df > TOP:
+                    continue
+                vs = []
+                for k in keys:
+                    j = gens[k][2] - w
+                    if j < 0 or not alive(k, j):
+                        continue
+                    p = gens[k][4][h]
+                    if p == "tower":
+                        vs.append({("tower", k)} if j == 0 else set())
+                        continue
+                    for y, e in p:
+                        assert gens[y][2] - (j + e) == w + dw, (k, h, y, e)
+                    vs.append({(y, j + e) for y, e in p if alive(y, j + e)})
+                out[(m, f, w, h)] = f2_rank(vs)
+    return out
+
+
+def test_c_motivic_h0_h1_h2_have_the_published_rank_in_every_tridegree() -> (
+    None
+):
+    rows = load("iwx-motivic-c-e2-2.json")["rows"]
+    names = {r[4] for r in rows}
+    theirs: dict[Any, tuple[int, int, int, int | None, dict[int, Any]]] = {}
+    for m, f, w, t, name, _, *prods in rows:
+        pr: dict[int, Any] = {}
+        for h in range(3):
+            info, target = prods[2 * h], prods[2 * h + 1]
+            if target == "loc":
+                pr[h] = "tower"
+            elif target in names:
+                pr[h] = [(target, TAU[info])]
+            else:
+                # a product beyond t = 60, cut away with its target
+                assert not target or m + SHIFT_C[h][0] + f + 1 > TOP, (
+                    name,
+                    h,
+                    target,
+                )
+                pr[h] = []
+        theirs[name] = (m, f, w, t or None, pr)
+    ours = {
+        i: (
+            r[0],
+            r[1],
+            r[2],
+            r[3],
+            {h: [tuple(x) for x in r[5 + h]] for h in range(3)},
+        )
+        for i, r in enumerate(OURS_C["rows"])
+    }
+    lo = -3
+    rt, ro = c_ranks(theirs, lo), c_ranks(ours, lo)
+    # the h0-tower on 1 is listed by them only to h0^3; their h1-towers stop at a class marked h1-periodic
+    skip = {(0, f, w, 0) for f in range(3, TOP + 1) for w in range(lo, 1)}
+    tail = set()
+    for m, f, w, _, _, periodic, *_ in rows:
+        j = 1
+        while periodic and m + j + f + j <= TOP:
+            tail.add((m + j, f + j, w + j))
+            j += 1
+    keys = {k for k in set(rt) | set(ro) if k not in skip and k[:3] not in tail}
+    assert len(keys) == 32759
+    assert sum(1 for k in keys if rt.get(k, 0)) == 6251
+    assert {k: ro.get(k, 0) for k in keys} == {k: rt.get(k, 0) for k in keys}
