@@ -18577,7 +18577,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24, 25, 27$. Degree 26 is left out: the printed groups are incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+      $\pi_i(\operatorname{SU}(3))$ and $\pi_i(\operatorname{SU}(4))$ for $i=24,\dots,27$. In degree 26 the printed groups are incomplete at the odd primes; the cells carry the groups that Furukawa's own splittings give (erratum `furukawa_1978_degree_26`).
     techniques: []
     citations:
       - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
@@ -18591,9 +18591,11 @@ tables:
     cells:
       - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/132', plain: 'Z/132'}}
       - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/210\oplus\mathbb{Z}/6', plain: 'Z/210 + Z/6'}}
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/2730\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3', plain: 'Z/2730 + Z/6 + Z/3'}, note: 'Furukawa prints $(2)^2+3$; the 2-primary part is his, the odd part is $\pi_{26}(S^3)\oplus\pi_{26}(S^5)$ at odd primes by his §3 (p. 73), with the atlas''s sphere groups (erratum `furukawa_1978_degree_26`)'}
       - {target: {n: 3}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/2'}}
       - {target: {n: 4}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
       - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/840 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/120120\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/120120 + Z/6 + Z/2'}, note: 'Furukawa prints the group without $\mathbb{Z}/13$; the summand $\mathbb{Z}/13$ of $\pi_{26}(S^3)$ is added by his splitting at $p\geq5$ (erratum `furukawa_1978_degree_26`)'}
       - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/180\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/180 + Z/4 + Z/2'}}
   - id: furukawa_1978_sp
     atlas: classical_sp
@@ -18604,7 +18606,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_i(\operatorname{Sp}(2))$ for $i=24, 25, 27$. Degree 26 is left out: the printed group is incomplete at the odd primes (erratum `furukawa_1978_degree_26`).
+      $\pi_i(\operatorname{Sp}(2))$ for $i=24,\dots,27$. In degree 26 the printed group lacks $\mathbb{Z}/13$; the cell carries the group that Furukawa's own splitting gives (erratum `furukawa_1978_degree_26`).
     techniques: []
     citations:
       - {ref: Furukawa1978, locator: 'Theorem 1.1, the tables (pp. 71–72)', role: original, note: 'the groups, and generators of the 2-primary components'}
@@ -18618,6 +18620,7 @@ tables:
     cells:
       - {target: {n: 2}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/840\oplus\mathbb{Z}/2', plain: 'Z/840 + Z/2'}}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/120120\oplus\mathbb{Z}/2', plain: 'Z/120120 + Z/2'}, note: 'Furukawa prints the group without $\mathbb{Z}/13$; the summand $\mathbb{Z}/13$ of $\pi_{26}(S^3)$ is added by his splitting at $p\geq5$ (erratum `furukawa_1978_degree_26`)'}
       - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: oda_1978_su
     atlas: classical_su
@@ -27788,7 +27791,7 @@ errata:
         The table read on the rendered page; the rank is the standard one for $E_6$ (exponents $1,4,5,7,8,11$), not read in a source here.
     added: '2026-12-17'
   - id: furukawa_1978_degree_26
-    kind: unclear
+    kind: error
     title: 'Furukawa, Bull. Aichi Univ. Education 27, p. 71: the groups $\pi_{26}$ of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$, $\operatorname{Sp}(2)$ are incomplete at the odd primes'
     statement: >-
       Theorem 1.1 prints $\pi_{26}(\operatorname{SU}(3))=(2)^2+3$, $\pi_{26}(\operatorname{SU}(4))=(2)^2+8+(3)^2+5+7+11$ and $\pi_{26}(\operatorname{Sp}(2))=2+8+3+5+7+11$ (orders of cyclic summands). These contradict the exact sequences of the bundles with the atlas's sphere groups. In $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to S^7$ the group $\pi_{27}(S^7)=\mathbb{Z}/24$ has no summand of order 13, so $\pi_{26}(S^3)=\mathbb{Z}/5460\oplus\mathbb{Z}/3$ (which has $13\mid5460$) maps injectively at the prime 13 into $\pi_{26}(\operatorname{Sp}(2))$; the printed group has no 13. The same holds for $\operatorname{SU}(4)\simeq_{(13)}S^3\times S^5\times S^7$. For $\operatorname{SU}(3)$ the primes 5, 7 and 13 are all missing: $\pi_{27}(S^5)$ has no 5-, 7- or 13-torsion (stem 22), so the 5-, 7- and 13-parts of $\pi_{26}(S^3)$ inject into $\pi_{26}(\operatorname{SU}(3))$. The validator's check E096 on `su_fibration`, `so_fibration` and `sp_fibration` fails with the printed groups. The groups in degrees 24, 25 and 27 pass.
@@ -27799,17 +27802,31 @@ errata:
       - {atlas: classical_su, target: {n: 4}, source: {i: 26}}
       - {atlas: classical_sp, target: {n: 2}, source: {i: 26}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Not resolved. The likely cause is an omission of the primes from the first stem in which they occur ($13$ from degree 26 on), but Oda (1978), who treats the same groups, gives the 2-primary components only (his 2-primary parts agree with Furukawa's) and says the odd ones are 'easily obtained', and nothing read says so. The three cells stay empty. The 2-primary components of $\pi_{26}(\operatorname{SO}(5))$ and $\pi_{26}(\operatorname{SO}(6))$ are in `yang_2026_so_26` and agree with Furukawa's.
+        Furukawa's own splittings give the groups. On p. 73 he states $\pi_i(\operatorname{SU}(3):p)\cong\pi_i(S^3:p)\oplus\pi_i(S^5:p)$
+        for every odd prime $p$, and on p. 77 $\pi_i(\operatorname{Sp}(2):p)\cong\pi_i(S^7:p)\oplus\pi_i(S^3:p)$ for $p\geq5$; his
+        table of the odd components of the spheres (p. 73) prints $3+3+5+7$ for $\pi_{26}(S^3)$ and leaves out the summand
+        $\mathbb{Z}/13$ (the first $13$-torsion of $S^3$, in the stem $2\cdot13-3=23$). With it, $\operatorname{Sp}(2)$ and
+        $\operatorname{SU}(4)$ in degree 26 are his printed groups plus $13$. For $\operatorname{SU}(3)$ the printed column
+        $(2)^2+3$ disagrees with his own splitting also at $3$, $5$, $7$: that splitting and his table give
+        $(2)^2+(3)^3+5+7$, and with $13$ the group $\mathbb{Z}/2730\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3$. His 2-primary parts in degree
+        26 (pp. 76–78) agree with Oda (1978); his 3-primary parts of $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ are taken as printed.
+      by:
+        - {ref: Furukawa1978, locator: '§3 (p. 73), the isomorphism for $\operatorname{SU}(3)$ at odd primes and the table of odd components; §5 (p. 77), the isomorphism for $\operatorname{Sp}(2)$ at $p\geq5$'}
     atlas_choice: >-
-      `furukawa_1978_su` and `furukawa_1978_sp` have no cells in degree 26.
+      `furukawa_1978_su` and `furukawa_1978_sp` carry the corrected groups in degree 26, each with a note:
+      $\pi_{26}(\operatorname{SU}(3))=\mathbb{Z}/2730\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3$,
+      $\pi_{26}(\operatorname{SU}(4))=\mathbb{Z}/120120\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2$ and
+      $\pi_{26}(\operatorname{Sp}(2))=\mathbb{Z}/120120\oplus\mathbb{Z}/2$.
     verification:
       level: citation_checked
-      by: claude-sonnet-5-5
-      date: '2026-12-17'
+      by: claude-opus-5-5
+      date: '2026-12-21'
       note: >-
-        The table read on the page image of p. 71. The argument uses the atlas's own groups $\pi_{26}(S^3)$ and $\pi_{27}(S^7)$ and the primary decomposition of the spheres (first $p$-torsion of $S^3$ in the stem $2p-3$); it does not depend on Furukawa's other entries.
+        The table read on the page image of p. 71 (2026-12-17); §3 (p. 73), the computations in degree 26 (pp. 76 and 78)
+        and the isomorphism for $\operatorname{Sp}(2)$ (p. 77) read on the page images on 2026-12-21. The sphere groups are the
+        atlas's; the splitting of $\operatorname{SU}(4)$ at $p\geq5$ is the atlas's step, as $\operatorname{SU}(4)$ is $p$-regular for $p\geq5$.
     added: '2026-12-17'
   - id: ravenel_1984_8_15_degree_8s_minus_1
     kind: misprint

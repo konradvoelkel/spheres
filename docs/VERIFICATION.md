@@ -4789,3 +4789,11 @@ $d\geq4$, the range of `abh_first_stem_s3` since Fasel's e-mails, and the kernel
 Mimura–Toda, Topology 9 (1970), the proof of Theorem 4.2 on p. 326, read on the page image (PDF p. 10, 140 dpi): erratum
 `mimura_toda_1970_thm_4_2_spin_step` (kind `error`). The proof calls $\pi_{4p-2}(\operatorname{Spin}(n))$ stable and zero for $p\leq(n-1)/2$;
 the atlas's $\pi_{10}(\operatorname{SO}(8))$ (Kervaire) and $\pi_{18}(\operatorname{SO}(12))$ (Kachi–Mukai) have $3$- and $5$-torsion. No value changes.
+
+## Log, 2026-12-21 (Claude, Furukawa 1978 in degree 26)
+
+Furukawa, Bull. Aichi Univ. Education 27 (1978), read on the page images: §3 (p. 73, the isomorphism
+$\pi_i(\operatorname{SU}(3):p)\cong\pi_i(S^3:p)\oplus\pi_i(S^5:p)$ for odd $p$ and the table of odd components), the computations in degree 26
+(pp. 76, 78) and the isomorphism for $\operatorname{Sp}(2)$ at $p\geq5$ (p. 77). Erratum `furukawa_1978_degree_26` resolved (kind `error`): the table
+leaves out $\mathbb{Z}/13$ in $\pi_{26}(S^3)$, and the printed $\pi_{26}(\operatorname{SU}(3))$ disagrees with the paper's own splitting. Three cells
+entered with a note (SU(3), SU(4), Sp(2) in degree 26); check E096 passes on them.

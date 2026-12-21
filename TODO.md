@@ -261,10 +261,9 @@ Needs Konrad:
   SU(3), SU(4), Sp(2) to degree 27 integrally and to 36 at 2. Open: (1) $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$ is open in the source; $\pi_{28}(\operatorname{SO}(11))$ is one of two
   groups (entry `yang_2026_so_28_n11`). (2) The odd components of $\pi_i(\operatorname{SO}(n))$ for $i=26,\dots,29$ and all $n$ except $n=5,6$ in degree 27
   (Yang et al.'s odd sections stop at degree 25): by the comparison $\operatorname{SO}(2m+1)\sim\operatorname{Sp}(m)$, $\operatorname{SO}(2m+2)\sim\operatorname{SO}(2m+1)\times S^{2m+1}$ at odd primes, they follow from
-  $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (3) Degree 26 of
-  SU(3), SU(4), Sp(2) at odd primes: Furukawa's printed groups lack summands the bundle sequences force (erratum `furukawa_1978_degree_26`, open); Oda 1978 has only 2-primary parts. (4) No table at hand
+  $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (4) No table at hand
   for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); degrees 28 and 29 integrally
-  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its Tables 4–6 for $E_6$, $E_7$, $E_8$ at $p\geq5$ wait for a basis for those primes (Konrad), and its proof on p. 326 has a false step that does not touch Theorem 4.2 (not entered).
+  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its Tables 4–6 for $E_6$, $E_7$, $E_8$ at $p\geq5$ wait for a basis for those primes (Konrad), and its proof on p. 326 has a false step that does not touch Theorem 4.2 (not entered).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`). Open: $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.), the odd parts of $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$
   (they need SU(3): Furukawa/Oda), everything of $F_4$ above 23 at 2 and at primes $\geq5$, integral groups of $E_6$, $E_7$, $E_8$ above the first ones (they need the primes $\geq5$: no source at hand; Mimura's Handbook chapter
@@ -277,7 +276,7 @@ Needs Konrad:
   (c) first portion $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ only, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; and whether the motivic fibrations may stay out of `sequences` (the checker E096 works with
   orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
-  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. Waits for Konrad's decisions D1 (change of `SPEC.md`), D4–D8 (§8).
+  $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. Decided 2026-12-21 except D5 (ℝ before $BP_*BP$), which matters only from P7.
   Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
   (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.

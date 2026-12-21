@@ -385,4 +385,14 @@ theorem oda_1978_sp.n2_i36 :
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i36
 
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i26  sha256:5dac421466dcdfbe
+/-- Atlas table cell `furukawa_1978_sp.n2_i26`: $\operatorname{Sp}(2)$ in degrees 24 to 27 (Furukawa 1978).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120120 + Z/2. See https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/ -/
+theorem furukawa_1978_sp.n2_i26 :
+    Nonempty (Additive (CompactSpPi 2 26) ≃+ ZMod 120120 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: furukawa_1978_sp.n2_i26
+
 end AtlasOfSpheres.ClassicalSp

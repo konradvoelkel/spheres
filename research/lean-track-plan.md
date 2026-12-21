@@ -180,8 +180,8 @@ may fail).
 | classical unstable | 1,859 | 53 |
 | classical stable | 247 | 5 |
 | `SO(n)` | 361 | 22 |
-| `SU(n)` | 135 | 6 |
-| `Sp(n)` | 42 | 3 |
+| `SU(n)` | 137 | 6 |
+| `Sp(n)` | 43 | 3 |
 | exceptional groups | 322 | 8 |
 | `C₂` stable | 237 | 30 |
 | `C₂` unstable | 6 | 6 |
@@ -190,12 +190,12 @@ may fail).
 | `η`-periodic | 9 | 0 |
 | étale | 1 | 0 |
 | maps between the atlases | 44 | 20 |
-| **all** | **3,457** | **157** |
+| **all** | **3,460** | **157** |
 <!-- numbers:lean-by-atlas:end -->
 
 <!--n:lean.missing-->29<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
-or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,300<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
+or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,303<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them
 `citation_checked` stays the top for the foreseeable future.
 

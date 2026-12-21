@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — π₂₆ of SU(3), SU(4) and Sp(2)
+
+- Furukawa 1978's groups in degree 26 contradicted the bundle sequences (erratum `furukawa_1978_degree_26`, open since
+  2026-12-17). His proofs settle it: his table of odd components leaves out $\mathbb{Z}/13$ in $\pi_{26}(S^3)$, and his printed
+  $\pi_{26}(\operatorname{SU}(3))$ disagrees with his own splitting at odd primes. The three groups are entered with a note, the
+  erratum is resolved (kind `error`), and check E096 passes on them.
+
 ## 2026-12-21 — The Claude draft fits again
 
 - The first real submission's draft (#1, 2026-12-17) failed: the prompt carried the whole dataset, 1 120 591 tokens against a
