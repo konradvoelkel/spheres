@@ -3231,8 +3231,8 @@ theorem kachi_1968_e678_two_primary.n7_i23 :
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i23
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i10  sha256:95084ba05fab5511
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i10`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i10  sha256:9308eb6c0b9633f3
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i10`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i10 :
@@ -3241,8 +3241,8 @@ theorem e6_integral_from_primary_parts.n6_i10 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i10
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i11  sha256:03f6b22ae313b5f7
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i11`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i11  sha256:9097b489cad67ca9
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i11`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i11 :
@@ -3251,8 +3251,8 @@ theorem e6_integral_from_primary_parts.n6_i11 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i11
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i12  sha256:8fe13207331b18dc
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i12`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i12  sha256:76a50cf8bb5b9405
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i12`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/12. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i12 :
@@ -3261,8 +3261,8 @@ theorem e6_integral_from_primary_parts.n6_i12 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i12
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i13  sha256:b0e0122300a0c7f5
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i13`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i13  sha256:4e7e1ee84516dfae
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i13`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i13 :
@@ -3271,8 +3271,8 @@ theorem e6_integral_from_primary_parts.n6_i13 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i13
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i14  sha256:eb8e7028cd332d9c
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i14`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i14  sha256:11cd197e214d35eb
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i14`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i14 :
@@ -3281,8 +3281,8 @@ theorem e6_integral_from_primary_parts.n6_i14 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i14
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i15  sha256:29c9b7ea285ff9f2
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i15`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i15  sha256:27ad335df2a6a251
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i15`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i15 :
@@ -3291,8 +3291,8 @@ theorem e6_integral_from_primary_parts.n6_i15 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i15
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i16  sha256:966c45aca831c399
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i16`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i16  sha256:249b91cbcc6f51df
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i16`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i16 :
@@ -3301,8 +3301,8 @@ theorem e6_integral_from_primary_parts.n6_i16 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i16
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i17  sha256:d89f566a766615d7
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i17`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i17  sha256:b6906d6cb4fcc8e1
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i17`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z + Z/2. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i17 :
@@ -3311,8 +3311,8 @@ theorem e6_integral_from_primary_parts.n6_i17 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i17
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i18  sha256:87e375097d4a746c
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i18`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i18  sha256:2d3b73bcd2aa5d28
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i18`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/720 + Z/6. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i18 :
@@ -3321,8 +3321,8 @@ theorem e6_integral_from_primary_parts.n6_i18 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i18
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i19  sha256:3507080b7465fb60
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i19`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i19  sha256:4ef5118f0bd075af
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i19`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/3. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i19 :
@@ -3331,8 +3331,8 @@ theorem e6_integral_from_primary_parts.n6_i19 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i19
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i20  sha256:2bf9a5dedfce0982
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i20`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i20  sha256:b8137d6a982c6d78
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i20`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/1512. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i20 :
@@ -3341,8 +3341,8 @@ theorem e6_integral_from_primary_parts.n6_i20 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i20
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i21  sha256:fa8a029603d5ba13
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i21`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i21  sha256:0cad5b5cf6ae0583
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i21`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: (Z/3)^2. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i21 :
@@ -3351,8 +3351,8 @@ theorem e6_integral_from_primary_parts.n6_i21 :
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i21
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i22  sha256:65b77cfabda79403
-/-- Atlas table cell `e6_integral_from_primary_parts.n6_i22`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i22  sha256:f7c2a629d6f1e981
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i22`: $E_6$ in degrees 10 to 22, from its primary parts.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/27 + Z/3. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
 theorem e6_integral_from_primary_parts.n6_i22 :

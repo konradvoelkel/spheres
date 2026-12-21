@@ -17396,7 +17396,7 @@ tables:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '0', plain: '0'}}
   - id: e6_integral_from_primary_parts
     atlas: exceptional
-    title: '$E_6$ integrally in degrees 10 to 22, from its primary parts'
+    title: '$E_6$ in degrees 10 to 22, from its primary parts'
     base: {id: integral}
     level: sections
     group_kind: abelian
@@ -24981,7 +24981,7 @@ problems:
 errata:
   - id: mimura_toda_1970_thm_4_2_spin_step
     kind: error
-    title: 'Mimura–Toda 1970, proof of Theorem 4.2: $\pi_{4p-2}(\operatorname{Spin}(n))$ is not in the stable range'
+    title: 'Mimura–Toda 1970, Thm 4.2: $\pi_{4p-2}(\operatorname{Spin}(n))$ is not stable'
     statement: >-
       The proof of the necessity in Theorem 4.2 (p. 326) says that for $p\leq n$ ($\operatorname{Sp}(n)$), $p\leq n/2$
       ($\operatorname{SU}(n)$) and $p\leq(n-1)/2$ ($\operatorname{Spin}(n)$) the group $\pi_{4p-2}(G)$ "vanishes since it is in the
