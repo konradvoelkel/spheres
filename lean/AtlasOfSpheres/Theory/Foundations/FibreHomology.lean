@@ -56,15 +56,13 @@ def tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :
     (by
       ext x
       apply Subtype.ext
-      erw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
-        TopCat.Hom.coe_preimageMap_apply]
-      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) s x).symm)
+      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) t _).trans
+        (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) s x).symm)
     (by
       ext x
       apply Subtype.ext
-      erw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
-        TopCat.Hom.coe_preimageMap_apply]
-      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) t x).symm)
+      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) w _).trans
+        (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) t x).symm)
 
 /-- The pair of inner subspaces of `tripleMap` is the map of pairs over `s ⊆ t`. -/
 lemma innerPair_map_tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :

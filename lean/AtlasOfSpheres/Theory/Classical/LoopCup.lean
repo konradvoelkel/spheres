@@ -121,7 +121,10 @@ theorem kronecker_singularCup_self
       (0 + 0 + (d + 1) + (d + 1)) (by omega) (singularHomologyTopCatSphereGenerator k d) z)
   rw [← TopCat.singularCup_naturality] at n₁
   refine n₁.symm.trans ?_
-  erw [TopCat.singularHomologyCrossBilinear_apply]
+  have hb := TopCat.singularHomologyCrossBilinear_apply k (TopCat.sphere.{0} (d + 1)) Y (d + 1)
+    (0 + 0 + (d + 1)) (0 + 0 + (d + 1) + (d + 1)) (by omega)
+    (singularHomologyTopCatSphereGenerator k d) z
+  refine (congrArg _ hb).trans ?_
   have e := TopCat.singularKronecker_singularSlant (k := k) (M := 𝟙_ (ModuleCat.{0} k))
     (TopCat.sphere.{0} (d + 1)) Y (λ_ (𝟙_ (ModuleCat.{0} k))).hom (d + 1) (0 + 0 + (d + 1))
     (0 + 0 + (d + 1) + (d + 1)) (by omega) (singularHomologyTopCatSphereGenerator k d)
@@ -231,7 +234,7 @@ theorem homologyπ_mulCycles_cross {p q : ℕ}
   rw [normalizedCubicalChainComplexXEquiv_symm_apply, normalizedCubicalChainComplexXEquiv_apply,
     normalizedCubicalChainComplexXEquiv_apply]
   refine Eq.trans ?_ (NormalizedCubicalChain.mul_def _ _).symm
-  erw [normalizedCubicalChainComplex_map_f_apply]
+  rw [normalizedCubicalChainComplex_map_f]
   have hm : TopCat.Hom.hom m = mulMap G :=
     ContinuousMap.ext fun x ↦ (TopCat.of_mul_apply x).trans (mulMap_apply G x).symm
   rw [hm]
@@ -273,8 +276,12 @@ theorem homologyπ_mulCycles {p q : ℕ}
     have hn := singularCubicalHomologyIso_hom_naturality (k := k) m (p + q)
     rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq] at hn
     exact (ConcreteCategory.congr_hom hn _).symm
-  erw [TopCat.singularHomologyCrossBilinear_apply] at h₃
-  refine Eq.trans ?_ h₃
+  have hc := congrArg
+    (fun w ↦ ((singularHomologyFunctor (ModuleCat.{0} k) (p + q)).obj (𝟙_ _)).map m w)
+    (TopCat.singularHomologyCrossBilinear_apply k (TopCat.of G) (TopCat.of G) p q (p + q) rfl
+      ((singularCubicalHomologyIso k (TopCat.of G) p).inv (K.homologyπ p a))
+      ((singularCubicalHomologyIso k (TopCat.of G) q).inv (K.homologyπ q b)))
+  refine Eq.trans ?_ (h₃.trans hc)
   exact congrArg _ (homologyπ_mulCycles_cross k a b)
 
 /-- The map `S × G → G`, `(s, z) ↦ z * g s`, for a map `g : S → G` to a topological monoid. -/
