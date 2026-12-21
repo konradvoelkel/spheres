@@ -1,6 +1,6 @@
 # Bringing the Lean work to TauCeti: plan
 
-**Status (2026-12-21): agreed.** Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
+**Status (2026-12-21): agreed, then revised by what the Zulip channel says (§7, proposed).** Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
 the state of each decision is in §6. Nothing has been opened, claimed or posted outside this repository; each step outside it
 (the Zulip message, a pull request, an Intention issue, a roadmap filed upstream) still needs Konrad's word, each time. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
 ("How TauCeti takes work"). This note is the plan of work. It rests on two local reports of 2026-12-21, kept in the session
@@ -181,3 +181,90 @@ R.) What that settles and what stays open:
    comparison as a theorem. **Open.**
 6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps. **Open.**
 7. How many sessions to spend per wave. **Open**; until then each wave stops at its first pause point.
+
+## 7. What the Zulip channel says, and what follows (read 2026-12-21; proposed)
+
+Read on 2026-12-21: the "Tau Ceti" channel, topics "Getting started: roadmaps" (245 messages, 2026-06-16 to 2026-12-21) and
+"Special Orthogonal Groups" (13 messages, 2026-12-16/17), through Zulip's public view. Message numbers below count from the
+first message of the topic.
+
+### 7.1 What the channel settles
+
+1. **Every pull request needs a roadmap item.** Kim Morrison's opening rule (#0): "PRs aren't accepted if they don't claim
+   to work towards an item from an existing roadmap." Small pull requests that *change* a roadmap are welcome (#97). So
+   Track T's `Roadmap: none` pilots (T2, T3) do not fit as they stand; lane C's question is answered.
+2. **Roadmaps for work already done are intended** (#63, #67: "yes, I'll update the text to reflect this is intended
+   usage"), on two conditions:
+   - the roadmap is of "Tau Ceti quality" (general enough to be reused), written so that review can improve the material,
+     not just to get it in;
+   - it does not lean on the external code. It must be implementable "fresh from the roadmap", with mathematical detail and
+     freely available references (#4). No `PROVENANCE.md` file without asking Kim first (#102); the README's own Provenance
+     section stays secondary.
+3. **The code is written by the Tau Ceti worker, not ported.** Josh Smith (#229): "The work will have to be written by the
+   Tau Ceti worker"; he has largely stopped formalizing outside Tau Ceti, "because the vast, vast majority of that work is
+   upstreamable". A public repository that agents can read helps. Our Lean files are a source for the worker, not a patch.
+4. **Humans decide what goes in, and they are the bottleneck.** AI approval means only "no mathematical errors found"; a
+   human other than the author still has to say "yes, we want this" (#182–#184). Reviewers are scarce and roadmap pull
+   requests pile up (#180–#186). An author who is an expert, and a named reviewer, matter.
+5. **No open conjectures** (#192); they belong in Formal Conjectures. The atlas's frontier computations stay here.
+6. **Roadmaps should make contact with what exists** (#3): a lowest rung far from Mathlib and Tau Ceti makes agents
+   thrash. And library breadth (API) is valued over headline theorems (#7, #88).
+
+### 7.2 Who is already on our ground
+
+- **Motivic:** the open TauCetiRoadmap pull request #7211, by Kim Morrison, adds `UnstableMotivicHomotopyTheory` (found by
+  lane K). Our roadmap D Part I would sit beside it.
+- **Equivariant:** Fabio Neugebauer is preparing a roadmap on equivariant homotopy theory, starting with Elmendorf's
+  theorem through presheaf ∞-categories, with model-categorical presentations later (#241, #243). He is waiting for the
+  ∞-categorical foundations. Our roadmap E would sit beside it.
+- **Foundations:** Robin Carlier writes the ∞-categorical series (TauCetiRoadmap #5273 and follow-ups: presheaf
+  ∞-categories, localizations, spectra) and the `ModelCategoryTheory` series (#5440 next: Cisinski's model structures,
+  lifting accessible model structures along adjunctions, injective and projective model structures on diagrams) (#244).
+  This covers most of our pieces A and B. His stated direction: ∞-categories are primary, and model categories enter as
+  presentations of localized ∞-categories (Cisinski's book, chapter 7).
+- **Milnor–Witt K-theory:** nobody, as far as the channel, the merged roadmaps and the open roadmap pull requests show
+  (lane K's search). It makes contact with Tau Ceti's `MilnorK`, its residues and transfers, and its Grothendieck–Witt
+  and Witt rings.
+
+**The orthogonal groups topic** is a warning on characteristic 2. Tau Ceti's `SpecialOrthogonal` (and Mathlib's
+`Matrix.specialOrthogonalGroup`) is the group of the standard symmetric bilinear form. It is wrong in characteristic 2,
+where orthogonal groups must preserve a quadratic form (Kevin Buzzard, #7). Chris Birkbeck: Tau Ceti "should've done the
+more general definition first" (#4). For roadmap C: GW in characteristic 2 is exactly the kind of point reviewers now
+look at. The draft's choice (symmetric *bilinear* forms, as Morel uses) has to be stated and justified up front, with its
+owner settled. Our T7 is about the topological `SO(n)` over ℝ and is not affected.
+
+### 7.3 What follows (proposed)
+
+1. **Track R is the route; Track T as planned is not.**
+   - T2 and T3 wait. If they are wanted, the way in is a small roadmap pull request that names them as targets in
+     `AlgebraicTopology` (beside 8.2), and then a worker pull request. Low value; park them.
+   - T5–T8 go in only as targets of roadmaps (most already are), implemented by the worker.
+2. **Roadmap C first, as decided**, now with three additions:
+   - characteristic 2 stated and justified up front (§7.2);
+   - a human reviewer asked for before it is opened;
+   - the unread locators read (two of the sources are in Konrad's library).
+3. **Motivic: contribute to #7211 instead of writing D Part I.**
+   - Read #7211.
+   - Bring what it lacks to Kim Morrison: Milnor–Witt K-theory as its supplier (roadmap C), Morel's theorems, the
+     realizations.
+   - What is left is D Part II (stable), later, on top of it.
+4. **Equivariant: offer to work with Fabio Neugebauer instead of writing E.** His ∞-categorical roadmap is the frame. Our
+   `C₂`-specific material (the orbit category of `C₂`, representation spheres, the `C₂` computations as examples and
+   checks) is what we can offer, as sections or as a downstream roadmap.
+5. **A and B: no separate roadmaps.** Bousfield localization and simplicial presheaves belong to Robin Carlier's series.
+   Ask him where they go, and contribute there.
+6. **The atlas's own Lean foundations (decision 5 of §6).** Tau Ceti's homotopy theory will be ∞-categorical, with model
+   categories as presentations. Our frames are neither, so moving the atlas to model structures now would be a second
+   rewrite. Proposed:
+   - keep the frames as they are;
+   - build no new general foundations here beyond what the atlas's statements need now (Josh Smith's point, #229);
+   - restate the atlas's statements on Tau Ceti's definitions as those land.
+7. **The Zulip message**, rewritten for this situation (draft in the session notes):
+   - introduce the atlas;
+   - announce roadmap C and ask for a reviewer;
+   - ask Kim Morrison how to contribute to #7211;
+   - offer Fabio Neugebauer and Robin Carlier our `C₂` and presheaf material.
+
+   The questions about `Roadmap: none` and other proof routes are dropped: the first is answered, the second matters
+   only for T6, which waits.
+
