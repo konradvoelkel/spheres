@@ -1,5 +1,7 @@
-import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Relative
-import TauCeti.Topology.CWComplex.Abstract.Classical
+module
+
+public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Relative
+public import TauCeti.Topology.CWComplex.Abstract.Classical
 
 /-!
 # Relative CW approximation without cells of dimension 0 and 1
@@ -18,6 +20,8 @@ For `Z` a point, this is a CW approximation of a simply connected space with a s
 no `1`-cells. Over such a base, the homology of the fibre of a Serre fibration is compared with that
 of the total space in `AtlasOfSpheres.FibreHomology`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
