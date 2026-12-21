@@ -64,7 +64,7 @@ same time stay apart.
 | C1 | The rebase map (I1.3) | S–M | `research/rebase-map.md`, `scripts/tauceti_survey.py` | nothing |
 | C2 | KMilnorWitt in roadmap C (I1.4) | S | `research/roadmaps/MilnorWittKTheory/` | lane K's hand-over note (local), pasted into the brief |
 | C3 | Ext over A(1) and A(2) in Lean (I1.6) | M | `lean/…/Theory/Steenrod/`, its generator | nothing |
-| C4 | Statements, first batch, without `g2_spin7_injective_at_2` (I1.2) | M–L | `scripts/atlas/lean_terms.py`, the generator, new definition files, one data entry | nothing (the G₂ item needs Mimura 1967, a library copy) |
+| C4 | Statements, first batch (I1.2) | M–L | `scripts/atlas/lean_terms.py`, the generator, new definition files, one data entry | nothing (Mimura 1967 was read for the G₂ item on 2026-12-21) |
 | C5 | Lean housekeeping | S–M | the cast lemmas, `stablePiSequence`, `GrothendieckWittSheaf.lean`, `Core.lean` | nothing |
 | C6 | The grid map, what is left, and speed on the phone | M–L | `web/assets/gridmap.js`, `explorer.js`, `web/site/pages/` (the new `/<atlas>/table/`) | nothing |
 | C7 | Accessibility, the larger findings of the Modern Web Guidance review | M | `web/site/frame.mjs` (`foldRow`), the table builders, badges, the drawer, the CSS | the quick-fix commit pushed first |
@@ -109,9 +109,11 @@ This is `interim-plan.md` §9, I1.6.
 - On this branch, add the keys of new proofs to `lean/proved.txt` and check with `LANE=1 ./check.sh`; the bookkeeping is
   the integrator's.
 
-### C4. Statements, first batch (I1.2), without the G₂ item
+### C4. Statements, first batch (I1.2)
 
-This is `interim-plan.md` §9, I1.2, minus `g2_spin7_injective_at_2`.
+This is `interim-plan.md` §9, I1.2.
+- **`g2_spin7_injective_at_2`:** Mimura's $p$-components were read on 2026-12-21 (the entry's verification note): state it as an
+  isomorphism after `⊗ ℤ_(2)` of finitely generated groups, or as a $\mathcal{C}_2$-isomorphism.
 - **The six symbol items:** each theorem a definition would hide becomes a named `Prop`, with its source, taken as a
   hypothesis of the statement.
 - **`ormsby_padic_hz_quotient`:** `q` is the `Nat.card` of the residue field. Add powers and `q` to the expression
@@ -119,8 +121,7 @@ This is `interim-plan.md` §9, I1.2, minus `g2_spin7_injective_at_2`.
 - **The check on completed maps:** do it before any of the 15 completed map rules. If the maps need stability or a
   functorial completion, stop and report.
 
-The G₂ item stays for Konrad's machine: its locator is Mimura 1967, Proposition 9.1, which is not on arXiv. C4 and C3
-may both touch the generator: run them one after the other, or tell each the other's files.
+C4 and C3 may both touch the generator: run them one after the other, or tell each the other's files.
 
 ### C5. Lean housekeeping
 
@@ -254,7 +255,6 @@ The program writes the files. Attaching them to a release and Zenodo are Konrad'
 
 Needs his library or a source not on arXiv:
 - I1.1 (W2: the elements of stems 0–20, from Ravenel 2003 and Toda 1962).
-- The G₂ item of I1.2 (Mimura 1967).
 - The groups acting on spheres and the exceptional groups (Oda, Kachi, Furukawa, Mimura's Handbook chapter).
 - `KadamsQ` (Mazza–Voevodsky–Weibel).
 - Numerology from Ravenel's book.

@@ -3221,4 +3221,14 @@ theorem kachi_mimura_1999_three_primary.n8_i9 :
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i9
 
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i23  sha256:268ffe6f44ae9663
+/-- Atlas table cell `kachi_1968_e678_two_primary.n7_i23`: 2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z_2 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/ -/
+theorem kachi_1968_e678_two_primary.n7_i23 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i23
+
 end AtlasOfSpheres.Exceptional

@@ -3709,6 +3709,16 @@ references:
       checked. Builds a topological model of cellular 2-complete $\mathbb{C}$-motivic stable homotopy theory
       ($\Gamma_\star S^0$-modules, Theorem 6.12) and a motivic modular forms spectrum; no new stems. Its $S^{p,q}$ realizes
       to $S^p$ and $\tau\colon S^{0,-1}\to S^{0,0}$: the atlas's indexing.
+  - id: MazzaVoevodskyWeibel2006
+    type: book
+    authors: [Carlo Mazza, Vladimir Voevodsky, Charles A. Weibel]
+    title: Lecture notes on motivic cohomology
+    year: 2006
+    venue: Clay Mathematics Monographs
+    volume: '2'
+    note: >-
+      Read in a copy of the lecture notes titled "Lecture notes on motivic cohomology" (228 pages; Lecture 4 on printed
+      p. 25, PDF p. 37). Whether its pages agree with the AMS printing was not checked.
   - id: DegliseFaselKhanJin2021
     type: article
     authors: [Frédéric Déglise, Jean Fasel, Adeel A. Khan, Fangzhou Jin]
@@ -4492,6 +4502,18 @@ references:
     pages: 217–250
     doi: 10.1215/kjm/1250524818
     note: Read on the page image of p. 217, which has the table of results; the proofs (§§4–6) were not read.
+  - id: MimuraToda1970
+    type: article
+    authors: [Mamoru Mimura, Hirosi Toda]
+    title: Cohomology operations and the homotopy of compact Lie groups — I
+    year: 1970
+    venue: Topology
+    volume: '9'
+    pages: 317–336
+    note: >-
+      Read on the page images of pp. 329 (Tables 2–6) and 334 (Theorem 4.5); printed page = PDF page + 316 in the library
+      copy. Its $\pi_i(X:p)$ is the $p$-primary component (p. 318). Tables 2–6 list the $p$-torsion of $\pi_i(K_p(G))$ for the
+      quasi $p$-regular primes, and Theorem 4.5 makes $K_p(G)\to G$ a $\mathcal{C}_p$-isomorphism in every degree.
   - id: Furukawa1978
     type: article
     authors: [Yasukuni Furukawa]
@@ -5239,6 +5261,39 @@ rules:
         argument"). The example $\pi_{-1,-1}=\mathbb{C}^\times$ and its 2-completion are the atlas's, not the paper's.
     added: '2026-12-05'
     localization: {kind: completion, at: 2, note: 'the groups of the 2-completed motivic sphere over $\mathbb{C}$ (Gheorghe–Isaksen, p. 1)'}
+  - id: mvw_rational_weight_minus_one_vanishing
+    atlas: motivic_stable
+    title: Weight $-1$ is rationally zero over a field, $s\geq0$
+    kind: vanishing
+    where: w == -1 and s >= 0
+    base: {id: perfect_field}
+    level: sections
+    status: proved
+    statement: >-
+      **Rationalized.** Over a perfect field $k$, $\pi_{s,-1}(\mathbb{1}_k)\otimes\mathbb{Q}=0$ for every $s\geq0$. By
+      Déglise–Fasel–Khan–Jin (the family `dfjk_rational_stems_fields`, $m=s+1$) the group is the Adams weight 1 piece
+      $K^{(1)}_{s+2}(k)\otimes\mathbb{Q}$, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(1))$; and in weight 1,
+      $\mathbb{Z}(1)\simeq\mathcal{O}^*[-1]$, so $H^{p,1}(k,\mathbb{Z})$ is $k^\times$ for $p=1$, $\operatorname{Pic}(k)=0$ for
+      $p=2$, and $0$ otherwise. In weights $w\leq-2$ the same groups are $H^{-s}(k,\mathbb{Q}(-w))$, whose vanishing for
+      $s\geq0$ is the Beilinson–Soulé conjecture, not recorded here.
+    sketch: >-
+      Corollary 4.2 of Mazza–Voevodsky–Weibel for $X=\operatorname{Spec}k$ gives $H^{p,1}(k,\mathbb{Z})=0$ for $p\leq0$;
+      tensoring with $\mathbb{Q}$ is exact, so the rational groups vanish as well. The atlas's steps: the index
+      translation, as in `dfjk_rational_stems_fields`, and the passage to $\mathbb{Q}$-coefficients.
+    techniques: []
+    citations:
+      - {ref: MazzaVoevodskyWeibel2006, locator: 'Theorem 4.1 and Corollary 4.2 (Lecture 4, p. 25)', note: 'Z(1) ≃ O*[−1]; H^{p,q}(X, Z) = 0 for q ≤ 1 and (p, q) ≠ (0, 0), (1, 1), (2, 1); O*(X) at (1, 1), Pic(X) at (2, 1)'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'the rational stems of negative weight over a regular base, as read for dfjk_rational_stems_fields'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Theorem 4.1 and Corollary 4.2 (with Figure 4.1) read in the library copy of the lecture notes, printed p. 25. The
+        Déglise–Fasel–Khan–Jin side is the reading of 2026-12-05 for `dfjk_rational_stems_fields`. The weight-1 case of
+        the index translation and the rationalization are the atlas's steps.
+    added: '2026-12-21'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: bbx_alg_closed_char0_from_c
     atlas: motivic_stable
     title: Over an algebraically closed field of characteristic $0$, the 2-complete stems are those of $\mathbb{C}$
@@ -7189,7 +7244,11 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Read on the page image.
+        Read on the page image. Read again on 2026-12-21 with the notation of §1 (p. 133): Mimura's $\pi_i(X:p)$ is a free
+        subgroup of index prime to $p$ plus the $p$-primary component, so Proposition 9.1 is an isomorphism after
+        $\otimes\mathbb{Z}_{(p)}$ of finitely generated groups (a $\mathcal{C}_p$-isomorphism by Corollary 4.5, p. 151). The
+        proposition names no maps; that the summand is the image of the inclusion is the atlas's reading of the 2-primary
+        table (9.2), whose note names $i'_*$ as the inclusion.
     added: '2026-12-17'
     localization: {kind: completion, at: 2}
   - id: spin9_f4_iso
@@ -17157,6 +17216,7 @@ tables:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: original, note: 'n is Z/n, ∞ is Z, (2)^k is (Z/2)^k'}
       - {ref: Mimura1967, locator: 'Theorems 6.1 (pp. 159–160) and 8.1 (pp. 171–172)', note: 'the 2-primary components'}
       - {ref: Mimura1967, locator: 'Corollary 3.2, (3.1), Proposition 3.3, (3.3) (pp. 142–144) for G₂; (3.4)–(3.6), (3.11) (pp. 145–149) for F₄', note: 'the odd components'}
+      - {ref: MimuraToda1970, locator: 'Tables 2 and 3 (p. 329) with Theorem 4.5 (p. 334)', role: confirmation, note: 'the p-primary components for p ≥ 5: G₂ for i < 26 (ℤ/5 in degree 18, ℤ/7 in 14 and 22, ℤ/11 in 22), F₄ for i < 34 (ℤ/5 in degree 18 below 24); agrees with every cell here'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -17990,17 +18050,18 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_i(E_6)$ for $i\leq22$, $\pi_i(E_7)$ for $i\leq25$ (except $i=23$, see the erratum `kachi_1968_e7_degree_23`), $\pi_i(E_8)$ for $i\leq28$. Kachi writes $\pi_i(G:2)$ for the group made of the 2-component and a free part of index prime to 2; the atlas writes $\mathbb{Z}_2$ for $\mathbb{Z}_{(2)}$. The groups for $i\leq3$ are classical.
+      **2-primary components, not the integral groups:** $\pi_i(E_6)$ for $i\leq22$, $\pi_i(E_7)$ for $i\leq25$ (degree 23 from Proposition 4.4, see the erratum `kachi_1968_e7_degree_23`), $\pi_i(E_8)$ for $i\leq28$. Kachi writes $\pi_i(G:2)$ for the group made of the 2-component and a free part of index prime to 2; the atlas writes $\mathbb{Z}_2$ for $\mathbb{Z}_{(2)}$. The groups for $i\leq3$ are classical.
     techniques: []
     citations:
       - {ref: KachiNagoya1968, locator: '§1, the three tables (pp. 109–110)', role: original, note: 'the groups of $E_8$ are on p. 109, those of $E_7$ and $E_6$ on p. 110; the first table is headed $E_8$'}
+      - {ref: KachiNagoya1968, locator: 'Proposition 4.4 (p. 132)', role: original, note: 'the table of $\pi_j(E_7:2)$ for $j\leq25$; degree 23 is $Z+Z_2+Z_2$, misprinted in the table of §1'}
       - {ref: MimuraToda1991, locator: 'Chapter VI, Theorems 7.15, 7.19 and Corollary 7.20 with Remark 7.20′ (pp. 361–364)', role: confirmation, note: 'the low degrees of $E_6$, $E_7$, $E_8$; the text layer of the scan is poor and this was not compared cell by cell'}
     verification:
       level: citation_checked
       by: claude-sonnet-5-5
       date: '2026-12-17'
       note: >-
-        The three tables read on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the paper prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; that cell is left out. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
+        The three tables read on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the table of §1 prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; Proposition 4.4 (p. 132, read on the page image at 220 dpi on 2026-12-21 by claude-opus-5-5) prints $Z+Z_2+Z_2$, and the cell is taken from there. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
     added: '2026-12-17'
     cells:
       - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
@@ -18047,6 +18108,7 @@ tables:
       - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z_2 + (Z/2)^2'}}
       - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 8}, source: {i: 1}, value: {latex: '0', plain: '0'}}
@@ -27580,27 +27642,35 @@ errata:
         Read on the page image of p. 101.
     added: '2026-12-17'
   - id: kachi_1968_e7_degree_23
-    kind: unclear
-    title: 'Kachi, Homotopy groups of $E_6$, $E_7$, $E_8$, p. 110: $\pi_{23}(E_7:2)$ has no free summand'
+    kind: misprint
+    title: 'Kachi, Homotopy groups of $E_6$, $E_7$, $E_8$, p. 110: $\pi_{23}(E_7:2)$ printed without its free summand'
     statement: >-
       The table of the 2-primary groups of $E_7$ prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$ in degree 23 (and the same in degree 24). The rank of $\pi_{23}(E_7)$ is 1: the exponents of $E_7$ give generators of $H^*(E_7;\mathbb{Q})$ in degrees $3, 11, 15, 19, 23, 27, 35$, which Kachi himself states in §1 (Serre's $\mathcal{C}$-theory). A group without a free summand cannot be right in degree 23; the correct group is probably $\mathbb{Z}+\mathbb{Z}_2+\mathbb{Z}_2$, but nothing read says so.
     sources:
       - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_7:2)$ (p. 110)', says: '$\pi_{23}(E_7:2)=Z_2+Z_2+Z_2$, $\pi_{24}(E_7:2)=Z_2+Z_2+Z_2$'}
       - {ref: KachiNagoya1968, locator: '§1 (p. 109)', says: 'the rank of $\pi_q(G)$ is the number of generators of $H^*(G;k)$ of degree $q$'}
+      - {ref: KachiNagoya1968, locator: 'Proposition 4.4 (p. 132)', says: '$\pi_{23}(E_7:2)=Z+Z_2+Z_2$, $\pi_{24}(E_7:2)=Z_2+Z_2+Z_2$'}
     about:
       - {atlas: exceptional, target: {n: 7}, source: {i: 23}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Not resolved. Degree 23 of $E_7$ is left empty; the neighbouring cells of the table do have the rank the rational type gives. The proof in §§2 to 5 of the paper would settle which summand is meant.
+        Settled by the paper itself. Proposition 4.4 (p. 132) prints $\pi_{23}(E_7:2)=Z+Z_2+Z_2$, and its proof gives that
+        group: in the exact sequence (4.8) of the fibration over $K_{\sigma_{11}}$, the kernel of $f_*$ on
+        $\pi_{22}(K_F:2)=Z+Z_2$ (table (4.10), p. 131) contributes the free summand, and the coextensions of (4.12)–(4.16)
+        (p. 133) have order 2. The table of §1 has $Z_2$ where the proposition has $Z$. Degree 24, $Z_2+Z_2+Z_2$, is the
+        same in both places and has rank 0, as it should.
+      by:
+        - {ref: KachiNagoya1968, locator: 'Proposition 4.4 and its proof (pp. 131–133)'}
     atlas_choice: >-
-      `kachi_1968_e678_two_primary` has no cell for $E_7$ in degree 23.
+      `kachi_1968_e678_two_primary` takes $\pi_{23}(E_7)$ from Proposition 4.4: $\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}$ (2-primary).
     verification:
       level: citation_checked
-      by: claude-sonnet-5-5
-      date: '2026-12-17'
+      by: claude-opus-5-5
+      date: '2026-12-21'
       note: >-
-        The table read on the page image of p. 110 at 220 dpi. The rational degrees of $E_7$ are the standard ones (exponents $1,5,7,9,11,13,17$), not read in a source here; Kachi's rank statement on p. 109 and his own entries in degrees 11, 15, 19 agree with them.
+        The table of p. 110 read on the page image at 220 dpi (2026-12-17); Proposition 4.4 read on the page image of
+        p. 132, its proof through the tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133, at 220 dpi.
     added: '2026-12-17'
   - id: kachi_mimura_1999_e6_degrees_11_15
     kind: misprint

@@ -35,6 +35,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   release, not the first; `/favicon.ico` and a theme colour; `/refs/` no longer shifts on load; the hidden marks of single
   sub- and superscripts read in place in the extracted text. Three CodeQL alerts are closed in the code (HTML stripping in the
   build check, an attribute escaped in the frame).
+- Four readings in the library: Kachi's Proposition 4.4 settles $\pi_{23}(E_7)$ ($\mathbb{Z}_2\oplus(\mathbb{Z}/2)^2$ at 2; the table of
+  his §1 misprints it), Mazza–Voevodsky–Weibel make the rational stems of weight $-1$ over a field zero for $s\geq0$ (a new rule,
+  223 cells), Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$, and Mimura's $p$-components are read for the
+  Lean statement of $G_2\subset\operatorname{Spin}(7)$. The archived Lean lanes' hand-overs are in `research/lane-handovers.md`; the
+  work for cloud sessions is in `research/cloud-work-packages.md`.
 - Read against Google's Modern Web Guidance: text follows the browser's font size; copy buttons keep their names and say
   "Copied" beside them; breadcrumbs are a labelled list; the browser bar follows a chosen dark or light mode; the grid map's
   name no longer carries its instructions; the contribute form ties its hints to their fields; "Open all" says one thing and

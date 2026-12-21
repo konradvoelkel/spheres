@@ -4752,3 +4752,26 @@ Later the same day (Konrad approved the entry): Ravenel 1984 (the same JSTOR sca
 on p. 269 (its odd-primary sentence), read on the page images: `ravenel_1984_8_10_exponent_j`. Ravenel's $\mathbb{Z}/(p^j)$ has no definition
 of $j$; Bousfield's $i+1=2(p-1)qp^{v-1}$ gives $j=k+1$. Entered as a misprint (a near-certain wrong letter, the rule of 2026-12-10) rather
 than as `unclear`. No value enters.
+
+## Log, 2026-12-21 (Claude, four readings in Konrad's library)
+
+- **Mazza–Voevodsky–Weibel**, *Lecture notes on motivic cohomology* (the library copy, 228 pages; SHA-256 `c13efb40a8bc624e`), Theorem 4.1 and
+  Corollary 4.2 with Figure 4.1 (Lecture 4, printed p. 25, PDF p. 37), read in the text layer and checked on the page: $H^{p,q}(X,\mathbb{Z})=0$
+  for $q\leq1$ outside $(0,0),(1,1),(2,1)$. New rule `mvw_rational_weight_minus_one_vanishing`: $\pi_{s,-1}(\mathbb{1}_k)\otimes\mathbb{Q}=0$ for
+  $s\geq0$ over a perfect field, with Déglise–Fasel–Khan–Jin as read on 2026-12-05. It reaches 67 stable and 156 unstable cells. The family
+  `dfjk_rational_stems_fields` still prints $K^{(1)}_j\otimes\mathbb{Q}$ beside the $0$: group symbols with two indices have no evaluations yet.
+  The reference `MazzaVoevodskyWeibel2006` is new.
+- **Kachi**, *Homotopy groups of compact Lie groups $E_6$, $E_7$ and $E_8$* (Nagoya 1968), Proposition 4.4 on p. 132 and its proof through the
+  tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133, read on the page images at 220 dpi: $\pi_{23}(E_7:2)=Z+Z_2+Z_2$, where the
+  table of §1 (p. 110) prints $Z_2+Z_2+Z_2$. The erratum `kachi_1968_e7_degree_23` is now a resolved `misprint`, and the cell enters
+  `kachi_1968_e678_two_primary` as $\mathbb{Z}_2\oplus(\mathbb{Z}/2)^2$. Degree 24 is the same in both places.
+- **Mimura–Toda**, *Cohomology operations and the homotopy of compact Lie groups — I* (Topology 9, 1970; SHA-256 `b7f72c63ce11449b`), Tables 2–6
+  on p. 329 and Theorem 4.5 on p. 334, read on the page images; the notation on p. 318. Cited as `confirmation` for the components at
+  $p\geq5$ of `mimura_1967_exceptional`; every cell agrees. Not entered: the components beyond the atlas's windows (the atlas has no basis for
+  $p\geq5$), and the step on p. 326 that calls $\pi_{4p-2}(\operatorname{Spin}(n))$ stable for $p\leq(n-1)/2$, which the atlas's
+  $\pi_{10}(\operatorname{SO}(8))$ and $\pi_{18}(\operatorname{SO}(12))$ contradict (Theorem 4.2 still holds by $\operatorname{Spin}(2n)\simeq_p\operatorname{Spin}(2n-1)\times S^{2n-1}$, p. 328).
+  The reference `MimuraToda1970` is new.
+- **Mimura**, *The homotopy groups of Lie groups of low rank* (Kyoto 1967), Proposition 9.1 (p. 172) and the notation of §1 (p. 133), read on the
+  page images: $\pi_i(X:p)$ is a free subgroup of index prime to $p$ plus the $p$-primary component; the isomorphism of Proposition 9.1 comes from
+  Corollary 4.5 (p. 151) as a $\mathcal{C}_p$-isomorphism. No change of value; `g2_spin7_injective_at_2` notes it, for its Lean statement
+  (`research/interim-plan.md` §9, I1.2).

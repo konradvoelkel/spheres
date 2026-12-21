@@ -42,7 +42,10 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
 - [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
   textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
-  name the first source (data work). Locators: 588 of 2,590 classical sphere rows and 88 of 127 stem rows have none.
+  name the first source (data work). Locators: the data has them; 174 of 1,387 classical sphere rows and 51 of 127 stem rows
+  (counted 2026-12-21) show only the works inline, since their table has several citations (Toda 1966; Toda 1967, 1968;
+  Ravenel 2003; Behrens–Hill–Hopkins–Mahowald) and the locators are in the Sources list. Per-row locators need data saying
+  which citation covers which row.
 - [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
   (`tabindex`); targets 1–3 px under 24 px.
 - [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
@@ -221,11 +224,10 @@ over finite fields until after v1.0.
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 
 Display (correctness first):
-- [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field (2,017 links from the motivic unstable atlas, and
-  the cells of `dfjk_rational_stems_*` in weight −1) still print unevaluated: they vanish for $j\neq1$ since
-  $H^n(k,\mathbb{Q}(1))=0$ for $n\neq1$ (π_{14,−1}(𝟙_ℂ)⊗ℚ = K_16^{(1)}(ℂ)⊗ℚ = 0). Needs a data change: a rule or an
-  evaluation for the symbol `KadamsQ`, read at a locator (Mazza–Voevodsky–Weibel, Theorem 4.1, or the like). In
-  higher Adams weight the vanishing for $n\leq0$ is Beilinson–Soulé, a conjecture over general fields.
+- [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field: the rule `mvw_rational_weight_minus_one_vanishing` gives $0$
+  in weight −1 (67 stable, 156 unstable cells), but the family `dfjk_rational_stems_fields` still prints the unevaluated
+  symbol beside it. Code: evaluations for group symbols with two indices (`KadamsQ`, like the sheaves' `evaluations`), or a
+  rule that a $0$ of the same localization replaces an unevaluated value. Over Spec ℤ not done.
 
 Finding one's way:
 - [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
@@ -266,11 +268,11 @@ Needs Konrad:
   $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (3) Degree 26 of
   SU(3), SU(4), Sp(2) at odd primes: Furukawa's printed groups lack summands the bundle sequences force (erratum `furukawa_1978_degree_26`, open); Oda 1978 has only 2-primary parts. (4) No table at hand
   for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); degrees 28 and 29 integrally
-  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978, the proofs were not read; Mimura–Toda 1970 (in the library) is not cited yet.
+  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its Tables 4–6 for $E_6$, $E_7$, $E_8$ at $p\geq5$ wait for a basis for those primes (Konrad), and its proof on p. 326 has a false step that does not touch Theorem 4.2 (not entered).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`). Open: $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.), the odd parts of $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$
   (they need SU(3): Furukawa/Oda), everything of $F_4$ above 23 at 2 and at primes $\geq5$, integral groups of $E_6$, $E_7$, $E_8$ above the first ones (they need the primes $\geq5$: no source at hand; Mimura's Handbook chapter
-  has tables), $\pi_{23}(E_7)$ is empty (erratum `kachi_1968_e7_degree_23`: the printed $\mathbb{Z}_2^3$ has rank 0, the rank is 1; Kachi's proof, §§2 to 5, would settle it), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
+  has tables), the table of Kachi–Mimura prints 0 for $\pi_{11}(E_6:3)$,
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).

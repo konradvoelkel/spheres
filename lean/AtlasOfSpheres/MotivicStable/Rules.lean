@@ -131,4 +131,14 @@ theorem bbx_alg_closed_eta_from_c (k : Type*) [Field k] [IsAlgClosed k] (hchar :
   sorry
 -- ATLAS-STUB-END: bbx_alg_closed_eta_from_c
 
+-- ATLAS-STUB-BEGIN: mvw_rational_weight_minus_one_vanishing  sha256:da5c901d3af1c98a
+/-- Atlas vanishing rule `mvw_rational_weight_minus_one_vanishing`: Weight $-1$ is rationally zero over a field, $s\geq0$.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/mvw_rational_weight_minus_one_vanishing/ -/
+theorem mvw_rational_weight_minus_one_vanishing (k : Type*) [Field k] [PerfectField k] (s w : ℤ) (h : w = -1 ∧ s ≥ 0) :
+    Nonempty (TensorProduct ℤ ((StablePi k s w).sections) ℚ ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mvw_rational_weight_minus_one_vanishing
+
 end AtlasOfSpheres.MotivicStable
