@@ -146,6 +146,21 @@ Decision 2 (convert the rest to modules) is **decided: yes** (Konrad, 2026-12-21
   with `FibreHomology`; decision 3 no (a module already keeps proofs out of what it exports, so a split would only help non-modules, which
   rebuild anyway); the generated files become modules once everything they import is (71 files, 23,787 lines in their closure, and a
   change of the generator's header). Its note: `wave-3-lane-u-s0.md` (§P), in the integrator's notes folder.
+- **U1 done and merged (2026-12-21, lane U, `20651bf`–`6beb4d2`)**: `Foundations/FibreHomology` and the 18 files above it are modules,
+  and no file uses `import all` any more (`TauCeti.lean` builds the colimit property of TauCeti's stable stem from its stated universal
+  property). A changed proof in `FibreHomology` rebuilds 70 files in 0:59 instead of 86 in 9:19. 289 of 398 files are not yet modules.
+  **The next cut** is the 21 non-module `Theory` files that import these two: `Foundations/FibreLifting`, nine in `Classical`
+  (`SuspensionKernel`, `SphericalProducts`, `FreudenthalEven`, `HopfSplitting`, `SecondStem`, `FirstUnstable`, `Cover*`,
+  `SecondStemValue`) and the `Groups` files `JStable`, `JStableHom`, `BottMap`, `G2*`, `RealificationSix`, `CharacteristicMapSix`,
+  `DegreeFive`; after them only `Interface/` and the generated files would rebuild.
+- **Left by lane L's quality round in `Morel/` (2026-12-20, not done)**: the two clearest splits of long declarations,
+  `flag_swap_zero_one` (the regular local ring `A ⧸ (x₀, x₁)` and its residue map as a lemma) and `pullback_eq_map_restrictAlong`
+  (the local ring of the graph at `ker`, flat and formally smooth, as a lemma); the 48 `linter.overlappingInstances` warnings
+  (`[IsDomain A]` beside `[IsRegularLocalRing A]`, in four files), after which `Morel` could join `CLEAN` in `scripts/lean_debt.py`;
+  and in `MorelSheafSm` the term-mode `congrArg` that may become a plain `rw` now that `smoothMorphisms` is merged (not tried).
+- **The lanes were archived on 2026-12-21** (Konrad: the work will be structured differently). Their hand-over notes stay in the
+  integrator's notes folder (`wave-*`, `p1-pin-lane-g.md`, `s3-lane-k.md`, `u1-roadmap-c-lane-k.md`); what they leave open is here,
+  in `tauceti-plan.md` §§5–7 and `research/tauceti-prs/`.
 
 ## The plan from here (detailed 2026-12-18; wave 0 is done and released as `v0.7.0`, wave 1 is done and on the trunk, the first packages of wave 2 are merged)
 
