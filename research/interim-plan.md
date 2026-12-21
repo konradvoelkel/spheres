@@ -198,8 +198,8 @@ Konrad's word.
 | I1.1 | W2: elements of the classical stable stems 0–20 | D | M | `data/atlas.yaml` (element tables, relations), `docs/VERIFICATION.md`, the stem pages | every stem 0–20 lists its generators with order, filtration and detecting class; products and Toda brackets as relations; the checks E098–E102 pass; the generators show on the stem pages |
 | I1.2 | Statements, first batch (A1) | A | M–L | `scripts/atlas/lean_terms.py` and the generator, new definition files, one entry of `data/atlas.yaml` | `g2_spin7_injective_at_2`, the six symbol items (with named hypotheses) and `ormsby_padic_hz_quotient` (with `q`) are stated; the check on completed maps is written up, and if it comes out yes the 15 completed map rules are stated too |
 | I1.3 | The rebase map (B1) | B | S–M | `research/rebase-map.md`, `scripts/tauceti_survey.py` | each general construction of ours has its Tau Ceti counterpart, status and shape; the survey refreshes the status |
-| I1.4 | KMilnorWitt in roadmap C (C1) | C | S | `research/roadmaps/MilnorWittKTheory/` | the draft names KMilnorWitt as prior formalization and its §§1.4–1.5 compare the two routes to GW; `Suggested.lean` still compiles |
-| I1.5 | Lane C: the Gysin sequence, C3.3 | – | M | `Theory/Classical/`, `Theory/Foundations/` | the classical Gysin sequence of a sphere bundle over a CW base, sorry-free, with its cells |
+| I1.4 | KMilnorWitt in roadmap C (C1; a new lane with lane K's notes, lane K is archived) | C | S | `research/roadmaps/MilnorWittKTheory/` | the draft names KMilnorWitt as prior formalization and its §§1.4–1.5 compare the two routes to GW; `Suggested.lean` still compiles |
+| I1.5 | The Gysin sequence, C3.3 (a new lane with lane C's hand-over; lane C is archived) | – | M | `Theory/Classical/`, `Theory/Foundations/` | the classical Gysin sequence of a sphere bundle over a CW base, sorry-free, with its cells |
 | I1.6 | Ext over A(1) and A(2) in Lean (A3) | A | M | the Ext files in `Theory/Steenrod/` and their generator | the tables of W4 have Lean statements like the existing ones, proved as far as the computation is cheap, with the cost measured |
 
 **Briefs, in short** (each session gets its brief from its integrator in full):
@@ -219,7 +219,7 @@ Konrad's word.
 - **I1.4.**
   - Read KMilnorWitt on GitHub read-only (`gh api`, web view); no clone, nothing run.
   - Compare honestly. Keep forms as the draft's definition and offer the comparison as a target, so Konrad's reply to Robin Carlier can link it.
-- **I1.5.** Lane C's own hand-over is the brief.
+- **I1.5.** Lane C's hand-over (in the Lean track session's notes) is the brief.
 - **I1.6.** Start from the existing Lean Ext statements and their generator. Measure the build cost before stating 1,864 + 5,100 classes; if it is too high, state a prefix and say where the cost lies.
 
 **Order inside I1.**
@@ -227,7 +227,19 @@ Konrad's word.
 - I1.4 is the smallest. Its result is pushed first, on Konrad's word, so that he can reply to Robin Carlier.
 - I1.1 and I1.2 both touch `data/atlas.yaml`, in different entries: the integrator merges I1.1 first and runs `fmt_atlas.py`.
 
-**Next, I2** (after I1):
+**Between I1 and I2: Verso docstrings (V), proposed 2026-12-21.**
+- **The situation:** mathlib master writes its docstrings in Verso since 2026-12-18: every file migrated, the default `doc.verso true` set (mathlib4#47535), and Markdown math replaced by Verso's math syntax with citations in the `cite` role (#47549, #47242). Tau Ceti has Verso docstring roles of its own (`scripts/DocRoles.lean`). Our pin is 21 commits before the switch. Our 399 files are Markdown docstrings, with about 4,700 spans of `$…$` math in 80 files.
+- **Why it matters:** nothing breaks while we keep Markdown, but every file offered upstream must be in Verso. The exporter (`lean/ArgumentExport.lean`, `findDocString?`) and the site's rendering of docstrings must follow any change.
+- **The steps:**
+  1. Check what `findDocString?` returns for a Verso docstring.
+  2. Convert by script: Markdown math to Verso math, references to `cite` where the neighbouring mathlib module does.
+  3. Set `doc.verso true` for the package.
+  4. Adapt the exporter, the site's renderer and their tests.
+- **Size:** M.
+- **Timing:** it touches every hand-written file, so it runs alone, like S1, with no Lean lane active, after the pin has moved past mathlib's switch.
+- **Verso Blueprint** still has no licence file (2026-12-21), so decision 4 of the lane plan (our own exporter) stands.
+
+**Next, I2** (after I1 and V):
 - A2, the hidden hard theorems stated, with I1.3's map as its list;
 - B2, seams, first on `π_{a,b}`;
 - B3, S3 part two and the small duplicates;
