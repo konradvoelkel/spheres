@@ -306,7 +306,6 @@ Needs Konrad:
 - [ ] Lean, the formalized Stacks project (`research/archive/lean-stacks-comparison.md` §1): not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
-- [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
