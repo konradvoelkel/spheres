@@ -411,9 +411,10 @@ with field extensions with ramification index (Morel, Lemma 2.19 and Remarks 2.2
 
 ### 2.5 Residues on the Witt ring
 
-Under §1.6.2 the residue `∂_v^π` in degrees `≤ 0` is Springer's second residue
-`W(F) → W(κ(v))`, and under §1.8.1 it is compatible with `Valuation.milnorResidue` and with the
-residue on `Iⁿ`. *Needs:* §2.2, §1.6, §1.8.
+Under §1.6.2 the twisted residue of §2.3 in degrees `≤ 0` is the second residue
+`W(F) → W(κ(v); m_v/m_v²)` of symmetric bilinear forms, `∂⟨πu⟩ = ⟨ū⟩`, `∂⟨u⟩ = 0`, and under §1.8.1
+it is compatible with `Valuation.milnorResidue` and with the residue on `Iⁿ`. *Needs:* §2.3, §1.6,
+§1.8; `GeometryOfNumbersAndQuadraticArithmeticPartII` §0.3.
 
 ### Examples
 
@@ -544,6 +545,11 @@ for the Witt ring); §3.6 (Kato's bilinear comparison `Kₙᴹ(F)/2 ≅ I_bⁿ(F
 
 §6.4 (`ExactGW0`, `ExactW0`, 6.4.2a).
 
+### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmeticPartII
+
+§0.3 (the second residue `∂_p : W_s(K) → W_s(k_p; l_p)` of symmetric bilinear forms at a prime of a
+Dedekind domain).
+
 ### From TauCetiRoadmap.K2SymbolsBrauer
 
 §§5.4–5.8 (Milnor K-theory of fields), §10.5 (the Bass–Tate sequence), §§10.6–10.9 (transfers).
@@ -576,7 +582,6 @@ Layer 4 (Witt and Witt–Grothendieck rings), Layer 9, §9A (the Scharlau transf
   (unread).
 - K. Kato, *Symmetric bilinear forms, quadratic forms and Milnor K-theory in characteristic two*,
   Invent. Math. 66 (1982) (unread).
-- J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970).
 
 ## Provenance
 
