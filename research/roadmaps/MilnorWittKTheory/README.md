@@ -121,8 +121,8 @@ and Tate do for Milnor K-theory.
   Milnor–Witt chapter of the book (its chapter 3) was not compared, so every number and page of
   "Morel" below is the manuscript's. "EKM" is cited from the authors' preprint of 10 December 2007
   (447 pages), not from the 2008 printing; its section and theorem numbers were read there and its
-  pages may differ from the printing. "Morel 2004" is *Sur les puissances de l'idéal fondamental de l'anneau de Witt*.
-  "Déglise" and "Carlier" are cited by their arXiv versions (see References).
+  pages may differ from the printing. "Morel 2004" is *Sur les puissances de l'idéal fondamental
+  de l'anneau de Witt*. "Déglise" and "Carlier" are cited by their arXiv versions (see References).
 
 ## Layer 1: The presentation and quadratic forms
 
@@ -274,8 +274,8 @@ and as a ring it is moreover subject to `⟨u⟩⟨v⟩ = ⟨uv⟩`. This holds 
 Lemma 2.9, p. 65; EKM, Theorem 4.7, p. 23, in every characteristic, with generators the isometry
 classes of one-dimensional forms, so that GW1 is built in, and GW3 as the only relation; Carlier,
 Theorem 2.8; Déglise, Theorem 2.1.11 and Remark 2.1.12). Milnor–Husemoller, Lemma IV.1.1,
-pp. 84–85, is the corresponding presentation of `W(F)`, with `⟨a⟩ + ⟨−a⟩ = 0` in place of GW2. Déglise shows that GW1 and GW3 imply GW2, so GW1 and GW3
-suffice; modulo `h`, GW1 and GW3 with `⟨1⟩ + ⟨−1⟩ = 0` present `W(F)` (Déglise, Remark 2.1.12 (3)).
+pp. 84–85, is the corresponding presentation of `W(F)`, with `⟨a⟩ + ⟨−a⟩ = 0` in place of GW2.
+Déglise shows that GW1 and GW3 imply GW2, so GW1 and GW3 suffice; modulo `h`, GW1 and GW3 with `⟨1⟩ + ⟨−1⟩ = 0` present `W(F)` (Déglise, Remark 2.1.12 (3)).
 
 *Proof route.* Carlier's, which treats characteristic two explicitly: generation by §1.4.1, and the
 relations by diagonalization of two-dimensional inner spaces. In characteristic two the
@@ -350,8 +350,8 @@ every field; Déglise, Theorem 2.3.5). This is not elementary: Morel 2004, Remar
 that it implies the Milnor conjecture for the Witt ring.
 
 *Proof route.* After Arason–Elman (Theorem 3.1, p. 156, a presentation of `Iⁿ(F)` by `n`-fold
-Pfister forms, in characteristic different from two), as in Morel 2004, §4: the map `K_{n+1}ᵂ(F) → K_nᵂ(F)` given by `η`
-and the Milnor homomorphism fit into a commutative ladder with `I^{n+1} ⊂ Iⁿ → Iⁿ/I^{n+1}`; the
+Pfister forms, in characteristic different from two), as in Morel 2004, §4: the map
+`K_{n+1}ᵂ(F) → K_nᵂ(F)` given by `η` and the Milnor homomorphism fit into a commutative ladder with `I^{n+1} ⊂ Iⁿ → Iⁿ/I^{n+1}`; the
 Milnor conjecture for the Witt ring (in characteristic two, Kato's bilinear comparison, Kato,
 Theorem (2), p. 494) makes the
 comparison of the quotients an isomorphism, and induction on `n` from §1.7.2 concludes. Carlier's
@@ -426,77 +426,235 @@ Layer 1 needs Tau Ceti's Milnor K-theory and Witt rings, Mathlib's bilinear form
 
 ## Layer 2: Twists and discrete valuations
 
+Throughout, `v` is a discrete valuation on the field `F`, with valuation ring `O_v`, maximal ideal
+`m_v`, residue field `κ(v)` and a uniformizer `π`; `ū` is the residue of `u ∈ O_vˣ`. For an integer
+`n`, `n_ε ∈ K_0ᴹᵂ` is `Σ_{i=1}^{n} ⟨(−1)^{i−1}⟩` for `n ≥ 0` and `−⟨−1⟩(−n)_ε` for `n < 0`, so that
+`[aⁿ] = n_ε[a]` (Morel, Lemma 2.14, p. 67).
+
 ### 2.1 Twisting by a line
 
-Construct `Kₙᴹᵂ(F, L) := Kₙᴹᵂ(F) ⊗_{ℤ[Fˣ]} ℤ[L ∖ 0]` for a one-dimensional `F`-vector space `L`,
-`Fˣ` acting on `K_*ᴹᵂ(F)` through `⟨a⟩` (Morel, Remark 2.21 (locator not yet checked);
-Déglise, §2.4). *Needs:* Layer 1.
+**2.1.1.** Construct, for a field `F` and a one-dimensional `F`-vector space `L`, the twisted groups
+`Kₙᴹᵂ(F, L) := Kₙᴹᵂ(F) ⊗_{ℤ[Fˣ]} ℤ[L ∖ 0]`, where `ℤ[Fˣ]` acts on `Kₙᴹᵂ(F)` through `a ↦ ⟨a⟩` and on
+`ℤ[L ∖ 0]` by scaling (Morel, Remark 2.21, p. 71; Déglise, Definition 2.4.1). Prove that every
+`l ∈ L ∖ 0` gives an isomorphism of `K_*ᴹᵂ(F)`-modules `K_*ᴹᵂ(F) → K_*ᴹᵂ(F, L)`, `α ↦ α ⊗ l`, and
+that `α ⊗ al = ⟨a⟩α ⊗ l`.
+
+*Proof route.* `a ↦ ⟨a⟩` is a homomorphism `Fˣ → K_0ᴹᵂ(F)ˣ` into the centre (§1.1.2, §1.1.3), so
+`ℤ[L ∖ 0]` is free of rank one over `ℤ[Fˣ]` on any `l`.
+
+*Needs:* §1.1.2, §1.1.3; Mathlib `MonoidAlgebra`, `TensorProduct`.
+
+**2.1.2.** Prove that `⟨a²⟩ = 1` makes the twist depend only on `L` up to squares: the map
+`l ↦ l^∨` to the dual basis induces a canonical isomorphism `K_*ᴹᵂ(F, L) ≅ K_*ᴹᵂ(F, L^∨)`, and an
+isomorphism `L ≅ L'` induces one of twisted groups.
+
+*Proof route.* `(al)^∨ = a⁻¹l^∨` and `⟨a⁻¹⟩ = ⟨a⟩` by §1.1.3.
+
+*Needs:* §2.1.1.
 
 ### 2.2 Residue and specialization for a uniformizer
 
-The unique graded homomorphism `∂_v^π : K_*ᴹᵂ(F) → K_{*−1}ᴹᵂ(κ(v))` commuting with `η`, with
-`∂_v^π([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]` and `∂_v^π([u₁]⋯[uₙ]) = 0` for units `uᵢ` of `O_v`; the
-specialization `s_v^π`; Serre's trick (Morel, Theorem 2.15, Lemma 2.16, Proposition 2.17 and
-Remark 2.18 (locator not yet checked); Déglise, Theorem 2.5.2); the image under
-`toMilnorK` is Tau Ceti's `Valuation.milnorResidue`. *Needs:* §1.1, §1.2, §1.3; Tau Ceti
-`TauCeti.SerreAlgebra`, `Valuation.milnorResidue`, `Valuation.milnorSpecialization`.
+**2.2.1.** Construct Serre's ring `K_*ᴹᵂ(κ(v))[ξ]`: adjoin to `K_*ᴹᵂ(κ(v))` a variable `ξ` of
+degree `1` with `ξ² = ξ[−1]` (Morel, p. 68), commuting with `η` and with `[a]ξ = εξ[a]`. Construct
+the ring homomorphism `Θ_π : K_*ᴹᵂ(F) → K_*ᴹᵂ(κ(v))[ξ]`, `[πⁿu] ↦ [ū] + n_ε⟨ū⟩ξ`, `η ↦ η` (Morel,
+Lemma 2.16, p. 69).
+
+*Proof route.* Morel's: MW1 by cases on the valuations of `a` and `1 − a`, the case `v(a) < 0`
+using `[u][−u] = 0` and `(n_ε)²[−1] = n_ε[−1]`; MW2 by the identity
+`⟨u⟩ + ⟨−u⟩ = ⟨uv⟩ + ⟨−uv⟩`; MW3 and MW4 are direct (Morel, proof of Lemma 2.16, pp. 69–70). Morel
+leaves the commutation of `ξ` with `[a]` implicit; the formula of §2.2.2 with `π` on the left and
+§2.2.3 (2) fix it as written here.
+
+*Needs:* §1.1.3, §1.2.2; Mathlib `Valuation`, `IsDiscreteValuationRing`.
+
+**2.2.2.** Prove: writing `Θ_π(α) = s_v^π(α) + ξ ∂_v^π(α)`, the map
+`∂_v^π : K_*ᴹᵂ(F) → K_{*−1}ᴹᵂ(κ(v))` is the unique homomorphism of graded groups commuting with `η` such that
+`∂_v^π([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]` and `∂_v^π([u₁]⋯[uₙ]) = 0` for units `uᵢ` of `O_v`; and
+`s_v^π : K_*ᴹᵂ(F) → K_*ᴹᵂ(κ(v))` is the unique ring homomorphism with `η ↦ η` and `[πⁿu] ↦ [ū]`
+(Morel, Theorem 2.15, p. 68, and p. 70, where the decomposition is written `s_v^π(α) + ∂_v^π(α)ξ`;
+see §2.2.1; Déglise, Theorem 2.5.2 and Definition 2.5.3).
+
+*Proof route.* Existence from §2.2.1. Uniqueness: `K_*ᴹᵂ(F)` is generated as a group by the
+elements `η^m[π][u₂]⋯[u_k]` and `η^m[u₁]⋯[u_k]` with units `uᵢ` of `O_v`, by MW2, `[a][a] = [a][−1]`
+and `[a⁻¹] = −⟨a⟩[a]` (Morel, proof of Theorem 2.15, p. 68, and of Proposition 2.17, p. 70).
+
+*Needs:* §2.2.1.
+
+**2.2.3.** Prove, for every `α ∈ K_*ᴹᵂ(F)` and `u ∈ O_vˣ` (Morel, Proposition 2.17, p. 70):
+(1) `∂_v^π([−π]α) = ⟨−1⟩ s_v^π(α)`; (2) `∂_v^π([u]α) = ε[ū] ∂_v^π(α)`;
+(3) `∂_v^π(⟨u⟩α) = ⟨ū⟩ ∂_v^π(α)`.
+
+*Proof route.* Check on the generators of §2.2.2.
+
+*Needs:* §2.2.2.
+
+**2.2.4.** Prove the comparison with Tau Ceti: for `α` of degree `n`,
+`toMilnorK (∂_v^π α) = (−1)ⁿ⁻¹ Valuation.milnorResidue (toMilnorK α)` and
+`toMilnorK (s_v^π α) = Valuation.milnorSpecialization (toMilnorK α)`, the Tau Ceti maps taken with
+the element `π` of order one.
+
+*Proof route.* Both sides are additive; check on the generators of §2.2.2, where the sign comes from
+moving `{π}` from the first place (Morel) to the last
+(`Valuation.milnorResidue_symbol_append_singleton`).
+
+*Needs:* §1.3.1, §2.2.2; Tau Ceti `Valuation.milnorResidue`,
+`Valuation.milnorResidue_symbol_append_singleton`, `Valuation.milnorSpecialization`,
+`Valuation.milnorSpecialization_ofUnit`.
+
+**2.2.5.** Prove the change of fields: let `E ⊂ F` be a subfield on which `v` restricts to a
+discrete valuation `w` with ramification index `e`, let `ρ` be a uniformizer of `w` and `ρ = uπᵉ` with
+`u ∈ O_vˣ`. Then `∂_v^π(α|_F) = e_ε⟨ū⟩ (∂_w^ρ α)|_{κ(v)}` for every `α ∈ K_*ᴹᵂ(E)` (Morel, Lemma 2.19,
+p. 70).
+
+*Proof route.* Morel's: the square `Θ_π ∘ res = Ψ ∘ Θ_ρ`, with `Ψ` the ring homomorphism extending
+`κ(w) → κ(v)` by `ξ ↦ [ū] + e_ε⟨ū⟩ξ`, commutes; it suffices to check it in degree one (Morel, proof of
+Lemma 2.19, pp. 70–71). This is the analogue of Tau Ceti's `Valuation.milnorResidue_map_algebraMap`.
+
+*Needs:* §2.2.2; Tau Ceti `Valuation.milnorResidue_map_algebraMap` (for comparison only).
 
 ### 2.3 The twisted residue
 
-`∂_v : Kₙᴹᵂ(F) → K_{n−1}ᴹᵂ(κ(v), (m_v/m_v²)^∨)` independent of the uniformizer, and its compatibility
-with field extensions with ramification index (Morel, Lemma 2.19 and Remarks 2.20–2.21, pp. 69–70
-(locator not yet checked); Déglise, Definition 2.5.3, Theorem 2.5.9). *Needs:* §2.1, §2.2.
+**2.3.1.** Prove the dependence on the uniformizer: `∂_v^{π}(α) = ⟨ū⟩ ∂_v^{uπ}(α)` for `u ∈ O_vˣ`;
+in particular `∂_v^π([uπ]) = ⟨ū⟩`, so that, unlike Milnor K-theory, the residue depends on `π`
+(Morel, Remark 2.20, p. 71). Prove that `ker ∂_v^π` depends only on `v` (Morel, p. 71).
+
+*Proof route.* §2.2.5 with `E = F`, `e = 1`.
+
+*Needs:* §2.2.5.
+
+**2.3.2.** Construct the canonical residue `∂_v : Kₙᴹᵂ(F) → K_{n−1}ᴹᵂ(κ(v), m_v/m_v²)`,
+`∂_v(α) := ∂_v^π(α) ⊗ π̄`, and prove that it does not depend on `π` (Morel, Remark 2.21, p. 71).
+Déglise twists by the normal line `ω_v = (m_v/m_v²)^∨` with `π̄^∨` instead (Déglise, Theorem 2.5.2,
+Definition 2.5.3); prove that the two agree under §2.1.2.
+
+*Proof route.* `∂_v^{uπ}(α) ⊗ ūπ̄ = ⟨ū⟩∂_v^{uπ}(α) ⊗ π̄ = ∂_v^π(α) ⊗ π̄` by §2.1.1 and §2.3.1.
+
+*Needs:* §2.1.1, §2.1.2, §2.3.1.
 
 ### 2.4 Unramified Milnor–Witt K-theory of a discrete valuation ring
 
-`Kₙᴹᵂ(O_v) := ker ∂_v`, generated as a ring by `η` and the `[u]`, `u ∈ O_vˣ` (Morel, Theorem 2.22
-(locator not yet checked)). *Needs:* §2.2.
+**2.4.1.** Define `K_*ᴹᵂ(O_v) := ker ∂_v^π ⊂ K_*ᴹᵂ(F)` (independent of `π` by §2.3.1; Morel, p. 71).
+Prove: it is the subring generated by `η` and the `[u]`, `u ∈ O_vˣ`; as a group, `Kₙᴹᵂ(O_v)` is
+generated by the `[u₁]⋯[uₙ]` for `n ≥ 1` and by the `η^{−n}⟨u⟩` for `n ≤ 0`, with `uᵢ, u ∈ O_vˣ`; and
+`∂_v^π` induces an isomorphism `K_*ᴹᵂ(F)/K_*ᴹᵂ(O_v) ≅ K_{*−1}ᴹᵂ(κ(v))` with inverse induced by
+`ᾱ ↦ [π]α̃` for a lift `α̃` (Morel, Theorem 2.22 with its proof, pp. 72–73, where the section is
+written `α ↦ α.[π]` through the module structure below).
+
+*Proof route.* Morel's, after Bass and Tate: let `A_*` be the subring generated by `η` and the
+`[u]`. The quotient `Q_* = K_*ᴹᵂ(F)/A_*` is a `K_*ᴹᵂ(κ(v))`-module, `[ā]` acting by multiplication
+with any lift; independence of the lift reduces to `[1 − πⁿw][π] ∈ A_*`, proved from the Steinberg
+relation for `n = 1` and by `1 − πⁿw = (1 − π)(1 − πw')` for `n ≥ 2`. Then `ᾱ ↦ [π]α̃` is onto
+`Q_*` and a section of `∂_v^π`.
+
+*Needs:* §2.2.2, §2.3.1, §1.2.2.
 
 ### 2.5 Residues on the Witt ring
 
-Under §1.6.2 the twisted residue of §2.3 in degrees `≤ 0` is the second residue
-`W(F) → W(κ(v); m_v/m_v²)` of symmetric bilinear forms, `∂⟨πu⟩ = ⟨ū⟩`, `∂⟨u⟩ = 0`, and under §1.8.1
-it is compatible with `Valuation.milnorResidue` and with the residue on `Iⁿ`. *Needs:* §2.3, §1.6,
-§1.8; `GeometryOfNumbersAndQuadraticArithmeticPartII` §0.3.
+**2.5.1.** Prove: under `W(F) ≅ K_{−1}ᴹᵂ(F)`, `w ↦ ηw`, of §1.6.2, the residue `∂_v^π` in degree `−1`
+is the second residue homomorphism `∂^π : W(F) → W(κ(v))`, `⟨πⁱu⟩ ↦ ⟨ū⟩` for `i` odd and `↦ 0` for `i`
+even (Milnor–Husemoller, Lemma IV.1.2, p. 85, the case `k = 1`; Déglise, Example 2.5.7); in degree
+`0` it is `GW(F) → W(κ(v))`, `⟨πᵐu⟩ ↦ m_ε⟨ū⟩` (Déglise, Example 2.5.7). Its twisted form §2.3.2 is
+the canonical second residue `W(F) → W(κ(v), m_v/m_v²)`.
+
+*Proof route.* `η⟨πu⟩ = ⟨u⟩η⟨π⟩` and `∂_v^π(η⟨π⟩) = η∂_v^π(1 + η[π]) = η²`, so §2.2.3 (3) gives
+`∂_v^π(η⟨πu⟩) = η²⟨ū⟩`; for even `i`, `⟨πⁱu⟩ = ⟨u⟩` and `∂_v^π(η⟨u⟩) = 0`.
+
+*Needs:* §1.6.2, §2.2.3, §2.3.2; `GeometryOfNumbersAndQuadraticArithmeticPartII` §0.3 (the
+second residue at a prime of a Dedekind domain, of which this is the local case).
 
 ### Examples
 
-*(Skeleton: written with the layer.)*
+- For `F = κ((t))` and `π = t`: `∂^t([t]) = 1`, `∂^t([−t]) = ⟨−1⟩`, `∂^t([ut]) = ⟨u⟩` for
+  `u ∈ κˣ`, and `∂^t([t][t]) = ∂^t([t][−1]) = [−1]`.
+- For `F = ℚ` and the `p`-adic valuation: `∂^p(η⟨p⟩) = η²`, which is `⟨1⟩ ∈ W(𝔽_p)` under
+  §1.6.2, and `∂^p(η⟨u⟩) = 0` for a `p`-adic unit `u`.
+
+**Checks.**
+
+- `toMilnorK (∂_v^π [uπ]) = toMilnorK ⟨ū⟩ = 1`, the order of `uπ`, as `Valuation.milnorResidue_ofUnit`
+  says (§2.2.4 with `n = 1`).
+- `∂_v^π(h) = 0` and `∂_v^π(η[π]) = η`, so `∂_v^π(⟨π⟩) = η`.
+- `∂_v^{−π}([−π]) = 1` and `∂_v^π([−π]) = ⟨−1⟩`, as §2.3.1 with `u = −1` requires.
+- `[π][π] = [−1][π]` (§1.1.3) has residue `[−1]` by §2.2.2 and `ε[−1]` by §2.2.3 (2); the two agree
+  because `⟨−1⟩[−1] = −[−1]` (MW2 for `(−1)(−1) = 1`).
 
 ### Dependencies
 
-*(Skeleton: written with the layer.)*
+Layer 2 needs §§1.1–1.3 and §1.6.2, Mathlib's valuations and discrete valuation rings, Tau Ceti's
+`Valuation.milnorResidue` and `Valuation.milnorSpecialization` for the comparison §2.2.4, and
+`GeometryOfNumbersAndQuadraticArithmeticPartII` §0.3 for §2.5.
 
 ## Layer 3: The affine line
 
 ### 3.1 Morel's exact sequence for `F(T)`
 
-`0 → Kₙᴹᵂ(F) → Kₙᴹᵂ(F(T)) → ⊕_P K_{n−1}ᴹᵂ(F[T]/P) → 0`, split, `P` running over monic irreducible
-polynomials, the residues taken with the uniformizer `P` (Morel, Theorem 2.24 and Lemma 2.25
-(locator not yet checked); Déglise, Theorem 3.2.1). *Needs:* §2.2; `K2SymbolsBrauer`
-§10.5; Tau Ceti `TauCeti.MilnorK.bassTateEquiv`, `TauCeti.MilnorK.ratFuncTotalResidue`.
+**3.1.1.** Prove: for every field `F`, the sequence of `K_*ᴹᵂ(F)`-modules
+
+`0 → Kₙᴹᵂ(F) → Kₙᴹᵂ(F(T)) → ⊕_P K_{n−1}ᴹᵂ(F[T]/P) → 0`,
+
+`P` running over the monic irreducible polynomials and the second map being `Σ_P ∂_P^P`, the residues
+at the `P`-adic valuations with uniformizer `P`, is split exact; a retraction of the first map is
+`α ↦ ∂_{(T)}^T([T]α)` (Morel, Theorem 2.24 with its proof, pp. 73–76; Déglise, Theorem 3.2.1).
+
+*Proof route.* Morel's, after Milnor's for Milnor K-theory. Filter `K_*ᴹᵂ(F(T))` by the subrings
+`L_d` generated by `η` and the `[P]` with `deg P ≤ d`; `L_0 = K_*ᴹᵂ(F)`. Morel, Lemma 2.25, p. 74: for
+`n ≥ 1`, `L_d` is generated modulo `L_{d−1}` by the `η^m[a₁]⋯[a_{n+m}]` with `deg a₁ = d` and
+`deg aᵢ < d` for `i ≥ 2`; and `[P][G₁⋯G_i] = [P][G]` modulo `L_{d−1}`, `G` the remainder of `G₁⋯G_i`
+modulo `P`. This gives a surjection `⊕_{deg P = d} K_{*−1}ᴹᵂ(F[T]/P) → L_d/L_{d−1}` whose
+composite with the residues is the identity, and induction on `d` concludes. In Tau Ceti the Milnor K-theory case
+is `TauCeti.MilnorK.bassTateEquiv`, with total residue `TauCeti.MilnorK.ratFuncTotalResidue`.
+
+*Needs:* §2.2.2, §2.2.3, §1.2.2; `K2SymbolsBrauer` §10.5; Tau Ceti `TauCeti.MilnorK.bassTateEquiv`,
+`TauCeti.MilnorK.ratFuncTotalResidue` (for comparison).
+
+**3.1.2.** Prove: `toMilnorK` maps the sequence of §3.1.1 onto Milnor's split exact sequence for
+`K_*ᴹ(F(T))`, up to the signs of §2.2.4 on each residue.
+
+*Proof route.* §2.2.4 on each summand, and §1.3.1.
+
+*Needs:* §2.2.4, §3.1.1; Tau Ceti `TauCeti.MilnorK.ratFuncTotalResidue`.
 
 ### 3.2 The residue at infinity
 
-The residue at `∞` with the uniformizer `−1/T`, and its twisted form with values in
-`K_{n−1}ᴹᵂ(F, ω_F)`; the sum of all twisted residues of an element of `Kₙᴹᵂ(F(T))` vanishes once the
-transfers of Layer 4 are applied to the finite residues (Morel, §2.2 and §4.2 (locator not yet
-checked); Déglise, Corollary 5.2.9). *Needs:* §3.1; Tau Ceti `TauCeti.MilnorK.ratFuncInftyResidue`.
+*(Stub: named, not written out.)* The residue at `∞` with the uniformizer `−1/T`, and its twisted
+form with values in `K_{n−1}ᴹᵂ(F, ω_F)`; the sum of all twisted residues of an element of
+`Kₙᴹᵂ(F(T))` vanishes once the transfers of Layer 4 are applied to the finite residues (Morel, §2.2
+and §4.2 (locator not yet checked); Déglise, Corollary 5.2.9 (locator not yet checked)). *Needs:*
+§3.1; Tau Ceti `TauCeti.MilnorK.ratFuncInftyResidue`.
 
 ### 3.3 The negative degrees
 
-In degrees `< 0` the sequence of §3.1 is the exact sequence of Witt groups of `F(T)` (Morel,
-Remark 2.26 (locator not yet checked)). *Needs:* §3.1, §1.6.
+**3.3.1.** Prove: for `n < 0`, under §1.6.2 the sequence of §3.1.1 is the split exact sequence of
+Witt groups `0 → W(F) → W(F(T)) → ⊕_P W(F[T]/P) → 0` whose second map is the sum of the second
+residue homomorphisms of §2.5.1 (Morel, Remark 2.26, p. 76, which identifies it with Milnor's
+exact sequence, Milnor 1970, Theorem 5.3 (unread)).
+
+*Proof route.* §3.1.1 in degree `n`, §1.6.2 on each term, and §2.5.1 on each residue.
+
+*Needs:* §1.6.2, §2.5.1, §3.1.1.
 
 ### Examples
 
-*(Skeleton: written with the layer.)*
+- `[T − a]` for `a ∈ F` has residue `1` at `P = T − a` and `0` at the other monic irreducibles; its
+  image under the retraction of §3.1.1 is `∂_{(T)}^T([T][T − a])`, which is `[−a]` for `a ≠ 0` and
+  `[−1]` for `a = 0` (by `[T][T] = [T][−1]`).
+- Over `F = ℝ`, the degree `−1` part of §3.1.1 is `W(ℝ(T)) ≅ ℤ ⊕ ⊕_{a∈ℝ} ℤ ⊕ ⊕_{P quadratic} ℤ/2`,
+  since `W(ℂ) = ℤ/2`.
+
+**Checks.**
+
+- `toMilnorK` of the sequence of §3.1.1 in degree `1` is `0 → Fˣ → F(T)ˣ → ⊕_P ℤ → 0` with the
+  orders at `P`, by §2.2.4 with `n = 1`.
 
 ### Dependencies
 
-*(Skeleton: written with the layer.)*
+Layer 3 needs Layer 2 (§§2.2, 2.5), §1.6.2, `K2SymbolsBrauer` §10.5 and, for comparison, Tau
+Ceti's Bass–Tate sequence.
 
 ## Layer 4: Transfers
+
+*(Stub layer: its sections are named with their* Needs *lines and are not written out; their
+locators are not yet checked.)*
 
 ### 4.1 Geometric transfers for monogenic extensions
 
@@ -525,11 +683,11 @@ Tau Ceti `TauCeti.MilnorK` Weil reciprocity.
 
 ### Examples
 
-*(Skeleton: written with the layer.)*
+*(Stub: written with the layer.)*
 
 ### Dependencies
 
-*(Skeleton: written with the layer.)*
+*(Stub: written with the layer.)*
 
 ## Downstream consumers
 
