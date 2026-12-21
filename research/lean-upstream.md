@@ -3,7 +3,7 @@
 **Status (2026-12-16): prepared only.** No fork, no branch elsewhere, no pull request and no issue; Konrad decides about each
 step outside of this repository. The files are package K8 of `lean-next-steps.md` §2; the review behind them is
 `lean-refactoring.md` §6. How TauCeti takes work, and what that means for the files below, is the next section (2026-12-21);
-it changes the plan: a ready file alone is not something TauCeti accepts.
+it changes the plan: a ready file alone is not something TauCeti accepts. The plan of work is `tauceti-plan.md`.
 
 ## How TauCeti takes work (read 2026-12-21)
 

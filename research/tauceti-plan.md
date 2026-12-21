@@ -1,0 +1,160 @@
+# Bringing the Lean work to TauCeti: plan
+
+**Status (2026-12-21): proposed, nothing decided.** Nothing has been opened, claimed or posted outside this repository; each
+step outside it needs Konrad's word. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
+("How TauCeti takes work"). This note is the plan of work. It rests on two local reports of 2026-12-21, kept in the session
+notes and not in the repository: a match of our files against TauCeti's roadmap targets, and a design of new roadmaps for
+motivic and `C₂`-equivariant homotopy theory (745 lines; its theorem locators are from memory and unchecked).
+
+## 1. The idea in short
+
+Two tracks, and one preparation that serves both.
+
+- **Track T, pull requests against existing roadmap targets.** The classical side: Freudenthal's theorem for spheres, the
+  homotopy of `SO(n)` in low degrees, some algebraic topology. Code is written on TauCeti `main` from our proofs, one small
+  pull request at a time.
+- **Track R, new roadmaps.** The motivic and the `C₂`-equivariant side have no roadmap. A merged roadmap is the larger lever:
+  TauCeti's automated workers implement the targets of merged roadmaps, so the code need not all come from us.
+- **Preparation P in our repository.** Changes that make the files portable and that the atlas wants anyway. Where a change
+  makes the atlas worse, it is not made here, only in the TauCeti copy.
+
+After a piece lands in TauCeti, the atlas moves its pin forward and deletes its own copy (keeping a deprecated alias here if
+needed; TauCeti itself allows none).
+
+## 2. Preparation in our repository (P)
+
+| Package | What | Why |
+|---|---|---|
+| P1 | Move the pin to TauCeti `main` of the day (and mathlib with it); replace our duplicates of what TauCeti has gained since 2026-12-17: `BoundaryLift` by `fibrationBoundary`, the `U`/`SU` `FirstColumn` files and `OrbitFiberSequence` by the new Stiefel and sphere-bundle files | every port starts from TauCeti `main`; a stale pin makes every search for duplicates wrong |
+| P2 | Convert the remaining files to modules, bottom up from `FibreHomology` (decision 2 of the superstructure; S0 recommends it) | TauCeti's files are modules; the Freudenthal port needs `FibreHomology` as a module anyway |
+| P3 | General declarations into library namespaces, out of `AtlasOfSpheres` (decision 1, already taken); no atlas names in candidate files; TauCeti's file header instead of our "written by Claude" line in the TauCeti copy | the reviews' placement and naming rubrics |
+| P4 | Adopt TauCeti's convention for the Kan/cubical comparison (`AlgebraicTopology` 8.2 pins the opposite group), and retire or reword `SingularSetReverse` | a conflicting convention is a blocking review finding |
+| P5 | Make the hard theorems hidden in our definitions explicit statements (open, if not provable now): our `π_{a,b}` equal to Morel's sheaf needs our fibrant replacement to be a motivic one; our `SH(S)` and `SH(C₂)` equal to the standard homotopy categories; `η` equal to the Hopf map; `GW` in characteristic 2; the topological and the presheaf model of `C₂`-spaces (Elmendorf); the stable `C₂` realization induced by a functor; the existence of the completions | honest for the atlas (the "say at once when a definition contains a hard theorem" rule); each one becomes a target in Track R |
+| P6 | Run TauCeti's quality pass (Q1 duplicates, Q3 every hypothesis needed, Q5 proofs of at most 50 lines) over the candidate files | only 3 of about 1,320 candidate declarations have proofs over 50 lines (`HopfBundle.chart`, two in `EtaleCoordinates`), so this is small |
+
+P1 touches every lane and is the first step; P2 continues lane U's spike. P3–P6 go with the files as they are ported.
+
+## 3. Track T: pull requests against existing targets
+
+Ranked by cost and risk. The first four add API to TauCeti's own definitions and need no roadmap (`Roadmap: none`); they are
+the pilots that teach us the review loop.
+
+| # | Pull request | Target | Size |
+|---|---|---|---|
+| T1 | the unit of `π (n + 1)` of a Kan complex is the constant simplex (`KanComplex/GroupOne.lean`) | none | ~40 lines |
+| T2 | `HomotopyGroup.congrEquiv` is functorial (identity, composition, inverse) | none | small |
+| T3 | naturality of the connecting map of a Kan fibration (`KanComplex/HomotopySequence.lean` has `δ` without it) | none | small |
+| T4 | the convergence after a shift of the filtration, beside `Convergence/Reindex.lean`; then `TwoRowsApart` as the generalisation of `TwoRows` | none (context: `SpectralSequencesAndConvergence` 4.2) | small each |
+| T5 | connectivity of the block embeddings `U(n) → U(n+1)`, `SU(n) → SU(n+1)` | prerequisite of `TopologicalKTheory` T1.5a and `HomotopySpheres` 4A.1; the one gap TauCeti's Stiefel work leaves | medium |
+| T6 | **Freudenthal's theorem for spheres**: the suspension `πₙ₊ₖ(Sⁿ) → πₙ₊ₖ₊₁(Sⁿ⁺¹)` bijective for `k ≤ n − 2`, onto at the edge, and the stabilization into `πˢₖ` (our `bijective_sphereSuspensionHom`, `surjective_sphereSuspensionHom`, `bijective_stableStemι`) | `HomotopySpheres` 3A.4, statement for statement on TauCeti's own `sphereSuspensionHom` and `stableStem`; the roadmap names a Morse-theoretic route, ours goes through the homology of `ΩSⁿ⁺¹` | ~900 lines in three pull requests in sequence (`ConnectedMapHomology`, `FibreHomology`, `Freudenthal`) |
+| T7 | `π₂(SO(n)) = 0`, `π₃(SO(n)) ≅ ℤ` | `HomotopySpheres` 4B.8 (our route: `Spin(5) ≅ Sp(2)`, not Bott) | medium |
+| T8 | the connectivity input of `AlgebraicTopology` 8.5 (`isNConnected_succ`); our `ConnectedCW` against the newer `CWApproximation/Delayed.lean` of 4.10, which has the stages but not the colimit | `AlgebraicTopology` 8.5, 4.10 | medium; coordinate with the author of `Delayed.lean` |
+
+**Later, and blocked on others.** The first and second stems (`HomotopySpheres` 9.1) rest on 3B (James) and 3C (EHP, Hopf
+invariants, with `η` named as generator), which nobody has built; our J files (4C.1, 4C.2) wait for a topological stable
+`SO` (4A.1). The general Freudenthal of `GeneralizedCohomology` G2.5 (for `(k−1)`-connected CW spaces) needs homotopy
+excision, which we do not have; ours is its case of spheres. Low homotopy of `SU(n)`, `Sp(n)`, `G₂` has no target.
+
+**How one pull request goes.** In a separate checkout of TauCeti `main` on the larger disk (TauCeti about 1.5 GB plus the
+mathlib cache), never in `lean/.lake`. Search for duplicates on `main` and in the open pull requests; write to TauCeti's
+rules; for new mathematics Konrad files the Intention issue first; the description has the `Roadmap:` line, the target
+marker, the quality pass, the models used and this repository as the source; then the AI reviews until all rubrics are
+green. One lane does this, one pull request at a time (no stacked pull requests are allowed). Konrad's word before each
+pull request is opened.
+
+**Before T6:** ask on Zulip whether a target may be met by another route than the roadmap names (question 1 of the drafted
+post); if not, T6 waits or becomes a roadmap change ("Changing a section" with a fingerprint entry).
+
+## 4. Track R: new roadmaps
+
+### 4.1 Structure
+
+TauCeti's "no gaps" rule forces the missing middle layer into the plan, and "clear boundaries" decides where each piece
+goes. Five pieces, not one roadmap:
+
+| Piece | Roadmap | Contents | Our material |
+|---|---|---|---|
+| A | `ModelCategoryTheory/BousfieldLocalization` (a new member of an existing family, already named there as a consumer) | left Bousfield localization of left proper combinatorial simplicial model categories; Bousfield–Friedlander | none |
+| B | `LocalHomotopyTheory` | simplicial presheaves on a site: Jardine's local model structures, hypercover descent (Dugger–Hollander–Isaksen), cd-structures and the Brown–Gersten criterion, localization at a set of maps, symmetric `T`-spectra (Hovey, Jardine) with the comparison to sequential spectra | our `Presheaf/` frame (as the explicit fibrant replacement), `SequentialSpectrum*` (the comparison section) |
+| C | `MilnorWittKTheory` | the presentation, `K^MW_0 ≅ GW`, `K^MW_{<0} ≅ W`, the fibre square with `K^M` and `Iⁿ`, residues, Morel's exact sequence for `F(t)`, transfers | `MilnorWitt/`, `Morel/` in large part |
+| D | `MotivicHomotopyTheory` and `MotivicHomotopyTheoryPartII` | I: `Sm/S`, the motivic model structure and `H(S)`, the spheres `S^{p,q}`, gluing and homotopy purity, Morel's strictly `𝔸¹`-invariant sheaves, unstable connectivity, `π_{n−1}(𝔸ⁿ∖0) ≅ K^MW_n`. II: `SH(S)`, `η` and the relations of `K^MW`, stable connectivity and the homotopy t-structure, Morel's `π_{n,n}(𝟙_k) ≅ K^MW_{−n}(k)`, the complex, real and `C₂`-Betti realizations | `Motivic/`, `Stable/Motivic/`, `Realization/` in part |
+| E | `EquivariantHomotopyTheory` (finite `G`) | Burnside ring and marks, Mackey functors, Elmendorf, `G`-CW complexes and the equivariant Whitehead theorem, representation spheres and equivariant Freudenthal, genuine `G`-spectra, fixed and geometric fixed points, isotropy separation, tom Dieck splitting, `π₀^G(𝕊) ≅ A(G)`, a comparison with orthogonal `G`-spectra | `Equivariant/`, `Stable/C2/` in part (for `C₂` only) |
+
+Frontier computations (the motivic and the `C₂` stems) stay in the atlas.
+
+What TauCeti `main` already has at the bottom: the Nisnevich site and distinguished squares, Milnor K-theory with residues,
+Bass–Tate and transfers, Grothendieck–Witt and Witt rings with Pfister forms, carriers of symmetric spectra. What is
+missing in the middle: a model structure on simplicial sets in code, Bousfield localization, simplicial presheaves, the
+Burnside ring, Mackey functors, `G`-CW complexes, the orbit category of a group.
+
+### 4.2 To settle before anything is filed
+
+1. `SchemeKTheoryOperations` builds the pointed `𝔸¹`-homotopy category for regular `S` as "named preliminary targets"
+   (around its §6.9): D would own the homotopy theory and that roadmap would cite it, in the same pull request as D Part I.
+2. `RefinedTraceMethods` §2.11 owns orthogonal and genuine equivariant spectra and `π₀ = A(G)`: E would own the
+   model-categorical theory and the comparison, §2.11 would cite it. Coordinate with its author.
+3. Gabber's presentation lemma has no owner: a section of `SchemeAndStackFoundations`, or D.
+4. The model of genuine `G`-spectra: symmetric `S^ρ`-spectra on the orbit category (one instance of B, shared with the
+   motivic side) against orthogonal `G`-spectra (the literature's model). An expert should decide.
+5. Characteristic 2 in C and D (include it, or a stated hypothesis), and the generality of the base in D (Noetherian of finite
+   Krull dimension; perfect fields for Morel's theorems).
+6. Names: `MilnorWittK` beside TauCeti's `MilnorK`; our `Action.OrbitCategory` collides with TauCeti's
+   `CategoryTheory.Shift.OrbitCategory`.
+
+### 4.3 What changes in our design
+
+Our homotopy theory is built without model structures: a set of generating maps, a fibrant replacement by the small object
+argument, and `SH` as a localization of a stable frame. TauCeti fixes model structures (`HomotopicalAlgebra.ModelCategory`)
+and homotopy categories as localizations (`Functor.IsLocalization`). So in the roadmaps `H(S)`, `SH(S)`, `SH(C₂)` are defined
+from model structures, and our constructions become theorems that compute them. Our spectra are sequential; the roadmaps need
+symmetric `T`-spectra (smash products, ring maps, `η` as multiplication), with ours in the comparison section. Our two models
+of `C₂`-spaces need Elmendorf between them. Whether the atlas itself follows (decision R5 below) is open; the roadmaps do not
+depend on it.
+
+### 4.4 How one roadmap is written
+
+1. Survey of suppliers on TauCeti `main` and mathlib, and of the neighbouring roadmaps.
+2. The README in TauCeti's layout (Summary, Conventions, Layers with numbered sections and `*Needs:*` lines, Examples,
+   Dependencies, Downstream consumers, Scope and ownership, Exact supplier contracts, References, a secondary Provenance
+   section that cites this repository).
+3. `Suggested.lean` with the signatures, compiled against TauCeti `main` by us before the pull request.
+4. Every locator read at the source, as for `citation_checked` in the atlas (`docs/VERIFICATION.md`); the library copies
+   serve.
+5. Review rounds by Claude against TauCeti's rules; then Konrad reads it and opens the pull request; a mathematician named
+   as reviewer if possible.
+
+### 4.5 Order and size
+
+1. The Zulip message (drafted; Konrad's).
+2. **C first** (Milnor–Witt K-theory): pure algebra, the smallest gap to TauCeti's bottom layer, our files cover much of
+   it, no ownership conflict. It is the pilot roadmap.
+3. B, with A in the same pull request if the `ModelCategoryTheory` author agrees.
+4. E and D Part I, in parallel.
+5. D Part II last (its `C₂` realization needs E).
+
+Writing all five: about 25 to 40 Claude sessions, and months of review on their side. Implementing them in TauCeti is
+roughly 110,000 to 220,000 lines, most of it not ours to write once the roadmaps are merged; Morel's theory is the largest
+and riskiest block.
+
+## 5. Waves (proposed)
+
+| Wave | Track T | Track R | P |
+|---|---|---|---|
+| U0 | | Zulip message (Konrad) | P1 pin bump (one lane) |
+| U1 | T1–T3, one lane, in sequence | C drafted (one lane) | P2 modules (lane U) |
+| U2 | T4, T5; T6 if the route is accepted | C opened (Konrad); B (+A) drafted | P5 |
+| U3 | T7, T8 | E and D Part I drafted | |
+| U4 | | D Part II drafted | |
+
+Each wave ends at a pause point, as the Lean track does now.
+
+## 6. Decisions for Konrad
+
+1. Send the Zulip message (as drafted, or changed).
+2. P1 now: move the pin to TauCeti `main` (it changes the base of every lane).
+3. A pilot pull request (T1) written by a lane and opened from your account, with your word before it is opened.
+4. The first roadmap: C (Milnor–Witt K-theory), as proposed, or B.
+5. Whether the atlas's own foundations move toward model structures and symmetric spectra, or stay as frames with the
+   comparison as a theorem.
+6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps.
+7. How many sessions to spend per wave.
