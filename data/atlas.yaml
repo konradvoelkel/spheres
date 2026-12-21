@@ -12795,6 +12795,56 @@ families:
       note: >-
         Read on the page images of pp. 216–218, with the correction of two misprints. The cases $n=1$ ($\mathbb{Z}/12=\pi_6(S^3)$) and $n=2$ ($\mathbb{Z}/120$, Mimura–Toda 1964) agree.
     added: '2026-12-17'
+  - id: abh_s2_first_stem_char0
+    atlas: motivic_unstable
+    title: First stem of $S^{2+d,d}$, char. $0$
+    params: [d, r]
+    where: d >= 4 and r >= 0 and r >= d - 3 and r <= d + 2
+    target: {p: 2 + d, q: d}
+    source: {a: 3 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '?\mathbin{.}\KM_{@{d+2-r}}/24\mathbin{.}\GWsh^{@{d-r}}_{@{d+1-r}}'
+      plain: '? . K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}'
+      bounds:
+        surjects_onto: ['\pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})']
+        note: >-
+          the kernel is the cokernel of a map from $\pi_{@{6+r},@{r}}(S^{@{4+d},@{d}})$ to $\KMW_{@{2*d-r}}/h$ for $d$ odd and to
+          $\KMW_{@{2*d-r}}$ for $d$ even (`abh_s2_first_stem_odd`, `abh_s2_first_stem_even`)
+    statement: >-
+      Over a field of characteristic $0$, for $d\geq4$ and $d-3\leq r\leq d+2$, the first stem of $S^{2+d,d}$ is an
+      extension of $\KM_{d+2-r}/24\mathbin{.}\GWsh^{d-r}_{d+1-r}$ by a subsheaf the atlas does not determine. The map
+      $\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})$ is onto with kernel the cokernel of a map to $\KMW_{2d-r}/h$ ($d$ odd)
+      or $\KMW_{2d-r}$ ($d$ even) (Asok–Bachmann–Hopkins, Theorem 7.2.2(2), with its proof for $d$ even: `abh_s2_first_stem_odd`,
+      `abh_s2_first_stem_even`), and the quotient is the first stem of $S^{3+d,d}$ (Theorem 7.2.2(3), `abh_first_stem_s3`).
+      For $d=2,3$ the quotient is not entered (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`).
+    sketch: >-
+      The simplicial EHP sequence for $S^{2+d,d}$ (Asok–Wickelgren–Williams, Theorem 3.2.1) and its $d_1$-differential
+      (their Theorem 4.4.1), then Theorem 7.2.2(3) for the quotient.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+      - {id: p1_freudenthal, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(2) (v3, p. 70)', note: 'perfect k, d ≥ 1: 0 → coker(π_{6+r,r}(S^{4+d,d}) → K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}) → π_{3+r,r}(S^{2+d,d}) → π_{4+r,r}(S^{3+d,d}) → 0'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'char 0, d ≥ 2: 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, surjective for r ≥ d − 3'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.2.2 and Remark 7.2.3 (v3, p. 71)', note: 'the d_1-differential is 0 for d even and multiplication by h for d odd'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-07'
+      note: >-
+        Theorem 7.2.2(2), (3) and the proof read on the rendered pp. 70–71 of v3 (2026-12-07, claude-opus; again on
+        2026-12-21, claude-opus-5-5, at 130 dpi). Combining (2) with (3), the range of $d$ and $r$ (that of
+        `abh_first_stem_s3`) and the undetermined subsheaf are the atlas's.
+    added: '2026-12-21'
+
+# ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Fasel's e-mails, Dissent
+# abh_2023_thm_7_2_2_part_3_small_d); the d-even kernel follows the erratum abh_2023_thm_7_2_2_part_2_even_d. Applied. ----
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

@@ -40,6 +40,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   223 cells), Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$, and Mimura's $p$-components are read for the
   Lean statement of $G_2\subset\operatorname{Spin}(7)$. The archived Lean lanes' hand-overs are in `research/lane-handovers.md`; the
   work for cloud sessions is in `research/cloud-work-packages.md`.
+- The literature campaign has no paper left for a verifier: Asok–Bachmann–Hopkins' Theorem 7.2.2 gives the first stem of $S^{2+d,d}$ in
+  characteristic $0$ as an extension of a known sheaf by an unknown one (`abh_s2_first_stem_char0`, $d\geq4$, 24 cells); Oguchi 1964's
+  relations among Toda's generators wait for the unstable elements (W9).
 - Read against Google's Modern Web Guidance: text follows the browser's font size; copy buttons keep their names and say
   "Copied" beside them; breadcrumbs are a labelled list; the browser bar follows a chosen dark or light mode; the grid map's
   name no longer carries its instructions; the contribute form ties its hints to their fields; "Open all" says one thing and

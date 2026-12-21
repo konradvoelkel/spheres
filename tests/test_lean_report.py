@@ -171,10 +171,12 @@ def test_skips_carry_a_category() -> None:
     }
     assert "pi1_s1_gm_open" not in sk
     # an open value with a bound has a statement to get: its bound. One bound is not a term the generator reads
-    # (Z/2^{ν_2(q^{m+1}-1)}, q the order of the residue field of a p-adic field)
+    # (Z/2^{ν_2(q^{m+1}-1)}, q the order of the residue field of a p-adic field), and one value is an extension of a
+    # known sheaf by an unknown one (?.A.B, Asok–Bachmann–Hopkins 7.2.2 in characteristic 0, 2026-12-21)
     assert sk["ormsby_padic_hz_quotient"]["category"] == "bound"
-    assert [s["key"] for s in REP["skipped"] if s["category"] == "bound"] == [
-        "ormsby_padic_hz_quotient"
+    assert sorted(s["key"] for s in REP["skipped"] if s["category"] == "bound") == [
+        "abh_s2_first_stem_char0",
+        "ormsby_padic_hz_quotient",
     ]
     # a map rule after 2-completion is localized (SPEC §13.19); one after (2, η)-completion is
     # still a qualifier in words

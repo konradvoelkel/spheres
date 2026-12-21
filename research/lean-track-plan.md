@@ -193,7 +193,7 @@ may fail).
 | **all** | **3,457** | **157** |
 <!-- numbers:lean-by-atlas:end -->
 
-<!--n:lean.missing-->28<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
+<!--n:lean.missing-->29<!--/n--> items have no statement, and <!--n:lean.open-->5<!--/n--> values are open, with nothing to state (the table and these numbers are written by
 `scripts/status_numbers.py`). What the ten milestones showed stays true: the cheap layer is used up (since the first stem every proof cost a file
 or more for one to four statements), and about 2,900 of the <!--n:lean.unproved-->3,300<!--/n--> unproved statements are out of reach of any plan of this size (table cells from
 the third stem on, the classical groups above degree 6, the exceptional groups, the motivic values on Morel's theorems). For them

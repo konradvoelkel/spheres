@@ -160,6 +160,10 @@ Sizes as in the Lean track: S one or two files, M several files and some hundred
 | W9 | Elements over ℂ (stems 0–20) and in the unstable stems (Toda), with the maps on elements | L | W2 | complex realization sends each element over ℂ where a source says |
 | W10 | Elements of the stems 21–90 (Isaksen–Wang–Xu), hidden extensions | L | W2, W3 | the stems to 90 list their generators |
 
+For W9: Oguchi 1964 (`Oguchi1964`, cited for the unitary groups), §2 and Table I, proves relations among Toda's 2-primary
+generators of $\pi_{n+k}(S^n)$, $10\leq k\leq19$, that are not in Toda's book; a campaign reading (2026-12-09) transcribed them
+from the page images, and a verifier rereads the decorations of the Greek letters in (2.17) and (2.20) before entering any.
+
 W1, W4 and the reading for W5 and W7 are independent and can start together. W2 is the slice that shows researchers what the widening is for;
 W3 then makes the Ext layer visible.
 

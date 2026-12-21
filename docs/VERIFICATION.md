@@ -4775,3 +4775,11 @@ than as `unclear`. No value enters.
   page images: $\pi_i(X:p)$ is a free subgroup of index prime to $p$ plus the $p$-primary component; the isomorphism of Proposition 9.1 comes from
   Corollary 4.5 (p. 151) as a $\mathcal{C}_p$-isomorphism. No change of value; `g2_spin7_injective_at_2` notes it, for its Lean statement
   (`research/interim-plan.md` §9, I1.2).
+
+## Log, 2026-12-21 (Claude, the campaign's last Asok–Bachmann–Hopkins draft)
+
+Asok–Bachmann–Hopkins, arXiv:2306.04631v3 (SHA-256 `d4bd95572c7e2c35`), Theorem 7.2.2(2), (3) on p. 70 and its proof on p. 71, read on the
+page images at 130 dpi: `abh_s2_first_stem_char0`, the first stem of $S^{2+d,d}$ in characteristic $0$ as an extension of
+$\KM_{d+2-r}/24\mathbin{.}\GWsh^{d-r}_{d+1-r}$ by an undetermined subsheaf. The verifier's draft of 2026-12-07 had $d\geq2$; it is entered for
+$d\geq4$, the range of `abh_first_stem_s3` since Fasel's e-mails, and the kernel for $d$ even follows the erratum
+`abh_2023_thm_7_2_2_part_2_even_d`. 24 cells.
