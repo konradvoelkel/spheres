@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantCompression
-import AtlasOfSpheres.Theory.Equivariant.SphereLoopMap
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantCompression
+public import AtlasOfSpheres.Theory.Equivariant.SphereLoopMap
 
 /-!
 # Loops of a `C₂`-space as a `C₂`-space
@@ -13,6 +15,8 @@ are the generalized loops of the based `C₂`-maps `S^{bσ} → X'` (`signLoopsH
 map `X → Ωᴷ X'` of `C₂`-spaces induces a map `Map_*(S^{bσ}, X)^{C₂} → Ωᴷ Map_*(S^{bσ}, X')^{C₂}`,
 to which `EquivariantCompression.lean` applies.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy

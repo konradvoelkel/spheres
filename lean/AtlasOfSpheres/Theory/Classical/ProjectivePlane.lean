@@ -1,10 +1,12 @@
-import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Basic
-import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Inclusion
-import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Coefficients
-import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
-import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact
-import TauCeti.AlgebraicTopology.Sphere.PointedMap
-import TauCeti.Topology.CWComplex.Classical.Extension
+module
+
+public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Cohomology.Basic
+public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Inclusion
+public import TauCeti.AlgebraicTopology.Cohomology.CompactSupport.Duality.Coefficients
+public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
+public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact
+public import TauCeti.AlgebraicTopology.Sphere.PointedMap
+public import TauCeti.Topology.CWComplex.Classical.Extension
 
 /-!
 # The square on the complex projective plane
@@ -14,6 +16,8 @@ of `H²(CP²; k)`, `k` a field, is nonzero (Poincaré duality). So a class `x �
 `x ⌣ x = 0` restricts to zero on every `CP¹ → X`
 (`AtlasOfSpheres.ProjectivePlane.map_eq_zero_of_singularCup_self_eq_zero`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

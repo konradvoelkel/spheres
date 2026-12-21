@@ -1,11 +1,13 @@
-import AtlasOfSpheres.Theory.Foundations.FibreHomology
-import AtlasOfSpheres.TauCeti
-import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
-import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
-import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Loop
-import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
-import TauCeti.Topology.Homotopy.SerreFibration.Connected
-import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
+module
+
+public import AtlasOfSpheres.Theory.Foundations.FibreHomology
+public import AtlasOfSpheres.TauCeti
+public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
+public import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
+public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Loop
+public import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
+public import TauCeti.Topology.Homotopy.SerreFibration.Connected
+public import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
 
 /-!
 # Connected maps and homology: the step from `m`-connected to `(m + 1)`-connected
@@ -30,6 +32,8 @@ kept in its namespace `AtlasOfSpheres.Freudenthal`; `Theory/Foundations/FibreLif
 
 Any map between topological spaces in `Type`, the target simply connected for the step.
 -/
+
+@[expose] public section
 
 noncomputable section
 

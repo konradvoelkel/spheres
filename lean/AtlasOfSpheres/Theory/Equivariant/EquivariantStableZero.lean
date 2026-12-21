@@ -1,8 +1,10 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFreudenthal
-import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
-import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
-import AtlasOfSpheres.Theory.Classical.Freudenthal
-import Mathlib.LinearAlgebra.TensorProduct.Prod
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFreudenthal
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantDegreeRow
+public import AtlasOfSpheres.Theory.Classical.Freudenthal
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 /-!
 # The `C₂`-equivariant stable stem `0` in the weights `0` and `1`
@@ -22,6 +24,8 @@ of the stable table in the stem `0`:
 The third cell of weight `≥ 1`, `π^{C₂}_{0,2} ≅ ℤ` (`c2StablePi_zero_two`), is drawn in
 `EquivariantSignDegree.lean` as the case `w = 2` of `c2StablePi_zero_of_even`.
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 
@@ -46,7 +50,7 @@ theorem c2SuspensionIter_mul (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZe
     have : NeZero (a + k + 1 - b) := ⟨by omega⟩
     show c2Suspension (p + k) q (a + k) b (by omega) (by omega)
       (c2SuspensionIter p q a b hq hb k (x * y)) = _
-    rw [ih, ← coe_c2SuspensionHom, map_mul]
+    rw [ih, ← coe_c2SuspensionHom, map_mul, coe_c2SuspensionHom]
     rfl
 
 /-- Iterated sign suspension `c2SignSuspensionIter` is multiplicative. -/
@@ -62,7 +66,7 @@ theorem c2SignSuspensionIter_mul (p q a b : ℕ) [NeZero (a - b)] (l : ℕ) (x y
     have : NeZero (a + l + 1 - (b + l + 1)) := ⟨by omega⟩
     show c2SignSuspension (p + l) (q + l) (a + l) (b + l)
       (c2SignSuspensionIter p q a b l (x * y)) = _
-    rw [ih, ← coe_c2SignSuspensionHom, map_mul]
+    rw [ih, ← coe_c2SignSuspensionHom, map_mul, coe_c2SignSuspensionHom]
     rfl
 
 /-- **The stabilization is additive.** -/

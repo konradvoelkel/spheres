@@ -1,11 +1,13 @@
-import AtlasOfSpheres.Theory.Classical.Freudenthal
-import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
-import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
-import TauCeti.Algebra.Category.ModuleCat.Injective.Semisimple
-import TauCeti.AlgebraicTopology.Singular.Pontryagin.MooreLoop
-import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth
-import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
-import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
+module
+
+public import AtlasOfSpheres.Theory.Classical.Freudenthal
+public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Pontryagin
+public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
+public import TauCeti.Algebra.Category.ModuleCat.Injective.Semisimple
+public import TauCeti.AlgebraicTopology.Singular.Pontryagin.MooreLoop
+public import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth
+public import TauCeti.AlgebraicTopology.Cohomology.Sphere.Product
+public import TauCeti.AlgebraicTopology.Cohomology.Sphere.SelfProduct
 
 /-!
 # Cup squares on a topological monoid, evaluated on Pontryagin products
@@ -60,6 +62,8 @@ unfold three definitions of TauCeti that are not exposed to a module (`TopCat.si
 No source was read for this file; the argument is the standard computation of a cup product on a
 product with a sphere.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -117,6 +121,10 @@ theorem kronecker_singularCup_self
       (0 + 0 + (d + 1) + (d + 1)) (by omega) (singularHomologyTopCatSphereGenerator k d) z)
   rw [← TopCat.singularCup_naturality] at n₁
   refine n₁.symm.trans ?_
+  have hb := TopCat.singularHomologyCrossBilinear_apply k (TopCat.sphere.{0} (d + 1)) Y (d + 1)
+    (0 + 0 + (d + 1)) (0 + 0 + (d + 1) + (d + 1)) (by omega)
+    (singularHomologyTopCatSphereGenerator k d) z
+  refine (congrArg _ hb).trans ?_
   have e := TopCat.singularKronecker_singularSlant (k := k) (M := 𝟙_ (ModuleCat.{0} k))
     (TopCat.sphere.{0} (d + 1)) Y (λ_ (𝟙_ (ModuleCat.{0} k))).hom (d + 1) (0 + 0 + (d + 1))
     (0 + 0 + (d + 1) + (d + 1)) (by omega) (singularHomologyTopCatSphereGenerator k d)
@@ -222,7 +230,15 @@ theorem homologyπ_mulCycles_cross {p q : ℕ}
     (((congrArg _ c₄).trans c₅).trans (cubicalCrossProductSummand_apply k _ _ p q (p + q) rfl
       _ _)))).trans ?_
   rw [NormalizedCubicalChain.cast_rfl]
-  exact (NormalizedCubicalChain.iCycles_mulCycles (R := k) a b).symm
+  refine Eq.trans ?_ (NormalizedCubicalChain.iCycles_mulCycles (R := k) a b).symm
+  rw [normalizedCubicalChainComplexXEquiv_symm_apply, normalizedCubicalChainComplexXEquiv_apply,
+    normalizedCubicalChainComplexXEquiv_apply]
+  refine Eq.trans ?_ (NormalizedCubicalChain.mul_def _ _).symm
+  rw [normalizedCubicalChainComplex_map_f]
+  have hm : TopCat.Hom.hom m = mulMap G :=
+    ContinuousMap.ext fun x ↦ (TopCat.of_mul_apply x).trans (mulMap_apply G x).symm
+  rw [hm]
+  rfl
 
 /-- The cubical Pontryagin product of cycles is the singular Pontryagin product of their classes. -/
 theorem homologyπ_mulCycles {p q : ℕ}
@@ -260,7 +276,12 @@ theorem homologyπ_mulCycles {p q : ℕ}
     have hn := singularCubicalHomologyIso_hom_naturality (k := k) m (p + q)
     rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq] at hn
     exact (ConcreteCategory.congr_hom hn _).symm
-  refine Eq.trans ?_ h₃
+  have hc := congrArg
+    (fun w ↦ ((singularHomologyFunctor (ModuleCat.{0} k) (p + q)).obj (𝟙_ _)).map m w)
+    (TopCat.singularHomologyCrossBilinear_apply k (TopCat.of G) (TopCat.of G) p q (p + q) rfl
+      ((singularCubicalHomologyIso k (TopCat.of G) p).inv (K.homologyπ p a))
+      ((singularCubicalHomologyIso k (TopCat.of G) q).inv (K.homologyπ q b)))
+  refine Eq.trans ?_ (h₃.trans hc)
   exact congrArg _ (homologyπ_mulCycles_cross k a b)
 
 /-- The map `S × G → G`, `(s, z) ↦ z * g s`, for a map `g : S → G` to a topological monoid. -/
@@ -291,11 +312,14 @@ theorem pontryaginMul_map_right {S : TopCat.{0}} (g : S ⟶ TopCat.of G) {p q n 
     TopCat.singularHomologyCrossBilinear k (TopCat.of G) S q p n h z c
   have hε {M : Type} [AddCommGroup M] (x : M) : ε • (ε • x) = x := by
     rw [smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
-  have h₃ : (F.map (β_ S (TopCat.of G)).hom) u = ε • v := h₂
+  have hu : u = _ := TopCat.singularHomologyCrossBilinear_apply k S (TopCat.of G) p q n _ c z
+  have hv : v = _ := TopCat.singularHomologyCrossBilinear_apply k (TopCat.of G) S q p n h z c
+  have h₃ : (F.map (β_ S (TopCat.of G)).hom) u = ε • v := by rw [hu, hv]; exact h₂
   have h₄ : TopCat.singularHomologyCrossBilinear k S (TopCat.of G) p q n (by omega) c (ε • z) =
       ε • u := map_zsmul (TopCat.singularHomologyCrossBilinear k S (TopCat.of G) p q n _ c) ε z
   have h₅ : F.map (mulBy g) (ε • u) = F.map ((𝟙 _ ⊗ₘ g) ≫ MonObj.mul) v := by
     rw [mulBy, CategoryTheory.Functor.map_comp, ConcreteCategory.comp_apply, map_zsmul, h₃, hε]
+  rw [← hv]
   exact (h₅.symm.trans (congrArg (F.map (mulBy g)) h₄.symm))
 
 /-- **A cup square vanishes on a Pontryagin product with a spherical class, modulo two.** For a
@@ -389,8 +413,10 @@ lemma isWeakHomotopyEquivalence_loopToMoore (n : ℕ) :
   let E : LoopSphere n ≃ₜ Path (pole n) (pole n) :=
     { toFun := e.toContinuousMap.loopMap he
       invFun := e.symm.toContinuousMap.loopMap he'
-      left_inv := fun γ ↦ Path.ext (funext fun t ↦ e.symm_apply_apply _)
-      right_inv := fun γ ↦ Path.ext (funext fun t ↦ e.apply_symm_apply _)
+      left_inv := fun γ ↦ Path.ext (funext fun t ↦ (ContinuousMap.loopMap_apply _ _ _ t).trans
+        ((congrArg _ (ContinuousMap.loopMap_apply _ _ _ t)).trans (e.symm_apply_apply _)))
+      right_inv := fun γ ↦ Path.ext (funext fun t ↦ (ContinuousMap.loopMap_apply _ _ _ t).trans
+        ((congrArg _ (ContinuousMap.loopMap_apply _ _ _ t)).trans (e.apply_symm_apply _)))
       continuous_toFun := ContinuousMap.continuous _
       continuous_invFun := ContinuousMap.continuous _ }
   exact (MooreLoopSpace.homotopyEquivPath (pole n)).symm.isWeakHomotopyEquivalence.comp

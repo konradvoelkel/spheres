@@ -1,8 +1,10 @@
-import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
-import TauCeti.AlgebraicTopology.Singular.Fibration.Comparison
-import TauCeti.AlgebraicTopology.Singular.Triple
-import TauCeti.AlgebraicTopology.Singular.Contractible
-import TauCeti.Algebra.Homology.HomologySequenceLemmas
+module
+
+public import AtlasOfSpheres.Theory.Foundations.SimplyConnectedCW
+public import TauCeti.AlgebraicTopology.Singular.Fibration.Comparison
+public import TauCeti.AlgebraicTopology.Singular.Triple
+public import TauCeti.AlgebraicTopology.Singular.Contractible
+public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 
 /-!
 # The homology of the fibre of a Serre fibration in the first degree
@@ -24,6 +26,8 @@ The same five-lemma induction relative to the `s`-skeleton gives the isomorphism
 over the whole complex (`isIso_complex_of_lt`); `AtlasOfSpheres.SuspensionKernel` uses it for the
 path fibration above the cells of the first dimension.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -48,18 +52,54 @@ def tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :
       TopTriple.ofInclusions (X := B) (preimage_mono (f := 𝟙 B) hst)
         (preimage_mono (f := 𝟙 B) htw) :=
   TopTriple.homMk (p.preimageMap (Category.comp_id p) s) (p.preimageMap (Category.comp_id p) t)
-    (p.preimageMap (Category.comp_id p) w) (by ext x; rfl) (by ext x; rfl)
+    (p.preimageMap (Category.comp_id p) w)
+    (by
+      ext x
+      apply Subtype.ext
+      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) t _).trans
+        (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) s x).symm)
+    (by
+      ext x
+      apply Subtype.ext
+      exact (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) w _).trans
+        (TopCat.Hom.coe_preimageMap_apply p (Category.comp_id p) t x).symm)
+
+/-- The pair of inner subspaces of `tripleMap` is the map of pairs over `s ⊆ t`. -/
+lemma innerPair_map_tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :
+    TopTriple.innerPair.map (tripleMap p hst htw) =
+      TopCat.Hom.preimagePairMap p (Category.comp_id p) hst :=
+  TopPair.hom_ext_of_fst _ (TopCat.Hom.preimagePairMap_fst _ _ _).symm
+
+/-- The total pair of `tripleMap` is the map of pairs over `s ⊆ w`. -/
+lemma totalPair_map_tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :
+    TopTriple.totalPair.map (tripleMap p hst htw) =
+      TopCat.Hom.preimagePairMap p (Category.comp_id p) (hst.trans htw) :=
+  TopPair.hom_ext_of_fst _ (TopCat.Hom.preimagePairMap_fst _ _ _).symm
+
+/-- The pair of outer subspaces of `tripleMap` is the map of pairs over `t ⊆ w`. -/
+lemma outerPair_map_tripleMap {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) :
+    TopTriple.outerPair.map (tripleMap p hst htw) =
+      TopCat.Hom.preimagePairMap p (Category.comp_id p) htw :=
+  TopPair.hom_ext_of_fst _ (TopCat.Hom.preimagePairMap_fst _ _ _).symm
 
 /-- The five lemma for the triple of preimages of `s ⊆ t ⊆ w`. -/
 theorem isIso_relMap_of_triple {s t w : Set B} (hst : s ⊆ t) (htw : t ⊆ w) (k : ℕ)
     (h₁ : Epi (relMap p R htw (k + 1))) (h₂ : IsIso (relMap p R hst k))
     (h₃ : IsIso (relMap p R htw k)) (h₄ : ∀ j, j + 1 = k → Mono (relMap p R hst j)) :
-    IsIso (relMap p R (hst.trans htw) k) :=
-  HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂
+    IsIso (relMap p R (hst.trans htw) k) := by
+  have := HomologicalComplex.HomologySequence.isIso_homologyMap_τ₂
     (TopTriple.singularChainComplexShortComplexMap (tripleMap p hst htw) (ModuleCat.of R R))
     (TopTriple.shortExact_singularChainComplexShortComplex _ _)
     (TopTriple.shortExact_singularChainComplexShortComplex _ _) k
-    (fun i hi ↦ by obtain rfl : k + 1 = i := hi; exact h₁) h₂ h₃ fun j hj ↦ h₄ j hj
+    (fun i hi ↦ by
+      obtain rfl : k + 1 = i := hi
+      rwa [TopTriple.singularChainComplexShortComplexMap_τ₃, outerPair_map_tripleMap])
+    (by rwa [TopTriple.singularChainComplexShortComplexMap_τ₁, innerPair_map_tripleMap])
+    (by rwa [TopTriple.singularChainComplexShortComplexMap_τ₃, outerPair_map_tripleMap])
+    fun j hj ↦ by
+      have := h₄ j hj
+      rwa [TopTriple.singularChainComplexShortComplexMap_τ₁, innerPair_map_tripleMap]
+  rwa [TopTriple.singularChainComplexShortComplexMap_τ₂, totalPair_map_tripleMap] at this
 
 /-! ### The cells -/
 
@@ -184,13 +224,19 @@ theorem mono_homologyMap_snd {P P' : TopPair.{u}} (f : P ⟶ P') (M : ModuleCat.
     (h₁ : Epi (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.fst f)) M (n + 1)))
     (h₂ : Mono (TopPair.singularHomologyMap f M (n + 1)))
     (h₃ : Mono (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.fst f)) M n)) :
-    Mono (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) M n) :=
-  HomologicalComplex.HomologySequence.mono_homologyMap_τ₁
+    Mono (SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) M n) := by
+  have := HomologicalComplex.HomologySequence.mono_homologyMap_τ₁
     (SSetPair.chainComplexShortComplexMap (TopPair.toSSetPair.map f) M)
     ((TopPair.toSSetPair.obj P).shortExact_chainComplexShortComplex M)
     ((TopPair.toSSetPair.obj P').shortExact_chainComplexShortComplex M) n
-    (fun i hi ↦ by obtain rfl : n + 1 = i := hi; exact h₁)
-    (fun i hi ↦ by obtain rfl : n + 1 = i := hi; exact h₂) h₃
+    (fun i hi ↦ by
+      obtain rfl : n + 1 = i := hi
+      rwa [SSetPair.chainComplexShortComplexMap_τ₂, TopPair.toSSetPair_map_right])
+    (fun i hi ↦ by
+      obtain rfl : n + 1 = i := hi
+      rwa [SSetPair.chainComplexShortComplexMap_τ₃])
+    (by rwa [SSetPair.chainComplexShortComplexMap_τ₂, TopPair.toSSetPair_map_right])
+  rwa [SSetPair.chainComplexShortComplexMap_τ₁, TopPair.toSSetPair_map_left] at this
 
 /-- Singular homology with coefficients in `R`. -/
 abbrev H (R : Type u) [Ring R] (n : ℕ) : TopCat.{u} ⥤ ModuleCat.{u} R :=
@@ -204,7 +250,7 @@ def preimageUnivIso : TopCat.of (p ⁻¹' univ) ≅ E :=
 `preimageUnivIso`. -/
 lemma preimageMap_univ : p.preimageMap (Category.comp_id p) univ =
     (preimageUnivIso p).hom ≫ p ≫ (preimageUnivIso (𝟙 B)).inv := by
-  ext x; rfl
+  ext x; rw [TopCat.Hom.coe_preimageMap_apply]; rfl
 
 variable {p R}
 
@@ -218,9 +264,12 @@ theorem isZero_fibre_of_relMap {w : B} {m : ℕ} (hm : m ≠ 0)
     rw [preimageMap_univ, Functor.map_comp, Functor.map_comp]; infer_instance
   have e₂ : Epi ((H R (m + 1)).map (p.preimageMap (Category.comp_id p) univ)) := by
     rw [preimageMap_univ, Functor.map_comp, Functor.map_comp]; infer_instance
-  have key : Mono ((H R m).map (p.preimageMap (Category.comp_id p) {w})) :=
-    mono_homologyMap_snd R (TopCat.Hom.preimagePairMap p (Category.comp_id p) (subset_univ {w}))
-      (ModuleCat.of R R) m e₂ h e₁
+  have key : Mono ((H R m).map (p.preimageMap (Category.comp_id p) {w})) := by
+    have := mono_homologyMap_snd R
+      (TopCat.Hom.preimagePairMap p (Category.comp_id p) (subset_univ {w})) (ModuleCat.of R R) m
+      (by rwa [TopCat.Hom.preimagePairMap_fst, ← singularHomologyFunctor_obj_map]) h
+      (by rwa [TopCat.Hom.preimagePairMap_fst, ← singularHomologyFunctor_obj_map])
+    rwa [TopCat.Hom.preimagePairMap_snd, ← singularHomologyFunctor_obj_map] at this
   have hu : Unique ((𝟙 B : B ⟶ B) ⁻¹' {w}) := ⟨⟨⟨w, rfl⟩⟩, fun x ↦ Subtype.ext x.property⟩
   exact IsZero.of_mono ((H R m).map (p.preimageMap (Category.comp_id p) {w}))
     (isZero_singularHomologyFunctor_of_contractibleSpace _

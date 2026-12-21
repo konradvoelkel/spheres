@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedBoundary
-import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedBoundary
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
 
 /-!
 # The fixed points of `Ω^σ W` and the boundary map over them
@@ -42,6 +44,8 @@ extension of the `2`-torsion of `π_{M+2}(X)` by `π_{M+3}(X)` modulo squares, n
 * T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II.3 (obstruction theory for one free
   cell); the cell structure of `S^{3σ}/C₂`, the suspension of the real projective plane.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy
@@ -144,8 +148,9 @@ omit [ContinuousConstSMul C₂ W] in
 lemma signLoopMulEquiv_apply {M : Type*} [DecidableEq M] [Nonempty M]
     (a : HomotopyGroup M (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀)) :
     signLoopMulEquiv hw₀ a = signLoopEquiv hw₀ a := by
-  induction a using Quotient.inductionOn with | h ζ => ?_
-  exact HomotopyGroup.loopSpaceMulEquiv_mk _
+  rw [signLoopMulEquiv, signLoopEquiv, MulEquiv.trans_apply, Equiv.trans_apply,
+    HomotopyGroup.loopSpaceMulEquiv_apply, HomotopyGroup.homeomorphMulEquivOfEq_apply,
+    HomotopyGroup.homeomorphEquivOfEq_apply]
 
 /-- The two loop-space shifts `π_N(Ω(Ω^σ W)) ≃ π_{(N ⊕ 1) ⊕ 1}(W)`. -/
 def loopLoopEquiv :
@@ -165,10 +170,8 @@ lemma loopLoopMulEquiv_apply [DecidableEq N] [Nonempty N]
     (a : HomotopyGroup N (Ω^ (Fin (0 + 1)) (ConjMaps hpt hw₀) (ConjMaps.const hpt hw₀))
       GenLoop.const) :
     loopLoopMulEquiv hw₀ a = loopLoopEquiv hw₀ a := by
-  induction a using Quotient.inductionOn with | h ζ => ?_
-  change signLoopMulEquiv hw₀ (HomotopyGroup.loopSpaceMulEquiv ⟦ζ⟧) = _
-  rw [signLoopMulEquiv_apply, HomotopyGroup.loopSpaceMulEquiv_mk]
-  rfl
+  rw [loopLoopMulEquiv, loopLoopEquiv, MulEquiv.trans_apply, Equiv.trans_apply,
+    signLoopMulEquiv_apply, HomotopyGroup.loopSpaceMulEquiv_apply]
 
 /-- **The boundary map over the fixed points of `Ω^σ W` is the inverse of the underlying map.** The
 boundary of a class `[α]` of `π_{N+1}((Ω^σ W)^{C₂})` is, after the two loop-space shifts, the
@@ -186,9 +189,14 @@ theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
             (conjSouthHomeomorph_const hpt hw₀) α⟧ :
             EquivariantHomotopyGroup C₂ (RepSphere 0 1) (pt 0 1) W w₀ (Option N) hw₀)))⁻¹ := by
   obtain ⟨δ, hδ, hb⟩ := signBoundary_zero_mk (ConjMaps.const_mem_fixedPoints hpt hw₀) α
-  rw [hb, underlying_mk, HomotopyGroup.congrEquiv_mk,
+  erw [hb, underlying_mk, HomotopyGroup.congrEquiv_mk,
     HomotopyGroup.inv_spec (i := Sum.inl (Sum.inr 0))]
-  refine congrArg _ (GenLoop.ext _ _ fun w ↦ ?_)
+  erw [loopLoopEquiv, Equiv.trans_apply, HomotopyGroup.loopSpaceEquiv_mk, signLoopEquiv,
+    Equiv.trans_apply, HomotopyGroup.homeomorphEquivOfEq_apply, HomotopyGroup.map_mk,
+    HomotopyGroup.loopSpaceEquiv_mk]
+  congr 1
+  refine GenLoop.ext _ _ fun w ↦ ?_
+  erw [GenLoop.genLoopGenLoopEquiv_apply, GenLoop.map_apply, GenLoop.genLoopGenLoopEquiv_apply]
   change (δ (fun n ↦ w (Sum.inl (Sum.inl n))) (fun j ↦ w (Sum.inl (Sum.inr j)))).map
     (repCube 1 fun j ↦ w (Sum.inr j)) = _
   rw [hδ]
@@ -211,6 +219,7 @@ theorem loopLoopEquiv_signBoundary [Finite N] [DecidableEq N]
     funext j
     simp
   rw [hu, hv]
+  erw [GenLoop.map_apply]
   rfl
 
 /-- **The boundary map on the image of the fibre of the fixed points.** Let `a` be a class of
@@ -315,6 +324,8 @@ theorem map_tauMap_conjSphere [DecidableEq M] [Nonempty M]
     induction z using Quotient.inductionOn with | h ζ => ?_
     change (⟦_⟧ : HomotopyGroup M (Ω^ (Fin c) X x₀) GenLoop.const) = ⟦_⟧
     refine congrArg _ (GenLoop.ext _ _ fun w ↦ GenLoop.ext _ _ fun s ↦ ?_)
+    erw [GenLoop.map_apply, GenLoop.map_apply, GenLoop.map_apply, GenLoop.flipOn_apply,
+      GenLoop.map_apply]
     change ((-1 : C₂) • ζ w).map (repCube c s) =
       (ζ w).map (repCube c (GenLoop.flipCube Finset.univ s))
     rw [ConjMaps.smul_apply, htriv, Int.units_inv_eq_self, ← repCube_symm]

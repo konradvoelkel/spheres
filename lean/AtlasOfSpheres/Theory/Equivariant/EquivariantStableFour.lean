@@ -1,6 +1,8 @@
-import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
-import AtlasOfSpheres.Theory.Equivariant.EquivariantHopfLift
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
+module
+
+public import AtlasOfSpheres.ForMathlib.Algebra.Exact.Coprod
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantHopfLift
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
 
 /-!
 # The extension in the weights `4, 8, 12, …` splits
@@ -47,6 +49,8 @@ and for `M_{2k+2}` and `M_{2k+1}` with odd `k`; the lift `Λ` has order two only
 
 No source was read for the proof, which is ours.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy

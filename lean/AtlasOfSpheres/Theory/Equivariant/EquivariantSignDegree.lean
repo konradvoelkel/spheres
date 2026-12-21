@@ -1,4 +1,6 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
 
 /-!
 # The action of `-1` on `π_*(Ω^{cσ} X)` and the row of stem `0` in every weight
@@ -60,6 +62,8 @@ The statement on the fibre sequence needs a trivial action on `X`; it holds for 
 No source was read for this file. The values `ℤ` and `ℤ/2` are the top cohomology groups of the
 real projective spaces with integer coefficients.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy

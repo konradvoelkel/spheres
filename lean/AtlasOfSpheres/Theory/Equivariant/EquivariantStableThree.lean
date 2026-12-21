@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantLoopFixed
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableZero
-import AtlasOfSpheres.Theory.Classical.FirstStem
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantLoopFixed
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStableZero
+public import AtlasOfSpheres.Theory.Classical.FirstStem
 
 /-!
 # The `C₂`-equivariant stable stem `1` in weight `3`
@@ -22,6 +24,8 @@ are the case `b = 3` of the row of stem `0` in `EquivariantSignDegree.lean`
 (`c2Pi_zero_three_self`, `c2StablePi_zero_three`). This file also has `trivSphereMulEquiv` and
 `trivLoopMulEquiv`, the homotopy groups of `S^{p,0}` and of its loop spaces as those of `Sᵖ`.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy

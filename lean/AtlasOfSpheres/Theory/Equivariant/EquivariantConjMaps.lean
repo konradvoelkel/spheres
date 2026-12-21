@@ -1,7 +1,9 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantLoops
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
-import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
-import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantLoops
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
+public import AtlasOfSpheres.Theory.Equivariant.RepCubeSign
+public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
 
 /-!
 # Based maps of `C₂`-spaces as a `C₂`-space
@@ -20,6 +22,8 @@ map `I^c → S^{cσ}`; its inverse is the evaluation `sphereEval : S^{cσ} × Ω
 the sphere, under which `-1` on `S^{cσ}` is the flip of all coordinates of the loop
 (`sphereEval_neg_one_smul`).
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy

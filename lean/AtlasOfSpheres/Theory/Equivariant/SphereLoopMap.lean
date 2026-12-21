@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantUnderlying
-import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
-import AtlasOfSpheres.Theory.Classical.Freudenthal
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantUnderlying
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
+public import AtlasOfSpheres.Theory.Classical.Freudenthal
 
 /-!
 # The loop map of a sphere into the loops of its suspension
@@ -16,6 +18,8 @@ representation sphere `S^{d + qσ}` with a circle (`S¹` or `S^σ`) this is the 
 (`loopMap_smash_suspension`, from `underlying_suspension_core`), which is bijective for
 `m + 2 < 2k` and onto for `m + 2 ≤ 2k` (`Freudenthal.lean`).
 -/
+
+@[expose] public section
 
 open TauCeti Metric Topology ContinuousMap
 open scoped unitInterval Topology.Homotopy
@@ -105,8 +109,13 @@ theorem loopMap_smash_suspension {k : ℕ} [NeZero k] (β : Fin q ⊕ Fin d ≃ 
         (HomotopyGroup.homeomorphEquivOfEq (repToSphere β) (repToSphere_pt β) x) := by
   induction x using Quotient.inductionOn with
   | h γ =>
+    erw [HomotopyGroup.map_mk, HomotopyGroup.loopSpaceEquiv_mk, HomotopyGroup.congrEquiv_mk,
+      HomotopyGroup.homeomorphEquivOfEq_apply, HomotopyGroup.map_mk,
+      HomotopyGroup.homeomorphEquivOfEq_apply, HomotopyGroup.map_mk]
     refine underlying_suspension_core β (fun s ↦ κ fun _ ↦ s) hκ _ _ (fun t ↦ γ t)
-      (fun t ↦ rfl) fun t ↦ ?_
+      (fun t ↦ GenLoop.map_apply _ _ _ t) fun t ↦ ?_
+    erw [GenLoop.map_apply, GenLoop.congr_apply, GenLoop.genLoopGenLoopEquiv_apply,
+      GenLoop.map_apply]
     change repToSphere (stepIndex a' b' β) (RepSphere.smash d q a' b'
       (γ fun i ↦ t (finSumFinEquiv (m := m + 1) (n := 1) (Sum.inl i)),
         κ fun j ↦ t (finSumFinEquiv (m := m + 1) (n := 1) (Sum.inr j)))) = _

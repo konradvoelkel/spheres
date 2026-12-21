@@ -88,12 +88,16 @@ definition and says in its hand-over note how the term should read; the editor o
 
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
-**Modules (since 2026-12-20, the spike S0 of `research/lean-superstructure.md`).** 35 files are Lean `module`s with TauCeti's header (`module`,
-`public import`, `@[expose] public section`): 27 in `Theory/Equivariant/` and `TauCeti.lean`, `Classical/SphereReflection`,
-`Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting}`, `Simplicial/{MappingPath, SingularPath}`. A changed proof in a module
-does not rebuild the modules that import it. Two rules follow: **a module cannot import a file that is not a module**, so a new import in one
-of these files must be a module too; and a proof in a module sees a definition of TauCeti or mathlib only if it is exposed, so such proofs use
-the definition's lemmas, not `rfl` through it. The other files, the generated ones among them, are not modules (decision 2, open with Konrad).
+**Modules (since 2026-12-20, the spike S0 of `research/lean-superstructure.md`; the rest follows from the bottom up, decision 2 of
+2026-12-21).** Besides `ForMathlib/` and `ForTauCeti/`, 54 files are Lean `module`s with TauCeti's header (`module`, `public import`,
+`@[expose] public section`): all of `Theory/Equivariant/`, `TauCeti.lean`, `Classical/{SphereReflection, ProjectivePlane, Freudenthal,
+LoopCup, FirstStem}`, `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW,
+ConnectedMapHomology}`, `Simplicial/{MappingPath, SingularPath}`. A changed proof in a module does not rebuild the modules that import it.
+Two rules follow: **a module cannot import a file that is not a module**, so a new import in one of these files must be a module too; and a
+proof in a module sees a definition of TauCeti or mathlib only if it is exposed, so such proofs use the definition's lemmas, not `rfl`
+through it (where TauCeti states a universal property but does not expose the construction, build the cocone and its `IsColimit` from
+the stated property, as `TauCeti.lean` does for the stable stem). No file uses `import all`. The other files, the generated ones among
+them, are not modules yet.
 
 ### At the top and in `Interface/`: the notions of the statements
 
