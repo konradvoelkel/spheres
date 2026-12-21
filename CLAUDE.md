@@ -119,6 +119,14 @@ uv run python scripts/lean_bookkeeping.py --what "LABEL"
 cd lean && lake exe cache get && lake build
 ```
 
+Who works on what in Tau Ceti (`research/tauceti-plan.md` §7.4): the open and recently merged pull requests of TauCeti and
+TauCetiRoadmap near the atlas, read-only with `gh`, as a report in `build/tauceti-survey/report.md` (`--offline` filters the
+saved lists again):
+
+```bash
+uv run python scripts/tauceti_survey.py --since 2026-12-14
+```
+
 Apply a contribution file (dry run shows the diff; `--write` changes `data/atlas.yaml`):
 
 ```bash

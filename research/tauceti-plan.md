@@ -338,5 +338,6 @@ write nothing here.
   and #6633. Ask Kim Morrison and Chris Birkbeck where it should sit.
 - Item 5 (A and B): A is merged; B, for the motivic case, is in #7211. Nothing is left for us there.
 - Item 4 (equivariant) is more urgent than it looked.
-- Repeat this survey before every wave of upstream work. The method above takes about ten minutes.
+- Repeat this survey before every wave of upstream work: `uv run python scripts/tauceti_survey.py --since YYYY-MM-DD` does it,
+  in a few minutes, and writes `build/tauceti-survey/report.md`.
 
