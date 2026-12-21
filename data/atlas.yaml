@@ -24932,6 +24932,43 @@ problems:
         equivalences are stated as Adams states them (p. 20); their proofs were not read.
     added: '2026-12-07'
 errata:
+  - id: mimura_toda_1970_thm_4_2_spin_step
+    kind: error
+    title: 'Mimura–Toda 1970, proof of Theorem 4.2: $\pi_{4p-2}(\operatorname{Spin}(n))$ is not in the stable range'
+    statement: >-
+      The proof of the necessity in Theorem 4.2 (p. 326) says that for $p\leq n$ ($\operatorname{Sp}(n)$), $p\leq n/2$
+      ($\operatorname{SU}(n)$) and $p\leq(n-1)/2$ ($\operatorname{Spin}(n)$) the group $\pi_{4p-2}(G)$ "vanishes since it is in the
+      stable range", as $4p-2\equiv2$ or $6\pmod8$. For $\operatorname{Sp}(n)$ and $\operatorname{SU}(n)$ this holds. For
+      $\operatorname{Spin}(n)$ the stable range is $i\leq n-2$, while $4p-2$ can be as large as $2n-4$, and the groups do not
+      vanish: $\pi_{10}(\operatorname{Spin}(8))=\mathbb{Z}/24\oplus\mathbb{Z}/8$ has $3$-torsion ($p=3$, $n=8$), and
+      $\pi_{18}(\operatorname{Spin}(12))=\mathbb{Z}/240\oplus\mathbb{Z}/4$ has $5$-torsion ($p=5$, $n=12$).
+    sources:
+      - {ref: MimuraToda1970, locator: 'proof of Theorem 4.2, the necessity, (I) (p. 326)', says: '$\pi_{4p-2}(G)$ "vanishes since it is in the stable range", as $4p-2\equiv2$ or $6\pmod8$'}
+      - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)', says: '$\pi_{10}(\operatorname{SO}(8))=\mathbb{Z}/24\oplus\mathbb{Z}/8$ (`kervaire_1960_so`)'}
+      - {ref: KachiMukai1999, locator: 'Remark 1 (p. 343) and the tables (p. 344)', says: '$\pi_{18}(\operatorname{SO}(12))=\mathbb{Z}/240\oplus\mathbb{Z}/4$ (`kachi_mukai_1999_so`)'}
+    about:
+      - {atlas: classical_so, target: {n: 8}, source: {i: 10}}
+      - {atlas: classical_so, target: {n: 12}, source: {i: 18}}
+    resolution:
+      state: resolved
+      text: >-
+        The sentence is false for $\operatorname{Spin}(n)$, by the two cells above; $\operatorname{Spin}(n)$ and $\operatorname{SO}(n)$
+        have the same $\pi_i$ for $i\geq2$. Whether the necessity for $\operatorname{Spin}(n)$ holds by another argument was not
+        read; the statement of Theorem 4.2 is not used by any value of the atlas.
+      by:
+        - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
+        - {ref: KachiMukai1999, locator: 'Remark 1 (p. 343) and the tables (p. 344)'}
+    atlas_choice: >-
+      No value changes. `mimura_1967_exceptional` cites Mimura–Toda's Tables 2 and 3 with Theorem 4.5 for $G_2$ and $F_4$,
+      which do not rest on this step.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Read on the page image of p. 326 (PDF p. 10, 140 dpi). The stable range of $\operatorname{Spin}(n)$ and the identification
+        with $\operatorname{SO}(n)$ are the atlas's steps; the two groups are the atlas's cells as cited.
+    added: '2026-12-21'
   - id: aww_conjecture_5_2_10_subscript
     kind: error
     title: Asok–Wickelgren–Williams, Conjecture 5.2.10 for $i\geq1$

@@ -4783,3 +4783,9 @@ page images at 130 dpi: `abh_s2_first_stem_char0`, the first stem of $S^{2+d,d}$
 $\KM_{d+2-r}/24\mathbin{.}\GWsh^{d-r}_{d+1-r}$ by an undetermined subsheaf. The verifier's draft of 2026-12-07 had $d\geq2$; it is entered for
 $d\geq4$, the range of `abh_first_stem_s3` since Fasel's e-mails, and the kernel for $d$ even follows the erratum
 `abh_2023_thm_7_2_2_part_2_even_d`. 24 cells.
+
+## Log, 2026-12-21 (Claude, a false step in Mimura–Toda 1970)
+
+Mimura–Toda, Topology 9 (1970), the proof of Theorem 4.2 on p. 326, read on the page image (PDF p. 10, 140 dpi): erratum
+`mimura_toda_1970_thm_4_2_spin_step` (kind `error`). The proof calls $\pi_{4p-2}(\operatorname{Spin}(n))$ stable and zero for $p\leq(n-1)/2$;
+the atlas's $\pi_{10}(\operatorname{SO}(8))$ (Kervaire) and $\pi_{18}(\operatorname{SO}(12))$ (Kachi–Mukai) have $3$- and $5$-torsion. No value changes.
