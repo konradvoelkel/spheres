@@ -4820,3 +4820,17 @@ $S^{39}$ at 17 and $S^{47}$ at 19, printed $B_{15}(11)$, $S^{29}$, $S^{39}$. Tab
 are the table `mimura_toda_1970_p_geq_11` on the base `p_geq_11` (`citation_checked`, Konrad's decision of the same day): $E_7$ for
 $3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74; no integral cell of $E_7$, $E_8$ lies there to compare with. The cells of `p_geq_5` agree with the integral cells of $F_4$ ($i\leq23$) and $E_6$ ($10\leq i\leq22$) after inverting 2 and 3 (check
 W049).
+
+## Log, 2026-12-22 (Claude, the problems on `/open/` against the literature of 2023–2026)
+
+Every problem and open item on `/open/` checked for later work (`research/open-problems-review-2026-12-22.md`). Two problems
+get a step; no status changes. Problem `morel_finite_generation_conjecture`: Bachmann–Hopkins, arXiv 2611.02320v1 (sha256
+91211135ea497565, text layer), Theorem 1.4 (p. 3) and Theorem 7.8 with its proof (p. 58): for $k$ of characteristic $p$,
+$\pi_{**}(\mathbb{1}^\wedge_p)\cong\operatorname{Ext}(BP_{2*}BP)\otimes_{\mathbb{Z}[\eta]}K^{MW}_*(k)^\wedge_p$; the statement no longer says the
+$p$-primary parts are open, finite generation stays open (the paper does not mention the conjecture). Problem
+`minami_new_doomsday_conjecture`: Li–Li, arXiv 2602.20184v1 (sha256 857e772e9cb53353, text layer), Theorem 1.8 (p. 2),
+Corollary 1.9 and Remark 1.10 (p. 3): $d_2(e_j)=h_0x_{j-1}\neq0$ for $j\geq2$; Benson–Li, arXiv 2611.02614v1 (sha256
+e953abef246e64e2, text layer), Theorem 1.4 and the paragraphs after Remark 1.1 (p. 3): the families $f_j$, $p_j$, $D_3(j)$,
+$p'_j$, and of the seven indecomposable families of the 4-line only $d_j$ and $g_{j+1}$ remain. Lin–Wang–Xu, arXiv
+2412.10879v2, Questions 1.6 and 1.7 (p. 3) read again: a $\theta_6$ of order 2 and a $\theta_5$ with $\theta_5^2=0$ are still
+open there; no later paper answering them was found.

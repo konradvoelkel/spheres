@@ -144,6 +144,8 @@ writeFileSync(
     "\n" +
     `- [The whole dataset](${ORIGIN}/atlas.json): entries, families, rules, maps, references, techniques, ` +
     `${mb("atlas.json")} ([schema](${ORIGIN}/atlas.schema.json))\n` +
+    `- [Open problems](${ORIGIN}/data/open.json): the problems of the field, each with its status (open, partly, ` +
+    "proved, refuted) and its dated history with sources, and every cell the atlases do not determine\n" +
     `- [Data overview](${ORIGIN}/data/): what each file holds, and which fields are stable\n` +
     "\n" +
     "## Pages\n" +
@@ -160,6 +162,8 @@ writeFileSync(
         `${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_IDX[0]} to ${STEM_IDX.at(-1)}, the stem pi_k^s with value, ` +
         `status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n`
       : "") +
+    `- [Open problems](${ORIGIN}/open/): the problems of the field, each marked open, partly settled, proved or ` +
+    "refuted, with the dated steps and sources; conjectures; the groups not determined, with what is known\n" +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
@@ -168,7 +172,6 @@ writeFileSync(
     "\n" +
     "## Optional\n" +
     "\n" +
-    `- [Open problems](${ORIGIN}/open/)\n` +
     `- [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature\n` +
     `- [Contribute](${ORIGIN}/contribute/)` +
     (REPO
