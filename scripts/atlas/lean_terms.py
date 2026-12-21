@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import ast
 import itertools
+import math
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -305,8 +306,8 @@ class Ctx:
     ell: str | None = None
     # whether 2 is invertible in the base (`TWO_NOT_INVERTIBLE`)
     half: bool = True
-    # the item's localization: ("completion", p), ("rationalization", 0) or ("inversion", 0); values are read
-    # in it (`localize`)
+    # the item's localization: ("completion", p), ("rationalization", 0), ("inversion", 0) (the characteristic) or
+    # ("inversion", N) (the primes of N, SPEC §13.41); values are read in it (`localize`)
     loc: tuple[str, int] | None = None
     # the localization tensors the cell and the value, read integrally, with a ring (`TENSOR_KINDS`)
     tensor: bool = False
@@ -819,9 +820,12 @@ def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
 def _local_ring(ctx: Ctx) -> str:
     """ℤ_[p] for an item completed at p, ℚ for a rationalized one, ℤ[1/e] for one with the characteristic
     inverted: e is the exponential characteristic of the base field (1 in characteristic 0, so that
-    nothing is inverted there)."""
+    nothing is inverted there); ℤ[1/N] for one with fixed primes inverted, N their product (`ctx.loc` is
+    ("inversion", N), SPEC §13.41)."""
     assert ctx.loc is not None
     kind, p = ctx.loc
+    if kind == "inversion" and p:
+        return f"(Localization.Away ({p} : ℤ))"
     if kind == "inversion":
         k = need_field(ctx, "an inverted characteristic")
         if k in NOT_A_FIELD:
@@ -834,10 +838,17 @@ def _local_ring(ctx: Ctx) -> str:
 
 
 def _local_order(n: T.Index, ctx: Ctx) -> None:
-    """A cyclic summand ℤ/n of a localized value: n a concrete power of p (completed at p); none
-    after a rationalization. Anything else would not be the localized group the value names."""
+    """A cyclic summand ℤ/n of a localized value: n a concrete power of p (completed at p), n concrete and
+    prime to N (the primes of N inverted); none after a rationalization. Anything else would not be the
+    localized group the value names."""
     assert ctx.loc is not None
     kind, p = ctx.loc
+    if kind == "inversion" and p:
+        if isinstance(n, int) and n > 1 and math.gcd(n, p) == 1:
+            return
+        raise Unexpressible(
+            f"Z/{n} in a value with the primes of {p} inverted", "localized"
+        )
     q = n if isinstance(n, int) else None
     while kind == "completion" and q is not None and q > 1 and q % p == 0:
         q //= p
@@ -865,6 +876,15 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     else:
         how = "characteristic inverted"
     kind = dom.atlases[it.atlas].kind
+    primes = T.inverted_primes(loc)
+    if primes is not None:
+        # the cell tensored with ℤ[1/N], in the atlases of finitely generated groups (SPEC §13.41)
+        if kind not in LOCALIZED_KINDS:
+            raise Unexpressible(
+                f"localized ({', '.join(map(str, primes))} inverted), not an integral value",
+                "localized",
+            )
+        return ("inversion", math.prod(primes))
     if kind in TENSOR_KINDS and not loc.get("eta"):
         if loc["kind"] == "inversion":
             return ("inversion", 0)

@@ -124,11 +124,15 @@ Symbols = Mapping[str, Mapping[str, Any]]  # vocabularies.symbols by id
 
 
 def _ctx(dom: Domain, base: str, symbols: Symbols) -> tuple[Ctx, str]:
-    if base not in BASE_FIELD:
+    b = dom.bases.get(base)
+    if base not in BASE_FIELD and not (
+        b is not None and T.inverted_primes(b.localization) is not None
+    ):
         raise Unexpressible(
             f"the placeholders know no ring for the base {base}", "base"
         )
-    fld, binder = BASE_FIELD[base]
+    # a base with fixed primes inverted has no field, like the topological ones (SPEC §13.41)
+    fld, binder = BASE_FIELD.get(base, (None, ""))
     kinds = {a.id: a.kind for a in dom.atlases.values()}
     half = base not in TWO_NOT_INVERTIBLE
     return (
@@ -227,7 +231,11 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         out += f" ({'; '.join(bounds)})"
     if ctx.loc:
         kind, p = ctx.loc
-        if kind == "inversion":
+        if kind == "inversion" and p:
+            out += (
+                f"; primes inverted: cell and value are tensored with ℤ[1/{p}]"
+            )
+        elif kind == "inversion":
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
         elif ctx.sphere:
             what = (

@@ -30,6 +30,7 @@ a value of an item completed at p or rationalized.
 
 from __future__ import annotations
 
+import itertools
 import math
 import re
 from collections import Counter
@@ -804,6 +805,43 @@ def localize(nf: NF, p: int) -> NF | None:
     return NF(
         torsion=tuple(q for q in nf.torsion if q % p == 0),
         padic=tuple(sorted([p] * nf.rank + [q for q in nf.padic if q == p])),
+    )
+
+
+def inverted_primes(loc: object) -> tuple[int, ...] | None:
+    """The primes a localization `{kind: inversion, at: [2, 3]}` inverts (SPEC §13.41), or None: another
+    localization, the inverted characteristic (`at: char`), or a list that is not of distinct primes in
+    increasing order (E034)."""
+    if not isinstance(loc, Mapping) or loc.get("kind") != "inversion":
+        return None
+    at = loc.get("at")
+    if not isinstance(at, (list, tuple)) or not at:
+        return None
+    if not all(
+        isinstance(p, int) and not isinstance(p, bool) and is_prime(p)
+        for p in at
+    ):
+        return None
+    if any(a >= b for a, b in itertools.pairwise(at)):
+        return None
+    return tuple(at)
+
+
+@deal.pre(lambda nf, primes: all(is_prime(p) for p in primes))
+@deal.post(lambda r: r is None or nf_ok(r))
+@deal.safe
+def invert(nf: NF, primes: tuple[int, ...]) -> NF | None:
+    """A (x) Z[1/N] of a finitely generated group in normal form, N the product of the primes (SPEC §13.41):
+    the free rank stays (Z[1/N] is written Z in such a value, as for an inverted characteristic), torsion of
+    order divisible by one of the primes vanishes, the rest stays. None for opaque, l-adic, p-adic or rational
+    summands; unknown stays unknown."""
+    if nf.unknown:
+        return nf
+    if nf.other or nf.lrank or nf.ltorsion or nf.qrank or nf.padic:
+        return None
+    return NF(
+        rank=nf.rank,
+        torsion=tuple(q for q in nf.torsion if all(q % p for p in primes)),
     )
 
 

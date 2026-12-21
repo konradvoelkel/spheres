@@ -142,7 +142,8 @@ export function markMatches(lz, coef, p) {
   if (!lz) return false;
   // a value completed at p and η is not a value of the ∧ₚ view (SPEC §13.29)
   if (coef === "comp") return lz.k === "completion" && lz.at === p && !lz.eta;
-  if (coef === "inv") return lz.k === "inversion";
+  // the view with the characteristic inverted; fixed primes inverted (SPEC §13.41) are not that view
+  if (coef === "inv") return lz.k === "inversion" && !Array.isArray(lz.at);
   if (coef === "Q") return lz.k === "rationalization";
   return false; // no data marker for ⊗ℤ_(p) (yet)
 }

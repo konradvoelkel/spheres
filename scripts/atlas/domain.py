@@ -81,7 +81,9 @@ def _loc_ok(loc: Mapping[str, Any] | None) -> bool:
         return isinstance(loc.get("at"), int) and T.is_prime(int(loc["at"]))
     if loc.get("kind") == "rationalization":
         return "at" not in loc
-    return loc.get("kind") == "inversion" and loc.get("at") == "char"
+    return loc.get("kind") == "inversion" and (
+        loc.get("at") == "char" or T.inverted_primes(loc) is not None
+    )
 
 
 @dataclass(frozen=True)
@@ -139,7 +141,7 @@ class Item:
     statement: str
     level: str | None
     # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} /
-    # {kind: rationalization} (SPEC §13.11, §13.20)
+    # {kind: inversion, at: [2, 3]} / {kind: rationalization} (SPEC §13.11, §13.20, §13.41)
     localization: Mapping[str, Any] | None
 
     def __post_init__(self) -> None:

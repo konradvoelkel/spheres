@@ -39,6 +39,8 @@ const BASE_BUTTON = {
   Spec_Z_p: "Spec ℤ₍ₚ₎",
   two_primary: "2-primary",
   three_primary: "3-primary",
+  p_geq_5: "p ≥ 5",
+  p_geq_11: "p ≥ 11",
 };
 const levelOrder = (a) =>
   a.levels.includes("sections") ? ["sections", ...a.levels.filter((l) => l !== "sections")] : a.levels;
@@ -202,6 +204,17 @@ export function locMark(loc) {
   }
   if (loc.kind === "rationalization")
     return { m: "ℚ", k: "rationalization", w: "rationalized value (⊗ ℚ), not the integral group" };
+  // fixed primes inverted (SPEC §13.41): [2, 3] is ⊗ ℤ[1/6], the components at the primes ≥ 5 together
+  if (Array.isArray(loc.at)) {
+    const n = loc.at.reduce((x, y) => x * y, 1);
+    const ps = loc.at.join(" and ");
+    return {
+      m: `[1/${n}]`,
+      k: "inversion",
+      at: loc.at,
+      w: `value with ${ps} inverted (⊗ ℤ[1/${n}]): the components at the other primes together, not the integral group`,
+    };
+  }
   return {
     m: "[1/p]",
     k: "inversion",

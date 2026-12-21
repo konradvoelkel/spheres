@@ -347,7 +347,8 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> Findings:
     characteristic that is neither 0 nor a prime); E038 and W039 a completion at η out of place;
     E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11);
     E036 `Q` in a value of an item that is not rationalized, E037 a rationalized value with a
-    summand Z, Z/n or Z_p (SPEC §13.20); E081 a map rule's or an implication's localization on a
+    summand Z, Z/n or Z_p (SPEC §13.20); E047 a value with primes inverted that has torsion at one of
+    them (SPEC §13.41); E081 a map rule's or an implication's localization on a
     property that is not an isomorphism, injection or surjection, an inversion, or beside a
     qualifier (SPEC §13.19)."""
     for i, b in items(d.get("vocabularies") or {}, "bases"):
@@ -365,14 +366,18 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> Findings:
             yield from _map_localization(im, ("entries", i, "implications", j))
 
 
-NOT_AT_A_PRIME = "completion at a number that is not a prime"
+NOT_AT_A_PRIME = "completion at a number that is not a prime, or primes inverted that are not distinct primes in increasing order"
 
 
 def _not_at_a_prime(loc: Any) -> bool:
-    return (
-        isinstance(loc, dict)
-        and loc.get("kind") == "completion"
-        and not (isinstance(loc.get("at"), int) and T.is_prime(loc["at"]))
+    """A completion at a number that is not a prime, or an inversion at a list that is not of distinct
+    primes in increasing order (SPEC §13.41)."""
+    if not isinstance(loc, dict):
+        return False
+    if loc.get("kind") == "inversion" and isinstance(loc.get("at"), list):
+        return T.inverted_primes(loc) is None
+    return loc.get("kind") == "completion" and not (
+        isinstance(loc.get("at"), int) and T.is_prime(loc["at"])
     )
 
 
@@ -431,10 +436,11 @@ def _item_localization(
 def _localized_values(
     A: Atlas, key: str, it: dict[str, Any], P: Path
 ) -> Findings:
-    """E035, E036, E037: the values of an item have the summands its localization allows."""
+    """E035, E036, E037, E047: the values of an item have the summands its localization allows."""
     loc = A.localization(it) or {}
     completed_at = {loc["at"]} if loc.get("kind") == "completion" else set()
     rational = loc.get("kind") == "rationalization"
+    inverted = T.inverted_primes(loc)
     values: list[tuple[Any, Path]] = []
     if key in ("entries", "families"):
         values.append((it.get("value"), (*P, "value")))
@@ -457,6 +463,8 @@ def _localized_values(
                 f"Z_{p} in a value of an item not completed at {p}",
                 VP,
             )
+        if inverted:
+            yield from _is_inverted(A, t, inverted, VP)
         if rational:
             yield from _is_rational(A, t, VP)
         elif any(isinstance(x, T.Rat) for x in parts):
@@ -474,6 +482,23 @@ def _is_rational(A: Atlas, t: T.Term, P: Path) -> Findings:
         yield Finding(
             "E037",
             f"a rationalized value with an integral, finite or p-adic summand: {T.nf_plain(nf)}",
+            P,
+        )
+
+
+def _is_inverted(
+    A: Atlas, t: T.Term, primes: tuple[int, ...], P: Path
+) -> Findings:
+    """E047: a value with the primes inverted (SPEC §13.41) has no torsion of order divisible by one of them."""
+    try:
+        nf = T.normalize(T.instantiate(t, _sample(t)), A.voc)
+    except (T.TermError, ExprError, KeyError):
+        return
+    bad = sorted({p for q in nf.torsion for p in primes if q % p == 0})
+    if bad:
+        yield Finding(
+            "E047",
+            f"{', '.join(map(str, primes))} inverted, but the value has {bad[0]}-torsion: {T.nf_plain(nf)}",
             P,
         )
 

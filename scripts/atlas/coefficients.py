@@ -110,7 +110,12 @@ def loc_key(loc: Mapping[str, Any] | None) -> tuple[Any, ...] | None:
     None for an integral value. The note does not count."""
     if not loc:
         return None
-    return (loc.get("kind"), loc.get("at"), bool(loc.get("eta")))
+    at = loc.get("at")
+    return (
+        loc.get("kind"),
+        tuple(at) if isinstance(at, list) else at,
+        bool(loc.get("eta")),
+    )
 
 
 def _same(a: Mapping[str, Any] | None, b: Mapping[str, Any] | None) -> bool:
@@ -133,7 +138,7 @@ def localize_nf(
     """A value's normal form, written at the localization `frm` (None: integral), brought to the
     localization `to` (SPEC §13.11): unchanged where the two agree; from an integral value,
     completed at p (`T.localize`), with the characteristic inverted (`invert_char`, given the
-    base's characteristic `char`) or rationalized (`T.rationalize`). None where that is not
+    base's characteristic `char`), with fixed primes inverted (`T.invert`, SPEC §13.41) or rationalized (`T.rationalize`). None where that is not
     determined: another localization to start from, opaque summands, an inversion without a
     characteristic, `to` integral, or `to` a completion at ℓ and η: the atlas does not compute the
     (ℓ,η)-completion of an integral group (SPEC §13.29)."""
@@ -147,6 +152,9 @@ def localize_nf(
     if kind == "completion":
         return T.localize(nf, int(to["at"]))
     if kind == "inversion":
+        primes = T.inverted_primes(to)
+        if primes is not None:
+            return T.invert(nf, primes)
         return invert_char(nf, char) if char is not None else None
     if kind == "rationalization":
         return T.rationalize(nf)

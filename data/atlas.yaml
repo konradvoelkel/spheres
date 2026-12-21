@@ -105,8 +105,8 @@ atlases:
     description: >-
       Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
-    bases: [integral, two_primary, three_primary]
-    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 36}
+    bases: [integral, two_primary, three_primary, p_geq_5, p_geq_11]
+    display: {n_min: 2, n_max: 8, i_min: 1, i_max: 81}
 vocabularies:
   bases:
     - id: perfect_field
@@ -225,6 +225,28 @@ vocabularies:
       symbol: '3'
       properties: [three_primary]
       localization: {kind: completion, at: 3}
+    - id: p_geq_5
+      label: primes ≥ 5 together (2 and 3 inverted)
+      description: >-
+        The components at all primes $p\geq5$ together: for a finitely generated abelian group $A$, the group
+        $A\otimes\mathbb{Z}[1/6]$, which keeps the $p$-primary components for $p\geq5$, drops the $2$- and $3$-primary ones, and makes a
+        free summand $\mathbb{Z}[1/6]$ (written $\mathbb{Z}$ in a value, with the mark $[1/6]$). Like `three_primary`, deliberately not a
+        specialization of `integral`. Added 2026-12-21 (Konrad) for Mimura–Toda's tables of the $p$-primary components of the
+        exceptional groups for the quasi $p$-regular primes, which enter as printed.
+      symbol: p\geq5
+      properties: [p_geq_5]
+      localization: {kind: inversion, at: [2, 3]}
+    - id: p_geq_11
+      label: primes ≥ 11 together (2, 3, 5 and 7 inverted)
+      description: >-
+        The components at all primes $p\geq11$ together: for a finitely generated abelian group $A$, the group
+        $A\otimes\mathbb{Z}[1/210]$, which keeps the $p$-primary components for $p\geq11$ and makes a free summand
+        $\mathbb{Z}[1/210]$ (written $\mathbb{Z}$ in a value, with the mark $[1/210]$). Like `p_geq_5`, not a specialization of
+        `integral`. Added 2026-12-21 (Konrad) for Mimura–Toda's tables of $E_7$ and $E_8$, which are quasi $p$-regular only for
+        $p\geq11$ and enter as printed.
+      symbol: p\geq11
+      properties: [p_geq_11]
+      localization: {kind: inversion, at: [2, 3, 5, 7]}
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
@@ -18499,6 +18521,257 @@ tables:
       - {target: {n: 8}, source: {i: 34}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}_{3}\oplus\mathbb{Z}/3', plain: 'Z_3 + Z/3'}}
       - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+  - id: mimura_toda_1970_p_geq_5
+    atlas: exceptional
+    title: 'Components at the primes $p\geq5$ of $F_4$ and $E_6$ (Mimura–Toda 1970)'
+    base: {id: p_geq_5}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **The components at the primes $p\geq5$ together, not the integral groups:** $\pi_i(G)\otimes\mathbb{Z}[1/6]$ for $3\leq i\leq33$ ($F_4$)
+      and $3\leq i\leq31$ ($E_6$), the atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/6]$. Mimura and Toda give, for each prime $p\geq5$, the
+      $p$-torsion of $\pi_i(K_p(G))$ (Tables 3 and 4, rows $p=5,7,11,13$, "others for $i<34$", respectively "$i<32$", $0$), and a free
+      summand $\mathbb{Z}$ in each degree of a primitive generator (Lemma 4.3: $3,11,15,23$ for $F_4$; $3,9,11,15,17,23$ for $E_6$);
+      $K_p(G)\to G$ is a $p$-equivalence (p. 330) and induces isomorphisms on the $p$-components (Theorem 4.5). A cell is the sum of
+      the printed rows: $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13$, and $\mathbb{Z}_{p^2}$ of the
+      tables is $\mathbb{Z}/p^2$ (Theorem 3.2). That the primes $p\geq17$, absent from the tables, contribute nothing in this range is the
+      atlas's step: there both groups are $p$-equivalent to products of spheres $S^3\times\cdots$ (p. 334), whose first $p$-torsion is
+      $\alpha_1$ on $S^3$ in degree $2p\geq34$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1970, locator: 'Tables 3 and 4 (p. 329)', role: original, note: 'the p-torsion of π_i(K_p(F₄)) for i < 34 and of π_i(K_p(E₆)) for i < 32, rows p = 5, 7, 11, 13'}
+      - {ref: MimuraToda1970, locator: 'Table 1 and Lemma 4.3 (p. 328); p. 330; Theorem 4.5 and the regular primes (p. 334)', note: 'the factors of K_p(G), the free summands, K_p(G) ≃_p G'}
+      - {ref: MimuraToda1970, locator: 'Proposition 3.1 and Theorem 3.2 (p. 324)', note: 'the stable p-stems below 2p(p − 1) − 2, and π_*(B_n(p): p) = Z_{p²} in the degrees 2n + 2i(p − 1), 2 ≤ i ≤ p − 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Tables 1, 3 and 4, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page images (PDF pp. 8, 12–14, 18,
+        110 to 300 dpi). Because Table 2 of the same page omits $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum
+        `mimura_toda_1970_table_2_g2_degree_25`), every row of Tables 3 and 4 was recomputed from the factors of Table 1: on a factor
+        $S^{2m+1}$ the classes $\alpha_i$ ($\mathbb{Z}/p$ in degree $2m+2i(p-1)$) and the unstable classes in degree $2m+2i(p-1)-1$,
+        $i\geq m+1$ ($\alpha_1\circ\alpha_1$ on $S^3$) from Toda's $p$-primary groups; on $B_n(p)$, $n\geq2$, Theorem 3.2; on $B_1(p)$ the
+        class $\alpha_i$ of $S^3$, $i\geq2$, in degree $2+2i(p-1)$, the other classes being joined by $\alpha_1$. Every entry of both tables
+        agrees with this computation (on the sphere factors also the classes $\alpha_1$, $\alpha_1\circ\alpha_1$, $\alpha_2$ one by one); the
+        computation of the sphere factors is the atlas's. The cells agree with the integral groups of $F_4$ for $i\leq23$ (Mimura 1967,
+        Miyauchi–Mukai–Ohara's degree 23 and the atlas's) and of $E_6$ for $10\leq i\leq22$ (`e6_integral_from_primary_parts`), checked by W049.
+    added: '2026-12-21'
+    cells:
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 18}, value: {latex: '\mathbb{Z}/5', plain: 'Z/5'}}
+      - {target: {n: 4}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: 'Z/5 + Z/7 + Z/13'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: 'Z/25 + Z/11'}}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/5', plain: 'Z/5'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/7', plain: 'Z/7'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 24}, value: {latex: '\mathbb{Z}/25', plain: 'Z/25'}}
+      - {target: {n: 6}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: 'Z/5 + Z/7 + Z/13'}}
+      - {target: {n: 6}, source: {i: 27}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 28}, value: {latex: '\mathbb{Z}/7\oplus\mathbb{Z}/11', plain: 'Z/7 + Z/11'}}
+      - {target: {n: 6}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 30}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: 'Z/25 + Z/11'}}
+      - {target: {n: 6}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+  - id: mimura_toda_1970_p_geq_11
+    atlas: exceptional
+    title: 'Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970)'
+    base: {id: p_geq_11}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **The components at the primes $p\geq11$ together, not the integral groups:** $\pi_i(G)\otimes\mathbb{Z}[1/210]$ for $3\leq i\leq41$
+      ($E_7$) and $3\leq i\leq81$ ($E_8$), the atlas writing $\mathbb{Z}$ for $\mathbb{Z}[1/210]$. Both groups are quasi $p$-regular exactly
+      for $p\geq11$ (Theorem 4.2), so Mimura and Toda give the $p$-torsion of $\pi_i(K_p(G))$ for $p\geq11$ only (Tables 5 and 6, rows
+      $p=11,13,17,19$, respectively $11,\dots,37$, "others for $i<42$", respectively "$i<82$", $0$), with a free summand $\mathbb{Z}$ in each
+      degree of a primitive generator (Lemma 4.3: $3,11,15,19,23,27,35$ for $E_7$; $3,15,23,27,35,39,47,59$ for $E_8$). A cell is the sum
+      of the printed rows, $\mathbb{Z}_{p^2}$ being $\mathbb{Z}/p^2$ (Theorem 3.2). $\pi_{74}(E_8)$ has no cell: Table 6 prints
+      $\mathbb{Z}_{p^2}$ at $p=19$ where the group is $\mathbb{Z}/19$ (erratum `mimura_toda_1970_table_6_e8_degree_74`). That the primes
+      above the tables' rows contribute nothing in this range is the atlas's step: there both groups are $p$-equivalent to products of
+      spheres $S^3\times\cdots$ (p. 334), whose first $p$-torsion is $\alpha_1$ on $S^3$ in degree $2p\geq46$, respectively $\geq82$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1970, locator: 'Tables 5 and 6 (p. 329)', role: original, note: 'the p-torsion of π_i(K_p(E₇)) for i < 42 and of π_i(K_p(E₈)) for i < 82, rows p = 11 to 19, respectively 11 to 37'}
+      - {ref: MimuraToda1970, locator: 'Theorem 4.2 (pp. 317–318); Table 1 and Lemma 4.3 (p. 328); p. 330; Theorem 4.5 and the regular primes (p. 334)', note: 'quasi p-regular for p ≥ 11; the factors of K_p(G), the free summands, K_p(G) ≃_p G'}
+      - {ref: MimuraToda1970, locator: 'Proposition 3.1 and Theorem 3.2 (p. 324)', note: 'the stable p-stems below 2p(p − 1) − 2, and π_*(B_n(p): p) = Z_{p²} in the degrees 2n + 2i(p − 1), 2 ≤ i ≤ p − 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Tables 1, 5 and 6, Theorem 4.2, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page images (PDF pp.
+        1–2, 8, 12–14, 18, 110 to 300 dpi). Every row of Tables 5 and 6 was recomputed from the factors of Table 1, as for
+        `mimura_toda_1970_p_geq_5`, with the three factors of $E_8$ that Table 1 misprints corrected (erratum
+        `mimura_toda_1970_table_1_e8_factors`): Table 5 agrees in every entry, Table 6 in every entry but $\pi_{74}$ at $19$. The
+        computation of the sphere factors is the atlas's. No integral cell of $E_7$ or $E_8$ lies in this range to compare with.
+    added: '2026-12-21'
+    cells:
+      - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/11', plain: 'Z/11'}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 38}, value: {latex: '\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/11 + Z/13 + Z/19'}}
+      - {target: {n: 7}, source: {i: 39}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 29}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 30}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 37}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 38}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 39}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 40}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 41}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 42}, value: {latex: '\mathbb{Z}/11', plain: 'Z/11'}}
+      - {target: {n: 8}, source: {i: 43}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 44}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 45}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 46}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 47}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 48}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 49}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 50}, value: {latex: '\mathbb{Z}/13\oplus\mathbb{Z}/19', plain: 'Z/13 + Z/19'}}
+      - {target: {n: 8}, source: {i: 51}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 52}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 53}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 54}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17', plain: 'Z/121 + Z/17'}}
+      - {target: {n: 8}, source: {i: 55}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 56}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 57}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 58}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 59}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 8}, source: {i: 60}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 61}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 62}, value: {latex: '\mathbb{Z}/11\oplus\mathbb{Z}/169\oplus\mathbb{Z}/19\oplus\mathbb{Z}/31', plain: 'Z/11 + Z/169 + Z/19 + Z/31'}}
+      - {target: {n: 8}, source: {i: 63}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 64}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 65}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 66}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/17\oplus\mathbb{Z}/23', plain: 'Z/121 + Z/17 + Z/23'}}
+      - {target: {n: 8}, source: {i: 67}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 68}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 69}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 70}, value: {latex: '\mathbb{Z}/169\oplus\mathbb{Z}/17\oplus\mathbb{Z}/19\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/169 + Z/17 + Z/19 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 71}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 72}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 73}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 75}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 76}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 77}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 78}, value: {latex: '\mathbb{Z}/121\oplus\mathbb{Z}/289\oplus\mathbb{Z}/23\oplus\mathbb{Z}/29', plain: 'Z/121 + Z/289 + Z/23 + Z/29'}}
+      - {target: {n: 8}, source: {i: 79}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
   - id: yang_2026_so_27
     atlas: classical_so
     title: '2-primary components of $\pi_{27}(\operatorname{SO}(n))$ (Yang et al. 2026)'
@@ -25049,6 +25322,69 @@ errata:
       note: >-
         Tables 1 and 2 read on the page images (PDF pp. 12–13, 130 dpi). The groups of the spheres, of $\operatorname{SU}(3)$ and of
         $\operatorname{SO}(7)$ are the atlas's cells; that $\alpha_1\circ\alpha_1\neq0$ on $S^3$ and the argument with the sequences are the atlas's.
+    added: '2026-12-21'
+  - id: mimura_toda_1970_table_6_e8_degree_74
+    kind: error
+    title: 'Mimura–Toda 1970, Table 6: $\pi_{74}(E_8)$ at $19$ is $\mathbb{Z}/19$'
+    statement: >-
+      Table 6 (p. 329) prints $\mathbb{Z}_{p^2}$ for the $19$-torsion of $\pi_{74}(E_8)$. By Table 1, read with the degrees of the
+      generators, $K_{19}(E_8)=B_1(19)\times B_{11}(19)\times S^{15}\times S^{27}\times S^{35}\times S^{47}$ (erratum
+      `mimura_toda_1970_table_1_e8_factors`). Degree 74 is $4p-2$: there $B_1(19)$, the $S^3$-bundle over $S^{39}$, has $\alpha_2$ of $S^3$
+      alone, $\mathbb{Z}/19$, as $B_1(p)$ has in degree $4p-2$ in every other row of the tables ($G_2$ at 5 in degree 18, $E_8$ at
+      $11,13,17$ in degrees $42,50,66$, all printed $\mathbb{Z}_p$). $B_{11}(19)$ has $19$-torsion only in degrees $23+36i-1$ (Theorem
+      3.2), and the spheres have it in degrees $50,62,70$ and from $82$ on. The printed $\mathbb{Z}_{p^2}$ fits the misprinted factor
+      $S^{39}$ of Table 1, whose $\alpha_1$ lies in degree 74.
+    sources:
+      - {ref: MimuraToda1970, locator: 'Table 6 (p. 329)', says: 'at $p=19$: $\mathbb{Z}_{p^2}$ in degree 74'}
+      - {ref: MimuraToda1970, locator: 'Table 1 (p. 328) with (1.5) and Theorem 1.1 (p. 318)', says: '$K_{19}(E_8)$ has the factors $B_1(19)=B(3,39)$, $B_{11}(19)=B(23,59)$ and spheres $S^{15},S^{27},S^{35},S^{47}$'}
+      - {ref: MimuraToda1970, locator: 'Proposition 3.1 and Theorem 3.2 (p. 324)', says: '$\pi_{2n+1+t}(B_n(p):p)=\mathbb{Z}_{p^2}$ for $t=2i(p-1)-1$, $2\leq i\leq p-1$, else $0$ for $t<2p(p-1)-2$, in the range $t<2(n+1)(p-1)-2$'}
+    about:
+      - {atlas: exceptional, target: {n: 8}, source: {i: 74}}
+    resolution:
+      state: resolved
+      text: >-
+        The $19$-component of $\pi_{74}(E_8)$ is $\mathbb{Z}/19$. Every other entry of Tables 3 to 6 agrees with the same computation from
+        the factors of Table 1.
+      by:
+        - {ref: MimuraToda1970, locator: 'Table 1 (p. 328), (1.5) and Theorem 1.1 (p. 318), Theorem 3.2 (p. 324)'}
+    atlas_choice: >-
+      `mimura_toda_1970_p_geq_11` has no cell for $\pi_{74}(E_8)$; the computation's $\mathbb{Z}/19$ rests on the atlas's own step
+      and is not entered.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Tables 1 and 6, (1.5), Theorem 1.1, Proposition 3.1 and Theorem 3.2 read on the page images (PDF pp. 1–2, 8, 12–13, 110 to 300
+        dpi). The $p$-primary groups of the spheres (Toda) and the classes of $B_1(p)$ are the atlas's computation, the same one that
+        reproduces every other entry of the tables.
+    added: '2026-12-21'
+  - id: mimura_toda_1970_table_1_e8_factors
+    kind: misprint
+    title: 'Mimura–Toda 1970, Table 1: three factors of $K_p(E_8)$'
+    statement: >-
+      In the rows of $E_8$, Table 1 (p. 328) prints $B_{15}(11)$ at $p=11$, $S^{29}$ at $p=17$ and $S^{39}$ at $p=19$. The factors must have the
+      cohomology $\Lambda(x_3,x_{15},x_{23},x_{27},x_{35},x_{39},x_{47},x_{59})$ of $E_8$ (1.5), a $B_n(p)$ carrying $x_{2n+1}$ and
+      $\mathcal{P}^1x_{2n+1}=x_{2n+2p-1}$ (Theorem 1.1). $B_{15}(11)$ would carry $x_{31}$ and $x_{51}$, which $E_8$ does not have: the
+      factor is $B_{19}(11)$, on $x_{39}$ and $x_{59}$. At $p=17$ the factors $B_1,B_7,B_{13}$ carry $x_3,x_{35},x_{15},x_{47},x_{27},x_{59}$,
+      so the spheres are $S^{23}$ and $S^{39}$. At $p=19$, $B_1(19)$ carries $x_{39}$ already: the last sphere is $S^{47}$.
+    sources:
+      - {ref: MimuraToda1970, locator: 'Table 1 (p. 328)', says: '$B_1(11)\times B_7(11)\times B_{13}(11)\times B_{15}(11)$; $B_1(17)\times B_7(17)\times B_{13}(17)\times S^{23}\times S^{29}$; $B_1(19)\times B_{11}(19)\times S^{15}\times S^{27}\times S^{35}\times S^{39}$'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the paper itself: (1.5) and Theorem 1.1 (p. 318) and the definition of $K_p(G)$ (p. 318, and p. 330) fix the factors,
+        $B_{19}(11)$, $S^{23}\times S^{39}$ at $17$, $S^{15}\times S^{27}\times S^{35}\times S^{47}$ at $19$. Table 6 agrees with the corrected
+        factors at $11$ and $17$; at $19$ its entry in degree 74 fits the misprint (erratum `mimura_toda_1970_table_6_e8_degree_74`).
+      by:
+        - {ref: MimuraToda1970, locator: '(1.5), Theorem 1.1 and the definition of $K_p(G)$ (p. 318)'}
+    atlas_choice: >-
+      None: Table 1 enters no cell. The checks of Tables 3 to 6 use the corrected factors.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: 'Table 1 read on the page image at 300 dpi (PDF p. 12), (1.5) and Theorem 1.1 at 110 dpi (PDF p. 2).'
     added: '2026-12-21'
   - id: aww_conjecture_5_2_10_subscript
     kind: error

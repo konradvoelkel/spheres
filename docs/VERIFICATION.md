@@ -4805,3 +4805,18 @@ the page images (PDF pp. 12–14, 130 dpi). Entry `e6_integral_from_primary_part
 3-primary cells (Kachi, Kachi–Mimura) and Table 4; Table 4 checked in this range against the factors of Table 1. Erratum
 `mimura_toda_1970_table_2_g2_degree_25` (kind `error`): Table 2 has no $7$-torsion in $\pi_{25}(G_2)$, which the splitting at $7$ and two exact
 sequences force; no integral cell for $\pi_{25}(G_2)$.
+
+## Log, 2026-12-21 (Claude, the base `p_geq_5`; Mimura–Toda's Tables 3–6)
+
+Mimura–Toda, Topology 9 (1970), library copy SHA-256 `b7f72c63ce11449b`, read on the page images: (1.1)–(1.5) and Theorem 1.1 (p. 318),
+Proposition 3.1 and Theorem 3.2 (p. 324), Table 1 (p. 328, at 300 dpi), Tables 3–6 (p. 329, at 200 dpi), the definition of $K_p(G)$ and
+$K_p(G)\simeq_pG$ (p. 330), Theorem 4.5 and the regular primes (p. 334); PDF pp. 1–2, 8, 12–14, 18. Table `mimura_toda_1970_p_geq_5`
+(`citation_checked`): $\pi_i(F_4)\otimes\mathbb{Z}[1/6]$ for $3\leq i\leq33$ and $\pi_i(E_6)\otimes\mathbb{Z}[1/6]$ for $3\leq i\leq31$, the sum of
+the printed rows with the free part of Lemma 4.3. Before entering, every row of Tables 3–6 was recomputed from the factors of Table 1 (Toda's
+$p$-primary groups of the spheres; Theorem 3.2 on $B_n(p)$, $n\geq2$; $\alpha_i$ of $S^3$ on $B_1(p)$): Tables 3, 4 and 5 agree in every entry,
+Table 6 in every entry but one. Erratum `mimura_toda_1970_table_6_e8_degree_74` (kind `error`): $\pi_{74}(E_8)$ at 19 is $\mathbb{Z}/19$, printed
+$\mathbb{Z}_{p^2}$. Erratum `mimura_toda_1970_table_1_e8_factors` (kind `misprint`, resolved by the paper's own (1.5) and Theorem 1.1): $B_{19}(11)$,
+$S^{39}$ at 17 and $S^{47}$ at 19, printed $B_{15}(11)$, $S^{29}$, $S^{39}$. Tables 5 and 6 ($E_7$, $E_8$, rows from $p=11$) say nothing at 5 and 7 and
+are the table `mimura_toda_1970_p_geq_11` on the base `p_geq_11` (`citation_checked`, Konrad's decision of the same day): $E_7$ for
+$3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74; no integral cell of $E_7$, $E_8$ lies there to compare with. The cells of `p_geq_5` agree with the integral cells of $F_4$ ($i\leq23$) and $E_6$ ($10\leq i\leq22$) after inverting 2 and 3 (check
+W049).

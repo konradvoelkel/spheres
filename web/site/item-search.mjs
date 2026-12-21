@@ -44,7 +44,7 @@ const groupPlain = (g) => {
 export const LOC_WORD = {
   completion: (l) => (l.eta ? `(${l.at},η)-complete` : `${l.at}-complete`),
   rationalization: () => "rationalized",
-  inversion: () => "characteristic inverted",
+  inversion: (l) => (Array.isArray(l.at) ? `${l.at.join(", ")} inverted` : "characteristic inverted"),
 };
 /** "π₆₁ˢ = 0", "π₃₀ˢ = ℤ/2, 2-complete": what an entry states, or null (open, a bound, a value without plain form). */
 // "over ℂ" where the base is a ring or field of the atlas's choice (not "spaces (integral)" or a localization).
