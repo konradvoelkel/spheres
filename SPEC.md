@@ -1822,7 +1822,7 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   there is localized: `{kind: completion, at: <prime>}` (the groups of the sphere completed at $p$; the
   $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2 only over
   the fields where it is one, see "Which completion" below) or
-  `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), or, since 2026-12-05,
+  `{kind: inversion, at: char}` (the exponential characteristic of the base inverted; since 2026-12-21 also at a list of primes, §13.41), or, since 2026-12-05,
   `{kind: rationalization}` (the groups tensored with $\mathbb{Q}$, no `at`, §13.20), with an optional `note`.
   A candidate is localized when its item or its item's base is. The value is written as the localized group
   itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
@@ -2754,6 +2754,33 @@ The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$
   $(8,4)$-periodicity (kq, $\tilde f_1\mathrm{KQ}$, $\Sigma^{4,2}\mathrm{ksp}$; `research/spectra-reading.md` §5); rows or pages is K3, open.
 - **Maps.** The unit maps from the sphere, ko → ku, tmf → ko, kq → kgl, realizations, covers; each a map rule with a source.
 - **Sources.** tmf from the tables of Bruner–Rognes (2021), not from charts (§13.38).
+
+### 13.41 Primes inverted: the base `p_geq_5` (Konrad, 2026-12-21; implemented the same day)
+
+Konrad: "a base p_geq_5 like three_primary, so the tables enter as printed". Mimura–Toda (1970) give, for each quasi $p$-regular
+prime $p\geq5$ of $F_4$ and $E_6$, the $p$-torsion of the homotopy (one row per prime, "others: 0" below a bound). §13.11 had
+completion at one prime, the inverted characteristic and rationalization; nothing held all primes $p\geq5$ at once.
+
+- **Field.** `localization: {kind: inversion, at: [2, 3]}`: the groups tensored with $\mathbb{Z}[1/6]$, which keeps the $p$-primary
+  components for $p\geq5$. `at` is a list of distinct primes in increasing order (schema `inverted_primes`; otherwise E034); `at: char`
+  keeps its meaning. On a base or an item, as the other localizations; not on a map rule or implication (E081, as for every inversion).
+- **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic
+  inverted), the torsion as the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`. **E047**: torsion
+  of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036 as before.
+- **Base.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), in the atlas `exceptional`; like
+  `three_primary` not a specialization of `integral`, so no map evaluates there and no rule carries a value to it.
+- **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at 2 and 3 vanishes), for W068
+  on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized base
+  (`two_primary`, `three_primary`, `p_geq_5`) with the explicit integral values of the same cell, the integral one localized first:
+  `Z/720 + Z/6` agrees with `Z/5`. The three bases were silent against the integral ones before; W049 found nothing in the data.
+- **Grid.** The mark is `[1/6]` (the product of the inverted primes), with the words "value with 2 and 3 inverted (⊗ ℤ[1/6])" in the
+  legend, for screen readers and in the drawer; the coefficients view [1/char] does not count it as its own (`markMatches`), and the wild
+  guesses do not rest on it yet. In the data export (`schema/cells.schema.json`) `at` may be such a list; `format_version` stays 1.
+- **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (6 : ℤ)`, the
+  value read in it: `Z` is that ring, `Z/n` for $n$ prime to 6 is `ZMod n` (`ctx.loc = ("inversion", 6)`). Elsewhere no statement.
+- **Data.** `mimura_toda_1970_p_geq_5`: $F_4$ for $3\leq i\leq33$, $E_6$ for $3\leq i\leq31$, from Tables 3 and 4 and Lemma 4.3 (the
+  free part), every row recomputed from the factors of Table 1 before it entered. Tables 5 and 6 ($E_7$, $E_8$) start at $p=11$: those
+  groups are not quasi $p$-regular at 5 and 7, so their 5- and 7-components are not in the paper and they have no value on `p_geq_5`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

@@ -9,6 +9,7 @@ from atlas import domain
 from atlas import lean as L
 from atlas import terms as T
 from atlas.candidates import Candidate
+from atlas.coefficients import loc_key, localize_nf
 from atlas.model import Atlas
 from conftest import ValidateCodes, minimal
 
@@ -512,3 +513,86 @@ def test_a_localized_isomorphism_rule_localizes_what_it_carries() -> None:
     A = Atlas(d)
     (c,) = [x for x in A.candidates() if x.origin_id == "iso35"]
     assert (c.target, c.plain, c.localization) == ({"n": 4}, "Z_2", AT2)
+
+
+# ---- fixed primes inverted (SPEC §13.41) -----------------------------------------------------
+
+AWAY_FROM_6 = {"kind": "inversion", "at": [2, 3]}
+
+
+@pytest.mark.parametrize(
+    ("integral", "local"),
+    [
+        ("Z/720 + Z/6", "Z/5"),  # π₁₈(E₆)
+        ("Z/1512", "Z/7"),  # π₂₀(E₆)
+        ("Z + Z/2", "Z"),  # π₁₇(E₆): ℤ[1/6] is written Z
+        ("Z/12", "0"),
+    ],
+)
+def test_inversion_at_primes(integral: str, local: str) -> None:
+    done = localize_nf(nf(integral), AWAY_FROM_6)
+    assert done is not None
+    assert T.compare(done, nf(local)) == "equal"
+
+
+def test_inverted_primes_reads_only_increasing_primes() -> None:
+    assert T.inverted_primes(AWAY_FROM_6) == (2, 3)
+    assert T.inverted_primes({"kind": "inversion", "at": "char"}) is None
+    assert T.inverted_primes({"kind": "inversion", "at": [3, 2]}) is None
+    assert T.inverted_primes({"kind": "inversion", "at": [2, 4]}) is None
+    assert (
+        T.invert(nf("Z_2"), (2, 3)) is None
+    )  # no p-adic summand in such a value
+    assert loc_key(AWAY_FROM_6) == ("inversion", (2, 3), False)
+
+
+def with_p_geq_5(plain: str, latex: str) -> dict[str, Any]:
+    d = minimal()
+    d["vocabularies"]["bases"].append(
+        {
+            "id": "p_geq_5",
+            "label": "p ≥ 5",
+            "symbol": "p",
+            "properties": [],
+            "localization": AWAY_FROM_6,
+        }
+    )
+    d["atlases"][1]["bases"].append("p_geq_5")
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="away",
+        base={"id": "p_geq_5"},
+        cells=[
+            {
+                "target": {"n": 3},
+                "source": {"i": 3},
+                "value": {"latex": latex, "plain": plain},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+    return d
+
+
+def test_p_geq_5_base(validate_codes: ValidateCodes) -> None:
+    d = with_p_geq_5("Z", r"\mathbb{Z}")
+    assert (
+        validate_codes(d) == []
+    )  # agrees with the integral Z of π₃(S³) (W049)
+    A = Atlas(d)
+    (c,) = A.table_candidates(A.tables["away"])
+    assert c.localization == AWAY_FROM_6
+    blocks, _ = L.blocks(domain.build(d), d)
+    (b,) = [b for b in blocks if b.key.startswith("away.")]
+    assert "TensorProduct ℤ" in b.statement
+    assert "≃+ (Localization.Away (6 : ℤ))" in b.statement
+    assert validate_codes(with_p_geq_5("0", "0")) == ["W049"]
+
+
+def test_p_geq_5_lean_torsion() -> None:
+    d = with_p_geq_5("Z/5", r"\mathbb{Z}/5")
+    d["tables"][1]["cells"][0].update(target={"n": 4}, source={"i": 5})
+    d["tables"][0]["cells"].pop()  # no integral Z/2 there to disagree with
+    blocks, _ = L.blocks(domain.build(d), d)
+    (b,) = [b for b in blocks if b.key.startswith("away.")]
+    assert b.statement.endswith("(Localization.Away (6 : ℤ)) ≃+ ZMod 5)")

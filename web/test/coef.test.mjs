@@ -44,6 +44,7 @@ test("marks", () => {
   assert.ok(!markMatches({ k: "completion", at: 2 }, "loc", 2)); // completed is not localized
   assert.ok(!markMatches({ k: "completion", at: 2, eta: true }, "comp", 2)); // completed at 2 and η is not ∧₂ (SPEC §13.29)
   assert.ok(markMatches({ k: "inversion" }, "inv", 2));
+  assert.ok(!markMatches({ k: "inversion", at: [2, 3] }, "inv", 2)); // 2 and 3 inverted is not the view [1/char] (SPEC §13.41)
   assert.ok(markMatches({ k: "rationalization" }, "Q", 2)); // a rationalized value is proved for ⊗ℚ
   assert.ok(!markMatches({ k: "rationalization" }, "loc", 2));
 });

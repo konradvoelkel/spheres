@@ -605,7 +605,7 @@
         "object",
         "null"
       ],
-      "description": "null for an integral value; else what the value is of: kind completion (at a prime; with eta true, completed at the prime and at η, SPEC §13.29, which is not the completion at the prime alone), inversion (at a prime or the characteristic) or rationalization.",
+      "description": "null for an integral value; else what the value is of: kind completion (at a prime; with eta true, completed at the prime and at η, SPEC §13.29, which is not the completion at the prime alone), inversion (at the characteristic or at a list of primes) or rationalization.",
       "required": [
         "kind"
       ],
@@ -620,8 +620,13 @@
         "at": {
           "type": [
             "integer",
-            "string"
-          ]
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "description": "A prime (completion), `char` (the characteristic inverted) or a list of primes in increasing order (those primes inverted, SPEC §13.41: [2, 3] is the group tensored with Z[1/6])."
         },
         "eta": {
           "const": true,

@@ -227,7 +227,11 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         out += f" ({'; '.join(bounds)})"
     if ctx.loc:
         kind, p = ctx.loc
-        if kind == "inversion":
+        if kind == "inversion" and p:
+            out += (
+                f"; primes inverted: cell and value are tensored with ℤ[1/{p}]"
+            )
+        elif kind == "inversion":
             out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
         elif ctx.sphere:
             what = (

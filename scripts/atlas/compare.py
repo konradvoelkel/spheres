@@ -91,6 +91,7 @@ def localized_differs(A: Atlas, ca: Candidate, cb: Candidate) -> bool:
     if not (
         loc
         and loc.get("kind") == "inversion"
+        and loc.get("at") == "char"
         and not (ca.localization and cb.localization)
     ):
         return compare_localized(A, ca, cb) == "different"

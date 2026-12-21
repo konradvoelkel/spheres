@@ -10,7 +10,7 @@ from typing import Any
 from . import terms as T
 from .candidates import Candidate, same_localization
 from .coefficients import loc_key
-from .compare import compare_values, localized_differs
+from .compare import compare_loc_terms, compare_values, localized_differs
 from .expr import ExprError, compile_expr
 from .findings import Finding, Findings, Path, items
 from .kinds import KINDS
@@ -41,6 +41,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> Findings:
     explicit = _explicit(A, d)
     yield from _same_cell_twice(explicit)
     yield from _against_each_other(A, explicit)
+    yield from _localized_base_against_integral(A, explicit)
     yield from _implication_bases(A, d)
     try:
         families = {
@@ -124,6 +125,39 @@ def _against_each_other(A: Atlas, explicit: list[Value]) -> Findings:
                         says + "they differ after localizing",
                         (*P, "value"),
                     )
+
+
+def _localized_base_against_integral(
+    A: Atlas, explicit: list[Value]
+) -> Findings:
+    """W049 (SPEC §13.41): a value on a localized base (`two_primary`, `three_primary`, `p_geq_5`, which specialize
+    nothing, so W068 never meets them) against each explicit integral value of the same cell, the integral one localized
+    first: `Z/720 + Z/6` agrees with a `Z/5` with 2 and 3 inverted."""
+    integral: defaultdict[tuple[Any, ...], list[Candidate]] = defaultdict(list)
+    for c, _, it in explicit:
+        if not c.localization and it["base"]["id"] == "integral":
+            integral[c.pos].append(c)
+    for c, P, it in explicit:
+        loc = (A.bases.get(it["base"]["id"]) or {}).get("localization")
+        if not loc or not c.localization:
+            continue
+        for other in integral[c.pos]:
+            how = compare_loc_terms(
+                A,
+                other.term,
+                other.plain,
+                None,
+                c.term,
+                c.plain,
+                c.localization,
+            )
+            if how == "different":
+                yield Finding(
+                    "W049",
+                    f"{other.origin_id!r} says {other.plain!r} integrally, here {c.plain!r} on the base "
+                    f"{it['base']['id']!r}; they differ after localizing",
+                    (*P, "value"),
+                )
 
 
 def _implication_bases(A: Atlas, d: dict[str, Any]) -> Findings:

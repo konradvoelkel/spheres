@@ -369,6 +369,47 @@ def m_w063(d: dict[str, Any]) -> None:
     )
 
 
+AWAY_FROM_6 = {"kind": "inversion", "at": [2, 3]}
+
+
+def away_from_6(d: dict[str, Any], plain: str, latex: str) -> None:
+    """A base `p_geq_5` (2 and 3 inverted, SPEC §13.41) on the classical atlas, with a table at the cell of the integral
+    Z/2 of π_5(S^4)."""
+    d["vocabularies"]["bases"].append(
+        {
+            "id": "p_geq_5",
+            "label": "p ≥ 5",
+            "symbol": "p",
+            "properties": [],
+            "localization": AWAY_FROM_6,
+        }
+    )
+    d["atlases"][1]["bases"].append("p_geq_5")
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="away",
+        base={"id": "p_geq_5"},
+        cells=[
+            {
+                "target": {"n": 4},
+                "source": {"i": 5},
+                "value": {"latex": latex, "plain": plain},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+
+
+def m_e047(d: dict[str, Any]) -> None:
+    # 2 and 3 inverted, and still 3-torsion
+    away_from_6(d, "Z/3", "\\mathbb{Z}/3")
+
+
+def m_w049(d: dict[str, Any]) -> None:
+    # the integral Z/2 with 2 and 3 inverted is 0, not Z/5
+    away_from_6(d, "Z/5", "\\mathbb{Z}/5")
+
+
 def m_w068(d: dict[str, Any]) -> None:
     # the integral Z/2 completed at 2 is Z/2, not Z/4
     localized_table(d, "Z/4", "\\mathbb{Z}/4")
@@ -680,6 +721,14 @@ def x_base_parent(d: dict[str, Any]) -> None:
     }
 
 
+def x_inverted_not_primes(d: dict[str, Any]) -> None:
+    away_from_6(d, "0", "0")
+    d["vocabularies"]["bases"][-1]["localization"] = {
+        "kind": "inversion",
+        "at": [3, 2],
+    }
+
+
 def x_padic_after_text(d: dict[str, Any]) -> None:
     cells = d["tables"][0]["cells"]
     cells[0]["value"] = {"latex": "X", "plain": "some group nobody named"}
@@ -707,6 +756,7 @@ ELSEWHERE: list[tuple[str, Callable[[dict[str, Any]], None], str]] = [
     ("E053", x_lean_slot, "vocabularies.symbols[X].lean"),
     ("E034", x_base_prime, "vocabularies.bases[integral].localization"),
     ("E034", x_base_parent, "vocabularies.bases[C].localization"),
+    ("E034", x_inverted_not_primes, "vocabularies.bases[p_geq_5].localization"),
     ("E035", x_padic_after_text, "tables[tab].cells[1].value"),
     ("E037", x_rational_family, "families[line].value"),
     ("E081", x_map_property, "map_rules[freud].localization"),

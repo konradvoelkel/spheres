@@ -3,6 +3,18 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — The base `p_geq_5`: the components at the primes ≥ 5 of F₄ and E₆
+
+- A localization `{kind: inversion, at: [2, 3]}` (SPEC §13.41): the groups tensored with $\mathbb{Z}[1/6]$, all primes $\geq5$ at once.
+  It is carried through the schema, the comparison with integral values, the validator (E034, new E047), the site (mark $[1/6]$) and Lean
+  (the cell tensored with `Localization.Away (6 : ℤ)`). The base `p_geq_5` of the exceptional atlas uses it.
+- New check W049: a value on a localized base (`two_primary`, `three_primary`, `p_geq_5`) is compared with the integral value of its cell,
+  which is localized first. No check had compared them before, and the data pass it.
+- Mimura–Toda's Tables 3 and 4 entered on it, $F_4$ to degree 33 and $E_6$ to degree 31 (`mimura_toda_1970_p_geq_5`). Every row of
+  Tables 3–6 was recomputed from the factors of their Table 1 first. Two Dissent entries came out of that: Table 6 prints
+  $\mathbb{Z}/19^2$ for $\pi_{74}(E_8)$, which is $\mathbb{Z}/19$, and Table 1 has three misprinted factors of $K_p(E_8)$. Tables 5 and 6
+  ($E_7$, $E_8$) begin at $p=11$, so they have no place on `p_geq_5`.
+
 ## 2026-12-21 — π₂₆ of SU(3), SU(4) and Sp(2)
 
 - $E_6$ integrally in degrees 10 to 22 (entry `e6_integral_from_primary_parts`), from the primary parts at 2 (Kachi), 3

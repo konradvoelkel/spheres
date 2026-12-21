@@ -37,8 +37,8 @@ Table = dict[tuple[str, Key, str], dict[str, Any]]
 
 
 def localization_label(loc: dict[str, Any] | None) -> str | None:
-    """'2-complete', '(2,η)-complete', 'rational', 'characteristic inverted', or None for an
-    integral value."""
+    """'2-complete', '(2,η)-complete', 'rational', 'characteristic inverted', '2, 3 inverted', or None
+    for an integral value."""
     if not loc:
         return None
     if loc.get("kind") == "completion" and loc.get("eta"):
@@ -47,6 +47,9 @@ def localization_label(loc: dict[str, Any] | None) -> str | None:
         return f"{loc.get('at')}-complete"
     if loc.get("kind") == "rationalization":
         return "rational"
+    at = loc.get("at")
+    if isinstance(at, list):
+        return f"{', '.join(map(str, at))} inverted"
     return "characteristic inverted"
 
 
