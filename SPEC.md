@@ -2748,8 +2748,8 @@ The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$
   ko, ku and tmf, and the $K(1)$-local sphere as one row per prime (instead of a page of its own: `research/k1-local-page.md` is
   superseded); `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt
   groups), concrete over ℂ, ℝ and finite fields.
-- **Covers.** The effective covers of KGL are shifts of kgl, so a rule. For KQ, four rows with a periodicity rule or a page each is decided
-  after reading the sources (K3).
+- **Covers.** The effective covers of KGL are shifts of kgl, so a rule. For KQ the very effective covers come in three kinds up to
+  $(8,4)$-periodicity (kq, $\tilde f_1\mathrm{KQ}$, $\Sigma^{4,2}\mathrm{ksp}$; `research/spectra-reading.md` §5); rows or pages is K3, open.
 - **Maps.** The unit maps from the sphere, ko → ku, tmf → ko, kq → kgl, realizations, covers; each a map rule with a source.
 - **Sources.** tmf from the tables of Bruner–Rognes (2021), not from charts (§13.38).
 

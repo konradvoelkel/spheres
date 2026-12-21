@@ -1,6 +1,6 @@
 # Elements, spectra and Ext: widening the atlas
 
-> **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8). Built: W1 (SPEC §13.38–13.40, the format and checks E098–E102).** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
+> **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8). Built: W1 (SPEC §13.38–13.40, the format and checks E098–E102). The reading for W5–W8 is in `spectra-reading.md`.** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
 > (6) the spectra tmf, ko, kq, kgl, possibly their (very) effective covers in the motivic setting, and maybe the K(1)-local sphere; (7) the
 > Ext tables that are the input to the Adams spectral sequence. This note proposes how, in what order, and what needs his word (§8).
 > It builds on `ext-pages-plan.md` (the Ext layer; its §6 P1, P4 and P5 are built, the pages are not) and on `k1-local-page.md` (parked
@@ -95,8 +95,10 @@ atlases of spheres, and the site's title stays.
   concrete groups. kq is the same with Grothendieck–Witt and Witt groups (from memory; to be read in `AnanyevskiyElmantoRondigsYakerson2023`
   and `CulverQuigley2020kq`).
 - **The covers.** For KGL, the effective covers are shifts of kgl by Bott periodicity, f_q KGL ≃ Σ^{2q,q} kgl (from memory), so they need no
-  cells: a rule says so. For KQ, the very effective covers come in four kinds up to (8,4)-periodicity, with the very effective cover of KQ itself
-  being kq (from memory). Proposal: rows for the four kinds and a periodicity rule, decided after reading the sources (§8, K3).
+  cells: a rule says so. For KQ, the very effective covers come in **three** kinds up to (8,4)-periodicity, not four: kq, f̃₁KQ and
+  f̃₂KQ ≃ Σ^{4,2}ksp, with f̃₃ = f̃₄ ≃ Σ^{8,4}kq (**read** 2026-12-21: Bachmann, arXiv 1610.01346v3, Thm 16; Morris, arXiv 2506.16672v3,
+  §3.2; `spectra-reading.md` §5). f̃₁KQ is computed nowhere that was read. Proposal: rows for kq and ksp, f̃₁KQ open with a reason, and a
+  periodicity rule with f̃₃ = f̃₄ (§8, K3).
 - **tmf.** π\*(tmf) at 2 and at 3, periodic of period 192 at 2 and 72 at 3 (from memory). The groups in a range of a few hundred degrees are
   in Bruner–Rognes, *The Adams spectral sequence for topological modular forms* (AMS, 2021; not on arXiv, a book to fetch, §8 K6); most other
   sources draw charts.
@@ -174,7 +176,7 @@ D5 of `ext-pages-plan.md` (ℝ before BP\_\*BP), so D5 stays open.
 |---|---|---|
 | K1 | Elements as element tables and relations as items (§3.1)? | yes |
 | K2 | Spectra as atlases under a heading "Spectra", not counted among the atlases of spheres (§4.1)? | yes |
-| K3 | Covers of KQ as four rows with a periodicity rule, or a page each? | decide after reading the sources (W8) |
+| K3 | Covers of KQ as rows with a periodicity rule, or a page each? | rows: kq, ksp, f̃₁KQ open with a reason; the rule f̃ₙ₊₄ ≃ Σ^{8,4}f̃ₙ and f̃₃ = f̃₄ (proposal after the reading of 2026-12-21, §4.1) |
 | K4 | The K(1)-local sphere as rows of `classical_spectra` instead of a page (§4.3)? | yes |
 | K5 | The decisions of `ext-pages-plan.md` §8 (D1–D8), now that the Ext layer is wanted | D1, D2, D3, D4, D6 yes as proposed there; D7 and D8 as there |
 | K6 | Sources not on arXiv: Toda 1962 (a reference already; whether a copy is at hand to read Ch. XIV at locators is to check), Bruner–Rognes 2021 (tmf), possibly Davis–Mahowald on A(1) and A(2) | to fetch, via `research/literature/for-konrad-pdfs.md` |
