@@ -1,6 +1,6 @@
 # Elements, spectra and Ext: widening the atlas
 
-> **Plan, 2026-12-21. Nothing is decided and nothing is built.** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
+> **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8); nothing is built yet.** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
 > (6) the spectra tmf, ko, kq, kgl, possibly their (very) effective covers in the motivic setting, and maybe the K(1)-local sphere; (7) the
 > Ext tables that are the input to the Adams spectral sequence. This note proposes how, in what order, and what needs his word (§8).
 > It builds on `ext-pages-plan.md` (the Ext layer; its §6 P1, P4 and P5 are built, the pages are not) and on `k1-local-page.md` (parked
@@ -166,6 +166,9 @@ algebra, t ≤ 18), and statements of the form "the generator of order n" for th
 out of reach (`ext-pages-plan.md` §6, last note).
 
 ## 8. Decisions
+
+Konrad, 2026-12-21: all eight as proposed. K3 stays open by its own proposal until the sources for W8 are read. K5 does not name
+D5 of `ext-pages-plan.md` (ℝ before BP\_\*BP), so D5 stays open.
 
 | | Decision (Konrad) | Proposal |
 |---|---|---|

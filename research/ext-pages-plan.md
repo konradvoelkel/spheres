@@ -1,6 +1,6 @@
 # Pages for the steps of a computation: Ext, differentials, extensions
 
-> **Plan, 2026-12-17. Nothing is decided and nothing is built.** Konrad asked for it after Ext over the Steenrod algebra was proved in Lean
+> **Plan, 2026-12-17. Decided 2026-12-21 (by K5 of `elements-spectra-ext-plan.md`): D1–D4 and D6–D8 as proposed; D5 open. P1, P4 and P5 are built (§6).** Konrad asked for it after Ext over the Steenrod algebra was proved in Lean
 > for t ≤ 18 (`new-atlases-plan.md` §4.7): could the atlas have pages "Adams E₂", classical, motivic and C₂-equivariant, and one for Ext over
 > BP_*BP, because a proof needs these tables anyway? The decisions are in §8, the proposed change of `SPEC.md` in §7.
 > How sure each statement is: **read** = read at the locator given; **tested** = run in a script on 2026-12-17 (not in Lean, the script is

@@ -31,8 +31,8 @@ first C₂ proofs and the Freudenthal spike are done), `lean-track-plan.md` (the
 the ten milestones behind it; the decisions for Konrad), `lean-refactoring.md` (review of the Lean code towards mathlib; its §7.2, §7.3, §7.5 are
 open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti; nothing goes there without Konrad), `lean-superstructure.md` (the plan for the library's superstructure: folders, namespaces, `module`, one general form per repeated construction, stability as a foundation package; proposed, nothing built), `lean-wanted-lemmas.md` (parked),
 `new-atlases-plan.md` (two pilots: the groups acting on spheres, built to degree 23 with J, and Ext over the Steenrod algebra in Lean, proved for t ≤ 18),
-`ext-pages-plan.md` (pages for Ext, differentials and extensions; the Ext tables and Ext over ℂ in Lean for t ≤ 8 are built, the pages not), `elements-spectra-ext-plan.md` (widening to elements, the spectra ko, tmf, kq, kgl and the K(1)-local sphere, and the Ext
-layer as one structure; proposed, decisions K1–K8), `k1-local-page.md` (parked; its K(1)-local sphere would become rows of the spectra),
+`ext-pages-plan.md` (pages for Ext, differentials and extensions; decided except D5; the Ext tables and Ext over ℂ in Lean for t ≤ 8 are built, the pages not), `elements-spectra-ext-plan.md` (widening to elements, the spectra ko, tmf, kq, kgl and the K(1)-local sphere, and the Ext
+layer as one structure; K1–K8 decided 2026-12-21, nothing built), `k1-local-page.md` (parked; its K(1)-local sphere would become rows of the spectra),
 `leads-pipeline.md` (daily leads, weekly PRs, the merge gate; built, not live), `llm-benchmark.md` (Max Völkel's proposal; nothing built), and
 `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
 `.claude/agents/literature-reader.md`; seeds, state, findings and proposals there are local and gitignored: never add
