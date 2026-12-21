@@ -43,6 +43,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - The literature campaign has no paper left for a verifier: Asok–Bachmann–Hopkins' Theorem 7.2.2 gives the first stem of $S^{2+d,d}$ in
   characteristic $0$ as an extension of a known sheaf by an unknown one (`abh_s2_first_stem_char0`, $d\geq4$, 24 cells); Oguchi 1964's
   relations among Toda's generators wait for the unstable elements (W9).
+- The atlas's Ext tables ($t\leq60$, classical and over ℂ) are compared class by class with three published computations (Isaksen–Wang–Xu,
+  Lin, Beauvais-Feisthauer–Chatham–Chua; all CC BY 4.0, cut copies in `data/ext/`): all agree, including the ranks of $h_0$, $h_1$, $h_2$.
 - Read against Google's Modern Web Guidance: text follows the browser's font size; copy buttons keep their names and say
   "Copied" beside them; breadcrumbs are a labelled list; the browser bar follows a chosen dark or light mode; the grid map's
   name no longer carries its instructions; the contribute form ties its hints to their fields; "Open all" says one thing and

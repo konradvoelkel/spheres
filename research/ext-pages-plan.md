@@ -108,6 +108,13 @@ class lists for the comparison, also CC BY 4.0: Lin's Ext to $t\leq261$ (Zenodo 
 to stem 256 (Zenodo 8021736, `rank.csv`, `products.csv`), Bruner–Rognes to $t\leq200$ (NIRD 10.11582/2022.00015). Proposal: **our program computes the table; a test compares it with
 the published generators and with both copies of the classical table**, and names come from the papers.
 
+**Done 2026-12-21** (D7): `tests/test_ext_reference.py` compares the tables for $t\leq60$ with Lin and with Beauvais-Feisthauer–Chatham–Chua
+(the dimension in every bidegree, 360 classes) and with Isaksen–Wang–Xu (every classical class and the rank of $h_0$, $h_1$, $h_2$ out of every
+bidegree, 888 maps; every class over ℂ with its weight and τ-torsion). Everything agrees. Their classical E₂ file lists four classes twice
+(names ending in "again", in $(28,8)$, $(28,9)$, $(32,7)$, $(32,8)$), which the other two sources and their own ℂ file do not; a drawing aid, not an
+erratum. The files are cut by `scripts/ext_reference.py` from downloads kept outside the repository. Not yet compared: the products over ℂ,
+A(1) and A(2), and the differentials (`d2.csv` of Zenodo 8021736 is downloaded).
+
 **Verification.** A computed table is neither "read in a source" nor "proved in Lean". Proposal: it says so ("computed by the atlas, agrees with …"); the part that Lean checks is "proved in Lean"; a class
 whose degree and name were read in a table gets that locator. The levels of `verification` stay as they are.
 
@@ -175,5 +182,5 @@ and in the first non-goal, "Not a computation engine: no spectral sequence solve
 | D4 | Are these pages atlases, or a section of their own? | a section of their own, "How the groups are computed" |
 | D5 | ℝ before BP_*BP? | yes: over ℝ more than 1000 cells are empty, over ℂ seven (§4) |
 | D6 | How far do layers 2 and 3 go at first? | stem 22 (P6) |
-| D7 | May the files of Isaksen–Wang–Xu be downloaded from Zenodo, for comparison? | yes, after a look at the licence |
+| D7 | May the files of Isaksen–Wang–Xu be downloaded from Zenodo, for comparison? | yes, after a look at the licence (done 2026-12-21, §5) |
 | D8 | The stems over ℝ are in charts only: does the rule of 2026-12-08 (tables, no charts) stay? | yes; look first for the data behind the charts, and decide again before P7 |

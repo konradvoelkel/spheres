@@ -37,6 +37,18 @@ The only third-party files the site serves:
 | [KaTeX](https://katex.org) | {katex} | MIT | `katex.min.css` and its fonts under `/assets/katex/`, with its licence text (`LICENSE.txt`); the formulas are rendered at build time |
 | [Noto Sans, Noto Sans Math, Noto Sans Symbols 2](https://notofonts.github.io) | 2.004, 2.001, 2.003 | OFL-1.1 | subsets under `/assets/fonts/`, with the licence text (`LICENSE.txt`); cut by `web/assets/fonts/subset.sh` |
 
+## Data kept for tests (not served)
+
+`tests/test_ext_reference.py` compares the atlas's own Ext tables with these published computations. The files in
+`data/ext/` are cut to t ≤ 60 by `scripts/ext_reference.py`, which also says which columns are kept; each file names its
+authors, DOI and licence.
+
+| File | Source | Licence |
+|---|---|---|
+| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
+| lin-classical-e2-rank-2.json | Lin, *Cohomology of the Mod 2 Steenrod algebra*, version t261.2, doi:10.5281/zenodo.7786289 | CC BY 4.0 |
+| bcc-classical-e2-rank-2.json | Beauvais-Feisthauer, Chatham, Chua, *The E2 page of the 2-primary Adams spectral sequence in a large range*, version 1.0.1, doi:10.5281/zenodo.7339847 | CC BY 4.0 |
+
 ## Used to build and check the site, and to run the write path on the server (not served)
 
 """

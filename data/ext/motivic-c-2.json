@@ -23,7 +23,7 @@
   "Dugger-Isaksen, arXiv 0901.1632, section 2 (the dual algebra)",
   "Isaksen, Stable stems, arXiv 1407.8418v2, Table 8 (names of the generators)"
  ],
- "verification": "computed by the atlas; compared with the classical table and with Table 8 (tests/test_ext_motivic.py)",
+ "verification": "computed by the atlas; compared with the classical table, with Table 8 (tests/test_ext_motivic.py), and class by class with Isaksen-Wang-Xu, Lin and Beauvais-Feisthauer-Chatham-Chua (tests/test_ext_reference.py)",
  "rows": [
 [0,0,0,null,null,[[1,0]],[[61,0]],[[63,0]]],
 [0,1,0,null,"h0",[[2,0]],[],[[64,0]]],

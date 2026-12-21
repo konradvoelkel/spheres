@@ -625,7 +625,10 @@ def render(table: Table, base: str, algebra: str = "A") -> str:
                 ],
             ),
         ],
-        "verification": "computed by the atlas; compared with the classical table and with Table 8 (tests/test_ext_motivic.py)"
+        "verification": (
+            "computed by the atlas; compared with the classical table, with Table 8 (tests/test_ext_motivic.py), and class by"
+            " class with Isaksen-Wang-Xu, Lin and Beauvais-Feisthauer-Chatham-Chua (tests/test_ext_reference.py)"
+        )
         if algebra == "A"
         else "computed by the atlas; compared with the literature (tests/test_ext_subalgebras.py)",
     }

@@ -1,0 +1,214 @@
+"""Reference tables of Ext over the Steenrod algebra at 2, cut from published data files, for comparison.
+
+The atlas computes its Ext tables itself (scripts/ext_motivic.py); these files are what others computed, kept to the
+same range so that tests/test_ext_reference.py can compare the two class by class. Each output file names its source,
+its licence (CC BY 4.0 for all of them) and what was changed: only rows with t = stem + f <= TOP are kept, and only
+the columns the comparison reads.
+
+The inputs are downloaded by hand from Zenodo into a directory of their own (they are not in the repository):
+
+    uv run python scripts/ext_reference.py DIR
+
+where DIR has the subdirectories 6987157 (Isaksen-Wang-Xu, Adams charts), 7865526 (Lin, S0_AdamsE2_csv.zip) and
+8021736 (Beauvais-Feisthauer-Chatham-Chua, rank.csv). A missing subdirectory is skipped with a message.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "ext"
+TOP = 60
+
+IWX = {
+    "authors": "Daniel C. Isaksen, Guozhen Wang, Zhouli Xu",
+    "title": "Classical and C-motivic Adams charts",
+    "doi": "10.5281/zenodo.6987156",
+    "record": "https://zenodo.org/records/6987157",
+    "license": "CC-BY-4.0",
+}
+
+
+def _changes(what: str) -> str:
+    return f"cut to t = stem + f <= {TOP}; {what}"
+
+
+def iwx(src: Path) -> list[tuple[str, dict]]:
+    out = []
+    classical = []
+    with (src / "Adams-classical-E2.csv").open(
+        newline="", encoding="utf-8"
+    ) as fh:
+        for r in csv.DictReader(fh):
+            s, f = int(r["stem"]), int(r["Adams filtration"])
+            if s + f <= TOP:
+                classical.append(
+                    [
+                        s,
+                        f,
+                        r["name"],
+                        r["h0info"] == "loc",
+                        r["h0target"],
+                        r["h1target"],
+                        r["h2target"],
+                    ]
+                )
+    out.append(
+        (
+            "iwx-classical-e2-2.json",
+            {
+                **IWX,
+                "file": "Adams-classical-E2.csv",
+                "changes": _changes(
+                    "columns stem, Adams filtration, name, whether h0info is loc, h0target, h1target, h2target"
+                ),
+                "columns": [
+                    "stem",
+                    "f",
+                    "name",
+                    "h0_periodic",
+                    "h0",
+                    "h1",
+                    "h2",
+                ],
+                "rows": classical,
+            },
+        )
+    )
+    motivic = []
+    with (src / "Adams-motivic-E2.csv").open(
+        newline="", encoding="utf-8"
+    ) as fh:
+        for r in csv.DictReader(fh):
+            s, f = int(r["stem"]), int(r["Adams filtration"])
+            if s + f <= TOP:
+                motivic.append(
+                    [
+                        s,
+                        f,
+                        int(r["weight"]),
+                        int(r["tautorsion"]),
+                        r["name"],
+                        r["h1target"] == "loc",
+                    ]
+                )
+    out.append(
+        (
+            "iwx-motivic-c-e2-2.json",
+            {
+                **IWX,
+                "file": "Adams-motivic-E2.csv",
+                "changes": _changes(
+                    "columns stem, Adams filtration, weight, tautorsion, name, and whether h1target is loc"
+                ),
+                "columns": [
+                    "stem",
+                    "f",
+                    "w",
+                    "tautorsion",
+                    "name",
+                    "h1_periodic",
+                ],
+                "rows": motivic,
+            },
+        )
+    )
+    return out
+
+
+def _ranks(counts: dict[tuple[int, int], int]) -> list[list[int]]:
+    return [[m, f, n] for (m, f), n in sorted(counts.items()) if n]
+
+
+def lin(src: Path) -> list[tuple[str, dict]]:
+    counts: dict[tuple[int, int], int] = {}
+    with (
+        zipfile.ZipFile(src / "S0_AdamsE2_csv.zip") as z,
+        z.open("csv/S0_AdamsE2_basis.csv") as raw,
+    ):
+        for r in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8")):
+            s, t = int(r["s"]), int(r["t"])
+            if t <= TOP:
+                counts[(t - s, s)] = counts.get((t - s, s), 0) + 1
+    return [
+        (
+            "lin-classical-e2-rank-2.json",
+            {
+                "authors": "Weinan Lin",
+                "title": "Cohomology of the Mod 2 Steenrod algebra",
+                "version": "t261.2",
+                "doi": "10.5281/zenodo.7786289",
+                "record": "https://zenodo.org/records/7865526",
+                "license": "CC-BY-4.0",
+                "file": "S0_AdamsE2_csv.zip, csv/S0_AdamsE2_basis.csv",
+                "changes": _changes(
+                    "the basis rows counted per bidegree (stem = t - s, f = s)"
+                ),
+                "columns": ["stem", "f", "rank"],
+                "rows": _ranks(counts),
+            },
+        )
+    ]
+
+
+def bcc(src: Path) -> list[tuple[str, dict]]:
+    counts: dict[tuple[int, int], int] = {}
+    with (src / "rank.csv").open(newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            m, f = int(r["stem"]), int(r["Adams_filtration"])
+            if m + f <= TOP:
+                counts[(m, f)] = int(r["rank"])
+    return [
+        (
+            "bcc-classical-e2-rank-2.json",
+            {
+                "authors": "Joey Beauvais-Feisthauer, Hood Chatham, Dexter Chua",
+                "title": "The E2 page of the 2-primary Adams spectral sequence in a large range",
+                "version": "1.0.1",
+                "doi": "10.5281/zenodo.7339847",
+                "record": "https://zenodo.org/records/8021736",
+                "license": "CC-BY-4.0",
+                "file": "rank.csv",
+                "changes": _changes("rows of rank 0 left out"),
+                "columns": ["stem", "f", "rank"],
+                "rows": _ranks(counts),
+            },
+        )
+    ]
+
+
+SOURCES = {
+    "6987157": ("Isaksen-Wang-Xu", iwx),
+    "7865526": ("Lin", lin),
+    "8021736": ("Beauvais-Feisthauer-Chatham-Chua", bcc),
+}
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 2:
+        print(__doc__.strip().splitlines()[-4], file=sys.stderr)
+        return 2
+    src = Path(argv[1])
+    jobs = []
+    for sub, (who, read) in SOURCES.items():
+        if (src / sub).is_dir():
+            jobs += read(src / sub)
+        else:
+            print(f"ext_reference: no {sub}/, {who} skipped", file=sys.stderr)
+    for name, obj in jobs:
+        (DATA / name).write_text(
+            json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        print(f"ext_reference: wrote data/ext/{name} ({len(obj['rows'])} rows)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
