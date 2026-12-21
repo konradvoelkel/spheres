@@ -34,6 +34,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
+- [ ] `/open/` for language models (`research/open-problems-review-2026-12-22.md` §3, items 5–7): a Markdown twin linked
+  from the page and `llms.txt`; `/open/classical-unstable/` (1.15 MB) split by sphere or stem range; titles of
+  `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text (task and decision numbers, "Entered on Konrad's word", file hashes, dpi, unlinked item ids): out of the
   data's notes or rephrased, and a build check.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
@@ -196,6 +199,11 @@ the atlas, not an item here.
   2026-12-11: the release page still sits behind a bot check, no preprint on arXiv, no public record of a con-leche
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
+- [ ] From the review of `/open/` (2026-12-22, `research/open-problems-review-2026-12-22.md` §2.1), to read at the
+  locator: Balderrama arXiv 2604.12679 (a motivic Kahn–Priddy theorem) against Hornbostel's Question 2.1
+  (`motivic_nishida_nilpotence`); whether a source states Voevodsky's Conjecture 9 over more bases now that
+  Hopkins–Morel holds over any scheme (Bachmann–Hopkins, Theorems 7.2–7.3); Chen arXiv 2611.39054 (Conjecture 15 for
+  MGL) as context for `voevodsky_slice_convergence`.
 - [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
   spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
   January 2027.

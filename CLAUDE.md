@@ -35,7 +35,7 @@ open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti, and 
 `new-atlases-plan.md` (two pilots: the groups acting on spheres, built to degree 23 with J, and Ext over the Steenrod algebra in Lean, proved for t ≤ 18),
 `ext-pages-plan.md` (pages for Ext, differentials and extensions; decided; the Ext tables (checked against three published computations to t ≤ 60) and Ext over ℂ in Lean for t ≤ 8 are built, the pages not), `elements-spectra-ext-plan.md` (widening to elements, the spectra ko, tmf, kq, kgl and the K(1)-local sphere, and the Ext
 layer as one structure; K1–K8 decided 2026-12-21; W1, the format of elements, built), `spectra-reading.md` (what was read for ko, ku, tmf, the K(1)-local sphere, kgl and kq, with locators), `k1-local-page.md` (superseded: the K(1)-local sphere becomes rows of the spectra, SPEC §13.40),
-`leads-pipeline.md` (daily leads, live since 2026-12-21; weekly PRs and the merge gate, built, off), `llm-benchmark.md` (Max Völkel's proposal; nothing built), and
+`open-problems-review-2026-12-22.md` (every item of `/open/` against the literature of 2023–2026, and why a language model misread the page; done, its proposals are in `TODO.md`), `leads-pipeline.md` (daily leads, live since 2026-12-21; weekly PRs and the merge gate, built, off), `llm-benchmark.md` (Max Völkel's proposal; nothing built), and
 `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
 `.claude/agents/literature-reader.md`; seeds, state, findings and proposals there are local and gitignored: never add
 them to git). Notes that are done or decided are in `research/archive/` (PaperLib, TauCeti, Stacks, the Lean proof campaign, the milestones
