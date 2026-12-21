@@ -1,6 +1,6 @@
 # Pages for the steps of a computation: Ext, differentials, extensions
 
-> **Plan, 2026-12-17. Decided 2026-12-21 (by K5 of `elements-spectra-ext-plan.md`): D1–D4 and D6–D8 as proposed; D5 open. P1, P4 and P5 are built (§6).** Konrad asked for it after Ext over the Steenrod algebra was proved in Lean
+> **Plan, 2026-12-17. Decided 2026-12-21 (by K5 of `elements-spectra-ext-plan.md`): D1–D4 and D6–D8 as proposed; D5 yes (`interim-plan.md` §8, question 14: the ℝ page needs data that is not only in charts). P1, P4 and P5 are built (§6).** Konrad asked for it after Ext over the Steenrod algebra was proved in Lean
 > for t ≤ 18 (`new-atlases-plan.md` §4.7): could the atlas have pages "Adams E₂", classical, motivic and C₂-equivariant, and one for Ext over
 > BP_*BP, because a proof needs these tables anyway? The decisions are in §8, the proposed change of `SPEC.md` in §7.
 > How sure each statement is: **read** = read at the locator given; **tested** = run in a script on 2026-12-17 (not in Lean, the script is
@@ -180,7 +180,7 @@ and in the first non-goal, "Not a computation engine: no spectral sequence solve
 | D2 | Start with P1 and P4? | yes; P4 is small and shows early whether the ℂ table can be proved |
 | D3 | Are the ℂ classes computed by us and compared with the published generators, instead of copied? | yes (§5) |
 | D4 | Are these pages atlases, or a section of their own? | a section of their own, "How the groups are computed" |
-| D5 | ℝ before BP_*BP? | yes: over ℝ more than 1000 cells are empty, over ℂ seven (§4) |
+| D5 | ℝ before BP_*BP? | yes: over ℝ more than 1000 cells are empty, over ℂ seven (§4). **Decided 2026-12-21: yes, once the ℝ data is found outside charts** |
 | D6 | How far do layers 2 and 3 go at first? | stem 22 (P6) |
 | D7 | May the files of Isaksen–Wang–Xu be downloaded from Zenodo, for comparison? | yes, after a look at the licence (done 2026-12-21, §5) |
 | D8 | The stems over ℝ are in charts only: does the rule of 2026-12-08 (tables, no charts) stay? | yes; look first for the data behind the charts, and decide again before P7 |
