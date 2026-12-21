@@ -1321,7 +1321,9 @@ test("what's new, the source tables, the release in the footer, and the image of
   expect(news).toContain("v0.2.0 — 7 December 2026");
   expect(news).toContain("v0.1.0 — 6 December 2026");
   // the footer of every page names the release (or "Unreleased") and links to what's new
-  expect(news).toMatch(/<footer>\s*<a class="v" href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a><span>commit /);
+  expect(news).toMatch(
+    /<footer>\s*<a class="v" href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a><span class="build">commit /,
+  );
   const tables = await (await request.get("/tables/")).text();
   const rows = [...tables.matchAll(/<tr id="table-([a-z0-9_]+)">/g)].map((m) => m[1]);
   expect(rows.length).toBeGreaterThan(30);
@@ -1765,9 +1767,17 @@ test("Lean sources: a statement links its file at the built commit and its line;
   const src = page.locator(".lean-stmt a.lean-src").first();
   const href = await src.getAttribute("href");
   expect(href).toMatch(new RegExp(`^${REPO_URL}/blob/[0-9a-f]{7,40}/lean/AtlasOfSpheres/.+\\.lean#L\\d+$`));
-  // the commit in the link is the one the footer names
-  const commit = (await (await request.get("/atlas.json")).json()).commit.replace("+dirty", "");
+  // the commit in the link is the one the footer names, and the footer's commit links to it (to the repository for a
+  // build with local changes)
+  const built = (await (await request.get("/atlas.json")).json()).commit;
+  const commit = built.replace("+dirty", "");
   expect(href).toContain(`/blob/${commit}/`);
+  const footerCommit = page.locator("footer a.commit");
+  await expect(footerCommit).toHaveText(built);
+  await expect(footerCommit).toHaveAttribute(
+    "href",
+    built.endsWith("+dirty") ? REPO_URL : `${REPO_URL}/commit/${commit}`,
+  );
   if (!LIVE) {
     // the line holds the declaration
     const [, file, line] = href.match(/\/blob\/[0-9a-f]+\/(.+)#L(\d+)$/);
@@ -2402,12 +2412,9 @@ test(
       await expect(main, path).toHaveText(entry);
       await expect(page.locator('main nav.subnav [aria-current="page"]'), path).toHaveText(name);
     }
-    expect(await page.locator("footer a").evaluateAll((as) => as.map((a) => a.textContent).slice(1))).toEqual([
-      "CC BY 4.0",
-      "Apache 2.0",
-      "Impressum",
-      "Privacy",
-    ]);
+    expect(
+      await page.locator("footer a:not(.commit)").evaluateAll((as) => as.map((a) => a.textContent).slice(1)),
+    ).toEqual(["CC BY 4.0", "Apache 2.0", "Impressum", "Privacy"]);
     const edge = async (path) => {
       await page.goto(path);
       return page.locator("main > p.answer").evaluate((p) => getComputedStyle(p).borderLeftColor);

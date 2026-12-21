@@ -192,6 +192,11 @@ body > footer .lic {
   display: block;
   line-height: 1.6rem;
 }
+/* Text with a link inside: a block, so that the spaces around the link stay (a flex box drops them). */
+body > footer .build {
+  display: block;
+  line-height: 1.6rem;
+}
 body > footer > :last-child {
   border-radius: 0 var(--btn-radius) var(--btn-radius) 0;
 }
