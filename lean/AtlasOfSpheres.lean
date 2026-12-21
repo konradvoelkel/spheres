@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Core
 import AtlasOfSpheres.FieldHypotheses
 import AtlasOfSpheres.Companions
+import AtlasOfSpheres.AxiomWalk
 import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSmash
 import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy

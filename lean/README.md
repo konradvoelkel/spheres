@@ -14,7 +14,8 @@ mathlib comes from its cache, TauCeti is built from source (a few minutes). The 
 How the files are written is in [`STYLE.md`](STYLE.md): read it before a package. `ArgumentExport.lean` (run by `scripts/argument_page.py`)
 follows the proof of a proved statement through our declarations and writes what the page of its argument is made from; `scripts/lean_debt.py`
 lists what the files on those ways still owe to the style. `AxiomAudit.lean` (run by `scripts/sync_lean_stubs.py --status-from-lean`) prints the
-axioms of every statement and companion as `#print axioms` would, in one walk with one cache: since Lean `v4.38.0-rc1` one `#print axioms` per
+axioms of every statement and companion as `#print axioms` would, in one walk with one cache (`AtlasOfSpheres/AxiomWalk.lean`,
+which `ArgumentExport.lean` uses for the axioms of its roots too): since Lean `v4.38.0-rc1` one `#print axioms` per
 statement took about 45 minutes, this takes under a minute.
 
 ## Generated files
@@ -106,6 +107,7 @@ atlas), `Groups.lean`, `Equivariant.lean`, `Motivic.lean`, `Maps.lean`. `Core.le
 | `TauCeti.lean` | The classical spheres of the atlas, on TauCeti |
 | `Companions.lean` | Companions: the values of motivic statements, on TauCeti's definitions |
 | `FieldHypotheses.lean` | Hypotheses on the base field |
+| `AxiomWalk.lean` | A tool, not mathematics: the walk of `#print axioms` with one cache for many declarations, used by `AxiomAudit.lean` and `ArgumentExport.lean` |
 
 The theories are in `Theory/`, one folder per area. A folder has one owner when several sessions work at once (`research/lean-track-plan.md`).
 

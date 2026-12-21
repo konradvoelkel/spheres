@@ -1,4 +1,5 @@
 import Lean
+import AtlasOfSpheres.AxiomWalk
 
 /-!
 # The argument of a proved statement, read from the environment
@@ -121,6 +122,9 @@ structure State where
   modules : NameSet := {}
   /-- The namespaces that the source of a module opens. -/
   opens : Std.HashMap Name (Array Name) := {}
+  /-- The walk for the axioms of the roots, with one cache for all of them
+  (`AtlasOfSpheres.AxiomWalk`). -/
+  axiomWalk : AtlasOfSpheres.AxiomWalk.State := {}
 
 /-- The monad of the program. -/
 abbrev M := StateRefT State MetaM
@@ -390,16 +394,19 @@ partial def visit (n : Name) : M Unit := do
   modify fun s ↦ { s with
     declarations := s.declarations.insert n j, order := s.order.push n, open_ := s.open_.erase n }
 
-/-- A root: the declaration a name belongs to, visited, with the axioms it depends on. -/
+/-- A root: the declaration a name belongs to, visited, with the axioms it depends on (one walk
+with one cache for all roots: since Lean `v4.38.0-rc1` a `collectAxioms` per root walks the
+dependencies in mathlib and TauCeti anew each time). -/
 def root (n : Name) : M Json := do
   let env ← getEnv
   unless env.contains n do throwError "unknown declaration {n}"
   let some o ← ownerOf n | throwError "{n} is not a declaration of ours"
   visit o
-  let axioms ← collectAxioms n
+  let (axioms, walk) := (AtlasOfSpheres.AxiomWalk.axiomsOf env n).run (← get).axiomWalk
+  modify fun s ↦ { s with axiomWalk := walk }
   return Json.mkObj [
     ("name", n.toString), ("declaration", o.toString),
-    ("axioms", Json.arr <| (axioms.map (·.toString)).qsort (· < ·) |>.map Json.str)]
+    ("axioms", Json.arr <| axioms.map (Json.str ·.toString))]
 
 /-- The whole export for a list of roots. -/
 def export_ (roots : Array Name) : M Json := do
