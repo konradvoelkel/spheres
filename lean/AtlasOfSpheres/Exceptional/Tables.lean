@@ -5131,4 +5131,14 @@ theorem mimura_toda_1970_p_geq_11.n8_i9 :
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i9
 
+-- ATLAS-STUB-BEGIN: g2_degree_25.n2_i25  sha256:b69a4d9969c5b6a0
+/-- Atlas table cell `g2_degree_25.n2_i25`: $\pi_{25}(G_2)$, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/224 + Z/2. See https://spheres.konradvoelkel.com/exceptional/t/g2_degree_25/ -/
+theorem g2_degree_25.n2_i25 :
+    Nonempty (Additive (G2Pi 25) ≃+ ZMod 224 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_degree_25.n2_i25
+
 end AtlasOfSpheres.Exceptional

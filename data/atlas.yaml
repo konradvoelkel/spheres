@@ -17513,6 +17513,41 @@ tables:
     added: '2026-12-17'
     cells:
       - {target: {n: 2}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+  - id: g2_degree_25
+    atlas: exceptional
+    title: '$\pi_{25}(G_2)$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{25}(G_2)\cong\mathbb{Z}/224\oplus\mathbb{Z}/2$, put together from the primary components: $\mathbb{Z}/32\oplus\mathbb{Z}/2$
+      at $2$ (Yang et al.), $0$ at $3$ (Kachi–Mimura), $0$ at $5$, $\mathbb{Z}/7$ at $7$ (erratum `mimura_toda_1970_table_2_g2_degree_25`),
+      $0$ at the primes $p\geq11$, and no free part ($G_2$ is rationally $S^3\times S^{11}$). No source at hand states the integral group.
+    sketch: >-
+      At $5$, $G_2\simeq_5B_1(5)$, the $S^3$-bundle over $S^{11}$ with characteristic element $\alpha_1(3)$, and the boundary of its homotopy
+      sequence is $\partial(Ex)=\alpha_1(3)\circ x$. By Toda, $\pi_{25}(S^3;5)=\{\alpha_1(3)\circ\alpha_2(10)\}\cong\mathbb{Z}/5$, the image of
+      $\alpha_2(11)\in\pi_{26}(S^{11};5)$; so $\pi_{25}(S^3;5)\to\pi_{25}(G_2;5)$ is zero, and $\pi_{25}(S^{11};5)=0$ (stem $14$, Theorem 13.4) leaves
+      $\pi_{25}(G_2;5)=0$, as Mimura–Toda's Table 2 prints. At $p\geq11$, $G_2\simeq_pS^3\times S^{11}$, and by Theorem 13.4 and (13.6)$'$ neither
+      $\pi_{25}(S^3;p)$ (stem $22$) nor $\pi_{25}(S^{11};p)$ (stem $14<2p-3$) has $p$-torsion.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Lemma 10.3.4 (v4, p. 114)', note: 'the 2-primary component (`yang_2026_g2`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary component (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraToda1970, locator: 'Table 1 (p. 328), Table 2 (p. 329), §2, (2.1)–(2.3) (p. 322), the equivalence $K_p(G)\simeq_pG$ (p. 330)', note: 'the splittings at $5$ and at $p\geq7$, the bundle $B_1(5)$ and its boundary'}
+      - {ref: Toda1962, locator: 'Theorem 13.4 (p. 176), (13.6)$''$ (p. 177), Proposition 13.6 (p. 179)', note: '$\pi_{25}(S^3;5)=\{\alpha_1(3)\circ\alpha_2(10)\}$ and the odd components of $S^3$, $S^{11}$'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Toda's Theorem 13.4, (13.6)$'$, Lemma 13.5 and Proposition 13.6 read on the page images of pp. 176–179 (PDF pp. 183–186, 110 dpi);
+        Mimura–Toda's §2 on the page image of p. 322. The $2$- and $3$-components are the atlas's cells, read earlier. The argument at $5$
+        and combining the components are the atlas's.
+    added: '2026-12-22'
+    cells:
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/224\oplus\mathbb{Z}/2', plain: 'Z/224 + Z/2'}}
   - id: f4_degree_23
     atlas: exceptional
     title: '$\pi_{23}(F_4)$, from Mimura and the extension for $G_2$'
@@ -25477,12 +25512,12 @@ errata:
       state: resolved
       text: >-
         The $7$-component of $\pi_{25}(G_2)$ is $\mathbb{Z}/7$, from the splitting at $7$ and $\pi_{25}(S^3)$; the exact sequences agree. The
-        table's entry for $p=5$ in degree 25 was not checked.
+        table's $0$ at $p=5$ in degree 25 is right (Toda 1962, Proposition 13.6; table `g2_degree_25`).
       by:
         - {ref: MimuraToda1970, locator: 'Table 1 (p. 328) and the equivalence $K_p(G)\simeq_pG$ (p. 330)'}
     atlas_choice: >-
-      No integral cell for $\pi_{25}(G_2)$: the $2$-component is $\mathbb{Z}/32\oplus\mathbb{Z}/2$ (`yang_2026_g2`), the $3$-component $0$,
-      the $7$-component $\mathbb{Z}/7$, and the $5$-component is not settled. The validator's check E096 on `g2_fibration` and
+      The integral cell $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$ (table `g2_degree_25`) carries the $\mathbb{Z}/7$: the $2$-component is
+      $\mathbb{Z}/32\oplus\mathbb{Z}/2$ (`yang_2026_g2`), the $3$- and $5$-components are $0$. The validator's check E096 on `g2_fibration` and
       `spin7_g2_fibration` rejects the value without $\mathbb{Z}/7$.
     verification:
       level: citation_checked
