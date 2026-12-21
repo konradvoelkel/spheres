@@ -3,6 +3,21 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — TauCeti: the way in decided (§7.3); roadmap C drafted; more modules; a five-minute check
+
+- After reading the Tau Ceti channel on Zulip, Konrad adopted `research/tauceti-plan.md` §7.3. Roadmaps are the route in, and Tau Ceti's
+  worker writes the code; there are no `Roadmap: none` pull requests. Roadmap C (Milnor–Witt K-theory) comes first. We contribute to the
+  motivic roadmaps in review (TauCetiRoadmap#7211, #6633), to the equivariant one in preparation and to the model-category series, instead
+  of writing our own. The atlas keeps its frames and builds no general foundations beyond what its statements need. §7.4 surveys who works
+  on what; `scripts/tauceti_survey.py` repeats the survey.
+- `research/roadmaps/MilnorWittKTheory/`: the draft of roadmap C (four layers, Layer 1 in full, `Suggested.lean` compiling against Tau Ceti
+  `main`). `research/tauceti-prs/`: the pilots T2 and T3, prepared and parked; T1 dropped, since on Lean 4.38 it is `rfl`.
+- `Foundations/FibreHomology` and the 18 files above it are Lean modules, and no file uses `import all` any more. A changed proof in
+  `FibreHomology` rebuilds in 59 seconds instead of 9 minutes 19.
+- The `lean_debt` export shares the audit's walk of the axioms (`lean/AtlasOfSpheres/AxiomWalk.lean`): 35 seconds instead of 441, with
+  byte-identical output. `check.sh` runs pytest after the Lean build, because the exporter test needs the library just built. The full
+  check with the Lean build now takes about five minutes.
+
 ## 2026-12-21 — Lean: TauCeti `main-2026-12-20`, Lean v4.38.0-rc1; the TauCeti plan agreed
 
 - The pin moved from TauCeti `main-2026-12-17` to `main-2026-12-20` (mathlib `59eeb89`, Lean `v4.38.0-rc1`); 21 files changed, no
