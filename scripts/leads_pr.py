@@ -7,7 +7,7 @@
 
     # on the server (unit spheres-leads-pr; real Claude costs money: Konrad's word first)
     leads_pr.py run --leads /var/lib/spheres-leads --out /var/lib/spheres-leads-pr/runs \
-        --clone /var/lib/spheres-leads-pr/repo --ledger /var/lib/spheres/spheres.db \
+        --clone /var/lib/spheres-leads-pr/repo --ledger /var/lib/spheres-ledger/ledger.db \
         --claude real --github real
 
 The Anthropic key and the GitHub token are read from files (systemd credentials `leads-anthropic`
@@ -39,7 +39,7 @@ from leads.runner import Env, run  # noqa: E402
 from leads.weekly import WeeklyError  # noqa: E402
 
 from service.drafting import DAILY_CAP  # noqa: E402
-from service.store import Store  # noqa: E402
+from service.store import Ledger  # noqa: E402
 
 # what a dry run copies of the repository (the files the run reads or writes)
 TREE = (
@@ -95,7 +95,7 @@ def arguments() -> argparse.ArgumentParser:
     ap.add_argument(
         "--ledger",
         type=Path,
-        help="spheres.db (real runs; a dry run uses its own)",
+        help="the project's cost ledger, ledger.db (real runs; a dry run uses its own)",
     )
     ap.add_argument("--cap", type=float, default=DAILY_CAP)
     ap.add_argument("--claude", choices=["fake", "real"], default="fake")
@@ -148,7 +148,7 @@ def main(argv: list[str] | None = None) -> int:
         client_factory = claude(a)
         hub, clone, root = github(a, weekly)
         a.out.mkdir(parents=True, exist_ok=True)
-        ledger = Store(a.out / "ledger.db" if a.dry_run else a.ledger)
+        ledger = Ledger(a.out / "ledger.db" if a.dry_run else a.ledger)
     except (LeadsError, ValueError, OSError) as ex:
         print(f"leads_pr: {ex}", file=sys.stderr)
         return 2

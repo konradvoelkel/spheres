@@ -40,7 +40,7 @@ from service.httputil import (
     same_origin,
     send,
 )
-from service.store import Store, today
+from service.store import Ledger, Store, today
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
@@ -215,17 +215,28 @@ def _ledger_amount(r: dict[str, Any]) -> str:
     return f"booked ${r['reserved']:.2f}"
 
 
+def _ledger_who(r: dict[str, Any]) -> str:
+    """The submission a row was booked for; 0 is the leads pipeline (scripts/leads/claude.py)."""
+    return "leads pipeline" if not r["submission"] else f"#{r['submission']}"
+
+
 class Mod:
     def __init__(
         self,
         store: Store,
+        ledger: Ledger,
         repo: Path,
         secret: bytes,
         client_factory: Callable[[], Any],
         origin: str | None = None,
         cap: float = drafting.DAILY_CAP,
     ) -> None:
-        self.store, self.repo, self.secret = store, Path(repo), secret
+        self.store, self.ledger_db, self.repo, self.secret = (
+            store,
+            ledger,
+            Path(repo),
+            secret,
+        )
         self.client_factory, self.origin, self.cap = client_factory, origin, cap
         self.threads: dict[int, threading.Thread] = {}
         for s in store.submissions(
@@ -293,7 +304,7 @@ class Mod:
         groups: dict[str, list[dict[str, Any]]] = {}
         for s in rows:
             groups.setdefault(s["status"], []).append(s)
-        spent = self.store.spent_today()
+        spent = self.ledger_db.spent_today()
         body = [
             f"<h1>Moderation</h1><p>Claude drafts today: ${spent:.2f} of ${self.cap:.2f}.</p>"
         ]
@@ -388,7 +399,7 @@ class Mod:
             sources = ", ".join(esc(u) for u in meta["sources"])
             parts.append(f"<p>Fetched: {sources}</p>")
         if s["status"] == "pending":
-            left = self.cap - self.store.spent_today()
+            left = self.cap - self.ledger_db.spent_today()
             parts += [
                 self.form(
                     f"/mod/s/{s['id']}/draft",
@@ -544,7 +555,14 @@ class Mod:
             return self.redirect(h, f"/mod/s/{sid}")
         t = threading.Thread(
             target=drafting.run,
-            args=(self.store, sid, self.repo, self.client_factory, self.cap),
+            args=(
+                self.store,
+                self.ledger_db,
+                sid,
+                self.repo,
+                self.client_factory,
+                self.cap,
+            ),
             daemon=True,
         )
         self.threads[sid] = t
@@ -682,9 +700,9 @@ class Mod:
         self.out(h, "Doubts", "".join(parts))
 
     def ledger(self, h: BaseHTTPRequestHandler) -> None:
-        rows = self.store.ledger()
+        rows = self.ledger_db.rows()
         t = "".join(
-            f"<tr><td>{esc(r['created'][:16])}</td><td>#{r['submission']}</td><td>{esc(r['model'])}</td>"
+            f"<tr><td>{esc(r['created'][:16])}</td><td>{_ledger_who(r)}</td><td>{esc(r['model'])}</td>"
             f"<td>{_ledger_amount(r)}</td>"
             f"<td>{r['input_tokens'] or 0}/{r['cache_read'] or 0}/{r['cache_write'] or 0}/{r['output_tokens'] or 0}</td>"
             f"<td>{r['web_fetches'] or 0}/{r['web_searches'] or 0}</td><td>{esc(r['note'] or '')}</td></tr>"
@@ -693,7 +711,7 @@ class Mod:
         self.out(
             h,
             "Claude ledger",
-            f"<h1>Claude ledger</h1><p>Today ${self.store.spent_today():.2f} of ${self.cap:.2f} (hard cap, UTC day).</p>"
+            f"<h1>Claude ledger</h1><p>Today ${self.ledger_db.spent_today():.2f} of ${self.cap:.2f} (hard cap, UTC day).</p>"
             '<table class="modlist"><tr><th>When</th><th>Submission</th><th>Model</th><th>Cost</th>'
             f"<th>Tokens in/cache read/cache write/out</th><th>Fetches/searches</th><th>Note</th></tr>{t}</table>",
         )
@@ -748,11 +766,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--origin", default=None)
     ap.add_argument("--anthropic-key-file", type=Path, default=None)
+    ap.add_argument(
+        "--ledger",
+        type=Path,
+        default=None,
+        help="the cost ledger, shared with the leads pipeline (default: STATE/ledger.db)",
+    )
     ap.add_argument("--cap", type=float, default=drafting.DAILY_CAP)
     args = ap.parse_args(argv)
     args.state.mkdir(parents=True, exist_ok=True)
+    store = Store(args.state / "spheres.db")
+    ledger = Ledger(args.ledger or args.state / "ledger.db")
+    moved = ledger.adopt(store.path)  # once, after the split of 2026-12-21
+    if moved:
+        print(
+            f"spheres mod: moved {moved} ledger rows out of spheres.db",
+            file=sys.stderr,
+        )
     mod = Mod(
-        Store(args.state / "spheres.db"),
+        store,
+        ledger,
         args.repo,
         secret_of(args.state),
         drafting.anthropic_client_factory(args.anthropic_key_file),

@@ -15,7 +15,7 @@ import pytest
 
 from service import draft_context, drafting, web
 from service.fake_claude import FakeClient
-from service.store import Store
+from service.store import Ledger, Store
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = (ROOT / "schema/atlas.schema.json").read_text(encoding="utf-8")
@@ -124,6 +124,7 @@ def test_the_draft_sends_the_excerpt_and_records_its_size(
     tmp_path: Path,
 ) -> None:
     store = Store(tmp_path / "s.db")
+    ledger = Ledger(tmp_path / "ledger.db")
     sid = store.add_submission(
         {
             "reference": "Toda 1962",
@@ -132,7 +133,7 @@ def test_the_draft_sends_the_excerpt_and_records_its_size(
         }
     )
     fake = FakeClient()
-    drafting.run(store, sid, ROOT, lambda: fake)
+    drafting.run(store, ledger, sid, ROOT, lambda: fake)
     s = store.submission(sid)
     assert s is not None and s["draft_state"] == "done"
     meta = json.loads(s["draft_meta"])
@@ -157,13 +158,14 @@ def test_a_refused_request_is_explained_and_frees_its_booking(
     tmp_path: Path,
 ) -> None:
     store = Store(tmp_path / "s.db")
+    ledger = Ledger(tmp_path / "ledger.db")
     sid = store.add_submission({"reference": "R", "description": "D"})
 
     class Refusing(FakeClient):
         def _stream(self, **kw: Any) -> Any:
             raise _TooLong
 
-    drafting.run(store, sid, ROOT, Refusing)
+    drafting.run(store, ledger, sid, ROOT, Refusing)
     s = store.submission(sid)
     assert s is not None
     state = s["draft_state"]
@@ -172,7 +174,7 @@ def test_a_refused_request_is_explained_and_frees_its_booking(
         "error: _TooLong: prompt is too long: 1120591 tokens > 1000000 maximum"
     )
     assert "larger than the model's context" in drafting.explain_state(state)
-    assert store.spent_today() == 0  # a 400 is not billed
+    assert ledger.spent_today() == 0  # a 400 is not billed
     assert "context" in json.loads(s["draft_meta"])  # kept after the error
 
 

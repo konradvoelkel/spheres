@@ -25,7 +25,7 @@ from service import mod as modmod
 from service.fake_claude import FakeClient
 from service.limits import Limiter, Limits
 from service.publish import Publisher
-from service.store import Store
+from service.store import Ledger, Store, today
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRIB = (ROOT / "tests/fixtures/contribution_ok.yaml").read_text(
@@ -37,6 +37,11 @@ TOKEN_A, TOKEN_B = "a" * 32, "b" * 32
 @pytest.fixture
 def store(tmp_path: Path) -> Store:
     return Store(tmp_path / "s.db")
+
+
+@pytest.fixture
+def ledger(tmp_path: Path) -> Ledger:
+    return Ledger(tmp_path / "ledger.db")
 
 
 def serve(handler: Any) -> tuple[ThreadingHTTPServer, str]:
@@ -213,14 +218,73 @@ def test_public_submissions_hide_until_decided(store: Store) -> None:
     )
 
 
-def test_ledger_cap_is_hard(store: Store) -> None:
-    a = store.reserve(5.0, 1.5, 1, "m")
-    b = store.reserve(5.0, 1.5, 2, "m")
-    c = store.reserve(5.0, 1.5, 3, "m")
-    assert a and b and c and store.reserve(5.0, 1.5, 4, "m") is None
-    store.settle(a, 0.2, {"input_tokens": 10})
-    assert store.spent_today() == pytest.approx(3.2)
-    assert store.reserve(5.0, 1.5, 4, "m") is not None
+def test_ledger_cap_is_hard(ledger: Ledger) -> None:
+    a = ledger.reserve(5.0, 1.5, 1, "m")
+    b = ledger.reserve(5.0, 1.5, 2, "m")
+    c = ledger.reserve(5.0, 1.5, 3, "m")
+    assert a and b and c and ledger.reserve(5.0, 1.5, 4, "m") is None
+    ledger.settle(a, 0.2, {"input_tokens": 10})
+    assert ledger.spent_today() == pytest.approx(3.2)
+    assert ledger.reserve(5.0, 1.5, 4, "m") is not None
+
+
+def test_the_ledger_is_its_own_database(tmp_path: Path) -> None:
+    """Split of 2026-12-21: spheres.db (submissions with e-mail addresses) has no ledger, so the leads
+    pipeline, which books in the ledger, needs no access to it (research/leads-pipeline.md §8)."""
+    import sqlite3
+
+    Store(tmp_path / "s.db")
+    with sqlite3.connect(tmp_path / "s.db") as c:
+        tables = {
+            r[0]
+            for r in c.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+    assert "ledger" not in tables and {"submissions", "votes"} <= tables
+
+
+def test_the_old_ledger_moves_out_of_spheres_db_once(tmp_path: Path) -> None:
+    import sqlite3
+
+    old = tmp_path / "s.db"
+    c = sqlite3.connect(
+        old
+    )  # spheres.db as it was before the split: the ledger inside
+    c.execute(
+        "CREATE TABLE ledger (id INTEGER PRIMARY KEY, day TEXT NOT NULL, created TEXT NOT NULL, submission INTEGER, "
+        "model TEXT, reserved REAL NOT NULL, dollars REAL, input_tokens INTEGER, output_tokens INTEGER, "
+        "cache_read INTEGER, cache_write INTEGER, web_searches INTEGER, web_fetches INTEGER, "
+        "settled INTEGER NOT NULL DEFAULT 0, note TEXT)"
+    )
+    c.execute(
+        "INSERT INTO ledger (id, day, created, submission, model, reserved, dollars, settled, note) "
+        "VALUES (3, '2026-12-01', 't', 1, 'm', 1.5, 0.7, 1, 'old'), (4, ?, 't', 2, 'm', 1.5, NULL, 0, NULL)",
+        (today(),),
+    )
+    c.commit()
+    c.close()
+    store = Store(
+        old
+    )  # opening it as before keeps the rows until the ledger takes them
+    led = Ledger(tmp_path / "ledger.db")
+    assert led.adopt(store.path) == 2
+    rows = led.rows()
+    assert (
+        [r["id"] for r in rows] == [4, 3]
+        and rows[1]["note"] == "old"
+        and rows[1]["dollars"] == 0.7
+    )
+    assert led.spent_today() == pytest.approx(
+        1.5
+    )  # today's open booking still counts against the cap
+    with sqlite3.connect(old) as c:
+        assert not c.execute(
+            "SELECT 1 FROM sqlite_master WHERE name = 'ledger'"
+        ).fetchone()
+    assert led.adopt(store.path) == 0 and len(led.rows()) == 2  # once
+    assert led.reserve(5.0, 1.0, 5, "m") == 5  # ids go on after the old ones
+    assert Ledger(tmp_path / "other.db").adopt(tmp_path / "missing.db") == 0
 
 
 # ---------- public API ----------------------------------------------------------------------
@@ -367,7 +431,7 @@ def test_vote_api(api: tuple[str, Store, web.App]) -> None:
 
 
 # ---------- drafting (fake client) -------------------------------------------------------------
-def test_draft_with_fake_claude(store: Store) -> None:
+def test_draft_with_fake_claude(store: Store, ledger: Ledger) -> None:
     sid = store.add_submission(
         {
             "reference": "Morel 2012",
@@ -377,7 +441,7 @@ def test_draft_with_fake_claude(store: Store) -> None:
         }
     )
     fake = FakeClient()
-    drafting.run(store, sid, ROOT, lambda: fake)
+    drafting.run(store, ledger, sid, ROOT, lambda: fake)
     s = sub(store, sid)
     assert s["draft_state"] == "done"
     d = json.loads(s["draft"])
@@ -397,33 +461,37 @@ def test_draft_with_fake_claude(store: Store) -> None:
         and "secret@x" not in sent
         and "Morel 2012" in sent
     )
-    led = store.ledger()[0]
+    led = ledger.rows()[0]
     assert led["settled"] == 1 and led["dollars"] == pytest.approx(
         1000 * 4e-6 + 500 * 20e-6 + 30000 * 5e-6
     )
 
 
-def test_draft_over_cap_does_not_call(store: Store) -> None:
+def test_draft_over_cap_does_not_call(store: Store, ledger: Ledger) -> None:
     sid = store.add_submission({"reference": "R", "description": "D"})
     fake = FakeClient()
-    drafting.run(store, sid, ROOT, lambda: fake, cap=1.0)
+    drafting.run(store, ledger, sid, ROOT, lambda: fake, cap=1.0)
     assert (
         sub(store, sid)["draft_state"].startswith("over_cap") and not fake.calls
     )
 
 
-def test_draft_error_is_recorded_and_settled(store: Store) -> None:
+def test_draft_error_is_recorded_and_settled(
+    store: Store, ledger: Ledger
+) -> None:
     sid = store.add_submission({"reference": "R", "description": "D"})
 
     def boom() -> None:
         raise RuntimeError("network down")
 
-    drafting.run(store, sid, ROOT, boom)
+    drafting.run(store, ledger, sid, ROOT, boom)
     assert sub(store, sid)["draft_state"].startswith("error: RuntimeError")
-    assert store.ledger()[0]["settled"] == 1 and store.spent_today() == 0
+    assert ledger.rows()[0]["settled"] == 1 and ledger.spent_today() == 0
 
 
-def test_a_draft_that_fails_midway_keeps_its_reservation(store: Store) -> None:
+def test_a_draft_that_fails_midway_keeps_its_reservation(
+    store: Store, ledger: Ledger
+) -> None:
     """The API may have charged for a call that then failed: book the worst case, not $0."""
     sid = store.add_submission({"reference": "R", "description": "D"})
 
@@ -432,9 +500,9 @@ def test_a_draft_that_fails_midway_keeps_its_reservation(store: Store) -> None:
         def beta(self) -> Any:
             raise TimeoutError("stream cut off")
 
-    drafting.run(store, sid, ROOT, Broken)
+    drafting.run(store, ledger, sid, ROOT, Broken)
     assert sub(store, sid)["draft_state"].startswith("error: TimeoutError")
-    assert store.spent_today() == drafting.RESERVE
+    assert ledger.spent_today() == drafting.RESERVE
 
 
 # ---------- moderation ---------------------------------------------------------------------------
@@ -443,7 +511,13 @@ def moderation(
     tmp_path: Path, store: Store
 ) -> Iterator[tuple[str, Store, modmod.Mod]]:
     # the small atlas: an accepted contribution is validated against it (the real one takes ~25 s)
-    m = modmod.Mod(store, small_repo(tmp_path / "small"), b"k" * 32, FakeClient)
+    m = modmod.Mod(
+        store,
+        Ledger(tmp_path / "ledger.db"),
+        small_repo(tmp_path / "small"),
+        b"k" * 32,
+        FakeClient,
+    )
     srv, base = serve(modmod.make_handler(m))
     yield base, store, m
     srv.shutdown()
@@ -939,12 +1013,28 @@ def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
     with pytest.raises(OSError):
         BoundedUnixServer(
             str(path),
-            modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)),
+            modmod.make_handler(
+                modmod.Mod(
+                    store,
+                    Ledger(tmp_path / "ledger.db"),
+                    ROOT,
+                    b"k" * 32,
+                    FakeClient,
+                )
+            ),
         )
     path.unlink()
     srv = BoundedUnixServer(
         str(path),
-        modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)),
+        modmod.make_handler(
+            modmod.Mod(
+                store,
+                Ledger(tmp_path / "ledger.db"),
+                ROOT,
+                b"k" * 32,
+                FakeClient,
+            )
+        ),
     )
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     assert stat.S_IMODE(path.stat().st_mode) == 0o660
@@ -962,7 +1052,15 @@ def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
     srv.server_close()
     srv2 = BoundedUnixServer(
         str(path),
-        modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)),
+        modmod.make_handler(
+            modmod.Mod(
+                store,
+                Ledger(tmp_path / "ledger.db"),
+                ROOT,
+                b"k" * 32,
+                FakeClient,
+            )
+        ),
     )  # stale socket replaced
     srv2.server_close()
 
