@@ -101,6 +101,11 @@ Burnside ring, Mackey functors, `G`-CW complexes, the orbit category of a group.
    Krull dimension; perfect fields for Morel's theorems).
 6. Names: `MilnorWittK` beside TauCeti's `MilnorK`; our `Action.OrbitCategory` collides with TauCeti's
    `CategoryTheory.Shift.OrbitCategory`.
+7. **Open TauCetiRoadmap pull request #7211** (found 2026-12-21 by lane K; "norm residue isomorphism roadmaps", awaiting review
+   and dependencies) adds an `UnstableMotivicHomotopyTheory` roadmap and moves the norm-residue supplier of
+   `QuadraticFormInvariantsPartII` §3.5 to a new `NormResidueIsomorphism` roadmap. It overlaps D Part I: D is re-planned against
+   it before any of D is written (contribute to it rather than beside it, if it lands). It does not mention Milnor–Witt K-theory,
+   so C is unaffected.
 
 ### 4.3 What changes in our design
 
@@ -153,7 +158,11 @@ Each wave ends at a pause point, as the Lean track does now.
 message waits for Konrad. **U1 started (2026-12-21)**, each lane to its first pause point: lane C prepares T1–T3 in a local
 checkout of TauCeti `main` (descriptions and patches in `research/tauceti-prs/`, nothing opened); lane K drafts roadmap C in
 `research/roadmaps/MilnorWittKTheory/` (survey, the README's skeleton, its first layer with every locator read, `Suggested.lean`
-for that layer compiled against TauCeti `main`); lane U converts `Foundations/FibreHomology` and what it blocks to modules (P2).
+for that layer compiled against TauCeti `main`); lane U converts `Foundations/FibreHomology` and what it blocks to modules (P2). Lane C paused (T1 dropped: on Lean 4.38 it is `rfl`; T2,
+T3 prepared, 26 and 28 lines, building on TauCeti `main`); its main question for Zulip: whether API lemmas for TauCeti's
+own definitions fit `Roadmap: none` at all, since TauCeti's agent rules admit new theorems only for a roadmap target. Lane K
+paused with roadmap C's survey, skeleton (4 layers), Layer 1 in full and `Suggested.lean` compiling; characteristic 2
+included (bilinear `GW`), and the owner of `GW` of bilinear forms in characteristic 2 is its first open boundary question.
 
 ## 6. Decisions for Konrad
 
