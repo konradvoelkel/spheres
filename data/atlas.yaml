@@ -3012,6 +3012,28 @@ references:
       10.1(a), p. 401), 10.2 realizability, 10.4 class invariance, 10.5 telescope (p. 404), 10.6 smashing, 10.7
       localization, 10.8 Boolean algebra; Theorem 10.12 (p. 409) proves 10.1(c), 10.5, 10.6 and 10.7 for $n=1$; summary
       on pp. 410–411.
+  - id: Bousfield1979
+    type: article
+    authors: [Aldridge K. Bousfield]
+    title: The localization of spectra with respect to homology
+    year: 1979
+    venue: Topology
+    volume: '18'
+    pages: 257–281
+    doi: 10.1016/0040-9383(79)90018-1
+    note: >-
+      Read in the journal version (Elsevier PDF), Corollary 4.5 on p. 269 on the page image: $\mathbb{Z}_{(2)}\otimes\pi_iS_K$ is
+      $\mathbb{Z}/2^v$ for $i\equiv7\pmod8$, $i\neq-1$, where $i+1=q2^{v-1}$ with $q$ odd (credited to Adams–Baird and Ravenel).
+  - id: Kylling2015
+    type: thesis
+    authors: [Jonas Irgens Kylling]
+    title: Hermitian K-theory of finite fields via the motivic Adams spectral sequence
+    year: 2015
+    venue: Master's thesis, University of Oslo
+    note: >-
+      Read in the thesis PDF (80 pages), Theorem 4.1.2 (p. 49) and Theorem 4.1.5 (p. 51) on the page images. His ko is the
+      effective cover $f_0\mathrm{KO}$ (§1.5, p. 22), not the very effective $\mathbf{kq}$; he names a missing finiteness condition
+      for strong convergence himself (p. 2).
   - id: BurklundHahnLevySchlank2023
     type: preprint
     authors: [Robert Burklund, Jeremy Hahn, Ishan Levy, Tomer M. Schlank]
@@ -27632,6 +27654,60 @@ errata:
       note: >-
         The table read on the page image of p. 71. The argument uses the atlas's own groups $\pi_{26}(S^3)$ and $\pi_{27}(S^7)$ and the primary decomposition of the spheres (first $p$-torsion of $S^3$ in the stem $2p-3$); it does not depend on Furukawa's other entries.
     added: '2026-12-17'
+  - id: ravenel_1984_8_15_degree_8s_minus_1
+    kind: misprint
+    title: Ravenel 1984, Theorem 8.15, $\pi_{8s-1}L_1S^0$ printed $\mathbb{Z}_{(2)}/(2s)$
+    statement: >-
+      Theorem 8.15(b) prints $\pi_iL_1S^0=\mathbb{Z}_{(2)}/(2s)$ for $i=8s-1$, $s\neq0$, at $p=2$: $\mathbb{Z}/2$ in degree 7. Part
+      (c) of the same theorem says that the image of J maps injectively into $\pi_*L_1S^0$, and the image of J in degree 7 is
+      $\mathbb{Z}/16$. Bousfield's Corollary 4.5 gives $\mathbb{Z}/2^v$ with $8s=q2^{v-1}$, $q$ odd, that is $\mathbb{Z}_{(2)}/(16s)$.
+    sources:
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(b) (p. 393)', says: '$\mathbb{Z}_{(2)}/(2s)$ for $i=8s-1$, $s\neq0$'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(c) (p. 393)', says: 'the first order part of $\pi_*S^0$ (Im J) maps injectively into $\pi_*L_1S^0$'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', says: '$\mathbb{Z}/2^v$ for $i\equiv7\pmod8$, $i\neq-1$, where $i+1=q2^{v-1}$, $q$ odd'}
+    resolution:
+      state: resolved
+      text: >-
+        The printed group contradicts part (c) of the same theorem in degree 7; Bousfield, who credits the computation to
+        Adams–Baird and Ravenel, gives $\mathbb{Z}_{(2)}/(16s)$. A dropped factor 8, near certainly a misprint.
+      by:
+        - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)'}
+    atlas_choice: >-
+      No value of the $E(1)$- or $K(1)$-local sphere is in the atlas yet; when the rows of `classical_spectra` come
+      (SPEC §13.40), degree $8s-1$ follows Bousfield.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Ravenel p. 393 and Bousfield p. 269 read on the page images; $i=7$ gives $v=4$ in Bousfield's formula.
+    added: '2026-12-21'
+  - id: kylling_2015_thm_4_1_2_relation
+    kind: misprint
+    title: Kylling 2015, Theorem 4.1.2, the relation $v^2-h_1^2w_1$ in Ext over motivic $A(1)$
+    statement: >-
+      Theorem 4.1.2 gives Ext over the motivic $A(1)$ over an algebraically closed field with the relation $v^2-h_1^2w_1$. By the
+      bidegrees in the same theorem, $v^2$ lies in $(6,10+4\alpha)$ and $h_1^2w_1$ in $(6,10+6\alpha)$, so the relation is not
+      homogeneous; $h_0^2w_1$ lies in $(6,10+4\alpha)$. Theorem 4.1.5 of the same thesis has $v^2-h_0^2w$.
+    sources:
+      - {ref: Kylling2015, locator: 'Theorem 4.1.2 (p. 49)', says: 'relation $v^2-h_1^2w_1$; bidegrees $h_0$ $(1,1)$, $h_1$ $(1,1+\alpha)$, $v$ $(3,5+2\alpha)$, $w_1$ $(4,8+4\alpha)$'}
+      - {ref: Kylling2015, locator: 'Theorem 4.1.5 (p. 51)', says: 'relation $v^2-h_0^2w$ in the $E_1$- and $E_2$-pages for ko'}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the thesis itself: the degrees of Theorem 4.1.2 and the relation of Theorem 4.1.5 give $v^2=h_0^2w_1$. The
+        atlas's computed table `data/ext/motivic-c-A1-2.json` agrees (`tests/test_ext_subalgebras.py`).
+      by:
+        - {ref: Kylling2015, locator: 'Theorem 4.1.5 (p. 51)'}
+    atlas_choice: >-
+      Ext over the motivic $A(1)$ is computed by the atlas, not transcribed; it has $v^2=h_0^2w_1$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Pp. 49 and 51 read on the page images and in the text layer; the degrees added by hand.
+    added: '2026-12-21'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
