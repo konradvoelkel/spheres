@@ -209,7 +209,7 @@ instance [AlgebraicGeometry.IsReduced S] : (motSphereFt S 0 1).IsLocalDiscrete :
 /-- The presheaf of sets behind `π_{w,w}(𝔾ₘ)`: the `w`-fold `𝔾ₘ`-loops of the units. -/
 def motivicPiSetPresheafSphereIso [AlgebraicGeometry.IsReduced S] (w : ℕ) :
     MotSpaceFtOn.motivicPiSetPresheaf (motSphereFt S 0 1) 0 w ≅
-      gmLoops^[w] (unitsFt S) ⋙ forget GrpCat.{u} :=
+      gmLoopsIter w (unitsFt S) ⋙ forget GrpCat.{u} :=
   MotSpaceFtOn.motivicPiSetPresheafZeroIso _ ((gmVertexIso S).ofIso (motSphereFtIsoGm S)) w
 
 end AtlasOfSpheres

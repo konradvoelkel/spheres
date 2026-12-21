@@ -10,7 +10,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `MotSpaceFtOn.circleSuspension` (`MotivicStabilization.lean`) is the simplicial suspension
 `π_{n+1+w,w}(E) ⟶ π_{n+2+w,w}(E')` of a map `σ : S¹ ∧ E ⟶ E'` on the presheaves of groups, through
-the kernel formula `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)`. In degree `0` there is no kernel
+the kernel formula `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)`. In degree `0` there is no kernel
 formula; this file builds the map on the sets `π_0` from three pieces:
 
 * the extension `R E ⟶ Ω R E'` of the adjoint of `σ` (`MotSpaceFtOn.circleSuspensionLift`), on the

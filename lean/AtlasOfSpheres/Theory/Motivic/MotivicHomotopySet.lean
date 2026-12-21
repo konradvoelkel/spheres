@@ -93,16 +93,16 @@ instance gmLoopSpace_isFibrant : ∀ (w : ℕ) (Z : MotSpaceFtOn S) [Z.IsFibrant
   | w + 1, Z, _ => gmLoopSpace_isFibrant w (gmHomotopyFiber Z)
 
 /-- **The homotopy groups of the derived `𝔾ₘ`-loops are the `𝔾ₘ`-loops of the homotopy groups**:
-`π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)`, the iterated kernels of the restrictions along the
+`π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)`, the iterated kernels of the restrictions along the
 unit sections, for a fibrant pointed space `Z` (`gmFiberPiMap`, `w` times). -/
 def gmLoopSpacePiIso : ∀ (w : ℕ) (Z : MotSpaceFtOn S) [Z.IsFibrant] (m : ℕ),
-    piGrp (gmLoopSpace w Z) m ≅ gmLoops^[w] (piGrp Z m)
+    piGrp (gmLoopSpace w Z) m ≅ gmLoopsIter w (piGrp Z m)
   | 0, _, _, _ => Iso.refl _
   | w + 1, Z, h, m =>
     haveI : Z.IsFibrant := h
     haveI : IsIso (gmFiberPiMap Z m) := inferInstance
     (gmLoopSpacePiIso w (gmHomotopyFiber Z) m).trans
-      (show gmLoops^[w] (piGrp (gmHomotopyFiber Z) m) ≅ gmLoops^[w] (gmLoops (piGrp Z m)) from
+      (show gmLoopsIter w (piGrp (gmHomotopyFiber Z) m) ≅ gmLoopsIter w (gmLoops (piGrp Z m)) from
         @asIso _ _ _ _ _ (isIso_gmLoopsIterMap w (gmFiberPiMap Z m)))
 
 /-- The presheaf of sets `V ↦ π_n((Ω_{𝔾ₘ}^w R X)(V))` behind `π_{n+w, w}(X)`. -/

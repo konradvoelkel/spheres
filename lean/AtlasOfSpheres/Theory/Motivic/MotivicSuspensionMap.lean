@@ -59,7 +59,7 @@ def gmLoopsMap {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) : gmLoop
 
 /-- The iterated `𝔾ₘ`-loops of a map of presheaves of groups. -/
 def gmLoopsIterMap : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (_ : P ⟶ Q),
-    gmLoops^[w] P ⟶ gmLoops^[w] Q
+    gmLoopsIter w P ⟶ gmLoopsIter w Q
   | 0, _, _, φ => φ
   | w + 1, _, _, φ => gmLoopsIterMap w (gmLoopsMap φ)
 
@@ -114,7 +114,7 @@ def motivicSuspension {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S �
 presheaves of groups: the `w`-fold `𝔾ₘ`-loops of
 `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`. -/
 def loopsP1PiIso (Z : MotSpaceFtOn S) [Z.IsFibrant] (n w : ℕ) :
-    gmLoops^[w] (piGrp (loopsP1 Z) n) ≅ gmLoops^[w + 1] (piGrp Z (n + 1)) :=
+    gmLoopsIter w (piGrp (loopsP1 Z) n) ≅ gmLoopsIter (w + 1) (piGrp Z (n + 1)) :=
   @asIso _ _ _ _ (gmLoopsIterMap w (loopsP1PiMap Z n))
     (@isIso_gmLoopsIterMap _ w _ _ (loopsP1PiMap Z n) inferInstance)
 

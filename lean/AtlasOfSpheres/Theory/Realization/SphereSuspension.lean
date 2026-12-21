@@ -302,7 +302,7 @@ sphere to `Map(T(-), S^{d+qσ})` on homotopy presheaves (`piMap`), evaluated at 
 (`piGrpToFix`). A homomorphism in every degree; the unstable and the stable realization maps of the
 atlas are both built on it. -/
 def spherePi (d q n w : ℕ) : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U) →*
-    HomotopyGroup (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt :=
+    HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt :=
   (R.piGrpToFix _ x hx n).comp ((piMap l (sphereMap G d q) n w).app (op U)).hom
 
 /-- **The simplicial suspension of the motivic spheres** goes to the suspension in the last
@@ -313,7 +313,7 @@ theorem spherePi_circleSuspension (d q n w : ℕ)
     spherePi G x hx (d + 1) q (n + 1) w
         (((circleSuspension (sphereCircleMap S d q) n w).app (op U)).hom a) =
       HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
-        (m₀ := ((loops ε)^[w] (rep c d q)).fixPt) (m₀' := ((loops ε)^[w] (rep c (d + 1) q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) (m₀' := ((EqSpace.loopsIter ε w) (rep c (d + 1) q)).fixPt)
         ((circlePairing c d q).loopsIter ε w).fix
         (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.val))
         ((circlePairing c d q).loopsIter ε w).fix_pt circleCube circleCube_boundary
@@ -349,8 +349,8 @@ theorem spherePi_gmSuspension (d q n w : ℕ)
     (a : (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U)) :
     spherePi G x hx d (q + 1) n (w + 1)
         (((gmSuspension (sphereGmMap S d q) n w).app (op U)).hom a) =
-      HomotopyGroup.map (x := ((loops ε)^[w] (rep c d q)).fixPt)
-        (y := ((loops ε)^[w + 1] (rep c d (q + 1))).fixPt)
+      HomotopyGroup.map (x := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
+        (y := ((EqSpace.loopsIter ε (w + 1)) (rep c d (q + 1))).fixPt)
         (((gmFamily G d q).loopsIter ε w).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
         (((gmFamily G d q).loopsIter ε w).fix_pt _) (spherePi G x hx d q n w a) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (gmSuspension_piMap l (sphereMap G d q)

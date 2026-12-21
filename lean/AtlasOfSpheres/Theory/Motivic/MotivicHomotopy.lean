@@ -129,6 +129,35 @@ def gmLoops (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : (SmFtSite S)ᵒᵖ ⥤ Grp
         (P.map_comp _ _)
     exact congrArg (fun g ↦ g.hom x.val) h
 
+/-- The `w`-fold `𝔾ₘ`-loops `gmLoops (⋯ (gmLoops P))` of a presheaf of groups, by recursion on the
+innermost loop: `gmLoopsIter (w + 1) P` is `gmLoopsIter w (gmLoops P)` by definition. This is
+`gmLoops^[w] P` (`gmLoopsIter_eq_iterate`), but Lean's `Nat.iterate` recurses on the outermost
+application, so `gmLoops^[w + 1] P` unfolds to `gmLoops (gmLoops^[w] P)` instead. The suspension
+maps and the loop-space isomorphisms add a loop on the inside, and are built on this unfolding. -/
+def gmLoopsIter : ℕ → ((SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) → (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}
+  | 0, P => P
+  | w + 1, P => gmLoopsIter w (gmLoops P)
+
+@[simp]
+lemma gmLoopsIter_zero (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : gmLoopsIter 0 P = P :=
+  rfl
+
+lemma gmLoopsIter_succ (w : ℕ) (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
+    gmLoopsIter (w + 1) P = gmLoopsIter w (gmLoops P) :=
+  rfl
+
+/-- The outermost loop of `gmLoopsIter (w + 1) P` can be taken last. -/
+lemma gmLoopsIter_succ' : ∀ (w : ℕ) (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}),
+    gmLoopsIter (w + 1) P = gmLoops (gmLoopsIter w P)
+  | 0, _ => rfl
+  | w + 1, P => gmLoopsIter_succ' w (gmLoops P)
+
+/-- `gmLoopsIter w` is the `w`-th iterate of `gmLoops`. -/
+lemma gmLoopsIter_eq_iterate : ∀ (w : ℕ) (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}),
+    gmLoopsIter w P = gmLoops^[w] P
+  | 0, _ => rfl
+  | w + 1, P => (gmLoopsIter_succ' w P).trans (congrArg gmLoops (gmLoopsIter_eq_iterate w P))
+
 /-! ### Pointed spaces -/
 
 /-- The underlying simplicial presheaf of a pointed space. -/
@@ -245,7 +274,7 @@ def abSheafify (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : AbSheafOn S :=
 a pointed space `X`: the intersection of the kernels of the `w` restrictions
 `π_{n+1}(R X(𝔾ₘ^w × V)) ⟶ π_{n+1}(R X(𝔾ₘ^{w-1} × V))` along the unit sections. -/
 def motivicPiPresheaf (X : MotSpaceFtOn S) (n w : ℕ) : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
-  gmLoops^[w] (X.fibrantReplacement.piGrp n)
+  gmLoopsIter w (X.fibrantReplacement.piGrp n)
 
 instance (X : SPsh S) (V : (SmFtSite S)ᵒᵖ) :
     SSet.KanComplex (((SPsh.fibrantReplacement S).obj X).obj V) :=
@@ -255,9 +284,9 @@ instance (X : SPsh S) (V : (SmFtSite S)ᵒᵖ) :
 image of the base point of `X` as its base point: the definition until 2026-12-16. -/
 theorem motivicPiPresheaf_eq_piGrp_basePoint_map (X : MotSpaceFtOn S) (n w : ℕ) :
     motivicPiPresheaf X n w =
-      gmLoops^[w] (SPsh.piGrp ((SPsh.fibrantReplacement S).obj ((MotSpaceFtOn.forget S).obj X))
+      gmLoopsIter w (SPsh.piGrp ((SPsh.fibrantReplacement S).obj ((MotSpaceFtOn.forget S).obj X))
         (X.basePoint.map ((SPsh.toFibrantReplacement S).app _)) n) :=
-  congrArg (fun y ↦ gmLoops^[w] (SPsh.piGrp _ y n)) (SPsh.BasePoint.basePoint_toPointed _)
+  congrArg (fun y ↦ gmLoopsIter w (SPsh.piGrp _ y n)) (SPsh.BasePoint.basePoint_toPointed _)
 
 /-- The motivic homotopy sheaf `π_{n+1+w, w}(X)`, as a Nisnevich sheaf of groups. -/
 def motivicPiGrp (X : MotSpaceFtOn S) (n w : ℕ) : Sheaf (smNisnevichTopology S) AddGrpCat.{u} :=

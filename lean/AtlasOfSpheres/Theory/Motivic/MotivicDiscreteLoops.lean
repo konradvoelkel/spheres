@@ -314,7 +314,7 @@ def gmHomotopyFiber : VertexIso (MotSpaceFtOn.gmHomotopyFiber W) (gmLoops P) whe
 /-- The vertices of the iterated derived `𝔾ₘ`-loops are the iterated `𝔾ₘ`-loops of the vertices. -/
 def gmLoopSpace : ∀ (w : ℕ) {W : MotSpaceFtOn S} [W.IsDiscrete]
     {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}}, VertexIso W P →
-      VertexIso (MotSpaceFtOn.gmLoopSpace w W) (gmLoops^[w] P)
+      VertexIso (MotSpaceFtOn.gmLoopSpace w W) (gmLoopsIter w P)
   | 0, _, _, _, e => e
   | w + 1, _, _, _, e => gmLoopSpace w e.gmHomotopyFiber
 
@@ -391,7 +391,7 @@ def piSetZeroIso {W : MotSpaceFtOn S} [W.IsDiscrete] {P : (SmFtSite S)ᵒᵖ ⥤
 presheaf of sets of the `w`-fold `𝔾ₘ`-loops of the vertices. -/
 def motivicPiSetPresheafZeroIso (X : MotSpaceFtOn S) [X.IsLocalDiscrete]
     {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (e : VertexIso X P) (w : ℕ) :
-    motivicPiSetPresheaf X 0 w ≅ gmLoops^[w] P ⋙ CategoryTheory.forget GrpCat.{u} :=
+    motivicPiSetPresheaf X 0 w ≅ gmLoopsIter w P ⋙ CategoryTheory.forget GrpCat.{u} :=
   have h : IsIso (piSetMap (gmLoopSpaceMap w (discreteRetraction X)) 0) := by
     have (V : (SmFtSite S)ᵒᵖ) :
         IsIso ((piSetMap (gmLoopSpaceMap w (discreteRetraction X)) 0).app V) :=
@@ -412,7 +412,7 @@ instance subsingleton_piGrp (X : MotSpaceFtOn S) [X.IsLocalDiscrete] (n : ℕ)
 
 /-- The `𝔾ₘ`-loops of a trivial presheaf of groups are trivial. -/
 lemma subsingleton_gmLoops (w : ℕ) : ∀ {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}},
-    (∀ V, Subsingleton (P.obj V)) → ∀ V, Subsingleton ((gmLoops^[w] P).obj V) := by
+    (∀ V, Subsingleton (P.obj V)) → ∀ V, Subsingleton ((gmLoopsIter w P).obj V) := by
   induction w with
   | zero => exact fun h ↦ h
   | succ w ih =>

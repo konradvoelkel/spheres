@@ -94,7 +94,7 @@ lemma gmLoops_eq_one {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : ∀ V (a : P.o
   Subtype.ext (h _ a.1)
 
 lemma gmLoops_iterate_eq_one : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}}
-    (_ : ∀ V (a : P.obj V), a = 1) (V : (SmFtSite S)ᵒᵖ) (a : (gmLoops^[w] P).obj V), a = 1
+    (_ : ∀ V (a : P.obj V), a = 1) (V : (SmFtSite S)ᵒᵖ) (a : (gmLoopsIter w P).obj V), a = 1
   | 0, _, h, V, a => h V a
   | w + 1, _, h, V, a => gmLoops_iterate_eq_one w (gmLoops_eq_one h) V a
 

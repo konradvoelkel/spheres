@@ -62,7 +62,7 @@ namespace EqSpace
 
 /-- The value of a family on `w`-fold loops at a point of the sphere `S^{wσ}`. -/
 lemma Family.sphereEval_loopsIter (ε : Bool) {C : TopCat.{0}} (w : ℕ) {K K' : EqSpace.{0}}
-    (Φ : Family C K K') (y : RepSphere 0 w) (c : C) (p : ((EqSpace.loops ε)^[w] K).X) :
+    (Φ : Family C K K') (y : RepSphere 0 w) (c : C) (p : ((EqSpace.loopsIter ε w) K).X) :
     sphereEval ε w K' (y, (Φ.loopsIter ε w).ν (c, p)) = Φ.ν (c, sphereEval ε w K (y, p)) := by
   by_cases hy : y = RepSphere.pt 0 w
   · rw [hy, sphereEval_pt_left, sphereEval_pt_left, Φ.right]
@@ -77,7 +77,7 @@ variable {p q a b d n : ℕ}
 
 /-- Fixed points of the iterated loops of `S^{d+qσ}` as based equivariant maps to `S^{p,q}`,
 `d = p - q`. -/
-def toBasedIdx (b : ℕ) (hp : d = p - q) : C(((loops true)^[b] (rep true d q)).Fix,
+def toBasedIdx (b : ℕ) (hp : d = p - q) : C(((EqSpace.loopsIter true b) (rep true d q)).Fix,
     BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b) (RepSphere (p - q) q)
       (RepSphere.pt (p - q) q)) where
   toFun x := ⟨(RepSphere.congr hp (rfl : q = q)).toContinuousMap.comp (toBased b d q x).val,
@@ -90,20 +90,20 @@ def toBasedIdx (b : ℕ) (hp : d = p - q) : C(((loops true)^[b] (rep true d q)).
 
 /-- The based equivariant map of a fixed point of the iterated loops evaluates the loops at a point
 of the sphere `S^{bσ}`. -/
-lemma toBasedIdx_apply (hp : d = p - q) (x : ((loops true)^[b] (rep true d q)).Fix)
+lemma toBasedIdx_apply (hp : d = p - q) (x : ((EqSpace.loopsIter true b) (rep true d q)).Fix)
     (y : RepSphere 0 b) : (toBasedIdx b hp x).val y =
       RepSphere.congr hp (rfl : q = q) (sphereEval true b (rep true d q) (y, x.val)) := rfl
 
 /-- The base point of the iterated loops goes to the constant map at the base point. -/
-lemma toBasedIdx_pt (hp : d = p - q) : toBasedIdx b hp ((loops true)^[b] (rep true d q)).fixPt =
+lemma toBasedIdx_pt (hp : d = p - q) : toBasedIdx b hp ((EqSpace.loopsIter true b) (rep true d q)).fixPt =
     BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints :=
   Subtype.ext (ContinuousMap.ext fun y ↦ (congrArg (RepSphere.congr hp (rfl : q = q))
     (sphereEval_pt_right true b (rep true d q) y)).trans (RepSphere.congr_pt _ _))
 
 /-- A generalized loop of fixed points as a generalized loop of based equivariant maps. -/
 def c2ValLoop (hp : d = p - q) (hn : n + 1 = a - b)
-    (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) :
+    (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) :
     EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints :=
   GenLoop.congr _ (finCongr hn) (GenLoop.map (toBasedIdx b hp) (toBasedIdx_pt hp) γ)
@@ -111,35 +111,35 @@ def c2ValLoop (hp : d = p - q) (hn : n + 1 = a - b)
 /-- The generalized loop of based equivariant maps evaluates the loop of fixed points at the
 reindexed cube coordinates. -/
 lemma c2ValLoop_apply (hp : d = p - q) (hn : n + 1 = a - b)
-    (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (a - b) → I) :
+    (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) (t : Fin (a - b) → I) :
     c2ValLoop hp hn γ t = toBasedIdx b hp (γ fun i ↦ t (finCongr hn i)) :=
   (GenLoop.congr_apply _ _ t).trans (GenLoop.map_apply _ _ _ _)
 
 /-- The homotopy groups of the fixed points of the iterated loops are the groups
 `π^{C₂}_{a,b}(S^{p,q})`. -/
 def c2Val (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)] :
-    HomotopyGroup (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt →* C2Pi p q a b :=
+    HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt →* C2Pi p q a b :=
   (HomotopyGroup.congrMulEquiv (finCongr hn)).toMonoidHom.comp
     (HomotopyGroup.mapHom (toBasedIdx b hp) (toBasedIdx_pt hp))
 
 /-- `c2Val` sends the class of a generalized loop to the class of its loop of based equivariant
 maps. -/
 lemma c2Val_mk (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)]
-    (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) : c2Val hp hn ⟦γ⟧ = ⟦c2ValLoop hp hn γ⟧ :=
+    (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) : c2Val hp hn ⟦γ⟧ = ⟦c2ValLoop hp hn γ⟧ :=
   HomotopyGroup.congrEquiv_mk _ _
 
 /-- **The suspension by `S¹` in the last simplicial coordinate is the trivial suspension.** -/
 theorem c2Val_circle (hp : d = p - q) (hn : n + 1 = a - b) (hq : q ≤ p) (hb : b ≤ a)
     [NeZero (a - b)] [NeZero (a + 1 - b)] (hp' : d + 1 = p + 1 - q) (hn' : n + 2 = a + 1 - b)
-    (x : HomotopyGroup (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) :
+    (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) :
     c2Val (d := d + 1) (n := n + 1) (p := p + 1) (a := a + 1) hp' hn'
       (HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
-        (m₀ := ((loops true)^[b] (rep true d q)).fixPt)
-        (m₀' := ((loops true)^[b] (rep true (d + 1) q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter true b) (rep true d q)).fixPt)
+        (m₀' := ((EqSpace.loopsIter true b) (rep true (d + 1) q)).fixPt)
         ((circlePairing true d q).loopsIter true b).fix
         (fun k ↦ Subtype.ext (((circlePairing true d q).loopsIter true b).left k.val))
         ((circlePairing true d q).loopsIter true b).fix_pt circleCube circleCube_boundary x)) =
@@ -201,19 +201,19 @@ section Sign
 variable {S : Scheme.{0}} {R : Realization S Unit} {l : R.GmLoop true} (G : GmSphere l true)
 
 /-- The suspension of a generalized loop by `S^σ` in the last loop coordinate. -/
-def gmFamilyLoop (b : ℕ) (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) :
-    GenLoop (Fin (n + 1)) ((loops true)^[b + 1] (rep true d (q + 1))).Fix
-      ((loops true)^[b + 1] (rep true d (q + 1))).fixPt :=
-  GenLoop.map (x := ((loops true)^[b] (rep true d q)).fixPt)
-    (y := ((loops true)^[b + 1] (rep true d (q + 1))).fixPt)
+def gmFamilyLoop (b : ℕ) (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) :
+    GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true (b + 1)) (rep true d (q + 1))).Fix
+      ((EqSpace.loopsIter true (b + 1)) (rep true d (q + 1))).fixPt :=
+  GenLoop.map (x := ((EqSpace.loopsIter true b) (rep true d q)).fixPt)
+    (y := ((EqSpace.loopsIter true (b + 1)) (rep true d (q + 1))).fixPt)
     (((gmFamily G d q).loopsIter true b).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
     (((gmFamily G d q).loopsIter true b).fix_pt _) γ
 
 /-- Evaluating the `S^σ`-suspension of a generalized loop on the cube smashes the value of the loop
 with the cube map `I ⟶ S^σ` in the last coordinate. -/
-lemma cubeEval_gmFamilyLoop (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (n + 1) → I) (s : Fin (b + 1) → I) :
+lemma cubeEval_gmFamilyLoop (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) (t : Fin (n + 1) → I) (s : Fin (b + 1) → I) :
     cubeEval true (b + 1) (rep true d (q + 1)) (s, (gmFamilyLoop G b γ t).val) =
       RepSphere.smash d q 0 1 (cubeEval true b (rep true d q) (fun j ↦ s j.castSucc, (γ t).val),
         repCube 1 fun _ ↦ s (Fin.last b)) := by
@@ -226,8 +226,8 @@ lemma cubeEval_gmFamilyLoop (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep t
 the map of the loop with the identity of `S^σ`. -/
 lemma c2ValLoop_gmFamilyLoop (hp : d = p - q) (hn : n + 1 = a - b) (hp' : d = p + 1 - (q + 1))
     (hn' : n + 1 = a + 1 - (b + 1))
-    (γ : GenLoop (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) (t : Fin (a + 1 - (b + 1)) → I)
+    (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) (t : Fin (a + 1 - (b + 1)) → I)
     (y : RepSphere 0 (b + 1)) :
     (c2ValLoop (p := p + 1) (a := a + 1) hp' hn' (gmFamilyLoop G b γ) t).val y =
       (c2SignSuspensionLoop p q a b (c2ValLoop hp hn γ) t).val (cubeCompare b y) := by
@@ -246,11 +246,11 @@ lemma c2ValLoop_gmFamilyLoop (hp : d = p - q) (hn : n + 1 = a - b) (hp' : d = p 
 theorem c2Val_sign (hp : d = p - q) (hn : n + 1 = a - b)
     [NeZero (a - b)] [NeZero (a + 1 - (b + 1))] (hp' : d = p + 1 - (q + 1))
     (hn' : n + 1 = a + 1 - (b + 1))
-    (x : HomotopyGroup (Fin (n + 1)) ((loops true)^[b] (rep true d q)).Fix
-      ((loops true)^[b] (rep true d q)).fixPt) :
+    (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
+      ((EqSpace.loopsIter true b) (rep true d q)).fixPt) :
     c2Val (q := q + 1) (b := b + 1) (p := p + 1) (a := a + 1) hp' hn'
-      (HomotopyGroup.map (x := ((loops true)^[b] (rep true d q)).fixPt)
-        (y := ((loops true)^[b + 1] (rep true d (q + 1))).fixPt)
+      (HomotopyGroup.map (x := ((EqSpace.loopsIter true b) (rep true d q)).fixPt)
+        (y := ((EqSpace.loopsIter true (b + 1)) (rep true d (q + 1))).fixPt)
         (((gmFamily G d q).loopsIter true b).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
         (((gmFamily G d q).loopsIter true b).fix_pt _) x) =
       c2SignSuspensionHom p q a b (c2Val hp hn x) := by
