@@ -4868,3 +4868,15 @@ open there; no later paper answering them was found.
   Entered: table `g2_degree_25`, $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$ (`citation_checked`; combining the components and the
   argument at $5$ are the atlas's); erratum `mimura_toda_1970_table_2_g2_degree_25` updated.
 
+## Log, 2026-12-22 (Claude, the three leads of the review of `/open/`)
+
+- Balderrama, arXiv 2604.12679v1, text layer, pp. 1–4 and 10–12: Theorem 1.8 (= 3.1), Corollary 1.9 (= 3.2) and Remark 1.10, a stable
+  motivic Kahn–Priddy theorem for the transfer from $B_{\mathrm{\acute et}}C_p$ over a qcqs base with $p$ invertible. No statement on
+  nilpotence; entered as a history line of `motivic_nishida_nilpotence`, status unchanged (`partly`).
+- Bachmann–Hopkins, arXiv 2611.02320v1, text layer, p. 57: Theorems 7.2 and 7.3 ($\mathrm{MGL}/(t_1,t_2,\dots)\simeq H\mathbb{Z}$ and
+  $s_*\mathrm{MGL}\simeq L_*\otimes H\mathbb{Z}$ over every scheme). The whole text searched for the slices of the sphere and for Voevodsky's
+  Conjecture 9: not stated. Entered as a history line of `voevodsky_slices_of_the_sphere`, status unchanged; that Levine's argument
+  would carry over is not claimed.
+- Chen, arXiv 2611.39054v1, text layer, pp. 1–4 and 29: Conjecture 1.4 (= Voevodsky's Conjecture 15) and Theorem 1.5. Entered as
+  context in `voevodsky_slice_convergence` (Conjecture 13), status unchanged. The proofs were not read; §7 discloses AI use.
+

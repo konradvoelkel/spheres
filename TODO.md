@@ -199,11 +199,6 @@ the atlas, not an item here.
   2026-12-11: the release page still sits behind a bot check, no preprint on arXiv, no public record of a con-leche
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
-- [ ] From the review of `/open/` (2026-12-22, `research/open-problems-review-2026-12-22.md` §2.1), to read at the
-  locator: Balderrama arXiv 2604.12679 (a motivic Kahn–Priddy theorem) against Hornbostel's Question 2.1
-  (`motivic_nishida_nilpotence`); whether a source states Voevodsky's Conjecture 9 over more bases now that
-  Hopkins–Morel holds over any scheme (Bachmann–Hopkins, Theorems 7.2–7.3); Chen arXiv 2611.39054 (Conjecture 15 for
-  MGL) as context for `voevodsky_slice_convergence`.
 - [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
   spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
   January 2027.

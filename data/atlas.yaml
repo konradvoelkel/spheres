@@ -2159,6 +2159,18 @@ references:
       the sequels II and III (§1.1). States nothing about motivic spaces or groups of spheres: p. 3 announces that
       forthcoming work of Bachmann and Hopkins on the motivic Wilson space hypothesis relates $\mathbb{C}$-motivic spaces
       to even $MU$-synthetic spaces. Cited by the note `beyond_algebraic_vs_topological_quadrics` only.
+  - id: Balderrama2026KahnPriddy
+    type: preprint
+    authors: [William Balderrama]
+    title: Kahn–Priddy theorems via the norm
+    year: 2026
+    arxiv: '2604.12679'
+    note: >-
+      Read as arXiv v1 (14 Apr 2026), pp. 1–4 and 10–12, in the text layer. Theorem 1.8 (= 3.1) and Corollary 1.9 (= 3.2): over a
+      qcqs scheme $B$ with $p\in\mathcal{O}_B^\times$ the transfer $\Sigma^\infty_+B_{\mathrm{\acute et}}C_p\to\mathbb{1}_B$ induces a split
+      surjection of stable homotopy sheaves $\underline{\pi}_k$ for $k\geq1$. Remark 1.10 contrasts it with Hornbostel's failure of an
+      unstable analogue at $p=2$ for the simplicial $BC_2$. States nothing about nilpotence. Cited by the problem
+      `motivic_nishida_nilpotence`.
   - id: BalderramaOrmsbyQuigley2023
     type: preprint
     authors: [William Balderrama, Kyle Ormsby, J. D. Quigley]
@@ -2280,10 +2292,21 @@ references:
     year: 2026
     arxiv: '2611.02320'
     note: >-
-      Read as arXiv v1 (2 Nov 2026), pp. 2–3 and 58. Theorem 1.4 (= Theorem 7.8): for a field $k$ of characteristic $p$,
+      Read as arXiv v1 (2 Nov 2026), pp. 2–3, 57 and 58. Theorem 7.3: $s_*\mathrm{MGL}\simeq L_*\otimes H\mathbb{Z}$ over every scheme. Theorem 1.4 (= Theorem 7.8): for a field $k$ of characteristic $p$,
       $\pi_{**}\mathbb{1}^\wedge_p\cong\mathrm{Ext}(BP_{2*}BP)\otimes_{\mathbb{Z}[\eta]}K^{MW}_*(k)^\wedge_p$; Theorem 1.5
       (= 7.7): $\pi_{**}\mathrm{MGL}^\wedge_p\cong K^M_*(k)^\wedge_p\otimes L_*$. The bigrading of the Ext term is not
-      spelled out on the pages read. Cited by a note only.
+      spelled out on the pages read. Cited by a note and the problem `voevodsky_slices_of_the_sphere`.
+  - id: Chen2026RigidHomotopy
+    type: preprint
+    authors: [Xuyang Chen]
+    title: Rigid homotopy presheaves with transfers and obstructions to convergence of MGL and effectivity
+    year: 2026
+    arxiv: '2611.39054'
+    note: >-
+      Read as arXiv v1 (28 Nov 2026), pp. 1–4 and 29, in the text layer. Theorem 1.5: Voevodsky's Conjecture 15 holds over every
+      Noetherian scheme of finite Krull dimension, $\pi_{a,b}(f_n\mathrm{MGL}_S)=0$ for $n\geq\max(0,b)$ and $n>a-b+2d$, and fails over an
+      infinite-dimensional Noetherian affine $\mathbb{Q}$-scheme. Single author; §7 says AI models were used for ideation, drafting
+      and the search for both counterexamples. The proofs were not read. Cited by the problem `voevodsky_slice_convergence`.
   - id: HellerOrmsby2014Galois
     type: preprint
     authors: [Jeremiah Heller, Kyle M. Ormsby]
@@ -25050,13 +25073,15 @@ problems:
       field is formally real. An unstable motivic Kahn–Priddy theorem at a prime $p$ would give nilpotence of
       $p$-power torsion in $\pi_{s,w}$, $s\geq1$; at $p=2$ it fails over fields that are not formally real. Over
       $\mathbb{R}$ a non-nilpotent $d_1\in\pi_{32,18}$ exists, torsion by unpublished computations of Isaksen. Odd-primary
-      torsion is open in Hornbostel's paper.
+      torsion is open in Hornbostel's paper. A stable motivic Kahn–Priddy theorem with $B_{\mathrm{\acute et}}C_p$ (Balderrama 2026)
+      says nothing about nilpotence.
     history:
       - {date: '2015-11', event: 'stated (Question 2.1)', ref: Hornbostel2017, locator: 'Question 2.1 (v4, p. 5)', note: 'already in v1 of 23 Nov 2015 (p. 3)'}
       - {date: '2015-11', event: 'no over C: η and μ9 are 2-torsion and not nilpotent; yes over C in weight 0', ref: Hornbostel2017, locator: 'Corollary 1.2(i) (v4, p. 2); discussion after Question 2.1 (v4, p. 5); before Theorem 2.8 (v4, p. 9)', note: 'μ9 not nilpotent by Andrews–Miller (Theorem 1.1 there, not read); η not nilpotent by Morel; both in v1'}
       - {date: '2017-01', event: 'the unstable motivic Kahn–Priddy theorem at p would give nilpotence of p-power torsion; it fails at p = 2 over fields that are not formally real', ref: Hornbostel2017, locator: 'Definition 2.2 (v4, p. 6); Theorems 2.7 and 2.8 (v4, p. 9)', note: 'v1 states the failure only over C, in other bidegrees (Corollary 2.8 there)'}
       - {date: '2017-01', event: 'over R: a non-nilpotent d1 in π_{32,18}', ref: Hornbostel2017, locator: 'Corollary 2.11 (v4, p. 12); §2 (v4, p. 5)', note: 'rests on unpublished computations of Isaksen in bidegrees (32,18) and (31,18); 4d1 = 0 is also reported from Isaksen'}
       - {date: '2017-01', event: 'answered on the zero line (Zibrowius): yes for d ≤ 0 over perfect fields of characteristic ≠ 2; for all d iff the field is formally real', ref: Hornbostel2017, locator: 'Appendix, Proposition A.1 and the statement before it (v4, p. 18)'}
+      - {date: '2026-04', event: 'a stable motivic Kahn–Priddy theorem with the étale classifying space B_ét C_p, over any qcqs base with p invertible; nothing on nilpotence', ref: Balderrama2026KahnPriddy, locator: 'Theorem 1.8 (= 3.1), Corollary 1.9 (= 3.2) and Remark 1.10 (v1, pp. 3–4, 11–12)'}
     about:
       - {atlas: motivic_stable}
       - {atlas: motivic_unstable}
@@ -25067,7 +25092,8 @@ problems:
       note: >-
         Pages 2, 5, 9, 11–13 and 18 of arXiv 1511.07292v4 read rendered, page 6 (Definition 2.2) and pp. 19–21 in the
         text layer; v1 (13 pp.) compared in its text layer for Question 2.1, Corollary 1.2 and Corollary 2.8. Andrews–Miller
-        and Isaksen's unpublished computations are reported by Hornbostel and were not read.
+        and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
+        2026-12-22 in the text layer, pp. 1–4 and 10–12.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
     title: Does the first $p$-torsion of $\pi_*(S^3)$ lift to $\mathrm{SL}_2$ over $\mathbb{C}$?
@@ -25161,13 +25187,15 @@ problems:
       the weight-$0$ slice spectral sequence the Adams–Novikov spectral sequence and predicts
       $\pi_{p,0}(\mathbb{1})=\pi^s_p$, later proved by Levine (`levine_weight_zero`). Levine wrote out the proof of
       the conjecture from the Hopkins–Morel computation of the slices of $\mathrm{MGL}$ (completed by Hoyois), over
-      the fields of his paper, and later identified the two spectral sequences after reindexing. Other base
-      schemes are not recorded here.
+      the fields of his paper, and later identified the two spectral sequences after reindexing. Bachmann and Hopkins
+      prove the slices of $\mathrm{MGL}$ over every scheme, the input of Levine's argument; no source at hand states the
+      conjecture over other bases.
     history:
       - {date: 2002, event: 'stated (Conjecture 9), deduced from Conjectures 1 and 6; the description of the slices credited to Rezk', ref: Voevodsky2002, locator: '§3.4, Conjecture 9 (pp. 11–12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2002, event: 'predicted consequence: over an algebraically closed field of characteristic 0, π_{p,0}(1) = π^s_p', ref: Voevodsky2002, locator: '§7, after (7.7) (p. 27)'}
       - {date: 2013, event: 'proof written out from the Hopkins–Morel theorem (Conjecture 8.1, its proof, Theorem 8.6), without claim to originality; E_2-terms compared over an algebraically closed field of characteristic 0 (Theorem 8.3)', ref: Levine2014, locator: '§8 (v4, pp. 23–29)', note: 'the field hypotheses of §8 are not restated there; the Hopkins–Morel theorem is cited from Hoyois'' preprint'}
       - {date: 2013, event: 'the Betti realization of the slice spectral sequence of the sphere is the Adams–Novikov spectral sequence after reindexing, k algebraically closed of characteristic 0', ref: Levine2013AdamsNovikov, locator: 'Introduction and Theorem 1 (v3, pp. 1–2)'}
+      - {date: '2026-11', event: 'the slices of MGL over every scheme, s_* MGL ≃ L_* ⊗ HZ (the Hopkins–Morel equivalence integrally, Theorem 7.2); the conjecture for the sphere is not stated', ref: BachmannHopkins2026Characteristic, locator: 'Theorems 7.2 and 7.3 (v1, p. 57)'}
     about:
       - {atlas: motivic_stable}
     verification:
@@ -25178,7 +25206,8 @@ problems:
         Every step read at its locator on the page images: Voevodsky's scan pp. 4, 11–12, 27; Levine arXiv
         1201.0283v4 pp. 23–25, 28–29; arXiv 1311.4179v3 pp. 1–2. The status `partly` is the atlas's: the sources read
         settle the conjecture over fields (Levine's setting) and say nothing about other bases (Spitzweck's work over
-        Dedekind domains is not in the atlas).
+        Dedekind domains is not in the atlas). Bachmann–Hopkins arXiv 2611.02320v1 p. 57 read 2026-12-22 in the text layer;
+        the text was searched for the slices of the sphere and Conjecture 9, without a hit.
     added: '2026-12-05'
   - id: voevodsky_zero_slice
     title: The zero slice of the motivic sphere spectrum is HZ (Voevodsky's Conjecture 10)
@@ -25222,11 +25251,14 @@ problems:
       $\mathbb{R}$, for the mod-$\ell$ Moore spectrum, $\ell$ odd, the filtration on $\pi_{0,0}$ is constant and
       nonzero (Kriz, in Levine). Levine proves it over perfect fields of finite cohomological dimension after
       inverting the exponential characteristic: the filtration is finite on every stalk. For fields of finite
-      virtual cohomological dimension, such as $\mathbb{R}$, he conjectures convergence of the completed tower.
+      virtual cohomological dimension, such as $\mathbb{R}$, he conjectures convergence of the completed tower. For
+      $\mathrm{MGL}$, his Conjecture 15, Chen proves convergence over every Noetherian scheme of finite Krull dimension and
+      gives an infinite-dimensional Noetherian base where it fails.
     history:
       - {date: 2002, event: 'stated (Conjecture 13), with the definition of convergence (Definition 7.1)', ref: Voevodsky2002, locator: 'Definition 7.1 (p. 22); Conjecture 13 and Lemmas 7.3, 7.4 (pp. 23–25); Introduction (pp. 4–5)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2013, event: 'false as stated: over R the mod-ℓ Moore spectrum (ℓ odd) is not convergent (Kriz)', ref: Levine2013, locator: 'Remarks 1, item 2 (v2, p. 3)'}
       - {date: 2013, event: 'true over perfect fields of finite cohomological dimension after inverting the exponential characteristic; conjectured for the completed tower over fields of finite virtual cohomological dimension', ref: Levine2013, locator: 'Theorem 4, Remarks 2 and Conjecture 5 (v2, p. 4)'}
+      - {date: '2026-11', event: 'for MGL (Conjecture 15): convergent over every Noetherian scheme of finite Krull dimension, not over an infinite-dimensional Noetherian affine Q-scheme', ref: Chen2026RigidHomotopy, locator: 'Conjecture 1.4 and Theorem 1.5 (v1, pp. 3–4)', note: 'single author; AI models used for drafting and for the search of the counterexamples (§7)'}
     about:
       - {atlas: motivic_stable}
     verification:
@@ -25237,7 +25269,8 @@ problems:
         Read on the page images: Voevodsky's scan pp. 4, 22–25; Levine arXiv 1201.0279v2 pp. 2–4 (Levine's Conjecture 1
         restates Voevodsky's Conjecture 13 over a perfect field). Kriz's example is as Levine reports it. Later work
         (Bachmann–Elmanto–Østvær, a derived variant) was not read at a locator and is not entered. The status `partly`
-        is the atlas's reading: refuted as stated, proved in a large case.
+        is the atlas's reading: refuted as stated, proved in a large case. Chen arXiv 2611.39054v1 pp. 1–4 read 2026-12-22 in
+        the text layer; the proofs were not read.
     added: '2026-12-05'
   - id: morel_finite_generation_conjecture
     title: Morel's finite generation conjecture over finite fields
