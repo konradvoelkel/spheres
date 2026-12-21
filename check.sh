@@ -17,8 +17,6 @@ uv sync --frozen
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
-# pytest also checks the data (valid without warnings, canonical format), and so does the site build
-uv run pytest -q -n auto
 uv run python scripts/sync_lean_stubs.py --check
 lean_changed() {
   ! git diff --quiet origin/main -- lean/ 2>/dev/null || [ -n "$(git status --porcelain -- lean/)" ]
@@ -31,6 +29,10 @@ if [ "${LEAN:-auto}" = 1 ] || { [ "${LEAN:-auto}" = auto ] && lean_changed; }; t
 else
   echo "check.sh: Lean build skipped (lean/ unchanged against origin/main; LEAN=1 forces it)"
 fi
+# pytest after the Lean build: with LEAN=1 a test runs the Lean exporter on the built library, and before the
+# build that library is the old one (after a merge that adds a module, or a new toolchain, it failed: 2026-12-21)
+# pytest also checks the data (valid without warnings, canonical format), and so does the site build
+uv run pytest -q -n auto
 # npm ci only when package-lock.json changed since the last install (a stamp in node_modules/).
 lock=$(sha256sum package-lock.json | cut -c1-64)
 if [ "$(cat node_modules/.spheres-lock-sha256 2>/dev/null)" != "$lock" ]; then
