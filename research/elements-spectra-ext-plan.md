@@ -185,4 +185,4 @@ D5 of `ext-pages-plan.md` (ℝ before BP\_\*BP), so D5 stays open.
 | K5 | The decisions of `ext-pages-plan.md` §8 (D1–D8), now that the Ext layer is wanted | D1, D2, D3, D4, D6 yes as proposed there; D7 and D8 as there |
 | K6 | Sources not on arXiv: Toda 1962 (a reference already; whether a copy is at hand to read Ch. XIV at locators is to check), Bruner–Rognes 2021 (tmf), possibly Davis–Mahowald on A(1) and A(2) | to fetch, via `research/literature/for-konrad-pdfs.md` |
 | K7 | tmf is mostly drawn in charts: does the rule of 2026-12-08 (tables, no charts) stay for the spectra? | yes; take the tables of Bruner–Rognes |
-| K8 | Order: W1, W2, W4 first, W3 next, then W5–W8, W9–W10 last? | yes |
+| K8 | Order: W1, W2, W4 first, W3 next, then W5–W8, W9–W10 last? | yes; **revised 2026-12-21 (Konrad): W3 before W2**, the links to elements follow when W2 lands |

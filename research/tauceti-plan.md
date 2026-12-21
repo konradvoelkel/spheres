@@ -184,7 +184,7 @@ R.) What that settles and what stays open:
 4. The first roadmap: C (Milnor–Witt K-theory), as proposed, or B. **Decided: C**, drafted here; filing it upstream is Konrad's.
 5. Whether the atlas's own foundations move toward model structures and symmetric spectra, or stay as frames with the
    comparison as a theorem. **Decided (2026-12-21, with §7.3, item 6)**: the frames stay; no new general foundations here beyond what the atlas's statements need; the statements move onto Tau Ceti's definitions as they land.
-6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps. **Open.**
+6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps. **Konrad, 2026-12-21: wait for the replies in the Zulip topic.**
 7. How many sessions to spend per wave. **Open**; until then each wave stops at its first pause point.
 
 ## 7. What the Zulip channel says, and what follows (read 2026-12-21; §7.3 adopted)

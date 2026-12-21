@@ -78,7 +78,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 - [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
   and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then the Playwright smoke
-  against the live origin (the real test draft is postponed, see the end). Konrad: review the new privacy text and Impressum line (Claude API paragraph:
+  against the live origin (no real test draft: Konrad, 2026-12-21, no longer needed). Konrad, later (2026-12-21): review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
 - [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
   off (server vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
@@ -263,7 +263,7 @@ Needs Konrad:
   (Yang et al.'s odd sections stop at degree 25): by the comparison $\operatorname{SO}(2m+1)\sim\operatorname{Sp}(m)$, $\operatorname{SO}(2m+2)\sim\operatorname{SO}(2m+1)\times S^{2m+1}$ at odd primes, they follow from
   $\pi_i(\operatorname{Sp}(m))$, $\operatorname{Sp}$ stable ranges (Bott) and the odd sphere groups; a reading of Oda 1979 and of Mimura's Handbook chapter would give the rest. (4) No table at hand
   for $\operatorname{SU}(n)$, $n\geq5$, and $\operatorname{Sp}(n)$, $n\geq3$, in degrees 24 to 29 (stable ranges: $\operatorname{Sp}(n)$ is stable below $4n+2$; $\operatorname{SU}(n)$ below $2n$); degrees 28 and 29 integrally
-  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its Tables 4–6 for $E_6$, $E_7$, $E_8$ at $p\geq5$ wait for a basis for those primes (Konrad), and its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
+  of SU(3), SU(4), Sp(2). (5) Kachi 1968 (Shinshu), the proofs, Oda 1978 and Furukawa 1978 outside degree 26, the proofs were not read; Mimura–Toda 1970 confirms the components at $p\geq5$ of $G_2$ and $F_4$ (cited); its Tables 4–6 for $E_6$, $E_7$, $E_8$ at $p\geq5$ enter as printed under a new base `p_geq_5`, like `three_primary` (Konrad, 2026-12-21), and its proof on p. 326 has a false step that does not touch Theorem 4.2 (Dissent `mimura_toda_1970_thm_4_2_spin_step`).
 - [ ] The exceptional groups, what is left (SPEC §13.37). In: $G_2$, $F_4$ to degree 23 integrally ($\pi_{22}(F_4)=\mathbb{Z}/27$), the 2-primary parts of $E_6$, $E_7$, $E_8$ to degrees 22, 25, 28 (Kachi 1968),
   the 3-primary parts of $G_2$ to $E_8$ to degrees 36, 34, 34, 33, 36 (Kachi–Mimura 1999, base `three_primary`). Open: $\pi_{24}$, $\pi_{27}$ of $G_2$ (not stated in Yang et al.), the odd parts of $\pi_{25}$, $\pi_{26}$, $\pi_{28}$ of $G_2$
   (they need SU(3): Furukawa/Oda), everything of $F_4$ above 23 at 2 and at primes $\geq5$, integral groups of $E_6$, $E_7$, $E_8$ above the first ones (they need the primes $\geq5$: no source at hand; Mimura's Handbook chapter
@@ -272,9 +272,7 @@ Needs Konrad:
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
 - [ ] The motivic groups (G7): $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, then $\operatorname{SO}(n)$. Not started; the design is in the plan of 2026-12-17 (sources: Asok–Fasel arXiv 1204.4538 Thm 3.2, Thm 3.14, Prop. 3.15, §5 on realization;
-  arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Konrad has to decide first: (a) index $\operatorname{Sp}_{2n}$ by the matrix size (recommended) or by $n$; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...);
-  (c) first portion $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ only, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; and whether the motivic fibrations may stay out of `sequences` (the checker E096 works with
-  orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
+  arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Decided (Konrad, 2026-12-21): (a) $\operatorname{Sp}_{2n}$ indexed by the matrix size; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...); (c) $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ first, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; the motivic fibrations stay out of `sequences` for now (the checker E096 works with orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
   $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).
   Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
@@ -289,6 +287,7 @@ Needs Konrad:
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
 - [ ] The motivic unstable page's start sphere: S^{1,1} (π₁,₁(S¹,¹) in view) instead of S^{3,2} is a one-line
   `default_target` change, but it breaks existing `/motivic-unstable/#cell=` links and smoke tests that assume S^{3,2}.
+  Konrad, 2026-12-21: not now.
 
 ### Code
 
@@ -343,7 +342,6 @@ Needs Konrad:
 
 Not to be started or offered until Konrad brings one up again.
 
-- [ ] One real "Draft with Claude" on the live write path (question 20, up to $1.50) and a check of `/mod/ledger`.
 - [ ] One short mail to each author of an open Dissent entry (question 31).
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
