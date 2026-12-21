@@ -11,6 +11,7 @@ from atlas.checks import check_all
 from atlas.findings import CODES
 from atlas.loader import format_path
 from conftest import SCHEMA, ValidateCodes, minimal
+from test_elements import element_table, relation
 from validate_atlas import schema_findings
 
 SCHEMA_JSON = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -591,6 +592,30 @@ def m_w087(d: dict[str, Any]) -> None:
 def m_w092(d: dict[str, Any]) -> None:
     # a title with bare TeX (UX review 2026-12-07)
     entry(d)["title"] = "The 1-stem: π_{n+1}(S^n) ≅ Z/2"
+
+
+def m_e098(d: dict[str, Any]) -> None:
+    element_table(d)["element_tables"][0]["elements"][0]["order"] = 4
+
+
+def m_e099(d: dict[str, Any]) -> None:
+    element_table(d)["element_tables"][1]["elements"][2]["detected_by"] = {
+        "class": "h1"
+    }
+
+
+def m_e100(d: dict[str, Any]) -> None:
+    relation(element_table(d), equals="\\sigma")
+
+
+def m_e101(d: dict[str, Any]) -> None:
+    relation(element_table(d), equals="\\nu")
+
+
+def m_e102(d: dict[str, Any]) -> None:
+    element_table(d)["element_tables"][1]["elements"].append(
+        {"name": "\\eta", "source": {"k": 2}, "order": 2}
+    )
 
 
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
