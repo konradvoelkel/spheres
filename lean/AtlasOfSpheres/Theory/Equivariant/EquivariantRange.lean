@@ -4,7 +4,6 @@ public import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
 public import AtlasOfSpheres.Theory.Equivariant.EquivariantRestriction
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TotallyDisconnected
 
-import all TauCeti.AlgebraicTopology.StableHomotopy.StableStem
 /-!
 # The range in which fixed points determine equivariant maps
 
@@ -141,7 +140,7 @@ theorem suspendsToOne_of_map_eq_zero (k r : ℕ) : ∀ (j j' : ℕ) (_ : j' = j 
     refine congrArg ((TauCeti.stableStemSequence k).map _).hom ?_
     have e : (TauCeti.stableStemSequence k).map (homOfLE (Nat.le_add_right j 1)) =
         AddCommGrpCat.ofHom (TauCeti.sphereSuspensionHom (j + 2) (k + j + 1)).toAdditive :=
-      Functor.ofSequence_map_homOfLE_succ _ j
+      TauCeti.stableStemSequence_map_succ k j
     exact (ConcreteCategory.congr_hom e (Additive.ofMul a)).symm
 
 /-- A class with trivial image in the stable stem has a trivial iterated suspension. -/
@@ -155,9 +154,10 @@ theorem exists_suspendsToOne {n m : ℕ} [NeZero n] (hn : 2 ≤ n) (hm : 1 ≤ m
     obtain ⟨c, rfl⟩ : ∃ c, m = c + j + 1 := ⟨m - j - 1, by omega⟩
     obtain rfl : k = (c : ℤ) := by omega
     rw [stabClassical_of_le j c _ _ rfl rfl] at h
-    have h' : (Limits.colimit.ι (TauCeti.stableStemSequence c) j).hom (Additive.ofMul y) =
-        (Limits.colimit.ι (TauCeti.stableStemSequence c) j).hom 0 := h.trans (map_zero _).symm
-    obtain ⟨j', f, g, hfg⟩ := (Limits.Concrete.colimit_rep_eq_iff_exists _ _ _).1 h'
+    have h' : ((stableStemCocone c).ι.app j).hom (Additive.ofMul y) =
+        ((stableStemCocone c).ι.app j).hom 0 := h.trans (map_zero _).symm
+    obtain ⟨j', f, g, hfg⟩ :=
+      (Limits.Concrete.isColimit_rep_eq_iff_exists _ (isColimitStableStemCocone c) _ _).1 h'
     have hg : ((TauCeti.stableStemSequence c).map g).hom 0 = 0 := map_zero _
     exact ⟨j' - j, suspendsToOne_of_map_eq_zero c _ j j' (by have := leOfHom f; omega) f y
       (hfg.trans hg)⟩
@@ -185,15 +185,15 @@ theorem exists_stabClassical_eq {k : ℤ} (z : StableStem k) : ∃ N, ∀ (n i :
     exact ⟨0, fun n i _ _ _ ↦
       ⟨(Additive.toMul (0 : Additive (SpherePi n i))), Subsingleton.elim _ _⟩⟩
   · obtain ⟨c, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    obtain ⟨j, a, ha⟩ := Limits.Concrete.colimit_exists_rep (TauCeti.stableStemSequence c) z
+    obtain ⟨j, a, ha⟩ :=
+      Limits.Concrete.isColimit_exists_rep _ (isColimitStableStemCocone c) z
     refine ⟨j + 2, fun n i _ hn hi ↦ ?_⟩
     obtain ⟨j', rfl⟩ : ∃ j', n = j' + 2 := ⟨n - 2, by omega⟩
     obtain rfl : i = c + j' + 2 := by omega
     refine ⟨Additive.toMul
       (((TauCeti.stableStemSequence c).map (homOfLE (by omega : j ≤ j'))).hom a), ?_⟩
     rw [stabClassical_of_le j' c _ _ rfl rfl]
-    exact (ConcreteCategory.congr_hom (Limits.colimit.w (TauCeti.stableStemSequence c) _)
-      a).trans ha
+    exact (ConcreteCategory.congr_hom ((stableStemCocone c).w _) a).trans ha
 
 /-- The fixed points of the `ρ`-suspension are the suspension of the fixed points. -/
 theorem cast_c2FixedPoints_c2RhoSuspension (p q a b m : ℕ) (hq : q ≤ p) (hb : b ≤ a)
