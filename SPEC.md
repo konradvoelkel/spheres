@@ -2755,7 +2755,7 @@ The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$
 - **Maps.** The unit maps from the sphere, ko → ku, tmf → ko, kq → kgl, realizations, covers; each a map rule with a source.
 - **Sources.** tmf from the tables of Bruner–Rognes (2021), not from charts (§13.38).
 
-### 13.41 Primes inverted: the base `p_geq_5` (Konrad, 2026-12-21; implemented the same day)
+### 13.41 Primes inverted: the bases `p_geq_5` and `p_geq_11` (Konrad, 2026-12-21; implemented the same day)
 
 Konrad: "a base p_geq_5 like three_primary, so the tables enter as printed". Mimura–Toda (1970) give, for each quasi $p$-regular
 prime $p\geq5$ of $F_4$ and $E_6$, the $p$-torsion of the homotopy (one row per prime, "others: 0" below a bound). §13.11 had
@@ -2767,8 +2767,10 @@ completion at one prime, the inverted characteristic and rationalization; nothin
 - **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic
   inverted), the torsion as the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`. **E047**: torsion
   of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036 as before.
-- **Base.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), in the atlas `exceptional`; like
-  `three_primary` not a specialization of `integral`, so no map evaluates there and no rule carries a value to it.
+- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5") and, Konrad's "Yes, add p_geq_11" of the same day,
+  `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11"), in the atlas `exceptional`; like `three_primary` not specializations of
+  `integral`, so no map evaluates there and no rule carries a value to them. Another set of inverted primes is one more base entry and a
+  short button label in `web/site/console.mjs`: the checks, the mark and the Lean reading take the primes from the base.
 - **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at 2 and 3 vanishes), for W068
   on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized base
   (`two_primary`, `three_primary`, `p_geq_5`) with the explicit integral values of the same cell, the integral one localized first:
@@ -2776,11 +2778,14 @@ completion at one prime, the inverted characteristic and rationalization; nothin
 - **Grid.** The mark is `[1/6]` (the product of the inverted primes), with the words "value with 2 and 3 inverted (⊗ ℤ[1/6])" in the
   legend, for screen readers and in the drawer; the coefficients view [1/char] does not count it as its own (`markMatches`), and the wild
   guesses do not rest on it yet. In the data export (`schema/cells.schema.json`) `at` may be such a list; `format_version` stays 1.
-- **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (6 : ℤ)`, the
-  value read in it: `Z` is that ring, `Z/n` for $n$ prime to 6 is `ZMod n` (`ctx.loc = ("inversion", 6)`). Elsewhere no statement.
+- **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (N : ℤ)`, $N$ the
+  product of the inverted primes (6, 210), the value read in it: `Z` is that ring, `Z/n` for $n$ prime to $N$ is `ZMod n`
+  (`ctx.loc = ("inversion", N)`); such a base has no field (`BASE_FIELD` is not needed for it). Elsewhere no statement.
 - **Data.** `mimura_toda_1970_p_geq_5`: $F_4$ for $3\leq i\leq33$, $E_6$ for $3\leq i\leq31$, from Tables 3 and 4 and Lemma 4.3 (the
   free part), every row recomputed from the factors of Table 1 before it entered. Tables 5 and 6 ($E_7$, $E_8$) start at $p=11$: those
-  groups are not quasi $p$-regular at 5 and 7, so their 5- and 7-components are not in the paper and they have no value on `p_geq_5`.
+  groups are not quasi $p$-regular at 5 and 7, so they have no value on `p_geq_5`. They are `mimura_toda_1970_p_geq_11`: $E_7$ for
+  $3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74 (erratum `mimura_toda_1970_table_6_e8_degree_74`). For them the window of
+  the exceptional atlas runs to degree 81 (it ended at 36).
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

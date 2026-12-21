@@ -3961,4 +3961,1174 @@ theorem mimura_toda_1970_p_geq_5.n6_i9 :
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i9
 
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i10  sha256:44db7a8cddd91658
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i10`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i10 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 10)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i10
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i11  sha256:77662e941d1fc87f
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i11`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i11 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 11)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i11
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i12  sha256:1d6c073069eca35d
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i12`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i12 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 12)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i12
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i13  sha256:02f0b9c52e613761
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i13`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i13 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 13)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i13
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i14  sha256:78fffba65c9aea2f
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i14`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i14 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 14)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i14
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i15  sha256:ab2d38c980a37ad1
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i15`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i15 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 15)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i15
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i16  sha256:20a18a9709eff857
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i16`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i16 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 16)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i16
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i17  sha256:0a1d3bad4f5a3fd4
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i17`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i17 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 17)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i17
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i18  sha256:995f348732e59ee6
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i18`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i18 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 18)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i18
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i19  sha256:5ba860603f3636f5
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i19`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i19 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 19)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i19
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i20  sha256:86d59a3f196c4b22
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i20`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i20 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 20)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i20
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i21  sha256:f00817efc966efd9
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i21`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i21 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 21)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i21
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i22  sha256:9b0d188bc5fcb622
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i22`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i22 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 22)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i22
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i23  sha256:fc95d33009df0dd0
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i23`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i23 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i23
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i24  sha256:94ecc198e20d0544
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i24`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i24 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 24)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i24
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i25  sha256:cdf414ababb6d574
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i25`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i25 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 25)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i25
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i26  sha256:fdf04d0afa395494
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i26`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i26 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 26)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i26
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i27  sha256:d83526b19cadcd0c
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i27`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i27 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 27)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i27
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i28  sha256:13a3913e76af30af
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i28`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i28 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 28)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i28
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i29  sha256:2fead90d22556203
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i29`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i29 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 29)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i29
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i3  sha256:70e746e22dc72968
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i3`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i3 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 3)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i3
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i30  sha256:35334bc87c841fc2
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i30`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/11; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i30 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 30)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i30
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i31  sha256:483ea6841f593626
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i31`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i31 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 31)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i31
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i32  sha256:4d20ab6e11e68726
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i32`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i32 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 32)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i32
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i33  sha256:08b1d9a204f0cece
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i33`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i33 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 33)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i33
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i34  sha256:ce67ff945cd1987a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i34`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i34 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 34)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i34
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i35  sha256:cca2178a16ed44cd
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i35`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i35 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 35)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i35
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i36  sha256:1971f3112fb61ebf
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i36`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i36 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 36)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i36
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i37  sha256:edf4c42a5dce5009
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i37`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i37 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 37)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i37
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i38  sha256:dc68c6cf3d5ce17b
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i38`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/11 + Z/13 + Z/19; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i38 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 38)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11 × ZMod 13 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i38
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i39  sha256:8ebccc5d52989286
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i39`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i39 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 39)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i39
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i4  sha256:51bcdf40fbde075a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i4`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i4 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 4)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i4
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i40  sha256:692f6dbf83e3b0b9
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i40`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i40 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 40)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i40
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i41  sha256:7b0462a0843a0d8a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i41`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i41 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 41)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i41
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i5  sha256:2976554b922e1648
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i5`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i5 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 5)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i5
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i6  sha256:716dc561e85d6c9e
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i6`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i6 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 6)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i6
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i7  sha256:69d5bd0b2d3f112f
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i7`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i7 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 7)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i7
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i8  sha256:9d5056ddee52dbde
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i8`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i8 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 8)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i8
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i9  sha256:b36f7def8bb125de
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i9`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n7_i9 :
+    Nonempty (TensorProduct ℤ (Additive (E7Pi 9)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i9
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i10  sha256:e7d13a0d845a2aeb
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i10`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i10 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i10
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i11  sha256:bc108934c64e1d0d
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i11`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i11 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i11
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i12  sha256:54e6be609cfa8bbd
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i12`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i12 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i12
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i13  sha256:6b06f21c8eba37a8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i13`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i13 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i13
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i14  sha256:85af16daf0fda8e3
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i14`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i14 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i14
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i15  sha256:f69b18ed1865a013
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i15`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i15 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i15
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i16  sha256:95cd286dd1559ddf
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i16`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i16 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i16
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i17  sha256:498639f760fd17c8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i17`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i17 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i17
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i18  sha256:10fbb20dde3adace
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i18`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i18 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i18
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i19  sha256:9f337c7006c00a17
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i19`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i19 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i19
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i20  sha256:ab6a7877dd8be54c
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i20`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i20 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i20
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i21  sha256:bad582a95d236ac7
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i21`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i21 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i21
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i22  sha256:d071024f65f62826
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i22`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i22 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i22
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i23  sha256:86ba9841a2a6fe72
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i23`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i23 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i23
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i24  sha256:1df43903e49e3131
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i24`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i24 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i24
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i25  sha256:04675530656c2fdb
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i25`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i25 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i25
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i26  sha256:2582e8d82a5e1749
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i26`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i26 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i26
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i27  sha256:8fd20a7fafa304e7
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i27`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i27 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i27
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i28  sha256:b6c779fcbe308af8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i28`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i28 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i28
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i29  sha256:a86b2b363dffd94d
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i29`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i29 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 29)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i29
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i3  sha256:2e02adaf4ee4fa6d
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i3`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i3 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i3
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i30  sha256:39079fbb0ad92c49
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i30`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i30 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 30)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i30
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i31  sha256:af88f97f92b0964a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i31`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i31 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 31)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i31
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i32  sha256:cd3298061ca07151
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i32`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i32 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 32)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i32
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i33  sha256:b7425cc445105fd6
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i33`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i33 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 33)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i33
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i34  sha256:6b9af9fe92a41947
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i34`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i34 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 34)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i34
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i35  sha256:6e94ab6514085f9f
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i35`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i35 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 35)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i35
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i36  sha256:887e4dd3f78ae2bc
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i36`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i36 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 36)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i36
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i37  sha256:a0d9b4ab0a0b3653
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i37`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i37 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 37)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i37
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i38  sha256:029d1cb797c807d8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i38`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i38 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 38)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i38
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i39  sha256:89260d016c304da0
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i39`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i39 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 39)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i39
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i4  sha256:180dabcb2c74fc04
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i4`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i4 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i4
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i40  sha256:8776586ad10e9d64
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i40`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i40 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 40)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i40
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i41  sha256:663378a754ada049
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i41`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i41 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 41)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i41
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i42  sha256:4f8168ba6bd2b208
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i42`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/11; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i42 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 42)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i42
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i43  sha256:f68abd61b6e17a7b
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i43`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i43 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 43)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i43
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i44  sha256:a4163d527ca4f683
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i44`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i44 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 44)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i44
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i45  sha256:b111a63975fd7f8a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i45`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i45 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 45)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i45
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i46  sha256:7187a2b66007b3fc
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i46`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i46 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 46)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i46
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i47  sha256:47001057a6e5ea20
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i47`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i47 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 47)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i47
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i48  sha256:7eeb39b0ecbd7431
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i48`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i48 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 48)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i48
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i49  sha256:4288c88efa337275
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i49`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i49 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 49)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i49
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i5  sha256:682e048bb8d7b2a1
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i5`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i5 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i5
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i50  sha256:4142a9ce1b1c70a0
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i50`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/13 + Z/19; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i50 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 50)) (Localization.Away (210 : ℤ)) ≃+ ZMod 13 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i50
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i51  sha256:d0d10daca6366d27
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i51`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i51 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 51)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i51
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i52  sha256:a9b41a3a78feec62
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i52`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i52 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 52)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i52
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i53  sha256:ecd27f9dcd4f1934
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i53`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i53 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 53)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i53
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i54  sha256:ae0342ab9ad7757e
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i54`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/121 + Z/17; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i54 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 54)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i54
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i55  sha256:43e8aa6249d9e699
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i55`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i55 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 55)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i55
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i56  sha256:d63c547eeedd8d6f
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i56`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i56 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 56)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i56
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i57  sha256:b2781c6ef7c29945
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i57`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i57 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 57)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i57
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i58  sha256:9949a121bdf66a8a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i58`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i58 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 58)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i58
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i59  sha256:85bda0ae7ba1e93e
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i59`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i59 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 59)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i59
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i6  sha256:f875ba69fa1e0e76
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i6`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i6 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i6
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i60  sha256:fe06baf1f0324012
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i60`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i60 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 60)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i60
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i61  sha256:3987a811e24617f3
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i61`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i61 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 61)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i61
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i62  sha256:c53e63ba27933866
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i62`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/11 + Z/169 + Z/19 + Z/31; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i62 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 62)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11 × ZMod 169 × ZMod 19 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i62
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i63  sha256:9842972b00d985d6
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i63`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i63 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 63)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i63
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i64  sha256:4b0eaafd8a38681a
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i64`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i64 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 64)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i64
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i65  sha256:7a0d170df21b7ff0
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i65`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i65 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 65)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i65
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i66  sha256:804c97351316ae49
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i66`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/121 + Z/17 + Z/23; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i66 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 66)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 17 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i66
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i67  sha256:1dc280c5e3049bde
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i67`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i67 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 67)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i67
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i68  sha256:f47e4ad3fdfa6013
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i68`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i68 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 68)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i68
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i69  sha256:a3208f1b9f6f0f14
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i69`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i69 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 69)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i69
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i7  sha256:434dce82011bf3ce
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i7`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i7 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i7
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i70  sha256:933a0a38a2c86bf3
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i70`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/169 + Z/17 + Z/19 + Z/23 + Z/29; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i70 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 70)) (Localization.Away (210 : ℤ)) ≃+ ZMod 169 × ZMod 17 × ZMod 19 × ZMod 23 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i70
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i71  sha256:b6ca7bc3b959a386
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i71`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i71 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 71)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i71
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i72  sha256:202fd9f5d1b1ee74
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i72`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i72 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 72)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i72
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i73  sha256:d3d53faae77e47f1
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i73`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i73 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 73)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i73
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i75  sha256:52f1cd12b39192a8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i75`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i75 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 75)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i75
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i76  sha256:26ea9be9c43a651c
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i76`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i76 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 76)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i76
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i77  sha256:c136ece9402bc96c
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i77`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i77 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 77)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i77
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i78  sha256:97dd76b4e43930e3
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i78`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: Z/121 + Z/289 + Z/23 + Z/29; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i78 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 78)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 289 × ZMod 23 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i78
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i79  sha256:dd0c7e5c111a8ab8
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i79`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i79 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 79)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i79
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i8  sha256:26f08b8dfbf04bdc
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i8`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i8 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i8
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i80  sha256:7b411c322a9229c1
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i80`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i80 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 80)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i80
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i81  sha256:33b95151de939307
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i81`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i81 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 81)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i81
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i9  sha256:26a6e4563c3d55e6
+/-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i9`: Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970).
+Status proved; verification citation_checked; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with ℤ[1/210]. See https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/ -/
+theorem mimura_toda_1970_p_geq_11.n8_i9 :
+    Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i9
+
 end AtlasOfSpheres.Exceptional

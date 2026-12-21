@@ -596,3 +596,27 @@ def test_p_geq_5_lean_torsion() -> None:
     blocks, _ = L.blocks(domain.build(d), d)
     (b,) = [b for b in blocks if b.key.startswith("away.")]
     assert b.statement.endswith("(Localization.Away (6 : ℤ)) ≃+ ZMod 5)")
+
+
+def test_a_second_set_of_inverted_primes_is_one_base_entry(
+    validate_codes: ValidateCodes,
+) -> None:
+    """p_geq_11 (SPEC §13.41): a base with 2, 3, 5, 7 inverted needs no code of its own, in Lean either."""
+    d = with_p_geq_5("Z/11", r"\mathbb{Z}/11")
+    base = d["vocabularies"]["bases"][-1]
+    base.update(
+        id="p_geq_11", localization={"kind": "inversion", "at": [2, 3, 5, 7]}
+    )
+    d["atlases"][1]["bases"][-1] = "p_geq_11"
+    d["tables"][1].update(base={"id": "p_geq_11"})
+    d["tables"][1]["cells"][0].update(target={"n": 4}, source={"i": 5})
+    d["tables"][0]["cells"].pop()
+    assert validate_codes(d) == []
+    blocks, _ = L.blocks(domain.build(d), d)
+    (b,) = [b for b in blocks if b.key.startswith("away.")]
+    assert b.statement.endswith("(Localization.Away (210 : ℤ)) ≃+ ZMod 11)")
+    d["tables"][1]["cells"][0]["value"] = {
+        "latex": r"\mathbb{Z}/35",
+        "plain": "Z/35",
+    }
+    assert validate_codes(d) == ["E047"]

@@ -4816,6 +4816,7 @@ the printed rows with the free part of Lemma 4.3. Before entering, every row of 
 $p$-primary groups of the spheres; Theorem 3.2 on $B_n(p)$, $n\geq2$; $\alpha_i$ of $S^3$ on $B_1(p)$): Tables 3, 4 and 5 agree in every entry,
 Table 6 in every entry but one. Erratum `mimura_toda_1970_table_6_e8_degree_74` (kind `error`): $\pi_{74}(E_8)$ at 19 is $\mathbb{Z}/19$, printed
 $\mathbb{Z}_{p^2}$. Erratum `mimura_toda_1970_table_1_e8_factors` (kind `misprint`, resolved by the paper's own (1.5) and Theorem 1.1): $B_{19}(11)$,
-$S^{39}$ at 17 and $S^{47}$ at 19, printed $B_{15}(11)$, $S^{29}$, $S^{39}$. Tables 5 and 6 ($E_7$, $E_8$, rows from $p=11$) are not entered: they say
-nothing at 5 and 7. The new cells agree with the integral cells of $F_4$ ($i\leq23$) and $E_6$ ($10\leq i\leq22$) after inverting 2 and 3 (check
+$S^{39}$ at 17 and $S^{47}$ at 19, printed $B_{15}(11)$, $S^{29}$, $S^{39}$. Tables 5 and 6 ($E_7$, $E_8$, rows from $p=11$) say nothing at 5 and 7 and
+are the table `mimura_toda_1970_p_geq_11` on the base `p_geq_11` (`citation_checked`, Konrad's decision of the same day): $E_7$ for
+$3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74; no integral cell of $E_7$, $E_8$ lies there to compare with. The cells of `p_geq_5` agree with the integral cells of $F_4$ ($i\leq23$) and $E_6$ ($10\leq i\leq22$) after inverting 2 and 3 (check
 W049).

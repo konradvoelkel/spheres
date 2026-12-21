@@ -64,8 +64,6 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     # localized (completed at 2): the statement tensors the cell with ℤ_[2] (`localize`)
     "two_primary": (None, ""),
     "three_primary": (None, ""),
-    # 2 and 3 inverted: the statement tensors the cell with ℤ[1/6] (SPEC §13.41)
-    "p_geq_5": (None, ""),
     # not fields: the placeholders take a commutative ring (Core.lean)
     "Spec_Z": ("ℤ", ""),
     "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
