@@ -1128,8 +1128,10 @@ realization not.
 
 ### 5.3 Proof-status audit
 
-Not by regex. The script writes `lean/AtlasAudit.lean` with `#print axioms` for every
-declaration, runs `lake env lean`, and classifies: depends on `sorryAx` ⇒ `stub`/`partial`;
+Not by regex. The script runs the program `lean/AxiomAudit.lean` (`lake env lean --run`), which
+gives the axioms of every declaration as `#print axioms` would, in one walk with one cache (until
+2026-12-21 the script wrote `lean/AtlasAudit.lean` with one `#print axioms` per declaration, which
+Lean `v4.38.0-rc1` made take about 45 minutes), and classifies: depends on `sorryAx` ⇒ `stub`/`partial`;
 only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, but not
 `proved`); only on the standard three axioms ⇒ `proved`. Mismatches with YAML are reported.
 
@@ -1422,7 +1424,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── tests/                         # pytest; fixtures/
 ├── service/                       # the write path (§14): web, mod, publish, dev, store, drafting, fake_claude
 ├── lean/
-│   ├── README.md  lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
+│   ├── README.md  lean-toolchain  lakefile.toml  lake-manifest.json  AxiomAudit.lean
 │   └── AtlasOfSpheres/              # generated: Maps.lean and one folder per atlas:
 │                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
 │                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/, ClassicalSO/, ClassicalSU/, ClassicalSp/,
