@@ -3,6 +3,14 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — The Claude draft fits again
+
+- The first real submission's draft (#1, 2026-12-17) failed: the prompt carried the whole dataset, 1 120 591 tokens against a
+  context of 1 000 000. The draft now sends an excerpt chosen for the submission (SPEC §14.2, `service/draft_context.py`): its
+  item, the items naming the same source or that item, their references, the atlas's other items and every other id, within
+  150 000 estimated tokens; a test builds the prompt for every item and fails over the budget. The moderation page says in a
+  sentence why a draft failed and what the draft saw; a request the API refuses outright no longer keeps $1.50 booked.
+
 ## 2026-12-21 — An interim plan while Tau Ceti builds its foundations; the Zulip post; the footer links the commit
 
 - Konrad posted the atlas in the Tau Ceti channel on Zulip, topic "Atlas of Spheres up/downstream", with a preliminary draft of roadmap C

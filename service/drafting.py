@@ -1,8 +1,10 @@
 """Draft with Claude (SPEC §14.2): turn a submission into a suggested contribution.
 
-Runs only when a moderator clicks. Sends the submission (never the submitter's name or e-mail), the
-whole dataset, the schema and the conventions to Claude Opus 5.5, which may fetch the cited paper
-and search for it. The answer is a YAML contribution plus notes for the moderator. Nothing it says
+Runs only when a moderator clicks. Sends the submission (never the submitter's name or e-mail), an
+excerpt of the dataset chosen for it (`service/draft_context.py`: the item, the items naming the same
+source or the item, their references, the atlas's other items, an index of every id; bounded by
+`draft_context.TOKEN_BUDGET`), the schema and the conventions to Claude Opus 5.5, which may fetch the
+cited paper and search for it. The answer is a YAML contribution plus notes for the moderator. Nothing it says
 is applied without a moderator editing, validating and accepting it.
 
 Cost: before the call the worst case is booked in the ledger against a hard daily cap; after it the
@@ -20,6 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from service import draft_context
 from service.store import Store, now
 
 MODEL = "claude-opus-5-5"
@@ -92,24 +95,50 @@ class Draft:
     meta: dict[str, Any]
 
 
+def fixed_text(schema_json: str, conventions_md: str) -> str:
+    """Conventions and schema; the schema without its indentation (half the characters, the same JSON)."""
+    schema = json.dumps(
+        json.loads(schema_json), ensure_ascii=False, separators=(",", ":")
+    )
+    return (
+        "<conventions>\n"
+        + conventions_md
+        + "\n</conventions>\n\n<schema>\n"
+        + schema
+        + "\n</schema>\n\n"
+    )
+
+
 def context_blocks(
-    atlas_yaml: str, schema_json: str, conventions_md: str
-) -> list[dict[str, Any]]:
-    """The large, stable part of the prompt; cached so server-side steps re-read it cheaply."""
+    ds: draft_context.Dataset,
+    s: dict[str, Any],
+    schema_json: str,
+    conventions_md: str,
+    user: str,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """The system prompt for submission `s` and a report of what is in it. The dataset part is an excerpt
+    cut to what is left of the budget after the instructions, conventions, schema and the submission;
+    cached so server-side steps re-read it cheaply."""
+    fixed = fixed_text(schema_json, conventions_md)
+    head = '<dataset file="data/atlas.yaml" excerpt="yes">\n'
+    tail = "\n</dataset>"
+    room = (
+        int(draft_context.TOKEN_BUDGET * draft_context.CHARS_PER_TOKEN)
+        - len(INSTRUCTIONS)
+        - len(fixed)
+    )
+    room -= len(user) + len(head) + len(tail)
+    ex = draft_context.build(ds, s, max(room, 0))
+    text = fixed + head + ex.text + tail
+    report = dict(ex.report)
+    report["est_tokens"] = draft_context.estimate_tokens(
+        INSTRUCTIONS + text + user
+    )
+    report["budget_tokens"] = draft_context.TOKEN_BUDGET
     return [
         {"type": "text", "text": INSTRUCTIONS},
-        {
-            "type": "text",
-            "text": "<conventions>\n"
-            + conventions_md
-            + "\n</conventions>\n\n<schema>\n"
-            + schema_json
-            + '\n</schema>\n\n<dataset file="data/atlas.yaml">\n'
-            + atlas_yaml
-            + "\n</dataset>",
-            "cache_control": {"type": "ephemeral"},
-        },
-    ]
+        {"type": "text", "text": text, "cache_control": {"type": "ephemeral"}},
+    ], report
 
 
 SUBMISSION_FIELDS = (
@@ -194,18 +223,23 @@ def call_claude(
         "fallback": False,
     }
     for attempt in range(MAX_RESUMES + 1):
-        with client.beta.messages.stream(
-            model=MODEL,
-            max_tokens=MAX_TOKENS,
-            betas=BETAS,
-            fallbacks="default",
-            thinking={"type": "adaptive"},
-            output_config={"effort": "high"},
-            system=system,
-            tools=TOOLS,
-            messages=messages,
-        ) as stream:
-            msg = stream.get_final_message()
+        try:
+            with client.beta.messages.stream(
+                model=MODEL,
+                max_tokens=MAX_TOKENS,
+                betas=BETAS,
+                fallbacks="default",
+                thinking={"type": "adaptive"},
+                output_config={"effort": "high"},
+                system=system,
+                tools=TOOLS,
+                messages=messages,
+            ) as stream:
+                msg = stream.get_final_message()
+        except Exception as ex:
+            # a resumed turn's first part was billed: run() must keep the booking then
+            ex.after_first_request = attempt > 0  # type: ignore[attr-defined]
+            raise
         d, u = cost_of(msg.usage)
         total, usage = total + d, add_usage(usage, u)
         meta["model"] = msg.model
@@ -264,17 +298,23 @@ def run(
     usage: dict[str, int] = {}
     sent = False  # once the request may have reached the API, money may have flowed
     try:
-        system = context_blocks(
-            (repo / "data/atlas.yaml").read_text(encoding="utf-8"),
+        user = submission_message(s)
+        system, context = context_blocks(
+            dataset(repo),
+            s,
             (repo / "schema/atlas.schema.json").read_text(encoding="utf-8"),
             (repo / "web/content/conventions.md").read_text(encoding="utf-8"),
+            user,
+        )
+        store.update_submission(
+            sid, draft_meta=json.dumps({"started": now(), "context": context})
         )
         client = client_factory()
         sent = True
-        text, meta, dollars, usage = call_claude(
-            client, system, submission_message(s)
+        text, meta, dollars, usage = call_claude(client, system, user)
+        meta.update(
+            {"finished": now(), "dollars": dollars, "context": context, **usage}
         )
-        meta.update({"finished": now(), "dollars": dollars, **usage})
         if meta.get("refused"):
             store.update_submission(
                 sid,
@@ -293,19 +333,109 @@ def run(
         )
     except Exception as ex:  # report, never crash the moderation process
         note = f"{type(ex).__name__}: {ex}"[:500]
-        if sent:
+        if sent and not rejected_unbilled(ex):
             # The cost of a call that failed midway (after web fetches, or a stream cut off) is
             # unknown: keep the worst case booked, so failures cannot get around the daily cap.
             dollars = max(dollars, RESERVE)
+        old = store.submission(sid) or {}
+        meta = json.loads(old["draft_meta"]) if old.get("draft_meta") else {}
         store.update_submission(
             sid,
             draft_state="error: " + note,
             draft_meta=json.dumps(
-                {"finished": now(), "trace": traceback.format_exc()[-2000:]}
+                {
+                    **meta,
+                    "finished": now(),
+                    "trace": traceback.format_exc()[-2000:],
+                }
             ),
         )
     finally:
         store.settle(lid, dollars, usage, note)
+
+
+_DATASETS: dict[Path, tuple[float, draft_context.Dataset]] = {}
+
+
+def dataset(repo: Path) -> draft_context.Dataset:
+    """The dataset cut into items, parsed again only when the file changed."""
+    f = repo / "data/atlas.yaml"
+    mtime = f.stat().st_mtime
+    hit = _DATASETS.get(f)
+    if hit is None or hit[0] != mtime:
+        hit = (
+            mtime,
+            draft_context.Dataset.from_text(f.read_text(encoding="utf-8")),
+        )
+        _DATASETS[f] = hit
+    return hit[1]
+
+
+def rejected_unbilled(ex: BaseException) -> bool:
+    """The API refused the first request outright (invalid, too long, not authorized): nothing was
+    generated, nothing is billed. Only then does a failed call free its booking."""
+    status = getattr(ex, "status_code", None)
+    return status in (400, 401, 403, 404, 413) and not getattr(
+        ex, "after_first_request", False
+    )
+
+
+# What the moderator reads for an error state; the raw message stays below it.
+ERROR_HINTS: tuple[tuple[str, str], ...] = (
+    (
+        r"prompt is too long|too many tokens|\b413\b|RequestTooLarge",
+        (
+            "The prompt was larger than the model's context. Since 2026-12-21 "
+            "the draft sends an excerpt of the dataset, bounded by a test; if "
+            "this comes back, the budget or the schema has grown."
+        ),
+    ),
+    (
+        r"over_cap",
+        "Today's budget for Claude drafts is used up; it resets at 00:00 UTC.",
+    ),
+    (
+        r"AuthenticationError|PermissionDeniedError|\b401\b|\b403\b|api.key",
+        "The API key was refused: the key file of the moderation process is missing, wrong or revoked.",
+    ),
+    (
+        r"RateLimitError|\b429\b",
+        "The API's rate limit was hit. Wait a few minutes and draft again.",
+    ),
+    (
+        r"Overloaded|\b529\b|InternalServerError|\b5\d\d\b",
+        "The API was overloaded or failed on its side. Draft again later.",
+    ),
+    (
+        r"Timeout|timed out|APIConnectionError|ConnectionError",
+        "The connection to the API broke off or timed out. Draft again; the booked $1.50 stays on today's cap.",
+    ),
+    (
+        r"interrupted",
+        "The moderation process restarted while the draft ran. Draft again.",
+    ),
+)
+
+
+def explain_state(state: str) -> str:
+    """A sentence for the moderator about a failed draft, or "" for a state that needs none."""
+    if not state or state in ("running", "done", "done_without_yaml"):
+        return ""
+    if state == "refused":
+        return "Claude declined to draft this submission. Write the contribution by hand."
+    for pat, hint in ERROR_HINTS:
+        if re.search(pat, state, re.I):
+            return hint
+    return "The draft failed; the message below is the API's. Write the contribution by hand or draft again."
+
+
+def short_state(state: str) -> str:
+    """The error's class and the API's own message, without the JSON around it."""
+    m = re.search(r"'message':\s*'([^']*)'", state)
+    if state.startswith("error: ") and m:
+        cls = state[len("error: ") :].split(":", 1)[0]
+        return f"error: {cls}: {m.group(1)}"
+    return state
 
 
 def anthropic_client_factory(key_file: Path | None) -> Callable[[], Any]:

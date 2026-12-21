@@ -2809,10 +2809,19 @@ None of them combines expert endorsement votes with literature-level error track
   Without a draft the YAML box starts from the item the submitter came from (`replace`) or from a
   skeleton entry filled from the form.
 - **Draft with Claude** (`service/drafting.py`) sends the submission's mathematical fields (never
-  name or e-mail), the whole dataset, the schema and the conventions to `claude-opus-5-5` (adaptive
+  name or e-mail), an excerpt of the dataset, the schema and the conventions to `claude-opus-5-5` (adaptive
   thinking, effort `high`, streaming, server-side `fallbacks: "default"`). The model may fetch the
   cited source (`web_fetch`, at most 4) and search for it (`web_search`, at most 3); the dataset part
-  of the prompt is cached so the server-side steps re-read it cheaply. The answer is a contribution
+  of the prompt is cached so the server-side steps re-read it cheaply. The excerpt
+  (`service/draft_context.py`, since 2026-12-21; until then the whole dataset, which outgrew the 1M-token
+  context with submission #1) holds, in this order and until a budget of 150 000 tokens for the whole prompt
+  is used (estimated at 1.8 characters a token): the atlases and the vocabulary ids; the submitter's item
+  as it stands in the file; the items that already name the submission's source (URL, repository, DOI,
+  arXiv id); the items that name the submitter's item; the references these cite; the atlas's other items;
+  the ids of everything not shown. `tests/test_draft_context.py` builds the prompt for a submission on every
+  item, with every field at its limit, and fails over the budget. The page shows what the draft saw, and
+  an error as a sentence with the API's own message below; a request the API refuses outright (a 4xx on
+  the first request) frees its booking. The answer is a contribution
   in YAML plus notes: what was read (version, pages), where the statement was found, what is open.
   Every drafted item is `verification: unverified` with a note naming the submission.
 - **Cost**: before each call $1.50 is booked in the ledger against the daily cap ($5, UTC day), in

@@ -27,7 +27,7 @@ from typing import Any
 
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
-from service import drafting
+from service import draft_context, drafting
 from service.httputil import (
     HANDLER_TIMEOUT,
     BodyTooLarge,
@@ -310,7 +310,7 @@ class Mod:
                 )
                 body.append(
                     f'<tr><td><a href="/mod/s/{s["id"]}">#{s["id"]}</a></td><td>{esc(s["created"][:16])}</td>'
-                    f"<td>{esc(cell)}</td><td>{esc(s['reference'][:120])}</td><td>{esc(s['draft_state'] or '')}</td></tr>"
+                    f"<td>{esc(cell)}</td><td>{esc(s['reference'][:120])}</td><td>{esc(drafting.short_state(s['draft_state'] or '')[:160])}</td></tr>"
                 )
             body.append("</table>")
         self.out(h, "Moderation", "".join(body))
@@ -365,7 +365,21 @@ class Mod:
         parts = []
         if state:
             parts.append(
-                f"<p>State: <strong>{esc(state)}</strong>{_draft_cost(meta)}</p>"
+                f"<p>State: <strong>{esc(drafting.short_state(state))}</strong>"
+                f"{_draft_cost(meta)}</p>"
+            )
+            hint = drafting.explain_state(state)
+            if hint:
+                parts.append(f'<p class="hint">{esc(hint)}</p>')
+            if drafting.short_state(state) != state:
+                parts.append(
+                    "<details><summary>The API's full answer</summary>"
+                    f'<pre class="notes">{esc(state)}</pre></details>'
+                )
+        if meta.get("context"):
+            parts.append(
+                '<p class="muted">What the draft saw of the dataset: '
+                f"{esc(draft_context.summary(meta['context']))}.</p>"
             )
         if draft.get("notes"):
             parts.append(f'<pre class="notes">{esc(draft["notes"])}</pre>')
@@ -381,7 +395,9 @@ class Mod:
                     "Draft again with Claude" if draft else "Draft with Claude",
                 ),
                 (
-                    '<p class="muted">Sends the submission (not name or e-mail), the dataset, the schema and the '
+                    '<p class="muted">Sends the submission (not name or e-mail), an excerpt of the dataset '
+                    "(the item, the items naming the same source or the item, their references, the atlas's "
+                    "other items, every id), the schema and the "
                     f"conventions to {drafting.MODEL}; it may fetch the cited paper. About $0.30–1.50; "
                     f"${max(left, 0):.2f} left today.</p>"
                 ),

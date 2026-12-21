@@ -77,6 +77,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then the Playwright smoke
   against the live origin (the real test draft is postponed, see the end). Konrad: review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
+- [ ] The draft's excerpt (SPEC §14.2, 2026-12-21) is not deployed: `site/deploy-app.sh` with Konrad's word, then submission #1
+  can be drafted again (a paid draft, his word again) or moderated by hand.
 - [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
   off (server vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that

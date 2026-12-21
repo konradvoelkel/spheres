@@ -75,7 +75,7 @@ finish() {
 trap finish EXIT
 
 mkdir -p "$out/service" "$out/scripts/atlas"
-for f in __init__ drafting httputil limits mod publish store web; do
+for f in __init__ draft_context drafting httputil limits mod publish store web; do
   cp "service/$f.py" "$out/service/"
 done
 cp service/requirements.txt "$out/service/"
