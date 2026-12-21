@@ -174,7 +174,9 @@ def test_skips_carry_a_category() -> None:
     # (Z/2^{ν_2(q^{m+1}-1)}, q the order of the residue field of a p-adic field), and one value is an extension of a
     # known sheaf by an unknown one (?.A.B, Asok–Bachmann–Hopkins 7.2.2 in characteristic 0, 2026-12-21)
     assert sk["ormsby_padic_hz_quotient"]["category"] == "bound"
-    assert sorted(s["key"] for s in REP["skipped"] if s["category"] == "bound") == [
+    assert sorted(
+        s["key"] for s in REP["skipped"] if s["category"] == "bound"
+    ) == [
         "abh_s2_first_stem_char0",
         "ormsby_padic_hz_quotient",
     ]

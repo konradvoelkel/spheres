@@ -13,6 +13,7 @@ from __future__ import annotations
 import collections
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -26,20 +27,21 @@ SHIFT = {0: (0, 1), 1: (1, 1), 2: (3, 1)}
 AGAIN = {(28, 8), (28, 9), (32, 7), (32, 8)}
 
 
-def load(name: str) -> dict:
-    return json.loads((DATA / name).read_text(encoding="utf-8"))
+def load(name: str) -> dict[str, Any]:
+    d: dict[str, Any] = json.loads((DATA / name).read_text(encoding="utf-8"))
+    return d
 
 
 OURS = load("classical-2.json")
 OURS_C = load("motivic-c-2.json")
 
 
-def our_ranks() -> collections.Counter:
+def our_ranks() -> collections.Counter[tuple[int, int]]:
     return collections.Counter((r[0], r[1]) for r in OURS["rows"])
 
 
-def f2_rank(vectors: list[set]) -> int:
-    basis: list[set] = []
+def f2_rank(vectors: list[set[Any]]) -> int:
+    basis: list[set[Any]] = []
     for v in vectors:
         v = set(v)
         for b in basis:
@@ -82,7 +84,7 @@ def test_classical_ext_has_the_published_dimension_in_every_bidegree(
     assert sum(theirs.values()) == 360
 
 
-def iwx_classical() -> list[list]:
+def iwx_classical() -> list[list[Any]]:
     return [
         r
         for r in load("iwx-classical-e2-2.json")["rows"]

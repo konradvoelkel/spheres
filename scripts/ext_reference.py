@@ -21,6 +21,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ext"
@@ -39,7 +40,7 @@ def _changes(what: str) -> str:
     return f"cut to t = stem + f <= {TOP}; {what}"
 
 
-def iwx(src: Path) -> list[tuple[str, dict]]:
+def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
     out = []
     classical = []
     with (src / "Adams-classical-E2.csv").open(
@@ -126,7 +127,7 @@ def _ranks(counts: dict[tuple[int, int], int]) -> list[list[int]]:
     return [[m, f, n] for (m, f), n in sorted(counts.items()) if n]
 
 
-def lin(src: Path) -> list[tuple[str, dict]]:
+def lin(src: Path) -> list[tuple[str, dict[str, Any]]]:
     counts: dict[tuple[int, int], int] = {}
     with (
         zipfile.ZipFile(src / "S0_AdamsE2_csv.zip") as z,
@@ -157,7 +158,7 @@ def lin(src: Path) -> list[tuple[str, dict]]:
     ]
 
 
-def bcc(src: Path) -> list[tuple[str, dict]]:
+def bcc(src: Path) -> list[tuple[str, dict[str, Any]]]:
     counts: dict[tuple[int, int], int] = {}
     with (src / "rank.csv").open(newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
