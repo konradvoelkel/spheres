@@ -112,7 +112,9 @@ reversal of homotopy groups, the first-column files, `Coprod.lean`, and the file
 `main-2026-12-17`) by the sessions that wrote the files. The additions of 2026-12-20 (the general files of waves 2 and 3: the frame, the
 `C₂` spectra, the pointed loops, the 𝔾ₘ smash powers, the cover of `S³`, the exceptional Lie algebras, `Spin(6)`, the J files and the
 rest) were searched by text in the same pin (TauCeti rev `b31dc62`); each names what it found. Not every new file is general: the
-files with nothing to offer are listed at the end, with the duplicates of library lemmas found on the way.
+files with nothing to offer are listed at the end, with the duplicates of library lemmas found on the way. On 2026-12-21 the pin moved
+to TauCeti `main-2026-12-20` (rev `9417c6f`, mathlib `59eeb89`, Lean `v4.38.0-rc1`); what the new TauCeti files mean for ours is in
+"Since the pin of 2026-12-20" below.
 
 ## `ForMathlib/`
 
@@ -218,6 +220,19 @@ Not for upstream: the other way round. Each can be replaced by the library lemma
 | `injective_of_surjective_of_addEquiv_zmod_two`, `eq_one_of_isOfFinOrder_of_addEquiv_int` (`EquivariantStemOne.lean`) | `Finite.injective_iff_surjective_of_equiv`; `IsOfFinOrder.eq_one'` after transporting `IsMulTorsionFree` |
 | `nonempty_tensor_padic_of_int`, `nonempty_tensor_padic_of_unit` (`Theory/Groups/G2LowHomotopy.lean`; the prime hypothesis is unused) | `TensorProduct.lid` |
 | `SPsh.exists_path_of_comp_eq` (`Theory/Motivic/MotivicLiftUnique.lean`) | `SPshFrame.exists_path_of_comp_eq` (`SPshHomotopy.lean`), its general form |
+
+## Since the pin of 2026-12-20
+
+Read on 2026-12-21 in TauCeti `main-2026-12-20` (rev `9417c6f`), for the files the plan names (`tauceti-plan.md`, P1) and for a search by
+declaration name over `ForTauCeti/` and `ForMathlib/`. None of them replaces one of ours outright; each row says why.
+
+| Ours | TauCeti now | Verdict |
+|---|---|---|
+| `ForTauCeti/Topology/Homotopy/SerreFibration/BoundaryLift.lean` | `TopCat.fibrationBoundary`, `TopCat.IsBoundaryLift` (`Topology/Homotopy/SerreFibration/Boundary.lean`, `Exact.lean`) | ours already rests on them: the same computation, read for a fibre sequence (`IsFiberSequence.boundaryOf`) instead of the fibre `p⁻¹(b)`, and for the loop `p ∘ G`. TauCeti has nothing for fibre sequences here; kept |
+| `ForTauCeti/Topology/Algebra/GroupAction/OrbitFiberSequence.lean` | `Topology/Algebra/GroupAction/Orbit/Trivialization.lean` (moved from `OrbitTrivialization.lean`): `orbitMapTrivialization`, `orbitMapHomeomorph`, `orbitMap_mem_serreFibrations` | TauCeti still asks for a local section near every point; ours derives that from one section near `x₀` and a surjective orbit map, and gives the fibre sequence and the splitting `G ≅ X × H` for any `H` embedded onto the stabilizer (`orbitMapHomeomorph` is the case `H` = the stabilizer). Kept; the import moved |
+| `ForTauCeti/Topology/Algebra/Matrix/UnitaryGroup/FirstColumn.lean`, `…/SpecialUnitaryGroup/FirstColumn.lean` | `Topology/Grassmannian/StiefelFibration/Unitary.lean`, `…/SpecialUnitary.lean` (`unitaryFrameMap`, `specialUnitaryFrameMap` to `r`-frames in `Fin (r + m)`); `Topology/Grassmannian/SphereBundle/Basic.lean`, `…/SpecialUnitary.lean` (`specialOrthogonalSphereMap`, `specialUnitarySphereMap` on `Fin (1 + n)`); `Topology/Algebra/Quaternion/Symplectic/FirstColumn.lean` (`quaternionUnitaryFirstColumn`) | not the same statements: TauCeti indexes by `Fin (1 + n)` and `Fin (r + m)` where ours uses `Fin (n + 1)`, maps to frames or to the sphere of `RCLike` scalars, and treats `ℍ` in a file of its own; ours is one statement for every normed division ring with a star (ℝ, ℂ, ℍ). Replacing ours means transporting along `Fin (n + 1) ≃ Fin (1 + n)` in the nine files that use them (`ClassicalGroups`, `BottMap`, `G2Sphere`, …): a package of its own |
+| `mem_boundary_of_tangentCircleGenLoop_eq` (`ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`) | a lemma of the same name in `AlgebraicTopology/Sphere/TangentCircle.lean` | TauCeti's is private; kept |
+| `ForTauCeti/Algebra/CayleyDickson/Automorphism.lean` | `Algebra/Octonion/Automorphism.lean` (`trace_map_of_mem_automorphismGroup`, `norm_map_of_mem_automorphismGroup`) | the same facts for TauCeti's split octonions `Octonion R`; ours are for the Cayley–Dickson double `CayleyDickson ℍ[R]`. Kept |
 
 ## New files with nothing general (2026-12-20)
 

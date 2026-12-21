@@ -94,7 +94,7 @@ lemma IsTrivialOnAffine.gmLoops {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : IsT
 /-- The iterated `𝔾ₘ`-loops of a presheaf that is trivial on affine schemes are trivial on affine
 schemes. -/
 lemma IsTrivialOnAffine.gmLoops_iterate (w : ℕ) : ∀ {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}},
-    IsTrivialOnAffine P → IsTrivialOnAffine (AtlasOfSpheres.gmLoops^[w] P) := by
+    IsTrivialOnAffine P → IsTrivialOnAffine (AtlasOfSpheres.gmLoopsIter w P) := by
   induction w with
   | zero => exact fun h ↦ h
   | succ w ih => exact fun h ↦ ih h.gmLoops
@@ -128,13 +128,13 @@ theorem nonempty_motivicPiSet_gm_add_two (w : ℕ) : SetSheaf.Iso
     (motivicPiSet (motSphereFt (Spec (CommRingCat.of k)) 0 1) 0 (w + 2))
     (AbSheaf.toSet (ZeroSheaf k)) := by
   have h (V : (AffSmSite (Spec (CommRingCat.of k)))ᵒᵖ) :
-      Subsingleton ((gmLoops^[w + 2] (unitsFt _)).obj ((AffSmSite.toSmFt _).op.obj V)) :=
+      Subsingleton ((gmLoopsIter (w + 2) (unitsFt _)).obj ((AffSmSite.toSmFt _).op.obj V)) :=
     isTrivialOnAffine_unitsFt.gmLoops_iterate w _
       (inferInstanceAs (IsAffine (Spec V.unop.left.unop)))
   refine nonempty_setSheafify_iso_of_iso (Functor.isoWhiskerLeft (AffSmSite.toSmFt _).op
     (motivicPiSetPresheafSphereIso (w + 2)) ≪≫ NatIso.ofComponents (fun V ↦
       { hom := TypeCat.ofHom fun _ ↦ (0 : (ZeroSheaf k).obj.obj _)
-        inv := TypeCat.ofHom fun _ ↦ (1 : (gmLoops^[w + 2] (unitsFt _)).obj _)
+        inv := TypeCat.ofHom fun _ ↦ (1 : (gmLoopsIter (w + 2) (unitsFt _)).obj _)
         hom_inv_id := ?_
         inv_hom_id := ?_ }) ?_)
   · ext x

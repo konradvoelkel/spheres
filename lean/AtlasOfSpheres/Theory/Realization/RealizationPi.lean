@@ -59,14 +59,14 @@ def loopStep (K : EqSpace.{u}) (n : ℕ) :
 
 /-- The iterated comparison: `w`-fold `𝔾ₘ`-loops go to `w`-fold loops. -/
 def loopIter (n : ℕ) : (w : ℕ) → (K : EqSpace.{u}) →
-    (gmLoops^[w] (piGrp (R.space K) n) ⟶ piGrp (R.space ((EqSpace.loops ε)^[w] K)) n)
+    (gmLoopsIter w (piGrp (R.space K) n) ⟶ piGrp (R.space ((EqSpace.loopsIter ε w) K)) n)
   | 0, _ => 𝟙 _
   | w + 1, K => gmLoopsIterMap w (loopStep l K n) ≫ loopIter n w (K.loops ε)
 
 /-- **The map of the motivic homotopy presheaves** `π_{n+1+w,w}(X) ⟶ π_{n+1} Map(T(-), Ω^w K)`
 that a map of pointed spaces `X ⟶ Map(T(-), K)` induces. -/
 def piMap {X : MotSpaceFtOn S} {K : EqSpace.{u}} (f : X ⟶ R.space K) (n w : ℕ) :
-    motivicPiPresheaf X n w ⟶ piGrp (R.space ((EqSpace.loops ε)^[w] K)) n :=
+    motivicPiPresheaf X n w ⟶ piGrp (R.space ((EqSpace.loopsIter ε w) K)) n :=
   gmLoopsIterMap w (piGrpMap (fibrantReplacementLift X (R.space K) IsFibrant.out f) n) ≫
     loopIter l n w K
 

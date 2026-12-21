@@ -195,7 +195,7 @@ lemma IsCommPresheaf.gmLoops {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (hP : IsCom
   fun _ a b ↦ Subtype.ext (hP _ a.1 b.1)
 
 lemma IsCommPresheaf.gmLoops_iterate : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}}
-    (_ : IsCommPresheaf P), IsCommPresheaf (AtlasOfSpheres.gmLoops^[w] P)
+    (_ : IsCommPresheaf P), IsCommPresheaf (AtlasOfSpheres.gmLoopsIter w P)
   | 0, _, h => h
   | w + 1, _, h => IsCommPresheaf.gmLoops_iterate w h.gmLoops
 
@@ -343,16 +343,16 @@ end Eta
 /-- `η` on the iterated `𝔾ₘ`-loops, `P_{-(w+1)} ⟶ P_{-(w+2)}`, in the outermost coordinate
 (`etaIter_eq`). -/
 def etaIter : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (_ : IsCommPresheaf P),
-    gmLoops^[w + 1] P ⟶ gmLoops^[w + 2] P
+    gmLoopsIter (w + 1) P ⟶ gmLoopsIter (w + 2) P
   | 0, _, hP => etaMap hP
   | w + 1, _, hP => etaIter w hP.gmLoops
 
 /-- `etaIter` is `etaMap` of the presheaf `P_{-w}`, under `P_{-(w+1)} = (P_{-w})_{-1}`. -/
 theorem etaIter_eq : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (hP : IsCommPresheaf P),
-    etaIter w hP = eqToHom (Function.iterate_succ_apply' gmLoops w P) ≫
+    etaIter w hP = eqToHom (gmLoopsIter_succ' w P) ≫
       etaMap (hP.gmLoops_iterate w) ≫
-        eqToHom ((congrArg gmLoops (Function.iterate_succ_apply' gmLoops w P)).symm.trans
-          (Function.iterate_succ_apply' gmLoops (w + 1) P).symm)
+        eqToHom ((congrArg gmLoops (gmLoopsIter_succ' w P)).symm.trans
+          (gmLoopsIter_succ' (w + 1) P).symm)
   | 0, _, _ => ((Category.id_comp _).trans (Category.comp_id _)).symm
   | w + 1, _, hP => etaIter_eq w hP.gmLoops
 

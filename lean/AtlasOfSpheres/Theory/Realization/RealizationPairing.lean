@@ -143,7 +143,7 @@ def loops (ε : Bool) : Family C (K.loops ε) (K'.loops ε) where
 
 /-- The family on the `w`-fold loops. -/
 def loopsIter (ε : Bool) : (w : ℕ) → {K K' : EqSpace.{u}} → Family C K K' →
-    Family C ((EqSpace.loops ε)^[w] K) ((EqSpace.loops ε)^[w] K')
+    Family C ((EqSpace.loopsIter ε w) K) ((EqSpace.loopsIter ε w) K')
   | 0, _, _, P => P
   | w + 1, _, _, P => loopsIter ε w (P.loops ε)
 
@@ -171,7 +171,7 @@ def loops (ε : Bool) : Pairing C c₀ (K.loops ε) (K'.loops ε) where
 
 /-- The pairing on the `w`-fold loops. -/
 def loopsIter (ε : Bool) : (w : ℕ) → {K K' : EqSpace.{u}} → Pairing C c₀ K K' →
-    Pairing C c₀ ((EqSpace.loops ε)^[w] K) ((EqSpace.loops ε)^[w] K')
+    Pairing C c₀ ((EqSpace.loopsIter ε w) K) ((EqSpace.loopsIter ε w) K')
   | 0, _, _, P => P
   | w + 1, _, _, P => loopsIter ε w (P.loops ε)
 

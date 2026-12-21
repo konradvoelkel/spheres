@@ -50,8 +50,8 @@ abbrev LoopSphere (n : ℕ) : Type := Path (Sphere.pt (n + 1)) (Sphere.pt (n + 1
 
 /-- `σ : Sⁿ → ΩSⁿ⁺¹`, which sends a point to the meridian through it. -/
 def suspensionLoop (n : ℕ) [NeZero n] : C(Sphere n, LoopSphere n) :=
-  ((sphereReducedSuspensionHomeomorph n).toContinuousMap.loopMap
-    (sphereReducedSuspensionHomeomorph_basepoint)).comp ReducedSuspension.meridian
+  ((cubeSphereReducedSuspensionHomeomorph n).toContinuousMap.loopMap
+    (cubeSphereReducedSuspensionHomeomorph_basepoint)).comp ReducedSuspension.meridian
 
 /-- $\sigma$ sends the base point of $S^n$ to the constant loop. -/
 lemma suspensionLoop_pt (n : ℕ) [NeZero n] : suspensionLoop n (Sphere.pt n) = Path.refl _ := by
@@ -64,9 +64,9 @@ $\pi_{m+1}(\Omega S^{n+1}) \cong \pi_{m+2}(S^{n+1})$. -/
 theorem sphereSuspensionHom_eq (n m : ℕ) [NeZero n] (a : SpherePi n (m + 1)) :
     sphereSuspensionHom n m a = HomotopyGroup.pathLoopSpaceMulEquiv m
       (HomotopyGroup.map (suspensionLoop n) (suspensionLoop_pt n) a) := by
-  let h := (sphereReducedSuspensionHomeomorph n).toContinuousMap
+  let h := (cubeSphereReducedSuspensionHomeomorph n).toContinuousMap
   have hh : h ReducedSuspension.basepoint = Sphere.pt (n + 1) :=
-    sphereReducedSuspensionHomeomorph_basepoint
+    cubeSphereReducedSuspensionHomeomorph_basepoint
   have key := ContinuousMap.pathLoopSpaceMulEquiv_map h hh (h.loopMap hh) (fun _ _ ↦ rfl) m
     (HomotopyGroup.map ReducedSuspension.meridian ReducedSuspension.meridian_basepoint a)
   rw [sphereSuspensionHom_eq_mapHom_comp_suspension]

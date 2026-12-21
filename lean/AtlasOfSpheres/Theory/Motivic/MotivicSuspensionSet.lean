@@ -33,7 +33,7 @@ map `σ : E ∧ 𝔾ₘ ⟶ E'` the extension `R E ⟶ hofib (R E'(𝔾ₘ × -)
 * `MotSpaceFtOn.piSetMap_id`, `piSetMap_comp`, `gmLoopSpaceMap_id`, `gmLoopSpaceMap_comp`: the two
   functorialities respect identities and composition.
 * `MotSpaceFtOn.gmLoopSpacePiIso_natural`: the isomorphism
-  `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)` is natural in the fibrant space `Z`.
+  `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)` is natural in the fibrant space `Z`.
 * `MotSpaceFtOn.gmSuspensionSet_succ`: **in positive degree the suspension of this file is the
   suspension of the presheaves of groups** (`MotSpaceFtOn.gmSuspension`,
   `MotivicStabilization.lean`) on the underlying sets, along
@@ -102,7 +102,7 @@ lemma gmLoopSpaceMap_comp : ∀ (w : ℕ) {Z W U : MotSpaceFtOn S} (φ : Z ⟶ W
   | w + 1, _, _, _, φ, ψ => (congrArg (gmLoopSpaceMap w) (gmHomotopyFiberMap_comp φ ψ)).trans
       (gmLoopSpaceMap_comp w _ _)
 
-/-- The isomorphism `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoops^[w] (π_{m+1} Z)` is natural in the fibrant
+/-- The isomorphism `π_{m+1}(Ω_{𝔾ₘ}^w Z) ≅ gmLoopsIter w (π_{m+1} Z)` is natural in the fibrant
 pointed space `Z`. -/
 lemma gmLoopSpacePiIso_natural : ∀ (w : ℕ) {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant]
     (φ : Z ⟶ W) (m : ℕ),

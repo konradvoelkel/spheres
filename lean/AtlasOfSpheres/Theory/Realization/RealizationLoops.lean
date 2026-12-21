@@ -89,6 +89,34 @@ reverses the loop. -/
 lemma loops.act_apply {ε : Bool} {K : EqSpace.{u}} (p : (loops ε K).X) (t : I) :
     loops.path ((loops ε K).act p) t = K.act (loops.path p (flip ε t)) := rfl
 
+/-- The `w`-fold loops `loops ε (⋯ (loops ε K))`, by recursion on the innermost loop:
+`loopsIter ε (w + 1) K` is `loopsIter ε w (loops ε K)` by definition. This is `(loops ε)^[w] K`
+(`loopsIter_eq_iterate`), but Lean's `Nat.iterate` recurses on the outermost application; the
+realization of the iterated `𝔾ₘ`-loops (`gmLoopsIter`) adds a loop on the inside, and is built on
+this unfolding. -/
+def loopsIter (ε : Bool) (w : ℕ) : EqSpace.{u} → EqSpace.{u} :=
+  Nat.rec (motive := fun _ ↦ EqSpace.{u} → EqSpace.{u}) (fun K ↦ K) (fun _ f K ↦ f (loops ε K)) w
+
+@[simp]
+lemma loopsIter_zero (ε : Bool) (K : EqSpace.{u}) : loopsIter ε 0 K = K :=
+  rfl
+
+lemma loopsIter_succ (ε : Bool) (w : ℕ) (K : EqSpace.{u}) :
+    loopsIter ε (w + 1) K = loopsIter ε w (loops ε K) :=
+  rfl
+
+/-- The outermost loop of `loopsIter ε (w + 1) K` can be taken last. -/
+lemma loopsIter_succ' (ε : Bool) (w : ℕ) : ∀ K : EqSpace.{u},
+    loopsIter ε (w + 1) K = loops ε (loopsIter ε w K) :=
+  Nat.rec (motive := fun w ↦ ∀ K : EqSpace.{u}, loopsIter ε (w + 1) K = loops ε (loopsIter ε w K))
+    (fun _ ↦ rfl) (fun _ ih K ↦ ih (loops ε K)) w
+
+/-- `loopsIter ε w` is the `w`-th iterate of `loops ε`. -/
+lemma loopsIter_eq_iterate (ε : Bool) (w : ℕ) : ∀ K : EqSpace.{u},
+    loopsIter ε w K = (loops ε)^[w] K :=
+  Nat.rec (motive := fun w ↦ ∀ K : EqSpace.{u}, loopsIter ε w K = (loops ε)^[w] K)
+    (fun _ ↦ rfl) (fun w ih K ↦ (loopsIter_succ' ε w K).trans (congrArg (loops ε) (ih K))) w
+
 end EqSpace
 
 namespace Realization

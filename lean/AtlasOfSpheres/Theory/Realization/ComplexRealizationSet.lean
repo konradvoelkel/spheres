@@ -93,7 +93,7 @@ variable {S : Scheme.{u}} {R : Realization S Unit} {ε : Bool} (l : R.GmLoop ε)
 /-- **The `w`-fold derived `𝔾ₘ`-loops of `Map(T(-), K)` go to `Map(T(-), Ω^w K)`**: `fibreToLoops`,
 `w` times. -/
 def gmLoopSpaceToSpace : (w : ℕ) → (K : EqSpace.{u}) →
-    (gmLoopSpace w (R.space K) ⟶ R.space ((EqSpace.loops ε)^[w] K))
+    (gmLoopSpace w (R.space K) ⟶ R.space ((EqSpace.loopsIter ε w) K))
   | 0, _ => 𝟙 _
   | w + 1, K => gmLoopSpaceMap w (fibreToLoops l K) ≫ gmLoopSpaceToSpace w (K.loops ε)
 
@@ -102,7 +102,7 @@ def gmLoopSpaceToSpace : (w : ℕ) → (K : EqSpace.{u}) →
 def piZeroAt {X : MotSpaceFtOn S} {K : EqSpace.{u}} (f : X ⟶ R.space K) (w : ℕ) {U : SmFtSite S}
     (x : R.T.obj U) (hx : R.actOn U () x = x) :
     (motivicPiSetPresheaf X 0 w).obj (op U) →
-      HomotopyGroup (Fin 0) ((EqSpace.loops ε)^[w] K).Fix ((EqSpace.loops ε)^[w] K).fixPt :=
+      HomotopyGroup (Fin 0) ((EqSpace.loopsIter ε w) K).Fix ((EqSpace.loopsIter ε w) K).fixPt :=
   TopCat.toSSetPiZero _ _ _ ∘
     SSet.KanComplex.π.map (_root_.TopCat.toSSet.map (R.evalFix _ x hx)) rfl ∘
       (piSetMap (gmLoopSpaceMap w (fibrantReplacementLift X (R.space K) IsFibrant.out f) ≫
@@ -120,7 +120,7 @@ variable {S : Scheme.{0}} {R : Realization S Unit} {ε c : Bool} {l : R.GmLoop �
 /-- `spherePi` in degree `0`: the presheaf behind `π_{w,w}(S^{d+q,q})`, at a fixed point, to `π_0`
 of the fixed points of the `w`-fold loops of `S^{d+qσ}`. -/
 def spherePiZero (d q w : ℕ) : (motivicPiSetPresheaf (motSphereFt S d q) 0 w).obj (op U) →
-    HomotopyGroup (Fin 0) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt :=
+    HomotopyGroup (Fin 0) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt :=
   piZeroAt l (sphereMap G d q) w x hx
 
 end Realization
@@ -131,12 +131,12 @@ open EqSpace RepSphere Realization MotSpaceFtOn
 `S^{d+qσ}`, read on the cube `I^w`, as a class of `π_a(S^{d+q})`. -/
 def cubeValZero (ε c : Bool) {d q w a k : ℕ} (cb : Fin 0 ⊕ Fin w ≃ Fin a)
     (β : Fin q ⊕ Fin d ≃ Fin k) :
-    HomotopyGroup (Fin 0) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt →
+    HomotopyGroup (Fin 0) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt →
       SpherePi k a :=
   HomotopyGroup.homeomorphEquivOfEq (repToSphere β) (repToSphere_pt β) ∘
     HomotopyGroup.congrEquiv cb ∘
       extProd (fixEval ε c d q w) (fun p ↦ sphereEval_pt_left ε w (rep c d q) p.val)
-        (m₀ := ((loops ε)^[w] (rep c d q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
         (fun y ↦ sphereEval_pt_right ε w (rep c d q) y) (repCube w) (repCube_boundary w)
 
 /-- **Complex realization in degree `0`** on the presheaves over `ℂ`: a class of

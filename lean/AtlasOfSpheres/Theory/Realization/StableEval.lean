@@ -27,7 +27,7 @@ namespace EqSpace
 
 /-- Evaluation of iterated loops commutes with a family of maps of equivariant spaces. -/
 lemma Family.cubeEval_loopsIter (ε : Bool) {C : TopCat.{0}} (w : ℕ) {K K' : EqSpace.{0}}
-    (Φ : Family C K K') (s : Fin w → I) (c : C) (p : ((EqSpace.loops ε)^[w] K).X) :
+    (Φ : Family C K K') (s : Fin w → I) (c : C) (p : ((EqSpace.loopsIter ε w) K).X) :
     cubeEval ε w K' (s, (Φ.loopsIter ε w).ν (c, p)) = Φ.ν (c, cubeEval ε w K (s, p)) := by
   induction w generalizing K K' with
   | zero => rfl
@@ -43,24 +43,24 @@ section Val
 variable {S : Scheme.{0}} (ε c : Bool) {d q n w i k : ℕ}
 
 /-- The value of a fixed point of the `w`-fold loops at a point of `S^{wσ}`. -/
-def fixEval (d q w : ℕ) : C(RepSphere 0 w × ((loops ε)^[w] (rep c d q)).Fix, RepSphere d q) :=
+def fixEval (d q w : ℕ) : C(RepSphere 0 w × ((EqSpace.loopsIter ε w) (rep c d q)).Fix, RepSphere d q) :=
   (sphereEval ε w (rep c d q)).comp ⟨fun x ↦ (x.1, x.2.1), by fun_prop⟩
 
 /-- **A class of the homotopy groups of the `w`-fold loops of `S^{d+qσ}` as a class of the homotopy
 groups of `S^{d+q}`**, for an order of the coordinates of the cube and of the sphere. -/
 def cubeVal (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k) :
-    HomotopyGroup (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt →*
+    HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt →*
       SpherePi k (i + 1) :=
   (HomotopyGroup.homeomorphMulEquivOfEq (repToSphere β) (repToSphere_pt β)).toMonoidHom.comp
     ((HomotopyGroup.congrMulEquiv cb).toMonoidHom.comp
       (extProdHom (fixEval ε c d q w) (fun p ↦ sphereEval_pt_left ε w (rep c d q) p.1)
-        (m₀ := ((loops ε)^[w] (rep c d q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
         (fun y ↦ sphereEval_pt_right ε w (rep c d q) y) (repCube w) (repCube_boundary w)))
 
 /-- The value of `cubeVal` on a class `⟦γ⟧` is the class of an explicit loop `δ` in `Sphere k`,
 obtained by evaluating the cube coordinates. -/
 lemma cubeVal_mk (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
-    (γ : GenLoop (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix ((loops ε)^[w] (rep c d q)).fixPt) :
+    (γ : GenLoop (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) :
     ∃ δ : GenLoop (Fin (i + 1)) (Sphere k) (Sphere.pt k),
       (∀ t, δ t = repToSphere β (cubeEval ε w (rep c d q)
         (fun j ↦ t (cb (.inr j)), (γ fun j ↦ t (cb (.inl j))).1))) ∧
@@ -74,11 +74,11 @@ lemma cubeVal_mk (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fi
 /-- **The suspension by `S¹` in the last simplicial coordinate is TauCeti's suspension.** -/
 theorem cubeVal_circle [NeZero k] (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
     (β : Fin q ⊕ Fin d ≃ Fin k)
-    (x : HomotopyGroup (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix
-      ((loops ε)^[w] (rep c d q)).fixPt) :
+    (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix
+      ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) :
     cubeVal ε c (d := d + 1) (n := n + 1) (stepIndex 0 1 cb) (stepIndex 1 0 β)
       (HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
-        (m₀ := ((loops ε)^[w] (rep c d q)).fixPt) (m₀' := ((loops ε)^[w] (rep c (d + 1) q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) (m₀' := ((EqSpace.loopsIter ε w) (rep c (d + 1) q)).fixPt)
         ((circlePairing c d q).loopsIter ε w).fix
         (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.1))
         ((circlePairing c d q).loopsIter ε w).fix_pt circleCube circleCube_boundary x)) =
@@ -89,7 +89,7 @@ theorem cubeVal_circle [NeZero k] (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
   refine (congrArg _ (HomotopyGroup.congrEquiv_mk _ _)).trans ?_
   obtain ⟨Q, hQ, e'⟩ := cubeVal_mk ε c (d := d + 1) (n := n + 1) (stepIndex 0 1 cb)
     (stepIndex 1 0 β) (GenLoop.congr _ finSumFinEquiv (extLoop
-        (m₀ := ((loops ε)^[w] (rep c d q)).fixPt) (m₀' := ((loops ε)^[w] (rep c (d + 1) q)).fixPt)
+        (m₀ := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) (m₀' := ((EqSpace.loopsIter ε w) (rep c (d + 1) q)).fixPt)
         ((circlePairing c d q).loopsIter ε w).fix
         (fun k ↦ Subtype.ext (((circlePairing c d q).loopsIter ε w).left k.1))
         ((circlePairing c d q).loopsIter ε w).fix_pt circleCube circleCube_boundary γ))
@@ -114,11 +114,11 @@ theorem cubeVal_circle [NeZero k] (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
 /-- **The suspension by `S^σ` in the last loop coordinate is TauCeti's suspension.** -/
 theorem cubeVal_sign [NeZero k] {R : Realization S Unit} {l : R.GmLoop ε} (G : GmSphere l c)
     (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
-    (x : HomotopyGroup (Fin (n + 1)) ((loops ε)^[w] (rep c d q)).Fix
-      ((loops ε)^[w] (rep c d q)).fixPt) :
+    (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix
+      ((EqSpace.loopsIter ε w) (rep c d q)).fixPt) :
     cubeVal ε c (q := q + 1) (w := w + 1) (stepIndex 1 0 cb) (stepIndex 0 1 β)
-      (HomotopyGroup.map (x := ((loops ε)^[w] (rep c d q)).fixPt)
-        (y := ((loops ε)^[w + 1] (rep c d (q + 1))).fixPt)
+      (HomotopyGroup.map (x := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
+        (y := ((EqSpace.loopsIter ε (w + 1)) (rep c d (q + 1))).fixPt)
         (((gmFamily G d q).loopsIter ε w).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
         (((gmFamily G d q).loopsIter ε w).fix_pt _) x) =
       sphereSuspensionHom k i (cubeVal ε c cb β x) := by
@@ -126,8 +126,8 @@ theorem cubeVal_sign [NeZero k] {R : Realization S Unit} {l : R.GmLoop ε} (G : 
   obtain ⟨δ, hδ, e⟩ := cubeVal_mk ε c cb β γ
   rw [e]
   obtain ⟨Q, hQ, e'⟩ := cubeVal_mk ε c (q := q + 1) (w := w + 1) (stepIndex 1 0 cb)
-    (stepIndex 0 1 β) (GenLoop.map (x := ((loops ε)^[w] (rep c d q)).fixPt)
-        (y := ((loops ε)^[w + 1] (rep c d (q + 1))).fixPt)
+    (stepIndex 0 1 β) (GenLoop.map (x := ((EqSpace.loopsIter ε w) (rep c d q)).fixPt)
+        (y := ((EqSpace.loopsIter ε (w + 1)) (rep c d (q + 1))).fixPt)
         (((gmFamily G d q).loopsIter ε w).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
         (((gmFamily G d q).loopsIter ε w).fix_pt _) γ)
   refine Eq.trans ?_ (e'.trans (PSph.mk_eq_sphereSuspensionHom β
