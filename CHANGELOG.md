@@ -5,6 +5,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## 2026-12-21 — π₂₆ of SU(3), SU(4) and Sp(2)
 
+- $E_6$ integrally in degrees 10 to 22 (entry `e6_integral_from_primary_parts`), from the primary parts at 2 (Kachi), 3
+  (Kachi–Mimura) and $p\geq5$ (Mimura–Toda's Table 4, checked in this range). Mimura–Toda's Table 2 leaves out $\mathbb{Z}/7$
+  in $\pi_{25}(G_2)$, which the splitting at 7 and two exact sequences force: a Dissent entry of kind `error`.
+- `lit.py status` counts the papers flagged `needs_konrad` without those already merged: 2 of 40 are open.
 - Furukawa 1978's groups in degree 26 contradicted the bundle sequences (erratum `furukawa_1978_degree_26`, open since
   2026-12-17). His proofs settle it: his table of odd components leaves out $\mathbb{Z}/13$ in $\pi_{26}(S^3)$, and his printed
   $\pi_{26}(\operatorname{SU}(3))$ disagrees with his own splitting at odd primes. The three groups are entered with a note, the

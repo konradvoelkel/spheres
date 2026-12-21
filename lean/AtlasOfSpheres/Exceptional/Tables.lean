@@ -3231,4 +3231,134 @@ theorem kachi_1968_e678_two_primary.n7_i23 :
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i23
 
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i10  sha256:95084ba05fab5511
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i10`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i10 :
+    Nonempty (Additive (E6Pi 10) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i10
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i11  sha256:03f6b22ae313b5f7
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i11`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i11 :
+    Nonempty (Additive (E6Pi 11) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i11
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i12  sha256:8fe13207331b18dc
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i12`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i12 :
+    Nonempty (Additive (E6Pi 12) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i12
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i13  sha256:b0e0122300a0c7f5
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i13`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i13 :
+    Nonempty (Additive (E6Pi 13) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i13
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i14  sha256:eb8e7028cd332d9c
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i14`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i14 :
+    Nonempty (Additive (E6Pi 14) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i14
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i15  sha256:29c9b7ea285ff9f2
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i15`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i15 :
+    Nonempty (Additive (E6Pi 15) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i15
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i16  sha256:966c45aca831c399
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i16`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i16 :
+    Nonempty (Additive (E6Pi 16) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i16
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i17  sha256:d89f566a766615d7
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i17`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/2. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i17 :
+    Nonempty (Additive (E6Pi 17) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i17
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i18  sha256:87e375097d4a746c
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i18`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/720 + Z/6. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i18 :
+    Nonempty (Additive (E6Pi 18) ≃+ ZMod 720 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i18
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i19  sha256:3507080b7465fb60
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i19`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i19 :
+    Nonempty (Additive (E6Pi 19) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i19
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i20  sha256:2bf9a5dedfce0982
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i20`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1512. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i20 :
+    Nonempty (Additive (E6Pi 20) ≃+ ZMod 1512) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i20
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i21  sha256:fa8a029603d5ba13
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i21`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i21 :
+    Nonempty (Additive (E6Pi 21) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i21
+
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i22  sha256:65b77cfabda79403
+/-- Atlas table cell `e6_integral_from_primary_parts.n6_i22`: $E_6$ integrally in degrees 10 to 22, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27 + Z/3. See https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/ -/
+theorem e6_integral_from_primary_parts.n6_i22 :
+    Nonempty (Additive (E6Pi 22) ≃+ ZMod 27 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i22
+
 end AtlasOfSpheres.Exceptional

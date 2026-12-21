@@ -4797,3 +4797,11 @@ $\pi_i(\operatorname{SU}(3):p)\cong\pi_i(S^3:p)\oplus\pi_i(S^5:p)$ for odd $p$ a
 (pp. 76, 78) and the isomorphism for $\operatorname{Sp}(2)$ at $p\geq5$ (p. 77). Erratum `furukawa_1978_degree_26` resolved (kind `error`): the table
 leaves out $\mathbb{Z}/13$ in $\pi_{26}(S^3)$, and the printed $\pi_{26}(\operatorname{SU}(3))$ disagrees with the paper's own splitting. Three cells
 entered with a note (SU(3), SU(4), Sp(2) in degree 26); check E096 passes on them.
+
+## Log, 2026-12-21 (Claude, the integral groups of E₆; Mimura–Toda's Table 2)
+
+Mimura–Toda, Topology 9 (1970), Table 1 and Lemma 4.3 (p. 328), Tables 2 and 4 (p. 329) and the equivalence $K_p(G)\simeq_pG$ (p. 330), read on
+the page images (PDF pp. 12–14, 130 dpi). Entry `e6_integral_from_primary_parts`: $\pi_i(E_6)$ for $10\leq i\leq22$ from the atlas's 2- and
+3-primary cells (Kachi, Kachi–Mimura) and Table 4; Table 4 checked in this range against the factors of Table 1. Erratum
+`mimura_toda_1970_table_2_g2_degree_25` (kind `error`): Table 2 has no $7$-torsion in $\pi_{25}(G_2)$, which the splitting at $7$ and two exact
+sequences force; no integral cell for $\pi_{25}(G_2)$.

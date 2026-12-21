@@ -17394,6 +17394,50 @@ tables:
     added: '2026-12-17'
     cells:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '0', plain: '0'}}
+  - id: e6_integral_from_primary_parts
+    atlas: exceptional
+    title: '$E_6$ integrally in degrees 10 to 22, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The integral groups $\pi_i(E_6)$ for $10\leq i\leq22$, put together from the primary components: at $2$ from Kachi, at $3$
+      from Kachi–Mimura, at the primes $p\geq5$ from Mimura–Toda, whose Lemma 4.3 also gives the free part, one $\mathbb{Z}$ in each
+      degree of a primitive generator ($3,9,11,15,17,23$). No source at hand states these integral groups. That the primes
+      $p\geq17$, which are not in Mimura–Toda's table, contribute nothing is the atlas's step: there $E_6$ is $p$-equivalent to
+      $S^3\times S^9\times S^{11}\times S^{15}\times S^{17}\times S^{23}$, whose first $p$-torsion lies in degree $2p+2\geq36$.
+    techniques: []
+    citations:
+      - {ref: KachiNagoya1968, locator: '§1, the table of $E_6$ (p. 110)', note: 'the 2-primary components of $E_6$ (`kachi_1968_e678_two_primary`)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+      - {ref: MimuraToda1970, locator: 'Table 1 and Lemma 4.3 (p. 328), Tables 2 and 4 (p. 329), the equivalence $K_p(G)\simeq_pG$ (p. 330)', note: 'the components at $p\geq5$ for $i<32$ ($\mathbb{Z}/5$ in degree 18, $\mathbb{Z}/7$ in 20 in this range); the free part'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Mimura–Toda's Table 1, Lemma 4.3, Table 4 and p. 330 read on the page images (PDF pp. 12–14, 130 dpi). Their Table 2 omits
+        $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum `mimura_toda_1970_table_2_g2_degree_25`), so Table 4 was checked in this range against
+        the factors of Table 1: at $5$ the factor $B(3,11)$ is the one of $G_2$, whose $5$-torsion below degree 23 Mimura (1967) finds
+        only in degree 18; at $7$ the $7$-torsion in degree 20 is $\alpha_1$ on $S^9$; at $11$ and $13$ the classes $\alpha_1$ on $S^3$
+        are killed in $B(3,23)$, respectively lie in degree 26. Combining the components is the atlas's step.
+    added: '2026-12-21'
+    cells:
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/6', plain: 'Z/720 + Z/6'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/1512', plain: 'Z/1512'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
   - id: yang_2026_g2
     atlas: exceptional
     title: '2-primary components of $\pi_i(G_2)$ for $i=25,26,28$ (Yang et al. 2026)'
@@ -24971,6 +25015,40 @@ errata:
       note: >-
         Read on the page image of p. 326 (PDF p. 10, 140 dpi). The stable range of $\operatorname{Spin}(n)$ and the identification
         with $\operatorname{SO}(n)$ are the atlas's steps; the two groups are the atlas's cells as cited.
+    added: '2026-12-21'
+  - id: mimura_toda_1970_table_2_g2_degree_25
+    kind: error
+    title: 'Mimura–Toda 1970, Table 2: $\pi_{25}(G_2)$ has $7$-torsion'
+    statement: >-
+      Table 2 (p. 329) gives the $p$-torsion of $\pi_i(G_2)$ for $p\geq5$ and $i<26$, and has none at $p=7$ in degree 25. By Table 1
+      $G_2\simeq_7S^3\times S^{11}$, and $\pi_{25}(S^3)=\mathbb{Z}/210$ has a summand $\mathbb{Z}/7$ (the composite $\alpha_1\circ\alpha_1$, nonzero on
+      $S^3$, in the stem $4p-6=22$). Two exact sequences force it as well: in $\operatorname{SU}(3)\to G_2\to S^6$ the summand $\mathbb{Z}/7$ of
+      $\pi_{25}(\operatorname{SU}(3))=\mathbb{Z}/210\oplus\mathbb{Z}/6$ is not hit by $\pi_{26}(S^6)=\mathbb{Z}/480\oplus\mathbb{Z}/12$, and in
+      $G_2\to\operatorname{Spin}(7)\to S^7$ the $7$-torsion of $\pi_{25}(\operatorname{SO}(7))$ maps to $\pi_{25}(S^7)=\mathbb{Z}/24\oplus\mathbb{Z}/2$, which has none.
+    sources:
+      - {ref: MimuraToda1970, locator: 'Table 2 (p. 329)', says: 'at $p=7$: $\mathbb{Z}_p$ in degrees 14 and 22, 0 for the other $i<26$'}
+      - {ref: MimuraToda1970, locator: 'Table 1 (p. 328)', says: '$K_p(G_2)=S^3\times S^{11}$ for $p\geq7$'}
+      - {ref: Furukawa1978, locator: 'Theorem 1.1, the table (p. 71)', says: '$\pi_{25}(\operatorname{SU}(3))=(2)^2+(3)^2+5+7$'}
+    about:
+      - {atlas: exceptional, target: {n: 2}, source: {i: 25}}
+    resolution:
+      state: resolved
+      text: >-
+        The $7$-component of $\pi_{25}(G_2)$ is $\mathbb{Z}/7$, from the splitting at $7$ and $\pi_{25}(S^3)$; the exact sequences agree. The
+        table's entry for $p=5$ in degree 25 was not checked.
+      by:
+        - {ref: MimuraToda1970, locator: 'Table 1 (p. 328) and the equivalence $K_p(G)\simeq_pG$ (p. 330)'}
+    atlas_choice: >-
+      No integral cell for $\pi_{25}(G_2)$: the $2$-component is $\mathbb{Z}/32\oplus\mathbb{Z}/2$ (`yang_2026_g2`), the $3$-component $0$,
+      the $7$-component $\mathbb{Z}/7$, and the $5$-component is not settled. The validator's check E096 on `g2_fibration` and
+      `spin7_g2_fibration` rejects the value without $\mathbb{Z}/7$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Tables 1 and 2 read on the page images (PDF pp. 12–13, 130 dpi). The groups of the spheres, of $\operatorname{SU}(3)$ and of
+        $\operatorname{SO}(7)$ are the atlas's cells; that $\alpha_1\circ\alpha_1\neq0$ on $S^3$ and the argument with the sequences are the atlas's.
     added: '2026-12-21'
   - id: aww_conjecture_5_2_10_subscript
     kind: error

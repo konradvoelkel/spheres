@@ -658,8 +658,14 @@ def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
         "papers waiting for a verifier (proposals, findings to draft, settled conflicts): "
         f"{len(waiting)}{_listed(waiting[:8])}"
     )
-    flagged = [p["id"] for p in papers if p["state"] == "needs_konrad"]
-    print(f"needs Konrad: {len(flagged)}{_listed(flagged[:8])}")
+    flagged = [
+        p["id"]
+        for p in papers
+        if p["state"] == "needs_konrad" and not p.get("merged")
+    ]
+    print(
+        f"needs a verifier (flagged needs_konrad, not merged): {len(flagged)}{_listed(flagged[:8])}"
+    )
     held = held_back_papers(c)
     reasons = Counter(
         p["lead"]["status"] if p.get("lead") else "in atlas or queue"
