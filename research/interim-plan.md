@@ -227,7 +227,7 @@ Konrad's word.
 - I1.4 is the smallest. Its result is pushed first, on Konrad's word, so that he can reply to Robin Carlier.
 - I1.1 and I1.2 both touch `data/atlas.yaml`, in different entries: the integrator merges I1.1 first and runs `fmt_atlas.py`.
 
-**Between I1 and I2: Verso docstrings (V), proposed 2026-12-21.**
+**Between I1 and I2: Verso docstrings (V), decided 2026-12-21 (Konrad: "yes to the verso plans").**
 - **The situation:** mathlib master writes its docstrings in Verso since 2026-12-18: every file migrated, the default `doc.verso true` set (mathlib4#47535), and Markdown math replaced by Verso's math syntax with citations in the `cite` role (#47549, #47242). Tau Ceti has Verso docstring roles of its own (`scripts/DocRoles.lean`). Our pin is 21 commits before the switch. Our 399 files are Markdown docstrings, with about 4,700 spans of `$…$` math in 80 files.
 - **Why it matters:** nothing breaks while we keep Markdown, but every file offered upstream must be in Verso. The exporter (`lean/ArgumentExport.lean`, `findDocString?`) and the site's rendering of docstrings must follow any change.
 - **The steps:**
