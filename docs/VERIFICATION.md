@@ -4739,3 +4739,11 @@ the 2-primary parts of Furukawa 1978 and with Yang et al.'s $\operatorname{SO}(5
 
 Yang et al., Theorem 14.1.1 (printed p. 197), the page image against the text layer: `yang_2026_so_29`, $n=3,\dots,6$ and $15,\dots,27$ (the cases $7\leq n\leq14$ are open in the book, no cells).
 The exact-sequence checks pass. The odd components are not in the source.
+
+## Log, 2026-12-21 (Claude, two misprints found in the reading for the spectra)
+
+Ravenel 1984 (JSTOR scan of the journal version), Theorem 8.15 on p. 393, and Bousfield 1979 (Elsevier PDF), Corollary 4.5 on p. 269, read on
+the page images: `ravenel_1984_8_15_degree_8s_minus_1`. Ravenel prints $\mathbb{Z}_{(2)}/(2s)$ in degree $8s-1$, which contradicts part (c) of
+the same theorem in degree 7; Bousfield's formula gives $\mathbb{Z}/16$ there. Kylling 2015 (thesis PDF), Theorems 4.1.2 (p. 49) and 4.1.5 (p. 51),
+read on the page images and in the text layer: `kylling_2015_thm_4_1_2_relation`; the degrees of the generators printed in 4.1.2 settle it.
+No value enters with either erratum. The references `Bousfield1979` and `Kylling2015` are new.

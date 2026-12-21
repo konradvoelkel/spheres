@@ -13,7 +13,9 @@ mathlib comes from its cache, TauCeti is built from source (a few minutes). The 
 
 How the files are written is in [`STYLE.md`](STYLE.md): read it before a package. `ArgumentExport.lean` (run by `scripts/argument_page.py`)
 follows the proof of a proved statement through our declarations and writes what the page of its argument is made from; `scripts/lean_debt.py`
-lists what the files on those ways still owe to the style.
+lists what the files on those ways still owe to the style. `AxiomAudit.lean` (run by `scripts/sync_lean_stubs.py --status-from-lean`) prints the
+axioms of every statement and companion as `#print axioms` would, in one walk with one cache: since Lean `v4.38.0-rc1` one `#print axioms` per
+statement took about 45 minutes, this takes under a minute.
 
 ## Generated files
 

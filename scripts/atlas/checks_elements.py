@@ -1,0 +1,287 @@
+"""Elements and the relations between them (SPEC §13.39): element tables name the elements of a cell, relations say
+how they compose. The checks here use the cells' values and the Ext tables in `data/ext/`, never the other way round:
+an element table adds no value to a cell."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from collections.abc import Generator
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+from . import terms as T
+from .checks_maps import _concrete_nf
+from .checks_names import _base_use, _citations, _keys, _verification, unknown
+from .findings import Finding, Findings, items
+from .kinds import cell_key
+from .model import Atlas
+
+# Per atlas, each element name with its cell key and degree, and its Adams filtration.
+Index = dict[str, dict[str, tuple[tuple[Any, ...], int | None]]]
+
+EXT_DIR = Path(__file__).resolve().parents[2] / "data" / "ext"
+
+# The degree an element sits in, for the atlases where composition and Toda brackets add degrees: the stem
+# (classical), or the stem and the weight (motivic and C2-equivariant stable). Elsewhere no degree is checked.
+STEM: dict[str, Any] = {
+    "classical_stable": lambda s, t: (s["k"],),
+    "classical_unstable": lambda s, t: (s["i"] - t["n"],),
+    "motivic_stable": lambda s, t: (s["s"], s["w"]),
+    "c2_stable": lambda s, t: (s["s"], s["w"]),
+}
+# Ext tables speak about the stable stems only; a detecting class is looked up for these atlases.
+EXT_KINDS = ("classical_stable", "motivic_stable")
+# How many degrees a relation adds beyond the sum of its terms: a Toda bracket <a, b, c> lies one stem above.
+SHIFT = {"product": 0, "hidden_extension": 0, "toda_bracket": 1}
+ZERO = "0"
+# Multiplication by 2 in a hidden extension: degree 0, detected by h0 in filtration 1.
+TWO = "2"
+
+
+@cache
+def ext_rows(name: str) -> dict[str, list[tuple[int, ...]]] | None:
+    """The classes of `data/ext/<name>.json` by name: their (stem, f) or (stem, f, w); None if there is no such table."""
+    path = EXT_DIR / f"{name}.json"
+    if not path.is_file():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    cols = d["columns"]
+    out: dict[str, list[tuple[int, ...]]] = defaultdict(list)
+    for row in d["rows"]:
+        r = dict(zip(cols, row, strict=True))
+        if r.get("name"):
+            deg = (r["stem"], r["f"]) + ((r["w"],) if "w" in r else ())
+            out[str(r["name"])].append(deg)
+    return dict(out)
+
+
+def _degree(kind: str, el: dict[str, Any]) -> tuple[int, ...] | None:
+    f = STEM.get(kind)
+    try:
+        return f(el.get("source") or {}, el.get("target") or {}) if f else None
+    except KeyError:  # index names that do not fit the atlas: E025
+        return None
+
+
+def _names(el: dict[str, Any]) -> list[str]:
+    return [str(el.get("name")), *(str(a) for a in el.get("aliases") or [])]
+
+
+def check_elements(A: Atlas, d: dict[str, Any]) -> Findings:
+    yield from _element_tables(A, d)
+    index = yield from _index(A, d)
+    yield from _bases_against_values(A, d)
+    for i, r in items(d, "relations"):
+        yield from _relation(A, r, index, ("relations", i))
+
+
+def _element_tables(A: Atlas, d: dict[str, Any]) -> Findings:
+    """References, bases, index names; E099 for a detecting class that is not where the element is."""
+    for i, tb in items(d, "element_tables"):
+        P = ("element_tables", i)
+        atlas = tb.get("atlas")
+        if atlas not in A.atlases:
+            yield from unknown(A, "atlas", atlas, (*P, "atlas"))
+            continue
+        yield from _base_use(A, tb.get("base") or {}, atlas, P)
+        yield from _citations(A, tb.get("citations"), P)
+        yield from _verification(tb, P)
+        kind = A.kind(atlas)
+        for j, el in enumerate(tb.get("elements") or []):
+            Q = (*P, "elements", j)
+            yield from _keys(A, atlas, el, Q)
+            yield from _citations(A, el.get("citations"), Q)
+            yield from _detected(kind, tb, el, Q)
+
+
+def _detected(
+    kind: str, tb: dict[str, Any], el: dict[str, Any], P: tuple[Any, ...]
+) -> Findings:
+    det = el.get("detected_by")
+    if not det:
+        return
+    name = det.get("ext") or tb.get("ext")
+    if kind not in EXT_KINDS or not name:
+        yield Finding(
+            "E099",
+            f"{el.get('name')!r}: a detecting class needs a stable atlas and an Ext table (`ext`)",
+            (*P, "detected_by"),
+        )
+        return
+    rows = ext_rows(str(name))
+    if rows is None:
+        yield Finding(
+            "E099", f"no Ext table data/ext/{name}.json", (*P, "detected_by")
+        )
+        return
+    cls = str(det.get("class"))
+    deg = _degree(kind, el)
+    if not deg:
+        return
+    places = rows.get(cls, [])
+    want_f = el.get("filtration")
+    ok = [
+        p
+        for p in places
+        if p[0] == deg[0]
+        and (want_f is None or p[1] == want_f)
+        and (len(deg) < 2 or len(p) < 3 or p[2] == deg[1])
+    ]
+    if not ok:
+        where = ", ".join(str(p) for p in places) or "nowhere"
+        yield Finding(
+            "E099",
+            f"{el.get('name')!r} in degree {deg} (filtration {want_f}) is not detected by {cls!r} of {name}:"
+            f" that class sits at {where}",
+            (*P, "detected_by"),
+        )
+
+
+def _index(A: Atlas, d: dict[str, Any]) -> Generator[Finding, None, Index]:
+    """Per atlas, each element name or alias with its degree; E102 for one name in two cells."""
+    index: Index = defaultdict(dict)
+    for i, tb in items(d, "element_tables"):
+        atlas = tb.get("atlas")
+        if atlas not in A.atlases:
+            continue
+        kind = A.kind(atlas)
+        for j, el in enumerate(tb.get("elements") or []):
+            key = (
+                cell_key(el.get("target") or {}, el.get("source") or {}),
+                _degree(kind, el),
+            )
+            for n in _names(el):
+                seen = index[atlas].get(n)
+                if seen is not None and seen[0] != key:
+                    yield Finding(
+                        "E102",
+                        f"element {n!r} of {atlas} names two cells",
+                        ("element_tables", i, "elements", j, "name"),
+                    )
+                elif seen is None or seen[1] is None:
+                    index[atlas][n] = (key, el.get("filtration"))
+    return index
+
+
+def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
+    """E098: where an element table says its rows of a cell are a basis (the cell is the direct sum of the cyclic
+    groups they generate), their orders give the cell's value. Checked against an integral, concrete value over the
+    table's base; for a table completed at p, against the p-completion of that value."""
+    bases: dict[
+        tuple[Any, ...], list[tuple[dict[str, Any], tuple[Any, ...]]]
+    ] = defaultdict(list)
+    for i, tb in items(d, "element_tables"):
+        if tb.get("atlas") not in A.atlases:
+            continue
+        for j, el in enumerate(tb.get("elements") or []):
+            if el.get("basis"):
+                key = (
+                    tb["atlas"],
+                    cell_key(el.get("target") or {}, el.get("source") or {}),
+                    (tb.get("base") or {}).get("id"),
+                    json.dumps(tb.get("localization"), sort_keys=True),
+                    i,
+                )
+                bases[key].append((el, ("element_tables", i, "elements", j)))
+    if not bases:
+        return
+    table = A.resolve(A.candidates())
+    for (atlas, ck, base, loc, _table), rows in bases.items():
+        gv = A.group_value(table, atlas, ck, str(base))
+        nf = _concrete_nf(A, gv)
+        if nf is None:
+            continue
+        loc_d = json.loads(loc)
+        if loc_d and loc_d.get("kind") == "completion":
+            nf = T.localize(nf, int(loc_d["at"]))
+            if nf is None:
+                continue
+        want = _orders_nf(
+            [el.get("order") for el, _ in rows],
+            loc_d.get("at") if loc_d else None,
+        )
+        if want is None:
+            continue
+        if (want.rank, want.torsion, want.padic) != (
+            nf.rank,
+            nf.torsion,
+            nf.padic,
+        ):
+            names = ", ".join(str(el.get("name")) for el, _ in rows)
+            yield Finding(
+                "E098",
+                f"the basis {names} has orders {T.nf_plain(want)}, the cell's value is {T.nf_plain(nf)}",
+                rows[0][1],
+            )
+
+
+def _orders_nf(orders: list[Any], p: Any) -> T.NF | None:
+    """The group generated freely by cyclic summands of these orders ('infinite' for Z), completed at p if given."""
+    rank, torsion = 0, []
+    for o in orders:
+        if o == "infinite":
+            rank += 1
+        elif isinstance(o, int) and o >= 2:
+            torsion += list(T.prime_powers(o))
+        else:
+            return None
+    nf = T.NF(rank=rank, torsion=tuple(sorted(torsion)))
+    return T.localize(nf, int(p)) if p else nf
+
+
+def _relation(
+    A: Atlas,
+    r: dict[str, Any],
+    index: Index,
+    P: tuple[Any, ...],
+) -> Findings:
+    """References; E100 for a name no element table of the atlas has; E101 when the degrees do not add up, or a
+    product has a lower Adams filtration than its factors together."""
+    atlas = r.get("atlas")
+    if atlas not in A.atlases:
+        yield from unknown(A, "atlas", atlas, (*P, "atlas"))
+        return
+    yield from _base_use(A, r.get("base") or {}, atlas, P)
+    yield from _citations(A, r.get("citations"), P)
+    yield from _verification(r, P)
+    known = index.get(atlas, {})
+    terms = [str(x) for x in r.get("of") or []]
+    equals = str(r.get("equals", ZERO))
+    known = {**known, TWO: (((), None), 1)}
+    missing = [n for n in [*terms, equals] if n != ZERO and n not in known]
+    for n in missing:
+        yield Finding(
+            "E100", f"no element {n!r} in an element table of {atlas}", P
+        )
+    if missing or equals == ZERO:
+        return
+    target = known[equals][0][1]
+    if target is None:
+        return
+    degs = [(0,) * len(target) if n == TWO else known[n][0][1] for n in terms]
+    if any(x is None for x in degs):
+        return
+    total = tuple(sum(x[k] for x in degs) for k in range(len(target)))
+    shift = SHIFT.get(str(r.get("kind")), 0)
+    total = (total[0] + shift, *total[1:])
+    if total != target:
+        yield Finding(
+            "E101",
+            f"{r.get('kind')} of {', '.join(terms)} lies in degree {total}, {equals} in {target}",
+            P,
+        )
+    fs = [known[n][1] for n in terms]
+    f_eq = known[equals][1]
+    if (
+        r.get("kind") == "product"
+        and f_eq is not None
+        and None not in fs
+        and f_eq < sum(fs)  # type: ignore[arg-type]
+    ):
+        yield Finding(
+            "E101",
+            f"the product of {', '.join(terms)} has filtration at least {sum(fs)}, {equals} has {f_eq}",  # type: ignore[arg-type]
+            P,
+        )

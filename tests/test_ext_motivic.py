@@ -79,7 +79,7 @@ def test_the_files_are_what_the_program_writes_in_a_short_range(
 
 @pytest.mark.skipif(not os.environ.get("EXT_FULL"), reason="43 s; EXT_FULL=1")
 def test_the_files_are_what_the_program_writes() -> None:
-    for name, text in em.build(em.TOP).items():
+    for name, text in em.build(algebras=["A"]).items():
         assert (DATA / name).read_text(encoding="utf-8") == text
 
 

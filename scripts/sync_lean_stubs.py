@@ -3,7 +3,7 @@
 
     uv run python scripts/sync_lean_stubs.py --check              # CI: missing, drifted or orphaned stubs
     uv run python scripts/sync_lean_stubs.py --generate           # create files/blocks, refresh headers
-    uv run python scripts/sync_lean_stubs.py --status-from-lean   # #print axioms audit -> build/lean-audit.json
+    uv run python scripts/sync_lean_stubs.py --status-from-lean   # axiom audit (lean/AxiomAudit.lean) -> build/lean-audit.json
 
 The audit also compares what Lean calls proved with the list `lean/proved.txt` (`scripts/lean_bookkeeping.py`).
 
@@ -19,6 +19,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
@@ -223,6 +224,9 @@ AXIOMS = re.compile(
 )
 
 
+AUDIT_PROGRAM = "AxiomAudit.lean"
+
+
 class LeanError(Exception):
     """Lean failed; the message is its output."""
 
@@ -230,20 +234,28 @@ class LeanError(Exception):
 def print_axioms(
     modules: Iterable[str], decls: Iterable[str]
 ) -> dict[str, list[str]]:
-    """The axioms of each declaration, as `#print axioms` gives them (a file lean/AtlasAudit.lean is compiled)."""
-    (ROOT / "lean" / "AtlasAudit.lean").write_text(
-        "".join(f"import {m}\n" for m in modules)
-        + "\n"
-        + "".join(f"#print axioms {d}\n" for d in decls),
-        encoding="utf-8",
-    )
-    r = subprocess.run(
-        ["lake", "env", "lean", "AtlasAudit.lean"],
-        cwd=ROOT / "lean",
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    """The axioms of each declaration, in the words of `#print axioms`, from the program
+    `lean/AxiomAudit.lean`: one walk with one cache for all of them (since Lean v4.38.0-rc1 each
+    `#print axioms` walks the dependencies in mathlib and TauCeti anew, about 45 minutes for the atlas)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        names = Path(tmp) / "names.txt"
+        names.write_text("".join(f"{d}\n" for d in decls), encoding="utf-8")
+        r = subprocess.run(
+            [
+                "lake",
+                "env",
+                "lean",
+                "--run",
+                AUDIT_PROGRAM,
+                *(a for m in modules for a in ("--import", m)),
+                "--names",
+                str(names),
+            ],
+            cwd=ROOT / "lean",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
     out = r.stdout + r.stderr
     if r.returncode != 0:
         raise LeanError(out)
@@ -312,7 +324,7 @@ def audit(plain: dict[str, Any]) -> int:
     except LeanError as ex:
         print(ex, file=sys.stderr)
         print(
-            "sync_lean_stubs: lean failed on AtlasAudit.lean", file=sys.stderr
+            f"sync_lean_stubs: lean failed on {AUDIT_PROGRAM}", file=sys.stderr
         )
         return 1
 

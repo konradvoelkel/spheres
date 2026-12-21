@@ -1,6 +1,7 @@
-# A page on the K(1)-local sphere (parked)
+# A page on the K(1)-local sphere (superseded)
 
-Konrad, 2026-12-16: keep the notes, do not build it now. Nothing is decided beyond that.
+Konrad, 2026-12-16: keep the notes, do not build it now. Superseded 2026-12-21 (K4 of `elements-spectra-ext-plan.md`): the
+K(1)-local sphere becomes rows of the atlas `classical_spectra` (SPEC §13.40), not a page of its own. The notes below stay for its sources.
 
 ## The idea
 
@@ -25,7 +26,7 @@ One page, not a ninth atlas.
 
 ## Before building
 
-- Find and read a source that states $\pi_*L_{K(1)}S$ at 2 and at odd primes, with locators (candidates: Bousfield, Ravenel 1984; not yet read
-  for this).
+- Find and read a source that states $\pi_*L_{K(1)}S$ at 2 and at odd primes, with locators. Done 2026-12-21: Bousfield 1979, Corollary 4.5
+  (for $L_{E(1)}S$, completed to $L_{K(1)}S$), Ravenel 1984 and Barthel–Beaudry, read in `spectra-reading.md` §3.
 - Keep $L_{K(1)}S$ apart from $L_{E(1)}S$: they differ by completion and in degrees near $-2$.
 - Decide whether the $v_1$-periodic part of a stem is shown on its stem page as well.
