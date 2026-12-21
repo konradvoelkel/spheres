@@ -26,7 +26,7 @@ One page, not a ninth atlas.
 
 ## Before building
 
-- Find and read a source that states $\pi_*L_{K(1)}S$ at 2 and at odd primes, with locators (candidates: Bousfield, Ravenel 1984; not yet read
-  for this).
+- Find and read a source that states $\pi_*L_{K(1)}S$ at 2 and at odd primes, with locators. Done 2026-12-21: Bousfield 1979, Corollary 4.5
+  (for $L_{E(1)}S$, completed to $L_{K(1)}S$), Ravenel 1984 and Barthel–Beaudry, read in `spectra-reading.md` §3.
 - Keep $L_{K(1)}S$ apart from $L_{E(1)}S$: they differ by completion and in degrees near $-2$.
 - Decide whether the $v_1$-periodic part of a stem is shown on its stem page as well.

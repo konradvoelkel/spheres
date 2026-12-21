@@ -128,7 +128,7 @@ next ones there. This note adds two things.
 - **Ext over A(1) and A(2), classical and over ℂ** (ours). The present program computes minimal resolutions over the Steenrod algebra; over a
   finite sub-Hopf algebra such as A(1) or A(2) the same program terminates faster. These tables are the E₂ pages of ko, tmf, kq and the motivic
   tmf, and the restriction from A to A(1) or A(2) is the E₂ form of the unit map. They are compared with the literature: for the classical
-  A(1) and A(2), Bruner–Rognes and Davis–Mahowald; over ℂ, Isaksen's computations of the motivic A(1) and A(2) (from memory; to be read).
+  A(1) and A(2), Bruner–Rognes and Shimada–Iwai (Davis–Mahowald give Ext over A(2) only as charts; not used); over ℂ, Isaksen's computations of the motivic A(1) and A(2) (from memory; to be read).
 - **Names link to elements.** Every Ext class with a name links to the element it detects (part 1), and the element links back. A class that
   dies under a differential says which differential (P6).
 

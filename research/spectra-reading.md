@@ -199,6 +199,31 @@ Figures 0.9 and 0.10 (π_n(tmf) for n ≤ 200) and Figures 9.6–9.13 are charts
 
 ### Values
 
+**Bousfield** (primary source), *The localization of spectra with respect to homology*, Topology 18 (1979), 257–281, §4,
+`1-s2.0-0040938379900181-main.pdf` in Konrad's library. **read**, checked on the page images (pp. 267–270).
+
+- **read**: Bousfield states the groups of S_K, the localization at **complex K-theory K**, i.e. L_{E(1)}S (L₁S), not
+  L_{K(1)}S. Corollary 4.5, p. 269 (credited to Adams–Baird and Ravenel), the groups Z_(2) ⊗ π_iS_K:
+  - Z_(2) ⊕ Z/2 for i = 0; Q/Z_(2) = Z/2^∞ for i = −2;
+  - Z/2 for i ≡ 0 mod 8, i ≠ 0; (Z/2)² for i ≡ 1 mod 8; Z/2 for i ≡ 2 mod 8; Z/8 for i ≡ 3 mod 8;
+  - Z/2^v for i ≡ 7 mod 8, i ≠ −1, where i + 1 = q·2^{v−1} with q odd;
+  - 0 otherwise.
+  For p odd, Z_(p) ⊗ π_iS_K is Z_(p) for i = 0; Q/Z_(p) = Z/p^∞ for i = −2; Z/p^v for i ≡ −1 mod 2(p − 1), i ≠ −1, where
+  i + 1 = 2(p − 1)q·p^{v−1} with p ∤ q; 0 otherwise. "The proof is reasonably straightforward using ([1], Lemma 2.12)."
+- **read**: Corollary 4.6, p. 269: π_iS_K = Z ⊕ Z/2 for i = 0, Q/Z for i = −2, and ⊕_p Z_(p) ⊗ π_iS_K for i ≠ 0.
+- **read**: mod p K-theory. Bousfield writes KZ/p (K with Z/p coefficients). S_{KZ/p} ≃ (S_{KZ_(p)})_{SZ/p}, the p-completion
+  (Proposition 2.11, p. 263, applied in the proof of Corollary 4.7, p. 269), and (S_{KZ_(p)})_{SZ/p} is the fibre of a map
+  KO_{SZ/p} → KO_{SZ/p} (same proof, "by 4.3"). For the homotopy of a p-completion, Proposition 2.5, p. 262: a split short exact
+  sequence 0 → Ext(Z/p^∞, π_*X) → π_*X_{SZ/p} → Hom(Z/p^∞, π_{*−1}X) → 0. He prints no separate list for S_{KZ/p}.
+- **from memory**: L_{K(1)} = L_{KZ/p} (K(1) is a summand of KZ/p at p odd and equal to it at p = 2, so the Bousfield classes agree).
+- **derived** (from Corollary 4.5 and Proposition 2.5): p-completing removes Q/Z_(p) in degree −2 and puts Z_p in degree −1;
+  Z_(p) becomes Z_p in degree 0; the finite groups stay. With i + 1 = 8k (p = 2), v = v₂(k) + 4; with i + 1 = 2(p − 1)k (p odd),
+  v = v_p(k) + 1. So π_*L_{K(1)}S from Bousfield is **exactly the list of Barthel–Beaudry below**, at p = 2 and at odd p,
+  including (Z/2)² in degrees ≡ 1 mod 8: Bousfield states the split group, with the proof sketched by the reference to Adams.
+- **Agreement and disagreement**: Bousfield agrees with Barthel–Beaudry, and in degree 8s − 1 he gives Z/2^{v₂(s)+4} (Z/16 for
+  s = 1). So he **disagrees** with Ravenel 1984, Theorem 8.15 as printed (Z_(2)/(2s)), and supports the reading of 8.15 as a
+  misprint for (16s). For odd p he fixes the exponent that Ravenel 8.10 leaves undefined: j = v_p(k) + 1, as Barthel–Beaudry.
+
 **Barthel–Beaudry**, *Chromatic structures in stable homotopy theory*, arXiv 1901.09004v2, §4.3, display after (4.12),
 p. 33. **read**, checked on the page image.
 
@@ -238,6 +263,16 @@ p. 33. **read**, checked on the page image.
 
 ### The map S → L_{K(1)}S
 
+- **read**: Bousfield, §4. For each p, J_(p) is the fibre of ψ^r − 1 : KO_(p) → KO_(p) (r = 3 at p = 2, r a generator of the units
+  of Z/p² at odd p) and j_(p) its connective analogue (the diagram of triangles on p. 267). e : S → j_(p) is the map carried to the
+  unit of KO_(p)⟨0, …, ∞⟩, and e_* : π_mS → π_m j_(p) is a **splittable epimorphism for m > 0** "by J-theory" (proof of
+  Proposition 4.2, p. 268, citing [13] pp. 476–480). Theorem 4.3, p. 268: X ∧ S → X ∧ Ĵ_(p) is a KZ_(p)-localization, where
+  λ : S → Ĵ_(p) lifts ae : S → J_(p) and Ĵ_(p) is the fibre of a map J_(p) → S^{−1}Q that is rationally an isomorphism on
+  π_{−1}. So S_{KZ_(p)} ≃ Ĵ_(p) with the unit λ; p-completed, S → L_{K(1)}S is that unit followed by completion (via
+  Proposition 2.11; the composite is **derived**).
+- **derived**: with Bruner–Rognes Theorem 11.47 below (e onto with a section, 2-complete), the image of π_*S → π_*L_{K(1)}S in
+  positive degrees is the image of π_*j; Bousfield's epimorphism onto π_*j_(p) is the same statement p-locally, at every p.
+
 - **read**: for p > 2, the positive-dimensional part of π_*L₁S is the isomorphic image of the subgroup of π_*S detected by
   Ext¹ of the ANSS (im J). Source: Ravenel 1984, 8.10(c).
 - **read**: at p = 2, the "first order part" (im J and related elements) maps injectively, and π_*S → π_*L₁S has cokernel Z/2
@@ -260,8 +295,8 @@ p. 33. **read**, checked on the page image.
 ### Form and gaps
 
 - **Form**: closed lists; transcribable.
-- **Gap**: there is no primary source with a full proof for p = 2 in hand. Bousfield 1979 (Topology 18) is the classical
-  one; it is missing.
+- **Primary source**: Bousfield 1979, Corollary 4.5 (read), for L_{E(1)}S; the K(1)-local list follows from it by
+  p-completion (derived above). Its proof is only sketched ("reasonably straightforward using [1], Lemma 2.12").
 
 ---
 
@@ -455,19 +490,25 @@ All read:
 
 1. J. F. Adams, *On the groups J(X). IV*, Topology 5 (1966), 21–71. The d-invariant and μ_{8k+1}; cited by Bruner–Rognes as
    [8, Thm. 1.2].
-2. A. K. Bousfield, *The localization of spectra with respect to homology*, Topology 18 (1979), no. 4, 257–281. π_*L_K S,
-   the primary source for the K(1)-local sphere at 2.
-3. A. A. Suslin, *On the K-theory of algebraically closed fields*, Invent. Math. 73 (1983), no. 2, 241–245.
-4. A. A. Suslin, *On the K-theory of local fields*, J. Pure Appl. Algebra 34 (1984), no. 2–3, 301–318. K_*(ℝ; Z/m).
-5. E. M. Friedlander, *Computations of K-theories of finite fields*, Topology 15 (1976), no. 1, 87–109. Hermitian K-groups of
+2. A. A. Suslin, *On the K-theory of algebraically closed fields*, Invent. Math. 73 (1983), no. 2, 241–245.
+3. A. A. Suslin, *On the K-theory of local fields*, J. Pure Appl. Algebra 34 (1984), no. 2–3, 301–318. K_*(ℝ; Z/m).
+4. E. M. Friedlander, *Computations of K-theories of finite fields*, Topology 15 (1976), no. 1, 87–109. Hermitian K-groups of
    𝔽_q, Theorem 1.7.
-6. J. I. Kylling, *Hermitian K-theory of finite fields via the motivic Adams spectral sequence*, Master's thesis, University of
+5. J. I. Kylling, *Hermitian K-theory of finite fields via the motivic Adams spectral sequence*, Master's thesis, University of
    Oslo, 2015. π^{𝔽_q}_{**}kq; cited as [Kyl15, §4, Lemma 1.5.12, Theorems 4.1.2–4.1.5].
-7. R. R. Bruner and J. Rognes, *The Adams Spectral Sequence for Topological Modular Forms*, Math. Surveys Monogr. 253, AMS,
-   2021. Only the authors' preliminary version is in the library. The printed page numbers need a check if the atlas cites the
-   printed book.
-8. A. Ananyevskiy, O. Röndigs, P. A. Østvær, *On very effective hermitian K-theory*, published version (Math. Z., 2020; volume
-   and pages from memory). It has different theorem numbers from arXiv v1.
+
+**Versions cited** (Konrad, 2026-12-21: the printed versions cannot be had). The atlas cites the versions that were read:
+Bruner–Rognes, *The Adams Spectral Sequence for Topological Modular Forms* (Math. Surveys Monogr. 253, AMS, 2021), in the
+authors' preliminary version, and Ananyevskiy–Röndigs–Østvær, *On very effective hermitian K-theory*, as arXiv 1712.01349v1
+(published in Math. Z., 2020, with other theorem numbers). The note of each reference names that version, and its page and
+theorem numbers follow it.
+
+**Read, not used.** D. M. Davis, M. Mahowald, *Ext over the subalgebra A₂ of the Steenrod algebra for stunted projective
+spaces*, CMS Conf. Proc. 2 (1982), 297–342 (complete in the scan in Konrad's library). Ext_{A(2)}(F₂) appears only as the
+indexed chart E₀ with the formula of Theorem 2.6 (i = 0, p. 306: free over Z₂[v₂⁸] on ⟨E₀⟩ ⊕ Z₂[v₁, w]·g_{35,7}); the
+stunted projective spaces (Theorems 2.3, 2.4) and the modules M_i are charts too, and the "Tables" 5.11, 5.13, 6.3 are charts.
+Under the rule of 2026-12-08 nothing is taken from it. Ext_{A(2)}(F₂) is compared instead with Shimada–Iwai, Nagoya Math. J.
+30 (1967), §8 (13 generators, 54 relations, pp. 109–110), in `tests/test_ext_subalgebras.py`.
 
 On arXiv but not read here (fetch next):
 
