@@ -471,7 +471,8 @@ class _Presented:
         assert sum(map(len, relations.values())) == 54
         self.ideal: dict[tuple[int, int], dict[int, int]] = {}
         for d in sorted(self.mons, key=lambda d: (d[1], d[0])):
-            ix, ech = self.index[d], {}
+            ix = self.index[d]
+            ech: dict[int, int] = {}
             for p in relations.get(d, []):
                 _insert(ech, sum(1 << ix[m] for m in p))
             for i, (ds, dt) in enumerate(self.degs):
