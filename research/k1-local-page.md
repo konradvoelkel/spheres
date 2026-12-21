@@ -1,6 +1,7 @@
-# A page on the K(1)-local sphere (parked)
+# A page on the K(1)-local sphere (superseded)
 
-Konrad, 2026-12-16: keep the notes, do not build it now. Nothing is decided beyond that.
+Konrad, 2026-12-16: keep the notes, do not build it now. Superseded 2026-12-21 (K4 of `elements-spectra-ext-plan.md`): the
+K(1)-local sphere becomes rows of the atlas `classical_spectra` (SPEC §13.40), not a page of its own. The notes below stay for its sources.
 
 ## The idea
 

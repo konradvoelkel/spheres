@@ -26,12 +26,15 @@ classical, $C_2$-equivariant, étale; unstable and stable), each first-class.
 
 **Non-goals.**
 - Not a computation engine: no spectral sequence solver, no automatic derivation beyond a
-  small, explicit set of declared rules (§2.4).
+  small, explicit set of declared rules (§2.4). One exception: the programs that compute Ext tables, whose output is checked
+  against the literature or by Lean; differentials are never derived by a program.
 - Not a reproduction of stable charts. v0.2 let stable results enter only where they say
   something about unstable groups; replaced on 2026-12-04 by §13: the stable atlases are
   first-class and hold groups taken from published tables and theorems (the classical stable
-  window reaches stem 126). The atlas records groups with sources at locators, not Adams charts;
-  where a group is read off a published chart, the item's sketch says how.
+  window reaches stem 126). The atlas records groups with sources at locators. Since 2026-12 it also records the steps by
+  which stable groups are computed, as far as they connect its atlases (Ext tables, differentials and extensions, §13.38), and
+  the elements of the groups with the relations between them (§13.39). It does not redraw published charts: an Ext table is
+  computed here and compared with the literature, and a differential is an item with a source.
 - The Lean track does not formalize $\mathbb{A}^1$-homotopy theory. It is a *statement
   registry* plus a *roadmap of missing mathlib notions* (§5). Nothing in the atlas may claim
   "proved in Lean" while a statement depends on placeholder axioms.
@@ -2690,6 +2693,65 @@ $\operatorname{SO}(9)$.
   The maps to and from the exceptional groups have no Lean rendering yet.
 - **Site.** The fourth button of the row "Groups"; on the concept map between $\operatorname{SU}(n)$ and $\operatorname{SO}(n)$. The table pages
   of all atlases of Lie groups have the group as row and the degree $i$ as column, instead of the stem $i-n$, which means nothing there.
+
+
+### 13.38 The steps of a computation (Konrad, 2026-12-21; `research/ext-pages-plan.md`)
+
+Decided with K5 of `research/elements-spectra-ext-plan.md`: D1–D4 and D6–D8 of the Ext plan as proposed there; D5 (ℝ before
+BP\_\*BP) is open. Built so far: the tables (P1) and Ext over ℂ in Lean for $t\le18$ (P4, P5); not the pages.
+
+- **Layers.** Ext table → differentials → E∞ → extensions → group. The first three are no atlases of homotopy groups: they have pages of
+  their own under the heading "How the groups are computed" and are not counted among the atlases.
+- **Ext table.** One item per table: base, prime, range, program, sources, verification. Its classes are in a generated file in `data/ext/`,
+  each with degree $(s, f, w)$, the power of τ that kills it, name, and products. Outside the range nothing is claimed. Ext over the
+  sub-Hopf algebras $A(1)$ and $A(2)$, classical and over ℂ, are tables of the same kind: the $E_2$ pages of ko, tmf and their motivic
+  forms (§13.40).
+- **Maps.** τ = 1 from ℂ to classical; the copy of the classical table in $s+f=2w$; later ρ inverted from ℝ to classical, and the splitting
+  for $C_2$; the restriction from $A$ to $A(1)$ and $A(2)$. The build checks each on the whole common range.
+- **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A
+  value that is larger is an error. The bound is shown on cells without a value.
+- **Differentials and extensions** are items with `status`, `verification` and a locator, like every other item. The page of a stem lists the
+  ones it rests on. A hidden extension is a relation (§13.39).
+- **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so at the top.
+- **Charts.** The rule of 2026-12-08 stays: tables are transcribed, charts are not read. Where a source has charts only, look first for
+  the data behind them.
+
+### 13.39 Elements and relations (Konrad, 2026-12-21; `research/elements-spectra-ext-plan.md` §3)
+
+The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, Isaksen's names over ℂ. Built
+2026-12-21: the format and its checks (`scripts/atlas/checks_elements.py`); no data yet.
+
+- **Element tables** (`element_tables`), like tables (§13.10): one item per source table, one verification, many rows. A row is an
+  element: `name` (LaTeX, as in the source), `aliases` (its names in other sources), its cell (`target`, `source`), its `order` (an
+  integer, or `infinite`), its Adams `filtration` where the source gives it, and `detected_by` (a class of the Ext table named in `ext`).
+  A row may carry its own `citations`. An element table adds no value to a cell; the build checks the cells' values against it.
+- **Bases.** Rows marked `basis` are a basis of their cell: the cell is the direct sum of the cyclic groups they generate. Then the orders
+  give the value (**E098**), checked against an integral, concrete value over the table's base, or for a table completed at $p$ against the
+  $p$-completion of that value.
+- **Detecting classes.** In a stable atlas (classical, motivic) an element detected by an Ext class sits in that class's stem, filtration
+  and weight (**E099**, also for an Ext table that does not exist).
+- **Names.** Per atlas; one name (or alias) names one cell (**E102**). Two sources may list the same element: both rows stay, as for
+  disagreeing values the later source is shown.
+- **Relations** (`relations`): `kind` `product` (`of` two factors, composition or the product in $\pi_*$), `toda_bracket` (`of` three
+  entries; `equals` an element of the bracket, `indeterminacy` in LaTeX) or `hidden_extension` (`of` = (by, from), by an element or `2`);
+  `equals` an element or `0`. Each with `status`, `verification` and a locator, like every item. **E100** for a name that no element
+  table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
+  stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
+- **First data** (W2): the classical stable stems 0–20 from Toda 1962, Ch. XIV, and Ravenel 2003, Table A3.3; then the stems to 90
+  (Isaksen–Wang–Xu), the elements over ℂ (Isaksen, *Stable stems*) and the unstable stems (Toda).
+- **Site** (not built): the drawer of a cell lists its generators with order, filtration and detecting class; a page of elements and a page of
+  relations per atlas; both in `/data/` beside the cells.
+
+### 13.40 Spectra (Konrad, 2026-12-21; `research/elements-spectra-ext-plan.md` §4; nothing built)
+
+- **Atlases under a heading "Spectra"**, not counted among the atlases of spheres (as the groups, §13.34): `classical_spectra` with rows
+  ko, ku and tmf, and the $K(1)$-local sphere as one row per prime (instead of a page of its own: `research/k1-local-page.md` is
+  superseded); `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt
+  groups), concrete over ℂ, ℝ and finite fields.
+- **Covers.** The effective covers of KGL are shifts of kgl, so a rule. For KQ, four rows with a periodicity rule or a page each is decided
+  after reading the sources (K3).
+- **Maps.** The unit maps from the sphere, ko → ku, tmf → ko, kq → kgl, realizations, covers; each a map rule with a source.
+- **Sources.** tmf from the tables of Bruner–Rognes (2021), not from charts (§13.38).
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

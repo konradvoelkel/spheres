@@ -1,6 +1,6 @@
 # Elements, spectra and Ext: widening the atlas
 
-> **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8); nothing is built yet.** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
+> **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8). Built: W1 (SPEC §13.38–13.40, the format and checks E098–E102).** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
 > (6) the spectra tmf, ko, kq, kgl, possibly their (very) effective covers in the motivic setting, and maybe the K(1)-local sphere; (7) the
 > Ext tables that are the input to the Adams spectral sequence. This note proposes how, in what order, and what needs his word (§8).
 > It builds on `ext-pages-plan.md` (the Ext layer; its §6 P1, P4 and P5 are built, the pages are not) and on `k1-local-page.md` (parked
