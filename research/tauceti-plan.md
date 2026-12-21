@@ -346,3 +346,26 @@ write nothing here.
 - Repeat this survey before every wave of upstream work: `uv run python scripts/tauceti_survey.py --since YYYY-MM-DD` does it,
   in a few minutes, and writes `build/tauceti-survey/report.md`.
 
+
+### 7.5 Replies in "Atlas of Spheres up/downstream" (from 2026-12-21)
+
+The topic where Konrad posted (§6, decision 1). Replies as Konrad passed them on; what each means for the plan.
+
+1. **Robin Carlier, 2026-12-21, 16:56** ([message 653564733](https://leanprover.zulipchat.com/#narrow/channel/610393-Tau-Ceti/topic/Atlas.20of.20Spheres.20up.2Fdownstream/near/653564733)).
+   - *Unstable motivic homotopy theory: wait a little for the higher-categorical roadmaps.* With them the ∞-category of
+     `𝔸¹`-motivic spaces is a localization of the ∞-category of Nisnevich sheaves, and its presentation by a model category
+     of simplicial sheaves is a theorem about it. This confirms §7.3, items 3 and 6: no motivic foundations of our own; the
+     motivic work waits for the ∞-categorical series, and what we bring to #7211 is what sits on top of it (Milnor–Witt
+     K-theory, Morel's theorems, the realizations), not a model-categorical construction.
+   - *He welcomes roadmap C's treatment of characteristic two for GW and `K^MW`.* He formalized `K^MW` of a field in
+     [KMilnorWitt](https://github.com/robin-carlier/KMilnorWitt) (Apache 2.0, Lean v4.30), taking the generators and
+     relations of GW as its definition there. The atlas data has it (`kmilnorwitt_carlier`); roadmap C at `039fb7c` does not
+     name it yet. He is the author of the paper Layer 1 rests on (arXiv:2306.16985) and of TauCetiRoadmap#5273.
+   - What follows (proposed, for Konrad):
+     - roadmap C names KMilnorWitt as prior formalization, and its §§1.4–1.5 compare their own route (GW of bilinear forms,
+       then its presentation as a theorem) with his (the presentation as the definition). Whether Tau Ceti wants the
+       presentation as the definition, the forms as the definition with the presentation a theorem, or both with the
+       comparison, is the characteristic-two ownership question in another form; it can go back to the topic;
+     - Robin Carlier is the natural reviewer of roadmap C (§6, decision 6), if he is willing;
+     - the comparison of KMilnorWitt with Layer 1, deferred by Konrad earlier the same day ("Not now"), becomes the first
+       task of the next roadmap C lane.
