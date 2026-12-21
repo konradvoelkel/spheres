@@ -1,7 +1,9 @@
 # Leads pipeline: from new literature and Lean progress to reviewed pull requests
 
-Design of 2026-12-07 (requested by Konrad the same day). Status: **built and tested offline; not deployed,
-no real Claude call made, no timer enabled.** What is left for Konrad is at the end (§12).
+Design of 2026-12-07 (requested by Konrad the same day). Status: **stage A live on the server since 2026-12-21**
+(unit `spheres-leads`, daily 05:20 UTC; first file `2026-12-21.jsonl`, 28 leads, all four sources answered).
+**B and C off** (`spheres_leads_pr: false`): no real Claude call made, no account or key yet; the ledger split
+decided for §8 is built on the branch `claude/leads-ledger-split`, not merged. What is left is at the end (§12).
 
 The literature campaign (`scripts/lit.py`, `research/literature/README.md`) reads what was already
 published, by hand and with subagents, on the laptop. This pipeline watches what is **new**, on the server,
@@ -432,7 +434,8 @@ alternative is a separate cap for the weekly job, which would no longer be one c
 
 ## 9. Server side (server repo, role `spheres`)
 
-Prepared, not applied (the server repo, uncommitted, Konrad's word needed): `tasks/leads.yml`
+Committed in the server repo (2026-12-07); applied with `spheres_leads: true` on 2026-12-21, `spheres_leads_pr`
+still off: `tasks/leads.yml`
 (users `spheres-leads` and `spheres-leads-pr`, directories, the two credentials, the units and timers, only
 with `spheres_leads: true`), templates `spheres-leads.{service,timer}.j2` and `spheres-leads-pr.{service,timer}.j2`,
 the variables in `group_vars/all.yml`, the README section, and the watchdog/restic lines. The code reaches the
@@ -479,14 +482,22 @@ uv run python scripts/leads_pr.py run --dry-run --leads /tmp/leads --today 2026-
 
 ---
 
-## 12. What is left for Konrad
+## 12. What is left
 
-1. The machine user on GitHub (its login into `scripts/leads/config.yaml` `weekly.bot_login`), its
-   fine-grained token, "allow auto-merge", the ruleset on `main` (required checks `data-and-site`,
-   `lean`, `leads-gate`) and the labels `leads`, `leads-pending`, `leads-approved`, `needs-human`.
-2. Vault: `spheres_leads_github_token`, `spheres_leads_anthropic_key` (separate key and workspace limit).
-3. Commit the server-role changes, `make dry TAGS=spheres`, then `make site TAGS=spheres,web,restic` with
-   `spheres_leads: true` (the daily timer can go on first, with `spheres_leads_pr: false`).
-4. Commit and push this repository's changes; `site/deploy-app.sh` (dry run first).
-5. The first real weekly run, with his word (it costs ≈ $3.50): `systemctl start spheres-leads-pr` on the
-   server, or locally `leads_pr.py run --claude real --github real` against a test branch first.
+Stage A went live on 2026-12-21 (Konrad: "let's actually only do stage A today"): the code was already on the
+server (`site/deploy-app.sh`'s dry run: every file byte-identical to `origin/main`), the server repo switched on
+`spheres_leads` (`895ace3`), the first run by hand wrote 28 leads. For B and C, in this order:
+
+1. Konrad: the machine user on GitHub (its login into `scripts/leads/config.yaml` `weekly.bot_login`, now the
+   placeholder `spheres-leads-bot`), its fine-grained token, "allow auto-merge", the ruleset on `main` (required
+   checks `data-and-site`, `lean`, `leads-gate`; bypass for admins and deploy keys) and the labels `leads`,
+   `leads-pending`, `leads-approved`, `needs-human`; a separate Anthropic key with its own workspace limit; both
+   into the server vault as `spheres_leads_github_token`, `spheres_leads_anthropic_key`.
+2. The ledger split (§8): merge the branch `claude/leads-ledger-split` (`service/store.py` `Ledger`, `mod.py
+   --ledger`, tests), and in the server role a directory `/var/lib/spheres-ledger` with its own group for
+   `spheres-mod` and `spheres-leads-pr`, `spheres-mod --ledger` pointing there, `spheres-leads-pr` out of the group
+   `spheres`, the ledger in `restic_sqlite_dbs`; then `site/deploy-app.sh` (the moderation moves its old rows once).
+3. The first real weekly run, with Konrad's word (it costs ≈ $3.50): locally `leads_pr.py run --claude real
+   --github real` against a test branch first, or `systemctl start spheres-leads-pr` on the server; then
+   `spheres_leads_pr: true`.
+4. Meanwhile: look at a week of daily files (`/var/lib/spheres-leads/`), whether the threshold and keywords fit.

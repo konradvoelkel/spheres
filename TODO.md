@@ -95,6 +95,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 ### Needs Konrad
 
+- [ ] Leads pipeline, stages B and C (`research/leads-pipeline.md` §12; stage A live since 2026-12-21, B and C off): a
+  GitHub machine user and its fine-grained token, a separate Anthropic key, both into the server vault; repository
+  settings (allow auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels);
+  `weekly.bot_login` set to the machine user's login. Then merge the ledger split (branch `claude/leads-ledger-split`)
+  with its role change (own directory and group), `site/deploy-app.sh`, the first real weekly run only on Konrad's word
+  (about $3.50), then `spheres_leads_pr: true`.
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
   Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's
@@ -343,14 +349,6 @@ Needs Konrad:
 Not to be started or offered until Konrad brings one up again.
 
 - [ ] One short mail to each author of an open Dissent entry (question 31).
-- [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
-  fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
-  auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels); `weekly.bot_login`
-  in `scripts/leads/config.yaml` set to the machine user's login; then `site/deploy-app.sh` and `spheres_leads: true`
-  in the server inventory (role steps prepared in the server repo, committed, not applied). The first real weekly run
-  only on Konrad's word (it spends about $3.50); then `spheres_leads_pr: true`.
-- [ ] Leads pipeline, open decision: its ledger shares `spheres.db` with the submissions (group `spheres` can read
-  e-mail addresses); split the ledger into its own database (`service/store.py`, `service/mod.py`) or accept it.
 - [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
   decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
   goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".

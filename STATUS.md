@@ -58,6 +58,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `scripts/lit.py` (its parts in `scripts/literature/`), `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
 | `scripts/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
+| `scripts/find_leads.py`, `scripts/leads_pr.py`, `scripts/leads_gate.py` (shared code in `scripts/leads/`) | the leads pipeline (`research/leads-pipeline.md`): daily leads from arXiv, OpenAlex and GitHub without AI (live); a weekly pull request drafted and reviewed by Claude, and its merge gate (off) | `tests/test_leads.py`, `tests/test_leads_pr.py` (replayed answers, fake Claude, fake GitHub) |
 | `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
 | `site/` | build, quick check, deploy (`DEPLOY_MODE=rebuild`: the server's publisher builds `origin/main`; `files` uploaded the static tree before the write path), delivery of the service code (`deploy-app.sh`) | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
 
@@ -67,6 +68,8 @@ The site at `spheres.konradvoelkel.com` is public and indexed since 2026-12-07, 
 B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
 builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
 server comes from `site/deploy-app.sh`, last run with `9fc1c6c` (2026-12-17); its dry run shows what differs.
+The leads pipeline's daily stage A runs there since 2026-12-21 (`spheres-leads`, 05:20 UTC, no AI); its weekly stages B
+and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeline.md` §12).
 
 ## What is checked
 
