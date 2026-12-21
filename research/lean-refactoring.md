@@ -2,7 +2,7 @@
 
 > **Note, 2026-12-16. The clean-up is built** (packages K1–K8 in `lean-next-steps.md` §2): §2, §3.1–3.3, §3.5, §4.1, §4.5,
 > §4.6 and the folders of §6 (`lean-upstream.md`). Nothing went upstream. Not built: §3.4, §4.2–4.4, §4.7, §4.8; what is left of the rest
-> is in `TODO.md`. §7.2, §7.3 and §7.5 are still open. The text below describes the state before the clean-up. Konrad asked for a systematic review of
+> is in `TODO.md`. §7.2 is done (decision 11 of `lean-track-plan.md`, 2026-12-18: the stable orientation everywhere); §7.3 and §7.5 are left until a proof needs them (Konrad, 2026-12-21, with `interim-plan.md`). The text below describes the state before the clean-up. Konrad asked for a systematic review of
 > our Lean code: what could be more elegant, in code and in mathematics, with mathlib as the end goal.
 > The decisions that are his are in §7.
 

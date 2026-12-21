@@ -1,6 +1,6 @@
 # Interim plan: statements, rebase readiness, and the work outside Lean
 
-> **Proposed 2026-12-21, for Konrad; nothing in it is started.** Konrad, the same day: "it makes sense to wait on the
+> **Adopted 2026-12-21 (Konrad: "I agree with your recommendations", §8); the first milestone, I1, is §9; nothing is started yet.** Konrad, the same day: "it makes sense to wait on the
 > Zulip discussion as well as on further TauCeti efforts (in particular in general homotopy theory and infty-cats) that
 > we can then just build on top of. So we might focus on formalizing statements (there is still a lot to do), refactoring
 > what we already have to make rebasing on TauCeti's future work (looking at the unfinished roadmaps) easier, and the
@@ -158,9 +158,12 @@ The counts, the graph and the changelog stay the integrator's, as now.
 
 Then comes the next plan, the rebase itself, with A2 as its checklist and B2's seams as its places.
 
-## 8. Questions for Konrad
+## 8. Questions for Konrad, and his answers
 
-In full in the conversation of 2026-12-21; in short, each with the recommendation:
+Konrad, 2026-12-21: "I agree with your recommendations", except that four things are **postponed indefinitely**: the paid
+test draft, a mail to the authors of open Dissent entries, the leads pipeline, a Zenodo release (`TODO.md`, last section).
+So every recommendation below is decided as written; question 13 answered itself (Toda's book is in Konrad's library,
+`docs/`, and was read for the atlas on 2026-12-07). The questions were put in full in the conversation; in short:
 
 1. The reply to Robin Carlier, and KMilnorWitt into roadmap C first? **Yes, C1 first, then the reply.**
 2. GW in roadmap C: forms with the presentation as a theorem, the presentation as the definition, or both? **Ask in the reply; keep forms, offer the comparison as a target.**
@@ -174,7 +177,61 @@ In full in the conversation of 2026-12-21; in short, each with the recommendatio
 10. S3 part two now, as part of B3? **Yes.**
 11. Lane C's work (the Gysin sequence, the route to the second stem): pause or finish? **Finish C3.3 (classical, on Tau Ceti's spaces); pause the second stem until Tau Ceti's Serre spectral sequence is in.**
 12. K3, the covers of KQ as rows? **Yes, as proposed.**
-13. Toda 1962 for W2: is a copy at hand? **Needed before W2 can cite Ch. XIV at locators.**
+13. Toda 1962 for W2: is a copy at hand? **Yes: Konrad's library, `docs/` (read for the atlas on 2026-12-07).**
 14. D5, ℝ before BP\_\*BP? **Yes, but the ℝ page needs data that is not only in charts.**
 15. Sessions per wave (§6, decision 7)? **The sizes of §7 as the budget of the interim.**
-16. Smaller ones: the erratum on Ravenel 8.10 (`unclear`); M5 and M6 last; the Proof page later; the paid test draft; the leads keys; the ledger split; Zenodo, GitHub settings, the announcement.
+16. Smaller ones: the erratum on Ravenel 8.10 (`unclear`): **yes**; M5 and M6 last; the Proof page later; the paid test draft, the mail to Dissent authors, the leads pipeline (keys, ledger split) and Zenodo: **postponed indefinitely**; GitHub settings and the announcement stay Konrad's.
+
+## 9. Milestone I1: the first round, in six sessions
+
+Each session in its own worktree, from the commit of its integrator. `df -h /` before a Lean build (a lagging worktree
+pulls about 10 GB of mathlib); `LEAN=0` where Lean is not the subject. Every session commits in between, merges nothing
+into `main`, pushes nothing, and sends nothing outside the repository. Pushes and deploys need Konrad's word, each time.
+
+**Integrators.** The Lean track session integrates I1.2–I1.5 and I1.6's Lean part on its trunk, as it does now. The parent
+session integrates I1.1 on `main`. At the end the trunk merges `main`, runs the full `./check.sh`, and does the
+bookkeeping (`lean_bookkeeping.py --what …`, the graph, the counts, the changelog); then one push and one deploy, on
+Konrad's word.
+
+| # | Session | Track | Size | Writes | Done when |
+|---|---|---|---|---|---|
+| I1.1 | W2: elements of the classical stable stems 0–20 | D | M | `data/atlas.yaml` (element tables, relations), `docs/VERIFICATION.md`, the stem pages | every stem 0–20 lists its generators with order, filtration and detecting class; products and Toda brackets as relations; the checks E098–E102 pass; the generators show on the stem pages |
+| I1.2 | Statements, first batch (A1) | A | M–L | `scripts/atlas/lean_terms.py` and the generator, new definition files, one entry of `data/atlas.yaml` | `g2_spin7_injective_at_2`, the six symbol items (with named hypotheses) and `ormsby_padic_hz_quotient` (with `q`) are stated; the check on completed maps is written up, and if it comes out yes the 15 completed map rules are stated too |
+| I1.3 | The rebase map (B1) | B | S–M | `research/rebase-map.md`, `scripts/tauceti_survey.py` | each general construction of ours has its Tau Ceti counterpart, status and shape; the survey refreshes the status |
+| I1.4 | KMilnorWitt in roadmap C (C1) | C | S | `research/roadmaps/MilnorWittKTheory/` | the draft names KMilnorWitt as prior formalization and its §§1.4–1.5 compare the two routes to GW; `Suggested.lean` still compiles |
+| I1.5 | Lane C: the Gysin sequence, C3.3 | – | M | `Theory/Classical/`, `Theory/Foundations/` | the classical Gysin sequence of a sphere bundle over a CW base, sorry-free, with its cells |
+| I1.6 | Ext over A(1) and A(2) in Lean (A3) | A | M | the Ext files in `Theory/Steenrod/` and their generator | the tables of W4 have Lean statements like the existing ones, proved as far as the computation is cheap, with the cost measured |
+
+**Briefs, in short** (each session gets its brief from its integrator in full):
+- **I1.1.**
+  - Sources: Ravenel 2003, Table A3.3 (the author's PDF of the second edition, used for the atlas before); Toda 1962, Ch. XIV and its tables (Konrad's copy in his library).
+  - Rules: tables only, no charts (rule of 2026-12-08). Toda and Ravenel disagree on names or relations? Record it as a Dissent entry. A misprint found on the way is entered.
+  - Verification: `citation_checked` only for what was read at its locator, logged in `docs/VERIFICATION.md`; everything else enters `unverified` with a reason.
+  - Format: SPEC §13.39 as built. The display is the smallest one that shows the generators on a stem page, with Playwright coverage.
+- **I1.2.**
+  - `g2_spin7_injective_at_2`: completion at 2 as `⊗ ℤ₂` on finitely generated groups, or 2-localization if that is what the source means; read the locator first.
+  - Symbol items: the theorem each definition would hide becomes a named `Prop`, with its source, taken as a hypothesis of the statement.
+  - `q`: `Nat.card` of the residue field of the valuation ring; powers and `q` in the expression language; the data entry rewritten.
+  - The check on completed maps before any of the 15: if the maps need stability or a functorial completion, stop and report.
+- **I1.3.**
+  - Read only, with `gh`: the roadmaps and open pull requests named in `interim-plan.md` §4 B1 and `tauceti-plan.md` §7.4.
+  - One row per general construction (the frames of `Theory/Presheaf`, `Motivic`, `Stable`, `Equivariant`, `Realization`, `KTheory`, `MilnorWitt`, `Morel`): the Tau Ceti item, its status, the shape of its definition (∞-categorical localization, model category, algebraic), and what a rebase would have to prove (the input of A2 in I2).
+- **I1.4.**
+  - Read KMilnorWitt on GitHub read-only (`gh api`, web view); no clone, nothing run.
+  - Compare honestly. Keep forms as the draft's definition and offer the comparison as a target, so Konrad's reply to Robin Carlier can link it.
+- **I1.5.** Lane C's own hand-over is the brief.
+- **I1.6.** Start from the existing Lean Ext statements and their generator. Measure the build cost before stating 1,864 + 5,100 classes; if it is too high, state a prefix and say where the cost lies.
+
+**Order inside I1.**
+- All six start together.
+- I1.4 is the smallest. Its result is pushed first, on Konrad's word, so that he can reply to Robin Carlier.
+- I1.1 and I1.2 both touch `data/atlas.yaml`, in different entries: the integrator merges I1.1 first and runs `fmt_atlas.py`.
+
+**Next, I2** (after I1):
+- A2, the hidden hard theorems stated, with I1.3's map as its list;
+- B2, seams, first on `π_{a,b}`;
+- B3, S3 part two and the small duplicates;
+- W3, the Ext pages and the bound;
+- W5–W7, the spectra atlases;
+- C3, the page on our `C₂` material for Fabio Neugebauer;
+- the Ravenel 8.10 erratum.

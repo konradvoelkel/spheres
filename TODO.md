@@ -56,9 +56,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 ## M12 — Submissions
 
 - [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
-  and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then one real
-  "Draft with Claude" on Konrad's word (question 20, up to $1.50) and a check of `/mod/ledger`, then the Playwright smoke
-  against the live origin. Konrad: review the new privacy text and Impressum line (Claude API paragraph:
+  and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then the Playwright smoke
+  against the live origin (the real test draft is postponed, see the end). Konrad: review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
 - [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
   off (server vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
@@ -158,15 +157,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   M5–M9 in `research/lean-next-steps.md` §3 are open, and of M4 the items that wait for `cd k ≤ 2` and for the rational Adams eigenspaces of K-theory.
 - [ ] Lean, first proofs after v0.5.0 (`research/lean-next-steps.md`; E1–E5 and Freudenthal's theorem are done):
   Blakers–Massey (§5), the smash powers of `𝔾ₘ` and the simplicial circle (§6, V4, V5).
-
-- [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
-  fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
-  auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels); `weekly.bot_login`
-  in `scripts/leads/config.yaml` set to the machine user's login; then `site/deploy-app.sh` and `spheres_leads: true`
-  in the server inventory (role steps prepared in the server repo, committed, not applied). The first real weekly run
-  only on Konrad's word (it spends about $3.50); then `spheres_leads_pr: true`.
-- [ ] Leads pipeline, open decision: its ledger shares `spheres.db` with the submissions (group `spheres` can read
-  e-mail addresses); split the ledger into its own database (`service/store.py`, `service/mod.py`) or accept it.
 
 ### Data
 
@@ -329,9 +319,6 @@ Needs Konrad:
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
-- [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
-  decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
-  goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
 - [ ] Konrad: the GitHub settings still missing on 2026-12-16 (`research/archive/going-public.md` §2.6): a ruleset on `main` (no force push, no
   deletion; no required checks), push protection for secrets, approval of fork workflows, SHA pinning for actions, the label `data`
   that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
@@ -343,3 +330,21 @@ Needs Konrad:
   it in the Zenodo record beside `atlas.json` and the `/data/` files. A page "Keep a copy" (linked from About and the footer): unzip and
   serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is 172 MB, its largest
   page 1.8 MB (2026-12-07; the build stops above 2 MB).
+
+## Postponed indefinitely (Konrad, 2026-12-21)
+
+Not to be started or offered until Konrad brings one up again.
+
+- [ ] One real "Draft with Claude" on the live write path (question 20, up to $1.50) and a check of `/mod/ledger`.
+- [ ] One short mail to each author of an open Dissent entry (question 31).
+- [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
+  fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
+  auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels); `weekly.bot_login`
+  in `scripts/leads/config.yaml` set to the machine user's login; then `site/deploy-app.sh` and `spheres_leads: true`
+  in the server inventory (role steps prepared in the server repo, committed, not applied). The first real weekly run
+  only on Konrad's word (it spends about $3.50); then `spheres_leads_pr: true`.
+- [ ] Leads pipeline, open decision: its ledger shares `spheres.db` with the submissions (group `spheres` can read
+  e-mail addresses); split the ledger into its own database (`service/store.py`, `service/mod.py`) or accept it.
+- [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
+  decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
+  goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
