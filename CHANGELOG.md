@@ -3,6 +3,17 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — An interim plan while Tau Ceti builds its foundations; the Zulip post; the footer links the commit
+
+- Konrad posted the atlas in the Tau Ceti channel on Zulip, topic "Atlas of Spheres up/downstream", with a preliminary draft of roadmap C
+  (`039fb7c`). Robin Carlier replied: the motivic work waits for Tau Ceti's higher-categorical roadmaps; he welcomes roadmap C's treatment
+  of characteristic two and pointed to his KMilnorWitt (`research/tauceti-plan.md` §7.5).
+- `research/interim-plan.md`, adopted: until those roadmaps land, the Lean work is statements (the 28 items without one, the hidden hard
+  theorems), rebase readiness (a map of what Tau Ceti will supply, seams in our frames) and a small, gated roadmap C; proof work on frames
+  Tau Ceti will replace pauses, and the five Lean lanes are archived. Outside Lean, W2 leads. Milestone I1 is six sessions; between I1 and
+  I2 the docstrings move to Verso, as mathlib's did on 2026-12-18. Four items are postponed indefinitely (`TODO.md`, last section).
+- The footer's commit links to that commit on GitHub (to the repository for a build with local changes).
+
 ## 2026-12-21 — TauCeti: the way in decided (§7.3); roadmap C drafted; more modules; a five-minute check
 
 - After reading the Tau Ceti channel on Zulip, Konrad adopted `research/tauceti-plan.md` §7.3. Roadmaps are the route in, and Tau Ceti's
