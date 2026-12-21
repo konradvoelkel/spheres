@@ -103,7 +103,9 @@ So the order in §6 puts ℝ before BP_*BP. The order first discussed was the ot
 kills it or none, a name if the literature has one, and its products with h₀, h₁, h₂. In `data/atlas.yaml` the table is one item, with range, program, sources and verification.
 
 **The range.** Konrad's first idea was to take the ℂ values from published tables. What is printed is the list of the multiplicative generators (*Stable stems*, Table 8), not all classes. The complete data of Isaksen–Wang–Xu
-are charts and files outside arXiv (Zenodo 6987156 and 6987226, licence not checked). Proposal: **our program computes the table; a test compares it with
+are charts and files outside arXiv (Zenodo 6987156 and 6987226; CC BY 4.0, read in the records' metadata on 2026-12-21). Complete
+class lists for the comparison, also CC BY 4.0: Lin's Ext to $t\leq261$ (Zenodo 7865526, `S0_AdamsE2_csv.zip`, 1 MB), Beauvais-Feisthauer–Chatham–Chua
+to stem 256 (Zenodo 8021736, `rank.csv`, `products.csv`), Bruner–Rognes to $t\leq200$ (NIRD 10.11582/2022.00015). Proposal: **our program computes the table; a test compares it with
 the published generators and with both copies of the classical table**, and names come from the papers.
 
 **Verification.** A computed table is neither "read in a source" nor "proved in Lean". Proposal: it says so ("computed by the atlas, agrees with …"); the part that Lean checks is "proved in Lean"; a class
