@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — Widening to elements, spectra and Ext decided; the format of elements
+
+- Konrad agreed to `research/elements-spectra-ext-plan.md` (K1–K8) and with it to the Ext plan except D5. SPEC §13.38 (the steps of a
+  computation), §13.39 (element tables and relations), §13.40 (spectra under a heading of their own; the K(1)-local sphere as rows).
+- Element tables name the elements of a cell with order, Adams filtration and detecting Ext class; relations are products, Toda brackets
+  and hidden extensions. New checks E098–E102 (`scripts/atlas/checks_elements.py`). No data yet.
+- `research/spectra-reading.md`: what was read for ko, ku, tmf, the K(1)-local sphere, kgl and kq; tmf is in Bruner–Rognes as tables; the
+  very effective covers of KQ come in three kinds up to periodicity.
+
 ## 2026-12-21 — Ext over A(1) and A(2), classical and over ℂ, as generated data
 
 - `scripts/ext_motivic.py` resolves over the sub-Hopf algebras $A(1)$ and $A(2)$ too: the dual is the quotient by the monomials outside a box
