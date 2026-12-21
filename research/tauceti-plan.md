@@ -149,6 +149,12 @@ and riskiest block.
 
 Each wave ends at a pause point, as the Lean track does now.
 
+**U0 done (2026-12-21):** the pin is on TauCeti `main-2026-12-20` (lane G, merged in `ee6e560`; full check green); the Zulip
+message waits for Konrad. **U1 started (2026-12-21)**, each lane to its first pause point: lane C prepares T1–T3 in a local
+checkout of TauCeti `main` (descriptions and patches in `research/tauceti-prs/`, nothing opened); lane K drafts roadmap C in
+`research/roadmaps/MilnorWittKTheory/` (survey, the README's skeleton, its first layer with every locator read, `Suggested.lean`
+for that layer compiled against TauCeti `main`); lane U converts `Foundations/FibreHomology` and what it blocks to modules (P2).
+
 ## 6. Decisions for Konrad
 
 Konrad, 2026-12-21: "I agree with the "Preparation in our own repository" as well as Track 1 and Track 2." (Track 1 is T, Track 2 is
