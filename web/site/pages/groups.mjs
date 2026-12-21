@@ -20,6 +20,7 @@ import {
   atlasWords,
   baseLabel,
   cellUrl,
+  crumbsNav,
   itemLink,
   itemUrl,
   kindOf,
@@ -313,8 +314,8 @@ for (const n of SPHERE_NS) {
       },
     }),
     body:
-      `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a> › by ` +
-      "sphere</p>\n" +
+      crumbsNav('<a href="/">Atlases</a>', `<a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a>`, "by sphere") +
+      "\n" +
       `<h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>\n` +
       `<p class="lede">${lede}</p>\n` +
       `${alsoWritten(`pi_{${n}+k}(S^${n})`)}\n` +
@@ -470,7 +471,8 @@ for (const [k, c] of STEM_CELLS) {
       },
     }),
     body:
-      `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a> › by stem</p>\n` +
+      crumbsNav('<a href="/">Atlases</a>', `<a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a>`, "by stem") +
+      "\n" +
       `<h1>π<sub>${k}</sub><sup>s</sup>: the ${ordinal(k)} stable homotopy group of spheres</h1>\n` +
       `<p class="lede">${lede}</p>\n` +
       alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`) +

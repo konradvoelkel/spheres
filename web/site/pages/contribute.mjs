@@ -129,12 +129,13 @@ writePage("/contribute/", {
     "the stable group, another cell.</p>\n" +
     `<label for="f-atlas">Atlas</label>${sel("atlas", atlasOptions, "not sure, or several")}\n` +
     '<label for="f-target">Sphere (indices of the target)</label>' +
-    '<input id="f-target" name="target" maxlength="200" placeholder="for example p=3,q=2" ' +
+    '<input id="f-target" name="target" maxlength="200" aria-describedby="keys-hint" autocapitalize="none" spellcheck="false" placeholder="for example p=3,q=2" ' +
     'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
     '<label for="f-source">Group (indices of the source)</label>' +
-    '<input id="f-source" name="source" maxlength="200" placeholder="for example a=2,b=1" ' +
+    '<input id="f-source" name="source" maxlength="200" aria-describedby="keys-hint" autocapitalize="none" spellcheck="false" placeholder="for example a=2,b=1" ' +
     'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
-    '<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>.</p>\n' +
+    '<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>, each as name=number, ' +
+    "separated by commas.</p>\n" +
     '<label for="f-base">Base</label>' +
     sel(
       "base",
@@ -143,14 +144,14 @@ writePage("/contribute/", {
     ) +
     "\n" +
     '<label for="f-item">Existing result to amend (its id, if any)</label>' +
-    '<input id="f-item" name="item" maxlength="80">\n' +
+    '<input id="f-item" name="item" maxlength="80" autocapitalize="none" spellcheck="false">\n' +
     "</fieldset>\n" +
     "<fieldset><legend>The source (required)</legend>\n" +
     '<label for="f-reference">Literature reference</label>' +
     '<textarea id="f-reference" name="reference" required maxlength="2000" rows="3" placeholder="Authors, title, ' +
     'journal and year, or an arXiv id"></textarea>\n' +
     '<label for="f-ref_id">arXiv id, DOI or URL (optional)</label>' +
-    '<input id="f-ref_id" name="ref_id" maxlength="300" placeholder="2001.04511, 10.1007/…, https://…">\n' +
+    '<input id="f-ref_id" name="ref_id" maxlength="300" autocapitalize="none" spellcheck="false" placeholder="2001.04511, 10.1007/…, https://…">\n' +
     '<label for="f-locator">Where in the source (optional)</label>' +
     '<input id="f-locator" name="locator" maxlength="300" placeholder="Theorem 4.2, Table 3, p. 17">\n' +
     "</fieldset>\n" +
@@ -172,16 +173,17 @@ writePage("/contribute/", {
     "</fieldset>\n" +
     "<fieldset><legend>You (optional)</legend>\n" +
     '<label for="f-name">Name, for credit</label><input id="f-name" name="name" maxlength="200" ' +
-    'autocomplete="name">\n' +
-    '<p class="legend">Shown with your submission on the <a href="/submissions/">submissions page</a> once it is ' +
+    'autocomplete="name" aria-describedby="name-hint">\n' +
+    '<p class="legend" id="name-hint">Shown with your submission on the <a href="/submissions/">submissions page</a> once it is ' +
     "accepted. Leave it empty to stay anonymous.</p>\n" +
     '<label for="f-email">E-mail, for questions</label>' +
-    '<input id="f-email" type="email" name="email" maxlength="200" autocomplete="email">\n' +
-    '<p class="legend">Only the moderators see it; it is not published and not passed on.</p>\n' +
+    '<input id="f-email" type="email" name="email" maxlength="200" autocomplete="email" ' +
+    'aria-describedby="email-hint">\n' +
+    '<p class="legend" id="email-hint">Only the moderators see it; it is not published and not passed on.</p>\n' +
     "</fieldset>\n" +
     '<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label>' +
     '<input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>\n' +
-    '<p><label class="consent"><input type="checkbox" name="consent" value="2" required> I am at least 18 years ' +
+    '<p><label class="consent" for="f-consent"><input id="f-consent" type="checkbox" name="consent" value="2" required> I am at least 18 years ' +
     "old. I dedicate what I write here (description, value, locator) to the public domain under <a " +
     `href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so that it can enter the atlas's ` +
     'dataset (CC BY 4.0). I agree that it is stored for moderation as the <a href="/privacy/">privacy notice</a> ' +

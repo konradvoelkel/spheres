@@ -298,3 +298,19 @@ table.grid th.selected {
   padding: 0.2rem 0.7rem;
   margin-left: 0.4rem;
 }
+#drawer .copy-note {
+  float: right;
+  padding: 0.2rem 0;
+}
+/* breadcrumbs (links.mjs crumbsNav): a list, the separator drawn here and silent for screen readers */
+.crumbs ol {
+  list-style: none;
+  margin: 1em 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+.crumbs li + li::before {
+  content: "›" / "";
+  margin: 0 0.35em;
+}

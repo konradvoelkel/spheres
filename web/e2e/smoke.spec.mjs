@@ -1089,7 +1089,8 @@ test("links to other atlases keep the base, and a cell's link can be copied", as
   await page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]').click();
   await expect(page).toHaveURL(/\/motivic-unstable\/\?base=C#cell=3\.2_6\.4$/);
   await page.locator("#drawer [data-copy-link]").click();
-  await expect(page.locator("#drawer [data-copy-link]")).toHaveText("Link copied");
+  await expect(page.locator("#drawer [data-copy-link] + .copy-note[role=status]")).toHaveText("Link copied");
+  await expect(page.locator("#drawer [data-copy-link]")).toHaveText("Copy link");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     `${baseURL}/motivic-unstable/?base=C#cell=3.2_6.4`,
   );
@@ -1681,7 +1682,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   await expect(box.locator("[data-complete] [data-view]:visible")).toContainText("Over ℝ");
   // a table page: its id, the ids of its rows, its @misc with today's access date
   await page.goto("/classical-stable/t/iwx_stable_stems_20_21/");
-  await expect(page.locator("main p.legend code.item-id").first()).toHaveText("iwx_stable_stems_20_21");
+  await expect(page.locator("main nav.crumbs code.item-id").first()).toHaveText("iwx_stable_stems_20_21");
   await expect(page.locator("tr#cell-_\\.20 code.item-id")).toHaveText("_.20");
   await expect(page.locator("pre[data-accessed]")).toContainText("@misc{spheres:iwx_stable_stems_20_21,");
   await expect(page.locator("pre[data-accessed]")).toContainText(`urldate      = {${today}}`);

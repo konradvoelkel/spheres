@@ -32,12 +32,22 @@ function saveVotes() {
   }
 }
 
+// Where the browser keeps no site data, the token lives as long as the page (votes.js threw there before).
+let pageToken = null;
 function voteToken() {
-  const kept = localStorage.getItem("spheres-token");
-  if (/^[0-9a-f]{32}$/.test(kept ?? "")) return kept;
+  try {
+    const kept = localStorage.getItem("spheres-token");
+    if (/^[0-9a-f]{32}$/.test(kept ?? "")) return kept;
+  } catch {
+    if (pageToken) return pageToken;
+  }
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const token = [...bytes].map((x) => x.toString(16).padStart(2, "0")).join("");
-  localStorage.setItem("spheres-token", token);
+  try {
+    localStorage.setItem("spheres-token", token);
+  } catch {
+    pageToken = token;
+  }
   return token;
 }
 

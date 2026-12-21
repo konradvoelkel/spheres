@@ -51,6 +51,26 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Konrad: links to the atlas: a DOI (Zenodo), then Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
   Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 
+### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
+
+- [ ] Headings inside `<summary>` (accessibility, accordion): 237 from `foldRow` (`frame.mjs`), 99 on `/maps/`, 74 on `/dissent/`, 64 on
+  `/notes/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
+  kept without JavaScript.
+- [ ] Tables without a name (accessibility §Tables): 349 of 844 on 316 pages (20 of 21 on `/lean/`); `aria-labelledby` to the heading above,
+  in the shared table builders.
+- [ ] Verification badges say what was read, and when, only in `title` (html §5): 916 on `/`, 345 on `/lean/`; out of reach for keyboard,
+  touch and most screen readers. A toggletip (button and popover), or the same text in the drawer.
+- [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
+  panning (accessibility §5).
+- [ ] Drawer on phones: probably Shift+Tab reaches grid cells hidden behind it (not tested); `inert` on the covered map, or a `<dialog>` on
+  narrow screens (html §6).
+- [ ] Trusted Types (security): `require-trusted-types-for 'script'` with one policy for the few `innerHTML` sinks (`dom.js`, `cells.js`,
+  `explorer.js`, `progress.js`), and a report endpoint; in the server repo and here.
+- [ ] Smaller: heading jumps h1 → h3 on `/lean/` and `/progress/`; the global `*` reset (`02-base.css`); a px breakpoint
+  (`17-logo-and-formulas.css`); `pre` and `.katex-display` scroll without `tabindex`; the zoomed-out map shows status by colour alone and no
+  `forced-colors` rule exists (likely blank in Windows High Contrast, untested); five font preloads on grid pages (two or three advised); a
+  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`); "Open all" on `/refs/` opens 261 rows in one task.
+
 ## M12 — Submissions
 
 - [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote

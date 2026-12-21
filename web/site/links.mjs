@@ -102,3 +102,12 @@ export function itemLink(id) {
 }
 
 export const problemUrl = (id) => `/open/#problem-${id}`;
+
+/** A breadcrumb trail from its parts (HTML, the last one the page itself): a list in a labelled nav, the separators drawn by
+ *  the stylesheet (Modern Web Guidance, breadcrumbs §1; they were a paragraph with "›" read aloud). */
+export const crumbsNav = (...parts) =>
+  '<nav class="crumbs legend" aria-label="Breadcrumbs"><ol>' +
+  parts
+    .map((x, i) => (i === parts.length - 1 ? `<li><span aria-current="page">${x}</span></li>` : `<li>${x}</li>`))
+    .join("") +
+  "</ol></nav>";

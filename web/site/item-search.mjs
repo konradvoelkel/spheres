@@ -5,7 +5,7 @@ import { esc, inline, tex } from "../lib/md.mjs";
 import { ORIGIN } from "./config.mjs";
 import { atlases, B, bases, BOUND_ONLY, entries, refs, SUPERSEDED_BY, VDATE } from "./bundle.mjs";
 import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, SUP } from "./text.mjs";
-import { atlasPath, atlasTag, atlasWords, itemUrl, shortRef, titleHtml } from "./links.mjs";
+import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
 import { STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
 import { atlasDatasetRef, breadcrumbs, CC_BY, personRef, siteRef } from "./jsonld.mjs";
@@ -352,8 +352,11 @@ export function itemMeta(it, k) {
 }
 // The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
 export const crumb = (it, kind) =>
-  `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${atlasTag(it.atlas, it.id)}</a> › ` +
-  `${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
+  crumbsNav(
+    '<a href="/">Atlases</a>',
+    `<a href="${atlasPath(it.atlas)}">${atlasTag(it.atlas, it.id)}</a>`,
+    `${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code>`,
+  );
 // ... and the item's last change, the date its page gives search engines (sitemap lastmod, dateModified)
 export const verifNote = (it) =>
   (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "") +

@@ -40,12 +40,16 @@ const rows = [...document.querySelectorAll("details.row, details[data-fold]")];
 const all = document.querySelector("button[data-fold-all]");
 if (all) {
   all.parentElement.hidden = false;
+  // The label alone says what a press does, and it follows lines opened one by one (Modern Web Guidance, accordion: it
+  // was both "Close all" and pressed, and stayed "Open all" when every line had been opened by hand).
+  const allOpen = () => rows.every((d) => d.open);
+  const label = () => (all.textContent = allOpen() ? "Close all" : "Open all");
   all.addEventListener("click", () => {
-    const open = all.getAttribute("aria-pressed") !== "true";
+    const open = !allOpen();
     for (const d of rows) d.open = open;
-    all.setAttribute("aria-pressed", String(open));
-    all.textContent = open ? "Close all" : "Open all";
+    label();
   });
+  for (const d of rows) d.addEventListener("toggle", label);
 }
 let closed = [];
 addEventListener("beforeprint", () => {

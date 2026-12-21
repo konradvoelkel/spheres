@@ -5,7 +5,7 @@
 import { linkUrl } from "./cell-links.js";
 import { cellButton, emptyButton, filledButton } from "./cells.js";
 import { coefMark, coefWords, NEEDS_PRIME } from "./coef.js";
-import { el } from "./dom.js";
+import { el, sayBeside } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
@@ -84,9 +84,9 @@ class Explorer {
         try {
           // the address of this cell in this view (base, filters), without the round-trip note: for sharing
           await navigator.clipboard.writeText(location.href.replace(/&from=.*$/, ""));
-          copyLink.textContent = "Link copied";
+          sayBeside(copyLink, "Link copied");
         } catch {
-          copyLink.textContent = "Copy it from the address bar";
+          sayBeside(copyLink, "Copy it from the address bar");
         }
       });
     }

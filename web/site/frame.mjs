@@ -118,8 +118,7 @@ export const foldRow = ({ id, title, body, tags = "", h = "h3" }) =>
   `<div class="in" id="${esc(id)}">${body}</div></details>`;
 /** "Open all": for reading through, and for searching in the page where a browser does not look into closed
  *  lines (download.js). */
-export const foldAll =
-  '<p class="fold-all" hidden><button type="button" data-fold-all aria-pressed="false">Open all</button></p>';
+export const foldAll = '<p class="fold-all" hidden><button type="button" data-fold-all>Open all</button></p>';
 export const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
 // Preview images (og:image), drawn by web/og.mjs from a built site and committed: an atlas's pages get its
 // grid's corner, a section its card, every other page the default card.

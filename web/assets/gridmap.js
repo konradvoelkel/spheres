@@ -97,7 +97,12 @@ class GridMap {
     // world; the table keeps it for screen readers.
     this.caption = make("p", "legend map-caption", "", true);
     wrap.append(this.cols.el, this.rows.el, this.corner, this.#tools());
-    wrap.after(this.caption, hint());
+    // how to move the map: in the visible hint, which the region names as its description (Modern Web Guidance,
+    // accessibility §3: a name names, it does not instruct)
+    const how = hint();
+    how.id = `map-hint-${++hints}`;
+    wrap.setAttribute("aria-describedby", how.id);
+    wrap.after(this.caption, how);
   }
 
   #tools() {
@@ -291,6 +296,7 @@ class GridMap {
   }
 }
 
+let hints = 0;
 function hint() {
   const text = matchMedia("(pointer: coarse)").matches
     ? "Drag to move the grid, pinch to zoom; “Whole grid” shows it all."
@@ -304,11 +310,7 @@ export function mountMap(wrap, table, cover = null) {
   wrap.classList.add("map");
   wrap.tabIndex = 0;
   wrap.setAttribute("role", "region");
-  wrap.setAttribute(
-    "aria-label",
-    "Grid map. Drag to move, pinch or Ctrl and the mouse wheel to zoom; with the keyboard, arrow keys move, plus " +
-      "and minus zoom, 0 shows the whole grid.",
-  );
+  wrap.setAttribute("aria-label", "Grid map");
   const map = new GridMap(wrap, table, cover);
   listenToPointers(map);
   listenToWheel(map);

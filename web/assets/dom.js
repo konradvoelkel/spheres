@@ -50,12 +50,26 @@ export function groupBy(xs, key) {
   return groups;
 }
 
-/** Copies a text and says so on the button. */
+/** Says `msg` beside the button for a moment, in a live region, and keeps the button's own name (Modern Web Guidance,
+ *  copy-button §2: a button that renames itself reads as a different control). */
+export function sayBeside(btn, msg) {
+  let note = btn.nextElementSibling;
+  if (!note?.classList.contains("copy-note")) {
+    note = el("span", { className: "copy-note" });
+    note.setAttribute("role", "status");
+    btn.after(note);
+  }
+  note.textContent = msg;
+  clearTimeout(note.clearing);
+  note.clearing = setTimeout(() => (note.textContent = ""), 2500);
+}
+
+/** Copies a text and says so beside the button. */
 export async function copyText(btn, text) {
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = "Copied";
+    sayBeside(btn, "Copied");
   } catch {
-    btn.textContent = "Select and copy manually";
+    sayBeside(btn, "Select and copy manually");
   }
 }

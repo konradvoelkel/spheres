@@ -23,6 +23,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   release, not the first; `/favicon.ico` and a theme colour; `/refs/` no longer shifts on load; the hidden marks of single
   sub- and superscripts read in place in the extracted text. Three CodeQL alerts are closed in the code (HTML stripping in the
   build check, an attribute escaped in the frame).
+- Read against Google's Modern Web Guidance: text follows the browser's font size; copy buttons keep their names and say
+  "Copied" beside them; breadcrumbs are a labelled list; the browser bar follows a chosen dark or light mode; the grid map's
+  name no longer carries its instructions; the contribute form ties its hints to their fields; "Open all" says one thing and
+  follows rows opened by hand; votes work where the browser keeps no site data. The larger findings are in `TODO.md`.
 
 ## 2026-12-21 — TauCeti: the way in decided (§7.3); roadmap C drafted; more modules; a five-minute check
 

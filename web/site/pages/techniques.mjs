@@ -3,7 +3,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { SITE } from "../config.mjs";
 import { ATLAS_ORDER, refs, V } from "../bundle.mjs";
 import { metaText, SUB, SUP } from "../text.mjs";
-import { atlasPath, atlasTag, itemLink, kindOf, shortRef } from "../links.mjs";
+import { atlasPath, atlasTag, crumbsNav, itemLink, kindOf, shortRef } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
 import { citeList } from "../sources.mjs";
 import { allItems } from "../templates.mjs";
@@ -79,9 +79,11 @@ for (const t of V.techniques) {
     title: t.label,
     description: techDesc(t, u.length),
     body:
-      '<p class="legend"><a href="/techniques/">Techniques</a> › ' +
-      esc(V.technique_categories.find((c) => c.id === t.category).label) +
-      `</p><h1>${esc(t.label)}</h1>` +
+      crumbsNav(
+        '<a href="/techniques/">Techniques</a>',
+        esc(V.technique_categories.find((c) => c.id === t.category).label),
+      ) +
+      `<h1>${esc(t.label)}</h1>` +
       (t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : "") +
       (t.summary
         ? '<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2>' +

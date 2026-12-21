@@ -12,6 +12,7 @@ import {
   homotopyGroups,
   baseLabel,
   cellUrl,
+  crumbsNav,
   itemUrl,
   leanHref,
   leanPageUrl,
@@ -82,8 +83,13 @@ function tableLeanPage(t) {
       about: { "@type": "Thing", name: `Lean 4 statements of ${name}` },
     }),
     body:
-      `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${atlasTag(t.atlas, t.id)}</a> ` +
-      `› table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>\n` +
+      crumbsNav(
+        '<a href="/">Atlases</a>',
+        `<a href="${atlasPath(t.atlas)}">${atlasTag(t.atlas, t.id)}</a>`,
+        `table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a>`,
+        "Lean",
+      ) +
+      "\n" +
       `<h1>Lean 4 statements of the table ${titleHtml(t)}</h1>\n` +
       `<p class="lede">${ss.length === 1 ? "The one value" : `Each of the ${ss.length} values`} of <a href="${itemUrl(t.id)}">the table</a> as a ` +
       "Lean 4 theorem, generated from the data: " +
