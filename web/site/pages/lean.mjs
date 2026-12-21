@@ -11,8 +11,8 @@ import {
   shortDecl,
   stmtCode,
 } from "../../lib/lean.mjs";
-import { esc, inline } from "../../lib/md.mjs";
-import { ATLAS_ORDER, atlases, B, LEAN_BY, LN } from "../bundle.mjs";
+import { esc, inline, tex } from "../../lib/md.mjs";
+import { ATLAS_ORDER, atlases, B, CELL_OF, cellId, LEAN_BY, LN } from "../bundle.mjs";
 import { cap, plainLabel, plural } from "../text.mjs";
 import { writeLater } from "../output.mjs";
 import { atlasTag, itemLink, itemTitleText, itemUrl, kindOf, leanHref, titleHtml } from "../links.mjs";
@@ -115,6 +115,14 @@ const atlasLean = (aid) => {
   );
 };
 
+/** A proved statement by its group, π₃(S²), where it is about one cell; else by its declaration (SEO audit 2026-12-16:
+ *  "n2_i3" said nothing to a reader). The declaration stays in the link's title. */
+function provedName(x, id) {
+  const a = x.cell && atlases[x.atlas];
+  const c = a && CELL_OF.get(`${x.atlas}#${cellId(x.cell.target || {}, x.cell.source || {}, a)}`);
+  return c?.group_tex ? tex(c.group_tex, false, `/lean/ ${x.decl}`) : `<code>${esc(shortDecl(x.decl, id))}</code>`;
+}
+
 const PROVED_SECTION =
   '<h2 id="proved">Proved in Lean</h2>\n' +
   (LN.audited
@@ -129,11 +137,7 @@ const PROVED_SECTION =
               ([id, xs]) =>
                 `<li>${leanLink(id)}: ` +
                 xs
-                  .map(
-                    (x) =>
-                      `<a href="${esc(leanStmtUrl(x))}" title="${esc(x.decl)}"><code>${esc(shortDecl(x.decl, id))}` +
-                      "</code></a>",
-                  )
+                  .map((x) => `<a href="${esc(leanStmtUrl(x))}" title="${esc(x.decl)}">${provedName(x, id)}</a>`)
                   .join(", ") +
                 "</li>",
             )
@@ -403,8 +407,8 @@ page("/lean/", {
     "</tbody></table></div>\n" +
     '<h2 id="toolchain">Toolchain and checks</h2>\n' +
     '<dl class="facts"><dt>Sources</dt><dd>the Lean files are generated into the repository under ' +
-    "<code>lean/AtlasOfSpheres/</code>; the repository becomes public with the first public release, until then " +
-    "the statements are on the item pages</dd>\n" +
+    "<code>lean/AtlasOfSpheres/</code>, public on GitHub since 8 December 2026 (each statement's page links its " +
+    "file)</dd>\n" +
     `<dt>Lean</dt><dd><code>${esc(TC.lean_toolchain)}</code> (<code>lean/lean-toolchain</code>)</dd>\n` +
     `<dt>TauCeti</dt><dd><code>${esc(TC.tauceti)}</code>, commit <code>${esc(TC.tauceti_commit.slice(0, 12))}` +
     "</code> (<code>lean/lakefile.toml</code>), built from source; a nightly tag, moved by hand</dd>\n" +

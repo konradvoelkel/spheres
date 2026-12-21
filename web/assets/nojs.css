@@ -1,6 +1,6 @@
 /* Without JavaScript (a <noscript> link on the pages with the atlas console, web/site/console.mjs consoleBar): the console's
    buttons would do nothing, so they stay out, and the atlas links show unfolded on a phone too; the grid's note for
-   them shows. The filters need it too. */
+   them shows. The filters and the sort buttons of /refs/ need it too. */
 nav.lcars [data-js] {
   display: none !important;
 }
@@ -10,6 +10,7 @@ nav.lcars .lc-row:not([data-js]) {
 p.nojs {
   display: block !important;
 }
-#filters {
+#filters,
+#ref-sort {
   display: none !important;
 }

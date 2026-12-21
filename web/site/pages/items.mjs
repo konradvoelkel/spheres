@@ -57,11 +57,11 @@ function tableLeanPage(t) {
   const name = descText(metaText(t.title));
   const leanDesc = clip(
     (ss.length === 1
-      ? `The one value of the table ${name} as a Lean 4 theorem on mathlib and TauCeti: `
-      : `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: `) +
-      (nProved ? `${nProved} proved in Lean` : "none proved in Lean yet") +
+      ? `The one value of the table ${name} as a Lean 4 theorem: `
+      : `The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems, one each: `) +
+      (nProved ? `${nProved} proved` : "none proved yet") +
       ".",
-    165,
+    160,
   );
   page(leanPageUrl(t.id), {
     title: leanTitle(name),

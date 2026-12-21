@@ -1328,7 +1328,7 @@ test("what's new, the source tables, the release in the footer, and the image of
   baseURL,
 }) => {
   const news = await (await request.get("/news/")).text();
-  expect(news).toContain("First public release, v1.0.0 — not yet released");
+  expect(news).toContain("v1.0.0, the first stable release — planned");
   expect(news).toContain("v0.2.0 — 7 December 2026");
   expect(news).toContain("v0.1.0 — 6 December 2026");
   // the footer of every page names the release (or "Unreleased") and links to what's new

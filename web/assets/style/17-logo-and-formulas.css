@@ -43,16 +43,13 @@ nav .katex.ktx:has(> wbr) {
 .katex.ktx sup {
   top: -0.59em;
 }
-/* a script's "_" or "^" for extracted text (plainmath.mjs): there for copy and paste and for crawlers, not seen */
+/* a script's "_" or "^" for extracted text (plainmath.mjs): there for copy and paste and for crawlers, not seen. Hidden by
+   font-size 0 and not by an absolute position, which made each mark a block of its own, so that innerText, browser agents and
+   the accessible name read a formula in pieces ("π⏎_{⏎21⏎}"; SEO audit 2026-12-16, tested in Chromium, Firefox and WebKit) */
 .katex.ktx u,
 u.tx {
+  font-size: 0;
   text-decoration: none;
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
   font-style: normal;
 }
 .katex.ktx sub {

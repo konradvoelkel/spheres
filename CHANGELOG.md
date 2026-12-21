@@ -18,6 +18,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   from 1.48 to 1.58 MB). The drawer leads from its value down to the cell's notes and says who wrote them;
   `/refs/` puts the call for the sources not yet seen above the list; the Conventions page explains the addresses of
   cells. Dissent: Ravenel 1984, Theorem 8.10 leaves its exponent undefined (a misprint for $k+1$, after Bousfield).
+- The site for search engines and other programs: every description fits in 160 characters (a build check); `/lean/` names its
+  proofs by group ($\pi_3(S^2)$, not `n2_i3`); the drawer's heading is no longer empty; `/news/` calls v1.0.0 the first stable
+  release, not the first; `/favicon.ico` and a theme colour; `/refs/` no longer shifts on load; the hidden marks of single
+  sub- and superscripts read in place in the extracted text. Three CodeQL alerts are closed in the code (HTML stripping in the
+  build check, an attribute escaped in the frame).
 
 ## 2026-12-21 — TauCeti: the way in decided (§7.3); roadmap C drafted; more modules; a five-minute check
 

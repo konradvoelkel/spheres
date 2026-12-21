@@ -26,28 +26,26 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 - [ ] Structured data of tables and atlases: version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`. After the
   deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
-- [ ] 42 descriptions over 160 characters.
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
 - [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,
   20,000 elements), `/open/classical-unstable/` (34,000 elements): `content-visibility`, the module in bands, the grid in chunks. Worked: TBT
   under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a window of the grid there would do (Konrad decides).
-- [ ] Extracted text: `u.tx` (`web/assets/style/`) is `position: absolute`, so programs that read the page get formulas in pieces; `font-size: 0` inline worked
-  in a test. The 480 formulas KaTeX renders read about three times.
+- [ ] Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
+  since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
+  The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.
 - [ ] Working notes in public text (task and decision numbers, "Entered on Konrad's word", file hashes, dpi, unlinked item ids): out of the
-  data's notes or rephrased, and a build check. Empty `h2.drawer-title` on 130 pages. `/news/` says the first release is still to come.
+  data's notes or rephrased, and a build check.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
   classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
-- [ ] `/lean/` names its proofs by group (π₃(S²)), not `n2_i3`, and before the counts.
 - [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
   textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher; stem pages 0–19 name Hatcher, not Toda 1962; π₃(S²) not Hopf 1931),
   name the first source (data work). Locators: 588 of 2,590 classical sphere rows and 88 of 127 stem rows have none.
 - [ ] Phone: the menu takes three rows; the edge shadow of a wide table is invisible at the top of a long one (a radial gradient), no keyboard access
   (`tabindex`); targets 1–3 px under 24 px.
-- [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); `/favicon.ico`, theme-color; `/refs/`
-  shifts on load (`initRefSort`); scripts and styles with a hash in the name, then immutable.
+- [ ] For machines: JSON for the 163 stem and classical sphere pages (or llms.txt sends single lookups to the pages); scripts and styles with a hash in the name, then immutable.
 - [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 - [ ] Konrad: links to the atlas: a DOI (Zenodo), then Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
@@ -185,8 +183,7 @@ the atlas, not an item here.
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
-  2026-12-08). $\pi_{-1,-4}$ over ℂ ($=0$, 2-completed) needs a source that Ext over ℂ vanishes in negative stems
-  (Isaksen, *Stable stems*, arXiv 1407.8418, not yet read).
+  2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which there is no rule yet.

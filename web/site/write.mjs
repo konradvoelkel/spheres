@@ -57,6 +57,7 @@ for (const f of [
   "progress-core.js",
   "theme.js",
   "favicon.svg",
+  "favicon.ico",
   "logo.svg",
   "logo-mark.svg",
   "apple-touch-icon.png",
@@ -98,6 +99,8 @@ if (READING_LIST) cpSync(READING_LIST_FILE, join(OUT, "contribute/reading-list.j
 mkdirSync(join(OUT, "data"), { recursive: true });
 cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
+// /favicon.ico at the root, where browsers and crawlers look for it without asking the page
+cpSync(join(ROOT, "web/assets/favicon.ico"), join(OUT, "favicon.ico"));
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(
   join(OUT, "robots.txt"),

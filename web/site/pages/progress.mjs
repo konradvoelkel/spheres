@@ -9,8 +9,8 @@ import { goalsTable, leanGraph, numbersTable, progressLegend, progressOf, RECORD
 page("/progress/", {
   title: "Progress",
   description:
-    "How far the Atlas of Spheres is: for each atlas a goal, how many of its homotopy groups are wholly known, how far " +
-    "without a gap, and how many are proved in Lean.",
+    "How far the Atlas of Spheres is: per atlas a goal, how many of its groups are wholly known, how far without a " +
+    "gap, and how many are proved in Lean.",
   body: blocks(readFileSync(join(ROOT, "web/content/progress.md"), "utf8"), "progress", {
     bars: {
       html:

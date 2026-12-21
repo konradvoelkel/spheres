@@ -226,7 +226,7 @@ function modulesOf(file, seen = new Set()) {
     if (!seen.has(imported)) modulesOf(imported, seen.add(imported));
   return seen;
 }
-const modulePreload = (url) => `<link rel="modulepreload" href="${url}">`;
+const modulePreload = (url) => `<link rel="modulepreload" href="${esc(url)}">`;
 const APP_PRELOAD = [...modulesOf("app.js")].map((file) => modulePreload(`/assets/${file}`)).join("");
 
 function head(path, name, { title, description, canonical, noindex }, { content, jsonld, script }) {
@@ -265,7 +265,10 @@ function head(path, name, { title, description, canonical, noindex }, { content,
         ]
       : []),
     '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">' +
-      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
+      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">' +
+      // the browser's bar in the page's own background (01-colours.css, --bg), light and dark
+      '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">' +
+      '<meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">',
     '<script src="/assets/theme.js"></script>',
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
     `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,

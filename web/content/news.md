@@ -6,11 +6,11 @@ The statements of the atlas proved in Lean, day by day ([progress](/progress/) h
 
 {{lean_graph}}
 
-## First public release, v1.0.0 — not yet released
+## v1.0.0, the first stable release — planned
 
-The first public version of the Atlas of Spheres, with a DOI. Until it is out, this site is a preview: its content changes without notice, and its addresses may still change. This build is {{release}}, commit {{commit}} ({{date}}).
+The first stable version of the Atlas of Spheres, with a DOI. Until then every release is a preview: the content changes without notice, and addresses may still change. This build is {{release}}, commit {{commit}} ({{date}}).
 
-What the first release will contain, counted on this build:
+What v1.0.0 will contain, counted on this build:
 
 - {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale, and the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;

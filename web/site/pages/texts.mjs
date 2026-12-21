@@ -164,13 +164,13 @@ for (const [slug, title, desc] of [
     "data",
     "Data",
     "The Atlas of Spheres as data, CC BY 4.0: every cell with its values, sources and status as JSON, one file per " +
-      "atlas and one with all, and the results they rest on.",
+      "atlas and one with all.",
   ],
   [
     "conventions",
     "Conventions",
-    "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, " +
-      "the maps between them, values, status and verification.",
+    "Indexing and notation of every atlas: motivic, classical, C₂-equivariant and étale spheres, the maps between " +
+      "them, values, status and verification.",
   ],
   [
     "news",

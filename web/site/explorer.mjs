@@ -170,7 +170,7 @@ const LEGEND =
   'href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>';
 
 const DRAWER =
-  '<aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2>' +
+  '<aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title">Cell details</h2>' +
   '<button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div>' +
   "<div data-body></div></aside>";
 

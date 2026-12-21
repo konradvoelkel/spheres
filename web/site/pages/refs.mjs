@@ -114,7 +114,9 @@ page("/refs/", {
     `${fmtN(LIT_NUMBERS.read)} of them in full (counts as of ${esc(LIT_NUMBERS.as_of)}).</p>` +
     unseenSection +
     `<h2>The works cited (${fmtN(B.references.length)})</h2>` +
-    '<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ' +
+    // in the page from the start, so that nothing moves when lists.js runs (SEO audit 2026-12-16: /refs/ shifted on
+    // load); without JavaScript, nojs.css hides it
+    '<p class="filter" id="ref-sort" data-js>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ' +
     "first</button> " +
     '<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ' +
     'data-sort="uses" aria-pressed="false">most cited</button></p>' +

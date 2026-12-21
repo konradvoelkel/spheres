@@ -285,7 +285,7 @@ for (const n of SPHERE_NS) {
     `Homotopy groups of ${sphereWords(n)}: `,
     known.map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}`),
     `${known.length ? "" : "what is known of each group"}; each with status and source.`,
-    165,
+    160,
   );
   const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`;
   const sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
@@ -431,14 +431,14 @@ for (const [k, c] of STEM_CELLS) {
       `${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
   const descTail = " With its status, its source and the unstable groups of the stem.";
   const desc = z
-    ? descZ.length + descTail.length <= 168
+    ? descZ.length + descTail.length <= 160
       ? descZ + descTail
       : descZ
     : fitList(
         `${P}, the ${ordinal(k)} stable homotopy group of spheres: `,
         parts.length ? parts : ["nothing catalogued yet"],
-        ". Each with status and source.",
-        165,
+        "; each with status and source.",
+        160,
       );
   // the value where the group is known, and the two names people search for; the shortest where the value is long
   const value = z ? `${P} = ${valuePlain(z)}${unverifiedMark(z)}` : P;

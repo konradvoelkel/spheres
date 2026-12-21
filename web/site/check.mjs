@@ -14,6 +14,15 @@ import { atlasesByPath } from "./frame.mjs";
 import { groupPageCounts } from "./pages/groups.mjs";
 import { STEM_KS } from "./write.mjs";
 
+/** `s` with every match of `re` removed, again and again until no match is left. */
+function untilStable(s, re) {
+  for (let prev = null; prev !== s;) {
+    prev = s;
+    s = s.replace(re, "");
+  }
+  return s;
+}
+
 const files = [];
 const walk = (d) =>
   readdirSync(d).forEach((n) => {
@@ -102,8 +111,9 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
       problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`);
     }
   }
-  // a link written in Markdown that stayed text (one with a formula in it did on /news/, 2026-12-17)
-  const text = html.replace(/<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, "");
+  // a link written in Markdown that stayed text (one with a formula in it did on /news/, 2026-12-17); the page's text
+  // without its tags, removed until nothing is left to remove (one pass leaves "<scr<script>ipt>" behind: CodeQL)
+  const text = untilStable(untilStable(html, /<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1>/g), /<[^>]+>/g);
   const raw = text.match(/(?<=(.{0,40}))\]\((?:https?:|\/|#)[^)\s]*\)/);
   if (raw) problems.push(`${relative(OUT, f)}: a link in Markdown stayed text: ${raw[1]}${raw[0]}`);
   if ((html.match(/<title>/g) || []).length !== 1 || (html.match(/<meta name="description"/g) || []).length !== 1)
@@ -152,8 +162,9 @@ for (const [p, m] of pageMeta) {
   if (seenDesc.has(m.description)) problems.push(`${p}: description also on ${seenDesc.get(m.description)}`);
   seenDesc.set(m.description, p);
   indexable.add(p);
-  if (m.description.length < 50 || m.description.length > 170)
-    problems.push(`${p}: description has ${m.description.length} characters, not 50–170`);
+  // search results cut a description at about 160 characters (SEO audit 2026-12-16: 42 pages longer)
+  if (m.description.length < 50 || m.description.length > 160)
+    problems.push(`${p}: description has ${m.description.length} characters, not 50–160`);
 }
 if (STEM_KS.some((k, i) => k !== STEM_KS[0] + i))
   problems.push(`llms.txt: the stem pages ${STEM_KS[0]}–${STEM_KS.at(-1)} have a gap`);

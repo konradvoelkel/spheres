@@ -61,7 +61,7 @@
  },
  "section-tools": {
   "path": "/tools/",
-  "inputs": "b9b5ffb8a38ed0d8"
+  "inputs": "268eafdc18560f85"
  },
  "section-techniques": {
   "path": "/techniques/",
@@ -85,7 +85,7 @@
  },
  "section-conventions": {
   "path": "/conventions/",
-  "inputs": "9c64844def2ea4cd"
+  "inputs": "e3134fe52404bae8"
  },
  "section-contribute": {
   "path": "/contribute/",

@@ -229,7 +229,6 @@ export function initRefSort() {
     const btn = ev.target.closest("button[data-sort]");
     if (btn) apply(btn.dataset.sort);
   });
-  bar.hidden = false;
   const wanted = new URLSearchParams(location.search).get("sort");
   if (!wanted) return;
   apply(wanted);
