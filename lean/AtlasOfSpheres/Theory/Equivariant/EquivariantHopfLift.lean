@@ -1,7 +1,9 @@
-import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
-import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
-import AtlasOfSpheres.Theory.Equivariant.SignHopf
-import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
+module
+
+public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.LoopSpaceFlip
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantTrivialTarget
+public import AtlasOfSpheres.Theory.Equivariant.SignHopf
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
 
 /-!
 # A lift of the fibre inclusion `Ω^{2k+1}X → Map_*(S^{(2k+1)σ}, X)^{C₂}` to maps on `S^{(2k+2)σ}`
@@ -45,6 +47,8 @@ orbits of `C₂`.
 
 No source was read for this file; the construction and the proofs are ours.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy

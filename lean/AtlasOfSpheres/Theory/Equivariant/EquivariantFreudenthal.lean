@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableRange
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantConjMaps
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStableRange
 
 /-!
 # The equivariant suspension theorem
@@ -43,6 +45,8 @@ The sources of the atlas statements `c2_freudenthal_iso` and `c2_freudenthal_edg
 * J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91 (1996),
   Theorem IX.1.4.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy
@@ -100,7 +104,9 @@ theorem signLoopsHomeomorph_signMapsMap (b : ℕ)
     (f : SignMaps (RepSphere (p - q) q) (pt (p - q) q) b) :
     signLoopsHomeomorph _ b (signMapsMap (isBasedEquivariant_trivLoopMap p q hq) b f) =
       trivLoopMaps p q hq b f :=
-  Subtype.ext <| ContinuousMap.ext fun _ ↦ Subtype.ext <| ContinuousMap.ext fun _ ↦ rfl
+  Subtype.ext <| ContinuousMap.ext fun _ ↦ Subtype.ext <| ContinuousMap.ext fun _ ↦ by
+    erw [signLoopsHomeomorph_apply, signMapsMap_apply, loopMap_apply, loopMap_apply,
+      meridian_apply]
 
 /-- **The trivial suspension is the loop map on the maps**, through the loop-space shift. -/
 theorem c2Suspension_eq (a b : ℕ) (hb : b ≤ a) (x : C2Pi p q a b) :
@@ -111,8 +117,14 @@ theorem c2Suspension_eq (a b : ℕ) (hb : b ≤ a) (x : C2Pi p q a b) :
   induction x using Quotient.inductionOn with
   | h γ =>
     refine congrArg (HomotopyGroup.congrEquiv _) ?_
-    rw [HomotopyGroup.map_mk, HomotopyGroup.loopSpaceEquiv_mk]
-    exact congrArg _ (GenLoop.ext _ _ fun t ↦ rfl)
+    erw [HomotopyGroup.map_mk (trivLoopMaps p q hq b) (trivLoopMaps_const p q hq b) γ,
+      HomotopyGroup.loopSpaceEquiv_mk
+        (GenLoop.map (trivLoopMaps p q hq b) (trivLoopMaps_const p q hq b) γ)]
+    erw [extProd_mk]
+    congr 1
+    refine GenLoop.ext _ _ fun t ↦ ?_
+    erw [extLoop_apply, GenLoop.genLoopGenLoopEquiv_apply, GenLoop.map_apply]
+    rfl
 
 /-- The trivial suspension as a bijection after the map induced by the loop map. -/
 theorem c2Suspension_eq_comp (a b : ℕ) (hb : b ≤ a) :

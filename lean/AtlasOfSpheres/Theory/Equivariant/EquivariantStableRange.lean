@@ -1,6 +1,8 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
-import AtlasOfSpheres.Theory.Classical.Freudenthal
-import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantRange
+public import AtlasOfSpheres.Theory.Classical.Freudenthal
+public import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 
 /-!
 # The stabilization `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` from the two suspensions
@@ -31,6 +33,8 @@ That the suspensions are bijective in the whole stable range, where `a ≥ p` an
 `S^{bσ}` matter (the equivariant Freudenthal theorem), is proved in `EquivariantFreudenthal.lean`
 (`c2SuspensionsBijective`, `c2SuspensionsSurjective`).
 -/
+
+@[expose] public section
 
 namespace AtlasOfSpheres
 
@@ -163,6 +167,8 @@ theorem stableStep {P Q A B : ℕ} (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : ℕ)
   have h1 := H.trivial (P + 2 * n) (Q + n) (A + 2 * n) (B + n) (by omega) (by omega) h
   have h2' := H.sign (P + 2 * n + 1) (Q + n) (A + 2 * n + 1) (B + n) (by omega) (by omega)
     (hR.succ h)
+  rw [← coe_c2SuspensionHom] at h1
+  rw [← coe_c2SignSuspensionHom] at h2'
   exact (C2Pi.castHom_bijective (p' := P + 2 * (n + 1)) (q' := Q + (n + 1))
     (a' := A + 2 * (n + 1)) (b' := B + (n + 1)) (by ring) (by ring) (by ring) (by ring)).comp
     (h2'.comp h1)
@@ -300,6 +306,8 @@ theorem stableStep {P Q A B : ℕ} (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : ℕ)
   have h1 := H'.trivial (P + 2 * n) (Q + n) (A + 2 * n) (B + n) (by omega) (by omega) h
   have h2' := H'.sign (P + 2 * n + 1) (Q + n) (A + 2 * n + 1) (B + n) (by omega) (by omega)
     (c2EdgeRange_closed.succ h)
+  rw [← coe_c2SuspensionHom] at h1
+  rw [← coe_c2SignSuspensionHom] at h2'
   exact (C2Pi.castHom_bijective (p' := P + 2 * (n + 1)) (q' := Q + (n + 1))
     (a' := A + 2 * (n + 1)) (b' := B + (n + 1)) (by ring) (by ring) (by ring) (by ring)).2.comp
     (h2'.comp h1)

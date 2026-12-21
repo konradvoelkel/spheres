@@ -1,14 +1,16 @@
-import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
-import AtlasOfSpheres.TauCeti
-import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
-import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
-import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
-import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
-import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
-import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Loop
-import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
-import TauCeti.Topology.Homotopy.SerreFibration.Connected
-import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
+module
+
+public import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
+public import AtlasOfSpheres.TauCeti
+public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
+public import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
+public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
+public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
+public import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
+public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Loop
+public import TauCeti.Topology.Homotopy.MappingPath.WeakHomotopyEquivalence
+public import TauCeti.Topology.Homotopy.SerreFibration.Connected
+public import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
 
 /-!
 # Freudenthal's suspension theorem
@@ -33,6 +35,8 @@ has `m`-connected fibres (`FibreHomology.isZero_fibre` and Hurewicz's theorem). 
 Source of the statement: H. Freudenthal, *Über die Klassen der Sphärenabbildungen I*, Compositio
 Math. 5 (1938). The proof by the fibre of `σ` is the usual one with the homology of the loop space.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,11 +71,22 @@ theorem sphereSuspensionHom_eq (n m : ℕ) [NeZero n] (a : SpherePi n (m + 1)) :
   let h := (cubeSphereReducedSuspensionHomeomorph n).toContinuousMap
   have hh : h ReducedSuspension.basepoint = Sphere.pt (n + 1) :=
     cubeSphereReducedSuspensionHomeomorph_basepoint
-  have key := ContinuousMap.pathLoopSpaceMulEquiv_map h hh (h.loopMap hh) (fun _ _ ↦ rfl) m
+  have key := ContinuousMap.pathLoopSpaceMulEquiv_map h hh (h.loopMap hh)
+    (fun _ _ ↦ ContinuousMap.loopMap_apply _ _ _ _) m
     (HomotopyGroup.map ReducedSuspension.meridian ReducedSuspension.meridian_basepoint a)
+  have hs : HomotopyGroup.suspension _ _ m a = HomotopyGroup.pathLoopSpaceMulEquiv m
+      (HomotopyGroup.map ReducedSuspension.meridian ReducedSuspension.meridian_basepoint a) := by
+    induction a using Quotient.inductionOn with
+    | h p =>
+      rw [HomotopyGroup.suspension_mk, HomotopyGroup.map_mk,
+        HomotopyGroup.pathLoopSpaceMulEquiv_mk_eq_genLoopLoopHomeomorph]
+      refine congrArg _ (GenLoop.ext _ _ fun t ↦ ?_)
+      rw [GenLoop.suspension_apply, GenLoop.genLoopLoopHomeomorph_apply, GenLoop.map_apply,
+        ReducedSuspension.meridian_apply]
+      rfl
   rw [sphereSuspensionHom_eq_mapHom_comp_suspension]
   refine Eq.trans ?_ (key.symm.trans (congrArg _ ?_))
-  · rfl
+  · rw [MonoidHom.comp_apply, HomotopyGroup.coe_mapHom, hs]
   · exact congrFun (HomotopyGroup.map_comp_map _ _ _ _) a
 
 /-- $\pi_k(S^n) = 0$ for $k < n$, at every base point (TauCeti's statement, for the spheres of the
@@ -250,7 +265,7 @@ Freudenthal's theorem (`bijective_sphereSuspensionHom`); the map from a term to 
 sequence that is bijective from that term on is bijective
 (`CategoryTheory.Functor.bijective_ι_ofSequence`). -/
 theorem bijective_stableStemι {k j : ℕ} (h : k ≤ j) : Function.Bijective (stableStemι k j) :=
-  Functor.bijective_ι_ofSequence _ (colimit.isColimit (stableStemSequence k)) fun i hi ↦
+  Functor.bijective_ι_ofSequence _ (isColimitStableStemCocone k) fun i hi ↦
     (ConcreteCategory.isIso_iff_bijective _).1 ((ConcreteCategory.isIso_iff_bijective
       (AddCommGrpCat.ofHom (sphereSuspensionHom (i + 2) (k + i + 1)).toAdditive)).2
         (bijective_sphereSuspensionHom (by omega) (by omega)))

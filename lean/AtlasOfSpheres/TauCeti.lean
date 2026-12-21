@@ -108,6 +108,28 @@ noncomputable def stableStemι (k j : ℕ) :
     Additive (SpherePi (j + 2) (k + j + 2)) →+ StableStem (k : ℤ) :=
   (TauCeti.stableStem.ι k j).hom
 
+/-- The stable stem as a cocone over its sequence, with TauCeti's structure maps `stableStem.ι` as
+legs. TauCeti does not expose that `stableStem.ι` is the colimit inclusion; this cocone and
+`isColimitStableStemCocone` give the colimit property from its stated universal property. -/
+noncomputable def stableStemCocone (k : ℕ) :
+    CategoryTheory.Limits.Cocone (TauCeti.stableStemSequence k) where
+  pt := TauCeti.stableStem k
+  ι := CategoryTheory.NatTrans.ofSequence
+    (G := (CategoryTheory.Functor.const ℕ).obj (TauCeti.stableStem k))
+    (TauCeti.stableStem.ι k) fun j ↦ by
+      rw [CategoryTheory.Functor.const_obj_map, TauCeti.stableStemSequence_map_succ]
+      exact (TauCeti.stableStem.sphereSuspensionHom_comp_ι k j).trans
+        (CategoryTheory.Category.comp_id _).symm
+
+/-- `stableStemCocone` is a colimit cocone, by TauCeti's universal property of the stable stem
+(`stableStem.desc`, `stableStem.ι_desc`, `stableStem.hom_ext`). -/
+noncomputable def isColimitStableStemCocone (k : ℕ) :
+    CategoryTheory.Limits.IsColimit (stableStemCocone k) where
+  desc s := TauCeti.stableStem.desc k (fun j ↦ s.ι.app j) fun _ ↦ s.w _
+  fac _ j := TauCeti.stableStem.ι_desc k _ _ j
+  uniq _ _ hm := TauCeti.stableStem.hom_ext k fun j ↦
+    (hm j).trans (TauCeti.stableStem.ι_desc k _ _ j).symm
+
 /-- The colimit inclusion `πᵢ(Sⁿ) → π^s_{i-n}` for `2 ≤ i < n`. -/
 noncomputable def negStableStemι (n i : ℕ) [NeZero i] (h : 2 ≤ i ∧ i < n) :
     Additive (SpherePi n i) →+ StableStem ((i : ℤ) - n) :=

@@ -1,10 +1,13 @@
-import AtlasOfSpheres.Theory.Foundations.FlipFirst
-import AtlasOfSpheres.Theory.Classical.SphereReflection
-import AtlasOfSpheres.Theory.Classical.LoopCup
-import AtlasOfSpheres.Theory.Classical.ProjectivePlane
-import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
-import TauCeti.AlgebraicTopology.Cohomology.ConnectedMap
-import TauCeti.Topology.ComplexProjectiveSpace.Sphere2
+module
+
+public import AtlasOfSpheres.Theory.Foundations.FlipFirst
+public import AtlasOfSpheres.Theory.Classical.SphereReflection
+public import AtlasOfSpheres.Theory.Classical.LoopCup
+public import AtlasOfSpheres.Theory.Classical.ProjectivePlane
+public import TauCeti.Topology.PathSpace.Moore.Comparison.HomotopyGroup
+public import TauCeti.AlgebraicTopology.Cohomology.ConnectedMap
+public import TauCeti.Topology.ComplexProjectiveSpace.Sphere2
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # The first stem
@@ -46,6 +49,8 @@ The route is ours. The statement is Freudenthal's (H. Freudenthal, *Über die Kl
 Sphärenabbildungen I*, Compositio Math. 5 (1938); not read for this file, so without a locator);
 the argument with the cup square on $\mathbb{CP}^2$ is the one of the Hopf invariant.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -110,7 +115,7 @@ theorem homotopicRel_of_map_eq {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
   have hid : GenLoop.toSphere (sphereGenLoop n) = ContinuousMap.id _ := by
     ext1 s
     obtain ⟨z, rfl⟩ := cubeToSphere_surjective n s
-    exact GenLoop.toSphere_cubeToSphere _ z
+    exact (GenLoop.toSphere_cubeToSphere (sphereGenLoop n) z).trans (sphereGenLoop_apply z)
   rwa [GenLoop.toSphere_map, GenLoop.toSphere_map, hid, ContinuousMap.comp_id,
     ContinuousMap.comp_id] at h'
 
@@ -256,8 +261,10 @@ def flipSphere : C(Sphere 2, Sphere 2) :=
 
 /-- The coordinates of the reflection $r$. -/
 lemma flipSphere_apply (x : Sphere 2) (i : Fin 3) : (flipSphere x : EuclideanSpace ℝ (Fin 3)) i =
-    if i = 0 then -(x : EuclideanSpace ℝ (Fin 3)) 0 else (x : EuclideanSpace ℝ (Fin 3)) i :=
-  flipFirst_apply 2 x i
+    if i = 0 then -(x : EuclideanSpace ℝ (Fin 3)) 0 else (x : EuclideanSpace ℝ (Fin 3)) i := by
+  rw [show (flipSphere x : EuclideanSpace ℝ (Fin 3)) = flipFirst 2 x from
+    LinearIsometry.coe_unitSphereMap_apply _ x]
+  exact flipFirst_apply 2 x i
 
 /-- The reflection $r$ fixes the base point of $S^2$. -/
 lemma flipSphere_pt : flipSphere (Sphere.pt 2) = Sphere.pt 2 := by

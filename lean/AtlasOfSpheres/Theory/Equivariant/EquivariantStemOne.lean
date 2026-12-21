@@ -1,5 +1,7 @@
-import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
-import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
+module
+
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
+public import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
 
 /-!
 # The `C₂`-equivariant stem `1` in the weights `4, 8, 12, …`
@@ -62,6 +64,8 @@ No source was read for this file. The value `(ℤ/2)²` of `π^{C₂}_{1,4}` is 
 Araki and Iriye; the source and its locator are recorded with that entry. The values in the
 weights `8, 12, …` are not taken from a source here.
 -/
+
+@[expose] public section
 
 open MulAction Topology ContinuousMap Set TauCeti
 open scoped unitInterval Topology.Homotopy
