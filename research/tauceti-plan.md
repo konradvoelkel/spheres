@@ -268,3 +268,75 @@ owner settled. Our T7 is about the topological `SO(n)` over ℝ and is not affec
    The questions about `Roadmap: none` and other proof routes are dropped: the first is answered, the second matters
    only for T6, which waits.
 
+### 7.4 Who works on what: the open and merged pull requests (survey of 2026-12-21)
+
+**Method.** With `gh`, read-only:
+- all 1,491 open pull requests of TauCeti;
+- the pull requests TauCeti merged from 1 to 21 December, about 12,000. Bors merges them, so GitHub lists them as closed with
+  the title prefix "[Merged by Bors]". GitHub's search returns at most 1,000 per query, so I queried day by day; on 3 and
+  9 December the cap was reached, so some merges of those days are missing;
+- the open roadmap pull requests (420), and the roadmap pull requests merged since 20 November (the first 1,000).
+
+Filtered by roadmap label and by keywords in the titles. Only titles were read, except for the three motivic roadmap pull
+requests, whose diffs were searched. Intention claims are not in TauCeti's issues; they are in Zulip's "Project
+intentions" channel, which I didn't read.
+
+**The pace.** About 600 pull requests are merged per day. Any search for duplicates is stale within days, and so is our
+pin. Every pull request or roadmap needs a fresh search right before it is opened.
+
+**Motivic homotopy theory: two roadmaps in review, which cover most of our D.**
+- TauCetiRoadmap#7211 (Kim Morrison; awaiting author, awaiting dependencies) adds `UnstableMotivicHomotopyTheory`, along with
+  the roadmaps for the norm residue theorem and `MotivicSteenrodOperations`. It builds Morel–Voevodsky: model structures on
+  simplicial presheaves and sheaves (including the injective one), Brown–Gersten, `H(S)` and `H•(S)` as homotopy
+  categories. That is our B for the motivic case, and the foundations of D Part I.
+- TauCetiRoadmap#6633 (Chris Birkbeck; AI found no errors, awaiting human review) adds `MotivicHomotopyAndCobordismDictionary`.
+  It covers `SH(S)` built ∞-categorically as Ω-T-spectra, `η`, `ν`, `σ` (with `η` as the stable Hopf map), orientations,
+  MGL, KGL, KQ, the homotopy t-structure and slices, `π_(0,0) kq = GW(k)`, and the complex and real realizations. That is
+  most of our D Part II.
+- Neither mentions Milnor–Witt K-theory. Neither builds Morel's unstable theory (strictly `𝔸¹`-invariant sheaves,
+  `π_{n−1}(𝔸ⁿ∖0) ≅ K^MW_n`); #6633 cites Morel's theorem on the heart. **The gap that is ours to fill is roadmap C, plus a
+  roadmap of Morel's unstable theory on top of `UnstableMotivicHomotopyTheory` and C.**
+
+**Model categories: piece A exists.** Robin Carlier's `ModelCategoryTheory` roadmaps were merged on 2026-12-11
+(TauCetiRoadmap#4660, #4663, #4665–#4667): model categories, Kan–Quillen, monoidal and enriched, and **left Bousfield
+localization**. Josh Smith's TauCetiRoadmap#7260 (enriched left Bousfield localization, after Barwick) is in review. We
+write nothing here.
+
+**∞-categories and spectra: much code is landing now.**
+- The roadmap pull requests TauCetiRoadmap#5273 (Robin Carlier, foundations), #2270 (a family of ∞-category roadmaps) and
+  #7173 (Kim Morrison, DG and stable ∞-categories) are open.
+- In TauCeti's code, under `GeneralizedCohomology`, about 45 pull requests on quasicategories were merged in three weeks,
+  mostly by WHY-Op109 and Fabio Neugebauer: localizations, Cartesian fibrations, the mapping-space criteria, the fibrewise
+  Whitehead theorem.
+- About 30 more by Fabio Neugebauer are open. They include Ω-spectra by stabilization cells, smash products of free spectra,
+  projective cofibrations of sphere modules, and equivariant material: free equivariant cell filtrations of simplicial
+  principal bundles, homotopy orbits, equivariant wedge decompositions of free spectra.
+- His roadmap on equivariant homotopy theory is therefore backed by code he is writing now. Our C₂ offer should go to him
+  soon.
+
+**Classical, and what touches the atlas directly** (merged unless marked open):
+- `HomotopySpheres`: the Hopf invariant times the degree under precomposition (TauCeti#60562).
+- `DGFloer`: `π₃(S³) ≅ ℤ` (TauCeti#54793). This is an atlas value; once our pin passes it, our statement can use it.
+- `TopologicalKTheory`: closed embeddings for the stabilization of `O(n)` and `SO(n)` (TauCeti#61863). This is a step
+  toward the stable `SO` that our J files wait for (`HomotopySpheres` 4A.1).
+- `StableHomotopyKTheory`: abelian spaces; path-connected H-spaces are abelian (TauCeti#59323).
+- `AlgebraicTopology`: the edge maps and collapse of the spectral sequences of a first-quadrant bicomplex and of Künneth
+  (TauCeti#61905, #62310), the Serre spectral sequence's zero column (TauCeti#60259), homotopy bounds for relative CW
+  approximation (TauCeti#63650), relative Hurewicz classes (TauCeti#55474, #55676). Open: smash products and the pointed
+  exponential law for compactly generated spaces (TauCeti#58461).
+
+**Suppliers of roadmap C:**
+- `K2SymbolsBrauer` (Chris Birkbeck): finite support of the Milnor residues, rigidity of Milnor K-theory of a henselian
+  discretely valued field (TauCeti#53331, #55083).
+- `QuadraticFormInvariantsPartII`: Witt decomposition of singular quadratic forms in every characteristic (TauCeti#53227).
+- `QuadraticFormInvariants`: the Witt exact sequence of a quadratic extension (TauCeti#59813).
+- Characteristic 2 is being built on the quadratic side. Roadmap C's boundary question (who owns bilinear `GW` in
+  characteristic 2) should go to the authors of these.
+
+**What follows for §7.3.**
+- Item 3 (motivic) now names two roadmaps: we contribute roadmap C, and a roadmap of Morel's unstable theory between #7211
+  and #6633. Ask Kim Morrison and Chris Birkbeck where it should sit.
+- Item 5 (A and B): A is merged; B, for the motivic case, is in #7211. Nothing is left for us there.
+- Item 4 (equivariant) is more urgent than it looked.
+- Repeat this survey before every wave of upstream work. The method above takes about ten minutes.
+
