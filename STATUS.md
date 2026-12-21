@@ -22,7 +22,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Techniques | 29 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
-| Errata | 73 (resolved 68, open 5) |
+| Errata | 74 (resolved 69, open 5) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
 | Lean statements | 3455 generated; 28 items without a statement (localized 16, symbol 6, map 3, qualifier 2, bound 1); 5 open values, counted as open |
@@ -40,7 +40,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Maps | 30 | 0 |
 | Notes | 58 | 6 |
 | Problems | 20 | 0 |
-| Errata | 73 | 0 |
+| Errata | 74 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

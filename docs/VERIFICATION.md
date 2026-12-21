@@ -4747,3 +4747,8 @@ the page images: `ravenel_1984_8_15_degree_8s_minus_1`. Ravenel prints $\mathbb{
 the same theorem in degree 7; Bousfield's formula gives $\mathbb{Z}/16$ there. Kylling 2015 (thesis PDF), Theorems 4.1.2 (p. 49) and 4.1.5 (p. 51),
 read on the page images and in the text layer: `kylling_2015_thm_4_1_2_relation`; the degrees of the generators printed in 4.1.2 settle it.
 No value enters with either erratum. The references `Bousfield1979` and `Kylling2015` are new.
+
+Later the same day (Konrad approved the entry): Ravenel 1984 (the same JSTOR scan), Theorem 8.10 on p. 391, and Bousfield 1979, Corollary 4.5
+on p. 269 (its odd-primary sentence), read on the page images: `ravenel_1984_8_10_exponent_j`. Ravenel's $\mathbb{Z}/(p^j)$ has no definition
+of $j$; Bousfield's $i+1=2(p-1)qp^{v-1}$ gives $j=k+1$. Entered as a misprint (a near-certain wrong letter, the rule of 2026-12-10) rather
+than as `unclear`. No value enters.

@@ -27682,6 +27682,34 @@ errata:
       note: >-
         Ravenel p. 393 and Bousfield p. 269 read on the page images; $i=7$ gives $v=4$ in Bousfield's formula.
     added: '2026-12-21'
+  - id: ravenel_1984_8_10_exponent_j
+    kind: misprint
+    title: Ravenel 1984, Theorem 8.10, the exponent $j$ in $\mathbb{Z}/(p^j)$ is not defined
+    statement: >-
+      Theorem 8.10(b) gives, for $p>2$, $\pi_iL_1S^0=\mathbb{Z}/(p^j)$ for $i=sp^kq-1$ with $p\nmid s$, $q=2p-2$, $i\neq-1$. The
+      statement never defines $j$; the letter $j$ is used in the proof for the map $L_0S^0\to M_1S^0$. Bousfield's Corollary 4.5,
+      credited to Adams–Baird and Ravenel, gives $\mathbb{Z}/p^v$ where $i+1=2(p-1)qp^{v-1}$ with $p\nmid q$; in Ravenel's notation
+      that is $v=k+1$, so $j$ stands for $k+1$.
+    sources:
+      - {ref: Ravenel1984, locator: 'Theorem 8.10(b) (p. 391)', says: '$Z/(p^j)$ for $i=sp^kq-1$ with $p\nmid s$, $q=2p-2$'}
+      - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', says: '$Z/p^v$ for $i\equiv-1 \bmod 2(p-1)$ with $i\neq-1$ where $i+1=2(p-1)qp^{v-1}$'}
+    resolution:
+      state: resolved
+      text: >-
+        Only $k$ is free in the statement, and Bousfield's formula gives the order $p^{k+1}$, as do Barthel–Beaudry (arXiv
+        1901.09004v2, §4.3). A wrong letter in the exponent, near certainly a misprint for $p^{k+1}$.
+      by:
+        - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)'}
+    atlas_choice: >-
+      No value of the $E(1)$- or $K(1)$-local sphere is in the atlas yet; when the rows of `classical_spectra` come
+      (SPEC §13.40), the odd-primary groups follow Bousfield.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-21'
+      note: >-
+        Ravenel p. 391 and Bousfield p. 269 read on the page images; with $i+1=2(p-1)sp^k$, Bousfield's $v-1$ is Ravenel's $k$.
+    added: '2026-12-21'
   - id: kylling_2015_thm_4_1_2_relation
     kind: misprint
     title: Kylling 2015, Theorem 4.1.2, the relation $v^2-h_1^2w_1$ in Ext over motivic $A(1)$
