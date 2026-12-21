@@ -2,7 +2,102 @@
 
 **Status (2026-12-16): prepared only.** No fork, no branch elsewhere, no pull request and no issue; Konrad decides about each
 step outside of this repository. The files are package K8 of `lean-next-steps.md` §2; the review behind them is
-`lean-refactoring.md` §6.
+`lean-refactoring.md` §6. How TauCeti takes work, and what that means for the files below, is the next section (2026-12-21);
+it changes the plan: a ready file alone is not something TauCeti accepts.
+
+## How TauCeti takes work (read 2026-12-21)
+
+Read from TauCeti's roadmap repository (`README.md`, "Writing a roadmap", "Porting existing work", "Coordinating work";
+`CONTRIBUTING.md`) and its code repository (`AGENTS.md`, `COORDINATION.md`, the pull request template, `README.md`) at
+`main` of 2026-12-21 (TauCeti `ef272cc`).
+
+### The rules that matter here
+
+- **The roadmap gates new mathematics.** A new definition, theorem, instance or file goes into TauCeti only when it advances
+  a named target of a roadmap, or is a prerequisite that such a target needs. Improving code that is already there
+  (refactoring, simpler proofs, a modest generalisation of an existing lemma, documentation) is always in scope and needs no
+  roadmap. A pull request says `Roadmap: <name>` or `Roadmap: none`, the latter only for general, infrastructure or
+  dependency work.
+- **A port is a roadmap, not a file drop.** "Porting existing work" asks to specify the mathematics, not the existing code;
+  to coordinate with the authors first (here: Konrad, so consent is given); and to improve rather than canonize, with any
+  file-by-file map in a secondary provenance section. The code is then written against TauCeti `main` by AI agents, citing
+  the source. Roadmaps for material already formalized are welcome.
+- **Who opens what.** Anyone opens a roadmap pull request; it merges after one approval by the roadmap reviewers and a green
+  build. Agents must never open pull requests or issues in the roadmap repository: roadmaps and intention issues are
+  Konrad's to open. Code pull requests in TauCeti are written and opened by AI agents (from the contributor's account), and
+  the contributor pays for that inference.
+- **Claims.** Before substantial work, an **Intention** issue in the roadmap repository names the targets; it claims them
+  for 30 days by default, 90 at most, and TauCeti's automated workers respect it. A code pull request carries the target
+  marker of `COORDINATION.md` §4.
+- **Code rules beyond ours.** No `sorry`, only the three standard axioms (no `native_decide`); no `set_option`; mathlib's
+  linters; **no aliases, wrappers or deprecations** (a rename updates every use in the same pull request); one topic per
+  pull request and **no stacked pull requests** (prerequisites land first); at most 3000 added and 2000 removed lines, new
+  files at most 1250 lines; the quality pass Q1–Q5 in the description (no duplicate in mathlib, none in TauCeti `main` or
+  its open pull requests, every hypothesis needed, section variables, **proofs of at most 50 lines**); Verso docstrings
+  where a module has been converted; the use of AI named (models). Review is by AI against eleven rubrics, four of them
+  blocking (correctness, reuse, scope, attribution); a green pull request merges by itself.
+- **TauCeti follows mathlib `master`** (the pin moves hourly) and is large (about 78,000 Lean files on 2026-12-21, growing
+  daily). It never sends anything to mathlib; mathlib contributors may take from it. So our `ForMathlib/` files go either to
+  mathlib directly, under mathlib's rules, or to TauCeti under a roadmap target.
+- **Scope.** Foundational material, "what a graduate student at a subject conference would know", built as a library
+  rather than raced to one theorem. Frontier results are not roadmap material.
+
+### Where our material falls
+
+**A. Targets that exist already.** The classical side is on TauCeti's roadmaps. By a search by name in TauCeti `main` of
+2026-12-21, Freudenthal's theorem and the stems are not built there yet (`Suspension.lean` and `StableStem.lean` define the
+maps and the colimit only); the other rows were not checked target by target:
+
+| Roadmap, section | Target | Ours |
+|---|---|---|
+| `GeneralizedCohomology` G2.5 (owner), used by `HomotopySpheres` 3A.4 | Freudenthal's theorem for `(k−1)`-connected pointed CW spaces | `Classical/Freudenthal.lean`, `FreudenthalEven.lean`, `Foundations/ConnectedMapHomology.lean`, `Foundations/ConnectedCW.lean` |
+| `HomotopySpheres` 9.1, 9.4 | the first and second stable stems, `ℤ/2{η}` and `ℤ/2{η²}`; the compatible table of stems | `Classical/FirstStem.lean`, `SecondStem.lean`, `SecondStemValue.lean`, `HopfBundle.lean`, `HopfSplitting.lean` |
+| `HomotopySpheres` 3C, 4C | Hopf invariants, EHP; stable J | `Classical/FirstUnstable.lean`, `Groups/J*.lean` (to compare target by target) |
+| `AlgebraicTopology` 8.2 | the Kan/cubical comparison "with compatibility with boundary maps and basepoint change", the comparison in the right order of products | `ForTauCeti/AlgebraicTopology/KanComplex/*`, `Homotopy/SingularSetReverse.lean`, `HomotopyGroup/Reverse.lean` |
+| `AlgebraicTopology` 5.2, `SpectralSequencesAndConvergence` | the Wang sequence; spectral sequences and their convergence | `Foundations/FibreHomology.lean`, `Classical/SuspensionKernel.lean`; `SpectralSequence/TwoRowsApart.lean`, `ShiftFiltration.lean` |
+| `GeneralizedCohomology` G2.1–G2.4 | pointed simplicial sets, symmetric spectra, the stable model structure | not ours: our sequential spectra of an endofunctor are another notion (see `SequentialSpectrum.lean` above) |
+
+The roadmap prescribes the statement and often the route (`HomotopySpheres` 9.2 goes through Gray's EHP calculations);
+our proofs are a source to cite, and a pull request implements the target as the roadmap states it, on TauCeti `main`.
+
+**B. No roadmap.** No roadmap of 2026-12-21 mentions motivic homotopy theory (𝔸¹-homotopy, Morel–Voevodsky), Milnor–Witt
+K-theory, genuine `C₂`-equivariant homotopy, homotopy groups of the classical and exceptional Lie groups, or Ext over the
+Steenrod algebra as a computation. Our Morel, MilnorWitt, Motivic, Stable/Motivic, Equivariant, Stable/C2 and Groups files
+could go only after a new roadmap exists. Candidates, each foundational and published long ago enough: (i) unstable and
+stable motivic homotopy theory over a base (the Nisnevich site, `𝔸¹`-localization, motivic spheres, Milnor–Witt K-theory,
+Morel's computation of `π₀` of the motivic sphere); (ii) genuine `C₂`-equivariant homotopy theory (presheaves on the orbit
+category, fixed points, representation spheres, the sign and the degree); (iii) homotopy groups of `SU(n)`, `SO(n)`,
+`Sp(n)`, `G₂` in low degrees, beside `Completed/OrthogonalSpinGroups` and `RepresentationTheory`. The recent computations
+the atlas cites (motivic stems, `C₂` stems) are frontier work and stay in the atlas. A roadmap of TauCeti's form is a long
+document (their topology roadmaps run to 1,700–6,300 lines) and must have no gaps down to mathlib and TauCeti.
+
+**C. Improvements of TauCeti's own code, no roadmap needed.** Files that only add API to TauCeti's existing definitions:
+`KanComplex/GroupOne.lean` (the unit of `π (n + 1)` as the constant simplex), `HomotopyGroup/LoopSpace.lean`
+(functoriality of `congrEquiv`), `HomotopyGroup/Cast.lean`, the generalisation `TwoRowsApart.lean` of `TwoRows.lean`, the
+convergence after a shift (`ShiftFiltration.lean`). Each is one small pull request with `Roadmap: none` or the roadmap that
+motivates it.
+
+**Stays here in any case:** the interface files, the generated statements and tables, everything that names the atlas, and
+the parts of B until a roadmap exists.
+
+### What has to happen for one pull request
+
+1. Re-pin a copy to TauCeti `main` of that day (mathlib `master` with it) and search for duplicates on `main` and in the open
+   pull requests: TauCeti grows daily, and our searches of 2026-12-16 to 2026-12-20 are stale.
+2. Rewrite to their rules: proofs of at most 50 lines (many of ours are longer and must be split into lemmas), no
+   deprecated names, Verso docstrings where the neighbouring module uses them, one topic.
+3. For new mathematics, Konrad files the Intention issue for the targets; the pull request carries the target marker.
+4. The description: `Roadmap:` line, the quality pass, the use of AI (models), our repository as the source.
+5. Answer the AI reviews until all rubrics are green; each round costs our budget.
+
+### Proposed first steps (for Konrad)
+
+1. A message in the Zulip channel "Tau Ceti" (topic "Getting started: roadmaps") that introduces the atlas, says which of
+   its Lean files cover targets of `GeneralizedCohomology`, `HomotopySpheres` and `AlgebraicTopology`, and asks whether a
+   motivic and a `C₂`-equivariant roadmap would be welcome and who could review them.
+2. A pilot from C (one file, `Roadmap: none`), to learn the review loop at small cost; then one from A, Freudenthal under
+   `GeneralizedCohomology` G2.5 or the first stem under `HomotopySpheres` 9.1, after an Intention issue.
+3. A roadmap for B only after the answer on Zulip; it is Konrad's to open, written with Claude.
 
 Each file below imports only its target library (or another file of the same folder), is a `module`, has a copyright header,
 the namespace of its subject and no `set_option`, and its docstrings do not mention the atlas. The atlas uses these files itself,
