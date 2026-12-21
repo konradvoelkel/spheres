@@ -77,10 +77,10 @@ Neither builds the bilinear Grothendieck–Witt ring.
 ## How to read the build
 
 Layer 1 is the bridge to Tau Ceti. Its first three sections define the ring by its presentation and
-compare it with `TauCeti.MilnorK` by killing `η`; they hold over every commutative ring. Sections 1.4
-and 1.5 build the Grothendieck–Witt ring of symmetric bilinear forms, which in characteristic
-different from two is Tau Ceti's `TauCeti.WittGrothendieckRing` and in characteristic two is new, and
-prove its presentation. Section 1.6 proves the degrees `≤ 0` by an elementary argument: a map to
+compare it with `TauCeti.MilnorK` by killing `η`; they hold over every commutative ring. Sections
+1.4 and 1.5 build the Grothendieck–Witt ring of symmetric bilinear forms, which in characteristic
+different from two is Tau Ceti's `TauCeti.WittGrothendieckRing` and in characteristic two is new,
+and prove its presentation. Section 1.6 proves the degrees `≤ 0` by an elementary argument: a map to
 `W(F)[η, η⁻¹]` splits the obvious surjections. Sections 1.7 and 1.8 prove the fibre square; their
 input is the Milnor conjecture for the Witt ring and Kato's theorem, supplied by
 `QuadraticFormInvariantsPartII`. Layer 2 twists by lines and builds residues with Serre's trick, as
@@ -191,9 +191,8 @@ the elements `η^{−n}⟨u⟩`; in particular multiplication by `η` is surject
 **1.2.3.** Prove, over a field and for `n ≥ 1`: `Kₙᴹᵂ(F)` is the abelian group on symbols
 `[η^m, u₁, …, u_r]`, `r − m = n`, subject to the Steinberg relation in neighbouring entries, the
 expansion `[η^m, …, ab, …] = [η^m, …, a, …] + [η^m, …, b, …] + [η^{m+1}, …, a, b, …]`, and
-`[η^{m+2}, …, −1, …] + 2[η^{m+1}, …, …] = 0`; the symbol `[η^m, u₁, …, u_r]` goes to
-`η^m[u₁]⋯[u_r]` (Morel, Definition 2.3 and Lemma 2.4, p. 62; Déglise, Proposition 2.2.13, after
-Carlier).
+`[η^{m+2}, …, −1, …] + 2[η^{m+1}, …, …] = 0`; the symbol `[η^m, u₁, …, u_r]` goes to `η^m[u₁]⋯[u_r]`
+(Morel, Definition 2.3 and Lemma 2.4, p. 62; Déglise, Proposition 2.2.13, after Carlier).
 
 *Proof route.* The degree-`n` part of the two-sided ideal of MW1, MW2, MW4 is spanned by the
 relations listed, MW3 being absorbed into the normal form `η^m` first. Morel leaves the details to
@@ -216,9 +215,9 @@ the quotient; `η` is central by MW3, so the ideal it generates is `η K_*ᴹᵂ
 
 ### 1.4 The Grothendieck–Witt ring in every characteristic
 
-**1.4.1.** Construct `GW(F)`: the group completion of the commutative semiring of isometry classes of
-nondegenerate symmetric bilinear forms on finite-dimensional `F`-vector spaces, under orthogonal sum
-and tensor product; the classes `⟨u⟩`, `u ∈ Fˣ`; the rank homomorphism `GW(F) → ℤ`; and
+**1.4.1.** Construct `GW(F)`: the group completion of the commutative semiring of isometry classes
+of nondegenerate symmetric bilinear forms on finite-dimensional `F`-vector spaces, under orthogonal
+sum and tensor product; the classes `⟨u⟩`, `u ∈ Fˣ`; the rank homomorphism `GW(F) → ℤ`; and
 `h := 1 + ⟨−1⟩` (Morel, p. 64; Déglise, Definition 2.1.2 and Example 2.1.4). Prove that the `⟨u⟩`
 generate `GW(F)` additively, in characteristic two as well (Carlier, proof of Theorem 2.8: an inner
 space is an orthogonal sum of lines and a symplectic space, and `H = 2⟨1⟩` in `GW(F)` because
@@ -247,7 +246,8 @@ square of rings `GW(F) → ℤ`, `W(F) → ℤ/2` (rank and rank modulo two) is 
   `W(F) ≅ TauCeti.WittRing F` and `I(F) ≅ TauCeti.fundamentalIdeal F`
   (`QuadraticFormInvariantsPartII` §0.4 states the same comparison for `W` and `I`;
   `GeometryOfNumbersAndQuadraticArithmetic` 6.4.2a for `W`; Déglise, Remark 2.1.3);
-- in characteristic two, `W(F)` is the bilinear Witt ring `W_b(F)` of `QuadraticFormInvariantsPartII`
+- in characteristic two, `W(F)` is the bilinear Witt ring `W_b(F)` of
+  `QuadraticFormInvariantsPartII`
   §0.4 and `I(F)` its `I_b(F)`: the map `GW(F) → W_b(F)` is onto and its kernel is `ℤh` (EKM, §2,
   p. 20, where `W(F)` is the Witt–Grothendieck ring modulo the hyperbolic plane, and Corollary 2.5:
   a form is `0` in `W(F)` if and only if it is metabolic; Milnor–Husemoller, Definition I.7.1 and
@@ -275,7 +275,8 @@ Lemma 2.9, p. 65; EKM, Theorem 4.7, p. 23, in every characteristic, with generat
 classes of one-dimensional forms, so that GW1 is built in, and GW3 as the only relation; Carlier,
 Theorem 2.8; Déglise, Theorem 2.1.11 and Remark 2.1.12). Milnor–Husemoller, Lemma IV.1.1,
 pp. 84–85, is the corresponding presentation of `W(F)`, with `⟨a⟩ + ⟨−a⟩ = 0` in place of GW2.
-Déglise shows that GW1 and GW3 imply GW2, so GW1 and GW3 suffice; modulo `h`, GW1 and GW3 with `⟨1⟩ + ⟨−1⟩ = 0` present `W(F)` (Déglise, Remark 2.1.12 (3)).
+Déglise shows that GW1 and GW3 imply GW2, so GW1 and GW3 suffice; modulo `h`, GW1 and GW3 with
+`⟨1⟩ + ⟨−1⟩ = 0` present `W(F)` (Déglise, Remark 2.1.12 (3)).
 
 *Proof route.* Carlier's, which treats characteristic two explicitly: generation by §1.4.1, and the
 relations by diagonalization of two-dimensional inner spaces. In characteristic two the
@@ -303,11 +304,11 @@ for every `n ≥ 1`, multiplication by `ηⁿ` induces an isomorphism `W(F) = GW
 (Morel, Lemma 2.10 with its proof, pp. 65–66; Déglise, Proposition 2.3.1; Carlier, Theorem 2.11;
 Morel 2004, Lemme 3.9, p. 696, for the Witt K-theory analogue in characteristic different from two).
 
-*Proof route.* Morel's: `⟨u⟩ ∈ K_0ᴹᵂ(F)` satisfies GW1–GW3 by §1.1.3 (GW3 reduces to `u + v = 1`
-by dividing by `⟨u + v⟩`, and is then the Steinberg relation multiplied by `η²`), so §1.5.1 gives a
-ring homomorphism, onto by §1.2.2; `ηⁿ` kills `h` by MW4, giving `W(F) → K_{−n}ᴹᵂ(F)`, onto by §1.2.2.
-Composing with §1.6.1 in degrees `0` and `−n` and with the cartesian square of §1.4.2 gives the
-identity of `GW(F)` and of `W(F)`, so both maps are injective. This is elementary in every
+*Proof route.* Morel's: `⟨u⟩ ∈ K_0ᴹᵂ(F)` satisfies GW1–GW3 by §1.1.3 (GW3 reduces to `u + v = 1` by
+dividing by `⟨u + v⟩`, and is then the Steinberg relation multiplied by `η²`), so §1.5.1 gives a
+ring homomorphism, onto by §1.2.2; `ηⁿ` kills `h` by MW4, giving `W(F) → K_{−n}ᴹᵂ(F)`, onto by
+§1.2.2. Composing with §1.6.1 in degrees `0` and `−n` and with the cartesian square of §1.4.2 gives
+the identity of `GW(F)` and of `W(F)`, so both maps are injective. This is elementary in every
 characteristic and does not use the Milnor conjecture.
 
 *Needs:* §1.2.2, §1.4.2, §1.5.1, §1.6.1.
@@ -323,12 +324,13 @@ applies.
 ### 1.7 Witt K-theory and the powers of the fundamental ideal
 
 **1.7.1.** Construct Witt K-theory `K_*ᵂ(F) := K_*ᴹᵂ(F)/(h)` and prove the exact sequence
-`K_{n+1}ᵂ(F) → Kₙᴹᵂ(F) → Kₙᴹ(F) → 0`, the first map induced by multiplication by `η` (Morel,
-Remark 2.2, p. 61; Morel 2004, Remarque 5.2, p. 701; Déglise, 2.3.4). Morel 2004 defines `K_*ᵂ(F)` by
-its own presentation (Définition 3.1, Théorème 3.4) and identifies it with `K_*ᴹᵂ(F)/h` under
+`K_{n+1}ᵂ(F) → Kₙᴹᵂ(F) → Kₙᴹ(F) → 0`, the first map induced by multiplication by `η` (Morel, Remark
+2.2, p. 61; Morel 2004, Remarque 5.2, p. 701; Déglise, 2.3.4). Morel 2004 defines `K_*ᵂ(F)` by its
+own presentation (Définition 3.1, Théorème 3.4) and identifies it with `K_*ᴹᵂ(F)/h` under
 `{u} := −[u]` (Remarque 5.2).
 
-*Proof route.* `ηh = 0` makes multiplication by `η` factor through `K_*ᴹᵂ(F)/h`; exactness is §1.3.1.
+*Proof route.* `ηh = 0` makes multiplication by `η` factor through `K_*ᴹᵂ(F)/h`; exactness is
+§1.3.1.
 
 *Needs:* §1.3.1.
 
@@ -351,12 +353,11 @@ that it implies the Milnor conjecture for the Witt ring.
 
 *Proof route.* After Arason–Elman (Theorem 3.1, p. 156, a presentation of `Iⁿ(F)` by `n`-fold
 Pfister forms, in characteristic different from two), as in Morel 2004, §4: the map
-`K_{n+1}ᵂ(F) → K_nᵂ(F)` given by `η` and the Milnor homomorphism fit into a commutative ladder with `I^{n+1} ⊂ Iⁿ → Iⁿ/I^{n+1}`; the
-Milnor conjecture for the Witt ring (in characteristic two, Kato's bilinear comparison, Kato,
-Theorem (2), p. 494) makes the
-comparison of the quotients an isomorphism, and induction on `n` from §1.7.2 concludes. Carlier's
-characteristic-two proof reduces to fields finitely generated over `𝔽₂`, where both sides vanish in
-large degree.
+`K_{n+1}ᵂ(F) → K_nᵂ(F)` given by `η` and the Milnor homomorphism fit into a commutative ladder with
+`I^{n+1} ⊂ Iⁿ → Iⁿ/I^{n+1}`; the Milnor conjecture for the Witt ring (in characteristic two, Kato's
+bilinear comparison, Kato, Theorem (2), p. 494) makes the comparison of the quotients an
+isomorphism, and induction on `n` from §1.7.2 concludes. Carlier's characteristic-two proof reduces
+to fields finitely generated over `𝔽₂`, where both sides vanish in large degree.
 
 *Needs:* §1.7.2; `QuadraticFormInvariantsPartII` §3.2, §3.5, §3.6.
 
@@ -371,25 +372,24 @@ Kₙᴹᵂ(F) ──toMilnorK──→ Kₙᴹ(F)
  Iⁿ(F) ───────────→ Iⁿ(F)/Iⁿ⁺¹(F)
 ```
 
-whose left map is `toWittLaurent` in degree `n` is cartesian; equivalently, `toMilnorK` restricted to
-`Kₙᴹᵂ(F)` is onto and `toWittLaurent` maps its kernel `η K_{n+1}ᴹᵂ(F)` isomorphically onto
+whose left map is `toWittLaurent` in degree `n` is cartesian; equivalently, `toMilnorK` restricted
+to `Kₙᴹᵂ(F)` is onto and `toWittLaurent` maps its kernel `η K_{n+1}ᴹᵂ(F)` isomorphically onto
 `Iⁿ⁺¹(F)`, so that `0 → Iⁿ⁺¹(F) → Kₙᴹᵂ(F) → Kₙᴹ(F) → 0` is exact (Morel 2004, Théorème 5.3 and
-Corollaire 5.4, p. 702, in characteristic different from two; Morel, Remark 2.12, p. 66,
-isomorphism (2.3), pp. 66–67, for every field; Déglise, Corollary 2.3.7 and Example 2.3.8; Bachmann et
-al., *Milnor–Witt motives*, Chapter 2, §1). For `n ≤ 0` both statements reduce to §1.6.2, since
+Corollaire 5.4, p. 702, in characteristic different from two; Morel, Remark 2.12, p. 66, isomorphism
+(2.3), pp. 66–67, for every field; Déglise, Corollary 2.3.7 and Example 2.3.8; Bachmann et al.,
+*Milnor–Witt motives*, Chapter 2, §1). For `n ≤ 0` both statements reduce to §1.6.2, since
 `Kₙᴹ(F) = 0` and `Iⁿ(F) = W(F)` there.
 
 *Proof route.* Morel 2004's: the five lemma on the ladder of exact rows
-`K_{n+1}ᵂ(F) → Kₙᴹᵂ(F) → Kₙᴹ(F) → 0` (§1.7.1) and `Iⁿ⁺¹(F) → Jⁿ(F) → Kₙᴹ(F) → 0`, where `Jⁿ(F)` is the
-fibre product, with §1.7.3 on the left. In characteristic two the Milnor homomorphism is Kato's
+`K_{n+1}ᵂ(F) → Kₙᴹᵂ(F) → Kₙᴹ(F) → 0` (§1.7.1) and `Iⁿ⁺¹(F) → Jⁿ(F) → Kₙᴹ(F) → 0`, where `Jⁿ(F)` is
+the fibre product, with §1.7.3 on the left. In characteristic two the Milnor homomorphism is Kato's
 bilinear comparison.
 
 *Needs:* §1.3.1, §1.6.1, §1.7.1, §1.7.3; `QuadraticFormInvariantsPartII` §3.2, §3.6.
 
 **1.8.2.** Prove: if every unit of `F` is a square, `toMilnorK` is an isomorphism in degrees `≥ 0`,
-`K_*ᴹᵂ(F) → K_*ᵂ(F)` is an isomorphism in degrees `< 0`, `Iⁿ(F) = 0` for `n > 0` and
-`W(F) = ℤ/2` (Morel, Proposition 2.13 with its proof, p. 67). This case is elementary and does not use
-§1.7.3.
+`K_*ᴹᵂ(F) → K_*ᵂ(F)` is an isomorphism in degrees `< 0`, `Iⁿ(F) = 0` for `n > 0` and `W(F) = ℤ/2`
+(Morel, Proposition 2.13 with its proof, p. 67). This case is elementary and does not use §1.7.3.
 
 *Proof route.* Morel's: `⟨−1⟩ = 1` gives `2η = 0`; then `η[b²] = 2η[b] = 0` for every unit, so `η`
 kills every `[b]` and MW2 becomes additivity.
@@ -398,8 +398,8 @@ kills every `[b]` and MW2 becomes additivity.
 
 ### Examples
 
-- Over an algebraically closed field (or `𝔽₂`, or any perfect field of characteristic two), every unit
-  is a square: `Kₙᴹᵂ(F) = Kₙᴹ(F)` for `n ≥ 1`, `K_0ᴹᵂ(F) = GW(F) = ℤ` and `K_{−n}ᴹᵂ(F) = ℤ/2`
+- Over an algebraically closed field (or `𝔽₂`, or any perfect field of characteristic two), every
+  unit is a square: `Kₙᴹᵂ(F) = Kₙᴹ(F)` for `n ≥ 1`, `K_0ᴹᵂ(F) = GW(F) = ℤ` and `K_{−n}ᴹᵂ(F) = ℤ/2`
   (§1.8.2).
 - Over `ℝ`: `GW(ℝ) ≅ ℤ ⊕ ℤ` by rank and signature, `W(ℝ) ≅ ℤ` by signature and `Iⁿ(ℝ) = 2ⁿℤ`.
   `toWittLaurent [−1]ⁿ = (⟨−1⟩ − 1)ⁿtⁿ` has signature `(−2)ⁿ ≠ 0`, so `[−1]ⁿ` has infinite order in
@@ -412,8 +412,8 @@ kills every `[b]` and MW2 becomes additivity.
 - `h = 1 + ⟨−1⟩ = 2 + η[−1]` in `K_0ᴹᵂ`, and `ηh = 0` (Conventions, MW4).
 - `toWittLaurent [−1] = (⟨−1⟩ − 1)t`, and `toWittLaurent η · toWittLaurent [−1] + 2 = ⟨−1⟩ + 1 = h`,
   which is `0` in `W(F)`.
-- In characteristic two, `⟨1, 1⟩` and the hyperbolic plane `H` are not isometric (`H` is alternating,
-  `⟨1, 1⟩` is not) but have the same class `2⟨1⟩ = h` in `GW(F)`.
+- In characteristic two, `⟨1, 1⟩` and the hyperbolic plane `H` are not isometric (`H` is
+  alternating, `⟨1, 1⟩` is not) but have the same class `2⟨1⟩ = h` in `GW(F)`.
 - Over `ℚ`, `⟨2⟩ ≠ ⟨1⟩` in `W(ℚ)`, so `K_{−1}ᴹᵂ(ℚ)` is not generated by `η` alone.
 - `toMilnorK ⟨a⟩ = 1` and `toMilnorK h = 2`; `toMilnorK ε = −1`, so `ε`-graded commutativity becomes
   the graded commutativity of `TauCeti.MilnorK`.
@@ -454,10 +454,10 @@ isomorphism `L ≅ L'` induces one of twisted groups.
 
 ### 2.2 Residue and specialization for a uniformizer
 
-**2.2.1.** Construct Serre's ring `K_*ᴹᵂ(κ(v))[ξ]`: adjoin to `K_*ᴹᵂ(κ(v))` a variable `ξ` of
-degree `1` with `ξ² = ξ[−1]` (Morel, p. 68), commuting with `η` and with `[a]ξ = εξ[a]`. Construct
-the ring homomorphism `Θ_π : K_*ᴹᵂ(F) → K_*ᴹᵂ(κ(v))[ξ]`, `[πⁿu] ↦ [ū] + n_ε⟨ū⟩ξ`, `η ↦ η` (Morel,
-Lemma 2.16, p. 69).
+**2.2.1.** Construct Serre's ring `K_*ᴹᵂ(κ(v))[ξ]`: adjoin to `K_*ᴹᵂ(κ(v))` a variable `ξ` of degree
+`1` with `ξ² = ξ[−1]` (Morel, p. 68), commuting with `η` and with `[a]ξ = εξ[a]`. Construct the ring
+homomorphism `Θ_π : K_*ᴹᵂ(F) → K_*ᴹᵂ(κ(v))[ξ]`, `[πⁿu] ↦ [ū] + n_ε⟨ū⟩ξ`, `η ↦ η` (Morel, Lemma 2.16,
+p. 69).
 
 *Proof route.* Morel's: MW1 by cases on the valuations of `a` and `1 − a`, the case `v(a) < 0`
 using `[u][−u] = 0` and `(n_ε)²[−1] = n_ε[−1]`; MW2 by the identity
@@ -468,8 +468,8 @@ leaves the commutation of `ξ` with `[a]` implicit; the formula of §2.2.2 with 
 *Needs:* §1.1.3, §1.2.2; Mathlib `Valuation`, `IsDiscreteValuationRing`.
 
 **2.2.2.** Prove: writing `Θ_π(α) = s_v^π(α) + ξ ∂_v^π(α)`, the map
-`∂_v^π : K_*ᴹᵂ(F) → K_{*−1}ᴹᵂ(κ(v))` is the unique homomorphism of graded groups commuting with `η` such that
-`∂_v^π([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]` and `∂_v^π([u₁]⋯[uₙ]) = 0` for units `uᵢ` of `O_v`; and
+`∂_v^π : K_*ᴹᵂ(F) → K_{*−1}ᴹᵂ(κ(v))` is the unique homomorphism of graded groups commuting with `η`
+such that `∂_v^π([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]` and `∂_v^π([u₁]⋯[uₙ]) = 0` for units `uᵢ` of `O_v`; and
 `s_v^π : K_*ᴹᵂ(F) → K_*ᴹᵂ(κ(v))` is the unique ring homomorphism with `η ↦ η` and `[πⁿu] ↦ [ū]`
 (Morel, Theorem 2.15, p. 68, and p. 70, where the decomposition is written `s_v^π(α) + ∂_v^π(α)ξ`;
 see §2.2.1; Déglise, Theorem 2.5.2 and Definition 2.5.3).
@@ -480,7 +480,8 @@ and `[a⁻¹] = −⟨a⟩[a]` (Morel, proof of Theorem 2.15, p. 68, and of Prop
 
 *Needs:* §2.2.1.
 
-**2.2.3.** Prove, for every `α ∈ K_*ᴹᵂ(F)` and `u ∈ O_vˣ` (Morel, Proposition 2.17, p. 70):
+**2.2.3.** Prove, for every `α ∈ K_*ᴹᵂ(F)` and `u ∈ O_vˣ` (Morel, Proposition 2.17, p. 70;
+Déglise, 2.5.4, where (1) reads `s_v^π(α) = −ε ∂_v^π([−π]α)`):
 (1) `∂_v^π([−π]α) = ⟨−1⟩ s_v^π(α)`; (2) `∂_v^π([u]α) = ε[ū] ∂_v^π(α)`;
 (3) `∂_v^π(⟨u⟩α) = ⟨ū⟩ ∂_v^π(α)`.
 
@@ -502,13 +503,14 @@ moving `{π}` from the first place (Morel) to the last
 `Valuation.milnorSpecialization_ofUnit`.
 
 **2.2.5.** Prove the change of fields: let `E ⊂ F` be a subfield on which `v` restricts to a
-discrete valuation `w` with ramification index `e`, let `ρ` be a uniformizer of `w` and `ρ = uπᵉ` with
-`u ∈ O_vˣ`. Then `∂_v^π(α|_F) = e_ε⟨ū⟩ (∂_w^ρ α)|_{κ(v)}` for every `α ∈ K_*ᴹᵂ(E)` (Morel, Lemma 2.19,
-p. 70).
+discrete valuation `w` with ramification index `e`, let `ρ` be a uniformizer of `w` and `ρ = uπᵉ`
+with `u ∈ O_vˣ`. Then `∂_v^π(α|_F) = e_ε⟨ū⟩ (∂_w^ρ α)|_{κ(v)}` for every `α ∈ K_*ᴹᵂ(E)` (Morel,
+Lemma 2.19, p. 70).
 
 *Proof route.* Morel's: the square `Θ_π ∘ res = Ψ ∘ Θ_ρ`, with `Ψ` the ring homomorphism extending
-`κ(w) → κ(v)` by `ξ ↦ [ū] + e_ε⟨ū⟩ξ`, commutes; it suffices to check it in degree one (Morel, proof of
-Lemma 2.19, pp. 70–71). This is the analogue of Tau Ceti's `Valuation.milnorResidue_map_algebraMap`.
+`κ(w) → κ(v)` by `ξ ↦ [ū] + e_ε⟨ū⟩ξ`, commutes; it suffices to check it in degree one (Morel, proof
+of Lemma 2.19, pp. 70–71). This is the analogue of Tau Ceti's
+`Valuation.milnorResidue_map_algebraMap`.
 
 *Needs:* §2.2.2; Tau Ceti `Valuation.milnorResidue_map_algebraMap` (for comparison only).
 
@@ -516,7 +518,8 @@ Lemma 2.19, pp. 70–71). This is the analogue of Tau Ceti's `Valuation.milnorRe
 
 **2.3.1.** Prove the dependence on the uniformizer: `∂_v^{π}(α) = ⟨ū⟩ ∂_v^{uπ}(α)` for `u ∈ O_vˣ`;
 in particular `∂_v^π([uπ]) = ⟨ū⟩`, so that, unlike Milnor K-theory, the residue depends on `π`
-(Morel, Remark 2.20, p. 71). Prove that `ker ∂_v^π` depends only on `v` (Morel, p. 71).
+(Morel, Remark 2.20, p. 71; Déglise, 2.5.4, as `∂_v^{uπ} = ⟨ū⟩∂_v^π`, the same since `⟨ū⟩² = 1`).
+Prove that `ker ∂_v^π` depends only on `v` (Morel, p. 71).
 
 *Proof route.* §2.2.5 with `E = F`, `e = 1`.
 
@@ -535,8 +538,8 @@ Definition 2.5.3); prove that the two agree under §2.1.2.
 
 **2.4.1.** Define `K_*ᴹᵂ(O_v) := ker ∂_v^π ⊂ K_*ᴹᵂ(F)` (independent of `π` by §2.3.1; Morel, p. 71).
 Prove: it is the subring generated by `η` and the `[u]`, `u ∈ O_vˣ`; as a group, `Kₙᴹᵂ(O_v)` is
-generated by the `[u₁]⋯[uₙ]` for `n ≥ 1` and by the `η^{−n}⟨u⟩` for `n ≤ 0`, with `uᵢ, u ∈ O_vˣ`; and
-`∂_v^π` induces an isomorphism `K_*ᴹᵂ(F)/K_*ᴹᵂ(O_v) ≅ K_{*−1}ᴹᵂ(κ(v))` with inverse induced by
+generated by the `[u₁]⋯[uₙ]` for `n ≥ 1` and by the `η^{−n}⟨u⟩` for `n ≤ 0`, with `uᵢ, u ∈ O_vˣ`;
+and `∂_v^π` induces an isomorphism `K_*ᴹᵂ(F)/K_*ᴹᵂ(O_v) ≅ K_{*−1}ᴹᵂ(κ(v))` with inverse induced by
 `ᾱ ↦ [π]α̃` for a lift `α̃` (Morel, Theorem 2.22 with its proof, pp. 72–73, where the section is
 written `α ↦ α.[π]` through the module structure below).
 
@@ -550,11 +553,11 @@ relation for `n = 1` and by `1 − πⁿw = (1 − π)(1 − πw')` for `n ≥ 2
 
 ### 2.5 Residues on the Witt ring
 
-**2.5.1.** Prove: under `W(F) ≅ K_{−1}ᴹᵂ(F)`, `w ↦ ηw`, of §1.6.2, the residue `∂_v^π` in degree `−1`
-is the second residue homomorphism `∂^π : W(F) → W(κ(v))`, `⟨πⁱu⟩ ↦ ⟨ū⟩` for `i` odd and `↦ 0` for `i`
-even (Milnor–Husemoller, Lemma IV.1.2, p. 85, the case `k = 1`; Déglise, Example 2.5.7); in degree
-`0` it is `GW(F) → W(κ(v))`, `⟨πᵐu⟩ ↦ m_ε⟨ū⟩` (Déglise, Example 2.5.7). Its twisted form §2.3.2 is
-the canonical second residue `W(F) → W(κ(v), m_v/m_v²)`.
+**2.5.1.** Prove: under `W(F) ≅ K_{−1}ᴹᵂ(F)`, `w ↦ ηw`, of §1.6.2, the residue `∂_v^π` in degree
+`−1` is the second residue homomorphism `∂^π : W(F) → W(κ(v))`, `⟨πⁱu⟩ ↦ ⟨ū⟩` for `i` odd and `↦ 0`
+for `i` even (Milnor–Husemoller, Lemma IV.1.2, p. 85, the case `k = 1`; Déglise, Example 2.5.7); in
+degree `0` it is `GW(F) → W(κ(v))`, `⟨πᵐu⟩ ↦ m_ε⟨ū⟩` (Déglise, Example 2.5.7). Its twisted form
+§2.3.2 is the canonical second residue `W(F) → W(κ(v), m_v/m_v²)`.
 
 *Proof route.* `η⟨πu⟩ = ⟨u⟩η⟨π⟩` and `∂_v^π(η⟨π⟩) = η∂_v^π(1 + η[π]) = η²`, so §2.2.3 (3) gives
 `∂_v^π(η⟨πu⟩) = η²⟨ū⟩`; for even `i`, `⟨πⁱu⟩ = ⟨u⟩` and `∂_v^π(η⟨u⟩) = 0`.
@@ -571,7 +574,8 @@ second residue at a prime of a Dedekind domain, of which this is the local case)
 
 **Checks.**
 
-- `toMilnorK (∂_v^π [uπ]) = toMilnorK ⟨ū⟩ = 1`, the order of `uπ`, as `Valuation.milnorResidue_ofUnit`
+- `toMilnorK (∂_v^π [uπ]) = toMilnorK ⟨ū⟩ = 1`, the order of `uπ`, as
+  `Valuation.milnorResidue_ofUnit`
   says (§2.2.4 with `n = 1`).
 - `∂_v^π(h) = 0` and `∂_v^π(η[π]) = η`, so `∂_v^π(⟨π⟩) = η`.
 - `∂_v^{−π}([−π]) = 1` and `∂_v^π([−π]) = ⟨−1⟩`, as §2.3.1 with `u = −1` requires.
@@ -592,17 +596,18 @@ Layer 2 needs §§1.1–1.3 and §1.6.2, Mathlib's valuations and discrete valua
 
 `0 → Kₙᴹᵂ(F) → Kₙᴹᵂ(F(T)) → ⊕_P K_{n−1}ᴹᵂ(F[T]/P) → 0`,
 
-`P` running over the monic irreducible polynomials and the second map being `Σ_P ∂_P^P`, the residues
-at the `P`-adic valuations with uniformizer `P`, is split exact; a retraction of the first map is
-`α ↦ ∂_{(T)}^T([T]α)` (Morel, Theorem 2.24 with its proof, pp. 73–76; Déglise, Theorem 3.2.1).
+`P` running over the monic irreducible polynomials and the second map being `Σ_P ∂_P^P`, the
+residues at the `P`-adic valuations with uniformizer `P`, is split exact; a retraction of the first
+map is `α ↦ ∂_{(T)}^T([T]α)` (Morel, Theorem 2.24 with its proof, pp. 73–76; Déglise, Theorem
+3.2.1).
 
 *Proof route.* Morel's, after Milnor's for Milnor K-theory. Filter `K_*ᴹᵂ(F(T))` by the subrings
-`L_d` generated by `η` and the `[P]` with `deg P ≤ d`; `L_0 = K_*ᴹᵂ(F)`. Morel, Lemma 2.25, p. 74: for
-`n ≥ 1`, `L_d` is generated modulo `L_{d−1}` by the `η^m[a₁]⋯[a_{n+m}]` with `deg a₁ = d` and
+`L_d` generated by `η` and the `[P]` with `deg P ≤ d`; `L_0 = K_*ᴹᵂ(F)`. Morel, Lemma 2.25, p. 74:
+for `n ≥ 1`, `L_d` is generated modulo `L_{d−1}` by the `η^m[a₁]⋯[a_{n+m}]` with `deg a₁ = d` and
 `deg aᵢ < d` for `i ≥ 2`; and `[P][G₁⋯G_i] = [P][G]` modulo `L_{d−1}`, `G` the remainder of `G₁⋯G_i`
-modulo `P`. This gives a surjection `⊕_{deg P = d} K_{*−1}ᴹᵂ(F[T]/P) → L_d/L_{d−1}` whose
-composite with the residues is the identity, and induction on `d` concludes. In Tau Ceti the Milnor K-theory case
-is `TauCeti.MilnorK.bassTateEquiv`, with total residue `TauCeti.MilnorK.ratFuncTotalResidue`.
+modulo `P`. This gives a surjection `⊕_{deg P = d} K_{*−1}ᴹᵂ(F[T]/P) → L_d/L_{d−1}` whose composite
+with the residues is the identity, and induction on `d` concludes. In Tau Ceti the Milnor K-theory
+case is `TauCeti.MilnorK.bassTateEquiv`, with total residue `TauCeti.MilnorK.ratFuncTotalResidue`.
 
 *Needs:* §2.2.2, §2.2.3, §1.2.2; `K2SymbolsBrauer` §10.5; Tau Ceti `TauCeti.MilnorK.bassTateEquiv`,
 `TauCeti.MilnorK.ratFuncTotalResidue` (for comparison).
@@ -658,9 +663,9 @@ locators are not yet checked.)*
 
 ### 4.1 Geometric transfers for monogenic extensions
 
-For `F(x)/F` finite with minimal polynomial `P` of `x`, `τ_x : Kₙᴹᵂ(F(x), ω_{F(x)/F}) → Kₙᴹᵂ(F)` from
-the splitting of §3.1 and the residue at infinity of §3.2 (Morel, §3.2 and §4.1 (locator not yet
-checked); Déglise, Definition 4.4.6). *Needs:* §3.1, §3.2.
+For `F(x)/F` finite with minimal polynomial `P` of `x`, `τ_x : Kₙᴹᵂ(F(x), ω_{F(x)/F}) → Kₙᴹᵂ(F)`
+from the splitting of §3.1 and the residue at infinity of §3.2 (Morel, §3.2 and §4.1 (locator not
+yet checked); Déglise, Definition 4.4.6). *Needs:* §3.1, §3.2.
 
 ### 4.2 Independence of the generator and towers
 
@@ -703,11 +708,12 @@ Tau Ceti `TauCeti.MilnorK` Weil reciprocity.
   comparisons (§1.4, §1.5); Witt K-theory; the fibre square; twisted Milnor–Witt K-theory of fields,
   residues, the exact sequence for `F(T)` and geometric transfers.
 - **Not owned here.** Milnor K-theory and its residues and transfers (Tau Ceti, `K2SymbolsBrauer`);
-  Witt rings of quadratic forms, Pfister forms and the fundamental ideal with `2` invertible (Tau Ceti,
-  `QuadraticFormInvariants`); the bilinear Witt ring in characteristic two (`QuadraticFormInvariantsPartII`
-  §0.4); the Milnor homomorphism and the Milnor conjecture for the Witt ring
-  (`QuadraticFormInvariantsPartII` §§3.2, 3.5); Kato's comparison (`QuadraticFormInvariantsPartII`
-  §3.6); exact categories with duality (`GeometryOfNumbersAndQuadraticArithmetic` §6).
+  Witt rings of quadratic forms, Pfister forms and the fundamental ideal with `2` invertible (Tau
+  Ceti, `QuadraticFormInvariants`); the bilinear Witt ring in characteristic two
+  (`QuadraticFormInvariantsPartII` §0.4); the Milnor homomorphism and the Milnor conjecture for the
+  Witt ring (`QuadraticFormInvariantsPartII` §§3.2, 3.5); Kato's comparison
+  (`QuadraticFormInvariantsPartII` §3.6); exact categories with duality
+  (`GeometryOfNumbersAndQuadraticArithmetic` §6).
 - **Outside this roadmap.** Milnor–Witt K-theory sheaves on smooth schemes, the Rost–Schmid complex,
   Milnor–Witt cycle modules, and Milnor–Witt motivic cohomology.
 - **Characteristic two.** Included throughout; see *Characteristic two* above for the one deep
@@ -763,14 +769,18 @@ Layer 4 (Witt and Witt–Grothendieck rings), Layer 9, §9A (the Scharlau transf
 - F. Morel, *𝔸¹-algebraic topology over a field*, Lecture Notes in Mathematics 2052, Springer
   (2012); cited from the author's manuscript, chapter `k` there being chapter `k + 1` of the book:
   §2.1 (Definition 2.1, Remark 2.2, Definition 2.3, Lemmas 2.4–2.7, Corollary 2.8, Lemmas 2.9–2.10,
-  Corollary 2.11, Remark 2.12, Proposition 2.13), pp. 61–67.
+  Corollary 2.11, Remark 2.12, Proposition 2.13, Lemma 2.14), pp. 61–67; §2.2 (Theorem 2.15,
+  Lemma 2.16, Proposition 2.17, Lemma 2.19, Remarks 2.20–2.21, Theorem 2.22, Theorem 2.24,
+  Lemma 2.25, Remark 2.26), pp. 68–76.
 - F. Morel, *Sur les puissances de l'idéal fondamental de l'anneau de Witt*, Comment. Math. Helv.
   79 (2004), 689–703: Théorèmes 2.1, 2.4, 3.4, Lemme 3.9, Définition 5.1, Remarque 5.2,
   Théorème 5.3, Corollaire 5.4.
 - F. Déglise, *Notes on Milnor–Witt K-theory*, arXiv:2305.18609v3: Definitions 2.1.2, 2.1.6, 2.1.8,
   Remark 2.1.3, Theorem 2.1.11, Remark 2.1.12, Definition 2.2.7, 2.2.9, Propositions 2.2.13, 2.2.17,
-  Proposition 2.3.1, Corollary 2.3.3, 2.3.4, Theorem 2.3.5, Corollary 2.3.7, Example 2.3.8.
-- R. Carlier, *Milnor–Witt K-theory and Witt K-theory of a field*, arXiv:2306.16985v1: Theorem 2.8, Theorem 2.11, Corollary 2.14,
+  Proposition 2.3.1, Corollary 2.3.3, 2.3.4, Theorem 2.3.5, Corollary 2.3.7, Example 2.3.8,
+  Definition 2.4.1, Theorem 2.5.2, Definition 2.5.3, 2.5.4, Example 2.5.7, Theorem 3.2.1.
+- R. Carlier, *Milnor–Witt K-theory and Witt K-theory of a field*, arXiv:2306.16985v1: Theorem 2.8,
+  Theorem 2.11, Corollary 2.14,
   Theorems 3.1, 3.11, 3.12.
 - T. Bachmann, B. Calmès, F. Déglise, J. Fasel, P. A. Østvær, *Milnor–Witt motives*,
   arXiv:2004.06634v2, Chapter 2, §1.
@@ -784,15 +794,15 @@ Layer 4 (Witt and Witt–Grothendieck rings), Layer 9, §9A (the Scharlau transf
   150–160: Theorem 3.1, p. 156.
 - K. Kato, *Symmetric bilinear forms, quadratic forms and Milnor K-theory in characteristic two*,
   Invent. Math. 66 (1982), 493–510: Theorem, p. 494.
-- J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344:
-  Theorem 5.3 (unread).
+- J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344: Theorem 5.3
+  (unread).
 
 ## Provenance
 
 This roadmap was drafted from the Lean files of the Atlas of Spheres
 (`github.com/konradvoelkel/spheres`, directory `lean/AtlasOfSpheres/Theory/`), which formalize much
-of Layers 1–3 for commutative rings and, for the comparisons with forms, with `2` invertible, on
-Tau Ceti and mathlib:
+of Layers 1–3 for commutative rings and, for the comparisons with forms, with `2` invertible, on Tau
+Ceti and mathlib:
 
 | Section | Atlas of Spheres file |
 |---|---|
