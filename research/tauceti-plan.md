@@ -1,8 +1,9 @@
 # Bringing the Lean work to TauCeti: plan
 
 **Status (2026-12-21): agreed, then revised by what the Zulip channel says; the revision (§7.3) adopted by Konrad the same day.** Where §3–§5 and §7.3 differ, §7.3 holds: no `Roadmap: none` pull requests, no roadmaps D Part I, E, A, B of our own; roadmap C first. Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
-the state of each decision is in §6. Nothing has been opened, claimed or posted outside this repository; each step outside it
-(the Zulip message, a pull request, an Intention issue, a roadmap filed upstream) still needs Konrad's word, each time. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
+the state of each decision is in §6. Konrad posted the Zulip message on 2026-12-21 (decision 1); nothing else has been opened, claimed
+or filed outside this repository, and each further step outside it (a pull request, an Intention issue, a roadmap filed upstream)
+still needs Konrad's word, each time. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
 ("How TauCeti takes work"). This note is the plan of work. It rests on two local reports of 2026-12-21, kept in the session
 notes and not in the repository: a match of our files against TauCeti's roadmap targets, and a design of new roadmaps for
 motivic and `C₂`-equivariant homotopy theory (745 lines; its theorem locators are from memory and unchecked).
@@ -131,7 +132,7 @@ depend on it.
 
 ### 4.5 Order and size
 
-1. The Zulip message (drafted; Konrad's).
+1. The Zulip message: posted by Konrad on 2026-12-21 (§6, decision 1).
 2. **C first** (Milnor–Witt K-theory): pure algebra, the smallest gap to TauCeti's bottom layer, our files cover much of
    it, no ownership conflict. It is the pilot roadmap.
 3. B, with A in the same pull request if the `ModelCategoryTheory` author agrees.
@@ -169,7 +170,11 @@ included (bilinear `GW`), and the owner of `GW` of bilinear forms in characteris
 Konrad, 2026-12-21: "I agree with the "Preparation in our own repository" as well as Track 1 and Track 2." (Track 1 is T, Track 2 is
 R.) What that settles and what stays open:
 
-1. Send the Zulip message (as drafted, or changed). **Open.**
+1. Send the Zulip message (as drafted, or changed). **Done (2026-12-21)**: Konrad posted it in the Tau Ceti channel, topic "Atlas of
+   Spheres up/downstream" (https://leanprover.zulipchat.com/#narrow/channel/610393-Tau-Ceti/topic/Atlas.20of.20Spheres.20up.2Fdownstream/with/653560559), linking the preliminary draft of roadmap C at commit
+   `039fb7c` (`research/roadmaps/MilnorWittKTheory/`). Replies come in there. What they say about a reviewer (decision 6), who owns
+   `GW(F)` of bilinear forms in characteristic two, #7211 and #6633, and Fabio Neugebauer's equivariant roadmap decides the next wave;
+   nothing is opened at Tau Ceti before Konrad has read them.
 2. P1 now: move the pin to TauCeti `main` (it changes the base of every lane). **Decided: yes** (lane G, wave U0). With it the rest of
    §2 is agreed: drop the duplicates, convert the rest to modules from the bottom up starting with `Foundations/FibreHomology` (this
    also settles decision 2 of the superstructure, `lean-track-plan.md`), adopt the convention of `AlgebraicTopology` 8.2, state the
@@ -341,3 +346,26 @@ write nothing here.
 - Repeat this survey before every wave of upstream work: `uv run python scripts/tauceti_survey.py --since YYYY-MM-DD` does it,
   in a few minutes, and writes `build/tauceti-survey/report.md`.
 
+
+### 7.5 Replies in "Atlas of Spheres up/downstream" (from 2026-12-21)
+
+The topic where Konrad posted (§6, decision 1). Replies as Konrad passed them on; what each means for the plan.
+
+1. **Robin Carlier, 2026-12-21, 16:56** ([message 653564733](https://leanprover.zulipchat.com/#narrow/channel/610393-Tau-Ceti/topic/Atlas.20of.20Spheres.20up.2Fdownstream/near/653564733)).
+   - *Unstable motivic homotopy theory: wait a little for the higher-categorical roadmaps.* With them the ∞-category of
+     `𝔸¹`-motivic spaces is a localization of the ∞-category of Nisnevich sheaves, and its presentation by a model category
+     of simplicial sheaves is a theorem about it. This confirms §7.3, items 3 and 6: no motivic foundations of our own; the
+     motivic work waits for the ∞-categorical series, and what we bring to #7211 is what sits on top of it (Milnor–Witt
+     K-theory, Morel's theorems, the realizations), not a model-categorical construction.
+   - *He welcomes roadmap C's treatment of characteristic two for GW and `K^MW`.* He formalized `K^MW` of a field in
+     [KMilnorWitt](https://github.com/robin-carlier/KMilnorWitt) (Apache 2.0, Lean v4.30), taking the generators and
+     relations of GW as its definition there. The atlas data has it (`kmilnorwitt_carlier`); roadmap C at `039fb7c` does not
+     name it yet. He is the author of the paper Layer 1 rests on (arXiv:2306.16985) and of TauCetiRoadmap#5273.
+   - What follows (proposed, for Konrad):
+     - roadmap C names KMilnorWitt as prior formalization, and its §§1.4–1.5 compare their own route (GW of bilinear forms,
+       then its presentation as a theorem) with his (the presentation as the definition). Whether Tau Ceti wants the
+       presentation as the definition, the forms as the definition with the presentation a theorem, or both with the
+       comparison, is the characteristic-two ownership question in another form; it can go back to the topic;
+     - Robin Carlier is the natural reviewer of roadmap C (§6, decision 6), if he is willing;
+     - the comparison of KMilnorWitt with Layer 1, deferred by Konrad earlier the same day ("Not now"), becomes the first
+       task of the next roadmap C lane.
