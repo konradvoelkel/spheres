@@ -3,6 +3,17 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — Lean: TauCeti `main-2026-12-20`, Lean v4.38.0-rc1; the TauCeti plan agreed
+
+- The pin moved from TauCeti `main-2026-12-17` to `main-2026-12-20` (mathlib `59eeb89`, Lean `v4.38.0-rc1`); 21 files changed, no
+  statement of the atlas changed, all 157 proofs stand. `Nat.iterate` now unfolds on the other side, so the `𝔾ₘ`-loops and the loops of
+  `EqSpace` go through two iterates of their own (`gmLoopsIter`, `EqSpace.loopsIter`), each proved equal to the iterate. None of the files
+  that TauCeti seemed to duplicate states the same thing as ours, so none was dropped (`research/lean-upstream.md`). The axiom audit takes
+  about 45 minutes under Lean 4.38 instead of a few.
+- Konrad agrees with `research/tauceti-plan.md`: the preparation of our files, pull requests against TauCeti's existing roadmap targets, and
+  new roadmaps, Milnor–Witt K-theory first. The rest of the library becomes modules, from the bottom up (decision 2 of the superstructure).
+  Nothing goes outside the repository without his word, each time.
+
 ## 2026-12-20 — Lean: the first modules (S0, the module spike)
 
 - 35 files are Lean modules: 27 in `Theory/Equivariant/` and 8 that they import (`TauCeti.lean` among them). A changed proof in
