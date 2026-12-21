@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from service import draft_context
-from service.store import Store, now
+from service.store import Ledger, Store, now
 
 MODEL = "claude-opus-5-5"
 BETAS = ["server-side-fallback-2026-07-01"]
@@ -275,6 +275,7 @@ def call_claude(
 
 def run(
     store: Store,
+    ledger: Ledger,
     sid: int,
     repo: Path,
     client_factory: Callable[[], Any],
@@ -284,7 +285,7 @@ def run(
     s = store.submission(sid)
     if s is None:
         return
-    lid = store.reserve(cap, RESERVE, sid, MODEL)
+    lid = ledger.reserve(cap, RESERVE, sid, MODEL)
     if lid is None:
         store.update_submission(
             sid,
@@ -351,7 +352,7 @@ def run(
             ),
         )
     finally:
-        store.settle(lid, dollars, usage, note)
+        ledger.settle(lid, dollars, usage, note)
 
 
 _DATASETS: dict[Path, tuple[float, draft_context.Dataset]] = {}

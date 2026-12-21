@@ -50,7 +50,7 @@ from leads.weekly import (
 )
 from ruamel.yaml import YAML
 
-from service.store import Store
+from service.store import Ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 FX = ROOT / "tests" / "fixtures" / "leads"
@@ -96,7 +96,7 @@ def make_env(
     pdfs: Path,
     claude: FakeClaude | None = None,
     run_budget: float = 4.0,
-    ledger: Store | None = None,
+    ledger: Ledger | None = None,
     hub: FakeHub | None = None,
 ) -> Env:
     # the small atlas: every draft is applied and validated (the real atlas takes ~25 s a paper;
@@ -113,7 +113,9 @@ def make_env(
         today=TODAY,
         config=CONFIG,
         client_factory=lambda: client,
-        budget=Budget(ledger or Store(tmp_path / "ledger.db"), 5.0, run_budget),
+        budget=Budget(
+            ledger or Ledger(tmp_path / "ledger.db"), 5.0, run_budget
+        ),
         fetcher=ReplayFetcher(pdfs),
         hub=hub or FakeHub(),
     )
@@ -227,7 +229,7 @@ def test_review_asks_for_a_human(
 def test_the_cap_stops_the_run_before_any_call(
     tmp_path: Path, leads_dir: Path, pdfs: Path
 ) -> None:
-    ledger = Store(tmp_path / "ledger.db")
+    ledger = Ledger(tmp_path / "ledger.db")
     lid = ledger.reserve(
         5.0, 4.8, 7, "claude-opus-5-5"
     )  # moderation spent most of today
@@ -302,7 +304,7 @@ def test_failing_calls_keep_their_booking(tmp_path: Path) -> None:
         def stream(self, **kw: Any) -> Any:
             raise RuntimeError("connection reset")
 
-    ledger = Store(tmp_path / "ledger.db")
+    ledger = Ledger(tmp_path / "ledger.db")
     b = Budget(ledger, 5.0, 4.0)
     with pytest.raises(RuntimeError):
         b.call(

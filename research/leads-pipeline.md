@@ -423,10 +423,12 @@ day. A day of the weekly run leaves moderation at least $1.50 only if the run sp
 - **Privacy**: requests carry a generic User-Agent (`atlas-of-spheres-leads/1`, without the site address, which contains a name),
   no name, no e-mail, no OpenAlex `mailto`. Nothing about submitters reaches any model.
 
-**Open decision**: the ledger lives in `spheres.db`, which also holds submissions with e-mail addresses; the
-group `spheres` gives `spheres-leads-pr` read access to them. The code never reads them. Splitting the ledger
-into its own database (a change in `service/store.py` and `service/mod.py`) would remove that; until then the
-alternative is a separate cap for the weekly job, which would no longer be one cap for the project.
+**Decided 2026-12-21** (Konrad: "Yes, split it"): the ledger is its own database, `ledger.db`
+(`service/store.py` `Ledger`), no longer inside `spheres.db` with the submissions and their e-mail addresses.
+`service/mod.py --ledger PATH` (default `STATE/ledger.db`) moves the old rows out of `spheres.db` once at start
+(`Ledger.adopt`), so today's bookings keep counting against the cap. On the server the ledger goes into its own
+directory (`/var/lib/spheres-ledger`, a group shared by `spheres-mod` and `spheres-leads-pr` only), and
+`spheres-leads-pr` leaves the group `spheres`; that role change is still to make, before `spheres_leads_pr: true`.
 
 ---
 

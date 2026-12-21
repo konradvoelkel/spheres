@@ -21,7 +21,7 @@ from service import drafting
 from service.fake_claude import FakeClient
 from service.httputil import HANDLER_TIMEOUT, BoundedServer
 from service.mod import Mod, secret_of
-from service.store import Store
+from service.store import Ledger, Store
 from service.web import App, Keys
 
 
@@ -72,6 +72,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     args.state.mkdir(parents=True, exist_ok=True)
     store = Store(args.state / "spheres.db")
+    ledger = Ledger(args.state / "ledger.db")
+    ledger.adopt(store.path)
     origin = f"http://127.0.0.1:{args.port}"
     app = App(store, Keys(args.dist / "atlas.json"), origin)
     factory = (
@@ -80,7 +82,12 @@ def main(argv: list[str] | None = None) -> int:
         else FakeClient
     )
     mod = Mod(
-        store, args.repo.resolve(), secret_of(args.state), factory, origin
+        store,
+        ledger,
+        args.repo.resolve(),
+        secret_of(args.state),
+        factory,
+        origin,
     )
     srv = BoundedServer(
         ("127.0.0.1", args.port), make_handler(app, mod, args.dist), at_once=32

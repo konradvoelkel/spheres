@@ -1,4 +1,5 @@
-"""SQLite state shared by the web, moderation and publisher processes (SPEC §14.5).
+"""SQLite state shared by the web, moderation and publisher processes (SPEC §14.5): `Store` (spheres.db:
+submissions, votes) and `Ledger` (ledger.db: the cost of Claude calls, also booked by the leads pipeline).
 
 Nothing personal is stored beyond what a submitter types in on purpose (name, e-mail: optional,
 never public, never sent to the Claude API). Votes keep only a hash of the browser's random token.
@@ -37,6 +38,12 @@ CREATE TABLE IF NOT EXISTS votes (
   shown INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key, token)
 );
+"""
+
+# The cost ledger of every Claude call (moderation drafts, the leads pipeline) against the project's daily
+# cap. Its own database since 2026-12-21 (Konrad: "Yes, split it"): the leads pipeline books here and must
+# not be able to reach the submissions, which carry e-mail addresses (research/leads-pipeline.md §8).
+LEDGER_SCHEMA = """
 CREATE TABLE IF NOT EXISTS ledger (
   id INTEGER PRIMARY KEY, day TEXT NOT NULL, created TEXT NOT NULL, submission INTEGER,
   model TEXT, reserved REAL NOT NULL, dollars REAL, input_tokens INTEGER, output_tokens INTEGER,
@@ -44,6 +51,23 @@ CREATE TABLE IF NOT EXISTS ledger (
   settled INTEGER NOT NULL DEFAULT 0, note TEXT
 );
 """
+LEDGER_COLUMNS = (
+    "id",
+    "day",
+    "created",
+    "submission",
+    "model",
+    "reserved",
+    "dollars",
+    "input_tokens",
+    "output_tokens",
+    "cache_read",
+    "cache_write",
+    "web_searches",
+    "web_fetches",
+    "settled",
+    "note",
+)
 
 # Columns added after the first version: a state directory from before gets them on start.
 MIGRATIONS = (
@@ -115,11 +139,7 @@ class Store:
                     c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
 
     def connect(self) -> sqlite3.Connection:
-        c = sqlite3.connect(self.path, timeout=10, isolation_level=None)
-        c.row_factory = sqlite3.Row
-        c.execute("PRAGMA journal_mode=WAL")
-        c.execute("PRAGMA busy_timeout=10000")
-        return c
+        return _connect(self.path)
 
     # ---- submissions -----------------------------------------------------------------
     def add_submission(self, fields: dict[str, Any]) -> int:
@@ -328,7 +348,64 @@ class Store:
             )
             return cur.rowcount
 
-    # ---- ledger ------------------------------------------------------------------------
+
+def _connect(path: Path) -> sqlite3.Connection:
+    c = sqlite3.connect(path, timeout=10, isolation_level=None)
+    c.row_factory = sqlite3.Row
+    c.execute("PRAGMA journal_mode=WAL")
+    c.execute("PRAGMA busy_timeout=10000")
+    return c
+
+
+class Ledger:
+    """The cost ledger, in its own database (LEDGER_SCHEMA). Shared by the moderation and the leads
+    pipeline, which together keep one daily cap; holds nothing about submitters."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self.lock = threading.Lock()
+        with self.connect() as c:
+            c.executescript(LEDGER_SCHEMA)
+
+    def connect(self) -> sqlite3.Connection:
+        return _connect(self.path)
+
+    def adopt(self, old: Path) -> int:
+        """Move the rows of the ledger table that spheres.db held before the split into this database,
+        once: only while this ledger is still empty, then the old table is dropped. Returns the number of
+        rows moved. Today's rows keep counting against the cap."""
+        old = Path(old)
+        if not old.exists():
+            return 0
+        with _connect(old) as o:
+            if not o.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'ledger'"
+            ).fetchone():
+                return 0
+            rows = [
+                tuple(r)
+                for r in o.execute(
+                    f"SELECT {', '.join(LEDGER_COLUMNS)} FROM ledger ORDER BY id"
+                )
+            ]
+        with self.lock, self.connect() as c:
+            c.execute("BEGIN IMMEDIATE")
+            try:
+                if c.execute("SELECT COUNT(*) FROM ledger").fetchone()[0]:
+                    c.execute("ROLLBACK")
+                    return 0
+                c.executemany(
+                    f"INSERT INTO ledger ({', '.join(LEDGER_COLUMNS)}) VALUES ({', '.join('?' * len(LEDGER_COLUMNS))})",
+                    rows,
+                )
+                c.execute("COMMIT")
+            except Exception:
+                c.execute("ROLLBACK")
+                raise
+        with _connect(old) as o:
+            o.execute("DROP TABLE IF EXISTS ledger")
+        return len(rows)
+
     def spent_today(self) -> float:
         with self.connect() as c:
             r = c.execute(
@@ -387,7 +464,7 @@ class Store:
                 ),
             )
 
-    def ledger(self, days: int = 7) -> list[dict[str, Any]]:
+    def rows(self, days: int = 7) -> list[dict[str, Any]]:
         with self.connect() as c:
             return [
                 dict(r)
