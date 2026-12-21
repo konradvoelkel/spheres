@@ -50,7 +50,7 @@ maps and the colimit only); the other rows were not checked target by target:
 
 | Roadmap, section | Target | Ours |
 |---|---|---|
-| `GeneralizedCohomology` G2.5 (owner), used by `HomotopySpheres` 3A.4 | Freudenthal's theorem for `(k−1)`-connected pointed CW spaces | `Classical/Freudenthal.lean`, `FreudenthalEven.lean`, `Foundations/ConnectedMapHomology.lean`, `Foundations/ConnectedCW.lean` |
+| `GeneralizedCohomology` G2.5 (owner), used by `HomotopySpheres` 3A.4 | Freudenthal's theorem for `(k−1)`-connected pointed CW spaces | ours is the case of spheres only, through the connectivity of `Sⁿ → ΩSⁿ⁺¹`: `Classical/Freudenthal.lean`, `FreudenthalEven.lean`, `Foundations/ConnectedMapHomology.lean`, `Foundations/ConnectedCW.lean` |
 | `HomotopySpheres` 9.1, 9.4 | the first and second stable stems, `ℤ/2{η}` and `ℤ/2{η²}`; the compatible table of stems | `Classical/FirstStem.lean`, `SecondStem.lean`, `SecondStemValue.lean`, `HopfBundle.lean`, `HopfSplitting.lean` |
 | `HomotopySpheres` 3C, 4C | Hopf invariants, EHP; stable J | `Classical/FirstUnstable.lean`, `Groups/J*.lean` (to compare target by target) |
 | `AlgebraicTopology` 8.2 | the Kan/cubical comparison "with compatibility with boundary maps and basepoint change", the comparison in the right order of products | `ForTauCeti/AlgebraicTopology/KanComplex/*`, `Homotopy/SingularSetReverse.lean`, `HomotopyGroup/Reverse.lean` |
