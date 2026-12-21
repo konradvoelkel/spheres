@@ -196,3 +196,32 @@ def test_a_refused_request_is_explained_and_frees_its_booking(
 def test_error_states_read_as_sentences(state: str, word: str) -> None:
     hint = drafting.explain_state(state)
     assert (word in hint) if word else hint == ""
+
+
+# ---------- a contribution may add an efforts record (submission #1) ------------------------------
+EFFORT = """changes:
+  - action: add
+    collection: efforts
+    item:
+      id: test_cubical_effort
+      kind: formalization
+      title: A test formalization
+      system: cubical_agda
+      status: project_in_progress
+      what: Some statements.
+      where:
+        - url: https://example.org/repo
+      checked: {on: '2026-12-21', by: claude-opus-5-5}
+"""
+
+
+def test_a_contribution_adds_an_effort() -> None:
+    from atlas.contrib import apply
+    from atlas.loader import to_plain, yaml_rt
+    from conftest import SCHEMA, small_text
+
+    r = apply(small_text(), EFFORT, SCHEMA)
+    assert r.ok, r.errors
+    assert r.applied == [("add", "efforts", "test_cubical_effort")]
+    after = to_plain(yaml_rt().load(r.text))
+    assert after["efforts"][-1]["id"] == "test_cubical_effort"

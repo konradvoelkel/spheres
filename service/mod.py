@@ -59,6 +59,7 @@ COLLECTION_OF = (
     "references",
     "problems",
     "errata",
+    "efforts",
 )
 
 

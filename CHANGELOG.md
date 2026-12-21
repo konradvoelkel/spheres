@@ -10,6 +10,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   item, the items naming the same source or that item, their references, the atlas's other items and every other id, within
   150 000 estimated tokens; a test builds the prompt for every item and fails over the budget. The moderation page says in a
   sentence why a draft failed and what the draft saw; a request the API refuses outright no longer keeps $1.50 booked.
+- A contribution may add or replace an efforts record, so a suggested formalization can be accepted on `/mod/` like a value.
 
 ## 2026-12-21 — An interim plan while Tau Ceti builds its foundations; the Zulip post; the footer links the commit
 

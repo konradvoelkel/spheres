@@ -2828,7 +2828,8 @@ None of them combines expert endorsement votes with literature-level error track
   one transaction with the check; afterwards the real cost (list prices, cache and search included)
   replaces the booking. One call can cost more than its booking; the cap then blocks further calls
   that day, so the overrun is bounded by one call. `/mod/ledger` lists every call.
-- A **contribution** is `changes: [{action: add|replace, collection, item}]` (at most 20 changes;
+- A **contribution** is `changes: [{action: add|replace, collection, item}]` (the collections entries, families,
+  tables, rules, map rules, references, problems, errata and, since 2026-12-21, efforts; at most 20 changes;
   `scripts/atlas/contrib.py`, CLI `scripts/apply_contribution.py`). Applying inserts entries at their
   canonical position, reformats canonically and validates; **Validate** shows the findings and the
   diff of `data/atlas.yaml`; **accept** is refused while the validator reports an error.
