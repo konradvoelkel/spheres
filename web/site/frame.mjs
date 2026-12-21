@@ -291,10 +291,16 @@ function header(current) {
   );
 }
 
-const BUILD = `commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""}`;
+// The commit links to itself on GitHub once the repository is public (PUBLIC_REPO); a build with local changes
+// (`+dirty`) links to the repository, since no commit there holds what was built.
+const CLEAN = VERSION.endsWith("+dirty") ? "" : VERSION;
+const COMMIT = REPO
+  ? `<a class="commit" href="${esc(CLEAN ? `${REPO}/commit/${CLEAN}` : REPO)}">${esc(VERSION)}</a>`
+  : esc(VERSION);
+const BUILD = `commit ${COMMIT}${VDATE ? ` (${esc(VDATE)})` : ""}`;
 const FOOTER =
   "<footer>\n" +
-  `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span>${BUILD}</span>` +
+  `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span class="build">${BUILD}</span>` +
   '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
   'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
   '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +
