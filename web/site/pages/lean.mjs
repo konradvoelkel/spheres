@@ -181,29 +181,36 @@ const LEAN_SUB = subnav("Sections of this page", [
   ],
 ]);
 
-// Where cubical Agda is ahead (Konrad, 2026-12-10, to invite the Lean community). The counts were taken by hand on
-// 2026-12-10 over the classical unstable grid (n ≤ 35, stems −1..73): a cell counts for Lean when one of its integral
-// values rests only on statements the audit calls proved, for Agda when it also may rest on the two theorems below.
-// πₙ(Sⁿ) ≅ ℤ was a third theorem until it turned out to be on TauCeti (`classical_degree`, proved the same day).
-// Freudenthal's theorem left the list on 2026-12-17 (lean/AtlasOfSpheres/Theory/Classical/Freudenthal.lean); it adds no value by itself.
-// The paragraph is shown only while the theorem is not proved in Lean, so it cannot outlive its claim.
-const AGDA_AHEAD = ["serre_stem_1"];
-const AGDA_AHEAD_HTML = AGDA_AHEAD.some((id) => !kindOf(id)[1] || leanProved(id))
-  ? ""
-  : '<h3 id="agda-ahead">Where cubical Agda is ahead (as of 2026-12-17)</h3>\n' +
-    "<p>One theorem behind the classical table is formalized in cubical Agda and not yet in Lean: Brunerie's " +
-    "π₄(S³) ≅ ℤ/2 (<a " +
-    'href="#effort-cubical_pi4s3_brunerie"><code>Cubical/Homotopy/Group/Pi4S3/Summary.agda</code>' +
-    "</a>). On the classical table of this atlas (n ≤ 35, stems −1 to 73) cubical Agda reaches 178 values and Lean " +
-    "144; the 34 between them are π₄(S³), π₄(S²) (by the Hopf fibration), and the first stem π<sub>n+1</sub>(Sⁿ) ≅ " +
-    "ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal's theorem to π₄(S³). That theorem is in <a " +
-    'href="#effort-cubical_hopf_freudenthal_les">cubical Agda</a> (<code>Cubical/Homotopy/Freudenthal.agda</code>) ' +
-    "and, since 2026-12-17, proved in this project. (πₙ(Sⁿ) ≅ ℤ for every n, also in cubical Agda " +
-    "as <code>Cubical/Homotopy/Group/PinSn.agda</code>, is on TauCeti as the degree.) The Lean statement that is " +
-    "missing, still <code>sorry</code>: " +
-    AGDA_AHEAD.map((id) => leanLink(id)).join("; ") +
-    ". The Agda proofs are about the spheres of homotopy type theory; that these agree with the classical ones is " +
-    "a known theorem, not itself formalized.</p>";
+// Where cubical Agda is ahead (Konrad, 2026-12-10, to invite the Lean community). Until 2026-12-18 the paragraph named the
+// Cubical library's theorems behind the classical table that Lean lacked (πₙ(Sⁿ) ≅ ℤ, Freudenthal, Brunerie's
+// π₄(S³)), with counts taken by hand; it hid itself when the last of them, `serre_stem_1`, was proved here. It came back
+// on 2026-12-21 (Konrad) for a project outside the library, suggested by a reader (submission #1, read at a pinned
+// commit, its build not run): shown while its efforts record is in the data and Lean has fewer stable stems than it.
+const AGDA_PROJECT_ID = "cubical_synthetic_hopf_stable_stems";
+const AGDA_PROJECT_STEMS = 13; // the project's StableStems record: s ≤ 13 at the commit read
+const AGDA_PROJECT = IN_HOTT.find((ef) => ef.id === AGDA_PROJECT_ID);
+// the stable stems Lean has without a gap: k0, k1, … proved by the audit
+const LEAN_STEMS = (() => {
+  const proved = new Set(
+    (LEAN_BY.statements.toda_stable_stems || []).filter((s) => s.audit === "proved").map((s) => s.key),
+  );
+  let k = -1;
+  while (proved.has(`toda_stable_stems.k${k + 1}`)) k += 1;
+  return k;
+})();
+const AGDA_AHEAD_HTML =
+  !AGDA_PROJECT || LEAN_STEMS >= AGDA_PROJECT_STEMS
+    ? ""
+    : '<h3 id="agda-ahead">Where cubical Agda is ahead</h3>\n' +
+      "<p>The theorems of the Cubical library behind the classical table, πₙ(Sⁿ) ≅ ℤ, Freudenthal's suspension " +
+      `theorem and Brunerie's π₄(S³) ≅ ℤ/2, are proved in Lean now, Brunerie's last, for the statement ${leanLink("serre_stem_1")}. Beyond the ` +
+      `library, a project written by LLM agents, <a href="#effort-${AGDA_PROJECT_ID}">synthetic-hopf-and-bs3</a> ` +
+      "(2026), states in safe cubical Agda an explicit group isomorphism for every π<sub>n+s</sub>(Sⁿ) with " +
+      `s ≤ ${AGDA_PROJECT_STEMS} and every n, ℤ/504 in stem 11 among them, and gives a proof of each; its values ` +
+      `agree with this atlas. Lean has the stable stems through ${LEAN_STEMS}, in the table ` +
+      `${leanLink("toda_stable_stems")}. The atlas has not run the project's build and has read only part of ` +
+      "its files (the record says which). The Agda proofs are about the spheres of homotopy type theory; that " +
+      "these agree with the classical ones is a known theorem, not itself formalized.</p>";
 page("/lean/", {
   title: "Lean 4 formalization of homotopy groups of spheres: roadmap",
   description:

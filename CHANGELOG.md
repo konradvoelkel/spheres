@@ -11,6 +11,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   150 000 estimated tokens; a test builds the prompt for every item and fails over the budget. The moderation page says in a
   sentence why a draft failed and what the draft saw; a request the API refuses outright no longer keeps $1.50 booked.
 - A contribution may add or replace an efforts record, so a suggested formalization can be accepted on `/mod/` like a value.
+- `/lean/`: "Where cubical Agda is ahead" comes back (Konrad) once the efforts record of a reader's suggestion is in: a project
+  written by LLM agents states every πₙ₊ₛ(Sⁿ) with s ≤ 13 in safe cubical Agda; Lean has the stable stems through 2 (counted
+  from the audit). The library's theorems that the paragraph named until 2026-12-18 are all proved in Lean.
 
 ## 2026-12-21 — An interim plan while Tau Ceti builds its foundations; the Zulip post; the footer links the commit
 
