@@ -1,6 +1,6 @@
 # Bringing the Lean work to TauCeti: plan
 
-**Status (2026-12-21): agreed, then revised by what the Zulip channel says (§7, proposed).** Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
+**Status (2026-12-21): agreed, then revised by what the Zulip channel says; the revision (§7.3) adopted by Konrad the same day.** Where §3–§5 and §7.3 differ, §7.3 holds: no `Roadmap: none` pull requests, no roadmaps D Part I, E, A, B of our own; roadmap C first. Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
 the state of each decision is in §6. Nothing has been opened, claimed or posted outside this repository; each step outside it
 (the Zulip message, a pull request, an Intention issue, a roadmap filed upstream) still needs Konrad's word, each time. TauCeti's rules, and where our files fall in broad terms, are in `lean-upstream.md`
 ("How TauCeti takes work"). This note is the plan of work. It rests on two local reports of 2026-12-21, kept in the session
@@ -178,11 +178,11 @@ R.) What that settles and what stays open:
    lanes prepare T1–T8 on branches of this repository; opening any of them waits for Konrad's word, each time.
 4. The first roadmap: C (Milnor–Witt K-theory), as proposed, or B. **Decided: C**, drafted here; filing it upstream is Konrad's.
 5. Whether the atlas's own foundations move toward model structures and symmetric spectra, or stay as frames with the
-   comparison as a theorem. **Open.**
+   comparison as a theorem. **Decided (2026-12-21, with §7.3, item 6)**: the frames stay; no new general foundations here beyond what the atlas's statements need; the statements move onto Tau Ceti's definitions as they land.
 6. A mathematician to ask as reviewer of the motivic and equivariant roadmaps. **Open.**
 7. How many sessions to spend per wave. **Open**; until then each wave stops at its first pause point.
 
-## 7. What the Zulip channel says, and what follows (read 2026-12-21; proposed)
+## 7. What the Zulip channel says, and what follows (read 2026-12-21; §7.3 adopted)
 
 Read on 2026-12-21: the "Tau Ceti" channel, topics "Getting started: roadmaps" (245 messages, 2026-06-16 to 2026-12-21) and
 "Special Orthogonal Groups" (13 messages, 2026-12-16/17), through Zulip's public view. Message numbers below count from the
@@ -233,7 +233,7 @@ more general definition first" (#4). For roadmap C: GW in characteristic 2 is ex
 look at. The draft's choice (symmetric *bilinear* forms, as Morel uses) has to be stated and justified up front, with its
 owner settled. Our T7 is about the topological `SO(n)` over ℝ and is not affected.
 
-### 7.3 What follows (proposed)
+### 7.3 What follows (adopted by Konrad, 2026-12-21: "Adopt §7.3")
 
 1. **Track R is the route; Track T as planned is not.**
    - T2 and T3 wait. If they are wanted, the way in is a small roadmap pull request that names them as targets in
