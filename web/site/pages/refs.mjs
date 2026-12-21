@@ -36,11 +36,12 @@ const refCite = (r) =>
 
 const unseenSection = !UNSEEN.length
   ? ""
-  : // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
-    '<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>' +
+  : // The poster is a joke with a real request behind it (Konrad, 2026-12-07). The section, poster first, is the anchor,
+    // so a link to #not-seen shows the poster whole; it stands above the long list, where it is seen.
+    '<section id="not-seen"><div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>' +
     '<p class="wanted-sub">Dead or alive, preferably as a PDF</p>' +
     '<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>' +
-    `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
+    `<h2>Sources not yet seen (${UNSEEN.length})</h2>` +
     '<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not ' +
     "found a copy. " +
     "If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited " +
@@ -59,7 +60,7 @@ const unseenSection = !UNSEEN.length
         (r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet.") +
         "</span></li>",
     ).join("") +
-    "</ol>";
+    "</ol></section>";
 /** The page of what cites a reference: a note (note:<id>), a problem or an item. */
 const citingUrl = (id) =>
   id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
@@ -111,16 +112,13 @@ page("/refs/", {
     `<p>The atlases cite ${fmtN(B.references.length)} works. In collecting them, Claude went through ` +
     `${fmtN(LIT_NUMBERS.considered)} research papers, sorted them by title and abstract and read ` +
     `${fmtN(LIT_NUMBERS.read)} of them in full (counts as of ${esc(LIT_NUMBERS.as_of)}).</p>` +
-    (UNSEEN.length
-      ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
-        "the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>"
-      : "") +
+    unseenSection +
+    `<h2>The works cited (${fmtN(B.references.length)})</h2>` +
     '<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ' +
     "first</button> " +
     '<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ' +
     'data-sort="uses" aria-pressed="false">most cited</button></p>' +
     `${foldAll}<ol id="reflist">` +
     refsNewest.map(refLine).join("") +
-    "</ol>" +
-    unseenSection,
+    "</ol>",
 });

@@ -1115,12 +1115,23 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   expect((await col("uses")).map(Number)).toEqual(uses); // the order survives a reload
   await page.getByRole("button", { name: "newest first" }).click();
   await expect(page).toHaveURL(/\/refs\/$/);
-  // works nobody here has a copy of: a link at the top and a badge in the list lead to the call for help below it
-  const jump = page.locator("#unseen-jump a");
-  await expect(jump).toHaveText(`Sources not yet seen (${await page.locator("ol.unseen > li").count()})`);
-  await jump.click();
-  await expect(page).toHaveURL(/#not-seen$/);
-  await expect(page.locator(".wanted")).toContainText("Wanted");
+  // works nobody here has a copy of: the call for help stands above the list, poster first, and a badge in the list
+  // leads back to it; a link to #not-seen shows the poster whole
+  await expect(page.locator("#not-seen > .wanted")).toContainText("Wanted");
+  await expect(page.locator("#not-seen h2")).toHaveText(
+    `Sources not yet seen (${await page.locator("ol.unseen > li").count()})`,
+  );
+  expect(
+    await page.evaluate(() => {
+      const a = document.getElementById("not-seen"),
+        b = document.getElementById("reflist");
+      return !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }),
+  ).toBe(true);
+  await page.goto("/refs/#not-seen");
+  const top = await page.locator("#not-seen > .wanted").evaluate((e) => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  await page.goto("/refs/");
   await page.locator('details.row:has(> [id="ref-Oda1979"]) > summary').click();
   const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
   await badge.click();
@@ -2481,4 +2492,35 @@ test("the exceptional groups: rows headed by the groups' names, tables laid out 
   await expect(rows).toHaveText(["G₂", "F₄"]);
   await page.goto("/so/t/kachi_mukai_2000_so/");
   await expect(rows.first()).toHaveText("SO(10)");
+});
+
+test("a copied formula pastes as TeX, without the vote buttons; the drawer leads down to its notes", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/t/toda_stable_stems/");
+  const copied = await page.evaluate(() => {
+    const row = document.getElementById("cell-_.3");
+    const votes = row.querySelector(".votes");
+    if (votes) votes.textContent = "✓ confirm 0 ⚑ doubt 0";
+    const range = document.createRange();
+    range.selectNode(row);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    const dt = new DataTransfer();
+    document.dispatchEvent(new ClipboardEvent("copy", { clipboardData: dt, bubbles: true, cancelable: true }));
+    return dt.getData("text/plain");
+  });
+  expect(copied).toContain("$\\mathbb{Z}/24$");
+  expect(copied).not.toContain("confirm");
+  await page.goto("/classical-stable/#cell=_.3");
+  const d = page.locator("#drawer");
+  const jump = d.locator("dd a", { hasText: /notes? below ↓$/ });
+  await expect(jump).toContainText("Why this number?");
+  await jump.click();
+  await expect(page).toHaveURL(/#cell=_\.3$/); // the address keeps the cell
+  await expect(d.locator(".notes-by")).toHaveText("Notes written by Claude from the cited passages.");
+  await expect(d.locator(".notes-by")).toBeInViewport();
+  expect(w.errors).toEqual([]);
 });

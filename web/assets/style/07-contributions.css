@@ -29,7 +29,9 @@ a.button {
 a.button:hover {
   background: color-mix(in oklab, var(--brand) 10%, transparent);
 }
+/* not selected with the row around them, so a copied row has no "✓ confirm 0 ⚑ doubt 0" (download.js also drops them) */
 .votes {
+  user-select: none;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.3rem;

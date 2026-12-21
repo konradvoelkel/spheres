@@ -33,6 +33,12 @@ const BASE_BUTTON = {
   integral: "spaces",
   C2: "C₂-spaces",
   l_adic: "ℓ-complete",
+  // long labels beside "ℂ" made the row wrap (UX review 2026-12-07); the full label is the button's tooltip
+  p_adic_field: "p-adic",
+  char2_field: "char 2",
+  Spec_Z_p: "Spec ℤ₍ₚ₎",
+  two_primary: "2-primary",
+  three_primary: "3-primary",
 };
 const levelOrder = (a) =>
   a.levels.includes("sections") ? ["sections", ...a.levels.filter((l) => l !== "sections")] : a.levels;

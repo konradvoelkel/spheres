@@ -245,5 +245,6 @@ Konrad's word.
 - B3, S3 part two and the small duplicates;
 - W3, the Ext pages and the bound;
 - W5–W7, the spectra atlases;
-- C3, the page on our `C₂` material for Fabio Neugebauer;
-- the Ravenel 8.10 erratum.
+- C3, the page on our `C₂` material for Fabio Neugebauer.
+
+(The Ravenel 8.10 erratum is entered: `ravenel_1984_8_10_exponent_j`, 2026-12-21, as a misprint.)

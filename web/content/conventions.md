@@ -135,3 +135,17 @@ The buttons above each grid stand where the maps put the atlases: the theories f
 | · | nothing here, but a map from another atlas lands on this cell |
 | hatched | nothing catalogued (click for details) |
 | frame | the selected cell; the atlas buttons open the corresponding cell |
+
+## Addresses of cells
+
+A cell has an address of its own: the page of its atlas with `#cell=` and the cell's indices. First come the indices of the sphere (or of the group, on the pages of the groups), joined by dots, then `_`, then the indices of the homotopy group, joined by dots; each part keeps the order of its indices in the atlas. A stable atlas has no sphere, so its addresses start with `_`. The drawer lists the same indices in another order, the group's first: "i = 14, n = 6" is the cell `6_14`.
+
+| group | address |
+|---|---|
+| $\pi_{14}(S^6)$ | `/classical-unstable/#cell=6_14` |
+| $\pi^s_{19}$ | `/classical-stable/#cell=_.19` |
+| $\pi_{6,4}(S^{3,2})$ | `/motivic-unstable/#cell=3.2_6.4` |
+| $\pi_{6,4}(\mathbb{1})$, stem $6$ and weight $4$ | `/motivic-stable/#cell=_.6.4` |
+| $\pi_{1}(\operatorname{SO}(2))$ | `/so/#cell=2_1` |
+
+A base other than the one the atlas opens on goes before the `#`, as `?base=` with the base's identifier, for instance `/motivic-stable/?base=R#cell=_.0.0`. "Cite this cell" in the drawer gives the full address.

@@ -207,30 +207,21 @@ Display (correctness first):
   higher Adams weight the vanishing for $n\leq0$ is Beilinson–Soulé, a conjecture over general fields.
 
 Finding one's way:
-- [ ] Drawer: "Why this number: N notes ↓" under Source (the notes start about 2,270 px down); carry the line "Written
-  by Claude from the cited passages" into the drawer's notes.
 - [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
   Hopf fibration, or the stem-k diagonal of the grid).
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/`: a "Known parts" column (2-complete, rational) beside each open cell (the tables are split into one page
   per atlas since 2026-12-07).
-- [ ] `/refs/`: "Sources not yet seen" links the heading under the poster, so the poster is cut off above; put the
-  anchor on the poster, and the poster nearer the top (it comes after 174 references).
-- [ ] Base buttons with long labels ("p-adic field F (finite over Qₚ)", "field k of characteristic 2", "Spec ℤ₍ₚ₎, p>5
-  prime" beside "char 0", "ℂ"): short labels, the long form as tooltip.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
   cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
-- [ ] The cell hash is `n_i` while the drawer says "i = 14, n = 6": document it in Conventions or accept `i,n`.
 
 Citing and data (LMFDB, Belmans):
-- [ ] Copy and print: KaTeX copy-tex (pasted values are TeX), CSV/LaTeX of a grid, table pages in Toda's n×k layout;
-  copying table rows takes the vote buttons along ("✓ confirm 0 ⚑ doubt 0").
+- [ ] Copy and print: CSV/LaTeX of a grid, table pages in Toda's n×k layout (copied formulas paste as TeX since
+  2026-12-21).
 - [ ] `/data/classical-*-cells.json` files classical values under `"level": "sections"` (the pages no longer say so);
   rename only with a note in the data's changelog, since readers of the JSON may rely on it.
-- [ ] About credits the classical stable table to Hatcher alone, though it is checked cell by cell against Toda
-  pp. 186–189 (`/classical-stable/t/toda_stable_stems/`).
 
 Lean and AI provers:
 - [ ] The stable J-homomorphism $\pi_i(\operatorname{SO})\to\pi^s_i$ in Lean (the two rules `j_so_injective`, `j_so_surjective`): the map out of

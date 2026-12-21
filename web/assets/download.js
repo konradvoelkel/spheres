@@ -82,3 +82,42 @@ if (spots.length) {
   );
   mark();
 }
+
+// Every page: a copied formula pastes as its TeX source between dollar signs (UX review 2026-12-07, LMFDB), as
+// KaTeX's copy-tex extension does. A formula written as plain HTML carries its source in data-tex; one typeset by
+// KaTeX in its MathML annotation. A selection that starts or ends inside a formula takes the whole formula.
+function texOf(k) {
+  if (k.dataset.tex != null) return k.dataset.tex;
+  const a = k.querySelector("annotation");
+  return a ? a.textContent : null;
+}
+addEventListener("copy", (event) => {
+  const sel = getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount || !event.clipboardData) return;
+  const range = sel.getRangeAt(0);
+  const outer = (n) => (n instanceof Element ? n : n.parentElement)?.closest(".katex-display, .katex");
+  const s = outer(range.startContainer);
+  const e = outer(range.endContainer);
+  if (s) range.setStartBefore(s);
+  if (e) range.setEndAfter(e);
+  const frag = range.cloneContents();
+  // the vote buttons of a row ("✓ confirm 0 ⚑ doubt 0") are not part of what is copied (UX review 2026-12-07)
+  if (!frag.querySelector(".katex, .votes")) return;
+  for (const v of frag.querySelectorAll(".votes")) v.remove();
+  for (const k of frag.querySelectorAll(".katex-display, .katex")) {
+    if (!frag.contains(k)) continue; // the formula inside a display, already replaced with it
+    const display = k.classList.contains("katex-display");
+    const src = texOf(display ? k.querySelector(".katex") || k : k);
+    if (src == null) continue;
+    k.replaceWith(display ? "$$" + src + "$$" : "$" + src + "$");
+  }
+  // laid out off screen, so that innerText keeps the tabs and line breaks of a copied table, as the browser's own copy
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;left:-99999px;top:0";
+  box.append(frag);
+  document.body.append(box);
+  event.clipboardData.setData("text/plain", box.innerText);
+  event.clipboardData.setData("text/html", box.innerHTML);
+  box.remove();
+  event.preventDefault();
+});

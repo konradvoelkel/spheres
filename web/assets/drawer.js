@@ -18,11 +18,16 @@ const verifiedBy = (D, v) => v.vf.replace("_", " ") + (D.items[v.i]?.vb ? " by C
 export function drawerBody(view, c, v, filled) {
   const { D, st } = view;
   const facts = new Facts();
+  const notes = noteParts(c);
+  const jump = notesJump(notes);
   facts.row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
   facts.row("On one page", groupPageLink(D, c));
-  if (v) valueRows(view, facts, v);
-  else if (filled) filledRows(view, facts, filled);
-  else facts.row("Value", "nothing catalogued in this atlas yet");
+  if (v) valueRows(view, facts, v, jump);
+  else {
+    if (filled) filledRows(view, facts, filled);
+    else facts.row("Value", "nothing catalogued in this atlas yet");
+    facts.row("Notes", jump);
+  }
   // Constraints without a value, for the base shown: exponent rules (SPEC §2.4.1), exact sequences (§13.33).
   for (const [rule, text, status, bases] of c.x || [])
     if (bases.includes(st.base))
@@ -43,7 +48,7 @@ export function drawerBody(view, c, v, filled) {
     WRITE ? actions(view, c, v) : null,
     ...linkSections(view, c),
     ...(v ? itemParts(D, v) : []),
-    ...noteParts(c),
+    ...notes,
     ...dissentParts(c),
     citeCell(D, c, st),
   ].filter(Boolean);
@@ -73,7 +78,21 @@ function groupPageLink(D, c) {
     : el("a", { href: url }, "this stem on a page of its own →");
 }
 
-function valueRows(view, facts, v) {
+/** The notes start far below the value (about 2,270 px on stem 3; UX review 2026-12-07): a row under Source leads to
+ *  them. A link, not an anchor: the address of the page holds the cell (#cell=). */
+function notesJump(notes) {
+  const n = notes.filter((x) => x instanceof DocumentFragment).length;
+  if (!n) return null;
+  const why = notes.some((x) => x.textContent === NOTE_HEADINGS.numerology) ? "Why this number? " : "";
+  const a = el("a", { href: "#" }, `${why}${n === 1 ? "one note" : `${n} notes`} below ↓`);
+  a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    notes[0].scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  return a;
+}
+
+function valueRows(view, facts, v, notesJump) {
   const { D, st } = view;
   // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)
   const partial = st.coef === "Z" && !!v.lz;
@@ -99,6 +118,7 @@ function valueRows(view, facts, v) {
   // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
   facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
   facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
+  facts.row("Notes", notesJump);
   if (v.note) facts.row("How", v.note);
   facts.row("Lean", ...leanWords(D, v));
   if (v.ct) facts.html("Sources of this cell", v.ct);
@@ -279,7 +299,7 @@ function noteParts(c) {
   const notes = [...(c.n || []).map((id) => [id, false]), ...(c.vn || []).map((id) => [id, true])]
     .map(([id, viaSuspension]) => [template(`note-${id}`), viaSuspension])
     .filter(([tpl]) => tpl);
-  return Object.entries(NOTE_HEADINGS).flatMap(([kind, heading]) => {
+  const parts = Object.entries(NOTE_HEADINGS).flatMap(([kind, heading]) => {
     const copies = notes
       .filter(([tpl]) => tpl.dataset.kind === kind)
       .map(([tpl, viaSuspension]) => {
@@ -289,6 +309,8 @@ function noteParts(c) {
       });
     return copies.length ? [el("h3", null, heading), ...copies] : [];
   });
+  // who wrote them, as on /notes/ (UX review 2026-12-07)
+  return parts.length ? [el("p", "legend notes-by", "Notes written by Claude from the cited passages."), ...parts] : [];
 }
 
 /** Dissent about this cell (SPEC §13.14, the errata collection): one line each, linked to /dissent/. */

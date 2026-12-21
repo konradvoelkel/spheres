@@ -37,6 +37,8 @@ export function allowBreaks(src) {
   return out;
 }
 
+const texAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
 /** Render LaTeX with KaTeX in strict mode; any error fails the build with its context. */
 export function tex(src, display = false, where = "") {
   const key = (display ? "D" : "I") + src;
@@ -58,7 +60,9 @@ export function tex(src, display = false, where = "") {
   // KaTeX's own reading of it (its MathML); otherwise KaTeX's markup.
   const plain = display ? null : plainTex(src, MACROS);
   if (plain && plain.shape === compareShape(html)) {
-    html = plain.html;
+    // the source rides along, so that a copied formula pastes as TeX (download.js), as KaTeX's own markup does from
+    // its MathML annotation
+    html = plain.html.replace('<span class="katex ktx">', `<span class="katex ktx" data-tex="${texAttr(src)}">`);
     stats.plain++;
   } else {
     if (plain) stats.mismatch.push(src);

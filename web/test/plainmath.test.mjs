@@ -102,7 +102,7 @@ test("plainmath: the italic correction is KaTeX's own", () => {
 });
 
 test("md.tex: simple inline formulas are plain HTML, display formulas and the rest KaTeX", () => {
-  assert.match(tex("\\mathbb{Z}/2"), /^<span class="katex ktx">/);
+  assert.match(tex("\\mathbb{Z}/2"), /^<span class="katex ktx" data-tex="\\mathbb\{Z\}\/2">/);
   assert.match(tex("\\mathbb{Z}/2", true), /katex-display/);
   assert.match(tex("\\frac{1}{2}"), /katex-mathml/);
 });

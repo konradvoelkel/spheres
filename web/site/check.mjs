@@ -31,10 +31,11 @@ const idsOf = (f) =>
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const html = readFileSync(f, "utf8");
   if (/__[A-Z_]+__|\{\{\w+\}\}/.test(html)) problems.push(`${relative(OUT, f)}: unfilled placeholder`);
-  // TeX sources in KaTeX annotations may contain "a<p" (escaped as a&lt;p): not a tag shown as text
+  // TeX sources in KaTeX annotations and in the data-tex of plain formulas may contain "a<p" (escaped as a&lt;p): not
+  // a tag shown as text
   if (
     /&lt;\/?(br|p|a|em|strong|code|div|span|ul|li)\b/.test(
-      html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, ""),
+      html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, "").replace(/ data-tex="[^"]*"/g, ""),
     )
   )
     problems.push(`${relative(OUT, f)}: escaped HTML tag visible as text`);

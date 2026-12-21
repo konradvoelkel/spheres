@@ -13,6 +13,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   Tau Ceti will replace pauses, and the five Lean lanes are archived. Outside Lean, W2 leads. Milestone I1 is six sessions; between I1 and
   I2 the docstrings move to Verso, as mathlib's did on 2026-12-18. Four items are postponed indefinitely (`TODO.md`, last section).
 - The footer's commit links to that commit on GitHub (to the repository for a build with local changes).
+- Copied formulas paste as their TeX source (`$\mathbb{Z}/24$`), from tables, the drawer and every page, and copied
+  rows leave the vote buttons behind. The plain-HTML formulas carry their source in `data-tex` (the largest page grows
+  from 1.48 to 1.58 MB). The drawer leads from its value down to the cell's notes and says who wrote them;
+  `/refs/` puts the call for the sources not yet seen above the list; the Conventions page explains the addresses of
+  cells. Dissent: Ravenel 1984, Theorem 8.10 leaves its exponent undefined (a misprint for $k+1$, after Bousfield).
 
 ## 2026-12-21 — TauCeti: the way in decided (§7.3); roadmap C drafted; more modules; a five-minute check
 
