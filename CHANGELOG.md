@@ -3,6 +3,17 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-22 — $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$ and the degree-1 Hurewicz map
+
+- Found by a catch-up of the leads for 2026-12-07 to 12-21 and read at the locators: two preprints of December 2026 prove
+  that the degree-1 motivic Hurewicz map is an epimorphism over every perfect field (Wittich, arXiv 2612.22232; Du,
+  arXiv 2612.24342). The Dissent entry `morel_remark_5_42_degree_one_hurewicz` is resolved, and the contractions of the
+  fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$ again carry the bound onto $\KMW_{i-b}$.
+- Morel's question (Remark 5.42) answered outside characteristic 2 by Du (arXiv 2612.28733): for $i\geq3$ the sheaf is
+  non-abelian, of class 2 for even and 3 for odd $i$, with abelianization $\KMW_i$ (families `pi1_s1_gm_even`,
+  `pi1_s1_gm_odd`). Characteristic 2 stays open. $\pi_2(\mathrm{SL}_2)$ gets its exact kernel $\KMW_4/6h\KMW_4$ and a
+  nonsplit extension (Du, Theorem C).
+
 ## 2026-12-21 — The daily leads run on the server
 
 - Stage A of the leads pipeline (`research/leads-pipeline.md`) is live: every day at 05:20 UTC `scripts/find_leads.py`

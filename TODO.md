@@ -199,6 +199,11 @@ the atlas, not an item here.
 - [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
   spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
   January 2027.
+- [ ] Du 2026 (arXiv 2612.28733), the rest after `pi1_s1_gm_even`/`pi1_s1_gm_odd` and the kernel of $\pi_2(\mathrm{SL}_2)$ (in
+  since 2026-12-22): Theorem C for $m\geq1$ (the contractions $\pi_{2+m,m}(\mathrm{SL}_2)$), Corollaries 4.2 and 4.3 and
+  Theorems 5.13 and 5.14 (the contractions $\pi_{1+m,m}(S^{i+1,i})$, a family in $i$ and $m$), Theorem 7.1 (the summands
+  $\mathbf{k}_{i+2}(3)$, $\mathbf{k}_{2i+2}(3)$ of $\pi_2(S^{i+1,i})$). The campaign's findings file has them as drafts; read
+  each at its locator first. Characteristic 2 stays open (`pi1_s1_gm_open`).
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives

@@ -1276,6 +1276,13 @@ vocabularies:
       latex: \mathbf{F}^{\mathbb{A}^1}(#0)
       role: sheaf
       description: Morel's free strongly $\mathbb{A}^1$-invariant sheaf of groups $\mathbf{F}^{\mathbb{A}^1}(n)$ (not abelian).
+    - id: Pdu
+      plain: P_#0
+      latex: \mathbf{P}_{#0}
+      role: sheaf
+      description: >-
+        Du's sheaf $\mathbf{P}_n=\pi^{\mathbb{A}^1}_1(S^{n+1,n})$, the free strongly $\mathbb{A}^1$-invariant sheaf of groups on
+        $\mathbb{G}_m^{\wedge n}$ (not abelian for $n\geq3$; Du 2026, arXiv 2612.28733).
     - id: GWtilde
       plain: GW~(k)
       latex: \widetilde{\mathrm{GW}}(k)
@@ -4379,6 +4386,33 @@ references:
     note: >-
       Read as arXiv v1 (20 Jul 2026) on the page images of pp. 1–3, 9 and 11: the introduction on the degree-1
       $\mathbb{A}^1$-Hurewicz map, Example 3.14 and Remark 4.1.
+  - id: Wittich2026Hurewicz
+    type: preprint
+    authors: [Thor Wittich]
+    title: The motivic Hurewicz map is finally epic
+    year: 2026
+    arxiv: '2612.22232'
+    note: >-
+      Read as arXiv v1 (14 Dec 2026), four pages, on the text layer: the Theorem of the introduction (p. 1), the standing
+      assumption of a perfect base field (p. 2), Theorem 2.3 (p. 3) and Corollary 2.4 (p. 4).
+  - id: Du2026Hurewicz
+    type: preprint
+    authors: [Peng Du]
+    title: The motivic Hurewicz map and mixed Milnor symbols
+    year: 2026
+    arxiv: '2612.24342'
+    note: >-
+      Read as arXiv v1 (15 Dec 2026) on the text layer: the abstract and introduction (pp. 1–2) and Theorem 3.5 (p. 7).
+  - id: Du2026SheavesSimplicialDimensionOne
+    type: preprint
+    authors: [Peng Du]
+    title: Unstable homotopy sheaves of motivic spheres of simplicial dimension one
+    year: 2026
+    arxiv: '2612.28733'
+    note: >-
+      Read as arXiv v1 (17 Dec 2026) on the page images of pp. 1–3: the standing assumption (a perfect field of
+      characteristic $\neq2$), Theorems A, B and C. A single-author preprint, not refereed; its section on methods says
+      ChatGPT was used for arguments and drafting. Sections 3–8 (the proofs) were not read.
   - id: LinWangXu2024Machine
     type: preprint
     authors:
@@ -7637,7 +7671,7 @@ families:
     added: 2026-12-04
   - id: pi1_s1_gm_open
     atlas: motivic_unstable
-    title: The fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$
+    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$, in characteristic $2$
     params: [i]
     where: i >= 3
     target: {p: 1 + i, q: i}
@@ -7651,15 +7685,17 @@ families:
     statement: >-
       Morel derives from his Hurewicz theorem a canonical epimorphism
       $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$; it is an isomorphism for
-      $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know the sheaf for $i>2$.
-      Wendt and Wittich (2026) note that the degree-1 $\mathbb{A}^1$-Hurewicz map is not fully understood: that it is an
-      epimorphism in general, and its kernel, are expected but not established (erratum
-      `morel_remark_5_42_degree_one_hurewicz`). By personal communication, Jean Fasel (2026-12-10), it is not known
-      whether the map onto $\KMW_i$ is an epimorphism for $i\geq3$. No later computation for $i>2$ was found.
+      $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know the sheaf for $i>2$. The
+      epimorphism is proved over every perfect field (Wittich 2026, Corollary 2.4; Du 2026, Theorem 3.5; erratum
+      `morel_remark_5_42_degree_one_hurewicz`). Outside characteristic $2$ the sheaf is computed by Du (2026):
+      non-abelian of class $2$ for even $i$ and $3$ for odd $i$ (`pi1_s1_gm_even`, `pi1_s1_gm_odd`). Over a perfect field
+      of characteristic $2$ it is still unknown.
     techniques:
       - {id: a1_hurewicz, role: contributory}
     citations:
       - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: '"We don’t know π_1(S^1 ∧ (G_m)^{∧i}) for i > 2."'}
+      - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', note: 'the Hurewicz map onto K^MW_i is an epimorphism over every perfect field'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'p. 1 and §2 (v1)', note: 'Theorems A and B assume a perfect field of characteristic ≠ 2'}
       - {ref: WendtWittich2026, locator: 'Remark 4.1, p. 11 (v1)', note: 'the state of the degree-1 Hurewicz map as of 2026'}
       - {ref: FaselPersonalCommunication2026, locator: fourth point, note: 'whether the map onto K^MW_i is an epimorphism for i ≥ 3 is not known'}
     verification:
@@ -7672,8 +7708,95 @@ families:
         Searched again on 2026-12-08 (TODO item D14; queries in docs/VERIFICATION.md): Asok–Wickelgren–Williams 2017
         (arXiv 1507.05152v2, the cached text) states nothing on $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$;
         Asok–Bachmann–Elmanto–Hopkins 2025 use only the simplicial $S^2$ case ($\pi_1(BS^1\wedge\mathbb{G}_m^{\wedge i})$,
-        Corollary 6.8); no later paper found.
+        Corollary 6.8); no later paper found. On 2026-12-22, after the leads catch-up of 2026-12-21: Wittich 2026 and
+        Du 2026 (two papers) read (docs/VERIFICATION.md); outside characteristic $2$ the sheaf is now entered.
     added: '2026-12-04'
+  - id: pi1_s1_gm_even
+    atlas: motivic_unstable
+    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, even $i\geq4$
+    params: [i]
+    where: i >= 4 and i % 2 == 0
+    target: {p: 1 + i, q: i}
+    source: {a: 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbf{P}_{@{i}}
+      plain: P_@{i}
+      extension: {sub: '\gamma_2\mathbf{P}_{@{i}}', quotient: '\KMW_{@{i}}', central: true, split: 'no', note: 'class 2: the commutator subgroup is central, of exponent 2, and the group is non-abelian (Du 2026, Theorem A)'}
+    statement: >-
+      Over a perfect field of characteristic $\neq2$, for even $i\geq4$, the sheaf
+      $\mathbf{P}_i=\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ is non-abelian of nilpotence class $2$. Its
+      abelianization is $\KMW_i$, by the Hurewicz map. The commutator induces an isomorphism
+      $\KMW_{2i}/\big((1+\varepsilon^i)\KMW_{2i}+\rho^{i-2}\KMW_{i+2}\big)\cong\gamma_2\mathbf{P}_i$, with $\rho=[-1]$ and
+      $\varepsilon=-\langle-1\rangle$, and the commutator subgroup has exponent $2$. So
+      $1\to\gamma_2\mathbf{P}_i\to\mathbf{P}_i\to\KMW_i\to1$ is a central extension that does not split. Du also gives a
+      presentation: $\mathbf{P}_i$ is $\mathcal{S}(N_i)$ for the free nilpotent group sheaf $N_i$ of class $\leq3$ on
+      $\mathbb{G}_m^{\wedge i}$ subject to the symbol relations of $\KMW_2$, and $N_i\to\mathbf{P}_i$ is an isomorphism of
+      sheaves when $k$ is infinite.
+    sketch: >-
+      The extension does not split because a split central extension of an abelian group by an abelian group is
+      abelian; that step is the atlas's.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem A (v1, p. 2)', note: 'non-abelian for r ≥ 3; the commutator quotient; class 2 and commutator exponent 2 in even weight'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem B (v1, p. 2)', note: 'the presentation; (P_r)^ab ≅ K^MW_r by the Hurewicz map'}
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'the question for i > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
+        (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
+        arguments and drafting.
+    added: '2026-12-22'
+  - id: pi1_s1_gm_odd
+    atlas: motivic_unstable
+    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, odd $i\geq3$
+    params: [i]
+    where: i >= 3 and i % 2 == 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbf{P}_{@{i}}
+      plain: P_@{i}
+      extension: {sub: '\gamma_2\mathbf{P}_{@{i}}', quotient: '\KMW_{@{i}}', central: false, split: 'no', note: 'class 3, with $\gamma_3\mathbf{P}_i\cong\KM_{3i}/3$ (Du 2026, Theorem A)'}
+    statement: >-
+      Over a perfect field of characteristic $\neq2$, for odd $i\geq3$, the sheaf
+      $\mathbf{P}_i=\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ is non-abelian of nilpotence class $3$, with
+      commutators of infinite order over function fields. Its abelianization is $\KMW_i$, by the Hurewicz map; the
+      commutator induces
+      $\KMW_{2i}/\big((1+\varepsilon^i)\KMW_{2i}+\rho^{i-2}\KMW_{i+2}\big)\cong\gamma_2\mathbf{P}_i/\gamma_3\mathbf{P}_i$
+      ($\rho=[-1]$, $\varepsilon=-\langle-1\rangle$), and the triple commutator gives $\KM_{3i}/3\cong\gamma_3\mathbf{P}_i$.
+      Already $\pi^{\mathbb{A}^1}_1(S^{4,3})$ has class $3$. Du's presentation $\mathcal{S}(N_i)\cong\mathbf{P}_i$ holds as for
+      even $i$ (`pi1_s1_gm_even`).
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem A (v1, p. 2)', note: 'class 3 in odd weight, commutators of infinite order, γ_3 P_r ≅ K^M_{3r}/3'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem B (v1, p. 2)', note: 'the presentation; (P_r)^ab ≅ K^MW_r by the Hurewicz map'}
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'the question for i > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
+        (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
+        arguments and drafting.
+    added: '2026-12-22'
   - id: abh_first_stem_punctured
     atlas: motivic_unstable
     title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
@@ -9199,14 +9322,18 @@ families:
     group_kind: group
     regime: unstable
     status: open_unknown
-    value: {latex: '?', plain: '?'}
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{@{i-b}}'], note: 'the b-fold contraction of the Hurewicz epimorphism onto $\KMW_i$; $\KMW_{i-b}=\W$ for $b>i$'}
     statement: >-
-      For $i\geq3$ Morel states, from the Hurewicz theorem, an epimorphism
-      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$ and writes that he does not know the
-      sheaf (`pi1_s1_gm_open`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant sheaves of groups,
-      so if that epimorphism holds, $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for
-      every $b\geq1$. Whether it holds for $i\geq3$ is not known, by personal communication, Jean Fasel (2026-12-10;
-      erratum `morel_remark_5_42_degree_one_hurewicz`), so the atlas records no bound.
+      For $i\geq3$ the Hurewicz map $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$ is an epimorphism over
+      every perfect field (Wittich 2026, Corollary 2.4; Du 2026, Theorem 3.5; erratum
+      `morel_remark_5_42_degree_one_hurewicz`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant
+      sheaves of groups, so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every
+      $b\geq1$. The contractions themselves are not entered: Du (2026) states in his introduction (p. 2) that for
+      $0<m<i-2$ the contraction is abelian exactly when $\{-1\}^m=0$ in Milnor K-theory (modulo $2$ for even $i$) and that
+      higher contractions are abelian (his Theorems 5.13 and 5.14, not read).
     sketch: >-
       $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13); the contraction of an epimorphism of strongly
       $\mathbb{A}^1$-invariant sheaves is an epimorphism. Applying both to this sphere is the atlas's step.
@@ -9215,7 +9342,8 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'for n = 1 only a canonical epimorphism π_1(S^1 ∧ (G_m)^∧i) → K^MW_i; unknown for i > 2'}
-      - {ref: FaselPersonalCommunication2026, locator: fourth point, note: 'whether the map onto K^MW_i is an epimorphism for i ≥ 3 is not known'}
+      - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', note: 'the degree-1 Hurewicz map is an epimorphism over every perfect field'}
+      - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)', note: 'the same, for every pointed A¹-connected motivic space'}
       - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
       - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'contraction is an endofunctor of strongly A¹-invariant sheaves of groups that preserves exact sequences (quoting Morel 2012, Lemmas 2.32 and 7.33); π_i(Ω^{1,1}X) ≅ π_i(X)_{−1}'}
     verification:
@@ -9226,7 +9354,8 @@ families:
         Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's
         book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
         i ≥ 3, was not found in the sources read. Until 2026-12-10 the family recorded the contracted epimorphism as a
-        bound; it was dropped after Fasel's e-mail of 2026-12-10 (fourth point), read that day.
+        bound; it was dropped after Fasel's e-mail of 2026-12-10 (fourth point), read that day, and restored on
+        2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
     added: '2026-12-04'
   - id: abh_first_stem_suspended
     atlas: motivic_unstable
@@ -19364,19 +19493,31 @@ entries:
     value:
       latex: \mathbf{T}^{\prime}_4\mathbin{.}\mathbf{K}^{\mathrm{Sp}}_3
       plain: T'_4 . KSp_3
-      extension: {sub: '\mathbf{T}^{\prime}_4', quotient: '\mathbf{K}^{\mathrm{Sp}}_3', split: unknown, note: 'T′_4 receives I^5 and surjects onto S′_4, a quotient of K^M_4/12'}
+      extension: {sub: '\mathbf{T}^{\prime}_4', quotient: '\mathbf{K}^{\mathrm{Sp}}_3', split: 'no', note: 'T′_4 = K^MW_4/6hK^MW_4, with Milnor quotient K^M_4/12; the sequence does not split (Du 2026, Theorem C)'}
     statement: >-
       There is a short exact sequence of strictly $\mathbb{A}^1$-invariant sheaves
       $0\to\mathbf{T}^{\prime}_4\to\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)\to\mathbf{K}^{\mathrm{Sp}}_3\to0$, and
-      $\mathbf{I}^5\to\mathbf{T}^{\prime}_4\to\mathbf{S}^{\prime}_4\to0$ with $\KM_4/12\twoheadrightarrow\mathbf{S}^{\prime}_4$.
-      $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is an $\mathbb{A}^1$-weak equivalence.
+      $\mathbf{I}^5\to\mathbf{T}^{\prime}_4\to\mathbf{S}^{\prime}_4\to0$ with $\KM_4/12\twoheadrightarrow\mathbf{S}^{\prime}_4$
+      (Asok–Fasel). Over a perfect field of characteristic $\neq2$ the kernel is
+      $\mathbf{T}^{\prime}_4=\KMW_4/6h\KMW_4$, $h=1+\langle-1\rangle$, and the sequence
+      $0\to\KMW_4/6h\KMW_4\to\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)\to\mathbf{GW}^2_3\to0$ does not split in abelian sheaves
+      (Du 2026, Theorem C for $m=0$; $\mathbf{GW}^2_3=\mathbf{K}^{\mathrm{Sp}}_3$). $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is
+      an $\mathbb{A}^1$-weak equivalence.
     techniques:
       - {id: symplectic_fiber_sequences, role: primary}
       - {id: hermitian_k_theory, role: primary}
     citations:
       - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (= Thm 3.3 and Lemma 7.1)'}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem C (v1, p. 3)', note: 'for m = 0: 0 → K^MW_4/6hK^MW_4 → π_2(Y_2) → GW^2_3 → 0, nonsplit; Milnor quotient K^M_4/12 (p. 3)'}
       - {ref: Morel2012, locator: ms Remark 5.41, note: SL₂ → A²∖0 is an A¹-weak equivalence}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Asok–Fasel read on 2026-12-04. Du's Theorem C read on the page image of p. 3 of arXiv 2612.28733v1 (2026-12-22);
+        its proof (Sections 7–8) not read. That $\mathbf{GW}^2_3$ is the atlas's $\mathbf{K}^{\mathrm{Sp}}_3$ is the standard
+        identification of symplectic K-theory with the 2-shifted Grothendieck–Witt sheaf.
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_2_2_of_s_3_2
@@ -27318,21 +27459,30 @@ errata:
       - {ref: WendtWittich2026, locator: 'Remark 4.1 (v1, p. 11)', says: 'the degree-1 Hurewicz map "is not fully understood": initial to strictly $\mathbb{A}^1$-invariant sheaves; the epimorphism claimed by Choudhury–Hogadi with an incomplete argument; the kernel not known to be the commutator subsheaf; all of it expected'}
       - {ref: WendtWittich2026, locator: 'Introduction (v1, pp. 2–3)', says: 'the obstacle: quotients of strongly $\mathbb{A}^1$-invariant sheaves of groups are not known to stay strongly $\mathbb{A}^1$-invariant; "essentially no non-trivial case of the Hurewicz theorem is known"; they prove the epimorphism for knot complements'}
       - {ref: WendtWittich2026, locator: 'Example 3.14 (v1, p. 9)', says: '$\mathbb{A}^2\smallsetminus0$ is an h-space, so its fundamental sheaf is abelian and a weak form of the Hurewicz theorem gives the isomorphism'}
+      - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', says: 'the Hurewicz map $\pi^{\mathbb{A}^1}_1(X)\to H^{\mathbb{A}^1}_1(X)$ is an epimorphism for every pointed $\mathbb{A}^1$-connected Nisnevich sheaf, over a perfect field'}
+      - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)', says: 'for every pointed $\mathbb{A}^1$-connected motivic space over a perfect field the Hurewicz map is an epimorphism'}
       - {ref: FaselPersonalCommunication2026, locator: fourth point, says: 'not an epimorphism for $i=0$ ($\mathbb{Z}$ against $\GW(k)$); for $i=1$ it is one, by Morel''s computation of $\pi_1(\mathbb{P}^1)$; for $i=2$ an isomorphism; "I don''t know what happens for" $i\geq3$'}
     about:
       - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 1, b: 0}}
       - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 2, b: 1}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Open for $i\geq3$. Morel states the epimorphism for these spheres; Wendt–Wittich doubt the general statement it is
-        drawn from. By personal communication, Jean Fasel (2026-12-10): for $i=1$ the map is onto (Morel's computation of
-        $\pi_1(\mathbb{P}^1)$), for $i=2$ an isomorphism, for $i=0$ not onto ($\mathbb{Z}$ against $\GW(k)$), and for
-        $i\geq3$ he does not know.
+        Reading (b) was right, and the gap is now closed: two preprints of December 2026 prove that the degree-1
+        Hurewicz map is an epimorphism for every pointed $\mathbb{A}^1$-connected space over a perfect field (Wittich,
+        Corollary 2.4; Du, Theorem 3.5), going around the gap in Choudhury–Hogadi's lemma. For
+        $X=S^1\wedge\mathbb{G}_m^{\wedge i}$, $i\geq1$, the target is $\KMW_i$, so Morel's epimorphism holds for every
+        $i$. For $i\geq3$ it is not an isomorphism: the sheaf is non-abelian (Du 2026, Theorem A; `pi1_s1_gm_even`,
+        `pi1_s1_gm_odd`). Before: by personal communication, Jean Fasel (2026-12-10), for $i=1$ the map is onto, for
+        $i=2$ an isomorphism, for $i=0$ not onto ($\mathbb{Z}$ against $\GW(k)$), and for $i\geq3$ not known.
+      by:
+        - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)'}
+        - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)'}
     atlas_choice: >-
-      Since 2026-12-10 the atlas follows reading (b): `pi1_s1_gm_open` mentions Morel's epimorphism as his statement, and
-      `pi1_s1_gm_contractions_open` no longer records the bound `surjects_onto` $\KMW_{i-b}$; both say only that the
-      sheaf is unknown for $i\geq3$.
+      From 2026-12-07 to 2026-12-21 the atlas followed reading (b) and recorded no bound. Since 2026-12-22
+      `pi1_s1_gm_contractions_open` again records the bound `surjects_onto` $\KMW_{i-b}$, now from the proved
+      epimorphism, and the sheaf itself is entered outside characteristic $2$ from Du 2026 (`pi1_s1_gm_even`,
+      `pi1_s1_gm_odd`); `pi1_s1_gm_open` keeps characteristic $2$ open.
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -27340,7 +27490,9 @@ errata:
       note: >-
         Morel's Remark 5.42 read on the rendered ms p. 196; Wendt–Wittich pp. 2–3, 9 and 11 on the rendered pages of arXiv
         2607.17716v1. The corrigendum and Choudhury–Hogadi were not read. The readings (a) and (b) are the atlas's.
-        On 2026-12-10 Fasel's e-mail read (fourth point).
+        On 2026-12-10 Fasel's e-mail read (fourth point). On 2026-12-22 Wittich's Corollary 2.4 (arXiv 2612.22232v1,
+        p. 4, with the standing assumption on p. 2) and Du's Theorem 3.5 (arXiv 2612.24342v1, p. 7) read on the text
+        layer; that $H^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})=\KMW_i$ is Morel's (Remark 5.42).
     added: '2026-12-07'
   - id: bachmann_2021_example_1_2_positive_characteristic
     kind: unclear

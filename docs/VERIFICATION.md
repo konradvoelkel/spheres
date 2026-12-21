@@ -4820,3 +4820,24 @@ $S^{39}$ at 17 and $S^{47}$ at 19, printed $B_{15}(11)$, $S^{29}$, $S^{39}$. Tab
 are the table `mimura_toda_1970_p_geq_11` on the base `p_geq_11` (`citation_checked`, Konrad's decision of the same day): $E_7$ for
 $3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74; no integral cell of $E_7$, $E_8$ lies there to compare with. The cells of `p_geq_5` agree with the integral cells of $F_4$ ($i\leq23$) and $E_6$ ($10\leq i\leq22$) after inverting 2 and 3 (check
 W049).
+
+## Log, 2026-12-22 (Claude, the degree-1 Hurewicz map and $\pi_1$ of $S^{i+1,i}$)
+
+Found by the leads catch-up of 2026-12-21 (arXiv 2026-12-07 to 12-21), read by the campaign's readers, then checked here at the
+locators. Wittich, arXiv 2612.22232v1 (14 Dec 2026, four pages), on the text layer: the standing assumption of a perfect base
+field (p. 2) and Corollary 2.4 (p. 4), the degree-1 Hurewicz map $\pi^{\mathbb{A}^1}_1(X)\to H^{\mathbb{A}^1}_1(X)$ is an
+epimorphism for every pointed $\mathbb{A}^1$-connected Nisnevich sheaf $X$. Du, arXiv 2612.24342v1 (15 Dec 2026), on the text
+layer: Theorem 3.5 (p. 7), the same for every pointed $\mathbb{A}^1$-connected motivic space over a perfect field; the rest of
+the paper (pp. 3–6, 8–45) not read. With $H^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})=\KMW_i$ (Morel, Remark 5.42) this
+resolves erratum `morel_remark_5_42_degree_one_hurewicz` (reading (b): the epimorphism rested on the general statement, which is
+now proved), and family `pi1_s1_gm_contractions_open` again carries the bound `surjects_onto` $\KMW_{i-b}$. Du, arXiv 2612.28733v1
+(17 Dec 2026), on the page images of pp. 1–3 (the text layer garbles the formulas): the standing assumption, a perfect field of
+characteristic $\neq2$ (p. 1 and §2), Theorem A (non-abelian for $r\geq3$; the commutator quotient
+$\KMW_{2r}/((1+\varepsilon^r)\KMW_{2r}+\rho^{r-2}\KMW_{r+2})\cong\gamma_2P_r/\gamma_3P_r$; class 2 with commutator exponent 2 in even
+weight; class 3 and $\KM_{3r}/3\cong\gamma_3P_r$ in odd weight), Theorem B (the presentation; $(P_r)^{\mathrm{ab}}\cong\KMW_r$) and
+Theorem C (for $m=0$: $0\to\KMW_4/6h\KMW_4\to\pi_2(\mathrm{SL}_2)\to\mathbf{GW}^2_3\to0$, nonsplit). New families `pi1_s1_gm_even`,
+`pi1_s1_gm_odd` (`citation_checked`, base: perfect field, char $\neq2$); `pi1_s1_gm_open` keeps characteristic 2 open;
+`pi_2_0_of_s_3_2` gets the exact kernel and `split: no`. The proofs were not read. A single-author preprint, not refereed, whose
+section on methods says ChatGPT was used for arguments and drafting; entered with `status: proved` like any preprint with a proof,
+with the caveat in each verification note. Not entered: Theorem C for $m\geq1$, Corollaries 4.2 and 4.3 (contractions), Theorem 7.1
+(the summands $\mathbf{k}_{r+2}(3)$ and $\mathbf{k}_{2r+2}(3)$ of $\pi_2$), read only as the reader's notes.

@@ -1478,7 +1478,8 @@ test(
     await expect(dd("Value")).toHaveText("Z/16⊕Z/8⊕Z/2⊕Z/9⊕Z/3⊕Z/5⊕Z/7⊕Z/13");
     await expect(dd("In the grid")).toContainText("Z/65520⊕Z/24⊕Z/2");
     // a wild guess is never in a cell of the grid, only in the drawer, marked "not mathematics"
-    await page.goto("/motivic-unstable/s/4-3/#cell=4.3_1.0"); // π_{1,0}(S^{4,3}): open / unknown
+    // π_{2,0}(S^{4,3}): open / unknown (π_{1,0}(S^{4,3}) has its value since 2026-12-22, Du's `pi1_s1_gm_odd`)
+    await page.goto("/motivic-unstable/s/4-3/#cell=4.3_2.0");
     await expect(page.locator("#grid .cell.guess")).toHaveCount(0);
     await expect(dd("Wild guess")).toContainText("not mathematics:");
     expect(errors).toEqual([]);
