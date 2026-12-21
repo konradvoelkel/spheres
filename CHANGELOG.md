@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-21 — The daily leads run on the server
+
+- Stage A of the leads pipeline (`research/leads-pipeline.md`) is live: every day at 05:20 UTC `scripts/find_leads.py`
+  asks arXiv, OpenAlex and GitHub (mathlib, TauCeti) for what is new near the atlas, without any AI and without a secret,
+  and writes one file of scored leads (unit `spheres-leads`, server repo `895ace3`). The first run wrote 28 leads.
+  The weekly pull requests drafted and reviewed by Claude (stages B and C) stay off until Konrad's accounts and keys
+  exist; the cost ledger they need goes into its own database, away from the submitters' e-mail addresses (decided,
+  built on a branch).
+
 ## 2026-12-21 — The bases `p_geq_5` and `p_geq_11`: Mimura–Toda's components of F₄, E₆, E₇, E₈ at the large primes
 
 - A localization `{kind: inversion, at: [2, 3]}` (SPEC §13.41): the groups tensored with $\mathbb{Z}[1/6]$, all primes $\geq5$ at once.
