@@ -14,6 +14,17 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   `pi1_s1_gm_odd`). Characteristic 2 stays open. $\pi_2(\mathrm{SL}_2)$ gets its exact kernel $\KMW_4/6h\KMW_4$ and a
   nonsplit extension (Du, Theorem C).
 
+## 2026-12-22 — The open problems checked against the literature of 2023–2026
+
+- Every problem and open item of `/open/` checked (`research/open-problems-review-2026-12-22.md`): no status changes.
+  Morel's finite generation conjecture now says that the $p$-completed stems of fields of characteristic $p$ are known
+  (Bachmann–Hopkins 2026); Minami's New Doomsday Conjecture gets the 2026 results on the Adams 4-line (Li–Li,
+  Benson–Li), where two of seven families remain.
+- `/open/` lists the conjectures apart from the groups that are not determined, and marks a proved bound on an open group
+  *bound known*: under one heading with the badge "open / unknown", the entry "The 126-stem contains a Kervaire invariant
+  class" had read, to a language model, as if the Kervaire problem in dimension 126 were open. The problems section
+  counts its problems by status, and `llms.txt` names `/data/open.json`.
+
 ## 2026-12-21 — The daily leads run on the server
 
 - Stage A of the leads pipeline (`research/leads-pipeline.md`) is live: every day at 05:20 UTC `scripts/find_leads.py`

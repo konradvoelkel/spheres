@@ -29,6 +29,11 @@ const openItems = [...B.entries, ...B.families, ...B.tables].filter(
     !BOUND_ONLY.has(it.id) &&
     !SUPERSEDED_BY[it.id],
 );
+// Conjectures and conditional results apart from the groups that are not determined (2026-12-22: under one heading
+// with the badge "open / unknown", an entry titled "The 126-stem contains a Kervaire invariant class" read, to a
+// language model, as if the Kervaire problem in dimension 126 were open; the class is proved, the group is open).
+const conjItems = openItems.filter((it) => it.status !== "open_unknown");
+const undeterminedItems = openItems.filter((it) => it.status === "open_unknown");
 const openByAtlas = {};
 // One row per cell, value and status, with the bases it holds over (UX review 2026-12-04: one row per base repeated
 // the cell up to seven times); the links are the same over every base.
@@ -40,8 +45,25 @@ for (const c of B.open_cells) {
   else rows.push({ ...c, k, bases: [c.base] });
 }
 // A title that already ends in its status ("…, conjecture") gets no second badge saying the same.
+// An undetermined group with bounds says in words which part is open and which is known (the drawer's "Known").
 const statusAfter = (it) =>
-  plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status]) ? "" : ` ${statusBadge(it.status)}`;
+  it.status === "open_unknown" && it.value?.bounds
+    ? ' <span class="badge open_unknown" title="The group itself is not determined.">group open</span> ' +
+      '<span class="badge bound" title="What the statement says about the group is known, from the cited sources.">' +
+      "bound known</span>"
+    : plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status])
+      ? ""
+      : ` ${statusBadge(it.status)}`;
+const itemLi = (it) => {
+  const [kind] = kindOf(it.id);
+  return (
+    `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)}` +
+    ` in ${atlasTag(it.atlas)}</span><br>${inline(it.statement, it.id)}</li>`
+  );
+};
+// Of the problems, how many are open, partly settled and settled, in words at the top (2026-12-22: a reader that
+// skims, or a language model, gets the state of the problems before their histories).
+const problemCount = (s) => PROBLEMS.filter((p) => s.includes(p.status)).length;
 // Beside each open cell, the wild guess the explorer's drawer shows for it (Konrad, 2026-12-06; SPEC §13.22):
 // guessFor, the same rule and the same reason, per base; bases with the same guess share a line. A conjectured cell has a
 // value of its own, so it gets no guess, as in the explorer.
@@ -91,7 +113,8 @@ const OPEN_SUB = subnav("Sections of this page", [
     "Page",
     [
       ...(PROBLEMS.length ? [["#problems", "Problems", plural(PROBLEMS.length, "with history", "with history")]] : []),
-      ["#conjectures", "Conjectures", "and open results"],
+      ["#conjectures", "Conjectures", "and conditional results"],
+      ["#undetermined", "Groups open", "with what is known"],
       ["#open-cells", "Open cells", "by atlas, with guesses"],
     ],
   ],
@@ -115,7 +138,9 @@ page("/open/", {
     (PROBLEMS.length
       ? '<h2 id="problems">Problems and their history</h2>' +
         "<p>Problems of the field that have no cell of their own, open or settled, with the steps that settled " +
-        "them.</p>" +
+        `them. Of the ${PROBLEMS.length}, ${problemCount(["open"])} are open, ${problemCount(["partly"])} partly ` +
+        `settled and ${problemCount(["proved", "refuted"])} settled (proved or refuted); each says which in its ` +
+        "heading.</p>" +
         PROBLEMS_ORDERED.map(
           (p, j) =>
             (j === nOpenProblems && j
@@ -128,16 +153,14 @@ page("/open/", {
         ).join("")
       : "") +
     "\n" +
-    '<h2 id="conjectures">Conjectures and open results</h2><ul>' +
-    openItems
-      .map((it) => {
-        const [kind] = kindOf(it.id);
-        return (
-          `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)}` +
-          ` in ${atlasTag(it.atlas)}</span><br>${inline(it.statement, it.id)}</li>`
-        );
-      })
-      .join("") +
+    '<h2 id="conjectures">Conjectures and conditional results</h2><ul>' +
+    conjItems.map(itemLi).join("") +
+    "</ul>\n" +
+    '<h2 id="undetermined">Groups not determined, with what is known about them</h2><p>The groups below are open: ' +
+    "the literature does not determine them. Where an item is marked <em>bound known</em>, its statement (a nonzero " +
+    "class, a subgroup, a quotient, an exact sequence) is what the cited sources prove about the group; that part is " +
+    "settled, and only the group itself is open.</p><ul>" +
+    undeterminedItems.map(itemLi).join("") +
     "</ul>\n" +
     '<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, ' +
     "each cell with its wild guess and what the other atlases say about it.</p>\n" +

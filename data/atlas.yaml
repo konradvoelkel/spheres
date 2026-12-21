@@ -3809,6 +3809,26 @@ references:
       Read as arXiv v3 (9 Nov 2024); page numbers are those of that version. A journal version was not checked. Theorem
       1.11: $d_4(h_j^3)=h_0^3g_{j-2}\neq0$ for $j\geq6$ (Mahowald's conjecture, in Lin's refined form); Theorem 1.15:
       $h_6^2$ survives to $E_9$; Conjecture 1.20 and Remark 1.21 (p. 4): Minami's New Doomsday Conjecture and its status.
+  - id: LiLi2026EFamily
+    type: preprint
+    authors: [Runji Li, Yuxuan Li]
+    title: The Adams differentials on the $e$-family
+    year: 2026
+    arxiv: '2602.20184'
+    note: >-
+      Read as arXiv v1 (20 Feb 2026), text layer (sha256 857e772e9cb53353). Theorem 1.8: $h_0x_j\neq0$ on the Adams
+      $E_2$-page for $j\geq3$; Corollary 1.9: $d_2(e_j)=h_0x_{j-1}\neq0$ for $j\geq2$, the New Doomsday Conjecture for the
+      family $e_j$ on the 4-line.
+  - id: BensonLi2026Uniform
+    type: preprint
+    authors: [Jordan Benson, Runji Li]
+    title: Indecomposable uniform families on the Adams 4-line
+    year: 2026
+    arxiv: '2611.02614'
+    note: >-
+      Read as arXiv v1 (2 Nov 2026), text layer (sha256 e953abef246e64e2). Theorem 1.4: nonzero differentials on the
+      families $f_j$, $p_j$, $D_3(j)$, $p'_j$ for all $j$; p. 3: of the seven indecomposable $\mathrm{Sq}^0$ families of
+      filtration 4 only $d_j$ and $g_{j+1}$ remain.
   - id: Toda1965
     type: article
     authors: [Hirosi Toda]
@@ -25195,11 +25215,13 @@ problems:
       one that "seems unreachable up to now". For $X$ the point and $S^n$ the simplicial sphere it concerns the weight-zero
       stems $\pi_{n,0}(\mathbb{1})$ over $\mathbb{F}_q$. Known there: $\pi_{0,0}=\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$;
       for $s>w\ge0$ the $\ell$-primary part of $\pi_{s,w}$ is finite for every prime $\ell\neq p$; and for $n\le18$,
-      $\pi_{n,0}(\mathbb{F}_q)[1/p]\cong(\pi^s_n\oplus\pi^s_{n+1})[1/p]$, a finite group for $n>0$. The $p$-primary parts, and
-      finite generation in general, remain open as far as the atlas knows.
+      $\pi_{n,0}(\mathbb{F}_q)[1/p]\cong(\pi^s_n\oplus\pi^s_{n+1})[1/p]$, a finite group for $n>0$. After $p$-completion the
+      stems of every field of characteristic $p$ are known since 2026 (Bachmann–Hopkins). Finite generation, of the
+      integral weight-zero stems over $\mathbb{F}_q$ and for every smooth $X$, remains open as far as the atlas knows.
     history:
       - {date: '2002-09', event: 'stated, in lecture notes of the Newton Institute; printed with the same wording in 2004', ref: Morel2004Pi0, locator: 'Conjecture 1.1.4 and the paragraph before it (p. 222, and p. 221; Newton Institute preprint of September 2002, pp. 5–6)'}
       - {date: 2017, event: 'over F_q, q = p^ν odd: the ℓ-primary part of π_{s,w} is finite for ℓ ≠ p and s > w ≥ 0; π_{n,0}[1/p] ≅ (π^s_n ⊕ π^s_{n+1})[1/p] for n ≤ 18', ref: WilsonOstvaer2017, locator: 'Proposition 5.14 (v2, pp. 15–16); Theorem 1.3 and its proof (v2, p. 3)', note: 'proved assuming Morel''s connectivity theorem over F_q (Remark 1.4), since established (Hogadi–Kulkarni, Druzhinin); the paper does not mention the conjecture'}
+      - {date: '2026-11', event: 'the p-completed stems of every field k of characteristic p: π_{**}(1^∧_p) ≅ Ext(BP_{2*}BP) ⊗_{Z[η]} K^MW_*(k)^∧_p', ref: BachmannHopkins2026Characteristic, locator: 'Theorem 1.4 (v1, p. 3); Theorem 7.8 and its proof (v1, p. 58)', note: 'the paper does not mention the conjecture; that this answers the p-primary parts after p-completion, and not finite generation, is the atlas''s reading'}
     about:
       - {atlas: motivic_stable, source: {s: 0, w: 0}}
       - {atlas: motivic_stable, source: {s: 1, w: 0}}
@@ -25216,7 +25238,9 @@ problems:
         $[S^n,\Sigma^\infty(X_+)]$ with $S^n$ the simplicial sphere is $\pi_{n,0}$ for $X$ a point is the atlas's reading of
         Morel's notation ($\mathbb{G}_m$ is written separately, Theorem 6.2.1). Wilson–Østvær read on the page images of
         arXiv 1601.06398v2, pp. 3 and 15–16. $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ is quoted there
-        (Theorem 1.3, proof). That these results do not settle the conjecture, and the choice of cells, are the atlas's.
+        (Theorem 1.3, proof). Bachmann–Hopkins read 2026-12-22 in arXiv 2611.02320v1 (text layer), Theorem 1.4 on p. 3 and
+        Theorem 7.8 with its proof on p. 58. That these results do not settle the conjecture, and the choice of cells, are
+        the atlas's.
     added: '2026-12-05'
   - id: bredon_fixed_point_image_conjecture
     title: Bredon's conjecture on the image of the fixed points of $\pi^{C_2}_{n,n}$
@@ -25346,13 +25370,16 @@ problems:
       replaced the Doomsday Conjecture (finitely many permanent cycles in each Adams filtration), which Mahowald's
       $\eta_j$ had refuted on the 2-line. The new conjecture holds on the 1-line (Hopf invariant one) and on the 2-line,
       where the Kervaire classes $h_j^2$ were the last case; on the 3-line the family $h_j^3$ is settled. On the 3-line
-      and above it is open.
+      and above it is open. On the 4-line five of the seven indecomposable families were settled in 2026, $e_j$, $f_j$,
+      $p_j$, $D_3(j)$ and $p'_j$; $d_j$ and $g_{j+1}$ remain.
     history:
       - {date: 1977, event: 'the original Doomsday Conjecture refuted: infinitely many permanent cycles on the 2-line', ref: LiShiWangXu2017, locator: 'Introduction, before Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Mahowald 1977 (entry Mahowald1977: η_i detected by h_1h_i)'}
       - {date: 1995, event: 'stated by Minami', ref: LiShiWangXu2017, locator: 'Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Minami, The Adams spectral sequence and the triple transfer (1995), not read; also Burklund–Xu, Conjecture 1.20 (v3, p. 4)'}
       - {date: 2009, event: 'the family h_j²: no survivor for j ≥ 7', ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 (v4, p. 2)'}
       - {date: 2023, event: 'true on the 1-line (Adams) and the 2-line (Hill–Hopkins–Ravenel the last case); the family h_j³: d_4(h_j³) = h_0³g_{j−2} ≠ 0 for j ≥ 6', ref: BurklundXu2023, locator: 'Theorem 1.11 (v3, p. 3); the paragraph after Conjecture 1.20 (p. 4)'}
       - {date: 2023, event: 'still open on the 3-line and above; on the 3-line only the families {h_j²h_{j+k+1} + h_{j+1}h_{j+k}²}, k ≥ 2, remain', ref: BurklundXu2023, locator: 'Remark 1.21 (v3, p. 4)'}
+      - {date: '2026-02', event: 'the family e_j on the 4-line: d_2(e_j) = h_0x_{j−1} ≠ 0 for j ≥ 2', ref: LiLi2026EFamily, locator: 'Theorem 1.8 (v1, p. 2); Corollary 1.9 and Remark 1.10 (v1, p. 3)', note: 'still open on the 3-line: the families {h_j²h_{j+k+1} + h_{j+1}h_{j+k}²}, k ≥ 2 (v1, p. 2)'}
+      - {date: '2026-11', event: 'the families f_j, p_j, D_3(j), p′_j on the 4-line support nonzero differentials for all j; of the seven indecomposable families of the 4-line only d_j and g_{j+1} remain', ref: BensonLi2026Uniform, locator: 'Theorem 1.4 and the paragraphs after Remark 1.1 (v1, p. 3)', note: 'the paper calls the fate of d_j settled in joint work in progress, not yet out'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
@@ -25362,7 +25389,8 @@ problems:
         Li–Shi–Wang–Xu p. 5 (arXiv 1707.03438v2), Burklund–Xu pp. 3–4 (arXiv 2302.11869v3) and Hill–Hopkins–Ravenel p. 2
         (arXiv 0908.3724v4) read on the rendered pages. Minami's paper and Mahowald's refutation of the original
         conjecture are second hand (Li–Shi–Wang–Xu); that the 1- and 2-lines are settled is Burklund–Xu's statement, the
-        originals for the 2-line families other than $h_j^2$ were not read.
+        originals for the 2-line families other than $h_j^2$ were not read. Li–Li (arXiv 2602.20184v1, pp. 2–3) and
+        Benson–Li (arXiv 2611.02614v1, p. 3) read 2026-12-22 in the text layer.
     added: '2026-12-06'
   - id: hopf_invariant_one
     title: The Hopf invariant one problem
