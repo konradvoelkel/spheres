@@ -1132,6 +1132,10 @@
           "type": "string",
           "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
         },
+        "proofs_unchecked": {
+          "const": true,
+          "description": "A recent preprint whose proofs were not checked here (SPEC 13.42): every page of an item that cites it says so under the answer, and /refs/ marks it. Removed once the proofs are checked or the paper is refereed."
+        },
         "not_seen": {
           "type": "object",
           "additionalProperties": false,

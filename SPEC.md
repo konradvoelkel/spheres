@@ -2787,6 +2787,17 @@ completion at one prime, the inverted characteristic and rationalization; nothin
   $3\leq i\leq41$, $E_8$ for $3\leq i\leq81$ without degree 74 (erratum `mimura_toda_1970_table_6_e8_degree_74`). For them the window of
   the exceptional atlas runs to degree 81 (it ended at 36).
 
+### 13.42 Recent preprints whose proofs were not checked (Konrad, 2026-12-22; implemented the same day)
+
+Du 2026 (arXiv 2612.28733) is a single-author preprint, not refereed, written with the help of ChatGPT, whose author takes
+responsibility for the proofs. Konrad: its results keep `status: proved`, and the pages say what was not checked. This differs from
+§13.27, where no author stands behind the claims.
+
+- **Field.** `proofs_unchecked: true` on a reference. It says nothing about the statements, which are read at their locators as always.
+- **Pages.** An entry, family, table or rule that cites such a work says under its answer "… is a recent preprint; its proofs were not
+  checked here"; `/refs/` has a badge. The drawer of a cell does not repeat it.
+- **Removal.** The field goes when the proofs are checked here or the paper is refereed.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

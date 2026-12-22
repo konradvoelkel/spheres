@@ -2479,6 +2479,15 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
   await expect(page.locator("#started-from")).toBeHidden();
 });
 
+test("a recent preprint whose proofs were not checked is named under the answer and marked on /refs/", async ({ request }) => {
+  const line = "is a recent preprint; its proofs were not checked here.";
+  const html = async (p) => (await request.get(p)).text();
+  expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(line);
+  expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
+  expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
+  expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
+});
+
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({
   page,
 }) => {

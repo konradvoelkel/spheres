@@ -132,10 +132,21 @@ function answerSources(it) {
   );
 }
 
+/** One line for the sources marked `proofs_unchecked`: recent preprints whose proofs nobody here has checked. */
+function uncheckedNote(it) {
+  const ids = [...new Set((it.citations || []).map((c) => c.ref))].filter((id) => refs[id]?.proofs_unchecked);
+  if (!ids.length) return "";
+  const names = ids.map((id) => `<a href="/refs/#ref-${esc(id)}">${esc(shortRef(refs[id]))}</a>`).join(", ");
+  return ids.length === 1
+    ? `<p class="legend proofs-unchecked">${names} is a recent preprint; its proofs were not checked here.</p>`
+    : `<p class="legend proofs-unchecked">${names} are recent preprints; their proofs were not checked here.</p>`;
+}
+
 const answerP = (first, it) => {
   const src = answerSources(it);
   return (
     `<p class="answer">${first}.${src ? ` ${cap(src)}.` : ""}</p>` +
+    uncheckedNote(it) +
     (it.group_tex ? alsoWritten(asciiTex(it.group_tex)) : "")
   );
 };

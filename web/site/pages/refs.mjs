@@ -81,6 +81,7 @@ function refLine(r) {
     title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
     tags:
       (r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : "") +
+      (r.proofs_unchecked ? '<span class="badge">recent preprint, proofs not checked here</span> ' : "") +
       (by.length ? `cited by ${by.length}` : ""),
     body:
       `<p>${where ? `${where}. ` : ""}${refLinks(r)}` +
