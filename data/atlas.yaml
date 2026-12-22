@@ -30920,7 +30920,7 @@ efforts:
       sources:
         - https://github.com/SpectralSequences/sseq
         - https://github.com/SpectralSequences/sseq/pull/303
-        - https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu
+        - https://github.com/konradvoelkel/sseq
         - https://github.com/SpectralSequences/sseq/pull/288
         - https://github.com/SpectralSequences/sseq/pull/289
         - https://github.com/SpectralSequences/sseq/pull/290

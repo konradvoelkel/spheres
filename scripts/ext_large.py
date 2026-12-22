@@ -2,7 +2,7 @@
 
     uv run python scripts/ext_large.py TABLE.csv --tmax 202 --commit f2fe2a5 --reference DIR
 
-TABLE.csv is written by `cmot_table.py` of https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu (ext/examples). DIR holds the
+TABLE.csv is written by `cmot_table.py` of https://github.com/konradvoelkel/sseq (ext/examples). DIR holds the
 unpacked files of Beauvais-Feisthauer, Chua and Chatham, Zenodo 8021736: their classical Ext groups are compared with the table at tau = 1 in
 every bidegree, and their d_2 gives the number of classes left on the E_3 page. Two files are written:
 

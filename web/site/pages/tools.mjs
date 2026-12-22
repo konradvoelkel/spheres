@@ -6,7 +6,7 @@ import { LARGE, TIMING } from "../ext.mjs";
 import { effortTable, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
-const FORK = "https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu";
+const FORK = "https://github.com/konradvoelkel/sseq";
 const SSEQ = "https://github.com/SpectralSequences/sseq";
 const NASSAU = '<a href="https://arxiv.org/abs/1910.04063">arXiv 1910.04063</a>';
 

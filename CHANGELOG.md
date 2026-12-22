@@ -24,7 +24,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   the 2-primary part of every stable stem it has completely; the pages of the stems beyond 40 and the check E103 use these bounds.
 - [`/tools/others/`](https://spheres.konradvoelkel.com/tools/others/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
   $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas. The atlas has a public fork,
-  [konradvoelkel/sseq](https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu), with a program that resolves over the
+  [konradvoelkel/sseq](https://github.com/konradvoelkel/sseq), with a program that resolves over the
   $\mathbb{C}$-motivic Steenrod algebra on a GPU.
 
 ## 2026-12-22 — v0.9.0: the Ext pages, new values, more careful labels
