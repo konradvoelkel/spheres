@@ -18,6 +18,14 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   (Corollary 4.3) as bounds of open cells. Also $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$: its $5$-component is $0$ (Toda 1962).
 - Pages that cite Du's paper say under the answer that it is a recent preprint whose proofs were not checked here (SPEC §13.42).
 
+## 2026-12-22 — Published sources instead of personal communications
+
+- Where a paper states what the atlas had by e-mail from Jean Fasel, the paper is cited and the e-mail no longer: the
+  range of Asok–Fasel's Corollary 6 and the isomorphism clause of Asok–Bachmann–Hopkins' Theorem 7.2.1 (both from p. 69 of
+  the latter), their Theorem 7.2.2(3) at $d=3$ (Asok–Fasel–Williams), the degree-1 Hurewicz map (Wittich, Du), and
+  Bachmann's Example 1.2. Two claims still rest on e-mails, because no publication read here states them: Theorem 7.2.2(3)
+  at $d=2$, and the splitting of $\pi_3((\mathbb{P}^1)^{\wedge2})$ (Fasel, Asok).
+
 ## 2026-12-22 — Pages no longer claim more than the data says
 
 - Four false or misleading statements found by the SEO audit, corrected (SPEC §13.43). Sixteen items whose value no source states

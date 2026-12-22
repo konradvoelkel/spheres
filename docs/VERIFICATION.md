@@ -4891,3 +4891,19 @@ open there; no later paper answering them was found.
   bound); `pi1_s1_gm_odd_contractions` (open, with the quotient of Corollary 4.3 as a bound). The values over $\mathbb{C}$ at $m=3,4$
   agree with `pi_5_3_of_s_3_2_c` and `pi_6_4_of_s_3_2_c` ($\mathbb{Z}/2$, $\mathbb{Z}/12$); $h=0$ on $\W$ is the atlas's step.
 
+### 2026-12-22 — Published sources in place of personal communications (claude-opus-5-6)
+
+Every item that cited an e-mail of Jean Fasel or Aravind Asok was compared with the literature; where a paper states the same, the
+e-mail is no longer cited (Konrad, 2026-12-22). Read for this in the cached text layers:
+
+- Asok–Bachmann–Hopkins, arXiv 2306.04631v3, p. 69 (proof of Theorem 7.1.1): the maps $\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$ "are
+  epimorphisms for $j\geq d-3$" by Asok–Fasel's Theorem 5, "though are not known to be so for smaller $j$"; pp. 70–71, Theorems 7.2.1 and
+  7.2.2 with their proofs, again.
+- Asok–Fasel, arXiv 1403.4588v2, p. 4: Theorem 5, the definition of the stable groups, Corollary 6 ("For $j\leq3$"), said to follow
+  immediately from Theorem 5.
+- Relied on as logged before, not read again: Asok–Fasel–Williams, Theorem 3.3.10(1); Wittich, Corollary 2.4; Du, Theorem 3.5.
+
+No published statement was found for two claims, which keep the e-mails: that Theorem 7.2.2(3) fails at $d=2$, and
+$\pi_3((\mathbb{P}^1)^{\wedge2})\cong\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$. Searched for the second: the cached papers (Hopf fibration,
+Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–Haine (arXiv 1912.04130v5) and Wendt (arXiv 1009.2930v3,
+1012.0454v2) have the general tools, not this splitting.

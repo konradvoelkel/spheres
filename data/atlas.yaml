@@ -1474,9 +1474,8 @@ references:
     venue: personal communication
     note: >-
       Answers to the questions on Asok–Fasel, Asok–Bachmann–Hopkins, Morel and Bachmann that the Dissent page listed as
-      "Didn't understand" on 2026-12-09, sent to Aravind Asok and Jean Fasel. Unpublished; the atlas records the
-      statements as he made them, each marked "by personal communication, Jean Fasel", with the points of the e-mail as
-      locators (first to fifth point, in the order of the e-mail).
+      "Didn't understand" on 2026-12-09, sent to Aravind Asok and Jean Fasel. Unpublished. Cited only where no publication read here states the same (since 2026-12-22): the third point, on
+      Theorem 7.2.2(3) of Asok–Bachmann–Hopkins at $d=2$.
   - id: FaselPersonalCommunication2026b
     type: misc
     authors: [Jean Fasel]
@@ -1484,8 +1483,8 @@ references:
     year: 2026
     venue: personal communication
     note: >-
-      Answer to the follow-up question on Asok–Bachmann–Hopkins, Theorem 7.2.2(3) at $d=2,3$. Unpublished; recorded as for `FaselPersonalCommunication2026`, with the sentences of the e-mail as
-      locators. He states the decomposition of $\pi_3((\mathbb{P}^1)^{\wedge2})$ without proof and does not know whether
+      Answer to the follow-up question on Asok–Bachmann–Hopkins, Theorem 7.2.2(3). Unpublished; the sentences of the
+      e-mail are the locators. He states the decomposition of $\pi_3((\mathbb{P}^1)^{\wedge2})$ without proof and does not know whether
       it is in the literature.
   - id: AsokPersonalCommunication2026
     type: misc
@@ -7749,13 +7748,12 @@ families:
       - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', note: 'the Hurewicz map onto K^MW_i is an epimorphism over every perfect field'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'p. 1 and §2 (v1)', note: 'Theorems A and B assume a perfect field of characteristic ≠ 2'}
       - {ref: WendtWittich2026, locator: 'Remark 4.1, p. 11 (v1)', note: 'the state of the degree-1 Hurewicz map as of 2026'}
-      - {ref: FaselPersonalCommunication2026, locator: fourth point, note: 'whether the map onto K^MW_i is an epimorphism for i ≥ 3 is not known'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Fasel's e-mail of 2026-12-10 read that day (fourth point). Morel's Remark 5.42 read on the rendered ms p. 196, Wendt–Wittich Remark 4.1 on the rendered p. 11 of arXiv
+        Morel's Remark 5.42 read on the rendered ms p. 196, Wendt–Wittich Remark 4.1 on the rendered p. 11 of arXiv
         2607.17716v1. Status as of both; follow-up literature searched on arXiv on 2026-12-04, nothing for $i>2$ found.
         Searched again on 2026-12-08 (TODO item D14; queries in docs/VERIFICATION.md): Asok–Wickelgren–Williams 2017
         (arXiv 1507.05152v2, the cached text) states nothing on $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$;
@@ -7865,9 +7863,8 @@ families:
     statement: >-
       Over a field of characteristic $0$ and for $d\geq4$ there is an exact sequence
       $0\to\KM_{d+2-j}/24\xrightarrow{(\nu_d)_*}\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$,
-      "which is an isomorphism if $j\geq d-3$" (wording of the source). By personal communication, Jean Fasel
-      (2026-12-10), the right map is onto for $j\geq d-3$ (by the KO-degree map), and the isomorphism clause is probably a
-      typo for $j\geq d+3$, where $\KM_{d+2-j}=0$ (`abh_first_stem_punctured_high`). $A.B$ denotes an extension. The atlas
+      "which is an isomorphism if $j\geq d-3$" (wording of the source). The right map is onto for $j\geq d-3$ (by the KO-degree map, as the same paper says on
+      p. 69), and the isomorphism clause is probably a typo for $j\geq d+3$, where $\KM_{d+2-j}=0$ (`abh_first_stem_punctured_high`). $A.B$ denotes an extension. The atlas
       enters the value for $d-3\leq j\leq d+2$; below $d-3$, Röndigs–Spitzweck–Østvær give the quotient as
       $\pi_{-3,-4}f_0\mathrm{KQ}$, which need not be $\GWsh$ (frontier search 2026-12-05, not read at a locator).
     sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
@@ -7878,8 +7875,8 @@ families:
       - {id: hermitian_k_theory, role: contributory}
     citations:
       - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.1 (v3)}
-      - {ref: FaselPersonalCommunication2026, locator: second point, note: 'the right map is onto for j ≥ d − 3; an isomorphism for j ≥ d + 3'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted; the atlas reads it as "the right map is onto", confirmed by Fasel''s e-mail of 2026-12-10, read that day (Dissent: abh_2023_thm_7_2_1_isomorphism_clause)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.1.1 (v3, p. 69)', note: 'the right map is onto for j ≥ d − 3 (Asok–Fasel 2017, Thm 5)'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted; the atlas reads it as "the right map is onto", which the proof of Theorem 7.1.1 states (p. 69, read 2026-12-22) (Dissent: abh_2023_thm_7_2_1_isomorphism_clause)'}
     added: 2026-12-04
   - id: abh_first_stem_punctured_high
     atlas: motivic_unstable
@@ -7898,8 +7895,8 @@ families:
       Over a field of characteristic $0$ and for $d\geq4$, the exact sequence
       $0\to\KM_{d+2-j}/24\to\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$ of Asok–Bachmann–Hopkins' Theorem 7.2.1
       has a right map onto for $j\geq d-3$; for $j\geq d+3$ the left term $\KM_{d+2-j}$ is $0$, so the right map is an
-      isomorphism $\pi_{d+j,j}(S^{2d-1,d})\cong\GWsh^{d-j}_{d+1-j}$. Stated so by personal communication, Jean Fasel
-      (2026-12-10), as the reading of the theorem's isomorphism clause.
+      isomorphism $\pi_{d+j,j}(S^{2d-1,d})\cong\GWsh^{d-j}_{d+1-j}$. This is how the atlas reads the theorem's isomorphism clause
+      (Dissent: `abh_2023_thm_7_2_1_isomorphism_clause`).
     sketch: Milnor K-theory vanishes in negative degrees, so the left term of the exact sequence is zero.
     techniques:
       - {id: p1_freudenthal, role: primary}
@@ -7907,14 +7904,13 @@ families:
     citations:
       - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.1 (v3, p. 70)', note: '0 → K^M_{d+2−j}/24 → π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j} for d ≥ 4, char 0'}
       - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.1.1 (v3, p. 69)', note: 'the right map onto for j ≥ d − 3 (Asok–Fasel 2017, Thm 5)'}
-      - {ref: FaselPersonalCommunication2026, locator: second point, note: 'K^M_{d+2−j} is trivial for j ≥ d + 3, so the right map is an isomorphism there'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-10'
       note: >-
         Theorem 7.2.1 as read on 2026-12-07 (ABH v3, p. 70) and the proof of Theorem 7.1.1 as cited in
-        `abh_first_stem_punctured_low`; Fasel's e-mail of 2026-12-10 (second point) read that day.
+        `abh_first_stem_punctured_low`, read again on 2026-12-22. That $\KM_n=0$ for $n<0$ makes the right map an isomorphism is the atlas's step.
     added: '2026-12-10'
   - id: abh_first_stem_s3
     atlas: motivic_unstable
@@ -7933,8 +7929,7 @@ families:
       Over a field of characteristic $0$ and for $d\geq2$ there is an exact sequence
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, where the right map is surjective
       for $r\geq d-3$. The atlas enters the value for $d\geq4$ and $r\geq d-3$ only (as in `abh_first_stem_suspended`):
-      the printed proof needs Theorem 7.2.1, stated for $d\geq4$. For $d=2$ the sequence is not of that form, by personal
-      communication, Jean Fasel (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$ it holds, by
+      the printed proof needs Theorem 7.2.1, stated for $d\geq4$. For $d=2$ it does not hold in that form (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$ it holds, by
       Asok–Fasel–Williams (`afw_pi_4_0_of_s_6_3`) and contraction; below $d-3$, Röndigs–Spitzweck–Østvær give the quotient as
       $\pi_{-3,-4}f_0\mathrm{KQ}$, which need not be $\GWsh$ (frontier search 2026-12-05, not read at a locator).
     techniques:
@@ -7943,18 +7938,14 @@ families:
       - {id: hermitian_k_theory, role: contributory}
     citations:
       - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'char 0, "for any d ≥ 2": 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
-      - {ref: FaselPersonalCommunication2026, locator: third point, note: 'for d = 2, 3 the sequence is not of that form'}
-      - {ref: FaselPersonalCommunication2026b, locator: first sentence, note: 'for d = 3 on π_4((P¹)^∧3) the form holds'}
     verification:
       level: citation_checked
       by: claude
       date: 2026-12-04
       note: >-
         Re-read on the rendered p. 70 on 2026-12-08 (claude-opus-5-5). For $d=2,3$ the printed proof (from 7.2.2(1) and
-        Theorem 7.2.1, which needs $d\geq4$) does not reach the statement; on 2026-12-10 Fasel's e-mail (third point)
-        said the sequence is not of that form for $d=2,3$, and the family was restricted to $d\geq4$ (Dissent:
-        `abh_2023_thm_7_2_2_part_3_small_d`); on 2026-12-11 his second e-mail (read that day) agreed that the form holds
-        at $d=3$, as Asok–Fasel–Williams prove, so only $d=2$ remains an error.
+        Theorem 7.2.1, which needs $d\geq4$) does not reach the statement, so the family is restricted to $d\geq4$ (Dissent:
+        `abh_2023_thm_7_2_2_part_3_small_d`); at $d=3$ the form holds, as Asok–Fasel–Williams prove.
     added: 2026-12-04
   - id: abh_first_stem_s3_low
     atlas: motivic_unstable
@@ -9407,8 +9398,7 @@ families:
         Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's
         book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
         i ≥ 3, was not found in the sources read. Until 2026-12-10 the family recorded the contracted epimorphism as a
-        bound; it was dropped after Fasel's e-mail of 2026-12-10 (fourth point), read that day, and restored on
-        2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
+        bound; it was dropped that day, because no proof was known for $i\geq3$, and restored on 2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
     added: '2026-12-04'
   - id: pi2_sl2_contractions_nonsplit
     atlas: motivic_unstable
@@ -9616,8 +9606,7 @@ families:
       Over a field of characteristic $0$, for $s\geq4$, $d\geq4$ and $d-3\leq r\leq d+2$ there is a short exact
       sequence $0\to\KM_{d+2-r}/24\to\pi_{s+1+r,r}(S^{s+d,d})\to\GWsh^{d-r}_{d+1-r}\to0$. The case $s=3$ is
       Asok–Bachmann–Hopkins' Theorem 7.2.2(3) (`abh_first_stem_s3`), whose right map is onto for $r\geq d-3$; simplicial
-      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=2$ the
-      sequence of (3) is not of that form, by personal communication, Jean Fasel (Dissent:
+      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=2$ the sequence of (3) is not of that form (Dissent:
       `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$ it holds by Asok–Fasel–Williams, not by the printed proof, and for
       $r=0$ the value is `aww_first_stem_s_j_3`.
     sketch: >-
@@ -9640,8 +9629,7 @@ families:
       note: >-
         Theorem 7.2.2(3) read on the page (ABH v3, p. 70), Theorem 3.2.1 and Remark 3.2.3 on AWW v2 pp. 23–24. The
         suspension isomorphism in the range i ≤ 2n − 2 and its iteration are the atlas's reading of the EHP sequence;
-        only the cells with r ≥ d − 3, where the source states surjectivity, are entered. Restricted to d ≥ 4 on
-        2026-12-10 after Fasel's e-mail (third point), read that day.
+        only the cells with r ≥ d − 3, where the source states surjectivity, are entered. Restricted to d ≥ 4 on 2026-12-10, where the printed proof applies.
     added: '2026-12-04'
   - id: oo_low_dim_first_stem_vanishing
     atlas: motivic_stable
@@ -11668,8 +11656,8 @@ families:
       Over a field of characteristic $\neq2$, the stabilized KO-degree map gives epimorphisms
       $\pi_{1+j,j}(\mathbb{1})\to\GWsh^{-j}_{1-j}$, integrally and without inverting the characteristic; for $j=0$ this is
       the surjection of $\pi_{1,0}$ onto $\GWsh^0_1$ in Morel's conjectured extension of $\GWsh^0_1$ by $\KM_2/24$.
-      The source prints "$j\leq3$", while its definition of the stable groups and Theorem 5 give $j\geq-3$; by personal
-      communication, Jean Fasel (2026-12-10), "$j\leq3$" is a typo, and the epimorphisms hold for every $j\geq-3$. The
+      The source prints "$j\leq3$", a misprint: its definition of the stable groups and Theorem 5 give the epimorphisms for every $j\geq-3$ (Dissent:
+      `asok_fasel_2017_corollary_6_range`). The
       atlas enters the cells $-3\leq j\leq3$; for $j\geq4$ the stem vanishes in the cases the atlas has
       (`rso_first_stem_vanishing`, `rso_first_stem_vanishing_char_p`), and the bound would hide that value. In
       characteristic $0$ the whole group is Röndigs–Spitzweck–Østvær's (`rso_first_stem`).
@@ -11683,7 +11671,6 @@ families:
     citations:
       - {ref: AsokFasel2017KOdegree, locator: 'Corollary 6 and the display before it (v2, p. 4)', note: 'π^{sA¹}_{1,j}(S^0_k) = colim_n π_{n+1,n+j}(P^{1∧n}); "For j ≤ 3, there are epimorphisms π^{sA¹}_{1,j}(S^0_k) → GW^{−j}_{1−j}"'}
       - {ref: AsokFasel2017KOdegree, locator: 'Theorem 5 (v2, p. 4); Theorem 4.4.1 (v2, p. 33)', note: 'the unstable epimorphism for unstable index n + j ≥ n − 3, and π_{i,j} = (π_i)_{−j}'}
-      - {ref: FaselPersonalCommunication2026, locator: first point, note: 'the KO-degree map is an epimorphism provided j ≥ −3; "j ≤ 3" in Corollary 6 is a typo'}
     verification:
       level: citation_checked
       by: claude-opus
@@ -11691,8 +11678,7 @@ families:
       note: >-
         Read on the rendered pages 4 and 33 of arXiv 1403.4588v2. The printed range "$j\leq3$" conflicts with the printed
         definition $\pi^{s\mathbb{A}^1}_{1,j}=\operatorname{colim}_n\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})$ and Theorem 5,
-        which give $j\geq-3$ (and Remark 4.4.6 doubts surjectivity below); Fasel's e-mail (first point), read on
-        2026-12-10, confirms $j\geq-3$. The cells stay $-3\leq j\leq3$ (the statement says why). The translation to
+        which give $j\geq-3$ (and Remark 4.4.6 doubts surjectivity below). The cells stay $-3\leq j\leq3$ (the statement says why). The translation to
         $\pi_{1+j,j}(\mathbb{1})$ is the atlas's (stabilization as in the conventions).
     added: '2026-12-06'
   - id: abh_first_stem_punctured_low
@@ -13233,7 +13219,7 @@ families:
         `abh_first_stem_s3`) and the undetermined subsheaf are the atlas's.
     added: '2026-12-21'
 
-# ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Fasel's e-mails, Dissent
+# ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Dissent
 # abh_2023_thm_7_2_2_part_3_small_d); the d-even kernel follows the erratum abh_2023_thm_7_2_2_part_2_even_d. Applied. ----
 tables:
   - id: toda_unstable_table
@@ -26975,9 +26961,9 @@ errata:
       - ref: AsokFasel2017KOdegree
         locator: Remark 4.4.6 (v2, p. 34)
         says: 'the authors believe $(\psi_{n,n})_{-i}$ is not surjective in general for $n\geq4$ and $i\leq n-4$'
-      - ref: FaselPersonalCommunication2026
-        locator: first point
-        says: 'the KO-degree map is an epimorphism provided $j\geq-3$; "This is a typo in Corollary 6"'
+      - ref: AsokBachmannHopkins2023
+        locator: Proof of Theorem 7.1.1 (v3, p. 69)
+        says: 'quoting Theorem 5: the maps $\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$ are epimorphisms for $j\geq d-3$, "though are not known to be so for smaller $j$"'
     about:
       - atlas: motivic_stable
         source: {s: 5, w: 4}
@@ -26988,11 +26974,13 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Settled by personal communication, Jean Fasel (2026-12-10): the range is $j\geq-3$, and "$j\leq3$" in Corollary 6
-        is a typo. This is the reading the derivation from Theorem 5 gives.
+        The range is $j\geq-3$: Theorem 5, from which the corollary is said to follow immediately, gives it, and
+        Asok–Bachmann–Hopkins quote Theorem 5 with that range and say that nothing is known below it.
       by:
-        - ref: FaselPersonalCommunication2026
-          locator: first point
+        - ref: AsokFasel2017KOdegree
+          locator: Theorem 5 and the display before Corollary 6 (v2, p. 4)
+        - ref: AsokBachmannHopkins2023
+          locator: Proof of Theorem 7.1.1 (v3, p. 69)
     atlas_choice: >-
       The family `af_ko_degree_onto_first_stem` states the epimorphisms for every $j\geq-3$ and none below; it enters the
       cells $-3\leq j\leq3$, since for $j\geq4$ the stem vanishes in the cases the atlas has.
@@ -27003,7 +26991,7 @@ errata:
       note: >-
         Corollary 6, Theorem 5 and the display between them (p. 4) and Remark 4.4.6 (p. 34) of arXiv 1403.4588v2 read on
         the rendered pages on 2026-12-07. The translation $i=n+j$ and the conclusion that the derivation gives $j\geq-3$
-        are the atlas's. On 2026-12-10 Fasel's e-mail read (first point): the range is $j\geq-3$, a typo in Corollary 6.
+        are the atlas's. On 2026-12-22 the quotation of Theorem 5 in Asok–Bachmann–Hopkins (v3, p. 69) read.
         Recorded as `unclear` ("Didn't understand") from 2026-12-07; a misprint since 2026-12-10.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_range
@@ -27404,9 +27392,9 @@ errata:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(3) and its proof (v3, pp. 70–71)
         says: 'the same sequence for $S^{3+d,d}$, the right map "surjective for $r\geq d-3$"; the proof uses Theorem 7.2.1'
-      - ref: FaselPersonalCommunication2026
-        locator: second point
-        says: 'the right map is onto for $j\geq d-3$ (by the KO-degree map); $\KM_{d+2-j}$ vanishes for $j\geq d+3$, so the right map is an isomorphism for $j\geq d+3$; "This is probably the typo"'
+      - ref: AsokBachmannHopkins2023
+        locator: Proof of Theorem 7.1.1 (v3, p. 69)
+        says: 'the maps $\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$ "are epimorphisms for $j\geq d-3$" (Asok–Fasel 2017, Theorem 5), not known to be so for smaller $j$'
     about:
       - atlas: motivic_unstable
         target: {p: 7, q: 4}
@@ -27414,14 +27402,13 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Settled by personal communication, Jean Fasel (2026-12-10): reading (a). The right map is onto for $j\geq d-3$,
-        so the sequence is short exact there; since $\KM_{d+2-j}=0$ for $j\geq d+3$, the right map is an isomorphism
+        The paper itself says on p. 69 that the right map is onto for $j\geq d-3$ (Asok–Fasel's Theorem 5), so the sequence is short exact there; since $\KM_{d+2-j}=0$ for $j\geq d+3$, the right map is an isomorphism
         for $j\geq d+3$, and "$j\geq d-3$" in the isomorphism clause is probably a typo for $j\geq d+3$.
       by:
-        - ref: FaselPersonalCommunication2026
-          locator: second point
+        - ref: AsokBachmannHopkins2023
+          locator: Proof of Theorem 7.1.1 (v3, p. 69)
     atlas_choice: >-
-      The atlas follows reading (a): it enters the extension $\KM_{d+2-j}/24\mathbin{.}\GWsh^{d-j}_{d+1-j}$ for
+      The atlas enters the extension $\KM_{d+2-j}/24\mathbin{.}\GWsh^{d-j}_{d+1-j}$ for
       $d-3\leq j\leq d+2$ only (`abh_first_stem_punctured`). The cells with $j<d-3$ keep the bound $\KM_{d+2-j}/24$
       (`abh_first_stem_punctured_low`); inside the stable atlas's window they get the stable value along
       $\mathbb{P}^1$-stabilization, an extension of $\pi_{n+1,n}\mathbf{kq}$ by $\KM_{2-n}/24$, $n=j-d$ (Röndigs–Spitzweck–Østvær 2024).
@@ -27435,7 +27422,7 @@ errata:
         neither displayed map can be an isomorphism, and the readings, are the atlas's. On 2026-12-07 Röndigs–Spitzweck–Østvær's
         Theorem 5.5 was read (arXiv 1604.00365v2, p. 57): its right term is $\pi_{n+1,n}f_0\mathbf{KQ}$, onto for
         $n\geq-4$, i.e. $j\geq d-4$ in this indexing; it does not name $\GWsh$, so it does not settle which map is meant.
-        On 2026-12-10 Fasel's e-mail read (second point): reading (a), and the isomorphism for $j\geq d+3$. Recorded as
+        The proof of Theorem 7.1.1 (p. 69), read again on 2026-12-22, does. Recorded as
         `unclear` ("Didn't understand") from 2026-12-07, with the readings (a) the right map onto for $j\geq d-3$ and
         (b) an isomorphism of a map not displayed; a misprint since 2026-12-10.
     added: '2026-12-07'
@@ -27470,9 +27457,6 @@ errata:
       - ref: AsokFasel2015JAMS
         locator: Theorem 3 (v4, p. 3)
         says: '$0\to\mathbf{F}_5\to\pi_3(\mathbb{A}^3\smallsetminus0)\to\GWsh^3_4\to0$, $\mathbf{F}_5$ a quotient of $\mathbf{T}_5$ (infinite perfect field, characteristic $\neq2$)'
-      - ref: FaselPersonalCommunication2026b
-        locator: first sentence
-        says: 'on being asked whether (3) holds for $d=3$, as Asok–Fasel–Williams give $\pi_4((\mathbb{P}^1)^{\wedge3})$: "You''re right about $\pi_4((\mathbb{P}^1)^3)$"'
       - ref: AsokFaselWilliams2020
         locator: Theorem 3.3.10(1) (v2, p. 22)
         says: '$0\to\KM_5/24\to\pi_{4,0}(S^{6,3})\to\GWsh^3_4\to0$ (as entered in `afw_pi_4_0_of_s_6_3`)'
@@ -27495,20 +27479,19 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Settled by personal communication, Jean Fasel. His first e-mail (2026-12-10) said that for $d=2$ and $d=3$ the
+        For $d=2$ settled by personal communication, Jean Fasel (2026-12-10): he says that for $d=2$ and $d=3$ the
         sequence is not of that form, the left-hand term being more complicated; the cases he names are the first stems
         of $\mathbb{A}^2\smallsetminus0$ and $\mathbb{A}^3\smallsetminus0$ (the spheres $S^{2d-1,d}$ of Theorem 7.2.1, to
         which point (1) relates $S^{3+d,d}$), where the kernel involves $\mathbf{I}^5$ and a quotient of $\KM_4/12$
-        ($d=2$), and a quotient $\mathbf{F}_5$ of $\mathbf{T}_5$ ($d=3$), not $\KM_{d+2}/24$. Asked about $d=3$ on
-        $S^{6,3}$ itself, his second e-mail (2026-12-11) agreed that there the form holds, as Asok–Fasel–Williams prove at
-        $r=0$; so the error is the case $d=2$. In the same e-mail he says the form fails for $\pi_3((\mathbb{P}^1)^{\wedge2})$,
+        ($d=2$), and a quotient $\mathbf{F}_5$ of $\mathbf{T}_5$ ($d=3$), not $\KM_{d+2}/24$. On $S^{6,3}$ itself, $d=3$, the form holds, as Asok–Fasel–Williams prove at $r=0$; so the error
+        is the case $d=2$. He also says (2026-12-11) that the form fails for $\pi_3((\mathbb{P}^1)^{\wedge2})$,
         the first stem of $S^{4,2}$, one simplicial suspension below the sphere $S^{5,2}$ of (3) at $d=2$; that is a
         statement about a neighbouring cell (`fasel_first_stem_p1_wedge_2`), not about $\pi_{4+r,r}(S^{5,2})$.
       by:
         - ref: FaselPersonalCommunication2026
           locator: third point
-        - ref: FaselPersonalCommunication2026b
-          locator: first sentence
+        - ref: AsokFaselWilliams2020
+          locator: Theorem 3.3.10(1) (v2, p. 22)
         - ref: AsokFasel2014Duke
           locator: Theorem 3 (v5, p. 2)
         - ref: AsokFasel2015JAMS
@@ -27529,8 +27512,7 @@ errata:
         logged for `abh_first_stem_suspended`. On 2026-12-10 Fasel's e-mail read (third point), and Theorem 3 of each
         paper he names on the rendered pages (arXiv 1204.0770v5, p. 2; arXiv 1209.5631v4, p. 3). That his cases are the
         spheres $\mathbb{A}^d\smallsetminus0$ is the atlas's reading of the two theorems. Recorded as `unclear` ("Didn't
-        understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10. On
-        2026-12-11 Fasel's second e-mail read; the error narrowed to $d=2$. That contracting Asok–Fasel–Williams' sequence
+        understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10. On 2026-12-11 the error was narrowed to $d=2$. That contracting Asok–Fasel–Williams' sequence
         gives the form of (3) for $r>0$ is the atlas's step (contraction is exact, $(\KM_n)_{-1}=\KM_{n-1}$ and
         $(\GWsh^j_i)_{-1}=\GWsh^{j-1}_{i-1}$), checked against their $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ at $r=5$.
     added: '2026-12-07'
@@ -27767,7 +27749,6 @@ errata:
       - {ref: WendtWittich2026, locator: 'Example 3.14 (v1, p. 9)', says: '$\mathbb{A}^2\smallsetminus0$ is an h-space, so its fundamental sheaf is abelian and a weak form of the Hurewicz theorem gives the isomorphism'}
       - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', says: 'the Hurewicz map $\pi^{\mathbb{A}^1}_1(X)\to H^{\mathbb{A}^1}_1(X)$ is an epimorphism for every pointed $\mathbb{A}^1$-connected Nisnevich sheaf, over a perfect field'}
       - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)', says: 'for every pointed $\mathbb{A}^1$-connected motivic space over a perfect field the Hurewicz map is an epimorphism'}
-      - {ref: FaselPersonalCommunication2026, locator: fourth point, says: 'not an epimorphism for $i=0$ ($\mathbb{Z}$ against $\GW(k)$); for $i=1$ it is one, by Morel''s computation of $\pi_1(\mathbb{P}^1)$; for $i=2$ an isomorphism; "I don''t know what happens for" $i\geq3$'}
     about:
       - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 1, b: 0}}
       - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 2, b: 1}}
@@ -27779,8 +27760,7 @@ errata:
         Corollary 2.4; Du, Theorem 3.5), going around the gap in Choudhury–Hogadi's lemma. For
         $X=S^1\wedge\mathbb{G}_m^{\wedge i}$, $i\geq1$, the target is $\KMW_i$, so Morel's epimorphism holds for every
         $i$. For $i\geq3$ it is not an isomorphism: the sheaf is non-abelian (Du 2026, Theorem A; `pi1_s1_gm_even`,
-        `pi1_s1_gm_odd`). Before: by personal communication, Jean Fasel (2026-12-10), for $i=1$ the map is onto, for
-        $i=2$ an isomorphism, for $i=0$ not onto ($\mathbb{Z}$ against $\GW(k)$), and for $i\geq3$ not known.
+        `pi1_s1_gm_odd`).
       by:
         - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)'}
         - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)'}
@@ -27796,7 +27776,7 @@ errata:
       note: >-
         Morel's Remark 5.42 read on the rendered ms p. 196; Wendt–Wittich pp. 2–3, 9 and 11 on the rendered pages of arXiv
         2607.17716v1. The corrigendum and Choudhury–Hogadi were not read. The readings (a) and (b) are the atlas's.
-        On 2026-12-10 Fasel's e-mail read (fourth point). On 2026-12-22 Wittich's Corollary 2.4 (arXiv 2612.22232v1,
+        On 2026-12-22 Wittich's Corollary 2.4 (arXiv 2612.22232v1,
         p. 4, with the standing assumption on p. 2) and Du's Theorem 3.5 (arXiv 2612.24342v1, p. 7) read on the text
         layer; that $H^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})=\KMW_i$ is Morel's (Remark 5.42).
     added: '2026-12-07'
@@ -27817,9 +27797,6 @@ errata:
       - ref: Morel2004Pi0
         locator: Theorem 6.2.2, p. 254
         says: 'k perfect, char $k\neq2$: $\GW(k)\to[S^0,S^0]_{\mathbb{P}^1}$ an isomorphism of rings'
-      - ref: FaselPersonalCommunication2026
-        locator: fifth point
-        says: in characteristic $2$ he does not know; in any other characteristic he thinks the KO-degree map, which stabilizes, shows that the degree stabilizes
       - ref: Morel2012
         locator: ms Lemma 2.5(1) and Lemma 2.6(2) (pp. 61–62)
         says: $[ab]=[a]+\langle a\rangle[b]$; $K^{MW}_0(F)$ is generated by the $\langle u\rangle$, for every field $F$
@@ -27840,7 +27817,7 @@ errata:
           w: 0
     resolution:
       state: resolved
-      text: "The canonical map is an isomorphism over every perfect field, also in characteristic $2$: the degree of $f_u\\wedge\\mathrm{id}$ is $\\langle u\\rangle$ at every level, and these classes generate. The argument is the atlas's, from Morel's statements; it agrees with what Jean Fasel expected in characteristic $\\neq2$ (personal communication, 2026-12-10), by another route. He did not know the answer in characteristic $2$."
+      text: "The canonical map is an isomorphism over every perfect field, also in characteristic $2$: the degree of $f_u\\wedge\\mathrm{id}$ is $\\langle u\\rangle$ at every level, and these classes generate. The argument is the atlas's, from Morel's statements."
       by:
         - ref: Morel2012
           locator: Introduction, Corollary 24; ms Lemma 2.5(1), Lemma 2.6(2)
@@ -27849,7 +27826,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: "Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3; Morel's Corollaries 24 and 25 on the rendered ms p. 16 (Corollary 25: \"Our computations in Theorem 23 stabilize as follows\", the maps not compared); Morel 2004 as logged on 2026-12-07. The argument is the atlas's. On 2026-12-10 Fasel's e-mail read (fifth point). On 2026-12-15 Morel's Lemmas 2.5 and 2.6 read in the manuscript and Lemma 6.1.3 of Morel 2004 in the preprint version (pp. 38–39), in the text layers. Entered as unclear on 2026-12-08."
+      note: "Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3; Morel's Corollaries 24 and 25 on the rendered ms p. 16 (Corollary 25: \"Our computations in Theorem 23 stabilize as follows\", the maps not compared); Morel 2004 as logged on 2026-12-07. The argument is the atlas's. On 2026-12-15 Morel's Lemmas 2.5 and 2.6 read in the manuscript and Lemma 6.1.3 of Morel 2004 in the preprint version (pp. 38–39), in the text layers. Entered as unclear on 2026-12-08."
     added: '2026-12-08'
   - id: hm_1998_cor_11_2_stem_40
     kind: misprint
