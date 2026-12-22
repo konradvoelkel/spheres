@@ -124,7 +124,28 @@ The graded pieces of $k$ are added over $w$.
     $1\le f\le64$; `algnov` has $d_2$ for $f\le15$, $d_3$ to 31, $d_4$ to 46, $d_5$ to 53, $d_6$ to 56, and the last eight survive. That eight survive is a theorem:
     $\mathrm{Ext}^{1,128}$ of $BP_*BP$ is cyclic of order $2^8$ (Novikov). The lengths to $f=25$ are confirmed (§4), the others are not.
   - 142 and 143 rest in part on the 1-line in stem 143, in the same way (2 each); five classes survive, as $\mathrm{Ext}^{1,144}$ has order $2^5$.
-  - The rest, source stems of the differentials without which a bound rises: 121 for 120, 121; 124 and 125 for 123 to 125; 126 for 125 to 127; 131 to 134 for 130 to 134;
-    140 to 144 for 139 to 144; 148 for 147, 148; 150 for 149, 150. Those from 121 and from 131 on are from `algnov` only.
+  - 123 to 125 rest on $d_3$ from $(124,7,64)$, $d_4$ from $(125,6,64)$ and $d_3$ from $(126,4,65)$ and $(126,6,65)$. In the sphere, Lin, Wang, Xu list a differential of the
+    same length from each of these bidegrees.
+  - The rest, from `algnov` only. Withholding one of these 21 tridegrees raises both bounds of its row by 1:
+
+    | Source stem | Bounds | Filtration (weight): differentials |
+    |---|---|---|
+    | 121 | 120, 121 | 7 (62): $d_4$ |
+    | 131 | 130, 131 | 9 (68): $d_3$ |
+    | 132 | 131, 132 | 9 (68): two $d_2$ and a $d_3$ |
+    | 133 | 132, 133 | 5 (69): $d_3$ |
+    | 134 | 133, 134 | 18 (68): $d_3$ |
+    | 140 | 139, 140 | 4, 5, 18 (72): $d_3$ |
+    | 141 | 140, 141 | 16, 17, 18 (72): $d_3$; 16 (73): $d_2$ and $d_3$; 18 (73): $d_2$ |
+    | 142 | 141, 142 | 4, 5, 6 (72), 4 (73): $d_3$ |
+    | 143 | 142, 143 | 67 (72): $d_3$ |
+    | 144 | 143, 144 | 4 (74): $d_3$ |
+    | 148 | 147, 148 | 17 (76): $d_3$ |
+    | 150 | 149, 150 | 11 (76): $d_3$ |
+
+    Found by withholding the differentials in groups and halving the groups that matter (withholding can only raise a bound); each can be checked with
+    `ext_bounds.py --without STEM,FILTRATION,WEIGHT`. These 21 suffice: with all other tridegrees above stem 127 that have a differential withheld too,
+    every bound stays. 141 to 143 also use tridegrees where the table lists no differential: without those above stem 128 they are 2, 3 and 1 higher.
+    In $(143,67,72)$ the class lies on the 1-line; that it does not survive is known (above), its $d_3$ is not.
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables and in (D3′) but not on their classical chart, lowers the stems 108 and 109 by one each.
 - Not compared yet: the full data set of Lin, Wang, Xu for the stems 91–121, and from 128 on; also what lies above filtration 25 in the stems 122 to 127.

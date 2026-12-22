@@ -12,6 +12,22 @@ import { page, subnav } from "../frame.mjs";
 
 const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
 const arxiv = (id, name, locator) => `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
+/** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (research/stem-bounds.md §5). */
+const ALGNOV_ALONE = [
+  ["121", "120, 121", "7 (62): d₄"],
+  ["131", "130, 131", "9 (68): d₃"],
+  ["132", "131, 132", "9 (68): two d₂ and a d₃"],
+  ["133", "132, 133", "5 (69): d₃"],
+  ["134", "133, 134", "18 (68): d₃"],
+  ["140", "139, 140", "4, 5, 18 (72): d₃"],
+  ["141", "140, 141", "16, 17, 18 (72): d₃; 16 (73): d₂ and d₃; 18 (73): d₂"],
+  ["142", "141, 142", "4, 5, 6 (72), 4 (73): d₃"],
+  ["143", "142, 143", "67 (72): d₃"],
+  ["144", "143, 144", "4 (74): d₃"],
+  ["148", "147, 148", "17 (76): d₃"],
+  ["150", "149, 150", "11 (76): d₃"],
+];
+
 const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
 const leanFile = (file, text) =>
   REPO ? `<a href="${REPO}/blob/${B.version.commit}/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : text;
@@ -310,8 +326,16 @@ page(EXT.motivic.path, {
       "a theorem: the group Ext¹ there has order 2⁸. The lengths of the differentials come from <code>algnov</code>; Lin, Wang and Xu have the same ones " +
       "up to filtration 25. Without them the bounds are 2⁸¹ and 2⁹⁴.</li>" +
       "<li><strong>120, 121, 130 to 134, 139 to 144 and 147 to 150:</strong> differentials of the cofibre from stems beyond 120, from <code>algnov</code> alone. " +
-      "The atlas knows no published table to compare them with.</li>" +
-      "<li><strong>123 to 125:</strong> differentials from the stems 124 to 126, also from <code>algnov</code>, inside the range compared with Lin, Wang and Xu.</li></ul><p>" +
+      "The atlas knows no published table to compare them with. The next table names them.</li>" +
+      "<li><strong>123 to 125:</strong> a d₃ from stem 124, filtration 7, a d₄ from stem 125, filtration 6, and two d₃ from stem 126, filtrations 4 and 6. " +
+      "Lin, Wang and Xu have differentials of the same length in the sphere from these places.</li></ul>" +
+      "<p>The 21 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
+      "in its row are higher by a factor 2. No other place beyond stem 127 with a differential is needed; for 141 to 143 it also matters that " +
+      "the table lists none in some places.</p>" +
+      '<div class="tablewrap"><table><thead><tr><th scope="col">From stem</th><th scope="col">Bounds</th>' +
+      '<th scope="col">Filtration (weight): differentials</th></tr></thead><tbody>' +
+      ALGNOV_ALONE.map(([stem, bounds, places]) => `<tr><td>${stem}</td><td>${bounds}</td><td>${places}</td></tr>`).join("") +
+      "</tbody></table></div><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
           `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `

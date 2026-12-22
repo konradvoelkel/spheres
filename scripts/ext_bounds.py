@@ -1,11 +1,12 @@
 """Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
 
-    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--write]
+    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
 Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
 the atlas's own program; every run compares it with the published machine table. Without it the published table is used alone. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
-published differentials up to stem 90. --write puts the bounds into data/ext/stem-bounds-2.json."""
+published differentials up to stem 90. --without withholds what FILE says about a tridegree of the cofibre
+and shows which bounds rise: so one sees what each rests on. --write puts the bounds into data/ext/stem-bounds-2.json."""
 
 from __future__ import annotations
 
@@ -131,6 +132,7 @@ class Bounds:
         algnov: Path | None = None,
         last: int = LAST,
         trust: int = 119,
+        without: Iterable[Trideg] = (),
     ) -> None:
         self.N, self.seed = last, seed
         self.trust = (
@@ -139,6 +141,10 @@ class Bounds:
         self.load(ref)
         if algnov:
             self.own_cofibre(algnov)
+        for q in without:
+            self.mach.pop(q, None)
+            self.complete.discard(q)
+            self.clean.discard(q)
         self.third_page()
         self.weights()
         self.solve()
@@ -699,9 +705,15 @@ def main() -> None:
     ap.add_argument("--reference", type=Path, required=True)
     ap.add_argument("--algnov", type=Path)
     ap.add_argument("--seed", type=int, default=KNOWN)
+    ap.add_argument(
+        "--without",
+        nargs="+",
+        default=[],
+        type=lambda s: tuple(int(x) for x in s.split(",")),
+    )
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    b = Bounds(a.reference, a.seed, a.algnov)
+    b = Bounds(a.reference, a.seed, a.algnov, without=a.without)
     if a.algnov:
         print(
             "algnov: E_2 as the table over C predicts in {} tridegrees, all {} differentials of the machine table found".format(
@@ -729,9 +741,17 @@ def main() -> None:
         raise SystemExit("contradicts the published differentials")
     out = [[n, b.after_d2[n], b.bound[n]] for n in range(KNOWN + 1, b.N)]
     print(" ".join(f"{n}:{x}/{y}" for n, x, y in out))
+    if a.without:
+        full = {r[0]: r[2] for r in json.loads(OUT.read_text())["rows"]}
+        print(
+            "higher without these:",
+            {n: f"{full[n]} -> {y}" for n, _, y in out if y != full[n]},
+        )
     if a.write:
-        if a.seed != KNOWN or not a.algnov:
-            raise SystemExit("--write needs the default seed and --algnov")
+        if a.seed != KNOWN or not a.algnov or a.without:
+            raise SystemExit(
+                "--write needs the default seed, --algnov and no --without"
+            )
         doc = {
             "columns": ["stem", "after_d2", "bound"],
             "seed": KNOWN,
