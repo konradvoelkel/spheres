@@ -127,7 +127,9 @@ const NOVIKOV =
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
   `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 120, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
   "d₂ to d₁₄; the longest it found is a d₉. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
-  "took about 8 minutes and 2.2 GB of memory. No value of the atlas rests on it so far.</p>" +
+  "took about 8 minutes and 2.2 GB of memory.</p>" +
+  '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and those for 110 and 111 rest on two of its differentials alone. ' +
+  "No group in the atlas rests on it.</p>" +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
   "with degrees doubled. Over it a minimal resolution to stem 120 has only 695 generators.</li>" +

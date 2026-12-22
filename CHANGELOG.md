@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The bounds for the stems 94, 95, 110 and 111 are smaller by a factor 4 each: $2^{17}$, $2^{29}$, $2^{23}$, $2^{31}$. The first two use differentials that Isaksen, Wang and Xu
+  published but the program had not read; the last two rest on two $d_3$ of the atlas's program `algnov` that nobody has confirmed.
+  [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what, and that `algnov` finds all 2436 differentials of their machine table.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/) has two pages, "Our tools" and ["Other tools"](https://spheres.konradvoelkel.com/tools/others/). New among ours:
   [`algnov`](https://github.com/konradvoelkel/algnov), for the algebraic Novikov spectral sequence at 2 with its differentials (the Adams spectral
   sequence of the cofibre of $\tau$ over $\mathbb{C}$), to stem 120, by Guozhen Wang's method with a different way to lift the resolution.

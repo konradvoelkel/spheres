@@ -32,3 +32,12 @@ def test_the_bounds_leave_room_for_the_image_of_j() -> None:
         if stem % 8 == 7:
             k = (stem + 1) // 8
             assert bound >= 4 + (k & -k).bit_length() - 1
+
+
+def test_what_single_differentials_carry() -> None:
+    """The page and research/stem-bounds.md §5 name the differentials behind these bounds: a change needs a change there."""
+    doc = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))
+    bound = {r[0]: r[2] for r in doc["rows"]}
+    assert [bound[n] for n in (94, 95, 110, 111)] == [17, 29, 23, 31]
+    assert [bound[n] for n in (108, 109, 112, 116, 117)] == [12, 13, 25, 25, 24]
+    assert any("algnov" in s for s in doc["sources"])

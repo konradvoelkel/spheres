@@ -1,9 +1,10 @@
 """Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
 
-    uv run python scripts/ext_bounds.py --reference DIR [--seed 90] [--write]
+    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
-Novikov; both Isaksen, Wang, Xu) of Zenodo. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
+Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-120.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
+the atlas's own program; every run compares it with the published machine table. Without it the published table is used alone. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
 published differentials up to stem 90. --write puts the bounds into data/ext/stem-bounds-2.json."""
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -30,6 +32,12 @@ KNOWN = 90  # Isaksen-Wang-Xu claim completeness to this stem
 type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
 FMAX = 80  # above every class of a positive stem used here
+ALGNOV = (
+    "https://github.com/konradvoelkel/algnov/blob/2896e32/data/algnov-120.csv"
+)
+ALGNOV_SHA256 = (
+    "041b3c07211e605839deddc9739bc235ea9299096a55d3e7a0bf0f89f7d41967"
+)
 
 
 def bits(x: int) -> Iterator[int]:
@@ -117,13 +125,20 @@ class Quotient:
 
 class Bounds:
     def __init__(
-        self, ref: Path, seed: int, last: int = LAST, trust: int = 119
+        self,
+        ref: Path,
+        seed: int,
+        algnov: Path | None = None,
+        last: int = LAST,
+        trust: int = 119,
     ) -> None:
         self.N, self.seed = last, seed
         self.trust = (
             trust  # the machine table of the cofibre is used to this stem
         )
         self.load(ref)
+        if algnov:
+            self.own_cofibre(algnov)
         self.third_page()
         self.weights()
         self.solve()
@@ -234,6 +249,41 @@ class Bounds:
         over = [q for q in listed if listed[q] > self.cof[q]]
         assert not over, over[:3]
         self.machine_top = max(q[1] for q in listed if q[0] > 0)
+
+    def own_cofibre(self, path: Path) -> None:
+        """The cofibre of tau from the atlas's program instead of the machine table: stems to 120, Adams-Novikov filtration s <= 40, every Adams
+        filtration, h_1-towers included. Its counts per tridegree and length are ranks."""
+        if hashlib.sha256(path.read_bytes()).hexdigest() != ALGNOV_SHA256:
+            raise SystemExit(f"{path} is not {ALGNOV}")
+        e2: Counter[Trideg] = Counter()
+        own: dict[Trideg, Counter[int]] = defaultdict(Counter)
+        for r in rows(path):
+            q = int(r["stem"]), int(r["f"]), int(r["weight"])
+            e2[q] = int(r["e2"])
+            for x in r["sources"].split():
+                length, n = x.split(":")
+                own[q][int(length)] = int(n)
+
+        def covered(q: Trideg) -> bool:
+            n, f, w = q
+            s = 2 * w - n
+            return 0 < n <= 120 and 0 <= s <= 40 and f - s <= max(w, 40)
+
+        places = {q for q in set(self.cof) | set(e2) if covered(q)}
+        differ = sorted(q for q in places if e2[q] != self.cof[q])
+        missing = sorted(
+            (q, length)
+            for q, d in self.mach.items()
+            for length, n in d.items()
+            if own[q][length] < n
+        )
+        if differ or missing:
+            raise SystemExit(
+                f"algnov contradicts the table over C at {differ[:5]} or the machine table at {missing[:5]}"
+            )
+        found = sum(sum(d.values()) for d in self.mach.values())
+        self.own_checked = len(places), found
+        self.mach, self.complete, self.clean = own, places, set(places)
 
     # ---- E_3
     def third_page(self) -> None:
@@ -642,10 +692,17 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--reference", type=Path, required=True)
+    ap.add_argument("--algnov", type=Path)
     ap.add_argument("--seed", type=int, default=KNOWN)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    b = Bounds(a.reference, a.seed)
+    b = Bounds(a.reference, a.seed, a.algnov)
+    if a.algnov:
+        print(
+            "algnov: E_2 as the table over C predicts in {} tridegrees, all {} differentials of the machine table found".format(
+                *b.own_checked
+            )
+        )
     print(
         f"unknowns {b.unknowns}, open parameters {b.parameters}; d_2 checked for weights: {b.d2_checked}"
     )
@@ -668,12 +725,17 @@ def main() -> None:
     out = [[n, b.after_d2[n], b.bound[n]] for n in range(KNOWN + 1, b.N)]
     print(" ".join(f"{n}:{x}/{y}" for n, x, y in out))
     if a.write:
-        if a.seed != KNOWN:
-            raise SystemExit("--write needs the default seed")
+        if a.seed != KNOWN or not a.algnov:
+            raise SystemExit("--write needs the default seed and --algnov")
         doc = {
             "columns": ["stem", "after_d2", "bound"],
             "seed": KNOWN,
-            "sources": ["zenodo:8021736", "zenodo:6987157", "zenodo:6987227"],
+            "sources": [
+                "zenodo:8021736",
+                "zenodo:6987157",
+                "zenodo:6987227",
+                ALGNOV,
+            ],
             "rows": out,
         }
         OUT.write_text(json.dumps(doc, separators=(",", ":")) + "\n")

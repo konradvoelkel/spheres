@@ -2715,8 +2715,8 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
   value that is larger is an error (**E103**). The bound is shown on cells without a value. It is used only in the stems a table has
   completely (`complete_to_stem` in the file: 40 classically, 30 over ℂ), which a test compares with longer published tables. Since the
   large table, E103 takes its numbers from there: classically the classes left after d₂, from stem 91 on the bounds below.
-- **Bounds from longer differentials** (Konrad, 2026-12-22): `scripts/ext_bounds.py` derives from published tables (d₂, d₃ to stem 90, the
-  cofibre of τ) and the weights of the large table which differentials are forced, and writes `data/ext/stem-bounds-2.json`. They are the atlas's
+- **Bounds from longer differentials** (Konrad, 2026-12-22): `scripts/ext_bounds.py` derives from published tables (d₂, d₃ to stem 90), the
+  cofibre of τ by the atlas's program `algnov`, compared with the published table in every run, and the weights of the large table which differentials are forced, and writes `data/ext/stem-bounds-2.json`. They are the atlas's
   conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. They determine no group.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
