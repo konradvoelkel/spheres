@@ -4,29 +4,14 @@ The blind test against Isaksen, Wang and Xu is not run here: it needs `data/ext/
 tables of `algnov`, which are local. `private/cofibre-transport-2026-12-22/REPORT.md` records its result.
 """
 
-import importlib.util
-import sys
-from pathlib import Path
+from collections.abc import Sequence
 
+import cofibre_transport as ct
 import pytest
-
-ROOT = Path(__file__).resolve().parent.parent
-
-
-def load(name):
-    spec = importlib.util.spec_from_file_location(
-        name, ROOT / "scripts" / f"{name}.py"
-    )
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
+from cofibre_transport import Cofibre, Space, Trideg
 
 
-ct = load("cofibre_transport")
-
-
-def test_space_is_an_echelon_form():
+def test_space_is_an_echelon_form() -> None:
     s = ct.Space()
     assert s.add(0b110)
     assert s.add(0b011)
@@ -35,16 +20,19 @@ def test_space_is_an_echelon_form():
     assert 0b001 not in s
 
 
-def space_of(*rows):
+def space_of(*rows: int) -> Space:
     s = ct.Space()
     for r in rows:
         s.add(r)
     return s
 
 
-def cofibre(diff, permanent=()):
+def cofibre(
+    diff: dict[int, list[tuple[int, int]]],
+    permanent: Sequence[int] = (),
+) -> tuple[Cofibre, Trideg]:
     co = ct.Cofibre()
-    deg = (10, 3, 5)
+    deg: Trideg = (10, 3, 5)
     co.permanent[deg] = space_of(*permanent)
     for page, pairs in diff.items():
         co.diff[page][deg] = [(s, t, (9, 3 + page, 5)) for s, t in pairs]
@@ -52,21 +40,21 @@ def cofibre(diff, permanent=()):
     return co, deg
 
 
-def test_the_differential_is_read_off_linearly():
+def test_the_differential_is_read_off_linearly() -> None:
     """A class that is a sum of listed sources is decided, and one outside their span is not."""
     co, deg = cofibre({2: [(0b001, 0b100), (0b010, 0b010)]})
     assert ct.differential_on(co, deg, 0b011, 2) == 0b110
     assert ct.differential_on(co, deg, 0b100, 2) is None
 
 
-def test_a_permanent_cycle_extends_the_differential():
+def test_a_permanent_cycle_extends_the_differential() -> None:
     """d_r(x) = d_r(x + p) for a permanent cycle p: this decides x where the table lists only x + p."""
     co, deg = cofibre({2: [(0b001, 0b100)]}, permanent=[0b011])
     assert ct.differential_on(co, deg, 0b010, 2) == 0b100
     assert ct.source_page(co, deg, 0b010) == (2, 0b100)
 
 
-def test_a_generator_and_its_tau_multiples():
+def test_a_generator_and_its_tau_multiples() -> None:
     """`elements` is computed from the generators, not from the basis `read_ext` happened to list."""
     ext = ct.Ext()
     free, torsion = (5, 2, 0), (5, 2, 1)
@@ -82,7 +70,7 @@ def test_a_generator_and_its_tau_multiples():
     assert not ext.nonzero((5, 2, 5))
 
 
-def test_a_free_tower_is_a_tau_multiple_at_every_lower_weight():
+def test_a_free_tower_is_a_tau_multiple_at_every_lower_weight() -> None:
     """The bug the blind test found: a free tower reaches every lower weight, so ker i is nonzero there."""
     ext = ct.Ext()
     g = (29, 9, 0)
@@ -97,11 +85,11 @@ def test_a_free_tower_is_a_tau_multiple_at_every_lower_weight():
     "field",
     ["stem", "filtration", "index", "tau_power", "status", "rule", "detail"],
 )
-def test_the_ledger_has_its_columns(field):
+def test_the_ledger_has_its_columns(field: str) -> None:
     assert field in ct.LEDGER_COLUMNS
 
 
-def test_permanence_must_be_proved_not_merely_untested():
+def test_permanence_must_be_proved_not_merely_untested() -> None:
     """A row marked r = 0 says only that no differential was found up to the last page computed.
 
     `read_e2` upgrades it to a proof where the whole E_2 column above the class vanishes inside the computed
@@ -127,7 +115,7 @@ def test_permanence_must_be_proved_not_merely_untested():
     assert ct.proved_permanent(co, (10, 6, 5), 0b1)
 
 
-def test_outside_the_computed_region_nothing_is_proved():
+def test_outside_the_computed_region_nothing_is_proved() -> None:
     """An absent row means "not computed" outside the region, so no column there counts as vanishing."""
     co = ct.Cofibre()
     co.e2_filtration_range = 40
@@ -139,7 +127,7 @@ def test_outside_the_computed_region_nothing_is_proved():
     assert 2 * deg[2] - (deg[0] - 1) > co.e2_filtration_range
 
 
-def test_the_classical_verdict_follows_inverting_tau():
+def test_the_classical_verdict_follows_inverting_tau() -> None:
     """Inverting tau kills the torsion, and a tau-torsion target makes a motivic death classically invisible."""
     ext = ct.Ext()
     free, torsion = (62, 16, 0), (62, 16, 1)
@@ -167,7 +155,7 @@ def test_the_classical_verdict_follows_inverting_tau():
     assert ct.classical_verdict(ext, free, 0, dies_free) == "dies"
 
 
-def test_a_sum_in_job_a_s_notation_is_parsed():
+def test_a_sum_in_job_a_s_notation_is_parsed() -> None:
     """`tau^2*3+5` is tau^2 times generator 3, plus generator 5, at one tridegree."""
     ext = ct.Ext()
     deg = (10, 3, 5)
@@ -180,7 +168,7 @@ def test_a_sum_in_job_a_s_notation_is_parsed():
     assert ext.vector_at(deg, "7") is None  # not a basis element here
 
 
-def test_the_cofibre_index_runs_across_weights():
+def test_the_cofibre_index_runs_across_weights() -> None:
     """In job B's tables the index counts within (stem, filtration) over all weights, as on the sphere.
 
     So it cannot be read off the dimension of one tridegree: (15, 8) holds index 0 at weight 8 and index 1 at

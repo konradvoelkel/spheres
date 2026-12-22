@@ -19,6 +19,7 @@ import csv
 import json
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 PAGES = [
     ("Adams-motivic-E2.csv", 2),
@@ -29,7 +30,24 @@ PAGES = [
 ]
 
 
-def read_table(path: Path) -> dict[tuple[int, int, int], tuple[int, int]]:
+type Gen = tuple[int, int, int]  # stem, Adams filtration, index
+type Key = tuple[
+    int, int, int, int
+]  # the ledger's key: generator and power of tau
+type Ledger = dict[Key, tuple[str, str, str]]  # status, rule, detail
+type Table = dict[Gen, tuple[int, int]]  # weight and tau-torsion order
+type Diffs = dict[
+    str, tuple[int, str, int]
+]  # published name -> page, target, power of tau
+
+
+def gen_of(text: str) -> Gen:
+    """`62.16.0` as a generator of Ext over A_C."""
+    n, f, i = (int(x) for x in text.split("."))
+    return (n, f, i)
+
+
+def read_table(path: Path) -> Table:
     """Each generator's weight and tau-torsion order (0 for a free one)."""
     import gzip
 
@@ -41,10 +59,8 @@ def read_table(path: Path) -> dict[tuple[int, int, int], tuple[int, int]]:
     return out
 
 
-def read_ledger(
-    path: Path,
-) -> dict[tuple[int, int, int, int], tuple[str, str, str]]:
-    out = {}
+def read_ledger(path: Path) -> Ledger:
+    out: Ledger = {}
     for r in csv.DictReader(path.open()):
         key = (
             int(r["stem"]),
@@ -58,29 +74,31 @@ def read_ledger(
 
 def read_dictionary(cofibre: Path) -> dict[str, tuple[int, int, int]]:
     """Published sphere name -> the atlas's generator, through the bottom cell."""
-    by_class: dict[str, tuple[int, int, int]] = {}
+    by_class: dict[str, Gen | None] = {}
     for r in csv.DictReader((cofibre / "bottom-cell-full.csv").open()):
         if r["choices"] != "1":
             continue
         key = r["image"].strip()
-        g = tuple(int(x) for x in r["class"].split("."))
+        g = gen_of(r["class"])
         if key in by_class:
             by_class[key] = None  # two generators with the same image: unusable
         else:
             by_class[key] = g
-    names: dict[str, tuple[int, int, int]] = {}
+    names: dict[str, Gen] = {}
     for r in csv.DictReader((cofibre / "published-names.csv").open()):
         if r["cell"] != "B" or r["choices"] != "1":
             continue
-        g = by_class.get(r["class"].strip())
-        if g is not None:
-            names[r["name"]] = g
+        got = by_class.get(r["class"].strip())
+        if got is not None:
+            names[r["name"]] = got
     return names
 
 
-def read_published(reference: Path, max_stem: int):
+def read_published(
+    reference: Path, max_stem: int
+) -> tuple[Diffs, set[str], dict[int, set[str]]]:
     """Their differentials by source name, and the names that survive to E_infinity."""
-    diffs: dict[str, tuple[int, str]] = {}
+    diffs: Diffs = {}
     present: dict[int, set[str]] = defaultdict(set)
     for fname, page in PAGES:
         path = reference / fname
@@ -105,9 +123,9 @@ def read_published(reference: Path, max_stem: int):
                     )
                 )
                 diffs.setdefault(
-                    r["name"], (page, r["drtarget"].strip(), power)
+                    r["name"], (int(page), r["drtarget"].strip(), power)
                 )
-    survivors = set()
+    survivors: set[str] = set()
     inf = reference / "Adams-motivic-Einfty.csv"
     if inf.exists():
         for r in csv.DictReader(inf.open()):
@@ -116,7 +134,9 @@ def read_published(reference: Path, max_stem: int):
     return diffs, survivors, present
 
 
-def forced_kernel(ledger, table, deg) -> bool:
+def forced_kernel(
+    ledger: Ledger, table: Table, deg: tuple[int, int, int, int]
+) -> bool:
     """Is some class of Ext at `deg` forced to die, yet a *sum* of such classes forced to survive?
 
     A published name holds only up to the other generators of the same weight and tau-torsion, so the published
@@ -129,11 +149,14 @@ def forced_kernel(ledger, table, deg) -> bool:
     report to check by hand, not a verdict.
     """
     n, f, w, t = deg
-    rows = []
+    rows: list[frozenset[str]] = []
     for (gn, gf, gi, j), (status, _rule, detail) in ledger.items():
         if (gn, gf) != (n, f) or j != 0:
             continue
-        gw, gt = table.get((gn, gf, gi), (None, None))
+        wt = table.get((gn, gf, gi))
+        if wt is None:
+            continue
+        gw, gt = wt
         if gw != w:
             continue
         # A generator of a cyclic summand is well defined only modulo the summands of the same degree that a
@@ -146,7 +169,7 @@ def forced_kernel(ledger, table, deg) -> bool:
             return True  # a generator of the span that is not forced to die: the span is not all killed
     # Over F2 the kernel of the map sending each generator to its target is nonzero exactly when the targets
     # are linearly dependent, and two equal targets are the simplest dependence.
-    seen: dict[frozenset, int] = {}
+    seen: dict[frozenset[str], int] = {}
     for r in rows:
         seen[r] = seen.get(r, 0) + 1
     return any(c > 1 for c in seen.values()) or frozenset() in seen
@@ -170,7 +193,7 @@ def main() -> None:
     print(json.dumps(report, indent=1))
 
 
-def fresh_report(names, diffs) -> dict:
+def fresh_report(names: dict[str, Gen], diffs: Diffs) -> dict[str, Any]:
     return {
         "names in the dictionary": len(names),
         "their differentials with a named source in range": 0,
@@ -190,7 +213,15 @@ def fresh_report(names, diffs) -> dict:
     }
 
 
-def compare(report, ledger, names, table, diffs, survivors, max_stem) -> None:
+def compare(
+    report: dict[str, Any],
+    ledger: Ledger,
+    names: dict[str, Gen],
+    table: Table,
+    diffs: Diffs,
+    survivors: set[str],
+    max_stem: int,
+) -> None:
     """Fill `report` from the published tables."""
     for name, (page, target, power) in diffs.items():
         g = names.get(name)
@@ -247,9 +278,9 @@ def compare(report, ledger, names, table, diffs, survivors, max_stem) -> None:
         if v[0] == "survives":
             report["of those, we force survival"] += 1
         elif v[0] == "dies":
-            w, t = table.get(g, (None, None))
-            if w is not None and forced_kernel(
-                ledger, table, (g[0], g[1], w, t)
+            wt = table.get(g)
+            if wt is not None and forced_kernel(
+                ledger, table, (g[0], g[1], wt[0], wt[1])
             ):
                 report[
                     "of those, the name is ambiguous and a sum of them survives"

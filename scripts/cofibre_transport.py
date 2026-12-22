@@ -22,7 +22,7 @@ import gzip
 import json
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -33,6 +33,15 @@ TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 type Gen = tuple[int, int, int]  # stem, Adams filtration, index
 type Elt = tuple[Gen, int]  # a generator and the power of tau
 type Trideg = tuple[int, int, int]  # stem, Adams filtration, weight
+# Reads a cell of one of the tables as a vector at a tridegree: None where the table says `?`.
+type VecReader = Callable[[Trideg, str], int | None]
+
+
+def gen_of(text: str) -> Gen:
+    """`62.16.0` as a generator of Ext over A_C."""
+    n, f, i = (int(x) for x in text.split("."))
+    return (n, f, i)
+
 
 LEDGER_COLUMNS = [
     "stem",
@@ -213,15 +222,16 @@ def read_products(rows: list[dict[str, str]], ext: Ext) -> None:
             cell = r.get(f"h{i}", "")
             if not cell or cell == "?":
                 continue
-            terms = []
+            terms: list[tuple[Gen, int]] = []
+            ok = True
             for term in parse_terms(cell):
                 m = re.fullmatch(r"(?:tau\^(\d+)\*)?(\d+)", term)
                 if not m:
-                    terms = None
+                    ok = False
                     break
                 p = int(m.group(1) or 0)
                 terms.append(((g[0] + dn, g[1] + 1, int(m.group(2))), p))
-            if terms is not None:
+            if ok:
                 ext.products[i, g] = terms
 
 
@@ -251,7 +261,7 @@ class Cofibre:
     proved: set[Trideg] = field(default_factory=set)
     e2: dict[Trideg, int] = field(default_factory=dict)
     e2_filtration_range: int = 40
-    vec: object = None
+    vec: VecReader | None = None
 
     def dim(self, t: Trideg) -> int:
         return len(self.basis.get(t, ()))
@@ -342,7 +352,7 @@ def read_cofibre_tables(tables: Path, cofibre: Path, max_stem: int) -> Cofibre:
             out ^= 1 << co.index[key][1]
         return out
 
-    co.vec = vec  # type: ignore[attr-defined]
+    co.vec = vec
     read_tables_differentials(cofibre, co, max_stem, vec)
     for page in sorted(co.diff):
         for items in co.diff[page].values():
@@ -383,7 +393,7 @@ def read_cofibre_new(folder: Path, max_stem: int) -> Cofibre:
             out ^= 1 << co.index[key][1]
         return out
 
-    co.vec = vec  # type: ignore[attr-defined]
+    co.vec = vec
     read_tables_differentials(folder, co, max_stem, vec)
     for page in sorted(co.diff):
         for items in co.diff[page].values():
@@ -411,7 +421,8 @@ def cofibre_basis_from_maps(
 def read_maps_new(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
     """i and p from job B's `maps.csv`, in the basis of `read_cofibre_new`."""
     maps = Maps()
-    vec = co.vec  # type: ignore[attr-defined]
+    vec = co.vec
+    assert vec is not None
     for r in csv.DictReader((folder / "maps.csv").open()):
         n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
         if n > max_stem + 1:
@@ -435,7 +446,7 @@ def read_maps_new(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
 
 
 def read_tables_differentials(
-    cofibre: Path, co: Cofibre, max_stem: int, vec
+    cofibre: Path, co: Cofibre, max_stem: int, vec: VecReader
 ) -> None:
     """The differentials and the permanent cycles of job B's table in job A's basis."""
     for r in csv.DictReader((cofibre / "differentials.csv").open()):
@@ -463,7 +474,7 @@ def read_tables_differentials(
             co.proved.add(deg)
 
 
-def gz_rows(path: Path):
+def gz_rows(path: Path) -> Iterator[dict[str, str]]:
     with gzip.open(path, "rt") as fh:
         yield from csv.DictReader(fh)
 
@@ -473,7 +484,8 @@ def read_maps_tables(
 ) -> Maps:
     """i and p from job A's `map-i.csv.gz` and `map-p.csv.gz`, in the same basis as `read_cofibre_tables`."""
     maps = Maps()
-    vec = co.vec  # type: ignore[attr-defined]
+    vec = co.vec
+    assert vec is not None
     for r in gz_rows(tables / "map-i.csv.gz"):
         n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
         if n > max_stem + 1:
@@ -547,7 +559,7 @@ def read_maps(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
     for r in csv.DictReader((folder / "bottom-cell-full.csv").open()):
         if int(r["stem"]) > max_stem + 1:
             continue
-        g: Gen = tuple(int(x) for x in r["class"].split("."))  # type: ignore[assignment]
+        g = gen_of(r["class"])
         if g not in ext.weight:
             continue
         if r["choices"] != "1":
@@ -573,7 +585,7 @@ def read_maps(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
         elts: list[Elt] = []
         ok = True
         for term in parse_terms(r["image"]):
-            g: Gen = tuple(int(x) for x in term.split("."))  # type: ignore[assignment]
+            g = gen_of(term)
             t = ext.torsion.get(g)
             if g not in ext.weight or t is None:
                 ok = False
@@ -769,11 +781,16 @@ def source_page(co: Cofibre, deg: Trideg, v: int) -> tuple[int, int] | None:
 
 def is_permanent(co: Cofibre, deg: Trideg, v: int) -> bool:
     space = co.permanent.get(deg)
-    return bool(space) and v in space
+    return space is not None and bool(space) and v in space
 
 
 def unique_preimage(
-    ext: Ext, co: Cofibre, tgt: Trideg, page: int, want: int, i_of
+    ext: Ext,
+    co: Cofibre,
+    tgt: Trideg,
+    page: int,
+    want: int,
+    i_of: Callable[[Elt], tuple[Trideg, int] | None],
 ) -> int | None:
     """The one y in Ext at `tgt` with i(y) = `want`, if there is exactly one.
 
@@ -788,13 +805,14 @@ def unique_preimage(
     found = []
     for mask in range(1, 1 << min(ext.dim(tgt), 12)):
         acc = 0
+        known = True
         for i in bits(mask):
             img = i_of(ext.basis[tgt][i])
             if img is None:
-                acc = None
+                known = False
                 break
             acc ^= img[1]
-        if acc == want:
+        if known and acc == want:
             found.append(mask)
             if len(found) > 1:
                 return None
@@ -821,7 +839,7 @@ def classical_verdict(ext: Ext, g: Gen, j: int, v: Verdict) -> str:
         for term in v.detail.split(" = ", 1)[1].split(" + "):
             name = term.split("*tau^")[0]
             try:
-                tg: Gen = tuple(int(x) for x in name.split("."))  # type: ignore[assignment]
+                tg = gen_of(name)
             except ValueError:
                 return "open"
             if ext.torsion.get(tg, 0) is None:

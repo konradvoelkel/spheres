@@ -28,13 +28,22 @@ import gzip
 import json
 import re
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 BOUNDS = ROOT / "data/ext/stem-bounds-2.json"
 
 type Bideg = tuple[int, int]
+type Gen = tuple[int, int, int]  # stem, Adams filtration, index
+
+
+def gen_of(text: str) -> Gen:
+    """`62.16.0` as a generator of Ext over A_C."""
+    n, f, i = (int(x) for x in text.split("."))
+    return (n, f, i)
 
 
 def rank_f2(vectors: list[int]) -> int:
@@ -59,7 +68,9 @@ def parse_vector(cell: str) -> int:
     return sum(int(x) << i for i, x in enumerate(re.findall(r"\d", cell)))
 
 
-def read_published(reference: Path, to_stem: int, hide_from: int | None):
+def read_published(
+    reference: Path, to_stem: int, hide_from: int | None
+) -> tuple[dict[Bideg, int], dict[Bideg, int], Counter[Bideg]]:
     """(D1)'s ranks and d_2, and (D2)'s d_3 count, per bidegree."""
     dim: dict[Bideg, int] = defaultdict(int)
     for r in csv_rows(reference / "8021736/rank.csv"):
@@ -91,14 +102,22 @@ def read_published(reference: Path, to_stem: int, hide_from: int | None):
     return dim, d2_rank, d3_count
 
 
-def csv_rows(path: Path):
+def csv_rows(path: Path) -> Iterator[dict[str, str]]:
     with gzip.open(path, "rt") if path.suffix == ".gz" else path.open() as fh:
         yield from csv.DictReader(fh)
 
 
-def our_classical(ledger: Path, table: Path):
+def our_classical(
+    ledger: Path, table: Path
+) -> tuple[
+    Counter[Bideg],
+    dict[Bideg, Counter[int]],
+    Counter[Bideg],
+    Counter[Bideg],
+    dict[tuple[Bideg, int], int],
+]:
     """Per bidegree: the tau-free classes, and what the transport forces, by page."""
-    weight: dict[tuple[int, int, int], tuple[int, int]] = {}
+    weight: dict[Gen, tuple[int, int]] = {}
     for r in csv_rows(table):
         weight[int(r["stem"]), int(r["filtration"]), int(r["index"])] = (
             int(r["weight"]),
@@ -122,7 +141,7 @@ def our_classical(ledger: Path, table: Path):
             v = 0
             for term in r["detail"].split(" = ", 1)[1].split(" + "):
                 name = term.split("*tau^")[0]
-                tg = tuple(int(x) for x in name.split("."))
+                tg = gen_of(name)
                 if (
                     weight.get(tg, (0, 0))[1] == 0
                 ):  # a tau-torsion summand vanishes classically
@@ -165,7 +184,7 @@ def main() -> None:
         if 1 <= k[0] <= args.to_stem and dim[k] != free[k]
     ]
 
-    report = {
+    report: dict[str, Any] = {
         "bidegrees where the published rank and our tau-free count differ": len(
             mismatch
         ),
