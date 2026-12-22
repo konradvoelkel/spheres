@@ -40,6 +40,16 @@
   stroke: var(--t-classical);
   stroke-dasharray: 6 4;
 }
+/* Memory, in gigabytes, beside the times in seconds: another unit, so another kind of line. */
+.curves .mem {
+  stroke: var(--t-classical);
+  stroke-dasharray: 6 4;
+}
+.curves .vmem {
+  stroke: var(--t-etale);
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
 .curves .at rect {
   fill: transparent;
 }

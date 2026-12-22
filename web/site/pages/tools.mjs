@@ -26,45 +26,46 @@ const sec = (x) => (x === null ? "–" : `${x < 10 ? x.toFixed(1) : Math.round(x
 const gib = (x) => `${(x / 1024).toFixed(1)} GB`;
 const last = stems.length - 1;
 const MID = degree.indexOf(75);
-const memory = (title, ys) =>
-  `<div><h4>${title}</h4>${curves({
-    xs: stems,
-    series: [{ name: gib(ys[last]), cls: "c8", ys: ys.map((y) => y / 1024) }],
-    ticks: [
-      [0, "0"],
-      [1, "1 GB"],
-      [2, "2 GB"],
-      [3, "3 GB"],
-    ],
-    height: 220,
-    tip: (i) => `stem ${stems[i]}: ${gib(ys[i])}`,
-    label: `${title} against the stem: ${gib(ys[0])} at stem ${stems[0]}, ${gib(ys[last])} at stem ${stems[last]}`,
-  })}</div>`;
+/** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries seconds and gigabytes, the unit in each name. */
+const SHOWN = [
+  ["1 core (s)", "c1", RUNS[0][2]],
+  ["8 cores (s)", "c8", RUNS[3][2]],
+  ["RAM (GB)", "mem", RAM.map((y) => y / 1024)],
+  ["card (GB)", "vmem", VRAM.map((y) => y / 1024)],
+];
 /** What the program costs, measured (Konrad, 2026-12-22): data/ext/cmot-timing.json. */
 const COST =
   `<h3 id="cost">What it costs, up to stem ${stems[last]}</h3><p>The time until the classical stems from 1 to n are complete, on one ` +
   `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all cores, stem ${stems[MID]} takes ${sec(RUNS[3][2][MID])} and stem ${stems[last]} ${sec(RUNS[3][2][last])}; on one core ` +
   `stem ${stems[last]} takes ${sec(RUNS[0][2][last])}. The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
   `at the end only the stems to ${Math.floor(degree[last] / 2)} are complete over ℂ.</p>` +
-  '<h4>Time, logarithmic scale</h4>' +
+  '<h4>Time and memory, one logarithmic axis</h4>' +
+  '<p class="legend">Seconds and gigabytes on the same scale; the unit stands in each name. Memory is that of the run on all cores with the card: ' +
+  "the program's own data in RAM, dashed, and the memory of the process on the card, dotted.</p>" +
   curves({
     xs: stems,
-    series: RUNS.map(([name, cls, ys]) => ({ name, cls, ys })),
+    series: SHOWN.map(([name, cls, ys]) => ({ name, cls, ys })),
     ticks: [
-      [0.1, "0.1 s"],
-      [1, "1 s"],
-      [10, "10 s"],
-      [60, "1 min"],
-      [300, "5 min"],
+      [0.01, "0.01"],
+      [0.1, "0.1"],
+      [1, "1"],
+      [10, "10"],
+      [100, "100"],
+      [1000, "1000"],
     ],
     log: true,
-    height: 320,
-    tip: (i) => `stem ${stems[i]} (stem + filtration ${degree[i]}): ${RUNS.map(([name, , ys]) => `${name} ${sec(ys[i])}`).join("; ")}`,
-    label: `Time against the stem for 1, 2, 4 and 8 cores with the graphics card and 8 cores without it; the numbers are in the table below`,
+    height: 340,
+    tip: (i) =>
+      `stem ${stems[i]} (stem + filtration ${degree[i]}): one core ${sec(RUNS[0][2][i])}, eight cores ${sec(RUNS[3][2][i])}, ` +
+      `RAM ${gib(RAM[i])}, card ${gib(VRAM[i])}`,
+    label:
+      `The cost against the stem: the time on one core and on eight cores with the card, in seconds, and beside them the memory in RAM and on the card, ` +
+      `in gigabytes. At stem ${stems[last]} they are ${sec(RUNS[0][2][last])}, ${sec(RUNS[3][2][last])}, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
+      "Two and four cores, and the run without the card, are in the table below.",
   }) +
-  `<div class="curve-panels">${memory("RAM, 8 cores", RAM)}${memory("Memory of the graphics card, 8 cores", VRAM)}</div>` +
-  "<p>In the first second the program prepares the card, so without it the low stems are faster. From 4 to 8 cores little is gained. " +
-  "Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because nothing beyond was asked for. Without the card the products run on one processor thread only, so that curve says what this program does, not what a " +
+  "<p>In the first second the program prepares the card, so without it the low stems are faster. From 4 to 8 cores little is gained; " +
+  "the table below has those runs. Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because " +
+  "nothing beyond was asked for. Without the card the products run on one processor thread only, so that row says what this program does, not what a " +
   "processor could do.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem</th><th scope="col">Stem + filtration</th>${RUNS.map(([name]) => `<th scope="col">${name}</th>`).join("")}` +
   '<th scope="col">RAM</th><th scope="col">Card</th></tr></thead><tbody>' +
