@@ -288,7 +288,7 @@ Needs Konrad:
   Open: P6 (differentials and extensions to stem 22), then P7–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
   (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
-- [ ] Bounds for the stems 91 to 133 (`research/stem-bounds.md` §5): compare with the full data set of Lin, Wang, Xu; then comparison with tmf, the next
+- [ ] Bounds for the stems 91 to 152 (`research/stem-bounds.md` §5): compare with the full data set of Lin, Wang, Xu; then comparison with tmf, the next
   step towards groups.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.

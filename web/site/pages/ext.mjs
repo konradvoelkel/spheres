@@ -291,7 +291,8 @@ page(EXT.motivic.path, {
       `either, if no class killed by a power of τ interferes. The differentials there were computed by machine and published (${zenodo(6987227, "Isaksen–Wang–Xu")}); ` +
       "the table over ℂ on this page says where nothing interferes.</li></ul>" +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 60 and 80. Up to stem 90 it never found a differential " +
-      "that the published tables do not have. No person has refereed the argument yet. " +
+      "that the published tables do not have. In the stems 122 to 127, up to filtration 25, its d₃ agree with the tables of Lin, Wang " +
+      "and Xu wherever it decides them. No person has refereed the argument yet. " +
       "Least certain are the stems 111, 112, 116 and 117, where the bound uses entries of the machine table for the cofibre that no " +
       "second table confirms, and 108 and 109, where it uses a differential that is missing from the published classical chart. " +
       (REPO

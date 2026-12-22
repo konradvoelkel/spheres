@@ -1,16 +1,17 @@
-# Upper bounds for the 2-primary stable stems 91 to 133
+# Upper bounds for the 2-primary stable stems 91 to 152
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
 corrections are in. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
 
-**Claim.** For $91\le n\le133$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
+**Claim.** For $91\le n\le152$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
 
 **Data.** (D1) $\mathrm{Ext}_{\mathcal A}$ at 2, its products and all $d_2$, to stem 200: Beauvais-Feisthauer, Chua, Chatham (Zenodo 8021736).
 (D2) The classical $d_3$ of Isaksen, Wang, Xu (Zenodo 6987157), complete to stem 90. Only their $d_3$ are used: Burklund, Isaksen, Xu (arXiv 2408.00987,
 §1.2) correct two $d_5$ from stem 71 on, which the files still have in the old form; that touches the comparison in §4, not the bounds. (D3) Their algebraic Novikov spectral sequence, i.e. the
 $\mathbb C$-motivic Adams spectral sequence of the cofibre $C\tau$ (Zenodo 6987227): a machine table to stem 120 and filtration 40, which the
-argument uses, and a curated one to stem 110, which only tests (D4). (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 202.
+argument uses, and a curated one to stem 110, which only tests (D4). (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 231, so classically
+to stem 153. Where a condition below asks for the torsion of a place beyond that range, the program takes it as not satisfied.
 
 **Notation.** $E_r$ is the classical Adams spectral sequence, $\tilde E_r$ the $\mathbb C$-motivic one, 2-completed; $d_r$ lowers the stem by 1, raises the
 filtration by $r$ and keeps the weight; $\tau$ has weight $-1$ and $\tilde E_r[\tau^{-1}]=E_r[\tau^{\pm1}]$. $F^wE_2\subset E_2$ is the image of weight $w$; it decreases with $w$.
@@ -25,7 +26,7 @@ of two: (a) the rank of $d_2$ plus a lower bound for the rank of $d_3$ (§2); (b
 
 ## 2. The differential $d_3$
 
-The entries of $d_3$ on $E_3$ in all bidegrees with $n\le134$ are unknowns over $\mathbb F_2$. True linear equations are collected; on a class where all
+The entries of $d_3$ on $E_3$ in all bidegrees with $n\le153$ are unknowns over $\mathbb F_2$. True linear equations are collected; on a class where all
 solutions agree, $d_3$ is known. The rank of $d_3$ on the span of these classes is the lower bound.
 
 1. *Published values*, source stem $\le90$: $d_3=0$ in a bidegree without a listed $d_3$; $d_3\ne0$ if source and target have dimension 1 and one is listed.
@@ -71,16 +72,19 @@ The graded pieces of $k$ are added over $w$.
 
 ## 4. Tests
 
-- Every published $d_2$ to stem 134 obeys the weight rule (1446 nonzero values).
+- Every published $d_2$ to stem 153 obeys the weight rule (2365 nonzero values).
 - $E_2(C\tau)$ predicted from (D4) equals the curated table in every tridegree with $0<n\le110$ inside the range of (D4), after dropping the second lines of
   classes listed twice ("again").
-- Blind: with the published $d_3$ only to stem 0, 30, 60, 80, the $d_3$ decided beyond, to stem 90, all agree (175, 178, 147, 41 bidegrees), and no bidegree gets more
-  differentials than published. With none, 340 of 499 are found.
+- Blind: with the published $d_3$ only to stem 0, 30, 60, 80, the $d_3$ decided beyond, to stem 90, all agree (179, 182, 155, 44 bidegrees), and no bidegree gets more
+  differentials than published. With none, 342 of 499 are found.
 - Second reader: an independent program for §3 gives the same extra ranks beyond stem 90. The $d_3$ found in the stems 122 to 127 agree with the tables 18–28 of
-  Lin, Wang, Xu (arXiv 2412.10876), obtained by other means: 6 nonzero, 20 zero.
+  Lin, Wang, Xu (arXiv 2412.10876), obtained by other means: 6 nonzero, 20 zero. The equations
+  of the stems 135 to 153 decide 12 more bidegrees inside those tables, all $d_3=0$; the tables have no $d_3$ from there.
+- Longer range: up to stem 133 the larger table alone changes no bound. The unknowns of the stems 135 to 153 lower 19 of them, because the Leibniz
+  rule carries values back from the products.
 
 ## 5. What the bounds depend on
 
-- The machine table beyond stem 110, which no curated chart confirms, matters for four stems: without it 111: 35 (not 33), 112: 27 (25), 116: 31 (28), 117: 30 (27).
+- The machine table beyond stem 110, which no curated chart confirms, matters for four stems: without it 111: 35 (not 33), 112: 27 (25), 116: 26 (25), 117: 25 (24).
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables but not on their classical chart, lowers the stems 108 and 109 by one each.
-- Not compared yet: the full data set of Lin, Wang, Xu for the stems 91–121 and 128–133.
+- Not compared yet: the full data set of Lin, Wang, Xu for the stems 91–121, and from 128 on; also the nonzero $d_3$ above filtration 25 in the stems 122 to 127.

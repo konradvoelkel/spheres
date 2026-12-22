@@ -87,7 +87,7 @@ const OURS =
   `products with h₀, h₁, h₂, … <a href="${LARGE.path}">The large table</a>, up to stem + filtration ${LARGE.tmax}, comes from it. ` +
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(RUNS[3][2][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
-  "table of Isaksen, Wang and Xu, and somewhat more than an hour up to 202. It stores its state, so a longer run goes on from a " +
+  "table of Isaksen, Wang and Xu, somewhat more than an hour up to 202, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a " +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `${COST}<h3 id="speedup">Why it is fast</h3><ol>` +
   "<li><strong>Nassau’s algorithm: few kernels.</strong> The usual way needs the kernel of the whole matrix in each degree. " +

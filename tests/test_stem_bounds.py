@@ -15,7 +15,9 @@ def test_the_bounds_continue_the_large_table() -> None:
     rows = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))[
         "rows"
     ]
-    assert [r[0] for r in rows] == list(range(91, 134))
+    assert [r[0] for r in rows] == list(
+        range(91, large["complete_to_stem"]["classical"])
+    )
     for stem, e3, bound in rows:
         assert e3 == after_d2[stem]
         assert 0 < bound <= e3

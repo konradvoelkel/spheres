@@ -21,6 +21,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
 OUT = ROOT / "data/ext/stem-bounds-2.json"
+SUMMARY = json.loads((ROOT / "data/ext/large-2.json").read_text())
+TMAX: int = SUMMARY[
+    "tmax"
+]  # the table over C is complete to this stem + filtration
+LAST: int = SUMMARY["complete_to_stem"]["classical"]
 KNOWN = 90  # Isaksen-Wang-Xu claim completeness to this stem
 type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
@@ -111,8 +116,13 @@ class Quotient:
 
 
 class Bounds:
-    def __init__(self, ref: Path, seed: int, last: int = 134) -> None:
+    def __init__(
+        self, ref: Path, seed: int, last: int = LAST, trust: int = 119
+    ) -> None:
         self.N, self.seed = last, seed
+        self.trust = (
+            trust  # the machine table of the cofibre is used to this stem
+        )
         self.load(ref)
         self.third_page()
         self.weights()
@@ -180,7 +190,7 @@ class Bounds:
         assert all(
             len(self.free[k]) == d
             for k, d in self.dim.items()
-            if k[0] > 0 and sum(k) <= 202
+            if k[0] > 0 and sum(k) <= TMAX
         )
         # differentials of the cofibre from the machine table; the curated table (h_1-towers marked "loc" and filled in) only
         # tests the prediction: it lists several classes with one target, so counting its rows gives no rank
@@ -213,7 +223,9 @@ class Bounds:
         self.clean = {
             q
             for q in allq
-            if 0 < q[0] <= 119 and listed[q] == self.cof[q] and q not in towers
+            if 0 < q[0] <= self.trust
+            and listed[q] == self.cof[q]
+            and q not in towers
         }
         both = set(self.cof) | set(cur)
         self.cofibre_differs = sorted(
@@ -351,7 +363,10 @@ class Bounds:
         return [1 << i for i in range(self.dim[k])]
 
     def torsion_at(self, k: Bideg, w: int) -> int:
-        """The largest e such that some class of tridegree (k, w) is killed by tau^e and not by tau^(e-1)."""
+        """The largest e such that some class of tridegree (k, w) is killed by tau^e and not by tau^(e-1);
+        beyond the range of the table over C nothing is known, so e is larger than every weight."""
+        if sum(k) > TMAX:
+            return TMAX
         return max([0] + [t - (g - w) for g, t in self.tors[k] if g >= w])
 
     # ---- all d_3 compatible with the constraints: linear equations over F_2 for the matrix entries

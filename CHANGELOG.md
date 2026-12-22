@@ -11,10 +11,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/#our-program) begins with the atlas's own program for Ext over $\mathbb{C}$, its fork of `sseq`: what it
   does, why it is fast (Nassau's signatures, a split by weight, products on a graphics card) and whose work it builds on. The programs of others follow
   as "Other tools". It has curves of the measured cost up to stem 100: time on 1, 2, 4 and 8 cores, with and without the card, and memory. [`/ext/`](https://spheres.konradvoelkel.com/ext/#method) explains how Ext is computed in general.
-- Sharper bounds for the 2-primary stable stems 91 to 133, a conclusion of the atlas from published differentials and its own table over
-  $\mathbb{C}$: for example at most $2^{17}$ in stem 109, where $d_2$ alone leaves $2^{27}$. On the pages of the stems and at
+- Sharper bounds for the 2-primary stable stems 91 to 152, a conclusion of the atlas from published differentials and its own table over
+  $\mathbb{C}$: for example at most $2^{13}$ in stem 109, where $d_2$ alone leaves $2^{27}$. On the pages of the stems and at
   [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds); the argument is in `research/stem-bounds.md`.
-- [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/): Ext over $\mathbb{C}$ at 2 up to stem + filtration 202, computed for the atlas with its fork of `sseq`, as a table to
+- [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/): Ext over $\mathbb{C}$ at 2 up to stem + filtration 231, computed for the atlas with its fork of `sseq`, as a table to
   download, with every class's weight, $\tau$-torsion and products with the $h_i$. With the $d_2$ published by Beauvais-Feisthauer, Chua and Chatham it bounds
   the 2-primary part of every stable stem it has completely; the pages of the stems beyond 40 and the check E103 use these bounds.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
