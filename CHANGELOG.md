@@ -20,7 +20,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what, and that `algnov` finds all 2436 differentials of their machine table.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/) has two pages, "Our tools" and ["Other tools"](https://spheres.konradvoelkel.com/tools/others/). New among ours:
   [`algnov`](https://github.com/konradvoelkel/algnov), for the algebraic Novikov spectral sequence at 2 with its differentials (the Adams spectral
-  sequence of the cofibre of $\tau$ over $\mathbb{C}$), by Guozhen Wang's method with a different way to lift the resolution.
+  sequence of the cofibre of $\tau$ over $\mathbb{C}$), by Guozhen Wang's method with a different way to lift the resolution, and with a chart of its measured time and memory for the stems 50 to 150.
 - The Lean statement of [$\theta_6$](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_theta6/) says what the entry says: some
   element of $\pi^s_{126}$ does not have mod 2 Adams filtration $\geq3$, which is the survival of $h_6^2$. Before, it said only
   $\pi^s_{126}\neq0$, which already follows from a class of order 3. The Adams filtration is a new definition, by maps that are zero on homology. The

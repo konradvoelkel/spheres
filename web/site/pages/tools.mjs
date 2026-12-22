@@ -2,7 +2,7 @@
 import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
-import { LARGE, TIMING } from "../ext.mjs";
+import { LARGE, NOVIKOV_TIMING, TIMING } from "../ext.mjs";
 import { effortTable, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
@@ -144,6 +144,45 @@ const OURS =
 
 const ALGNOV = "https://github.com/konradvoelkel/algnov";
 const arxiv = (id, text = `arXiv ${id}`) => `<a href="https://arxiv.org/abs/${id}">${text}</a>`;
+/** What algnov costs, measured (Konrad, 2026-12-23): data/ext/algnov-timing.json; each stem is a run of its own. */
+const [novStems, novRuns, novTime, novRam] = ["stem", "runs", "seconds_16_threads", "ram_mib_16_threads"].map((name) =>
+  NOVIKOV_TIMING.rows.map((r) => r[NOVIKOV_TIMING.columns.indexOf(name)]),
+);
+const novLast = novStems.length - 1;
+const novGib = (mib) => (mib < 1000 ? `${mib} MB` : gib(mib));
+const NOVIKOV_COST =
+  '<h3 id="novikov-cost">Time and memory</h3>' +
+  `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM. ` +
+  "These are measurements of version <code>2a1295f</code> for s ≤ 40 and the differentials d<sub>r</sub> with r ≤ 14. Each point is a run of its own, from the start to " +
+  "that stem: up to stem 100 the median of five runs, from stem 110 on a single run.</p>" +
+  '<p class="legend">Time in minutes, memory in gigabytes, on the same logarithmic scale. RAM, dashed, is the peak of the whole program. The chart cannot be compared with ' +
+  "the one of <code>cmot</code>: the two programs compute different things within different limits.</p>" +
+  curves({
+    xs: novStems,
+    series: [
+      { name: "time", cls: "c8", ys: minutes(novTime) },
+      { name: "RAM", cls: "mem", ys: novRam.map((y) => y / 1024) },
+    ],
+    ticks: [
+      [0.01, "0.01"],
+      [0.1, "0.1"],
+      [1, "1"],
+      [10, "10"],
+      [100, "100"],
+    ],
+    log: true,
+    height: 300,
+    from: novStems[0] - 10,
+    dots: true,
+    tip: (i) => `stem ${novStems[i]}: ${time(novTime[i])}, RAM ${novGib(novRam[i])} (${novRuns[i] === 1 ? "one run" : `median of ${novRuns[i]} runs`})`,
+    label:
+      `The cost of algnov against the stem, from ${novStems[0]} to ${novStems[novLast]}: the time in minutes and RAM in gigabytes, on 16 threads. ` +
+      `At stem ${novStems[novLast]} they are ${time(novTime[novLast])} and ${novGib(novRam[novLast])}.`,
+  }) +
+  '<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem</th><th scope="col">Time</th>' +
+  '<th scope="col">RAM</th><th scope="col">Runs</th></tr></thead><tbody>' +
+  novStems.map((n, i) => `<tr><th scope="row">${n}</th><td>${sec(novTime[i])}</td><td>${novGib(novRam[i])}</td><td>${novRuns[i]}</td></tr>`).join("") +
+  '</tbody></table></div><p class="legend"><a href="/data/ext/algnov-timing.json" download>The points and the method [JSON]</a></p></details>';
 /** The program for the algebraic Novikov spectral sequence, a repository of its own (Konrad, 2026-12-22). */
 const NOVIKOV =
   '<h2 id="algebraic-novikov">Our program: the algebraic Novikov spectral sequence with its differentials</h2>' +
@@ -152,10 +191,10 @@ const NOVIKOV =
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
   `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
-  "took 21 minutes and 11 GB of memory; to stem 120 it takes 2.5 minutes and 2.6 GB.</p>" +
+  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products.</p>" +
   '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and many of them from stem 110 on rest on its differentials alone. ' +
   "No group in the atlas rests on it.</p>" +
+  NOVIKOV_COST +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
   "with degrees doubled. Over it a minimal resolution to stem 150 has only 1,052 generators.</li>" +
