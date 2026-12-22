@@ -137,3 +137,44 @@ def test_outside_the_computed_region_nothing_is_proved():
         40,
     )  # 2*40 - 9 = 71 > 40, so the target column was never computed
     assert 2 * deg[2] - (deg[0] - 1) > co.e2_filtration_range
+
+
+def test_the_classical_verdict_follows_inverting_tau():
+    """Inverting tau kills the torsion, and a tau-torsion target makes a motivic death classically invisible."""
+    ext = ct.Ext()
+    free, torsion = (62, 16, 0), (62, 16, 1)
+    tgt_torsion, tgt_free = (61, 18, 0), (61, 18, 5)
+    for g, t in (
+        (free, None),
+        (torsion, 1),
+        (tgt_torsion, 1),
+        (tgt_free, None),
+    ):
+        ext.torsion[g] = t
+    assert (
+        ct.classical_verdict(ext, torsion, 0, ct.Verdict("survives", "T0", ""))
+        == "-"
+    )
+    assert (
+        ct.classical_verdict(ext, free, 0, ct.Verdict("survives", "T0", ""))
+        == "survives"
+    )
+    # the whole target is killed by tau, so the class is a cycle after inverting tau
+    dies_torsion = ct.Verdict("dies", "B1!", "d_2(x) = 61.18.0")
+    assert ct.classical_verdict(ext, free, 0, dies_torsion) == "open"
+    # one tau-free summand is enough for the differential to survive inverting tau
+    dies_free = ct.Verdict("dies", "B1!", "d_2(x) = 61.18.0 + 61.18.5")
+    assert ct.classical_verdict(ext, free, 0, dies_free) == "dies"
+
+
+def test_a_sum_in_job_a_s_notation_is_parsed():
+    """`tau^2*3+5` is tau^2 times generator 3, plus generator 5, at one tridegree."""
+    ext = ct.Ext()
+    deg = (10, 3, 5)
+    ext.basis[deg] = [((10, 3, 3), 2), ((10, 3, 5), 0)]
+    for i, e in enumerate(ext.basis[deg]):
+        ext.index[e] = (deg, i)
+    assert ext.vector_at(deg, "tau^2*3+5") == 0b11
+    assert ext.vector_at(deg, "-") == 0
+    assert ext.vector_at(deg, "?") is None
+    assert ext.vector_at(deg, "7") is None  # not a basis element here

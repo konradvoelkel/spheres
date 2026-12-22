@@ -42,6 +42,7 @@ LEDGER_COLUMNS = [
     "status",
     "rule",
     "detail",
+    "classical",
 ]
 
 # h_0, h_1, h_2, h_3 are permanent cycles; (stem, weight) of each.
@@ -124,6 +125,26 @@ class Ext:
     def has_tau_multiple(self, deg: Trideg) -> bool:
         """Is tau * Ext nonzero at `deg`? That subgroup is exactly ker i."""
         return any(j for _, j in self.elements(deg))
+
+    def vector_at(self, deg: Trideg, cell: str) -> int | None:
+        """A sum of this tridegree's own basis elements, written as job A's tables write it: `tau^2*3+5`."""
+        if cell in ("?", ""):
+            return None
+        if cell == "-":
+            return 0
+        out = 0
+        for term in cell.replace(" ", "+").split("+"):
+            if not term:
+                continue
+            power, _, idx = term.rpartition("*")
+            j = 0
+            if power:
+                j = 1 if power == "tau" else int(power.removeprefix("tau^"))
+            e: Elt = ((deg[0], deg[1], int(idx)), j)
+            if e not in self.index or self.index[e][0] != deg:
+                return None
+            out ^= 1 << self.index[e][1]
+        return out
 
     def vector(self, elts: Iterable[Elt]) -> tuple[Trideg | None, int]:
         """The tridegree and the bit vector of a sum of basis elements, all of which must share a tridegree."""
@@ -230,6 +251,7 @@ class Cofibre:
     proved: set[Trideg] = field(default_factory=set)
     e2: dict[Trideg, int] = field(default_factory=dict)
     e2_filtration_range: int = 40
+    vec: object = None
 
     def dim(self, t: Trideg) -> int:
         return len(self.basis.get(t, ()))
@@ -287,6 +309,113 @@ def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
                     for later in range(page + 1, co.top_page + 2):
                         co.boundary[later][tgt_deg].add(tgt)
     return co
+
+
+def read_cofibre_tables(tables: Path, cofibre: Path, max_stem: int) -> Cofibre:
+    """The same Cofibre, built from job A's table format (version 1) and job B's table in that basis.
+
+    Here a class is an index, not a monomial, and `permanent.csv` carries `zero_through`, so permanence is read
+    off rather than proved from E_2. The two readers are independent: running both and diffing the ledgers is
+    the cross-check `private/cofibre-transport-2026-12-22/REPORT.md` §9 reports.
+    """
+    co = Cofibre()
+    for r in gz_rows(tables / "cofiber.csv.gz"):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        co.basis[n, f, w].append(r["index"])
+    for deg, names in co.basis.items():
+        for i, name in enumerate(names):
+            co.index[f"{deg[0]}.{deg[1]}.{deg[2]}.{name}"] = (deg, i)
+
+    def vec(deg: Trideg, cell: str) -> int | None:
+        """A sum of indices at `deg` as a bit vector; None for `?`, 0 for `-`."""
+        if cell == "?" or cell == "":
+            return None
+        if cell == "-":
+            return 0
+        out = 0
+        for term in cell.split("+"):
+            key = f"{deg[0]}.{deg[1]}.{deg[2]}.{term.strip()}"
+            if key not in co.index:
+                return None
+            out ^= 1 << co.index[key][1]
+        return out
+
+    co.vec = vec  # type: ignore[attr-defined]
+    read_tables_differentials(cofibre, co, max_stem, vec)
+    for page in sorted(co.diff):
+        for items in co.diff[page].values():
+            for _, tgt, tgt_deg in items:
+                if tgt:
+                    for later in range(page + 1, co.top_page + 2):
+                        co.boundary[later][tgt_deg].add(tgt)
+    return co
+
+
+def read_tables_differentials(
+    cofibre: Path, co: Cofibre, max_stem: int, vec
+) -> None:
+    """The differentials and the permanent cycles of job B's table in job A's basis."""
+    for r in csv.DictReader((cofibre / "differentials.csv").open()):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        page = int(r["page"])
+        deg, tgt_deg = (n, f, w), (n - 1, f + page, w)
+        src, tgt = vec(deg, r["source"]), vec(tgt_deg, r["target"])
+        if src is None or tgt is None:
+            continue
+        co.diff[page][deg].append((src, tgt, tgt_deg))
+        co.top_page = max(co.top_page, page)
+    for r in csv.DictReader((cofibre / "permanent.csv").open()):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        deg = (n, f, w)
+        v = vec(deg, r["class"])
+        if v is None or not v:
+            continue
+        co.permanent[deg].add(v)
+        # `all` means no longer differential is possible; `14` only that none was found to the last page.
+        if r["zero_through"] == "all":
+            co.proved.add(deg)
+
+
+def gz_rows(path: Path):
+    with gzip.open(path, "rt") as fh:
+        yield from csv.DictReader(fh)
+
+
+def read_maps_tables(
+    tables: Path, ext: Ext, co: Cofibre, max_stem: int
+) -> Maps:
+    """i and p from job A's `map-i.csv.gz` and `map-p.csv.gz`, in the same basis as `read_cofibre_tables`."""
+    maps = Maps()
+    vec = co.vec  # type: ignore[attr-defined]
+    for r in gz_rows(tables / "map-i.csv.gz"):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        g: Gen = (n, f, int(r["index"]))
+        v = vec((n, f, w), r["image"])
+        if v is None:
+            maps.undetermined_bottom.add(g)
+        else:
+            maps.bottom[g] = ((n, f, w), v)
+    for r in gz_rows(tables / "map-p.csv.gz"):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        name = f"{n}.{f}.{w}.{r['index']}"
+        # p lands one stem down, one filtration and one weight up, on the sphere.
+        deg = (n - 1, f + 1, w + 1)
+        v = ext.vector_at(deg, r["image"])
+        if v is None:
+            maps.undetermined_top.add(name)
+        elif v:
+            maps.top[name] = (deg, v)
+    return maps
 
 
 def read_e2(folder: Path, co: Cofibre, max_stem: int) -> None:
@@ -591,6 +720,35 @@ def unique_preimage(
     return found[0] if len(found) == 1 else None
 
 
+def classical_verdict(ext: Ext, g: Gen, j: int, v: Verdict) -> str:
+    """What the verdict says about the classical Adams spectral sequence, which is this one with tau inverted.
+
+    Inverting tau gives Ext_A[tau^{±1}] (Dugger-Isaksen), so a tau-torsion class contributes nothing
+    classically, and tau^k x has the same classical image as x. Hence:
+
+    - a class killed by tau is "-": it is not there classically;
+    - a forced death counts classically only if its target survives tau-inversion, that is if some summand of the
+      target is tau-free; a tau-torsion target becomes zero, so x is a classical cycle on that page but may still
+      be hit by a longer one, which this program cannot see: "open";
+    - a proved permanent cycle is classically permanent too.
+    """
+    if ext.torsion[g] is not None:
+        return "-"
+    if v.status == "survives":
+        return "survives"
+    if v.status == "dies" and v.rule == "B1!" and " = " in v.detail:
+        for term in v.detail.split(" = ", 1)[1].split(" + "):
+            name = term.split("*tau^")[0]
+            try:
+                tg: Gen = tuple(int(x) for x in name.split("."))  # type: ignore[assignment]
+            except ValueError:
+                return "open"
+            if ext.torsion.get(tg, 0) is None:
+                return "dies"  # a tau-free summand of the target survives inverting tau
+        return "open"  # the whole target is tau-torsion, so it vanishes classically
+    return "open"
+
+
 def describe(ext: Ext, deg: Trideg, mask: int) -> str:
     return " + ".join(
         f"{g[0]}.{g[1]}.{g[2]}" + (f"*tau^{j}" if j else "")
@@ -708,6 +866,11 @@ def apply_tau(ext: Ext, out: dict[Elt, Verdict]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cofibre", type=Path, required=True)
+    ap.add_argument(
+        "--tables",
+        type=Path,
+        help="job A's tables; with it, --cofibre is read in that basis (job B's ctau-* folder)",
+    )
     ap.add_argument("--max-stem", type=int, default=112)
     # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
     # B2 would then draw conclusions from an absence that is only the cut.
@@ -716,8 +879,15 @@ def main() -> None:
     args = ap.parse_args()
 
     ext = read_ext(TABLE, args.max_stem, args.max_filtration)
-    co = read_cofibre(args.cofibre, args.max_stem)
-    maps = read_maps(args.cofibre, ext, co, args.max_stem)
+    if args.tables:
+        co = read_cofibre_tables(args.tables, args.cofibre, args.max_stem)
+    else:
+        co = read_cofibre(args.cofibre, args.max_stem)
+    maps = (
+        read_maps_tables(args.tables, ext, co, args.max_stem)
+        if args.tables
+        else read_maps(args.cofibre, ext, co, args.max_stem)
+    )
     verdicts = transport(ext, co, maps, args.max_stem)
 
     counts: dict[str, int] = defaultdict(int)
@@ -726,13 +896,26 @@ def main() -> None:
         counts[v.status] += 1
         by_rule[f"{v.status}:{v.rule}"] += 1
     per_stem: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
-    for (g, _), v in verdicts.items():
+    classical: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for (g, j), v in verdicts.items():
         per_stem[g[0]][v.status] += 1
+        if j == 0:
+            classical[g[0]][classical_verdict(ext, g, j, v)] += 1
     summary = {
         "verdicts": dict(counts),
         "by_rule": dict(sorted(by_rule.items())),
         "per_stem": {
             str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
+        },
+        # The classical question, per stem, over the tau-free generators only. A stem's order also needs the
+        # differentials coming in from the stem above, so "open_n_and_above" adds the next stem's open places.
+        "classical": {
+            str(n): dict(
+                sorted(classical[n].items()),
+                open_n_and_above=classical[n]["open"]
+                + classical[n + 1]["open"],
+            )
+            for n in sorted(classical)
         },
     }
     print(
@@ -747,7 +930,18 @@ def main() -> None:
             w = csv.writer(fh)
             w.writerow(LEDGER_COLUMNS)
             for (g, j), v in sorted(verdicts.items()):
-                w.writerow([g[0], g[1], g[2], j, v.status, v.rule, v.detail])
+                w.writerow(
+                    [
+                        g[0],
+                        g[1],
+                        g[2],
+                        j,
+                        v.status,
+                        v.rule,
+                        v.detail,
+                        classical_verdict(ext, g, j, v),
+                    ]
+                )
         (args.out / "summary.json").write_text(
             json.dumps(summary, indent=1) + "\n"
         )
