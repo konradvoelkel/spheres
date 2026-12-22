@@ -101,8 +101,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Leads pipeline, stages B and C (`research/leads-pipeline.md` §12; stage A live since 2026-12-21, B and C off): a
   GitHub machine user and its fine-grained token, a separate Anthropic key, both into the server vault; repository
   settings (allow auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels);
-  `weekly.bot_login` set to the machine user's login. Then merge the ledger split (branch `claude/leads-ledger-split`)
-  with its role change (own directory and group), `site/deploy-app.sh`, the first real weekly run only on Konrad's word
+  `weekly.bot_login` set to the machine user's login. Then the server role's change for the ledger (`ledger.db` into its
+  own directory and group; the split itself is live), the first real weekly run only on Konrad's word
   (about $3.50), then `spheres_leads_pr: true`.
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
@@ -199,9 +199,8 @@ the atlas, not an item here.
   2026-12-11: the release page still sits behind a bot check, no preprint on arXiv, no public record of a con-leche
   run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
   2026-12-07.
-- [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
-  spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
-  January 2027.
+- [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
+  the file of 2026-12-21) and hand what is relevant to the literature campaign.
 - [ ] Du 2026 (arXiv 2612.28733), not entered: the Witt layers $L_s/L_{s+1}$ and $(C_2)_{-(2i+s)}\simeq\W/2\W$ (Theorem 5.14), the
   transcendence degrees of Corollary 4.8 and the finite quotients of §6 (no cells). Characteristic 2 stays open (`pi1_s1_gm_open`).
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search

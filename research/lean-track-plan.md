@@ -609,10 +609,15 @@ Every proof below builds with `lake build` and depends only on `propext`, `Class
 
 - T4 (Serre's rational theorem) waits for a Gysin sequence over a base that is not a sphere (below); with it T7.
 - T6: `π₄(SU(3)) = 0`, `π₅(SU(3)) ≅ ℤ`, `π₄(SO(6)) = 0` and `π₅(SO(6)) ≅ ℤ` are proved (above). Not proved: the cells that need the second stem (below). T8, T9: not started.
-- More cells of the stable `C₂` tables: the two of weight 3 without an extension problem are proved. The next ones with a trivial target
-  (`π^{C₂}_{1,4}`, `π^{C₂}_{2,4}`, both `(ℤ/2)²`) need the extension to be split: `π^{C₂}_{p+1,4}(S^{p,0})` is an extension of `π^{C₂}_{p,3}(S^{p,0}) = ℤ/2` by
-  `π_{p+1}(Sᵖ) = ℤ/2`, and the exact sequence does not decide between `ℤ/4` and `(ℤ/2)²` (classically: the top cell of `RP³` splits off after one suspension).
-  Not started.
+- More cells of the stable `C₂` tables, the next ones (looked at on 2026-12-22, by hand, nothing coded):
+  - `π^{C₂}_{1,2} = 0` (`araki_iriye_low_stems.s1_w2`) first. It is on the edge of the equivariant suspension theorem, so
+    `π^{C₂}_{p+1,2}(S^{p,0}) ≅ π_{p+1}(Sᵖ) = ℤ/2` maps onto it. The generator is the image of the fibre inclusion of `η`; the
+    equivariant Hopf map `S^{1+2σ} → S^{1+σ}` has underlying map `η`, so by naturality this is the Hopf map composed with a class of
+    `π^{C₂}_{0,1} = 0` (proved). Missing: the equivariant Hopf map, its underlying class, that naturality.
+  - Then `π^{C₂}_{2,3} = 0` (`s2_w3`) in the same way with `η²`.
+  - `π^{C₂}_{2,4} ≅ (ℤ/2)²` (`s2_w4`): `c2StablePi_two_four` gives `ℤ/2 × K`, and `π_{p+2}(Sᵖ) ≅ ℤ/2` is proved since. Left: `π_{p+2}(Sᵖ)`
+    injects. The sufficient condition named in `EquivariantStemOne.lean` (surjectivity one weight lower) fails: that group is
+    `[ΣᵖRP², Sᵖ] ≅ ℤ/4`, the image `ℤ/2`. It needs that the top cell of `RP³` splits off stably.
 - The rule `spin_cover_sp_iso` is stated and proved (2026-12-18, `SpinCover.lean`): `spinCoverSp n m i h` is the map of `πᵢ` of the covering `Sp(n) → SO(m)`,
   where `h` says that `(n, m)` is `(1, 3)` or `(2, 5)`; the generator writes the target index of a map that exists for single groups as the line through
   its points (`2n + 1`), and the statement's condition `n = 1 ∨ n = 2` gives `h`. `spin_cover_su_iso` (`SU(4) → SO(6)`) needs that covering, which is not built.

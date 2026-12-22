@@ -3,7 +3,7 @@
 Design of 2026-12-07 (requested by Konrad the same day). Status: **stage A live on the server since 2026-12-21**
 (unit `spheres-leads`, daily 05:20 UTC; first file `2026-12-21.jsonl`, 28 leads, all four sources answered).
 **B and C off** (`spheres_leads_pr: false`): no real Claude call made, no account or key yet; the ledger split
-decided for §8 is built on the branch `claude/leads-ledger-split`, not merged. What is left is at the end (§12).
+decided for §8 is merged and live since 2026-12-22, its own directory and group on the server are not. What is left is at the end (§12).
 
 The literature campaign (`scripts/lit.py`, `research/literature/README.md`) reads what was already
 published, by hand and with subagents, on the laptop. This pipeline watches what is **new**, on the server,
@@ -495,10 +495,10 @@ server (`site/deploy-app.sh`'s dry run: every file byte-identical to `origin/mai
    checks `data-and-site`, `lean`, `leads-gate`; bypass for admins and deploy keys) and the labels `leads`,
    `leads-pending`, `leads-approved`, `needs-human`; a separate Anthropic key with its own workspace limit; both
    into the server vault as `spheres_leads_github_token`, `spheres_leads_anthropic_key`.
-2. The ledger split (§8): merge the branch `claude/leads-ledger-split` (`service/store.py` `Ledger`, `mod.py
-   --ledger`, tests), and in the server role a directory `/var/lib/spheres-ledger` with its own group for
+2. The ledger split (§8): the code is live since 2026-12-22 (`ledger.db` next to `spheres.db`, in the backup). Left, in
+   the server role: a directory `/var/lib/spheres-ledger` with its own group for
    `spheres-mod` and `spheres-leads-pr`, `spheres-mod --ledger` pointing there, `spheres-leads-pr` out of the group
-   `spheres`, the ledger in `restic_sqlite_dbs`; then `site/deploy-app.sh` (the moderation moves its old rows once).
+   `spheres`, the file moved there, its new path in `restic_sqlite_dbs` and `restic_paths`.
 3. The first real weekly run, with Konrad's word (it costs ≈ $3.50): locally `leads_pr.py run --claude real
    --github real` against a test branch first, or `systemctl start spheres-leads-pr` on the server; then
    `spheres_leads_pr: true`.
