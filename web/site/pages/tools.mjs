@@ -81,9 +81,10 @@ const COST =
       `in gigabytes. At stem ${stems[last]} they are ${time(T16[last])} on 16 threads, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
       `One core was measured to stem ${stems[end(ONE)]} only, 8 cores with one thread each to stem ${stems[LAST8]}.`,
   }) +
-  `<p><strong>The curves for 8 cores and for 16 threads differ in more than the threads.</strong> The run on 16 threads, two on each core, was set to stem + filtration ${RUN16.target} ` +
-  `and used a later version of the program; the run on 8 cores, one thread on each, was set to ${RUN8.target}. In short runs to ${degree[MID]} the later version took 66 seconds on 8 threads ` +
-  "and 65 on 16, the earlier one 78 on 8. So there the gain came from the program and hardly from the threads; at higher stems this was not measured apart.</p>" +
+  `<p><strong>The curves for 8 cores and for 16 threads differ in more than the threads.</strong> The run on 16 threads, two on each core, used version <code>12b34b1c</code> ` +
+  `of the program and was set to stem + filtration ${RUN16.target}; the run on 8 cores, one thread on each, used the earlier version <code>f2fe2a5</code> and was set to ${RUN8.target}. ` +
+  `Up to ${degree[LAST8]} the first took ${time(T16[LAST8])} and the second ${time(T8[LAST8])}. How much of this is due to the version, the threads, the target or the ` +
+  "disturbance named below was not measured.</p>" +
   "<p>A long run first spends a few seconds and about 1 GB on building the algebra up to its target: " +
   "that is the flat beginning of its lines. The run on one core was set to 151 and starts sooner, so the lines are not comparable at the low stems. " +
   "In the first six minutes of the run on 8 cores other programs used the processor too, so its times up to about stem 110 are too high. " +
