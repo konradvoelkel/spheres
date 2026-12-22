@@ -33,10 +33,11 @@ const time = (x) => (x < 120 ? sec(x) : `${Math.round(x / 60)} minutes`);
 const gib = (x) => `${(x / 1024).toFixed(1)} GB`;
 const last = stems.length - 1;
 const MID = stems.indexOf(100);
-/** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries seconds and gigabytes. */
+/** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries minutes and gigabytes. */
+const minutes = (ys) => ys.map((y) => (y === null ? null : y / 60));
 const SHOWN = [
-  ["1 core", "c1", ONE],
-  ["8 cores", "c8", T8],
+  ["1 core", "c1", minutes(ONE)],
+  ["8 cores", "c8", minutes(T8)],
   ["RAM (CPU)", "mem", RAM.map((y) => y / 1024)],
   ["RAM (GPU)", "vmem", VRAM.map((y) => y / 1024)],
 ];
@@ -46,28 +47,27 @@ const COST =
   `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all cores, stem ${stems[MID]} takes ${time(T8[MID])} and stem ${stems[last]} takes ${time(T8[last])}, ` +
   `with ${gib(RAM[last])} of RAM (CPU) and ${gib(VRAM[last])} of RAM (GPU). The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
   `at the end only the stems to ${Math.floor(degree[last] / 2)} are complete over ℂ.</p>` +
-  "<h4>Time and memory, one logarithmic axis</h4>" +
-  '<p class="legend">Times in seconds, memory in gigabytes, on the same scale. Memory is that of the run on 8 cores: ' +
+  "<h4>Time and memory</h4>" +
+  '<p class="legend">Times in minutes, memory in gigabytes, on the same logarithmic scale. Memory is that of the run on 8 cores: ' +
   "RAM (CPU), dashed, is the program’s own data in main memory; RAM (GPU), dotted, is what it uses on the graphics card.</p>" +
   curves({
     xs: stems,
     series: SHOWN.map(([name, cls, ys]) => ({ name, cls, ys })),
     ticks: [
+      [0.01, "0.01"],
       [0.1, "0.1"],
       [1, "1"],
       [10, "10"],
       [100, "100"],
-      [1000, "1000"],
-      [10000, "10000"],
     ],
     log: true,
     height: 340,
     tip: (i) =>
-      `stem ${stems[i]} (stem + filtration ${degree[i]}): ${ONE[i] === null ? "" : `one core ${sec(ONE[i])}, `}8 cores ${sec(T8[i])}, ` +
+      `stem ${stems[i]} (stem + filtration ${degree[i]}): ${ONE[i] === null ? "" : `one core ${time(ONE[i])}, `}8 cores ${time(T8[i])}, ` +
       `RAM (CPU) ${gib(RAM[i])}, RAM (GPU) ${gib(VRAM[i])}`,
     label:
-      `The cost against the stem: the time on one core and on 8 cores, in seconds, and beside them RAM (CPU) and RAM (GPU), ` +
-      `in gigabytes. At stem ${stems[last]} they are ${sec(T8[last])} on 8 cores, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
+      `The cost against the stem: the time on one core and on 8 cores, in minutes, and beside them RAM (CPU) and RAM (GPU), ` +
+      `in gigabytes. At stem ${stems[last]} they are ${time(T8[last])} on 8 cores, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
       `One core was measured to stem ${stems[ONE.findLastIndex((y) => y !== null)]} only.`,
   }) +
   `<p>The run on 8 cores was set to stem + filtration ${TARGET} from the start, so it first spends about 4 seconds and 1 GB on building the algebra up to there: ` +
