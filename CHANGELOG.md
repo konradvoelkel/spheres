@@ -13,6 +13,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   non-abelian, of class 2 for even and 3 for odd $i$, with abelianization $\KMW_i$ (families `pi1_s1_gm_even`,
   `pi1_s1_gm_odd`). Characteristic 2 stays open. $\pi_2(\mathrm{SL}_2)$ gets its exact kernel $\KMW_4/6h\KMW_4$ and a
   nonsplit extension (Du, Theorem C).
+- The rest of Du's paper: $\pi_{2+m,m}(\mathrm{SL}_2)$ for every $m$ (Theorem C), and for $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i\geq3$, the
+  summands $\KM_{i+2-m}/3$, $\KM_{2i+2-m}/3$ of $\pi_{2+m,m}$ (Theorem 7.1) and the quotient of the contractions of $\pi_1$ in odd weight
+  (Corollary 4.3) as bounds of open cells. Also $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$: its $5$-component is $0$ (Toda 1962).
 
 ## 2026-12-22 — The open problems checked against the literature of 2023–2026
 

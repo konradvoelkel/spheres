@@ -1295,6 +1295,13 @@ vocabularies:
       role: sheaf
       lean: 'TprimeSheaf {k} #0'
       description: Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$ in $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$.
+    - id: KMWmod6h
+      plain: K^MW_#0/6h
+      latex: \KMW_{#0}/6h
+      role: sheaf
+      description: >-
+        The quotient $\KMW_n/6h\KMW_n$ of Milnor–Witt K-theory, $h=1+\langle-1\rangle$, as in Du's Theorem C (Du 2026, arXiv
+        2612.28733); for $n=4$ it is Asok–Fasel's $\mathbf{T}^{\prime}_4$.
     - id: KSp
       plain: KSp_#0
       latex: \mathbf{K}^{\mathrm{Sp}}_{#0}
@@ -9374,9 +9381,8 @@ families:
       every perfect field (Wittich 2026, Corollary 2.4; Du 2026, Theorem 3.5; erratum
       `morel_remark_5_42_degree_one_hurewicz`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant
       sheaves of groups, so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every
-      $b\geq1$. The contractions themselves are not entered: Du (2026) states in his introduction (p. 2) that for
-      $0<m<i-2$ the contraction is abelian exactly when $\{-1\}^m=0$ in Milnor K-theory (modulo $2$ for even $i$) and that
-      higher contractions are abelian (his Theorems 5.13 and 5.14, not read).
+      $b\geq1$. Outside characteristic $2$ Du (2026) says more (`pi1_s1_gm_odd_contractions`); the sheaves are not
+      known.
     sketch: >-
       $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13); the contraction of an epimorphism of strongly
       $\mathbb{A}^1$-invariant sheaves is an epimorphism. Applying both to this sphere is the atlas's step.
@@ -9400,6 +9406,192 @@ families:
         bound; it was dropped after Fasel's e-mail of 2026-12-10 (fourth point), read that day, and restored on
         2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
     added: '2026-12-04'
+  - id: pi2_sl2_contractions_nonsplit
+    atlas: motivic_unstable
+    title: '$\pi_{2+m,m}$ of $\mathbb{A}^2\smallsetminus0$, $m=1,2$'
+    params: [m]
+    where: m >= 1 and m <= 2
+    target: {p: 3, q: 2}
+    source: {a: 2 + m, b: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KMW_{@{4-m}}/6h\mathbin{.}\GWsh^{@{2-m}}_{@{3-m}}'
+      plain: 'K^MW_@{4-m}/6h . GW^@{2-m}_@{3-m}'
+      extension: {sub: '\KMW_{@{4-m}}/6h', quotient: '\GWsh^{@{2-m}}_{@{3-m}}', split: 'no', note: 'the extension class has order 2 (Du 2026, Theorem C)'}
+    statement: >-
+      Du's Theorem C for $m=1,2$: over a perfect field of characteristic $\neq2$ there is a natural exact sequence
+      $0\to\KMW_{4-m}/6h\KMW_{4-m}\to\pi^{\mathbb{A}^1}_{2+m,m}(\mathrm{SL}_2)\to\mathbf{GW}^{2-m}_{3-m}\to0$, $h=1+\langle-1\rangle$,
+      nonsplit in abelian sheaves, with extension class of order $2$. $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is an
+      $\mathbb{A}^1$-weak equivalence. For $m=0$ see `pi_2_0_of_s_3_2`.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem C (v1, p. 3)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorem C read on the page image of p. 3 (120 dpi) and in the text layer. The proofs (§§7–8) were not read; single-author preprint whose methods section names ChatGPT for arguments and drafting.
+    added: '2026-12-22'
+  - id: pi2_sl2_contraction_3
+    atlas: motivic_unstable
+    title: '$\pi_{5,3}$ of $\mathbb{A}^2\smallsetminus0$'
+    params: [m]
+    where: m == 3
+    target: {p: 3, q: 2}
+    source: {a: 2 + m, b: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KMW_{1}/6h\oplus\mathbb{Z}/2'
+      plain: 'K^MW_1/6h + Z/2'
+    statement: >-
+      Du's Theorem C for $m=3$: the sequence $0\to\KMW_1/6h\KMW_1\to\pi^{\mathbb{A}^1}_{5,3}(\mathrm{SL}_2)\to\mathbf{GW}^{-1}_0\to0$
+      has quotient $\mathbb{Z}/2$ and splits. Over $\mathbb{C}$ this is $\mathbb{Z}/2$ (`pi_5_3_of_s_3_2_c`): there $6h=12$ on
+      $\KMW_1(\mathbb{C})=\mathbb{C}^\times$, which is divisible.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem C (v1, p. 3)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorem C read on the page image of p. 3 and in the text layer; the comparison with $\mathbb{C}$ is the atlas's. Proofs not read (see `pi2_sl2_contractions_nonsplit`).
+    added: '2026-12-22'
+  - id: pi2_sl2_contractions_high
+    atlas: motivic_unstable
+    title: '$\pi_{2+m,m}$ of $\mathbb{A}^2\smallsetminus0$, $m\geq4$'
+    params: [m]
+    where: m >= 4
+    target: {p: 3, q: 2}
+    source: {a: 2 + m, b: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KMW_{@{4-m}}/6h'
+      plain: 'K^MW_@{4-m}/6h'
+    statement: >-
+      Du's Theorem C for $m\geq4$: the quotient $\mathbf{GW}^{2-m}_{3-m}$ vanishes, so
+      $\pi^{\mathbb{A}^1}_{2+m,m}(\mathrm{SL}_2)\cong\KMW_{4-m}/6h\KMW_{4-m}$: $\mathbf{GW}/6h$ for $m=4$, and $\W$ for $m\geq5$, since $h$
+      acts as $0$ on $\KMW_{n}=\W$, $n<0$. Over $\mathbb{C}$, $m=4$ gives $\mathbb{Z}/12$ (`pi_6_4_of_s_3_2_c`).
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem C (v1, p. 3)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorem C read on the page image of p. 3 and in the text layer; $h=0$ on $\W$ and the comparison with $\mathbb{C}$ are the atlas's. Proofs not read.
+    added: '2026-12-22'
+  - id: pi2_s1_gm_odd_summands
+    atlas: motivic_unstable
+    title: '$\pi_{2+m,m}$ of $S^{i+1,i}$, odd $i$: summands'
+    params: [i, m]
+    where: i >= 3 and i % 2 == 1 and m >= 0 and m <= 2 * i + 2
+    target: {p: 1 + i, q: i}
+    source: {a: 2 + m, b: m}
+    base: {id: perfect_field, requires: [char_ne_2, char_ne_3]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {contains: ['\KM_{@{i+2-m}}/3\oplus\KM_{@{2*i+2-m}}/3'], note: 'a split summand (Du 2026, Theorem 7.1 and (7.1)); $\KM_j/3=0$ for $j<0$'}
+    statement: >-
+      Du's Theorem 7.1: over a perfect field of characteristic $\neq2,3$ and for odd $i\geq3$, the sheaf
+      $\pi^{\mathbb{A}^1}_{2+m,m}(S^{i+1,i})$ contains $\KM_{i+2-m}/3\oplus\KM_{2i+2-m}/3$ as a split summand for every $m\geq0$: the
+      first from the commutator on $\mathrm{SL}_2$ (the Hopf construction represents $\nu$), the second from a quadratic map on
+      $S^1\times S^2$. The sheaves themselves are not known.
+    techniques: []
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 and (7.1) (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29); Introduction (p. 3)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorem 7.1, (7.1) and the assumption of §7 read in the text layer (p. 29), the introduction on the page image of p. 3. Proofs not read.
+    added: '2026-12-22'
+  - id: pi2_s1_gm_even_summand
+    atlas: motivic_unstable
+    title: '$\pi_2$ of $S^{i+1,i}$, even $i$: a summand'
+    params: [i]
+    where: i >= 4 and i % 2 == 0
+    target: {p: 1 + i, q: i}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2, char_ne_3]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {contains: ['\KM_{@{i+2}}/3'], note: 'a split summand (Du 2026, Theorem 7.1)'}
+    statement: >-
+      Du's Theorem 7.1: over a perfect field of characteristic $\neq2,3$ and for every $i\geq2$ there is a split monomorphism
+      $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
+    techniques: []
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Theorem 7.1 and the assumption of §7 read in the text layer (p. 29). Proofs not read.
+    added: '2026-12-22'
+  - id: pi1_s1_gm_odd_contractions
+    atlas: motivic_unstable
+    title: '$\pi_{1+b,b}$ of $S^{i+1,i}$, odd $i\geq3$'
+    params: [i, b]
+    where: i >= 3 and i % 2 == 1 and b >= 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{@{i-b}}\oplus\KM_{@{3*i-b}}/3'], note: 'a quotient of Du''s $\KMW_{i-b}\oplus2\KM_{2i-b}\oplus\KM_{3i-b}/3$, $2\KM_n$ the image of multiplication by $2$, onto which the sheaf maps with central kernel killed by $2$ (Du 2026, Corollary 4.3)'}
+    statement: >-
+      Du's Corollary 4.3: for odd $i\geq3$ and every $b>0$ the sheaf $\pi^{\mathbb{A}^1}_{1+b,b}(S^{i+1,i})$ is a central extension of
+      $\KMW_{i-b}\oplus2\KM_{2i-b}\oplus\KM_{3i-b}/3$ by a sheaf killed by $2$; after inverting $2$ its abelianization is
+      $\KMW_{i-b}[1/2]\oplus\KM_{2i-b}[1/2]\oplus\KM_{3i-b}/3$. By his Theorem 5.13, for $1\leq b<i-2$ it is abelian exactly when
+      $\{-1\}^b=0$ in $\KM_b(k)$ (for even $i$: modulo $2$). By Corollary 4.2 and Theorem 5.14 it has a summand $\mathbb{Z}$ for
+      $b=2i$ ($\mathbb{Z}/2$ for even $i$) and $\mathbb{Z}/2$ for $b>2i$. The sheaves are not determined there.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Corollaries 4.2 and 4.3 (v1, p. 10)', role: original}
+      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorems 5.13 and 5.14 (v1, p. 23); Introduction (p. 2)', note: 'when the contractions are abelian; the summand Z/2 above 2i'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-22'
+      note: >-
+        Corollaries 4.2, 4.3 (p. 10) and Theorems 5.13, 5.14 (p. 23) read in the text layer; Du's notation $K_i=\KMW_i$, $\mathbf{k}_j(\ell)=\KM_j/\ell$ on pp. 1–2. Proofs not read.
+    added: '2026-12-22'
   - id: abh_first_stem_suspended
     atlas: motivic_unstable
     title: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$

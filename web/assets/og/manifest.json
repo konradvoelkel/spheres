@@ -1,7 +1,7 @@
 {
  "atlas-motivic-unstable": {
   "path": "/motivic-unstable/",
-  "inputs": "089b383178025ab9"
+  "inputs": "eed1cae5d0c0c50e"
  },
  "atlas-c2-unstable": {
   "path": "/c2-unstable/",
@@ -69,7 +69,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "d7a71fad2f32b625"
+  "inputs": "98f4684f626388d1"
  },
  "section-notes": {
   "path": "/notes/",

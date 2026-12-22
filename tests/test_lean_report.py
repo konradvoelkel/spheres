@@ -110,7 +110,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sm["statements"] == len(blocks) == len(REP["statements"])
     # an open value without a bound is counted as open, not as a missing statement (Konrad, 2026-12-18)
     assert sm["skipped"] == len(REP["skipped"])
-    assert sm["open"] == len(REP["open"]) == 5
+    assert sm["open"] == len(REP["open"]) == 6
     assert sm["skipped"] + sm["open"] == len(skipped)
     assert {s["category"] for s in REP["open"]} == {"open"}
     assert "open" not in sm["skipped_by_category"]
@@ -161,10 +161,12 @@ def test_statements_name_their_item() -> None:
 
 def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
-    # the five open values without a bound: four items and one table cell
+    # the six open values without a statement: five items and one table cell (the two contraction families of π_1
+    # have bounds, which the generator does not state for a sheaf of groups)
     assert {s["key"] for s in REP["open"]} == {
         "abh_s3_first_stem_desuspends",
         "pi1_s1_gm_contractions_open",
+        "pi1_s1_gm_odd_contractions",
         "pi1_s1_gm_open",
         "spec_z_pi_3_2_of_s_3_2",
         "yang_2026_so_28_n11.n11_i28",

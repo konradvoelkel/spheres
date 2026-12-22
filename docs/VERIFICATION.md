@@ -4880,3 +4880,14 @@ open there; no later paper answering them was found.
 - Chen, arXiv 2611.39054v1, text layer, pp. 1–4 and 29: Conjecture 1.4 (= Voevodsky's Conjecture 15) and Theorem 1.5. Entered as
   context in `voevodsky_slice_convergence` (Conjecture 13), status unchanged. The proofs were not read; §7 discloses AI use.
 
+## Log, 2026-12-22 (Claude, the rest of Du 2026, arXiv 2612.28733v1)
+
+- Read in the text layer of v1, Theorem C also on the page image of p. 3 (120 dpi): Du's notation $K_i=\KMW_i$ and
+  $\mathbf{k}_j(\ell)=\KM_j/\ell$ (pp. 1–2); Theorem C for all $m$ (p. 3); Corollaries 4.2 and 4.3 (p. 10); Theorems 5.13 and 5.14 (p. 23);
+  the standing assumption $\operatorname{char}k\neq2,3$ of §7 and Theorem 7.1 with (7.1) (p. 29). The proofs were not read.
+- Entered (`citation_checked`, each with the caveat that the paper is a single-author preprint of 2026-12-17 whose methods section names
+  ChatGPT): `pi2_sl2_contractions_nonsplit` ($m=1,2$), `pi2_sl2_contraction_3`, `pi2_sl2_contractions_high` ($m\geq4$), with the symbol
+  `KMWmod6h` for $\KMW_n/6h\KMW_n$; `pi2_s1_gm_odd_summands` and `pi2_s1_gm_even_summand` (open, with the summands of Theorem 7.1 as a
+  bound); `pi1_s1_gm_odd_contractions` (open, with the quotient of Corollary 4.3 as a bound). The values over $\mathbb{C}$ at $m=3,4$
+  agree with `pi_5_3_of_s_3_2_c` and `pi_6_4_of_s_3_2_c` ($\mathbb{Z}/2$, $\mathbb{Z}/12$); $h=0$ on $\W$ is the atlas's step.
+
