@@ -21,7 +21,7 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
-So the input is complete to stem 112, and no longer run is needed for what follows. What is missing is the step from $C\tau$ to the sphere.
+So the input is complete to stem 112, and no longer run is needed for what follows. The step from $C\tau$ to the sphere is built as far as §5 says.
 
 ## 2. Three stages
 
@@ -58,7 +58,7 @@ $S^{0,-1}\xrightarrow{\tau}S^{0,0}\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$. 
 - **Bottom cell** (naturality). Let $x$ survive to $E_r$ of the sphere, and let $\bar x=i_*x$ have $d_r(\bar x)\neq0$. Then $d_{r'}(x)\neq0$ for some
   $r'\leq r$. If $r'=r$, then $i_*d_r(x)=d_r(\bar x)$ on $E_r(C\tau)$. If $r'<r$, then $i_*d_{r'}(x)=0$ on $E_{r'}(C\tau)$: the target is divisible by τ
   up to targets of shorter differentials of $C\tau$.
-- **Top cell** (standard, the geometric boundary theorem). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
+- **Top cell** (read: Ravenel, *Complex Cobordism*, 2nd ed., Theorem 2.3.4, p. 54). $p$ raises the filtration by one and commutes with the differentials, so $d_r(y)=z$ gives
   $d_r(p_*y)=p_*z$ on $E_r$ of the sphere, which can be zero there.
 
 Not forced: the length $r'$; the target modulo τ; hidden τ-extensions; and what the literature settles by Toda brackets and ad hoc arguments. The step
@@ -69,17 +69,26 @@ For a bound none of this is needed: a differential out of stem $n$ ends in stem 
 
 ## 5. The jobs
 
-| | Job | Needs | Done when |
-|---|---|---|---|
-| **A** | Stage 1 writes its tables (§3) | nothing | the tables exist through stem 115 as far as the resolution reaches, with a description of the format and a test |
-| **B** | Stage 2 writes the differentials of $C\tau$ in the basis of stage 1 | the index convention of A | the table exists through stem 112, its ranks equal the published `algnov-150.csv`, $d_2$ obeys Leibniz in the new basis |
-| **C** | Stage 3, the transport: for every class of the sphere the forced differentials, else the possibilities left | A and B; can start on small ranges before | the blind test is passed through stem 90, and the ledger exists for the stems 91 to 112 |
+Done on 2026-12-22:
 
-**The blind test of C.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are not an input. What C calls forced must not
-contradict them, and the share of theirs that C forces is the measure of what the method can do. Only then is anything beyond stem 90 worth reading.
+- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232; other products to 100.
+- **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
+  vanish: every one through stem 95, all but one through stem 103.
+- **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a
+  separate layer, `scripts/cofibre_published.py`.
 
-**The ledger** is the result: per class *forced* (with the reason), *survives*, or *open* (with the possibilities). It says where an argument by a person
-is needed, and which stem has the fewest open places. That stem is the first candidate for a new value.
+**The blind test.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are no input of C. Of their 461 differentials whose
+source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 258. There
+is no contradiction (measured).
+
+**The ledger**, stems 1 to 113, generators of Ext over $\mathbb C$: 9,831 support a differential, 6,245 are permanent cycles, 5,034 are open (measured). For a
+classical stem only the τ-free ones count: 23 of 35 are open in stem 91. No bound of `data/ext/stem-bounds-2.json` gets sharper. Of the open ones 4,326
+wait for one argument: every possible target of a differential is divisible by τ, and it is not decided whether it is hit.
+
+**Next**
+
+1. The top cell at the target of a possible differential, for these 4,326.
+2. Stem 91 class by class. At most 13 classes are left there: which are they, what is known of each, and which need an argument by a person?
 
 Later, in this order, and not started: the ledger decides which are worth it.
 
@@ -91,7 +100,7 @@ Later, in this order, and not started: the ledger decides which are worth it.
 ## 6. For Konrad
 
 How may the atlas publish a value that only its own unreviewed programs have computed? `docs/VERIFICATION.md` has no level for it. Proposal: the ledger
-gets a page beside the bounds, which names what each line rests on, and nothing of it enters the tables of values. Needed when C has passed its test.
+gets a page beside the bounds, which names what each line rests on, and nothing of it enters the tables of values. C has passed its test, so this is due once a line of the ledger is worth showing.
 
 ## 7. Examined and not used
 
