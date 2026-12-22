@@ -233,7 +233,8 @@ page("/lean/", {
       : "Every proof is still <code>sorry</code>.") +
     " Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, " +
     "so the notions of the motivic, C₂-equivariant and étale statements are defined in this project, on mathlib " +
-    "and TauCeti. Nothing here is “proved in Lean” while its proof has a <code>sorry</code>.</p>\n" +
+    "and TauCeti. Nothing here is “proved in Lean” while its proof has a <code>sorry</code>. How a proof here stands to " +
+    'a table that a program of the atlas computed is said <a href="/ext/explainer/#layers">in plain words</a>.</p>\n' +
     '<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts ' +
     'for the atlas it starts from)</caption><thead><tr><th scope="col">Atlas</th>' +
     ["entry", "table", "family", "rule", "map_rule"]

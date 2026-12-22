@@ -2611,3 +2611,38 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(data.rows.length).toBe(360);
   expect(w.errors).toEqual([]);
 });
+
+test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/explainer/");
+  await expect(page.locator("h1")).toHaveText("What a spectral sequence is, in plain words");
+  await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("In plain words");
+  // the worked stem: the same three numbers the large table shows for it
+  const bound = page.locator("#bound + p");
+  const large = await (await page.request.get("/data/ext/large-2.json")).json();
+  const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
+  const [, e2, e3] = large.rows.find(([k]) => k === 126);
+  const [, , b] = stems.rows.find(([k]) => k === 126);
+  await expect(bound).toContainText(`${e2} classes`);
+  await expect(bound).toContainText(`leave ${e3} of them`);
+  await expect(bound).toContainText(`leave ${b}`);
+  await expect(bound).toContainText("not known");
+  // the honest section: no claim that the programs are checked
+  await expect(page.locator("#layers ~ ol li").nth(1)).toContainText("certificate");
+  await expect(page.locator("main")).toContainText("No class, product or differential that cmot or algnov computed");
+  await expect(page.locator("main")).toContainText("It is a theorem about Ext; it proves no stable stem.");
+  // the four pages that carry readers here
+  for (const [path, sel] of [
+    ["/ext/", "main p.lede"],
+    ["/tools/", "main p.lede"],
+    ["/lean/", "main p.lede"],
+    ["/classical-stable/stem/126/", "#adams + p"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`${sel} a[href^="/ext/explainer/"]`), path).toHaveCount(1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ext/explainer/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
