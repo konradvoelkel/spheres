@@ -122,7 +122,7 @@ test("the chart has a circle for every class but the end of the h₀-tower and t
 test("the cost of the program: rows in order, never cheaper with a longer range, and a curve for each run", () => {
   const { columns, rows } = load("cmot-timing");
   assert.ok(rows.every((r) => r.length === columns.length && r[1] >= r[0] + Math.floor((r[0] + 3) / 2)));
-  assert.deepEqual(rows.at(-1).slice(0, 2), [132, 199]);
+  assert.deepEqual(rows.at(-1).slice(0, 2), [136, 205]);
   for (let i = 1; i < rows.length; i++)
     for (let j = 0; j < columns.length; j++) if (rows[i][j] !== null) assert.ok(rows[i][j] >= rows[i - 1][j], `${columns[j]} ${i}`);
   const svg = curves({
