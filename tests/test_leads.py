@@ -34,7 +34,13 @@ from leads.model import (
     serialize,
 )
 from leads.net import FetchError, PoliteFetcher, ReplayFetcher
-from leads.profile import Keyword, Profile, lean_words, normalize
+from leads.profile import (
+    Keyword,
+    Profile,
+    build_profile,
+    lean_words,
+    normalize,
+)
 from literature.names import title_key
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -576,3 +582,19 @@ def test_to_lead_keeps_authors_only_in_core_categories() -> None:
 
     got = to_lead(replace(c, categories=("math.AT",)), PROFILE, CONFIG)
     assert got is not None and got.score == 4
+
+
+def test_only_a_pull_request_on_github_itself_is_a_mathlib_pull() -> None:
+    path = "github.com/leanprover-community/mathlib4/pull/"
+    urls = [
+        f"https://{path}1#issuecomment-9",
+        f"https://example.org/{path}2",
+        f"https://not{path}3",
+    ]
+    effort = {
+        "id": "e",
+        "status": "mathlib_pr_open",
+        "where": [{"url": u} for u in urls],
+    }
+    profile = build_profile({"efforts": [effort]}, {}, {}, "")
+    assert set(profile.mathlib_open_prs) == {1}

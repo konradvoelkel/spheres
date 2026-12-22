@@ -118,7 +118,9 @@ ITEM_COLLECTIONS = (
     "notes",
 )
 _TAUCETI_NAME = re.compile(r"\bTauCeti\.[A-Za-z_][\w.']*[\w']")
-_PULL = re.compile(r"github\.com/leanprover-community/mathlib4/pull/(\d+)")
+_PULL = re.compile(
+    r"https://github\.com/leanprover-community/mathlib4/pull/(\d+)"
+)
 
 
 def _keywords(cfg: Iterable[Any]) -> tuple[Keyword, ...]:
@@ -185,7 +187,7 @@ def _pulls(plain: Mapping[str, Any], status: str) -> Iterator[tuple[int, str]]:
     for e in plain.get("efforts") or []:
         if e.get("status") == status:
             for w in e.get("where") or []:
-                if m := _PULL.search(str(w.get("url") or "")):
+                if m := _PULL.match(str(w.get("url") or "")):
                     yield int(m.group(1)), str(e["id"])
 
 

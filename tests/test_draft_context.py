@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -105,19 +106,37 @@ def test_an_existing_record_of_the_same_source_is_shown(
     ds: draft_context.Dataset,
 ) -> None:
     """A second submission about a source the atlas already has finds the record."""
-    with_url = [
-        it
+    it, url = next(
+        (it, u)
         for it in ds.items
-        if it.collection == "efforts" and "github.com/" in it.text
-    ]
-    it = with_url[0]
-    url = next(
-        u for u in draft_context.URL.findall(it.text) if "github.com/" in u
+        if it.collection == "efforts"
+        for u in draft_context.URL.findall(it.text)
+        if urlsplit(u).hostname == "github.com"
     )
     s = longest(item="", atlas="motivic_stable", ref_id=url, description="")
     text, report = prompt(ds, s)
     assert report["shown"].get("same_source", 0) >= 1
     assert it.text in text
+
+
+@pytest.mark.parametrize(
+    ("url", "repository"),
+    [
+        ("https://github.com/a/repo/blob/main/x.md", "github.com/a/repo"),
+        ("https://www.github.com/a/repo.git", "github.com/a/repo"),
+        ("https://example.org/github.com/a/repo/x", None),
+        ("https://github.com.example.org/a/repo/x", None),
+        ("https://notgithub.com/a/repo/x", None),
+        ("https://github.com@example.org/a/repo/x", None),
+    ],
+)
+def test_only_a_code_host_itself_names_a_repository(
+    url: str, repository: str | None
+) -> None:
+    """A URL that merely contains "github.com" is searched for as a whole, not as a repository."""
+    whole = url.removeprefix("https://").removeprefix("www.")
+    expected = [whole] + ([repository] if repository else [])
+    assert draft_context.source_needles({"ref_id": url}) == expected
 
 
 def test_the_draft_sends_the_excerpt_and_records_its_size(
