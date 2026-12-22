@@ -12,7 +12,7 @@ classification is attached. `Core.lean` is non-generated: its axioms and their d
 one thing read from a Lean file for the placeholders, by a parser that knows only the shape
 `/-- doc -/ axiom Name …` (a test checks that it sees every axiom). Proofs come from the generator's
 own marker blocks. The classical definitions and the lemmas the proofs use are in the non-generated
-adapter `TauCeti.lean`; its top-level declarations are cut out as text (`adapter_decls`), so that a
+files of `ADAPTERS`; their top-level declarations are cut out as text (`adapter_decls`), so that a
 page can show what `SpherePi` is and what `exact spherePi_one_one` rests on.
 """
 
@@ -122,7 +122,12 @@ class Needs:
             need |= more
 
 
-ADAPTER = "AtlasOfSpheres/TauCeti.lean"
+# the files whose definitions and lemmas the glossary on /lean/ shows, in its order; a file later in the list may
+# use names of an earlier one
+ADAPTERS = (
+    "AtlasOfSpheres/TauCeti.lean",
+    "AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean",
+)
 _MODS = r"(?:(?:noncomputable|private|protected)\s+)*"
 _DECL = re.compile(
     rf"^{_MODS}(?P<kind>theorem|lemma|def|abbrev|instance)\b\s*(?P<name>[\w'.]+)?"
@@ -175,6 +180,20 @@ def adapter_decls(text: str) -> dict[str, dict[str, Any]]:
     return out
 
 
+def adapters(lean_dir: Path) -> dict[str, dict[str, Any]]:
+    """The declarations of all files of `ADAPTERS`, in file order, each with its file (from the
+    repository's root). A name declared in two of them would have one anchor for two things."""
+    out: dict[str, dict[str, Any]] = {}
+    for file in ADAPTERS:
+        for name, d in adapter_decls(_read(lean_dir / file)).items():
+            if name in out:
+                raise ValueError(
+                    f"{name} is declared in {out[name]['file']} and lean/{file}"
+                )
+            out[name] = {**d, "file": f"lean/{file}"}
+    return out
+
+
 def _named(text: str, names: set[str]) -> set[str]:
     """The names a piece of Lean text mentions as whole names (`Sphere` not in `MotSphere`)."""
     return {
@@ -188,7 +207,7 @@ class Uses:
     """The adapter's declarations a statement and its proof use, closed under their own code."""
 
     def __init__(self, decls: dict[str, dict[str, Any]]) -> None:
-        self.line = {n: d["line"] for n, d in decls.items()}
+        self.order = {n: i for i, n in enumerate(decls)}
         names = set(decls)
         self.deps = {
             n: _named(d["code"], names) - {n} for n, d in decls.items()
@@ -199,7 +218,7 @@ class Uses:
         while True:
             more = set().union(*(self.deps[n] for n in need)) if need else set()
             if more <= need:
-                return sorted(need, key=lambda n: self.line[n])
+                return sorted(need, key=lambda n: self.order[n])
             need |= more
 
 
@@ -488,7 +507,7 @@ def report(
     blocks, skipped = L.inventory(dom, plain)
     phs = core_placeholders(notions_text(lean_dir))
     needs = Needs(phs)
-    adapter = adapter_decls(_read(lean_dir / ADAPTER))
+    adapter = adapters(lean_dir)
     statements = _statements(blocks, lean_dir, needs, Uses(adapter), audited)
     used = {name for s in statements for name in s["uses"]}
     skips = [_skip_row(s) for s in L.missing(skipped)]
@@ -518,12 +537,14 @@ def report(
         "placeholders": _placeholders(phs, needs, statements),
         # the adapter's declarations that some statement uses, in file order
         "adapter": {
-            "file": f"lean/{ADAPTER}",
-            "decls": {
-                n: {k: d[k] for k in ("kind", "line", "text")}
-                for n, d in sorted(
-                    adapter.items(), key=lambda kv: kv[1]["line"]
+            "files": list(
+                dict.fromkeys(
+                    d["file"] for n, d in adapter.items() if n in used
                 )
+            ),
+            "decls": {
+                n: {k: d[k] for k in ("kind", "file", "line", "text")}
+                for n, d in adapter.items()
                 if n in used
             },
         },

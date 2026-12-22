@@ -41,7 +41,7 @@ export const leanDoc = (doc, where) =>
     .join("");
 // The non-generated adapter's definitions and lemmas that statements use (lean_report.adapter_decls), and one
 // statement with what is known of its proof above it: proved (with its axioms), or not yet.
-export const ADAPTER = LN.adapter || { file: "", decls: {} };
+export const ADAPTER = LN.adapter || { files: [], decls: {} };
 const proofNote = (s) => {
   if (s.audit === "proved") {
     const ax = s.axioms?.length
@@ -93,14 +93,19 @@ export const stmtBlock = (s, withDoc) =>
 // the statements one line says so.
 export const GLOSSARY_PAGE = "/lean/";
 const GLOSSARY_ID = "glossary";
-export const adapterLine = (ss) =>
-  !Object.keys(ADAPTER.decls).some((n) => ss.some((s) => s.uses?.includes(n)))
-    ? ""
-    : `<p class="legend">The linked names are defined by hand on mathlib and TauCeti, in <code>${esc(ADAPTER.file)}` +
-      `</code>: <a href="${GLOSSARY_PAGE}#${GLOSSARY_ID}">what the names mean</a>.</p>`;
+export const adapterLine = (ss) => {
+  const used = new Set(ss.flatMap((s) => s.uses || []).map((n) => ADAPTER.decls[n]?.file));
+  const files = ADAPTER.files.filter((f) => used.has(f)).map((f) => `<code>${esc(f)}</code>`);
+  return files.length
+    ? `<p class="legend">The linked names are defined by hand on mathlib and TauCeti, in ${files.join(" and ")}: ` +
+        `<a href="${GLOSSARY_PAGE}#${GLOSSARY_ID}">what the names mean</a>.</p>`
+    : "";
+};
 /** The glossary on /lean/: every definition and lemma of the adapter, in file order, each name linked to its own. */
 export function glossaryHtml() {
-  const names = Object.keys(ADAPTER.decls).sort((x, y) => (ADAPTER.decls[x].line ?? 0) - (ADAPTER.decls[y].line ?? 0));
+  // by file, then by line (the JSON has its keys sorted)
+  const at = (n) => [ADAPTER.files.indexOf(ADAPTER.decls[n].file), ADAPTER.decls[n].line];
+  const names = Object.keys(ADAPTER.decls).sort((x, y) => at(x)[0] - at(y)[0] || at(x)[1] - at(y)[1]);
   if (!names.length) return "";
   // every name linked, then a declaration's own name unlinked (so that `Sphere.pt` is not cut into `Sphere` and `.pt`)
   const pres = names
@@ -120,11 +125,13 @@ export function glossaryHtml() {
     "These notions would belong in mathlib or TauCeti.</p>\n" +
     "<p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written " +
     "by hand in " +
-    (leanSrcUrl(ADAPTER.file)
-      ? `<a href="${esc(leanSrcUrl(ADAPTER.file))}"><code>${esc(ADAPTER.file)}</code></a>`
-      : `<code>${esc(ADAPTER.file)}</code>`) +
+    ADAPTER.files
+      .map((f) =>
+        leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`,
+      )
+      .join(" and ") +
     `, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}` +
-    `). Here are all ${names.length} of them; a linked name is defined in this file, every other name comes from ` +
+    `). Here are all ${names.length} of them; a linked name is defined in ${ADAPTER.files.length === 1 ? "this file" : "these files"}, every other name comes from ` +
     `mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`
   );
 }

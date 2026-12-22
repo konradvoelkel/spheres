@@ -2048,6 +2048,16 @@ test("Lean boilerplate: the names once on /lean/, item pages link there, the bad
   expect(html).not.toContain('<pre id="lean-def-');
   expect(html).toContain('href="/lean/#glossary"');
   expect(html).toContain('<a href="/lean/#lean-def-StableStem">StableStem</a>');
+  // a name defined in a second file: linked from its statement, with its file named
+  const theta = await (await request.get("/classical-stable/e/classical_stable_pi_126_theta6/")).text();
+  const def = "lean-def-StableStem-AdamsFiltrationAtLeast";
+  expect(theta).toContain(`<a href="/lean/#${def}">StableStem.AdamsFiltrationAtLeast</a>`);
+  expect(theta).toContain("AdamsFiltration.lean</code>: <a");
+  expect(lean).toContain(`<pre id="${def}">`);
+  // in file order: the notions of TauCeti.lean first
+  const at = (n) => lean.indexOf(`<pre id="lean-def-${n}">`);
+  expect(at("Sphere")).toBeLessThan(at("StableStem"));
+  expect(at("StableStem")).toBeLessThan(at("IsZeroOnHomology"));
   const leanText = html.slice(html.indexOf('<h2 id="lean">'), html.indexOf("<h2>How to cite</h2>"));
   expect(extractedWords(leanText) / extractedWords(html.slice(html.indexOf("<body")))).toBeLessThan(0.15);
   // π₃(S²) = ℤ on the page of S²: proved in Lean, the badge a link to the statement on the Toda table's Lean page

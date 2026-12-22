@@ -1173,7 +1173,8 @@ mathlib pins. The placeholders a statement needs are the names it mentions, clos
 placeholders' signatures and group instances: what `#print axioms` reports (equal on all 441
 statements of the audit of 2026-12-04). From non-generated Lean files only two things are read:
 `Core.lean`'s axioms and doc strings, and the named top-level declarations of the adapter
-`TauCeti.lean` as text (2026-12-07). Proofs are read from the generator's marker blocks, as text. The
+`TauCeti.lean` as text (2026-12-07), and since 2026-12-22 of `Theory/Classical/AdamsFiltration.lean`
+(`lean_report.ADAPTERS`; a further file with names that statements use is added there). Proofs are read from the generator's marker blocks, as text. The
 proof state is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited,
 missing); a statement also carries the audit's axioms and the adapter's declarations that it and its
 proof use, closed under their own code.

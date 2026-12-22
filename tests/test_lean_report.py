@@ -338,7 +338,7 @@ def test_adapter_declarations_and_what_each_statement_uses() -> None:
     proof mention, closed under their code (Konrad, 2026-12-07: the page should show what a proof
     rests on, not `by …`)."""
     decls = R.adapter_decls(
-        (ROOT / "lean" / R.ADAPTER).read_text(encoding="utf-8")
+        (ROOT / "lean" / R.ADAPTERS[0]).read_text(encoding="utf-8")
     )
     assert {
         "Sphere",
@@ -378,6 +378,23 @@ def test_adapter_declarations_and_what_each_statement_uses() -> None:
     assert set(rep["adapter"]["decls"]) == {
         n for st in rep["statements"] for n in st["uses"]
     }
+
+
+def test_every_name_of_the_theta6_statement_has_its_definition() -> None:
+    """The Adams filtration is defined in a file of its own: the statement links it, with what it is defined
+    through, and each name knows its file."""
+    by = {s["key"]: s for s in REP["statements"]}
+    uses = by["classical_stable_pi_126_theta6"]["uses"]
+    new = [
+        "IsZeroOnHomology",
+        "PiAdamsFiltrationAtLeast",
+        "StableStem.AdamsFiltrationAtLeast",
+    ]
+    assert "StableStem" in uses and uses[-3:] == new
+    decls = REP["adapter"]["decls"]
+    assert REP["adapter"]["files"] == [f"lean/{f}" for f in R.ADAPTERS]
+    assert {decls[n]["file"] for n in new} == {f"lean/{R.ADAPTERS[1]}"}
+    assert decls["StableStem"]["file"] == f"lean/{R.ADAPTERS[0]}"
 
 
 def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
