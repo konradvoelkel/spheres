@@ -116,7 +116,11 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   const text = untilStable(untilStable(html, /<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1>/g), /<[^>]+>/g);
   const raw = text.match(/(?<=(.{0,40}))\]\((?:https?:|\/|#)[^)\s]*\)/);
   if (raw) problems.push(`${relative(OUT, f)}: a link in Markdown stayed text: ${raw[1]}${raw[0]}`);
-  if ((html.match(/<title>/g) || []).length !== 1 || (html.match(/<meta name="description"/g) || []).length !== 1)
+  // in the head: a chart in the page has <title> elements of its own, the names of its points (/ext/)
+  if (
+    (html.split("</head>")[0].match(/<title>/g) || []).length !== 1 ||
+    (html.match(/<meta name="description"/g) || []).length !== 1
+  )
     problems.push(`${relative(OUT, f)}: not one title and one description`);
   if (/\son[a-z]+=/i.test(html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, "")))
     problems.push(`${relative(OUT, f)}: inline event handler`);

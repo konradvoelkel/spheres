@@ -12,6 +12,7 @@
   "h1",
   "h2"
  ],
+ "complete_to_stem": 40,
  "rows_sha256": "926fab51bad7ad35069f57ffa880ef6d24382c99f7e3707878791a1e8a9ede94",
  "sources": [
   "Dugger-Isaksen, arXiv 0901.1632, section 2 (the dual algebra)",

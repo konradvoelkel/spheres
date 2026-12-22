@@ -605,6 +605,13 @@ def motivic_table(top: int, algebra: str = "A") -> Table:
     }
 
 
+# In the stems 1 to this one the table (t <= 60) has every class. Classically Ext vanishes above a line of slope 1/2 and over
+# C above one of slope 1 (Guillou-Isaksen, arXiv 1501.02872v1, p. 1; 1406.7733v1, p. 14); that no class is missing is
+# compared with the longer tables of Lin (t <= 261) and Isaksen-Wang-Xu (t <= 132), stem by stem, in
+# tests/test_ext_reference.py.
+COMPLETE_TO_STEM = {"classical": 40, "C": 30}
+
+
 def render(table: Table, base: str, algebra: str = "A") -> str:
     rows = table["rows"]
     digest = hashlib.sha256(
@@ -615,6 +622,11 @@ def render(table: Table, base: str, algebra: str = "A") -> str:
         "prime": 2,
         "program": PROGRAM,
         **{k: v for k, v in table.items() if k != "rows"},
+        **(
+            {"complete_to_stem": COMPLETE_TO_STEM[base]}
+            if algebra == "A"
+            else {}
+        ),
         "rows_sha256": digest,
         "sources": [
             "Dugger-Isaksen, arXiv 0901.1632, section 2 (the dual algebra)",

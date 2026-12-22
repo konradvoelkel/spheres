@@ -2700,7 +2700,8 @@ $\operatorname{SO}(9)$.
 ### 13.38 The steps of a computation (Konrad, 2026-12-21; `research/ext-pages-plan.md`)
 
 Decided with K5 of `research/elements-spectra-ext-plan.md`: D1–D4 and D6–D8 of the Ext plan as proposed there; D5 (ℝ before
-BP\_\*BP) is open. Built so far: the tables (P1) and Ext over ℂ in Lean for $t\le18$ (P4, P5); not the pages.
+BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical for $t\le18$ and over ℂ for
+$t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
 
 - **Layers.** Ext table → differentials → E∞ → extensions → group. The first three are no atlases of homotopy groups: they have pages of
   their own under the heading "How the groups are computed" and are not counted among the atlases.
@@ -2711,7 +2712,11 @@ BP\_\*BP) is open. Built so far: the tables (P1) and Ext over ℂ in Lean for $t
 - **Maps.** τ = 1 from ℂ to classical; the copy of the classical table in $s+f=2w$; later ρ inverted from ℝ to classical, and the splitting
   for $C_2$; the restriction from $A$ to $A(1)$ and $A(2)$. The build checks each on the whole common range.
 - **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A
-  value that is larger is an error. The bound is shown on cells without a value.
+  value that is larger is an error (**E103**). The bound is shown on cells without a value. It is used only in the stems the table has
+  completely (`complete_to_stem` in the file: 40 classically, 30 over ℂ), which a test compares with longer published tables.
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, and a section on the page of every stem up to 54. A chart is drawn from the
+  table and links each class to its line below; the text says everything the chart shows. A class has the name Isaksen–Wang–Xu's published
+  table gives its degree, if both have one class there; else a product that is exactly that class; else none, and its place stands for it.
 - **Differentials and extensions** are items with `status`, `verification` and a locator, like every other item. The page of a stem lists the
   ones it rests on. A hidden extension is a relation (§13.39).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so at the top.

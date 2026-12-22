@@ -2415,6 +2415,7 @@ test(
     const main = page.locator('nav[aria-label="Main"] a[aria-current="page"]');
     for (const [path, entry, name] of [
       ["/tables/", "References", "Source tables"],
+      ["/ext/motivic-c/", "Ext", "Over ℂ"],
       ["/refs/", "References", "References"],
       ["/conventions/", "About", "Conventions"],
       ["/data/", "About", "Data"],
@@ -2479,7 +2480,9 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
   await expect(page.locator("#started-from")).toBeHidden();
 });
 
-test("a recent preprint whose proofs were not checked is named under the answer and marked on /refs/", async ({ request }) => {
+test("a recent preprint whose proofs were not checked is named under the answer and marked on /refs/", async ({
+  request,
+}) => {
   const line = "is a recent preprint; its proofs were not checked here.";
   const html = async (p) => (await request.get(p)).text();
   expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(line);
@@ -2545,7 +2548,9 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   await page.goto("/classical-unstable/");
   const whole = /^([\d,]+) .* with a value and [\d,]+ known in part/.exec(await description())?.[1].replace(",", "");
   expect(Number(whole)).toBeGreaterThan(0);
-  await expect(page.locator("[data-complete] span:not([hidden])")).toContainText(`${whole} cells with an integral value`);
+  await expect(page.locator("[data-complete] span:not([hidden])")).toContainText(
+    `${whole} cells with an integral value`,
+  );
   // no source states these values: the atlas's conclusion, not "proved in the literature"
   for (const path of ["/exceptional/t/f4_degree_23/", "/c2-stable/e/c2_stable_pi_15_8/"]) {
     await page.goto(path);
@@ -2554,4 +2559,31 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   }
   await page.goto("/classical-unstable/t/integral_unstable_stems_23_24/");
   await expect(page.locator("main .answer")).toContainText("put together by the atlas");
+});
+
+test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other page, a stem to its classes", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/classical/");
+  await page.locator('svg.ext-chart a[href="#c-14-4"]').click();
+  await expect(page).toHaveURL(/#c-14-4$/);
+  await expect(page.locator("#c-14-4")).toBeInViewport();
+  await expect(page.locator("#c-14-4 b")).toHaveText("d₀");
+  await page.locator("#c-14-4 a").click();
+  await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
+  await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
+  await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(7);
+  await page.goto("/classical-stable/stem/14/");
+  await expect(page.locator("#adams + p")).toContainText("5 classes");
+  await expect(page.locator("#adams + p")).toContainText("at most 2⁵ elements. It has 2²");
+  for (const path of ["/ext/", "/ext/classical/", "/ext/motivic-c/"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+  }
+  const data = await (await page.request.get("/data/ext/classical-2.json")).json();
+  expect(data.rows.length).toBe(360);
+  expect(w.errors).toEqual([]);
 });

@@ -1,0 +1,54 @@
+/* The Ext pages (web/site/pages/ext.mjs): the chart of an Adams E₂ page and the classes stem by stem. */
+.ext-chart {
+  display: block;
+  font-size: 11px;
+}
+.ext-chart text {
+  fill: var(--muted);
+}
+.ext-chart path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.ext-chart .g {
+  stroke: var(--line);
+  stroke-width: 0.5;
+}
+.ext-chart .beyond {
+  fill: var(--muted);
+  fill-opacity: 0.18;
+  stroke: none;
+}
+.ext-chart .h1 {
+  stroke: var(--brand);
+}
+.ext-chart .h2 {
+  stroke: var(--t-c2);
+  stroke-width: 0.6;
+}
+.ext-chart .tau {
+  stroke-dasharray: 3 2;
+}
+.ext-chart circle {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.ext-chart circle.t {
+  fill: var(--bg);
+}
+.ext-chart a:hover circle {
+  fill: var(--sel);
+  stroke: var(--sel);
+}
+ul.ext-classes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-classes li {
+  scroll-margin-top: 4rem;
+}
+.ext-classes li:target {
+  background: var(--hl);
+}

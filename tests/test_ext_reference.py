@@ -173,6 +173,29 @@ def test_c_motivic_classes_agree_with_isaksen_wang_xu() -> None:
     assert sum(theirs.values()) == 352
 
 
+def test_the_complete_stems_have_every_class_of_the_longer_tables() -> None:
+    """`complete_to_stem`: up to it no class lies beyond t = 60, and the next stem lacks one. So the number of classes of
+    those stems bounds the homotopy group (check E103, the Ext pages)."""
+    for ours, file, beyond in (
+        (OURS, "lin-classical-e2-stems-2.json", 200),
+        (OURS_C, "iwx-motivic-c-e2-stems-2.json", 100),
+    ):
+        ref = load(file)
+        assert ref["tmax"] > beyond
+        theirs = {r[0]: (r[1], r[-1]) for r in ref["rows"]}
+        n = collections.Counter(r[0] for r in ours["rows"])
+        top = {m: max(r[1] for r in ours["rows"] if r[0] == m) for m in n}
+        last = ours["complete_to_stem"]
+        for m in range(1, last + 1):
+            assert (n[m], top.get(m, 0)) == theirs.get(m, (0, 0)), (file, m)
+        assert n[last + 1] < theirs[last + 1][0]
+    # over C the tau-torsion agrees too
+    torsion = collections.Counter(r[0] for r in OURS_C["rows"] if r[3])
+    for m, _, t, _ in load("iwx-motivic-c-e2-stems-2.json")["rows"]:
+        if m <= OURS_C["complete_to_stem"]:
+            assert torsion[m] == t, m
+
+
 # (stem, filtration, weight) change of multiplication by h0, h1, h2 over C
 SHIFT_C = {0: (0, 1, 0), 1: (1, 1, 1), 2: (3, 1, 2)}
 TAU = {"": 0, "t": 1, "t2": 2, "t3": 3}

@@ -84,6 +84,7 @@ CODES: dict[str, str] = {
     "E100": "a relation names an element that no element table of its atlas has",
     "E101": "a relation's degrees do not add up, or a product's filtration is below that of its factors",
     "E102": "one element name for two cells of an atlas",
+    "E103": "a stable stem whose 2-primary part is larger than the Ext table allows (SPEC §13.38)",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",
     "W092": "mathematics outside $…$ in a title (shows as raw TeX where titles are typeset)",

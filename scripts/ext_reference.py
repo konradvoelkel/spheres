@@ -26,6 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ext"
 TOP = 60
+STEMS = 60  # the stems whose classes are counted beyond t = TOP
 
 IWX = {
     "authors": "Daniel C. Isaksen, Guozhen Wang, Zhouli Xu",
@@ -36,12 +37,23 @@ IWX = {
 }
 
 
+LIN = {
+    "authors": "Weinan Lin",
+    "title": "Cohomology of the Mod 2 Steenrod algebra",
+    "version": "t261.2",
+    "doi": "10.5281/zenodo.7786289",
+    "record": "https://zenodo.org/records/7865526",
+    "license": "CC-BY-4.0",
+    "file": "S0_AdamsE2_csv.zip, csv/S0_AdamsE2_basis.csv",
+}
+
+
 def _changes(what: str) -> str:
     return f"cut to t = stem + f <= {TOP}; {what}"
 
 
 def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
-    out = []
+    out: list[tuple[str, dict[str, Any]]] = []
     classical = []
     with (src / "Adams-classical-E2.csv").open(
         newline="", encoding="utf-8"
@@ -133,6 +145,33 @@ def iwx(src: Path) -> list[tuple[str, dict[str, Any]]]:
             },
         )
     )
+    # the machine table lists every class, the h1-towers too, and reaches further
+    stems: dict[int, list[int]] = {}
+    last = 0
+    with (src / "Adams-motivic-E2-machine.csv").open(
+        newline="", encoding="utf-8"
+    ) as fh:
+        for r in csv.DictReader(fh):
+            s, f = int(r["stem"]), int(r["Adams filtration"])
+            last = max(last, s + f)
+            if 1 <= s <= STEMS:
+                n = stems.setdefault(s, [0, 0, 0])
+                n[0] += 1
+                n[1] += int(r["tautorsion"]) > 0
+                n[2] = max(n[2], f)
+    out.append(
+        (
+            "iwx-motivic-c-e2-stems-2.json",
+            {
+                **IWX,
+                "file": "Adams-motivic-E2-machine.csv",
+                "changes": f"the classes with 1 <= stem <= {STEMS} counted per stem, over the whole range of the file",
+                "tmax": last,
+                "columns": ["stem", "classes", "tau_torsion", "top_f"],
+                "rows": [[k, *v] for k, v in sorted(stems.items())],
+            },
+        )
+    )
     return out
 
 
@@ -142,6 +181,8 @@ def _ranks(counts: dict[tuple[int, int], int]) -> list[list[int]]:
 
 def lin(src: Path) -> list[tuple[str, dict[str, Any]]]:
     counts: dict[tuple[int, int], int] = {}
+    stems: dict[int, list[int]] = {}
+    last = 0
     with (
         zipfile.ZipFile(src / "S0_AdamsE2_csv.zip") as z,
         z.open("csv/S0_AdamsE2_basis.csv") as raw,
@@ -150,24 +191,33 @@ def lin(src: Path) -> list[tuple[str, dict[str, Any]]]:
             s, t = int(r["s"]), int(r["t"])
             if t <= TOP:
                 counts[(t - s, s)] = counts.get((t - s, s), 0) + 1
+            last = max(last, t)
+            if 1 <= t - s <= STEMS:
+                n = stems.setdefault(t - s, [0, 0])
+                n[0] += 1
+                n[1] = max(n[1], s)
     return [
+        (
+            "lin-classical-e2-stems-2.json",
+            {
+                **LIN,
+                "changes": f"the basis rows with 1 <= stem <= {STEMS} counted per stem, over the whole range of the file",
+                "tmax": last,
+                "columns": ["stem", "classes", "top_f"],
+                "rows": [[k, *v] for k, v in sorted(stems.items())],
+            },
+        ),
         (
             "lin-classical-e2-rank-2.json",
             {
-                "authors": "Weinan Lin",
-                "title": "Cohomology of the Mod 2 Steenrod algebra",
-                "version": "t261.2",
-                "doi": "10.5281/zenodo.7786289",
-                "record": "https://zenodo.org/records/7865526",
-                "license": "CC-BY-4.0",
-                "file": "S0_AdamsE2_csv.zip, csv/S0_AdamsE2_basis.csv",
+                **LIN,
                 "changes": _changes(
                     "the basis rows counted per bidegree (stem = t - s, f = s)"
                 ),
                 "columns": ["stem", "f", "rank"],
                 "rows": _ranks(counts),
             },
-        )
+        ),
     ]
 
 

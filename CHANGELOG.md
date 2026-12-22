@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-22 — The Ext pages
+
+- [`/ext/`](https://spheres.konradvoelkel.com/ext/), "How the groups are computed": the $E_2$ page of the Adams spectral sequence at 2 up to
+  stem + filtration 60, classical (360 classes) and over $\mathbb{C}$ (732), each with a chart, the classes stem by stem with their names, and
+  the map $\tau=1$ between the two. The pages of the stems up to 54 say what the $E_2$ page allows. The tables are served under `/data/ext/`.
+- The number of classes bounds the 2-primary part of a stem. The build checks every 2-primary value of the two stable atlases against
+  it (E103), in the stems the tables have completely (40 and 30, tested against longer published tables). The seven cells over
+  $\mathbb{C}$ without an integral value get a bound.
+
 ## 2026-12-22 — $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$ and the degree-1 Hurewicz map
 
 - Found by a catch-up of the leads for 2026-12-07 to 12-21 and read at the locators: two preprints of December 2026 prove

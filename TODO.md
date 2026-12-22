@@ -285,7 +285,7 @@ Needs Konrad:
   arXiv 1204.0770 Cor. 2.4, Thm 2.6, Thm 3.3; Morel Prop. 8.12). Decided (Konrad, 2026-12-21): (a) $\operatorname{Sp}_{2n}$ indexed by the matrix size; (b) sheaf values written symbolically ($K^Q_{i+1}$, $K^{MW}_n$, ...); (c) $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ first, $\operatorname{SO}(n)$ and the split quadrics later; (d) char $\neq2$ / perfect field caveats on each entry; the motivic fibrations stay out of `sequences` for now (the checker E096 works with orders of finite groups, not with sheaves). Realization maps (complex and real) must be read in 1204.4538 §5 before they are entered; J from $\operatorname{SO}(n)$ is from memory, not to be entered. Lean: no definition, items skipped.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
   $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).
-  Open: P2 (the two pages), P3 (the bound as a check), P5–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
+  Open: P6 (differentials and extensions to stem 22), then P7–P9. After P4 (done for $t\le 8$): the Lean theorem over $\mathbb{C}$ for larger $t$
   (the generator program and the kernel check scale; `noUnitAt` names the places where the resolution is not minimal over $\mathbb{F}_2[\tau]$),
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,

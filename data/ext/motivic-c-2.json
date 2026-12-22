@@ -18,6 +18,7 @@
   "least_exponent_of_tau": 0,
   "contraction_entries": 2386002
  },
+ "complete_to_stem": 30,
  "rows_sha256": "596bb22997d8cd3b7a89c3e4df27d8c5510e267956f1c90666f1b75317c6303b",
  "sources": [
   "Dugger-Isaksen, arXiv 0901.1632, section 2 (the dual algebra)",

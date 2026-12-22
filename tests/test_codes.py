@@ -602,6 +602,19 @@ def m_e094(d: dict[str, Any]) -> None:
     )
 
 
+def m_e103(d: dict[str, Any]) -> None:
+    # stem 1 has one class on the Adams E_2 page, h1, so its 2-primary part has at most two elements (SPEC §13.38)
+    add_entry(
+        d,
+        atlas="cls",
+        level="sections",
+        base={"id": "integral"},
+        target={},
+        source={"k": 1},
+        value={"latex": "\\mathbb{Z}/4", "plain": "Z/4"},
+    )
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [

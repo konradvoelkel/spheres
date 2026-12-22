@@ -24,6 +24,8 @@ Every page with data ends with **Download raw data [JSON]**: its own file, at th
 
 **Download PDF** opens your browser's print dialog: choose “Save as PDF”. The print layout leaves out the menus and buttons, fits a wide grid to the page (zoom in on the PDF to read it), and ends with the page's address, release and commit.
 
+The two pages of the Adams spectral sequence ([Ext](/ext/)) have their tables: [classical-2.json](/data/ext/classical-2.json) and [motivic-c-2.json](/data/ext/motivic-c-2.json). A row is a class; `columns` names its entries: stem, filtration, weight, the power of τ that kills it (`null` for none), name, and its products with h₀, h₁, h₂ as pairs of a row number (from 0) and a power of τ.
+
 ## The results and the sources
 
 [atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).

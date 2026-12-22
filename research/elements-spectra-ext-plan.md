@@ -3,7 +3,7 @@
 > **Plan, 2026-12-21. Decided the same day: K1–K8 as proposed (§8). Built: W1 (SPEC §13.38–13.40, the format and checks E098–E102). The reading for W5–W8 is in `spectra-reading.md`.** Konrad, 2026-12-21: widen the atlas to (1) elements, not just groups;
 > (6) the spectra tmf, ko, kq, kgl, possibly their (very) effective covers in the motivic setting, and maybe the K(1)-local sphere; (7) the
 > Ext tables that are the input to the Adams spectral sequence. This note proposes how, in what order, and what needs his word (§8).
-> It builds on `ext-pages-plan.md` (the Ext layer; its §6 P1, P4 and P5 are built, the pages are not) and on `k1-local-page.md` (parked
+> It builds on `ext-pages-plan.md` (the Ext layer; its §6 P1–P5 are built, the pages since 2026-12-22) and on `k1-local-page.md` (parked
 > until now). How sure each statement is: **read** = read at the locator given; **measured** = counted in the repository on 2026-12-21;
 > **from memory** = standard, to be read at a locator before it enters the data; **ours** = a proposal of this note.
 
