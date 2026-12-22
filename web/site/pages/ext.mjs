@@ -299,11 +299,10 @@ page(EXT.motivic.path, {
           `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
-      '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas on one computer with a graphics card, with ' +
-      `<a href="${LARGE.program}">the program <code>cmot</code></a>, a part of the atlas’s fork of ` +
-      '<a href="https://github.com/SpectralSequences/sseq">sseq</a>. It resolves over the motivic Steenrod algebra with ' +
-      `${arxiv("1910.04063", "Nassau’s algorithm", "§7")}, one weight at a time, and multiplies with the GPU code of Joey ` +
-      "Beauvais-Feisthauer.</p><p>What was checked: at τ = 1 the number of classes agrees in every place with the published classical " +
+      '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas with <a href="/tools/#our-program">its own ' +
+      "program</a>, a part of its fork of sseq. The Tools page says how it works, what is new in it and whose work it builds on; " +
+      `<a href="/ext/#method">the method</a> in general is on the overview. The table was made by <a href="${LARGE.program}">this ` +
+      "version</a>.</p><p>What was checked: at τ = 1 the number of classes agrees in every place with the published classical " +
       `table (${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}). Over ℂ the table agrees up to stem + filtration 132 with ` +
       `${zenodo(6987157, "Isaksen–Wang–Xu")}, the products with h₀ to h₃ included. Beyond that the atlas knows no published table over ℂ. ` +
       "There the classes with s + f = 2w form a copy of the classical page with degrees doubled, as they must " +
@@ -314,6 +313,26 @@ page(EXT.motivic.path, {
 }
 
 // ---------- overview ----------
+/** The general method; what is special to the atlas's program is on /tools/ (Konrad, 2026-12-22). */
+const METHOD =
+  "<p><strong>The spectral sequence.</strong> The cohomology of a space or spectrum with coefficients 𝔽₂ is a module over the " +
+  "Steenrod algebra A, the algebra of all stable operations on it. The Adams spectral sequence starts from the algebra of these " +
+  "modules, Ext<sub>A</sub>(𝔽₂, 𝔽₂), and ends at the stable stems, completed at 2. Its differentials d₂, d₃, … go from one stem to " +
+  "the one below. Ext itself is linear algebra and a computer can do it; the differentials need further ideas.</p>" +
+  "<p><strong>A minimal resolution.</strong> To compute Ext one covers 𝔽₂ by a free A-module, then the kernel of that map by " +
+  "another, and so on, each with as few generators as possible: … → C₂ → C₁ → C₀ → 𝔽₂. Then each generator of C<sub>f</sub> is a " +
+  "class of filtration f, and nothing more has to be computed. The f-th map says also how the classes multiply with h₀, h₁, h₂, … " +
+  "In each degree this is a matrix over 𝔽₂, of which one needs the kernel and the image. The matrices grow quickly " +
+  "with the degree, and this limits every such table.</p>" +
+  "<p><strong>Over ℂ.</strong> The motivic Steenrod algebra over ℂ has one more grading, the weight, and its scalars are 𝔽₂[τ], " +
+  "where τ has weight −1 and changes no other degree. Two values of τ are special. At τ = 1 it is the classical Steenrod algebra, " +
+  `so the table over ℂ contains <a href="${EXT.classical.path}">the classical one</a>. At τ = 0 many products vanish, and the ` +
+  "algebra is simpler. A resolution over ℂ can therefore be found in two steps: resolve at τ = 0, " +
+  "then correct the maps by terms with τ, τ², …, until two maps in a row compose to zero again. The generators stay the same. The " +
+  "corrected maps give Ext over ℂ as a module over 𝔽₂[τ]: a coefficient τᵏ in the dual complex makes a class that τᵏ kills.</p>" +
+  "<p><strong>What the weight is good for.</strong> The classical differentials come from differentials over ℂ, and those respect the " +
+  `weight. So the table over ℂ rules out differentials that the classical table alone would allow. <a href="${LARGE.path}#bounds">The ` +
+  "bounds for the higher stems</a> use this.</p>";
 page("/ext/", {
   sub: SUB("/ext/"),
   title: "How the stable groups are computed: Ext and the Adams E₂ page",
@@ -340,6 +359,7 @@ page("/ext/", {
     `<a href="${stemUrl(3)}">${pi(3)}</a> = ℤ/24 is ℤ/8. In <a href="${EXT.classical.path}#stem-14">stem 14</a> five classes ` +
     `stand against a group of order 4: a differential from stem 15, d₂(h₄) = h₀h₃², is one of the reasons ` +
     `(${cite("Isaksen2019StableStems", "Table 8")}).</p>\n` +
+    `<h2 id="method">How Ext is computed</h2>${METHOD}\n` +
     '<h2 id="hopf">The classes h₀, h₁, h₂, … and the Hopf maps</h2><p>The classes of filtration 1 are h₀, h₁, h₂, …: h<sub>j</sub> ' +
     "belongs to the Steenrod square Sq<sup>2<sup>j</sup></sup> and lies in stem 2<sup>j</sup> − 1. The first four stand for elements every " +
     `topologist knows (${cite("Isaksen2019StableStems", "Table 1")}, for η, ν and σ):</p>` +
@@ -364,5 +384,6 @@ page("/ext/", {
     `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
-    `<p>Other programs that compute such tables are listed under <a href="/tools/">Tools</a>.</p>`,
+    '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/#other-tools">others that compute such ' +
+    "tables</a> are on the Tools page.</p>",
 });
