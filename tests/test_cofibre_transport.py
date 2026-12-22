@@ -178,3 +178,28 @@ def test_a_sum_in_job_a_s_notation_is_parsed():
     assert ext.vector_at(deg, "-") == 0
     assert ext.vector_at(deg, "?") is None
     assert ext.vector_at(deg, "7") is None  # not a basis element here
+
+
+def test_the_cofibre_index_runs_across_weights():
+    """In job B's tables the index counts within (stem, filtration) over all weights, as on the sphere.
+
+    So it cannot be read off the dimension of one tridegree: (15, 8) holds index 0 at weight 8 and index 1 at
+    weight 10, each tridegree of dimension 1. The basis is taken from the rows instead.
+    """
+    import csv as _csv
+    import tempfile
+    from pathlib import Path as _Path
+
+    with tempfile.TemporaryDirectory() as d:
+        folder = _Path(d)
+        with (folder / "maps.csv").open("w", newline="") as fh:
+            w = _csv.writer(fh, lineterminator="\n")
+            w.writerow(
+                ["map", "stem", "filtration", "weight", "index", "image"]
+            )
+            w.writerow(["p", "15", "8", "8", "0", "-"])
+            w.writerow(["p", "15", "8", "10", "1", "-"])
+            w.writerow(["i", "15", "8", "8", "0", "0"])
+        found = ct.cofibre_basis_from_maps(folder, 20)
+    assert found[15, 8, 8] == {0}
+    assert found[15, 8, 10] == {1}

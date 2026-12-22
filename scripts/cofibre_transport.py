@@ -353,6 +353,87 @@ def read_cofibre_tables(tables: Path, cofibre: Path, max_stem: int) -> Cofibre:
     return co
 
 
+def read_cofibre_new(folder: Path, max_stem: int) -> Cofibre:
+    """Job B's own folder (`out/ctau-stem112`), which carries the basis, the differentials and both maps.
+
+    The basis is the indices of `degrees.csv`; permanence is read from `zero_through` (`all` is proved, by the
+    three rules at the top of `algnov`'s `scripts/cmot_basis.py`, reviewed in REPORT.md §12).
+    """
+    co = Cofibre()
+    # The index counts within (stem, filtration) across all weights, as on the sphere, so it cannot be derived
+    # from the dimension of one tridegree. `maps.csv` carries one p row per class, which gives the basis exactly.
+    for deg, idx in cofibre_basis_from_maps(folder, max_stem).items():
+        co.basis[deg] = [str(i) for i in sorted(idx)]
+    for deg, names in co.basis.items():
+        for i, name in enumerate(names):
+            co.index[f"{deg[0]}.{deg[1]}.{deg[2]}.{name}"] = (deg, i)
+
+    def vec(deg: Trideg, cell: str) -> int | None:
+        if cell in ("?", ""):
+            return None
+        if cell == "-":
+            return 0
+        out = 0
+        for term in cell.replace(" ", "+").split("+"):
+            if not term:
+                continue
+            key = f"{deg[0]}.{deg[1]}.{deg[2]}.{term.strip()}"
+            if key not in co.index:
+                return None
+            out ^= 1 << co.index[key][1]
+        return out
+
+    co.vec = vec  # type: ignore[attr-defined]
+    read_tables_differentials(folder, co, max_stem, vec)
+    for page in sorted(co.diff):
+        for items in co.diff[page].values():
+            for _, tgt, tgt_deg in items:
+                if tgt:
+                    for later in range(page + 1, co.top_page + 2):
+                        co.boundary[later][tgt_deg].add(tgt)
+    return co
+
+
+def cofibre_basis_from_maps(
+    folder: Path, max_stem: int
+) -> dict[Trideg, set[int]]:
+    """Which indices exist in each tridegree, from the one p row per class of `maps.csv`."""
+    found: dict[Trideg, set[int]] = defaultdict(set)
+    for r in csv.DictReader((folder / "maps.csv").open()):
+        if r["map"] != "p":
+            continue
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n <= max_stem + 1:
+            found[n, f, w].add(int(r["index"]))
+    return found
+
+
+def read_maps_new(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
+    """i and p from job B's `maps.csv`, in the basis of `read_cofibre_new`."""
+    maps = Maps()
+    vec = co.vec  # type: ignore[attr-defined]
+    for r in csv.DictReader((folder / "maps.csv").open()):
+        n, f, w = int(r["stem"]), int(r["filtration"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        if r["map"] == "i":
+            g: Gen = (n, f, int(r["index"]))
+            v = vec((n, f, w), r["image"])
+            if v is None:
+                maps.undetermined_bottom.add(g)
+            else:
+                maps.bottom[g] = ((n, f, w), v)
+        else:
+            name = f"{n}.{f}.{w}.{r['index']}"
+            deg = (n - 1, f + 1, w + 1)
+            v = ext.vector_at(deg, r["image"])
+            if v is None:
+                maps.undetermined_top.add(name)
+            elif v:
+                maps.top[name] = (deg, v)
+    return maps
+
+
 def read_tables_differentials(
     cofibre: Path, co: Cofibre, max_stem: int, vec
 ) -> None:
@@ -879,15 +960,19 @@ def main() -> None:
     args = ap.parse_args()
 
     ext = read_ext(TABLE, args.max_stem, args.max_filtration)
+    new_format = (args.cofibre / "maps.csv").exists()
     if args.tables:
         co = read_cofibre_tables(args.tables, args.cofibre, args.max_stem)
+    elif new_format:
+        co = read_cofibre_new(args.cofibre, args.max_stem)
     else:
         co = read_cofibre(args.cofibre, args.max_stem)
-    maps = (
-        read_maps_tables(args.tables, ext, co, args.max_stem)
-        if args.tables
-        else read_maps(args.cofibre, ext, co, args.max_stem)
-    )
+    if args.tables:
+        maps = read_maps_tables(args.tables, ext, co, args.max_stem)
+    elif new_format:
+        maps = read_maps_new(args.cofibre, ext, co, args.max_stem)
+    else:
+        maps = read_maps(args.cofibre, ext, co, args.max_stem)
     verdicts = transport(ext, co, maps, args.max_stem)
 
     counts: dict[str, int] = defaultdict(int)
