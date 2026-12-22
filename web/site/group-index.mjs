@@ -74,9 +74,10 @@ export const atlasTitle = (aid) => `Table of ${homotopyGroups(aid)}`;
 export function atlasDesc(a) {
   const v = valuesIn(a);
   const n = B.counts.per_atlas[a.id] || 0;
-  let d = v
-    ? `${fmtN(v)} ${homotopyGroups(a.id, v)} with a value, from ${plural(n, "result")}, each ` +
-      "with its status and its source down to the theorem."
+  let d = v.whole
+    ? `${fmtN(v.whole)} ${homotopyGroups(a.id, v.whole)} with a value` +
+      `${v.part ? ` and ${fmtN(v.part)} known in part` : ""}, from ${plural(n, "result")}, each ` +
+      "with its status and its source."
     : `The ${homotopyGroups(a.id)}: nothing catalogued yet; each cell shows what the maps ` +
       "from the other atlases say about it.";
   const own = metaText(a.description || "").split(/(?<=\.) /)[0];

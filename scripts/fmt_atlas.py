@@ -62,6 +62,7 @@ COMMON = [
     "group_kind",
     "regime",
     "status",
+    "conclusion",
     "value",
     "statement",
     "sketch",

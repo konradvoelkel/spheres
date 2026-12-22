@@ -7,7 +7,7 @@ import { coefView, coefWords, groupHtml, tensorWords } from "./coef.js";
 import { button, copyText, el, esc, idx, typeset } from "./dom.js";
 import { boundsLine, parseState } from "./grid-core.js";
 import { WRITE } from "./votes.js";
-import { derivedWords, hypWords, ORIGIN, STATUS_LABEL, valueMark } from "./words.js";
+import { derivedWords, hypWords, ORIGIN, STATUS_LABEL, statusWords, valueMark } from "./words.js";
 
 const titleOf = (D, id) => D.items[id]?.title || id;
 const sourceOf = (D, v) => `${ORIGIN[v.o]}: ${titleOf(D, v.i)}`;
@@ -114,7 +114,7 @@ function valueRows(view, facts, v, notesJump) {
   if (v.d) facts.row("Derived", derivedWords(v.d, D.levels));
   const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
   facts.html("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""));
-  facts.row("Status", STATUS_LABEL[v.st] + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
+  facts.row("Status", statusWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
   // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
   facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
   facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
@@ -160,7 +160,7 @@ function coefRows({ D, st }, facts, v) {
     facts.html(
       "Computed by the atlas",
       `${groupHtml(cv.g || cv.computed)} — the integral value ${D.html[integral.h]} ` +
-        `${esc(tensorWords(st.coef, st.p))} (${esc(STATUS_LABEL[integral.st])}; ${esc(sourceOf(D, integral))})`,
+        `${esc(tensorWords(st.coef, st.p))} (${esc(statusWords(integral))}; ${esc(sourceOf(D, integral))})`,
     );
     if (completed)
       facts.row(
@@ -196,7 +196,7 @@ function filledRows({ D, st }, facts, { x, g, p }) {
   facts.html(
     "Computed by the atlas",
     `${groupHtml(g)} — the ${p}-completion of the integral value ${D.html[x.h]} ` +
-      `(${esc(STATUS_LABEL[x.st])}; ${esc(sourceOf(D, x))})`,
+      `(${esc(statusWords(x))}; ${esc(sourceOf(D, x))})`,
   );
   facts.row(
     "Note",
@@ -247,7 +247,7 @@ function otherValue(D, shown, x, first) {
   // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
   const isBound = x.st === "open_unknown" && (hasBounds || nonzero);
   const status = !isBound
-    ? STATUS_LABEL[x.st]
+    ? statusWords(x)
     : shown.st === "open_unknown"
       ? "bound only"
       : "bound only; the group is the value above";

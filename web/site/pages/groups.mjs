@@ -48,7 +48,7 @@ import {
 } from "../group-index.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
-import { leanOf } from "../grid-data.mjs";
+import { leanOf, ownValue } from "../grid-data.mjs";
 import { alsoWritten, boundsHtml } from "../item-parts.mjs";
 import { entryName, newestDate, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
@@ -119,7 +119,7 @@ function groupStatusHtml(a, c, v) {
     it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
   const lq = leanOf(a, c, v.cand).lq;
   return (
-    `${statusBadge(v.x.status)} ${verifBadge(vf)}` +
+    `${statusBadge(v.x.status, ownValue(v.cand))} ${verifBadge(vf)}` +
     (lq
       ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean ` +
         'statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>'

@@ -4,11 +4,11 @@ import { cellShows, layout, parseState, rowName, secondValue } from "../assets/g
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
-import { STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
+import { isOwn, STATUS_FILTERS, STATUS_LABEL, statusBadge } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
 import { CIT } from "./citation.mjs";
 import { ORIGIN, WRITE } from "./config.mjs";
-import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES } from "./console.mjs";
+import { ATLAS_BUTTON, ATLAS_TECHS, consoleBar, PAGE_VALUES, valuesText } from "./console.mjs";
 import { contribUrl } from "./contribute.mjs";
 import { erratumTemplate } from "./errata.mjs";
 import { gridData } from "./grid-data.mjs";
@@ -64,7 +64,7 @@ function staticCell(D, c, st) {
   const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
   return (
     `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${allItems[v.i]?.url || "#"}" ` +
-    `data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">` +
+    `data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${v.ow ? "the atlas's conclusion" : STATUS_LABEL[v.st]}`)}">` +
     `${D.html[v.ch ?? v.h]}${second}${mark}</a></td>`
   );
 }
@@ -125,7 +125,7 @@ function spherePicker(a, pg) {
   const cell = (x, y) => {
     const p = a.pages.find(({ target }) => target[kx] === x && target[ky] === y);
     if (!p) return "<td></td>";
-    const n = PAGE_VALUES.get(`${a.id}#${p.key}`);
+    const counts = PAGE_VALUES.get(`${a.id}#${p.key}`);
     const exp = exponent(p);
     const [html, aria] =
       exp === undefined
@@ -134,7 +134,7 @@ function spherePicker(a, pg) {
     const url = pageUrl(a.id, p.key);
     return (
       `<td><a data-keep-state data-path="${url}" href="${url}"${p.key === pg.key ? ' aria-current="page"' : ""} ` +
-      `aria-label="${esc(aria)}, ${plural(n, "cell")} with a value">${html}<small>${n}</small></a></td>`
+      `aria-label="${esc(aria)}, ${valuesText(counts)}">${html}<small>${counts.whole}</small></a></td>`
     );
   };
   const columns = indices(kx);
@@ -151,7 +151,7 @@ function spherePicker(a, pg) {
 
 const LEGEND =
   '<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend">' +
-  '<span class="lg">✓ proved in the literature</span> <span class="lg">' +
+  '<span class="lg">✓ proved in the literature, or the atlas\'s conclusion from it (the drawer says which)</span> <span class="lg">' +
   `<span class="lean-mark">Lean</span> proved in Lean too (the cell's own statement), on a tinted cell</span> ` +
   '<span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> ' +
   '<span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted ' +
@@ -191,7 +191,7 @@ function usedItems(ids) {
     const [kind, it] = kindOf(id);
     return (
       `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ` +
-      `${statusBadge(it.status)}</li>`
+      `${statusBadge(it.status, isOwn(it))}</li>`
     );
   });
   return `<ul>${lines.join("")}</ul>`;

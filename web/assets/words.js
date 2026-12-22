@@ -9,6 +9,9 @@ export const STATUS_LABEL = {
   conjecture: "conjecture",
   open_unknown: "open / unknown",
 };
+/** A value's status in words; `ow`: no source states it, the atlas concludes it from those it cites (SPEC §13.43). */
+export const statusWords = (v) =>
+  v.ow && v.st === "proved" ? "the atlas's conclusion from the literature" : STATUS_LABEL[v.st];
 export const ORIGIN = {
   entry: "entry",
   table: "table",

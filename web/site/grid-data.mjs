@@ -3,12 +3,12 @@
 import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
 import { inline, tex } from "../lib/md.mjs";
-import { afterParen, leanProved, propLabel } from "./badges.mjs";
+import { afterParen, isOwn, leanProved, propLabel } from "./badges.mjs";
 import { atlases, B, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
-import { openPath, pageUrl } from "./links.mjs";
+import { kindOf, openPath, pageUrl } from "./links.mjs";
 import { notesFor } from "./notes.mjs";
 import { problemsFor } from "./problems.mjs";
 import { citeInline } from "./sources.mjs";
@@ -53,6 +53,8 @@ const shownPlain = (o) =>
   o.derived !== "formal"
     ? o.plain
     : o.plain.replace(/\(([A-Za-z0-9_]+)\)$/, (m, id) => (bases[id] ? `(${plainLabel(bases[id].label)})` : m));
+/** Whether a value is the atlas's own conclusion: that of its item, or of the item it was carried from. */
+export const ownValue = (cand) => [cand.origin_id, cand.via, cand.root].some((id) => id && isOwn(kindOf(id)[1]));
 /** Another value of a cell: formula index, status, verification, origin, item, how derived, localization. */
 function otherVariant(cand, o, h, lean = {}) {
   return {
@@ -63,6 +65,7 @@ function otherVariant(cand, o, h, lean = {}) {
     o: cand.origin,
     i: cand.origin_id,
     ...lean,
+    ...(ownValue(cand) ? { ow: 1 } : {}),
     ...(cand.via ? { via: cand.via } : {}),
     ...(o.derived ? { d: o.derived } : {}),
     ...(o.fg ? { fg: o.fg } : {}),
@@ -191,6 +194,7 @@ class GridData {
       d: s.derived,
       note: cand.note,
       ...leanOf(a, c, cand),
+      ...(ownValue(cand) ? { ow: 1 } : {}),
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),
       ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, id) } : {}),
       ...shownExtras(s, h),

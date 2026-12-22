@@ -182,7 +182,7 @@ function conceptMap(standalone = false) {
       `${signBars(id, standalone ? (t) => LIGHT[t] : undefined)}</g>` +
       line(-9, look.family, esc(family)) +
       line(10, look.kind, esc(kind)) +
-      line(27, look.count, `${valuesIn(atlases[id]).toLocaleString("en")} cells with a value`) +
+      line(27, look.count, `${valuesIn(atlases[id]).whole.toLocaleString("en")} cells with a value`) +
       "</a>"
     );
   };

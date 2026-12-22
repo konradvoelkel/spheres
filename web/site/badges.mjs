@@ -75,8 +75,16 @@ export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 // "proved" is the state of the mathematics (the cited source proves it), not of Lean: beside a Lean link that says
 // "not proved yet" a bare "proved" read as a contradiction (Konrad, 2026-12-07, on /maps/). The Lean side has its own
 // badge, "proved in Lean".
-export const statusBadge = (s) =>
-  s === "proved"
+// An item whose value no cited source states (`conclusion: atlas`, SPEC §13.43): the atlas concludes it from the results it
+// cites, so "proved in the literature" would claim too much (SEO audit 2026-12-22).
+export const isOwn = (it) => it?.conclusion === "atlas";
+const OWN_BADGE =
+  '<span class="badge own" title="No source read here states this value. The atlas concludes it from the results it ' +
+  'cites; the item gives the argument.">the atlas&#39;s conclusion</span>';
+export const statusBadge = (s, own = false) =>
+  s === "proved" && own
+    ? OWN_BADGE
+    : s === "proved"
     ? '<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ' +
       '&quot;proved in Lean&quot;.">proved in the literature</span>'
     : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
@@ -85,7 +93,7 @@ export const itemBadge = (it) =>
   BOUND_ONLY.has(it.id)
     ? '<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ' +
       'their value from other sources.">bound only</span>'
-    : statusBadge(it.status);
+    : statusBadge(it.status, isOwn(it));
 // Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
 export const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");
 

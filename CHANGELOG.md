@@ -18,6 +18,14 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   (Corollary 4.3) as bounds of open cells. Also $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$: its $5$-component is $0$ (Toda 1962).
 - Pages that cite Du's paper say under the answer that it is a recent preprint whose proofs were not checked here (SPEC §13.42).
 
+## 2026-12-22 — Pages no longer claim more than the data says
+
+- Four false or misleading statements found by the SEO audit, corrected (SPEC §13.43). Sixteen items whose value no source states
+  carry `conclusion: atlas` and the badge "the atlas's conclusion" instead of "proved in the literature". The counts of
+  groups "with a value" are those with a whole integral value (`/classical-unstable/`: 1,200, not 2,625), with the ones known in
+  part beside them. Open groups with a proved bound are described as "Partly known", not "Open". Tables are no longer all described
+  as laid out as in their source.
+
 ## 2026-12-22 — The open problems checked against the literature of 2023–2026
 
 - Every problem and open item of `/open/` checked (`research/open-problems-review-2026-12-22.md`): no status changes.

@@ -3,7 +3,7 @@ import { esc } from "../../lib/md.mjs";
 import { ATLAS_ORDER, atlases, B, refs } from "../bundle.mjs";
 import { plainLabel, plural } from "../text.mjs";
 import { atlasTag, itemUrl, shortRef, titleHtml } from "../links.mjs";
-import { statusBadge, verifBadge } from "../badges.mjs";
+import { itemBadge, verifBadge } from "../badges.mjs";
 import { page, subnav } from "../frame.mjs";
 
 /** The range a table covers, per index: "n 1–8, i 1–12". */
@@ -65,7 +65,7 @@ page("/tables/", {
                 `class="item-id">${esc(t.id)}</code></td>` +
                 `<td>${tableSources(t, "original") || "—"}</td><td>${tableSources(t, "transcribed_from") || "—"}` +
                 `</td><td>${tableSources(t, null) || "—"}</td>` +
-                `<td>${esc(tableRange(t))}</td><td>${t.cells.length}</td><td>${statusBadge(t.status)} ` +
+                `<td>${esc(tableRange(t))}</td><td>${t.cells.length}</td><td>${itemBadge(t)} ` +
                 `${verifBadge(t.verification)}</td></tr>`,
             )
             .join("") +

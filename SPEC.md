@@ -2798,6 +2798,18 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
   checked here"; `/refs/` has a badge. The drawer of a cell does not repeat it.
 - **Removal.** The field goes when the proofs are checked here or the paper is refereed.
 
+### 13.43 The atlas's own conclusions, and what the pages say of a value (SEO audit, 2026-12-22; implemented the same day)
+
+- **`conclusion: atlas`** on an entry, family or table: no source read here states the value; the atlas concludes it from the
+  results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`).
+  The badge says "the atlas's conclusion" instead of "proved in the literature", and so do the drawer, the cell's label,
+  the group pages, the item's answer line and its description. A routine step from a stated result (an index
+  translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
+- **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value, a value with
+  an unknown part and a bound count as "known in part", beside it.
+- **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
+- **A table's description** does not say that it is laid out as in its source.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

@@ -3,7 +3,7 @@
 import { coefMark, coefView, coefWords, groupHtml } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { leanShown, secondValue, shownIn, techClass, visible } from "./grid-core.js";
-import { GLYPH, glyphText, hypWords, STATUS_LABEL } from "./words.js";
+import { GLYPH, glyphText, hypWords, statusWords } from "./words.js";
 
 /** A value as its grid cell shows it: a long value by prime as its invariant factors (π^s_23 = ℤ/65520⊕ℤ/24⊕ℤ/2,
  *  Konrad 2026-12-07); the drawer keeps the form by prime (v.h, v.pl). */
@@ -87,7 +87,7 @@ export function cellButton(view, c, v, s) {
   const { lean, hyp } = addGlyph(D, btn, v);
   const label =
     (partial ? "not catalogued integrally; only " : "") +
-    `${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean}${v.fallback ? "; sheaf value" : ""}` +
+    `${cellPlain(v)}; ${statusWords(v)}${lean}${v.fallback ? "; sheaf value" : ""}` +
     (v.o === "transport" ? "; carried over from another atlas or base" : "") +
     `${v.lz ? `; ${v.lz.w}` : ""}${hyp}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`;
   return finish(view, btn, c, label, v);
@@ -122,7 +122,7 @@ function coefButton(view, btn, c, v, s, cv, filled = null) {
   if (cv.warn) btn.append(mark("warn", "⚠", "the proved value differs from the integral value localized"));
   const warning = cv.warn ? "; warning: it differs from the integral value localized" : "";
   const { lean, hyp } = addGlyph(D, btn, x, kind !== "computed");
-  return finish(view, btn, c, `${text}${warning}; ${STATUS_LABEL[x.st]}${lean}${hyp}`, filled ? null : v, filled);
+  return finish(view, btn, c, `${text}${warning}; ${statusWords(x)}${lean}${hyp}`, filled ? null : v, filled);
 }
 
 /** A cell of a completed base with no value of its own, filled with the completion of the integral value (SPEC §13.21):

@@ -4,7 +4,7 @@ import { B } from "../bundle.mjs";
 import { newestDate } from "../item-search.mjs";
 import { metaText } from "../text.mjs";
 import { atlasPath, atlasWords, kindOf } from "../links.mjs";
-import { defaultPage } from "../console.mjs";
+import { defaultPage, PAGE_VALUES } from "../console.mjs";
 import { atlasCanon, atlasDesc, atlasHead, atlasTitle, valueCount } from "../group-index.mjs";
 import { atlasDataset, breadcrumbs, pageGraph } from "../jsonld.mjs";
 import { defaultTrail, page } from "../frame.mjs";
@@ -18,13 +18,13 @@ for (const a of B.atlases) {
     if (!a.paged) continue;
     const sphere = metaText(pg.sphere_tex);
     const n = valueCount(pg);
+    const known = PAGE_VALUES.get(`${a.id}#${pg.key}`);
     const pgTitle = `Homotopy groups of ${sphere}, ${atlasWords(a.id)}`;
     const pgDesc =
       `The ${atlasWords(a.id)} homotopy groups of ${sphere}${a.bases.length > 1 ? " over each base" : ""}: ` +
       (n
-        ? `${n} with a value, each with its status and source theorem,`
-        : "nothing catalogued yet beyond the vanishing range,") +
-      " and what the maps to other atlases say.";
+        ? `${known.whole} with a value${known.part ? `, ${known.part} known in part` : ""}, each with its status and source.`
+        : "nothing catalogued yet beyond the vanishing range, and what the maps to other atlases say.");
     const changed = cellsDate(pg.cells);
     page(`${atlasPath(a.id)}s/${pg.key}/`, {
       title: pgTitle,

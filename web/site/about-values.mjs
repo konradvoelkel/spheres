@@ -191,8 +191,9 @@ export function answerLine(a, pg, cells, st) {
 export function atlasIntro(a) {
   const v = valuesIn(a);
   const n = B.counts.per_atlas[a.id] || 0;
-  return v
-    ? `The atlas holds ${fmtN(v)} ${atlasWords(a.id)} homotopy groups with a value on ${a.pages.length} spheres, ` +
+  return v.whole
+    ? `The atlas holds ${fmtN(v.whole)} ${atlasWords(a.id)} homotopy groups with a value` +
+        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} spheres, ` +
         `from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows ` +
         "one sphere at a time."
     : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} spheres, what ` +

@@ -3,7 +3,7 @@ import { board, isGroupAtlas, sign } from "../lib/signs.mjs";
 import { esc } from "../lib/md.mjs";
 import { contradiction, factsOf, fgOfTex, guessOf } from "../lib/guess.mjs";
 import { ATLAS_ORDER, atlases, B, bases, CELL_OF, cellId, V } from "./bundle.mjs";
-import { plainLabel } from "./text.mjs";
+import { fmtN, plainLabel, plural } from "./text.mjs";
 import { atlasPath } from "./links.mjs";
 
 export const ATLAS_BUTTON = {
@@ -223,11 +223,31 @@ export function locMark(loc) {
 }
 // Cells with a value at some level and base, per page: the sphere selector's counts and the home cards (UX review
 // 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
-const hasValue = (c) => Object.values(c.view || {}).some((lv) => Object.values(lv || {}).some(Boolean));
+// Only a whole, integral value counts as "a value"; a localized one, one with an unknown part and a mere bound are "known
+// in part" (SEO audit 2026-12-22: /classical-unstable/ advertised its whole grid, 2,625 groups, where 1,200 have one).
+const shownValues = (c) =>
+  Object.values(c.view || {})
+    .flatMap((lv) => Object.values(lv || {}))
+    .filter(Boolean)
+    .map((v) => [v, c.cands[v.c]]);
+const isWhole = ([v, cand]) => v.status !== "open_unknown" && !cand.localization && !v.plain.includes("?");
+const isPart = ([v, cand]) => v.plain.trim() !== "?" || !!cand.bounds;
+/** Of some cells: how many have a value (whole, integral, over some base), how many more are known in part. */
+export function valueCounts(cells) {
+  const n = { whole: 0, part: 0 };
+  for (const vs of cells.map(shownValues)) {
+    if (vs.some(isWhole)) n.whole++;
+    else if (vs.some(isPart)) n.part++;
+  }
+  return n;
+}
 export const PAGE_VALUES = new Map(
-  B.atlases.flatMap((a) => a.pages.map((p) => [`${a.id}#${p.key}`, p.cells.filter(hasValue).length])),
+  B.atlases.flatMap((a) => a.pages.map((p) => [`${a.id}#${p.key}`, valueCounts(p.cells)])),
 );
-export const valuesIn = (a) => a.pages.reduce((n, p) => n + PAGE_VALUES.get(`${a.id}#${p.key}`), 0);
+export const valuesIn = (a) => valueCounts(a.pages.flatMap((p) => p.cells));
+/** "1,200 cells with a value, 1,425 more known in part" */
+export const valuesText = ({ whole, part }) =>
+  `${plural(whole, "cell")} with a value${part ? `, ${fmtN(part)} more known in part` : ""}`;
 
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.

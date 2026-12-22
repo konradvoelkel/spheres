@@ -20,7 +20,7 @@ import {
   shortRef,
   titleHtml,
 } from "../links.mjs";
-import { afterParen, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
+import { afterParen, isOwn, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeInline, citeList, SRC_SKIP, techList } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { actions, votes } from "../contribute.mjs";
@@ -166,7 +166,7 @@ function entryAnswer(e) {
   const lw = loc && LOC_WORD[loc.kind] ? ` (${esc(LOC_WORD[loc.kind](loc))})` : "";
   return answerP(
     `${g} = <span class="answer-value">${tex(e.rendered.latex, false, e.id)}</span>${esc(overBase(e))}${lw}, ` +
-      `${STATUS_PHRASE[e.status]}`,
+      `${isOwn(e) ? "the atlas's conclusion from the sources cited" : STATUS_PHRASE[e.status]}`,
     e,
   );
 }
@@ -318,8 +318,8 @@ function tableAnswer(t, matrix) {
       : "";
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
-      `${scope}${st}, ` +
-      (matrix ? "laid out as in its source" : "as its source gives them"),
+      `${scope}${st}` +
+      (isOwn(t) ? ", put together by the atlas from the sources cited" : ""),
     t,
   );
 }

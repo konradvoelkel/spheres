@@ -6,7 +6,7 @@ import { ORIGIN } from "./config.mjs";
 import { atlases, B, bases, BOUND_ONLY, entries, refs, SUPERSEDED_BY, VDATE } from "./bundle.mjs";
 import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, SUP } from "./text.mjs";
 import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
-import { STATUS_LABEL } from "./badges.mjs";
+import { isOwn, STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
 import { atlasDatasetRef, breadcrumbs, CC_BY, personRef, siteRef } from "./jsonld.mjs";
 import { itemTitle } from "./item-parts.mjs";
@@ -164,6 +164,10 @@ const STATUS_WORD = {
 };
 /** The kind of an item in words, and what it gives, without its title: the start of its page's description. */
 export const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", table: "table", rule: "rule" };
+/** An open item that states something known (bounds): "Open: the 126th stable homotopy group contains a Kervaire invariant
+ *  class" read as if the theorem were open (SEO audit 2026-12-22). */
+const partlyKnown = (it) =>
+  it.status === "open_unknown" && !!(it.value?.bounds || it.cells?.some((c) => c.value?.bounds));
 const itemLead = (it, k) =>
   k === "entry"
     ? valueStmt(it, overBase(it)) || lcFirst(stemWords(metaText(it.title)))
@@ -172,7 +176,9 @@ const itemLead = (it, k) =>
         " " +
         (it.cells.length === 1 ? "one cell" : `${fmtN(it.cells.length)} cells`)
       : k === "table"
-        ? `${fmtN(it.cells.length)} published values, laid out as in the source`
+        ? it.status === "open_unknown"
+          ? `${partlyKnown(it) ? "bounds on " : ""}${plural(it.cells.length, "cell")}`
+          : `${plural(it.cells.length, "value")}${isOwn(it) ? ", put together from the sources cited" : ""}`
         : (it.exponent
             ? "bounds the exponent of"
             : it.from_base
@@ -184,7 +190,13 @@ const itemLead = (it, k) =>
 function itemDesc(it, k, distinct = false) {
   const kind = KIND_WORDS_OF[k];
   const lead = itemLead(it, k);
-  const status = BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status];
+  const status = BOUND_ONLY.has(it.id)
+    ? "Bound only"
+    : partlyKnown(it)
+      ? "Partly known"
+      : isOwn(it) && it.status === "proved"
+        ? "The atlas's conclusion"
+        : STATUS_WORD[it.status];
   const named = lcFirst(stemWords(itemTitle(it)));
   // the first head that leaves room for the source
   const heads = distinct ? [`${status}: ${named}; ${lead}.`, `${status}: ${named}.`] : [`${status}: ${lead}.`];

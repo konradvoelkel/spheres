@@ -1220,6 +1220,10 @@
           ],
           "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
+        "conclusion": {
+          "const": "atlas",
+          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
+        },
         "statement": {
           "type": "string",
           "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
@@ -1521,6 +1525,10 @@
           ],
           "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
+        "conclusion": {
+          "const": "atlas",
+          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
+        },
         "statement": {
           "type": "string",
           "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
@@ -1697,6 +1705,10 @@
             "open_unknown"
           ],
           "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+        },
+        "conclusion": {
+          "const": "atlas",
+          "description": "No source read here states the value; the atlas concludes it from the results cited (SPEC 13.43)."
         },
         "statement": {
           "type": "string",

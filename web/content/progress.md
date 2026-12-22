@@ -25,7 +25,7 @@ The last step of the atlas is a proof in [Lean](/lean/). This is how many of its
 Each group counts once, by the best thing the atlas knows about it.
 
 - **Proved in Lean:** the whole group, by a proof without `sorry` for this group. For a stable group, one $n$ in the stable range is enough.
-- **Wholly known:** the whole group, proved in the literature. Over fields it must hold for every perfect field; with $\eta$ inverted, of characteristic $\neq2$.
+- **Wholly known:** the whole group, proved in the literature or concluded by the atlas from results proved there. Over fields it must hold for every perfect field; with $\eta$ inverted, of characteristic $\neq2$.
 - **Partly known:** only at some primes, only over some fields or under a hypothesis, with an unknown piece (an extension, a summand), or announced and not yet proved. A value at the prime 2 never counts as the whole group.
 - **Only a trace:** something is known to be in the group, or the group is known not to be 0.
 - **Open here:** the atlas has nothing. The literature may have more. A rational value alone counts as open, because Serre's theorem gives it for every sphere.

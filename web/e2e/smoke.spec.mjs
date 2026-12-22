@@ -764,7 +764,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   await expect(panel).toBeVisible();
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute(
     "aria-label",
-    /^S\^\(3,2\), \d+ cells with a value$/,
+    /^S\^\(3,2\), \d+ cells with a value(, \d+ more known in part)?$/,
   );
   // the panel is not clipped: it fits in the window
   const box = await panel.boundingBox();
@@ -2010,7 +2010,7 @@ test("item pages: the answer first, the controls after the mathematics; a table'
   const t = await (await request.get(url)).text();
   const ta = (s) => t.indexOf(s);
   expect(t.slice(ta('<p class="answer">'))).toMatch(
-    /^<p class="answer">This table gives 75 classical unstable homotopy groups of spheres, for n from 1 to 8 and stems k from −1 to 11, laid out as in its source\. Sources: /,
+    /^<p class="answer">This table gives 75 classical unstable homotopy groups of spheres, for n from 1 to 8 and stems k from −1 to 11\. Sources: /,
   );
   expect(ta("</h1>")).toBeLessThan(ta('<p class="answer">'));
   expect(ta('<p class="answer">')).toBeLessThan(ta('<h2 id="values">'));
@@ -2534,4 +2534,24 @@ test("a copied formula pastes as TeX, without the vote buttons; the drawer leads
   await expect(d.locator(".notes-by")).toHaveText("Notes written by Claude from the cited passages.");
   await expect(d.locator(".notes-by")).toBeInViewport();
   expect(w.errors).toEqual([]);
+});
+
+test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
+  const description = () => page.locator('meta[name="description"]').getAttribute("content");
+  // a proved theorem about an open group is not announced as "Open: …"
+  await page.goto("/classical-stable/e/classical_stable_pi_126_theta6/");
+  expect(await description()).toMatch(/^Partly known: /);
+  // the count is of whole integral values, the same as the page's own
+  await page.goto("/classical-unstable/");
+  const whole = /^([\d,]+) .* with a value and [\d,]+ known in part/.exec(await description())?.[1].replace(",", "");
+  expect(Number(whole)).toBeGreaterThan(0);
+  await expect(page.locator("[data-complete] span:not([hidden])")).toContainText(`${whole} cells with an integral value`);
+  // no source states these values: the atlas's conclusion, not "proved in the literature"
+  for (const path of ["/exceptional/t/f4_degree_23/", "/c2-stable/e/c2_stable_pi_15_8/"]) {
+    await page.goto(path);
+    await expect(page.locator("main .badge.own").first()).toHaveText("the atlas's conclusion");
+    await expect(page.locator("main .badge.proved")).toHaveCount(0);
+  }
+  await page.goto("/classical-unstable/t/integral_unstable_stems_23_24/");
+  await expect(page.locator("main .answer")).toContainText("put together by the atlas");
 });

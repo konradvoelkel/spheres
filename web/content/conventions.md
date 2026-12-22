@@ -116,7 +116,7 @@ The buttons above each grid stand where the maps put the atlases: the theories f
 
 | mark | meaning |
 |---|---|
-| ✓ | proved in the literature |
+| ✓ | proved in the literature; or the atlas's conclusion from proved results, where no source states the value (the drawer and the item's badge say so) |
 | Lean, on a tinted cell | proved in Lean as well: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry`; the drawer links it |
 | ✓* | announced: stated without a published proof |
 | ◐ | conditional |

@@ -5,7 +5,7 @@ import { env, ORIGIN, SITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
 import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
-import { defaultPage, valuesIn } from "../console.mjs";
+import { defaultPage, valuesIn, valuesText } from "../console.mjs";
 import { atlasDataset, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
@@ -135,7 +135,7 @@ page("/", {
           `${inline(a.description || "", a.id)}</p>\n` +
           '<p class="legend">' +
           (B.counts.per_atlas[a.id]
-            ? `${plural(B.counts.per_atlas[a.id], "result")} · ${plural(valuesIn(a), "cell")} with a value`
+            ? `${plural(B.counts.per_atlas[a.id], "result")} · ${valuesText(valuesIn(a))}`
             : "nothing catalogued yet; maps from other atlases only") +
           (a.paged ? ` · ${a.pages.length} spheres` : "") +
           "</p>\n" +
