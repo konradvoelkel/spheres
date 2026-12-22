@@ -1,6 +1,6 @@
 // Line charts of a program's cost against the stem (/tools/, SPEC §13.38). Pure.
 const W = 560;
-const LEFT = 52;
+const LEFT = 62; // room for "10000" in the larger letters of a phone
 const RIGHT = 118; // room for the names at the ends of the lines
 const TOP = 14;
 const BOTTOM = 40;

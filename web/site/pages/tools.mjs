@@ -13,72 +13,82 @@ const NASSAU = '<a href="https://arxiv.org/abs/1910.04063">arXiv 1910.04063</a>'
 const column = (name) => TIMING.rows.map((r) => r[TIMING.columns.indexOf(name)]);
 const stems = column("stem");
 const degree = column("stem_plus_filtration");
-const RUNS = [
-  ["1 core", "c1", column("seconds_1_core_gpu")],
-  ["2 cores", "c2", column("seconds_2_cores_gpu")],
-  ["4 cores", "c4", column("seconds_4_cores_gpu")],
-  ["8 cores", "c8", column("seconds_8_cores_gpu")],
-  ["8 cores, no card", "cpu", column("seconds_8_cores_no_gpu")],
+// The runs to 151 and the runs to 200 are two experiments (the file's `method`): the target decides how much is prepared at the start.
+/** The degree the long run was set to; its last stem is complete a little before. */
+const TARGET = 200;
+const T8 = column("seconds_8_cores_gpu_target_200");
+const RUNS = [["8 cores", T8]];
+const SHORT = [
+  ["1 core", column("seconds_1_core_gpu")],
+  ["2 cores", column("seconds_2_cores_gpu")],
+  ["4 cores", column("seconds_4_cores_gpu")],
+  ["8 cores", column("seconds_8_cores_gpu")],
+  ["8 cores, no GPU", column("seconds_8_cores_no_gpu")],
 ];
-const RAM = column("ram_mib_8_cores_gpu");
-const VRAM = column("gpu_mib_8_cores_gpu");
+const ONE = SHORT[0][1];
+const RAM = column("ram_mib_8_cores_gpu_target_200");
+const VRAM = column("gpu_mib_8_cores_gpu_target_200");
 const sec = (x) => (x === null ? "–" : `${x < 10 ? x.toFixed(1) : Math.round(x)} s`);
+const time = (x) => (x < 120 ? sec(x) : `${Math.round(x / 60)} minutes`);
 const gib = (x) => `${(x / 1024).toFixed(1)} GB`;
 const last = stems.length - 1;
-const MID = degree.indexOf(75);
-/** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries seconds and gigabytes, the unit in each name. */
+const MID = stems.indexOf(100);
+/** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries seconds and gigabytes. */
 const SHOWN = [
-  ["1 core (s)", "c1", RUNS[0][2]],
-  ["8 cores (s)", "c8", RUNS[3][2]],
-  ["RAM (GB)", "mem", RAM.map((y) => y / 1024)],
-  ["card (GB)", "vmem", VRAM.map((y) => y / 1024)],
+  ["1 core", "c1", ONE],
+  ["8 cores", "c8", T8],
+  ["RAM (CPU)", "mem", RAM.map((y) => y / 1024)],
+  ["RAM (GPU)", "vmem", VRAM.map((y) => y / 1024)],
 ];
 /** What the program costs, measured (Konrad, 2026-12-22): data/ext/cmot-timing.json. */
 const COST =
   `<h3 id="cost">What it costs, up to stem ${stems[last]}</h3><p>The time until the classical stems from 1 to n are complete, on one ` +
-  `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all cores, stem ${stems[MID]} takes ${sec(RUNS[3][2][MID])} and stem ${stems[last]} ${sec(RUNS[3][2][last])}; on one core ` +
-  `stem ${stems[last]} takes ${sec(RUNS[0][2][last])}. The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
+  `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all cores, stem ${stems[MID]} takes ${time(T8[MID])} and stem ${stems[last]} takes ${time(T8[last])}, ` +
+  `with ${gib(RAM[last])} of RAM (CPU) and ${gib(VRAM[last])} of RAM (GPU). The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
   `at the end only the stems to ${Math.floor(degree[last] / 2)} are complete over ℂ.</p>` +
-  '<h4>Time and memory, one logarithmic axis</h4>' +
-  '<p class="legend">Seconds and gigabytes on the same scale; the unit stands in each name. Memory is that of the run on all cores with the card: ' +
-  "the program's own data in RAM, dashed, and the memory of the process on the card, dotted.</p>" +
+  "<h4>Time and memory, one logarithmic axis</h4>" +
+  '<p class="legend">Times in seconds, memory in gigabytes, on the same scale. Memory is that of the run on 8 cores: ' +
+  "RAM (CPU), dashed, is the program’s own data in main memory; RAM (GPU), dotted, is what it uses on the graphics card.</p>" +
   curves({
     xs: stems,
     series: SHOWN.map(([name, cls, ys]) => ({ name, cls, ys })),
     ticks: [
-      [0.01, "0.01"],
       [0.1, "0.1"],
       [1, "1"],
       [10, "10"],
       [100, "100"],
       [1000, "1000"],
+      [10000, "10000"],
     ],
     log: true,
     height: 340,
     tip: (i) =>
-      `stem ${stems[i]} (stem + filtration ${degree[i]}): one core ${sec(RUNS[0][2][i])}, eight cores ${sec(RUNS[3][2][i])}, ` +
-      `RAM ${gib(RAM[i])}, card ${gib(VRAM[i])}`,
+      `stem ${stems[i]} (stem + filtration ${degree[i]}): ${ONE[i] === null ? "" : `one core ${sec(ONE[i])}, `}8 cores ${sec(T8[i])}, ` +
+      `RAM (CPU) ${gib(RAM[i])}, RAM (GPU) ${gib(VRAM[i])}`,
     label:
-      `The cost against the stem: the time on one core and on eight cores with the card, in seconds, and beside them the memory in RAM and on the card, ` +
-      `in gigabytes. At stem ${stems[last]} they are ${sec(RUNS[0][2][last])}, ${sec(RUNS[3][2][last])}, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
-      "Two and four cores, and the run without the card, are in the table below.",
+      `The cost against the stem: the time on one core and on 8 cores, in seconds, and beside them RAM (CPU) and RAM (GPU), ` +
+      `in gigabytes. At stem ${stems[last]} they are ${sec(T8[last])} on 8 cores, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
+      `One core was measured to stem ${stems[ONE.findLastIndex((y) => y !== null)]} only.`,
   }) +
-  "<p>In the first second the program prepares the card, so without it the low stems are faster. From 4 to 8 cores little is gained; " +
-  "the table below has those runs. Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because " +
-  "nothing beyond was asked for. Without the card the products run on one processor thread only, so that row says what this program does, not what a " +
-  "processor could do.</p>" +
-  `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem</th><th scope="col">Stem + filtration</th>${RUNS.map(([name]) => `<th scope="col">${name}</th>`).join("")}` +
-  '<th scope="col">RAM</th><th scope="col">Card</th></tr></thead><tbody>' +
+  `<p>The run on 8 cores was set to stem + filtration ${TARGET} from the start, so it first spends about 4 seconds and 1 GB on building the algebra up to there: ` +
+  "that is the flat beginning of its lines. The run on one core was set to 151 and starts sooner, so the lines are not comparable at the low stems. " +
+  "In the first six minutes of the run on 8 cores other programs used the processor too, so its times up to about stem 110 are too high. " +
+  "Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because nothing beyond was asked for.</p>" +
+  `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
+  `<th scope="colgroup" colspan="${RUNS.length + 2}">Set to ${TARGET}</th><th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
+  `${[...RUNS.map((r) => r[0]), "RAM (CPU)", "RAM (GPU)", ...SHORT.map((r) => r[0])].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>` +
   stems
     .flatMap((n, i) =>
-      Math.floor(degree[i] / 10) === Math.floor((degree[i - 1] ?? 0) / 10) && i !== last
+      Math.floor(degree[i] / 10) === Math.floor((degree[i - 1] ?? 0) / 10) && i !== last && n !== 100
         ? []
         : [
-            `<tr><th scope="row">${n}</th><td>${degree[i]}</td>${RUNS.map(([, , ys]) => `<td>${sec(ys[i])}</td>`).join("")}<td>${gib(RAM[i])}</td><td>${gib(VRAM[i])}</td></tr>`,
+            `<tr><th scope="row">${n}</th><td>${degree[i]}</td>${RUNS.map(([, ys]) => `<td>${sec(ys[i])}</td>`).join("")}<td>${gib(RAM[i])}</td><td>${gib(VRAM[i])}</td>` +
+              `${SHORT.map(([, ys]) => `<td>${sec(ys[i])}</td>`).join("")}</tr>`,
           ],
     )
     .join("") +
-  '</tbody></table></div><p class="legend">Every run was made twice from the start; the times are means. The points are the degrees the program reports. RAM is the program’s own data, without the ' +
+  `</tbody></table></div><p class="legend">The run to ${TARGET} was made once, the others twice, with the mean of the times. Without the GPU the products run on one processor thread only, so that column says what this program does, not what a ` +
+  "processor could do. The points are the degrees the program reports. RAM (CPU) is the program’s own data, without the " +
   'file cache. Both memories are peaks, with the degrees already begun beyond the stem. <a href="/data/ext/cmot-timing.json" download>All points and the ' +
   "method [JSON]</a></p></details>";
 
@@ -89,8 +99,8 @@ const OURS =
   "computes a minimal resolution over the ℂ-motivic Steenrod algebra at the prime 2, and from it Ext as a module over 𝔽₂[τ], with the " +
   `products with h₀, h₁, h₂, … <a href="${LARGE.path}">The large table</a>, up to stem + filtration ${LARGE.tmax}, comes from it. ` +
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
-  `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(RUNS[3][2][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
-  "table of Isaksen, Wang and Xu, somewhat more than an hour up to 202, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a " +
+  `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
+  `table of Isaksen, Wang and Xu, about ${Math.round(T8[last] / 60)} minutes up to ${degree[last]}, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `${COST}<h3 id="speedup">Why it is fast</h3><ol>` +
   "<li><strong>Nassau’s algorithm: few kernels.</strong> The usual way needs the kernel of the whole matrix in each degree. " +

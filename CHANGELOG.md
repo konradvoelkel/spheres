@@ -20,7 +20,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   from the atlas's large table and go to stem 95 (before: stem + filtration 60), with the names of Isaksen, Wang and Xu matched to the classes by their
   products. [`/ext/`](https://spheres.konradvoelkel.com/ext/#hopf) says how $h_0,h_1,h_2,h_3$ belong to 2 and the Hopf maps $\eta,\nu,\sigma$.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/#our-program) begins with the atlas's own program for Ext over $\mathbb{C}$, its fork of `sseq`: what it
-  does, why it is fast (Nassau's signatures, a split by weight, products on a graphics card) and whose work it builds on. It has curves of the measured cost up to stem 100: time on 1, 2, 4 and 8 cores, with and without the card, and memory. [`/ext/`](https://spheres.konradvoelkel.com/ext/#method) explains how Ext is computed in general.
+  does, why it is fast (Nassau's signatures, a split by weight, products on a graphics card) and whose work it builds on. It has curves of the measured cost: time on 8 cores and memory up to stem 132 (stem + filtration 200), and on fewer cores and without the GPU up to stem 100 at most. [`/ext/`](https://spheres.konradvoelkel.com/ext/#method) explains how Ext is computed in general.
 - Sharper bounds for the 2-primary stable stems 91 to 152, a conclusion of the atlas from published differentials and its own table over
   $\mathbb{C}$: for example at most $2^{13}$ in stem 109, where $d_2$ alone leaves $2^{27}$. On the pages of the stems and at
   [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds); the argument is in `research/stem-bounds.md`.
