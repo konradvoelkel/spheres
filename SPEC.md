@@ -2720,11 +2720,14 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
   conclusion (§13.43) and the pages say so; the argument, its tests and what it depends on are in `research/stem-bounds.md`. They determine no group.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
-  bidegree at τ = 1 with the published classical table while it does. Its classes have no names. The page is `/ext/large/`; the page of a
-  stem beyond 40 quotes its bound. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. A chart is drawn from the
-  table and links each class to its line below; the text says everything the chart shows. A class has the name Isaksen–Wang–Xu's published
-  table gives its degree, if both have one class there; else a product that is exactly that class; else none, and its place stands for it.
+  bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. The two charts
+  (Konrad, 2026-12-22) are drawn from the large table up to stem 95, in three parts, and link each class to its line below; the text says
+  everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to
+  $t\le60$ of `scripts/ext_motivic.py` stay as an independent check, for E103 and as downloads.
+- **Names.** `scripts/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree,
+  torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to multiples of τ and classes killed by a
+  smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.
 - **Differentials and extensions** are items with `status`, `verification` and a locator, like every other item. The page of a stem lists the
   ones it rests on. A hidden extension is a relation (§13.39).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so at the top.

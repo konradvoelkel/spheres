@@ -2583,6 +2583,10 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
   await expect(page.locator("#gaps + p + div tbody tr")).toHaveCount(7);
+  await page.goto("/ext/classical/");
+  await expect(page.locator("svg.ext-chart")).toHaveCount(3);
+  await page.locator('svg.ext-chart a[href="#c-62-2"]').click();
+  await expect(page.locator("#c-62-2 b")).toHaveText("h₅²");
   await page.goto("/classical-stable/stem/14/");
   await expect(page.locator("#adams + p")).toContainText("5 classes");
   await expect(page.locator("#adams + p")).toContainText("at most 2⁵ elements. It has 2²");

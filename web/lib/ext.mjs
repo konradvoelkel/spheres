@@ -2,14 +2,19 @@
 // web/site/pages/ext.mjs.
 import { subNum, supNum } from "./groups.mjs";
 
-/** "P^2 h1" -> "P²h₁", "τG" -> "τG", "c1 g" -> "c₁g" */
+/** "P^2 h1" -> "P²h₁", "c1 g" -> "c₁g", "D^2 e1" -> "Δ²e₁" (the data files write D for Δ, but D1, D2, D3 are classes; T is the class t), "x71,6" -> "x₇₁,₆" */
 export const extName = (s) =>
   s
+    .replace(/\bD(?=[\^ a-z]|D\d|$)/g, "Δ")
+    .replace(/\bT(?!\d)/g, "t")
+    .replace(/''/g, "″")
+    .replace(/'/g, "′")
+    .replace(/([A-Za-z]\d+),(\d+)/g, (_, a, n) => `${a},${subNum(+n)}`)
     .replace(/\^(\d+)/g, (_, n) => supNum(+n))
     .replace(/([A-Za-z])(\d+)/g, (_, a, n) => a + subNum(+n))
     .replace(/ /g, "");
 
-/** A name taken apart: the powers of h₀, h₁, h₂, the power of P before them, and the rest: "P h0^2 d0" -> P · h₀² · d₀. */
+/** A name taken apart: the powers of h₀, h₁, h₂, the operators P, Δ, M before them, and the rest: "P h0^2 d0" -> P · h₀² · d₀. */
 function factors(name) {
   const e = [0, 0, 0];
   let pre = "";
@@ -25,65 +30,27 @@ function factors(name) {
         .join(" + "),
       sum: true,
     };
-  const tokens = name === "1" ? [] : name.split(" ");
+  const tokens = name === "1" ? [] : name.split(/[ .]/);
   // the data files write "t g" for τg; "t" elsewhere is a class of its own
   if (tokens.length > 1 && tokens[0] === "t") pre = tokens.shift() && "τ";
   for (const t of tokens) {
     const h = /^h([012])(?:\^(\d+))?$/.exec(t);
     if (h) e[+h[1]] += +(h[2] || 1);
-    else if (/^P(\^\d+)?$/.test(t)) pre += extName(t);
+    else if (/^[PDM](\^\d+)?$/.test(t)) pre += extName(t);
     else rest += extName(t);
   }
   return { e, pre, rest };
 }
 const written = ({ e, pre, rest }) =>
   pre + e.map((n, i) => (n ? `h${subNum(i)}${n > 1 ? supNum(n) : ""}` : "")).join("") + rest || "1";
-
-const degree = (stem, f, w, kill) => [stem, f, w ?? "", kill ?? 0].join();
+/** "D^2 h0 e0" -> "Δ²h₀e₀": a name of the data files as the pages write it. */
+export const nameOf = (raw) => written(factors(raw));
 
 /**
- * The classes of a table. `names`: the published table of Isaksen–Wang–Xu for the same range; where a degree has one class
- * in both, the class has their name. Else the name of the table itself, else a product with h₀, h₁, h₂ that is exactly this
- * class (no other summand, no power of τ), else none (`label` null). `also`: another product that is the same class.
- * `h[i]`: [[class index, power of τ], …]. `id`: its anchor on the page of its table.
+ * Gives every class a `label`: the first of its `ways` to be written if it has one, else a product with h₀, h₁, h₂ that is
+ * exactly this class (no other summand, no power of τ), else null. `also`: another product that is the same class.
  */
-export function extClasses({ columns, rows }, names) {
-  const at = Object.fromEntries(columns.map((c, i) => [c, i]));
-  const theirs = new Map();
-  const nat = Object.fromEntries(names.columns.map((c, i) => [c, i]));
-  for (const r of names.rows) {
-    const d = degree(r[nat.stem], r[nat.f], r[nat.w], r[nat.tautorsion]);
-    theirs.set(d, [...(theirs.get(d) || []), r[nat.name]]);
-  }
-  const used = new Map();
-  const cs = rows.map((r, i) => {
-    const w = at.w === undefined ? null : r[at.w];
-    const place = `c-${r[at.stem]}-${r[at.f]}${w === null ? "" : `-${w}`}`;
-    const n = (used.get(place) || 0) + 1;
-    used.set(place, n);
-    return {
-      i,
-      id: n > 1 ? `${place}-${n}` : place,
-      stem: r[at.stem],
-      f: r[at.f],
-      w,
-      kill: at.kill === undefined ? null : r[at.kill],
-      name: r[at.name],
-      h: [r[at.h0], r[at.h1], r[at.h2]],
-      ways: [],
-    };
-  });
-  const ours = new Map();
-  for (const c of cs) {
-    const d = degree(c.stem, c.f, c.w, c.kill);
-    ours.set(d, (ours.get(d) || 0) + 1);
-  }
-  for (const c of cs) {
-    const d = degree(c.stem, c.f, c.w, c.kill);
-    const published = theirs.get(d) || [];
-    const name = ours.get(d) === 1 && published.length === 1 ? published[0] : c.name;
-    if (name) c.ways.push(factors(name));
-  }
+function label(cs) {
   // a product with h_i raises f by one, so the factors of a class come before it
   for (const c of [...cs].sort((x, y) => x.f - y.f))
     if (c.ways.length && !c.ways[0].sum)
@@ -93,11 +60,90 @@ export function extClasses({ columns, rows }, names) {
         const way = { ...c.ways[0], e: c.ways[0].e.map((x, j) => x + (i === j)) };
         if (!to.ways.some((v) => written(v) === written(way))) to.ways.push(way);
       });
+  for (const c of cs) [c.label = null, c.also = null] = c.ways.map(written);
+  return cs;
+}
+
+const anchors = (cs) => {
+  const used = new Map();
   for (const c of cs) {
-    [c.label = null, c.also = null] = c.ways.map(written);
-    delete c.ways;
+    const place = `c-${c.stem}-${c.f}${c.w === null ? "" : `-${c.w}`}`;
+    const n = (used.get(place) || 0) + 1;
+    used.set(place, n);
+    c.id = n > 1 ? `${place}-${n}` : place;
   }
   return cs;
+};
+
+/**
+ * The classes of the table over ℂ (motivic-c-large.csv) in the stems up to `last`. `names`: rows [stem, filtration, index, name].
+ * `h[i]`: [[class index, power of τ], …]; `kill`: the power of τ that kills it, null for none. `tower`: 1 for a class killed by τ
+ * all of whose multiples by powers of h₁ are nonzero as far as the table goes, 2 if it is itself h₁ times such a class.
+ */
+export function classesOverC(csv, names, last) {
+  const [head, ...lines] = csv.trim().split("\n");
+  const at = Object.fromEntries(head.split(",").map((c, i) => [c, i]));
+  const key = (s, f, i) => `${s},${f},${i}`;
+  const all = new Map();
+  for (const line of lines) {
+    const r = line.split(",");
+    const [stem, f] = [+r[at.stem], +r[at.filtration]];
+    const kill = r[at.tau_torsion] === "" ? null : +r[at.tau_torsion];
+    all.set(key(stem, f, r[at.index]), { stem, f, w: +r[at.weight], kill, h: [0, 1, 2].map((i) => r[at[`h${i}`]] || "") });
+  }
+  const terms = (c, i) =>
+    c.h[i]
+      .split("+")
+      .filter((t) => /\d$/.test(t))
+      .map((t) => {
+        const [, p, n] = /^(?:tau(?:\^(\d+))?\*)?(\d+)$/.exec(t);
+        return [key(c.stem + [0, 1, 3][i], c.f + 1, n), t.startsWith("tau") ? +(p || 1) : 0];
+      });
+  const survives = (k) => {
+    let v = new Set([k]);
+    while (v.size) {
+      const next = new Set();
+      for (const x of v) {
+        const c = all.get(x);
+        if (!c || c.h[1] === "?") return true;
+        for (const [t] of terms(c, 1)) if (!next.delete(t)) next.add(t);
+      }
+      v = next;
+    }
+    return false;
+  };
+  const name = new Map(names.map(([s, f, i, n]) => [key(s, f, i), n]));
+  name.set(key(0, 0, 0), "1");
+  const cs = [];
+  const index = new Map();
+  for (const [k, c] of all)
+    if (c.stem <= last) {
+      index.set(k, cs.length);
+      const ways = name.has(k) ? [factors(name.get(k))] : [];
+      cs.push({ ...c, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
+    }
+  for (const c of cs) c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
+  for (const c of cs) if (c.tower) for (const [t] of c.h[1]) if (cs[t].tower) cs[t].tower = 2;
+  return anchors(label(cs));
+}
+
+/** The classical classes, the free ones over ℂ at τ = 1, with the names those have there. `over`: that class, on each. */
+export function atTauOne(motivic) {
+  const free = motivic.filter((c) => c.kill === null);
+  const index = new Map(free.map((c, i) => [c.i, i]));
+  const plain = (w) => ({ ...w, pre: w.pre.replace("τ", ""), rest: w.sum ? w.rest.replace(/τ/g, "") : w.rest });
+  const cs = free.map((c, i) => ({
+    i,
+    stem: c.stem,
+    f: c.f,
+    w: null,
+    kill: null,
+    tower: 0,
+    h: c.h.map((terms) => terms.filter(([t]) => index.has(t)).map(([t]) => [index.get(t), 0])),
+    ways: c.ways.slice(0, 1).map(plain),
+    over: c,
+  }));
+  return anchors(label(cs));
 }
 
 /** Does a class live in the weight w? τ lowers the weight by one; a class killed by τᵏ has only k weights. */
@@ -120,23 +166,26 @@ export function twoLength(plain) {
 
 /** The classes of the h₀-tower of stem 0 the table below a chart writes out; the circles above them link the stem. */
 export const TOWER = 4;
-const U = 20; // one stem, one filtration
+const UX = 32; // one stem: 32 of them fill the page
+const UY = 22; // one filtration
 const LEFT = 34;
 const TOP = 12;
 
 /**
- * The usual chart: stem across, filtration up; lines for the products with h₀ (upright), h₁ (slope 1) and h₂ (slope 1/3).
- * A class killed by a power of τ is an open circle. The h₀-tower of stem 0 has no end and leaves the chart by an arrow.
- * Every circle links to its class in the table below the chart, which is the chart as text: the drawing itself is hidden
- * from screen readers and its links are no tab stops.
+ * The usual chart of the stems `from` to `to`: stem across, filtration up; lines for the products with h₀ (upright), h₁ (slope 1)
+ * and h₂ (slope 1/3), also those that lead out of the picture. A class killed by a power of τ is an open circle. The h₀-tower of
+ * stem 0 and the h₁-towers have no end and leave by an arrow. Every circle links to its class in the table below the charts, which
+ * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops.
  */
-export function extChart(cs, tmax) {
-  const stems = Math.max(...cs.map((c) => c.stem));
-  const top = Math.max(...cs.filter((c) => c.stem > 0).map((c) => c.f)) + 1;
-  const shown = cs.filter((c) => c.f < top);
-  const W = LEFT + (stems + 1) * U + 10;
-  const H = TOP + (top + 1) * U + 28;
-  const Y = (f) => H - 28 - (f + 0.5) * U;
+export function extChart(cs, from, to) {
+  const near = cs.filter((c) => c.tower < 2 && c.stem >= from - 3 && c.stem <= to + 3);
+  const inside = (c) => c.stem >= from && c.stem <= to;
+  const top = Math.max(...near.filter((c) => inside(c) && c.stem > 0).map((c) => c.f)) + 1;
+  const shown = near.filter((c) => c.f < top);
+  const W = LEFT + (to - from + 1) * UX + 10;
+  const H = TOP + (top + 1) * UY + 28;
+  const Y = (f) => H - 28 - (f + 0.5) * UY;
+  const mid = (stem) => LEFT + (stem - from + 0.5) * UX;
   const group = new Map();
   for (const c of shown) {
     const k = `${c.stem},${c.f}`;
@@ -144,49 +193,42 @@ export function extChart(cs, tmax) {
   }
   const X = new Map();
   for (const g of group.values())
-    g.forEach((c, j) => X.set(c.i, LEFT + (c.stem + 0.5) * U + (j - (g.length - 1) / 2) * 6));
+    g.forEach((c, j) => X.set(c.i, mid(c.stem) + (j - (g.length - 1) / 2) * Math.min(8, 28 / g.length)));
   const r1 = (x) => Math.round(x * 10) / 10;
-  const out = [];
-  const step = (n, by) => Array.from({ length: Math.floor(n / by) + 1 }, (_, i) => i * by);
-  for (const s of step(stems, 2))
-    out.push(
-      `<path class="g" d="M${LEFT + (s + 0.5) * U} ${TOP}V${H - 28}"/>` +
-        `<text x="${LEFT + (s + 0.5) * U}" y="${H - 12}" text-anchor="middle">${s}</text>`,
+  const grid = [];
+  for (let s = from + (from % 2); s <= to; s += 2)
+    grid.push(
+      `<path class="g" d="M${mid(s)} ${TOP}V${H - 28}"/><text x="${mid(s)}" y="${H - 12}" text-anchor="middle">${s}</text>`,
     );
-  for (const f of step(top, 2))
-    out.push(
+  for (let f = 0; f <= top; f += 2)
+    grid.push(
       `<path class="g" d="M${LEFT} ${Y(f)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(f) + 4}" text-anchor="end">${f}</text>`,
     );
-  // what the program did not reach: stem + filtration > tmax
-  const edge = Array.from({ length: stems + 1 }, (_, s) => [LEFT + s * U, Math.max(TOP, Y(tmax - s) - U / 2)]);
-  out.push(
-    `<path class="beyond" d="M${edge.map(([x, y]) => `${x} ${y}H${x + U}`).join("L")}V${TOP}H${LEFT}Z"><title>not computed: ` +
-      `stem + filtration &gt; ${tmax}</title></path>`,
-  );
-  for (const [i, cls] of [
-    [2, "h2"],
-    [1, "h1"],
-    [0, "h0"],
-  ]) {
+  const out = [];
+  for (const i of [2, 1, 0]) {
     const plain = [];
     const tau = [];
     for (const c of shown)
       for (const [t, p] of c.h[i])
-        if (X.has(t)) (p ? tau : plain).push(`M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(t))} ${Y(cs[t].f)}`);
-    if (plain.length) out.push(`<path class="${cls}" d="${plain.join("")}"/>`);
-    if (tau.length) out.push(`<path class="${cls} tau" d="${tau.join("")}"/>`);
+        if (X.has(t) && (inside(c) || inside(cs[t])))
+          (p ? tau : plain).push(`M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(t))} ${Y(cs[t].f)}`);
+    if (plain.length) out.push(`<path class="h${i}" d="${plain.join("")}"/>`);
+    if (tau.length) out.push(`<path class="h${i} tau" d="${tau.join("")}"/>`);
   }
-  const x0 = LEFT + U / 2;
-  out.push(`<path class="h0" d="M${x0} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
-  for (const c of shown)
+  if (from === 0) out.push(`<path class="h0" d="M${mid(0)} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
+  const arrows = shown.filter((c) => c.tower && inside(c)).map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}l16 -11m-7 -0.5l7 0.5l-3 6`);
+  if (arrows.length) out.push(`<path class="h1" d="${arrows.join("")}"/>`);
+  for (const c of shown.filter(inside))
     out.push(
       `<a href="#${c.stem === 0 && c.f >= TOWER ? "stem-0" : c.id}" tabindex="-1"><circle cx="${r1(X.get(c.i))}" cy="${Y(c.f)}" r="3"${c.kill === null ? "" : ' class="t"'}>` +
         `<title>${c.label ? `${c.label}: ` : ""}stem ${c.stem}, filtration ${c.f}` +
         `${c.w === null ? "" : `, weight ${c.w}`}${c.kill === null ? "" : `, killed by τ${c.kill > 1 ? supNum(c.kill) : ""}`}</title></circle></a>`,
     );
+  // lines to the stems beside the picture end at its edge
   return (
     `<div class="tablewrap ext-wrap"><svg class="ext-chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
-    `${out.join("")}</svg></div>`
+    `${grid.join("")}<svg x="${LEFT}" y="0" width="${W - LEFT - 10}" height="${H}" viewBox="${LEFT} 0 ${W - LEFT - 10} ${H}">` +
+    `${out.join("")}</svg></svg></div>`
   );
 }
 
@@ -231,11 +273,4 @@ export function dotChart(cs, last) {
     `<div class="tablewrap ext-wrap"><svg class="ext-chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
     `${out.join("")}</svg></div>`
   );
-}
-
-/** The classical classes with, where they have no name, the one of the class over ℂ they are the image of under τ = 1: the
- *  classical table is the free part of the one over ℂ, row by row in the same order. `over`: that class, on each. */
-export function namedByTau(classical, motivic) {
-  const free = motivic.filter((c) => c.kill === null);
-  return classical.map((c, i) => ({ ...c, over: free[i], label: c.label ?? free[i].label?.replace(/τ/g, "") ?? null }));
 }

@@ -4,7 +4,7 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, powerOf2, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, PARTS, powerOf2, stemLength } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -22,41 +22,50 @@ const NOT_GROUPS =
   "nothing about the stem; the atlas has no page of the differentials yet. So the number of classes is an upper bound: " +
   "n classes in a stem allow a 2-primary part of at most 2ⁿ elements.</p>";
 const LEGEND = (c) =>
-  `<p class="legend">Across: the stem. Up: the Adams filtration. Lines: multiplication by h₀ (upright), h₁ (slope 1) and ` +
-  "h₂ (slope 1/3, thin)" +
+  `<p class="legend">Across: the stem. Up: the Adams filtration. Lines: multiplication by h₀ (upright), h₁ (one stem on, ` +
+  "one up) and h₂ (three stems on, one up, thin)" +
   (c
     ? "; dashed where the product is τ or a power of τ times the class. A filled circle generates a free module over " +
-      "𝔽₂[τ], an open one is killed by a power of τ"
+      "𝔽₂[τ], an open one is killed by a power of τ. An arrow: every multiple by a power of h₁ is a further class, killed by " +
+      "τ; the chart and the table below leave these out"
     : "") +
-  ". The tower over stem 0 goes on without end. The grey corner was not computed. Point at a circle for its name; it " +
-  "leads to its class in the table.</p>";
+  ". The tower over stem 0 goes on without end. Point at a circle for its name; it leads to its class in the table.</p>";
+/** The chart in its parts, with links to them. */
+const charts = (table, c) =>
+  `<h2 id="chart">Chart</h2><p>In ${PARTS.length} parts: ${PARTS.map(([x, y]) => `<a href="#chart-${x}">stems ${x} to ${y}</a>`).join(", ")}.</p>${LEGEND(c)}` +
+  PARTS.map(([x, y]) => `<h3 id="chart-${x}">Stems ${x} to ${y}</h3>${extChart(table.classes, x, y)}`).join("\n");
 
-/** The checks both tables passed, and what Lean proves. */
+/** Where the tables and the names come from, and what Lean proves. */
 const checks = (c) =>
-  '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it, with the program ' +
-  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_motivic.py"><code>scripts/ext_motivic.py</code></a>` : "<code>scripts/ext_motivic.py</code>"}` +
-  ": a minimal resolution over the dual Steenrod algebra" +
-  (c ? ` over ℂ (${cite("DuggerIsaksen2010", "§2")})` : ", the one over ℂ at τ = 1") +
-  ". No chart was copied. Tests compare it with published data, class by class, and everything agrees: with " +
-  `${zenodo(6987157, "Isaksen–Wang–Xu")}` +
+  '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it: ' +
+  (c ? "this is" : "this is, at τ = 1,") +
+  ` the part of <a href="${LARGE.path}">the large table</a> up to stem ${LAST_STEM}, where it has every class. No chart was copied. ` +
+  `It agrees with published data ${c ? `(${zenodo(6987157, "Isaksen–Wang–Xu")})` : `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")})`}, and up to stem + filtration 60 with ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_motivic.py">a second program of the atlas</a>` : "a second program of the atlas"}, ` +
+  `whose tables are <a href="/data/ext/classical-2.json" download>classical-2.json</a> and <a href="/data/ext/motivic-c-2.json" download>motivic-c-2.json</a>.</p>` +
+  `<h2 id="names">The names</h2><p>They are those of ${zenodo(6987157, "Isaksen–Wang–Xu")}, whose chart over ℂ has the same classes. ` +
+  `${REPO ? `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_names.py">A program</a>` : "A program"} finds which class has which name, from the degree, the ` +
+  "torsion and the products with h₀, h₁, h₂. Where several classes share a place a name can belong to more than one of them: f₀ in stem 18, " +
+  "for example, is as good a name for f₀ + h₀²h₂h₄. So there a name means the class only up to " +
+  (c ? "multiples of τ and classes killed by a smaller power of τ" : "classes that over ℂ have a larger weight") +
+  `. A name written with several factors is a product, one with + a sum. ${unnamed(c)} The names go back to several authors; for the generators in low stems see ` +
+  `${cite("Isaksen2019StableStems", "Table 8")}. Download: <a href="/data/ext/names-c-2.json" download>names-c-2.json</a>.</p>` +
+  '<h2 id="theory">What it rests on</h2>' +
   (c
-    ? " (weights, τ-torsion and the products with h₀, h₁, h₂ included)"
-    : `, ${zenodo(7865526, "Lin")} and ${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}`) +
-  ". The names are theirs and Isaksen’s " +
-  `(${cite("Isaksen2019StableStems", "Table 8")}); a name written here with several factors is a product.</p>` +
-  (c
-    ? `<p>Complete in the stems 1 to ${EXT.motivic.complete}: Ext over ℂ vanishes above a line of slope 1 ` +
-      `(${arxiv("1406.7733", "Guillou–Isaksen", "p. 14")}), and Isaksen–Wang–Xu’s longer table has no further class there. ` +
+    ? `<p>Ext over ℂ vanishes above a line of slope 1 (${arxiv("1406.7733", "Guillou–Isaksen", "p. 14")}), so the stems shown are complete. ` +
       `Above a line of slope 1/2 every class is a multiple of h₁ (${arxiv("1501.02872", "Guillou–Isaksen", "Theorem 1.1")}). ` +
       `The spectral sequence converges to the stems over ℂ completed at 2 (${cite("DuggerIsaksen2010", "Corollary 7.15")}).</p>`
-    : `<p>Complete in the stems 1 to ${EXT.classical.complete}: Ext vanishes above a line of slope 1/2 (Adams; quoted by ` +
-      `${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}, where the convergence to the 2-completed stems is stated too), and ` +
-      "Lin’s table, up to stem + filtration = 261, has no further class there.</p>") +
+    : `<p>Ext vanishes above a line of slope 1/2 (Adams; quoted by ${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}, where the convergence to ` +
+      "the 2-completed stems is stated too), so the stems shown are complete.</p>") +
   "<p>In Lean: " +
   (c
     ? `${leanFile("MotivicExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ 8, with h₁⁴, the first class killed by τ.`
     : `${leanFile("SteenrodExt.lean", "the dimension of every Ext group")} is proved for stem + filtration ≤ 18.`) +
   " That is a theorem about Ext; it proves no stable stem.</p>";
+const unnamed = (c) => {
+  const cs = (c ? EXT.motivic : EXT.classical).classes.filter((x) => x.tower < 2);
+  return `Of the ${cs.length.toLocaleString("en-US")} classes here ${cs.filter((x) => !x.label).length} have no name yet; their place stands for them.`;
+};
 
 const SUB = (path) =>
   subnav("Pages: how the groups are computed", [
@@ -66,7 +75,7 @@ const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
-        ["/ext/large/", "Large table", "", null, path === "/ext/large/"],
+        ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
       ],
     ],
   ]);
@@ -79,7 +88,7 @@ const classList = (cs, c) =>
     .map((x) => {
       const other = c ? x.under : x.over;
       const to = other ? `${c ? EXT.classical.path : EXT.motivic.path}#${other.id}` : "";
-      const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x)].filter(Boolean).join(", ");
+      const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x), x.tower && "start of an h₁-tower"].filter(Boolean).join(", ");
       return (
         `<li id="${x.id}"><b>${className(x)}</b>${x.also && !c ? ` = ${esc(x.also)}` : ""} ` +
         `<span class="legend">${facts}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span></li>`
@@ -98,26 +107,25 @@ function classicalRow(k) {
       `<tr>${lead}<td>${classList(cs.slice(0, TOWER), false)}<p class="legend">and so on: h₀ⁿ for every n</p></td>` +
       "<td>no bound: the tower is ℤ₂</td><td>ℤ₂</td><td></td></tr>"
     );
-  const whole = k <= EXT.classical.complete;
   const n = stemLength(k);
-  const gone = whole && n !== null ? cs.length - n : null;
+  const gone = n !== null ? cs.length - n : null;
   return (
-    `<tr>${lead}<td>${classList(cs, false)}</td><td>${whole ? powerOf2(cs.length) : "table not complete"}</td>` +
+    `<tr>${lead}<td>${classList(cs, false)}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td>` +
     `<td>${n === null ? "not known here" : powerOf2(n)}</td><td>${gone === null ? "" : gone || "none"}</td></tr>`
   );
 }
-const EMPTY = Array.from({ length: EXT.classical.complete }, (_, i) => i + 1).filter(
+const EMPTY = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter(
   (k) => !inStem(EXT.classical, k).length,
 );
-const compared = Array.from({ length: EXT.classical.complete }, (_, i) => i + 1).filter((k) => stemLength(k) !== null);
+const compared = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter((k) => stemLength(k) !== null);
 const sharp = compared.filter((k) => stemLength(k) === inStem(EXT.classical, k).length);
 for (const k of compared)
   if (stemLength(k) > inStem(EXT.classical, k).length) throw new Error(`ext: stem ${k} is larger than its Ext bound`);
 
 const CL_TITLE = "The Adams E₂ page of the sphere at 2: classes and chart";
 const CL_DESC =
-  `Ext over the Steenrod algebra at the prime 2 up to stem + filtration ${EXT.classical.tmax}: ${EXT.classical.classes.length} ` +
-  "classes with their names, and beside each stem the stable group.";
+  `Ext over the Steenrod algebra at the prime 2 up to stem ${LAST_STEM}: chart, classes with their names, and beside each ` +
+  "stem the order of the stable group.";
 page(EXT.classical.path, {
   sub: SUB(EXT.classical.path),
   title: CL_TITLE,
@@ -133,12 +141,13 @@ page(EXT.classical.path, {
   }),
   body:
     `${crumbs("Classical")}\n<h1>The classical Adams E₂ page at the prime 2</h1>\n` +
-    `<p class="lede">Ext<sup>f</sup>(𝔽₂, 𝔽₂) over the Steenrod algebra, up to stem + filtration = ${EXT.classical.tmax}: the ` +
+    `<p class="lede">Ext<sup>f</sup>(𝔽₂, 𝔽₂) over the Steenrod algebra, in the stems 0 to ${LAST_STEM}: the ` +
     "start of the Adams spectral sequence, which converges to the 2-completed stable homotopy groups of spheres.</p>\n" +
-    `${NOT_GROUPS}<h2 id="chart">Chart</h2>${extChart(EXT.classical.classes, EXT.classical.tmax)}${LEGEND(false)}\n` +
+    `${NOT_GROUPS}${charts(EXT.classical, false)}\n` +
     '<h2 id="stems">Stem by stem</h2>' +
-    `<p>In ${sharp.length} of the stems 1 to ${EXT.classical.complete} the group is as large as its classes allow. ` +
-    "In the others differentials remove the classes counted in the last column. No class at all, so no " +
+    `<p>In ${sharp.length} of the stems 1 to ${LAST_STEM} the group is as large as its classes allow. ` +
+    "In the others differentials remove the classes counted in the last column. The bound already takes " +
+    `<a href="${LARGE.path}#stems">published differentials</a> into account. No class at all, so no ` +
     `2-torsion: stems ${EMPTY.map((k) => `<a href="${stemUrl(k)}#adams">${k}</a>`).join(", ")}.</p>` +
     '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
     '<th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
@@ -153,18 +162,18 @@ for (const pg of GM?.pages || [])
   for (const c of pg.cells)
     if (c.view?.sections?.C && c.view.sections.C.plain.trim() !== "?")
       shownOverC.set(`${c.source.s},${c.source.w}`, c.view.sections.C);
-/** The cells over ℂ the atlas has no integral value for, where the table is complete: what the number of classes allows. */
+/** The cells over ℂ the atlas has no integral value for, in the first stems: what the number of classes allows. */
+const GAP_STEMS = 30;
 const gaps = [];
-for (let s = 1; s <= EXT.motivic.complete; s++)
+for (let s = 1; s <= GAP_STEMS; s++)
   for (let w = GM.display.w_min; w <= GM.display.w_max; w++)
     if (s - w >= GM.display.m_min && s - w <= GM.display.m_max && !shownOverC.has(`${s},${w}`))
       gaps.push({ s, w, cs: inStem(EXT.motivic, s).filter((c) => inWeight(c, w)) });
 
 const C_TITLE = "The Adams E₂ page over ℂ at 2: motivic classes and chart";
-const nTau = EXT.motivic.classes.filter((c) => c.kill !== null).length;
 const C_DESC =
-  `Ext over the ℂ-motivic Steenrod algebra at 2 up to stem + filtration ${EXT.motivic.tmax}: ${EXT.motivic.classes.length} classes ` +
-  "with weight, τ-torsion and name, and their classical images.";
+  `Ext over the ℂ-motivic Steenrod algebra at 2 up to stem ${LAST_STEM}: chart, and the classes with weight, τ-torsion and ` +
+  "name, and their classical images.";
 page(EXT.motivic.path, {
   sub: SUB(EXT.motivic.path),
   title: C_TITLE,
@@ -180,25 +189,25 @@ page(EXT.motivic.path, {
   }),
   body:
     `${crumbs("Over ℂ")}\n<h1>The motivic Adams E₂ page over ℂ at the prime 2</h1>\n` +
-    '<p class="lede">Ext over the ℂ-motivic Steenrod algebra, a module over 𝔽₂[τ], up to stem + filtration = ' +
-    `${EXT.motivic.tmax}: the start of the spectral sequence that converges to the <a href="${atlasCanon(GM.id)}">motivic stable ` +
+    '<p class="lede">Ext over the ℂ-motivic Steenrod algebra, a module over 𝔽₂[τ], in the stems 0 to ' +
+    `${LAST_STEM}: the start of the spectral sequence that converges to the <a href="${atlasCanon(GM.id)}">motivic stable ` +
     "stems</a> over ℂ, completed at 2.</p>\n" +
     `${NOT_GROUPS}<p>Every class has a weight w, and τ lowers the weight by one: a free class of weight w counts in every ` +
     "weight up to w, a class killed by τᵏ only in the k weights from w down. " +
-    `Setting τ = 1 kills the ${nTau} classes with torsion and turns the other ${EXT.motivic.classes.length - nTau} into the ` +
+    "Setting τ = 1 kills the classes with torsion and turns the free ones into the " +
     `<a href="${EXT.classical.path}">classical page</a>. The classes with s + f = 2w are a second copy of the classical page, ` +
     `with degrees doubled (${cite("IsaksenWangXu2023", "Theorem 2.13")}).</p>` +
-    `<h2 id="chart">Chart</h2>${extChart(EXT.motivic.classes, EXT.motivic.tmax)}${LEGEND(true)}\n` +
+    `${charts(EXT.motivic, true)}\n` +
     (gaps.length
       ? '<h2 id="gaps">Cells without an integral value</h2><p>In the stems 1 to ' +
-        `${EXT.motivic.complete} the atlas has no integral value over ℂ for these ${gaps.length} cells. The classes there bound the group, ` +
+        `${GAP_STEMS} the atlas has no integral value over ℂ for these ${gaps.length} cells. The classes there bound the group, ` +
         "completed at 2:</p>" +
         '<div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">Classes</th>' +
         `<th scope="col">Order at most</th></tr></thead><tbody>${gaps
           .map(
             ({ s, w, cs }) =>
               `<tr><th scope="row"><a href="${cellUrl(GM.id, null, {}, { s, w })}">π<sub>${s},${w}</sub></a></th><td>` +
-              `${cs.map((c) => `${w < c.w ? `τ${c.w - w > 1 ? supNum(c.w - w) : ""}·` : ""}<a href="#${c.id}">${className(c)}</a>`).join(", ") || "none"}` +
+              `${cs.map((c) => `${w < c.w ? `τ${c.w - w > 1 ? supNum(c.w - w) : ""}·` : ""}${c.tower < 2 ? `<a href="#${c.id}">${className(c)}</a>` : className(c)}`).join(", ") || "none"}` +
               `</td><td>${powerOf2(cs.length)}</td></tr>`,
           )
           .join("")}</tbody></table></div>`
@@ -207,7 +216,7 @@ page(EXT.motivic.path, {
     '<th scope="col">Classes</th></tr></thead><tbody>' +
     stemRange(EXT.motivic)
       .map((k) => {
-        const cs = inStem(EXT.motivic, k);
+        const cs = inStem(EXT.motivic, k).filter((c) => c.tower < 2);
         return (
           `<tr><th scope="row" id="stem-${k}">${k}</th><td>${classList(k ? cs : cs.slice(0, TOWER), true)}` +
           `${k ? "" : '<p class="legend">and so on: h₀ⁿ for every n</p>'}</td></tr>`
@@ -225,7 +234,7 @@ page(EXT.motivic.path, {
     if ((stemLength(stem) ?? 0) > bound) throw new Error(`ext: stem ${stem} is larger than its bound`);
   const fmt = (n) => n.toLocaleString("en-US");
   const unknown = rows.filter((r) => stemLength(r.stem) === null).map((r) => r.stem);
-  const title = `Ext over ℂ at 2 up to stem + filtration ${LARGE.tmax}: a computed table`;
+  const title = `Ext over ℂ at 2 up to stem + filtration ${LARGE.tmax}: download and bounds`;
   const description =
     `The Adams E₂ page over ℂ, computed for the atlas up to stem + filtration ${LARGE.tmax}: ${fmt(LARGE.classes)} classes to ` +
     `download, and a bound for every stable stem up to ${done.classical}.`;
@@ -249,9 +258,9 @@ page(EXT.motivic.path, {
       `<p><a class="dl" href="/data/ext/${LARGE.table}" download>Download the table [CSV, gzip]</a> One line per class: stem, ` +
       "filtration, its number in that place, weight, the power of τ that kills it (empty if none does), and its products with " +
       "h₀, h₁, h₂, … as sums of τᵖ times a class of the target place. Classes have no names here; the " +
-      `<a href="${EXT.classical.path}">classical page</a> and <a href="${EXT.motivic.path}">the page over ℂ</a> name those up to ` +
-      `stem + filtration ${EXT.motivic.tmax}.</p>\n${NOT_GROUPS}` +
-      `<h2 id="chart">Chart</h2><p>The classical classes in the stems 1 to ${done.classical}, all that there are.</p>` +
+      `<a href="${EXT.classical.path}">classical page</a> and <a href="${EXT.motivic.path}">the page over ℂ</a> show the stems up to ` +
+      `${LAST_STEM} with charts and names.</p>\n${NOT_GROUPS}` +
+      `<h2 id="chart">All complete stems at a glance</h2><p>The classical classes in the stems 1 to ${done.classical}, all that there are.</p>` +
       `${dotChart(largeClassical(), done.classical)}<p class="legend">Across: the stem. Up: the Adams filtration. Lines: ` +
       "multiplication by h₀ (upright), h₁ (slope 1) and h₂ (slope 1/3, thin).</p>\n" +
       '<h2 id="stems">What each stem allows</h2><p>The first differentials, d₂, were computed by machine and published by ' +
@@ -318,8 +327,8 @@ page("/ext/", {
     '<div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">What it is</th>' +
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +
-    `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a>, stem + filtration up to ` +
-    `${EXT.classical.tmax}, with names; <a href="${LARGE.path}">a large table</a> up to ${LARGE.tmax}</td></tr>` +
+    `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a> to stem ${LAST_STEM}, ` +
+    `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download</td></tr>` +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td>only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a></td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td><td>not yet</td></tr>' +
@@ -331,7 +340,29 @@ page("/ext/", {
     `<a href="${stemUrl(3)}">${pi(3)}</a> = ℤ/24 is ℤ/8. In <a href="${EXT.classical.path}#stem-14">stem 14</a> five classes ` +
     `stand against a group of order 4: a differential from stem 15, d₂(h₄) = h₀h₃², is one of the reasons ` +
     `(${cite("Isaksen2019StableStems", "Table 8")}).</p>\n` +
+    '<h2 id="hopf">The classes h₀, h₁, h₂, … and the Hopf maps</h2><p>The classes of filtration 1 are h₀, h₁, h₂, …: h<sub>j</sub> ' +
+    "belongs to the Steenrod square Sq<sup>2<sup>j</sup></sup> and lies in stem 2<sup>j</sup> − 1. The first four stand for elements every " +
+    `topologist knows (${cite("Isaksen2019StableStems", "Table 1")}, for η, ν and σ):</p>` +
+    '<div class="tablewrap"><table><thead><tr><th scope="col">Class</th><th scope="col">Stem</th><th scope="col">Element it detects</th>' +
+    '<th scope="col">Where it comes from</th></tr></thead><tbody>' +
+    [
+      ["h₀", 0, "2", "multiplication by 2"],
+      ["h₁", 1, "η", "the Hopf fibration S³ → S², from the complex numbers"],
+      ["h₂", 3, "ν", "the Hopf fibration S⁷ → S⁴, from the quaternions"],
+      ["h₃", 7, "σ", "the Hopf fibration S¹⁵ → S⁸, from the octonions"],
+    ]
+      .map(
+        ([h, k, x, from]) =>
+          `<tr><th scope="row"><a href="${EXT.classical.path}#c-${k}-1">${h}</a></th><td><a href="${stemUrl(k)}">${k}</a></td><td>${x}</td><td>${from}</td></tr>`,
+      )
+      .join("") +
+    "</tbody></table></div><p>There the list of Hopf maps ends. The class h<sub>j</sub> survives exactly if stem 2<sup>j</sup> − 1 has an element of " +
+    '<a href="/open/#problem-hopf_invariant_one">Hopf invariant one</a>, and Adams showed that it does not for j ≥ 4: ' +
+    `d₂(h<sub>j</sub>) = h₀h<sub>j−1</sub>² ≠ 0 (${cite("BurklundXu2023", "Theorems 1.1 and 1.2, pp. 1–2")}). So h₄ in stem 15 is the first class of ` +
+    "filtration 1 that stands for no element. The squares h<sub>j</sub>² belong in the same way to the " +
+    '<a href="/open/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
+    `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
-    `classes, in the stems 1 to ${EXT.classical.complete} (over ℂ 1 to ${EXT.motivic.complete}), and fails if a group is too large.</p>\n` +
+    `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
     `<p>Other programs that compute such tables are listed under <a href="/tools/">Tools</a>.</p>`,
 });

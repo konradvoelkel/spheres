@@ -52,7 +52,7 @@ import { leanOf, ownValue } from "../grid-data.mjs";
 import { alsoWritten, boundsHtml } from "../item-parts.mjs";
 import { entryName, newestDate, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
-import { className, EXT, inStem, LARGE, powerOf2, stemLength } from "../ext.mjs";
+import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, stemLength } from "../ext.mjs";
 
 // Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
@@ -344,10 +344,11 @@ for (const n of SPHERE_NS) {
   if (thin) groupPageCounts.noindex++;
 }
 
+const LISTED = 16; // the most classes a stem page lists itself
 /** What the E₂ page says about a stem (SPEC §13.38): its classes, the bound, and how much of it the group fills. */
 function adamsHtml(k) {
   const large = LARGE.stems.get(k);
-  if (k > EXT.classical.complete && !large) return "";
+  if (k > LAST_STEM && !large) return "";
   const cs = inStem(EXT.classical, k);
   const P = `π<sub>${k}</sub><sup>s</sup>`;
   const list = cs.map((c) => `<a href="${EXT.classical.path}#${c.id}">${className(c)}</a>`).join(", ");
@@ -355,7 +356,7 @@ function adamsHtml(k) {
   let text;
   if (k === 0)
     text = `The classes of stem 0 are the powers of h₀, a tower without end: it stands for the 2-completion ℤ₂ of ${P} = ℤ.`;
-  else if (k > EXT.classical.complete)
+  else if (k > LAST_STEM || cs.length > LISTED)
     return (
       `<h2 id="adams">On the Adams E₂ page</h2><p>Stem ${k} has ${large.e2 === 1 ? "one class" : `${large.e2} classes`}` +
       (large.e3 < large.e2 ? `, and ${large.e3 === 1 ? "one is" : `${large.e3} are`} left after the differentials d₂` : "") +
@@ -364,7 +365,7 @@ function adamsHtml(k) {
           `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
         : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
       (n === null ? "" : n === large.bound ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
-      `. <a href="${LARGE.path}#stem-${k}">The large table</a> · <a href="/ext/">how the groups are computed</a></p>\n`
+      `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a></p>\n`
     );
   else if (!cs.length) text = `There is no class in stem ${k}, so ${P} has no 2-torsion.`;
   else

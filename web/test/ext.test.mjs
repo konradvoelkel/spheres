@@ -1,20 +1,28 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { extChart, extClasses, extName, inWeight, namedByTau, twoLength } from "../lib/ext.mjs";
+import { gunzipSync } from "node:zlib";
+import { atTauOne, classesOverC, extChart, extName, inWeight, nameOf, twoLength } from "../lib/ext.mjs";
 
-const load = (n) => JSON.parse(readFileSync(new URL(`../../data/ext/${n}.json`, import.meta.url), "utf8"));
-const classical = extClasses(load("classical-2"), load("iwx-classical-e2-2"));
-const motivic = extClasses(load("motivic-c-2"), load("iwx-motivic-c-e2-2"));
+const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
+const load = (n) => JSON.parse(file(`${n}.json`).toString("utf8"));
+const names = load("names-c-2");
+const motivic = classesOverC(gunzipSync(file("motivic-c-large.csv.gz")).toString("utf8"), names.rows, names.last_stem);
+const classical = atTauOne(motivic);
 const at = (cs, stem, f) => cs.filter((c) => c.stem === stem && c.f === f);
 
 test("names as the literature writes them", () => {
   assert.equal(extName("P^2 h1"), "P²h₁");
-  assert.equal(extName("τG"), "τG");
   assert.equal(extName("c1 g"), "c₁g");
+  assert.equal(extName("x71,6"), "x₇₁,₆");
+  assert.equal(nameOf("D^2 h0 e0"), "Δ²h₀e₀");
+  assert.equal(nameOf("D1 h1"), "h₁D₁");
+  assert.equal(nameOf("g T"), "gt");
+  assert.equal(nameOf("t h1 g^3"), "τh₁g³");
+  assert.equal(nameOf("h2 A''"), "h₂A″");
 });
 
-test("a class has its published name where its degree has one class, else a product that is exactly that class", () => {
+test("a class has its published name, else a product that is exactly that class", () => {
   assert.equal(at(classical, 0, 0)[0].label, "1");
   assert.equal(at(classical, 0, 2)[0].label, "h₀²");
   assert.equal(at(classical, 2, 2)[0].label, "h₁²");
@@ -22,22 +30,59 @@ test("a class has its published name where its degree has one class, else a prod
   assert.deepEqual([at(classical, 3, 3)[0].label, at(classical, 3, 3)[0].also].sort(), ["h₀²h₂", "h₁³"]);
   assert.equal(at(motivic, 3, 3).length, 1);
   assert.equal(at(motivic, 3, 3)[0].label, "h₁³");
-  assert.equal(at(motivic, 4, 4)[0].kill, 1);
   assert.equal(at(classical, 14, 2)[0].label, "h₃²");
   assert.equal(at(classical, 22, 9)[0].label, "Ph₀d₀");
-  assert.equal(at(classical, 9, 5)[0].label, "Ph₁");
-  assert.equal(at(classical, 31, 8).length, 2);
+  assert.equal(at(classical, 62, 2)[0].label, "h₅²");
+  assert.deepEqual(
+    at(classical, 18, 4)
+      .map((c) => c.label)
+      .sort(),
+    ["f₀", "h₁³h₄"],
+  );
   assert.ok(motivic.some((c) => c.label === "τg"));
-  for (const c of [...classical, ...motivic]) assert.doesNotMatch(c.label ?? "", /h\d|\^|again/);
+  for (const c of [...classical, ...motivic]) assert.doesNotMatch(c.label ?? "", /[A-Za-z]\d|\^|again|\.|'/);
+  assert.ok(classical.every((c) => !/τ/.test(c.label ?? "")));
+  assert.ok(classical.filter((c) => !c.label).length <= 37);
 });
 
-test("anchors are unique, and the classical table is the free part of the one over ℂ, in the same order", () => {
+test("the names respect the products Isaksen, Wang and Xu publish for the classical page", () => {
+  const { columns, rows } = load("iwx-classical-e2-2");
+  const col = Object.fromEntries(columns.map((c, i) => [c, i]));
+  const find = (stem, f, raw) => {
+    const hits = at(classical, stem, f).filter((c) => [c.label, c.also].includes(nameOf(raw)));
+    return hits.length === 1 ? hits[0] : null;
+  };
+  let n = 0;
+  for (const r of rows)
+    [0, 1, 3].forEach((d, i) => {
+      const [stem, f] = [r[col.stem], r[col.f]];
+      const c = find(stem, f, r[col.name]);
+      const t = r[col[`h${i}`]] && find(stem + d, f + 1, r[col[`h${i}`]]);
+      if (!c || !t || rows.filter((x) => x[col.stem] === stem + d && x[col.f] === f + 1).length > 1) return;
+      n++;
+      assert.ok(
+        c.h[i].some(([j]) => j === t.i),
+        `h${i} times ${c.label}`,
+      );
+    });
+  assert.ok(n > 250, `${n} products`);
+});
+
+test("anchors are unique, and the classical classes are the free ones over ℂ, in the same order", () => {
   for (const cs of [classical, motivic]) assert.equal(new Set(cs.map((c) => c.id)).size, cs.length);
   const free = motivic.filter((c) => c.kill === null);
   assert.deepEqual(
     free.map((c) => [c.stem, c.f]),
     classical.map((c) => [c.stem, c.f]),
   );
+  assert.ok(classical.every((c, i) => c.over === free[i]));
+});
+
+test("h₁-towers over ℂ: h₁⁴ starts one, its multiples are left out", () => {
+  assert.deepEqual([at(motivic, 4, 4)[0].kill, at(motivic, 4, 4)[0].tower], [1, 1]);
+  assert.equal(at(motivic, 5, 5)[0].tower, 2);
+  assert.ok(motivic.every((c) => !c.tower || c.kill === 1));
+  assert.ok(classical.every((c) => !c.tower));
 });
 
 test("weights of a class, the length of a 2-primary part", () => {
@@ -52,27 +97,23 @@ test("weights of a class, the length of a 2-primary part", () => {
   assert.equal(twoLength("Z/2 . Z/2"), null);
 });
 
-test("the chart has a circle for every class but the end of the h₀-tower, each linked to the table", () => {
-  const svg = extChart(classical, 60);
-  const ids = [...svg.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-  const known = new Set(classical.map((c) => c.id));
-  assert.ok(ids.every((id) => known.has(id) || id === "stem-0"));
-  assert.equal(
-    ids.filter((id) => !id.startsWith("c-0-") && id !== "stem-0").length,
-    classical.filter((c) => c.stem > 0).length,
-  );
-  assert.doesNotMatch(svg, /NaN|undefined/);
-});
-
-test("a classical class without a name has that of the class over ℂ, at τ = 1", () => {
-  const named = namedByTau(classical, motivic);
-  assert.deepEqual(
-    named
-      .filter((c) => c.stem === 18 && c.f === 4)
-      .map((c) => c.label)
-      .sort(),
-    ["f₀", "h₀²h₂h₄"],
-  );
-  assert.ok(named.filter((c) => !c.label).length <= 3);
-  assert.ok(named.every((c) => c.over.stem === c.stem && c.over.f === c.f && !/τ/.test(c.label ?? "")));
+test("the chart has a circle for every class but the end of the h₀-tower and the h₁-towers, each linked to the table", () => {
+  for (const cs of [classical, motivic]) {
+    const ids = [];
+    for (const [from, to] of [
+      [0, 40],
+      [41, names.last_stem],
+    ]) {
+      const svg = extChart(cs, from, to);
+      assert.doesNotMatch(svg, /NaN|undefined/);
+      ids.push(...[...svg.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]));
+    }
+    assert.deepEqual(
+      ids.filter((id) => !id.startsWith("c-0-") && id !== "stem-0").sort(),
+      cs
+        .filter((c) => c.stem > 0 && c.tower < 2)
+        .map((c) => c.id)
+        .sort(),
+    );
+  }
 });

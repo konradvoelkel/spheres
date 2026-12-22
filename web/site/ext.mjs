@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { extClasses, namedByTau, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesOverC, twoLength } from "../lib/ext.mjs";
 import { cellValues, supNum } from "../lib/groups.mjs";
 import { esc } from "../lib/md.mjs";
 import { ROOT } from "./config.mjs";
@@ -10,24 +10,29 @@ import { GS } from "./bundle.mjs";
 import { BASE_LOC, STEM_CELLS } from "./group-index.mjs";
 
 const load = (name) => JSON.parse(readFileSync(join(ROOT, "data/ext", `${name}.json`), "utf8"));
-const C = load("motivic-c-2");
-const CL = load("classical-2");
-const overC = extClasses(C, load("iwx-motivic-c-e2-2"));
-const classical = namedByTau(extClasses(CL, load("iwx-classical-e2-2")), overC);
+/** The large table (scripts/ext_large.py): the classes per stem, where the stem is complete, and the whole table as CSV. */
+const L = load("large-2");
+const CSV = gunzipSync(readFileSync(join(ROOT, "data/ext", L.table))).toString("utf8");
+/** Its names (scripts/ext_names.py), and the stems with a page: those with names. */
+const NAMES = load("names-c-2");
+export const LAST_STEM = NAMES.last_stem;
+const overC = classesOverC(CSV, NAMES.rows, LAST_STEM);
+const classical = atTauOne(overC);
 for (const c of classical) c.over.under = c;
+if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
 
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "classical-2.json", "/ext/motivic-c/": "motivic-c-2.json", "/ext/large/": "large-2.json" };
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json" };
 /** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 export const EXT = {
-  classical: { path: "/ext/classical/", classes: classical, tmax: CL.tmax, complete: CL.complete_to_stem },
-  motivic: { path: "/ext/motivic-c/", classes: overC, tmax: C.tmax, complete: C.complete_to_stem },
+  classical: { path: "/ext/classical/", classes: classical },
+  motivic: { path: "/ext/motivic-c/", classes: overC },
 };
-/** The large table (scripts/ext_large.py): the classes per stem, where the stem is complete, and the whole table as CSV. */
-const L = load("large-2");
+/** The parts the charts are drawn in: first and last stem. */
+export const PARTS = [0, 1, 2].map((i) => [i * 32, Math.min(LAST_STEM, i * 32 + 31)]);
 export const LARGE = {
   ...L,
   path: "/ext/large/",
@@ -35,7 +40,7 @@ export const LARGE = {
 };
 /** Its classical classes (the free part at τ = 1) in the complete stems, with the products h₀, h₁, h₂, for the chart. */
 export function largeClassical() {
-  const [head, ...lines] = gunzipSync(readFileSync(join(ROOT, "data/ext", L.table))).toString("utf8").trim().split("\n");
+  const [head, ...lines] = CSV.trim().split("\n");
   const at = Object.fromEntries(head.split(",").map((c, i) => [c, i]));
   const cs = [];
   const index = new Map();
@@ -57,7 +62,6 @@ export function largeClassical() {
   }
   return cs;
 }
-export const LAST_STEM = Math.max(...classical.map((c) => c.stem));
 export const inStem = (table, k) => table.classes.filter((c) => c.stem === k);
 
 /** "2⁴", and "1" for 2⁰ */
