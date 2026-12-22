@@ -136,14 +136,14 @@ const NOVIKOV =
   "This sequence converges to the E₂-page of the Adams–Novikov spectral sequence. By a theorem of Gheorghe, Wang and Xu " +
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
-  `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 120, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₉. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
-  "took about 8 minutes and 2.2 GB of memory.</p>" +
-  '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and those for 110 and 111 rest on two of its differentials alone. ' +
+  `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
+  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
+  "took 21 minutes and 11 GB of memory; to stem 120 it takes 2.5 minutes and 2.6 GB.</p>" +
+  '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and many of them from stem 110 on rest on its differentials alone. ' +
   "No group in the atlas rests on it.</p>" +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
-  "with degrees doubled. Over it a minimal resolution to stem 120 has only 695 generators.</li>" +
+  "with degrees doubled. Over it a minimal resolution to stem 150 has only 1,052 generators.</li>" +
   "<li><strong>Lift it, one power of I at a time.</strong> Lifted to BP<sub>*</sub>BP, the maps no longer compose to zero. The error is removed " +
   "modulo I², then I³, and so on; each step solves one system over the small resolution for each monomial in 2, v₁, v₂, …</li>" +
   "<li><strong>Integers instead of polynomials.</strong> This is the step that is different here. Put q<sub>i</sub> = v<sub>i</sub>/2. In the " +
@@ -152,9 +152,9 @@ const NOVIKOV =
   "give exactly the differentials d<sub>r</sub> with r ≤ R.</li>" +
   "<li><strong>Read off the differentials.</strong> The primitives of the resolution, filtered by powers of I, are a complex of free modules. " +
   "The Curtis algorithm reduces it by leading terms, and each pair it finds is a differential.</li></ol>" +
-  '<h3 id="novikov-checks">What was checked</h3><p>To stem 120, E₂ agrees in all 15,262 degrees with what <a href="/ext/large/">the table of Ext ' +
+  '<h3 id="novikov-checks">What was checked</h3><p>To stem 150, E₂ agrees in all 26,874 degrees with what <a href="/ext/large/">the table of Ext ' +
   "over ℂ</a> gives, the cokernel and the kernel of τ; the two programs share no code. All 2,436 differentials in the machine table of Isaksen, Wang and " +
-  `Xu (<a href="https://doi.org/10.5281/zenodo.6987227">Zenodo 6987227</a>) are found with the same length. That table ends at weight 61, so ` +
+  `Xu (<a href="https://doi.org/10.5281/zenodo.6987227">Zenodo 6987227</a>) are found with the same length. That table ends at stem 120 and weight 61, so ` +
   "from stem 84 on ours has differentials that theirs lacks. To stem 80, for s ≤ 30, the list of differentials is complete; beyond, a d<sub>r</sub> with r > 14 is not excluded. " +
   "None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
   '<h3 id="novikov-credits">Whose work it is</h3><p>The method is Guozhen Wang’s (<a href="https://doi.org/10.1007/s11401-021-0277-2">Computations of the ' +

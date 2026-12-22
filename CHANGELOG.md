@@ -5,12 +5,15 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- Smaller bounds for 22 of the stems 120 to 150, for example $2^{43}$ instead of $2^{83}$ in stem 126 and $2^{56}$ instead of $2^{94}$ in stem 127: the table of
+  [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 150 now. Most of its differentials beyond stem 120 have no published table to compare with;
+  in the stems 122 to 127 up to filtration 25 nothing contradicts that of Lin, Wang and Xu. [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what.
 - The bounds for the stems 94, 95, 110 and 111 are smaller by a factor 4 each: $2^{17}$, $2^{29}$, $2^{23}$, $2^{31}$. The first two use differentials that Isaksen, Wang and Xu
   published but the program had not read; the last two rest on two $d_3$ of the atlas's program `algnov` that nobody has confirmed.
   [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what, and that `algnov` finds all 2436 differentials of their machine table.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/) has two pages, "Our tools" and ["Other tools"](https://spheres.konradvoelkel.com/tools/others/). New among ours:
   [`algnov`](https://github.com/konradvoelkel/algnov), for the algebraic Novikov spectral sequence at 2 with its differentials (the Adams spectral
-  sequence of the cofibre of $\tau$ over $\mathbb{C}$), to stem 120, by Guozhen Wang's method with a different way to lift the resolution.
+  sequence of the cofibre of $\tau$ over $\mathbb{C}$), by Guozhen Wang's method with a different way to lift the resolution.
 - The Lean statement of [$\theta_6$](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_theta6/) says what the entry says: some
   element of $\pi^s_{126}$ does not have mod 2 Adams filtration $\geq3$, which is the survival of $h_6^2$. Before, it said only
   $\pi^s_{126}\neq0$, which already follows from a class of order 3. The Adams filtration is a new definition, by maps that are zero on homology. The

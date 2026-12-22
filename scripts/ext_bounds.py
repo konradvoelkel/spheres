@@ -3,7 +3,7 @@
     uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
-Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-120.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
+Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
 the atlas's own program; every run compares it with the published machine table. Without it the published table is used alone. --seed: the published d_3 are used up to this stem; what is derived beyond is compared with the
 published differentials up to stem 90. --write puts the bounds into data/ext/stem-bounds-2.json."""
 
@@ -33,10 +33,10 @@ type Bideg = tuple[int, int]  # stem, filtration
 type Trideg = tuple[int, int, int]  # and weight
 FMAX = 80  # above every class of a positive stem used here
 ALGNOV = (
-    "https://github.com/konradvoelkel/algnov/blob/2896e32/data/algnov-120.csv"
+    "https://github.com/konradvoelkel/algnov/blob/20a36be/data/algnov-150.csv"
 )
 ALGNOV_SHA256 = (
-    "041b3c07211e605839deddc9739bc235ea9299096a55d3e7a0bf0f89f7d41967"
+    "c65b497ef61722a919308a16220c130c70613fee07171e695f8d9adc97c052e8"
 )
 
 
@@ -251,8 +251,8 @@ class Bounds:
         self.machine_top = max(q[1] for q in listed if q[0] > 0)
 
     def own_cofibre(self, path: Path) -> None:
-        """The cofibre of tau from the atlas's program instead of the machine table: stems to 120, Adams-Novikov filtration s <= 40, every Adams
-        filtration, h_1-towers included. Its counts per tridegree and length are ranks."""
+        """The cofibre of tau from the atlas's program instead of the machine table: stems to 150, Adams-Novikov filtration s <= 40, every Adams
+        filtration as far as the table over C can check it, h_1-towers included. Its counts per tridegree and length are ranks."""
         if hashlib.sha256(path.read_bytes()).hexdigest() != ALGNOV_SHA256:
             raise SystemExit(f"{path} is not {ALGNOV}")
         e2: Counter[Trideg] = Counter()
@@ -267,7 +267,12 @@ class Bounds:
         def covered(q: Trideg) -> bool:
             n, f, w = q
             s = 2 * w - n
-            return 0 < n <= 120 and 0 <= s <= 40 and f - s <= max(w, 40)
+            return (
+                0 < n <= 150
+                and n + f < TMAX
+                and 0 <= s <= 40
+                and f - s <= max(w, 40)
+            )
 
         places = {q for q in set(self.cof) | set(e2) if covered(q)}
         differ = sorted(q for q in places if e2[q] != self.cof[q])

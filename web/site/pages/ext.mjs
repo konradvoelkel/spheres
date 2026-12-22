@@ -292,12 +292,12 @@ page(EXT.motivic.path, {
       'and again, with more of them, by <a href="/tools/#algebraic-novikov">the atlas’s program <code>algnov</code></a>, whose table is used here; ' +
       "the table over ℂ on this page says where nothing interferes.</li></ul>" +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
-      "that the published tables do not have. In the stems 122 to 127, up to filtration 25, its d₃ agree with the tables of Lin, Wang " +
-      "and Xu wherever it decides them. No person has refereed the argument yet.</p>" +
+      `that the published tables do not have. In the stems 122 to 127, up to filtration 25, nothing it found contradicts the tables of Lin, Wang and Xu ` +
+      '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 15,262 degrees. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 26,874 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
-      "<p>Some bounds rest on single differentials:</p><ul>" +
+      "<p>What some of the bounds rest on:</p><ul>" +
       "<li><strong>94 and 95:</strong> two d₄ from stem 95, in filtrations 41 and 42. Isaksen, Wang and Xu published them, for the cofibre " +
       `(${zenodo(6987227, "Zenodo 6987227")}) and for the sphere (${zenodo(6987157, "Zenodo 6987157")}); only their machine table stops at filtration 40.</li>` +
       "<li><strong>110 and 111:</strong> two d₃ of the cofibre from stem 111, in filtrations 50 and 51. They come from <code>algnov</code> alone, and nobody has confirmed " +
@@ -305,7 +305,13 @@ page(EXT.motivic.path, {
       "2²⁵ and 2³³.</li>" +
       "<li><strong>111, 112, 116 and 117:</strong> differentials of the machine table beyond stem 110, where no curated chart confirms them. " +
       "<code>algnov</code> finds the same ones, with the limits just named.</li>" +
-      "<li><strong>108 and 109:</strong> one d₅ of the cofibre that is missing from the published classical chart.</li></ul><p>" +
+      "<li><strong>108 and 109:</strong> one d₅ of the cofibre that is missing from the published classical chart.</li>" +
+      "<li><strong>126 and 127:</strong> the differentials of the cofibre on the tower of h₀ in stem 127. That all but eight of its 64 classes do not survive is " +
+      "a theorem: the group Ext¹ there has order 2⁸. The lengths of the differentials come from <code>algnov</code>; Lin, Wang and Xu have the same ones " +
+      "up to filtration 25. Without them the bounds are 2⁸¹ and 2⁹⁴.</li>" +
+      "<li><strong>120, 121, 130 to 134, 139 to 144 and 147 to 150:</strong> differentials of the cofibre from stems beyond 120, from <code>algnov</code> alone. " +
+      "The atlas knows no published table to compare them with.</li>" +
+      "<li><strong>123 to 125:</strong> differentials from the stems 124 to 126, also from <code>algnov</code>, inside the range compared with Lin, Wang and Xu.</li></ul><p>" +
       (REPO
         ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
           `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `

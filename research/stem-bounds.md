@@ -1,7 +1,7 @@
 # Upper bounds for the 2-primary stable stems 91 to 152
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
-corrections are in; the change of (D3) to the atlas's own table came after that reading. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
+corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150, came after that reading. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/ext_bounds.py`.
 
 **Claim.** For $91\le n\le152$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
@@ -11,7 +11,7 @@ data below are correct.
 §1.2) correct two $d_5$ from stem 71 on, which the files still have in the old form; that touches the comparison in §4, not the bounds. (D3) Their algebraic Novikov spectral sequence, i.e. the
 $\mathbb C$-motivic Adams spectral sequence of the cofibre $C\tau$ (Zenodo 6987227): a machine table to stem 120, filtration 40 and weight 61, and a curated one
 to stem 110, which only tests (D4). (D3′) The same spectral sequence by the atlas's own program
-[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-120.csv`), to stem 120 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
+[`algnov`](https://github.com/konradvoelkel/algnov) (`data/algnov-150.csv`), to stem 150 and Adams–Novikov filtration $s\le40$, in every Adams filtration and with the
 $h_1$-towers. The argument uses (D3′), which contains (D3): see §4. (D4) The atlas's $\mathrm{Ext}$ over $\mathbb C$ with weights and $\tau$-torsion, to stem + filtration 231, so classically
 to stem 153. Where a condition below asks for the torsion of a place beyond that range, the program takes it as not satisfied.
 
@@ -47,7 +47,7 @@ Sources use a subspace known to lie in $F^w$, targets one known to contain it.
 
 *Completeness of (D3′).* "No differential listed" is used only in tridegrees where the number of listed classes is the one that (D4) predicts for
 $E_2(C\tau)=\operatorname{coker}\tau\oplus\ker\tau$ (a generator $(n,f,w)$ killed by $\tau^t$ gives also a class in $(n+1,f-1,w-t)$), for the source, the
-target and the source of the $d_2$. In (D3′) these are all tridegrees of its range. (With (D3) alone also those where an $h_1$-tower starts are left out: the
+target and the source of the $d_2$. In (D3′) these are all tridegrees of its range with stem + filtration at most 230, where (D4) can check them; the others are not used. (With (D3) alone also those where an $h_1$-tower starts are left out: the
 machine table omits the towers.)
 
 ## 3. Differentials of every length
@@ -81,21 +81,24 @@ The graded pieces of $k$ are added over $w$.
 - (D3′) against (D3): all 2436 differentials of the machine table start in (D3′) from the same tridegree with the same length, 328 of them in the stems 111 to 120.
   Inside the range of (D3), (D3′) has two kinds more: $d_2$ between classes that the machine table omits, and one $d_6$ from $(98,11,53)$, which is in
   their curated file. Every run of the program repeats the first comparison.
-- $E_2$ of (D3′) is what (D4) predicts in all 15262 tridegrees with a class. (D3′) and (D4) come from different programs.
+- $E_2$ of (D3′) is what (D4) predicts in all 26874 tridegrees with a class, to stem 150. (D3′) and (D4) come from different programs.
 - *Limits of these two.* `algnov` follows the method by which (D3) was made (Wang's: a minimal resolution, lifted, and the Curtis algorithm), with another lift. The comparison
   is by numbers per tridegree, not by names of classes. No person has reviewed the program.
 - Blind, with (D3′): with the published $d_3$ only to stem 0, 30, 40, 60, 75, 80, the $d_3$ decided beyond, to stem 90, all agree (180, 183, 161, 155, 72, 44 bidegrees), and
   no bidegree gets more differentials than published. With none, 342 of 499 are found. (With (D3), to stem 0, 30, 40, 60, 80: 179, 182, 160, 155, 44, all agree.)
 - Second reader (with (D3)): an independent program for §3 gives the same extra ranks beyond stem 90. The $d_3$ found in the stems 122 to 127 agree with the tables 18–28 of
-  Lin, Wang, Xu (arXiv 2412.10876), obtained by other means: 6 nonzero, 20 zero. The equations
+  Lin, Wang, Xu (arXiv 2412.10876), obtained by other means. The equations
   of the stems 135 to 153 decide 12 more bidegrees inside those tables, all $d_3=0$; the tables have no $d_3$ from there.
+- (D3′) beyond stem 120, against the same tables 18–28 (stems 122 to 127, $s\le25$, all 375 classes): in every bidegree the rank of $d_2$ is theirs, the rank of $d_3$ is
+  theirs where the program decides $d_3$, and the program never finds more differentials than they list (107 found, 164 listed with a value). In stem 127 they
+  have $d_2(h_0^ih_7)$ for $i\le14$ and $d_3(h_0^ih_7)$ for $15\le i\le24$, the lengths of `algnov`. For the other stems above 120 and for higher filtrations we know no published table.
 - Longer range: up to stem 133 the larger table alone changes no bound. The unknowns of the stems 135 to 153 lower 19 of them, because the Leibniz
   rule carries values back from the products.
 
 ## 5. What the bounds depend on
 
-- *What (D3′) adds to (D3): four differentials of $C\tau$ above filtration 40, where the machine table ends.* With (D3) alone the bounds are 94: 19 (not 17), 95: 31 (29),
-  110: 25 (23), 111: 33 (31); all others are the same.
+- *What (D3′) adds to (D3) up to stem 120: four differentials of $C\tau$ above filtration 40, where the machine table ends.* With (D3) alone the bounds are 94: 19 (not 17), 95: 31 (29),
+  110: 25 (23), 111: 33 (31); all others below 120 are the same.
   - 94 and 95 rest on $d_4$ from $(95,41,48)$ and $(95,42,48)$. Both are published: $d_4(P^6h_0^4Q')=P^{10}h_0d_0$ and
     $d_4(P^6h_0^5Q')=P^{10}h_0^2d_0$, for $C\tau$ in `algNovikov-E4.csv` (6987227), and for the sphere in `Adams-classical-E3.csv` (6987157). The program
     did not read these entries. They alone give the two bounds; `algnov` is not needed for them.
@@ -105,5 +108,23 @@ The graded pieces of $k$ are added over $w$.
 - The differentials beyond stem 110, which no curated chart confirms, matter for the stems 111, 112, 116 and 117 too: with (D3) only to stem 110 the bounds are
   35, 27, 26, 25, with all of (D3) 33, 25, 25, 24. `algnov` finds the same differentials there (52, 51, 39 and 26 start in these four stems), with the limits
   named in §4.
+- *What (D3′) adds in the stems 121 to 150, where (D3) has nothing.* 22 bounds get smaller. Exponents with (D3′) only to stem 120, and with all of it:
+
+  | Stem | 120 | 121 | 123 | 124 | 125 | 126 | 127 | 130 | 131 | 132 | 133 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | to 120 | 30 | 28 | 34 | 35 | 38 | 83 | 94 | 44 | 42 | 45 | 48 |
+  | to 150 | 29 | 27 | 33 | 33 | 35 | 43 | 56 | 43 | 40 | 43 | 46 |
+
+  | Stem | 134 | 139 | 140 | 141 | 142 | 143 | 144 | 147 | 148 | 149 | 150 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | to 120 | 51 | 49 | 59 | 73 | 67 | 70 | 60 | 54 | 57 | 68 | 66 |
+  | to 150 | 50 | 46 | 52 | 63 | 59 | 67 | 59 | 53 | 56 | 67 | 65 |
+
+  - 126 and 127 rest on the 1-line: without the differentials from it above stem 120 they are 81 and 94. In $(127,f,64)$ the $h_0$-tower has classes for
+    $1\le f\le64$; `algnov` has $d_2$ for $f\le15$, $d_3$ to 31, $d_4$ to 46, $d_5$ to 53, $d_6$ to 56, and the last eight survive. That eight survive is a theorem:
+    $\mathrm{Ext}^{1,128}$ of $BP_*BP$ is cyclic of order $2^8$ (Novikov). The lengths to $f=25$ are confirmed (§4), the others are not.
+  - 142 and 143 rest in part on the 1-line in stem 143, in the same way (2 each); five classes survive, as $\mathrm{Ext}^{1,144}$ has order $2^5$.
+  - The rest, source stems of the differentials without which a bound rises: 121 for 120, 121; 124 and 125 for 123 to 125; 126 for 125 to 127; 131 to 134 for 130 to 134;
+    140 to 144 for 139 to 144; 148 for 147, 148; 150 for 149, 150. Those from 121 and from 131 on are from `algnov` only.
 - One $d_5$ of $C\tau$ at $(109,5)$, in both of their tables and in (D3′) but not on their classical chart, lowers the stems 108 and 109 by one each.
-- Not compared yet: the full data set of Lin, Wang, Xu for the stems 91–121, and from 128 on; also the nonzero $d_3$ above filtration 25 in the stems 122 to 127.
+- Not compared yet: the full data set of Lin, Wang, Xu for the stems 91–121, and from 128 on; also what lies above filtration 25 in the stems 122 to 127.
