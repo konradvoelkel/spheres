@@ -181,7 +181,9 @@ page("/tools/", {
   sub: SUB,
   body:
     '<h1>Our computational tools</h1><p class="lede">Two programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a> and ' +
-    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a>. Both build on the algorithms of others.</p>\n' +
+    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a>. Both build on the algorithms of ' +
+    'others. <a href="/ext/explainer/">What these spectral sequences are</a>, and what a table from a program of the ' +
+    "atlas proves, is said in plain words.</p>\n" +
     // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
     `${OURS}${NOVIKOV}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
     `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>`,

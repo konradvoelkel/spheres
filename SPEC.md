@@ -2837,6 +2837,28 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
 - **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
 - **A table's description** does not say that it is laid out as in its source.
 
+### 13.44 The explainer (Konrad, 2026-12-22)
+
+Konrad asked for "a little explainer": what the spectral sequences are, in plain mathematical language, and how the
+computations in Rust are connected to the formalisation in Lean.
+
+- **One page**, `/ext/explainer/`, labelled "In plain words" in the row of `/ext/`, `/ext/classical/`,
+  `/ext/motivic-c/` and `/ext/large/`: it stands above the published tables, the atlas's two programs and Lean and
+  belongs to none of them, so it is the one place where the three can be weighed against each other. The pages it
+  serves link it: the lede of `/ext/`, of `/tools/` and of `/lean/`, and the Adams section of every stem page.
+- **What it covers.** Pages, differentials and E∞ as the associated graded of a filtration, so that a count of classes
+  is an order at most; the classical Adams spectral sequence; its motivic form with the weight; the cofibre of τ as the
+  algebraic Novikov spectral sequence (Gheorghe–Wang–Xu) and exactly what the step back to the sphere does not force
+  (`research/stems-beyond-90.md` §4); one worked stem, 126, with the atlas's own bound.
+- **The three kinds of claim** are named as what they are: a published value with a locator, a table from an unreviewed
+  program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
+  what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext
+  pilot in `lean/AtlasOfSpheres/Theory/Steenrod/`, whose certificates come from a Python program, for stem + filtration
+  ≤ 18 classically and ≤ 8 over ℂ. It promises no roadmap: whether a value only the atlas's programs have computed may
+  be published is open (`research/stems-beyond-90.md` §6.2).
+- **Numbers** come from the tables (`web/site/ext.mjs`), never from prose; the module fails the build if stem 126 loses
+  its bound or gains a value.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

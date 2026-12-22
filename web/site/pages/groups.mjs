@@ -365,7 +365,7 @@ function adamsHtml(k) {
           `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
         : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
       (n === null ? "" : n === large.bound ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
-      `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a></p>\n`
+      `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/#bound">why a bound and no group</a></p>\n`
     );
   else if (!cs.length) text = `There is no class in stem ${k}, so ${P} has no 2-torsion.`;
   else
@@ -380,7 +380,7 @@ function adamsHtml(k) {
             "differentials.");
   return (
     `<h2 id="adams">On the Adams E₂ page</h2><p>${text} <a href="${EXT.classical.path}#chart">The chart</a> · ` +
-    '<a href="/ext/">how the groups are computed</a></p>\n'
+    '<a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/">in plain words</a></p>\n'
   );
 }
 

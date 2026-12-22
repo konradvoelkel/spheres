@@ -83,7 +83,7 @@ const unnamed = (c) => {
   return `Of the ${cs.length.toLocaleString("en-US")} classes here ${cs.filter((x) => !x.label).length} have no name yet; their place stands for them.`;
 };
 
-const SUB = (path) =>
+export const SUB = (path) =>
   subnav("Pages: how the groups are computed", [
     [
       "Pages",
@@ -92,10 +92,11 @@ const SUB = (path) =>
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
+        ["/ext/explainer/", "In plain words", "", null, path === "/ext/explainer/"],
       ],
     ],
   ]);
-const crumbs = (name) => crumbsNav('<a href="/ext/">How the groups are computed</a>', name);
+export const crumbs = (name) => crumbsNav('<a href="/ext/">How the groups are computed</a>', name);
 const torsion = (c) => (c.kill === null ? "" : `τ${c.kill > 1 ? supNum(c.kill) : ""}-torsion`);
 
 /** One stem's classes as a list; each has the anchor its circle links, and links the same class on the other page. */
@@ -384,7 +385,8 @@ page("/ext/", {
   body:
     "<h1>How the groups are computed</h1>\n" +
     '<p class="lede">The atlases give the groups. Behind a stable group at the prime 2 stands a computation in four steps, and ' +
-    "these pages show the first.</p>\n" +
+    'these pages show the first. What a spectral sequence is, and why a page of it gives a bound and not a group, is on ' +
+    '<a href="/ext/explainer/">In plain words</a>.</p>\n' +
     '<div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">What it is</th>' +
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +

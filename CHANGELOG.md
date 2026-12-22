@@ -5,6 +5,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/ext/explainer/`](https://spheres.konradvoelkel.com/ext/explainer/), "In plain words": what a spectral sequence is, what the Adams spectral
+  sequence, its motivic form and the cofibre of $\tau$ are, and why a page of them gives an upper bound and not a group, worked through for stem 126. Its
+  last section says what the atlas's own unreviewed programs prove, what its Lean files prove, that nothing connects the two but the subject, and what a
+  bridge would need. Linked from [`/ext/`](https://spheres.konradvoelkel.com/ext/), [`/tools/`](https://spheres.konradvoelkel.com/tools/),
+  [`/lean/`](https://spheres.konradvoelkel.com/lean/) and the pages of the stems.
 - Smaller bounds for 22 of the stems 120 to 150, for example $2^{43}$ instead of $2^{83}$ in stem 126 and $2^{56}$ instead of $2^{94}$ in stem 127: the table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 150 now. Most of its differentials beyond stem 120 have no published table to compare with;
   in the stems 122 to 127 up to filtration 25 nothing contradicts that of Lin, Wang and Xu. [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what.
