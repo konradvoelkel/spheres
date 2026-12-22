@@ -5929,7 +5929,7 @@ map_rules:
     status: proved
     statement: >-
       The fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi_w$ is onto: the squaring operation $Sq$ has $\phi\circ Sq=\mathrm{id}$. $Sq$
-      is not additive, so this gives no splitting; whether $\phi$ splits for all $w$ is not known to the atlas.
+      is not additive, so this gives no splitting; whether $\phi$ splits for all $w$ is an [open problem](/open/#problem-c2_fixed_points_split_diagonal).
     citations:
       - {ref: ArakiIriye1982, locator: 'Proposition 4.2 (p. 15)', role: original, note: 'φ∘Sq = id for Sq: π^S_n → π^S_{n,n}, with the sum formula for Sq'}
       - {ref: Crabb1980, locator: 'Lemma (4.10), Corollary (4.11) (p. 33)', role: confirmation, note: 'the same operation P² and sum formula; onto for i ≤ 2j'}
@@ -5950,7 +5950,7 @@ map_rules:
     statement: >-
       The fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi_w$ is split onto for $0\leq w\leq30$. For $w\leq3$ this is in
       Araki–Iriye. For $4\leq w\leq7$ it is elementary: $\pi_4=\pi_5=0$, and at $w=6,7$ the sum formula for $Sq$ suffices. For $8\leq w\leq30$ it is the atlas's
-      derivation, which rests on the known stable stems and their products and on two Ext computations of the atlas. No source read states it for $w\geq4$. For $w\geq31$ it is open here (erratum `dugger_isaksen_2017_split_citation`).
+      derivation, which rests on the known stable stems and their products and on two Ext computations of the atlas. No source read states it for $w\geq4$. For $w\geq31$ it is an [open problem](/open/#problem-c2_fixed_points_split_diagonal).
     sketch: >-
       For $w=0$ the ring homomorphism $\theta$ is a section. Let $w\geq1$. Since $\phi$ is onto in the degrees $(2w,w)$ and $(2w+1,w)$, its kernel at $(2w,w)$ is
       $\pi_w(P_{-w})$, with $P_{-w}$ the stunted projective spectrum with bottom cell $i\colon S^{-w}\to P_{-w}$. For $x$ of order $m$, $m\,Sq(x)=-\tfrac{m(m-1)}2\,i x^2$
@@ -25689,6 +25689,34 @@ problems:
         and 438. That Hopf's linking-number invariant $\gamma$ is the Hopf invariant of Adams is the atlas's step. The
         equivalences are stated as Adams states them (p. 20); their proofs were not read.
     added: '2026-12-07'
+  - id: c2_fixed_points_split_diagonal
+    title: Does the fixed point map split at $s=2w$ for $w\geq31$, and at $w=45$?
+    status: open
+    statement: >-
+      The fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi_w$ is onto for every $w\geq0$, by the squaring operation $Sq$,
+      which is not additive. For $w\leq30$ it is split onto, by Araki and Iriye for $w\leq3$ and by an argument of the atlas beyond. Is it split for
+      every $w\geq31$? A class $x\in\pi_w$ of order 2 lifts to a class of order 2 iff $i_*(x^2)$ is divisible by 2 in
+      $\pi_w(P_{-w})$, where $i\colon S^{-w}\to P_{-w}$ is the bottom cell of the stunted projective spectrum. The best candidate
+      for a failure known to the atlas is $w=45$: the class $w_{45}$ detected by $\Delta h_1g$ has a nonzero square in
+      $\pi_{90}(\mathrm{tmf})$. Whether a class of order 2 with this image exists, and whether its square becomes divisible by 2, was not computed. The sentence that
+      $\phi$ is known to split for all $s\geq2w$ is a [wrong citation](/dissent/#dugger_isaksen_2017_split_citation).
+    history:
+      - {date: 1968, event: 'onto for s ≥ 2w, announced', ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C; (12) (p. 291)'}
+      - {date: 1980, event: 'split for s > 2w', ref: Crabb1980, locator: 'Corollary (4.11) (p. 33)', note: 'attributed to Bredon'}
+      - {date: 1982, event: 'at s = 2w: the sum formula for Sq, and the groups for w = 1, 2, 3, which split', ref: ArakiIriye1982, locator: 'Proposition 4.2 (p. 15); Corollary 4.7 (p. 18); pp. 27, 32 and 38'}
+      - {date: 2020, event: 'the square of the class in stem 45 is nonzero in tmf', ref: BehrensMahowaldQuigley2020, locator: 'Figure 1.1 (v4, p. 3); Lemma 7.3 and Corollary 7.5 (p. 47)', note: 'says nothing about the fixed point map'}
+    about:
+      - {atlas: c2_stable, source: {s: 90, w: 45}}
+      - {atlas: classical_stable, source: {k: 45}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-22'
+      note: >-
+        Behrens–Mahowald–Quigley's Figure 1.1, Lemma 7.3 and Corollary 7.5 read on the page images on 2026-12-22; Bredon, Crabb and
+        Araki–Iriye as recorded at `fixed_points_split_2w`. The criterion for classes of order 2, the cases $4\leq w\leq30$ and the
+        choice of $w=45$ are the atlas's, drafted by Claude; no source read states the question.
+    added: '2026-12-22'
 errata:
   - id: mimura_toda_1970_thm_4_2_spin_step
     kind: error
@@ -26543,7 +26571,7 @@ errata:
         locator: Corollary (4.11) (p. 33)
         says: after Bredon, $\omega_{i,j}\to\omega_j$ is an epimorphism if $i\leq2j$ and split if $i<2j$, that is $s>2w$
       - ref: ArakiIriye1982
-        locator: pp. 27, 32 and 38 (the groups $\pi^S_{1,1}$, $\pi^S_{2,2}$, $\pi^S_{3,3}$)
+        locator: pp. 27, 32 and 38 (the groups π^S_{1,1}, π^S_{2,2}, π^S_{3,3})
         says: $\pi^S_{1,1}=\lambda^S_{1,1}\oplus\pi^S_1$, $Sq$ being additive there; $\pi^S_{2,2}=\mathbb{Z}/2\cdot Sq\,\eta^2$; $\pi^S_{3,3}\cong\mathbb{Z}/8\oplus\mathbb{Z}/24$, the second summand generated by $Sq\,\nu$
     about:
       - atlas: c2_stable
@@ -26559,8 +26587,15 @@ errata:
           s: 6
           w: 3
     resolution:
-      state: open
-      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. For $s>2w$ the map splits (Araki–Iriye, Crabb). At $s=2w$ it splits for $w\\leq7$ by Araki–Iriye's groups and an elementary argument, and for $8\\leq w\\leq30$ by a derivation of the atlas that rests on the known stable stems. The question is open for $w\\geq31$: the squaring map $Sq$ is a section there, but not additive, and $2\\,Sq(x)=-\\delta_1\\tilde\\xi^{-1}(x^2)$ for $x$ of order 2 (Araki–Iriye, Corollary 4.7) need not vanish. The atlas has neither a proof nor a counterexample."
+      state: resolved
+      text: >-
+        The attribution is wrong: Bredon states that $\phi$ is onto for $s\geq2w$ and split for $w\leq0$, not split for $s\geq2w$. The sentence is right
+        for $s>2w$, where $\phi$ splits by Araki–Iriye and Crabb. On the line $s=2w$ a splitting for every $w$ is not known, in Bredon's
+        report or in any source read here. Whether it holds for $w\geq31$ is an [open problem](/open/#problem-c2_fixed_points_split_diagonal), with $w=45$ as the best candidate for a failure.
+      by:
+        - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C; (11) and (12) (p. 291)'}
+        - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
+        - {ref: Crabb1980, locator: 'Corollary (4.11) (p. 33)'}
     atlas_choice: The map rule `fixed_points_split` has the region $s>2w$. The line $s=2w$ has two rules, `fixed_points_onto_2w` for every $w$ and `fixed_points_split_2w` for $0\leq w\leq30$, the second marked as the atlas's conclusion.
     verification:
       level: citation_checked

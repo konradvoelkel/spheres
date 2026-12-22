@@ -4907,3 +4907,11 @@ No published statement was found for two claims, which keep the e-mails: that Th
 $\pi_3((\mathbb{P}^1)^{\wedge2})\cong\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$. Searched for the second: the cached papers (Hopf fibration,
 Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–Haine (arXiv 1912.04130v5) and Wendt (arXiv 1009.2930v3,
 1012.0454v2) have the general tools, not this splitting.
+
+### 2026-12-22 — The fixed point map at $s=2w$, $w=45$ (claude-opus-5-6)
+
+- Behrens–Mahowald–Quigley, arXiv 2011.08956v4, page images: Figure 1.1 (p. 3), $w=\Delta\eta\bar\kappa$ in stem 45 and $w^2$ as a class of its own in
+  stem 90; Lemma 7.3 (p. 47), $w$ is the image of the class detected by $\Delta h_1g$; Corollary 7.5 (p. 47), $w^2\in\pi_{90}(\mathrm{tmf})$ is in the
+  Hurewicz image. So the square in $\pi_{90}$ of any class with image $w$ is nonzero.
+- Entered: the problem `c2_fixed_points_split_diagonal`. Not computed: whether $i_*(w^2)$ is divisible by 2 in $\pi_{45}(P_{-45})$, and
+  whether a class of order 2 has image $w$. `dugger_isaksen_2017_split_citation` is resolved as a wrong attribution (Konrad, 2026-12-22).
