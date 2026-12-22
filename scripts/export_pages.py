@@ -7,7 +7,7 @@ the cells files, so that /motivic-unstable/s/3-2/ has /data/motivic-unstable/s/3
 - an item's page (entry, family, table, rule): the item as in atlas.json, the cells with values that rest on it (from
   it, first carried from it, or carried by a rule from it), each with those values only, and the references it cites;
 - a technique's page: the technique, the items that use it and the references;
-- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/, /tables/): their list;
+- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/others/, /tables/): their list;
 - /progress/: for each atlas its goal, and every cell of the goal as a letter (scripts/atlas/progress.py).
 
 Every file but the cells files has the head of a cells file without atlases and counts, then `page`, `kind` and its
@@ -135,7 +135,9 @@ def _list_pages(
                 "list": voc.get("techniques", []),
             },
         ),
+        # the list stood on /tools/ until 2026-12-22; its file keeps that address too
         "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
+        "/tools/others/": ("efforts", {"list": plain.get("efforts", [])}),
         "/tables/": ("tables", {"list": plain.get("tables", [])}),
     }
 

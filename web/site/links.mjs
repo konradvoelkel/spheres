@@ -85,17 +85,18 @@ export function itemTitleText(id) {
   const [, it] = kindOf(id);
   return it ? inline(plainLabel(it.title), id) : `<code>${esc(id)}</code>`;
 }
+/** The row of a formalization on /lean/, of a program on /tools/others/. */
+export const effortUrl = (ef) => `/${ef.kind === "tool" ? "tools/others" : "lean"}/#effort-${ef.id}`;
 export function itemLink(id) {
   const [, it] = kindOf(id);
   const n = NOTES_BY_ID[id];
   const pb = !it && !n && PROBLEMS_BY_ID[id];
   if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
-  // `conditional_on` may name a machine effort (SPEC §13.27): link its row on /lean/ or /tools/.
+  // `conditional_on` may name a machine effort (SPEC §13.27): link its row.
   const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
   if (ef)
     return (
-      `<a href="/${ef.kind === "tool" ? "tools" : "lean"}/#effort-${esc(id)}" title="${esc(id)}">` +
-      `${inline(ef.title, id)}</a>`
+      `<a href="${esc(effortUrl(ef))}" title="${esc(id)}">${inline(ef.title, id)}</a>`
     );
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;

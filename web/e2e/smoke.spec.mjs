@@ -2422,6 +2422,8 @@ test(
     for (const [path, entry, name] of [
       ["/tables/", "References", "Source tables"],
       ["/ext/motivic-c/", "Ext", "Over ℂ"],
+      ["/tools/", "Tools", "Our tools"],
+      ["/tools/others/", "Tools", "Other tools"],
       ["/refs/", "References", "References"],
       ["/conventions/", "About", "Conventions"],
       ["/data/", "About", "Data"],

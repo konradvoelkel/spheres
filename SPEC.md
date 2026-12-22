@@ -1321,7 +1321,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
 | `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
 | `/open/` | open problems (§13.4, §13.13, §13.22) |
-| `/tools/` | computational tools (§13.17) |
+| `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
 | `/dissent/` | mistakes in the literature (§13.14) |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
 | `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
@@ -2098,7 +2098,7 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   `kind` to `system` and `status`.
 - **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
-  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
+  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`); an item's Lean section links the efforts about it.
 - **Since 2026-12-16** every notion of a statement is a definition, and the site does not speak of placeholders any more (Konrad);
   `web/build.mjs` refuses to build when `lean.json` lists one. The generator and the audit still know the concept (§5.6).
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
@@ -2356,7 +2356,7 @@ key, nothing counted.
   files split the atlas's). An item's page (entry, family, table, rule): the item as in `atlas.json`, the cells with
   values resting on it (from it, first carried from it, or carried by a rule from it), each with those values only and
   their `index` among the cell's values. A technique's page: the technique and the items using it. The list pages
-  (`/maps/`, `/open/` with the open cells, `/refs/`, `/notes/`, `/dissent/`, `/techniques/`, `/tools/`, `/tables/`):
+  (`/maps/`, `/open/` with the open cells, `/refs/`, `/notes/`, `/dissent/`, `/techniques/`, `/tools/others/`, `/tables/`):
   their list. Each with the build's head, `page`, `kind`, and `references` (every work it cites, in full); schema
   `schema/page.schema.json`. An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/`
   `/lean/targets.json`; the text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions, votes)
@@ -2398,7 +2398,7 @@ status for it. The mapping onto what exists:
   that derives the value from it. It never replaces a value that holds today (the resolver prefers proved over
   conditional, §2.2.1). Built 2026-12-07 (Konrad): `conditional_on` takes entry ids and effort ids (E017). An item
   conditional on an effort that is neither `in_mathlib` nor `project_complete` must be `unverified` (**E093**). The
-  item's page links the effort's row ("conditional on …"), and that row on `/lean/` (or `/tools/`) lists the items
+  item's page links the effort's row ("conditional on …"), and that row on `/lean/` (or `/tools/others/`) lists the items
   under "Conditional on it".
 - **Lifting the condition**: the preprints and an audit move the effort to `project_complete`. The values that rest on
   it then follow the usual path to `citation_checked`, reading the preprints at their locators.
@@ -2547,7 +2547,7 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
 - **Top.** The site's name on an elbow in the brand colour that turns into a bar; the bar ends in the colours of the three
   theories with a realization chain (decoration only). The menu stands above the bar, under 79rem below it; the current entry is
   a filled button.
-- **Menu and groups.** Eleven entries. *Source tables* stand under References; *Conventions*, *Data* and *What's new* under About;
+- **Menu and groups.** Eleven entries. *Source tables* stand under References; *Other tools* under Tools (2026-12-22); *Conventions*, *Data* and *What's new* under About;
   *Submissions* and *Expert votes* under Contribute (with the write path on). Each page of a group begins with a row of buttons
   naming its sisters, the current one filled (`GROUPS` in `web/site/frame.mjs`), and the menu marks the group's entry.
 - **Foot.** The elbow turned over: version (to What's new), commit, licences, Impressum, Privacy, nothing else.
@@ -2721,7 +2721,7 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
   bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The program has its own section
-  on `/tools/` (`#our-program`, with the reasons for its speed and its measured cost, `data/ext/cmot-timing.json`); the general method is on `/ext/` (`#method`) (Konrad, 2026-12-22). The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
+  on `/tools/` (`#our-program`, with the reasons for its speed and its measured cost, `data/ext/cmot-timing.json`); the general method is on `/ext/` (`#method`) (Konrad, 2026-12-22). `/tools/#algebraic-novikov` describes `algnov`, the program for the algebraic Novikov spectral sequence, a repository of its own. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. The two charts
   (Konrad, 2026-12-22) are drawn from the large table up to stem 95, in three parts, and link each class to its line below; the text says
   everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to

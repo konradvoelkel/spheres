@@ -5,19 +5,21 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/tools/`](https://spheres.konradvoelkel.com/tools/) has two pages, "Our tools" and ["Other tools"](https://spheres.konradvoelkel.com/tools/others/). New among ours:
+  [`algnov`](https://github.com/konradvoelkel/algnov), for the algebraic Novikov spectral sequence at 2 with its differentials (the Adams spectral
+  sequence of the cofibre of $\tau$ over $\mathbb{C}$), to stem 120, by Guozhen Wang's method with a different way to lift the resolution.
 - The charts of the Adams $E_2$ page, [classical](https://spheres.konradvoelkel.com/ext/classical/) and [over $\mathbb{C}$](https://spheres.konradvoelkel.com/ext/motivic-c/), are drawn
   from the atlas's large table and go to stem 95 (before: stem + filtration 60), with the names of Isaksen, Wang and Xu matched to the classes by their
   products. [`/ext/`](https://spheres.konradvoelkel.com/ext/#hopf) says how $h_0,h_1,h_2,h_3$ belong to 2 and the Hopf maps $\eta,\nu,\sigma$.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/#our-program) begins with the atlas's own program for Ext over $\mathbb{C}$, its fork of `sseq`: what it
-  does, why it is fast (Nassau's signatures, a split by weight, products on a graphics card) and whose work it builds on. The programs of others follow
-  as "Other tools". It has curves of the measured cost up to stem 100: time on 1, 2, 4 and 8 cores, with and without the card, and memory. [`/ext/`](https://spheres.konradvoelkel.com/ext/#method) explains how Ext is computed in general.
+  does, why it is fast (Nassau's signatures, a split by weight, products on a graphics card) and whose work it builds on. It has curves of the measured cost up to stem 100: time on 1, 2, 4 and 8 cores, with and without the card, and memory. [`/ext/`](https://spheres.konradvoelkel.com/ext/#method) explains how Ext is computed in general.
 - Sharper bounds for the 2-primary stable stems 91 to 152, a conclusion of the atlas from published differentials and its own table over
   $\mathbb{C}$: for example at most $2^{13}$ in stem 109, where $d_2$ alone leaves $2^{27}$. On the pages of the stems and at
   [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds); the argument is in `research/stem-bounds.md`.
 - [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/): Ext over $\mathbb{C}$ at 2 up to stem + filtration 231, computed for the atlas with its fork of `sseq`, as a table to
   download, with every class's weight, $\tau$-torsion and products with the $h_i$. With the $d_2$ published by Beauvais-Feisthauer, Chua and Chatham it bounds
   the 2-primary part of every stable stem it has completely; the pages of the stems beyond 40 and the check E103 use these bounds.
-- [`/tools/`](https://spheres.konradvoelkel.com/tools/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
+- [`/tools/others/`](https://spheres.konradvoelkel.com/tools/others/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
   $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas. The atlas has a public fork,
   [konradvoelkel/sseq](https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu), with a program that resolves over the
   $\mathbb{C}$-motivic Steenrod algebra on a GPU.

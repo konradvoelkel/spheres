@@ -4,7 +4,7 @@ import { leanAnchor, proofLabel } from "../lib/lean.mjs";
 import { ORIGIN } from "./config.mjs";
 import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
 import { metaText, plural } from "./text.mjs";
-import { itemLink, itemUrl, kindOf, leanPageUrl } from "./links.mjs";
+import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl } from "./links.mjs";
 import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock } from "./lean-blocks.mjs";
 
 const TARGETS = B.formalization_targets || [];
@@ -241,7 +241,7 @@ function effortsHtml(efforts) {
   const line = (ef) => {
     const tool = ef.kind === "tool";
     return (
-      `<li><a href="${tool ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> ` +
+      `<li><a href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a> ` +
       `<span class="legend">(${esc(tool ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})` +
       "</span></li>"
     );

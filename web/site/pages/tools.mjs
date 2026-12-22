@@ -1,8 +1,10 @@
-// /tools/: the atlas's own program for Ext over ℂ, and the computational tools of others.
-import { page } from "../frame.mjs";
+// /tools/: the atlas's own programs; /tools/others/: the computational tools of others.
+import { esc, inline } from "../../lib/md.mjs";
+import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
 import { LARGE, TIMING } from "../ext.mjs";
 import { effortTable, TOOLS } from "../efforts.mjs";
+import { effortUrl } from "../links.mjs";
 
 const FORK = "https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu";
 const SSEQ = "https://github.com/SpectralSequences/sseq";
@@ -114,16 +116,73 @@ const OURS =
   `<a href="${SSEQ}/pull/271">a pull request</a> that was still open on 22 December 2026. The fork adds the split by weight, the corrections in τ on top of ` +
   "it, and the batches that share their maps. It is not a part of sseq itself. The code was written with Claude, like most of the atlas.</p>\n";
 
+const ALGNOV = "https://github.com/konradvoelkel/algnov";
+const arxiv = (id, text = `arXiv ${id}`) => `<a href="https://arxiv.org/abs/${id}">${text}</a>`;
+/** The program for the algebraic Novikov spectral sequence, a repository of its own (Konrad, 2026-12-22). */
+const NOVIKOV =
+  '<h2 id="algebraic-novikov">Our program: the algebraic Novikov spectral sequence with its differentials</h2>' +
+  `<p><a href="${ALGNOV}"><code>algnov</code></a> computes E₂ and the differentials of the algebraic Novikov spectral sequence at the prime 2. ` +
+  "This sequence converges to the E₂-page of the Adams–Novikov spectral sequence. By a theorem of Gheorghe, Wang and Xu " +
+  `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
+  "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
+  `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 120, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
+  "d₂ to d₁₄; the longest it found is a d₉. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
+  "took about 8 minutes and 2.2 GB of memory. No value of the atlas rests on it so far.</p>" +
+  '<h3 id="novikov-idea">How it works</h3><ol>' +
+  "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
+  "with degrees doubled. Over it a minimal resolution to stem 120 has only 695 generators.</li>" +
+  "<li><strong>Lift it, one power of I at a time.</strong> Lifted to BP<sub>*</sub>BP, the maps no longer compose to zero. The error is removed " +
+  "modulo I², then I³, and so on; each step solves one system over the small resolution for each monomial in 2, v₁, v₂, …</li>" +
+  "<li><strong>Integers instead of polynomials.</strong> This is the step that is different here. Put q<sub>i</sub> = v<sub>i</sub>/2. In the " +
+  "polynomials in the q<sub>i</sub> the power Iᵏ is what 2ᵏ divides, and the coefficients of the logarithm are generators too. " +
+  "In terms of these the structure of BP<sub>*</sub>BP becomes trivial. So the program multiplies matrices of integers modulo 2ᴿ, and R binary digits " +
+  "give exactly the differentials d<sub>r</sub> with r ≤ R.</li>" +
+  "<li><strong>Read off the differentials.</strong> The primitives of the resolution, filtered by powers of I, are a complex of free modules. " +
+  "The Curtis algorithm reduces it by leading terms, and each pair it finds is a differential.</li></ol>" +
+  '<h3 id="novikov-checks">What was checked</h3><p>To stem 120, E₂ agrees in all 15,262 degrees with what <a href="/ext/large/">the table of Ext ' +
+  "over ℂ</a> gives, the cokernel and the kernel of τ; the two programs share no code. All 2,436 differentials in the machine table of Isaksen, Wang and " +
+  `Xu (<a href="https://doi.org/10.5281/zenodo.6987227">Zenodo 6987227</a>) are found with the same length. That table ends at weight 61, so ` +
+  "from stem 84 on ours has differentials that theirs lacks. To stem 80, for s ≤ 30, the list of differentials is complete; beyond, a d<sub>r</sub> with r > 14 is not excluded. " +
+  "None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
+  '<h3 id="novikov-credits">Whose work it is</h3><p>The method is Guozhen Wang’s (<a href="https://doi.org/10.1007/s11401-021-0277-2">Computations of the ' +
+  'Adams–Novikov E₂-term</a>, 2021): the filtration works on any resolution, so one can take a minimal one, lift it and apply the Curtis algorithm. ' +
+  '<a href="/tools/others/#effort-wang_minimal_resolution">Wang’s program</a> made the published tables. Removing the error step by step is what ' +
+  `Christian Nassau proposed for the ℂ-motivic Steenrod algebra (${NASSAU}, §7). The code was written with Claude, without copying from either; ` +
+  `<a href="${ALGNOV}#where-the-ideas-come-from">its README</a> says in detail where each idea comes from.</p>` + "\n";
+
+const SUB = subnav("Sections of this page", [
+  [
+    "Tools",
+    [
+      ["#our-program", "Ext over ℂ", "cmot"],
+      ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
+    ],
+  ],
+]);
+
 page("/tools/", {
-  title: "Computational tools",
+  title: "Our computational tools",
   description:
-    "The atlas’s own program for Ext over ℂ on a graphics card and why it is fast; and the programs of others: what " +
-    "each computes and how far it got.",
+    "The atlas’s own programs: Ext over ℂ, and the algebraic Novikov spectral sequence with its differentials. " +
+    "How they work and whose ideas they use.",
+  sub: SUB,
   body:
-    '<h1>Computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: ' +
-    "minimal resolutions and Ext groups, Adams differentials, effective homology. The atlas has " +
-    '<a href="#our-program">a program of its own</a> for Ext over ℂ; <a href="#other-tools">the others</a> are listed below it.</p>\n' +
-    `${OURS}<h2 id="other-tools">Other tools</h2><p>What these programs reached, where to find them, and which items of the ` +
-    "atlas rest on them. A value computed by a program enters the atlas only through the publication that reports it.</p>\n" +
+    '<h1>Our computational tools</h1><p class="lede">Two programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a> and ' +
+    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a>. Both build on the algorithms of others.</p>\n' +
+    // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
+    `${OURS}${NOVIKOV}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
+    `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>`,
+});
+
+page("/tools/others/", {
+  title: "Other computational tools",
+  description:
+    "Programs of others for homotopy groups of spheres: minimal resolutions, Ext, Adams differentials, effective homology. " +
+    "What each computes, and how far.",
+  body:
+    '<h1>Other computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: ' +
+    "minimal resolutions and Ext groups, Adams differentials, effective homology.</p>\n" +
+    "<p>What these programs reached, where to find them, and which items of the atlas rest on them. A value computed by a program enters the atlas " +
+    'only through the publication that reports it. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
     `${effortTable(TOOLS, true)}`,
 });

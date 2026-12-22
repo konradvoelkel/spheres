@@ -31,6 +31,13 @@ const NAV = [
 // menu marks the entry. The footer has only the version, the licences, Impressum and Privacy.
 const GROUPS = [
   [
+    "Tools",
+    [
+      ["/tools/", "Our tools"],
+      ["/tools/others/", "Other tools"],
+    ],
+  ],
+  [
     "References",
     [
       ["/refs/", "References"],
@@ -144,8 +151,8 @@ function ogImage(path) {
   if (OG.has(`section-${seg}`)) return [`section-${seg}`, `${OG_LOGO} and the heading of the section`];
   return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
 }
-// Sections whose pages have subpages of their own (/techniques/<id>/, /votes/doubts/).
-const SECTION_TITLES = { techniques: "Techniques", votes: "Expert votes" };
+// Sections whose pages have subpages of their own (/techniques/<id>/, /tools/others/, /votes/doubts/).
+const SECTION_TITLES = { techniques: "Techniques", tools: "Tools", votes: "Expert votes" };
 /** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
 export function defaultTrail(path, title) {
   const top = path.split("/")[1];

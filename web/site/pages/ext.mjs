@@ -385,6 +385,6 @@ page("/ext/", {
     `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +
-    '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/#other-tools">others that compute such ' +
+    '<p>The <a href="/tools/#our-program">atlas’s own program</a> and <a href="/tools/others/">others that compute such ' +
     "tables</a> are on the Tools page.</p>",
 });

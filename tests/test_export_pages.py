@@ -42,6 +42,7 @@ def test_a_file_per_page_with_data(tmp_path: Path) -> None:
         "dissent.json",
         "techniques.json",
         "tools.json",
+        "tools/others.json",
         "tables.json",
         "progress.json",
         "mot/s/3-2.json",
