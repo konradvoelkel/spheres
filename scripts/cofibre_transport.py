@@ -1,0 +1,712 @@
+"""Stage 3 of `research/stems-beyond-90.md`: from the cofibre of tau to the sphere.
+
+    uv run python scripts/cofibre_transport.py --cofibre DIR [--max-stem 112] [--out DIR]
+
+DIR holds the three tables of stage 2 (`algnov`, folder `out/n120`): `differentials.csv`, the Adams differentials of
+the cofibre of tau between named classes; `bottom-cell-full.csv`, the map i from Ext over the C-motivic Steenrod
+algebra to Ext over A_C/tau; and `top-cell-full.csv`, the connecting map of the top cell the other way. Ext over
+A_C with its weights and tau-torsion orders is the atlas's own `data/ext/motivic-c-large.csv.gz`.
+
+For every F2-basis element of Ext over A_C the program decides, from those tables alone, whether the element is
+forced not to be a permanent cycle of the C-motivic Adams spectral sequence, forced to be one, or open; for a forced
+one it records which differentials remain possible. The differentials of the sphere are never read.
+
+The rules are named in the output and stated in `private/cofibre-transport-2026-12-22/REPORT.md`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import json
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
+
+# A class of Ext over A_C is a cyclic F2[tau]-summand; its F2-basis elements are tau^j times its generator.
+type Gen = tuple[int, int, int]  # stem, Adams filtration, index
+type Elt = tuple[Gen, int]  # a generator and the power of tau
+type Trideg = tuple[int, int, int]  # stem, Adams filtration, weight
+
+LEDGER_COLUMNS = [
+    "stem",
+    "filtration",
+    "index",
+    "tau_power",
+    "status",
+    "rule",
+    "detail",
+]
+
+# h_0, h_1, h_2, h_3 are permanent cycles; (stem, weight) of each.
+PERMANENT_H = {0: (0, 0), 1: (1, 1), 2: (3, 2), 3: (7, 4)}
+
+
+def bits(x: int) -> Iterator[int]:
+    while x:
+        b = x & -x
+        yield b.bit_length() - 1
+        x ^= b
+
+
+class Space:
+    """A subspace of F2^n in echelon form, by leading bit."""
+
+    def __init__(self) -> None:
+        self.rows: dict[int, int] = {}
+
+    def reduce(self, v: int) -> int:
+        while v:
+            lead = v.bit_length() - 1
+            if lead not in self.rows:
+                return v
+            v ^= self.rows[lead]
+        return 0
+
+    def add(self, v: int) -> bool:
+        v = self.reduce(v)
+        if not v:
+            return False
+        self.rows[v.bit_length() - 1] = v
+        return True
+
+    def __contains__(self, v: int) -> bool:
+        return self.reduce(v) == 0
+
+    def __len__(self) -> int:
+        return len(self.rows)
+
+
+@dataclass
+class Ext:
+    """Ext over A_C: the generators, their weights and tau-torsion orders, and the basis of each tridegree."""
+
+    weight: dict[Gen, int] = field(default_factory=dict)
+    torsion: dict[Gen, int | None] = field(default_factory=dict)
+    # the F2-basis of each tridegree, as a list of (generator, power of tau)
+    basis: dict[Trideg, list[Elt]] = field(
+        default_factory=lambda: defaultdict(list)
+    )
+    index: dict[Elt, tuple[Trideg, int]] = field(default_factory=dict)
+    products: dict[tuple[int, Gen], list[tuple[Gen, int]]] = field(
+        default_factory=dict
+    )
+
+    by_bidegree: dict[tuple[int, int], list[Gen]] = field(
+        default_factory=lambda: defaultdict(list)
+    )
+
+    def dim(self, t: Trideg) -> int:
+        """How many basis elements are *listed*. A free tower is listed only as far as `read_ext` goes, so this
+        is a count of the model, not of Ext; every decision uses `nonzero` and `has_tau_multiple` instead."""
+        return len(self.basis.get(t, ()))
+
+    def elements(self, deg: Trideg) -> Iterator[Elt]:
+        """Every basis element of Ext at `deg`, computed from the generators and not from the listed basis."""
+        n, f, w = deg
+        for g in self.by_bidegree.get((n, f), ()):
+            j = self.weight[g] - w
+            if j < 0:
+                continue
+            t = self.torsion[g]
+            if t is None or j < t:
+                yield (g, j)
+
+    def nonzero(self, deg: Trideg) -> bool:
+        return any(True for _ in self.elements(deg))
+
+    def has_tau_multiple(self, deg: Trideg) -> bool:
+        """Is tau * Ext nonzero at `deg`? That subgroup is exactly ker i."""
+        return any(j for _, j in self.elements(deg))
+
+    def vector(self, elts: Iterable[Elt]) -> tuple[Trideg | None, int]:
+        """The tridegree and the bit vector of a sum of basis elements, all of which must share a tridegree."""
+        v, deg = 0, None
+        for e in elts:
+            d, i = self.index[e]
+            if deg is not None and d != deg:
+                raise ValueError(f"mixed tridegrees {deg} and {d}")
+            deg, v = d, v ^ (1 << i)
+        return deg, v
+
+
+def parse_terms(cell: str) -> list[str]:
+    """`a + b` as a list; the empty cell and `0` give nothing."""
+    cell = cell.strip()
+    if not cell or cell == "0":
+        return []
+    return [t.strip() for t in cell.split("+") if t.strip()]
+
+
+def read_ext(path: Path, max_stem: int, max_filtration: int) -> Ext:
+    ext = Ext()
+    rows = []
+    with gzip.open(path, "rt") as fh:
+        for r in csv.DictReader(fh):
+            n, f = int(r["stem"]), int(r["filtration"])
+            if n > max_stem + 1 or f > max_filtration:
+                continue
+            rows.append(r)
+    for r in rows:
+        g: Gen = (int(r["stem"]), int(r["filtration"]), int(r["index"]))
+        w = int(r["weight"])
+        t = int(r["tau_torsion"]) if r["tau_torsion"] else None
+        ext.weight[g], ext.torsion[g] = w, t
+        ext.by_bidegree[g[0], g[1]].append(g)
+        # tau^j g for 0 <= j < t, or for every j that stays inside the recorded weights when free.
+        top = t if t is not None else w - min_weight(rows, g[0], g[1]) + 1
+        for j in range(max(top, 1)):
+            ext.basis[g[0], g[1], w - j].append((g, j))
+    for deg, elts in ext.basis.items():
+        elts.sort()
+        for i, e in enumerate(elts):
+            ext.index[e] = (deg, i)
+    read_products(rows, ext)
+    return ext
+
+
+_MIN_W: dict[tuple[int, int], int] = {}
+
+
+def min_weight(rows: list[dict[str, str]], n: int, f: int) -> int:
+    """The least weight of a generator in the bidegree, which bounds how far a free tower is listed."""
+    if not _MIN_W:
+        for r in rows:
+            k = (int(r["stem"]), int(r["filtration"]))
+            w = int(r["weight"])
+            _MIN_W[k] = min(_MIN_W.get(k, w), w)
+    return _MIN_W.get((n, f), 0)
+
+
+def read_products(rows: list[dict[str, str]], ext: Ext) -> None:
+    """The products by h_0 to h_3, as `tau^p * index` sums, for the Leibniz rule."""
+    for r in rows:
+        g: Gen = (int(r["stem"]), int(r["filtration"]), int(r["index"]))
+        for i, (dn, _dw) in PERMANENT_H.items():
+            cell = r.get(f"h{i}", "")
+            if not cell or cell == "?":
+                continue
+            terms = []
+            for term in parse_terms(cell):
+                m = re.fullmatch(r"(?:tau\^(\d+)\*)?(\d+)", term)
+                if not m:
+                    terms = None
+                    break
+                p = int(m.group(1) or 0)
+                terms.append(((g[0] + dn, g[1] + 1, int(m.group(2))), p))
+            if terms is not None:
+                ext.products[i, g] = terms
+
+
+@dataclass
+class Cofibre:
+    """Ext over A_C/tau with its Adams differentials, and the two cell maps."""
+
+    basis: dict[Trideg, list[str]] = field(
+        default_factory=lambda: defaultdict(list)
+    )
+    index: dict[str, tuple[Trideg, int]] = field(default_factory=dict)
+    # page -> tridegree -> list of (source vector, target vector, target tridegree)
+    diff: dict[int, dict[Trideg, list[tuple[int, int, Trideg]]]] = field(
+        default_factory=lambda: defaultdict(lambda: defaultdict(list))
+    )
+    permanent: dict[Trideg, Space] = field(
+        default_factory=lambda: defaultdict(Space)
+    )
+    # the span of the targets of every d_q with q < r that lands in a tridegree
+    boundary: dict[int, dict[Trideg, Space]] = field(
+        default_factory=lambda: defaultdict(lambda: defaultdict(Space))
+    )
+    top_page: int = 2
+
+    def dim(self, t: Trideg) -> int:
+        return len(self.basis.get(t, ()))
+
+    def vector(self, names: Iterable[str]) -> tuple[Trideg | None, int]:
+        v, deg = 0, None
+        for name in names:
+            d, i = self.index[name]
+            if deg is not None and d != deg:
+                raise ValueError(f"mixed tridegrees {deg} and {d}")
+            deg, v = d, v ^ (1 << i)
+        return deg, v
+
+
+def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
+    co = Cofibre()
+    seen: dict[Trideg, set[str]] = defaultdict(set)
+    rows = []
+    for r in csv.DictReader((folder / "differentials.csv").open()):
+        n = int(r["stem"])
+        if n > max_stem + 1:
+            continue
+        rows.append(r)
+        deg = (n, int(r["f"]), int(r["weight"]))
+        seen[deg].update(parse_terms(r["source"]))
+    # The target of a d_r lies one stem down and r filtrations up, at the same weight.
+    for r in rows:
+        page = int(r["r"])
+        if page:
+            n, f, w = int(r["stem"]), int(r["f"]), int(r["weight"])
+            seen[n - 1, f + page, w].update(parse_terms(r["target"]))
+    for deg, names in seen.items():
+        co.basis[deg] = sorted(names)
+        for i, name in enumerate(co.basis[deg]):
+            co.index[name] = (deg, i)
+    for r in rows:
+        page = int(r["r"])
+        src_deg, src = co.vector(parse_terms(r["source"]))
+        if src_deg is None:
+            continue
+        if page == 0:
+            co.permanent[src_deg].add(src)
+            continue
+        n, f, w = src_deg
+        tgt_deg = (n - 1, f + page, w)
+        _, tgt = co.vector(parse_terms(r["target"]))
+        co.diff[page][src_deg].append((src, tgt, tgt_deg))
+        co.top_page = max(co.top_page, page)
+    # boundary[r] collects the targets of every shorter differential.
+    for page in sorted(co.diff):
+        for items in co.diff[page].values():
+            for _, tgt, tgt_deg in items:
+                if tgt:
+                    for later in range(page + 1, co.top_page + 2):
+                        co.boundary[later][tgt_deg].add(tgt)
+    return co
+
+
+@dataclass
+class Maps:
+    """i on the generators of Ext over A_C, and the connecting map of the top cell back."""
+
+    bottom: dict[Gen, tuple[Trideg, int]] = field(default_factory=dict)
+    top: dict[str, tuple[Trideg, int]] = field(default_factory=dict)
+    undetermined_bottom: set[Gen] = field(default_factory=set)
+    undetermined_top: set[str] = field(default_factory=set)
+
+
+def read_maps(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
+    maps = Maps()
+    for r in csv.DictReader((folder / "bottom-cell-full.csv").open()):
+        if int(r["stem"]) > max_stem + 1:
+            continue
+        g: Gen = tuple(int(x) for x in r["class"].split("."))  # type: ignore[assignment]
+        if g not in ext.weight:
+            continue
+        if r["choices"] != "1":
+            maps.undetermined_bottom.add(g)
+            continue
+        names = [n for n in parse_terms(r["image"]) if n in co.index]
+        if len(names) != len(parse_terms(r["image"])):
+            maps.undetermined_bottom.add(g)
+            continue
+        deg, v = co.vector(names)
+        if deg is not None:
+            maps.bottom[g] = (deg, v)
+    for r in csv.DictReader((folder / "top-cell-full.csv").open()):
+        if int(r["stem"]) > max_stem + 1:
+            continue
+        name = r["class"].strip()
+        if name not in co.index:
+            continue
+        if r["choices"] != "1":
+            maps.undetermined_top.add(name)
+            continue
+        # The image is named by the generator g of a tau^t-torsion summand and means tau^(t-1) g.
+        elts: list[Elt] = []
+        ok = True
+        for term in parse_terms(r["image"]):
+            g: Gen = tuple(int(x) for x in term.split("."))  # type: ignore[assignment]
+            t = ext.torsion.get(g)
+            if g not in ext.weight or t is None:
+                ok = False
+                break
+            elts.append((g, t - 1))
+        if not ok:
+            maps.undetermined_top.add(name)
+            continue
+        if not elts:
+            maps.top[name] = ((0, 0, 0), 0)  # the zero map
+            continue
+        deg, v = ext.vector(elts)
+        if deg is not None:
+            maps.top[name] = (deg, v)
+    return maps
+
+
+@dataclass
+class Verdict:
+    status: str  # "dies", "survives" or "open"
+    rule: str
+    detail: str = ""
+
+
+class Rules:
+    """The rules of the bottom cell, sharing the look-ups they all need.
+
+    Every predicate here is computed from the generators of Ext and from the cofibre's tables, never from how far
+    `read_ext` happened to list a free tower: an absence in the model must not be read as a mathematical zero.
+    """
+
+    def __init__(self, ext: Ext, co: Cofibre, maps: Maps) -> None:
+        self.ext, self.co, self.maps = ext, co, maps
+
+    def i_of(self, e: Elt) -> tuple[Trideg, int] | None:
+        """i(tau^j g): the recorded image for j = 0 and zero for j > 0, since ker i = tau Ext."""
+        g, j = e
+        return None if j else self.maps.bottom.get(g)
+
+    def target_in_ker_i(self, tgt: Trideg, page: int) -> bool:
+        """Is there a nonzero y in Ext at `tgt` whose image i(y) is zero on the cofibre's page `page`?"""
+        # tau-multiples lie in ker i and are always allowed. Asked first: a free tower reaches every lower
+        # weight, whether or not the basis was listed that far.
+        if self.ext.has_tau_multiple(tgt):
+            return True
+        if not self.ext.nonzero(tgt):
+            return False
+        boundary = self.co.boundary[page].get(tgt)
+        if boundary is None or not len(boundary):
+            return False
+        for e in self.ext.basis.get(tgt, ()):
+            img = self.i_of(e)
+            if img is not None and img[1] and img[1] in boundary:
+                return True
+        return False
+
+    def shorter_is_impossible(self, src: Trideg, page: int) -> bool:
+        """No d_q with 2 <= q < page can be nonzero on a class whose image under i is a d_page source."""
+        n, f, w = src
+        return all(
+            not self.target_in_ker_i((n - 1, f + q, w), q)
+            for q in range(2, page)
+        )
+
+    def no_target_at_all(self, deg: Trideg, page_limit: int) -> bool:
+        """Is every bidegree a differential out of `deg` could reach free of a class in ker i?"""
+        n, f, w = deg
+        return all(
+            not self.target_in_ker_i((n - 1, f + q, w), q)
+            for q in range(2, page_limit)
+        )
+
+    def verdict(self, e: Elt, deg: Trideg) -> Verdict:
+        """Rules B1, B1*, B1!, B2, B2- and Z, all from naturality under the bottom cell i."""
+        ext, co = self.ext, self.co
+        n, f, w = deg
+        img = self.i_of(e)
+        if img is None:
+            if e[1] == 0 and e[0] not in self.maps.bottom:
+                return Verdict(
+                    "open", "no input", "the bottom cell is not known here"
+                )
+            if ext_has_no_target(ext, deg, co.top_page):
+                return Verdict(
+                    "survives", "Z", "no bidegree a d_r could reach is nonzero"
+                )
+            return Verdict("open", "-", "")
+
+        cdeg, cv = img
+        found = source_page(co, cdeg, cv)
+        if found is not None:
+            page, ctarget = found
+            detail = f"i(x) supports d_{page} of the cofibre"
+            if not self.shorter_is_impossible(cdeg, page):
+                return Verdict(
+                    "dies", "B1", f"{detail}, so some d_r with r <= {page}"
+                )
+            tgt = (n - 1, f + page, w)
+            unique = (
+                None
+                if ext.has_tau_multiple(tgt)
+                else unique_preimage(ext, co, tgt, page, ctarget, self.i_of)
+            )
+            if unique is not None:
+                return Verdict(
+                    "dies", "B1!", f"d_{page}(x) = {describe(ext, tgt, unique)}"
+                )
+            return Verdict("dies", "B1*", f"{detail}, d_{page} and no shorter")
+
+        if is_permanent(co, cdeg, cv):
+            if self.no_target_at_all(deg, max(n + 2, co.top_page + 2)):
+                return Verdict(
+                    "survives",
+                    "B2",
+                    "i(x) is a permanent cycle and no target is in ker i",
+                )
+            return Verdict(
+                "open",
+                "B2-",
+                "i(x) is a permanent cycle, so every target is divisible by tau "
+                "or a boundary of the cofibre",
+            )
+
+        if ext_has_no_target(ext, deg, co.top_page):
+            return Verdict(
+                "survives", "Z", "no bidegree a d_r could reach is nonzero"
+            )
+        return Verdict("open", "-", "")
+
+
+def transport(
+    ext: Ext, co: Cofibre, maps: Maps, max_stem: int
+) -> dict[Elt, Verdict]:
+    """The verdict for every F2-basis element of Ext over A_C in range."""
+    rules = Rules(ext, co, maps)
+    out: dict[Elt, Verdict] = {}
+    for deg, elts in ext.basis.items():
+        if not 1 <= deg[0] <= max_stem:
+            continue
+        for e in elts:
+            out[e] = rules.verdict(e, deg)
+
+    apply_top_cell(ext, co, maps, out, max_stem)
+    apply_leibniz(ext, out, max_stem)
+    apply_tau(ext, out)
+    return out
+
+
+def differential_on(co: Cofibre, deg: Trideg, v: int, page: int) -> int | None:
+    """d_page(v) in the cofibre, or None if the table does not determine it.
+
+    The listed pairs span a subspace of the sources; `v` is reduced against them, and the answer is read off only
+    when the reduction is complete.
+    """
+    rows: dict[int, tuple[int, int]] = {}
+    # A permanent cycle has every d_r zero, so it extends the differential by linearity: this is how a class
+    # whose own d_r the table does not list can still be decided.
+    pairs = [(v, 0) for v in co.permanent.get(deg, Space()).rows.values()]
+    pairs += [(src, tgt) for src, tgt, _ in co.diff[page].get(deg, ())]
+    for src, tgt in pairs:
+        s, t = src, tgt
+        while s:
+            lead = s.bit_length() - 1
+            if lead not in rows:
+                rows[lead] = (s, t)
+                break
+            os_, ot = rows[lead]
+            s, t = s ^ os_, t ^ ot
+    acc, cur = 0, v
+    while cur:
+        lead = cur.bit_length() - 1
+        if lead not in rows:
+            return None
+        s, t = rows[lead]
+        cur, acc = cur ^ s, acc ^ t
+    return acc
+
+
+def source_page(co: Cofibre, deg: Trideg, v: int) -> tuple[int, int] | None:
+    """The first page on which `v` supports a nonzero differential of the cofibre, with its target."""
+    for page in sorted(co.diff):
+        tgt = differential_on(co, deg, v, page)
+        if tgt:
+            return page, tgt
+    return None
+
+
+def is_permanent(co: Cofibre, deg: Trideg, v: int) -> bool:
+    space = co.permanent.get(deg)
+    return bool(space) and v in space
+
+
+def unique_preimage(
+    ext: Ext, co: Cofibre, tgt: Trideg, page: int, want: int, i_of
+) -> int | None:
+    """The one y in Ext at `tgt` with i(y) = `want`, if there is exactly one.
+
+    The caller has already ruled out tau-multiples, so i is injective here and the answer, if any, is unique;
+    the search still refuses a bidegree with more than twelve basis elements rather than enumerate it.
+    """
+    if not ext.nonzero(tgt):
+        return None
+    boundary = co.boundary[page].get(tgt)
+    if boundary is not None and len(boundary):
+        return None
+    found = []
+    for mask in range(1, 1 << min(ext.dim(tgt), 12)):
+        acc = 0
+        for i in bits(mask):
+            img = i_of(ext.basis[tgt][i])
+            if img is None:
+                acc = None
+                break
+            acc ^= img[1]
+        if acc == want:
+            found.append(mask)
+            if len(found) > 1:
+                return None
+    return found[0] if len(found) == 1 else None
+
+
+def describe(ext: Ext, deg: Trideg, mask: int) -> str:
+    return " + ".join(
+        f"{g[0]}.{g[1]}.{g[2]}" + (f"*tau^{j}" if j else "")
+        for g, j in (ext.basis[deg][i] for i in bits(mask))
+    )
+
+
+def ext_has_no_target(ext: Ext, deg: Trideg, top_page: int) -> bool:
+    """Is every bidegree a differential out of `deg` could land in zero?
+
+    The range of `r` has no upper bound in the spectral sequence, so this asks up to the vanishing line: over C
+    the Adams chart of the sphere is zero above filtration = stem for a positive stem.
+    """
+    n, f, w = deg
+    return all(
+        not ext.nonzero((n - 1, f + r, w))
+        for r in range(2, max(n + 2, top_page + 2))
+    )
+
+
+def apply_top_cell(
+    ext: Ext, co: Cofibre, maps: Maps, out: dict[Elt, Verdict], max_stem: int
+) -> None:
+    """Rule T0: the connecting map of the top cell takes a permanent cycle to a permanent cycle.
+
+    Ravenel, *Complex Cobordism*, Theorem 2.3.4(b): delta_r d_r = d_r delta_r for 2 <= r <= infinity, when
+    E_*(h) = 0, which holds here because tau is injective on the mod-2 motivic cohomology of the sphere.
+    """
+    for name, (deg, v) in maps.top.items():
+        if not v:
+            continue
+        cdeg, _ = co.index[name]
+        if not is_permanent(co, cdeg, co.vector([name])[1]):
+            continue
+        n = deg[0]
+        if not 1 <= n <= max_stem:
+            continue
+        if len(list(bits(v))) != 1:
+            continue  # delta of a permanent cycle being a sum says nothing about one summand
+        for i in bits(v):
+            e = ext.basis[deg][i]
+            old = out.get(e)
+            if old is not None and old.status == "dies":
+                out[e] = Verdict(
+                    "contradiction",
+                    "T0/B1",
+                    f"the top cell makes it permanent, the bottom cell kills it: {old.detail}",
+                )
+            else:
+                out[e] = Verdict(
+                    "survives",
+                    "T0",
+                    f"delta of the permanent cycle {name} of the cofibre",
+                )
+
+
+def apply_leibniz(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> None:
+    """Rule L, from d_r(h_i x) = h_i d_r(x) with h_0 to h_3 permanent cycles.
+
+    Forwards: h_i times a permanent cycle is a permanent cycle. Backwards is *not* valid — h_i x may die because
+    h_i kills the target of a differential on x — so only the forward direction is drawn, and a clash with a
+    forced death is reported rather than resolved.
+    """
+    changed = True
+    rounds = 0
+    while changed and rounds < 8:
+        changed, rounds = False, rounds + 1
+        for (i, g), terms in ext.products.items():
+            if g[0] > max_stem or len(terms) != 1:
+                continue
+            tg, p = terms[0]
+            if tg[0] > max_stem:
+                continue
+            for j in range(64):
+                src: Elt = (g, j)
+                if src not in ext.index:
+                    break
+                here = out.get(src)
+                if here is None or here.status != "survives":
+                    continue
+                tgt: Elt = (tg, j + p)
+                if tgt not in ext.index:
+                    continue
+                old = out.get(tgt)
+                if old is None or old.status == "open":
+                    out[tgt] = Verdict(
+                        "survives",
+                        "L",
+                        f"h{i} times the permanent cycle {g[0]}.{g[1]}.{g[2]}",
+                    )
+                    changed = True
+                elif old.status == "dies":
+                    out[tgt] = Verdict(
+                        "contradiction",
+                        f"L/{old.rule}",
+                        f"h{i} times a permanent cycle, yet {old.rule} kills it: {old.detail}",
+                    )
+
+
+def apply_tau(ext: Ext, out: dict[Elt, Verdict]) -> None:
+    """Rule tau: d_r is linear over tau, so tau times a permanent cycle is a permanent cycle."""
+    for (g, j), v in list(out.items()):
+        if v.status != "survives":
+            continue
+        k = j + 1
+        while (g, k) in ext.index:
+            old = out.get((g, k))
+            if old is None or old.status == "open":
+                out[g, k] = Verdict(
+                    "survives", "tau", f"tau^{k - j} times a permanent cycle"
+                )
+            k += 1
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--cofibre", type=Path, required=True)
+    ap.add_argument("--max-stem", type=int, default=112)
+    # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
+    # B2 would then draw conclusions from an absence that is only the cut.
+    ap.add_argument("--max-filtration", type=int, default=10**6)
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+
+    ext = read_ext(TABLE, args.max_stem, args.max_filtration)
+    co = read_cofibre(args.cofibre, args.max_stem)
+    maps = read_maps(args.cofibre, ext, co, args.max_stem)
+    verdicts = transport(ext, co, maps, args.max_stem)
+
+    counts: dict[str, int] = defaultdict(int)
+    by_rule: dict[str, int] = defaultdict(int)
+    for v in verdicts.values():
+        counts[v.status] += 1
+        by_rule[f"{v.status}:{v.rule}"] += 1
+    per_stem: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for (g, _), v in verdicts.items():
+        per_stem[g[0]][v.status] += 1
+    summary = {
+        "verdicts": dict(counts),
+        "by_rule": dict(sorted(by_rule.items())),
+        "per_stem": {
+            str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
+        },
+    }
+    print(
+        json.dumps(
+            {k: v for k, v in summary.items() if k != "per_stem"}, indent=1
+        )
+    )
+
+    if args.out:
+        args.out.mkdir(parents=True, exist_ok=True)
+        with (args.out / "ledger.csv").open("w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(LEDGER_COLUMNS)
+            for (g, j), v in sorted(verdicts.items()):
+                w.writerow([g[0], g[1], g[2], j, v.status, v.rule, v.detail])
+        (args.out / "summary.json").write_text(
+            json.dumps(summary, indent=1) + "\n"
+        )
+        print(f"written {args.out / 'ledger.csv'} and summary.json")
+
+
+if __name__ == "__main__":
+    main()
