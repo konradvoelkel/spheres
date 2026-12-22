@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
 import { atTauOne, classesOverC, extChart, extName, inWeight, nameOf, twoLength } from "../lib/ext.mjs";
 
@@ -116,4 +117,29 @@ test("the chart has a circle for every class but the end of the h₀-tower and t
         .sort(),
     );
   }
+});
+
+test("the cost of the program: rows in order, never cheaper with a longer range, and a curve for each run", () => {
+  const { columns, rows } = load("cmot-timing");
+  assert.ok(rows.every((r) => r.length === columns.length && r[1] >= r[0] + Math.floor((r[0] + 3) / 2)));
+  assert.equal(rows.at(-1)[0], 100);
+  for (let i = 1; i < rows.length; i++)
+    for (let j = 0; j < columns.length; j++) if (rows[i][j] !== null) assert.ok(rows[i][j] >= rows[i - 1][j], `${columns[j]} ${i}`);
+  const svg = curves({
+    xs: [2, 50, 100],
+    series: [
+      { name: "a", cls: "c1", ys: [1, 10, 100] },
+      { name: "b", cls: "c2", ys: [1, 5, null] },
+    ],
+    ticks: [
+      [1, "1"],
+      [100, "100"],
+    ],
+    log: true,
+    tip: (i) => `point ${i}`,
+    label: "two curves",
+  });
+  assert.equal(svg.match(/class="line/g).length, 2);
+  assert.equal(svg.match(/<title>/g).length, 3);
+  assert.doesNotMatch(svg, /NaN|undefined/);
 });

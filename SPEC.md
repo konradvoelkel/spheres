@@ -2721,7 +2721,7 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
 - **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
   bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The program has its own section
-  on `/tools/` (`#our-program`, with the reasons for its speed); the general method is on `/ext/` (`#method`) (Konrad, 2026-12-22). The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
+  on `/tools/` (`#our-program`, with the reasons for its speed and its measured cost, `data/ext/cmot-timing.json`); the general method is on `/ext/` (`#method`) (Konrad, 2026-12-22). The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. The two charts
   (Konrad, 2026-12-22) are drawn from the large table up to stem 95, in three parts, and link each class to its line below; the text says
   everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to
