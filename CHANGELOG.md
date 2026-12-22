@@ -6,7 +6,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 ## Unreleased
 
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
-  $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas.
+  $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas. The atlas has a public fork,
+  [konradvoelkel/sseq](https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu), with a program that resolves over the
+  $\mathbb{C}$-motivic Steenrod algebra on a GPU.
 
 ## 2026-12-22 — v0.9.0: the Ext pages, new values, more careful labels
 
