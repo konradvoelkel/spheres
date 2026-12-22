@@ -9,7 +9,9 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A push to main does not stop the run before it: pushes in a row left main without a finished run from 2026-12-20 on.
+  # Of the runs that wait, GitHub keeps the newest.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   data-and-site:
@@ -64,8 +66,9 @@ jobs:
 
   lean:
     runs-on: ubuntu-24.04
-    # a new TauCeti pin builds TauCeti from source once (cache miss); later runs restore it
-    timeout-minutes: 60
+    # A new TauCeti pin builds TauCeti from source once (cache miss); later runs restore it. That build took 57 minutes on
+    # 2026-12-21, and at a limit of 60 no run finished, so none saved its cache.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,7 +77,9 @@ jobs:
       # decide which TauCeti modules get built; a new import restores the last build of the same
       # pins and builds only the new modules. mathlib and its dependencies come from
       # `lake exe cache get` below. TauCeti's own olean fetcher is not used (SPEC §5.4).
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Saved right after the build (below), not at the end of the job, so that a later failure does not lose it.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: tauceti
         with:
           path: lean/.lake/packages/TauCeti
           key: lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/AtlasOfSpheres/TauCeti.lean', 'lean/AtlasOfSpheres/Companions.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/Equivariant.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/RepSphereSmash.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantSmash.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantHomotopy.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantSuspension.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantStable.lean', 'lean/AtlasOfSpheres/Theory/Motivic/SmoothNisnevich.lean', 'lean/AtlasOfSpheres/Theory/Motivic/MotivicSpace.lean') }}
@@ -89,6 +94,11 @@ jobs:
           lint: false
           use-mathlib-cache: true
           use-github-cache: false
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.tauceti.outputs.cache-hit != 'true'
+        with:
+          path: lean/.lake/packages/TauCeti
+          key: ${{ steps.tauceti.outputs.cache-primary-key }}
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           version: "0.13.9"

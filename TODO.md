@@ -37,8 +37,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] `/open/` for language models (`research/open-problems-review-2026-12-22.md` §3, items 5–7): a Markdown twin linked
   from the page and `llms.txt`; `/open/classical-unstable/` (1.15 MB) split by sphere or stem range; titles of
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
-- [ ] Working notes in public text (task and decision numbers, "Entered on Konrad's word", file hashes, dpi, unlinked item ids): out of the
-  data's notes or rephrased, and a build check.
+- [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
+  rephrased, and into the pattern of `tests/test_public_notes.py`.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
   classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and

@@ -182,7 +182,16 @@ export const descText = (s) =>
         ? [...x].map((ch) => t[ch] || ch).join("")
         : `${op}(${x})`;
     })
+    // an index of one character without braces: G_2, S^2
+    .replace(/([_^])([0-9A-Za-z*])(?![0-9A-Za-z])/g, (m, op, x) => (op === "_" ? SUB : SUP)[x] ?? m)
     .replace(/[{}]/g, "");
+/** The scripts descText leaves (π^(C₂)₁₅,₁₂, S^(n+σ), K_M), written with <sup> and <sub>: for escaped text in a heading,
+ *  where there is room for them. */
+export const scriptsHtml = (s) =>
+  s.replace(/([_^])(?:\(((?:[^()]|\([^()]*\))*)\)|([0-9A-Za-z*∞∧]))/g, (m, op, group, one) => {
+    const t = op === "_" ? "sub" : "sup";
+    return `<${t}>${group ?? one}</${t}>`;
+  });
 /** Plain <sub>/<sup> in a page's HTML (π<sub>17</sub>(S<sup>10</sup>) on the group pages) with TeX's _ and ^ before them in
  *  hidden <u class="tx"> (style.css), as plainmath.mjs writes its formulas: extracted text reads π_{17}(S^{10}), not
  *  "π17(S10)" (SEO audit 2026-12-07). A script that already starts with such a mark is left alone. */

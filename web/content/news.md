@@ -18,6 +18,14 @@ What v1.0.0 will contain, counted on this build:
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
+## v0.9.0 — 22 December 2026, a preview
+
+[How the groups are computed](/ext/): the atlas now shows the first step behind the stable groups at the prime 2, the $E_2$ page of the Adams spectral sequence, [classical](/ext/classical/) and [over $\mathbb{C}$](/ext/motivic-c/), with a chart, the name of nearly every class, and how large each stem can be at most. The pages of the [stable stems](/classical-stable/) up to 54 link to their classes. Differentials and extensions are still missing.
+
+New values: the [exceptional groups](/exceptional/) now have $E_6$ integrally in degrees 10 to 22, $\pi_{25}(G_2)\cong\mathbb{Z}/224\oplus\mathbb{Z}/2$, and $F_4$, $E_6$, $E_7$ and $E_8$ at the large primes, after Mimura and Toda; $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ have $\pi_{26}$. In the [motivic unstable atlas](/motivic-unstable/), two preprints of December 2026 settle Morel's question on the degree-one Hurewicz map, and a third describes $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ for $i\geq3$ outside characteristic 2. Pages that cite the third say that its proofs were not checked here.
+
+The site is more careful about what it claims. A value that no source states, but that the atlas concludes from several, now says so; groups known only in part are no longer counted as known; and the [open problems](/open/) were compared with the literature up to December 2026.
+
 ## v0.8.0 — 20 December 2026, a preview
 
 In [Lean](/lean/), 157 statements are proved (130 in v0.7.0), among them $\pi_5(S^3)\neq 0$, which closes the second stem $\pi_{n+2}(S^n)$, and

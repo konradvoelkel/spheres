@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-22 — v0.9.0: the Ext pages, new values, more careful labels
+
+- Announced on [`/news/`](https://spheres.konradvoelkel.com/news/); what it contains is in the entries from here to `v0.8.0`. The statements proved in
+  Lean are the 157 of `v0.8.0`.
+- Headings write their indices ($\pi^{C_2}_{15,12}$, no longer "π^(C₂)₁₅,₁₂"), page titles use Unicode where it has the sign. The public notes no longer
+  say at which resolution a page was read or on whose word an entry was made (112 texts; `docs/VERIFICATION.md` has the record).
+- CI: the Lean job may take 120 minutes and saves the TauCeti build right after building it; a push to `main` no longer stops the run
+  before it.
+
 ## 2026-12-22 — The Ext pages
 
 - [`/ext/`](https://spheres.konradvoelkel.com/ext/), "How the groups are computed": the $E_2$ page of the Adams spectral sequence at 2 up to

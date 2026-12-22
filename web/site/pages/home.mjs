@@ -125,7 +125,7 @@ page("/", {
     (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
     ".</p>\n" +
     "<h2>The atlases</h2>\n" +
-    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂ and F₄.</p>\n' +
+    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈.</p>\n' +
     `${CONCEPT_MAP}\n` +
     '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])

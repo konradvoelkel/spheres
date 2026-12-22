@@ -2575,12 +2575,12 @@ references:
     volume: '4'
     pages: 301–326
     note: >-
-      Read in the journal version (J. Math. Kyoto Univ. 4-2 (1965), received November 11, 1964), on the 300 dpi page
-      images of a scan supplied by Konrad. Theorems A and B (pp. 301–303) give the 2-primary components
-      $\pi^n_{n+21}$ and $\pi^n_{n+22}$ for all $n$ with generators, and the stable $(G_{21}:2)$, $(G_{22}:2)$; §§7–8
-      (pp. 303–324) compute them; the Appendix (pp. 325–326) quotes the odd components from Toda's "On iterated
-      suspensions" (then to appear) and tabulates the integral groups $\pi_{n+21}(S^n)$, $\pi_{n+22}(S^n)$. Notation:
-      $n$ for $\mathbb{Z}/n$, $\infty$ for $\mathbb{Z}$, $(2)^k$ for $(\mathbb{Z}/2)^k$.
+      Read in the journal version (J. Math. Kyoto Univ. 4-2 (1965), received November 11, 1964), on the page images of
+      a scan supplied by Konrad. Theorems A and B (pp. 301–303) give the 2-primary components $\pi^n_{n+21}$ and
+      $\pi^n_{n+22}$ for all $n$ with generators, and the stable $(G_{21}:2)$, $(G_{22}:2)$; §§7–8 (pp. 303–324)
+      compute them; the Appendix (pp. 325–326) quotes the odd components from Toda's "On iterated suspensions" (then
+      to appear) and tabulates the integral groups $\pi_{n+21}(S^n)$, $\pi_{n+22}(S^n)$. Notation: $n$ for
+      $\mathbb{Z}/n$, $\infty$ for $\mathbb{Z}$, $(2)^k$ for $(\mathbb{Z}/2)^k$.
   - id: MimuraMoriOda1975
     type: article
     authors: [Mamoru Mimura, Masamitsu Mori, Nobuyuki Oda]
@@ -2590,12 +2590,12 @@ references:
     volume: '29'
     pages: 1–42
     note: >-
-      Read in the journal version (Mem. Fac. Sci. Kyushu Univ. Ser. A 29, No. 1 (1975), received June 13, 1974), on the
-      300 dpi page images of a scan supplied by Konrad (the scan has no text layer). Theorem 1.1 (pp. 2–5) gives the
-      2-components $\pi^n_{n+23}$ and $\pi^n_{n+24}$ of $\pi_{n+k}(S^n)$ for all $n$ with generators, Theorem 1.2
-      (p. 5) the stable 2-components ${}_2\pi^S_{23}$ and ${}_2\pi^S_{24}$; §§2–6 (pp. 5–42) construct the generators
-      and prove both. A footnote on p. 1 says the work was announced in Mimura–Mori–Oda (Proc. Japan Acad. 1974).
-      Odd components are not treated.
+      Read in the journal version (Mem. Fac. Sci. Kyushu Univ. Ser. A 29, No. 1 (1975), received June 13, 1974), on
+      the page images of a scan supplied by Konrad (the scan has no text layer). Theorem 1.1 (pp. 2–5) gives the
+      2-components $\pi^n_{n+23}$ and $\pi^n_{n+24}$ of $\pi_{n+k}(S^n)$ for all $n$ with generators, Theorem 1.2 (p.
+      5) the stable 2-components ${}_2\pi^S_{23}$ and ${}_2\pi^S_{24}$; §§2–6 (pp. 5–42) construct the generators and
+      prove both. A footnote on p. 1 says the work was announced in Mimura–Mori–Oda (Proc. Japan Acad. 1974). Odd
+      components are not treated.
   - id: Oda1979
     type: article
     authors:
@@ -4022,11 +4022,11 @@ references:
     volume: '43'
     pages: 132–146
     note: >-
-      Read on an OCR copy (tesseract, 300 dpi) of a scan without text layer from Ranicki's archive; the crucial places
-      on the page images. Computes $\pi_i(R_n)$, $R_n$ the rotation group of $S^n$, for $i\leq5$ from the fibrations
-      $R_{n-1}\to R_n\to S^n$, with Freudenthal's, Hopf's and Pontrjagin's results on spheres as input, and proves that two
-      vector fields over $S^n$, $n\equiv1\bmod4$, are somewhere dependent. Its input $\pi_5(S^3)=0$ (p. 144) is wrong
-      (erratum `pontryagin_pi_5_s_3_zero`).
+      Read on an OCR copy (tesseract) of a scan without text layer from Ranicki's archive; the crucial places on the
+      page images. Computes $\pi_i(R_n)$, $R_n$ the rotation group of $S^n$, for $i\leq5$ from the fibrations
+      $R_{n-1}\to R_n\to S^n$, with Freudenthal's, Hopf's and Pontrjagin's results on spheres as input, and proves
+      that two vector fields over $S^n$, $n\equiv1\bmod4$, are somewhere dependent. Its input $\pi_5(S^3)=0$ (p. 144)
+      is wrong (erratum `pontryagin_pi_5_s_3_zero`).
   - id: Whitehead1946Products
     type: article
     authors: [George W. Whitehead]
@@ -4036,10 +4036,10 @@ references:
     volume: '47'
     pages: 460–475
     note: >-
-      Read on an OCR copy (tesseract, 300 dpi) of a scan without text layer from Ranicki's archive; the Appendix on the
-      page image. Whitehead products and their suspension ($E[\alpha,\beta]=0$, Theorem 3.11); Hopf invariant one is
-      equivalent to $[\iota,\iota]=0$ (Theorem 3.12). Its Appendix, example 2 (p. 474) uses $\pi_5(S^3)=0$, which is wrong
-      (erratum `pontryagin_pi_5_s_3_zero`).
+      Read on an OCR copy (tesseract) of a scan without text layer from Ranicki's archive; the Appendix on the page
+      image. Whitehead products and their suspension ($E[\alpha,\beta]=0$, Theorem 3.11); Hopf invariant one is
+      equivalent to $[\iota,\iota]=0$ (Theorem 3.12). Its Appendix, example 2 (p. 474) uses $\pi_5(S^3)=0$, which is
+      wrong (erratum `pontryagin_pi_5_s_3_zero`).
   - id: May1964Thesis
     type: thesis
     authors:
@@ -5242,9 +5242,9 @@ rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Read on the 300 dpi page image of p. 407 of the journal version (scan supplied by Konrad). The atlas's own check:
-        every integral cell $\pi_i(S^3)$, $i>3$, of the atlas after the lane-A packages has only cyclic odd-primary
-        summands of prime order.
+        Read on the page image of p. 407 of the journal version (scan supplied by Konrad). The atlas's own check: every
+        integral cell $\pi_i(S^3)$, $i>3$, of the atlas after the lane-A packages has only cyclic odd-primary summands
+        of prime order.
     added: '2026-12-04'
     exponent: {prime: odd, power: 1}
   - id: hopf_splitting_s4_s8
@@ -5975,11 +5975,12 @@ map_rules:
       by: claude-fable-5-2
       date: '2026-12-16'
       note: >-
-        The cited pages read on the page images on 2026-12-16, Crabb's (4.6) and Isaksen–Wang–Xu's Lemma 7.137 and Table 24 in the text layer;
-        Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by Claude. A second Claude session checked the criterion, the cases $w=6,7$, the
-        relations on the bottom cell, and $w=14,19$ given their inputs. Without a second reader are $\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the list of
-        generators up to $w=30$, Crabb's page, and two Ext computations by a program of Claude's ($h_1^2h_4^2=0$, $c_1^2\neq0$). Entered on
-        Konrad's word (2026-12-16).
+        The cited pages read on the page images on 2026-12-16, Crabb's (4.6) and Isaksen–Wang–Xu's Lemma 7.137 and Table
+        24 in the text layer; Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by
+        Claude. A second Claude session checked the criterion, the cases $w=6,7$, the relations on the bottom cell, and
+        $w=14,19$ given their inputs. Without a second reader are $\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the list
+        of generators up to $w=30$, Crabb's page, and two Ext computations by a program of Claude's ($h_1^2h_4^2=0$,
+        $c_1^2\neq0$).
     added: '2026-12-16'
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -9430,7 +9431,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-22'
       note: >-
-        Theorem C read on the page image of p. 3 (120 dpi) and in the text layer. The proofs (§§7–8) were not read; single-author preprint whose methods section names ChatGPT for arguments and drafting.
+        Theorem C read on the page image of p. 3 and in the text layer. The proofs (§§7–8) were not read; single-author preprint whose methods section names ChatGPT for arguments and drafting.
     added: '2026-12-22'
   - id: pi2_sl2_contraction_3
     atlas: motivic_unstable
@@ -9882,7 +9883,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-08'
       note: >-
-        Theorem 5.5 (p. 57) and Remark 2.2 (p. 5) of arXiv 1604.00365v2 read on the rendered pages (100 dpi). Perfect is the
+        Theorem 5.5 (p. 57) and Remark 2.2 (p. 5) of arXiv 1604.00365v2 read on the rendered pages. Perfect is the
         atlas's narrowing.
     added: '2026-12-08'
     localization: {kind: inversion, at: char}
@@ -10062,12 +10063,12 @@ families:
       by: claude-opus-5-5
       date: '2026-12-08'
       note: >-
-        Theorem 5.3.3 with its proof (p. 57), Lemma 5.3.6 and Corollary 5.3.7 with its proof (p. 58) and Corollary 4.3.10
-        (p. 45) read on the page images (100 dpi) of arXiv 1909.05185v3; the introduction and (5.2) as read for the note
-        `beyond_rational_motivic_spheres` (2026-12-05). The paper's $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$. The
-        restriction to the contraction index $b=0$ and to sections over the base is the atlas's: the contracted sheaves
-        would need the contraction of the motivic cohomology sheaves, not read at a locator here. The paper allows any
-        field that is not formally real; the atlas's base is perfect, which only narrows it.
+        Theorem 5.3.3 with its proof (p. 57), Lemma 5.3.6 and Corollary 5.3.7 with its proof (p. 58) and Corollary
+        4.3.10 (p. 45) read on the page images of arXiv 1909.05185v3; the introduction and (5.2) as read for the note
+        `beyond_rational_motivic_spheres` (2026-12-05). The paper's $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$.
+        The restriction to the contraction index $b=0$ and to sections over the base is the atlas's: the contracted
+        sheaves would need the contraction of the motivic cohomology sheaves, not read at a locator here. The paper
+        allows any field that is not formally real; the atlas's base is perfect, which only narrows it.
     added: '2026-12-08'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: classical_degree
@@ -10363,8 +10364,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        read on the page image (250 dpi); Brunerie's Corollary 6.3.3 (p. 125), Theorem 1 (p. 1) and Proposition 4.1.2
-        (p. 90) read on the page images of arXiv 1606.05916v1 (claude-opus-5-5, 2026-12-05)
+        read on the page image; Brunerie's Corollary 6.3.3 (p. 125), Theorem 1 (p. 1) and Proposition 4.1.2 (p. 90) read
+        on the page images of arXiv 1606.05916v1 (claude-opus-5-5, 2026-12-05)
     added: '2026-12-04'
   - id: serre_stem_2
     atlas: classical_unstable
@@ -10388,7 +10389,7 @@ families:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: read on the page image (250 dpi)
+      note: read on the page image
     added: '2026-12-04'
   - id: serre_stem_3_stable
     atlas: classical_unstable
@@ -10412,7 +10413,7 @@ families:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: read on the page images (150 dpi)
+      note: read on the page images
     added: '2026-12-04'
   - id: serre_stem_4_stable
     atlas: classical_unstable
@@ -10436,7 +10437,7 @@ families:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: read on the page images (150 dpi)
+      note: read on the page images
     added: '2026-12-04'
   - id: toda_1968_3_primary_stable_rows_zero
     atlas: classical_unstable
@@ -10462,10 +10463,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
-        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+        Table read on a rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table gives
+        two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the Introduction
+        (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read
+        2026-12-06). The rows $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu
+        (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
   - id: toda_1968_3_primary_stable_rows_z3
@@ -10492,10 +10494,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
-        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+        Table read on a rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table gives
+        two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the Introduction
+        (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read
+        2026-12-06). The rows $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu
+        (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
   - id: toda_1968_3_primary_stem_35_row
@@ -10522,10 +10525,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
-        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+        Table read on a rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table gives
+        two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the Introduction
+        (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read
+        2026-12-06). The rows $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu
+        (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
   - id: toda_1968_3_primary_stem_39_row
@@ -10552,10 +10556,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
-        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+        Table read on a rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table gives
+        two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the Introduction
+        (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read
+        2026-12-06). The rows $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu
+        (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
   - id: mahowald_image_of_j_nonvanishing
@@ -11769,11 +11774,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=4j-1$ and the step from an element of order $3$ to a subgroup
-        $\mathbb{Z}/3$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
-        the built bundle): every proved integral or 3-local value on the family's 594 cells in the window has a summand
-        of order divisible by 3 (342 comparisons, no disagreement).
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=4j-1$ and the step from an element of order $3$ to a subgroup $\mathbb{Z}/3$
+        are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
+        bundle): every proved integral or 3-local value on the family's 594 cells in the window has a summand of order
+        divisible by 3 (342 comparisons, no disagreement).
     added: '2026-12-07'
   - id: toda_1960_alpha_p5
     atlas: classical_unstable
@@ -11806,11 +11811,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=8j-1$ and the step from an element of order $5$ to a subgroup
-        $\mathbb{Z}/5$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
-        the built bundle): every proved integral or 5-local value on the family's 297 cells in the window has a summand
-        of order divisible by 5 (127 comparisons, no disagreement).
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=8j-1$ and the step from an element of order $5$ to a subgroup $\mathbb{Z}/5$
+        are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
+        bundle): every proved integral or 5-local value on the family's 297 cells in the window has a summand of order
+        divisible by 5 (127 comparisons, no disagreement).
     added: '2026-12-07'
   - id: toda_1960_alpha_p7
     atlas: classical_unstable
@@ -11843,11 +11848,11 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=12j-1$ and the step from an element of order $7$ to a subgroup
-        $\mathbb{Z}/7$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
-        the built bundle): every proved integral or 7-local value on the family's 198 cells in the window has a summand
-        of order divisible by 7 (74 comparisons, no disagreement).
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=12j-1$ and the step from an element of order $7$ to a subgroup $\mathbb{Z}/7$
+        are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of the built
+        bundle): every proved integral or 7-local value on the family's 198 cells in the window has a summand of order
+        divisible by 7 (74 comparisons, no disagreement).
     added: '2026-12-07'
   - id: toda_1960_alpha_p11
     atlas: classical_unstable
@@ -11880,8 +11885,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=20j-1$ and the step from an element of order $11$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=20j-1$ and the step from an element of order $11$ to a subgroup
         $\mathbb{Z}/11$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 11-local value on the family's 99 cells in the window has a summand
         of order divisible by 11 (51 comparisons, no disagreement).
@@ -11917,8 +11922,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=24j-1$ and the step from an element of order $13$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=24j-1$ and the step from an element of order $13$ to a subgroup
         $\mathbb{Z}/13$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 13-local value on the family's 99 cells in the window has a summand
         of order divisible by 13 (23 comparisons, no disagreement).
@@ -11954,8 +11959,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=32j-1$ and the step from an element of order $17$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=32j-1$ and the step from an element of order $17$ to a subgroup
         $\mathbb{Z}/17$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 17-local value on the family's 66 cells in the window has a summand
         of order divisible by 17 (19 comparisons, no disagreement).
@@ -11991,8 +11996,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=36j-1$ and the step from an element of order $19$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=36j-1$ and the step from an element of order $19$ to a subgroup
         $\mathbb{Z}/19$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): every proved integral or 19-local value on the family's 66 cells in the window has a summand
         of order divisible by 19 (17 comparisons, no disagreement).
@@ -12028,8 +12033,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=44j-1$ and the step from an element of order $23$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=44j-1$ and the step from an element of order $23$ to a subgroup
         $\mathbb{Z}/23$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 23-local value lies on the family's 33 cells in the window, so nothing
         to compare.
@@ -12065,8 +12070,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=56j-1$ and the step from an element of order $29$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=56j-1$ and the step from an element of order $29$ to a subgroup
         $\mathbb{Z}/29$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 29-local value lies on the family's 33 cells in the window, so nothing
         to compare.
@@ -12102,8 +12107,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=60j-1$ and the step from an element of order $31$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=60j-1$ and the step from an element of order $31$ to a subgroup
         $\mathbb{Z}/31$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 31-local value lies on the family's 33 cells in the window, so nothing
         to compare.
@@ -12139,8 +12144,8 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
-        re-read 2026-12-07). The stems $k=72j-1$ and the step from an element of order $37$ to a subgroup
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103
+        (re-read 2026-12-07). The stems $k=72j-1$ and the step from an element of order $37$ to a subgroup
         $\mathbb{Z}/37$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
         the built bundle): no proved integral or 37-local value lies on the family's 33 cells in the window, so nothing
         to compare.
@@ -12180,7 +12185,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Read on the page images of the preliminary report, pp. 24–25 (140 dpi). The stems $20+192j$, the case $j=0$ (where
+        Read on the page images of the preliminary report, pp. 24–25. The stems $20+192j$, the case $j=0$ (where
         $\pi^s_{20}=\mathbb{Z}/24$ contains $\mathbb{Z}/8$) and the step from "order 8" to the bound "contains
         $\mathbb{Z}/8$" are the atlas's. The report sketches its proofs.
     added: '2026-12-07'
@@ -12220,7 +12225,7 @@ families:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-07'
-      note: "Read on the page image of the scan, p. 61 (170 dpi). The translation is the atlas's: $\\pi^{C_2}_{s,w}$ is $\\{S^{a+b\\sigma};S^{c+d\\sigma}\\}_{C_2}$ with $(a+b)-(c+d)=s$ and $a-c=s-w$, so the condition of the Corollary is $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\\mathbb{Q}$ is $0$."
+      note: "Read on the page image of the scan, p. 61. The translation is the atlas's: $\\pi^{C_2}_{s,w}$ is $\\{S^{a+b\\sigma};S^{c+d\\sigma}\\}_{C_2}$ with $(a+b)-(c+d)=s$ and $a-c=s-w$, so the condition of the Corollary is $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\\mathbb{Q}$ is $0$."
     added: '2026-12-07'
     localization:
       kind: rationalization
@@ -12438,11 +12443,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_nu2_c
@@ -12476,11 +12480,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_nu3_c
@@ -12514,11 +12517,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_eta2_eta4_c
@@ -12554,11 +12556,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_sigmabar_c
@@ -12592,11 +12593,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: andrews_w1_periodic_sigmabar_nu_c
@@ -12630,11 +12630,10 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
-        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
-        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
-        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
-        AMS 2018) was not read; its numbering may differ.
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8) of the 2014 preprint (Konrad's local
+        copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition 3.3 on pp. 5 and 7, the
+        proof of Theorem 3.12 on p. 10. The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$,
+        $\sigma\in\pi_{7,4}$). The published version (Proc. AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: ormsby_padic_stem_minus_two
@@ -13215,8 +13214,8 @@ families:
       date: '2026-12-07'
       note: >-
         Theorem 7.2.2(2), (3) and the proof read on the rendered pp. 70–71 of v3 (2026-12-07, claude-opus; again on
-        2026-12-21, claude-opus-5-5, at 130 dpi). Combining (2) with (3), the range of $d$ and $r$ (that of
-        `abh_first_stem_s3`) and the undetermined subsheaf are the atlas's.
+        2026-12-21, claude-opus-5-5). Combining (2) with (3), the range of $d$ and $r$ (that of `abh_first_stem_s3`) and
+        the undetermined subsheaf are the atlas's.
     added: '2026-12-21'
 
 # ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Dissent
@@ -13956,9 +13955,9 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Values read off the rendered page (450 dpi). Araki–Iriye read on the page images for the cells $(7,7)$ and $(8,8)$
-        only (Theorems 14.18 iv) and 15.26 iv), 2026-12-05): both agree; Bredon's announcement read there too. Iriye's
-        Part II read on the page images (2026-12-06): every cell of stems 9–11 agrees with Theorems 1.9 i)–vi), 2.2 i)–vi)
+        Values read off the rendered page. Araki–Iriye read on the page images for the cells $(7,7)$ and $(8,8)$ only
+        (Theorems 14.18 iv) and 15.26 iv), 2026-12-05): both agree; Bredon's announcement read there too. Iriye's Part
+        II read on the page images (2026-12-06): every cell of stems 9–11 agrees with Theorems 1.9 i)–vi), 2.2 i)–vi)
         and 3.16 i)–vii), every cell with $-1\leq s-w\leq w$ with Table 1 (p. 742), and every cell with $w<s-w$ with
         $\lambda$ of Table 2 (p. 743) plus $\pi^s_{s-w}$.
     added: '2026-12-04'
@@ -14047,7 +14046,7 @@ tables:
     techniques:
       - {id: motivic_adams_spectral_sequence, role: primary}
     citations:
-      - {ref: DuggerIsaksen2010, locator: 'Appendix A, the chart of the E2-term (v1, p. 30)', note: 'values transcribed from the stems 0–10 of the chart, rendered at 300 dpi'}
+      - {ref: DuggerIsaksen2010, locator: 'Appendix A, the chart of the E2-term (v1, p. 30)', note: 'values transcribed from the stems 0–10 of the chart'}
       - {ref: DuggerIsaksen2010, locator: '§4 and §4.1 (v1, pp. 9–10)', note: 'black dots copies of F2[τ], red dots copies of F2[τ]/τ, small numbers the weights of generators; h0, h1, h2 lines; h0²h2 = τh1³; blue lines h0-multiplications onto τ times a generator'}
       - {ref: DuggerIsaksen2010, locator: '§6, first display (v1, p. 17)', note: '"Through the 18-stem these are the only non-zero differentials": d2(h4), d3(h0h4), d3(h0²h4), d2(e0), d2(f0), d2(h1e0)'}
       - {ref: DuggerIsaksen2010, locator: 'Corollary 7.15 (v1, p. 24)', note: 'strong convergence to the bigraded homotopy groups of the H-nilpotent completion of S'}
@@ -14116,7 +14115,7 @@ tables:
       - {id: motivic_adams_spectral_sequence, role: primary}
       - {id: rho_bockstein_spectral_sequence, role: primary}
     citations:
-      - {ref: DuggerIsaksen2017MW, locator: 'Figure 4 (v1, p. 31)', note: 'the diagrams of Π0–Π3, read on the page rendered at 600 dpi'}
+      - {ref: DuggerIsaksen2017MW, locator: 'Figure 4 (v1, p. 31)', note: 'the diagrams of Π0–Π3, read on the rendered page'}
       - {ref: DuggerIsaksen2017MW, locator: '§10, key to Figure 4 (v1, p. 26)', note: 'open circle Z_2, solid dot Z/2, circled n Z/n; blue η to the right, red ρ to the left; arrows infinitely many multiplications; one topological stem per column'}
       - {ref: DuggerIsaksen2017MW, locator: '§1 and §1.7 (v1, pp. 1–4)', note: 'Π0 = Z_2[ρ,η]/(η²ρ + 2η, ρ²η + 2ρ), η in (1,1), ρ in (−1,−1); Π_k = ⊕ π̂_{n+k,n}; π̂ the homotopy of the HF_2-completion'}
       - {ref: DuggerIsaksen2017MW, locator: '§8.2 (v1, p. 19)', note: 'Π0: a copy of Z_2 in each stem except 0, two in stem 0 (generated by 1 and ρη)'}
@@ -14131,8 +14130,8 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Every cell read off Figure 4 (rendered at 600 dpi) with the key on p. 26; the cells $\hat\pi_{3,0}$ and
-        $\hat\pi_{7,4}$ are also stated in words in §8.7, and $\Pi_0$ in §1 and §8.2. All 18 agree with the 2-parts of Araki–Iriye's
+        Every cell read off Figure 4 with the key on p. 26; the cells $\hat\pi_{3,0}$ and $\hat\pi_{7,4}$ are also
+        stated in words in §8.7, and $\Pi_0$ in §1 and §8.2. All 18 agree with the 2-parts of Araki–Iriye's
         $C_2$-equivariant groups the atlas has, which `bgi_iso` identifies with these in its range; at the cells left
         out, Figure 4 agrees with the 2-parts of the atlas's integral values over $\mathbb{R}$.
     added: '2026-12-04'
@@ -14331,8 +14330,7 @@ tables:
       date: '2026-12-04'
       note: >-
         Values of the 2-completed sphere, not integral groups. The charts were read from the PDF's vector data and the
-        rendered pages (300 dpi); the group structure is the atlas's reading (sketch), checked against Araki–Iriye in
-        stems ≤ 11.
+        rendered pages; the group structure is the atlas's reading (sketch), checked against Araki–Iriye in stems ≤ 11.
     added: '2026-12-04'
     cells:
       - {source: {s: 12, w: 13}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight -1, stem 12'}
@@ -14412,9 +14410,9 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Values read off the rendered page (600 dpi). Araki–Iriye's Part I not read for these cells; Iriye's Part II read
-        on the page images (2026-12-06): every cell of stems 9–11 agrees with the families of Theorems 1.9, 2.2 and 3.16
-        at the $n$ that gives it, and every cell with $s-w<-1$ or $w<s-w$, stems 0–11, with $\lambda$ of Table 2 plus
+        Values read off the rendered page. Araki–Iriye's Part I not read for these cells; Iriye's Part II read on the
+        page images (2026-12-06): every cell of stems 9–11 agrees with the families of Theorems 1.9, 2.2 and 3.16 at the
+        $n$ that gives it, and every cell with $s-w<-1$ or $w<s-w$, stems 0–11, with $\lambda$ of Table 2 plus
         $\pi^s_{s-w}$.
     added: '2026-12-04'
     cells:
@@ -14500,11 +14498,11 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-06'
       note: >-
-        Iriye's Tables 1 and 2 read on the page images of the journal scan at 300 dpi, the introduction at 150 dpi
-        (2026-12-06; Table 2 again for the cells $(12,15)$, $(13,15)$, $(13,16)$ when the window grew to $w\leq16$). The six
-        cells from Table 2 combine it with Proposition 4.8 of Part I (read 2026-12-05); that step,
-        and the residues of $q$ it needs, are the atlas's. Dugger–Isaksen's columns 12 and 13 were not compared cell by
-        cell (no copy at hand); see the errata `dugger_isaksen_table_1_12_6` and `dugger_isaksen_table_1_13_6`.
+        Iriye's Tables 1 and 2 read on the page images of the journal scan, the introduction (2026-12-06; Table 2 again
+        for the cells $(12,15)$, $(13,15)$, $(13,16)$ when the window grew to $w\leq16$). The six cells from Table 2
+        combine it with Proposition 4.8 of Part I (read 2026-12-05); that step, and the residues of $q$ it needs, are
+        the atlas's. Dugger–Isaksen's columns 12 and 13 were not compared cell by cell (no copy at hand); see the errata
+        `dugger_isaksen_table_1_12_6` and `dugger_isaksen_table_1_13_6`.
     added: '2026-12-06'
     cells:
       - {source: {s: 12, w: 13}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 12, column −1'}
@@ -15272,7 +15270,7 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        every group read on the 300 dpi page images of pp. 37–38; the 2- and odd-primary parts checked against §XVI (i) and Theorems 16.7, 16.8 and against the 2-primary table `mimura_toda_stem_20` (all 21 agree)
+        every group read on the page images of pp. 37–38; the 2- and odd-primary parts checked against §XVI (i) and Theorems 16.7, 16.8 and against the 2-primary table `mimura_toda_stem_20` (all 21 agree)
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/132\oplus\mathbb{Z}/2', plain: Z/132 + Z/2}}
@@ -15322,10 +15320,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        every group read on the 300 dpi page images of pp. 325–326 and compared with Theorems A, B (pp. 301–303):
-        all 45 2-parts agree except π_36(S^14) (Appendix 16+(2)^2, Theorem B and p. 321 Z/16+(Z/2)^3; entered from
-        Theorem B); odd parts for odd n agree with the quoted odd components; for even n checked by the atlas with
-        Serre's isomorphism against this table, Toda's tables and π_23(S^3) of Mimura–Toda (all agree)
+        every group read on the page images of pp. 325–326 and compared with Theorems A, B (pp. 301–303): all 45 2-parts
+        agree except π_36(S^14) (Appendix 16+(2)^2, Theorem B and p. 321 Z/16+(Z/2)^3; entered from Theorem B); odd
+        parts for odd n agree with the quoted odd components; for even n checked by the atlas with Serre's isomorphism
+        against this table, Toda's tables and π_23(S^3) of Mimura–Toda (all agree)
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
@@ -15398,10 +15396,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        every group read on the 300 dpi page images of pp. 2–5 (the number of cyclic summands also checked against
-        the number of generators listed); compared by script with the table mimura_mori_oda_stems_23_24 (from Yang et
-        al.): all 49 agree; the stable cells agree with Theorem 1.2 and with the 2-parts of Isaksen–Wang–Xu's
-        integral stems 23 and 24
+        every group read on the page images of pp. 2–5 (the number of cyclic summands also checked against the number of
+        generators listed); compared by script with the table mimura_mori_oda_stems_23_24 (from Yang et al.): all 49
+        agree; the stable cells agree with Theorem 1.2 and with the 2-parts of Isaksen–Wang–Xu's integral stems 23 and
+        24
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component (Theorem 1.1 (a)), not the integral group'}
@@ -16087,12 +16085,12 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22). The cells $(n,k)=(5,30)$ and
-        $(3,32)$ follow `Toda2003` table 5.6 (p. 60, re-read at 150 and 300 dpi, claude-opus-5-5, 2026-12-08).
+        $(3,32)$ follow `Toda2003` table 5.6 (p. 60, re-read, claude-opus-5-5, 2026-12-08).
     added: '2026-12-04'
     cells:
       - {target: {n: 3}, source: {i: 23}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
@@ -16294,10 +16292,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16395,10 +16393,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16461,10 +16459,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16513,10 +16511,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16559,10 +16557,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16609,10 +16607,10 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on 300 dpi renderings of pp. 236–240 of the
-        journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
-        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
-        (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
+        Theorem 11.1 and the definitions (11.3), (11.4), (11.6)–(11.9) read on renderings of pp. 236–240 of the journal
+        scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
+        generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables (k
+        ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
         against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
     added: '2026-12-04'
     cells:
@@ -16661,12 +16659,12 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
-        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90). The cells
-        $(n,k)=(3,40)$ and $(15,42)$ and the comparison with `Toda2003` table 5.6: read on 300 dpi renderings of
-        printed pp. 60–61 (claude-opus, 2026-12-07).
+        Table read on a rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table gives
+        two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the Introduction
+        (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read
+        2026-12-06). The rows $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu
+        (atlas, stems 20–90). The cells $(n,k)=(3,40)$ and $(15,42)$ and the comparison with `Toda2003` table 5.6: read
+        on renderings of printed pp. 60–61 (claude-opus, 2026-12-07).
     added: '2026-12-04'
     cells:
       - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
@@ -17126,13 +17124,14 @@ tables:
       by: claude-opus
       date: '2026-12-07'
       note: >-
-        Table 5.6 read on 300 dpi renderings of printed pp. 60–61 (PDF pp. 67–68), every cell, symbol positions measured
-        against the printed column header; notation (p. 2), the alpha families (4.3.4) and the mod-A convention (pp. 40,
-        43) and Theorems 5.3, 5.4 read on the rendered pages. Checks by the atlas: rows $k\le42$ of the same table agree
-        with the atlas's 3-primary values at 427 cells and, since 2026-12-08, at the two cells of the erratum
-        `toda_1965_1966_three_primary_stem_30_32` too (the atlas follows this table there); the stable groups agree with the 3-parts of the stable stems 43–55;
-        the table minus the alpha families agrees with Theorems 5.3 and 5.4 except at (9,45). An unrefereed
-        report. The cell (9,45) was added on 2026-12-15, after Theorem 5.3 and Proposition 5.1.
+        Table 5.6 read on renderings of printed pp. 60–61 (PDF pp. 67–68), every cell, symbol positions measured against
+        the printed column header; notation (p. 2), the alpha families (4.3.4) and the mod-A convention (pp. 40, 43) and
+        Theorems 5.3, 5.4 read on the rendered pages. Checks by the atlas: rows $k\le42$ of the same table agree with
+        the atlas's 3-primary values at 427 cells and, since 2026-12-08, at the two cells of the erratum
+        `toda_1965_1966_three_primary_stem_30_32` too (the atlas follows this table there); the stable groups agree with
+        the 3-parts of the stable stems 43–55; the table minus the alpha families agrees with Theorems 5.3 and 5.4
+        except at (9,45). An unrefereed report. The cell (9,45) was added on 2026-12-15, after Theorem 5.3 and
+        Proposition 5.1.
     added: '2026-12-07'
     cells:
       - {target: {n: 3}, source: {i: 46}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
@@ -17389,12 +17388,12 @@ tables:
       by: claude-opus
       date: '2026-12-07'
       note: >-
-        Table 6.5 read on 300 dpi renderings of printed pp. 73–74 (PDF pp. 80–81), every cell of the rows entered, symbol
+        Table 6.5 read on renderings of printed pp. 73–74 (PDF pp. 80–81), every cell of the rows entered, symbol
         positions measured against the printed column header (row 69, n = 23: a damaged dot, read as a dot since "="
         joins it to dots on both sides; Theorem 6.2 has a dot there too); (4.3.4), p. 43 and Theorems 6.1–6.3 read on
         the rendered pages. Checks by the atlas: the stable groups agree with the 3-parts of the stable stems; the table
-        agrees with the sums of the three parts of Theorems 6.1–6.3 except at six cells. An unrefereed report. On 2026-12-15
-        the six cells were added, each decided by Proposition 5.1 (p. 45), and the cell (9,56) taken out.
+        agrees with the sums of the three parts of Theorems 6.1–6.3 except at six cells. An unrefereed report. On
+        2026-12-15 the six cells were added, each decided by Proposition 5.1 (p. 45), and the cell (9,56) taken out.
     added: '2026-12-07'
     cells:
       - {target: {n: 3}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
@@ -17751,9 +17750,9 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-22'
       note: >-
-        Toda's Theorem 13.4, (13.6)$'$, Lemma 13.5 and Proposition 13.6 read on the page images of pp. 176–179 (PDF pp. 183–186, 110 dpi);
-        Mimura–Toda's §2 on the page image of p. 322. The $2$- and $3$-components are the atlas's cells, read earlier. The argument at $5$
-        and combining the components are the atlas's.
+        Toda's Theorem 13.4, (13.6)$'$, Lemma 13.5 and Proposition 13.6 read on the page images of pp. 176–179 (PDF pp.
+        183–186); Mimura–Toda's §2 on the page image of p. 322. The $2$- and $3$-components are the atlas's cells, read
+        earlier. The argument at $5$ and combining the components are the atlas's.
     added: '2026-12-22'
     cells:
       - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/224\oplus\mathbb{Z}/2', plain: 'Z/224 + Z/2'}}
@@ -17835,11 +17834,12 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Mimura–Toda's Table 1, Lemma 4.3, Table 4 and p. 330 read on the page images (PDF pp. 12–14, 130 dpi). Their Table 2 omits
-        $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum `mimura_toda_1970_table_2_g2_degree_25`), so Table 4 was checked in this range against
-        the factors of Table 1: at $5$ the factor $B(3,11)$ is the one of $G_2$, whose $5$-torsion below degree 23 Mimura (1967) finds
-        only in degree 18; at $7$ the $7$-torsion in degree 20 is $\alpha_1$ on $S^9$; at $11$ and $13$ the classes $\alpha_1$ on $S^3$
-        are killed in $B(3,23)$, respectively lie in degree 26. Combining the components is the atlas's step.
+        Mimura–Toda's Table 1, Lemma 4.3, Table 4 and p. 330 read on the page images (PDF pp. 12–14). Their Table 2
+        omits $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum `mimura_toda_1970_table_2_g2_degree_25`), so Table 4 was
+        checked in this range against the factors of Table 1: at $5$ the factor $B(3,11)$ is the one of $G_2$, whose
+        $5$-torsion below degree 23 Mimura (1967) finds only in degree 18; at $7$ the $7$-torsion in degree 20 is
+        $\alpha_1$ on $S^9$; at $11$ and $13$ the classes $\alpha_1$ on $S^3$ are killed in $B(3,23)$, respectively lie
+        in degree 26. Combining the components is the atlas's step.
     added: '2026-12-21'
     cells:
       - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
@@ -18128,7 +18128,7 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-17'
       note: >-
-        Every group read on 200 dpi page images. For $i\leq2n+3$ they agree with the general formulas (`su_2n` to `su_2n_plus_3_odd`).
+        Every group read on page images. For $i\leq2n+3$ they agree with the general formulas (`su_2n` to `su_2n_plus_3_odd`).
     added: '2026-12-17'
     cells:
       - {target: {n: 5}, source: {i: 14}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
@@ -18574,7 +18574,7 @@ tables:
       by: claude-sonnet-5-5
       date: '2026-12-17'
       note: >-
-        The three tables read on the page images (p. 109 at 110 dpi, p. 110 at 220 dpi). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the table of §1 prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; Proposition 4.4 (p. 132, read on the page image at 220 dpi on 2026-12-21 by claude-opus-5-5) prints $Z+Z_2+Z_2$, and the cell is taken from there. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
+        The three tables read on the page images (p. 109, p. 110). Ranks agree with the rational type for every cell but $\pi_{23}(E_7)$: the free summands lie in the degrees $3, 9, 11, 15, 17, 23$ ($E_6$), $3, 11, 15, 19, 23, 27, 35$ ($E_7$), $3, 15, 23, 27, 35, \dots$ ($E_8$). For $E_7$ in degree 23 the table of §1 prints $\mathbb{Z}_2+\mathbb{Z}_2+\mathbb{Z}_2$, which has rank 0; Proposition 4.4 (p. 132, read on the page image on 2026-12-21 by claude-opus-5-5) prints $Z+Z_2+Z_2$, and the cell is taken from there. $\pi_{12}(E_7)$ and $\pi_{13}(E_7)$ agree with Mimura–Toda's Corollary 7.20 (read through the text layer).
     added: '2026-12-17'
     cells:
       - {target: {n: 6}, source: {i: 1}, value: {latex: '0', plain: '0'}}
@@ -18730,7 +18730,7 @@ tables:
       by: claude-sonnet-5-5
       date: '2026-12-17'
       note: >-
-        The row $\pi_i(F_4:3)$ read on the rendered page 48 (200 dpi). The rows of $G_2$ and $F_4$ for $i\leq21$ agree with the atlas's integral groups at the prime 3: $\pi_{18}(F_4)=\mathbb{Z}/720\oplus\mathbb{Z}/3$ has 3-part $9+3$, $\pi_{21}(F_4)=(\mathbb{Z}/3)^2$, $\pi_{18}(G_2)=\mathbb{Z}/240$ has $3$, $\pi_{22}(G_2)$ has $9$. That no prime $\geq5$ contributes is Mimura's statement, taken from the atlas's reading of his table.
+        The row $\pi_i(F_4:3)$ read on the rendered page 48. The rows of $G_2$ and $F_4$ for $i\leq21$ agree with the atlas's integral groups at the prime 3: $\pi_{18}(F_4)=\mathbb{Z}/720\oplus\mathbb{Z}/3$ has 3-part $9+3$, $\pi_{21}(F_4)=(\mathbb{Z}/3)^2$, $\pi_{18}(G_2)=\mathbb{Z}/240$ has $3$, $\pi_{22}(G_2)$ has $9$. That no prime $\geq5$ contributes is Mimura's statement, taken from the atlas's reading of his table.
     added: '2026-12-17'
     cells:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
@@ -18753,7 +18753,7 @@ tables:
       by: claude-sonnet-5-5
       date: '2026-12-17'
       note: >-
-        All four tables read on the rendered page 48 (200 to 230 dpi); the proofs (pp. 47–48, the cell complexes and exact sequences) were not checked. Cross-checks: the free summands lie in the rational degrees of each group ($G_2$: 3, 11; $F_4$: 3, 11, 15, 23; $E_6$: 3, 9, 11, 15, 17, 23; $E_7$: 3, 11, 15, 19, 23, 27; $E_8$: 3, 15, 23, 27, 35), except $E_6$ in degrees 11 and 15; the 3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) agree with the table cell by cell; $E_6$ at $i=3,9,17,23$ and $E_7$, $E_8$ agree with the ranks of the 2-primary groups of Kachi 1968.
+        All four tables read on the rendered page 48; the proofs (pp. 47–48, the cell complexes and exact sequences) were not checked. Cross-checks: the free summands lie in the rational degrees of each group ($G_2$: 3, 11; $F_4$: 3, 11, 15, 23; $E_6$: 3, 9, 11, 15, 17, 23; $E_7$: 3, 11, 15, 19, 23, 27; $E_8$: 3, 15, 23, 27, 35), except $E_6$ in degrees 11 and 15; the 3-parts of the atlas's integral groups of $G_2$ and $F_4$ for $i\leq23$ (and $\pi_{22}(F_4)$) agree with the table cell by cell; $E_6$ at $i=3,9,17,23$ and $E_7$, $E_8$ agree with the ranks of the 2-primary groups of Kachi 1968.
     added: '2026-12-17'
     cells:
       - {target: {n: 2}, source: {i: 3}, value: {latex: '\mathbb{Z}_{3}', plain: 'Z_3'}}
@@ -18946,15 +18946,17 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Tables 1, 3 and 4, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page images (PDF pp. 8, 12–14, 18,
-        110 to 300 dpi). Because Table 2 of the same page omits $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum
-        `mimura_toda_1970_table_2_g2_degree_25`), every row of Tables 3 and 4 was recomputed from the factors of Table 1: on a factor
-        $S^{2m+1}$ the classes $\alpha_i$ ($\mathbb{Z}/p$ in degree $2m+2i(p-1)$) and the unstable classes in degree $2m+2i(p-1)-1$,
-        $i\geq m+1$ ($\alpha_1\circ\alpha_1$ on $S^3$) from Toda's $p$-primary groups; on $B_n(p)$, $n\geq2$, Theorem 3.2; on $B_1(p)$ the
-        class $\alpha_i$ of $S^3$, $i\geq2$, in degree $2+2i(p-1)$, the other classes being joined by $\alpha_1$. Every entry of both tables
-        agrees with this computation (on the sphere factors also the classes $\alpha_1$, $\alpha_1\circ\alpha_1$, $\alpha_2$ one by one); the
-        computation of the sphere factors is the atlas's. The cells agree with the integral groups of $F_4$ for $i\leq23$ (Mimura 1967,
-        Miyauchi–Mukai–Ohara's degree 23 and the atlas's) and of $E_6$ for $10\leq i\leq22$ (`e6_integral_from_primary_parts`), checked by W049.
+        Tables 1, 3 and 4, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page images (PDF
+        pp. 8, 12–14, 18). Because Table 2 of the same page omits $\mathbb{Z}/7$ in $\pi_{25}(G_2)$ (erratum
+        `mimura_toda_1970_table_2_g2_degree_25`), every row of Tables 3 and 4 was recomputed from the factors of Table
+        1: on a factor $S^{2m+1}$ the classes $\alpha_i$ ($\mathbb{Z}/p$ in degree $2m+2i(p-1)$) and the unstable
+        classes in degree $2m+2i(p-1)-1$, $i\geq m+1$ ($\alpha_1\circ\alpha_1$ on $S^3$) from Toda's $p$-primary groups;
+        on $B_n(p)$, $n\geq2$, Theorem 3.2; on $B_1(p)$ the class $\alpha_i$ of $S^3$, $i\geq2$, in degree $2+2i(p-1)$,
+        the other classes being joined by $\alpha_1$. Every entry of both tables agrees with this computation (on the
+        sphere factors also the classes $\alpha_1$, $\alpha_1\circ\alpha_1$, $\alpha_2$ one by one); the computation of
+        the sphere factors is the atlas's. The cells agree with the integral groups of $F_4$ for $i\leq23$ (Mimura 1967,
+        Miyauchi–Mukai–Ohara's degree 23 and the atlas's) and of $E_6$ for $10\leq i\leq22$
+        (`e6_integral_from_primary_parts`), checked by W049.
     added: '2026-12-21'
     cells:
       - {target: {n: 4}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
@@ -19045,11 +19047,12 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Tables 1, 5 and 6, Theorem 4.2, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page images (PDF pp.
-        1–2, 8, 12–14, 18, 110 to 300 dpi). Every row of Tables 5 and 6 was recomputed from the factors of Table 1, as for
-        `mimura_toda_1970_p_geq_5`, with the three factors of $E_8$ that Table 1 misprints corrected (erratum
-        `mimura_toda_1970_table_1_e8_factors`): Table 5 agrees in every entry, Table 6 in every entry but $\pi_{74}$ at $19$. The
-        computation of the sphere factors is the atlas's. No integral cell of $E_7$ or $E_8$ lies in this range to compare with.
+        Tables 1, 5 and 6, Theorem 4.2, Lemma 4.3, Proposition 3.1, Theorem 3.2, p. 330 and Theorem 4.5 read on the page
+        images (PDF pp. 1–2, 8, 12–14, 18). Every row of Tables 5 and 6 was recomputed from the factors of Table 1, as
+        for `mimura_toda_1970_p_geq_5`, with the three factors of $E_8$ that Table 1 misprints corrected (erratum
+        `mimura_toda_1970_table_1_e8_factors`): Table 5 agrees in every entry, Table 6 in every entry but $\pi_{74}$ at
+        $19$. The computation of the sphere factors is the atlas's. No integral cell of $E_7$ or $E_8$ lies in this
+        range to compare with.
     added: '2026-12-21'
     cells:
       - {target: {n: 7}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
@@ -21125,9 +21128,9 @@ entries:
         Lemma 2.10 and its proof read on the rendered page (arXiv 1511.07292v4, p. 11); grading and μ9 on p. 2; the
         realization of μ9 in the proof of Theorem 3.2 on p. 13. The group (Z/2)^3 and its generators are the cell of
         `dugger_isaksen_c_motivic_mw_stems_3_4` (citation_checked 2026-12-04), not re-read here. The square in the proof
-        is the 2-primary one (L_{S/2}, L_{SQ}); that π_{9,5}(1_C) has no odd-primary part is not argued there (notes.md).
-        Narrowed on 2026-12-08 (audit point A3) from "(Z/2)^3, proved, integrally" to the 2-primary part as a bound:
-        Lemma 2.10 and its proof re-read on the rendered page (p. 11, 110 dpi, the literature cache's PDF, sha256
+        is the 2-primary one (L_{S/2}, L_{SQ}); that π_{9,5}(1_C) has no odd-primary part is not argued there
+        (notes.md). Narrowed on 2026-12-08 (audit point A3) from "(Z/2)^3, proved, integrally" to the 2-primary part as
+        a bound: Lemma 2.10 and its proof re-read on the rendered page (p. 11, the literature cache's PDF, sha256
         4305a8487765e3d5); that the square at 2 computes the 2-localization, and the summand, are the atlas's.
     lean: {status: none}
     added: '2026-12-05'
@@ -21208,8 +21211,9 @@ entries:
       by: claude-fable-5-2
       date: '2026-12-16'
       note: >-
-        Belmont–Guillou–Isaksen's Theorem 1.1 and Belmont–Isaksen's tables read in the text layer; Hu–Kriz–Ormsby as logged on
-        2026-12-04 for `bgi_iso`, not re-read. The group rests on `c2_stable_pi_15_8`, whose argument is the atlas's. Entered on Konrad's word (2026-12-16).
+        Belmont–Guillou–Isaksen's Theorem 1.1 and Belmont–Isaksen's tables read in the text layer; Hu–Kriz–Ormsby as
+        logged on 2026-12-04 for `bgi_iso`, not re-read. The group rests on `c2_stable_pi_15_8`, whose argument is the
+        atlas's.
     lean: {status: none}
     added: '2026-12-16'
     localization:
@@ -21251,9 +21255,9 @@ entries:
       date: '2026-12-08'
       note: >-
         Definition 3.2 (p. 5), Proposition 3.3 (p. 7), Definition 3.11 and Theorem 3.12 (p. 8) read on the page images
-        at 110 dpi of the 2014 preprint (the literature cache's `pdf/local-4ddb7b95bb165d55.pdf`); §2 as read for the
-        family on 2026-12-07. That $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step; "detects" alone
-        says the same. The published version (Proc. AMS 2018) was not read.
+        of the 2014 preprint (the literature cache's `pdf/local-4ddb7b95bb165d55.pdf`); §2 as read for the family on
+        2026-12-07. That $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step; "detects" alone says the
+        same. The published version (Proc. AMS 2018) was not read.
     lean: {status: none}
     added: '2026-12-08'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
@@ -21362,7 +21366,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: The pages cited read on the page images. The value is the atlas's own conclusion, drafted by Claude and checked with a script for exactness of orders; not checked by a second reader. Entered on Konrad's word (2026-12-15).
+      note: The pages cited read on the page images. The value is the atlas's own conclusion, drafted by Claude and checked with a script for exactness of orders; not checked by a second reader.
     lean:
       status: none
     added: '2026-12-15'
@@ -22827,7 +22831,7 @@ entries:
       level: citation_checked
       by: claude-fable-5-2
       date: '2026-12-16'
-      note: The charts read on the rendered pages (Figure 14.5, p. 99, at 700 dpi), Belmont–Isaksen's tables in the text layer. The argument is the atlas's, drafted by Claude. A second Claude session went through the e-invariant (the group $\mathbb{Z}/64\oplus\mathbb{Z}/8$, the order $64$) and read Figure 14.5 again (14 classes in stem 15, none in stem 19 below filtration 8); the hidden extensions and Figure 14.6 have had no second reader. The result was written down before the Dissent entry, Mahowald and the atlas's computation of 2026-12-15 were opened, and agrees with that computation. The Bott class of $8+8\sigma$ and $\psi^3$ on it are used as standard facts, without a locator. The same formula gives the known summands at $(7,4)$ and $(7,0)$ (Araki–Iriye) and at $(15,12)$ (Mahowald). A resolution of the stunted projective space $P_{-8}$ is consistent with the order but does not prove it. Entered on Konrad's word (2026-12-16).
+      note: The charts read on the rendered pages (Figure 14.5, p. 99), Belmont–Isaksen's tables in the text layer. The argument is the atlas's, drafted by Claude. A second Claude session went through the e-invariant (the group $\mathbb{Z}/64\oplus\mathbb{Z}/8$, the order $64$) and read Figure 14.5 again (14 classes in stem 15, none in stem 19 below filtration 8); the hidden extensions and Figure 14.6 have had no second reader. The result was written down before the Dissent entry, Mahowald and the atlas's computation of 2026-12-15 were opened, and agrees with that computation. The Bott class of $8+8\sigma$ and $\psi^3$ on it are used as standard facts, without a locator. The same formula gives the known summands at $(7,4)$ and $(7,0)$ (Araki–Iriye) and at $(15,12)$ (Mahowald). A resolution of the stunted projective space $P_{-8}$ is consistent with the order but does not prove it.
     lean:
       status: none
     added: '2026-12-16'
@@ -22864,7 +22868,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
     lean:
       status: none
     added: '2026-12-15'
@@ -22901,7 +22905,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
     lean:
       status: none
     added: '2026-12-15'
@@ -22938,7 +22942,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group.
     lean:
       status: none
     added: '2026-12-15'
@@ -23590,11 +23594,11 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Part II read on the page images of pp. 331–332, the subscript of Theorem AII at 300 dpi; Part I read on the page
-        images of pp. 87–88, the subscript of Theorem A at 300 dpi (2026-12-07). $G_k$ is the stable stem $\pi^s_k$, so
-        the stem is the atlas's $k$; the values 206, 230, 438, 598, 678 are the atlas's arithmetic. The range $t\geq2$ of
-        Theorem AII is read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element
-        of order $p$ gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
+        Part II read on the page images of pp. 331–332, the subscript of Theorem AII; Part I read on the page images of
+        pp. 87–88, the subscript of Theorem A (2026-12-07). $G_k$ is the stable stem $\pi^s_k$, so the stem is the
+        atlas's $k$; the values 206, 230, 438, 598, 678 are the atlas's arithmetic. The range $t\geq2$ of Theorem AII is
+        read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element of order $p$
+        gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
   - id: oka_order_p2_families
     kind: beyond
     title: Elements of order $p^2$ outside the image of J for $p\geq5$ (Oka), beyond the window
@@ -23620,11 +23624,11 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Read on the page images of pp. 427–428 and 446 (110 and 130 dpi; the hypotheses of Theorem 5.5 at 300 dpi). The
-        hypotheses print "$s\not\equiv-1\bmod p$, $s\equiv-1\bmod p^{n+3}$ or $s=p-1$"; read as three alternatives, since
-        the first two exclude each other. The stems 237, 2318–2350 and 2358 are the atlas's arithmetic. The
-        nontriviality rests on Miller–Ravenel–Wilson's computation and their Theorem 2.13, as Oka cites them; those were
-        not read for this note. An element of order $p^2$ gives a subgroup $\mathbb{Z}/p^2$: the atlas's step.
+        Read on the page images of pp. 427–428 and 446 (the hypotheses of Theorem 5.5). The hypotheses print
+        "$s\not\equiv-1\bmod p$, $s\equiv-1\bmod p^{n+3}$ or $s=p-1$"; read as three alternatives, since the first two
+        exclude each other. The stems 237, 2318–2350 and 2358 are the atlas's arithmetic. The nontriviality rests on
+        Miller–Ravenel–Wilson's computation and their Theorem 2.13, as Oka cites them; those were not read for this
+        note. An element of order $p^2$ gives a subgroup $\mathbb{Z}/p^2$: the atlas's step.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
@@ -23688,18 +23692,18 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Read in arXiv 1602.08798v3 on the page images of pp. 1–2 (130 dpi). The description of inverting
-        $\eta$ as keeping what survives in every weight, the sphere's own zero line ($\pi_{w,w}=W(k)$, the atlas's
-        `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
-        and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
-        without $[1/\eta]$: erratum `rondigs_2016_third_line_eta_inverted`). On 2026-12-10 (claude-fable-5-2) the
-        computations were read to settle which sphere is meant. Over $\mathbb{R}$: Guillou–Isaksen's Theorem 6.2 and
-        Table 5 (arXiv 1510.01283v2, pp. 13–14), $\mathbb{Z}/8$ in every weight of Milnor–Witt stem 3, 2-completed with
-        $\eta$ inverted. Over $\mathbb{C}$: Röndigs's Theorem 4.10 (p. 9), which is Andrews–Miller's theorem,
-        $\mathbb{Z}/2$ in every weight; Guillou–Isaksen's first paper (arXiv 1406.7733v1, pp. 2–3) has it as
-        Conjecture 1.3. Read for every $n$ without $[1/\eta]$, the sentence on p. 2 would contradict the atlas: over
-        $\mathbb{C}$ the 2-completed $\pi_{4,1}$ and $\pi_{5,2}$ are $0$ (`dugger_isaksen_c_motivic_mw_stems_3_4`). The
-        integral groups of `bh_eta_periodic_stems_4n_minus_1` are as read by that family's verifier, not re-read here.
+        Read in arXiv 1602.08798v3 on the page images of pp. 1–2. The description of inverting $\eta$ as keeping what
+        survives in every weight, the sphere's own zero line ($\pi_{w,w}=W(k)$, the atlas's `morel_stable_zero_line`)
+        and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou and Isaksen's result is
+        quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere, without $[1/\eta]$:
+        erratum `rondigs_2016_third_line_eta_inverted`). On 2026-12-10 (claude-fable-5-2) the computations were read to
+        settle which sphere is meant. Over $\mathbb{R}$: Guillou–Isaksen's Theorem 6.2 and Table 5 (arXiv 1510.01283v2,
+        pp. 13–14), $\mathbb{Z}/8$ in every weight of Milnor–Witt stem 3, 2-completed with $\eta$ inverted. Over
+        $\mathbb{C}$: Röndigs's Theorem 4.10 (p. 9), which is Andrews–Miller's theorem, $\mathbb{Z}/2$ in every weight;
+        Guillou–Isaksen's first paper (arXiv 1406.7733v1, pp. 2–3) has it as Conjecture 1.3. Read for every $n$ without
+        $[1/\eta]$, the sentence on p. 2 would contradict the atlas: over $\mathbb{C}$ the 2-completed $\pi_{4,1}$ and
+        $\pi_{5,2}$ are $0$ (`dugger_isaksen_c_motivic_mw_stems_3_4`). The integral groups of
+        `bh_eta_periodic_stems_4n_minus_1` are as read by that family's verifier, not re-read here.
   - id: witt_ring_of_finite_fields
     kind: interpretation
     title: '$W(\mathbb{F}_q)$ — $\mathbb{Z}/4$ or $\mathbb{Z}/2[\epsilon]/\epsilon^2$, depending on $q$ mod 4'
@@ -23724,9 +23728,10 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-08'
       note: >-
-        Example 35 read on the rendered page (arXiv 1608.02913v1, p. 13, 100 dpi), first on 2026-12-07; Kelly cites Lam
-        and Milnor, not read. The explanation by whether $-1$ is a square, and $\mathbb{Z}/2[\epsilon]/\epsilon^2\cong(\mathbb{Z}/2)^2$
-        as groups, are the atlas's. Item D15 of 2026-12-08: no bases for $q\bmod4$ are added, so no value is entered.
+        Example 35 read on the rendered page (arXiv 1608.02913v1, p. 13), first on 2026-12-07; Kelly cites Lam and
+        Milnor, not read. The explanation by whether $-1$ is a square, and
+        $\mathbb{Z}/2[\epsilon]/\epsilon^2\cong(\mathbb{Z}/2)^2$ as groups, are the atlas's. Item D15 of 2026-12-08: no
+        bases for $q\bmod4$ are added, so no value is entered.
   - id: beyond_eta_completed_stems
     kind: beyond
     title: Stems completed at ℓ and η
@@ -24224,11 +24229,11 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Read on the page images of the scan, pp. 60–61 (170 dpi). Proposition 2 prints $\pi^S_n(BW_H)$; that this is the
-        stable homotopy of $BW_H$ with a disjoint base point is the atlas's reading, from Proposition 4 ($BW_H^+$) and from
-        degree $0$, where it must give $A(G)$. The specialization to $C_2$ ($W_e=C_2$, $W_{C_2}=1$, $BC_2=\mathbb{R}P^\infty$)
-        and the splitting $\pi^s_n(X_+)=\pi^s_n\oplus\pi^s_n(X)$ are the atlas's. The note writes $U$ for the
-        representation that Segal calls $W$, to keep it apart from $W_H$.
+        Read on the page images of the scan, pp. 60–61. Proposition 2 prints $\pi^S_n(BW_H)$; that this is the stable
+        homotopy of $BW_H$ with a disjoint base point is the atlas's reading, from Proposition 4 ($BW_H^+$) and from
+        degree $0$, where it must give $A(G)$. The specialization to $C_2$ ($W_e=C_2$, $W_{C_2}=1$,
+        $BC_2=\mathbb{R}P^\infty$) and the splitting $\pi^s_n(X_+)=\pi^s_n\oplus\pi^s_n(X)$ are the atlas's. The note
+        writes $U$ for the representation that Segal calls $W$, to keep it apart from $W_H$.
   - id: odd_primary_exponents_p_gt_3
     kind: numerology
     title: The odd-primary exponent $p^n$ of $S^{2n+1}$ ($p>3$)
@@ -24666,13 +24671,13 @@ notes:
       date: '2026-12-08'
       note: >-
         Table A3.4 read on the page image of p. 369 (online PDF of the second edition, 6 March 2008; the literature
-        cache's copy), at 130 dpi and the stems 36–78 at 300 dpi. In stem 75 the second bracket is misprinted
-        ($\langle\beta_1,\beta_{3/2,\beta_2}\rangle$) and is not quoted. The orders 9 are read from "$3x_{45}=\alpha_1\beta_3$"
-        and "$3x_{75}=\alpha_1\beta_1^2\beta_2^2$". The comparison with the atlas's values (the 3-parts of the stems 31–80
-        from `iwx_stable_stems_20_90` and `classical_stable_pi_62_iwx`, every determined stem agreeing with the image of
-        $J$ plus the table) is the atlas's. The first sentence rests on Ravenel's Theorem 1.1.14 (p. 5), re-read on
-        2026-12-10 (claude-fable-5-2): $\beta_1$, $\alpha_1\beta_1$, $\beta_1^2$, $\alpha_1\beta_1^2$, $\beta_2$,
-        $\alpha_1\beta_2$, $\beta_1^3$ up to stem 30.
+        cache's copy) and the stems 36–78. In stem 75 the second bracket is misprinted
+        ($\langle\beta_1,\beta_{3/2,\beta_2}\rangle$) and is not quoted. The orders 9 are read from
+        "$3x_{45}=\alpha_1\beta_3$" and "$3x_{75}=\alpha_1\beta_1^2\beta_2^2$". The comparison with the atlas's values
+        (the 3-parts of the stems 31–80 from `iwx_stable_stems_20_90` and `classical_stable_pi_62_iwx`, every determined
+        stem agreeing with the image of $J$ plus the table) is the atlas's. The first sentence rests on Ravenel's
+        Theorem 1.1.14 (p. 5), re-read on 2026-12-10 (claude-fable-5-2): $\beta_1$, $\alpha_1\beta_1$, $\beta_1^2$,
+        $\alpha_1\beta_1^2$, $\beta_2$, $\alpha_1\beta_2$, $\beta_1^3$ up to stem 30.
   - id: beyond_rational_motivic_spheres
     kind: beyond
     title: Rational homotopy of motivic spheres
@@ -24932,10 +24937,10 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Read on the page images of pp. 611–613, 618, 623 and 624 (120 dpi). The stems are the atlas's arithmetic from the
-        degrees in (2.4), (2.5), checked against the paper's own dimensions in Corollary 6.2 and Lemma 6.3; the values
-        244, 388 and 524 at $p=5$ are the atlas's. "A nonzero $p$-component" from a nonzero element, and "cyclic,
-        generated by this product" from Lemma 6.3, are the atlas's steps. Nakamura–Oka was not read.
+        Read on the page images of pp. 611–613, 618, 623 and 624. The stems are the atlas's arithmetic from the degrees
+        in (2.4), (2.5), checked against the paper's own dimensions in Corollary 6.2 and Lemma 6.3; the values 244, 388
+        and 524 at $p=5$ are the atlas's. "A nonzero $p$-component" from a nonzero element, and "cyclic, generated by
+        this product" from Lemma 6.3, are the atlas's steps. Nakamura–Oka was not read.
   - id: beyond_c2_a_torsion_period
     kind: beyond
     title: The period in the weight of the $a$-torsion of the $C_2$-equivariant stems
@@ -24962,13 +24967,13 @@ notes:
     verification:
       level: unverified
       note: >-
-        The period $2^{\gamma(s+1)}$ is the atlas's reading (James periodicity for the cells of $\lambda_{s,w}$), checked
-        only against Iriye's table; no source read states it. The cited pages were read on the page images on
-        2026-12-07 (Behrens–Shah arXiv 1908.08378v3 pp. 26–27, Iriye p. 743, Landweber p. 135). Konrad asked for the note
-        on 2026-12-07. On 2026-12-10 (claude-fable-5-2) all rows 0–13 of Iriye's Table 2 were read on the page image
-        (130 and 260 dpi): the minimal periods are $2^{\gamma(s+1)}$ in every row, and the printed $2^{\gamma(s-1)}$
-        equals them only for $s=5,6,13$. $\lambda_{s,w}$ is Behrens–Shah's indexing (footnote 8, p. 27),
-        $\lambda^S_{w,s-w}$ Landweber's and Iriye's.
+        The period $2^{\gamma(s+1)}$ is the atlas's reading (James periodicity for the cells of $\lambda_{s,w}$),
+        checked only against Iriye's table; no source read states it. The cited pages were read on the page images on
+        2026-12-07 (Behrens–Shah arXiv 1908.08378v3 pp. 26–27, Iriye p. 743, Landweber p. 135). Konrad asked for the
+        note on 2026-12-07. On 2026-12-10 (claude-fable-5-2) all rows 0–13 of Iriye's Table 2 were read on the page
+        image: the minimal periods are $2^{\gamma(s+1)}$ in every row, and the printed $2^{\gamma(s-1)}$ equals them
+        only for $s=5,6,13$. $\lambda_{s,w}$ is Behrens–Shah's indexing (footnote 8, p. 27), $\lambda^S_{w,s-w}$
+        Landweber's and Iriye's.
   - id: c2_stems_modulo_nilpotents
     kind: interpretation
     title: What is left of the $C_2$-stems when the nilpotent elements are divided out
@@ -25719,8 +25724,8 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Read on the page image of p. 326 (PDF p. 10, 140 dpi). The stable range of $\operatorname{Spin}(n)$ and the identification
-        with $\operatorname{SO}(n)$ are the atlas's steps; the two groups are the atlas's cells as cited.
+        Read on the page image of p. 326 (PDF p. 10). The stable range of $\operatorname{Spin}(n)$ and the
+        identification with $\operatorname{SO}(n)$ are the atlas's steps; the two groups are the atlas's cells as cited.
     added: '2026-12-21'
   - id: mimura_toda_1970_table_2_g2_degree_25
     kind: error
@@ -25753,8 +25758,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Tables 1 and 2 read on the page images (PDF pp. 12–13, 130 dpi). The groups of the spheres, of $\operatorname{SU}(3)$ and of
-        $\operatorname{SO}(7)$ are the atlas's cells; that $\alpha_1\circ\alpha_1\neq0$ on $S^3$ and the argument with the sequences are the atlas's.
+        Tables 1 and 2 read on the page images (PDF pp. 12–13). The groups of the spheres, of $\operatorname{SU}(3)$ and
+        of $\operatorname{SO}(7)$ are the atlas's cells; that $\alpha_1\circ\alpha_1\neq0$ on $S^3$ and the argument
+        with the sequences are the atlas's.
     added: '2026-12-21'
   - id: mimura_toda_1970_table_6_e8_degree_74
     kind: error
@@ -25788,9 +25794,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        Tables 1 and 6, (1.5), Theorem 1.1, Proposition 3.1 and Theorem 3.2 read on the page images (PDF pp. 1–2, 8, 12–13, 110 to 300
-        dpi). The $p$-primary groups of the spheres (Toda) and the classes of $B_1(p)$ are the atlas's computation, the same one that
-        reproduces every other entry of the tables.
+        Tables 1 and 6, (1.5), Theorem 1.1, Proposition 3.1 and Theorem 3.2 read on the page images (PDF pp. 1–2, 8,
+        12–13). The $p$-primary groups of the spheres (Toda) and the classes of $B_1(p)$ are the atlas's computation,
+        the same one that reproduces every other entry of the tables.
     added: '2026-12-21'
   - id: mimura_toda_1970_table_1_e8_factors
     kind: misprint
@@ -25817,7 +25823,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-21'
-      note: 'Table 1 read on the page image at 300 dpi (PDF p. 12), (1.5) and Theorem 1.1 at 110 dpi (PDF p. 2).'
+      note: 'Table 1 read on the page image (PDF p. 12), (1.5) and Theorem 1.1 (PDF p. 2).'
     added: '2026-12-21'
   - id: aww_conjecture_5_2_10_subscript
     kind: error
@@ -25867,7 +25873,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's. Theorem 5.2.9 and the heading on p. 51 read on the page image by claude-opus, 2026-12-06. Asok–Bachmann–Hopkins p. 70 read on the page image on 2026-12-15; open until then.
+      note: Conjecture 5.2.10 re-read on the page image (v2, p. 51); Morel's Theorem 5.38 and Remark 5.42 as read for `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's. Theorem 5.2.9 and the heading on p. 51 read on the page image by claude-opus, 2026-12-06. Asok–Bachmann–Hopkins p. 70 read on the page image on 2026-12-15; open until then.
     added: '2026-12-04'
   - id: asok_fasel_2014_thm_7_4_proof
     kind: error
@@ -26104,7 +26110,7 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Mimura read on the 300 dpi page images of the journal version (Appendix p. 326, Theorem B, §8 p. 321); Yang et al.'s
+        Mimura read on the page images of the journal version (Appendix p. 326, Theorem B, §8 p. 321); Yang et al.'s
         Appendix B.3.2 read on the page images for their table. Logged with those tables.
     added: '2026-12-04'
   - id: oda_1977_pi_39_s_6
@@ -26231,10 +26237,11 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-06'
       note: >-
-        Table 1 read at 600 dpi, column by column; Figure 14.5 read from the PDF's vector data and at 300 dpi. The group
-        structure is the atlas's reading of the chart (method in the sketch of `gi_c2_stable_stems`). Iriye's Tables 1 and
-        2 read on the page images at 300 dpi (2026-12-06); that Dugger–Isaksen added $\pi_6$ to a total that contains it
-        already is the atlas's reading, drawn from Table 2 and the other cells with $p=q$.
+        Table 1 read on the rendered page, column by column; Figure 14.5 read from the PDF's vector data and on the
+        rendered page. The group structure is the atlas's reading of the chart (method in the sketch of
+        `gi_c2_stable_stems`). Iriye's Tables 1 and 2 read on the page images (2026-12-06); that Dugger–Isaksen added
+        $\pi_6$ to a total that contains it already is the atlas's reading, drawn from Table 2 and the other cells with
+        $p=q$.
     added: '2026-12-04'
   - id: dugger_isaksen_table_1_13_6
     kind: misprint
@@ -26281,9 +26288,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-06'
       note: >-
-        Table 1 read at 600 dpi and §1.2 read; Figure 14.5 read from the PDF's vector data and at 300 dpi. That $48\cdot\pi_7$
-        was meant is the atlas's reading; the group structure from the chart is the atlas's reading too. Iriye's Table 2
-        read on the page image at 300 dpi and Part I's Proposition 4.8 on p. 18 (2026-12-06).
+        Table 1 read on the rendered page and §1.2 read; Figure 14.5 read from the PDF's vector data and on the rendered
+        page. That $48\cdot\pi_7$ was meant is the atlas's reading; the group structure from the chart is the atlas's
+        reading too. Iriye's Table 2 read on the page image and Part I's Proposition 4.8 on p. 18 (2026-12-06).
     added: '2026-12-04'
   - id: gi_2024_two_extensions_stems_15_17
     kind: unclear
@@ -26334,7 +26341,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: "Tables 12.1, 13.1, 13.2, Theorems 12.6, 13.1, 13.11 and §12, p. 52, of arXiv 2404.14627v1 read on the rendered pages (130 dpi) on 2026-12-08. That $2x$ is undetermined at these cells rests on the atlas's chart reading of 2026-12-04 (log in docs/VERIFICATION.md). On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the passage to $C_2$-stems was compared with the atlas at neighbouring cells of weights 10 to 14, where it agrees except at $(15,11)$ (Mahowald: $(\\mathbb{Z}/2)^4$, the atlas: $\\mathbb{Z}/4\\oplus(\\mathbb{Z}/2)^2$). He says himself that not all group extensions are settled (p. 51). The computation of the atlas was drafted by Claude."
+      note: "Tables 12.1, 13.1, 13.2, Theorems 12.6, 13.1, 13.11 and §12, p. 52, of arXiv 2404.14627v1 read on the rendered pages on 2026-12-08. That $2x$ is undetermined at these cells rests on the atlas's chart reading of 2026-12-04 (log in docs/VERIFICATION.md). On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the passage to $C_2$-stems was compared with the atlas at neighbouring cells of weights 10 to 14, where it agrees except at $(15,11)$ (Mahowald: $(\\mathbb{Z}/2)^4$, the atlas: $\\mathbb{Z}/4\\oplus(\\mathbb{Z}/2)^2$). He says himself that not all group extensions are settled (p. 51). The computation of the atlas was drafted by Claude."
     added: '2026-12-08'
   - id: gi_bi_two_extension_stem_15_coweight_7
     kind: unclear
@@ -26381,7 +26388,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35 at 130 dpi, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude. On 2026-12-16 (claude-fable-5-2) the group was computed again, without knowledge of the earlier answers and with the e-invariant as a new argument, with the same result; Figure 14.5 (p. 99) and Mahowald's pp. 7 and 61 read on the page images, Belmont–Isaksen's Table 1 in the text layer. A second Claude session went through the e-invariant argument and Figure 14.5.
+      note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude. On 2026-12-16 (claude-fable-5-2) the group was computed again, without knowledge of the earlier answers and with the e-invariant as a new argument, with the same result; Figure 14.5 (p. 99) and Mahowald's pp. 7 and 61 read on the page images, Belmont–Isaksen's Table 1 in the text layer. A second Claude session went through the e-invariant argument and Figure 14.5.
     added: '2026-12-08'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
@@ -26404,7 +26411,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-06'
-      note: Theorem 1.9 read on the page image at 300 dpi; that $n$ is missing is the atlas's reading.
+      note: Theorem 1.9 read on the page image; that $n$ is missing is the atlas's reading.
     added: '2026-12-06'
   - id: bhhm_2020_table_2_row_94_p3
     kind: misprint
@@ -26512,8 +26519,8 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-05'
       note: >-
-        Theorem 13.12 and Proposition 4.8 read on the page images of the scan (pp. 18, 38; p. 38 at 300 dpi). That the
-        subscript is a misprint is the atlas's reading, drawn from Proposition 4.8 and the other items.
+        Theorem 13.12 and Proposition 4.8 read on the page images of the scan (pp. 18, 38). That the subscript is a
+        misprint is the atlas's reading, drawn from Proposition 4.8 and the other items.
     added: '2026-12-05'
   - id: dugger_isaksen_2017_split_citation
     kind: citation
@@ -26879,11 +26886,11 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-06'
       note: >-
-        Part I read on the rendered pages pp. 132–141 of the journal scan (Theorem 7.6 and its proof); Part II read on 150 and
-        300 dpi renderings of pp. 236–240 (Theorem 11.1, (11.3)–(11.9)). Part II's groups at the two cells are the verifier's
-        evaluation of the printed formulas, which agrees with the atlas's script. Toda2003 table 5.6 (p. 60) and
-        Theorem 5.2 (p. 51) read on the rendered pages on 2026-12-07 (claude-opus) and re-read on 2026-12-08 (table 5.6 at
-        150 and 300 dpi, Theorem 5.2 at 130 dpi; claude-opus-5-5) for the decision to follow it.
+        Part I read on the rendered pages pp. 132–141 of the journal scan (Theorem 7.6 and its proof); Part II read on
+        renderings of pp. 236–240 (Theorem 11.1, (11.3)–(11.9)). Part II's groups at the two cells are the verifier's
+        evaluation of the printed formulas, which agrees with the atlas's script. Toda2003 table 5.6 (p. 60) and Theorem
+        5.2 (p. 51) read on the rendered pages on 2026-12-07 (claude-opus) and re-read on 2026-12-08 (table 5.6 and
+        Theorem 5.2; claude-opus-5-5) for the decision to follow it.
     added: '2026-12-06'
   - id: behrens_shah_thm_7_4_period
     kind: error
@@ -26934,12 +26941,12 @@ errata:
       by: claude-opus
       date: '2026-12-06'
       note: >-
-        Theorem 7.4 read on the page image at 400 dpi (the exponent is $2^{\gamma(i-1)}$, not $2\gamma(i-1)$); Iriye's
-        Table 2 and Landweber pp. 127, 135 read on the rendered pages. The identification of $\lambda$ with the
-        $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's. On 2026-12-10
-        (claude-fable-5-2) all rows 0–13 of Table 2 were read on the page image (130 and 260 dpi): the cases $s=4$ and
-        $s=7$ were added, and the range was corrected from $s\leq3$ to $s\leq4$ and $7\leq s\leq12$. The cells
-        $(4,1)$, $(4,-3)$ and $(7,1)$ of the atlas carry these $a$-torsion groups; $(7,-7)$ lies outside its window.
+        Theorem 7.4 read on the page image (the exponent is $2^{\gamma(i-1)}$, not $2\gamma(i-1)$); Iriye's Table 2 and
+        Landweber pp. 127, 135 read on the rendered pages. The identification of $\lambda$ with the $a$-torsion outside
+        the cone is Behrens–Shah's; the comparison with the table is the atlas's. On 2026-12-10 (claude-fable-5-2) all
+        rows 0–13 of Table 2 were read on the page image: the cases $s=4$ and $s=7$ were added, and the range was
+        corrected from $s\leq3$ to $s\leq4$ and $7\leq s\leq12$. The cells $(4,1)$, $(4,-3)$ and $(7,1)$ of the atlas
+        carry these $a$-torsion groups; $(7,-7)$ lies outside its window.
     added: '2026-12-06'
   - id: asok_fasel_2017_corollary_6_range
     kind: misprint
@@ -27122,7 +27129,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: The Appendix read on the page images of pp. 144–145 of the journal scan (400 dpi crop of part ii)) by the verifier on 2026-12-07; the later values are those of the atlas entries named, read earlier. The two readings and the comparison with them are the atlas's. Toda 1958 III, p. 191, read on the page image on 2026-12-15. Entered as unclear on 2026-12-07.
+      note: The Appendix read on the page images of pp. 144–145 of the journal scan) by the verifier on 2026-12-07; the later values are those of the atlas entries named, read earlier. The two readings and the comparison with them are the atlas's. Toda 1958 III, p. 191, read on the page image on 2026-12-15. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: ormsby_padic_copy_of_hz
     kind: unclear
@@ -27201,7 +27208,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Table 5.6 (p. 61) and Theorem 5.3 (p. 53) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 53 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
+      note: Table 5.6 (p. 61) and Theorem 5.3 (p. 53) read on renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 53 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: toda_2003_cells_7_9_64
     kind: misprint
@@ -27241,7 +27248,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Table 6.5 (p. 73) and Theorem 6.2 (p. 67) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 67 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
+      note: Table 6.5 (p. 73) and Theorem 6.2 (p. 67) read on renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 67 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: toda_2003_stems_72_73_block
     kind: misprint
@@ -27294,7 +27301,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Table 6.5 (p. 73) and Theorems 6.2, 6.3 (pp. 67–70) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The per-cell comparison is the atlas's. On 2026-12-15 pp. 45, 53, 56, 63, 69 and 70 read on the page images. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
+      note: Table 6.5 (p. 73) and Theorems 6.2, 6.3 (pp. 67–70) read on renderings of the scan by the verifier on 2026-12-07. The per-cell comparison is the atlas's. On 2026-12-15 pp. 45, 53, 56, 63, 69 and 70 read on the page images. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: pontryagin_pi_5_s_3_zero
     kind: error
@@ -27365,15 +27372,15 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Both passages read on the page images (300 dpi renderings of the Ranicki scans, p. 144 of the 1942 paper and
-        p. 474 of the 1946 paper), and reference [12] of the 1946 paper in its bibliography (p. 475, OCR). Serre's
-        Proposition 10 and Toda's table were read earlier (`serre_stem_2`, `toda_unstable_table`). Pontrjagin's 1938
-        notes were not read; that the error goes back to them is what Whitehead's citations say. J. H. C. Whitehead
-        pp. 259 (with footnote ‡) and 272 read on 150 dpi renderings of the publisher's scan, Paechter p. 249 on a 200
-        dpi rendering, both on 2026-12-07 (by a verifier, then rechecked). J. H. C. Whitehead's corrigendum, Proc.
-        London Math. Soc. (2) 49 (1947) 479–481, was not read. G. W. Whitehead's paper on spheres and rotation groups
-        (1942), pp. 634 and 638, and his 1950 note, p. 245, read on 110 dpi renderings of the scans on 2026-12-07; the
-        Pontrjagin 1950 note named in its footnote 1 was not read.
+        Both passages read on the page images (renderings of the Ranicki scans, p. 144 of the 1942 paper and p. 474 of
+        the 1946 paper), and reference [12] of the 1946 paper in its bibliography (p. 475, OCR). Serre's Proposition 10
+        and Toda's table were read earlier (`serre_stem_2`, `toda_unstable_table`). Pontrjagin's 1938 notes were not
+        read; that the error goes back to them is what Whitehead's citations say. J. H. C. Whitehead pp. 259 (with
+        footnote ‡) and 272 read on renderings of the publisher's scan, Paechter p. 249 on a rendering, both on
+        2026-12-07 (by a verifier, then rechecked). J. H. C. Whitehead's corrigendum, Proc. London Math. Soc. (2) 49
+        (1947) 479–481, was not read. G. W. Whitehead's paper on spheres and rotation groups (1942), pp. 634 and 638,
+        and his 1950 note, p. 245, read on renderings of the scans on 2026-12-07; the Pontrjagin 1950 note named in its
+        footnote 1 was not read.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_1_isomorphism_clause
     kind: misprint
@@ -27595,9 +27602,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Bredon's p. 271 read on the page image of the journal scan (150 dpi rendering, 2026-12-07); Araki–Iriye's
-        Theorem 15.26 iv) as read for the table `araki_iriye_more_stems`. That the kernel is the torsion subgroup is the
-        atlas's step, as in the cell note.
+        Bredon's p. 271 read on the page image of the journal scan (2026-12-07); Araki–Iriye's Theorem 15.26 iv) as read
+        for the table `araki_iriye_more_stems`. That the kernel is the torsion subgroup is the atlas's step, as in the
+        cell note.
     added: '2026-12-07'
   - id: serre_1953_cras_pi_10_s4
     kind: misprint
@@ -27627,9 +27634,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Théorèmes 1 and 2 read on the page image of p. 2476 (150 dpi; the line of Théorème 2 at 400 dpi, where the first
-        subscript is the glyph 2). The Hopf splitting is the rule `hopf_splitting_s4_s8`; applying it to Serre's
-        $\pi_9(S^3)$ is the atlas's step. Toda's Table I as read for `toda_unstable_table`, not re-read.
+        Théorèmes 1 and 2 read on the page image of p. 2476 (the line of Théorème 2, where the first subscript is the
+        glyph 2). The Hopf splitting is the rule `hopf_splitting_s4_s8`; applying it to Serre's $\pi_9(S^3)$ is the
+        atlas's step. Toda's Table I as read for `toda_unstable_table`, not re-read.
     added: '2026-12-07'
   - id: freudenthal_1938_footnote_4_citation
     kind: citation
@@ -27695,9 +27702,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        May's Theorem 1, row $k=23$, read on the page image of p. 378 (150 dpi, the row at 400 dpi) and p. 377 for the
-        meaning of $\pi_k(S,2)$. Mimura–Mori–Oda's Remark 1.3 as read for `stable_stems_20_32_two_primary` and Isaksen–Wang–Xu's
-        Table 1 as read for `iwx_stable_stems_20_90`, not re-read.
+        May's Theorem 1, row $k=23$, read on the page image of p. 378 and p. 377 for the meaning of $\pi_k(S,2)$.
+        Mimura–Mori–Oda's Remark 1.3 as read for `stable_stems_20_32_two_primary` and Isaksen–Wang–Xu's Table 1 as read
+        for `iwx_stable_stems_20_90`, not re-read.
     added: '2026-12-07'
   - id: ormsby_2010_theorem_1_45_milnor_index
     kind: misprint
@@ -27856,9 +27863,9 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Corollary 11.2 and Proposition 11.3 read on the page image of p. 24 (140 dpi; the table at 400 dpi): the bar stands
-        over $\kappa$ in both terms of the column of stem 40. That $\bar\kappa$ is in stem 20 is the report's ($M^{20}(2)$
-        in the proof of Proposition 11.3); the step to $2\bar\kappa^2$ is the atlas's reading.
+        Corollary 11.2 and Proposition 11.3 read on the page image of p. 24: the bar stands over $\kappa$ in both terms
+        of the column of stem 40. That $\bar\kappa$ is in stem 20 is the report's ($M^{20}(2)$ in the proof of
+        Proposition 11.3); the step to $2\bar\kappa^2$ is the atlas's reading.
     added: '2026-12-07'
   - id: hm_1998_cor_11_2_stem_42
     kind: misprint
@@ -27888,9 +27895,8 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Corollary 11.2 read on the page image of p. 24 (140 dpi; the table at 400 dpi): the column of stem 42 prints
-        $\kappa$ without the bar, while the columns of stems 40 and 41 print $\bar\kappa$. The step to
-        $\eta^2\bar\kappa^2$ is the atlas's reading.
+        Corollary 11.2 read on the page image of p. 24: the column of stem 42 prints $\kappa$ without the bar, while the
+        columns of stems 40 and 41 print $\bar\kappa$. The step to $\eta^2\bar\kappa^2$ is the atlas's reading.
     added: '2026-12-07'
   - id: iwx_2023_stems_70_71
     kind: error
@@ -27975,9 +27981,9 @@ errata:
       date: '2026-12-10'
       note: >-
         Theorem 1.1, Theorem 6.2, Corollary 6.3, Table 5 and the abstract read on the page images of arXiv 1510.01283v2
-        (pp. 1, 2, 13 and 14, 130 dpi). v2 is the last arXiv version; whether the journal version corrects the range was
-        not checked. That $k\geq1$ is meant, and the count of one generator in each stem $4j-1$, are the atlas's reading
-        of Theorem 6.2 and Table 5.
+        (pp. 1, 2, 13 and 14). v2 is the last arXiv version; whether the journal version corrects the range was not
+        checked. That $k\geq1$ is meant, and the count of one generator in each stem $4j-1$, are the atlas's reading of
+        Theorem 6.2 and Table 5.
     added: '2026-12-10'
   - id: rondigs_2016_third_line_eta_inverted
     kind: misprint
@@ -28006,7 +28012,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        A misprint, on Konrad's word (2026-12-10): $[\eta^{-1}]$ is missing. The paper's own text gives this reading. The
+        Taken as a misprint (2026-12-10): $[\eta^{-1}]$ is missing. The paper's own text gives this reading. The
         sentence before is about $\pi_{n+k,n}\mathbb{1}^\wedge_2[\eta^{-1}]$ and the one after about
         $\pi_{n+3,n}\mathbb{1}[\eta^{-1}]$; only with $\eta$ inverted is the group the same for every $n$; and Theorem
         4.10 has the $\eta$-inverted group over $\mathbb{C}$.
@@ -28022,13 +28028,13 @@ errata:
       by: claude-fable-5-2
       date: '2026-12-10'
       note: >-
-        Röndigs read on the page images of arXiv 1602.08798v3, p. 2 (140 dpi) and p. 9 (130 dpi), pp. 1–2 also in the
-        text layer; Guillou–Isaksen as for `gi_2016_thm_1_1_k_range`. Dugger–Isaksen's chart as read for
+        Röndigs read on the page images of arXiv 1602.08798v3, p. 2 and p. 9, pp. 1–2 also in the text layer;
+        Guillou–Isaksen as for `gi_2016_thm_1_1_k_range`. Dugger–Isaksen's chart as read for
         `dugger_isaksen_c_motivic_mw_stems_3_4` on 2026-12-04 (docs/VERIFICATION.md), not re-read. The step from Theorem
         4.10 to $\eta^{n-4}\sigma\neq0$ in the 2-completed sphere is the atlas's. v3 is the last arXiv version; v1, v2
         and the published version were not compared, and the author was not asked. Recorded as `unclear` ("Didn't
-        understand") on 2026-12-10, with the readings (a) $[\eta^{-1}]$ missing and (b) meant as printed, which holds for
-        some $n$ only; a misprint since the same day, on Konrad's word.
+        understand") on 2026-12-10, with the readings (a) $[\eta^{-1}]$ missing and (b) meant as printed, which holds
+        for some $n$ only; taken as a misprint since the same day.
     added: '2026-12-10'
   - id: abh_survey_c_times_indices
     kind: misprint
@@ -28079,7 +28085,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16 (110 dpi); the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question by the literature campaign's reader on 2026-12-05 (finding f3). On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
+      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16; the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question by the literature campaign's reader on 2026-12-05 (finding f3). On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
     added: '2026-12-11'
   - id: abh_survey_bijectivity_claim
     kind: unclear
@@ -28115,7 +28121,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-11'
-      note: Read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (110 dpi). The two possible meanings of bijective are the atlas's. The location of the second family added on 2026-12-15.
+      note: Read on the page images of arXiv 2607.26190v1, pp. 2 and 16. The two possible meanings of bijective are the atlas's. The location of the second family added on 2026-12-15.
     added: '2026-12-11'
   - id: morel_2012_lemma_2_9_second_third
     kind: misprint
@@ -28154,8 +28160,8 @@ errata:
       by: claude-fable-5-2
       date: '2026-12-11'
       note: >-
-        Read on the page image of p. 65 of the author's manuscript (110 dpi). The Springer edition, whose chapters are
-        numbered one higher, was not compared.
+        Read on the page image of p. 65 of the author's manuscript. The Springer edition, whose chapters are numbered
+        one higher, was not compared.
     added: '2026-12-11'
   - id: cazanave_2012_corollary_3_11_degree_zero
     kind: error
@@ -28608,8 +28614,8 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-21'
       note: >-
-        The table of p. 110 read on the page image at 220 dpi (2026-12-17); Proposition 4.4 read on the page image of
-        p. 132, its proof through the tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133, at 220 dpi.
+        The table of p. 110 read on the page image (2026-12-17); Proposition 4.4 read on the page image of p. 132, its
+        proof through the tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133.
     added: '2026-12-17'
   - id: kachi_mimura_1999_e6_degrees_11_15
     kind: misprint

@@ -4,7 +4,7 @@ import { asciiTex, titleWithTail } from "../lib/groups.mjs";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { ORIGIN } from "./config.mjs";
 import { atlases, B, bases, BOUND_ONLY, entries, refs, SUPERSEDED_BY, VDATE } from "./bundle.mjs";
-import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, SUP } from "./text.mjs";
+import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, SUP, scriptsHtml } from "./text.mjs";
 import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
 import { isOwn, STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
@@ -112,7 +112,8 @@ const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).ma
 export function itemH1(it, kind) {
   const t = seoTitle(it, kind, 999);
   const own = metaText(it.title); // the heading keeps the whole title (the <title> is cut)
-  return t.startsWith(own) ? `${titleHtml(it)}${esc(descText(t.slice(own.length)))}` : esc(descText(t));
+  const plain = (x) => scriptsHtml(esc(descText(x)));
+  return t.startsWith(own) ? `${titleHtml(it)}${plain(t.slice(own.length))}` : plain(t);
 }
 /** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */
 const ownDate = (it) => [it.added, it.verification?.date].filter(Boolean).sort().at(-1) || null;

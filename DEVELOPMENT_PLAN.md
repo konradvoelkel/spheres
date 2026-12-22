@@ -53,6 +53,7 @@ order of work.
 | 2026-12-17 | Release `v0.6.0`, still a preview: a consolidation before larger work; the first Lean proofs over $C_2$, the integral unstable groups of stems 23 to 31, the site's new frame; announced on `/news/` | Konrad |
 | 2026-12-18 | Release `v0.7.0`, still a preview: the atlases of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and of the exceptional groups, exact sequences as data, 130 statements proved in Lean; the state before the Lean track is worked on by several sessions at once (`research/lean-track-plan.md`); announced on `/news/` | Konrad |
 | 2026-12-20 | Release `v0.8.0`, still a preview: 157 statements proved in Lean, among them $\pi_5(S^3)\neq 0$ and the second stem; the Lean track worked in five lanes (waves 1–3), then a quality round (docstrings 73% → 94%) and a plan for the superstructure (`research/lean-superstructure.md`); announced on `/news/` | Konrad |
+| 2026-12-22 | Release `v0.9.0`, still a preview: the Ext pages (classical and over ℂ) before the tag, on Konrad's decision; new values for the exceptional groups and in the motivic unstable atlas; the labels of SPEC §13.42 and §13.43; 157 statements proved in Lean, as in `v0.8.0`; announced on `/news/` | Konrad |
 
 ## 2. Milestones
 
@@ -74,7 +75,7 @@ speed, the phone) is in `TODO.md` M10.
 
 Releases so far: `v0.1.0` (2026-12-06), `v0.2.0` (2026-12-07), `v0.3.0` (2026-12-10), `v0.4.0` (2026-12-11), `v0.5.0` (2026-12-16), `v0.6.0` (2026-12-17; a
 consolidation before larger work: new atlases, the next Lean proofs), `v0.7.0` (2026-12-18; the groups acting on spheres, exact sequences, 130 proofs in Lean), `v0.8.0` (2026-12-20; 157 proofs in Lean,
-the Lean code in five lanes and a quality round).
+the Lean code in five lanes and a quality round), `v0.9.0` (2026-12-22; the Ext pages, new values, 157 proofs in Lean as before).
 
 ### M12 — Submissions (the write path, SPEC §14)
 

@@ -18,7 +18,7 @@ export const ATLAS_BUTTON = {
   classical_su: ["SU(n)", "unitary"],
   classical_so: ["SO(n)", "rotations"],
   classical_sp: ["Sp(n)", "symplectic"],
-  exceptional: ["G₂, F₄", "exceptional"],
+  exceptional: ["G₂ to E₈", "exceptional"],
 };
 
 const BASE_BUTTON = {
