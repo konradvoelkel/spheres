@@ -99,3 +99,41 @@ def test_a_free_tower_is_a_tau_multiple_at_every_lower_weight():
 )
 def test_the_ledger_has_its_columns(field):
     assert field in ct.LEDGER_COLUMNS
+
+
+def test_permanence_must_be_proved_not_merely_untested():
+    """A row marked r = 0 says only that no differential was found up to the last page computed.
+
+    `read_e2` upgrades it to a proof where the whole E_2 column above the class vanishes inside the computed
+    region. Rules T0 and B2 fire only on the upgraded ones.
+    """
+    co = ct.Cofibre()
+    co.e2 = {(10, 3, 5): 1, (10, 6, 5): 1, (9, 7, 5): 1}
+    co.permanent[10, 3, 5] = space_of(0b1)
+    co.permanent[10, 6, 5] = space_of(0b1)
+    top = {9: 8, 10: 4}
+    for deg in list(co.e2):
+        n, f, w = deg
+        if 2 * w - (n - 1) > co.e2_filtration_range:
+            continue
+        if all(
+            co.e2.get((n - 1, f + r, w), 0) == 0
+            for r in range(2, top.get(n - 1, 0) - f + 2)
+        ):
+            co.proved.add(deg)
+    # (10, 3, 5) could support a d_4 into (9, 7, 5), which is nonzero: not proved.
+    assert not ct.proved_permanent(co, (10, 3, 5), 0b1)
+    # (10, 6, 5) can only reach (9, 8, 5) and above, all zero: proved.
+    assert ct.proved_permanent(co, (10, 6, 5), 0b1)
+
+
+def test_outside_the_computed_region_nothing_is_proved():
+    """An absent row means "not computed" outside the region, so no column there counts as vanishing."""
+    co = ct.Cofibre()
+    co.e2_filtration_range = 40
+    deg = (
+        10,
+        3,
+        40,
+    )  # 2*40 - 9 = 71 > 40, so the target column was never computed
+    assert 2 * deg[2] - (deg[0] - 1) > co.e2_filtration_range

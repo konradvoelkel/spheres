@@ -224,6 +224,12 @@ class Cofibre:
         default_factory=lambda: defaultdict(lambda: defaultdict(Space))
     )
     top_page: int = 2
+    # The tridegrees whose classes are *proved* permanent cycles: every bidegree a d_r could reach has E_2 = 0,
+    # and they all lie inside the computed region. A row marked r = 0 in the table says only that no differential
+    # was found up to the last page computed (14), which is weaker; rules T0 and B2 need the proof.
+    proved: set[Trideg] = field(default_factory=set)
+    e2: dict[Trideg, int] = field(default_factory=dict)
+    e2_filtration_range: int = 40
 
     def dim(self, t: Trideg) -> int:
         return len(self.basis.get(t, ()))
@@ -240,6 +246,7 @@ class Cofibre:
 
 def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
     co = Cofibre()
+    read_e2(folder, co, max_stem)
     seen: dict[Trideg, set[str]] = defaultdict(set)
     rows = []
     for r in csv.DictReader((folder / "differentials.csv").open()):
@@ -280,6 +287,39 @@ def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
                     for later in range(page + 1, co.top_page + 2):
                         co.boundary[later][tgt_deg].add(tgt)
     return co
+
+
+def read_e2(folder: Path, co: Cofibre, max_stem: int) -> None:
+    """The E_2 dimensions of the cofibre, and from them the tridegrees that are proved permanent.
+
+    `table.csv` lists only the nonzero bidegrees, over a region (Adams-Novikov filtration 2w - n <= 40) much
+    larger than the one in which differentials were computed, which is what makes the proof possible.
+    """
+    path = folder / "table.csv"
+    if not path.exists():
+        return
+    top_filtration: dict[int, int] = defaultdict(int)
+    for r in csv.DictReader(path.open()):
+        n, f, w = int(r["stem"]), int(r["f"]), int(r["weight"])
+        if n > max_stem + 1:
+            continue
+        co.e2[n, f, w] = int(r["e2"])
+        top_filtration[n] = max(top_filtration[n], f)
+    for deg in co.e2:
+        n, f, w = deg
+        # Outside the computed region nothing can be concluded about the targets.
+        if 2 * w - (n - 1) > co.e2_filtration_range:
+            continue
+        if all(
+            co.e2.get((n - 1, f + r, w), 0) == 0
+            for r in range(2, top_filtration[n - 1] - f + 2)
+        ):
+            co.proved.add(deg)
+
+
+def proved_permanent(co: Cofibre, deg: Trideg, v: int) -> bool:
+    """Is `v` a permanent cycle for a reason, rather than only up to the last page computed?"""
+    return deg in co.proved and is_permanent(co, deg, v)
 
 
 @dataclass
@@ -434,6 +474,12 @@ class Rules:
             return Verdict("dies", "B1*", f"{detail}, d_{page} and no shorter")
 
         if is_permanent(co, cdeg, cv):
+            if not proved_permanent(co, cdeg, cv):
+                return Verdict(
+                    "open",
+                    "B2?",
+                    "i(x) has no differential up to the last page computed, which does not prove it permanent",
+                )
             if self.no_target_at_all(deg, max(n + 2, co.top_page + 2)):
                 return Verdict(
                     "survives",
@@ -577,7 +623,7 @@ def apply_top_cell(
         if not v:
             continue
         cdeg, _ = co.index[name]
-        if not is_permanent(co, cdeg, co.vector([name])[1]):
+        if not proved_permanent(co, cdeg, co.vector([name])[1]):
             continue
         n = deg[0]
         if not 1 <= n <= max_stem:
