@@ -52,7 +52,41 @@ LEDGER_COLUMNS = [
     "rule",
     "detail",
     "classical",
+    "rests_on",
+    "open_pages",
 ]
+
+# What a verdict rests on, by the rule that reached it. `ext` is the atlas's own Ext over A_C
+# (`data/ext/motivic-c-large.csv.gz`); `algnov` is the cofibre's differentials and permanence from the
+# algebraic Novikov computation; `maps` are the two cell maps. The published charts are not an input to the
+# ledger at all -- `scripts/cofibre_published.py` is a separate program -- so no line here says `published`.
+#
+# This matters for one question in particular: `data/ext/stem-bounds-2.json` is itself built from the same
+# algnov data, so a line resting on `algnov` is **not** independent of that bound, and agreement between the
+# two is not confirmation. Where a rule inherits its reason from another class (Leibniz, multiplication by
+# tau) the dependency is reported in full rather than traced, since claiming a dependency that may not be
+# there is the safe direction for a question about independence.
+RULE_RESTS_ON = {
+    "Z": "ext",
+    "B1": "ext+algnov+maps",
+    "B1!": "ext+algnov+maps",
+    "B1*": "ext+algnov+maps",
+    "B2": "ext+algnov+maps",
+    "T0": "ext+algnov+maps",
+    "T1": "ext+algnov+maps",
+    "T1-": "ext+algnov+maps",
+    "T3": "ext+algnov+maps",
+    "L": "ext+algnov+maps",
+    "tau": "ext+algnov+maps",
+}
+
+
+def rests_on(v: Verdict) -> str:
+    """The inputs a verdict depends on; empty where nothing is concluded."""
+    if v.status == "open":
+        return ""
+    return RULE_RESTS_ON.get(v.rule, "ext+algnov+maps")
+
 
 # h_0, h_1, h_2, h_3 are permanent cycles; (stem, weight) of each.
 PERMANENT_H = {0: (0, 0), 1: (1, 1), 2: (3, 2), 3: (7, 4)}
@@ -608,6 +642,7 @@ class Verdict:
     status: str  # "dies", "survives" or "open"
     rule: str
     detail: str = ""
+    pages: str = ""  # for an open class: the pages on which a differential is still possible
 
 
 class Rules:
@@ -745,7 +780,44 @@ def transport(
     )
     apply_leibniz(ext, out, max_stem)
     apply_tau(ext, out)
+    record_open_pages(rules, ext, out, max_stem)
     return out
+
+
+def record_open_pages(
+    rules: Rules, ext: Ext, out: dict[Elt, Verdict], max_stem: int
+) -> None:
+    """For each open class, the pages on which a differential is still possible.
+
+    Listing every nonzero bidegree a d_r could reach says almost nothing -- in stem 91 that is two dozen
+    filtrations for most classes. What is wanted is the pages that survive the rules already applied: the
+    target must lie in ker i, and rule T1- has already ruled out every page below the one it names.
+    """
+    for deg, elts in ext.basis.items():
+        n, f, w = deg
+        if not 1 <= n <= max_stem:
+            continue
+        limit = max(n + 2, rules.co.top_page + 2)
+        for e in elts:
+            v = out.get(e)
+            if v is None or v.status != "open":
+                continue
+            low = 2
+            if v.rule == "T1-":
+                found = re.search(r"r < (\d+)", v.detail)
+                if found:
+                    low = int(found.group(1))
+            pages = [
+                q
+                for q in range(low, limit)
+                if rules.target_in_ker_i((n - 1, f + q, w), q)
+            ]
+            if pages != list(range(low, limit)):
+                out[e] = Verdict(
+                    v.status, v.rule, v.detail, ",".join(map(str, pages))
+                )
+            else:
+                out[e] = Verdict(v.status, v.rule, v.detail, "all")
 
 
 def differential_on(co: Cofibre, deg: Trideg, v: int, page: int) -> int | None:
@@ -1347,6 +1419,8 @@ def main() -> None:
                         v.rule,
                         v.detail,
                         classical_verdict(ext, g, j, v),
+                        rests_on(v),
+                        v.pages,
                     ]
                 )
         (args.out / "summary.json").write_text(
