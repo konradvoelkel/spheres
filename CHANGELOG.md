@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- Sharper bounds for the 2-primary stable stems 91 to 133, a conclusion of the atlas from published differentials and its own table over
+  $\mathbb{C}$: for example at most $2^{17}$ in stem 109, where $d_2$ alone leaves $2^{27}$. On the pages of the stems and at
+  [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds); the argument is in `research/stem-bounds.md`.
 - [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/): Ext over $\mathbb{C}$ at 2 up to stem + filtration 202, computed for the atlas with its fork of `sseq`, as a table to
   download, with every class's weight, $\tau$-torsion and products with the $h_i$. With the $d_2$ published by Beauvais-Feisthauer, Chua and Chatham it bounds
   the 2-primary part of every stable stem it has completely; the pages of the stems beyond 40 and the check E103 use these bounds.

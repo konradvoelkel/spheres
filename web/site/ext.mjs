@@ -18,6 +18,10 @@ for (const c of classical) c.over.under = c;
 
 /** The files under /data/ext/, by the page they belong to. */
 export const EXT_FILES = { "/ext/classical/": "classical-2.json", "/ext/motivic-c/": "motivic-c-2.json", "/ext/large/": "large-2.json" };
+/** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
+const BOUNDS = load("stem-bounds-2");
+const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
+export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 export const EXT = {
   classical: { path: "/ext/classical/", classes: classical, tmax: CL.tmax, complete: CL.complete_to_stem },
   motivic: { path: "/ext/motivic-c/", classes: overC, tmax: C.tmax, complete: C.complete_to_stem },
@@ -27,7 +31,7 @@ const L = load("large-2");
 export const LARGE = {
   ...L,
   path: "/ext/large/",
-  stems: new Map(L.rows.map(([stem, e2, e3, torsion]) => [stem, { stem, e2, e3, torsion }])),
+  stems: new Map(L.rows.map(([stem, e2, e3, torsion]) => [stem, { stem, e2, e3, torsion, bound: sharper.get(stem) ?? e3 }])),
 };
 /** Its classical classes (the free part at τ = 1) in the complete stems, with the products h₀, h₁, h₂, for the chart. */
 export function largeClassical() {

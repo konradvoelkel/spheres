@@ -37,6 +37,8 @@ mccabe.max-complexity = 16  # a flat match over the constructors of a term; all 
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011"]    # assert False is fine in tests
+# a research program, run only when the bounds are computed anew; its long functions follow the steps of the argument
+"scripts/ext_bounds.py" = ["C901", "PLR0915"]
 
 [tool.ruff.format]
 quote-style = "double"

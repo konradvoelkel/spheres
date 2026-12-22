@@ -4,7 +4,7 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { className, EXT, inStem, LARGE, LAST_STEM, largeClassical, powerOf2, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, powerOf2, stemLength } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -221,8 +221,8 @@ page(EXT.motivic.path, {
 {
   const done = LARGE.complete_to_stem;
   const rows = [...LARGE.stems.values()];
-  for (const { stem, e3 } of rows)
-    if ((stemLength(stem) ?? 0) > e3) throw new Error(`ext: stem ${stem} is larger than its E₃ bound`);
+  for (const { stem, bound } of rows)
+    if ((stemLength(stem) ?? 0) > bound) throw new Error(`ext: stem ${stem} is larger than its bound`);
   const fmt = (n) => n.toLocaleString("en-US");
   const unknown = rows.filter((r) => stemLength(r.stem) === null).map((r) => r.stem);
   const title = `Ext over ℂ at 2 up to stem + filtration ${LARGE.tmax}: a computed table`;
@@ -255,24 +255,41 @@ page(EXT.motivic.path, {
       `${dotChart(largeClassical(), done.classical)}<p class="legend">Across: the stem. Up: the Adams filtration. Lines: ` +
       "multiplication by h₀ (upright), h₁ (slope 1) and h₂ (slope 1/3, thin).</p>\n" +
       '<h2 id="stems">What each stem allows</h2><p>The first differentials, d₂, were computed by machine and published by ' +
-      `${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}. The classes they leave bound the 2-primary part of the stable stem. ` +
-      `For ${unknown.length} of these stems the atlas has no complete value at 2, so there the bound is what it can say. Later ` +
-      "differentials can make the group much smaller than the bound.</p>" +
+      `${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}. The classes they leave bound the 2-primary part of the stable stem; from stem ${BOUND_STEMS[0]} on, ` +
+      '<a href="#bounds">longer differentials</a> lower the bound. ' +
+      `For ${unknown.length} of these stems the atlas has no complete value at 2, so there the bound is what it can say. The ` +
+      "group can be much smaller than the bound.</p>" +
       '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
       '<th scope="col">After d₂</th><th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
       '<th scope="col">Further classes over ℂ, killed by a power of τ</th></tr></thead><tbody>' +
       rows
-        .map(({ stem, e2, e3, torsion }) => {
+        .map(({ stem, e2, e3, bound, torsion }) => {
           const n = stemLength(stem);
           const url = stemUrl(stem);
           return (
             `<tr><th scope="row" id="stem-${stem}">${url ? `<a href="${url}#adams">${pi(stem)}</a>` : pi(stem)}</th><td>${e2}</td>` +
-            `<td>${e3}</td><td>${powerOf2(e3)}</td><td>${n === null ? "not known here" : powerOf2(n)}</td>` +
+            `<td>${e3}</td><td>${powerOf2(bound)}</td><td>${n === null ? "not known here" : powerOf2(n)}</td>` +
             `<td>${torsion ?? "not complete"}</td></tr>`
           );
         })
         .join("\n") +
       "</tbody></table></div>\n" +
+      `<h2 id="bounds">The bounds for the stems ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}</h2><p>These are a conclusion of the atlas: no source ` +
+      "states them. They hold if the published tables they use are right. No group is determined by them.</p><ul>" +
+      `<li><strong>d₃.</strong> The differentials d₃ up to stem 90 are known (${zenodo(6987157, "Isaksen–Wang–Xu")}). Beyond, the program ` +
+      "looks for all d₃ that respect the products and the motivic weight, and counts what they have in common.</li>" +
+      "<li><strong>Every length.</strong> A class that supports a differential in the motivic cofibre of τ does not survive in the sphere " +
+      `either, if no class killed by a power of τ interferes. The differentials there were computed by machine and published (${zenodo(6987227, "Isaksen–Wang–Xu")}); ` +
+      "the table over ℂ on this page says where nothing interferes.</li></ul>" +
+      "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 60 and 80. Up to stem 90 it never found a differential " +
+      "that the published tables do not have. No person has refereed the argument yet. " +
+      "Least certain are the stems 111, 112, 116 and 117, where the bound uses entries of the machine table for the cofibre that no " +
+      "second table confirms, and 108 and 109, where it uses a differential that is missing from the published classical chart. " +
+      (REPO
+        ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
+          `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
+        : "") +
+      '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
       '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas on one computer with a graphics card, with ' +
       `<a href="${LARGE.program}">the program <code>cmot</code></a>, a part of the atlas’s fork of ` +
       '<a href="https://github.com/SpectralSequences/sseq">sseq</a>. It resolves over the motivic Steenrod algebra with ' +
@@ -304,7 +321,7 @@ page("/ext/", {
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a>, stem + filtration up to ` +
     `${EXT.classical.tmax}, with names; <a href="${LARGE.path}">a large table</a> up to ${LARGE.tmax}</td></tr>` +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
-    `<td>only how many classes d₂ leaves in a stem, in <a href="${LARGE.path}">the large table</a></td></tr>` +
+    `<td>only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a></td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td><td>not yet</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +

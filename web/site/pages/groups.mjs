@@ -359,8 +359,11 @@ function adamsHtml(k) {
     return (
       `<h2 id="adams">On the Adams E₂ page</h2><p>Stem ${k} has ${large.e2 === 1 ? "one class" : `${large.e2} classes`}` +
       (large.e3 < large.e2 ? `, and ${large.e3 === 1 ? "one is" : `${large.e3} are`} left after the differentials d₂` : "") +
-      `. So the 2-primary part of ${P} has at most ${powerOf2(large.e3)} elements` +
-      (n === null ? "" : n === large.e3 ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
+      (large.bound < large.e3
+        ? `. With the longer differentials that the published data force, the 2-primary part of ${P} has at most ` +
+          `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
+        : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
+      (n === null ? "" : n === large.bound ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
       `. <a href="${LARGE.path}#stem-${k}">The large table</a> · <a href="/ext/">how the groups are computed</a></p>\n`
     );
   else if (!cs.length) text = `There is no class in stem ${k}, so ${P} has no 2-torsion.`;

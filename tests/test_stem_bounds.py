@@ -1,0 +1,32 @@
+"""The bounds of `scripts/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
+data that are not in the repository; its blind tests run with it."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+EXT = Path(__file__).resolve().parent.parent / "data" / "ext"
+
+
+def test_the_bounds_continue_the_large_table() -> None:
+    large = json.loads((EXT / "large-2.json").read_text(encoding="utf-8"))
+    after_d2 = {r[0]: r[2] for r in large["rows"]}
+    rows = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))[
+        "rows"
+    ]
+    assert [r[0] for r in rows] == list(range(91, 134))
+    for stem, e3, bound in rows:
+        assert e3 == after_d2[stem]
+        assert 0 < bound <= e3
+
+
+def test_the_bounds_leave_room_for_the_image_of_j() -> None:
+    """In stem 8k + 7 the image of J alone has 2-primary order 2^(4 + v_2(k + 1))."""
+    rows = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))[
+        "rows"
+    ]
+    for stem, _, bound in rows:
+        if stem % 8 == 7:
+            k = (stem + 1) // 8
+            assert bound >= 4 + (k & -k).bit_length() - 1

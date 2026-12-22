@@ -55,7 +55,7 @@ def classes_in(name: str, stem: int, weight: int | None = None) -> int | None:
 def _large() -> tuple[
     dict[int, int], int, dict[int, list[tuple[int, int | None]]]
 ]:
-    """The large table: the classical classes left after d_2 by stem; the last complete stem over C; over C the weights and
+    """The large table: the classical classes left after d_2 by stem, from stem 91 on the bounds of `ext_bounds.py`; the last complete stem over C; over C the weights and
     the killing powers of tau by stem."""
     d = _table("large-2")
     text = gzip.decompress((EXT_DIR / d["table"]).read_bytes()).decode()
@@ -64,14 +64,15 @@ def _large() -> tuple[
         k = int(r["tau_torsion"]) if r["tau_torsion"] else None
         over_c.setdefault(int(r["stem"]), []).append((int(r["weight"]), k))
     return (
-        {r[0]: r[2] for r in d["rows"]},
+        {r[0]: r[2] for r in d["rows"]}
+        | {r[0]: r[2] for r in _table("stem-bounds-2")["rows"]},
         d["complete_to_stem"]["C"],
         over_c,
     )
 
 
 def large_bound(stem: int, weight: int | None = None) -> int | None:
-    """The bound of the large table: classically the classes left after d_2, over C all classes in the weight."""
+    """The bound of the large table: classically the classes left after the known differentials, over C all classes in the weight."""
     e3, last, over_c = _large()
     if weight is None:
         return e3.get(stem)
