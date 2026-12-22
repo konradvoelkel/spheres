@@ -145,6 +145,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | File | What it is |
 |---|---|
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `AdamsFiltration.lean` | The mod $p$ Adams filtration of an element of a homotopy group or a stable stem, by factorization through maps that are zero on homology (`StableStem.AdamsFiltrationAtLeast`), for the statement that $\theta_6$ exists; $0$ has every filtration, the identity of a sphere does not. Why the statement says that $h_6^2$ survives is in the file, in words |
 | `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
 | `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
 | `ProjectivePlane.lean` | The square of a nonzero class of `H²(CP²; k)` is not zero (Poincaré duality); maps from the projective line extend over the plane if `π₃` of the target vanishes |

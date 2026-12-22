@@ -5,6 +5,11 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The Lean statement of [$\theta_6$](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_theta6/) says what the entry says: some
+  element of $\pi^s_{126}$ does not have mod 2 Adams filtration $\geq3$, which is the survival of $h_6^2$. Before, it said only
+  $\pi^s_{126}\neq0$, which already follows from a class of order 3. The Adams filtration is a new definition, by maps that are zero on homology. The
+  statement has no proof, and why it means the survival of $h_6^2$ is argued in words
+  (`lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`). Other statements that say less than their item: `research/lean-weaker-statements.md`.
 - The charts of the Adams $E_2$ page, [classical](https://spheres.konradvoelkel.com/ext/classical/) and [over $\mathbb{C}$](https://spheres.konradvoelkel.com/ext/motivic-c/), are drawn
   from the atlas's large table and go to stem 95 (before: stem + filtration 60), with the names of Isaksen, Wang and Xu matched to the classes by their
   products. [`/ext/`](https://spheres.konradvoelkel.com/ext/#hopf) says how $h_0,h_1,h_2,h_3$ belong to 2 and the Hopf maps $\eta,\nu,\sigma$.

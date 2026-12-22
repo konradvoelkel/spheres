@@ -22703,8 +22703,8 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'that θ_6 is nonzero follows from its detection by the nonzero permanent cycle h_6²; the open status of the group is the atlas''s'
-    lean: {status: none}
+      note: 'that θ_6 is nonzero follows from its detection by the nonzero permanent cycle h_6²; the open status of the group is the atlas''s. The Lean statement says that some element of the stem does not have mod 2 Adams filtration ≥ 3; that this is the survival of h_6² is an argument in words (lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean), not checked by Lean, and the framed manifolds are not in it'
+    lean: {status: stub, statement: '∃ x : StableStem 126, ¬ StableStem.AdamsFiltrationAtLeast 2 3 x'}
     added: '2026-12-04'
   - id: classical_stable_pi_126_three_primary_beta_9_4
     atlas: classical_stable

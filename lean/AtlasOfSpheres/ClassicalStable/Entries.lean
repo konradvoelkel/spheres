@@ -374,13 +374,13 @@ theorem classical_stable_pi_125_nonzero :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_125_nonzero
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_126_theta6  sha256:838664e655dbe4a0
+-- ATLAS-STUB-BEGIN: classical_stable_pi_126_theta6  sha256:d845b8d8b00107b7
 /-- Atlas `classical_stable_pi_126_theta6`: The 126-stem contains a Kervaire invariant class.
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (nonzero).
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_theta6/ -/
 theorem classical_stable_pi_126_theta6 :
-    Nontrivial (StableStem 126) := by
+    ∃ x : StableStem 126, ¬ StableStem.AdamsFiltrationAtLeast 2 3 x := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_126_theta6

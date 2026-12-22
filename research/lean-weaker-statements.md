@@ -1,0 +1,59 @@
+# Lean statements that say less than their item
+
+2026-12-22. The list and the proposal for a note on the page; nothing of §3 is decided or built. The entry `classical_stable_pi_126_theta6` was the
+occasion: its Lean statement said only that $\pi^s_{126}\neq0$, which already follows from the $3$-primary class of
+`classical_stable_pi_126_three_primary_beta_9_4`. It now says that some element does not have mod 2 Adams filtration $\geq3$
+(`lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`; the file explains in words why this is the survival of $h_6^2$).
+
+## 1. How the list was made
+
+The generator writes `Nontrivial G` for the bound `nonzero`, "there is an injective homomorphism $A\to G$" for `contains` and "a surjective one"
+for `surjects_onto`. All statements of these shapes were compared with title and text of their items. Items whose value is a whole group are not in
+the list: there the text often names generators too, but the statement gives the value.
+
+## 2. The items
+
+**A particular class is named, Lean says only that a group is nonzero or contains a cyclic group.**
+
+| Items | What Lean leaves out | A faithful statement needs |
+|---|---|---|
+| `classical_stable_pi_62_theta5` | that the element of order 2 is a $\theta_5$ | nothing new: `∃ x : StableStem 62, 2 • x = 0 ∧ ¬ StableStem.AdamsFiltrationAtLeast 2 3 x` (in stem 62 the lines 0 to 2 hold only $h_5^2$) |
+| `classical_stable_pi_125_nonzero` | the class $\bar\kappa^4\{w\}$, and that it is not in the image of $J$, which the title says | the title can be said now: an element outside the range of `JSuspension.stableJHom 125` (`lean/AtlasOfSpheres/Theory/Groups/JStableHom.lean`); the class needs products and $w$ |
+| `classical_stable_pi_126_two_primary_coker_j_kervaire_zero`; the 13 cells of `bhhm_coker_j_two_primary_stems_96_122` | not in the image of $J$; Kervaire invariant 0 | "not in the image of $J$" can be said now, as above; in stem 126 invariant 0 is filtration $\geq3$, in the other stems it is no condition |
+| `classical_stable_pi_112_three_primary_coker_j` | $\beta_{6/3}\beta_1^3$, not in the image of $J$ | the second part can be said now, as above; the class needs the $\beta$ family |
+| `classical_stable_pi_{110,114,118,122,126}_three_primary_beta_*` (5) | the class $\beta_{9/j}$ | the Adams–Novikov spectral sequence, or a filtration by $BP$-homology like the one by mod $p$ homology |
+| `mrw_beta_family_nonzero`, `mrw_alpha1_beta_products_nonzero` | $\beta_t$, $\alpha_1\beta_s$; that $p$ does not divide $\beta_t$ | Toda's construction of $\beta_t$ by self-maps of cofibres; products |
+| `toda_1960_alpha_p3` to `_p37` (11) | $\alpha_j(n)$, a suspension of an element born on $S^3$ | "is a suspension from $S^3$" can be said with `sphereSuspensionHom`; $\alpha_j$ itself needs Toda brackets |
+| `adams_image_of_j_summand`; the 21 cells of `adams_image_of_j_stems_91_124` | that the subgroup is the image of $J$, and a direct summand (four cells give an injection and a surjection, not one splitting the other) | both can be said now, with `JSuspension.stableJHom`; for the $\mu_k$ in the table only the summand |
+| `bbq_192_periodic_not_tmf_detected`, `bbq_192_periodic_tmf_detected_simple_torsion`, `cd_192_periodic_order_{2,4,8}`, `hm_kappa_bar_192_periodic` | the image in $\pi_*\mathit{tmf}$; the periodicity | $\mathit{tmf}$ and its unit map |
+| `bq_192_periodic_simple_eta_torsion` | $\eta x=0$; the image in $\pi_*\mathit{tmf}$ | products in the stable stems; $\mathit{tmf}$ |
+| `andrews_eta_4_c`; `andrews_w1_periodic_*_c` (6) | $\eta_4$, $P^n(\nu)$ and the others | the motivic Adams–Novikov spectral sequence; self-maps |
+| `quigley_v1_periodic_*` (5) | $v_1^{4i}\eta$ and the others | the motivic Adams spectral sequence; self-maps |
+| `classical_stable_pi_51`, `classical_stable_pi_60`, `hornbostel_pi_9_5_c` | that the subgroup is the whole $2$-primary part; the generators | the $2$-primary part can be said now, by tensoring with $\mathbb{Z}_2$ as other entries do |
+
+**A particular map is named, Lean says only that some injective or surjective map exists.**
+
+| Items | The map |
+|---|---|
+| `levine_weight_zero_faithful`, `zargar_weight_zero_away_from_p` | the constant functor $c$ |
+| `rondigs_z_p_first_stem` | the unit map to $\mathbf{kq}$ |
+
+**The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`.
+
+**The same shape, nothing missing**: `imw_s2_s3_nonvanishing`, `imw_s2_s3_contains_z3`, `imw_s2_s3_contains_z15`, `mahowald_image_of_j_nonvanishing` (they claim no more than
+that the groups are nonzero or contain $\mathbb{Z}/n$).
+
+## 3. Proposal: a note on the page
+
+An optional field `lean.weaker` for entries, families and tables: one sentence that says what the Lean statement leaves out. Where it is set, the page
+shows under the statement
+
+> The Lean statement is weaker than the text: it says only that the group contains an element of order 2, not that this element is $\theta_5$.
+
+A proof of such a statement would not prove the item, so "proved in Lean" would have to read "a weaker statement is proved in Lean" there. None of the
+statements above is proved today (`lean/proved.txt`). A test can require the field for every statement of the three shapes of §1, with an
+explicit "nothing missing" for the last group, so that a new item cannot slip through.
+
+Order of work: the field and the test; then $\theta_5$ and the $2$-primary parts, which need no new notion; then the items about the image of $J$ (38 statements), for which
+`JSuspension.stableJHom` is there. `scripts/atlas/lean_maps.py` still refuses the map rules of `stable_j_homomorphism` with the reason "has no Lean
+definition yet"; that is to be looked at in the same step.
