@@ -3,6 +3,11 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## Unreleased
+
+- [`/tools/`](https://spheres.konradvoelkel.com/tools/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
+  $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas.
+
 ## 2026-12-22 — v0.9.0: the Ext pages, new values, more careful labels
 
 - Announced on [`/news/`](https://spheres.konradvoelkel.com/news/); what it contains is in the entries from here to `v0.8.0`. The statements proved in

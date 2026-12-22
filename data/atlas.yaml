@@ -30899,7 +30899,7 @@ efforts:
     title: SpectralSequences/sseq (ext-rs, sseq_gui, steenrod_calculator, chart)
     system: program
     status: available
-    what: Ext over the Steenrod algebra at any prime for user-defined modules; Adams d₂ via the secondary Steenrod algebra; Massey products; unstable Adams E2 of spheres; web chart viewer with Leibniz propagation.
+    what: Ext over the Steenrod algebra at any prime for user-defined modules, also over the C-motivic Steenrod algebra modulo τ (module Ctau), where Nassau's algorithm works too since November 2026; Adams d₂ via the secondary Steenrod algebra; Massey products; unstable Adams E2 of spheres; web chart viewer with Leibniz propagation.
     where:
       - url: https://github.com/SpectralSequences/sseq
     people:
@@ -30909,17 +30909,23 @@ efforts:
     about:
       - iwx_stable_stems_20_90
       - classical_stable_pi_85_iwx
-    range: "p=2: additive data to stem 256, products and d₂ to stem 200 (Zenodo 8021736); Chua's algorithm decided unknown d₂–d₅ through stem 95 (arXiv 2105.07628)."
+    range: "p=2: additive data to stem 256, products and d₂ to stem 200 (Zenodo 8021736); Chua's algorithm decided unknown d₂–d₅ through stem 95 (arXiv 2105.07628). Timed for the atlas on an 8-core desktop (2026-12-22, commit 49b3f0b), modulo τ and with Nassau's algorithm: internal degree 70 in 1 s, 100 in about 20 s, 130 in 5 min; the numbers of generators agree with the atlas's own resolution in every bidegree up to 70."
     language: Rust (JS/WASM web front end)
     license: Apache-2.0 OR MIT (GitHub reports Apache-2.0)
     maintained: null
-    extend: Script box-limited recomputations of Ext/d₂ and diff them against atlas-cited charts; add C- or R-motivic module presets.
+    extend: Compute the atlas's Ext tables with it, with the atlas's own program as a check, once the lift from Ctau to the C-motivic sphere is merged; restrict Nassau's corrections to the rows of the generator's weight (in a test for the atlas this halved the time modulo τ at degree 100); add R-motivic modules.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-22'
+      by: claude-opus-5-6
       sources:
         - https://github.com/SpectralSequences/sseq
-    note: 'Last activity: 2026-12-05.'
+        - https://github.com/SpectralSequences/sseq/pull/303
+        - https://github.com/SpectralSequences/sseq/pull/288
+        - https://github.com/SpectralSequences/sseq/pull/289
+        - https://github.com/SpectralSequences/sseq/pull/290
+        - https://github.com/SpectralSequences/sseq/pull/271
+        - https://github.com/SpectralSequences/sseq/pull/315
+    note: 'Last activity: 2026-12-22. Open pull requests on that day: the lift from Ctau to the C-motivic sphere (288), the τ-Bockstein or algebraic Novikov spectral sequence (289), C-motivic products and Massey products (290), multiplication on a GPU (271), and the Gröbner basis method of W. Lin (315, by C. Nassau).'
   - id: lin_sseqcpp
     kind: tool
     title: Weinan Lin's SSeqCpp (Adams resolutions and the 'ss' differential prover)
@@ -30956,7 +30962,7 @@ efforts:
     title: Christian Nassau's Steenrod library (resolution engine, Tcl interface)
     system: program
     status: available
-    what: Milnor-basis Steenrod arithmetic and minimal resolutions at any prime, including sub-Hopf algebras (vanishing-line algorithm, arXiv 1910.04063).
+    what: Milnor-basis Steenrod arithmetic and minimal resolutions at any prime, including sub-Hopf algebras (vanishing-line algorithm, arXiv 1910.04063, whose section 7 also sketches the C-motivic case, resolving modulo τ and then correcting the differentials).
     where:
       - url: https://github.com/cnassau/steenrod
     people:
@@ -31208,11 +31214,11 @@ efforts:
     maintained: null
     extend: Compare Ext ranks against Lin's t≤261 and sseq's stem-256 data.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-22'
+      by: claude-opus-5-6
       sources:
         - https://github.com/wulx02/min_res
-    note: 'Last activity: 2026-09-07.'
+    note: 'Last activity: 2026-09-07. The README describes the run to degree 350: 8 nodes with 40 cores each and about 1,500 GB of memory in all.'
     unconfirmed: true
   - id: chatham_spectralsequences_latex
     kind: tool
