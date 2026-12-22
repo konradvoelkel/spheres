@@ -191,3 +191,86 @@ def test_the_cofibre_index_runs_across_weights() -> None:
         found = ct.cofibre_basis_from_maps(folder, 20)
     assert found[15, 8, 8] == {0}
     assert found[15, 8, 10] == {1}
+
+
+def test_the_lifts_of_a_class_are_a_coset_of_the_kernel() -> None:
+    """The rule of the top cell must quantify over lifts: the value delta(d_r z) does not depend on the
+    lift, but the first page on which z supports a differential does, so taking the first lift is weaker."""
+    cols = [0b001, 0b010, 0b011]  # the third column is the sum of the first two
+    for want in (0b001, 0b010, 0b011):
+        lifts = ct.solve_f2(cols, want)
+        assert lifts is not None
+        assert len(lifts) == 2  # the kernel is {0, 111}
+        for z in lifts:
+            acc = 0
+            for j, c in enumerate(cols):
+                if z >> j & 1:
+                    acc ^= c
+            assert acc == want
+    assert (
+        ct.solve_f2(cols, 0b100) == []
+    )  # not in the image: the class does not lift
+
+
+def test_a_target_is_pushed_forward_from_its_own_support_only() -> None:
+    """delta of one vector needs only the names it is made of. Demanding every column of the degree threw
+    away 414 of 420 cases for no mathematical reason."""
+    maps = ct.Maps()
+    maps.top["a"] = ((5, 3, 2), 0b01)
+    maps.top["b"] = ((5, 3, 2), 0b10)
+    names = {(6, 2, 1): ["a", "b", "unknown"]}
+    assert ct.delta_of_vector(names, maps, (6, 2, 1), 0b011) == (
+        (5, 3, 2),
+        0b11,
+    )
+    assert ct.delta_of_vector(names, maps, (6, 2, 1), 0b001) == (
+        (5, 3, 2),
+        0b01,
+    )
+    # the unknown column is only fatal when the vector actually uses it
+    assert ct.delta_of_vector(names, maps, (6, 2, 1), 0b100) is None
+    assert ct.delta_columns(names, maps, (6, 2, 1)) is None
+
+
+def test_a_class_hit_earlier_is_not_a_target_on_a_later_page() -> None:
+    """T3 names d_R(x) as delta(d_R z), which is a statement about E_R and not about Ext: if something can
+    already have hit it, the conclusion is false, not merely unproved."""
+    ext = ct.Ext()
+    g = (
+        8,
+        4,
+        0,
+    )  # one tau-free generator; `nonzero` reads the generators, not a listed basis
+    ext.weight[g] = 0
+    ext.torsion[g] = None
+    ext.by_bidegree[8, 4].append(g)
+    assert ct.no_earlier_boundary(
+        ext, (7, 6, 0), 2
+    )  # no page before 2: nothing can have hit it
+    assert not ct.no_earlier_boundary(
+        ext, (7, 6, 0), 3
+    )  # a d_2 from (8, 4, 0) could have
+    assert ct.no_earlier_boundary(ext, (7, 9, 0), 4)  # those sources are empty
+
+
+def test_the_two_cells_disagreeing_is_a_contradiction_not_a_preference() -> (
+    None
+):
+    dies = ct.Verdict("dies", "B1!", "d_2(x) = 70.15.0")
+    assert (
+        ct._cross_check(
+            dies,
+            ct.Verdict("dies", "T3", "d_2(x) = 70.15.0, the top cell of a d_2"),
+        )
+        is None
+    )
+    clash = ct._cross_check(
+        dies,
+        ct.Verdict("dies", "T3", "d_2(x) = 70.15.1, the top cell of a d_2"),
+    )
+    assert clash is not None and clash.status == "contradiction"
+    clash = ct._cross_check(
+        ct.Verdict("survives", "B2", ""),
+        ct.Verdict("dies", "T3", "d_2(x) = 1.2.3"),
+    )
+    assert clash is not None and clash.status == "contradiction"
