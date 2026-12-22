@@ -104,6 +104,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `weekly.bot_login` set to the machine user's login. Then the server role's change for the ledger (`ledger.db` into its
   own directory and group; the split itself is live), the first real weekly run only on Konrad's word
   (about $3.50), then `spheres_leads_pr: true`.
+- [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): whether the page gets a note such as
+  "the Lean statement is weaker than the text" (field `lean.weaker`, with a test), and then the faithful statements that need no new notion
+  ($\theta_5$, the 2-primary parts, the image of $J$).
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
   Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's

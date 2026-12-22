@@ -25,6 +25,7 @@ import AtlasOfSpheres.Theory.Foundations.FibreHomology
 import AtlasOfSpheres.Theory.Foundations.SerreGysin
 import AtlasOfSpheres.Theory.Foundations.SerreGysinHomology
 import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
+import AtlasOfSpheres.Theory.Classical.AdamsFiltration
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.SphereReflection
 import AtlasOfSpheres.Theory.Classical.SecondStem

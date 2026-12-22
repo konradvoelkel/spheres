@@ -4926,3 +4926,13 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   $\mathbb{C}^\times\otimes\mathbb{Q}$). Compared with the atlas's sections over $\mathbb{C}$ on quadric cells: $(2,1)\to(2,1)$, $(5,3)\to(3,2)$,
   $(6,3)\to(4,2)$, $(8,4)\to(6,3)$ and $(9,5)\to(6,3)$ agree.
 - `abh_survey_bijectivity_claim` resolved; the surjectivity rule stays `announced`.
+
+### 2026-12-22 — The Lean statement for $\theta_6$ (claude-opus-5-6)
+
+- `classical_stable_pi_126_theta6`: the Lean statement was $\pi^s_{126}\neq0$ and is now "some element does not have mod 2 Adams filtration
+  $\geq3$". No value and no citation changed.
+- The atlas's step, no second reader: that this is the survival of $h_6^2$. It uses the lines 0 to 2 of the Adams $E_2$-page in stem 126 (as quoted by
+  Lin–Wang–Xu, arXiv 2412.10879v2, p. 2; Adams's papers were not read) and the passage from spectra to spaces, written out in
+  `lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`.
+- Checked by Lean: $0$ has every filtration, so the statement implies $\pi^s_{126}\neq0$; the class of the identity of $S^{n+1}$ does not have
+  filtration $\geq1$, for every prime.

@@ -518,6 +518,13 @@ stabilization between them (`stabClassical`, the map of `stab_classical`; of the
 definitions too, and since 2026-12-15 the realizations, so no map is a placeholder any more). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
+A bound such as `nonzero` says less than an item about one particular class. For $\theta_6$ (entry
+`classical_stable_pi_126_theta6`, `lean.statement`, 2026-12-22) the statement is
+`∃ x : StableStem 126, ¬ StableStem.AdamsFiltrationAtLeast 2 3 x`: some element does not have mod 2 Adams filtration at least 3
+(`Theory/Classical/AdamsFiltration.lean`, by factorization through maps that are zero on mod $p$ homology). That this is the survival
+of $h_6^2$ is an argument in words in that file, not checked by Lean; the framed manifolds and the Kervaire invariant are not in the
+statement. The other items whose statement says less than their text are listed in `research/lean-weaker-statements.md`.
+
 The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Theory/Equivariant/Equivariant.lean`. For
 any group `G`, the based `G`-maps `Y → X` form a subspace of `C(Y, X)` (`BasedEquivariantMaps`, the fixed
 points of the based mapping space), and `EquivariantHomotopyGroup` is mathlib's `HomotopyGroup` of it: by
