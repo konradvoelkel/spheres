@@ -924,10 +924,16 @@ test("dissent: an open entry has a button to the form, prefilled with the entry 
 }) => {
   const w = watch(page, baseURL);
   await page.goto("/dissent/");
-  const open = page.locator('details.row:has(> [id="abh_survey_bijectivity_claim"])');
-  await open.locator("summary").click();
   await expect(page.locator("#dissent-resolved ~ details.row a.button", { hasText: "Resolve this" })).toHaveCount(0);
-  await open.locator("a.button", { hasText: "Resolve this" }).click();
+  // the entries open today have the button; with none open (since 2026-12-22) the page says so
+  const open = await page.locator("#dissent-open").count();
+  const buttons = page.locator("a.button", { hasText: "Resolve this" });
+  if (open) expect(await buttons.count()).toBeGreaterThan(0);
+  else await expect(page.locator("main")).toContainText("No entry is open at the moment.");
+  // the address such a button has, for one entry
+  await page.goto(
+    "/contribute/?atlas=motivic_unstable&target=p%3D3%2Cq%3D2&source=a%3D6%2Cb%3D3&item=abh_survey_bijectivity_claim",
+  );
   await expect(page).toHaveURL(/\/contribute\/\?/);
   await expect(page.locator("#f-atlas")).toHaveValue("motivic_unstable");
   await expect(page.locator("#f-target")).toHaveValue("p=3,q=2");
@@ -2489,6 +2495,8 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
+  expect(await html("/maps/")).toContain(line);
+  expect(await html("/dissent/")).toContain(line);
 });
 
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({

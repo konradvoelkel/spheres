@@ -4915,3 +4915,14 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   Hurewicz image. So the square in $\pi_{90}$ of any class with image $w$ is nonzero.
 - Entered: the problem `c2_fixed_points_split_diagonal`. Not computed: whether $i_*(w^2)$ is divisible by 2 in $\pi_{45}(P_{-45})$, and
   whether a class of order 2 has image $w$. `dugger_isaksen_2017_split_citation` is resolved as a wrong attribution (Konrad, 2026-12-22).
+
+### 2026-12-22 — The range of bijectivity in Asok–Bachmann–Hopkins's survey (claude-opus-5-6)
+
+- arXiv 2607.26190v1 (still the only version), text layer, pp. 2–3 and 14–16 again: Theorem 3 with footnote 1, the sketch of Theorem 1.5.1,
+  Remark 1.5.3. Asok–Fasel–Hopkins, arXiv 1909.05185v3, text layer: Theorem 5.3.3 (p. 57, $n>1$) and Theorem 5.3.11 (p. 60), over fields
+  that are not formally real.
+- The atlas's step, no second reader: with $H^i(\mathbb{C},\mathbb{Q}(j))$ in the degrees that occur, the fibre of the comparison is nonzero only for
+  $Q_{2r-2}\to Q_{2r-1}$ and $Q_{4r-2}\to Q_{2r}$, with kernel $\mathbb{C}^\times$ (in the second case $\mathbb{Q}$ modulo the Hopf invariants, extended by
+  $\mathbb{C}^\times\otimes\mathbb{Q}$). Compared with the atlas's sections over $\mathbb{C}$ on quadric cells: $(2,1)\to(2,1)$, $(5,3)\to(3,2)$,
+  $(6,3)\to(4,2)$, $(8,4)\to(6,3)$ and $(9,5)\to(6,3)$ agree.
+- `abh_survey_bijectivity_claim` resolved; the surjectivity rule stays `announced`.

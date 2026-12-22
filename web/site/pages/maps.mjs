@@ -6,7 +6,7 @@ import { atlases, B, bases, LEAN_BY, maps, V } from "../bundle.mjs";
 import { plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag, titleHtml } from "../links.mjs";
 import { afterParen, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { citeList } from "../sources.mjs";
+import { citeList, uncheckedNote } from "../sources.mjs";
 import { contribUrl, votes } from "../contribute.mjs";
 import { foldAll, foldRow, page, subnav } from "../frame.mjs";
 import { CONCEPT_MAP } from "../concept-map.mjs";
@@ -113,7 +113,7 @@ page("/maps/", {
                 title: titleHtml(r),
                 tags: `${prop}${r.status === "proved" ? "" : ` ${statusBadge(r.status)}`}`,
                 body:
-                  `<p>${inline(r.statement, r.id)}</p><dl class="facts"><dt>Map</dt><dd><a href="#map-${r.map}">` +
+                  `<p>${inline(r.statement, r.id)}</p>${uncheckedNote(r.citations)}<dl class="facts"><dt>Map</dt><dd><a href="#map-${r.map}">` +
                   `${inline(maps[r.map].label, r.id)}</a></dd><dt>Where</dt><dd><code>${esc(r.where)}</code></dd>` +
                   `<dt>Property</dt><dd>${PROP_LABEL[r.property]}` +
                   (r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : "") +

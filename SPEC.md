@@ -2800,8 +2800,10 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
 
 - **Field.** `proofs_unchecked: true` on a reference. It says nothing about the statements, which are read at their locators as always.
 - **Pages.** An entry, family, table or rule that cites such a work says under its answer "… is a recent preprint; its proofs were not
-  checked here"; `/refs/` has a badge. The drawer of a cell does not repeat it.
+  checked here"; so do a map rule on `/maps/` and an entry of `/dissent/`; `/refs/` has a badge. The drawer of a cell does not repeat it.
 - **Removal.** The field goes when the proofs are checked here or the paper is refereed.
+- **Also** on Asok–Bachmann–Hopkins's survey (arXiv 2607.26190; Konrad, 2026-12-22), whose theorems are announced with sketches. Its map rule
+  stays `announced`; the Dissent entry on its footnote 1 is resolved, since what is unchecked is a proof and not what the statement means.
 
 ### 13.43 The atlas's own conclusions, and what the pages say of a value (SEO audit, 2026-12-22; implemented the same day)
 

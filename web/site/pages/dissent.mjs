@@ -55,6 +55,9 @@ page("/dissent/", {
     "here belittles the authors, on whose work the atlases rest. " +
     "Each erratum is also shown in the drawer of the cells it is about.</p>" +
     (ERRATA.length ? foldAll : "<p>Nothing recorded yet.</p>") +
+    (ERRATA.length && ERRATA.every((e) => e.resolution.state === "resolved")
+      ? "<p>No entry is open at the moment.</p>"
+      : "") +
     DISSENT_STATES.map(([state, label]) => {
       const groups = Object.entries(ERRATUM_KIND)
         .map(([k, kl]) => [k, kl, errataIn(state, k)])

@@ -11,6 +11,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   say at which resolution a page was read or on whose word an entry was made (112 texts; `docs/VERIFICATION.md` has the record).
 - The fixed point map $\pi^{C_2}_{2w,w}\to\pi_w$: whether it splits for $w\geq31$, with $w=45$ as the best candidate for a failure, is an open problem of
   its own (`c2_fixed_points_split_diagonal`); the Dissent entry on the wrong citation (`dugger_isaksen_2017_split_citation`) is resolved.
+- The last open Dissent entry, on when Asok–Bachmann–Hopkins's comparison map of quadrics is bijective (`abh_survey_bijectivity_claim`), is resolved:
+  their method gives bijective for $n\geq m$ except $(n,m)=(4r-2,2r)$, with kernel $\mathbb{C}^\times$. The survey is marked as a preprint whose
+  proofs were not checked here.
 - CI: the Lean job may take 120 minutes and saves the TauCeti build right after building it; a push to `main` no longer stops the run
   before it.
 

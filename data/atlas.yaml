@@ -2151,6 +2151,7 @@ references:
       Bachmann–Hopkins's Theorem 1.4.9 (p. 13), the resolution of the Wilson space hypothesis, stated without a
       reference. Used by the map rule `abh_quadrics_complex_realization_onto` (status announced), the note
       `beyond_algebraic_vs_topological_quadrics` and two errata.
+    proofs_unchecked: true
   - id: BalderramaPstragowski2026Malcev
     type: preprint
     authors: [William Balderrama, Piotr Pstrągowski]
@@ -23810,7 +23811,7 @@ notes:
       Asok, Bachmann and Hopkins announce in a survey that complex realization of morphisms of complex affine quadrics is
       onto $\pi_n(S^m)$ for $n\geq m$ (map rule `abh_quadrics_complex_realization_onto`). They add that the comparison map
       is usually bijective, its failures coming from copies of $\mathbb{C}^\times$ in Morel's groups and from the Whitehead
-      square of the identity, but state no precise bijectivity theorem (Dissent `abh_survey_bijectivity_claim`). Their
+      square of the identity. Their method gives the range: for $n\geq m$ only $(n,m)=(4r-2,2r)$ fails, with kernel $\mathbb{C}^\times$ (the atlas's reading, [Dissent](/dissent/#abh_survey_bijectivity_claim)). Their
       proofs rest on Bachmann–Hopkins's resolution of the Wilson space hypothesis, stated without proof. Balderrama and
       Pstrągowski build unstable synthetic deformations, among them $MU$-synthetic spaces, leave the unstable cofibre-of-$\tau$
       formalism to sequels, and announce that the same forthcoming Bachmann–Hopkins work relates $\mathbb{C}$-motivic spaces
@@ -28149,14 +28150,34 @@ errata:
           a: 7
           b: 4
     resolution:
-      state: open
-      text: "Not settled by the survey, which gives no complete proofs of its main theorems (p. 3). One family of failures can be located: the second source, $[u]$ followed by the Whitehead square of the identity, lies in $\\pi_{4m-2,2m-1}(S^{2m,m})$, that is in the maps $Q_{4m-2}\\to Q_{2m}$, for every $m\\geq1$ (the atlas's indexing). That these are the only failures for $n\\geq m$ rests on the survey's announced theorem; a later source with the theorem and its range would settle it."
-    atlas_choice: The atlas enters only the surjectivity of Theorem 3, as an announced map rule on the quadric cells over $\mathbb{C}$ (`abh_quadrics_complex_realization_onto`); no isomorphism, and so no value carried from the classical groups to the motivic ones.
+      state: resolved
+      text: >-
+        The precise statement can be read off the method of Remark 1.5.3. After profinite completion the comparison is an
+        equivalence, so failures come from the rational models: $Q_{2r-1}\to K(\mathbb{Z}(r),2r-1)$ is a rational equivalence, and
+        $Q_{2r}$ is rationally the fibre of the squaring map $K(\mathbb{Z}(r),2r)\to K(\mathbb{Z}(2r),4r)$. On a quadric $Q_n$ these
+        involve only the groups $H^i(\mathbb{C},\mathbb{Q}(j))$ with $i=2j$ or $2j\pm1$, and the only one that differs from topology is
+        $H^1(\mathbb{C},\mathbb{Q}(1))=\mathbb{C}^\times\otimes\mathbb{Q}$. It occurs for $Q_{2r-2}\to Q_{2r-1}$, where $n<m$
+        (Morel's groups), and for $Q_{4r-2}\to Q_{2r}$ (the Whitehead square). So for $n\geq m$ the map is bijective, except that
+        for $(n,m)=(4r-2,2r)$, $r\geq1$, it is onto with kernel $\mathbb{C}^\times$. This is the atlas's reading. The groups the atlas
+        has agree, among them $\pi_{2,1}(S^{2,1})(\mathbb{C})=\mathbb{Z}\oplus\mathbb{C}^\times$ and
+        $\pi_{6,3}(S^{4,2})(\mathbb{C})=\mathbb{C}^\times\oplus\mathbb{Z}/2$. What the survey means is thereby settled, not that it is
+        proved: it is a recent preprint, it announces the theorem without a complete proof, and the proofs were not checked here.
+      by:
+        - {ref: AsokBachmannHopkins2026Survey, locator: 'Remark 1.5.3 (v1, p. 16), with the proof sketch of Theorem 1.5.1 (pp. 14–15)'}
+        - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5.3.3 (v3, p. 57) and Theorem 5.3.11 (v3, p. 60)'}
+    atlas_choice: >-
+      The atlas enters only the surjectivity of Theorem 3, as an announced map rule on the quadric cells over $\mathbb{C}$
+      (`abh_quadrics_complex_realization_onto`). The bijectivity is recorded here and carries no value from the classical groups to the
+      motivic ones, since it is announced and the range is the atlas's reading.
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-11'
-      note: Read on the page images of arXiv 2607.26190v1, pp. 2 and 16. The two possible meanings of bijective are the atlas's. The location of the second family added on 2026-12-15.
+      by: claude-opus-5-6
+      date: '2026-12-22'
+      note: >-
+        Survey read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (2026-12-11), and again in the text layer, pp. 2–3 and 14–16
+        (2026-12-22; v1 is still the only version). Asok–Fasel–Hopkins's Theorems 5.3.3 and 5.3.11 read in the text layer of arXiv
+        1909.05185v3; they need a field that is not formally real, as $\mathbb{C}$ is. The computation with the rational models is the
+        atlas's, drafted by Claude, without a second reader.
     added: '2026-12-11'
   - id: morel_2012_lemma_2_9_second_third
     kind: misprint
