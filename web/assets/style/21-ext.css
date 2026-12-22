@@ -30,6 +30,10 @@
 .ext-chart .tau {
   stroke-dasharray: 3 2;
 }
+.ext-chart .dots {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
 .ext-chart circle {
   fill: var(--ink);
   stroke: var(--ink);

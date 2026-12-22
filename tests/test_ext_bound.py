@@ -36,6 +36,18 @@ def test_nothing_is_claimed_where_the_table_is_incomplete() -> None:
     assert checks_ext.classes_in("motivic-c-2", 31, 3) is None
 
 
+def test_the_large_table_sharpens_the_bound() -> None:
+    # classically d_2 counts: stem 14 has 5 classes, 4 after d_2(h_4) = h_0 h_3^2
+    assert checks_ext.large_bound(14) == 4
+    assert checks_ext.large_bound(0) is None
+    assert checks_ext.large_bound(10**6) is None
+    for stem in range(1, 31):
+        for w in range(-2, stem + 2):
+            assert checks_ext.large_bound(stem, w) == checks_ext.classes_in(
+                "motivic-c-2", stem, w
+            )
+
+
 def test_two_length() -> None:
     assert checks_ext.two_length(T.NF(torsion=(2, 3, 8))) == 4
     assert checks_ext.two_length(T.NF()) == 0
@@ -50,18 +62,17 @@ def test_the_atlas_against_the_bound(
     fill their bound."""
     A, plain = real_atlas(), real_plain()
     assert list(checks_ext.check_ext_bound(A, plain)) == []
-    real = checks_ext.classes_in
+    real = checks_ext.large_bound
     seen: Counter[str] = Counter()
 
-    def one_less(name: str, stem: int, weight: int | None = None) -> int | None:
-        n = real(name, stem, weight)
+    def one_less(stem: int, weight: int | None = None) -> int | None:
+        n = real(stem, weight)
         if n is not None:
-            seen[name] += 1
+            seen["classical" if weight is None else "C"] += 1
         return None if n is None else n - 1
 
-    monkeypatch.setattr(checks_ext, "classes_in", one_less)
+    monkeypatch.setattr(checks_ext, "large_bound", one_less)
     found = list(checks_ext.check_ext_bound(A, plain))
     assert {f.code for f in found} == {"E103"}
-    print(seen, Counter(f.message.split("table ")[1].split()[0] for f in found))
-    assert seen["classical-2"] >= 40
-    assert seen["motivic-c-2"] >= 80
+    assert seen["classical"] >= 80
+    assert seen["C"] >= 80

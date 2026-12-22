@@ -190,6 +190,49 @@ export function extChart(cs, tmax) {
   );
 }
 
+/** A chart without links or names, for a table of thousands of classes: the classes of positive stem as dots, the products
+ *  with h₀, h₁, h₂ as lines. `last`: the last stem. */
+export function dotChart(cs, last) {
+  const u = 11;
+  const shown = cs.filter((c) => c.stem > 0);
+  const top = Math.max(...shown.map((c) => c.f)) + 1;
+  const W = LEFT + (last + 1) * u + 10;
+  const H = TOP + (top + 1) * u + 28;
+  const Y = (f) => H - 28 - (f + 0.5) * u;
+  const group = new Map();
+  for (const c of shown) {
+    const k = `${c.stem},${c.f}`;
+    group.set(k, [...(group.get(k) || []), c]);
+  }
+  const X = new Map();
+  for (const g of group.values())
+    g.forEach((c, j) =>
+      X.set(c.i, LEFT + (c.stem + 0.5) * u + (j - (g.length - 1) / 2) * Math.min(3, (u - 3) / g.length)),
+    );
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const out = [];
+  for (let s = 0; s <= last; s += 10)
+    out.push(
+      `<path class="g" d="M${LEFT + (s + 0.5) * u} ${TOP}V${H - 28}"/>` +
+        `<text x="${LEFT + (s + 0.5) * u}" y="${H - 12}" text-anchor="middle">${s}</text>`,
+    );
+  for (let f = 0; f <= top; f += 10)
+    out.push(
+      `<path class="g" d="M${LEFT} ${Y(f)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(f) + 4}" text-anchor="end">${f}</text>`,
+    );
+  for (const i of [2, 1, 0]) {
+    const lines = shown.flatMap((c) =>
+      c.h[i].filter(([t]) => X.has(t)).map(([t]) => `M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(t))} ${Y(cs[t].f)}`),
+    );
+    out.push(`<path class="h${i}" d="${lines.join("")}"/>`);
+  }
+  out.push(`<path class="dots" d="${shown.map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}h0`).join("")}"/>`);
+  return (
+    `<div class="tablewrap ext-wrap"><svg class="ext-chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
+    `${out.join("")}</svg></div>`
+  );
+}
+
 /** The classical classes with, where they have no name, the one of the class over ℂ they are the image of under τ = 1: the
  *  classical table is the free part of the one over ℂ, row by row in the same order. `over`: that class, on each. */
 export function namedByTau(classical, motivic) {

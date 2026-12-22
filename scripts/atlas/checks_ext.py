@@ -5,6 +5,8 @@ Guillou-Isaksen, arXiv 1501.02872v1, p. 1; over C Dugger-Isaksen, arXiv 0901.163
 
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 from functools import cache
 from typing import Any
@@ -49,6 +51,39 @@ def classes_in(name: str, stem: int, weight: int | None = None) -> int | None:
     )
 
 
+@cache
+def _large() -> tuple[
+    dict[int, int], int, dict[int, list[tuple[int, int | None]]]
+]:
+    """The large table: the classical classes left after d_2 by stem; the last complete stem over C; over C the weights and
+    the killing powers of tau by stem."""
+    d = _table("large-2")
+    text = gzip.decompress((EXT_DIR / d["table"]).read_bytes()).decode()
+    over_c: dict[int, list[tuple[int, int | None]]] = {}
+    for r in csv.DictReader(text.splitlines()):
+        k = int(r["tau_torsion"]) if r["tau_torsion"] else None
+        over_c.setdefault(int(r["stem"]), []).append((int(r["weight"]), k))
+    return (
+        {r[0]: r[2] for r in d["rows"]},
+        d["complete_to_stem"]["C"],
+        over_c,
+    )
+
+
+def large_bound(stem: int, weight: int | None = None) -> int | None:
+    """The bound of the large table: classically the classes left after d_2, over C all classes in the weight."""
+    e3, last, over_c = _large()
+    if weight is None:
+        return e3.get(stem)
+    if not 0 < stem <= last:
+        return None
+    return sum(
+        1
+        for w, k in over_c.get(stem, [])
+        if weight <= w and (k is None or weight > w - k)
+    )
+
+
 def two_length(nf: T.NF) -> int | None:
     """The length of the 2-primary part of a finite group; None for any other normal form."""
     if not nf.concrete or not nf.integral or nf.rank:
@@ -76,7 +111,7 @@ def check_ext_bound(A: Atlas, d: dict[str, Any]) -> Findings:
         kind = A.kind(c.atlas)
         if kind not in TABLES or c.term is None:
             continue
-        base, name = TABLES[kind]
+        base, _ = TABLES[kind]
         loc = A.localization(it)
         if base not in A.applicable_bases(it["base"], c.atlas) or not (
             not loc or (loc.get("kind") == "completion" and loc.get("at") == 2)
@@ -91,11 +126,11 @@ def check_ext_bound(A: Atlas, d: dict[str, Any]) -> Findings:
             )
         except (T.TermError, ExprError):
             continue  # check_terms reports it
-        n = None if size is None else classes_in(name, stem, weight)
+        n = None if size is None else large_bound(stem, weight)
         if size is not None and n is not None and size > n:
             yield Finding(
                 "E103",
-                f"the 2-primary part has order 2^{size}, but the Ext table {name} has {n} classes in stem {stem}"
+                f"the 2-primary part has order 2^{size}, but the Ext table leaves {n} classes in stem {stem}"
                 + ("" if weight is None else f", weight {weight}"),
                 (*P, "value"),
             )

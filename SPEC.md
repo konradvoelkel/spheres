@@ -2712,9 +2712,14 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
 - **Maps.** τ = 1 from ℂ to classical; the copy of the classical table in $s+f=2w$; later ρ inverted from ℝ to classical, and the splitting
   for $C_2$; the restriction from $A$ to $A(1)$ and $A(2)$. The build checks each on the whole common range.
 - **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A
-  value that is larger is an error (**E103**). The bound is shown on cells without a value. It is used only in the stems the table has
-  completely (`complete_to_stem` in the file: 40 classically, 30 over ℂ), which a test compares with longer published tables.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, and a section on the page of every stem up to 54. A chart is drawn from the
+  value that is larger is an error (**E103**). The bound is shown on cells without a value. It is used only in the stems a table has
+  completely (`complete_to_stem` in the file: 40 classically, 30 over ℂ), which a test compares with longer published tables. Since the
+  large table, E103 takes its numbers from there: classically the classes left after d₂.
+- **The large table** (Konrad, 2026-12-22): Ext over ℂ far beyond 60, computed with the atlas's fork of `sseq` (`cmot`), as
+  `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
+  bidegree at τ = 1 with the published classical table while it does. Its classes have no names. The page is `/ext/large/`; the page of a
+  stem beyond 40 quotes its bound. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. A chart is drawn from the
   table and links each class to its line below; the text says everything the chart shows. A class has the name Isaksen–Wang–Xu's published
   table gives its degree, if both have one class there; else a product that is exactly that class; else none, and its place stands for it.
 - **Differentials and extensions** are items with `status`, `verification` and a locator, like every other item. The page of a stem lists the

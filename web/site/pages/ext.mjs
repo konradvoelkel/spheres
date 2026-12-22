@@ -1,10 +1,10 @@
 // /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
-import { extChart, inWeight, TOWER } from "../../lib/ext.mjs";
+import { dotChart, extChart, inWeight, TOWER } from "../../lib/ext.mjs";
 import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { className, EXT, inStem, LAST_STEM, powerOf2, stemLength } from "../ext.mjs";
+import { className, EXT, inStem, LARGE, LAST_STEM, largeClassical, powerOf2, stemLength } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -66,6 +66,7 @@ const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
+        ["/ext/large/", "Large table", "", null, path === "/ext/large/"],
       ],
     ],
   ]);
@@ -216,6 +217,76 @@ page(EXT.motivic.path, {
     `</tbody></table></div>\n${checks(true)}`,
 });
 
+// ---------- the large table ----------
+{
+  const done = LARGE.complete_to_stem;
+  const rows = [...LARGE.stems.values()];
+  for (const { stem, e3 } of rows)
+    if ((stemLength(stem) ?? 0) > e3) throw new Error(`ext: stem ${stem} is larger than its E₃ bound`);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const unknown = rows.filter((r) => stemLength(r.stem) === null).map((r) => r.stem);
+  const title = `Ext over ℂ at 2 up to stem + filtration ${LARGE.tmax}: a computed table`;
+  const description =
+    `The Adams E₂ page over ℂ, computed for the atlas up to stem + filtration ${LARGE.tmax}: ${fmt(LARGE.classes)} classes to ` +
+    `download, and a bound for every stable stem up to ${done.classical}.`;
+  page(LARGE.path, {
+    sub: SUB(LARGE.path),
+    title,
+    description,
+    ld: pageGraph({
+      path: LARGE.path,
+      title,
+      description,
+      trail: [
+        ["How the groups are computed", "/ext/"],
+        ["The large table", null],
+      ],
+    }),
+    body:
+      `${crumbs("Large table")}\n<h1>The large Ext table over ℂ at the prime 2</h1>\n` +
+      `<p class="lede">The motivic Adams E₂ page over ℂ up to stem + filtration = ${LARGE.tmax}: ${fmt(LARGE.classes)} classes, of which ` +
+      `${fmt(LARGE.classes_free)} are free over 𝔽₂[τ]. Those are the classes of the classical page.</p>\n` +
+      `<p><a class="dl" href="/data/ext/${LARGE.table}" download>Download the table [CSV, gzip]</a> One line per class: stem, ` +
+      "filtration, its number in that place, weight, the power of τ that kills it (empty if none does), and its products with " +
+      "h₀, h₁, h₂, … as sums of τᵖ times a class of the target place. Classes have no names here; the " +
+      `<a href="${EXT.classical.path}">classical page</a> and <a href="${EXT.motivic.path}">the page over ℂ</a> name those up to ` +
+      `stem + filtration ${EXT.motivic.tmax}.</p>\n${NOT_GROUPS}` +
+      `<h2 id="chart">Chart</h2><p>The classical classes in the stems 1 to ${done.classical}, all that there are.</p>` +
+      `${dotChart(largeClassical(), done.classical)}<p class="legend">Across: the stem. Up: the Adams filtration. Lines: ` +
+      "multiplication by h₀ (upright), h₁ (slope 1) and h₂ (slope 1/3, thin).</p>\n" +
+      '<h2 id="stems">What each stem allows</h2><p>The first differentials, d₂, were computed by machine and published by ' +
+      `${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}. The classes they leave bound the 2-primary part of the stable stem. ` +
+      `For ${unknown.length} of these stems the atlas has no complete value at 2, so there the bound is what it can say. Later ` +
+      "differentials can make the group much smaller than the bound.</p>" +
+      '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
+      '<th scope="col">After d₂</th><th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
+      '<th scope="col">Further classes over ℂ, killed by a power of τ</th></tr></thead><tbody>' +
+      rows
+        .map(({ stem, e2, e3, torsion }) => {
+          const n = stemLength(stem);
+          const url = stemUrl(stem);
+          return (
+            `<tr><th scope="row" id="stem-${stem}">${url ? `<a href="${url}#adams">${pi(stem)}</a>` : pi(stem)}</th><td>${e2}</td>` +
+            `<td>${e3}</td><td>${powerOf2(e3)}</td><td>${n === null ? "not known here" : powerOf2(n)}</td>` +
+            `<td>${torsion ?? "not complete"}</td></tr>`
+          );
+        })
+        .join("\n") +
+      "</tbody></table></div>\n" +
+      '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas on one computer with a graphics card, with ' +
+      `<a href="${LARGE.program}">the program <code>cmot</code></a>, a part of the atlas’s fork of ` +
+      '<a href="https://github.com/SpectralSequences/sseq">sseq</a>. It resolves over the motivic Steenrod algebra with ' +
+      `${arxiv("1910.04063", "Nassau’s algorithm", "§7")}, one weight at a time, and multiplies with the GPU code of Joey ` +
+      "Beauvais-Feisthauer.</p><p>What was checked: at τ = 1 the number of classes agrees in every place with the published classical " +
+      `table (${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}). Over ℂ the table agrees up to stem + filtration 132 with ` +
+      `${zenodo(6987157, "Isaksen–Wang–Xu")}, the products with h₀ to h₃ included. Beyond that the atlas knows no published table over ℂ. ` +
+      "There the classes with s + f = 2w form a copy of the classical page with degrees doubled, as they must " +
+      `(${cite("IsaksenWangXu2023", "Theorem 2.13")}), and the program itself checks d² = 0 and exactness as it runs. It is not proved ` +
+      `in Lean.</p><p>Complete are the classical stems 1 to ${done.classical} and the stems 1 to ${done.C} over ℂ; the ` +
+      "table has classes beyond, but not all of them.</p>",
+  });
+}
+
 // ---------- overview ----------
 page("/ext/", {
   sub: SUB("/ext/"),
@@ -231,9 +302,9 @@ page("/ext/", {
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a>, stem + filtration up to ` +
-    `${EXT.classical.tmax}</td></tr>` +
+    `${EXT.classical.tmax}, with names; <a href="${LARGE.path}">a large table</a> up to ${LARGE.tmax}</td></tr>` +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
-    "<td>not yet</td></tr>" +
+    `<td>only how many classes d₂ leaves in a stem, in <a href="${LARGE.path}">the large table</a></td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td><td>not yet</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +

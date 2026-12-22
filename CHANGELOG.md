@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/): Ext over $\mathbb{C}$ at 2 up to stem + filtration 202, computed for the atlas with its fork of `sseq`, as a table to
+  download, with every class's weight, $\tau$-torsion and products with the $h_i$. With the $d_2$ published by Beauvais-Feisthauer, Chua and Chatham it bounds
+  the 2-primary part of every stable stem it has completely; the pages of the stems beyond 40 and the check E103 use these bounds.
 - [`/tools/`](https://spheres.konradvoelkel.com/tools/): the entry of `sseq` has Nassau's algorithm over the $\mathbb{C}$-motivic Steenrod algebra modulo
   $\tau$, the open pull requests for the lift to $\mathbb{C}$, and timings made for the atlas. The atlas has a public fork,
   [konradvoelkel/sseq](https://github.com/konradvoelkel/sseq/tree/c-motivic-nassau-gpu), with a program that resolves over the

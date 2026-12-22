@@ -10,7 +10,7 @@ import { atlasPath } from "./links.mjs";
 import { SPHERE_NS, sphereUrl, STEM_PAGE } from "./group-index.mjs";
 import { OG, OG_DIR, page } from "./frame.mjs";
 import { PROVED_JSON } from "./lean-report.mjs";
-import { EXT_FILES } from "./ext.mjs";
+import { EXT_FILES, LARGE } from "./ext.mjs";
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -102,7 +102,7 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // the Ext tables, as the repository has them (SPEC §13.38)
 mkdirSync(join(OUT, "data/ext"), { recursive: true });
-for (const f of Object.values(EXT_FILES)) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
+for (const f of [...Object.values(EXT_FILES), LARGE.table]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
 // /favicon.ico at the root, where browsers and crawlers look for it without asking the page
 cpSync(join(ROOT, "web/assets/favicon.ico"), join(OUT, "favicon.ico"));
 // The write path's endpoints and the moderation are no pages for search engines.
