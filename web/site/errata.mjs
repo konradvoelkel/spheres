@@ -80,7 +80,11 @@ export function erratumBody(e) {
   const r = e.resolution;
   return (
     `<p><span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
-    `<p>${inline(e.statement, e.id)}</p><h5>What the sources say</h5>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
+    e.statement
+      .split(/\n\s*\n/)
+      .map((p) => `<p>${inline(p, e.id)}</p>`)
+      .join("") +
+    `<h5>What the sources say</h5>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
     `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>` +
     (r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : "") +
     `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +

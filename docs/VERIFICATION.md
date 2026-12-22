@@ -4936,3 +4936,12 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   `lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`.
 - Checked by Lean: $0$ has every filtration, so the statement implies $\pi^s_{126}\neq0$; the class of the identity of $S^{n+1}$ does not have
   filtration $\geq1$, for every prime.
+
+### 2026-12-22 — Three rows of Isaksen–Wang–Xu's tables for the cofibre of $\tau$ (claude-opus-5-6)
+
+- Zenodo 6987227, `algNovikov-E2.csv` (SHA-256 `3c2d90286b8897907d628342809bc73a4ccda095d066d5e3fde364df606fd1d7`), lines 1903, 1904, 1982, 1983, 2040, 2647, 2932;
+  Zenodo 6987157, `Adams-motivic-E2.csv` (`ae9a60596b2721fc71bdfac3d0bb6bc1d798caa065b1177bca5e27ddd2e058e1`), lines 1546, 1547, 1601–1603, 1646, 2026. The README of each
+  record for the columns; "Beware that naming conventions have changed over time". Both records are the latest versions.
+- The atlas's step, no second reader: the comparison with `data/ext/motivic-c-large.csv.gz` (classes 82.12.1 and 82.12.2, 84.12.2, 85.13.2 and 85.13.3, 90.19.3) and with the named
+  classes of `algnov` 0.2.0 through the maps from and to the sphere.
+- Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.

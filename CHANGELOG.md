@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/dissent/`](https://spheres.konradvoelkel.com/dissent/): a new open question, "Didn't understand": three rows of Isaksen, Wang and Xu's data for the cofibre of $\tau$ whose products
+  the atlas's programs do not reproduce. For one of them only our own computation speaks against the tables, and the entry says that it may be wrong.
 - Smaller bounds for 22 of the stems 120 to 150, for example $2^{43}$ instead of $2^{83}$ in stem 126 and $2^{56}$ instead of $2^{94}$ in stem 127: the table of
   [`algnov`](https://github.com/konradvoelkel/algnov) goes to stem 150 now. Most of its differentials beyond stem 120 have no published table to compare with;
   in the stems 122 to 127 up to filtration 25 nothing contradicts that of Lin, Wang and Xu. [`/ext/large/`](https://spheres.konradvoelkel.com/ext/large/#bounds) says which bound rests on what.

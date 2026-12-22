@@ -1674,6 +1674,22 @@ references:
     pages: 107–243
     arxiv: '2001.04511'
     note: Read as arXiv v3 (January 2023); page numbers are the printed ones of that version.
+  - id: IsaksenWangXu2022AlgebraicNovikovData
+    type: misc
+    authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
+    title: Classical algebraic Novikov charts and C-motivic Adams charts for the cofiber of tau
+    year: 2022
+    venue: Zenodo
+    doi: 10.5281/zenodo.6987227
+    note: 'Charts and CSV tables that belong to `IsaksenWangXu2023`. Read: the README and the tables `algNovikov-E2.csv` to `algNovikov-Einfty.csv` and `algNovikov-machine.csv`, by scripts and in single rows. Line numbers count the header as line 1.'
+  - id: IsaksenWangXu2022AdamsData
+    type: misc
+    authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
+    title: Classical and C-motivic Adams charts
+    year: 2022
+    venue: Zenodo
+    doi: 10.5281/zenodo.6987157
+    note: 'Charts and CSV tables that belong to `IsaksenWangXu2023`. Read: the README and the tables for the $E_2$-page, by scripts and in single rows. Line numbers count the header as line 1.'
   - id: Hopf1931
     type: article
     authors: [Heinz Hopf]
@@ -28821,6 +28837,69 @@ errata:
       note: >-
         Pp. 49 and 51 read on the page images and in the text layer; the degrees added by hand.
     added: '2026-12-21'
+  - id: iwx_cofibre_tau_products_82_83_91
+    kind: unclear
+    title: 'Isaksen–Wang–Xu, data for the cofibre of $\tau$: three rows with products that we cannot reproduce'
+    statement: >-
+      The published tables list for each named class its products with $h_0,h_1,h_2$ and its $d_2$: one table for the cofibre of $\tau$ (the
+      algebraic Novikov $E_2$-page), one for the sphere over $\mathbb{C}$. We compared them with our own computation of both groups and of the maps
+      between them, and do not understand three rows. Degrees are (stem, filtration, weight).
+
+
+      (1) $DMPh_2^2+D^2h_0m$ in $(83,16,44)$. For the cofibre its product with $h_0$ is $MPh_0r$ and no $d_2$ is listed. For the sphere the
+      product is $\tau$ times a class, so zero in the cofibre, and $d_2$ is $D^2h_0^2e_0^2$. Here the two tables do not fit together, whatever we computed;
+      our result is as in the table for the sphere.
+
+
+      (2) The class over $D^2c_0e_0^2$ on the top cell, in $(91,18,48)$. For the cofibre its product with $h_2$ is $D^2d_0l$, marked as hidden. For the
+      sphere $h_2\cdot D^2c_0e_0^2=\tau\cdot Mh_0^2d_0e_0^2$, which is not zero, so the product should also have a part on the top cell. We find the sum of both.
+
+
+      (3) $gC_0$ in stem 82, filtration 12, weight 45. Both tables list no product with $h_1$, and $h_2\cdot gC_0=Dh_1^2j_1$. We find no class with both
+      properties: if $h_1\cdot gC_0=0$, then $h_2\cdot gC_0$ has a further term, $h_2$ times the class $(De_1+C_0)g$. **Here only our computation speaks against
+      the tables, and it may be wrong.**
+
+
+      Possible readings: the tables list only a part of some products, for example the hidden part in (2), by a convention that we did not find; a name means
+      different classes in different places (the authors warn that the naming has changed over time, and $E_1$ in stem 62 seems to change its meaning between the
+      $E_2$ and the $E_3$ table of the cofibre); a term or a line is missing; or our programs or our matching of the names are at fault. The programs are
+      `cmot` and `algnov`. They use different methods and agree with each other, but both were written by the atlas with an AI, and no expert has checked them.
+    sources:
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: algNovikov-E2.csv, line 1983
+        says: $h_0$ times $DMPh_2^2+D^2h_0m$ is $MPh_0r$; no differential
+      - ref: IsaksenWangXu2022AdamsData
+        locator: Adams-motivic-E2.csv, line 1601
+        says: $h_0$ times the class of this name is $\tau\cdot D^2h_1e_0^2$; its $d_2$ is $D^2h_0^2e_0^2$
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: algNovikov-E2.csv, line 2647
+        says: $h_2$ times the class over $D^2c_0e_0^2$ is $D^2d_0l$, hidden
+      - ref: IsaksenWangXu2022AdamsData
+        locator: Adams-motivic-E2.csv, line 2026
+        says: $h_2\cdot D^2c_0e_0^2=\tau\cdot Mh_0^2d_0e_0^2$
+      - ref: IsaksenWangXu2022AlgebraicNovikovData
+        locator: algNovikov-E2.csv, lines 1903, 1904 and 2040
+        says: $h_2\cdot gC_0=Dh_1^2j_1=h_1\cdot Dh_1j_1$, no $h_1$-product of $gC_0$; $(De_1+C_0)g$ has nonzero products with $h_1$ and $h_2$
+      - ref: IsaksenWangXu2022AdamsData
+        locator: Adams-motivic-E2.csv, lines 1546, 1547 and 1646
+        says: the same three rows over $\mathbb{C}$, where $h_2\cdot(De_1+C_0)g$ is called $Dh_2e_1g$
+    resolution:
+      state: open
+      text: >-
+        A word from the authors on the convention for products with several terms would settle (2) and perhaps (1); (3) needs an independent computation
+        of $h_1$ and $h_2$ on the two classes in stem 82, filtration 12, weight 45.
+    atlas_choice: >-
+      No value of the atlas uses these rows. Its own [table over $\mathbb{C}$](/ext/large/) has the products as computed; there $(De_1+C_0)g$ is the class with
+      index 1 and $gC_0$ the one with index 2, if $h_1\cdot gC_0=0$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-22'
+      note: >-
+        The rows read in the CSV files of the two Zenodo records (both the latest version on 2026-12-22), and the README of each for the meaning of the columns. The
+        README files name no rule that leaves out terms. The comparison is the atlas's, by computer: the products over $\mathbb{C}$ from `motivic-c-large.csv.gz` (`cmot`), those of the
+        cofibre and both maps from `algnov` 0.2.0. No second reader.
+    added: '2026-12-22'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
