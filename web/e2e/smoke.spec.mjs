@@ -3066,10 +3066,11 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   await expect(bound).toContainText(`leave ${e3} of them`);
   await expect(bound).toContainText(`leave ${b}`);
   await expect(bound).toContainText("not known");
-  // the honest section: no claim that the programs are checked
+  // the honest section: one small range of cmot is checked in Lean, and no claim beyond it
   await expect(page.locator("#layers ~ ol li").nth(1)).toContainText("certificate");
-  await expect(page.locator("main")).toContainText("No class, product or differential that cmot or algnov computed");
-  await expect(page.locator("main")).toContainText("It is a theorem about Ext; it proves no stable stem.");
+  await expect(page.locator("main")).toContainText("Beyond that range, and for products, differentials and algnov, nothing is.");
+  await expect(page.locator("main")).toContainText("they say nothing about the program elsewhere");
+  await expect(page.locator("main")).toContainText("they prove no stable stem.");
   // the four pages that carry readers here
   for (const [path, sel] of [
     ["/ext/", "main p.lede"],
