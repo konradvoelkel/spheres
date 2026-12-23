@@ -10,6 +10,12 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `DEVELOPMENT_PLAN.md` §1; the full check and the Lean build; tag, push, deploy.
 - [ ] After the push also `site/deploy-app.sh`, when `service/`, `scripts/atlas/`, `scripts/leads/` or the lockfile changed (its dry run shows it).
 
+### 0.10.0, the next one (Konrad, 2026-12-23: not yet, more material first)
+
+- [ ] The odd primes: the longer tables of 3, 5, 11 and 13, once the runs are finished and checked.
+- [ ] The backups on the server against the six months that the privacy page promises (server repository).
+- [ ] The entry in `web/content/news.md`, shown to Konrad before the tag.
+
 ## M10 — Ready to show
 
 - [ ] The logo improved by a diffusion model (Konrad), from the SVG; then redraw the raster icons from it
@@ -232,11 +238,11 @@ the atlas, not an item here.
 - [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
   Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are most
-  2-primary summands outside the image of J and the $\mu$ family from stem 21 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
+  2-primary summands outside the image of J and the $\mu$ family from stem 29 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
-- [ ] Generators (SPEC §13.52), what is left: the stems from 21 on (`scripts/low_stems.py` stops at 20); the drawer of a cell shows Toda's generators from a
-  note of `toda_stable_stems`, a second copy of the element table, to be replaced by it; then the unstable groups and the motivic stems.
+- [ ] Generators (SPEC §13.52), what is left: the stems from 29 on (29 needs $d_3$ of the class at (30, 6), a multiple of τ, from the ledger of `scripts/complex_transport.py`; from 30 on some
+  differentials are open there too, and hidden extensions become frequent); then the unstable groups and the motivic stems.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule

@@ -1,4 +1,4 @@
-"""The 2-primary stable stems 1 to 20 from the atlas's own tables, no source read (SPEC §13.52).
+"""The 2-primary stable stems 1 to 28 from the atlas's own tables, no source read (SPEC §13.52).
 
     uv run python scripts/low_stems.py [--check]
 
@@ -8,10 +8,14 @@ decide nothing). Output: `data/ext/low-stems-2.json`.
 
 A differential d_r of the sphere keeps the weight, so d_r(x) is a sum of tau^j y with j = weight(y) - weight(x).
 - j = 0: the map i to the cofibre of tau is injective modulo tau, and d_r(i(x)) = i(d_r(x)); the cofibre's table decides.
+  The file leaves h1-towers out after their first class. A class whose image is not in the file has its differential by Leibniz
+  if it is h1 times a known class. Otherwise it lies in such a tower and has the tower's differential; the program stops if no tower, or
+  more than one, passes through its degree.
 - j > 0: i does not see the target. In this range each such y is gone before page r; the program stops if one is not.
 Over C modulo tau-torsion this is the classical spectral sequence at tau = 1. What survives, with the products by h0, gives
 the order of each group and a lower bound for the orders of its generators. That the group is the direct sum
-of the h0-towers is not decided here: a hidden extension by 2 would be invisible. Tests compare with the atlas's values.
+of the h0-towers is not decided here: a hidden extension by 2 is invisible (there is one, in stem 23). Tests compare with the atlas's values.
+LAST is 28 because stem 29 needs an argument from outside these tables: d_3 of the class at (30, 6) is a multiple of tau.
 """
 
 from __future__ import annotations
@@ -21,12 +25,14 @@ import csv
 import gzip
 import json
 import sys
+from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 EXT = Path(__file__).resolve().parent.parent / "data" / "ext"
 OUT = EXT / "low-stems-2.json"
-LAST = 20
+LAST = 28
 
 type Class = tuple[int, int, int]  # stem, filtration, index
 
@@ -84,7 +90,52 @@ def read() -> tuple[
                 if not (r["goes_on"] and len(nx) == len(ny) == 1):
                     break
                 x, y = nx[0], ny[0]
+    towers(classes, rows, ds, image)
     return classes, ds
+
+
+def towers(
+    classes: dict[Class, dict[str, Any]],
+    rows: list[dict[str, Any]],
+    ds: dict[Class, tuple[int, Class]],
+    image: Callable[[dict[str, Any]], Class | None],
+) -> None:
+    """The classes whose image is not in the file: each lies in the one h1-tower through its degree, up to the classes shown there."""
+    shown = {x for r in rows if (x := image(r))}
+    at = defaultdict(list)
+    for r in rows:
+        at[r["stem"], r["filtration"], r["weight"]].append(r)
+    known = shown | set(ds)
+    for x in sorted(set(classes) - known):
+        known.add(x)
+        # h1 times a class that is known: Leibniz
+        below = [z for z in known if z in classes and classes[z]["h"][1] == [x]]
+        if below:
+            if d := next((ds[z] for z in below if z in ds), None):
+                up = classes[d[1]]["h"][1] if d[1] in classes else []
+                if len(up) > 1:
+                    sys.exit(f"low_stems: the target of {x} is a sum")
+                if up:
+                    ds[x] = (d[0], up[0])
+            continue
+        w = classes[x]["weight"]
+        through = [
+            (n, r)
+            for n in range(1, x[1])
+            for r in at[x[0] - n, x[1] - n, w - n]
+            if r["goes_on"]
+        ]
+        if len(through) != 1 or any(r["page"] for r in at[x[0], x[1], w]):
+            sys.exit(f"low_stems: the image of {x} is not determined")
+        ((n, r),) = through
+        if r["page"]:
+            y = image(rows[r["target"]])
+            for _ in range(n):
+                up = classes[y]["h"][1] if y in classes else []
+                y = up[0] if len(up) == 1 else None
+            if y is None:
+                sys.exit(f"low_stems: the target of {x} is not determined")
+            ds[x] = (r["page"], y)
 
 
 def differentials(
@@ -154,7 +205,7 @@ def build() -> dict[str, Any]:
             ]
         )
     return {
-        "kind": "E_infinity of the classical Adams spectral sequence of the sphere at the prime 2, stems 1 to 20",
+        "kind": f"E_infinity of the classical Adams spectral sequence of the sphere at the prime 2, stems 1 to {LAST}",
         "script": "scripts/low_stems.py",
         "inputs": [
             "motivic-c-large.csv.gz",

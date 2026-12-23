@@ -1,4 +1,5 @@
 // Item pages: entries, families, tables and rules, the answer first (SEO audit 2026-12-07, second round).
+import { generatorsLine } from "../elements.mjs";
 import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
@@ -418,7 +419,7 @@ for (const t of B.tables) {
           `${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code ` +
           `class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>` +
           `${tex(c.latex, false, t.id)}</td><td>` +
-          (t.cells[i].note ? inline(t.cells[i].note, t.id) : "") +
+          (t.cells[i].note ? inline(t.cells[i].note, t.id) : t.id === "toda_stable_stems" ? generatorsLine(c.source.k) : "") +
           (t.cells[i].value.bounds
             ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}`
             : "") +
