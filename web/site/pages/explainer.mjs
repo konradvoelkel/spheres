@@ -3,7 +3,7 @@
 import { esc } from "../../lib/md.mjs";
 import { refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, EXT, LARGE, LAST_STEM, powerOf2, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, EXT, LARGE, LAST_STEM, RANGES, rangeText, stemLength } from "../ext.mjs";
 import { stemUrl } from "../group-index.mjs";
 import { shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -22,6 +22,7 @@ const K = 126;
 const kervaire = LARGE.stems.get(K);
 if (!kervaire || kervaire.bound >= kervaire.e3) throw new Error(`explainer: stem ${K} has no sharper bound`);
 if (stemLength(K) !== null) throw new Error(`explainer: stem ${K} now has a value; rewrite the worked example`);
+if (!(RANGES.get(K)?.[1] < kervaire.bound)) throw new Error(`explainer: the dataset says no more on stem ${K} than the bound`);
 
 const TITLE = "What a spectral sequence is, in plain words";
 const DESCRIPTION =
@@ -120,11 +121,12 @@ page("/ext/explainer/", {
     `E₂ page it has ${kervaire.e2} classes. The published d₂ leave ${kervaire.e3} of them ` +
     `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}, the dataset behind ` +
     `<a href="${LARGE.path}#stems">the large table</a>), and the longer differentials that the tables force leave ` +
-    `${kervaire.bound}, so the 2-primary part has at most ${powerOf2(kervaire.bound)} elements. ` +
+    `${kervaire.bound}. That count is <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>, not of a source; it covers the stems ` +
+    `${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}. The published dataset of Lin, Wang and Xu settles many more differentials: ` +
+    `<a href="${LARGE.path}#ranges">by the atlas’s count of it</a> the 2-primary part has <strong>${rangeText(K)}</strong>. ` +
     "What is missing for a group is every one of the things named above: which classes among those left really " +
     "survive, and how the survivors are extended into one another. Each of the two is an open problem of its own, and " +
-    `neither is a computation the atlas could run. The bound is <a href="${LARGE.path}#bounds">a conclusion of the ` +
-    `atlas</a>, not of a source; the stems it covers are ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}.</p>\n` +
+    "neither is a computation the atlas could run.</p>\n" +
     // 6. the honest part
     '<h2 id="layers">What is proved, what is computed, and what is checked in Lean</h2>\n' +
     "<p>Three kinds of claim stand beside each other on this site, and they are not worth the same.</p>\n" +
