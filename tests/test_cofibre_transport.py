@@ -274,3 +274,24 @@ def test_the_two_cells_disagreeing_is_a_contradiction_not_a_preference() -> (
         ct.Verdict("dies", "T3", "d_2(x) = 1.2.3"),
     )
     assert clash is not None and clash.status == "contradiction"
+
+
+def test_a_sum_can_lie_in_ker_i_when_no_summand_does() -> None:
+    """At (90,22,50) the images of the two classes are no boundaries and their sum is one. Testing basis elements alone
+    hid the d_3 that the published chart has into it, and made 56 generators permanent without a proof."""
+    ext, co, maps = ct.Ext(), ct.Cofibre(), ct.Maps()
+    deg: Trideg = (90, 22, 50)
+    for i, image in ((2, 0b00010), (3, 0b10010)):
+        g = (90, 22, i)
+        ext.weight[g], ext.torsion[g] = 50, 1
+        ext.by_bidegree[90, 22].append(g)
+        ext.basis[deg].append((g, 0))
+        maps.bottom[g] = (deg, image)
+    rules = ct.Rules(ext, co, maps)
+    assert not rules.target_in_ker_i(deg, 3)
+    co.boundary[3][deg] = space_of(0b10001, 0b00001)
+    assert rules.target_in_ker_i(deg, 3)
+    co.boundary[3][deg] = space_of(0b00100)
+    assert not rules.target_in_ker_i(deg, 3)
+    del maps.bottom[90, 22, 3]  # an image that is not known proves nothing
+    assert rules.target_in_ker_i(deg, 3)

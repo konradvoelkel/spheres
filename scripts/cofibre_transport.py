@@ -671,9 +671,15 @@ class Rules:
         boundary = self.co.boundary[page].get(tgt)
         if boundary is None or not len(boundary):
             return False
+        # The question is about the span of the images, not about each basis element: at (90,22,50) neither image is
+        # a boundary and their sum is. A nonzero sum is found as an image that adds nothing to the boundaries and
+        # the images before it. An image that is not known may lie anywhere, so it counts as in ker i.
+        span = Space()
+        for row in boundary.rows.values():
+            span.add(row)
         for e in self.ext.basis.get(tgt, ()):
             img = self.i_of(e)
-            if img is not None and img[1] and img[1] in boundary:
+            if img is None or not span.add(img[1]):
                 return True
         return False
 

@@ -78,11 +78,12 @@ Done on 2026-12-22:
   separate layer, `scripts/cofibre_published.py`.
 
 **The blind test.** The published differentials of the sphere (Isaksen, Wang, Xu, through stem 90) are no input of C. Of their 461 differentials whose
-source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 258. There
+source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 253. There
 is no contradiction (measured).
 
-**The ledger**, stems 1 to 113, generators of Ext over $\mathbb C$: 9,831 support a differential, 6,245 are permanent cycles, 5,034 are open (measured). For a
-classical stem only the τ-free ones count: 23 of 35 are open in stem 91. No bound of `data/ext/stem-bounds-2.json` gets sharper. Of the open ones 4,326
+**The ledger**, stems 1 to 113, generators of Ext over $\mathbb C$: 9,831 support a differential, 6,203 are permanent cycles, 5,076 are open (measured 2026-12-23, after the rule for ker $i$ was corrected
+to test sums of classes). For a
+classical stem only the τ-free ones count: 23 of 35 are open in stem 91. No bound of `data/ext/stem-bounds-2.json` gets sharper. Of the open ones 4,368
 wait for one argument: every possible target of a differential is divisible by τ, and it is not decided whether it is hit.
 
 **Next**
