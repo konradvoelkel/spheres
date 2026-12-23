@@ -2,7 +2,7 @@
 
 > 2026-12-23. A study with a working example. **Built:** a check on packed numbers, proved sound in Lean, and with it Ext over $\mathbb C$ for
 > $t\le30$ and all $s$ from an output of `cmot` (`MotivicBitExt.lean`); three lemmas behind `algnov` and `oddnov` (`NovikovFiltration.lean`). No `sorry`, no `native_decide`,
-> the three standard axioms. **Proposed:** the steps in §7. **For Konrad:** §8.
+> the three standard axioms. **Proposed:** the steps in §7. **Decided:** the label for a compiled run, §8.
 
 Three different things must not be confused. A theorem about Ext says that a table is right in a range. It says nothing about the program that wrote the table, not even for the next degree.
 And neither one proves a stable stem: for that the spectral sequences, their convergence and the differentials would have to be in Lean, and they are not.
@@ -14,7 +14,7 @@ Throughout, $t$ is the internal degree, so stem $+$ filtration.
 | | `cmot` | `algnov` | `oddnov` |
 |---|---|---|---|
 | Its output in a small range, proved in Lean | **done for $t\le30$**; $t\le40$ is a small step, $t\le60$ a larger one | possible, but the definition of Ext over $BP_*BP$ has to be built first | the same, together with `algnov` |
-| Its whole table, by a proved checker that runs compiled | plausible for $t\le100$ (§4); needs a weaker mark, so Konrad's decision | plausible, size not measured | plausible, size not measured |
+| Its whole table, by a proved checker that runs compiled | plausible for $t\le100$ (§4); with a label of its own (§8) | plausible, size not measured | plausible, size not measured |
 | The algorithm | the general algorithm yes; Nassau's shortcut is a research project of months | the lift and the reading of the differentials: yes, in parts | yes, in parts; simpler than `algnov`, because it has one step instead of two |
 | The Rust program as it runs | **no**, not with today's tools (threads, SIMD, graphics card, mapped files) | no; single functions yes | not as a whole, but it is the best candidate: 2313 lines, no `unsafe` |
 
@@ -170,7 +170,7 @@ Certificates, not verification of the code. The program finds, Lean checks. For 
 |---|---|---|
 | 1. $\xi_5$, `pairCheck` with $\tau^k$, one proof for each degree | days | $t\le40$ in the kernel. From $t=34$ on `cmot` has a generator with two units, one with $\tau^4$; the present pairing does not cover it |
 | 2. Exactness modulo τ only, in blocks of one weight; the lemma behind it; weights in the statement | one to two weeks | $t\le50$, perhaps 60 |
-| 3. The checker as a program: reads a save file, writes a log. Its correctness is the theorem, the run is not | one to two weeks after 2; asks for the decision in §8 | $t\le100$, to be measured |
+| 3. The checker as a program: reads a save file, writes a log. Its correctness is the theorem, the run is not | one to two weeks after 2; labelled as in §8 | $t\le100$, to be measured |
 | 4. $\Gamma=BP_*BP$ through $L\otimes L$, Ext over it, the lifting lemma for any $p$ | several weeks | a definition; no range yet |
 | 5. Certificates from `oddnov`, then `algnov`: matrices modulo $p^R$, contraction modulo $I$, elementary divisors | several weeks after 4 | $p=3,5$ first; range not estimated |
 | 6. By the way: Miri on the mapped file, Kani on the index arithmetic | days | finds bugs, proves nothing about Ext |
@@ -185,10 +185,11 @@ Not recommended: Nassau's theorem in Lean before 3 shows that size is really the
 
 Proved so far is what is needed around 1: `mem_pow_iff`, `sub_mem_of_congr`, `lTensor_comp_eq_zero_iff`, for any commutative ring in which $p$ is not a zero divisor. Neither 1 nor 2 is proved, and $\Gamma$ is not defined in Lean.
 
-## 8. For Konrad
+## 8. Decided: the label (Konrad, 2026-12-23)
 
-**May a result count that rests on our proved checker running as a compiled program?** Three answers are possible: no; yes, as a separate mark below "proved in Lean"; or only as a dated log ("checker accepted the file") without a mark on any entry.
-We propose the third for now: it needs no axiom and changes nothing about the word "proved". Steps 1 and 2 do not depend on the answer, step 3 does.
+The question was whether a result may count that rests on our proved checker running as a compiled program. It may, with a label of its own: a table from our programs is a **"computation by the atlas"**, and one that Lean has checked
+a **"Lean-verified computation by the atlas"**, with the range beside it (`SPEC.md` §13.46; on the Ext pages since the same day). We read this so: the second label covers a check by the kernel and one by the compiled checker, the page
+says which, and "proved in Lean" stays for the kernel. No compiled run exists yet.
 
 ## 9. What others have done
 

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesOverC, extChart, extName, inWeight, nameOf, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesOverC, extChart, extName, inWeight, LEAN_TO, leanVerified, nameOf, twoLength } from "../lib/ext.mjs";
 import { oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
@@ -12,6 +12,24 @@ const names = load("names-c-2");
 const motivic = classesOverC(gunzipSync(file("motivic-c-large.csv.gz")).toString("utf8"), names.rows, names.last_stem);
 const classical = atTauOne(motivic);
 const at = (cs, stem, f) => cs.filter((c) => c.stem === stem && c.f === f);
+
+/** The places (s, t) in a list of a Lean file, sorted; pairs may be broken across lines. */
+const leanPlaces = (path, name) => {
+  const text = readFileSync(new URL(`../../lean/AtlasOfSpheres/Theory/Steenrod/${path}`, import.meta.url), "utf8");
+  const list = text.match(new RegExp(`def ${name} [^=]*:=\\s*\\[([^\\]]*)\\]`))[1];
+  return [...list.matchAll(/\((\d+),\s*(\d+)\)/g)].map((m) => `${m[1]},${m[2]}`).sort();
+};
+const places = (cs) => cs.filter(leanVerified).map((c) => `${c.f},${c.stem + c.f}`).sort();
+
+test("the classes marked as Lean-verified are those of the two theorems", () => {
+  assert.deepEqual(places(motivic.filter((c) => c.kill === null)), leanPlaces("MotivicBitExt.lean", "extCPlaces30"));
+  const torsion = motivic.filter((c) => c.kill !== null && leanVerified(c));
+  assert.deepEqual(places(torsion), leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30"));
+  assert.ok(torsion.every((c) => c.kill === 1)); // the theorem has summands F2[τ]/τ only
+  // the classical list leaves the powers of h₀ out
+  assert.deepEqual(places(classical.filter((c) => c.stem > 0)), leanPlaces("SteenrodExt.lean", "extPlaces"));
+  assert.equal(classical.filter((c) => c.stem === 0 && leanVerified(c)).length, LEAN_TO.classical + 1);
+});
 
 test("names as the literature writes them", () => {
   assert.equal(extName("P^2 h1"), "P²h₁");

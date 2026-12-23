@@ -109,6 +109,8 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 |---|---|
 | unverified | not yet checked against the source |
 | citation checked | the cited statement was read at the stated locator and says what the entry says |
+| computation by the atlas | one of our own programs computed the table; no person has reviewed the program. Used on the [Ext pages](/ext/#labels) |
+| Lean-verified computation by the atlas | the same, and Lean has checked the result in the range named beside the label. So far the check always ran in Lean's kernel; a compiled run would be named as one, and not called proved |
 | proved in Lean | every Lean statement of the item is proved on mathlib and TauCeti, with no `sorry` (shown beside the verification; the last step, there is no expert review) |
 
 Cells carried over from another atlas along a proved isomorphism, or completed along the $\ell$-completion, are marked "↔" and name the map and the source; they take the weaker status and verification of the two.

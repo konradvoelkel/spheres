@@ -246,6 +246,12 @@ export function twoLength(plain) {
   return n;
 }
 
+/** How far Lean's kernel has checked Ext, in stem + filtration: `finrank_extA` (SteenrodExt.lean) and `nonempty_extC_table_cmot`
+ *  (MotivicBitExt.lean). web/test/ext.test.mjs compares the classes in these ranges with the places in the two theorems. */
+export const LEAN_TO = { classical: 20, C: 30 };
+/** Is this class of the sphere in the range of the theorem? A class over ℂ has a weight, a classical one none. */
+export const leanVerified = (c) => c.stem + c.f <= (c.w === null ? LEAN_TO.classical : LEAN_TO.C);
+
 /** The classes of the h₀-tower of stem 0 the table below a chart writes out; the circles above them link the stem. */
 export const TOWER = 4;
 const UX = 32; // one stem: 32 of them fill the page

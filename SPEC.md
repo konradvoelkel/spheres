@@ -2912,13 +2912,24 @@ the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 
 The ranges for the 2-primary orders of the stems 91 to 127 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set
 of Lin, Wang and Xu by `scripts/ext_published_ranges.py`, with two differentials settled from Isaksen–Wang–Xu (stems 92 and 109): a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
-### 13.46 Values computed only here (Konrad, 2026-12-23; decided, the mark not built)
+### 13.46 Values computed only here (Konrad, 2026-12-23; the labels for tables built, the mark for a value not)
 
 A value that only the atlas's own programs have computed may be published, with an indication that it was computed here and not checked against the
 literature. It is weaker than a value from a preprint and better than none; an error in one does limited harm, since every value is to be proved in Lean
 in the end. Such a value is never `citation_checked`: that level says that a cited statement was read. No value of this kind exists yet. The mark
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
+
+**Two labels for computations** (Konrad, 2026-12-23; built on the Ext pages the same day):
+
+- **"computation by the atlas"**: one of our own programs computed the table. It stands under the heading of every page with such a table: `/ext/classical/`, `/ext/motivic-c/`,
+  `/ext/large/`, `/ext/mod-tau/` and below, `/ext/odd/` and below. A mark for a single value (above) takes the same words.
+- **"Lean-verified computation by the atlas"**: Lean has checked the result as well, always with the range beside the label. Now: Ext over ℂ for $t\le30$ and classically for
+  $t\le20$ (`LEAN_TO` in `web/lib/ext.mjs`). In the lists each class in the range has the mark "Lean"; `web/test/ext.test.mjs` compares these classes with the places in the
+  two theorems. The theorems give the number of classes in a place, and over ℂ their τ-torsion, not names, weights or products, and the page says so.
+- **Kernel or compiled.** The second label may also stand on a run of our proved checker as a compiled program (`research/verified-programs.md` §8); then the page names it as
+  one. "Proved in Lean" stays for what the kernel checked. No compiled run exists yet.
+- **"concluded here"** (§13.43) stays for an argument of ours. `/ext/#labels` explains the three.
 
 ### 13.47 The odd primes (Konrad, 2026-12-23; `research/odd-primes.md`)
 
