@@ -22200,6 +22200,7 @@ entries:
     group_kind: abelian
     regime: stable
     status: proved
+    conclusion: atlas
     value:
       latex: (\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}
       plain: (Z/2)^5 + (Z/3)^2
@@ -22479,6 +22480,7 @@ entries:
     group_kind: abelian
     regime: stable
     status: proved
+    conclusion: atlas
     value:
       latex: (\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47
       plain: (Z/2)^2 + Z/8 + (Z/3)^3 + Z/47
@@ -22524,6 +22526,7 @@ entries:
     group_kind: abelian
     regime: stable
     status: proved
+    conclusion: atlas
     value:
       latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}'
       plain: '(Z/2)^3 + Z/4 + (Z/3)^2'
@@ -22612,6 +22615,7 @@ entries:
     group_kind: abelian
     regime: stable
     status: proved
+    conclusion: atlas
     value:
       latex: '(\mathbb{Z}/2)^{7}'
       plain: '(Z/2)^7'
@@ -22693,6 +22697,7 @@ entries:
     group_kind: abelian
     regime: stable
     status: proved
+    conclusion: atlas
     value:
       latex: '(\mathbb{Z}/2)^{8}\oplus(\mathbb{Z}/4)^{2}'
       plain: '(Z/2)^8 + (Z/4)^2'
