@@ -22,7 +22,7 @@ const NAV = [
   ["/tools/", "Tools"],
   ["/techniques/", "Techniques"],
   ["/notes/", "Notes"],
-  ["/dissent/", "Dissent"],
+  ["/corrections/", "Corrections"],
   ["/refs/", "References"],
   ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []),
   ["/about/", "About"],
@@ -152,7 +152,13 @@ function ogImage(path) {
   return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
 }
 // Sections whose pages have subpages of their own (/techniques/<id>/, /tools/others/, /votes/doubts/).
-const SECTION_TITLES = { techniques: "Techniques", tools: "Tools", votes: "Expert votes" };
+const SECTION_TITLES = {
+  corrections: "Corrections",
+  lean: "Lean",
+  techniques: "Techniques",
+  tools: "Tools",
+  votes: "Expert votes",
+};
 /** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
 export function defaultTrail(path, title) {
   const top = path.split("/")[1];

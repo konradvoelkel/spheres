@@ -49,7 +49,7 @@ export function drawerBody(view, c, v, filled) {
     ...linkSections(view, c),
     ...(v ? itemParts(D, v) : []),
     ...notes,
-    ...dissentParts(c),
+    ...correctionParts(c),
     citeCell(D, c, st),
   ].filter(Boolean);
 }
@@ -142,11 +142,14 @@ function howWords(D, v) {
   const { k, m, g, u, a, b } = v.hw;
   const rule = itemRef(D, v.i);
   if (k === "zero") return ["0, since it stands between two groups that are 0 in: ", rule];
-  const from = g === undefined ? ["another group"] : [typeset("a", { href: u }, D.html[g]), ` (${a}${b ? `, over ${b}` : ""})`];
+  const from =
+    g === undefined ? ["another group"] : [typeset("a", { href: u }, D.html[g]), ` (${a}${b ? `, over ${b}` : ""})`];
   const along = m ? ` along ${m}` : "";
   if (k === "completion") return ["The ℓ-completion of ", ...from, ": ", rule];
-  if (k === "exact") return ["Isomorphic to ", ...from, along, along ? ", then by exactness of: " : " by exactness of: ", rule];
-  if (k === "base") return ["Copied from ", ...from, along, along ? ", then to this base by " : " to this base by ", rule];
+  if (k === "exact")
+    return ["Isomorphic to ", ...from, along, along ? ", then by exactness of: " : " by exactness of: ", rule];
+  if (k === "base")
+    return ["Copied from ", ...from, along, along ? ", then to this base by " : " to this base by ", rule];
   return ["Copied from ", ...from, along, ". The map is an isomorphism there: ", rule];
 }
 
@@ -337,10 +340,10 @@ function noteParts(c) {
   return parts.length ? [el("p", "legend notes-by", "Notes written by Claude from the cited passages."), ...parts] : [];
 }
 
-/** Dissent about this cell (SPEC §13.14, the errata collection): one line each, linked to /dissent/. */
-function dissentParts(c) {
+/** Corrections about this cell (SPEC §13.14, the errata collection): one line each, linked to its page under /corrections/. */
+function correctionParts(c) {
   const errata = (c.er || []).map((id) => template(`erratum-${id}`)).filter(Boolean);
-  return errata.length ? [el("h3", null, "Dissent"), ...errata.map(copyOf)] : [];
+  return errata.length ? [el("h3", null, "Corrections"), ...errata.map(copyOf)] : [];
 }
 
 /** "Cite this cell" (cite.js; UX review 2026-12-06): the cell by atlas, base and indices, its stable address, release,

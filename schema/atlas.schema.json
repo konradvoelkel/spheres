@@ -2569,7 +2569,7 @@
             "printed",
             "correct"
           ],
-          "description": "The line of the table on /dissent/: what to change in one's copy of the paper. Absent where there is no such pair (a gap in a proof, a question). Markdown with $...$ math, short.",
+          "description": "The line of the table on /corrections/: what to change in one's copy of the paper. Absent where there is no such pair (a gap in a proof, a question). Markdown with $...$ math, short.",
           "properties": {
             "ref": {
               "type": "string",

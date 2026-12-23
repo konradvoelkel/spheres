@@ -1,4 +1,4 @@
-/* The subnavigation of /open/, /lean/, /notes/ and /dissent/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
+/* The subnavigation of /open/, /lean/, /notes/ and /corrections/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
    plain links to the page's sections, below the main menu. Only a row of sister pages (GROUPS in web/site/frame.mjs) marks the current one. */
 nav.lcars.subnav {
   margin: 0.2rem 0 0.8rem;
@@ -167,57 +167,46 @@ details.row > .in h5 {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.95rem;
 }
-/* The atlas's own corrections on /dissent/: the table stands beside the sections, so its columns ask for less. */
+/* The atlas's own corrections on /corrections/: the table stands beside the sections, so its columns ask for less. */
 @media (min-width: 48.01rem) {
   .own-corr .tablewrap {
     --cw-unit: 0.72rem;
   }
 }
-/* The table of corrections on /dissent/ (SPEC §13.14): each line a row that opens to its argument. */
-details.row.corr > summary,
-.corr-head {
-  grid-template-columns: 1rem minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr) 12rem;
-  gap: 0.1rem 0.8rem;
+/* The tables of /corrections/: no column is squeezed by a long formula beside it. */
+@media (min-width: 48.01rem) {
+  .corr-papers :is(td, th):nth-child(-n + 3) {
+    min-width: 11rem;
+  }
 }
-.corr-head {
-  display: grid;
-  padding: 0.3rem 0.2rem;
-  border-bottom: 2px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.corr-head > :first-child {
-  grid-column: 2;
-}
-details.row.corr > summary > span {
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
-}
-details.row.corr .c-k {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
+/* A phone: the four cells of a line under one another, so that "should be" is never off the screen. */
 @media (max-width: 48rem) {
-  .corr-head {
-    display: none;
+  .corr-papers table {
+    min-width: 0;
   }
-  details.row.corr > summary {
-    grid-template-columns: 1rem minmax(0, 1fr);
+  .corr-papers thead {
+    position: absolute;
+    clip-path: inset(50%);
   }
-  details.row.corr > summary > span {
-    grid-column: 2;
+  .corr-papers :is(tbody, tr, td) {
+    display: block;
   }
-  details.row.corr > summary > span:first-child {
-    grid-row: 1;
+  .corr-papers td {
+    border: 0;
+    padding: 0.1rem 0.2rem;
   }
-  details.row.corr .c-k {
-    position: static;
-    clip-path: none;
+  .corr-papers tr {
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 0;
+  }
+  .corr-papers td[data-l]::before {
+    content: attr(data-l) ": ";
     color: var(--muted);
   }
+}
+.corr-papers tr:target,
+.corr-entries tr:target {
+  background: var(--brand-ground);
 }
 #reflist {
   list-style: none;

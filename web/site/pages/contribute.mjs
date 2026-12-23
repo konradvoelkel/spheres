@@ -3,6 +3,7 @@ import { esc } from "../../lib/md.mjs";
 import { REPO, WRITE } from "../config.mjs";
 import { B, EFFORTS, ERRATA, PROBLEMS, READING_LIST, V } from "../bundle.mjs";
 import { effortUrl, problemUrl, shortRef } from "../links.mjs";
+import { erratumUrl } from "../errata.mjs";
 import { plainLabel } from "../text.mjs";
 import { STATUS_LABEL } from "../badges.mjs";
 import { UNSEEN } from "../sources.mjs";
@@ -16,15 +17,16 @@ const VOTE_HELP = {
     "transcribed correctly.",
 };
 // What the list pages need to name and link items; read by app.js. No user input in here.
-const lookupOf = (more = []) => `<script type="application/json" id="lookup">${JSON.stringify({
-  atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
-  bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
-  items: Object.fromEntries([
-    ...more,
-    ...Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]]),
-    ...ERRATA.map((e) => [e.id, [`/dissent/#${e.id}`, plainLabel(e.title), "dissent entry"]]),
-  ]),
-}).replace(/</g, "\\u003c")}</script>`;
+const lookupOf = (more = []) =>
+  `<script type="application/json" id="lookup">${JSON.stringify({
+    atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
+    bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
+    items: Object.fromEntries([
+      ...more,
+      ...Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]]),
+      ...ERRATA.map((e) => [e.id, [erratumUrl(e.id), plainLabel(e.title), "correction"]]),
+    ]),
+  }).replace(/</g, "\\u003c")}</script>`;
 const lookup = lookupOf();
 // A submission may also become an effort, a problem or a reference (scripts/atlas/contrib.py, COLLECTIONS): /submissions/
 // links those as well.

@@ -4,6 +4,7 @@ import { WRITE } from "../config.mjs";
 import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
 import { refBibtex } from "../citation.mjs";
 import { itemLink, itemUrl, problemUrl, shortRef } from "../links.mjs";
+import { erratumUrl } from "../errata.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
 import { breadcrumbs } from "../jsonld.mjs";
 import { fmtN } from "../text.mjs";
@@ -87,7 +88,10 @@ const refNotes = (r) =>
     ["Note", r.note],
   ]
     .filter(([, text]) => text)
-    .map(([label, text]) => `<br><span class="legend">${label ? `<strong>${label}:</strong> ` : ""}${inline(text, r.id)}</span>`)
+    .map(
+      ([label, text]) =>
+        `<br><span class="legend">${label ? `<strong>${label}:</strong> ` : ""}${inline(text, r.id)}</span>`,
+    )
     .join("");
 /** A reference's line in the list, which opens to where it is found and what cites it. */
 function refLine(r) {
@@ -95,10 +99,9 @@ function refLine(r) {
   const errata = [...(errataOf[r.id] || [])].sort();
   const where = refWhere(r).replace(/^,? /, "");
   const unseen =
-    ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand">` +
-    "not yet seen</a>";
+    ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand">` + "not yet seen</a>";
   const citing = by.map((id) => itemLink(id.replace(/^note:/, "")));
-  const dissent = errata.map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`);
+  const corrections = errata.map((id) => `<a href="${erratumUrl(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`);
   const row = foldRow({
     id: `ref-${r.id}`,
     h: "span",
@@ -112,7 +115,7 @@ function refLine(r) {
       (r.not_seen ? unseen : "") +
       refNotes(r) +
       (by.length ? `<br>Cited by ${by.length}: ${citing.join(", ")}` : "") +
-      (errata.length ? `<br>Dissent here: ${errata.length}: ${dissent.join(", ")}` : "") +
+      (errata.length ? `<br>Corrections: ${corrections.join(", ")}` : "") +
       "</p>",
   });
   return `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">${row}</li>`;

@@ -61,7 +61,7 @@ const aboutHtml = (ef) =>
 export const effortsChecked = (efs) =>
   '<p class="legend">Each row was checked against its sources on one of these days: ' +
   [...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ") +
-  '. What happened since may be missing. <a href="/contribute/">Corrections</a> are welcome.</p>';
+  '. What happened since may be missing. If something is wrong, <a href="/contribute/">tell us</a>.</p>';
 export const effortTable = (efs, tool = false, checked = true) =>
   !efs.length
     ? "<p>None recorded yet.</p>"

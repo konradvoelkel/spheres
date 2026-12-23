@@ -39,6 +39,7 @@ def test_a_file_per_page_with_data(tmp_path: Path) -> None:
         "maps.json",
         "open.json",
         "notes.json",
+        "corrections.json",
         "dissent.json",
         "techniques.json",
         "tools.json",

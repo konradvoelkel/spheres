@@ -182,7 +182,7 @@ writeFileSync(
     "\n" +
     "## Optional\n" +
     "\n" +
-    `- [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature\n` +
+    `- [Corrections](${ORIGIN}/corrections/): errors and disagreements in the literature\n` +
     `- [Contribute](${ORIGIN}/contribute/)` +
     (REPO
       ? `\n- [Repository](${REPO}): the data (data/atlas.yaml, CC BY 4.0), the generator and the Lean statements ` +

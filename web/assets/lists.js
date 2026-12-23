@@ -43,10 +43,10 @@ export function initContribute() {
     const note = document.getElementById("started-from");
     note.append("You came from ", itemLink(item), ` (${kind}). Everything below can be changed.`);
     note.hidden = false;
-    // from /dissent/: say what settles it (the moderator amends the dissent entry by its id)
-    if (kind === "dissent entry") {
+    // from /corrections/: say what settles it (the moderator amends the entry by its id)
+    if (kind === "correction") {
       note.append(" Say what settles it: the source and where in it, or why one side is right.");
-      field("description").value ||= `About the dissent entry “${title}”: `;
+      field("description").value ||= `About the correction “${title}”: `;
     }
   }
   const hint = document.getElementById("keys-hint");

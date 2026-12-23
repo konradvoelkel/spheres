@@ -21,8 +21,10 @@ addEventListener("afterprint", () => {
 // A page whose sections moved to pages of their own names the old anchors by their beginning (<template id="moved">), so an old
 // link still arrives where its text is now (SPEC §13.50).
 function moved() {
-  const list = document.getElementById("moved")?.dataset.moved;
+  const { moved: list, page } = document.getElementById("moved")?.dataset ?? {};
+  if (page) location.replace(page + location.hash); // the whole page has a new address
   const id = decodeURIComponent(location.hash.slice(1));
+  if (page) return true;
   if (!list || !id || document.getElementById(id)) return false;
   const to = JSON.parse(list).find(([start]) => id.startsWith(start));
   if (to) location.replace(to[1] + location.hash);

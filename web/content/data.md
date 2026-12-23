@@ -22,7 +22,7 @@ A cell that is not in the file has no value in the atlas. The schema: [cells.sch
 
 ## Each page's data
 
-Every page with data ends with **Download raw data [JSON]**: its own file, at the page's address under `/data/`. A sphere's page gives that sphere's cells, in the layout above (/motivic-unstable/s/3-2/ has `/data/motivic-unstable/s/3-2.json`); a result's page gives the result as written in the atlas, the cells with values that rest on it (only those values) and the works it cites; the lists (references, notes, open problems, maps, techniques, tables, dissent, tools) give their lists. An atlas's page gives its cells file. The schema: [page.schema.json](/data/page.schema.json).
+Every page with data ends with **Download raw data [JSON]**: its own file, at the page's address under `/data/`. A sphere's page gives that sphere's cells, in the layout above (/motivic-unstable/s/3-2/ has `/data/motivic-unstable/s/3-2.json`); a result's page gives the result as written in the atlas, the cells with values that rest on it (only those values) and the works it cites; the lists (references, notes, open problems, maps, techniques, tables, corrections, tools) give their lists. An atlas's page gives its cells file. The schema: [page.schema.json](/data/page.schema.json).
 
 **Download PDF** opens your browser's print dialog: choose “Save as PDF”. The print layout leaves out the menus and buttons, fits a wide grid to the page (zoom in on the PDF to read it), and ends with the page's address, release and commit.
 

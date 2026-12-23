@@ -214,22 +214,28 @@ test("a stem says why: its notes and essays; the five essays, also on a phone", 
   expect(w.errors).toEqual([]);
 });
 
-test("the dissent page lists an erratum, and the drawer of a cell it is about links to it", async ({
+test("the corrections page lists an erratum, and the drawer of a cell it is about links to it", async ({
   page,
   baseURL,
 }) => {
   const w = watch(page, baseURL);
-  await page.goto("/dissent/");
-  await expect(page.locator("h1")).toHaveText("Dissent");
-  await expect(page.locator('details.row:has(> [id="aww_conjecture_5_2_10_subscript"]) > summary')).toBeVisible();
-  await expect(page.locator('header.site nav a[href="/dissent/"]')).toHaveAttribute("aria-current", "page");
+  await page.goto("/corrections/");
+  await expect(page.locator("h1")).toHaveText("Corrections");
+  await expect(page.locator('tr[id="aww_conjecture_5_2_10_subscript"]')).toBeVisible();
+  await expect(page.locator('header.site nav a[href="/corrections/"]')).toHaveAttribute("aria-current", "page");
   await page.goto("/motivic-unstable/s/8-4/#cell=8.4_4.0"); // pi_{4,0}(S^{8,4}), AWW 5.2.10 with i = 1
   const d = page.locator("#drawer");
   await expect(d).toBeVisible();
-  await expect(d.getByRole("heading", { name: "Dissent" })).toBeVisible();
+  await expect(d.getByRole("heading", { name: "Corrections" })).toBeVisible();
   await d.locator(".erratum-line a").first().click();
-  await expect(page).toHaveURL(/\/dissent\/#aww_conjecture_5_2_10_subscript$/);
-  await expect(page.locator("#aww_conjecture_5_2_10_subscript")).toBeVisible(); // the link opens the folded entry
+  await expect(page).toHaveURL(/\/corrections\/aww_conjecture_5_2_10_subscript\/$/);
+  await expect(page.locator("main")).toContainText("What the sources say");
+  // the addresses until 2026-12-23: the page's name was Dissent, and an entry was an anchor on it (SPEC §13.50)
+  await page.goto("/dissent/");
+  await expect(page).toHaveURL(/\/corrections\/$/);
+  await page.goto("/dissent/#aww_conjecture_5_2_10_subscript");
+  await expect(page).toHaveURL(/\/corrections\/#aww_conjecture_5_2_10_subscript$/);
+  await expect(page.locator('tr[id="aww_conjecture_5_2_10_subscript"]')).toBeInViewport();
   expect(w.errors).toEqual([]);
 });
 
@@ -993,29 +999,30 @@ const LIVE = !!process.env.SMOKE_BASE_URL;
 const NO_AUDIT = !LIVE && !existsSync("dist/lean-audit.json");
 const NO_AUDIT_WHY = "no Lean audit in this build (build/lean-audit.json comes from the Lean build)";
 
-test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a settled one a link to object", async ({
+test("corrections: an open entry has a button to the form, prefilled with the entry and its cell; a settled one a link to object", async ({
   page,
+  request,
   baseURL,
 }) => {
   const w = watch(page, baseURL);
-  await page.goto("/dissent/");
-  await expect(page.locator("#dissent-papers ~ details.row a.button", { hasText: "Resolve this" })).toHaveCount(0);
-  const settled = page.locator("#dissent-papers ~ details.row");
-  await expect(settled.locator("a", { hasText: "Is this wrong? Tell us" })).toHaveCount(await settled.count());
-  // the table by paper: four cells a line, and who says so
-  const lines = page.locator("details.row.corr");
+  await page.goto("/corrections/");
+  // the table by paper: four cells a line, who says so, and a link to the argument
+  const lines = page.locator(".corr-papers tbody tr");
   expect(await lines.count()).toBeGreaterThan(50);
-  await expect(lines.locator("> summary > span")).toHaveCount(4 * (await lines.count()));
-  await expect(lines.locator("> summary .badge")).toHaveCount(await lines.count());
+  await expect(lines.locator("> td")).toHaveCount(4 * (await lines.count()));
+  await expect(lines.locator(".badge")).toHaveCount(await lines.count());
   // the atlas's own corrections come first
   await expect(page.locator("main h2").first()).toHaveText("Corrections to the atlas");
   // no TeX left raw, in the locators of the sources either
   expect(await page.locator("main").evaluate((m) => m.innerText.includes("$"))).toBe(false);
-  // the entries open today have the button; with none open (since 2026-12-22) the page says so
-  const open = await page.locator("#dissent-open").count();
-  const buttons = page.locator("a.button", { hasText: "Resolve this" });
-  if (open) expect(await buttons.count()).toBeGreaterThan(0);
-  else await expect(page.locator("main")).toContainText("No entry is open at the moment.");
+  // every entry's page: an open one has the button (none is open since 2026-12-22, and the page says so), a settled one the link
+  const { errata } = await (await request.get("/atlas.json")).json();
+  const open = errata.filter((e) => e.resolution.state === "open").length;
+  if (!open) await expect(page.locator("main")).toContainText("No entry is open at the moment.");
+  for (const e of errata) {
+    const html = await (await request.get(`/corrections/${e.id}/`)).text();
+    expect(html, e.id).toContain(e.resolution.state === "open" ? "Resolve this" : "Is this wrong? Tell us");
+  }
   // the address such a button has, for one entry
   await page.goto(
     "/contribute/?atlas=motivic_unstable&target=p%3D3%2Cq%3D2&source=a%3D6%2Cb%3D3&item=abh_survey_bijectivity_claim",
@@ -1025,9 +1032,9 @@ test("dissent: an open entry has a button to the form, prefilled with the entry 
   await expect(page.locator("#f-target")).toHaveValue("p=3,q=2");
   await expect(page.locator("#f-source")).toHaveValue("a=6,b=3");
   await expect(page.locator("#f-item")).toHaveValue("abh_survey_bijectivity_claim");
-  await expect(page.locator("#started-from")).toContainText("dissent entry");
+  await expect(page.locator("#started-from")).toContainText("correction");
   await expect(page.locator("#started-from")).toContainText("Say what settles it");
-  await expect(page.locator("#f-description")).toHaveValue(/^About the dissent entry “/);
+  await expect(page.locator("#f-description")).toHaveValue(/^About the correction “/);
   expect(w.errors).toEqual([]);
 });
 
@@ -1349,7 +1356,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   expect(w.errors).toEqual([]);
 });
 
-test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside the open cells", async ({
+test("subnavigation on /open/, /lean/, /notes/, /corrections/; wild guesses beside the open cells", async ({
   browser,
   baseURL,
 }) => {
@@ -1357,7 +1364,7 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const w = watch(page, baseURL);
-  for (const path of ["/open/", "/lean/", "/notes/", "/dissent/", "/maps/"]) {
+  for (const path of ["/open/", "/lean/", "/notes/", "/corrections/", "/maps/"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
     const sn = page.locator("main > nav.lcars.subnav");
@@ -1721,7 +1728,8 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
     "/open/",
     "/lean/",
     "/notes/",
-    "/dissent/",
+    "/corrections/",
+    "/corrections/aww_conjecture_5_2_10_subscript/",
     "/maps/",
     "/conventions/",
     "/classical-unstable/f/pi_i_s1_vanishing/",
@@ -2428,7 +2436,7 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  const screens = { "/dissent/": 10, "/refs/": 25, "/notes/": 10, "/maps/": 10 };
+  const screens = { "/refs/": 25, "/notes/": 10, "/maps/": 10 };
   for (const [path, most] of Object.entries(screens)) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
@@ -2682,7 +2690,6 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
   expect(await html("/maps/")).toContain(line);
-  expect(await html("/dissent/")).toContain(line);
 });
 
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({

@@ -16,6 +16,7 @@ const ERRATUM_WORD = {
   misprint: "misprint",
   citation: "wrong citation",
 };
+export const erratumUrl = (id) => `/corrections/${id}/`;
 export const errataFor = (atlas, target, source) =>
   ERRATA.filter((e) =>
     (e.about || []).some(
@@ -39,7 +40,7 @@ export const errStateBadge = (e) => {
 export function erratumTemplate(id) {
   const e = ERRATA_BY_ID[id];
   return (
-    `<template id="erratum-${id}"><p class="erratum-line"><a href="/dissent/#${esc(id)}">${inline(e.title, e.id)}` +
+    `<template id="erratum-${id}"><p class="erratum-line"><a href="${erratumUrl(id)}">${inline(e.title, e.id)}` +
     "</a> " +
     `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
     "</template>"
@@ -91,12 +92,12 @@ export function erratumBody(e) {
       .split(/\n\s*\n/)
       .map((p) => `<p>${inline(p, e.id)}</p>`)
       .join("") +
-    `<h5>What the sources say</h5>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
-    `<h5>${r.state === "resolved" ? `Resolved: ${ERRATUM_BASIS[r.basis]}` : "Open"}</h5>` +
+    `<h2>What the sources say</h2>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
+    `<h2>${r.state === "resolved" ? `Resolved: ${ERRATUM_BASIS[r.basis]}` : "Open"}</h2>` +
     (r.basis === "atlas" ? "<p>No source read here says so; this is the atlas’s own argument.</p>" : "") +
     `<p>${inline(r.text, e.id)}</p>` +
     (r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : "") +
-    `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
+    `<h2>What the atlas enters</h2><p>${inline(e.atlas_choice, e.id)}</p>` +
     (e.about?.length ? `<p class="legend">About: ${errataAboutLinks(e.about, e.id)}</p>` : "") +
     `<p class="legend">Recorded ${esc(e.added)}.` +
     (e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : "") +

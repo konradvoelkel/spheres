@@ -1330,7 +1330,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
 | `/open/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the settled ones |
 | `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
-| `/dissent/` | mistakes in the literature (§13.14) |
+| `/corrections/`, `/corrections/<id>/` | mistakes in the literature, a page per entry, and the atlas's own (§13.14); `/dissent/`, the name until 2026-12-23, forwards |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
 | `/refs/` | bibliography with backlinks |
@@ -1978,7 +1978,7 @@ notes (§13.7):
   atlas's own argument, which no source read states). The page and the drawer show the basis in place of "resolved". One entry of
   that last kind stays `open`, under the name of the author whose table it disputes: `gi_bi_two_extension_stem_15_coweight_7` (Mahowald 1967).
 - **Didn't understand** (Konrad, 2026-12-07: what needs a real expert is recorded "completely in the atlas", under
-  Dissent, in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
+  Dissent (now Corrections), in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
   its locator on the page (not a garbled text layer: that is read on the page image first): a probable misprint whose
   correction is not certain, a statement with two readings, an index or convention the atlas cannot translate with
   confidence, a step it could not follow. `statement` says what is unclear and the possible readings, `sources` the
@@ -1990,7 +1990,7 @@ notes (§13.7):
   questions the literature campaign used to leave for Konrad (`needs_konrad`); a verifier records them here instead.
 - **Scope**: the collection holds mistakes in the literature, and passages of it not understood, only. A mistake of the atlas itself is corrected in the item and in
   `docs/VERIFICATION.md`; if a public value or rule changed, the same commit adds a line to `web/content/corrections.md` (what, was, is, since and why),
-  which stands first on `/dissent/` (Konrad, 2026-12-23). A web table that is not literature gets an erratum only with a reference
+  which stands first on `/corrections/` (Konrad, 2026-12-23). A web table that is not literature gets an erratum only with a reference
   record of its own.
 - **Verification** as for results: `citation_checked` only when both sides were read at their locators (logged in
   `docs/VERIFICATION.md`); a step the atlas draws itself is said in the verification note. Nothing here belittles the
@@ -2001,9 +2001,9 @@ notes (§13.7):
   than two sources, a resolved erratum without `by` or `basis`, an open one with `basis`, a `correction` of a paper that is not among the `sources`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
   the sources).
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
-- **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): since 2026-12-23 four
+- **Site**: `/corrections/` ("Corrections", in the main navigation; Konrad, 2026-12-23: "Dissent can be renamed to Corrections"; before that `/dissent/`, renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): since 2026-12-23 four
   sections: the atlas's own corrections; the open entries; the corrections as a table by paper (paper and place, printed, should be, how we
-  know), each line opening to its argument; the settled entries without such a line. An entry has its sources with their locators linked to
+  know), each line leading to the page of the entry with its argument (§13.50); the settled entries without such a line. An entry has its sources with their locators linked to
   `/refs/`, the cells it is about, the resolution, the atlas's choice, and a link to the form by which an author can object. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
 
@@ -2944,7 +2944,7 @@ Folding (§13.31) made the pages shorter to look at, not to load or to find some
 - **Addresses stay.** An anchor that existed still arrives: either the line with the old id stays on the page and links on, or the page names the old anchors by
   their beginning in `<template id="moved" data-moved>` and `web/assets/download.js` forwards. Without JavaScript the reader lands on the old page, which links
   the new one.
-- Built: `/lean/` (36,700 words to 4,600).
+- Built: `/lean/` (36,700 words to 4,600); `/corrections/` (46,500 to 3,200, and a page for each of 79 entries).
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
