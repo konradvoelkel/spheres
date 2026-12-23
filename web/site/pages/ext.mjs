@@ -169,7 +169,9 @@ const CL_DESC =
   `Ext over the Steenrod algebra at the prime 2 up to stem ${LAST_STEM}: chart, classes with their names, and beside each ` +
   "stem the order of the stable group.";
 page(EXT.classical.path, {
-  sub: SUB(EXT.classical.path),
+  sided: true,
+  stems: true,
+  above: SUB(EXT.classical.path),
   title: CL_TITLE,
   description: CL_DESC,
   ld: pageGraph({
@@ -218,7 +220,9 @@ const C_DESC =
   `Ext over the ℂ-motivic Steenrod algebra at 2 up to stem ${LAST_STEM}: chart, and the classes with weight, τ-torsion and ` +
   "name, and their classical images.";
 page(EXT.motivic.path, {
-  sub: SUB(EXT.motivic.path),
+  sided: true,
+  stems: true,
+  above: SUB(EXT.motivic.path),
   title: C_TITLE,
   description: C_DESC,
   ld: pageGraph({
@@ -282,7 +286,9 @@ page(EXT.motivic.path, {
     `The Adams E₂ page over ℂ, computed for the atlas up to stem + filtration ${LARGE.tmax}: ${fmt(LARGE.classes)} classes to ` +
     `download, and a bound for every stable stem up to ${done.classical}.`;
   page(LARGE.path, {
-    sub: SUB(LARGE.path),
+    sided: true,
+    stems: true,
+    above: SUB(LARGE.path),
     title,
     description,
     ld: pageGraph({
@@ -417,7 +423,8 @@ const METHOD =
   `weight. So the table over ℂ rules out differentials that the classical table alone would allow. <a href="${LARGE.path}#bounds">The ` +
   "bounds for the higher stems</a> use this.</p>";
 page("/ext/", {
-  sub: SUB("/ext/"),
+  sided: true,
+  above: SUB("/ext/"),
   title: "How the stable groups are computed: Ext and the Adams E₂ page",
   description:
     "From Ext over the Steenrod algebra to the stable homotopy groups of spheres: the steps, which of them the atlas has, " +

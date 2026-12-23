@@ -1389,6 +1389,21 @@ test("the sections beside thirteen pages; wild guesses beside the open cells", a
     "/tools/others/",
     "/about/",
     "/conventions/",
+    "/data/",
+    "/news/",
+    "/progress/",
+    "/tools/",
+    "/tools/speed/",
+    "/open/solved/",
+    "/notes/image-of-j/",
+    "/ext/",
+    "/ext/explainer/",
+    "/ext/classical/",
+    "/ext/motivic-c/",
+    "/ext/large/",
+    "/ext/odd/",
+    "/ext/odd/3/",
+    "/ext/mod-tau/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -2541,6 +2556,11 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   await expect(sub).toBeInViewport();
   await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
   await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#maps-realization");
+  // an Ext page has the stems of its long table there too: the stem in view is marked, and its section
+  await page.goto("/ext/motivic-c/#stem-30");
+  await expect(sub.locator('[aria-current="true"]')).toHaveCount(2);
+  await expect(sub.locator('.jumps [aria-current="true"]')).toHaveAttribute("href", "#stem-30");
+  await expect(sub.locator('.lc-row:not(.jumps) [aria-current="true"]')).toHaveAttribute("href", "#stems");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });

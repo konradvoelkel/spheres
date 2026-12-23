@@ -286,6 +286,7 @@ const SUB = subnav("Sections of this page", [
       ["#our-program", "Ext over ℂ", "cmot"],
       ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
       ["#odd-primes", "Odd primes", "oddnov"],
+      ["#other-tools", "The programs of others"],
     ],
   ],
 ]);
@@ -295,6 +296,7 @@ page("/tools/", {
   description:
     "The atlas’s own programs: Ext over ℂ, the algebraic Novikov spectral sequence, and Ext at the odd primes. " +
     "How they work and whose ideas they use.",
+  sided: true,
   sub: SUB,
   body:
     '<h1>Our computational tools</h1><p class="lede">Three programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
@@ -324,6 +326,7 @@ page(SPEED, {
   description:
     "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov) and oddnov (odd primes) against the stem, how far cmot would get, and " +
     "why it is fast.",
+  sided: true,
   sub: subnav("Sections of this page", [
     [
       "Page",

@@ -2573,6 +2573,9 @@ pages are still long.
   Since 2026-12-23 (Konrad: "such a sidebar menu works better than a subheading menu sometimes", the atlases excepted) also on `/open/`, `/open/groups/`, `/lean/`, `/lean/definitions/`,
   `/lean/elsewhere/`, `/tables/`, `/tools/others/`, `/techniques/`, `/about/` and `/conventions/`. The side has the page's own sections; links to other pages, and the atlas buttons of
   `/open/`, stay in the row on top. Without a list of its own a sided page gets one from its `<h2>` (`sectionNav` in `web/site/frame.mjs`).
+  The same day (Konrad, on `/ext/motivic-c/`) also on all pages under `/ext/`, `/tools/`, `/tools/speed/`, `/open/solved/`, `/progress/`, `/data/`, `/news/` and the essays under
+  `/notes/`. On the Ext pages the side also has small buttons for the parts of the chart and for some stems of the long table (`stems` in `page()`); the stem in view is
+  marked besides its section. Below 64rem these are left out. The atlases, their entries, tables and stem pages stay without a list.
 - `/maps/` lists its map rules by map, no longer in one table. Since 2026-12-23 `/notes/` and `/maps/` have a page per item instead of folds (§13.50); on `/maps/`
   only the exact sequences fold.
 

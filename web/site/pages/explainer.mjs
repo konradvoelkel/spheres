@@ -30,7 +30,9 @@ const DESCRIPTION =
   "programs and its Lean files each prove.";
 
 page("/ext/explainer/", {
-  sub: SUB("/ext/explainer/"),
+  sided: true,
+  text: true,
+  above: SUB("/ext/explainer/"),
   title: TITLE,
   description: DESCRIPTION,
   ld: pageGraph({

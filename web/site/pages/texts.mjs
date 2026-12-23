@@ -207,7 +207,7 @@ for (const [slug, title, desc] of [
     title,
     description: desc,
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
-    ...(["about", "conventions"].includes(slug) ? { sided: true, text: true } : { narrow: true }),
+    ...(["about", "conventions", "data", "news"].includes(slug) ? { sided: true, text: true } : { narrow: true }),
     script: slug === "about",
   });
 }

@@ -111,6 +111,22 @@ nav.lcars.subnav .lc:active span + span {
   main.sided > nav.side .lc[aria-current] span + span {
     color: inherit;
   }
+  /* Places inside a long section (the Ext pages): small buttons in rows. */
+  main.sided > nav.side .jumps ul.lc-btns {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  main.sided > nav.side .jumps .lc {
+    border-left-width: 0.2rem;
+    padding: 0.15rem 0.45rem;
+    font-size: 0.85em;
+  }
+}
+/* Below that width they are left out: the rows of sections suffice, and the page itself links the parts of its chart. */
+@media screen and (max-width: 63.99rem) {
+  nav.subnav .jumps {
+    display: none;
+  }
 }
 /* Items of a long list, each a line that links the item's page (/notes/, /maps/; SPEC §13.50). */
 .item-lines {

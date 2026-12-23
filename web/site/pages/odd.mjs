@@ -89,7 +89,9 @@ for (const t of ODD) {
   const description = `Ext over BP₊BP at the prime ${p} to stem ${fmt(t.complete_to_stem)}: groups, products with α₁ and β₁, chart, and what they allow for the stable stems.`.replace("BP₊BP", "BP_*BP");
   const bound = p === 3 ? 109 : Infinity;
   page(t.path, {
-    sub: SUB(t.path),
+    sided: true,
+    stems: true,
+    above: SUB(t.path),
     title,
     description,
     ld: pageGraph({
@@ -150,7 +152,8 @@ for (const t of ODD) {
 const TITLE = "The odd primes: Adams–Novikov E₂ pages from 3 to 23";
 const DESCRIPTION = "Tables of Ext over BP_*BP at the primes 3 to 23: how far they reach, what was published before, and why there is no motivic page.";
 page("/ext/odd/", {
-  sub: SUB("/ext/odd/"),
+  sided: true,
+  above: SUB("/ext/odd/"),
   title: TITLE,
   description: DESCRIPTION,
   ld: pageGraph({

@@ -232,6 +232,10 @@ page(GROUPS_PATH, {
       .join(""),
 });
 page(SOLVED_PATH, {
+  sided: true,
+  sub: subnav("Sections of this page", [
+    ["Problems", SETTLED.map((p) => [`#problem-${esc(p.id)}`, inline(p.title, p.id)])],
+  ]),
   title: "Solved problems",
   description: "Settled problems on homotopy groups of spheres, proved or refuted, each with the dated steps that settled it and their sources.",
   ld: breadcrumbs([

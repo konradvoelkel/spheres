@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The Ext pages, the tools, the essays and other long pages have the list of their sections beside the text; on the Ext pages it also leads to the parts of the chart and to
+  every tenth stem of the table (`SPEC.md` §13.31).
 - The pages of the **stable stems 0 to 20** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
   own tables (`scripts/low_stems.py`) and compared with Toda, Ravenel and Isaksen–Wang–Xu; the names and the hidden products are Toda's (`SPEC.md` §13.52). A new note explains
   what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20.
