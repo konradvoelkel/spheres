@@ -1705,7 +1705,9 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   await expect(page.locator("pre#cite-atlas")).toContainText("@misc{spheres,");
   // the logo's easter egg
   await expect(page.locator("img.about-logo")).toHaveAttribute("title", "Il faut imaginer Sisyphe heureux");
-  await expect(page.locator("#cite-atlas-txt")).toContainText("Konrad Völkel. Atlas of Spheres, release ");
+  await expect(page.locator("#cite-atlas-txt")).toContainText(
+    "Konrad Völkel and the Atlas of Spheres Contributors. Atlas of Spheres, release ",
+  );
   // the benchmark paragraph (research/llm-benchmark.md)
   await expect(page.locator("main")).toContainText("the idea is Max Völkel's");
   await expect(page.locator('main a[href="/lean/targets.json"]')).toHaveCount(1);
@@ -1793,8 +1795,8 @@ test("Lean sources: a statement links its file at the built commit and its line;
   const src = page.locator(".lean-stmt a.lean-src").first();
   const href = await src.getAttribute("href");
   expect(href).toMatch(new RegExp(`^${REPO_URL}/blob/[0-9a-f]{7,40}/lean/AtlasOfSpheres/.+\\.lean#L\\d+$`));
-  // the commit in the link is the one the footer names, and the footer's commit links to it (to the repository for a
-  // build with local changes)
+  // the commit in the link is the one the footer names, and the footer's commit links to the files at that commit
+  // (to the repository for a build with local changes); "Source code" links to the repository
   const built = (await (await request.get("/atlas.json")).json()).commit;
   const commit = built.replace("+dirty", "");
   expect(href).toContain(`/blob/${commit}/`);
@@ -1802,8 +1804,9 @@ test("Lean sources: a statement links its file at the built commit and its line;
   await expect(footerCommit).toHaveText(built);
   await expect(footerCommit).toHaveAttribute(
     "href",
-    built.endsWith("+dirty") ? REPO_URL : `${REPO_URL}/commit/${commit}`,
+    built.endsWith("+dirty") ? REPO_URL : `${REPO_URL}/tree/${commit}`,
   );
+  await expect(page.locator("footer a.source")).toHaveAttribute("href", REPO_URL);
   if (!LIVE) {
     // the line holds the declaration
     const [, file, line] = href.match(/\/blob\/[0-9a-f]+\/(.+)#L(\d+)$/);
@@ -2454,7 +2457,7 @@ test(
       await expect(page.locator('main nav.subnav [aria-current="page"]'), path).toHaveText(name);
     }
     expect(
-      await page.locator("footer a:not(.commit)").evaluateAll((as) => as.map((a) => a.textContent).slice(1)),
+      await page.locator("footer a:not(.commit, .source)").evaluateAll((as) => as.map((a) => a.textContent).slice(1)),
     ).toEqual(["CC BY 4.0", "Apache 2.0", "Impressum", "Privacy"]);
     const edge = async (path) => {
       await page.goto(path);

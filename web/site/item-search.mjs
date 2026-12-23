@@ -8,7 +8,7 @@ import { cap, clip, descText, fmtN, lcFirst, metaText, plainLabel, plural, SUB, 
 import { atlasPath, atlasTag, atlasWords, crumbsNav, itemUrl, shortRef, titleHtml } from "./links.mjs";
 import { isOwn, STATUS_LABEL } from "./badges.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
-import { atlasDatasetRef, breadcrumbs, CC_BY, personRef, siteRef } from "./jsonld.mjs";
+import { atlasDatasetRef, breadcrumbs, CC_BY, creatorsRef, personRef, siteRef } from "./jsonld.mjs";
 import { itemTitle } from "./item-parts.mjs";
 
 // Titles: the atlas's own words ("the 61-stem") are not what is searched for; a title leads with the value as a
@@ -325,7 +325,7 @@ export function itemMeta(it, k) {
           license: CC_BY,
           isAccessibleForFree: true,
           inLanguage: "en",
-          creator: personRef(),
+          creator: creatorsRef(),
           isPartOf: atlasDs,
           ...(works.length ? { isBasedOn: works.map(ref) } : {}),
         }

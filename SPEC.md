@@ -2315,7 +2315,7 @@ From the LMFDB editors and Pieter Belmans in the UX review: cite one object, not
 release it is; say per section where the values come from, how far they are checked, and how much is there.
 
 - **One citation format** (`web/assets/cite.js`, used by `web/build.mjs` and `app.js`): a BibTeX `@misc` with the
-  author and title of the atlas from `CITATION.cff` (read by `scripts/build_browser_data.py` into the bundle's
+  authors and title of the atlas from `CITATION.cff` (read by `scripts/build_browser_data.py` into the bundle's
   `citation`, with its `doi` once there is one, M14), the object's title, its address in `\url{}` (`#` and `%`
   escaped), year and month of the build's commit, `version` and a `note` with the release ("unreleased" before the
   first tag) and the commit, and `urldate` (the access date); and the same as one line of text. The HTML carries the

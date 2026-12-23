@@ -79,7 +79,8 @@ SHOWN_FROM = {"sheaf": ("sheaf",), "sections": ("sections", "sheaf")}
 
 def cff_citation(path: Path = ROOT / "CITATION.cff") -> dict[str, Any]:
     """How to cite the atlas as a whole, from CITATION.cff: the one place to change (a DOI at M14).
-    The site's BibTeX (item pages, About, "Cite this cell" in the drawer) is made from this."""
+    The site's BibTeX (item pages, About, "Cite this cell" in the drawer) is made from this.
+    An author that is a group (`name` in the file) has its whole name as `family` and an empty `given`."""
     from ruamel.yaml import YAML
 
     cff = YAML(typ="safe").load(path.read_text(encoding="utf-8"))
@@ -87,7 +88,7 @@ def cff_citation(path: Path = ROOT / "CITATION.cff") -> dict[str, Any]:
         "title": cff["title"],
         "authors": [
             {
-                "family": a["family-names"],
+                "family": a.get("name") or a["family-names"],
                 "given": a.get("given-names", ""),
                 **({"orcid": a["orcid"]} if a.get("orcid") else {}),
             }

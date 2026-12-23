@@ -34,6 +34,12 @@ test("a cell's @misc names the atlas, the cell, its address, release, commit and
   assert.doesNotMatch(b, /doi/);
 });
 
+test("a group among the authors: braces in BibTeX, 'and the …' in the text", () => {
+  const G = { ...C, authors: [...C.authors, { family: "The Atlas of Spheres Contributors", given: "" }] };
+  assert.match(citeMisc(G, cell), /author {7}= \{V\{\\"o\}lkel, Konrad and \{The Atlas of Spheres Contributors\}\},/);
+  assert.match(citePlain(G, cell), /^Konrad Völkel and the Atlas of Spheres Contributors\. /);
+});
+
 test("a DOI in CITATION.cff reaches the citation", () => {
   const D = { ...C, doi: "10.5281/zenodo.1" };
   assert.match(citeMisc(D, cell), /doi {10}= \{10\.5281\/zenodo\.1\}\n\}$/);
