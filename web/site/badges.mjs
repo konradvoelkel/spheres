@@ -95,6 +95,14 @@ export const statusBadge = (s, own = false) =>
       '&quot;proved in Lean&quot;.">proved in the literature</span>'
     : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 
+// Tables that the atlas's own programs computed (Konrad, 2026-12-23; SPEC §13.46). Both lead to what they mean.
+export const COMPUTED_BADGE =
+  '<a class="badge computed" href="/ext/#labels" title="One of our own programs computed this. No person has reviewed the ' +
+  'program.">computation by the atlas</a>';
+export const LEAN_COMPUTED_BADGE =
+  '<a class="badge lean_proved" href="/ext/#labels" title="One of our own programs computed this, and Lean checked the ' +
+  'result in the range named.">Lean-verified computation by the atlas</a>';
+
 export const itemBadge = (it) =>
   BOUND_ONLY.has(it.id)
     ? '<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ' +

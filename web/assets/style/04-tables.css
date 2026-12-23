@@ -85,9 +85,15 @@ ol.history li {
 .badge.lean_proved {
   font-weight: 600;
 }
+.badge.computed {
+  color: var(--announced);
+}
+a.badge.computed,
 a.badge.lean_proved {
   text-decoration: none;
 }
+a.badge.computed:hover,
+a.badge.computed:focus-visible,
 a.badge.lean_proved:hover,
 a.badge.lean_proved:focus-visible {
   text-decoration: underline;

@@ -49,6 +49,13 @@ import AtlasOfSpheres.Theory.Steenrod.MotivicResolutionCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicResolutionData
 import AtlasOfSpheres.Theory.Steenrod.MotivicExt
 import AtlasOfSpheres.Theory.Steenrod.MotivicExtPairs
+import AtlasOfSpheres.Theory.Steenrod.NovikovFiltration
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitExtMore
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitLemmas
+import AtlasOfSpheres.Theory.Steenrod.MotivicBitResolution
 import AtlasOfSpheres.Theory.Steenrod.MotivicSteenrod
 import AtlasOfSpheres.Theory.Steenrod.SteenrodAlgebra
 import AtlasOfSpheres.Theory.Steenrod.TruncatedResolution

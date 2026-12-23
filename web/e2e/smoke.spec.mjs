@@ -3006,6 +3006,26 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   }
   const data = await (await page.request.get("/data/ext/classical-2.json")).json();
   expect(data.rows.length).toBe(360);
+  // who computed a table, and what of it Lean has checked: 14 + 4 is in the range, stem 46 not
+  const both = ["computation by the atlas", "Lean-verified computation by the atlas"];
+  for (const [path, inside] of [
+    ["/ext/classical/", "#c-14-4"],
+    ["/ext/motivic-c/", "#c-14-4-8"],
+    ["/ext/mod-tau/", "#c-14-3-8"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(".computed-line .badge"), path).toHaveText(both);
+    await expect(page.locator(".computed-line").nth(1)).toContainText("stem + filtration ≤ 30");
+    await expect(page.locator(`${inside} .lean-mark`)).toHaveCount(1);
+    await expect(page.locator("#stem-46 + td .lean-mark")).toHaveCount(0);
+  }
+  for (const path of ["/ext/mod-tau/higher/", "/ext/mod-tau/2/", "/ext/odd/", "/ext/odd/3/"]) {
+    await page.goto(path);
+    await expect(page.locator(".computed-line .badge"), path).toHaveText(["computation by the atlas"]);
+    await expect(page.locator("li .lean-mark"), path).toHaveCount(0);
+  }
+  await page.locator(".computed-line .badge").click();
+  await expect(page).toHaveURL(/\/ext\/#labels$/);
   expect(w.errors).toEqual([]);
 });
 
@@ -3086,10 +3106,11 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   await expect(bound).toContainText(`leave ${e3} of them`);
   await expect(bound).toContainText(`leave ${b}`);
   await expect(bound).toContainText("not known");
-  // the honest section: no claim that the programs are checked
+  // the honest section: one small range of cmot is checked in Lean, and no claim beyond it
   await expect(page.locator("#layers ~ ol li").nth(1)).toContainText("certificate");
-  await expect(page.locator("main")).toContainText("No class, product or differential that cmot or algnov computed");
-  await expect(page.locator("main")).toContainText("It is a theorem about Ext; it proves no stable stem.");
+  await expect(page.locator("main")).toContainText("Beyond that range, and for products, differentials and algnov, nothing is.");
+  await expect(page.locator("main")).toContainText("they say nothing about the program elsewhere");
+  await expect(page.locator("main")).toContainText("they prove no stable stem.");
   // the four pages that carry readers here
   for (const [path, sel] of [
     ["/ext/", "main p.lede"],

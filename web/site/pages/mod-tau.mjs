@@ -1,6 +1,6 @@
 // /ext/mod-tau/ and below: the Adams spectral sequences of the cofibre of τ over ℂ, and of the cofibres of 2, η and ν modulo τ, with
 // their differentials (SPEC §13.38). One template; the pages differ in the names and the text.
-import { extChart, multiplied, placeOr, power, TOWER } from "../../lib/ext.mjs";
+import { extChart, leanVerified, multiplied, placeOr, power, TOWER } from "../../lib/ext.mjs";
 import { subNum, supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { B } from "../bundle.mjs";
@@ -8,8 +8,18 @@ import { REPO } from "../config.mjs";
 import { EXT, EXT_FILES, MOD_TAU, SMALL } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
-import { arxiv, crumbs, SUB, zenodo } from "./ext.mjs";
+import { arxiv, computedLine, crumbs, LEAN_MARK, leanLine, SUB, zenodo } from "./ext.mjs";
 
+const FROM = 'The classes and differentials are from <a href="/tools/#algebraic-novikov">our program <code>algnov</code></a>.';
+const UNCHECKED = `${FROM} Lean has checked none of this.`;
+/** Lean has the E₂ page of the cofibre of τ in low degrees, which are all on the first page. */
+const LEAN =
+  computedLine(FROM) +
+  leanLine(
+    "MotivicBitExtMore.lean",
+    "the number of classes in each place of the E₂ page. It uses the output of our other program, <code>cmot</code>, and agrees with this table.",
+    "Names, weights and differentials are not part of it, nor that this Ext is the E₂ page of the cofibre of τ.",
+  );
 /** The two pages of each complex: address, first and last stem, and the parts of the chart with the width of a stem, for the higher stems are crowded. */
 const PAGES = [
   { slug: "", first: 0, last: 60, parts: [[0, 31, 32], [32, 47, 62], [48, 60, 76]] },
@@ -72,6 +82,7 @@ function table({ classes, path, last: end }, name, origin, { first, last }) {
     c.stem > end
       ? `${name(c)} in stem ${c.stem}`
       : `<a href="${c.stem >= first && c.stem <= last ? "" : at(path, c.stem)}#${c.id}">${name(c)}</a>`;
+  const checked = (c) => (path === MOD_TAU.path && leanVerified(c) ? ` · ${LEAN_MARK}` : "");
   const line = (c) => {
     const fate = c.d
       ? `<strong>${sub(c.d[0])}</strong> = ${linked(classes[c.d[1]])}`
@@ -82,7 +93,7 @@ function table({ classes, path, last: end }, name, origin, { first, last }) {
           : "survives";
     return (
       `<li id="${c.id}"><b>${name(c)}</b> <span class="legend">filtration ${c.f}, weight ${c.w}${c.tower ? ", start of an h₁-tower" : ""} · ` +
-      `${origin(c).filter(Boolean).join(", ")}</span> · ${fate}</li>`
+      `${origin(c).filter(Boolean).join(", ")}${checked(c)}</span> · ${fate}</li>`
     );
   };
   const rows = Array.from({ length: last - first + 1 }, (_, i) => first + i)
@@ -157,7 +168,7 @@ for (const p of PAGES) write(
     "differential, and the fate of every class.",
   `<h1>The cofibre of τ: the Adams spectral sequence modulo τ${ending(p)}</h1>\n` +
     `<p class="lede">Over ℂ, at the prime 2, in the ${range(p)}: the E₂ page, and what every differential does${butFor(MOD_TAU, p)}. ` +
-    "The answer can be computed by machine.</p>\n" +
+    `The answer can be computed by machine.</p>\n${p.first ? computedLine(UNCHECKED) : LEAN}` +
     "<p>The cofibre S/τ is what remains of the motivic sphere over ℂ, completed at 2, when τ is set to zero. Its stable homotopy groups are " +
     "not those of the sphere: they are the E₂ page of the Adams–Novikov spectral sequence of the classical sphere " +
     `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.18")}). A class that survives in stem n and weight w belongs to Adams–Novikov filtration 2w − n. ` +
@@ -191,7 +202,7 @@ for (const t of SMALL) {
     `The motivic Adams spectral sequence of the cofibre of ${t.name} modulo τ over ℂ at 2, ${range(p)}: a chart with ` +
       "every differential, and the fate of every class.",
     `<h1>The cofibre of ${t.name} modulo τ${ending(p)}</h1>\n` +
-      `<p class="lede">The motivic Adams spectral sequence of S/(${t.name}, τ) over ℂ at the prime 2, in the ${range(p)}: the E₂ page, and every differential${butFor(t, p)}.</p>\n` +
+      `<p class="lede">The motivic Adams spectral sequence of S/(${t.name}, τ) over ℂ at the prime 2, in the ${range(p)}: the E₂ page, and every differential${butFor(t, p)}.</p>\n${computedLine(UNCHECKED)}` +
       `<p>S/(${t.name}, τ) is made of two copies of <a href="${MOD_TAU.path}">the cofibre of τ</a>: one on the bottom cell, one on the top cell, ` +
       `${n === 1 ? "one stem" : `${n} stems`} higher, joined by multiplication with ${t.name}. It is not the classical cofibre of ${t.name}, and its homotopy groups are not those of a sphere. ` +
       "A map to or from it carries differentials: a class of the sphere whose fate S/τ does not decide can have an image here whose fate is known.</p>\n" +

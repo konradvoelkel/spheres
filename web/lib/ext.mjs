@@ -246,6 +246,13 @@ export function twoLength(plain) {
   return n;
 }
 
+/** How far Lean's kernel has checked Ext, in stem + filtration: over ℂ (`nonempty_extC_table_cmot`, MotivicBitExt.lean), classically and
+ *  for the cofibre of τ (`finrank_extA_cmot`, `nonempty_extModτ_cmot`, MotivicBitExtMore.lean), all from one output of `cmot`.
+ *  web/test/ext.test.mjs compares the classes in this range with the places in the theorems. */
+export const LEAN_TO = 30;
+/** Is this class of the sphere or of the cofibre of τ in the range of the theorems? */
+export const leanVerified = (c) => c.stem + c.f <= LEAN_TO;
+
 /** The classes of the h₀-tower of stem 0 the table below a chart writes out; the circles above them link the stem. */
 export const TOWER = 4;
 const UX = 32; // one stem: 32 of them fill the page

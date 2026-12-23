@@ -6,7 +6,7 @@ import { REPO } from "../config.mjs";
 import { ODD } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
-import { arxiv, cite, crumbs, SUB } from "./ext.mjs";
+import { arxiv, cite, computedLine, crumbs, SUB } from "./ext.mjs";
 
 const fmt = (n) => n.toLocaleString("en-US");
 const file = (path, text) => (REPO ? `<a href="${REPO}/blob/${B.version.commit}/${path}">${text}</a>` : text);
@@ -60,6 +60,7 @@ const SSEQ = [
   [19, 2200, 45],
   [23, 3200, 45],
 ];
+const COMPUTED = computedLine('The Ext groups and their products are from <a href="/tools/#odd-primes">our program <code>oddnov</code></a>. Lean has checked none of this.');
 const LINE = "Ext<sup>s,qt</sup>";
 const order = (p, n) => (n ? `${p}${n > 1 ? supNum(n) : ""}` : "1");
 
@@ -107,7 +108,7 @@ for (const t of ODD) {
     body:
       `${crumbs(`The prime ${p}`)}\n<h1>The Adams–Novikov E₂ page at the prime ${p}</h1>\n` +
       `<p class="lede">${LINE} over BP<sub>*</sub>BP, with q = ${q}, for t ≤ ${t.tmax}: the start of the spectral sequence that converges to the ` +
-      `${p}-primary stable homotopy groups of spheres. The table is complete to stem ${fmt(t.complete_to_stem)}.</p>\n${NO_GROUPS}` +
+      `${p}-primary stable homotopy groups of spheres. The table is complete to stem ${fmt(t.complete_to_stem)}.</p>\n${COMPUTED}${NO_GROUPS}` +
       `<p>${
         beyond
           ? `Published, with differentials: to stem ${fmt(known.to)} (${known.by}). ${p === 3 ? `The E₂ page itself was computed by Belmont and Wang to stem 158 (${arxiv("2109.01059", "Belmont–Shimomura", "§3")}). ` : ""}Of what lies beyond, the atlas knows no published table.`
@@ -168,7 +169,7 @@ page("/ext/odd/", {
   body:
     `${crumbs("Odd primes")}\n<h1>The odd primes</h1>\n` +
     '<p class="lede">At an odd prime p the best start for the stable stems is the Adams–Novikov spectral sequence, whose E₂ page is Ext over BP<sub>*</sub>BP. ' +
-    "Here are tables of it for the primes 3 to 23.</p>\n" +
+    `Here are tables of it for the primes 3 to 23.</p>\n${COMPUTED}` +
     '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">q = 2p − 2</th><th scope="col">First class off the image of J</th>' +
     '<th scope="col">Published, with differentials, to stem</th><th scope="col">Table complete to stem</th><th scope="col">Classes</th></tr></thead><tbody>' +
     ODD.map(

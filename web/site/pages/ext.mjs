@@ -1,7 +1,8 @@
 // /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
-import { dotChart, extChart, inWeight, TOWER } from "../../lib/ext.mjs";
+import { dotChart, extChart, inWeight, LEAN_TO, leanVerified, TOWER } from "../../lib/ext.mjs";
 import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
+import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
 import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, ODD, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
@@ -31,6 +32,13 @@ const ALGNOV_ALONE = [
 export const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
 const leanFile = (file, text) =>
   REPO ? `<a href="${REPO}/blob/${B.version.commit}/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : text;
+/** The line under the heading: what our programs computed, and what of it Lean has checked (SPEC §13.46). */
+export const computedLine = (text) => `<p class="computed-line">${COMPUTED_BADGE} ${text}</p>\n`;
+export const LEAN_MARK = '<span class="lean-mark">Lean</span>';
+/** The second line: `theorem` says what the theorem gives, `not` what it leaves out. */
+export const leanLine = (file, theorem, not) =>
+  `<p class="computed-line">${LEAN_COMPUTED_BADGE} for stem + filtration ≤ ${LEAN_TO}: ${leanFile(file, "the theorem")} gives ${theorem} ` +
+  `These classes have the mark ${LEAN_MARK} in <a href="#stems">the list</a>. ${not}</p>\n`;
 const pi = (k) => `π<sub>${k}</sub><sup>s</sup>`;
 
 const NOT_GROUPS =
@@ -75,8 +83,8 @@ const checks = (c) =>
       "the 2-completed stems is stated too), so the stems shown are complete.</p>") +
   "<p>In Lean: " +
   (c
-    ? `${leanFile("MotivicExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ 16, with the six classes there that τ kills: h₁⁴ to h₁⁸ and h₁²c₀.`
-    : `${leanFile("SteenrodExt.lean", "the dimension of every Ext group")} is proved for stem + filtration ≤ 20.`) +
+    ? `${leanFile("MotivicBitExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ ${LEAN_TO}, with the 35 classes there that τ kills.`
+    : `${leanFile("MotivicBitExtMore.lean", "the dimension of every Ext group")} is proved for stem + filtration ≤ ${LEAN_TO}, from the resolution over ℂ at τ = 1.`) +
   " That is a theorem about Ext; it proves no stable stem.</p>";
 const unnamed = (c) => {
   const cs = (c ? EXT.motivic : EXT.classical).classes.filter((x) => x.tower < 2);
@@ -126,7 +134,7 @@ const classList = (cs, c) =>
       const facts = [`filtration ${x.f}`, c && `weight ${x.w}`, c && torsion(x), x.tower && "start of an h₁-tower"].filter(Boolean).join(", ");
       return (
         `<li id="${x.id}"><b>${className(x)}</b>${x.also && !c ? ` = ${esc(x.also)}` : ""} ` +
-        `<span class="legend">${facts}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span></li>`
+        `<span class="legend">${facts}${leanVerified(x) ? ` · ${LEAN_MARK}` : ""}${to ? ` · <a href="${to}">${c ? "at τ = 1" : "over ℂ"}</a>` : ""}</span></li>`
       );
     })
     .join("")}</ul>`;
@@ -187,6 +195,7 @@ page(EXT.classical.path, {
     `${crumbs("Classical")}\n<h1>The classical Adams E₂ page at the prime 2</h1>\n` +
     `<p class="lede">Ext<sup>f</sup>(𝔽₂, 𝔽₂) over the Steenrod algebra, in the stems 0 to ${LAST_STEM}: the ` +
     "start of the Adams spectral sequence, which converges to the 2-completed stable homotopy groups of spheres.</p>\n" +
+    `${computedLine(`The whole table is from <a href="/tools/#our-program">our program <code>cmot</code></a>, over ℂ and at τ = 1.`)}${leanLine("MotivicBitExtMore.lean", "the number of classes in each place, from the output of our program itself.", "Names and products are not part of it.")}` +
     `${NOT_GROUPS}${charts(EXT.classical, false)}\n` +
     '<h2 id="stems">Stem by stem</h2>' +
     `<p>In ${sharp.length} of the stems 1 to ${LAST_STEM} the group is as large as its classes allow. ` +
@@ -239,6 +248,7 @@ page(EXT.motivic.path, {
     '<p class="lede">Ext over the ℂ-motivic Steenrod algebra, a module over 𝔽₂[τ], in the stems 0 to ' +
     `${LAST_STEM}: the start of the spectral sequence that converges to the <a href="${atlasCanon(GM.id)}">motivic stable ` +
     "stems</a> over ℂ, completed at 2.</p>\n" +
+    `${computedLine('The whole table is from <a href="/tools/#our-program">our program <code>cmot</code></a>.')}${leanLine("MotivicBitExt.lean", "the number of classes in each place and the power of τ that kills each, from the output of our program itself.", "Names, weights and products are not part of it.")}` +
     `${NOT_GROUPS}<p>Every class has a weight w, and τ lowers the weight by one: a free class of weight w counts in every ` +
     "weight up to w, a class killed by τᵏ only in the k weights from w down. " +
     "Setting τ = 1 kills the classes with torsion and turns the free ones into the " +
@@ -304,6 +314,8 @@ page(EXT.motivic.path, {
       `${crumbs("Large table")}\n<h1>The large Ext table over ℂ at the prime 2</h1>\n` +
       `<p class="lede">The motivic Adams E₂ page over ℂ up to stem + filtration = ${LARGE.tmax}: ${fmt(LARGE.classes)} classes, of which ` +
       `${fmt(LARGE.classes_free)} are free over 𝔽₂[τ]. Those are the classes of the classical page.</p>\n` +
+      computedLine('The table to download is from <a href="/tools/#our-program">our program <code>cmot</code></a>.') +
+      `<p class="computed-line">${LEAN_COMPUTED_BADGE} for stem + filtration ≤ ${LEAN_TO} only, a small part of it: see <a href="${EXT.motivic.path}">the page over ℂ</a>.</p>\n` +
       `<p><a class="dl" href="/data/ext/${LARGE.table}" download>Download the table [CSV, gzip]</a> One line per class: stem, ` +
       "filtration, its number in that place, weight, the power of τ that kills it (empty if none does), and its products with " +
       "h₀, h₁, h₂, … as sums of τᵖ times a class of the target place. Classes have no names here; the " +
@@ -395,8 +407,8 @@ page(EXT.motivic.path, {
       `table (${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}). Over ℂ the table agrees up to stem + filtration 132 with ` +
       `${zenodo(6987157, "Isaksen–Wang–Xu")}, the products with h₀ to h₃ included. Beyond that the atlas knows no published table over ℂ. ` +
       "There the classes with s + f = 2w form a copy of the classical page with degrees doubled, as they must " +
-      `(${cite("IsaksenWangXu2023", "Theorem 2.13")}), and the program itself checks d² = 0 and exactness as it runs. It is not proved ` +
-      `in Lean.</p><p>Complete are the classical stems 1 to ${done.classical} and the stems 1 to ${done.C} over ℂ; the ` +
+      `(${cite("IsaksenWangXu2023", "Theorem 2.13")}), and the program itself checks d² = 0 and exactness as it runs. Lean has checked ` +
+      `its output for stem + filtration ≤ ${LEAN_TO}, and nothing beyond.</p><p>Complete are the classical stems 1 to ${done.classical} and the stems 1 to ${done.C} over ℂ; the ` +
       "table has classes beyond, but not all of them.</p>",
   });
 }
@@ -454,6 +466,15 @@ page("/ext/", {
     `<a href="${stemUrl(3)}">${pi(3)}</a> = ℤ/24 is ℤ/8. In <a href="${EXT.classical.path}#stem-14">stem 14</a> five classes ` +
     `stand against a group of order 4: a differential from stem 15, d₂(h₄) = h₀h₃², is one of the reasons ` +
     `(${cite("Isaksen2019StableStems", "Table 8")}).</p>\n` +
+    '<h2 id="labels">What our own computations are worth</h2><p>Most tables here come from our own programs, not from the literature. Two labels say so:</p>' +
+    `<p>${COMPUTED_BADGE} One of our programs computed it. We compare it with published tables where there are any; the page says which. ` +
+    "No person has reviewed the programs.</p>" +
+    `<p>${LEAN_COMPUTED_BADGE} Lean has also checked the result, in the range named beside the label. So far that is ` +
+    `<a href="${EXT.motivic.path}">Ext over ℂ</a>, <a href="${EXT.classical.path}">classical Ext</a> and the E₂ page of <a href="${MOD_TAU.path}">the cofibre of τ</a>, each for stem + filtration ≤ ${LEAN_TO}. ` +
+    "There the check ran in Lean’s kernel, so the result is a theorem, proved in Lean. If we ever run our checker as a compiled program instead, one " +
+    "must also trust Lean’s compiler; the page will then say so, and we shall not call the result proved.</p>" +
+    "<p>Neither label speaks about a program beyond the range named, or about a stable stem. An argument of ours, not a computation, is marked " +
+    `<a href="/conventions/#status-and-verification">concluded here</a>.</p>\n` +
     `<h2 id="method">How Ext is computed</h2>${METHOD}\n` +
     '<h2 id="hopf">The classes h₀, h₁, h₂, … and the Hopf maps</h2><p>The classes of filtration 1 are h₀, h₁, h₂, …: h<sub>j</sub> ' +
     "belongs to the Steenrod square Sq<sup>2<sup>j</sup></sup> and lies in stem 2<sup>j</sup> − 1. The first four stand for elements every " +
