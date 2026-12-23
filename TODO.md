@@ -12,9 +12,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### 0.10.0, the next one (Konrad, 2026-12-23: not yet, more material first)
 
-- [ ] The odd primes: the longer tables of 3, 5, 11 and 13, once the runs are finished and checked.
-- [ ] The backups on the server against the six months that the privacy page promises (server repository).
-- [ ] The entry in `web/content/news.md`, shown to Konrad before the tag.
+- [ ] The backups on the server against the six months that the privacy page promises (server repository): the clean-up counts separately for every list of
+  backed-up paths, so snapshots from before a change of that list are never deleted (found 2026-12-23). It needs `--group-by host`; the first run then deletes 25 of 38.
+- [ ] The entry in `web/content/news.md`: drafted 2026-12-23 (local), Konrad reads it before the tag.
 
 ## M10 — Ready to show
 

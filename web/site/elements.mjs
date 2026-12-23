@@ -5,6 +5,7 @@ import { B } from "./bundle.mjs";
 import { className, EXT } from "./ext.mjs";
 import { sphereUrl, stemUrl } from "./group-index.mjs";
 import { citeInline } from "./sources.mjs";
+import { untilStable } from "./text.mjs";
 
 const TABLES = (B.element_tables || []).filter((t) => t.atlas === "classical_stable");
 const RELATIONS = (B.relations || []).filter((r) => r.atlas === "classical_stable");
@@ -22,7 +23,7 @@ const timesTex = (r) => {
 };
 const productTex = (r) => `${timesTex(r)}=${r.equals}`;
 // "h0^3 h4" of the data and "h₀³h₄" of the page's label, both as "h03h4"
-const plain = (s) => s.normalize("NFKD").replace(/<[^>]*>|[\s^]/g, "");
+const plain = (s) => untilStable(s.normalize("NFKD"), /<[^>]*>/g).replace(/[\s^]/g, "");
 const EXT_AT = new Map(EXT.classical.classes.map((c) => [`${c.stem},${c.f},${plain(c.label ?? "")}`, c]));
 
 /** The class that detects an element, linked to its line on the page of the table. */

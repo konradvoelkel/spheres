@@ -6,7 +6,7 @@ import { familyOf, sign, sprite } from "../lib/signs.mjs";
 import { fitTables } from "../lib/tables.mjs";
 import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./config.mjs";
 import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
-import { descText, markScripts, plainLabel } from "./text.mjs";
+import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
 import { pageMeta, pages } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
@@ -272,7 +272,7 @@ function sectionNav(title, body, jumps) {
     let id = /\bid="([^"]+)"/.exec(attrs)?.[1];
     const given = Boolean(id);
     if (!given) {
-      const words = label.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>|&[^;]+;/g, "");
+      const words = untilStable(untilStable(label, /<annotation[\s\S]*?<\/annotation>/g), /<[^>]+>/g).replace(/&[^;]+;/g, "");
       id = words
         .normalize("NFKD")
         .toLowerCase()

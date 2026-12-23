@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { texCount, texStats } from "../lib/md.mjs";
 import { ORIGIN, OUT, ROOT, SITE, STAGING } from "./config.mjs";
 import { B } from "./bundle.mjs";
-import { descText } from "./text.mjs";
+import { descText, untilStable } from "./text.mjs";
 import { DATA, MAX_PAGE_BYTES, pageMeta, pages } from "./output.mjs";
 import { STEM_PAGE } from "./group-index.mjs";
 import { atlasDatasetId } from "./jsonld.mjs";
@@ -13,15 +13,6 @@ import { itemUrl } from "./links.mjs";
 import { atlasesByPath } from "./frame.mjs";
 import { groupPageCounts } from "./pages/groups.mjs";
 import { STEM_KS } from "./write.mjs";
-
-/** `s` with every match of `re` removed, again and again until no match is left. */
-function untilStable(s, re) {
-  for (let prev = null; prev !== s;) {
-    prev = s;
-    s = s.replace(re, "");
-  }
-  return s;
-}
 
 const files = [];
 const walk = (d) =>

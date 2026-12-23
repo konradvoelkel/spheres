@@ -235,3 +235,12 @@ export const sentencesFit = (text, max) => {
   }
   return out;
 };
+
+/** `s` with every match of `re` removed, again and again until no match is left. */
+export function untilStable(s, re) {
+  for (let prev = null; prev !== s;) {
+    prev = s;
+    s = s.replace(re, "");
+  }
+  return s;
+}

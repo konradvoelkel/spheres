@@ -122,7 +122,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   ([entry](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_91_lwx/)), the first whole group in the atlas beyond stem 90. No text read here states it:
   it is the atlas's conclusion from the dataset of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang and Xu, without a second reader.
 - [What is the first unknown stable stem?](https://spheres.konradvoelkel.com/first-unknown-stable-stem/): a page that answers this question. It is stem 84 by
-  the published table of Isaksen, Wang and Xu and stem 85 with the dataset of Lin, Wang and Xu; from 94 on the atlas has mostly only bounds, from 154 on none.
+  the published table of Isaksen, Wang and Xu and stem 85 with the dataset of Lin, Wang and Xu; from 94 on the atlas has mostly only bounds, from 160 on none.
 - [`/ext/explainer/`](https://spheres.konradvoelkel.com/ext/explainer/), "In plain words": what a spectral sequence is, what the Adams spectral
   sequence, its motivic form and the cofibre of $\tau$ are, and why a page of them gives an upper bound and not a group, worked through for stem 126. Its
   last section says what the atlas's own unreviewed programs prove, what its Lean files prove, that nothing connects the two but the subject, and what a
