@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import ROOT, minimal, real_plain
+from conftest import ROOT, minimal, real_bundle, real_plain
 from jsonschema import Draft202012Validator
 
 CELLS_SCHEMA = ROOT / "schema" / "cells.schema.json"
@@ -131,7 +131,7 @@ def real() -> dict[str, Any]:
     import export_cells
 
     plain = real_plain()
-    bundle = B.build(plain, None)
+    bundle = real_bundle()
     docs = export_cells.documents(
         bundle, plain, B.dataset_header(bundle["version"])
     )

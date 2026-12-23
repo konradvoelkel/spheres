@@ -1,0 +1,16 @@
+# The tools every job of ci.yml but the Lean one needs: uv with the Python packages, and node with its packages.
+# Actions pinned by SHA (PLAYBOOK §3.2), as in the workflows.
+name: setup
+description: uv, node and the locked packages
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      with:
+        version: "0.13.9"
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: "24"
+        cache: npm
+    - shell: bash
+      run: uv sync --frozen & npm ci --ignore-scripts && wait $!
