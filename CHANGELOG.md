@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/ext/odd/`](https://spheres.konradvoelkel.com/ext/odd/): the odd primes. Tables and charts of the $E_2$ page of the Adams–Novikov spectral sequence at the primes 3, 5, 7, 11, 13, 17, 19 and 23, with the
+  products by $p$, $\alpha_1$ and $\beta_1$, computed with a new program of the atlas (`oddnov`, not published yet). Every page says how far the groups were known before.
 - Ext in Lean further: the classical table is proved for $t=$ stem + filtration $\le20$ (was 18), with the first group of dimension 2 at $(s,t)=(5,20)$, and Ext over
   $\mathbb{C}$ for $t\le16$ (was 8), with six classes killed by $\tau$. The torsion is now read off the certificate by one general theorem
   (`lean/AtlasOfSpheres/Theory/Steenrod/MotivicExtPairs.lean`) instead of place by place.

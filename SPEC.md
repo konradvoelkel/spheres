@@ -2887,6 +2887,19 @@ in the end. Such a value is never `citation_checked`: that level says that a cit
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
 
+### 13.47 The odd primes (Konrad, 2026-12-23; `research/odd-primes.md`)
+
+- **What.** The $E_2$ term of the Adams–Novikov spectral sequence of the sphere at the primes 3 to 23, computed by the atlas's program `oddnov`: `/ext/odd/` and one page for each
+  prime. At an odd prime the motivic $E_2$ page over ℂ is the classical one with τ adjoined, so there is no motivic page.
+- **Range.** Per prime what one run of at most an hour and 32 GB of memory reaches on Konrad's machine. `complete_to_stem` in the file; outside nothing is claimed.
+- **File.** `data/ext/adams-novikov-P.json`, written by `scripts/odd_prime_tables.py` from the program's output: a row per class of filtration $s\ge2$ with its products by $p$, $\alpha_1$, $\beta_1$, the groups,
+  and the published differentials with their sources. The line $s=1$ is the image of $J$ and is stated as a formula. Names only where Miller–Ravenel–Wilson's Theorem 2.6 fixes the class up to a unit, and for its
+  products with $\alpha_1$ and $\beta_1$.
+- **Groups.** The table is Ext, not homotopy. What is left in a stem is shown as an order only as far as the differentials are published (stem 108 at 3, 404 at 5, below $(p^2+p)q$ for $p\ge7$); at 3 it is shown as an
+  upper bound to stem 158. No value of the atlas rests on it.
+- **Known before.** Each page says to which stem the groups are published and by whom, and claims nothing as new but the range beyond.
+- **Checks.** `tests/test_odd_prime_tables.py`: line 2 against the theorem, the products against each other, and the $p$-parts of the atlas's stable stems at 3 and 5.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

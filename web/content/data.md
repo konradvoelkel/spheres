@@ -26,6 +26,8 @@ Every page with data ends with **Download raw data [JSON]**: its own file, at th
 
 The pages of the Adams spectral sequence ([Ext](/ext/)) are drawn from [motivic-c-large.csv.gz](/data/ext/motivic-c-large.csv.gz), described [on its page](/ext/large/), with the names in [names-c-2.json](/data/ext/names-c-2.json): stem, filtration, number in that place, name. Smaller tables, up to stem + filtration 60 and computed by a second program, are [classical-2.json](/data/ext/classical-2.json) and [motivic-c-2.json](/data/ext/motivic-c-2.json). There a row is a class; `columns` names its entries: stem, filtration, weight, the power of τ that kills it (`null` for none), name, and its products with h₀, h₁, h₂ as pairs of a row number (from 0) and a power of τ.
 
+At the odd primes p = 3, 5, 7, 11, 13, 17, 19 and 23 the files are `/data/ext/adams-novikov-p.json`, for example [adams-novikov-3.json](/data/ext/adams-novikov-3.json): the E₂ page of the Adams–Novikov spectral sequence for s ≥ 2 ([Odd primes](/ext/odd/)). A row is a class: s, t (the degree divided by 2p − 2), Adams filtration, name, and its products with p, α₁ and β₁ as pairs of a row number (from 0) and a coefficient.
+
 ## The results and the sources
 
 [atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).

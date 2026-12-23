@@ -1,7 +1,8 @@
-# The primes 3 and 5: the same computation as at 2?
+# The odd primes 3 to 23: the same computation as at 2?
 
-> 2026-12-23. The question is Konrad's. §1 answers it, §2 is a prototype that runs and is checked, §3 says what it gives the atlas. Nothing has
-> entered `data/atlas.yaml`; the program (`oddnov`, a small separate one) is local and not published. Open: §5.
+> 2026-12-23. The question is Konrad's. §1 answers it, §2 is the program and its checks at 3 and 5, §3 says what these two primes give the atlas,
+> §6 is about all primes to 23. **Built** (Konrad, 2026-12-23): the tables and the pages `/ext/odd/` (SPEC §13.47). Nothing has entered
+> `data/atlas.yaml`; the program (`oddnov`, a small separate one) is local and not published. Open: §5.
 
 How sure each statement is: **read** = read at the locator; **measured** = computed on 2026-12-23; **ours** = an argument of this note, refereed by nobody.
 
@@ -99,24 +100,45 @@ Settled by this, as far as the inputs hold:
 - Stem 114: the bound is 3 and $\beta_{9/7}\ne0$ is there (entry `classical_stable_pi_114_three_primary_beta_9_7`), so the 3-primary part is $\mathbb Z/3$.
 - Stems 101, 107, 108: orders $3^2$; $3$ beside the image of $J$, $\mathbb Z/81$; $3$.
 
-## 4. Proposal (nothing of it is built)
+## 4. Proposal (1 and 2 are built, for all primes to 23; 3 to 6 wait for Konrad)
 
-1. **Tables** in `data/ext/`: `adams-novikov-3.json` (stem ≤ 158) and `adams-novikov-5.json` (stem ≤ 404), each with groups, products by $\alpha_1$ and $\beta_1$, the published differentials with their sources, and what is left.
+1. **Tables** in `data/ext/`: `adams-novikov-P.json`, each with groups, products by $\alpha_1$ and $\beta_1$, the published differentials with their sources, and what is left.
    The $E_2$ term at 3 credits Belmont and Wang.
 2. **A page** `/ext/odd/`: one chart per prime. One statement at its top: why there is no motivic page at odd primes.
 3. **Bounds** for the 3-primary part in the stems 109 to 158, as for the 2-primary part, and the values of §3 with the mark of SPEC §13.46. This is the open item in `TODO.md`.
 4. **Table A3.5 to stem 1000** as entries from Ravenel, compared with the program first.
-5. **An entry for `/dissent/`** on Table A3.4, stem 107, after a second reading.
+5. **Two entries for `/dissent/`**, after a second reading: Table A3.4, stem 107, and Theorem 4.4.20 at $p=3$ in its last degree (§6).
 6. The program: published beside `algnov`, or a folder there.
-
-**Time and memory** (one thread, measured): $p=3$ to stem 158 in 11 s with 0.7 GB, to about 197 in 75 s with 3.8 GB; $p=5$ to about 440 in 0.4 s, to about 684 in 15 s with 2.5 GB. The memory grows faster than it must, because all
-reduced boundaries are kept. Extrapolated: $p=5$ to stem 1000 about 20 minutes, but over 100 GB as it stands, so the storage has to be changed first; $p=3$ to stem 240 about 10 minutes and 20 GB. A longer range at 3 gives $E_2$, not
-groups: from 109 on the bound is limited by the differentials, not by the computer.
 
 ## 5. Open
 
 - The differentials at 3 beyond stem 108, one by one, as was done at 2: Belmont–Shimomura's three, the families of Davies, comparison with tmf at 3. This is the actual mathematics, and would sharpen the table of §3.
 - Hidden extensions by 3: the bounds are orders, not groups.
 - A second reading of the argument for stem 107. The papers of Davies and Wan were read in part only.
-- Older computations at 3 (Nakamura, Tangora) and at 5 (Aubry), which Ravenel cites, were not consulted.
-- Which parts of §4 to build is Konrad's decision.
+- Older computations at 3 (Nakamura, Tangora), Aubry's for $p\ge5$ and Oka's were not read (§6).
+- Which of the points 3 to 6 of §4 to build is Konrad's decision.
+
+## 6. The primes 7 to 23
+
+**Has nobody done this before?** Partly. For $p\ge5$ the groups are published below stem $(3p^2+4p)q$, $q=2p-2$:
+
+- Toda computed the $p$-primary part for stems $\le(p^2+2p)q-4$, Aubry for $p\ge5$ all of it below $(3p^2+4p)q$ (read: the report in Bruner–Rognes, *The Adams Spectral Sequence for Topological Modular Forms*,
+  preliminary version, p. 464; the record of Aubry, Math. Z. 185 (1984), 45–92, has the keyword "up to the $3p^2q+4pq$-stem". The paper itself was not read).
+- Ravenel has all lines of $E_2$ up to $(p^2+p)q$ in closed form (read: Theorem 4.4.20, p. 134) and $p=5$ to stem 1000.
+- A machine table for $p\ge7$ was not found (searches of 2026-12-23). That is no proof that there is none.
+
+So a table is new only beyond $t=3p^2+4p$, and there it gives $E_2$ with its products, not the groups. The pages say at each prime how far each range goes.
+
+**What holds for every odd $p$** and serves as a check at each: line 1 (Ravenel, Theorem 5.2.6 (a)), line 2 (Miller–Ravenel–Wilson, Theorem 2.6), all lines up to $(p^2+p)q$ (Theorem 4.4.20). In that
+range the only differentials are Toda's $d_{2p-1}(\beta_{p/p})=a\,\alpha_1\beta_1^p$ and its product with $\beta_1$ (read: pp. 134–137). Beyond it the first differentials that are not multiples of a known one have to come from elsewhere,
+so there the order of a group is only bounded by $E_2$.
+
+**Theorem 4.4.20 is wrong at $p=3$ in its last degree.** It lists $\beta_1\beta_{3/2}\ne0$ in stem 48, filtration 4. The computation gives 0, and Ravenel says himself in §7.5 (p. 279 f.) that this product is a coboundary.
+At all other degrees and primes the computation agrees with the theorem.
+
+**Precision.** The program works modulo $p^R$ and sees an algebraic Novikov differential $d_r$ only if $R$ is larger than its length. At $p\ge7$ there are differentials of length $p$ from $t=p^2+3p+1$ on. The first version, with one
+machine word, had $R<p$ from 17 on and missed them **without any other check failing** but Theorem 2.6. The program now uses several words ($R\ge2p+2$) and stops when two classes are so far apart that a differential
+between them would not be seen.
+
+**The algorithm.** With $\eta_R(\ell_1)=\ell_1+t_1$ the differential on $\ell_1^aE$ is $\sum_i\binom ai\ell_1^i\varphi_{a-i}(E)$, so only monomials without $\ell_1$ need the right unit. This and storing boundaries as runs under multiplication by
+$v_0=p$ made the program fast enough: $p=23$, $t\le620$ took 35 s and 0.64 GB on one thread, where the first version needed 3.4 GB to $t=600$.

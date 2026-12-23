@@ -21,8 +21,10 @@ const classical = atTauOne(overC);
 for (const c of classical) c.over.under = c;
 if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
 
+/** The odd primes (scripts/odd_prime_tables.py): the Adams–Novikov E₂ term for s ≥ 2. */
+export const ODD = [3, 5, 7, 11, 13, 17, 19, 23].map((p) => ({ ...load(`adams-novikov-${p}`), path: `/ext/odd/${p}/` }));
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", ...Object.fromEntries(
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
       ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
     ),

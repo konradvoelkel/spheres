@@ -4982,3 +4982,11 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   the prime 2 from the two files against the atlas's groups in the stems 1 to 90. 78 agree, 10 differ (67, 69, 70, 72, 73, 78, 79, 80, 83, 87), each next to an entry the dataset leaves
   undetermined; 85 and 86 have no value to compare.
 - Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
+
+## Log, 2026-12-23 (Claude, the odd primes; `/ext/odd/`)
+
+- Miller–Ravenel–Wilson 1977, text layer: Theorem 2.6 (p. 477 f.), the summands of $H^2BP_*$ at odd $p$ with the three conditions.
+- Ravenel 2003, second edition, text layer: Proposition 4.4.2 (p. 128), Theorem 4.4.20 (p. 134) and 4.4.22 with the remarks after it (p. 137: no other differentials in that range), Theorems 5.2.6 (a), 5.3.7 (a),
+  5.4.1, Lemma 5.4.3 (p. 173 f.), pp. 279–281; Tables A3.4 and A3.5 as in `research/odd-primes.md`.
+- Bruner–Rognes, preliminary version of Surveys 253: p. 464, who computed how far. Aubry 1984 itself was **not** read; the pages say so.
+- Computed, no second reader and no second program beyond the ranges named in `research/odd-primes.md` §2: the tables `data/ext/adams-novikov-P.json`. Found on the way: the last degree of Theorem 4.4.20 at $p=3$.
