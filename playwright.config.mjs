@@ -16,6 +16,9 @@ export default defineConfig({
   testDir: "web/e2e",
   fullyParallel: true, // all tests are in one file; 102 s -> 32 s (2026-12-17)
   timeout: 30_000,
+  // 15 s for a page to show what is expected, not the default 5: with four workers on a runner of four cores, one of them
+  // building a second site, four tests ran out of the 5 s with nothing wrong (main, 2026-12-23).
+  expect: { timeout: 15_000 },
   retries: 0,
   reporter: "line",
   use: {
