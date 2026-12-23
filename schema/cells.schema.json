@@ -86,7 +86,8 @@
             ],
             "properties": {
               "family": {
-                "type": "string"
+                "type": "string",
+                "description": "The family name, or the whole name of a group of authors, whose given is empty."
               },
               "given": {
                 "type": "string"

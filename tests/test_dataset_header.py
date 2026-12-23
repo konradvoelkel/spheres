@@ -69,6 +69,13 @@ def test_atlas_json_starts_with_the_build_and_validates(tmp_path: Path) -> None:
     assert plain["built"] == (v["date"] or None)  # the commit date, not today
     assert plain["commit"].startswith(v["commit"])
     assert bundle["citation"]["title"] == "Atlas of Spheres"
+    # a person and the group of contributors (Konrad, 2026-12-23)
+    assert [
+        (a["given"], a["family"]) for a in bundle["citation"]["authors"]
+    ] == [
+        ("Konrad", "Völkel"),
+        ("", "The Atlas of Spheres Contributors"),
+    ]
     # the published schema (dist/atlas.schema.json) accepts the published data
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     errors = list(Draft202012Validator(schema).iter_errors(plain))

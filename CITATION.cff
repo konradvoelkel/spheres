@@ -17,6 +17,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-4144-4199"
     affiliation: "Heinrich-Heine-Universität Düsseldorf"
     website: "https://www.konradvoelkel.com/"
+  - name: "The Atlas of Spheres Contributors"
 url: "https://spheres.konradvoelkel.com"
 repository-code: "https://github.com/konradvoelkel/spheres"
 license:

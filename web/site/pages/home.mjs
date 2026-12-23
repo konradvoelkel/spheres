@@ -6,7 +6,7 @@ import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } 
 import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { defaultPage, valuesIn, valuesText } from "../console.mjs";
-import { atlasDataset, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
+import { atlasDataset, creatorsRef, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
@@ -74,7 +74,7 @@ page("/", {
         name: SITE,
         url: `${ORIGIN}/`,
         description: SITE_DATASET_DESC,
-        creator: { "@id": author["@id"] },
+        creator: creatorsRef(),
         license: "https://creativecommons.org/licenses/by/4.0/",
         isAccessibleForFree: true,
         inLanguage: "en",

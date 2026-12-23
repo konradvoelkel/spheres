@@ -302,16 +302,18 @@ function header(current) {
   );
 }
 
-// The commit links to itself on GitHub once the repository is public (PUBLIC_REPO); a build with local changes
-// (`+dirty`) links to the repository, since no commit there holds what was built.
+// With a public repository (PUBLIC_REPO) the footer links to it ("Source code"), and the commit to the files as they were at
+// this build, not to the diff of one change (Konrad, 2026-12-23); a build with local changes (`+dirty`) links to the
+// repository, since no commit there holds what was built.
 const CLEAN = VERSION.endsWith("+dirty") ? "" : VERSION;
 const COMMIT = REPO
-  ? `<a class="commit" href="${esc(CLEAN ? `${REPO}/commit/${CLEAN}` : REPO)}">${esc(VERSION)}</a>`
+  ? `<a class="commit" href="${esc(CLEAN ? `${REPO}/tree/${CLEAN}` : REPO)}">${esc(VERSION)}</a>`
   : esc(VERSION);
 const BUILD = `commit ${COMMIT}${VDATE ? ` (${esc(VDATE)})` : ""}`;
 const FOOTER =
   "<footer>\n" +
   `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span class="build">${BUILD}</span>` +
+  (REPO ? `<a class="source" href="${esc(REPO)}">Source code</a>` : "") +
   '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
   'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
   '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +
