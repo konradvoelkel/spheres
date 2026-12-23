@@ -1,7 +1,7 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
 > 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
-> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §5.
+> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §6.
 
 ## 1. Rule H
 
@@ -54,6 +54,8 @@ a decided $d_4$ compared with Lin–Wang–Xu to stem 126, none differs. Sum of 
 | the same and $d_3$ on $d_0^2k$ and $d_0i^2$, the two that tmf sees | | 1935 | 10, 12, 16, 14, 24, 19 |
 | the same and $d_3(PIj)=0$ | | 1836 | 9, 11, 13, 11, 22, 18 |
 | the same and $d_3(Q_2)$ | | 1766 | 8, 10, 13, 11, 21, 16 |
+| no $d_r$ of the sphere with $r\ge3$; rule H, the ledger and tmf (§4) | 2236 | 1803 | 9, 11, 13, 11, 22, 18 |
+| all to stem 90, and tmf | 2180 | 1737 | 8, 10, 13, 11, 21, 16 |
 
 With $d_3$ published to stem 60, one later differential is enough for the whole gain: $d_4(e_0g)=Pd_0^2$, which rule H proves.
 So what separates our own data from the published input is four statements about $d_3$: on (57,7) $Q_2$, (57,15) $d_0^2k$, (57,18) $PIj$ (it is zero) and
@@ -65,13 +67,48 @@ The bounds use the published $d_2$ and products of the classical Ext (Zenodo 802
 
 - `small_complexes.py`: Ext of the cofibres of 2, η and ν over $\mathbb C$ to stem 112, as $\mathbb F_2$-dimensions, from the products by $h_0,h_1,h_2$. The classical
   dimensions agree with Lin–Wang–Xu in all 9,142 bidegrees compared. How τ and the $h_i$ act across the two cells is not computed, and no differential.
-- tmf (table of Lin–Wang–Xu): the differential on $e_0g$ is there with the same length. $d_0^2k$ and $d_0i^2$ support a $d_4$ in tmf, so in the sphere a $d_r$ with
-  $r\le4$; for $d_0i^2$ the ledger leaves $r=3$ only. $Q_2$ maps to a zero group.
+- tmf (`tmf_map.py`, input of `ext_pages.py --tmf`): the unit map φ is a map of spectral sequences, so $\varphi(d_rx)=d_r(\varphi x)$. And if tmf has $d_q(\varphi x)\neq0$
+  with $q>r$, no class of the sphere maps to the value, and no page between is possible, then $d_r(x)\neq0$; so $d_3(d_0i^2)\neq0$, since tmf has a $d_4$. The ring Ext over $A(2)$, φ
+  on generators and the differentials of tmf are published (Lin–Wang–Xu, Zenodo 14272279); their differentials of the sphere are not read. Checks (measured): the ring has
+  the dimensions of our Ext over $A(2)$ in all 1,337 bidegrees of our table; $d_2$ obeys the Leibniz rule on 4,020 monomials; φ is the same however a class is written as a product,
+  and it is known in 1,799 of the 1,995 bidegrees to stem 153 where both sides are nonzero. tmf speaks about 130 sources of $d_3$ and 198 of $d_4$. No contradiction with
+  Isaksen–Wang–Xu to stem 90, nor with Lin–Wang–Xu to stem 126. The second is the weaker test here, since tmf is part of the same data set and they use such maps too.
 
-## 5. Open
+## 5. Back to $\mathbb C$: targets, and classical differentials
 
-1. The two $d_3$ from tmf as a rule: needs the map from Ext to Ext over $A(2)$ over $\mathbb C$, and the differentials of mmf (published).
-2. $d_3(Q_2)$ and $d_3(PIj)=0$. A small complex may decide them; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules.
+Two rules of the ledger (`cofibre_transport.py`), and a correction.
+
+- Rule D: a target of a differential is a permanent cycle, with its τ-multiples and the sums of targets. The ledger had not used this. It decides about 3,400 classes that were open.
+- Rule C (`--classical FILE`, written by `ext_pages.py --gone`): if every class of a bidegree supports a classical differential of length at most $r$, then every τ-multiple of a τ-free
+  class there supports one of length at most $r$ over $\mathbb C$; otherwise its image at τ = 1 would live longer. If only one length is possible, that is the one. So $d_r$ of tmf reaches the
+  motivic ledger without a computation in mmf. The verdict rests on the published $d_2$ and products of Ext and, with `--tmf`, on tmf of Lin–Wang–Xu; the ledger marks it `+classical`.
+- The length over $\mathbb C$ can be smaller than the classical one: at (95,31) $d_3(\tau^2x)$ is a class killed by τ, and $d_4(\tau^3x)$ is the classical differential. At (111,48) the target
+  of $d_3(\tau x)$ is τ-free, and a $d_2$ hits its τ-multiple.
+- Correction: where the table of $C\tau$ leaves a target open (`?`, four rows), beyond its last page, and for the 148 rows checked only up to page 14, the program read "nothing is hit".
+  Now it reads "anything may be hit" (`Cofibre.may_be_hit`). 25 verdicts "permanent cycle" are open again; none of them contradicts a published table. Also corrected: the list of open pages
+  left out a page where the image of the class in $C\tau$ is not decided; at (110,13) that made a contradiction with rule C.
+
+Classes and τ-multiples to stem 112:
+
+| Ledger | dies | permanent cycle | open | open classically (τ-free) |
+|---|---|---|---|---|
+| before | 10160 | 6223 | 6171 | 3230 |
+| rule D, and the correction | 10160 | 10010 | 2640 | 2637 |
+| rule C, without tmf | 10259 | 10019 | 2532 | 2530 |
+| rule C, with tmf | 10293 | 10030 | 2487 | 2485 |
+
+No contradiction with the motivic charts of Isaksen–Wang–Xu to stem 90. Every classical $d_3$ and $d_4$ of the ledger has its differential in Lin–Wang–Xu, with the change of length above in five bidegrees.
+Fed back into `ext_pages.py`, the new ledger does not change the bounds of §3 (1803).
+
+What only mmf itself can add is on the τ-torsion classes. With Ext over the motivic $A(2)$ to $t\le120$, 179 open ones have a possible nonzero image in mmf, by degree and τ-torsion, and for 161 of them mmf
+has a possible target too; 28 lie beyond stem 90. This is an upper bound: the map is not computed.
+
+## 6. Open
+
+1. mmf on the τ-torsion classes (§5). It needs φ over $\mathbb C$ and the Adams differentials of mmf on τ-torsion classes. The source looked at, arXiv 2302.09123v1, computes the
+   motivic Adams–Novikov spectral sequence and proves two Adams differentials (Proposition 3.19); for the others it refers to Isaksen's *Stable stems*, not read for this. Ext over the motivic $A(2)$ beyond
+   $t=120$ needs a change of `ext_motivic.py`, which stops with an error at 140.
+2. $d_3(Q_2)$: it maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules.
 3. Products by $c_0$, $Ph_1$, $d_0$, … over $\mathbb C$ beyond stem + filtration 100. Classically they are known (Zenodo 8021736, to stem 200) and used above; a run would
    add those of the τ-torsion classes, which are 10,521 of the 11,700 generators in the stems 91 to 112.
 4. A reading of §1 by someone else.
