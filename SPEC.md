@@ -1331,7 +1331,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/open/` | open problems (§13.4, §13.13, §13.22) |
 | `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
 | `/dissent/` | mistakes in the literature (§13.14) |
-| `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
+| `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
 | `/refs/` | bibliography with backlinks |
 | `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |

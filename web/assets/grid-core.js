@@ -100,12 +100,14 @@ export function layout(cells, mode, ranges) {
   return { xs, ys, at };
 }
 
-/** "hl" | "dim" | "" for a variant under the technique selection. */
+/** "hl" | "dim" | "" for a variant under the technique selection. An open cell is never highlighted: no technique has
+ *  given its value, only a bound or a non-vanishing statement (2026-12-23: the EHP filter showed 416 cells, all open). */
 export function techClass(variant, st) {
   if (!st.techs.size || !variant) return "";
   const prim = variant.tp || [];
   const cont = variant.tc || [];
-  const hit = prim.some((t) => st.techs.has(t)) || (st.hl !== "primary" && cont.some((t) => st.techs.has(t)));
+  const uses = prim.some((t) => st.techs.has(t)) || (st.hl !== "primary" && cont.some((t) => st.techs.has(t)));
+  const hit = uses && variant.st !== "open_unknown";
   if (hit) return "hl";
   return st.hl === "dim" ? "dim" : "";
 }
@@ -139,7 +141,8 @@ export function counts(cells, items, st, chars) {
     const { x, computed } = shownIn(v, st, chars);
     if (!visible(x, st, computed)) continue;
     shown++;
-    if (techClass(v, st) === "hl") hit++;
+    // a rationalized value the grid leaves out (cellShows) is not a highlighted cell
+    if (techClass(v, st) === "hl" && cellShows(c, st).v) hit++;
   }
   let itemHit = 0;
   for (const it of Object.values(items)) {

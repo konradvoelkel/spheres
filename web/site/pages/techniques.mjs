@@ -1,22 +1,56 @@
 // /techniques/ and one page per technique.
 import { esc, inline } from "../../lib/md.mjs";
 import { SITE } from "../config.mjs";
-import { ATLAS_ORDER, refs, V } from "../bundle.mjs";
-import { metaText, SUB, SUP } from "../text.mjs";
-import { atlasPath, atlasTag, crumbsNav, itemLink, kindOf, shortRef } from "../links.mjs";
+import { ATLAS_ORDER, atlases, bases, refs, V } from "../bundle.mjs";
+import { defaultBase } from "../console.mjs";
+import { metaText, plainLabel, SUB, SUP } from "../text.mjs";
+import { atlasTag, crumbsNav, itemLink, pageUrl, shortRef } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
 import { citeList } from "../sources.mjs";
 import { allItems } from "../templates.mjs";
 import { page } from "../frame.mjs";
 
-// "Highlight in the atlas": the explorer of each atlas the technique is used in, with it selected (UX review 2026-12-04).
-function highlightIn(tid, uses) {
-  const as = ATLAS_ORDER.filter((aid) => uses.some(([id]) => kindOf(id)[1]?.atlas === aid));
-  return as.length
-    ? "<p>Highlight in the atlas: " +
-        as.map((aid) => `<a href="${atlasPath(aid)}?hl=contrib&amp;tech=${tid}">${atlasTag(aid)}</a>`).join(" · ") +
-        "</p>"
-    : "";
+// "Highlight in the atlas" (UX review 2026-12-04): per atlas the view (sphere, base, level) in which the grid
+// highlights cells for the technique, the one the atlas opens on if it does, else the one with the most. Counted as
+// grid-core.js does (variantFor, cellShows, techClass) in the window of the first axes, so no link opens a grid without a highlighted cell.
+const VIEWS = {}; // technique -> atlas -> [{pg, base, level, n}]
+for (const a of Object.values(atlases))
+  for (const pg of a.pages)
+    for (const base of a.bases)
+      for (const level of a.levels) {
+        const n = {};
+        const mode = Object.keys(a.modes)[0];
+        const { x, y } = (pg.ranges || a.ranges)[mode];
+        for (const c of pg.cells) {
+          const [cx, cy] = c.xy[mode];
+          if (cx < x[0] || cx > x[1] || cy < y[0] || cy > y[1]) continue;
+          const s = c.view[level]?.[base] || (level === "sections" && c.view.sheaf?.[base]);
+          const cand = s && s.status !== "open_unknown" ? c.cands[s.c] : null;
+          if (!cand || cand.localization?.kind === "rationalization") continue; // left out of the view that opens
+          for (const t of new Set(cand.techniques.map((k) => k.id))) n[t] = (n[t] || 0) + 1;
+        }
+        for (const [t, k] of Object.entries(n)) ((VIEWS[t] ||= {})[a.id] ||= []).push({ pg, base, level, n: k });
+      }
+function highlightIn(tid) {
+  const links = ATLAS_ORDER.filter((aid) => VIEWS[tid]?.[aid]).map((aid) => {
+    const a = atlases[aid];
+    const level0 = a.levels.includes("sections") ? "sections" : a.levels[0];
+    const opens = (v) => v.base === defaultBase(a) && v.level === level0;
+    const views = VIEWS[tid][aid];
+    const most = (vs) => vs.reduce((x, y) => (y.n > x.n ? y : x));
+    const v = views.some(opens) ? most(views.filter(opens)) : most(views);
+    const q =
+      (v.base === defaultBase(a) ? "" : `base=${v.base}&amp;`) + (v.level === level0 ? "" : `level=${v.level}&amp;`);
+    const where = [
+      a.paged ? plainLabel(v.pg.sphere_tex) : "",
+      v.base === defaultBase(a) ? "" : plainLabel(bases[v.base].label),
+    ].filter(Boolean);
+    return (
+      `<a href="${pageUrl(aid, v.pg.key)}?${q}hl=contrib&amp;tech=${tid}">${atlasTag(aid)}` +
+      `${where.length ? ` ${esc(where.join(", "))}` : ""}</a> (${v.n} cell${v.n === 1 ? "" : "s"})`
+    );
+  });
+  return links.length ? `<p>Highlight in the atlas: ${links.join(" · ")}</p>` : "";
 }
 const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
 page("/techniques/", {
@@ -92,8 +126,15 @@ for (const t of V.techniques) {
           "</p>" +
           `<h3>Sources</h3>${citeList(t.summary.citations, t.id)}</section>`
         : "") +
+      (t.example
+        ? '<section class="summary" aria-labelledby="example"><h2 id="example">Example</h2>' +
+          `<p>${inline(t.example.text, t.id)}</p>` +
+          `<p class="legend">Written by Claude from the passages cited below. ${verifBadge(t.example.verification)}` +
+          "</p>" +
+          `<h3>Sources of the example</h3>${citeList(t.example.citations, t.id)}</section>`
+        : "") +
       (t.references?.length ? `<p>Literature: ${t.references.map(refLink).join(", ")}</p>` : "") +
-      `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>` +
+      `<h2>Used by (${u.length})</h2>${highlightIn(t.id)}<ul>` +
       u
         .map(
           ([id, it]) =>
