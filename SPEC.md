@@ -2915,6 +2915,21 @@ in the end. Such a value is never `citation_checked`: that level says that a cit
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
 
+### 13.47 The odd primes (Konrad, 2026-12-23; `research/odd-primes.md`)
+
+- **What.** The $E_2$ term of the Adams–Novikov spectral sequence of the sphere at the primes 3 to 23, computed by the atlas's program `oddnov`: `/ext/odd/` and one page for each
+  prime. At an odd prime the motivic $E_2$ page over ℂ is the classical one with τ adjoined, so there is no motivic page.
+- **Range.** Per prime what one run reaches: so far at most 4 minutes and 3.5 GB of memory; Konrad asked for an hour and 32 GB, which waits for the machine. `complete_to_stem` and `program_run`
+  in the file say what was done; outside nothing is claimed.
+- **File.** `data/ext/adams-novikov-P.json`, written by `scripts/odd_prime_tables.py` from the program's output: a row per class of filtration $s\ge2$ with its products by $p$, $\alpha_1$, $\beta_1$, the groups,
+  and the published differentials with their sources. The line $s=1$ is the image of $J$ and is stated as a formula. Names only where Miller–Ravenel–Wilson's Theorem 2.6 fixes the class up to a unit, and for its
+  products with $\alpha_1$ and $\beta_1$.
+- **Groups.** The table is Ext, not homotopy. What is left in a stem is shown as an order only as far as the differentials are published (stem 108 at 3, 404 at 5, below $(p^2+p)q$ for $p\ge7$); at 3 it is shown as an
+  upper bound to stem 158. No value of the atlas rests on it.
+- **The program** has a section on `/tools/` (`#odd-primes`, Konrad, 2026-12-23): what it computes, how it works, what was checked, whose work it is. Its cost (read from `program_run` in the tables) is on `/tools/speed/#odd-cost`.
+- **Known before.** Each page says to which stem the groups are published and by whom, and claims nothing as new but the range beyond.
+- **Checks.** `tests/test_odd_prime_tables.py`: line 2 against the theorem, the products against each other, and the $p$-parts of the atlas's stable stems at 3 and 5.
+
 ### 13.48 The atlas says "we" (Konrad, 2026-12-23)
 
 Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, with one exception: the passage at the

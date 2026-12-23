@@ -2988,6 +2988,25 @@ test("the cofibre of τ: every differential of the chart is in the table, and a 
   expect(w.errors).toEqual([]);
 });
 
+test("the odd primes: one page per prime, and every link to a class has its line", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/odd/");
+  await expect(page.locator("tbody").first().locator("tr")).toHaveCount(8);
+  await page.locator('tbody a[href="/ext/odd/3/"]').click();
+  await expect(page.locator("svg.ext-chart")).toHaveCount(1);
+  await expect(page.locator("#c-10-2 th")).toHaveText("β₁");
+  await expect(page.locator("#stem-34 + td + td")).toHaveText("1");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const p of [3, 5, 7, 11, 13, 17, 19, 23]) {
+    await page.goto(`/ext/odd/${p}/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(p)).toBeLessThanOrEqual(0);
+    const ids = await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id));
+    const links = await page.locator('main a[href^="#"]').evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
+    expect(links.filter((x) => !ids.includes(x)), String(p)).toEqual([]);
+  }
+  expect(w.errors).toEqual([]);
+});
+
 test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/explainer/");

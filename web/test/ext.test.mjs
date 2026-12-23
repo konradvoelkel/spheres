@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
 import { atTauOne, classesOverC, extChart, extName, inWeight, nameOf, twoLength } from "../lib/ext.mjs";
+import { oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
 const load = (n) => JSON.parse(file(`${n}.json`).toString("utf8"));
@@ -151,4 +152,22 @@ test("the cost of the program: rows in order, never cheaper with a longer range,
   assert.equal(svg.match(/class="line/g).length, 2);
   assert.equal(svg.match(/<title>/g).length, 3);
   assert.doesNotMatch(svg, /NaN|undefined/);
+});
+
+test("the odd primes: names, towers of β₁, and one dot for each class", () => {
+  assert.equal(oddName("b 1 1 1"), "β₁");
+  assert.equal(oddName("a1 b1^2 b 1 1 1"), "α₁β₁³");
+  assert.equal(oddName("b1^2 b 9 6 2"), "β₁²β<sub>9/6,2</sub>");
+  assert.equal(oddName("a1 b 2 1 1"), "α₁β<sub>2</sub>");
+  for (const p of [3, 23]) {
+    const t = load(`adams-novikov-${p}`);
+    const cs = oddClasses(t);
+    assert.equal(new Set(cs.map((c) => c.id)).size, t.rows.length);
+    // every class is in exactly one tower
+    const heads = cs.filter((c) => !c.under);
+    assert.equal(heads.reduce((n, c) => n + 1 + c.height, 0), t.rows.length);
+    const svg = oddChart(cs, t);
+    assert.equal(svg.match(/h0/g).length, t.rows.length);
+    assert.doesNotMatch(svg, /NaN|undefined/);
+  }
 });

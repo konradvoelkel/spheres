@@ -5037,3 +5037,11 @@ Not entered: Toda 1966 and 1968.
   gives a yes to 1.6. The papers of 1983 and 2016 were not read (`second_hand`).
 - Entered: `strong_kervaire_theta_6`, split off from `kervaire_invariant_problem`. The new fields `asked` and `remaining` of the problems not settled repeat what their
   statements and histories already say; nothing was read anew for them.
+
+## Log, 2026-12-23 (Claude, the odd primes; `/ext/odd/`)
+
+- Miller–Ravenel–Wilson 1977, text layer: Theorem 2.6 (p. 477 f.), the summands of $H^2BP_*$ at odd $p$ with the three conditions.
+- Ravenel 2003, second edition, text layer: Proposition 4.4.2 (p. 128), Theorem 4.4.20 (p. 134) and 4.4.22 with the remarks after it (p. 137: no other differentials in that range), Theorems 5.2.6 (a), 5.3.7 (a),
+  5.4.1, Lemma 5.4.3 (p. 173 f.), pp. 279–281; Tables A3.4 and A3.5 as in `research/odd-primes.md`.
+- Bruner–Rognes, preliminary version of Surveys 253: p. 464, who computed how far. Aubry 1984 itself was **not** read; the pages say so.
+- Computed, no second reader: the tables `data/ext/adams-novikov-P.json`. The numbers of classes agree with `sseq` in the ranges named in `research/odd-primes.md` §§2, 6; products and group extensions have no second program. Found on the way: the last degree of Theorem 4.4.20 at $p=3$.

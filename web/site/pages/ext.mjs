@@ -4,7 +4,7 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, ODD, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -93,6 +93,7 @@ export const SUB = (path) =>
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
         ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
+        ["/ext/odd/", "Odd primes", "", null, path.startsWith("/ext/odd/")],
         ["/ext/explainer/", "In plain words", "", null, path === "/ext/explainer/"],
       ],
     ],
@@ -101,6 +102,10 @@ export const SUB = (path) =>
       path.startsWith(MOD_TAU.path)
         ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path.replace("higher/", "") === to])
         : [],
+    ],
+    [
+      "Primes",
+      path.startsWith("/ext/odd/") ? ODD.map((t) => [t.path, String(t.prime), "", null, path === t.path]) : [],
     ],
     [
       "Stems",
@@ -426,7 +431,8 @@ page("/ext/", {
     '<th scope="col">In the atlas</th></tr></thead><tbody>' +
     '<tr><th scope="row">1. Ext</th><td>The E₂ page of the Adams spectral sequence: a finite computation in every degree</td>' +
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a> to stem ${LAST_STEM}, ` +
-    `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download</td></tr>` +
+    `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download. ` +
+    '<a href="/ext/odd/">At the odd primes 3 to 23</a>: the E₂ page of the Adams–Novikov spectral sequence</td></tr>' +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
     `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}</td></tr>` +
