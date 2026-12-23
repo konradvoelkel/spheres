@@ -47,7 +47,7 @@ CODES: dict[str, str] = {
     "E046": "technique summary or note too long, quoting at length, or citing without a locator; an erratum quoting at length",
     "E047": "a value with primes inverted (SPEC §13.41) that has torsion of order divisible by one of them",
     "W049": "a value on a localized base differs from the integral value of its cell, localized (SPEC §13.41)",
-    "E048": "erratum inconsistent: a disagreement with fewer than two sources, resolved without `by`, or a resolved misprint not settled by its own source",
+    "E048": "erratum inconsistent: a disagreement with fewer than two sources, resolved without `by` or `basis`, or a resolved misprint not settled by its own source",
     "E050": "expression error",
     "E053": "symbol pattern invalid (slots #0, #1, ... in plain and LaTeX)",
     "E056": "a value with a free, p-adic or rational summand where an exponent rule with an unnamed bound says the groups are torsion",

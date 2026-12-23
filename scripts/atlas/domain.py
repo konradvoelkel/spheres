@@ -27,7 +27,16 @@ STATUSES = (
     "open_unknown",
 )
 LEVELS = ("citation_checked", "unverified")
-ERRATUM_KINDS = ("misprint", "error", "disagreement", "citation", "unclear")
+ERRATUM_KINDS = (
+    "misprint",
+    "error",
+    "gap",
+    "superseded",
+    "disagreement",
+    "citation",
+    "unclear",
+)
+ERRATUM_BASES = ("authors", "other", "source", "atlas")
 ERRATUM_STATES = ("open", "resolved")
 
 Idx = Mapping[str, int]
@@ -281,6 +290,7 @@ class Erratum:
     about: tuple[Mapping[str, Any], ...]
     state: str
     resolution: str
+    basis: str | None
     by: tuple[Citation, ...]
     atlas_choice: str
     verification: Verification
@@ -300,6 +310,12 @@ class Erratum:
         _inv(
             self.state != "resolved" or bool(self.by),
             f"erratum {self.id}: resolved without `by`",
+        )
+        _inv(
+            (self.basis in ERRATUM_BASES)
+            if self.state == "resolved"
+            else self.basis is None,
+            f"erratum {self.id}: basis {self.basis!r} while {self.state}",
         )
 
 
@@ -619,6 +635,7 @@ def _erratum(e: Mapping[str, Any]) -> Erratum:
         tuple(_frozen(a) for a in e.get("about") or []),
         resolution["state"],
         resolution["text"],
+        resolution.get("basis"),
         tuple(
             Citation(b["ref"], b["locator"]) for b in resolution.get("by") or []
         ),

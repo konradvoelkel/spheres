@@ -2513,7 +2513,7 @@
         "verification",
         "added"
       ],
-      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it (E048).",
+      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a gap (a step of a proof that fails; the statement stands or was not examined again), superseded (a computed value that later work corrected), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it and on whose word (E048).",
       "properties": {
         "id": {
           "type": "string",
@@ -2524,6 +2524,8 @@
           "enum": [
             "misprint",
             "error",
+            "gap",
+            "superseded",
             "disagreement",
             "citation",
             "unclear"
@@ -2535,6 +2537,36 @@
         "statement": {
           "type": "string",
           "description": "What is wrong or in dispute; Markdown with $...$ math."
+        },
+        "correction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "place",
+            "printed",
+            "correct"
+          ],
+          "description": "The line of the table on /dissent/: what to change in one's copy of the paper. Absent where there is no such pair (a gap in a proof, a question). Markdown with $...$ math, short.",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+              "description": "The paper to correct, one of `sources`."
+            },
+            "place": {
+              "type": "string",
+              "minLength": 1
+            },
+            "printed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "correct": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
         "sources": {
           "type": "array",
@@ -2606,6 +2638,15 @@
                 "resolved"
               ],
               "description": "resolved: it is settled who is right."
+            },
+            "basis": {
+              "enum": [
+                "authors",
+                "other",
+                "source",
+                "atlas"
+              ],
+              "description": "On whose word a resolved erratum rests: a later text by the authors or some of them; another source; the paper itself (another line of it contradicts the slip); the atlas's own argument, which no source read states."
             },
             "text": {
               "type": "string"

@@ -671,7 +671,8 @@ def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> Findings:
 
 def _erratum(A: Atlas, er: dict[str, Any], P: Path) -> Findings:
     """SPEC §13.14: references known (E014), cells valid and shown (E023, E025, E030, E032), short quotations (E046),
-    a disagreement between at least two sources and a resolution that names what settles it (E048)."""
+    a disagreement between at least two sources, a resolution that names what settles it and on whose word, and a
+    correction of one of the sources (E048)."""
     sources = er.get("sources") or []
     resolution = er.get("resolution") or {}
     by = resolution.get("by") or []
@@ -694,8 +695,31 @@ def _erratum(A: Atlas, er: dict[str, Any], P: Path) -> Findings:
             "a disagreement needs at least two sources (the sides)",
             (*P, "sources"),
         )
+    correction = er.get("correction") or {}
+    if correction and correction.get("ref") not in {
+        s.get("ref") for s in sources
+    }:
+        yield Finding(
+            "E048",
+            "the paper to correct (`correction.ref`) is one of the sources",
+            (*P, "correction", "ref"),
+        )
+    for field in ("place", "printed", "correct"):
+        yield from _quotes(correction.get(field), (*P, "correction", field))
     if resolution.get("state") != "resolved":
+        if resolution.get("basis"):
+            yield Finding(
+                "E048",
+                "an open erratum is settled on nobody's word yet: no `resolution.basis`",
+                (*RP, "basis"),
+            )
         return
+    if not resolution.get("basis"):
+        yield Finding(
+            "E048",
+            "a resolved erratum says on whose word (`resolution.basis`: authors, other, source or atlas)",
+            RP,
+        )
     if not by:
         yield Finding(
             "E048",
