@@ -37,6 +37,13 @@ jobs:
           uv run python scripts/check_levels.py --base "origin/$BASE_REF"
       - name: Lint and format (ruff)
         run: uv run ruff check --output-format github . && uv run ruff format --check .
+      # mypy checks its cache itself, by the hashes of the files; it only saves time
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .mypy_cache
+          key: mypy-${{ hashFiles('uv.lock', 'pyproject.toml') }}-${{ hashFiles('scripts/**/*.py', 'service/**/*.py', 'tests/**/*.py') }}
+          restore-keys: |
+            mypy-${{ hashFiles('uv.lock', 'pyproject.toml') }}-
       - name: Types (mypy)
         run: uv run mypy
       - name: Lean stubs in sync
@@ -79,8 +86,8 @@ jobs:
       - name: "Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)"
         run: |
           cp site/site.local.env.example site/site.local.env
-          PRECOMPRESS=0 site/build.sh
-      # build/ as well: one browser test builds a second tree from the same bundle
+          E2E_NO_REPO=1 PRECOMPRESS=0 site/build.sh
+      # build/ as well: it has the tree of the test "with PUBLIC_REPO empty"
       - run: tar -cf - dist build | zstd -3 -T0 -o site.tar.zst
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -111,6 +118,8 @@ jobs:
       # without --with-deps: the runner has Chrome and so the libraries; that flag only added fonts and upgrades (25 s)
       - run: npx playwright install --only-shell chromium
       - name: Smoke test
+        env:
+          E2E_NO_REPO: "1"
         run: npx playwright test --workers=4 --shard=${{ matrix.shard }}
 
   # One name for the jobs above, whatever their number: the check a ruleset asks for (research/leads-pipeline.md §9).

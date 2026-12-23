@@ -98,9 +98,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 ### Faster CI (`research/fast-ci.md` §9)
 
-- [ ] Measure the new CI on GitHub: a push without Lean changes (goal: 2 minutes), the skipped Lean job, a Lean push from the cached build, the
-  browser tests without `--with-deps`; then the times into the note.
-- [ ] `site/deploy-app.sh`, so that the server has PyYAML (needs Konrad's go-ahead; until then its build uses the slow loader).
+- [ ] Measure on GitHub what is open in §10: a Lean push from the cached build, the nightly run, and a push without Lean changes after the second
+  round (goal: 2 minutes); then the times into the note.
 - [ ] After a week of fast, green CI: the light hook, with `site/deploy.sh` refusing a commit whose run is not green (Konrad decides).
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
 

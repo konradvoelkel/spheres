@@ -1817,11 +1817,13 @@ test("Lean sources: a statement links its file at the built commit and its line;
 });
 
 test.describe("with PUBLIC_REPO empty", () => {
-  // A second tree from the same bundle with PUBLIC_REPO empty; its pages are served in place of dist/'s.
+  // A second tree from the same bundle with PUBLIC_REPO empty; its pages are served in place of dist/'s. check.sh and CI build
+  // it beside dist/ (site/build.sh, E2E_NO_REPO=1) and say so with the same variable here; without it the test builds it.
   const OUT = "build/e2e-no-repo";
   test.describe.configure({ mode: "serial" });
   test.skip(LIVE, "builds a tree locally");
   test.beforeAll(async ({}, testInfo) => {
+    if (process.env.E2E_NO_REPO === "1") return;
     testInfo.setTimeout(180_000);
     const envFile = "build/e2e-no-repo.env";
     writeFileSync(envFile, readFileSync("site/site.env", "utf8").replace(/^PUBLIC_REPO=.*$/m, "PUBLIC_REPO="));

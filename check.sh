@@ -78,7 +78,7 @@ lean() {
 }
 # The site with the write path, as the end-to-end tests need it; no compressed siblings (no test reads them).
 site() {
-  PRECOMPRESS=0 site/build.sh
+  E2E_NO_REPO=1 PRECOMPRESS=0 site/build.sh
   # the committed raster icons were drawn from the current logo SVGs (web/icons.mjs)
   node web/icons.mjs --check
 }
@@ -119,7 +119,7 @@ until_site=0
 wait "${pids[1]}" || until_site=$?
 [ "$until_site" = 0 ] || finish
 start previews previews
-start browser npx playwright test
+start browser env E2E_NO_REPO=1 npx playwright test
 finish
 if [ "${LANE:-}" = 1 ]; then
   echo "check.sh: all green in ${SECONDS} s (LANE=1: the graph of the proofs, the numbers in prose and the preview images were not checked)"

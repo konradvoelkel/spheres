@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build the site tree that site/deploy.sh uploads: validate and bundle, render, precompress.
 # Output: dist/ (what was checked is what ships). Needs uv, node (after npm ci), brotli, zstd, gzip.
+# E2E_NO_REPO=1 also builds the tree of a browser test, the same site with PUBLIC_REPO empty, beside the first (checks and CI):
+# built inside the test, it slowed the other tests of its job down and took 20 s there.
 # PRECOMPRESS=0 skips the compressed siblings (checks and CI: no test reads them, and they cost minutes);
 # site/deploy.sh refuses such a tree.
 set -euo pipefail
@@ -14,7 +16,18 @@ audit=()
 [ -f build/lean-audit.json ] && audit=(--lean-audit build/lean-audit.json)
 uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json --strict "${audit[@]}"
 wait "$formatted"
+second=
+if [ "${E2E_NO_REPO:-0}" = 1 ]; then
+  sed 's/^PUBLIC_REPO=.*$/PUBLIC_REPO=/' site/site.env >build/e2e-no-repo.env
+  SPHERES_WRITE=0 node web/build.mjs --env build/e2e-no-repo.env --out build/e2e-no-repo >build/e2e-no-repo.log 2>&1 &
+  second=$!
+fi
 node web/build.mjs
+if [ -n "$second" ] && ! wait "$second"; then
+  echo "build.sh: the tree with PUBLIC_REPO empty failed:" >&2
+  cat build/e2e-no-repo.log >&2
+  exit 1
+fi
 
 if [ "${PRECOMPRESS:-1}" = 0 ]; then
   echo "build.sh: not precompressed (PRECOMPRESS=0); this tree is for checks, not for deploy.sh"
