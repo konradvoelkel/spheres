@@ -152,7 +152,8 @@ characteristic:
 Corollary 1.24). If `e, f` is such a basis of `P` and `e′, f′` the same basis of `−P`, then `e, f + f′`
 span a copy of `H` in `P ⊥ (−P)`, and `e + e′, f′ + ae` span its orthogonal complement, with the Gram
 matrix of `−P`. The plane `⟨u, −u⟩` is metabolic, which gives the second statement. A space that is not
-alternating has an orthogonal basis; an alternating one is a sum of copies of `H`.
+alternating has an orthogonal basis; if `b` is alternating, `b ⊥ ⟨1⟩` is not, and
+`[b] = [b ⊥ ⟨1⟩] − ⟨1⟩`.
 
 *Needs:* Mathlib `LinearMap.BilinForm`, `LinearMap.BilinForm.Nondegenerate`,
 `Algebra.GrothendieckAddGroup`; Tau Ceti
@@ -213,7 +214,8 @@ again. Prove here:
 
 *Needs:* §1.4; `QuadraticFormInvariantsPartII` §0.4; Tau Ceti `TauCeti.WittGrothendieckRing`,
 `TauCeti.toWittGrothendieck`, `TauCeti.WittRing`, `TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`,
-`TauCeti.fundamentalIdeal_pow_eq_addClosure`.
+`TauCeti.fundamentalIdeal_pow_eq_addClosure`, `TauCeti.wittClass_eq_iff_anisotropicPart_eq`,
+`TauCeti.RegularFormClass.wittDecomposition`, `TauCeti.RegularFormClass.anisotropicPart_eq`.
 
 **Checks.** If every unit of `F` is a square, `W(F) = ℤ/2` and `I(F) = 0`. Over `ℝ`, `W = ℤ` by the
 signature and `Iⁿ = 2ⁿℤ`. Over `ℚ`, `b(x, x)/2` in place of `b(x, x)` sends the unit `⟨1⟩` to `⟨2⟩ ≠ 1`,
@@ -489,8 +491,9 @@ every field:
 
 (Morel 2004, Lemme 4.3; Carlier, Lemma 3.9, in characteristic two.)
 
-*Proof route.* If `c = x² − ay²`, then `[a][c] = 0` by MW1 and `[ab²] = [a]`. For the second statement one
-may take `c = a + b`: expand `[a/c][b/c] = 0` and use `[−a][−b][a + b] = 0`, which follows from
+*Proof route.* If `c = x² − ay²`, then `[a][c] = 0` by MW1 and `[ab²] = [a]`. If `y = 0`, the
+second statement is the first with `−a ∈ D(⟨⟨a⟩⟩)`, and `x = 0` is symmetric. Otherwise one may take
+`c = a + b`: expand `[a/c][b/c] = 0` and use `[−a][−b][a + b] = 0`, which follows from
 `[−a][a] = 0` and `[−b/a][1 + b/a] = 0`.
 
 *Needs:* §1.8.
@@ -560,14 +563,16 @@ Characteristic not two: let `L = F(√−1)`. It has finite cohomological `2`-di
 anisotropic Pfister space over `F` with `n + 1` slots. It is metabolic over `L`; so `−1` is not a square,
 and `ρ` contains `⟨c, c⟩` for some `c`. As `cρ ≅ ρ`, it contains `⟨1, 1⟩`, and `1 = −(−1)` is a value of
 `ρ′`; by §4.2, `ρ ≅ ⟨⟨−1⟩⟩ ⊗ σ`. For the first claim, if `−1` is a square then `Iⁿ(F) = 0`. Otherwise
-`Hⁿ(L) → Hⁿ(F) → Hⁿ⁺¹(F)`, corestriction and cup product with `(−1)`, is exact, so multiplication by `2`
-from `Iⁿ/Iⁿ⁺¹` to `Iⁿ⁺¹/Iⁿ⁺²` is injective for `n ≥ n₀`; as `⋂ Iᵐ(F) = 0`, it is injective on `Iⁿ(F)`.
+`Hⁿ(L) → Hⁿ(F) → Hⁿ⁺¹(F)`, corestriction and cup product with `(−1)`, is exact. As
+`2 = ⟨⟨−1⟩⟩`, this cup product is multiplication by `2` from `Iⁿ/Iⁿ⁺¹` to `Iⁿ⁺¹/Iⁿ⁺²`, which is
+therefore injective for `n ≥ n₀`; as `⋂ Iᵐ(F) = 0`, it is injective on `Iⁿ(F)`.
 
 *Needs:* §1.6; §4.2; §4.3; `QuadraticFormInvariantsPartII` §2.11 (the Hauptsatz) and §3.5 (`Iⁿ/Iⁿ⁺¹` and
 Galois cohomology); `ClassicalAdicEtaleCohomology` §11.2 (cohomological dimension and transcendence
 degree); `GeometryOfNumbersAndQuadraticArithmetic` §6.10 (cohomological `2`-dimension of `ℚ(√−1)` and of
 finite fields of odd characteristic); Tau Ceti
 `OpenSubgroup.exact_cor_cup_of_index_two` (in `TauCeti.ContCohomology`),
+`TauCeti.galoisCharacter_eq_kummerClass` (its character is `(−1)`), `galoisSubgroup_index`,
 `QuadraticForm.exists_orthogonal_pair_of_not_anisotropic_baseChange`.
 
 **Checks.** For `F = ℚ`, `Iⁿ(ℚ) = 2ⁿℤ` for `n ≥ 3`, by the signature: torsion-free, not zero. For `F = ℚ`,
@@ -592,9 +597,9 @@ Let `F` be finitely generated over its prime field and `n₀` as in §4.4. Prove
    `x = Σ_e l_e p(τ_e)` with integers `l_e`. Multiplying `θ(x) = 0` by `ω_e` kills the other terms and
    leaves `2ⁿl_e ω_e = 0`. If `l_e ≠ 0`, then `mω_e = 0` for an odd `m`, since `I^N(F)` has no `2`-torsion;
    so `ω_e ∈ I^{N+1}(F)`, and `ω_e = 0` by the Hauptsatz, its dimension being `2^N` (in characteristic two
-   `I^N(F) = 0` anyway for `N ≥ n > d`, with `n₀ ≥ d`). Then `τ_e = 0` and `p(τ_e) = 0`. So `x = 0`.
+   `2 = 0` in `W(F)`, so `I^N(F) = 0` already by the injectivity of `2`). Then `τ_e = 0` and `p(τ_e) = 0`. So `x = 0`.
 
-*Needs:* §1.6; §1.8; §4.1; §4.3; §4.4; `QuadraticFormInvariantsPartII` §2.11.
+*Needs:* §1.2; §1.6; §1.8; §4.1; §4.3; §4.4; `QuadraticFormInvariantsPartII` §2.11.
 
 **Checks.** For `F = ℚ` and `ρ = ⟨⟨−1, …, −1⟩⟩`, `d = −1`: `ρ₊ = ρ` and `ρ₋ = 0`.
 
@@ -810,11 +815,14 @@ Prove:
 
 *Proof route.* `ker ∂_x` is a subring by §2.5. Flat local homomorphisms satisfy going-down, so the
 dimension does not increase under `f`. At `y ∈ V⁽¹⁾` over `x ∈ U⁽¹⁾` use ramified restriction in §2.4,
-over `x ∈ U⁽⁰⁾` trivial restriction.
+over `x ∈ U⁽⁰⁾` trivial restriction. An element of `Kₙᴹᵂ(K)` involves finitely many units of `K`; they
+are units on a nonempty open `U′`, whose complement has finitely many points of codimension one, and
+residues vanish on symbols of units.
 
-*Needs:* §2.4; §2.5; `SchemeAndStackFoundations` §0.30; Mathlib `Algebra.HasGoingDown`; Tau Ceti
+*Needs:* §2.2; §2.4; §2.5; `SchemeAndStackFoundations` §0.30; Mathlib `Algebra.HasGoingDown`; Tau Ceti
 `TauCeti.AlgebraicGeometry.IsNormalScheme`,
-`TauCeti.AlgebraicGeometry.IsNormalScheme.isDiscreteValuationRing_stalk`.
+`TauCeti.AlgebraicGeometry.IsNormalScheme.isDiscreteValuationRing_stalk`,
+`CodimensionOnePoint.finite_setOfPred_notMem`.
 
 **Checks.** For `U = Spec O_v`, this is the ring `K_*ᴹᵂ(F)_v` of §2.5. On a nodal curve
 the local ring at the node is not a valuation ring and no residue is defined there; so normality is
@@ -873,12 +881,14 @@ Prove:
 - **Witt ring.** For `n < 0`, `𝒦ₙᴹᵂ(U)` is the group of elements of `∏_ξ W(κ(ξ))` whose second
   residues vanish at all `x ∈ U⁽¹⁾`.
 
-*Proof route.* §2.3 at each point. An element of the function field without zeros or poles in
-codimension one is a unit on a normal Noetherian scheme.
+*Proof route.* §2.3 at each point. If `f` in the function field has order `0` at every point of
+codimension one, then `f` and `f⁻¹` lie in all local rings of codimension one, hence in every local
+ring, since these are integrally closed.
 
 *Needs:* §1.7; §2.3; §6.1; Tau Ceti `Valuation.milnorResidue`,
-`TauCeti.AlgebraicGeometry.IsNormalScheme`, and `exists_coheight_eq_one_specializes_ord_pos` in
-`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/ZeroLocus.lean`.
+`TauCeti.AlgebraicGeometry.IsNormalScheme`, and `exists_algebraMap_stalk_eq_of_ord_nonneg` and
+`exists_algebraMap_stalk_eq_of_forall_codimensionOnePoint` in
+`TauCeti/AlgebraicGeometry/Scheme/Regular.lean`.
 
 **Checks.** On `𝔸¹_F` with coordinate `T`, `⟨T⟩` is not a section of `𝒦₀ᴹᵂ`; on `𝔸¹_F ∖ 0` it is.
 
@@ -949,13 +959,18 @@ of exact categories and second residues over Dedekind domains
   `Valuation.milnorResidue`, `Valuation.milnorSpecialization`; `ratFuncTotalResidue`,
   `bassTateEquiv`, `ratFuncInftyResidue`, `simpleTransfer`, `finsum_ratFuncTransferResidue`.
 - `TauCeti/LinearAlgebra/`: orthogonal bases of symmetric bilinear forms in every characteristic
-  (`BilinearForm/Diagonalization.lean`); with `2` invertible, `TauCeti.WittGrothendieckRing`,
-  `TauCeti.WittRing`, `TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`,
-  `TauCeti.WittRing.scharlauTransfer`, `exists_orthogonal_pair_of_not_anisotropic_baseChange`.
-- `TauCeti/RepresentationTheory/Homological/ContCohomology/Corestriction/IndexTwo/CupExact.lean`:
-  `exact_cor_cup_of_index_two`.
+  (`BilinearForm/Diagonalization.lean`); with `2` invertible, `TauCeti.WittGrothendieckRing` with
+  `toWittGrothendieck`; `TauCeti.WittRing` with `wittClass_eq_iff_anisotropicPart_eq`;
+  `RegularFormClass.wittDecomposition`, `RegularFormClass.anisotropicPart_eq`;
+  `TauCeti.fundamentalIdeal` with `fundamentalIdeal_pow_eq_addClosure`; `TauCeti.pfisterClass`;
+  `RegularFormClass.scharlauTransfer`, `WittRing.scharlauTransfer`;
+  `exists_orthogonal_pair_of_not_anisotropic_baseChange`.
+- Galois cohomology: `OpenSubgroup.exact_cor_cup_of_index_two`, `galoisCharacter_eq_kummerClass`,
+  `galoisSubgroup_index`.
 - `TauCeti/AlgebraicGeometry/`: `IsNormalScheme`, `IsNormalScheme.isDiscreteValuationRing_stalk`,
-  étale ascent of normality, `Scheme.smallNisnevichTopology`.
+  étale ascent of normality, `CodimensionOnePoint.finite_setOfPred_notMem`, the two extension theorems
+  of `Scheme/Regular.lean` named in §6.4, `Scheme.smallNisnevichTopology` with
+  `mem_smallNisnevichTopology_iff`.
 
 ### From QuadraticFormInvariantsPartII
 

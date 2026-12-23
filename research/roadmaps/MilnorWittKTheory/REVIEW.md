@@ -23,3 +23,20 @@ found no sign error; it recomputed Layers 1 to 5 by hand. Section numbers in the
 | 15 | Format: suppliers without a heading of their own, a reading log in the references, a sentence about the state of another roadmap | Corrected; the reading log is in `SURVEY.md` |
 | – | Suspected: a more direct supplier for the cohomological dimension of `ℚ(√−1)` | Used (`GeometryOfNumbersAndQuadraticArithmetic` §6.10) |
 | – | Suspected: norm residue isomorphism for fields not stated separately in `KTheoryFiniteLocalFields` §3.0a | Not needed: §4.4 uses `QuadraticFormInvariantsPartII` §3.5, which has the form for fields |
+
+## Second look at the revised sections, the same day
+
+The same agent read the changed sections again (§§1.4–1.6, 1.9, 2.5, Layer 4, §§5.2–5.7, 6.1, 6.2, 6.4, Scope, contracts; new numbering). It found no
+false statement and no circle. Its eight points are all worked in:
+
+1. §6.4: the lemma we had named does not prove that a function without zeros or poles is a unit; the two theorems that do are named now.
+2. §4.4: the identification of the abstract character of the index-two sequence with `(−1)` was missing.
+3. §6.1: finiteness of the residues had no proof.
+4. §4.1: the cases `x = 0` and `y = 0` were missing.
+5. §4.5: a parenthesis used a bound that §4.4 does not state.
+6. §1.4: the alternating case had no supplier; it is avoided now.
+7. §1.6: the suppliers with `2` invertible were not named.
+8. The list of what is taken from Tau Ceti did not match the sections.
+
+Not covered by either reading: the content of `Suggested.lean` (it compiles), page numbers of Milnor 1970 and Milnor–Husemoller, and Kato's paper. The
+corrections after the second look were not read again by the agent.
