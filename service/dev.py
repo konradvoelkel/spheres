@@ -22,7 +22,7 @@ from service.fake_claude import FakeClient
 from service.httputil import HANDLER_TIMEOUT, BoundedServer
 from service.mod import Mod, secret_of
 from service.store import Ledger, Store
-from service.web import App, Keys
+from service.web import App
 
 
 def make_handler(
@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     ledger = Ledger(args.state / "ledger.db")
     ledger.adopt(store.path)
     origin = f"http://127.0.0.1:{args.port}"
-    app = App(store, Keys(args.dist / "atlas.json"), origin)
+    app = App(store, origin)
     factory = (
         drafting.anthropic_client_factory(args.real_claude)
         if args.real_claude

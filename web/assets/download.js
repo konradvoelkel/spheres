@@ -118,9 +118,7 @@ addEventListener("copy", (event) => {
   if (s) range.setStartBefore(s);
   if (e) range.setEndAfter(e);
   const frag = range.cloneContents();
-  // the vote buttons of a row ("✓ confirm 0 ⚑ doubt 0") are not part of what is copied (UX review 2026-12-07)
-  if (!frag.querySelector(".katex, .votes")) return;
-  for (const v of frag.querySelectorAll(".votes")) v.remove();
+  if (!frag.querySelector(".katex")) return;
   for (const k of frag.querySelectorAll(".katex-display, .katex")) {
     if (!frag.contains(k)) continue; // the formula inside a display, already replaced with it
     const display = k.classList.contains("katex-display");

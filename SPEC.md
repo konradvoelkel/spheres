@@ -1339,7 +1339,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/lean/definitions/`, `/lean/elsewhere/` | the notions defined by hand, companions, toolchain; formalizations in other projects and systems (§13.50) |
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
-| `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
+| `/contribute/`, `/submissions/` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
 | `/atlas.json`, `/atlas.schema.json` | the data with its release, commit and build date (§13.25), and the schema, for reuse |
 | `/data/`, `/data/cells.json`, `/data/<atlas-path>-cells.json`, `/data/<page path>.json`, `/data/{cells,page}.schema.json` | the cells with their values as data, and each page's raw data (§13.26), and a page that explains the files |
 
@@ -1356,9 +1356,8 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   their origin in the tooltip; the `morel_vanishing` region hatched, labelled once.
 - Clicking a cell opens the entry drawer (same content as `/e/<id>/`, which it links to).
 - The whole state lives in the URL query (shareable views); the explorer stores nothing in the
-  browser (§11a). v0.2 allowed `localStorage` for UI conveniences; none is used. The only browser
-  storage is the write path's: the vote token (`spheres-token`) and the list of one's own votes
-  (`spheres-votes`) in `localStorage`, written on the first vote (§14.3, the privacy page).
+  browser (§11a). v0.2 allowed `localStorage` for UI conveniences; none is used. The only thing the site
+  keeps there is the choice of light or dark, while it differs from the system's (the privacy page).
 - Accessibility: a real `<table>` with row/column headers, roving-tabindex keyboard
   navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
 - **The console** (Konrad, 2026-12-04; a quiet nod to LCARS, toned down the same day): above every
@@ -1571,8 +1570,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 - Titles may contain `$math$`; HTML renders it, `<title>` and the drawer get a Unicode rendering.
 - Rule pages live at `/r/<id>/`; families at `/f/<id>/`; entries at `/e/<id>/`.
 - The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)
-  and keeps its whole state in the URL; nothing is stored in the browser (the write path's vote
-  token aside, §6.3, §14.3).
+  and keeps its whole state in the URL; nothing is stored in the browser (§6.3).
 - Lean: the toolchain is §5.4; the audit runs `#print axioms` and classifies `sorry` / `proved modulo placeholders` (no longer occurs) /
   `proved` / `foreign axioms`.
 - CI runs on GitHub's `ubuntu-24.04` runner, and stays there: a public repository must not use the owner's own runner, where a fork's pull request
@@ -1588,7 +1586,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
   `expert_reviewed` was Konrad's until 2026-12-07, when he retired it: no expert review, the last step is Lean.
 - **[Q3] Web stack:** static, no framework, KaTeX at build time, one vanilla ES module.
 - **[Q4] Repository:** private GitHub repo `konradvoelkel/spheres` (named `motivic-sphere-atlas` until 2026-12-05); code MIT
-  (Apache 2.0 since 2026-12-16), data CC BY 4.0; staging with `noindex` until a pre-publication audit.
+  (Apache 2.0 since 2026-12-16), data CC BY 4.0 (since 2026-12-23 the texts and pictures too, `LICENSE-DATA.md`); staging with `noindex` until a pre-publication audit.
 
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
 (default: chosen from what the sources support, flagged for review); display windows (§11a).
@@ -2393,7 +2391,7 @@ key, nothing counted.
   (`/maps/`, `/open/` with the open cells, `/refs/`, `/notes/`, `/dissent/`, `/techniques/`, `/tools/others/`, `/tables/`):
   their list. Each with the build's head, `page`, `kind`, and `references` (every work it cites, in full); schema
   `schema/page.schema.json`. An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/`
-  `/lean/targets.json`; the text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions, votes)
+  `/lean/targets.json`; the text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions)
   have no JSON. 410 files, 70 MB in all (gzipped a small fraction).
 - **Download buttons** (`downloads()` in `web/site/frame.mjs`, at the end of every page's `main`): "Download raw data
   [JSON]" (`download="atlas-of-spheres-….json"`) and "Download PDF", which opens the print dialog (`assets/download.js`;
@@ -2587,7 +2585,7 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
   theories with a realization chain (decoration only). The menu stands above the bar, under 79rem below it; the current entry is
   a filled button.
 - **Menu and groups.** Eleven entries. *Techniques* stands under Notes (Konrad, 2026-12-23; its addresses stay); *Source tables* stand under References; *Other tools* under Tools (2026-12-22); *Conventions*, *Data* and *What's new* under About;
-  *Submissions* and *Expert votes* under Contribute (with the write path on). Each page of a group begins with a row of buttons
+  *Submissions* under Contribute (with the write path on). Each page of a group begins with a row of buttons
   naming its sisters, the current one filled (`GROUPS` in `web/site/frame.mjs`), and the menu marks the group's entry.
 - **Foot.** The elbow turned over: version (to What's new), commit, licences, Impressum, Privacy, nothing else.
   "All data" stands beside "Download raw data [JSON]".
@@ -2986,10 +2984,10 @@ our main areas has one logo identity, i.e. one image for ext, another for lean, 
   on paper, or with forced colours. Without script and `aria-hidden`; it does not move.
 - The logo, the favicon and the signs of the atlases (§13.30) stay as they are.
 
-## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
+## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
-server itself; votes are fully anonymous counts with one vote per browser (random token); pending
+server itself; pending
 submissions are public with metadata only; the Claude API has a hard cap of $5 per day.
 
 ### 14.0 Prior art (searched 2026-12-04)
@@ -3010,9 +3008,6 @@ No interactive, citeable database of homotopy groups of spheres was found. What 
 | Lean HoTT library | $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf fibration formalized in HoTT, not in mathlib | the first classical Lean targets are genuinely new for mathlib |
 | Asok–Østvær survey, Wickelgren–Williams introduction, Voevodsky's open problems (2002) | the curated open questions of the field | seeds for `/open/` |
 
-None of them combines expert endorsement votes with literature-level error tracking, which is what
-§14.3 adds.
-
 ### 14.1 Suggesting data ("Add information")
 
 - Every cell drawer and every item page has **Add information**. It opens `/contribute/`, a form
@@ -3026,7 +3021,7 @@ None of them combines expert endorsement votes with literature-level error track
   CC BY 4.0 dataset; in Germany copyright cannot simply be waived, CC0 is the waiver with a fallback
   licence), and agrees to the storage the privacy notice describes. The server accepts only
   version 2 and stores `consent` and `licence` with the submission. Age is not checked; there are no
-  accounts. Reading and voting stay open to everyone.
+  accounts. Reading stays open to everyone.
 - Submitting puts it in the **moderation queue**; the answer page gives the submission's address.
 - Spam: no CAPTCHA yet (Konrad). Same-origin check, a honeypot field, size limits, a per-address
   and a global rate limit (checked and counted in one step, PLAYBOOK §3.6), no links rendered as
@@ -3066,23 +3061,19 @@ None of them combines expert endorsement votes with literature-level error track
   diff of `data/atlas.yaml`; **accept** is refused while the validator reports an error.
 - `citation_checked` still needs a human who read the locator (CLAUDE.md, the one rule).
 
-### 14.3 Expert votes
+### 14.3 Report a mistake (Konrad, 2026-12-23; it replaces the expert votes)
 
-- Each statement has two buttons with their counts beside them:
-  **✓ confirm** = "as an expert I confirm this is true / stated so in the cited literature";
-  **⚑ doubt** = "as an expert I doubt this: the literature is wrong here, or it is not transcribed
-  correctly". Statements: entries, families, rules, map rules, tables, and each value of a table.
-- A doubt's optional reason carries the same declaration next to its Send button (at least 18, CC0
-  1.0); the API takes a reason only with `consent: "2"` and stores `reason_licence`.
-- Confirmations count and are listed at once. A doubt counts and is listed only once a moderator has
-  **shown** it (or **discarded** it as spam); until then only the moderator sees it (Konrad,
-  2026-12-06). Changing a doubt's reason, or turning a confirmation into a doubt, puts it back to waiting.
-- Votes change nothing in the data: no status, no verification level, no order (Konrad, 2026-12-06).
-  There is no "I want this" vote.
-- `/votes/confirmations/` and `/votes/doubts/` list them; doubts are the investigation queue.
-  A moderator can **resolve** a doubt (with a comment, admin-only for now) once it is cleared, which
-  moves it out of the open list but keeps it in the history.
-- Without accounts a vote cannot be verified; the counts sort, they do not prove (hAInrich2 D21).
+Until 2026-12-23 each statement had two buttons, ✓ confirm and ⚑ doubt, with anonymous counts, one vote per browser. Konrad ended them:
+one link "Report a mistake" instead.
+
+- The link stands beside "Add information" on every item page, every map rule and in every cell drawer. It opens the same form with
+  `about=mistake`: other words (`reportMistake` in `web/assets/lists.js`), and the literature reference is optional, since the reader
+  may have no other source than the atlas's own. Without JavaScript the form keeps its first wording and asks for a reference.
+- The report is a submission like any other (`submissions.about = 'mistake'`): same queue, same consent, same limits. That it reports a mistake is
+  public at once, its description after the decision. `/mod/` marks it, and the prompt of the Claude draft says so.
+- What the votes had stored is deleted: `Store` drops the table `votes` when a service starts, `app.js` removes `spheres-token` and
+  `spheres-votes` from the browser. Copies in the backups go with the backups' age. `/votes/doubts/` and `/votes/confirmations/`
+  forward to the form.
 
 ### 14.4 Public pages
 
@@ -3090,22 +3081,17 @@ None of them combines expert endorsement votes with literature-level error track
 - `/submissions/`: every submission, newest first, filterable by state (pending, accepted, rejected);
   pending ones show date, cell, reference; decided ones also the description, value, locator, the
   reason, the credit name, and what they became (links to the items).
-- `/votes/confirmations/` and `/votes/doubts/`: grouped by statement, doubts with their reasons and
-  resolutions, open doubts first.
-- Buttons, counts and lists are read at runtime from `/api/*` (`connect-src 'self'`, `form-action
-  'self'` in the CSP). Without the service the buttons do not appear; the pages still work.
+- The list of submissions is read at runtime from `/api/*` (`connect-src 'self'`, `form-action
+  'self'` in the CSP). Without the service the list says that it could not be loaded.
 
 ### 14.5 Architecture (as implemented)
 
 - `service/` in this repo, Python 3.13 standard library HTTP servers behind Caddy (web on 127.0.0.1, mod on a
   socket file only Caddy can open, so no other local service reaches it past `basic_auth`), one
   SQLite database (`service/store.py`), no access log, three processes with their own users:
-  - `service.web` (public `/api/*`: submit, vote, counts, lists, submissions, health): no key, no way
+  - `service.web` (public `/api/*`: submit, submissions, health): no key, no way
     out. Same-origin check (`Sec-Fetch-Site`, `Origin` as fallback), honeypot field, size limits,
-    rate limits checked and counted in one step (submissions 10/h per address and 200/day overall,
-    votes 200/h per address and 5000/h overall), vote keys checked against the published
-    `atlas.json` (a table value is `<table id>#<cell id>`). Votes store `sha256(token)`, never the
-    token; a doubt is counted and listed only once a moderator shows it, and its optional reason stays private until a moderator publishes it (free text from anyone, hAInrich2 D4/D6); resolving keeps it in the history.
+    rate limits checked and counted in one step (submissions 10/h per address and 200/day overall).
   - `service.mod` (`/mod/*`): the only process with the Anthropic key and a way out (to
     `api.anthropic.com`). Forms carry an HMAC token and need `Sec-Fetch-Site: same-origin`.
     Accept refuses a contribution that marks an item above `unverified` unless the moderator ticks
@@ -3124,7 +3110,7 @@ None of them combines expert endorsement votes with literature-level error track
   touched, the publisher builds `origin/main`. Until the server runs the publisher,
   `DEPLOY_MODE=files` uploads as before and refuses a tree whose `data/` differs from `origin/main`,
   and a tree built with the write path: that server has no `/api` and its CSP forbids fetch and forms,
-  so the tree is built with `SPHERES_WRITE=0` (no vote buttons, no "Add information", the three pages
+  so the tree is built with `SPHERES_WRITE=0` (no "Add information", no "Report a mistake", the two pages
   say the write path opens soon).
 - The services' code is delivered separately by `site/deploy-app.sh` (an allowlist of `service/` and
   `scripts/atlas/` into `/srv/spheres/app`, owned by `admin`, so no service can rewrite code it runs;

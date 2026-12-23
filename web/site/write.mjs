@@ -44,7 +44,6 @@ for (const f of [
   "cells.js",
   "cell-links.js",
   "drawer.js",
-  "votes.js",
   "lists.js",
   "dom.js",
   "words.js",
@@ -130,7 +129,7 @@ writeFileSync(
     "its\n" +
     `> source with a locator and states its hypotheses; \`status\` is the state of mathematics, ` +
     `\`verification.level\` the\n` +
-    "> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code Apache 2.0.\n" +
+    "> state of this atlas (unverified, citation_checked, proved in Lean). Data, texts and pictures CC BY 4.0, code Apache 2.0.\n" +
     "\n" +
     "In the cells files, a value under `shown` is the group itself only where `whole_group` is true; elsewhere it is a\n" +
     "localization of the group (a 0 may hold only rationally), has an unknown part, or needs more hypotheses.\n" +

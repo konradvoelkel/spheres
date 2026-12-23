@@ -8,7 +8,7 @@ import { metaText, plural } from "../text.mjs";
 import { atlasPath, atlasTag, atlasWords, crumbsNav, homotopyGroups, itemLink, mapUrl, titleHtml } from "../links.mjs";
 import { afterParen, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeList, uncheckedNote } from "../sources.mjs";
-import { contribUrl, votes } from "../contribute.mjs";
+import { contribLinks } from "../contribute.mjs";
 import { foldAll, foldRow, page, subnav } from "../frame.mjs";
 import { CONCEPT_MAP } from "../concept-map.mjs";
 import { exampleHtml } from "../map-examples.mjs";
@@ -160,7 +160,7 @@ const ruleRow = (r, open) =>
         : "") +
       "</dl>" +
       `${citeList(r.citations, r.id)}<p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>` +
-      (WRITE ? `<p>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></p>` : ""),
+      contribLinks({ item: r.id }),
   });
 /** A map's line: its atlases, and what the rules on its page say of it. */
 const mapLine = (m) => {

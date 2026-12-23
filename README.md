@@ -66,7 +66,7 @@ For readers:
 | [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | How an item becomes `citation_checked`, and the log of what was read. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Dated, important changes. |
 | [`CITATION.cff`](CITATION.cff) | How to cite the atlas. |
-| [`LICENSE`](LICENSE), [`LICENSE-DATA.md`](LICENSE-DATA.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | The licences of the code, of the data and of the dependencies. |
+| [`LICENSE`](LICENSE), [`LICENSE-DATA.md`](LICENSE-DATA.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | The licences of the code, of the data, texts and pictures, and of the dependencies. |
 
 For contributors:
 
@@ -94,7 +94,7 @@ Security problems: [`SECURITY.md`](SECURITY.md).
 
 ## Licences
 
-Code: Apache License 2.0, in `LICENSE` (MIT until 2026-12-16). Data (`data/`): CC BY 4.0, in `LICENSE-DATA.md`. The mathematics belongs to its
+Code: Apache License 2.0, in `LICENSE` (MIT until 2026-12-16). Data (`data/`), and the texts and pictures of the site and the documentation: CC BY 4.0, in `LICENSE-DATA.md`. The mathematics belongs to its
 authors; cite them, with the locator.
 
 ## How to cite

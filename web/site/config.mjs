@@ -42,7 +42,7 @@ if (!["0", "1"].includes(env.STAGING)) throw new Error("site.env: STAGING must b
 export const STAGING = env.STAGING === "1";
 // The write path (SPEC §14) needs the server's /api and /mod and a CSP that allows them. A tree for a server
 // without them (site/deploy.sh DEPLOY_MODE=files, while spheres_write is off) is built with SPHERES_WRITE=0:
-// no vote buttons, no "Add information" links, and the three pages say the write path opens soon.
+// no "Add information", no "Report a mistake", and the two pages say the write path opens soon.
 if (!["", "0", "1"].includes(process.env.SPHERES_WRITE ?? "")) throw new Error("SPHERES_WRITE must be 0 or 1");
 export const WRITE = process.env.SPHERES_WRITE !== "0";
 // The public repository (research/archive/going-public.md): empty while it is private, and then no page links it. Set, the

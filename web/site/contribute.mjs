@@ -1,9 +1,8 @@
-// Contributions and expert votes (SPEC §14): the links and the buttons.
+// Contributions (SPEC §14): "Add information" and "Report a mistake", two links to the same form.
 import { esc } from "../lib/md.mjs";
 import { WRITE } from "./config.mjs";
 
-// The buttons are filled in by app.js from /api/votes; without JavaScript only the link remains.
-export function contribUrl({ atlas, target, source, base, item }) {
+export function contribUrl({ atlas, target, source, base, item, about }) {
   const q = new URLSearchParams();
   const idx = (o) =>
     Object.entries(o)
@@ -14,18 +13,20 @@ export function contribUrl({ atlas, target, source, base, item }) {
   if (source && Object.keys(source).length) q.set("source", idx(source));
   if (base) q.set("base", base);
   if (item) q.set("item", item);
+  if (about) q.set("about", about);
   return `/contribute/?${q.toString()}`;
 }
-export const votes = (key) => (WRITE ? `<span class="votes" data-vote-key="${esc(key)}"></span>` : "");
+/** The two links for a result; `about` is what contribUrl takes. */
+export const contribLinks = (about) =>
+  WRITE
+    ? `<p class="actions"><a class="button" href="${esc(contribUrl(about))}">Add information</a> ` +
+      `<a href="${esc(contribUrl({ ...about, about: "mistake" }))}">Report a mistake</a></p>`
+    : "";
 export const actions = (it, cell = true) =>
-  !WRITE
-    ? ""
-    : `<p class="actions"><a class="button" href="${esc(
-        contribUrl({
-          atlas: it.atlas,
-          target: cell ? it.target : null,
-          source: cell ? it.source : null,
-          base: it.base?.id,
-          item: it.id,
-        }),
-      )}">Add information</a> ${votes(it.id)}</p>`;
+  contribLinks({
+    atlas: it.atlas,
+    target: cell ? it.target : null,
+    source: cell ? it.source : null,
+    base: it.base?.id,
+    item: it.id,
+  });

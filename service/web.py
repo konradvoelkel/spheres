@@ -1,6 +1,6 @@
-"""The public write path: submissions and votes (SPEC §14.1, §14.3, §14.4).
+"""The public write path: submissions, among them reports of mistakes (SPEC §14.1, §14.3, §14.4).
 
-    uv run python -m service.web --state DIR --atlas-json PATH [--port 4324] [--origin https://spheres.konradvoelkel.com]
+    uv run python -m service.web --state DIR [--port 4324] [--origin https://spheres.konradvoelkel.com]
 
 Listens on 127.0.0.1 only; Caddy sends /api/* here and serves everything else as files. Holds no
 key and needs no way out. Writes no access log.
@@ -12,7 +12,6 @@ import argparse
 import json
 import re
 import sys
-import threading
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
@@ -34,8 +33,6 @@ from service.httputil import (
 from service.limits import Limiter, Limits, forget_regularly
 from service.store import Store
 
-TOKEN = re.compile(r"^[0-9a-f]{32}$")
-CELL = re.compile(r"^[-0-9._]{1,40}$")
 MAX_BODY = 40_000
 LIMITS = {
     "reference": 2000,
@@ -51,7 +48,7 @@ LIMITS = {
     "source": 200,
     "base": 60,
     "item": 80,
-    "reason": 2000,
+    "about": 20,
 }
 STATUSES = {
     "",
@@ -65,51 +62,8 @@ STATUSES = {
 # what they write to the public domain under CC0 1.0. Version 1 ("yes") is no longer accepted.
 CONSENT = "2"
 LICENCE = "CC0-1.0"
-
-
-class Keys:
-    """Valid vote keys: ids of the published dataset, a table id may carry '#<cell>'. Reloaded when
-    the dataset file changes, so a deploy needs no restart."""
-
-    def __init__(self, path: Path) -> None:
-        self.path = Path(path)
-        self.mtime: float | None = None
-        self.items: dict[str, str] = {}
-        self.atlases: set[str] = set()
-        self.lock = threading.Lock()
-
-    def refresh(self) -> None:
-        with self.lock:
-            try:
-                m = self.path.stat().st_mtime
-            except FileNotFoundError:
-                return
-            if m == self.mtime:
-                return
-            d = json.loads(self.path.read_text(encoding="utf-8"))
-            items = {}
-            for coll, kind in (
-                ("entries", "entry"),
-                ("families", "family"),
-                ("rules", "rule"),
-                ("tables", "table"),
-                ("map_rules", "map_rule"),
-            ):
-                for it in d.get(coll) or []:
-                    items[it["id"]] = kind
-            self.items, self.atlases, self.mtime = (
-                items,
-                {a["id"] for a in d.get("atlases") or []},
-                m,
-            )
-
-    def valid(self, key: str) -> bool:
-        self.refresh()
-        base, _, cell = key.partition("#")
-        kind = self.items.get(base)
-        if kind is None:
-            return False
-        return not cell or (kind == "table" and bool(CELL.match(cell)))
+# "Report a mistake" (SPEC §14.3): the same form and queue, the reference optional.
+MISTAKE = "mistake"
 
 
 def parse_index(s: str) -> str | None:
@@ -132,12 +86,10 @@ def parse_index(s: str) -> str | None:
 
 
 class App:
-    def __init__(self, store: Store, keys: Keys, origin: str | None) -> None:
+    def __init__(self, store: Store, origin: str | None) -> None:
         self.store = store
-        self.keys = keys
         self.origin = origin
         self.submit_limits = Limits(Limiter(10, 3600), Limiter(200, 86400))
-        self.vote_limits = Limits(Limiter(200, 3600), Limiter(5000, 3600))
 
     # POST /api/submit (form, answered with a page)
     def submit(self, h: BaseHTTPRequestHandler) -> None:
@@ -182,8 +134,15 @@ class App:
             )
         f = {k: (form.get(k) or "").strip() for k in LIMITS}
         problems = [k for k, n in LIMITS.items() if len(f[k]) > n]
-        if not f["reference"] or not f["description"]:
-            problems.append("reference and description are required")
+        if f["about"] not in ("", MISTAKE):
+            problems.append("kind of submission")
+        # the reader who found a mistake may have no other source than the atlas's own
+        if not f["description"] or not (f["reference"] or f["about"]):
+            problems.append(
+                "a description is required"
+                if f["about"]
+                else "reference and description are required"
+            )
         if f["proposed_status"] not in STATUSES:
             problems.append("status")
         if form.get("consent") != CONSENT:
@@ -213,6 +172,7 @@ class App:
                 "source": source,
                 "base": f["base"] or None,
                 "item": f["item"] or None,
+                "about": f["about"] or None,
                 "reference": f["reference"],
                 "ref_id": f["ref_id"] or None,
                 "description": f["description"],
@@ -228,72 +188,9 @@ class App:
         body = (
             f"<h1>Thank you</h1><p>Your submission <strong>#{sid}</strong> is in the moderation queue. "
             f'Its state is listed on <a href="/submissions/#s{sid}">the submissions page</a>.</p>'
-            "<p>Until a moderator has looked at it, only its reference and target are public.</p>"
+            "<p>Until a moderator has looked at it, only its reference, its target and whether it reports a mistake are public.</p>"
         )
         return send(h, 200, page("Thank you", body), "text/html; charset=utf-8")
-
-    # POST /api/vote (JSON)
-    def vote(self, h: BaseHTTPRequestHandler) -> None:
-        if not same_origin(h, self.origin):
-            return send_json(h, 403, {"error": "Request from another site."})
-        try:
-            data = json.loads(read_body(h, 4000) or b"{}")
-        except (BodyTooLarge, json.JSONDecodeError):
-            return send_json(h, 400, {"error": "Invalid request."})
-        if not isinstance(data, dict):
-            return send_json(h, 400, {"error": "Invalid request."})
-        if not self.vote_limits.take(limit_key(client_of(h))):
-            return send_json(
-                h,
-                429,
-                {"error": "Too many votes right now. Please try again later."},
-            )
-        key, token, kind = (
-            str(data.get("key", "")),
-            str(data.get("token", "")),
-            data.get("kind"),
-        )
-        reason = data.get("reason")
-        if (
-            not TOKEN.match(token)
-            or kind not in ("confirm", "doubt", None)
-            or not self.keys.valid(key)
-        ):
-            return send_json(h, 400, {"error": "Invalid request."})
-        if reason is not None and (
-            not isinstance(reason, str) or len(reason) > LIMITS["reason"]
-        ):
-            return send_json(h, 400, {"error": "Reason too long."})
-        reason = (reason or "").strip() or None
-        if (
-            reason
-            and kind == "doubt"
-            and str(data.get("consent", "")) != CONSENT
-        ):
-            return send_json(
-                h,
-                400,
-                {
-                    "error": "A reason needs the declaration next to it (at least 18, public domain). Reload the page."
-                },
-            )
-        counts = self.store.vote(
-            key,
-            token,
-            kind,
-            reason,
-            LICENCE if reason and kind == "doubt" else None,
-        )
-        return send_json(h, 200, {"key": key, "counts": counts, "mine": kind})
-
-    # GET /api/votes?keys=a,b
-    def counts(self, h: BaseHTTPRequestHandler, query: dict[str, Any]) -> None:
-        keys = [k for k in (query.get("keys") or "").split(",") if k][:300]
-        keys = [k for k in keys if self.keys.valid(k)]
-        return send_json(h, 200, self.store.counts(keys))
-
-    def lists(self, h: BaseHTTPRequestHandler, kind: str) -> None:
-        return send_json(h, 200, self.store.vote_list(kind))
 
     def submissions(self, h: BaseHTTPRequestHandler) -> None:
         return send_json(h, 200, self.store.public_submissions())
@@ -315,23 +212,12 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
             path = self.path.split("?", 1)[0]
             if path == "/api/submit":
                 return app.submit(self)
-            if path == "/api/vote":
-                return app.vote(self)
             return send_json(self, 404, {"error": "Not found."})
 
         def do_GET(self) -> None:
-            import urllib.parse
-
-            path, _, qs = self.path.partition("?")
-            query = dict(urllib.parse.parse_qsl(qs))
+            path = self.path.split("?", 1)[0]
             if path == "/api/health":
                 return send_json(self, 200, {"ok": True})
-            if path == "/api/votes":
-                return app.counts(self, query)
-            if path == "/api/votes/confirmations":
-                return app.lists(self, "confirm")
-            if path == "/api/votes/doubts":
-                return app.lists(self, "doubt")
             if path == "/api/submissions":
                 return app.submissions(self)
             return send_json(self, 404, {"error": "Not found."})
@@ -342,22 +228,16 @@ def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--state", type=Path, required=True)
-    ap.add_argument(
-        "--atlas-json",
-        type=Path,
-        required=True,
-        help="the published dataset (docroot/atlas.json)",
-    )
+    # the unit in the server repository still passes it; it named the statements one could vote on
+    ap.add_argument("--atlas-json", type=Path, help=argparse.SUPPRESS)
     ap.add_argument("--port", type=int, default=4324)
     ap.add_argument("--origin", default=None)
     args = ap.parse_args(argv)
     args.state.mkdir(parents=True, exist_ok=True)
-    app = App(
-        Store(args.state / "spheres.db"), Keys(args.atlas_json), args.origin
-    )
+    app = App(Store(args.state / "spheres.db"), args.origin)
     srv = BoundedServer(("127.0.0.1", args.port), make_handler(app), at_once=16)
     print(f"spheres web on 127.0.0.1:{args.port}", file=sys.stderr)
-    forget_regularly([app.submit_limits, app.vote_limits])
+    forget_regularly([app.submit_limits])
     srv.serve_forever()
     return 0
 

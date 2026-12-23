@@ -104,9 +104,6 @@ export function cellLines(html) {
       word = 1.3;
       open = true;
     }
-    if (attrs.includes("data-vote-key")) {
-      lines.at(-1).push(6);
-    } // the two buttons app.js puts there
     stack.push(frame);
   }
   flush();

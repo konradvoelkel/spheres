@@ -54,6 +54,8 @@ order of work.
 | 2026-12-18 | Release `v0.7.0`, still a preview: the atlases of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and of the exceptional groups, exact sequences as data, 130 statements proved in Lean; the state before the Lean track is worked on by several sessions at once (`research/lean-track-plan.md`); announced on `/news/` | Konrad |
 | 2026-12-20 | Release `v0.8.0`, still a preview: 157 statements proved in Lean, among them $\pi_5(S^3)\neq 0$ and the second stem; the Lean track worked in five lanes (waves 1–3), then a quality round (docstrings 73% → 94%) and a plan for the superstructure (`research/lean-superstructure.md`); announced on `/news/` | Konrad |
 | 2026-12-22 | Release `v0.9.0`, still a preview: the Ext pages (classical and over ℂ) before the tag, on Konrad's decision; new values for the exceptional groups and in the motivic unstable atlas; the labels of SPEC §13.42 and §13.43; 157 statements proved in Lean, as in `v0.8.0`; announced on `/news/` | Konrad |
+| 2026-12-23 | The votes end; one link "Report a mistake" beside "Add information" replaces them, and what the votes had stored is deleted (SPEC §14.3) | Konrad |
+| 2026-12-23 | The texts and pictures of the site and the documentation are under CC BY 4.0, like the data; the code stays under Apache 2.0 (`LICENSE-DATA.md`) | Konrad |
 
 ## 2. Milestones
 
@@ -79,7 +81,7 @@ the Lean code in five lanes and a quality round), `v0.9.0` (2026-12-22; the Ext 
 
 ### M12 — Submissions (the write path, SPEC §14)
 
-Done when readers can vote on statements and suggest information, a moderator can accept it, and an
+Done when readers can suggest information and report mistakes, a moderator can accept it, and an
 accepted suggestion reaches the site without Konrad's hands on a terminal.
 
 Built, and live since 2026-12-06. Left: the live checks and the first real draft with Claude, each on Konrad's word; the split of the build

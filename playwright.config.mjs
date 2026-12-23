@@ -1,6 +1,6 @@
 // Smoke test. By default against the built dist/ served by service/dev.py (site, /api, /mod with a
 // fake Claude, fresh state each run; run site/build.sh first). The write-path tests skip themselves
-// against a live origin, so a live smoke run never submits or votes.
+// against a live origin, so a live smoke run never submits.
 // Against the live site: SMOKE_BASE_URL=https://spheres.konradvoelkel.com npx playwright test
 // SMOKE_PIN_IP=<ip> additionally maps that host to the IP inside Chromium, for a local resolver
 // that has not caught up with new DNS yet. Uses the cached Chromium of Playwright 1.65.1.

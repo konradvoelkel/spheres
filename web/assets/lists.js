@@ -1,4 +1,4 @@
-// The pages around the atlas: the contribution form, the lists of submissions and votes, the order of the references.
+// The pages around the atlas: the contribution form, the list of submissions, the order of the references.
 import { button, el, groupBy, idx } from "./dom.js";
 import { sitePath } from "./grid-core.js";
 
@@ -37,6 +37,8 @@ export function initContribute() {
     if (wanted && [...field(name).options].some((o) => o.value === wanted)) field(name).value = wanted;
   }
   for (const name of ["target", "source", "item"]) if (q.get(name)) field(name).value = q.get(name);
+  const mistake = q.get("about") === "mistake";
+  if (mistake) reportMistake(field);
   const item = q.get("item") && lookup().items[q.get("item")];
   if (item) {
     const [, title, kind] = item;
@@ -63,6 +65,26 @@ export function initContribute() {
   };
   field("atlas").addEventListener("change", showKeys);
   showKeys();
+}
+
+/** "Report a mistake" (SPEC §14.3): the same form in other words, with the reference optional. */
+function reportMistake(field) {
+  const say = (selector, text) => {
+    document.querySelector(selector).textContent = text;
+  };
+  document.title = document.title.replace("Add information", "Report a mistake");
+  field("about").value = "mistake";
+  field("reference").required = false;
+  say("main h1", "Report a mistake");
+  say(
+    "main .lede",
+    "Say in a few words what is wrong. A moderator checks it against the sources and corrects the atlas, or says why it stays.",
+  );
+  say("#source-legend", "A source, if you have one (optional)");
+  say("#says-legend", "What is wrong (required)");
+  say('label[for="f-proposed_value"]', "What it should be, if you know (LaTeX welcome)");
+  field("description").placeholder = "For example: the cited theorem needs n ≥ 4, and the entry does not say so.";
+  document.getElementById("to-mistake").hidden = true;
 }
 
 // ---------- submissions (SPEC §14.4) ----------
@@ -114,6 +136,7 @@ function submission(s, names) {
   ];
   const startedFrom = s.item && names.items[s.item];
   const facts = {
+    About: s.about === "mistake" ? "a mistake in the atlas" : null,
     Where: where.filter(Boolean).join(" · ") || "not specified",
     "Starting from": startedFrom ? itemLink(startedFrom) : s.item,
     Reference: s.reference,
@@ -160,48 +183,6 @@ function changes(applied, names) {
     );
   });
   return span;
-}
-
-// ---------- the lists of votes ----------
-export async function initVoteList() {
-  const box = document.getElementById("votelist");
-  if (!box) return;
-  const confirmations = box.dataset.kind === "confirm";
-  const rows = await loadRows(box, `/api/votes/${confirmations ? "confirmations" : "doubts"}`);
-  if (!rows) return;
-  const { items } = lookup();
-  const statements = [...groupBy(rows, (v) => v.key)]
-    .map(([key, votes]) => ({
-      key,
-      open: votes.filter((v) => !v.resolved_at),
-      resolved: votes.filter((v) => v.resolved_at),
-      last: votes.map((v) => v.updated).reduce((a, b) => (b > a ? b : a)),
-    }))
-    .sort((a, b) => b.open.length - a.open.length || b.last.localeCompare(a.last));
-  box.replaceChildren(
-    statements.length
-      ? el("ol", "votelist", ...statements.map((g) => votesOn(g, items, confirmations)))
-      : el("p", null, confirmations ? "No confirmations yet." : "No doubts yet."),
-  );
-}
-
-function votesOn({ key, open, resolved, last }, items, confirmations) {
-  const [id, cell] = key.split("#");
-  const head = el(
-    "p",
-    null,
-    items[id] ? itemLink(items[id]) : el("code", null, id),
-    cell ? ` (value at ${cell})` : null,
-    " ",
-    el("span", "badge", `${open.length} ${confirmations ? "confirmations" : "open"}`),
-    ...(resolved.length ? [" ", el("span", "badge", `${resolved.length} resolved`)] : []),
-    el("span", "legend", ` last ${day(last)}`),
-  );
-  if (confirmations) return el("li", null, head);
-  const reasons = open.filter((v) => v.reason).map((v) => el("li", null, `${day(v.updated)}: ${v.reason}`));
-  const answers = [...new Set(resolved.map((v) => `${day(v.resolved_at)}: ${v.resolution}`))];
-  const lines = [...reasons, ...answers.map((text) => el("li", "resolved", `Resolved ${text}`))];
-  return el("li", null, head, lines.length ? el("ul", null, ...lines) : null);
 }
 
 // ---------- the references: newest first (as built), alphabetical, most cited ----------

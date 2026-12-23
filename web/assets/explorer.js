@@ -9,7 +9,6 @@ import { el, sayBeside } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
-import { mountVotes } from "./votes.js";
 
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
 
@@ -229,7 +228,6 @@ class Explorer {
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren(...drawerBody(this, c, v, filled));
     drawer.querySelector("[data-close]").focus();
-    mountVotes(body);
   }
 
   /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */

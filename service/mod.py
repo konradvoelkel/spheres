@@ -171,6 +171,7 @@ FIELDS = (
     "source",
     "base",
     "item",
+    "about",
     "reference",
     "ref_id",
     "description",
@@ -290,7 +291,7 @@ class Mod:
         head: str = "",
     ) -> None:
         nav = (
-            '<nav class="modnav"><a href="/mod/">Queue</a> · <a href="/mod/doubts">Doubts</a> · '
+            '<nav class="modnav"><a href="/mod/">Queue</a> · '
             '<a href="/mod/ledger">Claude ledger</a> · <a href="/submissions/">Public list</a></nav>'
         )
         send(h, status, page(title, nav + body, head=head), HTML)
@@ -322,7 +323,7 @@ class Mod:
                 )
                 body.append(
                     f'<tr><td><a href="/mod/s/{s["id"]}">#{s["id"]}</a></td><td>{esc(s["created"][:16])}</td>'
-                    f"<td>{esc(cell)}</td><td>{esc(s['reference'][:120])}</td><td>{esc(drafting.short_state(s['draft_state'] or '')[:160])}</td></tr>"
+                    f"<td>{esc(cell)}</td><td>{'<strong>Mistake</strong> ' if s['about'] else ''}{esc(s['reference'][:120])}</td><td>{esc(drafting.short_state(s['draft_state'] or '')[:160])}</td></tr>"
                 )
             body.append("</table>")
         self.out(h, "Moderation", "".join(body))
@@ -480,14 +481,7 @@ class Mod:
         )
         if m:
             return self.post_submission(h, path, int(m.group(1)), m.group(2))
-        m = re.fullmatch(r"/mod/doubts/(reason|show|discard|resolve)", path)
-        if not m:
-            return self.out(h, "Not found", "<h1>Not found</h1>", 404)
-        f = self.check(h, path)
-        if f is None:
-            return self.out(h, "Refused", "<h1>Refused</h1>", 403)
-        self.change_doubts(m.group(1), f)
-        return self.redirect(h, "/mod/doubts")
+        return self.out(h, "Not found", "<h1>Not found</h1>", 404)
 
     def post_submission(
         self, h: BaseHTTPRequestHandler, path: str, sid: int, act: str
@@ -510,22 +504,6 @@ class Mod:
             )
         getattr(self, "do_" + act)(h, s, f)
         return None
-
-    def change_doubts(self, act: str, f: dict[str, Any]) -> None:
-        if act == "resolve":
-            resolution = (f.get("resolution") or "").strip()
-            if f.get("key") and resolution:
-                self.store.resolve_doubts(f["key"], resolution[:2000])
-            return
-        if not (f.get("id") or "").isdigit():
-            return
-        doubt = int(f["id"])
-        if act == "reason":
-            self.store.set_reason_public(doubt, f.get("public") == "1")
-        elif act == "show":
-            self.store.show_doubt(doubt)
-        else:
-            self.store.discard_doubt(doubt)
 
     def check_accept(
         self, h: BaseHTTPRequestHandler, sid: int
@@ -617,88 +595,6 @@ class Mod:
             self.store.update_submission(s["id"], status="accepted", error=None)
         return self.redirect(h, f"/mod/s/{s['id']}")
 
-    def doubts(self, h: BaseHTTPRequestHandler) -> None:
-        open_: dict[str, list[dict[str, Any]]] = {}
-        done: list[dict[str, Any]] = []
-        for v in self.store.vote_list("doubt", moderation=True):
-            (
-                done if v["resolved_at"] else open_.setdefault(v["key"], [])
-            ).append(v)
-        parts = [
-            (
-                "<h1>Doubts</h1><p>Open doubts by statement. A doubt is counted and listed in public only once you "
-                "show it; until then nobody but you sees it. Discard spam. A reason is free text from anyone: it stays "
-                "private until you publish it, also on a shown doubt. Resolve a statement's doubts once they are cleared "
-                "(the item fixed, or the source re-read); the resolution is public on the doubts page.</p>"
-            )
-        ]
-
-        def idform(vid: int, action: str, label: str, extra: str = "") -> str:
-            return self.form(
-                action,
-                f'<input type="hidden" name="id" value="{vid}">' + extra,
-                label,
-                "inline",
-            )
-
-        def reason_row(v: dict[str, Any]) -> str:
-            moderation = (
-                '<span class="badge">shown</span>'
-                if v["shown"]
-                else '<span class="badge">waiting</span>'
-                + idform(v["id"], "/mod/doubts/show", "Show")
-                + idform(v["id"], "/mod/doubts/discard", "Discard")
-            )
-            if not v["reason"]:
-                return f"<li>{esc(v['updated'][:10])} {moderation}: (no reason given)</li>"
-            flip = "Hide reason" if v["reason_public"] else "Publish reason"
-            state = "reason public" if v["reason_public"] else "reason private"
-            return (
-                f'<li>{esc(v["updated"][:10])} {moderation} <span class="badge">{state}</span> {esc(v["reason"])}'
-                + idform(
-                    v["id"],
-                    "/mod/doubts/reason",
-                    flip,
-                    f'<input type="hidden" name="public" value="{0 if v["reason_public"] else 1}">',
-                )
-                + "</li>"
-            )
-
-        for key, vs in sorted(open_.items(), key=lambda kv: -len(kv[1])):
-            parts.append(
-                f"<h3><code>{esc(key)}</code> · {len(vs)}"
-                + (
-                    f" · {sum(1 for v in vs if not v['shown'])} waiting"
-                    if any(not v["shown"] for v in vs)
-                    else ""
-                )
-                + "</h3>"
-                f"<ul>{''.join(reason_row(v) for v in vs)}</ul>"
-                + self.form(
-                    "/mod/doubts/resolve",
-                    f'<input type="hidden" name="key" value="{esc(key)}">'
-                    '<label>Resolution (public)<textarea name="resolution" rows="2" required></textarea></label>',
-                    "Resolve these doubts",
-                )
-            )
-        if not open_:
-            parts.append("<p>No open doubts.</p>")
-        parts.append(
-            f"<h2>Resolved ({len(done)})</h2><ul>"
-            + "".join(
-                f"<li><code>{esc(v['key'])}</code> {esc(v['resolved_at'][:10])}: {esc(v['resolution'])}"
-                + (
-                    f' <span class="muted">(reason, {"public" if v["reason_public"] else "private"}: {esc(v["reason"])})</span>'
-                    if v["reason"]
-                    else ""
-                )
-                + "</li>"
-                for v in done
-            )
-            + "</ul>"
-        )
-        self.out(h, "Doubts", "".join(parts))
-
     def ledger(self, h: BaseHTTPRequestHandler) -> None:
         rows = self.ledger_db.rows()
         t = "".join(
@@ -722,8 +618,6 @@ class Mod:
         m = re.fullmatch(r"/mod/s/(\d+)", path)
         if m:
             return self.detail(h, int(m.group(1)))
-        if path == "/mod/doubts":
-            return self.doubts(h)
         if path == "/mod/ledger":
             return self.ledger(h)
         return self.out(h, "Not found", "<h1>Not found</h1>", 404)

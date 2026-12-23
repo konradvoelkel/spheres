@@ -68,7 +68,6 @@ const GROUPS = [
           [
             ["/contribute/", "Add information"],
             ["/submissions/", "Submissions"],
-            ["/votes/doubts/", "Expert votes"],
           ],
         ],
       ]
@@ -174,13 +173,12 @@ function ogImage(path) {
   if (OG.has(`section-${seg}`)) return [`section-${seg}`, `${OG_LOGO} and the heading of the section`];
   return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
 }
-// Sections whose pages have subpages of their own (/techniques/<id>/, /tools/others/, /votes/doubts/).
+// Sections whose pages have subpages of their own (/techniques/<id>/, /tools/others/).
 const SECTION_TITLES = {
   corrections: "Corrections",
   lean: "Lean",
   techniques: "Techniques",
   tools: "Tools",
-  votes: "Expert votes",
 };
 /** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
 export function defaultTrail(path, title) {
@@ -380,7 +378,7 @@ const FOOTER =
   "<footer>\n" +
   `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span class="build">${BUILD}</span>` +
   (REPO ? `<a class="source" href="${esc(REPO)}">Source code</a>` : "") +
-  '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
+  '<span class="lic">Licences: data, texts and pictures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
   'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
   '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +
   "</footer>\n";
@@ -414,6 +412,6 @@ function downloads(path, canonical) {
     'PDF”">Download PDF</button></p>\n' +
     `<p class="print-only">${esc(SITE)}, ${ORIGIN}${canonical || path} · ` +
     (RELEASE ? `release ${esc(RELEASE)}` : "unreleased") +
-    `, ${BUILD} · data CC BY 4.0</p>\n`
+    `, ${BUILD} · data, texts and pictures CC BY 4.0</p>\n`
   );
 }

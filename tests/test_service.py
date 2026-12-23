@@ -31,7 +31,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTRIB = (ROOT / "tests/fixtures/contribution_ok.yaml").read_text(
     encoding="utf-8"
 )
-TOKEN_A, TOKEN_B = "a" * 32, "b" * 32
 
 
 @pytest.fixture
@@ -103,87 +102,6 @@ def test_limiter_window_and_both_or_none() -> None:
 
 
 # ---------- store -------------------------------------------------------------------------
-def show_all(store: Store) -> None:
-    for v in store.vote_list("doubt", moderation=True):
-        if not v["shown"]:
-            store.show_doubt(v["id"])
-
-
-def test_doubts_wait_for_moderation(store: Store) -> None:
-    store.vote("e1", TOKEN_A, "doubt", "spam")
-    store.vote("e1", TOKEN_B, "doubt", None)
-    assert (
-        store.vote_list("doubt") == []
-        and store.counts(["e1"])["e1"]["doubt"] == 0
-    )
-    a, b = sorted(
-        store.vote_list("doubt", moderation=True),
-        key=lambda v: v["reason"] or "",
-    )
-    store.discard_doubt(b["id"])  # "spam"
-    store.show_doubt(a["id"])
-    assert [v["reason"] for v in store.vote_list("doubt", moderation=True)] == [
-        None
-    ]
-    assert (
-        len(store.vote_list("doubt")) == 1
-        and store.counts(["e1"])["e1"]["doubt"] == 1
-    )
-    store.vote(
-        "e1", TOKEN_B, "confirm", None
-    )  # a doubt turned into a confirmation
-    store.vote("e1", TOKEN_B, "doubt", None)  # and back: waits again
-    assert store.counts(["e1"])["e1"] == {
-        "confirm": 0,
-        "doubt": 0,
-        "doubt_resolved": 0,
-    }
-    store.vote("e1", TOKEN_A, "confirm", None)
-    store.show_doubt(
-        store.vote_list("confirm", moderation=True)[0]["id"]
-    )  # no effect on a confirmation
-    assert store.counts(["e1"])["e1"]["confirm"] == 1
-
-
-def test_votes_one_per_browser(store: Store) -> None:
-    assert store.vote("e1", TOKEN_A, "confirm", None) == {
-        "confirm": 1,
-        "doubt": 0,
-        "doubt_resolved": 0,
-    }
-    assert (
-        store.vote("e1", TOKEN_A, "confirm", None)["confirm"] == 1
-    )  # idempotent
-    assert store.vote("e1", TOKEN_A, "doubt", "wrong sign") == {
-        "confirm": 0,
-        "doubt": 0,
-        "doubt_resolved": 0,
-    }  # a doubt waits for moderation
-    show_all(store)
-    assert store.counts(["e1"])["e1"]["doubt"] == 1
-    assert store.vote("e1", TOKEN_B, "doubt", None)["doubt"] == 1
-    show_all(store)
-    assert store.counts(["e1"])["e1"]["doubt"] == 2
-    assert store.resolve_doubts("e1", "re-read, fine") == 2
-    assert store.counts(["e1"])["e1"] == {
-        "confirm": 0,
-        "doubt": 0,
-        "doubt_resolved": 2,
-    }
-    assert (
-        store.vote("e1", TOKEN_B, "doubt", "still")["doubt"] == 0
-    )  # a changed reason waits for moderation again
-    show_all(store)
-    assert store.counts(["e1"])["e1"]["doubt"] == 1  # and reopens
-    assert store.vote("e1", TOKEN_B, None, None)["doubt"] == 0  # withdrawn
-    rows = store.vote_list("doubt")
-    assert rows and all("token" not in r for r in rows)
-    with store.connect() as c:  # never the token itself
-        assert TOKEN_A not in json.dumps(
-            [dict(r) for r in c.execute("SELECT * FROM votes")]
-        )
-
-
 def test_public_submissions_hide_until_decided(store: Store) -> None:
     sid = store.add_submission(
         {
@@ -241,7 +159,11 @@ def test_the_ledger_is_its_own_database(tmp_path: Path) -> None:
                 "SELECT name FROM sqlite_master WHERE type = 'table'"
             )
         }
-    assert "ledger" not in tables and {"submissions", "votes"} <= tables
+    assert (
+        "ledger" not in tables
+        and tables >= {"submissions"}
+        and "votes" not in tables
+    )
 
 
 def test_the_old_ledger_moves_out_of_spheres_db_once(tmp_path: Path) -> None:
@@ -289,18 +211,8 @@ def test_the_old_ledger_moves_out_of_spheres_db_once(tmp_path: Path) -> None:
 
 # ---------- public API ----------------------------------------------------------------------
 @pytest.fixture
-def api(tmp_path: Path, store: Store) -> Iterator[tuple[str, Store, web.App]]:
-    aj = tmp_path / "atlas.json"
-    aj.write_text(
-        json.dumps(
-            {
-                "atlases": [{"id": "mot"}],
-                "entries": [{"id": "e1"}],
-                "tables": [{"id": "t1"}],
-            }
-        )
-    )
-    app = web.App(store, web.Keys(aj), None)
+def api(store: Store) -> Iterator[tuple[str, Store, web.App]]:
+    app = web.App(store, None)
     srv, base = serve(web.make_handler(app))
     yield base, store, app
     srv.shutdown()
@@ -349,85 +261,37 @@ def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
     assert codes[:10] == [200] * 10 and codes[10] == 429
 
 
-def test_vote_api(api: tuple[str, Store, web.App]) -> None:
+def test_report_a_mistake(api: tuple[str, Store, web.App]) -> None:
+    """SPEC §14.3: the same form and queue; only here may the reference be missing."""
     base, store, _ = api
-    assert (
-        post_json(
-            base + "/api/vote",
-            {"key": "e1", "token": "short", "kind": "confirm"},
-        )[0]
-        == 400
-    )
-    assert (
-        post_json(
-            base + "/api/vote",
-            {"key": "nope", "token": TOKEN_A, "kind": "confirm"},
-        )[0]
-        == 400
-    )
-    assert (
-        post_json(
-            base + "/api/vote",
-            {"key": "e1#1.2", "token": TOKEN_A, "kind": "confirm"},
-        )[0]
-        == 400
-    )  # cells only for tables
-    assert (
-        post_json(
-            base + "/api/vote",
-            {"key": "e1", "token": TOKEN_A, "kind": "confirm"},
-            headers={"Sec-Fetch-Site": "cross-site"},
-        )[0]
-        == 403
-    )
-    assert (
-        post_json(
-            base + "/api/vote",
-            {
-                "key": "t1#_.3.0",
-                "token": TOKEN_A,
-                "kind": "doubt",
-                "reason": "typo",
-            },
-        )[0]
-        == 400
-    )  # no declaration
-    st, body = post_json(
-        base + "/api/vote",
-        {
-            "key": "t1#_.3.0",
-            "token": TOKEN_A,
-            "kind": "doubt",
-            "reason": "typo",
-            "consent": "2",
-        },
-    )
-    assert st == 200 and json.loads(body)["counts"]["doubt"] == 0  # waits
-    assert store.vote_list("doubt", moderation=True)[0]["reason"] == "typo"
-    st, body = req(base + "/api/votes/doubts")
-    assert json.loads(body) == []
-    show_all(store)
-    post_json(
-        base + "/api/vote", {"key": "e1", "token": TOKEN_A, "kind": "confirm"}
-    )
-    st, body = req(
-        base + "/api/votes?keys=" + urllib.parse.quote("e1,t1#_.3.0,bogus")
-    )
-    assert json.loads(body) == {
-        "e1": {"confirm": 1, "doubt": 0, "doubt_resolved": 0},
-        "t1#_.3.0": {"confirm": 0, "doubt": 1, "doubt_resolved": 0},
+    report = {
+        "about": "mistake",
+        "description": "wrong sign",
+        "consent": "2",
+        "item": "e1",
     }
-    st, body = req(base + "/api/votes/doubts")
-    assert (
-        json.loads(body)[0]["reason"] is None
-        and "typo" not in body
-        and "token" not in body
-    )  # not yet read
-    store.set_reason_public(
-        store.vote_list("doubt", moderation=True)[0]["id"], True
+    assert req(base + "/api/submit", {**report, "about": ""})[0] == 400
+    assert req(base + "/api/submit", {**report, "about": "praise"})[0] == 400
+    assert req(base + "/api/submit", {**report, "description": ""})[0] == 400
+    assert req(base + "/api/submit", report)[0] == 200
+    s = sub(store, 1)
+    assert (s["about"], s["reference"], s["item"]) == ("mistake", "", "e1")
+    public = json.loads(req(base + "/api/submissions")[1])[0]
+    assert public["about"] == "mistake" and "description" not in public
+    assert "reports a mistake" in drafting.submission_message(s)
+    assert "reports a mistake" not in drafting.submission_message(
+        {**s, "about": None}
     )
-    st, body = req(base + "/api/votes/doubts")
-    assert json.loads(body)[0]["reason"] == "typo"
+
+
+def test_the_votes_are_gone(api: tuple[str, Store, web.App]) -> None:
+    base, _store, _ = api
+    assert (
+        post_json(base + "/api/vote", {"key": "e1", "kind": "confirm"})[0]
+        == 404
+    )
+    for path in ("/api/votes", "/api/votes/doubts", "/api/votes/confirmations"):
+        assert req(base + path)[0] == 404
 
 
 # ---------- drafting (fake client) -------------------------------------------------------------
@@ -563,7 +427,7 @@ def test_mod_accept_needs_valid_yaml_and_tokens(
     ]
 
 
-def test_mod_reject_and_resolve(
+def test_mod_reject(
     moderation: tuple[str, Store, modmod.Mod],
 ) -> None:
     base, store, m = moderation
@@ -575,44 +439,6 @@ def test_mod_reject_and_resolve(
     )  # a rejection needs a public reason
     req(base + rej, {"reason": "no such theorem", "csrf": m.csrf(rej)})
     assert sub(store, sid)["status"] == "rejected"
-    store.vote("e1", TOKEN_A, "doubt", "?")
-    store.vote("e1", TOKEN_B, "doubt", "buy pills")
-    rows = store.vote_list("doubt", moderation=True)
-    vid = next(v["id"] for v in rows if v["reason"] == "?")
-    spam = next(v["id"] for v in rows if v["reason"] == "buy pills")
-    req(base + "/mod/doubts/show", {"id": str(vid), "csrf": "forged"})
-    assert store.vote_list("doubt") == []
-    req(
-        base + "/mod/doubts/show",
-        {"id": str(vid), "csrf": m.csrf("/mod/doubts/show")},
-    )
-    req(
-        base + "/mod/doubts/discard",
-        {"id": str(spam), "csrf": m.csrf("/mod/doubts/discard")},
-    )
-    assert len(store.vote_list("doubt")) == 1
-    assert [v["reason"] for v in store.vote_list("doubt", moderation=True)] == [
-        "?"
-    ]
-    req(
-        base + "/mod/doubts/reason",
-        {"id": str(vid), "public": "1", "csrf": "forged"},
-    )
-    assert store.vote_list("doubt")[0]["reason"] is None
-    req(
-        base + "/mod/doubts/reason",
-        {"id": str(vid), "public": "1", "csrf": m.csrf("/mod/doubts/reason")},
-    )
-    assert store.vote_list("doubt")[0]["reason"] == "?"
-    req(
-        base + "/mod/doubts/resolve",
-        {
-            "key": "e1",
-            "resolution": "fixed in abc",
-            "csrf": m.csrf("/mod/doubts/resolve"),
-        },
-    )
-    assert store.vote_list("doubt")[0]["resolution"] == "fixed in abc"
 
 
 # ---------- publisher -------------------------------------------------------------------------------
@@ -827,38 +653,25 @@ def test_contacts_are_purged_after_the_decision(store: Store) -> None:
     assert s["email"] is None and s["name"] == "A"
 
 
-def test_changed_reason_needs_moderation_again(store: Store) -> None:
-    store.vote("e1", TOKEN_A, "doubt", "first")
-    show_all(store)
-    store.set_reason_public(
-        store.vote_list("doubt", moderation=True)[0]["id"], True
-    )
-    store.vote("e1", TOKEN_A, "doubt", "first")  # same text: stays published
-    assert store.vote_list("doubt")[0]["reason"] == "first"
-    store.vote("e1", TOKEN_A, "doubt", "something else")
-    assert store.vote_list("doubt") == []  # the doubt waits again
-    v = store.vote_list("doubt", moderation=True)[0]
-    assert v["shown"] == 0 and v["reason_public"] == 0
-
-
-def test_migration_adds_columns(tmp_path: Path) -> None:
+def test_an_old_database_loses_its_votes_and_keeps_its_submissions(
+    tmp_path: Path,
+) -> None:
     import sqlite3
 
     db = tmp_path / "old.db"
-    c = sqlite3.connect(db)
-    c.execute(
-        "CREATE TABLE votes (key TEXT NOT NULL, token TEXT NOT NULL, kind TEXT NOT NULL, reason TEXT, "
-        "created TEXT NOT NULL, updated TEXT NOT NULL, resolved_at TEXT, resolution TEXT, PRIMARY KEY (key, token))"
-    )
-    c.execute(
-        "INSERT INTO votes VALUES ('e1', 'h', 'doubt', 'r', 't', 't', NULL, NULL)"
-    )
-    c.commit()
-    c.close()
+    Store(db).add_submission({"reference": "R", "description": "D"})
+    with sqlite3.connect(db) as c:
+        c.execute("ALTER TABLE submissions DROP COLUMN about")
+        c.execute(
+            "CREATE TABLE votes (key TEXT, token TEXT, kind TEXT, reason TEXT)"
+        )
+        c.execute("INSERT INTO votes VALUES ('e1', 'h', 'doubt', 'r')")
     st = Store(db)
-    old = st.vote_list("doubt", moderation=True)[0]
-    assert old["reason_public"] == 0 and old["shown"] == 0
-    assert st.vote_list("doubt") == []
+    assert sub(st, 1)["reference"] == "R" and sub(st, 1)["about"] is None
+    with st.connect() as c:
+        assert not c.execute(
+            "SELECT 1 FROM sqlite_master WHERE name = 'votes'"
+        ).fetchone()
 
 
 def test_limit_key_buckets_ipv6_by_64() -> None:

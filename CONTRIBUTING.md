@@ -59,7 +59,7 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
 ## Code
 
 The site is generated: `scripts/` (Python 3.14, `uv`) checks the data and builds a bundle, `web/build.mjs` (Node)
-renders the static site (one module per subject in `web/site/`, the browser's part in `web/assets/`), `service/` is the write path (form, moderation, votes), `lean/` holds the Lean statements.
+renders the static site (one module per subject in `web/site/`, the browser's part in `web/assets/`), `service/` is the write path (form, moderation), `lean/` holds the Lean statements.
 `README.md` has the architecture in one paragraph and `SPEC.md` the details; section numbers there are stable, so
 cite them in a pull request.
 
@@ -101,9 +101,9 @@ Lean adds its key to `lean/proved.txt` (`lean/README.md`, "Working in parallel")
 
 By opening a pull request you agree that:
 
-- what you add to `data/` (values, statements, notes, descriptions) is dedicated to the public domain under
+- what you add to `data/` (values, statements, notes, descriptions), and to the texts and pictures, is dedicated to the public domain under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), as with the form on the site, so that it can
-  enter the dataset, which is published under CC BY 4.0 (`LICENSE-DATA.md`);
+  enter the atlas, which is published under CC BY 4.0 (`LICENSE-DATA.md`);
 - code you contribute is under the Apache License 2.0, the repository's licence for code (`LICENSE`).
 
 The mathematics belongs to its authors; cite them. Your name stays in the git history and in the pull request.

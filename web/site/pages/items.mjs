@@ -23,7 +23,7 @@ import {
 import { afterParen, isOwn, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeInline, citeList, locatorHtml, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
 import { locMark } from "../console.mjs";
-import { actions, votes } from "../contribute.mjs";
+import { actions } from "../contribute.mjs";
 import { sameIdx, splitFirstSentence } from "../notes.mjs";
 import { linksHtml } from "../cell-links.mjs";
 import { atlasCanon, atlasHead } from "../group-index.mjs";
@@ -108,7 +108,7 @@ function tableLeanPage(t) {
 }
 
 // ---------- the answer first (SEO audit 2026-12-07, second round) ----------
-// An item page opened with its badges, "Add information" and the votes, a bare value and the facts; the sentence that
+// An item page opened with its badges, "Add information" and "Report a mistake", a bare value and the facts; the sentence that
 // says what the item states came after all that. Now: the heading, one sentence that answers (the value, its status,
 // its source with the locator), then badges and facts; the controls follow the mathematics.
 const STATUS_PHRASE = {
@@ -408,9 +408,9 @@ for (const t of B.tables) {
     `<h2 id="citations">Citations</h2>${citeList(t.citations, t.id)}\n` +
     "<h2>" +
     (matrix ? "Each value: note, sources, Lean" : "Values") +
-    `</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as ` +
+    `</h2><p class="legend">Under each group, the cell's id (as ` +
     'in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr>' +
-    "<th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>" +
+    "<th>Group</th><th>Value</th><th>Note</th><th>Lean</th></tr></thead><tbody>" +
     t.cells_rendered
       .map(
         (c, i) =>
@@ -426,8 +426,7 @@ for (const t of B.tables) {
             ? (t.cells[i].note || t.cells[i].value.bounds ? "<br>" : "") +
               `Sources: ${citeInline(t.cells[i].citations, t.id)}`
             : "") +
-          `</td><td>${cellLean(c)}</td><td>` +
-          votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`) +
+          `</td><td>${cellLean(c)}` +
           "</td></tr>",
       )
       .join("") +

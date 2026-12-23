@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The votes (✓ confirm, ⚑ doubt) have ended. Beside "Add information", every result, map rule and cell now has **Report a mistake**: a few words are enough,
+  a source is optional (`SPEC.md` §14.3). What the votes had stored is deleted, on the server and in the browser.
+- The texts and pictures of the site are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the data; the code stays under the Apache License 2.0.
 - [Techniques](https://spheres.konradvoelkel.com/techniques/) stands under Notes in the menu, at its old address. Ten more pages, among them
   [Conventions](https://spheres.konradvoelkel.com/conventions/) and [Open problems](https://spheres.konradvoelkel.com/open/), list their sections beside the text (`SPEC.md` §13.31).
 - Ten pages have a faint drawing beside their heading, one motif for each area of the site: the Adams chart on [`/ext/`](https://spheres.konradvoelkel.com/ext/), the sphere in 48

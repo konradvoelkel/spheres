@@ -1080,46 +1080,43 @@ test("add information: prefilled from a cell, submitted, listed without its desc
   expect(w.errors).toEqual([]);
 });
 
-test("expert votes: one per browser, switchable, doubts after moderation, listed", async ({ page, baseURL }) => {
-  test.skip(LIVE, "never vote on a live site");
+test("report a mistake: from a result's page and from a cell, without a reference, listed; the votes are gone", async ({
+  page,
+  baseURL,
+}) => {
+  test.skip(LIVE, "never submit to a live site");
   const w = watch(page, baseURL);
+  await page.goto("/motivic-unstable/?base=C&level=sections");
+  await page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]').click();
+  await expect(page.locator("#drawer .actions a")).toHaveText(["Add information", "Report a mistake"]);
+  await page.locator("#drawer a", { hasText: "Report a mistake" }).click();
+  await expect(page.locator("h1")).toHaveText("Report a mistake");
+  await expect(page.locator("#f-source")).toHaveValue("a=6,b=4");
+  // what the votes had stored goes on the next visit; nothing else is kept in the browser (privacy page)
+  await page.evaluate(() => localStorage.setItem("spheres-votes", "{}"));
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
-  const box = page.locator(".actions .votes").first();
-  const confirm = box.locator("button.vote.confirm");
-  await expect(confirm).toHaveText("✓ confirm 0");
-  // privacy notice: nothing is stored in the browser before the first vote (assess's storage test)
-  const stored = () =>
-    page.evaluate(() => ({ local: { ...localStorage }, session: sessionStorage.length, cookies: document.cookie }));
-  expect(await stored()).toEqual({ local: {}, session: 0, cookies: "" });
-  await confirm.click();
-  await expect(confirm).toHaveText("✓ confirm 1");
-  await expect(confirm).toHaveAttribute("aria-pressed", "true");
-  const after = await stored();
-  expect(Object.keys(after.local).sort()).toEqual(["spheres-token", "spheres-votes"]);
-  expect(after.local["spheres-token"]).toMatch(/^[0-9a-f]{32}$/);
-  expect(after.cookies).toBe("");
-  await box.locator("button.vote.doubt").click();
-  await box.locator("textarea").fill("e2e doubt");
-  await box.locator("button", { hasText: "Send doubt" }).click();
-  await expect(box.locator("button.vote.doubt")).toHaveText("⚑ doubt 0"); // counted once a moderator shows it
-  await expect(box).toContainText("counted once a moderator has looked at it");
-  await expect(confirm).toHaveText("✓ confirm 0");
-  await page.goto("/votes/doubts/");
-  await expect(page.locator("#votelist")).toContainText("No doubts yet.");
-  await page.goto("/mod/doubts");
-  await expect(page.locator("main")).toContainText("1 waiting");
-  await page.locator("form.modform.inline button", { hasText: "Show" }).click();
-  await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
-  await expect(page.locator(".actions .votes button.vote.doubt").first()).toHaveText("⚑ doubt 1");
-  await expect(page.locator(".actions .votes button.vote.doubt").first()).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".actions .votes").first()).not.toContainText("counted once"); // the note only right after sending
-  await page.goto("/votes/doubts/");
-  await expect(page.locator("#votelist")).toContainText("1 open");
-  await expect(page.locator("#votelist")).not.toContainText("e2e doubt"); // the reason stays private until a moderator publishes it
-  await page.goto("/mod/doubts");
-  await page.locator("form.modform.inline button", { hasText: "Publish reason" }).click();
-  await page.goto("/votes/doubts/");
-  await expect(page.locator("#votelist")).toContainText("e2e doubt");
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, ""]);
+  await expect(page.locator("main button", { hasText: /confirm|doubt/ })).toHaveCount(0);
+  await page.locator(".actions a", { hasText: "Report a mistake" }).click();
+  await expect(page.locator("h1")).toHaveText("Report a mistake");
+  await expect(page).toHaveTitle(/^Report a mistake/);
+  await expect(page.locator("#f-item")).toHaveValue("pi_1_0_of_s_2_1");
+  await page.fill("#f-description", "e2e: the base is wrong");
+  await page.check('input[name="consent"]');
+  await page.click('button[type="submit"]'); // no reference
+  await expect(page.locator("h1")).toHaveText("Thank you");
+  await page.goto("/submissions/");
+  const sub = page.locator("ol.submissions > li").first();
+  await expect(sub).toContainText("a mistake in the atlas");
+  await expect(sub).not.toContainText("e2e: the base is wrong");
+  await page.goto("/mod/");
+  await expect(page.locator("table.modlist").first()).toContainText("Mistake");
+  // the form itself still asks for a reference, and offers the other way
+  await page.goto("/contribute/");
+  await expect(page.locator("#f-reference")).toHaveJSProperty("required", true);
+  await page.goto("/votes/doubts/"); // the old address
+  await expect(page).toHaveURL(/\/contribute\/\?about=mistake$/);
+  await expect(page.locator("#f-reference")).toHaveJSProperty("required", false);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -2165,7 +2162,7 @@ test(
 );
 
 // SEO audit 2026-12-07, second round: the answer before the controls on item pages. The heading, one sentence with the
-// value, its status and its source with the locator, then badges and facts; "Add information" and the votes after the
+// value, its status and its source with the locator, then badges and facts; "Add information" and "Report a mistake" after the
 // mathematics. A table: one sentence, then the values, as text (a grid of links only was dropped by text extraction).
 test("item pages: the answer first, the controls after the mathematics; a table's values as text", async ({
   request,
@@ -2866,7 +2863,7 @@ test("the exceptional groups: rows headed by the groups' names, tables laid out 
   await expect(rows.first()).toHaveText("SO(10)");
 });
 
-test("a copied formula pastes as TeX, without the vote buttons; the drawer leads down to its notes", async ({
+test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({
   page,
   baseURL,
 }) => {
@@ -2874,8 +2871,6 @@ test("a copied formula pastes as TeX, without the vote buttons; the drawer leads
   await page.goto("/classical-stable/t/toda_stable_stems/");
   const copied = await page.evaluate(() => {
     const row = document.getElementById("cell-_.3");
-    const votes = row.querySelector(".votes");
-    if (votes) votes.textContent = "✓ confirm 0 ⚑ doubt 0";
     const range = document.createRange();
     range.selectNode(row);
     getSelection().removeAllRanges();
@@ -2885,7 +2880,6 @@ test("a copied formula pastes as TeX, without the vote buttons; the drawer leads
     return dt.getData("text/plain");
   });
   expect(copied).toContain("$\\mathbb{Z}/24$");
-  expect(copied).not.toContain("confirm");
   await page.goto("/classical-stable/#cell=_.3");
   const d = page.locator("#drawer");
   const jump = d.locator("dd a", { hasText: /notes? below ↓$/ });

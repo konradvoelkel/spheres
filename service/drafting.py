@@ -163,6 +163,11 @@ def submission_message(s: dict[str, Any]) -> str:
         v = s.get(k)
         if v:
             lines.append(f"<{k}>{v}</{k}>")
+    if s.get("about") == "mistake":
+        lines.append(
+            "The reader reports a mistake in the atlas. Check the item against the sources it cites, and against the "
+            "submission's reference if there is one; propose a correction only if the sources support it."
+        )
     if s.get("item"):
         lines.append(
             f"The submitter started from the item `{s['item']}` (see the dataset); they may want to amend it "

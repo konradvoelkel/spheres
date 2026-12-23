@@ -4,9 +4,8 @@
 import { linkSections } from "./cell-links.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { coefView, coefWords, groupHtml, tensorWords } from "./coef.js";
-import { button, copyText, el, esc, idx, typeset } from "./dom.js";
+import { button, copyText, el, esc, idx, typeset, WRITE } from "./dom.js";
 import { boundsLine, parseState } from "./grid-core.js";
-import { WRITE } from "./votes.js";
 import { derivedWords, hypWords, ORIGIN, STATUS_LABEL, statusWords, valueMark } from "./words.js";
 
 const titleOf = (D, id) => D.items[id]?.title || id;
@@ -293,15 +292,15 @@ function otherValue(D, shown, x, first) {
   );
 }
 
-/** "Add information" for this cell, and the votes on the value's item. */
+/** "Add information" and "Report a mistake" for this cell. */
 function actions({ D, st }, c, v) {
   const q = new URLSearchParams();
   const about = { atlas: D.atlas, target: idx(c.t), source: idx(c.s), base: st.base, item: v?.i };
   for (const [k, x] of Object.entries(about)) if (x) q.set(k, x);
-  const p = el("p", "actions", el("a", { href: `/contribute/?${q}`, className: "button" }, "Add information"));
-  if (v && v.o !== "transport" && !v.o.startsWith("rule"))
-    p.append(" ", el("span", { className: "votes", "data-vote-key": v.o === "table" ? `${v.i}#${c.id}` : v.i }));
-  return p;
+  const link = (text, className) => el("a", { href: `/contribute/?${q}`, className }, text);
+  const add = link("Add information", "button");
+  q.set("about", "mistake");
+  return el("p", "actions", add, " ", link("Report a mistake"));
 }
 
 const template = (id) => document.getElementById(id);

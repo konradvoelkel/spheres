@@ -42,7 +42,6 @@ export const SECTIONS = [
   "about",
   "news",
   "submissions",
-  "votes",
 ];
 
 const TYPES = {

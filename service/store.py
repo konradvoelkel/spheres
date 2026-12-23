@@ -1,15 +1,14 @@
 """SQLite state shared by the web, moderation and publisher processes (SPEC §14.5): `Store` (spheres.db:
-submissions, votes) and `Ledger` (ledger.db: the cost of Claude calls, also booked by the leads pipeline).
+submissions) and `Ledger` (ledger.db: the cost of Claude calls, also booked by the leads pipeline).
 
 Nothing personal is stored beyond what a submitter types in on purpose (name, e-mail: optional,
-never public, never sent to the Claude API). Votes keep only a hash of the browser's random token.
+never public, never sent to the Claude API).
 IP addresses are never written; the rate limiter keeps them in memory for an hour.
 """
 
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import json
 import sqlite3
 import threading
@@ -28,15 +27,6 @@ CREATE TABLE IF NOT EXISTS submissions (
   decided_at TEXT, reason TEXT,
   draft TEXT, draft_meta TEXT, draft_state TEXT,
   final_yaml TEXT, applied TEXT, commit_sha TEXT, error TEXT
-);
-CREATE TABLE IF NOT EXISTS votes (
-  key TEXT NOT NULL, token TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('confirm','doubt')),
-  reason TEXT, created TEXT NOT NULL, updated TEXT NOT NULL,
-  resolved_at TEXT, resolution TEXT,
-  reason_public INTEGER NOT NULL DEFAULT 0,
-  shown INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (key, token)
 );
 """
 
@@ -71,7 +61,6 @@ LEDGER_COLUMNS = (
 
 # Columns added after the first version: a state directory from before gets them on start.
 MIGRATIONS = (
-    ("votes", "reason_public", "INTEGER NOT NULL DEFAULT 0"),
     ("submissions", "read_note", "TEXT"),
     (
         "submissions",
@@ -79,13 +68,7 @@ MIGRATIONS = (
         "INTEGER",
     ),  # consent version; 2 = at least 18 + CC0 (web.py CONSENT)
     ("submissions", "licence", "TEXT"),  # of what the sender wrote: CC0-1.0
-    (
-        "votes",
-        "reason_licence",
-        "TEXT",
-    ),  # of the doubt's reason: CC0-1.0 when there is one
-    # a doubt counts and is listed in public only once a moderator has shown it (Konrad, 2026-12-06)
-    ("votes", "shown", "INTEGER NOT NULL DEFAULT 0"),
+    ("submissions", "about", "TEXT"),  # "mistake": sent with "Report a mistake"
 )
 
 PUBLIC_PENDING = (
@@ -97,6 +80,7 @@ PUBLIC_PENDING = (
     "source",
     "base",
     "item",
+    "about",
     "reference",
     "ref_id",
 )
@@ -122,10 +106,6 @@ def today() -> str:
     return dt.datetime.now(dt.UTC).date().isoformat()
 
 
-def token_hash(token: str) -> str:
-    return hashlib.sha256(token.encode("ascii")).hexdigest()
-
-
 class Store:
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
@@ -137,6 +117,9 @@ class Store:
                     r["name"] for r in c.execute(f"PRAGMA table_info({table})")
                 }:
                     c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+            # The votes ended (Konrad, 2026-12-23), and what was stored for them goes, as the privacy page says.
+            c.execute("PRAGMA secure_delete = ON")
+            c.execute("DROP TABLE IF EXISTS votes")
 
     def connect(self) -> sqlite3.Connection:
         return _connect(self.path)
@@ -242,111 +225,6 @@ class Store:
                 "SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1"
             ).fetchone()
             return dict(r) if r else None
-
-    # ---- votes -----------------------------------------------------------------------
-    def vote(
-        self,
-        key: str,
-        token: str,
-        kind: str | None,
-        reason: str | None,
-        reason_licence: str | None = None,
-    ) -> dict[str, Any]:
-        """kind None withdraws this browser's vote. One vote per browser and statement."""
-        th = token_hash(token)
-        with self.lock, self.connect() as c:
-            if kind is None:
-                c.execute(
-                    "DELETE FROM votes WHERE key = ? AND token = ?", (key, th)
-                )
-            else:
-                t = now()
-                c.execute(
-                    """INSERT INTO votes (key, token, kind, reason, reason_licence, created, updated) VALUES (?,?,?,?,?,?,?)
-                             ON CONFLICT(key, token) DO UPDATE SET kind = excluded.kind, reason = excluded.reason,
-                             reason_licence = excluded.reason_licence,
-                             updated = excluded.updated, resolved_at = NULL, resolution = NULL,
-                             reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END,
-                             shown = CASE WHEN votes.kind = excluded.kind AND votes.reason IS excluded.reason
-                                          THEN votes.shown ELSE 0 END""",
-                    (
-                        key,
-                        th,
-                        kind,
-                        reason if kind == "doubt" else None,
-                        reason_licence if kind == "doubt" and reason else None,
-                        t,
-                        t,
-                    ),
-                )
-        return self.counts([key])[key]
-
-    def counts(self, keys: list[str]) -> dict[str, dict[str, Any]]:
-        out = {k: {"confirm": 0, "doubt": 0, "doubt_resolved": 0} for k in keys}
-        if not keys:
-            return out
-        with self.connect() as c:
-            q = f"SELECT key, kind, resolved_at IS NOT NULL AS res, COUNT(*) AS n FROM votes WHERE key IN ({','.join('?' * len(keys))}) AND (kind = 'confirm' OR shown = 1) GROUP BY key, kind, res"
-            for r in c.execute(q, keys):
-                if r["kind"] == "confirm":
-                    out[r["key"]]["confirm"] += r["n"]
-                elif r["res"]:
-                    out[r["key"]]["doubt_resolved"] += r["n"]
-                else:
-                    out[r["key"]]["doubt"] += r["n"]
-        return out
-
-    def vote_list(
-        self, kind: str, moderation: bool = False
-    ) -> list[dict[str, Any]]:
-        """Public lists: no token, ever; a doubt only once a moderator has shown it, and its reason
-        only once a moderator has published it (it is free text from anyone; hAInrich2 D4/D6).
-        Confirmations need no moderation. The moderation view gets every doubt, its reason and the
-        row id to show, discard or publish by."""
-        shown = "" if moderation or kind == "confirm" else " AND shown = 1"
-        with self.connect() as c:
-            rows = c.execute(
-                "SELECT rowid AS id, key, kind, reason, reason_public, shown, created, updated, resolved_at, resolution "
-                f"FROM votes WHERE kind = ?{shown} ORDER BY resolved_at IS NOT NULL, updated DESC",
-                (kind,),
-            ).fetchall()
-        out = [dict(r) for r in rows]
-        if not moderation:
-            for r in out:
-                if not r.pop("reason_public"):
-                    r["reason"] = None
-                del r["id"], r["shown"]
-        return out
-
-    def show_doubt(self, vote_id: int) -> None:
-        with self.connect() as c:
-            c.execute(
-                "UPDATE votes SET shown = 1 WHERE rowid = ? AND kind = 'doubt'",
-                (vote_id,),
-            )
-
-    def discard_doubt(self, vote_id: int) -> None:
-        """Spam or abuse: the doubt goes, and its browser may cast a new one."""
-        with self.connect() as c:
-            c.execute(
-                "DELETE FROM votes WHERE rowid = ? AND kind = 'doubt'",
-                (vote_id,),
-            )
-
-    def set_reason_public(self, vote_id: int, public: bool) -> None:
-        with self.connect() as c:
-            c.execute(
-                "UPDATE votes SET reason_public = ? WHERE rowid = ?",
-                (1 if public else 0, vote_id),
-            )
-
-    def resolve_doubts(self, key: str, resolution: str) -> int:
-        with self.connect() as c:
-            cur = c.execute(
-                "UPDATE votes SET resolved_at = ?, resolution = ? WHERE key = ? AND kind = 'doubt' AND resolved_at IS NULL",
-                (now(), resolution, key),
-            )
-            return cur.rowcount
 
 
 def _connect(path: Path) -> sqlite3.Connection:

@@ -1,6 +1,9 @@
 // Small helpers for building the page in the browser. No markup goes through el(): its children are text or nodes.
 // typeset() takes HTML, and only the formulas typeset by our own build (the grid's data module), never user input.
 
+// Built with SPHERES_WRITE=0, the server has no /api and its CSP forbids fetch: no "Add information".
+export const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
+
 /** An element with `props` (a class name, or an object of properties and aria-/data- attributes; null is left out)
  *  and its children (null is left out). */
 export function el(tag, props, ...children) {

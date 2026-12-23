@@ -1,4 +1,4 @@
-// /contribute/, /submissions/ and /votes/ (SPEC §14).
+// /contribute/ and /submissions/ (SPEC §14); the addresses of the former votes forward.
 import { esc } from "../../lib/md.mjs";
 import { REPO, WRITE } from "../config.mjs";
 import { B, EFFORTS, ERRATA, PROBLEMS, READING_LIST, V } from "../bundle.mjs";
@@ -10,12 +10,6 @@ import { UNSEEN } from "../sources.mjs";
 import { allItems } from "../templates.mjs";
 import { page } from "../frame.mjs";
 
-const VOTE_HELP = {
-  confirm: "I, as an expert, confirm that this is true, or stated so in the cited literature.",
-  doubt:
-    "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not " +
-    "transcribed correctly.",
-};
 // What the list pages need to name and link items; read by app.js. No user input in here.
 const lookupOf = (more = []) =>
   `<script type="application/json" id="lookup">${JSON.stringify({
@@ -47,7 +41,7 @@ const atlasOptions = B.atlases
 const sel = (name, opts, first) =>
   `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
 const SOON =
-  '<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a ' +
+  '<p class="lede">Suggestions open soon. Until then, please write to the address in the <a ' +
   'href="/impressum/">Impressum</a>.</p>';
 // `tail` stays with the write path off too (the pull-request path on /contribute/)
 const writePage = (path, o) =>
@@ -137,7 +131,10 @@ writePage("/contribute/", {
     '<p class="lede">Suggest a value, a correction or a source. A literature reference and a few words on what is ' +
     "in it are enough; a moderator reads the source and turns it into an entry, or amends an existing one.</p>\n" +
     '<p id="started-from" class="legend" hidden></p>\n' +
+    '<p id="to-mistake" class="legend">Something in the atlas is wrong? <a href="/contribute/?about=mistake">Report a ' +
+    "mistake</a>.</p>\n" +
     '<form id="contribute" class="contribute" method="post" action="/api/submit">\n' +
+    '<input type="hidden" name="about" value="">' +
     "<fieldset><legend>Where in the atlases</legend>\n" +
     '<p class="legend">Prefilled from where you came from. Change anything: another atlas, the unstable instead of ' +
     "the stable group, another cell.</p>\n" +
@@ -160,7 +157,7 @@ writePage("/contribute/", {
     '<label for="f-item">Existing result to amend (its id, if any)</label>' +
     '<input id="f-item" name="item" maxlength="80" autocapitalize="none" spellcheck="false">\n' +
     "</fieldset>\n" +
-    "<fieldset><legend>The source (required)</legend>\n" +
+    '<fieldset><legend id="source-legend">The source (required)</legend>\n' +
     '<label for="f-reference">Literature reference</label>' +
     '<textarea id="f-reference" name="reference" required maxlength="2000" rows="3" placeholder="Authors, title, ' +
     'journal and year, or an arXiv id"></textarea>\n' +
@@ -169,7 +166,7 @@ writePage("/contribute/", {
     '<label for="f-locator">Where in the source (optional)</label>' +
     '<input id="f-locator" name="locator" maxlength="300" placeholder="Theorem 4.2, Table 3, p. 17">\n' +
     "</fieldset>\n" +
-    "<fieldset><legend>What it says (required)</legend>\n" +
+    '<fieldset><legend id="says-legend">What it says (required)</legend>\n' +
     '<label for="f-description">Description, in plain words; rough is fine</label>' +
     '<textarea id="f-description" name="description" required maxlength="6000" rows="6" placeholder="What does the ' +
     'source prove or conjecture, and how does it relate to the atlas?"></textarea>\n' +
@@ -201,13 +198,12 @@ writePage("/contribute/", {
     "old. I dedicate what I write here (description, value, locator) to the public domain under <a " +
     `href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so that it can enter the atlas's ` +
     'dataset (CC BY 4.0). I agree that it is stored for moderation as the <a href="/privacy/">privacy notice</a> ' +
-    "describes: the reference and the cell are listed publicly at once, the description and value once a moderator " +
+    "describes: the reference, the cell and whether you report a mistake are listed publicly at once, the description and value once a moderator " +
     "has decided.</label></p>\n" +
     '<p><button type="submit">Submit for moderation</button></p>\n' +
     "</form>\n" +
     '<p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, ' +
-    "accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and " +
-    `doubt buttons on its page.</p>${lookup}`,
+    `accepted or rejected.</p>${lookup}`,
   tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE + READING,
 });
 writePage("/submissions/", {
@@ -218,37 +214,22 @@ writePage("/submissions/", {
   description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
   body:
     "<h1>Submissions</h1>\n" +
-    '<p class="lede">Everything readers have suggested, newest first. Pending submissions show their reference and ' +
+    '<p class="lede">Everything readers have suggested or reported, newest first. Pending submissions show their reference and ' +
     "cell; the description and value appear once a moderator has decided. Accepted submissions link to what they " +
     "became.</p>\n" +
     '<p><a class="button" href="/contribute/">Add information</a></p>\n' +
     '<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ' +
     `JavaScript.</p></div>${lookupAll}`,
 });
-for (const [kind, title, other] of [
-  ["confirm", "Confirmations", ["doubts", "Doubts"]],
-  ["doubt", "Doubts", ["confirmations", "Confirmations"]],
-]) {
-  writePage(`/votes/${kind === "confirm" ? "confirmations" : "doubts"}/`, {
-    title: `Expert votes: ${title.toLowerCase()}`,
-    script: true,
-    noindex: true,
-    description: `${title} by experts of statements in the Atlas of Spheres.`,
+// The votes ended on 2026-12-23 (SPEC §14.3).
+for (const path of ["/votes/doubts/", "/votes/confirmations/"])
+  page(path, {
+    title: "The votes have ended",
+    description: "This page has moved to /contribute/.",
+    canonical: "/contribute/",
+    noindex: "follow",
     body:
-      `<h1>Expert votes: ${title.toLowerCase()}</h1>\n` +
-      '<p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “' +
-      `${esc(VOTE_HELP.confirm)}” <strong>⚑ doubt</strong>: “${esc(VOTE_HELP.doubt)}”</p>\n` +
-      "<p>" +
-      (kind === "doubt"
-        ? "Doubts are the list of what to investigate. A reason given with a doubt appears here once a moderator " +
-          "has read it; reasons are in the public domain (CC0 1.0). Once a doubt is cleared (the entry corrected, " +
-          "or the source re-read and confirmed), a moderator marks it resolved with a comment; it then moves to " +
-          "the end of this list."
-        : "Confirmations are counts, not proofs.") +
-      " Votes are anonymous: the server keeps one vote per browser and statement, a hash of a random number your " +
-      `browser made up, and no names. They sort, they do not prove. See also: <a href="/votes/${other[0]}/">` +
-      `${other[1].toLowerCase()}</a>.</p>\n` +
-      `<div id="votelist" data-kind="${kind}"><p class="legend">The list is loaded from the server and needs ` +
-      `JavaScript.</p></div>${lookup}`,
+      "<h1>The votes have ended</h1><p>If something in the atlas is wrong, " +
+      '<a href="/contribute/?about=mistake">report the mistake</a>.</p>' +
+      '<template id="moved" data-page="/contribute/?about=mistake"></template>',
   });
-}

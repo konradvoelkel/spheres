@@ -88,8 +88,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ## M12 — Submissions
 
-- [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
-  and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then the Playwright smoke
+- [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (submit,
+  `/mod` login, a test submission and a report of a mistake rejected), then the Playwright smoke
   against the live origin (no real test draft: Konrad, 2026-12-21, no longer needed). Konrad, later (2026-12-21): review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
 - [ ] The privacy page (`web/content/privacy.md`) could be revised: 38 suggestions from a comparison with the code

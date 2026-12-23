@@ -198,7 +198,7 @@ for (const [slug, title, desc] of [
     "Privacy",
     WRITE
       ? "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs; what " +
-        "suggestions and expert votes store, and for how long."
+        "suggestions store, and for how long."
       : "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs.",
   ],
 ]) {
