@@ -56,14 +56,9 @@ const textVars = {
   lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
   // over the same collections as counts.by_verification (map rules and exact sequences included)
-  checked_by_claude: [
-    ...B.entries,
-    ...B.families,
-    ...B.rules,
-    ...B.tables,
-    ...B.map_rules,
-    ...B.sequences,
-  ].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
+  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules, ...B.sequences].filter(
+    (it) => it.verification?.level === "citation_checked" && byModel(it.verification),
+  ).length,
   // the top rung: items whose Lean statements are all proved (leanProved)
   lean_proved: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => leanProved(it.id))
     .length,
@@ -212,7 +207,7 @@ for (const [slug, title, desc] of [
     title,
     description: desc,
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
-    narrow: true,
+    ...(["about", "conventions"].includes(slug) ? { sided: true, text: true } : { narrow: true }),
     script: slug === "about",
   });
 }

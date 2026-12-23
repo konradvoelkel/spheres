@@ -2,6 +2,7 @@
 // computational tools of others.
 import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
+import { plural } from "../text.mjs";
 import { curves } from "../../lib/curves.mjs";
 import { LARGE, NOVIKOV_TIMING, ODD, TIMING } from "../ext.mjs";
 import { effortsChecked, effortTable, TOOL_GROUPS, TOOLS } from "../efforts.mjs";
@@ -334,13 +335,16 @@ page("/tools/others/", {
   description:
     "Programs of others for homotopy groups of spheres: minimal resolutions, Ext, Adams differentials, effective homology. " +
     "What each computes, and how far.",
+  sub: subnav("Sections of this page", [
+    ["Task", TOOL_GROUPS.map((g) => [`#${g.id}`, esc(g.title), plural(g.tools.length, "program")])],
+  ]),
+  sided: true,
   body:
     '<h1>Other computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: ' +
     "minimal resolutions and Ext groups, Adams differentials, effective homology.</p>\n" +
     "<p>What these programs reached, where to find them, and which items of the atlas they bear on, ordered by task; a program that does several " +
     "things stands under its main one. No group in the atlas rests on a computation " +
     'that is not published. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
-    `<ul>${TOOL_GROUPS.map((g) => `<li><a href="#${g.id}">${esc(g.title)}</a> (${g.tools.length})</li>`).join("")}</ul>\n` +
     TOOL_GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2>\n${effortTable(g.tools, true, false)}\n`).join("") +
     effortsChecked(TOOLS),
 });

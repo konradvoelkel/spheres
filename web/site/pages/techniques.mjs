@@ -58,6 +58,7 @@ page("/techniques/", {
   description:
     `How the values of the atlases were found, grouped by category: ${V.techniques.length} techniques, each with ` +
     "the results that use it.",
+  sided: true,
   body:
     '<h1>Techniques</h1><p class="lede">Select techniques in an explorer to highlight the cells that use them.</p>' +
     V.technique_categories

@@ -42,6 +42,7 @@ const TABLES_SUB = subnav("Atlases on this page", [
 page("/tables/", {
   title: "Source tables",
   sub: TABLES_SUB,
+  sided: true,
   description:
     `The ${B.tables.length} published tables the atlases take values from, by atlas: original source, the copy ` +
     "read, range and verification.",

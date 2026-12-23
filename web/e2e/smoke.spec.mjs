@@ -1370,7 +1370,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   expect(w.errors).toEqual([]);
 });
 
-test("subnavigation on /open/, /lean/, /lean/elsewhere/, /notes/, /corrections/; wild guesses beside the open cells", async ({
+test("the sections beside thirteen pages; wild guesses beside the open cells", async ({
   browser,
   baseURL,
 }) => {
@@ -1378,10 +1378,24 @@ test("subnavigation on /open/, /lean/, /lean/elsewhere/, /notes/, /corrections/;
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const w = watch(page, baseURL);
-  for (const path of ["/open/", "/lean/", "/lean/elsewhere/", "/notes/", "/corrections/", "/maps/"]) {
+  for (const path of [
+    "/open/",
+    "/open/groups/",
+    "/lean/",
+    "/lean/definitions/",
+    "/lean/elsewhere/",
+    "/notes/",
+    "/techniques/",
+    "/corrections/",
+    "/maps/",
+    "/tables/",
+    "/tools/others/",
+    "/about/",
+    "/conventions/",
+  ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
-    const sn = page.locator("main > nav.lcars.subnav");
+    const sn = page.locator("main.sided > nav.lcars.side"); // the sections; a row of other pages may stand above
     await expect(sn).toBeVisible();
     await expect(page.locator("main > :first-child")).toHaveClass(/subnav/); // right below the main menu
     const hrefs = await sn.locator("a.lc").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
@@ -1406,6 +1420,14 @@ test("subnavigation on /open/, /lean/, /lean/elsewhere/, /notes/, /corrections/;
     await page.emulateMedia({ colorScheme: "light" });
   }
   await page.setViewportSize({ width: 1280, height: 900 });
+  // Techniques stands under Notes (Konrad, 2026-12-23): no entry of the menu, a button on both pages, Notes marked on its subpages
+  await expect(page.locator('header.site nav a[href="/techniques/"]')).toHaveCount(0);
+  for (const path of ["/notes/", "/techniques/", "/techniques/toda_brackets/"]) {
+    await page.goto(path);
+    await expect(page.locator('header.site nav a[aria-current="page"]')).toHaveAttribute("href", "/notes/");
+    if (path !== "/techniques/toda_brackets/")
+      await expect(page.locator('main > nav.subnav:not(.side) a[href="/techniques/"]')).toBeVisible();
+  }
   await page.goto("/notes/");
   await expect(page.locator("nav.toc")).toHaveCount(0); // the old chapter list is gone
   // "Start here" (UX review 2026-12-07): the beginner notes in reading order, above the first chapter, each link landing
@@ -2516,7 +2538,7 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   await expect(page.locator("details.row[open]")).toHaveCount(0);
   // the list of sections stays beside the page and marks where one is
   await page.goto("/maps/#maps-realization");
-  const sub = page.locator("main.sided > nav.subnav");
+  const sub = page.locator("main.sided > nav.side");
   await expect(sub).toBeInViewport();
   await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
   await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#maps-realization");

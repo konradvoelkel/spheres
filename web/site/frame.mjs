@@ -20,7 +20,6 @@ const NAV = [
   ["/open/", "Open problems"],
   ["/lean/", "Lean"],
   ["/tools/", "Tools"],
-  ["/techniques/", "Techniques"],
   ["/notes/", "Notes"],
   ["/corrections/", "Corrections"],
   ["/refs/", "References"],
@@ -30,6 +29,14 @@ const NAV = [
 // Pages under an entry of the menu (Konrad, 2026-12-16; SPEC §13.32): a row of buttons names them on each of them, and the
 // menu marks the entry. The footer has only the version, the licences, Impressum and Privacy.
 const GROUPS = [
+  // Techniques under Notes (Konrad, 2026-12-23): why a group is what it is, and how such groups are computed
+  [
+    "Notes",
+    [
+      ["/notes/", "Notes"],
+      ["/techniques/", "Techniques"],
+    ],
+  ],
   [
     "Tools",
     [
@@ -101,8 +108,10 @@ const KATEX_PRELOAD = (body) =>
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
+ * text: a sided page of prose keeps the line length of a narrow one.
  * module: a script of its own beside app.js (progress.js).
- * sided: on a wide screen the subnavigation stands beside the page and stays in view.
+ * sided: on a wide screen the subnavigation stands beside the page and stays in view; without `sub` it lists the page's
+ *   <h2>, each of which gets an id if it has none. `above`: a row that stays on top (links that are no sections).
  */
 /**
  * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
@@ -191,6 +200,7 @@ export function page(
     description,
     body,
     narrow = false,
+    text = false,
     script = false,
     module = null,
     canonical = path,
@@ -198,6 +208,7 @@ export function page(
     ld = null,
     sub = "",
     sided = false,
+    above = "",
     lastmod = null,
   },
 ) {
@@ -205,11 +216,17 @@ export function page(
   const group = groupOf(path);
   const top = path.split("/")[1];
   const atlas = atlasesByPath[top]?.id;
-  const nav = markScripts(group ? groupNav(path, group, sub) : sub);
+  // sided: the page's own sections go beside it, other pages (and `above`) stay in the row on top (SPEC §13.31)
+  if (sided && !sub) [body, sub] = sectionNav(title, body);
+  const row = sided ? above : sub;
+  const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
+  const nav = markScripts((group ? groupNav(path, group, row) : row) + side);
   // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
   const content = fitTables(markScripts(body), narrow ? 45 : 69);
   const main = nav + content + sprite(nav + content);
-  const current = group ? group[1][0][0] : path === "/" || atlas ? "/" : `/${top}/`;
+  // a page below a member of a group (/techniques/<id>/) marks the group's entry too
+  const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];
+  const current = head0 ?? (path === "/" || atlas ? "/" : `/${top}/`);
   const name = descText(title);
   const meta = {
     // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
@@ -225,7 +242,7 @@ export function page(
   pageMeta.set(path, meta);
   const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));
   const kind = narrow ? "narrow" : sided ? "sided" : "";
-  const width = kind && ` class="${kind}"`;
+  const width = kind && ` class="${kind}${text ? " text" : ""}"`;
   const backdrop = BACKDROPS[path]
     ? `<div class="${["backdrop", BACKDROPS[path], kind].filter(Boolean).join(" ")}" aria-hidden="true"></div>\n`
     : "";
@@ -244,6 +261,30 @@ export function page(
       (module ? `<script type="module" src="/assets/${module}"></script>\n` : "") +
       '<script type="module" src="/assets/download.js"></script>\n</body>\n</html>\n',
   );
+}
+
+/** The list of the sections of a page from its <h2>: [the body, each heading with an id, the subnavigation]. */
+function sectionNav(title, body) {
+  const seen = new Set();
+  const links = [];
+  const out = body.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, html) => {
+    const label = html.replace(/<\/?a\b[^>]*>/g, "");
+    let id = /\bid="([^"]+)"/.exec(attrs)?.[1];
+    const given = Boolean(id);
+    if (!given) {
+      const words = label.replace(/<annotation[\s\S]*?<\/annotation>|<[^>]+>|&[^;]+;/g, "");
+      id = words
+        .normalize("NFKD")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+    if (!id || seen.has(id)) throw new Error(`the section “${label}” of “${title}” has no id of its own: ${id}`);
+    seen.add(id);
+    links.push([`#${id}`, label]);
+    return given ? m : `<h2${attrs} id="${id}">${html}</h2>`;
+  });
+  return [out, subnav("Sections of this page", [["Page", links]])];
 }
 
 /** The row of the pages of a group, before the page's own subnavigation `sub` or inside it. */

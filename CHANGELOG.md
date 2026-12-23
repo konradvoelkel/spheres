@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [Techniques](https://spheres.konradvoelkel.com/techniques/) stands under Notes in the menu, at its old address. Ten more pages, among them
+  [Conventions](https://spheres.konradvoelkel.com/conventions/) and [Open problems](https://spheres.konradvoelkel.com/open/), list their sections beside the text (`SPEC.md` §13.31).
 - Ten pages have a faint drawing beside their heading, one motif for each area of the site: the Adams chart on [`/ext/`](https://spheres.konradvoelkel.com/ext/), the sphere in 48
   triangles on [`/lean/`](https://spheres.konradvoelkel.com/lean/), every source as a book on a shelf on [`/refs/`](https://spheres.konradvoelkel.com/refs/), and so on. All are computed at
   the build; [Conventions](https://spheres.konradvoelkel.com/conventions/#the-drawings-beside-the-headings) says what each shows.

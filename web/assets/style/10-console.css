@@ -54,11 +54,11 @@ nav.lcars .lc {
   border: 1px solid color-mix(in oklab, var(--c, var(--brand)) 40%, transparent);
   transition: background 0.12s;
 }
-nav.lcars .lc span {
+nav.lcars .lc > span {
   display: block;
   white-space: nowrap;
 }
-nav.lcars .lc span + span {
+nav.lcars .lc > span + span {
   font-size: 0.78em;
   color: var(--muted);
 }

@@ -284,6 +284,7 @@ page("/lean/", {
     "Every statement of the atlases as Lean 4, on definitions built on mathlib and TauCeti: what is proved, what " +
     "is stated, and what is skipped and why.",
   sub: LEAN_SUB,
+  sided: true,
   body:
     "<h1>Lean 4 formalization of homotopy groups of spheres: roadmap</h1>" +
     '<p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the ' +
@@ -443,6 +444,7 @@ page(LEAN_PAGES.definitions, {
   title: "Lean: what the names mean",
   description:
     "The notions the Lean statements of the Atlas of Spheres use beyond mathlib and TauCeti, the versions, and how the files are checked.",
+  sided: true,
   body:
     `<h1>Lean: what the names mean</h1>${back}\n` +
     `${glossaryHtml()}\n` +

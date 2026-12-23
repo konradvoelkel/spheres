@@ -75,7 +75,7 @@ addEventListener("afterprint", () => {
 });
 
 // Beside such a page the section in view is marked in the list of sections.
-const spots = [...document.querySelectorAll('main.sided > nav.subnav a[href^="#"]')]
+const spots = [...document.querySelectorAll('main.sided > nav.side a[href^="#"]')]
   .map((a) => [a, document.getElementById(a.hash.slice(1))])
   .filter(([, t]) => t);
 if (spots.length) {

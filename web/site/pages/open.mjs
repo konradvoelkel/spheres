@@ -142,6 +142,8 @@ const OPEN_SUB = subnav("Sections of this page", [
       ["#open-cells", "Open cells", "by atlas, with guesses"],
     ],
   ],
+]);
+const OPEN_ATLASES = subnav("Open cells on this page, by atlas", [
   [
     "Atlas",
     openAtlases.map((aid) => {
@@ -154,6 +156,8 @@ page("/open/", {
   title: "Open problems",
   description: "What is still unsolved about homotopy groups of spheres, and what is left of each problem; conjectures and open cells across the atlases.",
   sub: OPEN_SUB,
+  sided: true,
+  above: OPEN_ATLASES,
   body:
     '<h1>Open problems</h1><p class="lede">Problems of the field and what is left of each, conjectures, conditional ' +
     "results. The groups the atlases do not determine have <a href=\"#undetermined\">pages of their own</a>. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
@@ -212,6 +216,7 @@ page(GROUPS_PATH, {
       }),
     ],
   ]),
+  sided: true,
   ld: breadcrumbs([
     ["Open problems", "/open/"],
     ["Groups not determined", null],

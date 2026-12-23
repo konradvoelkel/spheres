@@ -67,6 +67,7 @@ page("/notes/", {
     "also appears in the drawer of the cells it is about. Each chapter runs from the oldest discovery to the " +
     "newest; the year beside a title is that of the discovery, or of the oldest original source cited. Written by " +
     "Claude from the cited passages.</p>" +
+    '<p>How such groups are computed is on the page <a href="/techniques/">Techniques</a>.</p>' +
     startHere() +
     essays() +
     Object.entries(NOTE_KIND)
@@ -117,7 +118,15 @@ for (const [k, [label]] of Object.entries(NOTE_KIND)) {
       title,
       description,
       narrow: true,
-      ld: pageGraph({ path, title, description, trail: [["Notes", "/notes/"], [title, null]] }),
+      ld: pageGraph({
+        path,
+        title,
+        description,
+        trail: [
+          ["Notes", "/notes/"],
+          [title, null],
+        ],
+      }),
       body:
         crumbsNav('<a href="/notes/">Notes</a>', `<a href="/notes/#notes-${k}">${label}</a>`, inline(n.title, n.id)) +
         `\n<h1>${inline(n.title, n.id)}${yearHtml(n)}</h1>\n<p>${inline(n.text, n.id)}</p>${essayLink(n.id)}` +

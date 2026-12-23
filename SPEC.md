@@ -2572,6 +2572,9 @@ pages are still long.
 - **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and
   marks the section one is in; narrower it is the row of buttons above the page, as before. `/refs/` has no sections and
   keeps its full width and its three orders.
+  Since 2026-12-23 (Konrad: "such a sidebar menu works better than a subheading menu sometimes", the atlases excepted) also on `/open/`, `/open/groups/`, `/lean/`, `/lean/definitions/`,
+  `/lean/elsewhere/`, `/tables/`, `/tools/others/`, `/techniques/`, `/about/` and `/conventions/`. The side has the page's own sections; links to other pages, and the atlas buttons of
+  `/open/`, stay in the row on top. Without a list of its own a sided page gets one from its `<h2>` (`sectionNav` in `web/site/frame.mjs`).
 - `/maps/` lists its map rules by map, no longer in one table. Since 2026-12-23 `/notes/` and `/maps/` have a page per item instead of folds (§13.50); on `/maps/`
   only the exact sequences fold.
 
@@ -2583,7 +2586,7 @@ Star Trek: no capitals beyond the small labels, no display font, no black ground
 - **Top.** The site's name on an elbow in the brand colour that turns into a bar; the bar ends in the colours of the three
   theories with a realization chain (decoration only). The menu stands above the bar, under 79rem below it; the current entry is
   a filled button.
-- **Menu and groups.** Eleven entries. *Source tables* stand under References; *Other tools* under Tools (2026-12-22); *Conventions*, *Data* and *What's new* under About;
+- **Menu and groups.** Eleven entries. *Techniques* stands under Notes (Konrad, 2026-12-23; its addresses stay); *Source tables* stand under References; *Other tools* under Tools (2026-12-22); *Conventions*, *Data* and *What's new* under About;
   *Submissions* and *Expert votes* under Contribute (with the write path on). Each page of a group begins with a row of buttons
   naming its sisters, the current one filled (`GROUPS` in `web/site/frame.mjs`), and the menu marks the group's entry.
 - **Foot.** The elbow turned over: version (to What's new), commit, licences, Impressum, Privacy, nothing else.

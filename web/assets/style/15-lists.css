@@ -49,7 +49,7 @@ nav.lcars.subnav .lc:active span + span {
     gap: 0.3em;
     align-items: baseline;
   }
-  nav.lcars.subnav .lc span + span {
+  nav.lcars.subnav .lc > span + span {
     font-size: 0.85em;
   }
 }
@@ -59,7 +59,7 @@ nav.lcars.subnav .lc:active span + span {
     max-width: 80rem;
     padding-left: 16rem;
   }
-  main.sided > nav.subnav {
+  main.sided > nav.side {
     float: left;
     position: sticky;
     top: 1rem;
@@ -71,42 +71,44 @@ nav.lcars.subnav .lc:active span + span {
     background: none;
     border: 0;
   }
-  main.sided > nav.subnav .lc-row {
+  main.sided > nav.side .lc-row {
     display: block;
   }
-  main.sided > nav.subnav .lc-cap {
+  main.sided > nav.side .lc-cap {
     display: block;
     text-align: left;
     padding: 0.5rem 0 0.25rem 0.7rem;
   }
-  main.sided > nav.subnav ul.lc-btns {
+  main.sided > nav.side ul.lc-btns {
     display: grid;
     gap: 3px;
   }
-  main.sided > nav.subnav .lc {
+  main.sided > nav.side .lc {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: baseline;
-    gap: 0.6rem;
+    gap: 0 0.6rem;
     border-radius: 0.2rem;
     border: 0;
     border-left: 0.5rem solid color-mix(in oklab, var(--brand) 45%, var(--bg));
     padding: 0.28rem 0.6rem;
   }
-  main.sided > nav.subnav .lc span {
+  main.sided > nav.side .lc > span {
     white-space: normal;
   }
-  main.sided > nav.subnav .lc span + span {
+  main.sided > nav.side .lc > span + span {
     white-space: nowrap;
+    margin-left: auto;
   }
-  main.sided > nav.subnav .lc[aria-current] {
+  main.sided > nav.side .lc[aria-current] {
     background: var(--brand);
     border-color: var(--brand);
     color: var(--bg);
     font-weight: 600;
   }
-  main.sided > nav.subnav .lc[aria-current] span + span {
+  main.sided > nav.side .lc[aria-current] span + span {
     color: inherit;
   }
 }
@@ -178,10 +180,17 @@ details.row > .in h5 {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.95rem;
 }
+/* Prose beside the list of sections: no line longer than on a narrow page. */
+main.sided.text > :is(p, ul, ol, dl, blockquote, details) {
+  max-width: 48rem;
+}
 /* A table beside the list of sections has less room, so its columns ask for less. */
 @media (min-width: 48.01rem) {
   main.sided .tablewrap {
     --cw-unit: 0.72rem;
+  }
+  main.sided .tablewrap th {
+    overflow-wrap: normal;
   }
 }
 /* The tables of /corrections/: no column is squeezed by a long formula beside it. */
