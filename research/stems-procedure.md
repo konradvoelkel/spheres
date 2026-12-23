@@ -1,0 +1,300 @@
+# From Ext to the stems: which arguments are rules, and one procedure for them
+
+> 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it.
+> **Proposed:** the procedure of §4 (proof trees in the ledger, contradictions reported), and the order of the next rules in §7. **Decided:** nothing yet; the question for Konrad is in §8. No value of the atlas
+> changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
+
+The question: `cmot` gives Ext over $\mathbb C$, `algnov` the Adams spectral sequence of $C\tau$. What people do after that looks like one trick after the other. Which of the tricks are instances of a rule that a
+program can apply to every class, in which order, and what is left for ideas?
+
+Short names: IWX = Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90*, arXiv 2001.04511v3; LWX = Lin–Wang–Xu, arXiv 2412.10879v2. Statements with a locator were read there.
+The *ledger* is the output of `scripts/complex_transport.py`: one verdict (permanent cycle, supports a $d_r$, open) for each class and τ-multiple.
+
+## 1. The answer in short
+
+- We count **11 kinds of argument** in IWX. Three are rules here already, one of them since this note; four are rules in part; four are not rules here (§2).
+- Our rules, blind, to stem 90: **438 of 461** published differentials with a named source (95 %), and **469 of 565** named permanent cycles (83 %; 436, or 77 %, before rule F). No contradiction.
+  Hidden extensions by 2, η and ν are the weak place: **32 of 135** to stem 80 (24 %).
+- Of the 23 missed differentials, 7 need a relation between Toda brackets, 4 a hidden extension in $C\tau$, 3 a product with a factor that is no permanent cycle; 2 are only "possible" in print too (§6).
+- The next rule by count: carry hidden extensions across τ. IWX give τ as the reason for 58 of their 179 extensions by 2, η, ν.
+- What stays a matter of ideas: which bracket to shuffle, which other spectrum to compare with, and the last few cases of each stem.
+
+## 2. Inventory
+
+Counted by reading the "proof" column of IWX's tables and, where it names a lemma, the lemma. The assignment is ours (list in the appendix); an argument that uses two methods is counted under the one that decides.
+*Differentials* are Tables 6 to 9 ($d_3$ and higher, 250 rows, 53 of which say "zero"), *extensions* Tables 15, 18, 21 (by 2, η, ν, 179 rows), *cycles* Table 5 (37 rows).
+
+| | Kind of argument | differentials | extensions | cycles | Here |
+|---|---|---|---|---|---|
+| 1 | Comparison with $C\tau$ | 80 | 68 | 3 | rule: B1, B2, T0–T3, M; for extensions `hidden_extensions.py` |
+| 2 | Linearity over τ | 30 | 58 | 1 | rule for differentials (tau, H); not yet for extensions |
+| 3 | $\langle\alpha,2,\theta_j\rangle$ | – | – | 18 | rule since this note: F |
+| 4 | Products (Leibniz), multiples of a known extension | 47 | 9 | 5 | in part: L, P, only factors that are permanent cycles, and F |
+| 5 | Comparison with tmf or mmf | 55 | 17 | – | in part: rule C, tmf classically; mmf over $\mathbb C$ not |
+| 6 | Counting, exactness, "the only possible source" | 3 | – | – | in part: D, K, E |
+| 7 | Moss's higher Leibniz rule for Massey products | 5 | – | – | in part: F, if one entry is $h_0,h_1,h_2$ |
+| 8 | Moss's convergence theorem | 8 | 2 | 8 | no |
+| 9 | Shuffles and other relations in homotopy | 15 | 18 | 2 | no |
+| 10 | Squaring operations (Bruner) | 1 | – | – | no |
+| 11 | Hidden extensions by τ, by the exact sequence of $C\tau$ (Tables 12 to 14) | – | (65 more, by τ) | – | no |
+| | cited from elsewhere, or left open | 6 | 7 | – | input |
+
+The $d_2$ (Table 4, 347 generators, 182 of them with a nonzero $d_2$) are a class of their own: IWX give $C\tau$ for 158. Classically all $d_2$ can be computed by machine (the secondary Steenrod algebra; from
+memory: Baues, Nassau, Chua). The miscellaneous extensions (Table 24, 25 rows): $C\tau$ 10, multiples 7, shuffles 3, tmf 2, cited 2, τ 1.
+
+### The statements, each with an example
+
+1. **$C\tau$.** $i:S\to C\tau$ and $p:C\tau\to S^{1,-1}$ commute with differentials, and the Adams spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence (Gheorghe–Wang–Xu). *Example:* $d_2(D_2')=\tau^2Mh_0^2g$,
+   Table 4. The harder form reads a hidden extension in $C\tau$: if $h_0^3x_{78,10}$ were permanent, its hidden ν extension in $C\tau$ would have to come from the sphere, and it cannot (Lemma 5.15).
+2. **τ.** $d_r(\tau x)=\tau d_r(x)$; if $\tau d_r(x)=0$, then $\tau x$ has a longer differential, and the cofibre of τ says which. *Example:* $d_2(e_0g)=h_1^2e_0^2$ gives $d_3(\tau e_0g)=c_0d_0^2$ (`tau-multiples.md` §1).
+3. **θ.** Because $d_2(h_6)=h_0h_5^2$, the class $h_6a$ with $h_0a=0$ detects $\langle\alpha,2,\theta_5\rangle$. *Example:* $h_1h_6$ detects $\langle\eta,2,\theta_5\rangle$. Generalized in §5.
+4. **Products.** $d_r(xy)=d_r(x)y+x\,d_r(y)$. *Example:* $d_0A'=0$ on $E_5$ and $d_5(A')=\tau Mh_1d_0$, so $\tau Mh_1d_0^2$ is hit before, by $d_4(\Delta h_0^2h_3g_2)$ (Lemma 5.44). The step backwards, from a
+   product to a factor, is as frequent as the step forwards.
+5. **tmf.** The unit $S\to\mathrm{tmf}$ (over $\mathbb C$: mmf) commutes with differentials. *Example:* $d_4(\Delta^2h_0g^2)=\tau\Delta h_1d_0^2e_0^2$, Table 7.
+6. **Counting.** A class that must be zero in homotopy is hit; if one source is left, that is the differential. It hardly ever stands alone: it is the last line of most proofs of the kinds 2, 5, 8 and 9.
+7. **Moss's higher Leibniz rule** (IWX Theorem 2.27): $a,b,c$ in $E_r$ with $ab=0=bc$, $d_r(b)a=0=d_r(b)c$. Then $d_r\langle a,b,c\rangle\subseteq\langle d_ra,b,c\rangle+\langle a,d_rb,c\rangle+\langle a,b,d_rc\rangle$, all
+   brackets on $E_r$. It says nothing about later pages (Remark 2.30). *Example:* $d_3(\Delta h_2^2h_6)=\tau h_1h_6d_0^2$ (Lemma 5.32).
+8. **Moss's convergence theorem** (IWX Theorem 2.16): $a,b,c$ permanent cycles that detect α, β, γ; $ab=0=bc$ on $E_r$; $\alpha\beta=0=\beta\gamma$; no crossing differentials for $ab$ and $bc$. Then $\langle a,b,c\rangle$
+   contains a permanent cycle that detects an element of $\langle\alpha,\beta,\gamma\rangle$. A *crossing differential* (Definition 2.14) is a longer one that hits the stem and weight of $ab$ just above it.
+9. **Shuffles** (IWX Theorem 2.34, after Toda): $\alpha\langle\beta,\gamma,\delta\rangle=\langle\alpha,\beta,\gamma\rangle\delta$ up to sign, and its relatives. *Example:* $\tau\Delta h_2^2d_0^2e_0$ detects
+   $\tau\langle\tau\eta\kappa\bar\kappa^2,\eta,\eta^2\eta_4\rangle=\langle\tau,\tau\eta\kappa\bar\kappa^2,\eta\rangle\eta^2\eta_4=0$, so it is hit, and one source is left: $d_4(\Delta^2h_1h_3g)$ (Lemma 5.45).
+10. **Squares.** Bruner's formula for the differentials on $\mathrm{Sq}^k(x)$ in terms of $d_r(x)$; IWX use it in Lemmas 5.5 and 5.16. We have not read his theorem at its source.
+11. **Exactness.** $\pi(S)\xrightarrow{\tau}\pi(S)\to\pi(C\tau)\to\pi(S)\xrightarrow{\tau}$ is exact (IWX Theorem 7.1). With $E_\infty$ of $S$ and $C\tau$ known, the classes left over at both ends pair off, and each pair is
+    a hidden τ extension.
+
+**LWX** have made four of these into two theorems about a map $f$ and a cofibre sequence, in which "no crossing" is a condition on finite data: the Generalized Leibniz Rule (Theorem 6.1: from $d_r(x)=x_\infty$,
+$f(x)=y$ in filtration $m$ and $f(x_\infty)=y_\infty$ in filtration $l$ follows $d_{r+l-m}(y)=y_\infty$, if the extensions and the differential have no crossing) and the Generalized Mahowald Trick (Theorem 6.12, the same for the
+three maps of a triangle). Example 6.8 shows that the rule is false without the condition. Their machine applies such rules to many spectra and maps at once and writes its proofs out. Near stem 126 it excludes 101 of 105 possible
+targets; the last ones are done by hand with the two theorems (§7 there). The companion paper on the machine, arXiv 2412.10876, was not at hand and has not been read for this note.
+
+**Our own work beyond 90** used the same kinds: the stems 91, 92, 93, 97, 109 and 110 come from the data of LWX, the number of cyclic summands from the cofibre of 2 (exactness, kind 11 with 2 instead of τ), one group from tmf
+(5), one $d_5$ from $C\tau$ (1). Reading the group off order and number of summands is a rule; it is not written as a program.
+
+## 3. The rules
+
+"Settles" counts all classes and τ-multiples to stem 112 where the rule speaks alone or first (22,844 in all, with rule F). "All" means that the program tries every class.
+
+| Rule | Input | Output | All? | What makes it wrong | State |
+|---|---|---|---|---|---|
+| B1, B2, T (cells of $C\tau$) | Ext, differentials of $C\tau$, maps $i$, $p$ | death with a page, or permanent | yes | a zero in the table that is only "unknown"; $\ker i$ | have it; B1 9,832 deaths, B2 and T 6,220 permanent cycles |
+| D, K (targets) | verdicts | targets are permanent; values excluded | yes | "not zero on $E_r$" needs all that *may* be hit | have it; D 3,456 |
+| L, P (products by permanent cycles) | products by 30 factors | both | yes, for the factors that are permanent | the value holds only up to shorter differentials | have it |
+| L with any factor, any two classes | full product table | both | yes | the same | not; the table exists for 30 factors only |
+| tau, H | verdicts, $C\tau$ | differentials of τ-multiples | yes | the target must be killed by τ in Ext, exactly | have it |
+| M (cofibres of 2, η, ν) | their Ext, differentials mod τ | $d_r$ on classes killed by $h$ | yes | the lift is known only up to a coset | have it |
+| **F** (pairing of the cofibres) | M's input, products | $d_r(ya)$, both factors arbitrary | yes, for 30 factors $y$ | §5 | **new** |
+| C (tmf) | published classical data | deaths | yes | it is not our computation | have it, classically |
+| mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | not; φ is missing |
+| E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
+| Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | not |
+| Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | not |
+| Moss convergence | Massey products, differentials | a class detects a bracket | yes for $h$'s, else too many triples | crossing; which α is meant | not; `cmot_products` has the Massey products |
+| Generalized Leibniz, Mahowald trick | Ext and differentials of several spectra, maps | differentials, extensions | yes, if the spectra are chosen | crossing | not; M and F are special cases without the condition |
+| Shuffles | a table of brackets with indeterminacy | relations | no: the search has no natural end | indeterminacy; choice of elements | not |
+| Squares | $\mathrm{Sq}^k$ on Ext | differentials | yes | the formula has cases | not; $\mathrm{Sq}^k$ on Ext is missing |
+
+**Cost.** The whole ledger takes about two and a half minutes on one core with rule F, everything read from tables. None of the rules marked "not" needs a longer resolution, except extensions beyond stem 83 (`algnov groups` with more than 64
+bits) and mmf beyond $t=140$.
+
+**One principle behind all of them.** A wrong step came nearly always from one of three confusions: *unknown* read as *zero*; *zero on $E_r$* read as *zero in Ext*; *an element* read as *its class*. So every table needs a sign for
+"unknown", every rule two spaces (what is proved to be hit, what may be hit), and every statement about homotopy must hold for all elements that the class detects.
+
+## 4. The procedure
+
+### Extend the ledger, not a new program
+
+A new design (one general engine for spectra, maps and extensions, as LWX have) would be cleaner, and it is the only way to the two generalized rules in full. But the ledger already is a set of facts that rules enlarge to a fixed
+point (`transport` in `cofibre_transport.py` repeats until nothing changes; a rule is an object with one method, `study`), it compares each new rule with about 9,800 known differentials, and rule F needed 220 lines and hardly any change of the
+engine. **We propose to extend it**, and to decide on a general engine only when extensions of several spectra are really needed. Three things are missing: premises, extensions as facts, and a report instead of a stop at a contradiction.
+
+### A fact
+
+One line of `facts.csv`:
+
+| Column | Content |
+|---|---|
+| `id` | number, in the order of proof |
+| `kind` | `zero_through` ($d_2,\dots,d_r$ vanish), `differential`, `dies`, `permanent`, `hit`, `extension`, `order` |
+| `spectrum`, `stem`, `filtration`, `weight`, `vector` | the class, as a sum in the basis of `cmot` |
+| `page`, `value`, `up_to` | the value, and the space up to which it is known |
+| `rule` | one name |
+| `premises` | the `id`s that were used, all smaller than its own |
+| `source` | `published` (with the key of the reference), `computed` (only our programs), `guess` |
+
+- **The proof tree** of a fact is what its premises reach. As a premise always has a smaller number, no argument can go in a circle.
+- **Three levels, kept apart.** The level of a fact is the weakest one among its leaves and rules; an unrefereed rule of ours counts as `computed`. A `guess` may be a premise only in a run of its own, whose output says so in every line.
+  This replaces the column `rests_on`, which today names every input of the ledger as soon as a rule reads other verdicts.
+- **How to get the premises cheaply.** The rules read verdicts through few doors (`Sphere.hidden`, `Products.cycles`, `targets`, `may_be_hit`). Let these doors note what is read while one class is studied. That gives a
+  tree that may be too large but never too small, without touching the rules. Later a rule can name its premises itself.
+- **Negative premises.** "No shorter differential hits this" is a statement about all sources in a degree. It must be a fact too (`zero_through` for each source), or the tree is not a proof.
+
+### The steps
+
+| | Step | Reads | Writes |
+|---|---|---|---|
+| 1 | Ext over $\mathbb C$, products, maps to $C\tau$; Ext of the cofibres of 2, η, ν | – | tables of `cmot`, format 2 |
+| 2 | Differentials of $C\tau$ and the three cofibres mod τ, and $\pi(C\tau)$ with 2, η, ν | 1 | tables of `algnov`, in the basis of 1 |
+| 3 | Turn the tables into facts; check ranges, weights, "unknown" | 1, 2 | `facts.csv`, all `computed` |
+| 4 | Fixed point of the cheap rules: B, T, D, K, L, tau, H | facts | more facts |
+| 5 | Fixed point with M, P, F; then 4 again | facts, products | more facts |
+| 6 | Extensions: through $C\tau$; exactness for τ; transfer across τ; rule E back into 4 | facts, $\pi(C\tau)$ | `extension` facts |
+| 7 | Compare, do not correct: every rule on what others have decided | facts | `contradictions.csv`: two facts, both trees |
+| 8 | The same from 4 on with published inputs (tmf, orders, brackets) | + published facts | a second file, `published` leaves marked |
+| 9 | Per stem: order, number of summands, group if forced | facts | `stems.csv` with ranges |
+| 10 | What is open: the pages and targets left, and which single fact would decide the most | facts | `open.csv`, the work list for people |
+| 11 | Blind test of the file of 7 and 8 against print, by name and by position | published charts | report; never an input |
+
+A contradiction does not stop step 7 and is not resolved by the program. Both facts and all that rests on them get the mark `disputed`, and a person looks at the smallest common part of the two trees. Until now the program stops at the first one.
+
+The order 4, 5, 6 is only for speed. All rules are monotone (more facts never take one back), so the fixed point does not depend on it; the blind test does not either.
+
+### What a Lean checker would need
+
+Not the search, only the tree. (a) A structure "multiplicative spectral sequence over $\mathbb F_2$ with a map to, and a boundary from, a second one", with the Leibniz rule and naturality as fields. (b) Each rule as a theorem about this structure;
+D, K, L, P, tau and the naturality rules B, T are short, M and F need the pairing of a second and third spectral sequence, H needs the synthetic argument of `tau-multiples.md` §1 and is the hard one. (c) The tables as hypotheses, or, for
+$t\le30$, as the theorems we have (`verified-programs.md`). (d) A checker that goes through the facts in order and does finite linear algebra over $\mathbb F_2$; its soundness is one theorem. The result would read: *if* the tables are right and the
+Adams spectral sequence has these properties, *then* this class is a permanent cycle. That the Adams spectral sequence of the sphere exists and converges would still be an assumption. The negative premises make up most of the size.
+
+## 5. Rule F: products in the cofibres of 2, η and ν
+
+*Ours, unrefereed.* Code: `scripts/duality_transport.py`; tests: `tests/test_duality_transport.py`.
+
+**Why this one.** Of the 129 named permanent cycles that the ledger did not reach or reached only up to a sum, about 50 are products $h_6a$. IWX prove them one by one with $\langle\alpha,2,\theta_5\rangle$, 18 of the 37 rows of their Table 5; rule P cannot
+see them, since $h_6$ supports a $d_2$. No other single missing rule covers so many, and the tables were there.
+
+**Setting.** $h\in\{h_0,h_1,h_2\}$ detects $f\in\{2,\eta,\nu\}$, $M$ is the cofibre of $f$, $j:S\to M$ the bottom cell, $q:M\to S^{|f|+1}$ the top cell. The dual of $M$ is a shift of $M$, and the dual of $j$ is $q$.
+
+**Statement.** Let $ha=0$ in Ext, $z\in\mathrm{Ext}(M)$ with $q(z)=a$, and $y$ any class of Ext.
+
+- **F1.** If $j(y)$ and $z$ survive to $E_r(M)$, then $ya$ survives to $E_r(S)$. If both are permanent cycles, so is $ya$.
+- **F2.** If moreover $d_r(j(y))=0$, and $d_r(a)=t$, where no differential shorter than $d_r$ hits the degree of $t$, then $d_r(ya)=yt$ on $E_r(S)$. In particular $d_r(ya)=0$ if $d_r(a)=0$, even where $d_r(z)\ne0$.
+
+**Proof.** The evaluation $M\wedge DM\to S$ induces a pairing of Adams spectral sequences $E_r(M)\otimes E_r(M)\to E_r(S)$, up to a shift of degrees, with $d_r\langle u,z\rangle=\langle d_ru,z\rangle+\langle u,d_rz\rangle$. On $E_2$ it is linear over
+Ext of the sphere, and $\langle j(y),w\rangle=y\,q(w)$, because $q$ is dual to $j$. So $\langle j(y),z\rangle=ya$, which gives F1. For F2 let $w\in\mathrm{Ext}(M)$ represent $d_r(z)$. Then $q(w)$ represents $d_r(a)$, and as nothing
+shorter hits its degree, $q(w)=t$ in Ext. Hence $d_r(ya)=\langle j(y),w\rangle=y\,q(w)=yt$. ∎
+
+There is **no condition on crossing differentials**; it is inside the assumption that $j(y)$ and $z$ survive.
+
+**Where $j(y)$ survives though $y$ does not.** $d_2(h_{j+1})=h_0h_j^2$ is zero in $\mathrm{Ext}(S/2)$. *If $2\theta_j=0$, then $j(h_{j+1})$ is a permanent cycle of $S/2$:* there is $x\in\pi(S/2)$ with $q(x)=\theta_j$. Its filtration is at most 2. It
+is not 2, for a class $z$ there would have $q(z)=h_j^2$, so $h_0h_j^2=0$ in Ext, which is false. In filtration at most 1 the only class of this stem is $j(h_{j+1})$. ∎
+
+With this F1 for $y=h_6$ says: $h_6a$ is a permanent cycle if $h_0a=0$ and *one lift* of $a$ to $S/2$ is permanent, that is, if one element α of order 2 is detected by $a$. That is what the bracket needs too.
+
+**How the program knows that $j(y)$ and $z$ survive.** Two modes, and the ledger names them differently.
+
+- `--duality own` (letter F): from the tables of $M/\tau$ alone, as in rule M: the reduction survives, and no class killed by the reduction could be the target.
+- `--duality orders` (letter O): besides, for $h_4,h_5,h_6$, the published $2\sigma^2=0$, $2\theta_4=0$, $2\theta_5=0$ (for the last IWX, proof of Lemma 7.24, cite Xu, *The strong Kervaire invariant problem in dimension 62*; the first follows from graded
+  commutativity, the second is classical, both from memory, and a source for the second over $\mathbb C$ is still to be looked up). Verdicts that use this name `orders` among the inputs. The program stops if a table denies one of the three.
+
+Here $y$ or $a$ is one of the 30 factors of the product table; $z$ is taken for every coset of lifts that is possible, and the shortest life counts.
+
+**Result**, classes and τ-multiples to stem 112:
+
+| Ledger | open | stems 1–59 | 60–90 | 91–112 | new permanent cycles | new sources |
+|---|---|---|---|---|---|---|
+| before | 906 | 9 | 252 | 645 | | |
+| F, own tables only | 899 | 9 | 252 | 638 | 1 | 6 |
+| F with the three orders | 844 | 7 | 219 | 618 | 55 | 7 |
+| without published classical data: before | 1317 | 17 | 379 | 921 | | |
+| the same, F with the orders | 1253 | 15 | 347 | 891 | 57 | 7 |
+
+- **Known differentials.** Compared with 9,842 of them (for 92 several values stay possible) and 333,544 pages with $d_r=0$: no disagreement.
+- **Blind test** against IWX's charts to stem 90: 469 of 565 named permanent cycles instead of 436, differentials unchanged at 438 of 461; no contradiction. The orders are published theorems and an input; the charts are not.
+- **By position:** for 45 of the 55 new permanent cycles nothing is in print as a differential from there, for 10 there are several classes in the degree.
+  All seven new sources lie beyond stem 90: five have a $d_r$ of the same length in the charts, two are in stem 112, where the charts say nothing.
+- **Against LWX** (classical, to stem 126): 41 new classical permanent cycles; in no bidegree do our permanent cycles and their sources exceed the dimension.
+- **Honest limit:** our own tables alone give almost nothing (7 verdicts). They do not show that $j(h_5)$ and $j(h_6)$ are permanent, since some later page always has a possible target. The gain is one published fact, $2\theta_5=0$, used for all products at once.
+- **Stems 91 to 112:** 27 verdicts are new, 20 of them permanent cycles. The seven others are sources of a $d_3$, at (92,14), (95,10) and (112,18). None settles one of the open factors 2 in the
+  stems 94, 98, 101, 104, 105. One looks like it: a class at (101,7) is now permanent, but it is 101.7.0 $=h_6\cdot$38.6.0, classically $h_1h_6x$, which LWX have as permanent too; their open $x_{101,7}$ is our 101.7.1 (up to the other), still open. No hidden
+  extension is added.
+- Each condition of the rule has a test that fails when the condition is taken out (nine such changes tried).
+
+## 6. What the rules do not reach
+
+**Missed differentials, 23 of 461, all from stem 61 on** (to stem 59 all 119 are found):
+
+| Reason in print | Number | Sources |
+|---|---|---|
+| Shuffles and relations in homotopy | 7 | $h_2^2G_0$, $h_4D_2$, $\Delta^2h_1h_3g$, $h_0e_2$, $h_1c_3$, $h_2^2H_1$, $\Delta g_2g$ |
+| A $d_2$ from tables or products | 5 | $D_2'$, $\tau Q_3$, $h_0x_{76,6}$, $x_{85,6}$, $h_1x_{85,6}$ |
+| A hidden extension in $C\tau$ | 4 | $Ph_2h_6$, $h_0^3x_{78,10}$, $\Delta^3h_1^2h_3$, $h_2^2gH_1$ |
+| Products | 3 | $\Delta h_0^2h_3g_2$, $\Delta^3h_1h_3$, $\tau gQ_2$ |
+| mmf | 1 | $\Delta^2h_0g^2$ |
+| Cited | 1 | $A'$ |
+| Only possible, not proved, in print | 2 | $h_1f_2$, $h_1^2f_2$ |
+
+So with a table of all $d_2$, all products, extensions in $C\tau$ and mmf one could hope for 13 more, 451 of the 459 that are settled in print. The other eight are the seven shuffles and the one that is cited: about 2 %.
+
+**Missed permanent cycles, 89** (and 7 whose name is ambiguous): 23 are multiples of $h_6$ where a lift may die late or the annihilator is not $h_0$, 10 belong to $h_5$ and $\theta_5$, 14 are Δ-classes, 42 others. For 35 of the 89 a single page is left. Survival is
+seldom proved in print; usually all differentials are known and nothing is left. So most of these follow once the targets are settled, and we cannot say which rule brings how many.
+
+**Missed hidden extensions, 103 of 135** (to stem 80; by 2, η, ν):
+
+| Reason in print | in print | found |
+|---|---|---|
+| $C\tau$ | 41 | 26 |
+| τ | 44 | 3 |
+| tmf, mmf | 15 | 0 |
+| other (shuffles, multiples, cited) | 35 | 3 |
+
+**What does not become an algorithm.**
+
+- **Choosing the bracket.** A shuffle is easy to check and hard to find: the program would have to try all threefold brackets of known elements, with their indeterminacy, and most relations say $0=0$. A bounded search (entries from a fixed list) is possible; that it ends
+  where people look is an accident. 15 of 250 differentials, but 7 of the 23 that are missing here: rare, and exactly at the end.
+- **Choosing the spectrum.** LWX get far with many small complexes and maps between them. Which complex sees a given class is guessed by experience; a program can try a list, not invent the list.
+- **New input from geometry or from another theory:** $2\theta_5=0$, the Kervaire classes, tmf itself. One such fact can be worth a whole rule, as §5 shows.
+- **The elements.** Where a class detects several elements and the statement is false for some, a person changes the element ("replace α by α + β"). This is a finite choice and could be searched, but not in the ledger, which knows classes only.
+- **The last ambiguity.** Crossing extensions, and targets "up to higher filtration", need a case-by-case argument near the end of each stem.
+
+An estimate, not a measurement: with the rules of §7, up to 98 % of the differentials to stem 90, and between a half and three quarters of the extensions. Beyond stem 90 it will be less: 618 of the classes to stem 112 are open against 226 to stem 90.
+
+## 7. The next rules, in order
+
+| | Rule | What it could bring, by count to stem 90 | Effort |
+|---|---|---|---|
+| 1 | Premises in the ledger, `facts.csv` (§4) | no new verdict; without it nothing further can be trusted or checked | small |
+| 2 | Exactness for τ, then extensions across τ | up to 58 of 179 extensions, 41 of the 103 missing to stem 80; orders of stems | medium; needs stems where little is open |
+| 3 | Full Leibniz rule for all pairs, and all classical $d_2$ as a table | up to 8 of 23 differentials | a longer product table from `cmot_products`; a run to be asked for |
+| 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
+| 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
+| 6 | Generalized Leibniz rule with the test for crossings, Moss's theorem | brackets as facts, the basis for shuffles | large: here a general engine pays |
+
+One small improvement of rule F is left: a lift that may die on a class that is already hit in the sphere need not count.
+
+## 8. The question for Konrad
+
+Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7), or shall a general engine for several spectra be planned at once? We propose the first.
+
+## 9. Limits of this note
+
+- The counts of §2 rest on our reading of the proofs in IWX; another reader would move some rows. We did not check the proofs.
+- Known from memory only: the machine computation of all classical $d_2$; that the pairing of Adams spectral sequences used in §5 is standard for finite spectra.
+- The table of names comes from $C\tau$, so a name holds up to τ-multiples; 90 of the 438 differentials have a target without a name there and were compared by source only.
+- Extensions are measured to stem 80, because the groups of $C\tau$ end at stem 83.
+
+## 10. To repeat it
+
+```bash
+# the ledger with rule F: the options of research/tau-multiples.md and research/hidden-extensions.md, and
+uv run python scripts/complex_transport.py ... --complexes DIR --products DIR --duality orders --out DIR     # about two and a half minutes
+uv run python scripts/cofibre_blind_test.py --cofibre DIR --reference DIR --ledger LEDGER.csv
+uv run pytest tests/test_duality_transport.py
+```
+
+## Appendix: how the lemmas of IWX were sorted
+
+Rows whose reason is a lemma were counted by this list; the others by the word in the table ($C\tau$, tmf or mmf, τ, a product).
+
+| Kind | Lemmas |
+|---|---|
+| $C\tau$ | 5.10, 5.11, 5.15, 5.17, 5.22, 5.40, 5.41, 5.47, 5.49, 5.50, 5.53, 5.59, 5.61, 5.66, 5.67, 5.72, 5.73, 5.76, 5.77, 5.79, 5.80, 5.84, 5.85, 5.86, 7.62, 7.82 |
+| tmf, mmf | 5.12, 5.60, 7.18 |
+| Products | 5.3, 5.6, 5.14, 5.18, 5.28, 5.30, 5.34, 5.39, 5.44, 5.75 |
+| τ | 5.62, 5.71, 5.74, 7.149, 7.13 |
+| Squares | 5.5, 5.16 |
+| Moss's higher Leibniz rule | 5.23, 5.24, 5.32, 5.33, 5.55 |
+| $\langle\alpha,2,\theta_5\rangle$ | 5.35 |
+| Moss's convergence theorem | 5.38, 5.42, 5.57, 5.64, 5.69, 5.78, 5.82, 7.83, 7.92 |
+| Counting | 5.20, 5.48, 5.52, 7.6 |
+| Shuffles, relations | 5.13, 5.25, 5.26, 5.31, 5.43, 5.45, 5.46, 5.51, 5.54, 5.56, 5.63, 5.65, 5.70, 5.81, 5.83, 5.87, 7.19, 7.20, 7.27, 7.35, 7.37, 7.67, 7.74, 7.76, 7.77, 7.95, 7.103, 7.105, 7.109, 7.113, 7.120, 7.127, 7.134, 7.147, 7.148 |
+| Multiples of a known extension | 7.29, 7.66, 7.70, 7.112, 7.115, 7.121, 7.129, 7.132, 7.138, 7.140, 7.142, 7.143, 7.144, 7.150 |
