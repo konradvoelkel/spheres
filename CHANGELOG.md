@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The draft of a Tau Ceti roadmap for **Milnor–Witt K-theory of fields** is complete (`research/roadmaps/MilnorWittKTheory/`): six layers, from the presentation in every
+  characteristic to a sheaf on the small Nisnevich site of a normal scheme, with a survey of what Tau Ceti already has. Not filed there.
 - The pages of the **stable stems 0 to 20** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
   own tables (`scripts/low_stems.py`) and compared with Toda, Ravenel and Isaksen–Wang–Xu; the names and the hidden products are Toda's (`SPEC.md` §13.52). A new note explains
   what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20.

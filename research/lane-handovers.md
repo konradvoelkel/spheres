@@ -68,6 +68,9 @@
 
 ### 2.1 Roadmap C (`research/roadmaps/MilnorWittKTheory/`)
 
+**Superseded 2026-12-23:** the draft was rewritten in six layers and is complete; its folder has the survey and the review.
+What follows describes the state of 21 December.
+
 **State at the head:** a preliminary draft, not filed.
 - Layer 1 is complete; Layer 2 and §§3.1, 3.3 are written out; §3.2 and Layer 4 are stubs.
 - `Suggested.lean` compiled against Tau Ceti `fb8329992a7`: no errors, 26 sorries. It was not compiled against later
