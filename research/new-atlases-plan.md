@@ -87,6 +87,8 @@ the other papers serve as original sources and as checks. Papers Claude cannot o
 
 ### 3.4 The motivic half: SLₙ and Sp₂ₙ
 
+Continued in `motivic-groups.md` (2026-12-23), which replaces this section.
+
 Same shape over a field: π_{a,b}(SLₙ) and π_{a,b}(Sp₂ₙ), with the contraction b as in the unstable atlas. **Read** in Asok–Fasel, arXiv
 1204.0770v5:
 
