@@ -65,7 +65,7 @@ page("/ext/explainer/", {
     "(for the classical Adams spectral sequence, the stems completed at 2 — " +
     `${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}; over ℂ, ${cite("DuggerIsaksen2010", "Corollary 7.15")}), and ` +
     "that no differential has been missed. A page with every differential known is a complete computation; a page with " +
-    "some of them known gives bounds, which is where this atlas stands beyond stem 90.</p>\n" +
+    "some of them known gives bounds, which is where this atlas stands beyond stem 91.</p>\n" +
     // 2. Adams
     '<h2 id="adams">The Adams spectral sequence</h2>\n' +
     "<p>Its E₂ page is Ext over the Steenrod algebra: Ext<sup>f,t</sup>(𝔽₂, 𝔽₂), drawn with the stem n = t − f across " +
@@ -135,8 +135,8 @@ page("/ext/explainer/", {
     '<tr><th scope="row">A table from the atlas\'s own programs</th><td>Numbers nobody has published: Ext over ℂ up to ' +
     `stem + filtration ${LARGE.tmax}, and the differentials of Cτ to stem 150. Both agree with every published table ` +
     "on the whole common range, which is checked in each run</td><td>Nothing on its own. No person has refereed either " +
-    "program, and the verification ladder of this atlas has no rung for “our program computed it”. This is why the " +
-    "results appear as bounds that name what they rest on, and why no group in the atlas rests on them</td></tr>" +
+    "program. A value that rests only on them may enter the atlas, marked as computed here and not found in the literature: " +
+    "weaker than a preprint, better than nothing. So far there is none; what the programs gave appears as bounds that name what they rest on</td></tr>" +
     '<tr><th scope="row">A Lean proof</th><td>The top of the ladder: a statement checked by the kernel against mathlib ' +
     'and TauCeti, with no <code>sorry</code> (<a href="/lean/">the roadmap</a>)</td><td>Everything not stated. Of the ' +
     "Ext tables, only small ranges are proved; of the differentials and the groups beyond stem 90, nothing</td></tr>" +
@@ -161,6 +161,6 @@ page("/ext/explainer/", {
     `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} is proved for stem + filtration ≤ 18, ` +
     `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 8. The certificates come from a Python ` +
     "program of the atlas, not from the Rust ones, and those ranges are small beside the tables above. It is a theorem " +
-    "about Ext; it proves no stable stem. Whether the atlas may publish a value that only its own programs have " +
-    "computed is not decided.</p>\n",
+    "about Ext; it proves no stable stem. The range is limited by the check in " +
+    "Lean, not by the program that writes the certificate.</p>\n",
 });

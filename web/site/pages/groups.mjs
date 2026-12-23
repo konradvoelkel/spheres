@@ -365,7 +365,7 @@ function adamsHtml(k) {
           `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
         : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
       (n === null ? "" : n === large.bound ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
-      `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/#bound">why a bound and no group</a></p>\n`
+      `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/#bound">${n === null ? "why a bound and no group" : "why a count of classes is only a bound"}</a></p>\n`
     );
   else if (!cs.length) text = `There is no class in stem ${k}, so ${P} has no 2-torsion.`;
   else
@@ -543,7 +543,7 @@ for (const [k, c] of STEM_CELLS) {
         .map((j) => `<a href="${stemUrl(j)}">π<sub>${j}</sub><sup>s</sup></a>`)
         .join(" · ") +
       ` · <a href="${atlasPath(a.id)}#by-stem">all stems</a>` +
-      `${k >= 84 && k <= 91 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
+      `${k >= 84 && k <= 92 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
   });
   groupPageCounts.stem++;
   if (thin) groupPageCounts.noindex++;

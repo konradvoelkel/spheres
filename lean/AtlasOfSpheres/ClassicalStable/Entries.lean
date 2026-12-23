@@ -451,4 +451,15 @@ theorem classical_stable_pi_90_lwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_90_lwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_91_lwx  sha256:d515e8b78fb09c9d
+/-- Atlas `classical_stable_pi_91_lwx`: The 91-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + (Z/3)^3 + Z/47.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_91_lwx/ -/
+theorem classical_stable_pi_91_lwx :
+    Nonempty (StableStem 91 ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × (ZMod 3 × ZMod 3 × ZMod 3) × ZMod 47) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_91_lwx
+
 end AtlasOfSpheres.ClassicalStable

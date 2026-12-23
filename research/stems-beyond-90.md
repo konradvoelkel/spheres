@@ -100,8 +100,8 @@ Later, in this order, and not started: the ledger decides which are worth it.
 
 ## 6. For Konrad
 
-How may the atlas publish a value that only its own unreviewed programs have computed? `docs/VERIFICATION.md` has no level for it. Proposal: the ledger
-gets a page beside the bounds, which names what each line rests on, and nothing of it enters the tables of values. C has passed its test, so this is due once a line of the ledger is worth showing.
+Decided 2026-12-23 (SPEC §13.46): a value that only our own programs have computed may enter the atlas, marked as computed here and not checked against
+the literature. The mark is still to be built, with the first such value. Open: whether the ledger gets a page of its own beside the bounds.
 
 ## 7. Examined and not used
 

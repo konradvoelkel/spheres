@@ -2854,17 +2854,25 @@ computations in Rust are connected to the formalisation in Lean.
   program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
   what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext
   pilot in `lean/AtlasOfSpheres/Theory/Steenrod/`, whose certificates come from a Python program, for stem + filtration
-  ≤ 18 classically and ≤ 8 over ℂ. It promises no roadmap: whether a value only the atlas's programs have computed may
-  be published is open (`research/stems-beyond-90.md` §6.2).
+  ≤ 18 classically and ≤ 8 over ℂ. It promises no roadmap. Values that only the atlas's programs have
+  computed: §13.46.
 - **Numbers** come from the tables (`web/site/ext.mjs`), never from prose; the module fails the build if stem 126 loses
   its bound or gains a value.
 
 ### 13.45 The first unknown stable stem (Konrad, 2026-12-23)
 
 Konrad asked for a landing page with the question people type into a search engine as its heading: `/first-unknown-stable-stem/`, "What is the first
-unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), and
-the first stem with only a bound (91) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
-the list of stems on `/classical-stable/`, the pages of the stems from 84 to 91 and `/open/`.
+unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), stem 91
+(a conclusion of the atlas, `classical_stable_pi_91_lwx`), and the first stem with only a bound (92) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
+the list of stems on `/classical-stable/`, the pages of the stems from 84 to 92 and `/open/`.
+
+### 13.46 Values computed only here (Konrad, 2026-12-23; decided, the mark not built)
+
+A value that only the atlas's own programs have computed may be published, with an indication that it was computed here and not checked against the
+literature. It is weaker than a value from a preprint and better than none; an error in one does limited harm, since every value is to be proved in Lean
+in the end. Such a value is never `citation_checked`: that level says that a cited statement was read. No value of this kind exists yet. The mark
+(schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
+cites the tables and says that the reading is the atlas's.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

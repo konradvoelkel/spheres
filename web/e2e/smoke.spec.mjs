@@ -526,7 +526,8 @@ test(
       "a title cut with an ellipsis",
     ).toEqual([]);
     // 165 → 167: decision 35 (b) cut one rule into three, two more rule pages whose titles carry the atlas's name
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(167);
+    // 167 → 168: the 91-stem has an entry, and its Lean page's title names the stem and the atlas like the others
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(168);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut
@@ -2654,7 +2655,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
   await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
-  await expect(page.locator("#edge + p")).toContainText("From stem 91 on the atlas has only bounds");
+  await expect(page.locator("#edge + p")).toContainText("From stem 92 on the atlas has only bounds");
   expect(stems.rows[0][0]).toBe(91);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

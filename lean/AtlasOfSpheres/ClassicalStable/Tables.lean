@@ -793,8 +793,8 @@ theorem iwx_stable_stems_20_90.k89 :
   sorry
 -- ATLAS-STUB-END: iwx_stable_stems_20_90.k89
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k103  sha256:883d1172629a2eba
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k103`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k103  sha256:15bd5c2652cb7560
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k103`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/16 + Z/3 + Z/5 + Z/53; surjects onto Z/16 + Z/3 + Z/5 + Z/53). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k103 :
@@ -803,8 +803,8 @@ theorem adams_image_of_j_stems_91_124.k103 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k103
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k104  sha256:bcae6c0417cdf4dd
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k104`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k104  sha256:8f8c47eb0cf7e58f
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k104`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k104 :
@@ -813,8 +813,8 @@ theorem adams_image_of_j_stems_91_124.k104 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k104
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k105  sha256:04232e4e32286328
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k105`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k105  sha256:52ba911162de5afc
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k105`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k105 :
@@ -823,8 +823,8 @@ theorem adams_image_of_j_stems_91_124.k105 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k105
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k106  sha256:4d7ffe050aa5708c
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k106`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k106  sha256:dd864b86aa9f2262
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k106`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k106 :
@@ -833,8 +833,8 @@ theorem adams_image_of_j_stems_91_124.k106 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k106
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k107  sha256:0ab3e47c808012f0
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k107`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k107  sha256:4032f2127e1d6be5
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k107`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/8 + Z/81 + Z/7 + Z/19). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k107 :
@@ -843,8 +843,8 @@ theorem adams_image_of_j_stems_91_124.k107 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k107
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k111  sha256:f8042452ed2cd4b8
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k111`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k111  sha256:02ddd4b5f18cf190
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k111`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/32 + Z/3 + Z/5 + Z/29; surjects onto Z/32 + Z/3 + Z/5 + Z/29). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k111 :
@@ -853,8 +853,8 @@ theorem adams_image_of_j_stems_91_124.k111 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k111
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k112  sha256:a5ec4aff0b37b473
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k112`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k112  sha256:05ac5f9d2f332183
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k112`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k112 :
@@ -863,8 +863,8 @@ theorem adams_image_of_j_stems_91_124.k112 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k112
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k113  sha256:123f9f432d0e437d
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k113`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k113  sha256:a87adac7f01c0de5
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k113`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k113 :
@@ -873,8 +873,8 @@ theorem adams_image_of_j_stems_91_124.k113 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k113
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k114  sha256:8f1826d576e371c0
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k114`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k114  sha256:eb98cc9b54fe2a20
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k114`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k114 :
@@ -883,8 +883,8 @@ theorem adams_image_of_j_stems_91_124.k114 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k114
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k115  sha256:2d989508ee292c5b
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k115`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k115  sha256:774ceeb1c7ff37c6
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k115`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/8 + Z/3 + Z/59). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k115 :
@@ -893,8 +893,8 @@ theorem adams_image_of_j_stems_91_124.k115 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k115
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k119  sha256:1ea4555d3b8a24ae
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k119`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k119  sha256:74128c25793d3c72
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k119`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/16 + Z/9 + Z/25 + Z/7 + Z/11 + Z/13 + Z/31 + Z/61; surjects onto Z/16 + Z/9 + Z/25 + Z/7 + Z/11 + Z/13 + Z/31 + Z/61). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k119 :
@@ -903,8 +903,8 @@ theorem adams_image_of_j_stems_91_124.k119 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k119
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k120  sha256:5550f68d36128753
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k120`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k120  sha256:90b917c8442510ab
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k120`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k120 :
@@ -913,8 +913,8 @@ theorem adams_image_of_j_stems_91_124.k120 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k120
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k121  sha256:233f16388812fe8b
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k121`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k121  sha256:c76992389168bc6c
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k121`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k121 :
@@ -923,8 +923,8 @@ theorem adams_image_of_j_stems_91_124.k121 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k121
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k122  sha256:e2beabe0a01a3af3
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k122`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k122  sha256:b21cb39b727f7160
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k122`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k122 :
@@ -933,8 +933,8 @@ theorem adams_image_of_j_stems_91_124.k122 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k122
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k123  sha256:312d7bb340512369
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k123`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k123  sha256:0de45673802e7a56
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k123`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/8 + Z/3). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k123 :
@@ -943,18 +943,8 @@ theorem adams_image_of_j_stems_91_124.k123 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k123
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k91  sha256:d4f671d64c5e5a45
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k91`: Image of J in the stems 91 to 124 (Adams).
-Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
-Value: ? (contains Z/8 + Z/3 + Z/47). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
-theorem adams_image_of_j_stems_91_124.k91 :
-    ∃ f : ZMod 8 × ZMod 3 × ZMod 47 →+ StableStem 91, Function.Injective f := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k91
-
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k95  sha256:e5dbc8b90fb62676
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k95`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k95  sha256:5fd8155814a017f9
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k95`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/64 + Z/9 + Z/5 + Z/7 + Z/13 + Z/17; surjects onto Z/64 + Z/9 + Z/5 + Z/7 + Z/13 + Z/17). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k95 :
@@ -963,8 +953,8 @@ theorem adams_image_of_j_stems_91_124.k95 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k95
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k96  sha256:1503d2236a4ec853
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k96`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k96  sha256:36e38d01a7fa2791
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k96`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k96 :
@@ -973,8 +963,8 @@ theorem adams_image_of_j_stems_91_124.k96 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k96
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k97  sha256:0b771be283e36eb4
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k97`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k97  sha256:664d683d6b46ec05
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k97`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k97 :
@@ -983,8 +973,8 @@ theorem adams_image_of_j_stems_91_124.k97 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k97
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k98  sha256:51b8c7e9d40e5477
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k98`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k98  sha256:1ada40094425ca5e
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k98`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k98 :
@@ -993,8 +983,8 @@ theorem adams_image_of_j_stems_91_124.k98 :
   sorry
 -- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k98
 
--- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k99  sha256:8ff920ece18f7ed6
-/-- Atlas table cell `adams_image_of_j_stems_91_124.k99`: Image of J in the stems 91 to 124 (Adams).
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k99  sha256:ae2585c13dd5867d
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k99`: Image of J in the stems 92 to 124 (Adams).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
 Value: ? (contains Z/8 + Z/3 + Z/11). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
 theorem adams_image_of_j_stems_91_124.k99 :

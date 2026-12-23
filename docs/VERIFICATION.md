@@ -4945,3 +4945,15 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
 - The atlas's step, no second reader: the comparison with `data/ext/motivic-c-large.csv.gz` (classes 82.12.1 and 82.12.2, 84.12.2, 85.13.2 and 85.13.3, 90.19.3) and with the named
   classes of `algnov` 0.2.0 through the maps from and to the sphere.
 - Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.
+
+### 2026-12-23 — The 91-stem (claude-opus-5-6)
+
+- Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d, as on 2026-12-15), read by a script. `S0_AdamsE2_ss.csv`: six permanent classes of stem 91 that are not hit
+  (filtrations 9, 12, 13, 45, 46, 47); the only undetermined differential out of the stems 91 and 92 is $d_5$ on $(92,4)$. `cofseq_S0__C2__S0.csv`: the classes of filtration 9,
+  12, 13 and 45 have nonzero image in $\pi_*(S/2)$, those of 46 and 47 are divisible by 2.
+- Isaksen–Wang–Xu 2023, arXiv 2001.04511v3, text layer: Lemma 5.65 and its proof (pp. 49–50), $d_5(g_3)=h_6d_0^2$, not checked step by step; Lemma 5.31 (p. 42) and Lemma 7.144
+  (p. 90), $M^2h_1$ is not hit and detects $\eta\theta_{4.5}^2$. The paper claims completeness to stem 90 only.
+- The atlas's step, no second reader: the order $2^5$, three cyclic summands, one of them the $\mathbb{Z}/8$ of the image of J. Test of the reading: number of summands and order at
+  the prime 2 from the two files against the atlas's groups in the stems 1 to 90. 78 agree, 10 differ (67, 69, 70, 72, 73, 78, 79, 80, 83, 87), each next to an entry the dataset leaves
+  undetermined; 85 and 86 have no value to compare.
+- Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
