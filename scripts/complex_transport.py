@@ -1,9 +1,10 @@
 """Rule M: differentials of the sphere from the cofibres of 2, eta and nu modulo tau.
 
-    uv run python scripts/complex_transport.py --cofibre DIR --complexes DIR [--products DIR] [--classical FILE] [--out DIR]
+    uv run python scripts/complex_transport.py --cofibre DIR --complexes DIR [--products DIR] [--groups FILE --groups-cofibre DIR] [--classical FILE] [--out DIR]
 
 The ledger of `cofibre_transport.py` with one more rule. --complexes has a folder for each of C2, Ceta, Cnu as written by
-`scripts/cofibre_tables.py` of algnov; --products adds rule P (`product_transport.py`), and one of the two is enough; the other arguments are those of `cofibre_transport.py`.
+`scripts/cofibre_tables.py` of algnov; --products adds rule P (`product_transport.py`), and one of the two is enough; the other arguments are those of `cofibre_transport.py`. --groups adds rule E (`hidden_extensions.py`): x is not a permanent cycle if its product with 2, eta or nu would not be zero and nothing
+can detect it. Such a class dies, on one of the pages that are left.
 
 Let M be the cofibre of a map detected by h, q: M -> top cell, j: S/tau -> M/tau the bottom cell. Let e in Ext(S) with h e = 0
 and z in Ext(M) with q(z) = e; zb is its reduction in Ext(M/tau). All these maps commute with the differentials.
@@ -32,6 +33,7 @@ from pathlib import Path
 
 import cofibre_transport as ct
 from cofibre_transport import Cofibre, Elt, Ext, Maps, Space, Trideg, Verdict
+from hidden_extensions import Homotopy
 from product_transport import NAME as PRODUCTS
 from product_transport import Products
 
@@ -43,8 +45,11 @@ SOURCES = {
     "M": "small complexes",
     "P": "products",
     "MP": "small complexes and products",
+    "K": "targets that are permanent cycles",
 }
 CAP = 12  # no space of more than 2^12 elements is listed
+
+LIST = 8  # rule K looks at every element of a group of at most 2^8
 
 type Values = dict[int, set[int]]  # page -> the possible values of d_page
 
@@ -192,6 +197,47 @@ class Sphere:
                 if got is not None and got[0] == r:
                     out.append(got[1])
         return span(out)
+
+    def may_be_permanent(self, deg: Trideg, v: int) -> bool:
+        """False only if v is proved to support a differential: the first known d_q of the sum is not zero on E_q."""
+        basis = self.basis(deg)
+        for q in range(2, deg[0] + 2):
+            total = 0
+            for b in ct.bits(v):
+                got = self.hidden.before(basis[b], q + 1)
+                if got is None or 0 < got[0] < q:
+                    return True  # not known, or two of them cancelled on an earlier page
+                total ^= got[1]
+            if total:
+                return total in self.targets(
+                    (deg[0] - 1, deg[1] + q, deg[2]), q
+                )
+        return True
+
+    def candidates(
+        self, e: Elt, deg: Trideg, page: int, given: set[int] | None
+    ) -> set[int] | None:
+        """The values of d_page(e) among `given` that are cycles; None if there are too many classes to list.
+
+        A target is a permanent cycle. If i(e) is one in the cofibre, then i(d_r e) = 0 on E_r there.
+        """
+        to = (deg[0] - 1, deg[1] + page, deg[2])
+        size = len(self.basis(to))
+        if given is None and size > LIST:
+            return None
+        found = set(range(1 << size)) if given is None else given
+        proved = self.proved(to, page)
+        found = {
+            v for v in found if v in proved or self.may_be_permanent(to, v)
+        }
+        image = self.rules.i_of(e)
+        if image is not None and ct.proved_permanent(self.co, *image):
+            try:
+                columns, zero = self.i(to), self.co.may_be_hit(to, page)
+            except Unknown:
+                return found
+            found = {v for v in found if apply(columns, v) in zero}
+        return found
 
 
 class Complex:
@@ -450,8 +496,13 @@ class RuleM:
         maps: Maps,
         products: Path | None = None,
         last_stem: int = 0,
+        groups: tuple[Path, Path] | None = None,
     ) -> None:
         self.sphere = Sphere(ext, co, maps)
+        self.homotopy = Homotopy(*groups) if groups else None
+        self.mortal: dict[
+            Elt, str
+        ] = {}  # open, and not a permanent cycle: rule E
         self.complexes: list[Complex | Products] = []
         if folder:
             self.complexes += [
@@ -466,6 +517,7 @@ class RuleM:
     def values(self, e: Elt, pages: Sequence[int]) -> Values:
         """The possible values of d_r(e), all complexes and the products together."""
         out: Values = {}
+        deg = (e[0][0], e[0][1], self.sphere.ext.weight[e[0]] - e[1])
         self.spoke = set()
         for m in self.complexes:
             try:
@@ -477,6 +529,12 @@ class RuleM:
                 self.spoke.add("P" if m.name == PRODUCTS else "M")
             for r, values in (got or {}).items():
                 out[r] = out[r] & values if r in out else values
+        for r in pages:
+            to = (deg[0] - 1, deg[1] + r, deg[2])
+            if self.sphere.ext.nonzero(to):
+                values_left = self.sphere.candidates(e, deg, r, out.get(r))
+                if values_left is not None:
+                    out[r] = values_left
         return out
 
     def decide(self, e: Elt, old: Verdict) -> Verdict | None:
@@ -488,7 +546,7 @@ class RuleM:
             else [int(p) for p in old.pages.split(",")]
         )
         values, left = self.values(e, pages), []
-        rule = "".join(sorted(self.spoke))  # M, P or MP
+        rule = "".join(sorted(self.spoke)) or "K"  # M, P, MP, or rule K alone
         for r in pages:
             to = (deg[0] - 1, deg[1] + r, deg[2])
             if not ext.nonzero(to):
@@ -513,6 +571,12 @@ class RuleM:
                 return Verdict("dies", rule, f"d_{r}(x) = {name}")
             if any(v not in self.sphere.proved(to, r) for v in values[r]):
                 left.append(r)
+        if e in self.mortal and len(left) < 2:
+            if not left:
+                raise ArithmeticError(
+                    f"{e}: no differential is left, yet {self.mortal[e]}"
+                )
+            return self.only_page(e, deg, left[0], values.get(left[0]))
         if not left and rule:
             return Verdict(
                 "survives",
@@ -522,6 +586,50 @@ class RuleM:
         if not left or left == pages:
             return None
         return Verdict("open", old.rule, old.detail, ",".join(map(str, left)))
+
+    def only_page(
+        self, e: Elt, deg: Trideg, r: int, values: set[int] | None
+    ) -> Verdict:
+        """d_r(e) is not zero, r the only page left; its value, if one is left too."""
+        s, to = self.sphere, (deg[0] - 1, deg[1] + r, deg[2])
+        hit, proved = s.targets(to, r), s.proved(to, r)
+        if values is None:
+            return Verdict("dies", "E", f"d_{r}(x) is not zero")
+        rest = {hit.reduce(v) for v in values if v not in proved}
+        if not rest:
+            raise ArithmeticError(
+                f"{e}: no value of d_{r} is left, yet {self.mortal[e]}"
+            )
+        if len(rest) > 1 or len(hit) > len(proved):
+            return Verdict("dies", "E", f"d_{r}(x) is not zero")
+        return Verdict(
+            "dies", "E", f"d_{r}(x) = {ct.describe(s.ext, to, rest.pop())}"
+        )
+
+    def extensions(self, out: dict[Elt, Verdict], max_stem: int) -> int:
+        """Rule E on the ledger as it stands; the number of classes about which it says something new."""
+        if self.homotopy is None:
+            return 0
+        dead, cycles = self.homotopy.study(out, set(self.mortal))
+        new = 0
+        for e, why in dead.items():
+            if e in out and out[e].status == "open" and e not in self.mortal:
+                self.mortal[e], new = why, new + 1
+        for e, why in cycles.items():
+            if e in out and out[e].status == "open" and e[0][0] <= max_stem:
+                if e in self.mortal:
+                    raise ArithmeticError(f"{e}: {why}, yet {self.mortal[e]}")
+                out[e], new = Verdict("survives", "E", why), new + 1
+        return new
+
+    def finish(self, out: dict[Elt, Verdict]) -> None:
+        """A class that is not a permanent cycle dies, also where the page is not known; `pages` has those that are left."""
+        for e, why in self.mortal.items():
+            old = out[e]
+            if old.status == "open":
+                out[e] = Verdict("dies", "E", why, old.pages)
+            elif old.status != "dies":
+                raise ArithmeticError(f"{e}: {old.detail}, yet {why}")
 
     def know(self, out: dict[Elt, Verdict], max_stem: int) -> None:
         self.sphere.know(out, max_stem)
@@ -552,7 +660,9 @@ class RuleM:
                     else verdict.status
                 ] += 1
         out |= new
-        return sum(v.status != "open" for v in new.values())
+        extensions = self.extensions(out, max_stem)
+        self.tally["rule E"] += extensions
+        return sum(v.status != "open" for v in new.values()) + extensions
 
     def check(
         self, out: dict[Elt, Verdict], max_stem: int

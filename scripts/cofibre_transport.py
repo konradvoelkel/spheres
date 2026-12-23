@@ -64,9 +64,9 @@ LEDGER_COLUMNS = [
 #
 # This matters for one question in particular: `data/ext/stem-bounds-2.json` is itself built from the same
 # algnov data, so a line resting on `algnov` is **not** independent of that bound, and agreement between the
-# two is not confirmation. Where a rule inherits its reason from another class (Leibniz, multiplication by
-# tau) the dependency is reported in full rather than traced, since claiming a dependency that may not be
-# there is the safe direction for a question about independence.
+# two is not confirmation. Where a rule reads the verdicts on other classes (`FROM_VERDICTS`), the dependency is
+# not traced: it gets every input that any verdict of the same ledger uses, since claiming a dependency that may
+# not be there is the safe direction for a question about independence.
 RULE_RESTS_ON = {
     "Z": "ext",
     "B1": "ext+algnov+maps",
@@ -86,13 +86,32 @@ RULE_RESTS_ON = {
     "M": "ext+algnov+maps+complexes",
     "P": "ext+algnov+maps+products",
     "MP": "ext+algnov+maps+complexes+products",
+    "E": "ext+algnov+maps+groups",
+    "K": "ext+algnov+maps",
 }
 
 
-def rests_on(v: Verdict) -> str:
-    """The inputs a verdict depends on; empty where nothing is concluded."""
+FROM_VERDICTS = {"L", "tau", "H", "D", "M", "P", "MP", "E", "K"}
+
+
+def inputs_of(verdicts: Iterable[Verdict]) -> str:
+    """Every input that a verdict of this ledger uses directly."""
+    used = {
+        part
+        for v in verdicts
+        if v.status != "open"
+        for part in RULE_RESTS_ON.get(v.rule, "ext+algnov+maps").split("+")
+    }
+    order = [*RULE_RESTS_ON["C"].split("+"), "complexes", "products", "groups"]
+    return "+".join(x for x in order if x in used)
+
+
+def rests_on(v: Verdict, inputs: str) -> str:
+    """The inputs a verdict may depend on, `inputs` being those of the ledger; empty where nothing is concluded."""
     if v.status == "open":
         return ""
+    if v.rule in FROM_VERDICTS:
+        return inputs
     return RULE_RESTS_ON.get(v.rule, "ext+algnov+maps")
 
 
@@ -308,6 +327,10 @@ class Cofibre:
     # and they all lie inside the computed region. A row marked r = 0 in the table says only that no differential
     # was found up to the last page computed (14), which is weaker; rules T0 and B2 need the proof.
     proved: set[Trideg] = field(default_factory=set)
+    # Where only some classes of a tridegree are proved permanent cycles: their span.
+    proved_span: dict[Trideg, Space] = field(
+        default_factory=lambda: defaultdict(Space)
+    )
     e2: dict[Trideg, int] = field(default_factory=dict)
     e2_filtration_range: int = 40
     vec: VecReader | None = None
@@ -534,13 +557,23 @@ def read_tables_differentials(
         if v is None or not v:
             continue
         co.permanent[deg].add(v)
-        # `all` means no longer differential is possible; `14` only that none was found to the last page.
+        # `all` means no longer differential is possible; `14` only that none was found to the last page. One
+        # tridegree can hold both, so the proof belongs to the class and not to the tridegree.
         if r["zero_through"] == "all":
-            co.proved.add(deg)
+            co.proved_span[deg].add(v)
         else:
             co.cycles_through[deg] = min(
                 int(r["zero_through"]), co.cycles_through.get(deg, 10**6)
             )
+    # Where the table is not complete, a class without a row may have a differential on any page.
+    for r in csv.DictReader((cofibre / "degrees.csv").open()):
+        deg = (int(r["stem"]), int(r["filtration"]), int(r["weight"]))
+        if deg[0] <= max_stem + 1 and r["differentials"] not in (
+            "complete",
+            "h1",
+        ):
+            co.cycles_through[deg] = 1
+    co.proved |= co.proved_span.keys() - co.cycles_through.keys()
 
 
 def gz_rows(path: Path) -> Iterator[dict[str, str]]:
@@ -610,7 +643,9 @@ def read_e2(folder: Path, co: Cofibre, max_stem: int) -> None:
 
 def proved_permanent(co: Cofibre, deg: Trideg, v: int) -> bool:
     """Is `v` a permanent cycle for a reason, rather than only up to the last page computed?"""
-    return deg in co.proved and is_permanent(co, deg, v)
+    if deg in co.proved:
+        return is_permanent(co, deg, v)
+    return deg in co.proved_span and v in co.proved_span[deg]
 
 
 @dataclass
@@ -1206,6 +1241,8 @@ class MoreRules(Protocol):
 
     def apply(self, out: dict[Elt, Verdict], max_stem: int) -> int: ...
 
+    def finish(self, out: dict[Elt, Verdict]) -> None: ...
+
 
 def transport(
     ext: Ext,
@@ -1253,6 +1290,8 @@ def transport(
         record_open_pages(rules, ext, out, max_stem)
         if gone:
             apply_classical(ext, out, gone)
+    if more is not None:
+        more.finish(out)
     # looking further up may list more multiples of a free class than the ledger has
     return {e: v for e, v in out.items() if e in listed}
 
@@ -1718,7 +1757,7 @@ def _decide_by_lift(
         None  # (page, cofibre degree, the lift reaching it)
     )
     for cdeg in cdegs:
-        if cdeg not in co.proved:
+        if cdeg not in co.proved and cdeg not in co.proved_span:
             continue  # permanence and its absence must both be proved, never read off a missing row
         got = delta_columns(names_at, maps, cdeg)
         if got is None:
@@ -1735,6 +1774,8 @@ def _decide_by_lift(
                     "T1",
                     "the top cell lifts it to a proved permanent cycle of the cofibre",
                 )
+            if cdeg not in co.proved:
+                continue
             found = source_page(co, cdeg, z)
             if found is None:
                 continue
@@ -1879,6 +1920,16 @@ def main(
     if rule_m:
         ap.add_argument("--complexes", type=Path)
         ap.add_argument("--products", type=Path)
+        ap.add_argument(
+            "--groups",
+            type=Path,
+            help="rule E: the groups for `hidden_extensions.py`",
+        )
+        ap.add_argument(
+            "--groups-cofibre",
+            type=Path,
+            help="with --groups: maps.csv and differentials.csv",
+        )
     ap.add_argument("--max-stem", type=int, default=112)
     # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
     # B2 would then draw conclusions from an absence that is only the cut.
@@ -1888,9 +1939,19 @@ def main(
 
     if rule_m and not (args.complexes or args.products):
         ap.error("--complexes or --products")
+    if rule_m and bool(args.groups) != bool(args.groups_cofibre):
+        ap.error("--groups and --groups-cofibre go together")
     ext, co, maps, above = read_inputs(args, rule_m is not None)
     more = (
-        rule_m(args.complexes, ext, co, maps, args.products, above)
+        rule_m(
+            args.complexes,
+            ext,
+            co,
+            maps,
+            args.products,
+            above,
+            args.groups and (args.groups, args.groups_cofibre),
+        )
         if rule_m
         else None
     )
@@ -1957,6 +2018,7 @@ def main(
         with (args.out / "ledger.csv").open("w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(LEDGER_COLUMNS)
+            inputs = inputs_of(verdicts.values())
             for (g, j), v in sorted(verdicts.items()):
                 w.writerow(
                     [
@@ -1968,7 +2030,7 @@ def main(
                         v.rule,
                         v.detail,
                         classical_verdict(ext, g, j, v),
-                        rests_on(v),
+                        rests_on(v, inputs),
                         v.pages,
                     ]
                 )

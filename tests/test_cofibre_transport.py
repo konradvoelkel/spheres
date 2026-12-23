@@ -5,6 +5,7 @@ tables of `algnov`, which are local. `private/cofibre-transport-2026-12-22/REPOR
 """
 
 from collections.abc import Sequence
+from pathlib import Path
 
 import cofibre_transport as ct
 import pytest
@@ -113,6 +114,46 @@ def test_permanence_must_be_proved_not_merely_untested() -> None:
     assert not ct.proved_permanent(co, (10, 3, 5), 0b1)
     # (10, 6, 5) can only reach (9, 8, 5) and above, all zero: proved.
     assert ct.proved_permanent(co, (10, 6, 5), 0b1)
+
+
+def test_a_proof_belongs_to_the_class_and_not_to_its_degree(
+    tmp_path: Path,
+) -> None:
+    """One class of the degree is proved, the other only checked to page 14; and a degree marked `partial` may hit anything."""
+    (tmp_path / "permanent.csv").write_text(
+        "stem,filtration,weight,class,zero_through\n"
+        "10,3,5,0,all\n10,3,5,1,14\n10,4,5,0,all\n"
+    )
+    (tmp_path / "differentials.csv").write_text(
+        "stem,filtration,weight,page,source,target\n"
+    )
+    (tmp_path / "degrees.csv").write_text(
+        "stem,filtration,weight,dimension,translated,differentials\n"
+        "10,3,5,2,2,complete\n10,4,5,1,1,h1\n12,2,5,2,1,partial\n"
+    )
+    co = ct.Cofibre()
+    ct.read_tables_differentials(
+        tmp_path, co, 20, lambda deg, cell: 1 << int(cell)
+    )
+    deg = (10, 3, 5)
+    assert ct.is_permanent(co, deg, 0b10)
+    assert ct.proved_permanent(co, deg, 0b01)
+    assert not ct.proved_permanent(co, deg, 0b10)
+    assert not ct.proved_permanent(co, deg, 0b11)
+    assert co.proved == {(10, 4, 5)}
+    co.basis[11, 4, 5] = ["0"]
+    assert len(co.may_be_hit((11, 4, 5), 2)) == 0
+    assert len(co.may_be_hit((11, 4, 5), 3)) == 1
+
+
+def test_what_reads_other_verdicts_rests_on_all_their_inputs() -> None:
+    k, c = ct.Verdict("survives", "K"), ct.Verdict("dies", "C")
+    alone = ct.inputs_of([k, ct.Verdict("open", "C")])
+    assert ct.rests_on(k, alone) == "ext+algnov+maps"
+    assert "classical" in ct.rests_on(k, ct.inputs_of([k, c]))
+    assert "classical" not in ct.rests_on(
+        ct.Verdict("survives", "B2"), ct.inputs_of([k, c])
+    )
 
 
 def test_outside_the_computed_region_nothing_is_proved() -> None:

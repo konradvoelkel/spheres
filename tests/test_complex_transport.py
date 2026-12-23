@@ -81,6 +81,7 @@ def rule(s: cx.Sphere, *complexes: cx.Complex) -> cx.RuleM:
     out = object.__new__(cx.RuleM)
     out.sphere, out.complexes = s, list(complexes)
     out.tally, out.checked = Counter(), False
+    out.mortal, out.homotopy = {}, None
     return out
 
 
@@ -206,6 +207,8 @@ def test_a_target_that_may_be_hit_is_not_zero(
     monkeypatch.setattr(
         s, "targets", lambda deg, page: cx.span([1] if page == 3 else [])
     )
+    # the classes here are made up, so rule K has nothing to look at
+    monkeypatch.setattr(s, "candidates", lambda e, deg, page, given: given)
     monkeypatch.setattr(s, "proved", lambda deg, page: cx.span([]))
     found = rule(s, m).decide((E, 0), OPEN)
     assert found is not None and (found.status, found.pages) == ("open", "3")
