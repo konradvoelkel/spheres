@@ -1,0 +1,26 @@
+{
+ "kind": "cost of the atlas's program algnov by stem",
+ "program": "https://github.com/konradvoelkel/algnov/tree/2a1295f",
+ "measured": "2026-12-22",
+ "machine": "AMD Ryzen 7 5700X (8 cores, 16 threads), 62 GB RAM, Linux; no graphics card is used",
+ "method": "Commit 2a1295f on 16 threads, for Adams-Novikov filtration s <= 40 and the differentials d_r with r <= 14. Each row is a run of its own from the start to that stem, not a stage of a longer run: five runs for each stem up to 100, with the median of the times and the median of the memory peaks, and a single run for each stem from 110 on. The runs were made one after another, from 2026-12-22 to 2026-12-23. Time is the wall-clock time of the whole program. Memory is its peak resident memory. All runs to the same stem wrote the same table. Other programs used at most 1.1 threads' worth of the processor on average during a run, and 0.7 at most in the single runs.",
+ "columns": [
+  "stem",
+  "runs",
+  "seconds_16_threads",
+  "ram_mib_16_threads"
+ ],
+ "rows": [
+[50, 5, 1.51, 46],
+[60, 5, 2.75, 87],
+[70, 5, 5.61, 165],
+[80, 5, 11.94, 286],
+[90, 5, 22.26, 488],
+[100, 5, 42.87, 875],
+[110, 1, 81.35, 1523],
+[120, 1, 159.73, 2572],
+[130, 1, 317.9, 4266],
+[140, 1, 627.82, 6690],
+[150, 1, 1276.42, 10818]
+ ]
+}

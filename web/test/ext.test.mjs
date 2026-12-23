@@ -122,9 +122,18 @@ test("the chart has a circle for every class but the end of the h₀-tower and t
 test("the cost of the program: rows in order, never cheaper with a longer range, and a curve for each run", () => {
   const { columns, rows } = load("cmot-timing");
   assert.ok(rows.every((r) => r.length === columns.length && r[1] >= r[0] + Math.floor((r[0] + 3) / 2)));
-  assert.deepEqual(rows.at(-1).slice(0, 2), [132, 199]);
+  assert.deepEqual(rows.at(-1).slice(0, 2), [136, 205]);
   for (let i = 1; i < rows.length; i++)
     for (let j = 0; j < columns.length; j++) if (rows[i][j] !== null) assert.ok(rows[i][j] >= rows[i - 1][j], `${columns[j]} ${i}`);
+  const novikov = load("algnov-timing");
+  assert.deepEqual(
+    novikov.rows.map((r) => r.slice(0, 2)),
+    [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map((n) => [n, n <= 100 ? 5 : 1]),
+  );
+  for (let i = 1; i < novikov.rows.length; i++) for (const j of [2, 3]) assert.ok(novikov.rows[i][j] > novikov.rows[i - 1][j]);
+  const dotted = curves({ xs: [50, 60], series: [{ name: "a", cls: "c1", ys: [1, 2] }], ticks: [[1, "1"], [2, "2"]], from: 40, dots: true, tip: String, label: "dots" });
+  assert.equal(dotted.match(/<circle/g).length, 2);
+  assert.doesNotMatch(dotted, /NaN|undefined/);
   const svg = curves({
     xs: [2, 50, 100],
     series: [

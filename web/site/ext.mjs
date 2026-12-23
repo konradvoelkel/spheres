@@ -29,6 +29,7 @@ const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 /** What the program that made the large table costs, by stem. */
 export const TIMING = load("cmot-timing");
+export const NOVIKOV_TIMING = load("algnov-timing");
 export const EXT = {
   classical: { path: "/ext/classical/", classes: classical },
   motivic: { path: "/ext/motivic-c/", classes: overC },

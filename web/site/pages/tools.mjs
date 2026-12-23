@@ -2,7 +2,7 @@
 import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
-import { LARGE, TIMING } from "../ext.mjs";
+import { LARGE, NOVIKOV_TIMING, TIMING } from "../ext.mjs";
 import { effortTable, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
@@ -13,11 +13,21 @@ const NASSAU = '<a href="https://arxiv.org/abs/1910.04063">arXiv 1910.04063</a>'
 const column = (name) => TIMING.rows.map((r) => r[TIMING.columns.indexOf(name)]);
 const stems = column("stem");
 const degree = column("stem_plus_filtration");
-// The runs to 151 and the runs to 200 are two experiments (the file's `method`): the target decides how much is prepared at the start.
-/** The degree the long run was set to; its last stem is complete a little before. */
-const TARGET = 200;
-const T8 = column("seconds_8_cores_gpu_target_200");
-const RUNS = [["8 cores", T8]];
+// The runs to 151, to 200 and to 205 are three experiments (the file's `method`): the target decides how much is prepared at the start,
+// and the run to 205 is with a later version of the program.
+/** The long runs, each made once: the degree it was set to, and its columns. */
+const long = (name, target, key) => ({
+  name,
+  target,
+  time: column(`seconds_${key}_gpu_target_${target}`),
+  ram: column(`ram_mib_${key}_gpu_target_${target}`),
+  vram: column(`gpu_mib_${key}_gpu_target_${target}`),
+});
+const RUN8 = long("8 cores", 200, "8_cores");
+const RUN16 = long("16 threads", 205, "16_threads");
+const RUNS = [RUN16, RUN8];
+const { time: T16, ram: RAM, vram: VRAM } = RUN16;
+const T8 = RUN8.time;
 const SHORT = [
   ["1 core", column("seconds_1_core_gpu")],
   ["2 cores", column("seconds_2_cores_gpu")],
@@ -26,29 +36,30 @@ const SHORT = [
   ["8 cores, no GPU", column("seconds_8_cores_no_gpu")],
 ];
 const ONE = SHORT[0][1];
-const RAM = column("ram_mib_8_cores_gpu_target_200");
-const VRAM = column("gpu_mib_8_cores_gpu_target_200");
 const sec = (x) => (x === null ? "–" : `${x < 10 ? x.toFixed(1) : Math.round(x)} s`);
 const time = (x) => (x < 120 ? sec(x) : `${Math.round(x / 60)} minutes`);
-const gib = (x) => `${(x / 1024).toFixed(1)} GB`;
+const gib = (x) => (x === null ? "–" : `${(x / 1024).toFixed(1)} GB`);
 const last = stems.length - 1;
+const end = (ys) => ys.findLastIndex((y) => y !== null);
+const LAST8 = end(T8);
 const MID = stems.indexOf(100);
 /** Time and memory in one chart (Konrad, 2026-12-22): a logarithmic axis that carries minutes and gigabytes. */
 const minutes = (ys) => ys.map((y) => (y === null ? null : y / 60));
 const SHOWN = [
   ["1 core", "c1", minutes(ONE)],
-  ["8 cores", "c8", minutes(T8)],
+  ["8 cores", "c4", minutes(T8)],
+  ["16 threads", "c8", minutes(T16)],
   ["RAM (CPU)", "mem", RAM.map((y) => y / 1024)],
-  ["RAM (GPU)", "vmem", VRAM.map((y) => y / 1024)],
+  ["RAM (GPU)", "vmem", VRAM.map((y) => (y ? y / 1024 : null))],
 ];
 /** What the program costs, measured (Konrad, 2026-12-22): data/ext/cmot-timing.json. */
 const COST =
   `<h3 id="cost">What it costs, up to stem ${stems[last]}</h3><p>The time until the classical stems from 1 to n are complete, on one ` +
-  `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all cores, stem ${stems[MID]} takes ${time(T8[MID])} and stem ${stems[last]} takes ${time(T8[last])}, ` +
+  `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all 16 threads of its cores, stem ${stems[MID]} takes ${time(T16[MID])} and stem ${stems[last]} takes ${time(T16[last])}, ` +
   `with ${gib(RAM[last])} of RAM (CPU) and ${gib(VRAM[last])} of RAM (GPU). The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
   `at the end only the stems to ${Math.floor(degree[last] / 2)} are complete over ℂ.</p>` +
   "<h4>Time and memory</h4>" +
-  '<p class="legend">Times in minutes, memory in gigabytes, on the same logarithmic scale. Memory is that of the run on 8 cores: ' +
+  '<p class="legend">Times in minutes, memory in gigabytes, on the same logarithmic scale. Memory is that of the run on 16 threads: ' +
   "RAM (CPU), dashed, is the program’s own data in main memory; RAM (GPU), dotted, is what it uses on the graphics card.</p>" +
   curves({
     xs: stems,
@@ -63,31 +74,35 @@ const COST =
     log: true,
     height: 340,
     tip: (i) =>
-      `stem ${stems[i]} (stem + filtration ${degree[i]}): ${ONE[i] === null ? "" : `one core ${time(ONE[i])}, `}8 cores ${time(T8[i])}, ` +
+      `stem ${stems[i]} (stem + filtration ${degree[i]}): ${ONE[i] === null ? "" : `one core ${time(ONE[i])}, `}${T8[i] === null ? "" : `8 cores ${time(T8[i])}, `}16 threads ${time(T16[i])}, ` +
       `RAM (CPU) ${gib(RAM[i])}, RAM (GPU) ${gib(VRAM[i])}`,
     label:
-      `The cost against the stem: the time on one core and on 8 cores, in minutes, and beside them RAM (CPU) and RAM (GPU), ` +
-      `in gigabytes. At stem ${stems[last]} they are ${time(T8[last])} on 8 cores, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
-      `One core was measured to stem ${stems[ONE.findLastIndex((y) => y !== null)]} only.`,
+      `The cost against the stem: the time on one core, on 8 cores and on 16 threads, in minutes, and beside them RAM (CPU) and RAM (GPU), ` +
+      `in gigabytes. At stem ${stems[last]} they are ${time(T16[last])} on 16 threads, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
+      `One core was measured to stem ${stems[end(ONE)]} only, 8 cores with one thread each to stem ${stems[LAST8]}.`,
   }) +
-  `<p>The run on 8 cores was set to stem + filtration ${TARGET} from the start, so it first spends about 4 seconds and 1 GB on building the algebra up to there: ` +
+  `<p><strong>The curves for 8 cores and for 16 threads differ in more than the threads.</strong> The run on 16 threads, two on each core, used version <code>12b34b1c</code> ` +
+  `of the program and was set to stem + filtration ${RUN16.target}; the run on 8 cores, one thread on each, used the earlier version <code>f2fe2a5</code> and was set to ${RUN8.target}. ` +
+  `Up to ${degree[LAST8]} the first took ${time(T16[LAST8])} and the second ${time(T8[LAST8])}. How much of this is due to the version, the threads, the target or the ` +
+  "disturbance named below was not measured.</p>" +
+  "<p>A long run first spends a few seconds and about 1 GB on building the algebra up to its target: " +
   "that is the flat beginning of its lines. The run on one core was set to 151 and starts sooner, so the lines are not comparable at the low stems. " +
   "In the first six minutes of the run on 8 cores other programs used the processor too, so its times up to about stem 110 are too high. " +
   "Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because nothing beyond was asked for.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
-  `<th scope="colgroup" colspan="${RUNS.length + 2}">Set to ${TARGET}</th><th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
-  `${[...RUNS.map((r) => r[0]), "RAM (CPU)", "RAM (GPU)", ...SHORT.map((r) => r[0])].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>` +
+  `${RUNS.map((r) => `<th scope="colgroup" colspan="3">${r.name}, set to ${r.target}</th>`).join("")}<th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
+  `${[...RUNS.flatMap(() => ["Time", "RAM (CPU)", "RAM (GPU)"]), ...SHORT.map((r) => r[0])].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>` +
   stems
     .flatMap((n, i) =>
-      Math.floor(degree[i] / 10) === Math.floor((degree[i - 1] ?? 0) / 10) && i !== last && n !== 100
+      Math.floor(degree[i] / 10) === Math.floor((degree[i - 1] ?? 0) / 10) && i !== last && i !== LAST8 && n !== 100
         ? []
         : [
-            `<tr><th scope="row">${n}</th><td>${degree[i]}</td>${RUNS.map(([, ys]) => `<td>${sec(ys[i])}</td>`).join("")}<td>${gib(RAM[i])}</td><td>${gib(VRAM[i])}</td>` +
+            `<tr><th scope="row">${n}</th><td>${degree[i]}</td>${RUNS.map((r) => `<td>${sec(r.time[i])}</td><td>${gib(r.ram[i])}</td><td>${gib(r.vram[i])}</td>`).join("")}` +
               `${SHORT.map(([, ys]) => `<td>${sec(ys[i])}</td>`).join("")}</tr>`,
           ],
     )
     .join("") +
-  `</tbody></table></div><p class="legend">The run to ${TARGET} was made once, the others twice, with the mean of the times. Without the GPU the products run on one processor thread only, so that column says what this program does, not what a ` +
+  `</tbody></table></div><p class="legend">The runs to ${RUN8.target} and ${RUN16.target} were made once, the others twice, with the mean of the times. Without the GPU the products run on one processor thread only, so that column says what this program does, not what a ` +
   "processor could do. The points are the degrees the program reports. RAM (CPU) is the program’s own data, without the " +
   'file cache. Both memories are peaks, with the degrees already begun beyond the stem. <a href="/data/ext/cmot-timing.json" download>All points and the ' +
   "method [JSON]</a></p></details>";
@@ -100,7 +115,7 @@ const OURS =
   `products with h₀, h₁, h₂, … <a href="${LARGE.path}">The large table</a>, up to stem + filtration ${LARGE.tmax}, comes from it. ` +
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
-  `table of Isaksen, Wang and Xu, about ${Math.round(T8[last] / 60)} minutes up to ${degree[last]}, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a ` +
+  `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `${COST}<h3 id="speedup">Why it is fast</h3><ol>` +
   "<li><strong>Nassau’s algorithm: few kernels.</strong> The usual way needs the kernel of the whole matrix in each degree. " +
@@ -129,6 +144,45 @@ const OURS =
 
 const ALGNOV = "https://github.com/konradvoelkel/algnov";
 const arxiv = (id, text = `arXiv ${id}`) => `<a href="https://arxiv.org/abs/${id}">${text}</a>`;
+/** What algnov costs, measured (Konrad, 2026-12-23): data/ext/algnov-timing.json; each stem is a run of its own. */
+const [novStems, novRuns, novTime, novRam] = ["stem", "runs", "seconds_16_threads", "ram_mib_16_threads"].map((name) =>
+  NOVIKOV_TIMING.rows.map((r) => r[NOVIKOV_TIMING.columns.indexOf(name)]),
+);
+const novLast = novStems.length - 1;
+const novGib = (mib) => (mib < 1000 ? `${mib} MB` : gib(mib));
+const NOVIKOV_COST =
+  '<h3 id="novikov-cost">Time and memory</h3>' +
+  `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM. ` +
+  "These are measurements of version <code>2a1295f</code> for s ≤ 40 and the differentials d<sub>r</sub> with r ≤ 14. Each point is a run of its own, from the start to " +
+  "that stem: up to stem 100 the median of five runs, from stem 110 on a single run.</p>" +
+  '<p class="legend">Time in minutes, memory in gigabytes, on the same logarithmic scale. RAM, dashed, is the peak of the whole program. The chart cannot be compared with ' +
+  "the one of <code>cmot</code>: the two programs compute different things within different limits.</p>" +
+  curves({
+    xs: novStems,
+    series: [
+      { name: "time", cls: "c8", ys: minutes(novTime) },
+      { name: "RAM", cls: "mem", ys: novRam.map((y) => y / 1024) },
+    ],
+    ticks: [
+      [0.01, "0.01"],
+      [0.1, "0.1"],
+      [1, "1"],
+      [10, "10"],
+      [100, "100"],
+    ],
+    log: true,
+    height: 300,
+    from: novStems[0] - 10,
+    dots: true,
+    tip: (i) => `stem ${novStems[i]}: ${time(novTime[i])}, RAM ${novGib(novRam[i])} (${novRuns[i] === 1 ? "one run" : `median of ${novRuns[i]} runs`})`,
+    label:
+      `The cost of algnov against the stem, from ${novStems[0]} to ${novStems[novLast]}: the time in minutes and RAM in gigabytes, on 16 threads. ` +
+      `At stem ${novStems[novLast]} they are ${time(novTime[novLast])} and ${novGib(novRam[novLast])}.`,
+  }) +
+  '<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem</th><th scope="col">Time</th>' +
+  '<th scope="col">RAM</th><th scope="col">Runs</th></tr></thead><tbody>' +
+  novStems.map((n, i) => `<tr><th scope="row">${n}</th><td>${sec(novTime[i])}</td><td>${novGib(novRam[i])}</td><td>${novRuns[i]}</td></tr>`).join("") +
+  '</tbody></table></div><p class="legend"><a href="/data/ext/algnov-timing.json" download>The points and the method [JSON]</a></p></details>';
 /** The program for the algebraic Novikov spectral sequence, a repository of its own (Konrad, 2026-12-22). */
 const NOVIKOV =
   '<h2 id="algebraic-novikov">Our program: the algebraic Novikov spectral sequence with its differentials</h2>' +
@@ -137,10 +191,10 @@ const NOVIKOV =
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
   `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products. On 8 cores that " +
-  "took 21 minutes and 11 GB of memory; to stem 120 it takes 2.5 minutes and 2.6 GB.</p>" +
+  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products.</p>" +
   '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and many of them from stem 110 on rest on its differentials alone. ' +
   "No group in the atlas rests on it.</p>" +
+  NOVIKOV_COST +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
   "with degrees doubled. Over it a minimal resolution to stem 150 has only 1,052 generators.</li>" +
