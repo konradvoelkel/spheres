@@ -1244,10 +1244,12 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   const top = await page.locator("#not-seen > .wanted").evaluate((e) => e.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(0);
   await page.goto("/refs/");
-  const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
+  // the first unseen work of the page, so that the test survives the day somebody reads it
+  const unseen = await page.locator("ol.unseen > li").first().getAttribute("id");
+  const badge = page.locator(`#${unseen.replace("unseen-", "ref-")} a.badge`, { hasText: "not yet seen" });
   await badge.click();
-  await expect(page).toHaveURL(/#unseen-Oda1979$/);
-  await expect(page.locator("#unseen-Oda1979")).toContainText("Would settle:");
+  await expect(page).toHaveURL(new RegExp(`#${unseen}$`));
+  await expect(page.locator(`#${unseen}`)).toContainText("Would settle:");
   await expect(page.locator("#reflist a.badge", { hasText: "not yet seen" })).toHaveCount(
     await page.locator("ol.unseen > li").count(),
   );

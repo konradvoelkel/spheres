@@ -5100,3 +5100,12 @@ Not entered: Toda 1966 and 1968.
 - $E^2\eta^{*\prime}$: stably $\eta^{*\prime}$ lies in $\langle\sigma,4\sigma,\eta\rangle\supset\langle\sigma,2\sigma,2\eta\rangle\ni0$, with indeterminacy $\{\sigma\mu\}$. So it is $0$ after adding $\sigma_{15}\mu_{22}$ to $\eta^{*\prime}$ if needed, which stays in the bracket.
 - Misprints in Toda's proofs, without effect on the theorems: p. 97 has $\nu_5\sigma_6\nu_{15}$ and $\nu_5\eta_7\mu_8$ for $\nu_5\sigma_8\nu_{15}$ and $\nu_5\eta_8\mu_9$; p. 99 $\nu_5\zeta_9$ for $\nu_5\zeta_8$; p. 149 $E^2\bar\mu'\sigma_{16}$ and $\eta_2\mu'\sigma_{15}$ for
   $E^2\mu'\sigma_{16}$ and $\eta_2\mu'\sigma_{14}$.
+
+## Log, 2026-12-23 (Claude, Oda 1979; the Hopf invariant of $\kappa_7$)
+
+- Oda 1979, a scan of the journal version in Konrad's library (SHA-256 5d9c4d6aaaf74b37), page images: Theorem 1 (pp. 50–52), Theorem 2 (pp. 80–81), Theorem 3 (pp. 104–106), Proposition 9.20 (pp. 144–145), and pp. 60, 82, 83, 111,
+  113, 142. It was marked as not seen until now, and its groups were cited through Yang et al. 2026. The proofs were not checked, and Proposition 9.10 (stem 32) was not read.
+- Compared by a script, from the orders typed from the page images: 196 pairs (stem, sphere) in stems 25 to 31 and $n=2,\dots,5$ in stem 33 are equal to Yang et al., Appendix B, whose groups the atlas has. By eye: $n=6,7,8$ in stem 33,
+  up to the extensions that Oda leaves open. $\pi_{39}(S^6)$ has order $2^8$ on p. 145, as in the atlas; the announcement of 1977 (part II, p. 218) has $2^7$.
+- The four misprints in relations that Yang et al. name (pp. 250–251) are in this copy, on pp. 60, 82, 111 and 113. No entry of the atlas uses these relations.
+- $H(\kappa_7)=\bar\nu_{13}$: Yang et al. 2026, page image of p. 35, item (10), for the $\kappa_7$ with $2\kappa_7=\bar\nu_7\nu_{15}^2$. They credit a paper on the 32-stem, which was not read for this.
