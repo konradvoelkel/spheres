@@ -29,7 +29,7 @@ def page(
 
     everything = [(0, 0), *bidegrees]
     pages.b = SimpleNamespace(mul2=mul2, dim=dict.fromkeys(everything, 1))
-    pages.chart, pages.seed = None, 0
+    pages.chart, pages.seed, pages.extra = None, 0, None
     pages.r, pages.top = r, 40
     pages.E = {k: Quotient([1], []) for k in everything}
     pages.im = {k: [] for k in everything}

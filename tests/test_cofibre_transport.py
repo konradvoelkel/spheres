@@ -369,3 +369,121 @@ def test_the_product_cell_0_is_a_generator_and_an_empty_cell_is_zero() -> None:
     assert ext.products[1, unit] == []
     assert (2, unit) not in ext.products
     assert ext.products[3, unit] == [((7, 1, 1), 2)]
+
+
+def small_ext(*gens: tuple[ct.Gen, int, int | None]) -> ct.Ext:
+    """Ext with the generators (name, weight, tau-torsion), listed down to weight 0."""
+    ext = ct.Ext()
+    for g, w, t in gens:
+        ext.weight[g], ext.torsion[g] = w, t
+        ext.by_bidegree[g[0], g[1]].append(g)
+        for j in range(w + 1 if t is None else t):
+            deg = (g[0], g[1], w - j)
+            ext.index[g, j] = (deg, len(ext.basis[deg]))
+            ext.basis[deg].append((g, j))
+    return ext
+
+
+X, Y1, Y2 = (10, 2, 0), (9, 4, 0), (9, 4, 1)
+
+
+def test_a_target_and_its_tau_multiples_are_permanent() -> None:
+    ext = small_ext((X, 5, None), (Y1, 5, 2), (Y2, 5, None))
+    out = {e: ct.Verdict("open", "-") for e in ext.index}
+    out[X, 0] = ct.Verdict("dies", "B1!", "d_2(x) = 9.4.0")
+    assert ct.apply_targets(ext, out, 20) == 2
+    assert out[Y1, 0].rule == out[Y1, 1].rule == "D"
+    assert out[Y2, 0].status == "open"
+
+
+def test_a_sum_that_is_a_target_says_nothing_about_its_summands() -> None:
+    ext = small_ext((X, 5, None), (Y1, 5, 1), (Y2, 5, None))
+    out = {e: ct.Verdict("open", "-") for e in ext.index}
+    out[X, 0] = ct.Verdict("dies", "B1!", "d_2(x) = 9.4.0 + 9.4.1")
+    assert ct.apply_targets(ext, out, 20) == 5
+    assert out[Y1, 0].status == out[Y2, 0].status == "open"
+    assert out[Y2, 1].rule == "D"  # tau kills the first summand
+
+
+def test_a_target_that_supports_a_differential_is_a_contradiction() -> None:
+    ext = small_ext((X, 5, None), (Y1, 5, None))
+    out = {(X, 0): ct.Verdict("dies", "B1!", "d_2(x) = 9.4.0")}
+    out[Y1, 0] = ct.Verdict("dies", "B1*", "i(x) supports d_2")
+    ct.apply_targets(ext, out, 20)
+    assert out[Y1, 0].status == "contradiction"
+
+
+@pytest.mark.parametrize(
+    ("pages", "status", "detail", "left"),
+    [
+        ("2,6", "dies", "d_2(x) = 9.4.0", ""),
+        ("2,3,6", "open", "", "2,3"),
+        (
+            "6",
+            "contradiction",
+            "dies classically by page 3, open only on 6",
+            "",
+        ),
+        ("all", "open", "", "all"),
+    ],
+)
+def test_a_classical_death_is_one_over_c(
+    pages: str, status: str, detail: str, left: str
+) -> None:
+    ext = small_ext((X, 5, None), (Y1, 5, None))
+    out = {(X, 0): ct.Verdict("open", "-", "", pages)}
+    ct.apply_classical(ext, out, {(10, 2): 3})
+    v = out[X, 0]
+    assert (v.status, v.detail, v.pages) == (status, detail, left)
+    if status == "dies":
+        assert ct.classical_verdict(ext, X, 0, v) == "dies"
+
+
+def test_a_classical_death_says_nothing_about_torsion_and_never_meets_a_cycle() -> (
+    None
+):
+    ext = small_ext((X, 5, 2), (Y1, 5, None))
+    out = {(X, 0): ct.Verdict("open", "-", "", "2")}
+    ct.apply_classical(ext, out, {(10, 2): 3})
+    assert out[X, 0].status == "open"
+    ext = small_ext((X, 5, None))
+    out = {(X, 0): ct.Verdict("survives", "Z")}
+    ct.apply_classical(ext, out, {(10, 2): 3})
+    assert out[X, 0].status == "contradiction"
+
+
+def test_an_undecided_image_leaves_targets_outside_ker_i_possible() -> None:
+    """110.13.1: i(x) is listed only inside a sum, so a target that is no tau-multiple stays possible."""
+    ext = small_ext((X, 5, None), (Y1, 5, None))
+    co, maps = ct.Cofibre(), ct.Maps()
+    co.top_page = 3
+    rules = ct.Rules(ext, co, maps)
+    deg = (10, 2, 5)
+    assert ct.possible_target(rules, (X, 0), deg, 2)  # i(x) is not known
+    maps.bottom[X] = (deg, 1)
+    assert ct.possible_target(rules, (X, 0), deg, 2)  # known, undecided
+    co.permanent[deg] = space_of(1)
+    assert not ct.possible_target(rules, (X, 0), deg, 2)
+    assert not ct.possible_target(rules, (X, 0), deg, 3)  # nothing there
+
+
+def test_what_the_table_of_the_cofibre_leaves_open_may_be_hit() -> None:
+    """A target `?`, a page beyond the table, and a class checked only up to some page: none of them reads as zero."""
+    tgt = (9, 6, 5)
+    co = ct.Cofibre()
+    co.basis[tgt] = ["0", "1"]
+    co.diff[2][10, 4, 5] = [(1, 0b01, tgt)]
+    ct.collect_boundaries(co)
+    assert len(co.may_be_hit(tgt, 2)) == 0
+    assert len(co.may_be_hit(tgt, 3)) == 1
+    assert len(co.may_be_hit(tgt, 40)) == 1  # beyond the last page of the table
+    co.unnamed[tgt] = 3
+    assert len(co.may_be_hit(tgt, 3)) == 1
+    assert len(co.may_be_hit(tgt, 4)) == 2
+    del co.unnamed[tgt]
+    far = (10, -9, 5)  # a d_15 of it would land here
+    co.cycles_through[far] = 15
+    assert len(co.may_be_hit(tgt, 40)) == 1
+    co.cycles_through[far] = 14
+    assert len(co.may_be_hit(tgt, 15)) == 1
+    assert len(co.may_be_hit(tgt, 16)) == 2
