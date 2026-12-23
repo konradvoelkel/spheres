@@ -1,4 +1,4 @@
-"""What a reference says of itself (SPEC §13.48): the mathematics and what was read, not how the copy came to us."""
+"""What a reference says of itself (SPEC §13.49): the mathematics and what was read, not how the copy came to us."""
 
 import re
 from pathlib import Path

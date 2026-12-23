@@ -78,7 +78,7 @@ const unseenSection = !UNSEEN.length
 const citingUrl = (id) =>
   id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
 
-/** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.48). */
+/** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.49). */
 const refNotes = (r) =>
   [
     ["Contains", r.contains],

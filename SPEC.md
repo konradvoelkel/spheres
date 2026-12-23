@@ -2887,7 +2887,7 @@ in the end. Such a value is never `citation_checked`: that level says that a cit
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
 
-### 13.48 What a reference says of itself (Konrad, 2026-12-23; implemented the same day)
+### 13.49 What a reference says of itself (Konrad, 2026-12-23; implemented the same day)
 
 A reference's `note` had mixed three things: what the work proves, how its notation translates, and how the copy that was read looked. It is
 replaced by three optional fields, shown on `/refs/` in this order: **`contains`** (statements the atlas uses, with their numbers), **`notation`** (the work's

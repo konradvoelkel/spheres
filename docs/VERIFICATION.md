@@ -4983,7 +4983,7 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   undetermined; 85 and 86 have no value to compare.
 - Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
 
-## Log, 2026-12-23 (Claude, the references' bibliographic data and notes, SPEC §13.48)
+## Log, 2026-12-23 (Claude, the references' bibliographic data and notes, SPEC §13.49)
 
 - DOIs, volumes, pages and years: 108 DOIs added and 29 works listed as preprints given their published version, each from the publisher's record at Crossref, matched by title, authors
   and, where the atlas had them, volume and pages. The published versions themselves were not opened; `read` still names the version that was. Years: the year of the volume, where the
