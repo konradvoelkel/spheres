@@ -2634,8 +2634,14 @@ test("the cofibre of τ: every differential of the chart is in the table, and a 
   await page.locator('#c-19-4-10 a[href^="/ext/"]').click();
   await expect(page).toHaveURL(/\/ext\/mod-tau\/#c-18-4-10$/);
   await expect(page.locator("#c-18-4-10")).toContainText("d₂ = h₀²e₀");
+  // the stems 61 to 95: what is not settled is said, and a differential to stem 60 leads to the other page
+  await page.goto("/ext/mod-tau/2/higher/");
+  await expect(page.locator("#c-95-4-49")).toContainText("d₂ to d₁₄ vanish");
+  await page.locator('#stem-61 + td a[href^="/ext/mod-tau/2/#c-60-"]').first().click();
+  await expect(page).toHaveURL(/\/ext\/mod-tau\/2\/#c-60-/);
+  await expect(page.locator("li:target")).toContainText("hit by");
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["", "2/", "eta/", "nu/"]) {
+  for (const path of ["", "2/", "eta/", "nu/", "higher/", "2/higher/", "eta/higher/", "nu/higher/"]) {
     await page.goto(`/ext/mod-tau/${path}`);
     await expect(page.locator("svg.ext-chart")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);

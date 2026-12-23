@@ -99,7 +99,13 @@ export const SUB = (path) =>
     [
       "Spectra",
       path.startsWith(MOD_TAU.path)
-        ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path === to])
+        ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path.replace("higher/", "") === to])
+        : [],
+    ],
+    [
+      "Stems",
+      path.startsWith(MOD_TAU.path)
+        ? [["", "0 to 60"], ["higher/", `61 to ${MOD_TAU.last}`]].map(([h, text]) => [path.replace("higher/", "") + h, text, "", null, path.endsWith("higher/") === (h !== "")])
         : [],
     ],
   ]);

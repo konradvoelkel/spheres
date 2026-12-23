@@ -6,7 +6,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 ## Unreleased
 
 - [`/ext/mod-tau/`](https://spheres.konradvoelkel.com/ext/mod-tau/): the first chart of the atlas with differentials, the Adams spectral sequence of the cofibre of $\tau$ over
-  $\mathbb{C}$ at 2 to stem 60, computed with [`algnov`](https://github.com/konradvoelkel/algnov). Every class says what becomes of it and which class over $\mathbb{C}$ it comes from.
+  $\mathbb{C}$ at 2 to stem 95, computed with [`algnov`](https://github.com/konradvoelkel/algnov). Every class says what becomes of it and which class over $\mathbb{C}$ it comes from.
   Three more pages do the same for the cofibres of 2, $\eta$ and $\nu$ modulo $\tau$, for which we know of no published table.
 - Faster checks (`research/fast-ci.md`): `check.sh` runs its checks side by side (about 2 minutes instead of 3½ without Lean); CI runs in parallel jobs, builds the
   Lean library only when something it reads has changed (`scripts/lean_key.py`) and then from the last build of `main`, and checks everything from scratch every

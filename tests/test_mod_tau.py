@@ -88,7 +88,7 @@ def test_differentials_and_products_have_the_right_degrees(
 ) -> None:
     rows = data["rows"]
     targets = []
-    for n, f, w, _, *products, page, target, _ in rows:
+    for n, f, w, _, *products, page, target, _, _ in rows:
         for (dn, dw), terms in zip(SHIFT, products, strict=True):
             assert all(rows[t][:3] == [n + dn, f + 1, w + dw] for t in terms)
         assert (page == 0) == (target is None)
@@ -187,3 +187,11 @@ def test_the_first_classes(name: str) -> None:
     unit = {"2": (2, 1, 1), "eta": (2, 1, 1), "nu": (4, 2, 2)}[name]
     assert dimension[unit] == 1
     assert (n0, 0, w0) not in dimension
+
+
+@every
+def test_what_is_not_proved_is_marked(data: dict[str, Any]) -> None:
+    """To stem 94 every differential is known; the one class in stem 95 and the one after it are marked."""
+    marked = [r for r in data["rows"] if r[10] is not None]
+    assert all(r[7] == 0 and r[10] == 14 and r[0] >= 95 for r in marked)
+    assert len(marked) <= 1

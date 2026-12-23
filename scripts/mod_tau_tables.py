@@ -1,7 +1,7 @@
 """The Adams spectral sequences of the cofibres of tau, and of 2, eta and nu modulo tau, over C, with their differentials, as the site
 shows them (`/ext/mod-tau/`).
 
-    uv run python scripts/mod_tau_tables.py TABLES MAPS COFIBRES [--last 61] [--check]
+    uv run python scripts/mod_tau_tables.py TABLES MAPS COFIBRES [--last 96] [--check]
 
 TABLES is a folder that `scripts/cmot_basis.py` of the atlas's program algnov (https://github.com/konradvoelkel/algnov) wrote:
 E_2 with its products and all d_r in the basis of `cmot`; MAPS the `maps.csv` of its `scripts/cmot_maps.py`: the maps i: S -> S/tau and
@@ -24,8 +24,11 @@ row starts a tail:
 - `tN`, `tN/M/...`: a class that goes to N, or to the sum N + M + ..., on the top cell. It is one choice among these.
 
 **Tails.** Many classes start a tower: their multiples by all powers of h_1 are nonzero, with the same differentials as far as the
-tables were followed (stem 90). The basis is chosen to respect this, and the towers are left out after their first class, or after
+tables were followed (stem 106). The basis is chosen to respect this, and the towers are left out after their first class, or after
 the last one that has a differential with a class outside such a tower. `goes_on` marks the class after which a tower is left out.
+
+**What is not proved.** `zero_through` is null, but for the classes without a differential for which the tables prove d_r = 0 only up to
+some r: there it is this r. No longer differential is known on them, and none is excluded.
 """
 
 from __future__ import annotations
@@ -50,7 +53,7 @@ COMPLEXES = (
     ("mod-tau-cofibre-nu.json", "Cnu", "nu", (4, 2)),
 )
 PRODUCTS = "products.csv"
-FAR = 90  # how far a tail is followed
+FAR = 106  # how far a tail is followed
 TOWER = 24  # the h_0-tower over the unit of a cell has no end; the file has it up to this filtration
 type Key = tuple[int, int, int]  # stem, filtration, weight
 type Vector = frozenset[int]
@@ -157,6 +160,8 @@ class Page:
         self.cells = cells
         self.rows: dict[Key, list[Pair]] = defaultdict(list)
         self.dimension: dict[Key, int] = {}
+        self.open: dict[Key, int] = {}  # d_r = 0 is proved up to this r only
+        self.proved: dict[Key, list[Vector]] = defaultdict(list)
         self.h: dict[tuple[int, Key, int], Vector] = {}
         for key, r in self.read(tables / "degrees.csv"):
             if r["differentials"] not in ("complete", "h1"):
@@ -169,7 +174,9 @@ class Page:
         for key, r in self.read(tables / "permanent.csv"):
             self.rows[key].append((0, vector(r["class"]), ZERO))
             if r["zero_through"] != "all":
-                raise SystemExit(f"{key}: a differential is not excluded")
+                self.open[key] = int(r["zero_through"])
+            else:
+                self.proved[key].append(vector(r["class"]))
         for key, r in self.read(tables / PRODUCTS):
             for i in SHIFT:
                 if r[f"h{i}"] != "?":
@@ -363,6 +370,15 @@ class Page:
         for c in every:
             c.tail = id(c) in tail
 
+    def zero_through(self, c: Class) -> int | None:
+        """Up to which r the vanishing of d_r is proved, None if it is for every r or if the class has a differential."""
+        if c.key not in self.open or c.page or c.source:
+            return None
+        proved = Span()
+        for x in self.proved[c.key]:
+            proved.add(x)
+        return self.open[c.key] if proved.reduce(c.x)[0] else None
+
     def table(self) -> tuple[list[list[object]], int]:
         basis = self.basis = self.adapted()
         self.mark_tails(basis)
@@ -400,6 +416,7 @@ class Page:
                     c.page,
                     target,
                     int(c.next is not None and c.next.tail),
+                    self.zero_through(c),
                 ]
             )
         return out, sum(self.dimension[k] for k in self.shown) - len(shown)
@@ -529,6 +546,7 @@ def write(
             "page",
             "target",
             "goes_on",
+            "zero_through",
         ],
     }
     lines = ",\n".join(json.dumps(r, separators=(",", ":")) for r in rows)
@@ -568,7 +586,7 @@ def main() -> int:
     parser.add_argument("tables", type=Path)
     parser.add_argument("maps", type=Path)
     parser.add_argument("cofibres", type=Path)
-    parser.add_argument("--last", type=int, default=61)
+    parser.add_argument("--last", type=int, default=96)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     stale = 0

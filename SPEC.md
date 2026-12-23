@@ -2737,11 +2737,13 @@ $t\le8$ (P4, P5). Not built: differentials of the sphere, extensions, other base
   (Konrad, 2026-12-22) are drawn from the large table up to stem 95, in three parts, and link each class to its line below; the text says
   everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to
   $t\le60$ of `scripts/ext_motivic.py` stay as an independent check, for E103 and as downloads.
-- **The cofibre of τ** (Konrad, 2026-12-23): `/ext/mod-tau/` shows its Adams spectral sequence over ℂ to stem 60 with every differential, from
+- **The cofibre of τ** (Konrad, 2026-12-23): `/ext/mod-tau/` shows its Adams spectral sequence over ℂ to stem 95 with every differential, from
   `algnov` and the maps between it and Ext over ℂ. `scripts/mod_tau_tables.py` writes `data/ext/mod-tau-2.json`: in each degree a basis in which
   every differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, and the $h_1$-towers
   after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
   (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$.
+  Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`; Konrad, 2026-12-23): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved,
+  the file (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
 - **Names.** `scripts/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree,
   torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to multiples of τ and classes killed by a
   smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.

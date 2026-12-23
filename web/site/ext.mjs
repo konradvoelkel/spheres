@@ -22,7 +22,12 @@ for (const c of classical) c.over.under = c;
 if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
 
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/mod-tau/": "mod-tau-2.json", "/ext/mod-tau/2/": "mod-tau-cofibre-2.json", "/ext/mod-tau/eta/": "mod-tau-cofibre-eta.json", "/ext/mod-tau/nu/": "mod-tau-cofibre-nu.json" };
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", ...Object.fromEntries(
+    [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
+      ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
+    ),
+  ),
+};
 /** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
@@ -47,7 +52,10 @@ export const EXT = {
 export const PARTS = [0, 1, 2].map((i) => [i * 32, Math.min(LAST_STEM, i * 32 + 31)]);
 /** The cofibre of τ with its differentials (scripts/mod_tau_tables.py). The file has one stem more than the page: what hits the last one. */
 const T = load("mod-tau-2");
-export const MOD_TAU = { ...T, path: "/ext/mod-tau/", last: T.last_stem - 1, classes: classesModTau(T, overC) };
+if (T.last_stem !== LAST_STEM + 1) throw new Error("ext: the table modulo τ does not end one stem after the names");
+/** With that stem, where the classes over ℂ have no published names. */
+const oneMore = classesOverC(CSV, NAMES.rows, T.last_stem).filter((c) => c.stem > LAST_STEM);
+export const MOD_TAU = { ...T, path: "/ext/mod-tau/", last: T.last_stem - 1, classes: classesModTau(T, [...overC, ...oneMore]) };
 /** The cofibres of 2, η and ν modulo τ, on the same stems. */
 export const SMALL = [
   ["2", "2"],
