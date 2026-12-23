@@ -262,7 +262,7 @@ const ODD_PRIMES =
   "The program takes R ≥ 2p + 2 and stops if two classes are so far apart that it could have missed a differential between them.</li></ol>" +
   '<h3 id="odd-memory">Memory, not time, sets the limit</h3><p>From about p = 7 on a run fills the memory of the machine long before it has run for an hour: ' +
   "the time grows like the 7th to 9th power of the range, the memory like the 5th to 6th. So for the primes above 10 we changed the program to use less memory, at the price of more time. " +
-  "The output stayed the same, byte for byte, in every case compared. The tables now on the site were computed before these changes; the longer runs use them.</p><ol>" +
+  "The output stayed the same, byte for byte, in every case compared. The tables on the site for p = 7 and 13 were computed before these changes, the others with the first two of them.</p><ol>" +
   "<li><strong>One sweep over the degrees.</strong> A product into degree t needs only the degrees t, t − 1 and t − p. So the program goes through the degrees once and drops what is " +
   "older, keeping to the end only the values that define the resolution and the maps for the products. This alone takes about a third of the memory, with no extra time.</li>" +
   "<li><strong>Short numbers.</strong> The kept values are integers modulo pᴿ, which take 3 or 4 machine words at the larger primes. Most of them are divisible by a high power of p, and " +
@@ -318,8 +318,7 @@ const ODD_COST =
     ({ path, prime, tmax, complete_to_stem: stem, program_run: r }) =>
       `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
   ).join("") +
-  "</tbody></table></div><p>By extrapolation from these runs, 32 GB of memory are used up from p = 7 on after about an hour or less, so memory sets the range. <a href=\"/tools/#odd-memory\">The present version</a> needs about a sixth of it and gives the same output: a product into degree t " +
-  "needs only the degrees t, t − 1 and t − p, so older ones can be dropped.</p>";
+  "</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href=\"/tools/#odd-memory\">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>";
 
 page(SPEED, {
   title: "What our programs cost, and why cmot is fast",

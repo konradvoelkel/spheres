@@ -167,6 +167,11 @@ At 3, 5, 7, 11, 13 a longer run would go beyond it. The longer tables were check
 resolution and the two maps. Same output byte for byte in eight cases, about a third of the memory, and the same processor time ($p=11$, $t\le220$: 7.0 and 7.1 s, 190 and 75 MB). So the memory column of the forecast is too
 pessimistic; a new one needs measurements on a quiet machine. A further saving, not built: the products by $\alpha_1$ and $\beta_1$ in two runs.
 
+**Longer runs** (2026-12-23, Konrad's stems, with the version of the section above; 2 threads, beside other work). $p=3$: $t\le78$, stem 261, 318 s, 2.1 GB. 5: $t\le137$, stem 1,046, 676 s, 3.6 GB.
+11: $t\le416$, stem 8,262, 506 s, 2.9 GB. 17: $t\le670$, stem 21,390, 408 s, 1.3 GB. 19: $t\le765$, stem 27,492, 298 s, 1.1 GB. 23: $t\le965$, stem 42,418, 354 s, 1.3 GB. These are the tables on
+the site now (7 and 13 are those above). All agree with the shorter tables on the common range and pass lines 1 and 2 and Theorem 4.4.20; `sseq` was compared only on the ranges above. The stem bounds are
+unchanged (they cover the published ranges only).
+
 **Larger primes** (2026-12-23, Konrad asked for 29 to 47). Runs to $t=128$ at 29, 31, 37, 41, 43, 47 take a twentieth of a second each and agree with `check_formulas.py` in every line; they lie far inside
 Toda's range ($(p^2+2p)q-4$) and Aubry's ($(3p^2+4p)q$), so nothing is new and nothing is published. At 47 the default $R=2p+2$ needs 9 words, more than the program has; $R=40$ suffices below $t=128$.
 The cost to the end of Aubry's range is a guess (on `/ext/odd/#larger`): runs to $t=p^2+2p$ measured at 11 to 29 (at 29: 64 s, 120 MB, one thread), extrapolated in $t$ with the exponents 7 to 8 (time) and

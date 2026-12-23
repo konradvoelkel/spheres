@@ -5,6 +5,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The tables at the odd primes go further: complete to stem 261 at $p=3$, 1,046 at 5, 8,262 at 11, 21,390 at 17, 27,492 at 19 and 42,418 at 23 (7 and 13 unchanged).
 - The draft of a Tau Ceti roadmap for **Milnor–Witt K-theory of fields** is complete (`research/roadmaps/MilnorWittKTheory/`): six layers, from the presentation in every
   characteristic to a sheaf on the small Nisnevich site of a normal scheme, with a survey of what Tau Ceti already has. Not filed there.
 - The Ext pages, the tools, the essays and other long pages have the list of their sections beside the text; on the Ext pages it also leads to the parts of the chart and to
