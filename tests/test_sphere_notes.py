@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from conftest import ValidateCodes, minimal
+from conftest import ValidateCodes, minimal, real_bundle
 from test_codes import note
 
 
@@ -48,13 +48,8 @@ def test_about_needs_a_source_or_a_target(
 
 def test_bundle_sphere_links() -> None:
     """S^{7,4} realizes to S^7 (complex) and to S^3 (real) and goes to the sphere spectrum; the étale atlas has no sphere pages."""
-    import json
-    from pathlib import Path
-
-    p = Path(__file__).resolve().parents[1] / "build" / "atlas-bundle.json"
-    if not p.exists():
-        pytest.skip("no bundle built")
-    links = json.loads(p.read_text())["sphere_links"]
+    # not the bundle in build/, which the site's build may be writing now (check.sh)
+    links = real_bundle()["sphere_links"]
     got = {
         (x["map"], x["from_key"], x["to_key"])
         for x in links
