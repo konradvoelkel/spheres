@@ -107,7 +107,7 @@ Settled by this, as far as the inputs hold:
 2. **A page** `/ext/odd/`: one chart per prime. One statement at its top: why there is no motivic page at odd primes.
 3. **Bounds** for the 3-primary part in the stems 109 to 158, as for the 2-primary part, and the values of §3 with the mark of SPEC §13.46. This is the open item in `TODO.md`.
 4. **Table A3.5 to stem 1000** as entries from Ravenel, compared with the program first.
-5. **Two entries for `/dissent/`**, after a second reading: Table A3.4, stem 107, and Theorem 4.4.20 at $p=3$ in its last degree (§6).
+5. **Two entries for `/corrections/`**, after a second reading: Table A3.4, stem 107, and Theorem 4.4.20 at $p=3$ in its last degree (§6).
 6. The program: published beside `algnov`, or a folder there.
 
 ## 5. Open
