@@ -65,7 +65,7 @@ page("/ext/explainer/", {
     "(for the classical Adams spectral sequence, the stems completed at 2 — " +
     `${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}; over ℂ, ${cite("DuggerIsaksen2010", "Corollary 7.15")}), and ` +
     "that no differential has been missed. A page with every differential known is a complete computation; a page with " +
-    "some of them known gives bounds, which is where this atlas stands beyond stem 91.</p>\n" +
+    "some of them known gives bounds, which is where this atlas stands in most stems beyond stem 93.</p>\n" +
     // 2. Adams
     '<h2 id="adams">The Adams spectral sequence</h2>\n' +
     "<p>Its E₂ page is Ext over the Steenrod algebra: Ext<sup>f,t</sup>(𝔽₂, 𝔽₂), drawn with the stem n = t − f across " +

@@ -2865,9 +2865,12 @@ computations in Rust are connected to the formalisation in Lean.
 ### 13.45 The first unknown stable stem (Konrad, 2026-12-23)
 
 Konrad asked for a landing page with the question people type into a search engine as its heading: `/first-unknown-stable-stem/`, "What is the first
-unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), stem 91
-(a conclusion of the atlas, `classical_stable_pi_91_lwx`), and the first stem with only a bound (92) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
-the list of stems on `/classical-stable/`, the pages of the stems from 84 to 92 and `/open/`.
+unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), the stems 91 to 93
+(conclusions of the atlas, `classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound (94) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
+the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
+
+The ranges for the 2-primary orders of the stems 91 to 127 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set
+of Lin, Wang and Xu by `scripts/ext_published_ranges.py`: a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values computed only here (Konrad, 2026-12-23; decided, the mark not built)
 

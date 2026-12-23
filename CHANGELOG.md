@@ -8,11 +8,15 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Faster checks (`research/fast-ci.md`): `check.sh` runs its checks side by side (about 2 minutes instead of 3½ without Lean); CI runs in parallel jobs, builds the
   Lean library only when something it reads has changed (`scripts/lean_key.py`) and then from the last build of `main`, and checks everything from scratch every
   night. The atlas is read with libyaml (new dependency PyYAML), 0.5 s instead of 7.3.
+- Stems 92 and 97: $\pi_{92}^s\cong(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^2$ and $\pi_{97}^s\cong(\mathbb{Z}/2)^7$, and the 2-primary part $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2$ of stem 110; stem 93
+  has order 80640, its group is open. For the order of the 2-primary part in the other stems up to 127 there is now
+  [a range](https://spheres.konradvoelkel.com/ext/large/#ranges), for example $2^6$ to $2^7$ in stem 94, where the atlas had $2^{17}$ as a bound. All of this is the atlas's conclusion from
+  the dataset of Lin, Wang and Xu, without a second reader.
 - Stem 91: $\pi_{91}^s\cong(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^3\oplus\mathbb{Z}/47$
   ([entry](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_91_lwx/)), the first whole group in the atlas beyond stem 90. No text read here states it:
   it is the atlas's conclusion from the dataset of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang and Xu, without a second reader.
 - [What is the first unknown stable stem?](https://spheres.konradvoelkel.com/first-unknown-stable-stem/): a page that answers this question. It is stem 84 by
-  the published table of Isaksen, Wang and Xu and stem 85 with the dataset of Lin, Wang and Xu; from 92 on the atlas has only bounds, from 154 on none.
+  the published table of Isaksen, Wang and Xu and stem 85 with the dataset of Lin, Wang and Xu; from 94 on the atlas has mostly only bounds, from 154 on none.
 - [`/ext/explainer/`](https://spheres.konradvoelkel.com/ext/explainer/), "In plain words": what a spectral sequence is, what the Adams spectral
   sequence, its motivic form and the cofibre of $\tau$ are, and why a page of them gives an upper bound and not a group, worked through for stem 126. Its
   last section says what the atlas's own unreviewed programs prove, what its Lean files prove, that nothing connects the two but the subject, and what a
