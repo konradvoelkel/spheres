@@ -48,6 +48,7 @@ import AtlasOfSpheres.Theory.Steenrod.MotivicResolution
 import AtlasOfSpheres.Theory.Steenrod.MotivicResolutionCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicResolutionData
 import AtlasOfSpheres.Theory.Steenrod.MotivicExt
+import AtlasOfSpheres.Theory.Steenrod.MotivicExtPairs
 import AtlasOfSpheres.Theory.Steenrod.MotivicSteenrod
 import AtlasOfSpheres.Theory.Steenrod.SteenrodAlgebra
 import AtlasOfSpheres.Theory.Steenrod.TruncatedResolution

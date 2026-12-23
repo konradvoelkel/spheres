@@ -106,7 +106,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
-  $t\le18$ (`SteenrodExt.lean`; over $\mathbb{C}$ for $t\le8$, `MotivicExt.lean`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
+  $t\le20$ (`SteenrodExt.lean`; over $\mathbb{C}$ for $t\le16$, `MotivicExt.lean`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
 - What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `TODO.md` M13):
 
   | Area | Defined here | Proved about it | Not proved |

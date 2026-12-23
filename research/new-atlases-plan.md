@@ -233,17 +233,17 @@ X1 and X2 are worth having even if X4 or X5 fails.
   this table would constrain every cell of the motivic stable atlas over ℂ (completed).
 - ℝ-motivic and C₂ Ext next, with the same checker.
 
-### 4.7 Result (2026-12-17)
+### 4.7 Result (2026-12-17; raised to t ≤ 20 on 2026-12-23)
 
-All of X1–X6 is done; the files are listed in `lean/README.md`, "Ext over the Steenrod algebra". The theorem is `finrank_extA`: for t ≤ 18 and
-every s, Ext^{s,t} is 𝔽₂ for s = t and at 26 further places, and 0 elsewhere. What differs from §4.4:
+All of X1–X6 is done; the files are listed in `lean/README.md`, "Ext over the Steenrod algebra". The theorem is `finrank_extA`: for t ≤ 20 and
+every s, the dimension of Ext^{s,t} is 1 for s = t, given by a list of places for s ≠ t (2 at (5, 20), else 1), and 0 elsewhere. What differs from §4.4:
 
 - **Step 3 does not need a minimal resolution.** Every homogeneous cycle of degree > N becomes a new generator. The result is far from minimal,
   but maps into a module in one degree t ≤ N do not see the new generators, and that is all Ext needs. So no finiteness and no choice of
   bases: `TruncatedResolution.extEquiv`, for any graded algebra that is zero in negative degrees.
 - **Products are read off the coproduct** of the monomials instead of Milnor's matrix formula; monomials are numbers 2ᵃ3ᵇ5ᶜ7ᵈ, so that the
   kernel multiplies them natively. This limits the present check to t ≤ 30.
-- X2 proves the primitive elements; that they are Ext¹ is not proved (Ext¹ for t ≤ 18 follows from the table).
+- X2 proves the primitive elements; that they are Ext¹ is not proved (Ext¹ for t ≤ 20 follows from the table).
 
 Time for one Lean file with the certificate and its check (`decide +kernel`, one core):
 

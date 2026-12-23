@@ -28,7 +28,7 @@ def test_the_places_in_the_theorem_are_the_generators() -> None:
     places = [
         (int(s), int(t)) for s, t in re.findall(r"\((\d+), (\d+)\)", listed[1])
     ]
-    resolution = Resolution(18)
+    resolution = Resolution(20)
     assert places == [
         (s, t) for s, g in enumerate(resolution.gens) for t in g if s != t
     ]

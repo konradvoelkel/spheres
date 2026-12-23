@@ -2711,8 +2711,8 @@ $\operatorname{SO}(9)$.
 ### 13.38 The steps of a computation (Konrad, 2026-12-21; `research/ext-pages-plan.md`)
 
 Decided with K5 of `research/elements-spectra-ext-plan.md`: D1–D4 and D6–D8 of the Ext plan as proposed there; D5 (ℝ before
-BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical for $t\le18$ and over ℂ for
-$t\le8$ (P4, P5). Not built: differentials of the sphere, extensions, other bases.
+BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical for $t\le20$ and over ℂ for
+$t\le16$ (P4, P5). Not built: differentials of the sphere, extensions, other bases.
 
 - **Layers.** Ext table → differentials → E∞ → extensions → group. The first three are no atlases of homotopy groups: they have pages of
   their own under the heading "How the groups are computed" and are not counted among the atlases.
@@ -2864,7 +2864,7 @@ computations in Rust are connected to the formalisation in Lean.
   program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
   what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext
   pilot in `lean/AtlasOfSpheres/Theory/Steenrod/`, whose certificates come from a Python program, for stem + filtration
-  ≤ 18 classically and ≤ 8 over ℂ. It promises no roadmap. Values that only the atlas's programs have
+  ≤ 20 classically and ≤ 16 over ℂ. It promises no roadmap. Values that only the atlas's programs have
   computed: §13.46.
 - **Numbers** come from the tables (`web/site/ext.mjs`), never from prose; the module fails the build if stem 126 loses
   its bound or gains a value.

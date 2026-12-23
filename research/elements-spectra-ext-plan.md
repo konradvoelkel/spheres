@@ -31,7 +31,7 @@ So the plan builds them together: the element names are the glue, and every chec
   two recent ones on Toda brackets (`Dong2024TodaBrackets`, `Dong2025TodaBracketsII`).
 - **Ext.** `data/ext/classical-2.json` and `data/ext/motivic-c-2.json` hold the classical and the ℂ-motivic Ext over the Steenrod algebra
   for t ≤ 60, computed by `scripts/ext_motivic.py`, each class with its products by h₀, h₁, h₂ and the names of Isaksen's Table 8; tests
-  compare them. Ext over ℂ is proved in Lean for t ≤ 8 and the classical table for t ≤ 18. No page shows them yet.
+  compare them. Ext over ℂ is proved in Lean for t ≤ 16 and the classical table for t ≤ 20. No page shows them yet.
 - **Spectra.** None has cells. tmf appears 71 times in the data, slices 89 times, KGL and KQ a few times, all in notes and statements of
   the sphere's entries. References already in the data that bear on the spectra include `Mahowald1981bo`, `CulverQuigley2020kq`,
   `AnanyevskiyElmantoRondigsYakerson2023`, `BalderramaOrmsbyQuigley2023`, `Hopkins2002ICM`, `RondigsSpitzweckOstvaer2019`, `Ravenel1984`
@@ -168,7 +168,7 @@ W1, W4 and the reading for W5 and W7 are independent and can start together. W2 
 W3 then makes the Ext layer visible.
 
 **Lean.** Nothing here needs Lean first. Two later steps fit the present Lean work: Ext over A(1) as a finite certificate (as for the Steenrod
-algebra, t ≤ 18), and statements of the form "the generator of order n" for the cells already proved. The Adams spectral sequence itself stays
+algebra, t ≤ 20), and statements of the form "the generator of order n" for the cells already proved. The Adams spectral sequence itself stays
 out of reach (`ext-pages-plan.md` §6, last note).
 
 ## 8. Decisions

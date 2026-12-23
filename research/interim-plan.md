@@ -60,7 +60,7 @@ these statements for them (M).
 
 **A3. Ext in Lean, wider.** The Ext tables over `A(1)` and `A(2)` (W4: `classical-A1-2`, `motivic-c-A1-2` to `t ≤ 40`;
 `classical-A2-2`, `motivic-c-A2-2` to `t ≤ 100`) get Lean statements in the form of the existing ones (Ext over `A` for
-`t ≤ 18`, over ℂ for `t ≤ 8`), proved as far as the computation is cheap. Independent of Tau Ceti (M).
+`t ≤ 20`, over ℂ for `t ≤ 16`), proved as far as the computation is cheap. Independent of Tau Ceti (M).
 
 **Not in the interim:** Lean statements for elements and Toda brackets (they need composition products, `HomotopySpheres`
 3A.3, not landed); statements for the new spectra (ko, tmf, kq need definitions Tau Ceti's `TopologicalKTheory` and #6633

@@ -28,7 +28,7 @@ sphere and the identification of its E₂ page with Ext were not found in either
 
 | Page | Maps | Reference |
 |---|---|---|
-| **Classical** | bounds the 2-primary classical stems | Lean for t ≤ 18 |
+| **Classical** | bounds the 2-primary classical stems | Lean for t ≤ 20 |
 | **ℂ-motivic** | τ = 1 gives the classical page; bounds the stems over ℂ, completed at 2 | Isaksen, *Stable stems*, arXiv 1407.8418v2, Prop. 3.0.2 (**read**); convergence: Dugger–Isaksen, arXiv 0901.1632, Cor. 7.15 (**read**) |
 | **ℝ-motivic** | from ℂ by the ρ-Bockstein spectral sequence Ext_ℂ[ρ] ⇒ Ext_ℝ; with ρ inverted it is the classical page with doubled degrees, (s, f) ↦ (2s+f, f, s+f) | Belmont–Isaksen, arXiv 2001.03606v1, §1.1; Dugger–Isaksen, arXiv 1502.01007v1, Thm 4.1 (both **read**) |
 | **C₂** | Ext_{C₂} = Ext_ℝ ⊕ Ext_{NC}: only the part of the negative cone is new | Guillou–Isaksen, arXiv 2404.14627v1, §4, after Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2 (both **read**) |
@@ -131,7 +131,7 @@ shows its weights. The drawer of a stem links to its classes, and back.
 | P2 | The two pages, the map τ = 1, links to and from the stems | L | P1 | each class and each stem finds the other |
 | P3 | The bound as a check: the order of every 2-primary stem against E₂ | S | P1 | the validator reports a value that is too large |
 | P4 | **Trial in Lean:** the algebra over ℂ, and a certificate for t ≤ 8, which contains the first class killed by τ, h₁⁴ in (4, 4, 4) | M | – | Ext over ℂ for t ≤ 8 is a theorem, or it is clear why not |
-| P5 | Lean over ℂ for t ≤ 18 (complete for stems 1 to 9; the classical table for 1 to 13), and the map τ = 1 | M | P4 | as for the classical table |
+| P5 | (built to t ≤ 16 on 2026-12-23) Lean over ℂ for t ≤ 18 (complete for stems 1 to 9; the classical table for 1 to 13), and the map τ = 1 | M | P4 | as for the classical table |
 | P6 | Layer 2 and 3: differentials and extensions, classical and over ℂ, first to stem 22 | L | P2 | E∞ and the extensions give exactly the values the atlas has |
 | P7 | ℝ: Ext_ℝ for s − w ≤ 11, then differentials and the 91 cells | L | P6, D8 | each new value has its source |
 | P8 | Ext over BP_*BP, and the exact sequence with the stems over ℂ | L | P2 | SPEC §13.33 checks it against the atlas |

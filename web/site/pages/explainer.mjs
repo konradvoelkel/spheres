@@ -158,8 +158,8 @@ page("/ext/explainer/", {
     "<p><strong>The one piece that is built.</strong> The pattern above runs in miniature in " +
     `${leanFile("SteenrodResolution.lean", "lean/AtlasOfSpheres/Theory/Steenrod/")}: a program writes a certificate, ` +
     "Lean checks it and derives Ext from the check, so the data are not trusted. " +
-    `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} is proved for stem + filtration ≤ 18, ` +
-    `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 8. The certificates come from a Python ` +
+    `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} is proved for stem + filtration ≤ 20, ` +
+    `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 16. The certificates come from a Python ` +
     "program of the atlas, not from the Rust ones, and those ranges are small beside the tables above. It is a theorem " +
     "about Ext; it proves no stable stem. The range is limited by the check in " +
     "Lean, not by the program that writes the certificate.</p>\n",

@@ -9,7 +9,7 @@ import AtlasOfSpheres.Theory.Steenrod.SteenrodResolutionData
 of the classical Adams spectral sequence, in the stem `t - s`.
 
 `ExtCertificate.finrank_ext` reads its dimension off a checked certificate, and `finrank_extA` is
-the result for `t ≤ 18` and every `s`. The certificate was found by a program; that it is right is
+the result for `t ≤ 20` and every `s`. The certificate was found by a program; that it is right is
 checked by Lean's kernel (`decide +kernel`, no compiled code). The Adams spectral sequence itself
 is not formalized, so this says nothing yet about the stable stems.
 -/
@@ -86,27 +86,28 @@ end ExtCertificate
 /-- The certificate passes the check, by computation in the kernel. -/
 theorem steenrodCertificate_check : steenrodCertificate.check = true := by decide +kernel
 
-/-- The places `(s, t)` with `s ≠ t`, `t ≤ 18`, where `Ext^{s,t}` is not zero. -/
+/-- The places `(s, t)` with `s ≠ t`, `t ≤ 20`, where `Ext^{s,t}` is not zero, each as often as its
+dimension says: twice at `(5, 20)` (the usual names there are `h₀⁴h₄` and `h₁d₀`). -/
 def extPlaces : List (ℕ × ℕ) :=
   [(1, 2), (1, 4), (1, 8), (1, 16), (2, 4), (2, 5), (2, 8), (2, 9), (2, 10), (2, 16), (2, 17),
-    (2, 18), (3, 6), (3, 10), (3, 11), (3, 12), (3, 17), (3, 18), (4, 11), (4, 13), (4, 18),
-    (5, 14), (5, 16), (6, 16), (6, 17), (7, 18)]
+    (2, 18), (2, 20), (3, 6), (3, 10), (3, 11), (3, 12), (3, 17), (3, 18), (3, 20), (4, 11),
+    (4, 13), (4, 18), (4, 19), (5, 14), (5, 16), (5, 19), (5, 20), (5, 20), (6, 16), (6, 17),
+    (6, 20), (7, 18)]
 
-/-- **`Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 18` and all `s`**: it is `𝔽₂` for
-`s = t` (the powers of `h₀`) and at the places of `extPlaces`, and `0` otherwise. -/
-theorem finrank_extA (s t : ℕ) (ht : t ≤ 18) : Module.finrank (ZMod 2) (ExtA s t) =
-    if s = t ∨ (s, t) ∈ extPlaces then 1 else 0 := by
+/-- **`Ext^{s,t}(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 20` and all `s`**: its dimension is `1`
+for `s = t` (the powers of `h₀`), and for `s ≠ t` the number of times `(s, t)` is in `extPlaces`:
+`2` at `(5, 20)`, `1` at the other places of the list, and `0` elsewhere. -/
+theorem finrank_extA (s t : ℕ) (ht : t ≤ 20) : Module.finrank (ZMod 2) (ExtA s t) =
+    if s = t then 1 else extPlaces.count (s, t) := by
   rw [ExtCertificate.finrank_ext steenrodCertificate_check s ht]
-  by_cases hs : s < 19
-  · have : ∀ s < 19, ∀ t < 19, (steenrodCertificate.degs s).count t =
-        if s = t ∨ (s, t) ∈ extPlaces then 1 else 0 := by decide +kernel
+  by_cases hs : s < 21
+  · have : ∀ s < 21, ∀ t < 21, (steenrodCertificate.degs s).count t =
+        if s = t then 1 else extPlaces.count (s, t) := by decide +kernel
     exact this s hs t (by omega)
   · have h1 : steenrodCertificate.degs s = [] :=
       List.length_eq_zero_iff.1 (steenrodCertificate.num_eq_zero (not_lt.1 hs))
-    have h2 : ∀ p ∈ extPlaces, p.1 < 19 := by decide
-    rw [h1, List.count_nil, ite_eq_right]
-    rintro (h | h)
-    · omega
-    · exact hs (h2 _ h)
+    have h2 : ∀ p ∈ extPlaces, p.1 < 21 := by decide
+    rw [h1, List.count_nil, ite_eq_right (by omega), List.count_eq_zero_of_not_mem]
+    exact fun h ↦ hs (h2 _ h)
 
 end AtlasOfSpheres
