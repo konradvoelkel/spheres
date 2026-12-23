@@ -5,7 +5,7 @@
  "tmax": 113,
  "complete_to_stem": 864,
  "script": "scripts/odd_prime_tables.py",
- "program": "oddnov, a program of the atlas; not published yet",
+ "program": "https://github.com/konradvoelkel/oddnov",
  "program_run": {"commit": "fea9dff", "digits": 48, "threads": 2, "seconds": 137.8, "gigabytes": 1.73},
  "longest_algebraic_differential": 7,
  "columns": ["s", "t", "f", "name", "p", "alpha1", "beta1"],

@@ -230,7 +230,7 @@ const ODD_PRIMES =
   "<p><code>oddnov</code> computes, at any odd prime p, the algebraic Novikov spectral sequence with its differentials, and from it the E₂-page of the " +
   "Adams–Novikov spectral sequence of the sphere: the groups Ext over BP<sub>*</sub>BP, and their products with p, with α₁, β₁ and any other chosen class. " +
   '<a href="/ext/odd/">The tables for the primes 3 to 23</a> come from it. It computes no Adams–Novikov differential, so it gives no stable stem. ' +
-  "It is about 1,800 lines of Rust without dependencies, and is not published yet.</p>" +
+  "It is about 1,800 lines of Rust without dependencies: <a href=\"https://github.com/konradvoelkel/oddnov\">github.com/konradvoelkel/oddnov</a>.</p>" +
   '<h3 id="odd-cost">What it costs</h3><p>One run for each table, on 2 threads of an AMD Ryzen 7 5700X, while another long computation used the machine. t is the degree ' +
   "divided by 2p − 2.</p>" +
   '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">t up to</th><th scope="col">Complete to stem</th><th scope="col">Time</th>' +

@@ -30,7 +30,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ext"
 PRIMES = (3, 5, 7, 11, 13, 17, 19, 23)
-PROGRAM = "oddnov, a program of the atlas; not published yet"
+PROGRAM = "https://github.com/konradvoelkel/oddnov"
 type Terms = list[list[int]]
 
 

@@ -2,7 +2,7 @@
 
 > 2026-12-23. The question is Konrad's. §1 answers it, §2 is the program and its checks at 3 and 5, §3 says what these two primes give the atlas,
 > §6 is about all primes to 23. **Built** (Konrad, 2026-12-23): the tables and the pages `/ext/odd/` (SPEC §13.47). Nothing has entered
-> `data/atlas.yaml`; the program (`oddnov`, a small separate one) is local and not published. Open: §5.
+> `data/atlas.yaml`; the program is [`oddnov`](https://github.com/konradvoelkel/oddnov), a small separate one, public since 2026-12-23. Open: §5.
 
 How sure each statement is: **read** = read at the locator; **measured** = computed on 2026-12-23; **ours** = an argument of this note, refereed by nobody.
 
