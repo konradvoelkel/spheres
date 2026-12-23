@@ -5,7 +5,7 @@
 The Atlas of Spheres is a collection of tables of homotopy groups of spheres: classical, $C_2$-equivariant, motivic
 and étale, stable and unstable. Every value comes with its hypotheses, the paper and the theorem or table it was taken
 from, and says whether that place was read and whether the value is proved in Lean. There are also tables for the groups
-acting on spheres ($\mathrm{SU}(n)$, $\mathrm{SO}(n)$, $\mathrm{Sp}(n)$ and the exceptional groups), and
+acting on spheres ($\mathrm{SU}(n)$, $\mathrm{SO}(n)$, $\mathrm{Sp}(n)$) and for the exceptional groups, and
 [maps between the theories](https://spheres.konradvoelkel.com/maps/), such as realization and stabilization, along
 which values are carried and checked.
 
