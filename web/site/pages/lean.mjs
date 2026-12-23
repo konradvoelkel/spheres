@@ -29,6 +29,7 @@ import {
   nProofsC2,
   nProofsClassical,
   nProofsGroups,
+  nProofsMotivic,
   nProvedLean,
   PROVED,
   TC,
@@ -226,8 +227,8 @@ page("/lean/", {
     (nProofs
       ? `${nProofs} statements have a proof: ${nProofsClassical} classical ones, most of them with TauCeti's ` +
         "theorems, some with Freudenthal's suspension theorem, which is proved in this project, and " +
-        `${nProofsGroups} about SU(n), SO(n) and Sp(n), ${nProofsC2} C₂-equivariant and ` +
-        `${nProofs - nProofsClassical - nProofsGroups - nProofsC2} motivic ones (the homotopy sheaves of 𝔾ₘ), ` +
+        `${nProofsGroups} about SU(n), SO(n), Sp(n) and G₂, ${nProofsC2} C₂-equivariant and ` +
+        `${nProofsMotivic} motivic ones (the homotopy sheaves of 𝔾ₘ), ` +
         "also proved here; every other proof is still " +
         "<code>sorry</code>."
       : "Every proof is still <code>sorry</code>.") +

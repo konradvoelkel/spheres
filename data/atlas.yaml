@@ -6600,33 +6600,36 @@ map_rules:
         S^{5,3} is the atlas's translation of the paper's (5,7).
     added: '2026-12-05'
   - id: af_real_realization_a3_onto_pi3_s2
-    title: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in every weight
+    title: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in weights $0$ to $5$
     map: real_unstable
-    where: p == 5 and q == 3 and a == b + 3 and b >= 0
+    where: p == 5 and q == 3 and a == b + 3 and b >= 0 and b <= 5
     property: surjective
     base: {id: R}
     level: sections
     status: proved
     statement: >-
-      For every $j\geq0$, real realization $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)=\mathbb{Z}$ is surjective:
+      For $0\leq j\leq5$, real realization $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)=\mathbb{Z}$ is surjective:
       the real points of $\mathbb{A}^3\smallsetminus0\to\mathrm{SL}_6/\mathrm{Sp}_6\to\mathbb{A}^5\smallsetminus0$ give $S^2\to SO(6)/U(3)\to S^4$, whose
-      connecting map is the Hopf map $\eta$, and the factor $\mathbf{I}^5$ of $\mathbf{F}_5$ carries it in every contraction.
+      connecting map is the Hopf map $\eta$, and the factor $\mathbf{I}^5$ of $\mathbf{F}_5$ carries it. The source states this for every $j\geq0$;
+      for $j\geq6$ it is wrong: the image is $2^{j-5}\mathbb{Z}$ (Asok–Fasel–Williams 2020, Proposition 3.2.1).
     sketch: >-
       $\pi_3(SO(6)/U(3))=\pi_4(O)=0$, so $\pi_3(\Omega S^4)\to\pi_3(S^2)$ is an isomorphism and the composite $S^3\to\Omega S^4\to S^2$ is $\eta$;
-      $\mathbf{I}^i(\mathbb{R})=\mathbb{Z}$ for $i\le5$, so every contraction of $\mathbf{F}_5$ is nonzero over $\mathbb{R}$ and the real realization of the
-      connecting map lifts the generator.
+      for $j\leq5$ the real realization of the connecting map on the $j$-th contraction of $\mathbf{F}_5$ reaches the generator.
     techniques:
       - {id: real_realization, role: primary}
       - {id: symplectic_fiber_sequences, role: contributory}
     citations:
-      - {ref: AsokFasel2015JAMS, locator: 'Corollary 5.4.1 and its proof; §5.4 (v4, p. 24)', note: 'for any j ≥ 0, real realization π^{A¹}_{3,j}(A³ ∖ 0)(R) → π₃(S²) = Z is surjective'}
+      - {ref: AsokFasel2015JAMS, locator: 'Corollary 5.4.1 and its proof; §5.4 (v4, p. 24)', note: 'printed for any j ≥ 0; corrected for j ≥ 6 by the next source'}
+      - {ref: AsokFaselWilliams2020, locator: 'Proposition 3.2.1 (v2, p. 17)', note: 'onto for j < 5, image 2^{j−5}Z for j ≥ 5'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-05'
       note: >-
         Corollary 5.4.1 and §5.4 read on the page image of arXiv 1209.5631v4, p. 24. The paper's (3, j) is the atlas's
-        (3 + j, j) on S^{5,3}; real realization π_{a,b}(S^{p,q}) → π_{a−b}(S^{p−q}) as in the conventions.
+        (3 + j, j) on S^{5,3}; real realization π_{a,b}(S^{p,q}) → π_{a−b}(S^{p−q}) as in the conventions. Until 2026-12-23
+        this rule had every j ≥ 0, as printed; restricted to j ≤ 5 after Proposition 3.2.1 of Asok–Fasel–Williams, as
+        recorded for `afw_real_a3_minus_0` (read 2026-12-04, not opened again).
     added: '2026-12-05'
   - id: hopf_edge_suspension_iso
     title: Suspension at the edge of the stable range is an isomorphism for $S^1$, $S^3$, $S^7$

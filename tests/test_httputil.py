@@ -78,3 +78,25 @@ def test_the_limiter_forgets_clients_of_past_windows() -> None:
     assert lim.take("10.9.9.9")
     assert list(lim.events) == ["10.9.9.9"]
     assert lim.take("10.9.9.9") and not lim.take("10.9.9.9")
+
+
+def test_addresses_are_forgotten_without_a_new_request() -> None:
+    """The privacy notice: an address stays in memory for at most one day, also when nobody comes after it."""
+    import time
+
+    from service.limits import Limiter, Limits, forget_regularly
+
+    now = [0.0]
+    ls = Limits(
+        Limiter(2, 10.0, clock=lambda: now[0]),
+        Limiter(9, 10.0, clock=lambda: now[0]),
+    )
+    assert ls.take("10.0.0.1")
+    ls.forget()
+    assert "10.0.0.1" in ls.per_client.events  # still inside the window
+    now[0] = 10.5
+    forget_regularly([ls], every_s=0.01)
+    end = time.monotonic() + 5
+    while ls.per_client.events and time.monotonic() < end:
+        time.sleep(0.01)
+    assert not ls.per_client.events

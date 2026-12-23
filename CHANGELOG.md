@@ -5,6 +5,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
+  $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
+  `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points
+  of the privacy page (addresses are now cleared from memory also when no request follows; what a moderator may send to Claude).
 - Ext in Lean further: the classical table is proved for $t=$ stem + filtration $\le20$ (was 18), with the first group of dimension 2 at $(s,t)=(5,20)$, and Ext over
   $\mathbb{C}$ for $t\le16$ (was 8), with six classes killed by $\tau$. The torsion is now read off the certificate by one general theorem
   (`lean/AtlasOfSpheres/Theory/Steenrod/MotivicExtPairs.lean`) instead of place by place.

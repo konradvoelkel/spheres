@@ -35,8 +35,8 @@ const author = {
 const DATASET_PUBLISHED = "2026-12-06";
 // For newcomers, right under the grid (it stood above the console: SEO audit 2026-12-07, the grid started 700 px down).
 const NEW_HERE =
-  '<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an ' +
-  "i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a " +
+  '<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) consists of the ' +
+  "maps from the i-dimensional sphere to the n-dimensional one, up to deformation. Start with <a " +
   'href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
   '<a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
   'href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, ' +

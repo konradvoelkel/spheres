@@ -31,7 +31,7 @@ from service.httputil import (
     send,
     send_json,
 )
-from service.limits import Limiter, Limits
+from service.limits import Limiter, Limits, forget_regularly
 from service.store import Store
 
 TOKEN = re.compile(r"^[0-9a-f]{32}$")
@@ -357,6 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     srv = BoundedServer(("127.0.0.1", args.port), make_handler(app), at_once=16)
     print(f"spheres web on 127.0.0.1:{args.port}", file=sys.stderr)
+    forget_regularly([app.submit_limits, app.vote_limits])
     srv.serve_forever()
     return 0
 
