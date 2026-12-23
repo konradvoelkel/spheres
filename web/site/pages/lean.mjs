@@ -512,6 +512,19 @@ page(LEAN_PAGES.elsewhere, {
   title: "Formalizations of homotopy groups of spheres elsewhere",
   description:
     "What mathlib, other Lean projects and other proof systems have on the homotopy groups of spheres, and who works on what.",
+  sub: subnav("Sections of this page", [
+    [
+      "Elsewhere",
+      [
+        ["#mathlib", "In Lean 4", plural(LEAN4.length, "effort")],
+        ...(AGDA_AHEAD_HTML ? [["#agda-ahead", "Where Agda is ahead"]] : []),
+        ["#other-hott", "Homotopy type theory", plural(IN_HOTT.length, "effort")],
+        ["#other-lean", "Older Lean", plural(IN_OLD_LEAN.length, "effort")],
+        ["#other-rest", "Other systems", plural(IN_OTHER.length, "effort")],
+      ],
+    ],
+  ]),
+  sided: true,
   body:
     `<h1>Formalizations elsewhere</h1>${back}\n` +
     '<h2 id="mathlib">In mathlib and on the way</h2>\n' +

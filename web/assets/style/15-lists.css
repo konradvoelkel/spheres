@@ -178,9 +178,9 @@ details.row > .in h5 {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.95rem;
 }
-/* The atlas's own corrections on /corrections/: the table stands beside the sections, so its columns ask for less. */
+/* A table beside the list of sections has less room, so its columns ask for less. */
 @media (min-width: 48.01rem) {
-  .own-corr .tablewrap {
+  main.sided .tablewrap {
     --cw-unit: 0.72rem;
   }
 }

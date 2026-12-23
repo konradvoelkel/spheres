@@ -1370,7 +1370,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   expect(w.errors).toEqual([]);
 });
 
-test("subnavigation on /open/, /lean/, /notes/, /corrections/; wild guesses beside the open cells", async ({
+test("subnavigation on /open/, /lean/, /lean/elsewhere/, /notes/, /corrections/; wild guesses beside the open cells", async ({
   browser,
   baseURL,
 }) => {
@@ -1378,7 +1378,7 @@ test("subnavigation on /open/, /lean/, /notes/, /corrections/; wild guesses besi
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const w = watch(page, baseURL);
-  for (const path of ["/open/", "/lean/", "/notes/", "/corrections/", "/maps/"]) {
+  for (const path of ["/open/", "/lean/", "/lean/elsewhere/", "/notes/", "/corrections/", "/maps/"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
     const sn = page.locator("main > nav.lcars.subnav");
