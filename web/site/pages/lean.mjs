@@ -1,4 +1,5 @@
-// /lean/: what is proved, what is stated, what is missing.
+// /lean/: what is proved and what to prove next. The catalogue behind it has pages of its own (SPEC §13.50): /lean/statements/ with a
+// page per atlas and one for the map rules, /lean/definitions/, /lean/elsewhere/.
 import {
   atlasSummary,
   companionAnchor,
@@ -16,7 +17,18 @@ import { cap, plainLabel, plural } from "../text.mjs";
 import { REPO } from "../config.mjs";
 import { cellResult, provedResultsHtml } from "../lean-results.mjs";
 import { writeLater } from "../output.mjs";
-import { atlasTag, itemLink, shortRef, itemTitleText, itemUrl, kindOf, leanHref, titleHtml } from "../links.mjs";
+import {
+  atlasTag,
+  itemLink,
+  itemTitleText,
+  itemUrl,
+  kindOf,
+  LEAN_PAGES,
+  leanAtlasUrl,
+  leanHref,
+  shortRef,
+  titleHtml,
+} from "../links.mjs";
 import { itemBadge, leanProved } from "../badges.mjs";
 import { atlasButton, page, subnav } from "../frame.mjs";
 import { countOf, glossaryHtml, kindWord, leanDoc } from "../lean-blocks.mjs";
@@ -54,10 +66,10 @@ const proofSummary = (ss) =>
   Object.entries(countOf(ss.map(proofLabel)))
     .map(([k, n]) => (n === ss.length ? `all ${esc(k)}` : `${n} ${esc(k)}`))
     .join(", ");
-// An item link that lands on the item's Lean section; a map rule's statement is on this page, below.
+// An item link that lands on the item's Lean section; a map rule's statement is on the page of the map rules.
 const leanLink = (id) =>
   '<a href="' +
-  (kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? `#${leanAnchor(id)}` : itemUrl(id)) +
+  (kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? leanHref(id) : itemUrl(id)) +
   `" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
 const skipCount = (cat) => LN.skipped.filter((s) => s.category === cat).length;
 // The open values without a bound (Konrad, 2026-12-18): nothing to state, so they are counted as open, not among the
@@ -67,9 +79,11 @@ const OPEN_VALUES = LN.open || [];
 const withoutNotes = (sm) =>
   [
     sm.skipped
-      ? `${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)`
+      ? `${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="${LEAN_PAGES.statements}#skipped">which</a>)`
       : "",
-    sm.open ? `${plural(sm.open, "open value")} with nothing to state (<a href="#open-values">see below</a>)` : "",
+    sm.open
+      ? `${plural(sm.open, "open value")} with nothing to state (<a href="${LEAN_PAGES.statements}#open-values">which</a>)`
+      : "",
   ].filter(Boolean);
 const leanAtlases = ATLAS_ORDER.filter((aid) => atlases[aid]);
 const atlasLean = (aid) => {
@@ -79,22 +93,21 @@ const atlasLean = (aid) => {
   const kinds = ["entry", "table", "family", "rule", "map_rule"]
     .filter((k) => sm.kinds[k])
     .map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
-  const head = `<h3 id="atlas-${aid}">${atlasTag(aid)}</h3>`;
   const notes = withoutNotes(sm);
   if (!sm.statements)
     return (
-      `${head}<p>No statements` +
+      "<p>No statements" +
       (notes.length ? `; ${notes.join("; ")}` : ": nothing with a value is catalogued here yet") +
       ".</p>"
     );
   return (
-    `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}.` +
+    `<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}.` +
     (notes.length ? ` ${notes.join("; ")}.` : "") +
     "</p>" +
     (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
     (rows.length
-      ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")}` +
-        ')</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th>' +
+      ? `<h2>By item (${rows.length})</h2>` +
+        '<div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th>' +
         '<th scope="col">Statements</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>' +
         rows
           .map((r) => {
@@ -112,7 +125,7 @@ const atlasLean = (aid) => {
             );
           })
           .join("") +
-        "</tbody></table></div></details>"
+        "</tbody></table></div>"
       : "")
   );
 };
@@ -122,7 +135,7 @@ const COVERS =
   '<h2 id="covers">What a proof covers</h2>\n<ul>' +
   "<li><strong>The proof is checked by Lean's kernel.</strong> Nothing here is “proved in Lean” while its proof has a " +
   "<code>sorry</code>, and the only axioms are Lean's standard three: <code>propext</code>, <code>Quot.sound</code> " +
-  'and <code>Classical.choice</code> (<a href="#toolchain">how this is audited</a>).</li>' +
+  'and <code>Classical.choice</code> (<a href="/lean/definitions/#toolchain">how this is audited</a>).</li>' +
   "<li><strong>The statement is not.</strong> That it says what the atlas means, and that the definitions it uses are " +
   "the right ones, a person has to read. Every statement is on the page of its item; the definitions are in the " +
   "same repository, or in mathlib and TauCeti.</li>" +
@@ -159,28 +172,20 @@ const LEAN_SUB = subnav("Sections of this page", [
     [
       ["#covers", "Covers", "what a proof says"],
       ["#proved", "Proved", LN.audited ? `${PROVED[0].statements.length} in Lean` : "no audit"],
-      ["#mathlib", "In mathlib", "and on the way"],
       ["#targets", "Targets", "to prove"],
-      ["#glossary", "Names", "defined by hand"],
-      ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
-      ["#by-atlas", "By atlas", plural(LS.statements, "statement")],
-      ["#skipped", "Skipped", `${LS.skipped} not formalized here`],
-      ["#named", "Named", "by hand"],
-      ["#toolchain", "Toolchain", "and checks"],
-      ["#other-systems", "Other systems", "HoTT and more"],
-    ],
-  ],
-  [
-    "Atlas",
-    [
-      ...leanAtlases.map((aid) => {
-        const [fam, kind] = atlasButton(aid);
-        return [`#atlas-${aid}`, fam, kind, aid];
-      }),
-      ...(mapRuleStmts.length ? [["#map-rules", "Map rules", plural(mapRuleStmts.length, "statement")]] : []),
+      ["#more", "More", "statements, names, others"],
     ],
   ],
 ]);
+// Anchors that stood on /lean/ until 2026-12-23, by their beginning, and the page that has them now (assets/download.js).
+const MOVED = [
+  ["lean-def-", LEAN_PAGES.definitions],
+  ...["glossary", "companions", "named", "t-", "toolchain"].map((x) => [x, LEAN_PAGES.definitions]),
+  ...["effort-", "mathlib", "agda-ahead", "other-"].map((x) => [x, LEAN_PAGES.elsewhere]),
+  ...leanAtlases.map((aid) => [`atlas-${aid}`, leanAtlasUrl(aid)]),
+  ...["map-rules", "lean-"].map((x) => [x, LEAN_PAGES.maps]),
+  ...["by-atlas", "skipped", "open-values"].map((x) => [x, LEAN_PAGES.statements]),
+];
 
 // Where cubical Agda is ahead (Konrad, 2026-12-10, to invite the Lean community). Until 2026-12-18 the paragraph named the
 // Cubical library's theorems behind the classical table that Lean lacked (πₙ(Sⁿ) ≅ ℤ, Freudenthal, Brunerie's
@@ -254,13 +259,24 @@ const TARGETS_SECTION =
   "<li>Open the statement's file, linked at the statement, and replace the <code>sorry</code> below the line " +
   "<code>ATLAS-PROOF</code>. The statement above that line is generated and stays as it is.</li>" +
   '<li>Open a pull request, or tell us where your proof is: <a href="/contribute/#lean-proof">both ways</a>' +
-  (REPO ? `; <a href="${esc(REPO)}/blob/${esc(B.version.commit)}/lean/README.md">what the Lean files contain</a>` : "") +
+  (REPO
+    ? `; <a href="${esc(REPO)}/blob/${esc(B.version.commit)}/lean/README.md">what the Lean files contain</a>`
+    : "") +
   ".</li></ol>\n" +
   (mathlibTargets.length
     ? '<h3 id="targets-mathlib">With mathlib alone</h3>\n' +
       "<p>Number theory behind the image of J. These need no homotopy theory and have no statement in our files yet, " +
       `so writing the statement is part of the work.</p>\n${targetTable(mathlibTargets)}`
     : "");
+
+const MORE =
+  '<h2 id="more">More</h2>\n<ul>' +
+  `<li><a href="${LEAN_PAGES.statements}">Every statement, by atlas</a>, and what has none.</li>` +
+  `<li><a href="${LEAN_PAGES.definitions}">What the names mean</a>: the notions defined by hand, the companions on TauCeti, versions and checks.</li>` +
+  `<li><a href="${LEAN_PAGES.elsewhere}">Formalizations elsewhere</a>: ${LEAN4.length} in Lean 4 that bear on the atlas, and ${OTHER_SYSTEMS.length} in ` +
+  "other systems.</li></ul>" +
+  `<template id="moved" data-moved="${esc(JSON.stringify(MOVED))}"></template>`;
+const back = '<p class="legend"><a href="/lean/">Lean: what is proved, and what to prove next</a></p>';
 
 page("/lean/", {
   title: "Lean 4 formalization of homotopy groups of spheres: roadmap",
@@ -296,7 +312,7 @@ page("/lean/", {
       .map((aid) => {
         const sm = atlasSummary(LN, aid);
         return (
-          `<tr><th scope="row"><a href="#atlas-${aid}">${atlasTag(aid)}</a></th>` +
+          `<tr><th scope="row"><a href="${leanAtlasUrl(aid)}">${atlasTag(aid)}</a></th>` +
           ["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("") +
           `<td>${sm.skipped || ""}</td></tr>`
         );
@@ -312,24 +328,18 @@ page("/lean/", {
       ? 'every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>'
       : "this build has no audit of the proofs") +
     "</p></div>\n" +
-    `<div class="card"><h3><a href="#by-atlas"><span class="num">${LS.statements - nProvedLean}</span> formalized ` +
+    `<div class="card"><h3><a href="${LEAN_PAGES.statements}"><span class="num">${LS.statements - nProvedLean}</span> formalized ` +
     "with Lean, not proved yet</a></h3><p>" +
     (nProvedLean ? `of ${LS.statements} statements ` : "") +
     `in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>\n` +
-    `<div class="card"><h3><a href="#skipped"><span class="num">${LS.skipped}</span> statement not formalized ` +
-    'here</a></h3><p><a href="#skipped">' +
+    `<div class="card"><h3><a href="${LEAN_PAGES.statements}#skipped"><span class="num">${LS.skipped}</span> statement not formalized ` +
+    `here</a></h3><p><a href="${LEAN_PAGES.statements}#skipped">` +
     Object.entries(LS.skipped_by_category)
       .map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`)
       .join("; ") +
     "</a></p></div>\n" +
     "</div>\n" +
     `${COVERS}\n${PROVED_SECTION}\n` +
-    '<h2 id="mathlib">In mathlib and on the way</h2>\n' +
-    "<p>What mathlib and other Lean 4 projects already have that bears on the atlas, and who works on what: " +
-    "recorded so that work can be coordinated, not duplicated. The end goal is every statement of the atlas " +
-    "checked in Lean.</p>\n" +
-    `${effortTable(LEAN4)}\n` +
-    `${AGDA_AHEAD_HTML}\n` +
     `${TARGETS_SECTION}\n` +
     (provedTargets.length
       ? '<p id="targets-proved"><strong>Proved since they were chosen</strong> (' +
@@ -346,45 +356,25 @@ page("/lean/", {
         '. In the JSON they stay, marked <code>"lean_proved": true</code>.</p>'
       : "") +
     "\n" +
-    `${glossaryHtml()}\n` +
-    (COMPS.length
-      ? `<h2 id="companions">Companions: the values, on TauCeti's definitions</h2>\n` +
-        "<p>A motivic statement is about homotopy sheaves, but the group it names is often one that TauCeti " +
-        "defines over a field: the Grothendieck–Witt ring, the Witt ring, Milnor K-theory. A companion, written by " +
-        `hand in <code>${esc(COMPS[0].file)}</code>, states that group alone and proves what the atlas says it is. ` +
-        "It does not prove the motivic statement and never changes its proof status. Each companion is shown on " +
-        "the pages of the items it backs.</p>\n" +
-        '<div class="tablewrap"><table><thead><tr><th scope="col">Companion</th><th scope="col">Proof</th>' +
-        '<th scope="col">Backs</th></tr></thead><tbody>' +
-        COMPS.map(
-          (c) =>
-            `<tr><th scope="row"><code>${esc(c.name)}</code><br><span class="legend">` +
-            leanDoc(c.text.match(/\*\*([^*]+)\*\*/)?.[1] ?? "", c.name) +
-            `</span></th><td>${esc(proofShort({ ...c, proof: "edited" }))}</td>` +
-            "<td>" +
-            c.items.map((id) => `<a href="${itemUrl(id)}#${companionAnchor(c.name)}">${esc(id)}</a>`).join(", ") +
-            "</td></tr>",
-        ).join("") +
-        "</tbody></table></div>"
-      : "") +
-    "\n" +
-    '<h2 id="by-atlas">Statements by atlas</h2>\n' +
-    "<p>Each item links to its page, where its Lean section shows the statements in full. The files are in the " +
-    "repository under <code>lean/AtlasOfSpheres/</code>.</p>\n" +
-    `${leanAtlases.map(atlasLean).join("\n")}\n` +
-    `<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in ` +
-    "<code>lean/AtlasOfSpheres/Maps.lean</code>: a rule states a property of a homomorphism between the cells' " +
-    "groups. All the maps are real definitions, such as the stabilization <code>stabClassical</code>, TauCeti's " +
-    "map into the colimit, or the stable complex realization <code>motivicComplexStable</code>.</p>\n" +
-    mapRuleStmts
+    MORE,
+});
+page(LEAN_PAGES.statements, {
+  title: "Lean statements by atlas",
+  description: `The ${LS.statements} Lean 4 statements of the Atlas of Spheres, a page per atlas, and the items that have none, with the reason.`,
+  body:
+    `<h1>Lean statements by atlas</h1><p class="lede">${LS.statements} statements, ${nProvedLean} of them proved. An atlas's page lists its items; each ` +
+    "item links to its own page, where the statements stand in full. The files are in the repository under " +
+    `<code>lean/AtlasOfSpheres/</code>.</p>${back}\n<h2 id="by-atlas">By atlas</h2>\n<ul>` +
+    leanAtlases
       .map(
-        (s) =>
-          `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemTitleText(s.item)} <span class="legend">` +
-          `${esc(proofLabel(s))}</span></summary><p>${itemLink(s.item)}</p><pre>${esc(stmtCode(s, true))}</pre>` +
-          "</details>",
+        (aid) =>
+          `<li><a href="${leanAtlasUrl(aid)}">${atlasTag(aid)}</a> <span class="legend">${plural(atlasSummary(LN, aid).statements, "statement")}</span></li>`,
       )
-      .join("\n") +
-    "\n" +
+      .join("") +
+    (mapRuleStmts.length
+      ? `<li><a href="${LEAN_PAGES.maps}">Map rules</a> <span class="legend">${plural(mapRuleStmts.length, "statement")}</span></li>`
+      : "") +
+    "</ul>\n" +
     '<h2 id="skipped">Without a statement</h2>\n' +
     "<p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: " +
     "each case is listed with the reason the generator gave.</p>\n" +
@@ -420,7 +410,63 @@ page("/lean/", {
             ` <span class="legend">(${esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas))})</span></li>`,
         ).join("") +
         "</ul>\n"
+      : ""),
+});
+for (const aid of leanAtlases) {
+  const name = plainLabel(atlases[aid].label);
+  page(leanAtlasUrl(aid), {
+    title: `Lean statements: ${name}`,
+    description: `The Lean 4 statements of the atlas “${name}”, item by item, with how far each proof is.`,
+    body: `<h1>Lean statements: ${esc(name)}</h1><p class="legend"><a href="${LEAN_PAGES.statements}">All atlases</a></p>${atlasLean(aid)}`,
+  });
+}
+page(LEAN_PAGES.maps, {
+  title: "Lean statements: map rules",
+  description:
+    "What the maps between the atlases do, as Lean 4 statements about homomorphisms, with how far each proof is.",
+  body:
+    `<h1>Lean statements: map rules</h1><p class="legend"><a href="${LEAN_PAGES.statements}">All atlases</a></p>` +
+    `<p id="map-rules">${plural(mapRuleStmts.length, "statement")} in ` +
+    "<code>lean/AtlasOfSpheres/Maps.lean</code>: a rule states a property of a homomorphism between the cells' " +
+    "groups. All the maps are real definitions, such as the stabilization <code>stabClassical</code>, TauCeti's " +
+    "map into the colimit, or the stable complex realization <code>motivicComplexStable</code>.</p>\n" +
+    mapRuleStmts
+      .map(
+        (s) =>
+          `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemTitleText(s.item)} <span class="legend">` +
+          `${esc(proofLabel(s))}</span></summary><p>${itemLink(s.item)}</p><pre>${esc(stmtCode(s, true))}</pre>` +
+          "</details>",
+      )
+      .join("\n"),
+});
+page(LEAN_PAGES.definitions, {
+  title: "Lean: what the names mean",
+  description:
+    "The notions the Lean statements of the Atlas of Spheres use beyond mathlib and TauCeti, the versions, and how the files are checked.",
+  body:
+    `<h1>Lean: what the names mean</h1>${back}\n` +
+    `${glossaryHtml()}\n` +
+    (COMPS.length
+      ? `<h2 id="companions">Companions: the values, on TauCeti's definitions</h2>\n` +
+        "<p>A motivic statement is about homotopy sheaves, but the group it names is often one that TauCeti " +
+        "defines over a field: the Grothendieck–Witt ring, the Witt ring, Milnor K-theory. A companion, written by " +
+        `hand in <code>${esc(COMPS[0].file)}</code>, states that group alone and proves what the atlas says it is. ` +
+        "It does not prove the motivic statement and never changes its proof status. Each companion is shown on " +
+        "the pages of the items it backs.</p>\n" +
+        '<div class="tablewrap"><table><thead><tr><th scope="col">Companion</th><th scope="col">Proof</th>' +
+        '<th scope="col">Backs</th></tr></thead><tbody>' +
+        COMPS.map(
+          (c) =>
+            `<tr><th scope="row"><code>${esc(c.name)}</code><br><span class="legend">` +
+            leanDoc(c.text.match(/\*\*([^*]+)\*\*/)?.[1] ?? "", c.name) +
+            `</span></th><td>${esc(proofShort({ ...c, proof: "edited" }))}</td>` +
+            "<td>" +
+            c.items.map((id) => `<a href="${itemUrl(id)}#${companionAnchor(c.name)}">${esc(id)}</a>`).join(", ") +
+            "</td></tr>",
+        ).join("") +
+        "</tbody></table></div>"
       : "") +
+    "\n" +
     '<h2 id="named">Notions named by hand</h2>\n' +
     "<p>Some entries also record, by hand, the mathlib notions a proof would need " +
     "(<code>lean.mathlib_targets</code>) and how far a human formalization has got.</p>\n" +
@@ -460,7 +506,20 @@ page("/lean/", {
           .join(", ") +
         ' (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).'
       : "This build has no audit; the proof states above are read from the files.") +
-    "</dd></dl>\n" +
+    "</dd></dl>\n",
+});
+page(LEAN_PAGES.elsewhere, {
+  title: "Formalizations of homotopy groups of spheres elsewhere",
+  description:
+    "What mathlib, other Lean projects and other proof systems have on the homotopy groups of spheres, and who works on what.",
+  body:
+    `<h1>Formalizations elsewhere</h1>${back}\n` +
+    '<h2 id="mathlib">In mathlib and on the way</h2>\n' +
+    "<p>What mathlib and other Lean 4 projects already have that bears on the atlas, and who works on what: " +
+    "recorded so that work can be coordinated, not duplicated. The end goal is every statement of the atlas " +
+    "checked in Lean.</p>\n" +
+    `${effortTable(LEAN4)}\n` +
+    `${AGDA_AHEAD_HTML}\n` +
     '<h2 id="other-systems">Other proof systems</h2>\n' +
     `<p>${plural(OTHER_SYSTEMS.length, "effort")} outside Lean 4: <a href="#other-hott">${IN_HOTT.length} in ` +
     `homotopy type theory</a>, <a href="#other-lean">${IN_OLD_LEAN.length} in older versions of Lean</a>, <a ` +

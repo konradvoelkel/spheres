@@ -120,7 +120,7 @@ const LEAN_PROOF =
   "would name any source: the repository, the commit or pull request, and the name of the declaration. " +
   (WRITE ? "Use the form above, with these in “Literature reference”, or write to" : "Write to") +
   ' the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a ' +
-  `href="/lean/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on ` +
+  `href="/lean/elsewhere/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on ` +
   "it.</li></ul>\n" +
   "</section>";
 writePage("/contribute/", {

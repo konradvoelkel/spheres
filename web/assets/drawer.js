@@ -158,7 +158,7 @@ function readFrom(D, [symbol, value, by]) {
 }
 
 /** The value's statement in Lean, or its item's. An item page has its statements under #lean, a table its own Lean page
- *  (item.lu); a map rule's url is already an anchor on /maps/, and its statement sits on /lean/ (leanAnchor in
+ *  (item.lu); a map rule's url is already an anchor on /maps/, and its statement sits on /lean/statements/maps/ (leanAnchor in
  *  web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07). */
 function leanWords(D, v) {
   const item = D.items[v.i];
@@ -167,7 +167,7 @@ function leanWords(D, v) {
   if (v.lq && !isAnchor)
     return [el("a", { href: `${item.lu || item.url}#${v.lq}` }, "this cell's statement in Lean 4"), ", proved"];
   if (!item.ln) return [];
-  const href = isAnchor ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : item.lu || `${item.url}#lean`;
+  const href = isAnchor ? `/lean/statements/maps/#lean-${v.i.replace(/\./g, "-")}` : item.lu || `${item.url}#lean`;
   return [el("a", { href }, `${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4`)];
 }
 

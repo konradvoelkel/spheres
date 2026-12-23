@@ -151,7 +151,7 @@ const ruleRow = (r) =>
       (r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : "") +
       `${esc(afterParen(r))}</dd><dt>Cells</dt><dd>${r.edge_count}</dd>` +
       (LEAN_BY.statements[r.id]
-        ? `<dt>Lean</dt><dd><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span ` +
+        ? `<dt>Lean</dt><dd><a href="/lean/statements/maps/#${leanAnchor(r.id)}">Lean statement</a> <span ` +
           `class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span></dd>`
         : "") +
       "</dl>" +

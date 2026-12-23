@@ -239,7 +239,7 @@ export function leanSection(id, facts = "") {
   ].join("\n");
   if (statements.length) return out + LEAN_LEGEND;
   return (
-    `${out || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> ` +
+    `${out || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/statements/#skipped">formalization roadmap</a> ` +
     "lists every item whose statement is not formalized here.</p>"
   );
 }

@@ -16,9 +16,9 @@ The theories are related by maps such as complex and real realization, stabiliza
 
 A table of homotopy groups is not one large conjecture but a dense grid of sharp claims, each of which can be checked on its own. That makes it good ground for formalization by people and machines together.
 
-- **A goal in every cell.** Each cell states a group up to isomorphism, under stated hypotheses, with a source and a locator. Its [Lean statement](/lean/#by-atlas) is a precise goal even while the proof is still `sorry`, and the [targets for autoformalization](/lean/#targets) name where to begin.
+- **A goal in every cell.** Each cell states a group up to isomorphism, under stated hypotheses, with a source and a locator. Its [Lean statement](/lean/statements/) is a precise goal even while the proof is still `sorry`, and the [targets for autoformalization](/lean/#targets) name where to begin.
 - **Where a number comes from.** For each value the atlas records the source, the [techniques](/techniques/) it rests on, and the rule or [map rule](/maps/) that carried it from another cell. A formal proof would complete this into a dependency graph: which exact sequence, which differential, which extension produced the value.
-- **Theory on demand.** Computing the stems brought about the Freudenthal suspension theorem, Whitehead products, the [EHP sequence](/techniques/ehp_spectral_sequence/) and Toda brackets. Proving single cells pulls just these notions into Lean, as they are needed; the [Lean page](/lean/#glossary) says which ones this project had to define itself.
+- **Theory on demand.** Computing the stems brought about the Freudenthal suspension theorem, Whitehead products, the [EHP sequence](/techniques/ehp_spectral_sequence/) and Toda brackets. Proving single cells pulls just these notions into Lean, as they are needed; the [Lean page](/lean/definitions/) says which ones this project had to define itself.
 - **Deduction apart from computation.** Many values rest on machine computation: minimal resolutions, Ext groups, differentials found by computer (see the [computational tools](/tools/others/)). Recording which claims rest on a computation and which on deduction alone would give exact specifications for programs that produce certificates; the atlas does not record this yet.
 - **Beyond homotopy theory.** The stems reach into [framed manifolds](/notes/#framed_manifolds_and_lie_groups), [spin structures](/notes/#stem_1_spin), [exotic spheres](/notes/#exotic_spheres_and_coker_j), the homology of symmetric groups (Barratt–Priddy–Quillen, and [Kahn–Priddy](/notes/#kahn_priddy_stems_from_rp_infinity)), and through bordism the classification of topological phases in physics. A checked table with its sources makes [patterns and periodicities](/notes/#notes-numerology) easier to look up from those fields too.
 
@@ -31,7 +31,7 @@ What would be measured: how many cells, and which, a model proves for a given wa
 ## Roadmaps
 
 - the [open problems](/open/): [conjectures](/open/#conjectures), conditional results and [undetermined cells](/open/#open-cells), each with what the other atlases say about it, and the [history of the big problems](/open/#problems);
-- the [formalization roadmap](/lean/): the statements of the atlas in Lean, which of them are proved, the [notions defined for them](/lean/#glossary), and what is [already in mathlib or on the way](/lean/#mathlib);
+- the [formalization roadmap](/lean/): the statements of the atlas in Lean, which of them are proved, the [notions defined for them](/lean/definitions/), and what is [already in mathlib or on the way](/lean/elsewhere/);
 - a computational roadmap, not started: which claims rest on a computation, and which certified programs would check them.
 
 ## How to read it

@@ -173,7 +173,7 @@ for (const e of B.entries) {
       ? ""
       : `<dt>Formalization status</dt><dd>${esc(lean.status)}</dd>` +
           "<dt>Missing mathlib notions</dt><dd>" +
-          ((lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") ||
+          ((lean.mathlib_targets || []).map((t) => `<a href="/lean/definitions/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") ||
             "none") +
           "</dd>",
   );
