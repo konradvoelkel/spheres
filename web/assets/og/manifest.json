@@ -9,7 +9,7 @@
  },
  "atlas-classical-unstable": {
   "path": "/classical-unstable/",
-  "inputs": "9afae7265d2deee0"
+  "inputs": "f17861c14f72e5b1"
  },
  "atlas-etale": {
   "path": "/etale/",
@@ -65,7 +65,7 @@
  },
  "section-techniques": {
   "path": "/techniques/",
-  "inputs": "b59deb439fb462b2"
+  "inputs": "40077862d6c6d197"
  },
  "section-tables": {
   "path": "/tables/",

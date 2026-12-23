@@ -2629,10 +2629,14 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
   const atlas = await (await request.get("/atlas.json")).json();
   const effort = atlas.efforts.find((ef) => ef.kind !== "tool");
   const tool = atlas.efforts.find((ef) => ef.kind === "tool");
+  const settled = (p) => ["proved", "refuted"].includes(p.status);
+  const openProblem = atlas.problems.find((p) => !settled(p));
+  const solved = atlas.problems.find(settled);
   const became = [
     ["efforts", effort.id, `/lean/#effort-${effort.id}`],
     ["efforts", tool.id, `/tools/others/#effort-${tool.id}`],
-    ["problems", atlas.problems[0].id, `/open/#problem-${atlas.problems[0].id}`],
+    ["problems", openProblem.id, `/open/#problem-${openProblem.id}`],
+    ["problems", solved.id, `/open/solved/#problem-${solved.id}`],
     ["references", atlas.references[0].id, `/refs/#ref-${atlas.references[0].id}`],
   ];
   const row = { id: 1, status: "published", created: "2026-12-16T12:00:00Z", description: "x" };
