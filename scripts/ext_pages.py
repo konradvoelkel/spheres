@@ -1,0 +1,423 @@
+"""The pages after E_4 of the classical Adams spectral sequence at 2, by the Leibniz rule, and the bounds that follow.
+
+    uv run python scripts/ext_pages.py --reference DIR --algnov FILE [--seed 90] [--lwx S0_AdamsE2_ss.csv] [--out FILE]
+
+`scripts/ext_bounds.py` finds d_3 to stem 153 from weights, the cofibre of tau and the Leibniz rule. This goes on page by
+page. E_(r+1) is computed in each bidegree where the d_r out of it and into it are known; elsewhere it is *unknown*, and no
+equation uses it. On each page the entries of d_r are unknowns over F_2, with two kinds of equations:
+
+1. Published values, source stem <= --seed: the chart of Isaksen, Wang and Xu (Zenodo 6987157). Used where the chart has as
+   many classes on the page as we do; then no d_r in the chart means zero, and one from a line to a line is that map.
+   Not used in the bidegrees of DISPUTED.
+2. d_r(ab) = d_r(a)b + a d_r(b) for every generator a of the page and every basis class b.
+
+The rank of d_r on the classes where all solutions agree is a lower bound for its rank, as in `ext_bounds.py`, so the upper
+bounds for the stems fall. --lwx compares with the table of Lin, Wang and Xu (Zenodo 14272279). No value of that table is used; it only
+helped to choose DISPUTED, the bidegrees where the chart is not used.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+import ext_bounds as eb
+from ext_bounds import Bideg, Quotient, Span, bits
+
+LAST_PAGE = 12
+# Sources of differentials after d_3 in stems <= 91 on which the chart of Isaksen, Wang and Xu says "possible", or that it and
+# the table of Lin, Wang and Xu give differently or leave open. (70,4) and (71,5): corrected in arXiv 2408.00987, section 1.2.
+DISPUTED = frozenset(
+    {
+        (67, 5),
+        (70, 4),
+        (70, 14),
+        (71, 5),
+        (73, 7),
+        (79, 5),
+        (80, 5),
+        (83, 5),
+        (85, 5),
+        (85, 6),
+    }
+    | {(86, 22), (87, 5), (87, 7), (87, 10), (91, 6)}
+)
+type Matrix = list[int]
+
+
+class Chart:
+    """The published differentials after d_2: how many classes each page has, and the rank of each d_r."""
+
+    def __init__(self, path: Path) -> None:
+        self.classes: Counter[Bideg] = Counter()
+        targets: dict[tuple[Bideg, int], set[str]] = defaultdict(set)
+        for r in eb.rows(path):
+            k = eb.bideg(r)
+            if not r["name"].endswith(" again"):
+                self.classes[k] += 1
+            if r["drinfo"].isdigit():
+                targets[k, int(r["drinfo"])].add(r["drtarget"])
+        # two classes with one target give rank one
+        self.rank = Counter({kr: len(t) for kr, t in targets.items()})
+
+    def dim(self, k: Bideg, r: int) -> int:
+        out = sum(self.rank[k, q] for q in range(3, r))
+        return (
+            self.classes[k]
+            - out
+            - sum(self.rank[(k[0] + 1, k[1] - q), q] for q in range(3, r))
+        )
+
+
+class Pages:
+    """One page after the other. `E` has the nonzero bidegrees of the page that are known, `unknown` the others that may be
+    nonzero; whatever is in neither is zero."""
+
+    def __init__(
+        self, b: Any, chart: Chart | None = None, seed: int = 0
+    ) -> None:
+        self.b, self.chart, self.seed = b, chart, seed
+        self.r = 3
+        self.E: dict[Bideg, Quotient] = dict(b.E)
+        self.im: dict[Bideg, list[int]] = {k: b.B[k].basis() for k in b.E}
+        self.unknown: set[Bideg] = set()
+        self.top: int = b.N
+        self.D: dict[Bideg, Matrix | None] = {
+            k: self.third(k) for k in b.sources
+        }
+        self.rank: Counter[Bideg] = Counter()
+
+    def third(self, k: Bideg) -> Matrix | None:
+        """d_3 as `ext_bounds.py` found it, or None if an entry is open."""
+        b, t = self.b, (k[0] - 1, k[1] + 3)
+        rows = []
+        for i in range(b.E[k].d):
+            row = 0
+            for j in range(b.E[t].d):
+                v = b.var[k, i, j]
+                p = b.pivot.get(v + 1)
+                if p is None or p & ((1 << v) - 1):
+                    return None
+                row |= (p >> b.unknowns & 1) << j
+            rows.append(row)
+        return rows
+
+    def state(self, k: Bideg) -> str:
+        if k in self.unknown or k[0] > self.top:
+            return "unknown"
+        if k[1] > eb.FMAX and self.b.dim.get(k):
+            return "unknown"  # these filtrations are not loaded
+        return "known" if k in self.E else "zero"
+
+    def lift(self, k: Bideg, x: int) -> int:
+        """A representative on E_2 of the class with coordinates x."""
+        v = 0
+        for i in bits(x):
+            v ^= self.E[k].rep[i]
+        return v
+
+    # ---- the next page
+    def matrix(self, k: Bideg) -> Matrix | None:
+        """d_r out of k; [] if it is zero because source or target is zero, None if it is not known."""
+        if k[0] <= 0 or k[1] < 0:
+            return []
+        source, target = self.state(k), self.state((k[0] - 1, k[1] + self.r))
+        if "zero" in (source, target):
+            return []
+        return None if "unknown" in (source, target) else self.D.get(k)
+
+    def next_quotient(self, k: Bideg) -> tuple[Quotient, list[int]] | None:
+        q, s = self.E[k], (k[0] + 1, k[1] - self.r)
+        out, into = self.matrix(k), self.matrix(s)
+        if out is None or into is None:
+            return None
+        pivots: dict[int, tuple[int, int]] = {}
+        cycles = []
+        for i in range(q.d):
+            v, x = (out[i] if out else 0), 1 << i
+            while v and v.bit_length() in pivots:
+                a = pivots[v.bit_length()]
+                v, x = v ^ a[0], x ^ a[1]
+            if v:
+                pivots[v.bit_length()] = (v, x)
+            else:
+                cycles.append(self.lift(k, x))
+        im = self.im[k] + [self.lift(k, v) for v in into if v]
+        return Quotient(cycles, im), im
+
+    def advance(self) -> None:
+        E: dict[Bideg, Quotient] = {}
+        im: dict[Bideg, list[int]] = {}
+        unknown = set()
+        for k in set(self.E) | self.unknown:
+            if k[0] >= self.top:
+                continue  # what comes in from the next stem is not computed
+            new = self.next_quotient(k) if self.state(k) == "known" else None
+            if new is None:
+                unknown.add(k)
+            elif new[0].d:
+                E[k], im[k] = new
+        self.E, self.im, self.unknown = E, im, unknown
+        self.r += 1
+        self.top -= 1
+
+    # ---- the equations
+    def mul(self, a: Bideg, x: int, b: Bideg, y: int) -> int | None:
+        """The product in coordinates of the page; None if it is not zero on E_2 and its bidegree is unknown."""
+        k = a[0] + b[0], a[1] + b[1]
+        if k[1] > eb.FMAX:
+            return None if self.b.dim.get(k) else 0
+        v = self.b.mul2(a, self.lift(a, x), b, self.lift(b, y))
+        if not v or self.state(k) == "zero":
+            return 0
+        return self.E[k].coordinates(v) if self.state(k) == "known" else None
+
+    def equation(self, row: int) -> None:
+        while row and row != self.one:
+            h = (row & (self.one - 1)).bit_length()
+            if h not in self.pivot:
+                self.pivot[h] = row
+                return
+            row ^= self.pivot[h]
+        if row:
+            raise ArithmeticError(
+                f"the equations for d_{self.r} contradict each other"
+            )
+
+    def form(self, k: Bideg, x: int) -> list[int] | None:
+        """The coordinates of d_r(x) as linear forms; [] if the target is zero, None if it is unknown."""
+        t = k[0] - 1, k[1] + self.r
+        if not x or k[0] == 0 or self.state(t) == "zero":
+            return []
+        if self.state(t) == "unknown":
+            return None
+        return [
+            sum(1 << self.var[k, i, j] for i in bits(x))
+            for j in range(self.E[t].d)
+        ]
+
+    def published(self, k: Bideg) -> None:
+        if (
+            self.chart is None
+            or k[0] > self.seed
+            or k in DISPUTED
+            or self.chart.dim(k, self.r) != self.E[k].d
+        ):
+            return
+        t = k[0] - 1, k[1] + self.r
+        shape = self.E[k].d, self.E[t].d
+        rank = self.chart.rank[k, self.r]
+        if rank == 0:
+            for i in range(shape[0]):
+                for j in range(shape[1]):
+                    self.equation(1 << self.var[k, i, j])
+        elif shape == (1, 1):
+            self.equation(1 << self.var[k, 0, 0] | self.one)
+
+    def generators(self, keys: list[Bideg]) -> list[tuple[Bideg, int]]:
+        """Classes that generate the known part of the page; one too many does no harm."""
+        gens: list[tuple[Bideg, int]] = []
+        for k in keys:
+            if k == (0, 0):
+                continue
+            s = Span()
+            for a, x in gens:
+                b = k[0] - a[0], k[1] - a[1]
+                if b in self.E and b != (0, 0) and len(s) < self.E[k].d:
+                    for j in range(self.E[b].d):
+                        s.add(self.mul(a, x, b, 1 << j) or 0)
+            gens += [(k, 1 << i) for i in range(self.E[k].d) if s.add(1 << i)]
+        return gens
+
+    def leibniz(self, a: Bideg, x: int, b: Bideg, y: int) -> None:
+        """One equation per coordinate of the target, unless some term of it is unknown."""
+        r = self.r
+        t = a[0] + b[0] - 1, a[1] + b[1] + r
+        product = self.mul(a, x, b, y)
+        da, db = self.form(a, x), self.form(b, y)
+        if product is None or da is None or db is None:
+            return
+        total = self.form((a[0] + b[0], a[1] + b[1]), product)
+        if total is None:
+            return
+        rows = total or [0] * self.E[t].d
+        parts = [
+            (form, self.mul((a[0] - 1, a[1] + r), 1 << m, b, y))
+            for m, form in enumerate(da)
+        ]
+        parts += [
+            (form, self.mul(a, x, (b[0] - 1, b[1] + r), 1 << m))
+            for m, form in enumerate(db)
+        ]
+        if any(v is None for _, v in parts):
+            return
+        for form, v in parts:
+            for c in bits(v or 0):
+                rows[c] ^= form
+        for row in rows:
+            self.equation(row)
+
+    def solve(self) -> None:
+        keys = sorted(self.E, key=lambda k: (k[0] + k[1], k[0]))
+        self.var: dict[tuple[Bideg, int, int], int] = {}
+        sources = [
+            k for k in keys if k[0] > 0 and (k[0] - 1, k[1] + self.r) in self.E
+        ]
+        for k in sources:
+            for i in range(self.E[k].d):
+                for j in range(self.E[k[0] - 1, k[1] + self.r].d):
+                    self.var[k, i, j] = len(self.var)
+        self.one = 1 << len(self.var)
+        self.pivot: dict[int, int] = {}
+        for k in sources:
+            self.published(k)
+        for a, x in self.generators(keys):
+            for b in keys:
+                t = a[0] + b[0] - 1, a[1] + b[1] + self.r
+                if 0 < a[0] + b[0] <= self.top and self.state(t) == "known":
+                    for j in range(self.E[b].d):
+                        self.leibniz(a, x, b, 1 << j)
+        self.read(sources)
+
+    def read(self, sources: list[Bideg]) -> None:
+        """What all solutions share: whole maps in `D`, and in `rank` the rank on the classes whose value is decided."""
+        for p in sorted(self.pivot):
+            row = self.pivot[p]
+            for c in list(bits(row & ((1 << (p - 1)) - 1))):
+                if c + 1 in self.pivot:
+                    row ^= self.pivot[c + 1]
+            self.pivot[p] = row
+        n = len(self.var)
+        self.D, self.rank = {}, Counter()
+        for k in sources:
+            width = self.E[k[0] - 1, k[1] + self.r].d
+            matrix: Matrix = []
+            decided = []
+            whole = True
+            pivots: dict[int, tuple[int, int]] = {}
+            for i in range(self.E[k].d):
+                open_part = value = 0
+                for j in range(width):
+                    v = self.var[k, i, j]
+                    # an entry without an equation of its own is a free parameter
+                    entry = self.pivot.get(v + 1, 1 << v)
+                    mask = (
+                        (2 << v) - 1
+                        if v + 1 not in self.pivot
+                        else (1 << v) - 1
+                    )
+                    open_part |= (entry & mask) << (j * n)
+                    value |= (entry >> n & 1) << j
+                matrix.append(value)
+                whole = whole and not open_part
+                while open_part and open_part.bit_length() in pivots:
+                    a = pivots[open_part.bit_length()]
+                    open_part, value = open_part ^ a[0], value ^ a[1]
+                if open_part:
+                    pivots[open_part.bit_length()] = (open_part, value)
+                else:
+                    decided.append(value)
+            self.rank[k] = len(Span(decided))
+            self.D[k] = matrix if whole else None
+
+
+def machine_ranks(path: Path) -> tuple[Counter[tuple[Bideg, int]], set[Bideg]]:
+    """The table of Lin, Wang and Xu: the rank of each d_r, and the bidegrees with a value it leaves open."""
+    rank: Counter[tuple[Bideg, int]] = Counter()
+    left_open = set()
+    with path.open(encoding="utf-16") as fh:
+        for r in csv.DictReader(fh):
+            k, level = (int(r["stem"]), int(r["s"])), int(r["level"])
+            if level > 5000 and level != 9000:
+                if r["diff"] == "[NULL]":
+                    left_open.add(k)
+                else:
+                    rank[k, 10000 - level] += 1
+    return rank, left_open
+
+
+def run(
+    b: Any, chart: Chart, seed: int, machine: Path | None
+) -> tuple[dict[int, int], dict[str, Any]]:
+    """The new bounds, and what was found and compared on each page."""
+    ranks, left_open = machine_ranks(machine) if machine else (Counter(), set())
+    pages = Pages(b, chart, seed)
+    s = Counter({k: b.r2[k] + b.r3[k] for k in b.dim})
+    report: dict[str, Any] = {}
+    for r in range(4, LAST_PAGE + 1):
+        pages.advance()
+        pages.solve()
+        s.update(pages.rank)
+        beyond = [
+            k for k, m in pages.D.items() if m is not None and k[0] > seed
+        ]
+        seen = (
+            [k for k in beyond if k[0] <= 126 and k not in left_open]
+            if machine
+            else []
+        )
+        report[f"d_{r}"] = {
+            "decided beyond the seed": len(beyond),
+            "rank beyond the seed": sum(
+                v for k, v in pages.rank.items() if k[0] > seed
+            ),
+            "compared": len(seen),
+            "differ": [k for k in seen if pages.rank[k] != ranks[k, r]]
+            + [
+                k
+                for k, v in pages.rank.items()
+                if machine
+                and k[0] <= 126
+                and k not in left_open
+                and v > ranks[k, r]
+            ],
+        }
+    lost: Counter[int] = Counter()
+    e2: Counter[int] = Counter()
+    for k, d in b.dim.items():
+        e2[k[0]] += d
+        lost[k[0]] += max(s[k], b.s.get(k, 0))
+    return {n: e2[n] - lost[n] - lost[n + 1] for n in range(1, b.N)}, report
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument("--reference", type=Path, required=True)
+    ap.add_argument("--algnov", type=Path)
+    ap.add_argument("--seed", type=int, default=eb.KNOWN)
+    ap.add_argument("--lwx", type=Path)
+    ap.add_argument("--out", type=Path)
+    a = ap.parse_args()
+    b = eb.Bounds(a.reference, a.seed, a.algnov)
+    chart = Chart(a.reference / "6987157/Adams-classical-E3.csv")
+    bounds, report = run(b, chart, a.seed, a.lwx)
+    for page, found in report.items():
+        print(page, found)
+    low = [n for n in range(1, eb.KNOWN) if bounds[n] < b.einf[n]]
+    print("stems below the published E_infinity:", low)
+    if low or any(found["differ"] for found in report.values()):
+        raise SystemExit("contradicts published differentials")
+    rows = [[n, b.bound[n], bounds[n]] for n in range(eb.KNOWN + 1, b.N)]
+    print(" ".join(f"{n}:{x}/{y}" for n, x, y in rows))
+    if a.out:
+        a.out.write_text(
+            json.dumps(
+                {
+                    "columns": ["stem", "to d_3", "bound"],
+                    "seed": a.seed,
+                    "rows": rows,
+                }
+            )
+            + "\n"
+        )
+
+
+if __name__ == "__main__":
+    main()

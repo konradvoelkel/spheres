@@ -295,3 +295,77 @@ def test_a_sum_can_lie_in_ker_i_when_no_summand_does() -> None:
     assert not rules.target_in_ker_i(deg, 3)
     del maps.bottom[90, 22, 3]  # an image that is not known proves nothing
     assert rules.target_in_ker_i(deg, 3)
+
+
+def hidden(second_target: bool = False) -> ct.HiddenTau:
+    """d_2(x) = y with tau y = 0, y = p(z), and d_2(z) = i(w) in the cofibre: so d_3(tau x) = w."""
+    ext = ct.Ext()
+    x, y, w = (10, 2, 0), (9, 4, 0), (9, 5, 0)
+    ext.weight |= {x: 6, y: 6, w: 5}
+    ext.torsion |= {x: None, y: 1, w: None}
+    if second_target:  # a tau-multiple at the tridegree of w
+        ext.weight[9, 5, 1], ext.torsion[9, 5, 1] = 6, None
+    for g, weight in ext.weight.items():
+        ext.by_bidegree[g[0], g[1]].append(g)
+        ext.basis[g[0], g[1], weight].append((g, 0))
+        ext.index[g, 0] = ((g[0], g[1], weight), 0)
+    co = ct.Cofibre()
+    co.index = {"z": ((10, 3, 5), 0), "iw": ((9, 5, 5), 0)}
+    co.diff[2][10, 3, 5] = [(1, 1, (9, 5, 5))]
+    maps = ct.Maps(bottom={w: ((9, 5, 5), 1)}, top={"z": ((9, 4, 6), 1)})
+    if second_target:
+        maps.bottom[9, 5, 1] = ((9, 5, 6), 1)
+    out = {(x, 0): ct.Verdict("dies", "B1!", "d_2(x) = 9.4.0")}
+    return ct.HiddenTau(ct.Rules(ext, co, maps), out, 20)
+
+
+def test_a_torsion_target_moves_on_to_the_tau_multiple() -> None:
+    h = hidden()
+    assert h.apply() == {"derived": 1, "dies": 1}
+    v = h.out[(10, 2, 0), 1]
+    assert (v.status, v.rule, v.detail) == ("dies", "H", "d_3(x) = 9.5.0")
+    assert v.lasts
+    assert ct.classical_verdict(h.ext, (10, 2, 0), 1, v) == "dies"
+
+
+def test_a_tau_multiple_beside_the_target_leaves_it_open() -> None:
+    assert hidden(second_target=True).apply() == {"derived": 0, "dies": 0}
+
+
+def test_a_target_that_a_shorter_differential_may_hit_is_not_claimed() -> None:
+    h = hidden()
+    s = (10, 3, 0)  # d_2(s) could be w
+    h.ext.weight[s], h.ext.torsion[s] = 5, None
+    h.ext.by_bidegree[10, 3].append(s)
+    assert h.apply() == {"derived": 1, "dies": 0}
+    h.out[s, 0] = ct.Verdict("survives", "Z")
+    assert h.apply()["dies"] == 1
+
+
+def test_a_target_hit_after_multiplication_by_tau_is_zero_classically() -> None:
+    """d_4(tau^2 e0 g^3) = d0^3 e0^2 holds over C, and the target is zero classically: d_2 of a class of lower weight."""
+    h = hidden()
+    s = (10, 3, 0)  # one weight below w, and d_2(s) = tau w
+    h.ext.weight[s], h.ext.torsion[s] = 4, None
+    h.ext.by_bidegree[10, 3].append(s)
+    h.complete((10, 3, 4))
+    h.complete((9, 5, 4))
+    h.known[s, 0] = (2, (9, 5, 4), 1)
+    h.out[s, 0] = ct.Verdict("dies", "B1!", "d_2(x) = 9.5.0*tau^1")
+    assert h.apply()["dies"] == 1
+    v = h.out[(10, 2, 0), 1]
+    assert not v.lasts
+    assert ct.classical_verdict(h.ext, (10, 2, 0), 1, v) == "open"
+
+
+def test_the_product_cell_0_is_a_generator_and_an_empty_cell_is_zero() -> None:
+    ext = ct.Ext()
+    row = {"stem": "0", "filtration": "0", "index": "0"}
+    ct.read_products(
+        [row | {"h0": "0", "h1": "", "h2": "?", "h3": "tau^2*1"}], ext
+    )
+    unit = (0, 0, 0)
+    assert ext.products[0, unit] == [((0, 1, 0), 0)]
+    assert ext.products[1, unit] == []
+    assert (2, unit) not in ext.products
+    assert ext.products[3, unit] == [((7, 1, 1), 2)]

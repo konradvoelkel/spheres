@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -175,6 +176,68 @@ def forced_kernel(
     return any(c > 1 for c in seen.values()) or frozenset() in seen
 
 
+def compare_multiples(
+    ledger_path: Path, reference: Path, max_stem: int
+) -> dict[str, Any]:
+    """Rule H against the charts from E_3 on, which name tau-multiples: `t^2 e0 g`.
+
+    The names are those of `data/ext/names-c-2.json`, right up to tau-multiples and classes that a smaller power of tau
+    kills; so a target counts as the same if it differs from theirs by such classes only.
+    """
+    root = Path(__file__).resolve().parent.parent / "data/ext"
+    table = read_table(root / "motivic-c-large.csv.gz")
+    names = {
+        (n, f, name): (n, f, i)
+        for n, f, i, name in json.loads(
+            (root / "names-c-2.json").read_text(encoding="utf-8")
+        )["rows"]
+    }
+    ours: dict[Key, tuple[int, list[tuple[Gen, int]]]] = {}
+    for r in csv.DictReader(ledger_path.open()):
+        if r["rule"] == "H" and int(r["stem"]) <= max_stem:
+            page, _, target = r["detail"].partition("(x) = ")
+            terms = []
+            for t in target.split(" + "):
+                g, _, power = t.partition("*tau^")
+                terms.append((gen_of(g), int(power or 0)))
+            key = tuple(
+                int(r[c]) for c in ("stem", "filtration", "index", "tau_power")
+            )
+            ours[key[0], key[1], key[2], key[3]] = int(page[2:]), terms
+    same = named = 0
+    wrong: list[Any] = []
+    for fname, page in PAGES[1:]:
+        for r in csv.DictReader((reference / fname).open()):
+            n, f = int(r["stem"]), int(r["Adams filtration"])
+            m = re.fullmatch(r"t(?:\^(\d+))? (.*)", r["name"])
+            if not r["drtarget"] or not m or (n, f, m[2]) not in names:
+                continue
+            g = names[n, f, m[2]]
+            mine = ours.get((*g, int(m[1] or 1)))
+            if mine is None:
+                continue
+            named += 1
+            theirs = names.get((n - 1, f + page, r["drtarget"]))
+            info = r["drinfo"].strip()
+            power = 0 if not info else 1 if info == "t" else int(info[1:])
+            if mine[0] != page:
+                wrong.append((r["name"], n, f, mine, page))
+            elif theirs is not None:
+                rest = [t for t in mine[1] if t != (theirs, power)]
+                if len(rest) == len(mine[1]) or any(
+                    not table[t][1] for t, _ in rest
+                ):
+                    wrong.append((r["name"], n, f, mine, r["drtarget"]))
+                else:
+                    same += 1
+    return {
+        "rule H: differentials in range": len(ours),
+        "rule H: named in the charts": named,
+        "rule H: the same page and target": same,
+        "rule H: a different page or target": wrong,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cofibre", type=Path, required=True)
@@ -190,6 +253,7 @@ def main() -> None:
 
     report = fresh_report(names, diffs)
     compare(report, ledger, names, table, diffs, survivors, args.max_stem)
+    report |= compare_multiples(args.ledger, args.reference, args.max_stem)
     print(json.dumps(report, indent=1))
 
 
