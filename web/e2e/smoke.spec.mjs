@@ -3175,7 +3175,7 @@ test("the page of a sphere names Toda's generators at 2, and so does the drawer 
   await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
   await row.locator('a[href*="/stem/7/"]').click();
   await expect(page.locator("#generators")).toBeVisible();
-  await page.goto("/classical-unstable/s/21/"); // stable in this range: nothing of its own
+  await page.goto("/classical-unstable/s/22/"); // stable in this range: nothing of its own
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();
