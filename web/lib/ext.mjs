@@ -120,7 +120,7 @@ export function classesOverC(csv, names, last) {
     if (c.stem <= last) {
       index.set(k, cs.length);
       const ways = name.has(k) ? [factors(name.get(k))] : [];
-      cs.push({ ...c, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
+      cs.push({ ...c, key: k, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
     }
   for (const c of cs) c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
   for (const c of cs) if (c.tower) for (const [t] of c.h[1]) if (cs[t].tower) cs[t].tower = 2;
@@ -145,6 +145,87 @@ export function atTauOne(motivic) {
   }));
   return anchors(label(cs));
 }
+
+/**
+ * The cofibre of τ (data/ext/mod-tau-2.json) with the classes over ℂ it comes from: `from`: [{ c, lift }, …], the class is the sum of
+ * the images of the c, and for `lift` of a class that goes to τ^(m−1)c, where τᵐ kills c. `d`: [r, the class d_r sends it to]; `hit`: the
+ * class that a differential sends to it. `tower`: 1 where the tower of h₁-multiples after it is left out. `open`: involves a lift.
+ */
+export function classesModTau(data, overC) {
+  const at = new Map(overC.map((c) => [c.key, c]));
+  const cs = withDifferentials(data, [[0, 0]]);
+  data.rows.forEach(([stem, f, , name], i) => {
+    const c = cs[i];
+    c.from = name.split("+").map((t) => {
+      const lift = t[0] === "p";
+      const over = at.get(`${lift ? stem - 1 : stem},${lift ? f + 1 : f},${t.slice(1)}`);
+      if (!over) throw new Error(`mod tau: no class over ℂ for ${t} in stem ${stem}, filtration ${f}`);
+      return { c: over, lift };
+    });
+    c.open = c.from.some((x) => x.lift);
+    const plain = ({ c, lift }) => (lift ? `${placeOr(c)} with a bar` : placeOr(c));
+    c.label = c.from.map(plain).join(" + ");
+  });
+  return anchors(cs);
+}
+
+/** The name of a class, else its place. */
+export const placeOr = (c) => c.label ?? `(${[c.stem, c.f, c.w].filter((x) => x !== null).join(", ")})`;
+
+/** The rows of scripts/mod_tau_tables.py as classes. `cells`: stem and weight of the cells; `inf`: in an h₀-tower without end over one. */
+function withDifferentials({ rows }, cells) {
+  const cs = rows.map(([stem, f, w, , h0, h1, h2, page, target, goesOn], i) => ({
+    i,
+    stem,
+    f,
+    w,
+    kill: null,
+    inf: cells.some(([n, v]) => stem === n && w === v),
+    h: [h0, h1, h2].map((ts) => ts.map((t) => [t, 0])),
+    tower: goesOn,
+    d: page ? [page, target] : null,
+    hit: null,
+  }));
+  for (const c of cs) if (c.d) cs[c.d[1]].hit = c;
+  return cs;
+}
+
+/**
+ * The cofibre of 2, η or ν modulo τ, named by the classes of `modTau` on its cells. `from`: the class is the sum of these, each
+ * `{ top, sum: [{ c, k }, …] }`: the image of Σ h₁ᵏc from the bottom cell, or for `top` a class that goes to Σ h₁ᵏc on the top cell.
+ */
+export function classesSmall(data, modTau) {
+  const [n, w] = data.top_cell;
+  // the h₀-towers: over both units, but modulo 2 there are none
+  const cs = withDifferentials(data, n === 1 ? [] : [[0, 0], [n, w]]);
+  data.rows.forEach(([, , , name], i) => {
+    const c = cs[i];
+    c.from = name.split("+").map((t) => ({
+      top: t[0] === "t",
+      sum: t
+        .slice(1)
+        .split("/")
+        .map((x) => {
+          const [row, k] = x.split("^").map(Number);
+          return { c: modTau[row], k: k || 0 };
+        }),
+    }));
+    c.open = c.from.some((x) => x.top);
+    c.label = c.from.map((x) => `${bracket(x.sum.map((t) => multiplied(t) ?? power(t.k) + (t.k && t.c.from.length > 1 ? `(${t.c.label})` : t.c.label)))}[${x.top ? n : 0}]`).join(" + ");
+  });
+  return anchors(cs);
+}
+/** "h₁³·", before a class */
+export const power = (k) => (k ? `h₁${k > 1 ? supNum(k) : ""}·` : "");
+/** h₁ᵏ times a class of the cofibre of τ: "h₁³d₀" for h₁ · h₁²d₀, where it is the image of one named class; else null. */
+export function multiplied({ c, k }) {
+  if (!k || c.from.length > 1 || c.from[0].lift || c.label.includes(" + ")) return null;
+  const m = /h₁([⁰¹²³⁴-⁹]*)(?![₀-₉])/.exec(c.label);
+  if (!m) return null;
+  const e = k + (m[1] ? +[...m[1]].map((x) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(x)).join("") : 1);
+  return c.label.replace(m[0], `h₁${supNum(e)}`);
+}
+const bracket = (terms) => (terms.length > 1 || terms[0].includes(" + ") ? `(${terms.join(" + ")})` : terms[0]);
 
 /** Does a class live in the weight w? τ lowers the weight by one; a class killed by τᵏ has only k weights. */
 export const inWeight = (c, w) => w <= c.w && (c.kill === null || w > c.w - c.kill);
@@ -174,18 +255,20 @@ const TOP = 12;
 /**
  * The usual chart of the stems `from` to `to`: stem across, filtration up; lines for the products with h₀ (upright), h₁ (slope 1)
  * and h₂ (slope 1/3), also those that lead out of the picture. A class killed by a power of τ is an open circle. The h₀-tower of
- * stem 0 and the h₁-towers have no end and leave by an arrow. Every circle links to its class in the table below the charts, which
- * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops.
+ * stem 0 (or those of the classes marked `inf`) and the h₁-towers have no end and leave by an arrow. Every circle links to its class in the table below the charts, which
+ * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops. Differentials (`d`) are
+ * lines one stem back and r up, d₄ and longer ones in one style. `ux`: the width of a stem, for crowded parts.
  */
-export function extChart(cs, from, to) {
+export function extChart(cs, from, to, ux = UX) {
   const near = cs.filter((c) => c.tower < 2 && c.stem >= from - 3 && c.stem <= to + 3);
   const inside = (c) => c.stem >= from && c.stem <= to;
-  const top = Math.max(...near.filter((c) => inside(c) && c.stem > 0).map((c) => c.f)) + 1;
+  const endless = (c) => c.inf ?? c.stem === 0;
+  const top = Math.max(...near.filter((c) => inside(c) && !endless(c)).map((c) => c.f)) + 1;
   const shown = near.filter((c) => c.f < top);
-  const W = LEFT + (to - from + 1) * UX + 10;
+  const W = LEFT + (to - from + 1) * ux + 10;
   const H = TOP + (top + 1) * UY + 28;
   const Y = (f) => H - 28 - (f + 0.5) * UY;
-  const mid = (stem) => LEFT + (stem - from + 0.5) * UX;
+  const mid = (stem) => LEFT + (stem - from + 0.5) * ux;
   const group = new Map();
   for (const c of shown) {
     const k = `${c.stem},${c.f}`;
@@ -193,7 +276,7 @@ export function extChart(cs, from, to) {
   }
   const X = new Map();
   for (const g of group.values())
-    g.forEach((c, j) => X.set(c.i, mid(c.stem) + (j - (g.length - 1) / 2) * Math.min(8, 28 / g.length)));
+    g.forEach((c, j) => X.set(c.i, mid(c.stem) + (j - (g.length - 1) / 2) * Math.min(ux / 4, (ux - 4) / g.length)));
   const r1 = (x) => Math.round(x * 10) / 10;
   const grid = [];
   for (let s = from + (from % 2); s <= to; s += 2)
@@ -215,12 +298,19 @@ export function extChart(cs, from, to) {
     if (plain.length) out.push(`<path class="h${i}" d="${plain.join("")}"/>`);
     if (tau.length) out.push(`<path class="h${i} tau" d="${tau.join("")}"/>`);
   }
-  if (from === 0) out.push(`<path class="h0" d="M${mid(0)} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
+  for (const [r, cls] of [[2, "d2"], [3, "d3"], [4, "d4"]]) {
+    const lines = shown
+      .filter((c) => c.d && Math.min(c.d[0], 4) === r && X.has(c.d[1]) && (inside(c) || inside(cs[c.d[1]])))
+      .map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(c.d[1]))} ${Y(cs[c.d[1]].f)}`);
+    if (lines.length) out.push(`<path class="${cls}" d="${lines.join("")}"/>`);
+  }
+  for (const s of new Set(shown.filter((c) => inside(c) && endless(c)).map((c) => c.stem)))
+    out.push(`<path class="h0" d="M${mid(s)} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
   const arrows = shown.filter((c) => c.tower && inside(c)).map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}l16 -11m-7 -0.5l7 0.5l-3 6`);
   if (arrows.length) out.push(`<path class="h1" d="${arrows.join("")}"/>`);
   for (const c of shown.filter(inside))
     out.push(
-      `<a href="#${c.stem === 0 && c.f >= TOWER ? "stem-0" : c.id}" tabindex="-1"><circle cx="${r1(X.get(c.i))}" cy="${Y(c.f)}" r="3"${c.kill === null ? "" : ' class="t"'}>` +
+      `<a href="#${endless(c) && c.f >= TOWER ? `stem-${c.stem}` : c.id}" tabindex="-1"><circle cx="${r1(X.get(c.i))}" cy="${Y(c.f)}" r="3"${c.kill === null && !c.open ? "" : ' class="t"'}>` +
         `<title>${c.label ? `${c.label}: ` : ""}stem ${c.stem}, filtration ${c.f}` +
         `${c.w === null ? "" : `, weight ${c.w}`}${c.kill === null ? "" : `, killed by τ${c.kill > 1 ? supNum(c.kill) : ""}`}</title></circle></a>`,
     );
