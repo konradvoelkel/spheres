@@ -154,3 +154,21 @@ def test_a_known_verdict_that_the_rule_denies_stops_the_program(
     out = {(E, 0): ct.Verdict("survives", "B2")}
     with pytest.raises(ArithmeticError):
         rule(s, m).apply(out, 20)
+
+
+def test_no_value_on_a_later_page_means_an_earlier_death(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """If d_2(e) may be nonzero, an empty page 3 excludes neither the lift nor the class."""
+    s = sphere()
+    m = complex_of_2(tmp_path, s, None)
+    monkeypatch.setattr(m, "survives", lambda deg, page: True)
+    values = {2: {0, 1}, 3: set[int]()}
+    monkeypatch.setattr(m, "values", lambda v, deg, page: values[page])
+    assert m.study((E, 0), [2, 3]) == values
+    out = {(E, 0): OPEN}
+    rule(s, m).apply(out, 20)
+    assert (out[E, 0].status, out[E, 0].pages) == ("open", "2")
+    values[2] = {0}
+    with pytest.raises(ArithmeticError):
+        m.study((E, 0), [2, 3])

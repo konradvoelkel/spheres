@@ -10,7 +10,7 @@ and z in Ext(M) with q(z) = e; zb is its reduction in Ext(M/tau). All these maps
 
 RULE. If z survives to E_r(M), then W = d_r(z) reduces to d_r(zb) on E_r(M/tau), and d_r(e) = q(W). So d_r(e) lies in
 A_r = {q(W) : W mod tau in d_r(zb) + B_r}, B_r the targets of shorter differentials of M/tau, up to targets of shorter differentials
-of S. Here w = q(W) has h w = 0 and i(w) = top(W mod tau); and if that is zero, W mod tau = j(v), then w = tau w' with h w' = p(v).
+of S. This is a statement about e that survives to E_r; if A_r is empty, e dies before. Here w = q(W) has h w = 0 and i(w) = top(W mod tau); and if that is zero, W mod tau = j(v), then w = tau w' with h w' = p(v).
 
 z survives to E_(r+1)(M) if d_r(zb) = 0, d_r(e) = 0 and there is no nonzero j(u), u in Ext(S) modulo h, that reduces into B_r. This
 has to be checked: zb may survive where z does not.
@@ -351,7 +351,10 @@ class Complex:
     def one_coset(
         self, coset: set[int], deg: Trideg, up: Trideg, pages: Sequence[int]
     ) -> Values | None:
-        """Every member is the reduction of a lift, so all their statements hold; None if they exclude each other."""
+        """Every member is the reduction of a lift, so all their statements hold; None if they exclude each other.
+
+        The values on page r are those possible if e survives to E_r. None at all means that e dies before.
+        """
         out: Values = {}
         for z in sorted(coset):
             last, value = self.first(up, z)
@@ -363,9 +366,15 @@ class Complex:
                 got = {x ^ t for x in got for t in hit}
                 out[r] = out[r] & got if r in out else got
                 if not out[r]:
-                    return None
+                    break  # e does not live to this page
                 if r == last or not self.survives(here, r):
                     break
+        for r in sorted(out):
+            if not out[r]:
+                return None
+            shorter = self.s.targets((deg[0] - 1, deg[1] + r, deg[2]), r)
+            if any(v not in shorter for v in out[r]):
+                break  # e may die here, so an empty later page excludes nothing
         return out
 
 
@@ -425,9 +434,9 @@ class RuleM:
             hit = self.sphere.targets(to, r)
             rest = {hit.reduce(v) for v in values[r]}
             if not rest:
-                return Verdict(
-                    "contradiction", "M", f"no value of d_{r} is possible"
-                )
+                if left:
+                    break  # it dies on one of these pages
+                raise ArithmeticError(f"{e}: no value of d_{r} is possible")
             if 0 not in rest:
                 if left:
                     # a shorter one is possible; in any case none is longer

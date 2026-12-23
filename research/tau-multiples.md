@@ -1,7 +1,7 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
 > 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
-> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §6.
+> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §7.
 
 ## 1. Rule H
 
@@ -103,12 +103,35 @@ Fed back into `ext_pages.py`, the new ledger does not change the bounds of §3 (
 What only mmf itself can add is on the τ-torsion classes. With Ext over the motivic $A(2)$ to $t\le120$, 179 open ones have a possible nonzero image in mmf, by degree and τ-torsion, and for 161 of them mmf
 has a possible target too; 28 lie beyond stem 90. This is an upper bound: the map is not computed.
 
-## 6. Open
+## 6. Rule M: the cofibres of 2, η and ν modulo τ
+
+`scripts/complex_transport.py`; the tables of the small complexes come from `algnov` (`cofibre_tables.py` there) and are not in the repository. The proof is ours and nobody has refereed it.
+
+Let $M$ be the cofibre of a map detected by $h\in\{h_0,h_1,h_2\}$, $j$ the bottom cell, $q$ the map to the top cell. Let $he=0$ in Ext of the sphere, $z$ in Ext of $M$ with $q(z)=e$, and
+$\bar z$ its reduction in Ext of $M/\tau$. Write $B_r$ for the targets in $M/\tau$ of differentials shorter than $d_r$.
+
+**Statement.** Suppose $z$ survives to $E_r(M)$. Then $d_r(e)$ is in $A_r=\{q(W): W \bmod \tau\in d_r(\bar z)+B_r\}$, up to targets of shorter differentials of the sphere. If moreover $d_r(\bar z)=0$,
+$d_r(e)=0$, no shorter differential of the sphere hits the tridegree of $d_r(e)$, and no nonzero $j(u)$, $u$ in Ext of the sphere, reduces into $B_r$, then $z$ survives to $E_{r+1}(M)$.
+
+**Proof.** The three maps commute with the differentials. Let $W$ represent $d_r(z)$. Its reduction represents $d_r(\bar z)$ on $E_r(M/\tau)$, and $q(W)$ represents $d_r(e)$ on $E_r(S)$: the first claim. For the
+second, $q(W)$ is zero on $E_r(S)$, so zero in Ext as nothing shorter hits its degree. So $W=j(u)$, and it reduces into $B_r$. By assumption $W=0$. ∎
+
+To compute $A_r$: $w=q(W)$ has $hw=0$ and $i(w)=\mathrm{top}(W\bmod\tau)$. If that is zero, $W\bmod\tau=j(v)$, and $w=\tau w'$ with $hw'=p(v)$. The program takes every $w$ with these properties, so perhaps too many.
+
+- $\bar z$ can survive where $z$ does not, if $j(u)$ is a multiple of τ. So the condition on $j(u)$ is needed, and the program stops where it fails.
+- $\bar z$ is known from $i(e)$ only up to $j(\mathrm{Ext}(C\tau))$, and the reductions of the lifts of $e$ are one coset of $j(i(\mathrm{Ext}(S)))$. A statement is kept only if it holds for every coset that is possible.
+- The values on page $r$ are those possible if $e$ survives to $E_r$. If there is none, $e$ dies before.
+
+With the tables to stem 60: of 195 open classes and τ-multiples in the stems 1 to 59, the rule itself settles 19 (18 permanent cycles, one $d_2$), and 65 lose possible pages. All 19 agree by position with the charts of
+Isaksen–Wang–Xu, which are not an input. On what other rules had decided there is no disagreement: 568 differentials (for 20 the rule leaves several values) and 34,926 pages with $d_r=0$. The program makes this
+comparison in each run and stops at the first disagreement.
+
+## 7. Open
 
 1. mmf on the τ-torsion classes (§5). It needs φ over $\mathbb C$ and the Adams differentials of mmf on τ-torsion classes. The source looked at, arXiv 2302.09123v1, computes the
    motivic Adams–Novikov spectral sequence and proves two Adams differentials (Proposition 3.19); for the others it refers to Isaksen's *Stable stems*, not read for this. Ext over the motivic $A(2)$ beyond
    $t=120$ needs a change of `ext_motivic.py`, which stops with an error at 140.
-2. $d_3(Q_2)$: it maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules.
+2. $d_3(Q_2)$: it maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
 3. Products by $c_0$, $Ph_1$, $d_0$, … over $\mathbb C$ beyond stem + filtration 100. Classically they are known (Zenodo 8021736, to stem 200) and used above; a run would
    add those of the τ-torsion classes, which are 10,521 of the 11,700 generators in the stems 91 to 112.
-4. A reading of §1 by someone else.
+4. A reading of §1 and §6 by someone else.
