@@ -24,6 +24,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
+from itertools import combinations
 from pathlib import Path
 from typing import Protocol
 
@@ -83,15 +84,35 @@ RULE_RESTS_ON = {
     "D": "ext+algnov+maps",
     # `--classical` brings in the published d_2, products and charts of Ext that `ext_pages.py` uses, and tmf if it did
     "C": "ext+algnov+maps+classical",
-    "M": "ext+algnov+maps+complexes",
-    "P": "ext+algnov+maps+products",
-    "MP": "ext+algnov+maps+complexes+products",
     "E": "ext+algnov+maps+groups",
     "K": "ext+algnov+maps",
 }
+# The rules of `complex_transport.py` that may speak together; the verdict names them all, as in MP. Rule F is called O where it uses the
+# published theorems on the order of theta_j (`duality_transport.ORDERS`).
+TOGETHER = {
+    "F": ("complexes", "products"),
+    "M": ("complexes",),
+    "O": ("complexes", "products", "orders"),
+    "P": ("products",),
+}
+LATER_INPUTS = ("complexes", "products", "groups", "orders")
+for size in range(1, len(TOGETHER) + 1):
+    for names in combinations(sorted(TOGETHER), size):
+        used_by = {x for name in names for x in TOGETHER[name]}
+        RULE_RESTS_ON["".join(names)] = "+".join(
+            ["ext+algnov+maps", *(x for x in LATER_INPUTS if x in used_by)]
+        )
 
 
-FROM_VERDICTS = {"L", "tau", "H", "D", "M", "P", "MP", "E", "K"}
+FROM_VERDICTS = {
+    "L",
+    "tau",
+    "H",
+    "D",
+    "E",
+    "K",
+    *(r for r in RULE_RESTS_ON if set(r) <= set(TOGETHER)),
+}
 
 
 def inputs_of(verdicts: Iterable[Verdict]) -> str:
@@ -103,7 +124,7 @@ def inputs_of(verdicts: Iterable[Verdict]) -> str:
         for rule in v.rule.split("+")
         for part in RULE_RESTS_ON.get(rule, "ext+algnov+maps").split("+")
     }
-    order = [*RULE_RESTS_ON["C"].split("+"), "complexes", "products", "groups"]
+    order = [*RULE_RESTS_ON["C"].split("+"), *LATER_INPUTS]
     return "+".join(x for x in order if x in used)
 
 
@@ -1925,6 +1946,11 @@ def main(
         ap.add_argument("--complexes", type=Path)
         ap.add_argument("--products", type=Path)
         ap.add_argument(
+            "--duality",
+            choices=("own", "orders"),
+            help="rule F, needs --complexes and --products; `orders`: also with the published 2 theta_j = 0",
+        )
+        ap.add_argument(
             "--groups",
             type=Path,
             help="rule E: the groups for `hidden_extensions.py`",
@@ -1943,6 +1969,8 @@ def main(
 
     if rule_m and not (args.complexes or args.products):
         ap.error("--complexes or --products")
+    if rule_m and args.duality and not (args.complexes and args.products):
+        ap.error("--duality needs --complexes and --products")
     if rule_m and bool(args.groups) != bool(args.groups_cofibre):
         ap.error("--groups and --groups-cofibre go together")
     ext, co, maps, above = read_inputs(args, rule_m is not None)
@@ -1955,6 +1983,7 @@ def main(
             args.products,
             above,
             args.groups and (args.groups, args.groups_cofibre),
+            args.duality,
         )
         if rule_m
         else None

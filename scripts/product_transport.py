@@ -42,7 +42,7 @@ CAP = 10  # no group of more than 2^10 elements is listed
 class Products:
     """What products by permanent cycles say about one class, in the form `RuleM` asks of a small complex."""
 
-    name = NAME
+    name, letter = NAME, "P"
 
     def __init__(
         self,
