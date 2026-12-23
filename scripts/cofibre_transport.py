@@ -78,6 +78,7 @@ RULE_RESTS_ON = {
     "T3": "ext+algnov+maps",
     "L": "ext+algnov+maps",
     "tau": "ext+algnov+maps",
+    "H": "ext+algnov+maps",
 }
 
 
@@ -249,16 +250,19 @@ def min_weight(rows: list[dict[str, str]], n: int, f: int) -> int:
 
 
 def read_products(rows: list[dict[str, str]], ext: Ext) -> None:
-    """The products by h_0 to h_3, as `tau^p * index` sums, for the Leibniz rule."""
+    """The products by h_0 to h_3, as `tau^p * index` sums, for the Leibniz rule.
+
+    An empty cell is a zero product, `?` one that was not computed. The cell `0` is the generator with index 0, not zero.
+    """
     for r in rows:
         g: Gen = (int(r["stem"]), int(r["filtration"]), int(r["index"]))
         for i, (dn, _dw) in PERMANENT_H.items():
             cell = r.get(f"h{i}", "")
-            if not cell or cell == "?":
+            if cell == "?":
                 continue
             terms: list[tuple[Gen, int]] = []
             ok = True
-            for term in parse_terms(cell):
+            for term in filter(None, cell.split("+")):
                 m = re.fullmatch(r"(?:tau\^(\d+)\*)?(\d+)", term)
                 if not m:
                     ok = False
@@ -643,6 +647,8 @@ class Verdict:
     rule: str
     detail: str = ""
     pages: str = ""  # for an open class: the pages on which a differential is still possible
+    # for a d_r with r > 2: no shorter differential hits a tau-multiple of the target, so it is not zero classically
+    lasts: bool = False
 
 
 class Rules:
@@ -764,6 +770,297 @@ class Rules:
 
 
 TOP_CELL_TALLY: dict[str, int] = {}
+HIDDEN_TALLY: dict[str, int] = {}
+
+
+type Known = tuple[int, Trideg, int]  # page, tridegree of the target, target
+
+
+class HiddenTau:
+    """Rule H: the differentials on tau-multiples, from differentials with a tau-torsion target.
+
+    Let d_r(x) = y in the sphere, y != 0 an exact class of Ext with tau y = 0. Then y = p(z) for a class z of the
+    cofibre, p its top cell. If z survives to E_s of the cofibre and d_s(z) = i(w), and nothing but w can be
+    meant (no other class at that tridegree has the image d_s(z) modulo the targets of shorter differentials, and
+    before page s zero was the only class with image zero), then
+
+        d_(r+s-1)(tau x) = w,
+
+    where tau x may have to be changed by a permanent cycle, which changes no differential. The proof is in
+    `research/tau-multiples.md`. Example: d_2(e0 g) = h1^2 e0^2 gives d_3(tau e0 g) = c0 d0^2, and that gives
+    d_4(tau^2 e0 g) = P d0^2.
+
+    For tau^m y = 0 the rule is applied to tau^(m-1) x. The conclusion is a death only if w is not zero on its page,
+    which `not_hit` proves from what is known of the possible sources; else nothing is recorded.
+    """
+
+    def __init__(
+        self, rules: Rules, out: dict[Elt, Verdict], max_stem: int
+    ) -> None:
+        self.ext, self.co, self.maps = rules.ext, rules.co, rules.maps
+        self.out, self.max_stem = out, max_stem
+        self.known: dict[Elt, Known] = {}
+        for e, v in out.items():
+            found = (
+                parse_differential(self.ext, v) if v.status == "dies" else None
+            )
+            if found is not None:
+                self.known[e] = found
+        self.derived: dict[Elt, tuple[Known, Elt]] = {}
+        self.names: dict[Trideg, list[tuple[int, str]]] = defaultdict(list)
+        for name, (deg, i) in self.co.index.items():
+            self.names[deg].append((i, name))
+
+    def tau(self, deg: Trideg, v: int, k: int) -> tuple[Trideg, int]:
+        """tau^k v."""
+        out = 0
+        self.complete((deg[0], deg[1], deg[2] - k))
+        for i in bits(v):
+            g, j = self.ext.basis[deg][i]
+            order = self.ext.torsion[g]
+            if order is not None and j + k >= order:
+                continue
+            out ^= 1 << self.ext.index[g, j + k][1]
+        return (deg[0], deg[1], deg[2] - k), out
+
+    def order(self, deg: Trideg, v: int) -> int | None:
+        """The least m with tau^m v = 0, None if there is none."""
+        out = 0
+        for i in bits(v):
+            g, j = self.ext.basis[deg][i]
+            order = self.ext.torsion[g]
+            if order is None:
+                return None
+            out = max(out, order - j)
+        return out
+
+    def complete(self, deg: Trideg) -> None:
+        """List every class at `deg`: `read_ext` lists a free tower only as far as another class of its bidegree
+        reaches. New classes go to the end, so the vectors that exist stay as they are."""
+        for e in self.ext.elements(deg):
+            if e not in self.ext.index:
+                self.ext.index[e] = (deg, len(self.ext.basis[deg]))
+                self.ext.basis[deg].append(e)
+
+    def lift(self, sdeg: Trideg, v: int) -> tuple[Trideg, int] | None:
+        """The class z of the cofibre with p(z) = v whose first differential is latest."""
+        cdeg = (sdeg[0] + 1, sdeg[1] - 1, sdeg[2] - 1)
+        cols = []
+        for _, name in sorted(self.names.get(cdeg, ())):
+            if name in self.maps.undetermined_top:
+                return None
+            cols.append(self.maps.top[name][1] if name in self.maps.top else 0)
+        lifts = solve_f2(cols, v)
+        if not lifts:
+            return None
+
+        def page(z: int) -> int:
+            found = source_page(self.co, cdeg, z)
+            return found[0] if found else 10**6
+
+        return cdeg, max(lifts, key=page)
+
+    def preimages(
+        self, deg: Trideg, s: int, value: int
+    ) -> tuple[int, bool] | None:
+        """A class w with i(w) = `value` modulo the targets of d_q with q < s, and whether it is the only one."""
+        self.complete(deg)
+        shorter = Space()
+        boundary = self.co.boundary[s].get(deg)
+        if boundary is not None:
+            for row in boundary.rows.values():
+                shorter.add(row)
+        pivots: dict[int, tuple[int, int]] = {}
+        only = True
+        for i, (g, j) in enumerate(self.ext.basis.get(deg, ())):
+            if not j and g not in self.maps.bottom:
+                return None
+            image = 0 if j else shorter.reduce(self.maps.bottom[g][1])
+            x = 1 << i
+            while image and image.bit_length() in pivots:
+                a = pivots[image.bit_length()]
+                image, x = image ^ a[0], x ^ a[1]
+            if image:
+                pivots[image.bit_length()] = (image, x)
+            else:
+                only = False
+        value, w = shorter.reduce(value), 0
+        while value and value.bit_length() in pivots:
+            a = pivots[value.bit_length()]
+            value, w = value ^ a[0], w ^ a[1]
+        if value:
+            raise ArithmeticError(
+                f"rule H: a differential of the cofibre into {deg} is not in the image of i"
+            )
+        return w, only
+
+    def step(self, e: Elt, d: Known) -> tuple[Elt, Known] | None:
+        r, deg, y = d
+        m = self.order(deg, y)
+        if m is None:
+            return None
+        last, target = self.tau(deg, y, m - 1), (e[0], e[1] + m)
+        order = self.ext.torsion[e[0]]
+        if order is not None and target[1] >= order:
+            return None  # tau^m x = 0
+        self.complete((e[0][0], e[0][1], self.ext.weight[e[0]] - target[1]))
+        lifted = self.lift(*last)
+        if lifted is None:
+            return None
+        n, f, w = last[0]
+        found = source_page(self.co, *lifted)
+        if found is None:
+            return None
+        page, value = found
+        for s in range(2, page):
+            got = self.preimages((n, f - 1 + s, w - 1), s, 0)
+            if got is None or not got[1]:
+                return None
+        tgt = (n, f - 1 + page, w - 1)
+        got = self.preimages(tgt, page, value)
+        if got is None or not got[1]:
+            return None
+        return target, (r + page - 1, tgt, got[0])
+
+    def before(self, e: Elt, page: int) -> tuple[int, int] | None:
+        """The differential of e on a page < `page`: (0, 0) if there is none, None if that is not known."""
+        if e in self.known:
+            r, _, target = self.known[e]
+            return (r, target) if r < page else (0, 0)
+        old = self.out.get(e, Verdict("open", "-"))
+        if old.status == "survives":
+            return 0, 0
+        if e in self.derived and self.derived[e][0][0] >= page:
+            return 0, 0
+        if (
+            old.status == "open"
+            and old.pages not in ("", "all")
+            and min(map(int, old.pages.split(","))) >= page
+        ):
+            return 0, 0
+        g, j = e
+        if not j:
+            return None
+        below = self.before((g, j - 1), page)
+        if below == (0, 0):
+            return 0, 0  # d_q is linear over tau
+        if below is not None and page == 3:
+            v = self.tau_of_known((g, j - 1))
+            return None if v is None else (2 if v else 0, v)
+        return None
+
+    def tau_of_known(self, e: Elt) -> int | None:
+        """tau d_2(e), where e is a multiple of a generator whose d_2 is known."""
+        g, j = e
+        if (g, 0) not in self.known:
+            return None
+        _, deg, y = self.known[g, 0]
+        return self.tau(deg, y, j + 1)[1]
+
+    def not_hit(self, d: Known) -> bool:
+        """Is the target certainly no target of a shorter differential?"""
+        page, (n, f, w), v = d
+        span = Space()
+        for q in range(2, page):
+            src = (n + 1, f - q, w)
+            if src[1] < 0 or not self.ext.nonzero(src):
+                continue
+            self.complete(src)
+            gone = 0
+            for e in self.ext.basis[src]:
+                got = self.before(e, q + 1)
+                if got is None:
+                    return False
+                if got[0] == q:
+                    span.add(got[1])
+                gone += 0 < got[0] < q
+            if gone > 1:
+                return False  # a sum of two of them may live longer than both
+        return v not in span
+
+    def lasts(self, d: Known) -> bool:
+        """Is tau^k times the target no target of a shorter differential, for every k?
+
+        Below the weight where every torsion class of the possible sources and of the target is gone, all is
+        free over F2[tau] and one weight stands for the rest.
+        """
+        page, (n, f, w), v = d
+        lowest = w
+        for q in range(page):
+            for g in self.ext.by_bidegree.get((n + (q > 0), f - q), ()):
+                order = self.ext.torsion[g]
+                lowest = min(lowest, self.ext.weight[g] - (order or 0))
+        for k in range(w - lowest + 2):
+            deg, y = self.tau((n, f, w), v, k)
+            if not y or not self.not_hit((page, deg, y)):
+                return False
+        return True
+
+    def apply(self) -> dict[str, int]:
+        queue = list(self.known.items())
+        while queue:
+            e, d = queue.pop()
+            # y must be exact in Ext, not only modulo shorter differentials
+            if (
+                d[0] > 2
+                and e not in self.derived
+                and (
+                    self.ext.has_tau_multiple(d[1])
+                    or not no_earlier_boundary(self.ext, d[1], d[0])
+                )
+            ):
+                continue
+            found = self.step(e, d)
+            if found is None:
+                continue
+            src, new = found
+            if src in self.derived:
+                if self.derived[src][0] != new:
+                    raise ArithmeticError(f"rule H gives two values on {src}")
+                continue
+            self.derived[src] = (new, e)
+            queue.append((src, new))
+        tally = {"derived": len(self.derived), "dies": 0}
+        progress = True
+        while progress:
+            progress = False
+            for src, (d, _) in self.derived.items():
+                old = self.out.get(src, Verdict("open", "-"))
+                if old.rule == "H" or not self.not_hit(d):
+                    continue
+                if old.status == "survives":
+                    self.out[src] = Verdict(
+                        "contradiction",
+                        f"H/{old.rule}",
+                        f"rule H gives d_{d[0]}, yet {old.detail}",
+                    )
+                elif old.status == "open":
+                    self.known[src] = d
+                    self.out[src] = Verdict(
+                        "dies",
+                        "H",
+                        f"d_{d[0]}(x) = {describe(self.ext, d[1], d[2])}",
+                    )
+                    tally["dies"] += 1
+                    progress = True
+        for e, d in self.known.items():
+            if d[0] > 2 and self.lasts(d):
+                self.out[e].lasts = True
+        return tally
+
+
+def parse_differential(ext: Ext, v: Verdict) -> Known | None:
+    """`d_2(x) = 36.10.0 + 36.10.1*tau^2` as page, tridegree and vector."""
+    m = re.match(r"d_(\d+)\(x\) = ([^,]*)", v.detail)
+    if m is None:
+        return None
+    vector, deg = 0, None
+    for term in m[2].split(" + "):
+        name, _, power = term.strip().partition("*tau^")
+        e: Elt = (gen_of(name), int(power or 0))
+        deg, i = ext.index[e]
+        vector ^= 1 << i
+    return None if deg is None else (int(m[1]), deg, vector)
 
 
 def transport(
@@ -786,6 +1083,9 @@ def transport(
     )
     apply_leibniz(ext, out, max_stem)
     apply_tau(ext, out)
+    record_open_pages(rules, ext, out, max_stem)
+    # After the open pages, which it reads. It decides only classes that are open.
+    HIDDEN_TALLY.update(HiddenTau(rules, out, max_stem).apply())
     record_open_pages(rules, ext, out, max_stem)
     return out
 
@@ -915,20 +1215,24 @@ def classical_verdict(ext: Ext, g: Gen, j: int, v: Verdict) -> str:
     - a forced death counts classically only if its target survives tau-inversion, that is if some summand of the
       target is tau-free; a tau-torsion target becomes zero, so x is a classical cycle on that page but may still
       be hit by a longer one, which this program cannot see: "open";
+      The same holds for a d_r with r > 2 if a shorter differential hits a tau-multiple of the target: d_4(tau^2 e0 g^3)
+      = d0^3 e0^2 is not zero over C, and zero classically. `HiddenTau.lasts` proves that this does not happen;
     - a proved permanent cycle is classically permanent too.
     """
     if ext.torsion[g] is not None:
         return "-"
     if v.status == "survives":
         return "survives"
-    if v.status == "dies" and v.rule == "B1!" and " = " in v.detail:
+    if v.status == "dies" and v.rule in ("B1!", "H") and " = " in v.detail:
         for term in v.detail.split(" = ", 1)[1].split(" + "):
             name = term.split("*tau^")[0]
             try:
                 tg = gen_of(name)
             except ValueError:
                 return "open"
-            if ext.torsion.get(tg, 0) is None:
+            if ext.torsion.get(tg, 0) is None and (
+                v.lasts or v.detail.startswith("d_2(")
+            ):
                 return "dies"  # a tau-free summand of the target survives inverting tau
         return "open"  # the whole target is tau-torsion, so it vanishes classically
     return "open"
@@ -1379,16 +1683,22 @@ def main() -> None:
         by_rule[f"{v.status}:{v.rule}"] += 1
     per_stem: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     classical: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    fate: dict[Gen, str] = {}
     for (g, j), v in verdicts.items():
         per_stem[g[0]][v.status] += 1
-        if j == 0:
-            classical[g[0]][classical_verdict(ext, g, j, v)] += 1
+        # every tau^j g is g classically, so the first multiple that is decided decides g
+        found = classical_verdict(ext, g, j, v)
+        if fate.get(g, "open") == "open":
+            fate[g] = found
+    for g, found in fate.items():
+        classical[g[0]][found] += 1
     summary = {
         "verdicts": dict(counts),
         "by_rule": dict(sorted(by_rule.items())),
         # T3's "confirmed" is the number of deaths the top cell reaches that the bottom cell had already
         # named, with the same target: an independent check, not an addition to the ledger.
         "top_cell_at_target": dict(TOP_CELL_TALLY),
+        "hidden_tau": dict(HIDDEN_TALLY),
         "per_stem": {
             str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
         },
