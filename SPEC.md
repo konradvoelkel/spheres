@@ -3041,18 +3041,20 @@ truth prevents divergence and mistakes."
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
-### 13.53 The unstable groups: generators at 2 in stems 1 to 13 (Konrad, 2026-12-23; implemented the same day)
+### 13.53 The unstable groups: generators at 2 in stems 1 to 19 (Konrad, 2026-12-23; implemented the same day)
 
-- **Data.** The element tables `unstable_elements_stems_1_to_7` and `unstable_elements_stems_8_to_13` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII. Two fields are new.
-  `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). `hopf_invariant` is what the source states, up to sign.
+- **Data.** The element tables `unstable_elements_stems_1_to_7`, `unstable_elements_stems_8_to_13` and `unstable_elements_stems_14_to_19` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapters V to VII, X and XII. Two fields are new.
+  `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100**, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to sign.
 - **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2:
   the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the same table. A changed suspension fails the test
-  (tried 2026-12-23 in stems 1 to 7: 35 of 35 such changes; in stems 1 to 13, with the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$ as a second test: 197 of 222; the other
-  25 change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
+  (tried 2026-12-23 in stems 1 to 7: 35 of 35 such changes; in stems 1 to 13, with the rule $E(\alpha\circ\beta)=E\alpha\circ E\beta$ as a second test: 197 of 222; in stems 1 to 19: 616 of 711; the other
+  ones change only which of several elements has the image, which the orders do not show, and rest on the text). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
 - **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line
   "Generators", marked "at the prime 2".
 - **One value of our own.** $E(\eta_2\varepsilon')=0$: Toda leaves it open up to $\eta_3^2\mu_5$, and the note of the element has our argument.
-- **Not there.** Odd primes; stems 14 to 19 (Toda, Chapters X to XII); a Hopf invariant that Toda does not state is left empty, not computed.
+- **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
+  $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
+- **Not there.** Odd primes; stems from 20 on; a Hopf invariant that Toda does not state is left empty, not computed.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

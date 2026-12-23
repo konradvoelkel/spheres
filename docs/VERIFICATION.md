@@ -5089,3 +5089,14 @@ Not entered: Toda 1966 and 1968.
   $\{\eta_3,E\nu',2\nu_7\}\circ\nu_{11}$, which consists of multiples of $\varepsilon_3\nu_{11}$ as $\pi_{11}(S^3)$ is $\{\varepsilon_3\}$ at 2. $\varepsilon_3\nu_{11}$ and $2\mu'$ are independent (Theorem 7.4).
 - Misprints: Theorem 7.7 (p. 75) has $\nu_4^2\circ\sigma_8$ for $\nu_4^2\circ\sigma_{10}$ (entry `toda_1962_theorem_7_7_index`). In the proofs, without effect: p. 63 has $E\sigma'\circ\eta_{14}$ and $E\sigma'\circ\eta_{14}^2$ for $\eta_{15}$, and
   p. 71 has $\bar\nu_8\circ\nu_{15}$ for $\bar\nu_8\circ\nu_{16}$; Theorems 7.1, 7.2 and 7.4 have the right indices.
+
+## Log, 2026-12-23 (Claude, the unstable generators in stems 14 to 19; SPEC §13.53)
+
+- Toda 1962, page images of pp. 95–111 (Chapter X) and 135–171 (Chapter XII): Theorems 10.3, 10.5, 10.10, 12.6 to 12.9, 12.16, 12.17, 12.22, 12.23, with the lemmas and numbered relations between them.
+- Mimura and Toda 1963, page image of p. 39: (15.1)′ leaves $2\kappa_7=\bar\nu_7\nu_{15}^2$ or $2(\kappa_7+2\sigma'\sigma_{14})=\bar\nu_7\nu_{15}^2$; (15.5) changes $\kappa_7$ so that the first holds, and then $2\kappa_n=0$ for $n\geq10$.
+- Yang, Hirato, Lee, Miyauchi, Mukai and Ohara 2026 (arXiv 2610.28447v4), page images of pp. 238–241 and 257: Table A.2.1 (Ôguchi's table, revised) and B.1.9. From there: $\nu_5\circ E\rho''=0$ (they cite Ôshima 1982),
+  $\nu_5\circ E\sigma'\circ\sigma_{15}=0$, $\sigma_{10}\nu_{17}^3=\sigma_{10}\eta_{17}\varepsilon_{18}=0$, $2\xi''=\sigma_{10}\zeta_{17}$ up to an odd factor, and the generators of the single summands of $\pi_{28}(S^{10})$, $\pi_{29}(S^{11})$ and
+  $\pi_{30}(S^{12})$ (they cite Oda 1986). Toda gives these three groups with generators, but not which generates which summand. Ôshima, Oda 1986 and Ôguchi were not read.
+- $E^2\eta^{*\prime}$: stably $\eta^{*\prime}$ lies in $\langle\sigma,4\sigma,\eta\rangle\supset\langle\sigma,2\sigma,2\eta\rangle\ni0$, with indeterminacy $\{\sigma\mu\}$. So it is $0$ after adding $\sigma_{15}\mu_{22}$ to $\eta^{*\prime}$ if needed, which stays in the bracket.
+- Misprints in Toda's proofs, without effect on the theorems: p. 97 has $\nu_5\sigma_6\nu_{15}$ and $\nu_5\eta_7\mu_8$ for $\nu_5\sigma_8\nu_{15}$ and $\nu_5\eta_8\mu_9$; p. 99 $\nu_5\zeta_9$ for $\nu_5\zeta_8$; p. 149 $E^2\bar\mu'\sigma_{16}$ and $\eta_2\mu'\sigma_{15}$ for
+  $E^2\mu'\sigma_{16}$ and $\eta_2\mu'\sigma_{14}$.

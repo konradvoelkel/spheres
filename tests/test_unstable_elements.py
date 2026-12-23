@@ -1,4 +1,4 @@
-"""Toda's generators of the unstable groups in stems 1 to 13 at the prime 2 (`unstable_elements_stems_…`), against the
+"""Toda's generators of the unstable groups in stems 1 to 19 at the prime 2 (`unstable_elements_stems_…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 13
+LAST = 19
 Group = list[
     tuple[str, int]
 ]  # name and order of each generator, 0 for infinite
@@ -184,8 +184,8 @@ def test_orders_are_the_two_primary_values(
         assert sorted(o for _, o in group(rows, n, k)) == sorted(want), (n, k)
         seen.add((n, k))
     every = {(n, k) for k in range(1, LAST + 1) for n in range(2, k + 3)}
-    # Toda's tables do not print this one; it is stable, so `test_stable_images_are_classes_we_compute` has it
-    assert every - seen == {(12, 10)}
+    # Toda's tables do not print these; they are stable, so `test_stable_images_are_classes_we_compute` has them
+    assert every - seen == {(12, 10), (21, 19)}
 
 
 def test_stable_images_are_classes_we_compute(
@@ -201,9 +201,9 @@ def test_stable_images_are_classes_we_compute(
         assert sorted(o for _, o in group(rows, k + 2, k)) == sorted(towers[k])
 
 
-DEGREE = {"\\eta": 1, "\\nu": 3}
+DEGREE = {"\\eta": 1, "\\nu": 3, "\\sigma": 7}
 FACTOR = re.compile(
-    r"(E?(?:\\bar)?\\[a-z]+'*)(?:_(?:\{(\d+)\}|(\d)))?(?:\^(\d))?"
+    r"((?:E(?:\^\d)?)?(?:\\bar)?\\[a-z]+(?:'+|\^\*|\^\{[^}]+\})?)(?:_(?:\{(\d+)\}|(\d)))?(?:\^(\d))?"
 )
 Word = tuple[tuple[str, int], ...]
 
