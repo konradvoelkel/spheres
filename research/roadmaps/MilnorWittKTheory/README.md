@@ -597,7 +597,8 @@ Let `F` be finitely generated over its prime field and `n₀` as in §4.4. Prove
    `x = Σ_e l_e p(τ_e)` with integers `l_e`. Multiplying `θ(x) = 0` by `ω_e` kills the other terms and
    leaves `2ⁿl_e ω_e = 0`. If `l_e ≠ 0`, then `mω_e = 0` for an odd `m`, since `I^N(F)` has no `2`-torsion;
    so `ω_e ∈ I^{N+1}(F)`, and `ω_e = 0` by the Hauptsatz, its dimension being `2^N` (in characteristic two
-   `2 = 0` in `W(F)`, so `I^N(F) = 0` already by the injectivity of `2`). Then `τ_e = 0` and `p(τ_e) = 0`. So `x = 0`.
+   `2 = 0` in `W(F)`, so `I^N(F) = 0` already by the injectivity of `2`). Then `τ_e = 0` and `p(τ_e) =
+   0`. So `x = 0`.
 
 *Needs:* §1.2; §1.6; §1.8; §4.1; §4.3; §4.4; `QuadraticFormInvariantsPartII` §2.11.
 
