@@ -107,7 +107,7 @@ const LEAN_PROOF =
   '\n<section id="lean-proof">\n' +
   "<h2>A proof in Lean</h2>\n" +
   '<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the ' +
-  "formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved " +
+  "formalization roadmap</a> lists some to begin with, and what each still needs. A statement proved " +
   'with no <code>sorry</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, ' +
   "takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>\n" +
   "<ul><li><strong>As a pull request</strong>" +

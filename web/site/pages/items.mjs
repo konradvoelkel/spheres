@@ -1,5 +1,5 @@
 // Item pages: entries, families, tables and rules, the answer first (SEO audit 2026-12-07, second round).
-import { leanAnchor, leanDefAnchor, proofShort } from "../../lib/lean.mjs";
+import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
 import { isGroupAtlas } from "../../lib/signs.mjs";
@@ -95,7 +95,7 @@ function tableLeanPage(t) {
       "Lean 4 theorem, generated from the data: " +
       (nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : "") +
       (ss.length - nProved
-        ? `${ss.length - nProved} with the proof not yet formalized (<code>sorry</code>)`
+        ? `${ss.length - nProved} ${proofLabel(ss.find((s) => s.audit !== "proved"))} (<code>sorry</code>)`
         : "none with <code>sorry</code>") +
       `. The values themselves, with their notes and sources, are on <a href="${itemUrl(t.id)}">the table's ` +
       "page</a>.</p>\n" +

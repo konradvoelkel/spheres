@@ -1305,7 +1305,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await page.goto("/classical-unstable/t/toda_unstable_table/");
   const lp = "/classical-unstable/t/toda_unstable_table/lean/";
   await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n1_i1"]`)).toHaveText("✓ proved in Lean");
-  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n2_i5"]`)).toHaveText(
+  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n2_i6"]`)).toHaveText(
     "proof not yet formalized",
   );
   await expect(page.locator('h2#lean ~ p a[href="/classical-unstable/t/toda_unstable_table/lean/"]')).toHaveCount(1);
@@ -1316,8 +1316,8 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await expect(n1i1.locator(".lean-proof")).toContainText("✓ proved");
   await expect(n1i1.locator("pre")).toContainText("exact spherePi_one_one");
   await expect(n1i1.locator("pre")).not.toContainText("…");
-  await expect(page.locator("#lean-toda_unstable_table-n2_i5 .lean-proof")).toContainText("proof not yet formalized");
-  await expect(page.locator("#lean-toda_unstable_table-n2_i5 pre")).toContainText("sorry");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i6 .lean-proof")).toContainText("proof not yet formalized");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i6 pre")).toContainText("sorry");
   await n1i1.locator('pre a[href="/lean/#lean-def-spherePi_one_one"]').click();
   await expect(page).toHaveURL(/\/lean\/#lean-def-spherePi_one_one$/);
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
@@ -1636,6 +1636,13 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   const table = page.locator("#targets ~ .tablewrap").first();
   for (const t of proved) for (const s of t.lean) await expect(table).not.toContainText(s.decl);
   await expect(page.locator("#targets-proved")).toContainText("toda_unstable_table.n1_i1");
+  // every target of the first table is one statement that is still open; the second table has none here
+  for (const t of tj.targets.filter((x) => !x.lean_proved)) expect(t.lean.length).toBeLessThanOrEqual(1);
+  // the proved list shows results, and a cell that a general theorem covers is in the fold
+  await expect(page.locator("#proved-general")).toBeVisible();
+  const pi3s2 = page.locator('a[href$="#lean-toda_unstable_table-n2_i3"]').first();
+  await expect(page.locator("#proved-instances").locator(pi3s2)).toHaveCount(1);
+  await expect(page.locator("#covers + ul > li")).toHaveCount(5);
   expect(errors).toEqual([]);
 });
 

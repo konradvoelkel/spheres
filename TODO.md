@@ -271,8 +271,7 @@ Lean and AI provers:
 - [ ] The stable J-homomorphism $\pi_i(\operatorname{SO})\to\pi^s_i$ in Lean (the two rules `j_so_injective`, `j_so_surjective`): the map out of
   the colimit `SOStablePi i` needs `jHom (n+1)` after the inclusion `SO(n) → SO(n+1)` equal to `jHom n` followed by the suspension,
   up to a sign that Konrad would have to choose (`research/lean-refactoring.md` §7.2); the statements are Adams' theorems.
-- [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
-  without a statement in a list of their own.
+- [ ] `/lean/statements.json` with all statements.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):

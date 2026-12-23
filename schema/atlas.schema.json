@@ -2957,6 +2957,16 @@
           "type": "string",
           "pattern": "^[a-z0-9_]+$"
         },
+        "statement": {
+          "description": "The key of the one Lean statement to prove: the item's id, or for a table `table.cell`. Without it the target needs mathlib only and has no statement here.",
+          "type": "string",
+          "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)?$"
+        },
+        "missing": {
+          "description": "What is not proved yet anywhere the atlas could take it from.",
+          "type": "string",
+          "minLength": 1
+        },
         "why": {
           "type": "string",
           "minLength": 1
