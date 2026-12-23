@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -90,3 +91,15 @@ def test_a_contradiction_stops_the_program() -> None:
     p.seed = 14  # says d_4(X) is not zero and d_4(X P) is
     with pytest.raises(ArithmeticError):
         p.solve()
+
+
+def test_the_ledger_page_of_rule_c_is_not_the_classical_one(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "ledger.csv"
+    path.write_text(
+        "stem,filtration,rule,detail,classical\n"
+        "64,14,C,d_3(x) = 63.17.0*tau^2,dies\n"
+        "31,8,H,d_3(x) = 30.11.0,dies\n"
+    )
+    assert ep.Ledger(path).found == {((31, 8), 3)}

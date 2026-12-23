@@ -21,10 +21,11 @@ import csv
 import gzip
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Protocol
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
@@ -82,6 +83,7 @@ RULE_RESTS_ON = {
     "D": "ext+algnov+maps",
     # `--classical` brings in the published d_2, products and charts of Ext that `ext_pages.py` uses, and tmf if it did
     "C": "ext+algnov+maps+classical",
+    "M": "ext+algnov+maps+complexes",
 }
 
 
@@ -1195,8 +1197,21 @@ def read_gone(path: Path) -> Gone:
         }
 
 
+class MoreRules(Protocol):
+    """Rule M of `complex_transport.py`."""
+
+    tally: Counter[str]
+
+    def apply(self, out: dict[Elt, Verdict], max_stem: int) -> int: ...
+
+
 def transport(
-    ext: Ext, co: Cofibre, maps: Maps, max_stem: int, gone: Gone | None = None
+    ext: Ext,
+    co: Cofibre,
+    maps: Maps,
+    max_stem: int,
+    gone: Gone | None = None,
+    more: MoreRules | None = None,
 ) -> dict[Elt, Verdict]:
     """The verdict for every F2-basis element of Ext over A_C in range."""
     rules = Rules(ext, co, maps)
@@ -1227,7 +1242,17 @@ def transport(
         TARGET_TALLY.update(apply_classical(ext, out, gone))
         TARGET_TALLY["D"] += apply_targets(ext, out, max_stem)
         record_open_pages(rules, ext, out, max_stem)
-    return out
+    # each decision may help the next: targets become known, and the other rules go on from there
+    listed = set(out)
+    while more is not None and more.apply(out, max_stem):
+        TARGET_TALLY["D"] += apply_targets(ext, out, max_stem)
+        apply_leibniz(ext, out, max_stem)
+        apply_tau(ext, out)
+        record_open_pages(rules, ext, out, max_stem)
+        if gone:
+            apply_classical(ext, out, gone)
+    # looking further up may list more multiples of a free class than the ledger has
+    return {e: v for e, v in out.items() if e in listed}
 
 
 def possible_target(rules: Rules, e: Elt, deg: Trideg, page: int) -> bool:
@@ -1281,6 +1306,8 @@ def record_open_pages(
                 for q in range(low, limit)
                 if possible_target(rules, e, deg, q)
             ]
+            if v.pages not in ("", "all"):  # what a rule has excluded stays so
+                pages = [q for q in pages if q in map(int, v.pages.split(","))]
             if pages != list(range(low, limit)):
                 out[e] = Verdict(
                     v.status, v.rule, v.detail, ",".join(map(str, pages))
@@ -1809,7 +1836,9 @@ def apply_tau(ext: Ext, out: dict[Elt, Verdict]) -> None:
             k += 1
 
 
-def main() -> None:
+def main(
+    rule_m: Callable[[Path, Ext, Cofibre, Maps], MoreRules] | None = None,
+) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cofibre", type=Path, required=True)
     ap.add_argument(
@@ -1820,6 +1849,8 @@ def main() -> None:
     ap.add_argument(
         "--classical", type=Path, help="the file of `ext_pages.py --gone`"
     )
+    if rule_m:
+        ap.add_argument("--complexes", type=Path, required=True)
     ap.add_argument("--max-stem", type=int, default=112)
     # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
     # B2 would then draw conclusions from an absence that is only the cut.
@@ -1827,26 +1858,30 @@ def main() -> None:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
-    ext = read_ext(TABLE, args.max_stem, args.max_filtration)
+    # a lift to a small complex lies up to four stems higher
+    load = args.max_stem + (4 if rule_m else 0)
+    ext = read_ext(TABLE, load, args.max_filtration)
     new_format = (args.cofibre / "maps.csv").exists()
     if args.tables:
-        co = read_cofibre_tables(args.tables, args.cofibre, args.max_stem)
+        co = read_cofibre_tables(args.tables, args.cofibre, load)
     elif new_format:
-        co = read_cofibre_new(args.cofibre, args.max_stem)
+        co = read_cofibre_new(args.cofibre, load)
     else:
-        co = read_cofibre(args.cofibre, args.max_stem)
+        co = read_cofibre(args.cofibre, load)
     if args.tables:
-        maps = read_maps_tables(args.tables, ext, co, args.max_stem)
+        maps = read_maps_tables(args.tables, ext, co, load)
     elif new_format:
-        maps = read_maps_new(args.cofibre, ext, co, args.max_stem)
+        maps = read_maps_new(args.cofibre, ext, co, load)
     else:
-        maps = read_maps(args.cofibre, ext, co, args.max_stem)
+        maps = read_maps(args.cofibre, ext, co, load)
+    more = rule_m(args.complexes, ext, co, maps) if rule_m else None
     verdicts = transport(
         ext,
         co,
         maps,
         args.max_stem,
         read_gone(args.classical) if args.classical else None,
+        more,
     )
 
     counts: dict[str, int] = defaultdict(int)
@@ -1873,6 +1908,11 @@ def main() -> None:
         "top_cell_at_target": dict(TOP_CELL_TALLY),
         "hidden_tau": dict(HIDDEN_TALLY),
         "targets_and_classical": dict(TARGET_TALLY),
+        **(
+            {"small_complexes": dict(sorted(more.tally.items()))}
+            if more
+            else {}
+        ),
         "per_stem": {
             str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
         },

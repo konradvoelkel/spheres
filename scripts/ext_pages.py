@@ -79,13 +79,19 @@ class Chart:
 
 
 class Ledger:
-    """The classical differentials d_r, r > 2, of a ledger of `cofibre_transport.py`, by source and page."""
+    """The classical differentials d_r, r > 2, of a ledger of `cofibre_transport.py`, by source and page.
+
+    Not those of rule C: they come from this program, and the page in the ledger is the one over C, which can be
+    shorter. At (64,14) d_3(tau x) is killed by tau, and the classical differential is a d_4.
+    """
 
     def __init__(self, path: Path) -> None:
         self.found: set[tuple[Bideg, int]] = set()
         with path.open() as fh:
             for r in csv.DictReader(fh):
                 m = re.match(r"d_(\d+)\(x\) = ", r["detail"])
+                if r["rule"] == "C":
+                    continue
                 if r["classical"] == "dies" and m and int(m[1]) > 2:
                     k = int(r["stem"]), int(r["filtration"])
                     self.found.add((k, int(m[1])))
