@@ -5045,3 +5045,13 @@ Not entered: Toda 1966 and 1968.
   5.4.1, Lemma 5.4.3 (p. 173 f.), pp. 279–281; Tables A3.4 and A3.5 as in `research/odd-primes.md`.
 - Bruner–Rognes, preliminary version of Surveys 253: p. 464, who computed how far. Aubry 1984 itself was **not** read; the pages say so.
 - Computed, no second reader: the tables `data/ext/adams-novikov-P.json`. The numbers of classes agree with `sseq` in the ranges named in `research/odd-primes.md` §§2, 6; products and group extensions have no second program. Found on the way: the last degree of Theorem 4.4.20 at $p=3$.
+
+## Log, 2026-12-23 (Claude, generators and products of the stems 0 to 20; SPEC §13.52)
+
+- Toda 1962, on page images of the scan: p. 189 (table of generators of $G_k$, the ten "relations in secondary compositions"), pp. 190–191 (Theorem 14.1 with its proof). Entered: all generators, the ten brackets, every product of the theorem.
+  The chapters the proof refers to were not read.
+- Ravenel 2003, second edition, on page images: pp. 366–367 (Table A3.3, stems 6 to 20, and the list of omitted $v_1$-periodic summands), p. 369 (Table A3.4). The list prints $\mathbb{Z}/(4)$ for $k=3$ at 2, where
+  the group is $\mathbb{Z}/8$; not used.
+- Isaksen–Wang–Xu, arXiv 2001.04511v3, p. 97 (Table 1, on the page image).
+- $\nu^2\kappa=4\bar\kappa$: Ravenel gives it on the level of names; exact by our table, since the class is the last one of stem 20.
+- Computed, no second reader: `data/ext/low-stems-2.json`. It agrees with the groups in every stem 1 to 20 (`tests/test_low_stems.py`).

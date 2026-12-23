@@ -101,7 +101,7 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // the Ext tables, as the repository has them (SPEC §13.38)
 mkdirSync(join(OUT, "data/ext"), { recursive: true });
-for (const f of [...new Set(Object.values(EXT_FILES)), LARGE.table, "stem-bounds-2.json", "stem-ranges-lwx-2.json", "cmot-timing.json", "algnov-timing.json", "classical-2.json", "motivic-c-2.json"]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
+for (const f of [...new Set(Object.values(EXT_FILES)), LARGE.table, "stem-bounds-2.json", "stem-ranges-lwx-2.json", "cmot-timing.json", "algnov-timing.json", "classical-2.json", "motivic-c-2.json", "low-stems-2.json"]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
 // /favicon.ico at the root, where browsers and crawlers look for it without asking the page
 cpSync(join(ROOT, "web/assets/favicon.ico"), join(OUT, "favicon.ico"));
 // The write path's endpoints and the moderation are no pages for search engines.

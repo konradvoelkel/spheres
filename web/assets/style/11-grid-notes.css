@@ -27,3 +27,7 @@ details.grid-legend > summary {
 #drawer .erratum-line .badge {
   margin-left: 0.2rem;
 }
+/* The generators on the page of a stem: short headings stay in one piece on a phone. */
+.groups.elements th {
+  white-space: nowrap;
+}

@@ -884,6 +884,8 @@ def build(
         "families": [family_record(A, f) for f in A.families.values()],
         "tables": [table_record(A, tb) for tb in A.tables.values()],
         "entries": entries,
+        "element_tables": plain.get("element_tables") or [],
+        "relations": plain.get("relations") or [],
         "notes": plain.get("notes") or [],
         "sphere_links": sphere_links(A),
         "problems": plain.get("problems") or [],

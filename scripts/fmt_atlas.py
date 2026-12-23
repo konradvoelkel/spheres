@@ -35,6 +35,8 @@ TOP = [
     "sequences",
     "families",
     "tables",
+    "element_tables",
+    "relations",
     "entries",
     "notes",
     "problems",
