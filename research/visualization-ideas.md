@@ -195,6 +195,6 @@ looked at in light, dark and at 375 px. Not checked: screen readers, Safari, Fir
 
 ## 6. The proposal
 
-First the backdrops (§0): choose one to three, and whether they stand on single pages or on every head. The rest is a choice of its own:
+The backdrops (§0) are chosen and built (`visual-identity.md`). The rest is a choice of its own:
 build the film (§1.1) first and put the Hopf link (§1.4) before it: together they tell why ℤ becomes ℤ/2, on the page of the first stem. Then the spiral, which is the cheapest.
 K3 third, on the page of the third stem. The octonions last. Open for Konrad: which to build; whether pictures stand on the pages of the stems or on a page of their own.

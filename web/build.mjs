@@ -13,6 +13,7 @@
 //   frame, jsonld, citation           what every page has around its content
 //   progress                          how far each atlas is, drawn as SVG
 //   pages/*                           one module per kind of page; importing it adds its pages
+//   backdrops                         the drawings beside the headings of the areas
 //   write, check                      dist/ written, then read back and checked
 // web/lib/ holds the pure helpers with unit tests, web/assets/ what the browser gets.
 import "./site/pages/atlases.mjs";
@@ -35,5 +36,6 @@ import "./site/pages/refs.mjs";
 import "./site/pages/contribute.mjs";
 import "./site/pages/progress.mjs";
 import "./site/pages/texts.mjs";
+import "./site/backdrops.mjs";
 import "./site/write.mjs";
 import "./site/check.mjs";

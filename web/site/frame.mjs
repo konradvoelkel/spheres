@@ -67,6 +67,20 @@ const GROUPS = [
       ]
     : []),
 ];
+// The areas with a faint drawing beside the heading (web/lib/backdrops.mjs, SPEC §13.47), on these pages only. None on / and
+// /maps/, whose heads are full.
+export const BACKDROPS = {
+  "/ext/": "ext",
+  "/open/": "open",
+  "/lean/": "lean",
+  "/tools/": "tools",
+  "/techniques/": "techniques",
+  "/notes/": "notes",
+  "/dissent/": "dissent",
+  "/refs/": "refs",
+  "/contribute/": "contribute",
+  "/about/": "about",
+};
 const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
 
 const preloadFont = (url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>\n`;
@@ -204,7 +218,11 @@ export function page(
   };
   pageMeta.set(path, meta);
   const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));
-  const width = narrow ? ' class="narrow"' : sided ? ' class="sided"' : "";
+  const kind = narrow ? "narrow" : sided ? "sided" : "";
+  const width = kind && ` class="${kind}"`;
+  const backdrop = BACKDROPS[path]
+    ? `<div class="${["backdrop", BACKDROPS[path], kind].filter(Boolean).join(" ")}" aria-hidden="true"></div>\n`
+    : "";
   pages.set(
     path,
     `<!doctype html>\n<html lang="en">\n${head(path, name, meta, { content, jsonld, script })}` +
@@ -213,6 +231,7 @@ export function page(
       '<a class="skip" href="#main">Skip to content</a>\n' +
       (STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : "") +
       header(current) +
+      backdrop +
       `<main id="main"${width}>\n${main}\n${downloads(path, canonical)}</main>\n` +
       FOOTER +
       (script ? '<script type="module" src="/assets/app.js"></script>\n' : "") +

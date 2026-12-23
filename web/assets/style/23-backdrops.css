@@ -1,0 +1,70 @@
+/* The faint drawing beside the heading of an area (web/lib/backdrops.mjs, SPEC §13.47). It begins where the introduction ends
+   (--text: the page's margin, its padding and the 48rem of .lede) and reaches to the edge of the window, so it is never
+   under the text. A child of the body right after the header: `top: auto` puts it below the header, whose height varies. */
+.backdrop {
+  display: none;
+}
+@media screen and (min-width: 64rem) and (forced-colors: none) {
+  .backdrop {
+    --text: calc(max(50% - 36rem, 0px) + 49rem);
+    --height: 19rem;
+    display: block;
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    width: min(100% - var(--text), 44rem);
+    height: var(--height);
+    pointer-events: none;
+    background: var(--brand);
+    opacity: 0.75;
+    mask:
+      linear-gradient(to right, transparent, #000 55%),
+      linear-gradient(#000 70%, transparent),
+      var(--drawing) 55% 50% / cover no-repeat;
+    mask-composite: intersect;
+  }
+  .backdrop.sided {
+    --text: calc(max(50% - 40rem, 0px) + 64rem);
+  }
+  .backdrop.narrow {
+    --text: calc(50% + 23rem);
+  }
+  .backdrop.ext {
+    --drawing: url("/assets/areas/ext.svg");
+    --height: 14rem; /* a table follows */
+  }
+  .backdrop.open {
+    --drawing: url("/assets/areas/open.svg");
+  }
+  .backdrop.lean {
+    --drawing: url("/assets/areas/lean.svg");
+  }
+  .backdrop.tools {
+    --drawing: url("/assets/areas/tools.svg");
+  }
+  .backdrop.techniques {
+    --drawing: url("/assets/areas/techniques.svg");
+  }
+  .backdrop.notes {
+    --drawing: url("/assets/areas/notes.svg");
+  }
+  .backdrop.dissent {
+    --drawing: url("/assets/areas/dissent.svg");
+  }
+  .backdrop.refs {
+    --drawing: url("/assets/areas/refs.svg");
+  }
+  .backdrop.contribute {
+    --drawing: url("/assets/areas/contribute.svg");
+  }
+  .backdrop.about {
+    --drawing: url("/assets/areas/about.svg");
+  }
+}
+/* beside a page with its sections on the left, or a narrow one, there is room only in a wider window */
+@media (max-width: 74.99rem) {
+  .backdrop.sided,
+  .backdrop.narrow {
+    display: none;
+  }
+}

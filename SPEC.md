@@ -2887,6 +2887,22 @@ in the end. Such a value is never `citation_checked`: that level says that a cit
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
 
+### 13.47 The drawings beside the headings (Konrad, 2026-12-23; implemented the same day)
+
+Konrad, on a first set of still drawings: "I like the look. Please figure out how to develop this into a consistent brand aesthetic such that each of
+our main areas has one logo identity, i.e. one image for ext, another for lean, etc."; on a version with a round mark beside each heading as well:
+"The faint backdrops make sense, they don't distract, but those globey logos are useless distractions". So an area has one faint drawing and no mark.
+
+- **Where.** On ten pages (`BACKDROPS` in `web/site/frame.mjs`): `/ext/`, `/open/`, `/lean/`, `/tools/`, `/techniques/`, `/notes/`, `/dissent/`, `/refs/`,
+  `/contribute/`, `/about/`. Not on `/` and `/maps/`, whose heads are full, and not on the pages below an area.
+- **What.** One motif for one area, listed for readers on `/conventions/#the-drawings-beside-the-headings`. None stands for a value or a status.
+- **How it is drawn.** `web/lib/backdrops.mjs` computes each as an SVG with one ink and three strengths of line, at every build, since the shelf of the
+  sources and the Ext chart are made from the data. A new area gets a function there, not a file from elsewhere.
+- **How it is shown.** As a CSS mask over the brand colour, so one file serves light and dark (`web/assets/style/23-backdrops.css`). It begins where the
+  introduction ends and fades towards it, so it is never under the introduction. None below 64rem (75rem on a narrow page or one with its sections on the left),
+  on paper, or with forced colours. Without script and `aria-hidden`; it does not move.
+- The logo, the favicon and the signs of the atlases (§13.30) stay as they are.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

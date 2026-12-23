@@ -112,6 +112,23 @@ Every atlas has a sign of bars, beside its name and, as the rails around its hea
 
 The buttons above each grid stand where the maps put the atlases: the theories from motivic to étale in a row, the unstable atlases over the stable ones. The arrows are the maps between neighbours; all maps are on [Maps](/maps/).
 
+## The drawings beside the headings
+
+Ten pages have a faint drawing beside their heading. It is decoration, computed from a formula or from our data, and stands for no value or status.
+
+| page | what is drawn |
+|---|---|
+| [Ext](/ext/) | the classical Adams $E_2$ page at the prime 2 to stem 95 |
+| [Open problems](/open/) | circles that all touch in one point, which stays white |
+| [Lean](/lean/) | the sphere cut into 48 equal triangles by the nine mirrors of the octahedron |
+| [Tools](/tools/) | fibres of a map $S^3\to S^2$ of Hopf invariant 6: trefoils on a torus, any two linked six times |
+| [Techniques](/techniques/) | level lines of $\lvert u^2-1\rvert$: on the heavy one two circles become one |
+| [Notes](/notes/) | a framed circle at three moments of the belt trick, until its frame is at rest |
+| [Dissent](/dissent/) | two families of circles with their centres slightly apart |
+| [References](/refs/) | every source as a book on a shelf, by year; the taller, the more items cite it |
+| [Contribute](/contribute/) | circles packed in a circle: in every gap there is room for one more |
+| [About](/about/) | the globe of our logo |
+
 ## Legend of the grid
 
 | mark | meaning |

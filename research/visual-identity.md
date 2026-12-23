@@ -1,10 +1,7 @@
 # One backdrop for each area of the site
 
-2026-12-23; nothing in `web/` is changed. Konrad, on the backdrops of `visualization-ideas.md` §0: "I like the look. Please figure
-out how to develop this into a consistent brand aesthetic such that each of our main areas has one logo identity, i.e. one image for ext,
-another for lean, etc." On the first version, the same day: "The faint backdrops make sense, they don't distract, but those globey logos are
-useless distractions". So the round marks beside the headings are dropped, and an area is known by its backdrop alone. The drawings and the programs that
-make them are local and gitignored.
+2026-12-23. Decided and built the same day for ten pages: SPEC §13.47 has Konrad's words, the rules and how it works; `web/lib/backdrops.mjs` draws them.
+This note keeps the reasons for the motifs and what is open.
 
 ## 1. The twelve
 
@@ -28,31 +25,14 @@ One area, one motif: no motif is used for a second area, and none stands for a v
 The third column is a reading, not mathematics. The lines are computed; the programs check that no two circles of the
 packing overlap, and the identity behind the octahedron. How often a source is cited is counted as mentions of its id in `data/atlas.yaml`.
 
-## 2. The rules
+## 2. What was tried and dropped
 
-1. **Faint, or not at all.** A backdrop may be overlooked. No new sign beside a heading, in the menu or in a list.
-2. **One ink.** The brand colour, light or dark. The theories' colours stay with the atlases' signs (SPEC §13.30).
-3. **One pen, three strengths**: heavy, plain, fine; few heavy lines, on the one thing the drawing is about.
-4. **Computed, not sketched.** Whoever adds an area adds a function to the program, not a file from elsewhere.
-5. **Beside the text, not under it.** At the right edge of the head of a page, faded towards the text; never behind a table, a diagram or a form, never on paper, never in motion.
-6. **Silent.** A screen reader hears nothing. What the drawings show is said once, on `/conventions/`.
+- A round mark beside each heading, the globe of the logo with the motif on it (Konrad: "useless distractions").
+- A drawing across the whole width of the page: it ran under the introductions.
+- Drawings on *Atlases* and *Maps*: they compete with the console and with the diagram.
 
-The logo, the favicon and the signs of the atlases stay as they are. Pages below an area (`/tables/`, `/news/`, a technique, a stem) take the backdrop of the area.
+## 3. Open
 
-## 3. As tried on the built pages
-
-The browser put them on the real pages, light and dark at 1280 px and light at 1720 px.
-
-- **Ten pages** have one: the right 42 % of the window, or 26 % where the text runs further (*Notes*, *Dissent*, *Contribute*, *About*). On *References* the introduction
-  needs the line length of the other pages.
-- **None on *Atlases* and *Maps***, whose heads are full, and none below 64rem. The two motifs are for the preview images.
-- **Preview images** (`web/assets/og/`): the backdrop at full strength with the name. The atlases keep their grids as cards.
-
-Not tried: Safari, Firefox, print.
-
-## 4. Building it
-
-1. The program into `scripts/`, the 12 files (1.6 to 37 kB packed) into `web/assets/areas/`, with `--check` like `scripts/logo.py`. *Atlases*, *Ext* and *References* change with the
-   data: draw them at each release, not at each build. (M)
-2. The backdrops on the ten pages, the key on `/conventions/`, a paragraph in SPEC §13. (S)
-3. The preview images. (S)
+- **Preview images** (`web/assets/og/`): the drawing at full strength with the area's name; here *Atlases* and *Maps* would get theirs. The two are not in
+  `web/lib/backdrops.mjs` yet. The atlases keep their grids as cards. (S)
+- Seen in Chromium on all ten pages, in Playwright's Firefox and WebKit on four; not on a Mac or an iPad.

@@ -2299,6 +2299,41 @@ test("every sign on a page has its drawing", async ({ page }) => {
 });
 
 // Long lists as lines that open, with the sections beside them (SPEC §13.31).
+for (const area of ["ext", "open", "lean", "tools", "techniques", "notes", "dissent", "refs", "contribute", "about"])
+  test(`backdrop of /${area}/: beside the introduction, never under it, not on a phone or on paper`, async ({
+    page,
+    baseURL,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${baseURL}/${area}/`);
+    const drawing = page.locator(".backdrop");
+    await expect(drawing).toHaveCount(1);
+    const file = await page.request.get(`${baseURL}/assets/areas/${area}.svg`);
+    expect(file.headers()["content-type"]).toContain("svg");
+    for (const width of [1024, 1280, 1720, 2560]) {
+      await page.setViewportSize({ width, height: 800 });
+      const box = await drawing.boundingBox();
+      if (width >= 1280) expect(box, `${area} at ${width}`).not.toBeNull();
+      if (!box) continue; // no room beside the text
+      const text = await page.locator("main h1 ~ p, main h1 ~ * p").first().boundingBox();
+      expect(box.x, `${area} at ${width}`).toBeGreaterThanOrEqual(text.x + text.width - 1);
+      expect(box.width, `${area} at ${width}`).toBeGreaterThan(200);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await page.setViewportSize({ width: 375, height: 700 });
+    await expect(drawing).toBeHidden();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.emulateMedia({ media: "print" });
+    await expect(drawing).toBeHidden();
+  });
+
+test("no backdrop on / and /maps/, whose heads are full", async ({ page, baseURL }) => {
+  for (const path of ["/", "/maps/"]) {
+    await page.goto(baseURL + path);
+    await expect(page.locator(".backdrop")).toHaveCount(0);
+  }
+});
+
 test("folded pages: short, every line opens by its address, Open all, the section in view marked", async ({
   page,
   baseURL,

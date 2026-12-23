@@ -26,7 +26,7 @@ const errataOf = {};
 for (const e of ERRATA)
   for (const s of [...e.sources, ...(e.resolution.by || [])]) (errataOf[s.ref] ??= new Set()).add(e.id);
 
-const refUses = (r) => (citedBy[r.id] || new Set()).size;
+export const refUses = (r) => (citedBy[r.id] || new Set()).size;
 const refsNewest = [...B.references].sort((a, b) => b.year - a.year || refAlpha(a).localeCompare(refAlpha(b)));
 // Works cited only at second hand because nobody here has a copy (`not_seen`): a call for help below the list.
 const refWhere = (r) =>
@@ -110,7 +110,7 @@ page("/refs/", {
   body:
     "<h1>References</h1>" +
     // how much literature stands behind the list (scripts/literature_numbers.py)
-    `<p>The atlases cite ${fmtN(B.references.length)} works. In collecting them, Claude went through ` +
+    `<p class="lede">The atlases cite ${fmtN(B.references.length)} works. In collecting them, Claude went through ` +
     `${fmtN(LIT_NUMBERS.considered)} research papers, sorted them by title and abstract and read ` +
     `${fmtN(LIT_NUMBERS.read)} of them in full (counts as of ${esc(LIT_NUMBERS.as_of)}).</p>` +
     unseenSection +

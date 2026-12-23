@@ -12,7 +12,7 @@ import { BASE_LOC, STEM_CELLS } from "./group-index.mjs";
 const load = (name) => JSON.parse(readFileSync(join(ROOT, "data/ext", `${name}.json`), "utf8"));
 /** The large table (scripts/ext_large.py): the classes per stem, where the stem is complete, and the whole table as CSV. */
 const L = load("large-2");
-const CSV = gunzipSync(readFileSync(join(ROOT, "data/ext", L.table))).toString("utf8");
+export const CSV = gunzipSync(readFileSync(join(ROOT, "data/ext", L.table))).toString("utf8");
 /** Its names (scripts/ext_names.py), and the stems with a page: those with names. */
 const NAMES = load("names-c-2");
 export const LAST_STEM = NAMES.last_stem;
