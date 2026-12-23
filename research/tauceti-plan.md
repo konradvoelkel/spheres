@@ -1,5 +1,8 @@
 # Bringing the Lean work to TauCeti: plan
 
+**Roadmap C (2026-12-23):** the draft is complete, six layers from the presentation to the sheaf on the small Nisnevich site,
+with its survey, `Suggested.lean` and an independent review (`REVIEW.md` there). Not filed; filing is Konrad's decision.
+
 **Status (2026-12-21): agreed, then revised by what the Zulip channel says; the revision (§7.3) adopted by Konrad the same day.** Where §3–§5 and §7.3 differ, §7.3 holds: no `Roadmap: none` pull requests, no roadmaps D Part I, E, A, B of our own; roadmap C first. Konrad agrees with the preparation (§2), Track T (§3) and Track R (§4), with roadmap C first;
 the state of each decision is in §6. Konrad posted the Zulip message on 2026-12-21 (decision 1); nothing else has been opened, claimed
 or filed outside this repository, and each further step outside it (a pull request, an Intention issue, a roadmap filed upstream)
@@ -106,7 +109,7 @@ Burnside ring, Mackey functors, `G`-CW complexes, the orbit category of a group.
    and dependencies) adds an `UnstableMotivicHomotopyTheory` roadmap and moves the norm-residue supplier of
    `QuadraticFormInvariantsPartII` §3.5 to a new `NormResidueIsomorphism` roadmap. It overlaps D Part I: D is re-planned against
    it before any of D is written (contribute to it rather than beside it, if it lands). It does not mention Milnor–Witt K-theory,
-   so C is unaffected.
+   so C is unaffected. As of 2026-12-23 it is still open, waiting for its author and for other roadmaps.
 
 ### 4.3 What changes in our design
 
@@ -275,6 +278,18 @@ owner settled. Our T7 is about the topological `SO(n)` over ℝ and is not affec
 
 ### 7.4 Who works on what: the open and merged pull requests (survey of 2026-12-21)
 
+**Repeated for roadmap C on 2026-12-23** (table: `research/roadmaps/MilnorWittKTheory/SURVEY.md`). Still nobody works on
+Milnor–Witt K-theory in Tau Ceti or mathlib. What has changed or was wrong below:
+- Intentions are now claimed by opening an issue in TauCetiRoadmap with the label `intention` (TauCetiRoadmap#3522), not only in
+  Zulip; none is on our topics.
+- TauCetiRoadmap#6633, as it stands, says that it does *not* state the homotopy t-structure over a field nor the realization
+  functors; the sentence below that it covers them is out of date.
+- The code for quadratic forms in characteristic two went on (TauCeti#66106, #65370, merged 22 and 23 December). It is about
+  quadratic forms. The transfer of *bilinear* forms in characteristic two belongs to `QuadraticFormInvariantsPartII` §2.4 (a first
+  version of this note said nobody owns it); roadmap C lifts it to `GW`. Nobody owns the chain theorem for bilinear Pfister
+  spaces, now a target of roadmap C, nor the presentation of the powers `Iⁿ`, which roadmap C leaves out.
+- The open pull requests grew to 2,563 in TauCeti and 462 in TauCetiRoadmap.
+
 **Method.** With `gh`, read-only:
 - all 1,491 open pull requests of TauCeti;
 - the pull requests TauCeti merged from 1 to 21 December, about 12,000. Bors merges them, so GitHub lists them as closed with
@@ -366,6 +381,8 @@ The topic where Konrad posted (§6, decision 1). Replies as Konrad passed them o
        then its presentation as a theorem) with his (the presentation as the definition). Whether Tau Ceti wants the
        presentation as the definition, the forms as the definition with the presentation a theorem, or both with the
        comparison, is the characteristic-two ownership question in another form; it can go back to the topic;
+     - done 2026-12-23: the draft names KMilnorWitt, defines `GW(F)` by forms and proves the presentation as a theorem
+       (its §§1.4, 1.5), and owns the ring `GW(F)`, while `QuadraticFormInvariantsPartII` keeps `W_b(F)`;
      - Robin Carlier is the natural reviewer of roadmap C (§6, decision 6), if he is willing;
      - the comparison of KMilnorWitt with Layer 1, deferred by Konrad earlier the same day ("Not now"), becomes the first
        task of the next roadmap C lane.
