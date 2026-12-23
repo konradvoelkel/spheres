@@ -109,7 +109,7 @@ fi
 
 # pytest after the Lean build: with LEAN=1 a test runs the Lean exporter on the built library, and before the
 # build that library is the old one (after a merge that adds a module, or a new toolchain, it failed: 2026-12-21).
-# It also checks the data (valid without warnings, canonical format), and so does the site build.
+# It also checks that the data are valid without warnings; the site build checks their canonical format.
 # Six cores stay free for the site and the browser: with a worker on every core the whole took longer.
 cores=$(nproc)
 start pytest uv run pytest -q -n "$((cores > 8 ? cores - 6 : cores))"

@@ -432,6 +432,24 @@ def run_validate(data: dict[str, Any] | str, tmp_path: Path) -> list[str]:
     return [x.code for x in found]
 
 
+# An end-to-end test runs on the small atlas; on the real one (about 40 s each) only with WHOLE_ATLAS=1, which the nightly
+# run of CI sets.
+SMALL_AND_REAL = pytest.mark.parametrize(
+    "real",
+    [
+        pytest.param(False, id="small"),
+        pytest.param(
+            True,
+            id="real",
+            marks=pytest.mark.skipif(
+                os.environ.get("WHOLE_ATLAS") != "1",
+                reason="the real atlas: WHOLE_ATLAS=1, every night in CI",
+            ),
+        ),
+    ],
+)
+
+
 ValidateCodes = Callable[[dict[str, Any] | str], list[str]]
 
 
@@ -444,16 +462,14 @@ def validate_codes(tmp_path: Path) -> ValidateCodes:
 # Whole files, so that a fixture of a module is made once. The files that take seconds have their measured time (4 cores,
 # 2026-12-23); the others count by their number of tests. A wrong weight costs time and never a test: every file is in one part.
 SECONDS = {
-    "test_atlas": 41,
-    "test_service": 35,
+    "test_atlas": 35,
+    "test_service": 17,
     "test_export_cells": 31,
-    "test_leads_pr": 29,
     "test_progress": 16,
     "test_draft_context": 15,
     "test_integral_assembly": 15,
     "test_domain": 10,
     "test_loader": 8,
-    "test_check_levels": 6,
     "test_lean_report": 6,
 }
 

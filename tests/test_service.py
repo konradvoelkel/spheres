@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import small_repo
+from conftest import SMALL_AND_REAL, small_repo
 
 from service import drafting, web
 from service import mod as modmod
@@ -687,11 +687,12 @@ def repos(tmp_path: Path) -> tuple[Path, Path]:
     return make_repos(tmp_path, real=False)
 
 
+@SMALL_AND_REAL
 def test_publisher_commits_pushes_and_builds(
-    store: Store, tmp_path: Path
+    store: Store, tmp_path: Path, real: bool
 ) -> None:
-    """End to end on the real atlas and its Lean tree (the other publisher tests use the small one)."""
-    origin, clone = make_repos(tmp_path, real=True)
+    """End to end; every night also on the real atlas and its Lean tree."""
+    origin, clone = make_repos(tmp_path, real)
     sid = store.add_submission({"reference": "R", "description": "D"})
     store.decide(sid, "accepted", None, CONTRIB)
     built = tmp_path / "built"

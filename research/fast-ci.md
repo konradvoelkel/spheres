@@ -171,7 +171,7 @@ Sources, read 2026-12-23: GitHub Docs on [caches](https://docs.github.com/en/act
 | D, in part | the audit beside the export | nothing | toolchain, TauCeti and mathlib still come one after the other: that needs its own steps in place of lean-action |
 | E | `scripts/atlas/loader.py` (`load_plain`), windows in `data/atlas.yaml` | the atlas loads in 0.5 s instead of 7.3; the bundle takes 21 s instead of 36 | on the server PyYAML comes with `site/deploy-app.sh`; until then the loader falls back to ruamel |
 | F, G | jobs `checks`, `tests` (2), `site`, `browser` (3), `data-and-site` | rehearsed in clean clones on 4 pinned cores: site 64 s, test parts 67 and 72 s, browser parts 16, 35 and 12 s with their start | the runner, its fonts without `--with-deps` |
-| I | `check.sh` | 117 and 137 s instead of 206, all green without Lean, with another computation on the machine (the prototype took 90 s) | – |
+| I | `check.sh` | 117 and 137 s instead of 206, all green without Lean, with another computation on the machine (the prototype took 90 s); after the fewer tests below 81 s, on a quieter machine | – |
 | Pixel limits | `web/e2e/smoke.spec.mjs` | 780 px instead of 700 for what must start on the first screen (812 px on the phone, 800 on the desktop) | – |
 
 Different from the plan:
@@ -180,5 +180,9 @@ Different from the plan:
 - Pushes to `main` no longer wait for each other. Of the 30 minutes of the merge of 2026-12-23, 12 were spent waiting for the run before it.
 - The second site build stays in its browser test; that part is the slowest of the three.
 - H (keep the bundle) is not built: worth it only if data pushes stay above 2 minutes.
+
+**Fewer tests (Konrad, 2026-12-23).** Of 348 core-seconds of pytest ten tests took 200, and 851 of the 1,229 cases 7 together, so the number is not what costs.
+The two slowest, the publisher and the weekly leads run end to end, now use the small atlas (0.3 s each instead of about 40) and the real one only at night (`WHOLE_ATLAS=1`).
+Two are gone: the levels against `HEAD`, which accepted either result, and the canonical format, which the site build checks.
 
 Not built: J (light hook, with `site/deploy.sh` asking CI), after a week of fast, green CI.

@@ -57,10 +57,12 @@ jobs:
       - uses: ./.github/actions/setup
       # A pull request is a lane (lean/README.md, "Working in parallel"): it leaves the graph of the proofs and the
       # numbers in prose to the integrator, and LANE=1 keeps the tests from asking for them. A push to main is checked in full.
-      - name: Tests (also that the data are valid without warnings and in canonical format)
+      - name: Tests (also that the data are valid without warnings; the site job checks their format)
         env:
           LANE: ${{ github.event_name == 'pull_request' && '1' || '' }}
           TEST_SHARD: ${{ matrix.shard }}
+          # the end-to-end tests on the real atlas as well (tests/conftest.py, SMALL_AND_REAL)
+          WHOLE_ATLAS: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
         run: uv run pytest -q -n auto --durations=15
       - name: The data's findings, at their lines
         if: failure()

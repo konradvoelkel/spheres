@@ -57,20 +57,6 @@ def test_atlas_validates_strict() -> None:
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_atlas_is_canonical() -> None:
-    r = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "scripts/fmt_atlas.py"),
-            "--check",
-            str(ATLAS),
-        ],
-        capture_output=True,
-        text=True,
-    )
-    assert r.returncode == 0, r.stdout + r.stderr
-
-
 def test_cli_exit_codes(tmp_path: Path) -> None:
     v = [sys.executable, str(ROOT / "scripts/validate_atlas.py")]
     assert (

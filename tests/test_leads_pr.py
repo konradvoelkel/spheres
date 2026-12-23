@@ -17,7 +17,7 @@ import pytest
 from atlas import contrib
 from atlas.lean import BEGIN, END, PROOF
 from atlas.loader import to_plain, yaml_rt
-from conftest import real_plain, small_repo
+from conftest import SMALL_AND_REAL, real_plain, small_repo
 from leads import gate
 from leads.claude import Budget, OverBudget, cost_of
 from leads.daily import daily, load_config, load_profile
@@ -55,7 +55,7 @@ from service.store import Ledger
 ROOT = Path(__file__).resolve().parents[1]
 FX = ROOT / "tests" / "fixtures" / "leads"
 TODAY = dt.date(2026, 12, 7)  # a Monday, ISO week 2026-W50
-# one paper a week in the tests: contrib.apply validates the whole real atlas (about 20 s a paper)
+# one paper a week in the tests: on the real atlas, contrib.apply takes about 20 s a paper
 CONFIG = {
     **load_config(),
     "weekly": {**load_config()["weekly"], "max_papers": 1},
@@ -90,6 +90,16 @@ def pdfs(tmp_path: Path) -> Path:
     return d
 
 
+def small_tree(dest: Path) -> Path:
+    """The small atlas with what a weekly run reads beside it: every draft is applied and validated (the real atlas takes
+    ~25 s a paper; test_dry_run_cli_drafts_and_approves runs on it every night)."""
+    tree = small_repo(dest)
+    conventions = tree / "web/content/conventions.md"
+    conventions.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / "web/content/conventions.md", conventions)
+    return tree
+
+
 def make_env(
     tmp_path: Path,
     leads_dir: Path,
@@ -99,12 +109,7 @@ def make_env(
     ledger: Ledger | None = None,
     hub: FakeHub | None = None,
 ) -> Env:
-    # the small atlas: every draft is applied and validated (the real atlas takes ~25 s a paper;
-    # test_dry_run_cli_drafts_and_approves runs on it, end to end)
-    tree = small_repo(tmp_path / "tree")
-    conventions = tree / "web/content/conventions.md"
-    conventions.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(ROOT / "web/content/conventions.md", conventions)
+    tree = small_tree(tmp_path / "tree")
     client = claude or FakeClaude()
     return Env(
         root=tree,
@@ -129,9 +134,11 @@ def actions(env: Env) -> list[str]:
 # ---- end to end --------------------------------------------------------------------------------
 
 
+@SMALL_AND_REAL
 def test_dry_run_cli_drafts_and_approves(
-    tmp_path: Path, leads_dir: Path, pdfs: Path
+    tmp_path: Path, leads_dir: Path, pdfs: Path, real: bool
 ) -> None:
+    repo = ROOT if real else small_tree(tmp_path / "repo")
     out = tmp_path / "out"
     config = tmp_path / "config.yaml"
     YAML(typ="safe", pure=True).dump(CONFIG, config)
@@ -143,6 +150,8 @@ def test_dry_run_cli_drafts_and_approves(
         str(pdfs),
         "--config",
         str(config),
+        "--repo",
+        str(repo),
     ]
     assert leads_pr.main(argv) == 0
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
@@ -168,7 +177,7 @@ def test_dry_run_cli_drafts_and_approves(
         encoding="utf-8"
     )
     before = {
-        k: v for k, v in tracked_files(ROOT).items() if k in report["changed"]
+        k: v for k, v in tracked_files(repo).items() if k in report["changed"]
     }
     after = {
         k: (tree / k).read_text(encoding="utf-8") for k in report["changed"]
