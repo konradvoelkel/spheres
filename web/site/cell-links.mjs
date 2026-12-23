@@ -1,32 +1,41 @@
 // The links of a cell along the maps to other atlases, with what is known of the map there.
 import { mergePrimes } from "../assets/grid-core.js";
+import { strongest } from "../lib/map-props.mjs";
 import { esc, tex } from "../lib/md.mjs";
 import { plainLabel, plural } from "./text.mjs";
-import { atlasTag, baseLabel, cellUrl, itemLink, itemUrl, kindOf, titlePlain } from "./links.mjs";
-import { afterParen, afterText, propLabel } from "./badges.mjs";
+import { atlasTag, baseLabel, cellUrl, itemUrl, kindOf, titlePlain } from "./links.mjs";
+import { afterText, propLabel, propWords } from "./badges.mjs";
 import { locMark } from "./console.mjs";
+import { mainRef } from "./templates.mjs";
 
-// Rules that differ only in the completion prime share one clause, as in the drawer (grid-core.js mergePrimes): "isomorphism
-// (after p-completion) by Complex realization is an isomorphism in the τ-local region over ℂ, for p = 2, 3, 5, 7".
+// The strongest statements about the map, each with the work that proves it; weaker ones and further sources wait behind a
+// fold, as in the drawer (web/lib/map-props.mjs). Rules that differ only in the completion prime share one clause
+// (grid-core.js mergePrimes): "an isomorphism (after p-completion), for p = 2, 3, 5, 7".
 function propsText(props) {
-  if (!props || !props.length) return "nothing recorded about the map";
+  const { main, more } = strongest(props, afterText);
   const title = (by) => {
     const [, it] = kindOf(by);
     return it ? titlePlain(it) : by;
   };
-  return mergePrimes(
-    props.map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]),
-    title,
-  )
-    .map((e) =>
-      e.primes
-        ? `${esc(e.what)} by ${esc(e.title)}, for p = ` +
-          e.primes
-            .map(([p, by]) => `<a href="${itemUrl(by)}" title="${esc(`${title(by)} (${by})`)}">${p}</a>`)
-            .join(", ")
-        : `${esc(e.what)} by ${itemLink(e.by)}`,
+  const link = (by, text) =>
+    `<a href="${itemUrl(by)}" title="${esc(`${title(by)} (${by})`)}">${esc(text ?? mainRef(kindOf(by)[1]) ?? title(by))}</a>`;
+  const words = (ps) =>
+    mergePrimes(
+      ps.map((p) => [propWords(p), p.by]),
+      title,
     )
-    .join("; ");
+      .map((e) =>
+        e.primes
+          ? `${esc(e.what)}, for p = ${e.primes.map(([p, by]) => link(by, String(p))).join(", ")}`
+          : `${esc(e.what)} (${link(e.by)})`,
+      )
+      .join("; ");
+  return (
+    `<span class="legend">— ${words(main)}</span>` +
+    (more.length
+      ? ` <details class="more-sources"><summary>${plural(more.length, "more statement")}</summary>${words(more)}</details>`
+      : "")
+  );
 }
 
 /** What the maps say about a cell: one line per map, atlas, base and what is recorded about the map, naming every cell
@@ -84,7 +93,7 @@ export function linksHtml(links, where) {
     return (
       `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}, <span class="legend">in ` +
       `${atlasTag(l.atlas)}</span>: ${cells}` +
-      `${l.props?.length ? ` <span class="legend">— ${propsText(l.props)}</span>` : ""}</li>`
+      `${l.props?.length ? ` ${propsText(l.props)}` : ""}</li>`
     );
   };
   const gs = [...groups.values()];

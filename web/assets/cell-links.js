@@ -33,7 +33,7 @@ function linksBlock(view, c, heading) {
   for (const [atlas, links] of groupBy(c.links, (l) => l.atlas)) {
     const sign = view.console?.querySelector(`a[data-atlas="${links[0].to}"] .sg`);
     box.append(el("h4", null, sign?.cloneNode(true), atlas));
-    const notIso = (l) => (l.props.some(([what]) => what === "isomorphism") ? 0 : 1);
+    const notIso = (l) => (l.props.some(([what]) => what === "an isomorphism") ? 0 : 1);
     const known = links.filter((l) => l.props.length).sort((x, y) => notIso(x) - notIso(y));
     const bare = links.filter((l) => !l.props.length);
     const shown = known.slice(0, 3);
@@ -78,27 +78,37 @@ function linkItem(view, c, l) {
     if (l.vl) value.title = l.vl.w;
     li.append(value);
   }
-  if (l.props.length) li.append(propsWords(D, l.props));
+  if (l.props.length) {
+    const main = l.props.length - (l.more ?? 0);
+    li.append(el("span", "legend", " — ", ...propsWords(D, l.props.slice(0, main))));
+    if (l.more)
+      li.append(
+        " ",
+        el(
+          "details",
+          "more-sources",
+          el("summary", null, `${l.more} more statement${l.more === 1 ? "" : "s"}`),
+          el("span", "legend", ...propsWords(D, l.props.slice(main))),
+        ),
+      );
+  }
   return li;
 }
 
-/** What is recorded of the map on this cell, each property with the item that says so. Rules that differ only in the
- *  completion prime share one clause: "… after p-completion, for p = 2, 3, 5, 7". */
+/** What is recorded of the map on this cell, each statement with the work that proves it, linked to the item: "an isomorphism
+ *  (Heller–Ormsby 2018)". Rules that differ only in the completion prime share one clause: "an isomorphism (after
+ *  p-completion), for p = 2, 3, 5, 7". */
 function propsWords(D, props) {
   const itemLink = (by, text) => {
     const it = D.items[by];
     if (!it?.url) return text ?? it?.title ?? by;
-    return el("a", { href: it.url, title: text === undefined ? by : `${it.title} (${by})` }, text ?? it.title);
+    return el("a", { href: it.url, title: `${it.title} (${by})` }, text ?? it.ref ?? it.title);
   };
-  const words = el("span", "legend", " — ");
-  mergePrimes(props, (by) => D.items[by]?.title).forEach((e, i) => {
-    words.append(i ? "; " : "", `${e.what} by `);
-    if (!e.primes) {
-      words.append(itemLink(e.by));
-      return;
-    }
-    words.append(`${e.title}, for p = `);
-    e.primes.forEach(([p, by], j) => words.append(j ? ", " : "", itemLink(by, String(p))));
-  });
-  return words;
+  return mergePrimes(props, (by) => D.items[by]?.title).flatMap((e, i) => [
+    i ? "; " : "",
+    e.what,
+    ...(e.primes
+      ? [", for p = ", ...e.primes.flatMap(([p, by], j) => [j ? ", " : "", itemLink(by, String(p))])]
+      : [" (", itemLink(e.by), ")"]),
+  ]);
 }

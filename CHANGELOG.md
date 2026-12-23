@@ -5,6 +5,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- `/maps/` says what each map does: a table of the first classes over $\mathbb{R}$ under complex and real realization, and a worked example for each of the
+  30 maps, whose groups the build compares with the atlas. The maps are one list, by kind, with their rules inside (it was two lists).
+- In a cell's drawer and on the pages of the entries, a map to another atlas shows its strongest proved statement with the work that proves it; weaker
+  statements and further sources wait behind a fold. A copied value says in words which group it was copied from, along which map and by which theorem.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points

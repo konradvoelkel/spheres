@@ -98,9 +98,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
-  await page.goto("/maps/");
+  await page.goto("/maps/#rule-heller_ormsby_iso"); // opens the map and the rule in it
   const ho = page.locator('details.row:has(> [id="rule-heller_ormsby_iso"])');
-  await ho.locator("summary").click();
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
@@ -128,11 +127,33 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   await expect(d).toBeVisible();
   await expect(d).toContainText("Hatcher 2002");
   await expect(d).toContainText("Complex realization");
-  await expect(d).toContainText("isomorphism by Unstable motivic Hopf map group"); // titles, not ids
-  await expect(d.getByRole("link", { name: "Unstable motivic Hopf map group" }).first()).toHaveAttribute(
-    "title",
-    "pi_3_2_of_s_2_1",
-  );
+  await expect(d).toContainText("an isomorphism ("); // the strongest statement, then the work that proves it
+  await expect(d.locator('a[title="Unstable motivic Hopf map group (pi_3_2_of_s_2_1)"]').first()).toHaveText(/\d{4}$/);
+  expect(w.errors).toEqual([]);
+});
+
+test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/c2-stable/#cell=_.8.0");
+  const d = page.locator("#drawer");
+  const how = d.locator("dt", { hasText: /^How$/ }).locator("xpath=following-sibling::dd[1]");
+  await expect(how).toContainText(/^Copied from .* along C₂-realization\. The map is an isomorphism there: /);
+  await expect(how.locator("a").first()).toHaveAttribute("href", /^\/motivic-stable\/.*#cell=_\.8\.0$/);
+  await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
+  await page.goto("/classical-unstable/#cell=3_6");
+  const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
+  await expect(li.locator(":scope > .legend")).toContainText("an isomorphism");
+  await expect(li.locator(":scope > .legend")).not.toContainText("surjective");
+  await expect(li.locator("details.more-sources")).toContainText("surjective");
+  // the integral isomorphisms come first in every list of links
+  await page.goto("/classical-stable/#cell=_.3");
+  const first = d.locator("section.links > ul.links li li > .legend").first();
+  await expect(first).toContainText("an isomorphism (");
+  // /maps/: every map has an example, and its rules are inside it
+  await page.goto("/maps/");
+  const maps = page.locator('details.row:has(> [id^="map-"])');
+  await expect(maps.locator(".map-example")).toHaveCount(await maps.count());
+  await expect(page.locator("#map-stab_classical #rule-freudenthal_edge")).toHaveCount(1);
   expect(w.errors).toEqual([]);
 });
 
@@ -141,7 +162,7 @@ test("the stable groups: the row ∞, a cell's address, the stable J and the inc
   const drawer = page.locator("#drawer");
   await expect(drawer).toContainText("n = ∞");
   await expect(drawer.locator("section.links h3")).toHaveText(["In other atlases", "In this atlas"]);
-  await expect(drawer).toContainText("surjective by J on the stable group SO");
+  await expect(drawer).toContainText("surjective (Adams 1966)");
   await expect(page.locator("#grid tbody th").first()).toHaveText("∞");
   // the first link back is to the smallest size in the stable range, π₃(SO(5))
   await drawer.locator('a[href*="#cell=5_3"]').first().click();
@@ -726,7 +747,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
     "Classical, unstable",
   ]);
   const more = d.locator("section.links > details.more").first();
-  await expect(more.locator("summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/); // counts grow with the data; some links may have a recorded map
+  await expect(more.locator("> summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/); // counts grow with the data; some links may have a recorded map
   await expect(more.locator("ul.links")).toBeHidden();
   await expect(d).not.toContainText("motivic_stable_pi_3_1_c"); // titles, not ids
   // notes: title and first sentence; the rest on demand
@@ -2334,7 +2355,7 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   const sub = page.locator("main.sided > nav.subnav");
   await expect(sub).toBeInViewport();
   await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
-  await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#rules-c2_stable_realization");
+  await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#maps-realization");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });

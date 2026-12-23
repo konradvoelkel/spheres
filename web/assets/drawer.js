@@ -117,14 +117,37 @@ function valueRows(view, facts, v, notesJump) {
   facts.row("Status", statusWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
   // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
   facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
-  facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
+  if (v.hw) facts.row("Source", itemRef(D, v.hw.r));
+  else facts.row("Source", sourceOf(D, v) + (v.via ? ` (via ${titleOf(D, v.via)})` : ""));
   facts.row("Notes", notesJump);
-  if (v.note) facts.row("How", v.note);
+  if (v.hw) facts.row("How", ...howWords(D, v));
+  else if (v.note) facts.row("How", v.note);
   facts.row("Lean", ...leanWords(D, v));
   if (v.ct) facts.html("Sources of this cell", v.ct);
   if (v.al) facts.row("All values here", allValues(D, v));
   coefRows(view, facts, v);
   if (v.bd || v.cb) facts.html("Known", boundsText(D, v.bd || [[], [], null, 0], v.cb));
+}
+
+/** An item by its title, linked, with the work it rests on. */
+function itemRef(D, id) {
+  const it = D.items[id];
+  if (!it?.url) return titleOf(D, id);
+  return el("span", null, el("a", { href: it.url }, it.title), it.ref ? ` (${it.ref})` : null);
+}
+
+/** How a copied value came here: "Copied from π_{8,0} (Motivic, stable, over ℝ) along C₂-realization. The map
+ *  is an isomorphism there: …" (web/site/grid-data.mjs howCopied). */
+function howWords(D, v) {
+  const { k, m, g, u, a, b } = v.hw;
+  const rule = itemRef(D, v.i);
+  if (k === "zero") return ["0, since it stands between two groups that are 0 in: ", rule];
+  const from = g === undefined ? ["another group"] : [typeset("a", { href: u }, D.html[g]), ` (${a}${b ? `, over ${b}` : ""})`];
+  const along = m ? ` along ${m}` : "";
+  if (k === "completion") return ["The ℓ-completion of ", ...from, ": ", rule];
+  if (k === "exact") return ["Isomorphic to ", ...from, along, along ? ", then by exactness of: " : " by exactness of: ", rule];
+  if (k === "base") return ["Copied from ", ...from, along, along ? ", then to this base by " : " to this base by ", rule];
+  return ["Copied from ", ...from, along, ". The map is an isomorphism there: ", rule];
 }
 
 /** "π₃ = ℤ/24 (its item)": a symbol of the value that another item evaluates. */
@@ -253,6 +276,7 @@ function otherValue(D, shown, x, first) {
       : "bound only; the group is the value above";
   const item = D.items[x.i];
   const derived = x.d && derivedWords(x.d, D.levels);
+  const along = x.hw?.m ?? x.vw; // the maps a copied value went along; "" where the rule or sequence says it all
   return el(
     "li",
     null,
@@ -260,7 +284,7 @@ function otherValue(D, shown, x, first) {
     ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${status}, ${verifiedBy(D, x)}` +
       `${x.lq ? "; proved in Lean" : ""}; ${ORIGIN[x.o]}: `,
     item?.url ? el("a", { href: item.url }, item.title) : titleOf(D, x.i),
-    x.via ? ` (via ${titleOf(D, x.via)})` : null,
+    along ? ` (along ${along})` : x.via && along === undefined ? ` (via ${titleOf(D, x.via)})` : null,
     derived ? `; ${derived}` : null,
     x.rq ? `; only with ${hypWords(D, x)}` : null,
   );
