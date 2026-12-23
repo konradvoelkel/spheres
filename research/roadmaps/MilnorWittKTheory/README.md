@@ -36,8 +36,8 @@ Layer 6 is the sheaf; it uses only Layers 1 to 3.
 
 ## How to read the build
 
-Layers 1, 2, 3 and 6 are elementary: they use no theorem on Galois cohomology and can be built before
-the Milnor conjecture is available. Layer 4 isolates the one deep theorem. Layer 5 uses Layer 4 for
+Layers 1, 2, 3 and 6 are elementary: they use neither Galois cohomology nor the Milnor conjecture.
+Layer 4 isolates the one deep theorem. Layer 5 uses Layer 4 for
 one purpose: an element is determined by its images in Milnor K-theory and in the Witt ring, and this
 makes the transfer independent of choices.
 
@@ -67,7 +67,7 @@ makes the transfer independent of choices.
 - **Transfers.** The twist is by `D_{E/F} := Hom_F(E, F)`, not by a canonical module of differentials.
 - **Sources.** "Morel" is the author's manuscript of *𝔸¹-algebraic topology over a field*, with its
   own numbers and pages; the printed book may differ. "EKM" is the authors' preprint of December
-  2007. The References state for each source which statements were read.
+  2007, whose pages may differ from the book.
 
 ## Layer 1: The presentation and symmetric bilinear forms
 
@@ -148,11 +148,15 @@ characteristic:
   `[H] = 2⟨1⟩`.
 - **Generation.** The `⟨u⟩` generate `GW(F)` as a group.
 
-*Proof route.* `⟨u, −u⟩` is metabolic, which gives the second statement from the first. A space that
-is not alternating has an orthogonal basis; an alternating one is a sum of copies of `H`.
+*Proof route.* A metabolic space is a sum of metabolic planes, with Gram matrix `(0 1; 1 a)` (EKM,
+Corollary 1.24). If `e, f` is such a basis of `P` and `e′, f′` the same basis of `−P`, then `e, f + f′`
+span a copy of `H` in `P ⊥ (−P)`, and `e + e′, f′ + ae` span its orthogonal complement, with the Gram
+matrix of `−P`. The plane `⟨u, −u⟩` is metabolic, which gives the second statement. A space that is not
+alternating has an orthogonal basis; an alternating one is a sum of copies of `H`.
 
 *Needs:* Mathlib `LinearMap.BilinForm`, `LinearMap.BilinForm.Nondegenerate`,
-`Algebra.GrothendieckAddGroup`.
+`Algebra.GrothendieckAddGroup`; Tau Ceti
+`LinearMap.BilinForm.IsSymm.exists_orthogonal_basis_of_isAlt_imp_eq_zero`.
 
 **Checks.** Over `𝔽₂`, `⟨1, 1⟩` and `H` are not isometric (`H` is alternating) but have equal classes,
 so the map from isometry classes to `GW(F)` is not injective. Over `𝔽₂`, `GW = ℤ`; the Witt group of
@@ -169,37 +173,51 @@ Prove: for every field, `GW(F)` is the abelian group on the symbols `⟨u⟩`, `
 with multiplication `⟨u⟩⟨v⟩ = ⟨uv⟩` (Morel, Lemma 2.9, p. 65; EKM, Theorem 4.7, p. 23; Carlier,
 Theorem 2.8, whose proof treats characteristic two).
 
-*Proof route.* Two diagonal spaces of the same dimension are isometric only if they are joined by a
-chain of changes in two coordinates, up to adding a common diagonal space; a change in two
-coordinates is GW1 and GW3. Isotropic planes `⟨u, −u⟩` give GW2, and §1.4 removes the alternating
-spaces.
+*Proof route.* EKM's, which holds in every characteristic. Two diagonal spaces with equal classes
+become isometric after adding a common diagonal space. Changing two coordinates at a time, bring each
+to the sum of an anisotropic diagonal space and planes `⟨a, −a⟩` (EKM, Lemma 3.1). The anisotropic
+parts are isometric by uniqueness, and then joined by a chain of changes in two coordinates (EKM,
+Lemma 3.2). A change in two coordinates is GW1 and GW3 (EKM, Lemma 4.4), and the planes agree by GW2.
+GW2 follows from GW1 and GW3 (EKM, Lemma 4.5); it is listed because it is convenient to check.
 
-*Needs:* §1.4.
+*Needs:* §1.4; `QuadraticFormInvariantsPartII` §0.4 (uniqueness of the anisotropic part in
+characteristic two); Tau Ceti
+`TauCeti.RegularFormClass.wittDecomposition` and `TauCeti.RegularFormClass.anisotropicPart_eq` (`2`
+invertible).
 
-**Checks.** The three relations preserve rank. Over `ℝ` the group presented is `ℤ²`, by rank and
+**Checks.** Over `𝔽₂(t)`, `⟨1, t, 1, 1⟩ ≅ ⟨1, t, t, t⟩`, both being `⟨1, t⟩ ⊥ H`, although `⟨1, 1⟩ ≇ ⟨t, t⟩`; so
+the planes need GW2. The three relations preserve rank. Over `ℝ` the group presented is `ℤ²`, by rank and
 signature.
 
 ### 1.6 The Witt ring and the powers of the fundamental ideal
 
-Prove that `ℤh ⊂ GW(F)`, `h = [H]`, is an ideal, define `W(F) := GW(F)/ℤh`, the rank modulo two
-`W(F) → ℤ/2`, its kernel `I(F)`, and `Iⁿ(F)`, the `n`-th power for `n ≥ 1` and `W(F)` for `n ≤ 0`.
-Prove:
+Prove that `ℤh ⊂ GW(F)`, `h = [H]`, is an ideal, and define `W(F) := GW(F)/ℤh`, `I(F)` as the kernel of
+the rank modulo two, and `Iⁿ(F)` as the `n`-th power for `n ≥ 1` and `W(F)` for `n ≤ 0`. These are one
+notation for two rings that exist: prove
+
+- **Characteristic two.** `W(F)` is the bilinear Witt ring `W_b(F)`, and `I(F)` its ideal `I_b(F)`.
+- **`2` invertible.** `b ↦ (x ↦ b(x, x))` induces ring isomorphisms from `GW(F)` onto
+  `TauCeti.WittGrothendieckRing F` and from `W(F)` onto `TauCeti.WittRing F`, sending `⟨u⟩` to the class of
+  `ux²`, `I(F)` onto `TauCeti.fundamentalIdeal F`, and Pfister classes to `TauCeti.pfisterClass`.
+
+These supply, in every characteristic, that a space has class `0` in `W(F)` if and only if it is
+metabolic, that each class has an anisotropic representative, unique up to isometry, and that `Iⁿ(F)`,
+`n ≥ 1`, is generated as a group by the `⟨⟨a₁, …, aₙ⟩⟩`. They are used in this form below and not proved
+again. Prove here:
 
 - **Cartesian square.** `GW(F) → ℤ ×_{ℤ/2} W(F)` is an isomorphism; hence the kernel of the rank on
   `GW(F)` maps isomorphically onto `I(F)` (Morel, p. 65, square (2.1)).
-- **Anisotropic representatives.** Every space is the sum of an anisotropic and a metabolic one, the
-  anisotropic part is unique up to isometry, and a space has class `0` in `W(F)` if and only if it is
-  metabolic (EKM, Theorem 1.27, p. 18; Proposition 2.4 and Corollary 2.5, p. 20).
-- **Pfister generators.** For `n ≥ 1`, `Iⁿ(F)` is generated as a group by the classes
-  `⟨⟨a₁, …, aₙ⟩⟩`.
 
-*Proof route.* `⟨u⟩h = h` by §1.4. A class of even rank is a sum of differences `⟨u⟩ − 1` and a
-multiple of `2 = ⟨⟨−1⟩⟩`, all in the group generated by the `⟨⟨a⟩⟩`; take products.
+*Proof route.* `⟨u⟩h = h` by §1.4. The class of a metabolic space is a multiple of `h`, so dividing by
+`ℤh` is dividing by metabolic spaces. The rank of `nh` is `2n`, which gives the square.
 
-*Needs:* §1.4.
+*Needs:* §1.4; `QuadraticFormInvariantsPartII` §0.4; Tau Ceti `TauCeti.WittGrothendieckRing`,
+`TauCeti.toWittGrothendieck`, `TauCeti.WittRing`, `TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`,
+`TauCeti.fundamentalIdeal_pow_eq_addClosure`.
 
 **Checks.** If every unit of `F` is a square, `W(F) = ℤ/2` and `I(F) = 0`. Over `ℝ`, `W = ℤ` by the
-signature and `Iⁿ = 2ⁿℤ`.
+signature and `Iⁿ = 2ⁿℤ`. Over `ℚ`, `b(x, x)/2` in place of `b(x, x)` sends the unit `⟨1⟩` to `⟨2⟩ ≠ 1`,
+so it is not a ring homomorphism.
 
 ### 1.7 The degrees at most zero
 
@@ -246,28 +264,17 @@ is the isomorphism onto `I(F)` of §1.6, and `f` maps that kernel onto `K_1ᵂ(F
 **Checks.** `θ([a]) = −⟨⟨a⟩⟩t`. The first map of the first sequence is not claimed to be injective
 here; that is equivalent to Layer 4.
 
-### 1.9 Comparison with quadratic forms and with the Witt groups of exact categories
+### 1.9 Comparison with the groups of exact categories
 
-Prove:
+Prove that `GW(F)` and `W(F)` are, as groups, `ExactGW0` and `ExactW0` of the exact category of
+finite-dimensional `F`-vector spaces with the dual-space duality.
 
-- **`2` invertible.** `b ↦ (x ↦ b(x, x))` induces ring isomorphisms from `GW(F)` onto
-  `TauCeti.WittGrothendieckRing F` and from `W(F)` onto `TauCeti.WittRing F`, sending `⟨u⟩` to the
-  class of `ux²`, `Iⁿ(F)` onto the powers of `TauCeti.fundamentalIdeal F`, and Pfister classes to
-  `TauCeti.pfisterClass`.
-- **Characteristic two.** `W(F)` is the bilinear Witt ring `W_b(F)` of
-  `QuadraticFormInvariantsPartII`, and `I(F)` its ideal `I_b(F)`.
-- **Exact categories.** `GW(F)` and `W(F)` are the groups `ExactGW0` and `ExactW0` of the exact
-  category of finite-dimensional vector spaces with the dual-space duality. The isomorphism uses
-  `b(x, x)`, not `b(x, x)/2`; the latter is additive but not a ring homomorphism.
+*Proof route.* The class of a metabolic space is that of the hyperbolic space on its Lagrangian (§1.4),
+which is the relation defining `ExactGW0`.
 
-*Proof route.* For the last two, the class of a metabolic space is that of the hyperbolic space on its
-Lagrangian (§1.4), which is the relation defining `ExactGW0`; the zero classes agree by §1.6.
+*Needs:* §1.4; §1.6; `GeometryOfNumbersAndQuadraticArithmetic` §6.4.
 
-*Needs:* §1.4; §1.6; `QuadraticFormInvariantsPartII` §0.4; `GeometryOfNumbersAndQuadraticArithmetic`
-§6.4; Tau Ceti `TauCeti.WittGrothendieckRing`, `TauCeti.toWittGrothendieck`, `TauCeti.WittRing`,
-`TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`.
-
-**Checks.** Over `ℚ`, `b(x, x)/2` sends the unit `⟨1⟩` to `⟨1/2⟩ = ⟨2⟩ ≠ 1`.
+**Checks.** Over `𝔽₂`, both groups `GW` are `ℤ`, generated by `⟨1⟩`, with `[H] = 2⟨1⟩`.
 
 ### 1.10 Fields in which every unit is a square
 
@@ -285,7 +292,8 @@ included: `K_0ᴹᵂ(𝔽₂) = ℤ` and `K_1ᴹᵂ(𝔽₂) = 0`.
 ### Dependencies
 
 Mathlib's free algebras, bilinear forms and group completion; Tau Ceti's Milnor K-theory and Witt
-rings; for the comparisons of §1.9 only, the two roadmaps named there.
+rings; `QuadraticFormInvariantsPartII` §0.4 for the bilinear Witt ring in characteristic two; for §1.9
+only, `GeometryOfNumbersAndQuadraticArithmetic` §6.4.
 
 ## Layer 2: Twists and discrete valuations
 
@@ -392,8 +400,12 @@ Define `K_*ᴹᵂ(F)_v := ker ∂_v^π` and prove that it is the subring generat
 comparison with the ring `K_*ᴹᵂ(O_v)` presented in §1.1 is claimed.
 
 *Proof route.* Let `A` be the subring generated by `η` and the `[u]`. The group `K_*ᴹᵂ(F)/A` is
-generated by the classes of `[π]a`, `a ∈ A`, and `[ū₁]⋯[ūₙ] ↦ [π][u₁]⋯[uₙ]` is well defined into it,
-because `[1 + πx][π] ∈ A` for `x ∈ O_v`; it is inverse to the residue.
+generated by the classes of `[π]a`, `a ∈ A`. First `[1 + πx][π] ∈ A` for `x ∈ O_v`: for a unit `x`
+expand `[−πx][1 + πx] = 0`; for `x ∈ m_v` write `1 + πx = (1 + π)(1 + πx′)` with the unit
+`x′ = (x − 1)/(1 + π)`. Hence multiplying `[π]a` by a symbol `[ū]` through any lift `u` is well defined
+modulo `A`, and these operators, with `η`, satisfy MW1–MW4 for `κ(v)`; for MW1 lift `ū` and `1 − ū` to
+`u` and `1 − u`. This makes `K_*ᴹᵂ(F)/A` a module over `K_*ᴹᵂ(κ(v))` generated by the class of `[π]`, and
+`β ↦ β·[π]` is, up to the signs of graded commutativity, inverse to the residue.
 
 *Needs:* §1.2; §2.2; §2.4.
 
@@ -458,7 +470,7 @@ Define `∂_∞ : Kₙᴹᵂ(F(T)) → K_{n−1}ᴹᵂ(F)` as the residue at the
 *Needs:* §2.2; §2.3; §2.4; Tau Ceti `TauCeti.MilnorK.ratFuncInftyResidue`.
 
 **Checks.** With the uniformizer `1/T` one gets `∂([T]) = −⟨−1⟩` in place of `−1`, and the formula
-for a rational point in §5.3 would acquire a factor `⟨−1⟩`.
+for a rational point in §5.4 would acquire a factor `⟨−1⟩`.
 
 ### Dependencies
 
@@ -466,106 +478,143 @@ Layers 1 and 2; for the comparison in §3.2, Tau Ceti's Bass–Tate sequence.
 
 ## Layer 4: The powers of the fundamental ideal
 
-### 4.1 Symbols of Pfister spaces
+### 4.1 Symbols with two slots
 
-In `K_*ᵂ(F)` write `p(a) := −[a]`, so that `θ(p(a)) = ⟨⟨a⟩⟩t`, and
-`p(a₁, …, aₙ) := p(a₁)⋯p(aₙ)`. Prove for every field:
+In `K_*ᵂ(F)` write `p(a) := −[a]`, so that `θ(p(a)) = ⟨⟨a⟩⟩t`, and `p(a₁, …, aₙ) := p(a₁)⋯p(aₙ)`. Prove for
+every field:
 
-- **Two slots.** `p(a)p(b) = p(a)p(bc)` if `c ∈ D(⟨⟨a⟩⟩)`, and `p(a)p(b) = p(c)p(−ab)` if
-  `c = ax² + by² ≠ 0`.
-- **Pfister spaces.** A Pfister space `ρ` is metabolic or anisotropic, and `D(ρ)` consists of the
-  `c` with `cρ ≅ ρ` when `ρ` is anisotropic (EKM, Corollaries 6.2 and 6.3, p. 32).
-- **Symbols are invariants.** If `⟨⟨a₁, …, aₙ⟩⟩` and `⟨⟨b₁, …, bₙ⟩⟩` have the same class in `W(F)`,
-  then `p(a₁, …, aₙ) = p(b₁, …, bₙ)`; if the class is `0`, the symbol is `0`. Write `p(ρ)` for the
-  symbol of a Pfister class `ρ`.
-- **Splitting off a slot.** If `char F ≠ 2`, `ρ` is an anisotropic `n`-fold Pfister space, `n ≥ 1`,
-  and `ρ` becomes metabolic over `F(√−1)`, then `ρ ≅ ⟨⟨−1⟩⟩ ⊗ σ` for an `(n − 1)`-fold Pfister space
-  `σ`.
+- `p(a)p(b) = 0` if `b ∈ D(⟨⟨a⟩⟩)`, and `p(a)p(b) = p(a)p(bc)` if `c ∈ D(⟨⟨a⟩⟩)`;
+- `p(a)p(b) = p(c)p(−ab)` if `c = ax² + by² ≠ 0`;
+- `p(a)p(a) = p(−1)p(a)` and `p(a)p(−a) = 0`.
 
-(Morel 2004, Lemme 4.3; Carlier, Lemmas 3.9 and 3.10, in characteristic two.)
+(Morel 2004, Lemme 4.3; Carlier, Lemma 3.9, in characteristic two.)
 
-*Proof route.* For the first formula of two slots, `c = x² − ay²` gives `[a][c] = 0` by MW1 and
-`[ab²] = [a]`. For the second one may take `c = a + b`: expand `[a/c][b/c] = 0` and use
-`[−a][−b][a + b] = 0`, which follows from `[−a][a] = 0` and `[−b/a][1 + b/a] = 0`. Equal anisotropic
-classes are isometric (§1.6), and isometric anisotropic Pfister spaces are joined by a chain of
-changes in two slots (EKM, Theorem 6.10, p. 33); the changes are of the two kinds (EKM, Lemma 4.15,
-p. 25). If the class is `0`, let `b = ⟨⟨a₁, …, a_k⟩⟩` be the longest anisotropic initial part; then
-`a_{k+1} ∈ D(b)`, so `a_{k+1} = x² − c` with `c = 0` or `b ≅ ⟨⟨c, …⟩⟩` (EKM, Lemma 6.11, p. 34), and
-`p(c)p(a_{k+1}) = 0`. For the last statement, the kernel of `W(F) → W(F(√−1))` is `⟨⟨−1⟩⟩W(F)`, and
-the anisotropic part of `⟨⟨−1⟩⟩ ⊗ φ` is again of the form `⟨⟨−1⟩⟩ ⊗ φ′`, so `ρ` contains `⟨c, c⟩` for
-some `c`; as `cρ ≅ ρ` it contains `⟨1, 1⟩`, and EKM, Lemma 6.11, applies.
+*Proof route.* If `c = x² − ay²`, then `[a][c] = 0` by MW1 and `[ab²] = [a]`. For the second statement one
+may take `c = a + b`: expand `[a/c][b/c] = 0` and use `[−a][−b][a + b] = 0`, which follows from
+`[−a][a] = 0` and `[−b/a][1 + b/a] = 0`.
 
-*Needs:* §1.6; §1.8; §1.9; Tau Ceti `TauCeti.WittRing.ker_baseChange_quadraticExtension`.
+*Needs:* §1.8.
 
-**Checks.** With the sign `[a]` in place of `−[a]` the symbol of `⟨⟨a, b⟩⟩` is unchanged and that of
-`⟨⟨a⟩⟩` changes sign, so a missing sign is invisible for even `n` and wrong for odd `n`. Over `ℝ`,
-`p(−1, 2) = 0` and `⟨⟨−1, 2⟩⟩ = ⟨1, 1, −2, −2⟩` is metabolic.
+**Checks.** Over `ℝ`, `p(−1)p(2) = 0`, and `⟨⟨−1, 2⟩⟩ = ⟨1, 1, −2, −2⟩` is metabolic. With `[a]` in place of
+`−[a]` the symbol of an `n`-fold form changes by `(−1)ⁿ`, so a missing sign is invisible for even `n`.
 
-### 4.2 Large degrees over finitely generated fields
+### 4.2 Bilinear Pfister spaces
 
-Let `F` be finitely generated over its prime field. Prove that there is `n₀` such that for all
-`n ≥ n₀`
+Prove, in every characteristic, for the bilinear Pfister spaces `⟨⟨a₁, …, aₙ⟩⟩`:
 
-- multiplication by `2` is injective on `Iⁿ(F)`;
-- every Pfister class of `n + 1` slots is `2σ` for a Pfister class `σ` of `n` slots.
+- **Roundness.** A Pfister space `ρ` is metabolic or anisotropic; if `ρ` is anisotropic, `cρ ≅ ρ` for
+  `c ∈ D(ρ)`; if `ρ` is anisotropic and `⟨⟨a⟩⟩ ⊗ ρ` is not, then `a ∈ D(ρ)` (EKM, Proposition 6.1 and
+  Corollaries 6.2 and 6.3, p. 32).
+- **Slots of the pure part.** Let `ρ ≅ ⟨1⟩ ⊥ ρ′` be anisotropic with `n ≥ 1` slots. If `−b` is a nonzero
+  value of `ρ′`, then `⟨⟨a₁, …, aₙ⟩⟩` is joined to some `⟨⟨b, b₂, …, bₙ⟩⟩` by a chain of steps, each
+  changing two slots `(a, b)` into `(a, bc)` with `c ∈ D(⟨⟨a⟩⟩)`, or into `(c, −ab)` with
+  `c = ax² + by²`, or permuting slots, or multiplying one slot by a square (EKM, Lemma 6.11, p. 34).
+- **Chain theorem.** If two anisotropic Pfister spaces with `n` slots are isometric, they are joined by
+  a chain of such steps (EKM, Theorem 6.10, p. 33).
 
-In characteristic two prove more: if `F` has transcendence degree `d` over `𝔽₂`, then `Iⁿ(F) = 0` and
-`Kₙᵂ(F) = 0` for `n > d`. Prove on the way, for a field `F` of characteristic not two and
-`L = F(√−1)`: the sequence `Hⁿ(L, 𝔽₂) → Hⁿ(F, 𝔽₂) → Hⁿ⁺¹(F, 𝔽₂)`, whose maps are corestriction and
-cup product with the class `(−1)`, is exact.
+*Proof route.* EKM, §6. Their simple equivalence allows any isometry of two slots; to refine it, let
+`⟨⟨a, b⟩⟩ ≅ ⟨⟨c, d⟩⟩` be anisotropic. The second statement for two slots leads from `⟨⟨a, b⟩⟩` to some
+`⟨⟨c, d′⟩⟩`; then `⟨⟨c, d⟩⟩ ≅ ⟨⟨c, d′⟩⟩` gives `−d⟨⟨c⟩⟩ ≅ −d′⟨⟨c⟩⟩` by uniqueness of anisotropic
+representatives, so `d′/d ∈ D(⟨⟨c⟩⟩)`.
 
-*Proof route.* Characteristic two: `[F : F²] = 2^d`, and `x ↦ ρ(x, x)` is additive and semilinear over
-squares, so a Pfister space `ρ` of dimension `2ⁿ > 2^d` is isotropic, hence metabolic, and its symbol
-vanishes by §4.1. Characteristic not two: `L` has finite cohomological `2`-dimension, so
-`Kₙᴹ(L)/2 = Hⁿ(L, 𝔽₂) = 0` for `n ≥ n₀`. Then `Iⁿ(L) = Iⁿ⁺¹(L) = ⋯`, which is `0` by the Hauptsatz;
-Pfister spaces of `n + 1` slots over `F` are therefore metabolic over `L`, and §4.1 splits off
-`⟨⟨−1⟩⟩ = 2`. By the exact sequence, cup product with `(−1)` is injective on `Hⁿ(F, 𝔽₂)`, so
-multiplication by `2` is injective from `Iⁿ/Iⁿ⁺¹` to `Iⁿ⁺¹/Iⁿ⁺²`; since `⋂ Iᵐ(F) = 0`, it is injective
-on `Iⁿ(F)`. The exact sequence is the long exact sequence of
-`0 → 𝔽₂ → Coind 𝔽₂ → 𝔽₂ → 0` with Shapiro's lemma; if `−1` is a square in `F`, then `L = F` and all
-groups in question vanish. (Compare Arason–Elman, Lemma 2.1, p. 152; Carlier, Theorem 3.12.)
+*Needs:* §1.4; §1.6.
 
-*Needs:* §1.9; §4.1; `QuadraticFormInvariantsPartII` §2.11 (the Hauptsatz) and §3.5;
-`KTheoryFiniteLocalFields` §3.0a (norm residue isomorphism modulo two);
-`ClassicalAdicEtaleCohomology` §11.2 (cohomological dimension and transcendence degree);
-`ArithmeticGaloisDuality` §R02.4.4 (`cd₂ = 2` for `ℚ(√−1)`); `ProfiniteCohomology` §5.3, §7.2, §11.6
-and Layer 12.
+**Checks.** Over `𝔽₂(t)`, `⟨⟨t⟩⟩ = ⟨1, t⟩` is anisotropic and `⟨⟨t, t⟩⟩` is metabolic, as `t ∈ D(⟨⟨t⟩⟩)`. The
+alternating plane `H` is not a Pfister space, although it has the class of `⟨⟨1⟩⟩`.
 
-**Checks.** For `F = ℚ`, `Iⁿ(ℚ) = 2ⁿℤ` for `n ≥ 3`, by the signature: torsion-free, not zero. For
-`F = ℚ` and `n = 1`, `⟨⟨2⟩⟩` is a nonzero torsion class, so `n₀` cannot be `1`.
+### 4.3 The symbol of a Pfister class
 
-### 4.3 Witt K-theory is the ring of powers of the fundamental ideal
+Prove: if `⟨⟨a₁, …, aₙ⟩⟩` and `⟨⟨b₁, …, bₙ⟩⟩` have the same class in `W(F)`, then
+`p(a₁, …, aₙ) = p(b₁, …, bₙ)`; if the class is `0`, the symbol is `0`. Write `p(ρ)` for the symbol of the
+class `ρ` of an `n`-fold Pfister space (Carlier, Lemma 3.10, in characteristic two).
+
+*Proof route.* Nonzero equal classes are those of isometric anisotropic spaces, and each step of a chain
+in §4.2 preserves symbols by §4.1. If the class is `0`, let `ρ = ⟨⟨a₁, …, a_k⟩⟩` be the longest
+anisotropic initial part. Then `a_{k+1} ∈ D(ρ)`, so `a_{k+1} = x² − c` where `c = 0` or `−c` is a value of
+`ρ′`. In the first case `[a_{k+1}] = 0`. In the second `p(ρ)` has a factor `p(c)` by §4.2, and
+`p(c)p(a_{k+1}) = 0` by §4.1.
+
+*Needs:* §1.6; §1.8; §4.1; §4.2.
+
+**Checks.** For `n = 1`: `⟨⟨a⟩⟩ = 0` in `W(F)` if and only if `a` is a square, and then `[a] = 0`.
+
+### 4.4 The stable range
+
+Let `F` be finitely generated over its prime field. Prove:
+
+- **Characteristic two.** If `F` has transcendence degree `d` over `𝔽₂`, then `Iⁿ(F) = 0` and
+  `Kₙᵂ(F) = 0` for `n > d`.
+- **Every characteristic.** There is `n₀ ≥ 1` such that for all `n ≥ n₀` multiplication by `2` is
+  injective on `Iⁿ(F)`, and every Pfister class with `n + 1` slots is `2σ` for a Pfister class `σ` with
+  `n` slots.
+
+(Compare Arason–Elman, Lemma 2.1, p. 152; Carlier, Theorem 3.12.)
+
+*Proof route.* Characteristic two: `F` is finite over `F₀ = 𝔽₂(t₁, …, t_d)` and `[F : F₀] = [F² : F₀²]`, so
+`[F : F²] = [F₀ : F₀²] = 2^d`. For a Pfister space `ρ` of dimension `2ⁿ > 2^d` the map `x ↦ ρ(x, x)` is
+additive and semilinear over squaring, so `ρ` is isotropic, hence metabolic, and its symbol vanishes
+by §4.3; the second statement follows.
+
+Characteristic not two: let `L = F(√−1)`. It has finite cohomological `2`-dimension, so
+`Iⁿ(L)/Iⁿ⁺¹(L) ≅ Hⁿ(L, 𝔽₂) = 0` for `n ≥ n₀`, and `Iⁿ(L) = ⋂ Iᵐ(L) = 0` by the Hauptsatz. Let `ρ` be an
+anisotropic Pfister space over `F` with `n + 1` slots. It is metabolic over `L`; so `−1` is not a square,
+and `ρ` contains `⟨c, c⟩` for some `c`. As `cρ ≅ ρ`, it contains `⟨1, 1⟩`, and `1 = −(−1)` is a value of
+`ρ′`; by §4.2, `ρ ≅ ⟨⟨−1⟩⟩ ⊗ σ`. For the first claim, if `−1` is a square then `Iⁿ(F) = 0`. Otherwise
+`Hⁿ(L) → Hⁿ(F) → Hⁿ⁺¹(F)`, corestriction and cup product with `(−1)`, is exact, so multiplication by `2`
+from `Iⁿ/Iⁿ⁺¹` to `Iⁿ⁺¹/Iⁿ⁺²` is injective for `n ≥ n₀`; as `⋂ Iᵐ(F) = 0`, it is injective on `Iⁿ(F)`.
+
+*Needs:* §1.6; §4.2; §4.3; `QuadraticFormInvariantsPartII` §2.11 (the Hauptsatz) and §3.5 (`Iⁿ/Iⁿ⁺¹` and
+Galois cohomology); `ClassicalAdicEtaleCohomology` §11.2 (cohomological dimension and transcendence
+degree); `GeometryOfNumbersAndQuadraticArithmetic` §6.10 (cohomological `2`-dimension of `ℚ(√−1)` and of
+finite fields of odd characteristic); Tau Ceti
+`OpenSubgroup.exact_cor_cup_of_index_two` (in `TauCeti.ContCohomology`),
+`QuadraticForm.exists_orthogonal_pair_of_not_anisotropic_baseChange`.
+
+**Checks.** For `F = ℚ`, `Iⁿ(ℚ) = 2ⁿℤ` for `n ≥ 3`, by the signature: torsion-free, not zero. For `F = ℚ`,
+`⟨⟨2⟩⟩` is a nonzero class with `2⟨⟨2⟩⟩ = 0`, so `n₀ = 1` is impossible.
+
+### 4.5 Injectivity in the stable range
+
+Let `F` be finitely generated over its prime field and `n₀` as in §4.4. Prove that
+`θ : Kₙᵂ(F) → Iⁿ(F)` is injective for `n > n₀`.
+
+*Proof route.* After Arason–Elman, §3.
+
+1. *Halving.* For an `n`-fold Pfister class `ρ` and `d ∈ Fˣ` there are unique `n`-fold Pfister classes
+   `ρ_±` with `⟨⟨±d⟩⟩ρ = 2ρ_±`. Write `ρ = 2μ` by §4.4. Then `ρ_± = ⟨⟨±d⟩⟩μ`, and `[d] + [−d] = [−1]` gives
+   `p(ρ) = p(ρ₊) + p(ρ₋)`.
+2. *Many halvings.* For `d₁, …, d_N` and signs `e` let `ρ_e` be the `n`-fold Pfister class with
+   `2^N ρ_e = ⟨⟨e₁d₁, …, e_N d_N⟩⟩ρ`. By induction on `N`, `p(ρ) = Σ_e p(ρ_e)`.
+3. *Conclusion.* Let `x = Σᵢ kᵢ p(ρᵢ)`, `θ(x) = 0`, and let `d₁, …, d_N` be all slots of all `ρᵢ`. Put
+   `ω_e := ⟨⟨e₁d₁, …, e_N d_N⟩⟩ = 2^{N−n}τ_e`, with `τ_e` an `n`-fold Pfister class. Since
+   `⟨⟨a⟩⟩² = 2⟨⟨a⟩⟩` and `⟨⟨a⟩⟩⟨⟨−a⟩⟩ = 0`, `ω_e ρᵢ` is `2ⁿω_e = 2^N τ_e` or `0`. So `(ρᵢ)_e` is `τ_e`
+   or `0`, and
+   `x = Σ_e l_e p(τ_e)` with integers `l_e`. Multiplying `θ(x) = 0` by `ω_e` kills the other terms and
+   leaves `2ⁿl_e ω_e = 0`. If `l_e ≠ 0`, then `mω_e = 0` for an odd `m`, since `I^N(F)` has no `2`-torsion;
+   so `ω_e ∈ I^{N+1}(F)`, and `ω_e = 0` by the Hauptsatz, its dimension being `2^N` (in characteristic two
+   `I^N(F) = 0` anyway for `N ≥ n > d`, with `n₀ ≥ d`). Then `τ_e = 0` and `p(τ_e) = 0`. So `x = 0`.
+
+*Needs:* §1.6; §1.8; §4.1; §4.3; §4.4; `QuadraticFormInvariantsPartII` §2.11.
+
+**Checks.** For `F = ℚ` and `ρ = ⟨⟨−1, …, −1⟩⟩`, `d = −1`: `ρ₊ = ρ` and `ρ₋ = 0`.
+
+### 4.6 Witt K-theory is the ring of powers of the fundamental ideal
 
 Prove: for every field `F`, `θ : K_*ᵂ(F) → I^*(F)` is an isomorphism (Morel 2004, Théorème 2.4 with
-Théorème 3.4, for characteristic not two, from Arason–Elman, Theorem 3.1, p. 156; Carlier, Theorem
-3.12, for characteristic two). Consequences: for `n ≥ 1`, `Iⁿ(F)` is the abelian group on `n`-fold
-symbols with the relations of `Kₙᵂ(F)`.
+Théorème 3.4, for characteristic not two; Carlier, Theorem 3.12, for characteristic two).
 
 *Proof route.* An element of the kernel, and the reason why its image is `0`, involve finitely many
-elements of `F`; so let `F` be finitely generated over its prime field.
+elements of `F`; so let `F` be finitely generated over its prime field. Let `x ∈ Kₙᵂ(F)` with `θ(x) = 0`.
+Its image in `Kₙᴹ(F)/2` maps to `0` in `Iⁿ/Iⁿ⁺¹`, so it is `0` by the Milnor conjecture or by Kato's
+comparison. By §1.8, `x = ηy`, and `θ(y) = 0`. Repeating this, `x = ηᵐz` with `θ(z) = 0` and `z` of degree
+`> n₀`, so `z = 0` by §4.5.
 
-1. *Reduction to large degree.* Let `θ(x) = 0`, `x ∈ Kₙᵂ(F)`. Its image in `Kₙᴹ(F)/2` maps to `0` in
-   `Iⁿ/Iⁿ⁺¹`, so it is `0`, and `x = ηy` by §1.8; and `θ(y) = 0`. So it is enough to treat `n > n₀`.
-2. *Characteristic two.* `Kₙᵂ(F) = 0` for large `n`.
-3. *Halving.* Let `n > n₀`. For an `n`-fold Pfister class `ρ` and `d ∈ Fˣ` there are unique classes
-   `ρ_±`, `n`-fold Pfister, with `⟨⟨±d⟩⟩ρ = 2ρ_±`. Write `ρ = 2μ` by §4.2. Then `ρ_± = ⟨⟨±d⟩⟩μ`, and
-   `[d] + [−d] = [−1]` gives `p(ρ) = p(ρ₊) + p(ρ₋)`.
-4. *Many halvings.* For `d₁, …, d_N` and signs `e`, let `ρ_e` be the `n`-fold Pfister class with
-   `2^N ρ_e = ⟨⟨e₁d₁, …, e_N d_N⟩⟩ρ`. By induction `p(ρ) = Σ_e p(ρ_e)`.
-5. *Conclusion.* Let `x = Σᵢ kᵢ p(ρᵢ)`, `θ(x) = 0`, and let `d₁, …, d_N` be all slots of all `ρᵢ`. Put
-   `ω_e := ⟨⟨e₁d₁, …, e_N d_N⟩⟩ = 2^{N−n}τ_e`. Since `⟨⟨a⟩⟩² = 2⟨⟨a⟩⟩` and `⟨⟨a⟩⟩⟨⟨−a⟩⟩ = 0`, the class
-   `ω_e ρᵢ` is `2ⁿω_e = 2^N τ_e` or `0`. So `(ρᵢ)_e` is `τ_e` or `0`, and `x = Σ_e l_e p(τ_e)` with integers
-   `l_e`. Multiplying `θ(x) = 0` by `ω_e` kills the other terms and leaves `2ⁿl_e ω_e = 0`. If `l_e ≠ 0`,
-   then `mω_e = 0` for an odd `m`, since `I^N(F)` has no `2`-torsion; so `ω_e ∈ I^{N+1}(F)`, and
-   `ω_e = 0` by the Hauptsatz, its dimension being `2^N`. Then `τ_e = 0` and `p(τ_e) = 0`. So `x = 0`.
-
-*Needs:* §1.8; §1.9; §4.1; §4.2; `QuadraticFormInvariantsPartII` §2.11, §3.2, §3.5
-and §3.6; Tau Ceti `TauCeti.MilnorK`.
+*Needs:* §1.8; §4.5; `QuadraticFormInvariantsPartII` §3.2, §3.5 and §3.6.
 
 **Checks.** For `F = ℝ` and `n ≥ 1`, `Kₙᵂ(ℝ) ≅ ℤ`, generated by `[−1]ⁿ`. Injectivity of `η` on `K_*ᵂ`
 follows from this theorem and must not be used in its proof.
 
-### 4.4 The fibre square
+### 4.7 The fibre square
 
 Let `sₙ : Kₙᴹ(F) → Iⁿ(F)/Iⁿ⁺¹(F)` be `{a₁, …, aₙ} ↦ ⟨⟨a₁, …, aₙ⟩⟩`. Prove for every field and every
 `n ∈ ℤ`:
@@ -580,18 +629,17 @@ Let `sₙ : Kₙᴹ(F) → Iⁿ(F)/Iⁿ⁺¹(F)` be `{a₁, …, aₙ} ↦ ⟨�
 
 *Proof route.* The square commutes since `−1 = 1` modulo two. Compare the sequence
 `K_{n+1}ᵂ → Kₙᴹᵂ → Kₙᴹ → 0` of §1.8 with `0 → Iⁿ⁺¹ → fibre product → Kₙᴹ → 0`; the left map is an
-isomorphism by §4.3. Scaling by `⟨a⟩` is the identity on `Iⁿ/Iⁿ⁺¹`, which gives the twisted form.
+isomorphism by §4.6. Scaling by `⟨a⟩` is the identity on `Iⁿ/Iⁿ⁺¹`, which gives the twisted form.
 
-*Needs:* §1.7; §1.8; §2.1; §4.3; `QuadraticFormInvariantsPartII` §3.2 and §3.6.
+*Needs:* §1.7; §1.8; §2.1; §4.6; `QuadraticFormInvariantsPartII` §3.2 and §3.6.
 
 **Checks.** For `n = 0` this is the square of §1.6. For `n = 1` and `F = 𝔽_q` with `q` odd, `I² = 0`
 and `K_1ᴹᵂ(𝔽_q) ≅ 𝔽_qˣ`.
 
 ### Dependencies
 
-Layer 1 and §2.1; Tau Ceti's Witt kernel of a quadratic extension; the Milnor conjecture for the Witt
-ring, the Hauptsatz and Kato's comparison from `QuadraticFormInvariantsPartII`; Galois cohomology for
-§4.2.
+Layer 1 and §2.1; the Milnor conjecture for the Witt ring, the Hauptsatz and Kato's comparison from
+`QuadraticFormInvariantsPartII`; cohomological dimension and the index-two sequence for §4.4.
 
 ## Layer 5: Transfers
 
@@ -614,21 +662,45 @@ trace is `0`, and `s_x` is not. For `E = F`, `s_x` is the identity, also when `x
 
 ### 5.2 Transfers of symmetric bilinear forms
 
-For `s ∈ D_{E/F}`, `s ≠ 0`, define `s_* : GW(E) → GW(F)` and `s_* : W(E) → W(F)` by `b ↦ s ∘ b`, and
-`GW(E, D_{E/F}) → GW(F)`, `b ⊗ s ↦ s_*b`. Prove in every characteristic: `s ∘ b` is nondegenerate;
-metabolic spaces go to metabolic spaces and `s_*(h) = [E : F]h`; `(as)_*(b) = s_*(⟨a⟩b)`, so that the
-twisted map is well defined; `s_*(b · c|_E) = s_*(b)c`; `(s ∘ t)_* = s_* ∘ t_*` in towers; and with
-`2` invertible `s_*` is Tau Ceti's `TauCeti.WittRing.scharlauTransfer` (EKM, §20.A, Lemma 20.1, p. 82,
-and Proposition 20.2, p. 83).
+For `s ∈ D_{E/F}`, `s ≠ 0`, the transfer `s_* : W(E) → W(F)`, `b ↦ s ∘ b`, and its `W(F)`-linearity are
+Tau Ceti's with `2` invertible and those of `QuadraticFormInvariantsPartII` in characteristic two. Build
+on them, in every characteristic:
 
-*Needs:* §1.4; §1.6; §1.9; §2.1; §5.1; Tau Ceti `TauCeti.RegularFormClass.scharlauTransfer`,
-`TauCeti.WittRing.scharlauTransfer`.
+- **Lift to `GW`.** `b ↦ s ∘ b` defines `s_* : GW(E) → GW(F)` with `s_*(h) = [E : F]h` and
+  `s_*(b · c|_E) = s_*(b)c`, over the given map on `W`.
+- **Twisted form.** `(as)_*(b) = s_*(⟨a⟩b)`, so `b ⊗ s ↦ s_*b` is well defined on `GW(E, D_{E/F})` and
+  `W(E, D_{E/F})`.
+- **Towers.** `(s ∘ t)_* = s_* ∘ t_*`.
+
+(EKM, §20.A, Lemma 20.1, p. 82, and Proposition 20.2, p. 83.)
+
+*Needs:* §1.4; §1.6; §2.1; §5.1; `QuadraticFormInvariantsPartII` §2.4; Tau Ceti
+`TauCeti.RegularFormClass.scharlauTransfer`, `TauCeti.WittRing.scharlauTransfer`.
 
 **Checks.** For `E = F(√a)` in characteristic not two, `x = √a`: `s_{x*}⟨1⟩` has Gram matrix
 `(0 1; 1 0)` in the basis `1, x`, so it is `h`, while the trace form is `⟨2, 2a⟩`. For
 `E = F(√a)` in characteristic two, `s_{x*}⟨1⟩ = h` as well, and the trace form is zero.
 
-### 5.3 The transfer of a generated extension
+### 5.3 Reciprocity in the Witt ring, and powers of the fundamental ideal
+
+For `P` monic irreducible let `κ(P) = F[T]/P`, and let `s_P ∈ D_{κ(P)/F}` be `s_x` for `x` the class of `T`.
+Let `∂^∞ : W(F(T)) → W(F)` be the second residue at infinity for the uniformizer `−1/T`. Prove:
+
+- **Reciprocity.** `Σ_P (s_P)_*∂^P(w) + ∂^∞(w) = 0` for `w ∈ W(F(T))` (EKM, Theorem 21.4, p. 90).
+- **Powers.** For every finite `E/F` and `s ≠ 0` in `D_{E/F}`, `s_*(Iⁿ(E)) ⊂ Iⁿ(F)` (EKM, Corollary 21.5
+  for `E = F(x)`, and Exercise 21.6, p. 92).
+
+*Proof route.* EKM use the uniformizer `1/T`, whose residue is the negative of this one, and
+`(s_∞)_* = −id`. The formula is checked on `w = ⟨aP₁⋯P_k⟩` through the algebra `F[T]/(P₁⋯P_k)`. For the
+powers let first `E = F(x)`, `b ∈ Iⁿ(E)`. By §§1.7 and 3.1 there is `w ∈ Iⁿ⁺¹(F(T))` with `∂^P(w) = b` at the
+minimal polynomial `P` of `x` and no other finite residue; so `(s_x)_*b = −∂^∞(w) ∈ Iⁿ(F)` by §2.3. As
+`(as_x)_*b = (s_x)_*(⟨a⟩b)`, this holds for every `s`; a tower gives the general case.
+
+*Needs:* §1.7; §2.3; §3.1; §3.2; §5.1; §5.2.
+
+**Checks.** For `w = ⟨T⟩`: `∂^{(T)}(w) = ⟨1⟩`, and `T = −(−1/T)⁻¹` gives `∂^∞(w) = ⟨−1⟩ = −⟨1⟩`.
+
+### 5.4 The transfer of a generated extension
 
 Let `E = F(x)`, with `P` the minimal polynomial of `x` and `d` its degree. Define
 `τ_x : Kₙᴹᵂ(E) → Kₙᴹᵂ(F)` by `τ_x(β) := −∂_∞(α)`, where `α ∈ K_{n+1}ᴹᵂ(F(T))` has `∂_P^P(α) = β` and all
@@ -641,41 +713,36 @@ other finite residues `0` (Morel, §3.2, p. 117; Déglise, 4.2.1 and Definition 
 
 *Proof route.* `α` is unique up to `K_{n+1}ᴹᵂ(F)`, where `∂_∞ = 0`. For `τ_x(1)` take `α = [P]` and use
 §3.3. In the comparison with Milnor K-theory the signs of §2.3 at `P` and at `∞` are equal and cancel.
-For the Witt ring one needs `Σ_P (s_P)_*∂^P(w) + ∂^∞(w) = 0` for `w ∈ W(F(T))`, with `s_P` the
-functional `s_x` for the class of `T`: this is EKM, Theorem 21.4, p. 90, for the uniformizer `1/T`,
-whose residue is the negative of ours. It is checked on `w = ⟨aP₁⋯P_k⟩` through the algebra
-`F[T]/(P₁⋯P_k)`.
+The last statement is the reciprocity of §5.3 applied to `toWittLaurent(α)`.
 
-*Needs:* §2.3; §3.1; §3.3; §5.2; `K2SymbolsBrauer` §10.6; Tau Ceti `TauCeti.MilnorK.simpleTransfer`.
+*Needs:* §2.3; §3.1; §3.3; §5.2; §5.3; `K2SymbolsBrauer` §10.6; Tau Ceti `TauCeti.MilnorK.simpleTransfer`.
 
 **Checks.** `τ_x(1) = d_ε` and `(s_x)_*⟨1⟩ = d_ε`: for `d = 2` both are `h`. For `ℂ = ℝ(i)`, `τ_i(1) = h`,
 of rank two and signature zero.
 
-### 5.4 The transfer of a finite extension
+### 5.5 The transfer of a finite extension
 
 Prove: for every finite `E/F` and `n ∈ ℤ` there is a unique homomorphism
 `Tr_{E/F} : Kₙᴹᵂ(E, D_{E/F}) → Kₙᴹᵂ(F)` with
 
 - `toMilnorK(Tr_{E/F}(α ⊗ s)) = N_{E/F}(toMilnorK α)`, the norm of Milnor K-theory, and
-- `toWittLaurent(Tr_{E/F}(α ⊗ s)) = s_*(toWittLaurent α)`,
+- `toWittLaurent(Tr_{E/F}(α ⊗ s)) = s_*(toWittLaurent α)`.
 
-and that `s_*(Iⁿ(E)) ⊂ Iⁿ(F)` (EKM, Corollary 21.5 and Exercise 21.6, p. 92, the latter an exercise
-there). Prove `Tr_{E/F}(α ⊗ s_x) = τ_x(α)` for `E = F(x)`. (Déglise, Definition 4.4.6, with the
+Prove `Tr_{E/F}(α ⊗ s_x) = τ_x(α)` for `E = F(x)`. (Déglise, Definition 4.4.6, with the
 canonical module in place of `D_{E/F}`.)
 
-*Proof route.* Uniqueness is the injectivity in §4.4. Existence: choose a tower
+*Proof route.* Uniqueness is the injectivity in §4.7. Existence: choose a tower
 `F ⊂ F(x₁) ⊂ F(x₁, x₂) ⊂ ⋯ ⊂ E`; every `s ≠ 0` in `D_{E/F}` is `a · (s_{x₁} ∘ s_{x₂} ∘ ⋯)` for some
-`a ∈ Eˣ`, by §5.1. The composite of the `τ_{xᵢ}` applied to `⟨a⟩α` has the two required images by §5.3,
-since `N_{E/F}` is the composite of the simple transfers. As `toWittLaurent` maps `Kₙᴹᵂ(E)` onto
-`Iⁿ(E)`, the statement on `s_*` follows.
+`a ∈ Eˣ`, by §5.1. The composite of the `τ_{xᵢ}` applied to `⟨a⟩α` has the two required images by §5.4,
+since `N_{E/F}` is the composite of the simple transfers.
 
-*Needs:* §1.7; §2.1; §4.4; §5.1; §5.2; §5.3; `K2SymbolsBrauer` §10.24.
+*Needs:* §1.7; §2.1; §4.7; §5.1; §5.2; §5.4; `K2SymbolsBrauer` §10.24.
 
 **Checks.** The transfer without a twist does not exist canonically: `Tr(α ⊗ as) = Tr(⟨a⟩α ⊗ s)`, and
 for `F = ℝ(t)`, `E = F(√t)`, already in degree `0` the elements `Tr(1 ⊗ s)` for different `s` differ.
 In degree one, `toMilnorK ∘ Tr` is the field norm.
 
-### 5.5 Towers, projection formula, base change
+### 5.6 Towers, projection formula, base change
 
 Prove:
 
@@ -684,37 +751,37 @@ Prove:
   `Tr((γ|_E · α) ⊗ s) = γ Tr(α ⊗ s)` for `γ ∈ K_*ᴹᵂ(F)`; so `Tr(γ|_E ⊗ s) = s_*⟨1⟩ · γ`.
 - **Base change.** Let `L/F` be a field extension with `E ⊗_F L` reduced, so that it is a finite
   product of fields `Lⱼ`. Then `Tr_{E/F}(α ⊗ s)|_L = Σⱼ Tr_{Lⱼ/L}(α|_{Lⱼ} ⊗ sⱼ)`, where `sⱼ` is the
-  restriction of `s ⊗ L` to `Lⱼ`.
+  restriction of `s ⊗ L` to `Lⱼ`; prove that `sⱼ ≠ 0`.
 
-*Proof route.* By §4.4 it is enough to check each identity in Milnor K-theory and in the Witt ring;
+*Proof route.* `(x, y) ↦ (s ⊗ L)(xy)` is nondegenerate on `E ⊗_F L`, so `s ⊗ L` vanishes on no factor. By
+§4.7 it is enough to check each identity in Milnor K-theory and in the Witt ring;
 in the latter each is a statement about forms.
 
-*Needs:* §4.4; §5.2; §5.4; `K2SymbolsBrauer` §10.6, §10.24 and §10.25.
+*Needs:* §4.7; §5.2; §5.5; `K2SymbolsBrauer` §10.6, §10.24 and §10.25.
 
 **Checks.** For `E = ℚ(√2)` and `L = ℝ`, `s_x ⊗ ℝ` restricts to `±1/(2√2)` on the two factors, so the
 sum of the transfers of `1` is `⟨1⟩ + ⟨−1⟩ = h`, as it must be. Dropping the `sⱼ` would give `2⟨1⟩`.
 
-### 5.6 Reciprocity on the projective line
+### 5.7 Reciprocity on the projective line
 
-For monic irreducible `P` let `s_P ∈ D_{κ(P)/F}` be `s_x` for `x` the class of `T` in
-`κ(P) = F[T]/P`. Prove for `α ∈ K_{n+1}ᴹᵂ(F(T))`:
+With `s_P` as in §5.3, prove for `α ∈ K_{n+1}ᴹᵂ(F(T))`:
 
 `Σ_P Tr_{κ(P)/F}(∂_P^P(α) ⊗ s_P) + ∂_∞(α) = 0`
 
 (Déglise, Remark 4.2.4, and Theorem 4.3.7 for the Witt ring).
 
 *Proof route.* By §3.1, `α` is the sum of a constant and elements with one nonzero finite residue; for
-these it is the definition of `τ_x`, with §5.4.
+these it is the definition of `τ_x`, with §5.5.
 
-*Needs:* §3.1; §3.3; §5.3; §5.4.
+*Needs:* §3.1; §3.3; §5.3; §5.4; §5.5.
 
 **Checks.** For `α = [P]` with `deg P = d`: `d_ε − d_ε = 0`. After `toMilnorK` this is Weil
 reciprocity on `ℙ¹` in Tau Ceti, `TauCeti.MilnorK.finsum_ratFuncTransferResidue`.
 
 ### Dependencies
 
-Layers 1 to 4; the norms of Milnor K-theory from `K2SymbolsBrauer`; Tau Ceti's Scharlau transfer for
-the comparison with `2` invertible.
+Layers 1 to 4 (§§5.1–5.4 do not use Layer 4); the norms of Milnor K-theory from `K2SymbolsBrauer`; the
+Scharlau transfer from Tau Ceti and `QuadraticFormInvariantsPartII` §2.4.
 
 ## Layer 6: Unramified elements on normal schemes
 
@@ -732,10 +799,11 @@ fraction field of `O_{U,x}`. Define
 
 Prove:
 
-- **Ring.** `𝒦_*ᴹᵂ(U) = ⊕ₙ 𝒦ₙᴹᵂ(U)` is a graded ring under componentwise multiplication.
+- **Products.** Componentwise multiplication gives associative products
+  `𝒦ₘᴹᵂ(U) × 𝒦ₙᴹᵂ(U) → 𝒦_{m+n}ᴹᵂ(U)` with unit `1 ∈ 𝒦₀ᴹᵂ(U)`; so `⊕ₙ 𝒦ₙᴹᵂ(U)` is a graded ring.
 - **Flat restriction.** A flat morphism `f : V → U` of locally Noetherian normal schemes maps `V⁽⁰⁾`
-  into `U⁽⁰⁾` and `V⁽¹⁾` into `U⁽⁰⁾ ∪ U⁽¹⁾`, and restriction of function fields defines a ring
-  homomorphism `f^* : 𝒦_*ᴹᵂ(U) → 𝒦_*ᴹᵂ(V)`, with `(fg)^* = g^*f^*`.
+  into `U⁽⁰⁾` and `V⁽¹⁾` into `U⁽⁰⁾ ∪ U⁽¹⁾`, and restriction of function fields defines
+  homomorphisms `f^* : 𝒦ₙᴹᵂ(U) → 𝒦ₙᴹᵂ(V)` compatible with products, with `(fg)^* = g^*f^*`.
 - **Finiteness.** If `U` is Noetherian and integral with function field `K`, an element of `Kₙᴹᵂ(K)`
   has nonzero residue at finitely many `x ∈ U⁽¹⁾` only; so `Kₙᴹᵂ(K)` is the union of the
   `𝒦ₙᴹᵂ(U′)` over the nonempty open `U′ ⊂ U`.
@@ -754,8 +822,9 @@ needed.
 
 ### 6.2 The sheaf on the small Nisnevich site
 
-Prove: `U ↦ 𝒦ₙᴹᵂ(U)` is a sheaf of abelian groups on the category of étale `X`-schemes with the
-small Nisnevich topology, and `𝒦_*ᴹᵂ` a sheaf of graded rings.
+Prove: for each `n`, `U ↦ 𝒦ₙᴹᵂ(U)` is a sheaf of abelian groups on the category of étale `X`-schemes with
+the small Nisnevich topology, and the products and the unit of §6.1 are morphisms of sheaves. The
+direct sum `U ↦ ⊕ₙ 𝒦ₙᴹᵂ(U)` is a presheaf of graded rings, and is not claimed to be a sheaf.
 
 *Proof route.* Let `(Vᵢ → U)` be a Nisnevich covering: every `u ∈ U` is the image of some `v ∈ Vᵢ`
 with `κ(u) = κ(v)`. *Separated:* apply this to `ξ ∈ U⁽⁰⁾`. *Gluing:* for compatible `βᵢ` define `α_ξ`
@@ -773,6 +842,9 @@ is that of `α` at `x` up to a unit `⟨ū⟩`, and it is `0`.
 
 **Checks.** The condition on residue fields is used: for `X = Spec ℝ` and the étale covering
 `Spec ℂ → Spec ℝ`, `K_0ᴹᵂ(ℝ) = GW(ℝ) → GW(ℂ) = ℤ` is not injective, so `𝒦₀ᴹᵂ` is not an étale sheaf.
+On the disjoint
+union of countably many copies of `Spec ℝ`, the sections `[−1]ⁱ` on the `i`-th copy do not glue in
+`⊕ₙ 𝒦ₙᴹᵂ`, because the degrees are unbounded.
 
 ### 6.3 Invariance under the affine line
 
@@ -805,7 +877,8 @@ Prove:
 codimension one is a unit on a normal Noetherian scheme.
 
 *Needs:* §1.7; §2.3; §6.1; Tau Ceti `Valuation.milnorResidue`,
-`TauCeti.AlgebraicGeometry.IsNormalScheme`.
+`TauCeti.AlgebraicGeometry.IsNormalScheme`, and `exists_coheight_eq_one_specializes_ord_pos` in
+`TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/ZeroLocus.lean`.
 
 **Checks.** On `𝔸¹_F` with coordinate `T`, `⟨T⟩` is not a section of `𝒦₀ᴹᵂ`; on `𝔸¹_F ∖ 0` it is.
 
@@ -826,15 +899,21 @@ Layers 1 to 3 only; normal schemes and the Nisnevich topology from `SchemeAndSta
 ## Scope and ownership
 
 **Owned here.** The presented ring; the Grothendieck–Witt ring of symmetric bilinear forms of a field
-as a ring in every characteristic, with its presentation; Witt K-theory and its identification with
+as a ring in every characteristic, with its presentation; the chain theorem for bilinear Pfister
+spaces; Witt K-theory and its identification with
 the powers of the fundamental ideal; the fibre square; twists, residues, the sequence for `F(T)`;
-transfers of symmetric bilinear forms in every characteristic, and of Milnor–Witt K-theory; the
+the lift of the Scharlau transfer to `GW`, its twisted form and its effect on `Iⁿ`; transfers of
+Milnor–Witt K-theory; the
 unramified sheaf on the small Nisnevich site of a normal scheme.
 
 **Owned elsewhere.** Milnor K-theory of fields (`K2SymbolsBrauer`); Witt rings, Pfister forms and
 Scharlau transfers of quadratic forms with `2` invertible (`QuadraticFormInvariants`); the bilinear
-Witt ring `W_b(F)` as a quotient of `ExactW0`, the Milnor homomorphism, the Milnor conjecture for the
-Witt ring and Kato's comparison (`QuadraticFormInvariantsPartII`); Grothendieck–Witt and Witt groups
+Witt ring `W_b(F)` and its Scharlau transfer in characteristic two, the Milnor homomorphism, the
+Milnor conjecture for the
+Witt ring, Kato's comparison, and the unramified Witt sheaves on smooth schemes with their purity
+(`QuadraticFormInvariantsPartII`; its §3.3 defines `W` from the Witt groups of schemes, and its purity
+theorem says that on smooth schemes over a perfect field of characteristic not two the result is the
+group of §6.4 for `n < 0`); Grothendieck–Witt and Witt groups
 of exact categories and second residues over Dedekind domains
 (`GeometryOfNumbersAndQuadraticArithmetic` and its Part II); Grothendieck–Witt spectra
 (`HermitianKTheoryOfPoincareCategories`); normal schemes and Nisnevich topologies
@@ -852,6 +931,8 @@ of exact categories and second residues over Dedekind domains
 - Strict `𝔸¹`-invariance of its cohomology, contractions, twists by line bundles, the Rost–Schmid
   complex, Milnor–Witt cycle modules, Chow–Witt groups, and the identification with homotopy sheaves
   of spheres.
+- The presentation of `Iⁿ(F)` by relations among `n`-fold Pfister classes alone (Arason–Elman,
+  Theorem 3.1).
 - Base change of transfers when `E ⊗_F L` is not reduced, and residues of transfers.
 
 ## Exact supplier contracts
@@ -867,16 +948,19 @@ of exact categories and second residues over Dedekind domains
 - `TauCeti/RingTheory/MilnorK/`: `TauCeti.MilnorK` with `ofUnit`, `lift`, `degree`;
   `Valuation.milnorResidue`, `Valuation.milnorSpecialization`; `ratFuncTotalResidue`,
   `bassTateEquiv`, `ratFuncInftyResidue`, `simpleTransfer`, `finsum_ratFuncTransferResidue`.
-- `TauCeti/LinearAlgebra/QuadraticForm/`: `TauCeti.WittGrothendieckRing`, `TauCeti.WittRing`,
-  `TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`,
-  `TauCeti.WittRing.ker_baseChange_quadraticExtension`, `TauCeti.WittRing.scharlauTransfer`; all with
-  `2` invertible.
+- `TauCeti/LinearAlgebra/`: orthogonal bases of symmetric bilinear forms in every characteristic
+  (`BilinearForm/Diagonalization.lean`); with `2` invertible, `TauCeti.WittGrothendieckRing`,
+  `TauCeti.WittRing`, `TauCeti.fundamentalIdeal`, `TauCeti.pfisterClass`,
+  `TauCeti.WittRing.scharlauTransfer`, `exists_orthogonal_pair_of_not_anisotropic_baseChange`.
+- `TauCeti/RepresentationTheory/Homological/ContCohomology/Corestriction/IndexTwo/CupExact.lean`:
+  `exact_cor_cup_of_index_two`.
 - `TauCeti/AlgebraicGeometry/`: `IsNormalScheme`, `IsNormalScheme.isDiscreteValuationRing_stalk`,
   étale ascent of normality, `Scheme.smallNisnevichTopology`.
 
 ### From QuadraticFormInvariantsPartII
 
-§0.4 (`W_b(F)`, `I_b(F)`), §2.11 (the Hauptsatz), §3.2 (the Milnor homomorphism), §3.5 (the Milnor
+§0.4 (`W_b(F)`, `I_b(F)`), §2.4 (transfer of bilinear forms in characteristic two), §2.11 (the
+Hauptsatz), §3.2 (the Milnor homomorphism), §3.5 (the Milnor
 conjecture for the Witt ring, characteristic not two), §3.6 (Kato's bilinear comparison,
 characteristic two).
 
@@ -887,46 +971,42 @@ independent of the tower), §10.25 (base change).
 
 ### From GeometryOfNumbersAndQuadraticArithmetic and its Part II
 
-§6.4 (`ExactGW0`, `ExactW0`); Part II §0.3 (the second residue).
+§6.4 (`ExactGW0`, `ExactW0`), §6.10 (cohomological dimension of number fields and finite fields);
+Part II §0.3 (the second residue).
 
 ### From SchemeAndStackFoundations
 
 §0.30 (normal schemes, points of codimension one), §2.12 (Nisnevich coverings).
 
-### For §4.2 only
+### From ClassicalAdicEtaleCohomology
 
-`KTheoryFiniteLocalFields` §3.0a, `ClassicalAdicEtaleCohomology` §11.2, `ArithmeticGaloisDuality`
-§R02.4.4, `ProfiniteCohomology` §§5.3, 7.2, 11.6 and Layer 12.
+§11.2 (cohomological dimension and transcendence degree of fields).
 
 ## References
 
-Every statement cited above was read at its locator in the version named here, unless this list says
-otherwise.
-
 - F. Morel, *𝔸¹-algebraic topology over a field*, Lecture Notes in Mathematics 2052, Springer (2012).
-  Read in the author's manuscript, whose chapter `k` is chapter `k + 1` of the book: Proposition 1.8
+  Cited from the author's manuscript, whose chapter `k` is chapter `k + 1` of the book: Proposition 1.8
   and Remark 1.10, pp. 24–25; §2.1, pp. 61–67; §2.2, pp. 68–76; §3.2, pp. 115–121; §4.1, pp. 134–138.
-  The numbers and pages were not compared with the printed book.
 - F. Morel, *Sur les puissances de l'idéal fondamental de l'anneau de Witt*, Comment. Math. Helv. 79
   (2004), 689–703: Théorème 2.4, §3, §4, §5.
 - F. Déglise, *Notes on Milnor–Witt K-theory*, arXiv:2305.18609v3: §§2.1–2.5, 3.2, 4.2–4.4.
 - R. Carlier, *Milnor–Witt K-theory and Witt K-theory of a field*, arXiv:2306.16985v1: Theorems 2.8 and
   2.11, Corollary 2.14, Lemmas 3.9 and 3.10, Theorem 3.12.
 - R. Elman, N. Karpenko, A. Merkurjev, *The algebraic and geometric theory of quadratic forms*, AMS
-  Colloquium Publications 56 (2008). Read in the authors' preprint of 10 December 2007, whose pages
-  may differ from the book: §§1, 2, 4, 6, 19.A, 20.A, 21.
+  Colloquium Publications 56 (2008). Cited from the authors' preprint of 10 December 2007, whose
+  pages may differ from the book: §§1–4, 6, 19.A, 20.A, 21.
 - J. K. Arason, R. Elman, *Powers of the fundamental ideal in the Witt ring*, J. Algebra 239 (2001),
-  150–160: Lemma 2.1 and §3. §4.3 above follows the idea of their §3 (halving Pfister forms in the
+  150–160: Lemma 2.1 and §3. §4.5 above follows the idea of their §3 (halving Pfister forms in the
   stable range), rearranged so that it uses neither orderings nor linkage and works in Witt K-theory
   directly.
 - J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344: Theorem 5.3,
   p. 335.
 - J. Milnor, D. Husemoller, *Symmetric bilinear forms*, Springer (1973): Lemma IV.1.2, p. 85.
 - K. Kato, *Symmetric bilinear forms, quadratic forms and Milnor K-theory in characteristic two*,
-  Invent. Math. 66 (1982), 493–510: only the statement of the main theorem, p. 494, was read; the proof
-  is the subject of `QuadraticFormInvariantsPartII` §3.6.
+  Invent. Math. 66 (1982), 493–510: the theorem on p. 494; its proof is the subject of
+  `QuadraticFormInvariantsPartII` §3.6.
 
-The proof of Layer 6 is not taken from a source; it is written out in full above.
+The proof of Layer 6 is not taken from a source; it is given above.
 
 ### Related formalizations
 
