@@ -56,6 +56,7 @@ order of work.
 | 2026-12-22 | Release `v0.9.0`, still a preview: the Ext pages (classical and over ℂ) before the tag, on Konrad's decision; new values for the exceptional groups and in the motivic unstable atlas; the labels of SPEC §13.42 and §13.43; 157 statements proved in Lean, as in `v0.8.0`; announced on `/news/` | Konrad |
 | 2026-12-23 | The votes end; one link "Report a mistake" beside "Add information" replaces them, and what the votes had stored is deleted (SPEC §14.3) | Konrad |
 | 2026-12-23 | The texts and pictures of the site and the documentation are under CC BY 4.0, like the data; the code stays under Apache 2.0 (`LICENSE-DATA.md`) | Konrad |
+| 2026-12-23 | Release `v0.10.0`, still a preview: the groups of the stems 91, 92 and 97 and ranges to stem 127, concluded here; the generators of the stems 0 to 29 and of the spheres to $S^{21}$; the tables of `cmot`, `algnov` and `oddnov`; Ext in Lean for $t\le30$; 158 statements proved in Lean; announced on `/news/` | Konrad |
 
 ## 2. Milestones
 
@@ -77,7 +78,8 @@ speed, the phone) is in `TODO.md` M10.
 
 Releases so far: `v0.1.0` (2026-12-06), `v0.2.0` (2026-12-07), `v0.3.0` (2026-12-10), `v0.4.0` (2026-12-11), `v0.5.0` (2026-12-16), `v0.6.0` (2026-12-17; a
 consolidation before larger work: new atlases, the next Lean proofs), `v0.7.0` (2026-12-18; the groups acting on spheres, exact sequences, 130 proofs in Lean), `v0.8.0` (2026-12-20; 157 proofs in Lean,
-the Lean code in five lanes and a quality round), `v0.9.0` (2026-12-22; the Ext pages, new values, 157 proofs in Lean as before).
+the Lean code in five lanes and a quality round), `v0.9.0` (2026-12-22; the Ext pages, new values, 157 proofs in Lean as before),
+`v0.10.0` (2026-12-23; the stems 91, 92 and 97, the generators, the tables of our own programs, Ext in Lean for $t\le30$).
 
 ### M12 — Submissions (the write path, SPEC §14)
 

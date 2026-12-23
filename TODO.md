@@ -10,10 +10,6 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `DEVELOPMENT_PLAN.md` §1; the full check and the Lean build; tag, push, deploy.
 - [ ] After the push also `site/deploy-app.sh`, when `service/`, `scripts/atlas/`, `scripts/leads/` or the lockfile changed (its dry run shows it).
 
-### 0.10.0, the next one (Konrad, 2026-12-23: not yet, more material first)
-
-- [ ] The entry in `web/content/news.md`: drafted 2026-12-23 (local), Konrad reads it before the tag.
-
 ## M10 — Ready to show
 
 - [ ] The logo improved by a diffusion model (Konrad), from the SVG; then redraw the raster icons from it

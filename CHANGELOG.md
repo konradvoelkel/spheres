@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables
+
+- Announced on [`/news/`](https://spheres.konradvoelkel.com/news/). 158 statements are proved in Lean (157 in `v0.9.0`).
 - The **orders** of 584 unstable 2-primary groups in the stems 33 to 50, for the spheres up to $S^{35}$, after Baer (2026): 376 exactly, the others between two powers of 2. Twelve
   more groups there have order 2 and are entered as $\mathbb{Z}/2$. The groups themselves stay open; the order stands under "Known". For this an open value can state the order
   of its $p$-primary torsion (`bounds.order`, `SPEC.md` §2.3.2). Baer's preprint is recent and its proofs, by computer, were not checked here; its pages say so.

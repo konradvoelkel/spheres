@@ -18,6 +18,18 @@ What v1.0.0 will contain, counted on this build:
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
+## v0.10.0 — 23 December 2026, a preview
+
+**Stable stems beyond 90.** The atlas has three whole groups beyond stem 90, [$\pi_{91}^s$](/classical-stable/stem/91/), [$\pi_{92}^s$](/classical-stable/stem/92/) and [$\pi_{97}^s$](/classical-stable/stem/97/), for the other stems up to 127 [a range for the order](/ext/large/#ranges) of the 2-primary part, and an upper bound for it up to stem 158. We conclude the groups and the ranges from the dataset of Lin, Wang and Xu, and the bounds from published tables and our own; no source we read states them, and nobody has refereed them. Such values now carry the mark ∴, "concluded here". A new page answers a common question: [What is the first unknown stable stem?](/first-unknown-stable-stem/)
+
+**Generators.** The pages of the [stable stems](/classical-stable/) 0 to 29 name the generators and say how they multiply. The pages of the spheres $S^2$ to $S^{21}$ name those at the prime 2 up to stem 19, after Toda ([example: $S^3$](/classical-unstable/s/3/#generators)). For 584 unstable groups in the stems 33 to 50 the order of the 2-primary part is now given, exactly or between two bounds, after a preprint by Baer whose proofs were not checked here.
+
+**Our own computations.** Three programs of the atlas, all [public](/tools/), stand behind new tables: [Ext over $\mathbb{C}$](/ext/large/) up to stem + filtration 240, the spectral sequence [modulo $\tau$](/ext/mod-tau/) with all its differentials up to stem 95, and the Adams–Novikov $E_2$ page at [the primes 3 to 23](/ext/odd/). No expert has reviewed these programs; each page says what the tables were compared with. If spectral sequences are new to you, start with [In plain words](/ext/explainer/).
+
+**Lean.** For stem + filtration up to 30, [Lean](/lean/) has checked the table of Ext, classically, over $\mathbb{C}$ and modulo $\tau$. The group $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved too.
+
+**Easier to read and to correct.** Long pages list their sections beside the text, and every work, note and map has a page of its own. Five essays tell the main subjects at length, for example [why 24](/notes/why-24/) and [Hopf fibrations](/notes/hopf-fibrations/). "Dissent" is now called [Corrections](/corrections/). The votes have ended; instead, every result and every cell has "Report a mistake", where a few words are enough. The texts and pictures are now under CC BY 4.0, like the data.
+
 ## v0.9.0 — 22 December 2026, a preview
 
 [How the groups are computed](/ext/): the atlas now shows the first step behind the stable groups at the prime 2, the $E_2$ page of the Adams spectral sequence, [classical](/ext/classical/) and [over $\mathbb{C}$](/ext/motivic-c/), with a chart, the name of nearly every class, and how large each stem can be at most. The pages of the [stable stems](/classical-stable/) up to 54 link to their classes. Differentials and extensions are still missing.
