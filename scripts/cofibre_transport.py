@@ -52,7 +52,41 @@ LEDGER_COLUMNS = [
     "rule",
     "detail",
     "classical",
+    "rests_on",
+    "open_pages",
 ]
+
+# What a verdict rests on, by the rule that reached it. `ext` is the atlas's own Ext over A_C
+# (`data/ext/motivic-c-large.csv.gz`); `algnov` is the cofibre's differentials and permanence from the
+# algebraic Novikov computation; `maps` are the two cell maps. The published charts are not an input to the
+# ledger at all -- `scripts/cofibre_published.py` is a separate program -- so no line here says `published`.
+#
+# This matters for one question in particular: `data/ext/stem-bounds-2.json` is itself built from the same
+# algnov data, so a line resting on `algnov` is **not** independent of that bound, and agreement between the
+# two is not confirmation. Where a rule inherits its reason from another class (Leibniz, multiplication by
+# tau) the dependency is reported in full rather than traced, since claiming a dependency that may not be
+# there is the safe direction for a question about independence.
+RULE_RESTS_ON = {
+    "Z": "ext",
+    "B1": "ext+algnov+maps",
+    "B1!": "ext+algnov+maps",
+    "B1*": "ext+algnov+maps",
+    "B2": "ext+algnov+maps",
+    "T0": "ext+algnov+maps",
+    "T1": "ext+algnov+maps",
+    "T1-": "ext+algnov+maps",
+    "T3": "ext+algnov+maps",
+    "L": "ext+algnov+maps",
+    "tau": "ext+algnov+maps",
+}
+
+
+def rests_on(v: Verdict) -> str:
+    """The inputs a verdict depends on; empty where nothing is concluded."""
+    if v.status == "open":
+        return ""
+    return RULE_RESTS_ON.get(v.rule, "ext+algnov+maps")
+
 
 # h_0, h_1, h_2, h_3 are permanent cycles; (stem, weight) of each.
 PERMANENT_H = {0: (0, 0), 1: (1, 1), 2: (3, 2), 3: (7, 4)}
@@ -608,6 +642,7 @@ class Verdict:
     status: str  # "dies", "survives" or "open"
     rule: str
     detail: str = ""
+    pages: str = ""  # for an open class: the pages on which a differential is still possible
 
 
 class Rules:
@@ -636,9 +671,15 @@ class Rules:
         boundary = self.co.boundary[page].get(tgt)
         if boundary is None or not len(boundary):
             return False
+        # The question is about the span of the images, not about each basis element: at (90,22,50) neither image is
+        # a boundary and their sum is. A nonzero sum is found as an image that adds nothing to the boundaries and
+        # the images before it. An image that is not known may lie anywhere, so it counts as in ker i.
+        span = Space()
+        for row in boundary.rows.values():
+            span.add(row)
         for e in self.ext.basis.get(tgt, ()):
             img = self.i_of(e)
-            if img is not None and img[1] and img[1] in boundary:
+            if img is None or not span.add(img[1]):
                 return True
         return False
 
@@ -722,6 +763,9 @@ class Rules:
         return Verdict("open", "-", "")
 
 
+TOP_CELL_TALLY: dict[str, int] = {}
+
+
 def transport(
     ext: Ext, co: Cofibre, maps: Maps, max_stem: int
 ) -> dict[Elt, Verdict]:
@@ -735,9 +779,51 @@ def transport(
             out[e] = rules.verdict(e, deg)
 
     apply_top_cell(ext, co, maps, out, max_stem)
+    # T1 and T3 run after T0, and touch only what is still open at "B2-" or "-": T0's conclusions are the
+    # same rule with a stronger hypothesis, so there is nothing for them to overturn.
+    TOP_CELL_TALLY.update(
+        apply_top_cell_at_target(ext, co, maps, out, max_stem)
+    )
     apply_leibniz(ext, out, max_stem)
     apply_tau(ext, out)
+    record_open_pages(rules, ext, out, max_stem)
     return out
+
+
+def record_open_pages(
+    rules: Rules, ext: Ext, out: dict[Elt, Verdict], max_stem: int
+) -> None:
+    """For each open class, the pages on which a differential is still possible.
+
+    Listing every nonzero bidegree a d_r could reach says almost nothing -- in stem 91 that is two dozen
+    filtrations for most classes. What is wanted is the pages that survive the rules already applied: the
+    target must lie in ker i, and rule T1- has already ruled out every page below the one it names.
+    """
+    for deg, elts in ext.basis.items():
+        n, f, w = deg
+        if not 1 <= n <= max_stem:
+            continue
+        limit = max(n + 2, rules.co.top_page + 2)
+        for e in elts:
+            v = out.get(e)
+            if v is None or v.status != "open":
+                continue
+            low = 2
+            if v.rule == "T1-":
+                found = re.search(r"r < (\d+)", v.detail)
+                if found:
+                    low = int(found.group(1))
+            pages = [
+                q
+                for q in range(low, limit)
+                if rules.target_in_ker_i((n - 1, f + q, w), q)
+            ]
+            if pages != list(range(low, limit)):
+                out[e] = Verdict(
+                    v.status, v.rule, v.detail, ",".join(map(str, pages))
+                )
+            else:
+                out[e] = Verdict(v.status, v.rule, v.detail, "all")
 
 
 def differential_on(co: Cofibre, deg: Trideg, v: int, page: int) -> int | None:
@@ -904,6 +990,299 @@ def apply_top_cell(
                 )
 
 
+def cofibre_names(co: Cofibre) -> dict[Trideg, list[str]]:
+    """Per tridegree, the cofibre's class names in index order.
+
+    `co.basis` holds short labels, while `maps.top` is keyed by the full `n.f.i.w` name, so the names have to
+    come from `co.index`. Reading `co.basis` here instead silently matches nothing, which is how the first
+    version of this rule fired on no class at all.
+    """
+    out: dict[Trideg, list[str]] = defaultdict(list)
+    place: dict[Trideg, dict[int, str]] = defaultdict(dict)
+    for name, (cdeg, idx) in co.index.items():
+        place[cdeg][idx] = name
+    for cdeg, by_idx in place.items():
+        if set(by_idx) == set(range(len(by_idx))):
+            out[cdeg] = [by_idx[i] for i in range(len(by_idx))]
+    return out
+
+
+def delta_columns(
+    names_at: dict[Trideg, list[str]], maps: Maps, cdeg: Trideg
+) -> tuple[Trideg, list[int]] | None:
+    """The top cell at `cdeg` as a matrix over F2: one column per basis class of the cofibre there.
+
+    None when any column is unknown: a map with a missing column cannot be solved, and guessing the column
+    zero would be reading an absence as a mathematical zero -- the mistake this file exists to avoid.
+    """
+    names = names_at.get(cdeg)
+    if not names:
+        return None
+    sdeg: Trideg | None = None
+    cols: list[int] = []
+    for name in names:
+        got = maps.top.get(name)
+        if got is None:
+            return None
+        d, v = got
+        if sdeg is None:
+            sdeg = d
+        elif d != sdeg:
+            return None  # delta is degree-preserving; a split here means the table is not what we think
+        cols.append(v)
+    return (sdeg, cols) if sdeg is not None else None
+
+
+def solve_f2(
+    cols: list[int], want: int, cap: int = 1 << 12
+) -> list[int] | None:
+    """Every z with the sum of the chosen columns equal to `want`, as bitmasks over the columns.
+
+    The solutions are a coset of the kernel, and the kernel is what makes the rule strong: delta(d_r z) does
+    not depend on the lift, but the first page on which z supports a differential does, so the rule must take
+    the best lift and not the first. None if there are more than `cap` of them, so a wide degree cannot stall
+    the run; the empty list if `want` is not in the image, which simply means x does not lift.
+    """
+    piv: dict[
+        int, tuple[int, int]
+    ] = {}  # leading bit -> (reduced column, the z producing it)
+    kernel: list[int] = []
+    for j, c in enumerate(cols):
+        v, z = c, 1 << j
+        while v and v.bit_length() - 1 in piv:
+            pv, pz = piv[v.bit_length() - 1]
+            v ^= pv
+            z ^= pz
+        if v:
+            piv[v.bit_length() - 1] = (v, z)
+        else:
+            kernel.append(
+                z
+            )  # these columns sum to zero: a lift may be changed by it
+    v, base = want, 0
+    while v and v.bit_length() - 1 in piv:
+        pv, pz = piv[v.bit_length() - 1]
+        v ^= pv
+        base ^= pz
+    if v:
+        return []
+    if len(kernel) > 12:
+        return None
+    out = [base]
+    for k in kernel:
+        out += [z ^ k for z in out]
+        if len(out) > cap:
+            return None
+    return out
+
+
+def delta_of_vector(
+    names_at: dict[Trideg, list[str]], maps: Maps, cdeg: Trideg, v: int
+) -> tuple[Trideg, int] | None:
+    """delta of one vector of the cofibre, needing only the names in its own support.
+
+    The full matrix is needed to solve for lifts, but not to push a target forward: requiring every column of
+    the target degree to be known threw away 414 of 420 cases for no mathematical reason.
+    """
+    names = names_at.get(cdeg)
+    if not names:
+        return None
+    sdeg: Trideg | None = None
+    acc = 0
+    for j in bits(v):
+        if j >= len(names):
+            return None
+        got = maps.top.get(names[j])
+        if got is None:
+            return None
+        d, image = got
+        if sdeg is None:
+            sdeg = d
+        elif d != sdeg:
+            return None
+        acc ^= image
+    return None if sdeg is None else (sdeg, acc)
+
+
+def no_earlier_boundary(ext: Ext, tgt: Trideg, page: int) -> bool:
+    """Can nothing hit `tgt` before page `page`? Only then is a class of Ext still nonzero on E_page.
+
+    T3 names d_R(x) as delta(d_R z), but that element is a statement about E_R of the sphere, not about Ext:
+    if something already hit it, it is zero there and the conclusion is false, not merely unproved. This is
+    the conservative test the plan owner asked for -- where it fails the class is left open.
+    """
+    n, f, w = tgt
+    return all(not ext.nonzero((n + 1, f - q, w)) for q in range(2, page))
+
+
+def apply_top_cell_at_target(
+    ext: Ext,
+    co: Cofibre,
+    maps: Maps,
+    out: dict[Elt, Verdict],
+    max_stem: int,
+) -> dict[str, int]:
+    """Rules T1 and T3: the top cell at the target, through lifts that need not be permanent.
+
+    `private/top-cell-at-target-2026-12-22/STATEMENT.md` has the statement and the proof. In short: delta is a
+    map of spectral sequences (Ravenel 2.3.4(b)), so for x = delta(z) and R the first page on which z supports
+    a differential, d_r(x) = 0 for every r < R (T1) and d_R(x) = delta(d_R z) (T3). The lift is quantified
+    over, not chosen: delta(d_r z) does not depend on it but R does.
+    """
+    tally = {"survives": 0, "dies": 0, "narrowed": 0, "confirmed": 0}
+    names_at = cofibre_names(co)
+    by_sdeg: dict[Trideg, list[Trideg]] = defaultdict(list)
+    for cdeg in names_at:
+        got = delta_columns(names_at, maps, cdeg)
+        if got is not None:
+            by_sdeg[got[0]].append(cdeg)
+    for deg, cdegs in by_sdeg.items():
+        if not 1 <= deg[0] <= max_stem:
+            continue
+        for i, e in enumerate(ext.basis.get(deg, ())):
+            old = out.get(e)
+            if old is None:
+                continue
+            open_here = old.status == "open" and old.rule in ("B2-", "-")
+            # A class the bottom cell has already decided is not skipped: the top cell is a second and
+            # independent route to the same differential, so it is checked against the first rather than
+            # thrown away. A disagreement is a contradiction to report, not something the order of the rules
+            # should hide.
+            if not open_here and old.status not in ("dies", "survives"):
+                continue
+            verdict = _decide_by_lift(
+                ext, co, maps, names_at, cdegs, deg, 1 << i
+            )
+            if verdict is None:
+                continue
+            if not open_here:
+                clash = _cross_check(old, verdict)
+                if clash is not None:
+                    out[e] = clash
+                elif verdict.status == "dies":
+                    tally["confirmed"] += 1
+                continue
+            if verdict.status == "survives":
+                tally["survives"] += 1
+            elif verdict.status == "dies":
+                tally["dies"] += 1
+            else:
+                tally["narrowed"] += 1
+            out[e] = verdict
+    return tally
+
+
+def _cross_check(old: Verdict, new: Verdict) -> Verdict | None:
+    """The top cell against a verdict the bottom cell already reached, where both commit themselves."""
+    if new.status == "dies" and old.status == "survives":
+        return Verdict(
+            "contradiction",
+            "T3/B2",
+            f"the top cell forces {new.detail}, the bottom cell calls it permanent: {old.rule}",
+        )
+    if new.status == "survives" and old.status == "dies":
+        return Verdict(
+            "contradiction",
+            "T1/B1",
+            f"the top cell lifts it to a permanent cycle, the bottom cell kills it: {old.detail}",
+        )
+    if (
+        new.status == "dies"
+        and old.status == "dies"
+        and new.detail
+        and old.detail
+    ):
+        a = new.detail.split(", the top cell")[0]
+        if (
+            a.startswith("d_")
+            and old.detail.startswith("d_")
+            and a != old.detail
+        ):
+            return Verdict(
+                "contradiction",
+                "T3/B1!",
+                f"the two cells name different differentials: {a} against {old.detail}",
+            )
+    return None
+
+
+def _decide_by_lift(
+    ext: Ext,
+    co: Cofibre,
+    maps: Maps,
+    names_at: dict[Trideg, list[str]],
+    cdegs: list[Trideg],
+    deg: Trideg,
+    x: int,
+) -> Verdict | None:
+    """The verdict for one class of Ext(S) from its lifts along the top cell, or None if nothing follows."""
+    n, f, w = deg
+    best: tuple[int, Trideg, int] | None = (
+        None  # (page, cofibre degree, the lift reaching it)
+    )
+    for cdeg in cdegs:
+        if cdeg not in co.proved:
+            continue  # permanence and its absence must both be proved, never read off a missing row
+        got = delta_columns(names_at, maps, cdeg)
+        if got is None:
+            continue
+        lifts = solve_f2(got[1], x)
+        if lifts is None:
+            continue
+        for z in lifts:
+            if not z:
+                continue
+            if proved_permanent(co, cdeg, z):
+                return Verdict(
+                    "survives",
+                    "T1",
+                    "the top cell lifts it to a proved permanent cycle of the cofibre",
+                )
+            found = source_page(co, cdeg, z)
+            if found is None:
+                continue
+            if best is None or found[0] > best[0]:
+                best = (found[0], cdeg, z)
+    if best is None:
+        return None
+    page, cdeg, z = best
+    found = source_page(co, cdeg, z)
+    assert found is not None
+    ctgt_deg = (cdeg[0] - 1, cdeg[1] + page, cdeg[2])
+    pushed = delta_of_vector(names_at, maps, ctgt_deg, found[1])
+    tgt = (n - 1, f + page, w)
+    if pushed is not None and pushed[0] == tgt:
+        image = pushed[1]
+        if image == 0:
+            # delta kills the target, so d_page(x) = 0 as well: the vanishing reaches one page further.
+            return _narrowed(ext, co, deg, page + 1)
+        if no_earlier_boundary(ext, tgt, page):
+            return Verdict(
+                "dies",
+                "T3",
+                f"d_{page}(x) = {describe(ext, tgt, image)}, "
+                f"the top cell of a d_{page} of the cofibre",
+            )
+    return _narrowed(ext, co, deg, page)
+
+
+def _narrowed(ext: Ext, co: Cofibre, deg: Trideg, below: int) -> Verdict | None:
+    """d_r(x) = 0 for every r < `below`; a survival follows if nothing above can be a target either."""
+    n, f, w = deg
+    limit = max(n + 2, co.top_page + 2)
+    if all(not ext.nonzero((n - 1, f + q, w)) for q in range(below, limit)):
+        return Verdict(
+            "survives",
+            "T1",
+            f"the top cell kills every d_r with r < {below}, and no later target is nonzero",
+        )
+    return Verdict(
+        "open",
+        "T1-",
+        f"the top cell kills every d_r with r < {below}; later pages are open",
+    )
+
+
 def apply_leibniz(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> None:
     """Rule L, from d_r(h_i x) = h_i d_r(x) with h_0 to h_3 permanent cycles.
 
@@ -1007,6 +1386,9 @@ def main() -> None:
     summary = {
         "verdicts": dict(counts),
         "by_rule": dict(sorted(by_rule.items())),
+        # T3's "confirmed" is the number of deaths the top cell reaches that the bottom cell had already
+        # named, with the same target: an independent check, not an addition to the ledger.
+        "top_cell_at_target": dict(TOP_CELL_TALLY),
         "per_stem": {
             str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
         },
@@ -1043,6 +1425,8 @@ def main() -> None:
                         v.rule,
                         v.detail,
                         classical_verdict(ext, g, j, v),
+                        rests_on(v),
+                        v.pages,
                     ]
                 )
         (args.out / "summary.json").write_text(
