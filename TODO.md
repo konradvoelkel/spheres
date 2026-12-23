@@ -246,6 +246,9 @@ the atlas, not an item here.
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
   odd primes, and at 2 from stem 20 on (Mimura and Toda 1963, Mimura 1965; check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
+- [ ] Minami, arXiv 2408.02682, Theorem 2 (p. 2) seems to give $\mathbb{Z}/240$ in stem 15, where the atlas has $\mathbb{Z}/480$ (the image of J there; the whole
+  group is $\mathbb{Z}/480\oplus\mathbb{Z}/2$). Seen in passing on 2026-12-23, not followed up: read what the theorem claims (a group, or the order of one element), then either a
+  Corrections entry or nothing.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
