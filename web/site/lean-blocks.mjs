@@ -59,22 +59,27 @@ const proofNote = (s) => {
 // The Lean source on GitHub, once the repository is public (PUBLIC_REPO): the file at the commit this site was built
 // from, at the declaration's line (found here in the file, or given, as for companions); "" while it is private.
 const LEAN_LINES = new Map();
-function declLine(file, decl) {
+const DECLARES =
+  /^\s*(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque) ([^\s(){}[\]:⦃⦄]+)/;
+/** The names a file declares, each with the line of its first declaration. Read once: a search per statement took a sixth of the build. */
+function declared(file) {
   if (!LEAN_LINES.has(file)) {
     const p = join(ROOT, file);
-    LEAN_LINES.set(file, existsSync(p) ? readFileSync(p, "utf8").split("\n") : []);
+    const at = new Map();
+    for (const [i, l] of (existsSync(p) ? readFileSync(p, "utf8").split("\n") : []).entries()) {
+      const name = l.match(DECLARES)?.[1];
+      if (name && !at.has(name)) at.set(name, i + 1);
+    }
+    LEAN_LINES.set(file, at);
   }
+  return LEAN_LINES.get(file);
+}
+function declLine(file, decl) {
   // the name as declared: the full name less the namespaces it sits in (Tables.lean declares `table.k20`), longest first
   const parts = decl.split(".");
   for (let j = 1; j < parts.length; j++) {
-    const plain = parts.slice(j).join(".");
-    const name = plain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(
-      "^\\s*(?:@\\[[^\\]]*\\]\\s*)?(?:private |protected |noncomputable " +
-        `)*(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque) ${name}(?![\\w'.])`,
-    );
-    const i = LEAN_LINES.get(file).findIndex((l) => l.includes(plain) && re.test(l));
-    if (i >= 0) return i + 1;
+    const line = declared(file).get(parts.slice(j).join("."));
+    if (line) return line;
   }
   return null;
 }

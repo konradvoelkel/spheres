@@ -1,6 +1,6 @@
 # Faster checks: from 20 minutes to 2
 
-**Status (2026-12-23): steps 1 to 5 of §6 are built (Konrad: "we should really implement the findings"); the new CI has not run on GitHub yet.** What is
+**Status (2026-12-23): steps 1 to 5 of §6 are built (Konrad: "we should really implement the findings"); merged on 2026-12-23; a push without Lean changes takes about 2½ minutes on GitHub (§10).** What is
 built and what differs from the plan is §9; the sections before it are the analysis as it was written, before the change. Measured from the logs of the last six
 green runs on `main` (22 and 23 December 2026) and with prototypes on a 16-core desktop. "Runner" is GitHub's `ubuntu-24.04` (4 cores).
 Local times are on 4 pinned cores unless said otherwise, on a machine other sessions were using, mostly one or two runs each. No CI run
@@ -178,7 +178,7 @@ Different from the plan:
 
 - The skip of A is inside the job and not a job-level `if`: the job starts, computes the key, finds the mark and stops. That is one job less, and the check `lean` always reports.
 - Pushes to `main` no longer wait for each other. Of the 30 minutes of the merge of 2026-12-23, 12 were spent waiting for the run before it.
-- The second site build stays in its browser test; that part is the slowest of the three.
+- The second site build stayed in its browser test at first; that part was the slowest of the three (moved, §10).
 - H (keep the bundle) is not built: worth it only if data pushes stay above 2 minutes.
 
 **Fewer tests (Konrad, 2026-12-23).** Of 348 core-seconds of pytest ten tests took 200, and 851 of the 1,229 cases 7 together, so the number is not what costs.
@@ -186,3 +186,27 @@ The two slowest, the publisher and the weekly leads run end to end, now use the 
 Two are gone: the levels against `HEAD`, which accepted either result, and the canonical format, which the site build checks.
 
 Not built: J (light hook, with `site/deploy.sh` asking CI), after a week of fast, green CI.
+
+## 10. Measured on GitHub, and the second round (2026-12-23)
+
+Three runs with the Lean job aside or skipped: 2 min 20 s, 2 min 34 s and 2 min 27 s, start to end. The Lean job took 10 s when it skipped, and 17 minutes for the first build,
+which left the mark and the cache. A build from that cache and the nightly run are not measured yet.
+
+| Job | Time |
+|---|---|
+| `checks` | 24 to 37 s |
+| `tests`, 2 parts | 52 to 95 s |
+| `site` | 68 to 77 s: bundle 35, pages 20, setup and upload the rest |
+| `browser`, 3 parts | 30 to 49 s, and 59 to 75 s for the part that built a second site |
+
+The run is as long as `site` and the slowest `browser` part. On the first push to `main` that part failed: four tests ran out of Playwright's 5 seconds. The limit is 15 now.
+
+Second round, not yet run on GitHub:
+
+- **The second site is built beside the first** (`E2E_NO_REPO=1`, `site/build.sh`): both together took 72 s here on 4 cores, one alone with the old code 69. Expected on GitHub: about 25 s less.
+- **The Lean line numbers come from one pass over each file** instead of a search per statement, and **the garbage collector is off** while the bundle is built (8 to 10 % less
+  CPU time). `dist/` is byte for byte the same.
+- `checks`: mypy keeps its cache between runs, and `check_levels.py` reads with libyaml (12 s to 0.4 here). Nobody waits for this job; it only does less.
+
+Tried or counted and left: one process per atlas (slower), the bundle kept between runs (only 4 of 23 pushes change nothing it is made from), browser jobs that start early and wait
+for the site (10 to 15 s, fragile). `test_atlas_validates_strict` (36 s on the runner) repeats what the site build validates, but with the contracts on; it matters once `site` and `browser` take less than `tests`.

@@ -16,7 +16,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from ruamel.yaml import YAML
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from atlas.loader import parse_plain
 
 ORDER = {"unverified": 0, "citation_checked": 1}
 
@@ -54,7 +56,7 @@ def risen(base: Any, head: Any) -> list[str]:
 
 
 def load(text: str) -> Any:
-    return YAML(typ="safe", pure=True).load(text)
+    return parse_plain(text)
 
 
 def main(argv: list[str] | None = None) -> int:

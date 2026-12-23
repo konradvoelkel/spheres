@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import copy
 import functools
+import gc
 import json
 import re
 import subprocess
@@ -1180,4 +1181,6 @@ if __name__ == "__main__":
     # A fifth of the time. The tests check the contracts on the same data, and the validator, in a process of its own,
     # keeps them (SPEC §15.4).
     deal.disable()
+    # A tenth of the time: the atlas is built once and kept to the end, so there is next to nothing to collect (4 MB of 470).
+    gc.disable()
     sys.exit(main())
