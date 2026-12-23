@@ -686,7 +686,7 @@ test("titles and descriptions: the value first, the searched words, no echo of t
     expect(h1Of(html), a).toBe(metaOf(html).title.replace(/ · Atlas of Spheres$/, ""));
   }
   const hopf = metaOf(await (await request.get("/techniques/hopf_fiber_sequences/")).text()).description;
-  expect(hopf).toContain("η: 𝔸²∖0→ℙ¹ is a 𝔾ₘ-torsor");
+  expect(hopf).toContain("The Hopf bundle S¹→S³→S² gives πᵢ(S³)≅πᵢ(S²) for i≥3");
   for (const t of readdirSync("dist/techniques").filter((d) => !d.includes("."))) {
     const { title, description } = metaOf(readFileSync(`dist/techniques/${t}/index.html`, "utf8"));
     expect(description, t).toMatch(/[.)]$/);

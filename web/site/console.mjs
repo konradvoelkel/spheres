@@ -274,13 +274,16 @@ export const MAP_RANK = (id) =>
 // A guess never contradicts what the atlas knows of the same group: web/lib/guess.mjs, which also says what counts as known.
 const primeAtBase = (b) => (bases[b]?.localization?.kind === "completion" ? bases[b].localization.at : null);
 
-// The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques)
+// The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques); an open
+// value uses none, as in the grid (grid-core.js techClass)
 export const ATLAS_TECHS = new Map(
   B.atlases.map((a) => [
     a.id,
     new Set(
       a.pages.flatMap((pg) =>
-        pg.cells.flatMap((c) => (c.cands || []).flatMap((x) => (x.techniques || []).map((t) => t.id))),
+        pg.cells.flatMap((c) => (c.cands || [])
+          .filter((x) => x.status !== "open_unknown")
+          .flatMap((x) => (x.techniques || []).map((t) => t.id))),
       ),
     ),
   ]),

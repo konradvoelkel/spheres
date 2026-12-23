@@ -30,6 +30,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   $\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4$ in $\pi_{7,4}$ over $\mathbb{R}$.
 - The grid's buttons stand under it and cover no cell, the sphere picker lies above the grid's column numbers, and an address of a cell that does not exist says so.
 - The atlas speaks of itself as "we", like a research paper (`SPEC.md` §13.48).
+- [Techniques](https://spheres.konradvoelkel.com/techniques/): 20 of the 33 pages have a worked example with its sources. New pages: the Freudenthal suspension theorem, Serre's
+  method, Toda brackets, the cofibre of $\tau$; the page on Hopf fibrations covers the classical ones. The tables from Toda to stem 33 name their method, so highlighting the EHP
+  sequence or Toda brackets marks the values they gave; before, it marked only open cells. An open cell is no longer highlighted, "Highlight in the atlas" always opens a view with
+  highlighted cells, and a technique's page lists the map rules and exact sequences that rest on it.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), its bound for stem 126 (now $2^{10}$ from the dataset of Lin, Wang

@@ -39,8 +39,12 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
   rephrased, and into the pattern of `tests/test_public_notes.py`.
-- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the
-  classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
+- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the classical Hurewicz theorem, an
+  overview of the spectral sequences; links between techniques.
+- [ ] Techniques without a worked example (13 of 33): $\mathbb{A}^1$-connectivity, Hurewicz and coverings, symplectic sequences, $\mathbb{P}^1$-Freudenthal, the motivic
+  EHP and J, strictly invariant sheaves, equivariant Freudenthal, bo-resolution, the Adams conjecture, chromatic, Goodwillie. Each needs a source read at a locator.
+- [ ] Toda's tables of odd-primary stems (`toda_1966_*`, `toda_1968_*`) carry no technique: the method rests on Part I of the series, not read.
+  Mimura 1965 is labelled from Oda's description of it (1979, p. 49), not from the paper.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
 - [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
@@ -254,8 +258,7 @@ Finding one's way:
   per atlas since 2026-12-07).
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
-- [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
-  cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
+- [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS). Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 
 Citing and data (LMFDB, Belmans):
 - [ ] Copy and print: CSV/LaTeX of a grid, table pages in Toda's n×k layout (copied formulas paste as TeX since

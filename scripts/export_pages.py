@@ -76,14 +76,16 @@ def _technique_users(
 ) -> dict[str, list[dict[str, Any]]]:
     """Technique id -> the items that use it, with the role it has there."""
     users: dict[str, list[dict[str, Any]]] = {}
-    for coll in ("entries", "families", "tables", "rules"):
+    kinds = ITEM_KIND | {"map_rules": "map_rule", "sequences": "sequence"}
+    for coll, kind in kinds.items():
         for it in plain.get(coll, []):
             for t in it.get("techniques", []):
                 users.setdefault(t["id"], []).append(
                     {
                         "id": it["id"],
-                        "kind": ITEM_KIND[coll],
-                        "atlas": it["atlas"],
+                        "kind": kind,
+                        # a map rule and a sequence join atlases and have none of their own
+                        **({"atlas": it["atlas"]} if "atlas" in it else {}),
                         "role": t["role"],
                     }
                 )

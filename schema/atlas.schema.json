@@ -814,6 +814,31 @@
               "$ref": "#/$defs/verification"
             }
           }
+        },
+        "example": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "citations",
+            "verification"
+          ],
+          "description": "A small worked example of the technique, written from the cited sources like the summary. At most 120 words (E046).",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/citation"
+              }
+            },
+            "verification": {
+              "$ref": "#/$defs/verification"
+            }
+          }
         }
       }
     },

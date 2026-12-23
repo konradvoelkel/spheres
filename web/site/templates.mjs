@@ -11,6 +11,8 @@ for (const [kind, coll] of [
   ["family", families],
   ["rule", rules],
   ["table", tables],
+  ["map rule", mapRules],
+  ["exact sequence", sequences],
 ]) {
   for (const it of Object.values(coll)) {
     allItems[it.id] = {
@@ -22,10 +24,6 @@ for (const [kind, coll] of [
     };
   }
 }
-for (const r of Object.values(mapRules))
-  allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
-for (const q of Object.values(sequences))
-  allItems[q.id] = { kind: "exact sequence", title: titlePlain(q), url: itemUrl(q.id), tp: [], tc: [] };
 // The drawer links a value to its item's Lean section (M10): ln is the number of Lean statements of the item.
 // lu: the page with the statements where it is not the item's own (a table's Lean page), for the drawer's links to them.
 for (const [id, it] of Object.entries(allItems)) {
