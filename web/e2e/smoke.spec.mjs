@@ -925,13 +925,24 @@ const LIVE = !!process.env.SMOKE_BASE_URL;
 const NO_AUDIT = !LIVE && !existsSync("dist/lean-audit.json");
 const NO_AUDIT_WHY = "no Lean audit in this build (build/lean-audit.json comes from the Lean build)";
 
-test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a resolved one has none", async ({
+test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a settled one a link to object", async ({
   page,
   baseURL,
 }) => {
   const w = watch(page, baseURL);
   await page.goto("/dissent/");
-  await expect(page.locator("#dissent-resolved ~ details.row a.button", { hasText: "Resolve this" })).toHaveCount(0);
+  await expect(page.locator("#dissent-papers ~ details.row a.button", { hasText: "Resolve this" })).toHaveCount(0);
+  const settled = page.locator("#dissent-papers ~ details.row");
+  await expect(settled.locator("a", { hasText: "Is this wrong? Tell us" })).toHaveCount(await settled.count());
+  // the table by paper: four cells a line, and who says so
+  const lines = page.locator("details.row.corr");
+  expect(await lines.count()).toBeGreaterThan(50);
+  await expect(lines.locator("> summary > span")).toHaveCount(4 * (await lines.count()));
+  await expect(lines.locator("> summary .badge")).toHaveCount(await lines.count());
+  // the atlas's own corrections come first
+  await expect(page.locator("main h2").first()).toHaveText("Corrections to the atlas");
+  // no TeX left raw, in the locators of the sources either
+  expect(await page.locator("main").evaluate((m) => m.innerText.includes("$"))).toBe(false);
   // the entries open today have the button; with none open (since 2026-12-22) the page says so
   const open = await page.locator("#dissent-open").count();
   const buttons = page.locator("a.button", { hasText: "Resolve this" });

@@ -13,8 +13,9 @@ details.grid-legend > summary {
   padding-left: 0.8rem;
   margin: 1rem 0;
 }
-/* Errata (SPEC §13.14): open in the colour of open cells, resolved in the brand colour. */
-.badge.e-open {
+/* Errata (SPEC §13.14): open, or settled by the atlas's argument alone, in the colour of open cells; else the brand colour. */
+.badge.e-open,
+.badge.e-resolved.e-by-atlas {
   color: var(--open);
 }
 .badge.e-resolved {

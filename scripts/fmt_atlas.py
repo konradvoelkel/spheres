@@ -119,6 +119,7 @@ ORDERS = {
         "kind",
         "title",
         "statement",
+        "correction",
         "sources",
         "about",
         "resolution",

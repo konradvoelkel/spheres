@@ -38,6 +38,7 @@ def erratum(**kw: Any) -> dict[str, Any]:
         "about": [{"atlas": "cls", "source": {"k": 2}}],
         "resolution": {
             "state": "resolved",
+            "basis": "source",
             "text": "The theorem and its proof settle it.",
             "by": [{"ref": "Ref1", "locator": "Thm 1"}],
         },
@@ -97,6 +98,7 @@ LONG = "“" + " ".join(["word"] * 16) + "”"
             {
                 "resolution": {
                     "state": "resolved",
+                    "basis": "other",
                     "text": "t",
                     "by": [{"ref": "Nobody1999", "locator": "p. 1"}],
                 }
@@ -149,11 +151,37 @@ def test_bad_erratum(
             "sources": [{"ref": "Ref1", "locator": "p. 1", "says": "x"}],
         },
         # resolved: named what settles it
-        {"resolution": {"state": "resolved", "text": "settled"}},
+        {
+            "resolution": {
+                "state": "resolved",
+                "basis": "other",
+                "text": "settled",
+            }
+        },
+        # ... and on whose word it is settled
+        {
+            "resolution": {
+                "state": "resolved",
+                "text": "t",
+                "by": [{"ref": "Ref1", "locator": "Thm 1"}],
+            }
+        },
+        # an open one is not settled on anybody's word
+        {"resolution": {"state": "open", "basis": "atlas", "text": "t"}},
+        # the paper to correct is one of the sources
+        {
+            "correction": {
+                "ref": "Ref2",
+                "place": "Table, p. 9",
+                "printed": "Z/4",
+                "correct": "Z/2",
+            }
+        },
         # a misprint is settled by the source's own text
         {
             "resolution": {
                 "state": "resolved",
+                "basis": "other",
                 "text": "t",
                 "by": [{"ref": "Ref2", "locator": "Thm 9"}],
             },
@@ -201,6 +229,20 @@ def test_didnt_understand(validate_codes: ValidateCodes) -> None:
     # settled later: then it names what settles it, like every erratum
     d["errata"][0]["resolution"] = {"state": "resolved", "text": "Settled."}
     assert "E048" in validate_codes(d)
+
+
+def test_correction_is_a_line_of_the_table(
+    validate_codes: ValidateCodes,
+) -> None:
+    line = {
+        "ref": "Ref1",
+        "place": "Table, p. 9",
+        "printed": "$\\mathbb{Z}/4$",
+        "correct": "$\\mathbb{Z}/2$",
+    }
+    assert validate_codes(with_erratum(correction=line)) == []
+    del line["correct"]
+    assert "E001" in validate_codes(with_erratum(correction=line))
 
 
 def test_domain_carries_errata() -> None:

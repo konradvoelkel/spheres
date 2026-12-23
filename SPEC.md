@@ -1953,14 +1953,20 @@ Konrad: "Maybe we should record a site 'mistakes in the literature' where we tak
 mistakes or disagreements where it is yet unclear who is right." Implemented as top-level `errata`, modelled on the
 notes (§13.7):
 
-- **Item** `{id, kind, title, statement, sources, about?, resolution, atlas_choice, verification, added}`.
+- **Item** `{id, kind, title, statement, correction?, sources, about?, resolution, atlas_choice, verification, added}`.
   `kind` is `misprint` (an obvious typo; the source's own text, or its authors, settle it), `error` (a wrong statement, with the reason it
-  is wrong), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
+  is wrong), `gap` (a step of a proof that fails; the theorem stands, or was not examined again), `superseded` (a computed value that later
+  work corrected), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
   locator) or `unclear` (shown as "Didn't understand", below). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
   cells as in notes (`{atlas, source, target?}`; without `target`, every target). `statement` (Markdown with TeX) says
   what is wrong or in dispute; `atlas_choice` what the atlas enters and why.
-- **States**: `resolution: {state, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
-  right (or what was meant); `resolved`: it is settled, and `by` names what settles it.
+- **The line to correct** (Konrad, 2026-12-23): `correction: {ref, place, printed, correct}` says what to change in one's copy of the paper; `ref` is
+  one of the `sources`. Absent where there is no such pair: gaps in proofs, questions, open entries. The title says it too: "paper, place: X should be Y".
+- **States**: `resolution: {state, basis?, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
+  right (or what was meant); `resolved`: it is settled, `by` names what settles it, and `basis` says on whose word: `authors` (a later text by
+  the authors or some of them), `other` (another source), `source` (the paper itself: another line of it contradicts the slip) or `atlas` (the
+  atlas's own argument, which no source read states). The page and the drawer show the basis in place of "resolved". One entry of
+  that last kind stays `open`, under the name of the author whose table it disputes: `gi_bi_two_extension_stem_15_coweight_7` (Mahowald 1967).
 - **Didn't understand** (Konrad, 2026-12-07: what needs a real expert is recorded "completely in the atlas", under
   Dissent, in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
   its locator on the page (not a garbled text layer: that is read on the page image first): a probable misprint whose
@@ -1972,8 +1978,9 @@ notes (§13.7):
   a resolved "didn't understand"), `misprint`, `error`, `citation` or `disagreement`, its `statement` says what is wrong
   rather than asking, and its verification note keeps when it was `unclear`. These are the
   questions the literature campaign used to leave for Konrad (`needs_konrad`); a verifier records them here instead.
-- **Scope**: mistakes in the literature, and passages of it not understood, only. A transcription error of the atlas itself is corrected in the item and in
-  `docs/VERIFICATION.md`, not recorded here. A web table that is not literature gets an erratum only with a reference
+- **Scope**: the collection holds mistakes in the literature, and passages of it not understood, only. A mistake of the atlas itself is corrected in the item and in
+  `docs/VERIFICATION.md`; if a public value or rule changed, the same commit adds a line to `web/content/corrections.md` (what, was, is, since and why),
+  which stands first on `/dissent/` (Konrad, 2026-12-23). A web table that is not literature gets an erratum only with a reference
   record of its own.
 - **Verification** as for results: `citation_checked` only when both sides were read at their locators (logged in
   `docs/VERIFICATION.md`); a step the atlas draws itself is said in the verification note. Nothing here belittles the
@@ -1981,12 +1988,13 @@ notes (§13.7):
 - **Validator**: E014 (references in `sources` and `by`), E023/E025/E030/E032 (cells of `about`: known atlas, its
   index names, valid, inside the display window), E045, E046 (quotations of at most 15 words in `says`, `statement`,
   `resolution.text`, `atlas_choice`), E020 (ids shared with items and notes), and **E048**: a disagreement with fewer
-  than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
+  than two sources, a resolved erratum without `by` or `basis`, an open one with `basis`, a `correction` of a paper that is not among the `sources`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
   the sources).
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
-- **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): open errata first, then resolved ones,
-  each grouped by kind (disagreements, didn't understand, errors, misprints, wrong citations), with the sources and their locators linked to
-  `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
+- **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): since 2026-12-23 four
+  sections: the atlas's own corrections; the open entries; the corrections as a table by paper (paper and place, printed, should be, how we
+  know), each line opening to its argument; the settled entries without such a line. An entry has its sources with their locators linked to
+  `/refs/`, the cells it is about, the resolution, the atlas's choice, and a link to the form by which an author can object. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
 
 ### 13.15 Coefficients view (Konrad, 2026-12-04; implemented the same day)
@@ -3222,7 +3230,7 @@ W087: the history of a problem not in the order of time (§13.13).
 W092: mathematics outside `$…$` in a title (UX review 2026-12-07).
 E094: an open value bounded `nonzero` where a value or a vanishing rule says 0 (§2.3.1).
 E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
-E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
+E048: an erratum inconsistent: a disagreement with fewer than two sources, a resolution that does not name what settles it and on whose word, or a correction of a paper not among the sources (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).
 W065 also for a cell that differs from the direct sum of its summands (§2.4.2).
 E081: a map rule's or implication's localization misplaced (§13.19).
