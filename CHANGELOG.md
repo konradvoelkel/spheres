@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/about/`](https://spheres.konradvoelkel.com/about/) says in its second paragraph who does what: Konrad Völkel decides what goes in, Claude does most of the work, nobody checks every entry.
+- $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved in Lean.
 - The atlas is by Konrad Völkel and the Atlas of Spheres Contributors: in `CITATION.cff`, in the attribution of `LICENSE-DATA.md` and in every citation the site
   offers. The footer links to the source code and to the files of the build instead of the last change, and `README.md` starts with where to go.
 - [`/about/`](https://spheres.konradvoelkel.com/about/) no longer says that seven citation checks were made by a person: they are those of the exact sequences, and Claude made them like all others.
