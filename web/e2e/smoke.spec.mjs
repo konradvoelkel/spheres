@@ -3127,7 +3127,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
-test("the page of a stable stem to 28 names its generators and products (SPEC §13.52)", async ({ page }) => {
+test("the page of a stable stem to 29 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
@@ -3137,6 +3137,18 @@ test("the page of a stable stem to 28 names its generators and products (SPEC §
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
   await expect(page.locator("#generators")).toHaveCount(0);
-  await page.goto("/classical-stable/stem/29/"); // beyond the table
+  await page.goto("/classical-stable/stem/30/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);
+});
+
+test("the page of a sphere names Toda's generators at 2, and so does the drawer (SPEC §13.53)", async ({ page }) => {
+  await page.goto("/classical-unstable/s/7/");
+  const row = page.locator("table.elements tbody tr").last();
+  await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
+  await row.locator('a[href*="/stem/7/"]').click();
+  await expect(page.locator("#generators")).toBeVisible();
+  await page.goto("/classical-unstable/s/12/"); // stable in this range: nothing of its own
+  await expect(page.locator("#generators")).toHaveCount(0);
+  await page.goto("/classical-unstable/#cell=7_14");
+  await expect(page.getByText("at the prime 2:")).toBeVisible();
 });

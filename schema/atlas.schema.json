@@ -3297,6 +3297,16 @@
                 "minimum": 0,
                 "description": "Adams filtration, where the source gives it."
               },
+              "suspends_to": {
+                "type": "string",
+                "minLength": 1,
+                "description": "classical_unstable: the suspension of this element, '0', an element of the atlas, or an integer times one (E100, E101)."
+              },
+              "hopf_invariant": {
+                "type": "string",
+                "minLength": 1,
+                "description": "classical_unstable: the Hopf invariant H of this element in LaTeX, up to sign, where the source states it."
+              },
               "detected_by": {
                 "type": "object",
                 "additionalProperties": false,

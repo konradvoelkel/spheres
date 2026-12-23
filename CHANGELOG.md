@@ -7,7 +7,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - The Ext pages, the tools, the essays and other long pages have the list of their sections beside the text; on the Ext pages it also leads to the parts of the chart and to
   every tenth stem of the table (`SPEC.md` §13.31).
-- The pages of the **stable stems 0 to 28** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
+- The pages of the **spheres** $S^2$ to $S^9$ name the generators at the prime 2 in stems 1 to 7 after Toda, with order, suspension, stable image and Hopf invariant. The exact sequence of suspension, Hopf
+  invariant and $\Delta$ checks them (`SPEC.md` §13.53).
+- The pages of the **stable stems 0 to 29** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
   own tables (`scripts/low_stems.py`) and compared with Toda, Ravenel and Isaksen–Wang–Xu; the names and the hidden products are Toda's (`SPEC.md` §13.52). A new note explains
   what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20, and a second one the multiples of $\bar\kappa$ in stems 21 to 28.
   The drawer takes its generators from the same table.

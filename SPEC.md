@@ -2805,7 +2805,7 @@ The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
 - **First data** (W2): the classical stable stems 0–20 (built, §13.52); then the stems to 90
   (Isaksen–Wang–Xu), the elements over ℂ (Isaksen, *Stable stems*) and the unstable stems (Toda).
-- **Site** (built: the page of a stem, §13.52; the rest not): the drawer of a cell lists its generators with order, filtration and detecting class; a page of elements and a page of
+- **Site** (built: the pages of stems and spheres and the line in the drawer, §13.52, §13.53; the rest not): the drawer of a cell lists its generators with order, filtration and detecting class; a page of elements and a page of
   relations per atlas; both in `/data/` beside the cells.
 
 ### 13.40 Spectra (Konrad, 2026-12-21; `research/elements-spectra-ext-plan.md` §4; nothing built)
@@ -2990,17 +2990,17 @@ our main areas has one logo identity, i.e. one image for ext, another for lean, 
   on paper, or with forced colours. Without script and `aria-hidden`; it does not move.
 - The logo, the favicon and the signs of the atlases (§13.30) stay as they are.
 
-### 13.52 The stable stems 0 to 28: generators, products, reasons (Konrad, 2026-12-23; implemented the same day, to stem 20 and then to 28)
+### 13.52 The stable stems 0 to 29: generators, products, reasons (Konrad, 2026-12-23; implemented the same day, to stem 20 and then to 29)
 
 Konrad: "shouldn't we also be able to fully deduce the first 20 stable stems on our own from our spectral sequence computations [...] a single source of
 truth prevents divergence and mistakes."
 
 - **Computed here, at 2.** `scripts/low_stems.py` writes `data/ext/low-stems-2.json` from our own tables: which classes survive, the columns under
   multiplication by $h_0$, the products by $h_1$ and $h_2$. Input: Ext over ℂ with its weights and the differentials of the cofibre of τ. The program stops if a
-  differential is undecided. In this range none is. The columns are the 2-primary groups of the atlas in every stem 1 to 28,
+  differential is undecided. Up to stem 28 none is. The columns are the 2-primary groups of the atlas in every stem 1 to 29,
   but for one hidden extension by 2 in stem 23 ($4\nu\bar\kappa=\eta^3\bar\kappa$).
-- **Why 28.** In stem 29 one class is left, which $d_3$ of the class at (30, 6) hits by a multiple of τ. These tables do not see it; the ledger of `research/tau-multiples.md` does.
-  From stem 30 on more is open.
+- **Why 29.** Into stem 29 goes one $d_3$, from the class at (30, 6), whose value is a multiple of τ. These tables do not see it; the ledger proves that it is not zero (rule C of
+  `research/tau-multiples.md`, which also uses published $d_2$), and one target is possible. The program takes it from there, as `LEDGER`. From stem 30 on some differentials are open in the ledger too.
 - **No gap is read as a zero.** The file of the cofibre leaves $h_1$-towers out. A class whose image is not in it gets its differential from the tower or by Leibniz, or the program stops.
   A first version took "not in the file" for "no differential" and kept $Pe_0$ in stem 25; the comparison with the groups showed it.
 - **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
@@ -3013,6 +3013,17 @@ truth prevents divergence and mistakes."
   are zero, and where its generators lead. The note `two_primary_outside_j_to_stem_20` says what the image of J leaves at 2;
   `two_primary_outside_j_21_to_28` does so for the later stems.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
+
+### 13.53 The unstable groups: generators at 2 in stems 1 to 7 (Konrad, 2026-12-23; implemented the same day)
+
+- **Data.** The element table `unstable_elements_stems_1_to_7` (base `two_primary`): Toda's generators on $S^2$ to the first stable sphere $S^{k+2}$, from his Chapter V. Two fields are new.
+  `suspends_to` is the suspension: an element, an integer times one, or `0` (**E100**, **E101** if it does not lie one sphere up). `hopf_invariant` is what the source states, up to sign.
+- **Read, then checked.** No program of ours computes unstable groups, so the source is the base here, unlike in §13.52. The check is the exact sequence of $E$, $H$ and $\Delta$ at 2:
+  the suspensions determine the order of $\pi_{n+k+1}(S^{2n+1})$ for every $n$, and this has to be the order in the same table. A changed suspension fails the test
+  (tried 2026-12-23: 35 of 35 such changes). The orders are also compared with the values of the atlas, and on the first stable sphere with `data/ext/low-stems-2.json`.
+- **Site.** The page of a sphere lists its generators: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears. The drawer has the line
+  "Generators", marked "at the prime 2".
+- **Not there.** Odd primes; stems 8 to 19 (Toda, Chapters VI to XII); a Hopf invariant that Toda does not state is left empty, not computed.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

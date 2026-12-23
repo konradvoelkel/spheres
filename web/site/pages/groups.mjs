@@ -46,7 +46,7 @@ import {
   STEM_PAGE,
   stemUrl,
 } from "../group-index.mjs";
-import { elementsHtml } from "../elements.mjs";
+import { elementsHtml, sphereElementsHtml } from "../elements.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -332,6 +332,7 @@ for (const n of SPHERE_NS) {
       '<th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>\n' +
       `${body_rows}\n` +
       "</tbody></table></div>\n" +
+      sphereElementsHtml(n) +
       `${groupSources(used)}\n` +
       `${GRID_NOTE(a)}\n` +
       `${sphereLinksHtml(a.id, String(n))}\n` +

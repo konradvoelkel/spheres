@@ -5064,3 +5064,10 @@ Not entered: Toda 1966 and 1968.
 - Computed, no second reader: stems 21 to 28 of `data/ext/low-stems-2.json`. The groups agree with the atlas's values, with one hidden extension, in stem 23. On the way an error in our program was found and fixed, not in published data beyond
   it: a class missing from the file of the cofibre was read as having no differential. The stems 1 to 20 did not change.
 - The names of the odd generators of the image of J ($\alpha_6'$, $\alpha_{3,5}$, …) and $\zeta_{27}$ are ours, after Toda's pattern; the orders are those of the image of J.
+
+## Log, 2026-12-23 (Claude, stem 29 and the unstable generators in stems 1 to 7; SPEC §13.52, §13.53)
+
+- Stem 29: $\alpha_1\beta_2$ at 3 from Ravenel 2003, Table A3.4 (p. 369, page image). At 2 nothing is left; this uses the ledger's $d_3$ at (30, 6), whose proof is ours and rests on published $d_2$ as well.
+- Toda 1962, page images of pp. 39–46 and 48–50: Propositions 5.1, 5.3, 5.6, 5.8, 5.9, 5.11, 5.15; (5.3)–(5.16) as far as on these pages; Lemmas 5.4, 5.5, 5.7, 5.13, 5.14. Page 47 was not read. The proofs were read only where the suspension
+  or the Hopf invariant is stated in them.
+- On p. 49 the statement of Lemma 5.14 and the end of its proof differ in an index: $H(\sigma'')=\eta_{11}^2$ and $\eta_{12}^2$. $H(\sigma'')$ lies in $\pi_{13}(S^{11})$, so the statement is right.
