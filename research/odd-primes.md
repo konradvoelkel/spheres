@@ -140,5 +140,9 @@ At all other degrees and primes the computation agrees with the theorem.
 machine word, had $R<p$ from 17 on and missed them **without any other check failing** but Theorem 2.6. The program now uses several words ($R\ge2p+2$) and stops when two classes are so far apart that a differential
 between them would not be seen.
 
+**A second program.** The ranks of the Adams $E_2$ term, that is all classes and all algebraic Novikov differentials counted by place, agree with `sseq` in its Adem basis (measured 2026-12-23; its Milnor
+basis stops with an index error at $p\ge7$). Compared, stem and filtration up to: 5: 700, 80; 7: 1530, 60; 11: 3300, 30; 13: 5200, 32; 17: 1700, 45; 19: 2200, 45; 23: 3200, 45. No difference in any place. At 7, 11 and 13 this includes
+differentials of length $p$. It says nothing about products and group extensions.
+
 **The algorithm.** With $\eta_R(\ell_1)=\ell_1+t_1$ the differential on $\ell_1^aE$ is $\sum_i\binom ai\ell_1^i\varphi_{a-i}(E)$, so only monomials without $\ell_1$ need the right unit. This and storing boundaries as runs under multiplication by
 $v_0=p$ made the program fast enough: $p=23$, $t\le620$ took 35 s and 0.64 GB on one thread, where the first version needed 3.4 GB to $t=600$.

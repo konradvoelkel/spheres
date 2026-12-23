@@ -4989,4 +4989,4 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
 - Ravenel 2003, second edition, text layer: Proposition 4.4.2 (p. 128), Theorem 4.4.20 (p. 134) and 4.4.22 with the remarks after it (p. 137: no other differentials in that range), Theorems 5.2.6 (a), 5.3.7 (a),
   5.4.1, Lemma 5.4.3 (p. 173 f.), pp. 279–281; Tables A3.4 and A3.5 as in `research/odd-primes.md`.
 - Bruner–Rognes, preliminary version of Surveys 253: p. 464, who computed how far. Aubry 1984 itself was **not** read; the pages say so.
-- Computed, no second reader and no second program beyond the ranges named in `research/odd-primes.md` §2: the tables `data/ext/adams-novikov-P.json`. Found on the way: the last degree of Theorem 4.4.20 at $p=3$.
+- Computed, no second reader: the tables `data/ext/adams-novikov-P.json`. The numbers of classes agree with `sseq` in the ranges named in `research/odd-primes.md` §§2, 6; products and group extensions have no second program. Found on the way: the last degree of Theorem 4.4.20 at $p=3$.

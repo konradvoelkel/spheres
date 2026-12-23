@@ -17,6 +17,17 @@ const PUBLISHED = {
   5: { to: 999, by: cite("Ravenel2003", "Table A3.5") },
 };
 const published = (t) => PUBLISHED[t.prime] ?? { to: (3 * t.prime ** 2 + 4 * t.prime) * t.q - 1, by: `${AUBRY}, as reported by ${cite("BrunerRognes2021", "p. 464")}` };
+/** Prime, stem, filtration: how far the ranks were compared with sseq (research/odd-primes.md §6). */
+const SSEQ = [
+  [3, 120, 45],
+  [5, 700, 80],
+  [7, 1530, 60],
+  [11, 3300, 30],
+  [13, 5200, 32],
+  [17, 1700, 45],
+  [19, 2200, 45],
+  [23, 3200, 45],
+];
 const LINE = "Ext<sup>s,qt</sup>";
 const order = (p, n) => (n ? `${p}${n > 1 ? supNum(n) : ""}` : "1");
 
@@ -147,7 +158,8 @@ page("/ext/odd/", {
     "<li>At every prime and in every degree of the table the lines s = 1 and s = 2 are those of the theorems above; up to stem (p² + p)q all lines are, with one exception: " +
     `at p = 3 Theorem 4.4.20 lists β₁β<sub>3/2</sub> in its last degree, stem 48, and the computation gives 0. ${cite("Ravenel2003", "pp. 279–280")} itself says that this product is a coboundary.</li>` +
     "<li>At 3 the classes and algebraic differentials agree with the data of Belmont and Wang to stem + s = 184, below Adams filtration 38, where their run ends.</li>" +
-    "<li>At 3 and 5 the ranks of the Adams E₂ page agree with the program <code>sseq</code>, to stem 120 and 200.</li>" +
+    `<li>The ranks of the Adams E₂ page agree with the independent program <code>sseq</code> in every place compared: ${SSEQ.map(([p, stem, f]) => `at ${p} to stem ${fmt(stem)} and filtration ${f}`).join(", ")}. ` +
+    "This compares numbers in each degree, not products.</li>" +
     `<li>With published differentials the tables give the orders of ${cite("Ravenel2003", "Tables A3.4 and A3.5")}: at 3 in the stems 1 to 108 except 107, at 5 in the stems 1 to 404.</li>` +
     "<li>In every run the program checks that d² = 0, that the maps for the products are chain maps, and the order of each group in a second way where the digits allow it.</li></ul>",
 });
