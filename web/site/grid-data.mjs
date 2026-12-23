@@ -168,6 +168,19 @@ function boundsOf({ contains, surjects_onto: onto, note, nonzero, order }, id, h
   return [indices(contains), indices(onto), note ? inline(note, id) : null, nonzero ? 1 : 0, ...orderOf({ order }, id)];
 }
 
+/** The orders of p-primary torsion that other bases of the atlas state (Baer's, on the 2-primary base): what they say holds
+ *  for the group itself, so the drawer gives it on the default base too (Konrad, 2026-12-23): {level: [HTML, item]}. */
+function ordersElsewhere(a, c) {
+  const out = {};
+  for (const level of a.levels)
+    for (const [base, s] of Object.entries(c.view[level] || {})) {
+      if (!s || base === defaultBase(a)) continue;
+      const cand = [s, ...(s.others || [])].map((o) => c.cands[o.c]).find((x) => x.bounds?.order);
+      if (cand) out[level] ??= [orderOf(cand.bounds, cand.origin_id)[0], cand.origin_id];
+    }
+  return out;
+}
+
 /** Collects the data of one page's grid, and which items, notes and errata its drawer needs. */
 class GridData {
   html = [];
@@ -208,6 +221,8 @@ class GridData {
     const errata = errataFor(a.id, c.target, c.source);
     for (const id of errata) this.errata.add(id);
     const id = cellId(c.target, c.source, a);
+    const orders = ordersElsewhere(a, c);
+    for (const [, by] of Object.values(orders)) this.used.add(by);
     return {
       id,
       t: c.target,
@@ -224,6 +239,7 @@ class GridData {
       ...(viaSuspension.length ? { vn: viaSuspension } : {}),
       ...(constraints.length ? { x: constraints } : {}),
       ...(errata.length ? { er: errata } : {}),
+      ...(Object.keys(orders).length ? { od: orders } : {}),
     };
   }
 

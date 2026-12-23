@@ -21,10 +21,12 @@ export function drawerBody(view, c, v, filled) {
   const jump = notesJump(notes);
   facts.row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
   facts.row("On one page", groupPageLink(D, c));
-  if (v) valueRows(view, facts, v, jump);
+  if (v) valueRows(view, facts, v, jump, orderElsewhere(view, c, v));
   else {
     if (filled) filledRows(view, facts, filled);
     else facts.row("Value", "nothing catalogued in this atlas yet");
+    const order = orderElsewhere(view, c, null);
+    if (order) facts.html("Known", order);
     facts.row("Notes", jump);
   }
   // Constraints without a value, for the base shown: exponent rules (SPEC §2.4.1), exact sequences (§13.33).
@@ -91,7 +93,16 @@ function notesJump(notes) {
   return a;
 }
 
-function valueRows(view, facts, v, notesJump) {
+/** What another base says of the order of the torsion (c.od), on the default base, unless the whole group is shown there:
+ *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its source, as HTML. */
+function orderElsewhere({ D, st }, c, v) {
+  const [text, by] = c.od?.[st.level] || [];
+  if (!text || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
+  const it = D.items[by];
+  return `${text} (${it?.url ? `<a href="${esc(it.url)}">${esc(it.title)}</a>` : esc(titleOf(D, by))})`;
+}
+
+function valueRows(view, facts, v, notesJump, order) {
   const { D, st } = view;
   // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)
   const partial = st.coef === "Z" && !!v.lz;
@@ -126,7 +137,8 @@ function valueRows(view, facts, v, notesJump) {
   if (v.ct) facts.html("Sources of this cell", v.ct);
   if (v.al) facts.row("All values here", allValues(D, v));
   coefRows(view, facts, v);
-  if (v.bd || v.cb) facts.html("Known", boundsText(D, v.bd || [[], [], null, 0], v.cb));
+  const known = [v.bd || v.cb ? boundsText(D, v.bd || [[], [], null, 0], v.cb) : null, order].filter(Boolean);
+  if (known.length) facts.html("Known", known.join("; "));
 }
 
 /** An item by its title, linked, with the work it rests on. */

@@ -322,7 +322,8 @@ value:
   value against the $p$-primary base, and the other way round) whose $p$-primary torsion has another order; two such statements with no order in common. It does not
   compare with `contains` and `surjects_onto`.
 - **Shown** in "Known", like the other bounds: "2-primary torsion of order $2^8$", "of order between $2^6$ and $2^8$", in the drawer, on the pages of the cell, the item and
-  the table. The cell stays open and shows "?". The cells file carries it as `bounds.order`.
+  the table. The cell stays open and shows "?". The cells file carries it as `bounds.order`. An order stated on the $p$-primary base stands in the drawer on the default
+  base too, with its source, unless the whole group is shown there (Konrad, 2026-12-23).
 - **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
 - **Lean.** No statement: an item that says only an order is open there, like one with only a note.
 

@@ -3171,6 +3171,19 @@ test("the page of a stable stem to 29 names its generators and products (SPEC §
   await expect(page.locator("#generators")).toHaveCount(0);
 });
 
+test("the drawer gives the order of the 2-primary part on the integral base too (SPEC §2.3.2)", async ({ page }) => {
+  const dd = page.locator("#drawer dt", { hasText: /^Known$/ }).locator("xpath=following-sibling::dd[1]");
+  await page.goto("/classical-unstable/#cell=8_46"); // after Baer; the integral base has the 5-primary part only
+  await expect(dd).toContainText("2-primary torsion of order between");
+  await expect(dd.locator('a[href*="baer_orders_stems_33_50"]')).toBeVisible();
+  await page.goto("/classical-unstable/?base=two_primary#cell=8_46");
+  await expect(dd).toContainText("2-primary torsion of order between");
+  await expect(dd).toHaveCount(1); // once, on its own base
+  await page.goto("/classical-unstable/#cell=8_15"); // a whole group: nothing to add
+  await expect(page.locator("#drawer")).toBeVisible();
+  await expect(dd).toHaveCount(0);
+});
+
 test("the page of a sphere names Toda's generators at 2, and so does the drawer (SPEC §13.53)", async ({ page }) => {
   await page.goto("/classical-unstable/s/7/");
   const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });
