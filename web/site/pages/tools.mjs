@@ -256,7 +256,7 @@ const ODD_PRIMES =
   "Belmont and Wang at 3, and the independent program <code>sseq</code>, which agrees in every place compared. The products and the group structure have no second " +
   "program behind them in the whole range. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
   '<h3 id="odd-credits">Whose work it is</h3><p>The method is that of <a href="#novikov-credits"><code>algnov</code></a>, and so Guozhen Wang’s. Eva Belmont and Wang ran his program at ' +
-  `p = 3 before (<a href="https://github.com/ebelmont/ANSS_data">their data</a>, ${arxiv("2109.01059")}, §3). The one pass and the use of the binomial formula were found while writing this program; ` +
+  `p = 3 before (<a href="https://github.com/ebelmont/ANSS_data">their data</a>, described by ${arxiv("2109.01059", "Belmont and Shimomura")}, §3). The one pass and the use of the binomial formula were found while writing this program; ` +
   "whether someone had them before was not searched. The code was written with Claude and shares none with the other programs.</p>\n";
 
 const SUB = subnav("Sections of this page", [
