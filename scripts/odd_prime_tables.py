@@ -4,7 +4,8 @@
 
 RUNS is a folder with the output of the atlas's program `oddnov` for each prime P: `P.txt` (the table), `P-stems.txt` (what the
 published differentials leave in each stem, from its `scripts/stems.py`), `P-seeds.txt` (these differentials with their sources; for
-P >= 7 only Toda's, and no file), `P.json` (the runs of its `scripts/far.py` with time and memory) and `commit`. Writes
+P >= 7 only Toda's, and no file), `P.json` (the runs of its `scripts/far.py` with time and memory) and `commit` (`P.commit` if the table of a prime comes from
+another version of the program). Writes
 `data/ext/adams-novikov-P.json`; with --check it compares instead.
 
 **A row** is a class of filtration s >= 2: a basis element of the associated graded group of Ext^{s,qt} over BP_*BP, q = 2P - 2, for the
@@ -210,7 +211,13 @@ def table(folder: Path, p: int) -> dict[str, Any]:
         "script": "scripts/odd_prime_tables.py",
         "program": PROGRAM,
         "program_run": {
-            "commit": (folder / "commit").read_text().strip(),
+            "commit": (
+                folder / f"{p}.commit"
+                if (folder / f"{p}.commit").exists()
+                else folder / "commit"
+            )
+            .read_text()
+            .strip(),
             "digits": digits,
             "threads": runs["threads"],
             "seconds": last["seconds"],
