@@ -369,6 +369,7 @@ $C_2$-spaces as presheaves on the orbit category, $C_2$-spectra and `SH(C₂)`, 
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
+| `MotivicGroups.lean` | The split groups `SLₙ`, `Sp₂ₙ` and `G₂` as motivic spaces, and `Sp₂ = SL₂` (a draft; no statement uses it yet) |
 | `MotivicLoops.lean` | Loop objects of motivically fibrant pointed spaces |
 | `MotivicLoopsPi.lean` | The homotopy groups of `Ω^{2,1} Z` |
 | `MotivicNaturality.lean` | The homotopy sheaves are functorial, and the suspension map is natural |

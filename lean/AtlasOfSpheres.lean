@@ -125,6 +125,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionMap
 import AtlasOfSpheres.Theory.Motivic.MotivicLiftUnique
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopySet
+import AtlasOfSpheres.Theory.Motivic.MotivicGroups
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.MotivicPoint
 import AtlasOfSpheres.Theory.Simplicial.DiscreteSSet
