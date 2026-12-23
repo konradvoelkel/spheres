@@ -4,7 +4,7 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, SMALL, stemLength } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -91,10 +91,16 @@ export const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
-        ["/ext/mod-tau/", "Modulo τ", "", null, path === "/ext/mod-tau/"],
+        ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/explainer/", "In plain words", "", null, path === "/ext/explainer/"],
       ],
+    ],
+    [
+      "Mod τ",
+      path.startsWith(MOD_TAU.path)
+        ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path === to])
+        : [],
     ],
   ]);
 export const crumbs = (name) => crumbsNav('<a href="/ext/">How the groups are computed</a>', name);
@@ -395,7 +401,7 @@ page("/ext/", {
     `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download</td></tr>` +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
     `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
-    `<a href="${MOD_TAU.path}">the cofibre of τ</a> to stem ${MOD_TAU.last}</td></tr>` +
+    `<a href="${MOD_TAU.path}">the cofibre of τ</a> and three small complexes over it, to stem ${MOD_TAU.last}</td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td><td>not yet</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +

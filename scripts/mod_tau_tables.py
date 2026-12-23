@@ -1,17 +1,27 @@
-"""The Adams spectral sequence of the cofibre of tau over C, with its differentials, as the site shows it (`/ext/mod-tau/`).
+"""The Adams spectral sequences of the cofibres of tau, and of 2, eta and nu modulo tau, over C, with their differentials, as the site
+shows them (`/ext/mod-tau/`).
 
-    uv run python scripts/mod_tau_tables.py TABLES MAPS [--last 61] [--check]
+    uv run python scripts/mod_tau_tables.py TABLES MAPS COFIBRES [--last 61] [--check]
 
 TABLES is a folder that `scripts/cmot_basis.py` of the atlas's program algnov (https://github.com/konradvoelkel/algnov) wrote:
-E_2 with its products and all d_r in the basis of `cmot`; MAPS the `maps.csv` of its `scripts/cmot_maps.py`: the maps i: S -> S/tau and p: S/tau -> S on
-Ext. Writes `data/ext/mod-tau-2.json`; with --check it compares instead.
+E_2 with its products and all d_r in the basis of `cmot`; MAPS the `maps.csv` of its `scripts/cmot_maps.py`: the maps i: S -> S/tau and
+p: S/tau -> S on Ext. COFIBRES is the folder that its `scripts/cofibre_tables.py` wrote for the small complexes, with the maps from
+the bottom and to the top cell. Writes `data/ext/mod-tau-2.json` and `data/ext/mod-tau-cofibre-{2,eta,nu}.json`; with --check it
+compares instead.
 
 **The basis is chosen so that every differential goes from one basis class to one basis class** (up to targets of shorter
-differentials): the sources, the targets, and the rest of the classes on which all d_r vanish. Each class is a sum of named ones:
+differentials): the sources, the targets, and the rest of the classes on which all d_r vanish. Each class is a sum of named ones.
+For the cofibre of tau:
 
 - `iK`: the image of the generator K of Ext over C (its index in `motivic-c-large.csv.gz`) in the same stem and filtration;
 - `pK`: a class that p sends to tau^(m-1) K, where K, in the stem before and one filtration higher, is killed by tau^m. It is one choice
   among the classes with this image.
+
+For the small complexes, with N the number of a row of `mod-tau-2.json`, counted from 0, or N^k for h_1^k times that class, where the
+row starts a tail:
+
+- `bN`: the image of N from the bottom cell. If classes of the same degree have the same image, one of them is used;
+- `tN`, `tN/M/...`: a class that goes to N, or to the sum N + M + ..., on the top cell. It is one choice among these.
 
 **Tails.** Many classes start a tower: their multiples by all powers of h_1 are nonzero, with the same differentials as far as the
 tables were followed (stem 90). The basis is chosen to respect this, and the towers are left out after their first class, or after
@@ -31,10 +41,17 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "ext" / "mod-tau-2.json"
+OUT = ROOT / "data" / "ext"
+SPHERE = "mod-tau-2.json"
+# the file, the folder of algnov, the name, and the stem and weight of the top cell
+COMPLEXES = (
+    ("mod-tau-cofibre-2.json", "C2", "2", (1, 0)),
+    ("mod-tau-cofibre-eta.json", "Ceta", "eta", (2, 1)),
+    ("mod-tau-cofibre-nu.json", "Cnu", "nu", (4, 2)),
+)
 PRODUCTS = "products.csv"
 FAR = 90  # how far a tail is followed
-TOWER = 24  # the h_0-tower of stem 0 has no end; the file has it up to this filtration
+TOWER = 24  # the h_0-tower over the unit of a cell has no end; the file has it up to this filtration
 type Key = tuple[int, int, int]  # stem, filtration, weight
 type Vector = frozenset[int]
 ZERO: Vector = frozenset()
@@ -128,12 +145,17 @@ class Class:
 
 
 class Page:
-    def __init__(self, tables: Path, maps: Path, last: int) -> None:
+    """E_2, the products and the differentials in some basis; `named` gives the names."""
+
+    def __init__(
+        self,
+        tables: Path,
+        last: int,
+        cells: tuple[tuple[int, int], ...] = ((0, 0),),
+    ) -> None:
         self.last = last
-        self.rows: dict[Key, list[tuple[int, Vector, Vector]]] = defaultdict(
-            list
-        )  # page, source, target
-        self.proved: dict[Key, bool] = {}
+        self.cells = cells
+        self.rows: dict[Key, list[Pair]] = defaultdict(list)
         self.dimension: dict[Key, int] = {}
         self.h: dict[tuple[int, Key, int], Vector] = {}
         for key, r in self.read(tables / "degrees.csv"):
@@ -152,21 +174,11 @@ class Page:
             for i in SHIFT:
                 if r[f"h{i}"] != "?":
                     self.h[i, key, int(r["class"])] = vector(r[f"h{i}"])
-        self.i: dict[Key, list[tuple[int, Vector]]] = defaultdict(list)
-        self.p: dict[Key, dict[int, Vector]] = defaultdict(dict)
-        for key, r in self.read(maps, last):
-            if r["map"] == "i":
-                self.i[key].append((int(r["index"]), vector(r["image"])))
-            else:
-                self.p[key][int(r["index"])] = vector(r["image"])
         self.shown = [key for key in self.dimension if key[0] <= last]
         for key in self.shown:
-            if (
-                len(self.rows[key]) != self.dimension[key]
-                or len(self.p[key]) != self.dimension[key]
-            ):
+            if len(self.rows[key]) != self.dimension[key]:
                 raise SystemExit(f"{key}: the rows are not a basis")
-        self.names = {key: self.named(key) for key in self.shown}
+        self.names: dict[Key, tuple[Span, list[str]]] = {}
 
     def read(
         self, path: Path, last: int = FAR
@@ -177,33 +189,14 @@ class Page:
                 for r in csv.DictReader(f)
             ]
         return [
-            (k, r) for k, r in rows if k[0] <= last and (k[0] or k[1] <= TOWER)
+            (k, r)
+            for k, r in rows
+            if k[0] <= last
+            and (k[1] <= TOWER or (k[0], k[2]) not in self.cells)
         ]
 
     def times(self, i: int, key: Key, x: Vector) -> Vector:
         return total([self.h[i, key, k] for k in x])
-
-    def named(self, key: Key) -> tuple[Span, list[str]]:
-        """The images of i, then for each class in the image of p the shortest lift."""
-        span, names = Span(), []
-        for index, x in sorted(self.i[key]):
-            if not x or not span.add(x):
-                raise SystemExit(f"{key}: i is not injective on the generators")
-            names.append(f"i{index}")
-        for index in sorted(set().union(*self.p[key].values())):
-            lifts = [
-                x
-                for x in sums([frozenset([k]) for k in self.p[key]])
-                if total([self.p[key][k] for k in x]) == {index}
-            ]
-            if not lifts or not span.add(min(lifts, key=size)):
-                raise SystemExit(
-                    f"{key}: p is not onto the classes killed by tau"
-                )
-            names.append(f"p{index}")
-        if len(names) != self.dimension[key]:
-            raise SystemExit(f"{key}: the two maps do not give a basis")
-        return span, names
 
     def length(self, key: Key, x: Vector) -> tuple[int, list[int]]:
         return size(
@@ -371,7 +364,7 @@ class Page:
             c.tail = id(c) in tail
 
     def table(self) -> tuple[list[list[object]], int]:
-        basis = self.adapted()
+        basis = self.basis = self.adapted()
         self.mark_tails(basis)
         shown = [
             c for key in sorted(self.shown) for c in basis[key] if not c.tail
@@ -412,22 +405,117 @@ class Page:
         return out, sum(self.dimension[k] for k in self.shown) - len(shown)
 
 
-def make(tables: Path, maps: Path, last: int) -> str:
-    page = Page(tables, maps, last)
+class ModTau(Page):
+    """The cofibre of tau, named by the sphere."""
+
+    def __init__(self, tables: Path, maps: Path, last: int) -> None:
+        super().__init__(tables, last)
+        self.i: dict[Key, list[tuple[int, Vector]]] = defaultdict(list)
+        self.p: dict[Key, dict[int, Vector]] = defaultdict(dict)
+        for key, r in self.read(maps, last):
+            if r["map"] == "i":
+                self.i[key].append((int(r["index"]), vector(r["image"])))
+            else:
+                self.p[key][int(r["index"])] = vector(r["image"])
+        self.names = {key: self.named(key) for key in self.shown}
+
+    def named(self, key: Key) -> tuple[Span, list[str]]:
+        """The images of i, then for each class in the image of p the shortest lift."""
+        span, names = Span(), []
+        for index, x in sorted(self.i[key]):
+            if not x or not span.add(x):
+                raise SystemExit(f"{key}: i is not injective on the generators")
+            names.append(f"i{index}")
+        for index in sorted(set().union(*self.p[key].values())):
+            lifts = [
+                x
+                for x in sums([frozenset([k]) for k in self.p[key]])
+                if total([self.p[key][k] for k in x]) == {index}
+            ]
+            if not lifts or not span.add(min(lifts, key=size)):
+                raise SystemExit(
+                    f"{key}: p is not onto the classes killed by tau"
+                )
+            names.append(f"p{index}")
+        if len(names) != self.dimension[key]:
+            raise SystemExit(f"{key}: the two maps do not give a basis")
+        return span, names
+
+    def multiples(self, key: Key) -> list[tuple[str, Vector]]:
+        """The basis classes of a degree with their names for the small complexes: a row, or h_1^k times the row that starts a tail."""
+        out = []
+        for c in self.basis[key]:
+            n, d = 0, c
+            while d.tail:
+                n, d = n + 1, self.before[id(d)]
+            out.append((f"{d.number}^{n}" if n else str(d.number), c.x))
+        return out
+
+    def table(self) -> tuple[list[list[object]], int]:
+        out = super().table()
+        every = [c for cs in self.basis.values() for c in cs]
+        self.before = {id(c.next): c for c in every if c.next}
+        return out
+
+
+class Small(Page):
+    """The cofibre of 2, eta or nu modulo tau, named by the cofibre of tau on its two cells."""
+
+    def __init__(
+        self, tables: Path, sphere: ModTau, last: int, cell: tuple[int, int]
+    ) -> None:
+        super().__init__(tables, last, ((0, 0), cell))
+        self.sphere, self.cell = sphere, cell
+        self.bottom: dict[tuple[Key, int], Vector] = {}
+        self.top: dict[Key, dict[int, Vector]] = defaultdict(dict)
+        for key, r in self.read(tables / "bottom.csv", last):
+            self.bottom[key, int(r["generator"])] = vector(r["image"])
+        for key, r in self.read(tables / "top.csv", last):
+            self.top[key][int(r["class"])] = vector(r["image"])
+        self.names = {key: self.named(key) for key in self.shown}
+
+    def named(self, key: Key) -> tuple[Span, list[str]]:
+        span, names = Span(), []
+        for name, x in self.sphere.multiples(key):
+            y = total([self.bottom[key, k] for k in x])
+            if y and span.add(y):
+                names.append(f"b{name}")
+        above = key[0] - self.cell[0], key[1], key[2] - self.cell[1]
+        on_top = self.sphere.multiples(above)
+        cell = Span()
+        for _, x in on_top:
+            cell.add(x)
+        lifts = []
+        for x in sums([frozenset([k]) for k in self.top[key]]):
+            image = total([self.top[key][k] for k in x])
+            if image:
+                lifts.append((cell.coordinates(image), x))
+        for image, x in sorted(lifts, key=lambda v: (size(v[0]), size(v[1]))):
+            if span.add(x):
+                names.append(
+                    "t" + "/".join(on_top[k][0] for k in sorted(image))
+                )
+        if len(names) != self.dimension[key]:
+            raise SystemExit(f"{key}: the two cells do not give a basis")
+        return span, names
+
+
+def write(
+    page: Page, inputs: list[Path], about: Path, kind: str, **more: object
+) -> str:
     rows, left_out = page.table()
-    about = (tables / "about.txt").read_text().splitlines()
     head = {
-        "kind": "E_2 and all differentials of the C-motivic Adams spectral sequence of the cofibre of tau at the prime 2",
+        "kind": f"E_2 and all differentials of the C-motivic Adams spectral sequence of {kind} at the prime 2",
         "base": "C",
         "prime": 2,
+        **more,
         "script": "scripts/mod_tau_tables.py",
         "program": "https://github.com/konradvoelkel/algnov",
-        "program_run": about[:2],
+        "program_run": about.read_text().splitlines()[:2],
         "inputs_sha256": {
-            p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (*sorted(tables.glob("*.csv")), maps)
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs
         },
-        "last_stem": last,
+        "last_stem": page.last,
         "classes": len(rows) + left_out,
         "classes_left_out": left_out,
         "columns": [
@@ -452,26 +540,53 @@ def make(tables: Path, maps: Path, last: int) -> str:
     )
 
 
+def make(tables: Path, maps: Path, cofibres: Path, last: int) -> dict[str, str]:
+    sphere = ModTau(tables, maps, last)
+    out = {
+        SPHERE: write(
+            sphere,
+            [*sorted(tables.glob("*.csv")), maps],
+            tables / "about.txt",
+            "the cofibre of tau",
+        )
+    }
+    for file, folder, name, cell in COMPLEXES:
+        here = cofibres / folder
+        out[file] = write(
+            Small(here, sphere, last, cell),
+            sorted(here.glob("*.csv")),
+            here / "about.txt",
+            f"the cofibre of {name} modulo tau",
+            top_cell=cell,
+            named_by=SPHERE,
+        )
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("tables", type=Path)
     parser.add_argument("maps", type=Path)
+    parser.add_argument("cofibres", type=Path)
     parser.add_argument("--last", type=int, default=61)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    text = make(args.tables, args.maps, args.last)
-    if args.check:
-        if OUT.read_text() != text:
-            print(f"{OUT.name} is out of date", file=sys.stderr)
-            return 1
-        return 0
-    OUT.write_text(text)
-    data = json.loads(text)
-    print(
-        f"{len(data['rows'])} classes shown, {data['classes_left_out']} in tails; differentials",
-        Counter(r[7] for r in data["rows"]),
-    )
-    return 0
+    stale = 0
+    for file, text in make(
+        args.tables, args.maps, args.cofibres, args.last
+    ).items():
+        if args.check:
+            if (OUT / file).read_text() != text:
+                print(f"{file} is out of date", file=sys.stderr)
+                stale = 1
+            continue
+        (OUT / file).write_text(text)
+        data = json.loads(text)
+        print(
+            f"{file}: {len(data['rows'])} classes shown, {data['classes_left_out']} in tails; differentials",
+            sorted(Counter(r[7] for r in data["rows"]).items()),
+        )
+    return stale
 
 
 if __name__ == "__main__":

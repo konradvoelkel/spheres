@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesModTau, classesOverC, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesModTau, classesOverC, classesSmall, twoLength } from "../lib/ext.mjs";
 import { cellValues, supNum } from "../lib/groups.mjs";
 import { esc } from "../lib/md.mjs";
 import { ROOT } from "./config.mjs";
@@ -22,7 +22,7 @@ for (const c of classical) c.over.under = c;
 if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
 
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/mod-tau/": "mod-tau-2.json" };
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/mod-tau/": "mod-tau-2.json", "/ext/mod-tau/2/": "mod-tau-cofibre-2.json", "/ext/mod-tau/eta/": "mod-tau-cofibre-eta.json", "/ext/mod-tau/nu/": "mod-tau-cofibre-nu.json" };
 /** Bounds from differentials of every length (scripts/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
@@ -39,6 +39,16 @@ export const PARTS = [0, 1, 2].map((i) => [i * 32, Math.min(LAST_STEM, i * 32 + 
 /** The cofibre of τ with its differentials (scripts/mod_tau_tables.py). The file has one stem more than the page: what hits the last one. */
 const T = load("mod-tau-2");
 export const MOD_TAU = { ...T, path: "/ext/mod-tau/", last: T.last_stem - 1, classes: classesModTau(T, overC) };
+/** The cofibres of 2, η and ν modulo τ, on the same stems. */
+export const SMALL = [
+  ["2", "2"],
+  ["eta", "η"],
+  ["nu", "ν"],
+].map(([slug, name]) => {
+  const t = load(`mod-tau-cofibre-${slug}`);
+  if (t.last_stem !== T.last_stem) throw new Error("ext: the tables modulo τ have different ranges");
+  return { ...t, name, path: `${MOD_TAU.path}${slug}/`, last: MOD_TAU.last, classes: classesSmall(t, MOD_TAU.classes) };
+});
 export const LARGE = {
   ...L,
   path: "/ext/large/",
