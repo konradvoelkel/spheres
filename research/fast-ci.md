@@ -1,6 +1,6 @@
 # Faster checks: from 20 minutes to 2
 
-**Status (2026-12-23): steps 1 to 5 of §6 are built (Konrad: "we should really implement the findings"); merged on 2026-12-23; a push without Lean changes takes about 2½ minutes on GitHub (§10).** What is
+**Status (2026-12-23): steps 1 to 5 of §6 are built (Konrad: "we should really implement the findings"); merged on 2026-12-23; a push without Lean changes takes about 2½ minutes on GitHub, one with Lean about 4 (§10).** What is
 built and what differs from the plan is §9; the sections before it are the analysis as it was written, before the change. Measured from the logs of the last six
 green runs on `main` (22 and 23 December 2026) and with prototypes on a 16-core desktop. "Runner" is GitHub's `ubuntu-24.04` (4 cores).
 Local times are on 4 pinned cores unless said otherwise, on a machine other sessions were using, mostly one or two runs each. No CI run
@@ -189,8 +189,9 @@ Not built: J (light hook, with `site/deploy.sh` asking CI), after a week of fast
 
 ## 10. Measured on GitHub, and the second round (2026-12-23)
 
-Three runs with the Lean job aside or skipped: 2 min 20 s, 2 min 34 s and 2 min 27 s, start to end. The Lean job took 10 s when it skipped, and 17 minutes for the first build,
-which left the mark and the cache. A build from that cache and the nightly run are not measured yet.
+Without the Lean job, or with it skipped, five runs took 2 min 20 s, 2 min 34 s, 2 min 37 s and twice 2 min 27 s. The Lean job took 10 s when it skipped, and 17 minutes for the first build,
+which left the mark and the cache. From that cache the job takes 3½ to 4 minutes (three runs: 211, 241 and 249 s, the second a push with a changed Lean file; in the last one 124 s of it building, 49 restoring the caches,
+58 for the audit). The nightly run has not run yet.
 
 | Job | Time |
 |---|---|
@@ -201,12 +202,15 @@ which left the mark and the cache. A build from that cache and the nightly run a
 
 The run is as long as `site` and the slowest `browser` part. On the first push to `main` that part failed: four tests ran out of Playwright's 5 seconds. The limit is 15 now.
 
-Second round, not yet run on GitHub:
+Second round, merged the same day, **with little gain**: 2 min 31 s and 2 min 11 s without Lean in the two runs since, against 2 min 20 s to 2 min 37 s in the five before.
 
-- **The second site is built beside the first** (`E2E_NO_REPO=1`, `site/build.sh`): both together took 72 s here on 4 cores, one alone with the old code 69. Expected on GitHub: about 25 s less.
+- **The second site is built beside the first** (`E2E_NO_REPO=1`, `site/build.sh`): both together took 72 s here on 4 cores, one alone with the old code 69. About 25 s less were expected on GitHub.
+  The tests of that `browser` part did get faster (49 to 53 s before, 37 after), but the second site had been built beside other tests, so it cost less than its own time, and starting
+  the machines varies by 10 s and more from run to run.
 - **The Lean line numbers come from one pass over each file** instead of a search per statement, and **the garbage collector is off** while the bundle is built (8 to 10 % less
   CPU time). `dist/` is byte for byte the same.
 - `checks`: mypy keeps its cache between runs, and `check_levels.py` reads with libyaml (12 s to 0.4 here). Nobody waits for this job; it only does less.
 
 Tried or counted and left: one process per atlas (slower), the bundle kept between runs (only 4 of 23 pushes change nothing it is made from), browser jobs that start early and wait
 for the site (10 to 15 s, fragile). `test_atlas_validates_strict` (36 s on the runner) repeats what the site build validates, but with the contracts on; it matters once `site` and `browser` take less than `tests`.
+Four `browser` parts instead of three (26, 37 and 19 s of tests) might save 10 s. Konrad, 2026-12-23: stop here.

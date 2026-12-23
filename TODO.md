@@ -96,10 +96,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 Also the work that runs alongside the milestones (M9, Lean, efforts).
 
-### Faster CI (`research/fast-ci.md` §9)
+### Faster CI (`research/fast-ci.md` §10)
 
-- [ ] Measure on GitHub what is open in §10: a Lean push from the cached build, the nightly run, and a push without Lean changes after the second
-  round (goal: 2 minutes); then the times into the note.
+- [ ] Look at the first nightly run (due about 02:23 UTC): it alone builds and checks everything from scratch; its time into §10.
 - [ ] After a week of fast, green CI: the light hook, with `site/deploy.sh` refusing a commit whose run is not green (Konrad decides).
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
 
