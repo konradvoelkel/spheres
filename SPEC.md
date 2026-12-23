@@ -2875,7 +2875,7 @@ unknown stable stem?". Its answers in this order: the published table (stem 84),
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 94 and `/open/`.
 
 The ranges for the 2-primary orders of the stems 91 to 127 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set
-of Lin, Wang and Xu by `scripts/ext_published_ranges.py`: a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
+of Lin, Wang and Xu by `scripts/ext_published_ranges.py`, with two differentials settled from Isaksen–Wang–Xu (stems 92 and 109): a conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values computed only here (Konrad, 2026-12-23; decided, the mark not built)
 

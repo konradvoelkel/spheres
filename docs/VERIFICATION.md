@@ -4946,6 +4946,17 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   classes of `algnov` 0.2.0 through the maps from and to the sphere.
 - Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.
 
+### 2026-12-23 — The 2-primary 109-stem (claude-opus-5-6)
+
+- Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d; dated 2025-02-15, the latest version by DataCite), read by a script. `S0_AdamsE2_ss.csv`: six permanent classes of stem 109 that
+  are not hit (filtrations 8, 9, 10, 10, 13, 15); the only undetermined differential into or out of the stem is $d_5$ on (109,5); (108,9) supports a $d_2$; both classes of (108,10) are not hit.
+  `S0_AdamsE2_generators.csv`: (109,5) is $D_{11}$. `cofseq_S0__C2__S0.csv`, rows iC = 2: five classes detect elements killed by 2, and 13 → 15.
+- Zenodo 6987227, `algNovikov-E2.csv` (sha256 3c2d90286b889790), lines 4748 and 4608: `DD11` (109, 5, weight 57, bottom cell) has $d_5$ = `D h1 h6 g` (108, 10, weight 57, bottom cell). The columns
+  by its README. `algnov` finds a $d_5$ from the same place.
+- The atlas's steps, no second reader: no $d_2$, $d_3$, $d_4$ on $D_{11}$ over $\mathbb{C}$ (weights and τ-torsion from `data/ext/motivic-c-large.csv.gz`: (108,7) and (108,9) have one τ-free
+  generator each, (108,8) is zero); naturality to the cofibre of $\tau$; inverting $\tau$; the group from order and number of summands.
+- Entered: `classical_stable_pi_109_two_primary_lwx`; the ranges of the stems 108 (at most $2^4$) and 109.
+
 ### 2026-12-23 — The stems 92, 93, 97 and 110, and ranges to stem 127 (claude-opus-5-6)
 
 - Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d), read by a script. `S0_AdamsE2_ss.csv`: into and out of the stems 93, 97 and 110 nothing is undetermined; for stem 92

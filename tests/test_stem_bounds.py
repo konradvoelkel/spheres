@@ -63,4 +63,4 @@ def test_the_published_ranges() -> None:
     assert [r[0] for r in doc["rows"]] == list(range(91, 128))
     assert all(0 <= low <= high <= bound[n] for n, low, high in doc["rows"])
     exact = {n: low for n, low, high in doc["rows"] if low == high}
-    assert exact == {91: 5, 92: 5, 93: 8, 97: 7, 110: 12}
+    assert exact == {91: 5, 92: 5, 93: 8, 97: 7, 109: 6, 110: 12}

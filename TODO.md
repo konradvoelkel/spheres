@@ -303,7 +303,7 @@ Needs Konrad:
   kernel needs about 20 s for 18 and more than two minutes for 24, measured 2026-12-23). First step: rows as bit masks in one `Nat` with `Nat.xor` instead of lists of pairs, and the check split by degree; beyond degree 30 also a fifth variable in `var`.
 - [ ] Bounds for the stems 91 to 152 (`research/stem-bounds.md` §5): comparison with tmf, the next step towards groups.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,
-  104, 105, 109 and 123 one factor 2 of the order. Look for lemmas in print that settle them, and for the 3-primary part beyond stem 106.
+  104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (problem `c2_fixed_points_split_diagonal`, rule `fixed_points_split_2w`): a second reader for what the

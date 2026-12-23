@@ -89,9 +89,22 @@ cofibre's table read as zero), are in `research/tau-multiples.md`. The cofibres 
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**The stems 92, 97 and the 2-primary part of 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+**The stems 92, 97 and the 2-primary parts of 109 and 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
 
-**Next**: the stems with one open factor 2: 94, 98, 101, 104, 105, 109, 123. What the published tables leave open there says where our own programs are needed.
+**One open factor 2.** Stem 109 had one and is settled (2026-12-23): $d_5(D_{11})$ is not zero, because it is not zero on the cofibre of τ, in the table of Isaksen, Wang and Xu and
+in ours; so `classical_stable_pi_109_two_primary_lwx`, and at most $2^4$ in stem 108. In the other six the ledger decides nothing. The data set (its version of 2025-02-15 is the latest) leaves
+these questions; names from it:
+
+| Stem | Open | What we know |
+|---|---|---|
+| 94 | does $h_2g_3$ ($d_{11}$) or $h_1x_{94,8}$ ($d_7$) hit $\Delta^3h_2c_1$? | over $\mathbb C$ it would be a $d_9$ or $d_5$ to the τ-torsion class $\Delta^2h_1^2g_2$; on $C\tau$ that class of the top cell has $d_3=\Delta^3h_2c_1$ |
+| 98 | $d_7$ or a later one on $M_1h_2$ (99,7) | permanent on $C\tau$; targets in filtration 14, 15 |
+| 101 | $d_9$ or $d_{13}$ on $x_{101,7}$ | targets $g\,\Delta^2d_1$ and $g^5$ |
+| 104 | $d_6$ or a later one on $h_0h_3x_{97,7}$ (104,9) | first target $e_0g\,x_{66,7}$ (103,15) |
+| 105 | $d_{12}$ or a later one on $C_1$ (106,6) | permanent on $C\tau$; first targets in filtration 18 |
+| 123 | $d_{12}$ or a later one on $x_{123,9}+h_0x_{123,8}$ | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
+
+The weight alone does not exclude the case of 94: a class can support a shorter differential to a τ-torsion class over $\mathbb C$ while its τ-multiple hits a class of smaller weight.
 
 Later, in this order, and not started: the ledger decides which are worth it.
 
