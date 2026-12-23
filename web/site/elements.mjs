@@ -45,8 +45,18 @@ function whatHtml(e) {
   ].join("; ");
 }
 
+const generators = (k) => TABLES.flatMap((t) => t.elements.filter((e) => e.source.k === k && e.basis).map((e) => ({ ...e, k, t })));
+
+/** One line for the drawer and for the page of a table: the generators of a stem with their orders. */
+export function generatorsLine(k) {
+  const mine = generators(k);
+  if (!mine.length) return "";
+  const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? "" : ` (order ${e.order})`)).join(", ");
+  return `${list}. <a href="${stemUrl(k)}#generators">What they are</a>`;
+}
+
 export function elementsHtml(k) {
-  const mine = TABLES.flatMap((t) => t.elements.filter((e) => e.source.k === k && e.basis).map((e) => ({ ...e, k, t })));
+  const mine = generators(k);
   if (!mine.length) return "";
   const two = mine.some((e) => e.detected_by);
   const products = RELATIONS.filter((r) => r.kind === "product");
@@ -63,7 +73,7 @@ export function elementsHtml(k) {
     `${mine.map((e) => tex(e.name)).join(", ")}.` +
     (two
       ? ' At the prime 2 the <a href="/ext/">Adams classes</a>, and with them the orders, are <a href="/data/ext/low-stems-2.json">our own ' +
-        "computation</a>. The names come from the sources, which also confirm that no larger order is hidden. A class fixes an element only up to " +
+        "computation</a>. The names come from the sources, and so does what the classes do not show. A class fixes an element only up to " +
         "elements of higher filtration."
       : "") +
     "</p>\n" +

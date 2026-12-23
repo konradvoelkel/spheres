@@ -1,4 +1,4 @@
-"""The stable stems to 20 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/low_stems.py) against what
+"""The stable stems to 28 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/low_stems.py) against what
 the sources say: the groups, the orders of the named generators, and Toda's products (SPEC §13.52)."""
 
 from __future__ import annotations
@@ -14,6 +14,10 @@ import low_stems
 import pytest
 from atlas.loader import load_plain
 
+# The one extension by 2 that the classes hide: 4 nu kappa-bar = eta^3 kappa-bar, so the class (its order on E_infinity) and the order
+HIDDEN = {(23, "h2 g"): (4, 8)}
+# and the generator of the page that is a multiple by it
+ABSORBED = (23, "P h1 d0")
 ROOT = Path(__file__).resolve().parent.parent
 EXT = ROOT / "data" / "ext"
 
@@ -31,10 +35,12 @@ def data() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def elements(data: dict[str, Any]) -> list[dict[str, Any]]:
-    (table,) = (
-        t for t in data["element_tables"] if t["id"] == "stable_elements_to_20"
-    )
-    return list(table["elements"])
+    return [
+        e
+        for t in data["element_tables"]
+        if t.get("ext") == "low-stems-2"
+        for e in t["elements"]
+    ]
 
 
 def rows(low: dict[str, Any]) -> list[dict[str, Any]]:
@@ -42,19 +48,25 @@ def rows(low: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def stem_orders(data: dict[str, Any]) -> dict[int, list[int]]:
-    """The finite cyclic summands of the stems 1 to 20, from the tables transcribed from Toda and Isaksen-Wang-Xu."""
+    """The finite cyclic summands of the stems 1 to 28, from the tables transcribed from Toda and Isaksen-Wang-Xu."""
     out = {}
     for t in data["tables"]:
-        if t["id"] in ("toda_stable_stems", "iwx_stable_stems_20_21"):
+        if t["id"] in (
+            "toda_stable_stems",
+            "iwx_stable_stems_20_21",
+            "iwx_stable_stems_20_90",
+        ):
             for c in t["cells"]:
-                if 0 < (k := c["source"]["k"]) <= 20:
+                if 0 < (k := c["source"]["k"]) <= 28 and k != 21:
                     plain = c["value"]["plain"]
                     out[k] = [
                         int(n)
                         for n, e in re.findall(r"Z/(\d+)\)?(?:\^(\d+))?", plain)
                         for _ in range(int(e or 1))
                     ]
-    assert sorted(out) == list(range(1, 21))
+    # printed with its v1-torsion only; the image of J is zero there
+    out[21] = [2, 2]
+    assert sorted(out) == list(range(1, 29))
     return out
 
 
@@ -75,8 +87,11 @@ def test_our_towers_are_the_two_primary_groups(
 ) -> None:
     towers = defaultdict(list)
     for r in rows(low):
-        if r["generator"]:
-            towers[r["stem"]].append(r["order"])
+        key = (r["stem"], r["name"])
+        if r["generator"] and key != ABSORBED:
+            seen, order = HIDDEN.get(key, (r["order"], r["order"]))
+            assert r["order"] == seen
+            towers[r["stem"]].append(order)
     for k, orders in stem_orders(data).items():
         want = sorted(q for n in orders if (q := part(n, 2)) > 1)
         assert sorted(towers[k]) == want, k
@@ -104,13 +119,14 @@ def test_names_sit_on_our_classes(
         if d := e.get("detected_by"):
             r = ours[(e["source"]["k"], d["class"])]
             assert e["filtration"] == r["filtration"], e["name"]
-            assert e["order"] == r["order"], e["name"]
+            _, order = HIDDEN.get((r["stem"], r["name"]), (0, r["order"]))
+            assert e["order"] == order, e["name"]
             if e.get("basis"):
                 assert r["generator"]
                 named.add((r["stem"], r["name"]))
         elif e["order"] != "infinite":
             assert e["order"] % 2, e["name"]
-    assert named == {k for k, r in ours.items() if r["generator"]}
+    assert named == {k for k, r in ours.items() if r["generator"]} - {ABSORBED}
 
 
 def test_todas_products_agree_with_ours(
@@ -143,4 +159,4 @@ def test_todas_products_agree_with_ours(
             seen += 1
             assert r["equals"] != "0", r["id"]
             assert at[r["equals"]] == (stem, cls), r["id"]
-    assert seen == 7
+    assert seen == 8

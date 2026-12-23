@@ -14726,26 +14726,26 @@ tables:
     verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) every cell and the generators checked against Toda, pp. 186–189; Kervaire (1960) read on 2026-12-07 (claude-opus-5-5) on the page images of pp. 267–268 of the OCR''d scan: Toda''s Z/2 is as Kervaire cites him, and the match with η∘μ is the atlas''s'}
     added: '2026-12-04'
     cells:
-      - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}, note: 'generators (Toda p. 189): ι'}
-      - {source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): η'}
-      - {source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): η²'}
-      - {source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: Z/24}, note: 'generators (Toda p. 189): ν, α₁ (Z/8 ⊕ Z/3)'}
+      - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
       - {source: {k: 4}, value: {latex: '0', plain: '0'}}
       - {source: {k: 5}, value: {latex: '0', plain: '0'}}
-      - {source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): ν²'}
-      - {source: {k: 7}, value: {latex: '\mathbb{Z}/240', plain: Z/240}, note: 'generators (Toda p. 189): σ, α₂, α₁,₅ (Z/16 ⊕ Z/3 ⊕ Z/5)'}
-      - {source: {k: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): ν̄, ε'}
-      - {source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 'generators (Toda p. 189): ν³, μ, η∘ε'}
-      - {source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: Z/6}, note: 'generators (Toda p. 189): η∘μ, β₁ (Z/2 ⊕ Z/3)'}
-      - {source: {k: 11}, value: {latex: '\mathbb{Z}/504', plain: Z/504}, note: 'generators (Toda p. 189): ζ, α′₃, α₁,₇ (Z/8 ⊕ Z/9 ⊕ Z/7)'}
+      - {source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 7}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
+      - {source: {k: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: Z/6}}
+      - {source: {k: 11}, value: {latex: '\mathbb{Z}/504', plain: Z/504}}
       - {source: {k: 12}, value: {latex: '0', plain: '0'}}
-      - {source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: 'generators (Toda p. 189): α₁∘β₁'}
-      - {source: {k: 14}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): σ², κ'}
-      - {source: {k: 15}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: Z/480 + Z/2}, note: 'generators (Toda p. 189): ρ, η∘κ, α₄, α₂,₅ (Z/32 ⊕ Z/2 ⊕ Z/3 ⊕ Z/5)'}
-      - {source: {k: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): η*, η∘ρ'}
-      - {source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 'generators (Toda p. 189): η∘η*, ν∘κ, η²∘ρ, μ̄'}
-      - {source: {k: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}, note: 'generators (Toda p. 189): ν*, η∘μ̄'}
-      - {source: {k: 19}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: Z/264 + Z/2}, note: 'generators (Toda p. 189): ζ̄, σ̄, α₅, α₁,₁₁ (Z/8 ⊕ Z/2 ⊕ Z/3 ⊕ Z/11)'}
+      - {source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {source: {k: 14}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 15}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: Z/480 + Z/2}}
+      - {source: {k: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {source: {k: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
+      - {source: {k: 19}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: Z/264 + Z/2}}
   - id: araki_iriye_low_stems
     atlas: c2_stable
     title: Low $C_2$-equivariant stable stems, after Araki–Iriye
@@ -20673,6 +20673,47 @@ element_tables:
       - {name: '\bar\kappa', source: {k: 20}, order: 8, basis: true, filtration: 4, detected_by: {class: 'g'}, note: 'in the fourfold bracket $\langle\kappa,2,\eta,\nu\rangle$ (Isaksen–Wang–Xu)'}
       - {name: '4\bar\kappa', source: {k: 20}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}}
       - {name: '\beta_1^2', source: {k: 20}, order: 3, basis: true}
+  - id: stable_elements_21_to_28
+    atlas: classical_stable
+    title: Generators of the stable stems 21 to 28
+    base: {id: integral}
+    status: proved
+    statement: >-
+      Generators of $\pi^s_k$ for $21\leq k\leq28$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
+      (`scripts/low_stems.py`), up to stem 28, where its tables decide every differential. The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
+      only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
+      continue Toda's names from the stems to 19.
+    citations:
+      - {ref: Ravenel2003, locator: 'Tables A3.3 (p. 367) and A3.4 (p. 369)', role: confirmation, note: 'the 2-primary elements outside the v₁-periodic part, with their Adams classes; α₁β₁² and β₂ at 3'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 15, 18 and 24 (v3, pp. 97, 125, 127, 134)', role: confirmation, note: 'ρ₂₃ and μ₂₅ with their classes; the hidden products by 2, η and σ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'the rows of all six tables read on page images. The classes at 2 come from the atlas''s own tables; the orders agree with its values for these stems, with the one hidden extension (tests/test_low_stems.py)'}
+    added: '2026-12-23'
+    ext: low-stems-2
+    elements:
+      - {name: '\sigma^3', source: {k: 21}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, note: 'the class is also $h_3^3$'}
+      - {name: '\eta\bar\kappa', source: {k: 21}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}}
+      - {name: '\nu\bar\sigma', source: {k: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}}
+      - {name: '\eta^2\bar\kappa', source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^*\sigma', source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
+      - {name: '\nu\bar\kappa', source: {k: 23}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, note: 'of order 8, not 4 as the column of classes suggests: $4\nu=\eta^3$, and $\eta^3\bar\kappa$ is not zero'}
+      - {name: '4\nu\bar\kappa', source: {k: 23}, order: 2, filtration: 9, detected_by: {class: 'P h1 d0'}}
+      - {name: '\rho_{23}', source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
+      - {name: '\alpha_6''', source: {k: 23}, order: 9, basis: true, note: 'generates the image of J at 3'}
+      - {name: '\alpha_1\beta_1^2', source: {k: 23}, order: 3, basis: true}
+      - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
+      - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
+      - {name: '\alpha_{1,13}', source: {k: 23}, order: 13, basis: true, note: 'generates the image of J at 13'}
+      - {name: '\eta\eta^*\sigma', source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
+      - {name: '\eta\rho_{23}', source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^2\rho_{23}', source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
+      - {name: '\mu_{25}', source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
+      - {name: '\nu^2\bar\kappa', source: {k: 26}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}}
+      - {name: '\eta\mu_{25}', source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
+      - {name: '\beta_2', source: {k: 26}, order: 3, basis: true}
+      - {name: '\zeta_{27}', source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
+      - {name: '4\zeta_{27}', source: {k: 27}, order: 2, filtration: 15, detected_by: {class: 'P^3 h1^3'}, note: 'equal to $\eta^2\mu_{25}$ by our table'}
+      - {name: '\alpha_7', source: {k: 27}, order: 3, basis: true, note: 'generates the image of J at 3'}
+      - {name: '\kappa^2', source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
@@ -21057,6 +21098,32 @@ relations:
     citations:
       - {ref: Ravenel2003, locator: 'Table A3.3, stem 20 (p. 367)'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'Ravenel lists 4κ̄ with the Adams–Novikov name α²_{2/2}β₃, the product of the names of ν, ν and κ. In the atlas''s own table h₂²d₀ = h₀²g is the last class of the stem, so the products agree exactly (tests/test_low_stems.py)'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_eta_2_bar_kappa
+    atlas: classical_stable
+    title: '$\eta\cdot \eta^2\bar\kappa=4\nu\bar\kappa$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\eta^2\bar\kappa']
+    equals: '4\nu\bar\kappa'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190', note: 'η³ = 4ν, here multiplied by κ̄'}
+      - {ref: Ravenel2003, locator: 'Table A3.3, stem 23 (p. 367)', role: confirmation, note: 'four times the element of h₂g is detected by Ph₁d₀'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125)', role: confirmation, note: 'the hidden 2 extension from τh₀h₂g to Ph₁d₀'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page images'}
+    added: '2026-12-23'
+  - id: stable_product_varepsilon_times_bar_kappa
+    atlas: classical_stable
+    title: '$\varepsilon\cdot \bar\kappa=\kappa^2$'
+    base: {id: integral}
+    kind: product
+    of: ['\varepsilon', '\bar\kappa']
+    equals: '\kappa^2'
+    status: proved
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 24 (v3, p. 134)', note: 'the product is detected by d₀²'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image; exact because the 2-primary part of stem 28 is ℤ/2'}
     added: '2026-12-23'
   - id: stable_bracket_bar_nu
     atlas: classical_stable
@@ -26619,6 +26686,29 @@ notes:
       - {ref: Toda1962, locator: 'table of generators, p. 189; Theorem 14.1 i), p. 190', role: original, note: '4ν = η³ and 4ν* = η²η*'}
       - {ref: Ravenel2003, locator: 'Table A3.3 (pp. 366–367)', role: exposition, note: 'the elements outside the v₁-periodic part, with their Adams and Adams–Novikov names'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'all three read on page images; the columns of classes are in the atlas''s own table data/ext/low-stems-2.json'}
+  - id: two_primary_outside_j_21_to_28
+    kind: numerology
+    title: Stems 21 to 28 at the prime 2 — the multiples of $\bar\kappa$
+    text: >-
+      Without the image of J and Adams's elements $\mu$, most of the 2-primary part of these stems comes from $\bar\kappa$ in stem 20. Multiplying by $\eta$ gives $\eta\bar\kappa$ in stem 21 and
+      $\eta^2\bar\kappa$ in stem 22; multiplying by $\nu$ gives $\nu\bar\kappa$ in stem 23 and $\nu^2\bar\kappa$ in stem 26; multiplying by $\varepsilon$ gives $\varepsilon\bar\kappa=\kappa^2$ in stem 28.
+      The $\mathbb{Z}/8$ in stem 23 is generated by $\nu\bar\kappa$. Its order is 8 because $4\nu=\eta^3$ and $4\nu\bar\kappa=\eta^3\bar\kappa$ is not zero. The column of classes over $\nu\bar\kappa$ in the
+      Adams spectral sequence has only two members, so this is the first extension by 2 that it hides. Four more $\mathbb{Z}/2$ remain: $\sigma^3$ in stem 21, $\nu\bar\sigma$ in stem 22, $\eta^*\sigma$ in
+      stem 23 and $\eta\eta^*\sigma$ in stem 24. In stems 25 and 27 nothing is left.
+    about:
+      - {atlas: classical_stable, source: {k: 21}}
+      - {atlas: classical_stable, source: {k: 22}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 24}}
+      - {atlas: classical_stable, source: {k: 25}}
+      - {atlas: classical_stable, source: {k: 26}}
+      - {atlas: classical_stable, source: {k: 27}}
+      - {atlas: classical_stable, source: {k: 28}}
+    citations:
+      - {ref: Ravenel2003, locator: 'Table A3.3 (p. 367)', role: exposition, note: 'the elements outside the v₁-periodic part, stems 21 to 28'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 15, 18, 24 (v3, pp. 125, 127, 134)', note: 'the first hidden extension by 2 is in stem 23; η²κ̄, η*σ and εκ̄'}
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190', role: original, note: '4ν = η³'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'all read on page images; the columns of classes are in the atlas''s own table data/ext/low-stems-2.json'}
   - id: odd_torsion_outside_image_of_j
     kind: numerology
     title: $\mathbb{Z}/3$ in stem 10, $\mathbb{Z}/5$ in stem 38, $\mathbb{Z}/7$ in stem 82 — odd torsion outside the image of J

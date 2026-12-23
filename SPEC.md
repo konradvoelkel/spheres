@@ -2987,22 +2987,29 @@ our main areas has one logo identity, i.e. one image for ext, another for lean, 
   on paper, or with forced colours. Without script and `aria-hidden`; it does not move.
 - The logo, the favicon and the signs of the atlases (§13.30) stay as they are.
 
-### 13.52 The stable stems 0 to 20: generators, products, reasons (Konrad, 2026-12-23; implemented the same day)
+### 13.52 The stable stems 0 to 28: generators, products, reasons (Konrad, 2026-12-23; implemented the same day, to stem 20 and then to 28)
 
 Konrad: "shouldn't we also be able to fully deduce the first 20 stable stems on our own from our spectral sequence computations [...] a single source of
 truth prevents divergence and mistakes."
 
 - **Computed here, at 2.** `scripts/low_stems.py` writes `data/ext/low-stems-2.json` from our own tables: which classes survive, the columns under
   multiplication by $h_0$, the products by $h_1$ and $h_2$. Input: Ext over ℂ with its weights and the differentials of the cofibre of τ. The program stops if a
-  differential is undecided. In this range none is. The columns are the 2-primary groups of the atlas in every stem 1 to 20.
+  differential is undecided. In this range none is. The columns are the 2-primary groups of the atlas in every stem 1 to 28,
+  but for one hidden extension by 2 in stem 23 ($4\nu\bar\kappa=\eta^3\bar\kappa$).
+- **Why 28.** In stem 29 one class is left, which $d_3$ of the class at (30, 6) hits by a multiple of τ. These tables do not see it; the ledger of `research/tau-multiples.md` does.
+  From stem 30 on more is open.
+- **No gap is read as a zero.** The file of the cofibre leaves $h_1$-towers out. A class whose image is not in it gets its differential from the tower or by Leibniz, or the program stops.
+  A first version took "not in the file" for "no differential" and kept $Pe_0$ in stem 25; the comparison with the groups showed it.
 - **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
 - **Read in sources.** What a computation cannot give or does not show: the names, which are a convention; which element of a class a name means; products hidden in Ext
-  ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. One element table, `stable_elements_to_20`, and relations from Toda 1962, p. 189 and Theorem 14.1.
+  ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. Two element tables, `stable_elements_to_20` and `stable_elements_21_to_28`, and relations, most from Toda 1962, p. 189 and Theorem 14.1.
 - **Compared.** `tests/test_low_stems.py`: the groups, the order, class and filtration of every generator, and Toda's products by powers of η and ν where the
   classes show them. So a slip in a transcription or in a program fails a test.
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that
-  are zero, and where its generators lead. The note `two_primary_outside_j_to_stem_20` says what the image of J leaves at 2.
+  are zero, and where its generators lead. The note `two_primary_outside_j_to_stem_20` says what the image of J leaves at 2;
+  `two_primary_outside_j_21_to_28` does so for the later stems.
+- **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables; the notes on the cells that repeated them are gone.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 
