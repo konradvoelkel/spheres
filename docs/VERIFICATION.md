@@ -4946,6 +4946,19 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   classes of `algnov` 0.2.0 through the maps from and to the sphere.
 - Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.
 
+### 2026-12-23 — Corrections in seven notes, and the essays (claude-opus-5-6)
+
+- Ananyevskiy–Levine–Panin, arXiv 1504.04860v1, text layer, Remark 5 (p. 10): the rational group is "in general not zero"; for a number field $H^1(K,\mathbb{Q}(n))$ has dimension $r_2$ ($n$ even)
+  or $r_1+r_2$ ($n$ odd). Note `motivic_serre_finiteness`: over $\mathbb{Q}$, $(-1,-2)$ is torsion and $(-1,-3)$ has rank 1.
+- Guillou–Isaksen, arXiv 1907.01539v1, text layer, p. 1: whether $\eta$ has fixed points of degree $2$ or $-2$ depends on orientations. Belmont–Xu–Zhang, arXiv 2211.04611v1, Theorem 1.3: $2=\omega_0+\rho\eta$ and
+  $\eta\omega_0=0$, so $2$ in their choice. Note `bredon_landweber_coweight_zero`.
+- Hatcher, VBKT, §4.1 (p. 108): complex K-theory gives $a_n/2$, real K-theory $a_n$. Note `k3_and_twenty_four`.
+- The atlas's own values against the notes: stems 70 and 71 (`three_primary_classes_stems_31_80`), completions at $\eta$ (`beyond_k1_local_sphere`), weight 0 over $\mathbb{R}$ (`beyond_real_closed_fields`),
+  $\eta\sigma$ in stem 8 (`eta_j_family`; Mahowald's page was not read again).
+- For the essays read again: Adams 1966, Theorems 1.5 and 1.6 (pp. 21–22; for $4n-1\equiv7\pmod8$ the order is known up to a factor 2); Isaksen–Wang–Xu 2023, arXiv v3, Theorem 1.5 and Conjecture 1.7 with the paragraphs
+  after it (pp. 9–10); Freed, (5.60)–(5.63). Everything else in them rests on the checks of the notes they draw on. The atlas's own steps: the kernel of $\pi_7(S^4)\to\pi_8(S^5)$ has component $\pm2$ in
+  $\mathbb{Z}$, 15 smooth 7-spheres without orientation, the table of bounds at the prime 2.
+
 ### 2026-12-23 — The 2-primary 109-stem (claude-opus-5-6)
 
 - Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d; dated 2025-02-15, the latest version by DataCite), read by a script. `S0_AdamsE2_ss.csv`: six permanent classes of stem 109 that

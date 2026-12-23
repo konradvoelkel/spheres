@@ -5,6 +5,14 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- The page of a stable stem says why the group is what it is: "Why this group" lists the notes about the stem, for example eleven for
+  [stem 3](https://spheres.konradvoelkel.com/classical-stable/stem/3/#why), which until now only the drawer of the grid showed. Five essays with a page each tell the main
+  subjects at length: [why 24](https://spheres.konradvoelkel.com/notes/why-24/), [the image of J](https://spheres.konradvoelkel.com/notes/image-of-j/) (with its "ruler" as a
+  figure), [exotic spheres](https://spheres.konradvoelkel.com/notes/exotic-spheres/), [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/) and
+  [exponents](https://spheres.konradvoelkel.com/notes/exponents/).
+- Corrected in the notes: over $\mathbb{Q}$ the group $\pi_{-1,-2}(\mathbb{1})$ is torsion (the note on motivic Serre finiteness said that no such group over a number field is);
+  the first of Mahowald's elements $\eta_j$ can be taken in the image of J, only the later ones cannot; the complex e-invariant detects 12 in stem 3, not 24. Two notes that
+  gave the fixed points of $\eta$ different signs now say that the sign is a choice of orientation. Three notes no longer call something open or missing that the atlas has.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points

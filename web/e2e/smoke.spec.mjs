@@ -166,6 +166,32 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   expect(w.errors).toEqual([]);
 });
 
+test("a stem says why: its notes and essays; the five essays, also on a phone", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/stem/3/");
+  const why = page.locator("#why + ul.why");
+  await expect(why.locator('a[href="/notes/#k3_and_twenty_four"]')).toBeVisible();
+  await expect(why.locator('a[href="/notes/image-of-j/"]')).toBeVisible();
+  await why.locator('a[href="/notes/why-24/"]').click();
+  await expect(page.locator("h1")).toHaveText("Why the third stable stem is ℤ/24");
+  await page.goto("/classical-stable/stem/126/");
+  await expect(page.locator('ul.why a[href="/notes/#kervaire_invariant_one"]')).toBeVisible();
+  await page.goto("/notes/");
+  const essays = await page.locator("#essays ~ ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(essays.length).toBe(5);
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const path of [...essays, "/classical-stable/stem/3/"]) {
+    await page.goto(path);
+    expect([path, await page.evaluate(() => document.documentElement.scrollWidth)]).toEqual([path, 375]);
+  }
+  await page.goto("/notes/image-of-j/");
+  await expect(page.locator(".j-ruler svg")).toBeVisible();
+  // a note leads to its essay
+  await page.goto("/notes/#image_of_j_orders");
+  await expect(page.locator('#image_of_j_orders a[href="/notes/image-of-j/"]')).toBeVisible();
+  expect(w.errors).toEqual([]);
+});
+
 test("the dissent page lists an erratum, and the drawer of a cell it is about links to it", async ({
   page,
   baseURL,

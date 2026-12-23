@@ -39,7 +39,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
   rephrased, and into the pattern of `tests/test_public_notes.py`.
-- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
+- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the
   classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
@@ -245,8 +245,8 @@ Display (correctness first):
   rule that a $0$ of the same localization replaces an unevaluated value. Over Spec ℤ not done.
 
 Finding one's way:
-- [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
-  Hopf fibration, or the stem-k diagonal of the grid).
+- [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).
+- [ ] The essays on `/notes/` have a figure only for the image of J. The Hopf fibrations (linked circles) and the K3 argument would gain most from one.
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/`: a "Known parts" column (2-complete, rational) beside each open cell (the tables are split into one page
   per atlas since 2026-12-07).
