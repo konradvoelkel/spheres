@@ -1334,7 +1334,9 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
 | `/refs/` | bibliography with backlinks |
-| `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
+| `/lean/` | what a proof covers, what is proved, targets (§5.5) |
+| `/lean/statements/`, `/lean/statements/<atlas>/`, `/lean/statements/maps/` | every generated statement by atlas, the map rules' statements, skipped items with reasons (§13.50) |
+| `/lean/definitions/`, `/lean/elsewhere/` | the notions defined by hand, companions, toolchain; formalizations in other projects and systems (§13.50) |
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
 | `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
@@ -2931,6 +2933,18 @@ text layers, dates of receipt and the origin of a DOI belong in `docs/VERIFICATI
 - **The count of papers read** on `/`, `/about/` and `/refs/` is not a count of papers read in full: the first reading looked only for statements, not for proofs, and
   most papers were read in part.
 - **`/data/spheres.bib`** has every reference as BibTeX.
+
+### 13.50 Long pages split (Konrad, 2026-12-23)
+
+"More machinery can be hidden in drawers or sub pages. Several pages have ultra long data sections that might be better off on their own pages."
+Folding (§13.31) made the pages shorter to look at, not to load or to find something in.
+
+- A page answers its question on the first screen. A list of more than about 40 long items keeps a line per item and gives each item, or each group of items,
+  a page of its own. A drawer is for detail of one item.
+- **Addresses stay.** An anchor that existed still arrives: either the line with the old id stays on the page and links on, or the page names the old anchors by
+  their beginning in `<template id="moved" data-moved>` and `web/assets/download.js` forwards. Without JavaScript the reader lands on the old page, which links
+  the new one.
+- Built: `/lean/` (36,700 words to 4,600).
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

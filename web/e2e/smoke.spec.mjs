@@ -103,7 +103,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
-  await page.goto("/lean/#lean-heller_ormsby_iso");
+  await page.goto("/lean/#lean-heller_ormsby_iso"); // the address until 2026-12-23: forwarded (SPEC §13.50)
+  await expect(page).toHaveURL(/\/lean\/statements\/maps\/#lean-heller_ormsby_iso$/);
   const st = page.locator("details#lean-heller_ormsby_iso");
   await expect(st).toHaveJSProperty("open", true);
   await expect(st.locator("pre")).toBeInViewport();
@@ -1243,14 +1244,47 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await expect(page.locator("h1")).toHaveText("Lean 4 formalization of homotopy groups of spheres: roadmap");
   await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while its proof has a sorry");
   // every notion is a definition, so the page does not speak of placeholders (Konrad, 2026-12-16); other projects' rules may
-  for (const s of [".lede", "nav.subnav", ".lean-summary", "#glossary + p", "#toolchain + dl"])
-    await expect(page.locator(s).first()).not.toContainText(/placeholder/i);
+  const noPlaceholder = async (selectors) => {
+    for (const s of selectors) await expect(page.locator(s).first()).not.toContainText(/placeholder/i);
+  };
+  await noPlaceholder([".lede", "nav.subnav", ".lean-summary"]);
   const cards = page.locator(".cards.lean-summary .card");
   await expect(cards).toHaveCount(3);
   // proved first, then what is stated but not proved, and the counts add up to every statement
   await expect(cards.nth(0).locator("h3")).toHaveText(/^\d+ formally proved with Lean$/);
   await expect(cards.nth(1).locator("h3")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
   await expect(cards.nth(2).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
+  // every card is a link to where its statements are listed (Konrad, 2026-12-07)
+  const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual(["#proved", "/lean/statements/", "/lean/statements/#skipped"]);
+  await cards.nth(0).locator("h3 > a").click();
+  await expect(page).toHaveURL(/#proved$/);
+  await expect(page.locator("#proved")).toHaveText("Proved in Lean");
+  // the catalogue on pages of its own (SPEC §13.50); an old address of each kind still arrives
+  for (const [anchor, path] of [
+    ["effort-arend_lib_homotopy", "/lean/elsewhere/"],
+    ["glossary", "/lean/definitions/"],
+    ["lean-def-StableStem", "/lean/definitions/"],
+    ["atlas-classical_su", "/lean/statements/su/"],
+    ["skipped", "/lean/statements/"],
+  ]) {
+    await page.goto(`/lean/#${anchor}`);
+    await expect(page).toHaveURL(new RegExp(`${path}#${anchor}$`));
+    await expect(page.locator(`#${anchor}`)).toBeInViewport();
+    await page.goto("about:blank");
+  }
+  await page.goto("/lean/statements/");
+  // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
+  await expect(page.locator("#open-values")).toHaveText("Open values");
+  await expect(page.locator("#open-values + p")).toContainText(/^\d+ values? of the atlas (is|are) open/);
+  await expect(page.locator("#open-values ~ ul").first().locator("li a").first()).toBeVisible();
+  await expect(page.locator("#skipped ~ .tablewrap").first()).not.toContainText("The value is open");
+  await page.goto("/lean/definitions/");
+  await noPlaceholder(["#glossary + p", "#toolchain + dl"]);
+  await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
+  await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
+  await expect(page.locator("#glossary + p")).toContainText("this project defines it");
+  await page.goto("/lean/elsewhere/");
   // the other proof systems come in three groups, homotopy type theory first (Konrad, 2026-12-16)
   await expect(page.locator("#other-systems ~ h3")).toHaveText([
     "HoTT",
@@ -1263,21 +1297,6 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
       .first()
       .locator("#effort-arend_lib_homotopy, #effort-rzk_shott, #effort-unimath_circle_ktheory"),
   ).toHaveCount(3);
-  // every card is a link to where its statements are listed (Konrad, 2026-12-07)
-  const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(hrefs).toEqual(["#proved", "#by-atlas", "#skipped"]);
-  for (const h of new Set(hrefs)) await expect(page.locator(h)).toHaveCount(1);
-  // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
-  await expect(page.locator("#open-values")).toHaveText("Open values");
-  await expect(page.locator("#open-values + p")).toContainText(/^\d+ values? of the atlas (is|are) open/);
-  await expect(page.locator("#open-values ~ ul").first().locator("li a").first()).toBeVisible();
-  await expect(page.locator("#skipped ~ .tablewrap").first()).not.toContainText("The value is open");
-  await cards.nth(0).locator("h3 > a").click();
-  await expect(page).toHaveURL(/#proved$/);
-  await expect(page.locator("#proved")).toHaveText("Proved in Lean");
-  await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
-  await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
-  await expect(page.locator("#glossary + p")).toContainText("this project defines it");
   await page.goto("/motivic-stable/f/rso_first_stem/");
   await expect(page.locator("h2#lean + dl.facts")).toContainText("lean/AtlasOfSpheres/");
   // the C₂ stable stems are a real definition (EquivariantStable.lean)
@@ -1318,8 +1337,8 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await expect(n1i1.locator("pre")).not.toContainText("…");
   await expect(page.locator("#lean-toda_unstable_table-n2_i6 .lean-proof")).toContainText("proof not yet formalized");
   await expect(page.locator("#lean-toda_unstable_table-n2_i6 pre")).toContainText("sorry");
-  await n1i1.locator('pre a[href="/lean/#lean-def-spherePi_one_one"]').click();
-  await expect(page).toHaveURL(/\/lean\/#lean-def-spherePi_one_one$/);
+  await n1i1.locator('pre a[href="/lean/definitions/#lean-def-spherePi_one_one"]').click();
+  await expect(page).toHaveURL(/\/lean\/definitions\/#lean-def-spherePi_one_one$/);
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
   await expect(page.locator("#lean-def-spherePi_one_one")).toContainText("Circle.fundamentalGroupMulEquiv");
   // an item whose value is open has no statement (pi_1_0_of_s_2_1 stood here until it got one, 2026-12-18)
@@ -2144,27 +2163,27 @@ test("item pages: the answer first, the controls after the mathematics; a table'
 
 // SEO audit 2026-12-07, second round: the Lean boilerplate once. TauCeti.lean's definitions are a glossary on /lean/,
 // which item pages link; /lean/ says "proof not yet formalized" for sorry; the "proved in Lean" badge is a link.
-test("Lean boilerplate: the names once on /lean/, item pages link there, the badge links the statement", async ({
+test("Lean boilerplate: the names once on /lean/definitions/, item pages link there, the badge links the statement", async ({
   page,
   request,
 }) => {
   test.skip(NO_AUDIT, NO_AUDIT_WHY);
-  const lean = await (await request.get("/lean/")).text();
+  const lean = await (await request.get("/lean/definitions/")).text();
   expect(lean).toContain('<h2 id="glossary">What the names mean</h2>');
   for (const n of ["Sphere", "SpherePi", "StableStem", "spherePi_one_one"])
     expect(lean).toContain(`<pre id="lean-def-${n}">`);
   expect(lean).not.toContain("not proved yet (sorry)");
-  expect(lean).toContain("proof not yet formalized");
+  expect(await (await request.get("/lean/statements/maps/")).text()).toContain("proof not yet formalized");
   const url = "/classical-stable/e/classical_stable_pi_61/";
   const html = await (await request.get(url)).text();
   expect(html).not.toContain("What the names mean:");
   expect(html).not.toContain('<pre id="lean-def-');
-  expect(html).toContain('href="/lean/#glossary"');
-  expect(html).toContain('<a href="/lean/#lean-def-StableStem">StableStem</a>');
+  expect(html).toContain('href="/lean/definitions/#glossary"');
+  expect(html).toContain('<a href="/lean/definitions/#lean-def-StableStem">StableStem</a>');
   // a name defined in a second file: linked from its statement, with its file named
   const theta = await (await request.get("/classical-stable/e/classical_stable_pi_126_theta6/")).text();
   const def = "lean-def-StableStem-AdamsFiltrationAtLeast";
-  expect(theta).toContain(`<a href="/lean/#${def}">StableStem.AdamsFiltrationAtLeast</a>`);
+  expect(theta).toContain(`<a href="/lean/definitions/#${def}">StableStem.AdamsFiltrationAtLeast</a>`);
   expect(theta).toContain("AdamsFiltration.lean</code>: <a");
   expect(lean).toContain(`<pre id="${def}">`);
   // in file order: the notions of TauCeti.lean first
@@ -2629,10 +2648,14 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
   const atlas = await (await request.get("/atlas.json")).json();
   const effort = atlas.efforts.find((ef) => ef.kind !== "tool");
   const tool = atlas.efforts.find((ef) => ef.kind === "tool");
+  const settled = (p) => ["proved", "refuted"].includes(p.status);
+  const openProblem = atlas.problems.find((p) => !settled(p));
+  const solved = atlas.problems.find(settled);
   const became = [
-    ["efforts", effort.id, `/lean/#effort-${effort.id}`],
+    ["efforts", effort.id, `/lean/elsewhere/#effort-${effort.id}`],
     ["efforts", tool.id, `/tools/others/#effort-${tool.id}`],
-    ["problems", atlas.problems[0].id, `/open/#problem-${atlas.problems[0].id}`],
+    ["problems", openProblem.id, `/open/#problem-${openProblem.id}`],
+    ["problems", solved.id, `/open/solved/#problem-${solved.id}`],
     ["references", atlas.references[0].id, `/refs/#ref-${atlas.references[0].id}`],
   ];
   const row = { id: 1, status: "published", created: "2026-12-16T12:00:00Z", description: "x" };

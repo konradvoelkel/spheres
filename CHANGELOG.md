@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/lean/`](https://spheres.konradvoelkel.com/lean/) is an eighth as long: what a proof covers, what is proved, what to prove next. The statements by atlas, the definitions and the
+  formalizations elsewhere have pages of their own; old addresses are forwarded (`SPEC.md` §13.50).
 - [`/about/`](https://spheres.konradvoelkel.com/about/) says in its second paragraph who does what: Konrad Völkel decides what goes in, Claude does most of the work, nobody checks every entry.
 - $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved in Lean.
 - The atlas is by Konrad Völkel and the Atlas of Spheres Contributors: in `CITATION.cff`, in the attribution of `LICENSE-DATA.md` and in every citation the site

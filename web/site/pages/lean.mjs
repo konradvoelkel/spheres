@@ -417,7 +417,7 @@ for (const aid of leanAtlases) {
   page(leanAtlasUrl(aid), {
     title: `Lean statements: ${name}`,
     description: `The Lean 4 statements of the atlas “${name}”, item by item, with how far each proof is.`,
-    body: `<h1>Lean statements: ${esc(name)}</h1><p class="legend"><a href="${LEAN_PAGES.statements}">All atlases</a></p>${atlasLean(aid)}`,
+    body: `<h1 id="atlas-${aid}">Lean statements: ${esc(name)}</h1><p class="legend"><a href="${LEAN_PAGES.statements}">All atlases</a></p>${atlasLean(aid)}`,
   });
 }
 page(LEAN_PAGES.maps, {
