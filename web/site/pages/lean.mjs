@@ -8,21 +8,21 @@ import {
   proofLabel,
   proofShort,
   representative,
-  shortDecl,
   stmtCode,
 } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
-import { ATLAS_ORDER, atlases, B, CELL_OF, cellId, LEAN_BY, LN } from "../bundle.mjs";
+import { ATLAS_ORDER, atlases, B, LEAN_BY, LN, refs } from "../bundle.mjs";
 import { cap, plainLabel, plural } from "../text.mjs";
+import { REPO } from "../config.mjs";
+import { cellResult, provedResultsHtml } from "../lean-results.mjs";
 import { writeLater } from "../output.mjs";
-import { atlasTag, itemLink, itemTitleText, itemUrl, kindOf, leanHref, titleHtml } from "../links.mjs";
+import { atlasTag, itemLink, shortRef, itemTitleText, itemUrl, kindOf, leanHref, titleHtml } from "../links.mjs";
 import { itemBadge, leanProved } from "../badges.mjs";
 import { atlasButton, page, subnav } from "../frame.mjs";
 import { countOf, glossaryHtml, kindWord, leanDoc } from "../lean-blocks.mjs";
 import {
   COMPS,
   leanEntries,
-  leanStmtUrl,
   LS,
   mapRuleStmts,
   nProofs,
@@ -35,17 +35,18 @@ import {
   TC,
 } from "../lean-report.mjs";
 import {
+  atlasTargets,
   effortsChecked,
   effortTable,
-  hasDiff,
   IN_HOTT,
   IN_OLD_LEAN,
   IN_OTHER,
   LEAN4,
+  mathlibTargets,
   openTargets,
   OTHER_SYSTEMS,
   provedTargets,
-  targetRows,
+  targetObj,
   TARGETS_JSON,
 } from "../efforts.mjs";
 
@@ -116,36 +117,34 @@ const atlasLean = (aid) => {
   );
 };
 
-/** A proved statement by its group, π₃(S²), where it is about one cell; else by its declaration (SEO audit 2026-12-16:
- *  "n2_i3" said nothing to a reader). The declaration stays in the link's title. */
-function provedName(x, id) {
-  const a = x.cell && atlases[x.atlas];
-  const c = a && CELL_OF.get(`${x.atlas}#${cellId(x.cell.target || {}, x.cell.source || {}, a)}`);
-  return c?.group_tex ? tex(c.group_tex, false, `/lean/ ${x.decl}`) : `<code>${esc(shortDecl(x.decl, id))}</code>`;
-}
+// What "proved in Lean" says and what it does not, in one place; the other pages link here instead of repeating it.
+const COVERS =
+  '<h2 id="covers">What a proof covers</h2>\n<ul>' +
+  "<li><strong>The proof is checked by Lean's kernel.</strong> Nothing here is “proved in Lean” while its proof has a " +
+  "<code>sorry</code>, and the only axioms are Lean's standard three: <code>propext</code>, <code>Quot.sound</code> " +
+  'and <code>Classical.choice</code> (<a href="#toolchain">how this is audited</a>).</li>' +
+  "<li><strong>The statement is not.</strong> That it says what the atlas means, and that the definitions it uses are " +
+  "the right ones, a person has to read. Every statement is on the page of its item; the definitions are in the " +
+  "same repository, or in mathlib and TauCeti.</li>" +
+  "<li><strong>Whose definitions.</strong> Homotopy groups of spheres are mathlib's, stable stems TauCeti's. The " +
+  "C₂-equivariant, motivic and étale notions and the exceptional groups are defined in this project, and we know of " +
+  "nobody outside it who has checked them. That they agree with the literature is in general not proved in Lean.</li>" +
+  "<li><strong>A group, not its generators.</strong> A proved table cell gives the group up to isomorphism. Which " +
+  "element generates it is not part of the statement.</li>" +
+  "<li><strong>Some statements say less than the text of their item</strong>, for example that a group is not zero " +
+  "where the text names an element. " +
+  (REPO
+    ? `We keep <a href="${esc(REPO)}/blob/${esc(B.version.commit)}/research/lean-weaker-statements.md">a list</a> ` +
+      "of them; "
+    : "") +
+  "none of those we know of is proved so far.</li></ul>";
 
 const PROVED_SECTION =
   '<h2 id="proved">Proved in Lean</h2>\n' +
   (LN.audited
-    ? PROVED.map(({ audit, head, statements, items }) => {
-        if (!statements.length) return audit === "proved" ? "<p>No statement is proved yet.</p>" : "";
-        return (
-          `<h3>${head} <span class="legend">(${plural(statements.length, "statement")}, ` +
-          `${plural(items.length, "item")})</span></h3>\n` +
-          '<ul class="proved-list">' +
-          items
-            .map(
-              ([id, xs]) =>
-                `<li>${leanLink(id)}: ` +
-                xs
-                  .map((x) => `<a href="${esc(leanStmtUrl(x))}" title="${esc(x.decl)}">${provedName(x, id)}</a>`)
-                  .join(", ") +
-                "</li>",
-            )
-            .join("") +
-          "</ul>"
-        );
-      }).join("\n") +
+    ? (PROVED[0].statements.length
+        ? provedResultsHtml(PROVED[0].statements, (id) => titleHtml(kindOf(id)[1]))
+        : "<p>No statement is proved yet.</p>") +
       '<p class="legend">The same list as a file: <a href="/lean-proved.json" download>' +
       "<code>/lean-proved.json</code></a> (every proved statement with its item, page, declaration, file and " +
       'axioms class); all statements with their axioms are in <a href="/lean-audit.json">' +
@@ -158,9 +157,10 @@ const LEAN_SUB = subnav("Sections of this page", [
   [
     "Page",
     [
+      ["#covers", "Covers", "what a proof says"],
       ["#proved", "Proved", LN.audited ? `${PROVED[0].statements.length} in Lean` : "no audit"],
       ["#mathlib", "In mathlib", "and on the way"],
-      ["#targets", "Targets", "for autoformalization"],
+      ["#targets", "Targets", "to prove"],
       ["#glossary", "Names", "defined by hand"],
       ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
       ["#by-atlas", "By atlas", plural(LS.statements, "statement")],
@@ -212,6 +212,56 @@ const AGDA_AHEAD_HTML =
       `${leanLink("toda_stable_stems")}. The atlas has not run the project's build and has read only part of ` +
       "its files (the record says which). The Agda proofs are about the spheres of homotopy type theory; that " +
       "these agree with the classical ones is a known theorem, not itself formalized.</p>";
+// ---------- targets: statements with `sorry` that we would like to see proved, and how to begin ----------
+const SOURCE_ROLES = new Set(["original", "transcribed_from"]);
+const targetSource = (t) => {
+  const cs = targetObj(t)?.citations || [];
+  const c = cs.find((x) => SOURCE_ROLES.has(x.role)) || cs[0];
+  return c ? `${esc(shortRef(refs[c.ref]))}, ${inline(c.locator, t.item)}` : "";
+};
+const targetTable = (ts) =>
+  '<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Level</th>' +
+  '<th scope="col">Where it stands</th><th scope="col">Missing</th><th scope="col">To start from</th></tr></thead><tbody>' +
+  ts
+    .map((t) => {
+      const s = t.stmts[0];
+      const value = s && cellResult(s);
+      const src = targetSource(t);
+      return (
+        '<tr><th scope="row">' +
+        (s
+          ? `<a href="${esc(leanHref(t.item, leanAnchor(s.key)))}">${value ? tex(value, false, `/lean/ ${s.key}`) : titleHtml(t.it)}</a>` +
+            `<br><code class="legend">${esc(s.key)}</code>`
+          : itemLink(t.item)) +
+        (src ? `<br><span class="legend">${src}</span>` : "") +
+        `</th><td>${esc(t.difficulty || "")}</td><td>${inline(t.why, t.item)}</td><td>${t.missing ? inline(t.missing, t.item) : ""}</td>` +
+        `<td>${(t.needs || []).map((n) => `<code>${esc(n)}</code>`).join(", ")}</td></tr>`
+      );
+    })
+    .join("") +
+  "</tbody></table></div>";
+const TARGETS_SECTION =
+  '<h2 id="targets">Targets</h2>\n' +
+  "<p>Statements for anyone, or any program, looking for something to prove. Each is one declaration in the repository " +
+  "whose proof is <code>sorry</code>, with its source. None is a warm-up: what followed quickly from mathlib, TauCeti " +
+  "and our own theorems is proved. The levels are our guesses. The same list as JSON, with the Lean " +
+  'statements and all sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>\n' +
+  (atlasTargets.length ? targetTable(atlasTargets) : "<p>None selected at the moment.</p>") +
+  '\n<h3 id="prove-one">How to prove one</h3>\n<ol>' +
+  `<li>Clone ${REPO ? `<a href="${esc(REPO)}">the repository</a>` : "the repository"}.</li>` +
+  "<li>In the folder <code>lean/</code> run <code>lake exe cache get &amp;&amp; lake build</code>. mathlib comes from its " +
+  "cache (about 7 GB), TauCeti and our files are built from source.</li>" +
+  "<li>Open the statement's file, linked at the statement, and replace the <code>sorry</code> below the line " +
+  "<code>ATLAS-PROOF</code>. The statement above that line is generated and stays as it is.</li>" +
+  '<li>Open a pull request, or tell us where your proof is: <a href="/contribute/#lean-proof">both ways</a>' +
+  (REPO ? `; <a href="${esc(REPO)}/blob/${esc(B.version.commit)}/lean/README.md">what the Lean files contain</a>` : "") +
+  ".</li></ol>\n" +
+  (mathlibTargets.length
+    ? '<h3 id="targets-mathlib">With mathlib alone</h3>\n' +
+      "<p>Number theory behind the image of J. These need no homotopy theory and have no statement in our files yet, " +
+      `so writing the statement is part of the work.</p>\n${targetTable(mathlibTargets)}`
+    : "");
+
 page("/lean/", {
   title: "Lean 4 formalization of homotopy groups of spheres: roadmap",
   description:
@@ -234,8 +284,8 @@ page("/lean/", {
       : "Every proof is still <code>sorry</code>.") +
     " Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, " +
     "so the notions of the motivic, C₂-equivariant and étale statements are defined in this project, on mathlib " +
-    "and TauCeti. Nothing here is “proved in Lean” while its proof has a <code>sorry</code>. How a proof here stands to " +
-    'a table that a program of the atlas computed is said <a href="/ext/explainer/#layers">in plain words</a>.</p>\n' +
+    'and TauCeti. <a href="#covers">What a proof covers</a> is said below, and how a proof stands to a table that a ' +
+    'program of the atlas computed <a href="/ext/explainer/#layers">in plain words</a>.</p>\n' +
     '<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts ' +
     'for the atlas it starts from)</caption><thead><tr><th scope="col">Atlas</th>' +
     ["entry", "table", "family", "rule", "map_rule"]
@@ -273,42 +323,14 @@ page("/lean/", {
       .join("; ") +
     "</a></p></div>\n" +
     "</div>\n" +
-    `${PROVED_SECTION}\n` +
+    `${COVERS}\n${PROVED_SECTION}\n` +
     '<h2 id="mathlib">In mathlib and on the way</h2>\n' +
     "<p>What mathlib and other Lean 4 projects already have that bears on the atlas, and who works on what: " +
     "recorded so that work can be coordinated, not duplicated. The end goal is every statement of the atlas " +
     "checked in Lean.</p>\n" +
     `${effortTable(LEAN4)}\n` +
     `${AGDA_AHEAD_HTML}\n` +
-    '<h2 id="targets">Targets for autoformalization</h2>\n' +
-    "<p>Statements of the atlas that are well posed with mathlib's own definitions and plausibly within reach: for " +
-    "formalization and autoformalization groups looking for honest targets with a literature source. The same list " +
-    'as JSON, with the Lean statements and the sources: <a href="/lean/targets.json">' +
-    "<code>/lean/targets.json</code></a>.</p>\n" +
-    (!openTargets.length
-      ? `<p>${targetRows.length ? "Every target selected so far is proved (below)." : "None selected yet."}</p>`
-      : '<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th>' +
-        '<th scope="col">Why within reach</th><th scope="col">Needs</th>' +
-        (hasDiff ? '<th scope="col">Difficulty</th>' : "") +
-        "</tr></thead><tbody>" +
-        openTargets
-          .map(
-            (t) =>
-              `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}` +
-              (t.stmts.length
-                ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>` +
-                  (t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : "")
-                : "") +
-              "</th>" +
-              `<td>${inline(t.why, t.item)}</td><td>` +
-              (t.needs || []).map((n) => esc(n)).join("; ") +
-              "</td>" +
-              (hasDiff ? `<td>${esc(t.difficulty || "")}</td>` : "") +
-              "</tr>",
-          )
-          .join("") +
-        "</tbody></table></div>") +
-    "\n" +
+    `${TARGETS_SECTION}\n` +
     (provedTargets.length
       ? '<p id="targets-proved"><strong>Proved since they were chosen</strong> (' +
         `${plural(provedTargets.length, "target")}, no <code>sorry</code> by the audit): ` +

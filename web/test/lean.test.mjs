@@ -68,6 +68,16 @@ test("proof labels never claim more than the audit or the file says", () => {
   for (const p of ["sorry", "edited", "missing"]) assert.doesNotMatch(proofLabel({ proof: p, audit: null }), /^proved/);
 });
 
+test("a missing proof is not called unformalized where the literature has none", () => {
+  const sorry = { proof: "sorry", audit: "sorry" };
+  assert.match(proofLabel({ ...sorry, status: "conjecture" }), /^conjecture/);
+  assert.match(proofLabel({ ...sorry, status: "announced" }), /^announced/);
+  assert.equal(proofLabel({ ...sorry, status: "proved" }), "proof not yet formalized");
+  // a bound: the item is open, its statement is proved in the literature
+  assert.equal(proofLabel({ ...sorry, status: "open_unknown" }), "proof not yet formalized");
+  assert.equal(proofLabel({ proof: "edited", audit: "proved", status: "announced" }), "proved");
+});
+
 test('a cell says whether its statement is proved; only the audit\'s "proved" counts', () => {
   assert.equal(proofShort({ proof: "edited", audit: "proved" }), "✓ proved in Lean");
   assert.equal(proofShort({ proof: "sorry", audit: "sorry" }), "proof not yet formalized");

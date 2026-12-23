@@ -2104,10 +2104,12 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   enters the atlas only through the publication that reports it.
 - **`formalization_targets`**: atlas statements offered to formalization and autoformalization groups: well posed
   with mathlib's own definitions (no placeholder of `Core.lean`), with `why` they are within reach, what they `need`,
-  and a rough `difficulty`.
+  and a rough `difficulty`. Since 2026-12-23 a target names its one Lean statement by key (`statement`) and says what is `missing`;
+  a target without `statement` needs mathlib only and stands in a list of its own. The site refuses an open target whose item has a proved
+  companion and no `note`.
 - **Validation**: E090 for an effort or target naming an unknown item; E014 for an unknown reference; the schema ties
   `kind` to `system` and `status`.
-- **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
+- **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets" (until 2026-12-23 "Targets for autoformalization"; also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
   systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`); an item's Lean section links the efforts about it.
 - **Since 2026-12-16** every notion of a statement is a definition, and the site does not speak of placeholders any more (Konrad);

@@ -35,9 +35,15 @@ export function byItem(LN) {
  */
 // A `sorry` is "proof not yet formalized" everywhere (Konrad, 2026-12-07): "not proved yet (sorry)" beside "proved in
 // the literature" read as a contradiction (SEO audit 2026-12-07: 208 rows on /lean/).
+// Where the literature has no proof to formalize, the label says that instead: `s.status` is the item's status, set by
+// web/site/bundle.mjs. A conjecture may be proved in special cases, so "no general proof known".
+const NO_PROOF = {
+  conjecture: "conjecture, no general proof known",
+  announced: "announced, no full proof published",
+};
 export function proofLabel(s) {
-  if (s.audit) return s.audit === "sorry" ? "proof not yet formalized" : s.audit;
-  if (s.proof === "sorry") return "proof not yet formalized";
+  if (s.audit ? s.audit === "sorry" : s.proof === "sorry") return NO_PROOF[s.status] || "proof not yet formalized";
+  if (s.audit) return s.audit;
   if (s.proof === "edited") return "proof edited, not audited";
   return "not in the Lean files";
 }

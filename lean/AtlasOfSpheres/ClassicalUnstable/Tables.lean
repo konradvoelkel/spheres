@@ -208,7 +208,8 @@ Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unst
 theorem toda_unstable_table.n2_i5 :
     Nonempty (Additive (SpherePi 2 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact (spherePi_two_addEquiv_three (by norm_num)).map2 AddEquiv.trans
+    (SecondStem.spherePi_add_two (by norm_num) rfl)
 -- ATLAS-STUB-END: toda_unstable_table.n2_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i6  sha256:7b40b37e44e9c88a

@@ -118,23 +118,28 @@ export const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].
 export const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
 export const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
-export const hasDiff = TARGETS.some((t) => t.difficulty);
-// A target on one cell of a table names it in its note ("The cell n1_i1 of the table."): its statement is that cell's,
-// not the table's first. A target is proved when every statement it names is (the Lean audit, `#print axioms`); a proved
-// target leaves the table for the line under it, since its "why" describes the state when it was chosen (UX review
-// 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
+// A target names the one statement to prove by its key (`statement`); one without it needs mathlib only and has no
+// statement here. A proved target leaves the table for the line under it, since its "why" describes the state when it
+// was chosen (UX review 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
 export const targetRows = TARGETS.map((t) => {
   const [, it] = kindOf(t.item);
-  const all = LEAN_BY.statements[t.item] || [];
-  const cell = /\bcell (n\d+_i\d+)\b/.exec(t.note || "")?.[1];
-  const stmts = cell ? all.filter((s) => s.key === `${t.item}.${cell}`) : all;
+  const stmts = (LEAN_BY.statements[t.item] || []).filter((s) => s.key === t.statement);
+  if (t.statement && stmts.length !== 1)
+    throw new Error(`efforts: the formalization target ${t.statement} is no Lean statement of ${t.item}`);
+  const cell = t.statement?.split(".")[1];
   return { ...t, it, cell, stmts, proved: stmts.length > 0 && stmts.every((s) => s.audit === "proved") };
 });
 export const openTargets = targetRows.filter((t) => !t.proved);
+export const atlasTargets = openTargets.filter((t) => t.statement);
+export const mathlibTargets = openTargets.filter((t) => !t.statement);
+// work that is done must not be offered: a companion proves the value of its item on TauCeti's definitions
+for (const t of openTargets)
+  if (!t.note && (LEAN_BY.companions[t.item] || []).some((c) => c.audit === "proved"))
+    throw new Error(`efforts: the open target ${t.item} has a proved companion; say in its note what is left`);
 export const provedTargets = targetRows.filter((t) => t.proved);
 // a target is an item, a note or a problem (/open/#problem-…)
 const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
-const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
+export const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
 export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   item: t.item,
   title: metaText(targetObj(t)?.title || t.item),
@@ -145,6 +150,7 @@ export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   verification: t.it?.verification?.level,
   why: t.why,
   needs: t.needs || [],
+  missing: t.missing || null,
   difficulty: t.difficulty || null,
   lean: t.stmts.map((s) => ({
     decl: s.decl,
@@ -184,8 +190,7 @@ export const LEAN_LEGEND =
   '<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written ' +
   "by hand below them, " +
   "all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; " +
-  'see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a ' +
-  "<code>sorry</code>.</p>";
+  'see <a href="/lean/#covers">what a proof covers</a>.</p>';
 /** The section "Lean" of an item: its statements, what has none and why, formalizations elsewhere. `facts`: rows for the
  *  list of facts above them. */
 export function leanSection(id, facts = "") {
