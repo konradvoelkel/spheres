@@ -38,7 +38,7 @@ open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti, and 
 `stems-beyond-90.md` (the plan over the atlas's own computations: three stages, the tables between them, the step
 from the cofibre of τ to the sphere and what it does not force; revised 2026-12-22: the join of the two bases and the transport to the sphere are built and pass a blind test, no new stem from our programs yet; a value only they
 computed may be published with a mark, SPEC §13.46), `tau-multiples.md` (2026-12-23: differentials on τ-multiples from the cofibre of τ, the pages after $E_4$, Ext of three small complexes, what tmf says about the sphere; the proof is
-ours and unrefereed; its §7 is open), `elements-spectra-ext-plan.md` (widening to elements, the spectra ko, tmf, kq, kgl and the K(1)-local sphere, and the Ext
+ours and unrefereed; its §8 is open), `elements-spectra-ext-plan.md` (widening to elements, the spectra ko, tmf, kq, kgl and the K(1)-local sphere, and the Ext
 layer as one structure; K1–K8 decided 2026-12-21; W1, the format of elements, built), `spectra-reading.md` (what was read for ko, ku, tmf, the K(1)-local sphere, kgl and kq, with locators), `k1-local-page.md` (superseded: the K(1)-local sphere becomes rows of the spectra, SPEC §13.40),
 `open-problems-review-2026-12-22.md` (every item of `/open/` against the literature of 2023–2026, and why a language model misread the page; done, its proposals are in `TODO.md`), `leads-pipeline.md` (daily leads, live since 2026-12-21; weekly PRs and the merge gate, built, off), `llm-benchmark.md` (Max Völkel's proposal; nothing built), and
 `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent

@@ -1,9 +1,9 @@
 """Rule M: differentials of the sphere from the cofibres of 2, eta and nu modulo tau.
 
-    uv run python scripts/complex_transport.py --cofibre DIR --complexes DIR [--classical FILE] [--out DIR]
+    uv run python scripts/complex_transport.py --cofibre DIR --complexes DIR [--products DIR] [--classical FILE] [--out DIR]
 
 The ledger of `cofibre_transport.py` with one more rule. --complexes has a folder for each of C2, Ceta, Cnu as written by
-`scripts/cofibre_tables.py` of algnov; the other arguments are those of `cofibre_transport.py`.
+`scripts/cofibre_tables.py` of algnov; --products adds rule P (`product_transport.py`), and one of the two is enough; the other arguments are those of `cofibre_transport.py`.
 
 Let M be the cofibre of a map detected by h, q: M -> top cell, j: S/tau -> M/tau the bottom cell. Let e in Ext(S) with h e = 0
 and z in Ext(M) with q(z) = e; zb is its reduction in Ext(M/tau). All these maps commute with the differentials.
@@ -32,10 +32,18 @@ from pathlib import Path
 
 import cofibre_transport as ct
 from cofibre_transport import Cofibre, Elt, Ext, Maps, Space, Trideg, Verdict
+from product_transport import NAME as PRODUCTS
+from product_transport import Products
 
 # the index of h, and the stem and the weight of the top cell
 COMPLEXES = {"C2": (0, 1, 0), "Ceta": (1, 2, 1), "Cnu": (2, 4, 2)}
 H_STEM, H_WEIGHT = (0, 1, 3), (0, 1, 2)
+# what a verdict of these rules rests on
+SOURCES = {
+    "M": "small complexes",
+    "P": "products",
+    "MP": "small complexes and products",
+}
 CAP = 12  # no space of more than 2^12 elements is listed
 
 type Values = dict[int, set[int]]  # page -> the possible values of d_page
@@ -84,6 +92,7 @@ class Sphere:
         self.ext, self.co, self.maps = ext, co, maps
         self.rules = ct.Rules(ext, co, maps)
         self.hidden = ct.HiddenTau(self.rules, {}, 0)
+        self.listed: set[Trideg] = set()  # where every class is in the basis
         self.h = cache(self._h)
         self.i = cache(self._i)
         self.p = cache(self._p)
@@ -98,7 +107,9 @@ class Sphere:
         self.proved.cache_clear()
 
     def basis(self, deg: Trideg) -> list[Elt]:
-        self.hidden.complete(deg)
+        if deg not in self.listed:
+            self.hidden.complete(deg)
+            self.listed.add(deg)
         return self.ext.basis.get(deg, [])
 
     def _h(self, h: int, deg: Trideg) -> list[int]:
@@ -431,21 +442,39 @@ def rows(path: Path) -> Iterable[tuple[Trideg, dict[str, str]]]:
 class RuleM:
     """The rule for all complexes, as `cofibre_transport.transport` calls it."""
 
-    def __init__(self, folder: Path, ext: Ext, co: Cofibre, maps: Maps) -> None:
+    def __init__(
+        self,
+        folder: Path | None,
+        ext: Ext,
+        co: Cofibre,
+        maps: Maps,
+        products: Path | None = None,
+        last_stem: int = 0,
+    ) -> None:
         self.sphere = Sphere(ext, co, maps)
-        self.complexes = [Complex(folder, n, self.sphere) for n in COMPLEXES]
+        self.complexes: list[Complex | Products] = []
+        if folder:
+            self.complexes += [
+                Complex(folder, n, self.sphere) for n in COMPLEXES
+            ]
+        if products:
+            self.complexes.append(Products(products, self.sphere, last_stem))
+        self.spoke: set[str] = set()
         self.tally: Counter[str] = Counter()
         self.checked = False
 
     def values(self, e: Elt, pages: Sequence[int]) -> Values:
-        """The possible values of d_r(e), all complexes together."""
+        """The possible values of d_r(e), all complexes and the products together."""
         out: Values = {}
+        self.spoke = set()
         for m in self.complexes:
             try:
                 got = m.study(e, pages)
             except Unknown as why:
                 self.tally[f"not known: {why}"] += 1
                 continue
+            if got:
+                self.spoke.add("P" if m.name == PRODUCTS else "M")
             for r, values in (got or {}).items():
                 out[r] = out[r] & values if r in out else values
         return out
@@ -459,6 +488,7 @@ class RuleM:
             else [int(p) for p in old.pages.split(",")]
         )
         values, left = self.values(e, pages), []
+        rule = "".join(sorted(self.spoke))  # M, P or MP
         for r in pages:
             to = (deg[0] - 1, deg[1] + r, deg[2])
             if not ext.nonzero(to):
@@ -478,18 +508,26 @@ class RuleM:
                     left.append(r)
                     break
                 if len(rest) > 1 or len(hit) > len(self.sphere.proved(to, r)):
-                    return Verdict("dies", "M", f"d_{r}(x) is not zero")
+                    return Verdict("dies", rule, f"d_{r}(x) is not zero")
                 name = ct.describe(ext, to, rest.pop())
-                return Verdict("dies", "M", f"d_{r}(x) = {name}")
+                return Verdict("dies", rule, f"d_{r}(x) = {name}")
             if any(v not in self.sphere.proved(to, r) for v in values[r]):
                 left.append(r)
-        if not left:
+        if not left and rule:
             return Verdict(
-                "survives", "M", "small complexes leave no differential"
+                "survives",
+                rule,
+                f"{SOURCES[rule]} leave no differential",
             )
-        if left == pages:
+        if not left or left == pages:
             return None
         return Verdict("open", old.rule, old.detail, ",".join(map(str, left)))
+
+    def know(self, out: dict[Elt, Verdict], max_stem: int) -> None:
+        self.sphere.know(out, max_stem)
+        for m in self.complexes:
+            if isinstance(m, Products):
+                m.learn(out, max_stem)
 
     def apply(self, out: dict[Elt, Verdict], max_stem: int) -> int:
         """Decide what is open; the number of classes decided. The first time the rule is checked on what is known."""
@@ -500,7 +538,7 @@ class RuleM:
                 raise ArithmeticError("; ".join(wrong[:20]))
             self.tally.clear()
             self.tally.update({f"check, {k}": n for k, n in count.items()})
-        self.sphere.know(out, max_stem)
+        self.know(out, max_stem)
         new = {}
         for e, old in out.items():
             if old.status != "open" or not 1 <= e[0][0] <= max_stem:
@@ -520,10 +558,10 @@ class RuleM:
         self, out: dict[Elt, Verdict], max_stem: int
     ) -> tuple[Counter[str], list[str]]:
         """The rule on classes that other rules have decided: what it says, and every disagreement."""
-        self.sphere.know(out, max_stem)
+        self.know(out, max_stem)
         ext, count, wrong = self.sphere.ext, Counter[str](), []
         for e, v in out.items():
-            if v.status not in ("dies", "survives") or v.rule == "M":
+            if v.status not in ("dies", "survives") or v.rule in SOURCES:
                 continue
             if not 1 <= e[0][0] <= max_stem:
                 continue

@@ -141,7 +141,8 @@ def forced_kernel(
     """Is some class of Ext at `deg` forced to die, yet a *sum* of such classes forced to survive?
 
     A published name holds only up to the other generators of the same weight and tau-torsion, so the published
-    class is a vector in that span, not a chosen generator. The transport's differential is linear, so the
+    class is a vector in that span, not a chosen generator. The span has the tau-multiples of generators of higher weight
+    too: h1 h6 d0 at (78, 6) is the generator 78.6.1 plus tau times 78.6.0, as the products show. The transport's differential is linear, so the
     published class can still be a permanent cycle when each generator of the span dies: it is then the sum.
     This returns True when the span's forced differential has a nonzero kernel.
 
@@ -152,14 +153,15 @@ def forced_kernel(
     n, f, w, t = deg
     rows: list[frozenset[str]] = []
     for (gn, gf, gi, j), (status, _rule, detail) in ledger.items():
-        if (gn, gf) != (n, f) or j != 0:
+        if (gn, gf) != (n, f):
             continue
         wt = table.get((gn, gf, gi))
         if wt is None:
             continue
         gw, gt = wt
-        if gw != w:
+        if gw - j != w:
             continue
+        gt = gt and gt - j
         # A generator of a cyclic summand is well defined only modulo the summands of the same degree that a
         # power of tau kills no later: free (t = 0) counts as later than every finite order.
         if not (gt == t or (t == 0 and gt > 0) or (t > 0 and 0 < gt <= t)):

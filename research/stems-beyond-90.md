@@ -83,7 +83,7 @@ is no contradiction (measured).
 
 **The ledger** (measured 2026-12-23, stems to 112, generators of Ext over $\mathbb C$ and their τ-multiples): 10,293 support a differential, 10,030 are permanent
 cycles, 2,487 are open. The steps from 6,171 open ones to this, and the two faults corrected on the way (sums of classes in the rule for ker $i$; open places of the
-cofibre's table read as zero), are in `research/tau-multiples.md`. The cofibres of 2, η and ν modulo τ and longer tables of $C\tau$ leave 2,221 of them open (§6 there). The count of the blind test above is from before the second correction. No bound of
+cofibre's table read as zero), are in `research/tau-multiples.md`. The cofibres of 2, η and ν modulo τ and longer tables of $C\tau$ leave 2,221 of them open (§6 there), and products by permanent cycles 1,654 (§7 there): 108 in the stems to 59, 508 to 90, 1,038 to 112. The count of the blind test above is from before the second correction. No bound of
 `data/ext/stem-bounds-2.json` was changed.
 
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang

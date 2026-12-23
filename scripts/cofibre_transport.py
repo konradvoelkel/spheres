@@ -84,6 +84,8 @@ RULE_RESTS_ON = {
     # `--classical` brings in the published d_2, products and charts of Ext that `ext_pages.py` uses, and tmf if it did
     "C": "ext+algnov+maps+classical",
     "M": "ext+algnov+maps+complexes",
+    "P": "ext+algnov+maps+products",
+    "MP": "ext+algnov+maps+complexes+products",
 }
 
 
@@ -1836,31 +1838,15 @@ def apply_tau(ext: Ext, out: dict[Elt, Verdict]) -> None:
             k += 1
 
 
-def main(
-    rule_m: Callable[[Path, Ext, Cofibre, Maps], MoreRules] | None = None,
-) -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--cofibre", type=Path, required=True)
-    ap.add_argument(
-        "--tables",
-        type=Path,
-        help="job A's tables; with it, --cofibre is read in that basis (job B's ctau-* folder)",
-    )
-    ap.add_argument(
-        "--classical", type=Path, help="the file of `ext_pages.py --gone`"
-    )
-    if rule_m:
-        ap.add_argument("--complexes", type=Path, required=True)
-    ap.add_argument("--max-stem", type=int, default=112)
-    # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
-    # B2 would then draw conclusions from an absence that is only the cut.
-    ap.add_argument("--max-filtration", type=int, default=10**6)
-    ap.add_argument("--out", type=Path)
-    args = ap.parse_args()
-
+def read_inputs(
+    args: argparse.Namespace, more: bool
+) -> tuple[Ext, Cofibre, Maps, int]:
+    """Ext, the cofibre, the maps, and the last stem to which Ext is read."""
     # a lift to a small complex lies up to four stems higher
-    load = args.max_stem + (4 if rule_m else 0)
-    ext = read_ext(TABLE, load, args.max_filtration)
+    load = args.max_stem + (4 if more else 0)
+    # products with the factors lie higher still
+    above = load + 32 if more and args.products else load
+    ext = read_ext(TABLE, above, args.max_filtration)
     new_format = (args.cofibre / "maps.csv").exists()
     if args.tables:
         co = read_cofibre_tables(args.tables, args.cofibre, load)
@@ -1874,7 +1860,40 @@ def main(
         maps = read_maps_new(args.cofibre, ext, co, load)
     else:
         maps = read_maps(args.cofibre, ext, co, load)
-    more = rule_m(args.complexes, ext, co, maps) if rule_m else None
+    return ext, co, maps, above
+
+
+def main(
+    rule_m: Callable[..., MoreRules] | None = None,
+) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--cofibre", type=Path, required=True)
+    ap.add_argument(
+        "--tables",
+        type=Path,
+        help="job A's tables; with it, --cofibre is read in that basis (job B's ctau-* folder)",
+    )
+    ap.add_argument(
+        "--classical", type=Path, help="the file of `ext_pages.py --gone`"
+    )
+    if rule_m:
+        ap.add_argument("--complexes", type=Path)
+        ap.add_argument("--products", type=Path)
+    ap.add_argument("--max-stem", type=int, default=112)
+    # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
+    # B2 would then draw conclusions from an absence that is only the cut.
+    ap.add_argument("--max-filtration", type=int, default=10**6)
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+
+    if rule_m and not (args.complexes or args.products):
+        ap.error("--complexes or --products")
+    ext, co, maps, above = read_inputs(args, rule_m is not None)
+    more = (
+        rule_m(args.complexes, ext, co, maps, args.products, above)
+        if rule_m
+        else None
+    )
     verdicts = transport(
         ext,
         co,

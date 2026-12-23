@@ -1,7 +1,7 @@
 # Differentials on τ-multiples, and what follows for the stems beyond 90
 
 > 2026-12-23. Built and tested: rule H in `scripts/cofibre_transport.py`, the pages after $E_4$ in `scripts/ext_pages.py`, Ext of three small
-> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §7.
+> complexes in `scripts/small_complexes.py`. No value here is in the atlas. The proof in §1 is ours and nobody has refereed it. Open: §8.
 
 ## 1. Rule H
 
@@ -144,12 +144,58 @@ The second gain has a simple cause: in the file of maps used before, 662 values 
 - Corrected on the same day: the first version excluded a page if the value *may* be hit by a shorter differential. That needs a proof that it is hit (`Sphere.proved`). Three verdicts were not proved,
   at (63,10) and (95,28), and are open again; two others came out of the correction, and 690 instead of 827 classes have fewer pages.
 
-## 7. Open
+## 7. Rule P: products by permanent cycles
+
+`scripts/product_transport.py`, used by `complex_transport.py --products DIR`. The proof is ours and nobody has refereed it.
+
+**Statement.** Let $a$ be a permanent cycle of the sphere over $\mathbb C$, $B_r$ the targets of differentials shorter than $d_r$.
+
+1. Products and sums of permanent cycles are permanent cycles.
+2. Let $e$ survive to $E_r$, and let $d_r(ae)=v$ be known. Then $d_r(e)$ is a class $t$ with $at\in v+B_r$. If $v\notin B_r$, then $e$ does not survive to $E_{r+1}$.
+3. Let $e=ay+c$, $c$ a permanent cycle, and let $y$ and $e$ survive to $E_r$. Then $d_r(e)=a\,d_r(y)$ on $E_r$.
+
+**Proof.** The Adams spectral sequence of the sphere is multiplicative and $d_r(a)=0$, so $d_r(ax)=\pm a\,d_r(x)$ on $E_r$ for each $x$ that survives to $E_r$; the sign does not matter mod 2. That is 3, and 1 follows with
+$d_r=0$ for all $r$. For 2: $a\,d_r(e)=v$ on $E_r$ means $at-v\in B_r$ in Ext for each representative $t$ of $d_r(e)$. If $e$ survived to $E_{r+1}$, then $d_r(e)=0$, so $v=0$ on $E_r$. ∎
+
+**What has to be proved, and what may only be possible.** $B_r$ is not known exactly. The program has two spaces: $L_r$ is what a known differential hits, $H_r$ is all that may be hit, with $L_r\subseteq B_r\subseteq H_r$.
+
+| Used as | Needs | Where it fails |
+|---|---|---|
+| $a$ is a permanent cycle | a verdict of the ledger; $h_0$ is 2 | the factor is not used |
+| a product is zero, or is a given class | an entry of the table | `?` is not zero, and nothing follows |
+| $at\in v+B_r$ | replaced by $at\in v+H_r$ | more values stay possible |
+| $v\ne0$ on $E_r$ | $v\notin H_r$ | $e$ may live longer |
+| $d_r(e)=0$ on $E_r$ | the value is in $L_r$ | the page stays possible |
+
+Each line has a test in `tests/test_product_transport.py`.
+
+**The tables.** `spheres-ext-tables/232`, format 2, from the resolution of `cmot` (`cmot_tables`, commit 12b34b1), not in the repository: products by 30 factors of the sphere, complete to stem + filtration 232. The program
+compares weight and τ-torsion of each class with the table of the atlas, which is complete to 231, and concludes nothing where a product or a target lies above 231. Of the 30 factors 17 are permanent cycles in the ledger:
+$h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc_0$, $Pd_0$, $P^2h_1$, $P^2h_2$, $P^2c_0$. The others are not used.
+
+**Result**, together with rule M (classes and τ-multiples to stem 112):
+
+| Stems | open before | new permanent cycles | new sources of a differential | open now | of these with fewer pages |
+|---|---|---|---|---|---|
+| 1–59 | 147 | 25 | 14 | 108 | 57 |
+| 60–90 | 682 | 61 | 113 | 508 | 350 |
+| 91–112 | 1392 | 124 | 230 | 1038 | 504 |
+
+- Known differentials: rule P alone is compared with 9,704 of them (for 56 it leaves several values) and with 15,454 pages with $d_r=0$; no disagreement.
+- Blind test against the charts of Isaksen–Wang–Xu to stem 90, which are not an input: 434 of their differentials with a named source are forced (409 before rules M and P), 268 of their named survivors; no contradiction.
+  By position: all 127 new sources have the $d_r$ in print. Of the 86 new permanent cycles 38 are on their $E_\infty$, for 44 there is no differential from there in print, and for 4 the printed one belongs to another class.
+- The test first showed four contradictions, among them $h_1h_6d_0$ at (78,6). They were faults of the test: a name in print holds up to classes of the same degree, and the test left out τ-multiples. The product table gives
+  $h_1h_6d_0=x+\tau T_1$, $x$ the class that had the name, and $d_2(x)=d_2(\tau T_1)$. In the other three the same happens (at (83,5) $d_2(\tau h_2e_2)$ is still open in the ledger).
+- Against Lin–Wang–Xu, beyond stem 90 (τ-free source and target): 62 agree, one is open there, and for 31 $d_4$ of τ-multiples they have no $d_4$. In each such case there are classes in the degree of the target that they have hit by
+  a $d_2$ or $d_3$, so nothing contradicts; for 11 of the 18 targets the ledger itself has the shorter differential, onto a τ-multiple of the target.
+- The bounds for the stems 91 to 152 do not change (1801). Rule P passes no classical differential to `ext_pages.py`; as an experiment, 39 of them were added by hand, and the bounds stayed the same.
+- None of the open factors 2 in the stems 94, 98, 101, 104, 105 is settled; some of the classes in question have fewer possible pages. Stem 123 is beyond the ledger.
+
+## 8. Open
 
 1. mmf on the τ-torsion classes (§5). It needs φ over $\mathbb C$ and the Adams differentials of mmf on τ-torsion classes. The source looked at, arXiv 2302.09123v1, computes the
    motivic Adams–Novikov spectral sequence and proves two Adams differentials (Proposition 3.19); for the others it refers to Isaksen's *Stable stems*, not read for this. Ext over the motivic $A(2)$ beyond
    $t=120$ needs a change of `ext_motivic.py`, which stops with an error at 140.
 2. $d_3(Q_2)$: it maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
-3. Products by $c_0$, $Ph_1$, $d_0$, … over $\mathbb C$ beyond stem + filtration 100. Classically they are known (Zenodo 8021736, to stem 200) and used above; a run would
-   add those of the τ-torsion classes, which are 10,521 of the 11,700 generators in the stems 91 to 112.
-4. A reading of §1 and §6 by someone else.
+3. Factors that are not permanent cycles, by the full Leibniz rule: $e_0$, $f_0$, $i$, $j$, $k$, $h_4$, $h_5$, … (§7 uses only permanent ones).
+4. A reading of §1, §6 and §7 by someone else.

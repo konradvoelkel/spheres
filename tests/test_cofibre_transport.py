@@ -487,3 +487,19 @@ def test_what_the_table_of_the_cofibre_leaves_open_may_be_hit() -> None:
     co.cycles_through[far] = 14
     assert len(co.may_be_hit(tgt, 15)) == 1
     assert len(co.may_be_hit(tgt, 16)) == 2
+
+
+def test_a_published_name_may_differ_by_a_tau_multiple() -> None:
+    """h1 h6 d0 is 78.6.1 + tau 78.6.0: both have the same d_2, and the sum survives."""
+    import cofibre_blind_test as bt
+
+    table = {(78, 6, 0): (42, 0), (78, 6, 1): (41, 0)}
+    same = "d_2(x) = 77.8.0*tau^1"
+    ledger = {
+        (78, 6, 0, 0): ("dies", "B1!", "d_2(x) = 77.8.0"),
+        (78, 6, 0, 1): ("dies", "MP", same),
+        (78, 6, 1, 0): ("dies", "P", same),
+    }
+    assert bt.forced_kernel(ledger, table, (78, 6, 41, 0))
+    ledger[78, 6, 0, 1] = ("dies", "MP", "d_2(x) = 77.8.1")
+    assert not bt.forced_kernel(ledger, table, (78, 6, 41, 0))
