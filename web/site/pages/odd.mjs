@@ -18,6 +18,38 @@ const PUBLISHED = {
 };
 const published = (t) => PUBLISHED[t.prime] ?? { to: (3 * t.prime ** 2 + 4 * t.prime) * t.q - 1, by: `${AUBRY}, as reported by ${cite("BrunerRognes2021", "p. 464")}` };
 /** Prime, stem, filtration: how far the ranks were compared with sseq (research/odd-primes.md §6). */
+/**
+ * The primes 29 to 47 (Konrad, 2026-12-23): runs to t = 128, checked against the closed formulas, and a guess of the cost to the end of Aubry's range
+ * (research/odd-primes.md, "Larger primes"): measured runs to t = p² + 2p at 11 to 29, extrapolated in t with the exponents 7 to 8 (time) and 5 to 6.5
+ * (memory) measured at 17 to 23, in p beyond 29 with the exponents 4.7 and 3.2 measured between 17 and 29; both products in two runs.
+ * Prime, stem to which t ≤ 128 is complete, hours on one thread (low, high), gigabytes (low, high), machine words of a number.
+ */
+const LARGER = [
+  [29, 7212, 60, 176, 14, 72, 5],
+  [31, 7728, 83, 243, 18, 90, 6],
+  [37, 9278, 193, 570, 31, 159, 7],
+  [41, 10310, 316, 934, 44, 223, 8],
+  [43, 10828, 397, 1173, 51, 260, 8],
+  [47, 11860, 607, 1796, 68, 348, 9],
+];
+const days = (h) => (h < 48 ? `${h} hours` : `${Math.round(h / 24)} days`);
+const LARGER_SECTION =
+  '<h2 id="larger">The primes 29 to 47</h2><p>For each of these primes a run to t = 128 takes a twentieth of a second, and it agrees with the closed formulas everywhere: ' +
+  `the lines s = 1 and s = 2, and all lines up to stem (p² + p)q (${cite("Ravenel2003", "Theorem 4.4.20")}). It is not shown, because it holds nothing new. ` +
+  "At these primes the generators v₂, v₃ have the degrees p + 1 and p² + p + 1 in units of q, so for a long range E₂ has only the image of J and few other classes. " +
+  `Toda computed the stems up to (p² + 2p)q − 4, and ${AUBRY} all below (3p² + 4p)q (both as reported by ${cite("BrunerRognes2021", "p. 464")}). ` +
+  "A table goes beyond only from t ≈ 3p² + 4p on, 20 to 50 times further than t = 128.</p>" +
+  "<p>What a run to that point would cost is a guess: we extrapolated our runs at the primes 11 to 29, to t = p² + 2p, with the growth measured at 17 to 23. " +
+  "Time is on one thread, both products together, in two runs; the memory is that of the larger run. Either may be off by a factor of 3.</p>" +
+  '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">t ≤ 128 complete to stem</th><th scope="col">Aubry’s range ends at stem</th>' +
+  '<th scope="col">Time to get there</th><th scope="col">Memory</th></tr></thead><tbody>' +
+  LARGER.map(
+    ([p, done, t0, t1, m0, m1, words]) =>
+      `<tr><th scope="row">${p}</th><td>${fmt(done)}</td><td>${fmt((3 * p * p + 4 * p) * (2 * p - 2) - 1)}</td><td>${days(t0)} to ${days(t1)}</td>` +
+      `<td>${m0} to ${m1} GB${words > 8 ? ", and numbers longer than the program allows" : ""}</td></tr>`,
+  ).join("") +
+  "</tbody></table></div><p>More threads shorten the time, not the memory. So on one desktop computer with 64 GB, 29 and 31 might go past Aubry’s range; the larger primes could not.</p>\n";
+
 const SSEQ = [
   [3, 120, 45],
   [5, 700, 80],
@@ -144,6 +176,7 @@ page("/ext/odd/", {
     "</tbody></table></div>" +
     `<p>Published: at 3 and 5 the tables of ${cite("Ravenel2003", "Tables A3.4 and A3.5")}; for every p ≥ 5 the computation of ${AUBRY} below stem (3p² + 4p)q, which the atlas knows from the report in ` +
     `${cite("BrunerRognes2021", "p. 464")} and has not read. Where a table here goes beyond, it gives the E₂ page and its products, not the stems.</p>\n` +
+    LARGER_SECTION +
     '<h2 id="all">What holds for every odd prime</h2><ul>' +
     `<li>${LINE} is 0 unless the internal degree is a multiple of q, so differentials d<sub>r</sub> exist only for r ≡ 1 modulo q; the first is d<sub>2p−1</sub> (${cite("Ravenel2003", "Proposition 4.4.2")}).</li>` +
     `<li>The line s = 1 is the image of J: ℤ/p<sup>1+v(t)</sup> in stem qt − 1 (${cite("Ravenel2003", "Theorems 5.2.6 and 5.3.7")}).</li>` +
