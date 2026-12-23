@@ -4,12 +4,15 @@
 
 `scripts/ext_bounds.py` finds d_3 to stem 153 from weights, the cofibre of tau and the Leibniz rule. This goes on page by
 page. E_(r+1) is computed in each bidegree where the d_r out of it and into it are known; elsewhere it is *unknown*, and no
-equation uses it. On each page the entries of d_r are unknowns over F_2, with two kinds of equations:
+equation uses it. On each page the entries of d_r are unknowns over F_2, with these equations:
 
 1. Published values, source stem <= --seed: the chart of Isaksen, Wang and Xu (Zenodo 6987157). Used where the chart has as
    many classes on the page as we do; then no d_r in the chart means zero, and one from a line to a line is that map.
    Not used in the bidegrees of DISPUTED.
-2. d_r(ab) = d_r(a)b + a d_r(b) for every generator a of the page and every basis class b.
+2. --ledger: the classical differentials of `cofibre_transport.py`, where a line of the page maps to a line. With --seed 0 no
+   published d_r of the sphere with r > 2 is used.
+3. --tmf: naturality under the unit map of tmf (`tmf_map.py`), with the published differentials of tmf.
+4. d_r(ab) = d_r(a)b + a d_r(b) for every generator a of the page and every basis class b.
 
 The rank of d_r on the classes where all solutions agree is a lower bound for its rank, as in `ext_bounds.py`, so the upper
 bounds for the stems fall. --lwx compares with the table of Lin, Wang and Xu (Zenodo 14272279). No value of that table is used; it only
@@ -21,11 +24,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 import ext_bounds as eb
+import tmf_map
 from ext_bounds import Bideg, Quotient, Span, bits
 
 LAST_PAGE = 12
@@ -73,14 +78,75 @@ class Chart:
         )
 
 
+class Ledger:
+    """The classical differentials d_r, r > 2, of a ledger of `cofibre_transport.py`, by source and page."""
+
+    def __init__(self, path: Path) -> None:
+        self.found: set[tuple[Bideg, int]] = set()
+        with path.open() as fh:
+            for r in csv.DictReader(fh):
+                m = re.match(r"d_(\d+)\(x\) = ", r["detail"])
+                if r["classical"] == "dies" and m and int(m[1]) > 2:
+                    k = int(r["stem"]), int(r["filtration"])
+                    self.found.add((k, int(m[1])))
+
+    def equations(
+        self, r: int, page: Any, var: Any, one: int, equation: Any
+    ) -> None:
+        for k, q in self.found:
+            t = k[0] - 1, k[1] + r
+            if q == r and (k, 0, 0) in var and page[k].d == page[t].d == 1:
+                equation(1 << var[k, 0, 0] | one)
+
+
+class ThirdPage:
+    """The ledger and tmf on E_3, as the `extra` of `ext_bounds.Bounds`; `Pages` uses them on the later pages."""
+
+    def __init__(
+        self,
+        ledger: Ledger | None,
+        folder: Path | None,
+        tmf: tmf_map.Tmf | None,
+    ) -> None:
+        self.ledger, self.folder, self.tmf = ledger, folder, tmf
+        self.unit: tmf_map.UnitMap | None = None
+        self.seen: dict[int, set[Bideg]] = defaultdict(set)
+
+    def __call__(self, b: Any) -> None:
+        if self.ledger is not None:
+            self.ledger.equations(3, b.E, b.var, b.one, b.equation)
+        if self.tmf is None or self.folder is None:
+            return
+        self.unit = tmf_map.UnitMap(b, self.folder, self.tmf)
+
+        def lift(k: Bideg, x: int) -> int:
+            v = 0
+            for i in bits(x):
+                v ^= b.E[k].rep[i]
+            return v
+
+        def state(k: Bideg) -> str:
+            if k[1] > eb.FMAX and b.dim.get(k):
+                return "unknown"
+            return "known" if k in b.E else "zero"
+
+        self.unit.equations(
+            3, b.E, state, lift, b.var, b.one, b.equation, self.seen[3]
+        )
+
+
 class Pages:
     """One page after the other. `E` has the nonzero bidegrees of the page that are known, `unknown` the others that may be
     nonzero; whatever is in neither is zero."""
 
     def __init__(
-        self, b: Any, chart: Chart | None = None, seed: int = 0
+        self,
+        b: Any,
+        chart: Chart | None = None,
+        seed: int = 0,
+        extra: ThirdPage | None = None,
     ) -> None:
-        self.b, self.chart, self.seed = b, chart, seed
+        self.b, self.chart, self.seed, self.extra = b, chart, seed, extra
         self.r = 3
         self.E: dict[Bideg, Quotient] = dict(b.E)
         self.im: dict[Bideg, list[int]] = {k: b.B[k].basis() for k in b.E}
@@ -275,6 +341,21 @@ class Pages:
         self.pivot: dict[int, int] = {}
         for k in sources:
             self.published(k)
+        if self.extra is not None and self.extra.ledger is not None:
+            self.extra.ledger.equations(
+                self.r, self.E, self.var, self.one, self.equation
+            )
+        if self.extra is not None and self.extra.unit is not None:
+            self.extra.unit.equations(
+                self.r,
+                self.E,
+                self.state,
+                self.lift,
+                self.var,
+                self.one,
+                self.equation,
+                self.extra.seen[self.r],
+            )
         for a, x in self.generators(keys):
             for b in keys:
                 t = a[0] + b[0] - 1, a[1] + b[1] + self.r
@@ -341,11 +422,15 @@ def machine_ranks(path: Path) -> tuple[Counter[tuple[Bideg, int]], set[Bideg]]:
 
 
 def run(
-    b: Any, chart: Chart, seed: int, machine: Path | None
+    b: Any,
+    chart: Chart,
+    seed: int,
+    machine: Path | None,
+    extra: ThirdPage | None = None,
 ) -> tuple[dict[int, int], dict[str, Any]]:
     """The new bounds, and what was found and compared on each page."""
     ranks, left_open = machine_ranks(machine) if machine else (Counter(), set())
-    pages = Pages(b, chart, seed)
+    pages = Pages(b, chart, seed, extra)
     s = Counter({k: b.r2[k] + b.r3[k] for k in b.dim})
     report: dict[str, Any] = {}
     for r in range(4, LAST_PAGE + 1):
@@ -393,19 +478,39 @@ def main() -> None:
     ap.add_argument("--algnov", type=Path)
     ap.add_argument("--seed", type=int, default=eb.KNOWN)
     ap.add_argument("--lwx", type=Path)
+    ap.add_argument("--ledger", type=Path)
+    ap.add_argument(
+        "--tmf", type=Path, help="folder with the files of the data set"
+    )
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
-    b = eb.Bounds(a.reference, a.seed, a.algnov)
+    extra = ThirdPage(
+        Ledger(a.ledger) if a.ledger else None,
+        a.tmf,
+        tmf_map.Tmf(a.tmf, eb.LAST) if a.tmf else None,
+    )
+    b = eb.Bounds(a.reference, a.seed, a.algnov, extra=extra)
     chart = Chart(a.reference / "6987157/Adams-classical-E3.csv")
-    bounds, report = run(b, chart, a.seed, a.lwx)
+    bounds, report = run(b, chart, a.seed, a.lwx, extra)
     for page, found in report.items():
         print(page, found)
+    wrong = b.compare()
+    print("d_3 wrong", wrong["d3 wrong"], "too many", wrong["too many"])
+    print(
+        "sources tmf speaks about", {r: len(k) for r, k in extra.seen.items()}
+    )
     low = [n for n in range(1, eb.KNOWN) if bounds[n] < b.einf[n]]
     print("stems below the published E_infinity:", low)
-    if low or any(found["differ"] for found in report.values()):
+    if (
+        low
+        or wrong["d3 wrong"]
+        or wrong["too many"]
+        or any(found["differ"] for found in report.values())
+    ):
         raise SystemExit("contradicts published differentials")
     rows = [[n, b.bound[n], bounds[n]] for n in range(eb.KNOWN + 1, b.N)]
     print(" ".join(f"{n}:{x}/{y}" for n, x, y in rows))
+    print("sum", sum(x for _, x, _ in rows), sum(y for _, _, y in rows))
     if a.out:
         a.out.write_text(
             json.dumps(

@@ -17,7 +17,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -133,8 +133,10 @@ class Bounds:
         last: int = LAST,
         trust: int = 119,
         without: Iterable[Trideg] = (),
+        extra: Callable[[Bounds], None] | None = None,
     ) -> None:
-        self.N, self.seed = last, seed
+        """`extra` may add equations for d_3 before the Leibniz rule (`ext_pages.py`: the ledger, tmf)."""
+        self.N, self.seed, self.extra = last, seed, extra
         self.trust = (
             trust  # the machine table of the cofibre is used to this stem
         )
@@ -539,6 +541,8 @@ class Bounds:
                         new = {low.red(z) for z in self.target(t, w)} - {0}
                         if len(new) == 1:
                             self.restrict(k, X, low.basis(), new.pop())
+        if self.extra is not None:
+            self.extra(self)
         # (4) the Leibniz rule for every generator of E_3
         gens: list[tuple[Bideg, int]] = []
         for k in keys:
