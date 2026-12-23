@@ -20605,6 +20605,579 @@ tables:
       - {target: {n: 25}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 26}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 27}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+element_tables:
+  - id: stable_elements_to_20
+    atlas: classical_stable
+    title: Generators of the stable stems 0 to 20
+    base: {id: integral}
+    status: proved
+    statement: >-
+      Generators of $\pi^s_k$ for $k\leq20$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
+      (`scripts/low_stems.py`); the names are Toda's, for stem 20 Ravenel's. A name with a class of filtration $f$ is fixed only up to elements of higher filtration. In stem 8
+      Toda's generators are $\bar\nu$ and $\varepsilon$; here $\eta\sigma=\bar\nu+\varepsilon$ stands in for $\bar\nu$. At odd primes $\alpha_{i,p}$ is Toda's name, without $p$ for $p=3$.
+    citations:
+      - {ref: Toda1962, locator: 'Ch. XIV, table of generators, p. 189', role: original, note: 'names and orders for k ≤ 19'}
+      - {ref: Ravenel2003, locator: 'Tables A3.3 (pp. 366–367) and A3.4 (p. 369)', role: confirmation, note: 'names and Adams classes of the 2-primary elements outside the v₁-periodic part, stems 6 to 20; κ̄ with 2κ̄ and 4κ̄, and β₁²'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 1 (v3, p. 97)', role: confirmation, note: 'the classes that detect η, ν, σ, ε, μ₉, κ, ρ₁₅, η₄, μ₁₇, σ̄, κ̄'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'Toda, pp. 189–191, Ravenel, pp. 366, 367, 369, and Isaksen–Wang–Xu, Table 1, read on page images. The classes and the orders at 2 come from the atlas''s own tables and agree with all three (tests/test_low_stems.py)'}
+    added: '2026-12-23'
+    ext: low-stems-2
+    elements:
+      - {name: '\iota', source: {k: 0}, order: infinite, basis: true, note: 'the identity'}
+      - {name: '2\iota', source: {k: 0}, order: infinite}
+      - {name: '8\iota', source: {k: 0}, order: infinite}
+      - {name: '\eta', source: {k: 1}, order: 2, basis: true, filtration: 1, detected_by: {class: 'h1'}, note: 'the Hopf map $S^3\to S^2$, suspended'}
+      - {name: '\eta^2', source: {k: 2}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1^2'}}
+      - {name: '\nu', source: {k: 3}, order: 8, basis: true, filtration: 1, detected_by: {class: 'h2'}, note: 'the Hopf map $S^7\to S^4$, suspended, at 2'}
+      - {name: '4\nu', source: {k: 3}, order: 2, filtration: 3, detected_by: {class: 'h1^3'}}
+      - {name: '\alpha_1', source: {k: 3}, order: 3, basis: true, note: generates the image of J at 3}
+      - {name: '\nu^2', source: {k: 6}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h2^2'}}
+      - {name: '\sigma', source: {k: 7}, order: 16, basis: true, filtration: 1, detected_by: {class: 'h3'}, note: 'the Hopf map $S^{15}\to S^8$, suspended, at 2'}
+      - {name: '2\sigma', source: {k: 7}, order: 8, filtration: 2, detected_by: {class: 'h0 h3'}}
+      - {name: '8\sigma', source: {k: 7}, order: 2, filtration: 4, detected_by: {class: 'h0^3 h3'}}
+      - {name: '\alpha_2', source: {k: 7}, order: 3, basis: true, note: generates the image of J at 3}
+      - {name: '\alpha_{1,5}', source: {k: 7}, order: 5, basis: true, note: generates the image of J at 5}
+      - {name: '\eta\sigma', aliases: ['\bar\nu+\varepsilon'], source: {k: 8}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h3'}}
+      - {name: '\varepsilon', aliases: ['\epsilon'], source: {k: 8}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c0'}}
+      - {name: '\bar\nu', source: {k: 8}, order: 2, filtration: 2, detected_by: {class: 'h1 h3'}}
+      - {name: '\nu^3', source: {k: 9}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h3'}}
+      - {name: '\eta\varepsilon', source: {k: 9}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1 c0'}}
+      - {name: '\mu', aliases: ['\mu_9'], source: {k: 9}, order: 2, basis: true, filtration: 5, detected_by: {class: 'P h1'}}
+      - {name: '\eta\mu', source: {k: 10}, order: 2, basis: true, filtration: 6, detected_by: {class: 'P h1^2'}}
+      - {name: '\beta_1', source: {k: 10}, order: 3, basis: true}
+      - {name: '\zeta', source: {k: 11}, order: 8, basis: true, filtration: 5, detected_by: {class: 'P h2'}}
+      - {name: '4\zeta', source: {k: 11}, order: 2, filtration: 7, detected_by: {class: 'P h1^3'}}
+      - {name: '\alpha_3''', source: {k: 11}, order: 9, basis: true, note: generates the image of J at 3}
+      - {name: '\alpha_{1,7}', source: {k: 11}, order: 7, basis: true, note: generates the image of J at 7}
+      - {name: '\alpha_1\beta_1', source: {k: 13}, order: 3, basis: true}
+      - {name: '\sigma^2', source: {k: 14}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h3^2'}}
+      - {name: '\kappa', source: {k: 14}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd0'}}
+      - {name: '\rho', aliases: ['\rho_{15}'], source: {k: 15}, order: 32, basis: true, filtration: 4, detected_by: {class: 'h0^3 h4'}}
+      - {name: '\eta\kappa', source: {k: 15}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 d0'}}
+      - {name: '\alpha_4', source: {k: 15}, order: 3, basis: true, note: generates the image of J at 3}
+      - {name: '\alpha_{2,5}', source: {k: 15}, order: 5, basis: true, note: generates the image of J at 5}
+      - {name: '\eta^*', aliases: ['\eta_4'], source: {k: 16}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h4'}}
+      - {name: '\eta\rho', source: {k: 16}, order: 2, basis: true, filtration: 7, detected_by: {class: 'P c0'}}
+      - {name: '\eta\eta^*', source: {k: 17}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h4'}}
+      - {name: '\nu\kappa', source: {k: 17}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h0 e0'}}
+      - {name: '\eta^2\rho', source: {k: 17}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P h1 c0'}}
+      - {name: '\bar\mu', aliases: ['\mu_{17}'], source: {k: 17}, order: 2, basis: true, filtration: 9, detected_by: {class: 'P^2 h1'}}
+      - {name: '\nu^*', source: {k: 18}, order: 8, basis: true, filtration: 2, detected_by: {class: 'h2 h4'}}
+      - {name: '4\nu^*', source: {k: 18}, order: 2, filtration: 4, detected_by: {class: 'h1^3 h4'}}
+      - {name: '\eta\bar\mu', source: {k: 18}, order: 2, basis: true, filtration: 10, detected_by: {class: 'P^2 h1^2'}}
+      - {name: '\bar\sigma', source: {k: 19}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c1'}}
+      - {name: '\bar\zeta', source: {k: 19}, order: 8, basis: true, filtration: 9, detected_by: {class: 'P^2 h2'}}
+      - {name: '4\bar\zeta', source: {k: 19}, order: 2, filtration: 11, detected_by: {class: 'P^2 h1^3'}}
+      - {name: '\alpha_5', source: {k: 19}, order: 3, basis: true, note: generates the image of J at 3}
+      - {name: '\alpha_{1,11}', source: {k: 19}, order: 11, basis: true, note: generates the image of J at 11}
+      - {name: '\bar\kappa', source: {k: 20}, order: 8, basis: true, filtration: 4, detected_by: {class: 'g'}, note: 'in the fourfold bracket $\langle\kappa,2,\eta,\nu\rangle$ (Isaksen–Wang–Xu)'}
+      - {name: '4\bar\kappa', source: {k: 20}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}}
+      - {name: '\beta_1^2', source: {k: 20}, order: 3, basis: true}
+relations:
+  - id: stable_product_eta_times_eta_2
+    atlas: classical_stable
+    title: '$\eta\cdot \eta^2=4\nu$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\eta^2']
+    equals: '4\nu'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_sigma
+    atlas: classical_stable
+    title: '$\eta\cdot \sigma=\bar\nu+\varepsilon$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\sigma']
+    equals: '\bar\nu+\varepsilon'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_bar_nu
+    atlas: classical_stable
+    title: '$\eta\cdot \bar\nu=\nu^3$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\bar\nu']
+    equals: '\nu^3'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_2_times_mu
+    atlas: classical_stable
+    title: '$\eta^2\cdot \mu=4\zeta$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta^2', '\mu']
+    equals: '4\zeta'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_2_times_eta_star
+    atlas: classical_stable
+    title: '$\eta^2\cdot \eta^*=4\nu^*$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta^2', '\eta^*']
+    equals: '4\nu^*'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_2_times_bar_mu
+    atlas: classical_stable
+    title: '$\eta^2\cdot \bar\mu=4\bar\zeta$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta^2', '\bar\mu']
+    equals: '4\bar\zeta'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_nu
+    atlas: classical_stable
+    title: '$\eta\cdot \nu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\nu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_2_times_varepsilon
+    atlas: classical_stable
+    title: '$\eta^2\cdot \varepsilon=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta^2', '\varepsilon']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_zeta
+    atlas: classical_stable
+    title: '$\eta\cdot \zeta=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\zeta']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_sigma_2
+    atlas: classical_stable
+    title: '$\eta\cdot \sigma^2=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\sigma^2']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_2_times_kappa
+    atlas: classical_stable
+    title: '$\eta^2\cdot \kappa=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta^2', '\kappa']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_eta_times_nu_star
+    atlas: classical_stable
+    title: '$\eta\cdot \nu^*=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\eta', '\nu^*']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 i), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_sigma
+    atlas: classical_stable
+    title: '$\nu\cdot \sigma=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\sigma']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_varepsilon
+    atlas: classical_stable
+    title: '$\nu\cdot \varepsilon=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\varepsilon']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_bar_nu
+    atlas: classical_stable
+    title: '$\nu\cdot \bar\nu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\bar\nu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_mu
+    atlas: classical_stable
+    title: '$\nu\cdot \mu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\mu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_zeta
+    atlas: classical_stable
+    title: '$\nu\cdot \zeta=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\zeta']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_rho
+    atlas: classical_stable
+    title: '$\nu\cdot \rho=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\rho']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu_times_eta_star
+    atlas: classical_stable
+    title: '$\nu\cdot \eta^*=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu', '\eta^*']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 ii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_sigma_times_mu
+    atlas: classical_stable
+    title: '$\sigma\cdot \mu=\eta\rho$'
+    base: {id: integral}
+    kind: product
+    of: ['\sigma', '\mu']
+    equals: '\eta\rho'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_sigma_times_varepsilon
+    atlas: classical_stable
+    title: '$\sigma\cdot \varepsilon=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\sigma', '\varepsilon']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_sigma_times_bar_nu
+    atlas: classical_stable
+    title: '$\sigma\cdot \bar\nu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\sigma', '\bar\nu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_sigma_times_zeta
+    atlas: classical_stable
+    title: '$\sigma\cdot \zeta=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\sigma', '\zeta']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iii), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_varepsilon_times_mu
+    atlas: classical_stable
+    title: '$\varepsilon\cdot \mu=\eta^2\rho$'
+    base: {id: integral}
+    kind: product
+    of: ['\varepsilon', '\mu']
+    equals: '\eta^2\rho'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_varepsilon_times_varepsilon
+    atlas: classical_stable
+    title: '$\varepsilon\cdot \varepsilon=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\varepsilon', '\varepsilon']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_bar_nu_times_varepsilon
+    atlas: classical_stable
+    title: '$\bar\nu\cdot \varepsilon=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\bar\nu', '\varepsilon']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_bar_nu_times_bar_nu
+    atlas: classical_stable
+    title: '$\bar\nu\cdot \bar\nu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\bar\nu', '\bar\nu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_bar_nu_times_mu
+    atlas: classical_stable
+    title: '$\bar\nu\cdot \mu=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\bar\nu', '\mu']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_varepsilon_times_zeta
+    atlas: classical_stable
+    title: '$\varepsilon\cdot \zeta=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\varepsilon', '\zeta']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_bar_nu_times_zeta
+    atlas: classical_stable
+    title: '$\bar\nu\cdot \zeta=0$'
+    base: {id: integral}
+    kind: product
+    of: ['\bar\nu', '\zeta']
+    equals: '0'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 iv), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_mu_times_mu
+    atlas: classical_stable
+    title: '$\mu\cdot \mu=\eta\bar\mu$'
+    base: {id: integral}
+    kind: product
+    of: ['\mu', '\mu']
+    equals: '\eta\bar\mu'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'Theorem 14.1 v), p. 190'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_product_nu2_times_kappa
+    atlas: classical_stable
+    title: '$\nu^2\cdot\kappa=4\bar\kappa$'
+    base: {id: integral}
+    kind: product
+    of: ['\nu^2', '\kappa']
+    equals: '4\bar\kappa'
+    status: proved
+    citations:
+      - {ref: Ravenel2003, locator: 'Table A3.3, stem 20 (p. 367)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'Ravenel lists 4κ̄ with the Adams–Novikov name α²_{2/2}β₃, the product of the names of ν, ν and κ. In the atlas''s own table h₂²d₀ = h₀²g is the last class of the stem, so the products agree exactly (tests/test_low_stems.py)'}
+    added: '2026-12-23'
+  - id: stable_bracket_bar_nu
+    atlas: classical_stable
+    title: '$\bar\nu\in\langle \nu,\eta,\nu\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\nu', '\eta', '\nu']
+    equals: '\bar\nu'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_varepsilon
+    atlas: classical_stable
+    title: '$\varepsilon\in\langle \nu^2,2\iota,\eta\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\nu^2', '2\iota', '\eta']
+    equals: '\varepsilon'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_mu
+    atlas: classical_stable
+    title: '$\mu\in\langle 8\sigma,2\iota,\eta\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['8\sigma', '2\iota', '\eta']
+    equals: '\mu'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_zeta
+    atlas: classical_stable
+    title: '$\zeta\in\langle 2\sigma,8\iota,\nu\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['2\sigma', '8\iota', '\nu']
+    equals: '\zeta'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_eta_kappa
+    atlas: classical_stable
+    title: '$\eta\kappa\in\langle \varepsilon,2\iota,\nu^2\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\varepsilon', '2\iota', '\nu^2']
+    equals: '\eta\kappa'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_eta_star
+    atlas: classical_stable
+    title: '$\eta^*\in\langle \sigma,2\sigma,\eta\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\sigma', '2\sigma', '\eta']
+    equals: '\eta^*'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_bar_mu
+    atlas: classical_stable
+    title: '$\bar\mu\in\langle \mu,2\iota,8\sigma\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\mu', '2\iota', '8\sigma']
+    equals: '\bar\mu'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_nu_star
+    atlas: classical_stable
+    title: '$\nu^*\in\langle \sigma,2\sigma,\nu\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\sigma', '2\sigma', '\nu']
+    equals: '\nu^*'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_bar_zeta
+    atlas: classical_stable
+    title: '$\bar\zeta\in\langle \zeta,8\iota,2\sigma\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\zeta', '8\iota', '2\sigma']
+    equals: '\bar\zeta'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
+  - id: stable_bracket_bar_sigma
+    atlas: classical_stable
+    title: '$\bar\sigma\in\langle \nu,\bar\nu+\varepsilon,\sigma\rangle$'
+    base: {id: integral}
+    kind: toda_bracket
+    of: ['\nu', '\bar\nu+\varepsilon', '\sigma']
+    equals: '\bar\sigma'
+    status: proved
+    citations:
+      - {ref: Toda1962, locator: 'p. 189, ''relations in secondary compositions'''}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'read on the page image'}
+    added: '2026-12-23'
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -26021,6 +26594,31 @@ notes:
         `adams_image_of_j_stems_91_124` (page images pp. 21–22, 2026-12-04, logged), not re-read. Bott periodicity is
         standard and not cited at a locator. Which summands of stems 9, 10, 17, 18 these are is the atlas's comparison
         with its values.
+  - id: two_primary_outside_j_to_stem_20
+    kind: numerology
+    title: Stems 6 to 20 at the prime 2 — what the image of J and the $\mu$ family leave
+    text: >-
+      Take the image of J and Adams's elements $\mu$ away from the 2-primary part of the stems up to 20. What is left starts from few elements. The square $\nu^2$ gives
+      $\mathbb{Z}/2$ in stem 6, and $\nu^3$ one in stem 9. In stem 8 it is $\varepsilon$. In stem 14 there are two: $\sigma^2$ and $\kappa$. Multiplying by $\eta$ and $\nu$ gives $\eta\kappa$ in
+      stem 15 and $\nu\kappa$ in stem 17. In stem 16, $\eta^*$ appears, with $\eta\eta^*$ in stem 17. The two groups $\mathbb{Z}/8$ have the same shape. In stem 18, $\nu^*$ has order 8 because
+      $4\nu^*=\eta^2\eta^*$ is not zero. In stem 20, $\bar\kappa$ has order 8 because $4\bar\kappa=\nu^2\kappa$ is not zero. This is as in stem 3, where $4\nu=\eta^3$. Stem 19 has $\bar\sigma$ of order 2.
+      In the Adams spectral sequence each $\mathbb{Z}/8$ is a column of three classes, one above the other, joined by multiplication by $h_0$.
+    about:
+      - {atlas: classical_stable, source: {k: 6}}
+      - {atlas: classical_stable, source: {k: 8}}
+      - {atlas: classical_stable, source: {k: 9}}
+      - {atlas: classical_stable, source: {k: 14}}
+      - {atlas: classical_stable, source: {k: 15}}
+      - {atlas: classical_stable, source: {k: 16}}
+      - {atlas: classical_stable, source: {k: 17}}
+      - {atlas: classical_stable, source: {k: 18}}
+      - {atlas: classical_stable, source: {k: 19}}
+      - {atlas: classical_stable, source: {k: 20}}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1, p. 3 (arXiv v1)', note: 'the v₁-torsion at 2 in stems 6 to 20: 2, 2, 2, 2², 2, 2, 2², 8, 2, 8'}
+      - {ref: Toda1962, locator: 'table of generators, p. 189; Theorem 14.1 i), p. 190', role: original, note: '4ν = η³ and 4ν* = η²η*'}
+      - {ref: Ravenel2003, locator: 'Table A3.3 (pp. 366–367)', role: exposition, note: 'the elements outside the v₁-periodic part, with their Adams and Adams–Novikov names'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'all three read on page images; the columns of classes are in the atlas''s own table data/ext/low-stems-2.json'}
   - id: odd_torsion_outside_image_of_j
     kind: numerology
     title: $\mathbb{Z}/3$ in stem 10, $\mathbb{Z}/5$ in stem 38, $\mathbb{Z}/7$ in stem 82 — odd torsion outside the image of J

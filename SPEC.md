@@ -2782,7 +2782,7 @@ $t\le16$ (P4, P5). Not built: differentials of the sphere, extensions, other bas
 ### 13.39 Elements and relations (Konrad, 2026-12-21; `research/elements-spectra-ext-plan.md` §3)
 
 The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, Isaksen's names over ℂ. Built
-2026-12-21: the format and its checks (`scripts/atlas/checks_elements.py`); no data yet.
+2026-12-21: the format and its checks (`scripts/atlas/checks_elements.py`); first data on 2026-12-23 (§13.52).
 
 - **Element tables** (`element_tables`), like tables (§13.10): one item per source table, one verification, many rows. A row is an
   element: `name` (LaTeX, as in the source), `aliases` (its names in other sources), its cell (`target`, `source`), its `order` (an
@@ -2800,9 +2800,9 @@ The atlas names the elements of its groups, not only the groups: Toda's $\eta_n$
   `equals` an element or `0`. Each with `status`, `verification` and a locator, like every item. **E100** for a name that no element
   table of the atlas has; **E101** when the degrees do not add up (a bracket lies one stem above the sum; stems in the classical atlases,
   stem and weight in the motivic and $C_2$ stable ones), or a product's filtration is below the sum of its factors'.
-- **First data** (W2): the classical stable stems 0–20 from Toda 1962, Ch. XIV, and Ravenel 2003, Table A3.3; then the stems to 90
+- **First data** (W2): the classical stable stems 0–20 (built, §13.52); then the stems to 90
   (Isaksen–Wang–Xu), the elements over ℂ (Isaksen, *Stable stems*) and the unstable stems (Toda).
-- **Site** (not built): the drawer of a cell lists its generators with order, filtration and detecting class; a page of elements and a page of
+- **Site** (built: the page of a stem, §13.52; the rest not): the drawer of a cell lists its generators with order, filtration and detecting class; a page of elements and a page of
   relations per atlas; both in `/data/` beside the cells.
 
 ### 13.40 Spectra (Konrad, 2026-12-21; `research/elements-spectra-ext-plan.md` §4; nothing built)
@@ -2986,6 +2986,23 @@ our main areas has one logo identity, i.e. one image for ext, another for lean, 
   introduction ends and fades towards it, so it is never under the introduction. None below 64rem (75rem on a narrow page or one with its sections on the left),
   on paper, or with forced colours. Without script and `aria-hidden`; it does not move.
 - The logo, the favicon and the signs of the atlases (§13.30) stay as they are.
+
+### 13.52 The stable stems 0 to 20: generators, products, reasons (Konrad, 2026-12-23; implemented the same day)
+
+Konrad: "shouldn't we also be able to fully deduce the first 20 stable stems on our own from our spectral sequence computations [...] a single source of
+truth prevents divergence and mistakes."
+
+- **Computed here, at 2.** `scripts/low_stems.py` writes `data/ext/low-stems-2.json` from our own tables: which classes survive, the columns under
+  multiplication by $h_0$, the products by $h_1$ and $h_2$. Input: Ext over ℂ with its weights and the differentials of the cofibre of τ. The program stops if a
+  differential is undecided. In this range none is. The columns are the 2-primary groups of the atlas in every stem 1 to 20.
+- **At odd primes.** The image of J by its formula, and the rest from `adams-novikov-P.json`.
+- **Read in sources.** What a computation cannot give or does not show: the names, which are a convention; which element of a class a name means; products hidden in Ext
+  ($\eta\rho$, $\sigma\mu$, …); that no extension by 2 is hidden. One element table, `stable_elements_to_20`, and relations from Toda 1962, p. 189 and Theorem 14.1.
+- **Compared.** `tests/test_low_stems.py`: the groups, the order, class and filtration of every generator, and Toda's products by powers of η and ν where the
+  classes show them. So a slip in a transcription or in a program fails a test.
+- **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
+- **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that
+  are zero, and where its generators lead. The note `two_primary_outside_j_to_stem_20` says what the image of J leaves at 2.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

@@ -3106,3 +3106,17 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   }
   expect(w.errors).toEqual([]);
 });
+
+test("the page of a stable stem to 20 names its generators and products (SPEC §13.52)", async ({ page }) => {
+  await page.goto("/classical-stable/stem/20/");
+  const rows = page.locator("table.elements tbody tr");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first().locator("td").first()).toHaveText("8");
+  await rows.first().locator("a").first().click();
+  await expect(page).toHaveURL(/\/ext\/classical\/#/);
+  await expect(page.locator(":target")).toHaveCount(1);
+  await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
+  await expect(page.locator("#generators")).toHaveCount(0);
+  await page.goto("/classical-stable/stem/21/");
+  await expect(page.locator("#generators")).toHaveCount(0);
+});

@@ -52,7 +52,8 @@ def ext_rows(name: str) -> dict[str, list[tuple[int, ...]]] | None:
     for row in d["rows"]:
         r = dict(zip(cols, row, strict=True))
         if r.get("name"):
-            deg = (r["stem"], r["f"]) + ((r["w"],) if "w" in r else ())
+            f = r["f"] if "f" in r else r["filtration"]
+            deg = (r["stem"], f) + ((r["w"],) if "w" in r else ())
             out[str(r["name"])].append(deg)
     return dict(out)
 

@@ -46,6 +46,7 @@ import {
   STEM_PAGE,
   stemUrl,
 } from "../group-index.mjs";
+import { elementsHtml } from "../elements.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -528,7 +529,7 @@ for (const [k, c] of STEM_CELLS) {
       '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
-      `${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
+      `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +
