@@ -449,7 +449,7 @@ for (const [k, c] of STEM_CELLS) {
   const freud = mapRules.freudenthal_iso;
   const stable =
     `${P} = π<sub>n+${k}</sub>(S<sup>n</sup>) for every n ≥ ${k + 2}` +
-    (freud ? ` (<a href="/maps/#rule-${freud.id}">Freudenthal suspension</a>)` : "");
+    (freud ? ` (<a href="${itemUrl(freud.id)}">Freudenthal suspension</a>)` : "");
   const srcText = (v) => {
     const [, it] = kindOf(valueItem(v.cand));
     const c0 = (v.cand.citations || it?.citations || []).find((x) => refs[x.ref]);

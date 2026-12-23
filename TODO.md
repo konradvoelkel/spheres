@@ -64,8 +64,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Headings inside `<summary>` (accessibility, accordion): 237 from `foldRow` (`frame.mjs`), 99 on `/maps/`, 10 on `/dissent/`, 64 on
-  `/notes/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
+- [ ] Headings inside `<summary>` (accessibility, accordion): those of `foldRow` (`frame.mjs`), 7 on `/maps/`, 62 on the pages of the maps, the
+  rest on `/refs/` and `/dissent/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
   kept without JavaScript.
 - [ ] Tables without a name (accessibility §Tables): 349 of 844 on 316 pages (20 of 21 on `/lean/`); `aria-labelledby` to the heading above,
   in the shared table builders.

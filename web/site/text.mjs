@@ -25,6 +25,13 @@ const UNI = [
     ["theta", "θ"],
     ["beta", "β"],
     ["rho", "ρ"],
+    ["Rightarrow", "⇒"],
+    ["sum", "∑"],
+    ["cup", "∪"],
+    ["langle", "⟨"],
+    ["rangle", "⟩"],
+    ["Theta", "Θ"],
+    ["iota", "ι"],
     ["alpha", "α"],
     ["gamma", "γ"],
     ["mu", "μ"],
@@ -89,9 +96,11 @@ const UNI = [
   [/\\mathbb\{R\}/g, "ℝ"],
   [/\\mathbb\{Z\}/g, "ℤ"],
   [/\\mathbb\{F\}/g, "𝔽"],
+  [/\\mathbb\{H\}/g, "ℍ"],
+  [/\\mathbb\{O\}/g, "𝕆"],
   [/\\smallsetminus\s*/g, "∖"],
   [/\\wedge\s*/g, "∧"],
-  [/\\geq\s*/g, "≥"],
+  [/\\geq?(?![a-zA-Z])\s*/g, "≥"],
   [/\\leq?(?![a-zA-Z])\s*/g, "≤"],
   [/\\neq\s*/g, "≠"],
   [/\\frac\s*(?:\{([^{}]*)\}|(\w))\s*(?:\{([^{}]*)\}|(\w))/g, "$1$2/$3$4"],
@@ -156,9 +165,12 @@ function toPlain(md) {
  *  S^{2,1} and π_{n+1} stay what a reader would type (plainLabel gives S²,¹ and πₙ₊₁). */
 export function metaText(md) {
   let s = String(md)
+    // a space after a formula stays when its last command takes the spaces behind it ("ℝP^∞ — the")
+    .replace(/\$([^$]*)\$(?=\s)/g, "$1\u0003")
     .replace(/\$/g, "")
     .replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
+  s = s.replace(/\u0003/g, "");
   s = s
     .replace(/\\[a-zA-Z]+/g, "")
     .replace(/([_^])\{([^{}]*)\}/g, (m, op, x) =>
@@ -212,3 +224,14 @@ export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many
 export const fmtN = (n) => n.toLocaleString("en");
 
 export const lcFirst = (t) => t.replace(/^(The|A|An) /, (m) => m.toLowerCase());
+
+/** As many whole sentences as fit in `max` characters ("" if the first does not). */
+export const sentencesFit = (text, max) => {
+  let out = "";
+  for (const x of text.split(/(?<=[.!?])\s+(?=[\p{Lu}\d])/u)) {
+    const next = out ? `${out} ${x}` : x;
+    if (next.length > max) break;
+    out = next;
+  }
+  return out;
+};

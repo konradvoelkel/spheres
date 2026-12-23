@@ -1,16 +1,19 @@
-// /maps/: the maps between the atlases and their rules.
+// /maps/: the maps between the atlases, a line each, and the exact sequences; /maps/<id>/: a map with its example, its rules
+// and its sources (SPEC §13.50).
 import { esc, inline } from "../../lib/md.mjs";
 import { leanAnchor, proofShort } from "../../lib/lean.mjs";
 import { WRITE } from "../config.mjs";
-import { atlases, B, bases, LEAN_BY, maps, V } from "../bundle.mjs";
-import { plainLabel, plural } from "../text.mjs";
-import { atlasPath, atlasTag, itemLink, titleHtml } from "../links.mjs";
+import { B, bases, LEAN_BY, maps, V } from "../bundle.mjs";
+import { metaText, plural } from "../text.mjs";
+import { atlasPath, atlasTag, atlasWords, crumbsNav, homotopyGroups, itemLink, mapUrl, titleHtml } from "../links.mjs";
 import { afterParen, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeList, uncheckedNote } from "../sources.mjs";
 import { contribUrl, votes } from "../contribute.mjs";
 import { foldAll, foldRow, page, subnav } from "../frame.mjs";
 import { CONCEPT_MAP } from "../concept-map.mjs";
 import { exampleHtml } from "../map-examples.mjs";
+import { isGroupAtlas } from "../../lib/signs.mjs";
+import { pageGraph } from "../jsonld.mjs";
 
 const rulesOn = (map) => B.map_rules.filter((r) => r.map === map);
 // The maps by what they do; one without a place here goes to the last group.
@@ -96,7 +99,7 @@ const examplesSection = () =>
     "The relation $\\eta h=0$ becomes $2\\eta=0$ on complex points and $-2\\cdot0=0$ on real points. ",
     "examples",
   )}<span class="legend">From: ${itemLink("afw_real_mw_line")} and the sources of ` +
-  '<a href="#map-real_stable">real realization</a>.</span></p>' +
+  '<a href="/maps/real_stable/">real realization</a>.</span></p>' +
   `<p>${inline(
     "Both realizations over $\\mathbb{R}$ pass through $C_2$-equivariant homotopy theory. The complex points carry complex " +
       "conjugation; forgetting it gives complex realization, and its fixed points give real realization.",
@@ -105,7 +108,7 @@ const examplesSection = () =>
   `<p>${inline(
     "Suspension: $\\pi_3(S^2)=\\mathbb{Z}\\to\\pi^s_1=\\mathbb{Z}/2$ is onto, and " +
       "$\\pi_6(S^3)=\\mathbb{Z}/12\\to\\pi^s_3=\\mathbb{Z}/24$ is one-to-one with image of index $2$ " +
-      "([why](#map-stab_classical)). Each map below has an example of its own.",
+      "([why](/maps/stab_classical/)). The page of each map has an example of its own.",
     "examples",
   )}</p>\n`;
 const carriedSection = () =>
@@ -120,7 +123,7 @@ const sequencesSection = () =>
   "kernel. The build checks every place whose three groups are known: rank, order, exponent and number of generators " +
   "must be possible there. Where both neighbours of a group are 0 the group is 0, and a map between two zeros is an " +
   "isomorphism and carries a value. Where a sequence leaves an extension, the atlas does not choose one; the drawer " +
-  "of an open cell says what its neighbours leave.</p>" +
+  `of an open cell says what its neighbours leave.</p>${foldAll}` +
   B.sequences
     .map((q) =>
       foldRow({
@@ -138,10 +141,11 @@ const sequencesSection = () =>
       }),
     )
     .join("");
-const ruleRow = (r) =>
+const ruleRow = (r, open) =>
   foldRow({
+    open,
     id: `rule-${r.id}`,
-    h: "h5",
+    h: "h3",
     title: titleHtml(r),
     tags: `${PROP_LABEL[r.property]}${esc(afterParen(r))}${r.status === "proved" ? "" : ` ${statusBadge(r.status)}`}`,
     body:
@@ -158,32 +162,21 @@ const ruleRow = (r) =>
       `${citeList(r.citations, r.id)}<p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>` +
       (WRITE ? `<p>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></p>` : ""),
   });
-/** A map with its example, its sources and the rules that say where it is an isomorphism, onto or one-to-one. */
-const mapRow = (m) => {
+/** A map's line: its atlases, and what the rules on its page say of it. */
+const mapLine = (m) => {
   const found = rulesOn(m.id);
-  return foldRow({
-    id: `map-${m.id}`,
-    h: "h4",
-    title: inline(m.label, m.id),
-    tags: `${atlasTag(m.from, m.id)} → ${atlasTag(m.to, m.id)}`,
-    body:
-      `<p>${inline(m.description || "", m.id)}</p>${exampleHtml(m.id)}` +
-      `<p><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="` +
-      `${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a>. Exists over: ` +
-      (m.bases
-        ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ")
-        : m.requires_property
-          ? esc(m.requires_property.replace("_", " "))
-          : "every base") +
-      `.</p>${citeList(m.citations, m.id)}<p>${verifBadge(m.verification)}</p>` +
-      `<div id="rules-${m.id}">` +
-      (found.length
-        ? `<p><strong>What is known about it</strong> (${plural(found.length, "rule")}, each for a region of cells)</p>` +
-          found.map(ruleRow).join("")
-        : "<p>No rule for a whole region of cells is recorded yet.</p>") +
-      "</div>",
-  });
+  const known = [...new Set(found.map((r) => PROP_LABEL[r.property]))].join(", ");
+  return (
+    `<li id="map-${m.id}"><a href="${mapUrl(m.id)}">${inline(m.label, m.id)}</a> ` +
+    `<span class="legend">${atlasTag(m.from, m.id)} → ${atlasTag(m.to, m.id)}<br>` +
+    `${found.length ? `${plural(found.length, "rule")}: ${esc(known)}` : "no rule for a whole region of cells yet"}</span></li>`
+  );
 };
+// The rules stood on /maps/ until 2026-12-23. An id may begin another one, so the longer ids come first.
+const MOVED = [
+  ...B.map_rules.map((r) => [`rule-${r.id}`, mapUrl(r.map)]),
+  ...V.maps.map((m) => [`rules-${m.id}`, mapUrl(m.id)]),
+].sort((a, b) => b[0].length - a[0].length);
 page("/maps/", {
   sub: MAPS_SUB,
   sided: true,
@@ -193,14 +186,54 @@ page("/maps/", {
     "each map and what is known about it.",
   body:
     '<h1>Maps between atlases</h1><p class="lede">A map takes a homotopy group in one theory to a group in another. ' +
-    "This page says what each map does, with an example, and where it is known to be an isomorphism, onto or " +
+    "Each map has a page that says what it does, with an example, and where it is known to be an isomorphism, onto or " +
     `one-to-one.</p>${CONCEPT_MAP}${examplesSection()}${carriedSection()}` +
-    `<h2 id="maps">Maps</h2>${foldAll}` +
+    '<h2 id="maps">Maps</h2><p id="map-rules">A rule says what is known about a map on a region of cells.</p>' +
     GROUPS.map(
       ([id, title, text, ids]) =>
-        `<h3 id="maps-${id}">${title}</h3><p>${inline(text, id)}</p>${mapsIn(ids).map(mapRow).join("")}`,
+        `<h3 id="maps-${id}">${title}</h3><p>${inline(text, id)}</p><ul class="item-lines">${mapsIn(ids).map(mapLine).join("")}</ul>`,
     ).join("") +
     "\n" +
-    sequencesSection(),
-  script: true,
+    sequencesSection() +
+    `<template id="moved" data-moved="${esc(JSON.stringify(MOVED))}"></template>`,
 });
+
+const FEW = 3; // so many rules stand open on a map's page
+for (const [groupId, group, , ids] of GROUPS)
+  for (const m of mapsIn(ids)) {
+    const path = mapUrl(m.id);
+    const found = rulesOn(m.id);
+    const label = metaText(m.label);
+    // two atlases of spheres share the words "homotopy groups of spheres"
+    const from = isGroupAtlas(m.from) || isGroupAtlas(m.to) ? homotopyGroups(m.from) : atlasWords(m.from);
+    const title =
+      m.from === m.to
+        ? `${label}: ${atlasWords(m.from)}`
+        : `${label}: ${atlasWords(m.from)} to ${atlasWords(m.to)}`;
+    const between = m.from === m.to ? `for the ${from}` : `from the ${from} to the ${homotopyGroups(m.to)}`;
+    const description = `${label}, ${between}: an example, what is known.`;
+    page(path, {
+      title,
+      description,
+      narrow: true,
+      script: WRITE,
+      ld: pageGraph({ path, title, description, trail: [["Maps", "/maps/"], [title, null]] }),
+      body:
+        crumbsNav('<a href="/maps/">Maps</a>', `<a href="/maps/#maps-${groupId}">${group}</a>`, inline(m.label, m.id)) +
+        `\n<h1>${inline(m.label, m.id)}</h1>\n` +
+        `<p>From <a href="${atlasPath(m.from)}">${atlasTag(m.from, m.id)}</a> to <a href="${atlasPath(m.to)}">` +
+        `${atlasTag(m.to, m.id)}</a>. Exists over: ` +
+        (m.bases
+          ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ")
+          : m.requires_property
+            ? esc(m.requires_property.replace("_", " "))
+            : "every base") +
+        `.</p><p>${inline(m.description || "", m.id)}</p>${exampleHtml(m.id)}` +
+        `<h2 id="rules-${m.id}">What is known about it</h2>` +
+        (found.length
+          ? `<p>${found.length === 1 ? "One rule, for a region of cells." : `${found.length} rules, each for a region of cells.`}</p>${found.length > FEW ? foldAll : ""}` +
+            found.map((r) => ruleRow(r, found.length <= FEW)).join("")
+          : "<p>No rule for a whole region of cells is recorded yet.</p>") +
+        `<h2 id="sources">Sources for the map</h2>${citeList(m.citations, m.id)}<p>${verifBadge(m.verification)}</p>`,
+    });
+  }

@@ -3,7 +3,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { SITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, bases, refs, V } from "../bundle.mjs";
 import { defaultBase } from "../console.mjs";
-import { metaText, plainLabel, SUB, SUP } from "../text.mjs";
+import { metaText, plainLabel, sentencesFit, SUB, SUP } from "../text.mjs";
 import { atlasTag, crumbsNav, itemLink, pageUrl, shortRef } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
 import { citeList } from "../sources.mjs";
@@ -81,16 +81,6 @@ page("/techniques/", {
       })
       .join(""),
 });
-/** As many whole sentences as fit in `max` characters ("" if the first does not). */
-const sentencesFit = (text, max) => {
-  let out = "";
-  for (const x of text.split(/(?<=[.!?])\s+(?=[\p{Lu}\d])/u)) {
-    const next = out ? `${out} ${x}` : x;
-    if (next.length > max) break;
-    out = next;
-  }
-  return out;
-};
 /** A technique's description: whole sentences of its summary, else of its one-line description, else what the page
  *  holds (SEO audit 2026-12-07: 28 were cut off with "…", one inside a formula; a sentence cut at a comma can say
  *  something else than the whole, so none is cut). */

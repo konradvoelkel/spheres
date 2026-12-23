@@ -122,8 +122,8 @@ export function subnav(label, rows) {
  * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
  * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
  */
-export const foldRow = ({ id, title, body, tags = "", h = "h3" }) =>
-  `<details class="row"><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
+export const foldRow = ({ id, title, body, tags = "", h = "h3", open = false }) =>
+  `<details class="row"${open ? " open" : ""}><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
   `<div class="in" id="${esc(id)}">${body}</div></details>`;
 /** "Open all": for reading through, and for searching in the page where a browser does not look into closed
  *  lines (download.js). */

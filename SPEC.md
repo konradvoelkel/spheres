@@ -1327,12 +1327,12 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
-| `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
+| `/maps/`, `/maps/<id>/` | the maps between atlases (replaces `/projection/`), a line each, and the exact sequences; per map its example, map rules and sources (§13.50) |
 | `/open/`, `/open/groups/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); what is known about the groups not determined (§13.50); the settled problems |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost and why `cmot` is fast (§13.50); computational tools of others (§13.17) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature, a page per entry, and the atlas's own (§13.14); `/dissent/`, the name until 2026-12-23, forwards |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
-| `/notes/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
+| `/notes/`, `/notes/<id>/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation, a line each and a page per note (§13.50); each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
 | `/refs/`, `/refs/<id>/` | bibliography, one line per work; a work: what it contains, what was read, what cites it (§13.50) |
 | `/lean/` | what a proof covers, what is proved, targets (§5.5) |
 | `/lean/statements/`, `/lean/statements/<atlas>/`, `/lean/statements/maps/` | every generated statement by atlas, the map rules' statements, skipped items with reasons (§13.50) |
@@ -2572,7 +2572,8 @@ pages are still long.
 - **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and
   marks the section one is in; narrower it is the row of buttons above the page, as before. `/refs/` has no sections and
   keeps its full width and its three orders.
-- `/maps/` lists its map rules by map, no longer in one table.
+- `/maps/` lists its map rules by map, no longer in one table. Since 2026-12-23 `/notes/` and `/maps/` have a page per item instead of folds (§13.50); on `/maps/`
+  only the exact sequences fold.
 
 ### 13.32 The LCARS frame of the site (Konrad, 2026-12-16; implemented the same day)
 
@@ -2948,6 +2949,8 @@ Folding (§13.31) made the pages shorter to look at, not to load or to find some
 - Built: `/refs/` (47,000 words to 7,700), a page per work at `/refs/<id>/`. Citations keep linking the line, `/refs/#ref-<id>`: who follows one wants the work and its
   link. A work with fewer than 40 words of ours and fewer than 5 citing items has a page that is `noindex, follow`. `/open/` (14,000 words to 5,500), the groups not
   determined at `/open/groups/`. `/tools/` (2,800 words to 1,200), the running times and why `cmot` is fast at `/tools/speed/`.
+- Built: `/notes/` (24,000 words to 2,000) and `/maps/` (18,000 to 2,500): a page per note, `/notes/<id>/`, and per map, `/maps/<id>/`, with its rules at
+  `#rule-<id>`. The lines keep the ids of the notes and maps; `/maps/` forwards `#rule-…` and `#rules-…`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

@@ -4,7 +4,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
 import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
 import { refBibtex } from "../citation.mjs";
-import { atlasTag, itemLink, itemUrl, kindOf, problemUrl, refUrl, shortRef } from "../links.mjs";
+import { atlasTag, itemLink, itemUrl, kindOf, noteUrl, problemUrl, refUrl, shortRef } from "../links.mjs";
 import { erratumUrl } from "../errata.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
 import { breadcrumbs, pageGraph } from "../jsonld.mjs";
@@ -78,7 +78,7 @@ const unseenSection = !UNSEEN.length
     "</ol></section>";
 /** The page of what cites a reference: a note (note:<id>), a problem or an item. */
 const citingUrl = (id) =>
-  id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
+  id.startsWith("note:") ? noteUrl(id.slice(5)) : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
 
 const citing = (r) => [...(citedBy[r.id] || [])].sort().filter(citingUrl);
 const UNCHECKED = '<span class="badge">recent preprint, proofs not checked here</span>';
@@ -183,7 +183,6 @@ function refPage(r) {
           "</ul>"
         : "") +
       `<p class="legend"><a href="/refs/#ref-${esc(r.id)}">All references</a></p>`,
-import { erratumUrl } from "../errata.mjs";
   });
 }
 

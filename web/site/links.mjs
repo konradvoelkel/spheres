@@ -74,10 +74,13 @@ export function kindOf(id) {
   if (sequences[id]) return ["sequence", sequences[id]];
   return [null, null];
 }
+/** A note and a map between atlases have a page each (SPEC §13.50); a map's rules are sections of its page. */
+export const noteUrl = (id) => `/notes/${id}/`;
+export const mapUrl = (id) => `/maps/${id}/`;
 export function itemUrl(id) {
   const [kind, it] = kindOf(id);
   if (!kind) return null;
-  if (kind === "map_rule") return `/maps/#rule-${id}`;
+  if (kind === "map_rule") return `${mapUrl(it.map)}#rule-${id}`;
   if (kind === "sequence") return `/maps/#sequence-${id}`;
   return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
 }
@@ -107,7 +110,7 @@ export function itemLink(id) {
   const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
   if (ef) return `<a href="${esc(effortUrl(ef))}" title="${esc(id)}">${inline(ef.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
-  return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
+  return `<a href="${n && !it ? noteUrl(id) : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
 
 // A settled problem has its history on a page of its own (Konrad, 2026-12-23); /open/ keeps its anchor, on a line that links there.

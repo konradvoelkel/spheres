@@ -110,6 +110,17 @@ nav.lcars.subnav .lc:active span + span {
     color: inherit;
   }
 }
+/* Items of a long list, each a line that links the item's page (/notes/, /maps/; SPEC §13.50). */
+.item-lines {
+  list-style: none;
+  padding: 0;
+  max-width: 54rem;
+}
+.item-lines > li {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.2rem;
+  scroll-margin-top: 4.5rem;
+}
 /* Items of a long list, each a line that opens (web/site/frame.mjs foldRow). */
 details.row {
   border-bottom: 1px solid var(--line);
