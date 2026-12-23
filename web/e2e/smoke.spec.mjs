@@ -472,7 +472,8 @@ test('superseded entries: the newer value under the heading, "Superseded:" in ti
     /^Superseded: π₈₂ˢ = \(ℤ\/2\)⁶ ⊕ ℤ\/8 ⊕ ℤ\/3 ⊕ ℤ\/7, proved \(Burklund–Isaksen–Xu 2026/,
   );
   // not an open problem any more
-  expect(await (await request.get("/open/")).text()).not.toContain("/e/classical_stable_pi_82_iwx/");
+  for (const path of ["/open/", "/open/groups/"])
+    expect(await (await request.get(path)).text(), path).not.toContain("/e/classical_stable_pi_82_iwx/");
 });
 
 // SEO audit 2026-12-07, fixes 7–9: schema.org for the dataset and the items, dates of their own, titles and
@@ -1225,7 +1226,6 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   const top = await page.locator("#not-seen > .wanted").evaluate((e) => e.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(0);
   await page.goto("/refs/");
-  await page.locator('details.row:has(> [id="ref-Oda1979"]) > summary').click();
   const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
   await badge.click();
   await expect(page).toHaveURL(/#unseen-Oda1979$/);
@@ -1455,7 +1455,8 @@ test("what's new, the source tables, the release in the footer, and the image of
   // the image of J is a summand of known groups in stems 15–87: "bound only", not an open problem
   const fam = await (await request.get("/classical-stable/f/adams_image_of_j_summand/")).text();
   expect(fam).toContain(">bound only</span>");
-  expect(await (await request.get("/open/")).text()).not.toContain("adams_image_of_j_summand");
+  for (const path of ["/open/", "/open/groups/"])
+    expect(await (await request.get(path)).text(), path).not.toContain("adams_image_of_j_summand");
   // in the drawer of stem 23 the summand ℤ/65520 is a bound beside the known group, not "open / unknown"
   const { errors } = watch(page, baseURL);
   await page.goto("/classical-stable/#cell=_.23");
@@ -2428,7 +2429,7 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  const screens = { "/dissent/": 10, "/refs/": 25, "/notes/": 10, "/maps/": 10 };
+  const screens = { "/dissent/": 10, "/notes/": 10, "/maps/": 10 };
   for (const [path, most] of Object.entries(screens)) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
@@ -2670,6 +2671,48 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
     const [path, anchor] = url.split("#");
     expect(await (await request.get(path)).text()).toContain(`id="${anchor}"`);
   }
+});
+
+test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §13.50)", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  // /refs/: a line per work, with the anchor every citation links and a link to the work's page
+  await page.goto("/refs/#ref-Toda1962");
+  const line = page.locator("#reflist > li#ref-Toda1962");
+  await expect(line).toBeInViewport();
+  await expect(line).toContainText(/Toda.*1962.*cited by \d+/);
+  await expect(page.locator("#reflist details")).toHaveCount(0);
+  const n = await page.locator("#reflist > li").count();
+  await expect(page.locator('#reflist > li > a[href^="/refs/"]')).toHaveCount(n);
+  await line.locator('a[href="/refs/Toda1962/"]').click();
+  await expect(page.locator("h1")).toContainText("Composition Methods");
+  const cited = Number((await page.locator("#cited-by").textContent()).match(/\d+/)[0]);
+  expect(cited).toBeGreaterThan(5);
+  await expect(page.locator("#cited-by + ul > li")).toHaveCount(cited);
+  await expect(page.locator('main a[href="/refs/#ref-Toda1962"]')).toHaveCount(1);
+  // /open/: the count per atlas, the statements on /open/groups/
+  await page.goto("/open/#undetermined");
+  await expect(page.locator("#undetermined")).toBeInViewport();
+  const rows = page.locator("#undetermined + p + ul > li");
+  let groups = 0;
+  for (const text of await rows.allTextContents()) groups += Number(text.match(/(\d+) statements?$/)[1]);
+  await rows.first().locator("a").click();
+  await expect(page).toHaveURL(/\/open\/groups\/#groups-/);
+  await expect(page.locator("main > h2 + ul > li")).toHaveCount(groups);
+  // /tools/: the anchors that moved, #speedup named in the README of cmot
+  for (const id of ["speedup", "cost", "novikov-cost"]) {
+    await page.goto("/");
+    await page.goto(`/tools/#${id}`);
+    await expect(page).toHaveURL(new RegExp(`/tools/speed/#${id}$`));
+    await expect(page.locator(`h2#${id}`)).toBeInViewport();
+  }
+  await page.goto("/tools/");
+  await expect(page).toHaveURL(/\/tools\/$/);
+  await expect(page.locator("main path.line, main table")).toHaveCount(0);
+  await expect(page.locator('main a[href="/tools/speed/"]')).toHaveCount(1);
+  expect(w.errors).toEqual([]);
 });
 
 test("a recent preprint whose proofs were not checked is named under the answer and marked on /refs/", async ({

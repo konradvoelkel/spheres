@@ -82,6 +82,9 @@ export function itemUrl(id) {
   return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
 }
 
+/** The page of a work. A citation links its line on the list instead, /refs/#ref-<id> (sources.mjs). */
+export const refUrl = (id) => `/refs/${esc(id)}/`;
+
 export function shortRef(r) {
   return `${r.authors.map((a) => a.split(" ").slice(-1)[0]).join("–")} ${r.year}`;
 }
@@ -109,6 +112,8 @@ export function itemLink(id) {
 
 // A settled problem has its history on a page of its own (Konrad, 2026-12-23); /open/ keeps its anchor, on a line that links there.
 export const SOLVED_PATH = "/open/solved/";
+// What is known about the groups that are not determined, a page of its own (SPEC §13.50); /open/ keeps the count per atlas.
+export const GROUPS_PATH = "/open/groups/";
 export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
 export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;
 

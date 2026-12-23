@@ -1328,12 +1328,12 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
 | `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
-| `/open/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the settled ones |
-| `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
+| `/open/`, `/open/groups/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); what is known about the groups not determined (§13.50); the settled problems |
+| `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost and why `cmot` is fast (§13.50); computational tools of others (§13.17) |
 | `/dissent/` | mistakes in the literature (§13.14) |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
-| `/refs/` | bibliography with backlinks |
+| `/refs/`, `/refs/<id>/` | bibliography, one line per work; a work: what it contains, what was read, what cites it (§13.50) |
 | `/lean/` | what a proof covers, what is proved, targets (§5.5) |
 | `/lean/statements/`, `/lean/statements/<atlas>/`, `/lean/statements/maps/` | every generated statement by atlas, the map rules' statements, skipped items with reasons (§13.50) |
 | `/lean/definitions/`, `/lean/elsewhere/` | the notions defined by hand, companions, toolchain; formalizations in other projects and systems (§13.50) |
@@ -2945,6 +2945,9 @@ Folding (§13.31) made the pages shorter to look at, not to load or to find some
   their beginning in `<template id="moved" data-moved>` and `web/assets/download.js` forwards. Without JavaScript the reader lands on the old page, which links
   the new one.
 - Built: `/lean/` (36,700 words to 4,600).
+- Built: `/refs/` (47,000 words to 7,700), a page per work at `/refs/<id>/`. Citations keep linking the line, `/refs/#ref-<id>`: who follows one wants the work and its
+  link. A work with fewer than 40 words of ours and fewer than 5 citing items has a page that is `noindex, follow`. `/open/` (14,000 words to 5,500), the groups not
+  determined at `/open/groups/`. `/tools/` (2,800 words to 1,200), the running times and why `cmot` is fast at `/tools/speed/`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

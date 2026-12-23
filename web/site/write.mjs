@@ -172,13 +172,15 @@ writeFileSync(
         `status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n`
       : "") +
     `- [Open problems](${ORIGIN}/open/): the problems of the field that are open or partly settled, what is left of each, ` +
-    "with the dated steps and sources; conjectures; the groups not determined, with what is known\n" +
+    "with the dated steps and sources; conjectures\n" +
+    `- [Groups not determined](${ORIGIN}/open/groups/): what is known about each group the literature does not determine, by theory\n` +
     `- [Solved problems](${ORIGIN}/open/solved/): the settled problems, proved or refuted, with the dated steps\n` +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
     `- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved\n` +
-    `- [References](${ORIGIN}/refs/)\n` +
+    `- [References](${ORIGIN}/refs/): one line per work, each with a page of its own, ${ORIGIN}/refs/<id>/: what we use from it, ` +
+    "what of it was read, what cites it\n" +
     "\n" +
     "## Optional\n" +
     "\n" +

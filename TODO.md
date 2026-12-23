@@ -80,7 +80,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Smaller: heading jumps h1 → h3 on `/lean/` and `/progress/`; the global `*` reset (`02-base.css`); a px breakpoint
   (`17-logo-and-formulas.css`); `pre` and `.katex-display` scroll without `tabindex`; the zoomed-out map shows status by colour alone and no
   `forced-colors` rule exists (likely blank in Windows High Contrast, untested); five font preloads on grid pages (two or three advised); a
-  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`); "Open all" on `/refs/` opens 261 rows in one task.
+  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`).
 
 ## M12 — Submissions
 
@@ -257,7 +257,7 @@ Finding one's way:
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/` and its pages per atlas: the lists of open groups as tables (Konrad, 2026-12-23: later). Columns: group, what is known (the
   2-complete, odd and rational parts, the order or its range), what is missing in one phrase (such as "whether $2\cdot[h_1f_2]=0$" for stem 85),
-  source. It replaces the list "Groups not determined" on `/open/` and, on `/open/classical-stable/`, the column "What the other atlases
+  source. It replaces the lists on `/open/groups/` and, on `/open/classical-stable/`, the column "What the other atlases
   say", which said "nothing yet" in 28 of 29 rows on 2026-12-23. The list of open stable stems lacks 94, 101, 109, 110, 117, 124 and 127, because it is
   made from entries with status `open_unknown`: list every stem of the window without an integral group.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
