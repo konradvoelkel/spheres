@@ -86,7 +86,7 @@ page(PATH, {
     `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, a conclusion of the atlas: count the ` +
     "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
-    `computing time, not of mathematics: <a href="/tools/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +
+    `computing time, not of mathematics: <a href="/tools/speed/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +
     "finite, as Serre proved.</p>\n" +
     '<p>More: <a href="/ext/explainer/">why a count of classes is a bound and not a group</a> · ' +
     `<a href="${atlasPath(GS.id)}">all stable stems</a> · <a href="/open/">open problems</a></p>\n`,

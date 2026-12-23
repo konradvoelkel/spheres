@@ -1,4 +1,5 @@
-// /open/: open problems and open cells.
+// /open/: open problems and conjectures; /open/groups/: what is known about the groups that are not determined; /open/<atlas>/: open
+// cells; /open/solved/: settled problems.
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { ATLAS_ORDER, atlases, B, BOUND_ONLY, cellId, PROBLEMS, SUPERSEDED_BY } from "../bundle.mjs";
 import { plainLabel, plural } from "../text.mjs";
@@ -8,6 +9,7 @@ import {
   atlasWords,
   baseLabel,
   cellUrl,
+  GROUPS_PATH,
   itemUrl,
   kindOf,
   openAnchor,
@@ -95,6 +97,9 @@ function openGuess(c) {
     .join("");
 }
 const openAtlases = ATLAS_ORDER.filter((aid) => openByAtlas[aid]);
+const groupsOf = (aid) => undeterminedItems.filter((it) => it.atlas === aid);
+const groupAtlases = ATLAS_ORDER.filter((aid) => groupsOf(aid).length);
+const groupsAnchor = (aid) => `groups-${atlases[aid].path}`;
 // The first row of each cell carries its anchor (a cell open over one base and conjectured over another has two rows).
 const openRowSeen = new Set();
 const openRowId = (aid, c) => {
@@ -133,7 +138,7 @@ const OPEN_SUB = subnav("Sections of this page", [
       ["#solved", "Solved", plural(SETTLED.length, "problem")],
       ["#histories", "Histories", "statements and steps"],
       ["#conjectures", "Conjectures", "and conditional results"],
-      ["#undetermined", "Groups open", "with what is known"],
+      ["#undetermined", "Groups open", "by atlas"],
       ["#open-cells", "Open cells", "by atlas, with guesses"],
     ],
   ],
@@ -151,8 +156,7 @@ page("/open/", {
   sub: OPEN_SUB,
   body:
     '<h1>Open problems</h1><p class="lede">Problems of the field and what is left of each, conjectures, conditional ' +
-    "results and cells the atlases do not determine, with the constraints coming from the other atlases through " +
-    "the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
+    "results. The groups the atlases do not determine have <a href=\"#undetermined\">pages of their own</a>. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
     "in its own atlas.</p>\n" +
     `<h2 id="problems">Problems</h2><p>${problemCount(["open"])} open and ${problemCount(["partly"])} partly settled ` +
     "problems of the field that have no cell of their own. The statement and the dated steps of each are " +
@@ -171,11 +175,16 @@ page("/open/", {
     '<h2 id="conjectures">Conjectures and conditional results</h2><ul>' +
     conjItems.map(itemLi).join("") +
     "</ul>\n" +
-    '<h2 id="undetermined">Groups not determined, with what is known about them</h2><p>The groups below are open: ' +
-    "the literature does not determine them (<a href=\"/first-unknown-stable-stem/\">the first unknown stable stem</a>). Where an item is marked <em>bound known</em>, its statement (a nonzero " +
-    "class, a subgroup, a quotient, an exact sequence) is what the cited sources prove about the group; that part is " +
-    "settled, and only the group itself is open.</p><ul>" +
-    undeterminedItems.map(itemLi).join("") +
+    `<h2 id="undetermined">Groups not determined</h2><p><a href="${GROUPS_PATH}">What is known about them</a>, where the literature ` +
+    "says something: a nonzero class, a subgroup, a quotient, an exact sequence " +
+    '(<a href="/first-unknown-stable-stem/">the first unknown stable stem</a>).</p>\n<ul>' +
+    groupAtlases
+      .map(
+        (aid) =>
+          `<li><a href="${GROUPS_PATH}#${groupsAnchor(aid)}">${atlasTag(aid)}</a> <span class="legend">` +
+          `${plural(groupsOf(aid).length, "statement")}</span></li>`,
+      )
+      .join("") +
     "</ul>\n" +
     '<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, ' +
     "each cell with its wild guess and what the other atlases say about it.</p>\n" +
@@ -188,6 +197,34 @@ page("/open/", {
       )
       .join("") +
     "</ul>",
+});
+page(GROUPS_PATH, {
+  title: "Groups not determined, with what is known about them",
+  description:
+    "Homotopy groups of spheres that the literature does not determine, by theory, each with what is proved about it: classes, " +
+    "subgroups, quotients, bounds.",
+  sub: subnav("Sections of this page", [
+    [
+      "Atlas",
+      groupAtlases.map((aid) => {
+        const [fam, kind] = atlasButton(aid);
+        return [`#${groupsAnchor(aid)}`, fam, kind, aid];
+      }),
+    ],
+  ]),
+  ld: breadcrumbs([
+    ["Open problems", "/open/"],
+    ["Groups not determined", null],
+  ]),
+  body:
+    '<h1>Groups not determined, with what is known about them</h1><p class="lede">The groups below are open: ' +
+    'the literature does not determine them (<a href="/first-unknown-stable-stem/">the first unknown stable stem</a>). Where an item is marked <em>bound known</em>, its statement (a nonzero ' +
+    "class, a subgroup, a quotient, an exact sequence) is what the cited sources prove about the group; that part is " +
+    "settled, and only the group itself is open.</p>\n" +
+    `<p class="legend"><a href="/open/">Open problems</a>, conjectures, and <a href="/open/#open-cells">every open cell by atlas</a></p>\n` +
+    groupAtlases
+      .map((aid) => `<h2 id="${groupsAnchor(aid)}">${esc(plainLabel(atlases[aid].label))}</h2><ul>${groupsOf(aid).map(itemLi).join("")}</ul>\n`)
+      .join(""),
 });
 page(SOLVED_PATH, {
   title: "Solved problems",

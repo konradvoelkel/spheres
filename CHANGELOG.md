@@ -7,6 +7,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - Dissent is called [Corrections](https://spheres.konradvoelkel.com/corrections/). The list has one line per entry, and each entry has a page with its argument; the old addresses are
   forwarded (`SPEC.md` §13.14, §13.50).
+- [`/refs/`](https://spheres.konradvoelkel.com/refs/) has one line per work, and each of the 274 works a page of its own with what it contains, what was read and what cites it. The groups not
+  determined moved from `/open/` to [`/open/groups/`](https://spheres.konradvoelkel.com/open/groups/), the running times of our programs to
+  [`/tools/speed/`](https://spheres.konradvoelkel.com/tools/speed/); old addresses arrive (`SPEC.md` §13.50).
 - [`/lean/`](https://spheres.konradvoelkel.com/lean/) is an eighth as long: what a proof covers, what is proved, what to prove next. The statements by atlas, the definitions and the
   formalizations elsewhere have pages of their own; old addresses are forwarded (`SPEC.md` §13.50).
 - [`/about/`](https://spheres.konradvoelkel.com/about/) says in its second paragraph who does what: Konrad Völkel decides what goes in, Claude does most of the work, nobody checks every entry.

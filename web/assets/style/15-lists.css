@@ -212,6 +212,9 @@ details.row > .in h5 {
   list-style: none;
   padding: 0;
 }
+#reflist > li {
+  margin: 0.45rem 0;
+}
 .fold-all {
   margin: 0.8rem 0 0.4rem;
 }
