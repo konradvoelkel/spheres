@@ -75,7 +75,7 @@ const checks = (c) =>
       "the 2-completed stems is stated too), so the stems shown are complete.</p>") +
   "<p>In Lean: " +
   (c
-    ? `${leanFile("MotivicExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ 16, with the six classes there that τ kills: h₁⁴ to h₁⁸ and h₁²c₀.`
+    ? `${leanFile("MotivicBitExt.lean", "Ext over ℂ")} is proved for stem + filtration ≤ 30, with the 35 classes there that τ kills.`
     : `${leanFile("SteenrodExt.lean", "the dimension of every Ext group")} is proved for stem + filtration ≤ 20.`) +
   " That is a theorem about Ext; it proves no stable stem.</p>";
 const unnamed = (c) => {

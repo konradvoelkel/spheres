@@ -2896,7 +2896,8 @@ computations in Rust are connected to the formalisation in Lean.
   program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
   what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext
   pilot in `lean/AtlasOfSpheres/Theory/Steenrod/`, whose certificates come from a Python program, for stem + filtration
-  ≤ 20 classically and ≤ 16 over ℂ. It promises no roadmap. Values that only the atlas's programs have
+  ≤ 20 classically and ≤ 16 over ℂ. Since 2026-12-23 the page names one connection: the resolution of `cmot` for stem + filtration
+  ≤ 30, checked in Lean (`MotivicBitExt.lean`). It promises no roadmap. Values that only the atlas's programs have
   computed: §13.46.
 - **Numbers** come from the tables (`web/site/ext.mjs`), never from prose; the module fails the build if stem 126 loses
   its bound or gains a value.

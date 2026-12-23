@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Lean checks an output of our program `cmot`**: Ext over the ℂ-motivic Steenrod algebra for $t\le30$ and all $s$ (before: $t\le16$, from a Python program), by a check on packed numbers that is
+  proved sound (`MotivicBitExt.lean`). It is a theorem about Ext in this range, not about the program. What can and cannot be proved about `cmot`, `algnov` and `oddnov`: `research/verified-programs.md`.
 - The pages of the **stable stems 0 to 20** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
   own tables (`scripts/low_stems.py`) and compared with Toda, Ravenel and Isaksen–Wang–Xu; the names and the hidden products are Toda's (`SPEC.md` §13.52). A new note explains
   what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20.

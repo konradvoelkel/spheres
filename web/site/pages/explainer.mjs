@@ -146,10 +146,11 @@ page("/ext/explainer/", {
     "Ext tables, only small ranges are proved; of the differentials and the groups beyond stem 90, nothing</td></tr>" +
     "</tbody></table></div>\n" +
     "<p><strong>How far the two sides are apart today.</strong> The programs are written in Rust and the proofs in " +
-    "Lean, and nothing connects them but the subject. No class, product or differential that " +
-    `<a href="/tools/#our-program">cmot</a> or <a href="/tools/#algebraic-novikov">algnov</a> computed has been ` +
-    "checked in Lean, and no Lean file reads their output.</p>\n" +
-    "<p><strong>What a bridge would need.</strong> Three things, none of which exists for these two programs:</p>\n" +
+    "Lean. One small range connects them: the resolution that " +
+    `<a href="/tools/#our-program">cmot</a> computed for stem + filtration ≤ 30 is checked by Lean's kernel. ` +
+    "Beyond that range, and for products, differentials and " +
+    '<a href="/tools/#algebraic-novikov">algnov</a>, nothing is.</p>\n' +
+    "<p><strong>What a bridge needs.</strong> Three things, which exist for Ext over ℂ and not for the differentials:</p>\n" +
     "<ol>" +
     "<li><strong>A formal statement.</strong> Lean must be able to say what is being computed. For Ext over the " +
     "Steenrod algebra this exists in this project; for the Adams spectral sequence, its differentials and its " +
@@ -159,12 +160,13 @@ page("/ext/explainer/", {
     "<li><strong>A checker.</strong> A function in Lean that reads the certificate, decides whether it is valid, and a " +
     "theorem saying that a valid certificate gives the result. Then the kernel, not the program, is what is trusted.</li>" +
     "</ol>\n" +
-    "<p><strong>The one piece that is built.</strong> The pattern above runs in miniature in " +
+    "<p><strong>What is built.</strong> The pattern above runs in small ranges in " +
     `${leanFile("SteenrodResolution.lean", "lean/AtlasOfSpheres/Theory/Steenrod/")}: a program writes a certificate, ` +
     "Lean checks it and derives Ext from the check, so the data are not trusted. " +
     `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} is proved for stem + filtration ≤ 20, ` +
-    `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 16. The certificates come from a Python ` +
-    "program of the atlas, not from the Rust ones, and those ranges are small beside the tables above. It is a theorem " +
-    "about Ext; it proves no stable stem. The range is limited by the check in " +
+    `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 16, both from a Python ` +
+    `program of the atlas; and ${leanFile("MotivicBitExt.lean", "Ext over ℂ from the output of cmot")} for stem + filtration ≤ 30. ` +
+    "Those ranges are small beside the tables above. These are theorems about Ext: they confirm the output in " +
+    "these degrees, they say nothing about the program elsewhere, and they prove no stable stem. The range is limited by the check in " +
     "Lean, not by the program that writes the certificate.</p>\n",
 });
