@@ -204,7 +204,7 @@ export function secondValue(variant) {
   );
 }
 
-const isRational = (x) => x?.lz?.k === "rationalization";
+export const isRational = (x) => x?.lz?.k === "rationalization";
 
 /**
  * What a grid cell shows for a state (SPEC §13.15, §13.20, §13.21). Returns {full, v, filled}:

@@ -3,7 +3,7 @@
 // All from the data: the tables and works behind the values on the page, the verification levels of the atlas's items
 // and who set them, and how many cells of the range shown have a value, per base and level (app.js shows the one the
 // grid shows).
-import { cellShows, layout } from "../assets/grid-core.js";
+import { cellShows, isRational, layout } from "../assets/grid-core.js";
 import { esc } from "../lib/md.mjs";
 import { byModel, leanProved } from "./badges.mjs";
 import { B, bases, refs } from "./bundle.mjs";
@@ -15,13 +15,24 @@ import { fmtN, plainLabel, plural } from "./text.mjs";
 const ATLAS_ITEMS = (aid) => [...B.entries, ...B.families, ...B.rules, ...B.tables].filter((it) => it.atlas === aid);
 /** "value", "partial" (a value with an unknown part, π^s_n.?), "open" ("?") or null for nothing catalogued. */
 const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.includes("?") ? "partial" : "value");
+/** Whether a part of the group is known on a base: a p-primary or otherwise localized value, or one with an unknown part,
+ *  shown or behind the one shown, there or on a base that is its completion (`fill`: 2-primary beside integral). As
+ *  console.mjs isPart counts it for the cards. */
+const partKnown = (c, level, base, fill) =>
+  [base, ...Object.keys(fill).filter((b) => fill[b][0] === base)]
+    .map((b) => c.v[`${level}|${b}`])
+    .filter(Boolean)
+    .flatMap((v) => [v, ...(v.al || [])])
+    .some((v) => v.st !== "open_unknown" && v.pl.trim() !== "?" && !isRational(v));
 // Counted as the ℤ view shows the cell (cellShows, as app.js draws it): an integral value, only a p-primary or other
 // localized one (the muted "∧₂" cells), only a rationalized one (shown in the ℚ view only), the p-completion the atlas
 // computes on a completed base, or nothing. UX review 2026-12-07: the box counted the first three alike as "with a
 // value", 1363 on /classical-unstable/ where 185 had only a p-primary part and 257 only a rationalized one.
+// An open cell and one with only a rationalized value count as `part` where a part of the group is known; `muted`: the parts
+// the grid shows.
 function completeness(cells, mode, ranges, level, base, fill) {
   const { xs, ys, at } = layout(cells, mode, ranges);
-  const kinds = ["value", "zero", "partial", "open", "local", "rational", "computed", "none"];
+  const kinds = ["value", "zero", "partial", "open", "part", "muted", "rational", "computed", "none"];
   const n = { ...Object.fromEntries(kinds.map((k) => [k, 0])), all: xs.length * ys.length };
   for (const x of xs)
     for (const y of ys) {
@@ -31,13 +42,16 @@ function completeness(cells, mode, ranges, level, base, fill) {
         continue;
       }
       const { full, v, filled } = cellShows(c, { level, base, coef: "Z", p: 2 }, fill);
+      const k = v && !v.lz ? cellKind(v) : null;
       if (filled) n.computed++;
-      else if (v && v.lz) n.local++;
-      else if (v) {
-        const k = cellKind(v);
+      else if (k === "value" || k === "partial") {
         n[k]++;
         if (k === "value" && v.o === "rule_vanishing") n.zero++;
-      } else if (full) n.rational++;
+      } else if (partKnown(c, level, base, fill)) {
+        n.part++;
+        if (v?.lz) n.muted++;
+      } else if (k === "open") n.open++;
+      else if (full) n.rational++;
       else n.none++;
     }
   return n;
@@ -47,7 +61,11 @@ const completeText = (n) =>
     `${plural(n.value, "cell")} with an integral value` +
       (n.zero ? ` (${n.zero} of them zero by a vanishing range)` : ""),
     n.partial && `${n.partial} with an integral value that has an unknown part`,
-    n.local && `${n.local} with only a p-primary or other localized value (muted, with its mark)`,
+    n.part &&
+      `${n.part} with only a part of the group, a p-primary or other localized value` +
+        (n.muted
+          ? ` (${n.muted} show it, muted, with its mark; for the others the drawer or another base has it)`
+          : " (in the drawer)"),
     n.rational && `${n.rational} with only a rationalized value (the ℚ view shows it)`,
     n.computed && `${n.computed} with a p-completion the atlas computes from the integral value`,
     `${n.open} open`,
@@ -174,15 +192,16 @@ export function answerLine(a, pg, cells, st) {
       ? ` over ${plainLabel(bases[st.base].label)} (${st.level === "sheaf" ? "sheaves" : "groups of sections"})`
       : "";
   const where = `${span(xl, r.x.map(minus))}${yl ? ` and ${span(yl, rowRange(a, r.y))}` : ""}${over}`;
-  const v = n.value + n.partial;
-  if (!v && !n.local) return `The table below covers ${where}; no group there has a value yet.`;
-  const unknown = n.none + n.rational;
+  const v = n.value;
+  const part = n.part + n.partial;
+  if (!v && !part) return `The table below covers ${where}; no group there has a value yet.`;
   return (
     `The table below covers ${where}: ${fmtN(v)} ${v === 1 ? "group has" : "groups have"} a value, each with its ` +
     "source theorem" +
-    (n.local ? `; ${fmtN(n.local)} more only a p-primary or other localized part` : "") +
+    (part ? `; ${fmtN(part)} more are known only in part, for example at one prime` : "") +
     (n.open ? `; ${fmtN(n.open)} ${n.open === 1 ? "is" : "are"} open` : "") +
-    (unknown ? `; ${fmtN(unknown)} without a value here yet` : "") +
+    (n.rational ? `; ${fmtN(n.rational)} known only rationally` : "") +
+    (n.none ? `; for ${fmtN(n.none)} we have no value yet` : "") +
     "."
   );
 }

@@ -176,6 +176,19 @@ def _rational(gv: dict[str, Any]) -> bool:
     return (gv["cand"].localization or {}).get("kind") == "rationalization"
 
 
+def _gives_more(gv: dict[str, Any], there: dict[str, Any] | None) -> bool:
+    """Whether a value carried along an isomorphism says more than the one the cell holds: there is
+    none, or a rationalized one and this is not (SPEC §13.20), or a localized one and this is the
+    whole group (π_50(S^26) had only the 2-primary part of a table, although stem 24 is known)."""
+    if there is None:
+        return True
+    if not there["cand"].localization:
+        return False
+    return not gv["cand"].localization or (
+        _rational(there) and not _rational(gv)
+    )
+
+
 class Atlas:
     def __init__(self, plain: dict[str, Any]):
         self.d = plain
@@ -1075,7 +1088,7 @@ class Atlas:
         edges: list[dict[str, Any]],
     ) -> list[Candidate]:
         """One pass of transport along proved, unqualified isomorphisms, both ways, into slots
-        that hold no value (or only a rationalized one, SPEC §13.20). Groups always (a sheaf
+        that hold no value (or only a part of the group, `_gives_more`, SPEC §13.20). Groups always (a sheaf
         value only where its evaluation on the base is concrete, `group_value`); along an
         isomorphism of homotopy sheaves between motivic atlases (a map rule with `level: sheaf`,
         no localization) the sheaf values too, at sheaf level."""
@@ -1104,14 +1117,10 @@ class Atlas:
                 for level, value, prop in levels:
                     src = value(table, ed["from"], k0, base)
                     dst = value(table, ed["to"], k1, tb)
-                    # a rationalized value does not stand in the way of one that is not (SPEC §13.20)
-                    if src and (
-                        not dst or (_rational(dst) and not _rational(src))
-                    ):
+                    # a part of a group does not stand in the way of more of it (SPEC §13.20)
+                    if src and _gives_more(src, dst):
                         gv, fb, to, t, s, b = src, base, ed["to"], t1, s1, tb
-                    elif dst and (
-                        not src or (_rational(src) and not _rational(dst))
-                    ):
+                    elif dst and _gives_more(dst, src):
                         gv, fb, to, t, s, b = dst, tb, ed["from"], t0, s0, base
                     else:
                         continue

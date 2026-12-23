@@ -116,7 +116,7 @@ page("/", {
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
     // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
-    '<p class="lede">I built it with Claude, which went through ' +
+    '<p class="lede">We, Konrad Völkel and Claude, an AI model, built it together. Claude went through ' +
     `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them in full and wrote down ` +
     "each value together with its source. Because the theories are related, a group known in one of them often determines a " +
     "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +

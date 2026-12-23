@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -172,11 +173,25 @@ def test_candidates_and_pick() -> None:
     table = A.resolve(A.candidates())
     slot = table[tab2[0].pos]
     assert slot["cands"][slot["pick"]["integral"]].origin_id == "tab"
+    # π_5(S^5) has only its 2-completion in the tables; the suspension brings the whole group from
+    # stem 0, and the completed value stays beside it (π_50(S^26), 2026-12-23)
     slot = table[tab2[1].pos]
-    assert (
-        slot["cands"][slot["pick"]["integral"]].localization
-        == tab2[1].localization
-    )
+    whole = slot["cands"][slot["pick"]["integral"]]
+    assert (whole.origin, whole.localization) == ("transport", None)
+    assert tab2[1].localization in [c.localization for c in slot["cands"]]
+
+
+def test_a_part_of_a_group_does_not_hide_the_whole_group() -> None:
+    from atlas.model import _gives_more
+
+    def gv(localization: dict[str, Any] | None) -> dict[str, Any]:
+        return {"cand": SimpleNamespace(localization=localization)}
+
+    whole, at_2, rational = gv(None), gv(AT2), gv(RAT)
+    assert _gives_more(whole, at_2) and _gives_more(whole, rational)
+    assert _gives_more(at_2, rational) and _gives_more(at_2, None)
+    assert not _gives_more(at_2, whole) and not _gives_more(whole, whole)
+    assert not _gives_more(at_2, at_2) and not _gives_more(rational, at_2)
 
 
 def test_lean_states_localized_classical_items() -> None:
