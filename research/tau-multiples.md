@@ -122,9 +122,24 @@ To compute $A_r$: $w=q(W)$ has $hw=0$ and $i(w)=\mathrm{top}(W\bmod\tau)$. If th
 - $\bar z$ is known from $i(e)$ only up to $j(\mathrm{Ext}(C\tau))$, and the reductions of the lifts of $e$ are one coset of $j(i(\mathrm{Ext}(S)))$. A statement is kept only if it holds for every coset that is possible.
 - The values on page $r$ are those possible if $e$ survives to $E_r$. If there is none, $e$ dies before.
 
-With the tables to stem 60: of 195 open classes and τ-multiples in the stems 1 to 59, the rule itself settles 19 (18 permanent cycles, one $d_2$), and 65 lose possible pages. All 19 agree by position with the charts of
-Isaksen–Wang–Xu, which are not an input. On what other rules had decided there is no disagreement: 568 differentials (for 20 the rule leaves several values) and 34,926 pages with $d_r=0$. The program makes this
-comparison in each run and stops at the first disagreement.
+Classes and τ-multiples to stem 112 that this settles, with tables of the complexes to stem 115 ($d_r$ with $r\le14$; beyond that page nothing is claimed) and of $C\tau$ to stem 115:
+
+| Stems | open before | settled by the longer tables of $C\tau$ | settled by rule M and what follows | open now | of these with fewer pages |
+|---|---|---|---|---|---|
+| 1–59 | 195 | 10 | 37 | 148 | 57 |
+| 60–90 | 757 | 45 | 31 | 681 | 283 |
+| 91–112 | 1535 | 94 | 50 | 1391 | 487 |
+
+The second gain has a simple cause: in the file of maps used before, 662 values of $p$ were not known; the tables of `cmot` have them (`--tables`).
+
+- To stem 90 all 123 newly settled classes agree by position with the charts of Isaksen–Wang–Xu, which are not an input. For 15 of the permanent cycles that only means: no differential from there in print.
+- On what other rules had decided there is no disagreement: 9,442 differentials (for 262 the rule leaves several values) and 288,062 pages with $d_r=0$. The program makes this comparison in each run and
+  stops at the first disagreement.
+- Rule M gives no classical differential $d_r$ with $r\ge3$. The bounds of §3 fall in two stems, 93 (13 to 12) and 94 (11 to 10), sum 1803 to 1801, because of one $d_3$ at (94,17). It is not from rule M but
+  from the longer tables; Lin–Wang–Xu have a $d_3$ there too.
+- Above stem 59 the rule mostly ends where the survival of $z$ is not proved.
+- A fault found on the way, in `ext_pages.py`: it read the page of a verdict of rule C as the classical page. At (64,14) $d_3(\tau x)$ is a class killed by τ, and the classical differential is a $d_4$. Now it
+  leaves these verdicts out. The bounds published in §3 are the same with the corrected program.
 
 ## 7. Open
 

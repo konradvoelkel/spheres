@@ -192,6 +192,8 @@ class Complex:
         self.rows: dict[Trideg, list[tuple[int, int, int]]] = defaultdict(list)
         self.hit: dict[Trideg, list[tuple[int, int]]] = defaultdict(list)
         self.open: set[Trideg] = set()  # not every differential is known
+        # the last page up to which the differentials are known, if there is one
+        self.through: dict[Trideg, int] = {}
         read_top = sphere.co.vec
         assert read_top is not None
         for deg, r in rows(folder / name / "top.csv"):
@@ -204,7 +206,8 @@ class Complex:
         tables = 0
         for deg, r in rows(folder / name / "degrees.csv"):
             tables = max(tables, deg[0])
-            if r["differentials"] != "complete":
+            # "h1": h_1 times classes before, and known
+            if r["differentials"] not in ("complete", "h1"):
                 self.open.add(deg)
         for deg, r in rows(folder / name / "differentials.csv"):
             page = int(r["page"])
@@ -217,14 +220,24 @@ class Complex:
             self.hit[to].append((page, tgt))
         for deg, r in rows(folder / name / "permanent.csv"):
             v = vec(deg, r["class"])
-            if v and r["zero_through"] == "all":
-                self.rows[deg].append((v, 0, 0))
-            else:
+            if not v:
+                self.open.add(deg)
+                continue
+            self.rows[deg].append((v, 0, 0))
+            if r["zero_through"] != "all":
+                last = int(r["zero_through"])
+                self.through[deg] = min(last, self.through.get(deg, last))
+        for deg, names in self.basis.items():
+            if len(span(r[0] for r in self.rows.get(deg, ()))) < len(names):
                 self.open.add(deg)
         # above this stem an absent degree says nothing
         self.last = min(reach, tables)
         # a target may be missing where a source is not complete
         self.unsure = {(n - 1, w) for n, _, w in self.open}
+        # and beyond the last page where they are known only so far
+        self.sure: dict[tuple[int, int], int] = {}
+        for (n, _, w), last in self.through.items():
+            self.sure[n - 1, w] = min(last, self.sure.get((n - 1, w), last))
 
     def top_cell(self, deg: Trideg) -> Trideg:
         return (deg[0] - self.stem, deg[1], deg[2] - self.weight)
@@ -242,12 +255,13 @@ class Complex:
         )
 
     def boundaries(self, deg: Trideg, page: int) -> set[int]:
-        if (deg[0], deg[2]) in self.unsure:
+        line = deg[0], deg[2]
+        if line in self.unsure or page - 1 > self.sure.get(line, page):
             raise Unknown("a differential of the complex")
         return elements(v for r, v in self.hit.get(deg, ()) if r < page)
 
     def first(self, deg: Trideg, x: int) -> tuple[int, int]:
-        """The first page with a differential on x, and its value; (0, 0) if x is permanent."""
+        """The first page with a differential on x, and its value; (0, 0) if there is none up to `through`."""
         if deg in self.open:
             raise Unknown("a differential of the complex")
         listed = self.rows.get(deg, [])
@@ -367,7 +381,9 @@ class Complex:
                 out[r] = out[r] & got if r in out else got
                 if not out[r]:
                     break  # e does not live to this page
-                if r == last or not self.survives(here, r):
+                if r == last or r == self.through.get(up):
+                    break
+                if not self.survives(here, r):
                     break
         for r in sorted(out):
             if not out[r]:

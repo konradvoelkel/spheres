@@ -130,7 +130,7 @@ def test_a_class_that_does_not_lift_or_lies_too_high_is_left_out(
     [
         {"degrees": ["11,2,5,unknown", "20,0,0,complete"]},
         {"bottom": ["10,4,5,0,?"]},
-        {"permanent": ["10,4,5,0,all", "11,2,5,0,14"]},
+        {"permanent": ["10,4,5,0,all"]},  # no row for the lift
     ],
 )
 def test_what_the_tables_leave_open_is_not_zero(
@@ -172,3 +172,21 @@ def test_no_value_on_a_later_page_means_an_earlier_death(
     values[2] = {0}
     with pytest.raises(ArithmeticError):
         m.study((E, 0), [2, 3])
+
+
+def test_a_class_known_up_to_a_page_speaks_up_to_that_page(
+    tmp_path: Path,
+) -> None:
+    s = sphere()
+    m = complex_of_2(
+        tmp_path,
+        s,
+        None,
+        permanent=["10,4,5,0,all", "11,2,5,0,2"],
+        degrees=["11,2,5,h1", "10,4,5,complete", "20,0,0,complete"],
+    )
+    assert m.study((E, 0), [2, 3]) == {2: {0}}
+    # its unknown d_3 may hit something, which matters from page 4 on
+    assert m.boundaries((10, 5, 5), 3) == {0}
+    with pytest.raises(cx.Unknown):
+        m.boundaries((10, 5, 5), 4)
