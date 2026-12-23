@@ -1,4 +1,4 @@
-/* The Ext pages (web/site/pages/ext.mjs): the chart of an Adams E₂ page and the classes stem by stem. */
+/* The Ext pages (web/site/pages/ext.mjs, mod-tau.mjs): the chart of an Adams E₂ page and the classes stem by stem. */
 .ext-chart {
   display: block;
   font-size: 11px;
@@ -29,6 +29,21 @@
 }
 .ext-chart .tau {
   stroke-dasharray: 3 2;
+}
+.ext-chart .d2 {
+  stroke: var(--sel);
+}
+.ext-chart .d3 {
+  stroke: var(--t-motivic);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 2;
+}
+.ext-chart .d4 {
+  stroke-width: 1.6;
+  stroke-dasharray: 1.5 2.5;
+}
+.ext-classes .bar {
+  text-decoration: overline;
 }
 .ext-chart .dots {
   stroke-width: 3;
