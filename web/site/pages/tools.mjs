@@ -52,6 +52,13 @@ const SHOWN = [
   ["RAM (CPU)", "mem", RAM.map((y) => y / 1024)],
   ["RAM (GPU)", "vmem", VRAM.map((y) => (y ? y / 1024 : null))],
 ];
+/** The last classical stem that is complete at a stem + filtration, and how far the run would get (extrapolated from the run on 16 threads). */
+const classicalTo = (t) => Math.floor((2 * t - 2) / 3);
+const REACH = [
+  ["12 hours", 250],
+  ["1 day", 260],
+  ["1 week", 290],
+];
 /** What the program costs, measured (Konrad, 2026-12-22): data/ext/cmot-timing.json. */
 const COST =
   `<h3 id="cost">What it costs, up to stem ${stems[last]}</h3><p>The time until the classical stems from 1 to n are complete, on one ` +
@@ -81,14 +88,13 @@ const COST =
       `in gigabytes. At stem ${stems[last]} they are ${time(T16[last])} on 16 threads, ${gib(RAM[last])} and ${gib(VRAM[last])}. ` +
       `One core was measured to stem ${stems[end(ONE)]} only, 8 cores with one thread each to stem ${stems[LAST8]}.`,
   }) +
-  `<p><strong>The curves for 8 cores and for 16 threads differ in more than the threads.</strong> The run on 16 threads, two on each core, used version <code>12b34b1c</code> ` +
-  `of the program and was set to stem + filtration ${RUN16.target}; the run on 8 cores, one thread on each, used the earlier version <code>f2fe2a5</code> and was set to ${RUN8.target}. ` +
-  `Up to ${degree[LAST8]} the first took ${time(T16[LAST8])} and the second ${time(T8[LAST8])}. How much of this is due to the version, the threads, the target or the ` +
-  "disturbance named below was not measured.</p>" +
-  "<p>A long run first spends a few seconds and about 1 GB on building the algebra up to its target: " +
-  "that is the flat beginning of its lines. The run on one core was set to 151 and starts sooner, so the lines are not comparable at the low stems. " +
-  "In the first six minutes of the run on 8 cores other programs used the processor too, so its times up to about stem 110 are too high. " +
-  "Up to eight degrees are computed at once, so the curves have steps, and they flatten at the end because nothing beyond was asked for.</p>" +
+  `<p>The runs are not entirely comparable: their targets differ (stem + filtration ${RUN16.target} on 16 threads, ${RUN8.target} on 8 cores), the versions of the program differ ` +
+  "slightly, and other programs ran on the machine during the run on 8 cores. The run on 16 threads is the one to go by: it has the more recent version and was not disturbed.</p>" +
+  "<p><strong>How far would it get?</strong> At the end of that run the time doubled about every 11 degrees of stem + filtration. If that goes on, the same machine gets in</p><ul>" +
+  REACH.map(([time, t]) => `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`).join("") +
+  "</ul><p>This is a rough extrapolation, and 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
+  "about 290 on its working data no longer fit. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
+  "about a third of the time.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
   `${RUNS.map((r) => `<th scope="colgroup" colspan="3">${r.name}, set to ${r.target}</th>`).join("")}<th scope="colgroup" colspan="${SHORT.length}">Set to 151 (without the GPU: 120)</th></tr><tr>` +
   `${[...RUNS.flatMap(() => ["Time", "RAM (CPU)", "RAM (GPU)"]), ...SHORT.map((r) => r[0])].map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody>` +
@@ -154,7 +160,8 @@ const NOVIKOV_COST =
   '<h3 id="novikov-cost">Time and memory</h3>' +
   `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM. ` +
   "These are measurements of version <code>2a1295f</code> for s ≤ 40 and the differentials d<sub>r</sub> with r ≤ 14. Each point is a run of its own, from the start to " +
-  "that stem: up to stem 100 the median of five runs, from stem 110 on a single run.</p>" +
+  "that stem: up to stem 100 the median of five runs, from stem 110 on a single run. The program does not use the graphics card at all; whether porting it to one would pay " +
+  "has not been explored.</p>" +
   '<p class="legend">Time in minutes, memory in gigabytes, on the same logarithmic scale. RAM, dashed, is the peak of the whole program. The chart cannot be compared with ' +
   "the one of <code>cmot</code>: the two programs compute different things within different limits.</p>" +
   curves({
