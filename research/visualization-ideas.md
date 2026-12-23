@@ -12,6 +12,8 @@ Marks: **[M]** mathematics, computed or proved. **[A]** a true picture of one th
 
 ## 0. Static backdrops
 
+Continued in `visual-identity.md`: one motif for each area of the site, as mark and as backdrop.
+
 Seven still drawings, each one SVG file in one ink, drawn behind the head of a page. They do not move and need no script. As a backdrop
 each is decoration **[D]**; the lines themselves are computed. All seven are drawn (local, gitignored), alone and behind a mock page, light, dark and at phone width.
 
