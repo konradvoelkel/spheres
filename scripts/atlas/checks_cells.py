@@ -9,7 +9,7 @@ from typing import Any
 
 from . import terms as T
 from .candidates import Candidate, same_localization
-from .coefficients import loc_key
+from .coefficients import fg_form, loc_key
 from .compare import compare_loc_terms, compare_values, localized_differs
 from .expr import ExprError, compile_expr
 from .findings import Finding, Findings, Path, items
@@ -56,6 +56,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> Findings:
         yield Finding("E050", f"expansion failed: {ex}")
         return
     yield from _nonzero_against_zero(A, explicit, families, vanishing)
+    yield from _orders(A, explicit, families, vanishing)
     yield from _without_cells(A, families, vanishing)
     by_cell = _by_cell(c for cs in families.values() for c in cs)
     for value in explicit:
@@ -204,6 +205,124 @@ def _nonzero_against_zero(
                     (*P, "bounds", "nonzero"),
                 )
                 break
+
+
+def _torsion_log(A: Atlas, c: Candidate, p: int) -> int | None:
+    """log_p of the order of the p-primary torsion of a value, None where the value does not show it."""
+    loc = c.localization
+    if loc and (
+        loc.get("kind") != "completion" or loc.get("at") != p or loc.get("eta")
+    ):
+        return None
+    if c.term is None:
+        return None
+    try:
+        fg = fg_form(T.normalize(c.term, A.voc))
+    except T.TermError:
+        return None
+    if fg is None:
+        return None
+    n = 0
+    for q in fg[1]:
+        while q % p == 0:
+            q //= p
+            n += 1
+    return n
+
+
+def _same_torsion(A: Atlas, a: Candidate, b: Candidate, p: int) -> bool:
+    """Whether two values speak of the same p-primary torsion: on a base in common, or one integral and
+    the other on the base that is the p-primary part."""
+    if set(a.bases) & set(b.bases):
+        return True
+
+    def at_p(c: Candidate) -> bool:
+        return any(
+            (loc := A.bases[x].get("localization") or {}).get("kind")
+            == "completion"
+            and loc.get("at") == p
+            for x in c.bases
+        )
+
+    return ("integral" in a.bases and at_p(b)) or (
+        "integral" in b.bases and at_p(a)
+    )
+
+
+def _power(p: int, order: dict[str, Any]) -> str:
+    lo, hi = order.get("log_min", 0), order.get("log_max")
+    if lo == hi:
+        return f"{p}^{lo}"
+    return f"at least {p}^{lo}" + ("" if hi is None else f", at most {p}^{hi}")
+
+
+def _orders(
+    A: Atlas, explicit: list[Value], families: ById, vanishing: ById
+) -> Findings:
+    """E104: the order of the p-primary torsion that an item states (`bounds.order`, SPEC §2.3.2), in itself and
+    against every value and every other such order on the cell."""
+    family_index = {fid: i for i, fid in enumerate(A.families)}
+    placed = [(c, (*P, "value")) for c, P, _ in explicit]
+    placed += [
+        (c, ("families", family_index[fid], "value"))
+        for fid, cs in families.items()
+        for c in cs
+    ]
+    stated = [(c, P) for c, P in placed if (c.bounds or {}).get("order")]
+    if not stated:
+        return
+    others = _by_cell(
+        [*(c for c, _ in placed), *(c for cs in vanishing.values() for c in cs)]
+    )
+    for c, P in stated:
+        assert c.bounds is not None
+        order = c.bounds["order"]
+        where = (*P, "bounds", "order")
+        p, lo, hi = order["p"], order.get("log_min", 0), order.get("log_max")
+        locs = [A.bases[b].get("localization") or {} for b in c.bases]
+        if c.localization:
+            locs.append(c.localization)
+        if not T.is_prime(p):
+            yield Finding("E104", f"{p} is not a prime", where)
+            continue
+        if hi is not None and lo > hi:
+            yield Finding("E104", f"log_min {lo} is above log_max {hi}", where)
+            continue
+        if any(
+            x and (x.get("kind"), x.get("at")) != ("completion", p)
+            for x in locs
+        ):
+            yield Finding(
+                "E104",
+                f"an order at {p} on a base or a value that does not keep the {p}-primary torsion",
+                where,
+            )
+            continue
+        for o in others[c.pos]:
+            if o is c or not _same_torsion(A, c, o, p):
+                continue
+            n = _torsion_log(A, o, p)
+            if n is not None:
+                if n < lo or (hi is not None and n > hi):
+                    yield Finding(
+                        "E104",
+                        f"{c.origin_id!r} says the {p}-primary torsion has order {_power(p, order)}, "
+                        f"but in {o.origin_id!r} it has order {p}^{n}",
+                        where,
+                    )
+                continue
+            other = (o.bounds or {}).get("order")
+            if not other or other["p"] != p:
+                continue
+            top = other.get("log_max")
+            if (hi is not None and other.get("log_min", 0) > hi) or (
+                top is not None and lo > top
+            ):
+                yield Finding(
+                    "E104",
+                    f"{c.origin_id!r} says order {_power(p, order)}, {o.origin_id!r} says {_power(p, other)}",
+                    where,
+                )
 
 
 def _without_cells(A: Atlas, families: ById, vanishing: ById) -> Findings:

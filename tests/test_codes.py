@@ -602,6 +602,21 @@ def m_e094(d: dict[str, Any]) -> None:
     )
 
 
+def m_e104(d: dict[str, Any]) -> None:
+    # an order bounded from below above its upper bound (SPEC §2.3.2; the rest in test_order_bounds.py)
+    order = {"p": 2, "log_min": 3, "log_max": 2}
+    add_entry(
+        d,
+        atlas="cls",
+        level="sections",
+        base={"id": "integral"},
+        target={},
+        source={"k": 1},
+        status="open_unknown",
+        value={"latex": "?", "plain": "?", "bounds": {"order": order}},
+    )
+
+
 def m_e103(d: dict[str, Any]) -> None:
     # stem 1 has one class on the Adams E_2 page, h1, so its 2-primary part has at most two elements (SPEC §13.38)
     add_entry(

@@ -498,6 +498,24 @@
               "const": true,
               "description": "The group is not 0."
             },
+            "order": {
+              "type": "object",
+              "required": [
+                "p"
+              ],
+              "properties": {
+                "p": {
+                  "type": "integer"
+                },
+                "log_min": {
+                  "type": "integer"
+                },
+                "log_max": {
+                  "type": "integer"
+                }
+              },
+              "description": "The order of the p-primary torsion: at least p^log_min, at most p^log_max."
+            },
             "note": {
               "type": "string"
             }

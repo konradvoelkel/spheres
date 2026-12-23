@@ -277,6 +277,17 @@ export function mergePrimes(props, title) {
   return out.map((e) => (e.group && e.group.primes.length > 1 ? e.group : { what: e.what, by: e.by }));
 }
 
+/** The order of the p-primary torsion that an open value states (SPEC §2.3.2), as text with TeX in $…$:
+ *  "2-primary torsion of order $2^{8}$", or "between $2^{6}$ and $2^{8}$" where only bounds are known. */
+export function orderText({ p, log_min: lo = 0, log_max: hi = null }) {
+  const pow = (n) => `$${n === 0 ? 1 : n === 1 ? p : `${p}^{${n}}`}$`;
+  if (hi === 0) return `no ${p}-primary torsion`;
+  const what = `${p}-primary torsion of order `;
+  if (lo === hi) return what + pow(lo);
+  if (hi === null) return `${what}at least ${pow(lo)}`;
+  return lo === 0 ? `${what}at most ${pow(hi)}` : `${what}between ${pow(lo)} and ${pow(hi)}`;
+}
+
 /**
  * A value's bounds as one line: "nonzero; contains ℤ/24; surjects onto ℤ/2 — note". items: the "contains …" and
  * "surjects onto …" phrases, already formatted; note: the note as it is shown (HTML), noteText: its words, to test. A

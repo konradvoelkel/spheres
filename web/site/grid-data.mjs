@@ -1,5 +1,6 @@
 // The data module of a grid: its cells with their values, links, guesses and notes, for the explorer in the browser.
 // Formulas are typeset once and named by their index in `html`.
+import { orderText } from "../assets/grid-core.js";
 import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
 import { strongest } from "../lib/map-props.mjs";
@@ -126,9 +127,15 @@ function otherVariant(cand, o, h, lean = {}) {
     ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
     ...shownExtras(o, h),
     // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
-    ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length)
+    ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length || cand.bounds.order)
       ? {
-          bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null],
+          bd: [
+            (cand.bounds.contains || []).map((x) => h(x)),
+            (cand.bounds.surjects_onto || []).map((x) => h(x)),
+            null,
+            0,
+            ...orderOf(cand.bounds, cand.origin_id),
+          ],
         }
       : {}),
     // a bound that only says `nonzero` (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ
@@ -152,11 +159,13 @@ export function coordsOf(a, c) {
   return { coords: fmt(own), ...(rest.length ? { cx: fmt(rest) } : {}) };
 }
 
-/** The bounds of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, the note as HTML, and 1 for
- *  `nonzero`. */
-function boundsOf({ contains, surjects_onto: onto, note, nonzero }, id, h) {
+/** What is said of the order of an open value, as HTML, in a list; an empty list without it. */
+const orderOf = ({ order }, id) => (order ? [inline(orderText(order), id)] : []);
+/** The bounds of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, the note as HTML, 1 for
+ *  `nonzero`, and the order as HTML where one is stated. */
+function boundsOf({ contains, surjects_onto: onto, note, nonzero, order }, id, h) {
   const indices = (xs) => (xs || []).map((x) => h(x, `bounds of ${id}`));
-  return [indices(contains), indices(onto), note ? inline(note, id) : null, nonzero ? 1 : 0];
+  return [indices(contains), indices(onto), note ? inline(note, id) : null, nonzero ? 1 : 0, ...orderOf({ order }, id)];
 }
 
 /** Collects the data of one page's grid, and which items, notes and errata its drawer needs. */

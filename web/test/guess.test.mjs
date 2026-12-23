@@ -113,3 +113,28 @@ test("corrected() agrees with the facts, whatever it starts from", () => {
           assert.equal(contradiction(corrected(fgOfTex(g), f), f), null, [c, s, g, base].join(" | "));
         }
 });
+
+test("a guess has an order that the atlas knows", () => {
+  const o = (lo, hi, p = 2) => ({ order: { p, log_min: lo, log_max: hi } });
+  // too small: enlarged by ℤ/2; too large: the largest summand cut down
+  assert.equal(guess({ cands: [open(o(3, 3))], links: [link(Z(2))] }).latex, `(${Z(2)})^{3}`);
+  assert.equal(
+    guess({ cands: [open(o(3, 3))], links: [link(`${Z(16)}\\oplus${Z(2)}`)] }).latex,
+    `${Z(4)}\\oplus ${Z(2)}`,
+  );
+  // but never below what the group contains; the other primes stay
+  const cell = { cands: [open({ contains: [Z(8)], ...o(3, 4) })], links: [link(`${Z(16)}\\oplus(${Z(6)})^{3}`)] };
+  const g = fgOfTex(guess(cell).latex);
+  assert.deepEqual([g[1].filter((q) => q % 3 === 0).length, contradiction(g, factsOf(cell, "integral", primeAt))], [3, null]);
+  // no link: ℤ/2 only where it fits
+  assert.equal(guess({ cands: [open(o(1, 1))] }).latex, Z(2));
+  assert.equal(guess({ cands: [open(o(0, 0))] }).latex, "0");
+  // the integral base's 3-torsion says nothing on the 2-primary base
+  assert.equal(factsOf({ cands: [open(o(2, 2, 3))] }, "two_primary", primeAt).orders.length, 0);
+  for (const t of [[], [2], [4, 2], [16, 8, 2], [2, 2, 2, 2, 2]])
+    for (let lo = 0; lo < 6; lo++)
+      for (let hi = lo; hi < 7; hi++) {
+        const f = factsOf({ cands: [open(o(lo, hi))] }, "integral", primeAt);
+        assert.equal(contradiction(corrected([0, t], f), f), null, `${t} ${lo} ${hi}`);
+      }
+});

@@ -383,6 +383,40 @@
               "const": true,
               "description": "The group is not 0 (SPEC §2.3.1): what an open value knows when it names no subgroup or quotient. E094 where a value or a vanishing rule says 0."
             },
+            "order": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "p"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "log_min"
+                  ]
+                },
+                {
+                  "required": [
+                    "log_max"
+                  ]
+                }
+              ],
+              "properties": {
+                "p": {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                "log_min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "log_max": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "description": "The order of the p-primary torsion (SPEC §2.3.2): at least p^log_min, at most p^log_max; both the same where the order is known. E104 where a value or another bound of the cell does not allow it."
+            },
             "note": {
               "type": [
                 "string",

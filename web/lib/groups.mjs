@@ -154,7 +154,7 @@ export function combinedBound(cell, base, level = "sections") {
 export function absorbed(bounds, cb) {
   if (!cb || !bounds) return bounds;
   const contains = (bounds.contains || []).filter((g) => !CYCLIC.test(g));
-  const rest = bounds.nonzero || contains.length || bounds.surjects_onto?.length;
+  const rest = bounds.nonzero || contains.length || bounds.surjects_onto?.length || bounds.order;
   return { ...bounds, contains, ...(rest ? {} : { note: undefined }) };
 }
 

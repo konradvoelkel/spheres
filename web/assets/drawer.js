@@ -244,9 +244,9 @@ function wildGuess({ D, st }, c) {
 }
 
 /** "nonzero; contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note,
- *  nonzero]. combined (audit B2): [ℤ/N, its summands by prime, the items] where the open values' bounds at single primes
+ *  nonzero, order]. combined (audit B2): [ℤ/N, its summands by prime, the items] where the open values' bounds at single primes
  *  combine (combinedBound in web/lib/groups.mjs); each bound with its source stays listed under "All values here". */
-function boundsText(D, [contains, onto, note, nonzero], combined = null) {
+function boundsText(D, [contains, onto, note, nonzero, order], combined = null) {
   const together = combined
     ? [
         `contains ${D.html[combined[0]]} = ${D.html[combined[1]]} <span class="legend">(the bounds of ` +
@@ -255,7 +255,12 @@ function boundsText(D, [contains, onto, note, nonzero], combined = null) {
     : [];
   return boundsLine(
     !!nonzero,
-    [...together, ...contains.map((i) => `contains ${D.html[i]}`), ...onto.map((i) => `surjects onto ${D.html[i]}`)],
+    [
+      ...together,
+      ...contains.map((i) => `contains ${D.html[i]}`),
+      ...onto.map((i) => `surjects onto ${D.html[i]}`),
+      ...(order ? [order] : []),
+    ],
     note,
   );
 }
@@ -267,9 +272,9 @@ const allValues = (D, v) =>
 
 function otherValue(D, shown, x, first) {
   // an open value with bounds says what is known instead of a bare "?" (the image of J in stem 23: ℤ/65520)
-  const hasBounds = !first && x.bd && (x.bd[0].length || x.bd[1].length);
+  const hasBounds = !first && x.bd && (x.bd[0].length || x.bd[1].length || x.bd[4]);
   const nonzero = !first && x.nz;
-  const value = hasBounds ? boundsText(D, [x.bd[0], x.bd[1], null]) : nonzero ? "≠ 0" : D.html[x.h];
+  const value = hasBounds ? boundsText(D, [x.bd[0], x.bd[1], null, 0, x.bd[4]]) : nonzero ? "≠ 0" : D.html[x.h];
   // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
   const isBound = x.st === "open_unknown" && (hasBounds || nonzero);
   const status = !isBound

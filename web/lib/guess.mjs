@@ -64,6 +64,7 @@ export function texOfFg([r, t], at = null) {
  * What the atlas knows of a cell's group over a base, from every value and bound recorded there, the exponent rules and
  * the proved suspensions. at: the prime when the base itself means a p-primary part (then only that part counts);
  * exact: p -> its p-primary part; rank; contains, onto: groups it contains or maps onto; exponents: [primes, e]; nonzero;
+ * orders: [p, least, greatest log_p of the order of the p-primary torsion];
  * opaque: facts in a form that cannot be compared with a guess (sheaves, K-groups); bounds: those of them that are
  * bounds.
  * `primeAt(base)`: the prime p of a base that is the p-primary part of the others, else null.
@@ -78,6 +79,7 @@ export function factsOf(cell, base, primeAt) {
     onto: [],
     exponents: [],
     nonzero: false,
+    orders: [],
     opaque: [],
     bounds: new Set(),
   };
@@ -110,6 +112,8 @@ export function factsOf(cell, base, primeAt) {
       }
       for (const g of x.bounds?.contains || []) bound(f.contains, g, q);
       for (const g of x.bounds?.surjects_onto || []) bound(f.onto, g, q);
+      const o = x.bounds?.order;
+      if (o && (!at || at === o.p)) f.orders.push([o.p, o.log_min ?? 0, o.log_max ?? Infinity]);
       if (x.bounds?.nonzero && !(at && !x.bases.includes(base))) f.nonzero = true;
       continue;
     }
@@ -180,6 +184,10 @@ export function contradiction(fg, f) {
       if (!covers([...Array(Math.max(0, r - h[0])).fill(Infinity), ...t], part(h, p)))
         return `does not map onto ${texOfFg(h)}`;
   }
+  for (const [p, lo, hi] of f.orders) {
+    const n = logOf(part(fg, p), p);
+    if (n < lo || n > hi) return `${p}-primary torsion of order ${p}^${n}, known ${lo} to ${hi}`;
+  }
   for (const h of [...f.contains, ...f.onto]) if (h[0] > r) return `rank ${r}, at least ${h[0]}`;
   if (f.inverted) {
     if (r !== f.inverted[0]) return "rank away from the characteristic";
@@ -189,6 +197,28 @@ export function contradiction(fg, f) {
   return null;
 }
 
+/** log_p of the order of a p-group given by the orders of its cyclic summands. */
+const logOf = (t, p) => t.reduce((n, q) => n + Math.round(Math.log(q) / Math.log(p)), 0);
+
+/** A p-group t brought to an order the facts allow: ℤ/p added while it is too small; while it is too large, its largest
+ *  summand cut by p where it stays at least `floor` (what the group is known to contain and to map onto). */
+function sized(t, p, f, floor) {
+  const out = [...t].sort(desc);
+  for (const [q, lo, hi] of f.orders) {
+    if (q !== p) continue;
+    while (logOf(out, p) < lo) out.push(p);
+    while (logOf(out, p) > hi) {
+      let i = -1;
+      out.forEach((x, k) => {
+        if (x > 1 && x / p >= (floor[k] ?? 1) && (i < 0 || x >= out[i])) i = k;
+      });
+      if (i < 0) break; // the facts themselves do not fit together
+      out[i] /= p;
+    }
+  }
+  return out.filter((x) => x > 1);
+}
+
 /** The group nearest to fg that agrees with the facts: at each prime the known part, or fg's own, cut down to the known
  *  exponent and enlarged by what the group is known to contain and to map onto. */
 export function corrected(fg, f) {
@@ -196,6 +226,7 @@ export function corrected(fg, f) {
   const r = f.rank ?? Math.max(fg[0], ...bounds.map((h) => h[0]));
   const ps = primesOf(fg, ...bounds);
   for (const p of f.exact.keys()) ps.add(p);
+  for (const [p] of f.orders) ps.add(p);
   const t = [];
   for (const p of [...ps].sort((x, y) => x - y)) {
     if (f.at && p !== f.at) continue;
@@ -203,12 +234,8 @@ export function corrected(fg, f) {
       t.push(...f.exact.get(p));
       continue;
     }
-    t.push(
-      ...bounds.reduce(
-        (a, h) => join(a, part(h, p)),
-        part(fg, p).map((q) => Math.min(q, expAt(f, p))),
-      ),
-    );
+    const least = bounds.reduce((a, h) => join(a, part(h, p)), []);
+    t.push(...sized(join(part(fg, p).map((q) => Math.min(q, expAt(f, p))), least), p, f, least));
   }
   if (f.nonzero && !r && !t.length) t.push(f.at || [2, 3, 5, 7, 11].find((p) => !f.exact.has(p)));
   return [r, t];
@@ -216,6 +243,7 @@ export function corrected(fg, f) {
 const anything = (f) =>
   f.rank !== null ||
   f.nonzero ||
+  f.orders.length ||
   f.exact.size ||
   f.contains.length ||
   f.onto.length ||

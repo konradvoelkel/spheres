@@ -17,6 +17,7 @@ import {
   cellShows,
   mergePrimes,
   boundsLine,
+  orderText,
   htmlText,
   sitePath,
   FILTERS,
@@ -314,4 +315,13 @@ test("sitePath: always a path on this site", () => {
   for (const p of ["\t//example.org/x", "\n/\t/example.org", "\\\t\\example.org", " //example.org", "//example.org"]) {
     assert.equal(new URL(sitePath(p), "https://spheres.test/").host, "spheres.test", JSON.stringify(p));
   }
+});
+
+test("the order of a group in words", () => {
+  assert.equal(orderText({ p: 2, log_min: 8, log_max: 8 }), "2-primary torsion of order $2^{8}$");
+  assert.equal(orderText({ p: 2, log_min: 6, log_max: 8 }), "2-primary torsion of order between $2^{6}$ and $2^{8}$");
+  assert.equal(orderText({ p: 2, log_max: 3 }), "2-primary torsion of order at most $2^{3}$");
+  assert.equal(orderText({ p: 3, log_min: 2 }), "3-primary torsion of order at least $3^{2}$");
+  assert.equal(orderText({ p: 3, log_min: 1, log_max: 1 }), "3-primary torsion of order $3$");
+  assert.equal(orderText({ p: 2, log_max: 0 }), "no 2-primary torsion");
 });

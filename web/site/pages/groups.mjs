@@ -99,7 +99,7 @@ function groupValueHtml(v, where, c = null, used = null) {
   if (cb && used) for (const id of cb.by) if (allItems[id]) used.add(id);
   const b = absorbed(cand.bounds, cb) || {};
   const extra = cb ? [combinedHtml(cb, where, !!used)] : [];
-  if (b.nonzero || b.contains?.length || b.surjects_onto?.length || extra.length)
+  if (b.nonzero || b.contains?.length || b.surjects_onto?.length || b.order || extra.length)
     h += `; ${boundsHtml(b, cand.origin_id, false, extra)}`;
   const lm = locMark(v.loc);
   if (lm)

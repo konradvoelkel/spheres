@@ -1,6 +1,6 @@
 // Parts of an item page: value, bounds, base, related items.
 import { esc, inline, tex } from "../lib/md.mjs";
-import { boundsLine } from "../assets/grid-core.js";
+import { boundsLine, orderText } from "../assets/grid-core.js";
 import { B, bases, V } from "./bundle.mjs";
 import { metaText } from "./text.mjs";
 import { atlasWords, baseLabel, itemLink } from "./links.mjs";
@@ -36,6 +36,7 @@ export function boundsHtml(b, where, template = false, extra = []) {
       ...extra,
       ...(b.contains || []).map((x) => `contains ${f(x)}`),
       ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`),
+      ...(b.order ? [inline(orderText(b.order), where)] : []),
     ],
     b.note ? (template ? esc(b.note) : inline(b.note, where)) : null,
     b.note,

@@ -302,6 +302,32 @@ are both nonzero). The note says why. The drawer shows "≠ 0" for such a value;
 **E094**: an open value bounded `nonzero` on a cell where an entry, table cell, family or vanishing rule says 0, on a
 shared base and in the same localization.
 
+#### 2.3.2 The order of a group whose structure is not known (Konrad, 2026-12-23; drafted, no data uses it yet)
+
+A spectral sequence often gives the order of a group and not the group (Baer 2026, arXiv 2609.23984, Tables 2–5: the 2-primary part of
+$\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
+
+```yaml
+value:
+  latex: '?'
+  plain: '?'
+  bounds:
+    order: {p: 2, log_min: 6, log_max: 8}   # 2^6 ≤ order ≤ 2^8; both the same: the order is known
+```
+
+- **Meaning.** The order of the $p$-primary **torsion** of the group. So it also makes sense beside a free summand, and a source that gives orders of finite
+  groups only says nothing on the others. `log_min` left out is 0, `log_max` left out is no upper bound; one of the two is required.
+- **Base.** The integral base, or the one that is the $p$-primary part. Never on a value rationalized, with a characteristic inverted, or completed at another prime.
+- **E104.** $p$ not a prime, `log_min` above `log_max`, or a wrong base; a value on the cell (entry, table cell, family, vanishing rule; also the integral
+  value against the $p$-primary base, and the other way round) whose $p$-primary torsion has another order; two such statements with no order in common. It does not
+  compare with `contains` and `surjects_onto`.
+- **Shown** in "Known", like the other bounds: "2-primary torsion of order $2^8$", "of order between $2^6$ and $2^8$", in the drawer, on the pages of the cell, the item and
+  the table. The cell stays open and shows "?". The cells file carries it as `bounds.order`.
+- **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
+- **Lean.** No statement: an item that says only an order is open there, like one with only a note.
+
+An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value.
+
 ### 2.4 Rules (derived cells)
 
 Rules are like families but state *relations* rather than values:
@@ -3346,7 +3372,7 @@ rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
 W092: mathematics outside `$…$` in a title (UX review 2026-12-07).
-E094: an open value bounded `nonzero` where a value or a vanishing rule says 0 (§2.3.1).
+E094: an open value bounded `nonzero` where a value or a vanishing rule says 0 (§2.3.1). E104: the order of a $p$-primary torsion ill-formed or contradicted (§2.3.2).
 E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
 E048: an erratum inconsistent: a disagreement with fewer than two sources, a resolution that does not name what settles it and on whose word, or a correction of a paper not among the sources (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).

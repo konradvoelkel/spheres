@@ -108,6 +108,8 @@ def fill_bounds(
     }
     if bounds.get("nonzero"):
         out["nonzero"] = True
+    if bounds.get("order"):
+        out["order"] = dict(bounds["order"])
     if bounds.get("note"):
         out["note"] = fill_template(str(bounds["note"]), env)
     return out
