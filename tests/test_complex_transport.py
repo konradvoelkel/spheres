@@ -190,3 +190,25 @@ def test_a_class_known_up_to_a_page_speaks_up_to_that_page(
     assert m.boundaries((10, 5, 5), 3) == {0}
     with pytest.raises(cx.Unknown):
         m.boundaries((10, 5, 5), 4)
+
+
+def test_a_target_that_may_be_hit_is_not_zero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Whether a shorter differential hits the value of d_3(e) is open, so d_3 stays possible."""
+    s = sphere()
+    m = complex_of_2(tmp_path, s, None)
+    monkeypatch.setattr(m, "survives", lambda deg, page: True)
+    monkeypatch.setattr(
+        m, "values", lambda v, deg, page: {0} if page == 2 else {1}
+    )
+    monkeypatch.setattr(s.ext, "nonzero", lambda deg: True)
+    monkeypatch.setattr(
+        s, "targets", lambda deg, page: cx.span([1] if page == 3 else [])
+    )
+    monkeypatch.setattr(s, "proved", lambda deg, page: cx.span([]))
+    found = rule(s, m).decide((E, 0), OPEN)
+    assert found is not None and (found.status, found.pages) == ("open", "3")
+    monkeypatch.setattr(s, "proved", lambda deg, page: cx.span([1]))
+    found = rule(s, m).decide((E, 0), OPEN)
+    assert found is not None and found.status == "survives"

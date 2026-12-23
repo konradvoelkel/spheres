@@ -126,13 +126,13 @@ Classes and τ-multiples to stem 112 that this settles, with tables of the compl
 
 | Stems | open before | settled by the longer tables of $C\tau$ | settled by rule M and what follows | open now | of these with fewer pages |
 |---|---|---|---|---|---|
-| 1–59 | 195 | 10 | 37 | 148 | 57 |
-| 60–90 | 757 | 45 | 31 | 681 | 283 |
-| 91–112 | 1535 | 94 | 50 | 1391 | 487 |
+| 1–59 | 195 | 10 | 38 | 147 | 51 |
+| 60–90 | 757 | 45 | 30 | 682 | 244 |
+| 91–112 | 1535 | 94 | 49 | 1392 | 395 |
 
 The second gain has a simple cause: in the file of maps used before, 662 values of $p$ were not known; the tables of `cmot` have them (`--tables`).
 
-- To stem 90 all 123 newly settled classes agree by position with the charts of Isaksen–Wang–Xu, which are not an input. For 15 of the permanent cycles that only means: no differential from there in print.
+- To stem 90 all 123 newly settled classes agree by position with the charts of Isaksen–Wang–Xu, which are not an input. For 16 of the permanent cycles that only means: no differential from there in print.
 - On what other rules had decided there is no disagreement: 9,442 differentials (for 262 the rule leaves several values) and 288,062 pages with $d_r=0$. The program makes this comparison in each run and
   stops at the first disagreement.
 - Rule M gives no classical differential $d_r$ with $r\ge3$. The bounds of §3 fall in two stems, 93 (13 to 12) and 94 (11 to 10), sum 1803 to 1801, because of one $d_3$ at (94,17). It is not from rule M but
@@ -140,6 +140,9 @@ The second gain has a simple cause: in the file of maps used before, 662 values 
 - Above stem 59 the rule mostly ends where the survival of $z$ is not proved.
 - A fault found on the way, in `ext_pages.py`: it read the page of a verdict of rule C as the classical page. At (64,14) $d_3(\tau x)$ is a class killed by τ, and the classical differential is a $d_4$. Now it
   leaves these verdicts out. The bounds published in §3 are the same with the corrected program.
+
+- Corrected on the same day: the first version excluded a page if the value *may* be hit by a shorter differential. That needs a proof that it is hit (`Sphere.proved`). Three verdicts were not proved,
+  at (63,10) and (95,28), and are open again; two others came out of the correction, and 690 instead of 827 classes have fewer pages.
 
 ## 7. Open
 
