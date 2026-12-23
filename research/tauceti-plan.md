@@ -285,8 +285,9 @@ Milnor–Witt K-theory in Tau Ceti or mathlib. What has changed or was wrong bel
 - TauCetiRoadmap#6633, as it stands, says that it does *not* state the homotopy t-structure over a field nor the realization
   functors; the sentence below that it covers them is out of date.
 - The code for quadratic forms in characteristic two went on (TauCeti#66106, #65370, merged 22 and 23 December). It is about
-  quadratic forms. No roadmap owns the Scharlau transfer of *bilinear* forms in characteristic two, nor the presentation of all
-  powers `Iⁿ` by Pfister symbols: both are now targets of roadmap C.
+  quadratic forms. The transfer of *bilinear* forms in characteristic two belongs to `QuadraticFormInvariantsPartII` §2.4 (a first
+  version of this note said nobody owns it); roadmap C lifts it to `GW`. Nobody owns the chain theorem for bilinear Pfister
+  spaces, now a target of roadmap C, nor the presentation of the powers `Iⁿ`, which roadmap C leaves out.
 - The open pull requests grew to 2,563 in TauCeti and 462 in TauCetiRoadmap.
 
 **Method.** With `gh`, read-only:
