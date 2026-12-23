@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/open/`](https://spheres.konradvoelkel.com/open/) begins with a table of the twelve problems that are open or partly settled: who asked, the last step, what is left.
+  The ten settled problems moved to [`/open/solved/`](https://spheres.konradvoelkel.com/open/solved/). New among the open ones: is there a $\theta_6$ of order 2, and a
+  $\theta_5$ with $\theta_5^2=0$? The two questions stood at the end of the Kervaire problem, which is marked proved.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points

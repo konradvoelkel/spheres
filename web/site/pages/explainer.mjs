@@ -115,7 +115,7 @@ page("/ext/explainer/", {
     // 5. the worked example
     `<h2 id="bound">Why stem ${K} has a bound and no group</h2>\n` +
     `<p>Stem ${K} is the last dimension of the ` +
-    '<a href="/open/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: an element of Kervaire ' +
+    '<a href="/open/solved/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: an element of Kervaire ' +
     `invariant one exists there (${cite("LinWangXu2024", "Theorem 1.1")}), and the group ${pi(K)} is not known. On the ` +
     `E₂ page it has ${kervaire.e2} classes. The published d₂ leave ${kervaire.e3} of them ` +
     `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}, the dataset behind ` +

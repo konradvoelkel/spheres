@@ -2385,6 +2385,16 @@
         "statement": {
           "type": "string"
         },
+        "asked": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Who asked, and the year, as in the table on /open/ (`Minami, 1995`); absent where no one paper asks it."
+        },
+        "remaining": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "What is left, in one phrase, for a problem that is open or partly settled; it says no more than the statement."
+        },
         "history": {
           "type": "array",
           "minItems": 1,

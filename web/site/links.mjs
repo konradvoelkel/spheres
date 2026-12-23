@@ -102,7 +102,10 @@ export function itemLink(id) {
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
 
-export const problemUrl = (id) => `/open/#problem-${id}`;
+// A settled problem has its history on a page of its own (Konrad, 2026-12-23); /open/ keeps its anchor, on a line that links there.
+export const SOLVED_PATH = "/open/solved/";
+export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
+export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;
 
 /** A breadcrumb trail from its parts (HTML, the last one the page itself): a list in a labelled nav, the separators drawn by
  *  the stylesheet (Modern Web Guidance, breadcrumbs §1; they were a paragraph with "›" read aloud). */

@@ -248,8 +248,11 @@ Finding one's way:
 - [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
   Hopf fibration, or the stem-k diagonal of the grid).
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
-- [ ] `/open/`: a "Known parts" column (2-complete, rational) beside each open cell (the tables are split into one page
-  per atlas since 2026-12-07).
+- [ ] `/open/` and its pages per atlas: the lists of open groups as tables (Konrad, 2026-12-23: later). Columns: group, what is known (the
+  2-complete, odd and rational parts, the order or its range), what is missing in one phrase (such as "whether $2\cdot[h_1f_2]=0$" for stem 85),
+  source. It replaces the list "Groups not determined" on `/open/` and, on `/open/classical-stable/`, the column "What the other atlases
+  say", which said "nothing yet" in 28 of 29 rows on 2026-12-23. The list of open stable stems lacks 94, 101, 109, 110, 117, 124 and 127, because it is
+  made from entries with status `open_unknown`: list every stem of the window without an integral group.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's

@@ -109,6 +109,8 @@ ORDERS = {
         "title",
         "status",
         "statement",
+        "asked",
+        "remaining",
         "history",
         "about",
         "verification",

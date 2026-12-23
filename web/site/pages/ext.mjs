@@ -450,10 +450,10 @@ page("/ext/", {
       )
       .join("") +
     "</tbody></table></div><p>There the list of Hopf maps ends. The class h<sub>j</sub> survives exactly if stem 2<sup>j</sup> − 1 has an element of " +
-    '<a href="/open/#problem-hopf_invariant_one">Hopf invariant one</a>, and Adams showed that it does not for j ≥ 4: ' +
+    '<a href="/open/solved/#problem-hopf_invariant_one">Hopf invariant one</a>, and Adams showed that it does not for j ≥ 4: ' +
     `d₂(h<sub>j</sub>) = h₀h<sub>j−1</sub>² ≠ 0 (${cite("BurklundXu2023", "Theorems 1.1 and 1.2, pp. 1–2")}). So h₄ in stem 15 is the first class of ` +
     "filtration 1 that stands for no element. The squares h<sub>j</sub>² belong in the same way to the " +
-    '<a href="/open/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
+    '<a href="/open/solved/#problem-kervaire_invariant_problem">Kervaire invariant one problem</a>: they survive for j ≤ 6, and not for j ≥ 7 ' +
     `(${cite("BurklundXu2023", "Theorems 1.4 and 1.5, p. 2")}; for h₆², ${cite("LinWangXu2024", "Theorem 1.4")}).</p>\n` +
     '<h2 id="bound">The bound as a check</h2><p>The build compares every 2-primary value of the stable atlases with the number of ' +
     `classes left, in the stems 1 to ${LARGE.complete_to_stem.classical} (over ℂ 1 to ${LARGE.complete_to_stem.C}), and fails if a group is too large.</p>\n` +

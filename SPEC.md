@@ -1328,7 +1328,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
 | `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
-| `/open/` | open problems (§13.4, §13.13, §13.22) |
+| `/open/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the settled ones |
 | `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
 | `/dissent/` | mistakes in the literature (§13.14) |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
@@ -1943,8 +1943,10 @@ problems:
 - Ids share one namespace with the other items (E020). Checks: E014 unknown reference in a step, E023/E025 `about`,
   E045 verification, E046 the statement at most 160 words and briefly quoted (as notes), **W087** steps not in the
   order of time. No Lean, no values, no transport.
-- `/open/` lists them first ("Problems and their history": status, statement, steps with sources, links to the atlases
-  and cells); the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
+- `/open/` begins with a table of the problems that are open or partly settled (Konrad, 2026-12-23): problem, theory, `asked`, year of
+  the last step, `remaining`; their statements and steps follow below. The settled ones are on `/open/solved/`, and `/open/` keeps one
+  line and the old anchor for each. `asked` ("Minami, 1995") and `remaining` (what is left, in one phrase, no more than the statement
+  says) are optional in the schema; a test wants `remaining` for every problem not settled; the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
   under "Cited by". Contributions may add or replace them (`collection: problems`).
 
 ### 13.14 Mistakes in the literature (Konrad, 2026-12-04; implemented the same day)

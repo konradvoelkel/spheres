@@ -4982,3 +4982,11 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   the prime 2 from the two files against the atlas's groups in the stems 1 to 90. 78 agree, 10 differ (67, 69, 70, 72, 73, 78, 79, 80, 83, 87), each next to an entry the dataset leaves
   undetermined; 85 and 86 have no value to compare.
 - Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
+
+### 2026-12-23 — The questions on $\theta_6$ and $\theta_5$ (claude-opus-5-6)
+
+- Lin–Wang–Xu, arXiv 2412.10879v2 (sha256 9377faa5f2cdfc39), text layer, p. 3: Questions 1.6 (a $\theta_6$ of order 2) and 1.7 (a $\theta_5$ with $\theta_5^2=0$), "still open" there;
+  the paragraph before them: the theorem of Barratt–Jones–Mahowald (1983), and $2\theta_j=0$ for $j\leq5$ (Mahowald–Tangora; Xu 2016 and Isaksen–Wang–Xu for $j=5$); after them: a yes to 1.7
+  gives a yes to 1.6. The papers of 1983 and 2016 were not read (`second_hand`).
+- Entered: `strong_kervaire_theta_6`, split off from `kervaire_invariant_problem`. The new fields `asked` and `remaining` of the problems not settled repeat what their
+  statements and histories already say; nothing was read anew for them.

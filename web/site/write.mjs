@@ -168,8 +168,9 @@ writeFileSync(
         `${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_IDX[0]} to ${STEM_IDX.at(-1)}, the stem pi_k^s with value, ` +
         `status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n`
       : "") +
-    `- [Open problems](${ORIGIN}/open/): the problems of the field, each marked open, partly settled, proved or ` +
-    "refuted, with the dated steps and sources; conjectures; the groups not determined, with what is known\n" +
+    `- [Open problems](${ORIGIN}/open/): the problems of the field that are open or partly settled, what is left of each, ` +
+    "with the dated steps and sources; conjectures; the groups not determined, with what is known\n" +
+    `- [Solved problems](${ORIGIN}/open/solved/): the settled problems, proved or refuted, with the dated steps\n` +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
