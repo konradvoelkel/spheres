@@ -31251,7 +31251,7 @@ efforts:
     about:
       - iwx_stable_stems_20_90
       - classical_stable_pi_85_iwx
-    range: "p=2: additive data to stem 256, products and d₂ to stem 200 (Zenodo 8021736); Chua's algorithm decided unknown d₂–d₅ through stem 95 (arXiv 2105.07628). Timed for the atlas on an 8-core desktop (2026-12-22, commit 49b3f0b), modulo τ and with Nassau's algorithm: internal degree 70 in 1 s, 100 in about 20 s, 130 in 5 min; the numbers of generators agree with the atlas's own resolution in every bidegree up to 70. The atlas's fork, with a program for the C-motivic Steenrod algebra itself, has its own section on this page."
+    range: "p=2: additive data to stem 256, products and d₂ to stem 200 (Zenodo 8021736); Chua's algorithm decided unknown d₂–d₅ through stem 95 (arXiv 2105.07628). Timed for the atlas on an 8-core desktop (2026-12-22, commit 49b3f0b), modulo τ and with Nassau's algorithm: internal degree 70 in 1 s, 100 in about 20 s, 130 in 5 min; the numbers of generators agree with the atlas's own resolution in every bidegree up to 70. The atlas's fork has programs for the C-motivic Steenrod algebra itself; they are described under [Our tools](/tools/#our-program)."
     language: Rust (JS/WASM web front end)
     license: Apache-2.0 OR MIT (GitHub reports Apache-2.0)
     maintained: null
@@ -31378,7 +31378,7 @@ efforts:
     kind: tool
     title: Kochman's computer-assisted Atiyah–Hirzebruch spectral sequence for BP
     system: program
-    status: available
+    status: unmaintained
     what: 2-primary stable stems via H_*(BP;π_*^s)⇒π_*BP, with Toda brackets for extensions.
     where:
       - url: https://doi.org/10.1007/BFb0083795

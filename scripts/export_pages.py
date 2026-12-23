@@ -95,6 +95,8 @@ def _list_pages(
 ) -> dict[str, tuple[str, dict[str, Any]]]:
     """Path -> (kind, content) of the pages that list a whole collection."""
     voc = plain["vocabularies"]
+    # the programs only: the formalizations are on /lean/ and in atlas.json
+    tools = [e for e in plain.get("efforts", []) if e["kind"] == "tool"]
     open_cells = [
         {
             k: oc[k]
@@ -136,8 +138,8 @@ def _list_pages(
             },
         ),
         # the list stood on /tools/ until 2026-12-22; its file keeps that address too
-        "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
-        "/tools/others/": ("efforts", {"list": plain.get("efforts", [])}),
+        "/tools/": ("efforts", {"list": tools}),
+        "/tools/others/": ("efforts", {"list": tools}),
         "/tables/": ("tables", {"list": plain.get("tables", [])}),
     }
 

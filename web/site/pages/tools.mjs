@@ -3,7 +3,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
 import { LARGE, NOVIKOV_TIMING, TIMING } from "../ext.mjs";
-import { effortTable, TOOLS } from "../efforts.mjs";
+import { effortsChecked, effortTable, TOOL_GROUPS, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
 const FORK = "https://github.com/konradvoelkel/sseq";
@@ -92,7 +92,8 @@ const COST =
   "slightly, and other programs ran on the machine during the run on 8 cores. The run on 16 threads is the one to go by: it has the more recent version and was not disturbed.</p>" +
   "<p><strong>How far would it get?</strong> At the end of that run the time doubled about every 11 degrees of stem + filtration. If that goes on, the same machine gets in</p><ul>" +
   REACH.map(([time, t]) => `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`).join("") +
-  "</ul><p>This is a rough extrapolation, and 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
+  "</ul><p>This is a rough extrapolation. The one run that went further, to 231, says little about it: by this rule it would take about three hours, and it took nine, " +
+  "but with pauses and with an older version that needed more than an hour up to 202. Also, 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
   "about 290 on its working data no longer fit. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
   "about a third of the time.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
@@ -116,12 +117,16 @@ const COST =
 /** The atlas's fork of sseq (Konrad, 2026-12-22); the method in general is on /ext/. */
 const OURS =
   '<h2 id="our-program">Our program: Ext over ℂ, split by weight, on a graphics card</h2>' +
-  `<p>The atlas has <a href="${FORK}">a fork</a> of <a href="${SSEQ}">sseq</a> with one more program, <code>cmot</code>. It ` +
+  `<p>The atlas has <a href="${FORK}">a fork</a> of <a href="${SSEQ}">sseq</a> with three more programs. The main one, <code>cmot</code>, ` +
   "computes a minimal resolution over the ℂ-motivic Steenrod algebra at the prime 2, and from it Ext as a module over 𝔽₂[τ], with the " +
   `products with h₀, h₁, h₂, … <a href="${LARGE.path}">The large table</a>, up to stem + filtration ${LARGE.tmax}, comes from it. ` +
+  `From its result <code>cmot_tables</code> writes <a href="${FORK}/blob/master/ext/CMOT-TABLES.md">tables of Ext</a> of the sphere and of the cofibre of τ, with products and ` +
+  "the maps between the two, and <code>cmot_products</code> computes single products and Massey products. " +
+  `<a href="${FORK}#using-cmot">Its README</a> says how to install and use them, also without a graphics card. ` +
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
-  `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a ` +
+  `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}. The large table comes from an earlier run to 231, which took about nine hours, ` +
+  `with pauses and with an older, slower version. The program stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
   `${COST}<h3 id="speedup">Why it is fast</h3><ol>` +
   "<li><strong>Nassau’s algorithm: few kernels.</strong> The usual way needs the kernel of the whole matrix in each degree. " +
@@ -198,7 +203,9 @@ const NOVIKOV =
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
   `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products.</p>" +
+  "d₂ to d₁₄; the longest it found is a d₁₂. The table has the numbers of classes and differentials in each degree. " +
+  "On request the program also writes the classes with names, their products with h₀, h₁, h₂, …, and each differential with its source and target; " +
+  `<a href="${ALGNOV}#names-products-and-differentials-between-named-classes">its README</a> says how.</p>` +
   '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and many of them from stem 110 on rest on its differentials alone. ' +
   "No group in the atlas rests on it.</p>" +
   NOVIKOV_COST +
@@ -258,7 +265,10 @@ page("/tools/others/", {
   body:
     '<h1>Other computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: ' +
     "minimal resolutions and Ext groups, Adams differentials, effective homology.</p>\n" +
-    "<p>What these programs reached, where to find them, and which items of the atlas rest on them. A value computed by a program enters the atlas " +
-    'only through the publication that reports it. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
-    `${effortTable(TOOLS, true)}`,
+    "<p>What these programs reached, where to find them, and which items of the atlas they bear on, ordered by task; a program that does several " +
+    "things stands under its main one. No group in the atlas rests on a computation " +
+    'that is not published. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
+    `<ul>${TOOL_GROUPS.map((g) => `<li><a href="#${g.id}">${esc(g.title)}</a> (${g.tools.length})</li>`).join("")}</ul>\n` +
+    TOOL_GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2>\n${effortTable(g.tools, true, false)}\n`).join("") +
+    effortsChecked(TOOLS),
 });
