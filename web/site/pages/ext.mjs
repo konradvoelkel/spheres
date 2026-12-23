@@ -325,7 +325,7 @@ page(EXT.motivic.path, {
         })
         .join("\n") +
       "</tbody></table></div>\n" +
-      `<h2 id="bounds">The bounds for the stems ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}</h2><p>These are a conclusion of the atlas: no source ` +
+      `<h2 id="bounds">The bounds for the stems ${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}</h2><p>These are concluded here: no source ` +
       "states them. They hold if the tables they use are right. No group is determined by them.</p><ul>" +
       `<li><strong>d₃.</strong> The differentials d₃ up to stem 90 are known (${zenodo(6987157, "Isaksen–Wang–Xu")}). Beyond, the program ` +
       "looks for all d₃ that respect the products and the motivic weight, and counts what they have in common.</li>" +

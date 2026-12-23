@@ -99,7 +99,7 @@ page("/corrections/", {
     "atlases rest.</p>" +
     `<p>Of ${settled.length} settled entries, ${basis("authors")} are ${ERRATUM_BASIS.authors} themselves, ` +
     `${basis("other")} are ${ERRATUM_BASIS.other}, ${basis("source")} follow from the paper itself, and ` +
-    `${basis("atlas")} rest on <strong>our argument</strong> alone: we found no source that says so. ` +
+    `${basis("atlas")} are <strong>concluded here</strong>: they rest on our argument alone, and we found no source that says so. ` +
     "If an entry misreads your paper, tell us; we correct it and say so. " +
     "Each entry is also shown in the drawer of the cells it is about.</p>" +
     (OPEN.length ? "" : "<p>No entry is open at the moment.</p>") +

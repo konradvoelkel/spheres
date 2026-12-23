@@ -2865,8 +2865,11 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
 
 - **`conclusion: atlas`** on an entry, family or table: no source read here states the value; the atlas concludes it from the
   results it cites, and the statement or sketch gives the argument. `status` stays the state of the mathematics (`proved`).
-  The badge says "the atlas's conclusion" instead of "proved in the literature", and so do the drawer, the cell's label,
-  the group pages, the item's answer line and its description. A routine step from a stated result (an index
+  The mark says **"concluded here"** (Konrad, 2026-12-23: our own conclusions get a mark of their own; until then "the atlas's conclusion"):
+  the badge, the drawer, the cell's label, the group and stem pages, the item's answer line and its description. In the grid such a value has
+  **∴** instead of ✓, and the status filter tells it apart (`?status=own`; `proved` still means all three kinds). Where another source of the cell
+  states the same value, that one counts (`concludedHere` in `web/assets/grid-core.js`); a Lean proof stands above both. The cells files carry
+  `conclusion: "atlas"` on the value. A correction settled by our argument alone (`resolution.basis: atlas`, §13.14) has the same words. A routine step from a stated result (an index
   translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
 - **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value and a value with
   an unknown part count as "known in part", beside it. Since 2026-12-23 an open group counts as open, also with a bound, and a group
@@ -2936,7 +2939,7 @@ cites the tables and says that the reading is the atlas's.
 Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, with one exception: the passage at the
 top of `/about/` on who does what, in words Konrad approved, where Konrad speaks about their own part. The
 sentences a contributor ticks in the form ("I agree …") keep theirs: there the reader speaks. Applied to the home page and `/about/`; other
-prose follows when it is touched. "The atlas's conclusion" as the name of a mark (§13.43) stays.
+prose follows when it is touched. The mark for what no source states is "concluded here" (§13.43).
 
 ### 13.49 What a reference says of itself (Konrad, 2026-12-23; implemented the same day)
 

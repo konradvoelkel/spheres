@@ -108,6 +108,13 @@ button.cell:focus-visible {
 .cell[data-status="proved"] .glyph {
   color: var(--proved);
 }
+/* ∴, concluded here: three dots, so larger and heavier than a ✓ to be seen as well */
+.cell.own .glyph {
+  color: var(--announced);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 0.8;
+}
 .cell[data-status="conditional"] .glyph {
   color: var(--conditional);
 }

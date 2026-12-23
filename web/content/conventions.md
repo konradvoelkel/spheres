@@ -98,6 +98,7 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 | status | meaning |
 |---|---|
 | proved | a published or posted proof exists (cited with a locator) |
+| concluded here | no source we read states it: we conclude it from the proved results cited, and the page of the result gives the argument. Nobody else has checked that argument. A routine step, such as evaluating a stated formula, does not count as a conclusion |
 | announced | stated by its authors without a proof (an announcement, e.g. a note in the Proc. Japan Acad.), cited with a locator; where a proof exists for the same value, that one is shown |
 | conditional | proved assuming the linked entries, or resting on an unaudited formalization (a machine effort, then never above "unverified") |
 | conjecture | stated as a conjecture in the cited source |
@@ -151,7 +152,8 @@ Ten pages have a faint drawing beside their heading. It is decoration, computed 
 
 | mark | meaning |
 |---|---|
-| ✓ | proved in the literature; or the atlas's conclusion from proved results, where no source states the value (the drawer and the item's badge say so) |
+| ✓ | proved in the literature |
+| ∴ | concluded here: no source we read states the value, we conclude it from proved results |
 | Lean, on a tinted cell | proved in Lean as well: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry`; the drawer links it |
 | ✓* | announced: stated without a published proof |
 | ◐ | conditional |

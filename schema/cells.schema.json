@@ -417,6 +417,10 @@
           ],
           "description": "rule_iso: the item whose value the isomorphism carries; transport: the maps and base rules it went along, joined by →."
         },
+        "conclusion": {
+          "const": "atlas",
+          "description": "No source read states the value: the atlas concludes it from the results cited (\"concluded here\" on the site). Absent otherwise."
+        },
         "root": {
           "type": "string",
           "description": "transport: the item the value was first carried from."

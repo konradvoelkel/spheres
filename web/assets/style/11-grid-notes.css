@@ -13,13 +13,16 @@ details.grid-legend > summary {
   padding-left: 0.8rem;
   margin: 1rem 0;
 }
-/* Errata (SPEC §13.14): open, or settled by the atlas's argument alone, in the colour of open cells; else the brand colour. */
-.badge.e-open,
-.badge.e-resolved.e-by-atlas {
+/* Errata (SPEC §13.14): open, or settled by another's word, in the brand colour; concluded here (SPEC §13.43), in the colour of that mark. */
+.badge.e-open {
   color: var(--open);
 }
 .badge.e-resolved {
   color: var(--brand);
+}
+.badge.own,
+.badge.e-resolved.e-by-atlas {
+  color: var(--announced);
 }
 #drawer .erratum-line .badge {
   margin-left: 0.2rem;

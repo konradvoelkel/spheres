@@ -19455,6 +19455,7 @@ tables:
     group_kind: abelian
     regime: unstable
     status: proved
+    conclusion: atlas
     statement: >-
       $\pi_{21}(\operatorname{SO}(n))$ for $10\leq n\leq16$ and $\pi_{22}(\operatorname{SO}(n))$ for $10\leq n\leq20$. The paper determines the 2-primary components. The odd components are the atlas's own argument: at odd primes $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. In degree $21$, $\operatorname{Sp}(m)$ has no odd torsion for $m\geq5$, $\operatorname{SO}(9)$ has $\mathbb{Z}/3$ (Mimura), and $\pi_{21}(S^{11})$ adds $\mathbb{Z}/3$ for $n=12$. In degree $22$ the odd components are $\mathbb{Z}/155925$ for $\operatorname{SO}(9)$ and for $\operatorname{Sp}(5)$ (`sp_4n_plus_2_odd`) and $0$ for $\operatorname{Sp}(m)$, $m\geq6$; the spheres add $\mathbb{Z}/3$ for $n=10$, $\mathbb{Z}/63$ for $n=12$, $\mathbb{Z}/15$ for $n=16$ and $\mathbb{Z}/3$ for $n=20$. For $n=18,19,20$ in degree $22$ these are the groups Kervaire has up to $d\in\{1,2\}$; here $d=2$, while $d=1$ in degree $14$ (`so_degree_14`).
     techniques: []

@@ -29,7 +29,7 @@ import {
   shortRef,
   titleHtml,
 } from "../links.mjs";
-import { itemBadge, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
+import { itemBadge, statusBadge, statusPhrase, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
@@ -362,7 +362,7 @@ function adamsHtml(k) {
       (large.e3 < large.e2 ? `, and ${large.e3 === 1 ? "one is" : `${large.e3} are`} left after the differentials d₂` : "") +
       (large.bound < large.e3
         ? `. With the longer differentials that the published data force, the 2-primary part of ${P} has at most ` +
-          `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
+          `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">concluded here</a>`
         : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
       (n === null && RANGES.has(k)
         ? `. The published dataset of Lin, Wang and Xu says more: it has <strong>${rangeText(k)}</strong>, <a href="${LARGE.path}#ranges">by the atlas’s count</a>`
@@ -457,7 +457,7 @@ for (const [k, c] of STEM_CELLS) {
   };
   const lede = z
     ? `${esc(`${P} = ${valuePlain(z)}`)}${esc(unverifiedMark(z))}: the ${ordinal(k)} stable homotopy group of ` +
-      `spheres, ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
+      `spheres, ${statusPhrase(z.x.status, ownValue(z.cand))}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
     : `The atlas does not have ${esc(P)}, the ${ordinal(k)} stable homotopy group of spheres, as an integral ` +
       `group; below is what it has${vals.length ? "" : ": nothing yet"}. ${stable}.`;
   const parts = vals.map((v) => {
@@ -467,13 +467,13 @@ for (const [k, c] of STEM_CELLS) {
       ? (lm.k === "completion" ? (lm.eta ? `(${lm.at},η)-complete` : `${lm.at}-complete`) : "rationally") +
           ` ${p ?? "unknown"}`
       : p
-        ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})`
+        ? `integrally ${p}${unverifiedMark(v)} (${statusPhrase(v.x.status, ownValue(v.cand))})`
         : "not known integrally";
   });
   const descZ =
     z &&
     `${P} = ${valuePlain(z)}${unverifiedMark(z)}, the ${ordinal(k)} stable homotopy group of spheres: ` +
-      `${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
+      `${statusPhrase(z.x.status, ownValue(z.cand))}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
   const descTail = " With its status, its source and the unstable groups of the stem.";
   const desc = z
     ? descZ.length + descTail.length <= 160

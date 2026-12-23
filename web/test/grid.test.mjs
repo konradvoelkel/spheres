@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { glyphText } from "../assets/words.js";
 import {
   parseState,
   serializeState,
@@ -7,6 +8,7 @@ import {
   layout,
   techClass,
   visible,
+  concludedHere,
   shownIn,
   counts,
   correspond,
@@ -117,6 +119,22 @@ test("proved in Lean and proved in the literature are filtered apart (Konrad, 20
   const { x, computed } = shownIn(z, st, {});
   assert.equal(computed, true);
   assert.equal(visible(x, st, computed), false);
+});
+
+test("a value concluded here has a mark and a filter of its own (SPEC §13.43)", () => {
+  const lit = { st: "proved", o: "entry", vf: "citation_checked", pl: "Z" };
+  const own = { ...lit, ow: 1 };
+  const stated = { ...own, al: [{ ...lit }] }; // another source of the cell states the same value
+  const other = { ...own, al: [{ ...lit, pl: "Z/2" }, { ...own }, { ...lit, lz: { k: "completion" } }] };
+  const lean = { ...own, lq: "lean-x" };
+  const all = [lit, own, stated, other, lean];
+  assert.deepEqual(all.map(concludedHere), [false, true, false, true, true]);
+  assert.deepEqual(all.map(glyphText), ["✓", "∴", "✓", "∴", "∴"]); // cells.js writes "Lean" in place of the last
+  const on = (q) => all.map((v) => visible(v, parseState(q, D)));
+  assert.deepEqual(on("?status=own"), [false, true, false, true, false]);
+  assert.deepEqual(on("?status=literature"), [true, false, true, false, false]);
+  assert.deepEqual(on("?status=proved"), [true, true, true, true, true]);
+  assert.equal(concludedHere({ ...own, st: "open_unknown" }), false);
 });
 
 test("the row of the stable group: named ∞, and last among the sizes", () => {

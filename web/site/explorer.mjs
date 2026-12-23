@@ -1,6 +1,6 @@
 // The explorer of an atlas page, as it is without JavaScript: heading, console, the grid of the default view, filters,
 // legend, "About these values", the results used; and the templates and data the browser's explorer works from.
-import { cellShows, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
+import { cellShows, concludedHere, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { frame } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
@@ -64,7 +64,7 @@ function staticCell(D, c, st) {
   const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
   return (
     `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${allItems[v.i]?.url || "#"}" ` +
-    `data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${v.ow ? "the atlas's conclusion" : STATUS_LABEL[v.st]}`)}">` +
+    `data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${concludedHere(v) ? "concluded here" : STATUS_LABEL[v.st]}`)}">` +
     `${D.html[v.ch ?? v.h]}${second}${mark}</a></td>`
   );
 }
@@ -151,7 +151,7 @@ function spherePicker(a, pg) {
 
 const LEGEND =
   '<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend">' +
-  '<span class="lg">✓ proved in the literature, or the atlas\'s conclusion from it (the drawer says which)</span> <span class="lg">' +
+  '<span class="lg">✓ proved in the literature</span> <span class="lg">∴ concluded here from results in the literature; no source we read states it</span> <span class="lg">' +
   `<span class="lean-mark">Lean</span> proved in Lean too (the cell's own statement), on a tinted cell</span> ` +
   '<span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> ' +
   '<span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted ' +

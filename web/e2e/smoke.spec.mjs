@@ -1663,10 +1663,12 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   await page.goto("/classical-unstable/?verif=checked&status=proved");
   await expect(box("lean")).toBeChecked();
   await expect(box("literature")).toBeChecked();
+  await expect(box("own")).toBeChecked();
   expect(await inLean.count()).toBeGreaterThan(0);
   await expect(page.locator("#grid .cell.lean.filtered")).toHaveCount(0);
   await page.locator("details#filters > summary").click();
   await box("literature").uncheck();
+  await box("own").uncheck();
   await expect(page).toHaveURL(/status=lean(&|$)/);
   await expect(page.locator('#grid .cell[data-status="proved"]:not(.lean):not(.filtered)')).toHaveCount(0);
   await expect(page.locator("#grid .cell.lean.filtered")).toHaveCount(0);
@@ -2934,14 +2936,26 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   await expect(page.locator("[data-complete] span:not([hidden])")).toContainText(
     `${whole} cells with an integral value`,
   );
-  // no source states these values: the atlas's conclusion, not "proved in the literature"
+  // no source states these values: concluded here, not "proved in the literature"
   for (const path of ["/exceptional/t/f4_degree_23/", "/c2-stable/e/c2_stable_pi_15_8/"]) {
     await page.goto(path);
-    await expect(page.locator("main .badge.own").first()).toHaveText("the atlas's conclusion");
+    await expect(page.locator("main .badge.own").first()).toHaveText("concluded here");
     await expect(page.locator("main .badge.proved")).toHaveCount(0);
   }
   await page.goto("/classical-unstable/t/integral_unstable_stems_23_24/");
-  await expect(page.locator("main .answer")).toContainText("put together by the atlas");
+  await expect(page.locator("main .answer")).toContainText("concluded here from the sources cited");
+  // in the grid, the drawer, the filter and on the stem's page too
+  await page.goto("/classical-stable/#cell=_.84");
+  const cell = page.locator('#grid button.cell[aria-label^="k = 84"]');
+  await expect(cell.locator(".glyph")).toHaveText("∴");
+  await expect(cell).toHaveAttribute("aria-label", /concluded here/);
+  await expect(page.locator("#drawer")).toContainText("concluded here from the sources cited");
+  await page.goto("/classical-stable/?status=own");
+  await expect(page.locator("#grid .cell.own.filtered")).toHaveCount(0);
+  await expect(page.locator('#grid .cell[data-status="proved"]:not(.own):not(.filtered)')).toHaveCount(0);
+  expect(await page.locator("#grid .cell.own").count()).toBeGreaterThan(0);
+  await page.goto("/corrections/");
+  await expect(page.locator(".badge.e-by-atlas").first()).toHaveText("concluded here");
 });
 
 test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other page, a stem to its classes", async ({

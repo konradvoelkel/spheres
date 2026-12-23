@@ -121,7 +121,7 @@ page("/ext/explainer/", {
     `E₂ page it has ${kervaire.e2} classes. The published d₂ leave ${kervaire.e3} of them ` +
     `(${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}, the dataset behind ` +
     `<a href="${LARGE.path}#stems">the large table</a>), and the longer differentials that the tables force leave ` +
-    `${kervaire.bound}. That count is <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>, not of a source; it covers the stems ` +
+    `${kervaire.bound}. That count is <a href="${LARGE.path}#bounds">concluded here</a>, not stated by a source; it covers the stems ` +
     `${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}. The published dataset of Lin, Wang and Xu settles many more differentials: ` +
     `<a href="${LARGE.path}#ranges">by the atlas’s count of it</a> the 2-primary part has <strong>${rangeText(K)}</strong>. ` +
     "What is missing for a group is every one of the things named above: which classes among those left really " +

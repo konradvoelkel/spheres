@@ -196,7 +196,7 @@ function itemDesc(it, k, distinct = false) {
     : partlyKnown(it)
       ? "Partly known"
       : isOwn(it) && it.status === "proved"
-        ? "The atlas's conclusion"
+        ? "Concluded here"
         : STATUS_WORD[it.status];
   const named = lcFirst(stemWords(itemTitle(it)));
   // the first head that leaves room for the source

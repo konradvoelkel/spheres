@@ -3,9 +3,9 @@ import { COEFS, NEEDS_PRIME, applyCoef, coefView } from "./coef.js";
 // `D` describes one atlas page: {bases, defaultBase?, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
-// What the status filter tells apart (Konrad, 2026-12-16): the statuses, with "proved" in two disjoint parts: proved in
-// Lean here, and proved in the literature without a Lean proof here. ?status=proved still means both.
-export const FILTERS = ["lean", "literature", ...STATUSES.slice(1)];
+// What the status filter tells apart (Konrad, 2026-12-16): the statuses, with "proved" in three disjoint parts: proved in
+// Lean here, proved in the literature without a Lean proof here, and concluded here (SPEC §13.43). ?status=proved means all three.
+export const FILTERS = ["lean", "literature", "own", ...STATUSES.slice(1)];
 
 export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
@@ -51,7 +51,7 @@ export function parseState(search, D) {
     p: primes.includes(q.get("p")) ? Number(q.get("p")) : def.p,
     statuses: new Set(
       q.has("status")
-        ? list("status", [...FILTERS, "proved"]).flatMap((x) => (x === "proved" ? ["lean", "literature"] : x))
+        ? list("status", [...FILTERS, "proved"]).flatMap((x) => (x === "proved" ? ["lean", "literature", "own"] : x))
         : FILTERS,
     ),
     techs: new Set(list("tech", D.techniques)),
@@ -68,7 +68,7 @@ export function serializeState(st, D) {
       "status",
       FILTERS.filter((s) => st.statuses.has(s))
         .join(",")
-        .replace("lean,literature", "proved"),
+        .replace("lean,literature,own", "proved"),
     );
   }
   if (st.techs.size) q.set("tech", [...st.techs].sort().join(","));
@@ -117,6 +117,12 @@ export function leanShown(v) {
   return !!(v && (v.lq || (!v.lz && (v.al || []).some((x) => x.lq && !x.lz && x.pl === v.pl))));
 }
 
+/** Whether no source read states the value shown and the atlas concludes it from those it cites (`ow`, SPEC §13.43); not so
+ *  where another source of the cell states the same value. */
+export function concludedHere(v) {
+  return !!v.ow && v.st === "proved" && !(v.al || []).some((x) => !x.ow && x.st === "proved" && !x.lz === !v.lz && x.pl === v.pl);
+}
+
 /** The value a cell shows in a coefficients view is the one the filter asks about: {x, computed}. A value the atlas
  *  computes from a Lean-proved one is not itself proved in Lean. */
 export function shownIn(variant, st, chars) {
@@ -126,7 +132,7 @@ export function shownIn(variant, st, chars) {
 
 export function visible(variant, st, computed = false) {
   if (!variant) return false;
-  const kind = variant.st !== "proved" ? variant.st : leanShown(variant) && !computed ? "lean" : "literature";
+  const kind = variant.st !== "proved" ? variant.st : leanShown(variant) && !computed ? "lean" : concludedHere(variant) ? "own" : "literature";
   if (!st.statuses.has(kind)) return false;
   if (st.verif === "checked" && variant.vf === "unverified") return false;
   return true;

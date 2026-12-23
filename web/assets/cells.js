@@ -3,7 +3,7 @@
 import { coefMark, coefView, coefWords, groupHtml } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { leanShown, secondValue, shownIn, techClass, visible } from "./grid-core.js";
-import { GLYPH, glyphText, hypWords, statusWords } from "./words.js";
+import { GLYPH, glyphText, hypWords, OWN, statusWords } from "./words.js";
 
 /** A value as its grid cell shows it: a long value by prime as its invariant factors (π^s_23 = ℤ/65520⊕ℤ/24⊕ℤ/2,
  *  Konrad 2026-12-07); the drawer keeps the form by prime (v.h, v.pl). */
@@ -33,12 +33,15 @@ function finish(view, btn, c, label, v, filled = null) {
 function addGlyph(D, btn, v, mayBeLean = true) {
   const hyp = hypWords(D, v);
   const lean = mayBeLean && leanShown(v);
-  const text = lean ? glyphText(v).replace(GLYPH.proved, "") : glyphText(v);
+  const text = lean ? glyphText(v).replace(GLYPH.proved, "").replace(OWN, "") : glyphText(v);
   const glyph = mark("glyph", text);
   if (hyp) glyph.prepend(el("span", { className: "hyp", title: `only with ${hyp}` }, "†"));
   if (lean) {
     btn.classList.add("lean");
     glyph.append(el("span", { className: "lean-mark", title: "proved in Lean" }, "Lean"));
+  } else if (text.endsWith(OWN)) {
+    btn.classList.add("own");
+    glyph.title = "concluded here";
   }
   btn.append(glyph);
   return { lean: lean ? "; proved in Lean" : "", hyp: hyp ? `; only with ${hyp}` : "" };

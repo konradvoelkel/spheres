@@ -93,6 +93,12 @@ def value(
         "techniques": cand["techniques"],
         "sources": sources(cand, items),
     }
+    if any(
+        items.get(i, {}).get("conclusion") == "atlas"
+        for i in (cand["origin_id"], cand.get("via"), cand.get("root"))
+        if i
+    ):
+        v["conclusion"] = "atlas"
     if cand.get("root"):
         v["root"] = cand["root"]
         v["chain"] = cand.get("chain", [])

@@ -61,7 +61,7 @@ page(PATH, {
     '<h2 id="stem-84">What is known about stem 84 today</h2>\n' +
     `<p><strong>${pi(84)} = ${group(84)}.</strong> The missing differential is in the computer-generated dataset of Lin, Wang and Xu ` +
     `(${cite("LinWangXu2024Dataset", "stem 84")}): it is not zero, so five classes are left at the prime 2. No paper we have read states the group. ` +
-    `Putting the table and the dataset together is <a href="${itemUrl("classical_stable_pi_84_lwx")}">a conclusion of this atlas</a>, which has not rerun the ` +
+    `That the table and the dataset together give the group is <a href="${itemUrl("classical_stable_pi_84_lwx")}">concluded here</a>; we have not rerun the ` +
     "computation.</p>\n" +
     '<h2 id="stem-85">So the first open one is stem 85</h2>\n' +
     `<p>Here even the order is known, by the same dataset: 2⁹ · 3² = 4608. But two groups of that order are left: ${pi(85)} is ` +
@@ -69,7 +69,7 @@ page(PATH, {
     `See ${stem(85)}. The case of ${stem(86)} is similar. The stems 87 to 90 are known.</p>\n` +
     "<p>For the stems 91 and 92 no text we have read gives the group. The same dataset and one lemma of Isaksen, Wang and Xu determine them: " +
     `<a href="${itemUrl("classical_stable_pi_91_lwx")}">${pi(91)} = ${group(91)}</a> and ` +
-    `<a href="${itemUrl("classical_stable_pi_92_lwx")}">${pi(92)} = ${group(92)}</a>, again conclusions of this atlas. ` +
+    `<a href="${itemUrl("classical_stable_pi_92_lwx")}">${pi(92)} = ${group(92)}</a>, again concluded here. ` +
     `<a href="${stemUrl(93)}">Stem 93</a> is like stem 85: <a href="${itemUrl("classical_stable_pi_93_lwx")}">its order is 80640</a>, the group is open.</p>\n` +
     '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
     [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]
@@ -83,7 +83,7 @@ page(PATH, {
     `${noBound}</h2>\n` +
     `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">such a range for every order</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group. ` +
-    `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, a conclusion of the atlas: count the ` +
+    `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, concluded here: count the ` +
     "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
     `computing time, not of mathematics: <a href="/tools/speed/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +

@@ -35,10 +35,11 @@ export const STATUS_LABEL = {
   conjecture: "conjecture",
   open_unknown: "open / unknown",
 };
-// The explorer's status filter, with the marks of the cells: "proved" in two disjoint parts (grid-core.js FILTERS).
+// The explorer's status filter, with the marks of the cells: "proved" in three disjoint parts (grid-core.js FILTERS).
 export const STATUS_FILTERS = [
   ["lean", '<span class="lean-mark">Lean</span>', "proved in Lean"],
   ["literature", "✓", "proved in the literature, not in Lean here"],
+  ["own", "∴", "concluded here: no source we read states it"],
   ["announced", "✓*", STATUS_LABEL.announced],
   ["conditional", "◐", STATUS_LABEL.conditional],
   ["conjecture", "◇", STATUS_LABEL.conjecture],
@@ -80,10 +81,12 @@ export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 // badge, "proved in Lean".
 // An item whose value no cited source states (`conclusion: atlas`, SPEC §13.43): the atlas concludes it from the results it
 // cites, so "proved in the literature" would claim too much (SEO audit 2026-12-22).
+/** What stands in a sentence for the status of a value: "proved", or that it is concluded here. */
+export const statusPhrase = (s, own) => (s === "proved" && own ? "concluded here" : STATUS_LABEL[s]);
 export const isOwn = (it) => it?.conclusion === "atlas";
 const OWN_BADGE =
-  '<span class="badge own" title="No source read here states this value. The atlas concludes it from the results it ' +
-  'cites; the item gives the argument.">the atlas&#39;s conclusion</span>';
+  '<span class="badge own" title="No source we read states this. We conclude it from the results cited; the page of the ' +
+  'result gives the argument.">concluded here</span>';
 export const statusBadge = (s, own = false) =>
   s === "proved" && own
     ? OWN_BADGE

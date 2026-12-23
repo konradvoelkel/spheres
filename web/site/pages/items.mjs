@@ -156,7 +156,7 @@ function entryAnswer(e) {
   const lw = loc && LOC_WORD[loc.kind] ? ` (${esc(LOC_WORD[loc.kind](loc))})` : "";
   return answerP(
     `${g} = <span class="answer-value">${tex(e.rendered.latex, false, e.id)}</span>${esc(overBase(e))}${lw}, ` +
-      `${isOwn(e) ? "the atlas's conclusion from the sources cited" : STATUS_PHRASE[e.status]}`,
+      `${isOwn(e) ? "concluded here from the sources cited" : STATUS_PHRASE[e.status]}`,
     e,
   );
 }
@@ -309,7 +309,7 @@ function tableAnswer(t, matrix) {
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
       `${scope}${st}` +
-      (isOwn(t) ? ", put together by the atlas from the sources cited" : ""),
+      (isOwn(t) ? ", concluded here from the sources cited" : ""),
     t,
   );
 }

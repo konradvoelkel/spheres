@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- What no source we read states, and we conclude from the results cited, is marked **concluded here**: ∴ in the grids, a filter of its own, a badge on the pages,
+  `conclusion` in the cells files, and the same words on corrections that rest on our argument alone (`SPEC.md` §13.43). The table of $\pi_{21}$ and $\pi_{22}$ of
+  $\operatorname{SO}(n)$ after Hirato, Kachi and Mukai has the mark now: the odd components are our argument.
 - The votes (✓ confirm, ⚑ doubt) have ended. Beside "Add information", every result, map rule and cell now has **Report a mistake**: a few words are enough,
   a source is optional (`SPEC.md` §14.3). What the votes had stored is deleted, on the server and in the browser.
 - The texts and pictures of the site are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the data; the code stays under the Apache License 2.0.

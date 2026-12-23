@@ -28,7 +28,7 @@ export const ERRATUM_BASIS = {
   authors: "corrected by the authors",
   other: "settled by another source",
   source: "follows from the paper itself",
-  atlas: "our argument",
+  atlas: "concluded here",
 };
 export const errStateBadge = (e) => {
   const { state, basis } = e.resolution;
