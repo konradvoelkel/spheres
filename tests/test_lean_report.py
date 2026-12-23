@@ -104,13 +104,27 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     )  # a definition, not AbSheaf.IsExtension
 
 
+# the cells that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean, all in one table
+ORDERS = {
+    s["key"] for s in REP["open"] if s["item"] == "baer_orders_stems_33_50"
+}
+
+
+def test_every_order_is_an_open_value() -> None:
+    (t,) = [t for t in PLAIN["tables"] if t["id"] == "baer_orders_stems_33_50"]
+    assert all(
+        set(c["value"]["bounds"]) - {"note"} == {"order"} for c in t["cells"]
+    )
+    assert len(ORDERS) == len(t["cells"])
+
+
 def test_report_counts_agree_with_the_generator() -> None:
     blocks, skipped = L.blocks(DOM, PLAIN)
     sm = REP["summary"]
     assert sm["statements"] == len(blocks) == len(REP["statements"])
     # an open value without a bound is counted as open, not as a missing statement (Konrad, 2026-12-18)
     assert sm["skipped"] == len(REP["skipped"])
-    assert sm["open"] == len(REP["open"]) == 6
+    assert sm["open"] == len(REP["open"]) == 6 + len(ORDERS)
     assert sm["skipped"] + sm["open"] == len(skipped)
     assert {s["category"] for s in REP["open"]} == {"open"}
     assert "open" not in sm["skipped_by_category"]
@@ -163,7 +177,7 @@ def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
     # the six open values without a statement: five items and one table cell (the two contraction families of π_1
     # have bounds, which the generator does not state for a sheaf of groups)
-    assert {s["key"] for s in REP["open"]} == {
+    assert {s["key"] for s in REP["open"]} - ORDERS == {
         "abh_s3_first_stem_desuspends",
         "pi1_s1_gm_contractions_open",
         "pi1_s1_gm_odd_contractions",

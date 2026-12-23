@@ -76,7 +76,12 @@ def test_the_numbers_add_up() -> None:
         assert total == sum(n(f"lean.{what}.{g}") for g in S.GROUPS)
     assert n("lean.statements") == n("lean.proved") + n("lean.unproved")
     assert NUMBERS["lean.statements"] == f"{n('lean.statements'):,}"
-    assert n("lean.open") == 6
+    orders = sum(
+        "order" in (c["value"].get("bounds") or {})
+        for t in PLAIN["tables"]
+        for c in t["cells"]
+    )
+    assert n("lean.open") == 6 + orders
     assert 0 < n("lean.completed.items") <= n("lean.completed.statements")
     # the table has a row for every atlas, one for the maps, and the same totals
     rows = TABLES["lean-by-atlas"].splitlines()

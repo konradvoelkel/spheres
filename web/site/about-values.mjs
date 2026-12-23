@@ -18,10 +18,10 @@ const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.include
 /** Whether a part of the group is known on a base: a p-primary or otherwise localized value, or one with an unknown part,
  *  shown or behind the one shown, there or on a base that is its completion (`fill`: 2-primary beside integral). As
  *  console.mjs isPart counts it for the cards. */
+const valuesOn = (c, level, base, fill) =>
+  [base, ...Object.keys(fill).filter((b) => fill[b][0] === base)].map((b) => c.v[`${level}|${b}`]).filter(Boolean);
 const partKnown = (c, level, base, fill) =>
-  [base, ...Object.keys(fill).filter((b) => fill[b][0] === base)]
-    .map((b) => c.v[`${level}|${b}`])
-    .filter(Boolean)
+  valuesOn(c, level, base, fill)
     .flatMap((v) => [v, ...(v.al || [])])
     .some((v) => v.st !== "open_unknown" && v.pl.trim() !== "?" && !isRational(v));
 // Counted as the ℤ view shows the cell (cellShows, as app.js draws it): an integral value, only a p-primary or other
@@ -50,7 +50,8 @@ function completeness(cells, mode, ranges, level, base, fill) {
       } else if (partKnown(c, level, base, fill)) {
         n.part++;
         if (v?.lz) n.muted++;
-      } else if (k === "open") n.open++;
+        // open on its completion too, perhaps with the order of its 2-primary part: not "known only rationally"
+      } else if (k === "open" || valuesOn(c, level, base, fill).some((v) => v.st === "open_unknown")) n.open++;
       else if (full) n.rational++;
       else n.none++;
     }

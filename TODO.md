@@ -229,6 +229,9 @@ the atlas, not an item here.
   the file of 2026-12-21) and hand what is relevant to the literature campaign.
 - [ ] Du 2026 (arXiv 2612.28733), not entered: the Witt layers $L_s/L_{s+1}$ and $(C_2)_{-(2i+s)}\simeq\W/2\W$ (Theorem 5.14), the
   transcendence degrees of Corollary 4.8 and the finite quotients of §6 (no cells). Characteristic 2 stays open (`pi1_s1_gm_open`).
+- [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the 127 groups for $n\geq36$, which need a larger window (`n_max` is 35); the groups behind the orders, where a source gives them
+  (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups); 14 ranges that counting along the EHP sequence narrows, our own argument, not
+  entered until it has a second reading.
 - [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
   (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
 - [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives

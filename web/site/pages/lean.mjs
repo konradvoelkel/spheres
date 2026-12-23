@@ -72,7 +72,7 @@ const leanLink = (id) =>
   (kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? leanHref(id) : itemUrl(id)) +
   `" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
 const skipCount = (cat) => LN.skipped.filter((s) => s.category === cat).length;
-// The open values without a bound (Konrad, 2026-12-18): nothing to state, so they are counted as open, not among the
+// The open values without a bound (Konrad, 2026-12-18), or with an order only: no statement, so they are counted as open, not among the
 // items whose statement is missing.
 const OPEN_VALUES = LN.open || [];
 // What an atlas has besides its statements: items whose statement is missing, and open values.
@@ -82,7 +82,7 @@ const withoutNotes = (sm) =>
       ? `${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="${LEAN_PAGES.statements}#skipped">which</a>)`
       : "",
     sm.open
-      ? `${plural(sm.open, "open value")} with nothing to state (<a href="${LEAN_PAGES.statements}#open-values">which</a>)`
+      ? `${plural(sm.open, "open value")} without a statement (<a href="${LEAN_PAGES.statements}#open-values">which</a>)`
       : "",
   ].filter(Boolean);
 const leanAtlases = ATLAS_ORDER.filter((aid) => atlases[aid]);
@@ -402,14 +402,17 @@ page(LEAN_PAGES.statements, {
     (OPEN_VALUES.length
       ? '<h3 id="open-values">Open values</h3>\n' +
         `<p>${cap(plural(OPEN_VALUES.length, "value"))} of the atlas ${OPEN_VALUES.length === 1 ? "is" : "are"} open, ` +
-        "with no bound that could be stated: there is nothing to formalize until the mathematics is done. They are " +
-        "counted as open, not among the statements that are missing above.</p>\n<ul>" +
-        OPEN_VALUES.map(
-          (s) =>
-            `<li>${leanLink(s.item)}` +
-            (s.key !== s.item ? ` <code>${esc(s.key)}</code>` : "") +
-            ` <span class="legend">(${esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas))})</span></li>`,
-        ).join("") +
+        "with no bound that has a Lean statement: nothing is known of the group, or only its order, which we do not state in " +
+        "Lean yet. They are counted as open, not among the statements that are missing above.</p>\n<ul>" +
+        // one line per item: a table may state the orders of hundreds of groups (SPEC §2.3.2)
+        Object.values(Object.groupBy(OPEN_VALUES, (s) => s.item))
+          .map(
+            ([s, ...more]) =>
+              `<li>${leanLink(s.item)}` +
+              (more.length ? `, ${more.length + 1} cells` : s.key !== s.item ? ` <code>${esc(s.key)}</code>` : "") +
+              ` <span class="legend">(${esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas))})</span></li>`,
+          )
+          .join("") +
         "</ul>\n"
       : ""),
 });

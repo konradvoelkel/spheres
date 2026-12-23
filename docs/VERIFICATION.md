@@ -5071,3 +5071,11 @@ Not entered: Toda 1966 and 1968.
 - Toda 1962, page images of pp. 39–46 and 48–50: Propositions 5.1, 5.3, 5.6, 5.8, 5.9, 5.11, 5.15; (5.3)–(5.16) as far as on these pages; Lemmas 5.4, 5.5, 5.7, 5.13, 5.14. Page 47 was not read. The proofs were read only where the suspension
   or the Hopf invariant is stated in them.
 - On p. 49 the statement of Lemma 5.14 and the end of its proof differ in an index: $H(\sigma'')=\eta_{11}^2$ and $\eta_{12}^2$. $H(\sigma'')$ lies in $\pi_{13}(S^{11})$, so the statement is right.
+
+## Log, 2026-12-23 (Claude, orders of unstable 2-primary groups; SPEC §2.3.2)
+
+- Baer, arXiv 2609.23984v1 (sha256 4f33557e6492355c): Tables 2, 3 and 4 (pp. 14–16), rows $s=33$ to 50, columns $n=2$ to 35, on the page images and in the text layer, which agree; Theorem 1.1 (p. 1), §1.3.1 (p. 3), §1.4,
+  the assumptions in §3 and §4.5 (p. 13), text. Entered in `baer_orders_stems_33_50` (584 cells) and `baer_order_two_stems_36_48` (12 cells of order $2^1$).
+- What it rests on: all differentials of the stable Adams spectral sequences of $S$ and $S/2$ to stem 80, assumed after Isaksen–Wang–Xu and Lin–Wang–Xu. The proofs are by computer; they were **not** checked, and the program was not rerun.
+- Compared: no conflict with 574 groups of the atlas (498 orders equal, 59 inside the range, 17 with a $\mathbb{Z}$, where the source gives none).
+- $\pi_{52}(S^2)$: the source has the range $2^5$ to $2^6$, but $2^6$ exactly for the isomorphic $\pi_{52}(S^3)$. Entered as printed, with a note.

@@ -302,7 +302,7 @@ are both nonzero). The note says why. The drawer shows "≠ 0" for such a value;
 **E094**: an open value bounded `nonzero` on a cell where an entry, table cell, family or vanishing rule says 0, on a
 shared base and in the same localization.
 
-#### 2.3.2 The order of a group whose structure is not known (Konrad, 2026-12-23; drafted, no data uses it yet)
+#### 2.3.2 The order of a group whose structure is not known (Konrad, 2026-12-23)
 
 A spectral sequence often gives the order of a group and not the group (Baer 2026, arXiv 2609.23984, Tables 2–5: the 2-primary part of
 $\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
@@ -326,7 +326,8 @@ value:
 - **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
 - **Lean.** No statement: an item that says only an order is open there, like one with only a note.
 
-An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value.
+An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value. The first data are Baer's orders in the stems 33 to 50 (tables
+`baer_orders_stems_33_50` and `baer_order_two_stems_36_48`).
 
 ### 2.4 Rules (derived cells)
 

@@ -18282,4 +18282,124 @@ theorem integral_unstable_stems_25_31.n9_i40 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_25_31.n9_i40
 
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n23_i59  sha256:87804ce043ed875a
+/-- Atlas table cell `baer_order_two_stems_36_48.n23_i59`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n23_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 59)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n23_i59
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n24_i60  sha256:bdcb277eff826491
+/-- Atlas table cell `baer_order_two_stems_36_48.n24_i60`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n24_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 24 60)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n24_i60
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n25_i61  sha256:97df37c3d70afd39
+/-- Atlas table cell `baer_order_two_stems_36_48.n25_i61`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n25_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 61)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n25_i61
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n2_i41  sha256:d0a9aa7ebfd437a5
+/-- Atlas table cell `baer_order_two_stems_36_48.n2_i41`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n2_i41 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 41)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n2_i41
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n2_i49  sha256:6420a275e7cc327d
+/-- Atlas table cell `baer_order_two_stems_36_48.n2_i49`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n2_i49 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 49)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n2_i49
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n2_i50  sha256:4355cd1a10df98b0
+/-- Atlas table cell `baer_order_two_stems_36_48.n2_i50`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n2_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 50)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n2_i50
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n31_i67  sha256:52de033cd5d89d36
+/-- Atlas table cell `baer_order_two_stems_36_48.n31_i67`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n31_i67 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 67)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n31_i67
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n32_i68  sha256:3ea92afccbe526bb
+/-- Atlas table cell `baer_order_two_stems_36_48.n32_i68`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n32_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 68)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n32_i68
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n33_i69  sha256:bbc2c7d42f432a69
+/-- Atlas table cell `baer_order_two_stems_36_48.n33_i69`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n33_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 69)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n33_i69
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n3_i41  sha256:7cf1b2f24fafb2e8
+/-- Atlas table cell `baer_order_two_stems_36_48.n3_i41`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n3_i41 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 41)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n3_i41
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n3_i49  sha256:156ea20f521a9f02
+/-- Atlas table cell `baer_order_two_stems_36_48.n3_i49`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n3_i49 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 49)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n3_i49
+
+-- ATLAS-STUB-BEGIN: baer_order_two_stems_36_48.n3_i50  sha256:e844a90e56ccabab
+/-- Atlas table cell `baer_order_two_stems_36_48.n3_i50`: 2-primary groups of order 2 in the stems 36 to 48 (Baer).
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-unstable/t/baer_order_two_stems_36_48/ -/
+theorem baer_order_two_stems_36_48.n3_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 50)) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: baer_order_two_stems_36_48.n3_i50
+
 end AtlasOfSpheres.ClassicalUnstable
