@@ -108,7 +108,7 @@ for (const t of ODD) {
         )
         .join("") +
       "</tbody></table></div>\n" +
-      `<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas by its program <code>oddnov</code>, with integers modulo ${p}${supNum(t.program_run.digits)}` +
+      `<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas by <a href="/tools/#odd-primes">its program <code>oddnov</code></a>, with integers modulo ${p}${supNum(t.program_run.digits)}` +
       `${t.program_run.seconds ? `, in ${Math.round(t.program_run.seconds)} seconds on ${t.program_run.threads} threads with ${Math.max(1, Math.round(t.program_run.gigabytes))} GB of memory` : ""}. ` +
       '<a href="/ext/odd/#checks">The checks</a> are on the overview. No person has reviewed the program, and nothing here is proved in Lean.</p>' +
       `<p>Download: <a href="/data/ext/adams-novikov-${p}.json" download>adams-novikov-${p}.json</a>, with every class and all products; ${file("scripts/odd_prime_tables.py", "the script")} that writes it explains the columns.</p>`,
@@ -152,7 +152,7 @@ page("/ext/odd/", {
     `<li>Every α₁x<sup>p</sup> with x of order p is 0 (Toda; ${cite("Ravenel2003", "p. 137")}). So α₁β₁<sup>p</sup> must be hit, and this gives the first differential.</li></ul>\n` +
     `<h2 id="motivic">Why there is no page over ℂ</h2><p>At 2 the motivic Adams spectral sequence over ℂ says much about the classical one, because its E₂ page has classes that a power of τ kills. ` +
     `At an odd prime the motivic Steenrod algebra over ℂ is the classical one with τ adjoined, and Ext is free over 𝔽<sub>p</sub>[τ] (${arxiv("2305.12630", "Wang–Zhang", "Propositions 2.1 and 2.3")}): nothing new.</p>\n` +
-    '<h2 id="method">How the tables were computed</h2><p>The program resolves BP<sub>*</sub> over BP<sub>*</sub>BP degree by degree, with integers modulo a power of p in the coordinates of the logarithm, and filters the result ' +
+    '<h2 id="method">How the tables were computed</h2><p><a href="/tools/#odd-primes">The program <code>oddnov</code></a> resolves BP<sub>*</sub> over BP<sub>*</sub>BP degree by degree, with integers modulo a power of p in the coordinates of the logarithm, and filters the result ' +
     "by powers of the ideal (p, v₁, v₂, …). This gives the algebraic Novikov spectral sequence with all its differentials, and from it the groups and the products. If the power of p is too small to see every differential, the program stops.</p>\n" +
     '<h2 id="checks">What was checked</h2><ul>' +
     "<li>At every prime and in every degree of the table the lines s = 1 and s = 2 are those of the theorems above; up to stem (p² + p)q all lines are, with one exception: " +

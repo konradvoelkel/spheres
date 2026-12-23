@@ -2898,6 +2898,7 @@ cites the tables and says that the reading is the atlas's.
   products with $\alpha_1$ and $\beta_1$.
 - **Groups.** The table is Ext, not homotopy. What is left in a stem is shown as an order only as far as the differentials are published (stem 108 at 3, 404 at 5, below $(p^2+p)q$ for $p\ge7$); at 3 it is shown as an
   upper bound to stem 158. No value of the atlas rests on it.
+- **The program** has a section on `/tools/` (`#odd-primes`, Konrad, 2026-12-23): what it computes, its cost (read from `program_run` in the tables), how it works, what was checked, whose work it is.
 - **Known before.** Each page says to which stem the groups are published and by whom, and claims nothing as new but the range beyond.
 - **Checks.** `tests/test_odd_prime_tables.py`: line 2 against the theorem, the products against each other, and the $p$-parts of the atlas's stable stems at 3 and 5.
 

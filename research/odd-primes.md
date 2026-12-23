@@ -162,3 +162,7 @@ $v_0=p$ made the program fast enough: $p=23$, $t\le620$ took 35 s and 0.64 GB on
 
 Time grows like $T^7$ to $T^9$, memory like $T^5$ to $T^7$. From 7 on the memory is the limit, and two threads are enough to fill 32 GB in about an hour. So 17, 19 and 23 stay inside the published range either way.
 At 3, 5, 7, 11, 13 a longer run would go beyond it. The longer tables were checked as the short ones: lines 1 and 2 and Theorem 4.4.20 in the whole range, `sseq` as above, and equality with the shorter outputs.
+
+**Less memory** (2026-12-23, after the runs above). A product into degree $t$ needs only the degrees $t$, $t-1$ and $t-p$. The program now goes through the degrees once and keeps from older ones only the values that define the
+resolution and the two maps. Same output byte for byte in eight cases, about a third of the memory, and the same processor time ($p=11$, $t\le220$: 7.0 and 7.1 s, 190 and 75 MB). So the memory column of the forecast is too
+pessimistic; a new one needs measurements on a quiet machine. A further saving, not built: the products by $\alpha_1$ and $\beta_1$ in two runs.

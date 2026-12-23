@@ -2,7 +2,7 @@
 import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
-import { LARGE, NOVIKOV_TIMING, TIMING } from "../ext.mjs";
+import { LARGE, NOVIKOV_TIMING, ODD, TIMING } from "../ext.mjs";
 import { effortTable, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
@@ -224,12 +224,48 @@ const NOVIKOV =
   `Christian Nassau proposed for the ℂ-motivic Steenrod algebra (${NASSAU}, §7). The code was written with Claude, without copying from either; ` +
   `<a href="${ALGNOV}#where-the-ideas-come-from">its README</a> says in detail where each idea comes from.</p>` + "\n";
 
+/** The program for the odd primes (Konrad, 2026-12-23); its runs are in the tables themselves. */
+const ODD_PRIMES =
+  '<h2 id="odd-primes">Our program: Adams–Novikov E₂ pages at the odd primes</h2>' +
+  "<p><code>oddnov</code> computes, at any odd prime p, the algebraic Novikov spectral sequence with its differentials, and from it the E₂-page of the " +
+  "Adams–Novikov spectral sequence of the sphere: the groups Ext over BP<sub>*</sub>BP, and their products with p, with α₁, β₁ and any other chosen class. " +
+  '<a href="/ext/odd/">The tables for the primes 3 to 23</a> come from it. It computes no Adams–Novikov differential, so it gives no stable stem. ' +
+  "It is about 1,800 lines of Rust without dependencies, and is not published yet.</p>" +
+  '<h3 id="odd-cost">What it costs</h3><p>One run for each table, on 2 threads of an AMD Ryzen 7 5700X, while another long computation used the machine. t is the degree ' +
+  "divided by 2p − 2.</p>" +
+  '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">t up to</th><th scope="col">Complete to stem</th><th scope="col">Time</th>' +
+  '<th scope="col">RAM</th></tr></thead><tbody>' +
+  ODD.map(
+    ({ path, prime, tmax, complete_to_stem: stem, program_run: r }) =>
+      `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
+  ).join("") +
+  "</tbody></table></div><p>By extrapolation from these runs, 32 GB of memory are used up from p = 7 on after about an hour or less, so memory sets the range. A newer version needs about a third of it and gives the same output: a product into degree t " +
+  "needs only the degrees t, t − 1 and t − p, so older ones can be dropped.</p>" +
+  '<h3 id="odd-idea">How it works</h3><ol>' +
+  "<li><strong>Few generators.</strong> In units of 2p − 2, the generators v₁, v₂, v₃ have the degrees 1, p + 1, p² + p + 1. So at large p a long range of stems needs only small " +
+  "matrices.</li>" +
+  '<li><strong>Integers, as in <a href="#novikov-idea"><code>algnov</code></a>.</strong> The program works with the coefficients ℓ₁, ℓ₂, … of the logarithm, modulo a power pᴿ. In these terms ' +
+  "the structure of BP<sub>*</sub>BP is simple, and the power Iᵏ of the ideal I = (p, v₁, v₂, …) is what pᵏ divides.</li>" +
+  "<li><strong>One pass.</strong> Modulo p, the matrix of the differential in each degree is that of a minimal resolution over BP<sub>*</sub>BP/I. So the program finds the small resolution, " +
+  "its lift and the differentials together, one degree after the other. It never multiplies two elements of the Steenrod algebra.</li>" +
+  "<li><strong>ℓ₁ is almost free.</strong> The right unit sends ℓ₁ to ℓ₁ + t₁. By the binomial formula the values on ℓ₁ᵃE follow from those on the monomials E without ℓ₁, and only " +
+  "for these the right unit has to be expanded.</li>" +
+  "<li><strong>Enough digits, or no answer.</strong> A differential d<sub>r</sub> is seen only if R is larger than r, and from t = p² + 3p + 1 on there are differentials of length p. " +
+  "The program takes R ≥ 2p + 2 and stops if two classes are so far apart that it could have missed a differential between them.</li></ol>" +
+  '<h3 id="odd-checks">What was checked</h3><p><a href="/ext/odd/#checks">The list</a> is on the page of the tables: theorems of Miller, Ravenel and Wilson and of Ravenel at every prime, the data of ' +
+  "Belmont and Wang at 3, and the independent program <code>sseq</code>, which agrees in every place compared. The products and the group structure have no second " +
+  "program behind them in the whole range. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
+  '<h3 id="odd-credits">Whose work it is</h3><p>The method is that of <a href="#novikov-credits"><code>algnov</code></a>, and so Guozhen Wang’s. Eva Belmont and Wang ran his program at ' +
+  `p = 3 before (<a href="https://github.com/ebelmont/ANSS_data">their data</a>, ${arxiv("2109.01059")}, §3). The one pass and the use of the binomial formula were found while writing this program; ` +
+  "whether someone had them before was not searched. The code was written with Claude and shares none with the other programs.</p>\n";
+
 const SUB = subnav("Sections of this page", [
   [
     "Tools",
     [
       ["#our-program", "Ext over ℂ", "cmot"],
       ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
+      ["#odd-primes", "Odd primes", "oddnov"],
     ],
   ],
 ]);
@@ -237,16 +273,16 @@ const SUB = subnav("Sections of this page", [
 page("/tools/", {
   title: "Our computational tools",
   description:
-    "The atlas’s own programs: Ext over ℂ, and the algebraic Novikov spectral sequence with its differentials. " +
+    "The atlas’s own programs: Ext over ℂ, the algebraic Novikov spectral sequence, and Ext at the odd primes. " +
     "How they work and whose ideas they use.",
   sub: SUB,
   body:
-    '<h1>Our computational tools</h1><p class="lede">Two programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a> and ' +
-    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a>. Both build on the algorithms of ' +
+    '<h1>Our computational tools</h1><p class="lede">Three programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
+    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a> at 2, and <a href="#odd-primes">one for the odd primes</a>. All build on the algorithms of ' +
     'others. <a href="/ext/explainer/">What these spectral sequences are</a>, and what a table from a program of the ' +
     "atlas proves, is said in plain words.</p>\n" +
     // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
-    `${OURS}${NOVIKOV}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
+    `${OURS}${NOVIKOV}${ODD_PRIMES}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
     `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>`,
 });
 
