@@ -1,4 +1,4 @@
-"""The stable stems to 28 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/low_stems.py) against what
+"""The stable stems to 29 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/low_stems.py) against what
 the sources say: the groups, the orders of the named generators, and Toda's products (SPEC §13.52)."""
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ def rows(low: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def stem_orders(data: dict[str, Any]) -> dict[int, list[int]]:
-    """The finite cyclic summands of the stems 1 to 28, from the tables transcribed from Toda and Isaksen-Wang-Xu."""
+    """The finite cyclic summands of the stems 1 to 29, from the tables transcribed from Toda and Isaksen-Wang-Xu."""
     out = {}
     for t in data["tables"]:
         if t["id"] in (
@@ -57,7 +57,7 @@ def stem_orders(data: dict[str, Any]) -> dict[int, list[int]]:
             "iwx_stable_stems_20_90",
         ):
             for c in t["cells"]:
-                if 0 < (k := c["source"]["k"]) <= 28 and k != 21:
+                if 0 < (k := c["source"]["k"]) <= 29 and k != 21:
                     plain = c["value"]["plain"]
                     out[k] = [
                         int(n)
@@ -66,7 +66,7 @@ def stem_orders(data: dict[str, Any]) -> dict[int, list[int]]:
                     ]
     # printed with its v1-torsion only; the image of J is zero there
     out[21] = [2, 2]
-    assert sorted(out) == list(range(1, 29))
+    assert sorted(out) == list(range(1, 30))
     return out
 
 
@@ -137,6 +137,8 @@ def test_todas_products_agree_with_ours(
     ours = {(r["stem"], r["name"]): r for r in rows(low)}
     at = {}
     for t in data["element_tables"]:
+        if t["atlas"] != "classical_stable":
+            continue
         for e in t["elements"]:
             for n in (e["name"], *(e.get("aliases") or [])):
                 c = (e.get("detected_by") or {}).get("class")

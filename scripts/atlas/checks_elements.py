@@ -73,6 +73,7 @@ def _names(el: dict[str, Any]) -> list[str]:
 def check_elements(A: Atlas, d: dict[str, Any]) -> Findings:
     yield from _element_tables(A, d)
     index = yield from _index(A, d)
+    yield from _suspensions(A, d, index)
     yield from _bases_against_values(A, d)
     for i, r in items(d, "relations"):
         yield from _relation(A, r, index, ("relations", i))
@@ -164,6 +165,43 @@ def _index(A: Atlas, d: dict[str, Any]) -> Generator[Finding, None, Index]:
                 elif seen is None or seen[1] is None:
                     index[atlas][n] = (key, el.get("filtration"))
     return index
+
+
+def multiple(text: str, names: dict[str, Any]) -> tuple[int, str]:
+    """'2\\\\nu_5' as (2, '\\\\nu_5'); a text that is itself a name counts once."""
+    digits = len(text) - len(text.lstrip("0123456789"))
+    if text in names or not digits:
+        return 1, text
+    return int(text[:digits]), text[digits:].strip()
+
+
+def _suspensions(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
+    """The suspension of an element: E100 for a name no element table has, E101 when it does not lie one sphere up."""
+    for i, tb in items(d, "element_tables"):
+        for j, el in enumerate(tb.get("elements") or []):
+            to = el.get("suspends_to")
+            if to is None or to == ZERO:
+                continue
+            P = ("element_tables", i, "elements", j, "suspends_to")
+            names = index.get(str(tb.get("atlas")), {})
+            _, name = multiple(str(to), names)
+            if name not in names:
+                yield Finding(
+                    "E100", f"no element {name!r} in an element table", P
+                )
+                continue
+            n, k = (
+                (el.get("target") or {}).get("n"),
+                (el.get("source") or {}).get("i"),
+            )
+            if (
+                n is None
+                or k is None
+                or names[name][0][0] != cell_key({"n": n + 1}, {"i": k + 1})
+            ):
+                yield Finding(
+                    "E101", f"{name!r} does not lie one suspension above", P
+                )
 
 
 def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:

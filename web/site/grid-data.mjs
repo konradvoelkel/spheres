@@ -7,7 +7,7 @@ import { inline, tex } from "../lib/md.mjs";
 import { afterText, isOwn, leanProved, propWords } from "./badges.mjs";
 import { atlases, B, bases, CELL_OF, cellId, LEAN_BY, LN, maps, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
-import { generatorsLine } from "./elements.mjs";
+import { generatorsLine, unstableLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { cellUrl, kindOf, openPath, pageUrl, titlePlain } from "./links.mjs";
@@ -17,6 +17,13 @@ import { citeInline } from "./sources.mjs";
 import { allItems } from "./templates.mjs";
 import { plainLabel } from "./text.mjs";
 
+// The generators of a group, where the atlas has them (SPEC §13.52, §13.53).
+const gens = (atlas, c, base) =>
+  atlas === "classical_stable" && base === "integral"
+    ? generatorsLine(c.source.k)
+    : atlas === "classical_unstable"
+      ? unstableLine(c.target.n, c.source.i - c.target.n)
+      : "";
 // The localization's note as HTML (it may hold TeX: "the groups tensored with $\mathbb{Q}$", UX review 2026-12-06).
 const locNote = (loc, where) => (loc.note ? inline(loc.note, where) : null);
 // What the bundle adds to a shown value (build_browser_data.finish, UX review 2026-12-06): the value as the source
@@ -242,7 +249,7 @@ class GridData {
       via: cand.via,
       d: s.derived,
       ...(copied ? { hw: copied } : cand.note ? { note: cand.note } : {}),
-      ...(a.id === "classical_stable" && base === "integral" && generatorsLine(c.source.k) ? { gn: generatorsLine(c.source.k) } : {}),
+      ...(gens(a.id, c, base) ? { gn: gens(a.id, c, base) } : {}),
       ...leanOf(a, c, cand),
       ...(ownValue(cand) ? { ow: 1 } : {}),
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),

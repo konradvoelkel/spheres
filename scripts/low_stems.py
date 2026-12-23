@@ -1,4 +1,4 @@
-"""The 2-primary stable stems 1 to 28 from the atlas's own tables, no source read (SPEC §13.52).
+"""The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §13.52).
 
     uv run python scripts/low_stems.py [--check]
 
@@ -15,7 +15,7 @@ A differential d_r of the sphere keeps the weight, so d_r(x) is a sum of tau^j y
 Over C modulo tau-torsion this is the classical spectral sequence at tau = 1. What survives, with the products by h0, gives
 the order of each group and a lower bound for the orders of its generators. That the group is the direct sum
 of the h0-towers is not decided here: a hidden extension by 2 is invisible (there is one, in stem 23). Tests compare with the atlas's values.
-LAST is 28 because stem 29 needs an argument from outside these tables: d_3 of the class at (30, 6) is a multiple of tau.
+One differential, into stem 29, comes from the ledger (`LEDGER`). LAST is 29 because from stem 30 on some are open there too.
 """
 
 from __future__ import annotations
@@ -32,7 +32,12 @@ from typing import Any
 
 EXT = Path(__file__).resolve().parent.parent / "data" / "ext"
 OUT = EXT / "low-stems-2.json"
-LAST = 28
+LAST = 29
+# What these tables do not see, with the ledger that does (`cofibre_transport.py`, rule C; research/tau-multiples.md): d_3 at (30, 6) is not
+# zero, and (29, 9) is the only class it can hit, by a multiple of tau. The verdict rests on published classical d_2 too.
+LEDGER = {(30, 6, 0): (3, (29, 9, 0))}
+# h0 times that class: d_2 is linear over h0 and zero on it, so it does not hit (29, 9) either
+NO_D2 = {(30, 7, 0)}
 
 type Class = tuple[int, int, int]  # stem, filtration, index
 
@@ -91,6 +96,21 @@ def read() -> tuple[
                     break
                 x, y = nx[0], ny[0]
     towers(classes, rows, ds, image)
+    for x, (page, y) in LEDGER.items():
+        w = classes[x]["weight"]
+        possible = [
+            c
+            for c in classes
+            if c[:2] == (x[0] - 1, x[1] + page)
+            and classes[c]["weight"] >= w
+            and c not in ds
+        ]
+        if x in ds or possible != [y]:
+            sys.exit(f"low_stems: the ledger's d{page} from {x} does not fit")
+        ds[x] = (page, y)
+    for x in NO_D2:
+        if not any(classes[z]["h"][0] == [x] for z in LEDGER):
+            sys.exit(f"low_stems: {x} is not h0 times a class of the ledger")
     return classes, ds
 
 
@@ -148,6 +168,8 @@ def differentials(
             r = y[1] - x[1]
             if (
                 y[0] == x[0] - 1
+                and ds.get(x) != (r, y)
+                and not (r == 2 and x in NO_D2)
                 and r >= 2
                 and e["weight"] > c["weight"]
                 and min(gone.get(x, 99), gone.get(y, 99)) >= r

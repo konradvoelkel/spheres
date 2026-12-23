@@ -20675,16 +20675,16 @@ element_tables:
       - {name: '\beta_1^2', source: {k: 20}, order: 3, basis: true}
   - id: stable_elements_21_to_28
     atlas: classical_stable
-    title: Generators of the stable stems 21 to 28
+    title: Generators of the stable stems 21 to 29
     base: {id: integral}
     status: proved
     statement: >-
-      Generators of $\pi^s_k$ for $21\leq k\leq28$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/low_stems.py`), up to stem 28, where its tables decide every differential. The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
+      Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
+      (`scripts/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
       continue Toda's names from the stems to 19.
     citations:
-      - {ref: Ravenel2003, locator: 'Tables A3.3 (p. 367) and A3.4 (p. 369)', role: confirmation, note: 'the 2-primary elements outside the v₁-periodic part, with their Adams classes; α₁β₁² and β₂ at 3'}
+      - {ref: Ravenel2003, locator: 'Tables A3.3 (p. 367) and A3.4 (p. 369)', role: confirmation, note: 'the 2-primary elements outside the v₁-periodic part, with their Adams classes; α₁β₁², β₂ and α₁β₂ at 3'}
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 15, 18 and 24 (v3, pp. 97, 125, 127, 134)', role: confirmation, note: 'ρ₂₃ and μ₂₅ with their classes; the hidden products by 2, η and σ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'the rows of all six tables read on page images. The classes at 2 come from the atlas''s own tables; the orders agree with its values for these stems, with the one hidden extension (tests/test_low_stems.py)'}
     added: '2026-12-23'
@@ -20714,6 +20714,55 @@ element_tables:
       - {name: '4\zeta_{27}', source: {k: 27}, order: 2, filtration: 15, detected_by: {class: 'P^3 h1^3'}, note: 'equal to $\eta^2\mu_{25}$ by our table'}
       - {name: '\alpha_7', source: {k: 27}, order: 3, basis: true, note: 'generates the image of J at 3'}
       - {name: '\kappa^2', source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
+      - {name: '\alpha_1\beta_2', source: {k: 29}, order: 3, basis: true}
+  - id: unstable_elements_stems_1_to_7
+    atlas: classical_unstable
+    title: Generators of the unstable groups in stems 1 to 7, at the prime 2
+    base: {id: two_primary}
+    status: proved
+    statement: >-
+      Generators of the 2-primary part of $\pi_{n+k}(S^n)$ for $1\leq k\leq7$ and $2\leq n\leq k+2$, with Toda's names; from $n=k+2$ on suspension is an isomorphism. For each: its order, the element
+      it suspends to, and its Hopf invariant where Toda states it, up to sign. An index is the sphere: $\eta_n$ lies in $\pi_{n+1}(S^n)$. $E$ is the suspension and $\alpha\beta$ the composite. Groups that are not listed
+      are zero.
+    citations:
+      - {ref: Toda1962, locator: 'Propositions 5.1, 5.3, 5.6, 5.8, 5.9, 5.11 and 5.15 (pp. 39–50)', role: original, note: 'generators and orders'}
+      - {ref: Toda1962, locator: '(5.3), (5.5), (5.7)–(5.9), Lemmas 5.4, 5.7, 5.13 and 5.14 (pp. 40–49)', role: original, note: 'suspensions and Hopf invariants'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'pp. 39–46 and 48–50 read on page images. The suspensions fit the exact sequence of E, H and Δ on every sphere in this range, and the orders the values of the atlas (tests/test_unstable_elements.py)'}
+    added: '2026-12-23'
+    elements:
+      - {name: '\eta_2', target: {n: 2}, source: {i: 3}, order: infinite, basis: true, suspends_to: '\eta_3', hopf_invariant: '\iota_3', note: 'the Hopf map $S^3\to S^2$'}
+      - {name: '\eta_3', target: {n: 3}, source: {i: 4}, order: 2, basis: true}
+      - {name: '\eta_2^2', target: {n: 2}, source: {i: 4}, order: 2, basis: true, suspends_to: '\eta_3^2'}
+      - {name: '\eta_3^2', target: {n: 3}, source: {i: 5}, order: 2, basis: true, suspends_to: '\eta_4^2'}
+      - {name: '\eta_4^2', target: {n: 4}, source: {i: 6}, order: 2, basis: true}
+      - {name: '\eta_2^3', target: {n: 2}, source: {i: 5}, order: 2, basis: true, suspends_to: '2\nu''', note: '$2\nu''=\eta_3^3$ (5.3)'}
+      - {name: '\nu''', target: {n: 3}, source: {i: 6}, order: 4, basis: true, suspends_to: 'E\nu''', hopf_invariant: '\eta_5', note: 'in the Toda bracket $\{\eta_3,2\iota_4,\eta_4\}$'}
+      - {name: '\nu_4', target: {n: 4}, source: {i: 7}, order: infinite, basis: true, suspends_to: '\nu_5', hopf_invariant: '\iota_7', note: 'the Hopf map $S^7\to S^4$, up to a choice (Lemma 5.4)'}
+      - {name: 'E\nu''', target: {n: 4}, source: {i: 7}, order: 4, basis: true, suspends_to: '2\nu_5'}
+      - {name: '\nu_5', target: {n: 5}, source: {i: 8}, order: 8, basis: true}
+      - {name: '\eta_2\nu''', target: {n: 2}, source: {i: 6}, order: 4, basis: true, suspends_to: '0'}
+      - {name: '\nu''\eta_6', target: {n: 3}, source: {i: 7}, order: 2, basis: true, suspends_to: 'E\nu''\eta_7', hopf_invariant: '\eta_5^2'}
+      - {name: '\nu_4\eta_7', target: {n: 4}, source: {i: 8}, order: 2, basis: true, suspends_to: '\nu_5\eta_8'}
+      - {name: 'E\nu''\eta_7', target: {n: 4}, source: {i: 8}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\nu_5\eta_8', target: {n: 5}, source: {i: 9}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\eta_2\nu''\eta_6', target: {n: 2}, source: {i: 7}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\nu''\eta_6^2', target: {n: 3}, source: {i: 8}, order: 2, basis: true, suspends_to: 'E\nu''\eta_7^2', hopf_invariant: '4\nu_5'}
+      - {name: '\nu_4\eta_7^2', target: {n: 4}, source: {i: 9}, order: 2, basis: true, suspends_to: '\nu_5\eta_8^2'}
+      - {name: 'E\nu''\eta_7^2', target: {n: 4}, source: {i: 9}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\nu_5\eta_8^2', target: {n: 5}, source: {i: 10}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\Delta(\iota_{13})', target: {n: 6}, source: {i: 11}, order: infinite, basis: true, suspends_to: '0', hopf_invariant: '2\iota_{11}', note: 'the Whitehead product $[\iota_6,\iota_6]$, up to sign'}
+      - {name: '\eta_2\nu''\eta_6^2', target: {n: 2}, source: {i: 8}, order: 2, basis: true, suspends_to: '0'}
+      - {name: '\nu_4^2', target: {n: 4}, source: {i: 10}, order: 8, basis: true, suspends_to: '\nu_5^2'}
+      - {name: '\nu_5^2', target: {n: 5}, source: {i: 11}, order: 2, basis: true, suspends_to: '\nu_6^2'}
+      - {name: '\nu_6^2', target: {n: 6}, source: {i: 12}, order: 2, basis: true, suspends_to: '\nu_7^2'}
+      - {name: '\nu_7^2', target: {n: 7}, source: {i: 13}, order: 2, basis: true, suspends_to: '\nu_8^2'}
+      - {name: '\nu_8^2', target: {n: 8}, source: {i: 14}, order: 2, basis: true}
+      - {name: '\sigma''''''', target: {n: 5}, source: {i: 12}, order: 2, basis: true, suspends_to: '2\sigma''''', hopf_invariant: '4\nu_9', note: 'the Toda bracket $\{\nu_5,8\iota_8,\nu_8\}$ (Lemma 5.13)'}
+      - {name: '\sigma''''', target: {n: 6}, source: {i: 13}, order: 4, basis: true, suspends_to: '2\sigma''', hopf_invariant: '\eta_{11}^2'}
+      - {name: '\sigma''', target: {n: 7}, source: {i: 14}, order: 8, basis: true, suspends_to: 'E\sigma''', hopf_invariant: '\eta_{13}'}
+      - {name: '\sigma_8', target: {n: 8}, source: {i: 15}, order: infinite, basis: true, suspends_to: '\sigma_9', hopf_invariant: '\iota_{15}', note: 'the Hopf map $S^{15}\to S^8$, up to a choice (Lemma 5.14)'}
+      - {name: 'E\sigma''', target: {n: 8}, source: {i: 15}, order: 8, basis: true, suspends_to: '2\sigma_9'}
+      - {name: '\sigma_9', target: {n: 9}, source: {i: 16}, order: 16, basis: true}
 relations:
   - id: stable_product_eta_times_eta_2
     atlas: classical_stable
