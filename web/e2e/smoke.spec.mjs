@@ -793,8 +793,18 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   await expect(panel).toBeVisible();
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute(
     "aria-label",
-    /^S\^\(3,2\), \d+ cells with a value(, \d+ more known in part)?$/,
+    /^S\^\(3,2\), \d+ cells with a value(, \d+ more known in part)?(, \d+ only rationally)?(, \d+ open)?$/,
   );
+  // nothing of the grid is drawn over the panel (its column numbers were, until 2026-12-23)
+  const covered = await panel.locator("a").evaluateAll(
+    (links) =>
+      links
+        .map((a) => [a, a.getBoundingClientRect()])
+        .filter(([, r]) => r.top >= 0 && r.bottom <= innerHeight)
+        .filter(([, r]) => document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(".gridwrap"))
+        .length,
+  );
+  expect(covered).toBe(0);
   // the panel is not clipped: it fits in the window
   const box = await panel.boundingBox();
   expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
@@ -868,6 +878,15 @@ test(
     // the whole grid: zoomed out, the cells are marks
     await page.getByRole("button", { name: "Show the whole grid" }).click();
     await expect(map).toHaveClass(/\bfar\b/);
+    // a key says what the marks mean; a group known at one prime only is not marked like a whole one
+    await expect(page.locator(".map-key")).toContainText("only a part of the group");
+    const ground = (selector) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((n) => getComputedStyle(n).backgroundImage);
+    expect(await ground("#grid .cell.partial")).toContain("gradient");
+    expect(await ground('#grid .cell[data-status="proved"]:not(.partial, .gap, .lean)')).toBe("none");
     // Ctrl + wheel zooms in about the pointer
     await page.mouse.move(b.x + 200, b.y + 120);
     await page.keyboard.down("Control");
@@ -891,7 +910,9 @@ test(
     if (cell.x + cell.width > drawer.x + 1) expect(cell.x).toBeLessThan(box.x + 80);
     expect(cell.x).toBeLessThan(drawer.x);
     await expect(page.locator(".map-rows span.selected")).toHaveText("27");
-    // the open drawer lies above the map's buttons where they meet (the buttons covered it until 2026-12-11)
+    // the map's buttons stand under it and cover no cell; the open drawer lies above them where they meet
+    const tools = await page.locator(".map-tools").boundingBox();
+    expect(tools.y).toBeGreaterThanOrEqual(box.y + box.height);
     await map.scrollIntoViewIfNeeded();
     const under = await page.evaluate(() => {
       const d = document.querySelector("#drawer").getBoundingClientRect();
@@ -905,7 +926,6 @@ test(
         })
         .filter((v) => v !== null);
     });
-    expect(under.length).toBeGreaterThan(0);
     expect(under).toEqual(under.map(() => "drawer"));
     expect(w.errors).toEqual([]);
   },
@@ -2646,6 +2666,37 @@ test("a copied formula pastes as TeX, without the vote buttons; the drawer leads
   expect(w.errors).toEqual([]);
 });
 
+test("an address of a cell the table does not have says so; a click clears it", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/#cell=999_1");
+  await expect(page.locator(".no-cell")).toContainText("There is no cell “999_1” in this table. It covers");
+  await page.locator('#grid button.cell[aria-label^="i = 4, n = 3:"]').click();
+  await expect(page.locator(".no-cell")).toHaveCount(0);
+  await page.goto("/classical-stable/#cell=_.3");
+  await expect(page.locator("#drawer")).toBeVisible();
+  await expect(page.locator(".no-cell")).toHaveCount(0);
+  expect(w.errors).toEqual([]);
+});
+
+test("the counts of the classical unstable atlas agree on the home page and on its own (SPEC §13.43)", async ({
+  page,
+}) => {
+  const num = (re, s) => Number((re.exec(s)?.[1] ?? "0").replace(/,/g, ""));
+  await page.goto("/");
+  const card = await page
+    .locator('.card:has(h3 a[href="/classical-unstable/"]) .legend', { hasText: "cells with a value" })
+    .textContent();
+  await page.goto("/classical-unstable/");
+  const answer = await page.locator(".answer").first().textContent();
+  const box = await page.locator("[data-complete] span:not([hidden])").textContent();
+  expect(num(/([\d,]+) cells with a value/, card)).toBe(num(/: ([\d,]+) groups have a value/, answer));
+  expect(num(/([\d,]+) only rationally/, card)).toBe(num(/([\d,]+) known only rationally/, answer));
+  expect(num(/([\d,]+) open/, card)).toBe(num(/([\d,]+) are open/, answer));
+  const part = num(/([\d,]+) more known in part/, card);
+  expect(part).toBe(num(/([\d,]+) more are known only in part/, answer));
+  expect(part).toBe(num(/(\d+) with only a part/, box));
+});
+
 test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   const description = () => page.locator('meta[name="description"]').getAttribute("content");
   // a proved theorem about an open group is not announced as "Open: …"
@@ -2699,7 +2750,10 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(w.errors).toEqual([]);
 });
 
-test("the cofibre of τ: every differential of the chart is in the table, and a class leads to the page over ℂ", async ({ page, baseURL }) => {
+test("the cofibre of τ: every differential of the chart is in the table, and a class leads to the page over ℂ", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/mod-tau/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
@@ -2728,8 +2782,13 @@ test("the cofibre of τ: every differential of the chart is in the table, and a 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
     // every link to a line, on the same page or the one for the sphere, has its target
     const ids = await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id));
-    const links = await page.locator('main a[href^="#"], main svg a').evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
-    expect(links.filter((x) => !ids.includes(x)), path).toEqual([]);
+    const links = await page
+      .locator('main a[href^="#"], main svg a')
+      .evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
+    expect(
+      links.filter((x) => !ids.includes(x)),
+      path,
+    ).toEqual([]);
   }
   expect(w.errors).toEqual([]);
 });
@@ -2769,7 +2828,10 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   expect(w.errors).toEqual([]);
 });
 
-test("the first unknown stable stem: the question as heading, the answers, and links to it", async ({ page, baseURL }) => {
+test("the first unknown stable stem: the question as heading, the answers, and links to it", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/first-unknown-stable-stem/");
   await expect(page.locator("h1")).toHaveText("What is the first unknown stable stem?");

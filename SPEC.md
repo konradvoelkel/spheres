@@ -2206,6 +2206,9 @@ motivic cohomology). A third localization kind marks them.
 - **Does not block.** A rationalized value does not count as "a value there" for the rules that fill only empty cells:
   transport along an isomorphism, ℓ-completion along a map, and direct-sum rules fill a cell whose only value is
   rationalized (`_rational` in `scripts/atlas/model.py`).
+- **Nor does any other part of a group**, since 2026-12-23: along an isomorphism without localization the whole group is
+  carried also into a cell that has only a localized value (`_gives_more`). $\pi_{50}(S^{26})$ showed only the 2-primary part
+  of a table, although it is stable and $\pi_{24}^s$ is known. The localized value stays in the drawer.
 
 ### 13.21 A completed base filled from the integral one (Konrad, 2026-12-06)
 
@@ -2437,7 +2440,8 @@ the map of assess (`web/karte.js` there), in `web/assets/gridmap.js`:
   position; zoomed out they thin to every n-th label; the selected row and column are marked in them.
 - **Zoomed out** (below half size) the cells are marks coloured by status (proved in Lean, proved, announced, conditional,
   conjecture, open; vanishing rules grey; hatched empty), so the shape of an atlas shows: the stable range, the
-  zeros, the open cells.
+  zeros, the open cells. Since 2026-12-23 a group known only in part (one prime, or a summand missing) is striped, not coloured like a
+  whole one, and a key under the map names the marks it has. The buttons stand under the map; inside it they covered cells.
 - **Where it starts.** Zoom 1 at the bottom left, the smallest spheres and stems (rows run top-down from the
   largest). A linked cell (`#cell=`, `#sel=`) and a cell opened by click come into view left of the drawer, which
   lies over the map's right part; a cell wider than that room starts right of the row numbers. A cell reached with
@@ -2848,8 +2852,10 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
   The badge says "the atlas's conclusion" instead of "proved in the literature", and so do the drawer, the cell's label,
   the group pages, the item's answer line and its description. A routine step from a stated result (an index
   translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
-- **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value, a value with
-  an unknown part and a bound count as "known in part", beside it.
+- **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value and a value with
+  an unknown part count as "known in part", beside it. Since 2026-12-23 an open group counts as open, also with a bound, and a group
+  known only rationally as that: "1,425 more known in part" on the home page was every cell without a whole value. The cards, the
+  sentence above a grid and "About these values" give counts that add up to each other (`valueCounts`, `completeness`; Playwright).
 - **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
 - **A table's description** does not say that it is laid out as in its source.
 
@@ -2893,6 +2899,12 @@ literature. It is weaker than a value from a preprint and better than none; an e
 in the end. Such a value is never `citation_checked`: that level says that a cited statement was read. No value of this kind exists yet. The mark
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
+
+### 13.48 The atlas says "we" (Konrad, 2026-12-23)
+
+Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site. The
+sentences a contributor ticks in the form ("I agree …") keep theirs: there the reader speaks. Applied to the home page and `/about/`; other
+prose follows when it is touched. "The atlas's conclusion" as the name of a mark (§13.43) stays.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

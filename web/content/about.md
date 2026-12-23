@@ -4,7 +4,7 @@
 
 The Atlas of Spheres is a reference for the homotopy groups of spheres. It started with the classical groups $\pi_i(S^n)$ and now also covers their versions in motivic homotopy theory (over many base fields and rings, unstable and stable), in $C_2$-equivariant homotopy theory and in étale homotopy theory, together with the homotopy groups of the Lie groups SU(n), SO(n), Sp(n) and the exceptional groups. Each theory has its own table, called an atlas here, with its own values and sources.
 
-I built it with Claude. Claude went through {{lit_considered}} research papers, sorted them by title and abstract, and read {{lit_read}} of them in full, writing down each value with the paper and the theorem it comes from (counts as of {{lit_date}}). The atlases cite {{refs}} works; the [references page](/refs/) lists them. Every entry says whether its citation has been checked against the paper.
+We, Konrad Völkel and Claude, an AI model by Anthropic, built it together. Claude went through {{lit_considered}} research papers, sorted them by title and abstract, and read {{lit_read}} of them in full, writing down each value with the paper and the theorem it comes from (counts as of {{lit_date}}). The atlases cite {{refs}} works; the [references page](/refs/) lists them. Every entry says whether its citation has been checked against the paper.
 
 ## Why all of them together
 

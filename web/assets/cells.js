@@ -66,6 +66,8 @@ export function cellButton(view, c, v, s) {
   // that it is not read as the group (UX review 2026-12-06)
   const partial = s.coef === "Z" && !!v.lz;
   if (partial) btn.classList.add("partial");
+  // zoomed out, a value with an unknown part is not marked like a whole group (12-grid-map.css)
+  if (v.st !== "open_unknown" && v.pl.includes("?")) btn.classList.add("gap");
   if (v.vf === "unverified") btn.classList.add("unverified");
   const tc = techClass(v, s);
   if (tc) btn.classList.add(tc);

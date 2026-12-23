@@ -22,6 +22,14 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Corrected in the notes: over $\mathbb{Q}$ the group $\pi_{-1,-2}(\mathbb{1})$ is torsion (the note on motivic Serre finiteness said that no such group over a number field is);
   the first of Mahowald's elements $\eta_j$ can be taken in the image of J, only the later ones cannot; the complex e-invariant detects 12 in stem 3, not 24. Two notes that
   gave the fixed points of $\eta$ different signs now say that the sign is a choice of orientation. Three notes no longer call something open or missing that the atlas has.
+- The counts say what is known: the home page called all 1,425 classical unstable cells without a whole value "known in part", open groups included. Groups known
+  in part, known only rationally and open are now counted apart, with the same numbers on the home page and above the grid. Zoomed out, a group known at one prime only
+  no longer looks like a whole one, and a key names the marks.
+- $\pi_{50}(S^{26})\cong(\mathbb{Z}/2)^2$ is given as the whole group, from the stable stem 24, no longer only its 2-primary part. A value known only after localization
+  kept the whole group out of the cell; the same repair gives whole groups in some fifty motivic cells over $\mathbb{C}$ and $\mathbb{R}$, for example
+  $\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4$ in $\pi_{7,4}$ over $\mathbb{R}$.
+- The grid's buttons stand under it and cover no cell, the sphere picker lies above the grid's column numbers, and an address of a cell that does not exist says so.
+- The atlas speaks of itself as "we", like a research paper (`SPEC.md` §13.48).
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), its bound for stem 126 (now $2^{10}$ from the dataset of Lin, Wang

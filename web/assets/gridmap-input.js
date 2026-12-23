@@ -20,7 +20,7 @@ export function listenToPointers(map) {
 
   wrap.addEventListener("pointerdown", (e) => {
     moved = false; // a click after a drag that ended elsewhere must not be swallowed
-    if (e.button !== 0 || e.target.closest(".map-tools")) return;
+    if (e.button !== 0) return;
     map.stop();
     box = wrap.getBoundingClientRect();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -64,7 +64,7 @@ export function listenToPointers(map) {
   wrap.addEventListener(
     "click",
     (e) => {
-      if (!moved || e.target.closest(".map-tools")) return;
+      if (!moved) return;
       e.preventDefault();
       e.stopPropagation();
       moved = false;
