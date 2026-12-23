@@ -26,7 +26,8 @@ are in the gitignored `CLAUDE.local.md`.
 | `lean/README.md` | The Lean files, what is generated and what is written by hand. A new hand-written file gets a line there (a test checks it). |
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 
-Open notes in `research/` (each says at its top what is decided): `lane-handovers.md` (2026-12-21: what the archived Lean lanes left
+Open notes in `research/` (each says at its top what is decided): `fast-ci.md` (2026-12-23: where the time of CI and the hook goes, the options and a plan to about 2 minutes for pushes without Lean; proposed, nothing migrated),
+`lane-handovers.md` (2026-12-21: what the archived Lean lanes left
 open, copied from their local notes), `cloud-work-packages.md` (proposed 2026-12-21: fifteen briefs for cloud
 sessions, without Konrad's machine or library; what stays local and why), `interim-plan.md` (proposed 2026-12-21: until Tau Ceti's ∞-categorical and motivic roadmaps land, statements, rebase readiness and the work outside Lean; what pauses; the questions for Konrad), `lean-next-steps.md` (the plan of the Lean track after v0.5.0; clean-up, the
 first C₂ proofs and the Freudenthal spike are done), `lean-track-plan.md` (the plan from here in work packages and lanes for several sessions, proposed;
