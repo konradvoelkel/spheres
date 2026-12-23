@@ -89,11 +89,13 @@ class Sphere:
         self.p = cache(self._p)
         self.tau = cache(self._tau)
         self.targets = cache(self._targets)
+        self.proved = cache(self._proved)
 
     def know(self, out: dict[Elt, Verdict], max_stem: int) -> None:
         """Use these verdicts for what hits what in the sphere."""
         self.hidden = ct.HiddenTau(self.rules, out, max_stem)
         self.targets.cache_clear()
+        self.proved.cache_clear()
 
     def basis(self, deg: Trideg) -> list[Elt]:
         self.hidden.complete(deg)
@@ -144,7 +146,8 @@ class Sphere:
     def _targets(self, deg: Trideg, page: int) -> Space:
         """A space that contains every target at `deg` of a differential shorter than `page`.
 
-        It is the whole group if a source is not decided far enough.
+        It is the whole group if a source is not decided far enough. So it can show that a value is not zero on E_page, never
+        that it is zero: that needs `proved`.
         """
         whole = span(1 << b for b in range(len(self.basis(deg))))
         if not len(whole):
@@ -164,6 +167,19 @@ class Sphere:
                 shorter += 0 < got[0] < r
             if shorter > 1:
                 return whole  # a sum of two of them may live longer than both
+        return span(out)
+
+    def _proved(self, deg: Trideg, page: int) -> Space:
+        """Classes at `deg` that are zero on E_page, because a known shorter differential hits them."""
+        out = []
+        for r in range(2, page):
+            src = (deg[0] + 1, deg[1] - r, deg[2])
+            if src[1] < 0 or not self.ext.nonzero(src):
+                continue
+            for e in self.basis(src):
+                got = self.hidden.before(e, r + 1)
+                if got is not None and got[0] == r:
+                    out.append(got[1])
         return span(out)
 
 
@@ -376,8 +392,11 @@ class Complex:
                 to = (deg[0] - 1, deg[1] + r, deg[2])
                 here = (up[0] - 1, up[1] + r, up[2])
                 got = self.values(value if r == last else 0, here, r)
-                hit = elements(self.s.targets(to, r).rows.values())
-                got = {x ^ t for x in got for t in hit}
+                if got and all(x in self.s.proved(to, r) for x in got):
+                    got = {0}
+                else:
+                    hit = elements(self.s.targets(to, r).rows.values())
+                    got = {x ^ t for x in got for t in hit}
                 out[r] = out[r] & got if r in out else got
                 if not out[r]:
                     break  # e does not live to this page
@@ -388,7 +407,7 @@ class Complex:
         for r in sorted(out):
             if not out[r]:
                 return None
-            shorter = self.s.targets((deg[0] - 1, deg[1] + r, deg[2]), r)
+            shorter = self.s.proved((deg[0] - 1, deg[1] + r, deg[2]), r)
             if any(v not in shorter for v in out[r]):
                 break  # e may die here, so an empty later page excludes nothing
         return out
@@ -458,11 +477,11 @@ class RuleM:
                     # a shorter one is possible; in any case none is longer
                     left.append(r)
                     break
-                if len(rest) > 1:
+                if len(rest) > 1 or len(hit) > len(self.sphere.proved(to, r)):
                     return Verdict("dies", "M", f"d_{r}(x) is not zero")
                 name = ct.describe(ext, to, rest.pop())
                 return Verdict("dies", "M", f"d_{r}(x) = {name}")
-            if rest != {0}:
+            if any(v not in self.sphere.proved(to, r) for v in values[r]):
                 left.append(r)
         if not left:
             return Verdict(
