@@ -58,7 +58,7 @@ from atlas.kinds import (
     shown_indices,
     transform,
 )
-from atlas.loader import load_rt, to_plain
+from atlas.loader import load_plain
 from atlas.model import Atlas, levels_of
 from validate_atlas import validate
 
@@ -955,7 +955,10 @@ def fit_windows(
     another (the weight-zero stems `pi^s_k` of the motivic window into the classical one) is gone
     once the first window ends where it will. So the atlas is expanded with those ends and every end
     moves back to the first open column there, until none moves (ends only move back, so
-    this stops): the columns a window gains are full in the bundle that is shipped."""
+    this stops): the columns a window gains are full in the bundle that is shipped.
+
+    That is three expansions, 11 s each. A window that ends in the data where it ends on the site costs one: when the
+    build says that a window was widened, write the new end into the atlas's `display`."""
     axis = {
         a["id"]: FIT_AXIS[a["kind"]]
         for a in plain["atlases"]
@@ -1065,7 +1068,7 @@ def compiled(
     with ProcessPoolExecutor(2) as pool:
         bad = pool.submit(bad_findings, args.atlas, args.schema, args.strict)
         try:
-            plain = to_plain(load_rt(args.atlas))
+            plain = load_plain(args.atlas)
             audit = site_audit(plain, args.lean_dir, audit)
             rep = lean_report.report(
                 domain.build(plain), plain, args.lean_dir, audit
@@ -1118,7 +1121,8 @@ def main(argv: list[str] | None = None) -> int:
     bundle, plain, grown, rep, goals, used = made
     for aid, (old, new) in grown.items():
         print(
-            f"build_browser_data: {aid}: window widened to {new} (column {old} was full)"
+            f"build_browser_data: {aid}: window widened to {new} (column {old} was full); "
+            "with this end in `display` in the data the build is faster"
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(

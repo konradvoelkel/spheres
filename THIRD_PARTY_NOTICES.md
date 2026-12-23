@@ -73,6 +73,7 @@ authors, DOI and licence.
 | `pygments` | 2.21.0 | BSD-2-Clause |
 | `pytest` | 9.2.0 | MIT |
 | `pytest-xdist` | 3.8.0 | MIT |
+| `pyyaml` | 6.0.5 | MIT License |
 | `referencing` | 0.37.0 | MIT |
 | `rpds-py` | 2026.9.1 | MIT |
 | `ruamel-yaml` | 0.19.1 | MIT License |

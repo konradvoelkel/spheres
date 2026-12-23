@@ -128,12 +128,16 @@ def test_completion_values(
     assert etale(resolved, n, i)["plain"] == value
 
 
-def test_every_etale_cell_in_the_window_has_a_value(
+def test_every_etale_cell_before_the_last_column_has_a_value(
     resolved: tuple[Atlas, Table],
 ) -> None:
+    """But for the last column, which is open by design: the window ends at the first column with an open cell."""
     A, _ = resolved
-    for t, s in A.window("etale"):
-        etale(resolved, t["n"], s["i"])
+    cells = list(A.window("etale"))
+    last = max(s["i"] - t["n"] for t, s in cells)
+    for t, s in cells:
+        if s["i"] - t["n"] < last:
+            etale(resolved, t["n"], s["i"])
 
 
 def test_completion_never_goes_backwards(

@@ -18,7 +18,7 @@ from typing import Any, Literal
 
 import lit
 import pytest
-from conftest import small_repo
+from conftest import real_bundle, small_repo
 from literature import arxiv
 from literature.backup import BACKUP_NAME, cmd_backup
 from literature.campaign import Campaign, now
@@ -535,8 +535,12 @@ def test_state_files_are_sorted_jsonl(camp: Campaign) -> None:
 
 
 def test_cell_shows_values_from_families(
-    camp: Campaign, capsys: pytest.CaptureFixture[str]
+    camp: Campaign,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    # not the bundle in build/, which the site's build may be writing now
+    monkeypatch.setattr(lit, "load_bundle", real_bundle)
     assert (
         lit.cmd_cell(
             camp,
