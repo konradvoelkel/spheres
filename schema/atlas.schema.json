@@ -3334,7 +3334,7 @@
               "suspends_to": {
                 "type": "string",
                 "minLength": 1,
-                "description": "classical_unstable: the suspension of this element, '0', an element of the atlas, or an integer times one (E100, E101)."
+                "description": "classical_unstable: the suspension of this element, '0', or an element of the atlas, an integer times one, or a sum of these (E100, E101)."
               },
               "hopf_invariant": {
                 "type": "string",

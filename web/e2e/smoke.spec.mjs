@@ -3143,11 +3143,11 @@ test("the page of a stable stem to 29 names its generators and products (SPEC §
 
 test("the page of a sphere names Toda's generators at 2, and so does the drawer (SPEC §13.53)", async ({ page }) => {
   await page.goto("/classical-unstable/s/7/");
-  const row = page.locator("table.elements tbody tr").last();
+  const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });
   await expect(row.locator("td").nth(1)).toHaveText("8"); // sigma' has order 8
   await row.locator('a[href*="/stem/7/"]').click();
   await expect(page.locator("#generators")).toBeVisible();
-  await page.goto("/classical-unstable/s/12/"); // stable in this range: nothing of its own
+  await page.goto("/classical-unstable/s/16/"); // stable in this range: nothing of its own
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-unstable/#cell=7_14");
   await expect(page.getByText("at the prime 2:")).toBeVisible();

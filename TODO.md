@@ -244,7 +244,7 @@ the atlas, not an item here.
   2-primary summands outside the image of J and the $\mu$ family from stem 30 on ($\mathbb{Z}/8$ in 44; $\mathbb{Z}/4$ in 34,
   38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
   stems 31–80 have their note since 2026-12-08.
-- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 2 in stems 8 to 19 (Toda, Chapters VI to XII; check them by the exact sequence as in `tests/test_unstable_elements.py`) and at
+- [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 2 in stems 14 to 19 (Toda, Chapters X to XII; check them by the exact sequence as in `tests/test_unstable_elements.py`) and at
   odd primes; the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).

@@ -304,3 +304,11 @@ main.sided.text > :is(p, ul, ol, dl, blockquote, details) {
 table.open-cells tr:target > td {
   background: color-mix(in oklab, var(--brand) 12%, transparent);
 }
+
+/* generators: a stem of two digits stays on one line, and the underline of a link does not turn + into ± */
+table.elements td:first-child {
+  white-space: nowrap;
+}
+table.elements a:has(.katex) {
+  text-underline-offset: 0.4em;
+}

@@ -5079,3 +5079,13 @@ Not entered: Toda 1966 and 1968.
 - What it rests on: all differentials of the stable Adams spectral sequences of $S$ and $S/2$ to stem 80, assumed after Isaksen–Wang–Xu and Lin–Wang–Xu. The proofs are by computer; they were **not** checked, and the program was not rerun.
 - Compared: no conflict with 574 groups of the atlas (498 orders equal, 59 inside the range, 17 with a $\mathbb{Z}$, where the source gives none).
 - $\pi_{52}(S^2)$: the source has the range $2^5$ to $2^6$, but $2^6$ exactly for the isomorphic $\pi_{52}(S^3)$. Entered as printed, with a note.
+
+## Log, 2026-12-23 (Claude, the unstable generators in stems 8 to 13; SPEC §13.53)
+
+- Toda 1962, page images of pp. 51–81 (Chapters VI and VII): Theorems 7.1, 7.2, 7.3, 7.4, 7.6, 7.7; Lemmas 6.1 to 6.7 and 7.5; (6.1), (6.2), (7.1) to (7.30).
+- Suspensions that no single formula states, taken from two: $E(\nu_8\sigma_{11})=2\sigma_9\nu_{16}$ up to an odd factor, from $E\Delta=0$ and (7.19); $E(\nu_4^2\sigma_{10})=0$, from $\Delta(\sigma_9\nu_{16})$ (p. 76) and
+  $E^2\pi_{16}(S^3)=0$ at 2 (p. 77).
+- $E(\eta_2\varepsilon')=0$ is our argument; (7.11) leaves $0$ and $\eta_3^2\mu_5=2\mu'$. $E(\eta_2\varepsilon')=\eta_3\circ E\varepsilon'$ and $E\varepsilon'\in\pm\{E\nu',2\nu_7,\nu_{10}\}$, so by Proposition 1.4 it lies in
+  $\{\eta_3,E\nu',2\nu_7\}\circ\nu_{11}$, which consists of multiples of $\varepsilon_3\nu_{11}$ as $\pi_{11}(S^3)$ is $\{\varepsilon_3\}$ at 2. $\varepsilon_3\nu_{11}$ and $2\mu'$ are independent (Theorem 7.4).
+- Misprints: Theorem 7.7 (p. 75) has $\nu_4^2\circ\sigma_8$ for $\nu_4^2\circ\sigma_{10}$ (entry `toda_1962_theorem_7_7_index`). In the proofs, without effect: p. 63 has $E\sigma'\circ\eta_{14}$ and $E\sigma'\circ\eta_{14}^2$ for $\eta_{15}$, and
+  p. 71 has $\bar\nu_8\circ\nu_{15}$ for $\bar\nu_8\circ\nu_{16}$; Theorems 7.1, 7.2 and 7.4 have the right indices.
