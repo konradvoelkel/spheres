@@ -2109,7 +2109,7 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   `kind` to `system` and `status`.
 - **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
-  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`); an item's Lean section links the efforts about it.
+  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`, since 2026-12-23 in tables by task, each under its main one: `TASKS` in `web/site/efforts.mjs`); an item's Lean section links the efforts about it.
 - **Since 2026-12-16** every notion of a statement is a definition, and the site does not speak of placeholders any more (Konrad);
   `web/build.mjs` refuses to build when `lean.json` lists one. The generator and the audit still know the concept (§5.6).
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an

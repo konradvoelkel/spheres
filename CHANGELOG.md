@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/tools/others/`](https://spheres.konradvoelkel.com/tools/others/) orders the programs of others by task, in place of one table of 22 rows. Outdated statements on it and on `/tools/`
+  are corrected: what the fork of `sseq` and `algnov` now contain, and the run to 231. `/data/tools.json` and `/data/tools/others.json` list only the programs;
+  the formalizations, which were in them too, are in `/atlas.json`.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points

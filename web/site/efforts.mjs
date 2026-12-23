@@ -59,9 +59,9 @@ const aboutHtml = (ef) =>
       `${RESTS_ON[ef.id].map(itemLink).join(", ")}`
     : "");
 export const effortsChecked = (efs) =>
-  '<p class="legend">Each row was checked against its sources on the date given there (' +
+  '<p class="legend">Each row was checked against its sources on one of these days: ' +
   [...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ") +
-  "); what happened since may be missing. Corrections are welcome.</p>";
+  '. What happened since may be missing. <a href="/contribute/">Corrections</a> are welcome.</p>';
 export const effortTable = (efs, tool = false, checked = true) =>
   !efs.length
     ? "<p>None recorded yet.</p>"
@@ -72,8 +72,9 @@ export const effortTable = (efs, tool = false, checked = true) =>
       efs
         .map(
           (ef) =>
-            `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">` +
-            `${esc(EFFORT_STATUS[ef.status])}</span>` +
+            `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br>` +
+            // nearly every tool is "available": only the exceptions get a badge
+            (tool && ef.status === "available" ? "" : `<span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>`) +
             (ef.unconfirmed
               ? ' <span class="badge" title="Some of this record could not be confirmed from its sources; see ' +
                 'the note.">partly unconfirmed</span>'
@@ -116,7 +117,41 @@ const HOTT_SYSTEMS = ["cubical_agda", "agda_unimath", "agda_hott", "coq_hott", "
 export const IN_HOTT = OTHER_SYSTEMS.filter((ef) => HOTT_SYSTEMS.includes(ef.system));
 export const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].includes(ef.system));
 export const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
-export const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+// The tools by task (Konrad, 2026-12-23), each under its main one. A tool named in no group falls under "Other", so no record can be lost.
+const TASKS = [
+  ["ext", "Compute Ext over the Steenrod algebra", ["sseq_ext_rs", "bruner_ext", "nassau_steenrod_tcl", "nassau_yacop", "min_res_wu"]],
+  [
+    "motivic",
+    "Compute Ext in motivic and equivariant homotopy theory",
+    ["wang_minimal_resolution", "massprog", "ma_borel_c2_adams"],
+  ],
+  ["stable", "Find differentials and stable homotopy groups", ["lin_sseqcpp", "kochman_bp_ahss"]],
+  [
+    "unstable",
+    "Compute unstable homotopy groups",
+    [
+      "adams_ehp",
+      "strickland_toda_mathematica",
+      "kenzo",
+      "ehp_proof_tracer",
+      "behrens_lambdacalc",
+      "cubical_agda_brunerie_computation",
+    ],
+  ],
+  ["tables", "Look up finished tables and charts", ["iwx_zenodo_charts", "bruner_rognes_tmf"]],
+  [
+    "algebra",
+    "Calculate with the Steenrod algebra, its modules and cohomology",
+    ["sage_steenrod", "emcm_lean_program", "gap_hap"],
+  ],
+  ["draw", "Draw charts", ["chatham_spectralsequences_latex"]],
+];
+const ALL_TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+export const TOOL_GROUPS = [
+  ...TASKS.map(([id, title, ids]) => ({ id, title, tools: ids.map((x) => ALL_TOOLS.find((ef) => ef.id === x)).filter(Boolean) })),
+  { id: "other", title: "Other", tools: ALL_TOOLS.filter((ef) => !TASKS.some(([, , ids]) => ids.includes(ef.id))) },
+].filter((g) => g.tools.length);
+export const TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
 export const hasDiff = TARGETS.some((t) => t.difficulty);
 // A target on one cell of a table names it in its note ("The cell n1_i1 of the table."): its statement is that cell's,
