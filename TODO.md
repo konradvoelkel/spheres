@@ -17,6 +17,10 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
+- [ ] Preview images with the drawings (Konrad, 2026-12-23, for later): `web/og.mjs` draws a section's card with the area's drawing at full
+  strength behind its name, for the ten areas of `web/lib/backdrops.mjs` and for Maps, whose drawing is still to be moved there; `/ext/` has no
+  card of its own yet. The atlases keep their grids as cards. `--check` then has to notice a changed drawing too, and References and Ext change
+  with the data: draw those from a fixed excerpt, or accept a redraw. Plan: `research/visual-identity.md` §3.
 - [ ] The grid map (SPEC §13.28), what is left: draw only the cells in view; the current view in the address. The
   static HTML table of the default view (in the atlas page since M10's page size, each value also as plain text)
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
