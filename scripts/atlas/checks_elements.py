@@ -5,6 +5,7 @@ an element table adds no value to a cell."""
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from collections.abc import Generator
 from functools import cache
@@ -36,6 +37,7 @@ EXT_KINDS = ("classical_stable", "motivic_stable")
 # How many degrees a relation adds beyond the sum of its terms: a Toda bracket <a, b, c> lies one stem above.
 SHIFT = {"product": 0, "hidden_extension": 0, "toda_bracket": 1}
 ZERO = "0"
+TERMS = re.compile(r"\+(?![^()]*\))")
 # Multiplication by 2 in a hidden extension: degree 0, detected by h0 in filtration 1.
 TWO = "2"
 
@@ -168,11 +170,12 @@ def _index(A: Atlas, d: dict[str, Any]) -> Generator[Finding, None, Index]:
 
 
 def combination(text: str, names: dict[str, Any]) -> list[tuple[int, str]]:
-    """'2\\\\nu_5' as [(2, '\\\\nu_5')], a sum as its terms, '0' as []; a text that is itself a name counts once."""
+    """'2\\\\nu_5' as [(2, '\\\\nu_5')], a sum as its terms, '0' as []; a text that is itself a name counts once.
+    A name that is a sum stands in parentheses."""
     if text == ZERO:
         return []
     out = []
-    for term in [text] if text in names else text.split("+"):
+    for term in [text] if text in names else TERMS.split(text):
         digits = (
             0 if term in names else len(term) - len(term.lstrip("0123456789"))
         )

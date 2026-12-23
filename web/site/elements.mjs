@@ -61,7 +61,7 @@ const BORN = new Map(UNSTABLE.flatMap((t) => t.elements.map((e) => [e.name, { ..
 const onSphere = (n, k) => [...BORN.values()].filter((e) => e.n === n && (k === undefined || e.k === k));
 /** "2\\nu_5" as [[2, "\\nu_5"]], a sum as its terms, "0" as []. */
 const combination = (s) =>
-  (s === "0" ? [] : BORN.has(s) ? [s] : s.split("+")).map((x) => {
+  (s === "0" ? [] : BORN.has(s) ? [s] : s.split(/\+(?![^()]*\))/)).map((x) => {
     const m = /^(\d+)(.+)$/.exec(x);
     return BORN.has(x) || !m ? [1, x] : [+m[1], m[2]];
   });
@@ -71,7 +71,7 @@ function stably(e) {
   if (!e.suspends_to) {
     const name = e.name.replace(/_(\{\d+\}|\d)/g, "");
     if (!AT.has(name)) throw new Error(`elements: no stable element ${name}`);
-    return sum.set(name, 1);
+    return sum.set(AT.get(name).name, 1); // the name its page has, not an alias
   }
   for (const [m, up] of combination(e.suspends_to))
     for (const [name, c] of stably(BORN.get(up))) sum.set(name, ((sum.get(name) || 0) + m * c) % AT.get(name).order);
