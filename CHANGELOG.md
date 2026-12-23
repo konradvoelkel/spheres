@@ -7,9 +7,12 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - The draft of a Tau Ceti roadmap for **Milnor–Witt K-theory of fields** is complete (`research/roadmaps/MilnorWittKTheory/`): six layers, from the presentation in every
   characteristic to a sheaf on the small Nisnevich site of a normal scheme, with a survey of what Tau Ceti already has. Not filed there.
-- The pages of the **stable stems 0 to 20** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
+- The Ext pages, the tools, the essays and other long pages have the list of their sections beside the text; on the Ext pages it also leads to the parts of the chart and to
+  every tenth stem of the table (`SPEC.md` §13.31).
+- The pages of the **stable stems 0 to 28** name the generators, with order, Adams class and definition, and say how they multiply. The classes and orders at 2 are computed from our
   own tables (`scripts/low_stems.py`) and compared with Toda, Ravenel and Isaksen–Wang–Xu; the names and the hidden products are Toda's (`SPEC.md` §13.52). A new note explains
-  what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20.
+  what the image of J leaves in these stems, above all the $\mathbb{Z}/8$ in stems 18 and 20, and a second one the multiples of $\bar\kappa$ in stems 21 to 28.
+  The drawer takes its generators from the same table.
 - What no source we read states, and we conclude from the results cited, is marked **concluded here**: ∴ in the grids, a filter of its own, a badge on the pages,
   `conclusion` in the cells files, and the same words on corrections that rest on our argument alone (`SPEC.md` §13.43). The table of $\pi_{21}$ and $\pi_{22}$ of
   $\operatorname{SO}(n)$ after Hirato, Kachi and Mukai has the mark now: the odd components are our argument.

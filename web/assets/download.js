@@ -82,9 +82,15 @@ if (spots.length) {
   let due = false;
   const mark = () => {
     due = false;
-    const here = spots.filter(([, t]) => t.getBoundingClientRect().top < innerHeight / 3).at(-1);
+    // the last one above the line, whatever its place in the list; besides a stem or a part of a chart also its section
+    const latest = (some) =>
+      some
+        .map(([a, t]) => [a, t.getBoundingClientRect().top])
+        .filter(([, top]) => top < innerHeight / 3)
+        .reduce((best, x) => (best && best[1] > x[1] ? best : x), null)?.[0];
+    const here = [latest(spots), latest(spots.filter(([a]) => !a.closest(".jumps")))];
     for (const [a] of spots)
-      if (a === here?.[0]) a.setAttribute("aria-current", "true");
+      if (here.includes(a)) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
   };
   addEventListener(

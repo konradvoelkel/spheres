@@ -125,7 +125,9 @@ const download = ({ path, last }) =>
   `<p>Download: <a href="/data/ext/${EXT_FILES[path]}" download>${EXT_FILES[path]}</a>, to stem ${last + 1}; the last stem is there for the differentials that come from it.</p>`;
 const write = (t, { slug }, crumb, title, description, body) =>
   page(`${t.path}${slug}`, {
-    sub: SUB(`${t.path}${slug}`),
+    sided: true,
+    stems: true,
+    above: SUB(`${t.path}${slug}`),
     title,
     description,
     ld: pageGraph({

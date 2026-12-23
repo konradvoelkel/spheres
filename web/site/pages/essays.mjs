@@ -65,7 +65,8 @@ ESSAYS.forEach((e, i) => {
   page(path, {
     title: e.title,
     description: e.description,
-    narrow: true,
+    sided: true,
+    text: true,
     ld: pageGraph({
       path,
       title: e.title,

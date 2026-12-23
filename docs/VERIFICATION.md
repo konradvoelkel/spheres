@@ -5055,3 +5055,12 @@ Not entered: Toda 1966 and 1968.
 - Isaksen–Wang–Xu, arXiv 2001.04511v3, p. 97 (Table 1, on the page image).
 - $\nu^2\kappa=4\bar\kappa$: Ravenel gives it on the level of names; exact by our table, since the class is the last one of stem 20.
 - Computed, no second reader: `data/ext/low-stems-2.json`. It agrees with the groups in every stem 1 to 20 (`tests/test_low_stems.py`).
+
+## Log, 2026-12-23 (Claude, generators of the stems 21 to 28; SPEC §13.52)
+
+- Ravenel 2003, second edition, on page images: p. 367 (Table A3.3, stems 21 to 28), p. 369 (Table A3.4, stems 23 and 26).
+- Isaksen–Wang–Xu, arXiv 2001.04511v3: p. 97 (Table 1), the first rows of Table 15 (p. 125), Table 18 (p. 127), Table 24 (p. 134), on page images and in the text layer. The bracket $\langle\sigma,16,2\rho_{15}\rangle$ for $\rho_{23}$:
+  Table 10, text layer only.
+- Computed, no second reader: stems 21 to 28 of `data/ext/low-stems-2.json`. The groups agree with the atlas's values, with one hidden extension, in stem 23. On the way an error in our program was found and fixed, not in published data beyond
+  it: a class missing from the file of the cofibre was read as having no differential. The stems 1 to 20 did not change.
+- The names of the odd generators of the image of J ($\alpha_6'$, $\alpha_{3,5}$, …) and $\zeta_{27}$ are ours, after Toda's pattern; the orders are those of the image of J.

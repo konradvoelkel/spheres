@@ -260,6 +260,18 @@ const ODD_PRIMES =
   "for these the right unit has to be expanded.</li>" +
   "<li><strong>Enough digits, or no answer.</strong> A differential d<sub>r</sub> is seen only if R is larger than r, and from t = p² + 3p + 1 on there are differentials of length p. " +
   "The program takes R ≥ 2p + 2 and stops if two classes are so far apart that it could have missed a differential between them.</li></ol>" +
+  '<h3 id="odd-memory">Memory, not time, sets the limit</h3><p>From about p = 7 on a run fills the memory of the machine long before it has run for an hour: ' +
+  "the time grows like the 7th to 9th power of the range, the memory like the 5th to 6th. So for the primes above 10 we changed the program to use less memory, at the price of more time. " +
+  "The output stayed the same, byte for byte, in every case compared. The tables now on the site were computed before these changes; the longer runs use them.</p><ol>" +
+  "<li><strong>One sweep over the degrees.</strong> A product into degree t needs only the degrees t, t − 1 and t − p. So the program goes through the degrees once and drops what is " +
+  "older, keeping to the end only the values that define the resolution and the maps for the products. This alone takes about a third of the memory, with no extra time.</li>" +
+  "<li><strong>Short numbers.</strong> The kept values are integers modulo pᴿ, which take 3 or 4 machine words at the larger primes. Most of them are divisible by a high power of p, and " +
+  "p<sup>v</sup>w with w &lt; p<sup>R−v</sup> carries only R − v digits. So each is stored as v and the bytes of w, and the tables of them, most of whose rows are empty, as one block each. " +
+  "This makes what is kept about 45% smaller; reading the numbers back costs some time.</li>" +
+  "<li><strong>The products in two runs.</strong> The products with α₁ and with β₁ are computed in two separate runs. Each keeps the values of one map instead of two, and the run for " +
+  "α₁ needs only one degree of the resolution beside them instead of p. With the short numbers this halves the peak (at p = 17, t ≤ 573: 416 MB instead of 792 MB), " +
+  "for about 1.8 times the processor time; " +
+  "the two outputs differ only in the lines of the products, and are joined.</li></ol>" +
   '<h3 id="odd-checks">What was checked</h3><p><a href="/ext/odd/#checks">The list</a> is on the page of the tables: theorems of Miller, Ravenel and Wilson and of Ravenel at every prime, the data of ' +
   "Belmont and Wang at 3, and the independent program <code>sseq</code>, which agrees in every place compared. The products and the group structure have no second " +
   "program behind them in the whole range. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
@@ -274,6 +286,7 @@ const SUB = subnav("Sections of this page", [
       ["#our-program", "Ext over ℂ", "cmot"],
       ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
       ["#odd-primes", "Odd primes", "oddnov"],
+      ["#other-tools", "The programs of others"],
     ],
   ],
 ]);
@@ -283,6 +296,7 @@ page("/tools/", {
   description:
     "The atlas’s own programs: Ext over ℂ, the algebraic Novikov spectral sequence, and Ext at the odd primes. " +
     "How they work and whose ideas they use.",
+  sided: true,
   sub: SUB,
   body:
     '<h1>Our computational tools</h1><p class="lede">Three programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
@@ -304,7 +318,7 @@ const ODD_COST =
     ({ path, prime, tmax, complete_to_stem: stem, program_run: r }) =>
       `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
   ).join("") +
-  "</tbody></table></div><p>By extrapolation from these runs, 32 GB of memory are used up from p = 7 on after about an hour or less, so memory sets the range. A newer version needs about a third of it and gives the same output: a product into degree t " +
+  "</tbody></table></div><p>By extrapolation from these runs, 32 GB of memory are used up from p = 7 on after about an hour or less, so memory sets the range. <a href=\"/tools/#odd-memory\">The present version</a> needs about a sixth of it and gives the same output: a product into degree t " +
   "needs only the degrees t, t − 1 and t − p, so older ones can be dropped.</p>";
 
 page(SPEED, {
@@ -312,6 +326,7 @@ page(SPEED, {
   description:
     "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov) and oddnov (odd primes) against the stem, how far cmot would get, and " +
     "why it is fast.",
+  sided: true,
   sub: subnav("Sections of this page", [
     [
       "Page",

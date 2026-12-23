@@ -3,6 +3,11 @@
   display: block;
   font-size: 11px;
 }
+/* Beside the list of sections a chart made for the full page shrinks a little to fit; below 56rem it scrolls sideways. */
+main.sided .ext-chart.fits {
+  max-width: max(100%, 56rem);
+  height: auto;
+}
 .ext-chart text {
   fill: var(--muted);
 }

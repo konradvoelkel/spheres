@@ -111,11 +111,12 @@ const KATEX_PRELOAD = (body) =>
  * module: a script of its own beside app.js (progress.js).
  * sided: on a wide screen the subnavigation stands beside the page and stays in view; without `sub` it lists the page's
  *   <h2>, each of which gets an id if it has none. `above`: a row that stays on top (links that are no sections).
+ * stems: the sections come with the parts of the chart and some stems of the long table (the Ext pages).
  */
 /**
  * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
  * links to the page's own sections, right below the main menu. Links only, so it works without JavaScript and with the
- * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas id?], …]].
+ * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas id?], …], class?].
  */
 export function subnav(label, rows) {
   return (
@@ -123,8 +124,8 @@ export function subnav(label, rows) {
     rows
       .filter(([, ls]) => ls.length)
       .map(
-        ([cap, ls]) =>
-          `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" ` +
+        ([cap, ls, cls]) =>
+          `<div class="lc-row${cls ? ` ${cls}` : ""}"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" ` +
           `aria-label="${esc(cap)}">` +
           ls
             .map(
@@ -207,6 +208,7 @@ export function page(
     sub = "",
     sided = false,
     above = "",
+    stems = false,
     lastmod = null,
   },
 ) {
@@ -215,7 +217,7 @@ export function page(
   const top = path.split("/")[1];
   const atlas = atlasesByPath[top]?.id;
   // sided: the page's own sections go beside it, other pages (and `above`) stay in the row on top (SPEC §13.31)
-  if (sided && !sub) [body, sub] = sectionNav(title, body);
+  if (sided && !sub) [body, sub] = sectionNav(title, body, stems ? stemJumps(body) : []);
   const row = sided ? above : sub;
   const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
   const nav = markScripts((group ? groupNav(path, group, row) : row) + side);
@@ -262,7 +264,7 @@ export function page(
 }
 
 /** The list of the sections of a page from its <h2>: [the body, each heading with an id, the subnavigation]. */
-function sectionNav(title, body) {
+function sectionNav(title, body, jumps) {
   const seen = new Set();
   const links = [];
   const out = body.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (m, attrs, html) => {
@@ -282,7 +284,26 @@ function sectionNav(title, body) {
     links.push([`#${id}`, label]);
     return given ? m : `<h2${attrs} id="${id}">${html}</h2>`;
   });
-  return [out, subnav("Sections of this page", [["Page", links]])];
+  return [out, subnav("Sections of this page", [["Page", links], ...jumps])];
+}
+
+/** Places inside the long sections of an Ext page: the parts of its chart, and about ten stems of its table. */
+function stemJumps(body) {
+  const parts = [...body.matchAll(/<h3 id="(chart-\d+)">Stems (\d+) to (\d+)</g)].map(([, id, x, y]) => [
+    `#${id}`,
+    `${x}–${y}`,
+  ]);
+  const stems = [...body.matchAll(/id="stem-(\d+)"/g)].map((m) => Number(m[1]));
+  const last = stems.at(-1);
+  const some =
+    last <= 160
+      ? [...new Set(Array.from({ length: 17 }, (_, i) => stems.find((k) => k >= 10 * i && k < 10 * i + 10)))]
+      : stems.filter((_, i) => i % Math.ceil(stems.length / 10) === 0);
+  const links = some.filter((k) => k !== undefined).map((k) => [`#stem-${k}`, k.toLocaleString("en-US")]);
+  return [
+    ["Chart, stems", parts, "jumps"],
+    ["Table, from stem", links.length > 3 ? links : [], "jumps"],
+  ];
 }
 
 /** The row of the pages of a group, before the page's own subnavigation `sub` or inside it. */

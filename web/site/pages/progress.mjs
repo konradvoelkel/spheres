@@ -7,6 +7,7 @@ import { foldAll, page } from "../frame.mjs";
 import { goalsTable, leanGraph, numbersTable, progressLegend, progressOf, RECORDS } from "../progress.mjs";
 
 page("/progress/", {
+  sided: true,
   title: "Progress",
   description:
     "How far the Atlas of Spheres is: per atlas a goal, how many of its groups are wholly known, how far without a " +

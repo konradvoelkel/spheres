@@ -7,6 +7,7 @@ import { inline, tex } from "../lib/md.mjs";
 import { afterText, isOwn, leanProved, propWords } from "./badges.mjs";
 import { atlases, B, bases, CELL_OF, cellId, LEAN_BY, LN, maps, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
+import { generatorsLine } from "./elements.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
 import { cellUrl, kindOf, openPath, pageUrl, titlePlain } from "./links.mjs";
@@ -241,6 +242,7 @@ class GridData {
       via: cand.via,
       d: s.derived,
       ...(copied ? { hw: copied } : cand.note ? { note: cand.note } : {}),
+      ...(a.id === "classical_stable" && base === "integral" && generatorsLine(c.source.k) ? { gn: generatorsLine(c.source.k) } : {}),
       ...leanOf(a, c, cand),
       ...(ownValue(cand) ? { ow: 1 } : {}),
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),

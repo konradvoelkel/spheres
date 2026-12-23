@@ -1389,6 +1389,21 @@ test("the sections beside thirteen pages; wild guesses beside the open cells", a
     "/tools/others/",
     "/about/",
     "/conventions/",
+    "/data/",
+    "/news/",
+    "/progress/",
+    "/tools/",
+    "/tools/speed/",
+    "/open/solved/",
+    "/notes/image-of-j/",
+    "/ext/",
+    "/ext/explainer/",
+    "/ext/classical/",
+    "/ext/motivic-c/",
+    "/ext/large/",
+    "/ext/odd/",
+    "/ext/odd/3/",
+    "/ext/mod-tau/",
   ]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
@@ -2541,6 +2556,11 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   await expect(sub).toBeInViewport();
   await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
   await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#maps-realization");
+  // an Ext page has the stems of its long table there too: the stem in view is marked, and its section
+  await page.goto("/ext/motivic-c/#stem-30");
+  await expect(sub.locator('[aria-current="true"]')).toHaveCount(2);
+  await expect(sub.locator('.jumps [aria-current="true"]')).toHaveAttribute("href", "#stem-30");
+  await expect(sub.locator('.lc-row:not(.jumps) [aria-current="true"]')).toHaveAttribute("href", "#stems");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -3107,7 +3127,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   expect(w.errors).toEqual([]);
 });
 
-test("the page of a stable stem to 20 names its generators and products (SPEC §13.52)", async ({ page }) => {
+test("the page of a stable stem to 28 names its generators and products (SPEC §13.52)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
@@ -3117,6 +3137,6 @@ test("the page of a stable stem to 20 names its generators and products (SPEC §
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
   await expect(page.locator("#generators")).toHaveCount(0);
-  await page.goto("/classical-stable/stem/21/");
+  await page.goto("/classical-stable/stem/29/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);
 });

@@ -317,7 +317,7 @@ export function extChart(cs, from, to, ux = UX) {
     );
   // lines to the stems beside the picture end at its edge
   return (
-    `<div class="tablewrap ext-wrap"><svg class="ext-chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
+    `<div class="tablewrap ext-wrap"><svg class="ext-chart${W <= 1104 ? " fits" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
     `${grid.join("")}<svg x="${LEFT}" y="0" width="${W - LEFT - 10}" height="${H}" viewBox="${LEFT} 0 ${W - LEFT - 10} ${H}">` +
     `${out.join("")}</svg></svg></div>`
   );
@@ -361,7 +361,7 @@ export function dotChart(cs, last) {
   }
   out.push(`<path class="dots" d="${shown.map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}h0`).join("")}"/>`);
   return (
-    `<div class="tablewrap ext-wrap"><svg class="ext-chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
+    `<div class="tablewrap ext-wrap"><svg class="ext-chart${W <= 1104 ? " fits" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">` +
     `${out.join("")}</svg></div>`
   );
 }

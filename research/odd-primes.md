@@ -166,3 +166,8 @@ At 3, 5, 7, 11, 13 a longer run would go beyond it. The longer tables were check
 **Less memory** (2026-12-23, after the runs above). A product into degree $t$ needs only the degrees $t$, $t-1$ and $t-p$. The program now goes through the degrees once and keeps from older ones only the values that define the
 resolution and the two maps. Same output byte for byte in eight cases, about a third of the memory, and the same processor time ($p=11$, $t\le220$: 7.0 and 7.1 s, 190 and 75 MB). So the memory column of the forecast is too
 pessimistic; a new one needs measurements on a quiet machine. A further saving, not built: the products by $\alpha_1$ and $\beta_1$ in two runs.
+
+**Larger primes** (2026-12-23, Konrad asked for 29 to 47). Runs to $t=128$ at 29, 31, 37, 41, 43, 47 take a twentieth of a second each and agree with `check_formulas.py` in every line; they lie far inside
+Toda's range ($(p^2+2p)q-4$) and Aubry's ($(3p^2+4p)q$), so nothing is new and nothing is published. At 47 the default $R=2p+2$ needs 9 words, more than the program has; $R=40$ suffices below $t=128$.
+The cost to the end of Aubry's range is a guess (on `/ext/odd/#larger`): runs to $t=p^2+2p$ measured at 11 to 29 (at 29: 64 s, 120 MB, one thread), extrapolated in $t$ with the exponents 7 to 8 (time) and
+5 to 6.5 (memory) of 17 to 23, beyond 29 in $p$ with 4.7 and 3.2 (measured between 17 and 29); times 1.8 and 0.55 for the products in two runs. It agrees with the forecasts from the longer runs at 17, 19, 23 within their spread.
