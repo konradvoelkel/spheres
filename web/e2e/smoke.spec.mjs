@@ -265,16 +265,28 @@ test("entry pages work without JavaScript", async ({ browser }) => {
   await ctx.close();
 });
 
+// Over every page of the site (1,300), 16 at a time: one after the other runs into the time limit on a busy machine.
+async function forEachPage(paths, visit) {
+  const todo = [...paths];
+  await Promise.all(
+    Array.from({ length: 16 }, async () => {
+      while (todo.length) await visit(todo.shift());
+    }),
+  );
+}
+
 test("every page in the sitemap is HTML with one h1", async ({ request, baseURL }) => {
   const xml = readFileSync("dist/sitemap.xml", "utf8");
   const paths = [...xml.matchAll(/<loc>[^<]*?(\/[^<]*)<\/loc>/g)].map((m) => new URL(m[1], baseURL).pathname);
   expect(paths.length).toBeGreaterThan(100);
-  for (const p of paths) {
+  const wrong = [];
+  await forEachPage(paths, async (p) => {
     const r = await request.get(p);
-    expect(r.status(), p).toBe(200);
-    expect(r.headers()["content-type"], p).toContain("text/html");
-    expect(((await r.text()).match(/<h1[ >]/g) || []).length, p).toBe(1);
-  }
+    const h1 = ((await r.text()).match(/<h1[ >]/g) || []).length;
+    if (r.status() !== 200 || !r.headers()["content-type"].includes("text/html") || h1 !== 1)
+      wrong.push([p, r.status(), h1]);
+  });
+  expect(wrong).toEqual([]);
 });
 
 test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agree", async ({ request }) => {
@@ -740,11 +752,13 @@ test("preview images: every page links one, 1200×630, an atlas's pages the corn
     (m) => new URL(m[1]).pathname,
   );
   const seen = new Map();
-  for (const path of locs) {
+  const without = [];
+  await forEachPage(locs, async (path) => {
     const html = await (await request.get(path)).text();
-    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    if (!html.includes('<meta name="twitter:card" content="summary_large_image">')) without.push(path);
     seen.set(path, og(html));
-  }
+  });
+  expect(without).toEqual([]);
   for (const img of new Set(seen.values())) {
     const png = await (await request.get(img)).body();
     expect(png.subarray(1, 4).toString()).toBe("PNG");
