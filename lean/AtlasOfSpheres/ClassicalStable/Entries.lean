@@ -462,4 +462,48 @@ theorem classical_stable_pi_91_lwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_91_lwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_110_two_primary_lwx  sha256:8b7aecbcbb547df4
+/-- Atlas `classical_stable_pi_110_two_primary_lwx`: The 2-primary 110-stem.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + (Z/4)^2; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_110_two_primary_lwx/ -/
+theorem classical_stable_pi_110_two_primary_lwx :
+    Nonempty (TensorProduct ℤ (StableStem 110) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_110_two_primary_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_92_lwx  sha256:b736787f4342d390
+/-- Atlas `classical_stable_pi_92_lwx`: The 92-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + (Z/3)^2.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_92_lwx/ -/
+theorem classical_stable_pi_92_lwx :
+    Nonempty (StableStem 92 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_92_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_93_lwx  sha256:39b25f434a1b98db
+/-- Atlas `classical_stable_pi_93_lwx`: The 93-stem (order known).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/9 + Z/5 + Z/7).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_93_lwx/ -/
+theorem classical_stable_pi_93_lwx :
+    ∃ f : ZMod 8 × ZMod 9 × ZMod 5 × ZMod 7 →+ StableStem 93, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_93_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_97_lwx  sha256:e2c297d69ce3e63d
+/-- Atlas `classical_stable_pi_97_lwx`: The 97-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_97_lwx/ -/
+theorem classical_stable_pi_97_lwx :
+    Nonempty (StableStem 97 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_97_lwx
+
 end AtlasOfSpheres.ClassicalStable

@@ -27,6 +27,15 @@ export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , bound]) => [stem, bound]));
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
+/** Ranges for the order from the data set of Lin, Wang and Xu (scripts/ext_published_ranges.py): stem -> exponents [at least, at most]. */
+export const RANGES = new Map(load("stem-ranges-lwx-2").rows.map(([stem, low, high]) => [stem, [low, high]]));
+for (const [stem, [low, high]] of RANGES) if (low > high || high > sharper.get(stem)) throw new Error(`ext: the range of stem ${stem}`);
+/** "exactly 2⁵ elements", "between 2⁶ and 2⁷ elements" or "at most 2⁸ elements" for a stem of RANGES. */
+export function rangeText(stem) {
+  const [low, high] = RANGES.get(stem);
+  if (low === high) return `exactly ${powerOf2(low)} elements`;
+  return low ? `between ${powerOf2(low)} and ${powerOf2(high)} elements` : `at most ${powerOf2(high)} elements`;
+}
 /** What the program that made the large table costs, by stem. */
 export const TIMING = load("cmot-timing");
 export const NOVIKOV_TIMING = load("algnov-timing");

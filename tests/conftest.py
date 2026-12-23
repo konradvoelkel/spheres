@@ -8,6 +8,7 @@ import json
 import os
 import pickle
 import sys
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -60,14 +61,14 @@ def _shared(name: str, make: Callable[[], Any]) -> Any:
 
 @functools.cache
 def _real_plain() -> dict[str, Any]:
-    from atlas.loader import load_rt, to_plain
+    from atlas.loader import load_plain
 
-    plain: dict[str, Any] = _shared("plain", lambda: to_plain(load_rt(ATLAS)))
+    plain: dict[str, Any] = _shared("plain", lambda: load_plain(ATLAS))
     return plain
 
 
 def real_plain() -> dict[str, Any]:
-    """data/atlas.yaml as plain data (to_plain of load_rt): a fresh copy for every caller."""
+    """data/atlas.yaml as plain data (load_plain): a fresh copy for every caller."""
     return copy.deepcopy(_real_plain())
 
 
@@ -92,6 +93,19 @@ def _real_table() -> Table:
 
     table: Table = _shared("table", make)
     return table
+
+
+def real_bundle() -> dict[str, Any]:
+    """The browser bundle of the real atlas (windows as in the data, no audit), built once for all workers. It is large:
+    do not change it."""
+
+    def make() -> dict[str, Any]:
+        import build_browser_data as B
+
+        return B.build(real_plain(), None)
+
+    bundle: dict[str, Any] = _shared("bundle", make)
+    return bundle
 
 
 CHECKED = {"level": "citation_checked", "by": "test", "date": "2026-12-04"}
@@ -418,9 +432,70 @@ def run_validate(data: dict[str, Any] | str, tmp_path: Path) -> list[str]:
     return [x.code for x in found]
 
 
+# An end-to-end test runs on the small atlas; on the real one (about 40 s each) only with WHOLE_ATLAS=1, which the nightly
+# run of CI sets.
+SMALL_AND_REAL = pytest.mark.parametrize(
+    "real",
+    [
+        pytest.param(False, id="small"),
+        pytest.param(
+            True,
+            id="real",
+            marks=pytest.mark.skipif(
+                os.environ.get("WHOLE_ATLAS") != "1",
+                reason="the real atlas: WHOLE_ATLAS=1, every night in CI",
+            ),
+        ),
+    ],
+)
+
+
 ValidateCodes = Callable[[dict[str, Any] | str], list[str]]
 
 
 @pytest.fixture
 def validate_codes(tmp_path: Path) -> ValidateCodes:
     return lambda data: run_validate(data, tmp_path)
+
+
+# ---- CI cuts the suite in parts (TEST_SHARD=1/2, .github/workflows/ci.yml) ----
+# Whole files, so that a fixture of a module is made once. The files that take seconds have their measured time (4 cores,
+# 2026-12-23); the others count by their number of tests. A wrong weight costs time and never a test: every file is in one part.
+SECONDS = {
+    "test_atlas": 35,
+    "test_service": 17,
+    "test_export_cells": 31,
+    "test_progress": 16,
+    "test_draft_context": 15,
+    "test_integral_assembly": 15,
+    "test_domain": 10,
+    "test_loader": 8,
+    "test_lean_report": 6,
+}
+
+
+def shard_of(tests_per_file: dict[str, int], parts: int) -> dict[str, int]:
+    """The part (from 0) of each file: the longest first, each to the part with the least so far."""
+    cost = {f: SECONDS.get(f, 0.03 * n) for f, n in tests_per_file.items()}
+    load = [0.0] * parts
+    out = {}
+    for f in sorted(cost, key=lambda f: (-cost[f], f)):
+        out[f] = load.index(min(load))
+        load[out[f]] += cost[f]
+    return out
+
+
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
+    if not (shard := os.environ.get("TEST_SHARD")):
+        return
+    part, parts = map(int, shard.split("/"))
+    if not 1 <= part <= parts:
+        raise pytest.UsageError(f"TEST_SHARD={shard}")
+    where = shard_of(Counter(i.path.stem for i in items), parts)
+    mine = [i for i in items if where[i.path.stem] == part - 1]
+    config.hook.pytest_deselected(
+        items=[i for i in items if where[i.path.stem] != part - 1]
+    )
+    items[:] = mine

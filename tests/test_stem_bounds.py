@@ -49,3 +49,18 @@ def test_what_single_differentials_carry() -> None:
         139: 46, 140: 52, 141: 63, 142: 59, 143: 67, 144: 59, 147: 53, 148: 56, 149: 67, 150: 65,
     }  # fmt: skip
     assert any("algnov-150" in s for s in doc["sources"])
+
+
+def test_the_published_ranges() -> None:
+    """`scripts/ext_published_ranges.py`: inside the bounds, and exact where the atlas has entries that say so."""
+    doc = json.loads(
+        (EXT / "stem-ranges-lwx-2.json").read_text(encoding="utf-8")
+    )
+    bounds = json.loads(
+        (EXT / "stem-bounds-2.json").read_text(encoding="utf-8")
+    )
+    bound = {r[0]: r[2] for r in bounds["rows"]}
+    assert [r[0] for r in doc["rows"]] == list(range(91, 128))
+    assert all(0 <= low <= high <= bound[n] for n, low, high in doc["rows"])
+    exact = {n: low for n, low, high in doc["rows"] if low == high}
+    assert exact == {91: 5, 92: 5, 93: 8, 97: 7, 110: 12}

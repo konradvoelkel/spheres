@@ -79,7 +79,8 @@ npm ci --ignore-scripts
 ```
 
 `./check.sh` runs what CI runs: ruff, mypy, the formatter, the validator (`--strict`), pytest, the Lean stubs in
-sync, the Node tests, the site build and the browser tests (Playwright with Chromium). The Lean build runs only
+sync, the Node tests, the site build and the browser tests (Playwright with Chromium), side by side; the output of each is in
+`build/check/`. The Lean build runs only
 when `lean/` changed and needs the mathlib cache (several GB). For a data change the first steps are the ones that
 matter:
 

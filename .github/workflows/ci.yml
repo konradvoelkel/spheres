@@ -1,36 +1,33 @@
 # Actions pinned by SHA (PLAYBOOK §3.2), runner image named by version. Releases younger than a week
 # were skipped on purpose (setup-node v7.2.0, setup-uv v10.4.x on 2026-12-04).
+# How the jobs are cut, and what each saves: research/fast-ci.md.
 name: ci
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # The nightly run builds and checks everything: it takes no verdict and no oleans of ours from a cache. It also reads the
+    # TauCeti cache, which GitHub deletes after seven days without a reader (building TauCeti takes an hour).
+    - cron: "23 2 * * *"
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
-  # A push to main does not stop the run before it: pushes in a row left main without a finished run from 2026-12-20 on.
-  # Of the runs that wait, GitHub keeps the newest.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A new push to a pull request stops the run before it. Pushes to main run side by side, each to its end: with one group
+  # for all of them, a push waited up to 20 minutes for the run before it.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
-  data-and-site:
+  checks:
     runs-on: ubuntu-24.04
-    # The whole job took 8 minutes on 2026-12-08 (pytest 2:45, the build 2:15, the smoke test 2:20). Before that
-    # day's test speedup pytest alone took 9 to 14 minutes on the runner and 20 was too tight.
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: "0.13.9"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: "24"
-          cache: npm
-      - run: uv sync --frozen
+      - uses: ./.github/actions/setup
       - name: No verification level rises in a pull request (scripts/check_levels.py)
         if: github.event_name == 'pull_request'
         env:
@@ -42,37 +39,135 @@ jobs:
         run: uv run ruff check --output-format github . && uv run ruff format --check .
       - name: Types (mypy)
         run: uv run mypy
+      - name: Lean stubs in sync
+        run: uv run python scripts/sync_lean_stubs.py --check
+      - run: npm test
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/2", "2/2"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
       # A pull request is a lane (lean/README.md, "Working in parallel"): it leaves the graph of the proofs and the
       # numbers in prose to the integrator, and LANE=1 keeps the tests from asking for them. A push to main is checked in full.
-      - name: Tests (also that the data are valid without warnings and in canonical format)
+      - name: Tests (also that the data are valid without warnings; the site job checks their format)
         env:
           LANE: ${{ github.event_name == 'pull_request' && '1' || '' }}
-        run: uv run pytest -q -n auto
+          TEST_SHARD: ${{ matrix.shard }}
+          # the end-to-end tests on the real atlas as well (tests/conftest.py, SMALL_AND_REAL)
+          WHOLE_ATLAS: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
+        run: uv run pytest -q -n auto --durations=15
       - name: The data's findings, at their lines
         if: failure()
         run: uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict --format github
-      - name: Lean stubs in sync
-        run: uv run python scripts/sync_lean_stubs.py --check
-      - run: npm ci --ignore-scripts
-      - run: npm test
+
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
       - name: "Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)"
         run: |
           cp site/site.local.env.example site/site.local.env
           PRECOMPRESS=0 site/build.sh
-      - name: Smoke test
-        run: |
-          npx playwright install --with-deps chromium
-          npx playwright test
+      # build/ as well: one browser test builds a second tree from the same bundle
+      - run: tar -cf - dist build | zstd -3 -T0 -o site.tar.zst
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site.tar.zst
+          compression-level: 0
+          retention-days: 1
 
+  browser:
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+      - run: |
+          tar -xf site.tar.zst --use-compress-program=unzstd
+          cp site/site.local.env.example site/site.local.env
+      # without --with-deps: the runner has Chrome and so the libraries; that flag only added fonts and upgrades (25 s)
+      - run: npx playwright install --only-shell chromium
+      - name: Smoke test
+        run: npx playwright test --workers=4 --shard=${{ matrix.shard }}
+
+  # One name for the jobs above, whatever their number: the check a ruleset asks for (research/leads-pipeline.md §9).
+  data-and-site:
+    needs: [checks, tests, site, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: All of them passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ]; done
+
+  # The Lean library, the axiom audit and the debt report. A green run on main leaves a mark under the key of its inputs
+  # (scripts/lean_key.py); with the same key a later run stops after half a minute, since its verdict is known.
+  # Only runs on main write marks and caches that main reads: GitHub keeps what a pull request writes to that pull request.
   lean:
     runs-on: ubuntu-24.04
     # A new TauCeti pin builds TauCeti from source once (cache miss); later runs restore it. That build took 57 minutes on
     # 2026-12-21, and at a limit of 60 no run finished, so none saved its cache.
     timeout-minutes: 120
+    env:
+      NIGHTLY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+      - name: The key of the Lean job's inputs
+        id: key
+        run: |
+          uv sync --frozen
+          uv run python scripts/lean_key.py --list
+          echo "key=$(uv run python scripts/lean_key.py)" >>"$GITHUB_OUTPUT"
+      - name: Has main a green run with this key?
+        id: green
+        if: env.NIGHTLY == 'false'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: lean-green.txt
+          key: lean-green-${{ steps.key.outputs.key }}
+      - name: Is there anything to build?
+        id: go
+        env:
+          HIT: ${{ steps.green.outputs.cache-hit }}
+        run: |
+          if [ "$HIT" = true ]; then
+            echo "The Lean library, the audit and the debt report were checked with the same inputs: $(cat lean-green.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "build=false" >>"$GITHUB_OUTPUT"
+          else
+            echo "build=true" >>"$GITHUB_OUTPUT"
+          fi
       # TauCeti (checkout and build) keyed on the pins and on the non-generated files whose imports
       # decide which TauCeti modules get built; a new import restores the last build of the same
       # pins and builds only the new modules. mathlib and its dependencies come from
@@ -80,12 +175,25 @@ jobs:
       # Saved right after the build (below), not at the end of the job, so that a later failure does not lose it.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tauceti
+        if: steps.go.outputs.build == 'true'
         with:
           path: lean/.lake/packages/TauCeti
           key: lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/AtlasOfSpheres/TauCeti.lean', 'lean/AtlasOfSpheres/Companions.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/Equivariant.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/RepSphereSmash.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantSmash.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantHomotopy.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantSuspension.lean', 'lean/AtlasOfSpheres/Theory/Equivariant/EquivariantStable.lean', 'lean/AtlasOfSpheres/Theory/Motivic/SmoothNisnevich.lean', 'lean/AtlasOfSpheres/Theory/Motivic/MotivicSpace.lean') }}
           restore-keys: |
             lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-
+      # Our own build. What it holds is not believed: Lake compares the hashes of the sources, the imports and the
+      # toolchain with the traces in it, and builds what differs. The nightly run does without.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.go.outputs.build == 'true' && env.NIGHTLY == 'false'
+        with:
+          path: |
+            lean/.lake/build
+            build/lean-debt
+          key: lean-own-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ steps.key.outputs.key }}
+          restore-keys: |
+            lean-own-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        if: steps.go.outputs.build == 'true'
         with:
           lake-package-directory: lean
           auto-config: false
@@ -95,16 +203,34 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: steps.tauceti.outputs.cache-hit != 'true'
+        if: steps.go.outputs.build == 'true' && steps.tauceti.outputs.cache-hit != 'true'
         with:
           path: lean/.lake/packages/TauCeti
           key: ${{ steps.tauceti.outputs.cache-primary-key }}
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: "0.13.9"
-      - name: Axiom audit
+      # Side by side: both read the built library, each mostly on one core.
+      - name: Axiom audit, and the proof paths for the debt report
+        if: steps.go.outputs.build == 'true'
         run: |
-          uv sync --frozen
+          uv run python scripts/lean_debt.py export & export=$!
           uv run python scripts/sync_lean_stubs.py --status-from-lean
+          wait "$export"
       - name: Debt of the clean areas
-        run: uv run python scripts/lean_debt.py export && uv run python scripts/lean_debt.py check
+        if: steps.go.outputs.build == 'true'
+        run: uv run python scripts/lean_debt.py check --jobs 4
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.go.outputs.build == 'true' && github.ref == 'refs/heads/main'
+        with:
+          path: |
+            lean/.lake/build
+            build/lean-debt
+          key: lean-own-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ steps.key.outputs.key }}
+      - name: The mark for this key
+        if: steps.go.outputs.build == 'true' && github.ref == 'refs/heads/main'
+        env:
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: echo "$GITHUB_SHA, $RUN" >lean-green.txt
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.go.outputs.build == 'true' && github.ref == 'refs/heads/main'
+        with:
+          path: lean-green.txt
+          key: lean-green-${{ steps.key.outputs.key }}

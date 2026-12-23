@@ -1,9 +1,9 @@
 // /first-unknown-stable-stem/: the question people type into a search engine, and its answers (Konrad, 2026-12-23, SPEC §13.45).
-// The stems 84, 85, 86, 91 and 92 are named in prose; the build fails when the data no longer say what the prose says.
+// The stems 84, 85, 86, 91, 92, 93 and 94 are named in prose; the build fails when the data no longer say what the prose says.
 import { cellValues, subNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { GS, refs } from "../bundle.mjs";
-import { BOUND_STEMS, LARGE, powerOf2 } from "../ext.mjs";
+import { LARGE, RANGES, rangeText } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { atlasHead, BASE_LOC, STEM_CELLS, stemUrl } from "../group-index.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -23,9 +23,10 @@ function group(k) {
 }
 const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b) => a - b);
 const noBound = LARGE.complete_to_stem.classical + 1;
-if (gaps.slice(0, 3).join() !== "85,86,92" || BOUND_STEMS[0] !== 91 || LARGE.stems.has(noBound))
-  throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 3)}; rewrite the page`);
-const at92 = LARGE.stems.get(92);
+const lastRange = [...RANGES.keys()].at(-1);
+const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
+if (gaps.slice(0, 4).join() !== "85,86,93,94" || !exact(93) || exact(94) || LARGE.stems.has(noBound))
+  throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
 const DESCRIPTION =
@@ -66,21 +67,24 @@ page(PATH, {
     `<p>Here even the order is known, by the same dataset: 2⁹ · 3² = 4608. But two groups of that order are left: ${pi(85)} is ` +
     "(ℤ/2)⁵ ⊕ (ℤ/4)² ⊕ (ℤ/3)² or (ℤ/2)⁷ ⊕ ℤ/4 ⊕ (ℤ/3)². What decides is one hidden extension: whether twice an element detected by h₁f₂ is zero. " +
     `See ${stem(85)}. The case of ${stem(86)} is similar. The stems 87 to 90 are known.</p>\n` +
-    "<p>For stem 91 no text we have read gives the group. The same dataset and one lemma of Isaksen, Wang and Xu determine it: " +
-    `<a href="${itemUrl("classical_stable_pi_91_lwx")}">${pi(91)} = ${group(91)}</a>, again a conclusion of this atlas.</p>\n` +
+    "<p>For the stems 91 and 92 no text we have read gives the group. The same dataset and one lemma of Isaksen, Wang and Xu determine them: " +
+    `<a href="${itemUrl("classical_stable_pi_91_lwx")}">${pi(91)} = ${group(91)}</a> and ` +
+    `<a href="${itemUrl("classical_stable_pi_92_lwx")}">${pi(92)} = ${group(92)}</a>, again conclusions of this atlas. ` +
+    `<a href="${stemUrl(93)}">Stem 93</a> is like stem 85: <a href="${itemUrl("classical_stable_pi_93_lwx")}">its order is 80640</a>, the group is open.</p>\n` +
     '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
-    [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]
+    [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93]
       .map(
         (k) =>
-          `<tr><th scope="row"><a href="${stemUrl(k)}">π${subNum(k)}ˢ</a></th><td>${group(k) ?? (k < 92 ? "one of two groups of the same order" : "not known")}</td></tr>`,
+          `<tr><th scope="row"><a href="${stemUrl(k)}">π${subNum(k)}ˢ</a></th><td>${group(k) ?? (k < 93 ? "one of two groups of the same order" : "order 80640, group not known")}</td></tr>`,
       )
       .join("") +
     "</tbody></table></div>\n" +
-    '<h2 id="edge">Past the edge of the map: stem 92, then stem ' +
+    '<h2 id="edge">Past the edge of the map: stem 94, then stem ' +
     `${noBound}</h2>\n` +
-    `<p><strong>From stem 92 on the atlas has only bounds.</strong> The 2-primary part of ${pi(92)} has at most ${powerOf2(at92.bound)} elements. <a href="${LARGE.path}#bounds">The bounds</a> are a conclusion of the atlas: count the ` +
-    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove. The dataset of Lin, Wang and Xu goes on to " +
-    "stem 127 and decides more; the atlas has not yet used it beyond stem 91.</p>\n" +
+    `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}. Up to stem ${lastRange} the dataset gives ` +
+    `<a href="${LARGE.path}#ranges">such a range for every order</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group. ` +
+    `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, a conclusion of the atlas: count the ` +
+    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
     `computing time, not of mathematics: <a href="/tools/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +
     "finite, as Serre proved.</p>\n" +

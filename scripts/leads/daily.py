@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from atlas.loader import load_rt, to_plain
+from atlas.loader import load_plain
 from jsonschema import Draft202012Validator
 from literature.names import title_key
 from ruamel.yaml import YAML
@@ -54,7 +54,7 @@ def load_config(path: Path = CONFIG) -> dict[str, Any]:
 def load_profile(repo: Path, config: Mapping[str, Any]) -> Profile:
     """The profile from a checkout of the atlas (the publisher's clone on the server)."""
     try:
-        plain = to_plain(load_rt(repo / "data" / "atlas.yaml"))
+        plain = load_plain(repo / "data" / "atlas.yaml")
         lean_files = {
             str(p.relative_to(repo)): p.read_text(encoding="utf-8")
             for p in sorted((repo / "lean").glob("AtlasOfSpheres/**/*.lean"))

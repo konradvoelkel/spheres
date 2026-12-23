@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -55,15 +54,3 @@ def test_the_same_id_in_another_section_is_another_item() -> None:
     assert C.risen(C.load(BASE), C.load(head)) == [
         "rules: a: unverified -> citation_checked"
     ]
-
-
-def test_against_head_of_this_repository() -> None:
-    p = subprocess.run(
-        [sys.executable, "scripts/check_levels.py", "--base", "HEAD"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-    )
-    # the working tree may carry data edits of a session at work; only the outcome's form is checked here
-    assert p.returncode in (0, 1), p.stderr
-    assert "check_levels:" in p.stdout

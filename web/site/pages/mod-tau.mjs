@@ -175,7 +175,7 @@ for (const t of SMALL) {
       `image here; then one of the names is used. A bar belongs to <a href="${MOD_TAU.path}#names">the names on the cofibre of τ</a>. ${BASIS}</p>` +
       '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, from the same ' +
       `resolution as the table for the cofibre of τ. That the result is the Adams spectral sequence of S/(${t.name}, τ) follows the proof of ${arxiv("1809.09290", "Gheorghe–Wang–Xu", "§9")} for S/τ; ` +
-      "that this proof works here too is our own argument, and no expert has read it. We know of no published table to compare with. " +
+      "that this proof works here too is <a href=\"https://github.com/konradvoelkel/algnov/blob/main/NOTE.md\">our own argument</a> (section 9 there), and no expert has read it. We know of no published table to compare with. " +
       "What was checked: the classes fit together with those of the two cells, and both maps carry differentials to differentials.</p>" +
       download(t),
   );

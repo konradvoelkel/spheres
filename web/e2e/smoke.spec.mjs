@@ -527,7 +527,8 @@ test(
     ).toEqual([]);
     // 165 → 167: decision 35 (b) cut one rule into three, two more rule pages whose titles carry the atlas's name
     // 167 → 168: the 91-stem has an entry, and its Lean page's title names the stem and the atlas like the others
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(168);
+    // 168 → 170: the 92-stem (71 characters, group and all) and the 2-primary part of the 110-stem
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(170);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut
@@ -786,6 +787,10 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   expect(w.errors).toEqual([]);
 });
 
+// "Comes early": it starts on the first screen, 812 px high on the phone and 800 px on the desktop. The limit was 700 px until 2026-12-23; the fonts of
+// GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §3).
+const FIRST_SCREEN = 780;
+
 test("phone width: the console folds, the grid comes early, the drawer head stays", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const page = await ctx.newPage();
@@ -794,7 +799,7 @@ test("phone width: the console folds, the grid comes early, the drawer head stay
   await expect(lc).toHaveAttribute("data-folded", "");
   await expect(lc.locator("[data-lc-summary]")).toHaveText("Classical unstable · spaces · groups");
   await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeHidden();
-  expect((await page.locator(".gridwrap").boundingBox()).y).toBeLessThan(700);
+  expect((await page.locator(".gridwrap").boundingBox()).y).toBeLessThan(FIRST_SCREEN);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await lc.locator("[data-lc-toggle]").click();
   await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeVisible();
@@ -2120,7 +2125,7 @@ test("answer before controls: grid in the first screen, answer above the console
   for (const path of ["/", "/classical-unstable/", "/classical-stable/"]) {
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
-    expect(await top(".gridwrap"), path).toBeLessThan(700);
+    expect(await top(".gridwrap"), path).toBeLessThan(FIRST_SCREEN);
     expect(await top(".lede .answer"), path).toBeLessThan(await top("nav.lcars"));
     await expect(page.locator(".lede .answer"), path).toContainText(
       /^The table below covers .*: [\d,]+ groups have a value, each with its source theorem/,
@@ -2134,7 +2139,7 @@ test("answer before controls: grid in the first screen, answer above the console
   await page.locator("details#filters > summary").click();
   await expect(page.locator("form#controls")).toBeVisible();
   await page.goto("/lean/");
-  expect(await top("main table")).toBeLessThan(700);
+  expect(await top("main table")).toBeLessThan(FIRST_SCREEN);
   expect(w.errors).toEqual([]);
   await ctx.close();
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -2684,7 +2689,7 @@ test("the first unknown stable stem: the question as heading, the answers, and l
   await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
   await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
   const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
-  await expect(page.locator("#edge + p")).toContainText("From stem 92 on the atlas has only bounds");
+  await expect(page.locator("#edge + p")).toContainText("From stem 94 on the atlas mostly has only bounds");
   expect(stems.rows[0][0]).toBe(91);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

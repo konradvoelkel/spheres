@@ -4,9 +4,9 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, SMALL, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, SMALL, stemLength, RANGES, rangeText } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
-import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
+import { cellUrl, crumbsNav, itemUrl, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page, subnav } from "../frame.mjs";
 
@@ -349,6 +349,20 @@ page(EXT.motivic.path, {
           `<a href="${REPO}/blob/${B.version.commit}/scripts/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +
+      `<h2 id="ranges">The stems ${[...RANGES.keys()][0]} to ${[...RANGES.keys()].at(-1)} by the dataset of Lin, Wang and Xu</h2>` +
+      "<p>Their machine proofs decide most differentials of the sphere in this range, far more than the program above " +
+      '(<a href="https://doi.org/10.5281/zenodo.14272279">Zenodo 14272279</a>, <a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). ' +
+      "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
+      "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
+      `Where both ends agree the order is known; <a href="${itemUrl("classical_stable_pi_91_lwx")}">stem 91</a>, <a href="${itemUrl("classical_stable_pi_92_lwx")}">stem 92</a>, ` +
+      `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a> and ` +
+      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too.</p>` +
+      '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
+      '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
+      [...RANGES.keys()]
+        .map((k) => `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${rangeText(k).replace(" elements", "")}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td></tr>`)
+        .join("") +
+      '</tbody></table></div><p><a href="/data/ext/stem-ranges-lwx-2.json" download>The ranges [JSON]</a>, as exponents of 2</p>\n' +
       '<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas with <a href="/tools/#our-program">its own ' +
       "program</a>, a part of its fork of sseq. The Tools page says how it works, what is new in it and whose work it builds on; " +
       `<a href="/ext/#method">the method</a> in general is on the overview. The table was made by <a href="${LARGE.program}">this ` +

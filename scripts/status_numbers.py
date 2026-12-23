@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas import domain, lean_report
 from atlas import lean as L
-from atlas.loader import load_rt, to_plain
+from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "atlas.yaml"
@@ -376,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--status", type=Path, default=STATUS)
     a = ap.parse_args(argv)
-    plain = to_plain(load_rt(a.data))
+    plain = load_plain(a.data)
     block = render(plain)
     if a.print:
         print(block, end="")

@@ -81,15 +81,17 @@ Done on 2026-12-22:
 source can be named, C forces 386 sources to support one; all 275 targets that can be compared agree. Of their 565 named survivors C forces 253. There
 is no contradiction (measured).
 
-**The ledger**, stems 1 to 113, generators of Ext over $\mathbb C$: 9,831 support a differential, 6,203 are permanent cycles, 5,076 are open (measured 2026-12-23, after the rule for ker $i$ was corrected
-to test sums of classes). For a
-classical stem only the τ-free ones count: 23 of 35 are open in stem 91. No bound of `data/ext/stem-bounds-2.json` gets sharper. Of the open ones 4,368
-wait for one argument: every possible target of a differential is divisible by τ, and it is not decided whether it is hit.
+**The ledger** (measured 2026-12-23, stems to 112, generators of Ext over $\mathbb C$ and their τ-multiples): 10,293 support a differential, 10,030 are permanent
+cycles, 2,487 are open. The steps from 6,171 open ones to this, and the two faults corrected on the way (sums of classes in the rule for ker $i$; open places of the
+cofibre's table read as zero), are in `research/tau-multiples.md`. The count of the blind test above is from before the second correction. No bound of
+`data/ext/stem-bounds-2.json` was changed.
 
-**Next**
+**Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
+and Xu.
 
-1. The top cell at the target of a possible differential, for these 4,326.
-2. Stem 91 class by class. At most 13 classes are left there: which are they, what is known of each, and which need an argument by a person?
+**The stems 92, 97 and the 2-primary part of 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+
+**Next**: the stems with one open factor 2: 94, 98, 101, 104, 105, 109, 123. What the published tables leave open there says where our own programs are needed.
 
 Later, in this order, and not started: the ledger decides which are worth it.
 

@@ -4946,6 +4946,20 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   classes of `algnov` 0.2.0 through the maps from and to the sphere.
 - Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.
 
+### 2026-12-23 — The stems 92, 93, 97 and 110, and ranges to stem 127 (claude-opus-5-6)
+
+- Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d), read by a script. `S0_AdamsE2_ss.csv`: into and out of the stems 93, 97 and 110 nothing is undetermined; for stem 92
+  only $d_5$ on $(92,4)$. `cofseq_S0__C2__S0.csv`, rows iC = 2: the classes of small level detect elements killed by 2, so their number is the number of cyclic summands. Decided on all classes
+  of the stems 92 (4 of 5), 97 (7 of 7) and 110 (10 of 12); in stem 93 two of eight are open.
+- Isaksen–Wang–Xu 2023, Lemma 5.65: as for stem 91.
+- Bruner–Rognes, preliminary version of Surveys 253 (sha256 cad4df7d4f605740), text layer: Proposition 11.83 with its proof (p. 499), $2\kappa_4=\iota(\bar\kappa\{w\}^2)\ne0$ in degree 110; Table 9.4
+  (p. 340), $\Gamma_B\pi_{110}(\mathrm{tmf})=\mathbb{Z}/4$. DOI, year and series from the Crossref record.
+- Ravenel 2003, Theorem 1.1.14 (as logged on 2026-12-06): at 7 the cokernel of J has only the stems 82 and 93 in dimensions $\le246$.
+- The atlas's steps, no second reader: the groups from order and number of summands; in stem 110 the exclusion of $(\mathbb{Z}/2)^9\oplus\mathbb{Z}/8$ by tmf; the ranges (`scripts/ext_published_ranges.py`).
+  Test: order and number of summands lie in the ranges that the two files give in all 88 stems up to 90 with a value.
+- Entered: `classical_stable_pi_92_lwx`, `classical_stable_pi_93_lwx`, `classical_stable_pi_97_lwx`, `classical_stable_pi_110_two_primary_lwx`; the open cells for stem 97 (Adams) and 110
+  (Behrens–Hill–Hopkins–Mahowald) left their tables.
+
 ### 2026-12-23 — The 91-stem (claude-opus-5-6)
 
 - Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d, as on 2026-12-15), read by a script. `S0_AdamsE2_ss.csv`: six permanent classes of stem 91 that are not hit

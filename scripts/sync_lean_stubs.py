@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas import domain, lean_report
 from atlas import lean as L
-from atlas.loader import load_rt, to_plain
+from atlas.loader import load_plain
 from atlas.model import Atlas
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -383,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force-statement", action="store_true")
     ap.add_argument("--atlas", type=Path, default=ROOT / "data" / "atlas.yaml")
     args = ap.parse_args(argv)
-    plain = to_plain(load_rt(args.atlas))
+    plain = load_plain(args.atlas)
     if args.status_from_lean:
         return audit(plain)
     files, drift, errors = plan(plain, args.force_statement)

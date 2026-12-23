@@ -52,7 +52,7 @@ import { leanOf, ownValue } from "../grid-data.mjs";
 import { alsoWritten, boundsHtml } from "../item-parts.mjs";
 import { entryName, newestDate, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
-import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, stemLength } from "../ext.mjs";
+import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, RANGES, rangeText, stemLength } from "../ext.mjs";
 
 // Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
@@ -364,6 +364,9 @@ function adamsHtml(k) {
         ? `. With the longer differentials that the published data force, the 2-primary part of ${P} has at most ` +
           `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">a conclusion of the atlas</a>`
         : `. So the 2-primary part of ${P} has at most ${powerOf2(large.bound)} elements`) +
+      (n === null && RANGES.has(k)
+        ? `. The published dataset of Lin, Wang and Xu says more: it has <strong>${rangeText(k)}</strong>, <a href="${LARGE.path}#ranges">by the atlas’s count</a>`
+        : "") +
       (n === null ? "" : n === large.bound ? ", and it has exactly that many" : `; it has ${powerOf2(n)}`) +
       `. ${k > LAST_STEM ? `<a href="${LARGE.path}#stem-${k}">The large table</a>` : `<a href="${EXT.classical.path}#stem-${k}">The classes with their names</a>`} · <a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/#bound">${n === null ? "why a bound and no group" : "why a count of classes is only a bound"}</a></p>\n`
     );
@@ -543,7 +546,7 @@ for (const [k, c] of STEM_CELLS) {
         .map((j) => `<a href="${stemUrl(j)}">π<sub>${j}</sub><sup>s</sup></a>`)
         .join(" · ") +
       ` · <a href="${atlasPath(a.id)}#by-stem">all stems</a>` +
-      `${k >= 84 && k <= 92 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
+      `${k >= 84 && k <= 94 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
   });
   groupPageCounts.stem++;
   if (thin) groupPageCounts.noindex++;
