@@ -1367,10 +1367,8 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   expect(w.errors).toEqual([]);
 });
 
-test("the sections beside thirteen pages; wild guesses beside the open cells", async ({
-  browser,
-  baseURL,
-}) => {
+test("the sections beside the long pages", async ({ browser, baseURL }, testInfo) => {
+  testInfo.setTimeout(90_000); // some thirty pages, a few of them over a megabyte
   // Links only: everything below runs with JavaScript off.
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
@@ -1431,6 +1429,15 @@ test("the sections beside thirteen pages; wild guesses beside the open cells", a
     expect(await sn.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe("rgb(26, 31, 36)");
     await page.emulateMedia({ colorScheme: "light" });
   }
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+});
+
+test("Techniques under Notes, where to start; wild guesses beside the open cells", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 900 });
   // Techniques stands under Notes (Konrad, 2026-12-23): no entry of the menu, a button on both pages, Notes marked on its subpages
   await expect(page.locator('header.site nav a[href="/techniques/"]')).toHaveCount(0);
