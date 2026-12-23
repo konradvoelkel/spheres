@@ -235,3 +235,10 @@ export function blocks(src, where = "", vars = {}) {
   }
   return out.join("\n").replace(/\u0000RAW(\d+)\u0000/g, (_m, i) => raw[Number(i)]);
 }
+
+/** A locator as HTML: its $...$ typeset; the rest is plain text, in which "_" and "*" are characters, not Markdown. */
+export const locatorHtml = (s, where) =>
+  String(s)
+    .split(/(\$[^$]+\$)/)
+    .map((x, i) => (i % 2 ? inline(x, where) : esc(x)))
+    .join("");

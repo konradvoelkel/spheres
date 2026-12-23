@@ -39,6 +39,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
   rephrased, and into the pattern of `tests/test_public_notes.py`.
+- [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
 - [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
   classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and

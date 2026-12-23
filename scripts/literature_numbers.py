@@ -1,5 +1,5 @@
 """How much literature stands behind the atlas, as the site shows it (Konrad, 2026-12-18): how many research papers
-the literature campaign considered, how many it judged by title and abstract, how many it read in full, how many it
+the literature campaign considered, how many it judged by title and abstract, how many it read, how many it
 set aside as not about spheres.
 
 The campaign's state is local (research/literature/README.md); only these counts are published. Never exported:
@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from literature.campaign import LIT, Campaign, today  # noqa: E402
 
 OUT = ROOT / "web" / "literature-numbers.json"
-# read in full: the reading finished, its findings checked (`checked`) or sent on as unclear (`needs_konrad`)
+# read: the reading finished, its findings checked (`checked`) or sent on as unclear (`needs_konrad`). Not "in full":
+# most papers were read in part (`coverage: partial`), and all of them for the statements, not the proofs
 READ = ("checked", "needs_konrad")
 
 
@@ -52,7 +53,7 @@ def main() -> int:
         json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(
-        f"literature_numbers.py: {data['considered']} considered, {data['read']} read in full -> {OUT.relative_to(ROOT)}"
+        f"literature_numbers.py: {data['considered']} considered, {data['read']} read -> {OUT.relative_to(ROOT)}"
     )
     return 0
 

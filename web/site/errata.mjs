@@ -5,7 +5,7 @@ import { plainLabel } from "./text.mjs";
 import { cellUrl, shortRef } from "./links.mjs";
 import { verifBadge } from "./badges.mjs";
 import { sameIdx } from "./notes.mjs";
-import { uncheckedNote } from "./sources.mjs";
+import { locatorHtml, uncheckedNote } from "./sources.mjs";
 
 export const ERRATUM_KIND = {
   disagreement: "Disagreements",
@@ -71,7 +71,7 @@ function srcList(xs, where, says = true) {
   return `<ul class="cites">${xs
     .map(
       (s) =>
-        `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${esc(s.locator)}` +
+        `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${locatorHtml(s.locator, s.ref)}` +
         `${says && s.says ? `: ${inline(s.says, where)}` : ""}</li>`,
     )
     .join("")}</ul>`;

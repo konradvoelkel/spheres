@@ -139,6 +139,9 @@ ORDERS = {
         "doi",
         "mr",
         "url",
+        "contains",
+        "notation",
+        "read",
         "note",
     ],
 }

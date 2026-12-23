@@ -155,6 +155,10 @@ def test_the_version_read_is_the_reference_s_own() -> None:
     assert shelf.version_read({**PAPER, "note": quoted}) == ""
     both = f"{quoted} Read as arXiv v1."
     assert shelf.version_read({**PREPRINT, "note": both}) == "v1"
+    read = {k: v for k, v in PREPRINT.items() if k != "note"} | {
+        "read": "Read as arXiv v3."
+    }
+    assert shelf.version_read(read) == "v3"
 
 
 def test_opens_with_needs_title_and_author_at_the_top() -> None:

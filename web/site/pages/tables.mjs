@@ -5,6 +5,7 @@ import { plainLabel, plural } from "../text.mjs";
 import { atlasTag, itemUrl, shortRef, titleHtml } from "../links.mjs";
 import { itemBadge, verifBadge } from "../badges.mjs";
 import { page, subnav } from "../frame.mjs";
+import { locatorHtml } from "../sources.mjs";
 
 /** The range a table covers, per index: "n 1–8, i 1–12". */
 function tableRange(t) {
@@ -25,7 +26,7 @@ const tableSources = (t, role) =>
     .filter((c) => refs[c.ref] && (role ? c.role === role : !["original", "transcribed_from"].includes(c.role)))
     .map(
       (c) =>
-        `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`,
+        `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}`,
     )
     .join("; ");
 const TABLES_SUB = subnav("Atlases on this page", [

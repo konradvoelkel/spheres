@@ -4982,3 +4982,13 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   the prime 2 from the two files against the atlas's groups in the stems 1 to 90. 78 agree, 10 differ (67, 69, 70, 72, 73, 78, 79, 80, 83, 87), each next to an entry the dataset leaves
   undetermined; 85 and 86 have no value to compare.
 - Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
+
+## Log, 2026-12-23 (Claude, the references' bibliographic data and notes, SPEC §13.48)
+
+- DOIs, volumes, pages and years: 108 DOIs added and 29 works listed as preprints given their published version, each from the publisher's record at Crossref, matched by title, authors
+  and, where the atlas had them, volume and pages. The published versions themselves were not opened; `read` still names the version that was. Years: the year of the volume, where the
+  record gives only the online date (Proc. AMS 149, Trans. AMS 370 and 374, J. Eur. Math. Soc. 24).
+- Left as they are because the records disagree: Röndigs–Spitzweck–Østvær 2024 (pp. 1019–1086 on arXiv, 1017–1084 at Crossref) and Barratt–Jones–Mahowald 1983 (pp. 9–23 in later
+  bibliographies, 9–22 at Crossref).
+- The old `note` texts, with the dates of receipt, the copies used, their hashes and the origin of each bibliographic record, are in `data/atlas.yaml` at commit `7d447dd9`. The one hash that
+  stood only there: the Resolution Lean overview, SHA-256 beginning `4e1dd19a2ce5eab2`.

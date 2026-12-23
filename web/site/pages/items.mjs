@@ -21,7 +21,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { afterParen, isOwn, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { citeInline, citeList, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
+import { citeInline, citeList, locatorHtml, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { actions, votes } from "../contribute.mjs";
 import { sameIdx, splitFirstSentence } from "../notes.mjs";
@@ -125,7 +125,7 @@ function answerSources(it) {
   const xs = (main.length ? main : cits).filter((c, i, all) => all.findIndex((x) => x.ref === c.ref) === i);
   if (!xs.length) return "";
   const one = (c) =>
-    `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`;
+    `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}`;
   return (
     `${xs.length === 1 ? "source" : "sources"}: ${xs.slice(0, 2).map(one).join("; ")}` +
     (xs.length > 2 ? `; and ${xs.length - 2} more <a href="#citations">below</a>` : "")
