@@ -4,14 +4,14 @@ import { esc } from "../../lib/md.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { atlases, B, refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, PARTS, powerOf2, stemLength } from "../ext.mjs";
+import { BOUND_STEMS, className, EXT, inStem, LARGE, LAST_STEM, largeClassical, MOD_TAU, PARTS, powerOf2, stemLength } from "../ext.mjs";
 import { atlasCanon, stemUrl } from "../group-index.mjs";
 import { cellUrl, crumbsNav, shortRef } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page, subnav } from "../frame.mjs";
 
-const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
-const arxiv = (id, name, locator) => `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
+export const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
+export const arxiv = (id, name, locator) => `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
 /** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (research/stem-bounds.md §5). */
 const ALGNOV_ALONE = [
   ["121", "120, 121", "7 (62): d₄"],
@@ -28,14 +28,14 @@ const ALGNOV_ALONE = [
   ["150", "149, 150", "11 (76): d₃"],
 ];
 
-const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
+export const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
 const leanFile = (file, text) =>
   REPO ? `<a href="${REPO}/blob/${B.version.commit}/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : text;
 const pi = (k) => `π<sub>${k}</sub><sup>s</sup>`;
 
 const NOT_GROUPS =
   "<p>These are Ext groups, not homotopy groups. A class can be hit by a differential or support one, and then it says " +
-  "nothing about the stem; the atlas has no page of the differentials yet. So the number of classes is an upper bound: " +
+  "nothing about the stem; the atlas has a chart of the differentials for <a href=\"/ext/mod-tau/\">the cofibre of τ</a>, not yet for the sphere. So the number of classes is an upper bound: " +
   "n classes in a stem allow a 2-primary part of at most 2ⁿ elements.</p>";
 const LEGEND = (c) =>
   `<p class="legend">Across: the stem. Up: the Adams filtration. Lines: multiplication by h₀ (upright), h₁ (one stem on, ` +
@@ -91,6 +91,7 @@ export const SUB = (path) =>
         ["/ext/", "Overview", "", null, path === "/ext/"],
         ["/ext/classical/", "Classical", "", null, path === "/ext/classical/"],
         ["/ext/motivic-c/", "Over ℂ", "", null, path === "/ext/motivic-c/"],
+        ["/ext/mod-tau/", "Modulo τ", "", null, path === "/ext/mod-tau/"],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/explainer/", "In plain words", "", null, path === "/ext/explainer/"],
       ],
@@ -393,7 +394,8 @@ page("/ext/", {
     `<td><a href="${EXT.classical.path}">Classical</a> and <a href="${EXT.motivic.path}">over ℂ</a> to stem ${LAST_STEM}, ` +
     `with charts and names; <a href="${LARGE.path}">the whole table</a>, up to stem + filtration ${LARGE.tmax}, to download</td></tr>` +
     '<tr><th scope="row">2. Differentials</th><td>Which classes cancel each other; what is left is the E<sub>∞</sub> page</td>' +
-    `<td>only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a></td></tr>` +
+    `<td>for the sphere only what they leave at most in a stem, in <a href="${LARGE.path}#stems">the large table</a>; all of them for ` +
+    `<a href="${MOD_TAU.path}">the cofibre of τ</a> to stem ${MOD_TAU.last}</td></tr>` +
     '<tr><th scope="row">3. Extensions</th><td>How the classes left in a stem form a group: ℤ/4 or ℤ/2 ⊕ ℤ/2</td><td>not yet</td></tr>' +
     '<tr><th scope="row">4. Groups</th><td>The stable homotopy groups</td>' +
     `<td><a href="${atlasCanon("classical_stable")}">Classical stable</a>, <a href="${atlasCanon(GM.id)}">motivic stable</a></td></tr>` +

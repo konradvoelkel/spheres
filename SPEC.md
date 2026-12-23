@@ -2709,7 +2709,7 @@ $\operatorname{SO}(9)$.
 
 Decided with K5 of `research/elements-spectra-ext-plan.md`: D1–D4 and D6–D8 of the Ext plan as proposed there; D5 (ℝ before
 BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical for $t\le18$ and over ℂ for
-$t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
+$t\le8$ (P4, P5). Not built: differentials of the sphere, extensions, other bases.
 
 - **Layers.** Ext table → differentials → E∞ → extensions → group. The first three are no atlases of homotopy groups: they have pages of
   their own under the heading "How the groups are computed" and are not counted among the atlases.
@@ -2730,10 +2730,14 @@ $t\le8$ (P4, P5). Not built: differentials, extensions, other bases.
   `data/ext/motivic-c-large.csv.gz` with the counts per stem in `large-2.json`; `scripts/ext_large.py` writes both, and compares every
   bidegree at τ = 1 with the published classical table while it does. The page `/ext/large/` has the download, an overview chart, and the bounds. The program has its own section
   on `/tools/` (`#our-program`, with the reasons for its speed and its measured cost, `data/ext/cmot-timing.json`); the general method is on `/ext/` (`#method`) (Konrad, 2026-12-22). `/tools/#algebraic-novikov` describes `algnov`, the program for the algebraic Novikov spectral sequence, a repository of its own, with its measured cost (`data/ext/algnov-timing.json`). The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, and a section on the page of every stem that has a bound. The two charts
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, and a section on the page of every stem that has a bound. The two charts
   (Konrad, 2026-12-22) are drawn from the large table up to stem 95, in three parts, and link each class to its line below; the text says
   everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The tables to
   $t\le60$ of `scripts/ext_motivic.py` stay as an independent check, for E103 and as downloads.
+- **The cofibre of τ** (Konrad, 2026-12-23): `/ext/mod-tau/` shows its Adams spectral sequence over ℂ to stem 60 with every differential, from
+  `algnov` and the maps between it and Ext over ℂ. `scripts/mod_tau_tables.py` writes `data/ext/mod-tau-2.json`: in each degree a basis in which
+  every differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, and the $h_1$-towers
+  after their first class left out. The cofibres of 2, η and ν modulo τ are to follow on the same template.
 - **Names.** `scripts/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree,
   torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to multiples of τ and classes killed by a
   smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.

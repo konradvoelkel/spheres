@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [`/ext/mod-tau/`](https://spheres.konradvoelkel.com/ext/mod-tau/): the first chart of the atlas with differentials, the Adams spectral sequence of the cofibre of $\tau$ over
+  $\mathbb{C}$ at 2 to stem 60, computed with [`algnov`](https://github.com/konradvoelkel/algnov). Every class says what becomes of it and which class over $\mathbb{C}$ it comes from.
 - Stem 91: $\pi_{91}^s\cong(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^3\oplus\mathbb{Z}/47$
   ([entry](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_91_lwx/)), the first whole group in the atlas beyond stem 90. No text read here states it:
   it is the atlas's conclusion from the dataset of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang and Xu, without a second reader.

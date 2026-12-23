@@ -2613,6 +2613,22 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   expect(w.errors).toEqual([]);
 });
 
+test("the cofibre of τ: every differential of the chart is in the table, and a class leads to the page over ℂ", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/ext/mod-tau/");
+  await expect(page.locator("svg.ext-chart")).toHaveCount(2);
+  await page.locator('svg.ext-chart a[href="#c-15-1-8"]').click();
+  await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
+  await expect(page.locator("#c-14-3-8")).toContainText("hit by d₂ of h₄");
+  await expect(page.locator("#c-5-3-3 .bar")).toHaveText("h₁⁴");
+  await page.locator("#c-5-3-3 a").click();
+  await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-4-4-4$/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/ext/mod-tau/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(w.errors).toEqual([]);
+});
+
 test("the explainer: its numbers are the large table's, and the pages it serves link it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/explainer/");

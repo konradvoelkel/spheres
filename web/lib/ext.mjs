@@ -120,7 +120,7 @@ export function classesOverC(csv, names, last) {
     if (c.stem <= last) {
       index.set(k, cs.length);
       const ways = name.has(k) ? [factors(name.get(k))] : [];
-      cs.push({ ...c, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
+      cs.push({ ...c, key: k, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
     }
   for (const c of cs) c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
   for (const c of cs) if (c.tower) for (const [t] of c.h[1]) if (cs[t].tower) cs[t].tower = 2;
@@ -144,6 +144,43 @@ export function atTauOne(motivic) {
     over: c,
   }));
   return anchors(label(cs));
+}
+
+/**
+ * The cofibre of τ (data/ext/mod-tau-2.json) with the classes over ℂ it comes from: `from`: [{ c, lift }, …], the class is the sum of
+ * the images of the c, and for `lift` of a class that goes to τ^(m−1)c, where τᵐ kills c. `d`: [r, the class d_r sends it to]; `hit`: the
+ * class that a differential sends to it. `tower`: 1 where the tower of h₁-multiples after it is left out. `open`: involves a lift.
+ */
+export function classesModTau({ rows }, overC) {
+  const at = new Map(overC.map((c) => [c.key, c]));
+  const cs = rows.map(([stem, f, w, name, h0, h1, h2, page, target, goesOn], i) => {
+    const from = name.split("+").map((t) => {
+      const lift = t[0] === "p";
+      const c = at.get(`${lift ? stem - 1 : stem},${lift ? f + 1 : f},${t.slice(1)}`);
+      if (!c) throw new Error(`mod tau: no class over ℂ for ${t} in stem ${stem}, filtration ${f}`);
+      return { c, lift };
+    });
+    return {
+      i,
+      stem,
+      f,
+      w,
+      kill: null,
+      from,
+      open: from.some((x) => x.lift),
+      h: [h0, h1, h2].map((ts) => ts.map((t) => [t, 0])),
+      tower: goesOn,
+      d: page ? [page, target] : null,
+      hit: null,
+    };
+  });
+  for (const c of cs) if (c.d) cs[c.d[1]].hit = c;
+  const plain = ({ c, lift }) => {
+    const n = c.label ?? `(${c.stem}, ${c.f}, ${c.w})`;
+    return lift ? `${n} with a bar` : n;
+  };
+  for (const c of cs) c.label = c.from.map(plain).join(" + ");
+  return anchors(cs);
 }
 
 /** Does a class live in the weight w? τ lowers the weight by one; a class killed by τᵏ has only k weights. */
@@ -175,7 +212,8 @@ const TOP = 12;
  * The usual chart of the stems `from` to `to`: stem across, filtration up; lines for the products with h₀ (upright), h₁ (slope 1)
  * and h₂ (slope 1/3), also those that lead out of the picture. A class killed by a power of τ is an open circle. The h₀-tower of
  * stem 0 and the h₁-towers have no end and leave by an arrow. Every circle links to its class in the table below the charts, which
- * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops.
+ * is the chart as text: the drawing itself is hidden from screen readers and its links are no tab stops. Differentials (`d`) are
+ * lines one stem back and r up, d₄ and longer ones in one style.
  */
 export function extChart(cs, from, to) {
   const near = cs.filter((c) => c.tower < 2 && c.stem >= from - 3 && c.stem <= to + 3);
@@ -215,12 +253,18 @@ export function extChart(cs, from, to) {
     if (plain.length) out.push(`<path class="h${i}" d="${plain.join("")}"/>`);
     if (tau.length) out.push(`<path class="h${i} tau" d="${tau.join("")}"/>`);
   }
+  for (const [r, cls] of [[2, "d2"], [3, "d3"], [4, "d4"]]) {
+    const lines = shown
+      .filter((c) => c.d && Math.min(c.d[0], 4) === r && X.has(c.d[1]) && (inside(c) || inside(cs[c.d[1]])))
+      .map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(c.d[1]))} ${Y(cs[c.d[1]].f)}`);
+    if (lines.length) out.push(`<path class="${cls}" d="${lines.join("")}"/>`);
+  }
   if (from === 0) out.push(`<path class="h0" d="M${mid(0)} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
   const arrows = shown.filter((c) => c.tower && inside(c)).map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}l16 -11m-7 -0.5l7 0.5l-3 6`);
   if (arrows.length) out.push(`<path class="h1" d="${arrows.join("")}"/>`);
   for (const c of shown.filter(inside))
     out.push(
-      `<a href="#${c.stem === 0 && c.f >= TOWER ? "stem-0" : c.id}" tabindex="-1"><circle cx="${r1(X.get(c.i))}" cy="${Y(c.f)}" r="3"${c.kill === null ? "" : ' class="t"'}>` +
+      `<a href="#${c.stem === 0 && c.f >= TOWER ? "stem-0" : c.id}" tabindex="-1"><circle cx="${r1(X.get(c.i))}" cy="${Y(c.f)}" r="3"${c.kill === null && !c.open ? "" : ' class="t"'}>` +
         `<title>${c.label ? `${c.label}: ` : ""}stem ${c.stem}, filtration ${c.f}` +
         `${c.w === null ? "" : `, weight ${c.w}`}${c.kill === null ? "" : `, killed by τ${c.kill > 1 ? supNum(c.kill) : ""}`}</title></circle></a>`,
     );
