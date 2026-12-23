@@ -1,6 +1,6 @@
 # Conventions
 
-These conventions hold for every entry. Indexing differs across the literature; entries that cite a paper with other conventions say so.
+These conventions hold for every entry. Indexing differs across the literature: [a table](#other-indexings-of-motivic-and-equivariant-groups) translates the common notations, and entries that cite a paper with other conventions say so.
 
 ## Motivic spheres
 
@@ -31,6 +31,24 @@ $\pi_i(S^n)$ for $n\geq1$; grid columns the stem $k=i-n$, rows the dimension $n$
 As in Dugger–Isaksen: $S^{p,q}$ is the one-point compactification of $p-q$ copies of the trivial and $q$ copies of the sign representation, that is $S^{(p-q)+q\sigma}$. The unstable atlas lists $\pi^{C_2}_{a,b}(S^{p,q})$, the stable one the $RO(C_2)$-graded stems $\pi^{C_2}_{s,w}$, with the same grids as the motivic atlases. In values, $\pi^s_k$ marks a summand that the fixed point map splits off. A value that is $\pi^s_k$ alone is shown as the group of that stem; the drawer keeps the symbol. Araki–Iriye index by $(p,q)$ with $s=p+q$ and $w=p$.
 
 *Coweight*: $C_2$-equivariant sources (Guillou–Isaksen, for instance) call $s-w$ the coweight. It is the Milnor–Witt stem $m=s-w$ of the grids here; the atlas uses the word only as a synonym of $m$.
+
+## Other indexings of motivic and equivariant groups
+
+Two papers can write the same symbol for different groups. Asok and Fasel's $\pi_{2,3}$ is $\pi_{5,3}$ here: their first index is the simplicial degree, not the sum. The table translates the common notations; the note of each work under [References](/refs/) says which one it uses, where the atlas has recorded it.
+
+| written elsewhere | here | for example in |
+|---|---|---|
+| $\pi_{i,j}$ or $\Pi_{i,j}$ with $S^i_s\wedge\mathbb{G}_m^{\wedge j}$, so $i$ is the simplicial degree | $\pi_{i+j,j}$ | [Asok–Fasel](/refs/#ref-AsokFasel2015JAMS), [Asok–Fasel–Hopkins](/refs/#ref-AsokFaselHopkins2025), [Zargar](/refs/#ref-Zargar2019), [Levine](/refs/#ref-Levine2014) |
+| $S^{i+j\alpha}$, $\pi_{i+j\alpha}$ | $S^{i+j,j}$, $\pi_{i+j,j}$ | [Asok–Wickelgren–Williams](/refs/#ref-AsokWickelgrenWilliams2017), [Ormsby–Röndigs–Østvær](/refs/#ref-OrmsbyRondigsOstvaer2017) |
+| $\pi_{n+(w)}$ | $\pi_{n+w,w}$ | [Röndigs](/refs/#ref-Rondigs2026Integers), [Röndigs–Spitzweck–Østvær](/refs/#ref-RondigsSpitzweckOstvaer2024) |
+| the $n$-line, all $\pi_{n+w,w}$ together | the column $m=n$ of the stable grid | [Röndigs–Spitzweck–Østvær](/refs/#ref-RondigsSpitzweckOstvaer2019) |
+| $\underline{\pi}_i(E)_n$ | $\pi_{i-n,-n}(E)$ | [Bachmann](/refs/#ref-Bachmann2018) |
+| $\mathrm{Hom}(\mathbb{1},\mathbb{1}(i)[n])$ | $\pi_{-n,-i}(\mathbb{1})$ | [Déglise–Fasel–Khan–Jin](/refs/#ref-DegliseFaselKhanJin2021) |
+| $C_2$: $\pi^S_{p,q}$, with $p$ sign and $q$ trivial coordinates | $\pi^{C_2}_{p+q,p}$ | [Landweber](/refs/#ref-Landweber1969), [Araki–Iriye](/refs/#ref-ArakiIriye1982) |
+| $C_2$: $\pi^{C_2}_{s,c}$ with $c$ the coweight | $\pi^{C_2}_{s,s-c}$ | [Guillou–Isaksen 2024](/refs/#ref-GuillouIsaksen2024) |
+| $C_2$: $\omega_{i,j}$ | $\pi^{C_2}_{i,i-j}$ | [Crabb](/refs/#ref-Crabb1980) |
+
+A quick test: the Hopf map $\eta$ lies in $\pi_{1,1}(\mathbb{1})$ here. Where a paper puts it in $\pi_{0,1}$, $\pi_{\alpha}$ or $\pi_{0+(1)}$, the first index is the simplicial degree.
 
 ## Étale spheres
 

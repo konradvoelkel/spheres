@@ -12,9 +12,11 @@ Each file begins with the release, commit and build date, the format version, th
 
 - `atlas`, `id` (as in `#cell=` of its address: $\pi_{6,4}(S^{3,2})$ is `3.2_6.4`), the group in TeX, its indices and every coordinate the grids use (stems, weights), and `url`, its address on the site (add `?base=…&level=…` before the `#` for another base or level);
 - `values`: every value known for the cell, as its source states it: the value in TeX and as plain text, the bases it holds over, whether it is integral or localized (completed, with a prime inverted, tensored with $\mathbb{Q}$), its status in the literature and how far the atlas has checked it, the result it comes from (for a value carried along a map, the map rule and the result it was first carried from), what it needs of the base, its techniques and its sources with their locators;
-- `shown`: what the site shows on each level and base: the best value there, in the form the grid writes it (equal summands merged, symbols of other cells replaced by their values), with its localization (where no integral value is known, the grid shows a localized one, such as a 0 that holds only after tensoring with $\mathbb{Q}$), the hypotheses the base does not give, and the other values after it.
+- `shown`: what the site shows on each level and base: the best value there, in the form the grid writes it (equal summands merged, symbols of other cells replaced by their values), `whole_group` (true when the value is the group itself; false when it is only a localization of it, has an unknown part or needs more hypotheses than the base gives), its localization (where no integral value is known, the grid shows a localized one, such as a 0 that holds only after tensoring with $\mathbb{Q}$), the hypotheses the base does not give, and the other values after it.
 
 A cell that is not in the file has no value in the atlas. The schema: [cells.schema.json](/data/cells.schema.json).
+
+**Test `whole_group` before you use a value as the group.** The sources know $\pi_{49}(S^4)$, for instance, only rationally: its shown value is `0` with status `proved`, and `whole_group` is false.
 
 {{data_example}}
 

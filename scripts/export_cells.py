@@ -101,6 +101,17 @@ def value(
     return v
 
 
+def whole_group(s: dict[str, Any], cand: dict[str, Any]) -> bool:
+    """Whether a shown value is the group itself: not a localization or completion of it, with no unknown part ("?") or
+    mere bounds, and with every hypothesis given by the base. How sure the value is, is `status`."""
+    return (
+        cand["localization"] is None
+        and not cand.get("bounds")
+        and "?" not in s["plain"]
+        and not s.get("requires")
+    )
+
+
 def shown_value(
     s: dict[str, Any], cands: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -111,6 +122,7 @@ def shown_value(
         "tex": s["latex"],
         "plain": s["plain"],
         "localization": cands[s["c"]]["localization"],
+        "whole_group": whole_group(s, cands[s["c"]]),
         "status": s["status"],
         "verification": s["verification"],
     }

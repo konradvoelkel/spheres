@@ -132,6 +132,9 @@ writeFileSync(
     `\`verification.level\` the\n` +
     "> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code Apache 2.0.\n" +
     "\n" +
+    "In the cells files, a value under `shown` is the group itself only where `whole_group` is true; elsewhere it is a\n" +
+    "localization of the group (a 0 may hold only rationally), has an unknown part, or needs more hypotheses.\n" +
+    "\n" +
     "Read the JSON files below instead of the HTML pages. The pages of atlases, tables and items with a data file " +
     "link it in\n" +
     `their head (\`<link rel="alternate" type="application/json">\`); the stem and sphere pages do not: their values ` +
