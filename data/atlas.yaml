@@ -3835,8 +3835,8 @@ references:
     year: 2015
     venue: Master's thesis, University of Oslo
     notation: >-
-      His ko is the effective cover $f_0\mathrm{KO}$ (§1.5, p. 22), not the very effective $\mathbf{kq}$; he
-      names a missing finiteness condition for strong convergence himself (p. 2).
+      The thesis's ko is the effective cover $f_0\mathrm{KO}$ (§1.5, p. 22), not the very effective $\mathbf{kq}$; it
+      names a missing finiteness condition for strong convergence itself (p. 2).
     read: >-
       Read in the thesis PDF (80 pages), Theorem 4.1.2 (p. 49) and Theorem 4.1.5 (p. 51).
   - id: BurklundHahnLevySchlank2023
