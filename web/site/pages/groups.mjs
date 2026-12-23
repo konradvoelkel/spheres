@@ -13,7 +13,7 @@ import {
   thinPage,
 } from "../../lib/groups.mjs";
 import { atlases, B, entries, GS, GU, mapRules, NOTES, refs, rules, SUPERSEDED_BY, V } from "../bundle.mjs";
-import { plainLabel } from "../text.mjs";
+import { plainLabel, plural } from "../text.mjs";
 import {
   atlasPath,
   atlasTag,
@@ -29,6 +29,7 @@ import {
   shortRef,
   titleHtml,
 } from "../links.mjs";
+import { REPO } from "../config.mjs";
 import { itemBadge, statusBadge, statusPhrase, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
@@ -54,6 +55,7 @@ import { alsoWritten, boundsHtml } from "../item-parts.mjs";
 import { entryName, newestDate, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
 import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, RANGES, rangeText, stemLength } from "../ext.mjs";
+import { LEAN_TO, leanVerified } from "../../lib/ext.mjs";
 
 // Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
@@ -346,9 +348,33 @@ for (const n of SPHERE_NS) {
   if (thin) groupPageCounts.noindex++;
 }
 
+/** What Lean has checked of the classes `cs` of stem `k`, and that this does not prove the group (Konrad, 2026-12-23). */
+function leanClasses(k, cs, proved) {
+  const inRange = cs.filter(leanVerified).length;
+  if (k > LEAN_TO || (cs.length && !inRange)) return "";
+  const theorem = "lean/AtlasOfSpheres/Theory/Steenrod/MotivicBitExtMore.lean";
+  const range = `stem + filtration ≤ ${LEAN_TO}`;
+  const what =
+    k === 0
+      ? `one class in each filtration up to ${LEAN_TO}`
+      : !cs.length
+        ? `that stem ${k} has no class with ${range}`
+        : inRange === cs.length
+          ? `that stem ${k} has exactly ${plural(inRange, "class", "classes")} with ${range}`
+          : `how many classes there are in each filtration with ${range}, here ${inRange} of the ${cs.length}`;
+  return (
+    `<p><span class="lean-mark">Lean</span> has checked ${what}` +
+    (REPO ? ` (<a href="${REPO}/blob/${B.version.commit}/${theorem}">the theorem</a>)` : "") +
+    ". That is a statement about Ext and does not prove the group: the spectral sequence that leads from Ext to " +
+    `π<sub>${k}</sub><sup>s</sup> is not in Lean.` +
+    (proved ? " The proof of the group in Lean takes another way." : "") +
+    "</p>\n"
+  );
+}
+
 const LISTED = 16; // the most classes a stem page lists itself
 /** What the E₂ page says about a stem (SPEC §13.38): its classes, the bound, and how much of it the group fills. */
-function adamsHtml(k) {
+function adamsHtml(k, proved) {
   const large = LARGE.stems.get(k);
   if (k > LAST_STEM && !large) return "";
   const cs = inStem(EXT.classical, k);
@@ -385,7 +411,8 @@ function adamsHtml(k) {
             "differentials.");
   return (
     `<h2 id="adams">On the Adams E₂ page</h2><p>${text} <a href="${EXT.classical.path}#chart">The chart</a> · ` +
-    '<a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/">in plain words</a></p>\n'
+    '<a href="/ext/">how the groups are computed</a> · <a href="/ext/explainer/">in plain words</a></p>\n' +
+    leanClasses(k, cs, proved)
   );
 }
 
@@ -530,7 +557,7 @@ for (const [k, c] of STEM_CELLS) {
       '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
-      `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
+      `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k, vals.some((v) => leanOf(a, c, v.cand).lq))}` +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +

@@ -3184,6 +3184,19 @@ test("the drawer gives the order of the 2-primary part on the integral base too 
   await expect(dd).toHaveCount(0);
 });
 
+test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §13.46)", async ({ page }) => {
+  const line = page.locator("#adams ~ p", { hasText: "Lean has checked" });
+  await page.goto("/classical-stable/stem/3/");
+  await expect(line).toContainText("exactly 3 classes with stem + filtration ≤ 30");
+  await expect(line).toContainText("does not prove the group");
+  await expect(line).not.toContainText("another way");
+  await page.goto("/classical-stable/stem/2/"); // the group itself is proved, without Ext
+  await expect(line).toContainText("another way");
+  await page.goto("/classical-stable/stem/30/"); // every class lies beyond the range
+  await expect(page.locator("#adams")).toBeVisible();
+  await expect(line).toHaveCount(0);
+});
+
 test("the page of a sphere names Toda's generators at 2, and so does the drawer (SPEC §13.53)", async ({ page }) => {
   await page.goto("/classical-unstable/s/7/");
   const row = page.locator("table.elements tbody tr").filter({ has: page.locator('a[href="#pi-14"]') });

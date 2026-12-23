@@ -2958,6 +2958,7 @@ cites the tables and says that the reading is the atlas's.
 - **"Lean-verified computation by the atlas"**: Lean has checked the result as well, always with the range beside the label. Now: Ext over ℂ, classical Ext
   and the $E_2$ page of the cofibre of τ, each for $t\le30$ (`LEAN_TO` in `web/lib/ext.mjs`). In the lists each class in the range has the mark "Lean"; `web/test/ext.test.mjs` compares these classes with the places in the
   theorems. The theorems give the number of classes in a place, and over ℂ their τ-torsion, not names, weights, products or differentials, and the page says so.
+  The page of a stable stem says under "On the Adams E₂ page" which of its classes Lean has checked, and that this does not prove the group (Konrad, 2026-12-23).
 - **Kernel or compiled.** The second label may also stand on a run of our proved checker as a compiled program (`research/verified-programs.md` §8); then the page names it as
   one. "Proved in Lean" stays for what the kernel checked. No compiled run exists yet.
 - **"concluded here"** (§13.43) stays for an argument of ours. `/ext/#labels` explains the three.

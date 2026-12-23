@@ -27,6 +27,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   proved sound (`MotivicBitExt.lean`). The same output gives classical Ext for $t\le30$ (before: $t\le20$) and Ext modulo τ, the $E_2$ page of the cofibre of τ (`MotivicBitExtMore.lean`). These are theorems about Ext in this range, not about the program. What can and cannot be proved about `cmot`, `algnov` and `oddnov`: `research/verified-programs.md`.
 - The Ext pages say which tables are a **computation by the atlas**, and which part is a **Lean-verified computation by the atlas**: over ℂ, classically and
   for the cofibre of τ for stem + filtration ≤ 30, with a mark on each class there. [`/ext/#labels`](https://spheres.konradvoelkel.com/ext/#labels) says what the labels mean (`SPEC.md` §13.46).
+  The pages of the stable stems say which of their classes Lean has checked, and that this does not prove the group.
 - What no source we read states, and we conclude from the results cited, is marked **concluded here**: ∴ in the grids, a filter of its own, a badge on the pages,
   `conclusion` in the cells files, and the same words on corrections that rest on our argument alone (`SPEC.md` §13.43). The table of $\pi_{21}$ and $\pi_{22}$ of
   $\operatorname{SO}(n)$ after Hirato, Kachi and Mukai has the mark now: the odd components are our argument.
