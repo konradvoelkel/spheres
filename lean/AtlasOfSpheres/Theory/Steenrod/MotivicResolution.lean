@@ -245,6 +245,21 @@ theorem sumOn_terms {n : ℕ} {dg : Fin n → ℤ} {m : ℕ →₀ ℕ} {l : Pla
 
 /-! ### What the check says -/
 
+/-- The places of a list of rows. -/
+abbrev keys (L : List ((ℕ × ℕ) × Places)) : Places := L.map Prod.fst
+
+/-- What is needed of the matrices at `Cₛ` in degree `t`: a contraction `h` that does not raise the
+weight, and for each row `r` rows `L` of the next matrix at the places of `r` (as a sum modulo 2)
+which add up to zero (`d d = 0`), and rows `L₀` of the matrix before, with `d H + H d = 1`. How `L`,
+`L₀` and `h` are found does not matter. -/
+def RowsAt (s t : ℕ) : Prop :=
+  ∃ h : ℕ × ℕ → Places, (∀ q, ∀ p ∈ h q, c.pw (s + 1) q ≤ c.pw s p) ∧
+    ∀ r ∈ c.base.matrix s t, ∃ L L₀ : List ((ℕ × ℕ) × Places),
+      (∀ x ∈ L, x ∈ c.base.matrix (s + 1) t) ∧ (∀ x ∈ L₀, x ∈ c.base.matrixOut s t) ∧
+      (∀ f : ℕ × ℕ → F2τ, sumOn f r.2 = sumOn f (keys L)) ∧
+      (∀ f : ℕ × ℕ → F2τ, sumOn f (L.flatMap Prod.snd) = 0) ∧
+      ∀ f : ℕ × ℕ → F2τ, sumOn f (r.1 :: ((keys L).flatMap h ++ L₀.flatMap Prod.snd)) = 0
+
 /-- The content of `check`. -/
 structure Valid : Prop where
   top_lt : c.base.top < 31
@@ -256,11 +271,37 @@ structure Valid : Prop where
     (s = 0 → c.base.dgr s q.1 < c.base.dgr (s + 1) i) ∧
     (∃ p ∈ table 4 (c.base.dgr (s + 1) i - c.base.dgr s q.1), p.1 = q.2) ∧
     c.gwt s q.1 + wcode q.2 ≤ c.gwt (s + 1) i
-  row : ∀ s, s < c.base.gens.length → ∀ t ≤ c.base.top, ∀ r ∈ c.base.matrix s t,
-    ExtCertificate.checkRow (c.base.matrixOut s t) (c.base.matrix (s + 1) t) (c.base.homotopyIn s t)
-      (c.base.homotopy s t) r = true
-  hom : ∀ s, s < c.base.gens.length → ∀ t ≤ c.base.top, ∀ r ∈ c.base.homotopy s t, ∀ p ∈ r.2,
-    c.pw (s + 1) r.1 ≤ c.pw s p
+  rows : ∀ s, s < c.base.gens.length → ∀ t ≤ c.base.top, c.RowsAt s t
+
+/-- The rows of a matrix at the places of a list. -/
+def rowsOf (M : List ((ℕ × ℕ) × Places)) (l : Places) : List ((ℕ × ℕ) × Places) :=
+  l.filterMap fun p ↦ (look p M).map fun x ↦ (p, x)
+
+/-- The rows found by `rowsOf` are rows of the matrix. -/
+theorem mem_of_mem_rowsOf {M : List ((ℕ × ℕ) × Places)} {l : Places} {x : (ℕ × ℕ) × Places}
+    (hx : x ∈ rowsOf M l) : x ∈ M := by
+  obtain ⟨p, -, hp⟩ := List.mem_filterMap.1 hx
+  obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.1 hp
+  exact ExtCertificate.mem_of_look hy
+
+/-- `subst` puts the rows found by `rowsOf` together. -/
+theorem flatMap_rowsOf (M : List ((ℕ × ℕ) × Places)) (l : Places) :
+    (rowsOf M l).flatMap Prod.snd = ExtCertificate.subst M l := by
+  induction l with
+  | nil => rfl
+  | cons p l ih =>
+    rw [ExtCertificate.subst, List.flatMap_cons, ← ExtCertificate.subst, ← ih]
+    cases h : look p M <;> simp [rowsOf, h]
+
+/-- If every place has a row, `rowsOf` finds one for each. -/
+theorem keys_rowsOf {M : List ((ℕ × ℕ) × Places)} {l : Places}
+    (hl : ∀ p ∈ l, ∃ x, look p M = some x) : keys (rowsOf M l) = l := by
+  induction l with
+  | nil => rfl
+  | cons p l ih =>
+    obtain ⟨x, hx⟩ := hl p List.mem_cons_self
+    have := ih fun q hq ↦ hl q (List.mem_cons_of_mem _ hq)
+    simp_all [rowsOf, keys]
 
 /-- `check` implies its content `Valid`. -/
 theorem valid_of_check (h : c.check = true) : c.Valid := by
@@ -277,8 +318,8 @@ theorem valid_of_check (h : c.check = true) : c.Valid := by
     omega
   refine ⟨by simpa using h1, h2, (by unfold gwt; rw [h3]; rfl), fun s i hi ↦ ?_,
     fun s i hi q hq ↦ ?_,
-    fun s hs t ht r hr ↦ h6 s hs t (by omega) r hr,
-    fun s hs t ht r hr p hp ↦ Nat.le_of_ble_eq_true (h5 s hs t (by omega) r hr p hp)⟩
+    fun s hs t ht ↦ ⟨fun q ↦ (look q (c.base.homotopy s t)).getD [], fun q p hp ↦ ?_,
+      fun r hr ↦ ?_⟩⟩
   · exact Nat.le_of_ble_eq_true (h4 s (lt hi) i hi).1
   · obtain ⟨⟨⟨⟨a, b⟩, c'⟩, ⟨p, hp, e⟩⟩, w⟩ := (h4 s (lt hi) i hi).2 q hq
     refine ⟨by simpa using a, Nat.le_of_ble_eq_true b, fun hs0 ↦ ?_, ⟨p, hp, by simpa using e⟩,
@@ -286,6 +327,23 @@ theorem valid_of_check (h : c.check = true) : c.Valid := by
     rcases c' with c' | c'
     · subst hs0; exact absurd c' (by simp)
     · simpa [ExtCertificate.dgr] using c'
+  · cases hq : look q (c.base.homotopy s t) with
+    | none => simp [hq] at hp
+    | some l =>
+      simp only [hq, Option.getD_some] at hp
+      exact Nat.le_of_ble_eq_true
+        (h5 s hs t (by omega) _ (ExtCertificate.mem_of_look hq) p hp)
+  · obtain ⟨c1, c2, c3⟩ := ExtCertificate.checkRow_spec (h6 s hs t (by omega) r hr)
+    have hk : keys (rowsOf (c.base.matrix (s + 1) t) r.2) = r.2 :=
+      keys_rowsOf fun p hp ↦ (c1 p hp).imp fun _ h ↦ h.2
+    refine ⟨rowsOf (c.base.matrix (s + 1) t) r.2,
+      rowsOf (c.base.matrixOut s t) (ExtCertificate.subst (c.base.homotopyIn s t) [r.1]),
+      fun x ↦ mem_of_mem_rowsOf, fun x ↦ mem_of_mem_rowsOf, fun f ↦ by rw [hk], fun f ↦ ?_,
+      fun f ↦ ?_⟩
+    · rw [flatMap_rowsOf]
+      exact sumOn_eq_zero f c2
+    · rw [hk, flatMap_rowsOf]
+      exact sumOn_eq_zero f c3
 
 variable {c} (hc : c.Valid)
 
@@ -402,25 +460,6 @@ theorem mul_dq {a b : F2τ} (h : b ∣ a) : b * dq a b = a := by
   rw [dq, dite_eq_left h]
   exact h.choose_spec.symm
 
-/-- Substituting the rows of a matrix adds up their values. -/
-theorem evC_subst (c : ExtCertificateC) (s : ℕ) {n : ℕ} {dg : Fin n → ℤ}
-    (z : free MotivicSteenrod.deg dg) (M : List ((ℕ × ℕ) × Places)) (l : Places) :
-    evC c s z (ExtCertificate.subst M l) =
-      (l.map fun p ↦ evC c s z ((look p M).getD [])).sum :=
-  sumOn_flatMap _ _ _
-
-/-- A vector killed by every row of a matrix is killed by sums of them. -/
-theorem evC_subst_eq_zero (c : ExtCertificateC) (s : ℕ) {n : ℕ} {dg : Fin n → ℤ}
-    (z : free MotivicSteenrod.deg dg) {M : List ((ℕ × ℕ) × Places)}
-    (hM : ∀ r ∈ M, evC c s z r.2 = 0) (l : Places) :
-    evC c s z (ExtCertificate.subst M l) = 0 := by
-  rw [evC_subst]
-  refine List.sum_eq_zero fun a ha ↦ ?_
-  obtain ⟨p, -, rfl⟩ := List.mem_map.1 ha
-  cases h : look p M with
-  | none => simp [evC]
-  | some l => exact hM _ (ExtCertificate.mem_of_look h)
-
 /-- The coefficients of an element of degree `t` outside this degree vanish. -/
 theorem coeff_eq_zero_of {s t : ℕ} {x : free MotivicSteenrod.deg (c.base.fam s)}
     (hx : x ∈ (free MotivicSteenrod.deg (c.base.fam s)).grading.piece t)
@@ -431,16 +470,11 @@ theorem coeff_eq_zero_of {s t : ℕ} {x : free MotivicSteenrod.deg (c.base.fam s
   have : (Finsupp.weight wt m : ℤ) = t - c.base.dgr s j := h
   omega
 
-include hc in
 /-- The values of the contraction are divisible by the power of `τ` of their place. -/
-theorem Valid.dvd_look {s t : ℕ} (hs : s < c.base.gens.length) (ht : t ≤ c.base.top) {n : ℕ}
-    {dg : Fin n → ℤ} (x : free MotivicSteenrod.deg dg) (p : ℕ × ℕ) :
-    τ ^ c.pw (s + 1) p ∣ evC c s x ((look p (c.base.homotopy s t)).getD []) := by
-  cases h : look p (c.base.homotopy s t) with
-  | none => simp [evC]
-  | some l =>
-    have hm := ExtCertificate.mem_of_look h
-    exact sumOn_dvd fun q hq ↦ (pow_dvd_pow τ (hc.hom s hs t ht _ hm q hq)).mul_right _
+theorem dvd_evC {s : ℕ} {h : ℕ × ℕ → Places} (hh : ∀ q, ∀ p ∈ h q, c.pw (s + 1) q ≤ c.pw s p)
+    {n : ℕ} {dg : Fin n → ℤ} (x : free MotivicSteenrod.deg dg) (p : ℕ × ℕ) :
+    τ ^ c.pw (s + 1) p ∣ evC c s x (h p) :=
+  sumOn_dvd fun q hq ↦ (pow_dvd_pow τ (hh p q hq)).mul_right _
 
 include hc in
 /-- **Exactness.** An element of `Cₛ` of degree `t ≤ top` on which the rows of the outgoing
@@ -451,14 +485,18 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
     (h0 : ∀ r ∈ c.base.matrixOut s t, evC c s x r.2 = 0) :
     ∃ y, (hc.diff s).hom y = x := by
   classical
+  rcases Nat.lt_or_ge s c.base.gens.length with hs | hs
+  swap
+  · exact ⟨0, free_ext fun j ↦ absurd (c.base.lt_length j) (not_lt.2 hs)⟩
+  obtain ⟨H, hH, hrows⟩ := hc.rows s hs t ht
   let w : Fin (c.base.num (s + 1)) → MotivicSteenrod := fun k ↦
     ofSc (fun m ↦ if Finsupp.weight wt m + c.base.dgr (s + 1) k = t then
-      dq (evC c s x ((look ((k : ℕ), code m) (c.base.homotopy s t)).getD []))
+      dq (evC c s x (H ((k : ℕ), code m)))
         (τ ^ c.pw (s + 1) ((k : ℕ), code m)) else 0) t fun m hm ↦
         ite_eq_right_iff.2 fun h ↦ by omega
   have hwc (k : Fin (c.base.num (s + 1))) (m : ℕ →₀ ℕ) : sc m (w k) =
       if Finsupp.weight wt m + c.base.dgr (s + 1) k = t then
-        dq (evC c s x ((look ((k : ℕ), code m) (c.base.homotopy s t)).getD []))
+        dq (evC c s x (H ((k : ℕ), code m)))
           (τ ^ c.pw (s + 1) ((k : ℕ), code m)) else 0 := sc_ofSc _ _ _ m
   have hw : (ofCoords w : free MotivicSteenrod.deg (c.base.fam (s + 1))) ∈
       (free MotivicSteenrod.deg (c.base.fam (s + 1))).grading.piece t := by
@@ -472,7 +510,6 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
   by_cases hm : Finsupp.weight wt m + c.base.dgr s j = t
   swap
   · rw [coeff_eq_zero_of (map_mem (hc.diff s) hw) j hm, coeff_eq_zero_of hx j hm]
-  have hs := c.base.lt_length j
   obtain ⟨l, hl⟩ := hc.exists_mem_matrix ht j hm
   have h4 : ∀ i, m i ≠ 0 → i < 4 := fun i hi ↦ lt_four (by have := hc.top_lt; omega) hi
   obtain ⟨j', m', h4', e, -, hv⟩ := hc.mem_matrix hl
@@ -481,34 +518,34 @@ theorem Valid.exact {s t : ℕ} (ht : t ≤ c.base.top)
   obtain rfl : m = m' := by rw [← expo_code h4, ← expo_code h4']; exact congrArg expo e2
   refine mul_left_cancel₀ (τ_pow_ne_zero (c.gwt s j)) ?_
   rw [← hv]
-  obtain ⟨c1, -, c3⟩ := ExtCertificate.checkRow_spec (hc.row s hs t ht _ hl)
+  obtain ⟨L, L₀, c1, c0, c2, -, c3⟩ := hrows _ hl
   have key : τ ^ c.pw s ((j : ℕ), code m) * atC x ((j : ℕ), code m) +
-      (evC c s x (ExtCertificate.subst (c.base.homotopy s t) l) +
-        evC c s x (ExtCertificate.subst (c.base.matrixOut s t)
-          (ExtCertificate.subst (c.base.homotopyIn s t) [((j : ℕ), code m)]))) = 0 := by
-    have := sumOn_eq_zero (fun p ↦ τ ^ c.pw s p * atC x p) c3
+      (evC c s x ((keys L).flatMap H) + evC c s x (L₀.flatMap Prod.snd)) = 0 := by
+    have := c3 fun p ↦ τ ^ c.pw s p * atC x p
     rw [sumOn_cons, sumOn_append] at this
     exact this
-  have k1 : evC c s x (ExtCertificate.subst (c.base.matrixOut s t)
-      (ExtCertificate.subst (c.base.homotopyIn s t) [((j : ℕ), code m)])) = 0 :=
-    evC_subst_eq_zero c s x h0 _
-  have k2 := term_eq c x s j h4
-  have k3 : evC c s x (ExtCertificate.subst (c.base.homotopy s t) l) =
+  have k1 : evC c s x (L₀.flatMap Prod.snd) = 0 := by
+    rw [evC, sumOn_flatMap]
+    refine List.sum_eq_zero fun a ha ↦ ?_
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.1 ha
+    exact h0 r (c0 r hr)
+  have k3 : evC c s x ((keys L).flatMap H) =
       evC c (s + 1) (ofCoords w : free MotivicSteenrod.deg (c.base.fam (s + 1))) l := by
-    rw [evC_subst]
+    refine Eq.trans ?_ (c2 _).symm
+    rw [evC, sumOn_flatMap]
     refine congrArg List.sum (List.map_congr_left fun p hp ↦ ?_)
-    obtain ⟨l', hl', -⟩ := c1 p hp
-    obtain ⟨k, n, hn, e, hwt, -⟩ := hc.mem_matrix hl'
-    obtain rfl : p = ((k : ℕ), code n) := e
-    show _ = τ ^ c.pw (s + 1) ((k : ℕ), code n) * atC _ ((k : ℕ), code n)
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hp
+    obtain ⟨k, n, hn, e, hwt, -⟩ := hc.mem_matrix (c1 r hr)
+    rw [e]
+    change evC c s x (H ((k : ℕ), code n)) =
+      τ ^ c.pw (s + 1) ((k : ℕ), code n) * atC _ ((k : ℕ), code n)
     rw [term_eq c _ (s + 1) k hn, ofCoords_apply, coeff_eq n (w k), hwc k n, ite_eq_left hwt]
-    have : τ ^ c.gwt (s + 1) k * (τ ^ mwt n * dq (evC c s x ((look ((k : ℕ), code n)
-        (c.base.homotopy s t)).getD [])) (τ ^ c.pw (s + 1) ((k : ℕ), code n))) =
-        τ ^ c.pw (s + 1) ((k : ℕ), code n) * dq (evC c s x ((look ((k : ℕ), code n)
-        (c.base.homotopy s t)).getD [])) (τ ^ c.pw (s + 1) ((k : ℕ), code n)) := by
+    have : τ ^ c.gwt (s + 1) k * (τ ^ mwt n * dq (evC c s x (H ((k : ℕ), code n)))
+        (τ ^ c.pw (s + 1) ((k : ℕ), code n))) = τ ^ c.pw (s + 1) ((k : ℕ), code n) *
+          dq (evC c s x (H ((k : ℕ), code n))) (τ ^ c.pw (s + 1) ((k : ℕ), code n)) := by
       simp only [pw, wcode_code hn, pow_add]
       ring
-    rw [this, mul_dq (hc.dvd_look hs ht x _)]
+    rw [this, mul_dq (dvd_evC hH x _)]
   rw [term_eq c x s j h4, k1, add_zero, k3] at key
   exact (CharTwo.add_eq_zero.1 key).symm
 
@@ -538,14 +575,14 @@ theorem Valid.diff_diff (s : ℕ) : hc.diff (s + 1) ≫ hc.diff s = 0 := by
   obtain rfl : m = m' := by rw [← expo_code h4, ← expo_code h4']; exact congrArg expo e2
   refine mul_left_cancel₀ (τ_pow_ne_zero (c.gwt s j)) ?_
   rw [← hv, mul_zero]
-  obtain ⟨c1, c2, -⟩ := ExtCertificate.checkRow_spec (hc.row s hs _ ht _ hl)
-  refine Eq.trans ?_ (sumOn_eq_zero (fun p ↦ τ ^ c.pw (s + 2) p * atC g p) c2)
-  refine Eq.trans ?_ (evC_subst c (s + 2) g _ l).symm
-  refine congrArg List.sum (List.map_congr_left fun p hp ↦ ?_)
-  obtain ⟨l', hl', hlook⟩ := c1 p hp
-  obtain ⟨k, n, hn, e, -, hv'⟩ := hc.mem_matrix hl'
-  obtain rfl : p = ((k : ℕ), code n) := e
-  rw [hlook, Option.getD_some, hv' g]
+  obtain ⟨H, -, hrows⟩ := hc.rows s hs _ ht
+  obtain ⟨L, -, c1, -, c2, c3, -⟩ := hrows _ hl
+  refine Eq.trans (c2 _) (Eq.trans ?_ (c3 fun p ↦ τ ^ c.pw (s + 2) p * atC g p))
+  rw [sumOn_flatMap, sumOn, keys, List.map_map]
+  refine congrArg List.sum (List.map_congr_left fun r hr ↦ ?_)
+  obtain ⟨k, n, hn, e, -, hv'⟩ := hc.mem_matrix (c1 r hr)
+  change τ ^ c.pw (s + 1) r.1 * atC _ r.1 = evC c (s + 2) g r.2
+  rw [hv' g, e]
   exact term_eq c _ (s + 1) k hn
 
 /-! ### The resolution -/
