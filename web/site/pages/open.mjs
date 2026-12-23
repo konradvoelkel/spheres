@@ -157,7 +157,7 @@ page("/open/", {
     conjItems.map(itemLi).join("") +
     "</ul>\n" +
     '<h2 id="undetermined">Groups not determined, with what is known about them</h2><p>The groups below are open: ' +
-    "the literature does not determine them. Where an item is marked <em>bound known</em>, its statement (a nonzero " +
+    "the literature does not determine them (<a href=\"/first-unknown-stable-stem/\">the first unknown stable stem</a>). Where an item is marked <em>bound known</em>, its statement (a nonzero " +
     "class, a subgroup, a quotient, an exact sequence) is what the cited sources prove about the group; that part is " +
     "settled, and only the group itself is open.</p><ul>" +
     undeterminedItems.map(itemLi).join("") +

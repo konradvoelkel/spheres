@@ -2859,6 +2859,13 @@ computations in Rust are connected to the formalisation in Lean.
 - **Numbers** come from the tables (`web/site/ext.mjs`), never from prose; the module fails the build if stem 126 loses
   its bound or gains a value.
 
+### 13.45 The first unknown stable stem (Konrad, 2026-12-23)
+
+Konrad asked for a landing page with the question people type into a search engine as its heading: `/first-unknown-stable-stem/`, "What is the first
+unknown stable stem?". Its answers in this order: the published table (stem 84), what the atlas has for stem 84, the first gap of the atlas (85), and
+the first stem with only a bound (91) and without one (154). The build fails when the data no longer agree with the stems the prose names. Linked from
+the list of stems on `/classical-stable/`, the pages of the stems from 84 to 91 and `/open/`.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

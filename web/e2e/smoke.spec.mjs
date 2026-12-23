@@ -2646,3 +2646,21 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
 });
+
+test("the first unknown stable stem: the question as heading, the answers, and links to it", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/first-unknown-stable-stem/");
+  await expect(page.locator("h1")).toHaveText("What is the first unknown stable stem?");
+  await expect(page.locator("main p.lede")).toContainText("By the standard published table it is stem 84");
+  await expect(page.locator("#stem-84 + p")).toContainText("(ℤ/2)⁵ ⊕ (ℤ/3)²");
+  const stems = await (await page.request.get("/data/ext/stem-bounds-2.json")).json();
+  await expect(page.locator("#edge + p")).toContainText("From stem 91 on the atlas has only bounds");
+  expect(stems.rows[0][0]).toBe(91);
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  for (const path of ["/classical-stable/", "/classical-stable/stem/85/", "/open/"]) {
+    await page.goto(path);
+    await expect(page.locator('main a[href="/first-unknown-stable-stem/"]'), path).toHaveCount(1);
+  }
+  expect(w.errors).toEqual([]);
+});

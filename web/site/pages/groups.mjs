@@ -542,7 +542,8 @@ for (const [k, c] of STEM_CELLS) {
         .filter((j) => stemUrl(j))
         .map((j) => `<a href="${stemUrl(j)}">π<sub>${j}</sub><sup>s</sup></a>`)
         .join(" · ") +
-      ` · <a href="${atlasPath(a.id)}#by-stem">all stems</a></p>`,
+      ` · <a href="${atlasPath(a.id)}#by-stem">all stems</a>` +
+      `${k >= 84 && k <= 91 ? ' · <a href="/first-unknown-stable-stem/">the first unknown stem</a>' : ""}</p>`,
   });
   groupPageCounts.stem++;
   if (thin) groupPageCounts.noindex++;

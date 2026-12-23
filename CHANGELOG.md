@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- [What is the first unknown stable stem?](https://spheres.konradvoelkel.com/first-unknown-stable-stem/): a page that answers this question. It is stem 84 by
+  the published table of Isaksen, Wang and Xu and stem 85 with the dataset of Lin, Wang and Xu; from 91 on the atlas has only bounds, from 154 on none.
 - [`/ext/explainer/`](https://spheres.konradvoelkel.com/ext/explainer/), "In plain words": what a spectral sequence is, what the Adams spectral
   sequence, its motivic form and the cofibre of $\tau$ are, and why a page of them gives an upper bound and not a group, worked through for stem 126. Its
   last section says what the atlas's own unreviewed programs prove, what its Lean files prove, that nothing connects the two but the subject, and what a

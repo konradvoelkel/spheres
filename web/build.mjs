@@ -22,6 +22,7 @@ import "./site/pages/home.mjs";
 import "./site/pages/maps.mjs";
 import "./site/pages/ext.mjs";
 import "./site/pages/explainer.mjs";
+import "./site/pages/first-unknown.mjs";
 import "./site/pages/open.mjs";
 import "./site/pages/lean.mjs";
 import "./site/pages/tools.mjs";

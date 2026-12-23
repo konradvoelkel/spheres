@@ -51,7 +51,8 @@ export function groupIndex(a) {
     return (
       '<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub>' +
       "<sup>s</sup>, with its value, status and source, and the entries of the atlas about it: " +
-      `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>`
+      `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>` +
+      '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a></p>'
     );
   }
   return "";
