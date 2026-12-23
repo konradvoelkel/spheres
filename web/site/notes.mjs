@@ -3,6 +3,7 @@ import { esc, inline } from "../lib/md.mjs";
 import { NOTES, NOTES_BY_ID, refs } from "./bundle.mjs";
 import { verifBadge } from "./badges.mjs";
 import { essayLink, essaysOf, essayUrl } from "./essays.mjs";
+import { noteUrl } from "./links.mjs";
 import { citeList } from "./sources.mjs";
 
 // The sections of /notes/ in this order, each with a line of introduction (Konrad, 2026-12-05).
@@ -89,7 +90,7 @@ export function whyHtml(atlas, source) {
     ns
       .map(
         (n) =>
-          `<li><a href="/notes/#${esc(n.id)}">${inline(n.title, n.id)}</a>. ` +
+          `<li><a href="${noteUrl(n.id)}">${inline(n.title, n.id)}</a>. ` +
           `${inline(opening(n.text), n.id)}</li>`,
       )
       .join("") +
@@ -106,6 +107,6 @@ export function noteTemplate(id) {
     `${inline(n.title, n.id)}</strong> ` +
     `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
     `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${essayLink(n.id)}${citeList(n.citations, n.id)}` +
-    `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`
+    `<p><a href="${noteUrl(id)}">The note on a page of its own →</a></p></details></template>`
   );
 }

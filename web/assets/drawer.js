@@ -158,7 +158,7 @@ function readFrom(D, [symbol, value, by]) {
 }
 
 /** The value's statement in Lean, or its item's. An item page has its statements under #lean, a table its own Lean page
- *  (item.lu); a map rule's url is already an anchor on /maps/, and its statement sits on /lean/statements/maps/ (leanAnchor in
+ *  (item.lu); a map rule's url is already an anchor, on its map's page, and its statement sits on /lean/statements/maps/ (leanAnchor in
  *  web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07). */
 function leanWords(D, v) {
   const item = D.items[v.i];

@@ -98,7 +98,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
-  await page.goto("/maps/#rule-heller_ormsby_iso"); // opens the map and the rule in it
+  await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
+  await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);
   const ho = page.locator('details.row:has(> [id="rule-heller_ormsby_iso"])');
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
@@ -114,7 +115,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   const lean = drawer.locator("dt", { hasText: /^Lean$/ }).locator("xpath=following-sibling::dd[1]//a");
   const href = await lean.getAttribute("href");
   expect(href.split("#").length).toBe(2);
-  expect(href).toMatch(/^\/lean\/#lean-/);
+  expect(href).toMatch(/^\/lean\/statements\/maps\/#lean-/);
   await page.goto(href);
   await expect(page.locator(`[id="${href.split("#")[1]}"]`)).toHaveCount(1);
   expect(w.foreign).toEqual([]);
@@ -150,11 +151,11 @@ test("a copied value says in words where it comes from; a map shows its stronges
   await page.goto("/classical-stable/#cell=_.3");
   const first = d.locator("section.links > ul.links li li > .legend").first();
   await expect(first).toContainText("an isomorphism (");
-  // /maps/: every map has an example, and its rules are inside it
-  await page.goto("/maps/");
-  const maps = page.locator('details.row:has(> [id^="map-"])');
-  await expect(maps.locator(".map-example")).toHaveCount(await maps.count());
-  await expect(page.locator("#map-stab_classical #rule-freudenthal_edge")).toHaveCount(1);
+  // the drawer's rule leads to the page of its map
+  const rule = await first.locator('a[href^="/maps/"]').first().getAttribute("href");
+  expect(rule).toMatch(/^\/maps\/\w+\/#rule-\w+$/);
+  await page.goto(rule);
+  await expect(page.locator(`[id="${rule.split("#")[1]}"]`)).toHaveCount(1);
   expect(w.errors).toEqual([]);
 });
 
@@ -170,7 +171,7 @@ test("the stable groups: the row ∞, a cell's address, the stable J and the inc
   await expect(drawer).toContainText("n = 5");
 });
 
-test("the drawer of stem 19 explains 264, and the notes page lists the note", async ({ page, baseURL }) => {
+test("the drawer of stem 19 explains 264, and links the note's page", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/#cell=_.19");
   const d = page.locator("#drawer");
@@ -179,9 +180,9 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   await expect(d).toContainText("Why Bernoulli numbers");
   // ("What it means" appears on stem 19 too since Ravenel's periodic families; stem 7 below checks that section)
   await d.locator("details.note > summary").first().click(); // notes open on demand
-  await d.getByRole("link", { name: "All notes →" }).first().click();
-  await expect(page.locator("h1")).toHaveText("Notes");
-  await expect(page.locator("#image_of_j_orders")).toBeVisible();
+  await d.getByRole("link", { name: "The note on a page of its own →" }).first().click();
+  await expect(page).toHaveURL(/\/notes\/\w+\/$/);
+  await expect(page.locator("#sources")).toBeVisible();
   await page.goto("/classical-stable/#cell=_.7");
   await expect(d).toContainText("What it means");
   await expect(d).toContainText("Exotic spheres");
@@ -192,12 +193,12 @@ test("a stem says why: its notes and essays; the five essays, also on a phone", 
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/stem/3/");
   const why = page.locator("#why + ul.why");
-  await expect(why.locator('a[href="/notes/#k3_and_twenty_four"]')).toBeVisible();
+  await expect(why.locator('a[href="/notes/k3_and_twenty_four/"]')).toBeVisible();
   await expect(why.locator('a[href="/notes/image-of-j/"]')).toBeVisible();
   await why.locator('a[href="/notes/why-24/"]').click();
   await expect(page.locator("h1")).toHaveText("Why the third stable stem is ℤ/24");
   await page.goto("/classical-stable/stem/126/");
-  await expect(page.locator('ul.why a[href="/notes/#kervaire_invariant_one"]')).toBeVisible();
+  await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("#essays ~ ul a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(essays.length).toBe(5);
@@ -209,8 +210,8 @@ test("a stem says why: its notes and essays; the five essays, also on a phone", 
   await page.goto("/notes/image-of-j/");
   await expect(page.locator(".j-ruler svg")).toBeVisible();
   // a note leads to its essay
-  await page.goto("/notes/#image_of_j_orders");
-  await expect(page.locator('#image_of_j_orders a[href="/notes/image-of-j/"]')).toBeVisible();
+  await page.goto("/notes/image_of_j_orders/");
+  await expect(page.locator('main a[href="/notes/image-of-j/"]')).toBeVisible();
   expect(w.errors).toEqual([]);
 });
 
@@ -792,7 +793,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   // machine (4,241 px there, 3,930 px here); still well under the 4,700 px it guards against
   expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(4500);
   await note.locator("summary").click();
-  await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
+  await expect(note.getByRole("link", { name: "The note on a page of its own →" })).toBeVisible();
   // the value row needs no scrollbar
   const dd = d.locator("dd").nth(1);
   expect(await dd.evaluate((n) => n.scrollHeight - n.clientHeight)).toBeLessThanOrEqual(1);
@@ -1391,9 +1392,9 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   const start = page.locator("section.start-here");
   await expect(start.locator("h2")).toHaveText("Start here");
   expect(await start.locator("li a").evaluateAll((as) => as.map((a) => a.getAttribute("href")))).toEqual([
-    "#degree_winding_number_orientation",
-    "#stem_1_spin",
-    "#hopf_invariant_linking_number",
+    "/notes/degree_winding_number_orientation/",
+    "/notes/stem_1_spin/",
+    "/notes/hopf_invariant_linking_number/",
   ]);
   expect(
     await page.evaluate(
@@ -1404,9 +1405,8 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
     ),
   ).toBeTruthy();
   await start.getByRole("link", { name: /Stem 1/ }).click();
-  await expect(page).toHaveURL(/#stem_1_spin$/);
-  await expect(page.locator('details.row:has(> [id="stem_1_spin"]) > summary')).toBeInViewport();
-  await expect(page.locator("#stem_1_spin")).toBeVisible(); // opened without JavaScript
+  await expect(page).toHaveURL(/\/notes\/stem_1_spin\/$/);
+  await expect(page.locator("h1")).toContainText("Stem 1");
   // /open/ lists one page of open cells per atlas; on each, every open cell without a value has its wild guess beside
   // it, marked as such; a conjecture has none
   await page.goto("/open/");
@@ -1676,7 +1676,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   await page.goto("/maps/");
   const map = page.locator("figure.concept-map svg");
   await expect(map.locator('a[href="/classical-unstable/"]')).toHaveCount(1);
-  await expect(map.locator('a[href="/maps/#map-stab_classical"]')).toContainText("Suspension");
+  await expect(map.locator('a[href="/maps/stab_classical/"]')).toContainText("Suspension");
   await expect(page.locator("figure.concept-map figcaption a")).toHaveAttribute("href", "/assets/atlas-map.svg");
   const svg = await request.get("/assets/atlas-map.svg");
   expect(svg.ok()).toBe(true);
@@ -1705,9 +1705,9 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   // Notes: E8 and 240, K₃(ℤ), tmf; a heading shows a year only for a date of discovery
   await page.goto("/notes/");
   for (const id of ["e8_and_240", "k3_of_the_integers", "tmf_and_24"])
-    await expect(page.locator(`details.row > [id="${id}"]`)).toHaveCount(1);
-  await expect(page.locator('details.row:has(> [id="k3_of_the_integers"]) .note-year')).toHaveText("1976");
-  await expect(page.locator('details.row:has(> [id="k3_and_twenty_four"]) .note-year')).toHaveCount(0);
+    await expect(page.locator(`li[id="${id}"] > a[href="/notes/${id}/"]`)).toHaveCount(1);
+  await expect(page.locator("#k3_of_the_integers .note-year")).toHaveText("1976");
+  await expect(page.locator("#k3_and_twenty_four .note-year")).toHaveCount(0);
   // /contribute/: a Lean proof, by pull request or as a source
   await page.goto("/contribute/");
   await expect(page.locator("#lean-proof")).toContainText("sorry");
@@ -1723,6 +1723,8 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
     "/notes/",
     "/dissent/",
     "/maps/",
+    "/maps/c2_stable_realization/",
+    "/notes/beyond_c2_a_torsion_period/",
     "/conventions/",
     "/classical-unstable/f/pi_i_s1_vanishing/",
   ]) {
@@ -2428,7 +2430,7 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
 }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
-  const screens = { "/dissent/": 10, "/refs/": 25, "/notes/": 10, "/maps/": 10 };
+  const screens = { "/dissent/": 10, "/refs/": 25 };
   for (const [path, most] of Object.entries(screens)) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
@@ -2446,19 +2448,52 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
     await page.getByRole("button", { name: "Close all" }).click();
     await expect(page.locator("details.row[open]")).toHaveCount(0);
   }
-  // the links of other pages to a map and to a rule land on the open line, its heading in view
-  for (const id of ["map-stab_classical", "rule-heller_ormsby_iso"]) {
-    await page.goto("/");
-    await page.goto(`/maps/#${id}`);
-    await expect(page.locator(`[id="${id}"]`)).toBeVisible();
-    await expect(page.locator(`details.row:has(> [id="${id}"]) > summary`)).toBeInViewport();
-  }
   // the list of sections stays beside the page and marks where one is
+  await page.goto("/maps/#maps-realization");
   const sub = page.locator("main.sided > nav.subnav");
   await expect(sub).toBeInViewport();
   await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
   await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#maps-realization");
   expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+// A page per note and per map (SPEC §13.50): the list keeps a line with the old address, a rule's old address arrives on its map's page.
+test("notes and maps: a page each, linked from a line; old addresses arrive", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const [path, line, most] of [
+    ["/notes/", (id) => id, 10],
+    ["/maps/", (id) => `map-${id}`, 10],
+  ]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
+    const lines = await page
+      .locator("ul.item-lines > li")
+      .evaluateAll((ls) => ls.map((l) => [l.id, l.querySelector("a").getAttribute("href")]));
+    expect(lines.length, path).toBeGreaterThan(20);
+    for (const [id, href] of lines) expect(id).toBe(line(href.split("/")[2]));
+  }
+  await page.goto("/notes/#stem_1_spin");
+  await expect(page.locator("#stem_1_spin")).toBeInViewport();
+  await page.locator("#stem_1_spin > a").click();
+  await expect(page.locator("h1")).toContainText("Stem 1");
+  await expect(page.locator("#sources + ol.cites li").first()).toBeVisible();
+  await page.goto("/maps/#map-stab_classical");
+  await expect(page.locator("#map-stab_classical")).toBeInViewport();
+  await page.locator("#map-stab_classical > a").click();
+  await expect(page).toHaveURL(/\/maps\/stab_classical\/$/);
+  await expect(page.locator(".map-example")).toHaveCount(1);
+  await expect(page.locator("details.row > #rule-freudenthal_edge")).toHaveCount(1);
+  for (const [id, map] of [
+    ["rule-heller_ormsby_iso", "c2_stable_realization"],
+    ["rules-stab_su", "stab_su"],
+  ]) {
+    await page.goto("about:blank");
+    await page.goto(`/maps/#${id}`);
+    await expect(page).toHaveURL(new RegExp(`/maps/${map}/#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
   expect(w.errors).toEqual([]);
 });
 
@@ -2681,7 +2716,7 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
-  expect(await html("/maps/")).toContain(line);
+  expect(await html("/maps/complex_unstable/")).toContain(line);
   expect(await html("/dissent/")).toContain(line);
 });
 

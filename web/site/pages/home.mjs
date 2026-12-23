@@ -37,8 +37,8 @@ const DATASET_PUBLISHED = "2026-12-06";
 const NEW_HERE =
   '<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) consists of the ' +
   "maps from the i-dimensional sphere to the n-dimensional one, up to deformation. Start with <a " +
-  'href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
-  '<a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
+  'href="/notes/degree_winding_number_orientation/">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
+  '<a href="/notes/hopf_invariant_linking_number/">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
   'href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, ' +
   "an AI model; the last step is a proof in Lean, not an expert's review: <a " +
   'href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>\n' +

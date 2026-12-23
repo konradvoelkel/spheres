@@ -3,7 +3,7 @@ import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
 import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
 import { refBibtex } from "../citation.mjs";
-import { itemLink, itemUrl, problemUrl, shortRef } from "../links.mjs";
+import { itemLink, itemUrl, noteUrl, problemUrl, shortRef } from "../links.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
 import { breadcrumbs } from "../jsonld.mjs";
 import { fmtN } from "../text.mjs";
@@ -76,7 +76,7 @@ const unseenSection = !UNSEEN.length
     "</ol></section>";
 /** The page of what cites a reference: a note (note:<id>), a problem or an item. */
 const citingUrl = (id) =>
-  id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
+  id.startsWith("note:") ? noteUrl(id.slice(5)) : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
 
 /** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.49). */
 const refNotes = (r) =>

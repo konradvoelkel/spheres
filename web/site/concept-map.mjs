@@ -5,7 +5,7 @@ import { SITE } from "./config.mjs";
 import { ATLAS_ORDER, atlases, V } from "./bundle.mjs";
 import { plainLabel } from "./text.mjs";
 import { writeLater } from "./output.mjs";
-import { atlasPath } from "./links.mjs";
+import { atlasPath, mapUrl } from "./links.mjs";
 import { ATLAS_BUTTON, valuesIn } from "./console.mjs";
 
 // Unstable atlases in the upper row, stable ones in the lower, stabilization between them; the motivic column
@@ -168,7 +168,7 @@ function conceptMap(standalone = false) {
   const edge = (e) => {
     const { path, labels } = arrowShape(e);
     const link = ([m, x, y, anchor, text = mapLabel(m)]) =>
-      `<a href="/maps/#map-${esc(m.id)}"><text x="${x}" y="${y}" text-anchor="${anchor}" ${look.label}>${text}</text></a>`;
+      `<a href="${esc(mapUrl(m.id))}"><text x="${x}" y="${y}" text-anchor="${anchor}" ${look.label}>${text}</text></a>`;
     return `<path d="${path}" ${look.edge} marker-end="url(#${marker})"/>${labels.map(link).join("")}`;
   };
   const node = (id) => {

@@ -7,7 +7,7 @@ import { ROOT } from "../config.mjs";
 import { NOTES_BY_ID } from "../bundle.mjs";
 import { ESSAYS, essayUrl } from "../essays.mjs";
 import { stemUrl } from "../group-index.mjs";
-import { crumbsNav } from "../links.mjs";
+import { crumbsNav, noteUrl } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 
@@ -81,7 +81,7 @@ ESSAYS.forEach((e, i) => {
       blocks(readFileSync(join(ROOT, "web/content/essays", `${e.slug}.md`), "utf8"), `essay ${e.slug}`, vars) +
       '\n<h2 id="notes">The short notes on this subject</h2><p>Written by Claude, like the notes it is drawn from. Each note has ' +
       "its sources with page or theorem, and says whether they were checked.</p><ul>" +
-      e.notes.map((id) => `<li><a href="/notes/#${esc(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
+      e.notes.map((id) => `<li><a href="${noteUrl(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
       `</ul>\n<p>${i + 1 < ESSAYS.length ? `Next: <a href="${essayUrl(ESSAYS[i + 1])}">${esc(ESSAYS[i + 1].title)}</a>. ` : ""}` +
       `All essays: ${others.map((x) => `<a href="${essayUrl(x)}">${esc(x.title)}</a>`).join(" · ")}</p>`,
   });
