@@ -2,13 +2,14 @@
 // Formulas are typeset once and named by their index in `html`.
 import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
+import { strongest } from "../lib/map-props.mjs";
 import { inline, tex } from "../lib/md.mjs";
-import { afterParen, isOwn, leanProved, propLabel } from "./badges.mjs";
-import { atlases, B, bases, cellId, LEAN_BY, LN, OPEN_IDS, techniques, V } from "./bundle.mjs";
+import { afterText, isOwn, leanProved, propWords } from "./badges.mjs";
+import { atlases, B, bases, CELL_OF, cellId, LEAN_BY, LN, maps, OPEN_IDS, techniques, V } from "./bundle.mjs";
 import { ATLAS_PRIMES, baseChar, defaultBase, fillBases, guessFor, locMark, MAP_RANK } from "./console.mjs";
 import { errataFor } from "./errata.mjs";
 import { groupPages } from "./group-index.mjs";
-import { kindOf, openPath, pageUrl } from "./links.mjs";
+import { cellUrl, kindOf, openPath, pageUrl, titlePlain } from "./links.mjs";
 import { notesFor } from "./notes.mjs";
 import { problemsFor } from "./problems.mjs";
 import { citeInline } from "./sources.mjs";
@@ -55,6 +56,50 @@ const shownPlain = (o) =>
     : o.plain.replace(/\(([A-Za-z0-9_]+)\)$/, (m, id) => (bases[id] ? `(${plainLabel(bases[id].label)})` : m));
 /** Whether a value is the atlas's own conclusion: that of its item, or of the item it was carried from. */
 export const ownValue = (cand) => [cand.origin_id, cand.via, cand.root].some((id) => id && isOwn(kindOf(id)[1]));
+const PAGE_OF = new Map(
+  B.atlases.flatMap((a) =>
+    a.pages.flatMap((pg) => pg.cells.map((c) => [`${a.id}#${cellId(c.target, c.source, a)}`, pg.key])),
+  ),
+);
+/** The maps a copied value went along, by name; the last step is the item itself where it is a base rule or a sequence. */
+const chainWords = (cand) =>
+  cand.chain
+    .filter((id) => id !== cand.origin_id)
+    .map((id) => plainLabel(maps[id]?.label ?? titlePlain(kindOf(id)[1])))
+    .join(", then ");
+const HOW_KIND = [
+  ["transported", "map"],
+  ["carried to another base", "base"],
+  ["ℓ-completed", "completion"],
+  ["isomorphic by exactness", "exact"],
+  ["0 between two zero groups", "zero"],
+];
+/** How a copied value came here, for the drawer: the kind of the last step, the maps before it by name, and the group it
+ *  started from with its address and base (scripts/atlas/model.py carry). null for any other value. */
+function howCopied(cand, h) {
+  if (cand.origin !== "transport" || !cand.start) return null;
+  const kind = HOW_KIND.find(([start]) => cand.note?.startsWith(start))?.[1];
+  if (!kind) throw new Error(`grid-data: no words for the copied value "${cand.note}"`);
+  const { atlas, target, source, base } = cand.start;
+  const key = `${atlas}#${cellId(target, source, atlases[atlas])}`;
+  const from = CELL_OF.get(key);
+  return {
+    k: kind,
+    m: chainWords(cand),
+    ...(from
+      ? {
+          g: h(from.group_tex, "copied from"),
+          u: cellUrl(atlas, PAGE_OF.get(key), target, source).replace(
+            "#",
+            base === defaultBase(atlases[atlas]) ? "#" : `?base=${base}#`,
+          ),
+          a: plainLabel(atlases[atlas].label),
+          ...(base === "integral" ? {} : { b: plainLabel(bases[base].label) }),
+        }
+      : {}),
+    r: cand.root,
+  };
+}
 /** Another value of a cell: formula index, status, verification, origin, item, how derived, localization. */
 function otherVariant(cand, o, h, lean = {}) {
   return {
@@ -67,6 +112,7 @@ function otherVariant(cand, o, h, lean = {}) {
     ...lean,
     ...(ownValue(cand) ? { ow: 1 } : {}),
     ...(cand.via ? { via: cand.via } : {}),
+    ...(cand.origin === "transport" && cand.chain ? { vw: chainWords(cand) } : {}),
     ...(o.derived ? { d: o.derived } : {}),
     ...(o.fg ? { fg: o.fg } : {}),
     ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
@@ -178,6 +224,8 @@ class GridData {
     const cand = c.cands[s.c];
     const id = cand.origin_id;
     used.add(id);
+    const copied = howCopied(cand, h);
+    if (copied && allItems[copied.r]) used.add(copied.r);
     if (cand.via && allItems[cand.via]) used.add(cand.via);
     // the cyclic bounds of the open values here, one prime each, as one group (audit B2): ℤ/1365 = ℤ/3 ⊕ … ⊕ ℤ/13
     const cb = combinedBound(c, base, level);
@@ -192,7 +240,7 @@ class GridData {
       i: id,
       via: cand.via,
       d: s.derived,
-      note: cand.note,
+      ...(copied ? { hw: copied } : cand.note ? { note: cand.note } : {}),
       ...leanOf(a, c, cand),
       ...(ownValue(cand) ? { ow: 1 } : {}),
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),
@@ -227,6 +275,7 @@ class GridData {
     const at = l.at_base || ((l.bases || []).length === 1 ? l.bases[0] : null);
     const base = at && other.bases.includes(at) && at !== defaultBase(other) ? at : null;
     const id = cellId(l.target, l.source, other);
+    const known = strongest(l.props || [], afterText);
     return {
       dir: l.dir,
       label: plainLabel(l.label),
@@ -244,7 +293,9 @@ class GridData {
       ab: l.dir === "out" ? l.at_base || null : null,
       ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
       // [what is known, by which item]: the drawer names the item by its title (D.items), the id only in the tooltip
-      props: (l.props || []).map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]),
+      // the strongest statements first; `more`: how many weaker ones and further sources follow them
+      props: [...known.main, ...known.more].map((p) => [propWords(p), p.by]),
+      ...(known.more.length ? { more: known.more.length } : {}),
     };
   }
 

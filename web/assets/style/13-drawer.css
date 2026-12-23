@@ -53,3 +53,13 @@ details.note > summary .note-first {
 details.note[open] > summary {
   margin-bottom: 0.4rem;
 }
+/* The weaker statements about a map and its further sources, behind the strongest one (the drawer, cell pages). */
+details.more-sources {
+  display: inline-block;
+  vertical-align: top;
+  font-size: 0.9em;
+}
+details.more-sources > summary {
+  color: var(--muted);
+  cursor: pointer;
+}

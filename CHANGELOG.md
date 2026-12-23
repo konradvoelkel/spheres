@@ -43,6 +43,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   the fields `contains`, `notation` and `read` take the place of `note`). 108 DOIs added, 29 preprints given with their published version, and all works
   [as one BibTeX file](https://spheres.konradvoelkel.com/data/spheres.bib). Corrected: the site said that 906 papers had been read in full; most were read in part, and all of them, on this first
   reading, only for their statements and not their proofs.
+- `/maps/` says what each map does: a table of the first classes over $\mathbb{R}$ under complex and real realization, and a worked example for each of the
+  30 maps, whose groups the build compares with the atlas. The maps are one list, by kind, with their rules inside (it was two lists).
+- In a cell's drawer and on the pages of the entries, a map to another atlas shows its strongest proved statement with the work that proves it; weaker
+  statements and further sources wait behind a fold. A copied value says in words which group it was copied from, along which map and by which theorem.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), its bound for stem 126 (now $2^{10}$ from the dataset of Lin, Wang
