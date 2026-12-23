@@ -1158,7 +1158,7 @@ candidate. The tag moves by hand, in a commit of its own, after `lake update` an
 
 TauCeti is **built from source**: its own olean fetcher runs unpinned remote code and is not used.
 mathlib comes from `lake exe cache get`; CI caches the other packages' builds keyed on
-`lake-manifest.json` and `lean-toolchain`, so a new pin costs one TauCeti build (a few minutes). The
+`lake-manifest.json` and `lean-toolchain`, so a new pin costs one TauCeti build (an hour on 2026-12-21). The
 packages are several GB, so local work checks `df -h` first and puts them on a larger disk if
 needed.
 
@@ -1461,7 +1461,7 @@ spheres/                           # repository `spheres` [Q4]
 
 ## 8. CI (`.github/workflows/ci.yml`)
 
-Actions pinned by SHA; same steps runnable locally via a pre-push hook.
+Actions pinned by SHA; same steps runnable locally via a pre-push hook. The plan of v0.3:
 
 1. `data`: `uv sync --frozen`, formatter check, validator (`--format github`), pytest.
 2. `lean-sync`: `sync_lean_stubs.py --check` (pure Python, fast, blocking).
@@ -1470,9 +1470,12 @@ Actions pinned by SHA; same steps runnable locally via a pre-push hook.
    (grid renders, filter changes the URL, entry page works with JS disabled, no
    third-party requests).
 
-As built: two jobs, `data-and-site` (ruff, mypy, formatter, validator `--strict`, pytest, Lean sync,
-Node tests, site build, Playwright smoke) and `lean` (`lake build`, axiom audit). `./check.sh` runs
-the same locally and from the pre-push hook.
+As built since 2026-12-23 (`research/fast-ci.md`): `checks` (ruff, mypy, Lean sync, Node tests), `tests` (pytest in two
+parts; it also validates the data and their format), `site` (the build, handed on as an artifact), `browser` (Playwright in
+three parts on that site), `data-and-site` (passes if those four do), and `lean` (`lake build`, axiom audit, debt report). The Lean job
+does not build when `main` has a green run with the same key: a hash of everything the job reads (`scripts/lean_key.py`). When it builds, it starts from
+the last build of `main`, and Lake rebuilds what changed. A nightly run builds without either. `./check.sh` runs
+the same locally and from the pre-push hook, side by side.
 
 ---
 

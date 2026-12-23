@@ -5,6 +5,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- Faster checks (`research/fast-ci.md`): `check.sh` runs its checks side by side (about 2 minutes instead of 3½ without Lean); CI runs in parallel jobs, builds the
+  Lean library only when something it reads has changed (`scripts/lean_key.py`) and then from the last build of `main`, and checks everything from scratch every
+  night. The atlas is read with libyaml (new dependency PyYAML), 0.5 s instead of 7.3.
 - Stem 91: $\pi_{91}^s\cong(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^3\oplus\mathbb{Z}/47$
   ([entry](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_91_lwx/)), the first whole group in the atlas beyond stem 90. No text read here states it:
   it is the atlas's conclusion from the dataset of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang and Xu, without a second reader.

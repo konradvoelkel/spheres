@@ -1,6 +1,7 @@
 # Faster checks: from 20 minutes to 2
 
-**Status (2026-12-23): options and a plan, nothing migrated; the decisions in §7 are Konrad's.** Measured from the logs of the last six
+**Status (2026-12-23): steps 1 to 5 of §6 are built (Konrad: "we should really implement the findings"); the new CI has not run on GitHub yet.** What is
+built and what differs from the plan is §9; the sections before it are the analysis as it was written, before the change. Measured from the logs of the last six
 green runs on `main` (22 and 23 December 2026) and with prototypes on a 16-core desktop. "Runner" is GitHub's `ubuntu-24.04` (4 cores).
 Local times are on 4 pinned cores unless said otherwise, on a machine other sessions were using, mostly one or two runs each. No CI run
 was started for this note, so **every time given for a changed CI is an estimate**, and says from what.
@@ -160,3 +161,24 @@ Sources, read 2026-12-23: GitHub Docs on [caches](https://docs.github.com/en/act
 [required checks](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)
 (a job skipped by `if` reports success, a workflow skipped by a path filter stays pending; `main` has no required check today) and
 [security](https://docs.github.com/en/actions/reference/security/secure-use); the README of [lean-action](https://github.com/leanprover/lean-action).
+
+## 9. What is built (2026-12-23)
+
+| Option | Where | Measured here | Open |
+|---|---|---|---|
+| A | `scripts/lean_key.py`, job `lean` in `ci.yml` | of the last 23 pushes, 3 changed a file the key covers (the job takes the modules the audit imports, not all of `scripts/atlas/`) | the first run |
+| B, C | the same job: `lean-own-…` cache of `lean/.lake/build` and `build/lean-debt` | nothing | how much Lake really rebuilds |
+| D, in part | the audit beside the export | nothing | toolchain, TauCeti and mathlib still come one after the other: that needs its own steps in place of lean-action |
+| E | `scripts/atlas/loader.py` (`load_plain`), windows in `data/atlas.yaml` | the atlas loads in 0.5 s instead of 7.3; the bundle takes 21 s instead of 36 | on the server PyYAML comes with `site/deploy-app.sh`; until then the loader falls back to ruamel |
+| F, G | jobs `checks`, `tests` (2), `site`, `browser` (3), `data-and-site` | rehearsed in clean clones on 4 pinned cores: site 64 s, test parts 67 and 72 s, browser parts 16, 35 and 12 s with their start | the runner, its fonts without `--with-deps` |
+| I | `check.sh` | 117 and 137 s instead of 206, all green without Lean, with another computation on the machine (the prototype took 90 s) | – |
+| Pixel limits | `web/e2e/smoke.spec.mjs` | 780 px instead of 700 for what must start on the first screen (812 px on the phone, 800 on the desktop) | – |
+
+Different from the plan:
+
+- The skip of A is inside the job and not a job-level `if`: the job starts, computes the key, finds the mark and stops. That is one job less, and the check `lean` always reports.
+- Pushes to `main` no longer wait for each other. Of the 30 minutes of the merge of 2026-12-23, 12 were spent waiting for the run before it.
+- The second site build stays in its browser test; that part is the slowest of the three.
+- H (keep the bundle) is not built: worth it only if data pushes stay above 2 minutes.
+
+Not built: J (light hook, with `site/deploy.sh` asking CI), after a week of fast, green CI.
