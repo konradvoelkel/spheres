@@ -12,12 +12,12 @@ whose locator is still to be looked up; **ours** = an argument of this plan, che
 
 | | Range | Program |
 |---|---|---|
-| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 231: over $\mathbb C$ complete to stem 115, classically to 153 | `cmot` |
+| Ext over $A_{\mathbb C}$ at 2: weights, τ-torsion orders, products by $h_0,\dots,h_7$ | stem + filtration ≤ 240: over $\mathbb C$ complete to stem 120, classically to 159 | `cmot` |
 | Products by any class and threefold Massey products, for the sphere and for $C\tau$, and the maps $i$, $p$ between the two | built; tested to stem + filtration 100 | `cmot_products`, in the fork |
 | Adams differentials of $C\tau$, as ranks | stem ≤ 150 | `algnov` |
 | The same between named classes, with products by the $h_i$ | stem ≤ 120, filtration ≤ 40 | `algnov`, not published |
 | The join: an isomorphism between the two programs' $E_2$ of $C\tau$, by a chain map of resolutions | stem + filtration ≤ 160, 18,224 degrees; carried on along the $h_i$, every class through stem 112 is settled, 251 are open in the stems 113 to 120 | `algnov chain-map`, not published |
-| Upper bounds for the 2-primary stems | 91 to 152 | `scripts/ext_bounds.py` |
+| Upper bounds for the 2-primary stems | 91 to 158 | `scripts/ext_bounds.py` |
 
 The 13 published names that did not fit the join are explained. Three rows of the published tables remain, and are on `/dissent/`.
 
@@ -71,7 +71,7 @@ For a bound none of this is needed: a differential out of stem $n$ ends in stem 
 
 Done on 2026-12-22:
 
-- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232; other products to 100.
+- **A.** Stage 1 writes its tables: `cmot_tables` in the fork. Classes, maps and products by the $h_i$ to stem + filtration 232, since 2026-12-23 to 240; products by the other classes to 232.
 - **B.** Stage 2 writes the differentials of $C\tau$ in the basis of stage 1, through stem 112, and proves for which classes all differentials
   vanish: every one through stem 95, all but one through stem 103.
 - **C.** Stage 3, the transport: `scripts/cofibre_transport.py`, the blind test `scripts/cofibre_blind_test.py`, and the published differentials as a

@@ -1,16 +1,16 @@
 {
  "kind": "number of classes per stem in the large Ext table over the C-motivic Steenrod algebra at the prime 2",
- "tmax": 231,
- "program": "https://github.com/konradvoelkel/sseq/blob/f2fe2a5/ext/examples/cmot.rs",
+ "tmax": 240,
+ "program": "https://github.com/konradvoelkel/sseq/blob/12b34b1c2d/ext/examples/cmot.rs",
  "table": "motivic-c-large.csv.gz",
- "table_sha256": "c9d2541e9257ac38655f4792f59f60ae654bd12a098cc885094c91547d6a05b4",
- "classes": 126459,
- "classes_free": 15563,
+ "table_sha256": "48e0ca6de558a34c5ca40f396cbbfd6e3eba9373d684f6935af39dbd3c59a46f",
+ "classes": 151596,
+ "classes_free": 17654,
  "complete_to_stem": {
-  "classical": 153,
-  "C": 115
+  "classical": 159,
+  "C": 120
  },
- "verification": "at tau = 1 the number of classes agrees with Zenodo 8021736 in all 26565 bidegrees of positive stem; e3 is computed from the d_2 published there; further checks in tests/test_ext_large.py",
+ "verification": "at tau = 1 the number of classes agrees with Zenodo 8021736 in all 28680 bidegrees of positive stem; e3 is computed from the d_2 published there; further checks in tests/test_ext_large.py",
  "columns": [
   "stem",
   "classical_e2",
@@ -133,11 +133,11 @@
   [113,65,32,691],
   [114,56,30,715],
   [115,58,34,737],
-  [116,68,36,null],
-  [117,80,37,null],
-  [118,80,36,null],
-  [119,75,38,null],
-  [120,73,32,null],
+  [116,68,36,753],
+  [117,80,37,780],
+  [118,80,36,803],
+  [119,75,38,829],
+  [120,73,32,852],
   [121,69,31,null],
   [122,70,35,null],
   [123,80,39,null],
@@ -170,6 +170,12 @@
   [150,138,70,null],
   [151,119,57,null],
   [152,120,55,null],
-  [153,120,50,null]
+  [153,120,50,null],
+  [154,136,59,null],
+  [155,146,68,null],
+  [156,155,72,null],
+  [157,184,88,null],
+  [158,189,91,null],
+  [159,176,90,null]
  ]
 }

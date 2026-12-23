@@ -5,7 +5,7 @@ import { subNum, supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";
 import { B } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
-import { EXT, EXT_FILES, MOD_TAU, SMALL } from "../ext.mjs";
+import { BOUND_STEMS, EXT, EXT_FILES, MOD_TAU, SMALL } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { arxiv, computedLine, crumbs, LEAN_MARK, leanLine, SUB, zenodo } from "./ext.mjs";
@@ -173,7 +173,9 @@ for (const p of PAGES) write(
     "not those of the sphere: they are the E₂ page of the Adams–Novikov spectral sequence of the classical sphere " +
     `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.18")}). A class that survives in stem n and weight w belongs to Adams–Novikov filtration 2w − n. ` +
     "The maps between the sphere and S/τ carry differentials from one to the other, and this is what the table is good for: " +
-    '<a href="/ext/large/#bounds">the bounds for the stems 91 to 152</a> use it. The chart alone determines no homotopy group of a sphere.</p>\n' +
+    '<a href="/ext/large/#bounds">the bounds for the stems ' +
+    `${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}` +
+    '</a> use it. The chart alone determines no homotopy group of a sphere.</p>\n' +
     `<p>The same for three small complexes modulo τ: the cofibres of ${SMALL.map((x) => `<a href="${x.path}">${x.name}</a>`).join(", ")}.</p>\n` +
     charts(MOD_TAU, "A filled circle is the image of a class over ℂ, an open one goes to a class that a power of τ kills.", p) +
     table(MOD_TAU, named, originOverC, p) +

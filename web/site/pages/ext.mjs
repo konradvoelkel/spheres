@@ -352,10 +352,11 @@ page(EXT.motivic.path, {
       'and again, with more of them, by <a href="/tools/#algebraic-novikov">the atlas’s program <code>algnov</code></a>, whose table is used here; ' +
       "the table over ℂ on this page says where nothing interferes.</li></ul>" +
       "<p>As a test the program was run with the known d₃ only up to stem 0, 30, 40, 60, 75 and 80. Up to stem 90 it never found a differential " +
-      `that the published tables do not have. In the stems 122 to 127, up to filtration 25, nothing it found contradicts the tables of Lin, Wang and Xu ` +
-      '(<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
+      `that the published tables do not have. In the stems 91 to 127 nothing it found contradicts the dataset of Lin, Wang and Xu (${zenodo(14272279, "Zenodo 14272279")}): ` +
+      "d₂ has the same rank in every place, d₃ has it in all 328 places where both decide it (in 106 it is not zero), and nowhere does the program find more differentials than their " +
+      'data allow (<a href="https://arxiv.org/abs/2412.10876">arXiv 2412.10876</a>). No person has refereed the argument yet.</p>' +
       "<p>The table of <code>algnov</code> has all 2,436 differentials of the published machine table, each from the same place with the same length, and its E₂ is " +
-      "what the table over ℂ predicts in all 26,874 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
+      "what the table over ℂ predicts in all 26,985 degrees up to stem 150. This compares numbers in each degree, not names of classes. The method is the one of the " +
       "published table, Guozhen Wang’s, and no person has reviewed the program.</p>" +
       "<p>What some of the bounds rest on:</p><ul>" +
       "<li><strong>94 and 95:</strong> two d₄ from stem 95, in filtrations 41 and 42. Isaksen, Wang and Xu published them, for the cofibre " +
@@ -368,14 +369,14 @@ page(EXT.motivic.path, {
       "<li><strong>108 and 109:</strong> one d₅ of the cofibre that is missing from the published classical chart.</li>" +
       "<li><strong>126 and 127:</strong> the differentials of the cofibre on the tower of h₀ in stem 127. That all but eight of its 64 classes do not survive is " +
       "a theorem: the group Ext¹ there has order 2⁸. The lengths of the differentials come from <code>algnov</code>; Lin, Wang and Xu have the same ones " +
-      "up to filtration 25. Without them the bounds are 2⁸¹ and 2⁹⁴.</li>" +
+      "up to filtration 25. Without them the bounds are 2⁸⁰ and 2⁹⁴.</li>" +
       "<li><strong>120, 121, 130 to 134, 139 to 144 and 147 to 150:</strong> differentials of the cofibre from stems beyond 120, from <code>algnov</code> alone. " +
       "The atlas knows no published table to compare them with. The next table names them.</li>" +
       "<li><strong>123 to 125:</strong> a d₃ from stem 124, filtration 7, a d₄ from stem 125, filtration 6, and two d₃ from stem 126, filtrations 4 and 6. " +
       "Lin, Wang and Xu have differentials of the same length in the sphere from these places.</li></ul>" +
       "<p>The 21 places in the cofibre of τ whose differentials come from <code>algnov</code> alone and carry a bound beyond stem 117. Without any one of them the two bounds " +
-      "in its row are higher by a factor 2. No other place beyond stem 127 with a differential is needed; for 141 to 143 it also matters that " +
-      "the table lists none in some places.</p>" +
+      "in its row are higher by a factor 2. No other place beyond stem 127 is needed. From stem 151 on, where the table " +
+      "of <code>algnov</code> ends, the bounds rest on d₂ and d₃ alone.</p>" +
       '<div class="tablewrap"><table><thead><tr><th scope="col">From stem</th><th scope="col">Bounds</th>' +
       '<th scope="col">Filtration (weight): differentials</th></tr></thead><tbody>' +
       ALGNOV_ALONE.map(([stem, bounds, places]) => `<tr><td>${stem}</td><td>${bounds}</td><td>${places}</td></tr>`).join("") +

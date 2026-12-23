@@ -1,6 +1,6 @@
 """Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
 
-    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--write]
+    uv run python scripts/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--lwx DIR] [--write]
 
 DIR holds the unpacked data sets 8021736 (Ext, products, d_2; Beauvais-Feisthauer, Chua, Chatham), 6987157 (Adams charts) and 6987227 (algebraic
 Novikov; both Isaksen, Wang, Xu) of Zenodo. FILE is data/algnov-150.csv of github.com/konradvoelkel/algnov: the algebraic Novikov spectral sequence by
@@ -20,6 +20,8 @@ from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 from typing import Any
+
+from ext_published_ranges import read as read_lwx
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
@@ -677,6 +679,40 @@ class Bounds:
         self.after_d2 = {n: e2[n] - r[n] - r[n + 1] for n in range(1, self.N)}
         self.bound = {n: e2[n] - S[n] - S[n + 1] for n in range(1, self.N)}
 
+    def compare_lwx(self, folder: Path) -> dict[str, Any]:
+        """Against the data of Lin, Wang and Xu in the stems 91 to 127, by ranks in each bidegree. A level 10000 - r
+        is the source of a d_r, undetermined if no value is given."""
+        listed: dict[Bideg, Counter[int]] = defaultdict(Counter)
+        unknown: dict[Bideg, list[int]] = defaultdict(list)
+        for x in read_lwx(folder / "S0_AdamsE2_ss.csv"):
+            level, k = int(x["level"]), (int(x["stem"]), int(x["s"]))
+            if 5000 < level < 9999 and level != 9000:
+                if x["diff"] == "[NULL]":
+                    unknown[k].append(10000 - level)
+                else:
+                    listed[k][10000 - level] += 1
+        ks = [k for k in self.s if KNOWN < k[0] <= 127]
+        d3 = [
+            k
+            for k in ks
+            if k in self.sources
+            and k not in self.undecided
+            and not any(r <= 3 for r in unknown[k])
+        ]
+        return {
+            "d2 differs": [k for k in ks if self.r2[k] != listed[k][2]],
+            "d3 compared": len(d3),
+            "of these nonzero": sum(1 for k in d3 if self.r3[k]),
+            "d3 differs": [k for k in d3 if self.r3[k] != listed[k][3]],
+            "more than they allow": [
+                k
+                for k in ks
+                if self.s[k] > sum(listed[k].values()) + len(unknown[k])
+            ],
+            "differentials found": sum(self.s[k] for k in ks),
+            "differentials listed": sum(sum(listed[k].values()) for k in ks),
+        }
+
     def compare(self) -> dict[str, Any]:
         """Against the published differentials, up to stem 90."""
         ks = [k for k in self.s if k[0] <= KNOWN]
@@ -715,6 +751,7 @@ def main() -> None:
         default=[],
         type=lambda s: tuple(int(x) for x in s.split(",")),
     )
+    ap.add_argument("--lwx", type=Path, help="folder of Zenodo 14272279")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
     b = Bounds(a.reference, a.seed, a.algnov, without=a.without)
@@ -743,6 +780,9 @@ def main() -> None:
         or c["stems below the published E_infinity"]
     ):
         raise SystemExit("contradicts the published differentials")
+    if a.lwx:
+        for name, v in b.compare_lwx(a.lwx).items():
+            print(f"Lin-Wang-Xu, {name}: {v}")
     out = [[n, b.after_d2[n], b.bound[n]] for n in range(KNOWN + 1, b.N)]
     print(" ".join(f"{n}:{x}/{y}" for n, x, y in out))
     if a.without:
