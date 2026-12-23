@@ -2507,6 +2507,44 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
   await expect(page.locator("#started-from")).toBeHidden();
 });
 
+test("the form accepts the stable column it was opened from (n=inf), and still refuses what is no index", async ({ page }) => {
+  await page.goto("/su/#cell=inf_3");
+  await page.locator("#drawer a", { hasText: "Add information" }).click();
+  await expect(page).toHaveURL(/\/contribute\/\?/);
+  const target = page.locator("#f-target");
+  await expect(target).toHaveValue("n=inf");
+  const valid = () => target.evaluate((field) => field.checkValidity());
+  expect(await valid()).toBe(true);
+  for (const [value, ok] of [["n = inf", true], ["p=3,q=2", true], ["n=-1", true], ["k=inf", false], ["n=infinite", false]]) {
+    await target.fill(value);
+    expect([value, await valid()]).toEqual([value, ok]);
+  }
+});
+
+test("an accepted submission links what it became: an effort, a tool, a problem, a reference", async ({ page, request }) => {
+  const atlas = await (await request.get("/atlas.json")).json();
+  const effort = atlas.efforts.find((ef) => ef.kind !== "tool");
+  const tool = atlas.efforts.find((ef) => ef.kind === "tool");
+  const became = [
+    ["efforts", effort.id, `/lean/#effort-${effort.id}`],
+    ["efforts", tool.id, `/tools/others/#effort-${tool.id}`],
+    ["problems", atlas.problems[0].id, `/open/#problem-${atlas.problems[0].id}`],
+    ["references", atlas.references[0].id, `/refs/#ref-${atlas.references[0].id}`],
+  ];
+  const row = { id: 1, status: "published", created: "2026-12-16T12:00:00Z", description: "x" };
+  const applied = became.map(([collection, id]) => ["add", collection, id]);
+  await page.route("**/api/submissions", (route) => route.fulfill({ json: [{ ...row, applied }] }));
+  await page.goto("/submissions/");
+  const links = page.locator("ol.submissions dt:text-is('Became') + dd a");
+  await expect(links).toHaveCount(became.length);
+  for (const [i, [, id, url]] of became.entries()) {
+    await expect(links.nth(i)).toHaveAttribute("href", url);
+    await expect(links.nth(i)).not.toHaveText(id);
+    const [path, anchor] = url.split("#");
+    expect(await (await request.get(path)).text()).toContain(`id="${anchor}"`);
+  }
+});
+
 test("a recent preprint whose proofs were not checked is named under the answer and marked on /refs/", async ({
   request,
 }) => {
