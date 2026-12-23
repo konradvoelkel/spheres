@@ -97,7 +97,7 @@ export const SUB = (path) =>
       ],
     ],
     [
-      "Mod τ",
+      "Spectra",
       path.startsWith(MOD_TAU.path)
         ? [[MOD_TAU.path, "Sphere"], ...SMALL.map((x) => [x.path, `Cofibre of ${x.name}`])].map(([to, text]) => [to, text, "", null, path === to])
         : [],
