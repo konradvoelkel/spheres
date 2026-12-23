@@ -5019,3 +5019,13 @@ Each `example` and each new `summary` was written from the passages at its citat
 Methods entered at tables and rules (`techniques`), from what the sources say of themselves: Toda 1962 (Introduction); Mimura–Toda 1963 (p. 38); Mimura–Mori–Oda 1974 (p. 277); Oda 1977 (p. 202)
 and 1979 (p. 49, also for Mimura 1965, which was not read for this); Miyauchi–Mukai and Yang–Wu (abstracts); Toda 2003 (abstract); Isaksen–Wang–Xu 2023 (Chapter 1); Serre 1951 and 1953.
 Not entered: Toda 1966 and 1968.
+
+## Log, 2026-12-23 (Claude, the references' bibliographic data and notes, SPEC §13.49)
+
+- DOIs, volumes, pages and years: 108 DOIs added and 29 works listed as preprints given their published version, each from the publisher's record at Crossref, matched by title, authors
+  and, where the atlas had them, volume and pages. The published versions themselves were not opened; `read` still names the version that was. Years: the year of the volume, where the
+  record gives only the online date (Proc. AMS 149, Trans. AMS 370 and 374, J. Eur. Math. Soc. 24).
+- Left as they are because the records disagree: Röndigs–Spitzweck–Østvær 2024 (pp. 1019–1086 on arXiv, 1017–1084 at Crossref) and Barratt–Jones–Mahowald 1983 (pp. 9–23 in later
+  bibliographies, 9–22 at Crossref).
+- The old `note` texts, with the dates of receipt, the copies used, their hashes and the origin of each bibliographic record, are in `data/atlas.yaml` at commit `7d447dd9`. The one hash that
+  stood only there: the Resolution Lean overview, SHA-256 beginning `4e1dd19a2ce5eab2`.

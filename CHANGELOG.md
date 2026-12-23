@@ -39,6 +39,10 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   entries). Gaps in proofs and values corrected by later work are no longer called errors. The page starts with the atlas's own corrections since 7 December, and every entry has a link by which an author can object.
 - The entry on $\pi^{C_2}_{15,8}$ is open again and named after what it disputes, a group in Mahowald's table of 1967: only the atlas's own argument speaks against it. Two entries that contradicted the page
   or themselves are corrected (stem 40 in Mahowald–Tangora 1967, $\pi_{23}(E_7)$ in Kachi 1968).
+- [References](https://spheres.konradvoelkel.com/refs/): each work now says separately what it contains, how its notation translates to the atlas's, and what was read here (in the data
+  the fields `contains`, `notation` and `read` take the place of `note`). 108 DOIs added, 29 preprints given with their published version, and all works
+  [as one BibTeX file](https://spheres.konradvoelkel.com/data/spheres.bib). Corrected: the site said that 906 papers had been read in full; most were read in part, and all of them, on this first
+  reading, only for their statements and not their proofs.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
   `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), its bound for stem 126 (now $2^{10}$ from the dataset of Lin, Wang

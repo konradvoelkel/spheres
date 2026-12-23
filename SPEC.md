@@ -1826,7 +1826,7 @@ references and locators below show the shape only):
 - **Sources not yet seen** (Konrad, 2026-12-06): a reference of which no version has been read, because no copy is at
   hand, carries `not_seen: {wanted, searched}`: what reading it would settle, and where and when it was looked for.
   Every citation of it is `second_hand` (**E091**). `/refs/` lists these works in a section of their own below the
-  references ("Sources not yet seen"), with a badge in the list, so that a reader with access can help. The flag is
+  references ("Sources not yet seen"; those that nothing cites are named apart), with a badge in the list, so that a reader with access can help. The flag is
   dropped once a copy has been read.
 
 ### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
@@ -2910,9 +2910,23 @@ cites the tables and says that the reading is the atlas's.
 
 ### 13.48 The atlas says "we" (Konrad, 2026-12-23)
 
-Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site. The
+Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, with one exception: the passage at the
+top of `/about/` on who does what, in words Konrad approved, where Konrad speaks about their own part. The
 sentences a contributor ticks in the form ("I agree …") keep theirs: there the reader speaks. Applied to the home page and `/about/`; other
 prose follows when it is touched. "The atlas's conclusion" as the name of a mark (§13.43) stays.
+
+### 13.49 What a reference says of itself (Konrad, 2026-12-23; implemented the same day)
+
+A reference's `note` had mixed three things: what the work proves, how its notation translates, and how the copy that was read looked. It is
+replaced by three optional fields, shown on `/refs/` in this order: **`contains`** (statements the atlas uses, with their numbers), **`notation`** (the work's
+conventions in the atlas's terms) and **`read`** (version and pages, or "Not read"). `note` stays for a remark that fits none of them. Whose copy it was, hashes,
+text layers, dates of receipt and the origin of a DOI belong in `docs/VERIFICATION.md`; `tests/test_references.py` refuses them here.
+
+- **Published versions.** `venue`, `volume`, `pages`, `year` and `doi` are those of the published version where there is one; `read` says which version was read, and
+  that the published one was not compared if it was not. The id keeps the year it was given.
+- **The count of papers read** on `/`, `/about/` and `/refs/` is not a count of papers read in full: the first reading looked only for statements, not for proofs, and
+  most papers were read in part.
+- **`/data/spheres.bib`** has every reference as BibTeX.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, live since 2026-12-06)
 

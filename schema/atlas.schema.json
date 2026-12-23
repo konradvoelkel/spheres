@@ -1153,9 +1153,21 @@
           "type": "string",
           "pattern": "^https://\\S+$"
         },
+        "contains": {
+          "type": "string",
+          "description": "What the work contains that the atlas uses: statements with their numbers (SPEC 13.49). Markdown with $...$ math."
+        },
+        "notation": {
+          "type": "string",
+          "description": "How the work's notation and conventions translate to the atlas's (SPEC 13.49). Markdown with $...$ math."
+        },
+        "read": {
+          "type": "string",
+          "description": "What was read here: version and pages; or that it was not read (SPEC 13.49). Nothing about whose copy it was or how the file was opened: that belongs in docs/VERIFICATION.md."
+        },
         "note": {
           "type": "string",
-          "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+          "description": "A remark that fits none of `contains`, `notation`, `read`. Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
         },
         "proofs_unchecked": {
           "const": true,

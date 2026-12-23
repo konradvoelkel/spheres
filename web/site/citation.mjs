@@ -27,7 +27,8 @@ export function citeBlock(id, args, what) {
     `data-copy="${id}-txt" hidden>Copy as text</button></p>`
   );
 }
-function refBibtex(r) {
+const BIB_TYPE = { article: "article", book: "book", incollection: "incollection", thesis: "phdthesis" };
+export function refBibtex(r) {
   const f = [];
   const add = (k, v) => {
     if (v) f.push(`  ${k.padEnd(13)}= {${v}},`);
@@ -43,6 +44,12 @@ function refBibtex(r) {
     add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue));
     add("volume", r.volume);
   }
+  if (r.type === "incollection") {
+    add("booktitle", bibText(r.venue));
+    add("volume", r.volume);
+    add("pages", r.pages ? r.pages.replace("–", "--") : "");
+  }
+  if (r.type === "thesis") add("school", bibText(r.venue));
   add("year", String(r.year));
   add("doi", r.doi);
   if (r.arxiv) {
@@ -50,7 +57,7 @@ function refBibtex(r) {
     add("archiveprefix", "arXiv");
   }
   if (r.url && !r.doi && !r.arxiv) add("url", r.url);
-  return `@${{ article: "article", book: "book" }[r.type] || "misc"}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
+  return `@${BIB_TYPE[r.type] || "misc"}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
 }
 export function citeBox(it) {
   const cits = (it.citations || []).filter((c) => refs[c.ref]);

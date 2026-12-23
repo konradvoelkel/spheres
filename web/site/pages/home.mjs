@@ -117,8 +117,8 @@ page("/", {
     "\n" +
     // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
     '<p class="lede">We, Konrad Völkel and Claude, an AI model, built it together. Claude went through ' +
-    `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them in full and wrote down ` +
-    "each value together with its source. Because the theories are related, a group known in one of them often determines a " +
+    `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them, at first only for ` +
+    "their statements, not their proofs, and wrote down each value together with its source. Because the theories are related, a group known in one of them often determines a " +
     "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +
     "still unknown. Nearly every group is also stated in Lean" +
     // a build without the Lean audit knows no proofs: leave the count out rather than print 0

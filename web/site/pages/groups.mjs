@@ -30,7 +30,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { itemBadge, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { citeInline, citeRole, SRC_SKIP } from "../sources.mjs";
+import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
 import { allItems } from "../templates.mjs";
@@ -58,7 +58,7 @@ import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, RANGES, rangeText, 
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
 const valueItem = (cand) =>
   cand.origin === "transport" && cand.root && kindOf(cand.root)[1] ? cand.root : cand.origin_id;
-const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${esc(c.locator)}` : ""}`;
+const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}`;
 /**
  * A value's source on one line, with its locator where the data fixes it: the cell's own citations; else the item's
  * first citation (an entry, a family and a rule are about every cell they give); for a table, whose citations may each
@@ -152,7 +152,7 @@ function groupSources(used) {
           .map(
             (c) =>
               `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
-              `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}</li>`,
+              `${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}${citeRole(c)}</li>`,
           )
           .join("") || "<li>No citation.</li>"
       }</ul></li>`;
