@@ -146,3 +146,19 @@ differentials of length $p$. It says nothing about products and group extensions
 
 **The algorithm.** With $\eta_R(\ell_1)=\ell_1+t_1$ the differential on $\ell_1^aE$ is $\sum_i\binom ai\ell_1^i\varphi_{a-i}(E)$, so only monomials without $\ell_1$ need the right unit. This and storing boundaries as runs under multiplication by
 $v_0=p$ made the program fast enough: $p=23$, $t\le620$ took 35 s and 0.64 GB on one thread, where the first version needed 3.4 GB to $t=600$.
+
+**Ranges** (measured 2026-12-23: 2 threads, at most 4 minutes and 3.5 GB of memory per run; the forecast is a power law through these runs, for an hour and 32 GB):
+
+| $p$ | groups published to stem | table complete to stem | last run | forecast |
+|---|---|---|---|---|
+| 3 | 108 ($E_2$ to 158) | 231 | 125 s, 1.5 GB | 390 to 420 |
+| 5 | 999 | 864 | 138 s, 1.7 GB | 1,250 to 1,350 |
+| 7 | 2,099 | 2,176 | 148 s, 2.6 GB | 3,100 |
+| 11 | 8,139 | 6,538 | 80 s, 2.2 GB | 10,000 |
+| 13 | 13,415 | 10,322 | 127 s, 3.3 GB | 14,900 |
+| 17 | 29,919 | 18,298 | 124 s, 3.2 GB | 26,000 |
+| 19 | 41,723 | 23,688 | 132 s, 3.2 GB | 34,000 |
+| 23 | 73,875 | 35,698 | 125 s, 3.0 GB | 56,000 |
+
+Time grows like $T^7$ to $T^9$, memory like $T^5$ to $T^7$. From 7 on the memory is the limit, and two threads are enough to fill 32 GB in about an hour. So 17, 19 and 23 stay inside the published range either way.
+At 3, 5, 7, 11, 13 a longer run would go beyond it. The longer tables were checked as the short ones: lines 1 and 2 and Theorem 4.4.20 in the whole range, `sseq` as above, and equality with the shorter outputs.

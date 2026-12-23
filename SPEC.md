@@ -2891,7 +2891,8 @@ cites the tables and says that the reading is the atlas's.
 
 - **What.** The $E_2$ term of the Adams–Novikov spectral sequence of the sphere at the primes 3 to 23, computed by the atlas's program `oddnov`: `/ext/odd/` and one page for each
   prime. At an odd prime the motivic $E_2$ page over ℂ is the classical one with τ adjoined, so there is no motivic page.
-- **Range.** Per prime what one run of at most an hour and 32 GB of memory reaches on Konrad's machine. `complete_to_stem` in the file; outside nothing is claimed.
+- **Range.** Per prime what one run reaches: so far at most 4 minutes and 3.5 GB of memory; Konrad asked for an hour and 32 GB, which waits for the machine. `complete_to_stem` and `program_run`
+  in the file say what was done; outside nothing is claimed.
 - **File.** `data/ext/adams-novikov-P.json`, written by `scripts/odd_prime_tables.py` from the program's output: a row per class of filtration $s\ge2$ with its products by $p$, $\alpha_1$, $\beta_1$, the groups,
   and the published differentials with their sources. The line $s=1$ is the image of $J$ and is stated as a formula. Names only where Miller–Ravenel–Wilson's Theorem 2.6 fixes the class up to a unit, and for its
   products with $\alpha_1$ and $\beta_1$.
