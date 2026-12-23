@@ -25,7 +25,7 @@ What you enter in the form is stored on the server for moderation (Art. 6(1)(a) 
 
 Suggestions are open to people aged 18 or over. What you write in the form (description, value, locator) you dedicate to the public domain under CC0 1.0, as the form says next to its checkbox; this cannot be withdrawn for what has already entered the dataset, but your consent to the storage of your submission and of your e-mail can. An accepted suggestion becomes part of the atlas's dataset, which is published under CC BY 4.0 with a public history; your name and e-mail never enter that dataset or its history.
 
-To prepare a suggestion, a moderator may send its mathematical content (reference, description, value, cell; **never your name or e-mail**) to the Claude API of Anthropic PBC (San Francisco, USA), which reads the cited source and drafts an entry for the moderator. Anthropic processes this content to return the draft, under its commercial terms and data processing addendum, which provides standard contractual clauses for the transfer to the USA (Art. 6(1)(f) GDPR: checking suggestions against their sources). Don't put personal data into the description.
+To prepare a suggestion, a moderator may send everything you entered in the form **except your name and e-mail address**, with the submission's number and date, to the Claude API of Anthropic PBC (San Francisco, USA), which reads the cited source and drafts an entry for the moderator. Anthropic processes this content to return the draft, under its commercial terms and data processing addendum, which provides standard contractual clauses for the transfer to the USA (Art. 6(1)(f) GDPR: checking suggestions against their sources). Don't put personal data into the description.
 
 ## Backups
 

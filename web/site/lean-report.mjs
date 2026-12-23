@@ -37,12 +37,18 @@ export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 export const nProofsClassical = LN.statements.filter(
   (s) => s.proof === "edited" && ["classical_unstable", "classical_stable"].includes(s.atlas),
 ).length;
-// proved in this project on TauCeti's fibrations: ClassicalGroupsValues.lean
+// proved in this project on TauCeti's fibrations: ClassicalGroupsValues.lean; `exceptional` holds the cells of G₂
 export const nProofsGroups = LN.statements.filter(
-  (s) => s.proof === "edited" && /^classical_(su|so|sp)$/.test(s.atlas),
+  (s) => s.proof === "edited" && /^(classical_(su|so|sp)|exceptional)$/.test(s.atlas),
 ).length;
 // proved in this project: EquivariantRange.lean
 export const nProofsC2 = LN.statements.filter((s) => s.proof === "edited" && s.atlas.startsWith("c2_")).length;
+export const nProofsMotivic = LN.statements.filter(
+  (s) => s.proof === "edited" && ["motivic_unstable", "motivic_stable"].includes(s.atlas),
+).length;
+// a proof in an atlas that no sentence of the page counts must not land in another count (G₂ once stood as motivic)
+if (nProofsClassical + nProofsGroups + nProofsC2 + nProofsMotivic !== nProofs)
+  throw new Error("lean-report: a Lean proof belongs to none of the groups that /lean/ counts");
 // proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this
 // number first)
 export const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;

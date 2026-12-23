@@ -59,8 +59,9 @@ page("/ext/explainer/", {
     "carries a filtration — a chain of subgroups — and E<sub>∞</sub> is the associated graded of that filtration: the " +
     "successive quotients, not the group. Two groups with the same quotients can differ: a stem with two surviving " +
     "classes may be ℤ/4 or ℤ/2 ⊕ ℤ/2, and deciding which is the <em>extension problem</em>, the third of " +
-    `the <a href="/ext/">four steps</a>. So the count of surviving classes gives an order at most, never a group: ` +
-    "n classes allow at most 2<sup>n</sup> elements in the 2-primary part.</p>\n" +
+    `the <a href="/ext/">four steps</a>. So in a positive stem the number n of surviving classes gives the ` +
+    "order of the 2-primary part, 2<sup>n</sup>, but in general not the group. While some differentials are unknown, " +
+    "the classes still left give only an upper bound for the order.</p>\n" +
     "<p>Two more things are needed before a page is a proof: that the spectral sequence converges to what one wants " +
     "(for the classical Adams spectral sequence, the stems completed at 2 — " +
     `${arxiv("1501.02872", "Guillou–Isaksen", "p. 1")}; over ℂ, ${cite("DuggerIsaksen2010", "Corollary 7.15")}), and ` +
@@ -83,8 +84,9 @@ page("/ext/explainer/", {
     "<p>Motivic homotopy theory over ℂ has the same spectral sequence with one grading more, the weight, and scalars " +
     "𝔽₂[τ] instead of 𝔽₂, where τ has weight −1. Its differentials respect the weight. Setting τ = 1 gives the " +
     "classical picture back, so the motivic page contains the classical one and knows something the classical page " +
-    "does not: a classical differential comes from a motivic one, and a motivic one cannot change the weight. A pair " +
-    "of classes whose weights do not match is therefore safe from each other. " +
+    "does not: a classical differential comes from a motivic one, and a motivic one keeps the weight. Since τ " +
+    "lowers it by one, a class can hit a class of the same weight, or a τ-multiple of a class of larger weight, but " +
+    "not a class of smaller weight; only τ-torsion can interfere with this, and the bounds take it into account. " +
     `<a href="${EXT.motivic.path}">The page over ℂ</a> carries the weights and the τ-torsion, and ` +
     `<a href="${LARGE.path}#bounds">the bounds</a> are built on them.</p>\n` +
     // 4. the cofibre of tau
