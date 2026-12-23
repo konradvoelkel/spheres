@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Steenrod.HomFree
 import AtlasOfSpheres.Theory.Steenrod.MotivicResolution
 import AtlasOfSpheres.Theory.Steenrod.SteenrodExt
 
@@ -260,6 +261,41 @@ theorem nonempty_ext_equiv_of_surjective (s : ℕ) {Q : Type} [AddCommGroup Q] [
   exact ⟨((ψ.quotKerEquivOfSurjective hψ).symm.trans (Submodule.quotEquivOfEq _ _ e)).trans
     (φ.quotKerEquivOfSurjective hφ)⟩
 
+include ht hY h𝒜 in
+/-- **`Extˢ⁺¹(M, Y)` from pairs.** If the maps `Cₛ ⟶ Y` are the families of scalars on sets `G s`,
+and the differential pairs these coordinates with the coefficient `a`, then `Extˢ⁺¹(M, Y)` is free on
+the coordinates in no pair, plus a copy of `k/a` for each target. -/
+theorem nonempty_ext_equiv_of_pairs {a : k} (ha : ∀ x : k, a * x = 0 → x = 0) {G : ℕ → Type}
+    (e : ∀ s, (free 𝒜 (R.deg s) ⟶ Y) ≃ₗ[k] (G s → k)) (p : ∀ s, G (s + 1) → Option (G s))
+    (hd : ∀ s f, e (s + 1) (R.d s ≫ f) = pairMap a (p s) (e s f)) (s : ℕ)
+    (hp : ∀ b b' x, p s b = some x → p s b' = some x → b = b')
+    (hpq : ∀ c b, p (s + 1) c = some b → p s b = none) :
+    Nonempty (Ext.{0} M Y (s + 1) ≃ₗ[k] ({b // p s b = none ∧ ∀ c, p (s + 1) c ≠ some b} → k) ×
+      ({b // p s b ≠ none} → k ⧸ (Ideal.span {a} : Ideal k))) := by
+  obtain ⟨φ, hφ, hker⟩ := exists_pairMap_cohomology a ha (p s) (p (s + 1)) hp hpq
+  have hmem (f : LinearMap.ker (Linear.leftComp k Y (R.d (s + 1)))) :
+      e (s + 1) f.1 ∈ LinearMap.ker (pairMap a (p (s + 1))) := by
+    rw [LinearMap.mem_ker, ← hd]
+    have h0 : R.d (s + 1) ≫ f.1 = 0 := f.2
+    rw [h0, map_zero]
+  refine R.nonempty_ext_equiv_of_surjective ht hY h𝒜 s
+    (φ.comp (((e (s + 1)).toLinearMap.comp (Submodule.subtype _)).codRestrict _ hmem)) ?_ ?_
+  · intro y
+    obtain ⟨⟨x, hx⟩, rfl⟩ := hφ y
+    refine ⟨⟨(e (s + 1)).symm x, ?_⟩, congrArg φ (Subtype.ext ((e (s + 1)).apply_symm_apply x))⟩
+    refine (e (s + 2)).injective (Eq.trans ?_ (map_zero _).symm)
+    refine (hd (s + 1) ((e (s + 1)).symm x)).trans ?_
+    rw [(e (s + 1)).apply_symm_apply x]
+    exact hx
+  · intro f
+    refine (hker _).trans ⟨?_, ?_⟩
+    · rintro ⟨g, hg⟩
+      refine ⟨(e s).symm g, (e (s + 1)).injective ?_⟩
+      rw [hd, LinearEquiv.apply_symm_apply]
+      exact hg
+    · rintro ⟨g, hg⟩
+      exact ⟨e s g, (hd s g).symm.trans (congrArg (e (s + 1)) hg)⟩
+
 end TruncatedResolution
 
 /-- `Ext^{s,t}(𝔽₂[τ], 𝔽₂[τ])` over the ℂ-motivic Steenrod algebra, an `𝔽₂[τ]`-module. -/
@@ -296,38 +332,9 @@ variable {c : ExtCertificateC}
 of degree `t`. -/
 noncomputable def homEquivFree (c : ExtCertificateC) (s t : ℕ) :
     (free MotivicSteenrod.deg (c.base.fam s) ⟶ pointC.shiftObj (t : ℤ)) ≃ₗ[F2τ]
-      ({i : Fin (c.base.num s) // c.base.dgr s i = t} → F2τ) where
-  toFun f i := ((freeHomEquiv (pointC.shiftObj (t : ℤ)) f i.1 : pointC.shiftObj (t : ℤ)) : Fτ)
-  invFun g := (freeHomEquiv (pointC.shiftObj (t : ℤ))).symm fun i ↦
-    if h : c.base.dgr s i = t then
-      ⟨(g ⟨i, h⟩ : Fτ), by
-        have : c.base.fam s i = (t : ℤ) := by unfold ExtCertificate.fam; exact_mod_cast h
-        rw [this, pointC_shift_piece_self]; trivial⟩
-    else ⟨0, zero_mem _⟩
-  map_add' f g := rfl
-  map_smul' a f := rfl
-  left_inv f := by
-    refine (freeHomEquiv (pointC.shiftObj (t : ℤ))).injective ?_
-    rw [LinearEquiv.apply_symm_apply]
-    funext i
-    apply Subtype.ext
-    by_cases h : c.base.dgr s i = t
-    · simp [h]
-    · have hmem := (freeHomEquiv (pointC.shiftObj (t : ℤ)) f i).2
-      have : c.base.fam s i ≠ (t : ℤ) := by unfold ExtCertificate.fam; exact_mod_cast h
-      generalize hz : ((freeHomEquiv (pointC.shiftObj (t : ℤ)) f i : pointC.shiftObj (t : ℤ))) = z
-        at hmem ⊢
-      rw [pointC_shift_piece _ this] at hmem
-      simp only [h, dite_false]
-      exact ((Submodule.mem_bot _).1 hmem).symm
-  right_inv g := by
-    funext i
-    change ((freeHomEquiv (pointC.shiftObj (t : ℤ))
-      ((freeHomEquiv (pointC.shiftObj (t : ℤ))).symm _) i.1 : pointC.shiftObj (t : ℤ)) : Fτ) = _
-    rw [LinearEquiv.apply_symm_apply]
-    simp [i.2]
-    rfl
-
+      ({i : Fin (c.base.num s) // c.base.dgr s i = t} → F2τ) :=
+  homFreeEquiv (fun i : Fin (c.base.num s) ↦ c.base.dgr s i)
+    (fun _ ↦ pointC_shift_piece (t : ℤ)) (pointC_shift_piece_self (t : ℤ))
 
 /-! ### The differentials of `Hom(C, 𝔽₂[τ]{t})` -/
 
@@ -372,14 +379,6 @@ theorem aug_dgen (hc : c.Valid) {s i : ℕ} (hi : i < c.base.num (s + 1)) (j : F
       · simp [h]
   exact key _ fun q hq ↦ (hc.exists_term hi hq).1
 
-/-- A map out of a free module is determined by the images of the generators: `f z = ∑ⱼ zⱼ • f(eⱼ)`.
--/
-theorem hom_apply_sum {n : ℕ} {dg : Fin n → ℤ} {M : GradedModuleCat.{0} MotivicSteenrod.deg}
-    (f : free MotivicSteenrod.deg dg ⟶ M) (z : free MotivicSteenrod.deg dg) :
-    f.hom z = ∑ j, z j • f.hom (freeGenerator j) := by
-  conv_lhs => rw [← (freeHomEquiv M).symm_apply_apply f, freeHomEquiv_symm_apply, freeLift_apply]
-  rfl
-
 /-- The cochain differential on a map `f : Cₛ ⟶ 𝔽₂[τ]{t}`: `(d ≫ f)(eᵢ) = ∑ⱼ ucoef s i j • f(eⱼ)`.
 -/
 theorem Valid.diff_comp_apply (hc : c.Valid) {s : ℕ} (t : ℤ) (i : Fin (c.base.num (s + 1)))
@@ -389,7 +388,7 @@ theorem Valid.diff_comp_apply (hc : c.Valid) {s : ℕ} (t : ℤ) (i : Fin (c.bas
         c.ucoef s i j • ((f.hom (freeGenerator j) : pointC.shiftObj t) : Fτ) := by
   change (f.hom ((hc.diff s).hom (freeGenerator i)) : pointC.shiftObj t) = _
   rw [show (hc.diff s).hom (freeGenerator i) = c.dgen s i from freeLift_generator _ i,
-    hom_apply_sum]
+    free_hom_apply_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [smul_pointC_shift, aug_dgen hc i.2 j]
   rfl
@@ -552,61 +551,38 @@ abbrev FreeGens (c : ExtCertificateC) (s t : ℕ) : Type :=
 abbrev TorsionGens (c : ExtCertificateC) (s t : ℕ) : Type :=
   {i : c.Gens (s + 1) t // c.partner s t i ≠ none}
 
+/-- Two generators do not have the same partner. -/
+theorem partner_inj (h : c.pairCheck = true) {s t : ℕ} (b b' : c.Gens (s + 1) t) (x : c.Gens s t)
+    (hb : c.partner s t b = some x) (hb' : c.partner s t b' = some x) : b = b' := by
+  have h1 := (partner_eq_some h b x).1 hb
+  have h2 := (partner_eq_some h b' x).1 hb'
+  rcases units_of_pairCheck h s b.1 b.1.2 with hu | ⟨j, hu, -, -, -, -, h3⟩
+  · simp [hu] at h1
+  · rw [h1] at hu
+    exact (Subtype.ext (Fin.ext (h3 b'.1 b'.1.2 (h2.trans hu)))).symm
+
+/-- A partner has no partner itself. -/
+theorem partner_partner (h : c.pairCheck = true) {s t : ℕ} (l : c.Gens (s + 2) t)
+    (b : c.Gens (s + 1) t) (hl : c.partner (s + 1) t l = some b) : c.partner s t b = none := by
+  have h1 := (partner_eq_some h l b).1 hl
+  rcases units_of_pairCheck h (s + 1) l.1 l.1.2 with hu | ⟨j, hu, -, -, -, h3, -⟩
+  · simp [hu] at h1
+  · rw [h1] at hu
+    simp only [List.cons.injEq, Prod.mk.injEq, and_true] at hu
+    rw [partner_eq_none h, hu]
+    exact h3
+
 /-- **`Extˢ⁺¹,ᵗ` from the pairs**: a copy of `𝔽₂[τ]` for each generator in no pair, and a copy of
 `𝔽₂[τ]/τ` for each generator whose `τ`-multiple is a coboundary. -/
 theorem Valid.nonempty_ext_equiv (hc : c.Valid) (h : c.pairCheck = true) {s t : ℕ}
     (ht : t ≤ c.base.top) :
     Nonempty (ExtC (s + 1) t ≃ₗ[F2τ]
-      (c.FreeGens s t → F2τ) × (c.TorsionGens s t → F2τ ⧸ (Ideal.span {τ} : Ideal F2τ))) := by
-  obtain ⟨φ, hφ, hker⟩ := exists_pairMap_cohomology (τ : F2τ)
-    (fun x hx ↦ (mul_eq_zero.1 hx).resolve_left Polynomial.X_ne_zero)
-    (c.partner s t) (c.partner (s + 1) t)
-    (fun b b' x hb hb' ↦ by
-      have h1 := (partner_eq_some h b x).1 hb
-      have h2 := (partner_eq_some h b' x).1 hb'
-      rcases units_of_pairCheck h s b.1 b.1.2 with hu | ⟨j, hu, -, -, -, -, h3⟩
-      · simp [hu] at h1
-      · rw [h1] at hu
-        exact (Subtype.ext (Fin.ext (h3 b'.1 b'.1.2 (h2.trans hu)))).symm)
-    (fun l b hl ↦ by
-      have h1 := (partner_eq_some h l b).1 hl
-      rcases units_of_pairCheck h (s + 1) l.1 l.1.2 with hu | ⟨j, hu, -, -, -, h3, -⟩
-      · simp [hu] at h1
-      · rw [h1] at hu
-        simp only [List.cons.injEq, Prod.mk.injEq, and_true] at hu
-        rw [partner_eq_none h, hu]
-        exact h3)
-  let e := homEquivFree c (s + 1) t
-  have hmem (f : LinearMap.ker (Linear.leftComp F2τ (pointC.shiftObj (t : ℤ))
-      (hc.diff (s + 1)))) :
-      e f.1 ∈ LinearMap.ker (pairMap (τ : F2τ) (c.partner (s + 1) t)) := by
-    rw [LinearMap.mem_ker]
-    refine (hc.homEquivFree_diff h (s + 1) t f.1).symm.trans ?_
-    have h0 : hc.diff (s + 1) ≫ f.1 = 0 := f.2
-    rw [h0, map_zero]
-  let Φ : LinearMap.ker (Linear.leftComp F2τ (pointC.shiftObj (t : ℤ)) (hc.diff (s + 1))) →ₗ[F2τ]
-      (c.FreeGens s t → F2τ) × (c.TorsionGens s t → F2τ ⧸ (Ideal.span {τ} : Ideal F2τ)) :=
-    φ.comp ((e.toLinearMap.comp (Submodule.subtype _)).codRestrict _ hmem)
-  refine hc.resolution.nonempty_ext_equiv_of_surjective (Y := pointC.shiftObj (t : ℤ)) (t := t)
-    (by exact_mod_cast ht) (fun _ ↦ pointC_shift_piece t) (fun _ ↦ deg_eq_bot) s
-    Φ ?_ ?_
-  · intro y
-    obtain ⟨⟨x, hx⟩, rfl⟩ := hφ y
-    refine ⟨⟨e.symm x, ?_⟩, congrArg φ (Subtype.ext (e.apply_symm_apply x))⟩
-    refine (homEquivFree c (s + 2) t).injective (Eq.trans ?_ (map_zero _).symm)
-    refine (hc.homEquivFree_diff h (s + 1) t (e.symm x)).trans ?_
-    rw [show homEquivFree c (s + 1) t (e.symm x) = x from e.apply_symm_apply x]
-    exact hx
-  · intro f
-    refine (hker _).trans ⟨?_, ?_⟩
-    · rintro ⟨g, hg⟩
-      refine ⟨(homEquivFree c s t).symm g, e.injective ?_⟩
-      refine (hc.homEquivFree_diff h s t _).trans ?_
-      rw [LinearEquiv.apply_symm_apply]
-      exact hg
-    · rintro ⟨g, hg⟩
-      refine ⟨homEquivFree c s t g, ?_⟩
-      exact (hc.homEquivFree_diff h s t g).symm.trans (congrArg e hg)
+      (c.FreeGens s t → F2τ) × (c.TorsionGens s t → F2τ ⧸ (Ideal.span {τ} : Ideal F2τ))) :=
+  hc.resolution.nonempty_ext_equiv_of_pairs (Y := pointC.shiftObj (t : ℤ)) (t := t)
+    (by exact_mod_cast ht) (fun _ ↦ pointC_shift_piece t) (fun _ ↦ deg_eq_bot)
+    (fun x hx ↦ (mul_eq_zero.1 hx).resolve_left Polynomial.X_ne_zero) (G := fun s ↦ c.Gens s t)
+    (fun s ↦ homEquivFree c s t) (fun s ↦ c.partner s t) (fun s f ↦ hc.homEquivFree_diff h s t f) s
+    (partner_inj h) (partner_partner h)
 
 end ExtCertificateC
 

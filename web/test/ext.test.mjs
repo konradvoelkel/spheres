@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesOverC, extChart, extName, inWeight, LEAN_TO, leanVerified, nameOf, twoLength } from "../lib/ext.mjs";
+import { atTauOne, classesModTau, classesOverC, extChart, extName, inWeight, LEAN_TO, leanVerified, nameOf, twoLength } from "../lib/ext.mjs";
 import { oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
@@ -21,14 +21,22 @@ const leanPlaces = (path, name) => {
 };
 const places = (cs) => cs.filter(leanVerified).map((c) => `${c.f},${c.stem + c.f}`).sort();
 
-test("the classes marked as Lean-verified are those of the two theorems", () => {
+test("the classes marked as Lean-verified are those of the theorems", () => {
   assert.deepEqual(places(motivic.filter((c) => c.kill === null)), leanPlaces("MotivicBitExt.lean", "extCPlaces30"));
   const torsion = motivic.filter((c) => c.kill !== null && leanVerified(c));
   assert.deepEqual(places(torsion), leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30"));
   assert.ok(torsion.every((c) => c.kill === 1)); // the theorem has summands F2[τ]/τ only
-  // the classical list leaves the powers of h₀ out
-  assert.deepEqual(places(classical.filter((c) => c.stem > 0)), leanPlaces("SteenrodExt.lean", "extPlaces"));
-  assert.equal(classical.filter((c) => c.stem === 0 && leanVerified(c)).length, LEAN_TO.classical + 1);
+  assert.deepEqual(places(classical), leanPlaces("MotivicBitExt.lean", "extCPlaces30"));
+  // modulo τ: a class that τ kills gives one more, one filtration down in the same degree
+  const down = leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30").map((x) => x.replace(/^\d+/, (s) => s - 1));
+  const expected = [...leanPlaces("MotivicBitExt.lean", "extCPlaces30"), ...leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30"), ...down];
+  const table = load("mod-tau-2");
+  const last = Math.max(...table.rows.map((r) => r[0]));
+  const shown = classesModTau(table, classesOverC(gunzipSync(file("motivic-c-large.csv.gz")).toString("utf8"), names.rows, last));
+  const all = shown.flatMap((c) => (c.tower ? Array.from({ length: LEAN_TO }, (_, k) => ({ ...c, stem: c.stem + k, f: c.f + k })) : [c]));
+  // the file ends the h₀-tower of stem 0 early
+  const positive = (xs) => xs.filter((x) => x.split(",")[0] !== x.split(",")[1]).sort();
+  assert.deepEqual(positive(places(all)), positive(expected));
 });
 
 test("names as the literature writes them", () => {

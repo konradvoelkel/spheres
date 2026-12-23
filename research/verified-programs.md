@@ -1,7 +1,7 @@
 # What can be proved about `cmot`, `algnov` and `oddnov`
 
-> 2026-12-23. A study with a working example. **Built:** a check on packed numbers, proved sound in Lean, and with it Ext over $\mathbb C$ for
-> $t\le30$ and all $s$ from an output of `cmot` (`MotivicBitExt.lean`); three lemmas behind `algnov` and `oddnov` (`NovikovFiltration.lean`). No `sorry`, no `native_decide`,
+> 2026-12-23. A study with a working example. **Built:** a check on packed numbers, proved sound in Lean, and with it Ext over $\mathbb C$, classical Ext and Ext modulo τ for
+> $t\le30$ and all $s$ from an output of `cmot` (`MotivicBitExt.lean`, `MotivicBitExtMore.lean`); three lemmas behind `algnov` and `oddnov` (`NovikovFiltration.lean`). No `sorry`, no `native_decide`,
 > the three standard axioms. **Proposed:** the steps in §7. **Decided:** the label for a compiled run, §8.
 
 Three different things must not be confused. A theorem about Ext says that a table is right in a range. It says nothing about the program that wrote the table, not even for the next degree.
@@ -13,7 +13,7 @@ Throughout, $t$ is the internal degree, so stem $+$ filtration.
 
 | | `cmot` | `algnov` | `oddnov` |
 |---|---|---|---|
-| Its output in a small range, proved in Lean | **done for $t\le30$**; $t\le40$ is a small step, $t\le60$ a larger one | possible, but the definition of Ext over $BP_*BP$ has to be built first | the same, together with `algnov` |
+| Its output in a small range, proved in Lean | **done for $t\le30$**; $t\le40$ is a small step, $t\le60$ a larger one | the dimensions of $E_2$ **done for $t\le30$**, through `cmot`; for the differentials Ext over $BP_*BP$ has to be defined first | the same, together with `algnov` |
 | Its whole table, by a proved checker that runs compiled | plausible for $t\le100$ (§4); with a label of its own (§8) | plausible, size not measured | plausible, size not measured |
 | The algorithm | the general algorithm yes; Nassau's shortcut is a research project of months | the lift and the reading of the differentials: yes, in parts | yes, in parts; simpler than `algnov`, because it has one step instead of two |
 | The Rust program as it runs | **no**, not with today's tools (threads, SIMD, graphics card, mapped files) | no; single functions yes | not as a whole, but it is the best candidate: 2313 lines, no `unsafe` |
@@ -58,7 +58,7 @@ $\operatorname{Ext}_\Gamma^{s,t}(A,A)$. Differentials longer than $R$ are not cl
 | A minimal resolution over $P$ lifts to one over $\Gamma$, by successive correction | **P** (Wang) for the statement; this way of lifting **O**; $dd=0$ modulo $I^R$, errors in $I^k$: **A** |
 | Reading the differentials with leading terms | **P** (Curtis, Wang); the periodic pattern for large $k$ **O** |
 | It is the Adams spectral sequence of $C\tau$ | **P** (Gheorghe–Wang–Xu) |
-| The tables | **C**: $E_2$ to stem 150 against `cmot`; 2,436 differentials against Zenodo 6987227 |
+| The tables | **C**: $E_2$ to stem 150 against `cmot`; **L** for the dimensions of $E_2$ for $t\le30$, given the line above; 2,436 differentials against Zenodo 6987227 |
 | Names, maps to the sphere, groups, cofibres (its note §§7–10) | **O**, with assertions |
 
 ### 2.3 `oddnov`
@@ -77,6 +77,15 @@ negative power of τ occurs. `BitCertificate.valid_of_check` proves that this su
 > `nonempty_extC_table_cmot`: for $t\le30$ and every $s$, $\operatorname{Ext}^{s,t}$ over $A$ is a sum of copies of $\mathbb F_2[\tau]$ at 96 places (counted with multiplicity) and of $\mathbb F_2[\tau]/\tau$ at 35.
 
 It is a statement about ungraded $\mathbb F_2[\tau]$-modules: the weights are in the checked data but not in the statement. A test compares the places with the table of our Python program; they agree.
+
+*Two more tables from the same data* (`MotivicBitExtMore.lean`), without another run of the check on the matrices:
+
+> `finrank_extA_cmot`: for $t\le30$ the dimension of the classical $\operatorname{Ext}^{s,t}$ is the rank of the free part over $\mathbb C$.
+>
+> `nonempty_extModτ_cmot`: for $t\le30$, $\operatorname{Ext}^{s,t}(\mathbb F_2[\tau],\mathbb F_2[\tau]/\tau)$ has one dimension for each generator: 166 in all, 96 free ones, 35 that τ kills, and their 35 partners.
+
+At $\tau=1$ the certificate is a resolution over the classical algebra that is not minimal; the pairs cancel with coefficient 1. Modulo τ the entry τ acts as zero, so nothing cancels. The second table is the $E_2$ page of the cofibre of τ (this
+identification is not in Lean), which `algnov` computes by another way: a test finds the same numbers in its table in every place of positive stem. So its $E_2$ is confirmed there, not its differentials.
 
 *It would notice an error.* One wrong bit in a matrix, in the contraction, in a weight or in a slot, a term of $d$ left out, a generator left out, a weight one too large: each was tried once, and each is rejected.
 

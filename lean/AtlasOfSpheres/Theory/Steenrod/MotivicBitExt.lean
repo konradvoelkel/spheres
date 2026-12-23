@@ -61,6 +61,30 @@ def extCTorsionPlaces30 : List (ℕ × ℕ) :=
     20), (10, 24), (10, 25), (10, 29), (10, 30), (11, 22), (11, 26), (11, 27), (12, 24), (12, 28),
     (12, 29), (13, 26), (13, 30), (14, 28), (15, 30)]
 
+/-- The generators of `Cₛ₊₁` in no pair, and those whose `τ`-multiple is a coboundary, counted. -/
+theorem cmotCertificate_card (s t : ℕ) (ht : t ≤ 30) :
+    Fintype.card (cmotCertificate.toCert.FreeGens s t) = extCPlaces30.count (s + 1, t) ∧
+      Fintype.card (cmotCertificate.toCert.TorsionGens s t) =
+        extCTorsionPlaces30.count (s + 1, t) := by
+  by_cases hs : s < 31
+  · have : ∀ s < 31, ∀ t < 31, Fintype.card (cmotCertificate.toCert.FreeGens s t) =
+          extCPlaces30.count (s + 1, t) ∧
+        Fintype.card (cmotCertificate.toCert.TorsionGens s t) =
+          extCTorsionPlaces30.count (s + 1, t) := by decide +kernel
+    exact this s hs t (by omega)
+  · have h1 : cmotCertificate.toCert.base.num (s + 1) = 0 :=
+      cmotCertificate.toCert.base.num_eq_zero (by
+        have : cmotCertificate.toCert.base.gens.length = 31 := by decide +kernel
+        omega)
+    have : IsEmpty (cmotCertificate.toCert.Gens (s + 1) t) :=
+      ⟨fun i ↦ (Fin.cast h1 i.1).elim0⟩
+    have h2 : ∀ p ∈ extCPlaces30, p.1 < 31 := by decide +kernel
+    have h3 : ∀ p ∈ extCTorsionPlaces30, p.1 < 31 := by decide +kernel
+    rw [Fintype.card_eq_zero, Fintype.card_eq_zero,
+      List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h2 _ h; omega),
+      List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h3 _ h; omega)]
+    exact ⟨rfl, rfl⟩
+
 /-- **`Extˢ,ᵗ` over the ℂ-motivic Steenrod algebra for `t ≤ 30` and all `s`**: a copy of `𝔽₂[τ]` for
 each entry `(s, t)` of `extCPlaces30`, a copy of `𝔽₂[τ]/τ` for each one of `extCTorsionPlaces30`. -/
 theorem nonempty_extC_table_cmot (s t : ℕ) (ht : t ≤ 30) : Nonempty (ExtC s t ≃ₗ[F2τ]
@@ -77,28 +101,7 @@ theorem nonempty_extC_table_cmot (s t : ℕ) (ht : t ≤ 30) : Nonempty (ExtC s 
       (LinearEquiv.funCongrLeft F2τ F2τ (Fintype.equivFinOfCardEq h2).symm)).trans
         LinearEquiv.prodUnique.symm⟩
   · obtain ⟨e⟩ := cmotValid.nonempty_ext_equiv cmotCertificate_pairCheck (s := s) htop
-    have hcard : Fintype.card (cmotCertificate.toCert.FreeGens s t) =
-          extCPlaces30.count (s + 1, t) ∧
-        Fintype.card (cmotCertificate.toCert.TorsionGens s t) =
-          extCTorsionPlaces30.count (s + 1, t) := by
-      by_cases hs : s < 31
-      · have : ∀ s < 31, ∀ t < 31, Fintype.card (cmotCertificate.toCert.FreeGens s t) =
-              extCPlaces30.count (s + 1, t) ∧
-            Fintype.card (cmotCertificate.toCert.TorsionGens s t) =
-              extCTorsionPlaces30.count (s + 1, t) := by decide +kernel
-        exact this s hs t (by omega)
-      · have h1 : cmotCertificate.toCert.base.num (s + 1) = 0 :=
-          cmotCertificate.toCert.base.num_eq_zero (by
-            have : cmotCertificate.toCert.base.gens.length = 31 := by decide +kernel
-            omega)
-        have : IsEmpty (cmotCertificate.toCert.Gens (s + 1) t) :=
-          ⟨fun i ↦ (Fin.cast h1 i.1).elim0⟩
-        have h2 : ∀ p ∈ extCPlaces30, p.1 < 31 := by decide +kernel
-        have h3 : ∀ p ∈ extCTorsionPlaces30, p.1 < 31 := by decide +kernel
-        rw [Fintype.card_eq_zero, Fintype.card_eq_zero,
-          List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h2 _ h; omega),
-          List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h3 _ h; omega)]
-        exact ⟨rfl, rfl⟩
+    have hcard := cmotCertificate_card s t ht
     exact ⟨e.trans (LinearEquiv.prodCongr
       (LinearEquiv.funCongrLeft F2τ F2τ (Fintype.equivFinOfCardEq hcard.1).symm)
       (LinearEquiv.funCongrLeft F2τ _ (Fintype.equivFinOfCardEq hcard.2).symm))⟩

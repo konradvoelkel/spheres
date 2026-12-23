@@ -2737,8 +2737,8 @@ $\operatorname{SO}(9)$.
 ### 13.38 The steps of a computation (Konrad, 2026-12-21; `research/ext-pages-plan.md`)
 
 Decided with K5 of `research/elements-spectra-ext-plan.md`: D1–D4 and D6–D8 of the Ext plan as proposed there; D5 (ℝ before
-BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical for $t\le20$ and over ℂ for
-$t\le16$ (P4, P5). Not built: differentials of the sphere, extensions, other bases.
+BP\_\*BP) is open. Built: the tables (P1), the pages (P2) and the bound (P3) on 2026-12-22, and Ext in Lean, classical and over ℂ, both for
+$t\le30$ since 2026-12-23 (P4, P5). Not built: differentials of the sphere, extensions, other bases.
 
 - **Layers.** Ext table → differentials → E∞ → extensions → group. The first three are no atlases of homotopy groups: they have pages of
   their own under the heading "How the groups are computed" and are not counted among the atlases.
@@ -2924,9 +2924,9 @@ cites the tables and says that the reading is the atlas's.
 
 - **"computation by the atlas"**: one of our own programs computed the table. It stands under the heading of every page with such a table: `/ext/classical/`, `/ext/motivic-c/`,
   `/ext/large/`, `/ext/mod-tau/` and below, `/ext/odd/` and below. A mark for a single value (above) takes the same words.
-- **"Lean-verified computation by the atlas"**: Lean has checked the result as well, always with the range beside the label. Now: Ext over ℂ for $t\le30$ and classically for
-  $t\le20$ (`LEAN_TO` in `web/lib/ext.mjs`). In the lists each class in the range has the mark "Lean"; `web/test/ext.test.mjs` compares these classes with the places in the
-  two theorems. The theorems give the number of classes in a place, and over ℂ their τ-torsion, not names, weights or products, and the page says so.
+- **"Lean-verified computation by the atlas"**: Lean has checked the result as well, always with the range beside the label. Now: Ext over ℂ, classical Ext
+  and the $E_2$ page of the cofibre of τ, each for $t\le30$ (`LEAN_TO` in `web/lib/ext.mjs`). In the lists each class in the range has the mark "Lean"; `web/test/ext.test.mjs` compares these classes with the places in the
+  theorems. The theorems give the number of classes in a place, and over ℂ their τ-torsion, not names, weights, products or differentials, and the page says so.
 - **Kernel or compiled.** The second label may also stand on a run of our proved checker as a compiled program (`research/verified-programs.md` §8); then the page names it as
   one. "Proved in Lean" stays for what the kernel checked. No compiled run exists yet.
 - **"concluded here"** (§13.43) stays for an argument of ours. `/ext/#labels` explains the three.

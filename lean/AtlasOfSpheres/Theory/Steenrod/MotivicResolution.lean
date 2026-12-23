@@ -58,6 +58,8 @@ end MotivicSteenrod
 
 namespace ExtCertificateC
 
+open ExtCertificate (keys rowsOf mem_of_mem_rowsOf flatMap_rowsOf keys_rowsOf)
+
 open MotivicSteenrod
 
 /-! ### Weights of codes -/
@@ -245,9 +247,6 @@ theorem sumOn_terms {n : ℕ} {dg : Fin n → ℤ} {m : ℕ →₀ ℕ} {l : Pla
 
 /-! ### What the check says -/
 
-/-- The places of a list of rows. -/
-abbrev keys (L : List ((ℕ × ℕ) × Places)) : Places := L.map Prod.fst
-
 /-- What is needed of the matrices at `Cₛ` in degree `t`: a contraction `h` that does not raise the
 weight, and for each row `r` rows `L` of the next matrix at the places of `r` (as a sum modulo 2)
 which add up to zero (`d d = 0`), and rows `L₀` of the matrix before, with `d H + H d = 1`. How `L`,
@@ -272,36 +271,6 @@ structure Valid : Prop where
     (∃ p ∈ table 4 (c.base.dgr (s + 1) i - c.base.dgr s q.1), p.1 = q.2) ∧
     c.gwt s q.1 + wcode q.2 ≤ c.gwt (s + 1) i
   rows : ∀ s, s < c.base.gens.length → ∀ t ≤ c.base.top, c.RowsAt s t
-
-/-- The rows of a matrix at the places of a list. -/
-def rowsOf (M : List ((ℕ × ℕ) × Places)) (l : Places) : List ((ℕ × ℕ) × Places) :=
-  l.filterMap fun p ↦ (look p M).map fun x ↦ (p, x)
-
-/-- The rows found by `rowsOf` are rows of the matrix. -/
-theorem mem_of_mem_rowsOf {M : List ((ℕ × ℕ) × Places)} {l : Places} {x : (ℕ × ℕ) × Places}
-    (hx : x ∈ rowsOf M l) : x ∈ M := by
-  obtain ⟨p, -, hp⟩ := List.mem_filterMap.1 hx
-  obtain ⟨y, hy, rfl⟩ := Option.map_eq_some_iff.1 hp
-  exact ExtCertificate.mem_of_look hy
-
-/-- `subst` puts the rows found by `rowsOf` together. -/
-theorem flatMap_rowsOf (M : List ((ℕ × ℕ) × Places)) (l : Places) :
-    (rowsOf M l).flatMap Prod.snd = ExtCertificate.subst M l := by
-  induction l with
-  | nil => rfl
-  | cons p l ih =>
-    rw [ExtCertificate.subst, List.flatMap_cons, ← ExtCertificate.subst, ← ih]
-    cases h : look p M <;> simp [rowsOf, h]
-
-/-- If every place has a row, `rowsOf` finds one for each. -/
-theorem keys_rowsOf {M : List ((ℕ × ℕ) × Places)} {l : Places}
-    (hl : ∀ p ∈ l, ∃ x, look p M = some x) : keys (rowsOf M l) = l := by
-  induction l with
-  | nil => rfl
-  | cons p l ih =>
-    obtain ⟨x, hx⟩ := hl p List.mem_cons_self
-    have := ih fun q hq ↦ hl q (List.mem_cons_of_mem _ hq)
-    simp_all [rowsOf, keys]
 
 /-- `check` implies its content `Valid`. -/
 theorem valid_of_check (h : c.check = true) : c.Valid := by

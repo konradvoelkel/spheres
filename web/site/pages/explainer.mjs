@@ -163,9 +163,10 @@ page("/ext/explainer/", {
     "<p><strong>What is built.</strong> The pattern above runs in small ranges in " +
     `${leanFile("SteenrodResolution.lean", "lean/AtlasOfSpheres/Theory/Steenrod/")}: a program writes a certificate, ` +
     "Lean checks it and derives Ext from the check, so the data are not trusted. " +
-    `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} is proved for stem + filtration ≤ 20, ` +
+    `${leanFile("SteenrodExt.lean", "The dimension of every classical Ext group")} was first proved for stem + filtration ≤ 20, ` +
     `and ${leanFile("MotivicExt.lean", "Ext over ℂ")} for stem + filtration ≤ 16, both from a Python ` +
     `program of the atlas; and ${leanFile("MotivicBitExt.lean", "Ext over ℂ from the output of cmot")} for stem + filtration ≤ 30. ` +
+    `The same output gives, ${leanFile("MotivicBitExtMore.lean", "in the same range")}, classical Ext at τ = 1 and Ext modulo τ. ` +
     "Those ranges are small beside the tables above. These are theorems about Ext: they confirm the output in " +
     "these degrees, they say nothing about the program elsewhere, and they prove no stable stem. The range is limited by the check in " +
     "Lean, not by the program that writes the certificate.</p>\n",

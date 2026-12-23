@@ -69,10 +69,10 @@ namespace ExtCertificate
 degree `t` in `Cₛ`. -/
 theorem finrank_ext {c : ExtCertificate} (hc : c.check = true) (s : ℕ) {t : ℕ} (ht : t ≤ c.top) :
     Module.finrank (ZMod 2) (ExtA s t) = (c.degs s).count t := by
-  have hv := c.valid_of_check hc
+  obtain ⟨hv, hmin⟩ := c.valid_and_minimal_of_check hc
   have e := hv.resolution.extEquiv (Y := point.shiftObj t) (t := t) (by exact_mod_cast ht)
     (fun _ ↦ point_shift_piece t) (fun _ ↦ deg_eq_bot)
-    (hv.diff_comp fun _ ↦ point_shift_piece t) s
+    (hv.diff_comp hmin fun _ ↦ point_shift_piece t) s
   let e' : ExtA s t ≃ₗ[ZMod 2] ∀ i : Fin (c.num s), (point.shiftObj t).grading.piece (c.fam s i) :=
     e.trans (freeHomEquiv _)
   rw [e'.finrank_eq]

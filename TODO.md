@@ -310,7 +310,7 @@ Needs Konrad:
   $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).
   Open: P6 (differentials and extensions to stem 22), then P7–P9. In Lean over $\mathbb{C}$:
   the weight grading of the statement (it is the ungraded module), and the products $h_i\cdot$ in Lean.
-- [ ] Ext in Lean beyond t ≤ 20 (classical) and t ≤ 30 (over ℂ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
+- [ ] Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
 - [ ] Bounds for the stems 91 to 152 (`research/stem-bounds.md` §5): comparison with tmf, the next step towards groups.
 - [ ] The stems 94 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): what is open in stem 93 are three questions on multiplication by 2; in 94, 98, 101,

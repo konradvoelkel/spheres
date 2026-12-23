@@ -12,6 +12,7 @@ resolution over the motivic Steenrod algebra: `BitCertificate.valid_of_check` gi
 namespace AtlasOfSpheres
 
 open ExtCheck DualSteenrod BitCheck ExtCertificateC
+open ExtCertificate (keys)
 open scoped TensorProduct
 
 namespace BitCheck
