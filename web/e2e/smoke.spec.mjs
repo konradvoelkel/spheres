@@ -1664,13 +1664,18 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
   await page.goto("/");
   await expect(page.locator("figure.concept-map")).toHaveCount(1);
-  // /open/: open and partly settled problems before the settled ones
+  // /open/: a table of the problems not settled; the settled ones on /open/solved/, their old anchors kept (Konrad, 2026-12-23)
   await page.goto("/open/");
-  const badges = await page.locator("section.problem h3 .badge:first-of-type").allTextContents();
-  const firstSettled = badges.findIndex((b) => b === "proved" || b === "refuted");
-  expect(firstSettled).toBeGreaterThan(0);
-  expect(badges.slice(firstSettled).every((b) => b === "proved" || b === "refuted")).toBe(true);
-  await expect(page.locator(".problems-settled")).toHaveCount(1);
+  const unsettled = await page.locator("section.problem").count();
+  expect(unsettled).toBeGreaterThan(0);
+  await expect(page.locator("section.problem h3").locator(".badge.open_unknown, .badge.conditional")).toHaveCount(unsettled);
+  await expect(page.locator("table.problem-table tbody tr")).toHaveCount(unsettled);
+  const solved = page.locator("li#problem-hopf_invariant_one a");
+  await expect(solved).toHaveAttribute("href", "/open/solved/#problem-hopf_invariant_one");
+  await solved.click();
+  await expect(page.locator("h2#problem-hopf_invariant_one")).toBeInViewport();
+  const settled = await page.locator("section.problem").count();
+  await expect(page.locator("section.problem h2").locator(".badge.proved, .badge.refuted")).toHaveCount(settled);
   // The grid opens at its start cell, π₁(S¹), inside the visible part of its box
   await page.goto("/classical-unstable/");
   const start = page.locator("#grid td[data-start]");

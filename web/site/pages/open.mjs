@@ -11,7 +11,10 @@ import {
   itemUrl,
   kindOf,
   openAnchor,
+  isSettled,
   openPath,
+  problemUrl,
+  SOLVED_PATH,
   titleHtml,
 } from "../links.mjs";
 import { STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
@@ -61,8 +64,7 @@ const itemLi = (it) => {
     ` in ${atlasTag(it.atlas)}</span><br>${inline(it.statement, it.id)}</li>`
   );
 };
-// Of the problems, how many are open, partly settled and settled, in words at the top (2026-12-22: a reader that
-// skims, or a language model, gets the state of the problems before their histories).
+// How many problems have one of the given statuses.
 const problemCount = (s) => PROBLEMS.filter((p) => s.includes(p.status)).length;
 // Beside each open cell, the wild guess the explorer's drawer shows for it (Konrad, 2026-12-06; SPEC §13.22):
 // guessFor, the same rule and the same reason, per base; bases with the same guess share a line. A conjectured cell has a
@@ -101,18 +103,35 @@ const openRowId = (aid, c) => {
   openRowSeen.add(id);
   return ` id="${esc(id)}"`;
 };
-// Open problems first, then the partly solved, then the settled (UX review 2026-12-07: the page opened with a refuted
-// conjecture and three proved ones); the data's order within each group.
-const PROBLEM_RANK = { open: 0, partly: 1 };
-const PROBLEMS_ORDERED = PROBLEMS.map((p, j) => [p, j])
-  .sort(([p, j], [q, k]) => (PROBLEM_RANK[p.status] ?? 2) - (PROBLEM_RANK[q.status] ?? 2) || j - k)
-  .map(([p]) => p);
-const nOpenProblems = PROBLEMS_ORDERED.filter((p) => p.status in PROBLEM_RANK).length;
+// The problems that are open or partly settled, the open ones first; the settled ones have a page of their own (Konrad, 2026-12-23).
+const UNSETTLED = [
+  ...PROBLEMS.filter((p) => p.status === "open"),
+  ...PROBLEMS.filter((p) => p.status === "partly"),
+];
+const lastYear = (p) => String(p.history.at(-1).date).slice(0, 4);
+const SETTLED = PROBLEMS.filter(isSettled).sort((p, q) => lastYear(p) - lastYear(q));
+const theories = (p) => [...new Set(p.about.map((c) => c.atlas))].map((a) => `<a href="${atlasPath(a)}">${atlasTag(a)}</a>`).join(", ");
+const problemTable =
+  '<div class="tablewrap"><table class="problem-table"><thead><tr><th scope="col">Problem</th><th scope="col">Theory</th>' +
+  '<th scope="col">Asked by</th><th scope="col">Last step</th><th scope="col">What is left</th></tr></thead><tbody>' +
+  UNSETTLED.map(
+    (p) =>
+      `<tr><th scope="row"><a href="#problem-${esc(p.id)}">${inline(p.title, p.id)}</a> ${problemBadge(p.status)}</th>` +
+      `<td>${theories(p)}</td><td>${p.asked ? esc(p.asked) : `steps since ${esc(String(p.history[0].date).slice(0, 4))}`}</td>` +
+      `<td>${lastYear(p)}</td><td>${inline(p.remaining || "", p.id)}</td></tr>`,
+  ).join("") +
+  "</tbody></table></div>";
+const problemSection = (p) =>
+  `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ` +
+  `${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
+  `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`;
 const OPEN_SUB = subnav("Sections of this page", [
   [
     "Page",
     [
-      ...(PROBLEMS.length ? [["#problems", "Problems", plural(PROBLEMS.length, "with history", "with history")]] : []),
+      ["#problems", "Problems", `${UNSETTLED.length} not settled`],
+      ["#solved", "Solved", plural(SETTLED.length, "problem")],
+      ["#histories", "Histories", "statements and steps"],
       ["#conjectures", "Conjectures", "and conditional results"],
       ["#undetermined", "Groups open", "with what is known"],
       ["#open-cells", "Open cells", "by atlas, with guesses"],
@@ -128,30 +147,26 @@ const OPEN_SUB = subnav("Sections of this page", [
 ]);
 page("/open/", {
   title: "Open problems",
-  description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
+  description: "What is still unsolved about homotopy groups of spheres, and what is left of each problem; conjectures and open cells across the atlases.",
   sub: OPEN_SUB,
   body:
-    '<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional ' +
+    '<h1>Open problems</h1><p class="lede">Problems of the field and what is left of each, conjectures, conditional ' +
     "results and cells the atlases do not determine, with the constraints coming from the other atlases through " +
     "the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
     "in its own atlas.</p>\n" +
-    (PROBLEMS.length
-      ? '<h2 id="problems">Problems and their history</h2>' +
-        "<p>Problems of the field that have no cell of their own, open or settled, with the steps that settled " +
-        `them. Of the ${PROBLEMS.length}, ${problemCount(["open"])} are open, ${problemCount(["partly"])} partly ` +
-        `settled and ${problemCount(["proved", "refuted"])} settled (proved or refuted); each says which in its ` +
-        "heading.</p>" +
-        PROBLEMS_ORDERED.map(
-          (p, j) =>
-            (j === nOpenProblems && j
-              ? '<p class="legend problems-settled">Settled, with the steps that settled them:</p>'
-              : "") +
-            `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ` +
-            `${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
-            `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p>` +
-            "</section>",
-        ).join("")
-      : "") +
+    `<h2 id="problems">Problems</h2><p>${problemCount(["open"])} open and ${problemCount(["partly"])} partly settled ` +
+    "problems of the field that have no cell of their own. The statement and the dated steps of each are " +
+    `<a href="#histories">below</a>.</p>${problemTable}\n` +
+    // each settled problem keeps its old anchor here, on the line that links to its history
+    `<h2 id="solved">Solved</h2><p>${plural(SETTLED.length, "problem")} of the field, proved or refuted, with their histories on ` +
+    `<a href="${SOLVED_PATH}">a page of their own</a>:</p><ul>` +
+    SETTLED.map(
+      (p) =>
+        `<li id="problem-${esc(p.id)}"><a href="${problemUrl(p.id)}">${inline(p.title, p.id)}</a> ` +
+        `${problemBadge(p.status)} <span class="legend">${lastYear(p)}</span></li>`,
+    ).join("") +
+    '</ul>\n<h2 id="histories">The open problems and their history</h2>' +
+    UNSETTLED.map(problemSection).join("") +
     "\n" +
     '<h2 id="conjectures">Conjectures and conditional results</h2><ul>' +
     conjItems.map(itemLi).join("") +
@@ -173,6 +188,19 @@ page("/open/", {
       )
       .join("") +
     "</ul>",
+});
+page(SOLVED_PATH, {
+  title: "Solved problems",
+  description: "Settled problems on homotopy groups of spheres, proved or refuted, each with the dated steps that settled it and their sources.",
+  ld: breadcrumbs([
+    ["Open problems", "/open/"],
+    ["Solved problems", null],
+  ]),
+  body:
+    `<h1>Solved problems</h1><p class="lede">${plural(SETTLED.length, "problem")} of the field that are settled, proved or ` +
+    "refuted, by the year of the last step, with the steps and their sources. The others are on " +
+    '<a href="/open/">Open problems</a>.</p>\n' +
+    SETTLED.map(problemSection).join("").replaceAll("<h3 ", "<h2 ").replaceAll("</h3>", "</h2>"),
 });
 // The pages of open cells: a row to the other atlases' pages and back to /open/.
 const OPEN_ATLAS_SUB = subnav("Open cells by atlas", [

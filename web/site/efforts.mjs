@@ -4,7 +4,7 @@ import { leanAnchor, proofLabel } from "../lib/lean.mjs";
 import { ORIGIN } from "./config.mjs";
 import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
 import { metaText, plural } from "./text.mjs";
-import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl } from "./links.mjs";
+import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl, problemUrl } from "./links.mjs";
 import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock } from "./lean-blocks.mjs";
 
 const TARGETS = B.formalization_targets || [];
@@ -178,7 +178,7 @@ export const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.i
 export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   item: t.item,
   title: metaText(targetObj(t)?.title || t.item),
-  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`),
+  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? problemUrl(t.item) : `/notes/#${t.item}`),
   status: t.it?.status,
   ...(t.cell ? { cell: t.cell } : {}),
   lean_proved: t.proved,

@@ -26621,13 +26621,12 @@ problems:
     statement: >-
       In which dimensions do framed manifolds of Kervaire invariant one exist? Browder reduced the question to the
       dimensions $2^{j+1}-2$ and the survival of $h_j^2$ in the Adams spectral sequence; they exist exactly in dimensions
-      2, 6, 14, 30, 62 and 126.
+      2, 6, 14, 30, 62 and 126. Whether some $\theta_6$ has order 2 is a [problem of its own](/open/#problem-strong_kervaire_theta_6), and open.
     history:
       - {date: 1969, event: 'reduced to dimensions 2^{j+1} − 2 and the survival of h_j²', ref: Browder1969, locator: 'Theorem 7.1 (p. 178)'}
       - {date: 1984, event: 'dimension 62: a class θ_5 ∈ π_62 detected by φ_{5,5} exists, built from relations amongst Toda brackets', ref: BarrattJonesMahowald1984, locator: 'Theorem 2.1 (pp. 536–537)'}
       - {date: 2009, event: 'h_j² does not survive for j ≥ 7: no θ_j, so only dimensions 2, 6, 14, 30, 62 and possibly 126', ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 and the paragraph after it (v4, p. 2)', note: 'arXiv 0908.3724 (2009); published in the Annals in 2016; 126 left open there'}
       - {date: 2024, event: 'dimension 126 exists; so exactly 2, 6, 14, 30, 62, 126', ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
-      - {date: 2024, event: 'still open: a θ_6 of order 2; a θ_5 with θ_5² = 0', ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)'}
     about: [{atlas: classical_stable, source: {k: 126}}]
     verification:
       level: citation_checked
@@ -26644,6 +26643,9 @@ problems:
     statement: >-
       The homotopy of the fiber $S^{2l+1}\{h_0,v_1\}$ (Mahowald's notation) is annihilated by $v_1^{k(l)}$ for some
       $k(l)$; Mahowald knew no bound even for $S^3$. He states two companion conjectures in the same section.
+    asked: Mahowald, 1982
+    remaining: >-
+      All of it: a bound $k(l)$ for any odd sphere, even $S^3$. We did not check the literature after 1982.
     history:
       - {date: 1982, event: 'stated (§9, Conjecture 1); also Conjectures 2 and 3', ref: Mahowald1982, locator: '§9, pp. 109–110'}
     about: [atlas: classical_unstable]
@@ -26677,6 +26679,8 @@ problems:
       (Wang–Xu); among even $n<140$ only $2,6,12,56$ and perhaps $4$ (Behrens–Hill–Hopkins–Mahowald, the case 126
       using an analysis of the 63-stem published later by Isaksen–Wang–Xu). Open: dimension 4, and even dimensions
       from 140 on; the general belief is that there are finitely many such $n$.
+    remaining: >-
+      Dimension 4, and the even dimensions from 140 on.
     history:
       - {date: 1963, event: 'Θ_n/bP_{n+1} embeds in the cokernel of J, so the stable stems bound the exotic spheres', ref: KervaireMilnor1963, locator: 'Theorem 4.1 and its proof (pp. 511–512)'}
       - {date: 2017, event: 'odd dimensions settled: only 1, 3, 5 and 61', ref: WangXu2017, locator: 'Corollary 1.13 (v4, p. 4)'}
@@ -26716,6 +26720,9 @@ problems:
       $\mathbb{R}$ a non-nilpotent $d_1\in\pi_{32,18}$ exists, torsion by unpublished computations of Isaksen. Odd-primary
       torsion is open in Hornbostel's paper. A stable motivic Kahn–Priddy theorem with $B_{\mathrm{\acute et}}C_p$ (Balderrama 2026)
       says nothing about nilpotence.
+    asked: Hornbostel, 2015
+    remaining: >-
+      Which bidegrees off the zero line, and over which fields; over $\mathbb{C}$ weight 0 is settled.
     history:
       - {date: '2015-11', event: 'stated (Question 2.1)', ref: Hornbostel2017, locator: 'Question 2.1 (v4, p. 5)', note: 'already in v1 of 23 Nov 2015 (p. 3)'}
       - {date: '2015-11', event: 'no over C: η and μ9 are 2-torsion and not nilpotent; yes over C in weight 0', ref: Hornbostel2017, locator: 'Corollary 1.2(i) (v4, p. 2); discussion after Question 2.1 (v4, p. 5); before Theorem 2.8 (v4, p. 9)', note: 'μ9 not nilpotent by Andrews–Miller (Theorem 1.1 there, not read); η not nilpotent by Morel; both in v1'}
@@ -26776,6 +26783,9 @@ problems:
       rational sections computable there; in general it is open. For $\mathbb{A}^2\smallsetminus0=S^{3,2}$ the first cell concerned is
       $\pi_{3,0}$. Integrally, vanishing of the $\mathbb{A}^1$-homology of $\mathbb{A}^n\smallsetminus0$ above degree $2n-1$ is a case of a
       conjecture of Morel.
+    asked: Asok–Fasel–Hopkins, 2019
+    remaining: >-
+      The Beilinson–Soulé vanishing conjecture in weight $n$, to which it is equivalent, for general fields.
     history:
       - {date: 2019-09, event: 'rational vanishing shown equivalent to the Beilinson–Soulé conjecture in weight n; known over finite fields, totally imaginary number fields, function fields of curves over finite fields', ref: AsokFaselHopkins2022Localization, locator: 'Corollary 5.3.7 and Remark 5.3.8 (v3, pp. 58–59)', note: 'dated by arXiv v1 (Sept 2019); read in v3; v1 not compared. Beilinson–Soulé and Morel''s Conjecture 6.34 are cited there, not read'}
     about:
@@ -26831,6 +26841,9 @@ problems:
       the fields of his paper, and later identified the two spectral sequences after reindexing. Bachmann and Hopkins
       prove the slices of $\mathrm{MGL}$ over every scheme, the input of Levine's argument; no source at hand states the
       conjecture over other bases.
+    asked: Voevodsky, 2002
+    remaining: >-
+      Bases other than the fields of Levine's proof; no source we read states the conjecture there.
     history:
       - {date: 2002, event: 'stated (Conjecture 9), deduced from Conjectures 1 and 6; the description of the slices credited to Rezk', ref: Voevodsky2002, locator: '§3.4, Conjecture 9 (pp. 11–12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2002, event: 'predicted consequence: over an algebraically closed field of characteristic 0, π_{p,0}(1) = π^s_p', ref: Voevodsky2002, locator: '§7, after (7.7) (p. 27)'}
@@ -26895,6 +26908,9 @@ problems:
       virtual cohomological dimension, such as $\mathbb{R}$, he conjectures convergence of the completed tower. For
       $\mathrm{MGL}$, his Conjecture 15, Chen proves convergence over every Noetherian scheme of finite Krull dimension and
       gives an infinite-dimensional Noetherian base where it fails.
+    asked: Voevodsky, 2002
+    remaining: >-
+      Convergence of the completed tower over fields of finite virtual cohomological dimension, such as $\mathbb{R}$ (Levine's conjecture).
     history:
       - {date: 2002, event: 'stated (Conjecture 13), with the definition of convergence (Definition 7.1)', ref: Voevodsky2002, locator: 'Definition 7.1 (p. 22); Conjecture 13 and Lemmas 7.3, 7.4 (pp. 23–25); Introduction (pp. 4–5)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2013, event: 'false as stated: over R the mod-ℓ Moore spectrum (ℓ odd) is not convergent (Kriz)', ref: Levine2013, locator: 'Remarks 1, item 2 (v2, p. 3)'}
@@ -26927,6 +26943,9 @@ problems:
       $\pi_{n,0}(\mathbb{F}_q)[1/p]\cong(\pi^s_n\oplus\pi^s_{n+1})[1/p]$, a finite group for $n>0$. After $p$-completion the
       stems of every field of characteristic $p$ are known since 2026 (Bachmann–Hopkins). Finite generation, of the
       integral weight-zero stems over $\mathbb{F}_q$ and for every smooth $X$, remains open as far as the atlas knows.
+    asked: Morel, 2002
+    remaining: >-
+      Finite generation of the integral weight-zero stems over $\mathbb{F}_q$, and for every smooth $X$.
     history:
       - {date: '2002-09', event: 'stated, in lecture notes of the Newton Institute; printed with the same wording in 2004', ref: Morel2004Pi0, locator: 'Conjecture 1.1.4 and the paragraph before it (p. 222, and p. 221; Newton Institute preprint of September 2002, pp. 5–6)'}
       - {date: 2017, event: 'over F_q, q = p^ν odd: the ℓ-primary part of π_{s,w} is finite for ℓ ≠ p and s > w ≥ 0; π_{n,0}[1/p] ≅ (π^s_n ⊕ π^s_{n+1})[1/p] for n ≤ 18', ref: WilsonOstvaer2017, locator: 'Proposition 5.14 (v2, pp. 15–16); Theorem 1.3 and its proof (v2, p. 3)', note: 'proved assuming Morel''s connectivity theorem over F_q (Remark 1.4), since established (Hogadi–Kulkarni, Druzhinin); the paper does not mention the conjecture'}
@@ -27028,6 +27047,9 @@ problems:
       when $p-q>q$: such a sphere carries a nonzero motivic cohomology class $H^{p,q}$, which vanishes on smooth schemes in
       that range. They conjecture that there is none when $p-q<q-1$ either, so that the quadrics are the only smooth
       models. Open as far as the atlas knows: $q\le p\le2q-2$, the first case being $\mathbb{G}_m^{\wedge2}=S^{2,2}$.
+    asked: Asok–Doran–Fasel, 2014
+    remaining: >-
+      $S^{p,q}$ with $q\le p\le2q-2$; the first case is $\mathbb{G}_m^{\wedge2}=S^{2,2}$.
     history:
       - {date: '2014-08', event: 'asked (Question 1); smooth models S^{2q−1,q} and S^{2q,q} (Theorem 2); none for p − q > q (Proposition 4)', ref: AsokDoranFasel2017, locator: 'Question 1, Theorem 2, Proposition 4 (v3, pp. 2–3); Theorem 2.2.5, Proposition 2.3.1 (v3, p. 9)', note: 'dated by arXiv v1 (2 Aug 2014); read in v3, v1 not compared'}
       - {date: '2015-11', event: 'conjectured: no smooth model for p − q < q − 1', ref: AsokDoranFasel2017, locator: 'Conjecture 2.3.3 (v3, p. 10)', note: 'dated by arXiv v3, the version read; whether v1 or v2 state it was not checked'}
@@ -27056,6 +27078,9 @@ problems:
       involution $\langle-1\rangle$ of the sphere the identity? It is whenever $-1$ is a unit sum of squares in every henselian
       local ring of the base; over $\mathbb{Z}/4$ that property fails, while over the henselization of $\mathbb{Z}[i]$ at
       $(1+i)$ it holds.
+    asked: Hoyois, 2024
+    remaining: >-
+      The question itself: the known sufficient condition fails over $\mathbb{Z}/4$.
     history:
       - {date: 2024, event: 'asked; the sufficient condition (Proposition 5.6) fails over Z/4', ref: Hoyois2024MotivicSphere, locator: 'Proposition 5.6 and Remark 5.7 (p. 10)'}
     about: [atlas: motivic_stable]
@@ -27081,6 +27106,9 @@ problems:
       where the Kervaire classes $h_j^2$ were the last case; on the 3-line the family $h_j^3$ is settled. On the 3-line
       and above it is open. On the 4-line five of the seven indecomposable families were settled in 2026, $e_j$, $f_j$,
       $p_j$, $D_3(j)$ and $p'_j$; $d_j$ and $g_{j+1}$ remain.
+    asked: Minami, 1995
+    remaining: >-
+      The 3-line and above: on the 3-line the families $h_j^2h_{j+k+1}+h_{j+1}h_{j+k}^2$, $k\ge2$; on the 4-line, of the indecomposable families, $d_j$ and $g_{j+1}$.
     history:
       - {date: 1977, event: 'the original Doomsday Conjecture refuted: infinitely many permanent cycles on the 2-line', ref: LiShiWangXu2017, locator: 'Introduction, before Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Mahowald 1977 (entry Mahowald1977: η_i detected by h_1h_i)'}
       - {date: 1995, event: 'stated by Minami', ref: LiShiWangXu2017, locator: 'Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Minami, The Adams spectral sequence and the triple transfer (1995), not read; also Burklund–Xu, Conjecture 1.20 (v3, p. 4)'}
@@ -27140,6 +27168,9 @@ problems:
       for a failure known to the atlas is $w=45$: the class $w_{45}$ detected by $\Delta h_1g$ has a nonzero square in
       $\pi_{90}(\mathrm{tmf})$. Whether a class of order 2 with this image exists, and whether its square becomes divisible by 2, was not computed. The sentence that
       $\phi$ is known to split for all $s\geq2w$ is a [wrong citation](/dissent/#dugger_isaksen_2017_split_citation).
+    asked: this atlas, 2026
+    remaining: >-
+      Every $w\ge31$; the best candidate for a failure is $w=45$.
     history:
       - {date: 1968, event: 'onto for s ≥ 2w, announced', ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C; (12) (p. 291)'}
       - {date: 1980, event: 'split for s > 2w', ref: Crabb1980, locator: 'Corollary (4.11) (p. 33)', note: 'attributed to Bredon'}
@@ -27157,6 +27188,32 @@ problems:
         Araki–Iriye as recorded at `fixed_points_split_2w`. The criterion for classes of order 2, the cases $4\leq w\leq30$ and the
         choice of $w=45$ are the atlas's, drafted by Claude; no source read states the question.
     added: '2026-12-22'
+  - id: strong_kervaire_theta_6
+    title: Is there a $\theta_6$ of order 2, and a $\theta_5$ with $\theta_5^2=0$?
+    status: open
+    statement: >-
+      Write $\theta_j\in\pi^s_{2^{j+1}-2}$ for a class detected by $h_j^2$; there can be several. For $j\leq5$ there is one with
+      $2\theta_j=0$, and $\theta_6$ exists in stem 126. Lin, Wang and Xu ask two questions that stay open: does some $\theta_6$ have
+      order 2 (the strong Kervaire invariant problem in dimension 126), and is $\theta_5^2=0$ for some $\theta_5$ in stem 62? By a theorem of Barratt, Jones and
+      Mahowald, a $\theta_j$ with $2\theta_j=0$ and $\theta_j^2=0$ gives a $\theta_{j+1}$ of order 2. So a yes to the second question
+      gives a yes to the first.
+    asked: Lin–Wang–Xu, 2024
+    remaining: Both questions; a yes to the second gives a yes to the first.
+    history:
+      - {date: 1983, event: 'a θ_j with 2θ_j = 0 and θ_j² = 0 gives a θ_{j+1} with 2θ_{j+1} = 0', ref: LinWangXu2024, locator: 'the paragraph before Question 1.6 (v2, p. 3)', second_hand: true, note: 'Barratt–Jones–Mahowald, The Kervaire invariant problem'}
+      - {date: 2016, event: 'a θ_5 of order 2', ref: LinWangXu2024, locator: 'the paragraph before Question 1.6 (v2, p. 3)', second_hand: true, note: 'Xu, The strong Kervaire invariant problem in dimension 62; another proof by Isaksen–Wang–Xu'}
+      - {date: 2024, event: 'θ_6 exists; asked whether one has order 2, and whether some θ_5 has θ_5² = 0', ref: LinWangXu2024, locator: 'Theorem 1.4 (v2, p. 2); Questions 1.6, 1.7 (v2, p. 3)'}
+    about:
+      - {atlas: classical_stable, source: {k: 126}}
+      - {atlas: classical_stable, source: {k: 62}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-23'
+      note: >-
+        Lin–Wang–Xu, arXiv 2412.10879v2, p. 3, read in the text layer (docs/VERIFICATION.md). The papers of 1983 and 2016 are known from there
+        only. The two questions were the last step of `kervaire_invariant_problem` until 2026-12-23.
+    added: '2026-12-23'
 errata:
   - id: mimura_toda_1970_thm_4_2_spin_step
     kind: gap

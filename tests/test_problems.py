@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from atlas.loader import load_plain
 from conftest import CHECKED, ValidateCodes, minimal
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,3 +135,11 @@ def test_bundle_carries_problems() -> None:
     bundle = build(with_problem(), None)
     assert [p["id"] for p in bundle["problems"]] == ["telescope"]
     assert build(minimal(), None)["problems"] == []
+
+
+def test_every_unsettled_problem_says_what_is_left() -> None:
+    """The table on /open/ has a column for it (Konrad, 2026-12-23); a settled problem has nothing left."""
+    atlas = load_plain(ROOT / "data/atlas.yaml")
+    for p in atlas["problems"]:
+        unsettled = p["status"] in {"open", "partly"}
+        assert bool(p.get("remaining")) == unsettled, p["id"]

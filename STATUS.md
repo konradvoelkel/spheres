@@ -21,8 +21,8 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | References | 274 (5 not yet seen) |
 | Techniques | 33 |
 | Notes | 64 (interpretation 30, beyond 18, numerology 16) |
-| Problems | 21 (proved 9, partly 6, open 5, refuted 1) |
-| Errata | 79 (resolved 77, open 2) |
+| Problems | 22 (proved 9, open 6, partly 6, refuted 1) |
+| Errata | 79 (resolved 78, open 1) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
 | Lean statements | 3656 generated; 34 items without a statement (localized 16, symbol 11, map 3, bound 2, qualifier 2); 6 open values, counted as open |
@@ -39,7 +39,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Exact sequences | 7 | 0 |
 | Maps | 30 | 0 |
 | Notes | 58 | 6 |
-| Problems | 21 | 0 |
+| Problems | 22 | 0 |
 | Errata | 79 | 0 |
 <!-- status-numbers:end -->
 

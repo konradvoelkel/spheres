@@ -5029,3 +5029,11 @@ Not entered: Toda 1966 and 1968.
   bibliographies, 9–22 at Crossref).
 - The old `note` texts, with the dates of receipt, the copies used, their hashes and the origin of each bibliographic record, are in `data/atlas.yaml` at commit `7d447dd9`. The one hash that
   stood only there: the Resolution Lean overview, SHA-256 beginning `4e1dd19a2ce5eab2`.
+
+### 2026-12-23 — The questions on $\theta_6$ and $\theta_5$ (claude-opus-5-6)
+
+- Lin–Wang–Xu, arXiv 2412.10879v2 (sha256 9377faa5f2cdfc39), text layer, p. 3: Questions 1.6 (a $\theta_6$ of order 2) and 1.7 (a $\theta_5$ with $\theta_5^2=0$), "still open" there;
+  the paragraph before them: the theorem of Barratt–Jones–Mahowald (1983), and $2\theta_j=0$ for $j\leq5$ (Mahowald–Tangora; Xu 2016 and Isaksen–Wang–Xu for $j=5$); after them: a yes to 1.7
+  gives a yes to 1.6. The papers of 1983 and 2016 were not read (`second_hand`).
+- Entered: `strong_kervaire_theta_6`, split off from `kervaire_invariant_problem`. The new fields `asked` and `remaining` of the problems not settled repeat what their
+  statements and histories already say; nothing was read anew for them.
