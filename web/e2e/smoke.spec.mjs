@@ -447,10 +447,9 @@ test("static grids: every cell names its value in aria-label and has no hidden s
     const html = await (await request.get(p)).text();
     const cells = [...html.matchAll(/<a class="cell[^"]*"[^>]*>([\s\S]*?)<\/a><\/td>/g)];
     expect(cells.length, p).toBeGreaterThan(5);
-    for (const [all, inner] of cells) {
-      expect(all, p).toMatch(/aria-label="[^"]+: [^"]+; [^"]+"/);
-      expect(inner, p).not.toContain("sr-only");
-    }
+    // one assertion a page, not two a cell: Playwright records each, and 13,000 of them ran into the time limit
+    const bad = cells.filter(([all, inner]) => !/aria-label="[^"]+: [^"]+; [^"]+"/.test(all) || inner.includes("sr-only"));
+    expect(bad.map(([all]) => all.slice(0, 300)), p).toEqual([]);
   }
 });
 
