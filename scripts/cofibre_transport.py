@@ -79,6 +79,9 @@ RULE_RESTS_ON = {
     "L": "ext+algnov+maps",
     "tau": "ext+algnov+maps",
     "H": "ext+algnov+maps",
+    "D": "ext+algnov+maps",
+    # `--classical` brings in the published d_2, products and charts of Ext that `ext_pages.py` uses, and tmf if it did
+    "C": "ext+algnov+maps+classical",
 }
 
 
@@ -292,6 +295,10 @@ class Cofibre:
     boundary: dict[int, dict[Trideg, Space]] = field(
         default_factory=lambda: defaultdict(lambda: defaultdict(Space))
     )
+    # per tridegree the first page with a differential into it that the table does not name (`?`)
+    unnamed: dict[Trideg, int] = field(default_factory=dict)
+    # the classes known to be cycles only up to some page: tridegree -> that page
+    cycles_through: dict[Trideg, int] = field(default_factory=dict)
     top_page: int = 2
     # The tridegrees whose classes are *proved* permanent cycles: every bidegree a d_r could reach has E_2 = 0,
     # and they all lie inside the computed region. A row marked r = 0 in the table says only that no differential
@@ -304,6 +311,24 @@ class Cofibre:
     def dim(self, t: Trideg) -> int:
         return len(self.basis.get(t, ()))
 
+    def may_be_hit(self, tgt: Trideg, page: int) -> Space:
+        """A space that contains every target, in this tridegree, of a differential shorter than `page`.
+
+        It is the whole group where the table does not say: after a differential with an unnamed target, and after a
+        differential longer than the table goes, from a class not proved permanent. Reading those as "nothing is hit"
+        gave a wrong page at (111,48).
+        """
+        n, f, w = tgt
+        if self.unnamed.get(tgt, page) < page or any(
+            self.cycles_through.get((n + 1, f - q, w), q) < q
+            for q in range(2, page)
+        ):
+            whole = Space()
+            for i in range(max(self.dim(tgt), 1)):
+                whole.add(1 << i)
+            return whole
+        return self.boundary[min(page, self.top_page + 1)].get(tgt) or Space()
+
     def vector(self, names: Iterable[str]) -> tuple[Trideg | None, int]:
         v, deg = 0, None
         for name in names:
@@ -312,6 +337,19 @@ class Cofibre:
                 raise ValueError(f"mixed tridegrees {deg} and {d}")
             deg, v = d, v ^ (1 << i)
         return deg, v
+
+
+def collect_boundaries(co: Cofibre) -> None:
+    """boundary[r] is spanned by the targets of the differentials shorter than r.
+
+    They are complete up to the last page of the table; `Cofibre.may_be_hit` answers for every page.
+    """
+    for page in sorted(co.diff):
+        for items in co.diff[page].values():
+            for _, tgt, tgt_deg in items:
+                for later in range(page + 1, co.top_page + 2):
+                    if tgt:
+                        co.boundary[later][tgt_deg].add(tgt)
 
 
 def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
@@ -349,13 +387,7 @@ def read_cofibre(folder: Path, max_stem: int) -> Cofibre:
         _, tgt = co.vector(parse_terms(r["target"]))
         co.diff[page][src_deg].append((src, tgt, tgt_deg))
         co.top_page = max(co.top_page, page)
-    # boundary[r] collects the targets of every shorter differential.
-    for page in sorted(co.diff):
-        for items in co.diff[page].values():
-            for _, tgt, tgt_deg in items:
-                if tgt:
-                    for later in range(page + 1, co.top_page + 2):
-                        co.boundary[later][tgt_deg].add(tgt)
+    collect_boundaries(co)
     return co
 
 
@@ -392,12 +424,7 @@ def read_cofibre_tables(tables: Path, cofibre: Path, max_stem: int) -> Cofibre:
 
     co.vec = vec
     read_tables_differentials(cofibre, co, max_stem, vec)
-    for page in sorted(co.diff):
-        for items in co.diff[page].values():
-            for _, tgt, tgt_deg in items:
-                if tgt:
-                    for later in range(page + 1, co.top_page + 2):
-                        co.boundary[later][tgt_deg].add(tgt)
+    collect_boundaries(co)
     return co
 
 
@@ -433,12 +460,7 @@ def read_cofibre_new(folder: Path, max_stem: int) -> Cofibre:
 
     co.vec = vec
     read_tables_differentials(folder, co, max_stem, vec)
-    for page in sorted(co.diff):
-        for items in co.diff[page].values():
-            for _, tgt, tgt_deg in items:
-                if tgt:
-                    for later in range(page + 1, co.top_page + 2):
-                        co.boundary[later][tgt_deg].add(tgt)
+    collect_boundaries(co)
     return co
 
 
@@ -495,6 +517,7 @@ def read_tables_differentials(
         deg, tgt_deg = (n, f, w), (n - 1, f + page, w)
         src, tgt = vec(deg, r["source"]), vec(tgt_deg, r["target"])
         if src is None or tgt is None:
+            co.unnamed[tgt_deg] = min(page, co.unnamed.get(tgt_deg, page))
             continue
         co.diff[page][deg].append((src, tgt, tgt_deg))
         co.top_page = max(co.top_page, page)
@@ -510,6 +533,10 @@ def read_tables_differentials(
         # `all` means no longer differential is possible; `14` only that none was found to the last page.
         if r["zero_through"] == "all":
             co.proved.add(deg)
+        else:
+            co.cycles_through[deg] = min(
+                int(r["zero_through"]), co.cycles_through.get(deg, 10**6)
+            )
 
 
 def gz_rows(path: Path) -> Iterator[dict[str, str]]:
@@ -674,8 +701,8 @@ class Rules:
             return True
         if not self.ext.nonzero(tgt):
             return False
-        boundary = self.co.boundary[page].get(tgt)
-        if boundary is None or not len(boundary):
+        boundary = self.co.may_be_hit(tgt, page)
+        if not len(boundary):
             return False
         # The question is about the span of the images, not about each basis element: at (90,22,50) neither image is
         # a boundary and their sum is. A nonzero sum is found as an image that adds nothing to the boundaries and
@@ -771,6 +798,7 @@ class Rules:
 
 TOP_CELL_TALLY: dict[str, int] = {}
 HIDDEN_TALLY: dict[str, int] = {}
+TARGET_TALLY: dict[str, int] = {}
 
 
 type Known = tuple[int, Trideg, int]  # page, tridegree of the target, target
@@ -865,11 +893,7 @@ class HiddenTau:
     ) -> tuple[int, bool] | None:
         """A class w with i(w) = `value` modulo the targets of d_q with q < s, and whether it is the only one."""
         self.complete(deg)
-        shorter = Space()
-        boundary = self.co.boundary[s].get(deg)
-        if boundary is not None:
-            for row in boundary.rows.values():
-                shorter.add(row)
+        shorter = self.co.may_be_hit(deg, s)
         pivots: dict[int, tuple[int, int]] = {}
         only = True
         for i, (g, j) in enumerate(self.ext.basis.get(deg, ())):
@@ -1049,6 +1073,102 @@ class HiddenTau:
         return tally
 
 
+def apply_targets(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> int:
+    """Rule D: the target of a differential is a permanent cycle, and zero from the next page on.
+
+    So are its multiples by tau and the sums of targets. In the ledger "survives" means permanent cycle, not that the
+    class is nonzero at the end; the detail names a differential that hits it.
+    """
+    spans: dict[Trideg, Space] = defaultdict(Space)
+    hits: dict[Trideg, str] = {}
+    for (g, j), v in list(out.items()):
+        found = parse_differential(ext, v) if v.status == "dies" else None
+        if found is None:
+            continue
+        page, (n, f, w), y = found
+        terms = [ext.basis[n, f, w][i] for i in bits(y)]
+        k = 0
+        while terms:
+            deg = (n, f, w - k)
+            if any(e not in ext.index for e in terms):
+                break  # a free tower is listed only so far
+            spans[deg].add(sum(1 << ext.index[e][1] for e in terms))
+            name = f"{g[0]}.{g[1]}.{g[2]}" + (f"*tau^{j + k}" if j + k else "")
+            hits.setdefault(deg, f"d_{page} of {name}")
+            k += 1
+            terms = [
+                (h, i + 1)
+                for h, i in terms
+                if (t := ext.torsion[h]) is None or i + 1 < t
+            ]
+    count = 0
+    for deg, span in spans.items():
+        if not 1 <= deg[0] <= max_stem:
+            continue
+        for i, e in enumerate(ext.basis[deg]):
+            old = out.get(e)
+            if old is None or 1 << i not in span:
+                continue
+            if old.status == "dies":
+                out[e] = Verdict(
+                    "contradiction",
+                    f"D/{old.rule}",
+                    f"a target ({hits[deg]}), yet {old.detail}",
+                )
+            elif old.status == "open":
+                count += 1
+                out[e] = Verdict(
+                    "survives", "D", f"in the span of targets: {hits[deg]}"
+                )
+    return count
+
+
+def apply_classical(
+    ext: Ext, out: dict[Elt, Verdict], gone: Gone
+) -> dict[str, int]:
+    """Rule C: a class that dies classically on page r or before dies over C on page r or before, with all its tau-multiples.
+
+    If tau^j g had d_q = 0 for all q <= r, so would its image at tau = 1. `gone` has the bidegrees in which this holds for
+    every nonzero class, so no basis has to be compared. The target is named only if its tridegree is one line.
+    """
+    tally = {"C": 0, "C narrowed": 0}
+    for (g, j), v in list(out.items()):
+        last = gone.get((g[0], g[1]))
+        if last is None or ext.torsion[g] is not None:
+            continue
+        if v.status == "survives":
+            out[g, j] = Verdict(
+                "contradiction",
+                f"C/{v.rule}",
+                f"dies classically by page {last}, yet {v.detail}",
+            )
+        if v.status != "open" or v.pages in ("", "all"):
+            continue
+        pages = [q for q in map(int, v.pages.split(",")) if q <= last]
+        if not pages:
+            out[g, j] = Verdict(
+                "contradiction",
+                "C",
+                f"dies classically by page {last}, open only on {v.pages}",
+            )
+        elif len(pages) == 1:
+            q = pages[0]
+            tgt = (g[0] - 1, g[1] + q, ext.weight[g] - j)
+            there = list(ext.elements(tgt))
+            tally["C"] += 1
+            if len(there) == 1 and there[0] in ext.index:
+                name = describe(ext, tgt, 1 << ext.index[there[0]][1])
+                out[g, j] = Verdict("dies", "C", f"d_{q}(x) = {name}")
+            else:
+                out[g, j] = Verdict("dies", "C", f"d_{q}(x) is not zero")
+        elif str(last) != v.pages.rpartition(",")[2]:
+            tally["C narrowed"] += 1
+            out[g, j] = Verdict(
+                "open", v.rule, v.detail, ",".join(map(str, pages))
+            )
+    return tally
+
+
 def parse_differential(ext: Ext, v: Verdict) -> Known | None:
     """`d_2(x) = 36.10.0 + 36.10.1*tau^2` as page, tridegree and vector."""
     m = re.match(r"d_(\d+)\(x\) = ([^,]*)", v.detail)
@@ -1063,8 +1183,20 @@ def parse_differential(ext: Ext, v: Verdict) -> Known | None:
     return None if deg is None else (int(m[1]), deg, vector)
 
 
+type Gone = dict[tuple[int, int], int]
+
+
+def read_gone(path: Path) -> Gone:
+    """From `ext_pages.py --gone`: the bidegrees all of whose classes support a classical differential, and the last page."""
+    with path.open() as fh:
+        return {
+            (int(r["stem"]), int(r["filtration"])): int(r["page"])
+            for r in csv.DictReader(fh)
+        }
+
+
 def transport(
-    ext: Ext, co: Cofibre, maps: Maps, max_stem: int
+    ext: Ext, co: Cofibre, maps: Maps, max_stem: int, gone: Gone | None = None
 ) -> dict[Elt, Verdict]:
     """The verdict for every F2-basis element of Ext over A_C in range."""
     rules = Rules(ext, co, maps)
@@ -1085,9 +1217,40 @@ def transport(
     apply_tau(ext, out)
     record_open_pages(rules, ext, out, max_stem)
     # After the open pages, which it reads. It decides only classes that are open.
+    TARGET_TALLY["D"] = apply_targets(ext, out, max_stem)
     HIDDEN_TALLY.update(HiddenTau(rules, out, max_stem).apply())
+    TARGET_TALLY["D"] += apply_targets(ext, out, max_stem)
+    apply_leibniz(ext, out, max_stem)
+    apply_tau(ext, out)
     record_open_pages(rules, ext, out, max_stem)
+    if gone:
+        TARGET_TALLY.update(apply_classical(ext, out, gone))
+        TARGET_TALLY["D"] += apply_targets(ext, out, max_stem)
+        record_open_pages(rules, ext, out, max_stem)
     return out
+
+
+def possible_target(rules: Rules, e: Elt, deg: Trideg, page: int) -> bool:
+    """Can d_page(e) be nonzero, as far as the bottom cell and the degrees tell?
+
+    The target lies in ker i only as long as i(e) has no differential. Where the cofibre's table leaves i(e) undecided, a
+    target outside ker i is possible too: at 110.13.1 it gives d_2 of a sum only, and d_2 is not zero classically.
+    """
+    n, f, w = deg
+    tgt = (n - 1, f + page, w)
+    if rules.target_in_ker_i(tgt, page):
+        return True
+    img = (deg, 0) if e[1] else rules.i_of(e)
+    if img is not None and not img[1]:
+        return False
+    # "no differential up to the last page computed" says nothing about the later ones
+    if (
+        img is not None
+        and is_permanent(rules.co, *img)
+        and (proved_permanent(rules.co, *img) or page <= rules.co.top_page)
+    ):
+        return False
+    return rules.ext.nonzero(tgt)
 
 
 def record_open_pages(
@@ -1100,7 +1263,7 @@ def record_open_pages(
     target must lie in ker i, and rule T1- has already ruled out every page below the one it names.
     """
     for deg, elts in ext.basis.items():
-        n, f, w = deg
+        n = deg[0]
         if not 1 <= n <= max_stem:
             continue
         limit = max(n + 2, rules.co.top_page + 2)
@@ -1116,7 +1279,7 @@ def record_open_pages(
             pages = [
                 q
                 for q in range(low, limit)
-                if rules.target_in_ker_i((n - 1, f + q, w), q)
+                if possible_target(rules, e, deg, q)
             ]
             if pages != list(range(low, limit)):
                 out[e] = Verdict(
@@ -1185,8 +1348,7 @@ def unique_preimage(
     """
     if not ext.nonzero(tgt):
         return None
-    boundary = co.boundary[page].get(tgt)
-    if boundary is not None and len(boundary):
+    if len(co.may_be_hit(tgt, page)):
         return None
     found = []
     for mask in range(1, 1 << min(ext.dim(tgt), 12)):
@@ -1223,6 +1385,8 @@ def classical_verdict(ext: Ext, g: Gen, j: int, v: Verdict) -> str:
         return "-"
     if v.status == "survives":
         return "survives"
+    if v.status == "dies" and v.rule == "C":
+        return "dies"  # that is where the verdict comes from
     if v.status == "dies" and v.rule in ("B1!", "H") and " = " in v.detail:
         for term in v.detail.split(" = ", 1)[1].split(" + "):
             name = term.split("*tau^")[0]
@@ -1653,6 +1817,9 @@ def main() -> None:
         type=Path,
         help="job A's tables; with it, --cofibre is read in that basis (job B's ctau-* folder)",
     )
+    ap.add_argument(
+        "--classical", type=Path, help="the file of `ext_pages.py --gone`"
+    )
     ap.add_argument("--max-stem", type=int, default=112)
     # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
     # B2 would then draw conclusions from an absence that is only the cut.
@@ -1674,7 +1841,13 @@ def main() -> None:
         maps = read_maps_new(args.cofibre, ext, co, args.max_stem)
     else:
         maps = read_maps(args.cofibre, ext, co, args.max_stem)
-    verdicts = transport(ext, co, maps, args.max_stem)
+    verdicts = transport(
+        ext,
+        co,
+        maps,
+        args.max_stem,
+        read_gone(args.classical) if args.classical else None,
+    )
 
     counts: dict[str, int] = defaultdict(int)
     by_rule: dict[str, int] = defaultdict(int)
@@ -1699,6 +1872,7 @@ def main() -> None:
         # named, with the same target: an independent check, not an addition to the ledger.
         "top_cell_at_target": dict(TOP_CELL_TALLY),
         "hidden_tau": dict(HIDDEN_TALLY),
+        "targets_and_classical": dict(TARGET_TALLY),
         "per_stem": {
             str(n): dict(sorted(per_stem[n].items())) for n in sorted(per_stem)
         },

@@ -433,8 +433,30 @@ def run(
     pages = Pages(b, chart, seed, extra)
     s = Counter({k: b.r2[k] + b.r3[k] for k in b.dim})
     report: dict[str, Any] = {}
+    # bidegrees in which every class of E_2 supports a differential, with the last page: nothing may be hit there
+    gone = {
+        k: 2
+        for k, d in b.dim.items()
+        if d
+        and k[0] > 0
+        and k not in b.E
+        and k[1] <= eb.FMAX
+        and not b.B[k].basis()
+    }
     for r in range(4, LAST_PAGE + 1):
+        alive = {
+            k
+            for k in pages.E
+            if not pages.im[k]
+            and (into := pages.matrix((k[0] + 1, k[1] - pages.r))) is not None
+            and not any(into)
+        }
         pages.advance()
+        gone |= {
+            k: r - 1
+            for k in alive
+            if 0 < k[0] < pages.top and pages.state(k) == "zero"
+        }
         pages.solve()
         s.update(pages.rank)
         beyond = [
@@ -466,7 +488,9 @@ def run(
     for k, d in b.dim.items():
         e2[k[0]] += d
         lost[k[0]] += max(s[k], b.s.get(k, 0))
-    return {n: e2[n] - lost[n] - lost[n + 1] for n in range(1, b.N)}, report
+    return {n: e2[n] - lost[n] - lost[n + 1] for n in range(1, b.N)}, report | {
+        "gone": gone
+    }
 
 
 def main() -> None:
@@ -483,6 +507,9 @@ def main() -> None:
         "--tmf", type=Path, help="folder with the files of the data set"
     )
     ap.add_argument("--out", type=Path)
+    ap.add_argument(
+        "--gone", type=Path, help="for `cofibre_transport.py --classical`"
+    )
     a = ap.parse_args()
     extra = ThirdPage(
         Ledger(a.ledger) if a.ledger else None,
@@ -492,6 +519,12 @@ def main() -> None:
     b = eb.Bounds(a.reference, a.seed, a.algnov, extra=extra)
     chart = Chart(a.reference / "6987157/Adams-classical-E3.csv")
     bounds, report = run(b, chart, a.seed, a.lwx, extra)
+    gone = report.pop("gone")
+    if a.gone:
+        with a.gone.open("w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["stem", "filtration", "page"])
+            w.writerows((*k, r) for k, r in sorted(gone.items()))
     for page, found in report.items():
         print(page, found)
     wrong = b.compare()
