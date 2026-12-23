@@ -1332,7 +1332,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
 | `/dissent/` | mistakes in the literature (§13.14) |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
-| `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
+| `/notes/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
 | `/refs/` | bibliography with backlinks |
 | `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
 | `/conventions/` | §1, normative |
@@ -1712,6 +1712,12 @@ textbook from the oldest discovery to the newest: by the year of the oldest `ori
 source cited, else of the oldest source, shown next to the title. The line about quotations is not
 repeated under each note; the page says once that the notes are written by Claude from the cited
 passages.
+
+2026-12-23 (Konrad): the page of a stable stem lists the notes about it under "Why this group", each with its title and first
+sentence, the essays about them first. Five **essays** of 550 to 700 words have a page each, `/notes/<slug>/`: why 24, the image of J,
+exotic spheres, Hopf fibrations, exponents (texts in `web/content/essays/`, their notes in `web/site/essays.mjs`). They draw on
+29 notes, which stay as captions to the cells and link to their essay. E046 does not apply to an essay; every statement in it
+comes from its notes or names its source with a locator.
 
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 

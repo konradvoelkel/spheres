@@ -32,7 +32,7 @@ import {
 import { itemBadge, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
-import { noteBody, sameIdx } from "../notes.mjs";
+import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
 import { allItems } from "../templates.mjs";
 import {
   atlasCanon,
@@ -528,7 +528,7 @@ for (const [k, c] of STEM_CELLS) {
       '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
-      `${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
+      `${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +
