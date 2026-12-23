@@ -39,8 +39,13 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   `open_unknown` entries that state a theorem renamed to name the group (data, Konrad's call).
 - [ ] Working notes in public text, what is left (task and decision numbers, file hashes, unlinked item ids): out of the data's notes or
   rephrased, and into the pattern of `tests/test_public_notes.py`.
-- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (the text is in four notes on `/notes/`, link them), the
-  classical Hurewicz theorem, an overview of the spectral sequences; links between techniques.
+- [ ] Raw `$...$` in the remark after a value with several summands ("contains … — the element $v_2^{32j}\bar\kappa$ …") on about 40 pages of families.
+- [ ] Technique pages Google shows for broad searches: a classical section on Hopf fibrations (link the essay `/notes/hopf-fibrations/`), the classical Hurewicz theorem, an
+  overview of the spectral sequences; links between techniques.
+- [ ] Techniques without a worked example (13 of 33): $\mathbb{A}^1$-connectivity, Hurewicz and coverings, symplectic sequences, $\mathbb{P}^1$-Freudenthal, the motivic
+  EHP and J, strictly invariant sheaves, equivariant Freudenthal, bo-resolution, the Adams conjecture, chromatic, Goodwillie. Each needs a source read at a locator.
+- [ ] Toda's tables of odd-primary stems (`toda_1966_*`, `toda_1968_*`) carry no technique: the method rests on Part I of the series, not read.
+  Mimura 1965 is labelled from Oda's description of it (1979, p. 49), not from the paper.
 - [ ] Competing pages named by their source and linking each other: Hatcher p. 339 and Toda 1962; the two Mimura–Toda pages on the 20-stem; Mimura and
   Mimura–Mori–Oda where they cover the same cells. C₂ and motivic sphere pages overlap (the cell chooser inside `<main>`).
 - [ ] Sources named first: `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data mark a
@@ -59,8 +64,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Headings inside `<summary>` (accessibility, accordion): 237 from `foldRow` (`frame.mjs`), 99 on `/maps/`, 74 on `/dissent/`, 64 on
-  `/notes/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
+- [ ] Headings inside `<summary>` (accessibility, accordion): those of `foldRow` (`frame.mjs`), 7 on `/maps/`, 62 on the pages of the maps, the
+  rest on `/refs/` and `/dissent/`; JAWS and TalkBack drop them from the outline. `<h3><button aria-expanded>` with the body `hidden="until-found"`, `<details>`
   kept without JavaScript.
 - [ ] Tables without a name (accessibility §Tables): 349 of 844 on 316 pages (20 of 21 on `/lean/`); `aria-labelledby` to the heading above,
   in the shared table builders.
@@ -75,7 +80,7 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 - [ ] Smaller: heading jumps h1 → h3 on `/lean/` and `/progress/`; the global `*` reset (`02-base.css`); a px breakpoint
   (`17-logo-and-formulas.css`); `pre` and `.katex-display` scroll without `tabindex`; the zoomed-out map shows status by colour alone and no
   `forced-colors` rule exists (likely blank in Windows High Contrast, untested); five font preloads on grid pages (two or three advised); a
-  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`); "Open all" on `/refs/` opens 261 rows in one task.
+  screen-reader test of the hidden TeX marks (`u.tx`, `font-size: 0`).
 
 ## M12 — Submissions
 
@@ -83,6 +88,8 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
   and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then the Playwright smoke
   against the live origin (no real test draft: Konrad, 2026-12-21, no longer needed). Konrad, later (2026-12-21): review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
+- [ ] The privacy page (`web/content/privacy.md`) could be revised: 38 suggestions from a comparison with the code
+  (2026-12-23, local notes `entry-points-2026-12-23/privacy.md` and `privacy.jsonl`); nothing decided.
 - [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
   off (server vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
@@ -245,15 +252,17 @@ Display (correctness first):
   rule that a $0$ of the same localization replaces an unevaluated value. Over Spec ℤ not done.
 
 Finding one's way:
-- [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
-  Hopf fibration, or the stem-k diagonal of the grid).
+- [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).
+- [ ] The essays on `/notes/` have a figure only for the image of J. The Hopf fibrations (linked circles) and the K3 argument would gain most from one.
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
-- [ ] `/open/`: a "Known parts" column (2-complete, rational) beside each open cell (the tables are split into one page
-  per atlas since 2026-12-07).
+- [ ] `/open/` and its pages per atlas: the lists of open groups as tables (Konrad, 2026-12-23: later). Columns: group, what is known (the
+  2-complete, odd and rational parts, the order or its range), what is missing in one phrase (such as "whether $2\cdot[h_1f_2]=0$" for stem 85),
+  source. It replaces the lists on `/open/groups/` and, on `/open/classical-stable/`, the column "What the other atlases
+  say", which said "nothing yet" in 28 of 29 rows on 2026-12-23. The list of open stable stems lacks 94, 101, 109, 110, 117, 124 and 127, because it is
+  made from entries with status `open_unknown`: list every stem of the window without an integral group.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
-- [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
-  cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
+- [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS). Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 
 Citing and data (LMFDB, Belmans):
 - [ ] Copy and print: CSV/LaTeX of a grid, table pages in Toda's n×k layout (copied formulas paste as TeX since
@@ -265,8 +274,7 @@ Lean and AI provers:
 - [ ] The stable J-homomorphism $\pi_i(\operatorname{SO})\to\pi^s_i$ in Lean (the two rules `j_so_injective`, `j_so_surjective`): the map out of
   the colimit `SOStablePi i` needs `jHom (n+1)` after the inclusion `SO(n) → SO(n+1)` equal to `jHom n` followed by the suspension,
   up to a sign that Konrad would have to choose (`research/lean-refactoring.md` §7.2); the statements are Adams' theorems.
-- [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
-  without a statement in a list of their own.
+- [ ] `/lean/statements.json` with all statements.
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
@@ -309,6 +317,8 @@ Needs Konrad:
 - [ ] Lean: `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
   the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
   $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
+- [ ] Mahowald 1967, Table 4.1 at $k=15$, $n\equiv8$ (`gi_bi_two_extension_stem_15_coweight_7`, open): only the atlas's argument speaks against the printed group.
+  A published source or a proof in Lean would settle it.
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
 - [ ] The motivic unstable page's start sphere: S^{1,1} (π₁,₁(S¹,¹) in view) instead of S^{3,2} is a one-line

@@ -881,6 +881,32 @@ def test_bad_note(
     assert code in validate_codes(d)
 
 
+@pytest.mark.parametrize(
+    "words, locator, codes",
+    [(120, "Thm 1", []), (121, "Thm 1", ["E046"]), (5, None, ["E046"])],
+)
+def test_technique_example_is_brief_and_located(
+    words: int,
+    locator: str | None,
+    codes: list[str],
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    cite: dict[str, Any] = {"ref": entry(d)["citations"][0]["ref"]}
+    if locator:
+        cite["locator"] = locator
+    d["vocabularies"]["techniques"][0]["example"] = {
+        "text": " ".join(["word"] * words),
+        "citations": [cite],
+        "verification": {
+            "level": "citation_checked",
+            "by": "claude",
+            "date": "2026-12-23",
+        },
+    }
+    assert validate_codes(d) == codes
+
+
 def test_default_base_is_a_base_of_its_atlas(
     validate_codes: ValidateCodes,
 ) -> None:

@@ -135,6 +135,16 @@ class Candidate:
         # (the cells export, scripts/export_cells.py)
         if self.root:
             d["root"], d["chain"] = self.root, list(self.chain)
+        # and the cell and base it started from, so that the site can name and link that group
+        if self.trail:
+            atlas, key, base = self.trail[0]
+            cut = key.index("|")
+            d["start"] = {
+                "atlas": atlas,
+                "target": dict(key[:cut]),
+                "source": dict(key[cut + 1 :]),
+                "base": base,
+            }
         return d
 
 

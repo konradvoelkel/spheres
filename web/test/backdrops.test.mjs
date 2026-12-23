@@ -1,4 +1,4 @@
-// The drawings beside the headings of the areas (web/lib/backdrops.mjs, SPEC §13.47): what they claim to show.
+// The drawings beside the headings of the areas (web/lib/backdrops.mjs, SPEC §13.51): what they claim to show.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { belt, DRAWINGS, extDrawing, gasket, octahedron, refsDrawing } from "../lib/backdrops.mjs";

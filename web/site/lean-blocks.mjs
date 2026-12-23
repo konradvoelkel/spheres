@@ -51,7 +51,7 @@ const proofNote = (s) => {
   }
   if (s.audit === "sorry" || (!s.audit && s.proof === "sorry"))
     return (
-      '<span class="lean-open">proof not yet formalized</span> <span class="legend">the Lean proof is ' +
+      `<span class="lean-open">${esc(proofLabel(s))}</span> <span class="legend">the Lean proof is ` +
       "<code>sorry</code>, a stand-in for the missing proof</span>"
     );
   return `<span class="legend">${esc(proofLabel(s))}</span>`;
@@ -96,7 +96,7 @@ export const stmtBlock = (s, withDoc) =>
 // The non-generated adapter's definitions are shown once, in the glossary on /lean/ (SEO audit 2026-12-07: the same
 // ~550 words folded on 105 item pages, 48–78 % of a classical entry's text). A statement links each name to it; under
 // the statements one line says so.
-export const GLOSSARY_PAGE = "/lean/";
+export const GLOSSARY_PAGE = "/lean/definitions/";
 const GLOSSARY_ID = "glossary";
 export const adapterLine = (ss) => {
   const used = new Set(ss.flatMap((s) => s.uses || []).map((n) => ADAPTER.decls[n]?.file));
@@ -125,8 +125,8 @@ export function glossaryHtml() {
     `<h2 id="${GLOSSARY_ID}">What the names mean</h2><p>Where mathlib and TauCeti lack a notion, this project ` +
     "defines it: the motivic spaces and spectra, their homotopy sheaves, the sheaves of Milnor–Witt K-theory, " +
     "hermitian K-theory and its effective cover, the C₂-equivariant stems, the completed spheres and the " +
-    "realizations, in <code>lean/AtlasOfSpheres/</code>. That such a definition agrees with the one of the " +
-    "literature is in general not proved in Lean; the header of each file says what is proved and what is not. " +
+    "realizations, in <code>lean/AtlasOfSpheres/</code>. The header of each file says what is proved about its " +
+    'definitions and what is not (<a href="/lean/#covers">what a proof covers</a>). ' +
     "These notions would belong in mathlib or TauCeti.</p>\n" +
     "<p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written " +
     "by hand in " +

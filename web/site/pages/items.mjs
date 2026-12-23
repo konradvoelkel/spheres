@@ -1,5 +1,5 @@
 // Item pages: entries, families, tables and rules, the answer first (SEO audit 2026-12-07, second round).
-import { leanAnchor, leanDefAnchor, proofShort } from "../../lib/lean.mjs";
+import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
 import { isGroupAtlas } from "../../lib/signs.mjs";
@@ -21,7 +21,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { afterParen, isOwn, itemBadge, leanBadge, levelBadge, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { citeInline, citeList, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
+import { citeInline, citeList, locatorHtml, SRC_SKIP, techList, uncheckedNote } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { actions, votes } from "../contribute.mjs";
 import { sameIdx, splitFirstSentence } from "../notes.mjs";
@@ -95,7 +95,7 @@ function tableLeanPage(t) {
       "Lean 4 theorem, generated from the data: " +
       (nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : "") +
       (ss.length - nProved
-        ? `${ss.length - nProved} with the proof not yet formalized (<code>sorry</code>)`
+        ? `${ss.length - nProved} ${proofLabel(ss.find((s) => s.audit !== "proved"))} (<code>sorry</code>)`
         : "none with <code>sorry</code>") +
       `. The values themselves, with their notes and sources, are on <a href="${itemUrl(t.id)}">the table's ` +
       "page</a>.</p>\n" +
@@ -125,7 +125,7 @@ function answerSources(it) {
   const xs = (main.length ? main : cits).filter((c, i, all) => all.findIndex((x) => x.ref === c.ref) === i);
   if (!xs.length) return "";
   const one = (c) =>
-    `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`;
+    `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}`;
   return (
     `${xs.length === 1 ? "source" : "sources"}: ${xs.slice(0, 2).map(one).join("; ")}` +
     (xs.length > 2 ? `; and ${xs.length - 2} more <a href="#citations">below</a>` : "")
@@ -173,7 +173,7 @@ for (const e of B.entries) {
       ? ""
       : `<dt>Formalization status</dt><dd>${esc(lean.status)}</dd>` +
           "<dt>Missing mathlib notions</dt><dd>" +
-          ((lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") ||
+          ((lean.mathlib_targets || []).map((t) => `<a href="/lean/definitions/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") ||
             "none") +
           "</dd>",
   );

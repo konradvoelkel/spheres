@@ -2,6 +2,8 @@
 import { esc, inline } from "../lib/md.mjs";
 import { NOTES, NOTES_BY_ID, refs } from "./bundle.mjs";
 import { verifBadge } from "./badges.mjs";
+import { essayLink, essaysOf, essayUrl } from "./essays.mjs";
+import { noteUrl } from "./links.mjs";
 import { citeList } from "./sources.mjs";
 
 // The sections of /notes/ in this order, each with a line of introduction (Konrad, 2026-12-05).
@@ -43,7 +45,7 @@ export function noteBody(n, h = "h3") {
     `<${h} id="${esc(n.id)}">${inline(n.title, n.id)}` +
     (y < 9999 ? ` <span class="note-year">${y}</span>` : "") +
     ` ${verifBadge(n.verification)}</${h}>` +
-    `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}`
+    `<p>${inline(n.text, n.id)}</p>${essayLink(n.id)}${citeList(n.citations, n.id)}`
   );
 }
 /** Markdown with $math$ split after its first sentence: a full stop outside math, followed by a space and a capital,
@@ -68,6 +70,33 @@ export function splitFirstSentence(md) {
   }
   return [s, ""];
 }
+/** The first sentence, and the second with it where the first says nothing alone ("Localize at a prime $p$."). */
+const opening = (md) => {
+  const [first, rest] = splitFirstSentence(md);
+  return first.length < 40 && rest ? `${first} ${splitFirstSentence(rest)[0]}` : first;
+};
+/** "Why this group" on the page of a stable stem: the essays about it, then its notes, each with its first sentence and a
+ *  link to the whole; those that lead beyond the atlas last. "" for a stem without a note. */
+export function whyHtml(atlas, source) {
+  const ids = notesFor(atlas, null, source);
+  if (!ids.length) return "";
+  const kinds = Object.keys(NOTE_KIND);
+  const ns = ids.map((id) => NOTES_BY_ID[id]).sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
+  return (
+    '<h2 id="why">Why this group</h2><ul class="why">' +
+    essaysOf(ids)
+      .map((e) => `<li><a href="${essayUrl(e)}"><strong>${esc(e.title)}</strong></a>. ${esc(e.line)}</li>`)
+      .join("") +
+    ns
+      .map(
+        (n) =>
+          `<li><a href="${noteUrl(n.id)}">${inline(n.title, n.id)}</a>. ` +
+          `${inline(opening(n.text), n.id)}</li>`,
+      )
+      .join("") +
+    "</ul>\n"
+  );
+}
 // In the drawer a note shows its title and first sentence; the rest opens on demand (the same notes sit on several
 // cells, k = 3, 7, 11, 15, 19: UX review 2026-12-04). The notes page shows them in full.
 export function noteTemplate(id) {
@@ -77,7 +106,7 @@ export function noteTemplate(id) {
     `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>` +
     `${inline(n.title, n.id)}</strong> ` +
     `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
-    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${citeList(n.citations, n.id)}` +
-    `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`
+    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${essayLink(n.id)}${citeList(n.citations, n.id)}` +
+    `<p><a href="${noteUrl(id)}">The note on a page of its own →</a></p></details></template>`
   );
 }

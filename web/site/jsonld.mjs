@@ -1,7 +1,7 @@
 // Structured data (schema.org): breadcrumbs, web pages, the atlases as datasets.
 import { env, ORIGIN, SITE } from "./config.mjs";
 import { descText } from "./text.mjs";
-import { atlases } from "./bundle.mjs";
+import { atlases, B } from "./bundle.mjs";
 import { atlasCanon, atlasDesc, atlasHead } from "./group-index.mjs";
 
 export const jsonLd = (data) =>
@@ -24,6 +24,11 @@ export const atlasDatasetId = (aid) => `${ORIGIN}/#dataset-${aid}`;
 // What a page says of the nodes it points to: the @id and enough to name them (Google resolves @id within one document;
 // the full nodes are on the home page: SEO audit 2026-12-09).
 export const personRef = () => ({ "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR });
+/** Who made the data: the person and the groups among the authors of CITATION.cff (the contributors). */
+export const creatorsRef = () => [
+  personRef(),
+  ...B.citation.authors.filter((a) => !a.given).map((a) => ({ "@type": "Organization", name: a.family })),
+];
 export const siteRef = () => ({ "@type": "WebSite", "@id": `${ORIGIN}/#website`, name: SITE, url: `${ORIGIN}/` });
 /** What the site is, for the home page and wherever the site's Dataset is named. */
 export const SITE_DESC =
@@ -39,7 +44,7 @@ const datasetRef = (id, name, url, description) => ({
   name,
   url,
   description,
-  creator: personRef(),
+  creator: creatorsRef(),
   license: CC_BY,
 });
 const siteDatasetRef = () => datasetRef(`${ORIGIN}/#dataset`, SITE, `${ORIGIN}/`, SITE_DATASET_DESC);

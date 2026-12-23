@@ -50,6 +50,7 @@
   .map-rows,
   .map-corner,
   .map-tools,
+  .map-key,
   .map-hint,
   .map-caption {
     display: none !important;

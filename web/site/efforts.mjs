@@ -4,7 +4,7 @@ import { leanAnchor, proofLabel } from "../lib/lean.mjs";
 import { ORIGIN } from "./config.mjs";
 import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
 import { metaText, plural } from "./text.mjs";
-import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl } from "./links.mjs";
+import { effortUrl, itemLink, itemUrl, kindOf, leanPageUrl, noteUrl, problemUrl } from "./links.mjs";
 import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock } from "./lean-blocks.mjs";
 
 const TARGETS = B.formalization_targets || [];
@@ -59,9 +59,9 @@ const aboutHtml = (ef) =>
       `${RESTS_ON[ef.id].map(itemLink).join(", ")}`
     : "");
 export const effortsChecked = (efs) =>
-  '<p class="legend">Each row was checked against its sources on the date given there (' +
+  '<p class="legend">Each row was checked against its sources on one of these days: ' +
   [...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ") +
-  "); what happened since may be missing. Corrections are welcome.</p>";
+  '. What happened since may be missing. If something is wrong, <a href="/contribute/">tell us</a>.</p>';
 export const effortTable = (efs, tool = false, checked = true) =>
   !efs.length
     ? "<p>None recorded yet.</p>"
@@ -72,8 +72,9 @@ export const effortTable = (efs, tool = false, checked = true) =>
       efs
         .map(
           (ef) =>
-            `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">` +
-            `${esc(EFFORT_STATUS[ef.status])}</span>` +
+            `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br>` +
+            // nearly every tool is "available": only the exceptions get a badge
+            (tool && ef.status === "available" ? "" : `<span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>`) +
             (ef.unconfirmed
               ? ' <span class="badge" title="Some of this record could not be confirmed from its sources; see ' +
                 'the note.">partly unconfirmed</span>'
@@ -116,35 +117,75 @@ const HOTT_SYSTEMS = ["cubical_agda", "agda_unimath", "agda_hott", "coq_hott", "
 export const IN_HOTT = OTHER_SYSTEMS.filter((ef) => HOTT_SYSTEMS.includes(ef.system));
 export const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].includes(ef.system));
 export const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
-export const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+// The tools by task (Konrad, 2026-12-23), each under its main one. A tool named in no group falls under "Other", so no record can be lost.
+const TASKS = [
+  ["ext", "Compute Ext over the Steenrod algebra", ["sseq_ext_rs", "bruner_ext", "nassau_steenrod_tcl", "nassau_yacop", "min_res_wu"]],
+  [
+    "motivic",
+    "Compute Ext in motivic and equivariant homotopy theory",
+    ["wang_minimal_resolution", "massprog", "ma_borel_c2_adams"],
+  ],
+  ["stable", "Find differentials and stable homotopy groups", ["lin_sseqcpp", "kochman_bp_ahss"]],
+  [
+    "unstable",
+    "Compute unstable homotopy groups",
+    [
+      "adams_ehp",
+      "strickland_toda_mathematica",
+      "kenzo",
+      "ehp_proof_tracer",
+      "behrens_lambdacalc",
+      "cubical_agda_brunerie_computation",
+    ],
+  ],
+  ["tables", "Look up finished tables and charts", ["iwx_zenodo_charts", "bruner_rognes_tmf"]],
+  [
+    "algebra",
+    "Calculate with the Steenrod algebra, its modules and cohomology",
+    ["sage_steenrod", "emcm_lean_program", "gap_hap"],
+  ],
+  ["draw", "Draw charts", ["chatham_spectralsequences_latex"]],
+];
+const ALL_TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+export const TOOL_GROUPS = [
+  ...TASKS.map(([id, title, ids]) => ({ id, title, tools: ids.map((x) => ALL_TOOLS.find((ef) => ef.id === x)).filter(Boolean) })),
+  { id: "other", title: "Other", tools: ALL_TOOLS.filter((ef) => !TASKS.some(([, , ids]) => ids.includes(ef.id))) },
+].filter((g) => g.tools.length);
+export const TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
-export const hasDiff = TARGETS.some((t) => t.difficulty);
-// A target on one cell of a table names it in its note ("The cell n1_i1 of the table."): its statement is that cell's,
-// not the table's first. A target is proved when every statement it names is (the Lean audit, `#print axioms`); a proved
-// target leaves the table for the line under it, since its "why" describes the state when it was chosen (UX review
-// 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
+// A target names the one statement to prove by its key (`statement`); one without it needs mathlib only and has no
+// statement here. A proved target leaves the table for the line under it, since its "why" describes the state when it
+// was chosen (UX review 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
 export const targetRows = TARGETS.map((t) => {
   const [, it] = kindOf(t.item);
-  const all = LEAN_BY.statements[t.item] || [];
-  const cell = /\bcell (n\d+_i\d+)\b/.exec(t.note || "")?.[1];
-  const stmts = cell ? all.filter((s) => s.key === `${t.item}.${cell}`) : all;
+  const stmts = (LEAN_BY.statements[t.item] || []).filter((s) => s.key === t.statement);
+  if (t.statement && stmts.length !== 1)
+    throw new Error(`efforts: the formalization target ${t.statement} is no Lean statement of ${t.item}`);
+  const cell = t.statement?.split(".")[1];
   return { ...t, it, cell, stmts, proved: stmts.length > 0 && stmts.every((s) => s.audit === "proved") };
 });
 export const openTargets = targetRows.filter((t) => !t.proved);
+export const atlasTargets = openTargets.filter((t) => t.statement);
+export const mathlibTargets = openTargets.filter((t) => !t.statement);
+// work that is done must not be offered: a companion proves the value of its item on TauCeti's definitions
+for (const t of openTargets)
+  if (!t.note && (LEAN_BY.companions[t.item] || []).some((c) => c.audit === "proved"))
+    throw new Error(`efforts: the open target ${t.item} has a proved companion; say in its note what is left`);
 export const provedTargets = targetRows.filter((t) => t.proved);
 // a target is an item, a note or a problem (/open/#problem-…)
 const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
-const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
+export const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
 export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   item: t.item,
   title: metaText(targetObj(t)?.title || t.item),
-  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`),
+  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? problemUrl(t.item) : noteUrl(t.item)),
   status: t.it?.status,
   ...(t.cell ? { cell: t.cell } : {}),
   lean_proved: t.proved,
   verification: t.it?.verification?.level,
   why: t.why,
   needs: t.needs || [],
+  missing: t.missing || null,
   difficulty: t.difficulty || null,
   lean: t.stmts.map((s) => ({
     decl: s.decl,
@@ -184,8 +225,7 @@ export const LEAN_LEGEND =
   '<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written ' +
   "by hand below them, " +
   "all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; " +
-  'see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a ' +
-  "<code>sorry</code>.</p>";
+  'see <a href="/lean/#covers">what a proof covers</a>.</p>';
 /** The section "Lean" of an item: its statements, what has none and why, formalizations elsewhere. `facts`: rows for the
  *  list of facts above them. */
 export function leanSection(id, facts = "") {
@@ -199,7 +239,7 @@ export function leanSection(id, facts = "") {
   ].join("\n");
   if (statements.length) return out + LEAN_LEGEND;
   return (
-    `${out || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> ` +
+    `${out || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/statements/#skipped">formalization roadmap</a> ` +
     "lists every item whose statement is not formalized here.</p>"
   );
 }

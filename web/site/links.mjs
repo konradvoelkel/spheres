@@ -19,13 +19,21 @@ import {
 } from "./bundle.mjs";
 import { metaText, plainLabel } from "./text.mjs";
 
+/** The pages under /lean/ (web/site/pages/lean.mjs). */
+export const LEAN_PAGES = {
+  statements: "/lean/statements/",
+  maps: "/lean/statements/maps/",
+  definitions: "/lean/definitions/",
+  elsewhere: "/lean/elsewhere/",
+};
+export const leanAtlasUrl = (aid) => `${LEAN_PAGES.statements}${atlases[aid].path}/`;
 export const leanPageUrl = (id) => `${itemUrl(id)}lean/`;
 /** The page that shows an item's Lean statements, with a statement's anchor (leanAnchor) where one is given. */
 export const leanHref = (id, anchor = "lean") =>
   LEAN_PAGE.has(id)
     ? `${leanPageUrl(id)}${anchor === "lean" ? "" : `#${anchor}`}`
     : kindOf(id)[0] === "map_rule"
-      ? `/lean/#${anchor === "lean" ? leanAnchor(id) : anchor}`
+      ? `${LEAN_PAGES.maps}#${anchor === "lean" ? leanAnchor(id) : anchor}`
       : `${itemUrl(id)}#${anchor}`;
 
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
@@ -66,13 +74,19 @@ export function kindOf(id) {
   if (sequences[id]) return ["sequence", sequences[id]];
   return [null, null];
 }
+/** A note and a map between atlases have a page each (SPEC §13.50); a map's rules are sections of its page. */
+export const noteUrl = (id) => `/notes/${id}/`;
+export const mapUrl = (id) => `/maps/${id}/`;
 export function itemUrl(id) {
   const [kind, it] = kindOf(id);
   if (!kind) return null;
-  if (kind === "map_rule") return `/maps/#rule-${id}`;
+  if (kind === "map_rule") return `${mapUrl(it.map)}#rule-${id}`;
   if (kind === "sequence") return `/maps/#sequence-${id}`;
   return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
 }
+
+/** The page of a work. A citation links its line on the list instead, /refs/#ref-<id> (sources.mjs). */
+export const refUrl = (id) => `/refs/${esc(id)}/`;
 
 export function shortRef(r) {
   return `${r.authors.map((a) => a.split(" ").slice(-1)[0]).join("–")} ${r.year}`;
@@ -80,13 +94,13 @@ export function shortRef(r) {
 
 /** A link to a catalogued item, named by its title; the internal id stays in the tooltip (UX review 2026-12-04). */
 /** An item's title without a link, for a <summary>: a link there navigates instead of opening the details (Konrad,
- *  2026-12-07, on /lean/#map-rules). */
+ *  2026-12-07, on the map rules in Lean). */
 export function itemTitleText(id) {
   const [, it] = kindOf(id);
   return it ? inline(plainLabel(it.title), id) : `<code>${esc(id)}</code>`;
 }
-/** The row of a formalization on /lean/, of a program on /tools/others/. */
-export const effortUrl = (ef) => `/${ef.kind === "tool" ? "tools/others" : "lean"}/#effort-${ef.id}`;
+/** The row of a formalization on /lean/elsewhere/, of a program on /tools/others/. */
+export const effortUrl = (ef) => `${ef.kind === "tool" ? "/tools/others/" : LEAN_PAGES.elsewhere}#effort-${ef.id}`;
 export function itemLink(id) {
   const [, it] = kindOf(id);
   const n = NOTES_BY_ID[id];
@@ -94,15 +108,17 @@ export function itemLink(id) {
   if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
   // `conditional_on` may name a machine effort (SPEC §13.27): link its row.
   const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
-  if (ef)
-    return (
-      `<a href="${esc(effortUrl(ef))}" title="${esc(id)}">${inline(ef.title, id)}</a>`
-    );
+  if (ef) return `<a href="${esc(effortUrl(ef))}" title="${esc(id)}">${inline(ef.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
-  return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
+  return `<a href="${n && !it ? noteUrl(id) : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
 
-export const problemUrl = (id) => `/open/#problem-${id}`;
+// A settled problem has its history on a page of its own (Konrad, 2026-12-23); /open/ keeps its anchor, on a line that links there.
+export const SOLVED_PATH = "/open/solved/";
+// What is known about the groups that are not determined, a page of its own (SPEC §13.50); /open/ keeps the count per atlas.
+export const GROUPS_PATH = "/open/groups/";
+export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
+export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;
 
 /** A breadcrumb trail from its parts (HTML, the last one the page itself): a list in a labelled nav, the separators drawn by
  *  the stylesheet (Modern Web Guidance, breadcrumbs §1; they were a paragraph with "›" read aloud). */

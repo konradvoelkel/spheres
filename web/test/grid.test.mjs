@@ -81,6 +81,7 @@ test("technique highlighting modes", () => {
   assert.equal(techClass(v, sel("contrib", "contractions")), "hl");
   assert.equal(techClass({ ...v, tp: [], tc: [] }, sel("dim", "contractions")), "dim");
   assert.equal(techClass(v, parseState("", D)), "");
+  assert.equal(techClass({ ...v, st: "open_unknown" }, sel("contrib", "contractions")), "", "an open cell uses none");
 });
 
 test("visibility and counters", () => {

@@ -86,7 +86,8 @@
             ],
             "properties": {
               "family": {
-                "type": "string"
+                "type": "string",
+                "description": "The family name, or the whole name of a group of authors, whose given is empty."
               },
               "given": {
                 "type": "string"
@@ -507,6 +508,7 @@
         "tex",
         "plain",
         "localization",
+        "whole_group",
         "status",
         "verification"
       ],
@@ -526,6 +528,10 @@
         "localization": {
           "$ref": "#/$defs/localization",
           "description": "The shown value's localization (that of values[value]): a rationalized or completed value is not the integral group."
+        },
+        "whole_group": {
+          "type": "boolean",
+          "description": "True when the value is the group itself: localization is null, no part of it is unknown (?) or only bounded, and the base gives every hypothesis. False when it is only a part of the group or holds only under more hypotheses. It does not say how sure the value is: that is status."
         },
         "status": {
           "$ref": "#/$defs/status"

@@ -1,4 +1,4 @@
-// The faint drawings beside the headings of the site's areas (SPEC §13.47): one motif for each area, computed here, an SVG of
+// The faint drawings beside the headings of the site's areas (SPEC §13.51): one motif for each area, computed here, an SVG of
 // 1600 × 900 in one ink. The site uses it as a CSS mask over the brand colour, so one file serves light and dark.
 // Pure: the two drawings made from data get the data as arguments; web/site/backdrops.mjs writes the files.
 
@@ -357,9 +357,9 @@ function notesDrawing() {
   return k.svg("A framed circle at three moments, until its frame is at rest");
 }
 
-// ---------- Dissent ----------
+// ---------- Corrections ----------
 /** Two families of circles whose centres are slightly apart. */
-function dissentDrawing() {
+function correctionsDrawing() {
   const k = pen();
   for (const [x, y] of [
     [935, 420],
@@ -494,7 +494,7 @@ export const DRAWINGS = {
   tools: toolsDrawing,
   techniques: techniquesDrawing,
   notes: notesDrawing,
-  dissent: dissentDrawing,
+  corrections: correctionsDrawing,
   contribute: contributeDrawing,
   about: aboutDrawing,
 };

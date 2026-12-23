@@ -93,6 +93,12 @@ details.sphere-pick td a[aria-current="page"] small {
     left: 0;
   }
 }
+/* The address names a cell the table does not have (explorer.js, sayNoCell). */
+.no-cell {
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid var(--conditional);
+}
 /* An atlas with nothing catalogued says so above its grid. */
 .empty-atlas {
   background: var(--panel);

@@ -5,34 +5,42 @@ import { plainLabel } from "./text.mjs";
 import { cellUrl, shortRef } from "./links.mjs";
 import { verifBadge } from "./badges.mjs";
 import { sameIdx } from "./notes.mjs";
-import { uncheckedNote } from "./sources.mjs";
+import { locatorHtml, uncheckedNote } from "./sources.mjs";
 
-export const ERRATUM_KIND = {
-  disagreement: "Disagreements",
-  unclear: "Didn't understand",
-  error: "Errors",
-  misprint: "Misprints",
-  citation: "Wrong citations",
-};
 const ERRATUM_WORD = {
   disagreement: "disagreement",
   unclear: "didn't understand",
-  error: "error",
+  error: "wrong statement",
+  gap: "gap in a proof",
+  superseded: "value corrected by later work",
   misprint: "misprint",
   citation: "wrong citation",
 };
+export const erratumUrl = (id) => `/corrections/${id}/`;
 export const errataFor = (atlas, target, source) =>
   ERRATA.filter((e) =>
     (e.about || []).some(
       (c) => c.atlas === atlas && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target)),
     ),
   ).map((e) => e.id);
-const errStateBadge = (e) => `<span class="badge e-${esc(e.resolution.state)}">${esc(e.resolution.state)}</span>`;
+/** On whose word an entry is settled (`resolution.basis`); an author sees at once whether a colleague or the atlas says it. */
+export const ERRATUM_BASIS = {
+  authors: "corrected by the authors",
+  other: "settled by another source",
+  source: "follows from the paper itself",
+  atlas: "our argument",
+};
+export const errStateBadge = (e) => {
+  const { state, basis } = e.resolution;
+  return state === "resolved"
+    ? `<span class="badge e-resolved e-by-${esc(basis)}">${esc(ERRATUM_BASIS[basis])}</span>`
+    : `<span class="badge e-open">${esc(state)}</span>`;
+};
 // In the drawer: one line per erratum about the cell, linked to the errata page (like the notes, shorter).
 export function erratumTemplate(id) {
   const e = ERRATA_BY_ID[id];
   return (
-    `<template id="erratum-${id}"><p class="erratum-line"><a href="/dissent/#${esc(id)}">${inline(e.title, e.id)}` +
+    `<template id="erratum-${id}"><p class="erratum-line"><a href="${erratumUrl(id)}">${inline(e.title, e.id)}` +
     "</a> " +
     `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
     "</template>"
@@ -71,7 +79,7 @@ function srcList(xs, where, says = true) {
   return `<ul class="cites">${xs
     .map(
       (s) =>
-        `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${esc(s.locator)}` +
+        `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${locatorHtml(s.locator, s.ref)}` +
         `${says && s.says ? `: ${inline(s.says, where)}` : ""}</li>`,
     )
     .join("")}</ul>`;
@@ -84,10 +92,12 @@ export function erratumBody(e) {
       .split(/\n\s*\n/)
       .map((p) => `<p>${inline(p, e.id)}</p>`)
       .join("") +
-    `<h5>What the sources say</h5>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
-    `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>` +
+    `<h2>What the sources say</h2>${srcList(e.sources, e.id)}${uncheckedNote(e.sources)}` +
+    `<h2>${r.state === "resolved" ? `Resolved: ${ERRATUM_BASIS[r.basis]}` : "Open"}</h2>` +
+    (r.basis === "atlas" ? "<p>No source read here says so; this is the atlas’s own argument.</p>" : "") +
+    `<p>${inline(r.text, e.id)}</p>` +
     (r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : "") +
-    `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
+    `<h2>What the atlas enters</h2><p>${inline(e.atlas_choice, e.id)}</p>` +
     (e.about?.length ? `<p class="legend">About: ${errataAboutLinks(e.about, e.id)}</p>` : "") +
     `<p class="legend">Recorded ${esc(e.added)}.` +
     (e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : "") +

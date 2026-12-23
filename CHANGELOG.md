@@ -8,9 +8,67 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Ten pages have a faint drawing beside their heading, one motif for each area of the site: the Adams chart on [`/ext/`](https://spheres.konradvoelkel.com/ext/), the sphere in 48
   triangles on [`/lean/`](https://spheres.konradvoelkel.com/lean/), every source as a book on a shelf on [`/refs/`](https://spheres.konradvoelkel.com/refs/), and so on. All are computed at
   the build; [Conventions](https://spheres.konradvoelkel.com/conventions/#the-drawings-beside-the-headings) says what each shows.
+- Dissent is called [Corrections](https://spheres.konradvoelkel.com/corrections/). The list has one line per entry, and each entry has a page with its argument; the old addresses are
+  forwarded (`SPEC.md` §13.14, §13.50).
+- [`/refs/`](https://spheres.konradvoelkel.com/refs/) has one line per work, and each of the 274 works a page of its own with what it contains, what was read and what cites it. The groups not
+  determined moved from `/open/` to [`/open/groups/`](https://spheres.konradvoelkel.com/open/groups/), the running times of our programs to
+  [`/tools/speed/`](https://spheres.konradvoelkel.com/tools/speed/); old addresses arrive (`SPEC.md` §13.50).
+- Every note and every map between two atlases has a page of its own, for example [stem 1](https://spheres.konradvoelkel.com/notes/stem_1_spin/) and
+  [suspension](https://spheres.konradvoelkel.com/maps/stab_classical/). [`/notes/`](https://spheres.konradvoelkel.com/notes/) and
+  [`/maps/`](https://spheres.konradvoelkel.com/maps/) keep a line for each; old addresses still arrive (`SPEC.md` §13.50).
+- [`/lean/`](https://spheres.konradvoelkel.com/lean/) is an eighth as long: what a proof covers, what is proved, what to prove next. The statements by atlas, the definitions and the
+  formalizations elsewhere have pages of their own; old addresses are forwarded (`SPEC.md` §13.50).
+- [`/about/`](https://spheres.konradvoelkel.com/about/) says in its second paragraph who does what: Konrad Völkel decides what goes in, Claude does most of the work, nobody checks every entry.
+- $\pi_5(S^2)\cong\mathbb{Z}/2$ is proved in Lean.
+- The atlas is by Konrad Völkel and the Atlas of Spheres Contributors: in `CITATION.cff`, in the attribution of `LICENSE-DATA.md` and in every citation the site
+  offers. The footer links to the source code and to the files of the build instead of the last change, and `README.md` starts with where to go.
+- [`/about/`](https://spheres.konradvoelkel.com/about/) no longer says that seven citation checks were made by a person: they are those of the exact sequences, and Claude made them like all others.
+- The cells files have a new field `whole_group` for every shown value: false where the value is only a localization of the group, has an unknown part or needs more
+  hypotheses. The Python example on [`/data/`](https://spheres.konradvoelkel.com/data/) tests it; before, it could print a group known only rationally as 0.
+- [`/conventions/`](https://spheres.konradvoelkel.com/conventions/#other-indexings-of-motivic-and-equivariant-groups) translates the indexings of other papers into the atlas's.
+- [`/tools/others/`](https://spheres.konradvoelkel.com/tools/others/) orders the programs of others by task, in place of one table of 22 rows. Outdated statements on it and on `/tools/`
+  are corrected: what the fork of `sseq` and `algnov` now contain, and the run to 231. `/data/tools.json` and `/data/tools/others.json` list only the programs;
+  the formalizations, which were in them too, are in `/atlas.json`.
+- The page of a stable stem says why the group is what it is: "Why this group" lists the notes about the stem, for example eleven for
+  [stem 3](https://spheres.konradvoelkel.com/classical-stable/stem/3/#why), which until now only the drawer of the grid showed. Five essays with a page each tell the main
+  subjects at length: [why 24](https://spheres.konradvoelkel.com/notes/why-24/), [the image of J](https://spheres.konradvoelkel.com/notes/image-of-j/) (with its "ruler" as a
+  figure), [exotic spheres](https://spheres.konradvoelkel.com/notes/exotic-spheres/), [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/) and
+  [exponents](https://spheres.konradvoelkel.com/notes/exponents/).
+- Corrected in the notes: over $\mathbb{Q}$ the group $\pi_{-1,-2}(\mathbb{1})$ is torsion (the note on motivic Serre finiteness said that no such group over a number field is);
+  the first of Mahowald's elements $\eta_j$ can be taken in the image of J, only the later ones cannot; the complex e-invariant detects 12 in stem 3, not 24. Two notes that
+  gave the fixed points of $\eta$ different signs now say that the sign is a choice of orientation. Three notes no longer call something open or missing that the atlas has.
+- The counts say what is known: the home page called all 1,425 classical unstable cells without a whole value "known in part", open groups included. Groups known
+  in part, known only rationally and open are now counted apart, with the same numbers on the home page and above the grid. Zoomed out, a group known at one prime only
+  no longer looks like a whole one, and a key names the marks.
+- $\pi_{50}(S^{26})\cong(\mathbb{Z}/2)^2$ is given as the whole group, from the stable stem 24, no longer only its 2-primary part. A value known only after localization
+  kept the whole group out of the cell; the same repair gives whole groups in some fifty motivic cells over $\mathbb{C}$ and $\mathbb{R}$, for example
+  $\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4$ in $\pi_{7,4}$ over $\mathbb{R}$.
+- The grid's buttons stand under it and cover no cell, the sphere picker lies above the grid's column numbers, and an address of a cell that does not exist says so.
+- The atlas speaks of itself as "we", like a research paper (`SPEC.md` §13.48).
+- [Techniques](https://spheres.konradvoelkel.com/techniques/): 20 of the 33 pages have a worked example with its sources. New pages: the Freudenthal suspension theorem, Serre's
+  method, Toda brackets, the cofibre of $\tau$; the page on Hopf fibrations covers the classical ones. The tables from Toda to stem 33 name their method, so highlighting the EHP
+  sequence or Toda brackets marks the values they gave; before, it marked only open cells. An open cell is no longer highlighted, "Highlight in the atlas" always opens a view with
+  highlighted cells, and a technique's page lists the map rules and exact sequences that rest on it.
+- [`/dissent/`](https://spheres.konradvoelkel.com/dissent/) is a table of corrections by paper: place, printed, should be, how we know, with the argument behind each line
+  (69 of 79 entries; the others are gaps in proofs, disagreements and questions). "Resolved" is replaced by who settles it: the authors, another source, the paper itself, or our argument alone (9
+  entries). Gaps in proofs and values corrected by later work are no longer called errors. The page starts with the atlas's own corrections since 7 December, and every entry has a link by which an author can object.
+- The entry on $\pi^{C_2}_{15,8}$ is open again and named after what it disputes, a group in Mahowald's table of 1967: only the atlas's own argument speaks against it. Two entries that contradicted the page
+  or themselves are corrected (stem 40 in Mahowald–Tangora 1967, $\pi_{23}(E_7)$ in Kachi 1968).
+- [References](https://spheres.konradvoelkel.com/refs/): each work now says separately what it contains, how its notation translates to the atlas's, and what was read here (in the data
+  the fields `contains`, `notation` and `read` take the place of `note`). 108 DOIs added, 29 preprints given with their published version, and all works
+  [as one BibTeX file](https://spheres.konradvoelkel.com/data/spheres.bib). Corrected: the site said that 906 papers had been read in full; most were read in part, and all of them, on this first
+  reading, only for their statements and not their proofs.
+- `/maps/` says what each map does: a table of the first classes over $\mathbb{R}$ under complex and real realization, and a worked example for each of the
+  30 maps, whose groups the build compares with the atlas. The maps are one list, by kind, with their rules inside (it was two lists).
+- In a cell's drawer and on the pages of the entries, a map to another atlas shows its strongest proved statement with the work that proves it; weaker
+  statements and further sources wait behind a fold. A copied value says in words which group it was copied from, along which map and by which theorem.
+- [`/open/`](https://spheres.konradvoelkel.com/open/) begins with a table of the twelve problems that are open or partly settled: who asked, the last step, what is left.
+  The ten settled problems moved to [`/open/solved/`](https://spheres.konradvoelkel.com/open/solved/). New among the open ones: is there a $\theta_6$ of order 2, and a
+  $\theta_5$ with $\theta_5^2=0$? The two questions stood at the end of the Kervaire problem, which is marked proved.
 - Corrected: real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ only in the weights 0 to 5, not in every weight; beyond, the image is
   $2^{j-5}\mathbb{Z}$. The atlas had both the claim of Asok and Fasel (2015) and its correction by Asok, Fasel and Williams (2020). Also corrected: two sentences of
-  `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), the count of motivic proofs on `/lean/`, and two points
+  `/ext/explainer/` (what the number of surviving classes says, which weights exclude a differential), its bound for stem 126 (now $2^{10}$ from the dataset of Lin, Wang
+  and Xu, not $2^{43}$), the orders of the stems from 93 on in the tables of `/ext/classical/` and `/ext/large/`, the count of motivic proofs on `/lean/`, and two points
   of the privacy page (addresses are now cleared from memory also when no request follows; what a moderator may send to Claude).
 - Ext in Lean further: the classical table is proved for $t=$ stem + filtration $\le20$ (was 18), with the first group of dimension 2 at $(s,t)=(5,20)$, and Ext over
   $\mathbb{C}$ for $t\le16$ (was 8), with six classes killed by $\tau$. The torsion is now read off the certificate by one general theorem

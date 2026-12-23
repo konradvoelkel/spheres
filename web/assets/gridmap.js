@@ -71,6 +71,29 @@ class Ruler {
   }
 }
 
+/** The marks of the zoomed-out grid (12-grid-map.css): words, the cells that carry one, what its swatch is made of. */
+const KEY = [
+  { words: "proved in Lean", cells: ".lean", cls: "lean" },
+  {
+    words: "whole group",
+    cells: '[data-status="proved"]:not(.partial, .gap, .lean, [data-origin="rule_vanishing"])',
+    data: { status: "proved" },
+  },
+  { words: "only a part of the group", cells: ".partial, .gap", cls: "partial" },
+  {
+    words: "zero by a vanishing range",
+    cells: '[data-origin="rule_vanishing"]:not(.lean)',
+    data: { origin: "rule_vanishing" },
+  },
+  ...["announced", "conditional", "conjecture"].map((status) => ({
+    words: status,
+    cells: `[data-status="${status}"]`,
+    data: { status },
+  })),
+  { words: "open", cells: '[data-status="open_unknown"]', data: { status: "open_unknown" } },
+  { words: "nothing, or only a rational value", cells: ".linkonly, .nothing" },
+];
+
 const ROW_RULER_W = 28; // the least size of the rulers, in px
 const COL_RULER_H = 18;
 
@@ -96,13 +119,16 @@ class GridMap {
     // The caption (what the axes are, the base, the link to the conventions) under the map, not inside the moving
     // world; the table keeps it for screen readers.
     this.caption = make("p", "legend map-caption", "", true);
-    wrap.append(this.cols.el, this.rows.el, this.corner, this.#tools());
+    wrap.append(this.cols.el, this.rows.el, this.corner);
+    // what the marks mean, shown while the cells are marks
+    this.key = make("p", "legend map-key");
     // how to move the map: in the visible hint, which the region names as its description (Modern Web Guidance,
     // accessibility §3: a name names, it does not instruct)
     const how = hint();
     how.id = `map-hint-${++hints}`;
     wrap.setAttribute("aria-describedby", how.id);
-    wrap.after(this.caption, how);
+    // the buttons stand under the map: inside it they covered cells (G₂ in the degrees 12 to 15, S¹ on a phone)
+    wrap.after(this.#tools(), this.key, this.caption, how);
   }
 
   #tools() {
@@ -132,7 +158,23 @@ class GridMap {
     this.measure();
     if (!this.#started) this.view = this.start();
     this.#started = true;
+    this.#fillKey();
     this.draw();
+  }
+
+  /** The key names the marks this grid has, in the order of KEY. */
+  #fillKey() {
+    const cells = [...this.table.querySelectorAll(".cell")];
+    const found = KEY.filter(({ cells: selector }) => cells.some((c) => c.matches(selector)));
+    this.key.replaceChildren(
+      ...found.map(({ words, cls, data }) => {
+        const item = make("span", "map-key-item", words);
+        const swatch = make("span", `cell ${cls || ""}`, "", true);
+        Object.assign(swatch.dataset, data);
+        item.prepend(swatch);
+        return item;
+      }),
+    );
   }
 
   measure() {
@@ -190,6 +232,7 @@ class GridMap {
     if (z === this.#drawnZ) return;
     this.#drawnZ = z;
     this.wrap.classList.toggle("far", z < FAR);
+    this.key.hidden = z >= FAR;
     this.wrap.style.setProperty("--z", String(z));
   }
 

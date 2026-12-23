@@ -70,6 +70,9 @@ export const afterText = (p) =>
         : p.localization?.kind === "rationalization"
           ? "after rationalization"
           : "";
+/** A statement about a map in words, as the links of a cell show it: "an isomorphism (after 2-completion)". */
+const PROP_WORDS = { iso: "an isomorphism", completion: "the ℓ-completion (⊗ ℤ_ℓ)" };
+export const propWords = (p) => `${PROP_WORDS[p.property] ?? propLabel(p)}${afterParen(p)}`;
 export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 
 // "proved" is the state of the mathematics (the cited source proves it), not of Lean: beside a Lean link that says

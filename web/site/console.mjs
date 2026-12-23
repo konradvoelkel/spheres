@@ -223,21 +223,36 @@ export function locMark(loc) {
 }
 // Cells with a value at some level and base, per page: the sphere selector's counts and the home cards (UX review
 // 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
-// Only a whole, integral value counts as "a value"; a localized one, one with an unknown part and a mere bound are "known
-// in part" (SEO audit 2026-12-22: /classical-unstable/ advertised its whole grid, 2,625 groups, where 1,200 have one).
-const shownValues = (c) =>
+// Only a whole, integral value counts as "a value"; a p-primary or otherwise localized one and one with an unknown part
+// are "known in part" (SEO audit 2026-12-22: /classical-unstable/ advertised its whole grid, 2,625 groups, where 1,200 have
+// one). Open groups and those known only rationally are counted apart (SPEC §13.43): "known in part" held every cell with
+// anything at all.
+const views = (c) =>
   Object.values(c.view || {})
     .flatMap((lv) => Object.values(lv || {}))
-    .filter(Boolean)
+    .filter(Boolean);
+const shownValues = (c) => views(c).map((v) => [v, c.cands[v.c]]);
+/** Every value of a cell, the ones ranked behind the shown one too. */
+const allValues = (c) =>
+  views(c)
+    .flatMap((v) => [v, ...(v.others || [])])
     .map((v) => [v, c.cands[v.c]]);
 const isWhole = ([v, cand]) => v.status !== "open_unknown" && !cand.localization && !v.plain.includes("?");
-const isPart = ([v, cand]) => v.plain.trim() !== "?" || !!cand.bounds;
-/** Of some cells: how many have a value (whole, integral, over some base), how many more are known in part. */
+const isRational = ([, cand]) => cand.localization?.kind === "rationalization";
+/** A p-primary or otherwise localized value, or one with an unknown part; not a mere "?", not a rationalized value. */
+const isPart = (x) => x[0].status !== "open_unknown" && x[0].plain.trim() !== "?" && !isRational(x);
+/** Whether some value of the cell, over any base, is a part of the group. */
+const knownInPart = (c) => allValues(c).some(isPart);
+/** Of some cells: how many have a value (whole, integral, over some base); of the others, how many are known in part, how
+ *  many are open (perhaps with a bound), how many are known only rationally. Cells with nothing are not counted. */
 export function valueCounts(cells) {
-  const n = { whole: 0, part: 0 };
-  for (const vs of cells.map(shownValues)) {
+  const n = { whole: 0, part: 0, open: 0, rational: 0 };
+  for (const c of cells) {
+    const vs = shownValues(c);
     if (vs.some(isWhole)) n.whole++;
-    else if (vs.some(isPart)) n.part++;
+    else if (knownInPart(c)) n.part++;
+    else if (vs.some(([v]) => v.status === "open_unknown")) n.open++;
+    else if (allValues(c).some(isRational)) n.rational++;
   }
   return n;
 }
@@ -245,9 +260,12 @@ export const PAGE_VALUES = new Map(
   B.atlases.flatMap((a) => a.pages.map((p) => [`${a.id}#${p.key}`, valueCounts(p.cells)])),
 );
 export const valuesIn = (a) => valueCounts(a.pages.flatMap((p) => p.cells));
-/** "1,200 cells with a value, 1,425 more known in part" */
-export const valuesText = ({ whole, part }) =>
-  `${plural(whole, "cell")} with a value${part ? `, ${fmtN(part)} more known in part` : ""}`;
+/** "1,201 cells with a value, 617 more known in part, 503 only rationally, 304 open" */
+export const valuesText = ({ whole, part, rational, open }) =>
+  `${plural(whole, "cell")} with a value` +
+  (part ? `, ${fmtN(part)} more known in part` : "") +
+  (rational ? `, ${fmtN(rational)} only rationally` : "") +
+  (open ? `, ${fmtN(open)} open` : "");
 
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
@@ -256,13 +274,16 @@ export const MAP_RANK = (id) =>
 // A guess never contradicts what the atlas knows of the same group: web/lib/guess.mjs, which also says what counts as known.
 const primeAtBase = (b) => (bases[b]?.localization?.kind === "completion" ? bases[b].localization.at : null);
 
-// The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques)
+// The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques); an open
+// value uses none, as in the grid (grid-core.js techClass)
 export const ATLAS_TECHS = new Map(
   B.atlases.map((a) => [
     a.id,
     new Set(
       a.pages.flatMap((pg) =>
-        pg.cells.flatMap((c) => (c.cands || []).flatMap((x) => (x.techniques || []).map((t) => t.id))),
+        pg.cells.flatMap((c) => (c.cands || [])
+          .filter((x) => x.status !== "open_unknown")
+          .flatMap((x) => (x.techniques || []).map((t) => t.id))),
       ),
     ),
   ]),

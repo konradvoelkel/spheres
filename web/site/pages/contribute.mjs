@@ -1,7 +1,9 @@
 // /contribute/, /submissions/ and /votes/ (SPEC §14).
 import { esc } from "../../lib/md.mjs";
 import { REPO, WRITE } from "../config.mjs";
-import { B, ERRATA, READING_LIST, V } from "../bundle.mjs";
+import { B, EFFORTS, ERRATA, PROBLEMS, READING_LIST, V } from "../bundle.mjs";
+import { effortUrl, problemUrl, shortRef } from "../links.mjs";
+import { erratumUrl } from "../errata.mjs";
 import { plainLabel } from "../text.mjs";
 import { STATUS_LABEL } from "../badges.mjs";
 import { UNSEEN } from "../sources.mjs";
@@ -15,14 +17,26 @@ const VOTE_HELP = {
     "transcribed correctly.",
 };
 // What the list pages need to name and link items; read by app.js. No user input in here.
-const lookup = `<script type="application/json" id="lookup">${JSON.stringify({
-  atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
-  bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
-  items: Object.fromEntries([
-    ...Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]]),
-    ...ERRATA.map((e) => [e.id, [`/dissent/#${e.id}`, plainLabel(e.title), "dissent entry"]]),
-  ]),
-}).replace(/</g, "\\u003c")}</script>`;
+const lookupOf = (more = []) =>
+  `<script type="application/json" id="lookup">${JSON.stringify({
+    atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
+    bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
+    items: Object.fromEntries([
+      ...more,
+      ...Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]]),
+      ...ERRATA.map((e) => [e.id, [erratumUrl(e.id), plainLabel(e.title), "correction"]]),
+    ]),
+  }).replace(/</g, "\\u003c")}</script>`;
+const lookup = lookupOf();
+// A submission may also become an effort, a problem or a reference (scripts/atlas/contrib.py, COLLECTIONS): /submissions/
+// links those as well.
+const lookupAll = lookupOf([
+  ...EFFORTS.map((ef) => [ef.id, [effortUrl(ef), plainLabel(ef.title), "effort"]]),
+  ...PROBLEMS.map((p) => [p.id, [problemUrl(p.id), plainLabel(p.title), "problem"]]),
+  ...B.references.map((r) => [r.id, [`/refs/#ref-${r.id}`, shortRef(r), "reference"]]),
+]);
+// What parse_index of service/web.py accepts: name=number, and n=inf for the stable column of the group atlases.
+const INDICES = String.raw`\s*((n\s*=\s*inf|[a-z][a-z0-9]?\s*=\s*-?\d{1,3})\s*,?\s*)*`;
 const atlasOptions = B.atlases
   .map(
     (a) =>
@@ -95,7 +109,7 @@ const LEAN_PROOF =
   '\n<section id="lean-proof">\n' +
   "<h2>A proof in Lean</h2>\n" +
   '<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the ' +
-  "formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved " +
+  "formalization roadmap</a> lists some to begin with, and what each still needs. A statement proved " +
   'with no <code>sorry</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, ' +
   "takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>\n" +
   "<ul><li><strong>As a pull request</strong>" +
@@ -108,7 +122,7 @@ const LEAN_PROOF =
   "would name any source: the repository, the commit or pull request, and the name of the declaration. " +
   (WRITE ? "Use the form above, with these in “Literature reference”, or write to" : "Write to") +
   ' the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a ' +
-  `href="/lean/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on ` +
+  `href="/lean/elsewhere/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on ` +
   "it.</li></ul>\n" +
   "</section>";
 writePage("/contribute/", {
@@ -130,10 +144,10 @@ writePage("/contribute/", {
     `<label for="f-atlas">Atlas</label>${sel("atlas", atlasOptions, "not sure, or several")}\n` +
     '<label for="f-target">Sphere (indices of the target)</label>' +
     '<input id="f-target" name="target" maxlength="200" aria-describedby="keys-hint" autocapitalize="none" spellcheck="false" placeholder="for example p=3,q=2" ' +
-    'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
+    `pattern="${INDICES}">\n` +
     '<label for="f-source">Group (indices of the source)</label>' +
     '<input id="f-source" name="source" maxlength="200" aria-describedby="keys-hint" autocapitalize="none" spellcheck="false" placeholder="for example a=2,b=1" ' +
-    'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
+    `pattern="${INDICES}">\n` +
     '<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>, each as name=number, ' +
     "separated by commas.</p>\n" +
     '<label for="f-base">Base</label>' +
@@ -209,7 +223,7 @@ writePage("/submissions/", {
     "became.</p>\n" +
     '<p><a class="button" href="/contribute/">Add information</a></p>\n' +
     '<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ' +
-    `JavaScript.</p></div>${lookup}`,
+    `JavaScript.</p></div>${lookupAll}`,
 });
 for (const [kind, title, other] of [
   ["confirm", "Confirmations", ["doubts", "Doubts"]],

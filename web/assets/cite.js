@@ -1,7 +1,7 @@
 // How to cite the atlas, one of its pages, or one cell (UX review 2026-12-06, LMFDB and Belmans): one format for the
 // item pages, About and the drawer's "Cite this cell". Used by web/build.mjs at build time and by app.js in the browser.
 // `C` is the bundle's `citation`, read from CITATION.cff by scripts/build_browser_data.py: {title, authors: [{family,
-// given}], url, doi?}. A DOI (milestone M14) is added there, and every citation on the site carries it.
+// given}], url, doi?}; a group of authors has its whole name in `family` and an empty `given`. A DOI (milestone M14) is added there, and every citation on the site carries it.
 
 const TEX_ACCENTS = {
   ä: '{\\"a}',
@@ -40,6 +40,16 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 /** "unreleased" before the first release tag, else the tag ("v1.0.0", "v1.0.0+3"). */
 export const releaseText = (release) => release || "unreleased";
 
+/** An author for BibTeX; a group's name in braces, or BibTeX would take it apart as a person's. */
+const bibAuthor = (a) => (a.given ? bibText(`${a.family}, ${a.given}`) : `{${bibText(a.family)}}`);
+/** The authors in a sentence: "Konrad Völkel and the Atlas of Spheres Contributors". */
+export function authorsText(authors) {
+  const names = authors.map((a, i) =>
+    a.given ? `${a.given} ${a.family}` : i ? a.family.replace(/^The /, "the ") : a.family,
+  );
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");
+}
+
 /** A BibTeX @misc for the atlas, a page or a cell.
  *  key, title (TeX), url; release, commit, date (YYYY-MM-DD, the commit's: year and month); accessed (YYYY-MM-DD). */
 export function citeMisc(C, { key, title, url, release, commit, date, accessed }) {
@@ -47,7 +57,7 @@ export function citeMisc(C, { key, title, url, release, commit, date, accessed }
   const add = (k, v) => {
     if (v) f.push(`  ${k.padEnd(13)}= ${v},`);
   };
-  add("author", `{${C.authors.map((a) => bibText(a.given ? `${a.family}, ${a.given}` : a.family)).join(" and ")}}`);
+  add("author", `{${C.authors.map(bibAuthor).join(" and ")}}`);
   add("title", `{{${bibText(title)}}}`);
   // \url inside a field: # and % escaped, as the url package wants them in an argument; a backslash, which no URL has, as %5C
   add(
@@ -63,12 +73,11 @@ export function citeMisc(C, { key, title, url, release, commit, date, accessed }
   return `@misc{${key},\n${f.join("\n").replace(/,$/, "")}\n}`;
 }
 
-/** The same as one line of text: "Konrad Völkel. Title. Atlas of Spheres, release …, commit …. URL (accessed …)." */
+/** The same as one line of text: "Konrad Völkel and the Atlas of Spheres Contributors. Title. Atlas of Spheres, release …, commit …. URL (accessed …)." */
 export function citePlain(C, { title, url, release, commit, accessed }) {
-  const who = C.authors.map((a) => [a.given, a.family].filter(Boolean).join(" ")).join(", ");
   const t = title === C.title ? C.title : `${title}. In: ${C.title}`;
   return (
-    `${who}. ${t}, release ${releaseText(release)}, commit ${commit}.${C.doi ? ` doi:${C.doi}.` : ""} ${url}` +
+    `${authorsText(C.authors)}. ${t}, release ${releaseText(release)}, commit ${commit}.${C.doi ? ` doi:${C.doi}.` : ""} ${url}` +
     `${accessed ? ` (accessed ${accessed})` : ""}.`
   );
 }

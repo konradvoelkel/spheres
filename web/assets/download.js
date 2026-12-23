@@ -18,9 +18,22 @@ addEventListener("afterprint", () => {
   for (const w of document.querySelectorAll(".gridwrap")) w.style.zoom = "";
 });
 
+// A page whose sections moved to pages of their own names the old anchors by their beginning (<template id="moved">), so an old
+// link still arrives where its text is now (SPEC §13.50).
+function moved() {
+  const { moved: list, page } = document.getElementById("moved")?.dataset ?? {};
+  if (page) location.replace(page + location.hash); // the whole page has a new address
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (page) return true;
+  if (!list || !id || document.getElementById(id)) return false;
+  const to = JSON.parse(list).find(([start]) => id.startsWith(start));
+  if (to) location.replace(to[1] + location.hash);
+  return Boolean(to);
+}
 // Every page (this is the one script each page loads): a link to a collapsed <details>, such as a statement on
 // /lean/#lean-<rule>, opens it and its enclosing ones, so that the target is visible (Konrad, 2026-12-07).
 function openTarget() {
+  if (moved()) return;
   const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!t) return;
   let opened = false;

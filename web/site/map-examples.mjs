@@ -1,0 +1,248 @@
+// Worked examples for /maps/: what a map does to a group the reader knows. Every group an example names is listed in
+// `cells` with the value the atlas gives it, and the build fails when the two differ; `by` names the items it rests on.
+import { atlases, B, cellId } from "./bundle.mjs";
+import { itemLink, kindOf } from "./links.mjs";
+import { inline } from "../lib/md.mjs";
+
+const cs = (k, plain) => ["classical_stable", {}, { k }, "integral", plain];
+const cu = (n, i, plain) => ["classical_unstable", { n }, { i }, "integral", plain];
+const su = (n, i, plain) => ["classical_su", { n }, { i }, "integral", plain];
+const so = (n, i, plain) => ["classical_so", { n }, { i }, "integral", plain];
+const sp = (n, i, plain) => ["classical_sp", { n }, { i }, "integral", plain];
+const ex = (n, i, plain) => ["exceptional", { n }, { i }, "integral", plain];
+const mu = (p, q, a, b, base, plain) => ["motivic_unstable", { p, q }, { a, b }, base, plain];
+const ms = (base, plain) => ["motivic_stable", {}, { s: 0, w: 0 }, base, plain];
+const C2 = ["c2_stable", {}, { s: 0, w: 0 }, "C2", "Z + pi^s_0"];
+const DEGREE = ["c2_unstable", { p: 4, q: 2 }, { a: 4, b: 2 }, "C2", "(Z)^2"];
+
+export const EXAMPLES = {
+  complex_unstable: {
+    text:
+      "Over $\\mathbb{C}$ the map $\\pi_{6,4}(S^{3,2})=\\mathbb{Z}/12\\to\\pi_6(S^3)=\\mathbb{Z}/12$ is an isomorphism. On " +
+      "$\\pi_{p,q}(S^{p,q})=\\mathrm{GW}(\\mathbb{C})=\\mathbb{Z}$ the map is the rank of a form, the degree of a self-map " +
+      "of $S^p$.",
+    cells: [mu(3, 2, 6, 4, "C", "Z/12"), cu(3, 6, "Z/12"), mu(4, 2, 4, 2, "C", "Z")],
+    by: ["pi_6_4_of_s_3_2_c", "complex_realization_morel_diagonal"],
+  },
+  real_unstable: {
+    text:
+      "On $\\pi_{3,2}(\\mathbb{A}^2\\smallsetminus0)(\\mathbb{R})=\\mathrm{GW}(\\mathbb{R})=\\mathbb{Z}^2\\to\\pi_1(S^1)=" +
+      "\\mathbb{Z}$ the map is the signature. It is onto, and it kills the hyperbolic plane. One weight higher, " +
+      "$\\pi_{4,3}=\\mathrm{W}(\\mathbb{R})=\\mathbb{Z}\\to\\mathbb{Z}$ has image $2\\mathbb{Z}$, because $\\eta$ goes to $-2$.",
+    cells: [mu(3, 2, 3, 2, "R", "(Z)^2"), mu(3, 2, 4, 3, "R", "Z"), cu(1, 1, "Z")],
+    by: ["afw_real_mw_line"],
+  },
+  c2_unstable_realization: {
+    text:
+      "$\\mathbb{P}^1=S^{2,1}$ goes to the Riemann sphere with complex conjugation. Its underlying space is $S^2$, and its " +
+      "fixed points are the real points, a circle.",
+  },
+  etale_unstable: {
+    text:
+      "The identity of $S^{p,q}$ goes to $1\\in\\mathbb{Z}_\\ell=\\pi_p((S^p)^\\wedge_\\ell)$. The weight $q$ is no longer visible. " +
+      "Here $\\ell$ is a prime different from the characteristic.",
+  },
+  stab_motivic: {
+    text:
+      "For $p-q\\geq2$ and $q\\geq2$ the map $\\pi_{p,q}(S^{p,q})=\\mathrm{GW}(k)\\to\\pi_{0,0}(\\mathbb{1})=\\mathrm{GW}(k)$ is an " +
+      "isomorphism: the degree of a self-map is a quadratic form and does not change under suspension.",
+    cells: [mu(4, 2, 4, 2, "perfect_field", "GW(perfect_field)"), ms("perfect_field", "GW(perfect_field)")],
+    by: ["abh_p1_freudenthal_iso", "morel_stable_zero_line"],
+  },
+  complex_stable: {
+    text:
+      "In degree $0$ over $\\mathbb{C}$ the map is the rank, $\\mathrm{GW}(\\mathbb{C})=\\mathbb{Z}\\to\\pi^s_0=\\mathbb{Z}$, an " +
+      "isomorphism. In weight $0$ it is an isomorphism in every stem.",
+    cells: [ms("C", "Z"), cs(0, "Z")],
+    by: ["levine_betti_weight_zero"],
+  },
+  real_stable: {
+    text:
+      "In degree $0$ the map is the signature, $\\mathrm{GW}(\\mathbb{R})=\\mathbb{Z}^2\\to\\pi^s_0=\\mathbb{Z}$: the form " +
+      "$\\langle1\\rangle$ goes to $1$ and $\\langle-1\\rangle$ to $-1$. What remains after inverting $\\rho\\in\\pi_{-1,-1}$ is " +
+      "exactly the classical stable stems (Bachmann, cited below).",
+    cells: [ms("R", "(Z)^2"), cs(0, "Z")],
+    by: ["afw_real_mw_line"],
+  },
+  c2_stable_realization: {
+    text:
+      "In degree $0$ the map $\\mathrm{GW}(\\mathbb{R})\\to A(C_2)$ from the forms over $\\mathbb{R}$ to the Burnside ring is an " +
+      "isomorphism. Both groups are $\\mathbb{Z}^2$; rank and signature of a form become the number of points and of fixed " +
+      "points of a $C_2$-set.",
+    cells: [ms("R", "(Z)^2"), C2],
+    by: ["bhs_c2_weight_zero"],
+  },
+  stab_classical: {
+    text:
+      "$\\pi_3(S^2)=\\mathbb{Z}\\to\\pi^s_1=\\mathbb{Z}/2$ is onto: the Hopf map has infinite order, its suspension has order $2$. " +
+      "$\\pi_6(S^3)=\\mathbb{Z}/12\\to\\pi^s_3=\\mathbb{Z}/24$ is one-to-one with image of index $2$. (The first suspension, to " +
+      "$\\pi_7(S^4)$, is one-to-one. The second is one-to-one on classes of Hopf invariant $0$, which suspensions are. " +
+      "$\\pi_8(S^5)$ is stable.)",
+    cells: [cu(2, 3, "Z"), cs(1, "Z/2"), cu(3, 6, "Z/12"), cu(5, 8, "Z/24"), cs(3, "Z/24")],
+    by: ["freudenthal_edge", "hopf_edge_suspension_iso"],
+  },
+  stab_c2: {
+    text:
+      "A $C_2$-map $f\\colon S^{4,2}\\to S^{4,2}$ is given by two integers of the same parity, the degree of $f$ and the degree of " +
+      "$f$ on the fixed points. Stabilization keeps both, and the pairs form the Burnside ring $A(C_2)=\\pi^{C_2}_{0,0}$.",
+    cells: [DEGREE, C2],
+    by: ["c2_equivariant_degree"],
+  },
+  fixed_points_c2_stable: {
+    text:
+      "On $\\pi^{C_2}_{0,0}=A(C_2)$ the map counts the fixed points of a $C_2$-set: a single point goes to $1$, a free orbit to $0$. " +
+      "These are the geometric fixed points, which extend the fixed points of spaces; the group $\\pi^{C_2}_{*,0}$ itself is " +
+      "the homotopy of another spectrum, the categorical fixed points.",
+    cells: [C2, cs(0, "Z")],
+    by: ["c2_equivariant_degree"],
+  },
+  fixed_points_c2_unstable: {
+    text:
+      "On $\\pi^{C_2}_{4,2}(S^{4,2})$, the pairs $(\\deg f,\\deg f^{C_2})$ of integers of the same parity, the map to " +
+      "$\\pi_2(S^2)=\\mathbb{Z}$ is the second number.",
+    cells: [DEGREE],
+    by: ["c2_equivariant_degree"],
+  },
+  underlying_c2_stable: {
+    text:
+      "On $\\pi^{C_2}_{0,0}=A(C_2)$ the map counts all points of a $C_2$-set: a single point goes to $1$, a free orbit to $2$.",
+    cells: [C2, cs(0, "Z")],
+    by: ["c2_equivariant_degree"],
+  },
+  underlying_c2_unstable: {
+    text:
+      "On $\\pi^{C_2}_{4,2}(S^{4,2})$, the pairs $(\\deg f,\\deg f^{C_2})$ of integers of the same parity, the map to " +
+      "$\\pi_4(S^4)=\\mathbb{Z}$ is the first number.",
+    cells: [DEGREE],
+    by: ["c2_equivariant_degree"],
+  },
+  completion: {
+    text:
+      "$\\pi_6(S^3)=\\mathbb{Z}/12$ becomes $\\mathbb{Z}/4$ for $\\ell=2$, $\\mathbb{Z}/3$ for $\\ell=3$ and $0$ for every other " +
+      "$\\ell$. A group $\\mathbb{Z}$ becomes $\\mathbb{Z}_\\ell$.",
+    cells: [cu(3, 6, "Z/12")],
+    by: ["bousfield_kan_completion"],
+  },
+  eta_periodization: {
+    text:
+      "In degree $0$ the map is $\\mathrm{GW}(k)\\to\\mathrm{W}(k)$, forms modulo hyperbolic planes. Over $\\mathbb{C}$ this is " +
+      "$\\mathbb{Z}\\to\\mathbb{Z}/2$, the rank modulo $2$.",
+    cells: [ms("C", "Z"), ["eta_periodic", {}, { m: 0 }, "C", "Z/2"]],
+    by: ["bh_eta_periodic_stem_0"],
+  },
+  eval_su: {
+    text:
+      "$\\operatorname{SU}(2)\\to S^3$ is a homeomorphism. $\\pi_5(\\operatorname{SU}(3))=\\mathbb{Z}\\to\\pi_5(S^5)=\\mathbb{Z}$ has " +
+      "image $2\\mathbb{Z}$, since the next groups in the exact sequence are $\\pi_4(\\operatorname{SU}(2))=\\mathbb{Z}/2$ and " +
+      "$\\pi_4(\\operatorname{SU}(3))=0$.",
+    cells: [su(3, 5, "Z"), cu(5, 5, "Z"), su(2, 4, "Z/2"), su(3, 4, "0")],
+    by: ["su2_is_s3", "su_fibration"],
+  },
+  eval_so: {
+    text:
+      "$\\pi_3(\\operatorname{SO}(3))=\\mathbb{Z}\\to\\pi_3(S^2)=\\mathbb{Z}$ is an isomorphism, since the fibre " +
+      "$\\operatorname{SO}(2)$ is a circle. Composed with the covering $S^3\\to\\operatorname{SO}(3)$ it is the Hopf map, up to sign.",
+    cells: [so(3, 3, "Z"), cu(2, 3, "Z"), so(2, 3, "0"), so(2, 2, "0")],
+    by: ["so_fibration", "spin_cover_sp_iso"],
+  },
+  eval_sp: {
+    text:
+      "$\\operatorname{Sp}(1)\\to S^3$ is a homeomorphism. $\\pi_7(\\operatorname{Sp}(2))=\\mathbb{Z}\\to\\pi_7(S^7)=\\mathbb{Z}$ has " +
+      "image $12\\mathbb{Z}$, since the next groups in the exact sequence are $\\pi_6(\\operatorname{Sp}(1))=\\mathbb{Z}/12$ and " +
+      "$\\pi_6(\\operatorname{Sp}(2))=0$.",
+    cells: [sp(2, 7, "Z"), cu(7, 7, "Z"), sp(1, 6, "Z/12"), sp(2, 6, "0")],
+    by: ["sp1_is_s3", "sp_fibration"],
+  },
+  eval_g2: {
+    text: "$\\pi_6(G_2)=\\mathbb{Z}/3\\to\\pi_6(S^6)=\\mathbb{Z}$ is zero, since a finite group has no other map to $\\mathbb{Z}$.",
+    cells: [ex(2, 6, "Z/3"), cu(6, 6, "Z")],
+  },
+  j_homomorphism: {
+    text:
+      "$\\pi_1(\\operatorname{SO}(3))=\\mathbb{Z}/2\\to\\pi_4(S^3)=\\mathbb{Z}/2$ is an isomorphism: the full turn of space gives " +
+      "the suspended Hopf map.",
+    cells: [so(3, 1, "Z/2"), cu(3, 4, "Z/2")],
+    by: ["j_stable_injective", "j_stable_surjective"],
+  },
+  j_stable: {
+    text:
+      "$\\pi_3(\\operatorname{SO})=\\mathbb{Z}\\to\\pi^s_3=\\mathbb{Z}/24$ is onto: every class in the third stem comes from a " +
+      "family of rotations.",
+    cells: [so("inf", 3, "Z"), cs(3, "Z/24")],
+    by: ["j_so_surjective"],
+  },
+  stab_su: {
+    text:
+      "$\\pi_4(\\operatorname{SU}(2))=\\mathbb{Z}/2\\to\\pi_4(\\operatorname{SU})=0$: at the edge of the stable range the map is onto " +
+      "and need not be one-to-one.",
+    cells: [su(2, 4, "Z/2"), su("inf", 4, "0")],
+    by: ["stab_su_edge"],
+  },
+  stab_so: {
+    text:
+      "$\\pi_1(\\operatorname{SO}(2))=\\mathbb{Z}\\to\\pi_1(\\operatorname{SO})=\\mathbb{Z}/2$ is onto: turning the plane twice can be " +
+      "undone as soon as there is a third dimension.",
+    cells: [so(2, 1, "Z"), so("inf", 1, "Z/2")],
+    by: ["stab_so_edge"],
+  },
+  stab_sp: {
+    text:
+      "$\\pi_6(\\operatorname{Sp}(1))=\\mathbb{Z}/12\\to\\pi_6(\\operatorname{Sp})=0$: the $\\mathbb{Z}/12$ of $S^3$ disappears in the " +
+      "larger groups.",
+    cells: [sp(1, 6, "Z/12"), sp("inf", 6, "0")],
+    by: ["stab_sp_edge"],
+  },
+  spin_cover_sp: {
+    text:
+      "$\\pi_3(\\operatorname{Sp}(1))=\\mathbb{Z}\\to\\pi_3(\\operatorname{SO}(3))=\\mathbb{Z}$ is an isomorphism. A double covering " +
+      "changes only $\\pi_1$, here from $0$ to $\\mathbb{Z}/2$.",
+    cells: [sp(1, 3, "Z"), so(3, 3, "Z"), so(3, 1, "Z/2")],
+    by: ["spin_cover_sp_iso"],
+  },
+  spin_cover_su: {
+    text: "$\\pi_5(\\operatorname{SU}(4))=\\mathbb{Z}\\to\\pi_5(\\operatorname{SO}(6))=\\mathbb{Z}$ is an isomorphism.",
+    cells: [su(4, 5, "Z"), so(6, 5, "Z")],
+    by: ["spin_cover_su_iso"],
+  },
+  su3_in_g2: {
+    text:
+      "$\\pi_3(\\operatorname{SU}(3))=\\mathbb{Z}\\to\\pi_3(G_2)=\\mathbb{Z}$ is an isomorphism, since $\\pi_4(S^6)=\\pi_3(S^6)=0$. " +
+      "$\\pi_5(\\operatorname{SU}(3))=\\mathbb{Z}\\to\\pi_5(G_2)=0$ is zero.",
+    cells: [su(3, 3, "Z"), ex(2, 3, "Z"), su(3, 5, "Z"), ex(2, 5, "0")],
+    by: ["g2_fibration"],
+  },
+  g2_in_spin7: {
+    text:
+      "$\\pi_3(G_2)=\\mathbb{Z}\\to\\pi_3(\\operatorname{SO}(7))=\\mathbb{Z}$ is an isomorphism, since $\\pi_4(S^7)=\\pi_3(S^7)=0$.",
+    cells: [ex(2, 3, "Z"), so(7, 3, "Z")],
+    by: ["spin7_g2_fibration"],
+  },
+  spin9_in_f4: {
+    text: "$\\pi_3(\\operatorname{SO}(9))=\\mathbb{Z}\\to\\pi_3(F_4)=\\mathbb{Z}$ is an isomorphism.",
+    cells: [so(9, 3, "Z"), ex(4, 3, "Z")],
+    by: ["spin9_f4_iso"],
+  },
+};
+
+const CELLS = new Map(
+  B.atlases.flatMap((a) =>
+    a.pages.flatMap((pg) => pg.cells.map((c) => [`${a.id}#${cellId(c.target, c.source, a)}`, c])),
+  ),
+);
+for (const [map, { cells = [], by = [] }] of Object.entries(EXAMPLES)) {
+  for (const [atlas, target, source, base, plain] of cells) {
+    const id = `${atlas}#${cellId(target, source, atlases[atlas])}`;
+    const found = CELLS.get(id)?.view.sections?.[base]?.plain;
+    if (found !== plain)
+      throw new Error(`map-examples: ${map} says ${id} over ${base} is ${plain}, the atlas ${found ?? "has no value"}`);
+  }
+  for (const id of by) if (!kindOf(id)[0]) throw new Error(`map-examples: ${map} names an unknown item ${id}`);
+}
+
+/** The example of a map as a paragraph, with the items it rests on. */
+export function exampleHtml(id) {
+  const x = EXAMPLES[id];
+  if (!x) return "";
+  const from = x.by ? ` <span class="legend">From: ${x.by.map(itemLink).join("; ")}.</span>` : "";
+  return `<p class="map-example"><strong>Example.</strong> ${inline(x.text, `example of ${id}`)}${from}</p>`;
+}

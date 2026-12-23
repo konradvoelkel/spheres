@@ -35,7 +35,7 @@ export const SECTIONS = [
   "techniques",
   "tables",
   "notes",
-  "dissent",
+  "corrections",
   "refs",
   "conventions",
   "contribute",

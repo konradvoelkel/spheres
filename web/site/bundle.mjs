@@ -31,6 +31,9 @@ const LEANF = join(dirname(BUNDLE), "lean.json");
 if (!existsSync(LEANF))
   throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
 export const LN = JSON.parse(readFileSync(LEANF, "utf8"));
+// the status of the item a statement is about, for the label of a missing proof (proofLabel)
+for (const s of LN.statements)
+  s.status = (entries[s.item] || families[s.item] || rules[s.item] || tables[s.item] || mapRules[s.item])?.status;
 export const LEAN_BY = byItem(LN);
 
 // A table's Lean statements, one per value, have a page of their own, <table page>/lean/ (SEO audit 2026-12-07: they were

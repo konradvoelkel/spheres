@@ -1,4 +1,4 @@
-/* The faint drawing beside the heading of an area (web/lib/backdrops.mjs, SPEC §13.47). It begins where the introduction ends
+/* The faint drawing beside the heading of an area (web/lib/backdrops.mjs, SPEC §13.51). It begins where the introduction ends
    (--text: the page's margin, its padding and the 48rem of .lede) and reaches to the edge of the window, so it is never
    under the text. A child of the body right after the header: `top: auto` puts it below the header, whose height varies. */
 .backdrop {
@@ -48,8 +48,8 @@
   .backdrop.notes {
     --drawing: url("/assets/areas/notes.svg");
   }
-  .backdrop.dissent {
-    --drawing: url("/assets/areas/dissent.svg");
+  .backdrop.corrections {
+    --drawing: url("/assets/areas/corrections.svg");
   }
   .backdrop.refs {
     --drawing: url("/assets/areas/refs.svg");
@@ -60,6 +60,10 @@
   .backdrop.about {
     --drawing: url("/assets/areas/about.svg");
   }
+}
+/* a second paragraph of an introduction keeps the line length of the first, so that the drawing is beside it too */
+.backdrop + main > .lede + p {
+  max-width: 48rem;
 }
 /* beside a page with its sections on the left, or a narrow one, there is room only in a wider window */
 @media (max-width: 74.99rem) {

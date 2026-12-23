@@ -1327,14 +1327,16 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
-| `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
-| `/open/` | open problems (§13.4, §13.13, §13.22) |
-| `/tools/`, `/tools/others/` | the atlas's own programs (§13.38); computational tools of others (§13.17) |
-| `/dissent/` | mistakes in the literature (§13.14) |
-| `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
-| `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
-| `/refs/` | bibliography with backlinks |
-| `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
+| `/maps/`, `/maps/<id>/` | the maps between atlases (replaces `/projection/`), a line each, and the exact sequences; per map its example, map rules and sources (§13.50) |
+| `/open/`, `/open/groups/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); what is known about the groups not determined (§13.50); the settled problems |
+| `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost and why `cmot` is fast (§13.50); computational tools of others (§13.17) |
+| `/corrections/`, `/corrections/<id>/` | mistakes in the literature, a page per entry, and the atlas's own (§13.14); `/dissent/`, the name until 2026-12-23, forwards |
+| `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
+| `/notes/`, `/notes/<id>/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation, a line each and a page per note (§13.50); each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
+| `/refs/`, `/refs/<id>/` | bibliography, one line per work; a work: what it contains, what was read, what cites it (§13.50) |
+| `/lean/` | what a proof covers, what is proved, targets (§5.5) |
+| `/lean/statements/`, `/lean/statements/<atlas>/`, `/lean/statements/maps/` | every generated statement by atlas, the map rules' statements, skipped items with reasons (§13.50) |
+| `/lean/definitions/`, `/lean/elsewhere/` | the notions defined by hand, companions, toolchain; formalizations in other projects and systems (§13.50) |
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
 | `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
@@ -1713,6 +1715,12 @@ source cited, else of the oldest source, shown next to the title. The line about
 repeated under each note; the page says once that the notes are written by Claude from the cited
 passages.
 
+2026-12-23 (Konrad): the page of a stable stem lists the notes about it under "Why this group", each with its title and first
+sentence, the essays about them first. Five **essays** of 550 to 700 words have a page each, `/notes/<slug>/`: why 24, the image of J,
+exotic spheres, Hopf fibrations, exponents (texts in `web/content/essays/`, their notes in `web/site/essays.mjs`). They draw on
+29 notes, which stay as captions to the cells and link to their essay. E046 does not apply to an essay; every statement in it
+comes from its notes or names its source with a locator.
+
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 
 Konrad: a selected cell should stay highlighted, and switching atlas should select the
@@ -1820,7 +1828,7 @@ references and locators below show the shape only):
 - **Sources not yet seen** (Konrad, 2026-12-06): a reference of which no version has been read, because no copy is at
   hand, carries `not_seen: {wanted, searched}`: what reading it would settle, and where and when it was looked for.
   Every citation of it is `second_hand` (**E091**). `/refs/` lists these works in a section of their own below the
-  references ("Sources not yet seen"), with a badge in the list, so that a reader with access can help. The flag is
+  references ("Sources not yet seen"; those that nothing cites are named apart), with a badge in the list, so that a reader with access can help. The flag is
   dropped once a copy has been read.
 
 ### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
@@ -1943,8 +1951,10 @@ problems:
 - Ids share one namespace with the other items (E020). Checks: E014 unknown reference in a step, E023/E025 `about`,
   E045 verification, E046 the statement at most 160 words and briefly quoted (as notes), **W087** steps not in the
   order of time. No Lean, no values, no transport.
-- `/open/` lists them first ("Problems and their history": status, statement, steps with sources, links to the atlases
-  and cells); the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
+- `/open/` begins with a table of the problems that are open or partly settled (Konrad, 2026-12-23): problem, theory, `asked`, year of
+  the last step, `remaining`; their statements and steps follow below. The settled ones are on `/open/solved/`, and `/open/` keeps one
+  line and the old anchor for each. `asked` ("Minami, 1995") and `remaining` (what is left, in one phrase, no more than the statement
+  says) are optional in the schema; a test wants `remaining` for every problem not settled; the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
   under "Cited by". Contributions may add or replace them (`collection: problems`).
 
 ### 13.14 Mistakes in the literature (Konrad, 2026-12-04; implemented the same day)
@@ -1953,16 +1963,22 @@ Konrad: "Maybe we should record a site 'mistakes in the literature' where we tak
 mistakes or disagreements where it is yet unclear who is right." Implemented as top-level `errata`, modelled on the
 notes (§13.7):
 
-- **Item** `{id, kind, title, statement, sources, about?, resolution, atlas_choice, verification, added}`.
+- **Item** `{id, kind, title, statement, correction?, sources, about?, resolution, atlas_choice, verification, added}`.
   `kind` is `misprint` (an obvious typo; the source's own text, or its authors, settle it), `error` (a wrong statement, with the reason it
-  is wrong), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
+  is wrong), `gap` (a step of a proof that fails; the theorem stands, or was not examined again), `superseded` (a computed value that later
+  work corrected), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
   locator) or `unclear` (shown as "Didn't understand", below). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
   cells as in notes (`{atlas, source, target?}`; without `target`, every target). `statement` (Markdown with TeX) says
   what is wrong or in dispute; `atlas_choice` what the atlas enters and why.
-- **States**: `resolution: {state, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
-  right (or what was meant); `resolved`: it is settled, and `by` names what settles it.
+- **The line to correct** (Konrad, 2026-12-23): `correction: {ref, place, printed, correct}` says what to change in one's copy of the paper; `ref` is
+  one of the `sources`. Absent where there is no such pair: gaps in proofs, questions, open entries. The title says it too: "paper, place: X should be Y".
+- **States**: `resolution: {state, basis?, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
+  right (or what was meant); `resolved`: it is settled, `by` names what settles it, and `basis` says on whose word: `authors` (a later text by
+  the authors or some of them), `other` (another source), `source` (the paper itself: another line of it contradicts the slip) or `atlas` (the
+  atlas's own argument, which no source read states). The page and the drawer show the basis in place of "resolved". One entry of
+  that last kind stays `open`, under the name of the author whose table it disputes: `gi_bi_two_extension_stem_15_coweight_7` (Mahowald 1967).
 - **Didn't understand** (Konrad, 2026-12-07: what needs a real expert is recorded "completely in the atlas", under
-  Dissent, in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
+  Dissent (now Corrections), in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
   its locator on the page (not a garbled text layer: that is read on the page image first): a probable misprint whose
   correction is not certain, a statement with two readings, an index or convention the atlas cannot translate with
   confidence, a step it could not follow. `statement` says what is unclear and the possible readings, `sources` the
@@ -1972,8 +1988,9 @@ notes (§13.7):
   a resolved "didn't understand"), `misprint`, `error`, `citation` or `disagreement`, its `statement` says what is wrong
   rather than asking, and its verification note keeps when it was `unclear`. These are the
   questions the literature campaign used to leave for Konrad (`needs_konrad`); a verifier records them here instead.
-- **Scope**: mistakes in the literature, and passages of it not understood, only. A transcription error of the atlas itself is corrected in the item and in
-  `docs/VERIFICATION.md`, not recorded here. A web table that is not literature gets an erratum only with a reference
+- **Scope**: the collection holds mistakes in the literature, and passages of it not understood, only. A mistake of the atlas itself is corrected in the item and in
+  `docs/VERIFICATION.md`; if a public value or rule changed, the same commit adds a line to `web/content/corrections.md` (what, was, is, since and why),
+  which stands first on `/corrections/` (Konrad, 2026-12-23). A web table that is not literature gets an erratum only with a reference
   record of its own.
 - **Verification** as for results: `citation_checked` only when both sides were read at their locators (logged in
   `docs/VERIFICATION.md`); a step the atlas draws itself is said in the verification note. Nothing here belittles the
@@ -1981,12 +1998,13 @@ notes (§13.7):
 - **Validator**: E014 (references in `sources` and `by`), E023/E025/E030/E032 (cells of `about`: known atlas, its
   index names, valid, inside the display window), E045, E046 (quotations of at most 15 words in `says`, `statement`,
   `resolution.text`, `atlas_choice`), E020 (ids shared with items and notes), and **E048**: a disagreement with fewer
-  than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
+  than two sources, a resolved erratum without `by` or `basis`, an open one with `basis`, a `correction` of a paper that is not among the `sources`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
   the sources).
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
-- **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): open errata first, then resolved ones,
-  each grouped by kind (disagreements, didn't understand, errors, misprints, wrong citations), with the sources and their locators linked to
-  `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
+- **Site**: `/corrections/` ("Corrections", in the main navigation; Konrad, 2026-12-23: "Dissent can be renamed to Corrections"; before that `/dissent/`, renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): since 2026-12-23 four
+  sections: the atlas's own corrections; the open entries; the corrections as a table by paper (paper and place, printed, should be, how we
+  know), each line leading to the page of the entry with its argument (§13.50); the settled entries without such a line. An entry has its sources with their locators linked to
+  `/refs/`, the cells it is about, the resolution, the atlas's choice, and a link to the form by which an author can object. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
 
 ### 13.15 Coefficients view (Konrad, 2026-12-04; implemented the same day)
@@ -2104,12 +2122,14 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   enters the atlas only through the publication that reports it.
 - **`formalization_targets`**: atlas statements offered to formalization and autoformalization groups: well posed
   with mathlib's own definitions (no placeholder of `Core.lean`), with `why` they are within reach, what they `need`,
-  and a rough `difficulty`.
+  and a rough `difficulty`. Since 2026-12-23 a target names its one Lean statement by key (`statement`) and says what is `missing`;
+  a target without `statement` needs mathlib only and stands in a list of its own. The site refuses an open target whose item has a proved
+  companion and no `note`.
 - **Validation**: E090 for an effort or target naming an unknown item; E014 for an unknown reference; the schema ties
   `kind` to `system` and `status`.
-- **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
+- **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets" (until 2026-12-23 "Targets for autoformalization"; also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
-  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`); an item's Lean section links the efforts about it.
+  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools (since 2026-12-22 `/tools/others/`, since 2026-12-23 in tables by task, each under its main one: `TASKS` in `web/site/efforts.mjs`); an item's Lean section links the efforts about it.
 - **Since 2026-12-16** every notion of a statement is a definition, and the site does not speak of placeholders any more (Konrad);
   `web/build.mjs` refuses to build when `lean.json` lists one. The generator and the audit still know the concept (§5.6).
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
@@ -2200,6 +2220,9 @@ motivic cohomology). A third localization kind marks them.
 - **Does not block.** A rationalized value does not count as "a value there" for the rules that fill only empty cells:
   transport along an isomorphism, ℓ-completion along a map, and direct-sum rules fill a cell whose only value is
   rationalized (`_rational` in `scripts/atlas/model.py`).
+- **Nor does any other part of a group**, since 2026-12-23: along an isomorphism without localization the whole group is
+  carried also into a cell that has only a localized value (`_gives_more`). $\pi_{50}(S^{26})$ showed only the 2-primary part
+  of a table, although it is stable and $\pi_{24}^s$ is known. The localized value stays in the drawer.
 
 ### 13.21 A completed base filled from the integral one (Konrad, 2026-12-06)
 
@@ -2315,7 +2338,7 @@ From the LMFDB editors and Pieter Belmans in the UX review: cite one object, not
 release it is; say per section where the values come from, how far they are checked, and how much is there.
 
 - **One citation format** (`web/assets/cite.js`, used by `web/build.mjs` and `app.js`): a BibTeX `@misc` with the
-  author and title of the atlas from `CITATION.cff` (read by `scripts/build_browser_data.py` into the bundle's
+  authors and title of the atlas from `CITATION.cff` (read by `scripts/build_browser_data.py` into the bundle's
   `citation`, with its `doi` once there is one, M14), the object's title, its address in `\url{}` (`#` and `%`
   escaped), year and month of the build's commit, `version` and a `note` with the release ("unreleased" before the
   first tag) and the commit, and `urldate` (the access date); and the same as one line of text. The HTML carries the
@@ -2431,7 +2454,8 @@ the map of assess (`web/karte.js` there), in `web/assets/gridmap.js`:
   position; zoomed out they thin to every n-th label; the selected row and column are marked in them.
 - **Zoomed out** (below half size) the cells are marks coloured by status (proved in Lean, proved, announced, conditional,
   conjecture, open; vanishing rules grey; hatched empty), so the shape of an atlas shows: the stable range, the
-  zeros, the open cells.
+  zeros, the open cells. Since 2026-12-23 a group known only in part (one prime, or a summand missing) is striped, not coloured like a
+  whole one, and a key under the map names the marks it has. The buttons stand under the map; inside it they covered cells.
 - **Where it starts.** Zoom 1 at the bottom left, the smallest spheres and stems (rows run top-down from the
   largest). A linked cell (`#cell=`, `#sel=`) and a cell opened by click come into view left of the drawer, which
   lies over the map's right part; a cell wider than that room starts right of the row numbers. A cell reached with
@@ -2548,7 +2572,8 @@ pages are still long.
 - **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and
   marks the section one is in; narrower it is the row of buttons above the page, as before. `/refs/` has no sections and
   keeps its full width and its three orders.
-- `/maps/` lists its map rules by map, no longer in one table.
+- `/maps/` lists its map rules by map, no longer in one table. Since 2026-12-23 `/notes/` and `/maps/` have a page per item instead of folds (§13.50); on `/maps/`
+  only the exact sequences fold.
 
 ### 13.32 The LCARS frame of the site (Konrad, 2026-12-16; implemented the same day)
 
@@ -2842,8 +2867,10 @@ responsibility for the proofs. Konrad: its results keep `status: proved`, and th
   The badge says "the atlas's conclusion" instead of "proved in the literature", and so do the drawer, the cell's label,
   the group pages, the item's answer line and its description. A routine step from a stated result (an index
   translation, a sum of listed summands, a specialization) does not make a value the atlas's conclusion.
-- **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value, a value with
-  an unknown part and a bound count as "known in part", beside it.
+- **Counts "with a value"** count the groups whose whole integral value is shown over some base. A localized value and a value with
+  an unknown part count as "known in part", beside it. Since 2026-12-23 an open group counts as open, also with a bound, and a group
+  known only rationally as that: "1,425 more known in part" on the home page was every cell without a whole value. The cards, the
+  sentence above a grid and "About these values" give counts that add up to each other (`valueCounts`, `completeness`; Playwright).
 - **An open item with bounds** is described as "Partly known: …", never "Open: …" before the theorem it states.
 - **A table's description** does not say that it is laid out as in its source.
 
@@ -2856,10 +2883,11 @@ computations in Rust are connected to the formalisation in Lean.
   `/ext/motivic-c/` and `/ext/large/`: it stands above the published tables, the atlas's two programs and Lean and
   belongs to none of them, so it is the one place where the three can be weighed against each other. The pages it
   serves link it: the lede of `/ext/`, of `/tools/` and of `/lean/`, and the Adams section of every stem page.
-- **What it covers.** Pages, differentials and E∞ as the associated graded of a filtration, so that a count of classes
-  is an order at most; the classical Adams spectral sequence; its motivic form with the weight; the cofibre of τ as the
+- **What it covers.** Pages, differentials and E∞ as the associated graded of a filtration, so that the
+  number of surviving classes gives the order but not the group, and a count with differentials unknown only a bound; the classical Adams spectral sequence; its motivic form with the weight; the cofibre of τ as the
   algebraic Novikov spectral sequence (Gheorghe–Wang–Xu) and exactly what the step back to the sphere does not force
-  (`research/stems-beyond-90.md` §4); one worked stem, 126, with the atlas's own bound.
+  (`research/stems-beyond-90.md` §4); one worked stem, 126, with the atlas's own bound and the
+  better one counted from the dataset of Lin, Wang and Xu.
 - **The three kinds of claim** are named as what they are: a published value with a locator, a table from an unreviewed
   program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
   what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext
@@ -2887,13 +2915,50 @@ in the end. Such a value is never `citation_checked`: that level says that a cit
 (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84 or stem 91, is not of this kind: it
 cites the tables and says that the reading is the atlas's.
 
-### 13.47 The drawings beside the headings (Konrad, 2026-12-23; implemented the same day)
+### 13.48 The atlas says "we" (Konrad, 2026-12-23)
+
+Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, with one exception: the passage at the
+top of `/about/` on who does what, in words Konrad approved, where Konrad speaks about their own part. The
+sentences a contributor ticks in the form ("I agree …") keep theirs: there the reader speaks. Applied to the home page and `/about/`; other
+prose follows when it is touched. "The atlas's conclusion" as the name of a mark (§13.43) stays.
+
+### 13.49 What a reference says of itself (Konrad, 2026-12-23; implemented the same day)
+
+A reference's `note` had mixed three things: what the work proves, how its notation translates, and how the copy that was read looked. It is
+replaced by three optional fields, shown on `/refs/` in this order: **`contains`** (statements the atlas uses, with their numbers), **`notation`** (the work's
+conventions in the atlas's terms) and **`read`** (version and pages, or "Not read"). `note` stays for a remark that fits none of them. Whose copy it was, hashes,
+text layers, dates of receipt and the origin of a DOI belong in `docs/VERIFICATION.md`; `tests/test_references.py` refuses them here.
+
+- **Published versions.** `venue`, `volume`, `pages`, `year` and `doi` are those of the published version where there is one; `read` says which version was read, and
+  that the published one was not compared if it was not. The id keeps the year it was given.
+- **The count of papers read** on `/`, `/about/` and `/refs/` is not a count of papers read in full: the first reading looked only for statements, not for proofs, and
+  most papers were read in part.
+- **`/data/spheres.bib`** has every reference as BibTeX.
+
+### 13.50 Long pages split (Konrad, 2026-12-23)
+
+"More machinery can be hidden in drawers or sub pages. Several pages have ultra long data sections that might be better off on their own pages."
+Folding (§13.31) made the pages shorter to look at, not to load or to find something in.
+
+- A page answers its question on the first screen. A list of more than about 40 long items keeps a line per item and gives each item, or each group of items,
+  a page of its own. A drawer is for detail of one item.
+- **Addresses stay.** An anchor that existed still arrives: either the line with the old id stays on the page and links on, or the page names the old anchors by
+  their beginning in `<template id="moved" data-moved>` and `web/assets/download.js` forwards. Without JavaScript the reader lands on the old page, which links
+  the new one.
+- Built: `/lean/` (36,700 words to 4,600); `/corrections/` (46,500 to 3,200, and a page for each of 79 entries).
+- Built: `/refs/` (47,000 words to 7,700), a page per work at `/refs/<id>/`. Citations keep linking the line, `/refs/#ref-<id>`: who follows one wants the work and its
+  link. A work with fewer than 40 words of ours and fewer than 5 citing items has a page that is `noindex, follow`. `/open/` (14,000 words to 5,500), the groups not
+  determined at `/open/groups/`. `/tools/` (2,800 words to 1,200), the running times and why `cmot` is fast at `/tools/speed/`.
+- Built: `/notes/` (24,000 words to 2,000) and `/maps/` (18,000 to 2,500): a page per note, `/notes/<id>/`, and per map, `/maps/<id>/`, with its rules at
+  `#rule-<id>`. The lines keep the ids of the notes and maps; `/maps/` forwards `#rule-…` and `#rules-…`.
+
+### 13.51 The drawings beside the headings (Konrad, 2026-12-23; implemented the same day)
 
 Konrad, on a first set of still drawings: "I like the look. Please figure out how to develop this into a consistent brand aesthetic such that each of
 our main areas has one logo identity, i.e. one image for ext, another for lean, etc."; on a version with a round mark beside each heading as well:
 "The faint backdrops make sense, they don't distract, but those globey logos are useless distractions". So an area has one faint drawing and no mark.
 
-- **Where.** On ten pages (`BACKDROPS` in `web/site/frame.mjs`): `/ext/`, `/open/`, `/lean/`, `/tools/`, `/techniques/`, `/notes/`, `/dissent/`, `/refs/`,
+- **Where.** On ten pages (`BACKDROPS` in `web/site/frame.mjs`): `/ext/`, `/open/`, `/lean/`, `/tools/`, `/techniques/`, `/notes/`, `/corrections/`, `/refs/`,
   `/contribute/`, `/about/`. Not on `/` and `/maps/`, whose heads are full, and not on the pages below an area.
 - **What.** One motif for one area, listed for readers on `/conventions/#the-drawings-beside-the-headings`. None stands for a value or a status.
 - **How it is drawn.** `web/lib/backdrops.mjs` computes each as an SVG with one ink and three strengths of line, at every build, since the shelf of the
@@ -3238,7 +3303,7 @@ W087: the history of a problem not in the order of time (§13.13).
 W092: mathematics outside `$…$` in a title (UX review 2026-12-07).
 E094: an open value bounded `nonzero` where a value or a vanishing rule says 0 (§2.3.1).
 E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
-E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
+E048: an erratum inconsistent: a disagreement with fewer than two sources, a resolution that does not name what settles it and on whose word, or a correction of a paper not among the sources (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).
 W065 also for a cell that differs from the direct sum of its summands (§2.4.2).
 E081: a map rule's or implication's localization misplaced (§13.19).

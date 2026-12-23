@@ -2,68 +2,95 @@
 
 <https://spheres.konradvoelkel.com>
 
-The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories:
-motivic (unstable, stable and η-periodic), classical (unstable and stable), $C_2$-equivariant (unstable and
-stable) and étale; three more atlases hold the homotopy of the groups acting on spheres,
-$\mathrm{SU}(n)$, $\mathrm{SO}(n)$ and $\mathrm{Sp}(n)$, and a small one that of the exceptional groups $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
-locators and techniques; the atlases are joined by the maps between the theories (realizations, stabilization,
-fixed points, completion), along which values are carried and checked. Every value says whether its source was
-read at the stated locator, and whether it is proved in Lean.
+The Atlas of Spheres is a collection of tables of homotopy groups of spheres: classical, $C_2$-equivariant, motivic
+and étale, stable and unstable. Every value comes with its hypotheses, the paper and the theorem or table it was taken
+from, and says whether that place was read and whether the value is proved in Lean. There are also tables for the groups
+acting on spheres ($\mathrm{SU}(n)$, $\mathrm{SO}(n)$, $\mathrm{Sp}(n)$) and for the exceptional groups, and
+[maps between the theories](https://spheres.konradvoelkel.com/maps/), such as realization and stabilization, along
+which values are carried and checked.
 
-## Architecture
+To look up a group, use the website. This repository holds the data, the programs that build the site, and the Lean library.
 
-One hand-edited YAML file, `data/atlas.yaml`, is the source of truth. `scripts/validate_atlas.py` checks it
-against `schema/atlas.schema.json` and against itself (references, indices, status logic, values as terms,
-consistency within and across atlases). `scripts/build_browser_data.py` expands families, rules and transport
-along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
-little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
-every item that can be stated, on definitions from mathlib and TauCeti or built on them in `lean/`;
-<!--n:lean.proved-->157<!--/n--> are proved (<!--n:lean.proved.classical-->62<!--/n--> classical ones, with TauCeti's theorems and our proofs of Freudenthal's suspension theorem, of the first stem $\mathbb{Z}/2$ and of the splitting of $\pi_i(S^4)$ and $\pi_i(S^8)$, <!--n:lean.proved.groups-->49<!--/n--> about the classical groups, <!--n:lean.proved.c2-->42<!--/n--> over $C_2$, among them the equivariant suspension theorem, <!--n:lean.proved.motivic-->4<!--/n--> motivic ones about $\mathbb{G}_m$), every other proof is still `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
-commits and rebuilds) is live.
+## Where to go
+
+| You want to | Go to |
+|---|---|
+| look up a group | [the site](https://spheres.konradvoelkel.com/), which opens with the classical table |
+| know how far to trust a value | [About](https://spheres.konradvoelkel.com/about/) on the site; [`docs/VERIFICATION.md`](docs/VERIFICATION.md) has the log of what was read |
+| use the data in a program | [the JSON files](https://spheres.konradvoelkel.com/data/) on the site; their source is `data/atlas.yaml`, which is too big for GitHub to show |
+| read or use the Lean proofs | [the list on the site](https://spheres.konradvoelkel.com/lean/), and [`lean/README.md`](lean/README.md) for the files |
+| report a mistake or send a source | [the form on the site](https://spheres.konradvoelkel.com/contribute/), no account needed, or an [issue](https://github.com/konradvoelkel/spheres/issues) |
+| change the data or the code | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| cite the atlas | [How to cite](#how-to-cite), below |
+
+## How it is built
+
+The data are edited by hand in one file, `data/atlas.yaml`. The programs in `scripts/` check it, derive further values
+from families, rules and the maps between the theories, and write the Lean statements; `web/` makes the static site from
+the result, which loads nothing from other servers. `service/` is the form for suggestions, with its moderation and the
+publisher that rebuilds the site.
+
+In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->3,656<!--/n--> statements, and
+for <!--n:lean.proved-->158<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->63<!--/n--> classical ones,
+among them Freudenthal's suspension theorem, the first stem $\mathbb{Z}/2$ and the splittings of $\pi_i(S^4)$ and
+$\pi_i(S^8)$; <!--n:lean.proved.groups-->49<!--/n--> about the classical groups; <!--n:lean.proved.c2-->42<!--/n--> over
+$C_2$, among them the equivariant suspension theorem; and <!--n:lean.proved.motivic-->4<!--/n--> motivic ones about
+$\mathbb{G}_m$. The other statements type-check, and their proofs are still `sorry`.
 
 ## Quick start
 
-Python 3.14 with `uv` (3.13 works too), Node with `npm`; Lean, TauCeti and mathlib only for the Lean build (TauCeti is built from source, a few minutes).
+You need Python 3.14 (3.13 works too) with [`uv`](https://docs.astral.sh/uv/), and Node 22 or newer with `npm`. To see the site locally:
 
 ```bash
+cp site/site.local.env.example site/site.local.env   # the imprint; the build stops without this file
 uv sync --frozen
-uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json
-uv run python scripts/fmt_atlas.py data/atlas.yaml
-uv run pytest
+npm ci --ignore-scripts
 uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json
-npm ci --ignore-scripts && node web/build.mjs        # the site in dist/
-uv run python scripts/sync_lean_stubs.py --check
-uv run python scripts/status_numbers.py               # the numbers in STATUS.md
-uv run python scripts/lean_history.py                 # the graph of the Lean proofs, after a new one
-cd lean && lake exe cache get && lake build
+node web/build.mjs                                   # writes dist/
+uv run python -m http.server -d dist 8000            # then open http://localhost:8000
 ```
 
-The write path locally, with a fake Claude (build the site first): `uv run python -m service.dev`.
-Everything at once, as CI runs it: `./check.sh`.
+With the form and the moderation page, and a fake Claude: `uv run python -m service.dev` instead of the last line.
+To check a change as CI does: `./check.sh` ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
+
+The Lean library is not needed for the site. `cd lean && lake exe cache get && lake build` downloads mathlib (several GB)
+and builds TauCeti from source, which took an hour on GitHub's machines.
 
 ## Documents
 
+For readers:
+
 | File | What it holds |
 |---|---|
-| `SPEC.md` | The specification (v0.3): conventions, data model, the family of atlases, write path, Lean. |
-| `DEVELOPMENT_PLAN.md` | Decisions and milestones as they stand. |
-| `STATUS.md` | What exists, what is checked, what is not; numbers generated from the data. |
-| `CHANGELOG.md` | Dated, important changes. |
-| `TODO.md` | Open tasks only. |
-| `docs/VERIFICATION.md` | How an item becomes `citation_checked`, and the log of what was read. |
-| `SECURITY.md` | What the site exposes; how to report a problem. |
-| `CONTRIBUTING.md` | How to contribute data or code as a pull request, and the rules for data. |
-| `lean/README.md` | The Lean side: what is generated, what is written by hand, file by file. |
-| `research/` | Open plans and proposals; each says at its top what is decided. `research/archive/` has those that are done or decided. |
-| `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
-| `THIRD_PARTY_NOTICES.md` | Licences of the dependencies. |
+| [`STATUS.md`](STATUS.md) | What exists, what is checked, what is not; numbers generated from the data. |
+| [`docs/VERIFICATION.md`](docs/VERIFICATION.md) | How an item becomes `citation_checked`, and the log of what was read. |
+| [`CHANGELOG.md`](CHANGELOG.md) | Dated, important changes. |
+| [`CITATION.cff`](CITATION.cff) | How to cite the atlas. |
+| [`LICENSE`](LICENSE), [`LICENSE-DATA.md`](LICENSE-DATA.md), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | The licences of the code, of the data and of the dependencies. |
+
+For contributors:
+
+| File | What it holds |
+|---|---|
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute data or code as a pull request, and the rules for data. |
+| [`lean/README.md`](lean/README.md) | The Lean side: what is generated, what is written by hand, file by file. |
+| [`SECURITY.md`](SECURITY.md) | What the site exposes; how to report a problem. |
+
+The project's working papers, long and written for those who work on it:
+
+| File | What it holds |
+|---|---|
+| [`SPEC.md`](SPEC.md) | The specification: conventions, data model, the family of atlases, write path, Lean. |
+| [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), [`TODO.md`](TODO.md) | Decisions and milestones as they stand; open tasks. |
+| [`research/`](research/) | Open plans and proposals; each says at its top what is decided. `research/archive/` has those that are done or decided. |
+| [`research/literature/README.md`](research/literature/README.md) | Runbook of the literature campaign (`scripts/lit.py`). |
 
 ## Contributing
 
 Corrections, sources and values are welcome. The site's ["Add information"](https://spheres.konradvoelkel.com/contribute/)
-page needs only a reference and a few words. Pull
-requests to this repository are welcome too, for data and for code: [`CONTRIBUTING.md`](CONTRIBUTING.md) has the
-rules. Security problems: [`SECURITY.md`](SECURITY.md).
+page needs only a reference and a few words. You can also open an issue, send a pull request ([`CONTRIBUTING.md`](CONTRIBUTING.md)
+has the rules, for data and for code), or write to the address in the [Impressum](https://spheres.konradvoelkel.com/impressum/).
+Security problems: [`SECURITY.md`](SECURITY.md).
 
 ## Licences
 
@@ -72,12 +99,16 @@ authors; cite them, with the locator.
 
 ## How to cite
 
-`CITATION.cff` says how to cite the atlas as a whole; releases are the tags `vMAJOR.MINOR.PATCH`, and every page
-of the site names the release it was built from. A DOI for the dataset will follow with the first public release.
-Until then, please do not cite the preview; for corrections, write to the contact address in the site's
-[Impressum](https://spheres.konradvoelkel.com/impressum/).
+For a value, cite the source it comes from first; every entry names it, with the theorem or table. For the atlas:
+
+> Konrad Völkel and the Atlas of Spheres Contributors. Atlas of Spheres. <https://spheres.konradvoelkel.com>
+
+with the release and the date. [`CITATION.cff`](CITATION.cff) has the same for programs, and every page of an entry and every
+cell on the site offers its own citation, with BibTeX. Releases are the tags `vMAJOR.MINOR.PATCH`; the footer of every
+page names the release and the commit it was built from.
 
 ## Acknowledgements
 
-Compiled and maintained by [Konrad Völkel](https://www.konradvoelkel.com/). Entries, code and checks are drafted with
-the help of Claude (Anthropic) and checked against the cited sources as `docs/VERIFICATION.md` records.
+The atlas is by [Konrad Völkel](https://www.konradvoelkel.com/), who maintains it, and the Atlas of Spheres Contributors. Entries,
+code and checks are drafted with the help of Claude (Anthropic) and checked against the cited sources as
+[`docs/VERIFICATION.md`](docs/VERIFICATION.md) records.

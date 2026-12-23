@@ -1,6 +1,6 @@
 # One backdrop for each area of the site
 
-2026-12-23. Decided and built the same day for ten pages: SPEC §13.47 has Konrad's words, the rules and how it works; `web/lib/backdrops.mjs` draws them.
+2026-12-23. Decided and built the same day for ten pages: SPEC §13.51 has Konrad's words, the rules and how it works; `web/lib/backdrops.mjs` draws them.
 This note keeps the reasons for the motifs and what is open.
 
 ## 1. The twelve
@@ -17,7 +17,7 @@ One area, one motif: no motif is used for a second area, and none stands for a v
 | **Tools** | Trefoils wound on a torus, the fibres of a map of Hopf invariant six | the look of something a machine has wound | formula |
 | **Techniques** | Two circles become one | the step in the film of 2η = 0: cobordism at work | formula |
 | **Notes** | A framed circle, three times, until the frame is at rest | the drawing with which stem 1 is explained | formula |
-| **Dissent** | Two families of circles, slightly out of register | two sources that almost agree | formula |
+| **Corrections** (until 2026-12-23 *Dissent*) | Two families of circles, slightly out of register | two sources that almost agree | formula |
 | **References** | Every source a spine on a shelf, by year; the taller, the more often the atlas cites it | the shelf of the logo | the atlas's data (width of a spine: decoration) |
 | **Contribute** | Circles packed in a circle | in every gap there is room for one more | formula |
 | **About** | The globe of the logo, large | the whole | formula |

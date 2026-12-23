@@ -4,6 +4,7 @@ import { atlases, PROBLEMS, PROBLEMS_BY_ID, refs } from "./bundle.mjs";
 import { atlasPath, atlasTag, cellUrl, problemUrl, shortRef } from "./links.mjs";
 import { verifBadge } from "./badges.mjs";
 import { sameIdx, splitFirstSentence } from "./notes.mjs";
+import { locatorHtml } from "./sources.mjs";
 
 const PROBLEM_LABEL = { open: "open", proved: "proved", refuted: "refuted", partly: "partly settled" };
 const PROBLEM_CLASS = { open: "open_unknown", proved: "proved", refuted: "refuted", partly: "conditional" };
@@ -21,7 +22,7 @@ export function historyList(p) {
     .map(
       (h) =>
         `<li><strong>${esc(String(h.date))}</strong> ${inline(h.event, p.id)} — ` +
-        `<a href="/refs/#ref-${esc(h.ref)}">${esc(shortRef(refs[h.ref]))}</a>, ${esc(h.locator)}` +
+        `<a href="/refs/#ref-${esc(h.ref)}">${esc(shortRef(refs[h.ref]))}</a>, ${locatorHtml(h.locator, h.ref)}` +
         (h.second_hand ? ' <span class="legend">(as reported there; the original not read)</span>' : "") +
         `${h.note ? ` — ${inline(h.note, p.id)}` : ""}</li>`,
     )

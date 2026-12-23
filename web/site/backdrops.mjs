@@ -1,4 +1,4 @@
-// Writes the drawings beside the headings of the areas (web/lib/backdrops.mjs, SPEC §13.47) to assets/areas/. They are drawn at
+// Writes the drawings beside the headings of the areas (web/lib/backdrops.mjs, SPEC §13.51) to assets/areas/. They are drawn at
 // every build, since two of them are made from the data: the shelf of the sources and the Ext chart.
 import { DRAWINGS, extDrawing, refsDrawing } from "../lib/backdrops.mjs";
 import { B } from "./bundle.mjs";

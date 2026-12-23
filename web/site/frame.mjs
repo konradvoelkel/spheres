@@ -22,7 +22,7 @@ const NAV = [
   ["/tools/", "Tools"],
   ["/techniques/", "Techniques"],
   ["/notes/", "Notes"],
-  ["/dissent/", "Dissent"],
+  ["/corrections/", "Corrections"],
   ["/refs/", "References"],
   ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []),
   ["/about/", "About"],
@@ -67,7 +67,7 @@ const GROUPS = [
       ]
     : []),
 ];
-// The areas with a faint drawing beside the heading (web/lib/backdrops.mjs, SPEC §13.47), on these pages only. None on / and
+// The areas with a faint drawing beside the heading (web/lib/backdrops.mjs, SPEC §13.51), on these pages only. None on / and
 // /maps/, whose heads are full.
 export const BACKDROPS = {
   "/ext/": "ext",
@@ -76,7 +76,7 @@ export const BACKDROPS = {
   "/tools/": "tools",
   "/techniques/": "techniques",
   "/notes/": "notes",
-  "/dissent/": "dissent",
+  "/corrections/": "corrections",
   "/refs/": "refs",
   "/contribute/": "contribute",
   "/about/": "about",
@@ -136,8 +136,8 @@ export function subnav(label, rows) {
  * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
  * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
  */
-export const foldRow = ({ id, title, body, tags = "", h = "h3" }) =>
-  `<details class="row"><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
+export const foldRow = ({ id, title, body, tags = "", h = "h3", open = false }) =>
+  `<details class="row"${open ? " open" : ""}><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
   `<div class="in" id="${esc(id)}">${body}</div></details>`;
 /** "Open all": for reading through, and for searching in the page where a browser does not look into closed
  *  lines (download.js). */
@@ -166,7 +166,13 @@ function ogImage(path) {
   return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
 }
 // Sections whose pages have subpages of their own (/techniques/<id>/, /tools/others/, /votes/doubts/).
-const SECTION_TITLES = { techniques: "Techniques", tools: "Tools", votes: "Expert votes" };
+const SECTION_TITLES = {
+  corrections: "Corrections",
+  lean: "Lean",
+  techniques: "Techniques",
+  tools: "Tools",
+  votes: "Expert votes",
+};
 /** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
 export function defaultTrail(path, title) {
   const top = path.split("/")[1];
@@ -321,16 +327,18 @@ function header(current) {
   );
 }
 
-// The commit links to itself on GitHub once the repository is public (PUBLIC_REPO); a build with local changes
-// (`+dirty`) links to the repository, since no commit there holds what was built.
+// With a public repository (PUBLIC_REPO) the footer links to it ("Source code"), and the commit to the files as they were at
+// this build, not to the diff of one change (Konrad, 2026-12-23); a build with local changes (`+dirty`) links to the
+// repository, since no commit there holds what was built.
 const CLEAN = VERSION.endsWith("+dirty") ? "" : VERSION;
 const COMMIT = REPO
-  ? `<a class="commit" href="${esc(CLEAN ? `${REPO}/commit/${CLEAN}` : REPO)}">${esc(VERSION)}</a>`
+  ? `<a class="commit" href="${esc(CLEAN ? `${REPO}/tree/${CLEAN}` : REPO)}">${esc(VERSION)}</a>`
   : esc(VERSION);
 const BUILD = `commit ${COMMIT}${VDATE ? ` (${esc(VDATE)})` : ""}`;
 const FOOTER =
   "<footer>\n" +
   `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span class="build">${BUILD}</span>` +
+  (REPO ? `<a class="source" href="${esc(REPO)}">Source code</a>` : "") +
   '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
   'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
   '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +

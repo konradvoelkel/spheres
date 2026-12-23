@@ -30,9 +30,9 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { itemBadge, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { citeInline, citeRole, SRC_SKIP } from "../sources.mjs";
+import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
-import { noteBody, sameIdx } from "../notes.mjs";
+import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
 import { allItems } from "../templates.mjs";
 import {
   atlasCanon,
@@ -58,7 +58,7 @@ import { className, EXT, inStem, LARGE, LAST_STEM, powerOf2, RANGES, rangeText, 
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
 const valueItem = (cand) =>
   cand.origin === "transport" && cand.root && kindOf(cand.root)[1] ? cand.root : cand.origin_id;
-const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${esc(c.locator)}` : ""}`;
+const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}`;
 /**
  * A value's source on one line, with its locator where the data fixes it: the cell's own citations; else the item's
  * first citation (an entry, a family and a rule are about every cell they give); for a table, whose citations may each
@@ -152,7 +152,7 @@ function groupSources(used) {
           .map(
             (c) =>
               `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
-              `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}</li>`,
+              `${c.locator ? `, ${locatorHtml(c.locator, c.ref)}` : ""}${citeRole(c)}</li>`,
           )
           .join("") || "<li>No citation.</li>"
       }</ul></li>`;
@@ -449,7 +449,7 @@ for (const [k, c] of STEM_CELLS) {
   const freud = mapRules.freudenthal_iso;
   const stable =
     `${P} = π<sub>n+${k}</sub>(S<sup>n</sup>) for every n ≥ ${k + 2}` +
-    (freud ? ` (<a href="/maps/#rule-${freud.id}">Freudenthal suspension</a>)` : "");
+    (freud ? ` (<a href="${itemUrl(freud.id)}">Freudenthal suspension</a>)` : "");
   const srcText = (v) => {
     const [, it] = kindOf(valueItem(v.cand));
     const c0 = (v.cand.citations || it?.citations || []).find((x) => refs[x.ref]);
@@ -528,7 +528,7 @@ for (const [k, c] of STEM_CELLS) {
       '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
-      `${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
+      `${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k)}` +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +

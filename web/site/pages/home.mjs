@@ -6,7 +6,7 @@ import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } 
 import { fmtN, plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { defaultPage, valuesIn, valuesText } from "../console.mjs";
-import { atlasDataset, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
+import { atlasDataset, creatorsRef, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
@@ -37,8 +37,8 @@ const DATASET_PUBLISHED = "2026-12-06";
 const NEW_HERE =
   '<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) consists of the ' +
   "maps from the i-dimensional sphere to the n-dimensional one, up to deformation. Start with <a " +
-  'href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
-  '<a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
+  'href="/notes/degree_winding_number_orientation/">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
+  '<a href="/notes/hopf_invariant_linking_number/">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
   'href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, ' +
   "an AI model; the last step is a proof in Lean, not an expert's review: <a " +
   'href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>\n' +
@@ -74,7 +74,7 @@ page("/", {
         name: SITE,
         url: `${ORIGIN}/`,
         description: SITE_DATASET_DESC,
-        creator: { "@id": author["@id"] },
+        creator: creatorsRef(),
         license: "https://creativecommons.org/licenses/by/4.0/",
         isAccessibleForFree: true,
         inLanguage: "en",
@@ -116,9 +116,9 @@ page("/", {
     explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
     "\n" +
     // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
-    '<p class="lede">I built it with Claude, which went through ' +
-    `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them in full and wrote down ` +
-    "each value together with its source. Because the theories are related, a group known in one of them often determines a " +
+    '<p class="lede">We, Konrad Völkel and Claude, an AI model, built it together. Claude went through ' +
+    `${fmtN(LIT_NUMBERS.considered)} research papers, read ${fmtN(LIT_NUMBERS.read)} of them, at first only for ` +
+    "their statements, not their proofs, and wrote down each value together with its source. Because the theories are related, a group known in one of them often determines a " +
     "group in another, or at least limits what it can be. The tables show where that happens and which groups are " +
     "still unknown. Nearly every group is also stated in Lean" +
     // a build without the Lean audit knows no proofs: leave the count out rather than print 0

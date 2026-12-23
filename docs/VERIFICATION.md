@@ -4946,6 +4946,19 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   classes of `algnov` 0.2.0 through the maps from and to the sphere.
 - Entered: erratum `iwx_cofibre_tau_products_82_83_91` (`unclear`, open). No value changed. The references `IsaksenWangXu2022AlgebraicNovikovData` and `IsaksenWangXu2022AdamsData` are new.
 
+### 2026-12-23 — Corrections in seven notes, and the essays (claude-opus-5-6)
+
+- Ananyevskiy–Levine–Panin, arXiv 1504.04860v1, text layer, Remark 5 (p. 10): the rational group is "in general not zero"; for a number field $H^1(K,\mathbb{Q}(n))$ has dimension $r_2$ ($n$ even)
+  or $r_1+r_2$ ($n$ odd). Note `motivic_serre_finiteness`: over $\mathbb{Q}$, $(-1,-2)$ is torsion and $(-1,-3)$ has rank 1.
+- Guillou–Isaksen, arXiv 1907.01539v1, text layer, p. 1: whether $\eta$ has fixed points of degree $2$ or $-2$ depends on orientations. Belmont–Xu–Zhang, arXiv 2211.04611v1, Theorem 1.3: $2=\omega_0+\rho\eta$ and
+  $\eta\omega_0=0$, so $2$ in their choice. Note `bredon_landweber_coweight_zero`.
+- Hatcher, VBKT, §4.1 (p. 108): complex K-theory gives $a_n/2$, real K-theory $a_n$. Note `k3_and_twenty_four`.
+- The atlas's own values against the notes: stems 70 and 71 (`three_primary_classes_stems_31_80`), completions at $\eta$ (`beyond_k1_local_sphere`), weight 0 over $\mathbb{R}$ (`beyond_real_closed_fields`),
+  $\eta\sigma$ in stem 8 (`eta_j_family`; Mahowald's page was not read again).
+- For the essays read again: Adams 1966, Theorems 1.5 and 1.6 (pp. 21–22; for $4n-1\equiv7\pmod8$ the order is known up to a factor 2); Isaksen–Wang–Xu 2023, arXiv v3, Theorem 1.5 and Conjecture 1.7 with the paragraphs
+  after it (pp. 9–10); Freed, (5.60)–(5.63). Everything else in them rests on the checks of the notes they draw on. The atlas's own steps: the kernel of $\pi_7(S^4)\to\pi_8(S^5)$ has component $\pm2$ in
+  $\mathbb{Z}$, 15 smooth 7-spheres without orientation, the table of bounds at the prime 2.
+
 ### 2026-12-23 — The 2-primary 109-stem (claude-opus-5-6)
 
 - Lin–Wang–Xu, dataset (`kervaire_csv.rar`, sha256 5c447901c2f12e0d; dated 2025-02-15, the latest version by DataCite), read by a script. `S0_AdamsE2_ss.csv`: six permanent classes of stem 109 that
@@ -4982,3 +4995,45 @@ Ganea's theorem, $S^{4,2}$, $\mathrm{HP}^1$) and one web search. Devalapurkar–
   the prime 2 from the two files against the atlas's groups in the stems 1 to 90. 78 agree, 10 differ (67, 69, 70, 72, 73, 78, 79, 80, 83, 87), each next to an entry the dataset leaves
   undetermined; 85 and 86 have no value to compare.
 - Entered: `classical_stable_pi_91_lwx`; the open cell for stem 91 left the table `adams_image_of_j_stems_91_124`.
+
+### 2026-12-23 — Technique pages: examples, four new pages, methods of the tables (claude-opus-5-6)
+
+Each `example` and each new `summary` was written from the passages at its citations' locators. Read this day unless a date is given:
+
+| Item | Passages read |
+|---|---|
+| `freudenthal_suspension` | Hatcher, Cor. 4.24, 4.25 (pp. 360–361), §4.J with Cor. 4J.4 (pp. 473–474); Freudenthal 1938 and G. W. Whitehead 1953 on 2026-12-07 |
+| `serre_method` | Serre 1951, Ch. V, no. 1 (pp. 489–490; Prop. 5 on 2026-12-04); Serre 1953, Ch. IV up to Prop. 7 (p. 283), Prop. 10 (p. 284) |
+| `toda_brackets` | Toda 1962, Introduction (pp. 1–4), Ch. I to Prop. 1.4 (pp. 9–11), Ch. V to Prop. 5.8 (pp. 39–43); Oda 1979, Introduction (p. 49); Mimura–Mori–Oda 1974, §1 (p. 277); Miyauchi–Mukai, abstract |
+| `cofiber_of_tau` | Gheorghe–Wang–Xu, arXiv 1809.09290v3, pp. 1–12 and 16 (Theorems 1.3 = 1.17, 1.18), no proof; Isaksen–Wang–Xu, arXiv 2001.04511v3, pp. 2–3; Ravenel §4.4 (p. 144); Dugger–Isaksen 2010 §4 (v1, p. 10) |
+| `hopf_fiber_sequences` | Hatcher, Example 4.51; Mimura–Toda and Serre as read for `hopf_splitting_s4_s8` and `toda_unstable_table` |
+| `ehp_spectral_sequence` | Hatcher §4.J (pp. 473–474); Toda 1962, Prop. 5.1 (p. 39) |
+| `adams_spectral_sequence`, `adams_novikov_spectral_sequence` | Ravenel, 2nd edition (online PDF): pp. 3, 5, 8–9, 12, 60, 144, 213, 227 |
+| `contractions`, `milnor_witt_k_theory` | Morel ms pp. 15, 65–66, 120. $\mathrm{W}(\mathbb{C})$ and $\mathrm{W}(\mathbb{R})$ from Sylvester's law of inertia, no locator |
+| `hermitian_k_theory`, `slice_spectral_sequence` | Röndigs–Spitzweck–Østvær 2019 (v2), pp. 2, 10–11, 14, 57–58 |
+| `motivic_adams_spectral_sequence`, `rho_bockstein_spectral_sequence` | Dugger–Isaksen, arXiv 0901.1632v1, §4 (p. 10); arXiv 1502.01007v1, Prop. 3.2 (p. 7) |
+| `affine_grassmannians` | Asok–Bachmann–Hopkins, arXiv 2210.05933v3, Theorem 6.7 (p. 22); Asok–Fasel (Duke), Theorem 7.4 |
+| `milnor_moore`, `obstruction_theory` | Hatcher, Theorem 4J.1, Example 3C.7 (p. 288), Theorem 4.57 (p. 393); the conclusions are the atlas's step |
+| `complex_realization`, `real_realization`, `equivariant_obstruction_theory` | as read for `complex_realization_morel_eta_eta2`, `afw_real_mw_line`, `c2_equivariant_degree`; Toda 1962, Ch. V |
+
+Methods entered at tables and rules (`techniques`), from what the sources say of themselves: Toda 1962 (Introduction); Mimura–Toda 1963 (p. 38); Mimura–Mori–Oda 1974 (p. 277); Oda 1977 (p. 202)
+and 1979 (p. 49, also for Mimura 1965, which was not read for this); Miyauchi–Mukai and Yang–Wu (abstracts); Toda 2003 (abstract); Isaksen–Wang–Xu 2023 (Chapter 1); Serre 1951 and 1953.
+Not entered: Toda 1966 and 1968.
+
+## Log, 2026-12-23 (Claude, the references' bibliographic data and notes, SPEC §13.49)
+
+- DOIs, volumes, pages and years: 108 DOIs added and 29 works listed as preprints given their published version, each from the publisher's record at Crossref, matched by title, authors
+  and, where the atlas had them, volume and pages. The published versions themselves were not opened; `read` still names the version that was. Years: the year of the volume, where the
+  record gives only the online date (Proc. AMS 149, Trans. AMS 370 and 374, J. Eur. Math. Soc. 24).
+- Left as they are because the records disagree: Röndigs–Spitzweck–Østvær 2024 (pp. 1019–1086 on arXiv, 1017–1084 at Crossref) and Barratt–Jones–Mahowald 1983 (pp. 9–23 in later
+  bibliographies, 9–22 at Crossref).
+- The old `note` texts, with the dates of receipt, the copies used, their hashes and the origin of each bibliographic record, are in `data/atlas.yaml` at commit `7d447dd9`. The one hash that
+  stood only there: the Resolution Lean overview, SHA-256 beginning `4e1dd19a2ce5eab2`.
+
+### 2026-12-23 — The questions on $\theta_6$ and $\theta_5$ (claude-opus-5-6)
+
+- Lin–Wang–Xu, arXiv 2412.10879v2 (sha256 9377faa5f2cdfc39), text layer, p. 3: Questions 1.6 (a $\theta_6$ of order 2) and 1.7 (a $\theta_5$ with $\theta_5^2=0$), "still open" there;
+  the paragraph before them: the theorem of Barratt–Jones–Mahowald (1983), and $2\theta_j=0$ for $j\leq5$ (Mahowald–Tangora; Xu 2016 and Isaksen–Wang–Xu for $j=5$); after them: a yes to 1.7
+  gives a yes to 1.6. The papers of 1983 and 2016 were not read (`second_hand`).
+- Entered: `strong_kervaire_theta_6`, split off from `kervaire_invariant_problem`. The new fields `asked` and `remaining` of the problems not settled repeat what their
+  statements and histories already say; nothing was read anew for them.

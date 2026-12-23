@@ -7,7 +7,7 @@ the cells files, so that /motivic-unstable/s/3-2/ has /data/motivic-unstable/s/3
 - an item's page (entry, family, table, rule): the item as in atlas.json, the cells with values that rest on it (from
   it, first carried from it, or carried by a rule from it), each with those values only, and the references it cites;
 - a technique's page: the technique, the items that use it and the references;
-- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/others/, /tables/): their list;
+- the list pages (/maps/, /open/, /refs/, /notes/, /corrections/, /techniques/, /tools/others/, /tables/): their list;
 - /progress/: for each atlas its goal, and every cell of the goal as a letter (scripts/atlas/progress.py).
 
 Every file but the cells files has the head of a cells file without atlases and counts, then `page`, `kind` and its
@@ -76,14 +76,16 @@ def _technique_users(
 ) -> dict[str, list[dict[str, Any]]]:
     """Technique id -> the items that use it, with the role it has there."""
     users: dict[str, list[dict[str, Any]]] = {}
-    for coll in ("entries", "families", "tables", "rules"):
+    kinds = ITEM_KIND | {"map_rules": "map_rule", "sequences": "sequence"}
+    for coll, kind in kinds.items():
         for it in plain.get(coll, []):
             for t in it.get("techniques", []):
                 users.setdefault(t["id"], []).append(
                     {
                         "id": it["id"],
-                        "kind": ITEM_KIND[coll],
-                        "atlas": it["atlas"],
+                        "kind": kind,
+                        # a map rule and a sequence join atlases and have none of their own
+                        **({"atlas": it["atlas"]} if "atlas" in it else {}),
                         "role": t["role"],
                     }
                 )
@@ -95,6 +97,8 @@ def _list_pages(
 ) -> dict[str, tuple[str, dict[str, Any]]]:
     """Path -> (kind, content) of the pages that list a whole collection."""
     voc = plain["vocabularies"]
+    # the programs only: the formalizations are on /lean/ and in atlas.json
+    tools = [e for e in plain.get("efforts", []) if e["kind"] == "tool"]
     open_cells = [
         {
             k: oc[k]
@@ -127,6 +131,8 @@ def _list_pages(
         ),
         "/refs/": ("references", {"list": plain.get("references", [])}),
         "/notes/": ("notes", {"list": plain.get("notes", [])}),
+        "/corrections/": ("errata", {"list": plain.get("errata", [])}),
+        # the name until 2026-12-23; its file keeps that address too
         "/dissent/": ("errata", {"list": plain.get("errata", [])}),
         "/techniques/": (
             "techniques",
@@ -136,8 +142,8 @@ def _list_pages(
             },
         ),
         # the list stood on /tools/ until 2026-12-22; its file keeps that address too
-        "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
-        "/tools/others/": ("efforts", {"list": plain.get("efforts", [])}),
+        "/tools/": ("efforts", {"list": tools}),
+        "/tools/others/": ("efforts", {"list": tools}),
         "/tables/": ("tables", {"list": plain.get("tables", [])}),
     }
 

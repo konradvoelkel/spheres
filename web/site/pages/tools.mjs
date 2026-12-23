@@ -1,13 +1,15 @@
-// /tools/: the atlas's own programs; /tools/others/: the computational tools of others.
+// /tools/: the atlas's own programs; /tools/speed/: what they cost and why cmot is fast (SPEC §13.50); /tools/others/: the
+// computational tools of others.
 import { esc, inline } from "../../lib/md.mjs";
 import { page, subnav } from "../frame.mjs";
 import { curves } from "../../lib/curves.mjs";
 import { LARGE, NOVIKOV_TIMING, TIMING } from "../ext.mjs";
-import { effortTable, TOOLS } from "../efforts.mjs";
+import { effortsChecked, effortTable, TOOL_GROUPS, TOOLS } from "../efforts.mjs";
 import { effortUrl } from "../links.mjs";
 
 const FORK = "https://github.com/konradvoelkel/sseq";
 const SSEQ = "https://github.com/SpectralSequences/sseq";
+const SPEED = "/tools/speed/";
 const NASSAU = '<a href="https://arxiv.org/abs/1910.04063">arXiv 1910.04063</a>';
 
 const column = (name) => TIMING.rows.map((r) => r[TIMING.columns.indexOf(name)]);
@@ -61,11 +63,11 @@ const REACH = [
 ];
 /** What the program costs, measured (Konrad, 2026-12-22): data/ext/cmot-timing.json. */
 const COST =
-  `<h3 id="cost">What it costs, up to stem ${stems[last]}</h3><p>The time until the classical stems from 1 to n are complete, on one ` +
+  `<h2 id="cost">What cmot costs, up to stem ${stems[last]}</h2><p>The time until the classical stems from 1 to n are complete, on one ` +
   `computer: a Ryzen 7 5700X with 8 cores and an RTX 4090. On all 16 threads of its cores, stem ${stems[MID]} takes ${time(T16[MID])} and stem ${stems[last]} takes ${time(T16[last])}, ` +
   `with ${gib(RAM[last])} of RAM (CPU) and ${gib(VRAM[last])} of RAM (GPU). The computation is the one over ℂ. There the classes reach higher filtrations, so ` +
   `at the end only the stems to ${Math.floor(degree[last] / 2)} are complete over ℂ.</p>` +
-  "<h4>Time and memory</h4>" +
+  "<h3>Time and memory</h3>" +
   '<p class="legend">Times in minutes, memory in gigabytes, on the same logarithmic scale. Memory is that of the run on 16 threads: ' +
   "RAM (CPU), dashed, is the program’s own data in main memory; RAM (GPU), dotted, is what it uses on the graphics card.</p>" +
   curves({
@@ -92,7 +94,8 @@ const COST =
   "slightly, and other programs ran on the machine during the run on 8 cores. The run on 16 threads is the one to go by: it has the more recent version and was not disturbed.</p>" +
   "<p><strong>How far would it get?</strong> At the end of that run the time doubled about every 11 degrees of stem + filtration. If that goes on, the same machine gets in</p><ul>" +
   REACH.map(([time, t]) => `<li><strong>${time}</strong> to stem + filtration about ${t}: stem ${classicalTo(t)}, over ℂ stem ${t / 2}</li>`).join("") +
-  "</ul><p>This is a rough extrapolation, and 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
+  "</ul><p>This is a rough extrapolation. The one run that went further, to 231, says little about it: by this rule it would take about three hours, and it took nine, " +
+  "but with pauses and with an older version that needed more than an hour up to 202. Also, 64 GB of RAM get in the way: from about 250 on the program has to read its stored results from the disk, which is slower, and from " +
   "about 290 on its working data no longer fit. The 24 GB of the graphics card last longer. Beyond 280 the program itself would need a change. The graphics card is busy only " +
   "about a third of the time.</p>" +
   `<details><summary>The numbers</summary><div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col" rowspan="2">Stem</th><th scope="col" rowspan="2">Stem + filtration</th>` +
@@ -116,14 +119,25 @@ const COST =
 /** The atlas's fork of sseq (Konrad, 2026-12-22); the method in general is on /ext/. */
 const OURS =
   '<h2 id="our-program">Our program: Ext over ℂ, split by weight, on a graphics card</h2>' +
-  `<p>The atlas has <a href="${FORK}">a fork</a> of <a href="${SSEQ}">sseq</a> with one more program, <code>cmot</code>. It ` +
+  `<p>The atlas has <a href="${FORK}">a fork</a> of <a href="${SSEQ}">sseq</a> with three more programs. The main one, <code>cmot</code>, ` +
   "computes a minimal resolution over the ℂ-motivic Steenrod algebra at the prime 2, and from it Ext as a module over 𝔽₂[τ], with the " +
   `products with h₀, h₁, h₂, … <a href="${LARGE.path}">The large table</a>, up to stem + filtration ${LARGE.tmax}, comes from it. ` +
+  `From its result <code>cmot_tables</code> writes <a href="${FORK}/blob/master/ext/CMOT-TABLES.md">tables of Ext</a> of the sphere and of the cofibre of τ, with products and ` +
+  "the maps between the two, and <code>cmot_products</code> computes single products and Massey products. " +
+  `<a href="${FORK}#using-cmot">Its README</a> says how to install and use them, also without a graphics card. ` +
   '<a href="/ext/#method">How Ext is computed</a> in general is explained on the Ext page.</p>' +
   `<p>On one computer (8 processor cores, an RTX 4090) it takes about ${Math.round(SHORT[3][1][degree.indexOf(132)])} seconds up to stem + filtration 132, the range of the machine ` +
-  `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}, and about nine hours up to 231, with some pauses. It stores its state, so a longer run goes on from a ` +
+  `table of Isaksen, Wang and Xu, about ${Math.round(T16[last] / 60)} minutes up to ${degree[last]}. The large table comes from an earlier run to 231, which took about nine hours, ` +
+  `with pauses and with an older, slower version. The program stores its state, so a longer run goes on from a ` +
   `shorter one. <a href="${LARGE.path}#sources">What was checked</a> is said with the table.</p>` +
-  `${COST}<h3 id="speedup">Why it is fast</h3><ol>` +
+  `<p><a href="${SPEED}">What it costs and why it is fast</a>: the measured times and memory for each stem, how far it would get, and the five steps ` +
+  "that save the time.</p>\n" +
+  '<h3 id="credits">Whose work it is</h3><p>The algorithm is Christian Nassau’s. The library is by Dexter Chua, Hood Chatham, Joey ' +
+  "Beauvais-Feisthauer and others, and the multiplication on the card is Beauvais-Feisthauer’s, from " +
+  `<a href="${SSEQ}/pull/271">a pull request</a> that was still open on 22 December 2026. The fork adds the split by weight, the corrections in τ on top of ` +
+  "it, and the batches that share their maps. It is not a part of sseq itself. The code was written with Claude, like most of the atlas.</p>\n";
+const SPEEDUP =
+  `<h2 id="speedup">Why cmot is fast</h2><ol>` +
   "<li><strong>Nassau’s algorithm: few kernels.</strong> The usual way needs the kernel of the whole matrix in each degree. " +
   `Nassau (${NASSAU}, §2) takes a finite sub-Hopf algebra B and sorts the basis of the resolution by <em>signatures</em>, one for each ` +
   "basis element of B. If Ext over B vanishes in the right degrees, a kernel is needed only for signature zero, a small part. For " +
@@ -142,11 +156,7 @@ const OURS =
   "<li><strong>The graphics card.</strong> Most of the time goes into products in the Steenrod algebra, millions of them independent of " +
   "each other. They go to the card in large batches, and each map is sent once per batch and not once per product. The linear " +
   "algebra stays on the processor, where several degrees are computed at once: a place needs only the one before " +
-  "it in the same filtration and the one below it in the same degree.</li></ol>" +
-  '<h3 id="credits">Whose work it is</h3><p>The algorithm is Christian Nassau’s. The library is by Dexter Chua, Hood Chatham, Joey ' +
-  "Beauvais-Feisthauer and others, and the multiplication on the card is Beauvais-Feisthauer’s, from " +
-  `<a href="${SSEQ}/pull/271">a pull request</a> that was still open on 22 December 2026. The fork adds the split by weight, the corrections in τ on top of ` +
-  "it, and the batches that share their maps. It is not a part of sseq itself. The code was written with Claude, like most of the atlas.</p>\n";
+  "it in the same filtration and the one below it in the same degree.</li></ol>\n";
 
 const ALGNOV = "https://github.com/konradvoelkel/algnov";
 const arxiv = (id, text = `arXiv ${id}`) => `<a href="https://arxiv.org/abs/${id}">${text}</a>`;
@@ -157,7 +167,7 @@ const [novStems, novRuns, novTime, novRam] = ["stem", "runs", "seconds_16_thread
 const novLast = novStems.length - 1;
 const novGib = (mib) => (mib < 1000 ? `${mib} MB` : gib(mib));
 const NOVIKOV_COST =
-  '<h3 id="novikov-cost">Time and memory</h3>' +
+  '<h2 id="novikov-cost">What algnov costs</h2>' +
   `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM. ` +
   "These are measurements of version <code>2a1295f</code> for s ≤ 40 and the differentials d<sub>r</sub> with r ≤ 14. Each point is a run of its own, from the start to " +
   "that stem: up to stem 100 the median of five runs, from stem 110 on a single run. The program does not use the graphics card at all; whether porting it to one would pay " +
@@ -198,10 +208,13 @@ const NOVIKOV =
   `(${arxiv("1809.09290")}) it is also the ℂ-motivic Adams spectral sequence of the cofibre of τ. Its differentials say much about those of the ` +
   "sphere, and Isaksen, Wang and Xu computed the stable stems to dimension 90 with their help.</p>" +
   `<p><a href="${ALGNOV}/tree/main/data">Its table</a> goes to stem 150, for Adams–Novikov filtration s ≤ 40, with all differentials ` +
-  "d₂ to d₁₄; the longest it found is a d₁₂. It has the numbers of classes and differentials in each degree, no names and no products.</p>" +
+  "d₂ to d₁₄; the longest it found is a d₁₂. The table has the numbers of classes and differentials in each degree. " +
+  "On request the program also writes the classes with names, their products with h₀, h₁, h₂, …, and each differential with its source and target; " +
+  `<a href="${ALGNOV}#names-products-and-differentials-between-named-classes">its README</a> says how.</p>` +
   '<p><a href="/ext/large/#bounds">The bounds for the stems 91 to 152</a> use the table, and many of them from stem 110 on rest on its differentials alone. ' +
   "No group in the atlas rests on it.</p>" +
-  NOVIKOV_COST +
+  `<p>On all 16 threads of a Ryzen 7 5700X, without a GPU, stem ${novStems[novLast]} takes ${time(novTime[novLast])} and ${novGib(novRam[novLast])} of RAM ` +
+  `(<a href="${SPEED}#novikov-cost">time and memory for each stem</a>).</p>` +
   '<h3 id="novikov-idea">How it works</h3><ol>' +
   "<li><strong>A small resolution first.</strong> Modulo the ideal I = (2, v₁, v₂, …), BP<sub>*</sub>BP becomes the dual Steenrod algebra " +
   "with degrees doubled. Over it a minimal resolution to stem 150 has only 1,052 generators.</li>" +
@@ -224,6 +237,8 @@ const NOVIKOV =
   `Christian Nassau proposed for the ℂ-motivic Steenrod algebra (${NASSAU}, §7). The code was written with Claude, without copying from either; ` +
   `<a href="${ALGNOV}#where-the-ideas-come-from">its README</a> says in detail where each idea comes from.</p>` + "\n";
 
+// Anchors that stood on /tools/ until 2026-12-23 (assets/download.js); the README of cmot links /tools/#speedup.
+const MOVED = ["speedup", "cost", "novikov-cost"].map((x) => [x, SPEED]);
 const SUB = subnav("Sections of this page", [
   [
     "Tools",
@@ -247,7 +262,30 @@ page("/tools/", {
     "atlas proves, is said in plain words.</p>\n" +
     // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
     `${OURS}${NOVIKOV}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
-    `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>`,
+    `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>` +
+    `<template id="moved" data-moved="${esc(JSON.stringify(MOVED))}"></template>`,
+});
+
+page(SPEED, {
+  title: "What our programs cost, and why cmot is fast",
+  description:
+    "Measured time and memory of cmot (Ext over ℂ) and algnov (algebraic Novikov) against the stem, how far cmot would get, and " +
+    "why it is fast.",
+  sub: subnav("Sections of this page", [
+    [
+      "Page",
+      [
+        ["#cost", "Cost of cmot", "time and memory"],
+        ["#speedup", "Why it is fast", "five steps"],
+        ["#novikov-cost", "Cost of algnov", "time and memory"],
+      ],
+    ],
+  ]),
+  body:
+    '<h1>What our programs cost, and why cmot is fast</h1><p class="lede">' +
+    `On one computer <code>cmot</code> computes Ext over ℂ up to stem + filtration ${degree[last]} in ${time(T16[last])}, and <code>algnov</code> the algebraic Novikov ` +
+    `spectral sequence up to stem ${novStems[novLast]} in ${time(novTime[novLast])}. What they compute and how to get them is on <a href="/tools/">Our tools</a>.</p>\n` +
+    `${COST}\n${SPEEDUP}${NOVIKOV_COST}`,
 });
 
 page("/tools/others/", {
@@ -258,7 +296,10 @@ page("/tools/others/", {
   body:
     '<h1>Other computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: ' +
     "minimal resolutions and Ext groups, Adams differentials, effective homology.</p>\n" +
-    "<p>What these programs reached, where to find them, and which items of the atlas rest on them. A value computed by a program enters the atlas " +
-    'only through the publication that reports it. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
-    `${effortTable(TOOLS, true)}`,
+    "<p>What these programs reached, where to find them, and which items of the atlas they bear on, ordered by task; a program that does several " +
+    "things stands under its main one. No group in the atlas rests on a computation " +
+    'that is not published. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
+    `<ul>${TOOL_GROUPS.map((g) => `<li><a href="#${g.id}">${esc(g.title)}</a> (${g.tools.length})</li>`).join("")}</ul>\n` +
+    TOOL_GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2>\n${effortTable(g.tools, true, false)}\n`).join("") +
+    effortsChecked(TOOLS),
 });

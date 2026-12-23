@@ -132,6 +132,9 @@ writeFileSync(
     `\`verification.level\` the\n` +
     "> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code Apache 2.0.\n" +
     "\n" +
+    "In the cells files, a value under `shown` is the group itself only where `whole_group` is true; elsewhere it is a\n" +
+    "localization of the group (a 0 may hold only rationally), has an unknown part, or needs more hypotheses.\n" +
+    "\n" +
     "Read the JSON files below instead of the HTML pages. The pages of atlases, tables and items with a data file " +
     "link it in\n" +
     `their head (\`<link rel="alternate" type="application/json">\`); the stem and sphere pages do not: their values ` +
@@ -168,17 +171,20 @@ writeFileSync(
         `${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_IDX[0]} to ${STEM_IDX.at(-1)}, the stem pi_k^s with value, ` +
         `status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n`
       : "") +
-    `- [Open problems](${ORIGIN}/open/): the problems of the field, each marked open, partly settled, proved or ` +
-    "refuted, with the dated steps and sources; conjectures; the groups not determined, with what is known\n" +
+    `- [Open problems](${ORIGIN}/open/): the problems of the field that are open or partly settled, what is left of each, ` +
+    "with the dated steps and sources; conjectures\n" +
+    `- [Groups not determined](${ORIGIN}/open/groups/): what is known about each group the literature does not determine, by theory\n` +
+    `- [Solved problems](${ORIGIN}/open/solved/): the settled problems, proved or refuted, with the dated steps\n` +
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
     `- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved\n` +
-    `- [References](${ORIGIN}/refs/)\n` +
+    `- [References](${ORIGIN}/refs/): one line per work, each with a page of its own, ${ORIGIN}/refs/<id>/: what we use from it, ` +
+    "what of it was read, what cites it\n" +
     "\n" +
     "## Optional\n" +
     "\n" +
-    `- [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature\n` +
+    `- [Corrections](${ORIGIN}/corrections/): errors and disagreements in the literature\n` +
     `- [Contribute](${ORIGIN}/contribute/)` +
     (REPO
       ? `\n- [Repository](${REPO}): the data (data/atlas.yaml, CC BY 4.0), the generator and the Lean statements ` +

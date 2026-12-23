@@ -1,6 +1,8 @@
 /* UX review 2026-12-04 ------------------------------------------------------------------------------------------ */
 /* Grid: row and column numbers stay in view while the grid scrolls (it scrolls inside its box on small screens). */
 .gridwrap {
+  /* its rulers stay below what opens over the grid: the column numbers lay across the sphere picker */
+  isolation: isolate;
   overflow: auto;
   max-height: 85vh;
 }
@@ -109,13 +111,10 @@ table.grid thead th:first-child {
   font-weight: 800;
 }
 .map-tools {
-  position: absolute;
-  right: 0.4rem;
-  bottom: 0.4rem;
-  z-index: 6;
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
-  cursor: default;
+  margin: 0.4rem 0 0;
 }
 .map-tools button {
   min-width: 2rem;
@@ -128,7 +127,6 @@ table.grid thead th:first-child {
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
 }
 .map-tools button:hover {
   background: var(--brand-ground);
@@ -147,26 +145,64 @@ table.grid thead th:first-child {
 .gridwrap.map.far .cell::before {
   visibility: hidden;
 }
-.gridwrap.map.far .cell[data-status="proved"] {
+.gridwrap.map.far .cell[data-status="proved"],
+.map-key .cell[data-status="proved"] {
   background: color-mix(in oklab, var(--proved) 45%, transparent);
 }
-.gridwrap.map.far .cell[data-status="announced"] {
+.gridwrap.map.far .cell[data-status="announced"],
+.map-key .cell[data-status="announced"] {
   background: color-mix(in oklab, var(--announced) 45%, transparent);
 }
-.gridwrap.map.far .cell[data-status="conditional"] {
+.gridwrap.map.far .cell[data-status="conditional"],
+.map-key .cell[data-status="conditional"] {
   background: color-mix(in oklab, var(--conditional) 45%, transparent);
 }
-.gridwrap.map.far .cell[data-status="conjecture"] {
+.gridwrap.map.far .cell[data-status="conjecture"],
+.map-key .cell[data-status="conjecture"] {
   background: color-mix(in oklab, var(--conjecture) 40%, transparent);
 }
-.gridwrap.map.far .cell[data-status="open_unknown"] {
+.gridwrap.map.far .cell[data-status="open_unknown"],
+.map-key .cell[data-status="open_unknown"] {
   background: color-mix(in oklab, var(--open) 40%, transparent);
 }
-.gridwrap.map.far .cell[data-origin="rule_vanishing"] {
+.gridwrap.map.far .cell[data-origin="rule_vanishing"],
+.map-key .cell[data-origin="rule_vanishing"] {
   background: color-mix(in oklab, var(--muted) 18%, transparent);
 }
-.gridwrap.map.far .cell.lean:not(.hl) {
+/* Only a part of the group is known (one prime, or a summand is missing): stripes, not the colour of a whole group. */
+.gridwrap.map.far .cell.partial,
+.gridwrap.map.far .cell.gap,
+.map-key .cell.partial {
+  --part: color-mix(in oklab, var(--proved) 45%, transparent);
+  background: linear-gradient(135deg, var(--part) 25%, transparent 25% 50%, var(--part) 50% 75%, transparent 75%);
+  background-size: calc(8px / var(--z, 1)) calc(8px / var(--z, 1));
+}
+.gridwrap.map.far .cell.lean:not(.hl),
+.map-key .cell.lean:not(.hl) {
   background: var(--brand);
+}
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.4rem 0 0;
+}
+.map-key[hidden] {
+  display: none;
+}
+.map-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.map-key .cell {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.8rem;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  cursor: default;
 }
 .gridwrap.map.far .cell.dim,
 .gridwrap.map.far .cell.filtered {

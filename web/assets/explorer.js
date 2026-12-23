@@ -158,6 +158,7 @@ class Explorer {
   // ---------- the selection and the drawer ----------
   select(c, open) {
     this.sel = c;
+    this.sayNoCell(null);
     this.setHash(this.selHash(open));
     this.render();
     this.retarget();
@@ -178,6 +179,7 @@ class Explorer {
   openFromHash() {
     const m = location.hash.match(/^#(cell|sel)=((?:inf|[-0-9._])+)(?:&from=([a-z0-9_]+):((?:inf|[-0-9._])+))?$/);
     const c = m && this.D.cells.find((x) => x.id === m[2]);
+    this.sayNoCell(c ? null : location.hash);
     if (!c) return;
     this.from = m[3] ? { atlas: m[3], id: m[4] } : null;
     if (m[1] === "cell") {
@@ -190,6 +192,25 @@ class Explorer {
     }
     // bring the outlined cell into view on the map
     this.map.show(this.table.querySelector("td.selected"), false);
+  }
+
+  /** An address that names no cell of this table (a mistyped or outdated link) says so above the grid. */
+  sayNoCell(hash) {
+    this.noCell?.remove();
+    this.noCell = null;
+    const id = /^#(?:cell|sel)=([^&]*)/.exec(hash || "")?.[1];
+    if (id === undefined) return;
+    const { D, st } = this;
+    const { x, y } = D.ranges[st.axes];
+    const [xLabel, yLabel] = D.modeLabels[st.axes];
+    const columns = `${xLabel} from ${x[0]} to ${x[1]}`;
+    const rows = yLabel ? ` and ${yLabel} from ${rowName(y[0], D.rowNames)} to ${rowName(y[1], D.rowNames)}` : "";
+    this.noCell = el(
+      "p",
+      { className: "no-cell", role: "status" },
+      `There is no cell “${id.slice(0, 40)}” in this table. It covers ${columns}${rows}.`,
+    );
+    this.table.closest(".gridwrap").before(this.noCell);
   }
 
   /** A click on a cell: where the reader came from no longer counts. */
@@ -358,5 +379,4 @@ class Explorer {
       a.href = `${this.drawer.hidden ? url.replace("#cell=", "#sel=") : url}&from=${this.D.atlas}:${this.sel.id}`;
     }
   }
-
 }

@@ -9,7 +9,7 @@
 //   text, links, badges, sources      words, addresses, marks and citations, used everywhere
 //   output                            the pages and files collected for writing
 //   console, explorer, templates      the grid, its button rows and the cell drawer
-//   notes, problems, errata, efforts  what is attached to cells and items
+//   essays, notes, problems, errata, efforts  what is attached to cells and items
 //   frame, jsonld, citation           what every page has around its content
 //   progress                          how far each atlas is, drawn as SVG
 //   pages/*                           one module per kind of page; importing it adds its pages
@@ -31,7 +31,8 @@ import "./site/pages/tools.mjs";
 import "./site/pages/techniques.mjs";
 import "./site/pages/tables.mjs";
 import "./site/pages/notes.mjs";
-import "./site/pages/dissent.mjs";
+import "./site/pages/essays.mjs";
+import "./site/pages/corrections.mjs";
 import "./site/pages/refs.mjs";
 import "./site/pages/contribute.mjs";
 import "./site/pages/progress.mjs";

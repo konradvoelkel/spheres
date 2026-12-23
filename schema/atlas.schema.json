@@ -814,6 +814,31 @@
               "$ref": "#/$defs/verification"
             }
           }
+        },
+        "example": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "citations",
+            "verification"
+          ],
+          "description": "A small worked example of the technique, written from the cited sources like the summary. At most 120 words (E046).",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/citation"
+              }
+            },
+            "verification": {
+              "$ref": "#/$defs/verification"
+            }
+          }
         }
       }
     },
@@ -1128,9 +1153,21 @@
           "type": "string",
           "pattern": "^https://\\S+$"
         },
+        "contains": {
+          "type": "string",
+          "description": "What the work contains that the atlas uses: statements with their numbers (SPEC 13.49). Markdown with $...$ math."
+        },
+        "notation": {
+          "type": "string",
+          "description": "How the work's notation and conventions translate to the atlas's (SPEC 13.49). Markdown with $...$ math."
+        },
+        "read": {
+          "type": "string",
+          "description": "What was read here: version and pages; or that it was not read (SPEC 13.49). Nothing about whose copy it was or how the file was opened: that belongs in docs/VERIFICATION.md."
+        },
         "note": {
           "type": "string",
-          "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+          "description": "A remark that fits none of `contains`, `notation`, `read`. Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
         },
         "proofs_unchecked": {
           "const": true,
@@ -2385,6 +2422,16 @@
         "statement": {
           "type": "string"
         },
+        "asked": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Who asked, and the year, as in the table on /open/ (`Minami, 1995`); absent where no one paper asks it."
+        },
+        "remaining": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "What is left, in one phrase, for a problem that is open or partly settled; it says no more than the statement."
+        },
         "history": {
           "type": "array",
           "minItems": 1,
@@ -2488,7 +2535,7 @@
         "verification",
         "added"
       ],
-      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it (E048).",
+      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a gap (a step of a proof that fails; the statement stands or was not examined again), superseded (a computed value that later work corrected), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it and on whose word (E048).",
       "properties": {
         "id": {
           "type": "string",
@@ -2499,6 +2546,8 @@
           "enum": [
             "misprint",
             "error",
+            "gap",
+            "superseded",
             "disagreement",
             "citation",
             "unclear"
@@ -2510,6 +2559,36 @@
         "statement": {
           "type": "string",
           "description": "What is wrong or in dispute; Markdown with $...$ math."
+        },
+        "correction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "place",
+            "printed",
+            "correct"
+          ],
+          "description": "The line of the table on /corrections/: what to change in one's copy of the paper. Absent where there is no such pair (a gap in a proof, a question). Markdown with $...$ math, short.",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+              "description": "The paper to correct, one of `sources`."
+            },
+            "place": {
+              "type": "string",
+              "minLength": 1
+            },
+            "printed": {
+              "type": "string",
+              "minLength": 1
+            },
+            "correct": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         },
         "sources": {
           "type": "array",
@@ -2581,6 +2660,15 @@
                 "resolved"
               ],
               "description": "resolved: it is settled who is right."
+            },
+            "basis": {
+              "enum": [
+                "authors",
+                "other",
+                "source",
+                "atlas"
+              ],
+              "description": "On whose word a resolved erratum rests: a later text by the authors or some of them; another source; the paper itself (another line of it contradicts the slip); the atlas's own argument, which no source read states."
             },
             "text": {
               "type": "string"
@@ -2878,6 +2966,16 @@
         "item": {
           "type": "string",
           "pattern": "^[a-z0-9_]+$"
+        },
+        "statement": {
+          "description": "The key of the one Lean statement to prove: the item's id, or for a table `table.cell`. Without it the target needs mathlib only and has no statement here.",
+          "type": "string",
+          "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)?$"
+        },
+        "missing": {
+          "description": "What is not proved yet anywhere the atlas could take it from.",
+          "type": "string",
+          "minLength": 1
         },
         "why": {
           "type": "string",

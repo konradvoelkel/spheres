@@ -39,6 +39,7 @@ def test_a_file_per_page_with_data(tmp_path: Path) -> None:
         "maps.json",
         "open.json",
         "notes.json",
+        "corrections.json",
         "dissent.json",
         "techniques.json",
         "tools.json",
@@ -84,6 +85,20 @@ def test_a_file_per_page_with_data(tmp_path: Path) -> None:
     assert [r["id"] for r in refs["list"]] == [
         r["id"] for r in plain["references"]
     ]
+
+
+def test_the_tools_files_list_only_tools() -> None:
+    """The formalizations are on /lean/; until 2026-12-23 they were in the two files of /tools/ too."""
+    from export_pages import _list_pages
+
+    tool = {"id": "t", "kind": "tool"}
+    plain = {
+        "vocabularies": {},
+        "efforts": [{"id": "f", "kind": "formalization"}, tool],
+    }
+    lists = _list_pages({}, plain)
+    for path in ("/tools/", "/tools/others/"):
+        assert lists[path] == ("efforts", {"list": [tool]})
 
 
 def test_cited_and_rests_on() -> None:

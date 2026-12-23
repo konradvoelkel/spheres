@@ -55,16 +55,25 @@ const textVars = {
   lean_statements: LS.statements,
   lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
-  // over the same collections as counts.by_verification (map rules included)
-  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter(
-    (it) => it.verification?.level === "citation_checked" && byModel(it.verification),
-  ).length,
+  // over the same collections as counts.by_verification (map rules and exact sequences included)
+  checked_by_claude: [
+    ...B.entries,
+    ...B.families,
+    ...B.rules,
+    ...B.tables,
+    ...B.map_rules,
+    ...B.sequences,
+  ].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
   // the top rung: items whose Lean statements are all proved (leanProved)
   lean_proved: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => leanProved(it.id))
     .length,
 };
 textVars.lean_graph = { html: leanGraph() };
-textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
+textVars.who_checked =
+  textVars.checked_by_claude === textVars.checked
+    ? `all ${textVars.checked} citation checks were made by Claude reading the cited page`
+    : `${textVars.checked_by_claude} of the ${textVars.checked} citation checks were made by Claude reading the cited page and ` +
+      `${textVars.checked - textVars.checked_by_claude} by a person`;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
 // /conventions/, "Bases" (UX review 2026-12-07): every base from the data, the atlases that show it (opened over it), the
 // bases it lies below (`specializes`: their entries reach it, as far as their hypotheses allow) and its description.
@@ -143,12 +152,13 @@ textVars.data_example = {
 
 url = "${ORIGIN}/data/classical-unstable-cells.json"
 cells = json.load(urllib.request.urlopen(url))["cells"]
-# pi_{n+k}(S^n) for k = 3, as the site shows it on the integral base
+# pi_{n+k}(S^n) for k = 3, as the site shows it on the integral base; without the test of
+# whole_group some values are only a part of the group (its 3-primary part, its rank)
 for c in cells:
     if c["coords"]["k"] == 3:
         v = c["shown"]["sections"].get("integral")
-        if v:
-            print(c["group"], v["plain"], v["status"], c["url"])`)}</code></pre>`,
+        if v and v["whole_group"] and v["status"] == "proved":
+            print(c["group"], v["plain"], c["url"])`)}</code></pre>`,
 };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of

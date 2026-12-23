@@ -119,3 +119,27 @@
 .concept-map-svg a:focus .cm-lab {
   text-decoration: underline;
 }
+/* "Why this group" on the page of a stem, and the essays: lists of whole sentences need air. */
+.why {
+  max-width: 48rem;
+}
+.why li {
+  margin: 0.35rem 0;
+}
+/* The image of J prime by prime, on /notes/image-of-j/; on a phone it scrolls in its own box. */
+.j-ruler {
+  margin: 1.5rem 0;
+}
+.j-ruler svg {
+  max-width: none;
+  color: var(--ink);
+  font-size: 11px;
+}
+.j-ruler text,
+.j-ruler circle {
+  fill: currentcolor;
+}
+.j-ruler line {
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}

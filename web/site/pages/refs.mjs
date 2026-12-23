@@ -1,12 +1,16 @@
-// /refs/: the literature, and the works not yet seen.
+// /refs/: the literature, one line per work, and the works not yet seen; /refs/<id>/: a work (SPEC §13.50). Citations all over the
+// site link the line (/refs/#ref-<id>), where the work and its link are; the line links the page.
 import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
 import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
-import { itemLink, itemUrl, problemUrl } from "../links.mjs";
+import { refBibtex } from "../citation.mjs";
+import { atlasTag, itemLink, itemUrl, kindOf, noteUrl, problemUrl, refUrl, shortRef } from "../links.mjs";
+import { erratumUrl } from "../errata.mjs";
 import { refAlpha, refLinks, UNSEEN } from "../sources.mjs";
-import { breadcrumbs } from "../jsonld.mjs";
-import { fmtN } from "../text.mjs";
-import { foldAll, foldRow, page } from "../frame.mjs";
+import { breadcrumbs, pageGraph } from "../jsonld.mjs";
+import { descText, fmtN, metaText } from "../text.mjs";
+import { page } from "../frame.mjs";
+import { writeLater } from "../output.mjs";
 import { workLd } from "../item-search.mjs";
 
 const citedBy = {};
@@ -28,12 +32,15 @@ for (const e of ERRATA)
 
 export const refUses = (r) => (citedBy[r.id] || new Set()).size;
 const refsNewest = [...B.references].sort((a, b) => b.year - a.year || refAlpha(a).localeCompare(refAlpha(b)));
-// Works cited only at second hand because nobody here has a copy (`not_seen`): a call for help below the list.
+// Works of which nobody here has a copy (`not_seen`), cited at second hand or not at all: a call for help above the list.
 const refWhere = (r) =>
   `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
 const refCite = (r) =>
   `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${refWhere(r)}, ${r.year}.`;
 
+const refShortLink = (r) => `<a href="#unseen-${esc(r.id)}">${esc(shortRef(r))}</a>`;
+const unseenCited = UNSEEN.filter((r) => refUses(r));
+const unseenUncited = UNSEEN.filter((r) => !refUses(r));
 const unseenSection = !UNSEEN.length
   ? ""
   : // The poster is a joke with a real request behind it (Konrad, 2026-12-07). The section, poster first, is the anchor,
@@ -42,8 +49,16 @@ const unseenSection = !UNSEEN.length
     '<p class="wanted-sub">Dead or alive, preferably as a PDF</p>' +
     '<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>' +
     `<h2>Sources not yet seen (${UNSEEN.length})</h2>` +
-    '<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not ' +
-    "found a copy. " +
+    `<p class="lede">We have found no copy of these ${UNSEEN.length} works. ` +
+    (unseenCited.length
+      ? `${unseenCited.map(refShortLink).join(", ")}: the atlas cites ${unseenCited.length === 1 ? "it" : "them"} at ` +
+        "second hand, as other sources quote them. "
+      : "") +
+    (unseenUncited.length
+      ? `${unseenUncited.map(refShortLink).join(", ")}: nothing in the atlas cites ` +
+        `${unseenUncited.length === 1 ? "it" : "them"}; we want to see the proofs behind results it takes from ` +
+        "elsewhere. "
+      : "") +
     "If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited " +
     "statement at its page, " +
     "please " +
@@ -63,36 +78,122 @@ const unseenSection = !UNSEEN.length
     "</ol></section>";
 /** The page of what cites a reference: a note (note:<id>), a problem or an item. */
 const citingUrl = (id) =>
-  id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
+  id.startsWith("note:") ? noteUrl(id.slice(5)) : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
 
-/** A reference's line in the list, which opens to where it is found and what cites it. */
+const citing = (r) => [...(citedBy[r.id] || [])].sort().filter(citingUrl);
+const UNCHECKED = '<span class="badge">recent preprint, proofs not checked here</span>';
+
+/** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.49). */
+const refNotes = (r) =>
+  [
+    ["Contains", r.contains],
+    ["Notation", r.notation],
+    [r.read?.startsWith("Not read") ? "" : "Read", r.read?.replace(/^Read:? /, "")],
+    ["Note", r.note],
+  ]
+    .filter(([, text]) => text)
+    .map(([label, text]) => `<p>${label ? `<strong>${label}:</strong> ` : ""}${inline(text, r.id)}</p>`)
+    .join("");
+/** A reference's line in the list: the work, where to find it, and how many items cite it; the rest is on the work's page. */
 function refLine(r) {
-  const by = [...(citedBy[r.id] || [])].sort().filter(citingUrl);
-  const errata = [...(errataOf[r.id] || [])].sort();
-  const where = refWhere(r).replace(/^,? /, "");
-  const unseen =
-    ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">` +
-    "not yet seen</a>";
-  const citing = by.map((id) => itemLink(id.replace(/^note:/, "")));
-  const dissent = errata.map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`);
-  const row = foldRow({
-    id: `ref-${r.id}`,
-    h: "span",
-    title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
-    tags:
-      (r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : "") +
-      (r.proofs_unchecked ? '<span class="badge">recent preprint, proofs not checked here</span> ' : "") +
-      (by.length ? `cited by ${by.length}` : ""),
-    body:
-      `<p>${where ? `${where}. ` : ""}${refLinks(r)}` +
-      (r.not_seen ? unseen : "") +
-      (r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
-      (by.length ? `<br>Cited by ${by.length}: ${citing.join(", ")}` : "") +
-      (errata.length ? `<br>Dissent here: ${errata.length}: ${dissent.join(", ")}` : "") +
-      "</p>",
-  });
-  return `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">${row}</li>`;
+  const by = citing(r).length;
+  const links = refLinks(r);
+  const marks =
+    (r.not_seen
+      ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand">not yet seen</a>`
+      : "") + (r.proofs_unchecked ? ` ${UNCHECKED}` : "");
+  return (
+    `<li id="ref-${esc(r.id)}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` +
+    `<strong>${esc(r.authors.join(", "))}</strong>, <a href="${refUrl(r.id)}"><em>${inline(r.title, r.id)}</em></a>` +
+    `${refWhere(r)}, ${r.year}.${links ? ` ${links}` : ""}${marks}` +
+    `${by ? ` <span class="legend">cited by ${by}</span>` : ""}</li>`
+  );
 }
+
+/** A title for the tab and for search: who, when and what, at most 70 characters where the title's first clause allows it
+ *  and names no second work (Oda's two papers of 1977 differ in their last clause). */
+const refWho = (r) => (r.authors.length > 3 ? `${r.authors[0].split(" ").at(-1)} et al. ${r.year}` : shortRef(r));
+const fullTitle = (r) => `${refWho(r)}: ${descText(metaText(r.title))}`;
+function refPageTitle(r) {
+  const whole = fullTitle(r);
+  const first = `${refWho(r)}: ${descText(metaText(r.title)).split(/[:;] /)[0]}`;
+  const alone = B.references.filter((x) => fullTitle(x).startsWith(first)).length === 1;
+  return whole.length > 70 && first.length >= 40 && alone ? first : whole;
+}
+// A page that only repeats the line of the list, with few words of ours on the work and few results that cite it, would be a
+// thin page in a search index: it is `noindex, follow`, and /refs/ stands for it.
+const THIN_WORDS = 40;
+const THIN_CITING = 5;
+const isThin = (r) =>
+  [r.contains, r.notation, r.read, r.note].filter(Boolean).join(" ").split(/\s+/).length < THIN_WORDS &&
+  citing(r).length < THIN_CITING;
+
+/** The page of a work: what it contains, what of it was read, what cites it, what is wrong in it or settled by it. */
+function refPage(r) {
+  const by = citing(r);
+  const errata = [...(errataOf[r.id] || [])].sort();
+  const path = refUrl(r.id);
+  const title = refPageTitle(r);
+  const links = refLinks(r);
+  const n = by.length;
+  const venue = [r.venue, r.volume].filter(Boolean).join(" ");
+  const description =
+    `${shortRef(r)}${venue && shortRef(r).length + venue.length < 60 ? ` (${venue})` : ""}: what we use from ` +
+    `this work, how much of it we read, and ${n ? `the ${n === 1 ? "one result" : `${n} results`} that cite${n === 1 ? "s" : ""} it` : "where to find it"}.`;
+  const graph = pageGraph({
+    path,
+    title,
+    description,
+    about: { "@id": workLd(r)["@id"] },
+    trail: [
+      ["References", "/refs/"],
+      [shortRef(r), null],
+    ],
+  });
+  page(path, {
+    title,
+    description,
+    noindex: isThin(r) ? "follow" : false,
+    ld: { "@graph": [...graph["@graph"], workLd(r)] },
+    body:
+      `<h1>${inline(r.title, r.id)}</h1><p class="lede">${esc(r.authors.join(", "))}${refWhere(r)}, ${r.year}.` +
+      `${links ? ` ${links}` : ""}</p>` +
+      (r.not_seen
+        ? `<p><a class="badge unverified" href="/refs/#unseen-${esc(r.id)}">not yet seen</a> We have found no copy of this work.</p>`
+        : "") +
+      (r.proofs_unchecked ? `<p>${UNCHECKED}</p>` : "") +
+      refNotes(r) +
+      (n
+        ? `<h2 id="cited-by">Cited by ${n}</h2><ul>` +
+          by
+            .map((id) => {
+              const [, it] = kindOf(id);
+              const kind = id.startsWith("note:") ? "note" : PROBLEMS_BY_ID[id] ? "problem" : "";
+              const where = it?.atlas ? atlasTag(it.atlas) : kind;
+              return `<li>${itemLink(id.replace(/^note:/, ""))}${where ? ` <span class="legend">${where}</span>` : ""}</li>`;
+            })
+            .join("") +
+          "</ul>"
+        : "") +
+      (errata.length
+        ? `<h2 id="corrections">Corrections</h2><ul>` +
+          errata
+            .map((id) => `<li><a href="${erratumUrl(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a></li>`)
+            .join("") +
+          "</ul>"
+        : "") +
+      `<p class="legend"><a href="/refs/#ref-${esc(r.id)}">All references</a></p>`,
+  });
+}
+
+// every work in one file, sorted by key
+writeLater.push([
+  "data/spheres.bib",
+  [...B.references]
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map((r) => refBibtex(r))
+    .join("\n\n") + "\n",
+]);
 
 page("/refs/", {
   title: "References",
@@ -110,18 +211,23 @@ page("/refs/", {
   body:
     "<h1>References</h1>" +
     // how much literature stands behind the list (scripts/literature_numbers.py)
-    `<p class="lede">The atlases cite ${fmtN(B.references.length)} works. In collecting them, Claude went through ` +
+    `<p class="lede">This list has ${fmtN(B.references.length)} works: those the atlases cite, and a few more that were read or are ` +
+    `wanted. In collecting them, Claude went through ` +
     `${fmtN(LIT_NUMBERS.considered)} research papers, sorted them by title and abstract and read ` +
-    `${fmtN(LIT_NUMBERS.read)} of them in full (counts as of ${esc(LIT_NUMBERS.as_of)}).</p>` +
+    `${fmtN(LIT_NUMBERS.read)} of them, most only in part (counts as of ${esc(LIT_NUMBERS.as_of)}). This first ` +
+    "reading looked only for statements, not for proofs. The page of each work, linked from its title, says what was read.</p>" +
+    '<p><a class="dl" href="/data/spheres.bib" download="spheres.bib" type="application/x-bibtex">Download all as ' +
+    "BibTeX</a></p>" +
     unseenSection +
-    `<h2>The works cited (${fmtN(B.references.length)})</h2>` +
+    `<h2>The works (${fmtN(B.references.length)})</h2>` +
     // in the page from the start, so that nothing moves when lists.js runs (SEO audit 2026-12-16: /refs/ shifted on
     // load); without JavaScript, nojs.css hides it
     '<p class="filter" id="ref-sort" data-js>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ' +
     "first</button> " +
     '<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ' +
     'data-sort="uses" aria-pressed="false">most cited</button></p>' +
-    `${foldAll}<ol id="reflist">` +
+    '<ol id="reflist">' +
     refsNewest.map(refLine).join("") +
     "</ol>",
 });
+for (const r of B.references) refPage(r);

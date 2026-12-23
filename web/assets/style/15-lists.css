@@ -1,4 +1,4 @@
-/* The subnavigation of /open/, /lean/, /notes/ and /dissent/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
+/* The subnavigation of /open/, /lean/, /notes/ and /corrections/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
    plain links to the page's sections, below the main menu. Only a row of sister pages (GROUPS in web/site/frame.mjs) marks the current one. */
 nav.lcars.subnav {
   margin: 0.2rem 0 0.8rem;
@@ -110,6 +110,17 @@ nav.lcars.subnav .lc:active span + span {
     color: inherit;
   }
 }
+/* Items of a long list, each a line that links the item's page (/notes/, /maps/; SPEC §13.50). */
+.item-lines {
+  list-style: none;
+  padding: 0;
+  max-width: 54rem;
+}
+.item-lines > li {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.2rem;
+  scroll-margin-top: 4.5rem;
+}
 /* Items of a long list, each a line that opens (web/site/frame.mjs foldRow). */
 details.row {
   border-bottom: 1px solid var(--line);
@@ -167,9 +178,53 @@ details.row > .in h5 {
   margin: 0.6rem 0 0.2rem;
   font-size: 0.95rem;
 }
+/* The atlas's own corrections on /corrections/: the table stands beside the sections, so its columns ask for less. */
+@media (min-width: 48.01rem) {
+  .own-corr .tablewrap {
+    --cw-unit: 0.72rem;
+  }
+}
+/* The tables of /corrections/: no column is squeezed by a long formula beside it. */
+@media (min-width: 48.01rem) {
+  .corr-papers :is(td, th):nth-child(-n + 3) {
+    min-width: 11rem;
+  }
+}
+/* A phone: the four cells of a line under one another, so that "should be" is never off the screen. */
+@media (max-width: 48rem) {
+  .corr-papers table {
+    min-width: 0;
+  }
+  .corr-papers thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .corr-papers :is(tbody, tr, td) {
+    display: block;
+  }
+  .corr-papers td {
+    border: 0;
+    padding: 0.1rem 0.2rem;
+  }
+  .corr-papers tr {
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 0;
+  }
+  .corr-papers td[data-l]::before {
+    content: attr(data-l) ": ";
+    color: var(--muted);
+  }
+}
+.corr-papers tr:target,
+.corr-entries tr:target {
+  background: var(--brand-ground);
+}
 #reflist {
   list-style: none;
   padding: 0;
+}
+#reflist > li {
+  margin: 0.45rem 0;
 }
 .fold-all {
   margin: 0.8rem 0 0.4rem;

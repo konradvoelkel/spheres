@@ -1,5 +1,6 @@
 // Citations and references as HTML.
-import { esc, inline } from "../lib/md.mjs";
+import { esc, inline, locatorHtml } from "../lib/md.mjs";
+export { locatorHtml };
 import { B, refs, techniques } from "./bundle.mjs";
 import { shortRef } from "./links.mjs";
 
@@ -31,7 +32,7 @@ export function citeList(cits, where) {
       .map((c) => {
         const r = refs[c.ref];
         return (
-          `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}` +
+          `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${locatorHtml(c.locator, where)}` : ""}` +
           `${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`
         );
       })
@@ -45,7 +46,7 @@ export const citeInline = (cits, where) =>
     .map(
       (c) =>
         `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
-        `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`,
+        `${c.locator ? `, ${locatorHtml(c.locator, where)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`,
     )
     .join("; ");
 export function techList(ts) {
