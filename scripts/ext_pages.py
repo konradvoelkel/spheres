@@ -90,7 +90,7 @@ class Ledger:
         with path.open() as fh:
             for r in csv.DictReader(fh):
                 m = re.match(r"d_(\d+)\(x\) = ", r["detail"])
-                if r["rule"] == "C":
+                if "C" in r["rule"].split("+"):
                     continue
                 if r["classical"] == "dies" and m and int(m[1]) > 2:
                     k = int(r["stem"]), int(r["filtration"])

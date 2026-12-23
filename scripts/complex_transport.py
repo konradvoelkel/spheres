@@ -26,6 +26,7 @@ complex. Classes with stem + shift of the top cell above the range of the tables
 from __future__ import annotations
 
 import csv
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from functools import cache
@@ -587,19 +588,58 @@ class RuleM:
             return None
         return Verdict("open", old.rule, old.detail, ",".join(map(str, left)))
 
+    def name(self, e: Elt, old: Verdict) -> Verdict | None:
+        """Which differential a class supports that is known to support one, None if that is not determined.
+
+        If it is one of d_2, ..., d_q and only one of these can be nonzero, with one possible value, that is the one.
+        """
+        found = re.search(
+            r"some d_r with r <= (\d+)|\bd_(\d+) and no shorter|^d_(\d+)\(x\) is not zero",
+            old.detail,
+        )
+        if found is None:
+            return None
+        at_most, *exact = (int(x) if x else 0 for x in found.groups())
+        pages = list(range(2, at_most + 1)) if at_most else [max(exact)]
+        why = f"known to die: {old.detail}"
+        ext, g = self.sphere.ext, e[0]
+        deg = (g[0], g[1], ext.weight[g] - e[1])
+        values, left = self.values(e, pages), []
+        spoke = "".join(sorted(self.spoke)) or "K"
+        for r in pages:
+            to = (deg[0] - 1, deg[1] + r, deg[2])
+            proved = self.sphere.proved(to, r)
+            if ext.nonzero(to) and (
+                r not in values or any(v not in proved for v in values[r])
+            ):
+                left.append(r)
+        if not left:
+            raise ArithmeticError(f"{e}: no differential is left, yet {why}")
+        if len(left) > 1:
+            return None
+        verdict = self.only_page(e, deg, left[0], values.get(left[0]), why)
+        if ct.parse_differential(ext, verdict) is None:
+            return None
+        rule = "+".join(dict.fromkeys([*old.rule.split("+"), spoke]))
+        return Verdict("dies", rule, verdict.detail)
+
     def only_page(
-        self, e: Elt, deg: Trideg, r: int, values: set[int] | None
+        self,
+        e: Elt,
+        deg: Trideg,
+        r: int,
+        values: set[int] | None,
+        why: str = "",
     ) -> Verdict:
         """d_r(e) is not zero, r the only page left; its value, if one is left too."""
         s, to = self.sphere, (deg[0] - 1, deg[1] + r, deg[2])
         hit, proved = s.targets(to, r), s.proved(to, r)
+        why = why or self.mortal[e]
         if values is None:
             return Verdict("dies", "E", f"d_{r}(x) is not zero")
         rest = {hit.reduce(v) for v in values if v not in proved}
         if not rest:
-            raise ArithmeticError(
-                f"{e}: no value of d_{r} is left, yet {self.mortal[e]}"
-            )
+            raise ArithmeticError(f"{e}: no value of d_{r} is left, yet {why}")
         if len(rest) > 1 or len(hit) > len(proved):
             return Verdict("dies", "E", f"d_{r}(x) is not zero")
         return Verdict(
@@ -659,10 +699,22 @@ class RuleM:
                     if verdict.status == "open"
                     else verdict.status
                 ] += 1
-        out |= new
+        named = {
+            e: found
+            for e, old in out.items()
+            if old.status == "dies"
+            and 1 <= e[0][0] <= max_stem
+            and (found := self.name(e, old))
+        }
+        self.tally["death, now with its target"] += len(named)
+        out |= new | named
         extensions = self.extensions(out, max_stem)
         self.tally["rule E"] += extensions
-        return sum(v.status != "open" for v in new.values()) + extensions
+        return (
+            sum(v.status != "open" for v in new.values())
+            + len(named)
+            + extensions
+        )
 
     def check(
         self, out: dict[Elt, Verdict], max_stem: int

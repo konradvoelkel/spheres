@@ -96,9 +96,7 @@ def test_an_unknown_product_is_not_zero(tmp_path: Path) -> None:
         assert decided(rule, out) == OPEN
 
 
-@pytest.mark.parametrize(
-    "factor", [OPEN, ct.Verdict("dies", "B1!", "d_2(x) is not zero")]
-)
+@pytest.mark.parametrize("factor", [OPEN, ct.Verdict("dies", "B1!", "it dies")])
 def test_a_factor_must_be_a_permanent_cycle(
     tmp_path: Path, factor: ct.Verdict
 ) -> None:
@@ -323,3 +321,60 @@ def test_a_class_that_dies_keeps_its_pages(tmp_path: Path) -> None:
     out[E, 0] = CYCLE
     with pytest.raises(ArithmeticError):
         rule.finish(out)
+
+
+@pytest.mark.parametrize(
+    ("detail", "want"),
+    [
+        ("i(x) supports d_2 of the cofibre, so some d_r with r <= 2", True),
+        ("i(x) supports d_2 of the cofibre, d_2 and no shorter", True),
+        ("d_2(x) is not zero", True),
+        ("d_2(x) = 19.5.0", False),  # nothing to add
+        ("nu times it would not be zero in the cofibre", False),
+    ],
+)
+def test_a_known_death_gets_its_target(
+    tmp_path: Path, detail: str, want: bool
+) -> None:
+    dies = ct.Verdict("dies", "C", detail)
+    rule, out = setting(tmp_path, {}, {(E, 0): dies, (T, 0): CYCLE})
+    assert rule.apply(out, 50) == want
+    if want:
+        assert (out[E, 0].detail, out[E, 0].rule) == ("d_2(x) = 19.5.0", "C+K")
+        # what rule C says about the classical class stays
+        rule.sphere.ext.torsion[E] = None
+        assert ct.classical_verdict(rule.sphere.ext, E, 0, out[E, 0]) == "dies"
+        assert not rule.apply(out, 50)
+    else:
+        assert out[E, 0] == dies
+
+
+def test_a_known_death_with_two_pages_or_two_targets_stays(
+    tmp_path: Path,
+) -> None:
+    long = (19, 7, 0)
+    old = ct.Verdict("dies", "B1", "so some d_r with r <= 4")
+    known: dict[ct.Elt, ct.Verdict] = {(E, 0): old, (T, 0): CYCLE}
+    rule, out = setting(
+        tmp_path, {}, known | {(long, 0): CYCLE}, extra={long: 11}
+    )
+    assert not rule.apply(out, 50) and out[E, 0] == old
+    # a product excludes the target of d_2, so it is the d_4
+    rule, out = setting(
+        tmp_path, INJECTIVE, known | {(long, 0): CYCLE}, extra={long: 11}
+    )
+    rule.apply(out, 50)
+    assert out[E, 0].detail == "d_4(x) = 19.7.0"
+    # two classes at the place of the target
+    other = (19, 5, 1)
+    rule, out = setting(
+        tmp_path, {}, known | {(other, 0): CYCLE}, extra={other: 11}
+    )
+    assert not rule.apply(out, 50) and out[E, 0] == old
+
+
+def test_a_known_death_without_a_target_is_an_error(tmp_path: Path) -> None:
+    old = ct.Verdict("dies", "B1", "so some d_r with r <= 2")
+    rule, out = setting(tmp_path, INJECTIVE, {(E, 0): old, (T, 0): CYCLE})
+    with pytest.raises(ArithmeticError):
+        rule.apply(out, 50)

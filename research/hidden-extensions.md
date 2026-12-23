@@ -1,7 +1,7 @@
 # Hidden extensions that the cofibre of τ forces
 
 > 2026-12-23. Built and tested: `scripts/hidden_extensions.py`, on the groups that `algnov groups` computes. Nothing here is in the atlas. The arguments in §1 and §4 are ours and nobody has refereed them; that
-> naturality settles many hidden extensions this way is Isaksen–Wang–Xu's method (arXiv 2001.04511v3, the rows with proof "Cτ" in their Tables 15, 18, 21). Two rules for the ledger follow, E and K (§4). Open: §5.
+> naturality settles many hidden extensions this way is Isaksen–Wang–Xu's method (arXiv 2001.04511v3, the rows with proof "Cτ" in their Tables 15, 18, 21). Two rules for the ledger follow, E and K (§4), then complete tables and the targets of known deaths (§5). Open: §6.
 
 Everything at the prime 2 over $\mathbb C$, with $S^{0,-1}\xrightarrow{\tau}S\xrightarrow{i}C\tau\xrightarrow{p}S^{1,-1}$. $H=\pi_{*,*}(C\tau)$ is Ext over $BP_*BP$ (Gheorghe–Wang–Xu). `algnov` computes these groups with
 the filtration, the leading form of each element on $E_2$, and multiplication by 2, η and ν. Let $h$ be one of these three, $h_i$ its class in Ext.
@@ -36,6 +36,8 @@ Input: Ext, `algnov`, the ledger. No published extension is an input. Range: ste
 | of these in print | 4 | 15 | 12 | 31 |
 | Further ones, forced if the source is permanent | 0 | 9 | 8 | 17 |
 | of these in print | 0 | 3 | 5 | 8 |
+
+With the ledger of §5 it is one more by ν, 32 in all, all of them in print.
 
 - For the 9 conditional ones that are not in print, the source supports a differential in print.
 - None is in the tables of extensions that are known to be zero (Tables 16, 19, 22), none in those of possible ones.
@@ -94,15 +96,40 @@ checked to page 14, three are $h_1$-multiples of these, and two came from other 
 - `--classical` brings in published classical data. Without it, to stem 84: 363 instead of 374 named survivors, and no contradiction either.
 - The bounds for the stems 91 to 152 do not change: no new classical differential comes out.
 
-## 5. Open
+## 5. Longer tables, and the targets of known deaths
+
+*Added 2026-12-23, after the second reading. Two changes, both tested blind; nobody has refereed them.*
+
+**The tables of the cofibres are complete to stem 115.** `algnov chain-map` now compares single tridegrees, and has filled the 54 that were marked `partial`. And a theorem of Andrews and Miller (arXiv 1710.08018, Proposition 6.3)
+excludes long differentials into a class of $C\tau$ that is not zero after $h_1$ is inverted; how that is read off a cocycle is in §8 of the notes of `algnov`. So 23,870 of 23,871 classes without a differential are proved permanent
+cycles, all but one in (96,5,50); before, 177 were only checked to page 14. This brings back the 14 verdicts of §4 and settles 3 more. For the cofibres of 2 and ν, 159 and 161 classes are still only checked to page 14 (319 and 289 before).
+
+**Known deaths get their targets** (`RuleM.name` in `complex_transport.py`). Rules B1, B1* and C often prove that $x$ supports a differential of length at most $q$, or exactly $q$, without its target. The rules M, P and K used to look at open classes
+only. Now they look at these too: if of $d_2,\dots,d_q$ all but one are zero and one value is left for that one, this is the differential. The ledger then names both rules: `C+P` says that rule C proves the death and rule P finds the
+target. This matters because each named target is a permanent cycle (rule D), and the next step of rule K. It names the targets of 428 classes; 132 deaths are still without one (50 each by B1 and B1*, 20 by C, 12 by others).
+
+| Stems | open after §4 | with the new tables | and with the targets |
+|---|---|---|---|
+| 1–59 | 12 | 12 | 9 |
+| 60–90 | 284 | 284 | 252 |
+| 91–112 | 775 | 759 | 645 |
+| together | 1071 | 1055 | 906 |
+
+- Of all 22,844 classes and τ-multiples, 11,063 are permanent cycles and 10,875 support a differential. No earlier verdict and no named differential changes; there is no contradiction. Without `--classical` 1,317 are open (1,374 before the targets).
+- Blind test to stem 90: 436 of 565 named survivors and 438 of 461 differentials are forced (427 and 436 before). The test now compares page and target whatever the rule: 316 agree exactly, 8 up to τ-multiples of other classes,
+  which the published names do not see, since they come from $C\tau$; in 90 cases the target has no name in our dictionary. At (83,16) one name has two rows in the published table; their row on $E_3$ has our $d_3$. No other page or target differs.
+- $Q_2$: the pages 4 and 6 are excluded, 3 and 9 are left.
+- The bounds for the stems 91 to 152 do not change, with or without the published differentials to stem 90. A verdict `C+…` is not passed to `ext_pages.py`, like one of rule C, because its page is the one over $\mathbb C$.
+
+## 6. Open
 
 1. Sources that are τ-multiples, and hidden values of $i$ and $p$.
-2. The length of the differential on $Q_2$: exclude the pages 4, 6 and 9. The bounds beyond stem 90 use $d_3$ (`research/tau-multiples.md` §3, last but one row).
+2. The length of the differential on $Q_2$: exclude page 9. The bounds beyond stem 90 use $d_3$ (`research/tau-multiples.md` §3, last but one row).
 3. Beyond stem 83: `algnov groups` needs more than 64 bits near stem 115, and longer runs.
 4. A reading of §1 and §4 by a person. An agent has read rule K closely, and rule E only where the two meet.
 5. The column `rests_on` names every input of the whole ledger for a rule that reads other verdicts; it does not trace which one was used.
 
-## 6. To repeat it
+## 7. To repeat it
 
 ```bash
 algnov groups 83 16 60 g83.csv     # built with the feature bits64; about a minute

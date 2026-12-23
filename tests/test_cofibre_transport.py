@@ -480,6 +480,22 @@ def test_a_classical_death_is_one_over_c(
         assert ct.classical_verdict(ext, X, 0, v) == "dies"
 
 
+def test_a_classical_death_stays_with_a_differential_from_another_rule() -> (
+    None
+):
+    ext = small_ext((X, 5, None), (Y1, 5, None))
+    detail = "d_2(x) = 9.4.0"
+    for rule, want in {"H": "C+H", "P": "C+P", "B1!": "B1!"}.items():
+        out = {(X, 0): ct.Verdict("dies", rule, detail)}
+        ct.apply_classical(ext, out, {(10, 2): 3})
+        ct.apply_classical(ext, out, {(10, 2): 3})
+        assert (out[X, 0].rule, out[X, 0].detail) == (want, detail)
+    v = ct.Verdict("dies", "C+P", detail)
+    assert ct.classical_verdict(ext, X, 0, v) == "dies"
+    assert ct.rests_on(v, "everything") == "everything"
+    assert ct.inputs_of([v]) == "ext+algnov+maps+classical+products"
+
+
 def test_a_classical_death_says_nothing_about_torsion_and_never_meets_a_cycle() -> (
     None
 ):

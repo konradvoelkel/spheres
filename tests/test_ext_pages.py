@@ -100,6 +100,7 @@ def test_the_ledger_page_of_rule_c_is_not_the_classical_one(
     path.write_text(
         "stem,filtration,rule,detail,classical\n"
         "64,14,C,d_3(x) = 63.17.0*tau^2,dies\n"
+        "64,14,C+P,d_3(x) = 63.17.0*tau^2,dies\n"
         "31,8,H,d_3(x) = 30.11.0,dies\n"
     )
     assert ep.Ledger(path).found == {((31, 8), 3)}

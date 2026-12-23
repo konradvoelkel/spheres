@@ -100,7 +100,8 @@ def inputs_of(verdicts: Iterable[Verdict]) -> str:
         part
         for v in verdicts
         if v.status != "open"
-        for part in RULE_RESTS_ON.get(v.rule, "ext+algnov+maps").split("+")
+        for rule in v.rule.split("+")
+        for part in RULE_RESTS_ON.get(rule, "ext+algnov+maps").split("+")
     }
     order = [*RULE_RESTS_ON["C"].split("+"), "complexes", "products", "groups"]
     return "+".join(x for x in order if x in used)
@@ -110,7 +111,7 @@ def rests_on(v: Verdict, inputs: str) -> str:
     """The inputs a verdict may depend on, `inputs` being those of the ledger; empty where nothing is concluded."""
     if v.status == "open":
         return ""
-    if v.rule in FROM_VERDICTS:
+    if FROM_VERDICTS & set(v.rule.split("+")):
         return inputs
     return RULE_RESTS_ON.get(v.rule, "ext+algnov+maps")
 
@@ -710,7 +711,7 @@ def read_maps(folder: Path, ext: Ext, co: Cofibre, max_stem: int) -> Maps:
 @dataclass
 class Verdict:
     status: str  # "dies", "survives" or "open"
-    rule: str
+    rule: str  # "C+P": rule C proves the death, rule P which differential it is
     detail: str = ""
     pages: str = ""  # for an open class: the pages on which a differential is still possible
     # for a d_r with r > 2: no shorter differential hits a tau-multiple of the target, so it is not zero classically
@@ -1181,6 +1182,9 @@ def apply_classical(
                 f"C/{v.rule}",
                 f"dies classically by page {last}, yet {v.detail}",
             )
+        if v.status == "dies" and v.rule in FROM_VERDICTS and not v.lasts:
+            # what is classical is known from rule C, however the differential over C was found
+            out[g, j] = Verdict("dies", f"C+{v.rule}", v.detail, v.pages)
         if v.status != "open" or v.pages in ("", "all"):
             continue
         pages = [q for q in map(int, v.pages.split(",")) if q <= last]
@@ -1453,7 +1457,7 @@ def classical_verdict(ext: Ext, g: Gen, j: int, v: Verdict) -> str:
         return "-"
     if v.status == "survives":
         return "survives"
-    if v.status == "dies" and v.rule == "C":
+    if v.status == "dies" and "C" in v.rule.split("+"):
         return "dies"  # that is where the verdict comes from
     if v.status == "dies" and v.rule in ("B1!", "H") and " = " in v.detail:
         for term in v.detail.split(" = ", 1)[1].split(" + "):

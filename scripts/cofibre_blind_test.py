@@ -19,6 +19,7 @@ import csv
 import json
 import re
 from collections import defaultdict
+from collections.abc import Collection
 from pathlib import Path
 from typing import Any
 
@@ -196,7 +197,7 @@ def compare_multiples(
     }
     ours: dict[Key, tuple[int, list[tuple[Gen, int]]]] = {}
     for r in csv.DictReader(ledger_path.open()):
-        if r["rule"] == "H" and int(r["stem"]) <= max_stem:
+        if "H" in r["rule"].split("+") and int(r["stem"]) <= max_stem:
             page, _, target = r["detail"].partition("(x) = ")
             terms = []
             for t in target.split(" + "):
@@ -251,10 +252,18 @@ def main() -> None:
     ledger = read_ledger(args.ledger)
     table = read_table(Path("data/ext/motivic-c-large.csv.gz"))
     names = read_dictionary(args.cofibre)
-    diffs, survivors, _present = read_published(args.reference, args.max_stem)
+    diffs, survivors, present = read_published(args.reference, args.max_stem)
 
     report = fresh_report(names, diffs)
-    compare(report, ledger, names, table, diffs, survivors, args.max_stem)
+    twice = {
+        n.removesuffix(" again")
+        for here in present.values()
+        for n in here
+        if n.endswith(" again")
+    }
+    compare(
+        report, ledger, names, table, diffs, survivors, args.max_stem, twice
+    )
     report |= compare_multiples(args.ledger, args.reference, args.max_stem)
     print(json.dumps(report, indent=1))
 
@@ -265,7 +274,10 @@ def fresh_report(names: dict[str, Gen], diffs: Diffs) -> dict[str, Any]:
         "their differentials with a named source in range": 0,
         "of those, we force the source to die": 0,
         "of those, with the same page and target": 0,
+        "of those, the same up to tau-multiples": 0,
+        "of those, another page, but the name has two rows": 0,
         "of those, a different target": [],
+        "of those, a different page": [],
         "of those, their target is not in the dictionary": 0,
         "of those, we call the source open": 0,
         "CONTRADICTION we call it permanent, they kill it": [],
@@ -279,6 +291,48 @@ def fresh_report(names: dict[str, Gen], diffs: Diffs) -> dict[str, Any]:
     }
 
 
+def compare_differential(
+    report: dict[str, Any],
+    names: dict[str, Gen],
+    name: str,
+    theirs: tuple[int, str, int],
+    ours: str,
+    twice: Collection[str],
+) -> None:
+    """Page and target, where the ledger names them."""
+    page, target, power = theirs
+    named = re.match(r"d_(\d+)\(x\) = (.*)", ours)
+    if named is None:
+        return
+    if int(named[1]) != page:
+        if name in twice:
+            report["of those, another page, but the name has two rows"] += 1
+        else:
+            report["of those, a different page"].append(
+                {"name": name, "theirs": page, "ours": ours}
+            )
+        return
+    tg = names.get(target)
+    if tg is None or power < 0:
+        report["of those, their target is not in the dictionary"] += 1
+        return
+    want = written(tg, power)
+    rest = [t for t in named[2].split(" + ") if t != want]
+    if named[2] == want:
+        report["of those, with the same page and target"] += 1
+    elif want in named[2].split(" + ") and all("*tau^" in t for t in rest):
+        # their names come from the cofibre of tau, which does not see these
+        report["of those, the same up to tau-multiples"] += 1
+    else:
+        report["of those, a different target"].append(
+            {"name": name, "theirs": f"tau^{power} {target}", "ours": ours}
+        )
+
+
+def written(g: Gen, power: int) -> str:
+    return f"{g[0]}.{g[1]}.{g[2]}" + (f"*tau^{power}" if power else "")
+
+
 def compare(
     report: dict[str, Any],
     ledger: Ledger,
@@ -287,9 +341,10 @@ def compare(
     diffs: Diffs,
     survivors: set[str],
     max_stem: int,
+    twice: Collection[str] = (),
 ) -> None:
-    """Fill `report` from the published tables."""
-    for name, (page, target, power) in diffs.items():
+    """Fill `report` from the published tables. `twice` has the names that stand for two classes there."""
+    for name, (page, target, _) in diffs.items():
         g = names.get(name)
         if g is None or g[0] > max_stem:
             continue
@@ -299,26 +354,7 @@ def compare(
         report["their differentials with a named source in range"] += 1
         if v[0] == "dies":
             report["of those, we force the source to die"] += 1
-            if v[1] == "B1!" and v[2].startswith(f"d_{page}(x) = "):
-                tg = names.get(target)
-                if tg is not None and power >= 0:
-                    want = f"{tg[0]}.{tg[1]}.{tg[2]}" + (
-                        f"*tau^{power}" if power else ""
-                    )
-                    if v[2] == f"d_{page}(x) = {want}":
-                        report["of those, with the same page and target"] += 1
-                    else:
-                        report["of those, a different target"].append(
-                            {
-                                "name": name,
-                                "theirs": f"tau^{power} {target}",
-                                "ours": v[2],
-                            }
-                        )
-                else:
-                    report[
-                        "of those, their target is not in the dictionary"
-                    ] += 1
+            compare_differential(report, names, name, diffs[name], v[2], twice)
         elif v[0] == "survives":
             report["CONTRADICTION we call it permanent, they kill it"].append(
                 {
