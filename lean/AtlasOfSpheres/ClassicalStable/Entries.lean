@@ -506,4 +506,15 @@ theorem classical_stable_pi_97_lwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_97_lwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_109_two_primary_lwx  sha256:8da5f79a8d670bc1
+/-- Atlas `classical_stable_pi_109_two_primary_lwx`: The 2-primary 109-stem.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_109_two_primary_lwx/ -/
+theorem classical_stable_pi_109_two_primary_lwx :
+    Nonempty (TensorProduct ℤ (StableStem 109) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_109_two_primary_lwx
+
 end AtlasOfSpheres.ClassicalStable

@@ -361,8 +361,9 @@ page(EXT.motivic.path, {
       "Counting what their table leaves gives a range for the order of the 2-primary part. The count is the atlas’s: the upper end takes every undecided class as " +
       "surviving, the lower end lets every undecided differential hit a class where it can. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
       `Where both ends agree the order is known; <a href="${itemUrl("classical_stable_pi_91_lwx")}">stem 91</a>, <a href="${itemUrl("classical_stable_pi_92_lwx")}">stem 92</a>, ` +
-      `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a> and ` +
-      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too.</p>` +
+      `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, ` +
+      `<a href="${itemUrl("classical_stable_pi_109_two_primary_lwx")}">stem 109</a> and ` +
+      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ.</p>` +
       '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
       '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
       [...RANGES.keys()]

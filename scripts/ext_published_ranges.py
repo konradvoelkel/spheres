@@ -8,6 +8,7 @@ differential hits; a level 10000 - r with an empty `diff` is a class whose d_r a
 Upper end: the classes of level 9000 and the undetermined ones of the stem. Lower end: the classes of level 9000, less
 those that the undetermined differentials from the next stem can hit: each at most one, at filtration s + r or above.
 Lemma 5.65 of Isaksen, Wang and Xu (arXiv 2001.04511v3) settles the one that is open from stem 92: d_5(g_3) = h_6 d_0^2.
+Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero.
 
 Test, in every run: the known 2-primary order lies in the range in each stem from 1 to 90 for which the atlas has the group."""
 
@@ -21,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
 FIRST, LAST = 91, 127
-SETTLED = {(92, 4)}  # Lemma 5.65: this class supports a d_5 that is not zero
+# Classes whose first undetermined differential is not zero: Lemma 5.65 for d_5(g_3), and for d_5(D_11) the entry
+# `classical_stable_pi_109_two_primary_lwx`.
+SETTLED = {(92, 4), (109, 5)}
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -84,7 +87,11 @@ def main() -> None:
     if args.write:
         doc = {
             "columns": ["stem", "at_least", "at_most"],
-            "sources": ["zenodo:14272279", "arxiv:2001.04511v3, Lemma 5.65"],
+            "sources": [
+                "zenodo:14272279",
+                "arxiv:2001.04511v3, Lemma 5.65",
+                "zenodo:6987227, d_5(DD11)",
+            ],
             "rows": rows,
         }
         OUT.write_text(json.dumps(doc, separators=(",", ":")) + "\n")

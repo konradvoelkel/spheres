@@ -11,6 +11,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - Faster checks (`research/fast-ci.md`): `check.sh` runs its checks side by side (about 2 minutes instead of 3½ without Lean); CI runs in parallel jobs, builds the
   Lean library only when something it reads has changed (`scripts/lean_key.py`) and then from the last build of `main`, and checks everything from scratch every
   night. The atlas is read with libyaml (new dependency PyYAML), 0.5 s instead of 7.3.
+- Stem 109: the 2-primary part is $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$, and in stem 108 it has at most $2^4$ elements. The one differential that Lin, Wang and Xu leave open there is
+  settled by the table of Isaksen, Wang and Xu for the cofibre of $\tau$. The atlas's conclusion, without a second reader.
 - Stems 92 and 97: $\pi_{92}^s\cong(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^2$ and $\pi_{97}^s\cong(\mathbb{Z}/2)^7$, and the 2-primary part $(\mathbb{Z}/2)^8\oplus(\mathbb{Z}/4)^2$ of stem 110; stem 93
   has order 80640, its group is open. For the order of the 2-primary part in the other stems up to 127 there is now
   [a range](https://spheres.konradvoelkel.com/ext/large/#ranges), for example $2^6$ to $2^7$ in stem 94, where the atlas had $2^{17}$ as a bound. All of this is the atlas's conclusion from
