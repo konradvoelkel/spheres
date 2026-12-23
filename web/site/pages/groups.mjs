@@ -46,7 +46,7 @@ import {
   STEM_PAGE,
   stemUrl,
 } from "../group-index.mjs";
-import { elementsHtml, sphereElementsHtml } from "../elements.mjs";
+import { bornHtml, elementsHtml, sphereElementsHtml } from "../elements.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -535,6 +535,8 @@ for (const [k, c] of STEM_CELLS) {
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +
           "page, with the source.</p>\n" +
+          // a zero stem has no section of generators; the elements that are born and die there stand here
+          (elementsHtml(k) ? "" : bornHtml(k)) +
           '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th>' +
           '<th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>' +
           `<tbody>${uRows}</tbody></table></div>`

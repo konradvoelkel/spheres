@@ -1,4 +1,4 @@
-"""Toda's generators of the unstable groups in stems 1 to 7 at the prime 2 (`unstable_elements_stems_1_to_7`), against the
+"""Toda's generators of the unstable groups in stems 1 to 13 at the prime 2 (`unstable_elements_stems_…`), against the
 exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
 
 from __future__ import annotations
@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from atlas.checks_elements import multiple
+from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 7
+LAST = 13
 Group = list[
     tuple[str, int]
 ]  # name and order of each generator, 0 for infinite
@@ -28,12 +28,11 @@ def data() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def rows(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    (t,) = (
-        t
-        for t in data["element_tables"]
-        if t["id"] == "unstable_elements_stems_1_to_7"
-    )
-    return {e["name"]: e for e in t["elements"]}
+    out: dict[str, dict[str, Any]] = {}
+    for t in data["element_tables"]:
+        if t["id"].startswith("unstable_elements_stems_"):
+            out |= {e["name"]: e for e in t["elements"]}
+    return out
 
 
 def order(e: dict[str, Any]) -> int:
@@ -98,9 +97,8 @@ def kernel_and_cokernel(
     images = []
     for name, _ in a:
         line = [0] * len(b)
-        if (to := rows[name]["suspends_to"]) != "0":
-            c, target = multiple(to, rows)
-            line[[x for x, _ in b].index(target)] = c
+        for c, target in combination(rows[name]["suspends_to"], rows):
+            line[[x for x, _ in b].index(target)] += c
         images.append(line)
     relations = [
         [o if i == j else 0 for j in range(len(b))]
@@ -157,17 +155,22 @@ def test_suspensions_fit_the_exact_sequence(
         rank, torsion = size([o for _, o in middle], len(middle))
         assert ker[0] <= rank, n
         assert ker[1] == 1 if ker[0] else rank or torsion % ker[1] == 0, n
-    assert seen > 20
+    assert seen > 60
 
 
 def test_orders_are_the_two_primary_values(
     data: dict[str, Any], rows: dict[str, dict[str, Any]]
 ) -> None:
-    (t,) = (t for t in data["tables"] if t["id"] == "toda_unstable_table")
-    seen = 0
-    for c in t["cells"]:
+    cells = [
+        c
+        for t in data["tables"]
+        if t["id"] in ("toda_unstable_table", "toda_1962_unstable_tables")
+        for c in t["cells"]
+    ]
+    seen = set()
+    for c in cells:
         n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
-        if n < 2 or not 1 <= k <= LAST:
+        if not 2 <= n <= k + 2 or not 1 <= k <= LAST:
             continue
         want = []
         for part in c["value"]["plain"].replace("⊕", "+").split("+"):
@@ -179,18 +182,80 @@ def test_orders_are_the_two_primary_values(
             two = o & -o
             want += [two] * int(m[2] or 1) if two != 1 else []
         assert sorted(o for _, o in group(rows, n, k)) == sorted(want), (n, k)
-        seen += 1
-    assert seen > 30
+        seen.add((n, k))
+    every = {(n, k) for k in range(1, LAST + 1) for n in range(2, k + 3)}
+    # Toda's tables do not print this one; it is stable, so `test_stable_images_are_classes_we_compute` has it
+    assert every - seen == {(12, 10)}
 
 
 def test_stable_images_are_classes_we_compute(
     rows: dict[str, dict[str, Any]],
 ) -> None:
-    """On the first stable sphere the groups are those of `low-stems-2.json`, and each has one generator."""
+    """On the first stable sphere the groups are those of `low-stems-2.json`, with as many generators."""
     d = json.loads((ROOT / "data" / "ext" / "low-stems-2.json").read_text())
     towers = defaultdict(list)
     for r in (dict(zip(d["columns"], r, strict=True)) for r in d["rows"]):
         if r["generator"]:
             towers[r["stem"]].append(r["order"])
     for k in range(1, LAST + 1):
-        assert [o for _, o in group(rows, k + 2, k)] == towers[k]
+        assert sorted(o for _, o in group(rows, k + 2, k)) == sorted(towers[k])
+
+
+DEGREE = {"\\eta": 1, "\\nu": 3}
+FACTOR = re.compile(
+    r"(E?(?:\\bar)?\\[a-z]+'*)(?:_(?:\{(\d+)\}|(\d)))?(?:\^(\d))?"
+)
+Word = tuple[tuple[str, int], ...]
+
+
+def word(name: str) -> Word | None:
+    """A composite as its factors with their spheres, powers written out: '\\nu_4^2' is nu_4 nu_7. None for a name that is no composite
+    of this kind, such as Delta(iota_13)."""
+    out: list[tuple[str, int]] = []
+    end = 0
+    while end < len(name):
+        m = FACTOR.match(name, end)
+        if not m:
+            return None
+        n = int(m[2] or m[3] or 0)
+        out += [
+            (m[1], n + i * DEGREE.get(m[1], 0)) for i in range(int(m[4] or 1))
+        ]
+        end = m.end()
+    return tuple(out)
+
+
+def test_suspension_is_a_homomorphism_of_compositions(
+    rows: dict[str, dict[str, Any]],
+) -> None:
+    """E(a b) = E(a) E(b), and (c x) E(b) = c (x E(b)): where the table has a and the products it leads to, the suspension of the
+    composite follows from that of a."""
+    names = {w: n for n in rows if (w := word(n))}
+    seen = 0
+    for w, name in names.items():
+        for cut in range(1, len(w)):
+            a, b = names.get(w[:cut]), w[cut:]
+            if (
+                a is None
+                or "suspends_to" not in rows[a]
+                or not all(n for _, n in b)
+            ):
+                continue
+            up = tuple((x, n + 1) for x, n in b)
+            want: dict[str, int] = defaultdict(int)
+            known = True
+            for c, x in combination(rows[a]["suspends_to"], rows):
+                product = names.get((word(x) or ((x, 0),)) + up)
+                if product:
+                    want[product] += c
+                elif c % 2 or b[0][0] != "\\eta":
+                    known = False  # a product the table has no name for; 2 eta = 0 is the exception
+            if not known:
+                continue
+            got: dict[str, int] = defaultdict(int)
+            for c, x in combination(rows[name].get("suspends_to", name), rows):
+                got[x] += c
+            for x in {*want, *got}:
+                assert (want[x] - got[x]) % order(rows[x]) == 0, (name, a, x)
+            seen += 1
+    assert seen > 40

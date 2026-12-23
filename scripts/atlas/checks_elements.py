@@ -167,41 +167,40 @@ def _index(A: Atlas, d: dict[str, Any]) -> Generator[Finding, None, Index]:
     return index
 
 
-def multiple(text: str, names: dict[str, Any]) -> tuple[int, str]:
-    """'2\\\\nu_5' as (2, '\\\\nu_5'); a text that is itself a name counts once."""
-    digits = len(text) - len(text.lstrip("0123456789"))
-    if text in names or not digits:
-        return 1, text
-    return int(text[:digits]), text[digits:].strip()
+def combination(text: str, names: dict[str, Any]) -> list[tuple[int, str]]:
+    """'2\\\\nu_5' as [(2, '\\\\nu_5')], a sum as its terms, '0' as []; a text that is itself a name counts once."""
+    if text == ZERO:
+        return []
+    out = []
+    for term in [text] if text in names else text.split("+"):
+        digits = (
+            0 if term in names else len(term) - len(term.lstrip("0123456789"))
+        )
+        out.append((int(term[:digits] or 1), term[digits:].strip()))
+    return out
 
 
 def _suspensions(A: Atlas, d: dict[str, Any], index: Index) -> Findings:
     """The suspension of an element: E100 for a name no element table has, E101 when it does not lie one sphere up."""
     for i, tb in items(d, "element_tables"):
+        names = index.get(str(tb.get("atlas")), {})
         for j, el in enumerate(tb.get("elements") or []):
-            to = el.get("suspends_to")
-            if to is None or to == ZERO:
-                continue
             P = ("element_tables", i, "elements", j, "suspends_to")
-            names = index.get(str(tb.get("atlas")), {})
-            _, name = multiple(str(to), names)
-            if name not in names:
-                yield Finding(
-                    "E100", f"no element {name!r} in an element table", P
-                )
-                continue
-            n, k = (
-                (el.get("target") or {}).get("n"),
-                (el.get("source") or {}).get("i"),
-            )
-            if (
-                n is None
-                or k is None
-                or names[name][0][0] != cell_key({"n": n + 1}, {"i": k + 1})
-            ):
-                yield Finding(
-                    "E101", f"{name!r} does not lie one suspension above", P
-                )
+            n = (el.get("target") or {}).get("n")
+            k = (el.get("source") or {}).get("i")
+            for _, name in combination(str(el.get("suspends_to", ZERO)), names):
+                if name not in names:
+                    yield Finding(
+                        "E100", f"no element {name!r} in an element table", P
+                    )
+                elif (
+                    n is None
+                    or k is None
+                    or names[name][0][0] != cell_key({"n": n + 1}, {"i": k + 1})
+                ):
+                    yield Finding(
+                        "E101", f"{name!r} does not lie one suspension above", P
+                    )
 
 
 def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
