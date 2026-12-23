@@ -253,6 +253,52 @@ def test_a_target_that_may_be_a_cycle_stays(tmp_path: Path) -> None:
     assert not rule.sphere.may_be_permanent((19, 5, 11), 1)
 
 
+T2, T3 = (19, 5, 1), (19, 5, 2)
+
+
+def test_a_sum_of_classes_that_die_may_be_a_target(tmp_path: Path) -> None:
+    """Rule K: two classes with the same d_2 have a sum that may be a cycle, and so may a third one added to it."""
+    known = {(E, 0): OPEN, (T, 0): T_DIES, (T2, 0): T_DIES}
+    rule, out = setting(tmp_path, {}, known, extra={U: 11, T2: 11})
+    assert decided(rule, out).status == "open"
+    known[T3, 0] = ct.Verdict("dies", "B1!", "d_3(x) = 18.8.0")
+    extra = {U: 11, (18, 8, 0): 11, T2: 11, T3: 11}
+    rule, out = setting(tmp_path, {}, known, extra=extra)
+    rule.know(out, 40)
+    may = rule.sphere.may_be_permanent
+    assert [may((19, 5, 11), v) for v in (0b001, 0b010, 0b100, 0b101)] == [
+        False
+    ] * 4
+    assert may((19, 5, 11), 0b011) and may((19, 5, 11), 0b111)
+
+
+def test_the_target_of_a_cycle_of_the_cofibre(tmp_path: Path) -> None:
+    """Rule K, second part: i(e) is a permanent cycle and i(t) is not zero, so t is not the target."""
+    source, to = (20, 3, 11), (19, 5, 11)
+    for name, proved, hit, status in [
+        ("proved", True, False, "survives"),
+        ("only to page 14", False, False, "open"),
+        ("i(t) may be hit", True, True, "open"),
+    ]:
+        (tmp_path / name).mkdir()
+        rule, out = setting(tmp_path / name, {}, {})
+        co, maps = rule.sphere.co, rule.sphere.maps
+        co.basis[source], co.basis[to] = ["0"], ["0"]
+        co.permanent[source].add(1)
+        if proved:
+            co.proved_span[source].add(1)
+        if hit:
+            co.unnamed[to] = 1
+        maps.bottom[E], maps.bottom[T] = (source, 1), (to, 1)
+        assert decided(rule, out).status == status
+
+
+def test_too_many_classes_to_list_exclude_nothing(tmp_path: Path) -> None:
+    extra = {(19, 5, k): 11 for k in range(1, cx.LIST + 1)}
+    rule, out = setting(tmp_path, {}, {}, extra=extra)
+    assert decided(rule, out).status == "open"
+
+
 def test_not_a_permanent_cycle(tmp_path: Path) -> None:
     """Rule E: with one page and one value left the differential is known; with no page left something is wrong."""
     rule, out = setting(tmp_path, {}, {(E, 0): OPEN, (T, 0): CYCLE})

@@ -60,12 +60,21 @@ the product, $y$ is a permanent cycle.
 
 **Rule K.** Let $x$ survive to $E_r$ and $d_r(x)=t$.
 
-1. $t$ is a permanent cycle. So if $t=\sum e_i$, no $e_i$ has a differential before $d_q$, all $d_q(e_i)$ are known, and their sum is not zero on $E_q$, then $t$ is not the value.
-2. If $i(x)$ is a permanent cycle of the cofibre, then $i(t)$ is zero on $E_r$ there.
+1. $t$ is a permanent cycle. So if $t=\sum e_i$, every $d_s(e_i)$ with $s<q$ is zero, all $d_q(e_i)$ are known, and their sum lies outside everything that shorter differentials may hit, then $t$ is not the value.
+2. If $i(x)$ is a permanent cycle of the cofibre, then $i(t)$ is zero on $E_r$ there. So if $i(t)$ lies outside everything that shorter differentials of the cofibre may hit, $t$ is not the value.
 
-*Proof.* A target is a cycle on every page, as $d\circ d=0$ and it is zero from $E_{r+1}$ on. A boundary of a shorter differential is one too, so the choice of $t$ does not matter. The second is $d_r(i(x))=i(d_r(x))$. ∎
+*Proof.* A target is a cycle on every page, as $d\circ d=0$ and it is zero from $E_{r+1}$ on. A boundary of a shorter differential is one too, so every class of Ext that represents $d_r(x)$ is a permanent cycle, and the choice of $t$ does not matter. The second is $d_r(i(x))=i(d_r(x))$. ∎
 
 "Not zero on $E_q$" is only used outside everything that shorter differentials *may* hit, and "the value is zero" only for what is *proved* to be hit, as in rule P. Each of these places has a test.
+
+**A second reading** (2026-12-23, by an agent that had the proof and the code, not our opinion of them; no person has read it). It found no gap in the proof of rule K and no error in its use. It found two errors in how
+`cofibre_transport.py` read the table of the cofibre, older than rule K, both from stem 108 on:
+
+- "Proved permanent" was kept per tridegree, but from stem 109 on one tridegree can hold a proved class and one checked only to page 14.
+- The 54 degrees marked `partial` (stems 109 to 115) were read as if a class without a row hit nothing.
+
+Both are corrected. That takes back 14 verdicts in the stems 108 to 112 (13 permanent cycles, one differential), all of them older than rules E and K: nine came by $p$ from a class that was only
+checked to page 14, three are $h_1$-multiples of these, and two came from other rules that used such verdicts or tables. Below stem 108 nothing changes, and no bound: none of the 14 says anything about a classical class. The tests did not cover sums, the second part of rule K, or groups too large to list; now they do.
 
 **Result**, classes and τ-multiples to stem 112. Rule E settles $Q_2$ and 68.5.0, and nearly all the rest is rule K with what follows by M and P:
 
@@ -73,10 +82,12 @@ the product, $y$ is a permanent cycle.
 |---|---|---|---|---|
 | 1–59 | 108 | 95 | 1 | 12 |
 | 60–90 | 508 | 223 | 1 | 284 |
-| 91–112 | 1038 | 274 | 3 | 761 |
-| together | 1654 | 592 | 5 | 1057 |
+| 91–112 | 1038 (+14) | 274 | 3 | 775 |
+| together | 1654 (+14) | 592 | 5 | 1071 |
 
-- No earlier verdict changes. On what other rules had decided there is no disagreement: 9,840 differentials (for 93 several values stay possible) and 315,144 pages with $d_r=0$.
+- (+14): the verdicts taken back, see above. No other earlier verdict changes. On what other rules had decided there is no disagreement: 9,839 differentials (for 92 several values stay possible) and 314,889 pages with $d_r=0$.
+  This tests rule K less than the numbers suggest: a zero differential can never contradict it, and by the reader's count about 1,490 of the differentials have a target with a summand that supports a differential. The second part is hardly
+  tested: only 10 known targets in its range have a nonzero image under $i$.
 - Blind test against the charts of Isaksen–Wang–Xu to stem 90: 427 of their 565 named survivors are forced and 436 of their 461 differentials with a named source; no contradiction. To stem 84 it was 243 of 487
   survivors before and is 374 now.
 - By position, new permanent cycles: for 506 no differential from their degree is in print; for 86 there are several classes in the degree, and the position alone does not decide.
@@ -88,7 +99,8 @@ the product, $y$ is a permanent cycle.
 1. Sources that are τ-multiples, and hidden values of $i$ and $p$.
 2. The length of the differential on $Q_2$: exclude the pages 4, 6 and 9. The bounds beyond stem 90 use $d_3$ (`research/tau-multiples.md` §3, last but one row).
 3. Beyond stem 83: `algnov groups` needs more than 64 bits near stem 115, and longer runs.
-4. A reading of §1 and §4 by someone else.
+4. A reading of §1 and §4 by a person. An agent has read rule K closely, and rule E only where the two meet.
+5. The column `rests_on` names every input of the whole ledger for a rule that reads other verdicts; it does not trace which one was used.
 
 ## 6. To repeat it
 
