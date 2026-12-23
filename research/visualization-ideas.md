@@ -1,7 +1,8 @@
 # Pictures for the atlas: ideas, five sketches, a proposal (2026-12-23)
 
 Decided: nothing. Konrad chooses first; until then no picture enters the site and nothing in `web/` changes. Konrad asked for
-"wild ideas for visualization that enriches the site mathematically or just artistically".
+"wild ideas for visualization that enriches the site mathematically or just artistically", and after the first five sketches: "i was
+thinking more about static backdrop art". So §0 comes first; the interactive pictures of §1 are a second, separate choice.
 
 Five ideas have a working sketch (one HTML file each, 21 to 25 kB, no library, nothing copied). The sketches are local and
 gitignored. Their formulas were checked by a program, §1.6.
@@ -9,7 +10,29 @@ gitignored. Their formulas were checked by a program, §1.6.
 Marks: **[M]** mathematics, computed or proved. **[A]** a true picture of one thing used as an analogy for another. **[D]** decoration.
 "Unverified" means that no source was read for the claim. It must be read before it goes on a page.
 
-## 1. The five I would build, in this order
+## 0. Static backdrops
+
+Seven still drawings, each one SVG file in one ink, drawn behind the head of a page. They do not move and need no script. As a backdrop
+each is decoration **[D]**; the lines themselves are computed. All seven are drawn (local, gitignored), alone and behind a mock page, light, dark and at phone width.
+
+| Backdrop | What the lines are | Page it fits | Packed |
+|---|---|---|---|
+| **Octahedron** | The function J = W³/108f⁴ of §1.3: its lines of constant size and constant angle. The heavy lines are the octahedron's nine mirrors. | `/classical-stable/stem/3/`, or the home page | 29 kB |
+| **Trefoils** | 21 fibres of z³/w² over one circle of latitude: trefoils on a torus, any two linked six times | `/classical-unstable/s/2/` | 12 kB |
+| **Two become one** | Level lines and gradient lines of u² − 1; the heavy figure eight is the moment when two circles join in the film of 2η = 0 | `/classical-stable/stem/1/` | 18 kB |
+| **Ext as a night sky** | The 1,746 classes of the classical E₂ page to stem 95 that lie in the frame, lines for products with h₀, h₁, h₂ | `/ext/` | 16 kB |
+| **Spiral** | The stems 1 to 90, eight to the turn: discs for the prime 2, a ring for each odd prime | `/classical-stable/` | 7 kB |
+| **Hopf fibres** | 72 fibres over two circles of latitude | `/techniques/hopf_fiber_sequences/` | 24 kB |
+| **Frieze** | Seven moments of the film | a thin band, `/classical-stable/stem/1/` | 9 kB |
+
+- **My choice.** Octahedron, Trefoils and Two become one: they fill any format and still read when cut. The night sky is best in dark. The frieze is the weakest
+  behind text, since the first moments fade; it is better as a band of its own. The Hopf fibres are the most familiar picture.
+- **How on the site.** The file is a CSS mask over the brand colour, so one file serves light and dark. It fades out under the heading; on a phone it stands below the text.
+  Not on paper. The policy allows it (`img-src 'self'`). Only behind heads of pages, never behind a table. A screen reader hears nothing, as for the signs of the atlases (SPEC §13.30).
+- **One line of truth.** Each page with a backdrop says somewhere what it shows ("The lines are fibres of 6η"), with a link to the picture alone. Otherwise a reader takes it for a stock image.
+- **Also for** preview images, slides and posters; the lines are vectors. S for the first, and less for each further one.
+
+## 1. The five interactive ones, in this order
 
 ### 1.1 The film of 2η = 0 [M] (sketched)
 
@@ -166,9 +189,10 @@ looked at in light, dark and at 375 px. Not checked: screen readers, Safari, Fir
 - **Drawings of S¹⁵ → S⁸.** Too many dimensions are lost; nothing seen would be true.
 - **Images from a generator.** They look like mathematics and are not. Excluded by the task as well.
 - **Three-dimensional bars for tables.** They hide values that the grid shows.
-- **A moving background on the home page.** It costs attention on every visit and says nothing.
+- **A moving background on the home page.** A still one is §0. A moving one costs attention on every visit and says nothing.
 
 ## 6. The proposal
 
-Build the film (§1.1) first and put the Hopf link (§1.4) before it: together they tell why ℤ becomes ℤ/2, on the page of the first stem. Then the spiral, which is the cheapest.
+First the backdrops (§0): choose one to three, and whether they stand on single pages or on every head. The rest is a choice of its own:
+build the film (§1.1) first and put the Hopf link (§1.4) before it: together they tell why ℤ becomes ℤ/2, on the page of the first stem. Then the spiral, which is the cheapest.
 K3 third, on the page of the third stem. The octonions last. Open for Konrad: which to build; whether pictures stand on the pages of the stems or on a page of their own.
