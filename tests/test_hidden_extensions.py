@@ -6,6 +6,7 @@ import csv
 from pathlib import Path
 from typing import Any
 
+import cofibre_transport as ct
 import hidden_extensions as he
 import pytest
 
@@ -15,11 +16,7 @@ DATA = Path(__file__).parent / "fixtures/hidden-extensions"
 @pytest.fixture(scope="module")
 def rows() -> dict[tuple[str, str], dict[str, Any]]:
     boundaries = he.read_boundaries(DATA / "differentials.csv")
-    with (DATA / "groups.csv").open() as fh:
-        groups = {
-            (int(r["stem"]), int(r["weight"])): he.Group(r, boundaries)
-            for r in csv.DictReader(fh)
-        }
+    groups = he.read_groups(DATA / "groups.csv", boundaries)
     found = he.forced(
         groups,
         he.read_maps(DATA / "maps.csv"),
@@ -73,3 +70,22 @@ def test_group_filtration() -> None:
         (2,): (3, {0}),
     }
     assert group.form((2,), 2) == frozenset() and group.form((1,), 2) is None
+
+
+def test_rule_e_on_q2() -> None:
+    """Q_2 is not a permanent cycle, and a class of the ledger that contradicts this is an error."""
+    rule = he.Homotopy(DATA / "groups.csv", DATA)
+    with (DATA / "ledger.csv").open() as fh:
+        out = {
+            (
+                (int(r["stem"]), int(r["filtration"]), int(r["index"])),
+                int(r["tau_power"]),
+            ): ct.Verdict(r["status"], r["rule"], r["detail"], r["open_pages"])
+            for r in csv.DictReader(fh)
+        }
+    q2 = (57, 7, 0), 0
+    dead, _ = rule.study(out, set())
+    assert set(dead) == {q2}
+    out[q2] = ct.Verdict("survives", "test")
+    with pytest.raises(ArithmeticError):
+        rule.study(out, set())

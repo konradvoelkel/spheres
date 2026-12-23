@@ -5,6 +5,9 @@
 G.csv is written by `algnov groups` and its `groups_basis.py`: the homotopy groups of the cofibre with their filtration and
 the multiplications. DIR has maps.csv (the maps i and p on Ext) and differentials.csv of the cofibre, LEDGER.csv is that of
 `cofibre_transport.py`. Statements and proofs: `research/hidden-extensions.md`. No published extension is an input.
+
+`Homotopy` is the same as rule E of `complex_transport.py --groups G.csv --groups-cofibre DIR`: classes that are not permanent cycles, and
+classes that are because they detect a product.
 """
 
 from __future__ import annotations
@@ -14,8 +17,13 @@ import csv
 import gzip
 import itertools
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Iterator, Mapping
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from cofibre_transport import Elt, Verdict
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -161,7 +169,7 @@ class Group:
 class Sphere:
     """Ext over C with products, and what the ledger says about its classes."""
 
-    def __init__(self, ledger: Path):
+    def __init__(self, ledger: Path | None = None):
         self.weight: dict[tuple[int, int, int], int] = {}
         self.torsion: dict[tuple[int, int, int], int] = {}
         self.products: dict[tuple[int, int, int, str], str] = {}
@@ -176,6 +184,8 @@ class Sphere:
         for n, f, index in self.weight:
             self.at[n, f].append(index)
         self.status: dict[tuple[int, int, int, int], tuple[str, str, str]] = {}
+        if ledger is None:
+            return
         with ledger.open() as fh:
             for r in csv.DictReader(fh):
                 key = (
@@ -185,6 +195,17 @@ class Sphere:
                     int(r["tau_power"]),
                 )
                 self.status[key] = r["status"], r["detail"], r["open_pages"]
+
+    def learn(self, out: Mapping[Elt, Verdict], mortal: set[Elt]) -> None:
+        """The ledger while it grows; `mortal`: open classes that are not permanent cycles."""
+        self.status = {
+            (*g, j): (
+                "dies" if (g, j) in mortal else v.status,
+                v.detail,
+                v.pages,
+            )
+            for (g, j), v in out.items()
+        }
 
     def basis(self, degree: Degree) -> list[tuple[int, int]]:
         n, f, w = degree
@@ -264,11 +285,7 @@ class Sphere:
                     else None
                 )
                 if m is None:
-                    if (
-                        status == "dies"
-                        or not pages
-                        or str(r) in pages.split(",")
-                    ):
+                    if pages in ("", "all") or str(r) in pages.split(","):
                         complete = False
                 elif int(m[1]) == r:
                     terms = set()
@@ -393,7 +410,7 @@ class Search:
 
     def detecting(
         self, degree: Degree, images: set[Vector]
-    ) -> list[tuple[int, str]]:
+    ) -> list[tuple[Degree, Element]]:
         """The classes that may detect the product of an element that x, in this degree, detects."""
         out = []
         for k in range(
@@ -409,7 +426,7 @@ class Search:
                     continue
                 value = self.inclusion(place, y)
                 if value is None or value in forms:
-                    out.append((k, self.sphere.name(place, y)))
+                    out.append((place, y))
         return out
 
     def row(
@@ -418,7 +435,7 @@ class Search:
         degree: Degree,
         x: Element,
         proved: bool,
-        found: list[tuple[int, str]],
+        found: list[tuple[Degree, Element]],
     ) -> Row:
         return {
             "cell": cell,
@@ -429,13 +446,16 @@ class Search:
             "weight": degree[2],
             "source": self.sphere.name(degree, x),
             "target_filtrations": " ".join(
-                str(k) for k in sorted({k for k, _ in found})
+                str(k) for k in sorted({d[1] for d, _ in found})
             ),
             "candidates": len(found),
-            "targets": " | ".join(y for _, y in found[:8]),
+            "targets": " | ".join(self.sphere.name(*y) for y in found[:8]),
         }
 
-    def bottom(self) -> list[Row]:
+    def bottom(
+        self,
+    ) -> list[tuple[Degree, Element, list[tuple[Degree, Element]]]]:
+        """The first statement: x, and what may detect its product with h."""
         out = []
         for f in sorted({k for k, _ in self.classes}):
             degree = self.group.stem, f, self.group.weight
@@ -455,15 +475,7 @@ class Search:
                     images = self.images((f, form))
                     if all(any(b) for b in images) and self.hidden(degree, x):
                         found = self.detecting(degree, images)
-                        out.append(
-                            self.row(
-                                "bottom",
-                                degree,
-                                x,
-                                self.sphere.permanent(degree, x),
-                                found,
-                            )
-                        )
+                        out.append((degree, x, found))
         return out
 
     def top(self) -> list[Row]:
@@ -487,7 +499,9 @@ class Search:
                 if e is not None and e[1] and self.sphere.lives(*e)
             ]
             if len(known) == len(ends):
-                found = sorted({(e[0][1], self.sphere.name(*e)) for e in known})
+                found = sorted(
+                    set(known), key=lambda e: (e[0][1], self.sphere.name(*e))
+                )
                 out.append(
                     self.row("top", *start, self.sphere.lives(*start), found)
                 )
@@ -507,22 +521,91 @@ def project(
     return (n, f, w), out
 
 
-def forced(
-    groups: dict[tuple[int, int], Group],
-    maps: Maps,
-    boundaries: Boundaries,
-    sphere: Sphere,
-) -> list[Row]:
-    out = []
+type Groups = dict[tuple[int, int], Group]
+
+
+def read_groups(path: Path, boundaries: Boundaries) -> Groups:
+    with path.open() as fh:
+        return {
+            (int(r["stem"]), int(r["weight"])): Group(r, boundaries)
+            for r in csv.DictReader(fh)
+        }
+
+
+def searches(
+    groups: Groups, maps: Maps, boundaries: Boundaries, sphere: Sphere
+) -> Iterator[Search]:
     for (n, w), group in sorted(groups.items()):
         for factor, (dn, dw, _) in FACTORS.items():
             goal = groups.get((n + dn, w + dw))
             if goal is not None and (
                 factor == "2" or group.products[factor] is not None
             ):
-                search = Search(group, goal, factor, maps, boundaries, sphere)
-                out += search.bottom() + search.top()
+                yield Search(group, goal, factor, maps, boundaries, sphere)
+
+
+def forced(
+    groups: Groups, maps: Maps, boundaries: Boundaries, sphere: Sphere
+) -> list[Row]:
+    out = []
+    for s in searches(groups, maps, boundaries, sphere):
+        out += [
+            s.row("bottom", d, x, sphere.permanent(d, x), found)
+            for d, x, found in s.bottom()
+        ]
+        out += s.top()
     return out
+
+
+class Homotopy:
+    """Rule E: what the homotopy groups of the cofibre say about permanent cycles of the sphere."""
+
+    def __init__(self, groups: Path, cofibre: Path) -> None:
+        self.boundaries = read_boundaries(cofibre / "differentials.csv")
+        self.maps = read_maps(cofibre / "maps.csv")
+        self.groups = read_groups(groups, self.boundaries)
+        self.sphere = Sphere()
+        self.tally: Counter[str] = Counter()
+
+    def unknown(self, degree: Degree, x: Element) -> list[Elt]:
+        """The summands of x that are not known to be permanent cycles."""
+        n, f, _ = degree
+        return [
+            ((n, f, g), j)
+            for g, j in x
+            if not self.sphere.permanent(degree, frozenset({(g, j)}))
+        ]
+
+    def study(
+        self, out: Mapping[Elt, Verdict], mortal: set[Elt]
+    ) -> tuple[dict[Elt, str], dict[Elt, str]]:
+        """Open classes that are not permanent cycles, and open classes that are, with the reason."""
+        self.sphere.learn(out, mortal)
+        self.tally.clear()
+        dead: dict[Elt, str] = {}
+        cycles: dict[Elt, str] = {}
+        for s in searches(self.groups, self.maps, self.boundaries, self.sphere):
+            for degree, x, found in s.bottom():
+                left = self.unknown(degree, x)
+                self.tally[
+                    "permanent sources" if not left else "open sources"
+                ] += 1
+                if not found:
+                    if not left:
+                        raise ArithmeticError(
+                            f"{s.factor} on {self.sphere.name(degree, x)}: nothing detects the product"
+                        )
+                    if len(left) == 1:
+                        dead[left[0]] = (
+                            f"{s.factor} times it would not be zero in the cofibre, and no class can detect that product"
+                        )
+                elif not left and len(found) == 1:
+                    rest = self.unknown(*found[0])
+                    if len(rest) == 1:
+                        cycles[rest[0]] = (
+                            f"it detects {s.factor} times {self.sphere.name(degree, x)}"
+                        )
+        return dead, cycles
 
 
 def main() -> None:
@@ -533,10 +616,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
     boundaries = read_boundaries(args.cofibre / "differentials.csv")
-    groups = {}
-    with args.groups.open() as fh:
-        for r in csv.DictReader(fh):
-            groups[int(r["stem"]), int(r["weight"])] = Group(r, boundaries)
+    groups = read_groups(args.groups, boundaries)
     rows = forced(
         groups,
         read_maps(args.cofibre / "maps.csv"),

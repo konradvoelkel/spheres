@@ -65,7 +65,7 @@ def setting(
     s = cx.Sphere(ext, ct.Cofibre(), ct.Maps())
     rule = object.__new__(cx.RuleM)
     rule.sphere, rule.tally, rule.checked = s, Counter(), False
-    rule.spoke = set()
+    rule.spoke, rule.mortal, rule.homotopy = set(), {}, None
     rule.complexes = [pt.Products(tmp_path, s, last_stem, limit)]
     return rule, {(A, 0): CYCLE, (E, 0): OPEN} | out
 
@@ -217,3 +217,63 @@ def test_tables_with_other_classes_are_refused(tmp_path: Path) -> None:
     rule.sphere.ext.weight[T] = 12
     with pytest.raises(ArithmeticError):
         pt.Products(tmp_path, rule.sphere, 60)
+
+
+U = (18, 7, 0)
+T_DIES = ct.Verdict("dies", "B1!", "d_2(x) = 18.7.0")
+
+
+def test_a_target_is_a_permanent_cycle(tmp_path: Path) -> None:
+    """Rule K: t supports a d_2, so it is no target and e is a permanent cycle."""
+    rule, out = setting(
+        tmp_path, {}, {(E, 0): OPEN, (T, 0): T_DIES}, extra={U: 11}
+    )
+    verdict = decided(rule, out)
+    assert (verdict.status, verdict.rule) == ("survives", "K")
+
+
+def test_a_target_that_may_be_a_cycle_stays(tmp_path: Path) -> None:
+    """Rule K says nothing if t is open, or if the value of its differential may be zero on E_3."""
+    rule, out = setting(
+        tmp_path, {}, {(E, 0): OPEN, (T, 0): OPEN}, extra={U: 11}
+    )
+    assert decided(rule, out).status == "open"
+    source = (
+        19,
+        6,
+        0,
+    )  # its d_2 is not known, so it may hit the target of the d_3 of t
+    dies = ct.Verdict("dies", "B1!", "d_3(x) = 18.8.0")
+    known = {(E, 0): OPEN, (T, 0): dies, (source, 0): OPEN}
+    rule, out = setting(tmp_path, {}, known, extra={(18, 8, 0): 11, source: 11})
+    rule.know(out, 40)
+    assert rule.sphere.may_be_permanent((19, 5, 11), 1)
+    out[source, 0] = CYCLE
+    rule.know(out, 40)
+    assert not rule.sphere.may_be_permanent((19, 5, 11), 1)
+
+
+def test_not_a_permanent_cycle(tmp_path: Path) -> None:
+    """Rule E: with one page and one value left the differential is known; with no page left something is wrong."""
+    rule, out = setting(tmp_path, {}, {(E, 0): OPEN, (T, 0): CYCLE})
+    rule.mortal[E, 0] = "a reason"
+    verdict = decided(rule, out)
+    assert (verdict.status, verdict.detail) == ("dies", "d_2(x) = 19.5.0")
+    rule, out = setting(
+        tmp_path, {}, {(E, 0): OPEN, (T, 0): T_DIES}, extra={U: 11}
+    )
+    rule.mortal[E, 0] = "a reason"
+    with pytest.raises(ArithmeticError):
+        decided(rule, out)
+
+
+def test_a_class_that_dies_keeps_its_pages(tmp_path: Path) -> None:
+    rule, out = setting(
+        tmp_path, {}, {(E, 0): ct.Verdict("open", "-", "", "2,4")}
+    )
+    rule.mortal[E, 0] = "a reason"
+    rule.finish(out)
+    assert (out[E, 0].status, out[E, 0].pages) == ("dies", "2,4")
+    out[E, 0] = CYCLE
+    with pytest.raises(ArithmeticError):
+        rule.finish(out)

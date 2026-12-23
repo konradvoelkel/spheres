@@ -86,6 +86,8 @@ RULE_RESTS_ON = {
     "M": "ext+algnov+maps+complexes",
     "P": "ext+algnov+maps+products",
     "MP": "ext+algnov+maps+complexes+products",
+    "E": "ext+algnov+maps+groups",
+    "K": "ext+algnov+maps",
 }
 
 
@@ -1206,6 +1208,8 @@ class MoreRules(Protocol):
 
     def apply(self, out: dict[Elt, Verdict], max_stem: int) -> int: ...
 
+    def finish(self, out: dict[Elt, Verdict]) -> None: ...
+
 
 def transport(
     ext: Ext,
@@ -1253,6 +1257,8 @@ def transport(
         record_open_pages(rules, ext, out, max_stem)
         if gone:
             apply_classical(ext, out, gone)
+    if more is not None:
+        more.finish(out)
     # looking further up may list more multiples of a free class than the ledger has
     return {e: v for e, v in out.items() if e in listed}
 
@@ -1879,6 +1885,16 @@ def main(
     if rule_m:
         ap.add_argument("--complexes", type=Path)
         ap.add_argument("--products", type=Path)
+        ap.add_argument(
+            "--groups",
+            type=Path,
+            help="rule E: the groups for `hidden_extensions.py`",
+        )
+        ap.add_argument(
+            "--groups-cofibre",
+            type=Path,
+            help="with --groups: maps.csv and differentials.csv",
+        )
     ap.add_argument("--max-stem", type=int, default=112)
     # The whole table is loaded: a filtration cut would make the bidegrees above it look empty, and rules Z and
     # B2 would then draw conclusions from an absence that is only the cut.
@@ -1888,9 +1904,19 @@ def main(
 
     if rule_m and not (args.complexes or args.products):
         ap.error("--complexes or --products")
+    if rule_m and bool(args.groups) != bool(args.groups_cofibre):
+        ap.error("--groups and --groups-cofibre go together")
     ext, co, maps, above = read_inputs(args, rule_m is not None)
     more = (
-        rule_m(args.complexes, ext, co, maps, args.products, above)
+        rule_m(
+            args.complexes,
+            ext,
+            co,
+            maps,
+            args.products,
+            above,
+            args.groups and (args.groups, args.groups_cofibre),
+        )
         if rule_m
         else None
     )
