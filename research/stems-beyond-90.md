@@ -89,7 +89,9 @@ cofibre's table read as zero), are in `research/tau-multiples.md`. The count of 
 **Stem 91 is settled**, not by our programs but by published tables: `classical_stable_pi_91_lwx`, from the data set of Lin, Wang and Xu and Lemma 5.65 of Isaksen, Wang
 and Xu.
 
-**Next**: the stems 92 and up in the same way, stem by stem, from the published tables; what they leave open says where our own programs are needed.
+**The stems 92, 97 and the 2-primary part of 110** are settled in the same way, the order in 93; for the others up to 127 there is a range (`data/ext/stem-ranges-lwx-2.json`).
+
+**Next**: the stems with one open factor 2: 94, 98, 101, 104, 105, 109, 123. What the published tables leave open there says where our own programs are needed.
 
 Later, in this order, and not started: the ledger decides which are worth it.
 
