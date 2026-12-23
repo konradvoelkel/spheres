@@ -1718,6 +1718,17 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   const footer = await page.locator("footer").textContent();
   expect(footer).toContain(`commit ${data.commit}`);
   if (data.built) expect(footer).toContain(`(${data.built})`);
+  // who made the citation checks: the page's numbers are those of a count over the data (seven checks of exact
+  // sequences by Claude once stood there as made by a person)
+  const checks = ["entries", "families", "rules", "tables", "map_rules", "sequences"]
+    .flatMap((k) => data[k])
+    .filter((it) => it.verification.level === "citation_checked");
+  const claudes = checks.filter((it) => /^claude/i.test(it.verification.by || "")).length;
+  await expect(page.locator("main")).toContainText(
+    claudes === checks.length
+      ? `all ${checks.length} citation checks were made by Claude`
+      : `${claudes} of the ${checks.length} citation checks were made by Claude`,
+  );
   // /data/ (research/archive/data-api.md): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();

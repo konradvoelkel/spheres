@@ -67,6 +67,7 @@ def test_files_per_atlas_and_one_for_all(tmp_path: Path) -> None:
                 assert (
                     s["localization"] == c["values"][s["value"]]["localization"]
                 )
+                assert not (s["whole_group"] and s["localization"])
     # a rebuild leaves no file of an atlas that is gone
     (data / "gone-cells.json").write_text("{}", encoding="utf-8")
     assert B.main([str(src), str(tmp_path / "atlas-bundle.json")]) == 0
@@ -184,6 +185,16 @@ def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
     assert (
         m["values"][z3["value"]]["sources"][0]["ref"] == "AsokFaselHopkins2025"
     )
+    # whole_group: the group itself, not a part of it
+    assert (c["whole_group"], z3["whole_group"]) == (True, False)
+    for cid, plain in (("4_49", "0"), ("9_54", "Z/9 + Z/3")):
+        part = cell(real, "classical_unstable", cid)
+        v = part["shown"]["sections"]["integral"]
+        assert (v["plain"], v["status"]) == (plain, "proved")
+        assert v["whole_group"] is False
+    unknown_part = cell(real, "motivic_unstable", "8.4_6.0")
+    v = unknown_part["shown"]["sections"]["char0_field"]
+    assert "?" in v["plain"] and v["whole_group"] is False
     # a transported value names the item it came from and the maps it went along
     moved = [
         v
