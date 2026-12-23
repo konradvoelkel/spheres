@@ -2862,10 +2862,11 @@ computations in Rust are connected to the formalisation in Lean.
   `/ext/motivic-c/` and `/ext/large/`: it stands above the published tables, the atlas's two programs and Lean and
   belongs to none of them, so it is the one place where the three can be weighed against each other. The pages it
   serves link it: the lede of `/ext/`, of `/tools/` and of `/lean/`, and the Adams section of every stem page.
-- **What it covers.** Pages, differentials and E∞ as the associated graded of a filtration, so that a count of classes
-  is an order at most; the classical Adams spectral sequence; its motivic form with the weight; the cofibre of τ as the
+- **What it covers.** Pages, differentials and E∞ as the associated graded of a filtration, so that the
+  number of surviving classes gives the order but not the group, and a count with differentials unknown only a bound; the classical Adams spectral sequence; its motivic form with the weight; the cofibre of τ as the
   algebraic Novikov spectral sequence (Gheorghe–Wang–Xu) and exactly what the step back to the sphere does not force
-  (`research/stems-beyond-90.md` §4); one worked stem, 126, with the atlas's own bound.
+  (`research/stems-beyond-90.md` §4); one worked stem, 126, with the atlas's own bound and the
+  better one counted from the dataset of Lin, Wang and Xu.
 - **The three kinds of claim** are named as what they are: a published value with a locator, a table from an unreviewed
   program of the atlas, a Lean proof. The page says that nothing connects the Rust programs and Lean but the subject,
   what a bridge would need (a formal statement, a certificate, a checker) and that the only built piece is the Ext

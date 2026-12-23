@@ -128,6 +128,13 @@ const classList = (cs, c) =>
 
 const stemRange = (table) => Array.from({ length: LAST_STEM + 1 }, (_, k) => k).filter((k) => inStem(table, k).length);
 
+/** The order in the atlas; without a group, what the dataset of Lin, Wang and Xu leaves (the table #ranges). */
+const orderCell = (k) => {
+  const n = stemLength(k);
+  if (n !== null) return powerOf2(n);
+  return RANGES.has(k) ? `<a href="${LARGE.path}#ranges">${rangeText(k).replace(" elements", "")}</a>` : "not known here";
+};
+
 // ---------- classical ----------
 function classicalRow(k) {
   const cs = inStem(EXT.classical, k);
@@ -141,7 +148,7 @@ function classicalRow(k) {
   const gone = n !== null ? cs.length - n : null;
   return (
     `<tr>${lead}<td>${classList(cs, false)}</td><td>${powerOf2(LARGE.stems.get(k).bound)}</td>` +
-    `<td>${n === null ? "not known here" : powerOf2(n)}</td><td>${gone === null ? "" : gone || "none"}</td></tr>`
+    `<td>${orderCell(k)}</td><td>${gone === null ? "" : gone || "none"}</td></tr>`
   );
 }
 const EMPTY = Array.from({ length: LAST_STEM }, (_, i) => i + 1).filter(
@@ -177,7 +184,8 @@ page(EXT.classical.path, {
     '<h2 id="stems">Stem by stem</h2>' +
     `<p>In ${sharp.length} of the stems 1 to ${LAST_STEM} the group is as large as its classes allow. ` +
     "In the others differentials remove the classes counted in the last column. The bound already takes " +
-    `<a href="${LARGE.path}#stems">published differentials</a> into account. No class at all, so no ` +
+    `<a href="${LARGE.path}#stems">published differentials</a> into account. Where the group is not known, the order or a range for it is ` +
+    `<a href="${LARGE.path}#ranges">counted from the dataset of Lin, Wang and Xu</a>. No class at all, so no ` +
     `2-torsion: stems ${EMPTY.map((k) => `<a href="${stemUrl(k)}#adams">${k}</a>`).join(", ")}.</p>` +
     '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
     '<th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
@@ -296,18 +304,17 @@ page(EXT.motivic.path, {
       '<h2 id="stems">What each stem allows</h2><p>The first differentials, d₂, were computed by machine and published by ' +
       `${zenodo(8021736, "Beauvais-Feisthauer–Chatham–Chua")}. The classes they leave bound the 2-primary part of the stable stem; from stem ${BOUND_STEMS[0]} on, ` +
       '<a href="#bounds">longer differentials</a> lower the bound. ' +
-      `For ${unknown.length} of these stems the atlas has no complete value at 2, so there the bound is what it can say. The ` +
-      "group can be much smaller than the bound.</p>" +
+      `For ${unknown.length} of these stems the atlas has no complete value at 2, and the group can be much smaller than the bound. Up to stem ${[...RANGES.keys()].at(-1)} ` +
+      'the column “Order in the atlas” then has the order, or a range for it, <a href="#ranges">counted from the dataset of Lin, Wang and Xu</a>.</p>' +
       '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Classes</th>' +
       '<th scope="col">After d₂</th><th scope="col">2-primary order at most</th><th scope="col">Order in the atlas</th>' +
       '<th scope="col">Further classes over ℂ, killed by a power of τ</th></tr></thead><tbody>' +
       rows
         .map(({ stem, e2, e3, bound, torsion }) => {
-          const n = stemLength(stem);
           const url = stemUrl(stem);
           return (
             `<tr><th scope="row" id="stem-${stem}">${url ? `<a href="${url}#adams">${pi(stem)}</a>` : pi(stem)}</th><td>${e2}</td>` +
-            `<td>${e3}</td><td>${powerOf2(bound)}</td><td>${n === null ? "not known here" : powerOf2(n)}</td>` +
+            `<td>${e3}</td><td>${powerOf2(bound)}</td><td>${orderCell(stem)}</td>` +
             `<td>${torsion ?? "not complete"}</td></tr>`
           );
         })
