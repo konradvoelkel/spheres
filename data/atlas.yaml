@@ -1915,7 +1915,7 @@ vocabularies:
       to_base: same
       description: >-
         $\operatorname{Sp}(1)\cong\operatorname{Spin}(3)$ and $\operatorname{Sp}(2)\cong\operatorname{Spin}(5)$.
-      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.2 (v1, p. 8)'}]
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.2 and 4.7 (v1, pp. 8–9)'}]
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
     - id: eval_mexc
       label: Quotient by $\operatorname{SL}_3$
@@ -10180,7 +10180,7 @@ map_rules:
     statement: >-
       The split groups $\operatorname{Sp}_2\cong\operatorname{Spin}_3$ and $\operatorname{Sp}_4\cong\operatorname{Spin}_5$ over $\mathbb{R}$ give isomorphisms of the complex points with conjugation.
     citations:
-      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.2 (v1, p. 8)'}
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.2 and 4.7 (v1, pp. 8–9)'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
