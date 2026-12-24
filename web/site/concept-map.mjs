@@ -14,6 +14,7 @@ import { ATLAS_BUTTON, valuesIn } from "./console.mjs";
 // two atlases becomes an arrow with its label; an atlas without a place here goes to the end of the lower row.
 // Inline on /maps/ and the home page (styled by style.css), and standalone at /assets/atlas-map.svg (own colours).
 const BOX = { w: 170, h: 70 };
+const MARGIN = -40; // the left edge of the picture: room for the arrows past the first column
 const COLUMNS = [95, 415, 735, 1055];
 const ROWS = [660, 890, 1060, 355, 50];
 const PLACE = {
@@ -90,7 +91,7 @@ const STANDALONE = {
   kind: 'fill="#16191d" font-size="14"',
   count: 'fill="#5b6470" font-size="11.5"',
   edge: 'fill="none" stroke="#5b6470" stroke-width="1.6"',
-  label: 'fill="#005b5c" font-size="13"',
+  label: 'fill="#005b5c" font-size="13" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"',
   head: 'fill="#5b6470"',
 };
 
@@ -130,12 +131,22 @@ function arrowShape(e) {
   const labels =
     a.x === b.x
       ? maps.map((m, i) => [m, a.x + 10, ym + 5 + 17 * i, "start"]) // stabilization, inverting η: down a column
-      : [[m1, xm + (b.x < a.x ? 16 : 8), ym, "start"]];
+      : a.row === 4
+        ? [[m1, xm - 8, ym, "end"]] // to the left, away from the arrow straight down
+        : [[m1, xm + (b.x < a.x ? 16 : 8), ym, "start"]];
   return { path: `M${a.x},${y1} L${b.x},${y2}`, labels };
 }
 
-/** Down a column past the atlases in between, close to the next column, where no label is; its label in the lower part. */
+/** Down a column past the atlases in between; its label in the lower part. From the first column in the left margin, else
+ * close to the next column, where no label is. */
 function bypass({ a, b, maps }) {
+  if (a.x === COLUMNS[0]) {
+    const [left, side] = [a.x - BOX.w / 2, MARGIN + 14];
+    const path =
+      `M${left},${a.y} C${left - 15},${a.y} ${side},${a.y + 5} ${side},${a.y + 40} ` +
+      `L${side},${b.y - 40} C${side},${b.y - 5} ${left - 20},${b.y} ${left - 3},${b.y}`;
+    return { path, labels: maps.map((m, i) => [m, side + 9, b.y - 100 + 17 * i, "start"]) };
+  }
   const top = a.y + BOX.h / 2;
   const side = a.x + 212;
   const path =
@@ -173,7 +184,7 @@ function conceptMap(standalone = false) {
     const { path, labels } = arrowShape(e);
     const link = ([m, x, y, anchor, text = mapLabel(m)]) =>
       `<a href="${esc(mapUrl(m.id))}"><text x="${x}" y="${y}" text-anchor="${anchor}" ${look.label}>${text}</text></a>`;
-    return `<path d="${path}" ${look.edge} marker-end="url(#${marker})"/>${labels.map(link).join("")}`;
+    return { line: `<path d="${path}" ${look.edge} marker-end="url(#${marker})"/>`, text: labels.map(link).join("") };
   };
   const node = (id) => {
     const { x, y } = POS[id];
@@ -191,18 +202,22 @@ function conceptMap(standalone = false) {
     );
   };
   const boxes = Object.values(POS);
-  const width = Math.max(...boxes.map((p) => p.x)) + BOX.w / 2 + 15;
+  const edges = ARROWS.map(edge);
+  // on the right the label of an arrow down the last column needs more room than its box
+  const width = Math.max(...boxes.map((p) => p.x)) + BOX.w / 2 + 55 - MARGIN;
   const height = Math.max(...boxes.map((p) => p.y)) + BOX.h / 2 + 12;
   const size = `width="${width}" height="${height}"`;
   const own = standalone ? ` ${size} font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"` : "";
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="concept-map-svg" ` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARGIN} 0 ${width} ${height}" class="concept-map-svg" ` +
     `aria-labelledby="${title}"${own}>` +
     `<title id="${title}">The ${ATLAS_ORDER.length} atlases of ${esc(SITE)} and the maps between them</title>` +
     `<defs><marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" ` +
     `orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" ${look.head}/></marker></defs>` +
-    (standalone ? `<rect ${size} fill="#ffffff"/>` : "") +
-    ARROWS.map(edge).join("") +
+    (standalone ? `<rect x="${MARGIN}" ${size} fill="#ffffff"/>` : "") +
+    // the labels after all the lines: a line that meets a label breaks off behind it
+    edges.map((e) => e.line).join("") +
+    edges.map((e) => e.text).join("") +
     ATLAS_ORDER.map(node).join("") +
     "</svg>"
   );

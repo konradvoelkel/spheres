@@ -15,6 +15,11 @@
   color: var(--conditional);
   margin-right: 0.1rem;
 }
+/* Two marks above the value ("sh" and †, or † and ✓): the value sits lower, so that they do not meet its superscripts. */
+.cell.fallback,
+.cell:has(.hyp) {
+  padding-top: 0.95rem;
+}
 /* Proved in Lean (UX review 2026-12-07): a word and a tint, not a second small sign beside the ✓ (Konrad, 2026-12-16). */
 .lean-mark {
   color: var(--brand);

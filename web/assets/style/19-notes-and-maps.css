@@ -114,6 +114,10 @@
 .concept-map-svg .cm-lab {
   fill: var(--brand);
   font-size: 13px;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 .concept-map-svg a:hover .cm-lab,
 .concept-map-svg a:focus .cm-lab {
