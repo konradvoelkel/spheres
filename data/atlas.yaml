@@ -7029,7 +7029,7 @@ rules:
     status: proved
     statement: >-
       **Rationalized.** Over a perfect field $k$, $\pi_{s,-1}(\mathbb{1}_k)\otimes\mathbb{Q}=0$ for every $s\geq0$. By
-      Déglise–Fasel–Khan–Jin (the family `dfjk_rational_stems_fields`, $m=s+1$) the group is the Adams weight 1 piece
+      Déglise–Fasel–Khan–Jin (the formula of the family `dfjk_rational_stems_fields`, here with $w=-1$, $m=s+1$) the group is the Adams weight 1 piece
       $K^{(1)}_{s+2}(k)\otimes\mathbb{Q}$, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(1))$; and in weight 1,
       $\mathbb{Z}(1)\simeq\mathcal{O}^*[-1]$, so $H^{p,1}(k,\mathbb{Z})$ is $k^\times$ for $p=1$, $\operatorname{Pic}(k)=0$ for
       $p=2$, and $0$ otherwise. In weights $w\leq-2$ the same groups are $H^{-s}(k,\mathbb{Q}(-w))$, whose vanishing for
@@ -14343,9 +14343,9 @@ families:
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
   - id: dfjk_rational_stems_fields
     atlas: motivic_stable
-    title: Rationally, the positive Milnor–Witt stems of negative weight over a field are rational K-theory
+    title: Rationally, the positive Milnor–Witt stems of weight at most $-2$ over a field are rational K-theory
     params: [m, w]
-    where: m >= 1 and w <= -1
+    where: m >= 1 and w <= -2
     source: {s: m + w, w: w}
     base: {id: perfect_field}
     level: sections
@@ -14357,7 +14357,9 @@ families:
       **Rationalized.** Over a field $k$, for Milnor–Witt stem $m\geq1$ and weight $w\leq-1$,
       $\pi_{s,w}(\mathbb{1}_k)\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(k)\otimes\mathbb{Q}$, the Adams weight $-w$ piece of rational
       K-theory, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(-w))$. The Witt summand of the general formula is
-      Zariski cohomology of a field in negative degree and vanishes. Over number fields these groups are not zero (note
+      Zariski cohomology of a field in negative degree and vanishes. In weight $-1$ the same formula gives
+      $K^{(1)}_{s+2}(k)\otimes\mathbb{Q}$, which is $0$; there the rule `mvw_rational_weight_minus_one_vanishing` gives the
+      value, so the family is recorded for $w\leq-2$, where over number fields not all of these groups are zero (note
       `motivic_serre_finiteness`); for $w\geq0$, $m\neq0$ the groups are torsion (Ananyevskiy–Levine–Panin), not recorded
       here.
     sketch: >-

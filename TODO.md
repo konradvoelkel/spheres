@@ -259,10 +259,8 @@ over finite fields until after v1.0.
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 
 Display (correctness first):
-- [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field: the rule `mvw_rational_weight_minus_one_vanishing` gives $0$
-  in weight −1 (67 stable, 156 unstable cells), but the family `dfjk_rational_stems_fields` still prints the unevaluated
-  symbol beside it. Code: evaluations for group symbols with two indices (`KadamsQ`, like the sheaves' `evaluations`), or a
-  rule that a $0$ of the same localization replaces an unevaluated value. Over Spec ℤ not done.
+- [ ] Over Spec ℤ the family `dfjk_rational_stems_spec_z` prints the unevaluated $K^{(1)}_j\otimes\mathbb{Q}$ in weight −1; over fields the
+  cells show $0$. A $0$ over Spec ℤ needs a source of its own (weight 1 motivic cohomology of $\mathbb{Z}$).
 
 Finding one's way:
 - [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).

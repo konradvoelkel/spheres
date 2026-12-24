@@ -4760,6 +4760,7 @@ than as `unclear`. No value enters.
   for $q\leq1$ outside $(0,0),(1,1),(2,1)$. New rule `mvw_rational_weight_minus_one_vanishing`: $\pi_{s,-1}(\mathbb{1}_k)\otimes\mathbb{Q}=0$ for
   $s\geq0$ over a perfect field, with Déglise–Fasel–Khan–Jin as read on 2026-12-05. It reaches 67 stable and 156 unstable cells. The family
   `dfjk_rational_stems_fields` still prints $K^{(1)}_j\otimes\mathbb{Q}$ beside the $0$: group symbols with two indices have no evaluations yet.
+  (2026-12-24: the family is limited to $w\leq-2$, so these cells show the $0$; no new reading.)
   The reference `MazzaVoevodskyWeibel2006` is new.
 - **Kachi**, *Homotopy groups of compact Lie groups $E_6$, $E_7$ and $E_8$* (Nagoya 1968), Proposition 4.4 on p. 132 and its proof through the
   tables (4.10), (3.13), (4.11) and (4.16) on pp. 121 and 131–133, read on the page images at 220 dpi: $\pi_{23}(E_7:2)=Z+Z_2+Z_2$, where the
