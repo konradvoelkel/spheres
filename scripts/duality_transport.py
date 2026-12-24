@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING
 
 import cofibre_transport as ct
 from cofibre_transport import Elt, Trideg, Verdict
+from proof_trace import Ids, begin, end, note_ids
 
 if TYPE_CHECKING:
     from complex_transport import Complex, Values
@@ -60,9 +61,11 @@ class Duality:
         self.complexes, self.products = complexes, products
         self.s, self.orders = products.s, dict(orders or {})
         self.letter = "O" if self.orders else "F"
-        self.lives: dict[tuple[str, Elt], Life] = {}
+        self.lives: dict[tuple[str, Elt], tuple[Life, Ids]] = {}
         self.ends: dict[tuple[str, Elt], int] = {}
-        self.pairs: dict[Trideg, list[tuple[int, int, Life, str | None]]] = {}
+        self.pairs: dict[
+            Trideg, list[tuple[int, int, Life, str | None, Ids]]
+        ] = {}
 
     def learn(self, out: dict[Elt, Verdict], max_stem: int) -> None:
         """Every product y a of the table, with the page to which rule F speaks about it. After `Products.learn`."""
@@ -78,12 +81,15 @@ class Duality:
                     if y in cycle:  # rule P
                         continue
                     for m in self.complexes:
-                        end = self.end(m, y)
-                        if end < 2:
+                        last = self.end(m, y)
+                        if last < 2:
                             continue
                         life = self.life(m, a)
                         if life[0] >= 2 or life[1]:
-                            self.pairs[got[0]].append((got[1], end, life, by))
+                            ids = self.lives[m.name, a][1]
+                            self.pairs[got[0]].append(
+                                (got[1], last, life, by, ids)
+                            )
 
     def end(self, m: Complex, y: Elt) -> int:
         """The last page r with d_r(j(y)) = 0 proved, all shorter ones being zero too."""
@@ -119,11 +125,14 @@ class Duality:
     def life(self, m: Complex, a: Elt) -> Life:
         key = m.name, a
         if key not in self.lives:
+            out = self.s.hidden.out
+            outer = begin(out)
             try:
-                self.lives[key] = self._life(m, a)
+                life = self._life(m, a)
             except m.unknown:
-                self.lives[key] = 0, None
-        return self.lives[key]
+                life = 0, None
+            self.lives[key] = life, end(out, outer, False)
+        return self.lives[key][0]
 
     def _life(self, m: Complex, a: Elt) -> Life:
         """The longest life of a lift, for the worst of the cosets of reductions that are possible."""
@@ -178,14 +187,17 @@ class Duality:
         self.s.basis(deg)
         x = 1 << self.s.ext.index[e][1]
         out: Values = {}
-        for v, end, (last, then), factor in self.pairs.get(deg, ()):
-            if not self.products.permanent(deg, v ^ x):
-                continue
-            for r in pages:
-                if r <= min(end, last):
-                    narrow(out, r, {0})
-            if then and then[0] in pages and then[0] <= end and factor:
-                self.next(deg, then, factor, out)
+        ledger = self.s.hidden.out
+        for v, stop, (last, then), factor, ids in self.pairs.get(deg, ()):
+            outer, old = begin(ledger), dict(out)
+            if self.products.permanent(deg, v ^ x):
+                note_ids(ledger, ids)
+                for r in pages:
+                    if r <= min(stop, last):
+                        narrow(out, r, {0})
+                if then and then[0] in pages and then[0] <= stop and factor:
+                    self.next(deg, then, factor, out)
+            end(ledger, outer, out != old)
         return out or None
 
     def next(

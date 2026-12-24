@@ -29,7 +29,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import cofibre_transport as ct
-from cofibre_transport import Elt, Gen, Space, Trideg, Verdict
+from cofibre_transport import Elt, Gen, Trideg, Verdict
+from proof_trace import Span, begin, end, ids_of, note, note_ids
 
 if TYPE_CHECKING:
     from complex_transport import Sphere, Values
@@ -80,7 +81,7 @@ class Products:
                         self.table[a, g] = r[a]
         self.out: dict[Elt, Verdict] = {}
         self.use: list[str] = []
-        self.cycles: dict[Trideg, Space] = {}
+        self.cycles: dict[Trideg, Span] = {}
         self.multiples: dict[Trideg, list[tuple[int, str, Elt]]] = {}
 
     def degree(self, e: Elt) -> Trideg:
@@ -132,24 +133,25 @@ class Products:
             if e[0] == (0, 1, 0)  # h_0 detects 2
             or (e in out and out[e].status == "survives")
         ]
-        spans: dict[Trideg, Space] = defaultdict(Space)
+        spans: dict[Trideg, Span] = defaultdict(Span)
         todo = []
+        of = {a: ids_of(out, self.factors[a][0]) for a in self.use}
         for e, v in out.items():
             deg = self.degree(e)
             self.s.basis(deg)
             x = 1 << self.s.ext.index[e][1]
-            if v.status == "survives" and spans[deg].add(x):
-                todo.append((deg, x))
+            if v.status == "survives" and spans[deg].add(x, ids_of(out, e)):
+                todo.append((deg, x, ids_of(out, e)))
         while todo:
-            deg, x = todo.pop()
+            deg, x, why = todo.pop()
             for a in self.use:
                 f = self.factors[a][1]
                 to = deg[0] + f[0], deg[1] + f[1], deg[2] + f[2]
                 if to[0] > max_stem:
                     continue
                 y = self.times_vector(a, deg, x)
-                if y and spans[to].add(y):
-                    todo.append((to, y))
+                if y and spans[to].add(y, why | of[a]):
+                    todo.append((to, y, why | of[a]))
         self.cycles = dict(spans)
         self.multiples = defaultdict(list)
         for e, v in out.items():
@@ -161,7 +163,9 @@ class Products:
                     self.multiples[got[0]].append((got[1], a, e))
 
     def permanent(self, deg: Trideg, v: int) -> bool:
-        return not v or (deg in self.cycles and v in self.cycles[deg])
+        why = self.cycles[deg].why(v) if deg in self.cycles else None
+        note_ids(self.out, why or ())
+        return not v or why is not None
 
     def differential(self, deg: Trideg, v: int, page: int) -> int | None:
         """d_page of v if v is known to survive to E_page and the value is known."""
@@ -190,10 +194,16 @@ class Products:
         for a in self.use:
             got = self.times(a, e)
             if got is not None:
+                outer, old = begin(self.out), dict(out)
+                note(self.out, self.factors[a][0])
                 self.from_multiple(a, deg, got, pages, out)
+                end(self.out, outer, out != old)
         for v, a, y in self.multiples.get(deg, ()):
+            outer, old = begin(self.out), dict(out)
             if y != e and self.permanent(deg, v ^ x):
+                note(self.out, self.factors[a][0])
                 self.from_factor(a, y, deg, pages, out)
+            end(self.out, outer, out != old)
         return out or None
 
     def from_multiple(

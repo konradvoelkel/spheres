@@ -21,12 +21,16 @@ import csv
 import gzip
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import combinations
 from pathlib import Path
 from typing import Protocol
+
+import proof_trace
+from proof_trace import Ledger, Span, fresh, ids_of, note
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "data/ext/motivic-c-large.csv.gz"
@@ -65,9 +69,8 @@ LEDGER_COLUMNS = [
 #
 # This matters for one question in particular: `data/ext/stem-bounds-2.json` is itself built from the same
 # algnov data, so a line resting on `algnov` is **not** independent of that bound, and agreement between the
-# two is not confirmation. Where a rule reads the verdicts on other classes (`FROM_VERDICTS`), the dependency is
-# not traced: it gets every input that any verdict of the same ledger uses, since claiming a dependency that may
-# not be there is the safe direction for a question about independence.
+# two is not confirmation. A rule that reads the verdicts on other classes (`FROM_VERDICTS`) rests on their inputs
+# too: the ledger takes them from the proof tree (`proof_trace.inputs`), and `replay_proofs.py` checks that no premise is missing there.
 RULE_RESTS_ON = {
     "Z": "ext",
     "B1": "ext+algnov+maps",
@@ -115,26 +118,18 @@ FROM_VERDICTS = {
 }
 
 
-def inputs_of(verdicts: Iterable[Verdict]) -> str:
-    """Every input that a verdict of this ledger uses directly."""
-    used = {
-        part
-        for v in verdicts
-        if v.status != "open"
-        for rule in v.rule.split("+")
-        for part in RULE_RESTS_ON.get(rule, "ext+algnov+maps").split("+")
-    }
-    order = [*RULE_RESTS_ON["C"].split("+"), *LATER_INPUTS]
-    return "+".join(x for x in order if x in used)
+INPUTS = [*RULE_RESTS_ON["C"].split("+"), *LATER_INPUTS]
 
 
-def rests_on(v: Verdict, inputs: str) -> str:
-    """The inputs a verdict may depend on, `inputs` being those of the ledger; empty where nothing is concluded."""
-    if v.status == "open":
-        return ""
-    if FROM_VERDICTS & set(v.rule.split("+")):
-        return inputs
-    return RULE_RESTS_ON.get(v.rule, "ext+algnov+maps")
+def inputs_of_rule(rule: str) -> list[str]:
+    return RULE_RESTS_ON.get(rule, "ext+algnov+maps").split("+")
+
+
+def rests_on(v: Verdict, inputs: Iterable[str]) -> str:
+    """The inputs in the proof tree of a verdict, in a fixed order; empty where nothing is concluded."""
+    return (
+        "" if v.status == "open" else "+".join(sorted(inputs, key=INPUTS.index))
+    )
 
 
 # h_0, h_1, h_2, h_3 are permanent cycles; (stem, weight) of each.
@@ -748,6 +743,9 @@ class Rules:
 
     def __init__(self, ext: Ext, co: Cofibre, maps: Maps) -> None:
         self.ext, self.co, self.maps = ext, co, maps
+        self.names: dict[Trideg, list[tuple[int, str]]] = defaultdict(list)
+        for name, (deg, i) in co.index.items():
+            self.names[deg].append((i, name))
 
     def i_of(self, e: Elt) -> tuple[Trideg, int] | None:
         """i(tau^j g): the recorded image for j = 0 and zero for j > 0, since ker i = tau Ext."""
@@ -896,9 +894,7 @@ class HiddenTau:
             if found is not None:
                 self.known[e] = found
         self.derived: dict[Elt, tuple[Known, Elt]] = {}
-        self.names: dict[Trideg, list[tuple[int, str]]] = defaultdict(list)
-        for name, (deg, i) in self.co.index.items():
-            self.names[deg].append((i, name))
+        self.names = rules.names
 
     def tau(self, deg: Trideg, v: int, k: int) -> tuple[Trideg, int]:
         """tau^k v."""
@@ -1011,17 +1007,21 @@ class HiddenTau:
         """The differential of e on a page < `page`: (0, 0) if there is none, None if that is not known."""
         if e in self.known:
             r, _, target = self.known[e]
+            note(self.out, e)
             return (r, target) if r < page else (0, 0)
         old = self.out.get(e, Verdict("open", "-"))
         if old.status == "survives":
+            note(self.out, e)
             return 0, 0
         if e in self.derived and self.derived[e][0][0] >= page:
+            self.cite(e)
             return 0, 0
         if (
             old.status == "open"
             and old.pages not in ("", "all")
             and min(map(int, old.pages.split(","))) >= page
         ):
+            note(self.out, e)
             return 0, 0
         g, j = e
         if not j:
@@ -1034,12 +1034,19 @@ class HiddenTau:
             return None if v is None else (2 if v else 0, v)
         return None
 
+    def cite(self, e: Elt) -> None:
+        """Note the known differential from which rule H has derived the one on e."""
+        while e in self.derived:
+            e = self.derived[e][1]
+        note(self.out, e)
+
     def tau_of_known(self, e: Elt) -> int | None:
         """tau d_2(e), where e is a multiple of a generator whose d_2 is known."""
         g, j = e
         if (g, 0) not in self.known:
             return None
         _, deg, y = self.known[g, 0]
+        note(self.out, (g, 0))
         return self.tau(deg, y, j + 1)[1]
 
     def not_hit(self, d: Known) -> bool:
@@ -1111,8 +1118,10 @@ class HiddenTau:
             progress = False
             for src, (d, _) in self.derived.items():
                 old = self.out.get(src, Verdict("open", "-"))
+                fresh(self.out)
                 if old.rule == "H" or not self.not_hit(d):
                     continue
+                self.cite(src)
                 if old.status == "survives":
                     self.out[src] = Verdict(
                         "contradiction",
@@ -1129,8 +1138,9 @@ class HiddenTau:
                     tally["dies"] += 1
                     progress = True
         for e, d in self.known.items():
+            fresh(self.out, e, by="H")
             if d[0] > 2 and self.lasts(d):
-                self.out[e].lasts = True
+                self.out[e] = replace(self.out[e], lasts=True)
         return tally
 
 
@@ -1140,7 +1150,7 @@ def apply_targets(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> int:
     So are its multiples by tau and the sums of targets. In the ledger "survives" means permanent cycle, not that the
     class is nonzero at the end; the detail names a differential that hits it.
     """
-    spans: dict[Trideg, Space] = defaultdict(Space)
+    spans: dict[Trideg, Span] = defaultdict(Span)
     hits: dict[Trideg, str] = {}
     for (g, j), v in list(out.items()):
         found = parse_differential(ext, v) if v.status == "dies" else None
@@ -1153,7 +1163,9 @@ def apply_targets(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> int:
             deg = (n, f, w - k)
             if any(e not in ext.index for e in terms):
                 break  # a free tower is listed only so far
-            spans[deg].add(sum(1 << ext.index[e][1] for e in terms))
+            spans[deg].add(
+                sum(1 << ext.index[e][1] for e in terms), ids_of(out, (g, j))
+            )
             name = f"{g[0]}.{g[1]}.{g[2]}" + (f"*tau^{j + k}" if j + k else "")
             hits.setdefault(deg, f"d_{page} of {name}")
             k += 1
@@ -1168,8 +1180,11 @@ def apply_targets(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> int:
             continue
         for i, e in enumerate(ext.basis[deg]):
             old = out.get(e)
-            if old is None or 1 << i not in span:
+            why = span.why(1 << i)
+            if old is None or why is None:
                 continue
+            fresh(out)
+            proof_trace.note_ids(out, why)
             if old.status == "dies":
                 out[e] = Verdict(
                     "contradiction",
@@ -1197,6 +1212,7 @@ def apply_classical(
         last = gone.get((g[0], g[1]))
         if last is None or ext.torsion[g] is not None:
             continue
+        fresh(out, (g, j), by="C")
         if v.status == "survives":
             out[g, j] = Verdict(
                 "contradiction",
@@ -1276,16 +1292,17 @@ def transport(
     max_stem: int,
     gone: Gone | None = None,
     more: MoreRules | None = None,
-) -> dict[Elt, Verdict]:
+) -> Ledger:
     """The verdict for every F2-basis element of Ext over A_C in range."""
     rules = Rules(ext, co, maps)
-    out: dict[Elt, Verdict] = {}
+    out = Ledger()
     for deg, elts in ext.basis.items():
         if not 1 <= deg[0] <= max_stem:
             continue
         for e in elts:
             out[e] = rules.verdict(e, deg)
 
+    fresh(out)
     apply_top_cell(ext, co, maps, out, max_stem)
     # T1 and T3 run after T0, and touch only what is still open at "B2-" or "-": T0's conclusions are the
     # same rule with a stronger hypothesis, so there is nothing for them to overturn.
@@ -1318,7 +1335,9 @@ def transport(
     if more is not None:
         more.finish(out)
     # looking further up may list more multiples of a free class than the ledger has
-    return {e: v for e, v in out.items() if e in listed}
+    for e in [e for e in out if e not in listed]:
+        del out[e]
+    return out
 
 
 def possible_target(rules: Rules, e: Elt, deg: Trideg, page: int) -> bool:
@@ -1362,6 +1381,7 @@ def record_open_pages(
             v = out.get(e)
             if v is None or v.status != "open":
                 continue
+            fresh(out, e)
             low = 2
             if v.rule == "T1-":
                 found = re.search(r"r < (\d+)", v.detail)
@@ -1874,6 +1894,7 @@ def apply_leibniz(ext: Ext, out: dict[Elt, Verdict], max_stem: int) -> None:
                 if tgt not in ext.index:
                     continue
                 old = out.get(tgt)
+                fresh(out, src)
                 if old is None or old.status == "open":
                     out[tgt] = Verdict(
                         "survives",
@@ -1898,6 +1919,7 @@ def apply_tau(ext: Ext, out: dict[Elt, Verdict]) -> None:
         while (g, k) in ext.index:
             old = out.get((g, k))
             if old is None or old.status == "open":
+                fresh(out, (g, j))
                 out[g, k] = Verdict(
                     "survives", "tau", f"tau^{k - j} times a permanent cycle"
                 )
@@ -1929,9 +1951,9 @@ def read_inputs(
     return ext, co, maps, above
 
 
-def main(
-    rule_m: Callable[..., MoreRules] | None = None,
-) -> None:
+def arguments(
+    rule_m: Callable[..., MoreRules] | None,
+) -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cofibre", type=Path, required=True)
     ap.add_argument(
@@ -1965,6 +1987,33 @@ def main(
     # B2 would then draw conclusions from an absence that is only the cut.
     ap.add_argument("--max-filtration", type=int, default=10**6)
     ap.add_argument("--out", type=Path)
+    return ap
+
+
+def more_rules[T: MoreRules](
+    rule_m: Callable[..., T],
+    args: argparse.Namespace,
+    ext: Ext,
+    co: Cofibre,
+    maps: Maps,
+    last_stem: int,
+) -> T:
+    return rule_m(
+        args.complexes,
+        ext,
+        co,
+        maps,
+        args.products,
+        last_stem,
+        args.groups and (args.groups, args.groups_cofibre),
+        args.duality,
+    )
+
+
+def main(
+    rule_m: Callable[..., MoreRules] | None = None,
+) -> None:
+    ap = arguments(rule_m)
     args = ap.parse_args()
 
     if rule_m and not (args.complexes or args.products):
@@ -1974,20 +2023,7 @@ def main(
     if rule_m and bool(args.groups) != bool(args.groups_cofibre):
         ap.error("--groups and --groups-cofibre go together")
     ext, co, maps, above = read_inputs(args, rule_m is not None)
-    more = (
-        rule_m(
-            args.complexes,
-            ext,
-            co,
-            maps,
-            args.products,
-            above,
-            args.groups and (args.groups, args.groups_cofibre),
-            args.duality,
-        )
-        if rule_m
-        else None
-    )
+    more = more_rules(rule_m, args, ext, co, maps, above) if rule_m else None
     verdicts = transport(
         ext,
         co,
@@ -2046,12 +2082,13 @@ def main(
         )
     )
 
+    rests = proof_trace.inputs(verdicts.facts, inputs_of_rule)
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
+        proof_trace.write(args.out, verdicts, rests)
         with (args.out / "ledger.csv").open("w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(LEDGER_COLUMNS)
-            inputs = inputs_of(verdicts.values())
             for (g, j), v in sorted(verdicts.items()):
                 w.writerow(
                     [
@@ -2063,14 +2100,16 @@ def main(
                         v.rule,
                         v.detail,
                         classical_verdict(ext, g, j, v),
-                        rests_on(v, inputs),
+                        rests_on(v, rests[verdicts.at[g, j]]),
                         v.pages,
                     ]
                 )
         (args.out / "summary.json").write_text(
             json.dumps(summary, indent=1) + "\n"
         )
-        print(f"written {args.out / 'ledger.csv'} and summary.json")
+        print(f"written {args.out / 'ledger.csv'}, facts.csv and summary.json")
+    if verdicts.disputes:
+        sys.exit(f"{len(verdicts.disputes)} contradictions, not resolved")
 
 
 if __name__ == "__main__":

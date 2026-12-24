@@ -179,7 +179,6 @@ def test_a_published_order_is_used_only_on_request(tmp_path: Path) -> None:
         found = run(rule)[1]
         assert found.status == status
     assert found.rule == "O"
-    assert ct.rests_on(found, "x") == "x"
     assert ct.RULE_RESTS_ON["O"].endswith("orders")
 
 

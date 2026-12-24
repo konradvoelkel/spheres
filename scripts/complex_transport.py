@@ -38,6 +38,16 @@ from cofibre_transport import Cofibre, Elt, Ext, Maps, Space, Trideg, Verdict
 from duality_transport import ORDERS, Duality
 from hidden_extensions import Homotopy
 from product_transport import Products
+from proof_trace import (
+    Ids,
+    Ledger,
+    Remembered,
+    begin,
+    end,
+    fresh,
+    note_ids,
+    reads,
+)
 
 # the index of h, and the stem and the weight of the top cell
 COMPLEXES = {"C2": (0, 1, 0), "Ceta": (1, 2, 1), "Cnu": (2, 4, 2)}
@@ -105,8 +115,8 @@ class Sphere:
         self.i = cache(self._i)
         self.p = cache(self._p)
         self.tau = cache(self._tau)
-        self.targets = cache(self._targets)
-        self.proved = cache(self._proved)
+        self.targets = Remembered(self._targets, lambda: self.hidden.out)
+        self.proved = Remembered(self._proved, lambda: self.hidden.out)
 
     def know(self, out: dict[Elt, Verdict], max_stem: int) -> None:
         """Use these verdicts for what hits what in the sphere."""
@@ -528,20 +538,26 @@ class RuleM:
         out: Values = {}
         deg = (e[0][0], e[0][1], self.sphere.ext.weight[e[0]] - e[1])
         self.spoke = set()
+        ledger = self.sphere.hidden.out
         for m in self.complexes:
+            outer, old = begin(ledger), dict(out)
             try:
                 got = m.study(e, pages)
             except Unknown as why:
                 self.tally[f"not known: {why}"] += 1
+                end(ledger, outer, False)
                 continue
             if got:
                 self.spoke.add(m.letter)
             for r, values in (got or {}).items():
                 out[r] = out[r] & values if r in out else values
+            end(ledger, outer, bool(got) and out != old)
         for r in pages:
             to = (deg[0] - 1, deg[1] + r, deg[2])
             if self.sphere.ext.nonzero(to):
+                outer = begin(ledger)
                 values_left = self.sphere.candidates(e, deg, r, out.get(r))
+                end(ledger, outer, values_left != out.get(r))
                 if values_left is not None:
                     out[r] = values_left
         return out
@@ -661,25 +677,40 @@ class RuleM:
         if self.homotopy is None:
             return 0
         dead, cycles = self.homotopy.study(out, set(self.mortal))
-        new = 0
+        new, read = 0, self.homotopy.read
         for e, why in dead.items():
             if e in out and out[e].status == "open" and e not in self.mortal:
                 self.mortal[e], new = why, new + 1
+                if isinstance(out, Ledger):
+                    fresh(out)
+                    note_ids(out, read[e])
+                    out.remark(e, Verdict("dies", "E", why))
         for e, why in cycles.items():
             if e in out and out[e].status == "open" and e[0][0] <= max_stem:
+                fresh(out)
+                note_ids(out, read[e])
                 if e in self.mortal:
-                    raise ArithmeticError(f"{e}: {why}, yet {self.mortal[e]}")
+                    self.contradiction(out, e, f"{why}, yet {self.mortal[e]}")
+                    continue
                 out[e], new = Verdict("survives", "E", why), new + 1
         return new
+
+    @staticmethod
+    def contradiction(out: dict[Elt, Verdict], e: Elt, text: str) -> None:
+        """A ledger keeps it, with what it rests on, and goes on."""
+        if not isinstance(out, Ledger):
+            raise ArithmeticError(f"{e}: {text}")
+        out.dispute(e, text)
 
     def finish(self, out: dict[Elt, Verdict]) -> None:
         """A class that is not a permanent cycle dies, also where the page is not known; `pages` has those that are left."""
         for e, why in self.mortal.items():
             old = out[e]
+            fresh(out, e, by="E")
             if old.status == "open":
                 out[e] = Verdict("dies", "E", why, old.pages)
             elif old.status != "dies":
-                raise ArithmeticError(f"{e}: {old.detail}, yet {why}")
+                self.contradiction(out, e, f"{old.detail}, yet {why}")
 
     def know(self, out: dict[Elt, Verdict], max_stem: int) -> None:
         self.sphere.know(out, max_stem)
@@ -692,32 +723,46 @@ class RuleM:
         if not self.checked:
             self.checked = True
             count, wrong = self.check(out, max_stem)
-            if wrong:
+            if wrong and not isinstance(out, Ledger):
                 raise ArithmeticError("; ".join(wrong[:20]))
             self.tally.clear()
             self.tally.update({f"check, {k}": n for k, n in count.items()})
         self.know(out, max_stem)
-        new = {}
+        new, named = {}, {}
+        read: dict[Elt, tuple[Ids, str]] = {}
         for e, old in out.items():
-            if old.status != "open" or not 1 <= e[0][0] <= max_stem:
+            if old.status not in ("open", "dies") or not (
+                1 <= e[0][0] <= max_stem
+            ):
                 continue
-            verdict = self.decide(e, old)
+            fresh(out, e)
+            try:
+                if old.status == "dies":
+                    if found := self.name(e, old):
+                        named[e] = found
+                        read[e] = reads(out), "".join(sorted(self.spoke))
+                    continue
+                verdict = self.decide(e, old)
+            except ArithmeticError as why:
+                if not isinstance(out, Ledger):
+                    raise
+                out.dispute(e, str(why))
+                continue
             if verdict is not None:
                 new[e] = verdict
+                read[e] = reads(out), "".join(sorted(self.spoke))
                 self.tally[
                     "fewer pages"
                     if verdict.status == "open"
                     else verdict.status
                 ] += 1
-        named = {
-            e: found
-            for e, old in out.items()
-            if old.status == "dies"
-            and 1 <= e[0][0] <= max_stem
-            and (found := self.name(e, old))
-        }
         self.tally["death, now with its target"] += len(named)
-        out |= new | named
+        for e, verdict in (new | named).items():
+            ids, spoke = read[e]
+            by = spoke or "K"
+            fresh(out, by=f"E+{by}" if e in self.mortal else by)
+            note_ids(out, ids)
+            out[e] = verdict
         extensions = self.extensions(out, max_stem)
         self.tally["rule E"] += extensions
         return (
@@ -746,6 +791,7 @@ class RuleM:
                 continue
             pages = [found[0]] if found else list(range(2, e[0][0] + 2))
             deg = (e[0][0] - 1, e[0][1], ext.weight[e[0]] - e[1])
+            fresh(out, e)
             for r, values in self.values(e, pages).items():
                 hit = self.sphere.targets((deg[0], deg[1] + r, deg[2]), r)
                 rest = {hit.reduce(x) for x in values}
@@ -753,6 +799,12 @@ class RuleM:
                 kind = "differentials" if found else "zero on a page"
                 if want not in rest:
                     wrong.append(f"{e} d_{r}: {v.detail}")
+                    if isinstance(out, Ledger):
+                        out.dispute(
+                            e,
+                            f"d_{r}: {v.detail}, against rule "
+                            f"{''.join(sorted(self.spoke)) or 'K'}",
+                        )
                 count[
                     f"{kind}: "
                     + (
