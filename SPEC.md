@@ -3104,6 +3104,7 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **Small $n$ has no values of its own**: $\operatorname{Spin}_3=\operatorname{SL}_2$, $\operatorname{Spin}_5=\operatorname{Sp}_4$ and $\operatorname{Spin}_6=\operatorname{SL}_4$ take theirs along map rules of the kind `inclusion`; $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ have
   direct-sum rules.
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
+- **The first unstable sheaf** (2026-12-25), for odd $n=2i+3$ only: an extension of $\GWsh^0_{i+1}$ by a cokernel $\mathbf{R}_{i+2}$ whose defining map the source does not compute. $\mathbf{R}$ is our name.
 - **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. No statement in Lean yet: the group has no motivic space there.
 
 ### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")

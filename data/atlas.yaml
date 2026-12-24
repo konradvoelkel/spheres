@@ -2167,6 +2167,18 @@ vocabularies:
       role: sheaf
       description: >-
         The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$.
+    - id: RWendt
+      plain: "R_#0"
+      latex: '\mathbf{R}_{#0}'
+      role: sheaf
+      description: >-
+        The atlas's name for the cokernel in Wendt's Proposition A.3 (1810.04228): of a map $\GWsh^0_n\to\KMW_n/2$ for $n$ even, $\GWsh^0_n\to\mathbf{I}^n$ for $n$ odd.
+    - id: RWendtc
+      plain: "R_#0^(-#1)"
+      latex: '(\mathbf{R}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of $\mathbf{R}_n$.
     - id: W_half_pi_s
       plain: W[1/2] (x) pi^s_#0
       latex: \W[1/2]\otimes\pi^s_{#0}
@@ -5941,13 +5953,27 @@ references:
     year: 2017
     arxiv: '1704.07768'
     read: 'Read as arXiv v1: §4, and in §5 the statements on homotopy sheaves.'
+  - id: GantWilliams2026
+    type: preprint
+    authors: [Sebastian Gant, Ben Williams]
+    title: Motivic homotopy groups of spheres and free summands of stably free modules
+    year: 2026
+    arxiv: '2510.10033'
+    read: 'Read as arXiv v3: §1, §3 and §4 to the proof of Theorem 1.6.'
+  - id: Minami2024Framed
+    type: preprint
+    authors: [Haruo Minami]
+    title: Non-null framed bordant simple Lie groups
+    year: 2024
+    arxiv: '2408.02682'
+    read: 'Read as arXiv v1: Theorem 2 with the remark after it (p. 2) and the end of its proof (p. 6).'
   - id: Wendt2018WittCancellation
     type: preprint
     authors: [Matthias Wendt]
     title: On motivic obstructions to Witt cancellation for quadratic forms over schemes
     year: 2018
     arxiv: '1810.04228'
-    read: 'Read as arXiv v1: Propositions 2.9, 4.1 and 4.5, Remark 2.10, and Appendix A up to Remark A.2.'
+    read: 'Read as arXiv v1: Propositions 2.9, 4.1 and 4.5, Remark 2.10, and Appendix A.'
   - id: Keurentjes2003
     type: preprint
     authors: [Arjan Keurentjes]
@@ -8326,6 +8352,36 @@ map_rules:
         Secondary for the full faithfulness, which the source attributes to Heller–Ormsby; the restriction to q = 0 and
         the identification of π^R_{p,0,0} with the atlas's π_{p,0}(1_R) are the atlas's reading of Notation 1.13.
     added: '2026-12-04'
+  - id: gant_williams_betti
+    title: Complex realization is an isomorphism on integral stems for $-1\leq w\leq\frac12s+1$, $s\geq1$
+    map: complex_stable
+    where: s >= 1 and w >= -1 and 2*w <= s + 2 and not (s == w + 1 and w == 1) and not (s == w + 2 and (w == 2 or w == 3))
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      Complex realization $\pi_{s,w}(\mathbb{1}_{\mathbb{C}})\to\pi^s_s$ is an isomorphism of integral groups for $s\geq1$ and $-1\leq w\leq\frac12s+1$. This is the integral form of the
+      $\tau$-local range (`gheorghe_isaksen_tau_local_betti` at $2$, `stahn_tau_local_betti_3` and its companions at odd primes). For $w\leq-2$ it is split surjective, with kernel
+      $H^{-s}(\mathbb{C};\mathbb{Z}(-w))$, which the Beilinson–Soulé conjecture says is $0$. The source allows every algebraically closed subfield of $\mathbb{C}$, and says that for every algebraically closed field of characteristic $0$ the groups with $s\geq1$, $w\geq-1$ are finite. The cells $(2,1)$, $(4,2)$ and $(5,3)$ lie in the range but
+      are left out of the condition for the reason given at `rso_betti_second_stem`: their values contain $K^M_1/24$, $K^M_2/2$ and $K^M_1/2$, which are $0$ over $\mathbb{C}$, and the validator cannot evaluate them.
+    sketch: >-
+      $\pi_{s,w}(\mathbb{1})$ is the product of its $p$-completions plus $H^{-s}(\mathbb{C};\mathbb{Z}(-w))$, which vanishes for $w\geq-1$. At each prime realization is an isomorphism in this range
+      (Gheorghe–Isaksen, Stahn), and $\pi^s_s$ is finite.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: adams_novikov_spectral_sequence, role: contributory}
+    citations:
+      - {ref: GantWilliams2026, locator: '(1) (v3, p. 2); Corollary 3.3 with its proof and the sentence after it (v3, p. 11)'}
+      - {ref: GantWilliams2026, locator: 'Theorem 1.1 (v3, pp. 2, 9–10)', note: 'the comparison with the completions'}
+      - {ref: GantWilliams2026, locator: 'Notation 1.4 (v3, p. 3)', note: 'S^{s,w} = S^{s−w} ∧ (A¹ ∖ 0)^{∧w}, as in the atlas'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read in the text layer of arXiv 2510.10033v3. Remark 3.8 states the range with one degree too many, $(s,w)=(-1,-1)$ (erratum `gant_williams_2026_minus_one_stem`); it is not in
+        this rule.
+    added: '2026-12-25'
   - id: heller_ormsby_iso
     title: $C_2$-realization is an isomorphism on integral stems in a range
     map: c2_stable_realization
@@ -8647,6 +8703,33 @@ map_rules:
       date: '2026-12-04'
       note: 'as for abh_p1_freudenthal_iso: the translation of the weak-cellular estimate into homotopy sheaves is the atlas''s.'
     added: '2026-12-04'
+  - id: gant_williams_unstable_betti
+    title: Complex realization is an isomorphism on unstable groups of motivic spheres in a range
+    map: complex_unstable
+    where: p - q >= 2 and q >= 2 and a - b <= 2*(p - q) - 2 and a - b <= p - 2 and 2*b <= a - p + 2*q + 2 and a >= p + 1 and b >= q - 1
+    property: iso
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      Complex realization $\pi_{a,b}(S^{p,q})(\mathbb{C})\to\pi_a(S^p)$ is an isomorphism if $q\geq2$, $p-q\geq2$, $a-b\leq\min\{2(p-q)-2,\,p-2\}$, $2(b-q)\leq a-p+2$, $a>p$ and $b\geq q-1$. Both groups are then
+      stable: $\pi_{a-p,b-q}(\mathbb{1}_{\mathbb{C}})$ and $\pi^s_{a-p}$.
+    sketch: >-
+      The $\mathbb{P}^1$-Freudenthal theorem of Asok–Bachmann–Hopkins makes the motivic group stable, Freudenthal's theorem the classical one, and `gant_williams_betti` compares the stable groups.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: p1_freudenthal, role: primary}
+    citations:
+      - {ref: GantWilliams2026, locator: 'Proposition 4.3 and its proof (v3, p. 14)', note: 'written for π_{d+eα}(S^{x+yα}): d = a − b, e = b, x = p − q, y = q'}
+      - {ref: GantWilliams2026, locator: 'Proposition 4.1 (v3, pp. 13–14)', note: 'after Asok–Bachmann–Hopkins'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read in the text layer of arXiv 2510.10033v3; the translation of the indices is the atlas's. The source also allows $a=p-1$, where both sides are $0$ except at $b=q-1$; there the
+        statement fails (erratum `gant_williams_2026_minus_one_stem`). The rule starts at $a=p+1$.
+    added: '2026-12-25'
   - id: afh_hopf_quadrics_complex
     title: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces over $\mathbb{C}$
     map: complex_unstable
@@ -16989,6 +17072,72 @@ families:
       note: >-
         Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
     added: '2026-12-24'
+  - id: mspin_first_unstable
+    atlas: motivic_spin
+    title: 'The first unstable sheaf of $\operatorname{Spin}_{2i+3}$'
+    params: [n, i]
+    where: i >= 3 and n == 2*i + 3
+    target: {n: n}
+    source: {a: i, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbf{R}_{@{i+2}}\mathbin{.}\GWsh^{0}_{@{i+1}}', plain: 'R_@{i+2} . GW^0_@{i+1}', extension: {sub: '\mathbf{R}_{@{i+2}}', quotient: '\GWsh^{0}_{@{i+1}}', split: unknown}}
+    statement: >-
+      One rank below the stable range, over a perfect field of characteristic $\neq2$, there is an exact sequence $0\to\mathbf{R}_{i+2}\to\pi_i^{\mathbb{A}^1}(\operatorname{Spin}_{2i+3})\to\GWsh^0_{i+1}\to0$. Here $\mathbf{R}_n$ is
+      the cokernel of a map from $\GWsh^0_n$ to $\pi_{n-1}$ of $\operatorname{SO}(2n+1)/\operatorname{SO}(2n-1)$, which is $\KMW_n/2$ for $n$ even and $\mathbf{I}^n$ for $n$ odd. The source does not compute this map; its author
+      suspects that it is zero for large $n$ (Remark A.5). For $i=2$ it is onto, since $\pi_2(\operatorname{Spin}_7)\cong\mathbf{K}^{\mathrm{ind}}_3=\GWsh^0_3$ (`mspin_pi2`).
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 with its proof (v1, pp. 25–26)', note: 'GW^0_n → π_(n−1)(V_(2,2n+1)) → π_(n−2)(SO(2n−1)) → GW^0_(n−1) → 0; here n = i + 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'π_(n−1)(V_(2,2n+1)) is K^MW_n/2 for n even, I^n for n odd'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.5 (v1, p. 27)', note: 'what one might suspect of the first map'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Proposition A.3 and its proof read on the page images of arXiv 1810.04228v1, pp. 25 and 26, Proposition 4.1 in the text layer. The source states it for $\operatorname{SO}(2n-1)$; our step: the double covering
+        $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_contracted
+    atlas: motivic_spin
+    title: 'The first unstable sheaf of $\operatorname{Spin}_{2i+3}$, contracted'
+    params: [n, i, b]
+    where: i >= 3 and n == 2*i + 3 and b >= 1 and b <= i
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{R}_{@{i+2}})_{-@{b}}\mathbin{.}\GWsh^{@{-b}}_{@{i+1-b}}', plain: 'R_@{i+2}^(-@{b}) . GW^@{-b}_@{i+1-b}', extension: {sub: '(\mathbf{R}_{@{i+2}})_{-@{b}}', quotient: '\GWsh^{@{-b}}_{@{i+1-b}}', split: unknown}}
+    statement: >-
+      The $b$-fold contraction of the sequence of `mspin_first_unstable`. $(\mathbf{R}_n)_{-b}$ is a quotient of $\KMW_{n-b}/2$ for $n$ even and of $\mathbf{I}^{n-b}$ for $n$ odd, $n=i+2$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 with its proof (v1, pp. 25–26)', note: 'GW^0_n → π_(n−1)(V_(2,2n+1)) → π_(n−2)(SO(2n−1)) → GW^0_(n−1) → 0; here n = i + 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition 4.1 (v1, p. 15)', note: 'π_(n−1)(V_(2,2n+1)) is K^MW_n/2 for n even, I^n for n odd'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7, Remark 2.8 and Proposition 2.9 (v3, p. 9)', note: 'contraction is exact; the contractions of K^MW_n'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Proposition A.3 and its proof read on the page images of arXiv 1810.04228v1, pp. 25 and 26, Proposition 4.1 in the text layer. The source states it for $\operatorname{SO}(2n-1)$; our step: the double covering
+        $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism on $\pi_i$ for $i\geq2$. The contractions are ours: contraction is exact.
+    added: '2026-12-25'
   - id: c2su_pi1
     atlas: c2_su
     title: '$\operatorname{SU}(n)$ with involution, $n\geq3$: degree $1$'
@@ -27052,25 +27201,19 @@ entries:
     localization: {kind: inversion, at: char}
   - id: hornbostel_pi_9_5_c
     atlas: motivic_stable
-    title: $\pi_{9,5}$ over $\mathbb{C}$, the 2-primary part
+    title: $\pi_{9,5}$ over $\mathbb{C}$
     source: {s: 9, w: 5}
     base: {id: C}
     level: sections
     group_kind: abelian
     regime: stable
-    status: open_unknown
-    value:
-      latex: '?'
-      plain: '?'
-      bounds: {contains: ['(\mathbb{Z}/2)^3'], note: 'as a direct summand: the 2-primary part is $(\mathbb{Z}/2)^3$, generated by $\tau\eta^2\sigma$, $\tau\eta\epsilon$, $\mu_9$ (Hornbostel''s square at the prime 2); the odd-primary part is not argued in the source'}
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^3', plain: (Z/2)^3}
     statement: >-
-      The 2-primary part of $\pi_{9,5}(\mathbb{1}_{\mathbb{C}})$ is $(\mathbb{Z}/2)^3$, generated by $\tau\eta^2\sigma$,
-      $\tau\eta\epsilon$ and $\mu_9$, and it maps isomorphically onto $\pi_{9,5}(L_{S/2}\mathbb{1}_{\mathbb{C}})$, the 2-completed
-      group of `dugger_isaksen_c_motivic_mw_stems_3_4`. Hornbostel's Lemma 2.10 states more: that the map from the whole
-      integral group is an isomorphism, so that $\mu_9$, first defined after 2-completion, has a unique integral lift. Its
-      proof uses the arithmetic square "at the prime 2" ($L_{S\mathbb{Q}}$ and $L_{S/2}$), which computes the 2-local
-      sphere; the odd-primary part of the integral group is not argued there. The atlas enters the 2-primary part as a
-      bound and leaves the integral group open as of the sources read.
+      $\pi_{9,5}(\mathbb{1}_{\mathbb{C}})\cong(\mathbb{Z}/2)^3$, generated by $\tau\eta^2\sigma$, $\tau\eta\epsilon$ and $\mu_9$, and complex realization maps it isomorphically onto $\pi^s_9$ (Gant–Williams).
+      Hornbostel's Lemma 2.10 states that the integral group is the 2-completed one, so that $\mu_9$, first defined after 2-completion, has a unique integral lift. Its proof uses the arithmetic square
+      "at the prime 2", which computes the 2-local sphere; that there is no odd torsion is not argued there. Gant–Williams supply it: the group is the product of its completions, and the factor at $3$ is
+      that of $\pi^s_9$, which is $0$.
     sketch: >-
       In the arithmetic square for $L_{S/2}$ and $L_{S\mathbb{Q}}$, the groups $\pi_{9,5}$ and $\pi_{8,5}$ of $L_{S/2}\mathbb{1}$ are
       finite 2-groups (Dugger–Isaksen, Hu–Kriz–Ormsby), so they vanish rationally and the long exact sequence gives
@@ -27082,6 +27225,8 @@ entries:
     techniques:
       - {id: motivic_adams_spectral_sequence, role: contributory}
     citations:
+      - {ref: GantWilliams2026, locator: '(1) (v3, p. 2); Corollary 3.3 (v3, p. 11)', note: 'π_{s,w}(1) ≅ π_s(S) for −1 ≤ w ≤ s/2 + 1, s ≥ 1; here s = 9, w = 5'}
+      - {ref: GantWilliams2026, locator: 'Remark 1.3 (v3, p. 2)', note: 'on Hornbostel''s Lemma 2.10'}
       - {ref: Hornbostel2017, locator: 'Lemma 2.10 and its proof (v4, p. 11)', note: 'π_{9,5}(S) → π_{9,5}(L_{S/2}S) is an isomorphism for k = C; μ9 has a unique integral lift'}
       - {ref: Hornbostel2017, locator: '§2, before Lemma 2.10 (v4, p. 11)', note: 'L_{S/p}S ≃ holim S/pⁿ, the p-completion (after Hu–Kriz–Ormsby)'}
       - {ref: Hornbostel2017, locator: '§1, after Theorem 1.1 (v4, p. 2)', note: 'grading: S^{1,0} simplicial, S^{1,1} the punctured affine line; μ9 ∈ π_{9,5}, detected by Ph1, first defined after 2-completion'}
@@ -27092,7 +27237,7 @@ entries:
         property: nonzero
         note: >-
           μ9 (its 2-primary integral lift) realizes to the topological μ9 in π^s_9, which is nonzero (it maps to the
-          generator of KO_9 = Z/2, Adams). Hornbostel does not say whether realization is an isomorphism on π_{9,5}.
+          generator of KO_9 = Z/2, Adams).
         citations:
           - {ref: Hornbostel2017, locator: 'Theorem 3.2, proof (v4, p. 13)'}
     verification:
@@ -27106,7 +27251,8 @@ entries:
         is the 2-primary one (L_{S/2}, L_{SQ}); that π_{9,5}(1_C) has no odd-primary part is not argued there
         (notes.md). Narrowed on 2026-12-08 (audit point A3) from "(Z/2)^3, proved, integrally" to the 2-primary part as
         a bound: Lemma 2.10 and its proof re-read on the rendered page (p. 11, the literature cache's PDF, sha256
-        4305a8487765e3d5); that the square at 2 computes the 2-localization, and the summand, are the atlas's.
+        4305a8487765e3d5); that the square at 2 computes the 2-localization, and the summand, are the atlas's. On
+        2026-12-25 entered as the whole integral group, from Gant–Williams (arXiv 2510.10033v3, text layer).
     lean: {status: none}
     added: '2026-12-05'
   - id: belmont_isaksen_c_motivic_pi_15_5
@@ -32199,6 +32345,101 @@ problems:
         only. The two questions were the last step of `kervaire_invariant_problem` until 2026-12-23.
     added: '2026-12-23'
 errata:
+  - id: minami_2024_thm_2_stem_15
+    kind: misprint
+    title: 'Minami 2024, Theorem 2 (v): the cyclic summand of $\pi^s_{15}$ is $\mathbb{Z}/480$, not $\mathbb{Z}/240$'
+    statement: >-
+      Theorem 2 lists which simple Lie groups with the left-invariant framing are not null-bordant, and writes each stem with the class $[G,L]$ behind the summand it generates. Line (v) prints
+      $\pi_{15}^S=\mathbb{Z}_{240}\oplus\mathbb{Z}_2[\operatorname{SU}(4),L]$, and the last line of its proof (p. 6) prints $\mathbb{Z}_{420}\oplus\mathbb{Z}_2[G,L]$. The group is $\mathbb{Z}/480\oplus\mathbb{Z}/2$.
+      The theorem's claim, that $[\operatorname{SU}(4),L]=\eta[G_2,L]$ generates the $\mathbb{Z}/2$, does not involve the number.
+    correction:
+      ref: Minami2024Framed
+      place: 'Theorem 2 (v) (v1, p. 2); end of the proof of (v) (p. 6)'
+      printed: '$\mathbb{Z}_{240}$; $\mathbb{Z}_{420}$'
+      correct: '$\mathbb{Z}_{480}$'
+    sources:
+      - {ref: Minami2024Framed, locator: 'Theorem 2 (v) (v1, p. 2)', says: '$\pi_{15}^S=\mathbb{Z}_{240}\oplus\mathbb{Z}_2[\operatorname{SU}(4),L]$'}
+      - {ref: Minami2024Framed, locator: 'proof of Theorem 2, end of (v) (v1, p. 6)', says: '$\pi_{15}^S=\mathbb{Z}_{420}\oplus\mathbb{Z}_2[G,L]$'}
+      - {ref: Hatcher2002, locator: '§4.2, table on p. 384', says: '$\pi^s_{15}=\mathbb{Z}/480\oplus\mathbb{Z}/2$'}
+    about:
+      - {atlas: classical_stable, source: {k: 15}}
+    resolution:
+      state: resolved
+      text: >-
+        The two lines of the paper contradict each other, and neither is the order of the image of $J$ in stem 15, which is $480$ (Adams).
+      by:
+        - {ref: Hatcher2002, locator: '§4.2, table on p. 384'}
+      basis: other
+    atlas_choice: 'No value changes: $\pi^s_{15}=\mathbb{Z}/480\oplus\mathbb{Z}/2$.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Pages 2 and 6 read on the page images of arXiv 2408.02682v1.
+    added: '2026-12-25'
+  - id: gant_williams_2026_minus_one_stem
+    kind: error
+    title: 'Gant–Williams 2026, Remark 3.8 and Proposition 4.3: the degree $(-1,-1)$ has to be left out'
+    statement: >-
+      Remark 3.8 says that realization $\pi_{c+w\alpha}(\mathbb{1})\to\pi^s_{c+w}$ is an isomorphism for $w\geq-1$, $w\leq c+2$ and $c+w\neq0$, and Proposition 4.3 says so for $\pi_{d+e\alpha}(S^{x+y\alpha})$ with $e\geq y-1$ and
+      $d+e\neq x+y$. At $c=0$, $w=-1$, and at $d=x$, $e=y-1$, the source is $\KMW_1(k)=k^\times$, which is not $0$, and the target is $\pi^s_{-1}=0$. Corollary 3.2 of the paper leaves this degree out, and
+      Remark 3.5 names the group.
+    correction:
+      ref: GantWilliams2026
+      place: 'Remark 3.8 (v3, p. 13); Proposition 4.3, last item (p. 14)'
+      printed: 'an isomorphism when $w\geq-1$; if $y-1\leq e$'
+      correct: 'the same, except for $(c,w)=(0,-1)$; except for $(d,e)=(x,y-1)$'
+    sources:
+      - {ref: GantWilliams2026, locator: 'Remark 3.8 (v3, p. 13); Proposition 4.3 (v3, p. 14)', says: 'isomorphisms for $w\geq-1$, and for $e\geq y-1$, away from the $0$-stem'}
+      - {ref: GantWilliams2026, locator: 'Corollary 3.2 (v3, p. 10); Remark 3.5 (v3, pp. 12–13)', says: 'the comparison is an isomorphism for $s\neq0$, $w\geq-1$, $(s,w)\neq(-1,-1)$; $\pi_{-1,-1}(\mathbb{1})\cong k^\times$'}
+    about:
+      - {atlas: motivic_stable, source: {s: -1, w: -1}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the paper: Corollary 3.2 has the exception, and Remark 3.5 gives $\pi_{-1,-1}(\mathbb{1})\cong k^\times$. The proofs of Theorems 1.5 and 1.6 use Proposition 4.3 for $V_1$ only in degrees $d+e\geq2n$, above this one.
+      by:
+        - {ref: GantWilliams2026, locator: 'Corollary 3.2 (v3, p. 10); Remark 3.5 (v3, pp. 12–13)'}
+      basis: source
+    atlas_choice: 'The rules `gant_williams_betti` and `gant_williams_unstable_betti` start one degree above the $0$-stem.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Read in the text layer of arXiv 2510.10033v3. That Theorems 1.5 and 1.6 are not touched is the atlas's reading.
+    added: '2026-12-25'
+  - id: wendt_2018_remark_a_4_rank_7
+    kind: error
+    title: 'Wendt 2018, Remark A.4: for $n=4$ the map onto $\mathbb{Z}/2$ is not zero'
+    statement: >-
+      Proposition A.3 gives an exact sequence $\GWsh^0_n\to\pi_{n-1}(V_{2,2n+1})\to\pi_{n-2}(\operatorname{SO}(2n-1))\to\GWsh^0_{n-1}\to0$. Remark A.4 says that over an algebraically closed field the $n$-fold contraction of the
+      first map is zero for every $n\equiv0\pmod2$, by topological realization. For $n=4$ it is onto $\mathbb{Z}/2$: the topological sequence is $\pi_7(\operatorname{SO}(9))\to\mathbb{Z}/2\to\pi_6(\operatorname{SO}(7))$, and
+      $\pi_6(\operatorname{SO}(7))=0$. The first sentence of Remark A.5, that the topological sequence is exact on the left, fails there too. The splitting of $\pi_{n-1}(\operatorname{SO}(n))$ later in Remark A.5 is stated for $n\geq8$ only.
+    sources:
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.4 and Remark A.5, first paragraph (v1, pp. 26–27)', says: 'over algebraically closed fields the morphism is zero after $n$-fold contraction'}
+      - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)', says: '$\pi_6(\operatorname{SO}(7))=0$ (`kervaire_1960_so`)'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27); Lemma 3.2.1 (v1, p. 20)', says: '$\pi_2(\operatorname{Spin}_7)\cong\mathbf{K}^{\mathrm{ind}}_3$, whose contractions vanish'}
+    about:
+      - {atlas: motivic_spin, target: {n: 7}, source: {a: 6, b: 4}}
+    resolution:
+      state: resolved
+      text: >-
+        The remark holds for $n\geq6$ at most. For $n=4$ the fourfold contraction of $\pi_2(\operatorname{SO}(7))$ is $0$, so the map onto $(\KMW_4/2)_{-4}=\mathbb{Z}/2$ is onto. Proposition A.3 is not touched.
+      by:
+        - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27); Lemma 3.2.1 (v1, p. 20)'}
+        - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
+      basis: other
+    atlas_choice: 'The families `mspin_first_unstable` and `mspin_first_unstable_contracted` leave the first map open and start at $\operatorname{Spin}_9$; $\pi_2(\operatorname{Spin}_7)$ is `mspin_pi2`.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Remarks A.4 and A.5 read on the page images of arXiv 1810.04228v1, pp. 26 and 27. The other two sources as entered for `mspin_pi2`, `mspin_pi2_vanishing` and `kervaire_1960_so`; the comparison
+        is the atlas's.
+    added: '2026-12-25'
   - id: mimura_toda_1970_thm_4_2_spin_step
     kind: gap
     title: 'Mimura–Toda 1970, proof of Theorem 4.2: $\pi_{4p-2}(\operatorname{Spin}(n))$ is not always stable, so one step fails'

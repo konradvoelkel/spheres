@@ -13,6 +13,9 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
   general theorems and say so (§13.57). No statements in Lean yet.
 - The rational motivic stable stems in weight $-1$ over a field now show $0$ instead of the name of a K-group that is $0$ (67 cells). The validator compares the values of families with proved zeros.
+- **$\pi_{9,5}$ over ℂ is no longer open**: it is $(\mathbb{Z}/2)^3$, integrally. Gant and Williams (2026) prove that complex realization is an isomorphism on the integral stable stems for
+  $s\geq1$, $-1\leq w\leq\frac12s+1$, and on the unstable groups in the range of the $\mathbb{P}^1$-Freudenthal theorem; both are rules now. The first unstable sheaf of the split
+  $\operatorname{Spin}_n$ for odd $n$ is entered after Wendt. Three corrections: Minami 2024, Gant–Williams 2026, Wendt 2018.
 - The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
 
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables

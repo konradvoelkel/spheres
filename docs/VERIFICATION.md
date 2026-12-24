@@ -5150,3 +5150,16 @@ Read in the text layer; journal versions were not compared. No source was found 
   from the connectivity of representation spheres. The degrees $0$ and $1$ in small weights, from the cells of $S^{i+b\sigma}$.
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
+
+## Log, 2026-12-25 (Claude, three questions: Minami, Gant–Williams, Wendt)
+
+- Minami, *Non-null framed bordant simple Lie groups* (2408.02682v1, SHA-256 13a8b45f559d08ce), page images of pp. 2 and 6: Theorem 2 (v) prints $\mathbb{Z}_{240}\oplus\mathbb{Z}_2$ for $\pi^s_{15}$, the end of its proof
+  $\mathbb{Z}_{420}\oplus\mathbb{Z}_2$. A misprint for $480$ (`minami_2024_thm_2_stem_15`); the claim of the theorem is about the $\mathbb{Z}/2$. The other proofs were not read.
+- Gant–Williams (2510.10033v3, SHA-256 aa3ae6fe17da8916), text layer of pp. 1–4 and 7–17: Theorem 1.1, (1), Remark 1.3, Notation 1.4, Proposition 3.1, Corollaries 3.2 to 3.4, Remarks 3.5 to 3.8, Propositions 4.1 and 4.3, the proofs of
+  Theorems 1.5 and 1.6. Statement (1) is about the **stable** sphere over an algebraically closed field of characteristic $0$, with $S^{s,w}$ as in the atlas; $(s,w)=(9,5)$ lies in its range, $5\leq\frac92+1$. So
+  $\pi_{9,5}(\mathbb{1}_{\mathbb{C}})\cong\pi^s_9=(\mathbb{Z}/2)^3$ integrally (`hornbostel_pi_9_5_c`, open until now). Rules `gant_williams_betti` and `gant_williams_unstable_betti`. Not entered: that the integral groups with $s\geq1$, $w\geq-1$
+  are the same over every algebraically closed field of characteristic $0$ (a base rule carries completed values only, E095), and the results on Stiefel varieties (no atlas).
+- One degree in that paper has to be left out, $(s,w)=(-1,-1)$, where the group is $k^\times$ (`gant_williams_2026_minus_one_stem`).
+- Wendt, Witt cancellation (1810.04228v1, SHA-256 f20f595faf349e3b), page images of pp. 25–27: Proposition A.3 with its proof, Remarks A.4 and A.5; Proposition 4.1 (p. 15) in the text layer. The proposition is for $\operatorname{SO}(2n-1)$ only and leaves
+  the first map of its sequence open. Remark A.4 says that this map is $0$ over an algebraically closed field after $n$ contractions; for $n=4$ that is false (`wendt_2018_remark_a_4_rank_7`).
+- **Our own steps**: $\operatorname{Spin}$ for $\operatorname{SO}$ from degree 2 on, and the contractions (`mspin_first_unstable_contracted`).

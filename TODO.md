@@ -241,9 +241,8 @@ the atlas, not an item here.
   stems 31–80 have their note since 2026-12-08.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at
   odd primes, and at 2 from stem 20 on (Mimura and Toda 1963, Mimura 1965; check them as in `tests/test_unstable_elements.py`); the stable stems from 30 on, where some differentials are open in the ledger and hidden extensions become frequent; the motivic stems.
-- [ ] Minami, arXiv 2408.02682, Theorem 2 (p. 2) seems to give $\mathbb{Z}/240$ in stem 15, where the atlas has $\mathbb{Z}/480$ (the image of J there; the whole
-  group is $\mathbb{Z}/480\oplus\mathbb{Z}/2$). Seen in passing on 2026-12-23, not followed up: read what the theorem claims (a group, or the order of one element), then either a
-  Corrections entry or nothing.
+- [ ] Gant–Williams (2510.10033, Corollary 3.2 and p. 8): the integral motivic stems with $s\geq1$, $w\geq-1$ are the same over every algebraically closed field of characteristic $0$. A base rule carries completed
+  values only (E095); let it carry integral ones where a source says so.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
   2026-12-08; the negative stems over ℂ are in by Gheorghe–Isaksen, `gheorghe_isaksen_negative_stems`).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
@@ -309,7 +308,7 @@ Needs Konrad:
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
-- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the split quadrics; the first unstable sheaves of $\operatorname{Spin}_n$ (Wendt 1810.04228, Proposition A.3, not read); in Lean, $\operatorname{Spin}_n$, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
+- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the split quadrics; the first unstable sheaf of $\operatorname{Spin}_n$ for even $n$, and the map in Wendt's sequence for odd $n$ (`mspin_first_unstable`); in Lean, $\operatorname{Spin}_n$, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; a table of the real forms (`research/motivic-groups.md` §9, for Konrad to decide). On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; Lean.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
