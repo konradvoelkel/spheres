@@ -13,7 +13,7 @@ import { contribUrl } from "./contribute.mjs";
 import { erratumTemplate } from "./errata.mjs";
 import { gridData } from "./grid-data.mjs";
 import { atlasTitle, groupIndex } from "./group-index.mjs";
-import { atlasWords, kindOf, pageUrl, titleHtml } from "./links.mjs";
+import { atlasWords, kindOf, pageUrl, pageWord, titleHtml } from "./links.mjs";
 import { noteTemplate } from "./notes.mjs";
 import { dataModule } from "./output.mjs";
 import { problemTemplate } from "./problems.mjs";
@@ -137,15 +137,28 @@ function spherePicker(a, pg) {
       `aria-label="${esc(aria)}, ${valuesText(counts)}">${html}<small>${counts.whole}</small></a></td>`
     );
   };
-  const columns = indices(kx);
-  const rows = indices(ky).map((y) => `<tr><th scope="row">${y}</th>${columns.map((x) => cell(x, y)).join("")}</tr>`);
+  const word = pageWord(a.id);
+  // the groups have one index: one row (SPEC §13.54); the spheres have two
+  const [caption, head, rows] = ky
+    ? [
+        `Rows ${ky}, columns ${kx}. Small number: cells with a value.`,
+        `<tr><th scope="col">${ky} \\ ${kx}</th>${indices(kx)
+          .map((x) => `<th scope="col">${x}</th>`)
+          .join("")}</tr>`,
+        indices(ky).map(
+          (y) =>
+            `<tr><th scope="row">${y}</th>${indices(kx)
+              .map((x) => cell(x, y))
+              .join("")}</tr>`,
+        ),
+      ]
+    : ["Small number: cells with a value.", "", [`<tr>${a.pages.map((p) => cell(p.target[kx])).join("")}</tr>`]];
+  const label = ky ? `S<sup>${a.target_keys.join(",")}</sup>` : "G";
   return (
-    `<details class="sphere-pick"><summary><span class="sp-label">S<sup>${a.target_keys.join(",")}</sup></span> ` +
-    `<span class="legend">choose a sphere (${a.pages.length})</span></summary>\n` +
-    `<div class="pick-panel"><table><caption class="legend">Rows ${ky}, columns ${kx}. Small number: cells with a ` +
-    "value.</caption>\n" +
-    `<thead><tr><th scope="col">${ky} \\ ${kx}</th>${columns.map((x) => `<th scope="col">${x}</th>`).join("")}</tr>` +
-    `</thead><tbody>${rows.join("")}</tbody></table></div></details>`
+    `<details class="sphere-pick"><summary><span class="sp-label">${label}</span> ` +
+    `<span class="legend">choose a ${word} (${a.pages.length})</span></summary>\n` +
+    `<div class="pick-panel"><table><caption class="legend">${caption}</caption>\n` +
+    `${head && `<thead>${head}</thead>`}<tbody>${rows.join("")}</tbody></table></div></details>`
   );
 }
 
@@ -215,7 +228,7 @@ function pageHead(a, pg, { isIndex, home, answer }) {
   return (
     `${heading}\n<p class="lede">${description} ${esc(atlasIntro(a))}</p>\n` +
     `<div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} ` +
-    `<span class="legend">one of its ${a.pages.length} spheres</span></h2>${picker}</div>\n` +
+    `<span class="legend">one of its ${a.pages.length} ${pageWord(a.id)}s</span></h2>${picker}</div>\n` +
     `<p class="lede">${answer}</p>`
   );
 }

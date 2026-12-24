@@ -125,6 +125,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionMap
 import AtlasOfSpheres.Theory.Motivic.MotivicLiftUnique
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopySet
+import AtlasOfSpheres.Theory.Motivic.MotivicGroups
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.MotivicPoint
 import AtlasOfSpheres.Theory.Simplicial.DiscreteSSet
@@ -313,6 +314,12 @@ import AtlasOfSpheres.EtaPeriodic.Rules
 import AtlasOfSpheres.Etale.Families
 import AtlasOfSpheres.Exceptional.Tables
 import AtlasOfSpheres.Maps
+import AtlasOfSpheres.MotivicExceptional.Entries
+import AtlasOfSpheres.MotivicExceptional.Families
+import AtlasOfSpheres.MotivicSL.Families
+import AtlasOfSpheres.MotivicSL.Rules
+import AtlasOfSpheres.MotivicSp.Families
+import AtlasOfSpheres.MotivicSp.Rules
 import AtlasOfSpheres.MotivicStable.Entries
 import AtlasOfSpheres.MotivicStable.Families
 import AtlasOfSpheres.MotivicStable.Rules

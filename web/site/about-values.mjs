@@ -5,10 +5,11 @@
 // grid shows).
 import { cellShows, isRational, layout } from "../assets/grid-core.js";
 import { esc } from "../lib/md.mjs";
+import { isGroupAtlas } from "../lib/signs.mjs";
 import { byModel, leanProved } from "./badges.mjs";
 import { B, bases, refs } from "./bundle.mjs";
 import { fillBases, valuesIn } from "./console.mjs";
-import { atlasWords, itemUrl, kindOf, shortRef, titleHtml } from "./links.mjs";
+import { atlasWords, homotopyGroups, itemUrl, kindOf, pageWord, shortRef, titleHtml } from "./links.mjs";
 import { sameIdx } from "./notes.mjs";
 import { fmtN, plainLabel, plural } from "./text.mjs";
 
@@ -212,10 +213,10 @@ export function atlasIntro(a) {
   const v = valuesIn(a);
   const n = B.counts.per_atlas[a.id] || 0;
   return v.whole
-    ? `The atlas holds ${fmtN(v.whole)} ${atlasWords(a.id)} homotopy groups with a value` +
-        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} spheres, ` +
+    ? `The atlas holds ${fmtN(v.whole)} ${isGroupAtlas(a.id) ? homotopyGroups(a.id) : `${atlasWords(a.id)} homotopy groups`} with a value` +
+        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} ${pageWord(a.id)}s, ` +
         `from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows ` +
-        "one sphere at a time."
-    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} spheres, what ` +
+        `one ${pageWord(a.id)} at a time.`
+    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} ${pageWord(a.id)}s, what ` +
         "the maps from the other atlases say.";
 }

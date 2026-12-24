@@ -5,6 +5,16 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- Three new atlases: the split groups **$\operatorname{SL}_n$**, **$\operatorname{Sp}_n$** and **$G_2$ to $E_8$** as motivic spaces, after Asok–Fasel, Morel–Sawant and Asok–Hoyois–Wendt. In the stable range the
+  sheaves are algebraic K-theory, one degree further an extension; of $F_4$ to $E_8$ only $\pi_0$ and $\pi_1$ are known to us. Maps lead to the compact groups and to the motivic spheres. In Lean the spaces of
+  $\operatorname{SL}_n$, $\operatorname{Sp}_n$ and $G_2$ are defined, no value is proved (`SPEC.md` §13.54, `research/motivic-groups.md`).
+- Five more atlases of groups. The split **$\operatorname{Spin}_n$** as a motivic space: Milnor and Milnor–Witt K-theory in degree 1, Hermitian K-theory in the stable range, after Asok–Hoyois–Wendt and Wendt
+  (`SPEC.md` §13.56). And the compact groups **$\operatorname{SU}(n)$, $\operatorname{Spin}(n)$, $\operatorname{Sp}(n)$ and $G_2$ to $E_8$ with the involution of the split form**, over $C_2$: weight 0 is the homotopy of
+  a maximal compact subgroup of the real points, the stable range of $\operatorname{SU}(n)$ is K-theory with Reality. We found no source that states these $C_2$-equivariant groups; the values in weight $b\geq1$ and the degrees 0 and 1 are our conclusions from
+  general theorems and say so (§13.57). No statements in Lean yet.
+- The rational motivic stable stems in weight $-1$ over a field now show $0$ instead of the name of a K-group that is $0$ (67 cells). The validator compares the values of families with proved zeros.
+- The map of all atlases is redrawn as an overview, with the atlases of groups in three boxes, split, compact and with an involution; `/maps/` has a second picture with a floor for each theory (`SPEC.md` §13.55).
+
 ## 2026-12-23 — v0.10.0: three stems beyond 90, generators, our own Ext tables
 
 - Announced on [`/news/`](https://spheres.konradvoelkel.com/news/). 158 statements are proved in Lean (157 in `v0.9.0`).

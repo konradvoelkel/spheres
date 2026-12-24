@@ -2,7 +2,7 @@
 
 A family of curated, citeable atlases of homotopy groups of spheres, one per homotopy theory
 (motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,
-étale, η-periodic), and of the groups acting on them (SU(n), SO(n), Sp(n)) and the exceptional groups G₂ to E₈, joined by the maps between them (realizations, stabilization, fixed points, completion).
+étale, η-periodic), of the groups acting on them (SU(n), SO(n), Sp(n)) and the exceptional groups G₂ to E₈, and of the split groups SLₙ, Spinₙ, Spₙ, G₂ to E₈ as motivic spaces and with their $C_2$-action, joined by the maps between them (realizations, stabilization, fixed points, completion).
 Values, hypotheses, literature with theorem locators, techniques; constraints carried across maps.
 Static site at `spheres.konradvoelkel.com` (public and indexed since 2026-12-07; the repository public at `github.com/konradvoelkel/spheres` since 2026-12-08). Responsible: Konrad Völkel privately.
 Design: `SPEC.md` §13 (schema 2).
@@ -33,6 +33,7 @@ sessions, without Konrad's machine or library; what stays local and why), `inter
 first C₂ proofs and the Freudenthal spike are done), `lean-track-plan.md` (the plan from here in work packages and lanes for several sessions, proposed;
 the ten milestones behind it; the decisions for Konrad), `lean-refactoring.md` (review of the Lean code towards mathlib; its §7.2, §7.3, §7.5 are
 open), `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti, and how TauCeti takes work; nothing goes there without Konrad), `tauceti-plan.md` (the plan for bringing the Lean work to TauCeti; decided 2026-12-21 as revised in its §7.3: roadmaps are the route, Milnor–Witt K-theory first, contributions to the motivic, equivariant and model-category roadmaps others write; no general foundations built here beyond what the atlas needs), `lean-superstructure.md` (the plan for the library's superstructure: folders, namespaces, `module`, one general form per repeated construction, stability as a foundation package; decided in part 2026-12-20, the folders (S1) built), `lean-wanted-lemmas.md` (parked), `lean-weaker-statements.md` (2026-12-22: the items whose Lean statement says less than their text, and a proposed note for the page; open),
+`motivic-groups.md` (2026-12-23: $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ and the split exceptional groups over $\mathbb{Z}$: definitions, the sourced values; the atlases are built, SPEC §13.54, with split $\operatorname{Spin}_n$ §13.56; its §6, §7 and §9 are open),
 `new-atlases-plan.md` (two pilots: the groups acting on spheres, built to degree 23 with J, and Ext over the Steenrod algebra in Lean, proved for t ≤ 30),
 `ext-pages-plan.md` (pages for Ext, differentials and extensions; decided; the Ext tables (checked against three published computations to t ≤ 60), the pages `/ext/` with charts and names to stem 95 and the bound E103, and Ext over ℂ in Lean for t ≤ 30 are built, differentials and extensions not), `stem-bounds.md` (the argument behind the bounds for the stems 91 to 158, its tests and what it depends on; built),
 `stems-beyond-90.md` (the plan over the atlas's own computations: three stages, the tables between them, the step

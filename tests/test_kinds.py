@@ -8,13 +8,22 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from atlas.kinds import GROUPS, INFTY, KINDS, MAPS, transform
+from atlas.kinds import (
+    GROUPS,
+    INFTY,
+    KINDS,
+    MAPS,
+    WITH_STABLE_ROW,
+    transform,
+)
 
 MOT: Any = ({"p": 5, "q": 2}, {"a": 9, "b": 3})
 MOT_AT = {"p": 5, "q": 2, "a": 9, "b": 3, "s": 3, "w": 2, "k": 4, "t": 1}
 STAB: Any = ({}, {"s": 7, "w": 3})
 CL: Any = ({"n": 4}, {"i": 7})
 SO_INF: Any = ({"n": INFTY}, {"i": 7})
+# π_{7,3} of a split group of size 4: the third contraction of π₄
+SPLIT: Any = ({"n": 4}, {"a": 7, "b": 3})
 
 # kind: a cell, its coordinates, where each view of the grid puts it (x, y), the sphere and the group in LaTeX
 CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
@@ -95,6 +104,36 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
             ("classical_sp", "Sp"),
         ]
     },
+    **{
+        kind: (
+            SPLIT,
+            {"n": 4, "a": 7, "b": 3, "i": 4},
+            {"deg": (4, 3)},
+            name,
+            f"\\pi_{{7,3}}({name})",
+        )
+        for kind, name in [
+            ("motivic_sl", r"\operatorname{SL}_{4}"),
+            ("motivic_sp", r"\operatorname{Sp}_{4}"),
+            ("motivic_spin", r"\operatorname{Spin}_{4}"),
+            ("motivic_exceptional", "F_{4}"),
+        ]
+    },
+    **{
+        kind: (
+            SPLIT,
+            {"n": 4, "a": 7, "b": 3, "i": 4},
+            {"deg": (4, 3)},
+            name,
+            f"\\pi^{{C_2}}_{{4+3\\sigma}}({name})",
+        )
+        for kind, name in [
+            ("c2_su", r"\operatorname{SU}(4)"),
+            ("c2_spin", r"\operatorname{Spin}(4)"),
+            ("c2_sp", r"\operatorname{Sp}(4)"),
+            ("c2_exceptional", "F_{4}"),
+        ]
+    },
 }
 
 
@@ -106,8 +145,8 @@ def test_a_cell_of_each_kind(kind: str) -> None:
     assert {m: tuple(coords[c] for c in k.modes[m]) for m in k.modes} == places
     assert (k.sphere_tex(t), k.group_tex(t, s)) == (sphere, group)
     assert k.vanishing_names == set(coords) - {"row", "group"}
-    # a page per sphere where the sphere has two indices, one table for all spheres otherwise
-    assert k.paged == (len(t) == 2)
+    # a page per target where target and source have more than two indices together, one table for all otherwise
+    assert k.paged == (len(t) + len(s) > 2 and bool(t))
 
 
 # S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §1.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
@@ -128,6 +167,34 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ("exceptional",): (
         [(2, 0), (4, 3), (6, 1), (7, 1), (8, 1)],
         [(1, 3), (3, 3), (5, 3), (9, 3), (2, -1)],
+    ),
+    # the split groups: any size for SL, even sizes for Sp, the ranks for the exceptional ones
+    ("motivic_sl",): (
+        [(1, 0, 0), (2, 1, 1), (INFTY, 3, 0)],
+        [(0, 1, 0), (2, 0, 1), (2, 1, -1)],
+    ),
+    ("motivic_sp",): (
+        [(2, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
+        [(0, 1, 0), (3, 1, 0), (4, 0, 1), (4, 1, -1)],
+    ),
+    ("motivic_spin",): (
+        [(3, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
+        [(2, 1, 0), (0, 1, 0), (4, 0, 1), (4, 1, -1)],
+    ),
+    ("motivic_exceptional",): (
+        [(2, 0, 0), (4, 3, 1), (6, 1, 0), (7, 1, 1), (8, 1, 0)],
+        [(3, 1, 0), (5, 1, 0), (2, 0, 1), (2, 1, -1)],
+    ),
+    **{
+        (kind,): (
+            [(least, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
+            [(least - 1, 1, 0), (4, 0, 1), (4, 1, -1)],
+        )
+        for kind, least in [("c2_su", 1), ("c2_spin", 3), ("c2_sp", 1)]
+    },
+    ("c2_exceptional",): (
+        [(2, 0, 0), (4, 3, 1), (8, 1, 0)],
+        [(3, 1, 0), (5, 1, 0), (2, 0, 1), (2, 1, -1)],
     ),
     ("s", "w"): ([(-3, -5), (0, 0), (2, 7)], []),
     ("k",): ([(-2,), (0,)], []),
@@ -195,6 +262,41 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("inclusion", "classical_so"): None,  # Spin(9) only
     ("stable_j_homomorphism", "classical_so"): None,  # from n = ∞ only
     **{("stabilization", g): ({"n": INFTY}, {"i": 7}) for g in GROUPS},
+    # SL₄ and Sp₄ both have the first column in A⁴∖0 = S^{7,4}; Sp₄(ℂ) is homotopy equivalent to Sp(2)
+    ("stabilization", "motivic_sl"): ({"n": INFTY}, SPLIT[1]),
+    ("stabilization", "motivic_sp"): ({"n": INFTY}, SPLIT[1]),
+    ("evaluation", "motivic_sl"): ({"p": 7, "q": 4}, SPLIT[1]),
+    ("evaluation", "motivic_sp"): ({"p": 7, "q": 4}, SPLIT[1]),
+    ("evaluation", "motivic_exceptional"): None,  # G₂ only
+    # the complex points with conjugation, their fixed points and the first columns
+    ("c2_betti", "motivic_sl"): SPLIT,
+    ("c2_betti", "motivic_spin"): SPLIT,
+    ("c2_betti", "motivic_sp"): ({"n": 2}, SPLIT[1]),
+    ("c2_betti", "motivic_exceptional"): SPLIT,
+    **{
+        ("underlying", kind): ({"n": 4}, {"i": 7})
+        for kind in ("c2_su", "c2_spin", "c2_sp", "c2_exceptional")
+    },
+    ("fixed_points", "c2_su"): ({"n": 4}, {"i": 4}),
+    ("fixed_points", "c2_sp"): ({"n": 4}, {"i": 4}),
+    ("evaluation", "c2_su"): ({"p": 7, "q": 4}, SPLIT[1]),
+    ("evaluation", "c2_sp"): ({"p": 15, "q": 8}, SPLIT[1]),
+    ("inclusion", "c2_su"): ({"n": 6}, SPLIT[1]),
+    ("inclusion", "c2_sp"): None,  # Sp(1) and Sp(2) only
+    **{
+        ("stabilization", kind): ({"n": INFTY}, SPLIT[1])
+        for kind in ("c2_su", "c2_spin", "c2_sp")
+    },
+    # Spin₄/Spin₃ = Q₃; Spin₅ = Sp₄, Spin₆ = SL₄; G₂ → Spin₇
+    ("stabilization", "motivic_spin"): ({"n": INFTY}, SPLIT[1]),
+    ("evaluation", "motivic_spin"): ({"p": 3, "q": 2}, SPLIT[1]),
+    ("complex_betti", "motivic_spin"): ({"n": 4}, {"i": 7}),
+    ("inclusion", "motivic_sl"): ({"n": 6}, SPLIT[1]),
+    ("inclusion", "motivic_sp"): ({"n": 5}, SPLIT[1]),
+    ("inclusion", "motivic_exceptional"): None,  # G₂ only
+    ("complex_betti", "motivic_sl"): ({"n": 4}, {"i": 7}),
+    ("complex_betti", "motivic_sp"): ({"n": 2}, {"i": 7}),
+    ("complex_betti", "motivic_exceptional"): ({"n": 4}, {"i": 7}),
 }
 # ... and the cells on which the maps of the groups behave differently
 MORE: list[tuple[str, str, Any, Any]] = [
@@ -210,7 +312,46 @@ MORE: list[tuple[str, str, Any, Any]] = [
     ("j_homomorphism", "classical_so", SO_INF, None),
     ("evaluation", "classical_so", SO_INF, None),
     ("stabilization", "classical_so", SO_INF, None),
+    *[
+        ("evaluation", "motivic_spin", ({"n": n}, SPLIT[1]), out)
+        for n, out in [
+            (3, None),
+            (7, ({"p": 6, "q": 3}, SPLIT[1])),
+            (8, ({"p": 7, "q": 4}, SPLIT[1])),
+        ]
+    ],
+    ("inclusion", "motivic_sl", ({"n": 2}, SPLIT[1]), ({"n": 3}, SPLIT[1])),
+    (
+        "inclusion",
+        "motivic_exceptional",
+        ({"n": 2}, SPLIT[1]),
+        ({"n": 7}, SPLIT[1]),
+    ),
+    # G₂/SL₃ = S^{6,3}; the stable group goes to the stable group, and has no first column
+    (
+        "evaluation",
+        "motivic_exceptional",
+        ({"n": 2}, SPLIT[1]),
+        ({"p": 6, "q": 3}, SPLIT[1]),
+    ),
+    *[
+        (m, k, ({"n": INFTY}, SPLIT[1]), out)
+        for k in ("motivic_sl", "motivic_sp", "motivic_spin")
+        for m, out in [
+            ("stabilization", None),
+            ("evaluation", None),
+            ("complex_betti", ({"n": INFTY}, {"i": 7})),
+        ]
+    ],
 ]
+
+
+def test_the_kinds_with_a_stable_row() -> None:
+    assert {k for m, k in MAPS if m == "stabilization"} - {
+        "motivic_unstable",
+        "c2_unstable",
+        "classical_unstable",
+    } == WITH_STABLE_ROW
 
 
 def test_every_map_has_a_case() -> None:

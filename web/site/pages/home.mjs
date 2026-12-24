@@ -4,7 +4,7 @@ import { isGroupAtlas } from "../../lib/signs.mjs";
 import { env, ORIGIN, SITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, B, LIT_NUMBERS, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
 import { fmtN, plainLabel, plural } from "../text.mjs";
-import { atlasPath, atlasTag } from "../links.mjs";
+import { atlasPath, atlasTag, pageWord } from "../links.mjs";
 import { defaultPage, valuesIn, valuesText } from "../console.mjs";
 import { atlasDataset, creatorsRef, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
@@ -125,7 +125,7 @@ page("/", {
     (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
     ".</p>\n" +
     "<h2>The atlases</h2>\n" +
-    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈.</p>\n' +
+    '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈. Four more hold the motivic homotopy of the split groups over a field: SLₙ, Spinₙ, Spₙ and the exceptional ones. The last four have the same groups over the complex numbers, with complex conjugation as an action of C₂.</p>\n' +
     `${CONCEPT_MAP}\n` +
     '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])
@@ -137,7 +137,7 @@ page("/", {
           (B.counts.per_atlas[a.id]
             ? `${plural(B.counts.per_atlas[a.id], "result")} · ${valuesText(valuesIn(a))}`
             : "nothing catalogued yet; maps from other atlases only") +
-          (a.paged ? ` · ${a.pages.length} spheres` : "") +
+          (a.paged ? ` · ${a.pages.length} ${pageWord(a.id)}s` : "") +
           "</p>\n" +
           ((mapsFrom[a.id] || []).length
             ? '<p class="legend">Maps out: ' +

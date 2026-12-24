@@ -23,10 +23,45 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(12);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(20);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(12);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(20);
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("the split groups: a page for each group, its picker, a cell and the compact group it maps to", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-sp/?base=C");
+  await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
+  const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
+  await expect(cell).toContainText("Z/120");
+  await cell.click();
+  await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
+  await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
+  await page.goto("/motivic-sp/");
+  await page.locator(".sphere-pick summary").click();
+  await page.locator('.sphere-pick a[href="/motivic-sp/s/inf/"]').click();
+  await expect(page).toHaveURL(/\/motivic-sp\/s\/inf\//);
+  await expect(page.locator("#grid button.cell").first()).toBeVisible();
+  // the selector: each split group in the column of its compact form, a row above it
+  const box = (id) => page.locator(`nav.lcars a[data-atlas="${id}"]`).boundingBox();
+  for (const [split, compact] of [
+    ["motivic_sl", "classical_su"],
+    ["motivic_spin", "classical_so"],
+    ["motivic_sp", "classical_sp"],
+    ["motivic_exceptional", "exceptional"],
+  ]) {
+    const [a, b] = [await box(split), await box(compact)];
+    expect(Math.abs(a.x - b.x)).toBeLessThan(1);
+    expect(a.y + a.height).toBeLessThanOrEqual(b.y);
+  }
+  await page.goto("/motivic-exceptional/s/8/");
+  await expect(page.locator("h1")).toContainText("split exceptional groups");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -519,7 +554,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(12);
+  expect(ds.hasPart.length).toBe(20);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);
@@ -1747,7 +1782,15 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   const svg = await request.get("/assets/atlas-map.svg");
   expect(svg.ok()).toBe(true);
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+  // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
+  for (const picture of ["figure.concept-map", "figure.floor-map"])
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(20);
+  await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
+  for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+    if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);
+  expect((await request.get("/assets/atlas-floors.svg")).ok()).toBe(true);
   await page.goto("/");
+  await expect(page.locator("figure.floor-map")).toHaveCount(0);
   await expect(page.locator("figure.concept-map")).toHaveCount(1);
   // /open/: a table of the problems not settled; the settled ones on /open/solved/, their old anchors kept (Konrad, 2026-12-23)
   await page.goto("/open/");

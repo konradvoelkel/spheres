@@ -189,7 +189,16 @@ FOLDER = {
     "classical_so": "ClassicalSO",
     "classical_sp": "ClassicalSp",
     "exceptional": "Exceptional",
+    "motivic_sl": "MotivicSL",
+    "motivic_sp": "MotivicSp",
+    "motivic_spin": "MotivicSpin",
+    "motivic_exceptional": "MotivicExceptional",
+    "c2_su": "C2SU",
+    "c2_spin": "C2Spin",
+    "c2_sp": "C2Sp",
+    "c2_exceptional": "C2Exceptional",
 }
+C2_GROUP_KINDS = ("c2_su", "c2_spin", "c2_sp", "c2_exceptional")
 Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
 
 
@@ -207,6 +216,10 @@ def _bigraded_valid(v: Names) -> list[str]:
     ]
 
 
+def _split_group_valid(v: Names) -> list[str]:
+    return [f"1 ≤ {v['n']}", f"{v['b']} ≤ {v['a']}", f"0 ≤ {v['b']}"]
+
+
 # kind -> Lean hypotheses (over ℤ index variables) for a cell of the kind; a stable cell needs none
 VALID: dict[str, Callable[[Names], list[str]]] = {
     "motivic_unstable": _bigraded_valid,
@@ -216,6 +229,11 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "classical_su": _sphere_valid,
     "classical_so": _sphere_valid,
     "classical_sp": _sphere_valid,
+    "motivic_sl": _split_group_valid,
+    "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
+    "motivic_spin": _split_group_valid,
+    "motivic_exceptional": _split_group_valid,
+    **dict.fromkeys(C2_GROUP_KINDS, _split_group_valid),
 }
 
 
@@ -237,6 +255,10 @@ def _stable_coords(v: Names) -> dict[str, str]:
     return {"m": f"({v['s']} - {v['w']})"}
 
 
+def _split_group_coords(v: Names) -> dict[str, str]:
+    return {"i": f"({v['a']} - {v['b']})"}
+
+
 # kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §1.3); the other kinds have only those
 COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "motivic_unstable": _bigraded_coords,
@@ -245,6 +267,11 @@ COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "c2_stable": _stable_coords,
     "classical_unstable": _sphere_coords,
     "etale": _sphere_coords,
+    "motivic_sl": _split_group_coords,
+    "motivic_sp": _split_group_coords,
+    "motivic_spin": _split_group_coords,
+    "motivic_exceptional": _split_group_coords,
+    **dict.fromkeys(C2_GROUP_KINDS, _split_group_coords),
 }
 
 
@@ -278,6 +305,8 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
     "exceptional": "an exceptional group has no Lean definition",
+    "c2_group": "the compact groups with an involution have no Lean definition",
+    "spin": "the split spin groups have no Lean definition",
     "other": "other",
 }
 
@@ -602,15 +631,58 @@ def _motivic_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """π_{a,b} is a sheaf of abelian groups for a - b ≥ 2, of groups for a - b = 1 and of (pointed) sets
     for a = b (`Core.lean`); the placeholder of the level checks its degree condition by `omega`."""
     k = need_field(ctx, "the motivic atlas")
+    sphere = f"MotSphere {k} {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)}"
+    return _unstable_pi(k, sphere, s, ctx)
+
+
+def _unstable_pi(k: str, space: str, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a,b} of a pointed motivic space over `k`."""
     degree = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
     if degree is None or degree >= 2:
         name = "UnstablePi"
     else:
         name = "UnstablePiGrp" if degree == 1 else "UnstablePiSet"
-    sphere = f"MotSphere {k} {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)}"
     return (
-        f"{name} {k} ({sphere}) {nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}",
+        f"{name} {k} ({space}) {nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}",
         name == "UnstablePi",
+    )
+
+
+def _split_group(name: str) -> Callable[[Indices, Indices, Ctx], Any]:
+    """π_{a,b} of SLₙ or of the symplectic group of matrices of size n (Interface/MotivicGroups.lean)."""
+
+    def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+        k = need_field(ctx, "the motivic atlas")
+        if t["n"] == INFTY:
+            raise Unexpressible(
+                "the stable split group has no Lean definition", "index"
+            )
+        return _unstable_pi(k, f"{name} {k} {nexpr(t['n'], ctx)}", s, ctx)
+
+    return group
+
+
+def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a,b} of the split G₂; the other four have no motivic space in Lean yet."""
+    k = need_field(ctx, "the motivic atlas")
+    if t["n"] != 2:
+        raise Unexpressible(
+            "this split exceptional group has no Lean definition",
+            "exceptional",
+        )
+    return _unstable_pi(k, f"MotG2 {k}", s, ctx)
+
+
+def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a,b} of the split Spin_n, which has no motivic space in Lean yet."""
+    raise Unexpressible("the split spin groups have no Lean definition", "spin")
+
+
+def _c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π^{C₂}_{i+bσ} of a compact group with its split involution, which is no C₂-space in Lean yet."""
+    raise Unexpressible(
+        "the compact groups with an involution have no Lean definition",
+        "c2_group",
     )
 
 
@@ -730,6 +802,10 @@ SHEAF_CELLS: dict[str, Cell] = {
     "motivic_unstable": _motivic_unstable,
     "motivic_stable": _motivic_stable,
     "eta_periodic": _eta_periodic,
+    "motivic_sl": _split_group("MotSL"),
+    "motivic_sp": _split_group("MotSp"),
+    "motivic_spin": _split_spin,
+    "motivic_exceptional": _split_exceptional,
 }
 GROUP_CELLS: dict[str, Cell] = {
     "classical_unstable": _classical_unstable,
@@ -739,6 +815,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
     "exceptional": _exceptional,
+    **dict.fromkeys(C2_GROUP_KINDS, _c2_group),
 }
 
 

@@ -41,9 +41,9 @@ from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr, early_tests, possible
 from .kinds import (
     EXCEPTIONAL,
-    GROUPS,
     INFTY,
     KINDS,
+    WITH_STABLE_ROW,
     Idx,
     cell_key,
     transform,
@@ -52,7 +52,15 @@ from .sequences import Sequences
 
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
-MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
+MOTIVIC_KINDS = {
+    "motivic_unstable",
+    "motivic_stable",
+    "eta_periodic",
+    "motivic_sl",
+    "motivic_sp",
+    "motivic_spin",
+    "motivic_exceptional",
+}
 # The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §13.29;
 # Hu–Kriz–Ormsby 2011, Theorem 1: characteristic 0 and cd₂(k[i]) < ∞ for ℓ = 2; characteristic 0,
 # cd_ℓ(k) < ∞ and -1 a sum of squares for ℓ odd). The model uses it in one place only: a base rule
@@ -472,6 +480,26 @@ class Atlas:
                     for n in (*span("n", d.get("n_min", 1)), INFTY)
                     for i in span("i")
                 ]
+            case (
+                "motivic_sl"
+                | "motivic_sp"
+                | "motivic_spin"
+                | "motivic_exceptional"
+                | "c2_su"
+                | "c2_spin"
+                | "c2_sp"
+                | "c2_exceptional"
+            ) as kind:
+                sizes = [*span("n", d.get("n_min", 1))]
+                if kind in WITH_STABLE_ROW:
+                    sizes.append(INFTY)
+                return [
+                    ({"n": n}, {"a": i + b, "b": b})
+                    for n in sizes
+                    for b in span("b")
+                    for i in span("i")
+                    if KINDS[kind].valid({"n": n}, {"a": i + b, "b": b})
+                ]
             case "exceptional":
                 return [
                     ({"n": n}, {"i": i})
@@ -597,7 +625,7 @@ class Atlas:
         disp = (self.atlases.get(f["atlas"]) or {}).get("display") or {}
         bound = max([abs(v) for v in disp.values()] + [1]) * 2 + 2
         box = [*range(-bound, bound + 1)]
-        if self.kind(f["atlas"]) in GROUPS:
+        if self.kind(f["atlas"]) in WITH_STABLE_ROW:
             box.append(INFTY)  # the row of the stable group
         out: list[Candidate] = []
         seen: set[Any] = set()
@@ -1322,7 +1350,11 @@ class Atlas:
             K = KINDS[self.kind(atlas)]
             if not (K.valid(tt, ss) and self.in_window(atlas, tt, ss)):
                 return None
-            gv = self.group_value(table, atlas, cell_key(tt, ss), base)
+            # a group with an involution can be a sum of classical groups, which have a base of their own
+            at_base = base
+            if base == "C2" and base not in self.atlas_bases(atlas):
+                at_base = "integral"
+            gv = self.group_value(table, atlas, cell_key(tt, ss), at_base)
             if gv is None or gv["cand"].origin == "transport":
                 return None
             t = self.plain_term(str(gv["plain"]))

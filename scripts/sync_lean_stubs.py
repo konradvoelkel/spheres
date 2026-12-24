@@ -57,6 +57,14 @@ INTERFACE = {
     "Unstable": "Motivic",
     "MotivicStable": "Motivic",
     "EtaPeriodic": "Motivic",
+    "MotivicSL": "MotivicGroups",
+    "MotivicSp": "MotivicGroups",
+    "MotivicSpin": "MotivicGroups",
+    "MotivicExceptional": "MotivicGroups",
+    "C2SU": "Equivariant",
+    "C2Spin": "Equivariant",
+    "C2Sp": "Equivariant",
+    "C2Exceptional": "Equivariant",
     "Maps.lean": "Maps",
 }
 

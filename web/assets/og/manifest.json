@@ -31,6 +31,38 @@
   "path": "/classical-stable/",
   "inputs": "f388a48d86638735"
  },
+ "atlas-motivic-sl": {
+  "path": "/motivic-sl/",
+  "inputs": "6df945eafb9aae5b"
+ },
+ "atlas-motivic-spin": {
+  "path": "/motivic-spin/",
+  "inputs": "7bde6b03623c4c6c"
+ },
+ "atlas-motivic-sp": {
+  "path": "/motivic-sp/",
+  "inputs": "5e7a5cf665a66678"
+ },
+ "atlas-motivic-exceptional": {
+  "path": "/motivic-exceptional/",
+  "inputs": "2dd2b49cc4244926"
+ },
+ "atlas-c2-su": {
+  "path": "/c2-su/",
+  "inputs": "00c1a644d2770a16"
+ },
+ "atlas-c2-spin": {
+  "path": "/c2-spin/",
+  "inputs": "72c42928c15a473c"
+ },
+ "atlas-c2-sp": {
+  "path": "/c2-sp/",
+  "inputs": "6b7f8c11721ac7e0"
+ },
+ "atlas-c2-exceptional": {
+  "path": "/c2-exceptional/",
+  "inputs": "a93b7a98e6ac788c"
+ },
  "atlas-su": {
   "path": "/su/",
   "inputs": "f58afda50647a026"
@@ -49,7 +81,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "cae72087a9392597"
+  "inputs": "955d6f9d8a3f14ea"
  },
  "section-open": {
   "path": "/open/",

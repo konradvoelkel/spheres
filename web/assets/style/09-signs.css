@@ -13,6 +13,12 @@
 .tag {
   white-space: nowrap;
 }
+/* the longest names of atlases are wider than a phone */
+@media (max-width: 480px) {
+  .tag {
+    white-space: normal;
+  }
+}
 .frame {
   --w: 9px;
   --g: 4px;

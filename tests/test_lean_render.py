@@ -10,7 +10,14 @@ from atlas import lean as L
 from atlas import lean_maps as LM
 from atlas import lean_terms as LT
 from atlas import terms as T
-from atlas.kinds import KINDS, MAPS, RANKS, SINGLE_GROUPS, transform
+from atlas.kinds import (
+    INFTY,
+    KINDS,
+    MAPS,
+    RANKS,
+    SINGLE_GROUPS,
+    transform,
+)
 from conftest import real_plain
 from hypothesis import given
 from hypothesis import strategies as st
@@ -531,13 +538,31 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
             b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
-    assert not [s for s in skipped if s.category == "exceptional"]
+    # of the split groups only G₂ has a motivic space in Lean (SPEC §13.54)
+    assert {s.atlas for s in skipped if s.category == "exceptional"} == {
+        "motivic_exceptional"
+    }
     # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
     by = {b.key: b for b in blocks}
     assert (
         "TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2]"
         in by["kachi_1968_e678_two_primary.n6_i1"].statement
     )
+
+
+def test_the_split_groups_are_stated_on_their_motivic_spaces() -> None:
+    """SLₙ, the symplectic group of matrices of size n, and G₂ (Interface/MotivicGroups.lean); a sheaf of groups in
+    degree 1, of abelian groups from degree 2 on."""
+    by = {b.key: b.statement for b in L.blocks(DOM, PLAIN)[0]}
+    assert by["msl_pi1"].startswith(
+        "GrpSheaf.Iso (UnstablePiGrp k (MotSL k n.toNat)"
+    )
+    assert "UnstablePi k (MotSL k n.toNat)" in by["msl_stable_integers"]
+    assert "UnstablePiGrp k (MotSp k n.toNat)" in by["msp_pi1"]
+    assert "UnstablePi k (MotG2 k) 6 4" in by["mexc_g2_pi2_weight_4"]
+    # the stable group is no motivic space in Lean yet
+    with pytest.raises(LT.Unexpressible):
+        LT.cell("motivic_sl", "sheaf", {"n": INFTY}, {"a": 3, "b": 0}, ctx("k"))
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
@@ -638,7 +663,12 @@ def test_pi_0_is_not_a_group() -> None:
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
     # maps of single groups have no formula in n; the stable J-homomorphism has no Lean definition yet
-    if (map_kind, fk) in SINGLE_GROUPS or map_kind == "stable_j_homomorphism":
+    # that of Sp halves the size of the matrices, which is not affine
+    if (
+        (map_kind, fk) in SINGLE_GROUPS
+        or map_kind == "stable_j_homomorphism"
+        or (map_kind in ("complex_betti", "c2_betti") and fk == "motivic_sp")
+    ):
         with pytest.raises(LT.Unexpressible):
             LM.affine(map_kind, fk, tk)
         return
@@ -662,11 +692,16 @@ def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     run()
 
 
-@pytest.mark.parametrize(("map_kind", "fk"), sorted(SINGLE_GROUPS))
+@pytest.mark.parametrize(("map_kind", "fk"), sorted(RANKS))
 def test_a_map_of_single_groups_is_the_line_through_them(
     map_kind: str, fk: str
 ) -> None:
     tk = MAPS[(map_kind, fk)][0]
+    if map_kind == "inclusion" and fk in ("motivic_sl", "c2_su"):
+        # SL₂ = Spin₃ and SL₄ = Spin₆, SU(2) and SU(4) with their involutions: 3 and 6 are not on a line through integers; the map has no Lean term
+        with pytest.raises(LT.Unexpressible):
+            LM.affine(map_kind, fk, tk, single=True)
+        return
     tt, ss = LM.affine(map_kind, fk, tk, single=True)
     assert ss == {n: n for n in KINDS[fk].source}
     for n, m in RANKS[(map_kind, fk)].items():

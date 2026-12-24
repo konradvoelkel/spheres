@@ -148,7 +148,7 @@ def cell(doc: dict[str, Any], atlas: str, cid: str) -> dict[str, Any]:
 
 def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
     assert list(validator().iter_errors(real)) == []
-    assert len(real["atlases"]) == 12
+    assert len(real["atlases"]) == 20
     # pi_3^s = Z/24
     s3 = cell(real, "classical_stable", "_.3")
     assert s3["shown"]["sections"]["integral"]["plain"] == "Z/24"

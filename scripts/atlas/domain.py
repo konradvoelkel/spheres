@@ -223,8 +223,8 @@ class Rule(Item):
             f"{self.id}: exponent iff kind exponent",
         )
         _inv(
-            (self.kind == "direct_sum") == (len(self.summands) >= 2),
-            f"{self.id}: two or more summands iff kind direct_sum",
+            (self.kind == "direct_sum") == (len(self.summands) >= 1),
+            f"{self.id}: summands iff kind direct_sum",
         )
         _inv(
             self.exponent is None

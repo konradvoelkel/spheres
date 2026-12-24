@@ -259,8 +259,19 @@ def _is_term(A: Atlas, value: Any, P: Path) -> Findings:
 
 # ---- status, range, group kind
 
-# the kinds whose groups are pi_{a,b} of a sphere; a - b is the topological degree
-BIGRADED_UNSTABLE = ("motivic_unstable", "c2_unstable")
+# the kinds whose groups are pi_{a,b} of a sphere or of a split group; a - b is the topological degree
+BIGRADED_UNSTABLE = (
+    "motivic_unstable",
+    "c2_unstable",
+    "motivic_sl",
+    "motivic_sp",
+    "motivic_spin",
+    "motivic_exceptional",
+    "c2_su",
+    "c2_spin",
+    "c2_sp",
+    "c2_exceptional",
+)
 
 
 def check_items(A: Atlas, d: dict[str, Any]) -> Findings:

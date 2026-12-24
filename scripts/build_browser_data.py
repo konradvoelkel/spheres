@@ -56,6 +56,7 @@ from atlas.kinds import (
     Idx,
     Kind,
     cell_key,
+    shown_index,
     shown_indices,
     transform,
 )
@@ -162,7 +163,8 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
     """Where each sphere page goes under the maps (the sphere's image, by the same index transforms as the cells):
     {map, from, from_key, to, to_key}; `to_key` is the key of the sphere page in the target atlas, None for the
     sphere spectrum (a stable target has no sphere page: the link is to the atlas). A target with spheres but no
-    sphere pages (the étale atlas) gives no link. The probe is the sphere's identity cell, a valid cell."""
+    sphere pages (the étale atlas) gives no link. The probe is the sphere's identity cell, a valid cell. The pages of the
+    split groups (SPEC §13.54) count as sphere pages."""
     spheres: dict[str, dict[str, dict[str, Any]]] = {}
     for aid in A.atlases:
         kind = A.kind(aid)
@@ -178,6 +180,8 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
                 {"i": t["n"]}
                 if set(KINDS[fk].source) == {"i"}
                 else {"a": t["p"], "b": t["q"]}
+                if "p" in t
+                else {"a": 1, "b": 0}  # a split group: its π₁
             )
             img = transform(m["kind"], fk, tk, t, s)
             if img is None:
@@ -204,7 +208,7 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
 
 def sphere_key(kind: str, t: Idx) -> str:
     """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page."""
-    return "-".join(str(t[k]) for k in KINDS[kind].target)
+    return "-".join(str(shown_index(t[k])) for k in KINDS[kind].target)
 
 
 def show(
