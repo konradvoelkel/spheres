@@ -1,7 +1,7 @@
 # Two pilots: homotopy of the classical groups, and Ext over the Steenrod algebra in Lean
 
 > **Plan, 2026-12-16; Konrad started both pilots on 2026-12-17, with the proposals of §6. Built: N1 (§2; SPEC §13.33), G1–G5 (§3;
-> SPEC §13.34), X1–X6 (§4; result in §4.7).** Open: G6, G7 and the choice in §4.6. Konrad asked which further pages would make sense because they have maps to the
+> SPEC §13.34), X1–X6 (§4; result in §4.7).** G7 for SLₙ, Spₙ and the exceptional groups (SPEC §13.54). Open: G6 and the choice in §4.6. Konrad asked which further pages would make sense because they have maps to the
 > present ones, and then for this plan. How sure each statement is: **read** = read at the
 > locator given; **tested** = run in Lean or in a script on 2026-12-16; **from memory** = standard, but to be looked up before
 > it enters the data; **ours** = an argument of this plan, not checked in Lean.
@@ -86,6 +86,8 @@ classical groups), Toda 1960, and Yang et al. **The first reading is that sectio
 the other papers serve as original sources and as checks. Papers Claude cannot open go to the list of PDFs to fetch.
 
 ### 3.4 The motivic half: SLₙ and Sp₂ₙ
+
+Continued in `motivic-groups.md` (2026-12-23), which replaces this section.
 
 Same shape over a field: π_{a,b}(SLₙ) and π_{a,b}(Sp₂ₙ), with the contraction b as in the unstable atlas. **Read** in Asok–Fasel, arXiv
 1204.0770v5:

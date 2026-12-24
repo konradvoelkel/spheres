@@ -2,7 +2,8 @@
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
 (target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
-Sp(n): the groups that act on spheres, SPEC §13.34) or the rank of an exceptional group (SPEC §13.37); stable kinds have no target (the sphere spectrum).
+Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n and Sp_n, §13.54) or the rank of an exceptional
+group (SPEC §13.37); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
 """
@@ -144,8 +145,59 @@ def _exceptional_tex(t: Idx) -> str:
     return f"{EXCEPTIONAL.get(t['n'], 'X')}_{{{t['n']}}}"
 
 
+# the split groups as motivic spaces (SPEC §13.54): kind -> (name in LaTeX, whether the size must be even). The target
+# of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of the exceptional groups is the rank
+MOTIVIC_GROUPS: dict[str, tuple[str, bool]] = {
+    "motivic_sl": (r"\operatorname{SL}", False),
+    "motivic_sp": (r"\operatorname{Sp}", True),
+}
+# the kinds with a row for the stable group, n = ∞
+WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS})
+
+
+def _mot_group_coords(t: Idx, s: Idx) -> Idx:
+    return {
+        "n": t["n"],
+        "a": s["a"],
+        "b": s["b"],
+        "i": s["a"] - s["b"],
+    }
+
+
+def _motivic_group_kind(
+    group: Callable[[Idx], str], size: Callable[[int], bool]
+) -> Kind:
+    """π_{a,b}(G), the b-fold contraction of the sheaf π_i(G), i = a - b: one page per group, i against b."""
+    return Kind(
+        target=("n",),
+        source=("a", "b"),
+        coords=_mot_group_coords,
+        valid=lambda t, s: size(t["n"]) and s["a"] >= s["b"] >= 0,
+        modes={"deg": ("i", "b")},
+        mode_labels={"deg": ("degree i = a − b", "weight b")},
+        paged=True,
+        sphere_tex=group,
+        group_tex=lambda t, s: f"\\pi_{{{s['a']},{s['b']}}}({group(t)})",
+        vanishing_names=frozenset({"n", "a", "b", "i"}),
+    )
+
+
+def _matrix_group(name: str) -> Callable[[Idx], str]:
+    return lambda t: name if t["n"] == INFTY else f"{name}_{{{t['n']}}}"
+
+
 KINDS: dict[str, Kind] = {
     **{kind: _group_kind(name) for kind, (name, _) in GROUPS.items()},
+    "motivic_sl": _motivic_group_kind(
+        _matrix_group(MOTIVIC_GROUPS["motivic_sl"][0]), lambda n: n >= 1
+    ),
+    "motivic_sp": _motivic_group_kind(
+        _matrix_group(MOTIVIC_GROUPS["motivic_sp"][0]),
+        lambda n: n >= 2 and n % 2 == 0,
+    ),
+    "motivic_exceptional": _motivic_group_kind(
+        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    ),
     "exceptional": Kind(
         target=("n",),
         source=("i",),
@@ -290,6 +342,11 @@ def _into_stable_group(t: Idx, s: Idx) -> tuple[Idx, Idx] | None:
     return None if t["n"] == INFTY else ({"n": INFTY}, dict(s))
 
 
+def _first_column(t: Idx, s: Idx) -> tuple[Idx, Idx] | None:
+    n = t["n"]
+    return None if n == INFTY else ({"p": 2 * n - 1, "q": n}, dict(s))
+
+
 def _between(
     ranks: dict[int, int],
 ) -> Callable[[Idx, Idx], tuple[Idx, Idx] | None]:
@@ -325,7 +382,36 @@ MAPS: dict[
         ),
     ),
     # G(n) → G(∞), and J on the stable group SO
-    **{("stabilization", kind): (kind, _into_stable_group) for kind in GROUPS},
+    **{
+        ("stabilization", kind): (kind, _into_stable_group)
+        for kind in WITH_STABLE_ROW
+    },
+    # the first column, onto 𝔸ⁿ∖0 = S^{2n-1,n}, for SLₙ and for Sp of size n
+    **{
+        ("evaluation", kind): ("motivic_unstable", _first_column)
+        for kind in MOTIVIC_GROUPS
+    },
+    # the split G₂ → G₂/SL₃ = Q₆ ≃ S^{6,3}
+    ("evaluation", "motivic_exceptional"): (
+        "motivic_unstable",
+        lambda t, s: ({"p": 6, "q": 3}, dict(s)) if t["n"] == 2 else None,
+    ),
+    # the complex points contract onto the compact form; the compact Sp(n) belongs to the size 2n
+    ("complex_betti", "motivic_sl"): (
+        "classical_su",
+        lambda t, s: (dict(t), {"i": s["a"]}),
+    ),
+    ("complex_betti", "motivic_sp"): (
+        "classical_sp",
+        lambda t, s: (
+            {"n": INFTY if t["n"] == INFTY else t["n"] // 2},
+            {"i": s["a"]},
+        ),
+    ),
+    ("complex_betti", "motivic_exceptional"): (
+        "exceptional",
+        lambda t, s: (dict(t), {"i": s["a"]}),
+    ),
     ("stable_j_homomorphism", "classical_so"): (
         "classical_stable",
         lambda t, s: ({}, {"k": s["i"]}) if t["n"] == INFTY else None,
@@ -419,7 +505,7 @@ MAPS: dict[
 
 MAP_KINDS = sorted({k for k, _ in MAPS})
 # the maps that exist for single groups only
-SINGLE_GROUPS = frozenset(RANKS)
+SINGLE_GROUPS = frozenset(RANKS) | {("evaluation", "motivic_exceptional")}
 
 
 def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:
@@ -441,6 +527,8 @@ def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
         return (s["m"],)
     if kind in GROUPS:
         return (s["i"],)
+    if kind in MOTIVIC_GROUPS:
+        return (s["a"], s["b"])
     return (s["k"],)
 
 

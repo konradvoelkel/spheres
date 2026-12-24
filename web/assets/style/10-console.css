@@ -146,6 +146,19 @@ nav.lcars .board > .lc,
   grid-column: var(--col);
   grid-row: var(--row);
 }
+/* The groups: the split ones above their compact forms, column by column. */
+.lc-pairs {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding: 5px;
+  margin: -5px;
+}
+nav.lcars .lc-pairs > .lc {
+  grid-column: var(--col);
+  grid-row: var(--row);
+}
 .board-arrows {
   display: contents;
 }
@@ -200,6 +213,22 @@ nav.lcars .board > .lc span + span {
   .board .ar {
     grid-column: var(--row);
     grid-row: var(--col);
+  }
+  .lc-pairs {
+    grid-template-columns: repeat(2, max-content);
+  }
+  nav.lcars .lc-pairs > .lc {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-column: var(--row);
+    grid-row: var(--col);
+    line-height: 1.15;
+  }
+  nav.lcars .lc-pairs > .lc .sg {
+    grid-row: 1 / 3;
+  }
+  nav.lcars .lc-pairs > .lc span + span {
+    font-size: 0.85em;
   }
   .board .ar.h {
     display: flex;

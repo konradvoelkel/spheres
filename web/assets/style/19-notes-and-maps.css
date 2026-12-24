@@ -67,7 +67,8 @@
   }
 }
 /* The concept map (/maps/, home): the atlases and the maps between them; scrolls sideways on a phone rather than shrinking its labels. */
-.concept-map {
+.concept-map,
+.floor-map {
   margin: 1rem 0 1.5rem;
 }
 .concept-map-wrap {
@@ -81,42 +82,12 @@
   height: auto;
   font-family: inherit;
 }
-.concept-map-svg .cm-node {
-  fill: var(--brand-ground);
-  stroke: var(--brand);
-  stroke-width: 1.5;
-}
-.concept-map-svg a:hover .cm-node,
-.concept-map-svg a:focus .cm-node {
+.concept-map-svg a.cm-node:hover rect,
+.concept-map-svg a.cm-node:focus rect {
   stroke-width: 3;
 }
-.concept-map-svg .cm-fam {
-  fill: var(--ink);
-  font-weight: 700;
-  font-size: 16px;
-}
-.concept-map-svg .cm-kind {
-  fill: var(--ink);
-  font-size: 14px;
-}
-.concept-map-svg .cm-count {
-  fill: var(--muted);
-  font-size: 11.5px;
-}
-.concept-map-svg .cm-edge {
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.6;
-}
-.concept-map-svg .cm-head {
-  fill: var(--muted);
-}
-.concept-map-svg .cm-lab {
-  fill: var(--brand);
-  font-size: 13px;
-}
-.concept-map-svg a:hover .cm-lab,
-.concept-map-svg a:focus .cm-lab {
+.concept-map-svg a.cm-lab:hover,
+.concept-map-svg a.cm-lab:focus {
   text-decoration: underline;
 }
 /* "Why this group" on the page of a stem, and the essays: lists of whole sentences need air. */

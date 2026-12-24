@@ -18,11 +18,11 @@ from atlas import terms as T
 from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr, early_tests, possible
 from atlas.kinds import (
-    GROUPS,
     INFTY,
     KINDS,
     MAPS,
     SINGLE_GROUPS,
+    WITH_STABLE_ROW,
     transform,
 )
 from conftest import real_atlas
@@ -362,7 +362,7 @@ def cells(
     kind: str,
 ) -> st.SearchStrategy[tuple[dict[str, int], dict[str, int]]]:
     k = KINDS[kind]
-    size = small | st.just(INFTY) if kind in GROUPS else small
+    size = small | st.just(INFTY) if kind in WITH_STABLE_ROW else small
     return st.tuples(
         st.fixed_dictionaries(dict.fromkeys(k.target, size)),
         st.fixed_dictionaries(dict.fromkeys(k.source, small)),
@@ -382,7 +382,11 @@ def test_transform_lands_in_the_target_kind(
         if (map_kind, from_kind) in SINGLE_GROUPS:
             return
         # between the groups of matrices: every map but the stable J starts at a finite size, the stable J at n = ∞
-        stable = from_kind in GROUPS and ts[0]["n"] == INFTY
+        stable = ts[0].get("n") == INFTY
+        if (
+            map_kind == "complex_betti"
+        ):  # the stable split group goes to the stable compact one
+            stable = False
         assert (out is not None) == (
             stable == (map_kind == "stable_j_homomorphism")
         )
