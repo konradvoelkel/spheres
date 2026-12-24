@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING
 
 import cofibre_transport as ct
 from cofibre_transport import Elt, Trideg, Verdict
+from product_transport import TAU
 from proof_trace import Ids, begin, end, note_ids
 
 if TYPE_CHECKING:
@@ -73,6 +74,8 @@ class Duality:
         self.pairs = defaultdict(list)
         cycle = {e for e, v in out.items() if v.status == "survives"}
         for f, (g, _) in self.products.factors.items():
+            if f == TAU:
+                continue
             for e in out:
                 got = self.products.times(f, e)
                 if got is None or not got[1] or got[0][0] > max_stem:

@@ -123,11 +123,10 @@ target. This matters because each named target is a permanent cycle (rule D), an
 
 ## 6. Open
 
-1. Sources that are τ-multiples, and hidden values of $i$ and $p$.
+1. Sources that are τ-multiples, and hidden values of $i$ and $p$: built in part (`tau-extensions.md`, 2026-12-24).
 2. The length of the differential on $Q_2$: exclude page 9. The bounds beyond stem 90 use $d_3$ (`research/tau-multiples.md` §3, last but one row).
 3. Beyond stem 83: `algnov groups` needs more than 64 bits near stem 115, and longer runs.
 4. A reading of §1 and §4 by a person. An agent has read rule K closely, and rule E only where the two meet.
-5. The column `rests_on` names every input of the whole ledger for a rule that reads other verdicts; it does not trace which one was used.
 
 ## 7. To repeat it
 

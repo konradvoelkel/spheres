@@ -16,12 +16,13 @@ import multiprocessing
 import re
 import sys
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 import cofibre_transport as ct
 from cofibre_transport import Elt, Ext, Verdict
 from complex_transport import RuleM
+from product_transport import Products
 from proof_trace import Fact, name
 
 OPEN = Verdict("open", "-")
@@ -79,6 +80,17 @@ def follows(ext: Ext, want: Verdict, got: Verdict | None) -> bool:
     )
 
 
+def list_named(facts: Iterable[Fact], rules: ct.Rules) -> None:
+    """List every class that a fact names: the run lists the multiples of a free class as it needs them."""
+    ext, hidden = rules.ext, ct.HiddenTau(rules, {}, 0)
+    for f in facts:
+        for term in (name(f.elt), *re.findall(TERM, f.verdict.detail)):
+            text, _, power = term.partition("*tau^")
+            g = ct.gen_of(text)
+            if g in ext.weight:
+                hidden.complete((*g[:2], ext.weight[g] - int(power or 0)))
+
+
 class Replay:
     def __init__(
         self,
@@ -90,17 +102,10 @@ class Replay:
     ) -> None:
         self.facts, self.rules, self.ext = facts, rules, rules.ext
         self.max_stem, self.gone, self.more = max_stem, gone, more
-        # the run lists the multiples of a free class as it needs them; here all that a fact names are needed at once
-        for f in facts:
-            for term in (name(f.elt), *re.findall(TERM, f.verdict.detail)):
-                self.show(term)
-
-    def show(self, term: str) -> None:
-        text, _, power = term.partition("*tau^")
-        g = ct.gen_of(text)
-        if g in self.ext.weight:
-            w = self.ext.weight[g] - int(power or 0)
-            ct.HiddenTau(self.rules, {}, 0).complete((g[0], g[1], w))
+        list_named(facts, rules)
+        for m in more.complexes if more else ():
+            if isinstance(m, Products):
+                m.listed = {m.degree(f.elt) for f in facts}
 
     def world(self, f: Fact) -> tuple[dict[Elt, Verdict], dict[Elt, str]]:
         """What is known before f: its premises, a later one about the same class in the place of an earlier."""

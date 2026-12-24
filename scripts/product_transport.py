@@ -36,6 +36,9 @@ if TYPE_CHECKING:
     from complex_transport import Sphere, Values
 
 NAME = "products"
+# tau times the unit is a permanent cycle like the others: P2 and P3 for it say d_r(tau x) = tau d_r(x)
+TAU = "tau"
+UNIT_TIMES_TAU: Elt = ((0, 0, 0), 1)
 COMPLETE = 231  # the last stem + filtration used of the tables to 232
 CAP = 10  # no group of more than 2^10 elements is listed
 
@@ -55,6 +58,9 @@ class Products:
         """`last_stem`: the stems to which `sphere.ext` is loaded; `limit`: the last stem + filtration that is complete."""
         self.s, self.last_stem, self.limit = sphere, last_stem, limit
         self.factors: dict[str, tuple[Elt, Trideg]] = {}
+        self.factors[TAU] = UNIT_TIMES_TAU, (0, 0, -1)
+        # degrees in which tau-multiples are looked at, besides those of the ledger at hand: a choice of range, no premise
+        self.listed: set[Trideg] = set()
         self.table: dict[tuple[str, Gen], str] = {}
         ext = sphere.ext
         with (folder / "factors.csv").open() as fh:
@@ -77,7 +83,7 @@ class Products:
             for r in csv.DictReader(fh):
                 g = int(r["stem"]), int(r["filtration"]), int(r["index"])
                 if g in ext.weight:
-                    for a in self.factors:
+                    for a in self.factors.keys() - {TAU}:
                         self.table[a, g] = r[a]
         self.out: dict[Elt, Verdict] = {}
         self.use: list[str] = []
@@ -93,6 +99,10 @@ class Products:
 
     def times(self, a: str, e: Elt) -> tuple[Trideg, int] | None:
         """a e, None if it is not known."""
+        if a == TAU:
+            d = self.degree(e)
+            self.s.basis(d)
+            return self.s.hidden.tau(d, 1 << self.s.ext.index[e][1], 1)
         cell = self.table.get((a, e[0]), "?")
         d, f = self.degree(e), self.factors[a][1]
         to = d[0] + f[0], d[1] + f[1], d[2] + f[2]
@@ -130,7 +140,7 @@ class Products:
         self.use = [
             a
             for a, (e, _) in self.factors.items()
-            if e[0] == (0, 1, 0)  # h_0 detects 2
+            if e[0] in ((0, 1, 0), (0, 0, 0))  # h_0 detects 2; tau
             or (e in out and out[e].status == "survives")
         ]
         spans: dict[Trideg, Span] = defaultdict(Span)
@@ -142,13 +152,14 @@ class Products:
             x = 1 << self.s.ext.index[e][1]
             if v.status == "survives" and spans[deg].add(x, ids_of(out, e)):
                 todo.append((deg, x, ids_of(out, e)))
+        listed = self.listed | {self.degree(e) for e in out}
         while todo:
             deg, x, why = todo.pop()
             for a in self.use:
                 f = self.factors[a][1]
                 to = deg[0] + f[0], deg[1] + f[1], deg[2] + f[2]
-                if to[0] > max_stem:
-                    continue
+                if to[0] > max_stem or (a == TAU and to not in listed):
+                    continue  # a free tower has no end
                 y = self.times_vector(a, deg, x)
                 if y and spans[to].add(y, why | of[a]):
                     todo.append((to, y, why | of[a]))
