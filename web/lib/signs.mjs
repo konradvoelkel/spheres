@@ -20,8 +20,8 @@ export const familyOf = (aid) =>
         ? "classical"
         : aid.split("_")[0];
 /** The atlases of groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), the exceptional ones (§13.37), and the
- *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54). */
-export const isGroupAtlas = (aid) => /^((classical_(su|so|sp)|exceptional)|motivic_(sl|sp|exceptional))$/.test(aid);
+ *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54), Spinₙ (§13.56). */
+export const isGroupAtlas = (aid) => /^((classical_(su|so|sp)|exceptional)|motivic_(sl|sp|spin|exceptional))$/.test(aid);
 export const kindOf = (aid) =>
   isGroupAtlas(aid)
     ? "group"

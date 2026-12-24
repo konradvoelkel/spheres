@@ -5124,3 +5124,15 @@ Read in the text layer of the arXiv versions named; the journal versions were no
 - **Our own steps.** Contraction is exact, so it can be applied to the short exact sequences of the sources: the contracted sequences for $\pi_n(\operatorname{Sp}_n)$ (`msp_first_unstable_contracted`), and the contractions of $\pi_2(G_2)$ in weights $1$ to $3$ and
   from $5$ on (`mexc_g2_pi2_weight_1`, `mexc_g2_pi2_contracted`, `mexc_g2_pi2_vanishing`); weight $4$ is Theorem 3.4.9 over a separably closed field and the same step over the others.
 - Compared by the validator over $\mathbb{C}$, where complex realization is an isomorphism: $\pi_{2n-1}$ and $\pi_{2n}$ of $\operatorname{SU}(n)$, $\pi_{4m+2}$ of $\operatorname{Sp}(m)$, $\pi_3$ and $\pi_6$ of $G_2$. The values agree.
+
+## Log, 2026-12-24 (Claude, the split spin groups; SPEC §13.56)
+
+Read in the text layer of the arXiv versions named; the journal versions were not compared.
+
+- Asok–Hoyois–Wendt (1704.03657v1): Theorem 2.3.5 (p. 13), Proposition 2.3.8 with its proof (pp. 16–17), Proposition 3.1.3 (p. 19), Proposition 3.4.1, the paragraph on the coincidences and Proposition 3.4.2 (p. 25), Corollary 3.4.3 with its proof (p. 27).
+- Wendt, spin torsors (1704.07768v1): Propositions 4.1 to 4.8 (pp. 8–9), Remark 5.24 (pp. 18–19).
+- Wendt, Witt cancellation (1810.04228v1): Remark 2.10 (p. 7), Propositions 4.1 (p. 15) and 4.5 (p. 17), Proposition A.1 with its proof and Remark A.2 (pp. 24–25).
+- Asok–Fasel, Duke 2014 (1204.0770v5): the negative Grothendieck–Witt groups after Definition 4.1 (p. 11). Asok–Fasel–Hopkins (1909.05185v3): Remark 5.2.9 and Lemma 5.2.10 with its proof (p. 53); the degree in the lemma is a misprint
+  (`afh_2022_lemma_5_2_10_pi1`).
+- **Our own steps.** Proposition A.1 is for $\operatorname{SO}(n)$; the double covering is an isomorphism on $\pi_i$ for $i\geq2$. Its contractions, down to the Witt sheaf (`mspin_stable_*`). The edge of the stable range, from the connectivity of the quadrics.
+- Compared by hand with the stable compact group: the weights $i+1$ over $\mathbb{C}$ give $\mathbb{Z},\mathbb{Z}/2,\mathbb{Z},0$ for $i\equiv3,0,1,2\pmod4$, as $\pi_{2i+1}(\operatorname{SO})$ does.

@@ -115,6 +115,7 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
         for kind, name in [
             ("motivic_sl", r"\operatorname{SL}_{4}"),
             ("motivic_sp", r"\operatorname{Sp}_{4}"),
+            ("motivic_spin", r"\operatorname{Spin}_{4}"),
             ("motivic_exceptional", "F_{4}"),
         ]
     },
@@ -160,6 +161,10 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ("motivic_sp",): (
         [(2, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
         [(0, 1, 0), (3, 1, 0), (4, 0, 1), (4, 1, -1)],
+    ),
+    ("motivic_spin",): (
+        [(3, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
+        [(2, 1, 0), (0, 1, 0), (4, 0, 1), (4, 1, -1)],
     ),
     ("motivic_exceptional",): (
         [(2, 0, 0), (4, 3, 1), (6, 1, 0), (7, 1, 1), (8, 1, 0)],
@@ -237,6 +242,13 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("evaluation", "motivic_sl"): ({"p": 7, "q": 4}, SPLIT[1]),
     ("evaluation", "motivic_sp"): ({"p": 7, "q": 4}, SPLIT[1]),
     ("evaluation", "motivic_exceptional"): None,  # G₂ only
+    # Spin₄/Spin₃ = Q₃; Spin₅ = Sp₄, Spin₆ = SL₄; G₂ → Spin₇
+    ("stabilization", "motivic_spin"): ({"n": INFTY}, SPLIT[1]),
+    ("evaluation", "motivic_spin"): ({"p": 3, "q": 2}, SPLIT[1]),
+    ("complex_betti", "motivic_spin"): ({"n": 4}, {"i": 7}),
+    ("inclusion", "motivic_sl"): ({"n": 6}, SPLIT[1]),
+    ("inclusion", "motivic_sp"): ({"n": 5}, SPLIT[1]),
+    ("inclusion", "motivic_exceptional"): None,  # G₂ only
     ("complex_betti", "motivic_sl"): ({"n": 4}, {"i": 7}),
     ("complex_betti", "motivic_sp"): ({"n": 2}, {"i": 7}),
     ("complex_betti", "motivic_exceptional"): ({"n": 4}, {"i": 7}),
@@ -255,6 +267,21 @@ MORE: list[tuple[str, str, Any, Any]] = [
     ("j_homomorphism", "classical_so", SO_INF, None),
     ("evaluation", "classical_so", SO_INF, None),
     ("stabilization", "classical_so", SO_INF, None),
+    *[
+        ("evaluation", "motivic_spin", ({"n": n}, SPLIT[1]), out)
+        for n, out in [
+            (3, None),
+            (7, ({"p": 6, "q": 3}, SPLIT[1])),
+            (8, ({"p": 7, "q": 4}, SPLIT[1])),
+        ]
+    ],
+    ("inclusion", "motivic_sl", ({"n": 2}, SPLIT[1]), ({"n": 3}, SPLIT[1])),
+    (
+        "inclusion",
+        "motivic_exceptional",
+        ({"n": 2}, SPLIT[1]),
+        ({"n": 7}, SPLIT[1]),
+    ),
     # G₂/SL₃ = S^{6,3}; the stable group goes to the stable group, and has no first column
     (
         "evaluation",
@@ -264,7 +291,7 @@ MORE: list[tuple[str, str, Any, Any]] = [
     ),
     *[
         (m, k, ({"n": INFTY}, SPLIT[1]), out)
-        for k in ("motivic_sl", "motivic_sp")
+        for k in ("motivic_sl", "motivic_sp", "motivic_spin")
         for m, out in [
             ("stabilization", None),
             ("evaluation", None),

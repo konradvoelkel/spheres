@@ -697,6 +697,11 @@ def test_a_map_of_single_groups_is_the_line_through_them(
     map_kind: str, fk: str
 ) -> None:
     tk = MAPS[(map_kind, fk)][0]
+    if (map_kind, fk) == ("inclusion", "motivic_sl"):
+        # SL₂ = Spin₃ and SL₄ = Spin₆: 3 and 6 are not on a line through integers; the map has no Lean term
+        with pytest.raises(LT.Unexpressible):
+            LM.affine(map_kind, fk, tk, single=True)
+        return
     tt, ss = LM.affine(map_kind, fk, tk, single=True)
     assert ss == {n: n for n in KINDS[fk].source}
     for n, m in RANKS[(map_kind, fk)].items():

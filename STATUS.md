@@ -11,36 +11,36 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 <!-- status-numbers:begin -->
 | What | Count |
 |---|---|
-| Atlases | 15: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, motivic_sl, motivic_sp, motivic_exceptional |
-| Entries | 107 (proved 82, open_unknown 25) |
-| Families | 187 |
+| Atlases | 16: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional |
+| Entries | 108 (proved 83, open_unknown 25) |
+| Families | 197 |
 | Tables | 81, with 3926 values |
-| Rules | 44 |
-| Maps | 38 |
-| Map rules | 71 |
-| References | 277 (4 not yet seen) |
+| Rules | 51 |
+| Maps | 44 |
+| Map rules | 79 |
+| References | 279 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 66 (interpretation 30, beyond 18, numerology 18) |
 | Problems | 22 (proved 9, open 6, partly 6, refuted 1) |
-| Errata | 80 (resolved 78, open 2) |
+| Errata | 81 (resolved 79, open 2) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 3688 generated; 57 items without a statement (symbol 20, localized 16, map 10, exceptional 6, bound 2, qualifier 2, index 1); 590 open values, counted as open |
+| Lean statements | 3688 generated; 83 items without a statement (spin 20, symbol 20, localized 16, map 12, exceptional 8, bound 2, direct_sum 2, qualifier 2, index 1); 590 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 106 | 1 |
-| Families | 185 | 2 |
+| Entries | 107 | 1 |
+| Families | 195 | 2 |
 | Tables | 80 | 1 |
-| Rules | 44 | 0 |
-| Map rules | 70 | 1 |
+| Rules | 51 | 0 |
+| Map rules | 78 | 1 |
 | Exact sequences | 7 | 0 |
-| Maps | 38 | 0 |
+| Maps | 44 | 0 |
 | Notes | 60 | 6 |
 | Problems | 22 | 0 |
-| Errata | 80 | 0 |
+| Errata | 81 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists

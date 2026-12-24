@@ -21,13 +21,15 @@ export const ATLAS_BUTTON = {
   exceptional: ["G₂ to E₈", "exceptional"],
   motivic_sl: ["SLₙ", "motivic"],
   motivic_sp: ["Spₙ", "motivic"],
+  motivic_spin: ["Spinₙ", "motivic"],
   motivic_exceptional: ["G₂ to E₈", "motivic"],
 };
 
-// The groups in two rows: a split group stands above its compact form; SO(n) has no motivic atlas. [column, row]; on a
+// The groups in two rows: a split group stands above its compact form, Spinₙ above SO(n). [column, row]; on a
 // phone the two are exchanged, as on the board. A group atlas without a place here follows after them.
 const GROUP_PLACE = {
   motivic_sl: [1, 1],
+  motivic_spin: [2, 1],
   motivic_sp: [3, 1],
   motivic_exceptional: [4, 1],
   classical_su: [1, 2],

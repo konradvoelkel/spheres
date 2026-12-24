@@ -129,6 +129,17 @@ atlases:
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
     display: {n_min: 2, n_max: 6, i_min: 0, i_max: 7, b_min: 0, b_max: 8}
     default_target: {n: 4}
+  - id: motivic_spin
+    label: Split spin groups
+    kind: motivic_spin
+    path: motivic-spin
+    description: >-
+      $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(\operatorname{Spin}_n)$ of the spin groups of the split quadratic form of rank $n\geq3$, defined
+      over $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. For $a-b\geq2$ they are
+      those of the split $\operatorname{SO}_n$. The page $n=\infty$ is the stable group.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    display: {n_min: 3, n_max: 12, i_min: 0, i_max: 7, b_min: 0, b_max: 9}
+    default_target: {n: 7}
   - id: motivic_exceptional
     label: Split exceptional groups
     kind: motivic_exceptional
@@ -1616,6 +1627,72 @@ vocabularies:
       description: >-
         $\operatorname{Sp}_{2n}\to\operatorname{Sp}_{2n}/\operatorname{Sp}_{2n-2}\simeq\mathbb{A}^{2n}\smallsetminus0=S^{4n-1,2n}$.
       citations: [{ref: AsokFasel2014Duke, locator: 'Proposition 2.2 (v5, p. 6)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: complex_mspin
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_spin
+      to: classical_so
+      requires_property: complex_embedding
+      to_base: integral
+      description: >-
+        $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_a(\operatorname{Spin}_n(\mathbb{C}))=\pi_a(\operatorname{Spin}(n))$, followed by the covering $\operatorname{Spin}(n)\to\operatorname{SO}(n)$, an isomorphism on $\pi_a$ for $a\geq2$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Remark 5.24 (v1, pp. 18–19)', note: 'compared with the classical groups SO(3), SO(4), SO(5)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_mspin
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: motivic_spin
+      to: motivic_spin
+      requires_property: null
+      to_base: same
+      description: >-
+        $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$, induced by the inclusion into $\operatorname{Spin}=\bigcup_n\operatorname{Spin}_n$, the page $n=\infty$.
+      citations: [{ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_mspin
+      label: Quotient by $\operatorname{Spin}_{n-1}$
+      kind: evaluation
+      from: motivic_spin
+      to: motivic_unstable
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{Spin}_n\to\operatorname{Spin}_n/\operatorname{Spin}_{n-1}\cong Q_{n-1}$ for $n\geq4$: the image of a vector of the quadric. $Q_{2m-1}\simeq S^{2m-1,m}$ and $Q_{2m}\simeq S^{2m,m}$.
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.1.3 (v1, p. 19)', note: 'the fibre sequence of Q_n, B Spin_n and B Spin_(n+1)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: msl_in_mspin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: motivic_sl
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{SL}_2\cong\operatorname{Spin}_3$ and $\operatorname{SL}_4\cong\operatorname{Spin}_6$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: msp_in_mspin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: motivic_sp
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{Sp}_4\cong\operatorname{Spin}_5$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Proposition 4.2 (v1, p. 8)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: mg2_in_mspin
+      label: Inclusion
+      kind: inclusion
+      from: motivic_exceptional
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $G_2\to\operatorname{Spin}_7$, the stabilizer of a vector of $Q_7\cong\operatorname{Spin}_7/G_2$.
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}]
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
     - id: eval_mexc
       label: Quotient by $\operatorname{SL}_3$
@@ -5634,6 +5711,20 @@ references:
     read: >-
       Read in the preprint of 18 October 2014 (12 pp.), pp. 1, 3–5, 7–8 and 10; page numbers and numbering are
       those of that preprint. The published version was not compared.
+  - id: Wendt2017SpinTorsors
+    type: preprint
+    authors: [Matthias Wendt]
+    title: On stably trivial spin torsors over low-dimensional schemes
+    year: 2017
+    arxiv: '1704.07768'
+    read: 'Read as arXiv v1: §4, and in §5 the statements on homotopy sheaves.'
+  - id: Wendt2018WittCancellation
+    type: preprint
+    authors: [Matthias Wendt]
+    title: On motivic obstructions to Witt cancellation for quadratic forms over schemes
+    year: 2018
+    arxiv: '1810.04228'
+    read: 'Read as arXiv v1: Propositions 2.9, 4.1 and 4.5, Remark 2.10, and Appendix A up to Remark A.2.'
   - id: WendtWittich2026
     type: preprint
     authors: [Matthias Wendt, Thor Wittich]
@@ -7057,6 +7148,164 @@ rules:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    added: '2026-12-24'
+  - id: mspin_connected
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ is $\mathbb{A}^1$-connected'
+    kind: vanishing
+    where: a == b
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The split group is semisimple and simply connected, so it is $\mathbb{A}^1$-connected: $\pi_0$ is trivial, and so are its contractions. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 5 (v3, p. 4)', note: 'a split semisimple group is A¹-connected if and only if it is simply connected'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Lemma 5.2.10 (v3, p. 53)', note: 'the stable group'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. That a contraction of the trivial sheaf is trivial is clear.
+    added: '2026-12-24'
+  - id: mspin_pi1_vanishing
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_n$, $n\geq6$, vanishes in weights above $2$'
+    kind: vanishing
+    where: n >= 6 and a == b + 1 and b >= 3
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{1+b,b}(\operatorname{Spin}_n)=(\KM_2)_{-b}=0$ for $n\geq6$ and $b\geq3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mspin_pi2_vanishing
+    atlas: motivic_spin
+    title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$, vanishes in positive weight'
+    kind: vanishing
+    where: n >= 7 and a - b == 2 and b >= 1
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      All contractions of $\pi_2(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ are $0$, for $n\geq7$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: mspin_stable_weight_zero
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv2\pmod4$'
+    kind: vanishing
+    where: a - b >= 3 and n >= 2*(a - b) + 4 and (a - b) % 4 == 2 and b == a - b + 1
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For $3\leq i=a-b\leq\lfloor n/2\rfloor-2$ with $i\equiv2\pmod4$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)$ is $\GWsh^{-i-1}_0=\GWsh^1_0=0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_witt_zero
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range: zeros in high weight'
+    kind: vanishing
+    where: a - b >= 3 and n >= 2*(a - b) + 4 and (a - b) % 4 != 3 and b >= a - b + 2
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For $3\leq i=a-b\leq\lfloor n/2\rfloor-2$, $i\not\equiv3\pmod4$ and $b\geq i+2$ the contraction $\GWsh^{-b}_{i+1-b}=\W^{-i-1}$ of $\pi_i(\operatorname{Spin}_n)$ is $0$: the Witt groups of a field vanish outside the degrees divisible by $4$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_4_splitting
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_4$ is $\operatorname{SL}_2\times\operatorname{SL}_2$'
+    kind: direct_sum
+    where: n == 4
+    summands: [{atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}, {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}]
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_4\cong\operatorname{SL}_2\times\operatorname{SL}_2$, and $\operatorname{SL}_2\simeq S^{3,2}$, so $\pi_{a,b}(\operatorname{Spin}_4)\cong\pi_{a,b}(S^{3,2})\oplus\pi_{a,b}(S^{3,2})$.
+    techniques: []
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source of the splitting works in characteristic $\neq2$; that $\operatorname{SL}_2\times\operatorname{SL}_2$ acts on the matrices of size $2$ with the determinant as invariant form holds over every field.
+    added: '2026-12-24'
+  - id: mspin_8_splitting
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_8$ is $\operatorname{Spin}_7\times S^{7,4}$'
+    kind: direct_sum
+    where: n == 8
+    summands: [{target: {n: 7}, source: {a: a, b: b}}, {atlas: motivic_unstable, target: {p: 7, q: 4}, source: {a: a, b: b}}]
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      Multiplication by octonions of norm $1$ is a section of $\operatorname{Spin}_8\to\operatorname{Spin}_8/\operatorname{Spin}_7\cong Q_7\simeq S^{7,4}$. So $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ as schemes, and $\pi_{a,b}(\operatorname{Spin}_8)\cong\pi_{a,b}(\operatorname{Spin}_7)\oplus\pi_{a,b}(S^{7,4})$.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 2.3.8 and its proof (v1, pp. 16–17)', note: 'the torsor Spin₈ → Spin₈/Spin₇ is trivial'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
     added: '2026-12-24'
   - id: su_stable_zero
     atlas: classical_su
@@ -9037,6 +9286,162 @@ map_rules:
       date: '2026-12-24'
       note: >-
         Read with its proof in arXiv v5, pp. 29–30; the source writes $2n$ for the size.
+    added: '2026-12-24'
+  - id: msl_in_mspin_iso
+    title: '$\operatorname{SL}_2=\operatorname{Spin}_3$, $\operatorname{SL}_4=\operatorname{Spin}_6$'
+    map: msl_in_mspin
+    where: n == 2 or n == 4
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{SL}_2$ acts on the matrices of size $2$ and trace $0$, $\operatorname{SL}_4$ on the second exterior power of its standard representation: $\operatorname{SL}_2\cong\operatorname{Spin}_3$ and $\operatorname{SL}_4\cong\operatorname{Spin}_6$. All homotopy sheaves agree.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: '§3.4, before Proposition 3.4.2 (v1, p. 25)', note: 'the coincidences Spin₃ to Spin₆'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The first source works in characteristic $\neq2$; the isomorphisms of split simply connected groups with the same root datum hold over every field.
+    added: '2026-12-24'
+  - id: msp_in_mspin_iso
+    title: '$\operatorname{Sp}_4=\operatorname{Spin}_5$'
+    map: msp_in_mspin
+    where: n == 4
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{Sp}_4$ acts on the kernel of the symplectic form in the second exterior power, of rank $5$: $\operatorname{Sp}_4\cong\operatorname{Spin}_5$. All homotopy sheaves agree.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.2 (v1, p. 8)'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: '§3.4, before Proposition 3.4.2 (v1, p. 25)', note: 'the coincidences Spin₃ to Spin₆'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The first source works in characteristic $\neq2$; the isomorphisms of split simply connected groups with the same root datum hold over every field.
+    added: '2026-12-24'
+  - id: mg2_in_mspin_iso
+    title: '$G_2\to\operatorname{Spin}_7$ on $\pi_1$'
+    map: mg2_in_mspin
+    where: n == 2 and a - b <= 1
+    property: iso
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_7/G_2\cong Q_7\simeq S^{7,4}$ is $2$-connected, so $\pi_1(G_2)\to\pi_1(\operatorname{Spin}_7)$ is an isomorphism; both are $\KM_2$.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.1 (v1, p. 25)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The connectivity of the sphere is Morel’s.
+    added: '2026-12-24'
+  - id: mg2_in_mspin_onto
+    title: '$G_2\to\operatorname{Spin}_7$ on $\pi_2$'
+    map: mg2_in_mspin
+    where: n == 2 and a - b == 2
+    property: surjective
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_2(G_2)\to\pi_2(\operatorname{Spin}_7)=\mathbf{K}^{\mathrm{ind}}_3$ is onto: it is the quotient map of the extension that computes $\pi_2(G_2)$ (`mexc_g2_pi2`).
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. $S^{7,4}$ is $2$-connected; an epimorphism of Nisnevich sheaves is onto on the sections over a field.
+    added: '2026-12-24'
+  - id: stab_mspin_iso
+    title: 'Stable range of $\operatorname{Spin}_n$'
+    map: stab_mspin
+    where: a - b <= n // 2 - 2
+    property: iso
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$ is an isomorphism for $a-b\leq\lfloor n/2\rfloor-2$.
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$. For $i=1$ the groups of $\operatorname{Spin}$ are the kernels of the maps to $\mu_2$.
+    added: '2026-12-24'
+  - id: stab_mspin_edge
+    title: 'Edge of the stable range of $\operatorname{Spin}_n$'
+    map: stab_mspin
+    where: a - b == n // 2 - 1
+    property: surjective
+    base: {id: perfect_field, requires: [char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$ is an epimorphism of sheaves for $a-b=\lfloor n/2\rfloor-1$, onto on the sections over the base field.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.1.3 (v1, p. 19)', note: 'the fibre sequence of Q_n, B Spin_n and B Spin_(n+1)'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark 2.10 (v1, p. 7)', note: 'the same for SO(n)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Our step: $Q_m$ is $(\lfloor m/2\rfloor-1)$-connected for $m\geq n$, so $\operatorname{Spin}_n\to\operatorname{Spin}_{n+1}\to\dots$ are onto in this degree.
+    added: '2026-12-24'
+  - id: stab_mspin_pi2
+    title: '$\pi_2(\operatorname{Spin}_7)$ is stable'
+    map: stab_mspin
+    where: n >= 7 and a - b == 2
+    property: iso
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_2(\operatorname{Spin}_n)\to\pi_2(\operatorname{Spin})$ is an isomorphism already for $n=7$, one step before the general range.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: eval_mspin_split
+    title: '$\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ split'
+    map: eval_mspin
+    where: n == 4 or n == 8
+    property: split_surjective
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_4\to Q_3\simeq S^{3,2}$ and $\operatorname{Spin}_8\to Q_7\simeq S^{7,4}$ have sections: multiplication by matrices of determinant $1$, and by octonions of norm $1$.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 2.3.8 and its proof (v1, pp. 16–17)', note: 'n = 8'}
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.4 and 4.8 (v1, pp. 8–9)', note: 'n = 4: the diagonal of SL₂ × SL₂'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
     added: '2026-12-24'
   - id: complex_mexc_g2_iso
     title: Complex realization of $G_2$
@@ -15542,6 +15947,300 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    added: '2026-12-24'
+  - id: mspin_pi1
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_n$, $n\geq6$: Milnor K-theory'
+    params: [n, b]
+    where: n >= 6 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KM, index: 2 - b}
+    statement: >-
+      $\pi_1^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\KM_2$ for $n\geq6$ over every perfect field; $b=1$ is its contraction $\KM_1=\mathbb{G}_m$. For $n=3,4,5$ it is Milnor–Witt K-theory: $\operatorname{Spin}_3=\operatorname{SL}_2$ and $\operatorname{Spin}_5=\operatorname{Sp}_4$ are of symplectic type. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect. The stable group is the union.
+    added: '2026-12-24'
+  - id: mspin_pi1_weight_2
+    atlas: motivic_spin
+    title: '$\pi_{3,2}$ of $\operatorname{Spin}_n$, $n\geq6$'
+    params: [n]
+    where: n >= 6
+    target: {n: n}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      The second contraction of $\pi_1(\operatorname{Spin}_n)\cong\KM_2$ is $\KM_0=\mathbb{Z}$ for $n\geq6$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mspin_4_pi1
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_4$'
+    params: [n, b]
+    where: n == 4 and b >= 0
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KMW_{@{2-b}}\oplus\KMW_{@{2-b}}', plain: 'K^MW_@{2-b} + K^MW_@{2-b}'}
+    statement: >-
+      $\operatorname{Spin}_4=\operatorname{SL}_2\times\operatorname{SL}_2$, so $\pi_1^{\mathbb{A}^1}(\operatorname{Spin}_4)\cong\KMW_2\oplus\KMW_2$, and the $b$-fold contraction is $\KMW_{2-b}\oplus\KMW_{2-b}$.
+    techniques:
+      - {id: contractions, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 2.9 (v3, p. 9)', note: 'the contractions of K^MW_n'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The value for $\operatorname{SL}_2$ is that of Theorem 1; homotopy sheaves of a product are products.
+    added: '2026-12-24'
+  - id: mspin_pi2
+    atlas: motivic_spin
+    title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$: indecomposable K-theory'
+    params: [n]
+    where: n >= 7
+    target: {n: n}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{ind}}_3', plain: 'K^ind_3'}
+    statement: >-
+      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $n\geq7$ over an infinite field of characteristic $\neq2$, the quotient of $\mathbf{K}^{\mathrm{Q}}_3$ by $\KM_3$. The groups for $n\leq6$ are those of $\operatorname{SL}_2$, its square, $\operatorname{Sp}_4$ and $\operatorname{SL}_4$. The stable group is included.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.2 (v1, p. 25)', note: 'n = 7'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect. The stable group is the union.
+    added: '2026-12-24'
+  - id: mspin_stable
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range: orthogonal K-theory'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4
+    target: {n: n}
+    source: {a: i, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\GWsh^{0}_{@{i+1}}', plain: 'GW^0_@{i+1}'}
+    statement: >-
+      $\pi_i^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$, the sheaf of the orthogonal K-groups, for $2\leq i\leq\lfloor n/2\rfloor-2$ and characteristic $\neq2$; for $i=2$ this is $\mathbf{K}^{\mathrm{ind}}_3$ (`mspin_pi2`). The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_contracted
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, contracted'
+    params: [n, i, b]
+    where: i >= 3 and n >= 2*i + 4 and b >= 1 and b <= i
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\GWsh^{@{-b}}_{@{i+1-b}}', plain: 'GW^@{-b}_@{i+1-b}'}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the $b$-fold contraction of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-b}_{i+1-b}$; the upper index counts modulo $4$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_gw
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv3\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 3
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: GW}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv3\pmod4$ this is $\GWsh^0_0=\GW$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_z2
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv0\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 0
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv0\pmod4$ this is $\GWsh^3_0=\mathbb{Z}/2$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_z
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv1\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 1
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: Z}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv1\pmod4$ this is $\GWsh^2_0=\mathbb{Z}$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_witt
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range: the Witt sheaf in high weight'
+    params: [n, i, b]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 3 and b >= i + 2
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: W}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$, $i\equiv3\pmod4$ and $b\geq i+2$ the $b$-fold contraction of $\pi_i(\operatorname{Spin}_n)$ is $\GWsh^{-b}_{i+1-b}=\W^{-i-1}=\W$, the Witt sheaf.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
     added: '2026-12-24'
 tables:
   - id: toda_unstable_table
@@ -27379,6 +28078,31 @@ entries:
     localization:
       kind: completion
       at: 2
+  - id: mspin_4_pi2
+    atlas: motivic_spin
+    title: '$\pi_2(\operatorname{Spin}_4)$'
+    target: {n: 4}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\pi_{2,0}(S^{3,2})\oplus\pi_{2,0}(S^{3,2})', plain: 'pi_{2,0}(S^{3,2}) + pi_{2,0}(S^{3,2})'}
+    statement: >-
+      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_4)$ is the square of $\pi_2^{\mathbb{A}^1}(\operatorname{SL}_2)=\pi_{2,0}(S^{3,2})$, an extension of $\mathbf{K}^{\mathrm{Sp}}_3$ by $\mathbf{T}^{\prime}_4$ (`pi_2_0_of_s_3_2`).
+    techniques: []
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (v5, p. 2)', note: 'π₂ of SL₂'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Homotopy sheaves of a product are products.
+    lean: {status: none}
+    added: '2026-12-24'
   - id: mexc_g2_pi2
     atlas: motivic_exceptional
     title: '$\pi_2(G_2)$'
@@ -33977,6 +34701,36 @@ errata:
         README files name no rule that leaves out terms. The comparison is the atlas's, by computer: the products over $\mathbb{C}$ from `motivic-c-large.csv.gz` (`cmot`), those of the
         cofibre and both maps from `algnov` 0.2.0. No second reader.
     added: '2026-12-22'
+  - id: afh_2022_lemma_5_2_10_pi1
+    kind: misprint
+    title: 'Asok–Fasel–Hopkins 2022, Lemma 5.2.10: $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism from degree $2$ on, not $1$'
+    statement: >-
+      Lemma 5.2.10 says that $\operatorname{Spin}\to\operatorname{SO}\to\operatorname{O}$ is an isomorphism on $\mathbb{A}^1$-homotopy sheaves in degrees
+      $\geq1$. The fibre sequence $\operatorname{Spin}\to\operatorname{SO}\to B_{\text{ét}}\mu_2$ of Remark 5.2.9, just before, gives an exact sequence
+      $0\to\pi_1(\operatorname{Spin})\to\pi_1(\operatorname{SO})\to\mu_2\to0$, since $\operatorname{Spin}$ is connected. So the map is an isomorphism in
+      degrees $\geq2$, and in degree $1$ it is one-to-one with cokernel $\mu_2$, as for the compact groups. The use of the lemma in Theorem 5.2.12,
+      after inverting $2$, is not affected.
+    correction:
+      ref: AsokFaselHopkins2022Localization
+      place: Lemma 5.2.10 (v3, p. 53)
+      printed: in degrees $\geq1$
+      correct: in degrees $\geq2$
+    sources:
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Lemma 5.2.10 (v3, p. 53)', says: 'an isomorphism on homotopy sheaves in degrees $\geq1$'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Remark 5.2.9 (v3, p. 53)', says: 'the fibre sequence $\operatorname{Spin}\to\operatorname{SO}\to B_{\text{ét}}\mu_2$'}
+    resolution:
+      state: resolved
+      text: Settled by the fibre sequence of Remark 5.2.9 of the paper itself.
+      by:
+        - {ref: AsokFaselHopkins2022Localization, locator: 'Remark 5.2.9 (v3, p. 53)'}
+      basis: source
+    atlas_choice: The atlas uses the comparison of $\operatorname{Spin}_n$ with $\operatorname{SO}_n$ only from degree $2$ on.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: Read in arXiv v3, in the text layer; the published version was not compared. The exact sequence is our step.
+    added: '2026-12-24'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

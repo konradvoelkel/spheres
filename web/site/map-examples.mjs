@@ -14,6 +14,7 @@ const mu = (p, q, a, b, base, plain) => ["motivic_unstable", { p, q }, { a, b },
 const ms = (base, plain) => ["motivic_stable", {}, { s: 0, w: 0 }, base, plain];
 const sl = (n, a, b, base, plain) => ["motivic_sl", { n }, { a, b }, base, plain];
 const ssp = (n, a, b, base, plain) => ["motivic_sp", { n }, { a, b }, base, plain];
+const spin = (n, a, b, base, plain) => ["motivic_spin", { n }, { a, b }, base, plain];
 const sex = (n, a, b, base, plain) => ["motivic_exceptional", { n }, { a, b }, base, plain];
 const C2 = ["c2_stable", {}, { s: 0, w: 0 }, "C2", "Z + pi^s_0"];
 const DEGREE = ["c2_unstable", { p: 4, q: 2 }, { a: 4, b: 2 }, "C2", "(Z)^2"];
@@ -243,6 +244,44 @@ export const EXAMPLES = {
     text: "Over $\\mathbb{C}$ the map $\\pi_{6,4}(G_2)=\\mathbb{Z}/3\\to\\pi_6(G_2)=\\mathbb{Z}/3$ is an isomorphism.",
     cells: [sex(2, 6, 4, "C", "Z/3"), ex(2, 6, "Z/3")],
     by: ["complex_mexc_g2_iso"],
+  },
+  complex_mspin: {
+    text:
+      "Over $\\mathbb{C}$ the group $\\pi_{7,4}(\\operatorname{Spin}_{10})$ is $\\mathrm{GW}(\\mathbb{C})=\\mathbb{Z}$, and " +
+      "$\\pi_7(\\operatorname{SO}(10))$ is $\\mathbb{Z}$ too. We have no source for the map between them.",
+    cells: [spin(10, 7, 4, "C", "Z"), so(10, 7, "Z")],
+    by: ["mspin_stable_weight_gw"],
+  },
+  stab_mspin: {
+    text:
+      "$\\pi_{3,2}(\\operatorname{Spin}_6)=\\mathbb{Z}\\to\\pi_{3,2}(\\operatorname{Spin})=\\mathbb{Z}$ over $\\mathbb{C}$ is an " +
+      "isomorphism.",
+    cells: [spin(6, 3, 2, "C", "Z"), spin("inf", 3, 2, "C", "Z")],
+    by: ["stab_mspin_iso"],
+  },
+  eval_mspin: {
+    text:
+      "$\\operatorname{Spin}_8\\to S^{7,4}$ has a section, multiplication by octonions of norm $1$. So " +
+      "$\\pi_{7,4}(S^{7,4})=\\mathbb{Z}$ over $\\mathbb{C}$ is a summand of $\\pi_{7,4}(\\operatorname{Spin}_8)$.",
+    cells: [mu(7, 4, 7, 4, "C", "Z")],
+    by: ["mspin_8_splitting"],
+  },
+  msl_in_mspin: {
+    text: "$\\operatorname{SL}_2=\\operatorname{Spin}_3$: over $\\mathbb{C}$ both have $\\pi_{6,4}=\\mathbb{Z}/12$.",
+    cells: [sl(2, 6, 4, "C", "Z/12"), spin(3, 6, 4, "C", "Z/12")],
+    by: ["msl_in_mspin_iso"],
+  },
+  msp_in_mspin: {
+    text: "$\\operatorname{Sp}_4=\\operatorname{Spin}_5$: over $\\mathbb{C}$ both have $\\pi_{10,6}=\\mathbb{Z}/120$.",
+    cells: [ssp(4, 10, 6, "C", "Z/120"), spin(5, 10, 6, "C", "Z/120")],
+    by: ["msp_in_mspin_iso"],
+  },
+  mg2_in_mspin: {
+    text:
+      "$\\pi_{3,2}(G_2)=\\mathbb{Z}\\to\\pi_{3,2}(\\operatorname{Spin}_7)=\\mathbb{Z}$ over $\\mathbb{C}$ is an isomorphism, since " +
+      "$S^{7,4}=\\operatorname{Spin}_7/G_2$ is $2$-connected.",
+    cells: [sex(2, 3, 2, "C", "Z"), spin(7, 3, 2, "C", "Z")],
+    by: ["mg2_in_mspin_iso"],
   },
   eval_msl: {
     text:

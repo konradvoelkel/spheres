@@ -2,7 +2,7 @@
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
 (target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
-Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n and Sp_n, §13.54) or the rank of an exceptional
+Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n, Sp_n and Spin_n, §13.54, §13.56) or the rank of an exceptional
 group (SPEC §13.37); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
@@ -146,10 +146,12 @@ def _exceptional_tex(t: Idx) -> str:
 
 
 # the split groups as motivic spaces (SPEC §13.54): kind -> (name in LaTeX, whether the size must be even). The target
-# of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of the exceptional groups is the rank
+# of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of Spin is the rank of the quadratic form; that of the
+# exceptional groups is the rank
 MOTIVIC_GROUPS: dict[str, tuple[str, bool]] = {
     "motivic_sl": (r"\operatorname{SL}", False),
     "motivic_sp": (r"\operatorname{Sp}", True),
+    "motivic_spin": (r"\operatorname{Spin}", False),
 }
 # the kinds with a row for the stable group, n = ∞
 WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS})
@@ -194,6 +196,9 @@ KINDS: dict[str, Kind] = {
     "motivic_sp": _motivic_group_kind(
         _matrix_group(MOTIVIC_GROUPS["motivic_sp"][0]),
         lambda n: n >= 2 and n % 2 == 0,
+    ),
+    "motivic_spin": _motivic_group_kind(
+        _matrix_group(MOTIVIC_GROUPS["motivic_spin"][0]), lambda n: n >= 3
     ),
     "motivic_exceptional": _motivic_group_kind(
         _exceptional_tex, lambda n: n in EXCEPTIONAL
@@ -365,6 +370,10 @@ RANKS: dict[tuple[str, str], dict[int, int]] = {
     ("inclusion", "classical_su"): {3: 2},
     ("inclusion", "classical_so"): {9: 4},
     ("inclusion", "exceptional"): {2: 7},
+    # SL₂ = Spin₃, SL₄ = Spin₆, Sp₄ = Spin₅, G₂ → Spin₇
+    ("inclusion", "motivic_sl"): {2: 3, 4: 6},
+    ("inclusion", "motivic_sp"): {4: 5},
+    ("inclusion", "motivic_exceptional"): {2: 7},
 }
 
 # (map kind, from kind) -> (to kind, transform); the transform gives None where the map does not exist
@@ -389,8 +398,17 @@ MAPS: dict[
     # the first column, onto 𝔸ⁿ∖0 = S^{2n-1,n}, for SLₙ and for Sp of size n
     **{
         ("evaluation", kind): ("motivic_unstable", _first_column)
-        for kind in MOTIVIC_GROUPS
+        for kind in ("motivic_sl", "motivic_sp")
     },
+    # Spin_n → Spin_n/Spin_{n-1} = Q_{n-1}, a sphere: Q_{2m-1} = S^{2m-1,m}, Q_{2m} = S^{2m,m}
+    ("evaluation", "motivic_spin"): (
+        "motivic_unstable",
+        lambda t, s: (
+            None
+            if t["n"] == INFTY or t["n"] < 4
+            else ({"p": t["n"] - 1, "q": t["n"] // 2}, dict(s))
+        ),
+    ),
     # the split G₂ → G₂/SL₃ = Q₆ ≃ S^{6,3}
     ("evaluation", "motivic_exceptional"): (
         "motivic_unstable",
@@ -408,6 +426,18 @@ MAPS: dict[
             {"i": s["a"]},
         ),
     ),
+    # Spin(n) → SO(n) is a covering, an isomorphism on π_a for a ≥ 2
+    ("complex_betti", "motivic_spin"): (
+        "classical_so",
+        lambda t, s: (dict(t), {"i": s["a"]}),
+    ),
+    **{
+        ("inclusion", kind): (
+            "motivic_spin",
+            _between(RANKS["inclusion", kind]),
+        )
+        for kind in ("motivic_sl", "motivic_sp", "motivic_exceptional")
+    },
     ("complex_betti", "motivic_exceptional"): (
         "exceptional",
         lambda t, s: (dict(t), {"i": s["a"]}),
@@ -505,7 +535,10 @@ MAPS: dict[
 
 MAP_KINDS = sorted({k for k, _ in MAPS})
 # the maps that exist for single groups only
-SINGLE_GROUPS = frozenset(RANKS) | {("evaluation", "motivic_exceptional")}
+SINGLE_GROUPS = frozenset(RANKS) | {
+    ("evaluation", "motivic_exceptional"),
+    ("evaluation", "motivic_spin"),  # from Spin₄ on
+}
 
 
 def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:

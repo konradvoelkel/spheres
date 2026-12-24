@@ -31,6 +31,7 @@ const GROUPS = [
       "c2_stable_realization",
       "etale_unstable",
       "complex_msl",
+      "complex_mspin",
       "complex_msp",
       "complex_mexc",
     ],
@@ -88,7 +89,7 @@ const floorsSection = () =>
   '<h2 id="floors">Floor by floor</h2><p>Each homotopy theory has a floor, and the same kind of space stands in the same place ' +
   "on each of them. A map from one theory to another goes straight down; on a floor, a group goes to the spheres it acts on, " +
   "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points.</p>" +
-  "<p>Three places on the C₂ floor are empty. The complex points of a split group, with complex conjugation, belong there, " +
+  "<p>Four places on the C₂ floor are empty. The complex points of a split group, with complex conjugation, belong there, " +
   `but we have no atlas of them yet.</p>${FLOOR_MAP}`;
 const examplesSection = () =>
   '<h2 id="examples">The maps by example</h2>' +

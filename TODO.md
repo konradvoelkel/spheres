@@ -311,7 +311,7 @@ Needs Konrad:
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
-- [ ] The motivic groups (G7), what stays open after the three atlases of SPEC §13.54: $\operatorname{SO}(n)$ and the split quadrics; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
+- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the split quadrics; the first unstable sheaves of $\operatorname{Spin}_n$ (Wendt 1810.04228, Proposition A.3, not read); in Lean, $\operatorname{Spin}_n$, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; the forms of the groups and a $C_2$ atlas of groups (`research/motivic-groups.md` §9, for Konrad to decide).
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over

@@ -197,7 +197,7 @@ Point 1: yes, all three (2026-12-24). Points 2 to 4 were built as recommended he
 3. The rows $\operatorname{SL}_2$ and $\operatorname{Sp}_2$ as pointers to $S^{3,2}$, or with their own copies of the values? Recommended: pointers.
 4. Lean for $F_4$ to $E_8$ now, at the price of the longer build, or when a statement needs it? Recommended: later.
 
-## 9. Forms of the groups, and the empty places on the C₂ floor (proposed 2026-12-24, nothing decided)
+## 9. Forms of the groups, and the empty places on the C₂ floor (2026-12-24)
 
 Konrad asked for the compact form beside the split one, or the real forms of the exceptional and the orthogonal groups, and why no group is on the $C_2$ floor of the picture (SPEC §13.55). It is one question. **From memory where no source is named; each statement needs one before it enters the data.**
 
@@ -221,7 +221,7 @@ In all rows but $\operatorname{Sp}_{2n}$, $\pi_1(K)=\mathbb{Z}/2$ ($n\ge3$ for $
 
 1. **The groups with their involution, a $C_2$ atlas.** $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$ and $G_2$ with the split involution fill the three places. In weight $0$ the values are $\pi_a(K)$, which the atlas mostly has; the other weights need the fibre sequences over representation spheres.
 2. **The real forms as a table, not an atlas.** The exceptional types have 17 real forms (12 of them not compact). In degrees at least $2$ the homotopy of $G(\mathbb{R})$ is that of $K$, and $K$ is a quotient by a finite group of products of $\operatorname{SU}$, $\operatorname{Spin}$, $\operatorname{Sp}$, exceptional groups and circles. The same holds for $\operatorname{SO}(p,q)$, with $K$ up to components $\operatorname{SO}(p)\times\operatorname{SO}(q)$. No new homotopy, only a page that reads it off.
-3. **The split $\operatorname{Spin}_n$ as a fourth motivic atlas**, above $\operatorname{SO}(n)$. §2 has the coincidences up to $\operatorname{Spin}_6$ and $\pi_2(\operatorname{Spin}_7)$.
+3. **The split $\operatorname{Spin}_n$ as a fourth motivic atlas** (built 2026-12-24, SPEC §13.56), above $\operatorname{SO}(n)$. §2 has the coincidences up to $\operatorname{Spin}_6$ and $\pi_2(\operatorname{Spin}_7)$.
 4. **The compact form as a motivic space.** Left out for now. [MS] Theorem 1 is for split groups; for non-split isotropic ones the same is a conjecture ([MS] Conjecture 10, read), and the compact form is not even isotropic.
 
-Recommended order: 3, then 1, then 2.
+Recommended order: 3, then 1, then 2. Konrad, 2026-12-24: 3, then 1.

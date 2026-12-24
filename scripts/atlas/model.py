@@ -58,6 +58,7 @@ MOTIVIC_KINDS = {
     "eta_periodic",
     "motivic_sl",
     "motivic_sp",
+    "motivic_spin",
     "motivic_exceptional",
 }
 # The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §13.29;
@@ -479,7 +480,12 @@ class Atlas:
                     for n in (*span("n", d.get("n_min", 1)), INFTY)
                     for i in span("i")
                 ]
-            case "motivic_sl" | "motivic_sp" | "motivic_exceptional" as kind:
+            case (
+                "motivic_sl"
+                | "motivic_sp"
+                | "motivic_spin"
+                | "motivic_exceptional"
+            ) as kind:
                 sizes = [*span("n", d.get("n_min", 1))]
                 if kind in WITH_STABLE_ROW:
                     sizes.append(INFTY)

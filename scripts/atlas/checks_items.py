@@ -265,6 +265,7 @@ BIGRADED_UNSTABLE = (
     "c2_unstable",
     "motivic_sl",
     "motivic_sp",
+    "motivic_spin",
     "motivic_exceptional",
 )
 

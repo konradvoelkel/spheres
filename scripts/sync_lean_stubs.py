@@ -59,6 +59,7 @@ INTERFACE = {
     "EtaPeriodic": "Motivic",
     "MotivicSL": "MotivicGroups",
     "MotivicSp": "MotivicGroups",
+    "MotivicSpin": "MotivicGroups",
     "MotivicExceptional": "MotivicGroups",
     "Maps.lean": "Maps",
 }

@@ -33,7 +33,7 @@ test("the signs differ without their colours", () => {
 });
 
 test("the split groups: rings in the three motivic bars", () => {
-  for (const id of ["motivic_sl", "motivic_sp", "motivic_exceptional"]) {
+  for (const id of ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"]) {
     assert.equal(kindOf(id), "group");
     assert.equal(familyOf(id), "motivic");
     assert.equal(count(signBars(id), /<g /g), 3);

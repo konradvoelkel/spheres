@@ -67,7 +67,7 @@ function svg({ id, title, width, height, standalone, draw }) {
 }
 
 // The overview: the theories across, as on the board of the console; down the groups, the spheres, the stable spheres. The
-// seven atlases of groups are two boxes, so a map all of them share is one arrow.
+// atlases of groups are two boxes, so a map all of them share is one arrow.
 const [MOT, C2, CL, ET] = [150, 440, 730, 1040];
 const [GROUPS, UNSTABLE, STABLE, ETA] = [80, 280, 450, 590];
 const BOX = { w: 170, h: 70 };
@@ -81,9 +81,9 @@ const NODES = {
   classical_stable: [CL, STABLE],
   eta_periodic: [MOT, ETA],
 };
-// In both boxes a group and its compact form have the same place; SO(n) has no motivic atlas.
+// In both boxes a group and its compact form have the same place; Spinₙ is a covering of SOₙ.
 const GROUP_BOXES = [
-  ["Split groups", "motivic", MOT, ["motivic_sl", null, "motivic_sp", "motivic_exceptional"]],
+  ["Split groups", "motivic", MOT, ["motivic_sl", "motivic_spin", "motivic_sp", "motivic_exceptional"]],
   ["Compact groups", "classical", CL, ["classical_su", "classical_so", "classical_sp", "exceptional"]],
 ];
 const across = (y, a, b) => `M${a + BOX.w / 2},${y} L${b - BOX.w / 2 - 3},${y}`;
@@ -95,12 +95,12 @@ const both = "Complex and real realization";
 const ARROWS = [
   [
     `M${MOT + 115},${GROUPS} L${CL - 118},${GROUPS}`,
-    [[["complex_msl", "complex_msp", "complex_mexc"], C2, GROUPS - 9, "middle"]],
+    [[["complex_msl", "complex_mspin", "complex_msp", "complex_mexc"], C2, GROUPS - 9, "middle"]],
   ],
   [
     `M${MOT},${GROUPS + 54} L${MOT},${UNSTABLE - 38}`,
     [
-      [["eval_msl", "eval_msp"], MOT + 10, 185, "start"],
+      [["eval_msl", "eval_mspin", "eval_msp"], MOT + 10, 185, "start"],
       [["eval_mexc"], MOT + 10, 203, "start"],
     ],
   ],
@@ -209,9 +209,9 @@ const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC] = [
   [2.75, 1],
   [3.65, 1],
 ];
-const GROUP_PLACES = [SL, EXC, SP];
+const GROUP_PLACES = [SL, SO, EXC, SP];
 const ON_FLOOR = [
-  { motivic_sl: SL, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
+  { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
   { c2_unstable: SPHERES, c2_stable: STABLE_SPHERES },
   { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES }, // prettier-ignore
   { etale: SPHERES },
@@ -239,7 +239,7 @@ const drop = (place, from, to) => {
   return `M${x},${y + PLATE.h / 2} L${x},${at(...place, to)[1] - PLATE.h / 2 - 3}`;
 };
 const LEVEL_LINES = [
-  [0, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SPHERES, STABLE_SPHERES], [STABLE_SPHERES, PERIODIC]],
+  [0, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SO, SPHERES], [SPHERES, STABLE_SPHERES], [STABLE_SPHERES, PERIODIC]],
   [1, [SPHERES, STABLE_SPHERES]],
   [2, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SO, SPHERES], [SPHERES, STABLE_SPHERES]],
 ];

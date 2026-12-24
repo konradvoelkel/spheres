@@ -191,6 +191,7 @@ FOLDER = {
     "exceptional": "Exceptional",
     "motivic_sl": "MotivicSL",
     "motivic_sp": "MotivicSp",
+    "motivic_spin": "MotivicSpin",
     "motivic_exceptional": "MotivicExceptional",
 }
 Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
@@ -225,6 +226,7 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "classical_sp": _sphere_valid,
     "motivic_sl": _split_group_valid,
     "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
+    "motivic_spin": _split_group_valid,
     "motivic_exceptional": _split_group_valid,
 }
 
@@ -261,6 +263,7 @@ COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "etale": _sphere_coords,
     "motivic_sl": _split_group_coords,
     "motivic_sp": _split_group_coords,
+    "motivic_spin": _split_group_coords,
     "motivic_exceptional": _split_group_coords,
 }
 
@@ -295,6 +298,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
     "exceptional": "an exceptional group has no Lean definition",
+    "spin": "the split spin groups have no Lean definition",
     "other": "other",
 }
 
@@ -661,6 +665,13 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return _unstable_pi(k, f"MotG2 {k}", s, ctx)
 
 
+def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a,b} of the split Spin_n, which has no motivic space in Lean yet."""
+    raise Unexpressible(
+        "the split spin groups have no Lean definition", "spin"
+    )
+
+
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     k = need_field(ctx, "the motivic atlas")
     if ctx.sphere:
@@ -779,6 +790,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "eta_periodic": _eta_periodic,
     "motivic_sl": _split_group("MotSL"),
     "motivic_sp": _split_group("MotSp"),
+    "motivic_spin": _split_spin,
     "motivic_exceptional": _split_exceptional,
 }
 GROUP_CELLS: dict[str, Cell] = {
