@@ -667,7 +667,7 @@ def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     if (
         (map_kind, fk) in SINGLE_GROUPS
         or map_kind == "stable_j_homomorphism"
-        or (map_kind, fk) == ("complex_betti", "motivic_sp")
+        or (map_kind in ("complex_betti", "c2_betti") and fk == "motivic_sp")
     ):
         with pytest.raises(LT.Unexpressible):
             LM.affine(map_kind, fk, tk)
@@ -697,8 +697,8 @@ def test_a_map_of_single_groups_is_the_line_through_them(
     map_kind: str, fk: str
 ) -> None:
     tk = MAPS[(map_kind, fk)][0]
-    if (map_kind, fk) == ("inclusion", "motivic_sl"):
-        # SL₂ = Spin₃ and SL₄ = Spin₆: 3 and 6 are not on a line through integers; the map has no Lean term
+    if map_kind == "inclusion" and fk in ("motivic_sl", "c2_su"):
+        # SL₂ = Spin₃ and SL₄ = Spin₆, SU(2) and SU(4) with their involutions: 3 and 6 are not on a line through integers; the map has no Lean term
         with pytest.raises(LT.Unexpressible):
             LM.affine(map_kind, fk, tk, single=True)
         return

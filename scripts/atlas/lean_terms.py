@@ -193,7 +193,12 @@ FOLDER = {
     "motivic_sp": "MotivicSp",
     "motivic_spin": "MotivicSpin",
     "motivic_exceptional": "MotivicExceptional",
+    "c2_su": "C2SU",
+    "c2_spin": "C2Spin",
+    "c2_sp": "C2Sp",
+    "c2_exceptional": "C2Exceptional",
 }
+C2_GROUP_KINDS = ("c2_su", "c2_spin", "c2_sp", "c2_exceptional")
 Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
 
 
@@ -228,6 +233,7 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
     "motivic_spin": _split_group_valid,
     "motivic_exceptional": _split_group_valid,
+    **dict.fromkeys(C2_GROUP_KINDS, _split_group_valid),
 }
 
 
@@ -265,6 +271,7 @@ COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "motivic_sp": _split_group_coords,
     "motivic_spin": _split_group_coords,
     "motivic_exceptional": _split_group_coords,
+    **dict.fromkeys(C2_GROUP_KINDS, _split_group_coords),
 }
 
 
@@ -298,6 +305,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exponent": "an exponent bound has no Lean rendering yet",
     "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
     "exceptional": "an exceptional group has no Lean definition",
+    "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
     "other": "other",
 }
@@ -670,6 +678,14 @@ def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     raise Unexpressible("the split spin groups have no Lean definition", "spin")
 
 
+def _c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π^{C₂}_{i+bσ} of a compact group with its split involution, which is no C₂-space in Lean yet."""
+    raise Unexpressible(
+        "the compact groups with an involution have no Lean definition",
+        "c2_group",
+    )
+
+
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     k = need_field(ctx, "the motivic atlas")
     if ctx.sphere:
@@ -799,6 +815,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
     "exceptional": _exceptional,
+    **dict.fromkeys(C2_GROUP_KINDS, _c2_group),
 }
 
 

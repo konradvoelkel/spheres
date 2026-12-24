@@ -2,7 +2,7 @@
 
 A family of curated, citeable atlases of homotopy groups of spheres, one per homotopy theory
 (motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,
-étale, η-periodic), of the groups acting on them (SU(n), SO(n), Sp(n)) and the exceptional groups G₂ to E₈, and of the split groups SLₙ, Spinₙ, Spₙ, G₂ to E₈ as motivic spaces, joined by the maps between them (realizations, stabilization, fixed points, completion).
+étale, η-periodic), of the groups acting on them (SU(n), SO(n), Sp(n)) and the exceptional groups G₂ to E₈, and of the split groups SLₙ, Spinₙ, Spₙ, G₂ to E₈ as motivic spaces and with their $C_2$-action, joined by the maps between them (realizations, stabilization, fixed points, completion).
 Values, hypotheses, literature with theorem locators, techniques; constraints carried across maps.
 Static site at `spheres.konradvoelkel.com` (public and indexed since 2026-12-07; the repository public at `github.com/konradvoelkel/spheres` since 2026-12-08). Responsible: Konrad Völkel privately.
 Design: `SPEC.md` §13 (schema 2).

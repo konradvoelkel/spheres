@@ -112,6 +112,7 @@ textVars.signs_table = {
       ["classical_stable", "one bar, unbroken: stable"],
       ["classical_so", "rings: the Lie groups, SU(n), SO(n), Sp(n), G₂ to E₈"],
       ["motivic_sl", "three rows of rings: the split groups over a field, SLₙ, Spinₙ, Spₙ, G₂ to E₈"],
+      ["c2_su", "two rows of rings: the compact groups with the involution of the split form"],
       ["classical_unstable", "one bar in pieces: unstable"],
       ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
     ]

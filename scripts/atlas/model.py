@@ -485,6 +485,10 @@ class Atlas:
                 | "motivic_sp"
                 | "motivic_spin"
                 | "motivic_exceptional"
+                | "c2_su"
+                | "c2_spin"
+                | "c2_sp"
+                | "c2_exceptional"
             ) as kind:
                 sizes = [*span("n", d.get("n_min", 1))]
                 if kind in WITH_STABLE_ROW:
@@ -1346,7 +1350,11 @@ class Atlas:
             K = KINDS[self.kind(atlas)]
             if not (K.valid(tt, ss) and self.in_window(atlas, tt, ss)):
                 return None
-            gv = self.group_value(table, atlas, cell_key(tt, ss), base)
+            # a group with an involution can be a sum of classical groups, which have a base of their own
+            at_base = base
+            if base == "C2" and base not in self.atlas_bases(atlas):
+                at_base = "integral"
+            gv = self.group_value(table, atlas, cell_key(tt, ss), at_base)
             if gv is None or gv["cand"].origin == "transport":
                 return None
             t = self.plain_term(str(gv["plain"]))

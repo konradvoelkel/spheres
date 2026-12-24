@@ -68,6 +68,7 @@ GROUPS = {
         "motivic_spin",
         "motivic_exceptional",
     ),
+    "c2_groups": ("c2_su", "c2_spin", "c2_sp", "c2_exceptional"),
 }
 # The rows of the table `lean-by-atlas`, in this order; an atlas that is not named here follows under its id.
 ATLAS_ROWS = (
@@ -86,6 +87,10 @@ ATLAS_ROWS = (
     ("motivic_sp", "split `Sp_n`"),
     ("motivic_spin", "split `Spin_n`"),
     ("motivic_exceptional", "split exceptional groups"),
+    ("c2_su", "`C₂`: `SU(n)`"),
+    ("c2_spin", "`C₂`: `Spin(n)`"),
+    ("c2_sp", "`C₂`: `Sp(n)`"),
+    ("c2_exceptional", "`C₂`: exceptional groups"),
     ("etale", "étale"),
 )
 LEVELS = ("citation_checked", "unverified")

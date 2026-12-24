@@ -405,7 +405,7 @@ $n=4,8$).
   atlas: classical_unstable
   kind: direct_sum
   where: (n == 4 or n == 8) and i >= 1
-  summands:                                       # two or more cells; each index an integer or an
+  summands:                                       # one or more cells (two until 2026-12-24, §13.57); each index an integer or an
     - {target: {n: n - 1}, source: {i: i - 1}}    #   expression in the coordinates of the summed cell
     - {target: {n: 2*n - 1}, source: {i: i}}
   base: {id: integral}
@@ -1647,6 +1647,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
 | `exceptional` (2026-12-17, §13.37) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
 | `motivic_sl`, `motivic_sp`, `motivic_spin`, `motivic_exceptional` (2026-12-24, §13.54, §13.56) | $\pi_{a,b}(\operatorname{SL}_n)$, $\pi_{a,b}(\operatorname{Sp}_n)$, $\pi_{a,b}(\operatorname{Spin}_n)$, $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | field / scheme, as `motivic_unstable` | Asok–Fasel; Morel–Sawant; Asok–Hoyois–Wendt |
+| `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional` (2026-12-24, §13.57) | $\pi^{C_2}_{i+b\sigma}(G)$ for the compact groups with the involution of the split form | size or rank $n$ of the compact group, $(a,b)$ as for spheres | $C_2$ | Atiyah; Greenlees; Gritschacher–Hausmann; Morel–Sawant |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -3091,6 +3092,7 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
 - **The floors** (`/maps/` only, `assets/atlas-floors.svg`). A plane for each theory, the same kind of space in the same place on each: a map between theories goes straight down. On the $C_2$ floor the places of the split groups are marked "no atlas yet".
 - **The selector.** The groups stand in two rows, a split group above its compact form. On a phone the rows are columns.
 - A new atlas needs a place in both pictures; without one the build stops.
+- Since §13.57 the overview has a third box, the groups with an involution, and the $C_2$ floor and the selector a row of them.
 
 ### 13.56 The split spin groups (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
 
@@ -3100,6 +3102,16 @@ Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one m
   direct-sum rules.
 - **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
 - **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. No statement in Lean yet: the group has no motivic space there.
+
+### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
+
+- **Four atlases on the $C_2$ floor**, `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional`: $\pi^{C_2}_{i+b\sigma}(G)$ for the compact group $G$ with the involution of the split form, which is complex conjugation on the complex points. $n$ counts as for the compact groups. Other
+  real forms are other involutions on the same group; they have no atlas (`research/motivic-groups.md` §9).
+- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ this is a map rule of the kind `fixed_points`; where $K$ is a product or another group, a direct-sum rule. For
+  this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
+- **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
+- **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
+- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms. No statement in Lean yet.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

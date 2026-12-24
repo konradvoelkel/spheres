@@ -32,6 +32,14 @@ test("the signs differ without their colours", () => {
   assert.equal(new Set(shapes).size, IDS.length);
 });
 
+test("the groups with an involution: rings in the bars of C₂", () => {
+  for (const id of ["c2_su", "c2_spin", "c2_sp", "c2_exceptional"]) {
+    assert.equal(kindOf(id), "group");
+    assert.equal(familyOf(id), "c2");
+    assert.equal(count(signBars(id), /<g /g), 2);
+  }
+});
+
 test("the split groups: rings in the three motivic bars", () => {
   for (const id of ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"]) {
     assert.equal(kindOf(id), "group");

@@ -5136,3 +5136,16 @@ Read in the text layer of the arXiv versions named; the journal versions were no
   (`afh_2022_lemma_5_2_10_pi1`).
 - **Our own steps.** Proposition A.1 is for $\operatorname{SO}(n)$; the double covering is an isomorphism on $\pi_i$ for $i\geq2$. Its contractions, down to the Witt sheaf (`mspin_stable_*`). The edge of the stable range, from the connectivity of the quadrics.
 - Compared by hand with the stable compact group: the weights $i+1$ over $\mathbb{C}$ give $\mathbb{Z},\mathbb{Z}/2,\mathbb{Z},0$ for $i\equiv3,0,1,2\pmod4$, as $\pi_{2i+1}(\operatorname{SO})$ does.
+
+## Log, 2026-12-24 (Claude, the groups with an involution; SPEC §13.57)
+
+Read in the text layer; journal versions were not compared. No source was found that states $C_2$-equivariant homotopy groups of these groups.
+
+- Keurentjes (hep-th/0210178v3), Appendix C.1 (p. 46): the table of the maximal compact subgroups of the split forms. The author says he disregards global differences, so the entries use it from degree $2$ on only.
+- Morel–Sawant (2007.14770v3), Remark 16 (pp. 8–9): $G(\mathbb{R})$ path-connected, $\pi_1$ equal to $\mathbb{Z}/2$, or $\mathbb{Z}$ for symplectic type; $\pi_1$ and $\pi_2$ of $G(\mathbb{C})$ vanish. Its proof was not checked.
+- Gritschacher–Hausmann (1807.06864v2), Theorem 1.1 (p. 1), Remark 2.5 (p. 6) and §3.3 (p. 13). Greenlees (1705.09365v3), §3 to the text after Lemma 3.4 (pp. 10–13).
+- Mimura–Toda 1991, Ch. IV, Table 4.1 and Theorem 6.2, in the text layer of the scan, which is poor in the table; the periodic groups agree with those of `classical_so`.
+- **Our own steps.** The polar decomposition is compatible with conjugation. The splitting $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$. The reading of $\pi_{i+(b-1)\sigma}(k\mathbb{R})$ as $\pi_{i-b+1}(\mathrm{KO})$ for $i\geq0$, $b\geq1$, from the basis in the source. The stable ranges,
+  from the connectivity of representation spheres. The degrees $0$ and $1$ in small weights, from the cells of $S^{i+b\sigma}$.
+- **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
+  many weights; both were found by reading the tables, before the commit.

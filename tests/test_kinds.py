@@ -119,6 +119,21 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
             ("motivic_exceptional", "F_{4}"),
         ]
     },
+    **{
+        kind: (
+            SPLIT,
+            {"n": 4, "a": 7, "b": 3, "i": 4},
+            {"deg": (4, 3)},
+            name,
+            f"\\pi^{{C_2}}_{{4+3\\sigma}}({name})",
+        )
+        for kind, name in [
+            ("c2_su", r"\operatorname{SU}(4)"),
+            ("c2_spin", r"\operatorname{Spin}(4)"),
+            ("c2_sp", r"\operatorname{Sp}(4)"),
+            ("c2_exceptional", "F_{4}"),
+        ]
+    },
 }
 
 
@@ -168,6 +183,17 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ),
     ("motivic_exceptional",): (
         [(2, 0, 0), (4, 3, 1), (6, 1, 0), (7, 1, 1), (8, 1, 0)],
+        [(3, 1, 0), (5, 1, 0), (2, 0, 1), (2, 1, -1)],
+    ),
+    **{
+        (kind,): (
+            [(least, 0, 0), (4, 1, 1), (INFTY, 3, 0)],
+            [(least - 1, 1, 0), (4, 0, 1), (4, 1, -1)],
+        )
+        for kind, least in [("c2_su", 1), ("c2_spin", 3), ("c2_sp", 1)]
+    },
+    ("c2_exceptional",): (
+        [(2, 0, 0), (4, 3, 1), (8, 1, 0)],
         [(3, 1, 0), (5, 1, 0), (2, 0, 1), (2, 1, -1)],
     ),
     ("s", "w"): ([(-3, -5), (0, 0), (2, 7)], []),
@@ -242,6 +268,25 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("evaluation", "motivic_sl"): ({"p": 7, "q": 4}, SPLIT[1]),
     ("evaluation", "motivic_sp"): ({"p": 7, "q": 4}, SPLIT[1]),
     ("evaluation", "motivic_exceptional"): None,  # G₂ only
+    # the complex points with conjugation, their fixed points and the first columns
+    ("c2_betti", "motivic_sl"): SPLIT,
+    ("c2_betti", "motivic_spin"): SPLIT,
+    ("c2_betti", "motivic_sp"): ({"n": 2}, SPLIT[1]),
+    ("c2_betti", "motivic_exceptional"): SPLIT,
+    **{
+        ("underlying", kind): ({"n": 4}, {"i": 7})
+        for kind in ("c2_su", "c2_spin", "c2_sp", "c2_exceptional")
+    },
+    ("fixed_points", "c2_su"): ({"n": 4}, {"i": 4}),
+    ("fixed_points", "c2_sp"): ({"n": 4}, {"i": 4}),
+    ("evaluation", "c2_su"): ({"p": 7, "q": 4}, SPLIT[1]),
+    ("evaluation", "c2_sp"): ({"p": 15, "q": 8}, SPLIT[1]),
+    ("inclusion", "c2_su"): ({"n": 6}, SPLIT[1]),
+    ("inclusion", "c2_sp"): None,  # Sp(1) and Sp(2) only
+    **{
+        ("stabilization", kind): ({"n": INFTY}, SPLIT[1])
+        for kind in ("c2_su", "c2_spin", "c2_sp")
+    },
     # Spin₄/Spin₃ = Q₃; Spin₅ = Sp₄, Spin₆ = SL₄; G₂ → Spin₇
     ("stabilization", "motivic_spin"): ({"n": INFTY}, SPLIT[1]),
     ("evaluation", "motivic_spin"): ({"p": 3, "q": 2}, SPLIT[1]),

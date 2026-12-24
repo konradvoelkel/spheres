@@ -644,7 +644,11 @@
         },
         "kind": {
           "enum": [
+            "c2_exceptional",
+            "c2_sp",
+            "c2_spin",
             "c2_stable",
+            "c2_su",
             "c2_unstable",
             "classical_so",
             "classical_sp",
@@ -2040,7 +2044,7 @@
         },
         "summands": {
           "type": "array",
-          "minItems": 2,
+          "minItems": 1,
           "description": "For kind direct_sum (SPEC §2.4.2): the cells whose groups sum to the group of each cell in the region `where`. Each index is an integer or an expression in the coordinates of the atlas kind (as in `where`), evaluated at the summed cell.",
           "items": {
             "type": "object",

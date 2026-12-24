@@ -122,7 +122,7 @@ def test_localized_summands_give_a_localized_sum() -> None:
         ({"summands": [{"source": {"i": 1}}] * 2}, "E050"),  # no target index n
         ({"kind": "vanishing"}, "E050"),  # summands on another kind
         ({"where": "n > 100"}, "W052"),
-        ({"summands": [{"target": {"n": 3}, "source": {"i": 3}}]}, "E001"),
+        ({"summands": []}, "E001"),  # one summand is allowed (SPEC §13.57)
     ],
 )
 def test_bad_direct_sum(
