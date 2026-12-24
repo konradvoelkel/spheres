@@ -1,6 +1,6 @@
 # A general engine for several spectra
 
-> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0 and 1 are done** (§7, §8). The state of the other stages is in §4.
+> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0, 1 and 2 are done** (§7 to §9). It waits for a decision: §9, "What Konrad has to decide". The state of the other stages is in §4.
 > Option 1, the ledger extended, is in `stems-procedure.md` and `tau-extensions.md`; it stays the reference.
 > LWX below is arXiv 2412.10879v2, and "the machine paper" is its companion arXiv 2412.10876v2 (Lin, Wang, Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*).
 
@@ -52,7 +52,7 @@ Each ends with a test, and the work can stop there with something useful.
 |---|---|---|---|
 | 0 | *Done, §7:* read arXiv 2412.10876; compare its format and its proofs with ours | a page in this note: what they have, what we would add | reading only |
 | 1 | *Done, §8:* verdicts on vectors, in the present ledger | same results as today, and the 8 sums become facts (5 did, 3 are open) | existing tables |
-| 2 | The engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print | existing tables |
+| 2 | *Done, §9:* the engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print (passed) | existing tables |
 | 3 | The Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted | existing tables |
 | 4 | More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
 | 5 | mmf, or tmf classically | IWX Tables 7 to 9, rows with the reason "mmf" | the map to Ext over $A(2)$, partly new runs |
@@ -138,3 +138,76 @@ relations between their values (modulo everything that may be hit), and gives up
 - **Proof trees:** all 15,618 derived facts follow from their premises alone, 3,251 of them on sums.
 - Time 160 seconds on one core and 1.5 GB, against 115 seconds before.
 - Of 13 changes to the code that take a condition out, the tests find all 13.
+
+## 9. Stage 2: the engine
+
+*Built 2026-12-24 and 25: `scripts/spectra_engine.py` (the rules; no data), `spectra_tables.py` (the spectra, maps, triangle and pairings), `spectra_replay.py`, `spectra_blind_test.py`; the old programs are unchanged. The engine has no name yet.
+The arguments are ours and nobody has refereed them; the verdicts were only computed. In print are the inputs that are marked so: the classical deaths and $2\theta_j=0$.*
+
+**What it stores.** For every vector $x$ of every degree, not only for a basis: a page to which it survives, a page after which it is gone, and for each $r$ a set that contains every class of $E_2$ that represents $d_r(x)$. For a target: what is proved to be hit before $E_r$, and
+what may be hit. "Unknown" is a set that is too large, never a zero. $d_r(x)=0$ is concluded when some element of the set must be zero on $E_r$, a death when 0 is not in the set.
+
+**Spectra.** $S$ and the cofibres $M$ of 2, η, ν are studied; $C\tau$ and $M/\tau$ are tables of known differentials. $\operatorname{Ext}(M)$ over $\mathbb C$ is in no table; it is put together from the kernel and the cokernel of $h_0$, $h_1$, $h_2$, and the map to $M/\tau$ is known only up to a stated space where a lift is not unique.
+
+**The rules**, and what became of the old ones:
+
+| Rule of the engine | Old rules that are cases of it |
+|---|---|
+| a map forwards and backwards; a product with a permanent cycle is a map | B, T, Z along $i$ and $p$; L, τ, P along products; M along $M\to M/\tau$ and $M\to S$ |
+| linearity | the sums of stage 1 |
+| a value is a permanent cycle, and what is hit is one | K, D |
+| the triangle of τ, with its test for crossings | H |
+| the pairing $M\wedge M\to S$ | F and O |
+| an input | C |
+
+**Rule E is not a case.** It argues with homotopy groups of $C\tau$, not with differentials. The old program is asked when nothing else is new, and its answers enter as facts with their premises. To stem 96 it gives 3 facts; without it two deaths of the ledger, 57.7.0 and 68.5.0, stay open. The hidden extensions
+across τ (`tau_extensions.py`) are not part of the engine either.
+
+**Against the ledger.** Both programs read the stems to 96 and are compared to stem 90, on the names of the ledger:
+
+| | without classical data | with |
+|---|---|---|
+| open in the ledger | 344 | 221 |
+| open in the engine | **185** | **107** |
+| of the ledger's open classes, die / survive in the engine | 63 / 96 | 27 / 87 |
+| decided in the ledger, open in the engine | 0 | 0 |
+| named differentials of the ledger; with another page or value | 3,974; 0 | 4,039; 0 |
+| verdicts that disagree | 0 | 0 |
+| contradictions inside the engine | 0 | 0 |
+
+- **Sums of stage 1:** all that were decided have the same verdict. Without classical data, 3 more of the open ones to stem 90 survive.
+- **Blind test**, page by page and by dimension, against the charts of Isaksen–Wang–Xu, which are not an input: 4,971 of 10,073 degrees can be compared, for every $r$. **No violation.** Without classical data the rank of the forced deaths is 1,838 of 2,040 in print, with it 1,939; 4,467 and 4,710 degrees are decided.
+  The older test *by name* reports three permanent cycles that die in print ($D_2'$ and $h_0x_{76,6}$) or another page ($h_1X_1$, $h_1^2X_1$). These were looked at one by one: our basis vector is the sum with a second class, which lives longer in print as well, for instance $\tau^2B_5+D_2'$; the test by dimension has these degrees and agrees.
+- **Replay:** all 923,182 facts follow from their premises alone, and all 941,387 with classical data.
+- **Where the gain comes from.** Of the 159 classes decided without classical data, only 12 have a proof that uses a fact carried from the sphere into a cofibre. The others come from the finer bookkeeping: all vectors, and sets of possible values that several rules narrow in turn. (This counts the proof that was found; there may be others.)
+- **The end of the range matters.** With stem 90 as its last one, the engine leaves up to 14 classes open, most of them in the stems 84 to 90, that a ledger to stem 112 decides, for instance by a product with $d_0$ that lands in stem 100. A run has to go well beyond the stems one wants.
+- **To stem 112**, without classical data and without rule E: of what the ledger decides there, one class stays open (it needs rule E); 378 of its open classes are decided, and 787 stay open. 80 τ-multiples of the ledger were not listed in that run, as its list of weights was still too short; to stem 96 this is repaired and nothing is missing.
+
+**Size.**
+
+| last stem | facts | seconds | memory |
+|---|---|---|---|
+| 62 | 92,000 | 19 | 0.75 GB |
+| 96 | 923,000 | 167 | 2.5 GB |
+| 112, without rule E | 1,898,000 | 332 | 3.8 GB |
+| ledger, 96 | | 50 | 1.0 GB |
+
+One core each, with other programs running. Python is enough for these four spectra. The groups of the sphere have dimension at most 5 here; the engine lists all vectors of a degree, so the cost doubles with each dimension, and that, not the language, is what stage 4 will meet first.
+
+**Simpler or stronger?** *Stronger, clearly.* *Simpler in its rules, not in size:* the rules are 1,140 lines that name no spectrum, and a new spectrum is data; the data take 590 more, and the readers of the tables and rule E are still those of the old programs. The old programs together have 6,400 lines, of which
+these readers and the hidden extensions are a part that stays. A single proof is longer (median 112 facts for the 159).
+
+**Not checked, or not done.** The proofs that the rules hold are not written out in one place: for the triangle in `tau-multiples.md` §1, for the pairing in `stems-procedure.md` §5, for the rest they are the usual naturality and linearity. The replay checks the program against itself, not the rules or the tables. The new verdicts are not compared one by one with the literature. Between stem 90 and 112 nothing was blind-tested.
+Of 31 changes to the code that take a condition out, the tests find 29; the other two change no result.
+
+**What Konrad has to decide.** Whether the engine becomes the reference in place of the ledger, before stage 3 is begun. We advise it: from now on every rule would have to be written twice. The ledger would stay as a test. Nothing from the engine has entered the atlas, and `data/ext/stem-bounds-2.json` is unchanged.
+
+```bash
+uv run python scripts/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT
+```
+
+```bash
+uv run python scripts/spectra_blind_test.py --reference DIR --classes OUT/classes.csv
+```
+
+The replay takes the options of the first command, without `--out`, and `--facts OUT/facts.csv --jobs 3`.
