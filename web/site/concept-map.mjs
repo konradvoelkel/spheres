@@ -9,12 +9,13 @@ import { atlasPath, mapUrl } from "./links.mjs";
 import { ATLAS_BUTTON, valuesIn } from "./console.mjs";
 
 // Unstable atlases in the upper row, stable ones in the lower, stabilization between them; the motivic column
-// realizes to C₂ and to classical, the classical column completes to étale; the Lie groups stand above. Built from the data: a map between
+// realizes to C₂ and to classical, the classical column completes to étale; the Lie groups stand above, and above them the
+// split groups over a field, each over its compact form. Built from the data: a map between
 // two atlases becomes an arrow with its label; an atlas without a place here goes to the end of the lower row.
 // Inline on /maps/ and the home page (styled by style.css), and standalone at /assets/atlas-map.svg (own colours).
 const BOX = { w: 170, h: 70 };
 const COLUMNS = [95, 415, 735, 1055];
-const ROWS = [430, 660, 830, 130];
+const ROWS = [660, 890, 1060, 355, 50];
 const PLACE = {
   motivic_unstable: [0, 0],
   c2_unstable: [1, 0],
@@ -28,6 +29,9 @@ const PLACE = {
   classical_so: [2, 3],
   classical_sp: [3, 3],
   exceptional: [1, 3],
+  motivic_sl: [0, 4],
+  motivic_exceptional: [1, 4],
+  motivic_sp: [3, 4],
 };
 
 /** {atlas: {x, y, row}}, the centre of each box. */
@@ -121,7 +125,7 @@ function arrowShape(e) {
   const y1 = a.y + (dir * BOX.h) / 2;
   const y2 = b.y - dir * (BOX.h / 2 + 3);
   // halfway down; from the groups above nearer to them, clear of the arcs of the upper row
-  const at = a.row === 3 ? 0.3 : 0.5;
+  const at = { 3: 0.3, 4: 0.2 }[a.row] ?? 0.5;
   const [xm, ym] = [a.x + at * (b.x - a.x), y1 + at * (y2 - y1)];
   const labels =
     a.x === b.x

@@ -57,6 +57,9 @@ INTERFACE = {
     "Unstable": "Motivic",
     "MotivicStable": "Motivic",
     "EtaPeriodic": "Motivic",
+    "MotivicSL": "MotivicGroups",
+    "MotivicSp": "MotivicGroups",
+    "MotivicExceptional": "MotivicGroups",
     "Maps.lean": "Maps",
 }
 

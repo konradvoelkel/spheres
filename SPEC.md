@@ -1646,6 +1646,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 | `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
 | `exceptional` (2026-12-17, §13.37) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
+| `motivic_sl`, `motivic_sp`, `motivic_exceptional` (2026-12-24, §13.54) | $\pi_{a,b}(\operatorname{SL}_n)$, $\pi_{a,b}(\operatorname{Sp}_n)$, $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | field / scheme, as `motivic_unstable` | Asok–Fasel; Morel–Sawant; Asok–Hoyois–Wendt |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -3069,6 +3070,18 @@ truth prevents divergence and mistakes."
 - **Later sources.** Where Toda leaves a relation or the single summands open, the table follows Mimura and Toda (1963) for $\kappa_7$ and Yang, Hirato, Lee, Miyauchi, Mukai and Ohara (2026, Table A.2.1 and B.1.9) for the rest.
   $\eta^{*\prime}$ and $\eta^*_{16}$ are chosen in their brackets so that no summand $\sigma\mu$ appears in their suspensions; the notes of the elements say so.
 - **Not there.** Odd primes; stems from 20 on; a Hopf invariant that Toda does not state is left empty, not computed.
+
+### 13.54 The split groups as motivic spaces (Konrad, 2026-12-24)
+
+- **Three atlases.** `motivic_sl`, `motivic_sp` and `motivic_exceptional`: $\pi_{a,b}(G)$ for $\operatorname{SL}_n$, $\operatorname{Sp}_n$ and the split, simply connected $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, defined over $\mathbb{Z}$ and pulled
+  back to the base. $n$ is the size of the matrices (even for $\operatorname{Sp}$), or the rank. Each group has a page, degree $i=a-b$ across and weight $b$ up; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_i$. SL and Sp have the
+  row $n=\infty$ of §13.36. The bases are those of `motivic_unstable`; no value over $\operatorname{Spec}\mathbb{Z}$ is known to us.
+- **Values.** Written with the sheaves of the sources: $\mathbf{K}^{\mathrm{Q}}$, $\mathbf{K}^{\mathrm{Sp}}$, $\mathbf{GW}$, and in the first unstable degree an extension with a term $\mathbf{S}$, $\mathbf{T}$ or $\mathbf{T}'$. A contraction $(\mathbf{T}_n)_{-j}$ has a symbol
+  of its own. Where the sources give the sheaf and the rules of contraction, but not the contracted sequence, the value is marked as our conclusion (§13.43).
+- **$\operatorname{SL}_2=\operatorname{Sp}_2$ has no values of its own.** The first column is an equivalence to $\mathbb{A}^2\smallsetminus0=S^{3,2}$, and its map rule (`level: sheaf`) carries the values of that page over.
+- **Maps.** `complex_betti` to `classical_su`, `classical_sp` (the size is halved) and `exceptional`; `evaluation` to `motivic_unstable`, for the exceptional groups $G_2\to G_2/\operatorname{SL}_3\simeq S^{6,3}$ only; `stabilization` onto the row $\infty$.
+  No real realization: over $\mathbb{R}$ the points are the split real form, and we know no comparison theorem.
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

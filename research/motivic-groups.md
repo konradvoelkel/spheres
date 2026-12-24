@@ -3,8 +3,8 @@
 > 2026-12-23, a draft. **Decided** (Konrad, 2026-12-21): $\operatorname{Sp}_{2n}$ is indexed by the size $2n$ of the matrices; sheaf values are written
 > symbolically ($\mathbf{K}^Q_{i+1}$, $\mathbf{K}^{MW}_n$, …); $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ come first, $\operatorname{SO}(n)$ and the split quadrics later; every entry says what
 > it assumes of the field; the motivic fibrations stay out of `sequences`. **Asked for** (Konrad, 2026-12-23): $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ and the
-> exceptional groups in split form, defined over $\mathbb{Z}$. **Built:** three definitions in Lean (§6). **Proposed, nothing built:** three new atlases (§4),
-> the first batch (§5). **Nothing of this is in the data:** the schema has no atlas for it, and adding one waits for Konrad (§8).
+> exceptional groups in split form, defined over $\mathbb{Z}$. **Decided** (Konrad, 2026-12-24): all three atlases of §4. **Built** the same day (SPEC §13.54): the
+> atlases, the first batch (§5), the maps of §3 that have a theorem, and the statements in Lean (§6). The other three points of §8 follow the recommendations there. **Open:** §6, "the route" and "not yet"; $\operatorname{SO}(n)$ and the quadrics.
 
 "Read" below means: the statement was read at the place named, in the version named. "From memory" means it was not, and it must not be entered.
 
@@ -163,11 +163,11 @@ To settle while entering: rows 4 and 5 lean on the paper's standing assumption (
 
 ## 6. Lean
 
-`lean/AtlasOfSpheres/Theory/Motivic/MotivicGroups.lean` (compiles without `sorry`, on the three standard axioms; no statement of the atlas uses it yet):
+`lean/AtlasOfSpheres/Theory/Motivic/MotivicGroups.lean` (no `sorry`, the three standard axioms), and `Interface/MotivicGroups.lean` with the spaces the statements name (`MotSL`, `MotSp`, `MotG2`):
 
-- **One construction for every affine group:** `groupSpace S G` is the pointed motivic space $U\mapsto G(\Gamma(U,\mathcal{O}_U))$ on the smooth $S$-schemes, for a functor $G$ from rings to groups. For an affine group scheme over
-  $\mathbb{Z}$ this is the space of its pullback to $S$, so the base change is built in and no smoothness has to be proved first. `groupPiGrp`, `groupPiAb` are its homotopy sheaves.
-- **`slFunctor n`, `spFunctor n`, `g2Functor`** (automorphisms of the split octonions, with extension of scalars along any ring homomorphism).
+- **One construction for every affine group:** `grpSpace S G` (`AsokFaselSheaves.lean`, there before this work) is the pointed motivic space $U\mapsto G(\Gamma(U,\mathcal{O}_U))$ on the smooth $S$-schemes, for a functor $G$ from rings to groups. For an
+  affine group scheme over $\mathbb{Z}$ this is the space of its pullback to $S$, so the base change is built in and no smoothness has to be proved first.
+- **`slFunctor`, `spFunctor`** (there too), **`g2Functor`** (automorphisms of the split octonions, with extension of scalars along any ring homomorphism).
 - **`spTwoIso`, `spTwoSpaceIso`:** $\operatorname{Sp}_2=\operatorname{SL}_2$, over every ring and as motivic spaces over every base.
 
 With this, *statements* about $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ and $G_2$ can be written where the value has a Lean form: $\mathbf{K}^{MW}_n$ and $\mathbf{K}^M_n$ have one (rows 2, 3, 10, 13 for $G_2$, and the maps 5 and 11).
@@ -188,7 +188,9 @@ Nothing is missing for the first batch. For later, in this order:
 2. B. Conrad, *Non-split reductive groups over* $\mathbb{Z}$: Theorem B.14, Corollary B.15, for $G_2$ over $\mathbb{Z}$ at first hand.
 3. The published versions of arXiv 1204.4538 (J. Topology 2014) and 1704.03657 (Algebra & Number Theory 13, 2019), to compare the numbering.
 
-## 8. What Konrad decides
+## 8. What Konrad decided
+
+Point 1: yes, all three (2026-12-24). Points 2 to 4 were built as recommended here.
 
 1. **Build the three atlases of §4?** Everything else waits for this. Recommended: yes, all three in one step, since they share their code.
 2. $E_6$ and $E_7$ simply connected, as proposed in §1?

@@ -654,6 +654,9 @@
             "eta_periodic",
             "etale",
             "exceptional",
+            "motivic_exceptional",
+            "motivic_sl",
+            "motivic_sp",
             "motivic_stable",
             "motivic_unstable"
           ]

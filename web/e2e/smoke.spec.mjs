@@ -23,10 +23,33 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(12);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(15);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(12);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(15);
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("the split groups: a page for each group, its picker, a cell and the compact group it maps to", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-sp/?base=C");
+  await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
+  const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
+  await expect(cell).toContainText("Z/120");
+  await cell.click();
+  await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
+  await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
+  await page.goto("/motivic-sp/");
+  await page.locator(".sphere-pick summary").click();
+  await page.locator('.sphere-pick a[href="/motivic-sp/s/inf/"]').click();
+  await expect(page).toHaveURL(/\/motivic-sp\/s\/inf\//);
+  await expect(page.locator("#grid button.cell").first()).toBeVisible();
+  await page.goto("/motivic-exceptional/s/8/");
+  await expect(page.locator("h1")).toContainText("split exceptional groups");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -519,7 +542,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(12);
+  expect(ds.hasPart.length).toBe(15);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);

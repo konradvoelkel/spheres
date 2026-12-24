@@ -62,6 +62,7 @@ GROUPS = {
     "groups": ("classical_su", "classical_so", "classical_sp", "exceptional"),
     "c2": ("c2_unstable", "c2_stable"),
     "motivic": ("motivic_unstable", "motivic_stable", "eta_periodic"),
+    "motivic_groups": ("motivic_sl", "motivic_sp", "motivic_exceptional"),
 }
 # The rows of the table `lean-by-atlas`, in this order; an atlas that is not named here follows under its id.
 ATLAS_ROWS = (
@@ -76,6 +77,9 @@ ATLAS_ROWS = (
     ("motivic_stable", "motivic stable"),
     ("motivic_unstable", "motivic unstable"),
     ("eta_periodic", "`η`-periodic"),
+    ("motivic_sl", "split `SL_n`"),
+    ("motivic_sp", "split `Sp_n`"),
+    ("motivic_exceptional", "split exceptional groups"),
     ("etale", "étale"),
 )
 LEVELS = ("citation_checked", "unverified")

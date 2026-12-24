@@ -5109,3 +5109,17 @@ Not entered: Toda 1966 and 1968.
   up to the extensions that Oda leaves open. $\pi_{39}(S^6)$ has order $2^8$ on p. 145, as in the atlas; the announcement of 1977 (part II, p. 218) has $2^7$.
 - The four misprints in relations that Yang et al. name (pp. 250–251) are in this copy, on pp. 60, 82, 111 and 113. No entry of the atlas uses these relations.
 - $H(\kappa_7)=\bar\nu_{13}$: Yang et al. 2026, page image of p. 35, item (10), for the $\kappa_7$ with $2\kappa_7=\bar\nu_7\nu_{15}^2$. They credit a paper on the 32-stem, which was not read for this.
+
+## Log, 2026-12-24 (Claude, the split groups as motivic spaces; SPEC §13.54)
+
+Read in the text layer of the arXiv versions named; the journal versions were not compared.
+
+- Asok–Fasel, *Algebraic vector bundles on spheres* (1204.4538v3): Theorem 2.2 (p. 7), Lemma 2.7, Remark 2.8 and Proposition 2.9 (p. 9), Lemma 3.1 (p. 10), Theorem 3.2 (p. 11), Corollary 3.11 (p. 17), Theorem 3.14 and Proposition 3.15
+  (p. 20), §5 on realization (p. 31), Theorem 5.5 with its proof (p. 32). Proposition 3.15 is printed for "$nm\geq1$" and has no $n$; we read $m\geq1$. It is not entered as a misprint before the journal version is compared.
+- Asok–Fasel, Duke 2014 (1204.0770v5): Proposition 2.2 (p. 6), Corollary 2.4 (p. 6), Theorem 2.6 (p. 7), Theorem 3.3 (p. 10), Proposition 4.4 (p. 12), Theorem 7.5 with its proof (pp. 29–30).
+- Morel–Sawant (2007.14770v3): Theorem 1 (p. 2) and Remark 5 (p. 4). The proof of Theorem 1 was not checked.
+- Asok–Hoyois–Wendt (1704.03657v1): Lemma 3.2.1 (p. 20), Proposition 3.3.1 (p. 23), Theorem 3.4.6 (p. 28), Remark 3.4.7, Theorem 3.4.9 (p. 29).
+- Morel 2012, manuscript: Remark 5.40 ($\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0$ is an $\mathbb{A}^1$-weak equivalence) and Remark 5.41 ($\mathbb{A}^n\smallsetminus0$ as a sphere). The entry `pi_2_0_of_s_3_2` cites only the second for the equivalence.
+- **Our own steps.** Contraction is exact, so it can be applied to the short exact sequences of the sources: the contracted sequences for $\pi_n(\operatorname{Sp}_n)$ (`msp_first_unstable_contracted`), and the contractions of $\pi_2(G_2)$ in weights $1$ to $3$ and
+  from $5$ on (`mexc_g2_pi2_weight_1`, `mexc_g2_pi2_contracted`, `mexc_g2_pi2_vanishing`); weight $4$ is Theorem 3.4.9 over a separably closed field and the same step over the others.
+- Compared by the validator over $\mathbb{C}$, where complex realization is an isomorphism: $\pi_{2n-1}$ and $\pi_{2n}$ of $\operatorname{SU}(n)$, $\pi_{4m+2}$ of $\operatorname{Sp}(m)$, $\pi_3$ and $\pi_6$ of $G_2$. The values agree.

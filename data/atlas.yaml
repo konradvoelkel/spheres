@@ -107,6 +107,38 @@ atlases:
       rank.
     bases: [integral, two_primary, three_primary, p_geq_5, p_geq_11]
     display: {n_min: 2, n_max: 8, i_min: 1, i_max: 81}
+  - id: motivic_sl
+    label: Split special linear groups
+    kind: motivic_sl
+    path: motivic-sl
+    description: >-
+      $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(\operatorname{SL}_n)$ of the special linear groups, defined over
+      $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. The page $n=\infty$ is
+      the stable group.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    display: {n_min: 2, n_max: 6, i_min: 0, i_max: 6, b_min: 0, b_max: 8}
+    default_target: {n: 3}
+  - id: motivic_sp
+    label: Split symplectic groups
+    kind: motivic_sp
+    path: motivic-sp
+    description: >-
+      $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(\operatorname{Sp}_n)$ of the symplectic groups of matrices of size $n$, $n$
+      even, defined over $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. The page
+      $n=\infty$ is the stable group.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    display: {n_min: 2, n_max: 6, i_min: 0, i_max: 7, b_min: 0, b_max: 8}
+    default_target: {n: 4}
+  - id: motivic_exceptional
+    label: Split exceptional groups
+    kind: motivic_exceptional
+    path: motivic-exceptional
+    description: >-
+      $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(G)$ of the split, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$,
+      $E_8$, defined over $\mathbb{Z}$ (Chevalley) and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    display: {n_min: 2, n_max: 8, i_min: 0, i_max: 4, b_min: 0, b_max: 6}
+    default_target: {n: 2}
 vocabularies:
   bases:
     - id: perfect_field
@@ -1530,6 +1562,94 @@ vocabularies:
         $\operatorname{Spin}(9)\subset F_4$, the stabilizer of a point of the octonionic projective plane. For $i\geq2$, where $\pi_i(\operatorname{SO}(9))=\pi_i(\operatorname{Spin}(9))$.
       citations: [{ref: Mimura1967, locator: '§1 (p. 132)', note: 'F₄ acts transitively on Π, with isotropy group Spin(9)'}]
       verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-17'}
+    - id: complex_msl
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_sl
+      to: classical_su
+      requires_property: complex_embedding
+      to_base: integral
+      description: >-
+        $\pi_{a,b}(\operatorname{SL}_n)\to\pi_a(\operatorname{SL}_n(\mathbb{C}))=\pi_a(\operatorname{SU}(n))$.
+      citations: [{ref: AsokFasel2014Spheres, locator: '§5, Compatibility with realization (v3, p. 31)', note: 'complex points extend to a functor H•(C) → H•'}, {ref: AsokFasel2014Spheres, locator: 'Theorem 5.5 (v3, p. 32)', note: 'π_*(GL_n(C)) = π_*(U(n))'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24', note: 'the special linear groups in place of GL_n: Lemma 3.1 there and the determinant'}
+    - id: complex_msp
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_sp
+      to: classical_sp
+      requires_property: complex_embedding
+      to_base: integral
+      description: >-
+        $\pi_{a,b}(\operatorname{Sp}_{2n})\to\pi_a(\operatorname{Sp}_{2n}(\mathbb{C}))=\pi_a(\operatorname{Sp}(n))$: the matrices of size $2n$ go to the compact group $\operatorname{Sp}(n)$.
+      citations: [{ref: AsokFasel2014Duke, locator: '§7, first paragraph (v5, p. 27); Theorem 7.5 and its proof (pp. 29–30)', note: 'Sp_2n(C) is homotopy equivalent to its maximal compact subgroup'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: complex_mexc
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_exceptional
+      to: exceptional
+      requires_property: complex_embedding
+      to_base: integral
+      description: >-
+        $\pi_{a,b}(G)\to\pi_a(G(\mathbb{C}))$; $G(\mathbb{C})$ is homotopy equivalent to its maximal compact subgroup, the compact group of the same type.
+      citations: [{ref: AsokFasel2014Spheres, locator: '§5, Compatibility with realization (v3, p. 31)', note: 'complex points extend to a functor H•(C) → H•'}, {ref: AsokHoyoisWendt2019Octonions, locator: 'Realizations of B G₂: Theorem 3.4.9 and the table before it (v1, p. 29)', note: 'G₂, with the groups of the compact form'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24', note: 'the passage read is about G₂; that a complex semisimple group retracts onto its compact form is the standard fact used for the others'}
+    - id: eval_msl
+      label: First column
+      kind: evaluation
+      from: motivic_sl
+      to: motivic_unstable
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{SL}_n\to\mathbb{A}^n\smallsetminus0=S^{2n-1,n}$, a matrix to its first column; $\operatorname{SL}_n/\operatorname{SL}_{n-1}\to\mathbb{A}^n\smallsetminus0$ is an $\mathbb{A}^1$-weak equivalence.
+      citations: [{ref: AsokFasel2014Spheres, locator: 'proof of Theorem 3.2 (v3, p. 11)', note: 'the projection onto the first column'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_msp
+      label: First column
+      kind: evaluation
+      from: motivic_sp
+      to: motivic_unstable
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{Sp}_{2n}\to\operatorname{Sp}_{2n}/\operatorname{Sp}_{2n-2}\simeq\mathbb{A}^{2n}\smallsetminus0=S^{4n-1,2n}$.
+      citations: [{ref: AsokFasel2014Duke, locator: 'Proposition 2.2 (v5, p. 6)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_mexc
+      label: Quotient by $\operatorname{SL}_3$
+      kind: evaluation
+      from: motivic_exceptional
+      to: motivic_unstable
+      requires_property: field
+      to_base: same
+      description: >-
+        $G_2\to G_2/\operatorname{SL}_3\cong Q_6\simeq S^{6,3}$, for $G_2$ only.
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'after Theorem 2.3.5 (v1, p. 15); proof of Proposition 3.3.1 (p. 23)', note: 'G₂/SL₃ ≅ Q₆ over a field; Q₆ ≅ S³ ∧ G_m^∧3'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_msl
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: motivic_sl
+      to: motivic_sl
+      requires_property: null
+      to_base: same
+      description: >-
+        $\pi_{a,b}(\operatorname{SL}_n)\to\pi_{a,b}(\operatorname{SL})$, induced by the inclusion into $\operatorname{SL}=\bigcup_n\operatorname{SL}_n$, the page $n=\infty$.
+      citations: [{ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_msp
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: motivic_sp
+      to: motivic_sp
+      requires_property: null
+      to_base: same
+      description: >-
+        $\pi_{a,b}(\operatorname{Sp}_n)\to\pi_{a,b}(\operatorname{Sp})$, induced by the inclusion into $\operatorname{Sp}=\bigcup_n\operatorname{Sp}_n$, the page $n=\infty$.
+      citations: [{ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -1625,7 +1745,7 @@ vocabularies:
       latex: \mathbf{T}^{\prime}_{#0}
       role: sheaf
       lean: 'TprimeSheaf {k} #0'
-      description: Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$ in $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$.
+      description: Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$ in $\pi^{\mathbb{A}^1}_{n-2}(\operatorname{Sp}_{n-2})$, for instance $\mathbf{T}^{\prime}_4$ in $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$.
     - id: KMWmod6h
       plain: K^MW_#0/6h
       latex: \KMW_{#0}/6h
@@ -1705,6 +1825,48 @@ vocabularies:
       role: cell
       cell: {atlas: motivic_unstable, source: {a: '#0', b: '#1'}, target: {p: '#2', q: '#3'}}
       description: The unstable motivic homotopy sheaf $\pi_{a,b}(S^{p,q})$ over the same base, a cell of the motivic unstable atlas.
+    - id: KQuillen
+      plain: "K^Q_#0"
+      latex: '\mathbf{K}^{\mathrm{Q}}_{#0}'
+      role: sheaf
+      description: >-
+        The Nisnevich sheaf of Quillen K-theory groups. It is $\mathbb{Z}$, $\mathbb{G}_m$ and $\KM_2$ for $n=0,1,2$.
+    - id: Kind
+      plain: "K^ind_#0"
+      latex: '\mathbf{K}^{\mathrm{ind}}_{#0}'
+      role: sheaf
+      description: >-
+        The cokernel of $\KM_3\to\mathbf{K}^{\mathrm{Q}}_3$ ($n=3$); its contraction is $0$ (Asok–Hoyois–Wendt, Lemma 3.2.1).
+    - id: SAF
+      plain: "S_#0"
+      latex: '\mathbf{S}_{#0}'
+      role: sheaf
+      description: >-
+        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions.
+    - id: SAFc
+      plain: "S_#0^(-#1)"
+      latex: '(\mathbf{S}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{S}_n$.
+    - id: TAF
+      plain: "T_#0"
+      latex: '\mathbf{T}_{#0}'
+      role: sheaf
+      description: >-
+        Asok–Fasel's sheaf $\mathbf{T}_n$, $n$ odd: the fibre product of $\mathbf{I}^n$ and $\mathbf{S}_n$ over $\KM_n/2$.
+    - id: TAFc
+      plain: "T_#0^(-#1)"
+      latex: '(\mathbf{T}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{T}_n$.
+    - id: Tprimec
+      plain: "T'_#0^(-#1)"
+      latex: '(\mathbf{T}^{\prime}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$.
     - id: W_half_pi_s
       plain: W[1/2] (x) pi^s_#0
       latex: \W[1/2]\otimes\pi^s_{#0}
@@ -1796,6 +1958,44 @@ references:
     pages: 2561–2601
     arxiv: '1204.0770'
     doi: '10.1215/00127094-2819299'
+  - id: AsokFasel2014Spheres
+    type: article
+    authors: [Aravind Asok, Jean Fasel]
+    title: Algebraic vector bundles on spheres
+    year: 2014
+    venue: Journal of Topology
+    volume: '7'
+    pages: 894–926
+    arxiv: '1204.4538'
+    doi: '10.1112/jtopol/jtt046'
+    notation: >-
+      Their $\pi_{i,j}$ is our $\pi_{i+j,j}$. Standing assumption: the field is perfect, of characteristic $\neq2$.
+    read: >-
+      Read as arXiv v3: §2 on contractions, §3, Theorem 5.5 with its proof. The journal version was not compared.
+  - id: AsokHoyoisWendt2019Octonions
+    type: article
+    authors: [Aravind Asok, Marc Hoyois, Matthias Wendt]
+    title: Generically split octonion algebras and $\mathbb{A}^1$-homotopy theory
+    year: 2019
+    venue: Algebra & Number Theory
+    volume: '13'
+    pages: 695–747
+    arxiv: '1704.03657'
+    doi: '10.2140/ant.2019.13.695'
+    read: >-
+      Read as arXiv v1: §§2.2, 2.3 and 3.1–3.4, the statements and the proofs of Theorems 3.4.6 and 3.4.9. The journal version was not compared.
+  - id: MorelSawant2023Cellular
+    type: article
+    authors: [Fabien Morel, Anand Sawant]
+    title: Cellular $\mathbb{A}^1$-homology and the motivic version of Matsumoto's theorem
+    year: 2023
+    venue: Advances in Mathematics
+    volume: '434'
+    pages: '109346'
+    arxiv: '2007.14770'
+    doi: '10.1016/j.aim.2023.109346'
+    read: >-
+      Read as arXiv v3: the introduction and Corollary 5.19. The proof of Theorem 1 was not checked.
   - id: AsokFasel2015JAMS
     type: article
     authors: [Aravind Asok, Jean Fasel]
@@ -6679,6 +6879,185 @@ rules:
         is left out of `where` (integral vanishing, `motivic_stable_vanishing`).
     added: '2026-12-06'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ ($\pi_\star(E\wedge\mathbb{S}_{\mathbb{Q}})\cong\pi_\star E\otimes\mathbb{Q}$, Proposition 6.1)'}
+  - id: msl_connected
+    atlas: motivic_sl
+    title: '$\operatorname{SL}_n$ is $\mathbb{A}^1$-connected'
+    kind: vanishing
+    where: a == b
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The split group is semisimple and simply connected, so it is $\mathbb{A}^1$-connected: $\pi_0$ is trivial, and so are its contractions. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 5 (v3, p. 4)', note: 'a split semisimple group is A¹-connected if and only if it is simply connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. That a contraction of the trivial sheaf is trivial is clear. The stable group is the union.
+    added: '2026-12-24'
+  - id: msp_connected
+    atlas: motivic_sp
+    title: '$\operatorname{Sp}_n$ is $\mathbb{A}^1$-connected'
+    kind: vanishing
+    where: a == b
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The split group is semisimple and simply connected, so it is $\mathbb{A}^1$-connected: $\pi_0$ is trivial, and so are its contractions. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 5 (v3, p. 4)', note: 'a split semisimple group is A¹-connected if and only if it is simply connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. That a contraction of the trivial sheaf is trivial is clear. The stable group is the union.
+    added: '2026-12-24'
+  - id: mexc_connected
+    atlas: motivic_exceptional
+    title: 'The split exceptional groups are $\mathbb{A}^1$-connected'
+    kind: vanishing
+    where: a == b
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The split group is semisimple and simply connected, so it is $\mathbb{A}^1$-connected: $\pi_0$ is trivial, and so are its contractions.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 5 (v3, p. 4)', note: 'a split semisimple group is A¹-connected if and only if it is simply connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. That a contraction of the trivial sheaf is trivial is clear.
+    added: '2026-12-24'
+  - id: msl_pi1_vanishing
+    atlas: motivic_sl
+    title: '$\pi_1$ of $\operatorname{SL}_n$, $n\geq3$ vanishes in weights above $2$'
+    kind: vanishing
+    where: n >= 3 and a == b + 1 and b >= 3
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{1+b,b}(G)=(\KM_2)_{-b}=0$ for $b\geq3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mexc_pi1_vanishing
+    atlas: motivic_exceptional
+    title: '$\pi_1$ of the exceptional groups is $0$ in weights above $2$'
+    kind: vanishing
+    where: a == b + 1 and b >= 3
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{1+b,b}(G)=(\KM_2)_{-b}=0$ for $b\geq3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: msl_stable_vanishing
+    atlas: motivic_sl
+    title: '$\operatorname{SL}_n$ in the stable range is $0$ in weights above $i+1$'
+    kind: vanishing
+    where: a - b >= 2 and a - b <= n - 2 and b > a - b + 1
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For $2\leq i\leq n-2$, $i=a-b$, and $b>i+1$ the group $\pi_{i+b,b}(\operatorname{SL}_n)=(\mathbf{K}^{\mathrm{Q}}_{i+1})_{-b}$ is $0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msl_first_unstable_odd_vanishing
+    atlas: motivic_sl
+    title: '$\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, vanishes in weights above $n+1$'
+    kind: vanishing
+    where: n >= 3 and n % 2 == 1 and a - b == n - 1 and b > n + 1
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For $n=2m+1$ and $b>n+1$ both ends of the short exact sequence for $\pi_{n-1+b,b}(\operatorname{SL}_n)$ are $0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+      - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: mexc_g2_pi2_vanishing
+    atlas: motivic_exceptional
+    title: '$\pi_2(G_2)$ vanishes in weights above $4$'
+    kind: vanishing
+    where: n == 2 and a - b == 2 and b >= 5
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For $b\geq5$ the $b$-fold contraction of $\pi_2(G_2)$ is $(\KM_4/3)_{-b}=0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    added: '2026-12-24'
   - id: su_stable_zero
     atlas: classical_su
     title: 'Bott periodicity: $\pi_i(\operatorname{SU}(n))=0$ in the stable range'
@@ -8503,6 +8882,179 @@ map_rules:
       note: >-
         Read on the page image; the conclusion is the exact sequence of the bundle.
     added: '2026-12-17'
+  - id: eval_msl_2_iso
+    title: $\operatorname{SL}_2$ is $\mathbb{A}^2\smallsetminus0$
+    map: eval_msl
+    where: n == 2
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence, so every $\pi_{a,b}$ agrees.
+    citations:
+      - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the text of the manuscript; the first remark has the equivalence, the second the sphere.
+    added: '2026-12-24'
+  - id: eval_msp_2_iso
+    title: $\operatorname{Sp}_2=\operatorname{SL}_2$ is $\mathbb{A}^2\smallsetminus0$
+    map: eval_msp
+    where: n == 2
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      A matrix of size $2$ is symplectic exactly if its determinant is $1$ (proved in Lean, `spTwoIso`), and the first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence.
+    citations:
+      - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the text of the manuscript; the first remark has the equivalence, the second the sphere.
+    added: '2026-12-24'
+  - id: stab_msl_iso
+    title: Stable range of $\operatorname{SL}_n$
+    map: stab_msl
+    where: a - b <= n - 2
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{SL}_n)\to\pi_{a,b}(\operatorname{SL})$ is an isomorphism for $a-b\leq n-2$.
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        The source allows every field and states it for $b=0$; the contractions of an isomorphism are isomorphisms.
+    added: '2026-12-24'
+  - id: stab_msl_edge
+    title: Edge of the stable range of $\operatorname{SL}_n$
+    map: stab_msl
+    where: a - b == n - 1
+    property: surjective
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{SL}_n)\to\pi_{a,b}(\operatorname{SL})$ is an epimorphism of sheaves for $a-b=n-1$, onto on the sections over the base field.
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        The source allows every field and states it for $b=0$; contraction is exact, and an epimorphism of Nisnevich sheaves is onto on the sections over a field.
+    added: '2026-12-24'
+  - id: stab_msp_iso
+    title: Stable range of $\operatorname{Sp}_n$
+    map: stab_msp
+    where: a - b <= n - 1
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Sp}_n)\to\pi_{a,b}(\operatorname{Sp})$ is an isomorphism for $a-b\leq n-1$.
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        The source allows every field and states it for $b=0$; the contractions of an isomorphism are isomorphisms.
+    added: '2026-12-24'
+  - id: stab_msp_edge
+    title: Edge of the stable range of $\operatorname{Sp}_n$
+    map: stab_msp
+    where: a - b == n
+    property: surjective
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Sp}_n)\to\pi_{a,b}(\operatorname{Sp})$ is an epimorphism of sheaves for $a-b=n$, onto on the sections over the base field.
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Corollary 2.4 and the paragraph after it (v5, pp. 6–7)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        The source allows every field and states it for $b=0$; contraction is exact, and an epimorphism of Nisnevich sheaves is onto on the sections over a field.
+    added: '2026-12-24'
+  - id: complex_msl_iso
+    title: Complex realization of $\operatorname{SL}_n$ at the edge of the stable range
+    map: complex_msl
+    where: n >= 3 and n < 1000 and ((a == 2*n - 1 and b == n) or (a == 2*n and b == n + 1))
+    property: iso
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      $\pi_{2n-1,n}(\operatorname{SL}_n)(\mathbb{C})\to\pi_{2n-1}(\operatorname{SU}(n))=\mathbb{Z}$ and $\pi_{2n,n+1}(\operatorname{SL}_n)(\mathbb{C})\to\pi_{2n}(\operatorname{SU}(n))=\mathbb{Z}/n!$ are isomorphisms for $n\geq3$.
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 5.5 (v3, p. 32)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read with its proof in arXiv v3, pp. 32–33.
+    added: '2026-12-24'
+  - id: complex_msp_iso
+    title: Complex realization of $\operatorname{Sp}_n$ at the edge of the stable range
+    map: complex_msp
+    where: n < 500 and a == 2*n + 2 and b == n + 2
+    property: iso
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      $\pi_{2n+2,n+2}(\operatorname{Sp}_n)(\mathbb{C})\to\pi_{2n+2}(\operatorname{Sp}(n/2))$ is an isomorphism.
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 7.5 and its proof (v5, pp. 29–30)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read with its proof in arXiv v5, pp. 29–30; the source writes $2n$ for the size.
+    added: '2026-12-24'
+  - id: complex_mexc_g2_iso
+    title: Complex realization of $G_2$
+    map: complex_mexc
+    where: n == 2 and ((a == 3 and b == 2) or (a == 6 and b == 4))
+    property: iso
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      $\pi_{3,2}(G_2)(\mathbb{C})\to\pi_3(G_2)=\mathbb{Z}$ and $\pi_{6,4}(G_2)(\mathbb{C})\to\pi_6(G_2)=\mathbb{Z}/3$ are isomorphisms.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.9 (v1, p. 29)', note: 'π_(2,2) and π_(3,4) of the classifying space in their indices'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read with its proof in arXiv v1, p. 29; the first half of the proof is left to the reader there.
+    added: '2026-12-24'
 sequences:
   - id: james_ehp_odd
     title: James's EHP sequence for odd spheres
@@ -14353,6 +14905,642 @@ families:
 
 # ---- 2026-12-21 (claude-opus-5-5): restricted to d >= 4 like abh_first_stem_s3 (Dissent
 # abh_2023_thm_7_2_2_part_3_small_d); the d-even kernel follows the erratum abh_2023_thm_7_2_2_part_2_even_d. Applied. ----
+  - id: msl_pi1
+    atlas: motivic_sl
+    title: '$\pi_1$ of $\operatorname{SL}_n$, $n\geq3$: Milnor K-theory'
+    params: [n, b]
+    where: n >= 3 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KM, index: 2 - b}
+    statement: >-
+      $\pi_1^{\mathbb{A}^1}(G)\cong\KM_2$ for $G$ one of $\operatorname{SL}_n$, $n\geq3$, over every perfect field; $b=1$ is its contraction $\KM_1=\mathbb{G}_m$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: msl_pi1_weight_2
+    atlas: motivic_sl
+    title: '$\pi_{3,2}$ of $\operatorname{SL}_n$, $n\geq3$'
+    params: [n]
+    where: n >= 3
+    target: {n: n}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      The second contraction of $\pi_1(G)\cong\KM_2$ is $\KM_0=\mathbb{Z}$, for $G$ one of $\operatorname{SL}_n$, $n\geq3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mexc_pi1
+    atlas: motivic_exceptional
+    title: '$\pi_1$ of the exceptional groups: Milnor K-theory'
+    params: [n, b]
+    where: (n == 2 or n == 4 or n == 6 or n == 7 or n == 8) and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KM, index: 2 - b}
+    statement: >-
+      $\pi_1^{\mathbb{A}^1}(G)\cong\KM_2$ for $G$ one of the exceptional groups, over every perfect field; $b=1$ is its contraction $\KM_1=\mathbb{G}_m$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mexc_pi1_weight_2
+    atlas: motivic_exceptional
+    title: '$\pi_{3,2}$ of the exceptional groups'
+    params: [n]
+    where: (n == 2 or n == 4 or n == 6 or n == 7 or n == 8)
+    target: {n: n}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      The second contraction of $\pi_1(G)\cong\KM_2$ is $\KM_0=\mathbb{Z}$, for $G$ one of the exceptional groups.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: msl_stable
+    atlas: motivic_sl
+    title: '$\operatorname{SL}_n$ in the stable range: Quillen K-theory'
+    params: [n, i, b]
+    where: i >= 2 and i <= n - 2 and b >= 0 and b <= i - 2
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{Q}}_{@{i+1-b}}', plain: "K^Q_@{i+1-b}"}
+    statement: >-
+      $\pi_i^{\mathbb{A}^1}(\operatorname{SL}_n)\cong\mathbf{K}^{\mathrm{Q}}_{i+1}$ for $1\leq i\leq n-2$, and the $b$-fold contraction is $\mathbf{K}^{\mathrm{Q}}_{i+1-b}$. Here $i\geq2$ and $i+1-b\geq3$; for $i=1$ see `msl_pi1`. The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The field is perfect of characteristic $\neq2$ throughout the paper (p. 3).
+    added: '2026-12-24'
+  - id: msl_stable_milnor
+    atlas: motivic_sl
+    title: '$\operatorname{SL}_n$ in the stable range: contractions $\KM_2$ and $\KM_1$'
+    params: [n, i, b]
+    where: i >= 2 and i <= n - 2 and b >= i - 1 and b <= i
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KM, index: i + 1 - b}
+    statement: >-
+      For $2\leq i\leq n-2$ the contractions of $\pi_i(\operatorname{SL}_n)\cong\mathbf{K}^{\mathrm{Q}}_{i+1}$ of weight $b=i-1$ and $b=i$ are $\mathbf{K}^{\mathrm{Q}}_2=\KM_2$ and $\mathbf{K}^{\mathrm{Q}}_1=\KM_1=\mathbb{G}_m$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'proof of Lemma 3.2.1 (v1, p. 20)', note: 'K^M_2 → K^Q_2 is an isomorphism (Matsumoto)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msl_stable_integers
+    atlas: motivic_sl
+    title: '$\operatorname{SL}_n$ in the stable range, weight $i+1$'
+    params: [n, i]
+    where: i >= 2 and i <= n - 2
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      For $2\leq i\leq n-2$ the contraction of $\pi_i(\operatorname{SL}_n)\cong\mathbf{K}^{\mathrm{Q}}_{i+1}$ of weight $i+1$ is $\mathbf{K}^{\mathrm{Q}}_0=\mathbb{Z}$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msl_first_unstable_even
+    atlas: motivic_sl
+    title: '$\pi_{n-1}(\operatorname{SL}_n)$, $n$ even'
+    params: [n]
+    where: n >= 4 and n < 1000 and n % 2 == 0
+    target: {n: n}
+    source: {a: n - 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{T}_{@{n+1}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: "T_@{n+1} . K^Q_@{n}", extension: {sub: '\mathbf{T}_{@{n+1}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', split: unknown}}
+    statement: >-
+      For $n=2m$ there is a short exact sequence $0\to\mathbf{T}_{n+1}\to\pi_{n-1}^{\mathbb{A}^1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$, where $\mathbf{T}_{n+1}$ is the fibre product of $\mathbf{I}^{n+1}$ and $\mathbf{S}_{n+1}$ over $\KM_{n+1}/2$. For $n=2$ see the page of $S^{3,2}$.
+    techniques: []
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source gives no extension class.
+    added: '2026-12-24'
+  - id: msl_first_unstable_odd
+    atlas: motivic_sl
+    title: '$\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd'
+    params: [n]
+    where: n >= 3 and n < 1000 and n % 2 == 1
+    target: {n: n}
+    source: {a: n - 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{S}_{@{n+1}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: "S_@{n+1} . K^Q_@{n}", extension: {sub: '\mathbf{S}_{@{n+1}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', split: unknown}}
+    statement: >-
+      For $n=2m+1$ there is a short exact sequence $0\to\mathbf{S}_{n+1}\to\pi_{n-1}^{\mathbb{A}^1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$, and $\mathbf{S}_{n+1}$ is a quotient of $\KM_{n+1}/n!$. For $n=3$ the sequence does not split.
+    techniques: []
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Remark 3.4.7 (v1, p. 29)', note: 'SL₃: the extension does not split'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. For $n>3$ no source read gives the extension class.
+    added: '2026-12-24'
+  - id: msl_first_unstable_even_contracted
+    atlas: motivic_sl
+    title: 'Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ even'
+    params: [n, b]
+    where: n >= 4 and n < 1000 and n % 2 == 0 and b >= 1 and b <= n
+    target: {n: n}
+    source: {a: n - 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbf{T}_{@{n+1}})_{-@{b}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', plain: "T_@{n+1}^(-@{b}) . K^Q_@{n-b}", extension: {sub: '(\mathbf{T}_{@{n+1}})_{-@{b}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', split: unknown}}
+    statement: >-
+      For $n=2m$ and $1\leq b\leq n$ there is a short exact sequence $0\to(\mathbf{T}_{n+1})_{-b}\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msl_first_unstable_odd_contracted
+    atlas: motivic_sl
+    title: 'Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd'
+    params: [n, b]
+    where: n >= 3 and n < 1000 and n % 2 == 1 and b >= 1 and b <= n - 2
+    target: {n: n}
+    source: {a: n - 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbf{S}_{@{n+1}})_{-@{b}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', plain: "S_@{n+1}^(-@{b}) . K^Q_@{n-b}", extension: {sub: '(\mathbf{S}_{@{n+1}})_{-@{b}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', split: unknown}}
+    statement: >-
+      For $n=2m+1$ and $1\leq b\leq n-2$ there is a short exact sequence $0\to(\mathbf{S}_{n+1})_{-b}\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msl_first_unstable_odd_milnor
+    atlas: motivic_sl
+    title: 'Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, weights $n-1$ and $n$'
+    params: [n, b]
+    where: n >= 3 and n < 1000 and n % 2 == 1 and b >= n - 1 and b <= n
+    target: {n: n}
+    source: {a: n - 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KM_{@{n+1-b}}/@{factorial(n)}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', plain: "K^M_@{n+1-b}/@{factorial(n)} . K^Q_@{n-b}", extension: {sub: '\KM_{@{n+1-b}}/@{factorial(n)}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n-b}}', split: unknown}}
+    statement: >-
+      For $n=2m+1$ and $b=n-1,n$ the sheaf $\mathbf{S}_{n+1}$ has become $\KM_{n+1-b}/n!$: there is a short exact sequence $0\to\KM_{n+1-b}/n!\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+      - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The two statements are put together here.
+    added: '2026-12-24'
+  - id: msl_first_unstable_odd_factorial
+    atlas: motivic_sl
+    title: '$\pi_{2n,n+1}(\operatorname{SL}_n)=\mathbb{Z}/n!$, $n$ odd'
+    params: [n]
+    where: n >= 3 and n < 1000 and n % 2 == 1
+    target: {n: n}
+    source: {a: 2*n, b: n + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n)}', plain: "Z/@{factorial(n)}"}
+    statement: >-
+      For $n=2m+1$ the contraction of weight $n+1$ of $\pi_{n-1}(\operatorname{SL}_n)$ is $\KM_0/n!=\mathbb{Z}/n!$, since $(\mathbf{K}^{\mathrm{Q}}_n)_{-n-1}=0$. Over $\mathbb{C}$ this is Asok–Fasel’s Theorem 5.5.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+      - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The statements are put together here.
+    added: '2026-12-24'
+  - id: msl_unitary_z
+    atlas: motivic_sl
+    title: '$\pi_{2n-1,n}(\operatorname{SL}_n)$ over $\mathbb{C}$'
+    params: [n]
+    where: n >= 3 and n < 1000
+    target: {n: n}
+    source: {a: 2*n - 1, b: n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}', plain: "Z"}
+    statement: >-
+      $\pi_{2n-1,n}(\operatorname{SL}_n)(\mathbb{C})\cong\mathbb{Z}$ for $n\geq3$, and complex realization maps it isomorphically onto $\pi_{2n-1}(\operatorname{SU}(n))$.
+    techniques:
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 5.5 (v3, p. 32)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The proof was read.
+    added: '2026-12-24'
+  - id: msl_unitary_factorial
+    atlas: motivic_sl
+    title: '$\pi_{2n,n+1}(\operatorname{SL}_n)$ over $\mathbb{C}$'
+    params: [n]
+    where: n >= 3 and n < 1000
+    target: {n: n}
+    source: {a: 2*n, b: n + 1}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n)}', plain: "Z/@{factorial(n)}"}
+    statement: >-
+      $\pi_{2n,n+1}(\operatorname{SL}_n)(\mathbb{C})\cong\mathbb{Z}/n!$ for $n\geq3$, and complex realization maps it isomorphically onto $\pi_{2n}(\operatorname{SU}(n))$.
+    techniques:
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 5.5 (v3, p. 32)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The proof was read.
+    added: '2026-12-24'
+  - id: msp_pi1
+    atlas: motivic_sp
+    title: '$\pi_1$ of $\operatorname{Sp}_n$: Milnor–Witt K-theory'
+    params: [n, b]
+    where: n >= 4 and n % 2 == 0 and b >= 0
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KMW, index: 2 - b}
+    statement: >-
+      $\pi_1^{\mathbb{A}^1}(\operatorname{Sp}_n)\cong\KMW_2$ over every perfect field, and the $b$-fold contraction is $\KMW_{2-b}$. For $n=2$ see the page of $S^{3,2}$; the stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 2.9 (v3, p. 9)', note: 'the contractions of K^MW_n'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: msp_stable
+    atlas: motivic_sp
+    title: '$\operatorname{Sp}_n$ in the stable range: symplectic K-theory'
+    params: [n, i]
+    where: n % 2 == 0 and i >= 2 and i <= n - 1
+    target: {n: n}
+    source: {a: i, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{Sp}}_{@{i+1}}', plain: "KSp_@{i+1}"}
+    statement: >-
+      $\pi_i^{\mathbb{A}^1}(\operatorname{Sp}_n)\cong\mathbf{K}^{\mathrm{Sp}}_{i+1}$ for $1\leq i\leq n-1$ and characteristic $\neq2$; for $i=1$ this is $\KMW_2$ (`msp_pi1`). The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 2.6 (v5, p. 7)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msp_stable_contracted
+    atlas: motivic_sp
+    title: '$\operatorname{Sp}_n$ in the stable range, contracted'
+    params: [n, i, b]
+    where: n % 2 == 0 and i >= 2 and i <= n - 1 and b >= 1 and b <= i + 1
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\GWsh^{@{2-b}}_{@{i+1-b}}', plain: "GW^@{2-b}_@{i+1-b}"}
+    statement: >-
+      For $2\leq i\leq n-1$ the $b$-fold contraction of $\pi_i(\operatorname{Sp}_n)\cong\mathbf{K}^{\mathrm{Sp}}_{i+1}=\GWsh^2_{i+1}$ is $\GWsh^{2-b}_{i+1-b}$; the upper index counts modulo $4$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 2.6 (v5, p. 7)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: msp_first_unstable
+    atlas: motivic_sp
+    title: '$\pi_n(\operatorname{Sp}_n)$'
+    params: [n]
+    where: n >= 4 and n < 1000 and n % 2 == 0
+    target: {n: n}
+    source: {a: n, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{T}^{\prime}_{@{n+2}}\mathbin{.}\mathbf{K}^{\mathrm{Sp}}_{@{n+1}}', plain: "T'_@{n+2} . KSp_@{n+1}", extension: {sub: '\mathbf{T}^{\prime}_{@{n+2}}', quotient: '\mathbf{K}^{\mathrm{Sp}}_{@{n+1}}', split: unknown}}
+    statement: >-
+      There is a short exact sequence $0\to\mathbf{T}^{\prime}_{n+2}\to\pi_n^{\mathbb{A}^1}(\operatorname{Sp}_n)\to\mathbf{K}^{\mathrm{Sp}}_{n+1}\to0$, and $\mathbf{T}^{\prime}_{n+2}$ is an extension of a quotient of $\KM_{n+2}/2(n+1)!$ by a quotient of $\mathbf{I}^{n+3}$. For $n=2$ see the page of $S^{3,2}$.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: hermitian_k_theory, role: primary}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3.3 (v5, p. 10)'}
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (v5, p. 2)', note: 'the hypotheses: k perfect, characteristic ≠ 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. No source read gives the extension class for $n\geq4$.
+    added: '2026-12-24'
+  - id: msp_first_unstable_contracted
+    atlas: motivic_sp
+    title: 'Contractions of $\pi_n(\operatorname{Sp}_n)$'
+    params: [n, b]
+    where: n >= 4 and n < 1000 and n % 2 == 0 and b >= 1 and b <= n + 1
+    target: {n: n}
+    source: {a: n + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{T}^{\prime}_{@{n+2}})_{-@{b}}\mathbin{.}\GWsh^{@{2-b}}_{@{n+1-b}}', plain: "T'_@{n+2}^(-@{b}) . GW^@{2-b}_@{n+1-b}", extension: {sub: '(\mathbf{T}^{\prime}_{@{n+2}})_{-@{b}}', quotient: '\GWsh^{@{2-b}}_{@{n+1-b}}', split: unknown}}
+    statement: >-
+      Contraction is exact, so for $1\leq b\leq n+1$ there is a short exact sequence $0\to(\mathbf{T}^{\prime}_{n+2})_{-b}\to\pi_{n+b,b}(\operatorname{Sp}_n)\to\GWsh^{2-b}_{n+1-b}\to0$.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3.3 (v5, p. 10)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The contracted sequence is our step from the sources; the source uses it in §7 without stating it.
+    added: '2026-12-24'
+  - id: msp_symplectic_factorial_even
+    atlas: motivic_sp
+    title: '$\pi_{2n+2,n+2}(\operatorname{Sp}_n)$ over $\mathbb{C}$, $n\equiv0\pmod4$'
+    params: [n]
+    where: n >= 4 and n < 500 and n % 4 == 0
+    target: {n: n}
+    source: {a: 2*n + 2, b: n + 2}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{factorial(n+1)}', plain: "Z/@{factorial(n+1)}"}
+    statement: >-
+      $\pi_{2n+2,n+2}(\operatorname{Sp}_n)(\mathbb{C})\cong\mathbb{Z}/(n+1)!$ for $n\equiv0\pmod4$, and complex realization maps it isomorphically onto $\pi_{2n+2}(\operatorname{Sp}(n/2))$.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: symplectic_fiber_sequences, role: primary}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 7.5 and its proof (v5, pp. 29–30)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The proof was read; the source writes $2n$ for the size.
+    added: '2026-12-24'
+  - id: msp_symplectic_factorial_odd
+    atlas: motivic_sp
+    title: '$\pi_{2n+2,n+2}(\operatorname{Sp}_n)$ over $\mathbb{C}$, $n\equiv2\pmod4$'
+    params: [n]
+    where: n >= 4 and n < 500 and n % 4 == 2
+    target: {n: n}
+    source: {a: 2*n + 2, b: n + 2}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/@{2*factorial(n+1)}', plain: "Z/@{2*factorial(n+1)}"}
+    statement: >-
+      $\pi_{2n+2,n+2}(\operatorname{Sp}_n)(\mathbb{C})\cong\mathbb{Z}/2(n+1)!$ for $n\equiv2\pmod4$, and complex realization maps it isomorphically onto $\pi_{2n+2}(\operatorname{Sp}(n/2))$.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: symplectic_fiber_sequences, role: primary}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 7.5 and its proof (v5, pp. 29–30)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The proof was read; the source writes $2n$ for the size.
+    added: '2026-12-24'
+  - id: mexc_g2_pi2_contracted
+    atlas: motivic_exceptional
+    title: 'Contractions of $\pi_2(G_2)$, weights $2$ and $3$'
+    params: [b]
+    where: b >= 2 and b <= 3
+    target: {n: 2}
+    source: {a: 2 + b, b: b}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\KM_{@{4-b}}/3', plain: "K^M_@{4-b}/3"}
+    statement: >-
+      For $b=2,3$ the $b$-fold contraction of $\pi_2(G_2)$ is $\KM_{4-b}/3$: the quotient $\mathbf{K}^{\mathrm{ind}}_3$ is gone after one contraction, and $\mathbf{S}_4/3$ is $\KM_4/3$ after two.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    added: '2026-12-24'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -26188,6 +27376,88 @@ entries:
     localization:
       kind: completion
       at: 2
+  - id: mexc_g2_pi2
+    atlas: motivic_exceptional
+    title: '$\pi_2(G_2)$'
+    target: {n: 2}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{S}_4/3\mathbin{.}\mathbf{K}^{\mathrm{ind}}_3', plain: "S_4/3 . K^ind_3", extension: {sub: '\mathbf{S}_4/3', quotient: '\mathbf{K}^{\mathrm{ind}}_3', split: unknown}}
+    statement: >-
+      Over an infinite field of characteristic $\neq2$ there is a short exact sequence $0\to\mathbf{S}_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0$, with an epimorphism $\KM_4/3\to\mathbf{S}_4/3$ that becomes an isomorphism after two contractions.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect.
+    lean: {status: none}
+    added: '2026-12-24'
+  - id: mexc_g2_pi2_weight_1
+    atlas: motivic_exceptional
+    title: '$\pi_{3,1}(G_2)$'
+    target: {n: 2}
+    source: {a: 3, b: 1}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{S}_4)_{-1}/3', plain: "S_4^(-1)/3"}
+    statement: >-
+      The quotient $\mathbf{K}^{\mathrm{ind}}_3$ of $\pi_2(G_2)$ vanishes after one contraction, so $\pi_{3,1}(G_2)\cong(\mathbf{S}_4)_{-1}/3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    lean: {status: none}
+    added: '2026-12-24'
+  - id: mexc_g2_pi2_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{6,4}(G_2)=\mathbb{Z}/3$'
+    target: {n: 2}
+    source: {a: 6, b: 4}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/3', plain: "Z/3"}
+    statement: >-
+      The contraction of weight $4$ of $\pi_2(G_2)$ is $\KM_0/3=\mathbb{Z}/3$. Over $\mathbb{C}$ complex realization maps it isomorphically onto $\pi_6(G_2)=\mathbb{Z}/3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.9 (v1, p. 29)', note: 'π_(2,2) and π_(3,4) of the classifying space in their indices'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Theorem 3.4.9 states the group over a separably closed field; over the other fields it follows from Theorem 3.4.6 by contraction, our step.
+    lean: {status: none}
+    added: '2026-12-24'
 notes:
   - id: degree_winding_number_orientation
     kind: interpretation

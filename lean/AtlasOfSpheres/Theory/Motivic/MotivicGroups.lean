@@ -1,30 +1,24 @@
-import AtlasOfSpheres.Theory.Motivic.MotivicHomotopySet
-import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import AtlasOfSpheres.Theory.KTheory.AsokFaselSheaves
 import TauCeti.Algebra.Algebra.AutomorphismGroup
 import TauCeti.Algebra.Octonion.BaseChange
 
 /-!
-# The split groups `SLₙ`, `Sp₂ₙ` and `G₂` as motivic spaces
+# The split groups as motivic spaces: `G₂`, and `Sp₂ = SL₂`
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three. A draft of 2026-12-23 for the
-motivic groups (`research/motivic-groups.md`); no statement of the atlas uses it yet.
+TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlases of the split groups
+(SPEC §13.54, `Interface/MotivicGroups.lean`).
 
 An affine group scheme `G` over `ℤ` is a functor from commutative rings to groups, and the
 morphisms of any scheme `U` to `G` are `G(Γ(U, 𝒪_U))`, because `G` is affine. So the pointed
-motivic space of `G` over a base `S` is written down from the functor alone, for every `S`:
-`U ↦ G(Γ(U, 𝒪_U))` on the smooth `S`-schemes of finite type, constant in the simplicial
-direction, pointed at `1` (`groupSpace S G`). Its restriction along `S' ⟶ S` is the same formula,
-so "split form over `ℤ`, base-changed to `S`" is built in.
+motivic space of `G` over a base `S` is written down from the functor alone, for every `S`
+(`grpSpace S G`, `AsokFaselSheaves.lean`, where `slFunctor` and `spFunctor` are too). Its
+restriction along `S' ⟶ S` is the same formula, so "split form over `ℤ`, base-changed to `S`" is
+built in.
 
-* `slFunctor n`: `R ↦ SLₙ(R)`.
-* `spFunctor n`: `R ↦ Sp₂ₙ(R)`, the matrices of size `2n` that preserve the standard alternating
-  form. The atlas indexes it by the matrix size `2n`.
 * `g2Functor`: `R ↦ Aut(𝕆_R)`, the automorphisms of the split octonions over `R` (TauCeti's Zorn
   vector matrices). A homomorphism `R ⟶ A` acts by extension of scalars
   (`octonionAutMap`, characterized by `octonionAutMap_map`).
-* `groupPiGrp S G n w`, `groupPiAb S G n w`: the sheaves `π_{n+1+w, w}` of the space of `G`.
 * `spTwoIso`: **`Sp₂ = SL₂`**, as functors, hence as motivic spaces (`spTwoSpaceIso`).
 
 ## What is not proved
@@ -38,7 +32,7 @@ so "split form over `ℤ`, base-changed to `S`" is built in.
 
 ## Generality
 
-`groupSpace` takes any functor from commutative rings to groups. The next instances are the simply
+`grpSpace` takes any functor from commutative rings to groups. The next instances are the simply
 connected Chevalley groups of all types (`TauCeti.DynkinType.chevalleyGroup`), which would give
 `F₄`, `E₆`, `E₇` and `E₈` at once; their files are not among those the atlas builds today.
 
@@ -57,56 +51,18 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### The space of a group-valued functor on rings -/
-
 /-- A group, pointed at `1`. -/
 def grpToPointed : GrpCat.{u} ⥤ Pointed.{u} where
   obj G := ⟨G, 1⟩
   map f := ⟨f, map_one f.hom⟩
 
-variable (S : Scheme.{u})
-
-/-- The global functions `U ↦ Γ(U, 𝒪_U)` on the smooth `S`-schemes of finite type. -/
-def functionsFt : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmFtSite.toSm S ⋙ MorphismProperty.Over.forget _ _ _ ⋙ Over.forget S).op ⋙ Scheme.Γ
-
-/-- The presheaf of groups `U ↦ G(Γ(U, 𝒪_U))` of a group-valued functor `G` on rings. -/
-def groupPresheaf (G : CommRingCat.{u} ⥤ GrpCat.{u}) : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :=
-  functionsFt S ⋙ G
-
-/-- **The pointed motivic space over `S` of a group-valued functor `G` on rings**: the presheaf
-`U ↦ G(Γ(U, 𝒪_U))`, simplicially constant and pointed at `1`; functorial in `G`. -/
-def groupSpace : (CommRingCat.{u} ⥤ GrpCat.{u}) ⥤ MotSpaceFtOn S :=
-  (Functor.whiskeringLeft _ _ _).obj (functionsFt S) ⋙
-    (Functor.whiskeringRight _ _ _).obj (grpToPointed ⋙ discretePointedSSet)
-
-/-- The homotopy sheaf of groups `π_{n+1+w, w}` of the space of `G`. -/
-abbrev groupPiGrp (G : CommRingCat.{u} ⥤ GrpCat.{u}) (n w : ℕ) :
-    Sheaf (smNisnevichTopology S) AddGrpCat.{u} :=
-  motivicPiGrp ((groupSpace S).obj G) n w
-
-/-- The homotopy sheaf of abelian groups `π_{n+1+w, w}` of the space of `G`. -/
-abbrev groupPiAb (G : CommRingCat.{u} ⥤ GrpCat.{u}) (n w : ℕ) : AbSheafOn S :=
-  motivicPiAb ((groupSpace S).obj G) n w
-
 /-! ### The special linear and the symplectic groups -/
 
-/-- The special linear group `R ↦ SLₙ(R)`. -/
-def slFunctor (n : ℕ) : CommRingCat.{u} ⥤ GrpCat.{u} where
-  obj R := GrpCat.of (Matrix.SpecialLinearGroup (Fin n) R)
-  map f := GrpCat.ofHom (Matrix.SpecialLinearGroup.map f.hom)
+variable (S : Scheme.{u})
 
-/-- A ring homomorphism maps symplectic matrices to symplectic matrices. -/
-def symplecticMap (n : ℕ) {R A : Type u} [CommRing R] [CommRing A] (f : R →+* A) :
-    Matrix.symplecticGroup (Fin n) R →* Matrix.symplecticGroup (Fin n) A where
-  toFun M := ⟨M.1.map f, SymplecticGroup.map_mem M.2 f⟩
-  map_one' := Subtype.ext (Matrix.map_one f (map_zero f) (map_one f))
-  map_mul' _ _ := Subtype.ext Matrix.map_mul
-
-/-- The symplectic group `R ↦ Sp₂ₙ(R)`, of matrices of size `2n`. -/
-def spFunctor (n : ℕ) : CommRingCat.{u} ⥤ GrpCat.{u} where
-  obj R := GrpCat.of (Matrix.symplecticGroup (Fin n) R)
-  map f := GrpCat.ofHom (symplecticMap n f.hom)
+/-- Isomorphic group-valued functors on rings have isomorphic pointed motivic spaces. -/
+def grpSpaceIso {G H : CommRingCat.{u} ⥤ GrpCat.{u}} (e : G ≅ H) : grpSpace S G ≅ grpSpace S H :=
+  (ringSpace S).mapIso (Functor.isoWhiskerRight e grpToPointed)
 
 /-- The matrices of size two, with rows and columns in `Fin 1 ⊕ Fin 1` or in `Fin 2`. -/
 def matrixTwoEquiv (R : Type u) [CommRing R] :
@@ -148,12 +104,12 @@ def spTwoEquiv (R : Type u) [CommRing R] :
   map_mul' M N := Subtype.ext (map_mul (matrixTwoEquiv R) M.1 N.1)
 
 /-- **`Sp₂ = SL₂`**, naturally in the ring. -/
-def spTwoIso : spFunctor.{u} 1 ≅ slFunctor.{u} 2 :=
+def spTwoIso : spFunctor.{u} (Fin 1) ≅ slFunctor.{u} (Fin 2) :=
   NatIso.ofComponents (fun R ↦ (spTwoEquiv R).toGrpIso) fun _ ↦ rfl
 
 /-- `Sp₂ = SL₂` as pointed motivic spaces over every base. -/
-def spTwoSpaceIso : (groupSpace S).obj (spFunctor 1) ≅ (groupSpace S).obj (slFunctor 2) :=
-  (groupSpace S).mapIso spTwoIso
+def spTwoSpaceIso : grpSpace S (spFunctor (Fin 1)) ≅ grpSpace S (slFunctor (Fin 2)) :=
+  grpSpaceIso S spTwoIso
 
 /-! ### The split group of type `G₂` -/
 

@@ -12,6 +12,9 @@ const sp = (n, i, plain) => ["classical_sp", { n }, { i }, "integral", plain];
 const ex = (n, i, plain) => ["exceptional", { n }, { i }, "integral", plain];
 const mu = (p, q, a, b, base, plain) => ["motivic_unstable", { p, q }, { a, b }, base, plain];
 const ms = (base, plain) => ["motivic_stable", {}, { s: 0, w: 0 }, base, plain];
+const sl = (n, a, b, base, plain) => ["motivic_sl", { n }, { a, b }, base, plain];
+const ssp = (n, a, b, base, plain) => ["motivic_sp", { n }, { a, b }, base, plain];
+const sex = (n, a, b, base, plain) => ["motivic_exceptional", { n }, { a, b }, base, plain];
 const C2 = ["c2_stable", {}, { s: 0, w: 0 }, "C2", "Z + pi^s_0"];
 const DEGREE = ["c2_unstable", { p: 4, q: 2 }, { a: 4, b: 2 }, "C2", "(Z)^2"];
 
@@ -221,6 +224,60 @@ export const EXAMPLES = {
     text: "$\\pi_3(\\operatorname{SO}(9))=\\mathbb{Z}\\to\\pi_3(F_4)=\\mathbb{Z}$ is an isomorphism.",
     cells: [so(9, 3, "Z"), ex(4, 3, "Z")],
     by: ["spin9_f4_iso"],
+  },
+  complex_msl: {
+    text:
+      "Over $\\mathbb{C}$ the map $\\pi_{6,4}(\\operatorname{SL}_3)=\\mathbb{Z}/6\\to\\pi_6(\\operatorname{SU}(3))=\\mathbb{Z}/6$ is an " +
+      "isomorphism.",
+    cells: [sl(3, 6, 4, "C", "Z/6"), su(3, 6, "Z/6")],
+    by: ["complex_msl_iso"],
+  },
+  complex_msp: {
+    text:
+      "Over $\\mathbb{C}$ the map $\\pi_{10,6}(\\operatorname{Sp}_4)=\\mathbb{Z}/120\\to\\pi_{10}(\\operatorname{Sp}(2))=\\mathbb{Z}/120$ is " +
+      "an isomorphism.",
+    cells: [ssp(4, 10, 6, "C", "Z/120"), sp(2, 10, "Z/120")],
+    by: ["complex_msp_iso"],
+  },
+  complex_mexc: {
+    text: "Over $\\mathbb{C}$ the map $\\pi_{6,4}(G_2)=\\mathbb{Z}/3\\to\\pi_6(G_2)=\\mathbb{Z}/3$ is an isomorphism.",
+    cells: [sex(2, 6, 4, "C", "Z/3"), ex(2, 6, "Z/3")],
+    by: ["complex_mexc_g2_iso"],
+  },
+  eval_msl: {
+    text:
+      "A matrix of determinant $1$ and size $2$ is its first column and one free parameter, so " +
+      "$\\operatorname{SL}_2\\to\\mathbb{A}^2\\smallsetminus0$ is an equivalence. Over $\\mathbb{C}$ both have $\\pi_{6,4}=\\mathbb{Z}/12$.",
+    cells: [sl(2, 6, 4, "C", "Z/12"), mu(3, 2, 6, 4, "C", "Z/12")],
+    by: ["eval_msl_2_iso"],
+  },
+  eval_msp: {
+    text:
+      "$\\operatorname{Sp}_2=\\operatorname{SL}_2$, so the map is an equivalence for matrices of size $2$. Over $\\mathbb{C}$ both sides " +
+      "have $\\pi_{6,4}=\\mathbb{Z}/12$.",
+    cells: [ssp(2, 6, 4, "C", "Z/12"), mu(3, 2, 6, 4, "C", "Z/12")],
+    by: ["eval_msp_2_iso"],
+  },
+  eval_mexc: {
+    text:
+      "$\\pi_{6,4}(G_2)=\\mathbb{Z}/3\\to\\pi_{6,4}(S^{6,3})=0$ over $\\mathbb{C}$: the elements of order $3$ come from " +
+      "$\\pi_{6,4}(\\operatorname{SL}_3)=\\mathbb{Z}/6$.",
+    cells: [sex(2, 6, 4, "C", "Z/3"), mu(6, 3, 6, 4, "C", "0"), sl(3, 6, 4, "C", "Z/6")],
+    by: ["mexc_g2_pi2_weight_4"],
+  },
+  stab_msl: {
+    text:
+      "$\\pi_{6,4}(\\operatorname{SL}_3)=\\mathbb{Z}/6\\to\\pi_{6,4}(\\operatorname{SL})=0$ over $\\mathbb{C}$: at the edge of the stable " +
+      "range the map is onto and need not be one-to-one.",
+    cells: [sl(3, 6, 4, "C", "Z/6"), sl("inf", 6, 4, "C", "0")],
+    by: ["stab_msl_edge"],
+  },
+  stab_msp: {
+    text:
+      "$\\pi_{3,2}(\\operatorname{Sp}_2)=\\mathbb{Z}\\to\\pi_{3,2}(\\operatorname{Sp})=\\mathbb{Z}$ over $\\mathbb{C}$ is an isomorphism: the " +
+      "stable range of the symplectic groups starts at once.",
+    cells: [ssp(2, 3, 2, "C", "Z"), ssp("inf", 3, 2, "C", "Z")],
+    by: ["stab_msp_iso"],
   },
 };
 

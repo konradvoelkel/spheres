@@ -44,6 +44,9 @@ export const atlasWords = (aid) =>
     .replace(/, /g, " ")
     .replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
 
+/** What a paged atlas has a page for: a sphere, or a group. */
+export const pageWord = (aid) => (isGroupAtlas(aid) ? "group" : "sphere");
+
 /** "classical stable homotopy groups of spheres"; "homotopy groups of the special unitary groups". */
 export const homotopyGroups = (aid, n = 2) => {
   const groups = `homotopy group${n === 1 ? "" : "s"}`;

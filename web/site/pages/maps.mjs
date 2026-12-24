@@ -30,6 +30,9 @@ const GROUPS = [
       "c2_unstable_realization",
       "c2_stable_realization",
       "etale_unstable",
+      "complex_msl",
+      "complex_msp",
+      "complex_mexc",
     ],
   ],
   [
@@ -210,7 +213,11 @@ for (const [groupId, group, , ids] of GROUPS)
       m.from === m.to
         ? `${label}: ${atlasWords(m.from)}`
         : `${label}: ${atlasWords(m.from)} to ${atlasWords(m.to)}`;
-    const between = m.from === m.to ? `for the ${from}` : `from the ${from} to the ${homotopyGroups(m.to)}`;
+    const to =
+      isGroupAtlas(m.from) && isGroupAtlas(m.to)
+        ? `those of the ${atlasWords(m.to)}`
+        : `the ${homotopyGroups(m.to)}`;
+    const between = m.from === m.to ? `for the ${from}` : `from the ${from} to ${to}`;
     const description = `${label}, ${between}: an example, what is known.`;
     page(path, {
       title,

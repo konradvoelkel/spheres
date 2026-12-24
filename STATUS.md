@@ -11,33 +11,33 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 <!-- status-numbers:begin -->
 | What | Count |
 |---|---|
-| Atlases | 12: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional |
-| Entries | 104 (proved 79, open_unknown 25) |
-| Families | 164 |
+| Atlases | 15: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, motivic_sl, motivic_sp, motivic_exceptional |
+| Entries | 107 (proved 82, open_unknown 25) |
+| Families | 187 |
 | Tables | 81, with 3926 values |
-| Rules | 36 |
-| Maps | 30 |
-| Map rules | 62 |
-| References | 274 (4 not yet seen) |
+| Rules | 44 |
+| Maps | 38 |
+| Map rules | 71 |
+| References | 277 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 66 (interpretation 30, beyond 18, numerology 18) |
 | Problems | 22 (proved 9, open 6, partly 6, refuted 1) |
 | Errata | 80 (resolved 78, open 2) |
 | Efforts | 119 (formalization 97, tool 22; 46 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 3668 generated; 34 items without a statement (localized 16, symbol 11, map 3, bound 2, qualifier 2); 590 open values, counted as open |
+| Lean statements | 3688 generated; 57 items without a statement (symbol 20, localized 16, map 10, exceptional 6, bound 2, qualifier 2, index 1); 590 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 103 | 1 |
-| Families | 162 | 2 |
+| Entries | 106 | 1 |
+| Families | 185 | 2 |
 | Tables | 80 | 1 |
-| Rules | 36 | 0 |
-| Map rules | 61 | 1 |
+| Rules | 44 | 0 |
+| Map rules | 70 | 1 |
 | Exact sequences | 7 | 0 |
-| Maps | 30 | 0 |
+| Maps | 38 | 0 |
 | Notes | 60 | 6 |
 | Problems | 22 | 0 |
 | Errata | 80 | 0 |

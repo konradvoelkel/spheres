@@ -19,8 +19,9 @@ export const familyOf = (aid) =>
       : aid === "exceptional"
         ? "classical"
         : aid.split("_")[0];
-/** The atlases of Lie groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), and the exceptional ones (§13.37). */
-export const isGroupAtlas = (aid) => /^(classical_(su|so|sp)|exceptional)$/.test(aid);
+/** The atlases of groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), the exceptional ones (§13.37), and the
+ *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54). */
+export const isGroupAtlas = (aid) => /^((classical_(su|so|sp)|exceptional)|motivic_(sl|sp|exceptional))$/.test(aid);
 export const kindOf = (aid) =>
   isGroupAtlas(aid)
     ? "group"
@@ -42,6 +43,7 @@ export function signBars(aid, color = (t) => `var(--t-${t})`) {
   const bars = BARS[familyOf(aid)] || [];
   const kind = kindOf(aid);
   const y0 = (H - bars.length * BAR - (bars.length - 1) * GAP) / 2;
+  const R = bars.length > 1 ? 3 : 4; // the rings of several bars must not touch
   return bars
     .map((t, i) => {
       const y = y0 + i * (BAR + GAP);
@@ -55,7 +57,8 @@ export function signBars(aid, color = (t) => `var(--t-${t})`) {
               ? [4, 12, 20]
                   .map(
                     (x) =>
-                      `<path d="M${x - 4},${y + 2}a4,4 0 1 0 8,0a4,4 0 1 0 -8,0zm2,0a2,2 0 1 1 4,0a2,2 0 1 1 -4,0z"/>`,
+                      `<path d="M${x - R},${y + 2}a${R},${R} 0 1 0 ${2 * R},0a${R},${R} 0 1 0 ${-2 * R},0z` +
+                      `m${R / 2},0a${R / 2},${R / 2} 0 1 1 ${R},0a${R / 2},${R / 2} 0 1 1 ${-R},0z"/>`,
                   )
                   .join("")
               : kind === "eta"
