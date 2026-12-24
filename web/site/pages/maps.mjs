@@ -10,7 +10,7 @@ import { afterParen, PROP_LABEL, statusBadge, verifBadge } from "../badges.mjs";
 import { citeList, uncheckedNote } from "../sources.mjs";
 import { contribLinks } from "../contribute.mjs";
 import { foldAll, foldRow, page, subnav } from "../frame.mjs";
-import { CONCEPT_MAP } from "../concept-map.mjs";
+import { CONCEPT_MAP, FLOOR_MAP } from "../concept-map.mjs";
 import { exampleHtml } from "../map-examples.mjs";
 import { isGroupAtlas } from "../../lib/signs.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -66,6 +66,7 @@ const MAPS_SUB = subnav("Sections of this page", [
   [
     "Page",
     [
+      ["#floors", "Floor by floor", ""],
       ["#examples", "The maps by example", ""],
       ["#carried", "Copied values", ""],
       ["#maps", "Maps", `${plural(V.maps.length, "map")}, ${plural(B.map_rules.length, "rule")}`],
@@ -83,6 +84,12 @@ const ROWS = [
   ["$\\eta$, the Hopf map", "$\\eta$, order $2$", "$-2$"],
   ["$\\rho$, the unit $-1$", "$0$", "$\\pm1$"],
 ];
+const floorsSection = () =>
+  '<h2 id="floors">Floor by floor</h2><p>Each homotopy theory has a floor, and the same kind of space stands in the same place ' +
+  "on each of them. A map from one theory to another goes straight down; on a floor, a group goes to the spheres it acts on, " +
+  "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points.</p>" +
+  "<p>Three places on the C₂ floor are empty. The complex points of a split group, with complex conjugation, belong there, " +
+  `but we have no atlas of them yet.</p>${FLOOR_MAP}`;
 const examplesSection = () =>
   '<h2 id="examples">The maps by example</h2>' +
   `<p>${inline(
@@ -190,7 +197,7 @@ page("/maps/", {
   body:
     '<h1>Maps between atlases</h1><p class="lede">A map takes a homotopy group in one theory to a group in another. ' +
     "Each map has a page that says what it does, with an example, and where it is known to be an isomorphism, onto or " +
-    `one-to-one.</p>${CONCEPT_MAP}${examplesSection()}${carriedSection()}` +
+    `one-to-one.</p>${CONCEPT_MAP}${floorsSection()}${examplesSection()}${carriedSection()}` +
     '<h2 id="maps">Maps</h2><p id="map-rules">A rule says what is known about a map on a region of cells.</p>' +
     GROUPS.map(
       ([id, title, text, ids]) =>

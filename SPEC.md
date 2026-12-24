@@ -3083,6 +3083,15 @@ truth prevents divergence and mistakes."
   No real realization: over $\mathbb{R}$ the points are the split real form, and we know no comparison theorem.
 - **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement yet. The atlases have no goal on `/progress/`.
 
+### 13.55 Two pictures of the atlases (2026-12-24)
+
+Konrad, 2026-12-24: with seven atlases of groups the one map of the atlases had become a tangle. `web/site/concept-map.mjs` draws two pictures instead.
+
+- **The overview** (`/`, `/maps/`, `assets/atlas-map.svg`). The theories across, as on the board of the console; the groups, the spheres and the stable spheres down. The atlases of groups are two boxes, split and compact, so a map they share is one arrow. Its label links the page of the map, or, where it stands for several, their section of `/maps/`. The maps between compact groups (inclusions, spin coverings) are left out; `/maps/` lists them.
+- **The floors** (`/maps/` only, `assets/atlas-floors.svg`). A plane for each theory, the same kind of space in the same place on each: a map between theories goes straight down. On the $C_2$ floor the three places of the split groups are marked "no atlas yet".
+- **The selector.** The groups stand in two rows, a split group above its compact form; $\operatorname{SO}(n)$ has no motivic atlas. On a phone the rows are columns.
+- A new atlas needs a place in both pictures; without one the build stops.
+
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

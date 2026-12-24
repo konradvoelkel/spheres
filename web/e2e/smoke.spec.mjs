@@ -1781,7 +1781,15 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   const svg = await request.get("/assets/atlas-map.svg");
   expect(svg.ok()).toBe(true);
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+  // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
+  for (const picture of ["figure.concept-map", "figure.floor-map"])
+    await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(15);
+  await expect(page.locator("figure.floor-map svg")).toContainText("no atlas yet");
+  for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+    if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);
+  expect((await request.get("/assets/atlas-floors.svg")).ok()).toBe(true);
   await page.goto("/");
+  await expect(page.locator("figure.floor-map")).toHaveCount(0);
   await expect(page.locator("figure.concept-map")).toHaveCount(1);
   // /open/: a table of the problems not settled; the settled ones on /open/solved/, their old anchors kept (Konrad, 2026-12-23)
   await page.goto("/open/");
