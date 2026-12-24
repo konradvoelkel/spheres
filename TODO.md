@@ -323,7 +323,7 @@ Needs Konrad:
   104, 105 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of at most 4 minutes; the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/dissent/`, publishing `oddnov`.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments there and rule F (§5) need a reader, and rule F a source over $\mathbb{C}$ for $2\theta_4=0$.
-- [ ] Later (Konrad, 2026-12-24): a general engine for several spectra, `research/several-spectra-plan.md`; first read arXiv 2412.10876. When to begin is in its §2.
+- [ ] A general engine for several spectra, `research/several-spectra-plan.md`: stages 1 and 2 of its §4 (begun 2026-12-24); then Konrad decides about the later ones.
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (problem `c2_fixed_points_split_diagonal`, rule `fixed_points_split_2w`): a second reader for what the

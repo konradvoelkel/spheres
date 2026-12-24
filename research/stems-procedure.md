@@ -68,7 +68,7 @@ memory: Baues, Nassau, Chua). The miscellaneous extensions (Table 24, 25 rows): 
 **LWX** have made four of these into two theorems about a map $f$ and a cofibre sequence, in which "no crossing" is a condition on finite data: the Generalized Leibniz Rule (Theorem 6.1: from $d_r(x)=x_\infty$,
 $f(x)=y$ in filtration $m$ and $f(x_\infty)=y_\infty$ in filtration $l$ follows $d_{r+l-m}(y)=y_\infty$, if the extensions and the differential have no crossing) and the Generalized Mahowald Trick (Theorem 6.12, the same for the
 three maps of a triangle). Example 6.8 shows that the rule is false without the condition. Their machine applies such rules to many spectra and maps at once and writes its proofs out. Near stem 126 it excludes 101 of 105 possible
-targets; the last ones are done by hand with the two theorems (§7 there). The companion paper on the machine, arXiv 2412.10876, was not at hand and has not been read for this note.
+targets; the last ones are done by hand with the two theorems (§7 there). The companion paper on the machine, arXiv 2412.10876, was read later (`several-spectra-plan.md` §7).
 
 **Our own work beyond 90** used the same kinds: the stems 91, 92, 93, 97, 109 and 110 come from the data of LWX, the number of cyclic summands from the cofibre of 2 (exactness, kind 11 with 2 instead of τ), one group from tmf
 (5), one $d_5$ from $C\tau$ (1). Reading the group off order and number of summands is a rule; it is not written as a program.
