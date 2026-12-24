@@ -14,6 +14,9 @@ const mu = (p, q, a, b, base, plain) => ["motivic_unstable", { p, q }, { a, b },
 const ms = (base, plain) => ["motivic_stable", {}, { s: 0, w: 0 }, base, plain];
 const sl = (n, a, b, base, plain) => ["motivic_sl", { n }, { a, b }, base, plain];
 const ssp = (n, a, b, base, plain) => ["motivic_sp", { n }, { a, b }, base, plain];
+const spin = (n, a, b, base, plain) => ["motivic_spin", { n }, { a, b }, base, plain];
+// π^{C₂}_{i+bσ} of a group with its involution
+const c2g = (atlas, n, i, b, plain) => [atlas, { n }, { a: i + b, b }, "C2", plain];
 const sex = (n, a, b, base, plain) => ["motivic_exceptional", { n }, { a, b }, base, plain];
 const C2 = ["c2_stable", {}, { s: 0, w: 0 }, "C2", "Z + pi^s_0"];
 const DEGREE = ["c2_unstable", { p: 4, q: 2 }, { a: 4, b: 2 }, "C2", "(Z)^2"];
@@ -107,8 +110,7 @@ export const EXAMPLES = {
     by: ["c2_equivariant_degree"],
   },
   underlying_c2_stable: {
-    text:
-      "On $\\pi^{C_2}_{0,0}=A(C_2)$ the map counts all points of a $C_2$-set: a single point goes to $1$, a free orbit to $2$.",
+    text: "On $\\pi^{C_2}_{0,0}=A(C_2)$ the map counts all points of a $C_2$-set: a single point goes to $1$, a free orbit to $2$.",
     cells: [C2, cs(0, "Z")],
     by: ["c2_equivariant_degree"],
   },
@@ -215,8 +217,7 @@ export const EXAMPLES = {
     by: ["g2_fibration"],
   },
   g2_in_spin7: {
-    text:
-      "$\\pi_3(G_2)=\\mathbb{Z}\\to\\pi_3(\\operatorname{SO}(7))=\\mathbb{Z}$ is an isomorphism, since $\\pi_4(S^7)=\\pi_3(S^7)=0$.",
+    text: "$\\pi_3(G_2)=\\mathbb{Z}\\to\\pi_3(\\operatorname{SO}(7))=\\mathbb{Z}$ is an isomorphism, since $\\pi_4(S^7)=\\pi_3(S^7)=0$.",
     cells: [ex(2, 3, "Z"), so(7, 3, "Z")],
     by: ["spin7_g2_fibration"],
   },
@@ -243,6 +244,129 @@ export const EXAMPLES = {
     text: "Over $\\mathbb{C}$ the map $\\pi_{6,4}(G_2)=\\mathbb{Z}/3\\to\\pi_6(G_2)=\\mathbb{Z}/3$ is an isomorphism.",
     cells: [sex(2, 6, 4, "C", "Z/3"), ex(2, 6, "Z/3")],
     by: ["complex_mexc_g2_iso"],
+  },
+  complex_mspin: {
+    text:
+      "Over $\\mathbb{C}$ the group $\\pi_{7,4}(\\operatorname{Spin}_{10})$ is $\\mathrm{GW}(\\mathbb{C})=\\mathbb{Z}$, and " +
+      "$\\pi_7(\\operatorname{SO}(10))$ is $\\mathbb{Z}$ too. We have no source for the map between them.",
+    cells: [spin(10, 7, 4, "C", "Z"), so(10, 7, "Z")],
+    by: ["mspin_stable_weight_gw"],
+  },
+  stab_mspin: {
+    text:
+      "$\\pi_{3,2}(\\operatorname{Spin}_6)=\\mathbb{Z}\\to\\pi_{3,2}(\\operatorname{Spin})=\\mathbb{Z}$ over $\\mathbb{C}$ is an " +
+      "isomorphism.",
+    cells: [spin(6, 3, 2, "C", "Z"), spin("inf", 3, 2, "C", "Z")],
+    by: ["stab_mspin_iso"],
+  },
+  eval_mspin: {
+    text:
+      "$\\operatorname{Spin}_8\\to S^{7,4}$ has a section, multiplication by octonions of norm $1$. So " +
+      "$\\pi_{7,4}(S^{7,4})=\\mathbb{Z}$ over $\\mathbb{C}$ is a summand of $\\pi_{7,4}(\\operatorname{Spin}_8)$.",
+    cells: [mu(7, 4, 7, 4, "C", "Z")],
+    by: ["mspin_8_splitting"],
+  },
+  msl_in_mspin: {
+    text: "$\\operatorname{SL}_2=\\operatorname{Spin}_3$: over $\\mathbb{C}$ both have $\\pi_{6,4}=\\mathbb{Z}/12$.",
+    cells: [sl(2, 6, 4, "C", "Z/12"), spin(3, 6, 4, "C", "Z/12")],
+    by: ["msl_in_mspin_iso"],
+  },
+  msp_in_mspin: {
+    text: "$\\operatorname{Sp}_4=\\operatorname{Spin}_5$: over $\\mathbb{C}$ both have $\\pi_{10,6}=\\mathbb{Z}/120$.",
+    cells: [ssp(4, 10, 6, "C", "Z/120"), spin(5, 10, 6, "C", "Z/120")],
+    by: ["msp_in_mspin_iso"],
+  },
+  mg2_in_mspin: {
+    text:
+      "$\\pi_{3,2}(G_2)=\\mathbb{Z}\\to\\pi_{3,2}(\\operatorname{Spin}_7)=\\mathbb{Z}$ over $\\mathbb{C}$ is an isomorphism, since " +
+      "$S^{7,4}=\\operatorname{Spin}_7/G_2$ is $2$-connected.",
+    cells: [sex(2, 3, 2, "C", "Z"), spin(7, 3, 2, "C", "Z")],
+    by: ["mg2_in_mspin_iso"],
+  },
+  c2_msl: {
+    text: "$\\operatorname{SL}_4$ over $\\mathbb{R}$ goes to $\\operatorname{SU}(4)$ with complex conjugation, where $\\pi^{C_2}_{1+2\\sigma}=\\mathbb{Z}$.",
+    cells: [c2g("c2_su", 4, 1, 2, "Z")],
+    by: ["c2su_stable_z"],
+  },
+  c2_mspin: {
+    text: "$\\operatorname{Spin}_7$ over $\\mathbb{R}$ goes to $\\operatorname{Spin}(7)$ with an involution, where $\\pi^{C_2}_{1+\\sigma}=\\mathbb{Z}/2$.",
+    cells: [c2g("c2_spin", 7, 1, 1, "Z/2")],
+    by: ["c2spin_pi1"],
+  },
+  c2_msp: {
+    text: "$\\operatorname{Sp}_4$ over $\\mathbb{R}$ goes to $\\operatorname{Sp}(2)$ with an involution, where $\\pi^{C_2}_{1+\\sigma}=\\mathbb{Z}$.",
+    cells: [c2g("c2_sp", 2, 1, 1, "Z")],
+    by: ["c2sp_pi1"],
+  },
+  c2_mexc: {
+    text: "The split $G_2$ over $\\mathbb{R}$ goes to the compact $G_2$ with an involution, where $\\pi^{C_2}_{1+\\sigma}=\\mathbb{Z}/2$.",
+    cells: [c2g("c2_exceptional", 2, 1, 1, "Z/2")],
+    by: ["c2exc_pi1"],
+  },
+  underlying_c2su: {
+    text: "The groups $\\pi^{C_2}_{1+2\\sigma}(\\operatorname{SU}(4))$ and $\\pi_3(\\operatorname{SU}(4))$ are both $\\mathbb{Z}$. We have no source for the map between them.",
+    cells: [c2g("c2_su", 4, 1, 2, "Z"), su(4, 3, "Z")],
+    by: ["c2su_stable_z"],
+  },
+  underlying_c2spin: {
+    text: "$\\pi^{C_2}_{7}(\\operatorname{Spin})=\\mathbb{Z}\\oplus\\mathbb{Z}$ comes from the fixed points $\\operatorname{SO}\\times\\operatorname{SO}$; without the action, $\\pi_7(\\operatorname{SO})=\\mathbb{Z}$.",
+    cells: [c2g("c2_spin", "inf", 7, 0, "(Z)^2"), so("inf", 7, "Z")],
+    by: ["c2spin_stable_weight_0"],
+  },
+  underlying_c2sp: {
+    text: "$\\pi^{C_2}_5(\\operatorname{Sp}(3))=\\mathbb{Z}$ comes from the fixed points $\\operatorname{U}(3)$; without the action, $\\pi_5(\\operatorname{Sp}(3))=\\mathbb{Z}/2$.",
+    cells: [c2g("c2_sp", 3, 5, 0, "Z"), sp(3, 5, "Z/2")],
+    by: ["c2sp_fixed_iso"],
+  },
+  underlying_c2exc: {
+    text: "$\\pi^{C_2}_3(G_2)=\\mathbb{Z}\\oplus\\mathbb{Z}$ comes from the fixed points $\\operatorname{SO}(4)$; without the action, $\\pi_3(G_2)=\\mathbb{Z}$.",
+    cells: [c2g("c2_exceptional", 2, 3, 0, "(Z)^2"), ex(2, 3, "Z")],
+    by: ["c2exc_g2_weight_0"],
+  },
+  fixed_points_c2su: {
+    text: "$\\pi^{C_2}_3(\\operatorname{SU}(5))=\\pi_3(\\operatorname{SO}(5))=\\mathbb{Z}$: in weight $0$ only the fixed points count.",
+    cells: [c2g("c2_su", 5, 3, 0, "Z"), so(5, 3, "Z")],
+    by: ["c2su_fixed_iso"],
+  },
+  fixed_points_c2sp: {
+    text: "$\\pi^{C_2}_4(\\operatorname{Sp}(2))=\\pi_4(\\operatorname{SU}(2))=\\mathbb{Z}/2$, since the fixed points of $\\operatorname{Sp}(2)$ are $\\operatorname{U}(2)$.",
+    cells: [c2g("c2_sp", 2, 4, 0, "Z/2")],
+    by: ["c2sp_fixed_iso"],
+  },
+  stab_c2su: {
+    text: "$\\pi^{C_2}_{1+2\\sigma}(\\operatorname{SU}(3))=\\mathbb{Z}\\to\\pi^{C_2}_{1+2\\sigma}(\\operatorname{SU})=\\mathbb{Z}$ is an isomorphism.",
+    cells: [c2g("c2_su", 3, 1, 2, "Z"), c2g("c2_su", "inf", 1, 2, "Z")],
+    by: ["stab_c2su_iso"],
+  },
+  stab_c2spin: {
+    text: "$\\pi^{C_2}_{1+\\sigma}(\\operatorname{Spin}(7))=\\mathbb{Z}/2$ is already the group of the stable $\\operatorname{Spin}$.",
+    cells: [c2g("c2_spin", 7, 1, 1, "Z/2"), c2g("c2_spin", "inf", 1, 1, "Z/2")],
+    by: ["stab_c2spin_iso"],
+  },
+  stab_c2sp: {
+    text: "$\\pi^{C_2}_3(\\operatorname{Sp}(2))=\\mathbb{Z}\\to\\pi^{C_2}_3(\\operatorname{Sp})=\\mathbb{Z}$ is an isomorphism.",
+    cells: [c2g("c2_sp", 2, 3, 0, "Z"), c2g("c2_sp", "inf", 3, 0, "Z")],
+    by: ["stab_c2sp_iso"],
+  },
+  eval_c2su: {
+    text: "$\\operatorname{SU}(2)$ with conjugation is $S^{1+2\\sigma}$, so $\\pi^{C_2}_{1+\\sigma}(S^{1+2\\sigma})=\\pi_1(\\operatorname{SO}(2))=\\mathbb{Z}$.",
+    cells: [c2g("c2_su", 2, 1, 1, "Z")],
+    by: ["eval_c2su_iso"],
+  },
+  eval_c2sp: {
+    text: "$\\operatorname{Sp}(1)$ with its involution is $S^{1+2\\sigma}$, with $\\pi^{C_2}_{1+\\sigma}=\\mathbb{Z}$.",
+    cells: [c2g("c2_sp", 1, 1, 1, "Z")],
+    by: ["eval_c2sp_iso"],
+  },
+  c2su_in_c2spin: {
+    text: "$\\operatorname{SU}(4)=\\operatorname{Spin}(6)$ with their involutions: both have $\\pi^{C_2}_{2+3\\sigma}=\\mathbb{Z}$.",
+    cells: [c2g("c2_su", 4, 2, 3, "Z"), c2g("c2_spin", 6, 2, 3, "Z")],
+    by: ["c2su_in_c2spin_iso"],
+  },
+  c2sp_in_c2spin: {
+    text: "$\\operatorname{Sp}(2)=\\operatorname{Spin}(5)$ with their involutions: both have $\\pi^{C_2}_4=\\mathbb{Z}/2$.",
+    cells: [c2g("c2_sp", 2, 4, 0, "Z/2"), c2g("c2_spin", 5, 4, 0, "Z/2")],
+    by: ["c2sp_in_c2spin_iso"],
   },
   eval_msl: {
     text:

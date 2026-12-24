@@ -31,8 +31,13 @@ const GROUPS = [
       "c2_stable_realization",
       "etale_unstable",
       "complex_msl",
+      "complex_mspin",
       "complex_msp",
       "complex_mexc",
+      "c2_msl",
+      "c2_mspin",
+      "c2_msp",
+      "c2_mexc",
     ],
   ],
   [
@@ -45,7 +50,18 @@ const GROUPS = [
     "fixed-points",
     "Forgetting the action and taking fixed points",
     "The two ways from $C_2$-equivariant to classical homotopy theory.",
-    ["underlying_c2_unstable", "underlying_c2_stable", "fixed_points_c2_unstable", "fixed_points_c2_stable"],
+    [
+      "underlying_c2_unstable",
+      "underlying_c2_stable",
+      "fixed_points_c2_unstable",
+      "fixed_points_c2_stable",
+      "underlying_c2su",
+      "underlying_c2spin",
+      "underlying_c2sp",
+      "underlying_c2exc",
+      "fixed_points_c2su",
+      "fixed_points_c2sp",
+    ],
   ],
   [
     "localization",
@@ -88,8 +104,8 @@ const floorsSection = () =>
   '<h2 id="floors">Floor by floor</h2><p>Each homotopy theory has a floor, and the same kind of space stands in the same place ' +
   "on each of them. A map from one theory to another goes straight down; on a floor, a group goes to the spheres it acts on, " +
   "and these to the stable spheres. From the C₂ floor two maps go down: forget the action, or take the fixed points.</p>" +
-  "<p>Three places on the C₂ floor are empty. The complex points of a split group, with complex conjugation, belong there, " +
-  `but we have no atlas of them yet.</p>${FLOOR_MAP}`;
+  "<p>Under a split group stands its group of complex points with complex conjugation, a compact group with an involution, and " +
+  `under that the compact group alone.</p>${FLOOR_MAP}`;
 const examplesSection = () =>
   '<h2 id="examples">The maps by example</h2>' +
   `<p>${inline(
@@ -225,7 +241,8 @@ for (const [groupId, group, , ids] of GROUPS)
         ? `those of the ${atlasWords(m.to)}`
         : `the ${homotopyGroups(m.to)}`;
     const between = m.from === m.to ? `for the ${from}` : `from the ${from} to ${to}`;
-    const description = `${label}, ${between}: an example, what is known.`;
+    const whole = `${label}, ${between}: an example, what is known.`;
+    const description = whole.length <= 160 ? whole : `${label}, ${between}.`; // two long names
     page(path, {
       title,
       description,

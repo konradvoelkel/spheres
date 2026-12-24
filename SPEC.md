@@ -405,7 +405,7 @@ $n=4,8$).
   atlas: classical_unstable
   kind: direct_sum
   where: (n == 4 or n == 8) and i >= 1
-  summands:                                       # two or more cells; each index an integer or an
+  summands:                                       # one or more cells (two until 2026-12-24, §13.57); each index an integer or an
     - {target: {n: n - 1}, source: {i: i - 1}}    #   expression in the coordinates of the summed cell
     - {target: {n: 2*n - 1}, source: {i: i}}
   base: {id: integral}
@@ -1646,7 +1646,8 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 | `classical_su`, `classical_so`, `classical_sp` (2026-12-17, §13.34) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral | Bott; Mimura–Toda; Kervaire; Mimura |
 | `exceptional` (2026-12-17, §13.37) | $\pi_i(G_2)$, $\pi_i(F_4)$ | rank $n$ of the group, degree $i$ | integral | Mimura; Miyauchi–Mukai–Ohara; Yang et al. |
-| `motivic_sl`, `motivic_sp`, `motivic_exceptional` (2026-12-24, §13.54) | $\pi_{a,b}(\operatorname{SL}_n)$, $\pi_{a,b}(\operatorname{Sp}_n)$, $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | field / scheme, as `motivic_unstable` | Asok–Fasel; Morel–Sawant; Asok–Hoyois–Wendt |
+| `motivic_sl`, `motivic_sp`, `motivic_spin`, `motivic_exceptional` (2026-12-24, §13.54, §13.56) | $\pi_{a,b}(\operatorname{SL}_n)$, $\pi_{a,b}(\operatorname{Sp}_n)$, $\pi_{a,b}(\operatorname{Spin}_n)$, $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | field / scheme, as `motivic_unstable` | Asok–Fasel; Morel–Sawant; Asok–Hoyois–Wendt |
+| `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional` (2026-12-24, §13.57) | $\pi^{C_2}_{i+b\sigma}(G)$ for the compact groups with the involution of the split form | size or rank $n$ of the compact group, $(a,b)$ as for spheres | $C_2$ | Atiyah; Greenlees; Gritschacher–Hausmann; Morel–Sawant |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -1904,7 +1905,10 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   The same holds for a family against an entry or table cell: E062 (zero against nonzero) and W063 only when the
   localizations agree; otherwise the integral side is localized first (W068 if they then differ), and an open
   integral family (`?`, nonzero) says nothing about a localized $0$ (the case of an open integral family known to contain
-  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the
+  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). Since 2026-12-24 a family is also compared
+  with the zeros of vanishing rules (E061) and of other families (E062), one finding for each pair, where its value is
+  certainly not $0$: a concrete summand, or an integral sheaf $\KMW_n$, $\GW$, $\W$, $\KM_n$. A group that is only
+  named, as $K^{(1)}_2\otimes\mathbb{Q}$, may be $0$. The cross-atlas checks (W065) and the
   exponent rules (E069) localize the same way; the map-rule checks E085 and W086 use integral values only.
 - **Which completion** (2026-12-04, from the literature lanes; the theorem not yet read for the atlas): the
   $H\mathbb{F}_2$-nilpotent completion that the motivic Adams spectral sequence converges to is the 2-completion
@@ -3085,12 +3089,32 @@ truth prevents divergence and mistakes."
 
 ### 13.55 Two pictures of the atlases (2026-12-24)
 
-Konrad, 2026-12-24: with seven atlases of groups the one map of the atlases had become a tangle. `web/site/concept-map.mjs` draws two pictures instead.
+Konrad, 2026-12-24: with seven atlases of groups (eight since §13.56) the one map of the atlases had become a tangle. `web/site/concept-map.mjs` draws two pictures instead.
 
 - **The overview** (`/`, `/maps/`, `assets/atlas-map.svg`). The theories across, as on the board of the console; the groups, the spheres and the stable spheres down. The atlases of groups are two boxes, split and compact, so a map they share is one arrow. Its label links the page of the map, or, where it stands for several, their section of `/maps/`. The maps between compact groups (inclusions, spin coverings) are left out; `/maps/` lists them.
-- **The floors** (`/maps/` only, `assets/atlas-floors.svg`). A plane for each theory, the same kind of space in the same place on each: a map between theories goes straight down. On the $C_2$ floor the three places of the split groups are marked "no atlas yet".
-- **The selector.** The groups stand in two rows, a split group above its compact form; $\operatorname{SO}(n)$ has no motivic atlas. On a phone the rows are columns.
+- **The floors** (`/maps/` only, `assets/atlas-floors.svg`). A plane for each theory, the same kind of space in the same place on each: a map between theories goes straight down. On the $C_2$ floor the places of the split groups are marked "no atlas yet".
+- **The selector.** The groups stand in two rows, a split group above its compact form. On a phone the rows are columns.
 - A new atlas needs a place in both pictures; without one the build stops.
+- Since §13.57 the overview has a third box, the groups with an involution, and the $C_2$ floor and the selector a row of them.
+
+### 13.56 The split spin groups (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
+
+- **`motivic_spin`**: $\pi_{a,b}(\operatorname{Spin}_n)$, $n\geq3$ the rank of the split quadratic form, with the row $n=\infty$; otherwise as in §13.54. It stands above $\operatorname{SO}(n)$. The simply connected group and not $\operatorname{SO}_n$, because
+  $\operatorname{SO}_n$ is not $\mathbb{A}^1$-connected; from degree $2$ on the two have the same homotopy sheaves.
+- **Small $n$ has no values of its own**: $\operatorname{Spin}_3=\operatorname{SL}_2$, $\operatorname{Spin}_5=\operatorname{Sp}_4$ and $\operatorname{Spin}_6=\operatorname{SL}_4$ take theirs along map rules of the kind `inclusion`; $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ have
+  direct-sum rules.
+- **The stable range is ours in one step.** The source states it for $\operatorname{SO}(n)$; the covering carries it over from degree $2$ on, and the contractions are applied to it (§13.43).
+- **Maps.** `complex_betti` to `classical_so` (through the covering), `evaluation` $\operatorname{Spin}_n\to Q_{n-1}$ for $n\geq4$, `stabilization`, `inclusion` of $G_2$ in $\operatorname{Spin}_7$. No statement in Lean yet: the group has no motivic space there.
+
+### 13.57 The groups with an involution (Konrad, 2026-12-24: "Split Spin groups first, then the C₂ groups")
+
+- **Four atlases on the $C_2$ floor**, `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional`: $\pi^{C_2}_{i+b\sigma}(G)$ for the compact group $G$ with the involution of the split form, which is complex conjugation on the complex points. $n$ counts as for the compact groups. Other
+  real forms are other involutions on the same group; they have no atlas (`research/motivic-groups.md` §9).
+- **Weight 0 is the homotopy of the fixed points**, a maximal compact subgroup $K$ of the real points. For $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ this is a map rule of the kind `fixed_points`; where $K$ is a product or another group, a direct-sum rule. For
+  this a direct-sum rule may have one summand, and over $C_2$ the summands from classical atlases are read over their own base (`Atlas.direct_sum`).
+- **Weight $b\geq1$.** The stable range of $\operatorname{SU}(n)$ is $\pi_{i-b+1}(\mathrm{KO})$, from Atiyah's K-theory with Reality. For the other groups there are only the degrees $0$ and $1$ in small weights and what the exceptional isomorphisms give.
+- **Our own steps** (§13.43): no source was found that states these groups. The entries name what was read and what we conclude.
+- **Maps.** `c2_betti` from the split groups, `underlying` to the compact ones, `fixed_points`, `evaluation` to `c2_unstable`, `stabilization`, and `inclusion` for the exceptional isomorphisms. No statement in Lean yet.
 
 ## 14. Contributions and moderation (implemented 2026-12-04, live since 2026-12-06; votes until 2026-12-23)
 

@@ -259,10 +259,8 @@ over finite fields until after v1.0.
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 
 Display (correctness first):
-- [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field: the rule `mvw_rational_weight_minus_one_vanishing` gives $0$
-  in weight −1 (67 stable, 156 unstable cells), but the family `dfjk_rational_stems_fields` still prints the unevaluated
-  symbol beside it. Code: evaluations for group symbols with two indices (`KadamsQ`, like the sheaves' `evaluations`), or a
-  rule that a $0$ of the same localization replaces an unevaluated value. Over Spec ℤ not done.
+- [ ] Over Spec ℤ the family `dfjk_rational_stems_spec_z` prints the unevaluated $K^{(1)}_j\otimes\mathbb{Q}$ in weight −1; over fields the
+  cells show $0$. A $0$ over Spec ℤ needs a source of its own (weight 1 motivic cohomology of $\mathbb{Z}$).
 
 Finding one's way:
 - [ ] A figure on the home page (the Hopf fibration, or the stem-k diagonal of the grid).
@@ -311,8 +309,8 @@ Needs Konrad:
   $\pi_{15}(E_6:3)$, entered as $\mathbb{Z}_3$ (erratum `kachi_mimura_1999_e6_degrees_11_15`; no finite summand, by the atlas's own argument from $E_6\simeq_{(3)}F_4\times B_2(9,17)$); $\pi_{26}(E_7:3)$ is "9 or 3" in the paper.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
-- [ ] The motivic groups (G7), what stays open after the three atlases of SPEC §13.54: $\operatorname{SO}(n)$ and the split quadrics; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
-  the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; the forms of the groups and a $C_2$ atlas of groups (`research/motivic-groups.md` §9, for Konrad to decide).
+- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: the split quadrics; the first unstable sheaves of $\operatorname{Spin}_n$ (Wendt 1810.04228, Proposition A.3, not read); in Lean, $\operatorname{Spin}_n$, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
+  the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; a table of the real forms (`research/motivic-groups.md` §9, for Konrad to decide). On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; Lean.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
   $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).

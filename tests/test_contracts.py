@@ -383,9 +383,13 @@ def test_transform_lands_in_the_target_kind(
             return
         # between the groups of matrices: every map but the stable J starts at a finite size, the stable J at n = ∞
         stable = ts[0].get("n") == INFTY
-        if (
-            map_kind == "complex_betti"
-        ):  # the stable split group goes to the stable compact one
+        # one theory to another: the stable group goes to the stable group
+        if map_kind in (
+            "complex_betti",
+            "c2_betti",
+            "underlying",
+            "fixed_points",
+        ):
             stable = False
         assert (out is not None) == (
             stable == (map_kind == "stable_j_homomorphism")

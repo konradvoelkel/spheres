@@ -21,19 +21,29 @@ export const ATLAS_BUTTON = {
   exceptional: ["G₂ to E₈", "exceptional"],
   motivic_sl: ["SLₙ", "motivic"],
   motivic_sp: ["Spₙ", "motivic"],
+  motivic_spin: ["Spinₙ", "motivic"],
   motivic_exceptional: ["G₂ to E₈", "motivic"],
+  c2_su: ["SU(n)", "C₂"],
+  c2_spin: ["Spin(n)", "C₂"],
+  c2_sp: ["Sp(n)", "C₂"],
+  c2_exceptional: ["G₂ to E₈", "C₂"],
 };
 
-// The groups in two rows: a split group stands above its compact form; SO(n) has no motivic atlas. [column, row]; on a
-// phone the two are exchanged, as on the board. A group atlas without a place here follows after them.
+// The groups in three rows, one for each theory: split, with an involution, compact; Spin stands above SO(n). [column, row]; on a
+// phone rows and columns are exchanged, as on the board. A group atlas without a place here follows after them.
 const GROUP_PLACE = {
   motivic_sl: [1, 1],
+  motivic_spin: [2, 1],
   motivic_sp: [3, 1],
   motivic_exceptional: [4, 1],
-  classical_su: [1, 2],
-  classical_so: [2, 2],
-  classical_sp: [3, 2],
-  exceptional: [4, 2],
+  c2_su: [1, 2],
+  c2_spin: [2, 2],
+  c2_sp: [3, 2],
+  c2_exceptional: [4, 2],
+  classical_su: [1, 3],
+  classical_so: [2, 3],
+  classical_sp: [3, 3],
+  exceptional: [4, 3],
 };
 
 const BASE_BUTTON = {
@@ -111,7 +121,7 @@ export function consoleBar(a) {
     `<div class="lc-row lc-atlases lc-groups"><span class="lc-cap" title="Lie groups">Groups</span>` +
     `<div class="lc-pairs" role="group" aria-label="Lie groups">` +
     `${ATLAS_ORDER.filter(isGroupAtlas)
-      .map((id, i) => [id, GROUP_PLACE[id] ?? [i + 1, 3]])
+      .map((id, i) => [id, GROUP_PLACE[id] ?? [i + 1, 4]])
       .sort(([, [c1, r1]], [, [c2, r2]]) => r1 - r2 || c1 - c2)
       .map(([id, [col, row]]) => button(id, `--col:${col};--row:${row}`))
       .join("")}</div></div>\n` +

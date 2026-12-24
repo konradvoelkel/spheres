@@ -58,6 +58,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> Findings:
     yield from _nonzero_against_zero(A, explicit, families, vanishing)
     yield from _orders(A, explicit, families, vanishing)
     yield from _without_cells(A, families, vanishing)
+    yield from _families_against_zeros(A, families, vanishing)
     by_cell = _by_cell(c for cs in families.values() for c in cs)
     for value in explicit:
         yield from _against_vanishing(A, value)
@@ -349,6 +350,17 @@ def _without_cells(A: Atlas, families: ById, vanishing: ById) -> Findings:
         )
 
 
+def _zero_speaks_of(
+    zero: dict[str, Any] | None, value: dict[str, Any] | None
+) -> bool:
+    """Whether a rule's 0, localized as `zero`, says that a value localized as `value` is 0."""
+    if zero:
+        # a localized group may vanish where the integral one does not
+        return same_localization(zero, value)
+    # 0 is not assumed to complete at η to 0 (SPEC §13.29)
+    return not (value or {}).get("eta")
+
+
 def _against_vanishing(A: Atlas, value: Value) -> Findings:
     """E061: a nonzero value where a vanishing rule says 0."""
     c, P, it = value
@@ -359,11 +371,8 @@ def _against_vanishing(A: Atlas, value: Value) -> Findings:
     for r in A.rules.values():
         if r.get("kind") != "vanishing" or r["atlas"] != c.atlas:
             continue
-        loc = A.localization(r)
-        if loc and not same_localization(loc, c.localization):
-            continue  # a localized group may vanish where the integral one does not
-        if (c.localization or {}).get("eta") and not loc:
-            continue  # 0 is not assumed to complete at η to 0 (SPEC §13.29)
+        if not _zero_speaks_of(A.localization(r), c.localization):
+            continue
         if it["base"]["id"] in A.applicable_bases(
             r["base"], r["atlas"]
         ) and compile_expr(r["where"], k.vanishing_names)(coords):
@@ -371,6 +380,66 @@ def _against_vanishing(A: Atlas, value: Value) -> Findings:
                 "E061",
                 f"nonzero value where rule {r['id']!r} says 0",
                 (*P, "value"),
+            )
+
+
+def _certainly_nonzero(A: Atlas, c: Candidate) -> bool:
+    """A value that cannot be 0: one with a summand Z, Z/n, Z_p or Q, or an integral sheaf K^MW_n, GW, W or K^M_n
+    (n >= 0). Another named group may be 0 (K^(1)_2 of a field, rationally), and a rule that says so agrees with the
+    name; over one field K^M_n and K^MW_n may be 0 too, and rationally W."""
+    if c.zero:
+        return False
+    if not c.localization and (
+        c.sheaf in ("GW", "W")
+        or (c.level == "sheaf" and c.sheaf == "KMW")
+        or (c.level == "sheaf" and c.sheaf == "KM" and (c.n or 0) >= 0)
+    ):
+        return True
+    if c.term is None:
+        return False
+    try:
+        nf = T.normalize(c.term, A.voc)
+    except T.TermError:
+        return False
+    return bool(nf.rank or nf.torsion or nf.padic or nf.qrank)
+
+
+def _families_against_zeros(
+    A: Atlas, families: ById, vanishing: ById
+) -> Findings:
+    """E061, E062 for families: a nonzero value on a cell where a vanishing rule (E061), or another family at the same
+    level (E062), says 0, on a shared base. One finding for each such pair, with its first cell. An open value (`?`)
+    contradicts nothing (E094 has those bounded nonzero), and neither does a group that is only named
+    (`_certainly_nonzero`)."""
+    order = list(A.families)
+    zeros: defaultdict[tuple[Any, ...], list[Candidate]] = defaultdict(list)
+    for cs in [*vanishing.values(), *families.values()]:
+        for z in cs:
+            if z.zero:
+                zeros[z.atlas, z.key].append(z)
+    for fid, cs in families.items():
+        clashes: defaultdict[tuple[str, str], list[Candidate]] = defaultdict(
+            list
+        )
+        for c in cs:
+            if c.status == "open_unknown" or not _certainly_nonzero(A, c):
+                continue
+            for z in zeros[c.atlas, c.key]:
+                if z.origin == "family" and z.level != c.level:
+                    continue
+                if set(z.bases) & set(c.bases) and _zero_speaks_of(
+                    z.localization, c.localization
+                ):
+                    clashes[z.origin, z.origin_id].append(c)
+        for (origin, other), at in clashes.items():
+            cell = ", ".join(
+                f"{k}={v}" for k, v in {**at[0].target, **at[0].source}.items()
+            )
+            yield Finding(
+                "E062" if origin == "family" else "E061",
+                f"family {fid!r} says {at[0].plain!r} where {other!r} says 0, at {cell} "
+                f"({len(at)} cell(s) in the window)",
+                ("families", order.index(fid), "value"),
             )
 
 

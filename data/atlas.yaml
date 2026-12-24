@@ -107,6 +107,42 @@ atlases:
       rank.
     bases: [integral, two_primary, three_primary, p_geq_5, p_geq_11]
     display: {n_min: 2, n_max: 8, i_min: 1, i_max: 81}
+  - id: c2_su
+    label: $C_2$-equivariant special unitary groups
+    kind: c2_su
+    path: c2-su
+    description: >-
+      $C_2$-equivariant homotopy groups $\pi^{C_2}_{i+b\sigma}(\operatorname{SU}(n))$ of the special unitary groups with complex conjugation, the complex points of $\operatorname{SL}_n$. The fixed points are $\operatorname{SO}(n)$. The page $n=\infty$ is the stable group.
+    bases: [C2]
+    display: {n_min: 2, n_max: 8, i_min: 0, i_max: 11, b_min: 0, b_max: 9}
+    default_target: {n: 4}
+  - id: c2_spin
+    label: $C_2$-equivariant spin groups
+    kind: c2_spin
+    path: c2-spin
+    description: >-
+      $C_2$-equivariant homotopy groups $\pi^{C_2}_{i+b\sigma}(\operatorname{Spin}(n))$. The involution is that of the split form: complex conjugation on the complex points. The fixed points are $\operatorname{SO}(p)\times\operatorname{SO}(q)$ with $p+q=n$ and $p-q\leq1$, up to a covering. The page $n=\infty$ is the stable group.
+    bases: [C2]
+    display: {n_min: 3, n_max: 12, i_min: 0, i_max: 11, b_min: 0, b_max: 4}
+    default_target: {n: 7}
+  - id: c2_sp
+    label: $C_2$-equivariant symplectic groups
+    kind: c2_sp
+    path: c2-sp
+    description: >-
+      $C_2$-equivariant homotopy groups $\pi^{C_2}_{i+b\sigma}(\operatorname{Sp}(n))$. The involution is that of the split form: complex conjugation on the complex points. The fixed points are $\operatorname{U}(n)$. The page $n=\infty$ is the stable group.
+    bases: [C2]
+    display: {n_min: 1, n_max: 6, i_min: 0, i_max: 11, b_min: 0, b_max: 4}
+    default_target: {n: 2}
+  - id: c2_exceptional
+    label: $C_2$-equivariant exceptional groups
+    kind: c2_exceptional
+    path: c2-exceptional
+    description: >-
+      $C_2$-equivariant homotopy groups $\pi^{C_2}_{i+b\sigma}(G)$ of the compact groups $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$. The involution is that of the split form: complex conjugation on the complex points. The fixed points are $\operatorname{SO}(4)$, $\operatorname{Sp}(3)\times\operatorname{SU}(2)$, $\operatorname{Sp}(4)$, $\operatorname{SU}(8)$ and $\operatorname{Spin}(16)$, up to finite coverings.
+    bases: [C2]
+    display: {n_min: 2, n_max: 8, i_min: 0, i_max: 15, b_min: 0, b_max: 4}
+    default_target: {n: 2}
   - id: motivic_sl
     label: Split special linear groups
     kind: motivic_sl
@@ -129,6 +165,17 @@ atlases:
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
     display: {n_min: 2, n_max: 6, i_min: 0, i_max: 7, b_min: 0, b_max: 8}
     default_target: {n: 4}
+  - id: motivic_spin
+    label: Split spin groups
+    kind: motivic_spin
+    path: motivic-spin
+    description: >-
+      $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(\operatorname{Spin}_n)$ of the spin groups of the split quadratic form of rank $n\geq3$, defined
+      over $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. For $a-b\geq2$ they are
+      those of the split $\operatorname{SO}_n$. The page $n=\infty$ is the stable group.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    display: {n_min: 3, n_max: 12, i_min: 0, i_max: 7, b_min: 0, b_max: 9}
+    default_target: {n: 7}
   - id: motivic_exceptional
     label: Split exceptional groups
     kind: motivic_exceptional
@@ -1616,6 +1663,259 @@ vocabularies:
       description: >-
         $\operatorname{Sp}_{2n}\to\operatorname{Sp}_{2n}/\operatorname{Sp}_{2n-2}\simeq\mathbb{A}^{2n}\smallsetminus0=S^{4n-1,2n}$.
       citations: [{ref: AsokFasel2014Duke, locator: 'Proposition 2.2 (v5, p. 6)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: complex_mspin
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_spin
+      to: classical_so
+      requires_property: complex_embedding
+      to_base: integral
+      description: >-
+        $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_a(\operatorname{Spin}_n(\mathbb{C}))=\pi_a(\operatorname{Spin}(n))$, followed by the covering $\operatorname{Spin}(n)\to\operatorname{SO}(n)$, an isomorphism on $\pi_a$ for $a\geq2$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Remark 5.24 (v1, pp. 18–19)', note: 'compared with the classical groups SO(3), SO(4), SO(5)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_mspin
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: motivic_spin
+      to: motivic_spin
+      requires_property: null
+      to_base: same
+      description: >-
+        $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$, induced by the inclusion into $\operatorname{Spin}=\bigcup_n\operatorname{Spin}_n$, the page $n=\infty$.
+      citations: [{ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_mspin
+      label: Quotient by $\operatorname{Spin}_{n-1}$
+      kind: evaluation
+      from: motivic_spin
+      to: motivic_unstable
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{Spin}_n\to\operatorname{Spin}_n/\operatorname{Spin}_{n-1}\cong Q_{n-1}$ for $n\geq4$: the image of a vector of the quadric. $Q_{2m-1}\simeq S^{2m-1,m}$ and $Q_{2m}\simeq S^{2m,m}$.
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.1.3 (v1, p. 19)', note: 'the fibre sequence of Q_n, B Spin_n and B Spin_(n+1)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: msl_in_mspin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: motivic_sl
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{SL}_2\cong\operatorname{Spin}_3$ and $\operatorname{SL}_4\cong\operatorname{Spin}_6$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: msp_in_mspin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: motivic_sp
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $\operatorname{Sp}_4\cong\operatorname{Spin}_5$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Proposition 4.2 (v1, p. 8)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: mg2_in_mspin
+      label: Inclusion
+      kind: inclusion
+      from: motivic_exceptional
+      to: motivic_spin
+      requires_property: field
+      to_base: same
+      description: >-
+        $G_2\to\operatorname{Spin}_7$, the stabilizer of a vector of $Q_7\cong\operatorname{Spin}_7/G_2$.
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2_msl
+      label: $C_2$-realization
+      kind: c2_betti
+      from: motivic_sl
+      to: c2_su
+      requires_property: real_embedding
+      to_base: C2
+      description: >-
+        $\operatorname{SL}_n\mapsto\operatorname{SU}(n)$. The complex points with complex conjugation.
+      citations: [{ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2_mspin
+      label: $C_2$-realization
+      kind: c2_betti
+      from: motivic_spin
+      to: c2_spin
+      requires_property: real_embedding
+      to_base: C2
+      description: >-
+        $\operatorname{Spin}_n\mapsto\operatorname{Spin}(n)$. The complex points with complex conjugation.
+      citations: [{ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2_msp
+      label: $C_2$-realization
+      kind: c2_betti
+      from: motivic_sp
+      to: c2_sp
+      requires_property: real_embedding
+      to_base: C2
+      description: >-
+        $\operatorname{Sp}_{2n}\mapsto\operatorname{Sp}(n)$. The complex points with complex conjugation.
+      citations: [{ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2_mexc
+      label: $C_2$-realization
+      kind: c2_betti
+      from: motivic_exceptional
+      to: c2_exceptional
+      requires_property: real_embedding
+      to_base: C2
+      description: >-
+        A split group goes to its compact form. The complex points with complex conjugation.
+      citations: [{ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: underlying_c2su
+      label: Underlying
+      kind: underlying
+      from: c2_su
+      to: classical_su
+      requires_property: null
+      to_base: integral
+      description: >-
+        Forgetting the action; $\pi^{C_2}_{i+b\sigma}(G)\to\pi_{i+b}(G)$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: underlying_c2spin
+      label: Underlying
+      kind: underlying
+      from: c2_spin
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: >-
+        Forgetting the action; $\pi^{C_2}_{i+b\sigma}(G)\to\pi_{i+b}(G)$. Followed by the covering $\operatorname{Spin}(n)\to\operatorname{SO}(n)$, an isomorphism from degree $2$ on.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: underlying_c2sp
+      label: Underlying
+      kind: underlying
+      from: c2_sp
+      to: classical_sp
+      requires_property: null
+      to_base: integral
+      description: >-
+        Forgetting the action; $\pi^{C_2}_{i+b\sigma}(G)\to\pi_{i+b}(G)$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: underlying_c2exc
+      label: Underlying
+      kind: underlying
+      from: c2_exceptional
+      to: exceptional
+      requires_property: null
+      to_base: integral
+      description: >-
+        Forgetting the action; $\pi^{C_2}_{i+b\sigma}(G)\to\pi_{i+b}(G)$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: fixed_points_c2su
+      label: Fixed points
+      kind: fixed_points
+      from: c2_su
+      to: classical_so
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\operatorname{SU}(n)^{C_2}=\operatorname{SO}(n)$; $\pi^{C_2}_{i+b\sigma}\to\pi_i$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}, {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: fixed_points_c2sp
+      label: Fixed points
+      kind: fixed_points
+      from: c2_sp
+      to: classical_su
+      requires_property: null
+      to_base: integral
+      description: >-
+        $\operatorname{Sp}(n)^{C_2}=\operatorname{U}(n)$; $\pi^{C_2}_{i+b\sigma}\to\pi_i(\operatorname{U}(n))$, which is $\pi_i(\operatorname{SU}(n))$ for $i\geq2$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}, {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_c2su
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: c2_su
+      to: c2_su
+      requires_property: null
+      to_base: same
+      description: >-
+        Induced by the inclusion of $\operatorname{SU}(n)$ into $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$, the page $n=\infty$.
+      citations: [{ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_c2spin
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: c2_spin
+      to: c2_spin
+      requires_property: null
+      to_base: same
+      description: >-
+        Induced by the inclusion of $\operatorname{Spin}(n)$ into $\operatorname{Spin}=\bigcup_n\operatorname{Spin}(n)$, the page $n=\infty$.
+      citations: [{ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: stab_c2sp
+      label: Inclusion into the stable group
+      kind: stabilization
+      from: c2_sp
+      to: c2_sp
+      requires_property: null
+      to_base: same
+      description: >-
+        Induced by the inclusion of $\operatorname{Sp}(n)$ into $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$, the page $n=\infty$.
+      citations: [{ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_c2su
+      label: First column
+      kind: evaluation
+      from: c2_su
+      to: c2_unstable
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{SU}(n)\to S^{(n-1)+n\sigma}$, the unit sphere of $\mathbb{C}^n$ with conjugation.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: eval_c2sp
+      label: First column
+      kind: evaluation
+      from: c2_sp
+      to: c2_unstable
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{Sp}(n)\to S^{(2n-1)+2n\sigma}$, from the split $\operatorname{Sp}_{2n}\to\mathbb{A}^{2n}\smallsetminus0$.
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2su_in_c2spin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: c2_su
+      to: c2_spin
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{SU}(2)\cong\operatorname{Spin}(3)$ and $\operatorname{SU}(4)\cong\operatorname{Spin}(6)$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
+    - id: c2sp_in_c2spin
+      label: Exceptional isomorphism
+      kind: inclusion
+      from: c2_sp
+      to: c2_spin
+      requires_property: null
+      to_base: same
+      description: >-
+        $\operatorname{Sp}(1)\cong\operatorname{Spin}(3)$ and $\operatorname{Sp}(2)\cong\operatorname{Spin}(5)$.
+      citations: [{ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.2 (v1, p. 8)'}]
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
     - id: eval_mexc
       label: Quotient by $\operatorname{SL}_3$
@@ -5634,6 +5934,41 @@ references:
     read: >-
       Read in the preprint of 18 October 2014 (12 pp.), pp. 1, 3–5, 7–8 and 10; page numbers and numbering are
       those of that preprint. The published version was not compared.
+  - id: Wendt2017SpinTorsors
+    type: preprint
+    authors: [Matthias Wendt]
+    title: On stably trivial spin torsors over low-dimensional schemes
+    year: 2017
+    arxiv: '1704.07768'
+    read: 'Read as arXiv v1: §4, and in §5 the statements on homotopy sheaves.'
+  - id: Wendt2018WittCancellation
+    type: preprint
+    authors: [Matthias Wendt]
+    title: On motivic obstructions to Witt cancellation for quadratic forms over schemes
+    year: 2018
+    arxiv: '1810.04228'
+    read: 'Read as arXiv v1: Propositions 2.9, 4.1 and 4.5, Remark 2.10, and Appendix A up to Remark A.2.'
+  - id: Keurentjes2003
+    type: preprint
+    authors: [Arjan Keurentjes]
+    title: The group theory of oxidation
+    year: 2003
+    arxiv: hep-th/0210178
+    read: 'Read as arXiv v3: Appendix C.1, the table of the maximal compact subgroups of the split forms.'
+  - id: Greenlees2017Four
+    type: preprint
+    authors: [J. P. C. Greenlees]
+    title: Four approaches to cohomology theories with reality
+    year: 2017
+    arxiv: '1705.09365'
+    read: 'Read as arXiv v3: §3, to Lemma 3.4 and the text after it.'
+  - id: GritschacherHausmann2018
+    type: preprint
+    authors: [Simon Gritschacher, Markus Hausmann]
+    title: Commuting matrices and Atiyah's Real K-theory
+    year: 2018
+    arxiv: '1807.06864'
+    read: 'Read as arXiv v2: §1, Remark 2.5 and §3.3.'
   - id: WendtWittich2026
     type: preprint
     authors: [Matthias Wendt, Thor Wittich]
@@ -6694,7 +7029,7 @@ rules:
     status: proved
     statement: >-
       **Rationalized.** Over a perfect field $k$, $\pi_{s,-1}(\mathbb{1}_k)\otimes\mathbb{Q}=0$ for every $s\geq0$. By
-      Déglise–Fasel–Khan–Jin (the family `dfjk_rational_stems_fields`, $m=s+1$) the group is the Adams weight 1 piece
+      Déglise–Fasel–Khan–Jin (the formula of the family `dfjk_rational_stems_fields`, here with $w=-1$, $m=s+1$) the group is the Adams weight 1 piece
       $K^{(1)}_{s+2}(k)\otimes\mathbb{Q}$, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(1))$; and in weight 1,
       $\mathbb{Z}(1)\simeq\mathcal{O}^*[-1]$, so $H^{p,1}(k,\mathbb{Z})$ is $k^\times$ for $p=1$, $\operatorname{Pic}(k)=0$ for
       $p=2$, and $0$ otherwise. In weights $w\leq-2$ the same groups are $H^{-s}(k,\mathbb{Q}(-w))$, whose vanishing for
@@ -7058,6 +7393,427 @@ rules:
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
     added: '2026-12-24'
+  - id: mspin_connected
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ is $\mathbb{A}^1$-connected'
+    kind: vanishing
+    where: a == b
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      The split group is semisimple and simply connected, so it is $\mathbb{A}^1$-connected: $\pi_0$ is trivial, and so are its contractions. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 5 (v3, p. 4)', note: 'a split semisimple group is A¹-connected if and only if it is simply connected'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Lemma 5.2.10 (v3, p. 53)', note: 'the stable group'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. That a contraction of the trivial sheaf is trivial is clear.
+    added: '2026-12-24'
+  - id: mspin_pi1_vanishing
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_n$, $n\geq6$, vanishes in weights above $2$'
+    kind: vanishing
+    where: n >= 6 and a == b + 1 and b >= 3
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{1+b,b}(\operatorname{Spin}_n)=(\KM_2)_{-b}=0$ for $n\geq6$ and $b\geq3$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mspin_pi2_vanishing
+    atlas: motivic_spin
+    title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$, vanishes in positive weight'
+    kind: vanishing
+    where: n >= 7 and a - b == 2 and b >= 1
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      All contractions of $\pi_2(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ are $0$, for $n\geq7$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: mspin_4_splitting
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_4$ is $\operatorname{SL}_2\times\operatorname{SL}_2$'
+    kind: direct_sum
+    where: n == 4
+    summands: [{atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}, {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}]
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_4\cong\operatorname{SL}_2\times\operatorname{SL}_2$, and $\operatorname{SL}_2\simeq S^{3,2}$, so $\pi_{a,b}(\operatorname{Spin}_4)\cong\pi_{a,b}(S^{3,2})\oplus\pi_{a,b}(S^{3,2})$.
+    techniques: []
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source of the splitting works in characteristic $\neq2$; that $\operatorname{SL}_2\times\operatorname{SL}_2$ acts on the matrices of size $2$ with the determinant as invariant form holds over every field.
+    added: '2026-12-24'
+  - id: mspin_8_splitting
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_8$ is $\operatorname{Spin}_7\times S^{7,4}$'
+    kind: direct_sum
+    where: n == 8
+    summands: [{target: {n: 7}, source: {a: a, b: b}}, {atlas: motivic_unstable, target: {p: 7, q: 4}, source: {a: a, b: b}}]
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      Multiplication by octonions of norm $1$ is a section of $\operatorname{Spin}_8\to\operatorname{Spin}_8/\operatorname{Spin}_7\cong Q_7\simeq S^{7,4}$. So $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ as schemes, and $\pi_{a,b}(\operatorname{Spin}_8)\cong\pi_{a,b}(\operatorname{Spin}_7)\oplus\pi_{a,b}(S^{7,4})$.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 2.3.8 and its proof (v1, pp. 16–17)', note: 'the torsor Spin₈ → Spin₈/Spin₇ is trivial'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: c2spin_3_4_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(3)$ and $\operatorname{Spin}(4)$ with involution: weight $0$'
+    kind: vanishing
+    where: n <= 4 and b == 0 and a >= 2
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(n)$ are for $n=3$ a circle and for $n=4$ a torus, up to finite coverings, so $\pi_i$ vanishes for $i\geq2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_7_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(7)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 7 and b == 0 and a >= 2
+    summands: [{atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(7)$ are $\operatorname{SO}(4)\times\operatorname{SO}(3)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(7))$ is three groups $\pi_i(S^3)$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_8_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(8)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 8 and b == 0 and a >= 2
+    summands: [{atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(8)$ are $\operatorname{SO}(4)\times\operatorname{SO}(4)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(8))$ is four groups $\pi_i(S^3)$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_9_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(9)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 9 and b == 0 and a >= 2
+    summands: [{atlas: classical_sp, target: {n: 2}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(9)$ are $\operatorname{SO}(5)\times\operatorname{SO}(4)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(9))$ is $\pi_i(\operatorname{Sp}(2))\oplus\pi_i(S^3)^2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_10_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(10)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 10 and b == 0 and a >= 2
+    summands: [{atlas: classical_sp, target: {n: 2}, source: {i: a}}, {atlas: classical_sp, target: {n: 2}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(10)$ are $\operatorname{SO}(5)\times\operatorname{SO}(5)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(10))$ is $\pi_i(\operatorname{Sp}(2))^2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_11_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(11)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 11 and b == 0 and a >= 2
+    summands: [{atlas: classical_su, target: {n: 4}, source: {i: a}}, {atlas: classical_sp, target: {n: 2}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(11)$ are $\operatorname{SO}(6)\times\operatorname{SO}(5)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(11))$ is $\pi_i(\operatorname{SU}(4))\oplus\pi_i(\operatorname{Sp}(2))$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_12_weight_0
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(12)$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 12 and b == 0 and a >= 2
+    summands: [{atlas: classical_su, target: {n: 4}, source: {i: a}}, {atlas: classical_su, target: {n: 4}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $\operatorname{Spin}(12)$ are $\operatorname{SO}(6)\times\operatorname{SO}(6)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(\operatorname{Spin}(12))$ is $\pi_i(\operatorname{SU}(4))^2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2spin_stable_weight_0
+    atlas: c2_spin
+    title: 'The stable group $\operatorname{Spin}$ with involution: weight $0$'
+    kind: direct_sum
+    where: n >= 1000 and b == 0 and a >= 2
+    summands: [{atlas: classical_so, target: {n: n}, source: {i: a}}, {atlas: classical_so, target: {n: n}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of the stable group are $\operatorname{SO}\times\operatorname{SO}$ up to a covering, so $\pi^{C_2}_i(\operatorname{Spin})\cong\pi_i(\operatorname{SO})^2$ for $i\geq2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$. The stable group is the union of the finite ones.
+    added: '2026-12-24'
+  - id: c2spin_4_splitting
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(4)$ is $\operatorname{SU}(2)\times\operatorname{SU}(2)$, with involution'
+    kind: direct_sum
+    where: n == 4
+    summands: [{atlas: c2_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}, {atlas: c2_unstable, target: {p: 3, q: 2}, source: {a: a, b: b}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The split $\operatorname{Spin}_4$ is $\operatorname{SL}_2\times\operatorname{SL}_2$, and $\operatorname{SL}_2(\mathbb{C})$ with conjugation is $S^{1+2\sigma}$. So $\pi^{C_2}_V(\operatorname{Spin}(4))\cong\pi^{C_2}_V(S^{1+2\sigma})^2$.
+    techniques: []
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: complex points with conjugation.
+    added: '2026-12-24'
+  - id: c2spin_8_splitting
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(8)$ is $\operatorname{Spin}(7)\times S^{3+4\sigma}$'
+    kind: direct_sum
+    where: n == 8
+    summands: [{target: {n: 7}, source: {a: a, b: b}}, {atlas: c2_unstable, target: {p: 7, q: 4}, source: {a: a, b: b}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      Multiplication by octonions of norm $1$ splits the group over $\mathbb{R}$ (`mspin_8_splitting`). On complex points with conjugation: $\operatorname{Spin}(8)\simeq\operatorname{Spin}(7)\times S^{3+4\sigma}$.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 2.3.8 and its proof (v1, pp. 16–17)', note: 'the torsor Spin₈ → Spin₈/Spin₇ is trivial'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: complex points with conjugation.
+    added: '2026-12-24'
+  - id: c2exc_g2_weight_0
+    atlas: c2_exceptional
+    title: '$G_2$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 2 and b == 0 and a >= 2
+    summands: [{atlas: classical_unstable, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $G_2$ with the split involution are $\operatorname{SO}(4)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(G_2)$ is $\pi_i(S^3)^2$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2exc_f4_weight_0
+    atlas: c2_exceptional
+    title: '$F_4$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 4 and b == 0 and a >= 2
+    summands: [{atlas: classical_sp, target: {n: 3}, source: {i: a}}, {atlas: classical_unstable, target: {n: 3}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $F_4$ with the split involution are $\operatorname{Sp}(3)\times\operatorname{SU}(2)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(F_4)$ is $\pi_i(\operatorname{Sp}(3))\oplus\pi_i(S^3)$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2exc_e6_weight_0
+    atlas: c2_exceptional
+    title: '$E_6$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 6 and b == 0 and a >= 2
+    summands: [{atlas: classical_sp, target: {n: 4}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $E_6$ with the split involution are $\operatorname{Sp}(4)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(E_6)$ is $\pi_i(\operatorname{Sp}(4))$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2exc_e7_weight_0
+    atlas: c2_exceptional
+    title: '$E_7$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 7 and b == 0 and a >= 2
+    summands: [{atlas: classical_su, target: {n: 8}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $E_7$ with the split involution are $\operatorname{SU}(8)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(E_7)$ is $\pi_i(\operatorname{SU}(8))$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2exc_e8_weight_0
+    atlas: c2_exceptional
+    title: '$E_8$ with involution: weight $0$'
+    kind: direct_sum
+    where: n == 8 and b == 0 and a >= 2
+    summands: [{atlas: classical_so, target: {n: 16}, source: {i: a}}]
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The fixed points of $E_8$ with the split involution are $\operatorname{Spin}(16)$ up to a finite covering, so for $i\geq2$ the group $\pi^{C_2}_i(E_8)$ is $\pi_i(\operatorname{SO}(16))$.
+    techniques: []
+    citations:
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup. A finite covering is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
   - id: su_stable_zero
     atlas: classical_su
     title: 'Bott periodicity: $\pi_i(\operatorname{SU}(n))=0$ in the stable range'
@@ -7073,7 +7829,7 @@ rules:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -7096,7 +7852,7 @@ rules:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -7119,7 +7875,7 @@ rules:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -9037,6 +9793,400 @@ map_rules:
       date: '2026-12-24'
       note: >-
         Read with its proof in arXiv v5, pp. 29–30; the source writes $2n$ for the size.
+    added: '2026-12-24'
+  - id: msl_in_mspin_iso
+    title: '$\operatorname{SL}_2=\operatorname{Spin}_3$, $\operatorname{SL}_4=\operatorname{Spin}_6$'
+    map: msl_in_mspin
+    where: n == 2 or n == 4
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{SL}_2$ acts on the matrices of size $2$ and trace $0$, $\operatorname{SL}_4$ on the second exterior power of its standard representation: $\operatorname{SL}_2\cong\operatorname{Spin}_3$ and $\operatorname{SL}_4\cong\operatorname{Spin}_6$. All homotopy sheaves agree.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: '§3.4, before Proposition 3.4.2 (v1, p. 25)', note: 'the coincidences Spin₃ to Spin₆'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The first source works in characteristic $\neq2$; the isomorphisms of split simply connected groups with the same root datum hold over every field.
+    added: '2026-12-24'
+  - id: msp_in_mspin_iso
+    title: '$\operatorname{Sp}_4=\operatorname{Spin}_5$'
+    map: msp_in_mspin
+    where: n == 4
+    property: iso
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{Sp}_4$ acts on the kernel of the symplectic form in the second exterior power, of rank $5$: $\operatorname{Sp}_4\cong\operatorname{Spin}_5$. All homotopy sheaves agree.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.2 (v1, p. 8)'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: '§3.4, before Proposition 3.4.2 (v1, p. 25)', note: 'the coincidences Spin₃ to Spin₆'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The first source works in characteristic $\neq2$; the isomorphisms of split simply connected groups with the same root datum hold over every field.
+    added: '2026-12-24'
+  - id: mg2_in_mspin_iso
+    title: '$G_2\to\operatorname{Spin}_7$ on $\pi_1$'
+    map: mg2_in_mspin
+    where: n == 2 and a - b <= 1
+    property: iso
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_7/G_2\cong Q_7\simeq S^{7,4}$ is $2$-connected, so $\pi_1(G_2)\to\pi_1(\operatorname{Spin}_7)$ is an isomorphism; both are $\KM_2$.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.1 (v1, p. 25)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The connectivity of the sphere is Morel’s.
+    added: '2026-12-24'
+  - id: mg2_in_mspin_onto
+    title: '$G_2\to\operatorname{Spin}_7$ on $\pi_2$'
+    map: mg2_in_mspin
+    where: n == 2 and a - b == 2
+    property: surjective
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_2(G_2)\to\pi_2(\operatorname{Spin}_7)=\mathbf{K}^{\mathrm{ind}}_3$ is onto: it is the quotient map of the extension that computes $\pi_2(G_2)$ (`mexc_g2_pi2`).
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. $S^{7,4}$ is $2$-connected; an epimorphism of Nisnevich sheaves is onto on the sections over a field.
+    added: '2026-12-24'
+  - id: stab_mspin_iso
+    title: 'Stable range of $\operatorname{Spin}_n$'
+    map: stab_mspin
+    where: a - b <= n // 2 - 2
+    property: iso
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$ is an isomorphism for $a-b\leq\lfloor n/2\rfloor-2$.
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$. For $i=1$ the groups of $\operatorname{Spin}$ are the kernels of the maps to $\mu_2$.
+    added: '2026-12-24'
+  - id: stab_mspin_edge
+    title: 'Edge of the stable range of $\operatorname{Spin}_n$'
+    map: stab_mspin
+    where: a - b == n // 2 - 1
+    property: surjective
+    base: {id: perfect_field, requires: [char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$ is an epimorphism of sheaves for $a-b=\lfloor n/2\rfloor-1$, onto on the sections over the base field.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.1.3 (v1, p. 19)', note: 'the fibre sequence of Q_n, B Spin_n and B Spin_(n+1)'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark 2.10 (v1, p. 7)', note: 'the same for SO(n)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Our step: $Q_m$ is $(\lfloor m/2\rfloor-1)$-connected for $m\geq n$, so $\operatorname{Spin}_n\to\operatorname{Spin}_{n+1}\to\dots$ are onto in this degree.
+    added: '2026-12-24'
+  - id: stab_mspin_pi2
+    title: '$\pi_2(\operatorname{Spin}_7)$ is stable'
+    map: stab_mspin
+    where: n >= 7 and a - b == 2
+    property: iso
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_2(\operatorname{Spin}_n)\to\pi_2(\operatorname{Spin})$ is an isomorphism already for $n=7$, one step before the general range.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: eval_mspin_split
+    title: '$\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ split'
+    map: eval_mspin
+    where: n == 4 or n == 8
+    property: split_surjective
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $\operatorname{Spin}_4\to Q_3\simeq S^{3,2}$ and $\operatorname{Spin}_8\to Q_7\simeq S^{7,4}$ have sections: multiplication by matrices of determinant $1$, and by octonions of norm $1$.
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 2.3.8 and its proof (v1, pp. 16–17)', note: 'n = 8'}
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.4 and 4.8 (v1, pp. 8–9)', note: 'n = 4: the diagonal of SL₂ × SL₂'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. 
+    added: '2026-12-24'
+  - id: c2su_fixed_iso
+    title: '$\operatorname{SU}(n)$ and its fixed points'
+    map: fixed_points_c2su
+    where: b == 0 or a <= 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      In weight $0$ the group $\pi^{C_2}_i(\operatorname{SU}(n))$ is $\pi_i(\operatorname{SO}(n))$ by definition. For $i+b\leq2$ fixed points are an isomorphism too, since $\pi_1$ and $\pi_2$ of $\operatorname{SU}(n)$ vanish.
+    citations:
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2su_fixed_onto
+    title: '$\operatorname{SU}(n)$: onto the fixed points'
+    map: fixed_points_c2su
+    where: b >= 1 and a == 3
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{i+b\sigma}(\operatorname{SU}(n))\to\pi_i(\operatorname{SO}(n))$ is onto for $i+b=3$, since $\pi_1$ and $\pi_2$ of $\operatorname{SU}(n)$ vanish.
+    citations:
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2sp_fixed_iso
+    title: '$\operatorname{Sp}(n)$ and its fixed points'
+    map: fixed_points_c2sp
+    where: b == 0 and a >= 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      In weight $0$ the group $\pi^{C_2}_i(\operatorname{Sp}(n))$ is $\pi_i(\operatorname{U}(n))$, and for $i\geq2$ this is $\pi_i(\operatorname{SU}(n))$.
+    citations:
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+      - {ref: Keurentjes2003, locator: 'Appendix C.1, the table (v3, p. 46)', note: 'the maximal compact subgroups of the split forms; the author disregards coverings'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the polar decomposition is compatible with complex conjugation, so the complex points with conjugation are equivalent to the compact group, and the real points to their maximal compact subgroup.
+    added: '2026-12-24'
+  - id: stab_c2su_iso
+    title: 'Stable range of $\operatorname{SU}(n)$ with involution'
+    map: stab_c2su
+    where: a - b <= n - 2 and a <= 2*n - 1
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{SU}(n))\to\pi^{C_2}_{a,b}(\operatorname{SU})$ is an isomorphism in this range: the quotients $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$ are too highly connected, on the fixed points and underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: stab_c2su_edge
+    title: 'Edge of the stable range of $\operatorname{SU}(n)$ with involution'
+    map: stab_c2su
+    where: a - b <= n - 1 and a <= 2*n and (a - b == n - 1 or a == 2*n)
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{SU}(n))\to\pi^{C_2}_{a,b}(\operatorname{SU})$ is onto in this range, one degree further on the fixed points or underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: stab_c2sp_iso
+    title: 'Stable range of $\operatorname{Sp}(n)$ with involution'
+    map: stab_c2sp
+    where: a - b <= 2*n - 1 and a <= 4*n + 1
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{Sp}(n))\to\pi^{C_2}_{a,b}(\operatorname{Sp})$ is an isomorphism in this range: the quotients $\operatorname{Sp}(m+1)/\operatorname{Sp}(m)=S^{(2m+1)+(2m+2)\sigma}$ are too highly connected, on the fixed points and underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: stab_c2sp_edge
+    title: 'Edge of the stable range of $\operatorname{Sp}(n)$ with involution'
+    map: stab_c2sp
+    where: a - b <= 2*n and a <= 4*n + 2 and (a - b == 2*n or a == 4*n + 2)
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{Sp}(n))\to\pi^{C_2}_{a,b}(\operatorname{Sp})$ is onto in this range, one degree further on the fixed points or underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: stab_c2spin_iso
+    title: 'Stable range of $\operatorname{Spin}(n)$ with involution'
+    map: stab_c2spin
+    where: a - b <= n // 2 - 2 and a <= n - 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{Spin}(n))\to\pi^{C_2}_{a,b}(\operatorname{Spin})$ is an isomorphism in this range: the quotients $\operatorname{Spin}(m+1)/\operatorname{Spin}(m)$ are too highly connected, on the fixed points and underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: stab_c2spin_edge
+    title: 'Edge of the stable range of $\operatorname{Spin}(n)$ with involution'
+    map: stab_c2spin
+    where: a - b <= n // 2 - 1 and a <= n - 1 and (a - b == n // 2 - 1 or a == n - 1)
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(\operatorname{Spin}(n))\to\pi^{C_2}_{a,b}(\operatorname{Spin})$ is onto in this range, one degree further on the fixed points or underneath.
+    citations:
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: the fibre sequences of the first columns and `c2_unstable_vanishing`.
+    added: '2026-12-24'
+  - id: eval_c2su_iso
+    title: '$\operatorname{SU}(2)$ is $S^{1+2\sigma}$'
+    map: eval_c2su
+    where: n == 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      A matrix in $\operatorname{SU}(2)$ is its first column, a unit vector of $\mathbb{C}^2$; with complex conjugation this is $S^{1+2\sigma}$.
+    citations:
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  The homeomorphism is elementary.
+    added: '2026-12-24'
+  - id: eval_c2sp_iso
+    title: '$\operatorname{Sp}(1)$ is $S^{1+2\sigma}$'
+    map: eval_c2sp
+    where: n == 1
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\operatorname{Sp}(1)=\operatorname{SU}(2)$, also with the involutions: both are the complex points of $\operatorname{Sp}_2=\operatorname{SL}_2$.
+    citations:
+      - {ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  The homeomorphism is elementary.
+    added: '2026-12-24'
+  - id: c2su_in_c2spin_iso
+    title: '$\operatorname{SU}(2)=\operatorname{Spin}(3)$, $\operatorname{SU}(4)=\operatorname{Spin}(6)$, with involution'
+    map: c2su_in_c2spin
+    where: n == 2 or n == 4
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The split groups $\operatorname{SL}_2\cong\operatorname{Spin}_3$ and $\operatorname{SL}_4\cong\operatorname{Spin}_6$ over $\mathbb{R}$ give isomorphisms of the complex points with conjugation.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.7 (v1, pp. 8–9)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer. 
+    added: '2026-12-24'
+  - id: c2sp_in_c2spin_iso
+    title: '$\operatorname{Sp}(1)=\operatorname{Spin}(3)$, $\operatorname{Sp}(2)=\operatorname{Spin}(5)$, with involution'
+    map: c2sp_in_c2spin
+    where: n == 1 or n == 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      The split groups $\operatorname{Sp}_2\cong\operatorname{Spin}_3$ and $\operatorname{Sp}_4\cong\operatorname{Spin}_5$ over $\mathbb{R}$ give isomorphisms of the complex points with conjugation.
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Propositions 4.1 and 4.2 (v1, p. 8)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer. 
     added: '2026-12-24'
   - id: complex_mexc_g2_iso
     title: Complex realization of $G_2$
@@ -13193,9 +14343,9 @@ families:
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
   - id: dfjk_rational_stems_fields
     atlas: motivic_stable
-    title: Rationally, the positive Milnor–Witt stems of negative weight over a field are rational K-theory
+    title: Rationally, the positive Milnor–Witt stems of weight at most $-2$ over a field are rational K-theory
     params: [m, w]
-    where: m >= 1 and w <= -1
+    where: m >= 1 and w <= -2
     source: {s: m + w, w: w}
     base: {id: perfect_field}
     level: sections
@@ -13207,7 +14357,9 @@ families:
       **Rationalized.** Over a field $k$, for Milnor–Witt stem $m\geq1$ and weight $w\leq-1$,
       $\pi_{s,w}(\mathbb{1}_k)\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(k)\otimes\mathbb{Q}$, the Adams weight $-w$ piece of rational
       K-theory, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(-w))$. The Witt summand of the general formula is
-      Zariski cohomology of a field in negative degree and vanishes. Over number fields these groups are not zero (note
+      Zariski cohomology of a field in negative degree and vanishes. In weight $-1$ the same formula gives
+      $K^{(1)}_{s+2}(k)\otimes\mathbb{Q}$, which is $0$; there the rule `mvw_rational_weight_minus_one_vanishing` gives the
+      value, so the family is recorded for $w\leq-2$, where over number fields not all of these groups are zero (note
       `motivic_serre_finiteness`); for $w\geq0$, $m\neq0$ the groups are torsion (Ananyevskiy–Levine–Panin), not recorded
       here.
     sketch: >-
@@ -14513,7 +15665,7 @@ families:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -14539,7 +15691,7 @@ families:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -14565,7 +15717,7 @@ families:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -14591,7 +15743,7 @@ families:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -14617,7 +15769,7 @@ families:
     techniques: []
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
-      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (p. 212); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -15542,6 +16694,675 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+    added: '2026-12-24'
+  - id: mspin_pi1
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_n$, $n\geq6$: Milnor K-theory'
+    params: [n, b]
+    where: n >= 6 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KM, index: 2 - b}
+    statement: >-
+      $\pi_1^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\KM_2$ for $n\geq6$ over every perfect field; $b=1$ is its contraction $\KM_1=\mathbb{G}_m$. For $n=3,4,5$ it is Milnor–Witt K-theory: $\operatorname{Spin}_3=\operatorname{SL}_2$ and $\operatorname{Spin}_5=\operatorname{Sp}_4$ are of symplectic type. The stable group is included.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect. The stable group is the union.
+    added: '2026-12-24'
+  - id: mspin_pi1_weight_2
+    atlas: motivic_spin
+    title: '$\pi_{3,2}$ of $\operatorname{Spin}_n$, $n\geq6$'
+    params: [n]
+    where: n >= 6
+    target: {n: n}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      The second contraction of $\pi_1(\operatorname{Spin}_n)\cong\KM_2$ is $\KM_0=\mathbb{Z}$ for $n\geq6$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every field; the base is perfect.
+    added: '2026-12-24'
+  - id: mspin_4_pi1
+    atlas: motivic_spin
+    title: '$\pi_1$ of $\operatorname{Spin}_4$'
+    params: [n, b]
+    where: n == 4 and b >= 0
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KMW_{@{2-b}}\oplus\KMW_{@{2-b}}', plain: 'K^MW_@{2-b} + K^MW_@{2-b}'}
+    statement: >-
+      $\operatorname{Spin}_4=\operatorname{SL}_2\times\operatorname{SL}_2$, so $\pi_1^{\mathbb{A}^1}(\operatorname{Spin}_4)\cong\KMW_2\oplus\KMW_2$, and the $b$-fold contraction is $\KMW_{2-b}\oplus\KMW_{2-b}$.
+    techniques:
+      - {id: contractions, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: MorelSawant2023Cellular, locator: 'Theorem 1 (v3, p. 2)', note: 'π₁ of a split, almost simple, simply connected group over a field: K^MW_2 for symplectic type, K^M_2 otherwise'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Spheres, locator: 'Proposition 2.9 (v3, p. 9)', note: 'the contractions of K^MW_n'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The value for $\operatorname{SL}_2$ is that of Theorem 1; homotopy sheaves of a product are products.
+    added: '2026-12-24'
+  - id: mspin_pi2
+    atlas: motivic_spin
+    title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$: indecomposable K-theory'
+    params: [n]
+    where: n >= 7
+    target: {n: n}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{ind}}_3', plain: 'K^ind_3'}
+    statement: >-
+      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $n\geq7$ over an infinite field of characteristic $\neq2$, the quotient of $\mathbf{K}^{\mathrm{Q}}_3$ by $\KM_3$. The groups for $n\leq6$ are those of $\operatorname{SL}_2$, its square, $\operatorname{Sp}_4$ and $\operatorname{SL}_4$. The stable group is included.
+    techniques: []
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.2 (v1, p. 25)', note: 'n = 7'}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect. The stable group is the union.
+    added: '2026-12-24'
+  - id: mspin_stable
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range: orthogonal K-theory'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4
+    target: {n: n}
+    source: {a: i, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\GWsh^{0}_{@{i+1}}', plain: 'GW^0_@{i+1}'}
+    statement: >-
+      $\pi_i^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$, the sheaf of the orthogonal K-groups, for $2\leq i\leq\lfloor n/2\rfloor-2$ and characteristic $\neq2$; for $i=2$ this is $\mathbf{K}^{\mathrm{ind}}_3$ (`mspin_pi2`). The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_contracted
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, contracted'
+    params: [n, i, b]
+    where: i >= 3 and n >= 2*i + 4 and b >= 1 and b <= i
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\GWsh^{@{-b}}_{@{i+1-b}}', plain: 'GW^@{-b}_@{i+1-b}'}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the $b$-fold contraction of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-b}_{i+1-b}$; the upper index counts modulo $4$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_gw
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv3\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 3
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: GW}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv3\pmod4$ this is $\GWsh^0_0=\GW$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_z2
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv0\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 0
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv0\pmod4$ this is $\GWsh^3_0=\mathbb{Z}/2$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_z
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv1\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 1
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: Z}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)\cong\GWsh^0_{i+1}$ is $\GWsh^{-i-1}_0$, and for $i\equiv1\pmod4$ this is $\GWsh^2_0=\mathbb{Z}$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_witt
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$, stable range: Witt sheaf in high weight'
+    params: [n, i, b]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 3 and b >= i + 2
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: W}
+    statement: >-
+      For $3\leq i\leq\lfloor n/2\rfloor-2$, $i\equiv3\pmod4$ and $b\geq i+2$ the $b$-fold contraction of $\pi_i(\operatorname{Spin}_n)$ is $\GWsh^{-b}_{i+1-b}=\W^{-i-1}=\W$, the Witt sheaf.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: c2su_pi1
+    atlas: c2_su
+    title: '$\operatorname{SU}(n)$ with involution, $n\geq3$: degree $1$'
+    params: [n, b]
+    where: n >= 3 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi^{C_2}_{1}=\pi^{C_2}_{1+\sigma}=\mathbb{Z}/2$, the fundamental group of the fixed points: $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2spin_pi1
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(n)$ with involution, $n\geq6$: degree $1$'
+    params: [n, b]
+    where: n >= 6 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi^{C_2}_{1}=\pi^{C_2}_{1+\sigma}=\mathbb{Z}/2$, the fundamental group of the fixed points: $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2sp_pi1
+    atlas: c2_sp
+    title: '$\operatorname{Sp}(n)$ with involution: degree $1$'
+    params: [n, b]
+    where: n >= 1 and b >= 0 and b <= 1
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: >-
+      $\pi^{C_2}_{1}=\pi^{C_2}_{1+\sigma}=\mathbb{Z}$, the fundamental group of the fixed points: $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2exc_pi1
+    atlas: c2_exceptional
+    title: '$G_2$ to $E_8$ with involution: degree $1$'
+    params: [n, b]
+    where: b >= 0 and b <= 1 and (n == 2 or n == 4 or n == 6 or n == 7 or n == 8)
+    target: {n: n}
+    source: {a: 1 + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi^{C_2}_{1}=\pi^{C_2}_{1+\sigma}=\mathbb{Z}/2$, the fundamental group of the fixed points: $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2su_stable_z
+    atlas: c2_su
+    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}$ of $\mathrm{KO}$'
+    params: [n, i, b]
+    where: n >= i + 2 and 2*n >= i + b + 1 and (i >= 1 or b >= 2) and b >= 0 and i >= 0 and (i - b + 1) % 4 == 0
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}', plain: Z}
+    statement: >-
+      $\pi^{C_2}_{i+b\sigma}(\operatorname{SU}(n))\cong\pi_{i-b+1}(\mathrm{KO})$ for $i\leq n-2$ and $i+b\leq2n-1$ (for $i=0$ from $b=2$ on), and this is $\mathbb{Z}$ for $i-b+1\equiv0\pmod4$. The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: contributory}
+    citations:
+      - {ref: GritschacherHausmann2018, locator: 'Theorem 1.1, n = 1 (v2, p. 1), and Remark 2.5 (p. 6)', note: 'U with complex conjugation is Ω^∞(kR ∧ S^σ)'}
+      - {ref: Greenlees2017Four, locator: '§3: Lemma 3.1, Corollary 3.3 and Lemma 3.4 with the text after it (v3, pp. 10–13)', note: 'the coefficients of kR'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 and Table 4.1 (pp. 212–213)', note: 'the periodic homotopy groups'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer. Our steps, for the stable group: $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$ as $C_2$-spaces, and $S^\sigma$ has no homotopy in the degrees named. For $b\geq1$ the group is $\pi_{i+(b-1)\sigma}(k\mathbb{R})$. In the basis of the source, for $i\geq0$ and $b\geq1$, the classes are the $a^r\bar v^jU^m$ of Bott periodic K-theory with Reality, whose group in degree $i+(b-1)\sigma$ is $\pi_{i-b+1}(\mathrm{KO})$. For $b=0$ it is $\pi_i(\operatorname{SO})$. For finite $n$: $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$, and obstruction theory.
+    added: '2026-12-24'
+  - id: c2su_stable_z2
+    atlas: c2_su
+    title: '$\operatorname{SU}(n)$, stable range: the groups $\mathbb{Z}/2$ of $\mathrm{KO}$'
+    params: [n, i, b]
+    where: n >= i + 2 and 2*n >= i + b + 1 and (i >= 1 or b >= 2) and b >= 0 and i >= 0 and ((i - b + 1) % 8 == 1 or (i - b + 1) % 8 == 2)
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi^{C_2}_{i+b\sigma}(\operatorname{SU}(n))\cong\pi_{i-b+1}(\mathrm{KO})$ for $i\leq n-2$ and $i+b\leq2n-1$ (for $i=0$ from $b=2$ on), and this is $\mathbb{Z}/2$ for $i-b+1\equiv1,2\pmod8$. The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: contributory}
+    citations:
+      - {ref: GritschacherHausmann2018, locator: 'Theorem 1.1, n = 1 (v2, p. 1), and Remark 2.5 (p. 6)', note: 'U with complex conjugation is Ω^∞(kR ∧ S^σ)'}
+      - {ref: Greenlees2017Four, locator: '§3: Lemma 3.1, Corollary 3.3 and Lemma 3.4 with the text after it (v3, pp. 10–13)', note: 'the coefficients of kR'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 and Table 4.1 (pp. 212–213)', note: 'the periodic homotopy groups'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer. Our steps, for the stable group: $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$ as $C_2$-spaces, and $S^\sigma$ has no homotopy in the degrees named. For $b\geq1$ the group is $\pi_{i+(b-1)\sigma}(k\mathbb{R})$. In the basis of the source, for $i\geq0$ and $b\geq1$, the classes are the $a^r\bar v^jU^m$ of Bott periodic K-theory with Reality, whose group in degree $i+(b-1)\sigma$ is $\pi_{i-b+1}(\mathrm{KO})$. For $b=0$ it is $\pi_i(\operatorname{SO})$. For finite $n$: $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$, and obstruction theory.
+    added: '2026-12-24'
+  - id: c2su_connected
+    atlas: c2_su
+    title: '$\operatorname{SU}(n)$ with involution: degree $0$ in weights up to $2$'
+    params: [n, b]
+    where: n >= 1 and b >= 0 and b <= 2
+    target: {n: n}
+    source: {a: b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi^{C_2}_{b\sigma}(\operatorname{SU}(n))=0$ for $b\leq2$: the fixed points are connected, and $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2spin_connected
+    atlas: c2_spin
+    title: '$\operatorname{Spin}(n)$ with involution: degree $0$ in weights up to $2$'
+    params: [n, b]
+    where: n >= 3 and b >= 0 and b <= 2
+    target: {n: n}
+    source: {a: b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi^{C_2}_{b\sigma}(\operatorname{Spin}(n))=0$ for $b\leq2$: the fixed points are connected, and $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2sp_connected
+    atlas: c2_sp
+    title: '$\operatorname{Sp}(n)$ with involution: degree $0$ in weights up to $2$'
+    params: [n, b]
+    where: n >= 1 and b >= 0 and b <= 2
+    target: {n: n}
+    source: {a: b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi^{C_2}_{b\sigma}(\operatorname{Sp}(n))=0$ for $b\leq2$: the fixed points are connected, and $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2exc_connected
+    atlas: c2_exceptional
+    title: '$G_2$ to $E_8$ with involution: degree $0$ in weights up to $2$'
+    params: [n, b]
+    where: b >= 0 and b <= 2 and (n == 2 or n == 4 or n == 6 or n == 7 or n == 8)
+    target: {n: n}
+    source: {a: b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi^{C_2}_{b\sigma}(G)=0$ for $b\leq2$: the fixed points are connected, and $\pi_1$ and $\pi_2$ of the underlying group vanish.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: MorelSawant2023Cellular, locator: 'Remark 16 (v3, pp. 8–9)', note: 'G(ℝ) is path-connected, π₁ is ℤ/2, and ℤ for symplectic type; π₁ and π₂ of G(ℂ) vanish'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    added: '2026-12-24'
+  - id: c2su_stable_zero
+    atlas: c2_su
+    title: '$\operatorname{SU}(n)$, stable range: the zeros of $\mathrm{KO}$'
+    params: [n, i, b]
+    where: n >= i + 2 and 2*n >= i + b + 1 and (i >= 1 or b >= 2) and b >= 0 and i >= 0 and ((i - b + 1) % 8 == 3 or (i - b + 1) % 8 >= 5)
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi^{C_2}_{i+b\sigma}(\operatorname{SU}(n))\cong\pi_{i-b+1}(\mathrm{KO})$ for $i\leq n-2$ and $i+b\leq2n-1$ (for $i=0$ from $b=2$ on), and this is $0$ for $i-b+1\equiv3,5,6,7\pmod8$. The stable group, $n=\infty$, is included.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: contributory}
+    citations:
+      - {ref: GritschacherHausmann2018, locator: 'Theorem 1.1, n = 1 (v2, p. 1), and Remark 2.5 (p. 6)', note: 'U with complex conjugation is Ω^∞(kR ∧ S^σ)'}
+      - {ref: Greenlees2017Four, locator: '§3: Lemma 3.1, Corollary 3.3 and Lemma 3.4 with the text after it (v3, pp. 10–13)', note: 'the coefficients of kR'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 and Table 4.1 (pp. 212–213)', note: 'the periodic homotopy groups'}
+      - {ref: tomDieck1987, locator: 'II (2.5), (2.6) (pp. 106–107)', note: 'equivariant obstruction theory'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the versions named, in the text layer. Our steps, for the stable group: $\operatorname{U}\cong\operatorname{SU}\times S^\sigma$ as $C_2$-spaces, and $S^\sigma$ has no homotopy in the degrees named. For $b\geq1$ the group is $\pi_{i+(b-1)\sigma}(k\mathbb{R})$. In the basis of the source, for $i\geq0$ and $b\geq1$, the classes are the $a^r\bar v^jU^m$ of Bott periodic K-theory with Reality, whose group in degree $i+(b-1)\sigma$ is $\pi_{i-b+1}(\mathrm{KO})$. For $b=0$ it is $\pi_i(\operatorname{SO})$. For finite $n$: $\operatorname{SU}(m+1)/\operatorname{SU}(m)=S^{m+(m+1)\sigma}$, and obstruction theory.
+    added: '2026-12-24'
+  - id: mspin_stable_weight_zero
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv2\pmod4$'
+    params: [n, i]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 == 2
+    target: {n: n}
+    source: {a: 2*i + 1, b: i + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For $3\leq i=a-b\leq\lfloor n/2\rfloor-2$ with $i\equiv2\pmod4$ the contraction of weight $i+1$ of $\pi_i(\operatorname{Spin}_n)$ is $\GWsh^{-i-1}_0=\GWsh^1_0=0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
+    added: '2026-12-24'
+  - id: mspin_stable_witt_zero
+    atlas: motivic_spin
+    title: '$\operatorname{Spin}_n$ in the stable range: zeros in high weight'
+    params: [n, i, b]
+    where: i >= 3 and n >= 2*i + 4 and i % 4 != 3 and b >= i + 2
+    target: {n: n}
+    source: {a: i + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For $3\leq i=a-b\leq\lfloor n/2\rfloor-2$, $i\not\equiv3\pmod4$ and $b\geq i+2$ the contraction $\GWsh^{-b}_{i+1-b}=\W^{-i-1}$ of $\pi_i(\operatorname{Spin}_n)$ is $0$: the Witt groups of a field vanish outside the degrees divisible by $4$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+      - {ref: AsokFasel2014Duke, locator: '§4.1, after Definition 4.1 (v5, p. 11)', note: 'GW^j_(−i) = W^(i+j) for i > 0'}
+      - {ref: Wendt2018WittCancellation, locator: 'Remark A.2 (v1, pp. 24–25)', note: 'GW^i_0 of a field for i modulo 4, and the negative groups as Witt groups'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. The source states it for the split $\operatorname{SO}(n)$; our step: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is a double covering, so it is an isomorphism on $\pi_i$ for $i\geq2$.
     added: '2026-12-24'
 tables:
   - id: toda_unstable_table
@@ -27379,6 +29200,31 @@ entries:
     localization:
       kind: completion
       at: 2
+  - id: mspin_4_pi2
+    atlas: motivic_spin
+    title: '$\pi_2(\operatorname{Spin}_4)$'
+    target: {n: 4}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\pi_{2,0}(S^{3,2})\oplus\pi_{2,0}(S^{3,2})', plain: 'pi_{2,0}(S^{3,2}) + pi_{2,0}(S^{3,2})'}
+    statement: >-
+      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_4)$ is the square of $\pi_2^{\mathbb{A}^1}(\operatorname{SL}_2)=\pi_{2,0}(S^{3,2})$, an extension of $\mathbf{K}^{\mathrm{Sp}}_3$ by $\mathbf{T}^{\prime}_4$ (`pi_2_0_of_s_3_2`).
+    techniques: []
+    citations:
+      - {ref: Wendt2017SpinTorsors, locator: 'Proposition 4.4 (v1, pp. 8–9)', note: 'SL₂ × SL₂ = Spin(4)'}
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (v5, p. 2)', note: 'π₂ of SL₂'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: >-
+        Read in the arXiv version named, in the text layer. Homotopy sheaves of a product are products.
+    lean: {status: none}
+    added: '2026-12-24'
   - id: mexc_g2_pi2
     atlas: motivic_exceptional
     title: '$\pi_2(G_2)$'
@@ -33977,6 +35823,36 @@ errata:
         README files name no rule that leaves out terms. The comparison is the atlas's, by computer: the products over $\mathbb{C}$ from `motivic-c-large.csv.gz` (`cmot`), those of the
         cofibre and both maps from `algnov` 0.2.0. No second reader.
     added: '2026-12-22'
+  - id: afh_2022_lemma_5_2_10_pi1
+    kind: misprint
+    title: 'Asok–Fasel–Hopkins 2022, Lemma 5.2.10: $\operatorname{Spin}\to\operatorname{SO}$ is an isomorphism from degree $2$ on, not $1$'
+    statement: >-
+      Lemma 5.2.10 says that $\operatorname{Spin}\to\operatorname{SO}\to\operatorname{O}$ is an isomorphism on $\mathbb{A}^1$-homotopy sheaves in degrees
+      $\geq1$. The fibre sequence $\operatorname{Spin}\to\operatorname{SO}\to B_{\text{ét}}\mu_2$ of Remark 5.2.9, just before, gives an exact sequence
+      $0\to\pi_1(\operatorname{Spin})\to\pi_1(\operatorname{SO})\to\mu_2\to0$, since $\operatorname{Spin}$ is connected. So the map is an isomorphism in
+      degrees $\geq2$, and in degree $1$ it is one-to-one with cokernel $\mu_2$, as for the compact groups. The use of the lemma in Theorem 5.2.12,
+      after inverting $2$, is not affected.
+    correction:
+      ref: AsokFaselHopkins2022Localization
+      place: Lemma 5.2.10 (v3, p. 53)
+      printed: in degrees $\geq1$
+      correct: in degrees $\geq2$
+    sources:
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Lemma 5.2.10 (v3, p. 53)', says: 'an isomorphism on homotopy sheaves in degrees $\geq1$'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Remark 5.2.9 (v3, p. 53)', says: 'the fibre sequence $\operatorname{Spin}\to\operatorname{SO}\to B_{\text{ét}}\mu_2$'}
+    resolution:
+      state: resolved
+      text: Settled by the fibre sequence of Remark 5.2.9 of the paper itself.
+      by:
+        - {ref: AsokFaselHopkins2022Localization, locator: 'Remark 5.2.9 (v3, p. 53)'}
+      basis: source
+    atlas_choice: The atlas uses the comparison of $\operatorname{Spin}_n$ with $\operatorname{SO}_n$ only from degree $2$ on.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-24'
+      note: Read in arXiv v3, in the text layer; the published version was not compared. The exact sequence is our step.
+    added: '2026-12-24'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

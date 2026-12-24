@@ -2,7 +2,8 @@
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
 (target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
-Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n and Sp_n, §13.54) or the rank of an exceptional
+Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n, Sp_n and Spin_n, §13.54, §13.56; SU(n), Spin(n), Sp(n)
+with an involution, §13.57) or the rank of an exceptional
 group (SPEC §13.37); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
@@ -11,7 +12,7 @@ Maps between atlases (realizations, stabilization, fixed points, completion) tra
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 import deal
@@ -96,6 +97,14 @@ def _rep(n: int, m: int) -> str:
     return sig if n == 0 else f"{n}+{sig}"
 
 
+def _rep_of(p: int | str, q: int | str) -> str:
+    """The representation of p - q trivial and q sign summands; the indices of a rule can be expressions."""
+    try:
+        return _rep(int(p) - int(q), int(q))
+    except ValueError:
+        return f"({p}-{q})+{q}\\sigma"
+
+
 MOTIVIC_MODES = {"mw": ("m", "t"), "top": ("k", "t")}
 MOTIVIC_LABELS = {
     "mw": ("Milnor–Witt stem m = (a − b) − (p − q)", "weight shift t = b − q"),
@@ -146,13 +155,22 @@ def _exceptional_tex(t: Idx) -> str:
 
 
 # the split groups as motivic spaces (SPEC §13.54): kind -> (name in LaTeX, whether the size must be even). The target
-# of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of the exceptional groups is the rank
+# of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of Spin is the rank of the quadratic form; that of the
+# exceptional groups is the rank
 MOTIVIC_GROUPS: dict[str, tuple[str, bool]] = {
     "motivic_sl": (r"\operatorname{SL}", False),
     "motivic_sp": (r"\operatorname{Sp}", True),
+    "motivic_spin": (r"\operatorname{Spin}", False),
+}
+# the compact groups with the involution of the split form (SPEC §13.57); n counts as for the compact groups, so the
+# complex points of the split Sp₄ are Sp(2)
+C2_GROUPS: dict[str, str] = {
+    "c2_su": r"\operatorname{SU}",
+    "c2_spin": r"\operatorname{Spin}",
+    "c2_sp": r"\operatorname{Sp}",
 }
 # the kinds with a row for the stable group, n = ∞
-WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS})
+WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS, *C2_GROUPS})
 
 
 def _mot_group_coords(t: Idx, s: Idx) -> Idx:
@@ -182,6 +200,22 @@ def _motivic_group_kind(
     )
 
 
+def _c2_group_kind(
+    group: Callable[[Idx], str], size: Callable[[int], bool]
+) -> Kind:
+    """π^{C₂}_{i+bσ}(G), i = a - b, with the grid of the split groups."""
+    return replace(
+        _motivic_group_kind(group, size),
+        group_tex=lambda t, s: (
+            f"\\pi^{{C_2}}_{{{_rep_of(s['a'], s['b'])}}}({group(t)})"
+        ),
+    )
+
+
+def _compact_group(name: str) -> Callable[[Idx], str]:
+    return lambda t: name if t["n"] == INFTY else f"{name}({t['n']})"
+
+
 def _matrix_group(name: str) -> Callable[[Idx], str]:
     return lambda t: name if t["n"] == INFTY else f"{name}_{{{t['n']}}}"
 
@@ -195,7 +229,22 @@ KINDS: dict[str, Kind] = {
         _matrix_group(MOTIVIC_GROUPS["motivic_sp"][0]),
         lambda n: n >= 2 and n % 2 == 0,
     ),
+    "motivic_spin": _motivic_group_kind(
+        _matrix_group(MOTIVIC_GROUPS["motivic_spin"][0]), lambda n: n >= 3
+    ),
     "motivic_exceptional": _motivic_group_kind(
+        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    ),
+    "c2_su": _c2_group_kind(
+        _compact_group(C2_GROUPS["c2_su"]), lambda n: n >= 1
+    ),
+    "c2_spin": _c2_group_kind(
+        _compact_group(C2_GROUPS["c2_spin"]), lambda n: n >= 3
+    ),
+    "c2_sp": _c2_group_kind(
+        _compact_group(C2_GROUPS["c2_sp"]), lambda n: n >= 1
+    ),
+    "c2_exceptional": _c2_group_kind(
         _exceptional_tex, lambda n: n in EXCEPTIONAL
     ),
     "exceptional": Kind(
@@ -295,9 +344,9 @@ KINDS: dict[str, Kind] = {
         modes=MOTIVIC_MODES,
         mode_labels=MOTIVIC_LABELS,
         paged=True,
-        sphere_tex=lambda t: f"S^{{{_rep(t['p'] - t['q'], t['q'])}}}",
+        sphere_tex=lambda t: f"S^{{{_rep_of(t['p'], t['q'])}}}",
         group_tex=lambda t, s: (
-            f"\\pi^{{C_2}}_{{{_rep(s['a'] - s['b'], s['b'])}}}(S^{{{_rep(t['p'] - t['q'], t['q'])}}})"
+            f"\\pi^{{C_2}}_{{{_rep_of(s['a'], s['b'])}}}(S^{{{_rep_of(t['p'], t['q'])}}})"
         ),
         vanishing_names=frozenset(
             {"p", "q", "a", "b", "s", "w", "k", "t", "m"}
@@ -365,6 +414,12 @@ RANKS: dict[tuple[str, str], dict[int, int]] = {
     ("inclusion", "classical_su"): {3: 2},
     ("inclusion", "classical_so"): {9: 4},
     ("inclusion", "exceptional"): {2: 7},
+    # SL₂ = Spin₃, SL₄ = Spin₆, Sp₄ = Spin₅, G₂ → Spin₇
+    ("inclusion", "motivic_sl"): {2: 3, 4: 6},
+    ("inclusion", "motivic_sp"): {4: 5},
+    ("inclusion", "motivic_exceptional"): {2: 7},
+    ("inclusion", "c2_su"): {2: 3, 4: 6},
+    ("inclusion", "c2_sp"): {1: 3, 2: 5},
 }
 
 # (map kind, from kind) -> (to kind, transform); the transform gives None where the map does not exist
@@ -389,8 +444,17 @@ MAPS: dict[
     # the first column, onto 𝔸ⁿ∖0 = S^{2n-1,n}, for SLₙ and for Sp of size n
     **{
         ("evaluation", kind): ("motivic_unstable", _first_column)
-        for kind in MOTIVIC_GROUPS
+        for kind in ("motivic_sl", "motivic_sp")
     },
+    # Spin_n → Spin_n/Spin_{n-1} = Q_{n-1}, a sphere: Q_{2m-1} = S^{2m-1,m}, Q_{2m} = S^{2m,m}
+    ("evaluation", "motivic_spin"): (
+        "motivic_unstable",
+        lambda t, s: (
+            None
+            if t["n"] == INFTY or t["n"] < 4
+            else ({"p": t["n"] - 1, "q": t["n"] // 2}, dict(s))
+        ),
+    ),
     # the split G₂ → G₂/SL₃ = Q₆ ≃ S^{6,3}
     ("evaluation", "motivic_exceptional"): (
         "motivic_unstable",
@@ -408,6 +472,62 @@ MAPS: dict[
             {"i": s["a"]},
         ),
     ),
+    # Spin(n) → SO(n) is a covering, an isomorphism on π_a for a ≥ 2
+    ("complex_betti", "motivic_spin"): (
+        "classical_so",
+        lambda t, s: (dict(t), {"i": s["a"]}),
+    ),
+    **{
+        ("inclusion", kind): (
+            "motivic_spin",
+            _between(RANKS["inclusion", kind]),
+        )
+        for kind in ("motivic_sl", "motivic_sp", "motivic_exceptional")
+    },
+    # the complex points with complex conjugation; without it, the compact group; on the fixed points SU(n) becomes SO(n),
+    # and Sp(n) becomes U(n), which has the homotopy of SU(n) from degree 2 on
+    ("c2_betti", "motivic_sl"): ("c2_su", lambda t, s: (dict(t), dict(s))),
+    ("c2_betti", "motivic_spin"): ("c2_spin", lambda t, s: (dict(t), dict(s))),
+    ("c2_betti", "motivic_sp"): (
+        "c2_sp",
+        lambda t, s: (
+            {"n": INFTY if t["n"] == INFTY else t["n"] // 2},
+            dict(s),
+        ),
+    ),
+    ("c2_betti", "motivic_exceptional"): (
+        "c2_exceptional",
+        lambda t, s: (dict(t), dict(s)),
+    ),
+    **{
+        ("underlying", kind): (to, lambda t, s: (dict(t), {"i": s["a"]}))
+        for kind, to in (
+            ("c2_su", "classical_su"),
+            ("c2_spin", "classical_so"),
+            ("c2_sp", "classical_sp"),
+            ("c2_exceptional", "exceptional"),
+        )
+    },
+    **{
+        ("fixed_points", kind): (
+            to,
+            lambda t, s: (dict(t), {"i": s["a"] - s["b"]}),
+        )
+        for kind, to in (("c2_su", "classical_so"), ("c2_sp", "classical_su"))
+    },
+    ("evaluation", "c2_su"): ("c2_unstable", _first_column),
+    ("evaluation", "c2_sp"): (
+        "c2_unstable",
+        lambda t, s: (
+            None
+            if t["n"] == INFTY
+            else ({"p": 4 * t["n"] - 1, "q": 2 * t["n"]}, dict(s))
+        ),
+    ),
+    **{
+        ("inclusion", kind): ("c2_spin", _between(RANKS["inclusion", kind]))
+        for kind in ("c2_su", "c2_sp")
+    },
     ("complex_betti", "motivic_exceptional"): (
         "exceptional",
         lambda t, s: (dict(t), {"i": s["a"]}),
@@ -505,7 +625,10 @@ MAPS: dict[
 
 MAP_KINDS = sorted({k for k, _ in MAPS})
 # the maps that exist for single groups only
-SINGLE_GROUPS = frozenset(RANKS) | {("evaluation", "motivic_exceptional")}
+SINGLE_GROUPS = frozenset(RANKS) | {
+    ("evaluation", "motivic_exceptional"),
+    ("evaluation", "motivic_spin"),  # from Spin₄ on
+}
 
 
 def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:
@@ -527,7 +650,7 @@ def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
         return (s["m"],)
     if kind in GROUPS:
         return (s["i"],)
-    if kind in MOTIVIC_GROUPS:
+    if kind in MOTIVIC_GROUPS or kind in C2_GROUPS:
         return (s["a"], s["b"])
     return (s["k"],)
 

@@ -67,9 +67,9 @@ function svg({ id, title, width, height, standalone, draw }) {
 }
 
 // The overview: the theories across, as on the board of the console; down the groups, the spheres, the stable spheres. The
-// seven atlases of groups are two boxes, so a map all of them share is one arrow.
-const [MOT, C2, CL, ET] = [150, 440, 730, 1040];
-const [GROUPS, UNSTABLE, STABLE, ETA] = [80, 280, 450, 590];
+// atlases of groups are three boxes, so a map all of them share is one arrow.
+const [MOT, C2, CL, ET] = [150, 505, 860, 1170];
+const [GROUPS, UNSTABLE, STABLE, ETA] = [120, 320, 490, 630];
 const BOX = { w: 170, h: 70 };
 const NODES = {
   motivic_unstable: [MOT, UNSTABLE],
@@ -81,9 +81,10 @@ const NODES = {
   classical_stable: [CL, STABLE],
   eta_periodic: [MOT, ETA],
 };
-// In both boxes a group and its compact form have the same place; SO(n) has no motivic atlas.
+// In every box a group and its other forms have the same place; Spin is a covering of SO.
 const GROUP_BOXES = [
-  ["Split groups", "motivic", MOT, ["motivic_sl", null, "motivic_sp", "motivic_exceptional"]],
+  ["Split groups", "motivic", MOT, ["motivic_sl", "motivic_spin", "motivic_sp", "motivic_exceptional"]],
+  ["Groups with involution", "c2", C2, ["c2_su", "c2_spin", "c2_sp", "c2_exceptional"]],
   ["Compact groups", "classical", CL, ["classical_su", "classical_so", "classical_sp", "exceptional"]],
 ];
 const across = (y, a, b) => `M${a + BOX.w / 2},${y} L${b - BOX.w / 2 - 3},${y}`;
@@ -94,26 +95,43 @@ const both = "Complex and real realization";
 // [path, [[map ids, x, y, anchor, text]]]: a label of one map links its page, one of several the section that lists them
 const ARROWS = [
   [
-    `M${MOT + 115},${GROUPS} L${CL - 118},${GROUPS}`,
-    [[["complex_msl", "complex_msp", "complex_mexc"], C2, GROUPS - 9, "middle"]],
+    `M${MOT + 60},${GROUPS - 54} Q${C2},${GROUPS - 134} ${CL - 60},${GROUPS - 57}`,
+    [[["complex_msl", "complex_mspin", "complex_msp", "complex_mexc"], C2, GROUPS - 101, "middle"]],
   ],
+  [
+    `M${MOT + 115},${GROUPS} L${C2 - 118},${GROUPS}`,
+    [[["c2_msl", "c2_mspin", "c2_msp", "c2_mexc"], mid(MOT, C2), GROUPS - 9, "middle"]],
+  ],
+  [
+    `M${C2 + 115},${GROUPS} L${CL - 118},${GROUPS}`,
+    [
+      [["fixed_points_c2su", "fixed_points_c2sp"], mid(C2, CL), GROUPS - 9, "middle"],
+      [
+        ["underlying_c2su", "underlying_c2spin", "underlying_c2sp", "underlying_c2exc"],
+        mid(C2, CL),
+        GROUPS + 21,
+        "middle",
+      ],
+    ],
+  ],
+  [`M${C2},${GROUPS + 54} L${C2},${UNSTABLE - 38}`, [[["eval_c2su", "eval_c2sp"], C2 + 10, 198, "start"]]],
   [
     `M${MOT},${GROUPS + 54} L${MOT},${UNSTABLE - 38}`,
     [
-      [["eval_msl", "eval_msp"], MOT + 10, 185, "start"],
-      [["eval_mexc"], MOT + 10, 203, "start"],
+      [["eval_msl", "eval_mspin", "eval_msp"], MOT + 10, 225, "start"],
+      [["eval_mexc"], MOT + 10, 243, "start"],
     ],
   ],
   [
     `M${CL},${GROUPS + 54} L${CL},${UNSTABLE - 38}`,
     [
-      [["eval_su", "eval_so", "eval_sp", "eval_g2"], CL + 10, 185, "start"],
-      [["j_homomorphism"], CL + 10, 203, "start"],
+      [["eval_su", "eval_so", "eval_sp", "eval_g2"], CL + 10, 225, "start"],
+      [["j_homomorphism"], CL + 10, 243, "start"],
     ],
   ],
   [
     `M${CL + 115},${GROUPS + 30} C${CL + 215},${GROUPS + 60} ${CL + 225},${STABLE} ${CL + 88},${STABLE}`,
-    [[["j_stable"], CL + 194, 395, "start"]],
+    [[["j_stable"], CL + 194, 435, "start"]],
   ],
   [across(UNSTABLE, MOT, C2), [[["c2_unstable_realization"], mid(MOT, C2), UNSTABLE - 9, "middle"]]],
   [
@@ -132,23 +150,27 @@ const ARROWS = [
       [["underlying_c2_stable"], mid(C2, CL), STABLE + 21, "middle"],
     ],
   ],
-  [down(MOT, UNSTABLE, STABLE), [[["stab_motivic"], MOT + 10, 369, "start"]]],
-  [down(C2, UNSTABLE, STABLE), [[["stab_c2"], C2 + 10, 369, "start"]]],
-  [down(CL, UNSTABLE, STABLE), [[["stab_classical"], CL + 10, 369, "start", "Suspension"]]],
-  [down(MOT, STABLE, ETA), [[["eta_periodization"], MOT + 10, 525, "start"]]],
+  [down(MOT, UNSTABLE, STABLE), [[["stab_motivic"], MOT + 10, 409, "start"]]],
+  [down(C2, UNSTABLE, STABLE), [[["stab_c2"], C2 + 10, 409, "start"]]],
+  [down(CL, UNSTABLE, STABLE), [[["stab_classical"], CL + 10, 409, "start", "Suspension"]]],
+  [down(MOT, STABLE, ETA), [[["eta_periodization"], MOT + 10, 565, "start"]]],
   [arc(UNSTABLE, -1), [[["complex_unstable", "real_unstable"], C2, UNSTABLE - 87, "middle", both]]],
   [arc(STABLE, 1), [[["complex_stable", "real_stable"], C2, STABLE + 99, "middle", both]]],
 ];
 const listOf = (id) =>
-  /realization|^(complex|real|etale)_/.test(id) ? "/maps/#maps-realization" : "/maps/#maps-groups";
+  /realization|^(complex|real|etale|c2)_/.test(id)
+    ? "/maps/#maps-realization"
+    : /^(fixed_points|underlying)_/.test(id)
+      ? "/maps/#maps-fixed-points"
+      : "/maps/#maps-groups";
 const labelHref = (ids) => (ids.length === 1 ? mapUrl(ids[0]) : listOf(ids[0]));
 
 const overview = (standalone) =>
   svg({
     id: "overview",
     title: `The ${ATLAS_ORDER.length} atlases of ${esc(SITE)} and the maps between them`,
-    width: 1140,
-    height: 640,
+    width: 1270,
+    height: 680,
     standalone,
     draw: (look, p) => {
       const node = ([id, [x, y]]) => {
@@ -209,10 +231,10 @@ const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC] = [
   [2.75, 1],
   [3.65, 1],
 ];
-const GROUP_PLACES = [SL, EXC, SP];
+const PLACES = [SL, SO, EXC, SP, SPHERES, STABLE_SPHERES];
 const ON_FLOOR = [
-  { motivic_sl: SL, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
-  { c2_unstable: SPHERES, c2_stable: STABLE_SPHERES },
+  { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
+  { c2_su: SL, c2_spin: SO, c2_exceptional: EXC, c2_sp: SP, c2_unstable: SPHERES, c2_stable: STABLE_SPHERES }, // prettier-ignore
   { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES }, // prettier-ignore
   { etale: SPHERES },
 ];
@@ -239,13 +261,20 @@ const drop = (place, from, to) => {
   return `M${x},${y + PLATE.h / 2} L${x},${at(...place, to)[1] - PLATE.h / 2 - 3}`;
 };
 const LEVEL_LINES = [
-  [0, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SPHERES, STABLE_SPHERES], [STABLE_SPHERES, PERIODIC]],
-  [1, [SPHERES, STABLE_SPHERES]],
+  [
+    0,
+    [SL, SPHERES],
+    [EXC, SPHERES],
+    [SP, SPHERES],
+    [SO, SPHERES],
+    [SPHERES, STABLE_SPHERES],
+    [STABLE_SPHERES, PERIODIC],
+  ],
+  [1, [SL, SPHERES], [SP, SPHERES], [SPHERES, STABLE_SPHERES]],
   [2, [SL, SPHERES], [EXC, SPHERES], [SP, SPHERES], [SO, SPHERES], [SPHERES, STABLE_SPHERES]],
 ];
 const DROPS = [
-  // the groups too pass the C₂ floor, through an empty place (no arrowhead there)
-  ...[...GROUP_PLACES, SPHERES, STABLE_SPHERES].flatMap((x) => [
+  ...PLACES.flatMap((x) => [
     [x, 0, 1],
     [x, 1, 2],
   ]),
@@ -277,18 +306,10 @@ const floors = (standalone) =>
       };
       const plate = (id, place, floor) => {
         const [x, y] = at(...place, floor);
-        const [name, kind] = FLOOR_WORDS[id] ?? [names(id)[0], floor ? names(id)[1] : "split"];
+        const [name, kind] = FLOOR_WORDS[id] ?? [names(id)[0], ["split", "with involution"][floor] ?? names(id)[1]];
         return (
           `<a href="${atlasPath(id)}" class="cm-node">${p.frame(x, y, PLATE.w, PLATE.h, familyOf(id))}` +
           `${p.text(x, y - 2, 14, name, { weight: 700 })}${p.text(x, y + 13, 11.5, kind, { fill: look.muted })}</a>`
-        );
-      };
-      // on the C₂ floor the places of the groups are empty: the atlas has none there
-      const empty = (place) => {
-        const [x, y] = at(...place, 1);
-        return (
-          p.frame(x, y, PLATE.w, PLATE.h, "c2", 'stroke-dasharray="4 4" stroke-opacity="0.7"') +
-          p.text(x, y + 4, 11.5, "no atlas yet", { fill: look.muted })
         );
       };
       // Painted from the lowest floor up: a plane covers what is under it, and lets it shine through.
@@ -297,16 +318,13 @@ const floors = (standalone) =>
         .map(
           (i) =>
             DROPS.filter(([, from]) => from === i)
-              .map(([place, from, to]) =>
-                p.line(drop(place, from, to), 'stroke-dasharray="6 4"', !(to === 1 && GROUP_PLACES.includes(place))),
-              )
+              .map(([place, from, to]) => p.line(drop(place, from, to), 'stroke-dasharray="6 4"'))
               .join("") +
             plane(FLOORS[i], i) +
             (LEVEL_LINES.find(([floor]) => floor === i) ?? [])
               .slice(1)
               .map(([a, b]) => p.line(level(a, b, i)))
               .join("") +
-            (i === 1 ? GROUP_PLACES.map(empty).join("") : "") +
             Object.entries(ON_FLOOR[i])
               .map(([id, place]) => plate(id, place, i))
               .join(""),
