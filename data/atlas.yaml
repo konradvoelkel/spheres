@@ -8891,9 +8891,10 @@ map_rules:
     level: sheaf
     status: proved
     statement: >-
-      The first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence, so every $\pi_{a,b}$ agrees.
+      The first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence, so every $\pi_{a,b}$ agrees. Information goes both ways. For $\pi_1$ the sphere gives the value ($\KMW_2$, from the Hurewicz theorem) and the group gives that $\pi_1$ is abelian. For $\pi_2$ the group comes first: Asok and Fasel compute it for $\operatorname{Sp}_2$, from $\operatorname{Sp}_2\to\operatorname{Sp}_4\to\mathbb{A}^4\smallsetminus0$ and symplectic K-theory, and the sphere inherits it. The atlas keeps both values on the page of the sphere.
     citations:
       - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+      - {ref: AsokFasel2014Duke, locator: 'introduction, before Theorem 3 (v5, p. 2); §3 (pp. 7–8)', note: 'π₂ of SL₂ = Sp₂ from the torsor Sp₄ → Sp₄/Sp₂ ≃ A⁴ ∖ 0 and symplectic K-theory'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -8910,9 +8911,10 @@ map_rules:
     level: sheaf
     status: proved
     statement: >-
-      A matrix of size $2$ is symplectic exactly if its determinant is $1$ (proved in Lean, `spTwoIso`), and the first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence.
+      A matrix of size $2$ is symplectic exactly if its determinant is $1$ (proved in Lean, `spTwoIso`), and the first column $\operatorname{SL}_2\to\mathbb{A}^2\smallsetminus0=S^{3,2}$ is an $\mathbb{A}^1$-weak equivalence. Information goes both ways. For $\pi_1$ the sphere gives the value ($\KMW_2$, from the Hurewicz theorem) and the group gives that $\pi_1$ is abelian. For $\pi_2$ the group comes first: Asok and Fasel compute it for $\operatorname{Sp}_2$, from $\operatorname{Sp}_2\to\operatorname{Sp}_4\to\mathbb{A}^4\smallsetminus0$ and symplectic K-theory, and the sphere inherits it. The atlas keeps both values on the page of the sphere.
     citations:
       - {ref: Morel2012, locator: 'ms Remarks 5.40 and 5.41', note: 'SL₂ → A² ∖ 0 is an A¹-weak equivalence; A² ∖ 0 is S¹ ∧ G_m^∧2'}
+      - {ref: AsokFasel2014Duke, locator: 'introduction, before Theorem 3 (v5, p. 2); §3 (pp. 7–8)', note: 'π₂ of SL₂ = Sp₂ from the torsor Sp₄ → Sp₄/Sp₂ ≃ A⁴ ∖ 0 and symplectic K-theory'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -9346,7 +9348,7 @@ families:
     status: proved
     value: {sheaf: KMW, index: 2 - b}
     statement: >-
-      $\pi^{\mathbb{A}^1}_1(\mathbb{A}^2\smallsetminus0)\cong\KMW_2$ (abelian, as $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$),
+      $\pi^{\mathbb{A}^1}_1(\mathbb{A}^2\smallsetminus0)\cong\KMW_2$ (the value from the sphere by the Hurewicz theorem; abelian, as $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$ is a group),
       hence $\pi_{1+b,b}(S^{3,2})\cong\KMW_{2-b}$. The case $b=2$ is the $\mathbb{A}^1$-Brouwer degree.
     techniques:
       - {id: a1_hurewicz, role: primary}
@@ -23923,8 +23925,9 @@ entries:
       (Asok–Fasel). Over a perfect field of characteristic $\neq2$ the kernel is
       $\mathbf{T}^{\prime}_4=\KMW_4/6h\KMW_4$, $h=1+\langle-1\rangle$, and the sequence
       $0\to\KMW_4/6h\KMW_4\to\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)\to\mathbf{GW}^2_3\to0$ does not split in abelian sheaves
-      (Du 2026, Theorem C for $m=0$; $\mathbf{GW}^2_3=\mathbf{K}^{\mathrm{Sp}}_3$). $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is
-      an $\mathbb{A}^1$-weak equivalence.
+      (Du 2026, Theorem C for $m=0$; $\mathbf{GW}^2_3=\mathbf{K}^{\mathrm{Sp}}_3$). Asok and Fasel compute it for the group
+      $\mathrm{SL}_2=\mathrm{Sp}_2$, from $\mathrm{Sp}_2\to\mathrm{Sp}_4\to\mathbb{A}^4\smallsetminus0$ and symplectic K-theory; the sphere inherits it, since
+      $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is an $\mathbb{A}^1$-weak equivalence.
     techniques:
       - {id: symplectic_fiber_sequences, role: primary}
       - {id: hermitian_k_theory, role: primary}
