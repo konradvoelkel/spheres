@@ -667,9 +667,7 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 def _split_spin(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """π_{a,b} of the split Spin_n, which has no motivic space in Lean yet."""
-    raise Unexpressible(
-        "the split spin groups have no Lean definition", "spin"
-    )
+    raise Unexpressible("the split spin groups have no Lean definition", "spin")
 
 
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:

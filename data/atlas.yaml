@@ -16212,7 +16212,7 @@ families:
     added: '2026-12-24'
   - id: mspin_stable_witt
     atlas: motivic_spin
-    title: '$\operatorname{Spin}_n$ in the stable range: the Witt sheaf in high weight'
+    title: '$\operatorname{Spin}_n$, stable range: Witt sheaf in high weight'
     params: [n, i, b]
     where: i >= 3 and n >= 2*i + 4 and i % 4 == 3 and b >= i + 2
     target: {n: n}
