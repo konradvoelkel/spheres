@@ -312,7 +312,7 @@ Needs Konrad:
   Lean: all five groups are defined (`ExceptionalGroups.lean`), nothing about them is proved (not even that they are compact and connected); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are checked only numerically (`lean/numerics/yokota_check.py`); open are these identities in Lean and the four maps
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
 - [ ] The motivic groups (G7), what stays open after the three atlases of SPEC §13.54: $\operatorname{SO}(n)$ and the split quadrics; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §6);
-  the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; the pages have not been looked at in a browser.
+  the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared; the forms of the groups and a $C_2$ atlas of groups (`research/motivic-groups.md` §9, for Konrad to decide).
   J from $\operatorname{SO}(n)$ is from memory, not to be entered.
 - [ ] Pages for the steps of a computation (`research/ext-pages-plan.md`, with a proposed change of the specification): Ext classical, over
   $\mathbb{C}$, $\mathbb{R}$, $C_2$ and over $BP_*BP$, then differentials and extensions. All decided 2026-12-21 (D5 in `research/interim-plan.md` §8, question 14: ℝ first, once its data is found outside charts).
