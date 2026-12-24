@@ -24,6 +24,18 @@ export const ATLAS_BUTTON = {
   motivic_exceptional: ["G₂ to E₈", "motivic"],
 };
 
+// The groups in two rows: a split group stands above its compact form; SO(n) has no motivic atlas. [column, row]; on a
+// phone the two are exchanged, as on the board. A group atlas without a place here follows after them.
+const GROUP_PLACE = {
+  motivic_sl: [1, 1],
+  motivic_sp: [3, 1],
+  motivic_exceptional: [4, 1],
+  classical_su: [1, 2],
+  classical_so: [2, 2],
+  classical_sp: [3, 2],
+  exceptional: [4, 2],
+};
+
 const BASE_BUTTON = {
   perfect_field: "perfect k",
   char0_field: "char 0",
@@ -97,9 +109,11 @@ export function consoleBar(a) {
     '<span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>\n' +
     `<div class="lc-row lc-atlases"><span class="lc-cap">Atlas</span>${atl}</div>\n` +
     `<div class="lc-row lc-atlases lc-groups"><span class="lc-cap" title="Lie groups">Groups</span>` +
-    `<div class="lc-btns" role="group" aria-label="Lie groups">` +
+    `<div class="lc-pairs" role="group" aria-label="Lie groups">` +
     `${ATLAS_ORDER.filter(isGroupAtlas)
-      .map((id) => button(id))
+      .map((id, i) => [id, GROUP_PLACE[id] ?? [i + 1, 3]])
+      .sort(([, [c1, r1]], [, [c2, r2]]) => r1 - r2 || c1 - c2)
+      .map(([id, [col, row]]) => button(id, `--col:${col};--row:${row}`))
       .join("")}</div></div>\n` +
     '<div class="lc-row" data-js><span class="lc-cap">Base</span>' +
     `<div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>\n` +

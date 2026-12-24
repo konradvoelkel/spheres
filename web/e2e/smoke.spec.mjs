@@ -48,6 +48,17 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await page.locator('.sphere-pick a[href="/motivic-sp/s/inf/"]').click();
   await expect(page).toHaveURL(/\/motivic-sp\/s\/inf\//);
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
+  // the selector: each split group in the column of its compact form, a row above it
+  const box = (id) => page.locator(`nav.lcars a[data-atlas="${id}"]`).boundingBox();
+  for (const [split, compact] of [
+    ["motivic_sl", "classical_su"],
+    ["motivic_sp", "classical_sp"],
+    ["motivic_exceptional", "exceptional"],
+  ]) {
+    const [a, b] = [await box(split), await box(compact)];
+    expect(Math.abs(a.x - b.x)).toBeLessThan(1);
+    expect(a.y + a.height).toBeLessThanOrEqual(b.y);
+  }
   await page.goto("/motivic-exceptional/s/8/");
   await expect(page.locator("h1")).toContainText("split exceptional groups");
   expect(w.foreign).toEqual([]);
