@@ -1,7 +1,8 @@
 # From Ext to the stems: which arguments are rules, and one procedure for them
 
 > 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it.
-> **Proposed:** the procedure of §4 (proof trees in the ledger, contradictions reported), and the order of the next rules in §7. **Decided:** nothing yet; the question for Konrad is in §8. No value of the atlas
+> **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`tau-extensions.md`, with the newer numbers).
+> **Proposed:** the rest of §4 and of §7. No value of the atlas
 > changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
 
 The question: `cmot` gives Ext over $\mathbb C$, `algnov` the Adams spectral sequence of $C\tau$. What people do after that looks like one trick after the other. Which of the tricks are instances of a rule that a
@@ -23,6 +24,8 @@ The *ledger* is the output of `scripts/complex_transport.py`: one verdict (perma
 
 Counted by reading the "proof" column of IWX's tables and, where it names a lemma, the lemma. The assignment is ours (list in the appendix); an argument that uses two methods is counted under the one that decides.
 *Differentials* are Tables 6 to 9 ($d_3$ and higher, 250 rows, 53 of which say "zero"), *extensions* Tables 15, 18, 21 (by 2, η, ν, 179 rows), *cycles* Table 5 (37 rows).
+
+*The column "Here" and the numbers of this note are those of 2026-12-23, before `tau-extensions.md`.*
 
 | | Kind of argument | differentials | extensions | cycles | Here |
 |---|---|---|---|---|---|
@@ -86,8 +89,8 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | C (tmf) | published classical data | deaths | yes | it is not our computation | have it, classically |
 | mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | not; φ is missing |
 | E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
-| Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | not |
-| Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | not |
+| Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`tau-extensions.md`), not for orders |
+| Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`tau-extensions.md`) |
 | Moss convergence | Massey products, differentials | a class detects a bracket | yes for $h$'s, else too many triples | crossing; which α is meant | not; `cmot_products` has the Massey products |
 | Generalized Leibniz, Mahowald trick | Ext and differentials of several spectra, maps | differentials, extensions | yes, if the spectra are chosen | crossing | not; M and F are special cases without the condition |
 | Shuffles | a table of brackets with indeterminacy | relations | no: the search has no natural end | indeterminacy; choice of elements | not |
@@ -252,8 +255,8 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 
 | | Rule | What it could bring, by count to stem 90 | Effort |
 |---|---|---|---|
-| 1 | Premises in the ledger, `facts.csv` (§4) | no new verdict; without it nothing further can be trusted or checked | small |
-| 2 | Exactness for τ, then extensions across τ | up to 58 of 179 extensions, 41 of the 103 missing to stem 80; orders of stems | medium; needs stems where little is open |
+| 1 | *Done:* premises in the ledger, `facts.csv` (§4) | no new verdict; without it nothing further can be trusted or checked | small |
+| 2 | *Done, but not for orders of stems:* exactness for τ, then extensions across τ | hoped for up to 41 of the 103 missing to stem 80; it brought 18 | medium; needs stems where little is open |
 | 3 | Full Leibniz rule for all pairs, and all classical $d_2$ as a table | up to 8 of 23 differentials | a longer product table from `cmot_products`; a run to be asked for |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
 | 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
@@ -261,9 +264,9 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 
 One small improvement of rule F is left: a lift that may die on a class that is already hit in the sphere need not count.
 
-## 8. The question for Konrad
+## 8. The question for Konrad, answered
 
-Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7), or shall a general engine for several spectra be planned at once? We propose the first.
+Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7), or shall a general engine for several spectra be planned at once? We proposed the first. Konrad, 2026-12-24: "1 now, plan 2 for later". The plan is `several-spectra-plan.md`.
 
 ## 9. Limits of this note
 
