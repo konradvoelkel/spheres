@@ -1905,7 +1905,10 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   The same holds for a family against an entry or table cell: E062 (zero against nonzero) and W063 only when the
   localizations agree; otherwise the integral side is localized first (W068 if they then differ), and an open
   integral family (`?`, nonzero) says nothing about a localized $0$ (the case of an open integral family known to contain
-  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the
+  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). Since 2026-12-24 a family is also compared
+  with the zeros of vanishing rules (E061) and of other families (E062), one finding for each pair, where its value is
+  certainly not $0$: a concrete summand, or an integral sheaf $\KMW_n$, $\GW$, $\W$, $\KM_n$. A group that is only
+  named, as $K^{(1)}_2\otimes\mathbb{Q}$, may be $0$. The cross-atlas checks (W065) and the
   exponent rules (E069) localize the same way; the map-rule checks E085 and W086 use integral values only.
 - **Which completion** (2026-12-04, from the literature lanes; the theorem not yet read for the atlas): the
   $H\mathbb{F}_2$-nilpotent completion that the motivic Adams spectral sequence converges to is the 2-completion
