@@ -24558,10 +24558,13 @@ element_tables:
       Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
       (`scripts/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
-      continue Toda's names from the stems to 19.
+      continue Toda's names from the stems to 19. The unstable tables use the names of Mimura, Mori and Oda ($\bar\rho$, $\phi$, $\delta$, $\mu_3$, $\zeta_3$); each generator says which of them it is, and up to what.
     citations:
       - {ref: Ravenel2003, locator: 'Tables A3.3 (p. 367) and A3.4 (p. 369)', role: confirmation, note: 'the 2-primary elements outside the v₁-periodic part, with their Adams classes; α₁β₁², β₂ and α₁β₂ at 3'}
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 15, 18 and 24 (v3, pp. 97, 125, 127, 134)', role: confirmation, note: 'ρ₂₃ and μ₂₅ with their classes; the hidden products by 2, η and σ'}
+      - {ref: MimuraMoriOda1975, locator: 'Theorem 1.2 and Remark 1.3, p. 5', role: confirmation, note: 'ρ̄ generates the image of J; φ and δ are products stably'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (22)–(28), pp. 461–462', role: confirmation, note: 'the groups with generators; εκ = η²κ̄, σμ̄ = ηρ̄, εκ̄ = κ²'}
+      - {ref: MiyauchiMukai2017, locator: '(2.66) and (2.88), pp. 327, 329', role: confirmation, note: 'ηφ ≡ δ and σω ≡ φ, for the names φ and δ of Mimura, Mori and Oda'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'the rows of all six tables read on page images. The classes at 2 come from the atlas''s own tables; the orders agree with its values for these stems, with the one hidden extension (tests/test_low_stems.py)'}
     added: '2026-12-23'
     ext: low-stems-2
@@ -24569,27 +24572,27 @@ element_tables:
       - {name: '\sigma^3', source: {k: 21}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, note: 'the class is also $h_3^3$'}
       - {name: '\eta\bar\kappa', source: {k: 21}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}}
       - {name: '\nu\bar\sigma', source: {k: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}}
-      - {name: '\eta^2\bar\kappa', source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
-      - {name: '\eta^*\sigma', source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
+      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^*\sigma', called: [{name: '\phi', up_to: '$4\nu\bar\kappa$'}], source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
       - {name: '\nu\bar\kappa', source: {k: 23}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, note: 'of order 8, not 4 as the column of classes suggests: $4\nu=\eta^3$, and $\eta^3\bar\kappa$ is not zero'}
       - {name: '4\nu\bar\kappa', source: {k: 23}, order: 2, filtration: 9, detected_by: {class: 'P h1 d0'}}
-      - {name: '\rho_{23}', source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
+      - {name: '\rho_{23}', called: [{name: '\bar\rho', up_to: 'an odd multiple and elements of $\{\nu\bar\kappa,\eta^*\sigma\}$'}], source: {k: 23}, order: 16, basis: true, filtration: 9, detected_by: {class: 'h0^2 i'}, note: 'generates the image of J at 2; in the Toda bracket $\langle\sigma,16,2\rho_{15}\rangle$ (Isaksen–Wang–Xu)'}
       - {name: '\alpha_6''', source: {k: 23}, order: 9, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_1\beta_1^2', source: {k: 23}, order: 3, basis: true}
       - {name: '\alpha_{3,5}', source: {k: 23}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{2,7}', source: {k: 23}, order: 7, basis: true, note: 'generates the image of J at 7'}
       - {name: '\alpha_{1,13}', source: {k: 23}, order: 13, basis: true, note: 'generates the image of J at 13'}
-      - {name: '\eta\eta^*\sigma', source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
-      - {name: '\eta\rho_{23}', source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
-      - {name: '\eta^2\rho_{23}', source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
-      - {name: '\mu_{25}', source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
+      - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}}
+      - {name: '\eta\rho_{23}', aliases: ['\bar\mu\sigma'], source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^2\rho_{23}', aliases: ['\eta\bar\mu\sigma'], source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
+      - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
       - {name: '\nu^2\bar\kappa', source: {k: 26}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}}
-      - {name: '\eta\mu_{25}', source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
+      - {name: '\eta\mu_{25}', aliases: ['\eta\mu_3'], source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
       - {name: '\beta_2', source: {k: 26}, order: 3, basis: true}
-      - {name: '\zeta_{27}', source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
+      - {name: '\zeta_{27}', called: [{name: '\zeta_3', up_to: 'an odd multiple'}], source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
       - {name: '4\zeta_{27}', source: {k: 27}, order: 2, filtration: 15, detected_by: {class: 'P^3 h1^3'}, note: 'equal to $\eta^2\mu_{25}$ by our table'}
       - {name: '\alpha_7', source: {k: 27}, order: 3, basis: true, note: 'generates the image of J at 3'}
-      - {name: '\kappa^2', source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
+      - {name: '\kappa^2', aliases: ['\varepsilon\bar\kappa'], source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
       - {name: '\alpha_1\beta_2', source: {k: 29}, order: 3, basis: true}
   - id: unstable_elements_stems_1_to_7
     atlas: classical_unstable
@@ -34492,6 +34495,34 @@ errata:
       basis: source
     atlas_choice: >-
       The generators (`unstable_elements_stems_20_to_22`) use the corrected formulas.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: read on the page images of the journal version}
+    added: '2026-12-25'
+  - id: mimura_mori_oda_1975_misprints
+    kind: misprint
+    title: 'Mimura, Mori and Oda 1975: seven misprints'
+    statement: >-
+      Seven places in the computation of the stems 23 and 24 have a wrong index, letter or number. Each is corrected by the context, and no result is affected.
+    correction:
+      ref: MimuraMoriOda1975
+      place: 'Theorem 1.1 (a) (p. 2); p. 24, three times; p. 28; (5.38) and (5.39) (p. 40)'
+      printed: '$\pi^5_{29}$ and $\pi^6_{28}$ in stem 23; $\Delta(\eta^*_{17})$ modulo $\sigma_8\circ\mu_{22}$; a second (4.12) after (4.20); $4E^3\bar\rho$; $H(\eta_{45})=2\sigma^*_{22}$; $\sigma''_{20}\equiv0$; $\sigma_{19}\circ\bar\mu_{19}$'
+      correct: '$\pi^5_{28}$ and $\pi^6_{29}$; modulo $\sigma_8^2\circ\mu_{22}$; (4.21); $4E^3\bar\rho''$; $\Delta(\eta_{45})=2\sigma^*_{22}$; $\bar\sigma''_{20}\equiv0$; $\sigma_{19}\circ\bar\mu_{26}$'
+    sources:
+      - {ref: MimuraMoriOda1975, locator: 'Remark 1.3 (p. 5) and the proof of (5.38) (p. 40)', says: '$\phi_5\in\pi^5_{28}$; it is enough to show $\bar\sigma''\equiv0$ in the stable range'}
+      - {ref: MiyauchiMukai2017, locator: '(2.93) (p. 329)', says: '$P(\eta^*_{17})$ is known modulo $\sigma_8^2\mu_{22}$ and three other elements'}
+    about:
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 28}}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 29}}
+    resolution:
+      state: resolved
+      text: >-
+        Degrees and spheres decide: in the 23-stem $\pi^n_i$ has $i=n+23$, $\sigma_8\circ\mu_{22}$ and $\sigma_{19}\circ\bar\mu_{19}$ are no compositions, and $\eta_{45}\in\pi_{46}(S^{45})$ has the image $2\sigma^*_{22}\in\pi_{44}(S^{22})$ under $\Delta$, not under $H$.
+        The element of (4.20) and (4.21) is $\bar\rho'$, and the proof of (5.38) is about $\bar\sigma'$.
+      by:
+        - {ref: MimuraMoriOda1975, locator: 'Remark 1.3 (p. 5), (4.20) (p. 24) and the proof of (5.38) (p. 40)'}
+      basis: source
+    atlas_choice: >-
+      The groups and the generators (`unstable_elements_stems_23_to_24`) use the corrected formulas.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: read on the page images of the journal version}
     added: '2026-12-25'
   - id: mimura_1965_pi_36_s_14

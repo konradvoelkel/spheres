@@ -13,6 +13,9 @@ const AT = new Map();
 for (const t of TABLES)
   for (const e of t.elements) for (const n of [e.name, ...(e.aliases || [])]) AT.set(n, { ...e, k: e.source.k });
 
+/** Names of a source that agree with an element of a stem page only up to other elements. */
+const CALLED = new Map(TABLES.flatMap((t) => t.elements.flatMap((e) => (e.called || []).map((c) => [c.name, AT.get(e.name)]))));
+
 /** The stem a relation lands in: the sum of its terms' stems, one more for a bracket. */
 const landing = (r) => r.of.reduce((s, n) => s + AT.get(n).k, r.kind === "toda_bracket" ? 1 : 0);
 const factor = (n) => (/[+]/.test(n) ? `(${n})` : n);
@@ -41,6 +44,7 @@ function whatHtml(e) {
   const bs = RELATIONS.filter((r) => r.kind === "toda_bracket" && names.includes(r.equals));
   return [
     ...(e.aliases || []).filter((a) => !/_\{?\d|^\\epsilon$/.test(a)).map((a) => tex(`=${a}`)),
+    ...(e.called || []).map((c) => `called ${tex(c.name)} in the unstable groups, up to ${inline(c.up_to, "elements")}`),
     ...(e.note ? [inline(e.note, "elements")] : []),
     ...bs.map((r) => `in the Toda bracket ${tex(`\\langle ${r.of.join(",")}\\rangle`)}`),
   ].join("; ");
@@ -66,7 +70,7 @@ const combination = (s) =>
     const m = /^(\d+)(.+)$/.exec(x);
     return BORN.has(x) || !m ? [1, x] : [+m[1], m[2]];
   });
-/** The names of an unstable source that the page of the stem does not have, with their orders: which element there they are, no source read says. */
+/** The names of an unstable source in the stems from 30 on, whose pages have no generators yet, with their orders. */
 const FOREIGN = new Map();
 /** The η₄ of Miyauchi and Mukai lies in stem 32; it is η₅ where η_j lies in stem 2^j, as our η₄ of stem 16 does. */
 const RENAMED = { "32 \\eta_4": "\\eta_5" };
@@ -85,9 +89,9 @@ function stably(e) {
   const sum = new Map();
   if (!e.suspends_to) {
     const name = RENAMED[`${e.k} ${stableName(e.name)}`] ?? stableName(e.name);
-    const known = AT.get(name);
+    const known = AT.get(name) ?? CALLED.get(name);
     if (known?.k === e.k) return sum.set(known.name, 1); // the name its page has, not an alias
-    if (known) throw new Error(`elements: ${name} is an element of stem ${known.k}, not ${e.k}`);
+    if (known || e.k < 30) throw new Error(`elements: ${name} is an element of stem ${known?.k}, not ${e.k}`);
     FOREIGN.set(name, e.order);
     return sum.set(name, 1);
   }
@@ -100,6 +104,9 @@ function stably(e) {
   return sum;
 }
 const order = (e) => (e.order === "infinite" ? "∞" : e.order);
+/** Whether the stable image is known only up to other elements, those the page of the stem names. */
+const upTo = (e) => (e.suspends_to ? combination(e.suspends_to).some(([, up]) => upTo(BORN.get(up))) : CALLED.has(stableName(e.name)));
+const image = (e, st) => (upTo(e) ? "\\equiv " : "") + sumTex(st);
 const sumTex = (sum) => [...sum].map(([name, c]) => (c === 1 ? name : `${c}${name}`)).join("+");
 
 /** The drawer's line for an unstable group. */
@@ -133,16 +140,16 @@ export function sphereElementsHtml(n) {
         return (
           `<tr><td><a href="#pi-${n + e.k}">${e.k}</a></td><th scope="row">${tex(e.name)}</th><td>${order(e)}</td>` +
           `<td>${e.suspends_to ? tex(e.suspends_to) : leftOut(e) ? "not listed" : "stable"}</td>` +
-          `<td>${!st ? "" : !st.size ? "0" : generators(e.k).length ? `<a href="${stemUrl(e.k)}#generators">${tex(sumTex(st))}</a>` : tex(sumTex(st))}</td>` +
+          `<td>${!st ? "" : !st.size ? "0" : generators(e.k).length ? `<a href="${stemUrl(e.k)}#generators">${tex(image(e, st))}</a>` : tex(image(e, st))}</td>` +
           `<td>${e.hopf_invariant ? tex(e.hopf_invariant) : ""}</td><td>${e.note ? inline(e.note, "elements") : ""}</td></tr>`
         );
       })
       .join("")}</tbody></table></div>\n` +
     `<p class="legend">Hopf invariants are up to sign. ${
       mine.some((e) => [...(stably(e) ?? new Map()).keys()].some((x) => !AT.has(x)))
-        ? "From stem 22 on some stable elements have the name of the source here, and the page of the stem has other generators; which combination of those they are is not worked out. "
+        ? "From stem 30 on the stable elements have the names of the source, and the pages of the stems have no generators yet. "
         : ""
-    }Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
+    }${mine.some((e) => stably(e)?.size && upTo(e)) ? "≡ means equal up to the elements that the page of the stem names. " : ""}Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
   );
 }
 
@@ -154,7 +161,7 @@ export function bornHtml(k) {
     const st = stably(e);
     return (
       `<li>on <a href="${sphereUrl(e.n)}#generators">S<sup>${e.n}</sup></a>: ${tex(e.name)}, with Hopf invariant ${tex(e.hopf_invariant)}; ` +
-      `${!st ? "its stable image is not known to us" : st.size ? `stably ${tex(sumTex(st))}` : "stably zero"}</li>`
+      `${!st ? "its stable image is not known to us" : st.size ? `stably ${tex(image(e, st))}` : "stably zero"}</li>`
     );
   });
   return `<p>Where the elements at the prime 2 come from, sphere by sphere:</p><ul>${lis.join("")}</ul>\n`;

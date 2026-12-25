@@ -5216,6 +5216,14 @@ All on page images of the journal versions.
 - **Our conclusion:** $E(\sigma_{11}\xi_{18}\sigma_{36})=0$, from the relation $\sigma_{12}\xi_{19}=2\xi_{12}\sigma_{30}$ (2.63) and the exponent 2 of $\pi_{44}(S^{12})$; the paper lists the image of $E$ without it.
 - **Checked:** orders against the atlas's values in both stems, the exact sequence of $E$, $H$ and Δ for every sphere in stem 32 and for $n\leq8$ in stem 33, compositions, and the stable group.
 
+## Log, 2026-12-25 (Claude, stable names in stems 22 to 28, and misprints in Mimura–Mori–Oda 1975)
+
+- **Read on page images:** Bruner and Rognes 2021, Theorem 11.61 (8)–(36), pp. 461–462 (authors' version); Mimura, Mori and Oda 1975, pp. 2, 5, 24, 28, 39, 40; Miyauchi and Mukai 2017, (2.56)–(2.93), pp. 327–329.
+- **Equal:** $\varepsilon\kappa=\eta^2\bar\kappa$, $\bar\mu\sigma=\eta\rho_{23}$ and $\varepsilon\bar\kappa=\kappa^2$ are stated by Bruner and Rognes. $\eta\bar\mu\sigma=\eta^2\rho_{23}$ and $\eta\mu_3=\eta\mu_{25}$ follow, the second as $\eta^3\rho_{23}=4\nu\rho_{23}=0$.
+- **Up to other elements, our conclusion:** $\phi\equiv\sigma\omega$ modulo $4\nu\bar\kappa$ (2.88), and $\omega$ and $\eta^*$ differ stably at most by $\eta\rho$ (Toda, Proposition 12.20), on which $\sigma$ is zero; so $\phi\equiv\eta^*\sigma$.
+  $\delta\equiv\eta\phi$ modulo $\bar\mu\sigma$ (2.66), as $E\varepsilon'$ is $2\nu\sigma=0$ stably; so $\delta\equiv\eta\eta^*\sigma$. For $\bar\rho$, $\mu_3$ and $\zeta_3$ the orders and the bases leave no more than what `up_to` says.
+- **Misprints:** seven, in the erratum `mimura_mori_oda_1975_misprints`; no result is affected.
+
 ## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
 
 - Belmont–Isaksen, arXiv 2001.03606v1 (SHA-256 787fa9a27c2d57ec), on page images: Tables 4 and 5 (pp. 26–27), 7 and 8 (pp. 29–30), 12 to 17 (pp. 34–36). In the text layer: Propositions 6.1 and 6.2, Theorem 6.11, Propositions 7.8 and 7.10, Theorems 8.6 and 8.13,
