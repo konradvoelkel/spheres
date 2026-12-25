@@ -1291,4 +1291,104 @@ theorem su4_degree_28_integral.n4_i28 :
   sorry
 -- ATLAS-STUB-END: su4_degree_28_integral.n4_i28
 
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i28  sha256:7649ecbe79e028cd
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i28`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16380 + Z/12 + Z/2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i28 :
+    Nonempty (Additive (SUPi 3 28) ≃+ ZMod 16380 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i28
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i29  sha256:8a6a9805d0db964e
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i29`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/6 + Z/3. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i29 :
+    Nonempty (Additive (SUPi 3 29) ≃+ ZMod 12 × ZMod 6 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i29
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i30  sha256:2a002d5b988bae63
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i30`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/6 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i30 :
+    Nonempty (Additive (SUPi 3 30) ≃+ ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i30
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i31  sha256:3dfea3b84def7e53
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i31`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i31 :
+    Nonempty (Additive (SUPi 3 31) ≃+ ZMod 12 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i31
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i32  sha256:1ec07a0957592b51
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i32`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i32 :
+    Nonempty (Additive (SUPi 3 32) ≃+ ZMod 12 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i32
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i33  sha256:d24c1440edfffc76
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i33`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/60 + (Z/2)^2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i33 :
+    Nonempty (Additive (SUPi 3 33) ≃+ ZMod 60 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i33
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i34  sha256:ea883fe8a6ec5e54
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i34`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1020 + Z/6 + (Z/2)^3. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i34 :
+    Nonempty (Additive (SUPi 3 34) ≃+ ZMod 1020 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i34
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i35  sha256:ab1e753d3e530ef3
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i35`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/60 + Z/12 + Z/6 + Z/2. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i35 :
+    Nonempty (Additive (SUPi 3 35) ≃+ ZMod 60 × ZMod 12 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i35
+
+-- ATLAS-STUB-BEGIN: su3_degrees_28_to_36_integral.n3_i36  sha256:f41f75806845c9a9
+/-- Atlas table cell `su3_degrees_28_to_36_integral.n3_i36`: $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1020 + (Z/6)^2 + Z/3. See https://spheres.konradvoelkel.com/su/t/su3_degrees_28_to_36_integral/ -/
+theorem su3_degrees_28_to_36_integral.n3_i36 :
+    Nonempty (Additive (SUPi 3 36) ≃+ ZMod 1020 × (ZMod 6 × ZMod 6) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su3_degrees_28_to_36_integral.n3_i36
+
+-- ATLAS-STUB-BEGIN: su4_degree_29_integral.n4_i29  sha256:8dd61eab932693b8
+/-- Atlas table cell `su4_degree_29_integral.n4_i29`: $\pi_{29}(\operatorname{SU}(4))$, from its primary parts.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/144 + Z/6 + (Z/2)^3. See https://spheres.konradvoelkel.com/su/t/su4_degree_29_integral/ -/
+theorem su4_degree_29_integral.n4_i29 :
+    Nonempty (Additive (SUPi 4 29) ≃+ ZMod 144 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su4_degree_29_integral.n4_i29
+
 end AtlasOfSpheres.ClassicalSU

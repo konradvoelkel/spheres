@@ -2331,6 +2331,18 @@ vocabularies:
       role: sheaf
       description: >-
         The $j$-fold contraction of the sheaf $\mathbf{D}_m$.
+    - id: DWendtp
+      plain: "D'_#0"
+      latex: '\mathbf{D}^{\prime}_{#0}'
+      role: sheaf
+      description: >-
+        Our name for the cokernel of the boundary map from $\pi_m(\operatorname{Spin}_{2m+2})$ to the first homotopy sheaf $\KMW_m\oplus\KMW_{m+1}$ of $\operatorname{Spin}_{2m+2}/\operatorname{Spin}_{2m}$.
+    - id: DWendtpc
+      plain: "D'_#0^(-#1)"
+      latex: '(\mathbf{D}^{\prime}_{#0})_{-#1}'
+      role: sheaf
+      description: >-
+        The $j$-fold contraction of the sheaf $\mathbf{D}'_m$.
     - id: Tprimec
       plain: "T'_#0^(-#1)"
       latex: '(\mathbf{T}^{\prime}_{#0})_{-#1}'
@@ -17861,6 +17873,69 @@ families:
       note: >-
         Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact.
     added: '2026-12-25'
+  - id: mspin_first_unstable_even
+    atlas: motivic_spin
+    title: '$\pi_{m-1}(\operatorname{Spin}_{2m})$: the first unstable sheaf'
+    params: [m]
+    where: m >= 5 and m < 1000
+    target: {n: 2*m}
+    source: {a: m - 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbf{D}^{\prime}_{@{m}}\mathbin{.}\GWsh^{0}_{@{m}}', plain: "D'_@{m} . GW^0_@{m}", extension: {sub: '\mathbf{D}^{\prime}_{@{m}}', quotient: '\GWsh^{0}_{@{m}}', split: unknown}}
+    statement: >-
+      There is an exact sequence $\pi_m(\operatorname{Spin}_{2m+2})\to\KMW_m\oplus\KMW_{m+1}\to\pi_{m-1}^{\mathbb{A}^1}(\operatorname{Spin}_{2m})\to\GWsh^0_m\to0$ over a field of characteristic $\neq2$. The sum is the first sheaf of the Stiefel variety $V=\operatorname{Spin}_{2m+2}/\operatorname{Spin}_{2m}$. We write $\mathbf{D}'_m$ for the cokernel of the first map, which we do not know.
+    sketch: >-
+      $V$ is the space of orthogonal pairs $(v,w)$ in the split form $\sum x_iy_i$ of rank $2m+2$ with $q(v)=1$ and $q(w)=-1$. Projection to $v$ is a fibre sequence $Q_{2m}\to V\to Q_{2m+1}$, and $w=(x,-y)$ for $v=(x,y)$ is a section: $q(w)=-\sum x_iy_i=-1$, and $v$ and $w$ are orthogonal since $-\sum x_iy_i+\sum x_iy_i=0$.
+      Both $Q_{2m}\simeq S^{2m,m}$ and $Q_{2m+1}\simeq S^{2m+1,m+1}$ are $(m-1)$-connected, with $\pi_m$ equal to $\KMW_m$ and $\KMW_{m+1}$, so $\pi_m(V)$ is their sum. In the sequence of $\operatorname{Spin}_{2m}\to\operatorname{Spin}_{2m+2}\to V$ the group $\pi_{m-1}(\operatorname{Spin}_{2m+2})\cong\GWsh^0_m$ is stable and $\pi_{m-1}(V)=0$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'the same argument for odd rank, with the Stiefel variety V_(2,2m+1)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
+    added: '2026-12-25'
+  - id: mspin_first_unstable_even_contracted
+    atlas: motivic_spin
+    title: 'Contractions of $\pi_{m-1}(\operatorname{Spin}_{2m})$'
+    params: [m, b]
+    where: m >= 5 and m < 1000 and b >= 1 and b <= m
+    target: {n: 2*m}
+    source: {a: m - 1 + b, b: b}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value: {latex: '(\mathbf{D}^{\prime}_{@{m}})_{-@{b}}\mathbin{.}\GWsh^{@{-b}}_{@{m-b}}', plain: "D'_@{m}^(-@{b}) . GW^@{-b}_@{m-b}", extension: {sub: '(\mathbf{D}^{\prime}_{@{m}})_{-@{b}}', quotient: '\GWsh^{@{-b}}_{@{m-b}}', split: unknown}}
+    statement: >-
+      For $1\leq b\leq m$ there is a short exact sequence $0\to(\mathbf{D}'_m)_{-b}\to\pi_{m-1+b,b}(\operatorname{Spin}_{2m})\to\GWsh^{-b}_{m-b}\to0$, and $(\mathbf{D}'_m)_{-b}$ is a quotient of $\KMW_{m-b}\oplus\KMW_{m+1-b}$ (`mspin_first_unstable_even`).
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Wendt2018WittCancellation, locator: 'Proposition A.3 and its proof (v1, pp. 25–26)', note: 'the same argument for odd rank, with the Stiefel variety V_(2,2m+1)'}
+      - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokFasel2014Duke, locator: 'Proposition 4.4 (v5, p. 12)', note: '(GW^j_i)_(−1) = GW^(j−1)_(i−1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
+    added: '2026-12-25'
   - id: mspin_first_unstable_witt
     atlas: motivic_spin
     title: '$\pi_{m-2}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, in high weight'
@@ -25586,7 +25661,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\pi_{28}(\operatorname{SU}(4))$: the odd component is that of $\pi_{28}(S^5)$, $\mathbb{Z}/4095\oplus\mathbb{Z}/3$. No source at hand states the integral group. For $\operatorname{SU}(3)$ the exact sequences give the order $4095$ of the odd component, but not whether its $3$-part is cyclic.
+      $\pi_{28}(\operatorname{SU}(4))$: the odd component is that of $\pi_{28}(S^5)$, $\mathbb{Z}/4095\oplus\mathbb{Z}/3$. No source at hand states the integral group.
     sketch: >-
       In $\operatorname{Sp}(2)\to\operatorname{SU}(4)\to S^5$ the groups $\pi_{28}(\operatorname{Sp}(2))$ and $\pi_{27}(\operatorname{Sp}(2))$ have no odd torsion (`sp2_degree_28_integral`), so $\pi_{28}(\operatorname{SU}(4))\to\pi_{28}(S^5)$ is an isomorphism at odd primes.
     techniques: []
@@ -25602,6 +25677,62 @@ tables:
     added: '2026-12-25'
     cells:
       - {target: {n: 4}, source: {i: 28}, value: {latex: '\mathbb{Z}/32760\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/32760 + Z/12 + (Z/2)^2'}}
+  - id: su3_degrees_28_to_36_integral
+    atlas: classical_su
+    title: '$\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$, from the primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The integral groups $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$. Away from $2$ they are $\pi_i(S^3)\oplus\pi_i(S^5)$, by Harris's splitting: $\operatorname{SU}(3)/\operatorname{SO}(3)$ is $S^5$ there. The 2-primary components are Oda's. No source at hand states these integral groups.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
+      - {ref: Harris1961, locator: '(2) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n+1)) ≅ π_i(SO(2n+1)) ⊕ π_i(SU(2n+1)/SO(2n+1))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The 2-primary components, the splitting and the odd components of the sphere groups were read earlier; putting them together is ours. The same sum gives the integral groups of the atlas in degrees 24 to 27.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '\mathbb{Z}/16380\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/16380 + Z/12 + Z/2'}}
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3', plain: 'Z/12 + Z/6 + Z/3'}}
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + Z/6 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 31}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 32}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/60\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/60 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '\mathbb{Z}/1020\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/1020 + Z/6 + (Z/2)^3'}}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '\mathbb{Z}/60\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/60 + Z/12 + Z/6 + Z/2'}}
+      - {target: {n: 3}, source: {i: 36}, value: {latex: '\mathbb{Z}/1020\oplus(\mathbb{Z}/6)^{2}\oplus\mathbb{Z}/3', plain: 'Z/1020 + (Z/6)^2 + Z/3'}}
+  - id: su4_degree_29_integral
+    atlas: classical_su
+    title: '$\pi_{29}(\operatorname{SU}(4))$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{29}(\operatorname{SU}(4))\cong\mathbb{Z}/144\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^3$. Away from $2$ it is $\pi_{29}(\operatorname{Sp}(2))\oplus\pi_{29}(S^5)$ by Harris, that is $\mathbb{Z}/9\oplus\mathbb{Z}/3$ (`sp2_degree_29_integral`). No source at hand states the integral group.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
+      - {ref: Harris1961, locator: '(1) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        The 2-primary component, the splitting and the sphere groups were read earlier; putting them together is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/144\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/144 + Z/6 + (Z/2)^3'}}
   - id: oda_1978_sp
     atlas: classical_sp
     title: '2-primary components of $\pi_i(\operatorname{Sp}(2))$, $24\leq i\leq36$ (Oda 1978)'
@@ -25662,6 +25793,35 @@ tables:
     added: '2026-12-25'
     cells:
       - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+  - id: sp2_degree_29_integral
+    atlas: classical_sp
+    title: '$\pi_{29}(\operatorname{Sp}(2))$, from its primary parts'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{29}(\operatorname{Sp}(2))\cong\mathbb{Z}/144\oplus(\mathbb{Z}/2)^3$. The 2-primary component is Oda's; the odd component is $\mathbb{Z}/9$. No source at hand states the integral group.
+    sketch: >-
+      In $S^3\to\operatorname{Sp}(2)\to S^7$ the boundary map sends $E^2\xi$ to $\pm\alpha_1(3)\circ E\xi$ for $\xi\in\pi_{28}(S^5;3)$. This is the map $G$ of Toda's sequence $\pi_{30}(S^7)\xrightarrow{\Delta}\pi_{28}(S^5)\xrightarrow{G}\pi_{29}(S^3)$, exact at $3$.
+      Here $\pi_{28}(S^5;3)=\mathbb{Z}/9\oplus\mathbb{Z}/3$, its double suspension to $\pi_{30}(S^7;3)$ is an isomorphism and $\Delta E^2$ is multiplication by $3$, so the image of $G$ has order $9$, the order of $\pi_{29}(S^3;3)$, and $G$ is onto. Hence $\pi_{29}(\operatorname{Sp}(2);3)$
+      is the kernel of $\pi_{29}(S^7;3)=\mathbb{Z}/9\to\pi_{28}(S^3;3)=0$. At $p\geq5$ the groups of both spheres are $0$ in degree $29$.
+    techniques: []
+    citations:
+      - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_sp`)'}
+      - {ref: Toda2003, locator: 'Theorem 2.4 (p. 10)', note: 'the sequence, exact at p, and G(ξ) = α₁(3)∘E(ξ)'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-25'
+      note: >-
+        Toda's Theorem 2.4 read on the page image; the 2-primary components and the sphere groups with their suspensions are the atlas's, read earlier. The argument is ours.
+    added: '2026-12-25'
+    cells:
+      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/144\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/144 + (Z/2)^3'}}
   - id: yang_2026_so_29
     atlas: classical_so
     title: '2-primary components of $\pi_{29}(\operatorname{SO}(n))$ (Yang et al. 2026)'

@@ -8,6 +8,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 - **Ext over ℝ with names and charts** ([`/ext/motivic-r/classes/`](https://spheres.konradvoelkel.com/ext/motivic-r/classes/)): the generators over $\mathbb{F}_2[\rho]$ to stem 30 and coweight 12, with $\rho$-torsion and products by $h_0$ and $h_1$, computed by us. And
   **131 stable groups over ℝ**, completed at 2, in cells that were empty: the $C_2$-equivariant groups carried over by realization, which is our step; the orders of Ext confirm them. For this the groups over $C_2$ in Milnor–Witt degrees 8 to 12 are entered to stem 13, after Iriye
   (`SPEC.md` §13.58).
+- **More integral groups**, concluded here from the primary parts: $\operatorname{SU}(3)$ in degrees 28 to 36, $\operatorname{Sp}(2)$ and $\operatorname{SU}(4)$ in degree 29. And the first sheaf outside the stable range of the split $\operatorname{Spin}_n$ for even $n\geq10$, as an extension, by an
+  argument of our own (`SPEC.md` §13.56).
 - **Generators of the stable stems 30 to 60**, from the $E_\infty$-page that Isaksen, Wang and Xu publish and, at 3, Toda's list of 2003; the orders agree with the groups of every stem (`SPEC.md` §13.52).
 - **Generators at the odd primes.** The unstable groups at 3 in the stems 20 to 32 after Toda's diagrams of 2003, and at 5, 7, 11, 13, 17 and 19 in the stems 1 to 42 after his theorem of 1965, on every sphere to the first stable one, with order and suspension
   (`SPEC.md` §13.53). The five classes at 3 that had no name are $\alpha^*_4$ and $\alpha^*_5$. All orders agree with the values of the atlas.
