@@ -70,7 +70,7 @@ Take a finite complex $X$ of type $n$ with a $v_n$-self-map $v$. There are two w
 
 There is a map $v^{-1}X\to L_{K(n)}X$. The telescope conjecture says that it is an equivalence [@Ravenel1992Orange, 7.5.5]; Ravenel's first version, of 1984, is in terms of Bousfield classes [@Ravenel1984, 10.5].
 
-| Height | State, at every prime | Source |
+| $n$ | State, at every prime | Source |
 |---|---|---|
 | 0 | true, trivially | [@Ravenel1992Orange, p. 76] |
 | 1 | proved, published | [@Ravenel1984, Theorem 10.12]; Mahowald ($p=2$) and Miller ($p$ odd), as credited in [@BurklundHahnLevySchlank2023, p. 3] |

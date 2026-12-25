@@ -64,7 +64,7 @@ $$
 d_{12}(h_6^2)=h_1h_4x_{109,12},
 $$
 
-and a separate argument near stem 126 excludes it. It uses tables of differentials from the program [@LinWangXu2024, pp. 5–6; Propositions 7.8 and 7.9].
+and a separate argument near stem 126 excludes it. It uses tables of differentials from the program [@LinWangXu2024, pp. 5–6, Propositions 7.8 and 7.9].
 
 **Its standing.** The paper is arXiv 2412.10879, of December 2024; we read version 2, of February 2025. On 25 December 2026 neither arXiv nor the third author's page names a journal for it, and we found no published version. We therefore treat it as a preprint.
 
