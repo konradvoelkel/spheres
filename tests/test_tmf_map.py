@@ -127,3 +127,20 @@ def test_what_maps_to_a_class_with_a_differential_does_not_survive() -> None:
     u.b = SimpleNamespace(d2={k: {2: 1}})
     assert u.stopped(k) == 2
     assert u.stopped((11, 3)) == 0
+
+
+def test_a_source_beside_an_undetermined_class_may_survive() -> None:
+    """z is undetermined from E_3 on: if d_4(z) = d_4(s), then z + s is permanent, so s is not counted; a d_2 is."""
+    k = (10, 3)
+    m: list[tm.Monomial] = [(0,), (1,), (2,)]
+    tmf = object.__new__(tm.Tmf)
+    tmf.basis = {k: m}
+    tmf.index = {x: i for i, x in enumerate(m)}
+    tmf.rows = {k: [(1, None, 3, None), (2, None, 4, 1), (4, None, 2, 1)]}
+    u = object.__new__(tm.UnitMap)
+    u.tmf = tmf
+    u.at = {k: tm.Echelon()}
+    for i, x in enumerate(m):
+        u.at[k].add(1 << i, frozenset({x}))
+    u.b = SimpleNamespace(d2={})
+    assert u.stopped(k) == 1

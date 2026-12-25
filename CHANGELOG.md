@@ -9,6 +9,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   statement changed, all 162 proofs stand. mathlib's docstrings are in Verso from here on, so our own conversion can start (`research/interim-plan.md`). TauCeti now has the dual Steenrod algebra too, as a Hopf algebra
   (`research/lean-upstream.md`, "Since the pin of 2026-12-24").
 - **First $C_2$-equivariant groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ proved in Lean**: degree 0 in weights up to 2 and degree 1 in weights 0 and 1, from the fixed groups $\operatorname{SO}(n)$ and $\operatorname{U}(n)$.
+- **The groups of Toda's range checked a second way.** The orders of the 2-primary parts of $\pi_{n+k}(S^n)$ for $k\leq19$ agree in all 199 cells with the EHP spectral sequence that Behrens computed independently of Toda; two lines missing in Behrens's table are entered as a
+  misprint. New notes on the largest orders in the stable stems (Burklund) and on boundaries of highly connected manifolds (Burklund, Hahn, Senger).
 - Draft of a **history** of the homotopy groups of spheres, told through the works the atlas uses: `/notes/history/`, with a table of all of them by year at `/notes/history/works/`, made from the citations
   (`web/lib/works.mjs`, `research/history-lens.md`). Reworked the same day: explicit citations with a list of references (`[@Id, p. 3]` in an essay, `web/lib/essay-cite.mjs`; works outside the atlas in
   `web/content/essays/history.refs.json`), new chapters on chromatic theory and on foundations, Rokhlin's twelve for the third stem, the author named as Claude.
