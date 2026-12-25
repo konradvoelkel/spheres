@@ -1,6 +1,6 @@
 # A general engine for several spectra
 
-> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0, 1 and 2 are done** (§7 to §9). **The engine is the reference** since 2026-12-25 (Konrad), and the old ledger is a test of it (§9). The state of the other stages is in §4.
+> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0 to 3 are done** (§7 to §10). **The engine is the reference** since 2026-12-25 (Konrad), and the old ledger is a test of it (§9). The state of the other stages is in §4.
 > Option 1, the ledger extended, is in `stems-procedure.md` and `tau-extensions.md`; it was the reference until then.
 > LWX below is arXiv 2412.10879v2, and "the machine paper" is its companion arXiv 2412.10876v2 (Lin, Wang, Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*).
 
@@ -53,7 +53,7 @@ Each ends with a test, and the work can stop there with something useful.
 | 0 | *Done, §7:* read arXiv 2412.10876; compare its format and its proofs with ours | a page in this note: what they have, what we would add | reading only |
 | 1 | *Done, §8:* verdicts on vectors, in the present ledger | same results as today, and the 8 sums become facts (5 did, 3 are open) | existing tables |
 | 2 | *Done, §9:* the engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print (passed) | existing tables |
-| 3 | The Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted | existing tables |
+| 3 | *Done, §10:* the Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted (passed) | existing tables |
 | 4 | More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
 | 5 | mmf, or tmf classically | IWX Tables 7 to 9, rows with the reason "mmf" | the map to Ext over $A(2)$, partly new runs |
 | 6 | Brackets from a fixed list of entries, with indeterminacy | the 7 missed differentials whose reason is a shuffle | stage 3 |
@@ -176,7 +176,7 @@ across τ (`tau_extensions.py`) are not part of the engine either.
 | contradictions inside the engine | 0 | 0 |
 
 - **Sums of stage 1:** all that were decided have the same verdict. Without classical data, 3 more of the open ones to stem 90 survive.
-- **Blind test**, page by page and by dimension, against the charts of Isaksen–Wang–Xu, which are not an input: 4,971 of 10,073 degrees can be compared, for every $r$. **No violation.** Without classical data the rank of the forced deaths is 1,838 of 2,040 in print, with it 1,939; 4,467 and 4,710 degrees are decided.
+- **Blind test**, page by page and by dimension, against the charts of Isaksen–Wang–Xu, which are not an input: 4,971 of 10,073 degrees can be compared, for every $r$. **No violation.** Without classical data the rank of the forced deaths is 1,838 of 2,040 in print, with it 1,939; 4,467 and 4,710 degrees are decided. *(Corrected in §10: the charts were read without their second rows; read in full, print has 2,047, still without a violation.)*
   The older test *by name* reports three permanent cycles that die in print ($D_2'$ and $h_0x_{76,6}$) or another page ($h_1X_1$, $h_1^2X_1$). These were looked at one by one: our basis vector is the sum with a second class, which lives longer in print as well, for instance $\tau^2B_5+D_2'$; the test by dimension has these degrees and agrees.
 - **Replay:** all 923,182 facts follow from their premises alone, and all 941,387 with classical data.
 - **Where the gain comes from.** Of the 159 classes decided without classical data, only 12 have a proof that uses a fact carried from the sphere into a cofibre. The others come from the finer bookkeeping: all vectors, and sets of possible values that several rules narrow in turn. (This counts the proof that was found; there may be others.)
@@ -229,3 +229,59 @@ The ledger as a test, both runs with the same options and the same `--max-stem`:
 ```bash
 uv run python scripts/ledger_in_engine.py --ledger LEDGER/ledger.csv --engine OUT --max-stem 90
 ```
+
+## 10. Stage 3: the Leibniz rule and the Mahowald trick
+
+*Built 2026-12-25: the rule `leibniz` in `scripts/spectra_engine.py`. In print are Theorems 6.1 (Generalized Leibniz Rule) and 6.12 (Generalized Mahowald Trick) of LWX, read there with Definitions 5.4 and 5.9, Proposition 5.10, Corollary 6.23 and Examples 6.7, 6.8, 6.19. They are classical and have conditions on crossings.
+The statement below is ours, over $\mathbb C$, and nobody has refereed it; the counts were only computed.*
+
+**Why no fact "extension along $f$" is needed.** In LWX an extension of $v$ along $f$ on some page is found from a differential $d(z)=g(b)$ in the cofibre of $f$, $z$ lying over $v$ (6.12), and is then put into the Leibniz rule (6.1). The engine already keeps, for every $z$ in the cofibre, a set
+that contains all values of $d_r(z)$. So the two theorems can be read as one step from differentials to differentials, and the plan's fact kinds `extension` and `no_crossing` (§3) are not built.
+
+**Statement.** Let $A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{p}A$ be a cofibre sequence, $p$ lowering the stem by one, such that $E_2$ is exact at each place, $f$ on $E_2$ possibly raising the filtration. Let $x\in E_2(A)$ survive to $E_r$ and let $v\in E_2(A)$ represent $d_r(x)$. Then one of these holds:
+
+- there are a $j\ge0$ and a $b\ne0$ in $E_2(B)$ such that $f(x)$ survives to $E_{r+j}$, $b$ represents $d_{r+j}(f x)$, and, if $j=0$, $b=f(v)$; if $j>0$, $f(v)=0$ and some $z\in E_2(C)$ with $p(z)=v$ survives to $E_{j+1}$ and has $d_{j+1}(z)$ represented by $g(b)$;
+- $f(x)$ is a permanent cycle, $f(v)=0$, and for every $j>0$ some $z$ over $v$ survives to $E_{j+1}$ with $d_{j+1}(z)=0$.
+
+*Argument.* Work with the filtered objects (λ-modules) of the Adams towers; $\pi(\,\cdot/\lambda)=E_2$. That $x$ survives to $E_r$ with value $v$ means $\delta(x)=\lambda^{r-2}a$ for the boundary $\delta$ of $\lambda$ and some $a\in\pi(A)$ with leading term $v$; by changing $a$ by
+$\lambda^{r-2}$-torsion each representative $v$ of $d_r(x)$ occurs. Then $\delta(fx)=\lambda^{r-2}f(a)$. Let $f(a)=\lambda^jb'$ with $j$ as large as possible, $b$ the leading term of $b'$. So $\delta(fx)=\lambda^{r+j-2}b'$, which says that $b$ represents $d_{r+j}(fx)$. If $j>0$, the
+relation $f(a)=\lambda^jb'$ is a commuting square from $\lambda^j\colon S\to S$ to $f\colon A\to B$; on cofibres it gives an element of $\pi(C/\lambda^j)$ that goes to $a$ modulo $\lambda^j$ under $p$ and has boundary $g(b')$. Its leading term is $z$. If $f(a)$ is divisible by every power of λ, the same holds for every $j$. ∎
+
+What is used without proof here: that the towers of $S$, $C\tau$, $C2$, $C\eta$, $C\nu$ over $\mathbb C$ form such cofibre sequences (classically LWX, Proposition 3.17, from exactness in homology), and convergence.
+
+**Crossings.** The condition of LWX is replaced by keeping all candidates. For each possible $v$ and each $j$ the engine takes all $b$ with $g(b)$ among the possible values of $d_{j+1}(z)$, for all $z$ over $v$. A crossing in their sense is such a $b$, often one with $g(b)=0$, that is a multiple of $h$. If a $b\ne0$ may
+have been hit before $E_{r+j}$, then $f(x)$ may go on, and the engine says nothing after that page. If several $v$ represent the same $d_r(x)$, each gives a valid answer, and they are intersected.
+
+**Three ways to read it**, all in the one rule: what $x$ and $C$ say about $f(x)$ (the Leibniz rule); which $v$ cannot be $d_r(x)$, as no case is left; and, if $v$ is certain, what $f(x)$ says about the $z$ over $v$, up to the differentials on the classes $g(c)$ by which they differ. **And three rotations**: from $S$ along $h$, from $S$ to $M$, and
+from $M$ to $S$, for each of $h=\tau,h_0,h_1,h_2$. The older rule for the triangle of τ stays, as it follows a value exactly and not only up to what is hit.
+
+**LWX Example 6.8**, on our tables, the rule alone: told $d_2(h_4)=h_0h_3^2$ and that the class over $h_0h_3^2$ in $C2$ is a permanent cycle, it leaves $d_3(h_0h_4)\in\{0,h_0d_0\}$. Without the condition the theorem would give 0, which is false. The crossing is $h_0d_0$, which goes to 0 in $C2$. The test suite has it, with and without $d_0$.
+
+**What it gives.** Stage 2 against stage 3, same tables, both runs to stem 96, basis elements of $S$ in all studied weights:
+
+| | without classical data: stage 2 | stage 3 | with: stage 2 | stage 3 |
+|---|---|---|---|---|
+| open, stems 0 to 90 | 542 | **442** | 280 | **217** |
+| of these now die / survive | | 68 / 32 | | 23 / 40 |
+| open, stems 91 to 96 | 345 | **287** | 192 | **125** |
+| open among the names of the ledger, to stem 90 | 185 | **157** | 107 | **84** |
+| verdicts lost; contradictions inside the engine | | 0; 0 | | 0; 0 |
+| rank of the forced deaths, of 2,047 in print | 1,838 | **1,906** | 1,939 | **1,961** |
+
+- **Blind test**, page by page and by dimension, charts of Isaksen–Wang–Xu, not an input: 4,971 of 10,073 degrees compared, **no violation**, 4,561 and 4,770 degrees decided.
+- **The reader of the charts had a fault, and it was found by a violation.** The first run was reported wrong at (86,17), weights 43 to 45: the engine has a $d_3$ or $d_4$ there, the reader saw none. The chart does have it, in a second row ("again") of the same class: $d_3(\tau\Delta^2h_1e_0g)=\Delta^2h_1c_0d_0^2+\tau^4e_0^5$, and the first
+  summand is killed by τ. The classical chart says the same, $d_3(\Delta^2h_1e_0g)=e_0^5$. The reader (`vector_blind_test.py`) skipped such rows and now reads them as a second summand, or as a longer differential if the filtration of the target says so ($h_2^2H_1$ at (68,7), $d_7$). Print then has 2,047 deaths instead of 2,040, so the
+  test is stricter for permanent cycles. The rule was not changed after it. Stage 2 passes the corrected test too.
+- **The old ledger as a test:** 9,652 of 9,652 classes, without and with classical data.
+- **Classical differentials** for `ext_pages.py`, $d_r$ with $r\ge3$ to stem 90, without classical data: 171 instead of 156, all with the same page in the classical chart.
+- **The bounds** do not move: tried as in §9, stems 94, 95, 96 stay at 9, 19, 15.
+- **Replay:** all 1,050,828 facts follow from their premises alone, and all 1,058,022 with classical data.
+- **Which sequences matter**, seen at stem 62, where stage 2 leaves 36 classes open: 28 with the rotations of τ alone, 26 with those of 2, η, ν alone, 23 with all.
+- **Exactness** of the twelve maps in their sequences was checked in all degrees that are used, about 33,700 for each map. It fails in 8 degrees of stem 0, at filtration 233 and more, where the table ends. If no $z$ lies over $v$, the engine calls that unknown.
+- **Mutations:** of 30 changes to the new code and the reader that take a condition out, the tests find 26. The other four only make the rule say less.
+- **Cost:** about 550 seconds instead of 170 to stem 96, with two runs at a time, and 2.8 GB; 1,050,000 facts.
+
+**What was not built.** Extensions as facts of their own, so nothing is said about homotopy groups. The general Leibniz rule for a map without a cofibre among our spectra, for instance a product with $d_0$ or $h_3$: there a crossing can not be seen. $M/\tau$ as cofibre of τ on $M$, as we have no map $M/\tau\to M$ in the tables. An iterated form, that follows a
+value through several maps exactly.
+
+**Not checked.** The new verdicts are not compared one by one with the literature; those in stems 91 to 96 are not blind-tested. Nothing was run to stem 112. The option `--no-leibniz` gives the engine of stage 2.

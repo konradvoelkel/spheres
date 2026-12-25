@@ -296,6 +296,8 @@ class Data:
         i = en.add(Map("i", s, ctau, (0, 0, 0), tried(self.sphere.i)))
         p = en.add(Map("p", ctau, s, (-1, 1, 1), tried(self.sphere.p)))
         en.triangles.append(Triangle(tau, i, p))
+        if args.leibniz:
+            en.cofibres += en.triangles[0].turned()
         self.lines: dict[tuple[str, int, int], list[Deg]] = defaultdict(list)
         for d in sorted(listed):
             self.lines["S", d[0], d[2]].append(d)
@@ -353,9 +355,9 @@ class Data:
         en, sp, view = self.engine, self.s, View(self)
         dead, cycles = self.homotopy.study(view, set())
         for e, _ in (*dead.items(), *cycles.items()):
-            deg = e[0][0], e[0][1], self.ext.weight[e[0]] - e[1]
-            if not 1 <= deg[0] <= self.last:
+            if not 1 <= e[0][0] <= self.last:
                 continue
+            deg = e[0][0], e[0][1], self.ext.weight[e[0]] - e[1]
             x = 1 << self.index(e, deg)
             en.begin("outside", "homotopy", deg, x)
             en.reads |= self.homotopy.read[e]
@@ -407,6 +409,8 @@ class Data:
                 loose=cone.loose,
             )
         )
+        if self.args.leibniz and f"h{t.h}" in en.factors:
+            en.cofibres += Triangle(en.factors[f"h{t.h}"][0], j, q).turned()
         if self.args.duality:
             en.pairings.append(Pairing(j, q))
         both = {d for x in listed for d in (x, plus(x, cone.shift, -1))}
@@ -584,6 +588,12 @@ def own_inputs(f: Fact) -> frozenset[str]:
         out |= {"algnov", "maps"}
     if f.rule == "pairing":
         out |= {"complexes", "products"}
+    if f.rule == "leibniz":
+        out |= (
+            {"algnov", "maps"}
+            if name in ("i", "p", "tau")
+            else {"complexes", "products"}
+        )
     if f.rule == "outside":
         out |= {"algnov", "maps", "groups"}
     if f.rule == "axiom":
@@ -635,8 +645,19 @@ def describe(
     ]
 
 
-def main() -> None:
+def arguments() -> argparse.ArgumentParser:
     ap = ct.arguments(lambda *_: None)  # type: ignore[arg-type]
+    ap.add_argument(
+        "--no-leibniz",
+        dest="leibniz",
+        action="store_false",
+        help="without the rule `leibniz`, to see what it gives",
+    )
+    return ap
+
+
+def main() -> None:
+    ap = arguments()
     args = ap.parse_args()
     start = time.time()
     data = Data(args)

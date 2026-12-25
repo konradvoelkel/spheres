@@ -662,3 +662,377 @@ def test_an_argument_from_outside_is_asked_until_nothing_is_new() -> None:
     en.outside.append(argument)
     lines(en, (s, dims))
     assert (s.state(X, 1).life, s.state(X, 1).end) == (2, 2)
+
+
+# Cofibre sequences: A -f-> B -g-> C -p-> A
+
+type Sizes = dict[Deg, int]
+type Matrices = dict[Deg, Sequence[int]]
+
+
+def sequence(
+    h: Deg,
+    sizes: tuple[Sizes, Sizes],
+    matrices: tuple[Matrices, Matrices, Matrices],
+) -> tuple[Engine, Spectrum, Spectrum, Triangle]:
+    """S -h-> S -j-> M -q-> S for a class h of filtration 1."""
+    en = Engine()
+    s, m = spectrum(en, "S", sizes[0]), spectrum(en, "M", sizes[1])
+    f = en.add(Map("h", s, s, h, matrix(matrices[0])))
+    j = en.add(Map("j", s, m, (0, 0, 0), matrix(matrices[1])))
+    q = en.add(Map("q", m, s, (-h[0] - 1, 0, 0), matrix(matrices[2])))
+    t = Triangle(f, j, q)
+    en.cofibres += t.turned()
+    return en, s, m, t
+
+
+def h2h5() -> tuple[Engine, Spectrum, Spectrum, Triangle]:
+    """Lin, Wang, Xu, Example 6.7: d_2(h5) = h0 h4^2, nu h0 h4^2 = h0 p, seen as a d_2 in the cofibre of nu."""
+    x, v, hx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 5), at(34, 3)
+    return sequence(
+        (3, 1, 0),
+        ({x: 1, v: 1, hx: 1, w: 1}, {z: 1, w: 1}),
+        ({x: [1]}, {w: [1]}, {z: [1]}),
+    )
+
+
+def test_leibniz_h2h5() -> None:
+    en, s, m, t = h2h5()
+    tell(s, at(31, 1), 1, life=2, end=2, cells={2: {1}})
+    tell(m, at(34, 3), 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t, at(31, 1), 1)
+    assert cell(s, at(34, 2), 1, 3) == {1}  # d_3(h2 h5) = h0 p
+
+
+def test_leibniz_read_backwards() -> None:
+    """The same with d_3(h2 h5) given: the differential in the cofibre follows; and with neither, nothing."""
+    for known in (True, False):
+        en, s, m, t = h2h5()
+        tell(s, at(31, 1), 1, life=2, end=2, cells={2: {1}})
+        if known:
+            tell(s, at(34, 2), 1, life=3, end=3, cells={3: {1}})
+        en.leibniz(t, at(31, 1), 1)
+        assert cell(m, at(34, 3), 1, 2) == ({1} if known else {0, 1})
+
+
+def test_leibniz_refuses_a_value() -> None:
+    """If h2 h5 were a permanent cycle, h0 h4^2 could not be d_2(h5) with this differential in the cofibre."""
+    for dies in (True, False):
+        en, s, m, t = h2h5()
+        tell(s, at(34, 2), 1, life=INF)
+        if dies:
+            tell(m, at(34, 3), 1, life=2, end=2, cells={2: {1}})
+        en.leibniz(t, at(31, 1), 1)
+        assert cell(s, at(31, 1), 1, 2) == ({0} if dies else {0, 1})
+
+
+def h0h4(crossing: bool) -> tuple[Engine, Spectrum, Spectrum, Triangle]:
+    """Lin, Wang, Xu, Example 6.8: d_2(h4) = h0 h3^2, and 2 [h0 h3^2] = 0 for one choice only, as h0 d0 is not zero."""
+    x, v, hx, d0, w, z = (
+        *(at(15, 1), at(14, 3), at(15, 2), at(14, 4), at(14, 5)),
+        at(15, 3),
+    )
+    # h0 d0 goes to 0 in the cofibre of 2; without d0 it would be a class there
+    below = {} if crossing else {w: 1}
+    return sequence(
+        (0, 1, 0),
+        (
+            {x: 1, v: 1, hx: 1, w: 1} | ({d0: 1} if crossing else {}),
+            {z: 1, **below},
+        ),
+        (
+            {x: [1], v: [0], d0: [1]},
+            {v: [1], w: [0] if crossing else [1]},
+            {z: [1]},
+        ),
+    )
+
+
+@pytest.mark.parametrize("crossing", [True, False])
+def test_leibniz_with_a_crossing_does_not_give_zero(crossing: bool) -> None:
+    """Without the condition on crossings the published rule would say d_3(h0 h4) = 0; the truth is h0 d0."""
+    en, s, m, t = h0h4(crossing)
+    tell(s, at(15, 1), 1, life=2, end=2, cells={2: {1}})
+    tell(m, at(15, 3), 1, life=INF)
+    en.leibniz(t, at(15, 1), 1)
+    assert cell(s, at(15, 2), 1, 3) == ({0, 1} if crossing else {0})
+    assert not en.disputes
+
+
+def test_the_true_differential_does_not_contradict_the_crossing() -> None:
+    en, s, m, t = h0h4(True)
+    tell(s, at(15, 1), 1, life=2, end=2, cells={2: {1}})
+    tell(s, at(15, 2), 1, life=3, end=3, cells={3: {1}})
+    tell(m, at(15, 3), 1, life=INF)
+    en.leibniz(t, at(15, 1), 1)
+    assert not en.disputes
+    assert cell(s, at(15, 1), 1, 2) == {1}
+
+
+def test_leibniz_from_the_cofibre_to_the_sphere() -> None:
+    """d_2(x) = j(z) in M and d_2(z) = h w: so d_3(q x) = w, though q j = 0."""
+    x, z, hw = at(20, 2), at(19, 4), at(18, 6)
+    qx, w = at(16, 2), at(15, 5)  # h in stem 3
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({z: 1, hw: 1, qx: 1, w: 1}, {x: 1, z: 1}),
+        ({w: [1]}, {z: [1]}, {x: [1]}),
+    )
+    tell(m, x, 1, life=2, end=2, cells={2: {1}})
+    tell(s, z, 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t.turned()[2], x, 1)
+    assert cell(s, qx, 1, 3) == {1}
+
+
+@pytest.mark.parametrize("hit", [True, False])
+def test_a_value_that_may_be_hit_ends_the_argument(hit: bool) -> None:
+    """d_3(f x) = w. If w may be hit by a d_2, then f x may go on, and nothing is known of d_4."""
+    x, v, fx, z = at(31, 1), at(30, 3), at(34, 2), at(34, 3)
+    w, w2, u = at(33, 5), at(33, 6), at(34, 3)
+    sizes = {x: 1, v: 1, fx: 1, w: 1, w2: 1} | ({u: 1} if hit else {})
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        (sizes, {z: 1, w: 1, w2: 1}),
+        ({x: [1]}, {w: [1], w2: [1]}, {z: [1]}),
+    )
+    tell(s, x, 1, life=2, end=2, cells={2: {1}})
+    tell(m, z, 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t, x, 1)
+    assert cell(s, fx, 1, 3) == ({0, 1} if hit else {1})
+    # without the hit f x is gone after d_3
+    en.page(s, fx, 1)
+    assert (s.state(fx, 1).end == 3) == (not hit)
+
+
+def test_leibniz_needs_only_one_representative() -> None:
+    """d_3(x) = v up to a hit u. Over v nothing is known, over v + u it is: that is enough."""
+    x, v, fx, w, z, a = (
+        *(at(31, 1), at(30, 4), at(34, 2), at(33, 6), at(34, 4)),
+        at(31, 2),
+    )
+    for hit in (True, False):
+        en, s, m, t = sequence(
+            (3, 1, 0),
+            ({x: 1, v: 2, fx: 1, w: 1, a: 1}, {z: 2, w: 1}),
+            ({x: [1], v: [0, 0]}, {w: [1]}, {z: [1, 2]}),
+        )
+        if hit:
+            tell(s, a, 1, life=2, end=2, cells={2: {2}})
+            en.target_rule(s, a, 1)
+        tell(s, x, 1, life=3, end=3, cells={3: {1, 3}})
+        tell(m, z, 3, life=INF)
+        en.leibniz(t, x, 1)
+        assert cell(s, fx, 1, 4) == ({0} if hit else {0, 1})
+
+
+def test_leibniz_reads_tables_too() -> None:
+    """The setting of the triangle of tau, by the general rule alone, and replayed."""
+    x, y, z = at(20, 2, 5), at(19, 4, 5), at(20, 3, 4)
+    tx, w = at(20, 2, 4), at(19, 5, 4)
+    dims = {x: 1, y: 1, tx: 1, w: 1}
+    en = Engine()
+    s = spectrum(en, "S", dims)
+    rows = {x: [(1, 2, 1, INF)], z: [(1, 2, 1, INF)]}
+    t = table("T", {x: 1, y: 1, z: 1, w: 1}, rows)
+    tau = en.add(Map("tau", s, s, (0, 0, -1), matrix({x: [1]})))
+    i = en.add(Map("i", s, t, (0, 0, 0), matrix({x: [1], y: [1], w: [1]})))
+    p = en.add(Map("p", t, s, (-1, 1, 1), matrix({z: [1]})))
+    en.cofibres += Triangle(tau, i, p).turned()
+    lines(en, (s, dims))
+    assert (s.state(tx, 1).life, s.state(tx, 1).end) == (3, 3)
+    assert s.state(tx, 1).cells[3][0] == 0b10
+
+
+def test_leibniz_asks_for_a_map() -> None:
+    """A product by a class that is not known to be a permanent cycle is no map."""
+    en, s, m, t = h2h5()
+    t.f.by = s, at(33, 5), 1
+    tell(s, at(31, 1), 1, life=2, end=2, cells={2: {1}})
+    tell(m, at(34, 3), 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t, at(31, 1), 1)
+    assert cell(s, at(34, 2), 1, 3) == {0, 1}
+
+
+def test_leibniz_in_a_run_is_replayed() -> None:
+    en, s, m, _ = h2h5()
+    what = {("S", at(31, 1), 1): (2, 2), ("M", at(34, 3), 1): (2, 2)}
+    en.given = partial(look_up, what)
+    dims = {at(31, 1): 1, at(30, 3): 1, at(34, 2): 1, at(33, 5): 1}
+    lines(en, (s, dims), (m, {at(34, 3): 1, at(33, 5): 1}))
+    assert (s.state(at(34, 2), 1).life, s.state(at(34, 2), 1).end) == (3, 3)
+
+
+@pytest.mark.parametrize(
+    "cells", [{0, 1}, {1, 2}], ids=["may live on", "two values"]
+)
+def test_backwards_needs_a_certain_value(cells: set[int]) -> None:
+    """d_3(f x) is known, but not which v is d_2(x): nothing follows for the z over v."""
+    x, v, fx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 5), at(34, 3)
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 2, fx: 1, w: 1}, {z: 2, w: 1}),
+        ({x: [1], v: [0, 0]}, {w: [1]}, {z: [1, 2]}),
+    )
+    tell(s, x, 1, cells={2: cells})
+    tell(s, fx, 1, life=3, end=3, cells={3: {1}})
+    en.leibniz(t, x, 1)
+    assert cell(m, z, 1, 2) == cell(m, z, 2, 2) == {0, 1}
+
+
+@pytest.mark.parametrize(
+    ("other", "found"),
+    [
+        ({"life": INF}, {1}),
+        ({"life": 2, "end": 2, "cells": {2: {2}}}, {1, 3}),
+        ({}, {0, 1, 2, 3}),
+    ],
+    ids=["a permanent cycle", "a known value", "unknown"],
+)
+def test_backwards_some_z_is_not_every_z(
+    other: dict[str, object], found: set[int]
+) -> None:
+    """The z over v differ by u from the sphere: d_2 is known for one of them, and for the others up to d_2(u)."""
+    x, v, fx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 5), at(34, 3)
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 1, fx: 1, w: 2, z: 1}, {z: 2, w: 2}),
+        ({x: [1]}, {w: [1, 2], z: [2]}, {z: [1, 0]}),
+    )
+    tell(s, x, 1, life=2, end=2, cells={2: {1}})
+    tell(s, fx, 1, life=3, end=3, cells={3: {1}})
+    tell(m, z, 2, **other)  # type: ignore[arg-type]
+    en.leibniz(t, x, 1)
+    assert cell(m, z, 1, 2) == found
+
+
+def test_backwards_uses_what_is_known_of_the_others() -> None:
+    """z + u has d_2 = 0, so it is not the one with the value 1; z is, and its value is certain although d_2(u) is not."""
+    x, v, fx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 5), at(34, 3)
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 1, fx: 1, w: 1, z: 1}, {z: 2, w: 1}),
+        ({x: [1]}, {w: [1], z: [2]}, {z: [1, 0]}),
+    )
+    tell(s, x, 1, life=2, end=2, cells={2: {1}})
+    tell(s, fx, 1, life=3, end=3, cells={3: {1}})
+    tell(m, z, 3, life=3)
+    en.leibniz(t, x, 1)
+    assert cell(m, z, 1, 2) == {1}
+
+
+def test_backwards_the_value_counts_up_to_what_may_be_hit() -> None:
+    """d_4(f x) = w and a d_2 that may hit g(w): z survives to E_3, and its d_3 is w or 0."""
+    x, v, fx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 6), at(34, 3)
+    u = at(34, 4)
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 1, fx: 1, w: 1}, {z: 1, w: 1, u: 1}),
+        ({x: [1]}, {w: [1]}, {z: [1]}),
+    )
+    tell(s, x, 1, life=2, end=2, cells={2: {1}})
+    tell(s, fx, 1, life=4, end=4, cells={4: {1}})
+    en.leibniz(t, x, 1)
+    assert m.state(z, 1).life == 3
+    assert cell(m, z, 1, 3) == {0, 1}
+
+
+def test_a_value_that_is_never_seen_is_refused() -> None:
+    """f x has d_3 = 0 and dies at last with a value that no z over v allows."""
+    x, v, fx, z = at(31, 1), at(30, 3), at(34, 2), at(34, 3)
+    w, w2 = at(33, 5), at(33, 6)
+    for life, end, left in ((3, 3, {0}), (4, 4, {0, 1})):
+        en, s, m, t = sequence(
+            (3, 1, 0),
+            ({x: 1, v: 1, fx: 1, w: 1, w2: 1}, {z: 1, w: 1, w2: 1}),
+            ({x: [1]}, {w: [1], w2: [1]}, {z: [1]}),
+        )
+        tell(s, fx, 1, life=life, end=end, cells={end: {1}})
+        tell(m, z, 1, life=3, end=3, cells={3: {1}})
+        en.leibniz(t, x, 1)
+        assert cell(s, x, 1, 2) == left
+
+
+def test_leibniz_names_the_hit_among_its_premises() -> None:
+    """d_3(x) = v up to a hit; only v + u has a z over it that is known here, and that is enough."""
+    x, v, fx, w, z, a = (
+        *(at(31, 1), at(30, 4), at(34, 2), at(33, 6), at(34, 4)),
+        at(31, 2),
+    )
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 2, fx: 1, w: 1, a: 1}, {z: 1, w: 1}),
+        ({x: [1], v: [0, 0]}, {w: [1]}, {z: [3]}),
+    )
+    tell(s, a, 1, life=2, end=2, cells={2: {2}})
+    en.target_rule(s, a, 1)
+    hit = en.facts[-1]
+    assert hit.kind == "hit"
+    tell(s, x, 1, life=3, end=3, cells={3: {1, 3}})
+    tell(m, z, 1, life=INF)
+    en.leibniz(t, x, 1)
+    assert cell(s, fx, 1, 4) == {0}
+    assert hit.id in en.facts[-1].premises
+
+
+def test_leibniz_allows_that_x_lives_on() -> None:
+    en, s, m, t = h2h5()  # d_2(h5) may be 0
+    tell(m, at(34, 3), 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t, at(31, 1), 1)
+    assert cell(s, at(34, 2), 1, 3) == {0, 1}
+    # with a second value, that a shorter differential of h2 h5 would need, only 0 and the seen one are left
+    x, v, hx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 5), at(34, 3)
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        ({x: 1, v: 1, hx: 1, w: 2}, {z: 1, w: 2}),
+        ({x: [1]}, {w: [1, 2]}, {z: [1]}),
+    )
+    tell(m, z, 1, life=2, end=2, cells={2: {1}})
+    en.leibniz(t, x, 1)
+    assert cell(s, hx, 1, 3) == {0, 1}
+
+
+def test_an_unknown_group_refuses_nothing() -> None:
+    en, s, _, t = h2h5()
+    tell(s, at(34, 2), 1, life=INF)
+    en.spectra["M"]._dim = lambda _: None
+    en.leibniz(t, at(31, 1), 1)
+    assert cell(s, at(31, 1), 1, 2) == {0, 1}
+
+
+def test_backwards_a_z_lives_as_long_as_its_difference() -> None:
+    """Some z over v survives to E_3; z + u and z both, only if u does."""
+    x, v, fx, w, z = at(31, 1), at(30, 3), at(34, 2), at(33, 6), at(34, 3)
+    for life in (2, 3):
+        en, s, m, t = sequence(
+            (3, 1, 0),
+            ({x: 1, v: 1, fx: 1, w: 1, z: 1}, {z: 2, w: 1}),
+            ({x: [1]}, {w: [1], z: [2]}, {z: [1, 0]}),
+        )
+        tell(s, x, 1, life=2, end=2, cells={2: {1}})
+        tell(s, fx, 1, life=4, end=4, cells={4: {1}})
+        tell(m, z, 2, life=life)
+        en.leibniz(t, x, 1)
+        assert m.state(z, 1).life == life
+
+
+@pytest.mark.parametrize("hit", [True, False])
+def test_one_value_that_may_be_hit_leaves_all_longer_ones_open(
+    hit: bool,
+) -> None:
+    """d_2(x) is v1 or v2. For v1 d_3(f x) = w; if w may be hit, f x may go on to any d_4, though v2 says d_4(f x) = 0."""
+    x, v, fx, z = at(31, 1), at(30, 3), at(34, 2), at(34, 3)
+    w, w2, u = at(33, 5), at(33, 6), at(34, 3)
+    sizes = {x: 1, v: 2, fx: 1, w: 1, w2: 1} | ({u: 1} if hit else {})
+    en, s, m, t = sequence(
+        (3, 1, 0),
+        (sizes, {z: 2, w: 1, w2: 1}),
+        ({x: [1], v: [0, 0]}, {w: [1], w2: [1]}, {z: [1, 2]}),
+    )
+    tell(s, x, 1, life=2, end=2, cells={2: {1, 2}})
+    tell(m, z, 1, life=2, end=2, cells={2: {1}})
+    tell(m, z, 2, life=INF)
+    if hit:
+        tell(s, u, 1, end=2)  # it does not reach w2
+    en.leibniz(t, x, 1)
+    assert cell(s, fx, 1, 3) == {0, 1}
+    assert cell(s, fx, 1, 4) == ({0, 1} if hit else {0})

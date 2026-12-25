@@ -12,6 +12,7 @@ import cofibre_transport as ct
 import pytest
 import replay_proofs as rp
 import replay_vectors as rv
+import spectra_blind_test as sbt
 import vector_blind_test as bt
 import vector_verdicts as vv
 from proof_trace import Fact, Ledger, disputed
@@ -293,3 +294,34 @@ def test_a_target_without_a_name_is_only_possible(tmp_path: Path) -> None:
     rows: list[list[object]] = [["x", 10, 2, 5, 1, "", "a + b"]]
     printed = bt.Printed(chart(tmp_path, {"E3": rows}), 20)
     assert (printed.least[DEG], printed.most[DEG]) == (0, 1)
+
+
+def test_the_second_row_of_a_class_is_a_second_summand(tmp_path: Path) -> None:
+    """As t D^2 h1 e0 g in the charts: d_3(x) = a + t b, and tau a = 0; so d_3(tau^j x) is not zero either."""
+    rows: list[list[object]] = [
+        ["x", 10, 2, 5, 0, "", "a"],
+        ["x again", 10, 2, 5, 0, "t", "b"],
+        ["a", 9, 5, 5, 1, "", ""],
+        ["b", 9, 5, 6, 0, "", ""],
+    ]
+    printed = bt.Printed(chart(tmp_path, {"E3": rows}), 20)
+    for j in range(4):
+        deg = 10, 2, 5 - j
+        assert (printed.least[deg], printed.most[deg]) == (1, 1)
+
+
+def test_the_second_row_may_be_a_longer_differential(tmp_path: Path) -> None:
+    """As h2^2 H1: d_3(x) = a with tau a = 0, and d_4(tau x) = tau b."""
+    rows: list[list[object]] = [
+        ["x", 10, 2, 5, 0, "", "a"],
+        ["x again", 10, 2, 5, 0, "", "b"],
+        ["a", 9, 5, 5, 1, "", ""],
+        ["b", 9, 6, 5, 0, "", ""],
+    ]
+    printed = sbt.ByPage(chart(tmp_path, {"E3": rows}), 20)
+    assert [printed.rank((10, 2, 5), r) for r in (2, 3, 4)] == [
+        *((0, 0), (1, 1), (1, 1))
+    ]
+    assert [printed.rank((10, 2, 4), r) for r in (2, 3, 4)] == [
+        *((0, 0), (0, 0), (1, 1))
+    ]

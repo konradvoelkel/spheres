@@ -24,13 +24,16 @@ RULES. Each only makes a set smaller, a life longer or an end earlier.
     page      the definition of the next page
     target    what is hit is a permanent cycle
     triangle  A -f-> B -g-> C -p-> A: d_r(x) = p(z) and d_s(z) = g(w) give d_(r+s-1)(f x) = w, if nothing crosses
+    leibniz   A -f-> B -g-> C -p-> A: what d_r(x) = v and the differentials on the z over v say about f(x), about v, and about z
     pairing   d_r(u z) = d_r(u) z + u d_r(z)
     axiom     an input: classical deaths, and published theorems
     outside   an argument that is no rule here, with what it read as premises; the engine asks for these when nothing else is new
 
 A map may be a product by a permanent cycle; then the fact that it is one is a premise. Every fact has a number and the numbers of its
-premises, and `replay` derives it again from these alone. All rules but `triangle` and `pairing` are the definition of a map of spectral
-sequences; the proof of `triangle` is ours and in `research/tau-multiples.md`.
+premises, and `replay` derives it again from these alone. All rules but `triangle`, `leibniz` and `pairing` are the definition of a map of
+spectral sequences; the proof of `triangle` is ours and in `research/tau-multiples.md`, that of `leibniz` is ours and in
+`research/several-spectra-plan.md` §10. It is the Generalized Leibniz Rule and the Generalized Mahowald Trick of Lin, Wang and Xu
+(arXiv 2412.10879, Theorems 6.1 and 6.12) read together and for sets of values: what they exclude as a crossing is here one more value.
 """
 
 from __future__ import annotations
@@ -232,6 +235,30 @@ class Table:
             return Values(value if r == page else 0, high)
         return Values(0, high if r <= last else None)
 
+    # The same questions as to a spectrum that is studied; the answers are sets, and need no premise.
+
+    def full(self, deg: Deg) -> int:
+        return (1 << (1 << (self.dim(deg) or 0))) - 1
+
+    def high_set(self, deg: Deg, r: int) -> int:
+        return coset(0, self.high(deg, r), self.full(deg))
+
+    def cell(self, deg: Deg, x: int, r: int) -> int:
+        found = self.values(deg, x, r)
+        if found.gone:
+            return 0
+        return coset(found.value, found.space, self.full(target(deg, r)))
+
+
+def coset(v: int, space: Space | None, full: int) -> int:
+    """The set v + space; `full` if the space is not known."""
+    if space is None:
+        return full
+    out = 1 << v
+    for row in space.rows.values():
+        out |= moved(out, row)
+    return out
+
 
 @dataclass(slots=True)
 class State:
@@ -335,6 +362,8 @@ class Spectrum:
         self.engine.note(found[1])
         return found[0]
 
+    high_set = high
+
 
 @dataclass
 class Map:
@@ -404,11 +433,32 @@ class Map:
 
 @dataclass
 class Triangle:
-    """A -f-> A -g-> C -p-> A, the names of its maps in the engine."""
+    """A -f-> B -g-> C -p-> A, a cofibre sequence, p of degree -1 on stems. The rule `triangle` asks for A = B."""
 
     f: Map
     g: Map
     p: Map
+
+    def turned(self) -> list[Triangle]:
+        """The same cofibre sequence, begun at each of its three maps."""
+        f, g, p = self.f, self.g, self.p
+        return [self, Triangle(g, p, f), Triangle(p, f, g)]
+
+
+@dataclass
+class Origin:
+    """One possible d_r(x), a coset of what is known to be hit; and for each v in it what has become of f(x)."""
+
+    r: int
+    coset: list[int]
+    # f(x) may still be alive with nothing seen of v; it may be alive, and v says no more; v is possible
+    waits: set[int]
+    free: set[int] = field(default_factory=set)
+    possible: set[int] = field(default_factory=set)
+    # what d_(r+j)(f x) may be, by v and j
+    seen: dict[tuple[int, int], int] = field(default_factory=dict)
+    # the z over v
+    over: dict[int, tuple[Deg, list[int]] | None] = field(default_factory=dict)
 
 
 @dataclass
@@ -435,6 +485,8 @@ class Engine:
         self.out_of: dict[str, list[Map]] = defaultdict(list)
         self.into: dict[str, list[Map]] = defaultdict(list)
         self.triangles: list[Triangle] = []
+        # cofibre sequences for the rule `leibniz`, each in the three ways to begin it
+        self.cofibres: list[Triangle] = []
         self.pairings: list[Pairing] = []
         # products by a class of S, by name, with this class
         self.factors: dict[str, tuple[Map, Deg, int]] = {}
@@ -512,6 +564,10 @@ class Engine:
             self.dirty.add((f.to.name, n + f.shift[0], w + f.shift[2]))
         for f in self.into[sp.name]:
             self.dirty.add((f.source.name, n - f.shift[0], w - f.shift[2]))
+        for t in self.cofibres:
+            if t.p.source is sp:  # x with d(x) = p(z), z being here
+                a, b = n + t.p.shift[0] + 1, w + t.p.shift[2]
+                self.dirty.add((t.f.source.name, a, b))
 
     def set_life(self, sp: Spectrum, deg: Deg, x: int, page: int) -> None:
         """x survives to E_page."""
@@ -954,6 +1010,210 @@ class Engine:
                         added(1 << w, sp.high(top, page)),
                     )
 
+    def origins(
+        self, sp: Spectrum | Table, deg: Deg, x: int, last: int
+    ) -> Iterator[tuple[int, list[list[int]] | None, bool]]:
+        """For each page r the possible d_r(x) that are not 0, as cosets of what is known to be hit, None if nothing is known; and whether x
+        may survive to E_(r+1)."""
+        if isinstance(sp, Table):
+            found = sp.first(deg, x)
+            if found is None or (not found[0] and found[2] < INF):
+                yield sp.life(deg, x), None, True
+            elif found[0]:
+                yield found[0], [[found[1]]], False
+            return
+        end = sp.end(deg, x)
+        for r in range(sp.life(deg, x), min(end, last) + 1):
+            to = target(deg, r)
+            d = sp.dim(to)
+            if d is None:
+                yield r, None, True
+                return
+            if not d:
+                yield r, [], r < end
+                continue
+            mask, low = sp.cell(deg, x, r), sp.low(to, r)
+            cosets: list[list[int]] = []
+            hit = 1
+            for row, ids in low.rows.values():
+                hit |= moved(hit, row)
+                self.reads |= ids
+            goes_on = r < end and bool(mask & hit)
+            mask &= ~hit
+            while mask:
+                one = moved(hit, mask.bit_length() - 1)
+                cosets.append(list(bits(one & mask)))
+                mask &= ~one
+            yield r, cosets, goes_on
+            if not goes_on:
+                return
+
+    def over_value(
+        self, t: Triangle, to: Deg, v: int
+    ) -> tuple[Deg, list[int]] | None:
+        """All z with p(z) = v, for f(v) = 0; None if they are not known. That there is none would contradict exactness, and is not used."""
+        zdeg = plus(to, t.p.shift, -1)
+        third = t.p.source
+        if zdeg[1] < 0:
+            return None if v else (zdeg, [0])
+        if third.dim(zdeg) is None or t.p.table(zdeg) is None:
+            return None
+        zs = [*([] if v else [0]), *t.p.over(to).get(v, ())]
+        return (zdeg, zs) if zs else None
+
+    def next_value(
+        self, t: Triangle, deg: Deg, o: Origin, v: int, j: int
+    ) -> int | None:
+        """v represents d_r(x). Every b such that b may represent d_(r+j)(f x) for this reason, if nothing but 0 was seen before.
+
+        Let a in the homotopy of A, filtered, have v as leading term, and lambda^j b = f(a). For j = 0 this is b = f(v). For j > 0 the pair a, b
+        is an element of C modulo lambda^j: it is seen as some z over v that survives to E_(j+1), and g(b) represents d_(j+1)(z).
+        """
+        to = target(deg, o.r)
+        bdeg = target(plus(deg, t.f.shift), o.r + j)
+        if t.f.to.dim(bdeg) is None:
+            return None
+        if not j:
+            table = t.f.table(to)
+            return None if table is None else 1 << table[v]
+        if v not in o.over:
+            o.over[v] = self.over_value(t, to, v)
+        found, there = o.over[v], t.g.table(bdeg)
+        if found is None or there is None:
+            return None
+        zdeg, zs = found
+        third = t.p.source
+        if third.dim(target(zdeg, j + 1)) is None:
+            return None
+        values = 0
+        for z in zs:
+            values |= third.cell(zdeg, z, j + 1)
+        return sum(1 << b for b, c in enumerate(there) if values >> c & 1)
+
+    def leibniz(self, t: Triangle, deg: Deg, x: int) -> None:  # noqa: C901
+        """What d(x) = v, the differentials on the z over v and those on f(x) say about each other."""
+        sp, to = t.f.source, t.f.to
+        table, up = t.f.table(deg), plus(deg, t.f.shift)
+        if table is None:
+            return
+        y = table[x]
+        self.begin("leibniz", t.f.name, deg, x)
+        if not self.holds(t.f) or not self.holds(t.g) or not self.holds(t.p):
+            return
+        last = self.pages(up)[-1]
+        found: dict[int, list[Origin]] = {}
+        lives = last  # x may survive to the page after this one
+        for r, cosets, goes_on in self.origins(sp, deg, x, last):
+            if cosets is None:
+                last = r - 1
+                break
+            found[r] = [Origin(r, c, set(c)) for c in cosets]
+            if not goes_on:
+                lives = r - 1
+        if not any(found.values()):
+            return
+        begun: list[Origin] = []
+        first = next(r for r in found if found[r])
+        for p in range(first, last + 1):
+            begun += found.get(p, [])
+            top = target(up, p)
+            if to.dim(top) is None:
+                last = p - 1
+                break
+            high, now = to.high_set(top, p), to.cell(up, y, p)
+            out = high if p <= lives else 0
+            for o in begun:
+                out |= self.follow(t, deg, o, p, high, now, to.full(top))
+            if y and isinstance(to, Spectrum):
+                s = to.state(up, y)
+                if s.life <= p <= s.end and out != to.full(top):
+                    self.set_cell(to, up, y, p, out)
+            settled = all(o.waits <= o.free for o in begun) and p >= max(found)
+            if settled and (p >= lives or any(o.free for o in begun)):
+                break  # nothing more is said on longer differentials
+        if isinstance(sp, Spectrum):
+            for r, origins in found.items():
+                for o in origins:
+                    if any(v not in o.possible | o.waits for v in o.coset):
+                        mask = sum(1 << v for v in o.coset)
+                        old = sp.cell(deg, x, r)
+                        self.set_cell(sp, deg, x, r, old & ~mask)
+        certain = lives < first and len(found[first]) == 1
+        if certain and isinstance(t.p.source, Spectrum):
+            self.back(t, deg, found[first][0])
+
+    def follow(
+        self,
+        t: Triangle,
+        deg: Deg,
+        o: Origin,
+        p: int,
+        high: int,
+        now: int,
+        full: int,
+    ) -> int:
+        """The possible d_p(f x) if d_r(x) is in this coset. Every v in it is the leading term of some a, so what all of them allow counts."""
+        both = full
+        for v in o.coset:
+            if v in o.free:
+                continue
+            if v not in o.waits:
+                both = 0
+                continue
+            out = self.next_value(t, deg, o, v, p - o.r)
+            if out is None:
+                o.free.add(v)
+                continue
+            out &= now
+            o.seen[v, p - o.r] = out
+            if out & ~1:
+                o.possible.add(v)
+            if out & high & ~1:  # f(x) goes on, and v says no more
+                o.free.add(v)
+            if not out & 1:
+                o.waits.discard(v)
+            both &= added(out, high) if out else 0
+        return both
+
+    def back(self, t: Triangle, deg: Deg, o: Origin) -> None:
+        """d_r(x) = v is certain. If f(x) shows nothing before d_(r+j), some z over v survives to E_(j+1), and g(b) represents d_(j+1)(z)."""
+        third = t.p.source
+        assert isinstance(third, Spectrum)
+        for v in o.coset:
+            found = self.over_value(t, target(deg, o.r), v)
+            if found is None:
+                continue
+            zdeg, zs = found
+            j = 1
+            while o.seen.get((v, j)) == 1 and (v, j + 1) in o.seen:
+                j += 1
+            values = o.seen.get((v, j))
+            there = t.g.table(target(plus(deg, t.f.shift), o.r + j))
+            if values and there is not None:
+                images = {1 << there[b] for b in bits(values)}
+                self.lift(third, zdeg, zs, j + 1, sum(images))
+
+    def lift(
+        self, third: Spectrum, zdeg: Deg, zs: list[int], r: int, values: int
+    ) -> None:
+        """One of the zs survives to E_r, and one of the values represents its d_r."""
+        top = target(zdeg, r)
+        for z in zs:
+            s = third.state(zdeg, z)
+            if not z or s.life > r:
+                continue
+            reads = set(self.reads)
+            lives = min(third.life(zdeg, z ^ a) for a in zs)
+            self.set_life(third, zdeg, z, min(r, lives))
+            if lives >= r and third.dim(top):
+                out = 0
+                for a in zs:
+                    one = third.cell(zdeg, a, r) & values
+                    if one:
+                        out |= added(one, third.cell(zdeg, z ^ a, r))
+                self.set_cell(third, zdeg, z, r, out)
+            self.reads = reads
+
     def no_crossing(
         self, t: Triangle, zdeg: Deg, s: int, value: int
     ) -> int | None:
@@ -1090,6 +1350,7 @@ class Engine:
                 for x in left():
                     for z in over.get(x, ()):
                         self.triangle(t, src, z)
+        self.sequences(sp, deg)
         below = deg[0] - 1, 0, deg[2]
         if self.news("own", sp.name, deg, here(sp, deg), here(sp, below)):
             for x in left():
@@ -1103,6 +1364,62 @@ class Engine:
                 if not self.finished(sp, deg, x):
                     self.page(sp, deg, x)
                 self.target_rule(sp, deg, x)
+
+    def idle(self, t: Triangle, deg: Deg, x: int) -> bool:
+        """The rule `leibniz` cannot say anything new: x, f(x) and every z over d(x) are finished."""
+
+        def done(sp: Spectrum | Table, at: Deg, v: int) -> bool:
+            return isinstance(sp, Table) or not v or self.finished(sp, at, v)
+
+        sp, to, table = t.f.source, t.f.to, t.f.table(deg)
+        if table is None:
+            return True
+        if isinstance(sp, Table):
+            found = sp.first(deg, x)
+            if not found or not found[0]:
+                return True
+            r, values = found[0], 1 << found[1]
+        else:
+            s = sp.state(deg, x)
+            if s.life == INF:
+                return True
+            if not self.finished(sp, deg, x):
+                return False
+            r, values = s.life, s.cells[s.life][0]
+            for row, _ in sp.low(target(deg, r), r).rows.values():
+                values |= moved(values, row)
+        if not done(to, plus(deg, t.f.shift), table[x]):
+            return False
+        third = t.p.source
+        if isinstance(third, Table):
+            return True
+        for v in bits(values):
+            over = self.over_value(t, target(deg, r), v)
+            if over and not all(done(third, over[0], z) for z in over[1]):
+                return False
+        return True
+
+    def sequences(self, sp: Spectrum | Table, deg: Deg) -> None:
+        """The rule `leibniz` for every x here."""
+        here = self.version
+        for t in self.cofibres:
+            if t.f.source is not sp:
+                continue
+            up, z = plus(deg, t.f.shift), plus(target(deg, 0), t.p.shift, -1)
+            if self.news(
+                "leibniz",
+                t.f.name,
+                deg,
+                *(here(sp, deg), here(sp, target(deg, 0))),
+                *(here(t.f.to, up), here(t.p.source, z)),
+                *(
+                    0 if f.by is None else f.by[0].state(f.by[1], f.by[2]).life
+                    for f in (t.f, t.g, t.p)
+                ),
+            ):
+                for x in range(1, 1 << (sp.dim(deg) or 0)):
+                    if not self.idle(t, deg, x):
+                        self.leibniz(t, deg, x)
 
     def from_tables(self, last: int) -> None:
         """The classes of a table that go to 0, though their differential does not: once, as a table does not change."""
@@ -1120,6 +1437,17 @@ class Engine:
 
     def run(self, lines: dict[tuple[str, int, int], list[Deg]]) -> int:
         """Until nothing is new; the number of rounds. `lines`: the degrees to be studied, by spectrum, stem and weight."""
+        stems = max((n for _, n, _ in lines), default=0) + 1
+        tables = {
+            t.f.source.name: t.f.source
+            for t in self.cofibres
+            if isinstance(t.f.source, Table)
+        }
+        lines = dict(lines)
+        for name, table in tables.items():
+            for deg, rows in sorted(table.rows.items()):
+                if deg[0] <= stems and any(r[1] for r in rows):
+                    lines.setdefault((name, deg[0], deg[2]), []).append(deg)
         self.dirty = set(lines)
         rounds = 0
         self.from_tables(max((n for _, n, _ in lines), default=0))
@@ -1129,11 +1457,14 @@ class Engine:
             now, self.dirty = sorted(self.dirty & lines.keys()), set()
             for line in now:
                 for deg in lines[line]:
-                    self.study(self.spectra[line[0]], deg)
+                    if line[0] in tables:
+                        self.sequences(tables[line[0]], deg)
+                    else:
+                        self.study(self.spectra[line[0]], deg)
             if not self.dirty & lines.keys():
                 for line in sorted(lines):
-                    sp = self.spectra[line[0]]
-                    if self.pairings and sp is self.pairings[0].q.to:
+                    sp = self.spectra.get(line[0])
+                    if sp and self.pairings and sp is self.pairings[0].q.to:
                         for deg in lines[line]:
                             self.pair(sp, deg)
                 for argument in () if self.dirty else self.outside:

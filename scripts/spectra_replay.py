@@ -17,9 +17,8 @@ from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
-import cofibre_transport as ct
 from spectra_engine import INF, Deg, Engine, Fact, State
-from spectra_tables import Data
+from spectra_tables import Data, arguments
 
 
 def read_facts(path: Path) -> list[Fact]:
@@ -94,6 +93,11 @@ class Replay:
             for t in en.triangles:
                 if t.f.name == name:
                     en.triangle(t, deg, x)  # type: ignore[arg-type]
+        elif f.rule == "leibniz":
+            name, deg, x = args
+            for t in en.cofibres:
+                if t.f.name == name:
+                    en.leibniz(t, deg, x)  # type: ignore[arg-type]
         elif f.rule == "outside":
             for argument in en.outside:
                 argument()
@@ -173,7 +177,7 @@ def part(start_step: tuple[int, int]) -> tuple[Counter[str], list[str]]:
 
 
 def main() -> None:
-    ap = ct.arguments(lambda *_: None)  # type: ignore[arg-type]
+    ap = arguments()
     ap.add_argument("--facts", type=Path, required=True)
     ap.add_argument("--jobs", type=int, default=1)
     args = ap.parse_args()

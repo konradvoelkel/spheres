@@ -52,10 +52,20 @@ class Printed:
         self.dim: Counter[Degree] = Counter()
         least: defaultdict[Degree, set[tuple[str, str, int]]] = defaultdict(set)
         most: defaultdict[Degree, set[tuple[str, str, int]]] = defaultdict(set)
+        self.filtration = {
+            (int(r["stem"]), r["name"]): int(r["Adams filtration"])
+            for rows in pages.values()
+            for r in rows
+        }
         for page, rows in pages.items():
             torsion = {
                 (int(r["stem"]), r["name"]): int(r["tautorsion"] or 0)
                 for r in rows
+            }
+            second = {
+                (r["stem"], r["Adams filtration"], first_name(r["name"])): r
+                for r in rows
+                if "again" in r["name"]
             }
             for r in rows:
                 if "again" in r["name"]:
@@ -64,6 +74,11 @@ class Printed:
                 if n <= max_stem:
                     deg = n, f, int(r["weight"])
                     self.read(page, r, deg, torsion, least, most)
+                    more = second.get(
+                        (r["stem"], r["Adams filtration"], r["name"])
+                    )
+                    if more:
+                        self.summand(page, r, more, deg, torsion, least, most)
         # two sources with one target count once: their sum lives longer
         self.least = Counter({d: len(x) for d, x in least.items()})
         self.most = Counter({d: len(x) for d, x in most.items()})
@@ -95,6 +110,53 @@ class Printed:
                 least[n, f, w - j].add(value)
             if alive or order is None:
                 most[n, f, w - j].add(value)
+
+    def summand(
+        self,
+        page: str,
+        r: dict[str, str],
+        more: dict[str, str],
+        deg: Degree,
+        torsion: dict[tuple[int, str], int],
+        least: dict[Degree, set[tuple[str, str, int]]],
+        most: dict[Degree, set[tuple[str, str, int]]],
+    ) -> None:
+        """The second row of a class (`again`) has a second summand of the value of its differential.
+
+        Or, if its filtration says so, it is a longer differential on the tau-multiples: d_6 of h2^2 H1 at (68,7) is B8 d0, which tau kills, and
+        d_7 is d0 x'. It counts for the tau-multiples whose first summand is 0: d_3 of t D^2 h1 e0 g at (86,17) is D^2 h1 c0 d0^2, which tau kills, plus
+        t^4 e0^5. Where the first summand may be 0 it raises the largest possible rank only.
+        """
+        n, f, w = deg
+        if not more["drtarget"]:
+            return
+        there = self.filtration.get((n - 1, more["drtarget"]))
+        if there is not None:
+            page = f"E{there - f}"
+        power, first = power_of_tau(more["drinfo"]), power_of_tau(r["drinfo"])
+        order = torsion.get((n - 1, more["drtarget"]))
+        one = torsion.get((n - 1, r["drtarget"]))
+        for j in range(int(r["tautorsion"] or 0) or FREE):
+            if r["drinfo"].strip() == "free" and not j:
+                continue
+            if (
+                r["drtarget"]
+                and one is not None
+                and (not one or j + first < one)
+            ):
+                continue  # the first summand is not 0, and the class counts already
+            alive = order is not None and (not order or j + power < order)
+            value = page, more["drtarget"], j + power
+            if alive and (not r["drtarget"] or one is not None):
+                least[n, f, w - j].add(value)
+            if (alive or order is None) and (
+                not r["drtarget"] or one is not None
+            ):
+                most[n, f, w - j].add(value)
+
+
+def first_name(name: str) -> str:
+    return name.replace("(again)", "").replace("again", "").strip()
 
 
 class Forced:
