@@ -342,10 +342,21 @@ class UnitMap:
 
     def stopped(self, k: Bideg) -> int:
         """A lower bound for dim E_2 - dim(permanent cycles) at k: the rank of (d_2, phi) on the classes with a known image,
-        phi taken modulo the classes of tmf that have no known differential."""
+        phi taken modulo a space that contains the permanent cycles of tmf: the classes without a known differential, and
+        if one of them is undetermined from E_q on, also the sources on E_q and later, since the sum may be permanent."""
         permanent = Echelon()
-        for v, hit, page, target in self.tmf.rows.get(k, ()):
-            if hit is not None or page is None or target is None:
+        rows = self.tmf.rows.get(k, ())
+        unknown = min(
+            (page for _, _, page, target in rows if page and target is None),
+            default=None,
+        )
+        for v, hit, page, target in rows:
+            if (
+                hit is not None
+                or page is None
+                or target is None
+                or (unknown is not None and page >= unknown)
+            ):
                 permanent.add(v)
         size = len(self.tmf.basis.get(k, ()))
         if len(permanent) == size or k not in self.at:

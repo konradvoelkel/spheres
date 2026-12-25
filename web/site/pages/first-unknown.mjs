@@ -84,7 +84,8 @@ page(PATH, {
     `<p><strong>From stem 94 on the atlas mostly has only bounds.</strong> The 2-primary part of ${pi(94)} has ${rangeText(94)}. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">such a range for every order</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group. ` +
     `From stem ${lastRange + 1} on there is only <a href="${LARGE.path}#bounds">an upper bound</a>, concluded here: count the ` +
-    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove.</p>\n" +
+    "classes on the E₂ page of the Adams spectral sequence and take away those that known differentials remove. The same dataset lists longer differentials there too; " +
+    "we have not used them.</p>\n" +
     `<p><strong>From stem ${noBound} on the atlas has not even a bound.</strong> Its table of the E₂ page is complete to stem ${noBound - 1}. This edge is one of ` +
     `computing time, not of mathematics: <a href="/tools/speed/#cost">a longer run</a> would move it. What remains true in every stem k > 0 is that the group is ` +
     "finite, as Serre proved.</p>\n" +

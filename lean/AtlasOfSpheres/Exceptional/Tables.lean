@@ -588,7 +588,7 @@ Value: Z_3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konra
 theorem kachi_mimura_1999_three_primary.n4_i3 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_int 3 f4Pi_three
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i3
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i30  sha256:9ef7d99a3cd41901
@@ -648,7 +648,7 @@ Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradv
 theorem kachi_mimura_1999_three_primary.n4_i4 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_unit 3 f4Pi_four
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i4
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i5  sha256:b9345f261a0dc5c3
@@ -658,7 +658,7 @@ Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradv
 theorem kachi_mimura_1999_three_primary.n4_i5 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_padic_of_unit 3 f4Pi_five
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i5
 
 -- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i6  sha256:20af088d1de69780
@@ -928,7 +928,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n4_i1 :
     Nonempty (Additive (F4Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact f4Pi_one
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i1
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i10  sha256:4e1fb772a442a877
@@ -1038,7 +1038,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n4_i2 :
     Nonempty (Additive (F4Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact f4Pi_two
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i2
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i20  sha256:3ff7dc13090650cd
@@ -1068,7 +1068,7 @@ Value: Z. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n4_i3 :
     Nonempty (Additive (F4Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact f4Pi_three
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i3
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i4  sha256:915c357a1e047ce7
@@ -1078,7 +1078,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n4_i4 :
     Nonempty (Additive (F4Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact f4Pi_four
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i4
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i5  sha256:527d7d5c9cde1f63
@@ -1088,7 +1088,7 @@ Value: 0. See https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_except
 theorem mimura_1967_exceptional.n4_i5 :
     Nonempty (Additive (F4Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact f4Pi_five
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i5
 
 -- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i6  sha256:6d4f044f54f405b2
@@ -3568,7 +3568,7 @@ Value: Z; primes inverted: cell and value are tensored with ℤ[1/6]. See https:
 theorem mimura_toda_1970_p_geq_5.n4_i3 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 3)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_of_int _ f4Pi_three
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i3
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i30  sha256:87cc28deea13ec0e
@@ -3618,7 +3618,7 @@ Value: 0; primes inverted: cell and value are tensored with ℤ[1/6]. See https:
 theorem mimura_toda_1970_p_geq_5.n4_i4 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 4)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_of_unit _ f4Pi_four
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i4
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i5  sha256:c91e5629848b6a4f
@@ -3628,7 +3628,7 @@ Value: 0; primes inverted: cell and value are tensored with ℤ[1/6]. See https:
 theorem mimura_toda_1970_p_geq_5.n4_i5 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 5)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact nonempty_tensor_of_unit _ f4Pi_five
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i5
 
 -- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i6  sha256:7864cf48f79865bf

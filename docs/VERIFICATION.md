@@ -5365,3 +5365,23 @@ Read in the text layer of the copies named; journal versions were not compared u
 - Read for the version with the list of sources (the same copies): Morel 2012, manuscript, Introduction, Corollaries 24 and 25 (pp. 15–16); Kass–Wickelgren, Propositions 14 and 15 (pp. 11–12) and Lemma 33 (p. 23); Cazanave, Theorem 3.22 (p. 522); Elmanto–Hoyois–Khan–Sosnilo–Yakerson, the remark after Theorem 3.5.18 (p. 42: an analogue of the Barratt–Priddy–Quillen theorem); Hoyois–Jelisiejew–Nardin–Yakerson, Theorem 10.1 as a whole (p. 28, $S$ regular over a field). The Milnor conjecture is cited as Elman–Karpenko–Merkurjev quote it; the papers of Voevodsky and of Orlov, Vishik and Voevodsky were not read for it.
 - **Our own steps.** The Bézout matrix of $ax-b/x$. The two counts of $f(x)=ax-b/x$ (values $a-b$ and $\infty$), and of $x+1/x$ over $\mathbb{R}$. That trace forms generate $\mathrm{GW}(k)$ outside characteristic 2: $\langle2\rangle+\langle2a\rangle$ for $k(\sqrt a)$, with $a=2$ for $\langle2\rangle$ and $\langle1\rangle$ for $k$ itself. That every power of $\eta$ is nonzero over $\mathbb{C}$, from $K^{MW}_{-n}=W$. The closing formulas are an
   opinion and marked as slogans. The essay no longer names Segal's theorem.
+
+## Log, 2026-12-25 (Claude, a list of references from Konrad)
+
+- `Behrens2012EHP` (arXiv 1009.1125v2; the printed Memoir not seen): Table 6.5.4 (pp. 63–65) and the second page of Table 6.5.1 (p. 60) on page images, the introduction (pp. ix–xii) and §6.4 in the text layer. Transcribed into `tests/test_ehp_table.py`: the order of the 2-primary part of
+  $\pi_{n+k}(S^n)$ for $k\leq19$, $2\leq n\leq k+2$ agrees with the atlas in 197 of the 199 cells with a finite group. In the other two Table 6.5.4 lacks a differential that Table 6.5.1 has (erratum `behrens_2012_table_6_5_4`); with it all agree. The cells $n=k+1$ with $k$ odd, whose group
+  is infinite, are not compared. Behrens does not solve the extensions, so this confirms orders, not groups.
+- `BurklundHahnSenger2023` (arXiv 1910.14116v3): Theorem 1.1, Remark 1.2, Theorem 1.4 (p. 2), Theorem 1.7 (pp. 3–4), Definition 3.7 and Theorem 3.8 (p. 13) on page images; Remark 3.9 (p. 14) in the text layer. Proofs not checked.
+
+## Log, 2026-12-25 (Claude, second reading of two arguments of our own)
+
+Each argument went to a separate reader (Claude) with the statement, the data and the sources and the task to find a gap or a counterexample. No value and no bound was found wrong; the points below are corrected.
+
+- **131 cells over ℝ** (`r_stems_by_realization`, `r_stems_12_13_by_realization`). Belmont–Guillou–Isaksen (arXiv 2001.02251v1) read in full: Theorem 1.1 (p. 2) is an isomorphism for $2w-s<5$, $(s,w)\neq(0,2)$, without another limit, between the targets of the Adams spectral sequences. All 131 cells lie in the
+  range, checked by a program; five on its edge. 123 cells recomputed from a new transcription of Iriye's Tables 1 and 2, the other 8 compared with the atlas's values after Guillou–Isaksen. Independent tests: our own resolution of stunted projective spaces (92 of 108 cells equal in order, 16 larger on $E_2$, as they may be),
+  the exact sequence of ρ, the differentials of Belmont–Isaksen by count.
+- *Corrected there:* the completion over $C_2$ rested on an argument of ours; it is published (Heller–Ormsby, arXiv 1401.4728v3, Proposition 2.8 and Lemma 2.9, p. 9, checked again in the text layer). For 21 cells ($13\leq s-w\leq18$) the text pointed to a $C_2$ entry that does not exist; their source is Iriye's Table 2 with
+  Araki–Iriye's Proposition 4.8, now said. The comparison with Ext over ℝ holds for Adams filtration at most 12.
+- *Not covered:* the printed version of Belmont–Guillou–Isaksen; Hu–Kriz, Hu–Kriz–Ormsby and Araki–Iriye in the original; Iriye's proofs (the stems 12 and 13 stay announced); the group extensions in the stems 14 to 18; the order at $(18,11)$ rests on Guillou–Isaksen alone.
+- **68 bounds for the stems 91 to 158** (`data/ext/stem-bounds-2.json`, `research/stem-bounds.md` §5, at the end): the outcome, what they depend on and what was not covered stand there. *Corrected:* a gap in the general statement of §3a that no class to stem 160 falls into; three sentences on the published
+  differentials from stem 111 and 128 on.
