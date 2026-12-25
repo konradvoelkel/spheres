@@ -60,18 +60,19 @@ export function generatorsLine(k) {
   return `${list}. <a href="${stemUrl(k)}#generators">What they are</a>`;
 }
 
-// The unstable groups at 2 and at 3 (SPEC §13.53): Toda's generators with the element each suspends to.
+// The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.
 const primeOf = (t) => (t.base.id === "two_primary" ? 2 : t.localization?.at);
 const UNSTABLE = (B.element_tables || []).filter((t) => t.atlas === "classical_unstable" && primeOf(t));
 const BORN = new Map(
-  UNSTABLE.flatMap((t) => t.elements.map((e) => [e.name, { ...e, n: e.target.n, k: e.source.i - e.target.n, t, p: primeOf(t) }])),
+  UNSTABLE.flatMap((t) => t.elements.map((e) => [`${primeOf(t)} ${e.name}`, { ...e, n: e.target.n, k: e.source.i - e.target.n, t, p: primeOf(t) }])),
 );
+const PRIMES = [...new Set(UNSTABLE.map(primeOf))].sort((a, b) => a - b);
 const onSphere = (n, p, k) => [...BORN.values()].filter((e) => e.n === n && e.p === p && (k === undefined || e.k === k));
 /** "2\\nu_5" as [[2, "\\nu_5"]], a sum as its terms, "0" as []. */
-const combination = (s) =>
-  (s === "0" ? [] : BORN.has(s) ? [s] : s.split(/\+(?![^()]*\))/)).map((x) => {
+const combination = (s, p) =>
+  (s === "0" ? [] : BORN.has(`${p} ${s}`) ? [s] : s.split(/\+(?![^()]*\))/)).map((x) => {
     const m = /^(\d+)(.+)$/.exec(x);
-    return BORN.has(x) || !m ? [1, x] : [+m[1], m[2]];
+    return BORN.has(`${p} ${x}`) || !m ? [1, x] : [+m[1], m[2]];
   });
 /** The names of an unstable source in the stems from 30 on, whose pages have no generators yet, with their orders. */
 const FOREIGN = new Map();
@@ -79,9 +80,10 @@ const FOREIGN = new Map();
 const RENAMED = { "32 \\eta_4": "\\eta_5" };
 const stableOrder = (name) => FOREIGN.get(name) ?? AT.get(name).order;
 /** The name without the sphere: "\\alpha_1(5)" is "\\alpha_1", "\\nu_5" is "\\nu", and "\\mu_{3,27}", μ₃ on S²⁷, is "\\mu_3". */
-const stableName = (name) =>
-  name
-    .replace(/_(\d)('?)\(\d+\)/g, "@$1$2") // Toda's α₁(5) at odd primes, where the index is part of the name
+const stableName = (name, p) =>
+  p > 2
+    ? name.replace(/\(\d+\)/g, "") // Toda's α₁(5) at odd primes, where the index is part of the name
+    : name
     .replace(/_\{(\d+),\d+\}/g, "@$1")
     .replace(/_(\{\d+\}|\d)/g, "")
     .replace(/@(\d+)/g, "_$1");
@@ -92,26 +94,24 @@ function stably(e) {
   if (leftOut(e)) return null;
   const sum = new Map();
   if (!e.suspends_to) {
-    const name = RENAMED[`${e.k} ${stableName(e.name)}`] ?? stableName(e.name);
+    const name = RENAMED[`${e.k} ${stableName(e.name, e.p)}`] ?? stableName(e.name, e.p);
     const known = AT.get(name) ?? CALLED.get(name);
     if (known?.k === e.k) return sum.set(known.name, 1); // the name its page has, not an alias
     if (known || e.k < 30) throw new Error(`elements: ${name} is an element of stem ${known?.k}, not ${e.k}`);
     FOREIGN.set(name, e.order);
     return sum.set(name, 1);
   }
-  for (const [m, up] of combination(e.suspends_to)) {
-    const st = stably(BORN.get(up));
+  for (const [m, up] of combination(e.suspends_to, e.p)) {
+    const st = stably(BORN.get(`${e.p} ${up}`));
     if (!st) return null;
     for (const [name, c] of st) sum.set(name, ((sum.get(name) || 0) + m * c) % stableOrder(name));
   }
   for (const [name, c] of sum) if (!c) sum.delete(name);
   return sum;
 }
-/** Per sphere the stems to 19 in which Toda's Chapter XIII gives a summand Z/3 without a name; tests/test_unstable_elements_odd.py finds the same. */
-const NAMELESS = { 4: [17], 5: [14, 18], 6: [14, 18], 7: [14, 18], 8: [14, 18], 9: [18], 10: [18] };
 const order = (e) => (e.order === "infinite" ? "∞" : e.order);
 /** Whether the stable image is known only up to other elements, those the page of the stem names. */
-const upTo = (e) => (e.suspends_to ? combination(e.suspends_to).some(([, up]) => upTo(BORN.get(up))) : CALLED.has(stableName(e.name)));
+const upTo = (e) => (e.suspends_to ? combination(e.suspends_to, e.p).some(([, up]) => upTo(BORN.get(`${e.p} ${up}`))) : CALLED.has(stableName(e.name, e.p)));
 const image = (e, st) => (upTo(e) ? "\\equiv " : "") + sumTex(st);
 const sumTex = (sum) => [...sum].map(([name, c]) => (c === 1 ? name : `${c}${name}`)).join("+");
 
@@ -119,8 +119,7 @@ const anchor = (p) => (p === 2 ? "generators" : `generators-at-${p}`);
 
 /** The drawer's line for an unstable group. */
 export function unstableLine(n, k) {
-  return [2, 3]
-    .map((p) => [p, onSphere(n, p, k)])
+  return PRIMES.map((p) => [p, onSphere(n, p, k)])
     .filter(([, mine]) => mine.length)
     .map(([p, mine]) => {
       const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`)).join(", ");
@@ -130,7 +129,7 @@ export function unstableLine(n, k) {
 }
 
 /** The sections on the page of a sphere. */
-export const sphereElementsHtml = (n) => sectionHtml(n, 2) + sectionHtml(n, 3);
+export const sphereElementsHtml = (n) => PRIMES.map((p) => sectionHtml(n, p)).join("");
 
 function sectionHtml(n, p) {
   const mine = onSphere(n, p);
@@ -145,9 +144,6 @@ function sectionHtml(n, p) {
     (hopf
       ? "An element whose Hopf invariant is not 0 is new on this sphere, as a suspension has Hopf invariant 0. " +
         "The table has the Hopf invariant where a source states it. "
-      : "") +
-    (p === 3 && NAMELESS[n]
-      ? `For k = ${NAMELESS[n].join(" and ")} the group has a summand of order 3 whose generator the source does not name, and it is not listed. `
       : "") +
     (mine.some((e) => /Δ|\\Delta/.test(e.name + (e.note || "")))
       ? `Δ is the boundary map π<sub>i+2</sub>(S<sup>${2 * n + 1}</sup>) → π<sub>i</sub>(S<sup>${n}</sup>); its image is what suspension sends to 0. `

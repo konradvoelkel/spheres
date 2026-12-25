@@ -5,6 +5,8 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 ## Unreleased
 
+- **Generators at the odd primes.** The unstable groups at 3 in the stems 20 to 32 after Toda's diagrams of 2003, and at 5, 7, 11, 13, 17 and 19 in the stems 1 to 42 after his theorem of 1965, on every sphere to the first stable one, with order and suspension
+  (`SPEC.md` §13.53). The five classes at 3 that had no name are $\alpha^*_4$ and $\alpha^*_5$. All orders agree with the values of the atlas.
 - Three new atlases: the split groups **$\operatorname{SL}_n$**, **$\operatorname{Sp}_n$** and **$G_2$ to $E_8$** as motivic spaces, after Asok–Fasel, Morel–Sawant and Asok–Hoyois–Wendt. In the stable range the
   sheaves are algebraic K-theory, one degree further an extension; of $F_4$ to $E_8$ only $\pi_0$ and $\pi_1$ are known to us. Maps lead to the compact groups and to the motivic spheres. In Lean the spaces of
   $\operatorname{SL}_n$, $\operatorname{Sp}_n$ and $G_2$ are defined, no value is proved (`SPEC.md` §13.54, `research/motivic-groups.md`).
