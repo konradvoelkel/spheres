@@ -1,0 +1,104 @@
+title: Equivariant stable stems
+part: Equivariant homotopy for the group of order two
+reason: The stable groups are colimits of the groups of the last chapter; the fixed point map compares them with
+  the classical stems, and stunted projective spaces measure the difference.
+nodes:
+- label: c2s:def
+  kind: definition
+  title: Equivariant stable stems
+  state: complete
+  origin: background
+- label: c2s:negative
+  kind: theorem
+  title: Negative stems
+  state: complete
+  origin: literature
+  atlas: [fixed_points_negative, c2_stable_negative_vanishing]
+  uses: ['c2:fixed-iso', 'sph:stable-negative']
+  lean: [fixed_points_negative, c2_stable_negative_vanishing]
+- label: at:fixed-points-split
+  kind: theorem
+  title: Geometric fixed points split
+  state: cited
+  origin: literature
+  atlas: [fixed_points_split]
+  text: atlas
+- label: at:fixed-points-onto-2w
+  kind: theorem
+  title: Geometric fixed points are onto on the line $s=2w$
+  state: cited
+  origin: literature
+  atlas: [fixed_points_onto_2w]
+  text: atlas
+- label: at:fixed-points-split-2w
+  kind: theorem
+  title: Geometric fixed points split at $s=2w$ for $w\leq30$
+  state: cited
+  origin: literature
+  atlas: [fixed_points_split_2w]
+  text: atlas
+- label: c2s:rational
+  kind: theorem
+  title: Rational equivariant stems
+  state: complete
+  origin: literature
+  atlas: [heller_ormsby_rational_c2_zero, heller_ormsby_rational_c2_integer_degrees, segal_rational_c2_finite, greenlees_quigley_rational_c2_fixed_line,
+    greenlees_quigley_rational_c2_stem_zero_even, greenlees_quigley_rational_c2_stem_zero_odd]
+  uses: ['fin:rational-stable']
+  lean: [heller_ormsby_rational_c2_zero]
+- label: at:araki-iriye-low-stems
+  kind: theorem
+  title: Low $C_2$-equivariant stable stems, after Araki–Iriye
+  state: cited
+  origin: literature
+  atlas: [araki_iriye_low_stems]
+  text: atlas
+- label: at:araki-iriye-more-stems
+  kind: theorem
+  title: More $C_2$-equivariant stable stems, after Araki–Iriye
+  state: cited
+  origin: literature
+  atlas: [araki_iriye_more_stems]
+  text: atlas
+- label: at:gi-c2-stable-stems
+  kind: theorem
+  title: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen
+  state: cited
+  origin: literature
+  atlas: [gi_c2_stable_stems]
+  text: atlas
+- label: at:araki-iriye-wide-stems
+  kind: theorem
+  title: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye
+  state: cited
+  origin: literature
+  atlas: [araki_iriye_wide_stems]
+  text: atlas
+- label: at:c2-stable-pi-15-8
+  kind: theorem
+  title: The $C_2$-equivariant stem $\pi^{C_2}_{15,8}$
+  state: cited
+  origin: atlas
+  atlas: [c2_stable_pi_15_8]
+  text: atlas
+- label: at:c2-stable-pi-15-12
+  kind: theorem
+  title: The $C_2$-equivariant stem $\pi^{C_2}_{15,12}$
+  state: cited
+  origin: atlas
+  atlas: [c2_stable_pi_15_12]
+  text: atlas
+- label: at:c2-stable-pi-16-12
+  kind: theorem
+  title: The $C_2$-equivariant stem $\pi^{C_2}_{16,12}$
+  state: cited
+  origin: atlas
+  atlas: [c2_stable_pi_16_12]
+  text: atlas
+- label: at:c2-stable-pi-17-12
+  kind: theorem
+  title: The $C_2$-equivariant stem $\pi^{C_2}_{17,12}$
+  state: cited
+  origin: atlas
+  atlas: [c2_stable_pi_17_12]
+  text: atlas

@@ -1,0 +1,35 @@
+title: Abelian groups
+part: Foundations
+reason: The gluing of primary parts and the counting in exact sequences are used in every part; they need no topology.
+nodes:
+- label: alg:flat
+  kind: lemma
+  title: Localization is exact
+  state: complete
+  origin: literature
+- label: alg:primary
+  kind: proposition
+  title: A finitely generated group from its primary parts
+  state: complete
+  origin: literature
+  uses: ['alg:flat']
+- label: alg:orders
+  kind: lemma
+  title: Orders in an exact sequence
+  state: complete
+  origin: literature
+- label: alg:split
+  kind: lemma
+  title: A section splits an exact sequence
+  state: complete
+  origin: literature
+- label: alg:z-plus-cyclic
+  kind: lemma
+  title: A quotient of an infinite cyclic group plus a cyclic group
+  state: complete
+  origin: literature
+- label: alg:torsion-image
+  kind: lemma
+  title: Extensions by a free group and images in the torsion
+  state: complete
+  origin: literature

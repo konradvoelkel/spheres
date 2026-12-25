@@ -1,0 +1,86 @@
+title: Our computations and rules
+part: Computations of our own
+reason: Everything here is ours and refereed by nobody. It comes last because it uses the published tables of the
+  stable stems and the motivic groups over the complex numbers, and nothing else uses it.
+nodes:
+- label: com:setting
+  kind: definition
+  title: The setting
+  state: complete
+  origin: background
+- label: com:ext
+  kind: theorem
+  title: Tables of Ext
+  state: computed
+  origin: atlas
+  notes: [ext-tables]
+  uses: ['com:setting']
+- label: com:bound
+  kind: theorem
+  title: Upper bounds for the stems 91 to 158
+  state: computed
+  origin: atlas
+  notes: [stem-bounds, stem-bounds-d3, stem-bounds-longer]
+  uses: ['com:setting', 'com:ext']
+- label: com:bottom
+  kind: proposition
+  title: Hidden extensions forced by the cofibre of the element tau
+  state: complete
+  origin: atlas
+  notes: [hidden-bottom]
+  uses: ['com:setting']
+- label: com:rule-h
+  kind: proposition
+  title: Differentials on multiples of tau
+  state: complete
+  origin: atlas
+  notes: [transport-rule-h]
+  uses: ['com:setting']
+- label: com:targets
+  kind: proposition
+  title: Targets and classical differentials
+  state: missing
+  origin: atlas
+  notes: [transport-targets]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:rule-m
+  kind: proposition
+  title: The cofibres of 2 and of the first two Hopf maps modulo tau
+  state: missing
+  origin: atlas
+  notes: [transport-rule-m]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:rule-p
+  kind: proposition
+  title: Products by permanent cycles
+  state: missing
+  origin: atlas
+  notes: [transport-rule-p]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:rule-f
+  kind: proposition
+  title: Products in three cofibres
+  state: missing
+  origin: atlas
+  notes: [transport-rule-f]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:rules-e-k
+  kind: proposition
+  title: Two rules for the ledger
+  state: missing
+  origin: atlas
+  notes: [hidden-rules-e-k, hidden-targets]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:tau
+  kind: proposition
+  title: Hidden extensions by tau
+  state: missing
+  origin: atlas
+  notes: [tau-exactness, tau-squares]
+  gap: the argument stands in the research note and has not been written out here
+- label: com:odd
+  kind: theorem
+  title: The odd primes
+  state: computed
+  origin: atlas
+  notes: [odd-primes-tables, odd-primes-bounds]

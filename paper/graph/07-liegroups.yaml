@@ -1,0 +1,117 @@
+title: The classical groups
+part: Compact Lie groups
+reason: The groups come after the spheres because their homotopy is read off fibrations over spheres; the exact
+  sequences and the stable range come first, Bott periodicity then gives the stable values, and these give the first
+  unstable groups.
+nodes:
+- label: lie:groups
+  kind: definition
+  title: The classical groups
+  state: complete
+  origin: background
+- label: lie:fibrations
+  kind: theorem
+  title: The fibrations over spheres
+  state: complete
+  origin: literature
+  atlas: [su_fibration, so_fibration, sp_fibration]
+  uses: ['lie:groups', 'inp:les']
+- label: lie:stable-range
+  kind: theorem
+  title: The stable range
+  state: complete
+  origin: literature
+  atlas: [stab_su_iso, stab_su_edge, stab_so_iso, stab_so_edge, stab_sp_iso, stab_sp_edge]
+  uses: ['lie:fibrations', 'hty:range', 'sph:vanishing']
+  lean: [stab_su_iso, stab_su_edge, stab_so_iso, stab_so_edge, stab_sp_iso, stab_sp_edge]
+- label: lie:rank-one
+  kind: theorem
+  title: The groups of rank one
+  state: complete
+  origin: literature
+  atlas: [su2_is_s3, sp1_is_s3, so2_circle, so2_circle_zero]
+  uses: ['lie:groups', 'sph:circle']
+  lean: [su2_is_s3, sp1_is_s3, so2_circle, so2_circle_zero]
+- label: lie:covers
+  kind: theorem
+  title: The coverings in low dimension
+  state: complete
+  origin: literature
+  atlas: [spin_cover_sp_iso, spin_cover_su_iso]
+  uses: ['lie:groups', 'inp:covering']
+  lean: [spin_cover_sp_iso, spin_cover_su_iso]
+- label: lie:so4-so8
+  kind: theorem
+  title: Two splittings
+  state: complete
+  origin: literature
+  atlas: [so4_splitting, so8_splitting]
+  uses: ['lie:fibrations', 'lie:covers', 'inp:product']
+  lean: [so4_splitting, so8_splitting]
+- label: inp:bott
+  kind: input
+  title: Bott periodicity
+  state: sketch
+  origin: literature
+  sources:
+  - [Bott1959, 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 313–315)']
+  - [MimuraToda1991, 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213)']
+- label: lie:bott-range
+  kind: theorem
+  title: The stable values
+  state: complete
+  origin: literature
+  atlas: [su_stable_zero, so_stable_zero, sp_stable_zero, su_stable_z, so_stable_z, so_stable_z2, sp_stable_z, sp_stable_z2]
+  uses: ['inp:bott', 'lie:stable-range']
+- label: inp:chern
+  kind: input
+  title: Chern classes on even spheres
+  state: cited
+  origin: background
+  sources:
+  - [HatcherVBKT, Corollary 4.4 (p. 111)]
+- label: inp:clutching
+  kind: input
+  title: Clutching functions
+  state: cited
+  origin: background
+  sources:
+  - [HatcherVBKT, Proposition 1.11 (p. 24)]
+- label: lie:euler
+  kind: lemma
+  title: The top Chern class of a clutched bundle
+  state: complete
+  origin: literature
+- label: lie:su-2n
+  kind: theorem
+  title: The first unstable group of the unitary groups
+  state: complete
+  origin: literature
+  atlas: [su_2n]
+  uses: ['lie:fibrations', 'lie:bott-range', 'inp:chern', 'lie:euler']
+- label: lie:sq2
+  kind: lemma
+  title: The first two cells of a Stiefel manifold
+  state: complete
+  origin: literature
+- label: lie:su-2n-1
+  kind: theorem
+  title: The second unstable group of the unitary groups
+  state: complete
+  origin: literature
+  atlas: [su_2n_plus_1, su_2n_plus_1_zero]
+  uses: ['lie:su-2n', 'lie:sq2', 'sph:stem1']
+- label: inp:quaternionification
+  kind: input
+  title: Symplectic and unitary groups in the stable range
+  state: cited
+  origin: literature
+  sources:
+  - [MimuraToda1991, 'Ch. IV, Theorem 6.13 (3) with its proof (pp. 216–217)']
+- label: lie:sp-4n2
+  kind: theorem
+  title: The first unstable group of the symplectic groups
+  state: complete
+  origin: literature
+  atlas: [sp_4n_plus_2_even, sp_4n_plus_2_odd]
+  uses: ['lie:fibrations', 'lie:bott-range', 'inp:quaternionification', 'lie:su-2n']

@@ -1,0 +1,582 @@
+title: Motivic stable stems
+part: Motivic homotopy
+reason: 'The stable groups over the various bases: the zero line and connectivity first, then the first stems, then
+  the rational and the completed groups.'
+nodes:
+- label: at:abh-p1-freudenthal-iso
+  kind: theorem
+  title: $\mathbb{P}^1$-Freudenthal suspension, stable range
+  state: cited
+  origin: literature
+  atlas: [abh_p1_freudenthal_iso]
+  text: atlas
+- label: at:abh-p1-freudenthal-edge
+  kind: theorem
+  title: $\mathbb{P}^1$-Freudenthal suspension, edge of the stable range
+  state: cited
+  origin: literature
+  atlas: [abh_p1_freudenthal_edge]
+  text: atlas
+- label: at:motivic-stable-vanishing
+  kind: theorem
+  title: Stable connectivity of the motivic sphere
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_vanishing]
+  text: atlas
+- label: at:rondigs-spec-z-vanishing
+  kind: theorem
+  title: Stable connectivity of the motivic sphere over $\operatorname{Spec}\mathbb{Z}$
+  state: cited
+  origin: literature
+  atlas: [rondigs_spec_z_vanishing]
+  text: atlas
+- label: at:oro-vanishing-nonreal
+  kind: theorem
+  title: Vanishing above a line, nonreal fields
+  state: cited
+  origin: literature
+  atlas: [oro_vanishing_nonreal]
+  text: atlas
+- label: at:oro-vanishing-real
+  kind: theorem
+  title: Vanishing above a line over $\mathbb{R}$, where the classical stem has no odd torsion
+  state: cited
+  origin: literature
+  atlas: [oro_vanishing_real]
+  text: atlas
+- label: at:rondigs-z-p-vanishing
+  kind: theorem
+  title: Stable connectivity of the motivic sphere over $\operatorname{Spec}\mathbb{Z}_{(p)}$
+  state: cited
+  origin: literature
+  atlas: [rondigs_z_p_vanishing]
+  text: atlas
+- label: at:oro-vanishing-fq
+  kind: theorem
+  title: Vanishing above a line over $\mathbb{F}_q$, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [oro_vanishing_fq]
+  text: atlas
+- label: at:aery-uniform-torsion-bound
+  kind: theorem
+  title: The higher motivic stems are torsion, with a bound that does not depend on the field
+  state: cited
+  origin: literature
+  atlas: [aery_uniform_torsion_bound]
+  text: atlas
+- label: at:gheorghe-isaksen-negative-stems
+  kind: theorem
+  title: No homotopy in negative stems over $\mathbb{C}$, after 2-completion
+  state: cited
+  origin: literature
+  atlas: [gheorghe_isaksen_negative_stems]
+  text: atlas
+- label: at:mvw-rational-weight-minus-one-vanishing
+  kind: theorem
+  title: Weight $-1$ is rationally zero over a field, $s\geq0$
+  state: cited
+  origin: literature
+  atlas: [mvw_rational_weight_minus_one_vanishing]
+  text: atlas
+- label: at:bbx-alg-closed-char0-from-c
+  kind: theorem
+  title: Over an algebraically closed field of characteristic $0$, the 2-complete stems are those of $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [bbx_alg_closed_char0_from_c]
+  text: atlas
+- label: at:bbx-alg-closed-eta-from-c
+  kind: theorem
+  title: Over an algebraically closed field of characteristic $\neq2$, the stems completed at $2$ and $\eta$ are
+    those of $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [bbx_alg_closed_eta_from_c]
+  text: atlas
+- label: at:wo-alg-closed-char-p-from-c
+  kind: theorem
+  title: Over an algebraically closed field of odd characteristic, the 2-complete stems with $s\geq w\geq0$ are
+    those of $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [wo_alg_closed_char_p_from_c]
+  text: atlas
+- label: at:oo-rational-vanishing-nonreal
+  kind: theorem
+  title: Rationally, the stems of weight $\geq-1$ vanish over nonreal fields
+  state: cited
+  origin: literature
+  atlas: [oo_rational_vanishing_nonreal]
+  text: atlas
+- label: at:morel-stable-zero-line
+  kind: theorem
+  title: Morel's computation of the zero line
+  state: cited
+  origin: literature
+  atlas: [morel_stable_zero_line]
+  text: atlas
+- label: at:morel-stable-zero-line-sheaf
+  kind: theorem
+  title: Morel's zero line, as sheaves
+  state: cited
+  origin: literature
+  atlas: [morel_stable_zero_line_sheaf]
+  text: atlas
+- label: at:rondigs-spec-z-zero-line
+  kind: theorem
+  title: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}$, weight $\neq0$
+  state: cited
+  origin: literature
+  atlas: [rondigs_spec_z_zero_line]
+  text: atlas
+- label: at:rondigs-spec-z-first-stem
+  kind: theorem
+  title: The first Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}$ surjects onto $\mathbf{kq}$
+  state: cited
+  origin: literature
+  atlas: [rondigs_spec_z_first_stem]
+  text: atlas
+- label: at:rondigs-char2-zero-line
+  kind: theorem
+  title: Morel's zero line in characteristic $2$
+  state: cited
+  origin: literature
+  atlas: [rondigs_char2_zero_line]
+  text: atlas
+- label: at:rondigs-char2-first-stem
+  kind: theorem
+  title: The first Milnor–Witt stem in characteristic $2$
+  state: cited
+  origin: literature
+  atlas: [rondigs_char2_first_stem]
+  text: atlas
+- label: at:or-eta-periodic-witt
+  kind: theorem
+  title: Witt groups in the η-periodic range, Milnor–Witt stems $\equiv0,3\pmod4$
+  state: cited
+  origin: literature
+  atlas: [or_eta_periodic_witt]
+  text: atlas
+- label: at:rondigs-second-stem
+  kind: theorem
+  title: The second Milnor–Witt stem in weights $2$ and $3$
+  state: cited
+  origin: literature
+  atlas: [rondigs_second_stem]
+  text: atlas
+- label: at:rondigs-second-stem-vanishing
+  kind: theorem
+  title: The second Milnor–Witt stem vanishes in weight above $4$
+  state: cited
+  origin: literature
+  atlas: [rondigs_second_stem_vanishing]
+  text: atlas
+- label: at:rso-first-stem
+  kind: theorem
+  title: The first motivic stable stem
+  state: cited
+  origin: literature
+  atlas: [rso_first_stem]
+  text: atlas
+- label: at:rso-first-stem-kq
+  kind: theorem
+  title: The first motivic stable stem in very negative weight
+  state: cited
+  origin: literature
+  atlas: [rso_first_stem_kq]
+  text: atlas
+- label: at:rso-first-stem-vanishing
+  kind: theorem
+  title: The first motivic stable stem vanishes in high weight
+  state: cited
+  origin: literature
+  atlas: [rso_first_stem_vanishing]
+  text: atlas
+- label: at:levine-weight-zero
+  kind: theorem
+  title: Weight zero over an algebraically closed field is the classical stem
+  state: cited
+  origin: literature
+  atlas: [levine_weight_zero]
+  text: atlas
+- label: at:levine-weight-zero-faithful
+  kind: theorem
+  title: The classical stem embeds into weight zero in characteristic $0$
+  state: cited
+  origin: literature
+  atlas: [levine_weight_zero_faithful]
+  text: atlas
+- label: at:rso-second-stem-kernel
+  kind: theorem
+  title: The second Milnor–Witt stem in weight $\leq0$, up to its image in $\mathbf{kq}$
+  state: cited
+  origin: literature
+  atlas: [rso_second_stem_kernel]
+  text: atlas
+- label: at:rondigs-z-p-zero-line
+  kind: theorem
+  title: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+  state: cited
+  origin: literature
+  atlas: [rondigs_z_p_zero_line]
+  text: atlas
+- label: at:rondigs-z-p-witt-line
+  kind: theorem
+  title: The Witt line over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+  state: cited
+  origin: literature
+  atlas: [rondigs_z_p_witt_line]
+  text: atlas
+- label: at:rondigs-z-p-first-stem
+  kind: theorem
+  title: The first Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$ surjects onto $\mathbf{kq}$
+  state: cited
+  origin: literature
+  atlas: [rondigs_z_p_first_stem]
+  text: atlas
+- label: at:oo-low-dim-first-stem-vanishing
+  kind: theorem
+  title: The first Milnor–Witt stem of a low-dimensional field vanishes in high and very negative weight
+  state: cited
+  origin: literature
+  atlas: [oo_low_dim_first_stem_vanishing]
+  text: atlas
+- label: at:oo-low-dim-second-stem-vanishing
+  kind: theorem
+  title: The second Milnor–Witt stem of a low-dimensional field vanishes in weight above $4$
+  state: cited
+  origin: literature
+  atlas: [oo_low_dim_second_stem_vanishing]
+  text: atlas
+- label: at:wilson-ostvaer-fq-weight-zero
+  kind: theorem
+  title: The weight-zero stems over a finite field are $\pi^s_n\oplus\pi^s_{n+1}$ for $n\le18$, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [wilson_ostvaer_fq_weight_zero]
+  text: atlas
+- label: at:wo-weight-zero-alg-closed-char-p
+  kind: theorem
+  title: Weight zero over an algebraically closed field of characteristic $p>0$, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [wo_weight_zero_alg_closed_char_p]
+  text: atlas
+- label: at:or-eta-periodic-witt-fq
+  kind: theorem
+  title: Witt groups in the η-periodic range over $\mathbb{F}_q$, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [or_eta_periodic_witt_fq]
+  text: atlas
+- label: at:rso-first-stem-char-p
+  kind: theorem
+  title: The first motivic stable stem in odd characteristic, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [rso_first_stem_char_p]
+  text: atlas
+- label: at:rso-first-stem-vanishing-char-p
+  kind: theorem
+  title: The first motivic stable stem vanishes in high weight, odd characteristic, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [rso_first_stem_vanishing_char_p]
+  text: atlas
+- label: at:rso-second-stem-vanishing-char-p
+  kind: theorem
+  title: The second Milnor–Witt stem vanishes in weight above $4$, odd characteristic, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [rso_second_stem_vanishing_char_p]
+  text: atlas
+- label: at:dfjk-rational-stems-spec-z
+  kind: theorem
+  title: Rationally, the positive Milnor–Witt stems over $\operatorname{Spec}\mathbb{Z}$ are rational K-theory of
+    $\mathbb{Z}$
+  state: cited
+  origin: literature
+  atlas: [dfjk_rational_stems_spec_z]
+  text: atlas
+- label: at:dfjk-rational-stems-fields
+  kind: theorem
+  title: Rationally, the positive Milnor–Witt stems of weight at most $-2$ over a field are rational K-theory
+  state: cited
+  origin: literature
+  atlas: [dfjk_rational_stems_fields]
+  text: atlas
+- label: at:ormsby-padic-witt-line-q1
+  kind: theorem
+  title: 'The Witt line over a $p$-adic field, $q\equiv1\bmod4$: $(\mathbb{Z}/2)^4$'
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_witt_line_q1]
+  text: atlas
+- label: at:ormsby-padic-witt-line-q3
+  kind: theorem
+  title: 'The Witt line over a $p$-adic field, $q\equiv3\bmod4$: $(\mathbb{Z}/4)^2$'
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_witt_line_q3]
+  text: atlas
+- label: at:ormsby-padic-milnor-line
+  kind: theorem
+  title: Over a $p$-adic field, $\pi_{w,w}$ is Milnor K-theory for $w\leq-2$
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_milnor_line]
+  text: atlas
+- label: at:ormsby-padic-pi-0-0-q1
+  kind: theorem
+  title: $\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv1\bmod4$
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_pi_0_0_q1]
+  text: atlas
+- label: at:ormsby-padic-pi-0-0-q3
+  kind: theorem
+  title: $\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv3\bmod4$
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_pi_0_0_q3]
+  text: atlas
+- label: at:ormsby-padic-pi-m1-m1
+  kind: theorem
+  title: $\pi_{-1,-1}(\mathbb{1})$ over a $p$-adic field
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_pi_m1_m1]
+  text: atlas
+- label: at:ormsby-padic-stem-minus-two
+  kind: theorem
+  title: 'The stems $s=-2$ over a $p$-adic field: the cyclic groups $\mathbb{Z}/w_i$ of motivic cohomology'
+  state: cited
+  origin: literature
+  atlas: [ormsby_padic_stem_minus_two]
+  text: atlas
+- label: at:dugger-isaksen-c-motivic-mw-stems-3-4
+  kind: theorem
+  title: Milnor–Witt stems 3 and 4 over $\mathbb{C}$, 2-completed, from the motivic Adams spectral sequence
+  state: cited
+  origin: literature
+  atlas: [dugger_isaksen_c_motivic_mw_stems_3_4]
+  text: atlas
+- label: at:dugger-isaksen-r-motivic-mw-stems-0-3
+  kind: theorem
+  title: Milnor–Witt stems 0 to 3 over $\mathbb{R}$, 2-completed, from the motivic Adams spectral sequence
+  state: cited
+  origin: literature
+  atlas: [dugger_isaksen_r_motivic_mw_stems_0_3]
+  text: atlas
+- label: at:dugger-isaksen-r-motivic-negative-stems
+  kind: theorem
+  title: Negative topological stems of Milnor–Witt stems 1 to 3 over $\mathbb{R}$, 2-completed
+  state: cited
+  origin: atlas
+  atlas: [dugger_isaksen_r_motivic_negative_stems]
+  text: atlas
+- label: at:ormsby-ostvaer-finite-field-first-stem
+  kind: theorem
+  title: The first Milnor–Witt stem over a finite field
+  state: cited
+  origin: literature
+  atlas: [ormsby_ostvaer_finite_field_first_stem]
+  text: atlas
+- label: at:motivic-stable-pi-0-m1-low-dim
+  kind: theorem
+  title: The motivic stable group $\pi_{0,-1}(\mathbb{1})$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_0_m1_low_dim]
+  text: atlas
+- label: at:motivic-stable-pi-0-0-r
+  kind: theorem
+  title: $\pi_{0,0}(\mathbb{1})$ over $\mathbb{R}$, the Burnside ring of $C_2$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_0_0_r]
+  text: atlas
+- label: at:motivic-stable-pi-0-0-spec-z
+  kind: theorem
+  title: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_0_0_spec_z]
+  text: atlas
+- label: at:motivic-stable-pi-0-0-spec-z-p
+  kind: theorem
+  title: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_0_0_spec_z_p]
+  text: atlas
+- label: at:motivic-stable-pi-1-m1-c
+  kind: theorem
+  title: The motivic stable group $\pi_{1,-1}(\mathbb{1})$ over $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_m1_c]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-c
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_c]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-r
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{R}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_r]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-alg-closed
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over an algebraically closed field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_alg_closed]
+  text: atlas
+- label: at:motivic-stable-pi-1-0
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1})$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-low-dim-char2
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1}[1/2])$ over a low-dimensional field of characteristic $2$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_low_dim_char2]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-low-dim
+  kind: theorem
+  title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_low_dim]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-low-dim-2-complete
+  kind: theorem
+  title: The $2$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_2)$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_low_dim_2_complete]
+  text: atlas
+- label: at:motivic-stable-pi-1-0-low-dim-3-complete
+  kind: theorem
+  title: The $3$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_3)$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_1_0_low_dim_3_complete]
+  text: atlas
+- label: at:motivic-stable-pi-2-1-r
+  kind: theorem
+  title: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over $\mathbb{R}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_2_1_r]
+  text: atlas
+- label: at:motivic-stable-pi-2-1
+  kind: theorem
+  title: The motivic stable group $\pi_{2,1}(\mathbb{1})$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_2_1]
+  text: atlas
+- label: at:motivic-stable-pi-2-1-low-dim
+  kind: theorem
+  title: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_2_1_low_dim]
+  text: atlas
+- label: at:motivic-stable-pi-3-1-c
+  kind: theorem
+  title: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_1_c]
+  text: atlas
+- label: at:motivic-stable-pi-3-1-r
+  kind: theorem
+  title: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{R}$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_1_r]
+  text: atlas
+- label: at:motivic-stable-pi-3-1
+  kind: theorem
+  title: The motivic stable group $\pi_{3,1}(\mathbb{1})$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_1]
+  text: atlas
+- label: at:motivic-stable-pi-3-2
+  kind: theorem
+  title: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_2]
+  text: atlas
+- label: at:motivic-stable-pi-3-2-char-p
+  kind: theorem
+  title: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$ in odd characteristic, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_2_char_p]
+  text: atlas
+- label: at:motivic-stable-pi-3-2-low-dim
+  kind: theorem
+  title: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$ over a low-dimensional field
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_3_2_low_dim]
+  text: atlas
+- label: at:motivic-stable-pi-6-4
+  kind: theorem
+  title: The motivic stable group $\pi_{6,4}(\mathbb{1})$
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_6_4]
+  text: atlas
+- label: at:motivic-stable-pi-6-4-char-p
+  kind: theorem
+  title: The motivic stable group $\pi_{6,4}(\mathbb{1})$ in odd characteristic, characteristic inverted
+  state: cited
+  origin: literature
+  atlas: [motivic_stable_pi_6_4_char_p]
+  text: atlas
+- label: at:belmont-isaksen-c-motivic-pi-15-5
+  kind: theorem
+  title: $\pi_{15,5}$ over $\mathbb{C}$, 2-completed
+  state: cited
+  origin: literature
+  atlas: [belmont_isaksen_c_motivic_pi_15_5]
+  text: atlas
+- label: at:motivic-stable-pi-15-8-r
+  kind: theorem
+  title: $\pi_{15,8}$ over $\mathbb{R}$, 2-completed
+  state: cited
+  origin: atlas
+  atlas: [motivic_stable_pi_15_8_r]
+  text: atlas
+- label: at:wo-pi-19-0-fq-1mod4
+  kind: theorem
+  title: The stem $\pi_{19,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed
+  state: cited
+  origin: literature
+  atlas: [wo_pi_19_0_fq_1mod4]
+  text: atlas
+- label: at:wo-pi-20-0-fq-1mod4
+  kind: theorem
+  title: The stem $\pi_{20,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed
+  state: cited
+  origin: literature
+  atlas: [wo_pi_20_0_fq_1mod4]
+  text: atlas

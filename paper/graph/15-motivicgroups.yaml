@@ -1,0 +1,391 @@
+title: Split groups
+part: Motivic homotopy
+reason: The split groups are built over spheres as the compact ones are; their first homotopy sheaves are cited,
+  and the rows in each weight are contractions of them.
+nodes:
+- label: inp:morel-sawant
+  kind: input
+  title: The fundamental group of a split group
+  state: cited
+  origin: literature
+  sources:
+  - [MorelSawant2023Cellular, 'Theorem 1 (v3, p. 2), Remark 5 (v3, p. 4)']
+- label: mg:connected
+  kind: theorem
+  title: Connectedness
+  state: complete
+  origin: literature
+  atlas: [msl_connected, msp_connected, mexc_connected, mspin_connected]
+  uses: ['inp:morel-sawant', 'inp:morel-contraction']
+- label: mg:pi1
+  kind: theorem
+  title: The fundamental group and its contractions
+  state: complete
+  origin: literature
+  atlas: [msl_pi1, msl_pi1_weight_2, msl_pi1_vanishing, mexc_pi1, mexc_pi1_weight_2, mexc_pi1_vanishing, mspin_pi1,
+    mspin_pi1_weight_2, mspin_pi1_vanishing, msp_pi1]
+  uses: ['inp:morel-sawant', 'inp:contraction-kmw']
+- label: at:msl-stable-vanishing
+  kind: theorem
+  title: $\operatorname{SL}_n$ in the stable range is $0$ in weights above $i+1$
+  state: cited
+  origin: literature
+  atlas: [msl_stable_vanishing]
+  text: atlas
+- label: at:msl-first-unstable-odd-vanishing
+  kind: theorem
+  title: $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, vanishes in weights above $n+1$
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_odd_vanishing]
+  text: atlas
+- label: at:msl-stable
+  kind: theorem
+  title: '$\operatorname{SL}_n$ in the stable range: Quillen K-theory'
+  state: cited
+  origin: literature
+  atlas: [msl_stable]
+  text: atlas
+- label: at:msl-stable-milnor
+  kind: theorem
+  title: '$\operatorname{SL}_n$ in the stable range: contractions $\KM_2$ and $\KM_1$'
+  state: cited
+  origin: literature
+  atlas: [msl_stable_milnor]
+  text: atlas
+- label: at:msl-stable-integers
+  kind: theorem
+  title: $\operatorname{SL}_n$ in the stable range, weight $i+1$
+  state: cited
+  origin: literature
+  atlas: [msl_stable_integers]
+  text: atlas
+- label: at:msl-first-unstable-even
+  kind: theorem
+  title: $\pi_{n-1}(\operatorname{SL}_n)$, $n$ even
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_even]
+  text: atlas
+- label: at:msl-first-unstable-odd
+  kind: theorem
+  title: $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_odd]
+  text: atlas
+- label: at:msl-first-unstable-even-contracted
+  kind: theorem
+  title: Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ even
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_even_contracted]
+  text: atlas
+- label: at:msl-first-unstable-odd-contracted
+  kind: theorem
+  title: Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_odd_contracted]
+  text: atlas
+- label: at:msl-first-unstable-odd-milnor
+  kind: theorem
+  title: Contractions of $\pi_{n-1}(\operatorname{SL}_n)$, $n$ odd, weights $n-1$ and $n$
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_odd_milnor]
+  text: atlas
+- label: at:msl-first-unstable-odd-factorial
+  kind: theorem
+  title: $\pi_{2n,n+1}(\operatorname{SL}_n)=\mathbb{Z}/n!$, $n$ odd
+  state: cited
+  origin: literature
+  atlas: [msl_first_unstable_odd_factorial]
+  text: atlas
+- label: at:msl-unitary-z
+  kind: theorem
+  title: $\pi_{2n-1,n}(\operatorname{SL}_n)$ over $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [msl_unitary_z]
+  text: atlas
+- label: at:msl-unitary-factorial
+  kind: theorem
+  title: $\pi_{2n,n+1}(\operatorname{SL}_n)$ over $\mathbb{C}$
+  state: cited
+  origin: literature
+  atlas: [msl_unitary_factorial]
+  text: atlas
+- label: at:msp-stable
+  kind: theorem
+  title: '$\operatorname{Sp}_n$ in the stable range: symplectic K-theory'
+  state: cited
+  origin: literature
+  atlas: [msp_stable]
+  text: atlas
+- label: at:msp-stable-contracted
+  kind: theorem
+  title: $\operatorname{Sp}_n$ in the stable range, contracted
+  state: cited
+  origin: literature
+  atlas: [msp_stable_contracted]
+  text: atlas
+- label: at:msp-first-unstable
+  kind: theorem
+  title: $\pi_n(\operatorname{Sp}_n)$
+  state: cited
+  origin: literature
+  atlas: [msp_first_unstable]
+  text: atlas
+- label: at:msp-first-unstable-contracted
+  kind: theorem
+  title: Contractions of $\pi_n(\operatorname{Sp}_n)$
+  state: cited
+  origin: atlas
+  atlas: [msp_first_unstable_contracted]
+  text: atlas
+- label: at:msp-symplectic-factorial-even
+  kind: theorem
+  title: $\pi_{2n+2,n+2}(\operatorname{Sp}_n)$ over $\mathbb{C}$, $n\equiv0\pmod4$
+  state: cited
+  origin: literature
+  atlas: [msp_symplectic_factorial_even]
+  text: atlas
+- label: at:msp-symplectic-factorial-odd
+  kind: theorem
+  title: $\pi_{2n+2,n+2}(\operatorname{Sp}_n)$ over $\mathbb{C}$, $n\equiv2\pmod4$
+  state: cited
+  origin: literature
+  atlas: [msp_symplectic_factorial_odd]
+  text: atlas
+- label: at:mspin-pi2-vanishing
+  kind: theorem
+  title: $\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$, vanishes in positive weight
+  state: cited
+  origin: literature
+  atlas: [mspin_pi2_vanishing]
+  text: atlas
+- label: at:mspin-4-splitting
+  kind: theorem
+  title: $\operatorname{Spin}_4$ is $\operatorname{SL}_2\times\operatorname{SL}_2$
+  state: cited
+  origin: literature
+  atlas: [mspin_4_splitting]
+  text: atlas
+- label: at:mspin-8-splitting
+  kind: theorem
+  title: $\operatorname{Spin}_8$ is $\operatorname{Spin}_7\times S^{7,4}$
+  state: cited
+  origin: literature
+  atlas: [mspin_8_splitting]
+  text: atlas
+- label: at:mspin-4-pi1
+  kind: theorem
+  title: $\pi_1$ of $\operatorname{Spin}_4$
+  state: cited
+  origin: literature
+  atlas: [mspin_4_pi1]
+  text: atlas
+- label: at:mspin-pi2
+  kind: theorem
+  title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$: indecomposable K-theory'
+  state: cited
+  origin: literature
+  atlas: [mspin_pi2]
+  text: atlas
+- label: at:mspin-stable
+  kind: theorem
+  title: '$\operatorname{Spin}_n$ in the stable range: orthogonal K-theory'
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable]
+  text: atlas
+- label: at:mspin-stable-contracted
+  kind: theorem
+  title: $\operatorname{Spin}_n$ in the stable range, contracted
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_contracted]
+  text: atlas
+- label: at:mspin-stable-weight-gw
+  kind: theorem
+  title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv3\pmod4$
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_weight_gw]
+  text: atlas
+- label: at:mspin-stable-weight-z2
+  kind: theorem
+  title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv0\pmod4$
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_weight_z2]
+  text: atlas
+- label: at:mspin-stable-weight-z
+  kind: theorem
+  title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv1\pmod4$
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_weight_z]
+  text: atlas
+- label: at:mspin-stable-witt
+  kind: theorem
+  title: '$\operatorname{Spin}_n$, stable range: Witt sheaf in high weight'
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_witt]
+  text: atlas
+- label: at:mspin-stable-weight-zero
+  kind: theorem
+  title: $\operatorname{Spin}_n$ in the stable range, weight $i+1$, $i\equiv2\pmod4$
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_weight_zero]
+  text: atlas
+- label: at:mspin-stable-witt-zero
+  kind: theorem
+  title: '$\operatorname{Spin}_n$ in the stable range: zeros in high weight'
+  state: cited
+  origin: atlas
+  atlas: [mspin_stable_witt_zero]
+  text: atlas
+- label: at:mspin-4-pi2
+  kind: theorem
+  title: $\pi_2(\operatorname{Spin}_4)$
+  state: cited
+  origin: literature
+  atlas: [mspin_4_pi2]
+  text: atlas
+- label: at:mexc-g2-pi2-vanishing
+  kind: theorem
+  title: $\pi_2(G_2)$ vanishes in weights above $4$
+  state: cited
+  origin: literature
+  atlas: [mexc_g2_pi2_vanishing]
+  text: atlas
+- label: at:mexc-g2-pi2-contracted
+  kind: theorem
+  title: Contractions of $\pi_2(G_2)$, weights $2$ and $3$
+  state: cited
+  origin: atlas
+  atlas: [mexc_g2_pi2_contracted]
+  text: atlas
+- label: at:mexc-g2-pi2
+  kind: theorem
+  title: $\pi_2(G_2)$
+  state: cited
+  origin: literature
+  atlas: [mexc_g2_pi2]
+  text: atlas
+- label: at:mexc-g2-pi2-weight-1
+  kind: theorem
+  title: $\pi_{3,1}(G_2)$
+  state: cited
+  origin: atlas
+  atlas: [mexc_g2_pi2_weight_1]
+  text: atlas
+- label: at:mexc-g2-pi2-weight-4
+  kind: theorem
+  title: $\pi_{6,4}(G_2)=\mathbb{Z}/3$
+  state: cited
+  origin: literature
+  atlas: [mexc_g2_pi2_weight_4]
+  text: atlas
+- label: at:eval-msl-2-iso
+  kind: theorem
+  title: $\operatorname{SL}_2$ is $\mathbb{A}^2\smallsetminus0$
+  state: cited
+  origin: literature
+  atlas: [eval_msl_2_iso]
+  text: atlas
+- label: at:eval-msp-2-iso
+  kind: theorem
+  title: $\operatorname{Sp}_2=\operatorname{SL}_2$ is $\mathbb{A}^2\smallsetminus0$
+  state: cited
+  origin: literature
+  atlas: [eval_msp_2_iso]
+  text: atlas
+- label: at:eval-mspin-split
+  kind: theorem
+  title: $\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ split
+  state: cited
+  origin: literature
+  atlas: [eval_mspin_split]
+  text: atlas
+- label: at:stab-msl-iso
+  kind: theorem
+  title: Stable range of $\operatorname{SL}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_msl_iso]
+  text: atlas
+- label: at:stab-msl-edge
+  kind: theorem
+  title: Edge of the stable range of $\operatorname{SL}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_msl_edge]
+  text: atlas
+- label: at:stab-msp-iso
+  kind: theorem
+  title: Stable range of $\operatorname{Sp}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_msp_iso]
+  text: atlas
+- label: at:stab-msp-edge
+  kind: theorem
+  title: Edge of the stable range of $\operatorname{Sp}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_msp_edge]
+  text: atlas
+- label: at:stab-mspin-iso
+  kind: theorem
+  title: Stable range of $\operatorname{Spin}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_mspin_iso]
+  text: atlas
+- label: at:stab-mspin-edge
+  kind: theorem
+  title: Edge of the stable range of $\operatorname{Spin}_n$
+  state: cited
+  origin: literature
+  atlas: [stab_mspin_edge]
+  text: atlas
+- label: at:stab-mspin-pi2
+  kind: theorem
+  title: $\pi_2(\operatorname{Spin}_7)$ is stable
+  state: cited
+  origin: literature
+  atlas: [stab_mspin_pi2]
+  text: atlas
+- label: at:msl-in-mspin-iso
+  kind: theorem
+  title: $\operatorname{SL}_2=\operatorname{Spin}_3$, $\operatorname{SL}_4=\operatorname{Spin}_6$
+  state: cited
+  origin: literature
+  atlas: [msl_in_mspin_iso]
+  text: atlas
+- label: at:msp-in-mspin-iso
+  kind: theorem
+  title: $\operatorname{Sp}_4=\operatorname{Spin}_5$
+  state: cited
+  origin: literature
+  atlas: [msp_in_mspin_iso]
+  text: atlas
+- label: at:mg2-in-mspin-iso
+  kind: theorem
+  title: $G_2\to\operatorname{Spin}_7$ on $\pi_1$
+  state: cited
+  origin: literature
+  atlas: [mg2_in_mspin_iso]
+  text: atlas
+- label: at:mg2-in-mspin-onto
+  kind: theorem
+  title: $G_2\to\operatorname{Spin}_7$ on $\pi_2$
+  state: cited
+  origin: literature
+  atlas: [mg2_in_mspin_onto]
+  text: atlas

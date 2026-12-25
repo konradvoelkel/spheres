@@ -1,0 +1,106 @@
+title: Tools from homotopy theory
+part: Foundations
+reason: The textbook theorems that all later proofs quote, isolated with their locators, and the small consequences
+  of them that are used again and again.
+nodes:
+- label: inp:les
+  kind: input
+  title: The exact sequence of a fibration
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Theorem 4.41 (p. 376) and Proposition 4.48 (p. 379)]
+- label: inp:les-pair
+  kind: input
+  title: The exact sequence of a pair
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Theorem 4.3 (p. 344)]
+- label: inp:covering
+  kind: input
+  title: Coverings
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Proposition 4.1 (p. 342)]
+- label: inp:product
+  kind: input
+  title: Products
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Proposition 4.2 (p. 343)]
+- label: inp:cellular
+  kind: input
+  title: Cellular approximation
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, 'Theorem 4.8 and Corollary 4.12 (pp. 349, 351)']
+- label: inp:hurewicz
+  kind: input
+  title: The Hurewicz theorem
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Theorem 4.32 (p. 366)]
+- label: inp:whitehead
+  kind: input
+  title: Homology isomorphisms
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Corollary 4.33 (p. 367)]
+- label: inp:freudenthal
+  kind: input
+  title: The suspension theorem
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Corollary 4.24 (p. 360)]
+- label: inp:james
+  kind: input
+  title: The James construction
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, 'Theorem 4J.1 (p. 471), Proposition 3.22 (p. 223), Proposition 3C.8 (p. 288)']
+- label: inp:hopf-hom
+  kind: input
+  title: The Hopf invariant is a homomorphism
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Proposition 4B.1 (p. 428)]
+- label: inp:eta-squared
+  kind: input
+  title: The square of the Hopf map is stably essential
+  state: cited
+  origin: background
+  sources:
+  - [Hatcher2002, Proposition 4L.11 (p. 495)]
+- label: hty:range
+  kind: lemma
+  title: Fibrations with a highly connected base
+  state: complete
+  origin: literature
+  uses: ['inp:les']
+- label: hty:section
+  kind: lemma
+  title: Fibrations with a section
+  state: complete
+  origin: literature
+  uses: ['inp:les', 'alg:split']
+- label: hty:boundary
+  kind: lemma
+  title: The boundary map and composition
+  state: complete
+  origin: literature
+  uses: ['inp:les']
+- label: hty:null-fibre
+  kind: proposition
+  title: Fibrations of spheres whose fibre is a sphere
+  state: complete
+  origin: literature
+  uses: ['inp:les', 'hty:boundary', 'alg:split']

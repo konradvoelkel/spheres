@@ -1,0 +1,477 @@
+title: 'Stable and unstable stems: the tables'
+part: Spheres
+reason: What the literature has computed stem by stem. Nothing in the general theorems uses these values; the parts
+  on groups and on involutions do.
+nodes:
+- label: at:toda-1968-3-primary-stable-rows-zero
+  kind: theorem
+  title: Vanishing 3-primary rows of stems 33, 34 and 41 (Toda)
+  state: cited
+  origin: literature
+  atlas: [toda_1968_3_primary_stable_rows_zero]
+  text: atlas
+- label: at:toda-1968-3-primary-stable-rows-z3
+  kind: theorem
+  title: 3-primary rows Z/3 in stems 36–42 (Toda)
+  state: cited
+  origin: literature
+  atlas: [toda_1968_3_primary_stable_rows_z3]
+  text: atlas
+- label: at:toda-1968-3-primary-stem-35-row
+  kind: theorem
+  title: 3-primary row Z/27 in stem 35 (Toda)
+  state: cited
+  origin: literature
+  atlas: [toda_1968_3_primary_stem_35_row]
+  text: atlas
+- label: at:toda-1968-3-primary-stem-39-row
+  kind: theorem
+  title: 3-primary row $(\mathbb{Z}/3)^2$ in stem 39 (Toda)
+  state: cited
+  origin: literature
+  atlas: [toda_1968_3_primary_stem_39_row]
+  text: atlas
+- label: at:toda-unstable-table
+  kind: theorem
+  title: Homotopy groups of spheres, after Toda
+  state: cited
+  origin: literature
+  atlas: [toda_unstable_table]
+  text: atlas
+- label: at:toda-1962-unstable-tables
+  kind: theorem
+  title: Homotopy groups of spheres up to the 19-stem, Toda's tables
+  state: cited
+  origin: literature
+  atlas: [toda_1962_unstable_tables]
+  text: atlas
+- label: at:mimura-toda-stem-20
+  kind: theorem
+  title: 2-primary unstable groups in the 20-stem (Mimura–Toda)
+  state: cited
+  origin: literature
+  atlas: [mimura_toda_stem_20]
+  text: atlas
+- label: at:mimura-stems-21-22
+  kind: theorem
+  title: 2-primary unstable groups in the 21- and 22-stems (Mimura)
+  state: cited
+  origin: literature
+  atlas: [mimura_stems_21_22]
+  text: atlas
+- label: at:mimura-mori-oda-stems-23-24
+  kind: theorem
+  title: 2-primary unstable groups in the 23- and 24-stems (Mimura–Mori–Oda)
+  state: cited
+  origin: literature
+  atlas: [mimura_mori_oda_stems_23_24]
+  text: atlas
+- label: at:oda-stems-25-31
+  kind: theorem
+  title: 2-primary unstable groups in the 25- to 31-stems (Oda)
+  state: cited
+  origin: literature
+  atlas: [oda_stems_25_31]
+  text: atlas
+- label: at:miyauchi-mukai-stem-32
+  kind: theorem
+  title: 2-primary unstable groups in the 32-stem (Miyauchi–Mukai)
+  state: cited
+  origin: literature
+  atlas: [miyauchi_mukai_stem_32]
+  text: atlas
+- label: at:stem-33-low-spheres
+  kind: theorem
+  title: 2-primary groups in the 33-stem on low spheres
+  state: cited
+  origin: literature
+  atlas: [stem_33_low_spheres]
+  text: atlas
+- label: at:yang-wu-stem-33-near-stable
+  kind: theorem
+  title: 2-primary groups in the 33-stem near the stable range (Yang–Wu)
+  state: cited
+  origin: literature
+  atlas: [yang_wu_stem_33_near_stable]
+  text: atlas
+- label: at:baer-order-two-stems-36-48
+  kind: theorem
+  title: 2-primary groups of order 2 in the stems 36 to 48 (Baer)
+  state: cited
+  origin: literature
+  atlas: [baer_order_two_stems_36_48]
+  text: atlas
+- label: at:mimura-toda-1963-stem-20
+  kind: theorem
+  title: Unstable groups in the 20-stem (Mimura–Toda)
+  state: cited
+  origin: literature
+  atlas: [mimura_toda_1963_stem_20]
+  text: atlas
+- label: at:mimura-1965-stems-21-22
+  kind: theorem
+  title: Unstable groups in the 21- and 22-stems (Mimura)
+  state: cited
+  origin: literature
+  atlas: [mimura_1965_stems_21_22]
+  text: atlas
+- label: at:mimura-mori-oda-1975-stems-23-24
+  kind: theorem
+  title: 2-components of the 23- and 24-stems (Mimura–Mori–Oda 1975)
+  state: cited
+  origin: literature
+  atlas: [mimura_mori_oda_1975_stems_23_24]
+  text: atlas
+- label: at:toda-1966-3-primary-stems-20-32
+  kind: theorem
+  title: 3-primary components of odd spheres, stems 20–32 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_3_primary_stems_20_32]
+  text: atlas
+- label: at:toda-1966-5-primary-stems-20-42
+  kind: theorem
+  title: 5-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_5_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1966-7-primary-stems-20-42
+  kind: theorem
+  title: 7-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_7_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1966-11-primary-stems-20-42
+  kind: theorem
+  title: 11-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_11_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1966-13-primary-stems-20-42
+  kind: theorem
+  title: 13-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_13_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1966-17-primary-stems-20-42
+  kind: theorem
+  title: 17-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_17_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1966-19-primary-stems-20-42
+  kind: theorem
+  title: 19-primary components of odd spheres, stems 20–42 (Toda, iterated suspensions II)
+  state: cited
+  origin: literature
+  atlas: [toda_1966_19_primary_stems_20_42]
+  text: atlas
+- label: at:toda-1968-3-primary-stems-33-42
+  kind: theorem
+  title: 3-primary components of odd spheres, stems 33–42 (Toda, iterated suspensions III)
+  state: cited
+  origin: literature
+  atlas: [toda_1968_3_primary_stems_33_42]
+  text: atlas
+- label: at:toda-2003-3-primary-stems-43-55
+  kind: theorem
+  title: 3-primary components of odd spheres, stems 43–55 (Toda 2003)
+  state: cited
+  origin: literature
+  atlas: [toda_2003_3_primary_stems_43_55]
+  text: atlas
+- label: at:toda-2003-3-primary-stems-56-73
+  kind: theorem
+  title: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003)
+  state: cited
+  origin: literature
+  atlas: [toda_2003_3_primary_stems_56_73]
+  text: atlas
+- label: at:unstable-elements-stems-1-to-7
+  kind: theorem
+  title: Generators of the unstable groups in stems 1 to 7, at the prime 2
+  state: cited
+  origin: literature
+  atlas: [unstable_elements_stems_1_to_7]
+  text: atlas
+- label: at:unstable-elements-stems-8-to-13
+  kind: theorem
+  title: Generators of the unstable groups in stems 8 to 13, at the prime 2
+  state: cited
+  origin: literature
+  atlas: [unstable_elements_stems_8_to_13]
+  text: atlas
+- label: at:unstable-elements-stems-14-to-19
+  kind: theorem
+  title: Generators of the unstable groups in stems 14 to 19, at the prime 2
+  state: cited
+  origin: literature
+  atlas: [unstable_elements_stems_14_to_19]
+  text: atlas
+- label: at:toda-pi-65-s-9-three-primary
+  kind: theorem
+  title: The 3-primary component of $\pi_{65}(S^9)$
+  state: cited
+  origin: atlas
+  atlas: [toda_pi_65_s_9_three_primary]
+  text: atlas
+- label: at:toda-stable-stems
+  kind: theorem
+  title: Stable stems up to 19, after Toda
+  state: cited
+  origin: literature
+  atlas: [toda_stable_stems]
+  text: atlas
+- label: at:iwx-stable-stems-20-21
+  kind: theorem
+  title: Stable stems 20 and 21, after Isaksen–Wang–Xu
+  state: cited
+  origin: literature
+  atlas: [iwx_stable_stems_20_21]
+  text: atlas
+- label: at:stable-stems-20-32-two-primary
+  kind: theorem
+  title: 2-primary stable stems 20 to 32, after the Toda school
+  state: cited
+  origin: literature
+  atlas: [stable_stems_20_32_two_primary]
+  text: atlas
+- label: at:iwx-stable-stems-20-90
+  kind: theorem
+  title: Stable stems 20 to 90, after Isaksen–Wang–Xu
+  state: cited
+  origin: literature
+  atlas: [iwx_stable_stems_20_90]
+  text: atlas
+- label: at:ravenel-stable-stems-34-45-two-primary
+  kind: theorem
+  title: 2-primary stable stems 34 to 45, after Ravenel
+  state: cited
+  origin: literature
+  atlas: [ravenel_stable_stems_34_45_two_primary]
+  text: atlas
+- label: at:ravenel-three-primary-stems-91-106
+  kind: theorem
+  title: 3-primary stable stems 91 to 106, after Ravenel
+  state: cited
+  origin: literature
+  atlas: [ravenel_three_primary_stems_91_106]
+  text: atlas
+- label: at:ravenel-five-primary-stems-91-126
+  kind: theorem
+  title: 5-primary stable stems 91 to 126, after Ravenel
+  state: cited
+  origin: literature
+  atlas: [ravenel_five_primary_stems_91_126]
+  text: atlas
+- label: at:kochman-stable-stems-46-59-two-primary
+  kind: theorem
+  title: 2-primary stable stems 46 to 59, after Kochman
+  state: cited
+  origin: literature
+  atlas: [kochman_stable_stems_46_59_two_primary]
+  text: atlas
+- label: at:stable-elements-to-20
+  kind: theorem
+  title: Generators of the stable stems 0 to 20
+  state: cited
+  origin: literature
+  atlas: [stable_elements_to_20]
+  text: atlas
+- label: at:stable-elements-21-to-28
+  kind: theorem
+  title: Generators of the stable stems 21 to 29
+  state: cited
+  origin: literature
+  atlas: [stable_elements_21_to_28]
+  text: atlas
+- label: at:classical-stable-pi-30-two-primary
+  kind: theorem
+  title: The 30-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_30_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-33-two-primary
+  kind: theorem
+  title: The 33-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_33_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-51-iwx
+  kind: theorem
+  title: The 51-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_51_iwx]
+  text: atlas
+- label: at:classical-stable-pi-51-two-primary
+  kind: theorem
+  title: The 51-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_51_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-56-two-primary
+  kind: theorem
+  title: The 56-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_56_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-60-iwx
+  kind: theorem
+  title: The 60-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_60_iwx]
+  text: atlas
+- label: at:classical-stable-pi-60-two-primary
+  kind: theorem
+  title: The 60-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_60_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-61
+  kind: theorem
+  title: The 61-stem is trivial
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_61]
+  text: atlas
+- label: at:classical-stable-pi-61-two-primary
+  kind: theorem
+  title: The 61-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_61_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-62-iwx
+  kind: theorem
+  title: The 62-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_62_iwx]
+  text: atlas
+- label: at:classical-stable-pi-70-lwx
+  kind: theorem
+  title: The 70-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_70_lwx]
+  text: atlas
+- label: at:classical-stable-pi-71-lwx
+  kind: theorem
+  title: The 71-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_71_lwx]
+  text: atlas
+- label: at:classical-stable-pi-82-bix
+  kind: theorem
+  title: The 82-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_82_bix]
+  text: atlas
+- label: at:classical-stable-pi-82-two-primary
+  kind: theorem
+  title: The 82-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_82_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-83-bix
+  kind: theorem
+  title: The 83-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_83_bix]
+  text: atlas
+- label: at:classical-stable-pi-83-two-primary
+  kind: theorem
+  title: The 83-stem at the prime 2
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_83_two_primary]
+  text: atlas
+- label: at:classical-stable-pi-84-lwx
+  kind: theorem
+  title: The 84-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_84_lwx]
+  text: atlas
+- label: at:classical-stable-pi-87-iwx-2023
+  kind: theorem
+  title: The 87-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_87_iwx_2023]
+  text: atlas
+- label: at:classical-stable-pi-90-lwx
+  kind: theorem
+  title: The 90-stem
+  state: cited
+  origin: literature
+  atlas: [classical_stable_pi_90_lwx]
+  text: atlas
+- label: at:classical-stable-pi-91-lwx
+  kind: theorem
+  title: The 91-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_91_lwx]
+  text: atlas
+- label: at:classical-stable-pi-92-lwx
+  kind: theorem
+  title: The 92-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_92_lwx]
+  text: atlas
+- label: at:classical-stable-pi-97-lwx
+  kind: theorem
+  title: The 97-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_97_lwx]
+  text: atlas
+- label: at:classical-stable-pi-109-two-primary-lwx
+  kind: theorem
+  title: The 2-primary 109-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_109_two_primary_lwx]
+  text: atlas
+- label: at:classical-stable-pi-110-two-primary-lwx
+  kind: theorem
+  title: The 2-primary 110-stem
+  state: cited
+  origin: atlas
+  atlas: [classical_stable_pi_110_two_primary_lwx]
+  text: atlas
+- label: tab:relations
+  kind: theorem
+  title: Products and brackets in the stable stems
+  state: cited
+  origin: literature
+  atlas: [stable_product_eta_times_eta_2, stable_product_eta_times_sigma, stable_product_eta_times_bar_nu, stable_product_eta_2_times_mu,
+    stable_product_eta_2_times_eta_star, stable_product_eta_2_times_bar_mu, stable_product_eta_times_nu, stable_product_eta_2_times_varepsilon,
+    stable_product_eta_times_zeta, stable_product_eta_times_sigma_2, stable_product_eta_2_times_kappa, stable_product_eta_times_nu_star,
+    stable_product_nu_times_sigma, stable_product_nu_times_varepsilon, stable_product_nu_times_bar_nu, stable_product_nu_times_mu,
+    stable_product_nu_times_zeta, stable_product_nu_times_rho, stable_product_nu_times_eta_star, stable_product_sigma_times_mu,
+    stable_product_sigma_times_varepsilon, stable_product_sigma_times_bar_nu, stable_product_sigma_times_zeta, stable_product_varepsilon_times_mu,
+    stable_product_varepsilon_times_varepsilon, stable_product_bar_nu_times_varepsilon, stable_product_bar_nu_times_bar_nu,
+    stable_product_bar_nu_times_mu, stable_product_varepsilon_times_zeta, stable_product_bar_nu_times_zeta, stable_product_mu_times_mu,
+    stable_product_nu2_times_kappa, stable_product_eta_times_eta_2_bar_kappa, stable_product_varepsilon_times_bar_kappa,
+    stable_bracket_bar_nu, stable_bracket_varepsilon, stable_bracket_mu, stable_bracket_zeta, stable_bracket_eta_kappa,
+    stable_bracket_eta_star, stable_bracket_bar_mu, stable_bracket_nu_star, stable_bracket_bar_zeta, stable_bracket_bar_sigma]
+  text: atlas

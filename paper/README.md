@@ -1,0 +1,55 @@
+# The proofs behind the atlas
+
+A paper with the proofs of the facts of the atlas in plain English, written to be formalized from: every statement
+stands alone, names what it uses, and says how far it is proved here. English, LaTeX, one file per chapter.
+
+```bash
+uv run python scripts/paper.py check
+```
+
+```bash
+uv run python scripts/paper.py build && cd paper && latexmk
+```
+
+## The files
+
+| Path | What |
+|---|---|
+| `graph/NN-name.yaml` | The dependency graph, one file per chapter, in the order of the chapters. The only place where the state, the sources, the atlas ids and the Lean names of a statement are written. |
+| `graph/notes.yaml` | The arguments of our research notes that the paper has to cover. |
+| `chapters/name.tex` | The text: statements and proofs, in the order of the graph. |
+| `references.yaml` | The few references that `data/atlas.yaml` does not have. |
+| `main.tex`, `preamble.tex` | The frame and the macros. |
+| `generated/` | Not in git: the statements taken from the atlas, the lines under the statements, the bibliography, the appendices. |
+
+## A statement in the graph
+
+- `label`, `kind` (definition, theorem, proposition, lemma, corollary, or input: a result quoted from outside), `title`.
+- `state`: **complete** (every step is written here; it may quote other numbered statements, also ones that are only
+  cited), **sketch** (the idea, with a reference), **cited** (statement and locator, no proof), **computed** (by our
+  programs, refereed by nobody), **missing** (`gap` says what).
+- `origin`: background, literature, or atlas (we concluded it; refereed by nobody).
+- `atlas`: the ids it covers; each proved item of the atlas is covered exactly once. `notes`: claims of our notes.
+- `sources`: reference and locator; those of the atlas items are added when the paper is built.
+- `uses`: the statements that its text and its proof refer to by `\nref`. `scripts/paper.py sync` writes them from the
+  text; `check` compares both ways. A statement that is only cited uses nothing: it has no proof here.
+- `lean`: names of proved Lean statements (`lean/proved.txt`).
+- `text: atlas`: the statement is generated from the atlas's own text.
+
+`check` also asserts that a statement uses only earlier ones, so the graph has no cycle and the order of the chapters
+is a linear extension of it. `counts` prints how much is proved, and how many complete proofs rest on nothing cited.
+A forward pointer in prose is `\later`, and does not count as use.
+
+## Decisions
+
+Konrad, 2026-12-25: LaTeX in this repository; deep theorems are cited with their locator and a marked sketch; tables are
+cited, not proved; the classical part first, then the groups and $C_2$, then the motivic part.
+
+Defaults that we set ourselves:
+
+- Background is what a named statement of a textbook says; each such statement is an `input` with its locator, so that
+  a reader who formalizes knows exactly what has to come from a library.
+- The tables that we concluded ourselves have no source to cite; their argument is given.
+- What the atlas has as open, conjectured or announced is listed in an appendix, without any argument.
+- The history of a result is not told; the sources name the originals.
+- Where a proof here is our own wording of a known argument, the source of the statement is still the one of the atlas.
