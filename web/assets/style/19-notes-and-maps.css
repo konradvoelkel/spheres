@@ -114,3 +114,27 @@
   stroke: currentcolor;
   stroke-width: 1.5;
 }
+/* An essay with citations (/notes/history/): the author under the title, numbers in brackets, the list at the end. */
+.byline {
+  margin-top: -0.4rem;
+  color: var(--muted);
+}
+.cite {
+  white-space: nowrap;
+}
+ol.essay-refs {
+  padding-left: 2.2rem;
+  font-size: 0.92rem;
+}
+ol.essay-refs li {
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+ol.essay-refs li:target {
+  background: var(--panel);
+}
+@media print {
+  ol.essay-refs li {
+    break-inside: avoid;
+  }
+}

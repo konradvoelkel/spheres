@@ -1360,7 +1360,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost and why `cmot` is fast (§13.50); computational tools of others (§13.17) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature, a page per entry, and the atlas's own (§13.14); `/dissent/`, the name until 2026-12-23, forwards |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary and, where there is one, a worked example (`example`, at most 120 words, E046), both written from their sources (with locators and verification badge), and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
-| `/notes/`, `/notes/<id>/`, `/notes/<slug>/` | notes (§13.7): numerology, later interpretation, a line each and a page per note (§13.50); each also shown in the drawer of the cells it is about and on the page of its stem; the five essays |
+| `/notes/`, `/notes/<id>/`, `/notes/<slug>/`, `/notes/history/works/` | notes (§13.7): numerology, later interpretation, a line each and a page per note (§13.50); each also shown in the drawer of the cells it is about and on the page of its stem; the seven essays |
 | `/refs/`, `/refs/<id>/` | bibliography, one line per work; a work: what it contains, what was read, what cites it (§13.50) |
 | `/lean/` | what a proof covers, what is proved, targets (§5.5) |
 | `/lean/statements/`, `/lean/statements/<atlas>/`, `/lean/statements/maps/` | every generated statement by atlas, the map rules' statements, skipped items with reasons (§13.50) |
@@ -1748,6 +1748,12 @@ sentence, the essays about them first. Five **essays** of 550 to 700 words have 
 exotic spheres, Hopf fibrations, exponents (texts in `web/content/essays/`, their notes in `web/site/essays.mjs`). They draw on
 29 notes, which stay as captions to the cells and link to their essay. E046 does not apply to an essay; every statement in it
 comes from its notes or names its source with a locator.
+
+2026-12-25 (Konrad asked for a draft): a seventh essay, `/notes/history/`, is a history told through the works the atlas uses, about 5,700 words and
+without short notes of its own (reworked the same day to about 9,000 words: explicit citations, chapters on chromatic theory and on foundations, "By Claude" under the title). An essay
+cites with `[@Id]` or `[@Id, p. 3]`: a number in brackets that links to a list of references at its end, in alphabetical order (`web/lib/essay-cite.mjs`). An `Id` is a reference of
+the atlas or an entry of `web/content/essays/<slug>.refs.json`, the works an essay cites that support nothing in the atlas; these are marked ∘ in the list and say what was read. Its table `/notes/history/works/` lists every work that something in the atlas cites, by decade, from the citations
+(`web/lib/works.mjs`; personal letters are left out). What the text is meant to show, and its rules: `research/history-lens.md`.
 
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 

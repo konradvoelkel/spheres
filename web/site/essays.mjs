@@ -5,6 +5,16 @@ import { NOTES_BY_ID } from "./bundle.mjs";
 
 export const ESSAYS = [
   {
+    slug: "history",
+    title: "A history through the papers we use",
+    author: "Claude",
+    line: "From a wrong zero in 1936 to machine proofs, told through the works the atlas cites, with every source named. Longer than the others.",
+    description:
+      "The history of homotopy groups of spheres from 1931 to 2026, told through the papers the atlas uses: tables, wrong " +
+      "values, corrections, machines.",
+    notes: [],
+  },
+  {
     slug: "why-24",
     title: "Why the third stable stem is ℤ/24",
     line: "A K3 surface shows that 24 is enough, a Bernoulli number that nothing less is.",
