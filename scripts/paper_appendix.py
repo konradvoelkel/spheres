@@ -79,6 +79,9 @@ def open_statements(paper: Paper) -> Iterator[str]:
             rf"\cite{{{c['ref']}}}" for c in x.get("citations", [])
         )
         body = text(x.get("statement") or x["title"], {}, paper.items)
+        body = body.replace(
+            r",\,", r",\,\allowbreak "
+        )  # long lists in formulas
         yield rf"\openitem{{{esc(i)}}}{{{esc(x['status'])}}}{{{body}}}{{{cites}}}"
 
 
