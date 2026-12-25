@@ -5150,3 +5150,17 @@ Read in the text layer; journal versions were not compared. No source was found 
   from the connectivity of representation spheres. The degrees $0$ and $1$ in small weights, from the cells of $S^{i+b\sigma}$.
 - **Compared.** The exact sequence $\pi_{i+b}(G)\to\pi^{C_2}_{i+b\sigma}\to\pi^{C_2}_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$ in the 451 cells where all four groups are in the atlas: ranks and zeros are consistent. The first version of `c2su_stable_zero` had a wrong condition, and `c2exc_pi1` held in too
   many weights; both were found by reading the tables, before the commit.
+
+## Log, 2026-12-25 (Claude, the essay `/notes/why-quadratic-forms/`)
+
+Read in the text layer of the copies named; journal versions were not compared unless said.
+
+- Morel 2012, manuscript: Definition 2.1 to Remark 2.12 (pp. 61–66), Lemmas 2.40 to 2.43 with their proofs (pp. 89–91), Theorem 5.40 to Corollary 5.43 (pp. 195–196), Theorem 6.36 and Remark 6.37 (pp. 226–227).
+- Morel 2004 (Comment. Math. Helv. 79, published version): introduction (pp. 689–690), Theorem 5.3 with its proof and Remark 5.5 (p. 702).
+- Cazanave 2012 (published version): §§3.2 to 3.5 (pp. 516–523). Used only to check the class of $ax-b/x$: its Bézout form is $\langle a\rangle+\langle b\rangle$.
+- Kass–Wickelgren (1608.05669v3), Main Theorem and the text after it (pp. 1–2). Hoyois 2014 (1309.6147v3), pp. 1–5.
+- Elmanto–Hoyois–Khan–Sosnilo–Yakerson (1711.05248v6), §1.2 and Theorem 3.5.18 (p. 42). Hoyois–Jelisiejew–Nardin–Yakerson (2103.15474v4), §1, §2 to Example 2.4, Theorem 10.1 (p. 28).
+- Elman–Karpenko–Merkurjev, manuscript: Lemma 4.4 to Theorem 4.8 (p. 23). Voevodsky 2011 (published version): Theorem 6.16 (p. 436).
+- Ananyevskiy–Levine–Panin (1504.04860v1): Remark 4 and Theorem 5 (p. 9). Ormsby 2026 (2610.29065v1): §1 (pp. 1–4). Bachmann–Burklund–Xu (2503.12060v1): §1.1 to §1.3 (pp. 1–3), Theorem 7.13 and Example 7.15 (p. 44), Theorem 8.3 (p. 50).
+- **Our own steps.** The two counts of $f(x)=ax-b/x$ (values $a-b$ and $\infty$), and of $x+1/x$ over $\mathbb{R}$. That trace forms generate $\mathrm{GW}(k)$ outside characteristic 2: $\langle2\rangle+\langle2a\rangle$ for $k(\sqrt a)$, and $a=2$. The closing formula is an
+  opinion and marked as a slogan. The theorem of Artin and Schreier on orderings and that of Segal were not read at a source of their own (Segal's as Ormsby states it).

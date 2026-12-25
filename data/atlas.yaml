@@ -2232,6 +2232,107 @@ references:
       (Theorem 1.3).
     read: >-
       Read as arXiv v1.
+  - id: Hoyois2014Trace
+    type: article
+    authors: [Marc Hoyois]
+    title: A quadratic refinement of the Grothendieck–Lefschetz–Verdier trace formula
+    year: 2014
+    venue: Algebraic & Geometric Topology
+    volume: '14'
+    pages: 3603–3658
+    arxiv: '1309.6147'
+    doi: 10.2140/agt.2014.14.3603
+    contains: >-
+      The Euler characteristic of a finite separable extension $L/k$ in $\mathrm{End}(\mathbb{1}_k)\cong\mathrm{GW}(k)$
+      is the class of its trace form (Theorem 1.9). A footnote (p. 2) removes the hypothesis that $k$ is perfect from
+      Morel's isomorphism.
+    read: >-
+      Read as arXiv v3 (28 Aug 2014), pp. 1–5. The published version was not compared.
+  - id: KassWickelgren2019
+    type: article
+    authors: [Jesse Leo Kass, Kirsten Wickelgren]
+    title: The class of Eisenbud–Khimshiashvili–Levine is the local A¹-Brouwer degree
+    year: 2019
+    venue: Duke Mathematical Journal
+    volume: '168'
+    pages: 429–469
+    arxiv: '1608.05669'
+    doi: 10.1215/00127094-2018-0046
+    contains: >-
+      The local degree of $f\colon\mathbb{A}^n\to\mathbb{A}^n$ at an isolated zero at the origin is the class of a
+      symmetric bilinear form on the local algebra (Main Theorem, p. 1); at a simple zero it is
+      $\langle\det(\partial f_i/\partial x_j)\rangle$ (p. 2).
+    read: >-
+      Read as arXiv v3 (12 Aug 2021), pp. 1–2. The published version was not compared.
+  - id: ElmantoHoyoisKhanSosniloYakerson2021
+    type: article
+    authors: [Elden Elmanto, Marc Hoyois, Adeel A. Khan, Vladimir Sosnilo, Maria Yakerson]
+    title: Motivic infinite loop spaces
+    year: 2021
+    venue: Cambridge Journal of Mathematics
+    volume: '9'
+    pages: 431–549
+    arxiv: '1711.05248'
+    doi: 10.4310/CJM.2021.v9.n2.a3
+    contains: >-
+      The infinite $\mathbb{P}^1$-loop space of the sphere over a field is, up to motivic localization, the group
+      completion of the finite syntomic schemes with trivialized cotangent complex (Theorem 3.5.18, p. 42), an analogue
+      of the theorem of Barratt, Priddy and Quillen on finite sets.
+    read: >-
+      Read as arXiv v6 (9 Jul 2021), pp. 2–5 and 40–42. The published version was not compared.
+  - id: HoyoisJelisiejewNardinYakerson2022
+    type: article
+    authors: [Marc Hoyois, Joachim Jelisiejew, Denis Nardin, Maria Yakerson]
+    title: Hermitian K-theory via oriented Gorenstein algebras
+    year: 2022
+    venue: Journal für die reine und angewandte Mathematik
+    volume: '793'
+    pages: 105–142
+    arxiv: '2103.15474'
+    doi: 10.1515/crelle-2022-0063
+    contains: >-
+      Finite schemes with a trivialized dualizing sheaf give hermitian K-theory; the forgetful maps between several kinds
+      of finite schemes induce $\mathbb{1}\to\mathrm{MSL}\to\mathrm{kq}$ and $\mathrm{MGL}\to\mathrm{kgl}$
+      (Theorem 10.1, p. 28).
+    read: >-
+      Read as arXiv v4 (13 Sep 2022), pp. 1–4 and 28. The published version was not compared.
+  - id: Morel2004Witt
+    type: article
+    authors: [Fabien Morel]
+    title: Sur les puissances de l'idéal fondamental de l'anneau de Witt
+    year: 2004
+    venue: Commentarii Mathematici Helvetici
+    volume: '79'
+    pages: 689–703
+    doi: 10.1007/s00014-004-0815-z
+    contains: >-
+      In characteristic $\neq2$, $K^{MW}_n(F)$ is the fibre product of $K^M_n(F)$ and $I^n(F)$ over
+      $I^n(F)/I^{n+1}(F)$ (Theorem 5.3, p. 702).
+    read: >-
+      Read in the published version, pp. 689–690 and 701–702.
+  - id: ElmanKarpenkoMerkurjev2008
+    type: book
+    authors: [Richard Elman, Nikita Karpenko, Alexander Merkurjev]
+    title: The algebraic and geometric theory of quadratic forms
+    year: 2008
+    venue: American Mathematical Society Colloquium Publications
+    volume: '56'
+    read: >-
+      Read in a manuscript of the book, §4 (pp. 22–24). The page numbers of the printed book were not compared.
+  - id: Voevodsky2011BlochKato
+    type: article
+    authors: [Vladimir Voevodsky]
+    title: On motivic cohomology with $\mathbb{Z}/l$-coefficients
+    year: 2011
+    venue: Annals of Mathematics
+    volume: '174'
+    pages: 401–438
+    doi: 10.4007/annals.2011.174.1.11
+    contains: >-
+      The Bloch–Kato conjecture: $K^M_n(k)/l\cong H^n_{\mathrm{et}}(k,\mu_l^{\otimes n})$ for $l$ prime to the
+      characteristic (Theorem 6.16, p. 436).
+    read: >-
+      Read in the published version, pp. 401 and 436. The proof was not checked.
   - id: Morel2004Pi0
     type: incollection
     authors: [Fabien Morel]
