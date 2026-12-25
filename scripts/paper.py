@@ -411,7 +411,7 @@ def statement(paper: Paper, n: Node) -> str:
     if len(parts) == 1:
         return parts[0]
     rows = "\n".join(rf"\item {p}" for p in parts)
-    return f"\\begin{{enumerate}}\n{rows}\n\\end{{enumerate}}"
+    return f"\\begin{{itemize}}\n{rows}\n\\end{{itemize}}"
 
 
 def condition(x: Item) -> str:

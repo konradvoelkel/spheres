@@ -1,0 +1,25 @@
+\documentclass[10pt,oneside]{book}
+\input{preamble}
+\input{generated/nodes}
+\input{generated/statements}
+\title{Proofs for the Atlas of Spheres}
+\author{Konrad Völkel and Claude}
+\date{Draft. Built from the data of the atlas}
+\begin{document}
+\maketitle
+\chapter*{How to read this}
+\addcontentsline{toc}{chapter}{How to read this}
+\input{chapters/introduction}
+\tableofcontents
+\input{generated/chapters}
+\appendix
+\chapter{Tables}
+\input{chapters/tables-intro}
+{\input{generated/tables}}
+\chapter{Open, conjectured and announced statements}
+The atlas records these as not proved. They are listed so that nobody takes them for results of this paper.
+{\small\input{generated/open}}
+\chapter{Index of the facts of the atlas}
+{\small\input{generated/index}}
+\input{generated/bibliography}
+\end{document}
