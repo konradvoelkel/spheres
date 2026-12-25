@@ -46,7 +46,7 @@ Let $f\colon A\to B$ be one of these maps in a fixed cell.
 | $f$ is one-to-one | $A$ is a subgroup of $B$ |
 | $f$ is an isomorphism | a value on one side is a value on the other |
 
-The first line is already useful. Real points show that every $\eta^n$ has infinite order over $\mathbb{R}$, and hence over every subfield of $\mathbb{R}$. Complex points cannot show this.
+By the first line, real points show that every $\eta^n$ has infinite order over $\mathbb{R}$, and hence over every subfield of $\mathbb{R}$. Complex points cannot show this.
 
 The last line fills cells. Over $\mathbb{C}$ complex realization $\pi_{s,w}(\mathbb{1})\to\pi^s_s$ is an isomorphism for $s\geq1$ and $-1\leq w\leq\frac12s+1$ ([@GantWilliams2026, §1 and Corollary 3.3], a preprint). This is why
 [$\pi_{7,2}$ over $\mathbb{C}$](/motivic-stable/?base=C#cell=_.7.2) shows $\mathbb{Z}/240$ with the mark ↔: the group was computed in topology and carried over. If an isomorphism is known only after completion at a prime, only the completed
@@ -61,13 +61,13 @@ $\eta^4\neq0$ over $\mathbb{C}$ is a theorem of Morel, not something realization
 cell say nothing about the map between them.
 
 **Onto is only a lower bound.** Over $\mathbb{C}$ there is a class $\alpha_1^2$ in $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$ that realizes to a generator of $\pi_9(S^3)=\mathbb{Z}/3$ [@AsokFaselHopkins2025, Lemma 2.2.10]. So
-[this group](/motivic-unstable/s/3-2/?base=C#cell=3.2_9.6) has $\mathbb{Z}/3$ as a quotient. Here we can say more: over $\mathbb{C}$ we have $3\alpha_1^2=0$ [@AsokFaselHopkins2025, Remark 2.1.8 and Lemma 2.2.10], so sending
-the generator to $\alpha_1^2$ splits the map, and $\mathbb{Z}/3$ is a direct summand (our own step). Of the kernel we know only that it is torsion, so the atlas gives no value.
+[this group](/motivic-unstable/s/3-2/?base=C#cell=3.2_9.6) has $\mathbb{Z}/3$ as a quotient. Moreover, over $\mathbb{C}$ we have $3\alpha_1^2=0$ [@AsokFaselHopkins2025, Remark 2.1.8 and Lemma 2.2.10], so sending
+the generator to $\alpha_1^2$ splits the map, and $\mathbb{Z}/3$ is a direct summand (our own step). Of the kernel we know only that it is torsion [@AsokFaselHopkins2025, Proposition 2.2.4], so the atlas gives no value.
 
 ## Two proofs from neighbouring cells
 
-Multiplication by the class $\rho\in\pi^{C_2}_{-1,-1}$, given by the inclusion of the fixed points $S^{0,0}\to S^{1,1}$, leads from the cell $(s,w)$ to $(s-1,w-1)$. It does not change fixed points [@ArakiIriye1982, p. 24], and the multiples of $\rho$ are exactly the
-classes that vanish when we forget the action [@ArakiIriye1982, (1.5)]. The two arguments below are our own steps; Bredon announced the results without proofs [@Bredon1968, Theorems B and C].
+Multiplication by the class $\rho\in\pi^{C_2}_{-1,-1}$, given by the inclusion of the fixed points $S^{0,0}\to S^{1,1}$, leads from the cell $(s,w)$ to $(s-1,w-1)$. It does not change fixed points, being the identity on them (compare [@ArakiIriye1982, p. 24]), and the multiples of $\rho$ are exactly the
+classes that vanish when we forget the action [@ArakiIriye1982, (1.5)]. Bredon announced both results without proofs [@Bredon1968, Theorems B and C]. The two arguments below are our own steps; for the second, Araki and Iriye also name such a class [@ArakiIriye1982, (8.2) and Theorem 8.7].
 
 **A fixed point map that is zero.** The group [$\pi^{C_2}_{7,6}$](/c2-stable/#cell=_.7.6) is $\mathbb{Z}/240$, which has a surjection onto $\pi^s_1=\mathbb{Z}/2$. The fixed point map is not one: it is zero. Three
 multiplications by $\rho$ lead from $(7,6)$ to [$(4,3)$](/c2-stable/#cell=_.4.3), where the group is $0$ [@ArakiIriye1982, Theorem 11.3]. The same works for $\pi^{C_2}_{s,s-1}\to\pi^s_1$ for all $s\geq4$.
@@ -79,11 +79,10 @@ multiplications by $\rho$ lead from $(7,6)$ to [$(4,3)$](/c2-stable/#cell=_.4.3)
 
 ## Reading the atlas with this
 
-The page of each map lists its *rules*, if there are any: a region of cells, a property from the table above, the base and the source. Outside the regions the map still exists, but nothing general is recorded. When you
-compare two cells, ask three questions:
+The page of each map lists its *rules*, if there are any: a region of cells, a property from the table above, the base and the source. When you compare two cells, ask three questions:
 
 - Is there a rule for this cell, over this base, with or without completion?
 - Does it say isomorphism, or less?
 - If it says less, is there an element whose image is known?
 
-A ↔ in the grid means that the first two questions have been answered with "yes" and "isomorphism", that a classical group was completed at $\ell$, or that a value was carried from another base by a base rule. Everything weaker stays a constraint and is never shown as a value.
+A ↔ in the grid means that the first two questions have been answered with "yes" and "isomorphism", that a classical group was completed at $\ell$, or that a value was carried from another base by a base rule. Everything weaker stays a constraint.
