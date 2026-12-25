@@ -18,7 +18,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-su/f/c2su_connected/ -/
 theorem c2su_connected (n b : ℤ) (h : n ≥ 1 ∧ b ≥ 0 ∧ b ≤ 2) (h1 : 0 ≤ n) (h2 : 0 ≤ b) :
     Subsingleton (C2SUPi n.toNat b.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact subsingleton_c2SUPi (by omega) (by omega)
 -- ATLAS-STUB-END: c2su_connected
 
 -- ATLAS-STUB-BEGIN: c2su_pi1  sha256:445c3fa02f714609
@@ -28,7 +28,7 @@ Value: Z/2. See https://spheres.konradvoelkel.com/c2-su/f/c2su_pi1/ -/
 theorem c2su_pi1 (n b : ℤ) (h : n ≥ 3 ∧ b ≥ 0 ∧ b ≤ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ 1 + b) (h3 : 0 ≤ b) [NeZero ((Int.toNat (1 + b)) - b.toNat)] :
     Nonempty (Additive (C2SUPi n.toNat (Int.toNat (1 + b)) b.toNat) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2SUPi_one (by omega) (by omega) (by omega)
 -- ATLAS-STUB-END: c2su_pi1
 
 -- ATLAS-STUB-BEGIN: c2su_stable_z  sha256:ad1392806e2d012b

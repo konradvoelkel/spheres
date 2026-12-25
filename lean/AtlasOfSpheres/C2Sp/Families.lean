@@ -18,7 +18,7 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-sp/f/c2sp_connected/ -/
 theorem c2sp_connected (n b : ℤ) (h : n ≥ 1 ∧ b ≥ 0 ∧ b ≤ 2) (h1 : 0 ≤ n) (h2 : 0 ≤ b) :
     Subsingleton (C2SpPi n.toNat b.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact subsingleton_c2SpPi (by omega) (by omega)
 -- ATLAS-STUB-END: c2sp_connected
 
 -- ATLAS-STUB-BEGIN: c2sp_pi1  sha256:2102671c3328a830
@@ -28,7 +28,7 @@ Value: Z. See https://spheres.konradvoelkel.com/c2-sp/f/c2sp_pi1/ -/
 theorem c2sp_pi1 (n b : ℤ) (h : n ≥ 1 ∧ b ≥ 0 ∧ b ≤ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ 1 + b) (h3 : 0 ≤ b) [NeZero ((Int.toNat (1 + b)) - b.toNat)] :
     Nonempty (Additive (C2SpPi n.toNat (Int.toNat (1 + b)) b.toNat) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2SpPi_one (by omega) (by omega) (by omega)
 -- ATLAS-STUB-END: c2sp_pi1
 
 end AtlasOfSpheres.C2Sp

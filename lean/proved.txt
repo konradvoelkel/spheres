@@ -38,6 +38,10 @@ c2_trivial_target_sign_row
 c2_trivial_target_two_sign_row
 c2_unstable_sign_target_vanishing
 c2_unstable_vanishing
+c2sp_connected
+c2sp_pi1
+c2su_connected
+c2su_pi1
 classical_degree
 classical_hopf_iso
 classical_stable_vanishing

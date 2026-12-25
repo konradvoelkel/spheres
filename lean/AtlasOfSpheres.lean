@@ -5,6 +5,7 @@ import AtlasOfSpheres.AxiomWalk
 import AtlasOfSpheres.Theory.Equivariant.RepSphereSmash
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSmash
 import AtlasOfSpheres.Theory.Equivariant.EquivariantGroups
+import AtlasOfSpheres.Theory.Equivariant.EquivariantGroupsValues
 import AtlasOfSpheres.Theory.Equivariant.EquivariantHomotopy
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStable

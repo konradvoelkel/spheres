@@ -23,8 +23,9 @@ These are the maximal compact subgroups of `SLₙ(ℝ)` and `Sp₂ₙ(ℝ)`, as 
 ## What is not proved
 
 * That these `C₂`-spaces are, up to equivariant homotopy, the complex points of the split groups.
-* That the two fixed groups are homeomorphic to `SO(n)` and `U(n)`: only which matrices are fixed.
-* Any value.
+
+That the two fixed groups are homeomorphic to `SO(n)` and `U(n)`, and the first values, are in
+`EquivariantGroupsValues.lean`.
 -/
 
 namespace AtlasOfSpheres
