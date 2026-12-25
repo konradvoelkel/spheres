@@ -13,7 +13,7 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = {3: 32, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
+LAST = {3: 45, 5: 42, 7: 42, 11: 42, 13: 42, 17: 42, 19: 42}
 Groups = dict[tuple[int, int, int], dict[str, dict[str, Any]]]
 # the stems of the stable classes in Toda's names P(Q^m(x)) and P(\\bar Q^m(x))
 STEMS = {
@@ -22,6 +22,11 @@ STEMS = {
     "\\alpha_1\\beta_1": 13,
     "\\beta_1^2": 20,
     "\\beta_2": 26,
+    "\\alpha_1\\beta_1^2": 23,
+    "\\alpha_1\\beta_2": 29,
+    "\\beta_1^3": 30,
+    "\\beta_1\\beta_2": 36,
+    "\\varepsilon'": 37,
 }
 
 
@@ -70,7 +75,7 @@ def at(p: int, plain: str) -> list[int]:
 
 @pytest.mark.parametrize(
     ("p", "cells"),
-    [(3, 380), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
+    [(3, 600), (5, 300), (7, 300), (11, 300), (13, 300), (17, 300), (19, 300)],
 )
 def test_orders_are_the_values(
     data: dict[str, Any], groups: Groups, p: int, cells: int
@@ -158,7 +163,7 @@ def test_names_with_p_have_their_degree(groups: Groups) -> None:
                     groups[3, n + 1, k][e["suspends_to"]]["suspends_to"] == "0"
                 )
                 seen += 1
-    assert seen >= 10
+    assert seen >= 30
 
 
 def test_stable_groups(data: dict[str, Any], groups: Groups) -> None:

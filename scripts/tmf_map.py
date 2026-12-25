@@ -1,7 +1,7 @@
 """The unit map of tmf on Ext at the prime 2, and what it says about the differentials of the sphere.
 
 The map Ext_A -> Ext_A(2) is a map of rings and, on every page, of spectral sequences: phi(d_r x) = d_r(phi x). The input is
-the data set of Lin, Wang and Xu (Zenodo 14272279), four of its files about tmf and the map: the ring Ext_A(2) (generators
+the data set of Lin, Wang and Xu (Zenodo 14272279), four of its files about tmf and the map, and its basis for the sphere (`S0_AdamsE2_basis.csv`): the ring Ext_A(2) (generators
 and relations, a Groebner basis), the images of the generators of Ext_A, and the differentials of tmf. Their differentials
 of the sphere are not read.
 
@@ -292,10 +292,11 @@ class UnitMap:
 
     def __init__(self, b: Any, folder: Path, tmf: Tmf) -> None:
         self.b, self.tmf = b, tmf
-        images = {
-            r["id"]: polynomial(r["map"])
-            for r in read(folder / "map_S0_to_tmf.csv")
-        }
+        raw = {r["id"]: r["map"] for r in read(folder / "map_S0_to_tmf.csv")}
+        images = {g: polynomial(m) for g, m in raw.items()}
+        if "[NULL]" in raw.values():
+            raise ValueError("a generator without an image in tmf")
+        self.generators = {int(g): m for g, m in raw.items()}
         new: dict[Bideg, list[Polynomial]] = defaultdict(list)
         for g in read(folder / "S0_AdamsE2_generators.csv"):
             value = ZERO
@@ -340,10 +341,8 @@ class UnitMap:
         rest, value = self.at[k].split(v) if k in self.at else (v, ZERO)
         return None if rest else self.tmf.vector(value)
 
-    def stopped(self, k: Bideg) -> int:
-        """A lower bound for dim E_2 - dim(permanent cycles) at k: the rank of (d_2, phi) on the classes with a known image,
-        phi taken modulo a space that contains the permanent cycles of tmf: the classes without a known differential, and
-        if one of them is undetermined from E_q on, also the sources on E_q and later, since the sum may be permanent."""
+    def permanent(self, k: Bideg) -> Echelon:
+        """A space that contains the permanent cycles of tmf at k: see `stopped`."""
         permanent = Echelon()
         rows = self.tmf.rows.get(k, ())
         unknown = min(
@@ -358,6 +357,13 @@ class UnitMap:
                 or (unknown is not None and page >= unknown)
             ):
                 permanent.add(v)
+        return permanent
+
+    def stopped(self, k: Bideg) -> int:
+        """A lower bound for dim E_2 - dim(permanent cycles) at k: the rank of (d_2, phi) on the classes with a known image,
+        phi taken modulo a space that contains the permanent cycles of tmf: the classes without a known differential, and
+        if one of them is undetermined from E_q on, also the sources on E_q and later, since the sum may be permanent."""
+        permanent = self.permanent(k)
         size = len(self.tmf.basis.get(k, ()))
         if len(permanent) == size or k not in self.at:
             return 0
@@ -369,6 +375,56 @@ class UnitMap:
                 d ^= d2.get(i, 0)
             rank.add(permanent.reduce(self.tmf.vector(value)) | d << size)
         return len(rank)
+
+    def stopped_in_their_basis(self, folder: Path) -> dict[Bideg, int]:
+        """The same rank in the basis of the data set itself, where phi is known on every class: a rank does not depend on the
+        basis, so nothing has to be identified. Their table lists d_2 up to stem + filtration 176; beyond, phi alone counts."""
+        images = [ZERO] * (1 + max(self.generators))
+        for g, text in self.generators.items():
+            for m in polynomial(text):
+                images[g] ^= self.tmf.ring.reduce(m)
+        power: dict[tuple[int, int], Polynomial] = {}
+
+        def raised(g: int, e: int) -> Polynomial:
+            if (g, e) not in power:
+                power[g, e] = (
+                    images[g]
+                    if e == 1
+                    else self.tmf.ring.times(raised(g, e - 1), images[g])
+                )
+            return power[g, e]
+
+        values: dict[Bideg, list[tuple[int, int, Polynomial]]] = defaultdict(
+            list
+        )
+        for r in read(folder / "S0_AdamsE2_basis.csv"):
+            k = int(r["stem"]), int(r["s"])
+            if not self.tmf.basis.get(k) or not 0 < k[0] <= self.tmf.last:
+                continue
+            word = [int(x) for x in r["mon"].split(",")]
+            value: Polynomial = frozenset({()})
+            for g, e in zip(word[::2], word[1::2], strict=True):
+                value = self.tmf.ring.times(value, raised(g, e))
+                if not value:
+                    break
+            d2 = r["d2"]
+            values[k].append(
+                (
+                    int(r["index"]),
+                    0
+                    if d2 in ("", "[NULL]")
+                    else sum(1 << int(i) for i in d2.split(",")),
+                    value,
+                )
+            )
+        out = {}
+        for k, classes in values.items():
+            permanent, size = self.permanent(k), len(self.tmf.basis[k])
+            rank = Echelon()
+            for _, d, value in classes:
+                rank.add(permanent.reduce(self.tmf.vector(value)) | d << size)
+            out[k] = len(rank)
+        return out
 
     def equations(
         self,

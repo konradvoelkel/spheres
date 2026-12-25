@@ -6455,7 +6455,7 @@ references:
       In the tables a class of level 9000 is a permanent cycle that is not hit, a level $10000-r$ is a source
       and a level $r$ a target of $d_r$.
     read: >-
-      Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere), `cofseq_S0__C2__S0.csv`
+      Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere, to $t=261$) and `S0_AdamsE2_basis.csv` (its classes), the table of tmf and that of the map to it, `cofseq_S0__C2__S0.csv`
       (multiplication by 2, from the cofibre sequence of the Moore spectrum) and the first parts of the Table of
       Proofs, in the files dated February 2025. The atlas reads the tables by a script of its own and did not
       rerun the programs.
@@ -20926,12 +20926,13 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      $\pi_{n+r}(S^n)$ for $34\le r\le89$ and $r-5\le n\le r+1$, the last spheres before the stable range, where Thomeier gives the group from the stable stem $\pi^s_r$: it is $\pi^s_r$ or $\pi^s_r$ with a small summand that depends only on $n-r$ and on $r$ mod 8. Where he gives only the order (stems $r\equiv3,6,7$ mod 8, some spheres), see `thomeier_near_stable_orders_38_87`. Left out are the stems 85 and 86, whose stable groups are not known, and what Theorem 1.1 excludes in the stem 64 ($k=8$ a power of 2).
+      $\pi_{n+r}(S^n)$ for $34\le r\le89$ and $r-5\le n\le r+1$, the last spheres before the stable range, where Thomeier gives the group from the stable stem $\pi^s_r$: it is $\pi^s_r$ or $\pi^s_r$ with a small summand that depends only on $n-r$ and on $r$ mod 8. Where he gives only the order (stems $r\equiv3,6,7$ mod 8, some spheres), see `thomeier_near_stable_orders_38_87`. Left out are the stems 85 and 86, whose stable groups are not known, and what Theorem 1.1 excludes in the stem 64 ($k=8$ a power of 2). For $r=38$, $46$, $54$, $70$ and $78$ the groups on $S^{r+1}$, $S^r$ and $S^{r-1}$, with a summand $\mathbb{Z}/2$, $\mathbb{Z}/4$ and $\mathbb{Z}/8$, need that the Whitehead square $[\iota_{r+1},\iota_{r+1}]$ is not divisible by 2; by Hill, Hopkins and Ravenel it is not.
     sketch: >-
-      With $G_r=\pi^s_r$ and $G^{q}_r=\pi_{2r+q+2}(S^{r+q+2})$, $q=-1,\dots,-7$, Theorems 1.1 to 1.6 and 1.8 list $G^q_r$ for $r=8k,\dots,8k+7$; for example $G^{-2}_{8k+2}\cong G_{8k+2}\oplus\mathbb{Z}/4$. The atlas puts the known stable stems in for $G_r$ and writes the sum by prime powers.
+      With $G_r=\pi^s_r$ and $G^{q}_r=\pi_{2r+q+2}(S^{r+q+2})$, $q=-1,\dots,-7$, Theorems 1.1 to 1.8 list $G^q_r$ for $r=8k,\dots,8k+7$; for example $G^{-2}_{8k+2}\cong G_{8k+2}\oplus\mathbb{Z}/4$. The atlas puts the known stable stems in for $G_r$ and writes the sum by prime powers.
     techniques: []
     citations:
-      - {ref: Thomeier1966, locator: 'Satz 1.1–1.6 and 1.8 (pp. 227–228)', role: original, note: 'the groups in terms of the stable stem; k ≥ 1, in Satz 1.1 for q ≤ −4 only if k is not a power of 2, in Satz 1.3 for q = −6 only if k ≥ 2'}
+      - {ref: Thomeier1966, locator: 'Satz 1.1–1.6, 1.7 (c) and 1.8 (pp. 227–228)', role: original, note: 'the groups in terms of the stable stem; k ≥ 1, in Satz 1.1 for q ≤ −4 only if k is not a power of 2, in Satz 1.3 for q = −6 only if k ≥ 2'}
+      - {ref: HillHopkinsRavenel2016, locator: 'Theorem 1.5 (arXiv v4, p. 3)', note: 'the Whitehead square on $S^{n+1}$ is not divisible by 2 unless $n$ is 1, 2, 6, 14, 30, 62 or 126; the condition of Satz 1.7 (c); credited there to Barratt, Jones and Mahowald with the main theorem'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', note: 'the stable groups, as in the table `iwx_stable_stems_20_90`; the stems 51, 60, 61, 62, 70, 71, 82, 83, 84 and 87 as in their own entries'}
       - {ref: Baer2026, locator: 'Tables 4 and 5 (v1, pp. 16–17)', note: 'orders of the 2-primary parts to stem 50, by another method: they agree'}
     verification:
@@ -20939,7 +20940,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-25'
       note: >-
-        The eight theorems were read on the page images; their proofs were not checked. The sums were formed by a script. The same script reproduces 141 groups and orders of the atlas in the stems 8 to 33. In the stems 34 to 50 the 2-primary orders agree with Baer's tables wherever both have one (with the companion table 105 cells, 83 of them for $n\ge36$; read there in the text layer).
+        The eight theorems were read on the page images; their proofs were not checked. 2026-12-26: fifteen groups in the stems 38, 46, 54, 70 and 78 added; their orders are those of the companion table. The sums were formed by a script. The same script reproduces 141 groups and orders of the atlas in the stems 8 to 33. In the stems 34 to 50 the 2-primary orders agree with Baer's tables wherever both have one (with the companion table 105 cells, 83 of them for $n\ge36$; read there in the text layer).
     added: '2026-12-25'
     cells:
       - {target: {n: 30}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^3 + Z/4 + Z/8'}}
@@ -21199,6 +21200,21 @@ tables:
       - {target: {n: 88}, source: {i: 177}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 89}, source: {i: 178}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {target: {n: 90}, source: {i: 179}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{5}', plain: 'Z + (Z/2)^5'}}
+      - {target: {n: 39}, source: {i: 77}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: '(Z/2)^2 + Z/4 + Z/3 + Z/5'}}
+      - {target: {n: 38}, source: {i: 76}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + (Z/4)^2 + Z/3 + Z/5'}}
+      - {target: {n: 37}, source: {i: 75}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + Z/4 + Z/8 + Z/3 + Z/5'}}
+      - {target: {n: 47}, source: {i: 93}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3', plain: '(Z/2)^5 + Z/3'}}
+      - {target: {n: 46}, source: {i: 92}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/4 + Z/3'}}
+      - {target: {n: 45}, source: {i: 91}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + Z/8 + Z/3'}}
+      - {target: {n: 55}, source: {i: 109}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: '(Z/2)^2 + Z/4'}}
+      - {target: {n: 54}, source: {i: 108}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}', plain: 'Z/2 + (Z/4)^2'}}
+      - {target: {n: 53}, source: {i: 107}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/4 + Z/8'}}
+      - {target: {n: 71}, source: {i: 141}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4', plain: '(Z/2)^7 + Z/4'}}
+      - {target: {n: 70}, source: {i: 140}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}', plain: '(Z/2)^6 + (Z/4)^2'}}
+      - {target: {n: 69}, source: {i: 139}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: '(Z/2)^6 + Z/4 + Z/8'}}
+      - {target: {n: 79}, source: {i: 157}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: '(Z/2)^4 + (Z/4)^2 + Z/3'}}
+      - {target: {n: 78}, source: {i: 156}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/4)^3 + Z/3'}}
+      - {target: {n: 77}, source: {i: 155}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: '(Z/2)^3 + (Z/4)^2 + Z/8 + Z/3'}}
   - id: thomeier_near_stable_orders_38_87
     atlas: classical_unstable
     title: Orders at 2 of the last unstable groups (Thomeier)
@@ -21208,9 +21224,9 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+r}(S^n)$, for the last unstable groups of the stems $r\equiv3,6,7$ mod 8 between 38 and 87 of which Thomeier gives the order and not the group: twice the order of $\pi^s_r$ for $r\equiv3$ and $7$; for $r\equiv6$ the order of $\pi^s_r$ times $2$, $4$, $8$, $192$, $16$, $16$ on $S^{r+1}$, $S^r$, …, $S^{r-4}$. So for $r\equiv6$ the whole group on $S^{r-2}$ has one more factor 3 than $\pi^s_r$; otherwise the odd parts have the order of the stable one. Six more, on $S^{31}$ to $S^{35}$ in the stems 35, 38 and 39, have the same orders in `baer_orders_stems_33_50`. Left out are the stem 86, whose stable group is not known, and what the theorems exclude in the stems 62 and 63 ($k+1=8$ a power of 2).
+      The order of the 2-primary component of $\pi_{n+r}(S^n)$, for the last unstable groups of the stems $r\equiv3,6,7$ mod 8 between 38 and 87 of which Thomeier gives the order and not the group: twice the order of $\pi^s_r$ for $r\equiv3$ and $7$; for $r\equiv6$ the order of $\pi^s_r$ times $192$, $16$, $16$ on $S^{r-2}$, $S^{r-3}$, $S^{r-4}$. (On $S^{r+1}$, $S^r$, $S^{r-1}$ it is $2$, $4$, $8$ times that order. There the groups are known and stand in `thomeier_near_stable_stems_34_89`, except in the stem 62.) So for $r\equiv6$ the whole group on $S^{r-2}$ has one more factor 3 than $\pi^s_r$; otherwise the odd parts have the order of the stable one. Six more, on $S^{31}$ to $S^{35}$ in the stems 35, 38 and 39, have the same orders in `baer_orders_stems_33_50`. Left out are the stem 86, whose stable group is not known, and what the theorems exclude in the stems 62 and 63 ($k+1=8$ a power of 2).
     sketch: >-
-      Theorems 1.4, 1.7 and 1.8, with the known stable stems. The three groups of a stem $r\equiv3$ mod 8 are isomorphic to each other, and so are the last two of a stem $r\equiv6$ and the three of a stem $r\equiv7$. Under a condition on a Whitehead product (it is not divisible by 2) Thomeier gives the groups too; we did not check for which $r$ it holds.
+      Theorems 1.4, 1.7 and 1.8, with the known stable stems. The three groups of a stem $r\equiv3$ mod 8 are isomorphic to each other, and so are the last two of a stem $r\equiv6$ and the three of a stem $r\equiv7$. For $r\equiv3$ and $7$ Thomeier gives the groups too where the Whitehead product $[\nu_{r-2},\iota_{r-2}]$ is not divisible by 2; we know no source that says for which $r$ this holds. In the stem 62 the condition of Theorem 1.7 (c) is open to us: $\theta_5$ exists.
     techniques: []
     citations:
       - {ref: Thomeier1966, locator: 'Satz 1.4, 1.7 and 1.8 (pp. 227–228)', role: original, note: 'the orders; Satz 1.7 (b) and 1.8 for q ≤ −4 only if k + 1 is not a power of 2'}
@@ -21219,15 +21235,12 @@ tables:
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-25'
+      date: '2026-12-26'
       note: >-
         The theorems were read on the page images; their proofs were not checked. The orders were computed by a script from the stable groups of the atlas and agree with Baer's tables to stem 50.
     added: '2026-12-25'
     cells:
       - {target: {n: 36}, source: {i: 74}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 37}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 38}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 39}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 36}, source: {i: 75}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 37}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
       - {target: {n: 39}, source: {i: 82}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
@@ -21236,9 +21249,6 @@ tables:
       - {target: {n: 42}, source: {i: 88}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 43}, source: {i: 89}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 44}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 45}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
-      - {target: {n: 46}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 47}, source: {i: 93}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 43}, source: {i: 90}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 44}, source: {i: 91}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 45}, source: {i: 92}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
@@ -21248,9 +21258,6 @@ tables:
       - {target: {n: 50}, source: {i: 104}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 51}, source: {i: 105}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}}}}
       - {target: {n: 52}, source: {i: 106}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 53}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}}}}
-      - {target: {n: 54}, source: {i: 108}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
-      - {target: {n: 55}, source: {i: 109}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 4}}}}
       - {target: {n: 51}, source: {i: 106}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 52}, source: {i: 107}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
       - {target: {n: 53}, source: {i: 108}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}}}}
@@ -21266,9 +21273,6 @@ tables:
       - {target: {n: 66}, source: {i: 136}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 67}, source: {i: 137}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}}}}
       - {target: {n: 68}, source: {i: 138}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
-      - {target: {n: 69}, source: {i: 139}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
-      - {target: {n: 70}, source: {i: 140}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 71}, source: {i: 141}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
       - {target: {n: 67}, source: {i: 138}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 68}, source: {i: 139}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
       - {target: {n: 69}, source: {i: 140}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}}}}
@@ -21278,9 +21282,6 @@ tables:
       - {target: {n: 74}, source: {i: 152}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 75}, source: {i: 153}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 76}, source: {i: 154}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}}}}
-      - {target: {n: 77}, source: {i: 155}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}}}}
-      - {target: {n: 78}, source: {i: 156}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 9}}}}
-      - {target: {n: 79}, source: {i: 157}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 75}, source: {i: 154}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
       - {target: {n: 76}, source: {i: 155}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
       - {target: {n: 77}, source: {i: 156}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 14}}}}
@@ -24347,7 +24348,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$, $3\le n\le37$, and $k=58,59,62,63,66,67,70,71,74,75,78,79$, where they follow from Toda's table of 2003. The table gives the quotient by the cyclic subgroup $A$ of the unstable alpha family; putting $A$ back is our step. Where the extension is not settled the order is in `toda_2003_3_primary_orders_58_78`. Not entered are $k=76,77$, which Toda calls not yet fixed, and the cell $(n,k)=(5,79)$, where the table has a dot that his Theorem 6.4 lacks.
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$, $3\le n\le37$, and $k=58,59,62,63,66,67,70,71,74,75,78,79$, where they follow from Toda's table of 2003. The table gives the quotient by the cyclic subgroup $A$ of the unstable alpha family; putting $A$ back is our step. Where the extension is not settled the order is in `toda_2003_3_primary_orders_58_78`. The stems $k=76,77$, which Toda calls not yet fixed, are in `toda_2003_3_primary_stems_76_77` as far as they are certain. Not entered is the cell $(n,k)=(5,79)$, where the table has a dot that his Theorem 6.4 lacks.
     sketch: >-
       Let $k=4r-1$ or $4r-2$, $n=2m+1$, and $\nu$ the exponent of 3 in $r$. For $k=4r-1$, $A$ is cyclic of order $3^{s+1}$, $s=\min(\nu,m-1)$. For $m>\nu$ it maps isomorphically onto the image of J at 3, which is a direct summand of the stable stem, so $A$ is a direct summand. For $k=4r-2$ and $m\le r-1$ the order is $3^{s+1}$ with $s=\min(\nu,r-1-m,m-1)$, and beyond $A=0$. The group is then known where $A=0$, where the quotient is 0, and on $S^3$, where every element of the 3-primary part has order 3 (Selick).
     techniques:
@@ -24519,6 +24520,65 @@ tables:
       - {target: {n: 33}, source: {i: 112}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 35}, source: {i: 114}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
       - {target: {n: 37}, source: {i: 116}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+    localization: {kind: completion, at: 3}
+  - id: toda_2003_3_primary_stems_76_77
+    atlas: classical_unstable
+    title: 3-primary groups of odd spheres, stems 76 and 77 (after Toda)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n\le37$ and $k=76,77$, where they do not depend on the case that Toda leaves open. His Proposition 6.3 has two cases, according to whether $P(U_3)=0$. They give the same group on all spheres but $S^5$ (order 27 or 9 for $k=76$, $\mathbb{Z}/3$ or 0 for $k=77$). Also not entered are $(n,k)=(7,76)$, of order 27 in both cases with the extension open, and $(17,77)$, where table 6.5 has three dots and Theorem 6.4 with Proposition 6.3 gives two.
+    sketch: >-
+      Each group is the sum of the parts (1) and (2) of Theorem 6.4 and of the row of Proposition 6.3. The unstable alpha family is zero in these stems ($k\equiv0,1$ mod 4), so Toda's groups modulo $A$ are the 3-primary components themselves.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Toda2003, locator: 'Theorem 6.4 (pp. 70–71) and Proposition 6.3 (p. 72)', role: original, note: 'the summands, and the two cases'}
+      - {ref: Toda2003, locator: 'table 6.5, rows $k=76,77$ (p. 74)', role: confirmation, note: 'printed as an example, for case (I); it agrees with the theorem but at (17, 77)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-26'
+      note: >-
+        Theorem, proposition and table were read on renderings of the scan and compared cell by cell. An unrefereed report. That the common values of the two cases can be entered is our conclusion.
+    added: '2026-12-26'
+    cells:
+      - {target: {n: 3}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 85}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 87}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 89}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 91}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 93}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 95}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 97}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 99}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 101}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 103}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 105}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 107}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 109}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 111}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 113}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 80}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 86}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 88}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 90}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 96}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 98}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 100}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 102}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 104}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 106}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 108}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 110}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 112}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 37}, source: {i: 114}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
     localization: {kind: completion, at: 3}
   - id: toda_2003_3_primary_orders_58_78
     atlas: classical_unstable
@@ -26900,21 +26960,23 @@ element_tables:
       - {ref: IsaksenWangXu2022AdamsData, locator: 'Adams-classical-Einfty.csv', role: original, note: 'classes, extensions by $h_0$, $h_1$, $h_2$ and hidden extensions by 2'}
       - {ref: IsaksenWangXu2023, locator: '§2.1.2 (v3, p. 15); Table 1 (pp. 5–6); §8, Table 1 (p. 97)', role: confirmation, note: '$4\theta_{4.5}$ is detected by $h_0h_5d_0$; the groups; the names $\theta_4$, $\eta_5$, $\kappa_1$, $\bar\kappa_2$, $\theta_{4.5}$'}
       - {ref: Toda2003, locator: '(5.1.1) (p. 42)', role: confirmation, note: 'generators and brackets at 3'}
+      - {ref: BarrattMahowaldTangora1970, locator: 'Proposition 3.1.1 (p. 311)', role: confirmation, note: '$\langle\nu,\sigma,\bar\kappa\rangle$ is detected by $n$'}
+      - {ref: MiyauchiMukai2017, locator: '(3.40) (pp. 345–346); Proposition 7.2 and the display before Lemma 7.3 (pp. 383–384)', role: confirmation, note: '$\eta\rho_3=\sigma\mu_3$; $\kappa^*=\langle\nu,\sigma,\bar\kappa\rangle$; $\pi^s_{31}=\{\omega^*,\kappa^*,\rho_3\}$ at 2'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: "the file read by a program, the pages of the other two sources on page images. The orders agree with the atlas's groups in every stem (tests/test_stable_elements_30.py). In the stems 40 and 41 the file has a multiple by h_1 in the column of h_0, twice; the test names both"}
     added: '2026-12-25'
     elements:
-      - {name: '\theta_4', source: {k: 30}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, note: 'the element of Kervaire invariant one'}
+      - {name: '\theta_4', aliases: ['\theta'''], source: {k: 30}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, note: 'the element of Kervaire invariant one'}
       - {name: '\beta_1^3', source: {k: 30}, order: 3, basis: true}
-      - {name: '\eta\theta_4', source: {k: 31}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h4^2'}}
-      - {name: '\{n\}', source: {k: 31}, order: 2, basis: true, filtration: 5, detected_by: {class: 'n'}}
-      - {name: '\rho_{31}', source: {k: 31}, order: 64, basis: true, filtration: 11, detected_by: {class: 'h0^10 h5'}, note: 'generates the image of J at 2'}
+      - {name: '\eta\theta_4', called: [{name: '\omega^*', up_to: 'elements of $\{\{n\},32\rho_{31}\}$'}], source: {k: 31}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h4^2'}}
+      - {name: '\{n\}', called: [{name: '\kappa^*', up_to: 'elements of higher filtration'}], source: {k: 31}, order: 2, basis: true, filtration: 5, detected_by: {class: 'n'}, note: 'contains the Toda bracket $\langle\nu,\sigma,\bar\kappa\rangle$ (Barratt, Mahowald and Tangora), which is $\kappa^*$ (Miyauchi and Mukai)'}
+      - {name: '\rho_{31}', called: [{name: '\rho_3', up_to: 'an odd multiple and elements of $\{\eta\theta_4,\{n\}\}$'}], source: {k: 31}, order: 64, basis: true, filtration: 11, detected_by: {class: 'h0^10 h5'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_8', source: {k: 31}, order: 3, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_{4,5}', source: {k: 31}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{1,17}', source: {k: 31}, order: 17, basis: true, note: 'generates the image of J at 17'}
       - {name: '\eta_5', source: {k: 32}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h5'}}
       - {name: '\kappa_1', source: {k: 32}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd1'}}
       - {name: '\{q\}', source: {k: 32}, order: 2, basis: true, filtration: 6, detected_by: {class: 'q'}}
-      - {name: '\eta\rho_{31}', source: {k: 32}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 c0'}}
+      - {name: '\eta\rho_{31}', called: [{name: '\sigma\mu_3', up_to: 'elements of $\{\eta^2\theta_4,\eta\{n\}\}$'}], source: {k: 32}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 c0'}}
       - {name: '\eta\eta_5', source: {k: 33}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h5'}}
       - {name: '\{p\}', source: {k: 33}, order: 2, basis: true, filtration: 4, detected_by: {class: 'p'}}
       - {name: '\eta\{q\}', source: {k: 33}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1 q'}}
@@ -29553,6 +29615,670 @@ element_tables:
       - {name: '[\iota_{22},\iota_{22}]\alpha_3''(43)', target: {n: 22}, source: {i: 54}, order: 9, basis: true, suspends_to: '0'}
       - {name: '[\iota_{26},\iota_{26}]\alpha_2(51)', target: {n: 26}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
       - {name: '[\iota_{30},\iota_{30}]\alpha_1(59)', target: {n: 30}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+  - id: unstable_elements_3_primary_stems_33_to_45
+    atlas: classical_unstable
+    title: 'Generators at the prime 3 of the unstable groups in stems 33 to 45'
+    base: {id: integral}
+    localization: {kind: completion, at: 3}
+    status: proved
+    statement: >-
+      Generators of the 3-primary components of $\pi_{n+k}(S^n)$, $33\leq k\leq45$, $2\leq n\leq k+2$, after Toda's diagrams for odd spheres; the notation and the choice of generators are those of the table for the stems 20 to 32. $\varepsilon'$, $\varepsilon_1$, $\varepsilon_2$ and $\varphi$ are Toda's stable elements in the stems 37, 38, 42 and 45, and they live from $S^7$, $S^{15}$, $S^{11}$ and $S^9$ on; $3\varphi$ comes from an element on $S^7$. On an even sphere $E\alpha+[\iota_{2m},\iota_{2m}]\circ\beta$ gives $\pi_{i-1}(S^{2m-1})\oplus\pi_i(S^{4m-1})\cong\pi_i(S^{2m})$ at an odd prime, and suspension sends the second summand to $0$.
+    citations:
+      - {ref: Toda2003, locator: 'Theorems 5.2 and 5.3, Lemma 5.1, (5.4.1) to (5.4.3) (pp. 51–55); Theorem 4.3 and the diagram after Proposition 4.6 (pp. 39–40); table 5.6 (pp. 60–61)', role: original, note: 'the classes on odd spheres, their orders and double suspensions'}
+      - {ref: Toda1962, locator: '(13.1) (p. 172)', note: 'even spheres'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'Rendered pages 39, 40, 51–55, 60 and 61 (PDF 46, 47, 58–62, 67, 68). The orders of all cells of the atlas agree (tests/test_unstable_elements_odd.py). The names υ'''', ω and the choice of generators are ours; a class P(Q^m(ξ)) is placed by its degree, which the test checks'}
+    added: '2026-12-26'
+    elements:
+      - {name: '[\iota_2,\iota_2]P(Q^{2}(\beta_2))', target: {n: 2}, source: {i: 35}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1\beta_1^3(3)', target: {n: 3}, source: {i: 36}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(4)', note: '$\alpha_1(3)\circ\beta_1^3(6)$'}
+      - {name: 'P(\bar Q^{2}(\beta_2))', target: {n: 3}, source: {i: 36}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{2}(\beta_2))'}
+      - {name: '\alpha_1\beta_1^3(4)', target: {n: 4}, source: {i: 37}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(5)'}
+      - {name: 'EP(\bar Q^{2}(\beta_2))', target: {n: 4}, source: {i: 37}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha^{*}_8(7)', target: {n: 4}, source: {i: 37}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\beta_1^3(7)', target: {n: 4}, source: {i: 37}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1\beta_1^3(5)', target: {n: 5}, source: {i: 38}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(6)'}
+      - {name: '\alpha_1\beta_1^3(6)', target: {n: 6}, source: {i: 39}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(7)'}
+      - {name: '\alpha_1\beta_1^3(7)', target: {n: 7}, source: {i: 40}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(8)'}
+      - {name: '\alpha_1\beta_1^3(8)', target: {n: 8}, source: {i: 41}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(9)'}
+      - {name: '[\iota_8,\iota_8]\beta_2(15)', target: {n: 8}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1\beta_1^3(9)', target: {n: 9}, source: {i: 42}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(10)'}
+      - {name: '\alpha_1\beta_1^3(10)', target: {n: 10}, source: {i: 43}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(11)'}
+      - {name: '\alpha_1\beta_1^3(11)', target: {n: 11}, source: {i: 44}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1^3(12)'}
+      - {name: 'P(\bar Q^{6}(\beta_1))', target: {n: 11}, source: {i: 44}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{6}(\beta_1))'}
+      - {name: '\alpha_1\beta_1^3(12)', target: {n: 12}, source: {i: 45}, order: 3, basis: true, suspends_to: '3\upsilon(13)'}
+      - {name: 'EP(\bar Q^{6}(\beta_1))', target: {n: 12}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\upsilon(13)', target: {n: 13}, source: {i: 46}, order: 9, basis: true, suspends_to: '\upsilon(14)', note: '$3\upsilon(13)=\alpha_1\beta_1^3(13)$; $H(\upsilon(13))=Q^{6}(\beta_1)$'}
+      - {name: '\upsilon(14)', target: {n: 14}, source: {i: 47}, order: 9, basis: true, suspends_to: 'P(Q^{8}(\alpha_1))'}
+      - {name: '[\iota_{14},\iota_{14}]\beta_1^2(27)', target: {n: 14}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(Q^{8}(\alpha_1))', target: {n: 15}, source: {i: 48}, order: 3, basis: true, suspends_to: 'EP(Q^{8}(\alpha_1))', note: '$E^2\upsilon(13)$'}
+      - {name: 'EP(Q^{8}(\alpha_1))', target: {n: 16}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{24},\iota_{24}]\beta_1(47)', target: {n: 24}, source: {i: 57}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{34},\iota_{34}]', target: {n: 34}, source: {i: 67}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1\beta_1^3(3)', target: {n: 2}, source: {i: 36}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]P(\bar Q^{2}(\beta_2))', target: {n: 2}, source: {i: 36}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_9(3)', target: {n: 3}, source: {i: 37}, order: 3, basis: true, suspends_to: '\alpha^{*}_9(4)'}
+      - {name: '\omega_{34}(3)', target: {n: 3}, source: {i: 37}, order: 3, basis: true, suspends_to: '\omega_{34}(4)', note: 'our name; Toda gives only that its Hopf invariant is $\bar Q^{1}(\beta_1^3)$'}
+      - {name: '\alpha^{*}_9(4)', target: {n: 4}, source: {i: 38}, order: 3, basis: true, suspends_to: '3\alpha^{*''}_9(5)'}
+      - {name: '\omega_{34}(4)', target: {n: 4}, source: {i: 38}, order: 3, basis: true, suspends_to: 'P(\bar Q^{3}(\alpha_1\beta_1^2))'}
+      - {name: '[\iota_4,\iota_4]\alpha_8(7)', target: {n: 4}, source: {i: 38}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\upsilon''(7)', target: {n: 4}, source: {i: 38}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*''}_9(5)', target: {n: 5}, source: {i: 39}, order: 9, basis: true, suspends_to: '\alpha^{*''}_9(6)'}
+      - {name: 'P(\bar Q^{3}(\alpha_1\beta_1^2))', target: {n: 5}, source: {i: 39}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{3}(\alpha_1\beta_1^2))', note: 'double suspension of the generator on $S^3$'}
+      - {name: '\alpha^{*''}_9(6)', target: {n: 6}, source: {i: 40}, order: 9, basis: true, suspends_to: '3\alpha^{*''''}_9(7)'}
+      - {name: 'EP(\bar Q^{3}(\alpha_1\beta_1^2))', target: {n: 6}, source: {i: 40}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1\beta_2(11)', target: {n: 6}, source: {i: 40}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*''''}_9(7)', target: {n: 7}, source: {i: 41}, order: 27, basis: true, suspends_to: '\alpha^{*''''}_9(8)'}
+      - {name: 'P(Q^{4}(\beta_1^2))', target: {n: 7}, source: {i: 41}, order: 3, basis: true, suspends_to: 'EP(Q^{4}(\beta_1^2))'}
+      - {name: '\alpha^{*''''}_9(8)', target: {n: 8}, source: {i: 42}, order: 27, basis: true, suspends_to: '3\alpha^{*''''}_9(9)'}
+      - {name: 'EP(Q^{4}(\beta_1^2))', target: {n: 8}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_7(15)', target: {n: 8}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*''''}_9(9)', target: {n: 9}, source: {i: 43}, order: 27, basis: true, suspends_to: '\alpha^{*''''}_9(10)'}
+      - {name: '\alpha^{*''''}_9(10)', target: {n: 10}, source: {i: 44}, order: 27, basis: true, suspends_to: '3\alpha^{*''''}_9(11)'}
+      - {name: '\alpha^{*''''}_9(11)', target: {n: 11}, source: {i: 45}, order: 27, basis: true, suspends_to: '\alpha^{*''''}_9(12)'}
+      - {name: '\alpha^{*''''}_9(12)', target: {n: 12}, source: {i: 46}, order: 27, basis: true, suspends_to: '3\alpha^{*''''}_9(13)'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_6''(23)', target: {n: 12}, source: {i: 46}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_1\beta_1^2(23)', target: {n: 12}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*''''}_9(13)', target: {n: 13}, source: {i: 47}, order: 27, basis: true, suspends_to: '\alpha^{*''''}_9(14)'}
+      - {name: '\alpha^{*''''}_9(14)', target: {n: 14}, source: {i: 48}, order: 27, basis: true, suspends_to: '\alpha^{*''}_9(15)'}
+      - {name: '\alpha^{*''}_9(15)', target: {n: 15}, source: {i: 49}, order: 9, basis: true, suspends_to: '\alpha^{*''}_9(16)'}
+      - {name: '\alpha^{*''}_9(16)', target: {n: 16}, source: {i: 50}, order: 9, basis: true, suspends_to: '\alpha^{*}_9(17)'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_5(31)', target: {n: 16}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_9(17)', target: {n: 17}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha^{*}_9(18)'}
+      - {name: '\alpha^{*}_9(18)', target: {n: 18}, source: {i: 52}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{20},\iota_{20}]\alpha_4(39)', target: {n: 20}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{22},\iota_{22}]\alpha_1(43)\beta_1(46)', target: {n: 22}, source: {i: 56}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{24},\iota_{24}]\alpha_3''(47)', target: {n: 24}, source: {i: 58}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{28},\iota_{28}]\alpha_2(55)', target: {n: 28}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{32},\iota_{32}]\alpha_1(63)', target: {n: 32}, source: {i: 66}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha^{*}_9(3)', target: {n: 2}, source: {i: 37}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\omega_{34}(3)', target: {n: 2}, source: {i: 37}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9(3)', target: {n: 3}, source: {i: 38}, order: 3, basis: true, suspends_to: '\alpha_9(4)'}
+      - {name: '\alpha_9(4)', target: {n: 4}, source: {i: 39}, order: 3, basis: true, suspends_to: '3\alpha_9''(5)'}
+      - {name: '\alpha_9''(5)', target: {n: 5}, source: {i: 40}, order: 9, basis: true, suspends_to: '\alpha_9''(6)', note: '$3\alpha_9''(5)=\alpha_9(5)$'}
+      - {name: '\alpha_9''(6)', target: {n: 6}, source: {i: 41}, order: 9, basis: true, suspends_to: '3\alpha_9''''(7)'}
+      - {name: '[\iota_6,\iota_6]\alpha^{*}_8(11)', target: {n: 6}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\beta_1^3(11)', target: {n: 6}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9''''(7)', target: {n: 7}, source: {i: 42}, order: 27, basis: true, suspends_to: '\alpha_9''''(8)', note: '$3\alpha_9''''(7)=\alpha_9''(7)$'}
+      - {name: '\alpha_9''''(8)', target: {n: 8}, source: {i: 43}, order: 27, basis: true, suspends_to: '\alpha_9''''(9)'}
+      - {name: '\alpha_9''''(9)', target: {n: 9}, source: {i: 44}, order: 27, basis: true, suspends_to: '\alpha_9''''(10)', note: '$3\alpha_9''''(9)=\alpha_9''(9)$'}
+      - {name: '\alpha_9''''(10)', target: {n: 10}, source: {i: 45}, order: 27, basis: true, suspends_to: '\alpha_9''''(11)'}
+      - {name: '[\iota_{10},\iota_{10}]\beta_2(19)', target: {n: 10}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9''''(11)', target: {n: 11}, source: {i: 46}, order: 27, basis: true, suspends_to: '\alpha_9''''(12)', note: '$3\alpha_9''''(11)=\alpha_9''(11)$'}
+      - {name: '\alpha_9''''(12)', target: {n: 12}, source: {i: 47}, order: 27, basis: true, suspends_to: '\alpha_9''''(13)'}
+      - {name: '\alpha_9''''(13)', target: {n: 13}, source: {i: 48}, order: 27, basis: true, suspends_to: '\alpha_9''''(14)', note: '$3\alpha_9''''(13)=\alpha_9''(13)$'}
+      - {name: '\alpha_9''''(14)', target: {n: 14}, source: {i: 49}, order: 27, basis: true, suspends_to: '\alpha_9''''(15)'}
+      - {name: '\alpha_9''''(15)', target: {n: 15}, source: {i: 50}, order: 27, basis: true, suspends_to: '\alpha_9''''(16)', note: '$3\alpha_9''''(15)=\alpha_9''(15)$'}
+      - {name: '\alpha_9''''(16)', target: {n: 16}, source: {i: 51}, order: 27, basis: true, suspends_to: '\alpha_9''''(17)'}
+      - {name: '[\iota_{16},\iota_{16}]\beta_1^2(31)', target: {n: 16}, source: {i: 51}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9''''(17)', target: {n: 17}, source: {i: 52}, order: 27, basis: true, suspends_to: '\alpha_9''''(18)', note: '$3\alpha_9''''(17)=\alpha_9''(17)$'}
+      - {name: '\alpha_9''''(18)', target: {n: 18}, source: {i: 53}, order: 27, basis: true, suspends_to: '\alpha_9''''(19)'}
+      - {name: '\alpha_9''''(19)', target: {n: 19}, source: {i: 54}, order: 27, basis: true, suspends_to: '\alpha_9''''(20)', note: '$3\alpha_9''''(19)=\alpha_9''(19)$'}
+      - {name: '\alpha_9''''(20)', target: {n: 20}, source: {i: 55}, order: 27, basis: true, suspends_to: '\alpha_9''''(21)'}
+      - {name: '\alpha_9''''(21)', target: {n: 21}, source: {i: 56}, order: 27, basis: true, suspends_to: '\alpha_9''''(22)', note: '$3\alpha_9''''(21)=\alpha_9''(21)$'}
+      - {name: '\alpha_9''''(22)', target: {n: 22}, source: {i: 57}, order: 27, basis: true, suspends_to: '\alpha_9''''(23)'}
+      - {name: '\alpha_9''''(23)', target: {n: 23}, source: {i: 58}, order: 27, basis: true, suspends_to: '\alpha_9''''(24)', note: '$3\alpha_9''''(23)=\alpha_9''(23)$'}
+      - {name: '\alpha_9''''(24)', target: {n: 24}, source: {i: 59}, order: 27, basis: true, suspends_to: '\alpha_9''''(25)'}
+      - {name: '\alpha_9''''(25)', target: {n: 25}, source: {i: 60}, order: 27, basis: true, suspends_to: '\alpha_9''''(26)', note: '$3\alpha_9''''(25)=\alpha_9''(25)$'}
+      - {name: '\alpha_9''''(26)', target: {n: 26}, source: {i: 61}, order: 27, basis: true, suspends_to: '\alpha_9''''(27)'}
+      - {name: '[\iota_{26},\iota_{26}]\beta_1(51)', target: {n: 26}, source: {i: 61}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9''''(27)', target: {n: 27}, source: {i: 62}, order: 27, basis: true, suspends_to: '\alpha_9''''(28)', note: '$3\alpha_9''''(27)=\alpha_9''(27)$'}
+      - {name: '\alpha_9''''(28)', target: {n: 28}, source: {i: 63}, order: 27, basis: true, suspends_to: '\alpha_9''''(29)'}
+      - {name: '\alpha_9''''(29)', target: {n: 29}, source: {i: 64}, order: 27, basis: true, suspends_to: '\alpha_9''''(30)', note: '$3\alpha_9''''(29)=\alpha_9''(29)$'}
+      - {name: '\alpha_9''''(30)', target: {n: 30}, source: {i: 65}, order: 27, basis: true, suspends_to: '\alpha_9''''(31)'}
+      - {name: '\alpha_9''''(31)', target: {n: 31}, source: {i: 66}, order: 27, basis: true, suspends_to: '\alpha_9''''(32)', note: '$3\alpha_9''''(31)=\alpha_9''(31)$'}
+      - {name: '\alpha_9''''(32)', target: {n: 32}, source: {i: 67}, order: 27, basis: true, suspends_to: '\alpha_9''''(33)'}
+      - {name: '\alpha_9''''(33)', target: {n: 33}, source: {i: 68}, order: 27, basis: true, suspends_to: '\alpha_9''''(34)', note: '$3\alpha_9''''(33)=\alpha_9''(33)$'}
+      - {name: '\alpha_9''''(34)', target: {n: 34}, source: {i: 69}, order: 27, basis: true, suspends_to: '\alpha_9''''(35)'}
+      - {name: '\alpha_9''''(35)', target: {n: 35}, source: {i: 70}, order: 27, basis: true, suspends_to: '\alpha_9''''(36)', note: '$3\alpha_9''''(35)=\alpha_9''(35)$'}
+      - {name: '\alpha_9''''(36)', target: {n: 36}, source: {i: 71}, order: 27, basis: true, suspends_to: '\alpha_9''''(37)'}
+      - {name: '[\iota_{36},\iota_{36}]', target: {n: 36}, source: {i: 71}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_9''''(37)', target: {n: 37}, source: {i: 72}, order: 27, basis: true, note: '$3\alpha_9''''(37)=\alpha_9''(37)$'}
+      - {name: '[\iota_2,\iota_2]\alpha_9(3)', target: {n: 2}, source: {i: 38}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(Q^{2}(\beta_1^3))', target: {n: 3}, source: {i: 39}, order: 3, basis: true, suspends_to: 'EP(Q^{2}(\beta_1^3))'}
+      - {name: 'EP(Q^{2}(\beta_1^3))', target: {n: 4}, source: {i: 40}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1\beta_1^3(7)', target: {n: 4}, source: {i: 40}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(5)', target: {n: 5}, source: {i: 41}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(6)'}
+      - {name: '\beta_1\beta_2(6)', target: {n: 6}, source: {i: 42}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(7)'}
+      - {name: '[\iota_6,\iota_6]\alpha_8(11)', target: {n: 6}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(7)', target: {n: 7}, source: {i: 43}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(8)'}
+      - {name: '\beta_1\beta_2(8)', target: {n: 8}, source: {i: 44}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(9)'}
+      - {name: '[\iota_8,\iota_8]\alpha_1\beta_2(15)', target: {n: 8}, source: {i: 44}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(9)', target: {n: 9}, source: {i: 45}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(10)'}
+      - {name: '\omega_{36}(9)', target: {n: 9}, source: {i: 45}, order: 3, basis: true, suspends_to: '\omega_{36}(10)', note: 'our name; Toda gives only that its Hopf invariant is $\bar Q^{4}(\beta_1^2)$'}
+      - {name: '\beta_1\beta_2(10)', target: {n: 10}, source: {i: 46}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(11)'}
+      - {name: '\omega_{36}(10)', target: {n: 10}, source: {i: 46}, order: 3, basis: true, suspends_to: 'P(\bar Q^{6}(\alpha_1\beta_1))'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_7(19)', target: {n: 10}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(11)', target: {n: 11}, source: {i: 47}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(12)'}
+      - {name: 'P(\bar Q^{6}(\alpha_1\beta_1))', target: {n: 11}, source: {i: 47}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{6}(\alpha_1\beta_1))', note: 'double suspension of the generator on $S^9$'}
+      - {name: '\beta_1\beta_2(12)', target: {n: 12}, source: {i: 48}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(13)'}
+      - {name: 'EP(\bar Q^{6}(\alpha_1\beta_1))', target: {n: 12}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(13)', target: {n: 13}, source: {i: 49}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(14)'}
+      - {name: 'P(Q^{7}(\beta_1))', target: {n: 13}, source: {i: 49}, order: 3, basis: true, suspends_to: 'EP(Q^{7}(\beta_1))'}
+      - {name: '\beta_1\beta_2(14)', target: {n: 14}, source: {i: 50}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(15)'}
+      - {name: 'EP(Q^{7}(\beta_1))', target: {n: 14}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_6''(27)', target: {n: 14}, source: {i: 50}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_1\beta_1^2(27)', target: {n: 14}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(15)', target: {n: 15}, source: {i: 51}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(16)'}
+      - {name: '\beta_1\beta_2(16)', target: {n: 16}, source: {i: 52}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(17)'}
+      - {name: '\beta_1\beta_2(17)', target: {n: 17}, source: {i: 53}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(18)'}
+      - {name: '\beta_1\beta_2(18)', target: {n: 18}, source: {i: 54}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(19)'}
+      - {name: '[\iota_{18},\iota_{18}]\alpha_5(35)', target: {n: 18}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(19)', target: {n: 19}, source: {i: 55}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(20)'}
+      - {name: '\beta_1\beta_2(20)', target: {n: 20}, source: {i: 56}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(21)'}
+      - {name: '\beta_1\beta_2(21)', target: {n: 21}, source: {i: 57}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(22)'}
+      - {name: '\beta_1\beta_2(22)', target: {n: 22}, source: {i: 58}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(23)'}
+      - {name: '[\iota_{22},\iota_{22}]\alpha_4(43)', target: {n: 22}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(23)', target: {n: 23}, source: {i: 59}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(24)'}
+      - {name: '\beta_1\beta_2(24)', target: {n: 24}, source: {i: 60}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(25)'}
+      - {name: '[\iota_{24},\iota_{24}]\alpha_1(47)\beta_1(50)', target: {n: 24}, source: {i: 60}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(25)', target: {n: 25}, source: {i: 61}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(26)'}
+      - {name: '\beta_1\beta_2(26)', target: {n: 26}, source: {i: 62}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(27)'}
+      - {name: '[\iota_{26},\iota_{26}]\alpha_3''(51)', target: {n: 26}, source: {i: 62}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(27)', target: {n: 27}, source: {i: 63}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(28)'}
+      - {name: '\beta_1\beta_2(28)', target: {n: 28}, source: {i: 64}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(29)'}
+      - {name: '\beta_1\beta_2(29)', target: {n: 29}, source: {i: 65}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(30)'}
+      - {name: '\beta_1\beta_2(30)', target: {n: 30}, source: {i: 66}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(31)'}
+      - {name: '[\iota_{30},\iota_{30}]\alpha_2(59)', target: {n: 30}, source: {i: 66}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(31)', target: {n: 31}, source: {i: 67}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(32)'}
+      - {name: '\beta_1\beta_2(32)', target: {n: 32}, source: {i: 68}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(33)'}
+      - {name: '\beta_1\beta_2(33)', target: {n: 33}, source: {i: 69}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(34)'}
+      - {name: '\beta_1\beta_2(34)', target: {n: 34}, source: {i: 70}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(35)'}
+      - {name: '[\iota_{34},\iota_{34}]\alpha_1(67)', target: {n: 34}, source: {i: 70}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1\beta_2(35)', target: {n: 35}, source: {i: 71}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(36)'}
+      - {name: '\beta_1\beta_2(36)', target: {n: 36}, source: {i: 72}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(37)'}
+      - {name: '\beta_1\beta_2(37)', target: {n: 37}, source: {i: 73}, order: 3, basis: true, suspends_to: '\beta_1\beta_2(38)'}
+      - {name: '\beta_1\beta_2(38)', target: {n: 38}, source: {i: 74}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]P(Q^{2}(\beta_1^3))', target: {n: 2}, source: {i: 39}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{2}(\beta_1^3))', target: {n: 3}, source: {i: 40}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{2}(\beta_1^3))'}
+      - {name: 'EP(\bar Q^{2}(\beta_1^3))', target: {n: 4}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha^{*''''}_9(7)', target: {n: 4}, source: {i: 41}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]P(Q^{4}(\beta_1^2))', target: {n: 4}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{3}(\beta_2))', target: {n: 5}, source: {i: 42}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{3}(\beta_2))'}
+      - {name: 'EP(\bar Q^{3}(\beta_2))', target: {n: 6}, source: {i: 43}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(7)', target: {n: 7}, source: {i: 44}, order: 3, basis: true, suspends_to: '\varepsilon''(8)', note: 'in the Toda bracket $\{\alpha_1,\alpha_1,\beta_1^3\}$ stably'}
+      - {name: '\varepsilon''(8)', target: {n: 8}, source: {i: 45}, order: 3, basis: true, suspends_to: '\varepsilon''(9)'}
+      - {name: '[\iota_8,\iota_8]\alpha^{*}_8(15)', target: {n: 8}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\beta_1^3(15)', target: {n: 8}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(9)', target: {n: 9}, source: {i: 46}, order: 3, basis: true, suspends_to: '\varepsilon''(10)'}
+      - {name: '\varepsilon''(10)', target: {n: 10}, source: {i: 47}, order: 3, basis: true, suspends_to: '\varepsilon''(11)'}
+      - {name: '\varepsilon''(11)', target: {n: 11}, source: {i: 48}, order: 3, basis: true, suspends_to: '\varepsilon''(12)'}
+      - {name: '\varepsilon''(12)', target: {n: 12}, source: {i: 49}, order: 3, basis: true, suspends_to: '\varepsilon''(13)'}
+      - {name: '[\iota_{12},\iota_{12}]\beta_2(23)', target: {n: 12}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(13)', target: {n: 13}, source: {i: 50}, order: 3, basis: true, suspends_to: '\varepsilon''(14)'}
+      - {name: '\varepsilon''(14)', target: {n: 14}, source: {i: 51}, order: 3, basis: true, suspends_to: '\varepsilon''(15)'}
+      - {name: '\varepsilon''(15)', target: {n: 15}, source: {i: 52}, order: 3, basis: true, suspends_to: '\varepsilon''(16)'}
+      - {name: '\varepsilon''(16)', target: {n: 16}, source: {i: 53}, order: 3, basis: true, suspends_to: '\varepsilon''(17)'}
+      - {name: '\varepsilon''(17)', target: {n: 17}, source: {i: 54}, order: 3, basis: true, suspends_to: '\varepsilon''(18)'}
+      - {name: '\varepsilon''(18)', target: {n: 18}, source: {i: 55}, order: 3, basis: true, suspends_to: '\varepsilon''(19)'}
+      - {name: '[\iota_{18},\iota_{18}]\beta_1^2(35)', target: {n: 18}, source: {i: 55}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(19)', target: {n: 19}, source: {i: 56}, order: 3, basis: true, suspends_to: '\varepsilon''(20)'}
+      - {name: '\varepsilon''(20)', target: {n: 20}, source: {i: 57}, order: 3, basis: true, suspends_to: '\varepsilon''(21)'}
+      - {name: '\varepsilon''(21)', target: {n: 21}, source: {i: 58}, order: 3, basis: true, suspends_to: '\varepsilon''(22)'}
+      - {name: '\varepsilon''(22)', target: {n: 22}, source: {i: 59}, order: 3, basis: true, suspends_to: '\varepsilon''(23)'}
+      - {name: '\varepsilon''(23)', target: {n: 23}, source: {i: 60}, order: 3, basis: true, suspends_to: '\varepsilon''(24)'}
+      - {name: '\varepsilon''(24)', target: {n: 24}, source: {i: 61}, order: 3, basis: true, suspends_to: '\varepsilon''(25)'}
+      - {name: '\varepsilon''(25)', target: {n: 25}, source: {i: 62}, order: 3, basis: true, suspends_to: '\varepsilon''(26)'}
+      - {name: '\varepsilon''(26)', target: {n: 26}, source: {i: 63}, order: 3, basis: true, suspends_to: '\varepsilon''(27)'}
+      - {name: '\varepsilon''(27)', target: {n: 27}, source: {i: 64}, order: 3, basis: true, suspends_to: '\varepsilon''(28)'}
+      - {name: '\varepsilon''(28)', target: {n: 28}, source: {i: 65}, order: 3, basis: true, suspends_to: '\varepsilon''(29)'}
+      - {name: '[\iota_{28},\iota_{28}]\beta_1(55)', target: {n: 28}, source: {i: 65}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(29)', target: {n: 29}, source: {i: 66}, order: 3, basis: true, suspends_to: '\varepsilon''(30)'}
+      - {name: '\varepsilon''(30)', target: {n: 30}, source: {i: 67}, order: 3, basis: true, suspends_to: '\varepsilon''(31)'}
+      - {name: '\varepsilon''(31)', target: {n: 31}, source: {i: 68}, order: 3, basis: true, suspends_to: '\varepsilon''(32)'}
+      - {name: '\varepsilon''(32)', target: {n: 32}, source: {i: 69}, order: 3, basis: true, suspends_to: '\varepsilon''(33)'}
+      - {name: '\varepsilon''(33)', target: {n: 33}, source: {i: 70}, order: 3, basis: true, suspends_to: '\varepsilon''(34)'}
+      - {name: '\varepsilon''(34)', target: {n: 34}, source: {i: 71}, order: 3, basis: true, suspends_to: '\varepsilon''(35)'}
+      - {name: '\varepsilon''(35)', target: {n: 35}, source: {i: 72}, order: 3, basis: true, suspends_to: '\varepsilon''(36)'}
+      - {name: '\varepsilon''(36)', target: {n: 36}, source: {i: 73}, order: 3, basis: true, suspends_to: '\varepsilon''(37)'}
+      - {name: '\varepsilon''(37)', target: {n: 37}, source: {i: 74}, order: 3, basis: true, suspends_to: '\varepsilon''(38)'}
+      - {name: '\varepsilon''(38)', target: {n: 38}, source: {i: 75}, order: 3, basis: true, suspends_to: '\varepsilon''(39)'}
+      - {name: '[\iota_{38},\iota_{38}]', target: {n: 38}, source: {i: 75}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon''(39)', target: {n: 39}, source: {i: 76}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]P(\bar Q^{2}(\beta_1^3))', target: {n: 2}, source: {i: 40}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(3)', target: {n: 3}, source: {i: 41}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(4)'}
+      - {name: '\alpha^{*}_{10}(4)', target: {n: 4}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_9''''(7)', target: {n: 4}, source: {i: 42}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(5)', target: {n: 5}, source: {i: 43}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(6)'}
+      - {name: '\alpha^{*}_{10}(6)', target: {n: 6}, source: {i: 44}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1\beta_1^3(11)', target: {n: 6}, source: {i: 44}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]P(\bar Q^{6}(\beta_1))', target: {n: 6}, source: {i: 44}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(7)', target: {n: 7}, source: {i: 45}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(8)'}
+      - {name: '\alpha^{*}_{10}(8)', target: {n: 8}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_8(15)', target: {n: 8}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(9)', target: {n: 9}, source: {i: 47}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(10)'}
+      - {name: 'P(Q^{5}(\beta_1^2))', target: {n: 9}, source: {i: 47}, order: 3, basis: true, suspends_to: 'EP(Q^{5}(\beta_1^2))'}
+      - {name: '\alpha^{*}_{10}(10)', target: {n: 10}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'EP(Q^{5}(\beta_1^2))', target: {n: 10}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_1\beta_2(19)', target: {n: 10}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(11)', target: {n: 11}, source: {i: 49}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(12)'}
+      - {name: '\alpha^{*}_{10}(12)', target: {n: 12}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_7(23)', target: {n: 12}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(13)', target: {n: 13}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(14)'}
+      - {name: '\alpha^{*}_{10}(14)', target: {n: 14}, source: {i: 52}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(15)', target: {n: 15}, source: {i: 53}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(16)'}
+      - {name: '\varepsilon_1(15)', target: {n: 15}, source: {i: 53}, order: 3, basis: true, suspends_to: '\varepsilon_1(16)', note: 'in the Toda bracket $\{\alpha_1,3,\beta_1^3,\alpha_1\}$ stably'}
+      - {name: '\alpha^{*}_{10}(16)', target: {n: 16}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(16)', target: {n: 16}, source: {i: 54}, order: 3, basis: true, suspends_to: '\varepsilon_1(17)'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_6''(31)', target: {n: 16}, source: {i: 54}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_1\beta_1^2(31)', target: {n: 16}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{10}(17)', target: {n: 17}, source: {i: 55}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(18)'}
+      - {name: '\varepsilon_1(17)', target: {n: 17}, source: {i: 55}, order: 3, basis: true, suspends_to: '\varepsilon_1(18)'}
+      - {name: '\alpha^{*}_{10}(18)', target: {n: 18}, source: {i: 56}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(18)', target: {n: 18}, source: {i: 56}, order: 3, basis: true, suspends_to: '\varepsilon_1(19)'}
+      - {name: '\alpha^{*}_{10}(19)', target: {n: 19}, source: {i: 57}, order: 3, basis: true, suspends_to: '\alpha^{*}_{10}(20)'}
+      - {name: '\varepsilon_1(19)', target: {n: 19}, source: {i: 57}, order: 3, basis: true, suspends_to: '\varepsilon_1(20)'}
+      - {name: '\alpha^{*}_{10}(20)', target: {n: 20}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(20)', target: {n: 20}, source: {i: 58}, order: 3, basis: true, suspends_to: '\varepsilon_1(21)'}
+      - {name: '[\iota_{20},\iota_{20}]\alpha_5(39)', target: {n: 20}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(21)', target: {n: 21}, source: {i: 59}, order: 3, basis: true, suspends_to: '\varepsilon_1(22)'}
+      - {name: '\varepsilon_1(22)', target: {n: 22}, source: {i: 60}, order: 3, basis: true, suspends_to: '\varepsilon_1(23)'}
+      - {name: '\varepsilon_1(23)', target: {n: 23}, source: {i: 61}, order: 3, basis: true, suspends_to: '\varepsilon_1(24)'}
+      - {name: '\varepsilon_1(24)', target: {n: 24}, source: {i: 62}, order: 3, basis: true, suspends_to: '\varepsilon_1(25)'}
+      - {name: '[\iota_{24},\iota_{24}]\alpha_4(47)', target: {n: 24}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(25)', target: {n: 25}, source: {i: 63}, order: 3, basis: true, suspends_to: '\varepsilon_1(26)'}
+      - {name: '\varepsilon_1(26)', target: {n: 26}, source: {i: 64}, order: 3, basis: true, suspends_to: '\varepsilon_1(27)'}
+      - {name: '[\iota_{26},\iota_{26}]\alpha_1(51)\beta_1(54)', target: {n: 26}, source: {i: 64}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(27)', target: {n: 27}, source: {i: 65}, order: 3, basis: true, suspends_to: '\varepsilon_1(28)'}
+      - {name: '\varepsilon_1(28)', target: {n: 28}, source: {i: 66}, order: 3, basis: true, suspends_to: '\varepsilon_1(29)'}
+      - {name: '[\iota_{28},\iota_{28}]\alpha_3''(55)', target: {n: 28}, source: {i: 66}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(29)', target: {n: 29}, source: {i: 67}, order: 3, basis: true, suspends_to: '\varepsilon_1(30)'}
+      - {name: '\varepsilon_1(30)', target: {n: 30}, source: {i: 68}, order: 3, basis: true, suspends_to: '\varepsilon_1(31)'}
+      - {name: '\varepsilon_1(31)', target: {n: 31}, source: {i: 69}, order: 3, basis: true, suspends_to: '\varepsilon_1(32)'}
+      - {name: '\varepsilon_1(32)', target: {n: 32}, source: {i: 70}, order: 3, basis: true, suspends_to: '\varepsilon_1(33)'}
+      - {name: '[\iota_{32},\iota_{32}]\alpha_2(63)', target: {n: 32}, source: {i: 70}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(33)', target: {n: 33}, source: {i: 71}, order: 3, basis: true, suspends_to: '\varepsilon_1(34)'}
+      - {name: '\varepsilon_1(34)', target: {n: 34}, source: {i: 72}, order: 3, basis: true, suspends_to: '\varepsilon_1(35)'}
+      - {name: '\varepsilon_1(35)', target: {n: 35}, source: {i: 73}, order: 3, basis: true, suspends_to: '\varepsilon_1(36)'}
+      - {name: '\varepsilon_1(36)', target: {n: 36}, source: {i: 74}, order: 3, basis: true, suspends_to: '\varepsilon_1(37)'}
+      - {name: '[\iota_{36},\iota_{36}]\alpha_1(71)', target: {n: 36}, source: {i: 74}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_1(37)', target: {n: 37}, source: {i: 75}, order: 3, basis: true, suspends_to: '\varepsilon_1(38)'}
+      - {name: '\varepsilon_1(38)', target: {n: 38}, source: {i: 76}, order: 3, basis: true, suspends_to: '\varepsilon_1(39)'}
+      - {name: '\varepsilon_1(39)', target: {n: 39}, source: {i: 77}, order: 3, basis: true, suspends_to: '\varepsilon_1(40)'}
+      - {name: '\varepsilon_1(40)', target: {n: 40}, source: {i: 78}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha^{*}_{10}(3)', target: {n: 2}, source: {i: 41}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(3)', target: {n: 3}, source: {i: 42}, order: 3, basis: true, suspends_to: '\alpha_{10}(4)'}
+      - {name: '\alpha_1\beta_1\beta_2(3)', target: {n: 3}, source: {i: 42}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(4)'}
+      - {name: '\alpha_{10}(4)', target: {n: 4}, source: {i: 43}, order: 3, basis: true, suspends_to: '\alpha_{10}(5)'}
+      - {name: '\alpha_1\beta_1\beta_2(4)', target: {n: 4}, source: {i: 43}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(5)'}
+      - {name: '[\iota_4,\iota_4]\beta_1\beta_2(7)', target: {n: 4}, source: {i: 43}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(5)', target: {n: 5}, source: {i: 44}, order: 3, basis: true, suspends_to: '\alpha_{10}(6)'}
+      - {name: '\alpha_1\beta_1\beta_2(5)', target: {n: 5}, source: {i: 44}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(6)'}
+      - {name: '\alpha_{10}(6)', target: {n: 6}, source: {i: 45}, order: 3, basis: true, suspends_to: '\alpha_{10}(7)'}
+      - {name: '\alpha_1\beta_1\beta_2(6)', target: {n: 6}, source: {i: 45}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(7)'}
+      - {name: '[\iota_6,\iota_6]\alpha^{*''''}_9(11)', target: {n: 6}, source: {i: 45}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(7)', target: {n: 7}, source: {i: 46}, order: 3, basis: true, suspends_to: '\alpha_{10}(8)'}
+      - {name: '\alpha_1\beta_1\beta_2(7)', target: {n: 7}, source: {i: 46}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(8)'}
+      - {name: '\alpha_{10}(8)', target: {n: 8}, source: {i: 47}, order: 3, basis: true, suspends_to: '\alpha_{10}(9)'}
+      - {name: '\alpha_1\beta_1\beta_2(8)', target: {n: 8}, source: {i: 47}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(9)'}
+      - {name: '\alpha_{10}(9)', target: {n: 9}, source: {i: 48}, order: 3, basis: true, suspends_to: '\alpha_{10}(10)'}
+      - {name: '\alpha_1\beta_1\beta_2(9)', target: {n: 9}, source: {i: 48}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(10)'}
+      - {name: 'P(\bar Q^{5}(\beta_1^2))', target: {n: 9}, source: {i: 48}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{5}(\beta_1^2))'}
+      - {name: '\alpha_{10}(10)', target: {n: 10}, source: {i: 49}, order: 3, basis: true, suspends_to: '\alpha_{10}(11)'}
+      - {name: '\alpha_1\beta_1\beta_2(10)', target: {n: 10}, source: {i: 49}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(11)'}
+      - {name: 'EP(\bar Q^{5}(\beta_1^2))', target: {n: 10}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\beta_1^3(19)', target: {n: 10}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(11)', target: {n: 11}, source: {i: 50}, order: 3, basis: true, suspends_to: '\alpha_{10}(12)'}
+      - {name: '\alpha_1\beta_1\beta_2(11)', target: {n: 11}, source: {i: 50}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(12)'}
+      - {name: '\alpha_{10}(12)', target: {n: 12}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha_{10}(13)'}
+      - {name: '\alpha_1\beta_1\beta_2(12)', target: {n: 12}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(13)'}
+      - {name: '\alpha_{10}(13)', target: {n: 13}, source: {i: 52}, order: 3, basis: true, suspends_to: '\alpha_{10}(14)'}
+      - {name: '\alpha_1\beta_1\beta_2(13)', target: {n: 13}, source: {i: 52}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(14)'}
+      - {name: '\alpha_{10}(14)', target: {n: 14}, source: {i: 53}, order: 3, basis: true, suspends_to: '\alpha_{10}(15)'}
+      - {name: '\alpha_1\beta_1\beta_2(14)', target: {n: 14}, source: {i: 53}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(15)'}
+      - {name: '[\iota_{14},\iota_{14}]\beta_2(27)', target: {n: 14}, source: {i: 53}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(15)', target: {n: 15}, source: {i: 54}, order: 3, basis: true, suspends_to: '\alpha_{10}(16)'}
+      - {name: '\alpha_1\beta_1\beta_2(15)', target: {n: 15}, source: {i: 54}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(16)'}
+      - {name: '\alpha_{10}(16)', target: {n: 16}, source: {i: 55}, order: 3, basis: true, suspends_to: '\alpha_{10}(17)'}
+      - {name: '\alpha_1\beta_1\beta_2(16)', target: {n: 16}, source: {i: 55}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(17)'}
+      - {name: '\alpha_{10}(17)', target: {n: 17}, source: {i: 56}, order: 3, basis: true, suspends_to: '\alpha_{10}(18)'}
+      - {name: '\alpha_1\beta_1\beta_2(17)', target: {n: 17}, source: {i: 56}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(18)'}
+      - {name: '\alpha_{10}(18)', target: {n: 18}, source: {i: 57}, order: 3, basis: true, suspends_to: '\alpha_{10}(19)'}
+      - {name: '\alpha_1\beta_1\beta_2(18)', target: {n: 18}, source: {i: 57}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(19)'}
+      - {name: '\alpha_{10}(19)', target: {n: 19}, source: {i: 58}, order: 3, basis: true, suspends_to: '\alpha_{10}(20)'}
+      - {name: '\alpha_1\beta_1\beta_2(19)', target: {n: 19}, source: {i: 58}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(20)'}
+      - {name: '\alpha_{10}(20)', target: {n: 20}, source: {i: 59}, order: 3, basis: true, suspends_to: '\alpha_{10}(21)'}
+      - {name: '\alpha_1\beta_1\beta_2(20)', target: {n: 20}, source: {i: 59}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(21)'}
+      - {name: '[\iota_{20},\iota_{20}]\beta_1^2(39)', target: {n: 20}, source: {i: 59}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(21)', target: {n: 21}, source: {i: 60}, order: 3, basis: true, suspends_to: '\alpha_{10}(22)'}
+      - {name: '\alpha_1\beta_1\beta_2(21)', target: {n: 21}, source: {i: 60}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(22)'}
+      - {name: '\alpha_{10}(22)', target: {n: 22}, source: {i: 61}, order: 3, basis: true, suspends_to: '\alpha_{10}(23)'}
+      - {name: '\alpha_1\beta_1\beta_2(22)', target: {n: 22}, source: {i: 61}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(23)'}
+      - {name: '\alpha_{10}(23)', target: {n: 23}, source: {i: 62}, order: 3, basis: true, suspends_to: '\alpha_{10}(24)'}
+      - {name: '\alpha_1\beta_1\beta_2(23)', target: {n: 23}, source: {i: 62}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(24)'}
+      - {name: '\alpha_{10}(24)', target: {n: 24}, source: {i: 63}, order: 3, basis: true, suspends_to: '\alpha_{10}(25)'}
+      - {name: '\alpha_1\beta_1\beta_2(24)', target: {n: 24}, source: {i: 63}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(25)'}
+      - {name: '\alpha_{10}(25)', target: {n: 25}, source: {i: 64}, order: 3, basis: true, suspends_to: '\alpha_{10}(26)'}
+      - {name: '\alpha_1\beta_1\beta_2(25)', target: {n: 25}, source: {i: 64}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(26)'}
+      - {name: '\alpha_{10}(26)', target: {n: 26}, source: {i: 65}, order: 3, basis: true, suspends_to: '\alpha_{10}(27)'}
+      - {name: '\alpha_1\beta_1\beta_2(26)', target: {n: 26}, source: {i: 65}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(27)'}
+      - {name: '\alpha_{10}(27)', target: {n: 27}, source: {i: 66}, order: 3, basis: true, suspends_to: '\alpha_{10}(28)'}
+      - {name: '\alpha_1\beta_1\beta_2(27)', target: {n: 27}, source: {i: 66}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(28)'}
+      - {name: '\alpha_{10}(28)', target: {n: 28}, source: {i: 67}, order: 3, basis: true, suspends_to: '\alpha_{10}(29)'}
+      - {name: '\alpha_1\beta_1\beta_2(28)', target: {n: 28}, source: {i: 67}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(29)'}
+      - {name: '\alpha_{10}(29)', target: {n: 29}, source: {i: 68}, order: 3, basis: true, suspends_to: '\alpha_{10}(30)'}
+      - {name: '\alpha_1\beta_1\beta_2(29)', target: {n: 29}, source: {i: 68}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(30)'}
+      - {name: '\alpha_{10}(30)', target: {n: 30}, source: {i: 69}, order: 3, basis: true, suspends_to: '\alpha_{10}(31)'}
+      - {name: '\alpha_1\beta_1\beta_2(30)', target: {n: 30}, source: {i: 69}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(31)'}
+      - {name: '[\iota_{30},\iota_{30}]\beta_1(59)', target: {n: 30}, source: {i: 69}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(31)', target: {n: 31}, source: {i: 70}, order: 3, basis: true, suspends_to: '\alpha_{10}(32)'}
+      - {name: '\alpha_1\beta_1\beta_2(31)', target: {n: 31}, source: {i: 70}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(32)'}
+      - {name: '\alpha_{10}(32)', target: {n: 32}, source: {i: 71}, order: 3, basis: true, suspends_to: '\alpha_{10}(33)'}
+      - {name: '\alpha_1\beta_1\beta_2(32)', target: {n: 32}, source: {i: 71}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(33)'}
+      - {name: '\alpha_{10}(33)', target: {n: 33}, source: {i: 72}, order: 3, basis: true, suspends_to: '\alpha_{10}(34)'}
+      - {name: '\alpha_1\beta_1\beta_2(33)', target: {n: 33}, source: {i: 72}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(34)'}
+      - {name: '\alpha_{10}(34)', target: {n: 34}, source: {i: 73}, order: 3, basis: true, suspends_to: '\alpha_{10}(35)'}
+      - {name: '\alpha_1\beta_1\beta_2(34)', target: {n: 34}, source: {i: 73}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(35)'}
+      - {name: '\alpha_{10}(35)', target: {n: 35}, source: {i: 74}, order: 3, basis: true, suspends_to: '\alpha_{10}(36)'}
+      - {name: '\alpha_1\beta_1\beta_2(35)', target: {n: 35}, source: {i: 74}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(36)'}
+      - {name: '\alpha_{10}(36)', target: {n: 36}, source: {i: 75}, order: 3, basis: true, suspends_to: '\alpha_{10}(37)'}
+      - {name: '\alpha_1\beta_1\beta_2(36)', target: {n: 36}, source: {i: 75}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(37)'}
+      - {name: '\alpha_{10}(37)', target: {n: 37}, source: {i: 76}, order: 3, basis: true, suspends_to: '\alpha_{10}(38)'}
+      - {name: '\alpha_1\beta_1\beta_2(37)', target: {n: 37}, source: {i: 76}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(38)'}
+      - {name: '\alpha_{10}(38)', target: {n: 38}, source: {i: 77}, order: 3, basis: true, suspends_to: '\alpha_{10}(39)'}
+      - {name: '\alpha_1\beta_1\beta_2(38)', target: {n: 38}, source: {i: 77}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(39)'}
+      - {name: '\alpha_{10}(39)', target: {n: 39}, source: {i: 78}, order: 3, basis: true, suspends_to: '\alpha_{10}(40)'}
+      - {name: '\alpha_1\beta_1\beta_2(39)', target: {n: 39}, source: {i: 78}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(40)'}
+      - {name: '\alpha_{10}(40)', target: {n: 40}, source: {i: 79}, order: 3, basis: true, suspends_to: '\alpha_{10}(41)'}
+      - {name: '\alpha_1\beta_1\beta_2(40)', target: {n: 40}, source: {i: 79}, order: 3, basis: true, suspends_to: '\alpha_1\beta_1\beta_2(41)'}
+      - {name: '[\iota_{40},\iota_{40}]', target: {n: 40}, source: {i: 79}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{10}(41)', target: {n: 41}, source: {i: 80}, order: 3, basis: true}
+      - {name: '\alpha_1\beta_1\beta_2(41)', target: {n: 41}, source: {i: 80}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_{10}(3)', target: {n: 2}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]\alpha_1\beta_1\beta_2(3)', target: {n: 2}, source: {i: 42}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(3)', target: {n: 3}, source: {i: 43}, order: 3, basis: true, suspends_to: '\beta_1^4(4)'}
+      - {name: '\beta_1^4(4)', target: {n: 4}, source: {i: 44}, order: 3, basis: true, suspends_to: '\beta_1^4(5)'}
+      - {name: '[\iota_4,\iota_4]\varepsilon''(7)', target: {n: 4}, source: {i: 44}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(5)', target: {n: 5}, source: {i: 45}, order: 3, basis: true, suspends_to: '\beta_1^4(6)'}
+      - {name: 'P(\bar Q^{3}(\alpha_1\beta_2))', target: {n: 5}, source: {i: 45}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{3}(\alpha_1\beta_2))'}
+      - {name: '\beta_1^4(6)', target: {n: 6}, source: {i: 46}, order: 3, basis: true, suspends_to: '\beta_1^4(7)'}
+      - {name: 'EP(\bar Q^{3}(\alpha_1\beta_2))', target: {n: 6}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_9''''(11)', target: {n: 6}, source: {i: 46}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(7)', target: {n: 7}, source: {i: 47}, order: 3, basis: true, suspends_to: '\beta_1^4(8)'}
+      - {name: 'P(Q^{4}(\beta_2))', target: {n: 7}, source: {i: 47}, order: 3, basis: true, suspends_to: 'EP(Q^{4}(\beta_2))'}
+      - {name: '\beta_1^4(8)', target: {n: 8}, source: {i: 48}, order: 3, basis: true, suspends_to: '\beta_1^4(9)'}
+      - {name: 'EP(Q^{4}(\beta_2))', target: {n: 8}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]P(Q^{8}(\alpha_1))', target: {n: 8}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(9)', target: {n: 9}, source: {i: 49}, order: 3, basis: true, suspends_to: '\beta_1^4(10)'}
+      - {name: '\beta_1^4(10)', target: {n: 10}, source: {i: 50}, order: 3, basis: true, suspends_to: '\beta_1^4(11)'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_8(19)', target: {n: 10}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(11)', target: {n: 11}, source: {i: 51}, order: 3, basis: true, suspends_to: '\beta_1^4(12)'}
+      - {name: '\beta_1^4(12)', target: {n: 12}, source: {i: 52}, order: 3, basis: true, suspends_to: '\beta_1^4(13)'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_1\beta_2(23)', target: {n: 12}, source: {i: 52}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(13)', target: {n: 13}, source: {i: 53}, order: 3, basis: true, suspends_to: '\beta_1^4(14)'}
+      - {name: '\beta_1^4(14)', target: {n: 14}, source: {i: 54}, order: 3, basis: true, suspends_to: '\beta_1^4(15)'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_7(27)', target: {n: 14}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(15)', target: {n: 15}, source: {i: 55}, order: 3, basis: true, suspends_to: '\beta_1^4(16)'}
+      - {name: 'P(Q^{8}(\beta_1))', target: {n: 15}, source: {i: 55}, order: 3, basis: true, suspends_to: 'EP(Q^{8}(\beta_1))'}
+      - {name: '\beta_1^4(16)', target: {n: 16}, source: {i: 56}, order: 3, basis: true, suspends_to: '\beta_1^4(17)'}
+      - {name: 'EP(Q^{8}(\beta_1))', target: {n: 16}, source: {i: 56}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(17)', target: {n: 17}, source: {i: 57}, order: 3, basis: true, suspends_to: '\beta_1^4(18)'}
+      - {name: '\beta_1^4(18)', target: {n: 18}, source: {i: 58}, order: 3, basis: true, suspends_to: '\beta_1^4(19)'}
+      - {name: '[\iota_{18},\iota_{18}]\alpha_6''(35)', target: {n: 18}, source: {i: 58}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{18},\iota_{18}]\alpha_1\beta_1^2(35)', target: {n: 18}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(19)', target: {n: 19}, source: {i: 59}, order: 3, basis: true, suspends_to: '\beta_1^4(20)'}
+      - {name: '\beta_1^4(20)', target: {n: 20}, source: {i: 60}, order: 3, basis: true, suspends_to: '\beta_1^4(21)'}
+      - {name: '\beta_1^4(21)', target: {n: 21}, source: {i: 61}, order: 3, basis: true, suspends_to: '\beta_1^4(22)'}
+      - {name: '\beta_1^4(22)', target: {n: 22}, source: {i: 62}, order: 3, basis: true, suspends_to: '\beta_1^4(23)'}
+      - {name: '[\iota_{22},\iota_{22}]\alpha_5(43)', target: {n: 22}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(23)', target: {n: 23}, source: {i: 63}, order: 3, basis: true, suspends_to: '\beta_1^4(24)'}
+      - {name: '\beta_1^4(24)', target: {n: 24}, source: {i: 64}, order: 3, basis: true, suspends_to: '\beta_1^4(25)'}
+      - {name: '\beta_1^4(25)', target: {n: 25}, source: {i: 65}, order: 3, basis: true, suspends_to: '\beta_1^4(26)'}
+      - {name: '\beta_1^4(26)', target: {n: 26}, source: {i: 66}, order: 3, basis: true, suspends_to: '\beta_1^4(27)'}
+      - {name: '[\iota_{26},\iota_{26}]\alpha_4(51)', target: {n: 26}, source: {i: 66}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(27)', target: {n: 27}, source: {i: 67}, order: 3, basis: true, suspends_to: '\beta_1^4(28)'}
+      - {name: '\beta_1^4(28)', target: {n: 28}, source: {i: 68}, order: 3, basis: true, suspends_to: '\beta_1^4(29)'}
+      - {name: '[\iota_{28},\iota_{28}]\alpha_1(55)\beta_1(58)', target: {n: 28}, source: {i: 68}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(29)', target: {n: 29}, source: {i: 69}, order: 3, basis: true, suspends_to: '\beta_1^4(30)'}
+      - {name: '\beta_1^4(30)', target: {n: 30}, source: {i: 70}, order: 3, basis: true, suspends_to: '\beta_1^4(31)'}
+      - {name: '[\iota_{30},\iota_{30}]\alpha_3''(59)', target: {n: 30}, source: {i: 70}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(31)', target: {n: 31}, source: {i: 71}, order: 3, basis: true, suspends_to: '\beta_1^4(32)'}
+      - {name: '\beta_1^4(32)', target: {n: 32}, source: {i: 72}, order: 3, basis: true, suspends_to: '\beta_1^4(33)'}
+      - {name: '\beta_1^4(33)', target: {n: 33}, source: {i: 73}, order: 3, basis: true, suspends_to: '\beta_1^4(34)'}
+      - {name: '\beta_1^4(34)', target: {n: 34}, source: {i: 74}, order: 3, basis: true, suspends_to: '\beta_1^4(35)'}
+      - {name: '[\iota_{34},\iota_{34}]\alpha_2(67)', target: {n: 34}, source: {i: 74}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(35)', target: {n: 35}, source: {i: 75}, order: 3, basis: true, suspends_to: '\beta_1^4(36)'}
+      - {name: '\beta_1^4(36)', target: {n: 36}, source: {i: 76}, order: 3, basis: true, suspends_to: '\beta_1^4(37)'}
+      - {name: '\beta_1^4(37)', target: {n: 37}, source: {i: 77}, order: 3, basis: true, suspends_to: '\beta_1^4(38)'}
+      - {name: '\beta_1^4(38)', target: {n: 38}, source: {i: 78}, order: 3, basis: true, suspends_to: '\beta_1^4(39)'}
+      - {name: '[\iota_{38},\iota_{38}]\alpha_1(75)', target: {n: 38}, source: {i: 78}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\beta_1^4(39)', target: {n: 39}, source: {i: 79}, order: 3, basis: true, suspends_to: '\beta_1^4(40)'}
+      - {name: '\beta_1^4(40)', target: {n: 40}, source: {i: 80}, order: 3, basis: true, suspends_to: '\beta_1^4(41)'}
+      - {name: '\beta_1^4(41)', target: {n: 41}, source: {i: 81}, order: 3, basis: true, suspends_to: '\beta_1^4(42)'}
+      - {name: '\beta_1^4(42)', target: {n: 42}, source: {i: 82}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\beta_1^4(3)', target: {n: 2}, source: {i: 43}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha^{*}_{10}(7)', target: {n: 4}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{3}(\beta_1^3))', target: {n: 5}, source: {i: 46}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{3}(\beta_1^3))'}
+      - {name: 'EP(\bar Q^{3}(\beta_1^3))', target: {n: 6}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\beta_1\beta_2(11)', target: {n: 6}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]P(\bar Q^{6}(\alpha_1\beta_1))', target: {n: 6}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{4}(\beta_2))', target: {n: 7}, source: {i: 48}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{4}(\beta_2))'}
+      - {name: 'EP(\bar Q^{4}(\beta_2))', target: {n: 8}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha^{*''}_9(15)', target: {n: 8}, source: {i: 49}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{12},\iota_{12}]\beta_1^3(23)', target: {n: 12}, source: {i: 53}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{8}(\beta_1))', target: {n: 15}, source: {i: 56}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{8}(\beta_1))'}
+      - {name: 'EP(\bar Q^{8}(\beta_1))', target: {n: 16}, source: {i: 57}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{16},\iota_{16}]\beta_2(31)', target: {n: 16}, source: {i: 57}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{22},\iota_{22}]\beta_1^2(43)', target: {n: 22}, source: {i: 63}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{32},\iota_{32}]\beta_1(63)', target: {n: 32}, source: {i: 73}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{42},\iota_{42}]', target: {n: 42}, source: {i: 83}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(3)', target: {n: 3}, source: {i: 45}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(4)'}
+      - {name: 'P(Q^{2}(\beta_1\beta_2))', target: {n: 3}, source: {i: 45}, order: 3, basis: true, suspends_to: 'EP(Q^{2}(\beta_1\beta_2))'}
+      - {name: '\alpha^{*}_{11}(4)', target: {n: 4}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'EP(Q^{2}(\beta_1\beta_2))', target: {n: 4}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_{10}(7)', target: {n: 4}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha_1\beta_1\beta_2(7)', target: {n: 4}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(5)', target: {n: 5}, source: {i: 47}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(6)'}
+      - {name: '\alpha^{*}_{11}(6)', target: {n: 6}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\varepsilon''(11)', target: {n: 6}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(7)', target: {n: 7}, source: {i: 49}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(8)'}
+      - {name: '\alpha^{*}_{11}(8)', target: {n: 8}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\alpha_9''''(15)', target: {n: 8}, source: {i: 50}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(9)', target: {n: 9}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(10)'}
+      - {name: '\alpha^{*}_{11}(10)', target: {n: 10}, source: {i: 52}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(11)', target: {n: 11}, source: {i: 53}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(12)'}
+      - {name: '\varepsilon_2(11)', target: {n: 11}, source: {i: 53}, order: 3, basis: true, suspends_to: '\varepsilon_2(12)', note: 'in the Toda bracket $\{\alpha_1,3,\varepsilon_1\}$ stably'}
+      - {name: '\alpha^{*}_{11}(12)', target: {n: 12}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(12)', target: {n: 12}, source: {i: 54}, order: 3, basis: true, suspends_to: '\varepsilon_2(13)'}
+      - {name: '[\iota_{12},\iota_{12}]\alpha_8(23)', target: {n: 12}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(13)', target: {n: 13}, source: {i: 55}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(14)'}
+      - {name: '\varepsilon_2(13)', target: {n: 13}, source: {i: 55}, order: 3, basis: true, suspends_to: '\varepsilon_2(14)'}
+      - {name: '\alpha^{*}_{11}(14)', target: {n: 14}, source: {i: 56}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(14)', target: {n: 14}, source: {i: 56}, order: 3, basis: true, suspends_to: '\varepsilon_2(15)'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_1\beta_2(27)', target: {n: 14}, source: {i: 56}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(15)', target: {n: 15}, source: {i: 57}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(16)'}
+      - {name: '\varepsilon_2(15)', target: {n: 15}, source: {i: 57}, order: 3, basis: true, suspends_to: '\varepsilon_2(16)'}
+      - {name: '\alpha^{*}_{11}(16)', target: {n: 16}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(16)', target: {n: 16}, source: {i: 58}, order: 3, basis: true, suspends_to: '\varepsilon_2(17)'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_7(31)', target: {n: 16}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(17)', target: {n: 17}, source: {i: 59}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(18)'}
+      - {name: '\varepsilon_2(17)', target: {n: 17}, source: {i: 59}, order: 3, basis: true, suspends_to: '\varepsilon_2(18)'}
+      - {name: '\alpha^{*}_{11}(18)', target: {n: 18}, source: {i: 60}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(18)', target: {n: 18}, source: {i: 60}, order: 3, basis: true, suspends_to: '\varepsilon_2(19)'}
+      - {name: '\alpha^{*}_{11}(19)', target: {n: 19}, source: {i: 61}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(20)'}
+      - {name: '\varepsilon_2(19)', target: {n: 19}, source: {i: 61}, order: 3, basis: true, suspends_to: '\varepsilon_2(20)'}
+      - {name: '\alpha^{*}_{11}(20)', target: {n: 20}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(20)', target: {n: 20}, source: {i: 62}, order: 3, basis: true, suspends_to: '\varepsilon_2(21)'}
+      - {name: '[\iota_{20},\iota_{20}]\alpha_6''(39)', target: {n: 20}, source: {i: 62}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{20},\iota_{20}]\alpha_1\beta_1^2(39)', target: {n: 20}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha^{*}_{11}(21)', target: {n: 21}, source: {i: 63}, order: 3, basis: true, suspends_to: '\alpha^{*}_{11}(22)'}
+      - {name: '\varepsilon_2(21)', target: {n: 21}, source: {i: 63}, order: 3, basis: true, suspends_to: '\varepsilon_2(22)'}
+      - {name: '\alpha^{*}_{11}(22)', target: {n: 22}, source: {i: 64}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(22)', target: {n: 22}, source: {i: 64}, order: 3, basis: true, suspends_to: '\varepsilon_2(23)'}
+      - {name: '\varepsilon_2(23)', target: {n: 23}, source: {i: 65}, order: 3, basis: true, suspends_to: '\varepsilon_2(24)'}
+      - {name: '\varepsilon_2(24)', target: {n: 24}, source: {i: 66}, order: 3, basis: true, suspends_to: '\varepsilon_2(25)'}
+      - {name: '[\iota_{24},\iota_{24}]\alpha_5(47)', target: {n: 24}, source: {i: 66}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(25)', target: {n: 25}, source: {i: 67}, order: 3, basis: true, suspends_to: '\varepsilon_2(26)'}
+      - {name: '\varepsilon_2(26)', target: {n: 26}, source: {i: 68}, order: 3, basis: true, suspends_to: '\varepsilon_2(27)'}
+      - {name: '\varepsilon_2(27)', target: {n: 27}, source: {i: 69}, order: 3, basis: true, suspends_to: '\varepsilon_2(28)'}
+      - {name: '\varepsilon_2(28)', target: {n: 28}, source: {i: 70}, order: 3, basis: true, suspends_to: '\varepsilon_2(29)'}
+      - {name: '[\iota_{28},\iota_{28}]\alpha_4(55)', target: {n: 28}, source: {i: 70}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(29)', target: {n: 29}, source: {i: 71}, order: 3, basis: true, suspends_to: '\varepsilon_2(30)'}
+      - {name: '\varepsilon_2(30)', target: {n: 30}, source: {i: 72}, order: 3, basis: true, suspends_to: '\varepsilon_2(31)'}
+      - {name: '[\iota_{30},\iota_{30}]\alpha_1(59)\beta_1(62)', target: {n: 30}, source: {i: 72}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(31)', target: {n: 31}, source: {i: 73}, order: 3, basis: true, suspends_to: '\varepsilon_2(32)'}
+      - {name: '\varepsilon_2(32)', target: {n: 32}, source: {i: 74}, order: 3, basis: true, suspends_to: '\varepsilon_2(33)'}
+      - {name: '[\iota_{32},\iota_{32}]\alpha_3''(63)', target: {n: 32}, source: {i: 74}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(33)', target: {n: 33}, source: {i: 75}, order: 3, basis: true, suspends_to: '\varepsilon_2(34)'}
+      - {name: '\varepsilon_2(34)', target: {n: 34}, source: {i: 76}, order: 3, basis: true, suspends_to: '\varepsilon_2(35)'}
+      - {name: '\varepsilon_2(35)', target: {n: 35}, source: {i: 77}, order: 3, basis: true, suspends_to: '\varepsilon_2(36)'}
+      - {name: '\varepsilon_2(36)', target: {n: 36}, source: {i: 78}, order: 3, basis: true, suspends_to: '\varepsilon_2(37)'}
+      - {name: '[\iota_{36},\iota_{36}]\alpha_2(71)', target: {n: 36}, source: {i: 78}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(37)', target: {n: 37}, source: {i: 79}, order: 3, basis: true, suspends_to: '\varepsilon_2(38)'}
+      - {name: '\varepsilon_2(38)', target: {n: 38}, source: {i: 80}, order: 3, basis: true, suspends_to: '\varepsilon_2(39)'}
+      - {name: '\varepsilon_2(39)', target: {n: 39}, source: {i: 81}, order: 3, basis: true, suspends_to: '\varepsilon_2(40)'}
+      - {name: '\varepsilon_2(40)', target: {n: 40}, source: {i: 82}, order: 3, basis: true, suspends_to: '\varepsilon_2(41)'}
+      - {name: '[\iota_{40},\iota_{40}]\alpha_1(79)', target: {n: 40}, source: {i: 82}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varepsilon_2(41)', target: {n: 41}, source: {i: 83}, order: 3, basis: true, suspends_to: '\varepsilon_2(42)'}
+      - {name: '\varepsilon_2(42)', target: {n: 42}, source: {i: 84}, order: 3, basis: true, suspends_to: '\varepsilon_2(43)'}
+      - {name: '\varepsilon_2(43)', target: {n: 43}, source: {i: 85}, order: 3, basis: true, suspends_to: '\varepsilon_2(44)'}
+      - {name: '\varepsilon_2(44)', target: {n: 44}, source: {i: 86}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha^{*}_{11}(3)', target: {n: 2}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]P(Q^{2}(\beta_1\beta_2))', target: {n: 2}, source: {i: 45}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(3)', target: {n: 3}, source: {i: 46}, order: 3, basis: true, suspends_to: '\alpha_{11}(4)'}
+      - {name: 'P(\bar Q^{2}(\beta_1\beta_2))', target: {n: 3}, source: {i: 46}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{2}(\beta_1\beta_2))'}
+      - {name: 'P(Q^{2}(\varepsilon''))', target: {n: 3}, source: {i: 46}, order: 3, basis: true, suspends_to: 'EP(Q^{2}(\varepsilon''))'}
+      - {name: '\alpha_{11}(4)', target: {n: 4}, source: {i: 47}, order: 3, basis: true, suspends_to: '\alpha_{11}(5)'}
+      - {name: 'EP(\bar Q^{2}(\beta_1\beta_2))', target: {n: 4}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'EP(Q^{2}(\varepsilon''))', target: {n: 4}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\beta_1^4(7)', target: {n: 4}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]P(Q^{4}(\beta_2))', target: {n: 4}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(5)', target: {n: 5}, source: {i: 48}, order: 3, basis: true, suspends_to: '\alpha_{11}(6)'}
+      - {name: '\alpha_{11}(6)', target: {n: 6}, source: {i: 49}, order: 3, basis: true, suspends_to: '\alpha_{11}(7)'}
+      - {name: '[\iota_6,\iota_6]\alpha^{*}_{10}(11)', target: {n: 6}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(7)', target: {n: 7}, source: {i: 50}, order: 3, basis: true, suspends_to: '\alpha_{11}(8)'}
+      - {name: '\alpha_{11}(8)', target: {n: 8}, source: {i: 51}, order: 3, basis: true, suspends_to: '\alpha_{11}(9)'}
+      - {name: '[\iota_8,\iota_8]\beta_1\beta_2(15)', target: {n: 8}, source: {i: 51}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(9)', target: {n: 9}, source: {i: 52}, order: 3, basis: true, suspends_to: '\alpha_{11}(10)'}
+      - {name: '\alpha_{11}(10)', target: {n: 10}, source: {i: 53}, order: 3, basis: true, suspends_to: '\alpha_{11}(11)'}
+      - {name: '\alpha_{11}(11)', target: {n: 11}, source: {i: 54}, order: 3, basis: true, suspends_to: '\alpha_{11}(12)'}
+      - {name: 'P(\bar Q^{6}(\beta_1^2))', target: {n: 11}, source: {i: 54}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{6}(\beta_1^2))'}
+      - {name: '\alpha_{11}(12)', target: {n: 12}, source: {i: 55}, order: 3, basis: true, suspends_to: '\alpha_{11}(13)'}
+      - {name: 'EP(\bar Q^{6}(\beta_1^2))', target: {n: 12}, source: {i: 55}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(13)', target: {n: 13}, source: {i: 56}, order: 3, basis: true, suspends_to: '\alpha_{11}(14)'}
+      - {name: '\upsilon''''(13)', target: {n: 13}, source: {i: 56}, order: 3, basis: true, suspends_to: '\upsilon''''(14)', note: 'our name; Toda gives $H(\upsilon''''(13))=Q^{6}(\beta_1^2)$'}
+      - {name: '\alpha_{11}(14)', target: {n: 14}, source: {i: 57}, order: 3, basis: true, suspends_to: '\alpha_{11}(15)'}
+      - {name: '\upsilon''''(14)', target: {n: 14}, source: {i: 57}, order: 3, basis: true, suspends_to: 'P(Q^{8}(\alpha_1\beta_1))'}
+      - {name: '[\iota_{14},\iota_{14}]\beta_1^3(27)', target: {n: 14}, source: {i: 57}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(15)', target: {n: 15}, source: {i: 58}, order: 3, basis: true, suspends_to: '\alpha_{11}(16)'}
+      - {name: 'P(Q^{8}(\alpha_1\beta_1))', target: {n: 15}, source: {i: 58}, order: 3, basis: true, suspends_to: 'EP(Q^{8}(\alpha_1\beta_1))'}
+      - {name: '\alpha_{11}(16)', target: {n: 16}, source: {i: 59}, order: 3, basis: true, suspends_to: '\alpha_{11}(17)'}
+      - {name: 'EP(Q^{8}(\alpha_1\beta_1))', target: {n: 16}, source: {i: 59}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(17)', target: {n: 17}, source: {i: 60}, order: 3, basis: true, suspends_to: '\alpha_{11}(18)'}
+      - {name: '\alpha_{11}(18)', target: {n: 18}, source: {i: 61}, order: 3, basis: true, suspends_to: '\alpha_{11}(19)'}
+      - {name: '[\iota_{18},\iota_{18}]\beta_2(35)', target: {n: 18}, source: {i: 61}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(19)', target: {n: 19}, source: {i: 62}, order: 3, basis: true, suspends_to: '\alpha_{11}(20)'}
+      - {name: '\alpha_{11}(20)', target: {n: 20}, source: {i: 63}, order: 3, basis: true, suspends_to: '\alpha_{11}(21)'}
+      - {name: '\alpha_{11}(21)', target: {n: 21}, source: {i: 64}, order: 3, basis: true, suspends_to: '\alpha_{11}(22)'}
+      - {name: '\alpha_{11}(22)', target: {n: 22}, source: {i: 65}, order: 3, basis: true, suspends_to: '\alpha_{11}(23)'}
+      - {name: '\alpha_{11}(23)', target: {n: 23}, source: {i: 66}, order: 3, basis: true, suspends_to: '\alpha_{11}(24)'}
+      - {name: '\alpha_{11}(24)', target: {n: 24}, source: {i: 67}, order: 3, basis: true, suspends_to: '\alpha_{11}(25)'}
+      - {name: '[\iota_{24},\iota_{24}]\beta_1^2(47)', target: {n: 24}, source: {i: 67}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(25)', target: {n: 25}, source: {i: 68}, order: 3, basis: true, suspends_to: '\alpha_{11}(26)'}
+      - {name: '\alpha_{11}(26)', target: {n: 26}, source: {i: 69}, order: 3, basis: true, suspends_to: '\alpha_{11}(27)'}
+      - {name: '\alpha_{11}(27)', target: {n: 27}, source: {i: 70}, order: 3, basis: true, suspends_to: '\alpha_{11}(28)'}
+      - {name: '\alpha_{11}(28)', target: {n: 28}, source: {i: 71}, order: 3, basis: true, suspends_to: '\alpha_{11}(29)'}
+      - {name: '\alpha_{11}(29)', target: {n: 29}, source: {i: 72}, order: 3, basis: true, suspends_to: '\alpha_{11}(30)'}
+      - {name: '\alpha_{11}(30)', target: {n: 30}, source: {i: 73}, order: 3, basis: true, suspends_to: '\alpha_{11}(31)'}
+      - {name: '\alpha_{11}(31)', target: {n: 31}, source: {i: 74}, order: 3, basis: true, suspends_to: '\alpha_{11}(32)'}
+      - {name: '\alpha_{11}(32)', target: {n: 32}, source: {i: 75}, order: 3, basis: true, suspends_to: '\alpha_{11}(33)'}
+      - {name: '\alpha_{11}(33)', target: {n: 33}, source: {i: 76}, order: 3, basis: true, suspends_to: '\alpha_{11}(34)'}
+      - {name: '\alpha_{11}(34)', target: {n: 34}, source: {i: 77}, order: 3, basis: true, suspends_to: '\alpha_{11}(35)'}
+      - {name: '[\iota_{34},\iota_{34}]\beta_1(67)', target: {n: 34}, source: {i: 77}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(35)', target: {n: 35}, source: {i: 78}, order: 3, basis: true, suspends_to: '\alpha_{11}(36)'}
+      - {name: '\alpha_{11}(36)', target: {n: 36}, source: {i: 79}, order: 3, basis: true, suspends_to: '\alpha_{11}(37)'}
+      - {name: '\alpha_{11}(37)', target: {n: 37}, source: {i: 80}, order: 3, basis: true, suspends_to: '\alpha_{11}(38)'}
+      - {name: '\alpha_{11}(38)', target: {n: 38}, source: {i: 81}, order: 3, basis: true, suspends_to: '\alpha_{11}(39)'}
+      - {name: '\alpha_{11}(39)', target: {n: 39}, source: {i: 82}, order: 3, basis: true, suspends_to: '\alpha_{11}(40)'}
+      - {name: '\alpha_{11}(40)', target: {n: 40}, source: {i: 83}, order: 3, basis: true, suspends_to: '\alpha_{11}(41)'}
+      - {name: '\alpha_{11}(41)', target: {n: 41}, source: {i: 84}, order: 3, basis: true, suspends_to: '\alpha_{11}(42)'}
+      - {name: '\alpha_{11}(42)', target: {n: 42}, source: {i: 85}, order: 3, basis: true, suspends_to: '\alpha_{11}(43)'}
+      - {name: '\alpha_{11}(43)', target: {n: 43}, source: {i: 86}, order: 3, basis: true, suspends_to: '\alpha_{11}(44)'}
+      - {name: '\alpha_{11}(44)', target: {n: 44}, source: {i: 87}, order: 3, basis: true, suspends_to: '\alpha_{11}(45)'}
+      - {name: '[\iota_{44},\iota_{44}]', target: {n: 44}, source: {i: 87}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\alpha_{11}(45)', target: {n: 45}, source: {i: 88}, order: 3, basis: true}
+      - {name: '[\iota_2,\iota_2]\alpha_{11}(3)', target: {n: 2}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]P(\bar Q^{2}(\beta_1\beta_2))', target: {n: 2}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]P(Q^{2}(\varepsilon''))', target: {n: 2}, source: {i: 46}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{2}(\varepsilon''))', target: {n: 3}, source: {i: 47}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{2}(\varepsilon''))'}
+      - {name: 'EP(\bar Q^{2}(\varepsilon''))', target: {n: 4}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]P(\bar Q^{4}(\beta_2))', target: {n: 4}, source: {i: 48}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_{10}(11)', target: {n: 6}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\alpha_1\beta_1\beta_2(11)', target: {n: 6}, source: {i: 50}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\varepsilon''(15)', target: {n: 8}, source: {i: 52}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(Q^{5}(\beta_2))', target: {n: 9}, source: {i: 53}, order: 3, basis: true, suspends_to: 'EP(Q^{5}(\beta_2))'}
+      - {name: 'EP(Q^{5}(\beta_2))', target: {n: 10}, source: {i: 54}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{10},\iota_{10}]\alpha_9''''(19)', target: {n: 10}, source: {i: 54}, order: 27, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{14},\iota_{14}]\alpha_8(27)', target: {n: 14}, source: {i: 58}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{16},\iota_{16}]\alpha_1\beta_2(31)', target: {n: 16}, source: {i: 60}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{18},\iota_{18}]\alpha_7(35)', target: {n: 18}, source: {i: 62}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{22},\iota_{22}]\alpha_6''(43)', target: {n: 22}, source: {i: 66}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{22},\iota_{22}]\alpha_1\beta_1^2(43)', target: {n: 22}, source: {i: 66}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{26},\iota_{26}]\alpha_5(51)', target: {n: 26}, source: {i: 70}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{30},\iota_{30}]\alpha_4(59)', target: {n: 30}, source: {i: 74}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{32},\iota_{32}]\alpha_1(63)\beta_1(66)', target: {n: 32}, source: {i: 76}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{34},\iota_{34}]\alpha_3''(67)', target: {n: 34}, source: {i: 78}, order: 9, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{38},\iota_{38}]\alpha_2(75)', target: {n: 38}, source: {i: 82}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_{42},\iota_{42}]\alpha_1(83)', target: {n: 42}, source: {i: 86}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_2,\iota_2]P(\bar Q^{2}(\varepsilon''))', target: {n: 2}, source: {i: 47}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_4,\iota_4]\alpha^{*}_{11}(7)', target: {n: 4}, source: {i: 49}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_6,\iota_6]\beta_1^4(11)', target: {n: 6}, source: {i: 51}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\alpha_1\varepsilon_2(7)', target: {n: 7}, source: {i: 52}, order: 3, basis: true, suspends_to: '\alpha_1\varepsilon_2(8)', note: 'stably $\alpha_1\varepsilon_2$'}
+      - {name: '\alpha_1\varepsilon_2(8)', target: {n: 8}, source: {i: 53}, order: 3, basis: true, suspends_to: '3\varphi(9)'}
+      - {name: '[\iota_8,\iota_8]\alpha^{*}_{10}(15)', target: {n: 8}, source: {i: 53}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '[\iota_8,\iota_8]\varepsilon_1(15)', target: {n: 8}, source: {i: 53}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{5}(\beta_2))', target: {n: 9}, source: {i: 54}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{5}(\beta_2))'}
+      - {name: '\varphi(9)', target: {n: 9}, source: {i: 54}, order: 9, basis: true, suspends_to: '\varphi(10)', note: 'in the Toda bracket $\{\alpha_1,\alpha_1,\varepsilon_1\}$ stably'}
+      - {name: 'EP(\bar Q^{5}(\beta_2))', target: {n: 10}, source: {i: 55}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(10)', target: {n: 10}, source: {i: 55}, order: 9, basis: true, suspends_to: '\varphi(11)'}
+      - {name: '[\iota_{10},\iota_{10}]\beta_1\beta_2(19)', target: {n: 10}, source: {i: 55}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(11)', target: {n: 11}, source: {i: 56}, order: 9, basis: true, suspends_to: '\varphi(12)'}
+      - {name: '\varphi(12)', target: {n: 12}, source: {i: 57}, order: 9, basis: true, suspends_to: '\varphi(13)'}
+      - {name: '\varphi(13)', target: {n: 13}, source: {i: 58}, order: 9, basis: true, suspends_to: '\varphi(14)'}
+      - {name: '\varphi(14)', target: {n: 14}, source: {i: 59}, order: 9, basis: true, suspends_to: '\varphi(15)'}
+      - {name: '\varphi(15)', target: {n: 15}, source: {i: 60}, order: 9, basis: true, suspends_to: '\varphi(16)'}
+      - {name: '\varphi(16)', target: {n: 16}, source: {i: 61}, order: 9, basis: true, suspends_to: '\varphi(17)'}
+      - {name: '[\iota_{16},\iota_{16}]\beta_1^3(31)', target: {n: 16}, source: {i: 61}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(\bar Q^{9}(\beta_1))', target: {n: 17}, source: {i: 62}, order: 3, basis: true, suspends_to: 'EP(\bar Q^{9}(\beta_1))'}
+      - {name: '\varphi(17)', target: {n: 17}, source: {i: 62}, order: 9, basis: true, suspends_to: '\varphi(18)'}
+      - {name: 'EP(\bar Q^{9}(\beta_1))', target: {n: 18}, source: {i: 63}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(18)', target: {n: 18}, source: {i: 63}, order: 9, basis: true, suspends_to: '\varphi(19)'}
+      - {name: '\upsilon(19)', target: {n: 19}, source: {i: 64}, order: 3, basis: true, suspends_to: '\upsilon(20)', note: '$H(\upsilon(19))=Q^{9}(\beta_1)$'}
+      - {name: '\varphi(19)', target: {n: 19}, source: {i: 64}, order: 9, basis: true, suspends_to: '\varphi(20)'}
+      - {name: '\upsilon(20)', target: {n: 20}, source: {i: 65}, order: 3, basis: true, suspends_to: 'P(Q^{11}(\alpha_1))'}
+      - {name: '\varphi(20)', target: {n: 20}, source: {i: 65}, order: 9, basis: true, suspends_to: '\varphi(21)'}
+      - {name: '[\iota_{20},\iota_{20}]\beta_2(39)', target: {n: 20}, source: {i: 65}, order: 3, basis: true, suspends_to: '0'}
+      - {name: 'P(Q^{11}(\alpha_1))', target: {n: 21}, source: {i: 66}, order: 3, basis: true, suspends_to: 'EP(Q^{11}(\alpha_1))'}
+      - {name: '\varphi(21)', target: {n: 21}, source: {i: 66}, order: 9, basis: true, suspends_to: '\varphi(22)'}
+      - {name: 'EP(Q^{11}(\alpha_1))', target: {n: 22}, source: {i: 67}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(22)', target: {n: 22}, source: {i: 67}, order: 9, basis: true, suspends_to: '\varphi(23)'}
+      - {name: '\varphi(23)', target: {n: 23}, source: {i: 68}, order: 9, basis: true, suspends_to: '\varphi(24)'}
+      - {name: '\varphi(24)', target: {n: 24}, source: {i: 69}, order: 9, basis: true, suspends_to: '\varphi(25)'}
+      - {name: '\varphi(25)', target: {n: 25}, source: {i: 70}, order: 9, basis: true, suspends_to: '\varphi(26)'}
+      - {name: '\varphi(26)', target: {n: 26}, source: {i: 71}, order: 9, basis: true, suspends_to: '\varphi(27)'}
+      - {name: '[\iota_{26},\iota_{26}]\beta_1^2(51)', target: {n: 26}, source: {i: 71}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(27)', target: {n: 27}, source: {i: 72}, order: 9, basis: true, suspends_to: '\varphi(28)'}
+      - {name: '\varphi(28)', target: {n: 28}, source: {i: 73}, order: 9, basis: true, suspends_to: '\varphi(29)'}
+      - {name: '\varphi(29)', target: {n: 29}, source: {i: 74}, order: 9, basis: true, suspends_to: '\varphi(30)'}
+      - {name: '\varphi(30)', target: {n: 30}, source: {i: 75}, order: 9, basis: true, suspends_to: '\varphi(31)'}
+      - {name: '\varphi(31)', target: {n: 31}, source: {i: 76}, order: 9, basis: true, suspends_to: '\varphi(32)'}
+      - {name: '\varphi(32)', target: {n: 32}, source: {i: 77}, order: 9, basis: true, suspends_to: '\varphi(33)'}
+      - {name: '\varphi(33)', target: {n: 33}, source: {i: 78}, order: 9, basis: true, suspends_to: '\varphi(34)'}
+      - {name: '\varphi(34)', target: {n: 34}, source: {i: 79}, order: 9, basis: true, suspends_to: '\varphi(35)'}
+      - {name: '\varphi(35)', target: {n: 35}, source: {i: 80}, order: 9, basis: true, suspends_to: '\varphi(36)'}
+      - {name: '\varphi(36)', target: {n: 36}, source: {i: 81}, order: 9, basis: true, suspends_to: '\varphi(37)'}
+      - {name: '[\iota_{36},\iota_{36}]\beta_1(71)', target: {n: 36}, source: {i: 81}, order: 3, basis: true, suspends_to: '0'}
+      - {name: '\varphi(37)', target: {n: 37}, source: {i: 82}, order: 9, basis: true, suspends_to: '\varphi(38)'}
+      - {name: '\varphi(38)', target: {n: 38}, source: {i: 83}, order: 9, basis: true, suspends_to: '\varphi(39)'}
+      - {name: '\varphi(39)', target: {n: 39}, source: {i: 84}, order: 9, basis: true, suspends_to: '\varphi(40)'}
+      - {name: '\varphi(40)', target: {n: 40}, source: {i: 85}, order: 9, basis: true, suspends_to: '\varphi(41)'}
+      - {name: '\varphi(41)', target: {n: 41}, source: {i: 86}, order: 9, basis: true, suspends_to: '\varphi(42)'}
+      - {name: '\varphi(42)', target: {n: 42}, source: {i: 87}, order: 9, basis: true, suspends_to: '\varphi(43)'}
+      - {name: '\varphi(43)', target: {n: 43}, source: {i: 88}, order: 9, basis: true, suspends_to: '\varphi(44)'}
+      - {name: '\varphi(44)', target: {n: 44}, source: {i: 89}, order: 9, basis: true, suspends_to: '\varphi(45)'}
+      - {name: '\varphi(45)', target: {n: 45}, source: {i: 90}, order: 9, basis: true, suspends_to: '\varphi(46)'}
+      - {name: '\varphi(46)', target: {n: 46}, source: {i: 91}, order: 9, basis: true, suspends_to: '\varphi(47)'}
+      - {name: '[\iota_{46},\iota_{46}]', target: {n: 46}, source: {i: 91}, order: infinite, basis: true, suspends_to: '0'}
+      - {name: '\varphi(47)', target: {n: 47}, source: {i: 92}, order: 9, basis: true}
   - id: unstable_elements_5_primary_stems_1_to_42
     atlas: classical_unstable
     title: 'Generators at the prime 5 of the unstable groups in stems 1 to 42'
@@ -38263,6 +38989,30 @@ errata:
       The table on [Over ℝ](/ext/motivic-r/) has the corrected class.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'read on the page image of arXiv 2001.03606v1; the journal version not seen'}
     added: '2026-12-25'
+  - id: belmont_isaksen_table_8_missing_row
+    kind: misprint
+    title: 'Belmont–Isaksen, Table 8: the row $(21,5,11)$, $h_1\cdot\tau^2h_1g=\rho\,\tau h_2^2e_0$, is missing'
+    statement: >-
+      Table 8 is to list all indecomposable hidden $h_1$-extensions in the $\rho$-Bockstein spectral sequence through coweight $12$ (Proposition 7.10). It has no row at $(21,5,11)$, coweight $10$. But the proof of Lemma 8.11 of the same paper takes from "Table 8" that $h_1\cdot\tau^2h_1g=\rho\,\tau h_2^2\cdot e_0$, a hidden extension from this degree.
+    correction:
+      ref: BelmontIsaksen2022
+      place: 'Table 8 (arXiv v1, p. 30), between the rows $(19,3,9)$ and $(3,1,-8)$'
+      printed: 'no row $(21,5,11)$'
+      correct: 'coweight $10$, $(21,5,11)$: source $\tau^2h_1g$, target $\rho\,\tau h_2^2e_0$'
+    sources:
+      - {ref: BelmontIsaksen2022, locator: 'Table 8 (v1, p. 30)', says: 'the coweight 10 has the rows $\tau^{10}h_0$, $\tau^4h_3^2$, $\tau^2f_0$ and $\tau^2c_1$ only'}
+      - {ref: BelmontIsaksen2022, locator: 'proof of Lemma 8.11', says: 'uses the extension from $\tau^2h_1g$ and cites Table 8 for it'}
+    resolution:
+      state: resolved
+      text: >-
+        The proof of Lemma 8.11 needs the row. Our own computation of Ext over $\mathbb{R}$ finds the extension in this degree: the product with $h_1$ is divisible by $\rho$ exactly once. No printed row gives it by multiplication. All other hidden $h_0$- and $h_1$-extensions that the program finds follow from the rows of Tables 7 and 8.
+      by:
+        - {ref: BelmontIsaksen2022, locator: 'proof of Lemma 8.11 (v1)'}
+      basis: atlas
+    atlas_choice: >-
+      The table on [Over ℝ](/ext/motivic-r/) shows the rows as printed; the missing one is named here.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'read on the page image of arXiv 2001.03606v1 (Table 8) and in its text layer (Lemma 8.11); the journal version not seen'}
+    added: '2026-12-26'
   - id: mimura_1965_misprints
     kind: misprint
     title: 'Mimura 1965, §§7 and 8: six misprinted formulas'
