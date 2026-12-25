@@ -28,8 +28,8 @@ namespace Function.MulExact
 
 variable {M N P : Type*} [MulOneClass M] [Group N] [MulOneClass P] {f : M →* N} {g : N →* P}
 
-/-- **An exact sequence with trivial first term has injective second map.** -/
-@[to_additive /-- **An exact sequence with trivial first term has injective second map.** -/]
+/-- *An exact sequence with trivial first term has injective second map.* -/
+@[to_additive /-- *An exact sequence with trivial first term has injective second map.* -/]
 lemma injective_of_subsingleton [Subsingleton M] (h : MulExact f g) : Injective g :=
   (injective_iff_map_eq_one g).2 fun a ha ↦ by
     obtain ⟨d, rfl⟩ := (h a).1 ha

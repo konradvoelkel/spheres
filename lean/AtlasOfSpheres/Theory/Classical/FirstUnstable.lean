@@ -46,7 +46,7 @@ open AtlasOfSpheres.LoopCup AtlasOfSpheres.ProjectivePlane AtlasOfSpheres.Spheri
 
 namespace AtlasOfSpheres.FirstUnstable
 
-/-- **Over a field, a map that is not zero on a homology class is not zero on cohomology**: if
+/-- *Over a field, a map that is not zero on a homology class is not zero on cohomology*: if
 `f_* c ≠ 0` in `Hₙ(Y; k)`, some class `w ∈ Hⁿ(Y; k)` has `f^* w ≠ 0`. A linear form on `Hₙ(Y; k)`
 that does not vanish on `f_* c` is the value of a class (the universal coefficient theorem,
 `TopCat.singularKronecker_bijective_of_projective_homology`), and `⟨f^* w, c⟩ = ⟨w, f_* c⟩`. -/
@@ -76,7 +76,7 @@ noncomputable def complexProjectiveLineIso :
     TopCat.of (ComplexProjectiveSpace 1) ≅ TopCat.sphere.{0} 2 :=
   TopCat.isoOfHomeo (ComplexProjectiveSpace.homeomorphSphere2.trans Homeomorph.ulift.symm)
 
-/-- **A map `ℂP¹ → G` that is not zero on `H²(-; 𝔽₂)`**, on a simply connected space `G`, from an
+/-- *A map `ℂP¹ → G` that is not zero on `H²(-; 𝔽₂)`*, on a simply connected space `G`, from an
 integral class of `H₂(G; ℤ)` whose reduction modulo two is not zero: the reduction is a sum of
 classes `g_*[S²]` (Hurewicz), one of them is not zero, and it is detected by a class of
 `H²(G; 𝔽₂)`. -/
@@ -110,7 +110,7 @@ theorem exists_singularCohomologyMap_ne_zero_of_reductionModTwo_ne_zero {G : Typ
 
 variable {X : Type} [TopologicalSpace X] (b : X)
 
-/-- **(a4) A map `ℂP¹ → Ω_b X` that is not zero on `H²(-; 𝔽₂)`** for a `2`-connected space `X`
+/-- *(a4) A map `ℂP¹ → Ω_b X` that is not zero on `H²(-; 𝔽₂)`* for a `2`-connected space `X`
 with `H₃(X; 𝔽₂) ≠ 0`. By the Hurewicz theorem `H₃(X; ℤ) ≅ π₃(X) ≅ π₂(Ω_b X) ≅ H₂(Ω_b X; ℤ)`; an
 integral class of `X` that is not twice a class (one exists, as the reduction modulo two is onto in
 degree three) goes to a class of `Ω_b X` with nonzero reduction, which is a sum of classes
@@ -160,7 +160,7 @@ theorem exists_singularCohomologyMap_complexProjectiveLine_ne_zero
     exact hzk
   exact exists_singularCohomologyMap_ne_zero_of_reductionModTwo_ne_zero hΩ (φ z) hρ
 
-/-- **(a1) The first unstable step, modulo two**: a `2`-connected space `X` with `H₃(X; 𝔽₂) ≠ 0` and
+/-- *(a1) The first unstable step, modulo two*: a `2`-connected space `X` with `H₃(X; 𝔽₂) ≠ 0` and
 `H₅(X; 𝔽₂) = 0` has `π₄(X) ≠ 0`. If `π₄(X) = 0`, then `π₃(Ω_b X) = 0` at every base point, and the
 test with `ℂP²` (`SecondStem.singularCohomologyMap_eq_zero_of_span_sphericalProducts`, whose
 hypothesis on `H₄(Ω_b X; 𝔽₂)` is `SphericalProducts.span_sphericalProducts_mooreLoopSpace_eq_top`)

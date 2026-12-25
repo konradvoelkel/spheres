@@ -33,9 +33,9 @@ the atlas needs.
 
 ## References
 
-* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1, §3.4 (`𝔢₆^ℂ`, `A ∨ B`), §4.1
+* I. Yokota, _Exceptional Lie groups_, arXiv:0902.0431v1, §3.4 (`𝔢₆^ℂ`, `A ∨ B`), §4.1
   (Lemma 4.1.1), §4.2 (`𝔢₇^ℂ`), §5.1 (Theorem 5.1.1, `𝔢₈^ℂ`).
-* H. Freudenthal, *Beziehungen der E₇ und E₈ zur Oktavenebene I*, Indag. Math. 16 (1954), 218–230.
+* H. Freudenthal, _Beziehungen der E₇ und E₈ zur Oktavenebene I_, Indag. Math. 16 (1954), 218–230.
 -/
 
 namespace AtlasOfSpheres
@@ -727,7 +727,7 @@ private theorem e8Jacobiator_t (R₁ R₂ R₃ : E8Space) : (e8Jacobiator R₁ R
   simp only [albertForm_comm] at e₁ e₂ e₃ ⊢
   linear_combination (-4⁻¹ : ℂ) * (e₁ + e₂ + e₃)
 
-/-- **The Jacobi identity of `𝔢₈^ℂ`**: the bracket `e8Bracket` makes `E8Space` a Lie algebra.
+/-- *The Jacobi identity of `𝔢₈^ℂ`*: the bracket `e8Bracket` makes `E8Space` a Lie algebra.
 
 Proof: componentwise in `𝔢₇ ⊕ V ⊕ V ⊕ ℂ³`; the `𝔢₇`-component holds because `𝔢₇` acts by
 derivations of the cross product, the two Freudenthal components by the symmetry of the cross

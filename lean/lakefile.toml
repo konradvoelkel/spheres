@@ -15,3 +15,9 @@ name = "AtlasOfSpheres"
 # Our files have no `module` header. Without this, Lake repeats a warning for each Mathlib import of
 # some of them along every import path, millions of times, until it overflows its stack.
 allowNonModules = true
+# The comments `/-- -/` and `/-! -/` are written in Verso, as in mathlib and TauCeti; as in mathlib, a code span needs
+# no role (STYLE.md).
+leanOptions = [
+  { name = "doc.verso", value = true },
+  { name = "doc.verso.suggestions", value = false },
+]

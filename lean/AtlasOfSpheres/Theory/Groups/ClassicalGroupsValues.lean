@@ -32,7 +32,7 @@ bundle `SO(1 + n) → Sⁿ` of the splittings, `π₃(S³) ≅ ℤ` and `πᵢ(S
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, Theorem 6.5 (p. 213:
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, Theorem 6.5 (p. 213:
   the cross sections for `n = 2, 4, 8`) and (6.11) (p. 216: the stable range). Read for the atlas
   (`docs/VERIFICATION.md`), not again for this file.
 -/
@@ -144,11 +144,11 @@ noncomputable def blockOne : C(SO n, SO (1 + n)) :=
   ⟨fun B ↦ (specialOrthogonalSphereFiberHomeomorph n B).val,
     continuous_subtypeVal.comp (specialOrthogonalSphereFiberHomeomorph n).continuous⟩
 
-/-- The block inclusion $\mathrm{SO}(n) \to \mathrm{SO}(1 + n)$ is an embedding. -/
+/-- The block inclusion $`\mathrm{SO}(n) \to \mathrm{SO}(1 + n)` is an embedding. -/
 lemma isEmbedding_blockOne : Topology.IsEmbedding (blockOne n) :=
   Topology.IsEmbedding.subtypeVal.comp (specialOrthogonalSphereFiberHomeomorph n).isEmbedding
 
-/-- The block inclusion $\mathrm{SO}(n) \to \mathrm{SO}(1 + n)$ sends $1$ to $1$. -/
+/-- The block inclusion $`\mathrm{SO}(n) \to \mathrm{SO}(1 + n)` sends $`1` to $`1`. -/
 lemma blockOne_one : blockOne n 1 = 1 := by
   simp [blockOne]
 

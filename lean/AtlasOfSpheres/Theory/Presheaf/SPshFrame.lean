@@ -49,7 +49,7 @@ small for the small object argument; simplicial sets in the universe `u`.
 
 ## References
 
-* P. S. Hirschhorn, *Model Categories and Their Localizations*, AMS, 2003, 4.2.1 and 4.2.4 (the
+* P. S. Hirschhorn, _Model Categories and Their Localizations_, AMS, 2003, 4.2.1 and 4.2.4 (the
   generating maps of a left Bousfield localization of the projective model structure).
 -/
 
@@ -61,7 +61,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- **A frame for fibrant simplicial presheaves on `C`**: representatives, a small set of
+/-- *A frame for fibrant simplicial presheaves on `C`*: representatives, a small set of
 generating maps containing the horns at the representatives, and a shift adjunction. -/
 structure SPshFrame (C : Type w) [Category.{u} C] where
   /-- The small category of representatives. -/
@@ -103,7 +103,7 @@ def genShift (g : F.Gen) : ℕ → Arrow (Cᵒᵖ ⥤ SSet.{u})
 def JBase : MorphismProperty (Cᵒᵖ ⥤ SSet.{u}) :=
   .ofHoms fun g : F.Gen ↦ (F.gen g).hom
 
-/-- **The set `J`**: the generating maps and their images under the powers of the left adjoint
+/-- *The set `J`*: the generating maps and their images under the powers of the left adjoint
 of the shift. -/
 def J : MorphismProperty (Cᵒᵖ ⥤ SSet.{u}) :=
   .ofHoms fun i : F.Gen × ℕ ↦ (F.genShift i.1 i.2).hom
@@ -151,7 +151,7 @@ variable [EssentiallySmall.{u} C]
 def factorization : MorphismProperty.FunctorialFactorizationData F.J.rlp.llp F.J.rlp :=
   MorphismProperty.functorialFactorizationData _ _
 
-/-- **The fibrant replacement functor**: the small object argument for `J`, applied to `X ⟶ *`. -/
+/-- *The fibrant replacement functor*: the small object argument for `J`, applied to `X ⟶ *`. -/
 def fibrantReplacement : (Cᵒᵖ ⥤ SSet.{u}) ⥤ (Cᵒᵖ ⥤ SSet.{u}) :=
   toTerminalArrow C ⋙ F.factorization.Z
 
@@ -188,7 +188,7 @@ instance : F.shift.IsRightAdjoint := ⟨_, ⟨F.shiftAdj⟩⟩
 variable {F}
 
 omit [EssentiallySmall.{u} C] in
-/-- **The shift of a fibrant presheaf is fibrant.** -/
+/-- *The shift of a fibrant presheaf is fibrant.* -/
 theorem IsFibrant.shift {Y : Cᵒᵖ ⥤ SSet.{u}} (hY : F.IsFibrant Y) :
     F.IsFibrant (F.shift.obj Y) :=
   (F.isFibrant_iff_of_isTerminal _ (terminalIsTerminal.isTerminalObj F.shift _)).2
@@ -221,7 +221,7 @@ theorem IsFibrant.kanComplex_sk {X : Cᵒᵖ ⥤ SSet.{u}} (hX : F.IsFibrant X) 
 
 omit [EssentiallySmall.{u} C] in
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- **The values of a fibrant presheaf are Kan complexes.** -/
+/-- *The values of a fibrant presheaf are Kan complexes.* -/
 theorem IsFibrant.kanComplex {X : Cᵒᵖ ⥤ SSet.{u}} (hX : F.IsFibrant X) (U : C) :
     SSet.KanComplex (X.obj (op U)) := by
   have h := hX.kanComplex_sk (F.sk.objPreimage U)

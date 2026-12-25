@@ -9,8 +9,8 @@ import TauCeti.RingTheory.Valuation.Basic
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-**The argument of this file is not Morel's.** Morel proves his axiom (B5) (*`𝔸¹`-algebraic
-topology over a field*, manuscript, pp. 55 and 81–83) with Gabber's presentation lemma, because his
+*The argument of this file is not Morel's.* Morel proves his axiom (B5) (_`𝔸¹`-algebraic
+topology over a field_, manuscript, pp. 55 and 81–83) with Gabber's presentation lemma, because his
 theories live on finitely generated fields. A `ResidueTheory` lives on all fields, so a local ring
 `A` of dimension two may be mapped into a power series ring `O⟦X⟧` over a complete discrete
 valuation ring `O`, and Weierstrass preparation replaces the presentation lemma.
@@ -33,7 +33,7 @@ field `F`.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the axiom (B5), pp. 55 and 81–83. The
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: the axiom (B5), pp. 55 and 81–83. The
 argument through power series is not Morel's; the results on Weierstrass preparation are mathlib's.
 -/
 
@@ -104,7 +104,7 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **Substitution of the entries.** For a class `α` there are finitely many units `a` of its
+/-- *Substitution of the entries.* For a class `α` there are finitely many units `a` of its
 field, its entries, such that for two maps `φ : F → L ← K : ψ` and a choice `b a` of units of `K`
 there is a class `β` over `K` which is unramified wherever all `b a` are units, and whose residues
 in `L` agree with those of `α` wherever all `φ a / ψ (b a)` are principal units. It holds for a
@@ -119,7 +119,7 @@ def Substitution : Prop :=
             T.residue q t ht h (T.map φ n α) = T.residue q t ht h (T.map ψ n β)
 
 variable {T} in
-/-- **No residue below, no residue above**: for `φ : A → B` and a point `q` of `B` over the point
+/-- *No residue below, no residue above*: for `φ : A → B` and a point `q` of `B` over the point
 `p` of `A`, a class of `Frac A` without residue at `p` has none at `q` after `Frac A → Frac B`. -/
 theorem residue_map_eq_zero_of_comap {A B F L : Type u} [CommRing A] [IsDomain A]
     [CommRing B] [IsDomain B] [Field F] [Algebra A F] [IsFractionRing A F]
@@ -154,7 +154,7 @@ end ResidueTheory
 
 /-! ### The models -/
 
-/-- **A model of `A` in a power series ring** in which the divisor of `π` is the axis `X = 0`:
+/-- *A model of `A` in a power series ring* in which the divisor of `π` is the axis `X = 0`:
 `O` is the valuation ring of a discrete valuation `v` of `K`, complete, and `A → O⟦X⟧` is
 injective, maps `π` to `X`, maps `𝔪_A` to a generating set of the maximal ideal and is surjective
 on residue fields. For `A` regular of dimension two it is its completion with a coordinate
@@ -246,7 +246,7 @@ variable {G : O[X]} (hG : G.IsDistinguishedAt (maximalIdeal O))
 
 include hG
 
-/-- **Divisibility by a distinguished polynomial** in `O⟦X⟧` is divisibility in `O[X]`. -/
+/-- *Divisibility by a distinguished polynomial* in `O⟦X⟧` is divisibility in `O[X]`. -/
 theorem coe_dvd_coe_iff (s : O[X]) : (G : PowerSeries O) ∣ (s : PowerSeries O) ↔ G ∣ s := by
   refine ⟨fun h ↦ ?_, fun h ↦ _root_.map_dvd coeToPowerSeries.ringHom h⟩
   have e := (hG.algEquivQuotient).injective
@@ -335,7 +335,7 @@ theorem polyHom_injective : Function.Injective (polyHom D) := by
   rw [h, map_zero] at e
   exact (mul_eq_zero.1 e.symm).resolve_left (C_ne_zero.2 hd)
 
-/-- **`K(X) → Frac O⟦X⟧`.** -/
+/-- *`K(X) → Frac O⟦X⟧`.* -/
 def lineHom : RatFunc D.K →+* 𝓛 :=
   IsFractionRing.lift (A := D.K[X]) (K := RatFunc D.K) (polyHom_injective D)
 
@@ -420,7 +420,7 @@ theorem valuation_lineHom_eq_one (s : D.K[X]) (hs : ¬ fracPoly D.v G ∣ s) :
   rw [key a ha, key _ hd', one_mul] at h'
   exact h'.symm
 
-/-- **The order is preserved** along `K(X) → Frac O⟦X⟧` at a distinguished point. -/
+/-- *The order is preserved* along `K(X) → Frac O⟦X⟧` at a distinguished point. -/
 theorem ord_lineHom (r : RatFunc D.K) :
     (modelVal D hG hirr).ord (lineHom D r) = (linePoint D hG.monic hirr).valuation.ord r := by
   set P := linePoint D hG.monic hirr with hP
@@ -549,7 +549,7 @@ theorem ringHomOfModel_algebraMap (F : Type u) [Field F] [Algebra A F] [IsFracti
 
 /-! ### Approximation by classes on the line -/
 
-/-- **Weierstrass preparation** in a model: an element of `A` that `ϖ` does not divide in `O⟦X⟧`
+/-- *Weierstrass preparation* in a model: an element of `A` that `ϖ` does not divide in `O⟦X⟧`
 is there a distinguished polynomial times a unit. -/
 theorem exists_isDistinguishedAt_mul_isUnit {c : A} (hc : ¬ PowerSeries.C D.ϖ ∣ D.φ c) :
     ∃ (W : 𝒪[X]) (U : 𝒪⟦X⟧),
@@ -565,7 +565,7 @@ theorem exists_isDistinguishedAt_mul_isUnit {c : A} (hc : ¬ PowerSeries.C D.ϖ 
   exact ⟨_, _, hw.isDistinguishedAt, hw.isUnit,
     PowerSeries.eq_weierstrassDistinguished_mul_weierstrassUnit hres⟩
 
-/-- **Weierstrass data** of a finite set `S` of elements of `A`: `φ c = W c * U c` with `W c`
+/-- *Weierstrass data* of a finite set `S` of elements of `A`: `φ c = W c * U c` with `W c`
 distinguished and `U c` a unit, and a polynomial `r c` with `U c ≡ r c` modulo `X * ∏ W c`. -/
 structure WeierstrassData (S : Finset A) where
   /-- The distinguished polynomial of `c`. -/
@@ -697,7 +697,7 @@ end WeierstrassData
 
 variable (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
 
-/-- **An approximation of `α` by a class `β` on the line** `K(X)`, along a distinguished polynomial
+/-- *An approximation of `α` by a class `β` on the line* `K(X)`, along a distinguished polynomial
 `P` that vanishes at `X = 0`: at the points on `P` the two have the same residue in the model, and
 `β` is unramified at the special fibre and at the points through `X = 0` that are not on `P`. -/
 structure LineApproximation [IsDomain A] {n : ℤ} (α : T.obj F n) where
@@ -768,7 +768,7 @@ theorem ord_ringHomOfModel [IsDomain A] (y₀ : HeightOnePoint A)
   rw [ringHomOfModel_algebraMap]
   exact (modelPoint D hX irreducible_X).valuation_algebraMap_eq_one _ fun h ↦ ha (hy₀ ▸ h)
 
-/-- **The residue field of the divisor of `π` in that of `X = 0` on the line**: the map sends `a` to
+/-- *The residue field of the divisor of `π` in that of `X = 0` on the line*: the map sends `a` to
 the constant coefficient of `φ a`, and it carries the residue of `α` to the residue of `β`, if the
 two have the same residue in the model. -/
 theorem exists_residueField_map [IsDomain A] (y₀ : HeightOnePoint A)
@@ -869,8 +869,8 @@ theorem ord_residueField_map (hπ : y₀.asIdeal = Ideal.span {π}) (x : y₀.Re
   · rw [y₀.algebraMap_quotient_mk, hord, one_mul]
     rfl
 
-/-- **Unramified at the closed point of `X = 0` implies unramified at the closed point of the
-divisor of `π`**: the residue fields of the two closed points are the same. -/
+/-- *Unramified at the closed point of `X = 0` implies unramified at the closed point of the
+divisor of `π`*: the residue fields of the two closed points are the same. -/
 theorem mem_unramified_closedValuation (hQ : Q.val = X) (hπ : y₀.asIdeal = Ideal.span {π}) {m : ℤ}
     {x : T.obj (y₀.ResidueField F) m} (hx : T.map τ m x ∈ T.unramified w m) :
     x ∈ T.unramified (y₀.closedValuation F) m := by
@@ -897,7 +897,7 @@ end Closed
 
 end Model
 
-/-- **Approximations exist**, for a theory with substitution and a ring with enough models. -/
+/-- *Approximations exist*, for a theory with substitution and a ring with enough models. -/
 theorem exists_lineApproximation (hS : T.Substitution) {A : Type u} [CommRing A] [IsDomain A]
     [IsLocalRing A] (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] {π : A}
     (hmodel : ∀ N : A, N ≠ 0 → ∃ D : TransversalModel A π, ¬ PowerSeries.C D.ϖ ∣ D.φ N)
@@ -951,7 +951,7 @@ theorem exists_lineApproximation (hS : T.Substitution) {A : Type u} [CommRing A]
     rw [e]
     exact Valuation.map_div_sub_one_lt_one _ h₁ h₂
 
-/-- **The inclusion `⊆` of (B5)**, for a ring with enough models: the residue at `(π)` of a class
+/-- *The inclusion `⊆` of (B5)*, for a ring with enough models: the residue at `(π)` of a class
 that is unramified at all other points of codimension one is unramified at the closed point of the
 divisor. -/
 theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)

@@ -16,8 +16,8 @@ A preadditive category `C` with an additive duality `D : Cᵒᵖ ⥤ C` and a na
 `E ↦ [E, O[j]]` of the cochain complexes of `C`: in degree `n` it is `D (E^{-j-n})`, with
 differential `(-1)^{n+1} D d`, and the identification of `E` with its double dual is
 `(-1)^{p(p+j)} η` in degree `p`. These are the signs of `can(x)(f) = (-1)^{|x||f|} f(x)` and of
-`df = d f - (-1)^{|f|} f d` (M. Schlichting, *Hermitian K-theory, derived equivalences and
-Karoubi's fundamental theorem*, arXiv:1209.0848v3, §1.1, p. 7, and §9.1, p. 77).
+`df = d f - (-1)^{|f|} f d` (M. Schlichting, _Hermitian K-theory, derived equivalences and
+Karoubi's fundamental theorem_, arXiv:1209.0848v3, §1.1, p. 7, and §9.1, p. 77).
 
 * `DualityData.dualFunctor j`, `DualityData.can j`: the duality and the identification with the
   double dual, an isomorphism of complexes;
@@ -95,7 +95,7 @@ theorem dualMap_f {E F : CochainComplex C ℤ} (f : E ⟶ F) (n : ℤ) :
     (δ.dualMap j f).f n = δ.D.map (f.f (-j - n)).op :=
   rfl
 
-/-- **The shifted duality of cochain complexes**, a contravariant functor. -/
+/-- *The shifted duality of cochain complexes*, a contravariant functor. -/
 def dualFunctor : (CochainComplex C ℤ)ᵒᵖ ⥤ CochainComplex C ℤ where
   obj E := δ.dual j E.unop
   map f := δ.dualMap j f.unop
@@ -151,7 +151,7 @@ theorem dual_dual_d (E : CochainComplex C ℤ) (p : ℤ) :
   rw [Int.negOnePow_eq_iff]
   exact ⟨-j, by ring⟩
 
-/-- **The identification of a complex with its double dual** `can : E ≅ [[E, O[j]], O[j]]`. -/
+/-- *The identification of a complex with its double dual* `can : E ≅ [[E, O[j]], O[j]]`. -/
 def can (E : CochainComplex C ℤ) : E ≅ δ.dual j (δ.dual j E) :=
   HomologicalComplex.Hom.isoOfComponents (fun p ↦ canSign j p • δ.canX j E p) fun p q hpq ↦ by
     obtain rfl : p + 1 = q := hpq
@@ -180,7 +180,7 @@ theorem dual_XIsoOfEq (E : CochainComplex C ℤ) {n m : ℤ} (h : n = m) (h' : -
   subst h
   simp [HomologicalComplex.XIsoOfEq]
 
-/-- **The triangle identity**: the dual of `can` after `can` of the dual is the identity. -/
+/-- *The triangle identity*: the dual of `can` after `can` of the dual is the identity. -/
 theorem can_triangle (E : CochainComplex C ℤ) :
     (δ.can j (δ.dual j E)).hom ≫ δ.dualMap j (δ.can j E).hom = 𝟙 (δ.dual j E) := by
   ext n : 1

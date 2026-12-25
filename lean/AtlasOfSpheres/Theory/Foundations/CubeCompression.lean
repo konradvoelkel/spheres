@@ -33,7 +33,7 @@ namespace AtlasOfSpheres
 
 variable {E E' : Type*} [TopologicalSpace E] [TopologicalSpace E']
 
-/-- `φ : E → E'` **compresses `n`-cubes relative to their boundary**. -/
+/-- `φ : E → E'` *compresses `n`-cubes relative to their boundary*. -/
 def CubeCompression (n : ℕ) (φ : C(E, E')) : Prop :=
   ∀ (β : C(I^(Fin n), E')) (α : C(Cube.boundary (Fin n), E)), (∀ y, φ (α y) = β y) →
     ∃ F : C(I^(Fin n), E), (∀ y : Cube.boundary (Fin n), F y = α y) ∧
@@ -133,7 +133,7 @@ theorem cubeCompression_zero (hφ : ∀ y : E', ∃ x, Joined (φ x) y) : CubeCo
   · change γ.symm 1 = φ x
     exact γ.symm.target
 
-/-- **The first step of the compression**: the boundary of `β`, pushed through the cylinder of
+/-- *The first step of the compression*: the boundary of `β`, pushed through the cylinder of
 `φ`, extends to a homotopy of `β` in the mapping cylinder; its end `G` is `α` on the boundary, and
 `β` is homotopic to `proj ∘ G` relative to the boundary. -/
 theorem exists_cylinder_end {k : ℕ} (β : C(I^(Fin (k + 1)), E'))
@@ -162,7 +162,7 @@ theorem exists_cylinder_end {k : ℕ} (β : C(I^(Fin (k + 1)), E'))
       rw [proj_mkCyl]
       exact hαβ ⟨t, ht⟩⟩⟩
 
-/-- **An `m`-connected map compresses `n`-cubes for `n ≤ m`.** -/
+/-- *An `m`-connected map compresses `n`-cubes for `n ≤ m`.* -/
 theorem cubeCompression (hφ : φ.IsNConnected m) {n : ℕ} (hn : n ≤ m) : CubeCompression n φ := by
   rcases n with _ | k
   · exact cubeCompression_zero hφ.exists_joined

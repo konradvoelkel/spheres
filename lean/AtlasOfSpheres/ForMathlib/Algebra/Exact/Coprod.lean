@@ -37,14 +37,14 @@ namespace MonoidHom
 
 variable {A C G H : Type*} [Group A] [Group C] [CommGroup G] [Group H]
 
-/-- **A split exact sequence of groups is a product.** If `C --j--> G --d--> H` is exact with `j`
+/-- *A split exact sequence of groups is a product.* If `C --j--> G --d--> H` is exact with `j`
 injective, `G` is commutative and `s : A →* G` is a homomorphism such that `d ∘ s` is bijective,
 then `s.coprod j : A × C →* G` is bijective.
 
 Proof: if `s a * j c = 1`, then `d (s a) = 1` by exactness, so `a = 1` as `d ∘ s` is injective,
 and then `c = 1` as `j` is. For `g` in `G` choose `a` with `d (s a) = d g`; then `(s a)⁻¹ * g`
 is in the kernel of `d`, hence `j c` for some `c`, and `g = s a * j c`. -/
-@[to_additive /-- **A split exact sequence of additive groups is a product.** If
+@[to_additive /-- *A split exact sequence of additive groups is a product.* If
 `C --j--> G --d--> H` is exact with `j` injective, `G` is commutative and `s : A →+ G` is a
 homomorphism such that `d ∘ s` is bijective, then `s.coprod j : A × C →+ G` is bijective. -/]
 theorem bijective_coprod_of_mulExact (s : A →* G) (j : C →* G) (d : G →* H)

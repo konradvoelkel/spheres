@@ -384,7 +384,7 @@ def effectiveFactorization :
   MorphismProperty.functorialFactorizationData _ _
 
 variable (S) in
-/-- **The effective cover `f₀ E` of a motivic spectrum**: the small object argument for
+/-- *The effective cover `f₀ E` of a motivic spectrum*: the small object argument for
 `effectiveCells`, applied to `0 ⟶ E^{lf}`. -/
 def effectiveCover : MotSpectrumOn S ⥤ MotSpectrumOn S :=
   levelFibrant S ⋙ fromZeroArrow S ⋙ (effectiveFactorization S).Z

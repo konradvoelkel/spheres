@@ -7,7 +7,7 @@ import AtlasOfSpheres.Theory.Morel.MorelDatumInstances
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-**Morel's Theorem 2.24** (*`𝔸¹`-algebraic topology over a field*, manuscript, p. 73): for every
+*Morel's Theorem 2.24* (_`𝔸¹`-algebraic topology over a field_, manuscript, p. 73): for every
 field `F` and every integer `n` the sequence
 `0 → K^{MW}_n(F) → K^{MW}_n(F(T)) → ⊕_P K^{MW}_{n-1}(F[T]/P) → 0` is exact, `P` over the monic
 irreducible polynomials; and `∂_{(T)}([T]α) = α`, so that it splits on the left. This is Morel's
@@ -50,7 +50,7 @@ theorem coe_unitPartResidue_of_ord_eq_zero {F : Type*} [Field F] (v : Valuation 
   refine v.coe_unitPartResidue_eq_residue t ht (x := x) ?_
   rw [Valuation.coe_unitPart, ha, neg_zero, zpow_zero, mul_one, hx]
 
-/-! ### The residue field of a monic irreducible polynomial -/
+/-! ## The residue field of a monic irreducible polynomial -/
 
 namespace MonicIrreducible
 
@@ -215,7 +215,7 @@ end MonicIrreducible
 
 namespace MilnorWittK
 
-/-! ### Residues of symbols of units -/
+/-! ## Residues of symbols of units -/
 
 section Units
 
@@ -299,7 +299,7 @@ end Units
 
 variable {F : Type*} [Field F]
 
-/-! ### The residues on the filtration (piece A) -/
+/-! ## The residues on the filtration (piece A) -/
 
 /-- The polynomials of degree at most `d` are units at a `P` of degree greater than `d`. -/
 theorem _root_.AtlasOfSpheres.MonicIrreducible.ord_eq_zero_of_mem_degreeLEUnits {d : ℕ}
@@ -307,7 +307,7 @@ theorem _root_.AtlasOfSpheres.MonicIrreducible.ord_eq_zero_of_mem_degreeLEUnits 
     ∀ a ∈ degreeLEUnits F d, P.valuation.ord (a : RatFunc F) = 0 :=
   fun _ ha ↦ P.ord_eq_zero_of_mem_closure hd (Subgroup.subset_closure ha)
 
-/-- **The residue at `P` vanishes on `L_d`** for `d < deg P`. -/
+/-- *The residue at `P` vanishes on `L_d`* for `d < deg P`. -/
 theorem morelResidue_eq_zero_of_mem_polyFiltration {d : ℕ} (P : MonicIrreducible F)
     (hd : d < (P : F[X]).natDegree) {x : MilnorWittK (RatFunc F)} (hx : x ∈ polyFiltration F d) :
     morelResidue P.valuation P.unit P.ord_unit x = 0 :=
@@ -329,7 +329,7 @@ theorem morelResidue_sym_unit_mul_of_ne {d : ℕ} {P Q : MonicIrreducible F} (h 
     milnorWittTheta_eq_C_of_mem_symSubring _ _ _ (Q.ord_eq_zero_of_mem_degreeLEUnits hd) hb,
     ← map_mul, SerreExt.snd_C]
 
-/-! ### The quotient of `L_d` by the classes `a` with `[P] a ∈ L_d` (piece E) -/
+/-! ## The quotient of `L_d` by the classes `a` with `[P] a ∈ L_d` (piece E) -/
 
 section Section
 
@@ -526,7 +526,7 @@ private theorem eta_mul_sectionSym_neg_one :
     ← map_mul, ← map_zero (Ideal.Quotient.mk (leadingIdeal P d))]
   exact congrArg _ (Subtype.ext (eta_mul_hyperbolic (R := RatFunc F)))
 
-/-- **The map `K^{MW}_*(κ(P)) → L_d / (classes with [P] a ∈ L_d)`**, `[ḡ] ↦ [g]` for `g` of
+/-- *The map `K^{MW}_*(κ(P)) → L_d / (classes with [P] a ∈ L_d)`*, `[ḡ] ↦ [g]` for `g` of
 degree at most `d` (Morel, p. 76, the check of the four relations). -/
 def sectionHom : MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring) →+*
     polyFiltration F d ⧸ leadingIdeal P d :=
@@ -563,7 +563,7 @@ theorem specializationQuotient_mk (a : polyFiltration F d) :
       milnorWittSpecialization P.valuation P.unit P.ord_unit a.1 :=
   rfl
 
-/-- **The specialization is a left inverse of the section**: `s_P ∘ σ = id`. -/
+/-- *The specialization is a left inverse of the section*: `s_P ∘ σ = id`. -/
 theorem specializationQuotient_comp_sectionHom :
     (specializationQuotient P d hP).comp (sectionHom P d hP) = RingHom.id _ := by
   have hlt : d < (P : F[X]).natDegree := by omega
@@ -609,7 +609,7 @@ theorem sectionHom_surjective : Function.Surjective (sectionHom P d hP) := by
   exact hb'
 
 include hP in
-/-- **`K^{MW}_*(κ(P)) ≅ L_{d+1} / L_d` at `P`, for `P` of degree `d + 1`** (Morel's (2.4)): every
+/-- *`K^{MW}_*(κ(P)) ≅ L_{d+1} / L_d` at `P`, for `P` of degree `d + 1`* (Morel's (2.4)): every
 class of the residue field is the specialization of a `b ∈ L_d`, hence the residue of `[P] b`. -/
 theorem lift_residueField
     (y : MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring)) :
@@ -636,9 +636,9 @@ theorem sym_unit_mul_mem_of_specialization_eq_zero {b : MilnorWittK (RatFunc F)}
 
 end Section
 
-/-! ### Exactness and surjectivity (piece F) -/
+/-! ## Exactness and surjectivity (piece F) -/
 
-/-- **Exactness in the middle** of Theorem 2.24, for the whole ring: a class of `F(T)` without
+/-- *Exactness in the middle* of Theorem 2.24, for the whole ring: a class of `F(T)` without
 residues comes from `F`. -/
 theorem mem_range_map_C_of_forall_morelResidue_eq_zero {x : MilnorWittK (RatFunc F)}
     (h : ∀ P : MonicIrreducible F, morelResidue P.valuation P.unit P.ord_unit x = 0) :
@@ -742,7 +742,7 @@ private theorem exists_mem_forall_morelResidue_eq (d : ℕ)
     refine ⟨x₁ + x₂, add_mem hx₁m (polyFiltration_mono (Nat.le_succ d) hx₂m), fun Q ↦ ?_⟩
     rw [map_add, hx₂ Q, add_sub_cancel]
 
-/-- **Surjectivity** in Theorem 2.24, for the whole ring: every finite family of residues
+/-- *Surjectivity* in Theorem 2.24, for the whole ring: every finite family of residues
 occurs. -/
 theorem exists_forall_morelResidue_eq
     (y : (P : MonicIrreducible F) →
@@ -755,7 +755,7 @@ theorem exists_forall_morelResidue_eq
       (hfin.mem_toFinset.2 hP)) hfin
   exact ⟨x, hx⟩
 
-/-! ### The retraction at `T` -/
+/-! ## The retraction at `T` -/
 
 /-- On the constants, Serre's map of a valuation trivial on `F` is the map to the residue
 field. -/
@@ -775,7 +775,7 @@ theorem milnorWittTheta_map_C (v : Valuation (RatFunc F) ℤᵐ⁰) (t : (RatFun
     exact coe_unitPartResidue_of_ord_eq_zero v t ht h ⟨RatFunc.C (a : F), h1 _⟩ rfl
   · rw [RingHom.comp_apply, RingHom.comp_apply, map_eta, map_eta, milnorWittTheta_eta]
 
-/-- **`∂_{(T)}([T] α) = α`** for a constant class `α`. -/
+/-- *`∂_{(T)}([T] α) = α`* for a constant class `α`. -/
 theorem morelResidue_tAdic_sym_mul_map_C (x : MilnorWittK F) :
     morelResidue (tAdic F) (tUnit F) (ord_tAdic_X F) (sym (tUnit F) * map RatFunc.C x) =
       map (constantResidue (tAdic F) tAdic_C_le_one) x := by
@@ -788,7 +788,7 @@ theorem morelResidue_tAdic_sym_mul_map_C (x : MilnorWittK F) :
     simp
   rw [morelResidue_apply, h, twist_twist]
 
-/-! ### The degrees -/
+/-! ## The degrees -/
 
 /-- The components commute with the maps of rings. -/
 theorem component_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n : ℤ)
@@ -831,10 +831,10 @@ theorem component_morelResidue (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord
 
 end MilnorWittK
 
-/-! ### Morel's axiom (HA) -/
+/-! ## Morel's axiom (HA) -/
 
 open MilnorWittK in
-/-- **Morel's axiom (HA) for Milnor–Witt K-theory** (Theorem 2.24, p. 73, and (HA) (ii)): for
+/-- *Morel's axiom (HA) for Milnor–Witt K-theory* (Theorem 2.24, p. 73, and (HA) (ii)): for
 every field `F` and every integer `n` the sequence
 `0 → K^{MW}_n(F) → K^{MW}_n(F(T)) → ⊕_P K^{MW}_{n-1}(F[T]/P) → 0` is exact, and
 `∂_{(T)}([T]α) = α`. The residues are Morel's (`morelResidue`). -/

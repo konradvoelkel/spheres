@@ -84,8 +84,8 @@ lemma firstProd_natural (ν : C(C × M, M')) (hl : ∀ m, ν (c₀, m) = m₀')
 
 end RevProd
 
-/-- **The reversal of the cube turns the product with a reversed loop in the first coordinate into
-the product with the loop in the last coordinate.** For a pairing `ν : C × M → M'` that is based in
+/-- *The reversal of the cube turns the product with a reversed loop in the first coordinate into
+the product with the loop in the last coordinate.* For a pairing `ν : C × M → M'` that is based in
 each variable and a loop `κ` in `C`: the class of `(t₀, t) ↦ ν (κ (1 - t₀), γ t)`, read on the
 reversed cube, is the class of `(t, s) ↦ ν (κ s, γ' t)`, with `γ'` the loop `γ` on the reversed
 cube. -/
@@ -233,7 +233,7 @@ variable (κ : C(I, C)) (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀)
 def spaceAdj : R.space K ⟶ (MotSpaceFtOn.loops S).obj (R.space K') :=
   curryConst _ ((Functor.const _).map (circleTop κ h₀ h₁) ▷ _ ≫ R.spacePair₁ P)
 
-/-- **The suspension map of a pairing** `π_{n+1} Map(T(-), K) ⟶ π_{n+2} Map(T(-), K')`. -/
+/-- *The suspension map of a pairing* `π_{n+1} Map(T(-), K) ⟶ π_{n+2} Map(T(-), K')`. -/
 def pairPi (n : ℕ) : piGrp (R.space K) n ⟶ piGrp (R.space K') (n + 1) :=
   piGrpMap (R.spaceAdj P κ h₀ h₁) n ≫ loopsPiMap (R.space K') n
 
@@ -380,7 +380,7 @@ lemma fibreLoop_fibrePt (K : EqSpace.{u}) (U : SmFtSite S) :
 
 variable (κ : C(I, C)) (h₀ : κ 0 = c₀) (h₁ : κ 1 = c₀)
 
-/-- **The suspension of a pairing commutes with the passage from `𝔾ₘ`-loops to loops.** -/
+/-- *The suspension of a pairing commutes with the passage from `𝔾ₘ`-loops to loops.* -/
 theorem gmLoopsMap_pairPi_loopStep (n : ℕ) :
     gmLoopsMap (R.pairPi P κ h₀ h₁ n) ≫ loopStep l K' (n + 1) =
       loopStep l K n ≫ R.pairPi (P.loops ε) κ h₀ h₁ n := by
@@ -424,7 +424,7 @@ theorem gmLoopsMap_pairPi_loopStep (n : ℕ) :
   refine Eq.trans ?_ (R.topPi_pairPi (P.loops ε) κ h₀ h₁ U n _).symm
   exact congrArg _ (map_fibreLoop_fibrePi l K U n (fibreLoop_fibrePt l K U) a)
 
-/-- **The suspension of a pairing on iterated loops.** -/
+/-- *The suspension of a pairing on iterated loops.* -/
 theorem gmLoopsIterMap_pairPi_loopIter (n : ℕ) : ∀ (w : ℕ) {K K' : EqSpace.{u}}
     (P : Pairing C c₀ K K'),
     gmLoopsIterMap w (R.pairPi P κ h₀ h₁ n) ≫ loopIter l (n + 1) w K' =

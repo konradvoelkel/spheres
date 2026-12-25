@@ -62,7 +62,7 @@ associativity of the trace form; a version for other base fields is not formaliz
 
 ## References
 
-* I. Yokota, *Exceptional Lie groups*, arXiv:0902.0431v1, §4.1 (`𝔓`, `P × Q`, Lemma 4.1.1).
+* I. Yokota, _Exceptional Lie groups_, arXiv:0902.0431v1, §4.1 (`𝔓`, `P × Q`, Lemma 4.1.1).
 -/
 
 namespace AtlasOfSpheres
@@ -94,7 +94,7 @@ theorem albertCross_sub_right (X Y Z : CompactAlbertAlgebra ℂ) :
     albertCross X (Y - Z) = albertCross X Y - albertCross X Z := by
   rw [albertCross_comm, albertCross_sub_left, albertCross_comm Y, albertCross_comm Z]
 
-/-- **The trilinear form `(X × Y, Z)` is symmetric**: `(X × Y, Z) = (X, Y × Z)`. It is the
+/-- *The trilinear form `(X × Y, Z)` is symmetric*: `(X × Y, Z) = (X, Y × Z)`. It is the
 associativity of the trace form, `T((X ∘ Y) ∘ Z) = T(X ∘ (Y ∘ Z))`; the other terms of `X × Y` are
 symmetric as they stand. -/
 theorem albertForm_albertCross (X Y Z : CompactAlbertAlgebra ℂ) :
@@ -173,7 +173,7 @@ private theorem quad_swap (A B C D : CompactAlbertAlgebra ℂ) : quad A B C D = 
 
 /-! ### The identities -/
 
-/-- **The transpose of `X ∨ W` is `W ∨ X`**: `((X ∨ W) U, V) = (U, (W ∨ X) V)` for the trace form.
+/-- *The transpose of `X ∨ W` is `W ∨ X`*: `((X ∨ W) U, V) = (U, (W ∨ X) V)` for the trace form.
 The formula of `P × Q` (`freudenthalCross`) writes `ᵗφ` with it. -/
 theorem albertForm_albertVee (X W U V : CompactAlbertAlgebra ℂ) :
     albertForm (albertVee X W U) V = albertForm U (albertVee W X V) := by
@@ -189,7 +189,7 @@ theorem freudenthalSkew_comm (P Q : FreudenthalSpace) :
   simp only [freudenthalSkew]
   ring
 
-/-- **Yokota's Lemma 4.1.1 (3)**:
+/-- *Yokota's Lemma 4.1.1 (3)*:
 `(P × R) Q − (Q × R) P + ⅛ {Q, R} P − ⅛ {P, R} Q − ¼ {P, Q} R = 0`. -/
 theorem freudenthalCross_apply_swap (P Q R : FreudenthalSpace) :
     freudenthalCross P R Q - freudenthalCross Q R P + (8⁻¹ * freudenthalSkew Q R) • P
@@ -205,7 +205,7 @@ theorem freudenthalCross_apply_swap (P Q R : FreudenthalSpace) :
   simp only [tri_swap, albertCross_comm, albertForm_comm]
   refine ⟨by module, by module, by ring, by ring⟩
 
-/-- **Yokota's Lemma 4.1.1 (2)**: `(P × Q) P − (P × P) Q + ⅜ {P, Q} P = 0`, the case `(Q, P, P)` of
+/-- *Yokota's Lemma 4.1.1 (2)*: `(P × Q) P − (P × P) Q + ⅜ {P, Q} P = 0`, the case `(Q, P, P)` of
 (3). -/
 theorem freudenthalCross_apply_self (P Q : FreudenthalSpace) :
     freudenthalCross P Q P - freudenthalCross P P Q + (3 / 8 * freudenthalSkew P Q) • P = 0 := by
@@ -214,7 +214,7 @@ theorem freudenthalCross_apply_self (P Q : FreudenthalSpace) :
   rw [← h]
   module
 
-/-- **`P × Q` lies in the symplectic Lie algebra of `{·, ·}`**: `{(P × Q) R, S} = {(P × Q) S, R}`,
+/-- *`P × Q` lies in the symplectic Lie algebra of `{·, ·}`*: `{(P × Q) R, S} = {(P × Q) S, R}`,
 that is, `{(P × Q) R, S} + {R, (P × Q) S} = 0`. -/
 theorem freudenthalSkew_freudenthalCross (P Q R S : FreudenthalSpace) :
     freudenthalSkew (freudenthalCross P Q R) S = freudenthalSkew (freudenthalCross P Q S) R := by

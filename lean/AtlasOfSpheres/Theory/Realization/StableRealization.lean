@@ -16,7 +16,7 @@ sections over `ℂ` of the stable homotopy sheaf (`motivicStablePi`, the colimit
 * `stableTerm`: a class of `π_{s+2M,w+M}(S^{2M,M})(ℂ)` goes to the class in `π_{s+2M}(S^{2M})` of
   its map on complex points (`sphereVal`, the map behind the unstable `complexUnstable` too), and
   then to the stable stem.
-* `stableTerm_step`: **the `ℙ¹`-suspension goes to the twofold suspension**
+* `stableTerm_step`: *the `ℙ¹`-suspension goes to the twofold suspension*
   (`sphereVal_suspension`, `SphereValue.lean`): the simplicial suspension and the `𝔾ₘ`-suspension
   are smash products with a circle on complex points (`SphereSuspension.lean`), and these are
   TauCeti's suspension when the new coordinates of the cube and of the sphere come last
@@ -26,8 +26,8 @@ sections over `ℂ` of the stable homotopy sheaf (`motivicStablePi`, the colimit
   sheaves, and those of the sheaf of a presheaf are its value (`BaseSections.lean`), so compatible
   homomorphisms on the presheaves are a homomorphism on the sections of the colimit.
 * `complexStable`, `complexStable_ι`: the map, and its value on a term.
-* `stableTerm_zero`, `complexStable_ι_zero`: **on the first term of the sequence, stable complex
-  realization is `complexPiHom` followed by the stabilization**. `complexPiHom` is the map on the
+* `stableTerm_zero`, `complexStable_ι_zero`: *on the first term of the sequence, stable complex
+  realization is `complexPiHom` followed by the stabilization*. `complexPiHom` is the map on the
   homotopy presheaves from which the unstable `complexUnstable` is defined; the two use the same
   identifications (the list is in `RealizationMaps.lean`).
 
@@ -90,8 +90,8 @@ lemma abSectionsLift_natural (θ : P ⟶ Q) (f : P.obj (op (ftBase R)) →* Mult
   obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective x
   exact h a
 
-/-- **Compatible homomorphisms on the presheaves of a sequence are a homomorphism from the sections
-over the base of the colimit of their sheaves.** -/
+/-- *Compatible homomorphisms on the presheaves of a sequence are a homomorphism from the sections
+over the base of the colimit of their sheaves.* -/
 def colimSectionsHom (F : ℕ ⥤ (SmFtSite (Spec R))ᵒᵖ ⥤ GrpCat.{0})
     (f : ∀ n, (F.obj n).obj (op (ftBase R)) →* Multiplicative A)
     (h : ∀ n a, f (n + 1) (((F.map (homOfLE (n.le_add_right 1))).app (op (ftBase R))).hom a) =
@@ -161,8 +161,8 @@ def stableTerm (N m w : ℕ) (s : ℤ) (n : ℕ) :
   (AddMonoidHom.toMultiplicativeRight (stabClassical (2 * N + 2 * n) (m + w + 2 * n + 1) s)).comp
     (sphereVal G x hx (N + n) (N + n) (m + n) (w + n) (cubeOrder m w n) (sphereOrder N n))
 
-/-- **The first term of the sequence is `sphereVal` in the block orders, followed by the
-stabilization**: the same map on the points, in the same orders of the coordinates of the cube and
+/-- *The first term of the sequence is `sphereVal` in the block orders, followed by the
+stabilization*: the same map on the points, in the same orders of the coordinates of the cube and
 of the sphere, as in the unstable maps (`complexPiHom` is this `sphereVal` for the complex
 points). -/
 theorem stableTerm_zero (N m w : ℕ) (s : ℤ) :
@@ -222,7 +222,7 @@ lemma stablePi_stem (s w : ℤ) : s = ((stablePiDegree s w + stablePiWeight s w 
   have := stablePiDegree_eq s w
   omega
 
-/-- **Stable complex realization** `π_{s,w}(𝟙)(ℂ) ⟶ π^s_s`, the atlas map `complex_stable`. -/
+/-- *Stable complex realization* `π_{s,w}(𝟙)(ℂ) ⟶ π^s_s`, the atlas map `complex_stable`. -/
 def complexStable (s w : ℤ) :
     (baseSections (.of ℂ) AddCommGrpCat.{0}).obj (motivicStablePi (Spec (.of ℂ)) s w) →+
       StableStem s :=
@@ -243,8 +243,8 @@ theorem complexStable_ι (s w : ℤ) (n : ℕ) (hn : 1 ≤ stablePiStart s w + n
   exact colimSectionsHom_ι (A := StableStem s) (.of ℂ) _ _ (fun n ↦ stableLeg_step _ _ _ _ _ _ _ n
     (one_le_stablePiDegree s w) (stablePi_stem s w)) n x
 
-/-- **Stable complex realization on the first term of its sequence is `complexPiHom` followed by
-the stabilization** `π_{m+1+w}(S^{2N}) ⟶ π^s_s`, when the first sphere `S^{2N,N}` has positive
+/-- *Stable complex realization on the first term of its sequence is `complexPiHom` followed by
+the stabilization* `π_{m+1+w}(S^{2N}) ⟶ π^s_s`, when the first sphere `S^{2N,N}` has positive
 dimension. `complexPiHom` is the map on the homotopy presheaves from which unstable complex
 realization (`complexUnstable`) is defined; the comparison with `complexUnstable` itself is not
 stated. -/

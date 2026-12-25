@@ -73,7 +73,7 @@ def sphereImages (k : Type) [CommRing k] (G : Type) [TopologicalSpace G] (d : �
     ((singularHomologyFunctor (ModuleCat.{0} k) (d + 1)).obj (𝟙_ _)).map g
       (singularHomologyTopCatSphereGenerator k d)
 
-/-- **The reduction modulo two of a spherical class is a sum of classes `g_*[S^{d+1}]`.** A
+/-- *The reduction modulo two of a spherical class is a sum of classes `g_*[S^{d+1}]`.* A
 Hurewicz class is `p_* c` for a map `p : S^{d+1} → G` and a class `c` of the sphere
 (`GenLoop.hurewicz_eq_hurewicz_diskBoundaryGenLoop_comp`); the reduction is natural, and every class
 of `H_{d+1}(S^{d+1}; 𝔽₂)` is a multiple of the fundamental class. -/
@@ -99,7 +99,7 @@ theorem reductionModTwo_mem_span_sphereImages {d : ℕ}
   refine (congrArg (· ∈ S.toAddSubgroup) h').mpr ?_
   exact S.smul_mem r (Submodule.subset_span ⟨GenLoop.diskBoundaryMap p, rfl⟩)
 
-/-- **`H₂(Ω_b X; 𝔽₂)` is spanned by spherical classes** when `π₁(X, b)` and `π₂(X, b)` vanish:
+/-- *`H₂(Ω_b X; 𝔽₂)` is spanned by spherical classes* when `π₁(X, b)` and `π₂(X, b)` vanish:
 `Ω_b X` is then simply connected, its integral `H₂` consists of spherical classes (Hurewicz), and
 its integral `H₁ ≅ π₂(X, b)` vanishes, so the reduction `H₂(Ω_b X; ℤ) ⟶ H₂(Ω_b X; 𝔽₂)` is onto. -/
 theorem span_sphereImages_mooreLoopSpace_eq_top {X : Type} [TopologicalSpace X] (b : X)
@@ -127,7 +127,7 @@ theorem span_sphereImages_mooreLoopSpace_eq_top {X : Type} [TopologicalSpace X] 
 
 end Spherical
 
-/-- **`H_{n+2}(X, b)` vanishes with `H_{n+2}(X)`**, in cubical homology, as the homology
+/-- *`H_{n+2}(X, b)` vanishes with `H_{n+2}(X)`*, in cubical homology, as the homology
 suspension has it: a point has no reduced homology, so `H_{n+2}(X) ≅ H_{n+2}(X, b)`. -/
 theorem isZero_cubicalHomology_ofSubset_singleton {X : Type} [TopologicalSpace X] (b : X)
     (k : Type) [CommRing k] (n : ℕ) (h : IsZero (Hom' k (n + 2) (TopCat.of X))) :
@@ -142,7 +142,7 @@ theorem isZero_cubicalHomology_ofSubset_singleton {X : Type} [TopologicalSpace X
   exact (h.of_iso (asIso (P.singularHomologyπ (ModuleCat.of k k) (n + 2))).symm).of_iso
     (TopPair.singularCubicalHomologyIso k P (n + 2)).symm
 
-/-- **Products with spherical classes span `H₄(Ω_b X; 𝔽₂)`** for a space `X` that is
+/-- *Products with spherical classes span `H₄(Ω_b X; 𝔽₂)`* for a space `X` that is
 `2`-connected at `b` with `H₅(X; 𝔽₂) = 0`. The homology suspension `H₄(Ω_b X) ⟶ H₅(X, b)` is zero,
 so every class is a sum of products `z · y_j` with boundary loops of cubes
 (`AtlasOfSpheres.SuspensionKernel.exists_mem_boundaryLoopProducts`), and each `y_j` is a sum of

@@ -14,34 +14,34 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
 /-!
 # The map `x ↦ r_x(u)` of a sphere has degree `1 + (-1)ᵐ` up to sign
 
-Let $S^{m-1}$ be the unit sphere of a real inner product space $V$ of dimension $m$ and $u$ a
+Let $`S^{m-1}` be the unit sphere of a real inner product space $`V` of dimension $`m` and $`u` a
 unit vector. The map
-$$g : S^{m-1} \to S^{m-1}, \qquad g(x) = r_x(u) = u - 2 \langle x, u \rangle x,$$
-sends $x$ to the image of $u$ under the reflection in the hyperplane orthogonal to $x$. It is the
-first column of the characteristic map $x \mapsto r_x r_w$ of the bundle $SO(m+1) \to S^m$ (for
-$w$ orthogonal to $u = e_0$). Classically its degree is therefore the boundary map
-$\pi_m(S^m) \to \pi_{m-1}(SO(m))$ followed by $\pi_{m-1}(SO(m)) \to \pi_{m-1}(S^{m-1})$, on
+$$`g : S^{m-1} \to S^{m-1}, \qquad g(x) = r_x(u) = u - 2 \langle x, u \rangle x,`
+sends $`x` to the image of $`u` under the reflection in the hyperplane orthogonal to $`x`. It is the
+first column of the characteristic map $`x \mapsto r_x r_w` of the bundle $`SO(m+1) \to S^m` (for
+$`w` orthogonal to $`u = e_0`). Classically its degree is therefore the boundary map
+$`\pi_m(S^m) \to \pi_{m-1}(SO(m))` followed by $`\pi_{m-1}(SO(m)) \to \pi_{m-1}(S^{m-1})`, on
 generators; that step, the boundary of a generator, is
 `TauCeti.exists_generators_boundary_eq_map_characteristicMap`, in the file on the characteristic
-map of $SO(m)$. This file
-shows that the degree of $g$ is $1 + (-1)^m$ up to the choice of generators: $\pm 2$ for even $m$
-and $0$ for odd $m$.
+map of $`SO(m)`. This file
+shows that the degree of $`g` is $`1 + (-1)^m` up to the choice of generators: $`\pm 2` for even
+$`m` and $`0` for odd $`m`.
 
-The proof cuts the sphere along the equator orthogonal to $u$. The map $g$ sends the equator to
-$u$ and each open hemisphere bijectively onto the complement of $u$, and it is even. TauCeti's
-generalized loop of circles $\Gamma$ (`TauCeti.tangentCircleGenLoop`) sweeps the sphere once, the
-half $y_0 \le 1/2$ of its cube sweeping the hemisphere around $u$ and the other half its mirror
-image. So $g \circ \Gamma$ is the concatenation of two generalized loops: the collapsed upper half
-$\delta$, and $\sigma \circ \bar\delta$, where $\bar\delta$ is $\delta$ run backwards and $\sigma$
-is the reflection in the line of $u$. Both $\Gamma$ and $\delta$ collapse the boundary of the
-cube and are injective inside, so their classes generate. And $\sigma$ is a linear isometry of
-determinant $(-1)^{m-1}$ that fixes $u$, so it acts on $\pi_{m-1}(S^{m-1}, u)$ by that sign. Hence
-$g_*[\Gamma] = [\delta] \cdot \sigma_*([\delta]^{-1}) = [\delta]^{1 + (-1)^m}$.
+The proof cuts the sphere along the equator orthogonal to $`u`. The map $`g` sends the equator to
+$`u` and each open hemisphere bijectively onto the complement of $`u`, and it is even. TauCeti's
+generalized loop of circles $`\Gamma` (`TauCeti.tangentCircleGenLoop`) sweeps the sphere once, the
+half $`y_0 \le 1/2` of its cube sweeping the hemisphere around $`u` and the other half its mirror
+image. So $`g \circ \Gamma` is the concatenation of two generalized loops: the collapsed upper half
+$`\delta`, and $`\sigma \circ \bar\delta`, where $`\bar\delta` is $`\delta` run backwards and
+$`\sigma` is the reflection in the line of $`u`. Both $`\Gamma` and $`\delta` collapse the boundary
+of the cube and are injective inside, so their classes generate. And $`\sigma` is a linear isometry
+of determinant $`(-1)^{m-1}` that fixes $`u`, so it acts on $`\pi_{m-1}(S^{m-1}, u)` by that sign.
+Hence $`g_*[\Gamma] = [\delta] \cdot \sigma_*([\delta]^{-1}) = [\delta]^{1 + (-1)^m}`.
 
 ## Main definitions
 
-* `TauCeti.sphereReflectionMap`: the map $g(x) = r_x(u)$.
-* `TauCeti.reflectionHalfGenLoop`: the collapsed upper half $\delta$ of the generalized loop of
+* `TauCeti.sphereReflectionMap`: the map $`g(x) = r_x(u)`.
+* `TauCeti.reflectionHalfGenLoop`: the collapsed upper half $`\delta` of the generalized loop of
   circles.
 
 ## Main results
@@ -50,32 +50,32 @@ $g_*[\Gamma] = [\delta] \cdot \sigma_*([\delta]^{-1}) = [\delta]^{1 + (-1)^m}$.
   generates the first non-vanishing homotopy group.
 * `TauCeti.homotopyGroupMap_unitSphereMap`: a linear isometry that fixes a point of the sphere
   acts on the top homotopy group at that point by the sign of its determinant.
-* `TauCeti.map_sphereReflectionMap_tangentCircleGenLoop`: $g \circ \Gamma$ is the concatenation of
-  $\delta$ and $\sigma \circ \bar\delta$.
-* `TauCeti.exists_generators_map_sphereReflectionMap`: there are generators $a$ of
-  $\pi_{m-1}(S^{m-1}, p_0)$ and $b$ of $\pi_{m-1}(S^{m-1}, u)$ with $g_*(a) = b^{1 + (-1)^m}$.
-* `TauCeti.exists_map_sphereReflectionMap_eq_mul_self`: for even $m$ every square is in the image
-  of $g_*$.
-* `TauCeti.map_sphereReflectionMap_eq_one`: for odd $m$ the map $g_*$ is trivial.
+* `TauCeti.map_sphereReflectionMap_tangentCircleGenLoop`: $`g \circ \Gamma` is the concatenation of
+  $`\delta` and $`\sigma \circ \bar\delta`.
+* `TauCeti.exists_generators_map_sphereReflectionMap`: there are generators $`a` of
+  $`\pi_{m-1}(S^{m-1}, p_0)` and $`b` of $`\pi_{m-1}(S^{m-1}, u)` with $`g_*(a) = b^{1 + (-1)^m}`.
+* `TauCeti.exists_map_sphereReflectionMap_eq_mul_self`: for even $`m` every square is in the image
+  of $`g_*`.
+* `TauCeti.map_sphereReflectionMap_eq_one`: for odd $`m` the map $`g_*` is trivial.
 
 ## Generality
 
-Every real inner product space of finite dimension $m \ge 3$, written $m = n + 3$ so that the
-sphere has dimension $n + 2 \ge 2$ (the range of the Hurewicz theorem in TauCeti's form
-`HomotopyGroup.hurewiczAddEquiv`). The case $m = 2$, the map $z \mapsto -z^2$ of the circle, is not
-covered. The spaces live in `Type`, as TauCeti's Hurewicz homomorphism does.
+Every real inner product space of finite dimension $`m \ge 3`, written $`m = n + 3` so that the
+sphere has dimension $`n + 2 \ge 2` (the range of the Hurewicz theorem in TauCeti's form
+`HomotopyGroup.hurewiczAddEquiv`). The case $`m = 2`, the map $`z \mapsto -z^2` of the circle, is
+not covered. The spaces live in `Type`, as TauCeti's Hurewicz homomorphism does.
 
-The degree is stated with generators at the two base points $p_0$ and $u$, not as an integer: the
+The degree is stated with generators at the two base points $`p_0` and $`u`, not as an integer: the
 sign that compares the two generators is not proved. In homology the missing statement is that the
-Hurewicz class of $\delta$ is $(-1)^m$ times that of $\Gamma$ (the map $g$ on the upper hemisphere
-is the antipode after the doubling of the angle from $u$), which would give the degree
-$1 + (-1)^m$ itself. For even $m$ the sign does not change the image of $g_*$; for odd $m$ the
-degree is $0$ in any case.
+Hurewicz class of $`\delta` is $`(-1)^m` times that of $`\Gamma` (the map $`g` on the upper
+hemisphere is the antipode after the doubling of the angle from $`u`), which would give the degree
+$`1 + (-1)^m` itself. For even $`m` the sign does not change the image of $`g_*`; for odd $`m` the
+degree is $`0` in any case.
 
 ## References
 
 No source was read for this file. The fact is classical; a textbook that treats the
-characteristic map of $SO(m+1) \to S^m$ is N. Steenrod, *The Topology of Fibre Bundles*,
+characteristic map of $`SO(m+1) \to S^m` is N. Steenrod, _The Topology of Fibre Bundles_,
 Princeton University Press, 1951 (not read).
 -/
 
@@ -94,10 +94,10 @@ section Hurewicz
 
 variable {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
 
-/-- **A generalized loop with an invertible Hurewicz class generates the homotopy group**, in the
-first degree in which the homotopy groups of the space do not vanish: if $\pi_k(X, x)$ is trivial
-for $k < n + 2$ and the Hurewicz class of $p$ is an isomorphism $\mathbb{Z} \cong H_{n+2}(X)$,
-every class of $\pi_{n+2}(X, x)$ is a power of $b = [p]$. This is the Hurewicz theorem
+/-- *A generalized loop with an invertible Hurewicz class generates the homotopy group*, in the
+first degree in which the homotopy groups of the space do not vanish: if $`\pi_k(X, x)` is trivial
+for $`k < n + 2` and the Hurewicz class of $`p` is an isomorphism $`\mathbb{Z} \cong H_{n+2}(X)`,
+every class of $`\pi_{n+2}(X, x)` is a power of $`b = [p]`. This is the Hurewicz theorem
 (`HomotopyGroup.hurewiczAddEquiv`, TauCeti) read backwards. -/
 theorem exists_eq_zpow_of_isIso_hurewicz
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x)) (p : Ω^ (Fin (n + 2)) X x)
@@ -118,13 +118,13 @@ theorem exists_eq_zpow_of_isIso_hurewicz
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **A linear isometry acts on the top homotopy group of a sphere by the sign of its
-determinant.** Let $S$ be the unit sphere of a real inner product space of dimension $n + 3$ and
-$f$ a linear isometry that fixes the point $x$ of $S$. Then $f_* a = a^{\operatorname{sign} \det f}$
-for $a \in \pi_{n+2}(S, x)$.
+/-- *A linear isometry acts on the top homotopy group of a sphere by the sign of its
+determinant.* Let $`S` be the unit sphere of a real inner product space of dimension $`n + 3` and
+$`f` a linear isometry that fixes the point $`x` of $`S`. Then
+$`f_* a = a^{\operatorname{sign} \det f}` for $`a \in \pi_{n+2}(S, x)`.
 
-Proof: the Hurewicz map $\pi_{n+2}(S, x) \to H_{n+2}(S)$ is an isomorphism and natural, and $f$
-acts on $H_{n+2}(S)$ by the sign of its determinant
+Proof: the Hurewicz map $`\pi_{n+2}(S, x) \to H_{n+2}(S)` is an isomorphism and natural, and $`f`
+acts on $`H_{n+2}(S)` by the sign of its determinant
 (`singularHomologyFunctor_map_unitSphereMap`, TauCeti). -/
 theorem homotopyGroupMap_unitSphereMap (hE : finrank ℝ E = n + 3) (f : E →ₗᵢ[ℝ] E)
     {x : sphere (0 : E) 1} (hx : f.unitSphereMap x = x)
@@ -147,7 +147,7 @@ section ReflectionMap
 
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u : V}
 
-/-- The reflection of the unit vector $u$ in the hyperplane orthogonal to the unit vector $x$ is a
+/-- The reflection of the unit vector $`u` in the hyperplane orthogonal to the unit vector $`x` is a
 unit vector. -/
 lemma norm_sub_two_inner_smul {x : V} (hx : ‖x‖ = 1) (hu : ‖u‖ = 1) :
     ‖u - (2 * ⟪x, u⟫) • x‖ = 1 := by
@@ -157,10 +157,10 @@ lemma norm_sub_two_inner_smul {x : V} (hx : ‖x‖ = 1) (hu : ‖u‖ = 1) :
     ring
   exact (sq_eq_sq₀ (norm_nonneg _) zero_le_one).1 h
 
-/-- **The map $x \mapsto r_x(u) = u - 2 \langle x, u \rangle x$ of the unit sphere**: the image of
-the unit vector $u$ under the reflection in the hyperplane orthogonal to $x$. It is even, sends the
-equator orthogonal to $u$ to $u$, and each open hemisphere bijectively onto the complement
-of $u$. -/
+/-- *The map $`x \mapsto r_x(u) = u - 2 \langle x, u \rangle x` of the unit sphere*: the image of
+the unit vector $`u` under the reflection in the hyperplane orthogonal to $`x`. It is even, sends
+the equator orthogonal to $`u` to $`u`, and each open hemisphere bijectively onto the complement
+of $`u`. -/
 def sphereReflectionMap (hu : ‖u‖ = 1) : C(sphere (0 : V) 1, sphere (0 : V) 1) where
   toFun x := ⟨u - (2 * ⟪(x : V), u⟫) • (x : V), mem_sphere_zero_iff_norm.2
     (norm_sub_two_inner_smul (mem_sphere_zero_iff_norm.1 x.property) hu)⟩
@@ -173,14 +173,14 @@ lemma coe_sphereReflectionMap_apply (x : sphere (0 : V) 1) :
     (sphereReflectionMap hu x : V) = u - (2 * ⟪(x : V), u⟫) • (x : V) :=
   rfl
 
-/-- The height of $r_x(u)$ over the equator: $1 - 2 \langle x, u \rangle^2$. -/
+/-- The height of $`r_x(u)` over the equator: $`1 - 2 \langle x, u \rangle^2`. -/
 lemma inner_sphereReflectionMap (x : sphere (0 : V) 1) :
     ⟪(sphereReflectionMap hu x : V), u⟫ = 1 - 2 * ⟪(x : V), u⟫ ^ 2 := by
   rw [coe_sphereReflectionMap_apply, inner_sub_left, real_inner_smul_left,
     real_inner_self_eq_norm_sq, hu]
   ring
 
-/-- The map $x \mapsto r_x(u)$ takes the value $u$ exactly on the equator orthogonal to $u$. -/
+/-- The map $`x \mapsto r_x(u)` takes the value $`u` exactly on the equator orthogonal to $`u`. -/
 lemma coe_sphereReflectionMap_eq_iff (x : sphere (0 : V) 1) :
     (sphereReflectionMap hu x : V) = u ↔ ⟪(x : V), u⟫ = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -189,9 +189,9 @@ lemma coe_sphereReflectionMap_eq_iff (x : sphere (0 : V) 1) :
     exact (pow_eq_zero_iff two_ne_zero).1 (by linarith)
   · rw [coe_sphereReflectionMap_apply, h, mul_zero, zero_smul, sub_zero]
 
-/-- **The map $x \mapsto r_x(u)$ is injective on the open hemisphere around $u$.** The height
-$1 - 2 \langle x, u \rangle^2$ of the image determines $\langle x, u \rangle > 0$, and then
-$x = (u - r_x(u)) / (2 \langle x, u \rangle)$. -/
+/-- *The map $`x \mapsto r_x(u)` is injective on the open hemisphere around $`u`.* The height
+$`1 - 2 \langle x, u \rangle^2` of the image determines $`\langle x, u \rangle > 0`, and then
+$`x = (u - r_x(u)) / (2 \langle x, u \rangle)`. -/
 theorem sphereReflectionMap_injOn {x y : sphere (0 : V) 1} (hx : 0 < ⟪(x : V), u⟫)
     (hy : 0 < ⟪(y : V), u⟫) (h : sphereReflectionMap hu x = sphereReflectionMap hu y) : x = y := by
   have h1 := inner_sphereReflectionMap hu x
@@ -201,8 +201,8 @@ theorem sphereReflectionMap_injOn {x y : sphere (0 : V) 1} (hx : 0 < ⟪(x : V),
   rw [coe_sphereReflectionMap_apply, coe_sphereReflectionMap_apply, ha, sub_right_inj] at h2
   exact Subtype.ext (smul_right_injective V (by positivity) h2)
 
-/-- **The map $x \mapsto r_x(u)$ sends the open hemisphere around $u$ onto the complement of
-$u$**: a unit vector $q \ne u$ is $r_x(u)$ for $x = (u - q) / \|u - q\|$. -/
+/-- *The map $`x \mapsto r_x(u)` sends the open hemisphere around $`u` onto the complement of
+$`u`*: a unit vector $`q \ne u` is $`r_x(u)` for $`x = (u - q) / \|u - q\|`. -/
 theorem exists_sphereReflectionMap_eq {q : sphere (0 : V) 1} (hq : (q : V) ≠ u) :
     ∃ x : sphere (0 : V) 1, 0 < ⟪(x : V), u⟫ ∧ sphereReflectionMap hu x = q := by
   have hqn : ‖(q : V)‖ = 1 := mem_sphere_zero_iff_norm.1 q.property
@@ -228,9 +228,9 @@ theorem exists_sphereReflectionMap_eq {q : sphere (0 : V) 1} (hq : (q : V) ≠ u
   rw [coe_sphereReflectionMap_apply, hxu, smul_smul, mul_inv_cancel₀ (by positivity), one_smul,
     sub_sub_cancel]
 
-/-- **The map $x \mapsto r_x(u)$ and the reflection in the equator.** Reflecting $x$ in the
-hyperplane orthogonal to $u$ changes $r_x(u)$ by the reflection in the line of $u$, the isometry
-that fixes $u$ and is $-1$ on the hyperplane orthogonal to $u$. -/
+/-- *The map $`x \mapsto r_x(u)` and the reflection in the equator.* Reflecting $`x` in the
+hyperplane orthogonal to $`u` changes $`r_x(u)` by the reflection in the line of $`u`, the isometry
+that fixes $`u` and is $`-1` on the hyperplane orthogonal to $`u`. -/
 lemma sub_two_inner_smul_reflect (hu : ‖u‖ = 1) (x : V) :
     u - (2 * ⟪x - (2 * ⟪x, u⟫) • u, u⟫) • (x - (2 * ⟪x, u⟫) • u) =
       (ℝ ∙ u).reflection (u - (2 * ⟪x, u⟫) • x) := by
@@ -249,8 +249,8 @@ section Halves
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u : V} {k : ℕ}
   {p₀ : sphereEquator u}
 
-/-- Reflecting a point of the circle through $p$ tangent to $u$ in the hyperplane orthogonal to
-$u$ is running the circle backwards. -/
+/-- Reflecting a point of the circle through $`p` tangent to $`u` in the hyperplane orthogonal to
+$`u` is running the circle backwards. -/
 lemma tangentCircle_two_pi_sub {p q : V} (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫ = 0) (hqu : ⟪q, u⟫ = 0)
     (θ : ℝ) :
     tangentCircle p u q (2 * π - θ) =
@@ -275,8 +275,8 @@ lemma inner_tangentCircleGenLoop (y : I^(Fin (k + 1))) :
   rw [coe_tangentCircleGenLoop_apply, inner_tangentCircle hu (mem_sphereEquator.1 p₀.property)
     (mem_sphereEquator.1 (c _).property)]
 
-/-- On the half $y_0 \le 1/2$ of the cube the generalized loop of circles lies in the closed
-hemisphere around $u$. -/
+/-- On the half $`y_0 \le 1/2` of the cube the generalized loop of circles lies in the closed
+hemisphere around $`u`. -/
 lemma inner_tangentCircleGenLoop_cubeLeftHalf_nonneg (y : I^(Fin (k + 1))) :
     0 ≤ ⟪(tangentCircleGenLoop hu c (cubeLeftHalf 0 y) : V), u⟫ := by
   rw [inner_tangentCircleGenLoop, coe_cubeLeftHalf_apply_self]
@@ -286,8 +286,8 @@ lemma inner_tangentCircleGenLoop_cubeLeftHalf_nonneg (y : I^(Fin (k + 1))) :
   · have := (y 0).property.2
     nlinarith [Real.pi_pos]
 
-/-- The generalized loop of circles is at $p_0$ only on the boundary of the cube, if the
-generalized loop $c$ of the equator identifies only points of the boundary. -/
+/-- The generalized loop of circles is at $`p_0` only on the boundary of the cube, if the
+generalized loop $`c` of the equator identifies only points of the boundary. -/
 lemma mem_boundary_of_tangentCircleGenLoop_eq
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k))
@@ -300,11 +300,11 @@ lemma mem_boundary_of_tangentCircleGenLoop_eq
   · exact h ▸ h0
   · exact h.1
 
-/-- **The upper half of the sphere, collapsed along the equator.** For a generalized loop $c$ of
-the equator at $p_0$, the generalized loop $y \mapsto r_{\Gamma(y_0/2, y')}(u)$ of the sphere at
-$u$, where $\Gamma$ is the generalized loop of circles through the points of $c$
-(`TauCeti.tangentCircleGenLoop`): the half $y_0 \le 1/2$ of $\Gamma$ sweeps the closed hemisphere
-around $u$, and $x \mapsto r_x(u)$ sends its boundary, the equator, to $u$. -/
+/-- *The upper half of the sphere, collapsed along the equator.* For a generalized loop $`c` of
+the equator at $`p_0`, the generalized loop $`y \mapsto r_{\Gamma(y_0/2, y')}(u)` of the sphere at
+$`u`, where $`\Gamma` is the generalized loop of circles through the points of $`c`
+(`TauCeti.tangentCircleGenLoop`): the half $`y_0 \le 1/2` of $`\Gamma` sweeps the closed hemisphere
+around $`u`, and $`x \mapsto r_x(u)` sends its boundary, the equator, to $`u`. -/
 def reflectionHalfGenLoop : Ω^ (Fin (k + 1)) (sphere (0 : V) 1)
     (⟨u, mem_sphere_zero_iff_norm.2 hu⟩ : sphere (0 : V) 1) :=
   ⟨(sphereReflectionMap hu).comp ((tangentCircleGenLoop hu c).val.comp (cubeLeftHalf 0)),
@@ -320,14 +320,14 @@ def reflectionHalfGenLoop : Ω^ (Fin (k + 1)) (sphere (0 : V) 1)
       | succ j =>
         rw [GenLoop.boundary c (Fin.tail y) ⟨j, hi⟩, sub_self, norm_zero, zero_div, zero_mul]⟩
 
-/-- The upper half of the sphere, collapsed along the equator, is $x \mapsto r_x(u)$ after the
-half $y_0 \le 1/2$ of the generalized loop of circles. -/
+/-- The upper half of the sphere, collapsed along the equator, is $`x \mapsto r_x(u)` after the
+half $`y_0 \le 1/2` of the generalized loop of circles. -/
 lemma reflectionHalfGenLoop_apply (y : I^(Fin (k + 1))) :
     reflectionHalfGenLoop hu c y =
       sphereReflectionMap hu (tangentCircleGenLoop hu c (cubeLeftHalf 0 y)) :=
   rfl
 
-/-- The value of $x \mapsto r_x(u)$ on the equator, as a point of the sphere. -/
+/-- The value of $`x \mapsto r_x(u)` on the equator, as a point of the sphere. -/
 lemma sphereReflectionMap_of_inner_eq_zero {x : sphere (0 : V) 1} (hx : ⟪(x : V), u⟫ = 0) :
     sphereReflectionMap hu x = ⟨u, mem_sphere_zero_iff_norm.2 hu⟩ :=
   Subtype.ext ((coe_sphereReflectionMap_eq_iff hu x).2 hx)
@@ -343,7 +343,7 @@ lemma cubeLeftHalf_injective {N : Type*} [DecidableEq N] (i : N) :
   · have h' := congrFun h j
     rwa [cubeLeftHalf_apply_of_ne hj, cubeLeftHalf_apply_of_ne hj] at h'
 
-/-- Where the half $y_0 \le 1/2$ of the generalized loop of circles meets the equator, the point
+/-- Where the half $`y_0 \le 1/2` of the generalized loop of circles meets the equator, the point
 of the cube is on the boundary. -/
 lemma mem_boundary_of_inner_tangentCircleGenLoop_cubeLeftHalf_eq_zero
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
@@ -364,10 +364,10 @@ lemma mem_boundary_of_inner_tangentCircleGenLoop_cubeLeftHalf_eq_zero
     have hlt : (y 0 : ℝ) < 1 := lt_of_le_of_ne (y 0).property.2 h1
     exact (Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])).ne' h
 
-/-- **The collapsed upper half covers the sphere off $u$**, when $c$ covers the equator off
-$p_0$: a point $q \ne u$ is $r_x(u)$ for a point $x$ of the open hemisphere around $u$
+/-- *The collapsed upper half covers the sphere off $`u`*, when $`c` covers the equator off
+$`p_0`: a point $`q \ne u` is $`r_x(u)` for a point $`x` of the open hemisphere around $`u`
 (`exists_sphereReflectionMap_eq`), and the circles sweep that hemisphere in the half
-$y_0 < 1/2$ of the cube. -/
+$`y_0 < 1/2` of the cube. -/
 theorem exists_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     {q : sphere (0 : V) 1} (hq : q ≠ ⟨u, mem_sphere_zero_iff_norm.2 hu⟩) :
     ∃ y, reflectionHalfGenLoop hu c y = q := by
@@ -387,9 +387,9 @@ theorem exists_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, c 
   rw [reflectionHalfGenLoop_apply, cubeLeftHalf_update (mul_div_cancel_left₀ _ two_ne_zero),
     Function.update_eq_self]
 
-/-- **The collapsed upper half identifies only points of the boundary**, when $c$ covers the
-equator off $p_0$ and identifies only points of the boundary: the points over the equator are on
-the boundary of the cube, and off the equator $x \mapsto r_x(u)$ is injective on the hemisphere
+/-- *The collapsed upper half identifies only points of the boundary*, when $`c` covers the
+equator off $`p_0` and identifies only points of the boundary: the points over the equator are on
+the boundary of the cube, and off the equator $`x \mapsto r_x(u)` is injective on the hemisphere
 (`sphereReflectionMap_injOn`) and so are the circles (`eq_or_of_tangentCircleGenLoop_eq`). -/
 theorem eq_or_of_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k))
@@ -414,7 +414,7 @@ theorem eq_or_of_reflectionHalfGenLoop_eq (hsurj : ∀ q, q ≠ p₀ → ∃ y, 
       exact absurd hy (lt_irrefl _)
 
 /-- Running the generalized loop of circles backwards in the first coordinate is reflecting it in
-the hyperplane orthogonal to $u$. -/
+the hyperplane orthogonal to $`u`. -/
 lemma coe_tangentCircleGenLoop_of_symm {t z : I^(Fin (k + 1))} (h0 : (z 0 : ℝ) = 1 - t 0)
     (ht : Fin.tail z = Fin.tail t) :
     (tangentCircleGenLoop hu c z : V) = (tangentCircleGenLoop hu c t : V) -
@@ -424,20 +424,20 @@ lemma coe_tangentCircleGenLoop_of_symm {t z : I^(Fin (k + 1))} (h0 : (z 0 : ℝ)
     tangentCircle_two_pi_sub hu (mem_sphereEquator.1 p₀.property)
       (mem_sphereEquator.1 (c _).property)]
 
-/-- The reflection in the line of $u$ fixes $u$. -/
+/-- The reflection in the line of $`u` fixes $`u`. -/
 lemma unitSphereMap_reflection_self :
     (ℝ ∙ u).reflection.toLinearIsometry.unitSphereMap ⟨u, mem_sphere_zero_iff_norm.2 hu⟩ =
       ⟨u, mem_sphere_zero_iff_norm.2 hu⟩ :=
   Subtype.ext <| (LinearIsometry.coe_unitSphereMap_apply _ _).trans
     (Submodule.reflection_mem_subspace_eq_self (Submodule.mem_span_singleton_self u))
 
-/-- **The map $x \mapsto r_x(u)$ on the generalized loop of circles is two copies of the collapsed
-upper half**, the second one run backwards and reflected in the line of $u$:
-$$g \circ \Gamma = \delta \ast (\sigma \circ \bar\delta), \qquad g(x) = r_x(u),$$
-with $\Gamma$ the generalized loop of circles, $\delta$ its collapsed upper half
-(`reflectionHalfGenLoop`) and $\sigma$ the reflection in the line of $u$. The lower half of
-$\Gamma$ is the upper half reflected in the hyperplane orthogonal to $u$, and $g$ turns that
-reflection into $\sigma$ (`sub_two_inner_smul_reflect`). -/
+/-- *The map $`x \mapsto r_x(u)` on the generalized loop of circles is two copies of the collapsed
+upper half*, the second one run backwards and reflected in the line of $`u`:
+$$`g \circ \Gamma = \delta \ast (\sigma \circ \bar\delta), \qquad g(x) = r_x(u),`
+with $`\Gamma` the generalized loop of circles, $`\delta` its collapsed upper half
+(`reflectionHalfGenLoop`) and $`\sigma` the reflection in the line of $`u`. The lower half of
+$`\Gamma` is the upper half reflected in the hyperplane orthogonal to $`u`, and $`g` turns that
+reflection into $`\sigma` (`sub_two_inner_smul_reflect`). -/
 theorem map_sphereReflectionMap_tangentCircleGenLoop
     (hg : sphereReflectionMap hu (p₀ : sphere (0 : V) 1) = ⟨u, mem_sphere_zero_iff_norm.2 hu⟩) :
     GenLoop.map (sphereReflectionMap hu) hg (tangentCircleGenLoop hu c) =
@@ -483,8 +483,8 @@ section Degree
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u : V} {n : ℕ}
   {p₀ : sphereEquator u}
 
-/-- The reflection in the line of $u$ has determinant $(-1)^{m-1}$ on a space of dimension
-$m = n + 3$: it is $-1$ on the hyperplane orthogonal to $u$. -/
+/-- The reflection in the line of $`u` has determinant $`(-1)^{m-1}` on a space of dimension
+$`m = n + 3`: it is $`-1` on the hyperplane orthogonal to $`u`. -/
 lemma det_reflection_span_singleton (hV : finrank ℝ V = n + 3) (hu : ‖u‖ = 1) :
     LinearMap.det (ℝ ∙ u).reflection.toLinearIsometry.toLinearMap = (-1) ^ (n + 2) := by
   have : Fact (finrank ℝ V = n + 2 + 1) := ⟨hV⟩
@@ -493,15 +493,15 @@ lemma det_reflection_span_singleton (hV : finrank ℝ V = n + 3) (hu : ‖u‖ =
   rw [hr, Submodule.det_reflection, Submodule.finrank_orthogonal_span_singleton (n := n + 2)
     (norm_ne_zero_iff.1 (by rw [hu]; exact one_ne_zero))]
 
-/-- **The map $x \mapsto r_x(u)$ sends the class of the circles to the $(1 + (-1)^m)$-th power of
-the class of the collapsed upper half**, on the unit sphere of a space of dimension $m = n + 3$:
-$$g_*[\Gamma] = [\delta]^{1 + (-1)^m} \in \pi_{m-1}(S^{m-1}, u).$$
+/-- *The map $`x \mapsto r_x(u)` sends the class of the circles to the $`(1 + (-1)^m)`-th power of
+the class of the collapsed upper half*, on the unit sphere of a space of dimension $`m = n + 3`:
+$$`g_*[\Gamma] = [\delta]^{1 + (-1)^m} \in \pi_{m-1}(S^{m-1}, u).`
 
-Proof: $g \circ \Gamma$ is the concatenation of $\delta$ and of $\sigma \circ \bar\delta$
+Proof: $`g \circ \Gamma` is the concatenation of $`\delta` and of $`\sigma \circ \bar\delta`
 (`map_sphereReflectionMap_tangentCircleGenLoop`), so its class is
-$[\delta] \cdot \sigma_*([\delta]^{-1})$. The reflection $\sigma$ in the line of $u$ is a linear
-isometry of determinant $(-1)^{m-1}$ that fixes $u$, so it acts on $\pi_{m-1}(S^{m-1}, u)$ by that
-sign (`homotopyGroupMap_unitSphereMap`). -/
+$`[\delta] \cdot \sigma_*([\delta]^{-1})`. The reflection $`\sigma` in the line of $`u` is a linear
+isometry of determinant $`(-1)^{m-1}` that fixes $`u`, so it acts on $`\pi_{m-1}(S^{m-1}, u)` by
+that sign (`homotopyGroupMap_unitSphereMap`). -/
 theorem map_sphereReflectionMap_mk_tangentCircleGenLoop (hV : finrank ℝ V = n + 3)
     (hu : ‖u‖ = 1) (c : Ω^ (Fin (n + 1)) (sphereEquator u) p₀)
     (hg : sphereReflectionMap hu (p₀ : sphere (0 : V) 1) = ⟨u, mem_sphere_zero_iff_norm.2 hu⟩)
@@ -531,15 +531,15 @@ theorem map_sphereReflectionMap_mk_tangentCircleGenLoop (hV : finrank ℝ V = n 
   · rw [(Odd.add_even hn even_two).neg_one_pow, (Odd.add_odd hn (by decide)).neg_one_pow]
     simp [pow_two]
 
-/-- **The degree of $x \mapsto r_x(u)$ is $1 + (-1)^m$, up to the choice of generators.** On the
-unit sphere $S^{m-1}$ of a real inner product space of dimension $m = n + 3$, with $u$ a unit
-vector and $p_0$ a point of the equator orthogonal to $u$, there are generators $a$ of
-$\pi_{m-1}(S^{m-1}, p_0)$ and $b$ of $\pi_{m-1}(S^{m-1}, u)$ such that
-$$g_*(a) = b^{1 + (-1)^m}, \qquad g(x) = r_x(u) = u - 2 \langle x, u \rangle x.$$
+/-- *The degree of $`x \mapsto r_x(u)` is $`1 + (-1)^m`, up to the choice of generators.* On the
+unit sphere $`S^{m-1}` of a real inner product space of dimension $`m = n + 3`, with $`u` a unit
+vector and $`p_0` a point of the equator orthogonal to $`u`, there are generators $`a` of
+$`\pi_{m-1}(S^{m-1}, p_0)` and $`b` of $`\pi_{m-1}(S^{m-1}, u)` such that
+$$`g_*(a) = b^{1 + (-1)^m}, \qquad g(x) = r_x(u) = u - 2 \langle x, u \rangle x.`
 
-Proof: $a$ is the class of the generalized loop of circles through the points of a generalized
+Proof: $`a` is the class of the generalized loop of circles through the points of a generalized
 loop of the equator that collapses the boundary of its cube and is injective inside
-(`exists_genLoop_sphereEquator`, TauCeti), and $b$ the class of its collapsed upper half. Both
+(`exists_genLoop_sphereEquator`, TauCeti), and $`b` the class of its collapsed upper half. Both
 cover the sphere off the base point and identify only points of the boundary
 (`eq_or_of_reflectionHalfGenLoop_eq`), so their Hurewicz classes are isomorphisms and they
 generate (`exists_eq_zpow_of_isIso_hurewicz`). The relation is
@@ -565,9 +565,9 @@ theorem exists_generators_map_sphereReflectionMap (hV : finrank ℝ V = n + 3) (
     exists_eq_zpow_of_isIso_hurewicz (hS _) (reflectionHalfGenLoop hu c) rfl,
     map_sphereReflectionMap_mk_tangentCircleGenLoop hV hu c hg rfl rfl⟩
 
-/-- **In even dimension $m$ every square is in the image of $x \mapsto r_x(u)$**: on the sphere
-$S^{m-1}$ of a space of even dimension $m = n + 3$, for every $y \in \pi_{m-1}(S^{m-1}, u)$ there
-is $z \in \pi_{m-1}(S^{m-1}, p_0)$ with $g_*(z) = y^2$. This is degree $\pm 2$
+/-- *In even dimension $`m` every square is in the image of $`x \mapsto r_x(u)`*: on the sphere
+$`S^{m-1}` of a space of even dimension $`m = n + 3`, for every $`y \in \pi_{m-1}(S^{m-1}, u)` there
+is $`z \in \pi_{m-1}(S^{m-1}, p_0)` with $`g_*(z) = y^2`. This is degree $`\pm 2`
 (`exists_generators_map_sphereReflectionMap`). -/
 theorem exists_map_sphereReflectionMap_eq_mul_self (hV : finrank ℝ V = n + 3) (hn : Odd n)
     (hu : ‖u‖ = 1) (p₀ : sphereEquator u)
@@ -583,9 +583,9 @@ theorem exists_map_sphereReflectionMap_eq_mul_self (hV : finrank ℝ V = n + 3) 
   congr 1
   ring
 
-/-- **In odd dimension $m$ the map $x \mapsto r_x(u)$ is trivial on the top homotopy group**: on
-the sphere $S^{m-1}$ of a space of odd dimension $m = n + 3$, $g_*(z) = 1$ for every
-$z \in \pi_{m-1}(S^{m-1}, p_0)$. This is degree $0$
+/-- *In odd dimension $`m` the map $`x \mapsto r_x(u)` is trivial on the top homotopy group*: on
+the sphere $`S^{m-1}` of a space of odd dimension $`m = n + 3`, $`g_*(z) = 1` for every
+$`z \in \pi_{m-1}(S^{m-1}, p_0)`. This is degree $`0`
 (`exists_generators_map_sphereReflectionMap`). -/
 theorem map_sphereReflectionMap_eq_one (hV : finrank ℝ V = n + 3) (hn : Even n)
     (hu : ‖u‖ = 1) (p₀ : sphereEquator u)

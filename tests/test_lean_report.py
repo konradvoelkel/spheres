@@ -435,7 +435,7 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
     assert gw["items"] == ["motivic_stable_pi_0_0_r", "morel_stable_zero_line"]
     assert gw["decl"] == "AtlasOfSpheres.Companions.gw_real"
     assert "Companion of" not in gw["text"] and gw["text"].startswith(
-        "/-- **GW(ℝ)"
+        "/-- *GW(ℝ)"
     )
     assert re.search(r"\(Sylvester\).*-/\ntheorem gw_real", gw["text"], re.S)
     assert [u["name"] for u in gw["uses"]] == ["gwNegOne", "gwRealOfInt"]
@@ -468,8 +468,8 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
     f = tmp_path / "lean" / R.COMPANIONS
     f.write_text(
         f.read_text(encoding="utf-8").replace(
-            "Companion of: motivic_stable_pi_0_0_r,",
-            "Companion of: no_such_item,",
+            "Companion of: `motivic_stable_pi_0_0_r`,",
+            "Companion of: `no_such_item`,",
         ),
         encoding="utf-8",
     )

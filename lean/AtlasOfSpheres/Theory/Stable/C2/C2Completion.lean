@@ -29,8 +29,8 @@ of the general ones.
 
 ## Main results
 
-* `SequentialSpectrum.StableFrame.completedStablePiIso`: **the homotopy groups of a completed
-  sphere do not depend on the completion**, because two completions are isomorphic under the
+* `SequentialSpectrum.StableFrame.completedStablePiIso`: *the homotopy groups of a completed
+  sphere do not depend on the completion*, because two completions are isomorphic under the
   sphere.
 
 ## What is and is not proved
@@ -44,7 +44,7 @@ remarks as on the motivic side (`MotivicCompletion.lean`): isomorphisms of `SH(C
 on the homotopy groups (`HomotopyData.isIso_toStable_map_iff` for the maps of spectra), and the
 class is closed under suspensions. Not formalized.
 
-**Not here: the realization of a completed sphere.** The atlas compares the stems of the completed
+*Not here: the realization of a completed sphere.* The atlas compares the stems of the completed
 motivic sphere over `ℝ` with those of the completed `C₂`-equivariant sphere along Betti realization.
 The realization of this library (`StableC2Realization.lean`) is a map of the stems of the sphere
 itself, into the topological groups of lane E; there is no functor `SH(ℝ) ⥤ SH(C₂)` that a completed
@@ -57,10 +57,10 @@ sphere could be sent along, and no completion on the topological side.
 
 ## References
 
-* A. K. Bousfield, *The localization of spectra with respect to homology*, Topology 18 (1979):
+* A. K. Bousfield, _The localization of spectra with respect to homology_, Topology 18 (1979):
   local objects, and the localization at a Moore spectrum. Not read for this file, so without a
   locator.
-* J. Heller and K. Ormsby, *Galois equivariance and stable motivic homotopy theory*, Trans. Amer.
+* J. Heller and K. Ormsby, _Galois equivariance and stable motivic homotopy theory_, Trans. Amer.
   Math. Soc. 368 (2016): the completions `X^∧_p` of `C₂`-spectra that the atlas cites. Not read
   for this file, so without a locator; that the definition here is the completion of that paper is
   not checked.
@@ -101,17 +101,17 @@ end C2Spectrum
 
 open C2Spectrum
 
-/-- **A completion of the sphere of `SH(C₂)` at a property `P` of its objects**: an object with a
+/-- *A completion of the sphere of `SH(C₂)` at a property `P` of its objects*: an object with a
 map from the sphere that is a `P`-completion (`SequentialSpectrum.StableFrame.SphereCompletionAt`).
-**The type may be empty**: that a completion exists is not proved. Any two are isomorphic under the
+*The type may be empty*: that a completion exists is not proved. Any two are isomorphic under the
 sphere (`ObjectProperty.Reflection.iso`). -/
 abbrev C2SphereCompletionAt (P : ObjectProperty SH) : Type 1 := stableFrame.SphereCompletionAt P
 
-/-- **A `p`-completion of the sphere of `SH(C₂)`**, `𝟙^∧_p`: an object with a map from the sphere
+/-- *A `p`-completion of the sphere of `SH(C₂)`*, `𝟙^∧_p`: an object with a map from the sphere
 that is a `p`-completion (`SequentialSpectrum.HomotopyData.IsCompletion`). -/
 abbrev C2SphereCompletion (p : ℕ) : Type 1 := C2SphereCompletionAt (stableFrame.IsLocalAway p)
 
-/-- **The homotopy group `π_{s,w}` of a completion of the sphere of `SH(C₂)`**; for a
+/-- *The homotopy group `π_{s,w}` of a completion of the sphere of `SH(C₂)`*; for a
 `p`-completion it is `π_{s,w}(𝟙^∧_p) = π_{(s-w)+wσ}(𝟙^∧_p)`. -/
 abbrev C2CompletedStablePi {P : ObjectProperty SH} (C : C2SphereCompletionAt P) (s w : ℤ) :
     AddCommGrpCat.{0} :=

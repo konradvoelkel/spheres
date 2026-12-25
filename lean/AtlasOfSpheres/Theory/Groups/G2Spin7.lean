@@ -25,7 +25,7 @@ which rests on `π₆(G₂) ≅ ℤ/3`.
 
 ## References
 
-* M. Mimura, *The homotopy groups of Lie groups of low rank*, J. Math. Kyoto Univ. 6 (1967), §3
+* M. Mimura, _The homotopy groups of Lie groups of low rank_, J. Math. Kyoto Univ. 6 (1967), §3
   and §9: `Spin(7) / G₂ = S⁷` (not read for this file; the atlas cites it).
 -/
 
@@ -56,7 +56,7 @@ lemma G2.ext_of_imIso {g h : G2} (he : ∀ x : imaginary ℝ, g.imIso x = h.imIs
   rw [map_sub, map_sub, map_smul, map_smul, h1, h1, sub_left_inj] at hy
   exact hy
 
-/-- **`G₂ → SO(7)` is injective.** -/
+/-- *`G₂ → SO(7)` is injective.* -/
 theorem G2.toSO7_injective : Function.Injective G2.toSO7 := fun g h hgh ↦ by
   refine G2.ext_of_imIso fun x ↦ imOctCoords.injective ?_
   have hm := congrArg (fun A : SO 7 ↦ A.val *ᵥ (imOctCoords x).ofLp) hgh
@@ -65,7 +65,7 @@ theorem G2.toSO7_injective : Function.Injective G2.toSO7 := fun g h hgh ↦ by
   simpa only [G2.toO7, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply]
     using hm'
 
-/-- **The atlas map `g2_in_spin7` on `πᵢ`**: `πᵢ(G₂) → πᵢ(SO(7))`, induced by `G₂ → SO(7)`, a
+/-- *The atlas map `g2_in_spin7` on `πᵢ`*: `πᵢ(G₂) → πᵢ(SO(7))`, induced by `G₂ → SO(7)`, a
 homomorphism of the additive groups. For `i ≥ 2` it is the map through `Spin(7)`. -/
 def g2InSpin7 (i : ℕ) [NeZero i] : Additive (G2Pi i) →+ Additive (SOPi 7 i) :=
   (HomotopyGroup.mapHom (N := Fin i) G2.toSO7Map G2.toSO7_one).toAdditive

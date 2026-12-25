@@ -23,7 +23,7 @@ homotopy groups (TauCeti, `HomotopyGroup.map_bijective`). This proves the map ru
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, 6.17.
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, 6.17.
 -/
 
 open Matrix Quaternion TauCeti
@@ -67,13 +67,13 @@ def entry : CompactSp 1 ≃ₜ unitary ℍ[ℝ] where
     refine Continuous.subtype_mk ?_ _
     exact continuous_pi fun _ ↦ continuous_pi fun _ ↦ continuous_subtypeVal
 
-/-- The entry of a product of $1 \times 1$ matrices is the product of the entries. -/
+/-- The entry of a product of $`1 \times 1` matrices is the product of the entries. -/
 theorem entry_mul (A B : CompactSp 1) : entry (A * B) = entry A * entry B := by
   refine Subtype.ext ?_
   change (A.val * B.val) 0 0 = A.val 0 0 * B.val 0 0
   simp [Matrix.mul_apply]
 
-/-- **The covering `Sp(1) → SO(3)`**: the conjugation of the imaginary quaternions by a unit
+/-- *The covering `Sp(1) → SO(3)`*: the conjugation of the imaginary quaternions by a unit
 quaternion (TauCeti), on the `1 × 1` matrices. -/
 def rotThree : CompactSp 1 →* SO 3 where
   toFun A := unitaryToSpecialOrthogonalGroup (R := ℝ) (entry A)
@@ -84,7 +84,7 @@ def rotThree : CompactSp 1 →* SO 3 where
     rw [this, map_one]
   map_mul' A B := by rw [entry_mul, map_mul]
 
-/-- $\mathrm{Sp}(1) \to \mathrm{SO}(3)$ is continuous. -/
+/-- $`\mathrm{Sp}(1) \to \mathrm{SO}(3)` is continuous. -/
 theorem continuous_rotThree : Continuous rotThree :=
   continuous_unitaryToSpecialOrthogonalGroup.comp entry.continuous
 
@@ -93,7 +93,7 @@ quaternion). -/
 theorem surjective_rotThree : Function.Surjective rotThree :=
   unitaryToSpecialOrthogonalGroup_surjective.comp entry.surjective
 
-/-- **The kernel of `Sp(1) → SO(3)` is `{±1}`** (TauCeti: a unit quaternion acts trivially
+/-- *The kernel of `Sp(1) → SO(3)` is `{±1}`* (TauCeti: a unit quaternion acts trivially
 exactly if it is `±1`). -/
 theorem coe_ker_rotThree :
     (rotThree.ker : Set (CompactSp 1)) = entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) :=
@@ -104,7 +104,7 @@ theorem ker_rotThree_subset :
     (rotThree.ker : Set (CompactSp 1)) ⊆ entry ⁻¹' ({1, -1} : Set (unitary ℍ[ℝ])) :=
   coe_ker_rotThree.subset
 
-/-- **`Sp(1) → SO(3)` is a covering map**: a continuous surjective homomorphism of a compact group
+/-- *`Sp(1) → SO(3)` is a covering map*: a continuous surjective homomorphism of a compact group
 with a finite kernel (`MonoidHom.isCoveringMap_of_finite_ker`). -/
 theorem isCoveringMap_rotThree : IsCoveringMap rotThree :=
   rotThree.isCoveringMap_of_finite_ker continuous_rotThree surjective_rotThree
@@ -119,13 +119,13 @@ def map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : C(CompactSp n, S
     obtain ⟨rfl, rfl⟩ := h.resolve_left h1
     exact ⟨rotSO, continuous_rotSO⟩
 
-/-- The spin coverings send $1$ to $1$. -/
+/-- The spin coverings send $`1` to $`1`. -/
 theorem map_one' (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) : map n m h 1 = 1 := by
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h
   · exact map_one rotThree
   · exact map_one rotSO
 
-/-- The spin coverings $\mathrm{Sp}(1) \to \mathrm{SO}(3)$ and $\mathrm{Sp}(2) \to \mathrm{SO}(5)$
+/-- The spin coverings $`\mathrm{Sp}(1) \to \mathrm{SO}(3)` and $`\mathrm{Sp}(2) \to \mathrm{SO}(5)`
 are covering maps (`isCoveringMap_rotThree`, `isCoveringMap_rotSO`). -/
 theorem isCoveringMap_map (n m : ℕ) (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5) :
     IsCoveringMap (map n m h) := by
@@ -143,7 +143,7 @@ def spinCoverSp (n m i : ℕ) [NeZero i] (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 
     Additive (CompactSpPi n i) →+ Additive (SOPi m i) :=
   (HomotopyGroup.mapHom (N := Fin i) (SpinCover.map n m h) (SpinCover.map_one' n m h)).toAdditive
 
-/-- **A covering induces isomorphisms on `πᵢ` for `i ≥ 2`**: `πᵢ(Sp(1)) ≅ πᵢ(SO(3))` and
+/-- *A covering induces isomorphisms on `πᵢ` for `i ≥ 2`*: `πᵢ(Sp(1)) ≅ πᵢ(SO(3))` and
 `πᵢ(Sp(2)) ≅ πᵢ(SO(5))`. -/
 theorem spinCoverSp_bijective (n m i : ℕ) [NeZero i] (h : n = 1 ∧ m = 3 ∨ n = 2 ∧ m = 5)
     (hi : 2 ≤ i) : Function.Bijective (spinCoverSp n m i h) := by

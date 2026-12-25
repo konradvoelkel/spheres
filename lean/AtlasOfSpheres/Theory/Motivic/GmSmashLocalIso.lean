@@ -36,8 +36,8 @@ namespace AffSmSite
 
 variable {S : Scheme.{u}}
 
-/-- **A sieve on an affine smooth scheme that contains every map landing in one of the parts of
-an open cover is a Nisnevich cover.** The parts are refined by affine opens. -/
+/-- *A sieve on an affine smooth scheme that contains every map landing in one of the parts of
+an open cover is a Nisnevich cover.* The parts are refined by affine opens. -/
 theorem mem_nisnevichTopology_of_cover {U : AffSmSite S} {ι : Type*}
     (L : ι → ((toSm S).obj U).left.Opens) (hcov : ∀ x, ∃ i, x ∈ L i) (T : Sieve U)
     (hT : ∀ ⦃W : AffSmSite S⦄ (f : W ⟶ U), (∃ i, Set.range ((toSm S).map f).left ⊆ L i) → T f) :
@@ -78,7 +78,7 @@ section Units
 
 variable {X Y : Scheme.{u}}
 
-/-- **A unit that is locally `1` everywhere is `1`.** -/
+/-- *A unit that is locally `1` everywhere is `1`.* -/
 lemma eq_one_of_unitLocus_eq_univ {a : Γ(X, ⊤)ˣ} (h : unitLocus a = Set.univ) : a = 1 :=
   Units.ext (TopCat.Presheaf.section_ext X.sheaf _ _ _ fun x _ ↦ by
     have hx : x ∈ unitLocus a := h ▸ Set.mem_univ x
@@ -156,7 +156,7 @@ abbrev gmSmashToModelAff :
 abbrev affOpens {U : AffSmSite 𝒮} (s : Set ((AffSmSite.toSmFt 𝒮).obj U).scheme) (hs : IsOpen s) :
     ((AffSmSite.toSm 𝒮).obj U).left.Opens := ⟨s, hs⟩
 
-/-- **The comparison map is locally injective.** -/
+/-- *The comparison map is locally injective.* -/
 instance : Presheaf.IsLocallyInjective (AffSmSite.nisnevichTopology 𝒮) (gmSmashToModelAff k q) where
   equalizerSieve_mem {X} x y h := by
     let V := (AffSmSite.toSmFt 𝒮).obj X.unop
@@ -218,7 +218,7 @@ instance : Presheaf.IsLocallyInjective (AffSmSite.nisnevichTopology 𝒮) (gmSma
             (gmSmashVertex_pull_eq_point ((AffSmSite.toSmFt 𝒮).map f) t' j
               (ho.trans Set.inter_subset_right)).symm
 
-/-- **The comparison map is locally surjective.** -/
+/-- *The comparison map is locally surjective.* -/
 instance : Presheaf.IsLocallySurjective (AffSmSite.nisnevichTopology 𝒮)
     (gmSmashToModelAff k q) where
   imageSieve_mem {U} s := by
@@ -259,7 +259,7 @@ theorem W_gmSmashToModelAff :
     (AffSmSite.nisnevichTopology 𝒮).W (gmSmashToModelAff k q) :=
   GrothendieckTopology.W_of_isLocallyBijective _ _
 
-/-- **`𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf of sets**: the comparison map on vertices
+/-- *`𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf of sets*: the comparison map on vertices
 becomes an isomorphism after sheafification. -/
 instance isIso_nisSheafify_map_gmSmashToModelNat :
     IsIso ((nisSheafify 𝒮 (Type u)).map (gmSmashToModelNat k q)) := by

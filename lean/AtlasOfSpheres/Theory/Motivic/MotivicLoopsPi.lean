@@ -174,8 +174,8 @@ lemma map_gmProj_map_gmUnit :
 
 variable [Z.IsFibrant]
 
-/-- **The homotopy groups of the homotopy fibre of `Z(𝔾ₘ × V) ⟶ Z(V)` are the kernel of the
-restriction**: the restriction has a section, so its long exact sequence splits. -/
+/-- *The homotopy groups of the homotopy fibre of `Z(𝔾ₘ × V) ⟶ Z(V)` are the kernel of the
+restriction*: the restriction has a section, so its long exact sequence splits. -/
 theorem gmFiberPiMap_app_bijective (m : ℕ) :
     Function.Bijective ((gmFiberPiMap Z m).app V).hom := by
   let t : ((gmHomotopyFiber Z).obj V).right ⟶ (paths (Z.obj V)).right :=
@@ -231,7 +231,7 @@ instance (m : ℕ) : IsIso (gmFiberPiMap Z m) := by
     (ConcreteCategory.isIso_iff_bijective _).2 (gmFiberPiMap_app_bijective Z V m)
   exact NatIso.isIso_of_isIso_app _
 
-/-! ### The loops compute the next homotopy group -/
+/-! ## The loops compute the next homotopy group -/
 
 /-- `π_{n+1}(Map_*(S¹, W)) ≅ π_{n+2}(W)` for a fibrant pointed space `W`. -/
 instance (W : MotSpaceFtOn S) [W.IsFibrant] (n : ℕ) : IsIso (loopsPiMap W n) := by
@@ -239,7 +239,7 @@ instance (W : MotSpaceFtOn S) [W.IsFibrant] (n : ℕ) : IsIso (loopsPiMap W n) :
     (ConcreteCategory.isIso_iff_bijective _).2 (loopPi_circle_bijective (W.obj V) n)
   exact NatIso.isIso_of_isIso_app _
 
-/-- **`π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`** for a fibrant pointed space
+/-- *`π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`* for a fibrant pointed space
 `Z`. -/
 instance (n : ℕ) : IsIso (loopsP1PiMap Z n) := by
   have h₁ : IsIso (loopsPiMap (gmHomotopyFiber Z) n) := inferInstance

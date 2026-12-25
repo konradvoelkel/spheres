@@ -30,7 +30,7 @@ universe v u
 section HPullback
 variable {E K Z : Type*} [TopologicalSpace E] [TopologicalSpace K] [TopologicalSpace Z]
 
-/-- **The homotopy pullback** of `F : E → K` and `ι : Z → K`: points of `E` and `Z` and a path
+/-- *The homotopy pullback* of `F : E → K` and `ι : Z → K`: points of `E` and `Z` and a path
 between their images. -/
 abbrev HPullback (F : C(E, K)) (ι : C(Z, K)) : Type _ :=
   {q : E × C(I, K) × Z // q.2.1 0 = F q.1 ∧ q.2.1 1 = ι q.2.2}
@@ -105,8 +105,8 @@ theorem slide_zero (c : C(I × Z, Z)) (hc : ∀ z, c (0, z) = z) (q : HPullback 
   rw [slideFun, ite_eq_left h]
   simp
 
-/-- **The mapping-path fibre over a point `z₀` to which `Z` contracts, fixing `z₀`, is homotopy
-equivalent to the homotopy pullback.** -/
+/-- *The mapping-path fibre over a point `z₀` to which `Z` contracts, fixing `z₀`, is homotopy
+equivalent to the homotopy pullback.* -/
 noncomputable def HPullback.fiberEquiv (z₀ : Z) (c : C(I × Z, Z)) (hc : ∀ z, c (0, z) = z)
     (hc₁ : ∀ z, c (1, z) = z₀) (hc₀ : ∀ t, c (t, z₀) = z₀) :
     ContinuousMap.HomotopyEquiv (MappingPathFiber F (ι z₀)) (HPullback F ι) :=
@@ -176,7 +176,7 @@ section Square
 
 variable {X Y X' Y' X'' Y'' : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}}
 
-/-- **The homotopy pullback of `|φ| : |X| → |Y|` and `N(Y₀) → |Y|`.** -/
+/-- *The homotopy pullback of `|φ| : |X| → |Y|` and `N(Y₀) → |Y|`.* -/
 abbrev sqPullback (φ : X ⟶ Y) : Type _ :=
   HPullback (simplicialRealizationMap φ).hom (constRealization Y).hom
 
@@ -208,7 +208,7 @@ theorem sqEdge_trans_homotopic (φ : X ⟶ Y) {c d e : X.obj (op ⦋0⦌)} (f : 
   have h := (edge_trans_homotopic f g).map (sqVertexMap φ)
   rwa [Path.map_trans] at h
 
-/-- **The map of homotopy pullbacks** of a commutative square. -/
+/-- *The map of homotopy pullbacks* of a commutative square. -/
 noncomputable def sqMap {φ : X ⟶ Y} {φ' : X' ⟶ Y'} (α : X ⟶ X') (β : Y ⟶ Y') (h : φ ≫ β = α ≫ φ') :
     C(sqPullback φ, sqPullback φ') :=
   HPullback.map (simplicialRealizationMap α).hom (simplicialRealizationMap β).hom
@@ -267,7 +267,7 @@ theorem sqMap_comp {φ : X ⟶ Y} {φ' : X' ⟶ Y'} {φ'' : X'' ⟶ Y''} (α : X
       ConcreteCategory.congr_hom (simplicialRealizationMap_comp β β') _)
       (ConcreteCategory.congr_hom (Functor.classifyingSpaceMap_comp _ _) _)))
 
-/-- **Compatible cells** of the two maps of a square induce a homotopy. -/
+/-- *Compatible cells* of the two maps of a square induce a homotopy. -/
 theorem cell_homotopy_comm {φ : X ⟶ Y} {φ' : X' ⟶ Y'} {α α' : X ⟶ X'} {β β' : Y ⟶ Y'}
     (η : SimplicialCell α α') (θ : SimplicialCell β β')
     (h : ∀ n, Arrow.mk (Functor.whiskerLeft (φ.app n).toFunctor (θ.app n)) =
@@ -353,7 +353,7 @@ theorem sqHomotopy_vertex {φ : X ⟶ Y} {φ' : X' ⟶ Y'} {α α' : X ⟶ X'} {
 
 variable {N : Type*} [Fintype N] [DecidableEq N] [Nonempty N]
 
-/-- **The map of homotopy groups** of a square and an arrow between the base points. -/
+/-- *The map of homotopy groups* of a square and an arrow between the base points. -/
 noncomputable def sqPiMap {φ : X ⟶ Y} {φ' : X' ⟶ Y'} (α : X ⟶ X') (β : Y ⟶ Y')
     (h : φ ≫ β = α ≫ φ') {c : X.obj (op ⦋0⦌)} {d : X'.obj (op ⦋0⦌)}
     (f : (α.app (op ⦋0⦌)).toFunctor.obj c ⟶ d) :
@@ -399,7 +399,7 @@ theorem sqPiMap_comp {φ : X ⟶ Y} {φ' : X' ⟶ Y'} {φ'' : X'' ⟶ Y''} (α :
   refine congrArg _ (congrArg _ ?_)
   exact HomotopyGroup.map_congr (sqMap_comp α β h α' β' h' h'').symm _ _ x
 
-/-- **Compatible cells change nothing.** -/
+/-- *Compatible cells change nothing.* -/
 theorem sqPiMap_cell {φ : X ⟶ Y} {φ' : X' ⟶ Y'} {α α' : X ⟶ X'} {β β' : Y ⟶ Y'}
     (hαβ : φ ≫ β = α ≫ φ') (hαβ' : φ ≫ β' = α' ≫ φ')
     (η : SimplicialCell α α') (θ : SimplicialCell β β')
@@ -458,7 +458,7 @@ theorem exists_contraction {A : Type u} [Category.{v} A] {a : A} (ha : IsTermina
     exact DFunLike.congr_fun (edge_id a) t
 
 omit [Fintype N] [Nonempty N] [DecidableEq N] in
-/-- **The homotopy groups of the homotopy fibre are those of the homotopy pullback**, if the image
+/-- *The homotopy groups of the homotopy fibre are those of the homotopy pullback*, if the image
 of the base point is a terminal object of `Y₀`. -/
 theorem fibreToSq_bijective [Finite N] (φ : X ⟶ Y) (c : X.obj (op ⦋0⦌))
     (hc : IsTerminal ((φ.app (op ⦋0⦌)).toFunctor.obj c)) :

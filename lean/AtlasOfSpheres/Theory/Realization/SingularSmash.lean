@@ -47,7 +47,7 @@ def singPair : TopCat.toSSet.obj X ⊗ TopCat.toSSet.obj Y ⟶ TopCat.toSSet.obj
       μ.continuous.comp ((ContinuousMap.continuous _).prodMk (ContinuousMap.continuous _))⟩
   naturality _ _ _ := by ext; rfl
 
-/-- **The smash product of singular simplicial sets** under a pairing of spaces that is based in
+/-- *The smash product of singular simplicial sets* under a pairing of spaces that is based in
 each variable. -/
 def singSmash : sing X x₀ ⊗ sing Y y₀ ⟶ sing Z z₀ :=
   PointedSSet.smashLift (singPair μ)
@@ -106,7 +106,7 @@ lemma boundary_intervalTop : (SSet.boundary 1).ι ≫ intervalTop κ =
   exact ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (sing X x₀).hom)
     (SSet.stdSimplex.isTerminalObj₀.hom_ext _ (𝟙 _))).trans (Category.id_comp _))).symm
 
-/-- **A loop as a map from the simplicial circle.** -/
+/-- *A loop as a map from the simplicial circle.* -/
 def circleTop : circle ⟶ sing X x₀ :=
   Under.homMk (pushout.desc (intervalTop κ) (sing X x₀).hom (boundary_intervalTop κ h₀ h₁))
     (pushout.inr_desc _ _ _)

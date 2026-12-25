@@ -14,7 +14,7 @@ what its name says: the based `C₂`-homotopy classes of based `C₂`-maps `S^{a
 
 ## The exponential law, for any group `G`
 
-A **smash map** (`IsSmashMap`) is a continuous `G`-map `Ψ : Iᴺ × Y → W` onto a compact Hausdorff
+A *smash map* (`IsSmashMap`) is a continuous `G`-map `Ψ : Iᴺ × Y → W` onto a compact Hausdorff
 `W` that sends exactly `∂Iᴺ × Y ∪ Iᴺ × {y₀}` to the base point `w₀` and is injective off it, so
 that `W = (Iᴺ/∂Iᴺ) ∧ Y = Sᴺ ∧ Y`. For such a map, uncurrying a generalized loop
 `Iᴺ → Map_*(Y, X)^G` and descending it along `Ψ` is a bijection onto the based `G`-maps `W → X`
@@ -42,9 +42,9 @@ the pinch along a trivial coordinate of `S^{a,b}`; and the underlying map to `π
 
 ## References
 
-* T. tom Dieck, *Transformation groups*, de Gruyter, 1987, Chapter II.1 (equivariant homotopy).
-* J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapter I.
-* A. Hatcher, *Algebraic Topology*, Section 4.1 (`Iⁿ/∂Iⁿ = Sⁿ`, as in TauCeti's `CubeQuotient`).
+* T. tom Dieck, _Transformation groups_, de Gruyter, 1987, Chapter II.1 (equivariant homotopy).
+* J. P. May et al., _Equivariant homotopy and cohomology theory_, CBMS 91, 1996, Chapter I.
+* A. Hatcher, _Algebraic Topology_, Section 4.1 (`Iⁿ/∂Iⁿ = Sⁿ`, as in TauCeti's `CubeQuotient`).
 -/
 
 @[expose] public section
@@ -186,7 +186,7 @@ theorem ofMap_apply (f : BasedEquivariantMaps G W w₀ X x₀) (t : I^N) (y : Y)
     (hΨ.ofMap (hx₀ := hx₀) f t).1 y = f.1 (Ψ (t, y)) :=
   DFunLike.congr_fun (ContinuousMap.coe_codRestrict_apply _ _ _ t) y
 
-/-- **The exponential law**, on points: generalized loops `Iᴺ → Map_*(Y, X)^G` are based `G`-maps
+/-- *The exponential law*, on points: generalized loops `Iᴺ → Map_*(Y, X)^G` are based `G`-maps
 `W = Sᴺ ∧ Y → X`. -/
 noncomputable def loopEquiv : EquivLoop G Y X y₀ x₀ N hx₀ ≃ BasedEquivariantMaps G W w₀ X x₀ where
   toFun := hΨ.toMap
@@ -281,7 +281,7 @@ theorem homotopic_of_joined {γ γ' : EquivLoop G Y X y₀ x₀ N hx₀}
     rfl
 
 variable (hx₀) in
-/-- **`π_N (Map_*(Y, X)^G) ≅ [Sᴺ ∧ Y, X]^G_*`**: for a smash map `Ψ : Iᴺ × Y → W`, the homotopy
+/-- *`π_N (Map_*(Y, X)^G) ≅ [Sᴺ ∧ Y, X]^G_*`*: for a smash map `Ψ : Iᴺ × Y → W`, the homotopy
 group of the space of based `G`-maps `Y → X` is the set of path components of the space of based
 `G`-maps `W → X`, the based `G`-homotopy classes. -/
 noncomputable def equivZerothHomotopy :
@@ -375,7 +375,7 @@ theorem cubeSmashMap_apply (N b : ℕ) (t : I^(Fin N)) (y : RepSphere 0 b) :
         (RepSphere.smash N 0 0 b (cubeRep N t, y)) :=
   rfl
 
-/-- **The cube smash map `Iᴺ × S^{bσ} → S^{N+bσ}` is a smash map** in the sense of `IsSmashMap`. -/
+/-- *The cube smash map `Iᴺ × S^{bσ} → S^{N+bσ}` is a smash map* in the sense of `IsSmashMap`. -/
 theorem isSmashMap_cubeSmashMap (N b : ℕ) :
     IsSmashMap C₂ (RepSphere.pt 0 b) (RepSphere.pt N b) (cubeSmashMap N b) :=
   (isSmash_sphereSmash N b).isSmashMap_comp RepSphere.smul_eq_self (cubeRep N) (cubeRep_eq_pt_iff N)
@@ -393,7 +393,7 @@ theorem isSmashMap_cubeSmashMap (N b : ℕ) :
       exact ⟨t, by rw [cubeRep, ContinuousMap.comp_apply, ht, Homeomorph.coe_toContinuousMap,
         Homeomorph.apply_symm_apply]⟩)
 
-/-- **`π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_*`.** The group `C2Pi p q a b`, defined as
+/-- *`π^{C₂}_{a,b}(S^{p,q}) = [S^{a,b}, S^{p,q}]^{C₂}_*`.* The group `C2Pi p q a b`, defined as
 `π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`, is in bijection with the path components of the space of
 based `C₂`-maps `S^{(a-b)+bσ} → S^{(p-q)+qσ}` (compact-open topology): the based `C₂`-homotopy
 classes of based `C₂`-maps `S^{a,b} → S^{p,q}`. A class of generalized loops `γ` goes to the map

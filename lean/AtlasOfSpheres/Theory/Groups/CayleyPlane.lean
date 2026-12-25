@@ -7,7 +7,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 
 The Cayley plane `𝕆P²` is the set of the idempotents of trace `1` of the compact Albert algebra
 (`cayleyPlane`). In coordinates its equations are `x₀ + x₁ + x₂ = 1`, `N(aᵢ) = xᵢ₊₁ xᵢ₊₂` and
-$\overline{a_{i+1} a_{i+2}} = x_i a_i$ (`mem_cayleyPlane_iff`). Where `x₀ ≠ 0`, an explicit
+$`\overline{a_{i+1} a_{i+2}} = x_i a_i` (`mem_cayleyPlane_iff`). Where `x₀ ≠ 0`, an explicit
 element of `F₄` moves `E₀ = diag(1, 0, 0)` to a given point (`cayleySection`): two real rotations
 reach the point with the same diagonal and real entries, a twist by a cube root and a triality
 element turn its entries into the right directions.
@@ -259,7 +259,7 @@ lemma cayleySection_smul_eq {X : Albert} (hX : X ∈ cayleyPlane) : ∃ r : ℝ,
     Real.sq_sqrt p2] at hb
   exact ⟨_, by rw [cayleySection, mul_smul, mul_smul, hs, hb]⟩
 
-/-- **The section is a section**: `cayleySection X` sends `E₀` to `X` if `x₀ ≠ 0`. -/
+/-- *The section is a section*: `cayleySection X` sends `E₀` to `X` if `x₀ ≠ 0`. -/
 theorem cayleySection_smul {X : Albert} (hX : X ∈ cayleyPlane) (h0 : X.diag 0 ≠ 0) :
     cayleySection X • albE0 = X := by
   have hu1 := norm_octDir (X.offDiag 1)
@@ -280,7 +280,7 @@ theorem cayleySection_smul {X : Albert} (hX : X ∈ cayleyPlane) (h0 : X.diag 0 
       show (2 : Fin 3) - 1 = 1 from rfl, octCbrt_mul_mul hz, map_smul, trialityMap_one,
       mul_star_mul_right, normSq_of_norm hu1, one_smul, norm_smul_octDir]
 
-/-- **`F₄` acts transitively on the Cayley plane.**
+/-- *`F₄` acts transitively on the Cayley plane.*
 
 Proof: some diagonal entry of `X` is not `0`; a cyclic permutation moves it to the first place,
 where `cayleySection` applies. -/

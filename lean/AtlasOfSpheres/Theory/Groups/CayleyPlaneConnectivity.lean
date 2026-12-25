@@ -29,7 +29,7 @@ the atlas does not use.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §4.1: moving a map off a cell of higher dimension (Lemma 4.10),
+* A. Hatcher, _Algebraic Topology_, §4.1: moving a map off a cell of higher dimension (Lemma 4.10),
   as cited by TauCeti's file; not read for this file.
 -/
 
@@ -54,7 +54,7 @@ private def cubeHomeomorph (k : ℕ) : (Fin k → I) ≃ₜ {x : Fin k → ℝ |
   continuous_invFun := continuous_pi fun i ↦
     ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _
 
-/-- **A loop of dimension `k` can be moved off some point of a chart of dimension `> k`** that does
+/-- *A loop of dimension `k` can be moved off some point of a chart of dimension `> k`* that does
 not contain the base point. -/
 theorem exists_genLoop_notMem_range {k : ℕ} (φ : OpenPartialHomeomorph Y F) (hφ : φ.target = univ)
     (hk : k < Module.finrank ℝ F) {b : Y} (hb : b ∉ φ.source) (f : Ω^ (Fin k) Y b) :
@@ -88,7 +88,7 @@ theorem exists_genLoop_notMem_range {k : ℕ} (φ : OpenPartialHomeomorph Y F) (
   · exact H.apply_one (e y)
   · exact (H.eq_fst t (hbd y hy)).trans (DFunLike.congr_fun hfe y)
 
-/-- **`πₖ(Y)` vanishes if it does after removing any one point of a chart of dimension `> k`** that
+/-- *`πₖ(Y)` vanishes if it does after removing any one point of a chart of dimension `> k`* that
 does not contain the base point. -/
 theorem subsingleton_pi_of_compl_singleton {k : ℕ} (φ : OpenPartialHomeomorph Y F)
     (hφ : φ.target = univ) (hk : k < Module.finrank ℝ F) {b : Y} (hb : b ∉ φ.source)
@@ -144,7 +144,7 @@ lemma realOct_mem_sphere {x : RealOct} :
   rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one, one_pow,
     WithLp.prod_norm_sq_eq_of_L2, Real.norm_eq_abs, sq_abs, norm_sq_eq_normSq]
 
-/-- **The line `x₀ = 0` of the Cayley plane is `S⁸`.** -/
+/-- *The line `x₀ = 0` of the Cayley plane is `S⁸`.* -/
 noncomputable def cayleyLineHomeomorph : cayleyLine ≃ₜ sphere (0 : RealOct) 1 where
   toFun X := ⟨WithLp.toLp 2 (X.val.diag 1 - X.val.diag 2, (2 : ℝ) • X.val.offDiag 0), by
     obtain ⟨h, hn, -⟩ := cayleyLine_eq X.property
@@ -349,7 +349,7 @@ private lemma continuous_cayleyContraction :
     | 1 => exact ht.smul (ho 1)
     | 2 => exact ht.smul (ho 2)
 
-/-- **The Cayley plane without the point `E₀` is homotopy equivalent to the line `x₀ = 0`.** -/
+/-- *The Cayley plane without the point `E₀` is homotopy equivalent to the line `x₀ = 0`.* -/
 noncomputable def puncturedCayleyPlaneHomotopyEquiv :
     ContinuousMap.HomotopyEquiv puncturedCayleyPlane cayleyLine where
   toFun := ⟨fun X ↦ ⟨cayleyContraction 0 X, cayleyContraction_zero_mem X.property⟩,
@@ -521,7 +521,7 @@ noncomputable def cayleyPlaneHomeomorph (g : F4) : cayleyPlane ≃ₜ cayleyPlan
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- **The Cayley plane is `7`-connected**: `πₖ(𝕆P²) = 0` for `k < 8`.
+/-- *The Cayley plane is `7`-connected*: `πₖ(𝕆P²) = 0` for `k < 8`.
 
 Proof: a loop of dimension `k < 16` at `E₁` can be moved off a point of the chart `𝕆²`, which does
 not contain `E₁`; the plane without that point is homotopy equivalent to `S⁸`. The other base

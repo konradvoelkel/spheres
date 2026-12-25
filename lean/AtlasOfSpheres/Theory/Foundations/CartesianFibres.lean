@@ -31,7 +31,7 @@ namespace AtlasOfSpheres
 
 universe u v u' v'
 
-/-- **A map from the boundary of a cube into a contractible space extends over the cube.** -/
+/-- *A map from the boundary of a cube into a contractible space extends over the cube.* -/
 theorem exists_extension_cubeBoundary_contractible {N : Type} [Finite N] {W : Type*}
     [TopologicalSpace W] [ContractibleSpace W] (g : C(Cube.boundary N, W)) :
     ∃ G : C(N → I, W), ∀ z : Cube.boundary N, G z = g z := by
@@ -156,7 +156,7 @@ variable {X : Type u} {Y : Type v} {X' : Type u'} {Y' : Type v'} [TopologicalSpa
 abbrev hoFibre (f : C(X, Y)) (y : Y) : Type _ :=
   {w : MappingPathSpace f // MappingPathSpace.endpoint f w = y}
 
-/-- **Fillers of spheres in the homotopy fibre of `f'`.** If the fibre of `f` over `b y'` is
+/-- *Fillers of spheres in the homotopy fibre of `f'`.* If the fibre of `f` over `b y'` is
 contractible and the square is cartesian up to degree `n`, then every map of the boundary of an
 `i`-cube, `i < n`, into the homotopy fibre of `f'` over `y'` extends over the cube. -/
 theorem IsCartesianUpTo.exists_extension {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)}
@@ -181,7 +181,7 @@ theorem IsCartesianUpTo.exists_extension {f' : C(X', Y')} {f : C(X, Y)} {a : C(X
       exact congrArg Subtype.val (hG z))
   exact ⟨Ψ', h₂, h₄⟩
 
-/-- **Theorem A: connectivity of `f'` from a cartesian square over a contractible fibre.** In a
+/-- *Theorem A: connectivity of `f'` from a cartesian square over a contractible fibre.* In a
 commutative square `b ∘ f' = f ∘ a` that is cartesian up to degree `m + 1`, if the homotopy fibres
 of `f` over the points `b y'` are contractible, then `f'` is `m`-connected. (This is the form in
 which Rezk's proofs of the theorems of Freudenthal and of Blakers and Massey use the gluing
@@ -213,7 +213,7 @@ theorem IsCartesianUpTo.isNConnected_of_fillers {X' Y' : Type u} [TopologicalSpa
   have := (MappingPathSpace.isWeakHomotopyEquivalence_incl f').isNConnected_comp_iff'.2 hconn
   rwa [MappingPathSpace.endpoint_comp_incl] at this
 
-/-- **Theorem A** for contractible homotopy fibres of `f`. -/
+/-- *Theorem A* for contractible homotopy fibres of `f`. -/
 theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [TopologicalSpace Y']
     {f' : C(X', Y')} {f : C(X, Y)} {a : C(X', X)} {b : C(Y', Y)} {h : b.comp f' = f.comp a}
     {m : ℕ} (H : IsCartesianUpTo h (m + 1)) (hF : ∀ y', ContractibleSpace (hoFibre f (b y'))) :
@@ -222,7 +222,7 @@ theorem IsCartesianUpTo.isNConnected {X' Y' : Type u} [TopologicalSpace X'] [Top
     have := hF y'
     exact exists_extension_cubeBoundary_contractible g
 
-/-- **Theorem A** for weakly contractible homotopy fibres of `f`: non-empty, with all homotopy
+/-- *Theorem A* for weakly contractible homotopy fibres of `f`: non-empty, with all homotopy
 groups trivial (so it applies when `f` is a weak homotopy equivalence and a fibration up to
 homotopy). -/
 theorem IsCartesianUpTo.isNConnected_of_weaklyContractible {X' Y' : Type u}

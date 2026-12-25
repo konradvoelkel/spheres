@@ -271,8 +271,6 @@ in `TODO.md`).
 Outside the repository: the server repo items, Search Console, the GitHub settings, every push to `main` and every
 deploy.
 
-Later, and alone: the Verso docstrings (V). They touch every Lean file, after the pin has moved past mathlib's switch.
-
 ## 5. Running them
 
 **Order.**

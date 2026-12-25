@@ -269,7 +269,7 @@ def gen : GenIndex S → Arrow (SPsh S)
 
 end SPsh
 
-/-! ### A small set of representatives
+/-! ## A small set of representatives
 
 The small object argument needs a set of maps, so `J` is indexed by a small category of
 representatives of the site (`SmFtSite.Sk`, mathlib's small model): the horns and `𝔸¹`-projections
@@ -334,7 +334,7 @@ def SmallGenIndex.toGenIndex : SmallGenIndex S → GenIndex S
 
 end SPsh
 
-/-! ### Closing up under `𝔾ₘ × -`
+/-! ## Closing up under `𝔾ₘ × -`
 
 `Y ↦ Y(𝔾ₘ × -)` (`SPsh.gmShift`) has a left adjoint, the left Kan extension along `𝔾ₘ × -`
 (`SPsh.gmLan`; it is `A ↦ A × y 𝔾ₘ`, which is not formalized and not used). `J` is closed under
@@ -367,14 +367,14 @@ instance (S : Scheme.{u}) : (gmShift S).IsRightAdjoint := ⟨_, ⟨gmAdjunction 
 
 end SPsh
 
-/-! ### The motivic frame
+/-! ## The motivic frame
 
 The general frame of fibrant simplicial presheaves (`Theory/Presheaf/SPshFrame.lean`, decision 37
 of the plan of the Lean track) with the motivic data: the representatives `SmFtSite.Sk S`, the
 generating maps `SPsh.gen` over them, and the shift `Y ↦ Y(𝔾ₘ × -)`. `J`, the small object
 argument, the fibrant replacement and the fibrant presheaves below are the frame's. -/
 
-/-- **The motivic frame**: the generating maps over the representatives and the shift along
+/-- *The motivic frame*: the generating maps over the representatives and the shift along
 `𝔾ₘ × -`. -/
 abbrev motivicFrame (S : Scheme.{u}) : SPshFrame (SmFtSite S) where
   Sk := SmFtSite.Sk S
@@ -433,7 +433,7 @@ def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
 def motivicJPointed (S : Scheme.{u}) : MorphismProperty (MotSpaceFtOn S) :=
   .ofHoms fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.addBasepoint S).map (SPsh.genGm i.1 i.2).hom
 
-/-! ### The small object argument -/
+/-! ## The small object argument -/
 
 /-- The small object argument applies to `J`: simplicial presheaves on an essentially small
 category are locally presentable, so the domains of the maps of the small set `J` are
@@ -441,7 +441,7 @@ category are locally presentable, so the domains of the maps of the small set `J
 instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} :=
   inferInstanceAs ((motivicFrame S).J.HasSmallObjectArgument.{u})
 
-/-! ### Fibrant replacement -/
+/-! ## Fibrant replacement -/
 
 namespace SPsh
 
@@ -489,7 +489,7 @@ theorem IsMotivicFibrant.gmShift {Y : SPsh S} (hY : IsMotivicFibrant Y) :
     IsMotivicFibrant ((gmShift S).obj Y) :=
   SPshFrame.IsFibrant.shift hY
 
-/-! ### Fibrant presheaves are objectwise Kan complexes -/
+/-! ## Fibrant presheaves are objectwise Kan complexes -/
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- A map with the right lifting property against the generating maps is a Kan fibration on the

@@ -16,84 +16,84 @@ public import TauCeti.Topology.Algebra.Matrix.CornerBlock
 /-!
 # The first-column fibration `U(n) → U(n + 1) → S(Kⁿ⁺¹)` over `K = ℝ, ℂ, ℍ`
 
-Let $K$ be a real normed division algebra with an involution whose norm form is the norm,
-$\bar a a = \|a\|^2$ (`StarNormSqClass K`): the real numbers, the complex numbers or the
-quaternions. The unitary group $U(n)$, in Lean `unitary (Matrix (Fin n) (Fin n) K)`, is then the
-orthogonal group $O(n)$, the unitary group $U(n)$ or the compact symplectic group $Sp(n)$. A
-unitary matrix $A$ of size $n + 1$ has a first column $A e_0$, a unit vector of
-$K^{n+1}$ (`PiLp 2 (fun _ : Fin (n + 1) ↦ K)`), and `TauCeti.unitaryFirstColumn K n` is the map
-$A \mapsto A e_0$ from $U(n+1)$ to the unit sphere $S(K^{n+1})$. This file proves, once for the
+Let $`K` be a real normed division algebra with an involution whose norm form is the norm,
+$`\bar a a = \|a\|^2` (`StarNormSqClass K`): the real numbers, the complex numbers or the
+quaternions. The unitary group $`U(n)`, in Lean `unitary (Matrix (Fin n) (Fin n) K)`, is then the
+orthogonal group $`O(n)`, the unitary group $`U(n)` or the compact symplectic group $`Sp(n)`. A
+unitary matrix $`A` of size $`n + 1` has a first column $`A e_0`, a unit vector of
+$`K^{n+1}` (`PiLp 2 (fun _ : Fin (n + 1) ↦ K)`), and `TauCeti.unitaryFirstColumn K n` is the map
+$`A \mapsto A e_0` from $`U(n+1)` to the unit sphere $`S(K^{n+1})`. This file proves, once for the
 three algebras:
 
 * the fibres of the first column are the left cosets of the block subgroup
-  $\operatorname{diag}(1, U(n))$, the image of `Matrix.unitaryOneBlockSucc K n`;
-* the first column is surjective and has a continuous section near $e_0$; so
-  $U(n) \to U(n+1) \to S(K^{n+1})$ is a fibre sequence (`TauCeti.IsFiberSequence`);
-* the block embedding $U(n) \to U(n+1)$, $B \mapsto \operatorname{diag}(1, B)$, is
-  $(d(n+1) - 2)$-connected, where $d = \dim_{\mathbb{R}} K$: the sphere $S(K^{n+1})$ has
-  dimension $d(n+1) - 1$.
+  $`\operatorname{diag}(1, U(n))`, the image of `Matrix.unitaryOneBlockSucc K n`;
+* the first column is surjective and has a continuous section near $`e_0`; so
+  $`U(n) \to U(n+1) \to S(K^{n+1})` is a fibre sequence (`TauCeti.IsFiberSequence`);
+* the block embedding $`U(n) \to U(n+1)`, $`B \mapsto \operatorname{diag}(1, B)`, is
+  $`(d(n+1) - 2)`-connected, where $`d = \dim_{\mathbb{R}} K`: the sphere $`S(K^{n+1})` has
+  dimension $`d(n+1) - 1`.
 
-The route. The unitary group acts on the sphere, and the first column is the orbit map of $e_0$.
+The route. The unitary group acts on the sphere, and the first column is the orbit map of $`e_0`.
 An orbit map that is surjective and has a continuous section near one point is a fibre sequence
 with the stabilizer as fibre (`TauCeti.isFiberSequence_orbitMap`, on TauCeti's
 `TauCeti.orbitMap_mem_serreFibrations`). The section is explicit, on the open set of the unit
-vectors $x$ with $x_0 \neq 0$: let $u = \|x_0\|^{-1} \bar x_0$, a unit scalar, and $y = x u$, a
-unit vector whose coordinate $0$ is the positive real number $\|x_0\|$. The Householder matrix $H$
-of $-y$ is unitary and sends $e_0$ to $-y$, and $s(x) = H \operatorname{diag}(-\bar u, 1)$ is a
-unitary matrix that sends $e_0$ to $(-y)(-\bar u) = x u \bar u = x$; it depends continuously on
-$x$. Scalars act on vectors from the right and matrices from the left, so no commutativity is
-used. A unit vector with $x_0 = 0$ is the image of $e_0$ under its own Householder matrix, so the
+vectors $`x` with $`x_0 \neq 0`: let $`u = \|x_0\|^{-1} \bar x_0`, a unit scalar, and $`y = x u`, a
+unit vector whose coordinate $`0` is the positive real number $`\|x_0\|`. The Householder matrix
+$`H` of $`-y` is unitary and sends $`e_0` to $`-y`, and $`s(x) = H \operatorname{diag}(-\bar u, 1)`
+is a unitary matrix that sends $`e_0` to $`(-y)(-\bar u) = x u \bar u = x`; it depends continuously
+on $`x`. Scalars act on vectors from the right and matrices from the left, so no commutativity is
+used. A unit vector with $`x_0 = 0` is the image of $`e_0` under its own Householder matrix, so the
 first column is surjective. The connectivity is then that of the inclusion of the fibre over a
 highly connected base (`TauCeti.IsFiberSequence.isNConnected_incl`).
 
 ## Main definitions
 
-* `TauCeti.householder i y r`: the Householder matrix $1 - (1 - r)^{-1} (e_i - y)(e_i - y)^*$.
-* `TauCeti.unitarySphereHomeomorph A`: the homeomorphism $x \mapsto A x$ of the unit sphere of
-  $K^n$; `TauCeti.unitarySphereMulAction`: the action it defines (not a global instance).
-* `TauCeti.unitaryFirstColumn K n`: the first column $U(n+1) \to S(K^{n+1})$.
+* `TauCeti.householder i y r`: the Householder matrix $`1 - (1 - r)^{-1} (e_i - y)(e_i - y)^*`.
+* `TauCeti.unitarySphereHomeomorph A`: the homeomorphism $`x \mapsto A x` of the unit sphere of
+  $`K^n`; `TauCeti.unitarySphereMulAction`: the action it defines (not a global instance).
+* `TauCeti.unitaryFirstColumn K n`: the first column $`U(n+1) \to S(K^{n+1})`.
 
 ## Main results
 
 * `TauCeti.householder_mem_unitary`, `TauCeti.householder_mulVec_single`: the Householder matrix
-  of a unit vector $y$ with real coordinate $y_i = r$ is unitary, and sends $e_i$ to $y$ if
-  $r \neq 1$.
+  of a unit vector $`y` with real coordinate $`y_i = r` is unitary, and sends $`e_i` to $`y` if
+  $`r \neq 1`.
 * `TauCeti.unitaryFirstColumn_eq_unitaryFirstColumn_iff`: the fibres are the cosets of
-  $\operatorname{diag}(1, U(n))$.
-* `TauCeti.exists_unitaryFirstColumn_localSection`: the section where $x_0 \neq 0$.
+  $`\operatorname{diag}(1, U(n))`.
+* `TauCeti.exists_unitaryFirstColumn_localSection`: the section where $`x_0 \neq 0`.
 * `TauCeti.surjective_unitaryFirstColumn`: every unit vector is a first column.
 * `TauCeti.isFiberSequence_unitaryFirstColumn`: the fibre sequence
-  $U(n) \to U(n+1) \to S(K^{n+1})$, and from it
+  $`U(n) \to U(n+1) \to S(K^{n+1})`, and from it
   `TauCeti.exists_trivialization_unitaryFirstColumn`,
   `TauCeti.unitaryFirstColumn_mem_serreFibrations`.
-* `TauCeti.bijective_unitaryFirstColumn_zero`: $U(1) \to S(K)$ is bijective.
+* `TauCeti.bijective_unitaryFirstColumn_zero`: $`U(1) \to S(K)` is bijective.
 * `TauCeti.IsFiberSequence.isNConnected_incl_of_sphere_piLp`: the fibre of a fibre sequence over
-  the unit sphere of $K^\iota$ includes by an $m$-connected map, for $m + 2 \le d\,|\iota|$.
-* `TauCeti.isNConnected_unitaryOneBlockSucc`: the block embedding is $m$-connected for
-  $m + 2 \le d(n+1)$.
+  the unit sphere of $`K^\iota` includes by an $`m`-connected map, for $`m + 2 \le d\,|\iota|`.
+* `TauCeti.isNConnected_unitaryOneBlockSucc`: the block embedding is $`m`-connected for
+  $`m + 2 \le d(n+1)`.
 
 ## Generality
 
 Everything is stated for a `NormedDivisionRing K` with `StarRing K`, `NormedAlgebra ℝ K` and
-`StarNormSqClass K`; the connectivity theorem also needs $K$ of finite dimension over
-$\mathbb{R}$, to know the dimension of the sphere. The identity $\bar a a = \|a\|^2$ is used in
-two places: a matrix with $A^* A = 1$ preserves the norm of $K^n$ (`TauCeti.norm_toLp_mulVec`),
-and the scalar $u$ above is unitary. The instances in use are $\mathbb{R}$ (the orthogonal
-groups), $\mathbb{C}$ (the unitary groups) and $\mathbb{H}$ (the compact symplectic groups); the
-determinant, which exists for $\mathbb{R}$ and $\mathbb{C}$, comes in afterwards
+`StarNormSqClass K`; the connectivity theorem also needs $`K` of finite dimension over
+$`\mathbb{R}`, to know the dimension of the sphere. The identity $`\bar a a = \|a\|^2` is used in
+two places: a matrix with $`A^* A = 1` preserves the norm of $`K^n` (`TauCeti.norm_toLp_mulVec`),
+and the scalar $`u` above is unitary. The instances in use are $`\mathbb{R}` (the orthogonal
+groups), $`\mathbb{C}` (the unitary groups) and $`\mathbb{H}` (the compact symplectic groups); the
+determinant, which exists for $`\mathbb{R}` and $`\mathbb{C}`, comes in afterwards
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.Matrix.SpecialUnitaryGroup.FirstColumn`).
 
 What is special to the unitary group in this file is the section and the surjectivity; that these
 give a fibre sequence is a statement about any continuous action
 (`AtlasOfSpheres.ForTauCeti.Topology.Algebra.GroupAction.OrbitFiberSequence`), and the next instance
-would be a group such as $G_2$ acting on $S^6$.
+would be a group such as $`G_2` acting on $`S^6`.
 
 The action of the unitary group on the sphere is a definition here and a local instance in the
-proofs, not a global instance: TauCeti declares this action for $K = \mathbb{H}$
-(`TauCeti.instMulActionUnitaryMatrixQuaternionSphere`), and a second global instance for all $K$
+proofs, not a global instance: TauCeti declares this action for $`K = \mathbb{H}`
+(`TauCeti.instMulActionUnitaryMatrixQuaternionSphere`), and a second global instance for all $`K`
 would give the quaternions two. In TauCeti itself the general instance would replace that one.
 
-TauCeti has this fibration twice: over an `RCLike` field as the case $r = 1$ of the Stiefel
+TauCeti has this fibration twice: over an `RCLike` field as the case $`r = 1` of the Stiefel
 fibration, with a section from the Gram–Schmidt process
 (`TauCeti.Topology.Grassmannian.StiefelFibration.Unitary`), and over the quaternions with the
 section used here (`TauCeti.Topology.Algebra.Quaternion.Symplectic.FirstColumn`,
@@ -104,13 +104,13 @@ read without the quaternions; the general statements on which it rests are TauCe
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991, Ch. IV, (6.11) and (6.12)
-  (p. 216): the bundles $G(n) \to G(n+1) \to S^{d(n+1)-1}$ for $d = 1, 2, 4$ and the range in
-  which $\pi_k(G(n)) \to \pi_k(G(n+1))$ is bijective. Read for the atlas (the entries `stab_so_iso`,
-  `stab_su_iso`, `stab_sp_iso`; `docs/VERIFICATION.md`), not again for this file.
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951 (the coset
-  spaces $O(n+1)/O(n)$, $U(n+1)/U(n)$, $Sp(n+1)/Sp(n)$ are spheres), and A. Hatcher, *Algebraic
-  Topology*, Cambridge University Press, 2002, §4.2: not read for this file.
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991, Ch. IV, (6.11) and (6.12)
+  (p. 216): the bundles $`G(n) \to G(n+1) \to S^{d(n+1)-1}` for $`d = 1, 2, 4` and the range in
+  which $`\pi_k(G(n)) \to \pi_k(G(n+1))` is bijective. Read for the atlas (the entries
+  `stab_so_iso`, `stab_su_iso`, `stab_sp_iso`; `docs/VERIFICATION.md`), not again for this file.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951 (the coset
+  spaces $`O(n+1)/O(n)`, $`U(n+1)/U(n)`, $`Sp(n+1)/Sp(n)` are spheres), and A. Hatcher, _Algebraic
+  Topology_, Cambridge University Press, 2002, §4.2: not read for this file.
 -/
 
 
@@ -134,7 +134,7 @@ section Householder
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {i : ι} {y : ι → K} {r : ℝ}
 
-/-- The **Householder matrix** `1 - (1 - r)⁻¹ (eᵢ - y) (eᵢ - y)ᴴ` of a vector `y` and an index `i`.
+/-- The *Householder matrix* `1 - (1 - r)⁻¹ (eᵢ - y) (eᵢ - y)ᴴ` of a vector `y` and an index `i`.
 If `y` is a unit vector whose `i`-th coordinate is the real number `r ≠ 1`, it is the reflection in
 the hyperplane orthogonal to `eᵢ - y`: a unitary matrix that sends `eᵢ` to `y`. -/
 def householder (i : ι) (y : ι → K) (r : ℝ) : Matrix ι ι K :=
@@ -150,8 +150,8 @@ lemma star_dotProduct_single_sub (hy : star y ⬝ᵥ y = 1) (hyi : y i = algebra
   rw [h, map_mul, map_sub, map_ofNat, map_one]
   noncomm_ring
 
-/-- **The Householder matrix is unitary**: it is a Hermitian involution
-(`Matrix.one_sub_smul_vecMulVec_mem_unitary`, TauCeti). For $r = 1$ it is the unit matrix. -/
+/-- *The Householder matrix is unitary*: it is a Hermitian involution
+(`Matrix.one_sub_smul_vecMulVec_mem_unitary`, TauCeti). For $`r = 1` it is the unit matrix. -/
 theorem householder_mem_unitary (hy : star y ⬝ᵥ y = 1) (hyi : y i = algebraMap ℝ K r) :
     householder i y r ∈ unitary (Matrix ι ι K) :=
   Matrix.one_sub_smul_vecMulVec_mem_unitary (star_dotProduct_single_sub hy hyi) (by
@@ -159,7 +159,7 @@ theorem householder_mem_unitary (hy : star y ⬝ᵥ y = 1) (hyi : y i = algebraM
     · rw [h, _root_.inv_zero, mul_zero, zero_mul, mul_zero]
     · field_simp)
 
-/-- **The Householder matrix sends `eᵢ` to `y`**, if the `i`-th coordinate of `y` is the real
+/-- *The Householder matrix sends `eᵢ` to `y`*, if the `i`-th coordinate of `y` is the real
 number `r ≠ 1`: then `(eᵢ - y)ᴴ eᵢ = 1 - r`. -/
 theorem householder_mulVec_single (hyi : y i = algebraMap ℝ K r) (hr : r ≠ 1) :
     householder i y r *ᵥ Pi.single i 1 = y := by
@@ -197,7 +197,7 @@ end Householder
 
 section Sphere
 
-/-- A matrix with $A^* A = 1$, square or not, preserves the Hermitian square of a vector, over
+/-- A matrix with $`A^* A = 1`, square or not, preserves the Hermitian square of a vector, over
 any star ring. -/
 lemma star_dotProduct_mulVec_self {R κ ι : Type*} [Semiring R] [StarRing R] [Fintype κ]
     [Fintype ι] [DecidableEq ι] {A : Matrix κ ι R} (hA : Aᴴ * A = 1) (v : ι → R) :
@@ -206,7 +206,7 @@ lemma star_dotProduct_mulVec_self {R κ ι : Type*} [Semiring R] [StarRing R] [F
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **A matrix with $A^* A = 1$, square or not, preserves the norm** of $K^n$, the square root of
+/-- *A matrix with $`A^* A = 1`, square or not, preserves the norm* of $`K^n`, the square root of
 the Hermitian square. -/
 theorem norm_toLp_mulVec {κ : Type*} [Fintype κ] {A : Matrix κ ι K} (hA : Aᴴ * A = 1)
     (x : PiLp 2 fun _ : ι ↦ K) : ‖WithLp.toLp 2 (A *ᵥ x.ofLp)‖ = ‖x‖ := by
@@ -275,8 +275,8 @@ lemma continuous_unitarySphereHomeomorph_apply (x : sphere (0 : PiLp 2 fun _ : �
   Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp
     (continuous_subtypeVal.matrix_mulVec continuous_const)) _
 
-/-- **The unitary group acts on the unit sphere of $K^n$** by $A \cdot x = A x$. This is a
-definition and not a global instance, because TauCeti declares the action for $K = \mathbb{H}$
+/-- *The unitary group acts on the unit sphere of $`K^n`* by $`A \cdot x = A x`. This is a
+definition and not a global instance, because TauCeti declares the action for $`K = \mathbb{H}`
 (`TauCeti.instMulActionUnitaryMatrixQuaternionSphere`); use it as a local instance. -/
 abbrev unitarySphereMulAction :
     MulAction (unitary (Matrix ι ι K)) (sphere (0 : PiLp 2 fun _ : ι ↦ K) 1) where
@@ -284,7 +284,7 @@ abbrev unitarySphereMulAction :
   one_smul := unitarySphereHomeomorph_one_apply
   mul_smul := unitarySphereHomeomorph_mul_apply
 
-/-- The action of the unitary group on the unit sphere of $K^n$ is continuous: the product of a
+/-- The action of the unitary group on the unit sphere of $`K^n` is continuous: the product of a
 matrix and a vector is continuous in both. -/
 lemma continuousSMul_unitarySphere :
     @ContinuousSMul (unitary (Matrix ι ι K)) (sphere (0 : PiLp 2 fun _ : ι ↦ K) 1)
@@ -303,7 +303,7 @@ section FirstColumn
 variable {n : ℕ}
 
 variable (K n) in
-/-- **The first column** `U(n + 1) → S(Kⁿ⁺¹)`, `A ↦ A e₀`: a unitary matrix over `K` goes to its
+/-- *The first column* `U(n + 1) → S(Kⁿ⁺¹)`, `A ↦ A e₀`: a unitary matrix over `K` goes to its
 column `0`, a unit vector of `Kⁿ⁺¹`. -/
 def unitaryFirstColumn (A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)) :
     sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1 :=
@@ -338,7 +338,7 @@ variable (K n) in
 lemma continuous_unitaryFirstColumn : Continuous (unitaryFirstColumn K n) :=
   continuous_unitarySphereHomeomorph_apply _
 
-/-- **The fibre of the first column over `e₀` is the block subgroup `diag(1, U(n))`**: a unitary
+/-- *The fibre of the first column over `e₀` is the block subgroup `diag(1, U(n))`*: a unitary
 matrix fixes `e₀` if and only if it is `diag(1, B)` for a unitary matrix `B`. -/
 theorem unitaryFirstColumn_eq_unitaryFirstColumn_one_iff
     {A : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)} :
@@ -348,8 +348,8 @@ theorem unitaryFirstColumn_eq_unitaryFirstColumn_one_iff
     Matrix.mem_range_unitaryOneBlockSucc_iff, OneMemClass.coe_one, one_mulVec]
   exact ⟨congrArg WithLp.ofLp, congrArg (WithLp.toLp 2)⟩
 
-/-- **The fibres of the first column are the left cosets of the block subgroup
-`diag(1, U(n))`.** -/
+/-- *The fibres of the first column are the left cosets of the block subgroup
+`diag(1, U(n))`.* -/
 theorem unitaryFirstColumn_eq_unitaryFirstColumn_iff
     {A B : unitary (Matrix (Fin (n + 1)) (Fin (n + 1)) K)} :
     unitaryFirstColumn K n A = unitaryFirstColumn K n B ↔
@@ -502,11 +502,12 @@ private lemma coe_firstColumnSection {x : sphere (0 : PiLp 2 fun _ : Fin (n + 1)
   simp only [firstColumnSection, hx, ↓reduceDIte]
 
 variable (K n) in
-/-- **A continuous local section of the first column**: there is an open set $U$ of the sphere
-that contains every unit vector $x$ with $x_0 \neq 0$, in particular $e_0$, and a map $s$ to
-$U(n+1)$, continuous on $U$, with $s(x) e_0 = x$ there. (In the proof $U$ is the set of the $x$
-with $x_0 \neq 0$ and $s(x) = H \operatorname{diag}(-\bar u, 1)$, with $u = \|x_0\|^{-1} \bar x_0$
-and $H$ the Householder matrix of $-x u$; the statement keeps only what is used.) -/
+/-- *A continuous local section of the first column*: there is an open set $`U` of the sphere
+that contains every unit vector $`x` with $`x_0 \neq 0`, in particular $`e_0`, and a map $`s` to
+$`U(n+1)`, continuous on $`U`, with $`s(x) e_0 = x` there. (In the proof $`U` is the set of the $`x`
+with $`x_0 \neq 0` and $`s(x) = H \operatorname{diag}(-\bar u, 1)`, with
+$`u = \|x_0\|^{-1} \bar x_0` and $`H` the Householder matrix of $`-x u`; the statement keeps only
+what is used.) -/
 theorem exists_unitaryFirstColumn_localSection :
     ∃ U : Set (sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1),
       IsOpen U ∧ unitaryFirstColumn K n 1 ∈ U ∧ (∀ x, x.val.ofLp 0 ≠ 0 → x ∈ U) ∧
@@ -522,11 +523,11 @@ theorem exists_unitaryFirstColumn_localSection :
     rfl
 
 variable (K n) in
-/-- **The first column is surjective**: every unit vector of $K^{n+1}$ is the first column of a
+/-- *The first column is surjective*: every unit vector of $`K^{n+1}` is the first column of a
 unitary matrix.
 
-Proof: if $x_0 \neq 0$ the section gives one (`exists_unitaryFirstColumn_localSection`); if
-$x_0 = 0$ the Householder matrix of $x$ does (`householder_mem_unitary`,
+Proof: if $`x_0 \neq 0` the section gives one (`exists_unitaryFirstColumn_localSection`); if
+$`x_0 = 0` the Householder matrix of $`x` does (`householder_mem_unitary`,
 `householder_mulVec_single`). -/
 theorem surjective_unitaryFirstColumn : Function.Surjective (unitaryFirstColumn K n) := by
   intro x
@@ -549,8 +550,8 @@ section SphereConnectivity
 
 omit [StarRing K] [StarNormSqClass K] in
 variable (K) in
-/-- The real dimension of $K^\iota$, with any $\ell^p$ norm, is
-$|\iota| \cdot \dim_{\mathbb{R}} K$. -/
+/-- The real dimension of $`K^\iota`, with any $`\ell^p` norm, is
+$`|\iota| \cdot \dim_{\mathbb{R}} K`. -/
 lemma finrank_piLp (p : ENNReal) (ι : Type*) [Fintype ι] [FiniteDimensional ℝ K] :
     Module.finrank ℝ (PiLp p fun _ : ι ↦ K) = Fintype.card ι * Module.finrank ℝ K := by
   rw [(WithLp.linearEquiv p ℝ (ι → K)).finrank_eq, Module.finrank_pi_fintype, Finset.sum_const,
@@ -558,11 +559,11 @@ lemma finrank_piLp (p : ENNReal) (ι : Type*) [Fintype ι] [FiniteDimensional �
 
 omit [StarRing K] [StarNormSqClass K] in
 variable (K) in
-/-- **The unit sphere of $K^\iota$ is $(d\,|\iota| - 2)$-connected**, with
-$d = \dim_{\mathbb{R}} K$: its homotopy groups vanish in the degrees $k$ with
-$k + 2 \le d\,|\iota|$. This is the connectivity of the sphere of dimension $d\,|\iota| - 1$
-(`TauCeti.subsingleton_homotopyGroup_sphere_of_lt`, TauCeti), for any $\ell^p$ norm with
-$p \ge 1$. -/
+/-- *The unit sphere of $`K^\iota` is $`(d\,|\iota| - 2)`-connected*, with
+$`d = \dim_{\mathbb{R}} K`: its homotopy groups vanish in the degrees $`k` with
+$`k + 2 \le d\,|\iota|`. This is the connectivity of the sphere of dimension $`d\,|\iota| - 1`
+(`TauCeti.subsingleton_homotopyGroup_sphere_of_lt`, TauCeti), for any $`\ell^p` norm with
+$`p \ge 1`. -/
 theorem subsingleton_homotopyGroup_sphere_piLp [FiniteDimensional ℝ K] {p : ENNReal}
     [Fact (1 ≤ p)] {ι : Type*} [Fintype ι] {N : Type*}
     (hN : Nat.card N + 2 ≤ Fintype.card ι * Module.finrank ℝ K)
@@ -572,12 +573,12 @@ theorem subsingleton_homotopyGroup_sphere_piLp [FiniteDimensional ℝ K] {p : EN
     (by rw [finrank_piLp]; omega) (by omega) x
 
 omit [StarRing K] [StarNormSqClass K] in
-/-- **The fibre of a fibre sequence over the unit sphere of $K^\iota$ includes by an
-$m$-connected map**, for $m + 2 \le d\,|\iota|$ with $d = \dim_{\mathbb{R}} K$.
+/-- *The fibre of a fibre sequence over the unit sphere of $`K^\iota` includes by an
+$`m`-connected map*, for $`m + 2 \le d\,|\iota|` with $`d = \dim_{\mathbb{R}} K`.
 
-Proof: the homotopy groups of the sphere vanish up to degree $m$
+Proof: the homotopy groups of the sphere vanish up to degree $`m`
 (`subsingleton_homotopyGroup_sphere_piLp`), and the inclusion of the fibre over a base whose
-homotopy groups vanish up to degree $m$ is $m$-connected
+homotopy groups vanish up to degree $`m` is $`m`-connected
 (`TauCeti.IsFiberSequence.isNConnected_incl`). -/
 theorem IsFiberSequence.isNConnected_incl_of_sphere_piLp [FiniteDimensional ℝ K] {p : ENNReal}
     [Fact (1 ≤ p)] {ι : Type v} [Fintype ι] {F : Type*} {E : Type (max u v)} [TopologicalSpace F]
@@ -598,14 +599,14 @@ variable {n : ℕ}
 attribute [local instance] unitarySphereMulAction continuousSMul_unitarySphere
 
 variable (K n) in
-/-- **The fibre sequence $U(n) \to U(n+1) \to S(K^{n+1})$**: the block embedding
-$B \mapsto \operatorname{diag}(1, B)$, then the first column $A \mapsto A e_0$, over the point
-$e_0$.
+/-- *The fibre sequence $`U(n) \to U(n+1) \to S(K^{n+1})`*: the block embedding
+$`B \mapsto \operatorname{diag}(1, B)`, then the first column $`A \mapsto A e_0`, over the point
+$`e_0`.
 
-Proof: the first column is the orbit map of $e_0$ for the action of $U(n+1)$ on the sphere. It is
-surjective (`surjective_unitaryFirstColumn`) and has a continuous section near $e_0$
+Proof: the first column is the orbit map of $`e_0` for the action of $`U(n+1)` on the sphere. It is
+surjective (`surjective_unitaryFirstColumn`) and has a continuous section near $`e_0`
 (`exists_unitaryFirstColumn_localSection`), and the block embedding is an embedding onto the
-stabilizer of $e_0$ (`unitaryFirstColumn_eq_unitaryFirstColumn_one_iff`). Such an orbit map is a
+stabilizer of $`e_0` (`unitaryFirstColumn_eq_unitaryFirstColumn_one_iff`). Such an orbit map is a
 fibre sequence (`isFiberSequence_orbitMap`). -/
 theorem isFiberSequence_unitaryFirstColumn :
     IsFiberSequence
@@ -621,8 +622,8 @@ theorem isFiberSequence_unitaryFirstColumn :
   exact isFiberSequence_orbitMap _ Matrix.isEmbedding_unitaryOneBlockSucc hrange
     (surjective_unitaryFirstColumn K n) ⟨U, hU, h1, s, hs, hsec⟩
 
-/-- **The first column is locally trivial**: around every point of the sphere the map
-$U(n+1) \to S(K^{n+1})$ has a local trivialization with fibre $U(n)$
+/-- *The first column is locally trivial*: around every point of the sphere the map
+$`U(n+1) \to S(K^{n+1})` has a local trivialization with fibre $`U(n)`
 (`exists_trivialization_orbitMap`, with the section carried to that point). -/
 theorem exists_trivialization_unitaryFirstColumn
     (b : sphere (0 : PiLp 2 fun _ : Fin (n + 1) ↦ K) 1) :
@@ -638,7 +639,7 @@ theorem exists_trivialization_unitaryFirstColumn
     (surjective_unitaryFirstColumn K n) ⟨U, hU, h1, s, hs, hsec⟩ b
 
 variable (K n) in
-/-- **The first column $U(n+1) \to S(K^{n+1})$ is a Serre fibration**: it is the projection of
+/-- *The first column $`U(n+1) \to S(K^{n+1})` is a Serre fibration*: it is the projection of
 the fibre sequence `isFiberSequence_unitaryFirstColumn`. -/
 theorem unitaryFirstColumn_mem_serreFibrations :
     TopCat.serreFibrations
@@ -648,12 +649,12 @@ theorem unitaryFirstColumn_mem_serreFibrations :
   (isFiberSequence_unitaryFirstColumn K n).mem_serreFibrations
 
 variable (K) in
-/-- **The first column $U(1) \to S(K)$ is bijective**: a unitary matrix of size $1$ is a scalar
-of norm $1$.
+/-- *The first column $`U(1) \to S(K)` is bijective*: a unitary matrix of size $`1` is a scalar
+of norm $`1`.
 
 Proof: it is surjective (`surjective_unitaryFirstColumn`), and two matrices with the same first
-column differ by an element of $\operatorname{diag}(1, U(0))$
-(`unitaryFirstColumn_eq_unitaryFirstColumn_iff`), where $U(0)$ is a point. -/
+column differ by an element of $`\operatorname{diag}(1, U(0))`
+(`unitaryFirstColumn_eq_unitaryFirstColumn_iff`), where $`U(0)` is a point. -/
 theorem bijective_unitaryFirstColumn_zero : Function.Bijective (unitaryFirstColumn K 0) := by
   refine ⟨fun A B h ↦ ?_, surjective_unitaryFirstColumn K 0⟩
   obtain ⟨C, hC⟩ := unitaryFirstColumn_eq_unitaryFirstColumn_iff.1 h
@@ -661,12 +662,12 @@ theorem bijective_unitaryFirstColumn_zero : Function.Bijective (unitaryFirstColu
   exact inv_mul_eq_one.1 hC.symm
 
 variable (K) in
-/-- **The block embedding $U(n) \to U(n+1)$, $B \mapsto \operatorname{diag}(1, B)$, is
-$(d(n+1) - 2)$-connected**, with $d = \dim_{\mathbb{R}} K$. So it is bijective on $\pi_k$ for
-$k + 2 < d(n+1)$ and onto for $k + 2 = d(n+1)$.
+/-- *The block embedding $`U(n) \to U(n+1)`, $`B \mapsto \operatorname{diag}(1, B)`, is
+$`(d(n+1) - 2)`-connected*, with $`d = \dim_{\mathbb{R}} K`. So it is bijective on $`\pi_k` for
+$`k + 2 < d(n+1)` and onto for $`k + 2 = d(n+1)`.
 
 Proof: it is the inclusion of the fibre in the fibre sequence
-`isFiberSequence_unitaryFirstColumn`, over a sphere of dimension $d(n+1) - 1$
+`isFiberSequence_unitaryFirstColumn`, over a sphere of dimension $`d(n+1) - 1`
 (`IsFiberSequence.isNConnected_incl_of_sphere_piLp`). -/
 theorem isNConnected_unitaryOneBlockSucc [FiniteDimensional ℝ K] (n : ℕ) {m : ℕ}
     (hm : m + 2 ≤ (n + 1) * Module.finrank ℝ K) :

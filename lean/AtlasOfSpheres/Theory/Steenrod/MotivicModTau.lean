@@ -132,7 +132,7 @@ theorem Valid.diff_comp_modτ (hc : c.Valid) (h : c.pairCheck = true) (t : ℤ) 
   rw [aug_dgen hc i.2 j]
   exact ucoef_smul_Fmodτ h i.2 j _
 
-/-- **`Extˢ,ᵗ` modulo `τ` from a certificate**: a copy of `𝔽₂[τ]/τ` for each generator of `Cₛ` of
+/-- *`Extˢ,ᵗ` modulo `τ` from a certificate*: a copy of `𝔽₂[τ]/τ` for each generator of `Cₛ` of
 degree `t`. -/
 theorem Valid.nonempty_extModτ_equiv (hc : c.Valid) (h : c.pairCheck = true) (s : ℕ) {t : ℕ}
     (ht : t ≤ c.base.top) : Nonempty (ExtModτ s t ≃ₗ[F2τ]

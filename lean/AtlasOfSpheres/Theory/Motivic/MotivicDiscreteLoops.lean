@@ -71,7 +71,7 @@ theorem rlp_of_isPullback_of_corner {𝒞 : Type*} [Category* 𝒞] (T : Morphis
     · rw [Category.assoc, ht, sq.lift_fst_assoc, ← hs, σ₂.fac_right_assoc, sqC.lift_snd]
     · rw [Category.assoc, hq, sq.lift_snd_assoc, σ₁.fac_right]
 
-/-! ### Based paths in a discrete simplicial set -/
+/-! ## Based paths in a discrete simplicial set -/
 
 namespace PtSSet
 
@@ -123,7 +123,7 @@ namespace MotSpaceFtOn
 
 open SPsh PtSSet SSet.KanComplex
 
-/-! ### The retraction of the fibrant replacement onto a discrete space -/
+/-! ## The retraction of the fibrant replacement onto a discrete space -/
 
 /-- A pointed space with discrete values that is local. -/
 class IsLocalDiscrete (X : MotSpaceFtOn S) : Prop where
@@ -175,9 +175,9 @@ theorem rlp_discreteRetraction : IsObjectwiseTrivialFibration (discreteRetractio
     (congrArg (fun t ↦ (t.app V).right) (toFibrantReplacement_discreteRetraction X))
     (H.app V) (h₀ V) ((h₁ V).trans (Category.id_comp _))
 
-/-! ### Derived `𝔾ₘ`-loops -/
+/-! ## Derived `𝔾ₘ`-loops -/
 
-/-! ### Derived `𝔾ₘ`-loops -/
+/-! ## Derived `𝔾ₘ`-loops -/
 
 /-- The derived `𝔾ₘ`-loops preserve objectwise trivial fibrations. -/
 theorem rlp_gmHomotopyFiberMap {Z W : MotSpaceFtOn S} {φ : Z ⟶ W}
@@ -233,7 +233,7 @@ instance isDiscrete_gmLoopSpace : ∀ (w : ℕ) (W : MotSpaceFtOn S) [W.IsDiscre
   | 0, _, h => h
   | w + 1, W, _ => isDiscrete_gmLoopSpace w (gmHomotopyFiber W)
 
-/-! ### The vertices -/
+/-! ## The vertices -/
 
 /-- The vertices of a pointed space, identified with the underlying presheaf of sets of a presheaf
 of groups, the base point with `1`. -/
@@ -320,7 +320,7 @@ def gmLoopSpace : ∀ (w : ℕ) {W : MotSpaceFtOn S} [W.IsDiscrete]
 
 end VertexIso
 
-/-! ### Homotopy classes -/
+/-! ## Homotopy classes -/
 
 section Pi
 
@@ -387,7 +387,7 @@ def piSetZeroIso {W : MotSpaceFtOn S} [W.IsDiscrete] {P : (SmFtSite S)ᵒᵖ ⥤
       ext a
       exact (congrArg (e.equiv V') (piZeroEquiv_map (W.map f).right _ a)).trans (e.naturality f _)
 
-/-- **`π_{w,w}` of a local discrete space**: the presheaf of sets behind it is the underlying
+/-- *`π_{w,w}` of a local discrete space*: the presheaf of sets behind it is the underlying
 presheaf of sets of the `w`-fold `𝔾ₘ`-loops of the vertices. -/
 def motivicPiSetPresheafZeroIso (X : MotSpaceFtOn S) [X.IsLocalDiscrete]
     {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (e : VertexIso X P) (w : ℕ) :
@@ -421,7 +421,7 @@ lemma subsingleton_gmLoops (w : ℕ) : ∀ {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u
     have := h (op ((SmFtSite.gmProd S).obj V.unop))
     exact inferInstanceAs (Subsingleton (P.map ((SmFtSite.gmUnit S).app V.unop).op).hom.ker)
 
-/-- **The higher homotopy groups of a local discrete space vanish.** -/
+/-- *The higher homotopy groups of a local discrete space vanish.* -/
 theorem subsingleton_motivicPiPresheaf (X : MotSpaceFtOn S) [X.IsLocalDiscrete] (n w : ℕ)
     (V : (SmFtSite S)ᵒᵖ) : Subsingleton ((motivicPiPresheaf X n w).obj V) :=
   subsingleton_gmLoops w (subsingleton_piGrp X n) V

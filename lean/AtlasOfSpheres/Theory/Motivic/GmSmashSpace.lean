@@ -49,11 +49,11 @@ def gmSmashModelBasePoint : (gmSmashModelSPsh k q).BasePoint where
   pt V := gmSmashModel.point V
   map_pt f := gmSmashModel.map_point f
 
-/-- **The local model `Q_q` of `𝔾ₘ^{∧q}`, as a pointed space** on smooth `k`-schemes of finite
+/-- *The local model `Q_q` of `𝔾ₘ^{∧q}`, as a pointed space* on smooth `k`-schemes of finite
 type. -/
 abbrev gmSmashSpace : MotSpaceFtOn 𝒮 := (gmSmashModelBasePoint k q).toPointed
 
-/-- **`Q_q` is a local discrete space**: discrete values, a point on the empty scheme, pullbacks
+/-- *`Q_q` is a local discrete space*: discrete values, a point on the empty scheme, pullbacks
 for distinguished squares, and `𝔸¹`-invariance. -/
 instance isLocalDiscrete_gmSmashSpace : (gmSmashSpace k q).IsLocalDiscrete where
   out :=
@@ -70,7 +70,7 @@ instance isLocalDiscrete_gmSmashSpace : (gmSmashSpace k q).IsLocalDiscrete where
 /-- `Q_q` is motivically fibrant. -/
 theorem isFibrant_gmSmashSpace : (gmSmashSpace k q).IsFibrant := inferInstance
 
-/-- **The homotopy groups of `Q_q` in positive simplicial degree vanish**: the presheaf of groups
+/-- *The homotopy groups of `Q_q` in positive simplicial degree vanish*: the presheaf of groups
 behind `π_{n+1+w,w}(Q_q)` is trivial. -/
 theorem gmSmashSpace_subsingleton_motivicPiPresheaf (n w : ℕ) (V : (SmFtSite 𝒮)ᵒᵖ) :
     Subsingleton ((motivicPiPresheaf (gmSmashSpace k q) n w).obj V) :=

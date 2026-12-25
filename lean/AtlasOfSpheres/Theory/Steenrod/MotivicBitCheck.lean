@@ -23,9 +23,9 @@ namespace AtlasOfSpheres
 /-- The exponents of `ξ₁, ξ₂, ξ₃, ξ₄`. -/
 abbrev Exps : Type := ℕ × ℕ × ℕ × ℕ
 
-/-- A generator `e_j` of `Cₛ`: its degree, its weight, and where it occurs in the differentials: `(i, v, p)`
-stands for the term `S e_j` of `d eᵢ`, for the generator `eᵢ` of `Cₛ₊₁` and the operation `S` dual to
-the monomial of degree `v` in the slot `p`. -/
+/-- A generator `e_j` of `Cₛ`: its degree, its weight, and where it occurs in the differentials:
+`(i, v, p)` stands for the term `S e_j` of `d eᵢ`, for the generator `eᵢ` of `Cₛ₊₁` and the
+operation `S` dual to the monomial of degree `v` in the slot `p`. -/
 abbrev BitGenerator : Type := ℕ × ℕ × List (ℕ × ℕ × ℕ)
 
 /-- A resolution of `𝔽₂[τ]` up to degree `top`, with a contraction, packed into numbers. In the last

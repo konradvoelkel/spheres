@@ -57,7 +57,7 @@ universe u w
 
 variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
 
-/-- **Restriction to the equator is a Hurewicz fibration**. -/
+/-- *Restriction to the equator is a Hurewicz fibration*. -/
 theorem isHurewiczFibration_restrictEquator [ContinuousConstSMul C₂ X] (b : ℕ) :
     TauCeti.IsHurewiczFibration.{w} (restrictEquator (X := X) (x₀ := x₀) b) := by
   refine TauCeti.isHurewiczFibration_iff.2 ⟨(restrictEquator b).continuous, fun A _ f H hH ↦ ?_⟩
@@ -116,7 +116,7 @@ lemma signFiber_apply (f : SignFiber hx₀ b) {x : RepSphere 0 (b + 1)} (hx : he
   have h := congrArg (fun g : SignMaps X x₀ b ↦ g.1 (dropHeight ⟨x, hx⟩)) f.2
   exact (congrArg f.1.1 (equator_dropHeight ⟨x, hx⟩)).symm.trans h
 
-/-- **The fibre of the restriction is `Ω^{b+1}` of the underlying space**: a map that is constant on
+/-- *The fibre of the restriction is `Ω^{b+1}` of the underlying space*: a map that is constant on
 the equator is a generalized loop on the upper hemisphere. -/
 noncomputable def signFiberHomeomorph [ContinuousConstSMul C₂ X] :
     SignFiber hx₀ b ≃ₜ Ω^ (Fin (b + 1)) X x₀ := by
@@ -144,7 +144,7 @@ lemma signFiberHomeomorph_pt [ContinuousConstSMul C₂ X] :
     signFiberHomeomorph hx₀ b (SignFiber.pt hx₀ b) = GenLoop.const :=
   rfl
 
-/-- **The inclusion of the fibre** `Ω^{b+1} X → Map_*(S^{(b+1)σ}, X)^{C₂}`: a generalized loop of
+/-- *The inclusion of the fibre* `Ω^{b+1} X → Map_*(S^{(b+1)σ}, X)^{C₂}`: a generalized loop of
 the underlying space, put on the upper hemisphere and extended equivariantly. -/
 noncomputable def signFiberIncl [ContinuousConstSMul C₂ X] :
     C(Ω^ (Fin (b + 1)) X x₀, SignMaps X x₀ (b + 1)) :=
@@ -165,9 +165,9 @@ lemma signFiberIncl_apply [ContinuousConstSMul C₂ X] (γ : Ω^ (Fin (b + 1)) X
   rw [← h]
   exact (congrArg (signFiberIncl hx₀ b γ).1 (hemisphere_toCube hx)).symm
 
-/-- **The restriction to the equator is a fibre sequence**
-$\Omega^{b+1} X \to \mathrm{Map}_*(S^{(b+1)\sigma}, X)^{C_2} \to
-\mathrm{Map}_*(S^{b\sigma}, X)^{C_2}$ over the constant map. Its long exact sequence, with all
+/-- *The restriction to the equator is a fibre sequence*
+$`\Omega^{b+1} X \to \mathrm{Map}_*(S^{(b+1)\sigma}, X)^{C_2} \to
+\mathrm{Map}_*(S^{b\sigma}, X)^{C_2}` over the constant map. Its long exact sequence, with all
 consequences, is that of `TauCeti.IsFiberSequence`. -/
 theorem isFiberSequence_restrictEquator [ContinuousConstSMul C₂ X] :
     TauCeti.IsFiberSequence (signFiberIncl hx₀ b) (restrictEquator (X := X) (x₀ := x₀) b)
@@ -202,14 +202,14 @@ lemma signBoundary_eq_boundaryOf :
       TauCeti.TopCat.fibrationBoundaryOfHomeomorph_apply]
     rfl
 
-/-- **Exactness at `π_N(Ω^{b+1} X)`**. -/
+/-- *Exactness at `π_N(Ω^{b+1} X)`*. -/
 theorem mem_range_signBoundary_iff {a : HomotopyGroup N (Ω^ (Fin (b + 1)) X x₀) GenLoop.const} :
     a ∈ range (signBoundary hx₀ b) ↔ signFiberMap hx₀ b a =
       (⟦GenLoop.const⟧ : HomotopyGroup _ _ _) := by
   rw [signBoundary_eq_boundaryOf]
   exact (isFiberSequence_restrictEquator hx₀ b).mem_range_boundaryOf_iff (signFiberIncl_const hx₀ b)
 
-/-- **Exactness at `π_N(M_{b+1})`**. -/
+/-- *Exactness at `π_N(M_{b+1})`*. -/
 theorem mem_range_signFiberMap_iff
     {a : EquivariantHomotopyGroup C₂ (RepSphere 0 (b + 1)) (pt 0 (b + 1)) X x₀ N hx₀} :
     a ∈ range (signFiberMap hx₀ b) ↔
@@ -217,7 +217,7 @@ theorem mem_range_signFiberMap_iff
         (⟦GenLoop.const⟧ : EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ N hx₀) :=
   (isFiberSequence_restrictEquator hx₀ b).mem_range_map_incl_iff (signFiberIncl_const hx₀ b)
 
-/-- **Exactness at `π_{N+1}(M_b)`**. -/
+/-- *Exactness at `π_{N+1}(M_b)`*. -/
 theorem mem_range_restrictEquator_iff
     {a : EquivariantHomotopyGroup C₂ (RepSphere 0 b) (pt 0 b) X x₀ (Option N) hx₀} :
     (a ∈ range (HomotopyGroup.map (N := Option N) (restrictEquator (X := X) (x₀ := x₀) b)

@@ -30,7 +30,7 @@ universe w v u
 
 /-! ## The realization of a simplicial category -/
 
-/-- **The diagonal of the levelwise nerve** of a simplicial category, `[n] ↦ N_n(X_n)`. -/
+/-- *The diagonal of the levelwise nerve* of a simplicial category, `[n] ↦ N_n(X_n)`. -/
 def diagNerve (X : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}) : SSet.{max u v} :=
   Functor.diag SimplexCategoryᵒᵖ ⋙ Functor.uncurry.obj (X ⋙ nerveFunctor)
 
@@ -39,7 +39,7 @@ def diagNerveMap {X Y : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}} (α : X ⟶ Y) : d
   Functor.whiskerLeft (Functor.diag SimplexCategoryᵒᵖ)
     (Functor.uncurry.map (Functor.whiskerRight α nerveFunctor))
 
-/-- **The topological realization of a simplicial category**: `|[n] ↦ N_n(X_n)|`. -/
+/-- *The topological realization of a simplicial category*: `|[n] ↦ N_n(X_n)|`. -/
 noncomputable abbrev simplicialRealization (X : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}) :
     TopCat.{max u v} :=
   SSet.toTop.obj (diagNerve X)
@@ -68,7 +68,7 @@ noncomputable abbrev gwVertex (x₀ : (hermitianRForm 𝓔 0).SymmetricSpace) :
     simplicialRealization (hermitianR 𝓔) :=
   simplicialRealization.vertex (hermitianR 𝓔) x₀
 
-/-- **The Grothendieck–Witt space** (4.2): the homotopy fibre of `|(wR• 𝓔)_h| → |wS• 𝓔|` over the
+/-- *The Grothendieck–Witt space* (4.2): the homotopy fibre of `|(wR• 𝓔)_h| → |wS• 𝓔|` over the
 image of the base point. -/
 noncomputable abbrev gwSpace (x₀ : (hermitianRForm 𝓔 0).SymmetricSpace) : Type (max u v) :=
   MappingPathFiber (gwForgetMap 𝓔).hom (gwForgetMap 𝓔 (gwVertex 𝓔 x₀))
@@ -78,7 +78,7 @@ noncomputable def gwSpace.basepoint (x₀ : (hermitianRForm 𝓔 0).SymmetricSpa
     gwSpace 𝓔 x₀ :=
   (TopCat.Hom.homotopyFiberBasepoint (gwForgetMap 𝓔) (gwVertex 𝓔 x₀)).val
 
-/-- **The Grothendieck–Witt groups** `GW_n(𝓔) = π_n` of the Grothendieck–Witt space at its base
+/-- *The Grothendieck–Witt groups* `GW_n(𝓔) = π_n` of the Grothendieck–Witt space at its base
 point (Schlichting, arXiv:1209.0848v3, §4.4, p. 42); written additively. -/
 def GWGroup (x₀ : (hermitianRForm 𝓔 0).SymmetricSpace) (n : ℕ) : Type (max u v) :=
   Additive (π_ n (gwSpace 𝓔 x₀) (gwSpace.basepoint 𝓔 x₀))

@@ -28,8 +28,8 @@ maps.
 
 * `SPshFrame.map_cylinderInterval_eq_id`: a functor that agrees on pointed-homotopic maps sends the
   contraction of `Δ[1]₊ ∧ X` to the identity.
-* `SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`: **pointed-homotopic maps have
-  pointed-homotopic fibrant replacements**, for every frame with cotensors.
+* `SPshFrame.nonempty_ptHomotopy_pointedFibrantReplacementMap`: *pointed-homotopic maps have
+  pointed-homotopic fibrant replacements*, for every frame with cotensors.
 
 ## Generality
 
@@ -57,7 +57,7 @@ namespace SPshFrame
 variable {C : Type w} [Category.{u} C]
 
 variable (C) in
-/-- **The cylinder `Δ[1]₊` as an interval** of pointed simplicial presheaves: the ends `δ 0`,
+/-- *The cylinder `Δ[1]₊` as an interval* of pointed simplicial presheaves: the ends `δ 0`,
 `δ 1` and the collapse to `S⁰`. -/
 def cylinderInterval : SequentialSpectrum.Interval (Cᵒᵖ ⥤ PointedSSet.{u}) where
   obj := cylinder
@@ -65,8 +65,8 @@ def cylinderInterval : SequentialSpectrum.Interval (Cᵒᵖ ⥤ PointedSSet.{u})
   q := cylinderCollapseNat
   ι_q := cylinderι_cylinderCollapseNat
 
-/-- **A functor that agrees on pointed-homotopic maps sends the contraction of `Δ[1]₊ ∧ X` to the
-identity**: the contraction is pointed homotopic to the identity (`cylinderContraction`). -/
+/-- *A functor that agrees on pointed-homotopic maps sends the contraction of `Δ[1]₊ ∧ X` to the
+identity*: the contraction is pointed homotopic to the identity (`cylinderContraction`). -/
 lemma map_cylinderInterval_eq_id {A : Type u₁} [Category.{v₁} A]
     (G : (Cᵒᵖ ⥤ PointedSSet.{u}) ⥤ A)
     (hG : ∀ {X Y : Cᵒᵖ ⥤ PointedSSet.{u}} {f f' : X ⟶ Y}, PtHomotopy C f f' → G.map f = G.map f')
@@ -75,7 +75,7 @@ lemma map_cylinderInterval_eq_id {A : Type u₁} [Category.{v₁} A]
   (hG ((cylinderContraction C).whiskerRight X)).trans
     ((congrArg G.map (id_whiskerRight _ _)).trans (G.map_id _))
 
-/-- **The stable frame of homotopy data on pointed simplicial presheaves**, with a left strength
+/-- *The stable frame of homotopy data on pointed simplicial presheaves*, with a left strength
 of the suspension, homotopy objects that agree on pointed-homotopic maps, and a sphere spectrum;
 the interval is the cylinder `Δ[1]₊`. -/
 @[reducible]
@@ -91,7 +91,7 @@ def stableFrame {T : (Cᵒᵖ ⥤ PointedSSet.{u}) ⥤ Cᵒᵖ ⥤ PointedSSet.{
   π_map_interval X m w := map_cylinderInterval_eq_id (D.π m w) (hπ m w) X
   sphere := sphere
 
-/-- **Pointed-homotopic maps have pointed-homotopic fibrant replacements.**
+/-- *Pointed-homotopic maps have pointed-homotopic fibrant replacements.*
 
 Proof: a pointed homotopy `P` from `f` to `f'`, followed by `Y ⟶ R Y`, is a pointed homotopy
 between the restrictions of the two replacements to `X`, by naturality; it extends over `R X`
@@ -111,7 +111,7 @@ theorem nonempty_ptHomotopy_pointedFibrantReplacementMap [MonoidalClosed (Cᵒ�
 end SPshFrame
 
 open SPshFrame in
-/-- **A homotopy of spectra through `Δ[1]₊` is a pointed homotopy on every level.** -/
+/-- *A homotopy of spectra through `Δ[1]₊` is a pointed homotopy on every level.* -/
 def _root_.CategoryTheory.SequentialSpectrum.Homotopy.ptHomotopy {C : Type w} [Category.{u} C]
     {T : (Cᵒᵖ ⥤ PointedSSet.{u}) ⥤ Cᵒᵖ ⥤ PointedSSet.{u}} {st : SequentialSpectrum.LeftStrength T}
     {E F : SequentialSpectrum T} {f f' : E ⟶ F}

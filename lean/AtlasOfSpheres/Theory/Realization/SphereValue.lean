@@ -22,9 +22,9 @@ and stable.
 
 ## Main results
 
-* `sphereVal_circleSuspension`: **the simplicial suspension goes to the suspension of the
-  spheres**, when the new coordinates of the cube and of the sphere are placed last.
-* `sphereVal_gmSuspension`: **the `𝔾ₘ`-suspension goes to the suspension of the spheres**, when
+* `sphereVal_circleSuspension`: *the simplicial suspension goes to the suspension of the
+  spheres*, when the new coordinates of the cube and of the sphere are placed last.
+* `sphereVal_gmSuspension`: *the `𝔾ₘ`-suspension goes to the suspension of the spheres*, when
   the new coordinates are placed last.
 * `sphereVal_suspension`: the `ℙ¹`-suspension goes to the twofold suspension.
 * `repToSphere_blockIndex`: in the block order the homeomorphism `S^{d+qσ} ≅ S^{d+q}` is
@@ -69,8 +69,8 @@ lemma blockIndex_inl {m n k : ℕ} (h : m + n = k) (j : Fin m) :
 lemma blockIndex_inr {m n k : ℕ} (h : m + n = k) (j : Fin n) :
     blockIndex h (.inr j) = Fin.cast h (Fin.natAdd m j) := rfl
 
-/-- **With its coordinates in the block order, the representation sphere `S^{d+qσ}` is its
-underlying sphere**: the sign coordinates first, then the trivial ones, the distinguished
+/-- *With its coordinates in the block order, the representation sphere `S^{d+qσ}` is its
+underlying sphere*: the sign coordinates first, then the trivial ones, the distinguished
 coordinate last. -/
 lemma repToSphere_blockIndex {d q k : ℕ} (h : q + d = k) (x : RepSphere d q) :
     repToSphere (blockIndex h) x = sphereCongr h (RepSphere.underlyingHomeomorph d q x) := by
@@ -94,8 +94,8 @@ open Realization EqSpace MotSpaceFtOn
 variable {S : Scheme.{0}} {R : Realization S Unit} {ε c : Bool} {l : R.GmLoop ε} (G : GmSphere l c)
   {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- **The map of the homotopy presheaf of a motivic sphere, at a fixed point, to the homotopy group
-of the sphere**, for an order `cb` of the coordinates of the cube and an order `β` of the
+/-- *The map of the homotopy presheaf of a motivic sphere, at a fixed point, to the homotopy group
+of the sphere*, for an order `cb` of the coordinates of the cube and an order `β` of the
 coordinates of the sphere: the class of a map `S^{n+1+w,w} → S^{d+q,q}` goes to the class of the
 map `I^{n+1} × I^w → S^{d+qσ} ≅ S^{d+q}` that it induces on the points. -/
 def sphereVal (d q n w : ℕ) {i k : ℕ} (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1))
@@ -103,7 +103,7 @@ def sphereVal (d q n w : ℕ) {i k : ℕ} (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i
     (motivicPiPresheaf (motSphereFt S d q) n w).obj (op U) →* SpherePi k (i + 1) :=
   (cubeVal ε c cb β).comp (spherePi G x hx d q n w)
 
-/-- **The simplicial suspension goes to the suspension of the spheres**, with the new simplicial
+/-- *The simplicial suspension goes to the suspension of the spheres*, with the new simplicial
 coordinate of the cube and the new trivial coordinate of the sphere last. -/
 theorem sphereVal_circleSuspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
     (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
@@ -113,7 +113,7 @@ theorem sphereVal_circleSuspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
       sphereSuspensionHom k i (sphereVal G x hx d q n w cb β a) :=
   (congrArg _ (spherePi_circleSuspension G x hx d q n w a)).trans (cubeVal_circle ε c cb β _)
 
-/-- **The `𝔾ₘ`-suspension goes to the suspension of the spheres**, with the new loop coordinate of
+/-- *The `𝔾ₘ`-suspension goes to the suspension of the spheres*, with the new loop coordinate of
 the cube and the new sign coordinate of the sphere last. -/
 theorem sphereVal_gmSuspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
     (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)
@@ -123,7 +123,7 @@ theorem sphereVal_gmSuspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
       sphereSuspensionHom k i (sphereVal G x hx d q n w cb β a) :=
   (congrArg _ (spherePi_gmSuspension G x hx d q n w a)).trans (cubeVal_sign ε c G cb β _)
 
-/-- **The `ℙ¹`-suspension goes to the twofold suspension**, with the new coordinates last: it is
+/-- *The `ℙ¹`-suspension goes to the twofold suspension*, with the new coordinates last: it is
 the simplicial suspension followed by the `𝔾ₘ`-suspension. -/
 theorem sphereVal_suspension (d q n w : ℕ) {i k : ℕ} [NeZero k]
     (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (i + 1)) (β : Fin q ⊕ Fin d ≃ Fin k)

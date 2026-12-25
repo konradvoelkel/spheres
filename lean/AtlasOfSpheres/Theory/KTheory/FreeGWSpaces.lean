@@ -38,14 +38,14 @@ variable {C : Type u} [Category.{u} C] [Preadditive C]
   [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔''.w.IsMultiplicative]
   [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso]
 
-/-- **The Grothendieck–Witt space without a choice of base point**: the homotopy pullback of
+/-- *The Grothendieck–Witt space without a choice of base point*: the homotopy pullback of
 `|(wR• 𝓔)_h| → |wS• 𝓔|` and the space `|wS₀ 𝓔|` of the zero objects. -/
 noncomputable def gwTop : TopCat.{u} :=
   TopCat.of (sqPullback (hermitianRForget 𝓔))
 
 variable {𝓔}
 
-/-- **The map of Grothendieck–Witt spaces** of an exact form functor. -/
+/-- *The map of Grothendieck–Witt spaces* of an exact form functor. -/
 noncomputable def gwTopMap (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) :
     gwTop 𝓔 ⟶ gwTop 𝓔' :=
   TopCat.ofHom (sqMap (Φ.mapHermitianR hD hc) Φ.mapWaldhausenS
@@ -221,7 +221,7 @@ theorem bottMap_mem {R : CommRingCat.{u}} (s : R) (j : ℤ) (p : SimplexCategory
     gwTopMap_square (bottFunctor_incl s j) _ _ _ _ _ _
   exact ⟨_, congrArg (fun g ↦ (g.app p) y) h⟩
 
-/-- **The Bott map of a unit has values in the contractible complexes.** -/
+/-- *The Bott map of a unit has values in the contractible complexes.* -/
 theorem bottMap_mem_of_isUnit {R : CommRingCat.{u}} {s : R} (hs : IsUnit s) (j : ℤ)
     (p : SimplexCategoryᵒᵖ) (x : ((freeGW j).obj R).obj p) :
     (bottMap R s j).app p x ∈ acyclicSet R (j + 1) p := by

@@ -154,7 +154,7 @@ theorem existsUnique_lift_of_distinguishedSquare (Q : ElementaryDistinguishedSqu
     rw [← Category.assoc, ← this, pullback.lift_fst]
 
 open TauCeti.AlgebraicGeometry.Scheme in
-/-- **Nisnevich descent on points, the geometric statement**: for an elementary distinguished square
+/-- *Nisnevich descent on points, the geometric statement*: for an elementary distinguished square
 over a separated scheme `X` of finite type over a locally compact field `K` such as `ℝ` or `ℂ`, with
 `V` separated, the projection of the double mapping cylinder of `U(K) ⟵ W(K) ⟶ V(K)` to `X(K)` is a
 homotopy equivalence. `U(K)` is taken as an open subset of `X(K)`, and `W(K)` as its preimage in

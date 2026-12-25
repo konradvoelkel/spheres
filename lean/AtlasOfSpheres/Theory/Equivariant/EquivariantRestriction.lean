@@ -23,7 +23,7 @@ form in which the connectivity of `X` uses it. The fibration and its exact seque
 
 ## References
 
-* T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II.3 (equivariant obstruction theory for
+* T. tom Dieck, _Transformation Groups_, de Gruyter 1987, II.3 (equivariant obstruction theory for
   relative `G`-complexes with free cells; here only the case of one cell, by hand).
 -/
 
@@ -190,7 +190,7 @@ theorem signMaps_ext {b : ℕ} {f g : SignMaps X x₀ (b + 1)}
     rw [f.2.2, g.2.2] at this
     exact smul_left_cancel _ this
 
-/-- **Restriction to the equator lifts cubes**. -/
+/-- *Restriction to the equator lifts cubes*. -/
 theorem cubeLifting_restrictEquator [ContinuousConstSMul C₂ X] {n b : ℕ}
     (hX : ∀ j, j < n + (b + 1) → ∀ x : X, Subsingleton (π_ j X x)) :
     CubeLifting n (restrictEquator (X := X) (x₀ := x₀) b) := fun β α hβα ↦ by
@@ -242,7 +242,7 @@ theorem cubeLifting_evalSouth_zero (n : ℕ) (hx₀ : x₀ ∈ fixedPoints C₂ 
     · exact (h₀ t).trans (β t).2.1.symm
     · exact (h₁ t).trans (congrArg Subtype.val (hβα t)).symm
 
-/-- **Evaluation at the south pole lifts `n`-cubes** if `π_j(X, x) = 0` for `j < n + b`. -/
+/-- *Evaluation at the south pole lifts `n`-cubes* if `π_j(X, x) = 0` for `j < n + b`. -/
 theorem cubeLifting_evalSouth [ContinuousConstSMul C₂ X] (hx₀ : x₀ ∈ fixedPoints C₂ X) {n : ℕ} :
     (b : ℕ) → (b = 0 ∨ ∀ j, j < n + b → ∀ x : X, Subsingleton (π_ j X x)) →
       CubeLifting n (evalSouth X x₀ b)

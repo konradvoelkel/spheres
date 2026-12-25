@@ -25,7 +25,7 @@ motivic spaces and split groups (SPEC §13.54).
 
 ## Reference
 
-* D. Quillen, *Higher algebraic K-theory: I*, §2 (the definition behind `QuillenK`).
+* D. Quillen, _Higher algebraic K-theory: I_, §2 (the definition behind `QuillenK`).
 -/
 
 universe u
@@ -44,7 +44,7 @@ instance (R : Type u) [CommRing R] : HasZeroObject (BasedFree R) :=
 abbrev freeExact (R : Type u) [CommRing R] : ExactStructure (BasedFree R) :=
   ExactStructure.split (BasedFree R)
 
-/-- **`K_{n+1}(R)`**, by based free modules. -/
+/-- *`K_{n+1}(R)`*, by based free modules. -/
 abbrev freeK (R : Type u) [CommRing R] (n : ℕ) : Type u :=
   QuillenK (freeExact R) (n + 1)
 
@@ -71,7 +71,7 @@ def baseChangeCompNatIso {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
   NatIso.ofComponents (fun a ↦ Iso.refl (C := BasedFree B) a) fun _ ↦
     (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- **`R ↦ K_{n+1}(R)`** as a functor on commutative rings. -/
+/-- *`R ↦ K_{n+1}(R)`* as a functor on commutative rings. -/
 def freeKFunctor (n : ℕ) : CommRingCat.{u} ⥤ AddCommGrpCat.{u} where
   obj R := AddCommGrpCat.of (freeK R n)
   map f := AddCommGrpCat.ofHom (freeKMap f.hom n)
@@ -84,7 +84,7 @@ def freeKFunctor (n : ℕ) : CommRingCat.{u} ⥤ AddCommGrpCat.{u} where
       ((baseChange_isConflationExact f.hom).comp (baseChange_isConflationExact g.hom))
       (baseChangeCompNatIso f.hom g.hom) (n + 1)).trans (QuillenK.map_comp _ _ _)
 
-/-- **`𝐊^Q_n` for `n ≥ 1`**: the Nisnevich sheaf on the smooth `S`-schemes associated to
+/-- *`𝐊^Q_n` for `n ≥ 1`*: the Nisnevich sheaf on the smooth `S`-schemes associated to
 `U ↦ K_n(Γ(U, 𝒪_U))`. (For `n = 0` this formula gives `K_1`; the atlas's `KQSheaf` treats `n ≤ 0`
 by itself.) -/
 def quillenKSheaf (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=

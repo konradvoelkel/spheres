@@ -63,7 +63,7 @@ abbrev specialOrthogonalSphereContinuousMap :
     C(specialOrthogonalGroup (Fin (1 + n)) ℝ, sphere (0 : EuclideanSpace ℝ (Fin (1 + n))) 1) :=
   ⟨specialOrthogonalSphereMap n, continuous_specialOrthogonalSphereMap n⟩
 
-/-- **The sphere bundle of the special orthogonal groups is a fibre sequence.** For `n ≥ 1`, the
+/-- *The sphere bundle of the special orthogonal groups is a fibre sequence.* For `n ≥ 1`, the
 block embedding and the evaluation at the first coordinate vector form a fibre sequence
 `SO(n) → SO(1 + n) → Sⁿ` over `e₀`. -/
 theorem isFiberSequence_specialOrthogonalSphereMap :
@@ -117,7 +117,7 @@ abbrev specialUnitarySphereContinuousMap :
     C(specialUnitaryGroup (Fin (1 + n)) 𝕜, sphere (0 : EuclideanSpace 𝕜 (Fin (1 + n))) 1) :=
   ⟨specialUnitarySphereMap n, continuous_specialUnitarySphereMap 𝕜 n⟩
 
-/-- **The sphere bundle of the special unitary groups is a fibre sequence.** For `n ≥ 1`, the
+/-- *The sphere bundle of the special unitary groups is a fibre sequence.* For `n ≥ 1`, the
 block embedding and the evaluation at the first coordinate vector form a fibre sequence
 `SU(n) → SU(1 + n) → S` over `e₀`; over `ℂ` the sphere is `S²ⁿ⁺¹`. -/
 theorem isFiberSequence_specialUnitarySphereMap :
@@ -145,7 +145,7 @@ lemma boundaryOf_specialUnitarySphereMap {M N : Type*} [Finite N] (c : M ≃ Opt
     (specialUnitarySphereFiberHomeomorph 𝕜 n).symm
     (fun B ↦ (coe_specialUnitarySphereFiberHomeomorph_apply B).symm) _ a
 
-/-- **The block embedding `SU(n) → SU(1 + n)` is `m`-connected** if the sphere `SU(1 + n) / SU(n)`
+/-- *The block embedding `SU(n) → SU(1 + n)` is `m`-connected* if the sphere `SU(1 + n) / SU(n)`
 has dimension at least `m + 1`: over `ℂ` it is `2n`-connected. An example of use of
 `TauCeti.IsFiberSequence.isNConnected_incl`. -/
 theorem isNConnected_specialUnitaryBlockMap {m : ℕ}

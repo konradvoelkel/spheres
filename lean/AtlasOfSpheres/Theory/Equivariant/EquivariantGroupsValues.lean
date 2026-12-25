@@ -49,7 +49,7 @@ instance [T2Space G] : T2Space θ.Space := inferInstanceAs (T2Space G)
 /-- The unit element as a fixed point. -/
 def fixedOne : fixedPoints C₂ θ.Space := ⟨1, θ.one_mem_fixedPoints⟩
 
-/-- **Fixed points in the connected range**: `π^{C₂}_{a,b}(G) → π_{a-b}(G^{C₂})`, evaluation at the
+/-- *Fixed points in the connected range*: `π^{C₂}_{a,b}(G) → π_{a-b}(G^{C₂})`, evaluation at the
 south pole of `S^{bσ}`, is bijective if `b = 0` or `π_j(G) = 0` for `j ≤ a`. -/
 theorem bijective_c2GroupFixed {a b : ℕ} (hb : b ≤ a)
     (h : b = 0 ∨ ∀ j, j ≤ a → ∀ x : G, Subsingleton (π_ j G x)) :
@@ -118,7 +118,7 @@ theorem subsingleton_pi_zero_unitary {n : ℕ} (hn : 1 ≤ n) : Subsingleton (π
     exact subsingleton_pi_of_isNConnected (isNConnected_uBlock n) (unitaryBlock_one ℂ n) (by omega)
       ih
 
-/-- **`π₁(U(n)) ≅ ℤ`** for `n ≥ 1`: `U(1)` is the circle, and `U(n) → U(n + 1)` is
+/-- *`π₁(U(n)) ≅ ℤ`* for `n ≥ 1`: `U(1)` is the circle, and `U(n) → U(n + 1)` is
 `2n`-connected. -/
 theorem unitaryPi_one {n : ℕ} (hn : 1 ≤ n) :
     Nonempty (Additive (HomotopyGroup.Pi 1 (UnitaryU n) 1) ≃+ ℤ) := by
@@ -147,7 +147,7 @@ theorem card_soPi_three_one : Nat.card (SOPi 3 1) = 2 := by
   simp only [OneMemClass.coe_one, Unitary.coe_neg, Quaternion.re_one, Quaternion.re_neg] at this
   norm_num at this
 
-/-- **`π₁(SO(n)) ≅ ℤ/2`** for `n ≥ 3`: a group with two elements for `n = 3`, and from there on
+/-- *`π₁(SO(n)) ≅ ℤ/2`* for `n ≥ 3`: a group with two elements for `n = 3`, and from there on
 the block embeddings are bijective on `π₁`. -/
 theorem soPi_degree_one {n : ℕ} (hn : 3 ≤ n) : Nonempty (Additive (SOPi n 1) ≃+ ZMod 2) := by
   induction n, hn using Nat.le_induction with
@@ -183,7 +183,7 @@ noncomputable def soToFixed (n : ℕ) : C(SO n, fixedPoints C₂ (suInvolution n
 lemma soToFixed_one (n : ℕ) : soToFixed n 1 = (suInvolution n).fixedOne :=
   Subtype.ext (Subtype.ext (Complex.ofRealHom.mapMatrix.map_one))
 
-/-- **The fixed group of `SU(n)` is `SO(n)`.** -/
+/-- *The fixed group of `SU(n)` is `SO(n)`.* -/
 theorem bijective_soToFixed (n : ℕ) : Function.Bijective (soToFixed n) := by
   constructor
   · intro A B h
@@ -236,7 +236,7 @@ noncomputable def uToFixed (n : ℕ) : C(UnitaryU n, fixedPoints C₂ (spInvolut
 lemma uToFixed_one (n : ℕ) : uToFixed n 1 = (spInvolution n).fixedOne :=
   Subtype.ext (Subtype.ext (Quaternion.ofComplex.toRingHom.mapMatrix.map_one))
 
-/-- **The fixed group of `Sp(n)` is `U(n)`.** -/
+/-- *The fixed group of `Sp(n)` is `U(n)`.* -/
 theorem bijective_uToFixed (n : ℕ) : Function.Bijective (uToFixed n) := by
   have hc : Function.Injective Quaternion.ofComplex := Quaternion.ofComplex.toRingHom.injective
   have hinj : Function.Injective (Quaternion.ofComplex.toRingHom.mapMatrix (m := Fin n)) :=
@@ -297,7 +297,7 @@ theorem nonempty_c2GroupPi_equiv {G H : Type*} [Group G] [TopologicalSpace G] [T
     (MulEquiv.ofBijective (HomotopyGroup.mapHom (N := Fin (a - b)) f hf1)
       (bijective_homotopyGroupMap f hf hf1)).symm⟩
 
-/-- **`π^{C₂}_{1+b,b}(SU(n)) ≅ ℤ/2`** for `n ≥ 3` and `b ≤ 1`. -/
+/-- *`π^{C₂}_{1+b,b}(SU(n)) ≅ ℤ/2`* for `n ≥ 3` and `b ≤ 1`. -/
 theorem c2SUPi_one {n a b : ℕ} [NeZero (a - b)] (hn : 3 ≤ n) (hb : b ≤ 1) (ha : a = 1 + b) :
     Nonempty (Additive (C2SUPi n a b) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := nonempty_c2GroupPi_equiv (suInvolution n) _ (bijective_soToFixed n)
@@ -309,7 +309,7 @@ theorem c2SUPi_one {n a b : ℕ} [NeZero (a - b)] (hn : 3 ≤ n) (hb : b ≤ 1) 
   obtain ⟨e'⟩ := key (a - b) (by omega)
   exact ⟨e.toAdditive.trans e'⟩
 
-/-- **`π^{C₂}_{1+b,b}(Sp(n)) ≅ ℤ`** for `n ≥ 1` and `b ≤ 1`. -/
+/-- *`π^{C₂}_{1+b,b}(Sp(n)) ≅ ℤ`* for `n ≥ 1` and `b ≤ 1`. -/
 theorem c2SpPi_one {n a b : ℕ} [NeZero (a - b)] (hn : 1 ≤ n) (hb : b ≤ 1) (ha : a = 1 + b) :
     Nonempty (Additive (C2SpPi n a b) ≃+ ℤ) := by
   obtain ⟨e⟩ := nonempty_c2GroupPi_equiv (spInvolution n) _ (bijective_uToFixed n)

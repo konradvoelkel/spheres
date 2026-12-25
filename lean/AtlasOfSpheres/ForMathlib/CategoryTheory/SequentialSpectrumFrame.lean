@@ -10,7 +10,7 @@ public import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumSmash
 /-!
 # Stable frames: homotopy data with a cylinder and a sphere
 
-A *stable frame* for the sequential spectra of an endofunctor `T` of a monoidal category `M` is
+A _stable frame_ for the sequential spectra of an endofunctor `T` of a monoidal category `M` is
 homotopy data (`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`) together with
 * a left strength of `T`, so that spectra can be smashed with objects of `M` levelwise,
 * an interval `I` in `M` whose contraction `q ≫ ι 0` acts as the identity on the homotopy objects
@@ -39,8 +39,8 @@ pointed simplicial presheaves and `I` the constant cylinder `Δ[1]₊`
 * `HomotopyData.stablePiLocalized_obj_toStable`: `π_{s,w}` of a spectrum, read in the stable
   homotopy category, is `π_{s,w}` of the spectrum; `StableFrame.stablePiLocalized_stableSphere`,
   the case of the sphere.
-* `StableFrame.Homotopy.toStable_map_eq`: **maps joined by a homotopy are equal in the stable
-  homotopy category.**
+* `StableFrame.Homotopy.toStable_map_eq`: *maps joined by a homotopy are equal in the stable
+  homotopy category.*
 
 ## Generality
 
@@ -75,8 +75,8 @@ namespace HomotopyData
 
 variable (D : HomotopyData T A B) [Limits.HasColimitsOfShape ℕ B]
 
-/-- **`π_{s,w}` of a spectrum, read in the stable homotopy category, is `π_{s,w}` of the
-spectrum.** -/
+/-- *`π_{s,w}` of a spectrum, read in the stable homotopy category, is `π_{s,w}` of the
+spectrum.* -/
 lemma stablePiLocalized_obj_toStable (E : SequentialSpectrum T) (s w : ℤ) :
     (D.stablePiLocalized s w).obj (D.toStable.obj E) = D.stablePi E s w :=
   Functor.congr_obj (D.toStable_comp_stablePiLocalized s w) E
@@ -86,7 +86,7 @@ end HomotopyData
 variable [MonoidalCategory M]
 
 variable (T A B) in
-/-- A **stable frame**: homotopy data for the sequential spectra of `T`, a left strength of `T`,
+/-- A *stable frame*: homotopy data for the sequential spectra of `T`, a left strength of `T`,
 an interval whose contraction `q ≫ ι 0` acts as the identity on the homotopy objects of `I ⊗ X`,
 and a sphere spectrum. -/
 structure StableFrame extends HomotopyData T A B where
@@ -104,25 +104,25 @@ namespace StableFrame
 
 variable (F : StableFrame T A B) [Limits.HasColimitsOfShape ℕ B]
 
-/-- **The sphere spectrum, as an object of the stable homotopy category.** -/
+/-- *The sphere spectrum, as an object of the stable homotopy category.* -/
 def stableSphere : F.StableCategory := F.toStable.obj F.sphere
 
-/-- **`π_{s,w}` of the sphere in the stable homotopy category is `π_{s,w}` of the sphere
-spectrum.** -/
+/-- *`π_{s,w}` of the sphere in the stable homotopy category is `π_{s,w}` of the sphere
+spectrum.* -/
 lemma stablePiLocalized_stableSphere (s w : ℤ) :
     (F.stablePiLocalized s w).obj F.stableSphere = F.stablePi F.sphere s w :=
   F.stablePiLocalized_obj_toStable F.sphere s w
 
-/-- **The cylinder `I ⊗ E` of a spectrum** (`HomotopyData.Cylinder`). -/
+/-- *The cylinder `I ⊗ E` of a spectrum* (`HomotopyData.Cylinder`). -/
 def cylinder (E : SequentialSpectrum T) : F.Cylinder E :=
   F.cylinderOfInterval F.strength F.interval E fun n m w ↦ F.π_map_interval (E.obj n) m w
 
-/-- A **homotopy** between maps `f f' : E ⟶ E'` of spectra: a map `I ⊗ E ⟶ E'` that is `f` at the
+/-- A *homotopy* between maps `f f' : E ⟶ E'` of spectra: a map `I ⊗ E ⟶ E'` that is `f` at the
 end `ι 0` and `f'` at the end `ι 1`. -/
 abbrev Homotopy {E E' : SequentialSpectrum T} (f f' : E ⟶ E') :=
   SequentialSpectrum.Homotopy F.strength F.interval f f'
 
-/-- **Maps joined by a homotopy are equal in the stable homotopy category.**
+/-- *Maps joined by a homotopy are equal in the stable homotopy category.*
 
 Proof: the projection of the cylinder `I ⊗ E` is a `π_{*,*}`-isomorphism, because the contraction
 of the interval acts as the identity on the homotopy objects; so the two ends of the cylinder agree

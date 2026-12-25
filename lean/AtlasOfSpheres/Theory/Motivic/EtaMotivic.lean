@@ -25,7 +25,7 @@ spheres,
   (`ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`).
 * `MotSpaceFtOn.motivicEta`: `η : π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `b ≥ 1` and `a ≥ b + 2`, on the
   presheaves: `etaMap` in the outermost `𝔾ₘ`-coordinate (`etaIter`, `etaIter_eq`). It is natural in
-  `X` (`motivicPiPresheafMap_motivicEta`) and **commutes with the suspension map**
+  `X` (`motivicPiPresheafMap_motivicEta`) and *commutes with the suspension map*
   (`motivicSuspension_motivicEta`), which puts its new `𝔾ₘ`-coordinate innermost.
 * `etaPeriodicSequence`, `etaPeriodicPi`: the `j`-th term is `π_{m+M+w, w}(S^{2M,M})` with
   `M = N + j` and `w = 2j + 1`; the step is the `ℙ¹`-suspension (`M` and `w` grow by one) followed
@@ -310,7 +310,7 @@ lemma etaElt_natural {V W : SmFtSite S} (f : W ⟶ V) (x : P.obj (op (gmX V))) :
   unfold etaElt
   rw [res_res P _ _ rfl, res_res P _ _ rfl, res_res P _ _ rfl]
 
-/-- **Multiplication by `η` on the `𝔾ₘ`-loops** of a presheaf of commutative groups,
+/-- *Multiplication by `η` on the `𝔾ₘ`-loops* of a presheaf of commutative groups,
 `P_{-1} ⟶ P_{-2}`, `x ↦ μ^* x - p₁^* x - p₂^* x` (written multiplicatively). -/
 def etaMap (hP : IsCommPresheaf P) : gmLoops P ⟶ gmLoops (gmLoops P) where
   app V := GrpCat.ofHom (MonoidHom.mk'
@@ -365,7 +365,7 @@ theorem etaIter_natural : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}
 
 namespace MotSpaceFtOn
 
-/-- **Multiplication by `η`**, `π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `a = n + 2 + w`, `b = w + 1` and
+/-- *Multiplication by `η`*, `π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `a = n + 2 + w`, `b = w + 1` and
 `n ≥ 1`, on the presheaves of groups. -/
 def motivicEta (X : MotSpaceFtOn S) {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :
     motivicPiPresheaf X n (w + 1) ⟶ motivicPiPresheaf X n (w + 2) :=
@@ -376,7 +376,7 @@ lemma isCommPresheaf_piGrp (Z : MotSpaceFtOn S) [Z.IsFibrant] {n : ℕ} (hn : 1 
     IsCommPresheaf (piGrp Z n) :=
   AtlasOfSpheres.isCommPresheaf_piGrp _ _ hn
 
-/-- **`η` commutes with the suspension**: `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` followed by `η` is `η`
+/-- *`η` commutes with the suspension*: `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` followed by `η` is `η`
 followed by the suspension map. The suspension map puts the new `𝔾ₘ`-coordinate innermost, `η`
 doubles the outermost one, so this is the naturality of `η` (`etaIter_natural`). -/
 theorem motivicSuspension_motivicEta {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ E')
@@ -430,7 +430,7 @@ lemma one_le_etaPeriodicDegree (m : ℤ) : 1 ≤ etaPeriodicDegree m := by
   unfold etaPeriodicDegree etaPeriodicStart; omega
 
 variable (S) in
-/-- **The homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere** over `S`, for every
+/-- *The homotopy sheaf `π_m(𝟙[η⁻¹])` of the `η`-periodic motivic sphere* over `S`, for every
 integer `m`: the colimit, in the Nisnevich sheaves of abelian groups on `Sm/S`, of the sheaves
 `π_{m+M+1+2j, 1+2j}(S^{2M,M})`, `M = N + j` (`etaPeriodicStart`), along the `ℙ¹`-suspension followed
 by `η`. The file's header says what this rests on. -/

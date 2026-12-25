@@ -27,7 +27,7 @@ theorem cmotCertificate_card_zero (t : ℕ) (ht : t ≤ 30) :
     decide +kernel
   exact this t (by omega)
 
-/-- **The classical `Extˢ,ᵗ(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 30` and all `s`**: its
+/-- *The classical `Extˢ,ᵗ(𝔽₂, 𝔽₂)` over the Steenrod algebra for `t ≤ 30` and all `s`*: its
 dimension is the number of times `(s, t)` is in `extCPlaces30`. -/
 theorem finrank_extA_cmot (s t : ℕ) (ht : t ≤ 30) :
     Module.finrank (ZMod 2) (SteenrodAlgebra.ExtA s t) = extCPlaces30.count (s, t) := by
@@ -38,8 +38,8 @@ theorem finrank_extA_cmot (s t : ℕ) (ht : t ≤ 30) :
   · exact (cmotValid.finrank_extA_succ cmotCertificate_pairCheck htop).trans
       (cmotCertificate_card s t ht).1
 
-/-- The generators of `Cₛ` of degree `t`: the classes that are free over ℂ, those that `τ` kills, and
-the partners of the ones in `Cₛ₊₁`. -/
+/-- The generators of `Cₛ` of degree `t`: the classes that are free over ℂ, those that `τ` kills,
+and the partners of the ones in `Cₛ₊₁`. -/
 theorem cmotCertificate_card_gens (s t : ℕ) (ht : t ≤ 30) :
     Fintype.card (cmotCertificate.toCert.Gens s t) = extCPlaces30.count (s, t) +
       extCTorsionPlaces30.count (s, t) + extCTorsionPlaces30.count (s + 1, t) := by
@@ -59,7 +59,7 @@ theorem cmotCertificate_card_gens (s t : ℕ) (ht : t ≤ 30) :
       List.count_eq_zero_of_not_mem fun h ↦ hs (h3 _ h),
       List.count_eq_zero_of_not_mem fun h ↦ hs (by have := h3 _ h; omega)]
 
-/-- **`Extˢ,ᵗ(𝔽₂[τ], 𝔽₂[τ]/τ)` over the ℂ-motivic Steenrod algebra for `t ≤ 30` and all `s`**: a copy
+/-- *`Extˢ,ᵗ(𝔽₂[τ], 𝔽₂[τ]/τ)` over the ℂ-motivic Steenrod algebra for `t ≤ 30` and all `s`*: a copy
 of `𝔽₂` (as `𝔽₂[τ]/τ`) for each entry `(s, t)` of `extCPlaces30` and of `extCTorsionPlaces30`, and
 one more for each entry `(s + 1, t)` of `extCTorsionPlaces30`. -/
 theorem nonempty_extModτ_cmot (s t : ℕ) (ht : t ≤ 30) : Nonempty (ExtModτ s t ≃ₗ[F2τ]

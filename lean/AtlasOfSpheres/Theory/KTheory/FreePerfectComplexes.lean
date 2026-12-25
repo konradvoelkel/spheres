@@ -37,7 +37,7 @@ section
 
 variable (R : Type u) [CommRing R] (j : ℤ)
 
-/-- **The bounded complexes of based free `R`-modules of finite rank with the shifted duality**
+/-- *The bounded complexes of based free `R`-modules of finite rank with the shifted duality*
 `Hom(-, R[j])`, the homotopy equivalences and the degreewise split conflations. -/
 noncomputable def freePerf : FormCategory (CochainComplex (BasedFree R) ℤ) where
   obj := IsBoundedComplex

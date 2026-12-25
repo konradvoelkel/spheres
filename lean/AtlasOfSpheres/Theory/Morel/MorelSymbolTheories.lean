@@ -23,7 +23,7 @@ surjection between them.
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: the axiom (B5), pp. 55 and 81–83. The
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: the axiom (B5), pp. 55 and 81–83. The
 page of each further result is not recorded here, so without a locator.
 -/
 
@@ -44,7 +44,7 @@ namespace ResidueTheory
 
 variable (T : ResidueTheory.{u})
 
-/-- **Lifting of unramified classes**: the inclusion `⊇` of (B5). -/
+/-- *Lifting of unramified classes*: the inclusion `⊇` of (B5). -/
 def Lifts : Prop :=
   ∀ (A F : Type u) [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A] [Field F]
     [Algebra A F] [IsFractionRing A F] (y₀ : HeightOnePoint A)
@@ -54,7 +54,7 @@ def Lifts : Prop :=
       ((T.unramifiedTheory n).unramifiedAway F y₀).map
         (T.residue (y₀.valuation F) (y₀.unit F π hπ) (y₀.ord_unit F π hπ) h)
 
-/-- **(B5) for one ring with enough models.** -/
+/-- *(B5) for one ring with enough models.* -/
 theorem b5At_of_transversalModel (hHA : T.HA) (hB : T.B4) (hS : T.Substitution)
     (hL : T.Lifts) {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRing A]
     [UniqueFactorizationMonoid A] (hdim : ringKrullDim A = 2) (F : Type u) [Field F]
@@ -290,7 +290,7 @@ theorem mem_idealOfT_of_milnorWittSpecialization_eq_zero {x : R₀}
   rw [← I.ker_ringCon_mk', TwoSidedIdeal.mem_ker, ← hg, hx, map_zero]
 
 include ht in
-/-- **Purity for Milnor–Witt K-theory**: a class with residue zero is a class of units. -/
+/-- *Purity for Milnor–Witt K-theory*: a class with residue zero is a class of units. -/
 theorem mem_unitRing_of_milnorWittResidue_eq_zero {x : MilnorWittK K}
     (hx : milnorWittResidue v t ht x = 0) : x ∈ R₀ := by
   obtain ⟨a, ha, b, hb, rfl⟩ := mem_splitRing_milnorWitt v t ht x
@@ -354,7 +354,7 @@ theorem mem_closure_iUnion_unitMonomials {x : MilnorWittK K} (hx : x ∈ R₀) :
   | mul x y _ _ hx hy => exact hmul x hx y hy
 
 include ht in
-/-- **Purity in degree `m`**: a class of `K^{MW}_m` with residue zero is a sum of monomials in
+/-- *Purity in degree `m`*: a class of `K^{MW}_m` with residue zero is a sum of monomials in
 units. -/
 theorem mem_closure_unitMonomials {m : ℤ} {x : MilnorWittK K} (hm : x ∈ degree K m)
     (hx : milnorWittResidue v t ht x = 0) :
@@ -400,7 +400,7 @@ theorem milnorWittTheta_sym_eq_of_div {x y : Kˣ} (h : v ((x : K) / y - 1) < 1) 
 
 end MilnorWitt
 
-/-- **Substitution of the entries** for Milnor–Witt K-theory. -/
+/-- *Substitution of the entries* for Milnor–Witt K-theory. -/
 theorem milnorWittResidueTheory_substitution :
     (milnorWittResidueTheory.{u}).Substitution := by
   intro F _ n α
@@ -527,7 +527,7 @@ theorem milnorWittSpecialization_unitMonomial (y : HeightOnePoint A) (t : Fˣ)
   rw [milnorWittSpecialization_apply, milnorWittTheta_sym_of_ord_eq_zero _ _ _
     (ord_algebraMap_of_isUnit y a.isUnit), SerreExt.fst_C, unitPartResidue_of_isUnit]
 
-/-- **Lifting of unramified classes** for Milnor–Witt K-theory: `[π]` times a lift. -/
+/-- *Lifting of unramified classes* for Milnor–Witt K-theory: `[π]` times a lift. -/
 theorem milnorWittResidueTheory_lifts : (milnorWittResidueTheory.{u}).Lifts := by
   intro A F _ _ _ _ _ _ _ y₀ _ π hπ m n h β hβ
   set tπ : Fˣ := y₀.unit F π hπ with htπ

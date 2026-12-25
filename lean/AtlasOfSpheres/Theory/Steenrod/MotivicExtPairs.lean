@@ -28,7 +28,7 @@ enough projectives. -/
 noncomputable instance : HasExt.{0} (GradedModuleCat.{0} MotivicSteenrod.deg) :=
   hasExt_of_enoughProjectives _
 
-/-! ### Complexes in which the generators cancel in pairs -/
+/-! ## Complexes in which the generators cancel in pairs -/
 
 section Pairs
 
@@ -169,13 +169,13 @@ theorem complex_d_comp_iff (s : ℕ)
     ]
   exact Iff.rfl
 
-/-- **`Ext⁰(M, Y)`**, when the first differential vanishes into `Y`. -/
+/-- *`Ext⁰(M, Y)`*, when the first differential vanishes into `Y`. -/
 noncomputable def ext0Equiv (hmin : ∀ f : free 𝒜 (R.deg 0) ⟶ Y, R.d 0 ≫ f = 0) :
     Ext.{0} M Y 0 ≃ₗ[k] (free 𝒜 (R.deg 0) ⟶ Y) :=
   ((Ext.linearEquiv₀ (R := k)).trans ((R.extend h𝒜).augmentationLinearEquiv
     (fun f ↦ (R.D_comp_iff ht hY 0 f).2 (hmin _)))).trans (R.homEquiv ht hY 0)
 
-/-! ### Cocycles of `Hom(Cₛ, Y)` and their classes -/
+/-! ## Cocycles of `Hom(Cₛ, Y)` and their classes -/
 
 /-- The class in `Extˢ⁺¹(M, Y)` of a cocycle `f : Cₛ₊₁ ⟶ Y`, that is `d ≫ f = 0`. -/
 noncomputable def extOf (s : ℕ) (f : free 𝒜 (R.deg (s + 1)) ⟶ Y)
@@ -262,7 +262,7 @@ theorem nonempty_ext_equiv_of_surjective (s : ℕ) {Q : Type} [AddCommGroup Q] [
     (φ.quotKerEquivOfSurjective hφ)⟩
 
 include ht hY h𝒜 in
-/-- **`Extˢ⁺¹(M, Y)` from pairs.** If the maps `Cₛ ⟶ Y` are the families of scalars on sets `G s`,
+/-- *`Extˢ⁺¹(M, Y)` from pairs.* If the maps `Cₛ ⟶ Y` are the families of scalars on sets `G s`,
 and the differential pairs these coordinates with the coefficient `a`, then `Extˢ⁺¹(M, Y)` is free on
 the coordinates in no pair, plus a copy of `k/a` for each target. -/
 theorem nonempty_ext_equiv_of_pairs {a : k} (ha : ∀ x : k, a * x = 0 → x = 0) {G : ℕ → Type}
@@ -336,7 +336,7 @@ noncomputable def homEquivFree (c : ExtCertificateC) (s t : ℕ) :
   homFreeEquiv (fun i : Fin (c.base.num s) ↦ c.base.dgr s i)
     (fun _ ↦ pointC_shift_piece (t : ℤ)) (pointC_shift_piece_self (t : ℤ))
 
-/-! ### The differentials of `Hom(C, 𝔽₂[τ]{t})` -/
+/-! ## The differentials of `Hom(C, 𝔽₂[τ]{t})` -/
 
 /-- The augmentation is the value on `ξ^0 = 1`. -/
 theorem aug_eq_coeff (a : MotivicSteenrod) : aug a = coeff 0 a := rfl
@@ -441,7 +441,7 @@ noncomputable def extZeroEquiv (hc : c.Valid) {t : ℕ} (ht : t ≤ c.base.top)
     (fun _ ↦ pointC_shift_piece t) (fun _ ↦ deg_eq_bot) (hc.diff_comp_noUnit 0 t h)).trans
       (homEquivFree c 0 t)
 
-/-! ### The generators cancel in pairs -/
+/-! ## The generators cancel in pairs -/
 
 /-- The terms `S = 1` of `d eᵢ`: the generator and the power of `τ`. -/
 def units (c : ExtCertificateC) (s i : ℕ) : List (ℕ × ℕ) :=
@@ -572,7 +572,7 @@ theorem partner_partner (h : c.pairCheck = true) {s t : ℕ} (l : c.Gens (s + 2)
     rw [partner_eq_none h, hu]
     exact h3
 
-/-- **`Extˢ⁺¹,ᵗ` from the pairs**: a copy of `𝔽₂[τ]` for each generator in no pair, and a copy of
+/-- *`Extˢ⁺¹,ᵗ` from the pairs*: a copy of `𝔽₂[τ]` for each generator in no pair, and a copy of
 `𝔽₂[τ]/τ` for each generator whose `τ`-multiple is a coboundary. -/
 theorem Valid.nonempty_ext_equiv (hc : c.Valid) (h : c.pairCheck = true) {s t : ℕ}
     (ht : t ≤ c.base.top) :

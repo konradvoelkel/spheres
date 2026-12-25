@@ -346,7 +346,7 @@ lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
     change ν (κ (σ (t 0 * σ 0)), _) = _
     rw [unitInterval.symm_zero, mul_one]
 
-/-- **The loop of the image of a simplex under `loopAdj` is the cone over its paths**: for a based
+/-- *The loop of the image of a simplex under `loopAdj` is the cone over its paths*: for a based
 simplex `p` of `Sing Y` with continuous map `φ` and a cone `Θ` over the paths `t ↦ ν (κ t, φ z)`
 whose other faces are constant (as `exists_loopCone` gives one), the simplicial loop isomorphism
 sends the class of `loopAdj p` to the class of the starting points of `Θ`. The proof is the
@@ -395,7 +395,7 @@ theorem loopPi_loopAdj_mk (n : ℕ) (p : (sing Y y₀).right.PtSimplex (n + 1)
     rw [simplexMap_const, SSet.const_comp]
     exact congrArg SSet.const (PointedSSet.app_point (endPathsTo X x₀) _)
 
-/-- **The simplicial loop isomorphism on cubes**: the new coordinate is the first one, reversed. -/
+/-- *The simplicial loop isomorphism on cubes*: the new coordinate is the first one, reversed. -/
 theorem loopPi_loopAdj (n : ℕ)
     (a : π (n + 1) (sing Y y₀).right ((sing Y y₀).point (op ⦋0⦌))) :
     TopCat.toSSetPiEquivHomotopyGroup X x₀ (n + 1)

@@ -32,7 +32,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ### Recognizing a sheafification -/
+/-! ## Recognizing a sheafification -/
 
 /-- The sheaf of a presheaf `P` is `G` if some presheaf `Q` on the affine smooth schemes maps to
 both by maps that become isomorphisms after sheafification. -/
@@ -59,14 +59,14 @@ theorem nonempty_setSheafify_iso_of_iso {P : (SmFtSite S)ᵒᵖ ⥤ Type u}
   nonempty_setSheafify_iso (𝟙 _) e.hom (MorphismProperty.id_mem _ _)
     ((AffSmSite.nisnevichTopology S).W.of_isIso e.hom)
 
-/-! ### Degree zero -/
+/-! ## Degree zero -/
 
 variable (k : Type u) [Field k]
 
 /-- The spectrum of a field is reduced. -/
 instance : AlgebraicGeometry.IsReduced (Spec (CommRingCat.of k)) := inferInstance
 
-/-- **`π_{0,0}(𝔾ₘ) = 𝔾ₘ`.** -/
+/-- *`π_{0,0}(𝔾ₘ) = 𝔾ₘ`.* -/
 theorem nonempty_motivicPiSet_gm_zero : SetSheaf.Iso
     (motivicPiSet (motSphereFt (Spec (CommRingCat.of k)) 0 1) 0 0) (AbSheaf.toSet (GmSheaf k)) :=
   nonempty_setSheafify_iso_of_iso (Functor.isoWhiskerLeft (AffSmSite.toSmFt _).op
@@ -74,7 +74,7 @@ theorem nonempty_motivicPiSet_gm_zero : SetSheaf.Iso
       intro V W f
       rfl))
 
-/-! ### Weight at least two -/
+/-! ## Weight at least two -/
 
 /-- A presheaf of groups is trivial on affine schemes. -/
 def IsTrivialOnAffine (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : Prop :=
@@ -99,7 +99,7 @@ lemma IsTrivialOnAffine.gmLoops_iterate (w : ℕ) : ∀ {P : (SmFtSite S)ᵒᵖ 
   | zero => exact fun h ↦ h
   | succ w ih => exact fun h ↦ ih h.gmLoops
 
-/-- **The second contraction of `𝔾ₘ` is trivial.** -/
+/-- *The second contraction of `𝔾ₘ` is trivial.* -/
 theorem isTrivialOnAffine_unitsFt [AlgebraicGeometry.IsReduced S] :
     IsTrivialOnAffine (gmLoops (gmLoops (unitsFt S))) := fun V hV ↦ by
   let f : Spec Γ(V.scheme, ⊤) ⟶ S := V.scheme.isoSpec.inv ≫ V.str
@@ -123,7 +123,7 @@ instance subsingleton_zeroSheaf (V : (SmSite (Spec (CommRingCat.of k)))ᵒᵖ) :
     Functor.map_isZero (sheafToPresheaf _ _ ⋙ (evaluation _ _).obj V) (isZero_zero _)
   exact AddCommGrpCat.subsingleton_of_isZero h
 
-/-- **`π_{b,b}(𝔾ₘ)` is a point for `b ≥ 2`.** -/
+/-- *`π_{b,b}(𝔾ₘ)` is a point for `b ≥ 2`.* -/
 theorem nonempty_motivicPiSet_gm_add_two (w : ℕ) : SetSheaf.Iso
     (motivicPiSet (motSphereFt (Spec (CommRingCat.of k)) 0 1) 0 (w + 2))
     (AbSheaf.toSet (ZeroSheaf k)) := by
@@ -145,7 +145,7 @@ theorem nonempty_motivicPiSet_gm_add_two (w : ℕ) : SetSheaf.Iso
     ext x
     exact (subsingleton_zeroSheaf k _).elim _ _
 
-/-! ### Weight one -/
+/-! ## Weight one -/
 
 /-- The localization `D(a)` of an affine smooth scheme. -/
 def AffSmSite.away (V : AffSmSite S) (a : V.left.unop) : AffSmSite S :=
@@ -225,8 +225,8 @@ lemma isLocallyInjective_zpowGm (S : Scheme.{u}) :
       rw [e, Presheaf.equalizerSieve_self_eq_top]
       exact GrothendieckTopology.top_mem _ _
 
-/-- **Every section of the `𝔾ₘ`-loops of the invertible functions is locally a power of the
-coordinate**, over a reduced scheme. -/
+/-- *Every section of the `𝔾ₘ`-loops of the invertible functions is locally a power of the
+coordinate*, over a reduced scheme. -/
 lemma isLocallySurjective_zpowGm [AlgebraicGeometry.IsReduced S] :
     Presheaf.IsLocallySurjective (AffSmSite.nisnevichTopology S) (zpowGm S) where
   imageSieve_mem {V} x := by
@@ -270,7 +270,7 @@ lemma W_whiskerLeft_toSheafify (F : (SmSite S)ᵒᵖ ⥤ AddCommGrpCat.{u}) :
       (h₂.imageSieve_mem (U := (AffSmSite.toSm S).obj V) x)⟩
   exact J.W_of_isLocallyBijective _
 
-/-- **`π_{1,1}(𝔾ₘ) = ℤ`.** -/
+/-- *`π_{1,1}(𝔾ₘ) = ℤ`.* -/
 theorem nonempty_motivicPiSet_gm_one : SetSheaf.Iso
     (motivicPiSet (motSphereFt (Spec (CommRingCat.of k)) 0 1) 0 1) (AbSheaf.toSet (ZSheaf k)) := by
   have h₁ := isLocallyInjective_zpowGm (Spec (CommRingCat.of k))
@@ -283,7 +283,7 @@ theorem nonempty_motivicPiSet_gm_one : SetSheaf.Iso
     (MorphismProperty.comp_mem _ _ _ h (GrothendieckTopology.W _ |>.of_isIso i.hom))
     (W_whiskerLeft_toSheafify (constZ _))
 
-/-! ### Positive simplicial degree -/
+/-! ## Positive simplicial degree -/
 
 /-- A presheaf of trivial groups has the zero sheaf of groups. -/
 theorem nonempty_grpSheafify_iso_zero {P : (SmFtSite (Spec (CommRingCat.of k)))ᵒᵖ ⥤ GrpCat.{u}}
@@ -309,7 +309,7 @@ theorem nonempty_grpSheafify_iso_zero {P : (SmFtSite (Spec (CommRingCat.of k)))�
   exact ⟨E.inv.mapIso ((presheafToSheaf J _).mapIso i ≪≫ (sheafificationIso (E.obj G)).symm) ≪≫
     (E.asEquivalence.unitIso.app G).symm⟩
 
-/-- **`𝔾ₘ` is discrete**: `π_{n+1+w, w}(𝔾ₘ) = 0`. -/
+/-- *`𝔾ₘ` is discrete*: `π_{n+1+w, w}(𝔾ₘ) = 0`. -/
 theorem nonempty_motivicPiGrp_gm (n w : ℕ) : GrpSheaf.Iso
     (motivicPiGrp (motSphereFt (Spec (CommRingCat.of k)) 0 1) n w)
     (AbSheaf.toGrp (ZeroSheaf k)) :=

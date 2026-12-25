@@ -38,7 +38,8 @@ abbrev MotSp (k : Type u) [CommRing k] (n : ℕ) : MotSpace k :=
 abbrev MotSpin (k : Type u) [CommRing k] (n : ℕ) : MotSpace k :=
   grpSpace (Spec (.of k)) (spinFunctor n)
 
-/-- The pointed motivic space over `k` of the split group `G₂`, the automorphisms of the split octonions. -/
+/-- The pointed motivic space over `k` of the split group `G₂`, the automorphisms of the split
+octonions. -/
 abbrev MotG2 (k : Type u) [CommRing k] : MotSpace k :=
   grpSpace (Spec (.of k)) g2Functor
 

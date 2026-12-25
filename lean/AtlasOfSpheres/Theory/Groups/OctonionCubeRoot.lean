@@ -68,7 +68,7 @@ private lemma mul_self_mul_self_of_re_sq {z : DivisionOctonionReal} (hz : ‖z�
   rw [h0]
   exact hr _ h1
 
-/-- **The cube of `octCbrt z` is `z`**, for a unit octonion `z`.
+/-- *The cube of `octCbrt z` is `z`*, for a unit octonion `z`.
 
 Proof: the imaginary part `w` of `z = cos t + w` has `w² = -sin² t`, so `1` and `w` multiply like
 complex numbers, and the formulas for `cos 3x` and `sin 3x` apply. If `sin t = 0`, then `z = ±1`. -/

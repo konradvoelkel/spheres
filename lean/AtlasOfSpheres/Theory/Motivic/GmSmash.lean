@@ -12,11 +12,11 @@ power of `𝔾ₘ`, a presheaf, not sheafified. This file describes it, as the f
 (`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`; the route is in the hand-over note
 of lane M, "Wave 3, fourth package"):
 
-* **Discreteness.** A smash product of discrete pointed simplicial sets is discrete
+* *Discreteness.* A smash product of discrete pointed simplicial sets is discrete
   (`IsDiscreteSSet.tensor`), and so is the unit `S⁰` (`IsDiscreteSSet.tensorUnit`); hence every
   value of `𝔾ₘ^{∧q}` is discrete (`isDiscreteSSet_gmSmashPow`), on all smooth schemes and on those of
   finite type, where it is the sphere `S^{q,q}` (`motSphereFtIsoGmSmash`).
-* **Vertices.** `gmSmashVertex t` is the class of a `q`-tuple `t` of points of `𝔾ₘ` (invertible
+* *Vertices.* `gmSmashVertex t` is the class of a `q`-tuple `t` of points of `𝔾ₘ` (invertible
   functions) over `U`. Every vertex is one, or the base point (`gmSmashVertex_or_point`); a class is
   the base point exactly when some entry is `1` (`gmSmashVertex_eq_point_iff`); two tuples with no
   entry `1` have the same class only if they are equal (`gmSmashVertex_injective`). So over `U` the
@@ -43,7 +43,7 @@ namespace AtlasOfSpheres
 
 namespace IsDiscreteSSet
 
-/-- **A smash product of discrete pointed simplicial sets is discrete.** -/
+/-- *A smash product of discrete pointed simplicial sets is discrete.* -/
 instance tensor (X Y : PointedSSet.{u}) [IsDiscreteSSet X.right] [IsDiscreteSSet Y.right] :
     IsDiscreteSSet (X ⊗ Y).right where
   bijective {a b} f := by
@@ -93,7 +93,7 @@ end IsDiscreteSSet
 
 variable (S : Scheme.{u})
 
-/-- **The values of `𝔾ₘ^{∧q}` are discrete.** -/
+/-- *The values of `𝔾ₘ^{∧q}` are discrete.* -/
 instance isDiscreteSSet_gmSmashPow (q : ℕ) (U : (SmSite S)ᵒᵖ) :
     IsDiscreteSSet ((gmSmashPow S q).obj U).right := by
   induction q with
@@ -108,7 +108,7 @@ def gmSmashFt (q : ℕ) : MotSpaceFtOn S := (MotSpaceOn.restrictFt S).obj (gmSma
 instance (q : ℕ) (V : (SmFtSite S)ᵒᵖ) : IsDiscreteSSet ((gmSmashFt S q).obj V).right :=
   isDiscreteSSet_gmSmashPow S q _
 
-/-- **The sphere `S^{q,q}` is `𝔾ₘ^{∧q}`**: smashing with `S⁰` changes nothing. -/
+/-- *The sphere `S^{q,q}` is `𝔾ₘ^{∧q}`*: smashing with `S⁰` changes nothing. -/
 def motSphereFtIsoGmSmash (q : ℕ) : motSphereFt S 0 q ≅ gmSmashFt S q :=
   (MotSpaceOn.restrictFt S).mapIso (λ_ (gmSmashPow S q))
 
@@ -123,7 +123,7 @@ abbrev basepoint (X : MotSpaceOn S) (U : (SmSite S)ᵒᵖ) : vertices S X U := (
 /-- The point `1` of `𝔾ₘ` over `U`. -/
 abbrev gmOneAt (U : SmSite S) : U ⟶ gmSm S := toSmBase U ≫ gmOne S
 
-/-- **A point of `𝔾ₘ` over `U` as a vertex of `𝔾ₘ`** (the two types are the same by definition). -/
+/-- *A point of `𝔾ₘ` over `U` as a vertex of `𝔾ₘ`* (the two types are the same by definition). -/
 def gmVertex {U : (SmSite S)ᵒᵖ} (x : U.unop ⟶ gmSm S) : vertices S (gmSpace S) U := x
 
 lemma gmVertex_surjective {U : (SmSite S)ᵒᵖ} (y : vertices S (gmSpace S) U) :
@@ -140,7 +140,7 @@ lemma gmVertex_eq_point_iff {U : (SmSite S)ᵒᵖ} (x : U.unop ⟶ gmSm S) :
 lemma gmVertex_naturality {U V : (SmSite S)ᵒᵖ} (f : U ⟶ V) (x : U.unop ⟶ gmSm S) :
     ((gmSpace S).map f).right.app _ (gmVertex S x) = gmVertex S (f.unop ≫ x) := rfl
 
-/-- **The class of a `q`-tuple of points of `𝔾ₘ`** over `U`, a vertex of `𝔾ₘ^{∧q}`. -/
+/-- *The class of a `q`-tuple of points of `𝔾ₘ`* over `U`, a vertex of `𝔾ₘ^{∧q}`. -/
 def gmSmashVertex : ∀ (q : ℕ) {U : (SmSite S)ᵒᵖ}, (Fin q → (U.unop ⟶ gmSm S)) →
     vertices S (gmSmashPow S q) U
   | 0, _, _ => tensorUnitSimplex _
@@ -156,7 +156,7 @@ lemma gmSmashVertex_succ {q : ℕ} {U : (SmSite S)ᵒᵖ} (t : Fin (q + 1) → (
       smashMk (X := (gmSmashPow S q).obj U) (Y := (gmSpace S).obj U)
         (gmSmashVertex S q (Fin.init t)) (gmVertex S (t (Fin.last q))) := rfl
 
-/-- **A class is the base point exactly when some entry is `1`.** -/
+/-- *A class is the base point exactly when some entry is `1`.* -/
 theorem gmSmashVertex_eq_point_iff {q : ℕ} {U : (SmSite S)ᵒᵖ}
     (t : Fin q → (U.unop ⟶ gmSm S)) :
     gmSmashVertex S q t = basepoint S (gmSmashPow S q) U ↔ ∃ i, t i = gmOneAt S U.unop := by
@@ -189,7 +189,7 @@ theorem gmSmashVertex_or_point {q : ℕ} {U : (SmSite S)ᵒᵖ} (v : vertices S 
     · refine .inr ⟨Fin.snoc (α := fun _ ↦ U.unop ⟶ gmSm S) t y, ?_⟩
       rw [gmSmashVertex_succ, Fin.init_snoc, Fin.snoc_last]
 
-/-- **Two tuples without an entry `1` have the same class only if they are equal.** -/
+/-- *Two tuples without an entry `1` have the same class only if they are equal.* -/
 theorem gmSmashVertex_injective {q : ℕ} {U : (SmSite S)ᵒᵖ} {t t' : Fin q → (U.unop ⟶ gmSm S)}
     (h₁ : ∀ i, t i ≠ gmOneAt S U.unop) (h : gmSmashVertex S q t = gmSmashVertex S q t') :
     t = t' := by
@@ -208,7 +208,7 @@ theorem gmSmashVertex_injective {q : ℕ} {U : (SmSite S)ᵒᵖ} {t t' : Fin q �
         exact h₁ i.castSucc hi
       · exact h₁ (Fin.last q) ((gmVertex_eq_point_iff S _).1 h)
 
-/-- **Pulling back along `V ⟶ U` acts on the entries.** -/
+/-- *Pulling back along `V ⟶ U` acts on the entries.* -/
 theorem gmSmashVertex_naturality {q : ℕ} {U V : (SmSite S)ᵒᵖ} (f : U ⟶ V)
     (t : Fin q → (U.unop ⟶ gmSm S)) :
     ((gmSmashPow S q).map f).right.app _ (gmSmashVertex S q t) =

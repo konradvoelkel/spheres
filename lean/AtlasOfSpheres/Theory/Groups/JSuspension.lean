@@ -38,7 +38,7 @@ open HomotopyGroup TauCeti TauCeti.BasedTopologicalSpace
 
 namespace JSuspension
 
-/-- **The shift `π_(m+1)(Ω^[k] X) ≃* π_(m+1+k)(X)` on representatives**: a family of iterated
+/-- *The shift `π_(m+1)(Ω^[k] X) ≃* π_(m+1+k)(X)` on representatives*: a family of iterated
 loops whose cube loops are `p` goes to the cube `p` read in `m + 1 + k` directions, the homotopy
 directions first. -/
 theorem piIteratedLoopSpaceMulEquiv_mk :
@@ -91,7 +91,7 @@ theorem piIteratedLoopSpaceMulEquiv_mk :
     -- the loop parameter: `m + k + 1` on both sides
     ext; simp; omega
 
-/-- **`piGenLoopMulEquiv` on representatives**: a family `p` of cube loops goes to `p` read as one
+/-- *`piGenLoopMulEquiv` on representatives*: a family `p` of cube loops goes to `p` read as one
 cube in `m + 1 + n` directions, the homotopy directions first. -/
 theorem piGenLoopMulEquiv_mk (X : BasedTopologicalSpace.{0}) (n m : ℕ)
     (p : Ω^ (Fin (m + 1)) (Ω^ (Fin n) X.carrier X.basepoint) GenLoop.const) :
@@ -100,7 +100,7 @@ theorem piGenLoopMulEquiv_mk (X : BasedTopologicalSpace.{0}) (n m : ℕ)
   piIteratedLoopSpaceMulEquiv_mk n X m _ p fun s ↦
     (iteratedLoopSpaceHomeomorph n X).apply_symm_apply (p s)
 
-/-- **The loop-space shift turns the suspension of cube loops into the suspension of spheres.**
+/-- *The loop-space shift turns the suspension of cube loops into the suspension of spheres.*
 If `F'` is `F` with one more cube direction, the last, along which `σ : Sⁿ × I → Sⁿ⁺¹` suspends,
 then the suspension `E : π_(m+n+1)(Sⁿ) → π_(m+n+2)(Sⁿ⁺¹)` carries the class of `F` to that of
 `F'`, both read through `piGenLoopMulEquiv`. -/
@@ -242,7 +242,7 @@ theorem homotopyGroupTransport_congr_of_eq {N X : Type*} [Fintype N]
   obtain rfl : f = f' := GenLoop.ext _ _ hf
   rfl
 
-/-- **Step (2): the suspension of `J` is `J` of the suspended family.** `E ∘ Jₙ` is `J` of the
+/-- *Step (2): the suspension of `J` is `J` of the suspended family.* `E ∘ Jₙ` is `J` of the
 family `A ↦ σ(A · qₙ, ·)` in `Ωⁿ⁺¹ Sⁿ⁺¹`. -/
 theorem sphereSuspensionHom_jHomSucc (n m : ℕ) [NeZero n] (hn : 0 < n) (a : SOPi n (m + 1)) :
     sphereSuspensionHom n (m + n)

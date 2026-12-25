@@ -198,10 +198,29 @@ def _binders(
     return " ".join([*out, *ctx.insts])
 
 
+_VERSO_KEEP = re.compile(r"(\$[^$`]+\$|`[^`]+`)")
+_VERSO_SPECIAL = re.compile(r"[\\*_\[\]{}`]")
+
+
 def _doc_text(text: str) -> str:
-    """Text from the data, made safe inside a Lean doc comment: Lean's block comments nest, so
-    neither `/-` (opens a nested comment) nor `-/` (closes the doc comment) may stay intact."""
-    return text.replace("-/", "- /").replace("/-", "/ -")
+    """Text from the data, made safe inside a Lean doc comment, which is written in Verso: `$x$` becomes Verso's
+    math, a code span stays, and in the prose around them the characters that open an inline element are escaped.
+    Lean's block comments
+    nest, so neither `/-` (opens a nested comment) nor `-/` (closes the doc comment) may stay intact. The text stays on one line:
+    a block of Verso, such as the metadata block `%%%`, which is evaluated, opens only at the start of a line."""
+    out = ""
+    for i, part in enumerate(_VERSO_KEEP.split(" ".join(text.split()))):
+        if i % 2 == 0:
+            out += _VERSO_SPECIAL.sub(lambda m: "\\" + m.group(0), part)
+        else:
+            out += f"$`{part[1:-1]}`" if part[0] == "$" else part
+    return out.replace("-/", "- /").replace("/-", "/ -")
+
+
+def _code(text: str) -> str:
+    """Plain text of a value as a code span, if it holds characters that Verso reads as markup (`pi^s_0`)."""
+    plain = "`" in text or not _VERSO_SPECIAL.search(text)
+    return text if plain else f"`{text}`"
 
 
 def _doc(
@@ -214,29 +233,27 @@ def _doc(
 ) -> str:
     return (
         f"/-- Atlas {kind} `{key or it.id}`: {_doc_text(it.title)}.\n"
-        f"Status {it.status}; verification {it.verification.level}; "
+        f"Status `{it.status}`; verification `{it.verification.level}`; "
         f"base {_doc_text(_base_label(dom, it))}.\n"
-        f"Value: {_doc_text(value)}. See {SITE}/{page} -/"
+        f"Value: {_doc_text(value)}. See [the atlas]({SITE}/{page}). -/"
     )
 
 
 def _value_text(value: Value, ctx: Ctx) -> str:
     """The value for the doc comment, with an open value's bounds and the item's localization."""
-    out = value.plain
+    out = _code(value.plain)
     if value.bounds:
         bounds = (
-            f"{k.replace('_', ' ')} {bound_plain(x, ctx.voc)}".strip()
+            f"{k.replace('_', ' ')} {_code(bound_plain(x, ctx.voc))}".strip()
             for k, x in value.bounds
         )
         out += f" ({'; '.join(bounds)})"
     if ctx.loc:
         kind, p = ctx.loc
         if kind == "inversion" and p:
-            out += (
-                f"; primes inverted: cell and value are tensored with ℤ[1/{p}]"
-            )
+            out += f"; primes inverted: cell and value are tensored with `ℤ[1/{p}]`"
         elif kind == "inversion":
-            out += "; the characteristic inverted: cell and value are tensored with ℤ[1/e], e the exponential characteristic"
+            out += "; the characteristic inverted: cell and value are tensored with `ℤ[1/e]`, `e` the exponential characteristic"
         elif ctx.sphere:
             what = (
                 f"completion of the sphere at {p} and η"
@@ -246,24 +263,24 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             out += f"; completed at {p}{' and η' if ctx.eta else ''}: the cell is the homotopy of a {what}, and the statement holds for every one"
         elif kind == "completion" and ctx.tensor:
             out += (
-                f"; completed at {p}, in the narrow reading: cell and value are tensored with ℤ_[{p}], stated only for a"
+                f"; completed at {p}, in the narrow reading: cell and value are tensored with `ℤ_[{p}]`, stated only for a"
                 f" value that is a finite {p}-group, so the statement is the {p}-primary part, not a completion of the"
                 " sheaf (decision 32 (a))"
             )
         elif kind == "completion":
-            out += f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
+            out += f"; completed at {p}: the cell is `G ⊗ ℤ_[{p}]`"
         elif ctx.tensor:
             out += "; rationalized: cell and value are tensored with ℚ"
         else:
-            out += "; rationalized: the cell is G ⊗ ℚ"
+            out += "; rationalized: the cell is `G ⊗ ℚ`"
     return out
 
 
 def _base_label(dom: Domain, it: Item | MapRule) -> str:
     bid = it.base.id
     label = dom.bases[bid].label if bid in dom.bases else bid
-    requires = ", ".join(it.base.requires) or "none"
-    return f"{label.replace('$', '')} (requires: {requires})"
+    requires = ", ".join(map(_code, it.base.requires)) or "none"
+    return f"{label} (requires: {requires})"
 
 
 def _cell_is_value(
@@ -314,20 +331,20 @@ def entry_block(dom: Domain, e: Entry, symbols: Symbols) -> Block:
     statement = given or _cell_is_value(
         kind, level, e.target, e.source, e.value, ctx
     )
-    title = f"entries of the {kind} atlas"
+    title = f"entries of the `{kind}` atlas"
     if kind == "motivic_unstable":
         title = f"`S^{{{e.target['p']},{e.target['q']}}}`"
     # the notions named by hand in the data; without them the sentence is left out (it said "none" above a statement
     # full of placeholders, UX review 2026-12-06)
-    missing = ", ".join(e.lean.get("mathlib_targets") or [])
+    missing = ", ".join(_code(n) for n in e.lean.get("mathlib_targets") or [])
     if missing:
         missing = f" Missing mathlib notions: {_doc_text(missing)}."
     doc = (
         f"/-- Atlas `{e.id}`: {_doc_text(e.title)}.\n"
-        f"Status {e.status}; verification {e.verification.level}; "
+        f"Status `{e.status}`; verification `{e.verification.level}`; "
         f"base {_doc_text(_base_label(dom, e))}.\n"
         f"Value: {_doc_text(_value_text(e.value, ctx))}.{missing}\n"
-        f"See {SITE}/{atlas.path}/e/{e.id}/ -/"
+        f"See [the atlas]({SITE}/{atlas.path}/e/{e.id}/). -/"
     )
     return Block(
         key=e.id,
@@ -380,7 +397,7 @@ def _table_cell(
         key=key,
         file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Tables.lean",
         namespace=namespace(kind),
-        title=f"tables of the {kind} atlas",
+        title=f"tables of the `{kind}` atlas",
         doc=_doc(dom, tb, "table cell", value, page, key),
         binders=_binders(binder, tb.base.requires, [], ctx),
         statement=statement,
@@ -410,7 +427,7 @@ def family_block(dom: Domain, f: Family, symbols: Symbols) -> Block:
         key=f.id,
         file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Families.lean",
         namespace=namespace(kind),
-        title=f"families of the {kind} atlas",
+        title=f"families of the `{kind}` atlas",
         doc=_doc(dom, f, "family", value, page),
         binders=_binders(binder, f.base.requires, f.params, ctx),
         statement=statement,
@@ -574,7 +591,7 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         key=r.id,
         file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Rules.lean",
         namespace=namespace(kind),
-        title=f"rules of the {kind} atlas",
+        title=f"rules of the `{kind}` atlas",
         doc=_doc(dom, r, what, value, page),
         binders=_binders(binder, requires, names, ctx),
         statement=statement,
@@ -592,7 +609,7 @@ def map_rule_block(
             f"qualifier {qualifier!r} has no Lean rendering", "qualifier"
         )
     ctx, binder = _ctx(dom, mr.base.id, symbols)
-    value: str = mr.property
+    value: str = _code(mr.property)
     if eta_on_completion(dom, mr):
         statement, binder, names = eta_completion_statement(
             dom, mr, ctx, binder

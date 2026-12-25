@@ -17,8 +17,8 @@ action of the generator of `C₂` (`signFiberFun`, `signFiberFun_upper`, `signFi
 
 ## Main result
 
-`underlying_signFiberMap`: **the underlying class of the image of `[γ] ∈ π_N(Ω X)` in
-`π_N(Map_*(S^σ, X)^{C₂})` is `[Γ] · (τ_* [Γ])⁻¹` in `π_{N ⊕ 1}(X)`**, where `Γ` is `γ` read as a
+`underlying_signFiberMap`: *the underlying class of the image of `[γ] ∈ π_N(Ω X)` in
+`π_N(Map_*(S^σ, X)^{C₂})` is `[Γ] · (τ_* [Γ])⁻¹` in `π_{N ⊕ 1}(X)`*, where `Γ` is `γ` read as a
 loop of dimension `N ⊕ 1` (`curryLoop`, `curryClass`) and `τ` is `tauMap`.
 
 Proof: on the cube map of `S^σ` (`toSphere_repCube_sign`, `toCube_repCube_one`) the underlying
@@ -112,7 +112,7 @@ theorem diskCoord_repCube_one (s : I^(Fin 1)) :
   rw [this, diskCoord, Fin.snoc_last]
   exact toSphere_repCube_triv s
 
-/-- **Read back in the cube, the cube map `I¹ → S^σ` at `s` is `x²`, where `x = 2s - 1`**: on
+/-- *Read back in the cube, the cube map `I¹ → S^σ` at `s` is `x²`, where `x = 2s - 1`*: on
 the circle the loop runs with the parameter `(2s - 1)²` (`circleX_eq`). -/
 theorem toCube_repCube_one (s : I^(Fin 1)) :
     ((toCube (repCube 1 s) : I^(Fin 1)) 0 : ℝ) = circleX s ^ 2 := by
@@ -146,7 +146,7 @@ theorem signFiberFun_upper (c : Ω^ (Fin (0 + 1)) X x₀) {y : RepSphere 0 (0 + 
     (hy : 0 ≤ RepSphere.height y) : signFiberFun hx₀ c y = c (RepSphere.toCube y) := by
   rw [← signFiberFun_hemisphere hx₀ c, RepSphere.hemisphere_toCube hy]
 
-/-- **On the lower half of the circle (height `≤ 0`) `signFiberFun c` is `τ ∘ c`** in the cube
+/-- *On the lower half of the circle (height `≤ 0`) `signFiberFun c` is `τ ∘ c`* in the cube
 coordinate. Proof: the map is equivariant, and `-1` maps the lower half to the upper one without
 changing the cube coordinate. -/
 theorem signFiberFun_lower (c : Ω^ (Fin (0 + 1)) X x₀) {y : RepSphere 0 (0 + 1)}
@@ -218,7 +218,7 @@ noncomputable def Hfun (u : I) (t : I^(N ⊕ Fin (0 + 1))) : X :=
     (-1 : C₂) • (γ (fun i ↦ t (Sum.inl i))) (fun _ ↦ rhoPt u (t (Sum.inr 0)))
   else (γ (fun i ↦ t (Sum.inl i))) (fun _ ↦ rhoPt u (t (Sum.inr 0)))
 
-/-- **`signFiberFun c` on the cube map `I¹ → S^σ`**: `τ ∘ c` at the parameter `(2s - 1)²` for
+/-- *`signFiberFun c` on the cube map `I¹ → S^σ`*: `τ ∘ c` at the parameter `(2s - 1)²` for
 `s ≤ 1/2`, and `c` at that parameter for `s > 1/2` (`signFiberFun_lower`, `signFiberFun_upper`,
 `toCube_repCube_one`). -/
 theorem signFiberFun_repCube (c : Ω^ (Fin (0 + 1)) X x₀) (s : I^(Fin 1)) :
@@ -260,7 +260,7 @@ theorem loop_apply_boundary (c : Ω^ (Fin (0 + 1)) X x₀) (a : I) (ha : a = 0 �
   c.2 _ (mem_boundary_const a ha)
 
 include hx₀ in
-/-- **The homotopy `Hfun` is continuous.** The two branches agree at `t = 1/2`: there the
+/-- *The homotopy `Hfun` is continuous.* The two branches agree at `t = 1/2`: there the
 parameter is `0`, so both give the base point, which `τ` fixes. -/
 theorem continuous_Hfun : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦ Hfun γ p.1 p.2 := by
   have hγ : Continuous fun p : I × I^(N ⊕ Fin (0 + 1)) ↦
@@ -302,7 +302,7 @@ theorem rhoPt_of_boundary (u s : I) (hs : s = 0 ∨ s = 1) : rhoPt u s = 1 := by
 
 omit [ContinuousConstSMul C₂ X] in
 include hx₀ in
-/-- **`Hfun u` sends the boundary of the cube to the base point**: on the faces of the coordinates
+/-- *`Hfun u` sends the boundary of the cube to the base point*: on the faces of the coordinates
 in `N` because `γ` is a generalized loop, on the faces of the last coordinate because the
 parameter is `1` there (`rhoPt_of_boundary`). -/
 theorem Hfun_boundary (u : I) (t : I^(N ⊕ Fin (0 + 1))) (ht : t ∈ Cube.boundary (N ⊕ Fin (0 + 1))) :
@@ -374,7 +374,7 @@ theorem symm_projIcc_two (s : I) (h : (s : ℝ) ≤ 1 / 2) :
   ring
 
 include hx₀ in
-/-- **At `u = 1` the homotopy is the concatenation** of the reversed `τ ∘ Γ` and `Γ` in the last
+/-- *At `u = 1` the homotopy is the concatenation* of the reversed `τ ∘ Γ` and `Γ` in the last
 coordinate (`projIcc_two_sub_one`, `symm_projIcc_two`). -/
 theorem transAt_eq_Hfun (t : I^(N ⊕ Fin (0 + 1))) :
     (GenLoop.transAt (Sum.inr (0 : Fin (0 + 1)))
@@ -431,7 +431,7 @@ theorem sfMap_const : sfMap hx₀ GenLoop.const = BasedEquivariantMaps.const hx�
   congrArg Subtype.val ((signFiberHomeomorph hx₀ 0).symm_apply_apply (SignFiber.pt hx₀ 0))
 
 include hx₀ in
-/-- **The underlying class of `signFiberMap γ`.** For `b = 1`, the underlying map of the image of
+/-- *The underlying class of `signFiberMap γ`.* For `b = 1`, the underlying map of the image of
 `[γ] ∈ π_N(Ω X)` is `[Γ] · (τ_* [Γ])⁻¹` in `π_{N ⊕ 1}(X)`, where `Γ` is `γ` read as a loop of
 dimension `N ⊕ 1` and `τ` is the action of the generator of `C₂`. -/
 theorem underlying_signFiberMap [Nonempty N] :

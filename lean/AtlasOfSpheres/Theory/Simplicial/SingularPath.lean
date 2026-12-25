@@ -166,7 +166,7 @@ lemma toTop_snd_toTopCylinder (z : |X|) (t : I) :
   ext i
   fin_cases i <;> rfl
 
-/-- **The triangulation `|X| × I ⟶ |X ⊗ Δ[1]|` is inverse to the coordinates.** -/
+/-- *The triangulation `|X| × I ⟶ |X ⊗ Δ[1]|` is inverse to the coordinates.* -/
 theorem toTopCylinder_coords {n : ℕ} (a : X _⦋n⦌) (b : (Δ[1] : SSet.{u}) _⦋n⦌)
     (w : StdSimplex ℝ (Fin (n + 1))) :
     toTopCylinder X (toTopObjMk a w, StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv b))) =
@@ -278,7 +278,7 @@ lemma pathFun_comp_singPath (g : X ⟶ TopCat.toSSet.obj (pathSpace Y)) (z : |X|
   rw [Equiv.apply_symm_apply] at h
   exact (congrArg (fun p : C(I, Y) ↦ p _) h).symm
 
-/-- **`singPath` is bijective on maps out of any simplicial set**: maps into `Sing C(I, Y)` and into
+/-- *`singPath` is bijective on maps out of any simplicial set*: maps into `Sing C(I, Y)` and into
 `(Sing Y)^{Δ[1]}` are both continuous maps `|X| × I ⟶ Y`. -/
 lemma bijective_comp_singPath (X : SSet.{u}) (Y : TopCat.{u}) :
     Function.Bijective fun g : X ⟶ TopCat.toSSet.obj (pathSpace Y) ↦ g ≫ singPath Y := by
@@ -295,7 +295,7 @@ lemma bijective_comp_singPath (X : SSet.{u}) (Y : TopCat.{u}) :
     rw [Equiv.symm_apply_apply]
     rfl
 
-/-- **`Sing C(I, Y) ≅ (Sing Y) ^ Δ[1]`.** -/
+/-- *`Sing C(I, Y) ≅ (Sing Y) ^ Δ[1]`.* -/
 instance isIso_singPath (Y : TopCat.{u}) : IsIso (singPath Y) := by
   obtain ⟨s, hs⟩ := (bijective_comp_singPath _ Y).2 (𝟙 _)
   refine ⟨s, (bijective_comp_singPath _ Y).1 ?_, hs⟩

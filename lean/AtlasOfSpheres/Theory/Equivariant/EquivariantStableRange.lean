@@ -12,16 +12,16 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The stabilization `c2Stab` (`EquivariantStable.lean`) is a composite of trivial suspensions, sign
 suspensions and the inclusion of a term into the colimit over the `ρ`-suspensions. So for a set
-`R` of indices `(p, q, a, b)` that is closed under both suspensions (`C2SuspensionClosed`), **if**
+`R` of indices `(p, q, a, b)` that is closed under both suspensions (`C2SuspensionClosed`), *if*
 the trivial and the sign suspension are bijective on `R` (`C2SuspensionsBijectiveOn R`), then
 `c2Stab` is bijective on `R` (`C2SuspensionsBijectiveOn.c2Stab_bijective`).
 
-* **Where the fixed points decide** (`C2FixedRange`: `a < p` and `a - b ≤ 2(p - q) - 2`) both
+* *Where the fixed points decide* (`C2FixedRange`: `a < p` and `a - b ≤ 2(p - q) - 2`) both
   suspensions are bijective: the fixed-point map is bijective for `a < p`, the fixed points of a
   trivial suspension are the suspension of the fixed points, those of a sign suspension are the
   fixed points, and the rest is Freudenthal's theorem for `S^{p-q}`. So `c2Stab` is bijective
   there (`c2Stab_bijective_of_lt`), without any hypothesis.
-* **The stable range** of the equivariant suspension theorem, `a ≤ 2p - 2`,
+* *The stable range* of the equivariant suspension theorem, `a ≤ 2p - 2`,
   `a - b ≤ 2(p - q) - 2`, `a - b ≤ p - 2` (`C2StableRange`), is closed under both suspensions. At
   its edge (`C2EdgeRange`, the three bounds one larger) one `ρ`-suspension leads into the range, so
   if both suspensions are also surjective up to the edge (`C2SuspensionsSurjective`), `c2Stab` is
@@ -182,7 +182,7 @@ theorem ι_bijective (s w : ℤ) (n : ℕ)
     (c2StableStart_two_le s w)) (Limits.colimit.isColimit _) fun j hj ↦
       H.stableStep hR (c2StableStart_le s w) (c2StableStart_two_le s w) j (hR.term hj h)
 
-/-- **The stabilization is bijective on `R`**, if both suspensions are. -/
+/-- *The stabilization is bijective on `R`*, if both suspensions are. -/
 theorem c2Stab_bijective {p q a b : ℕ} {s w : ℤ} (hq : q ≤ p) (hb : b ≤ a)
     (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) (h : R p q a b) :
     Function.Bijective (c2Stab p q a b s w hq hb hs hw) := by
@@ -247,7 +247,7 @@ theorem c2SuspensionsBijectiveOn_fixedRange : C2SuspensionsBijectiveOn C2FixedRa
       exact (SpherePi.cast_bijective _ _).comp hφ
     exact (Function.Bijective.of_comp_iff' hφ' _).1 hall
 
-/-- **The stabilization is bijective for `a < p` and `a - b ≤ 2(p - q) - 2`**: there the fixed
+/-- *The stabilization is bijective for `a < p` and `a - b ≤ 2(p - q) - 2`*: there the fixed
 points decide, unstably and stably. -/
 theorem c2Stab_bijective_of_lt {p q a b : ℕ} {s w : ℤ} (hq : q ≤ p) (hb : b ≤ a)
     (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) (h1 : a < p) (h2 : a + 2 * q + 2 ≤ 2 * p + b) :
@@ -327,7 +327,7 @@ theorem ι_surjective (s w : ℤ) (n : ℕ)
         fun hlt ↦ (H.stableStep c2StableRange_closed (c2StableStart_le s w)
           (c2StableStart_two_le s w) j (c2StableRange_closed.term hlt h.rho)).2
 
-/-- **The stabilization is surjective up to the edge of the stable range**, if both suspensions
+/-- *The stabilization is surjective up to the edge of the stable range*, if both suspensions
 are, and are bijective in the range. -/
 theorem c2Stab_surjective {p q a b : ℕ} {s w : ℤ} (hq : q ≤ p) (hb : b ≤ a)
     (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) (h : C2EdgeRange p q a b) :

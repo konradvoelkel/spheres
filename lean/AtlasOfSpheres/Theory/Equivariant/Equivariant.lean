@@ -70,9 +70,9 @@ are the `C₂`-homotopy classes, that the group law is the pinch, and the underl
 
 ## References
 
-* J. P. May et al., *Equivariant homotopy and cohomology theory*, CBMS 91, 1996, Chapters I and IX.
-* T. tom Dieck, *Transformation groups*, de Gruyter, 1987, Chapter II.
-* S. Araki and K. Iriye, *Equivariant stable homotopy groups of spheres with involutions. I*,
+* J. P. May et al., _Equivariant homotopy and cohomology theory_, CBMS 91, 1996, Chapters I and IX.
+* T. tom Dieck, _Transformation groups_, de Gruyter, 1987, Chapter II.
+* S. Araki and K. Iriye, _Equivariant stable homotopy groups of spheres with involutions. I_,
   Osaka J. Math. 19 (1982), §1.
 -/
 

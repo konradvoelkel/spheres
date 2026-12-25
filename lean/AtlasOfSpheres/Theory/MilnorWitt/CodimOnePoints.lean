@@ -22,17 +22,17 @@ import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The geometry under Morel's unramified sheaves (*`𝔸¹`-algebraic topology over a field*, §1.1), with
+The geometry under Morel's unramified sheaves (_`𝔸¹`-algebraic topology over a field_, §1.1), with
 no K-theory in it: the generic points of a scheme, the points whose local ring is a discrete
 valuation ring, their valuations, and what flat and étale morphisms do to them. Used by
 `UnramifiedSheaf.lean` for every theory of unramified classes.
 
-**Valuations with values in `ℤᵐ⁰`.** The units of a ring that maps into the elements of valuation
+*Valuations with values in `ℤᵐ⁰`.* The units of a ring that maps into the elements of valuation
 at most one have order zero (`Valuation.ord_eq_zero_of_forall_le_one`); along an extension of
 valuations the order is multiplied by the ramification index
 (`Valuation.ord_algebraMap_eq_mul_ord`).
 
-**Points.** A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has exactly one
+*Points.* A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has exactly one
 proper generization `η`, a generic point of a component (`IsDVRPoint.exists_generization`,
 `IsDVRPoint.generization_unique`), and the residue field `κ(η)` is the fraction field of `𝒪_{X,y}`
 (TauCeti); `generizationValuation` is its normalized valuation. Its valuation ring is `𝒪_{X,y}`
@@ -41,7 +41,7 @@ proper generization `η`, a generic point of a component (`IsDVRPoint.exists_gen
 (`ord_generizationHom_of_maximalIdeal_eq_span`). `MinimalPoint X` is the type of the points without
 proper generization, the generic points of the irreducible components.
 
-**Morphisms.** A morphism *keeps the points of codimension at most one* (`KeepsCodimLEOnePoints`) if
+*Morphisms.* A morphism _keeps the points of codimension at most one_ (`KeepsCodimLEOnePoints`) if
 it sends generic points of components to generic points of components, and a point with a discrete
 valuation ring to a generic point of a component or to a point with a discrete valuation ring. Flat
 morphisms to a scheme with regular local rings do (`keepsCodimLEOnePoints_of_flat`), hence flat
@@ -49,7 +49,7 @@ morphisms to a smooth scheme over a field (`keepsCodimLEOnePoints_of_flat_of_smo
 image of `y` has a discrete valuation ring too, the valuation of `y` extends the one of its image
 (`hasExtension_generizationValuation`).
 
-**Étale morphisms.** Along an étale morphism the maximal ideal of a local ring generates the maximal
+*Étale morphisms.* Along an étale morphism the maximal ideal of a local ring generates the maximal
 ideal upstairs (TauCeti). So a point over a generic point with a domain as local ring is a generic
 point (`coheight_eq_zero_of_etale`), and a point over a point with a discrete valuation ring has
 one, where its local ring is a domain (`isDVRPoint_of_etale`).
@@ -66,7 +66,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Valuation rings -/
+/-! ## Valuation rings -/
 
 /-- A ring homomorphism with values of valuation at most one, to the valuation ring. -/
 def toValuationSubring {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) {R : Type*} [CommRing R]
@@ -79,7 +79,7 @@ theorem coe_toValuationSubring {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰)
     (toValuationSubring v φ h r : F) = φ r :=
   rfl
 
-/-! ### The valuation of a discrete valuation ring on the residue field of its generic point -/
+/-! ## The valuation of a discrete valuation ring on the residue field of its generic point -/
 
 section Generization
 
@@ -215,7 +215,7 @@ theorem hasExtension_generizationValuation (f : X ⟶ Y) (hy' : IsDVRPoint Y (f 
 
 end Generization
 
-/-! ### Uniformizers and the generization of a point with a discrete valuation ring -/
+/-! ## Uniformizers and the generization of a point with a discrete valuation ring -/
 
 section Uniformizer
 
@@ -286,7 +286,7 @@ theorem IsDVRPoint.generization_unique {η' : X} (h : η ⤳ y) (hne : η ≠ y)
 
 end Uniformizer
 
-/-! ### The valuation ring and its residue field -/
+/-! ## The valuation ring and its residue field -/
 
 section Point
 
@@ -331,7 +331,7 @@ theorem residueFieldCongr_generizationHom (h : η ⤳ y) (e : η = y)
 
 end Point
 
-/-! ### Morphisms that keep the points of codimension at most one -/
+/-! ## Morphisms that keep the points of codimension at most one -/
 
 section Keeps
 
@@ -351,7 +351,7 @@ theorem IsDVRPoint.coheight_ne_zero {X : Scheme.{u}} {y : X} (hy : IsDVRPoint X 
 
 variable {X Y Z : Scheme.{u}}
 
-/-- A morphism **keeps the points of codimension at most one** if it sends generic points of
+/-- A morphism *keeps the points of codimension at most one* if it sends generic points of
 components to generic points of components, and a point whose local ring is a discrete valuation
 ring to a generic point of a component or to a point whose local ring is a discrete valuation
 ring. Flat morphisms to a scheme with regular local rings do. -/
@@ -369,8 +369,8 @@ theorem KeepsCodimLEOnePoints.comp {f : X ⟶ Y} {g : Y ⟶ Z} (hf : KeepsCodimL
     · exact Or.inl (hg.minimal _ h0)
     · exact hg.dvr _ hy'⟩
 
-/-- **A flat morphism to a scheme with regular local rings keeps the points of codimension at
-most one**: flat morphisms are generalizing, so codimensions do not grow, and a regular local
+/-- *A flat morphism to a scheme with regular local rings keeps the points of codimension at
+most one*: flat morphisms are generalizing, so codimensions do not grow, and a regular local
 ring of dimension one is a discrete valuation ring. -/
 theorem keepsCodimLEOnePoints_of_flat (f : X ⟶ Y) [Flat f]
     [∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y)] : KeepsCodimLEOnePoints f := by
@@ -392,8 +392,8 @@ theorem keepsCodimLEOnePoints_of_flat (f : X ⟶ Y) [Flat f]
     rfl
   · exact Or.inl (Order.lt_one_iff.1 h)
 
-/-- **Flat morphisms to a smooth scheme over a field keep the points of codimension at most
-one**; in particular the smooth morphisms of smooth schemes over a field, the morphisms of
+/-- *Flat morphisms to a smooth scheme over a field keep the points of codimension at most
+one*; in particular the smooth morphisms of smooth schemes over a field, the morphisms of
 Morel's Proposition 1.8. -/
 theorem keepsCodimLEOnePoints_of_flat_of_smooth {k : Type u} [Field k] (f : X ⟶ Y) [Flat f]
     (p : Y ⟶ Spec (.of k)) [Smooth p] : KeepsCodimLEOnePoints f :=
@@ -403,7 +403,7 @@ theorem keepsCodimLEOnePoints_of_flat_of_smooth {k : Type u} [Field k] (f : X �
 
 end Keeps
 
-/-! ### On an integral scheme -/
+/-! ## On an integral scheme -/
 
 section Integral
 
@@ -425,13 +425,13 @@ def functionFieldEquivResidueField : X.functionField ≃+* X.residueField (gener
 
 end Integral
 
-/-! ### Étale morphisms at points -/
+/-! ## Étale morphisms at points -/
 
 section Etale
 
 variable {U X : Scheme.{u}} (f : U ⟶ X) [Etale f]
 
-/-- **Over a generic point with a field as local ring, an étale morphism has generic points**:
+/-- *Over a generic point with a field as local ring, an étale morphism has generic points*:
 the maximal ideal upstairs is generated by the one downstairs. -/
 theorem coheight_eq_zero_of_etale (u : U) [IsDomain (X.presheaf.stalk (f u))]
     (h0 : Order.coheight (f u) = 0) : Order.coheight u = 0 := by
@@ -446,8 +446,8 @@ theorem coheight_eq_zero_of_etale (u : U) [IsDomain (X.presheaf.stalk (f u))]
   rw [ringKrullDim_stalk_eq_coheight] at h1
   exact_mod_cast h1
 
-/-- **Over a point with a discrete valuation ring, an étale morphism has discrete valuation
-rings**, where the local ring upstairs is a domain: a uniformizer stays one. -/
+/-- *Over a point with a discrete valuation ring, an étale morphism has discrete valuation
+rings*, where the local ring upstairs is a domain: a uniformizer stays one. -/
 theorem isDVRPoint_of_etale (u : U) [IsDomain (U.presheaf.stalk u)]
     (hy : IsDVRPoint X (f u)) : IsDVRPoint U u := by
   have := hy.isDomain

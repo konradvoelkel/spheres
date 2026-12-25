@@ -49,9 +49,9 @@ boundary loops of the `3`-cell. So `π₅(S³) ≠ 0` follows from these two fac
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter IV.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
 -/
 
@@ -68,7 +68,7 @@ variable (k : Type) [CommRing k]
 
 /-! ### Naturality of the connecting morphism -/
 
-/-- **The connecting morphism of cubical homology is natural** in the pair: for a map of pairs
+/-- *The connecting morphism of cubical homology is natural* in the pair: for a map of pairs
 `φ : (X, A) ⟶ (Y, B)`, `δ ∘ φ_* = (φ|_A)_* ∘ δ`. -/
 theorem cubicalHomologyδ_naturality {P Q : TopPair.{0}} (φ : P ⟶ Q) (n m : ℕ) (h : m + 1 = n) :
     P.cubicalHomologyδ k n m h ≫
@@ -113,8 +113,8 @@ theorem isIso_homologyMap_cellsToInner (n : ℕ) :
     infer_instance
   exact TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
 
-/-- **The relative homology of the paths into the `(m + 2)`-skeleton vanishes where that of the
-cubes of the cells does**: `H_n(P_b X|_{X^{(m+2)}}, Ω_b X)` is a sum of the homologies of the
+/-- *The relative homology of the paths into the `(m + 2)`-skeleton vanishes where that of the
+cubes of the cells does*: `H_n(P_b X|_{X^{(m+2)}}, Ω_b X)` is a sum of the homologies of the
 pullbacks of the path fibration over the characteristic cubes of the `(m + 2)`-cells, relative to
 their boundaries. -/
 theorem isZero_homology_innerPair (n : ℕ)
@@ -140,8 +140,8 @@ theorem isZero_homology_innerPair (n : ℕ)
 variable (τ : cell C (m + 1 + 1) → C(Fin (m + 1 + 1) → I, MoorePath X))
   (h₀ : ∀ j d, (τ j d).source = b) (h₁ : ∀ j d, (τ j d).target = TauCeti.cellCube C _ j d)
 
-/-- **The Wang map of a cell is the connecting morphism of the paths into the
-`(m + 2)`-skeleton**: the class from the cube of the cell factors through
+/-- *The Wang map of a cell is the connecting morphism of the paths into the
+`(m + 2)`-skeleton*: the class from the cube of the cell factors through
 `(P_b X|_{X^{(m+2)}}, Ω_b X)`, and the connecting morphisms of this pair and of `(P_b X, Ω_b X)`
 agree on it (`cubicalHomologyδ_naturality`). -/
 theorem wangMap_eq_cubicalHomologyδ (j : cell C (m + 1 + 1)) (q : ℕ)
@@ -177,7 +177,7 @@ theorem wangMap_eq_cubicalHomologyδ (j : cell C (m + 1 + 1)) (q : ℕ)
     LinearEquiv.coe_toLinearMap, hfac]
   rfl
 
-/-- **The Wang map of a cell dies in the paths into the `(m + 2)`-skeleton**: it is the connecting
+/-- *The Wang map of a cell dies in the paths into the `(m + 2)`-skeleton*: it is the connecting
 morphism of `(P_b X|_{X^{(m+2)}}, Ω_b X)` (`wangMap_eq_cubicalHomologyδ`), whose image dies in
 `P_b X|_{X^{(m+2)}}`. -/
 theorem wangMap_mem_ker (j : cell C (m + 1 + 1)) (q : ℕ)
@@ -190,8 +190,8 @@ theorem wangMap_mem_ker (j : cell C (m + 1 + 1)) (q : ℕ)
   exact ConcreteCategory.congr_hom ((TopTriple.innerPair.obj (loopTriple X b (skel C m)
     (mem_skel hskel))).cubicalHomologyδ_comp k (q + (m + 1 + 1)) (q + (m + 1))) _
 
-/-- **Where the paths into the `(m + 2)`-skeleton have no homology, the products span the homology
-of the loops**: if `H_{q+m+1}(P_b X|_{X^{(m+2)}}) = 0`, every class of `H_{q+m+1}(Ω_b X)` is a sum
+/-- *Where the paths into the `(m + 2)`-skeleton have no homology, the products span the homology
+of the loops*: if `H_{q+m+1}(P_b X|_{X^{(m+2)}}) = 0`, every class of `H_{q+m+1}(Ω_b X)` is a sum
 of products `z · y_j`, `z` of degree `q`. It is the image of a class of
 `H_{q+m+2}(P_b X|_{X^{(m+2)}}, Ω_b X)` under the connecting morphism; that class is a sum of classes
 from the cubes of the cells, and the connecting morphism sends these to values of the Wang maps
@@ -225,7 +225,7 @@ theorem mem_boundaryLoopProducts_of_isZero (q : ℕ)
   rw [TopPair.cubicalChainComplexMap_comp, homologyMap_comp, ModuleCat.hom_comp] at hW
   exact hW
 
-/-- **The homology of the paths into the `(m + 2)`-skeleton (Serre).** Let `X` be a CW complex
+/-- *The homology of the paths into the `(m + 2)`-skeleton (Serre).* Let `X` be a CW complex
 relative to `D` whose `(m + 1)`-skeleton is the point `b`, with characteristic cubes `f_j` of its
 `(m + 2)`-cells, cubes of Moore paths `τ_j` from `b` to the points of `f_j`, and boundary loops
 `y_j`. If `H_p(Ω_b X) = 0` and `H_{p+1+m+1}(Ω_b X)` is spanned by the products `z · y_j`, `z` of
@@ -321,7 +321,7 @@ abbrev productsSix :
   boundaryLoopProducts (fun c _ hd ↦ cellCube_of_mem_boundary skeletonLT_three c hd) tau source_tau
     target_tau (ZMod 2) (3 + 1)
 
-/-- **`H₆(S³⟨3⟩; 𝔽₂) = 0`, for the model, from two facts about `F = Ω K`**: `H₃(F; 𝔽₂) = 0`, and
+/-- *`H₆(S³⟨3⟩; 𝔽₂) = 0`, for the model, from two facts about `F = Ω K`*: `H₃(F; 𝔽₂) = 0`, and
 `H₆(F; 𝔽₂)` is spanned by the products `z · y`, `z ∈ H₄(F; 𝔽₂)`, with `y` the boundary loops of the
 `3`-cell of `K`. The model is the space of Moore paths from the pole into the `4`-skeleton `S³` of
 `K`, whose `2`-skeleton is the pole (`isZero_homology_pathsInto`). -/
@@ -336,7 +336,7 @@ theorem isZero_homology_six_model_of
   rw [show skel (univ : Set K) 1 = range j from skeletonLT_four] at h
   exact h.of_iso (singularCubicalHomologyIso (ZMod 2) (TopCat.of model) 6)
 
-/-- **`π₅(S³) ≠ 0` from two facts about `F = Ω K(ℤ, 3)`**: `H₃(F; 𝔽₂) = 0`, and `H₆(F; 𝔽₂)` is
+/-- *`π₅(S³) ≠ 0` from two facts about `F = Ω K(ℤ, 3)`*: `H₃(F; 𝔽₂) = 0`, and `H₆(F; 𝔽₂)` is
 spanned by the products `z · y`, `z ∈ H₄(F; 𝔽₂)`, with `y` the boundary loops of the `3`-cell of
 `K` (`isZero_homology_six_model_of`,
 `CoverModel.not_subsingleton_spherePi_three_five_of_isZero_model`). -/

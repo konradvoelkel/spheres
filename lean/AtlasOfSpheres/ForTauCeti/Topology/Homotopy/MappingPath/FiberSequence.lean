@@ -68,7 +68,7 @@ lemma loopToHomotopyFiber_val_snd_apply (γ : Ω Y (f x)) (t : I) :
   rw [loopToHomotopyFiber_apply, ← homotopyFiberFiberHomeomorph_apply,
     Homeomorph.apply_symm_apply]
 
-/-- **The loop space, the homotopy fibre and the source of a map form a fibre sequence.** For
+/-- *The loop space, the homotopy fibre and the source of a map form a fibre sequence.* For
 `f : X ⟶ Y` and `x : X`, the inclusion `Ω(Y, f x) → Fib f` and the projection `Fib f → X` form a
 fibre sequence over `x`. -/
 theorem isFiberSequence_homotopyFiberProj :

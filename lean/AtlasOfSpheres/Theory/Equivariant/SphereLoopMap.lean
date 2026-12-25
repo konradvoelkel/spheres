@@ -33,7 +33,7 @@ section LoopMap
 variable {X Z X' K : Type*} [TopologicalSpace X] [TopologicalSpace Z] [TopologicalSpace X']
   {z₀ : Z} {x₀' : X'}
 
-/-- **The loop map** `X → Ωᴷ X'`, `x ↦ (s ↦ sm (x, κ s))`. -/
+/-- *The loop map* `X → Ωᴷ X'`, `x ↦ (s ↦ sm (x, κ s))`. -/
 def loopMap (sm : C(X × Z, X')) (hsm : ∀ x, sm (x, z₀) = x₀') (κ : C(I^K, Z))
     (hκ : ∀ s ∈ Cube.boundary K, κ s = z₀) : C(X, Ω^ K X' x₀') where
   toFun x := ⟨sm.comp ⟨fun s ↦ (x, κ s), by fun_prop⟩, fun s hs ↦ by
@@ -56,7 +56,7 @@ theorem loopMap_basepoint (sm : C(X × Z, X')) (hsm : ∀ x, sm (x, z₀) = x₀
 
 end LoopMap
 
-/-- **Connectivity from one base point.** A map of path connected spaces that is injective on
+/-- *Connectivity from one base point.* A map of path connected spaces that is injective on
 `π_{m+1}` for `m + 2 < N` and onto for `m + 2 ≤ N`, at one base point, is `(N - 1)`-connected. -/
 theorem isNConnected_of_basepoint {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [PathConnectedSpace X] [PathConnectedSpace Y] (f : C(X, Y)) {x₀ : X} {y₀ : Y} (h₀ : f x₀ = y₀)
@@ -97,7 +97,7 @@ theorem sphereLoopMap_pt (d q : ℕ) :
 variable (hκ : ∀ s : I, PSph.Over (RepSphere.toPSph a' b' (κ fun _ ↦ s)) s)
 include hκ
 
-/-- **On `π_{m+1}` the loop map is TauCeti's suspension**, read through an order `β` of the
+/-- *On `π_{m+1}` the loop map is TauCeti's suspension*, read through an order `β` of the
 coordinates of the sphere and the loop-space shift. -/
 theorem loopMap_smash_suspension {k : ℕ} [NeZero k] (β : Fin q ⊕ Fin d ≃ Fin k) (m : ℕ)
     (x : HomotopyGroup (Fin (m + 1)) (RepSphere d q) (RepSphere.pt d q)) :
@@ -125,7 +125,7 @@ theorem loopMap_smash_suspension {k : ℕ} [NeZero k] (β : Fin q ⊕ Fin d ≃ 
     rw [h1]
     rfl
 
-/-- **The loop map `Sᵏ → ΩSᵏ⁺¹` is `(2k - 1)`-connected**, for `k = d + q ≥ 1`. -/
+/-- *The loop map `Sᵏ → ΩSᵏ⁺¹` is `(2k - 1)`-connected*, for `k = d + q ≥ 1`. -/
 theorem isNConnected_sphereLoopMap (hk : 1 ≤ d + q) :
     (sphereLoopMap κ hκ₀ d q).IsNConnected (2 * (d + q) - 1) := by
   have : NeZero (q + d) := ⟨by omega⟩

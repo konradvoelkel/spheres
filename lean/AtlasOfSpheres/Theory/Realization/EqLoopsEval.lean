@@ -75,7 +75,7 @@ lemma cubeEval_act (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) (p : ((EqSpace.
     rw [cubeEval_succ]
     exact congrArg (fun p ↦ loops.path p (s (Fin.last w))) (ih (K.loops ε) _ p)
 
-/-- **The value of a `w`-fold loop at a point of the sphere `S^{wσ}`**, the cube modulo its
+/-- *The value of a `w`-fold loop at a point of the sphere `S^{wσ}`*, the cube modulo its
 boundary. -/
 def sphereEval (w : ℕ) (K : EqSpace.{u}) : C(RepSphere 0 w × ((EqSpace.loopsIter ε w) K).X, K.X) :=
   ⟨fun q ↦ descendFun K.pt (cubeEval ε w K) q.1 q.2,
@@ -114,7 +114,7 @@ lemma sphereEval_neg_one (w : ℕ) (K : EqSpace.{u}) (y : RepSphere 0 w)
     refine congrArg (fun t ↦ K.act (cubeEval true w K (t, p))) (funext fun i ↦ ?_)
     exact unitInterval.symm_symm (s i)
 
-/-! ### Representation spheres -/
+/-! ## Representation spheres -/
 
 /-- The representation sphere `S^{m+nσ}` as a pointed space with the self-map `σ` (`c = true`) or
 the identity (`c = false`). -/

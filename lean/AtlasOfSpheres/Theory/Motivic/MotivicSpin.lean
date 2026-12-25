@@ -229,7 +229,7 @@ def splitSpinMap (f : R →+* A) : splitSpin R n →* splitSpin A n :=
 
 end BaseChange
 
-/-- **The split spin group** `Spinₙ`, as a functor on commutative rings. -/
+/-- *The split spin group* `Spinₙ`, as a functor on commutative rings. -/
 def spinFunctor (n : ℕ) : CommRingCat.{u} ⥤ GrpCat.{u} where
   obj R := GrpCat.of (splitSpin R n)
   map f := GrpCat.ofHom (splitSpinMap n f.hom)

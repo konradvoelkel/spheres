@@ -9,7 +9,7 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 The cube `I × I^N` is cut into `M ^ (|N| + 1)` cubes. A cell is given by a pair `a = (k, c)` of a
 number and a family of numbers: `2 * m` stands for the vertex `m / M` of the interval, `2 * m + 1`
 for the interval from `m / M` to `(m + 1) / M`. The cells with `k` odd that do not lie in a side of
-the cube are called *prisms*; they can have any dimension from `1` to `|N| + 1`.
+the cube are called _prisms_; they can have any dimension from `1` to `|N| + 1`.
 
 Filled in the order of `gridKey` (by `k`, then by the dimension), each prism meets the bottom and
 the sides `openBox N` of the cube and the earlier prisms exactly in its own bottom and sides
@@ -266,7 +266,7 @@ theorem gridInv_mem_openBox {x : I × (N → I)} (hx : x ∈ gridBox M a) :
     exact h.imp (fun h ↦ Subtype.ext (h3.trans (by simp [h]))) fun h ↦
       Subtype.ext (h3.trans (by simp [h]))
 
-/-- **Lebesgue's number lemma for the subdivision**: for `M` large, a map to `U ∪ V` with `U`, `V`
+/-- *Lebesgue's number lemma for the subdivision*: for `M` large, a map to `U ∪ V` with `U`, `V`
 open sends each cell into `U` or into `V`. -/
 theorem exists_gridCell_subset {X : Type*} [TopologicalSpace X] [Finite N] {U V : Set X}
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) (φ : C(I × (N → I), X)) :

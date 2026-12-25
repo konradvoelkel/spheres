@@ -6,7 +6,7 @@ import AtlasOfSpheres.Theory.Morel.MorelLocalComplex
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Morel's Definition 1.9 (*`𝔸¹`-algebraic topology over a field*, manuscript, pp. 24–25): the datum
+Morel's Definition 1.9 (_`𝔸¹`-algebraic topology over a field_, manuscript, pp. 24–25): the datum
 (D3), the specialization maps, and the axioms (A3) and (A4).
 
 * `SpecializationTheory`: an `UnramifiedTheory` with (D3) and (A3). It does not know a base
@@ -26,7 +26,7 @@ Morel's Definition 1.9 (*`𝔸¹`-algebraic topology over a field*, manuscript, 
   (D3) for a `ResidueTheory`, with (A3) as the hypotheses `SpecializationCommutes` and
   `SpecializationOfConstants` (Morel's Lemma 1.38, not proved here).
 
-**Where this differs from the manuscript.**
+*Where this differs from the manuscript.*
 
 * The data are on all fields of a universe, not only on those of finite type over `k`, and the
   valuations are all those with values in `ℤ` that take the value one as an order.
@@ -43,7 +43,7 @@ any theory with residues; the atlas uses it for Milnor and Milnor–Witt K-theor
 
 ## References
 
-Morel, *`𝔸¹`-algebraic topology over a field*, manuscript: Definition 1.9, pp. 24–25; Remark 1.14;
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Definition 1.9, pp. 24–25; Remark 1.14;
 Lemmas 1.37 and 1.38 (the latter not proved here). The formulation with rings is ours.
 -/
 
@@ -60,7 +60,7 @@ namespace AtlasOfSpheres
 
 /-! ### The datum (D3) and the axiom (A3) -/
 
-/-- **A theory of unramified classes with specializations**: Morel's data (D1) to (D3) with the
+/-- *A theory of unramified classes with specializations*: Morel's data (D1) to (D3) with the
 axioms (A1) and (A2) as far as `UnramifiedTheory` has them, and (A3) (Definition 1.9). -/
 structure SpecializationTheory : Type (u + 1) extends UnramifiedTheory.{u} where
   /-- (D3): the specialization `s_v : M(𝒪_v) → M(κ(v))` of a discrete valuation. -/
@@ -97,7 +97,7 @@ section SpecializeTo
 variable {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (hv : ∃ t : Fˣ, v.ord (t : F) = 1)
   {K : Type u} [Field K] (ρ : v.valuationSubring →+* K) [IsLocalHom ρ]
 
-/-- **The specialization with values in `K`**, along a local homomorphism `ρ : 𝒪_v → K`. -/
+/-- *The specialization with values in `K`*, along a local homomorphism `ρ : 𝒪_v → K`. -/
 def specializeTo : S.unramified v →+ S.obj K :=
   (S.map (ResidueField.lift ρ)).comp (S.specialization v hv)
 
@@ -116,7 +116,7 @@ theorem specializeTo_residue (α : S.unramified v) :
       rfl
   rw [specializeTo_apply, e, S.toUnramifiedTheory.map_id_apply]
 
-/-- **(A3) (i)** for specializations with values in fields. -/
+/-- *(A3) (i)* for specializations with values in fields. -/
 theorem specializeTo_map_algebraMap {E : Type u} [Field E] [Algebra F E] (w : Valuation E ℤᵐ⁰)
     [v.HasExtension w] (hw : ∃ t : Eˣ, w.ord (t : E) = 1) {L : Type u} [Field L]
     (ρ' : w.valuationSubring →+* L) [IsLocalHom ρ'] (j : K →+* L)
@@ -133,7 +133,7 @@ theorem specializeTo_map_algebraMap {E : Type u} [Field E] [Algebra F E] (w : Va
     Valuation.HasExtension.algebraMap_residue_eq_residue_algebraMap]
   exact h x _ rfl
 
-/-- **(A3) (ii)** for specializations with values in fields. -/
+/-- *(A3) (ii)* for specializations with values in fields. -/
 theorem specializeTo_map_of_trivial {E : Type u} [Field E] (ψ : E →+* v.valuationSubring)
     (x : S.obj E) (hx : S.map (v.valuationSubring.subtype.comp ψ) x ∈ S.unramified v) :
     S.specializeTo v hv ρ ⟨S.map (v.valuationSubring.subtype.comp ψ) x, hx⟩ =
@@ -175,7 +175,7 @@ def specializeClosed (y₀ : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y
   S.specialization (y₀.closedValuation F)
     ((HeightOnePoint.closed (A ⧸ y₀.asIdeal)).exists_ord_eq_one (y₀.ResidueField F))
 
-/-- **The axiom (A4) for one local ring** (p. 25), meant for `A` regular of dimension two.
+/-- *The axiom (A4) for one local ring* (p. 25), meant for `A` regular of dimension two.
 
 * (i): for a point `y₀` whose divisor `A ⧸ p₀` is a discrete valuation ring, `s_{y₀}` maps
   `M(A)` into `M(O_{y₀,z})`.
@@ -203,13 +203,13 @@ variable {A : Type u} [CommRing A] [IsDomain A] (y : HeightOnePoint A) (F : Type
   [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K] (χ : A →+* K)
   (hχ : RingHom.ker χ = y.asIdeal)
 
-/-- **The value of a class of `M(A)` along `χ : A → K`**, a homomorphism to a field with kernel the
+/-- *The value of a class of `M(A)` along `χ : A → K`*, a homomorphism to a field with kernel the
 prime of `y`: the specialization at `y`, read in `K`. -/
 def evalAt : S.unramifiedOn A F →+ S.obj K :=
   (S.specializeTo (y.valuation F) (y.exists_ord_eq_one F) (y.reduction F χ hχ)).comp
     (AddSubgroup.inclusion fun _ hx ↦ (S.mem_unramifiedOn_iff _).1 hx y)
 
-/-- **The value is natural** ((A3) (i)), for a homomorphism of rings `e : A → B` with compatible
+/-- *The value is natural* ((A3) (i)), for a homomorphism of rings `e : A → B` with compatible
 maps of the fraction fields and of the fields of values. -/
 theorem evalAt_map {B E L : Type u} [CommRing B] [IsDomain B] [Field E] [Algebra B E]
     [IsFractionRing B E] [Field L] (z : HeightOnePoint B) (χ' : B →+* L)
@@ -284,7 +284,7 @@ theorem mem_unramifiedOn_quotient (y : HeightOnePoint A) [IsDiscreteValuationRin
     rw [z.eq_closed]
     exact hx
 
-/-- **The value at the closed point through the divisor `y`**, as a value along
+/-- *The value at the closed point through the divisor `y`*, as a value along
 `A ⧸ y → κ(A)`. -/
 theorem map_specializeClosed (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
     (x : S.unramified (y.closedValuation F)) :
@@ -306,7 +306,7 @@ theorem map_specializeClosed (y : HeightOnePoint A) [IsDiscreteValuationRing (A 
     S.specializeTo_residue]
   rfl
 
-/-- **The value at the closed point through a divisor is natural** for local homomorphisms
+/-- *The value at the closed point through a divisor is natural* for local homomorphisms
 `φ : A → B`, when the divisor `z` of `B` lies over the divisor `y` of `A`. -/
 theorem closedValue_natural {A F B E : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [Field F]
     [Algebra A F] [IsFractionRing A F] [CommRing B] [IsDomain B] [IsLocalRing B] [Field E]
@@ -335,7 +335,7 @@ theorem closedValue_natural {A F B E : Type u} [CommRing A] [IsDomain A] [IsLoca
 
 end
 
-/-- **The axiom (A4) over `k`**: `A4At` for every regular local ring of dimension two that is
+/-- *The axiom (A4) over `k`*: `A4At` for every regular local ring of dimension two that is
 essentially smooth over `k` and has a residue field separable over `k`. -/
 def A4 (k : Type u) [Field k] : Prop :=
   ∀ (A F : Type u) [CommRing A] [IsRegularLocalRing A] [Algebra k A] [Algebra.EssFiniteType k A]
@@ -344,7 +344,7 @@ def A4 (k : Type u) [Field k] : Prop :=
 
 end SpecializationTheory
 
-/-- **Morel's unramified `F_k`-datum** (Definition 1.9): the data (D1) to (D3) with the axioms,
+/-- *Morel's unramified `F_k`-datum* (Definition 1.9): the data (D1) to (D3) with the axioms,
 (A4) over the base field `k`. -/
 structure UnramifiedDatum (k : Type u) [Field k] : Type (u + 1)
     extends SpecializationTheory.{u} where
@@ -361,7 +361,7 @@ section
 variable {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (hv : ∃ t : Fˣ, v.ord (t : F) = 1)
   (n : ℤ)
 
-/-- **(D3) for a theory with residues**: `s_v α = ∂_v^π([π]α)` on the unramified classes
+/-- *(D3) for a theory with residues*: `s_v α = ∂_v^π([π]α)` on the unramified classes
 (Lemma 1.37). -/
 def unramifiedSpecialization :
     T.unramified v n →+ T.obj (ResidueField v.valuationSubring) n :=
@@ -374,7 +374,7 @@ theorem unramifiedSpecialization_eq (t : Fˣ) (ht : v.ord (t : F) = 1) (α : T.u
 
 end
 
-/-- **(A3) (i)** for the degree `n` of a theory with residues (Lemma 1.38); neither proved nor
+/-- *(A3) (i)* for the degree `n` of a theory with residues (Lemma 1.38); neither proved nor
 assumed here. -/
 def SpecializationCommutes (n : ℤ) : Prop :=
   ∀ {F E : Type u} [Field F] [Field E] [Algebra F E] (v : Valuation F ℤᵐ⁰)
@@ -385,7 +385,7 @@ def SpecializationCommutes (n : ℤ) : Prop :=
       T.map (algebraMap (ResidueField v.valuationSubring) (ResidueField w.valuationSubring)) n
         (T.unramifiedSpecialization v hv n α)
 
-/-- **(A3) (ii)** for the degree `n` of a theory with residues (Lemma 1.38); neither proved nor
+/-- *(A3) (ii)* for the degree `n` of a theory with residues (Lemma 1.38); neither proved nor
 assumed here. -/
 def SpecializationOfConstants (n : ℤ) : Prop :=
   ∀ {E F : Type u} [Field E] [Field F] (v : Valuation F ℤᵐ⁰)
@@ -394,7 +394,7 @@ def SpecializationOfConstants (n : ℤ) : Prop :=
     T.unramifiedSpecialization v hv n ⟨T.map (v.valuationSubring.subtype.comp ψ) n x, hx⟩ =
       T.map ((IsLocalRing.residue v.valuationSubring).comp ψ) n x
 
-/-- **The degree `n` of a theory with residues as a theory with specializations**, when (A3)
+/-- *The degree `n` of a theory with residues as a theory with specializations*, when (A3)
 holds. -/
 abbrev specializationTheory (n : ℤ) (h₁ : T.SpecializationCommutes n)
     (h₂ : T.SpecializationOfConstants n) : SpecializationTheory.{u} where

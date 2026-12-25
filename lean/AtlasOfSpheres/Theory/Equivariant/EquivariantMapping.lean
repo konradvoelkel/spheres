@@ -123,8 +123,8 @@ def homotopyPrecomp (Φ : C(I × B, A)) (hΦ : ∀ t h b, Φ (t, β h b) = α h 
   map_zero_left f := ext fun b ↦ (h₀ f b).symm
   map_one_left f := ext fun b ↦ (h₁ f b).symm
 
-/-- **An equivariant homotopy equivalence `φ : B ⟶ A` induces a weak homotopy equivalence of
-mapping spaces.** -/
+/-- *An equivariant homotopy equivalence `φ : B ⟶ A` induces a weak homotopy equivalence of
+mapping spaces.* -/
 theorem isWeakHomotopyEquivalence_precomp (φ : C(B, A)) (hφ : ∀ h b, φ (β h b) = α h (φ b))
     (ψ : C(A, B)) (hψ : ∀ h a, ψ (α h a) = β h (ψ a))
     (Φ : C(I × B, B)) (hΦ : ∀ t h b, Φ (t, β h b) = β h (Φ (t, b)))
@@ -146,7 +146,7 @@ theorem isWeakHomotopyEquivalence_precomp (φ : C(B, A)) (hφ : ∀ h b, φ (β 
 
 end EqMaps
 
-/-! ### Gluing along a cylinder -/
+/-! ## Gluing along a cylinder -/
 
 /-- A space `Q` glued from `U`, `W × I` and `V` along `(w, 0) ∼ f w` and `(w, 1) ∼ g w`. -/
 structure CylinderModel {U V W : Type u} [TopologicalSpace U] [TopologicalSpace V]
@@ -295,8 +295,8 @@ theorem hom_ext {F F' : EqMaps (prodAct γ αQ) κ} (h₁ : M.resLeft γ κ F = 
   · exact DFunLike.congr_fun (DFunLike.congr_fun h₃ y.2) (x, y.1)
   · exact DFunLike.congr_fun h₂ (x, v)
 
-/-- **A pair of families of equivariant maps on `G × U` and `G × V` and a homotopy of their
-restrictions to `G × W` come from a family of equivariant maps on `G × Q`.** -/
+/-- *A pair of families of equivariant maps on `G × U` and `G × V` and a homotopy of their
+restrictions to `G × W` come from a family of equivariant maps on `G × Q`.* -/
 theorem exists_lift [LocallyCompactSpace P] [LocallyCompactSpace G] [LocallyCompactSpace U]
     [LocallyCompactSpace V] [LocallyCompactSpace W]
     (a : C(P, EqMaps (prodAct γ αU) κ)) (b : C(P, EqMaps (prodAct γ αV) κ))
@@ -340,7 +340,7 @@ theorem exists_lift [LocallyCompactSpace P] [LocallyCompactSpace G] [LocallyComp
 
 end EqCylinderModel
 
-/-! ### From families over simplices to maps of simplicial sets -/
+/-! ## From families over simplices to maps of simplicial sets -/
 
 open Opposite Simplicial Convexity in
 /-- If families over the simplices lift uniquely to `E`, then so do maps into the singular

@@ -42,7 +42,7 @@ namespace AtlasOfSpheres.HopfSplitting
 open Freudenthal
 open FibreHomology (H)
 
-/-! ### Self-maps of a sphere -/
+/-! ## Self-maps of a sphere -/
 
 /-- A self-map of `Sⁿ`, `n ≥ 2`, which is onto on `πₙ` is a weak homotopy equivalence. -/
 theorem isNConnected_of_surjective {m : ℕ} (f : C(Sphere (m + 2), Sphere (m + 2)))
@@ -100,7 +100,7 @@ theorem bijective_of_surjective {m : ℕ} (f : C(Sphere (m + 2), Sphere (m + 2))
     exact ⟨hc.injective _ (by omega) _, hc.surjective _ (by omega) _⟩
   exact aux _ hf
 
-/-! ### A lift of the suspension -/
+/-! ## A lift of the suspension -/
 
 /-- The boundary of a family of loops which lifts to the total space is the family of ends. -/
 theorem fibrationBoundary_of_lift {X : Type} [TopologicalSpace X] {x₀ : X} {E B : TopCat.{0}}
@@ -200,13 +200,13 @@ theorem fibrationBoundary_suspension (hp : serreFibrations p)
 
 end Lift
 
-/-! ### The splitting -/
+/-! ## The splitting -/
 
 section Splitting
 
 variable {m : ℕ} {E : TopCat.{0}} {p : E ⟶ TopCat.of (Sphere (m + 2 + 1))}
 
-/-- **The boundary after the suspension is bijective.** Let `p : E → Sⁿ⁺¹` be a Serre fibration with
+/-- *The boundary after the suspension is bijective.* Let `p : E → Sⁿ⁺¹` be a Serre fibration with
 fibre `Sⁿ`, `n ≥ 2`, and `πₙ(E) = 0`. Then `πₖ(Sⁿ) → πₖ₊₁(Sⁿ⁺¹) → πₖ(F)` is bijective. -/
 theorem bijective_boundary_comp_suspension (hp : serreFibrations p)
     (e : p.fiber (Sphere.pt (m + 2 + 1))) (h : p.fiber (Sphere.pt (m + 2 + 1)) ≃ₜ Sphere (m + 2))
@@ -245,9 +245,9 @@ theorem injective_suspension (hp : serreFibrations p)
     (HomotopyGroup.congrEquiv finSuccEquivLast b))
     (bijective_boundary_comp_suspension hp e h he hE k).injective
 
-/-- **The splitting.** `πₖ₊₁(Sⁿ) × πₖ₊₂(E) ≅ πₖ₊₂(Sⁿ⁺¹)`, by the suspension and the projection.
+/-- *The splitting.* `πₖ₊₁(Sⁿ) × πₖ₊₂(E) ≅ πₖ₊₂(Sⁿ⁺¹)`, by the suspension and the projection.
 
-Proof: the sequence $\pi_{k+2}(E) \to \pi_{k+2}(S^{n+1}) \to \pi_{k+1}(S^n)$ of the fibration is
+Proof: the sequence $`\pi_{k+2}(E) \to \pi_{k+2}(S^{n+1}) \to \pi_{k+1}(S^n)` of the fibration is
 exact (`TauCeti.TopCat.mulExact_proj_boundaryOf_fiberι`), and the boundary map after the suspension
 is bijective (`bijective_boundary_comp_suspension`), so the suspension splits the boundary map.
 One degree up the boundary map is therefore onto, which makes the projection injective
@@ -273,7 +273,7 @@ theorem bijective_coprod (hp : serreFibrations p)
 
 end Splitting
 
-/-! ### Normed multiplications -/
+/-! ## Normed multiplications -/
 
 section NormedMul
 
@@ -397,7 +397,7 @@ def octonionMul : NormedMul (EuclideanSpace ℝ (Fin 8)) :=
 
 end NormedMul
 
-/-! ### The statements of the atlas -/
+/-! ## The statements of the atlas -/
 
 /-- `πₖ(S³) → πₖ₊₁(S⁴)` is injective in all degrees. -/
 theorem injective_suspension_three (k : ℕ) : Function.Injective (sphereSuspensionHom 3 k) :=
@@ -446,7 +446,7 @@ theorem bijective_stableStemι_edge (j : ℕ)
   rw [h2]
   exact h1.comp (Additive.ofMul.injective.comp (h.comp Additive.toMul.injective))
 
-/-- **The edge for the Hopf dimensions**: `π₂ₙ₋₁(Sⁿ) → πˢₙ₋₁` is bijective for `n = 1, 3, 7`. -/
+/-- *The edge for the Hopf dimensions*: `π₂ₙ₋₁(Sⁿ) → πˢₙ₋₁` is bijective for `n = 1, 3, 7`. -/
 theorem bijective_stabClassical_hopf {n i : ℕ} [NeZero i] {k : ℤ} (hk : k = (i : ℤ) - n)
     (hi : i + 1 = 2 * n) (hn : n = 1 ∨ n = 3 ∨ n = 7) :
     Function.Bijective (stabClassical n i k) := by

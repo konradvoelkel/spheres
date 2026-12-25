@@ -82,7 +82,7 @@ open PtSSet EqSpace MotSpaceFtOn
 variable {S : Scheme.{0}} {R : Realization S Unit} {ε : Bool} {l : R.GmLoop ε} {c : Bool}
   (G : GmSphere l c)
 
-/-- **The maps of the motivic spheres commute with the simplicial structure maps.** -/
+/-- *The maps of the motivic spheres commute with the simplicial structure maps.* -/
 lemma sphereCircleMap_sphereMap (d q : ℕ) :
     sphereCircleMap S d q ≫ sphereMap G (d + 1) q =
       MotSpaceFtOn.circle S ◁ sphereMap G d q ≫
@@ -258,7 +258,7 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
 
-/-- **The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps**: the loop of the
+/-- *The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps*: the loop of the
 adjoint is the family of suspensions at the parameter `midParam`. -/
 lemma sphereGmMap_sphereMap (d q : ℕ) :
     gmHomotopyFiberLift (gmAdjoint (sphereGmMap S d q ≫ sphereMap G d (q + 1)))
@@ -296,8 +296,8 @@ section Fix
 
 variable {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- **The homotopy presheaves of a motivic sphere, at a fixed point, go to the homotopy groups of
-the fixed points of the iterated loops of the representation sphere**: the map of the motivic
+/-- *The homotopy presheaves of a motivic sphere, at a fixed point, go to the homotopy groups of
+the fixed points of the iterated loops of the representation sphere*: the map of the motivic
 sphere to `Map(T(-), S^{d+qσ})` on homotopy presheaves (`piMap`), evaluated at the fixed point
 (`piGrpToFix`). A homomorphism in every degree; the unstable and the stable realization maps of the
 atlas are both built on it. -/
@@ -305,7 +305,7 @@ def spherePi (d q n w : ℕ) : (motivicPiPresheaf (motSphereFt S d q) n w).obj (
     HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter ε w) (rep c d q)).Fix ((EqSpace.loopsIter ε w) (rep c d q)).fixPt :=
   (R.piGrpToFix _ x hx n).comp ((piMap l (sphereMap G d q) n w).app (op U)).hom
 
-/-- **The simplicial suspension of the motivic spheres** goes to the suspension in the last
+/-- *The simplicial suspension of the motivic spheres* goes to the suspension in the last
 simplicial coordinate: the class of `γ` goes to the class of `(t, s) ↦ γ t ∧ κ s`, with `κ`
 TauCeti's cube map `I ⟶ S¹`. -/
 theorem spherePi_circleSuspension (d q n w : ℕ)
@@ -342,7 +342,7 @@ lemma family_map_eq {K K' : EqSpace.{0}} (Φ : Family (TopCat.of I) K K') (n : �
   refine (congrArg (fun k ↦ Φ.fix (r, k)) h).trans ((Φ.fix_pt r).trans ?_)
   exact ((congrArg (fun k ↦ Φ.fix ((0 : I), k)) h).trans (Φ.fix_pt _)).symm
 
-/-- **The `𝔾ₘ`-suspension of the motivic spheres** goes to the suspension by `S^σ` in the new loop
+/-- *The `𝔾ₘ`-suspension of the motivic spheres* goes to the suspension by `S^σ` in the new loop
 coordinate: a point `x` of the `w`-fold loops goes to the loop `t ↦ x ∧ κ t`, with `κ` TauCeti's
 cube map `I ⟶ S^σ`. -/
 theorem spherePi_gmSuspension (d q n w : ℕ)

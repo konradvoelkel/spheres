@@ -34,7 +34,7 @@ The collapse and the map `A ↦ A ∘ q` are defined for every `n`, and `jHom` f
 
 ## References
 
-* G. W. Whitehead, *On the homotopy groups of spheres and rotation groups*, Ann. of Math. 43
+* G. W. Whitehead, _On the homotopy groups of spheres and rotation groups_, Ann. of Math. 43
   (1942): not read; the construction above is the standard one.
 -/
 

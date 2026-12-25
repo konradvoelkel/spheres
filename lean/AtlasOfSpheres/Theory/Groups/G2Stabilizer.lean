@@ -10,14 +10,14 @@ Write an octonion `(a, b)` of `𝕆 = CayleyDickson ℍ[ℝ]` in coordinates `(w
 `w = a₀ + i b₀` and `z_m = a_m - i b_m` (`octW`, `octZ`, `octOfC`). Then `ℓ = (0, 1)` is `(i, 0)`,
 left multiplication by `ℓ` is multiplication by `i` on `0 × ℂ³`, and the product is
 (`mul_eq_octOfC`)
-$$(w, z)(w', z') = \Bigl(w w' - \sum_m z_m \overline{z'_m},\;
-  w z' + \overline{w'} z + \bar z \times \bar z'\Bigr).$$
+$$`(w, z)(w', z') = \Bigl(w w' - \sum_m z_m \overline{z'_m},\;
+  w z' + \overline{w'} z + \bar z \times \bar z'\Bigr).`
 
-* **`SU(3)` acts by automorphisms fixing `ℓ`**: $(w, z) \mapsto (w, U z)$ preserves the Hermitian
+* *`SU(3)` acts by automorphisms fixing `ℓ`*: $`(w, z) \mapsto (w, U z)` preserves the Hermitian
   form (unitary) and the conjugated cross product, since
-  $\overline{U z} \times \overline{U z'} = \overline{\det U}\, U (\bar z \times \bar z')$ for
-  unitary `U` (`star_mulVec_cross_star_mulVec`), and $\det U = 1$ (`unitaryOctLinearEquiv_mem`).
-* **Every automorphism fixing `ℓ` is of this form**: it fixes `ℂ × 0` and preserves the
+  $`\overline{U z} \times \overline{U z'} = \overline{\det U}\, U (\bar z \times \bar z')` for
+  unitary `U` (`star_mulVec_cross_star_mulVec`), and $`\det U = 1` (`unitaryOctLinearEquiv_mem`).
+* *Every automorphism fixing `ℓ` is of this form*: it fixes `ℂ × 0` and preserves the
   `ℂ`-coordinate (it maps `x ℓ + ℓ x = (2 i w, 0)` to `g x ℓ + ℓ g x`), and commutes with left
   multiplication by `ℓ`, so it acts `ℂ`-linearly on `ℂ³` (`octZ_map_of_stab`); its matrix is
   unitary, by the `ℂ`-coordinate of a product, and has determinant `1`, by the cross product
@@ -49,7 +49,7 @@ beside `crossProduct`; they are proved here by comparing coordinates.
 
 ## References
 
-* M. Mimura, H. Toda, *Topology of Lie groups, I and II*, AMS 1991: the stabilizer of a unit
+* M. Mimura, H. Toda, _Topology of Lie groups, I and II_, AMS 1991: the stabilizer of a unit
   imaginary octonion in `G₂` is `SU(3)`; not read for this file. The coordinates and the proof were
   written for this file.
 -/
@@ -72,55 +72,55 @@ def octZ (x : DivisionOctonionReal) : Fin 3 → ℂ :=
 def octOfC (w : ℂ) (z : Fin 3 → ℂ) : DivisionOctonionReal :=
   ⟨⟨w.re, (z 0).re, (z 1).re, (z 2).re⟩, ⟨w.im, -(z 0).im, -(z 1).im, -(z 2).im⟩⟩
 
-/-- An octonion is the octonion with its coordinates $w \in \mathbb{C}$, $z \in \mathbb{C}^3$. -/
+/-- An octonion is the octonion with its coordinates $`w \in \mathbb{C}`, $`z \in \mathbb{C}^3`. -/
 @[simp] lemma octOfC_octW_octZ (x : DivisionOctonionReal) : octOfC (octW x) (octZ x) = x := by
   ext <;> simp [octOfC, octW, octZ]
 
-/-- The $\mathbb{C}$-coordinate of the octonion with coordinates $(w, z)$ is $w$. -/
+/-- The $`\mathbb{C}`-coordinate of the octonion with coordinates $`(w, z)` is $`w`. -/
 @[simp] lemma octW_octOfC (w : ℂ) (z : Fin 3 → ℂ) : octW (octOfC w z) = w := by
   apply Complex.ext <;> simp [octOfC, octW]
 
-/-- The $\mathbb{C}^3$-coordinate of the octonion with coordinates $(w, z)$ is $z$. -/
+/-- The $`\mathbb{C}^3`-coordinate of the octonion with coordinates $`(w, z)` is $`z`. -/
 @[simp] lemma octZ_octOfC (w : ℂ) (z : Fin 3 → ℂ) : octZ (octOfC w z) = z := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octOfC, octZ]
 
-/-- The octonion with coordinates $(w, z)$ determines $w$ and $z$. -/
+/-- The octonion with coordinates $`(w, z)` determines $`w` and $`z`. -/
 lemma octOfC_injective {w w' : ℂ} {z z' : Fin 3 → ℂ} (h : octOfC w z = octOfC w' z') :
     w = w' ∧ z = z' :=
   ⟨by simpa using congrArg octW h, by simpa using congrArg octZ h⟩
 
-/-- The coordinates $\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}$ are additive. -/
+/-- The coordinates $`\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}` are additive. -/
 lemma octOfC_add (w w' : ℂ) (z z' : Fin 3 → ℂ) :
     octOfC (w + w') (z + z') = octOfC w z + octOfC w' z' := by
   ext <;> simp [octOfC] <;> ring
 
-/-- The coordinates $\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}$ commute with real scalars. -/
+/-- The coordinates $`\mathbb{C} \times \mathbb{C}^3 \to \mathbb{O}` commute with real scalars. -/
 lemma octOfC_smul (r : ℝ) (w : ℂ) (z : Fin 3 → ℂ) :
     octOfC ((r : ℂ) * w) ((r : ℂ) • z) = r • octOfC w z := by
   ext <;> simp [octOfC]
 
-/-- The $\mathbb{C}$-coordinate is additive. -/
+/-- The $`\mathbb{C}`-coordinate is additive. -/
 lemma octW_add (x y : DivisionOctonionReal) : octW (x + y) = octW x + octW y := by
   apply Complex.ext <;> simp [octW]
 
-/-- The $\mathbb{C}$-coordinate commutes with real scalars. -/
+/-- The $`\mathbb{C}`-coordinate commutes with real scalars. -/
 lemma octW_smul (r : ℝ) (x : DivisionOctonionReal) : octW (r • x) = (r : ℂ) * octW x := by
   apply Complex.ext <;> simp [octW]
 
-/-- The $\mathbb{C}^3$-coordinate is additive. -/
+/-- The $`\mathbb{C}^3`-coordinate is additive. -/
 lemma octZ_add (x y : DivisionOctonionReal) : octZ (x + y) = octZ x + octZ y := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octZ] <;> ring
 
-/-- The $\mathbb{C}^3$-coordinate commutes with real scalars. -/
+/-- The $`\mathbb{C}^3`-coordinate commutes with real scalars. -/
 lemma octZ_smul (r : ℝ) (x : DivisionOctonionReal) : octZ (r • x) = (r : ℂ) • octZ x := by
   funext m
   fin_cases m <;> apply Complex.ext <;> simp [octZ]
 
 /-! ## Unitary matrices and the cross product -/
 
-/-- A unitary matrix preserves the Hermitian form $\sum_m z_m \overline{z'_m}$. -/
+/-- A unitary matrix preserves the Hermitian form $`\sum_m z_m \overline{z'_m}`. -/
 lemma sum_mulVec_mul_conj {n : Type*} [Fintype n] [DecidableEq n] {U : Matrix n n ℂ}
     (hU : star U * U = 1) (z z' : n → ℂ) :
     ∑ m, (U *ᵥ z) m * conj ((U *ᵥ z') m) = ∑ m, z m * conj (z' m) := by
@@ -130,19 +130,19 @@ lemma sum_mulVec_mul_conj {n : Type*} [Fintype n] [DecidableEq n] {U : Matrix n 
     vecMul_one]
 
 /-- The cross product of two images under a `3 × 3` matrix:
-$A x \times A y = \operatorname{adj}(A)^T (x \times y)$. Proof: compare the coordinates. -/
+$`A x \times A y = \operatorname{adj}(A)^T (x \times y)`. Proof: compare the coordinates. -/
 lemma mulVec_cross_mulVec {R : Type*} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R)
     (x y : Fin 3 → R) : (A *ᵥ x) ⨯₃ (A *ᵥ y) = (adjugate A)ᵀ *ᵥ (x ⨯₃ y) := by
   funext i
   fin_cases i <;>
     simp [_root_.cross_apply, mulVec, dotProduct, Fin.sum_univ_three, adjugate_fin_three] <;> ring
 
-/-- **A unitary matrix and the conjugated cross product**: for a unitary `U`,
-$\overline{U z} \times \overline{U z'} = \overline{\det U}\; U (\bar z \times \bar z')$.
+/-- *A unitary matrix and the conjugated cross product*: for a unitary `U`,
+$`\overline{U z} \times \overline{U z'} = \overline{\det U}\; U (\bar z \times \bar z')`.
 
-Proof: $\overline{U z} = A \bar z$ for $A = (U^*)^T$, so by `mulVec_cross_mulVec` the left side is
-$\operatorname{adj}(A)^T (\bar z \times \bar z')$; since $U^T$ is the inverse of $A$,
-$\operatorname{adj}(A) = \det A \cdot U^T$, and $\det A = \overline{\det U}$. -/
+Proof: $`\overline{U z} = A \bar z` for $`A = (U^*)^T`, so by `mulVec_cross_mulVec` the left side is
+$`\operatorname{adj}(A)^T (\bar z \times \bar z')`; since $`U^T` is the inverse of $`A`,
+$`\operatorname{adj}(A) = \det A \cdot U^T`, and $`\det A = \overline{\det U}`. -/
 lemma star_mulVec_cross_star_mulVec {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U ∈ unitaryGroup (Fin 3) ℂ)
     (z z' : Fin 3 → ℂ) :
     star (U *ᵥ z) ⨯₃ star (U *ᵥ z') = star U.det • (U *ᵥ (star z ⨯₃ star z')) := by
@@ -160,9 +160,9 @@ lemma star_mulVec_cross_star_mulVec {U : Matrix (Fin 3) (Fin 3) ℂ} (hU : U ∈
     rw [det_transpose, star_eq_conjTranspose, det_conjTranspose]
   rw [hA, hA, mulVec_cross_mulVec, hadj, transpose_smul, transpose_transpose, hdet, smul_mulVec]
 
-/-- **The product in coordinates**: for `x = (w, z)` and `y = (w', z')`,
-$$x y = \Bigl(w w' - \sum_m z_m \overline{z'_m},\;
-  w z' + \overline{w'} z + \bar z \times \bar z'\Bigr).$$
+/-- *The product in coordinates*: for `x = (w, z)` and `y = (w', z')`,
+$$`x y = \Bigl(w w' - \sum_m z_m \overline{z'_m},\;
+  w z' + \overline{w'} z + \bar z \times \bar z'\Bigr).`
 
 Proof: both sides are bilinear in the sixteen real coordinates; compare them one by one. -/
 lemma mul_eq_octOfC (x y : DivisionOctonionReal) :
@@ -172,7 +172,7 @@ lemma mul_eq_octOfC (x y : DivisionOctonionReal) :
 
 /-! ## `SU(3)` acting on the octonions -/
 
-/-- For a unitary `U`, the linear automorphism $(w, z) \mapsto (w, U z)$ of `𝕆`. -/
+/-- For a unitary `U`, the linear automorphism $`(w, z) \mapsto (w, U z)` of `𝕆`. -/
 noncomputable def unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) :
     DivisionOctonionReal ≃ₗ[ℝ] DivisionOctonionReal where
   toFun x := octOfC (octW x) ((U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x)
@@ -184,12 +184,12 @@ noncomputable def unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) :
   right_inv x := by
     simp [mulVec_mulVec, mem_unitaryGroup_iff.1 U.property]
 
-/-- $(w, z) \mapsto (w, U z)$ preserves the $\mathbb{C}$-coordinate. -/
+/-- $`(w, z) \mapsto (w, U z)` preserves the $`\mathbb{C}`-coordinate. -/
 @[simp] lemma octW_unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) (x : DivisionOctonionReal) :
     octW (unitaryOctLinearEquiv U x) = octW x :=
   octW_octOfC _ _
 
-/-- $(w, z) \mapsto (w, U z)$ acts on the $\mathbb{C}^3$-coordinate by $U$. -/
+/-- $`(w, z) \mapsto (w, U z)` acts on the $`\mathbb{C}^3`-coordinate by $`U`. -/
 @[simp] lemma octZ_unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) (x : DivisionOctonionReal) :
     octZ (unitaryOctLinearEquiv U x) = (U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x :=
   octZ_octOfC _ _
@@ -198,11 +198,11 @@ noncomputable def unitaryOctLinearEquiv (U : unitaryGroup (Fin 3) ℂ) :
 lemma SU3.mem_unitaryGroup (U : SU 3) : (U : Matrix (Fin 3) (Fin 3) ℂ) ∈ unitaryGroup (Fin 3) ℂ :=
   (mem_specialUnitaryGroup_iff.1 U.property).1
 
-/-- **A matrix of `SU(3)` is an automorphism of the octonions.**
+/-- *A matrix of `SU(3)` is an automorphism of the octonions.*
 
 Proof: by `mul_eq_octOfC`, the `ℂ`-coordinate of a product involves `z` only through the Hermitian
 form, which `U` preserves (`sum_mulVec_mul_conj`); the `ℂ³`-coordinate is `ℂ`-linear in `z, z'`
-except for $\bar z \times \bar z'$, which `U` preserves since $\det U = 1$
+except for $`\bar z \times \bar z'`, which `U` preserves since $`\det U = 1`
 (`star_mulVec_cross_star_mulVec`). -/
 lemma unitaryOctLinearEquiv_mem (U : SU 3) :
     unitaryOctLinearEquiv ⟨U, SU3.mem_unitaryGroup U⟩ ∈
@@ -226,13 +226,13 @@ noncomputable def SU3.toG2 (U : SU 3) : G2 :=
   (⟨unitaryOctLinearEquiv ⟨U, SU3.mem_unitaryGroup U⟩, unitaryOctLinearEquiv_mem U⟩ :
     automorphismGroup ℝ DivisionOctonionReal)
 
-/-- A matrix $U$ of $\mathrm{SU}(3)$ acts on $\mathbb{O} = \mathbb{C} \times \mathbb{C}^3$ by $(w,
-z) \mapsto (w, U z)$. -/
+/-- A matrix $`U` of $`\mathrm{SU}(3)` acts on $`\mathbb{O} = \mathbb{C} \times \mathbb{C}^3` by $`(w,
+z) \mapsto (w, U z)`. -/
 lemma SU3.toG2_apply (U : SU 3) (x : DivisionOctonionReal) :
     (SU3.toG2 U).toLinearEquiv x = octOfC (octW x) ((U : Matrix (Fin 3) (Fin 3) ℂ) *ᵥ octZ x) :=
   rfl
 
-/-- The image of $\mathrm{SU}(3)$ in $G_2$ fixes the base point of $S^6$. -/
+/-- The image of $`\mathrm{SU}(3)` in $`G_2` fixes the base point of $`S^6`. -/
 lemma SU3.toG2_mem_stabilizer (U : SU 3) :
     SU3.toG2 U ∈ MulAction.stabilizer G2 imOctonionSphereBase := by
   refine Subtype.ext (Subtype.ext ?_)
@@ -311,9 +311,9 @@ lemma octW_map_of_stab (x : DivisionOctonionReal) : octW (g x) = octW x := by
   have h2 : (2 * Complex.I) ≠ 0 := by simp
   exact mul_left_cancel₀ h2 this
 
-/-- **An automorphism fixing `ℓ` is `ℂ`-linear on `ℂ³`**, with matrix `stabMatrix g`.
+/-- *An automorphism fixing `ℓ` is `ℂ`-linear on `ℂ³`*, with matrix `stabMatrix g`.
 
-Proof: write `x` as in `octOfC_eq_sum`; `g` fixes `1` and `ℓ`, and $g(\ell e_j) = \ell\, g(e_j)$
+Proof: write `x` as in `octOfC_eq_sum`; `g` fixes `1` and `ℓ`, and $`g(\ell e_j) = \ell\, g(e_j)`
 has `ℂ³`-coordinate `i` times that of `g eⱼ`. -/
 lemma octZ_map_of_stab (x : DivisionOctonionReal) : octZ (g x) = stabMatrix g *ᵥ octZ x := by
   have hℓz : ∀ y : DivisionOctonionReal,
@@ -333,16 +333,16 @@ lemma octZ_map_of_stab (x : DivisionOctonionReal) : octZ (g x) = stabMatrix g *�
     rw [← octOfC_I_zero, octZ_octOfC]
   simp [mulVec, dotProduct, Fin.sum_univ_three, stabMatrix, h1, hℓ0, mul_comm]
 
-/-- An automorphism fixing $\ell$ maps $(0, z)$ to $(0, M z)$, where $M$ is its matrix on
-$\mathbb{C}^3$. -/
+/-- An automorphism fixing $`\ell` maps $`(0, z)` to $`(0, M z)`, where $`M` is its matrix on
+$`\mathbb{C}^3`. -/
 lemma map_octOfC_zero_left (z : Fin 3 → ℂ) : g (octOfC 0 z) = octOfC 0 (stabMatrix g *ᵥ z) := by
   rw [← octOfC_octW_octZ (g _), octW_map_of_stab hg hℓ, octZ_map_of_stab hg hℓ, octW_octOfC,
     octZ_octOfC]
 
-/-- **The matrix of an automorphism fixing `ℓ` is unitary.**
+/-- *The matrix of an automorphism fixing `ℓ` is unitary.*
 
-Proof: the `ℂ`-coordinate of `(0, z)(0, z')` is $-\sum_m z_m \overline{z'_m}$ (`mul_eq_octOfC`), and
-`g` preserves products and `ℂ`-coordinates; take `z, z'` basis vectors. -/
+Proof: the `ℂ`-coordinate of `(0, z)(0, z')` is $`-\sum_m z_m \overline{z'_m}` (`mul_eq_octOfC`),
+and `g` preserves products and `ℂ`-coordinates; take `z, z'` basis vectors. -/
 lemma star_stabMatrix_mul : star (stabMatrix g) * stabMatrix g = 1 := by
   have key : ∀ z z' : Fin 3 → ℂ, ∑ m, (stabMatrix g *ᵥ z) m * conj ((stabMatrix g *ᵥ z') m) =
       ∑ m, z m * conj (z' m) := by
@@ -358,11 +358,11 @@ lemma star_stabMatrix_mul : star (stabMatrix g) * stabMatrix g = 1 := by
   fin_cases i <;> fin_cases j <;>
     simpa [Fin.sum_univ_three, Pi.single_apply, mul_comm] using h
 
-/-- **The matrix of an automorphism fixing `ℓ` has determinant `1`.**
+/-- *The matrix of an automorphism fixing `ℓ` has determinant `1`.*
 
-Proof: `g` maps $(0, e_0)(0, e_1) = (0, \bar e_0 \times \bar e_1) = (0, e_2)$ to
-$(0, \overline{M e_0} \times \overline{M e_1}) = (0, \overline{\det M}\, M e_2)$
-(`star_mulVec_cross_star_mulVec`), and also to $(0, M e_2)$; and $M e_2 \ne 0$. -/
+Proof: `g` maps $`(0, e_0)(0, e_1) = (0, \bar e_0 \times \bar e_1) = (0, e_2)` to
+$`(0, \overline{M e_0} \times \overline{M e_1}) = (0, \overline{\det M}\, M e_2)`
+(`star_mulVec_cross_star_mulVec`), and also to $`(0, M e_2)`; and $`M e_2 \ne 0`. -/
 lemma det_stabMatrix : (stabMatrix g).det = 1 := by
   have hM := star_stabMatrix_mul hg hℓ
   have hU : stabMatrix g ∈ unitaryGroup (Fin 3) ℂ := mem_unitaryGroup_iff'.2 hM
@@ -399,10 +399,10 @@ noncomputable def G2Stab.toSU3 (g : G2Stab) : SU 3 :=
     ⟨mem_unitaryGroup_iff'.2 (star_stabMatrix_mul (g : G2).toLinearEquiv_mem g.map_ell),
       det_stabMatrix (g : G2).toLinearEquiv_mem g.map_ell⟩⟩
 
-/-- **The stabilizer of a point of `S⁶` in `G₂` is `SU(3)`**, as groups: `SU3.toG2Stab` and
+/-- *The stabilizer of a point of `S⁶` in `G₂` is `SU(3)`*, as groups: `SU3.toG2Stab` and
 `G2Stab.toSU3` are inverse to each other.
 
-Proof: the matrix of $(w, z) \mapsto (w, U z)$ is `U`; and an automorphism fixing `ℓ` preserves the
+Proof: the matrix of $`(w, z) \mapsto (w, U z)` is `U`; and an automorphism fixing `ℓ` preserves the
 `ℂ`-coordinate and acts on the `ℂ³`-coordinate by its matrix (`octW_map_of_stab`,
 `octZ_map_of_stab`). -/
 noncomputable def SU3.mulEquivG2Stab : SU 3 ≃* G2Stab where
@@ -444,7 +444,7 @@ lemma continuous_octZ : Continuous octZ := by
   · exact hc (Quaternion.continuous_imJ.comp hfst) (Quaternion.continuous_imJ.comp hsnd).neg
   · exact hc (Quaternion.continuous_imK.comp hfst) (Quaternion.continuous_imK.comp hsnd).neg
 
-/-- **The stabilizer of a point of `S⁶` in `G₂` is `SU(3)`**, as topological groups.
+/-- *The stabilizer of a point of `S⁶` in `G₂` is `SU(3)`*, as topological groups.
 
 Proof: `SU3.mulEquivG2Stab`; both maps are continuous, since `G₂` and `SU(3)` carry the topologies
 of their linear maps and matrices, and the entries of each are continuous in the other. -/
@@ -467,8 +467,8 @@ group (`SU3.continuousMulEquivG2Stab`). -/
 noncomputable def g2StabContinuousMulEquivSU3 : G2Stab ≃ₜ* SU 3 :=
   SU3.continuousMulEquivG2Stab.symm
 
-/-- **The fibre sequence `SU(3) → G₂ → S⁶`**: `SU(3)` embedded in `G₂` as
-$(w, z) \mapsto (w, U z)$, followed by the orbit map of `ℓ = (0, 1)`.
+/-- *The fibre sequence `SU(3) → G₂ → S⁶`*: `SU(3)` embedded in `G₂` as
+$`(w, z) \mapsto (w, U z)`, followed by the orbit map of `ℓ = (0, 1)`.
 
 Proof: `TauCeti.isFiberSequence_orbitMap` with the embedding `SU(3) ≅ Stab ⊆ G₂`
 (`SU3.continuousMulEquivG2Stab`), whose image is the stabilizer; transitivity and the local section

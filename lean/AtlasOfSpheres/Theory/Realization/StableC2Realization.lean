@@ -131,7 +131,7 @@ lemma c2Val_mk (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)]
       ((EqSpace.loopsIter true b) (rep true d q)).fixPt) : c2Val hp hn ⟦γ⟧ = ⟦c2ValLoop hp hn γ⟧ :=
   HomotopyGroup.congrEquiv_mk _ _
 
-/-- **The suspension by `S¹` in the last simplicial coordinate is the trivial suspension.** -/
+/-- *The suspension by `S¹` in the last simplicial coordinate is the trivial suspension.* -/
 theorem c2Val_circle (hp : d = p - q) (hn : n + 1 = a - b) (hq : q ≤ p) (hb : b ≤ a)
     [NeZero (a - b)] [NeZero (a + 1 - b)] (hp' : d + 1 = p + 1 - q) (hn' : n + 2 = a + 1 - b)
     (x : HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter true b) (rep true d q)).Fix
@@ -242,7 +242,7 @@ lemma c2ValLoop_gmFamilyLoop (hp : d = p - q) (hn : n + 1 = a - b) (hp' : d = p 
     subst hp
     rfl
 
-/-- **The suspension by `S^σ` in the last loop coordinate is the sign suspension.** -/
+/-- *The suspension by `S^σ` in the last loop coordinate is the sign suspension.* -/
 theorem c2Val_sign (hp : d = p - q) (hn : n + 1 = a - b)
     [NeZero (a - b)] [NeZero (a + 1 - (b + 1))] (hp' : d = p + 1 - (q + 1))
     (hn' : n + 1 = a + 1 - (b + 1))
@@ -273,7 +273,7 @@ section Terms
 variable {S : Scheme.{0}} {R : Realization S Unit} {l : R.GmLoop true} (G : GmSphere l true)
   {U : SmFtSite S} (x : R.T.obj U) (hx : R.actOn U () x = x)
 
-/-- **The `ℙ¹`-suspension goes to the `ρ`-suspension.** -/
+/-- *The `ℙ¹`-suspension goes to the `ρ`-suspension.* -/
 theorem c2Val_suspension {p q a b d n : ℕ} (hp : d = p - q) (hn : n + 1 = a - b) (hq : q ≤ p)
     (hb : b ≤ a) [NeZero (a - b)] [NeZero (a + 2 - (b + 1))] (hp' : d + 1 = p + 2 - (q + 1))
     (hn' : n + 2 = a + 2 - (b + 1))
@@ -380,7 +380,7 @@ lemma c2StableLeg_step (s w : ℤ) (n : ℕ) (y) : c2StableLeg s w (n + 1)
     (stablePiDegree s w) (stablePiWeight s w) _ (c2StableStart_eq s w) (c2StableStart_two_le s w)
       (colimit.cocone _) n y
 
-/-- **Stable `C₂`-equivariant realization** `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}`, the atlas map
+/-- *Stable `C₂`-equivariant realization* `π_{s,w}(𝟙)(ℝ) ⟶ π^{C₂}_{s,w}`, the atlas map
 `c2_stable_realization`. -/
 def c2StableRealization (s w : ℤ) :
     (baseSections (.of ℝ) AddCommGrpCat.{0}).obj (motivicStablePi (Spec (.of ℝ)) s w) →+

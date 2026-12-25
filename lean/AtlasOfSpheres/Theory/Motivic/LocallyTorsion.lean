@@ -10,7 +10,7 @@ import Mathlib.GroupTheory.OrderOfElement
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-A presheaf `P` of groups on a site is **locally torsion** (`IsLocallyTorsion J P`) when every section
+A presheaf `P` of groups on a site is *locally torsion* (`IsLocallyTorsion J P`) when every section
 is locally of finite order: for each section `x` over `U` the maps `f : V ⟶ U` along which `x`
 becomes of finite order form a covering sieve (`torsionSieve`). Nothing here needs the groups to be
 commutative, and no localization of groups is used.
@@ -57,7 +57,7 @@ def torsionSieve (P : Cᵒᵖ ⥤ AddGrpCat.{w}) {U : C} (x : P.obj (op U)) : Si
     simpa only [op_comp, Functor.map_comp, AddGrpCat.hom_comp, AddMonoidHom.coe_comp,
       Function.comp_apply] using (P.map g.op).hom.isOfFinAddOrder hf
 
-/-- **A presheaf of groups is locally torsion** for the topology `J`: every section is locally of
+/-- *A presheaf of groups is locally torsion* for the topology `J`: every section is locally of
 finite order, that is, `torsionSieve P x` covers for every section `x`. For a sheaf of groups this
 is the atlas's present reading of "rationally 0" (decision 36); see the module docstring. -/
 def IsLocallyTorsion (P : Cᵒᵖ ⥤ AddGrpCat.{w}) : Prop :=
@@ -70,7 +70,7 @@ theorem isLocallyTorsion_of_isOfFinAddOrder (P : Cᵒᵖ ⥤ AddGrpCat.{w})
   intro U x
   refine J.superset_covering (fun V f _ ↦ h V (P.map f.op x)) (J.top_mem U)
 
-/-- **The sheaf of a presheaf of abelian groups is zero exactly when every section is locally zero**,
+/-- *The sheaf of a presheaf of abelian groups is zero exactly when every section is locally zero*,
 for a topology on which the morphisms inverted by sheafification are the locally bijective ones. -/
 theorem isZero_presheafToSheaf_iff [HasWeakSheafify J AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] (P : Cᵒᵖ ⥤ AddCommGrpCat.{w}) :
@@ -120,7 +120,7 @@ instance smNisnevich_wEqualsLocallyBijective (S : AlgebraicGeometry.Scheme.{u}) 
 
 variable {k : Type u} [CommRing k]
 
-/-- **A sheaf of groups on smooth `k`-schemes is locally torsion**: every section is locally of
+/-- *A sheaf of groups on smooth `k`-schemes is locally torsion*: every section is locally of
 finite order (`IsLocallyTorsion`). This is the atlas's present reading of "rationally 0" on a sheaf
 of groups (decision 36): a real rationalization of sheaves of nilpotent groups is planned, with this
 property as a lemma about it. On sheaves of abelian groups it is `F ⊗ ℚ = 0`
@@ -158,7 +158,7 @@ theorem tensorPresheaf_map_tmul (F : AbSheaf k) (A : Type) [AddCommGroup A] {U V
     (tensorPresheaf F A).map f (a ⊗ₜ q) = F.obj.map f a ⊗ₜ q :=
   rfl
 
-/-- **`F ⊗ ℚ = 0` exactly when `F` is locally torsion**, for a sheaf `F` of abelian groups on smooth
+/-- *`F ⊗ ℚ = 0` exactly when `F` is locally torsion*, for a sheaf `F` of abelian groups on smooth
 `k`-schemes: the present reading of "rationally 0" on sheaves of groups (`GrpSheaf.IsLocallyTorsion`)
 agrees on abelian sheaves with the one the atlas uses there. -/
 theorem isZero_tensor_rat_iff (F : AbSheaf k) :

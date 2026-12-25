@@ -1,6 +1,9 @@
 import Lean
 import AtlasOfSpheres.AxiomWalk
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The argument of a proved statement, read from the environment
 
@@ -12,7 +15,7 @@ lake env lean --run ArgumentExport.lean [--out FILE] [--import MODULE] [--roots 
 ```
 
 For each `NAME` (a declaration, usually a proved theorem of the atlas) it follows the constants of
-the statement and of the proof term through *our* declarations (those of the modules
+the statement and of the proof term through _our_ declarations (those of the modules
 `AtlasOfSpheres.*`) and stops at every other library. It writes one JSON object:
 
 * `declarations`: for each of our declarations on the way its name, kind, docstring, the
@@ -408,17 +411,27 @@ def root (n : Name) : M Json := do
     ("name", n.toString), ("declaration", o.toString),
     ("axioms", Json.arr <| axioms.map (Json.str ·.toString))]
 
+/-- The module docstrings of a module as Markdown, each with its line. Verso keeps them as snippets with
+their sections, not as strings; Markdown ones, of a module without `doc.verso`, are strings. -/
+def moduleDocs (env : Environment) (m : Name) : CoreM (Array (String × Nat)) := do
+  let md := ((getModuleDoc? env m).getD #[]).map fun d ↦ (d.doc, d.declarationRange.pos.line)
+  let verso ← ((getVersoModuleDoc? env m).getD #[]).mapM fun s ↦ do
+    let text ← s.text.mapM fun b ↦ Doc.MarkdownM.run' (Doc.ToMarkdown.toMarkdown b)
+    let parts ← s.sections.mapM fun (level, _, part) ↦ Doc.MarkdownM.run' (Doc.partMarkdown level part)
+    return ("\n\n".intercalate (text ++ parts).toList, s.declarationRange.pos.line)
+  return (md ++ verso).qsort (·.2 < ·.2)
+
 /-- The whole export for a list of roots. -/
 def export_ (roots : Array Name) : M Json := do
   indexOurModules
   let env ← getEnv
   let rs ← roots.mapM root
   let s ← get
-  let modules := s.modules.toArray.qsort (·.toString < ·.toString) |>.map fun m ↦
-    (m.toString, Json.mkObj [
+  let modules ← s.modules.toArray.qsort (·.toString < ·.toString) |>.mapM fun m ↦ do
+    return (m.toString, Json.mkObj [
       ("file", fileOf m),
-      ("docs", Json.arr <| ((getModuleDoc? env m).getD #[]).map fun d ↦
-        Json.mkObj [("doc", d.doc), ("line", d.declarationRange.pos.line)])])
+      ("docs", Json.arr <| (← moduleDocs env m).map fun (doc, line) ↦
+        Json.mkObj [("doc", doc), ("line", line)])])
   return Json.mkObj [
     ("schema", 1),
     ("lean", Lean.versionString),

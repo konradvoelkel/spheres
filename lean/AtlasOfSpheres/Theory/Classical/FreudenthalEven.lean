@@ -123,7 +123,7 @@ theorem zeroEval_singularSlant {S Y : TopCat.{0}} {p n : ℕ} (h : p + 0 = n) (a
         Category.id_comp]
     exact ConcreteCategory.congr_hom h a
 
-/-- **The square of a class of degree `n` on `ΩSⁿ⁺¹`**, for `n` even, takes a value `2 c` with
+/-- *The square of a class of degree `n` on `ΩSⁿ⁺¹`*, for `n` even, takes a value `2 c` with
 `c ≠ 0`. -/
 theorem exists_square [Nontrivial k] (hm : Even (m + 2)) :
     ∃ (x : Co k (ML m) (0 + (m + 1 + 1))) (w : Hom' k (0 + 0 + (m + 1 + 1) + (m + 1 + 1)) (ML m))
@@ -195,7 +195,7 @@ theorem exists_generator {e : ℕ} (he : m + 2 = e) : ∃ t : Hom' k (e + (m + 1
       (mooreSuspension' (m + 2)))) r _)).trans ?_⟩
   exact (congrArg A (B.map_smul r z₀)).trans (map_smul A.hom r (B z₀))
 
-/-- **A map `S²ⁿ → ΩSⁿ⁺¹` is zero on homology**, for `n` even; here for a map from any space
+/-- *A map `S²ⁿ → ΩSⁿ⁺¹` is zero on homology*, for `n` even; here for a map from any space
 without cohomology in degree `n`. -/
 theorem homologyMap_eq_zero [IsDomain k] (h2 : (2 : k) ≠ 0) (hm : Even (m + 2)) {S : TopCat.{0}}
     (hS : Limits.IsZero (Co k S (0 + (m + 1 + 1)))) (g : S ⟶ ML m) :
@@ -248,7 +248,7 @@ theorem homologyMap_loopSphere_eq_zero (hm : Even (m + 2)) {N : ℕ} (hN : 2 * (
   rw [Category.assoc]
   exact h'.trans (by simp)
 
-/-- **Freudenthal's theorem one step past the edge**: `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` is onto for `n`
+/-- *Freudenthal's theorem one step past the edge*: `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` is onto for `n`
 even. -/
 theorem surjective_sphereSuspensionHom_of_even (hm : Even (m + 2)) :
     Function.Surjective (sphereSuspensionHom (m + 2) (2 * m + 3)) := fun b ↦ by

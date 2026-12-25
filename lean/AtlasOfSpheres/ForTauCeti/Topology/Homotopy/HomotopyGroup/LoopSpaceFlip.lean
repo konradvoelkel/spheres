@@ -21,7 +21,7 @@ number of elements, the identity otherwise (`HomotopyGroup.map_flipOn`).
 * `GenLoop.flipCube`: the flip of the coordinates in `S`, a self-map of the cube.
 * `GenLoop.flipOn`: precomposition with it, a based self-map of `Ω^N X`.
 * `HomotopyGroup.map_flipOn_singleton`: the flip of one coordinate induces the inverse.
-* `HomotopyGroup.map_flipOn`: **the flip of the coordinates in `S` induces `a ↦ a ^ (-1)^{|S|}`.**
+* `HomotopyGroup.map_flipOn`: *the flip of the coordinates in `S` induces `a ↦ a ^ (-1)^{|S|}`.*
 
 ## Generality
 
@@ -85,7 +85,7 @@ lemma flipCube_insert {i : N} {S : Finset N} (hi : i ∉ S) :
       simp [hi]
     · simp [hj]
 
-/-- **Precomposition with the flip of the coordinates in `S`**, a self-map of the loop space
+/-- *Precomposition with the flip of the coordinates in `S`*, a self-map of the loop space
 `Ω^N X`. -/
 def flipOn (S : Finset N) : C(Ω^ N X x, Ω^ N X x) :=
   ⟨fun γ ↦ ⟨γ.1.comp (flipCube S), fun _ ht ↦ γ.2 _ (flipCube_mem_boundary S ht)⟩,
@@ -130,7 +130,7 @@ namespace HomotopyGroup
 
 variable [DecidableEq M] [Nonempty M]
 
-/-- **Flipping one coordinate of the loops induces the inverse** on the homotopy groups of the loop
+/-- *Flipping one coordinate of the loops induces the inverse* on the homotopy groups of the loop
 space `Ω^N X`: under the shift `π_M(Ω^N X) ≅ π_{M ⊕ N}(X)` it is the inverse taken in that
 coordinate. -/
 theorem map_flipOn_singleton (i : N) (a : HomotopyGroup M (Ω^ N X x) GenLoop.const) :
@@ -148,7 +148,7 @@ theorem map_flipOn_singleton (i : N) (a : HomotopyGroup M (Ω^ N X x) GenLoop.co
   · rw [hn]
   · rfl
 
-/-- **Flipping the coordinates in `S` induces the power `(-1)^{|S|}`** on the homotopy groups of the
+/-- *Flipping the coordinates in `S` induces the power `(-1)^{|S|}`* on the homotopy groups of the
 loop space `Ω^N X`: the inverse for an odd number of coordinates, the identity for an even
 number. Proof: by induction on `S`, one coordinate at a time (`map_flipOn_singleton`). -/
 theorem map_flipOn (S : Finset N) (a : HomotopyGroup M (Ω^ N X x) GenLoop.const) :

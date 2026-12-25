@@ -28,7 +28,7 @@ The orbit category of `C₂`, as in `C2Fibrant.lean`; `E` any pointed `C₂`-spa
 
 ## References
 
-* L. G. Lewis, J. P. May and M. Steinberger, *Equivariant Stable Homotopy Theory*, LNM 1213,
+* L. G. Lewis, J. P. May and M. Steinberger, _Equivariant Stable Homotopy Theory_, LNM 1213,
   Springer, 1986.
 -/
 
@@ -78,7 +78,7 @@ lemma ev_toFreeShift (Z : C2Space) (V : C2Orbitᵒᵖ) (n : SimplexCategoryᵒ�
     (forget.obj Z))
   exact congrFun (congrArg (fun t ↦ ((t.app V).app n : _ → _)) h) (r, z)
 
-/-- **The counit** `(C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`: `(r₊, φ) ↦ φ(r)`. -/
+/-- *The counit* `(C₂/e)₊ ∧ Z^{y(C₂/e)} ⟶ Z`: `(r₊, φ) ↦ φ(r)`. -/
 def freeShiftCounit (Z : C2Space) : freeOrbitPlus ⊗ freeShift Z ⟶ Z where
   app V := PointedSSet.smashLift (freeEvalApp Z V) (fun _ _ ↦ rfl) (fun n x ↦ by
     cases x with
@@ -186,7 +186,7 @@ def PtHomotopy.freeShift {A W : C2Space} {h h' : A ⟶ W}
   ι₀ := by rw [whiskerRight_freeShiftHom, P.ι₀, freeShiftHom_leftUnitor]
   ι₁ := by rw [whiskerRight_freeShiftHom, P.ι₁, freeShiftHom_leftUnitor]
 
-/-- **A pointed homotopy induces one of the maps of `Ω^σ`.** -/
+/-- *A pointed homotopy induces one of the maps of `Ω^σ`.* -/
 def PtHomotopy.sigmaLoops {A W : C2Space} {h h' : A ⟶ W}
     (P : SPshFrame.PtHomotopy C2Orbit h h') :
     SPshFrame.PtHomotopy C2Orbit (sigmaLoopsMap h) (sigmaLoopsMap h') :=

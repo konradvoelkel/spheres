@@ -31,7 +31,7 @@ namespace AtlasOfSpheres
 
 /-! ### Idempotent polynomials -/
 
-/-- **An idempotent polynomial over a reduced ring is constant**: modulo every prime ideal it is `0`
+/-- *An idempotent polynomial over a reduced ring is constant*: modulo every prime ideal it is `0`
 or `1`, so its other coefficients lie in every prime ideal, and are nilpotent. -/
 theorem mvPolynomial_eq_C_of_isIdempotentElem {n A : Type*} [CommRing A] [IsReduced A]
     {f : MvPolynomial n A} (hf : IsIdempotentElem f) :
@@ -109,7 +109,7 @@ lemma eq_zero_of_isIdempotentElem_spec [IsReduced A] (n : Type u) (e : Γ(𝔸(n
     rfl
   rw [h₅, h₄, map_zero]
 
-/-- **An idempotent function on `𝔸ⁿ × X` with value `0` on the zero section is `0`**, for a reduced
+/-- *An idempotent function on `𝔸ⁿ × X` with value `0` on the zero section is `0`*, for a reduced
 scheme `X`. -/
 theorem eq_zero_of_isIdempotentElem [IsReduced X] (n : Type u) (e : Γ(𝔸(n; X), ⊤))
     (he : IsIdempotentElem e)
@@ -139,7 +139,7 @@ theorem eq_zero_of_isIdempotentElem [IsReduced X] (n : Type u) (e : Γ(𝔸(n; X
   change (𝒱.f i).appTop e = (𝒱.f i).appTop 0
   rw [← hq, appTop_comp_apply, e₁, map_zero, map_zero]
 
-/-- **An idempotent function on `𝔸ⁿ × X` is pulled back from `X`**, for a reduced scheme `X`: it
+/-- *An idempotent function on `𝔸ⁿ × X` is pulled back from `X`*, for a reduced scheme `X`: it
 is `π^* z^* e`, with `z` the zero section. -/
 theorem eq_pull_zero_of_isIdempotentElem [IsReduced X] (n : Type u) (e : Γ(𝔸(n; X), ⊤))
     (he : IsIdempotentElem e) :
@@ -163,7 +163,7 @@ theorem eq_pull_zero_of_isIdempotentElem [IsReduced X] (n : Type u) (e : Γ(𝔸
 
 /-! ### Clopen parts and units of the affine line -/
 
-/-- **A clopen part of `𝔸ⁿ × X` is pulled back from `X`**, for a reduced scheme `X`: it is the
+/-- *A clopen part of `𝔸ⁿ × X` is pulled back from `X`*, for a reduced scheme `X`: it is the
 preimage of its intersection with the zero section. The function that is `1` on `Z` and `0` off it
 is idempotent, so it is pulled back from `X`. -/
 theorem preimage_zero_clopen [IsReduced X] (n : Type u) {Z : Set 𝔸(n; X)} (hZ : IsClopen Z) :
@@ -201,7 +201,7 @@ theorem preimage_zero_clopen [IsReduced X] (n : Type u) {Z : Set 𝔸(n; X)} (hZ
     rw [hg'] at this
     exact (hloc' x).2 this hx
 
-/-- **An invertible function on `𝔸ⁿ × X` is pulled back from `X`**, for a reduced scheme `X`. -/
+/-- *An invertible function on `𝔸ⁿ × X` is pulled back from `X`*, for a reduced scheme `X`. -/
 theorem unitsMap_pull_zero [IsReduced X] (n : Type u) (v : Γ(𝔸(n; X), ⊤)ˣ) :
     unitsMap ((𝔸(n; X) ↘ X) ≫ AffineSpace.homOfVector (𝟙 X) (0 : n → Γ(X, ⊤))) v = v := by
   set z := AffineSpace.homOfVector (𝟙 X) (0 : n → Γ(X, ⊤))
@@ -217,7 +217,7 @@ variable {k : Type u} [Field k] {q : ℕ}
 
 local notation "𝒮" => Spec (CommRingCat.of k)
 
-/-- **`Q_q` is `𝔸¹`-invariant**: the projection `V × 𝔸¹ ⟶ V` gives a bijection of sections. Pulling
+/-- *`Q_q` is `𝔸¹`-invariant*: the projection `V × 𝔸¹ ⟶ V` gives a bijection of sections. Pulling
 back along the zero section is the inverse: a section over `V × 𝔸¹` is the pull-back of its
 restriction to the zero section, as its live part and its units are. -/
 theorem isIso_gmSmashModel_map_affineLineπ (U : SmFtSite 𝒮) :

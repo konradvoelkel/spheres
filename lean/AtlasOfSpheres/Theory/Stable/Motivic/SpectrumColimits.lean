@@ -61,7 +61,7 @@ def suspPt : IsInitial ((suspP1 S).obj (point S)) :=
   (isZero_point S).isInitial.isInitialObj (suspP1 S) _
 
 variable (S) in
-/-- **The free spectrum `F_n X`** on a pointed space `X` in level `n`, as a functor: the point below
+/-- *The free spectrum `F_n X`* on a pointed space `X` in level `n`, as a functor: the point below
 level `n` and the suspension spectrum of `X` from there on, the desuspension
 `Σ^{-2n,-n} Σ^∞ X`. -/
 abbrev freeFunctor (n : ℕ) : MotSpaceFtOn S ⥤ MotSpectrumOn S :=

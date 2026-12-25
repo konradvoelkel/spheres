@@ -118,7 +118,7 @@ variable [ContinuousConstSMul C₂ Z] [ContinuousConstSMul C₂ X']
   {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X} {sX : C(X × Z, X')}
   (hX : IsSmash C₂ x₀ z₀ x₀' sX)
 
-/-- **The adjoint** `X → Map_*(Z, X')` of a smash map, `x ↦ (z ↦ sX (x, z))`. -/
+/-- *The adjoint* `X → Map_*(Z, X')` of a smash map, `x ↦ (z ↦ sX (x, z))`. -/
 def conjAdjoint : C(X, ConjMaps hz₀ hx₀') := conjFamily hz₀ hx₀' sX hX.apply_right
 
 omit [ContinuousConstSMul C₂ Z] [ContinuousConstSMul C₂ X'] in
@@ -206,7 +206,7 @@ omit [CompactSpace Z] [LocallyCompactSpace Z] [T2Space W] in
 theorem signConjBack_apply (F : BasedEquivariantMaps C₂ W w₀ X' x₀') (y : RepSphere 0 b) (z : Z) :
     ((signConjBack hz₀ hx₀' hY F).1 y).map z = F.1 (sY (y, z)) := rfl
 
-/-- **The based `C₂`-maps `S^{bσ} → Map_*(Z, X')` are the based `C₂`-maps `S^{bσ} ∧ Z → X'`.** -/
+/-- *The based `C₂`-maps `S^{bσ} → Map_*(Z, X')` are the based `C₂`-maps `S^{bσ} ∧ Z → X'`.* -/
 def signConjHomeomorph :
     SignMaps (ConjMaps hz₀ hx₀') (ConjMaps.const hz₀ hx₀') b ≃ₜ
       BasedEquivariantMaps C₂ W w₀ X' x₀' where
@@ -235,7 +235,7 @@ theorem signConjHomeomorph_apply (g : SignMaps (ConjMaps hz₀ hx₀') (ConjMaps
     (signConjHomeomorph hz₀ hx₀' hY g).1 (sY (y, z)) = (g.1 y).map z :=
   signConjUncurried_apply hz₀ hx₀' hY g y z
 
-/-- **The map induced by the adjoint is `f ↦ f ∧ id_Z`.** -/
+/-- *The map induced by the adjoint is `f ↦ f ∧ id_Z`.* -/
 theorem signConjHomeomorph_signMapsMap [T2Space Z] (f : SignMaps X x₀ b) :
     signConjHomeomorph hz₀ hx₀' hY
         (signMapsMap (isBasedEquivariant_conjAdjoint hz₀ hx₀' hX) b f) = smashRight hX hY f :=
@@ -258,7 +258,7 @@ omit [MulAction C₂ X'] in
 theorem loopEval_boundary (s : Fin 1 → I) (hs : s ∈ Cube.boundary (Fin 1))
     (ω : Ω^ (Fin 1) X' x₀') : loopEval (s, ω) = x₀' := ω.2 s hs
 
-/-- **Based maps out of `S^σ` are loops**, along the cube map of `S^σ`. -/
+/-- *Based maps out of `S^σ` are loops*, along the cube map of `S^σ`. -/
 def signLoopHomeomorph :
     ConjMaps (pt_mem_fixedPoints (m := 0) (n := 1)) hx₀' ≃ₜ Ω^ (Fin 1) X' x₀' where
   toFun f := ⟨f.map.comp (repCube 1), fun s hs ↦ by
@@ -300,7 +300,7 @@ def genLoopEval (b : ℕ) : C((Fin b → I) × Ω^ (Fin b) X x₀, X) :=
 lemma genLoopEval_boundary (s : Fin b → I) (hs : s ∈ Cube.boundary (Fin b))
     (γ : Ω^ (Fin b) X x₀) : genLoopEval b (s, γ) = x₀ := γ.2 s hs
 
-/-- **The evaluation of generalized loops on the sphere `S^{bσ}`**: a generalized loop
+/-- *The evaluation of generalized loops on the sphere `S^{bσ}`*: a generalized loop
 `γ : I^b/∂ → X` is a based map on the sphere along the cube map `I^b → S^{bσ}`. -/
 def sphereEval (b : ℕ) : C(RepSphere 0 b × Ω^ (Fin b) X x₀, X) :=
   ⟨fun q ↦ descendFun x₀ (genLoopEval b) q.1 q.2,
@@ -327,9 +327,9 @@ lemma sphereEval_const (y : RepSphere 0 b) :
     rw [sphereEval_repCube]
     rfl
 
-/-- **The antipodal action on `S^{bσ}` is the flip of all coordinates of the loop**:
-$\gamma(-y) = (\gamma \circ \mathrm{flip})(y)$, since the cube map turns the flip
-$s_i \mapsto 1 - s_i$ of all coordinates into the action of `-1`. -/
+/-- *The antipodal action on `S^{bσ}` is the flip of all coordinates of the loop*:
+$`\gamma(-y) = (\gamma \circ \mathrm{flip})(y)`, since the cube map turns the flip
+$`s_i \mapsto 1 - s_i` of all coordinates into the action of `-1`. -/
 theorem sphereEval_neg_one_smul (y : RepSphere 0 b) (γ : Ω^ (Fin b) X x₀) :
     sphereEval b ((-1 : C₂) • y, γ) = sphereEval b (y, GenLoop.flipOn Finset.univ γ) := by
   by_cases hy : y = pt 0 b
@@ -350,7 +350,7 @@ variable {X : Type u} [TopologicalSpace X] [MulAction C₂ X] {x₀ : X}
 
 local notation "hS" => pt_mem_fixedPoints (m := 0) (n := c)
 
-/-- **Based maps out of `S^{cσ}` are `c`-fold loops**, along the cube map `I^c → S^{cσ}`: a based
+/-- *Based maps out of `S^{cσ}` are `c`-fold loops*, along the cube map `I^c → S^{cσ}`: a based
 map `f` goes to `f ∘ repCube`, and a loop `γ` to the map `y ↦ sphereEval (y, γ)` that it induces on
 the quotient of the cube by its boundary. -/
 def conjSphereHomeomorph : ConjMaps hS hx₀ ≃ₜ Ω^ (Fin c) X x₀ where

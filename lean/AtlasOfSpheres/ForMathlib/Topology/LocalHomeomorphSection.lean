@@ -25,7 +25,7 @@ open Set Topology
 
 variable {X V : Type*} [TopologicalSpace X] [TopologicalSpace V]
 
-/-- **A section of a local homeomorphism over a closed set extends to a neighbourhood**, when every
+/-- *A section of a local homeomorphism over a closed set extends to a neighbourhood*, when every
 point of the closed set has exactly one preimage and the base is paracompact and normal. -/
 theorem IsLocalHomeomorph.exists_section_of_isClosed [ParacompactSpace X] [NormalSpace X]
     [Nonempty V]

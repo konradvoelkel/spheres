@@ -15,16 +15,16 @@ Let `C₂` act trivially on `X` and write `M_b = Map_*(S^{bσ}, X)^{C₂}`. The 
 `M_{b+1} → M_b` of `EquivariantFibration.lean` has fibre `Ω^{b+1}X`; for `b = 2k` the inclusion of
 the fibre is `i : Ω^{2k+1}X → M_{2k+1}`. A based map `γ : S^{2k+1} → X` gives the `C₂`-map
 
-$$\Lambda(\gamma) = \gamma \circ \mathrm{signHopf}\,k : S^{(2k+2)\sigma} \to X,$$
+$$`\Lambda(\gamma) = \gamma \circ \mathrm{signHopf}\,k : S^{(2k+2)\sigma} \to X,`
 
 for the map `signHopf k : S^{(2k+2)σ} → S^{2k+1}` of `SignHopf.lean`, which is constant on the
 orbits. Two facts are proved.
 
-* `restrictEquator_hopfLift`: **the restriction of `Λ(γ)` to the equator `S^{(2k+1)σ}` is
-  `i(γ)`**, as maps, not up to homotopy, for every `k`. So on homotopy groups `i` factors through
+* `restrictEquator_hopfLift`: *the restriction of `Λ(γ)` to the equator `S^{(2k+1)σ}` is
+  `i(γ)`*, as maps, not up to homotopy, for every `k`. So on homotopy groups `i` factors through
   `π_N(M_{2k+2}) → π_N(M_{2k+1})` (`mapHom_restrictEquator_comp_hopfLiftHom`).
-* `hopfLiftHom_mul_self`: **for odd `k`, every class in the image of `Λ` on homotopy groups has
-  order at most two.** The path `signHopfPath` goes through `C₂`-invariant based maps from
+* `hopfLiftHom_mul_self`: *for odd `k`, every class in the image of `Λ` on homotopy groups has
+  order at most two.* The path `signHopfPath` goes through `C₂`-invariant based maps from
   `signHopf k` to `signHopf k` followed by the antipodal action on `S^{(2k+1)σ}`, which on loops
   `γ : I^{2k+1}/∂ → X` is the flip of all `2k + 1` coordinates (`sphereEval_neg_one_smul`).
   Hence `Λ` is homotopic to `Λ` composed with that flip, which induces the inverse on
@@ -65,7 +65,7 @@ variable {X : Type*} [TopologicalSpace X] {x₀ : X}
 
 variable [MulAction C₂ X] (htriv : ∀ (g : C₂) (z : X), g • z = z) (k : ℕ)
 
-/-- **The lift** $\Lambda(\gamma) = \gamma \circ \mathrm{signHopf}\,k$ of a based map
+/-- *The lift* $`\Lambda(\gamma) = \gamma \circ \mathrm{signHopf}\,k` of a based map
 `γ : S^{2k+1} → X` to a based map of `C₂`-spaces `S^{(2k+2)σ} → X`, for a trivial action on
 `X`. -/
 def hopfLift : C(Ω^ (Fin (2 * k + 1)) X x₀, SignMaps X x₀ (2 * k + 1 + 1)) :=
@@ -81,7 +81,7 @@ def hopfLift : C(Ω^ (Fin (2 * k + 1)) X x₀, SignMaps X x₀ (2 * k + 1 + 1)) 
         u • sphereEval (2 * k + 1) (signHopf k y, γ)
       rw [htriv, signHopf_smul])
 
-/-- The value of the lift: $\Lambda(\gamma)(x) = \gamma(\mathrm{signHopf}\,k\,(x))$. -/
+/-- The value of the lift: $`\Lambda(\gamma)(x) = \gamma(\mathrm{signHopf}\,k\,(x))`. -/
 lemma hopfLift_apply (γ : Ω^ (Fin (2 * k + 1)) X x₀) (x : RepSphere 0 (2 * k + 1 + 1)) :
     (hopfLift htriv k γ).1 x = sphereEval (2 * k + 1) (signHopf k x, γ) := rfl
 
@@ -97,7 +97,7 @@ section Odd
 
 variable (hk : Odd k)
 
-/-- **The homotopy of the lift**, for odd `k`: at the time `t`, a based map `γ : S^{2k+1} → X`
+/-- *The homotopy of the lift*, for odd `k`: at the time `t`, a based map `γ : S^{2k+1} → X`
 goes to `γ` after the stage `t` of the path `signHopfPath` of maps `S^{(2k+2)σ} → S^{2k+1}`.
 Every stage is a based map of `C₂`-spaces `S^{(2k+2)σ} → X`, since the stages of the path are
 constant on the orbits and the action on `X` is trivial. -/
@@ -134,7 +134,7 @@ lemma hopfFamily_const (t : I) :
     rw [hopfFamily_apply, sphereEval_const]
     rfl
 
-/-- **The end of the homotopy is the lift of the loop with all `2k + 1` coordinates flipped.**
+/-- *The end of the homotopy is the lift of the loop with all `2k + 1` coordinates flipped.*
 Proof: the path `signHopfPath` ends at `signHopf k` followed by the action of `-1` on
 `S^{(2k+1)σ}` (`signHopfPath_one`), and that action is the flip of all coordinates of the loop
 (`sphereEval_neg_one_smul`). -/
@@ -145,7 +145,7 @@ theorem hopfFamily_one (γ : Ω^ (Fin (2 * k + 1)) X x₀) :
 
 end Odd
 
-/-- **The restriction of the lift to the equator is the inclusion of the fibre**
+/-- *The restriction of the lift to the equator is the inclusion of the fibre*
 `Ω^{2k+1}X → Map_*(S^{(2k+1)σ}, X)^{C₂}`, as maps. Proof: both sides are `C₂`-maps on
 `S^{(2k+1)σ}`, so it is enough to compare them on the upper hemisphere; there `signHopf k` of the
 equator is the projection to the cube followed by the cube map (`signHopf_equator`), and both
@@ -163,8 +163,8 @@ section HomotopyGroup
 
 variable {N : Type*}
 
-/-- **For odd `k`, the lift is homotopic, relative to the constant loop, to the lift of the
-flipped loop**, by the homotopy `hopfFamily`. -/
+/-- *For odd `k`, the lift is homotopic, relative to the constant loop, to the lift of the
+flipped loop*, by the homotopy `hopfFamily`. -/
 theorem hopfLift_homotopicRel (hk : Odd k) :
     (hopfLift (x₀ := x₀) htriv k).HomotopicRel
       ((hopfLift htriv k).comp (GenLoop.flipOn Finset.univ)) {GenLoop.const} :=
@@ -185,8 +185,8 @@ def hopfLiftHom :
         (fun g ↦ htriv g x₀) :=
   HomotopyGroup.mapHom (hopfLift htriv k) (hopfLift_const htriv k)
 
-/-- **On homotopy groups, the restriction to the equator after the lift is the map induced by
-the inclusion of the fibre**: `π_N(Ω^{2k+1}X) → π_N(M_{2k+2}) → π_N(M_{2k+1})` is
+/-- *On homotopy groups, the restriction to the equator after the lift is the map induced by
+the inclusion of the fibre*: `π_N(Ω^{2k+1}X) → π_N(M_{2k+2}) → π_N(M_{2k+1})` is
 `signFiberMapHom`. -/
 theorem mapHom_restrictEquator_comp_hopfLiftHom [ContinuousConstSMul C₂ X] :
     (HomotopyGroup.mapHom (restrictEquator (2 * k + 1)) rfl).comp
@@ -196,7 +196,7 @@ theorem mapHom_restrictEquator_comp_hopfLiftHom [ContinuousConstSMul C₂ X] :
     (HomotopyGroup.map_comp_apply _ _ _ _ a).trans
       (HomotopyGroup.map_congr (ContinuousMap.ext (restrictEquator_hopfLift htriv k)) _ _ a)
 
-/-- **For odd `k`, every class in the image of the lift has order at most two.** Proof: the lift
+/-- *For odd `k`, every class in the image of the lift has order at most two.* Proof: the lift
 is homotopic to the lift of the flipped loop (`hopfLift_homotopicRel`), and the flip of the
 `2k + 1` coordinates of the loops induces the inverse on `π_N(Ω^{2k+1}X)`
 (`HomotopyGroup.map_flipOn`). So `Λ(a) = Λ(a⁻¹) = Λ(a)⁻¹`. -/

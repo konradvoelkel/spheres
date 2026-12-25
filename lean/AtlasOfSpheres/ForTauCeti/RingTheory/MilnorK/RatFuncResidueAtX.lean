@@ -41,7 +41,7 @@ namespace TauCeti.MilnorK
 
 variable (F : Type u) [Field F]
 
-/-- **Degree `0`**: `K^M_0(F) → K^M_0(F(T))` is onto (and `⊕_P K^M_{-1}` is zero). -/
+/-- *Degree `0`*: `K^M_0(F) → K^M_0(F(T))` is onto (and `⊕_P K^M_{-1}` is zero). -/
 theorem surjective_map_ratFuncC_degree_zero {x : MilnorK (RatFunc F)}
     (hx : x ∈ degree (RatFunc F) 0) :
     ∃ a ∈ degree F 0, MilnorK.map (RatFunc.C : F →+* RatFunc F) a = x := by
@@ -55,9 +55,9 @@ theorem surjective_map_ratFuncC_degree_zero {x : MilnorK (RatFunc F)}
   obtain ⟨a, ha, e⟩ := h0
   exact ⟨a, ha, by rwa [← RatFunc.algebraMap_eq_C]⟩
 
-/-! ### The residue at `T` -/
+/-! ## The residue at `T` -/
 
-/-- **`∂_(T)(α{T}) = α`** for a class `α` of `K^M_n(F)`, read in `F[T]/(T)`. -/
+/-- *`∂_(T)(α{T}) = α`* for a class `α` of `K^M_n(F)`, read in `F[T]/(T)`. -/
 theorem ratFuncResidue_X_mul_ofUnit_X {n : ℕ} {α : MilnorK F} (hα : α ∈ degree F n) :
     ratFuncResidue F irreducible_X (MilnorK.map (RatFunc.C : F →+* RatFunc F) α *
         ofUnit (RatFunc.polyUnit (X : F[X]) X_ne_zero)) =
@@ -86,7 +86,7 @@ theorem ratFuncResidue_X_mul_ofUnit_X {n : ℕ} {α : MilnorK F} (hα : α ∈ d
   | add x y _ _ hx hy => rw [map_add, add_mul, map_add, hx, hy, map_add]
   | smul k x _ hx => rw [map_zsmul, smul_mul_assoc, map_zsmul, hx, map_zsmul]
 
-/-- **`∂_(T)({T}α) = (-1)^n α`** for `α ∈ K^M_n(F)`: with the uniformizer in the first slot,
+/-- *`∂_(T)({T}α) = (-1)^n α`* for `α ∈ K^M_n(F)`: with the uniformizer in the first slot,
 TauCeti's residue has the sign of graded commutativity. Morel's residue, with
 `∂([π][u₂]⋯) = [ū₂]⋯`, is `(-1)^n` times this one. -/
 theorem ratFuncResidue_X_ofUnit_X_mul {n : ℕ} {α : MilnorK F} (hα : α ∈ degree F n) :

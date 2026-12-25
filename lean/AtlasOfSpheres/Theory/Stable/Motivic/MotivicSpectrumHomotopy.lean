@@ -18,8 +18,8 @@ All of this is now the general construction for the stable frame `MotSpectrumOn.
 * the homotopies: `(MotSpectrumOn.stableFrame S).Homotopy f f'`
   (`SequentialSpectrum.StableFrame.Homotopy`), with `SequentialSpectrum.Homotopy.ptHomotopy` (a
   pointed homotopy on every level, `Theory/Presheaf/SPshStableFrame.lean`) and
-  `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` (**homotopic maps are equal in
-  `SH(S)`**);
+  `SequentialSpectrum.StableFrame.Homotopy.toStable_map_eq` (*homotopic maps are equal in
+  `SH(S)`*);
 * the cylinder: `(MotSpectrumOn.stableFrame S).cylinder E`, on the interval
   `SPshFrame.cylinderInterval (SmFtSite S)`;
 * pointed-homotopic maps have pointed-homotopic fibrant replacements
