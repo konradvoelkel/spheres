@@ -327,6 +327,15 @@ class Data:
             if self.ext.nonzero((n, f, w))
         ]
 
+    @cache  # noqa: B019
+    def no_torsion(self, n: int) -> int:
+        """A weight from which on tau is an isomorphism on Ext in the stems n - 1, n and n + 1; it is one of those studied."""
+        return min(
+            w - (self.ext.torsion[g] or 0)
+            for g, w in self.ext.weight.items()
+            if abs(g[0] - n) <= 1
+        )
+
     def read_products(self, above: int) -> None:
         table = Products(self.args.products, self.sphere, above)
         for name, (e, shift) in table.factors.items():
@@ -462,27 +471,124 @@ def write(folder: Path, data: Data) -> None:
 
 
 def write_ledger(path: Path, data: Data) -> None:
-    """The basis elements in the format of `cofibre_transport.py`, so that its comparisons and blind test can be used."""
-    en, sp = data.engine, data.s
+    """The basis elements in the format of `cofibre_transport.py`, for the programs that read a ledger.
+
+    `rule` is the last rule of the engine, with +C if the classical deaths (`--classical`) are among the premises: `ext_pages.py` wrote them, and
+    must not read them back.
+    """
+    used = inputs(data.engine.facts)
     with path.open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(ct.LEDGER_COLUMNS)
         lines = []
         for line, degrees in data.lines.items():
             for deg in degrees if line[0] == "S" and line[1] else ():
-                for b, (g, k) in enumerate(data.sphere.basis(deg)):
-                    s = sp.state(deg, 1 << b)
-                    row = describe(data, deg, 1 << b, data.sphere.basis(deg))
-                    status, pages, detail = str(row[1]), str(row[4]), ""
-                    if status == "dies":
-                        detail = "a differential on one of these pages"
-                        if pages.isdigit():
-                            detail = value_of(data, deg, 1 << b, int(pages))
-                            pages = ""
-                    number = s.life_id if s.life == INF else s.end_id
-                    rule = en.facts[number - 1].rule if number else "-"
-                    lines.append([*g, k, status, rule, detail, "", "", pages])
+                for b, e in enumerate(data.sphere.basis(deg)):
+                    lines.append(ledger_row(data, used, deg, b, e))
         w.writerows(sorted(lines))
+
+
+def ledger_row(
+    data: Data, used: list[frozenset[str]], deg: Deg, b: int, e: ct.Elt
+) -> list[object]:
+    status, pages, number = verdict(data, deg, 1 << b)
+    detail = ""
+    if status == "dies":
+        detail = "a differential on one of these pages"
+        if pages.isdigit():
+            detail = value_of(data, deg, 1 << b, int(pages))
+    reads = premises(data, deg, 1 << b)
+    if data.ext.torsion[e[0]] is not None:
+        classical = "-"
+    else:
+        low = deg[0], deg[1], data.no_torsion(deg[0])
+        x = 1 << data.index((e[0], data.ext.weight[e[0]] - low[2]), low)
+        there = verdict(data, low, x)
+        classical = classical_verdict(status, detail, pages, *there[:2])
+        reads |= premises(data, low, x)
+    inputs(data.engine.facts, used)
+    rests = frozenset[str]().union({"ext"}, *(used[p] for p in reads))
+    rule = data.engine.facts[number - 1].rule if number else "-"
+    if status != "open" and "classical" in rests:
+        rule += "+C"
+    return [
+        *(*e[0], e[1], status, rule, detail, classical),
+        ct.rests_on(ct.Verdict(status, rule), rests),
+        "" if status == "dies" and pages.isdigit() else pages,
+    ]
+
+
+def verdict(data: Data, deg: Deg, x: int) -> tuple[str, str, int]:
+    """Status, the pages that are left, and the number of the last fact."""
+    row = describe(data, deg, x, data.sphere.basis(deg))
+    s = data.s.state(deg, x)
+    return str(row[1]), str(row[4]), s.life_id if s.life == INF else s.end_id
+
+
+def classical_verdict(
+    status: str, detail: str, pages: str, low: str, low_pages: str
+) -> str:
+    """The same class in the classical spectral sequence, for a tau-free generator.
+
+    In a weight below all tau-torsion of this stem and its neighbours, tau is an isomorphism from there on, so Ext and its differentials are the
+    classical ones: `low` is the verdict there. A death counts here only with its value, and only if the page is the same there: the detail
+    of the row is then the classical differential. Else it is open, as in `cofibre_transport.classical_verdict`.
+    """
+    if low == "survives":
+        return "survives"
+    if status == low == "dies" and pages == low_pages and " = " in detail:
+        return "dies"
+    return "open"
+
+
+def premises(data: Data, deg: Deg, x: int) -> set[int]:
+    """The facts that the verdict on x and its value rest on."""
+    en, sp = data.engine, data.s
+    en.begin("page", sp.name, deg, x)
+    s = sp.state(deg, x)
+    sp.life(deg, x)
+    if s.life < INF:
+        sp.end(deg, x)
+        for r in en.places(sp, deg):
+            if not s.life <= r <= s.end or en.zero(sp, deg, x, r):
+                continue
+            if sp.cell(deg, x, r).bit_count() > 1:
+                sp.high((deg[0] - 1, deg[1] + r, deg[2]), r)
+    return set(en.reads)
+
+
+def inputs(
+    facts: Sequence[Fact], out: list[frozenset[str]] | None = None
+) -> list[frozenset[str]]:
+    """For each fact the tables and theorems in its proof tree, in the words of `cofibre_transport.INPUTS`; place 0 is empty.
+
+    `out` is what an earlier call gave, and is continued: a question to the engine (`Spectrum.high`) may add a fact.
+    """
+    if out is None:
+        out = [frozenset()]
+    known: dict[frozenset[str], frozenset[str]] = {}
+    for f in facts[len(out) - 1 :]:
+        found = own_inputs(f).union(*(out[p] for p in f.premises))
+        out.append(known.setdefault(found, found))
+    return out
+
+
+def own_inputs(f: Fact) -> frozenset[str]:
+    out = {"ext"}
+    name = str(f.args[0]) if f.args else ""
+    if f.spectrum != "S" or name.startswith(("j ", "q ", "mod tau ")):
+        out.add("complexes")
+    elif f.rule in ("pull", "push") and name not in ("i", "p", "tau"):
+        out.add("products")
+    if f.rule == "triangle" or (f.rule in ("pull", "push") and name in "ip"):
+        out |= {"algnov", "maps"}
+    if f.rule == "pairing":
+        out |= {"complexes", "products"}
+    if f.rule == "outside":
+        out |= {"algnov", "maps", "groups"}
+    if f.rule == "axiom":
+        out.add("classical" if f.spectrum == "S" else "orders")
+    return frozenset(out)
 
 
 def value_of(data: Data, deg: Deg, x: int, r: int) -> str:

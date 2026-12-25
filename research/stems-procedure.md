@@ -9,6 +9,7 @@ The question: `cmot` gives Ext over $\mathbb C$, `algnov` the Adams spectral seq
 program can apply to every class, in which order, and what is left for ideas?
 
 Short names: IWX = Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90*, arXiv 2001.04511v3; LWX = Lin–Wang–Xu, arXiv 2412.10879v2. Statements with a locator were read there.
+*Since 2026-12-25 the engine of `several-spectra-plan.md` §9 is the reference and this ledger a test of it; the numbers below are those of the ledger.*
 The *ledger* is the output of `scripts/complex_transport.py`: one verdict (permanent cycle, supports a $d_r$, open) for each class and τ-multiple.
 
 ## 1. The answer in short

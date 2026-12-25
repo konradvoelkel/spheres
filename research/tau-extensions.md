@@ -88,6 +88,7 @@ These are extensions over ℂ. Whether one of them changes the order or the shap
 
 ## 7. Limits and what is open
 
+- The program reads the proof trees of the old ledger, which is no longer the reference (`several-spectra-plan.md` §9); it is to be moved to the engine.
 - **Why 34 of 65 are missing.** A single open class in a degree is a joker in the count. Found are 15 of 22 hidden τ extensions to stem 59, 11 of 28 from 60 to 80, 5 of 15 from 81 to 90. More differentials (next steps 3 and 4 of `stems-procedure.md` §7) help directly.
 - The count uses dimensions only. The maps by 2, η, ν commute with all three maps and could exclude pairings. Not built.
 - Extensions are not yet facts of the ledger. They have premises, but no rule of the ledger reads them. Rule E could: a hidden extension excludes that its target is hit.

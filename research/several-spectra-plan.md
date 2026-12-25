@@ -1,7 +1,7 @@
 # A general engine for several spectra
 
-> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0, 1 and 2 are done** (§7 to §9). It waits for a decision: §9, "What Konrad has to decide". The state of the other stages is in §4.
-> Option 1, the ledger extended, is in `stems-procedure.md` and `tau-extensions.md`; it stays the reference.
+> 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0, 1 and 2 are done** (§7 to §9). **The engine is the reference** since 2026-12-25 (Konrad), and the old ledger is a test of it (§9). The state of the other stages is in §4.
+> Option 1, the ledger extended, is in `stems-procedure.md` and `tau-extensions.md`; it was the reference until then.
 > LWX below is arXiv 2412.10879v2, and "the machine paper" is its companion arXiv 2412.10876v2 (Lin, Wang, Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*).
 
 ## 1. What it would be for
@@ -64,7 +64,7 @@ Stages 0 and 1 are worth doing by themselves. Stage 2 is the point of decision: 
 
 - **Size.** The ledger has 47,000 facts for one spectrum. With maps in both directions the number of facts and of repeated passes grows with every complex. Measure in stage 2 before anything is added; Python may not do.
 - **Crossings** are statements that something does *not* happen, so they need complete knowledge of whole degrees, and "unknown" is the normal case beyond stem 60. In the exactness rule an open class already spoils most of the counts there.
-- **Two engines.** While both exist, their results must be compared, not merged. The ledger stays the reference until stage 2 has passed.
+- **Two engines.** While both exist, their results must be compared, not merged. The ledger was the reference until stage 2 had passed; now it is a test of the engine.
 - **Trust.** Our rules M, F, H, E, K and those for extensions are unrefereed. A general engine should rest on published theorems where they exist, and the plan should not start with the hope that more code replaces a reader.
 
 ## 6. To be asked of Konrad when it starts
@@ -200,7 +200,19 @@ these readers and the hidden extensions are a part that stays. A single proof is
 **Not checked, or not done.** The proofs that the rules hold are not written out in one place: for the triangle in `tau-multiples.md` §1, for the pairing in `stems-procedure.md` §5, for the rest they are the usual naturality and linearity. The replay checks the program against itself, not the rules or the tables. The new verdicts are not compared one by one with the literature. Between stem 90 and 112 nothing was blind-tested.
 Of 31 changes to the code that take a condition out, the tests find 29; the other two change no result.
 
-**What Konrad has to decide.** Whether the engine becomes the reference in place of the ledger, before stage 3 is begun. We advise it: from now on every rule would have to be written twice. The ledger would stay as a test. Nothing from the engine has entered the atlas, and `data/ext/stem-bounds-2.json` is unchanged.
+**The engine is the reference** (Konrad, 2026-12-25). New rules go into the engine only. The old ledger is kept as it is, as a test: `scripts/ledger_in_engine.py` ends with an error if a class that the ledger decides is missing, open or different in the engine, if a named
+differential has another page or value, or if a classical verdict is lost. It needs the tables, which are not in the repository, so CI runs only its unit tests; it is to be run after every change of a rule, with the replay and the blind test. Nothing from the engine has entered the atlas, and
+`data/ext/stem-bounds-2.json` is unchanged; that remains a decision of its own.
+
+- **The engine's `ledger.csv` takes the place of the old one** as input of `ext_pages.py`, `stem_report.py`, `cofibre_published.py`, `hidden_extensions.py` and the blind tests. For this its columns `classical` and `rests_on` had to be filled. In a weight below all τ-torsion of a stem and its neighbours
+  the sequence is the classical one, so the verdict there is the classical verdict. The column says "dies" only where the page in `detail` is also the classical page; the old column did not promise that where rule C took part (51.12.0: $d_3$ on $\tau x$, $d_4$ on $\tau^2x$).
+  A verdict that rests on the classical deaths is marked `+C`, as `ext_pages.py` must not read back what it wrote.
+- **Result of the test** to stem 90, both programs run to stem 96: all 9,652 classes of the ledger are as in the ledger or better, without and with classical data.
+- **The readers, on the old and on the engine's ledger** (without classical data). `ext_pages.py` gets 156 classical differentials $d_r$, $r\ge3$, to stem 90 instead of 75; the 75 are among them, and all 156 have the same page in the classical chart of Isaksen–Wang–Xu, which is not an input. It should be given the run
+  *without* `--classical`: with it nearly everything is marked `+C`, and 25 are left. `hidden_extensions.py` calls 37 of 52 extensions forced instead of 31.
+- **What it would do to the bounds**, tried with `ext_pages.py` on the published charts and the ledger alone, not with all inputs of the atlas's bounds: stem 94 falls from 10 to 9, 95 from 21 to 19, 96 from 16 to 15. These are upper bounds for the number of classes on $E_\infty$. Nothing of this is entered.
+- **Found on the way, not repaired:** `cofibre_published.py` adds up the deaths of *basis elements* after $d_2$. Two of them with one value count twice, so its line "classes left, at most" can be too small (§8, "What the count of deaths was worth"). It has to count ranks.
+- **Still on the old ledger:** `tau_extensions.py`, the hidden extensions across τ, reads its proof trees (`facts.csv`). Until it is moved, that part does not profit from the engine.
 
 ```bash
 uv run python scripts/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT
@@ -211,3 +223,9 @@ uv run python scripts/spectra_blind_test.py --reference DIR --classes OUT/classe
 ```
 
 The replay takes the options of the first command, without `--out`, and `--facts OUT/facts.csv --jobs 3`.
+
+The ledger as a test, both runs with the same options and the same `--max-stem`:
+
+```bash
+uv run python scripts/ledger_in_engine.py --ledger LEDGER/ledger.csv --engine OUT --max-stem 90
+```
