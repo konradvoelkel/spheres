@@ -72,6 +72,14 @@ nodes:
     origin: literature
     atlas: [araki_iriye_wide_stems]
     text: atlas
+  - label: c2s:pi-15-8
+    kind: theorem
+    title: The equivariant stem of degree 15 and weight 8
+    state: sketch
+    origin: atlas
+    atlas: [c2_stable_pi_15_8]
+    gap: the operations on equivariant real K-theory and the extensions read from the charts are not isolated 
+      and located
   - label: inp:c2-separation
     kind: input
     title: Stunted projective spectra and three orders
@@ -81,18 +89,13 @@ nodes:
       - [Crabb1980, Proposition (4.6) (p. 28)]
       - [Mahowald1967Metastable, 'Table 4.1, column n ≡ 4 mod 16, rows k = 15, 16, 17 (p. 7)']
       - [GuillouIsaksen2024, 'Figure 14.5, coweights 3, 4 and 5 (v1, pp. 95–97)']
+    uses: [c2s:pi-15-8]
   - label: c2s:weight-12
     kind: theorem
     title: Three stems of weight 12
-    state: complete
-    origin: atlas
-    atlas: [c2_stable_pi_15_12, c2_stable_pi_16_12, c2_stable_pi_17_12]
-    uses: [at:toda-stable-stems, inp:c2-separation]
-  - label: c2s:pi-15-8
-    kind: theorem
-    title: The equivariant stem of degree 15 and weight 8
     state: sketch
     origin: atlas
-    atlas: [c2_stable_pi_15_8]
-    gap: the operations on equivariant real K-theory and the extensions read from the charts are not isolated 
-      and located
+    atlas: [c2_stable_pi_15_12, c2_stable_pi_16_12, c2_stable_pi_17_12]
+    gap: the group structure rests on a table whose extensions are not all settled; the orders are confirmed 
+      by a second source
+    uses: [at:toda-stable-stems, inp:c2-separation]

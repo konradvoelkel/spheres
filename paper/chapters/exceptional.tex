@@ -203,7 +203,7 @@ $\pi_i(\SO(2m+2))_{(p)}\cong\pi_i(\SO(2m+1))_{(p)}\oplus\pi_i(S^{2m+1})_{(p)}$.
 \end{node}
 
 \begin{node}{inp:hkm}
-The $2$-primary parts of $\pi_{21}(\SO(n))$ and $\pi_{22}(\SO(n))$ for $n\ge10$ are those of the $2$-primary part of the table \atlasid{hirato\_kachi\_mukai\_2006\_so}.
+The $2$-primary parts of $\pi_{21}(\SO(n))$ and $\pi_{22}(\SO(n))$ for $10\le n\le16$, respectively $10\le n\le20$, are those of the table \atlasid{hirato\_kachi\_mukai\_2006\_so}.
 \end{node}
 
 \begin{node}{exc:so21-22}
@@ -254,13 +254,14 @@ $\pi_{25}(G_2)$ is finitely generated and of rank $0$, because $G_2$ and $S^3\ti
 \nref{inp:mt-p}(b) (localize at $7$), which vanish in degree $25$ by \nref{fin:rational-unstable}. So by \nref{alg:primary} it is the sum of its
 primary parts.
 \begin{steps}
-\item (Table 2 of Mimura and Toda 1970, p. 329, has $0$ for $p=7$ in this degree. This contradicts their own decomposition in \nref{inp:mt-p}(b), which we use.) At $2$ it is $\Z/32\oplus\Z/2$ (\nref{at:yang-2026-g2}). At $3$ it is $0$ (\nref{at:kachi-mimura-1999-three-primary}).
+\item At $2$ it is $\Z/32\oplus\Z/2$ (\nref{at:yang-2026-g2}). At $3$ it is $0$ (\nref{at:kachi-mimura-1999-three-primary}).
 \item At $5$, by \nref{inp:mt-p}(a), $\pi_{26}(S^{11})\xrightarrow{\partial}\pi_{25}(S^3)\to\pi_{25}(G_2)\to\pi_{25}(S^{11})$ is exact after localization. By
 \nref{inp:toda-p} the last group is $0$, and $\partial(\alpha_2(11))=\partial(E\alpha_2(10))=\alpha_1(3)\circ\alpha_2(10)$ generates $\pi_{25}(S^3)_{(5)}$. So
 $\pi_{25}(G_2)_{(5)}=0$.
 \item At $p\ge7$ the group is $\pi_{25}(S^3)_{(p)}\oplus\pi_{25}(S^{11})_{(p)}$ by \nref{inp:mt-p}(b). We use \nref{fin:first-p-torsion}. For $S^{11}$:
 $11+2p-3\ge22$; for $p=7$, $22<25<11+28-6=33$, so the group is $0$; for $p\ge11$, $25<11+2p-3$, so it is $0$.
 \item For $S^3$: for $p=7$, $25=4p-3$, so the group is $\Z/7$. For $p=11$, $2p=22<25<4p-3=41$, so it is $0$. For $p\ge13$, $25<2p$, so it is $0$.
+\item Table 2 of Mimura and Toda 1970 (p. 329) has $0$ for $p=7$ in this degree. This contradicts their own decomposition in \nref{inp:mt-p}(b), which we use.
 \item The sum is $\Z/32\oplus\Z/2\oplus\Z/7\cong\Z/224\oplus\Z/2$.\qedhere
 \end{steps}
 \end{nodeproof}
